@@ -195,6 +195,11 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   Einbahnstraße: 'Einbahn-straße',
   Fußgänger: 'Fuhs-gänger',
   Fußgängerzone: 'Fuhs-gängerzone',
+  // #110: "EU" is read as the diphthong of "Euro", [ˈɔø]; two letters with a space are spelt out,
+  // [ˈeː ˈuː] (with a hyphen Kerstin ran them together, heard as "EO").
+  EU: 'E U',
+  // #110: stressed on the first syllable, [ˈʊkraɪnɜ]; this spelling stresses "i", [ˈʊkrɑːˈiːnɜ].
+  Ukrainer: 'Ukra-ihner',
 
   // #107: stressed on the last syllable, [fɛɾɡəblˈɪç]; this spelling gives [fɛɾɾɡˈeːplɪç].
   vergeblich: 'verrgeeplich',

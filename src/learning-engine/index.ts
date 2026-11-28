@@ -378,7 +378,8 @@ export type AnswerNote = 'umlaut-substitute' | 'capitalisation'
  * whose answer is typed uses this, whatever it asks for.
  *
  * Spaces at the ends and doubled spaces are ignored, and so are the marks
- * that end a sentence (. ! ?) after the last word. An answer that then
+ * that end a sentence (. ! ?) after the last word, and "…" is the same as
+ * three full stops. An answer that then
  * differs from an accepted one only by the slips of `AnswerNote` is right,
  * and `notes` names those slips. Nothing else is forgiven: a missing word
  * (an article, say) or a missing letter is a wrong answer.
@@ -445,11 +446,13 @@ function standsFor(typed: string, exact: string): boolean {
  * last word. Never worth a note. A question mark goes too: the words and
  * their order are what a typed answer tests, and they show a question
  * without it. A mark inside the text (a comma, a full stop between words)
- * stays and must be typed.
+ * stays and must be typed. The ellipsis character "…" counts as three full
+ * stops, since few keyboards have it.
  */
 function spaced(text: string): string {
   return text
     .normalize('NFC')
+    .replaceAll('…', '...')
     .replace(/[\s.!?]+$/, '')
     .replace(/\s+/g, ' ')
     .trim()
