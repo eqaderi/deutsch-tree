@@ -299,8 +299,28 @@ questions:
       de: "Im Dativ ist die Endung feminin *-er*, maskulin *-em* und im Plural *-en*."
 
 review:
-  reviewer: two independent AI agents (Claude Opus 5.5 subagents, blind passes on
-    the review sheet only; a second fresh agent re-answered the changed
-    questions; not a person)
-  date: 2026-11-28
-  pool: b372c8df448e5a18
+  - reviewer: two independent AI agents (Claude Opus 5.5 subagents, blind passes on
+      the review sheet only; a second fresh agent re-answered the changed
+      questions; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: cffe1951
+      gap-2: "81256e10"
+      gap-3: "25944334"
+      gap-4: "35624928"
+      choice-1: 18fac557
+      choice-2: 65b30884
+      choice-3: 9a25371a
+      true-1: 96a4261d
+      true-2: 7fe1487b
+      true-3: 40de64d7
+      typed-gap-1: 5fe3edf0
+      typed-gap-2: bdab67ca
+      typed-gap-3: ebce4030
+      typed-1: 288de8b6
+      typed-2: 87cf627b
+      typed-3: f16ec431
+      error-1: 7d8fba74
+      error-2: e61a1093
+      error-3: 0a1cd383
+      match-1: 0ebbffd7

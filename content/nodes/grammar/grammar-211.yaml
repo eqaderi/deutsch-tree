@@ -298,7 +298,28 @@ questions:
       de: "Mit Adjektiv: Vollverb. Mit Partizip II: Passiv. Mit Infinitiv: Futur I."
 
 review:
-  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
-    on the review sheet only; not a person)
-  date: 2026-11-28
-  pool: 64267f1f86c92544
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
+      on the review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      choice-1: 2886c7ed
+      choice-2: cf9c6739
+      choice-3: a3c79ba2
+      choice-4: a5f9b797
+      choice-5: e9b62123
+      choice-6: 5b00bf24
+      gap-1: b62f361b
+      gap-2: 2a1eecd2
+      gap-3: 189130b4
+      gap-4: f9dc77f4
+      typed-gap-1: 34d210ad
+      typed-gap-2: d017b03a
+      typed-gap-3: 62dfff74
+      typed-gap-4: a2f7d030
+      true-1: b5ba7dc5
+      true-2: 0d6b17d6
+      true-3: 2802a21e
+      true-4: 109dff4a
+      error-1: 374059b2
+      error-2: a4b5cf73
+      match-1: 4b7b20f2

@@ -295,7 +295,26 @@ questions:
       de: "Diese fünf sind unregelmäßig wie im Komparativ: *besser*, *mehr*, *lieber*, *höher*, *näher*."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: be0cdb9ffc81803d
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 8d55ddd6
+      gap-2: f5763148
+      gap-3: 456057f3
+      gap-4: c962eb09
+      gap-5: 2ff9e6ab
+      choice-1: 28e82ae2
+      choice-2: 473b2a53
+      choice-3: 0495d480
+      true-1: f0d1baec
+      true-2: 8ade367b
+      true-3: "93278494"
+      typed-gap-1: 7d045e67
+      typed-gap-2: 5825d794
+      typed-gap-3: 72437d35
+      typed-gap-4: 6493050c
+      typed-gap-5: c0a78941
+      error-1: 62a8d747
+      error-2: c30fb16a
+      match-1: 0ceadbd8

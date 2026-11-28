@@ -270,7 +270,25 @@ questions:
       de: "Das Pronomen hat das Genus vom Nomen: maskulin *meiner*, feminin *meine*, neutral *meins*."
 
 review:
-  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, review
-    sheet only; not a person)
-  date: 2026-11-28
-  pool: fce6ee1d7526db22
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, review
+      sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 18b30935
+      gap-2: 94eb75e4
+      gap-3: f031d567
+      gap-4: 8ba89e1a
+      gap-5: 176f9665
+      choice-1: 6c82e80b
+      choice-2: dd5a8363
+      choice-3: c1a9c6c5
+      true-1: 9e59d9d8
+      true-2: 3b360d09
+      true-3: cc53e0d8
+      typed-gap-1: 741d169b
+      typed-gap-2: 21db021b
+      typed-gap-3: 2f7f8895
+      typed-gap-4: 27cc0dc9
+      error-1: 11fffd0b
+      error-2: 32d6f27d
+      match-1: eff9c0c4

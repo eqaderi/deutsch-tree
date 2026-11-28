@@ -290,8 +290,28 @@ questions:
       de: "Das Fragewort steht am Anfang, das Verb auf Position 2. *Deiner Mutter* ist die Person (Dativ)."
 
 review:
-  reviewer: two independent AI agents (Claude Opus 5.5 subagents, blind passes on
-    the review sheet only; a second fresh agent re-answered the changed
-    questions; not a person)
-  date: 2026-11-28
-  pool: 09baa4b513bb4121
+  - reviewer: two independent AI agents (Claude Opus 5.5 subagents, blind passes on
+      the review sheet only; a second fresh agent re-answered the changed
+      questions; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: e9adcc8b
+      gap-2: 4bc392ab
+      gap-3: faba225c
+      gap-4: af34adec
+      choice-1: 0843aa7a
+      choice-2: 92757b9b
+      choice-3: b701f884
+      choice-4: 8aaa493f
+      true-1: 83db6067
+      true-2: 18fef25f
+      true-3: b6614da0
+      true-4: efec4f70
+      typed-gap-1: 7b7bb0b7
+      typed-gap-2: a04f2438
+      typed-gap-3: a7185609
+      typed-gap-4: 31b7b855
+      error-1: 650f095b
+      error-2: 360ed1e1
+      match-1: 7965fcd3
+      order-1: 9c3654f9

@@ -268,7 +268,25 @@ questions:
       de: "Zuerst das Subjekt *ich* und *es*, dann *nicht*, am Ende das Verb *vergesse*."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: 8c6231e63ddb5392
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: b64cc5e7
+      gap-2: 08f62937
+      gap-3: 6412eef3
+      gap-4: 3da6596e
+      gap-5: 309aa2a6
+      choice-1: d0ee87aa
+      choice-2: 081d4b81
+      choice-3: 63072a4a
+      true-1: be905517
+      true-2: 68248ba8
+      true-3: 0eea26ea
+      true-4: ccab3c43
+      true-5: 6189a306
+      typed-gap-1: "66046934"
+      typed-gap-2: ebe7e063
+      typed-gap-3: 2a0f9dd6
+      order-1: 4fdf057f
+      order-2: 1bcf3b80

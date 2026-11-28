@@ -309,7 +309,29 @@ questions:
       de: "*Vor* steht vor einem Nomen, *bevor* vor einem Satz mit dem Verb am Ende. *Vorher* steht allein, danach kommt das Verb."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: 8c630e904ef0c068
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 72dafd7a
+      gap-2: b3bf5452
+      gap-3: fb0ec454
+      gap-4: "2e096066"
+      choice-1: 43e8cb2d
+      choice-2: 1afdc667
+      choice-3: a5ff8415
+      true-1: 05fa0b4d
+      true-2: f1e4765d
+      true-3: 0fcb6a1c
+      true-4: 1043306e
+      true-5: daf60211
+      typed-gap-1: dbb830cf
+      typed-gap-2: 92ab214f
+      typed-gap-3: f1584c56
+      typed-gap-4: 84ff8a32
+      typed-gap-5: 468309c7
+      error-1: 85f2462d
+      error-2: 996b5e01
+      order-1: bc807396
+      order-2: b2444ed9
+      match-1: d9c7da4a

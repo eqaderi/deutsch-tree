@@ -345,8 +345,29 @@ questions:
       de: "Stadt: *nach*. Person: *zu*. Land mit Artikel: *in die*. *Das Kino*: *ins*."
 
 review:
-  reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
-    sheet only: every question again after the hints were rewritten, then the
-    rewritten gaps once more after their key was widened; not people)"
-  date: 2026-11-28
-  pool: 77ab046dc26d25fe
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: every question again after the hints were rewritten, then the
+      rewritten gaps once more after their key was widened; not people)"
+    date: 2026-11-28
+    questions:
+      gap-1: 3ff1c305
+      gap-2: 368e7ae8
+      gap-3: 44510ed5
+      gap-4: 3c387c67
+      gap-5: 6c1ef7ab
+      choice-1: 7b07b85f
+      choice-2: f7918148
+      choice-3: 8d190996
+      true-1: d7f6821e
+      true-2: 70bcb79f
+      true-3: b7b65e19
+      true-4: a8d76561
+      typed-gap-1: b306b9b5
+      typed-gap-2: ef1c1073
+      typed-gap-3: b61f1934
+      typed-gap-4: "43517007"
+      typed-1: ea7d7cfe
+      error-1: 474c88f7
+      error-2: 1500ab3c
+      order-1: 38df4449
+      match-1: d4d90223

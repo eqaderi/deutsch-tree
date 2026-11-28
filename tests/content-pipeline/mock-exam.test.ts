@@ -3,7 +3,7 @@ import { parse, stringify } from 'yaml'
 import { mockExamFileSchema } from '../../src/content-model/index.ts'
 import { bundleFiles, compileContent } from '../../src/content-pipeline/index.ts'
 import { mockExamTasks } from '../../src/content-pipeline/mock-exams.ts'
-import { blindPool, reviewFingerprint } from '../../src/content-pipeline/review.ts'
+import { blindPool, questionFingerprints } from '../../src/content-pipeline/review.ts'
 import { changeNode, fixtureContent, fixtureContentWith } from './fixture.ts'
 
 /** The fixture's published mock exam: all five parts of Lesen and all four of Hören. */
@@ -24,7 +24,7 @@ async function problemsWith(change: (exam: ReturnType<typeof parse>) => void, { 
       change(exam)
       const read = mockExamFileSchema.safeParse(exam)
       if (review && read.success && exam.review)
-        exam.review.pool = reviewFingerprint({ practice: mockExamTasks(read.data) })
+        exam.review = [{ ...exam.review[0], questions: questionFingerprints({ practice: mockExamTasks(read.data) }) }]
       return stringify(exam)
     },
   })

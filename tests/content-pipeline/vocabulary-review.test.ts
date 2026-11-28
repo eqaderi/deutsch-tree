@@ -168,7 +168,7 @@ test('a review with no disagreement is recorded, and the vocabulary node can the
   const result = await recordReview(content, NODE, [sheet], BY)
 
   expect(result.disagreements).toEqual([])
-  expect(result.record).toMatchObject(BY)
+  expect(result.record).toEqual([expect.objectContaining(BY)])
   expect(await readFile(path.join(content, VOCABULARY), 'utf8')).toContain('reviewer: Second fixture reviewer')
   expect((await compileContent(content)).report).toMatchObject({ ok: true, errors: [] })
 })

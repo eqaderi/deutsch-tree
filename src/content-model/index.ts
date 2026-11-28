@@ -753,17 +753,27 @@ export function itemTaskFormat(part: ExamPart): ItemTaskFormat | undefined {
 }
 
 /**
- * Proof that an independent reviewer answered the pool without seeing the
- * answer key, and that every disagreement was resolved. Written by
- * `pnpm review:record`, never by hand.
+ * One round of a blind review: who answered which questions, and when.
+ * `questions` holds a fingerprint of each question the round still stands
+ * for, as the reviewer saw it with its key (and, for an item, the texts it is
+ * answered from).
  */
-const reviewRecord = z.strictObject({
-  /** Who answered the pool blind: a person, or an AI agent named as one. */
+const reviewRound = z.strictObject({
+  /** Who answered the questions blind: a person, or an AI agent named as one. */
   reviewer: text,
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'must be a date such as 2026-11-26'),
-  /** Fingerprint of the questions and the answer key that were reviewed. */
-  pool: text,
+  questions: z
+    .record(z.string().min(1), z.string().regex(/^[0-9a-f]{8}$/, 'must be the fingerprint the review command wrote'))
+    .refine((questions) => Object.keys(questions).length > 0, 'a round covers at least one question'),
 })
+
+/**
+ * Proof that independent reviewers answered every question without seeing
+ * the answer key, and that every disagreement was resolved: one round per
+ * review, each covering the questions it answered. Written by
+ * `pnpm review:record`, never by hand.
+ */
+const reviewRecord = z.array(reviewRound).min(1)
 
 /** The parts of a vocabulary entry that only a noun has. */
 const NOUN_FIELDS = ['article', 'plural', 'number'] as const

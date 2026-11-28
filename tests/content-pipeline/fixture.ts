@@ -4,7 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse, stringify } from 'yaml'
 import { nodeFileSchema } from '../../src/content-model/index.ts'
-import { reviewFingerprint } from '../../src/content-pipeline/review.ts'
+import { questionFingerprints } from '../../src/content-pipeline/review.ts'
 
 /** The small, valid content folder that tests start from. */
 export const fixtureContent = fileURLToPath(new URL('../fixtures/content', import.meta.url))
@@ -88,7 +88,7 @@ export function changeReviewedNode(change: (node: LooseNode) => void): (text: st
     // review is looked at.
     const read = nodeFileSchema.safeParse(node)
     // The pool of a vocabulary node is made from its words, so the whole node is fingerprinted.
-    if (read.success) node.review.pool = reviewFingerprint(read.data)
+    if (read.success) node.review = [{ ...node.review[0], questions: questionFingerprints(read.data) }]
   })
 }
 

@@ -268,8 +268,26 @@ questions:
       de: "*Zwar* steht nach dem Verb (*das Auto ist zwar alt*) oder auf Position 1, dann direkt mit dem Verb (*Zwar ist das Auto alt*)."
 
 review:
-  reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
-    sheet only: every question, then typed-gap-1 again after its prompt was
-    tightened; not people)"
-  date: 2026-11-28
-  pool: b258eb28227478c7
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: every question, then typed-gap-1 again after its prompt was
+      tightened; not people)"
+    date: 2026-11-28
+    questions:
+      gap-1: e680abd9
+      gap-2: 4ba7b3a2
+      gap-3: b4f20844
+      gap-4: "416012e5"
+      choice-1: 053b7268
+      choice-2: 3d98e968
+      choice-3: 011562b7
+      true-1: cc4f27b1
+      true-2: 57e0d522
+      true-3: 645765c8
+      true-4: 3e2a396f
+      typed-gap-1: b1ed9408
+      typed-gap-2: 86dae5aa
+      typed-gap-3: 1983d581
+      error-1: b17878b4
+      error-2: "16577022"
+      order-1: bcea9cb1
+      order-2: ca4a5b41

@@ -302,7 +302,27 @@ questions:
       de: "Jeder *indem*-Satz nennt den Weg: das Licht für den Strom, Wiederholen für Wörter, Obst für die Gesundheit."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: 6fe5e6e086bd8a22
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: ea513a7d
+      gap-2: 789f76ac
+      gap-3: 401cec1c
+      choice-1: 35ff0e28
+      choice-2: "29477407"
+      choice-3: e3bb0335
+      choice-4: 503f086b
+      true-1: 90833d9f
+      true-2: 9a346892
+      true-3: "6e818044"
+      true-4: db4160ee
+      true-5: ec2c9da5
+      typed-gap-1: 2399feab
+      typed-gap-2: db72e257
+      typed-gap-3: 98679b58
+      typed-gap-4: afdd0f0d
+      order-1: 1dc387f1
+      order-2: 302b3034
+      order-3: 1aff18b5
+      match-1: fd83f831

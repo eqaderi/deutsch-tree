@@ -277,7 +277,27 @@ questions:
       de: "Die Frage beginnt mit dem Verb. *Sehr* steht direkt vor *klein*."
 
 review:
-  reviewer: two independent AI agents (a second fresh agent re-answered the
-    changed or disputed questions)
-  date: 2026-11-28
-  pool: 0dbc30df89895000
+  - reviewer: two independent AI agents (a second fresh agent re-answered the
+      changed or disputed questions)
+    date: 2026-11-28
+    questions:
+      gap-1: b2dfc3d8
+      gap-2: e1b18673
+      gap-3: 7a296066
+      gap-4: d464c99a
+      gap-5: bc131eb2
+      gap-6: 22f5cb07
+      choice-1: 0bbdea9a
+      choice-2: a3705a3c
+      true-1: a75ac8c6
+      true-2: 37f288e2
+      true-3: 7f790805
+      true-4: 19b37372
+      true-5: 4380921a
+      typed-gap-1: 42fefed7
+      typed-gap-2: 44c3b5c4
+      typed-gap-3: 1cdd5f08
+      error-1: f4fc9dda
+      error-2: 3dd4d5e1
+      order-1: 0579ed79
+      order-2: 26edab97

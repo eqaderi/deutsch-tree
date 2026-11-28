@@ -300,7 +300,28 @@ questions:
       de: "Die Formen im Dativ: *mir*, *dir*, *ihm*, *ihnen* (Plural) und *Ihnen*."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: 6b4e908b73677313
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: fc35496c
+      gap-2: 4694ad8e
+      gap-3: 0e682e20
+      gap-4: 22049dfa
+      gap-5: 0fb02e30
+      choice-1: 0c22a8f9
+      choice-2: c874f12b
+      choice-3: "59586e79"
+      true-1: 525767b8
+      true-2: 0a3f7597
+      true-3: e0ef8482
+      true-4: f02ea3b0
+      typed-gap-1: 472f8f4e
+      typed-gap-2: c4e9e8ff
+      typed-gap-3: 6faae622
+      typed-gap-4: 1076d3c0
+      typed-gap-5: 0bcc146d
+      typed-1: 438b73d0
+      error-1: 65a74959
+      error-2: b59e315a
+      match-1: fa4b0318
