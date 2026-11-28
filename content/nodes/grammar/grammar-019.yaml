@@ -332,7 +332,33 @@ questions:
       de: "Unregelmäßige Verben ändern den Vokal (*kam*, *ging*, *gab*, *fand*); das regelmäßige *sagen* bekommt *-te*."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: 2ade9892ca25bcc9
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: d8b49287
+      gap-2: bf992643
+      gap-3: 65a9f850
+      gap-4: dc4c315b
+      choice-1: "99505349"
+      choice-2: 3f804893
+      choice-3: 039b74dd
+      choice-4: cca632d7
+      true-1: a9acc50d
+      true-2: cbf68d83
+      true-3: 79b1f5d0
+      true-4: 5ade2f1a
+      error-1: d33b73d0
+      error-2: 6a65ea72
+      error-3: 01fce5f5
+      error-4: "06796e27"
+      typed-gap-1: 9e45efa2
+      typed-gap-2: 820158bb
+      typed-gap-3: 93a7fe52
+      typed-gap-4: 5552e5db
+      typed-gap-5: f43de03f
+      typed-1: 97a13be4
+      typed-2: ce9341ac
+      order-1: cf299546
+      order-2: f9376b7a
+      match-1: 019edf85

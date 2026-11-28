@@ -369,8 +369,29 @@ questions:
       de: "Jedes Adverb auf *-s* heißt: jedes Mal. *Morgens* ist jeden Morgen, *nachts* jede Nacht."
 
 review:
-  reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
-    sheet only: every question, then order-1 again after its key was narrowed;
-    not people)"
-  date: 2026-11-28
-  pool: a962361980af8c36
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: every question, then order-1 again after its key was narrowed;
+      not people)"
+    date: 2026-11-28
+    questions:
+      gap-1: f3f27c89
+      gap-2: 44abc46e
+      gap-3: a98fbe46
+      choice-1: d062c867
+      choice-2: b34f06c3
+      choice-3: c06b93c9
+      true-1: 6961ccc5
+      true-2: 44b083df
+      true-3: 4864dda8
+      true-4: dc786616
+      true-5: 5ada2eb8
+      typed-gap-1: 0f8807c7
+      typed-gap-2: ca408962
+      typed-gap-3: 66644df8
+      typed-gap-4: b63b954b
+      typed-1: ef69b070
+      error-1: 7b8d2180
+      error-2: 94bb036e
+      order-1: 3f2c7343
+      order-2: ec9c7a22
+      match-1: 2009579e

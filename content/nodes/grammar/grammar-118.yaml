@@ -318,7 +318,29 @@ questions:
       de: "Das Partizip I (*kochend*, *lesend*) sagt, was jetzt passiert. Das Partizip II (*gekocht*, *gelesen*) sagt, was man gemacht hat."
 
 review:
-  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, review
-    sheet only; not a person)
-  date: 2026-11-28
-  pool: 378f43243cc19623
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, review
+      sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      choice-1: 88d99f7d
+      choice-2: 7a2ce6b4
+      choice-3: a9e4f4a8
+      choice-4: 8b09b21f
+      choice-5: 1a5c9df6
+      choice-6: e080de89
+      gap-1: 44b048e3
+      gap-2: 9a505000
+      gap-3: f83a1e17
+      gap-4: 8981e45f
+      gap-5: 012c831b
+      gap-6: 7544d7db
+      true-1: "28273669"
+      true-2: b0cd4f37
+      true-3: 78ec15ae
+      true-4: 8db21cdb
+      true-5: 07f83b33
+      error-1: 9fa94cc3
+      error-2: ed02bf3c
+      error-3: 4d423949
+      match-1: eb8827fb
+      match-2: 5b506b21

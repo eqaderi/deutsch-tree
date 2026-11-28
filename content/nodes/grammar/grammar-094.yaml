@@ -270,7 +270,25 @@ questions:
       de: "Das Pronomen im Akkusativ zeigt das Genus: *einen*, *eine*, *eins*, im Plural *welche*."
 
 review:
-  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, review
-    sheet only; not a person)
-  date: 2026-11-28
-  pool: 96e869493586f0a3
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, review
+      sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 31a08ae7
+      gap-2: f77abed8
+      gap-3: cda8b687
+      gap-4: f36c19f7
+      gap-5: b83e0bc9
+      choice-1: 97258e2b
+      choice-2: 997a642f
+      choice-3: 4695a2ee
+      true-1: d7bc69cc
+      true-2: 6d305eb5
+      true-3: 4818aedd
+      typed-gap-1: b84c38fc
+      typed-gap-2: e274a9d0
+      typed-gap-3: 743da5c9
+      typed-gap-4: 5759188c
+      error-1: 552f6c81
+      error-2: 24d293bc
+      match-1: ad1be7aa

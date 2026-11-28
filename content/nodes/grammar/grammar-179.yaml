@@ -356,7 +356,28 @@ questions:
       de: "*Ich nehme den Zug*: Objekt, also *den*. *Der Zug fährt*: Subjekt, also *der*. Bei *das Auto* bleibt es *das*."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: 20cd4f457fe23193
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      choice-1: 0e8fbe99
+      choice-2: 5d099054
+      choice-3: d42e0d08
+      gap-1: "09778845"
+      gap-2: eb023853
+      gap-3: 62e35e31
+      gap-4: 20ca2f02
+      true-1: b1d382a7
+      true-2: "70366213"
+      true-3: b6276534
+      true-4: 80a54e99
+      true-5: 11b1eccf
+      typed-gap-1: 3c9c332e
+      typed-gap-2: 41717d04
+      typed-gap-3: b9f00902
+      error-1: d2e4d156
+      error-2: 396f63c7
+      error-3: d226db62
+      order-1: 8f5151db
+      order-2: "79729317"
+      match-1: 914e4d03

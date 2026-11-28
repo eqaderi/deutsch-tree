@@ -306,7 +306,28 @@ questions:
       de: "Das Präteritum von *werden*: *ich wurde*, *du wurdest*, *wir wurden*, *ihr wurdet*."
 
 review:
-  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
-    on the review sheet only; not a person)
-  date: 2026-11-28
-  pool: 548d2a383bb81609
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
+      on the review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 6f85b62e
+      gap-2: 25b6c058
+      gap-3: 4fe3894e
+      gap-4: c96af3f0
+      gap-5: 57bc9b4b
+      choice-1: 01d70e96
+      choice-2: "16432871"
+      choice-3: 23fc3806
+      true-1: c20c5be2
+      true-2: 6b0fcba0
+      true-3: 1f44f517
+      true-4: 62236ea3
+      typed-gap-1: cdd2f1c1
+      typed-gap-2: 3ee4c0d5
+      typed-gap-3: 91929c6e
+      typed-gap-4: a7776e36
+      typed-1: 53f3fdc1
+      error-1: 503fa027
+      error-2: bd96e0c3
+      order-1: 340b92f9
+      match-1: 0bfc5e29

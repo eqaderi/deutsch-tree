@@ -330,6 +330,27 @@ questions:
       de: "*Ein paar*: etwa zwei oder drei. *Wenige*: nicht viele. *Manche*: nicht alle."
 
 review:
-  reviewer: an independent AI agent
-  date: 2026-11-28
-  pool: 73b80c1c0b8f89ca
+  - reviewer: an independent AI agent
+    date: 2026-11-28
+    questions:
+      gap-1: 3d9aa014
+      gap-2: aef9351a
+      gap-3: d837acdb
+      gap-4: 65b1c61e
+      gap-5: 035f7918
+      choice-1: f63c8d83
+      choice-2: 67ee09ff
+      choice-3: ef5dc0cb
+      true-1: 93c98609
+      true-2: d3481b4d
+      true-3: 160ef81a
+      typed-gap-1: bfd48dc3
+      typed-gap-2: 3ab2292e
+      typed-gap-3: ef2f06ba
+      typed-gap-4: 7e3777bf
+      typed-1: fdbfe993
+      error-1: e5832520
+      error-2: afc66113
+      error-3: 31a482d9
+      order-1: e0c1ac62
+      match-1: aeffeaeb

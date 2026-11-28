@@ -374,8 +374,32 @@ questions:
       de: "Jedes Verb im Aktiv wird zu *wird* + Partizip II: *gekocht*, *gebracht*, *bestellt*."
 
 review:
-  reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
-    sheet only: the whole pool, then typed-1 again after its key was widened to
-    accept a full stop; not people)"
-  date: 2026-11-28
-  pool: 3aac7fccb6fbef14
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: the whole pool, then typed-1 again after its key was widened
+      to accept a full stop; not people)"
+    date: 2026-11-28
+    questions:
+      gap-1: 815d0437
+      gap-2: a7d06519
+      gap-3: 104a583d
+      gap-4: 648fbe3c
+      gap-5: 902b42be
+      choice-1: 4054e8c5
+      choice-2: 0f9f3f4c
+      choice-3: 5fe7f0dd
+      true-1: f805f2e2
+      true-2: 22adef15
+      true-3: f3495e06
+      true-4: f3a8e8a3
+      typed-gap-1: 3d08741f
+      typed-gap-2: 7a3e91f0
+      typed-gap-3: 2902d657
+      typed-gap-4: a7d61d4f
+      typed-gap-5: 9c189328
+      typed-1: f7ddc6e4
+      error-1: d0cf41f3
+      error-2: c8ef531d
+      error-3: 3b0df2bf
+      order-1: a1238ef9
+      order-2: 7b4637f0
+      match-1: b0833bb5
