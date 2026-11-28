@@ -950,6 +950,9 @@ the command are in the main README, "Audio".
   der 2. Woche`) in words. Without such a word the dot ends a sentence
   (`Er ist 3. Seine …` is "drei"). A number in another form (`3.5.2025`) is
   an error that asks you to write it in words.
+- A gap left for words (`Liebe …, lieber …`, `entweder … oder`) is spoken as
+  a short pause: Piper would drop the `…` and run the words on each side into
+  one. Write `…` or `...` as usual; nothing else is needed.
 - Words the voice says wrong wherever they stand (*der ICE* as "Ike", *fit*
   with a long i) and abbreviations it would spell out (*z. B.*, *bzw.*,
   *usw.* …) are in one table, `PRONUNCIATIONS` in
@@ -960,7 +963,8 @@ the command are in the main README, "Audio".
   1. Look at Piper's phonemes for the word and for your respelling, with the
      Python that Piper is installed in, and keep a spelling that gives the
      right sounds and stress (`ˈ` marks it). A hyphen gives each part a
-     stress (`La-tein`).
+     stress (`La-tein`); an apostrophe stresses only the part before it,
+     where the voice would skip a prefix (`Zu'fall`).
 
      ```sh
      python -c "import os, piper; from piper.phonemize_espeak import EspeakPhonemizer as E; \
