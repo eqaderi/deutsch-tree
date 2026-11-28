@@ -243,6 +243,13 @@ test.each([
   ['Wir haben vergeblich auf den Bus gewartet.', 'Wir haben verrgeeplich auf den Bus gewartet.'],
   // #111: "Abschieds" read as "ab-skids".
   ['Wir planen eine Abschiedsparty.', 'Wir planen eine Abschieds-Party.'],
+  // #117: a dropped h, a long e in "Gemüse", and stresses on the wrong syllable.
+  ['auf dem Kunsthandwerkermarkt', 'auf dem Kunst-Handwerkermarkt'],
+  ['Gemüsesuppe und Gemüsegerichte', 'Gemüse-suppe und Gemüse-gerichte'],
+  ['Hier sehen Sie die Kakaobohnen.', 'Hier sehen Sie die Kakau-bohnen.'],
+  ['wegen der Hygiene', 'wegen der Hügi-ehne'],
+  ['Die Kartons bringen wir.', 'Die Kar-tongs bringen wir.'],
+  ['sogar zwei Papageien', 'sogar zwei Papa-geien'],
   // #122: English "Ranger", French-English "Rallye", and wrong vowels in three German words.
   ['Ich arbeite als Ranger. Es gibt eine Rallye.', 'Ich arbeite als Rehndscher. Es gibt eine Ralli.'],
   [
