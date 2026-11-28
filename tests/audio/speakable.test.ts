@@ -263,6 +263,7 @@ test.each([
   ['am größten, die zweitgrößte', 'am gröhßten, die zweitgröhßte'],
   ['Der Kurs beginnt morgen.', 'Der Kurrs beginnt morgen.'],
   ['Ich mache einen Deutschkurs.', 'Ich mache einen Deutschkurrs.'],
+  ['Ich komme aus meinem Englischkurs.', 'Ich komme aus meinem Englischkurrs.'],
   ['der Intensivkurs', 'der Intensiv-kurrs'],
   ['Das war ein Zufall.', "Das war ein Zu'fall."],
   ['Ich habe sie zufällig getroffen.', "Ich habe sie zu'fällig getroffen."],

@@ -93,7 +93,7 @@ export const en = {
   voiceNames: { thorsten: 'Male (Thorsten)', kerstin: 'Female (Kerstin)' } satisfies Record<ChoosableVoice, string>,
   /** The credit that a voice's licence asks for, shown at the foot of every page. */
   voiceCredit:
-    'German audio: the Piper voices Thorsten, Kerstin and MLS. The Kerstin voice is built on Hi-Fi TTS by NVIDIA (CC BY 4.0), read by Cori Samuel. The MLS voice is built on Multilingual LibriSpeech by Facebook AI (CC BY 4.0), read from LibriVox audiobooks.',
+    'German audio: the Piper voices Thorsten, Kerstin and Eva K. The Kerstin voice is built on Hi-Fi TTS by NVIDIA (CC BY 4.0), read by Cori Samuel. The Eva K voice is built on the M-AILABS Speech Dataset, copyright (c) 2017-2019 by the original creators @ M-AILABS and (c) 2020 I. Celeste Aurora Solak (BSD-style licence), read from LibriVox audiobooks.',
   commonMistakes: 'Common mistakes',
   wrong: 'Wrong',
   right: 'Right',

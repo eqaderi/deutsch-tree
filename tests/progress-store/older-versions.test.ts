@@ -111,7 +111,7 @@ test('progress saved by version 4 loads with the voice the learner chose', () =>
 })
 
 test('a saved voice the app does not offer reads as the main voice', () => {
-  for (const voice of ['"mls-5424"', '"robot"', '3', 'null']) {
+  for (const voice of ['"eva-k"', '"mls-5424"', '"robot"', '3', 'null']) {
     expect(read(`{"version":4,"nodes":{},"voice":${voice}}`).voice).toBe('thorsten')
   }
 })

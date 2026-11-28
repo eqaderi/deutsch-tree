@@ -87,7 +87,7 @@ function Frame() {
         <Link to="/backup">{strings.backupLink}</Link>
         <Link to="/packs">{strings.packsLink}</Link>
         <VoiceSwitch />
-        {/* The licences of the Kerstin voice (ticket #5) and the MLS voice (ticket #27) ask for this credit. */}
+        {/* The licences of the Kerstin voice (ticket #5) and the Eva K voice (spec #39) ask for this credit. */}
         <p className="voice-credit">{strings.voiceCredit}</p>
       </footer>
       <ScrollRestoration />

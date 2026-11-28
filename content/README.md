@@ -832,11 +832,11 @@ practice:
         explanation: { en: …, fa: …, de: … }
 ```
 
-- The voices are `thorsten`, `kerstin` and `mls-5424` (README, "Audio").
+- The voices are `thorsten`, `kerstin` and `eva-k` (README, "Audio").
   Two speakers of one text never share a voice: the learner tells them apart
   by ear, as in the exam. Give the man Thorsten and the woman Kerstin; a
-  third speaker (Hören Teil 4) gets `mls-5424`, a second, higher woman's
-  voice.
+  third speaker (Hören Teil 4) gets `eva-k`, a second woman's voice,
+  a little higher than Kerstin's and darker.
 - Every line is spoken in its speaker's voice by `pnpm audio:generate`, one
   file per line, and the check asks for each file. Write numbers, times and
   prices in words ("um acht", "dreißig Leute"): the voice misreads digits.
