@@ -308,7 +308,26 @@ questions:
       de: "*Irgend-* behält die Bedeutung vom Fragewort: *wo* ein Ort, *wann* eine Zeit, *wie* eine Art, *wer* eine Person."
 
 review:
-  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
-    on the review sheet only; not a person)
-  date: 2026-11-28
-  pool: 4122f7b1b56959ef
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
+      on the review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: bdbc00ed
+      gap-2: f0c48c08
+      gap-3: 714e2abc
+      gap-4: 2aeb3143
+      gap-5: 6cd0833a
+      choice-1: 839201cf
+      choice-2: 55e9ff15
+      choice-3: 6f6d4af0
+      true-1: ab2f776b
+      true-2: 4c380fb0
+      true-3: d44547b5
+      typed-gap-1: "54e91923"
+      typed-gap-2: 008a557c
+      typed-gap-3: 898fa361
+      typed-gap-4: edde968e
+      error-1: 08ce901b
+      error-2: 4b1281f5
+      order-1: f0bd02ed
+      match-1: e1f2e563

@@ -267,7 +267,23 @@ questions:
       de: "Tom ist *er*. Die Endung ist *-t*: *Spielt Tom gern Fußball?*"
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: bbd2dd0c20c98641
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      choice-1: 3c06a670
+      choice-2: 82a2e45d
+      choice-3: 3b307d0d
+      choice-4: 35ac2d92
+      gap-1: f6e5d524
+      gap-2: 31eb164b
+      true-1: 66409fa5
+      true-2: 4eba4d31
+      true-3: bb512b1b
+      true-4: "94757115"
+      true-5: 46055b34
+      true-6: 815ae6a9
+      typed-gap-1: b61a58f3
+      typed-gap-2: 23fc6f38
+      typed-gap-3: "81192434"
+      typed-gap-4: 3ff36f5c

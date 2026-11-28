@@ -289,7 +289,26 @@ questions:
       de: "Der Artikel ändert sich mit dem Kasus. Das Adjektiv hat in allen vier Fällen *-en*."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: ff3e71ba81cc5f8c
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 9be8acf0
+      gap-2: d4fc1962
+      gap-3: de80cb6a
+      gap-4: a2575e26
+      gap-5: "055e8356"
+      choice-1: 03118ec6
+      choice-2: 04881b1b
+      choice-3: 54a423a0
+      true-1: cb0de401
+      true-2: 5364d13c
+      true-3: b504c000
+      typed-gap-1: ff2f17e6
+      typed-gap-2: a8301fc2
+      typed-gap-3: 762fca34
+      typed-gap-4: 248b22d1
+      typed-gap-5: 5f2fcc3e
+      error-1: 30dc8f81
+      error-2: e767e7d2
+      match-1: 9e98ac77

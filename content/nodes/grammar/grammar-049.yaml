@@ -366,7 +366,29 @@ questions:
       de: "Im Nebensatz stehen die Verben am Ende: *repariert worden ist*."
 
 review:
-  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
-    on the review sheet only; not a person)
-  date: 2026-11-28
-  pool: 3f12b1e19fec6e4f
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
+      on the review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: e3b432e6
+      gap-2: c5736bc6
+      gap-3: 223a02b9
+      gap-4: 6a45ef63
+      gap-5: d446f35d
+      choice-1: eed60d31
+      choice-2: 1e11d3c6
+      choice-3: f9b8a448
+      true-1: f126d926
+      true-2: d9853224
+      true-3: 916979ef
+      true-4: "234e9352"
+      true-5: 9656388b
+      typed-gap-1: c50b6283
+      typed-gap-2: 62fab154
+      typed-gap-3: df950d8b
+      typed-gap-4: 1e5a01a7
+      typed-1: c990b6e7
+      error-1: a45580f1
+      error-2: bf74ede6
+      order-1: 1ec652b5
+      order-2: e67aed35

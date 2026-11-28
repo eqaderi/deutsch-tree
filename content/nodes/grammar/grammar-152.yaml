@@ -374,8 +374,30 @@ questions:
       de: "Bei Hitze schwimmen: Das erwartet man, also *deshalb*. Kälte spricht dagegen: *trotzdem*, oder *obwohl* mit dem Grund nach der Folge."
 
 review:
-  reviewer: an independent AI agent (fresh Claude Opus 5.5 subagents, blind passes
-    on the review sheet only, a second one on the disputed questions; not a
-    person)
-  date: 2026-11-28
-  pool: 84165c867c53784c
+  - reviewer: an independent AI agent (fresh Claude Opus 5.5 subagents, blind passes
+      on the review sheet only, a second one on the disputed questions; not a
+      person)
+    date: 2026-11-28
+    questions:
+      gap-1: 31955f65
+      gap-2: 3b740e39
+      gap-3: 7e97ee8f
+      gap-4: 3470976d
+      gap-5: 2781c8f1
+      choice-1: c0c57c3a
+      choice-2: b254bb1e
+      choice-3: 408009c6
+      true-1: ce392864
+      true-2: eb05682e
+      true-3: 412602ed
+      true-4: e58be7b4
+      true-5: 8a90a0d8
+      typed-gap-1: e25a14db
+      typed-gap-2: 69cb85a5
+      typed-gap-3: 2c4dc5d8
+      typed-gap-4: 86667bdf
+      error-1: 43edf7b4
+      error-2: e03d403f
+      order-1: f430d158
+      order-2: c39505e0
+      match-1: c1e11c51

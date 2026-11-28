@@ -367,8 +367,28 @@ questions:
       de: "Alles ist an einem Ort (*Wo?*). Darum Dativ: *dem Tisch*, *der Tür* und im Plural *den Autos*."
 
 review:
-  reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
-    sheet only: every question again after the hints were rewritten, then the
-    rewritten gaps once more after their key was widened; not people)"
-  date: 2026-11-28
-  pool: 4dde714b0a115d20
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: every question again after the hints were rewritten, then the
+      rewritten gaps once more after their key was widened; not people)"
+    date: 2026-11-28
+    questions:
+      gap-1: da67ee00
+      gap-2: 7bdcaf4c
+      gap-3: 05ba0a3c
+      gap-4: 805550fb
+      choice-1: 39678cdb
+      choice-2: 156b03b8
+      choice-3: 66c0bc24
+      true-1: b739fc23
+      true-2: c37be54a
+      true-3: aee29051
+      typed-gap-1: ed6196cc
+      typed-gap-2: 3a4990e2
+      typed-gap-3: 70a4db90
+      typed-1: 80da738b
+      typed-2: 3a24d414
+      error-1: 7772294a
+      error-2: "16012713"
+      order-1: 14dbe929
+      order-2: 870b4dc2
+      match-1: 9842fd42

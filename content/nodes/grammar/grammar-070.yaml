@@ -299,8 +299,28 @@ questions:
       de: "Im Akkusativ ändert sich nur maskulin: *jeden Tag*, aber *jede Woche* und *jedes Jahr*."
 
 review:
-  reviewer: two independent AI agents (Claude Opus 5.5 subagents, blind passes on
-    the review sheet only; a second fresh agent re-answered the changed
-    questions; not a person)
-  date: 2026-11-28
-  pool: 4f4da5c973ff79bd
+  - reviewer: two independent AI agents (Claude Opus 5.5 subagents, blind passes on
+      the review sheet only; a second fresh agent re-answered the changed
+      questions; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 35fa3ad9
+      gap-2: c7c51066
+      gap-3: 313c2680
+      gap-4: 7852cef4
+      gap-5: a583d070
+      choice-1: 95bba90a
+      choice-2: c39bddb9
+      choice-3: 94d43934
+      true-1: c1b116ba
+      true-2: d878a7e3
+      true-3: f82833a8
+      true-4: f3f4ad6e
+      true-5: 05c21e6b
+      typed-gap-1: 189b9a25
+      typed-gap-2: 39e15b3d
+      typed-gap-3: 8a63657b
+      typed-gap-4: aaeea5ba
+      error-1: 5d693ea9
+      error-2: 2d8797ed
+      match-1: a7c02f31

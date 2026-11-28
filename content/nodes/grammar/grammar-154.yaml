@@ -362,8 +362,30 @@ questions:
       de: "Wasser kommt an die Stelle von Saft: *sondern*. Gemütlich stimmt auch für das alte Hotel: *aber*. Urlaub ist der Grund: *denn*."
 
 review:
-  reviewer: an independent AI agent (fresh Claude Opus 5.5 subagents, blind passes
-    on the review sheet only, a second one on the disputed questions; not a
-    person)
-  date: 2026-11-28
-  pool: 159759c08f993e2d
+  - reviewer: an independent AI agent (fresh Claude Opus 5.5 subagents, blind passes
+      on the review sheet only, a second one on the disputed questions; not a
+      person)
+    date: 2026-11-28
+    questions:
+      gap-1: dc9a00db
+      gap-2: d8bd9ed2
+      gap-3: 768a704e
+      gap-4: a1c8a501
+      gap-5: 39f50549
+      choice-1: e77287b1
+      choice-2: f7e99157
+      choice-3: ffaa045a
+      true-1: 41dd7161
+      true-2: 9b341920
+      true-3: ab3244ae
+      true-4: db625df6
+      true-5: "83923832"
+      typed-gap-1: 2577db5e
+      typed-gap-2: d2db5cf3
+      typed-gap-3: c8e6cdb8
+      typed-gap-4: 7755a47f
+      error-1: d86eb5fb
+      error-2: f299c4fe
+      order-1: 2c5ff5f5
+      order-2: adeaab52
+      match-1: 7ecd5147

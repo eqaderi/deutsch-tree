@@ -277,7 +277,28 @@ questions:
       de: "Frage und Antwort haben das gleiche *es*: Uhrzeit, Befinden, Wetter, *es gibt*."
 
 review:
-  reviewer: two independent AI agents (Claude Opus 5.5 subagents, blind passes on
-    the review sheet only; the second on the rewritten typed-gap-3; not people)
-  date: 2026-11-28
-  pool: fb8a6dd024cbfa1b
+  - reviewer: two independent AI agents (Claude Opus 5.5 subagents, blind passes on
+      the review sheet only; the second on the rewritten typed-gap-3; not
+      people)
+    date: 2026-11-28
+    questions:
+      gap-1: ae031975
+      gap-2: f09c8c37
+      gap-3: "278898e5"
+      gap-4: 78869af7
+      choice-1: 38b99f9a
+      choice-2: b713c373
+      choice-3: c955c9f1
+      true-1: 33e3ef26
+      true-2: 0966da43
+      true-3: f2d49a34
+      true-4: 8251df03
+      typed-gap-1: f2be464a
+      typed-gap-2: 25d9b86e
+      typed-gap-3: 1cff6951
+      typed-gap-4: edaab1c2
+      error-1: 615bbb7e
+      error-2: 8afbd84c
+      order-1: 88ba86de
+      order-2: 9377995b
+      match-1: 6687d9bc

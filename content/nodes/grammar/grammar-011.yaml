@@ -295,6 +295,27 @@ questions:
       de: "In einer Ja/Nein-Frage steht *gehst* am Anfang, *schwimmen* am Ende."
 
 review:
-  reviewer: an independent AI agent (Claude, fresh blind subagent; not a person)
-  date: 2026-11-28
-  pool: de8aa4e572c47021
+  - reviewer: an independent AI agent (Claude, fresh blind subagent; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: c5c5e07c
+      gap-2: "80698325"
+      gap-3: 9a1cf393
+      gap-4: 6566a576
+      choice-1: "93262977"
+      choice-2: 0b567872
+      choice-3: fc93c2e2
+      choice-4: d26ac731
+      typed-gap-1: 6d2f2f61
+      typed-gap-2: 9c42d01b
+      typed-gap-3: "76050963"
+      typed-gap-4: 1d00a900
+      typed-gap-5: de622f8f
+      true-1: 29739a6c
+      true-2: d59173e2
+      true-3: 4fbd8681
+      error-1: 3ef2815c
+      error-2: 5c5e1723
+      match-1: e0574978
+      order-1: c2337943
+      order-2: f94397b4

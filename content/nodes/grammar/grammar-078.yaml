@@ -278,6 +278,27 @@ questions:
       de: "*Dieser* endet mit dem gleichen Buchstaben wie der Artikel: *der* → *dieser*, *die* → *diese*, *das* → *dieses*, *den* → *diesen*."
 
 review:
-  reviewer: an independent AI agent
-  date: 2026-11-28
-  pool: 8b64fa3652dd0530
+  - reviewer: an independent AI agent
+    date: 2026-11-28
+    questions:
+      gap-1: 9d38127a
+      gap-2: 83eb1c68
+      gap-3: 864bfb02
+      gap-4: 99fad293
+      gap-5: a54f27b1
+      gap-6: 1fb85c1b
+      choice-1: fd442358
+      choice-2: 926f0df3
+      true-1: cec641fd
+      true-2: 64a9d7cc
+      true-3: b3807c36
+      true-4: 15ff00aa
+      true-5: 7af28bee
+      typed-gap-1: d82ce2e6
+      typed-gap-2: 6de5c568
+      typed-gap-3: 0c093774
+      typed-gap-4: d1f2d71a
+      typed-1: a10557d3
+      error-1: 1bd2fe4b
+      error-2: 2421820a
+      match-1: 0fc709cf

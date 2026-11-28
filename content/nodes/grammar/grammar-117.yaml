@@ -342,8 +342,33 @@ questions:
       de: "Regelmäßig *ge-…-t*, unregelmäßig *ge-…-en*, trennbar mit *-ge-* in der Mitte, *-ieren* ohne *ge-*."
 
 review:
-  reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
-    sheet only: every question, then the typed answer whose prompt was clarified
-    after an objection; not people)"
-  date: 2026-11-28
-  pool: bf4d6bed8d998e38
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: every question, then the typed answer whose prompt was
+      clarified after an objection; not people)"
+    date: 2026-11-28
+    questions:
+      gap-1: d8ff29df
+      gap-2: 5cf1bf8d
+      gap-3: "51285952"
+      gap-4: 1b796272
+      gap-5: 3ab70100
+      choice-1: 3e8fa7c9
+      choice-2: e33ca53c
+      choice-3: 11c328cc
+      choice-4: ce1502d8
+      choice-5: 42c399ec
+      true-1: 8c10ff0d
+      true-2: 11c29f76
+      true-3: d50ca422
+      true-4: 9d75a2e4
+      true-5: 33d1746a
+      typed-gap-1: acb49b1a
+      typed-gap-2: ab3cbb96
+      typed-gap-3: 5f2dc11a
+      typed-gap-4: 70d5f56c
+      typed-gap-5: 68a1096e
+      typed-1: 4186cd04
+      error-1: e28b50ee
+      error-2: d85bed15
+      error-3: 4f16b542
+      match-1: c19b3f8e

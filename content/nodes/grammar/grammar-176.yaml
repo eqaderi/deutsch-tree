@@ -273,8 +273,25 @@ questions:
       de: "*Sobald*: gleich, wenn. *Solange*: die ganze Zeit, während. *Bevor*: früher als."
 
 review:
-  reviewer: "independent AI agents (three fresh Claude Opus 5.5 subagents, review
-    sheet only: every question, then gap-2 and choice-5 again after a fix, then
-    choice-5 once more after rewording; not people)"
-  date: 2026-11-28
-  pool: 70faa0b3531f4342
+  - reviewer: "independent AI agents (three fresh Claude Opus 5.5 subagents, review
+      sheet only: every question, then gap-2 and choice-5 again after a fix,
+      then choice-5 once more after rewording; not people)"
+    date: 2026-11-28
+    questions:
+      gap-1: f5f7b11d
+      gap-2: 096d113b
+      gap-3: fa58b5b9
+      gap-4: 12680a6e
+      choice-1: 1c9ba70b
+      choice-2: b4a9bb73
+      choice-3: 02372a59
+      choice-4: 4f987352
+      choice-5: d7312402
+      true-1: 5530b250
+      true-2: 8d483e82
+      true-3: 1a0db678
+      true-4: cc196055
+      true-5: 77fd45be
+      error-1: 28d05970
+      error-2: 69a7717e
+      match-1: d6b29670

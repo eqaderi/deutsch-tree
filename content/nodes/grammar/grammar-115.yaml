@@ -353,8 +353,32 @@ questions:
       de: "Nach *ein* zeigt das Adjektiv das Genus: *-er* (*der*), *-es* (*das*). Nach *eine* steht *-e*, im Dativ *-en*."
 
 review:
-  reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
-    sheet only: every question, then the typed answer whose prompt was clarified
-    after an objection; not people)"
-  date: 2026-11-28
-  pool: 96d4fb8d1b50c566
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: every question, then the typed answer whose prompt was
+      clarified after an objection; not people)"
+    date: 2026-11-28
+    questions:
+      gap-1: 976ba52a
+      gap-2: 29f1ce40
+      gap-3: d4c80f2c
+      gap-4: 0fb602c2
+      gap-5: 932eae67
+      choice-1: 7453c019
+      choice-2: d4c80c76
+      choice-3: 25c62be3
+      choice-4: 4bc0cc29
+      choice-5: 570e156d
+      true-1: 35a60bbe
+      true-2: 63a33f70
+      true-3: b89d89a5
+      true-4: 6d22bc7c
+      true-5: 9de85d4e
+      typed-gap-1: 87804f10
+      typed-gap-2: fd1068db
+      typed-gap-3: b306979c
+      typed-gap-4: 83af7683
+      typed-1: ec1f35a7
+      error-1: 04d97652
+      error-2: 273b7dd0
+      error-3: c55442a6
+      match-1: 8dd0ad81
