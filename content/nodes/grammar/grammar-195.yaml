@@ -1,13 +1,387 @@
-# Grammar list row 195.
+# Grammar list row 195. The file format is described in content/README.md.
+# Fractions are nouns made from the ordinal stem (grammar-106) plus -el. The
+# one form with endings is the adjective halb, so the table lists the
+# fractions, and the endings of halb stand in the rule, examples and test.
+# The spoken German writes every fraction in words.
 id: grammar-195
 kind: grammar
 level: B1
 chapter: b1-fractions-words-particles
 order: 1
-status: coming-soon
+status: published
 recogniseOnly: false
 prerequisites: [grammar-106]
 title:
   en: "Fractions"
   fa: "کسرها (*ein Drittel*، *die Hälfte*)"
   de: "Bruchzahlen (*ein Drittel*, *die Hälfte*)"
+
+explanations:
+  en:
+    rule: >
+      A fraction is a noun made from an ordinal number: take its stem and
+      add *-el*. *dritt-* gives *das Drittel* (a third), *viert-* *das
+      Viertel*, *zehnt-* *das Zehntel*; from 20 on the stem ends in *-st*, so
+      *das Zwanzigstel*, *das Hundertstel*. These nouns are neuter, have a
+      capital letter, and the plural is the same as the singular: *ein
+      Drittel*, *zwei Drittel*. One half is different: the noun is *die
+      Hälfte*, and the adjective is *halb*, with the usual adjective endings:
+      *eine halbe Stunde*, *ein halbes Jahr*, *einen halben Liter*. One and a
+      half is *eineinhalb* or *anderthalb*, with no ending: *eineinhalb
+      Stunden*. What the fraction is a part of follows in the *Genitiv* or
+      with *von*: *ein Drittel der Kosten*, *die Hälfte von meinem Geld*.
+  fa:
+    rule: >
+      کسر در آلمانی اسمی است که از عدد ترتیبی ساخته می‌شود: به بن عدد ترتیبی
+      *-el* افزوده می‌شود. از *dritt-* واژهٔ *das Drittel* (یک‌سوم) ساخته
+      می‌شود، از *viert-* واژهٔ *das Viertel* (یک‌چهارم) و از *zehnt-* واژهٔ
+      *das Zehntel* (یک‌دهم). از ۲۰ به بعد بن به *-st* ختم می‌شود: *das
+      Zwanzigstel*، *das Hundertstel*. این اسم‌ها خنثی‌اند، با حرف بزرگ نوشته
+      می‌شوند و جمعشان با مفردشان یکی است: *ein Drittel*، *zwei Drittel*.
+      «نصف» استثناست: اسم آن *die Hälfte* است و صفت آن *halb*، که مانند
+      صفت‌های دیگر پایانه می‌گیرد: *eine halbe Stunde* (نیم ساعت)، *ein halbes
+      Jahr*، *einen halben Liter*. «یک و نیم» *eineinhalb* یا *anderthalb*
+      است و پایانه نمی‌گیرد: *eineinhalb Stunden*. آنچه کسر بخشی از آن است،
+      در حالت *Genitiv* (حالت ملکی) یا با *von* می‌آید: *ein Drittel der
+      Kosten*، *die Hälfte von meinem Geld*.
+  de:
+    rule: >
+      Eine Bruchzahl ist ein Nomen. Man nimmt die Ordinalzahl und hängt *-el*
+      an: *dritt-* – *das Drittel*, *viert-* – *das Viertel*, *zehnt-* – *das
+      Zehntel*. Ab 20 heißt es *-stel*: *das Zwanzigstel*, *das Hundertstel*.
+      Diese Nomen sind neutral und groß geschrieben. Der Plural ist gleich:
+      *ein Drittel*, *zwei Drittel*. Bei 1/2 ist es anders: Das Nomen heißt
+      *die Hälfte*, das Adjektiv *halb*. *Halb* hat die normalen Endungen:
+      *eine halbe Stunde*, *ein halbes Jahr*, *einen halben Liter*. 1 1/2
+      heißt *eineinhalb* oder *anderthalb*, ohne Endung: *eineinhalb
+      Stunden*. Danach kommt der Genitiv oder *von*: *ein Drittel der Kosten*,
+      *die Hälfte von meinem Geld*.
+
+diagrams:
+  - caption:
+      en: >
+        Three bars, each cut into equal parts. The dark parts are *die
+        Hälfte* (1/2), *ein Drittel* (1/3) and *drei Viertel* (3/4).
+      fa: >
+        سه نوار که هر کدام به چند بخش برابر تقسیم شده است. بخش‌های تیره
+        *die Hälfte* (نصف)، *ein Drittel* (یک‌سوم) و *drei Viertel* (سه‌چهارم)
+        را نشان می‌دهند.
+      de: >
+        Drei Streifen, jeder in gleiche Teile geteilt. Die dunklen Teile sind
+        *die Hälfte* (1/2), *ein Drittel* (1/3) und *drei Viertel* (3/4).
+    svg: |
+      <svg viewBox="0 0 320 214">
+        <!-- one half -->
+        <text class="label" x="160" y="22" text-anchor="middle">die Hälfte = 1/2</text>
+        <rect class="object" x="20" y="32" width="140" height="30"/>
+        <rect class="surface" x="160" y="32" width="140" height="30"/>
+        <!-- one third -->
+        <text class="label" x="160" y="94" text-anchor="middle">ein Drittel = 1/3</text>
+        <rect class="object" x="20" y="104" width="93.3" height="30"/>
+        <rect class="surface" x="113.3" y="104" width="93.4" height="30"/>
+        <rect class="surface" x="206.7" y="104" width="93.3" height="30"/>
+        <!-- three quarters: the bar is drawn first, the dark quarters over it
+             with a small gap, so each quarter can be counted -->
+        <text class="label" x="160" y="166" text-anchor="middle">drei Viertel = 3/4</text>
+        <rect class="surface" x="20" y="176" width="280" height="30"/>
+        <rect class="object" x="20" y="176" width="68" height="30"/>
+        <rect class="object" x="92" y="176" width="66" height="30"/>
+        <rect class="object" x="162" y="176" width="68" height="30"/>
+      </svg>
+
+table:
+  columns:
+    - { en: Number, fa: عدد, de: Zahl }
+    - { en: Fraction, fa: کسر, de: Bruchzahl }
+    - { en: From, fa: ساخته از, de: Aus }
+    - { en: Example, fa: مثال, de: Beispiel }
+  rows:
+    - ["1/2", die Hälfte; halb, "–", die Hälfte der Kinder; eine halbe Stunde]
+    - ["1/3", das Drittel, dritt- + -el, ein Drittel der Kosten]
+    - ["1/4", das Viertel, viert- + -el, ein Viertel der Pizza]
+    - ["3/4", drei Viertel (Plural gleich), viert- + -el, drei Viertel der Wohnungen]
+    - ["1/5", das Fünftel, fünft- + -el, ein Fünftel der Gäste]
+    - ["1/8", das Achtel, acht- + -el, ein Achtel der Torte]
+    - ["1/10", das Zehntel, zehnt- + -el, ein Zehntel der Zeit]
+    - ["1/20", das Zwanzigstel, zwanzigst- + -el, ein Zwanzigstel der Teilnehmer]
+    - ["1/100", das Hundertstel, hundertst- + -el, ein Hundertstel der Strecke]
+    - ["1 1/2", eineinhalb; anderthalb, "–", eineinhalb Stunden]
+
+examples:
+  - de: Ein Drittel der Kosten zahlt die Firma.
+    en: The company pays a third of the costs.
+    fa: یک‌سوم هزینه‌ها را شرکت می‌پردازد.
+  - de: Die Hälfte der Kinder fährt mit dem Fahrrad zur Schule.
+    en: Half of the children cycle to school.
+    fa: نیمی از بچه‌ها با دوچرخه به مدرسه می‌روند.
+  - de: Ich habe nur ein Viertel der Pizza gegessen.
+    en: I only ate a quarter of the pizza.
+    fa: من فقط یک‌چهارم پیتزا را خوردم.
+  - de: Drei Viertel der Wohnungen in diesem Haus haben einen Balkon.
+    en: Three quarters of the flats in this building have a balcony.
+    fa: سه‌چهارم آپارتمان‌های این ساختمان بالکن دارند.
+  - de: Nur ein Zehntel der Gäste ist mit dem Auto gekommen.
+    en: Only a tenth of the guests came by car.
+    fa: فقط یک‌دهم مهمان‌ها با ماشین آمدند.
+  - de: Ich warte schon eine halbe Stunde auf den Bus.
+    en: I've been waiting for the bus for half an hour.
+    fa: نیم ساعت است که منتظر اتوبوسم.
+  - de: Wir bleiben ein halbes Jahr in Spanien.
+    en: We're staying in Spain for half a year.
+    fa: شش ماه در اسپانیا می‌مانیم.
+  - de: Ich brauche einen halben Liter Milch für den Kuchen.
+    en: I need half a litre of milk for the cake.
+    fa: برای کیک نیم لیتر شیر لازم دارم.
+  - de: Der Film dauert eineinhalb Stunden.
+    en: The film lasts an hour and a half.
+    fa: فیلم یک ساعت و نیم طول می‌کشد.
+  - de: Anderthalb Jahre habe ich in Wien gewohnt.
+    en: I lived in Vienna for a year and a half.
+    fa: یک سال و نیم در وین زندگی کردم.
+
+mistakes:
+  - wrong: Ein Drittes der Kosten zahlt die Firma.
+    right: Ein Drittel der Kosten zahlt die Firma.
+    why:
+      en: "A fraction is the ordinal stem plus *-el*: *dritt-* + *-el* = *Drittel*."
+      fa: "کسر از بن عدد ترتیبی و *-el* ساخته می‌شود: *dritt-* و *-el* می‌شود *Drittel*."
+      de: "Eine Bruchzahl ist die Ordinalzahl mit *-el*: *dritt-* + *-el* = *Drittel*."
+  - wrong: Ich warte schon eine halb Stunde.
+    right: Ich warte schon eine halbe Stunde.
+    why:
+      en: "*halb* is an adjective and takes the usual ending: *eine halbe Stunde*."
+      fa: "*halb* صفت است و پایانهٔ معمول صفت را می‌گیرد: *eine halbe Stunde*."
+      de: "*Halb* ist ein Adjektiv und hat die normale Endung: *eine halbe Stunde*."
+  - wrong: Die Halbe der Klasse ist krank.
+    right: Die Hälfte der Klasse ist krank.
+    why:
+      en: "The noun for one half is *die Hälfte*, with *ä*; *halb* is the adjective."
+      fa: "اسم «نصف» *die Hälfte* است، با *ä*؛ *halb* صفت است."
+      de: "Das Nomen für 1/2 ist *die Hälfte*, mit *ä*. *Halb* ist das Adjektiv."
+  - wrong: Wir haben ein drittel der Strecke geschafft.
+    right: Wir haben ein Drittel der Strecke geschafft.
+    why:
+      en: "A fraction before *der* or *von* is a noun, so it has a capital letter."
+      fa: "کسر پیش از *der* یا *von* اسم است، پس با حرف بزرگ نوشته می‌شود."
+      de: "Eine Bruchzahl vor *der* oder *von* ist ein Nomen. Man schreibt sie groß."
+  - wrong: Ein Hunderttel ist sehr wenig.
+    right: Ein Hundertstel ist sehr wenig.
+    why:
+      en: "From 20 on the ending is *-stel*: *Zwanzigstel*, *Hundertstel*."
+      fa: "از ۲۰ به بعد پایانه *-stel* است: *Zwanzigstel*، *Hundertstel*."
+      de: "Ab 20 heißt die Endung *-stel*: *Zwanzigstel*, *Hundertstel*."
+
+questions:
+  - id: q1
+    type: gap-fill
+    prompt: Ein ___ der Kosten zahlt die Firma.
+    options: [Dritte, Drittel, Drei]
+    answer: Drittel
+    explanation:
+      en: "A fraction is the ordinal stem plus *-el*: *ein Drittel* (a third)."
+      fa: "کسر از بن عدد ترتیبی و *-el* ساخته می‌شود: *ein Drittel* (یک‌سوم)."
+      de: "Eine Bruchzahl ist die Ordinalzahl mit *-el*: *ein Drittel*."
+  - id: q2
+    type: gap-fill
+    prompt: Ich warte schon eine ___ Stunde auf dich.
+    options: [Hälfte, halb, halbe]
+    answer: halbe
+    explanation:
+      en: "Before a noun *halb* is an adjective with an ending: *eine halbe Stunde*."
+      fa: "*halb* پیش از اسم صفت است و پایانه می‌گیرد: *eine halbe Stunde*."
+      de: "Vor einem Nomen ist *halb* ein Adjektiv mit Endung: *eine halbe Stunde*."
+  - id: q3
+    type: gap-fill
+    prompt: Die ___ der Kinder fährt mit dem Bus zur Schule.
+    options: [Hälfte, halbe, Halb]
+    answer: Hälfte
+    explanation:
+      en: "Before *der Kinder* a noun is needed: *die Hälfte*."
+      fa: "پیش از *der Kinder* به اسم نیاز است: *die Hälfte*."
+      de: "Vor *der Kinder* braucht man ein Nomen: *die Hälfte*."
+  - id: q4
+    type: gap-fill
+    prompt: Wir bleiben ein ___ Jahr in Spanien.
+    options: [halber, halbe, halbes]
+    answer: halbes
+    explanation:
+      en: "*das Jahr* is neuter; after *ein* the adjective ends in *-es*: *ein halbes Jahr*."
+      fa: "*das Jahr* خنثی است؛ صفت پس از *ein* پایانهٔ *-es* می‌گیرد: *ein halbes Jahr*."
+      de: "*Das Jahr* ist neutral. Nach *ein* hat das Adjektiv *-es*: *ein halbes Jahr*."
+  - id: q5
+    type: gap-fill
+    prompt: Zwei ___ der Wohnungen haben einen Balkon.
+    options: [Drittels, Drittel, Dritteln]
+    answer: Drittel
+    explanation:
+      en: "The plural of *das Drittel* is the same as the singular: *zwei Drittel*."
+      fa: "جمع *das Drittel* با مفردش یکی است: *zwei Drittel*."
+      de: "Der Plural von *das Drittel* ist gleich: *zwei Drittel*."
+  - id: q6
+    type: gap-fill
+    prompt: Nur ein ___ der Teilnehmer war unzufrieden.
+    options: [Zwanzigstel, Zwanzigtel, Zwanzigste]
+    answer: Zwanzigstel
+    explanation:
+      en: "From 20 on the ending is *-stel*: *ein Zwanzigstel*."
+      fa: "از ۲۰ به بعد پایانه *-stel* است: *ein Zwanzigstel*."
+      de: "Ab 20 heißt die Endung *-stel*: *ein Zwanzigstel*."
+  - id: q7
+    type: gap-fill
+    prompt: Ich brauche einen ___ Liter Milch.
+    options: [halbes, halben, halber]
+    answer: halben
+    explanation:
+      en: "*der Liter* in the *Akkusativ* after *einen*: the adjective ends in *-en*, *einen halben Liter*."
+      fa: "*der Liter* در حالت *Akkusativ* (حالت مفعولی) پس از *einen*: صفت *-en* می‌گیرد، *einen halben Liter*."
+      de: "*Der Liter* im Akkusativ nach *einen*: Das Adjektiv hat *-en*, *einen halben Liter*."
+  - id: q8
+    type: multiple-choice
+    prompt: Wie viel ist „drei Viertel“?
+    options: ["4/3", "1/4", "3/4"]
+    answer: "3/4"
+    explanation:
+      en: "*drei* is the number of parts, *Viertel* their size: three of four parts."
+      fa: "*drei* شمار بخش‌هاست و *Viertel* اندازهٔ هر بخش: سه بخش از چهار بخش."
+      de: "*Drei* sagt, wie viele Teile, *Viertel*, wie groß: drei von vier Teilen."
+  - id: q9
+    type: multiple-choice
+    prompt: "„Der Film dauert eineinhalb Stunden.“ Wie lange dauert der Film?"
+    options: [30 Minuten, 90 Minuten, 150 Minuten]
+    answer: 90 Minuten
+    explanation:
+      en: "*eineinhalb* is one and a half: one hour and thirty minutes."
+      fa: "*eineinhalb* یعنی یک و نیم: یک ساعت و سی دقیقه."
+      de: "*Eineinhalb* ist 1 1/2: eine Stunde und dreißig Minuten."
+  - id: q10
+    type: multiple-choice
+    prompt: "„Die Hälfte der Gäste ist schon da.“ Was bedeutet das?"
+    options: [Von zehn Gästen sind fünf schon da., Alle Gäste sind schon da., Von zehn Gästen sind zwei schon da.]
+    answer: Von zehn Gästen sind fünf schon da.
+    explanation:
+      en: "*die Hälfte* is one half: five of ten."
+      fa: "*die Hälfte* یعنی نصف: پنج از ده."
+      de: "*Die Hälfte* ist 1/2: fünf von zehn."
+  - id: q11
+    type: true-false
+    prompt: Drei Viertel der Studenten wohnen in der Stadt.
+    answer: true
+    explanation:
+      en: "The plural of *Viertel* has no ending: *drei Viertel*. The sentence is correct."
+      fa: "جمع *Viertel* پایانه نمی‌گیرد: *drei Viertel*. جمله درست است."
+      de: "Der Plural von *Viertel* hat keine Endung: *drei Viertel*. Der Satz ist richtig."
+  - id: q12
+    type: true-false
+    prompt: Ich habe eine halb Stunde gewartet.
+    answer: false
+    explanation:
+      en: "*halb* before a noun has an ending: *eine halbe Stunde*."
+      fa: "*halb* پیش از اسم پایانه می‌گیرد: *eine halbe Stunde*."
+      de: "*Halb* vor einem Nomen hat eine Endung: *eine halbe Stunde*."
+  - id: q13
+    type: true-false
+    prompt: Ein Fünftel der Kosten zahlt die Stadt.
+    answer: true
+    explanation:
+      en: "*fünft-* + *-el* = *Fünftel*, a neuter noun with a capital letter. The sentence is correct."
+      fa: "*fünft-* و *-el* می‌شود *Fünftel*، اسمی خنثی با حرف بزرگ. جمله درست است."
+      de: "*Fünft-* + *-el* = *Fünftel*, ein neutrales Nomen, groß geschrieben. Der Satz ist richtig."
+  - id: q14
+    type: true-false
+    prompt: Die Halbe der Klasse fährt mit dem Rad.
+    answer: false
+    explanation:
+      en: "The noun for one half is *die Hälfte*: *Die Hälfte der Klasse fährt mit dem Rad.*"
+      fa: "اسم «نصف» *die Hälfte* است: *Die Hälfte der Klasse fährt mit dem Rad.*"
+      de: "Das Nomen für 1/2 ist *die Hälfte*: *Die Hälfte der Klasse fährt mit dem Rad.*"
+  - id: q15
+    type: find-error
+    prompt: Ein Viertes der Schüler kommt zu Fuß.
+    answer: Viertes
+    explanation:
+      en: "A fraction ends in *-el*: *Ein Viertel der Schüler kommt zu Fuß.*"
+      fa: "کسر به *-el* ختم می‌شود: *Ein Viertel der Schüler kommt zu Fuß.*"
+      de: "Eine Bruchzahl endet auf *-el*: *Ein Viertel der Schüler kommt zu Fuß.*"
+  - id: q16
+    type: find-error
+    prompt: Wir haben nur einen halbes Tag Zeit.
+    answer: halbes
+    explanation:
+      en: "*der Tag* in the *Akkusativ* after *einen*: *einen halben Tag*."
+      fa: "*der Tag* در حالت *Akkusativ* پس از *einen*: *einen halben Tag*."
+      de: "*Der Tag* im Akkusativ nach *einen*: *einen halben Tag*."
+  - id: q17
+    type: find-error
+    prompt: Nur ein Hunderttel der Fahrgäste hat sich beschwert.
+    answer: Hunderttel
+    explanation:
+      en: "From 20 on the ending is *-stel*: *ein Hundertstel*."
+      fa: "از ۲۰ به بعد پایانه *-stel* است: *ein Hundertstel*."
+      de: "Ab 20 heißt die Endung *-stel*: *ein Hundertstel*."
+  - id: q18
+    type: typed-gap-fill
+    prompt: Wir haben schon ___ (1/3) der Arbeit geschafft.
+    answers: [ein Drittel]
+    explanation:
+      en: "*dritt-* + *-el*, a neuter noun: *ein Drittel der Arbeit*."
+      fa: "*dritt-* و *-el*، اسمی خنثی: *ein Drittel der Arbeit*."
+      de: "*Dritt-* + *-el*, ein neutrales Nomen: *ein Drittel der Arbeit*."
+  - id: q19
+    type: typed-gap-fill
+    prompt: Ich warte seit einer ___ (halb) Stunde.
+    answers: [halben]
+    explanation:
+      en: "After *seit* comes the *Dativ*; after *einer* the adjective ends in *-en*: *seit einer halben Stunde*."
+      fa: "پس از *seit* حالت *Dativ* (حالت مفعول باواسطه) می‌آید؛ صفت پس از *einer* پایانهٔ *-en* می‌گیرد: *seit einer halben Stunde*."
+      de: "Nach *seit* kommt der Dativ. Nach *einer* hat das Adjektiv *-en*: *seit einer halben Stunde*."
+  - id: q20
+    type: typed-gap-fill
+    prompt: Die ___ (1/2) der Leute war schon im Urlaub.
+    answers: [Hälfte]
+    explanation:
+      en: "After *die* and before *der Leute* comes the noun: *die Hälfte*."
+      fa: "پس از *die* و پیش از *der Leute* اسم می‌آید: *die Hälfte*."
+      de: "Nach *die* und vor *der Leute* steht das Nomen: *die Hälfte*."
+  - id: q21
+    type: typed-gap-fill
+    prompt: Drei ___ (das Viertel) der Wohnungen sind schon vermietet.
+    answers: [Viertel]
+    explanation:
+      en: "The plural of *das Viertel* is the same as the singular: *drei Viertel*."
+      fa: "جمع *das Viertel* با مفردش یکی است: *drei Viertel*."
+      de: "Der Plural von *das Viertel* ist gleich: *drei Viertel*."
+  - id: q22
+    type: typed-gap-fill
+    prompt: Der Flug dauert ___ (1 1/2) Stunden.
+    answers: [eineinhalb, anderthalb, einundeinhalb]
+    explanation:
+      en: "One and a half is *eineinhalb* or *anderthalb*, with no ending."
+      fa: "«یک و نیم» *eineinhalb* یا *anderthalb* است و پایانه نمی‌گیرد."
+      de: "1 1/2 heißt *eineinhalb* oder *anderthalb*, ohne Endung."
+  - id: q23
+    type: word-order
+    answers:
+      - [ein Drittel, der Kosten, zahlt, die Firma]
+      - [die Firma, zahlt, ein Drittel, der Kosten]
+    explanation:
+      en: "The verb is in position 2; *ein Drittel der Kosten* is one part of the sentence and stays together."
+      fa: "فعل در جایگاه دوم است؛ *ein Drittel der Kosten* یک جزء جمله است و جدا نمی‌شود."
+      de: "Das Verb steht auf Position 2. *Ein Drittel der Kosten* ist ein Satzteil und bleibt zusammen."
+  - id: q24
+    type: matching
+    answer:
+      - [die Hälfte, "1/2"]
+      - [ein Drittel, "1/3"]
+      - [ein Viertel, "1/4"]
+      - [ein Zehntel, "1/10"]
+    explanation:
+      en: "*die Hälfte* is special; the others are the ordinal stem plus *-el*."
+      fa: "*die Hälfte* استثناست؛ بقیه از بن عدد ترتیبی و *-el* ساخته می‌شوند."
+      de: "*Die Hälfte* ist besonders. Die anderen sind die Ordinalzahl mit *-el*."
+
+review:
+  reviewer: an independent AI agent (fresh Claude Opus 5.5 subagent, blind pass on
+    the review sheet only; q22 key widened to its answer einundeinhalb and
+    answered again by a second fresh subagent; not a person)
+  date: 2026-11-28
+  pool: 15f7c133fb872633

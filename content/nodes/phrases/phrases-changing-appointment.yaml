@@ -213,7 +213,7 @@ questions:
   - id: q11
     type: typed-gap-fill
     prompt: Wegen ___ (der Streik) kann ich morgen leider nicht kommen.
-    answers: [des Streiks, des Streikes, dem Streik]
+    answers: [des Streiks, des Streikes]
     explanation:
       en: In writing, *wegen* takes the genitive, *des Streiks*. The dative *dem Streik* is common when speaking.
       fa: "در نوشتار پس از *wegen* حالت *Genitiv* می‌آید: *des Streiks*. در گفتار حالت *Dativ*، یعنی *dem Streik*، هم رایج است."
@@ -301,6 +301,7 @@ questions:
       de: Der Satz heißt *Vielen Dank für Ihr Verständnis.*
 
 review:
-  reviewer: an independent AI agent (two fresh subagents, blind to the key)
+  reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+    only; 20, then 1 question)
   date: 2026-11-28
-  pool: 5781af830ff8c988
+  pool: 57241cae8aa9098e
