@@ -243,6 +243,10 @@ test.each([
   ['Wir haben vergeblich auf den Bus gewartet.', 'Wir haben verrgeeplich auf den Bus gewartet.'],
   // #111: "Abschieds" read as "ab-skids".
   ['Wir planen eine Abschiedsparty.', 'Wir planen eine Abschieds-Party.'],
+  // #120: "Westend" read as "Westen-t", "Toaster" with two vowels, "Kapitän" stressed on "Ka".
+  ['Ich wohne im Westend.', 'Ich wohne im West-end.'],
+  ['Der Toaster ist kaputt.', 'Der Tohster ist kaputt.'],
+  ['Hier spricht Ihr Kapitän.', 'Hier spricht Ihr Kappi-tän.'],
 ])('a word the voice misreads in "%s" is respelt for the voice', (written, spoken) => {
   expect(speakable(written)).toBe(spoken)
 })
