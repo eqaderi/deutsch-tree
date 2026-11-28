@@ -283,6 +283,10 @@ test.each([
   ['Die Kostüme sind bunt.', 'Die Koss-tüme sind bunt.'],
   ['Meine Hobbys sind Lesen und Kochen.', 'Meine Hobbis sind Lesen und Kochen.'],
   ['Antworten Sie möglichst schnell.', 'Antworten Sie möhklichßt schnell.'],
+  // #123: English loanwords read as German, and a long e in "-erinnen".
+  ['Ich rufe bei der Hotline an.', 'Ich rufe bei der Hottlein an.'],
+  ['Ich habe ein Abo beim Streamingdienst.', 'Ich habe ein Abo beim Striemingdienst.'],
+  ['Alle Mitarbeiterinnen sind im Gespräch.', 'Alle Mitarbeiterrinnen sind im Gespräch.'],
 ])('a word the voice misreads in "%s" is respelt for the voice', (written, spoken) => {
   expect(speakable(written)).toBe(spoken)
 })
