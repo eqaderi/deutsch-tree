@@ -814,7 +814,7 @@ Each of these is a decision the word lists do not make. Tell me which ones to ch
 The corrections are one file, `content/vocabulary/scope-corrections.yaml`; each has its reason there.
 
 - 24 stems renamed to full words, 11 stems and 15 second spellings joined with their word, 29 entries with a preposition or with *sein* joined with their word (see 3, 4 and 5).
-- 14 headwords printed with brackets, slashes or dots brought to a plain form: *bio(logisch)* to *biologisch*, *nah(e)* to *nah*, *Schreck(en)* to *Schreck*, *Chat(room)* to *Chat*, *auf jeden/keinen Fall* to *auf jeden Fall*, *Speise-/-speise* to *die Speise*, *Europäische Parlament* to *Europäisches Parlament*, *Auszubildender* to *der/die Auszubildende*, *Hinweise* to *der Hinweis*.
+- 13 headwords printed with brackets, slashes or dots brought to a plain form: *bio(logisch)* to *biologisch*, *nah(e)* to *nah*, *Schreck(en)* to *Schreck*, *Chat(room)* to *Chat*, *auf jeden/keinen Fall* to *auf jeden Fall*, *Speise-/-speise* to *die Speise*, *Auszubildender* to *der/die Auszubildende*, *Hinweise* to *der Hinweis*.
 - *da(r)* is a word-building part (the first part of *dafür*, *darauf*), not a word.
 - *Zeugin* is the feminine form of *Zeuge*; the extraction had it under *Zeug*.
 - The region marks: the merged list called a word "not used in Germany" as soon as one of its rows had a mark. Now a word is regional only if it is in the B1 list alone and every row of it has a mark without Germany. That brought back *kosten*, *schlecht*, *Ferien*, *Geldbörse* and *Pension*.

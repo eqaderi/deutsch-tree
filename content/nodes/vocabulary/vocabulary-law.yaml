@@ -1,33 +1,301 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-law
 kind: vocabulary
 level: B1
 chapter: b1-words-society
 order: 2
-status: coming-soon
+status: published
 title:
   en: "Law and justice"
   fa: "قانون و عدالت"
   de: "Recht und Gerechtigkeit"
+attemptSize: 15
 words:
   - word: Gesetz
+    class: noun
+    article: das
+    plural: Gesetze
+    level: B1
+    meaning:
+      en: law (one rule made by parliament)
+      fa: قانون
+    definition: eine feste Regel, die das Parlament beschließt und an die sich alle halten müssen
+    example:
+      de: Nach dem neuen Gesetz darf man im Restaurant nicht mehr rauchen.
+      en: Under the new law you may no longer smoke in restaurants.
+      fa: طبق قانون تازه دیگر نمی‌توان در رستوران سیگار کشید.
+
+  # Recht is taught as "a right"; the law as one rule is Gesetz.
   - word: Recht
+    class: noun
+    article: das
+    plural: Rechte
+    level: B1
+    meaning:
+      en: right (what a person may do or have by law)
+      fa: حق
+    definition: das, was man tun darf oder bekommen kann, weil die Regeln des Staates es erlauben
+    example:
+      de: Jedes Kind hat das Recht, in die Schule zu gehen.
+      en: Every child has the right to go to school.
+      fa: هر کودکی حق دارد به مدرسه برود.
+    alsoAccepted: [der Anspruch, die Berechtigung]
+
   - word: rechtlich
+    class: adjective
+    level: B1
+    meaning:
+      en: legal (concerning the law, as in a legal question)
+      fa: حقوقی (مربوط به مسائل حقوقی)
+    definition: so, dass es um Fragen geht, die Anwälte und Richter beantworten
+    example:
+      de: Bei rechtlichen Fragen hilft Ihnen die Beratungsstelle.
+      en: The advice centre will help you with legal questions.
+      fa: مرکز مشاوره در پرسش‌های حقوقی به شما کمک می‌کند.
+    alsoAccepted: [juristisch]
+
   - word: Richter
+    class: noun
+    article: der
+    plural: Richter
+    level: B1
+    meaning:
+      en: judge
+      fa: قاضی
+    definition: die Person, die im Gericht entscheidet, ob jemand schuldig ist
+    example:
+      de: Die Richterin hat lange mit den Zeugen gesprochen.
+      en: The judge spoke with the witnesses for a long time.
+      fa: قاضی مدت زیادی با شاهدان صحبت کرد.
+    alsoAccepted: [die Richterin]
+
   - word: Anwalt
+    class: noun
+    article: der
+    plural: Anwälte
+    level: B1
+    meaning:
+      en: lawyer
+      fa: وکیل
+    definition: eine Person, die Jura studiert hat und anderen Menschen vor Gericht oder bei einem Streit hilft
+    example:
+      de: Ich habe einen Anwalt gefragt, ob mein Vermieter das darf.
+      en: I asked a lawyer whether my landlord is allowed to do that.
+      fa: از وکیلی پرسیدم که آیا صاحب‌خانه‌ام اجازهٔ چنین کاری را دارد.
+    alsoAccepted: [die Anwältin, der Rechtsanwalt, die Rechtsanwältin]
+
   - word: Prozess
+    class: noun
+    article: der
+    plural: Prozesse
+    level: B1
+    meaning:
+      en: trial (a case in court)
+      fa: محاکمه، دادرسی
+    definition: wenn ein Gericht einen Fall prüft und am Ende entscheidet
+    example:
+      de: Der Prozess gegen die beiden Männer beginnt im Mai.
+      en: The trial of the two men begins in May.
+      fa: محاکمهٔ آن دو مرد در ماه مه آغاز می‌شود.
+    alsoAccepted: [das Gerichtsverfahren, das Verfahren, die Gerichtsverhandlung, die Verhandlung]
+
   - word: Urteil
+    class: noun
+    article: das
+    plural: Urteile
+    level: B1
+    meaning:
+      en: verdict, judgement (of a court)
+      fa: حکم دادگاه، رأی دادگاه
+    definition: was der Richter am Ende entscheidet, zum Beispiel wie hoch die Strafe ist
+    example:
+      de: Das Urteil kommt erst nächste Woche.
+      en: The verdict won't come until next week.
+      fa: حکم دادگاه تازه هفتهٔ آینده صادر می‌شود.
+
+  # verurteilen is what a court does; bestrafen is any punishment, also by parents or a teacher.
+    alsoAccepted: [der Urteilsspruch, der Richterspruch]
   - word: verurteilen
+    class: verb
+    level: B1
+    meaning:
+      en: to sentence, to convict (in court)
+      fa: محکوم کردن (در دادگاه)
+    definition: als Richter entscheiden, dass jemand schuldig ist und eine Strafe bekommt
+    example:
+      de: Das Gericht hat den Mann zu zwei Jahren Gefängnis verurteilt.
+      en: The court sentenced the man to two years in prison.
+      fa: دادگاه آن مرد را به دو سال زندان محکوم کرد.
+    tooCloseTo: [bestrafen]
+
   - word: Strafe
+    class: noun
+    article: die
+    plural: Strafen
+    level: B1
+    meaning:
+      en: punishment, penalty
+      fa: مجازات، کیفر
+    definition: was jemand bekommt, wenn er etwas Verbotenes getan hat, zum Beispiel Gefängnis oder Geld bezahlen
+    example:
+      de: Wer zu schnell fährt, muss eine Strafe bezahlen.
+      en: Anyone who drives too fast has to pay a fine.
+      fa: هر کس با سرعت زیاد رانندگی کند، باید جریمه بپردازد.
+    alsoAccepted: [die Bestrafung]
+
   - word: bestrafen
+    class: verb
+    level: B1
+    meaning:
+      en: to punish
+      fa: مجازات کردن، تنبیه کردن
+    definition: jemandem etwas Unangenehmes geben, weil er etwas Falsches oder Verbotenes getan hat
+    example:
+      de: Die Lehrerin bestraft die Kinder nie, wenn sie zu spät kommen.
+      en: The teacher never punishes the children when they arrive late.
+      fa: معلم هیچ‌وقت بچه‌ها را به خاطر دیر آمدن تنبیه نمی‌کند.
+    alsoAccepted: [strafen]
+    tooCloseTo: [verurteilen]
+
   - word: strafbar
+    class: adjective
+    level: B1
+    meaning:
+      en: punishable (by law)
+      fa: قابل مجازات (طبق قانون)
+    definition: so, dass man dafür nach dem Gesetz eine Strafe bekommen kann
+    example:
+      de: Es ist strafbar, ohne Führerschein Auto zu fahren.
+      en: Driving a car without a licence is a criminal offence.
+      fa: رانندگی بدون گواهی‌نامه جرم است.
+    tooCloseTo: [illegal]
+
   - word: schuldig
+    class: adjective
+    level: B1
+    meaning:
+      en: guilty
+      fa: مقصر، گناهکار
+    definition: so, dass man etwas Verbotenes getan hat und dafür verantwortlich ist
+    example:
+      de: Der Richter glaubt nicht, dass die Frau schuldig ist.
+      en: The judge does not believe that the woman is guilty.
+      fa: قاضی باور ندارد که آن زن گناهکار است.
+
   - word: illegal
+    class: adjective
+    level: B1
+    meaning:
+      en: illegal
+      fa: غیرقانونی
+    definition: so, dass es das Gesetz verbietet
+    example:
+      de: Es ist illegal, Musik aus dem Internet zu verkaufen, die einem nicht gehört.
+      en: It is illegal to sell music from the internet that doesn't belong to you.
+      fa: فروختن موسیقی‌ای از اینترنت که مال شما نیست، غیرقانونی است.
+    alsoAccepted: [ungesetzlich, rechtswidrig, gesetzwidrig, verboten]
+    tooCloseTo: [strafbar]
+
   - word: gerecht
+    class: adjective
+    level: B1
+    meaning:
+      en: fair, just
+      fa: عادلانه، منصفانه
+    definition: so, dass jeder das bekommt, was richtig für ihn ist, und niemand Nachteile hat
+    example:
+      de: Ich finde es nicht gerecht, dass mein Bruder mehr Taschengeld bekommt.
+      en: I don't think it's fair that my brother gets more pocket money.
+      fa: به نظرم عادلانه نیست که برادرم پول توجیبی بیشتری می‌گیرد.
+    alsoAccepted: [fair]
+    tooCloseTo: [gleichberechtigt]
+
   - word: gleichberechtigt
+    class: adjective
+    level: B1
+    meaning:
+      en: having equal rights
+      fa: برابرحقوق، دارای حقوق برابر
+    definition: so, dass man dieselben Rechte hat wie die anderen
+    example:
+      de: In unserer Familie sind Mann und Frau gleichberechtigt.
+      en: In our family husband and wife have equal rights.
+      fa: در خانوادهٔ ما زن و شوهر حقوق برابر دارند.
+    tooCloseTo: [gerecht]
+
   - word: Freiheit
+    class: noun
+    article: die
+    plural: Freiheiten
+    level: B1
+    meaning:
+      en: freedom
+      fa: آزادی
+    definition: wenn man selbst entscheiden und tun kann, was man will, ohne dass einen jemand daran hindert
+    example:
+      de: Für viele junge Leute bedeutet ein Auto Freiheit.
+      en: For many young people a car means freedom.
+      fa: برای بسیاری از جوان‌ها ماشین یعنی آزادی.
+
   - word: befreit
+    class: adjective
+    level: B1
+    meaning:
+      en: exempt, excused (from a duty or a fee)
+      fa: معاف
+    definition: so, dass man etwas nicht tun oder nicht bezahlen muss, was die anderen tun oder bezahlen müssen
+    example:
+      de: Kinder unter sechs Jahren sind vom Eintritt befreit.
+      en: Children under six are exempt from the entrance fee.
+      fa: کودکان زیر شش سال از پرداخت ورودیه معاف‌اند.
+    alsoAccepted: [freigestellt, entbunden]
+
   - word: Gewissen
+    class: noun
+    article: das
+    plural: Gewissen
+    level: B1
+    meaning:
+      en: conscience
+      fa: وجدان
+    definition: das Gefühl in einem Menschen, das ihm sagt, was gut und was schlecht ist
+    example:
+      de: Nach dem Streit hatte ich ein schlechtes Gewissen.
+      en: After the argument I had a guilty conscience.
+      fa: بعد از آن دعوا عذاب وجدان داشتم.
+
   - word: Beweis
+    class: noun
+    article: der
+    plural: Beweise
+    level: B1
+    meaning:
+      en: proof, evidence
+      fa: مدرک، دلیل (برای اثبات)
+    definition: etwas, das zeigt, dass eine Sache wirklich wahr ist
+    example:
+      de: Die Polizei hat keine Beweise gegen ihn gefunden.
+      en: The police found no evidence against him.
+      fa: پلیس هیچ مدرکی علیه او پیدا نکرد.
+    alsoAccepted: [das Beweismittel, der Nachweis]
+
   - word: beweisen
+    class: verb
+    level: B1
+    meaning:
+      en: to prove
+      fa: ثابت کردن، اثبات کردن
+    definition: zeigen, dass etwas sicher wahr ist
+    example:
+      de: Können Sie beweisen, dass Sie an diesem Abend zu Hause waren?
+      en: Can you prove that you were at home that evening?
+      fa: می‌توانید ثابت کنید که آن شب در خانه بودید؟
+    alsoAccepted: [nachweisen]
+
+review:
+  reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+    sheets only: all 120 questions, then the 39 changed after the first one's
+    answers and objections; not people)"
+  date: 2026-11-28
+  pool: c285032013267908
