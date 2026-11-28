@@ -161,7 +161,12 @@ questions:
   - id: q5
     type: multiple-choice
     prompt: "„Wenn ich das gewusst hätte, wäre ich gekommen.“ Was stimmt?"
-    options: ["Ich habe es gewusst und bin gekommen.", "Ich habe es nicht gewusst und bin nicht gekommen.", "Ich weiß es jetzt und komme."]
+    options:
+      [
+        "Ich habe es gewusst und bin gekommen.",
+        "Ich habe es nicht gewusst und bin nicht gekommen.",
+        "Ich weiß es jetzt und komme.",
+      ]
     answer: Ich habe es nicht gewusst und bin nicht gekommen.
     explanation:
       en: "The *Konjunktiv II* in the past says what did not happen: I did not know, and I did not come."
@@ -170,7 +175,12 @@ questions:
   - id: q6
     type: multiple-choice
     prompt: "„Wäre ich bloß zu Hause geblieben!“ Was stimmt?"
-    options: ["Ich möchte morgen zu Hause bleiben.", "Ich bin zu Hause geblieben, und das war gut.", "Ich bin nicht zu Hause geblieben, und das war ein Fehler."]
+    options:
+      [
+        "Ich möchte morgen zu Hause bleiben.",
+        "Ich bin zu Hause geblieben, und das war gut.",
+        "Ich bin nicht zu Hause geblieben, und das war ein Fehler.",
+      ]
     answer: Ich bin nicht zu Hause geblieben, und das war ein Fehler.
     explanation:
       en: "A wish about the past: I went out, and now I regret it."
@@ -188,7 +198,12 @@ questions:
   - id: q8
     type: multiple-choice
     prompt: Welcher Satz spricht über die Vergangenheit?
-    options: ["Wenn ich Zeit hätte, würde ich dich besuchen.", "Wenn ich Zeit habe, besuche ich dich.", "Wenn ich Zeit gehabt hätte, hätte ich dich besucht."]
+    options:
+      [
+        "Wenn ich Zeit hätte, würde ich dich besuchen.",
+        "Wenn ich Zeit habe, besuche ich dich.",
+        "Wenn ich Zeit gehabt hätte, hätte ich dich besucht.",
+      ]
     answer: Wenn ich Zeit gehabt hätte, hätte ich dich besucht.
     explanation:
       en: "*Hätte* + past participle (*gehabt*, *besucht*) is the past."

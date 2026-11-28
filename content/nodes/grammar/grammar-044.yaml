@@ -53,7 +53,11 @@ explanations:
 table:
   columns:
     - { en: "Now: *Konjunktiv II*", fa: "اکنون: *Konjunktiv II*", de: "Jetzt: Konjunktiv II" }
-    - { en: "Earlier: *hätte* / *wäre* + *Partizip II*", fa: "پیش‌تر: *hätte* / *wäre* با *Partizip II*", de: "Vorher: *hätte* / *wäre* + Partizip II" }
+    - {
+        en: "Earlier: *hätte* / *wäre* + *Partizip II*",
+        fa: "پیش‌تر: *hätte* / *wäre* با *Partizip II*",
+        de: "Vorher: *hätte* / *wäre* + Partizip II",
+      }
   rows:
     - ["Er tut so, als ob er krank wäre.", "Er tut so, als ob er krank gewesen wäre."]
     - ["Du siehst aus, als ob du müde wärst.", "Du siehst aus, als ob du nicht geschlafen hättest."]
@@ -109,7 +113,7 @@ mistakes:
   - wrong: Du siehst aus, wie ob du müde wärst.
     right: Du siehst aus, als ob du müde wärst.
     why:
-      en: "\"As if\" is *als ob*, never *wie ob*."
+      en: '"As if" is *als ob*, never *wie ob*.'
       fa: "«انگار» در آلمانی *als ob* است، نه *wie ob*."
       de: "Es heißt immer *als ob*, nie *wie ob*."
 

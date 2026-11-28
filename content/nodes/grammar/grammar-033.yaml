@@ -119,7 +119,12 @@ questions:
   - id: q1
     type: multiple-choice
     prompt: "Das neue Restaurant soll sehr gut sein. Was heißt das?"
-    options: ["Der Sprecher weiß sicher, dass es sehr gut ist.", "Man sagt, dass es sehr gut ist.", "Der Koch möchte gut kochen."]
+    options:
+      [
+        "Der Sprecher weiß sicher, dass es sehr gut ist.",
+        "Man sagt, dass es sehr gut ist.",
+        "Der Koch möchte gut kochen.",
+      ]
     answer: Man sagt, dass es sehr gut ist.
     explanation:
       en: "*Soll … sein* passes on what other people say."
@@ -128,7 +133,12 @@ questions:
   - id: q2
     type: multiple-choice
     prompt: "Herr Weber soll sehr reich sein. Was heißt das?"
-    options: ["Herr Weber möchte reich werden.", "Herr Weber muss viel arbeiten.", "Die Leute sagen, dass Herr Weber sehr reich ist."]
+    options:
+      [
+        "Herr Weber möchte reich werden.",
+        "Herr Weber muss viel arbeiten.",
+        "Die Leute sagen, dass Herr Weber sehr reich ist.",
+      ]
     answer: Die Leute sagen, dass Herr Weber sehr reich ist.
     explanation:
       en: "*Soll … sein*: a rumour. The speaker heard it from others."
@@ -146,7 +156,12 @@ questions:
   - id: q4
     type: multiple-choice
     prompt: "Tom ist noch nicht da. Er wird wohl im Stau stehen. Was heißt das?"
-    options: ["Tom hat gesagt, dass er im Stau steht.", "Der Sprecher glaubt, dass Tom jetzt im Stau steht.", "Tom wird morgen im Stau stehen."]
+    options:
+      [
+        "Tom hat gesagt, dass er im Stau steht.",
+        "Der Sprecher glaubt, dass Tom jetzt im Stau steht.",
+        "Tom wird morgen im Stau stehen.",
+      ]
     answer: Der Sprecher glaubt, dass Tom jetzt im Stau steht.
     explanation:
       en: "*Wird wohl* + infinitive is an assumption about now, not a plan for later."
@@ -164,7 +179,8 @@ questions:
   - id: q6
     type: multiple-choice
     prompt: "Du sollst sofort zum Chef kommen. Was heißt das hier?"
-    options: ["Der Chef möchte, dass du sofort kommst.", "Man sagt, dass du beim Chef bist.", "Vielleicht kommst du zum Chef."]
+    options:
+      ["Der Chef möchte, dass du sofort kommst.", "Man sagt, dass du beim Chef bist.", "Vielleicht kommst du zum Chef."]
     answer: Der Chef möchte, dass du sofort kommst.
     explanation:
       en: "Here *sollen* passes on an instruction: the boss wants you to come."
@@ -173,7 +189,12 @@ questions:
   - id: q7
     type: multiple-choice
     prompt: "Ich habe gehört, dass das Museum montags geschlossen ist. Welcher Satz bedeutet dasselbe?"
-    options: [Das Museum kann montags geschlossen sein., Das Museum wird montags wohl geschlossen sein., Das Museum soll montags geschlossen sein.]
+    options:
+      [
+        Das Museum kann montags geschlossen sein.,
+        Das Museum wird montags wohl geschlossen sein.,
+        Das Museum soll montags geschlossen sein.,
+      ]
     answer: Das Museum soll montags geschlossen sein.
     explanation:
       en: "*Ich habe gehört* = *soll*: you pass on what you heard."
@@ -182,7 +203,12 @@ questions:
   - id: q8
     type: multiple-choice
     prompt: "Es klingelt. „Das wird der Paketbote sein.“ Was meint der Sprecher?"
-    options: ["Er glaubt, dass der Paketbote an der Tür ist.", "Der Paketbote kommt nächste Woche.", "Der Paketbote hat ihm gesagt, dass er kommt."]
+    options:
+      [
+        "Er glaubt, dass der Paketbote an der Tür ist.",
+        "Der Paketbote kommt nächste Woche.",
+        "Der Paketbote hat ihm gesagt, dass er kommt.",
+      ]
     answer: Er glaubt, dass der Paketbote an der Tür ist.
     explanation:
       en: "*Das wird … sein* is an assumption about now: he thinks it is the delivery man."
@@ -191,7 +217,12 @@ questions:
   - id: q9
     type: multiple-choice
     prompt: "Maria ist heute nicht im Kurs. Sie kann krank sein. Was weiß der Sprecher?"
-    options: ["Maria hat ihm gesagt, dass sie krank ist.", "Er weiß es nicht. Es ist nur möglich.", "Er weiß sicher, dass Maria krank ist."]
+    options:
+      [
+        "Maria hat ihm gesagt, dass sie krank ist.",
+        "Er weiß es nicht. Es ist nur möglich.",
+        "Er weiß sicher, dass Maria krank ist.",
+      ]
     answer: Er weiß es nicht. Es ist nur möglich.
     explanation:
       en: "*Kann … sein* is only a possibility; the speaker does not know."

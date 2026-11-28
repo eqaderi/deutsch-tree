@@ -1037,11 +1037,7 @@ changes:
       plural: "-en",
       reason: 'the marker "-" would give "die Bundespräsident"; the plural is "Bundespräsidenten"',
     }
-  - {
-      word: Friede,
-      plural: sg,
-      reason: 'the marker "-" would give "die Friede"; peace has no plural in use',
-    }
+  - { word: Friede, plural: sg, reason: 'the marker "-" would give "die Friede"; peace has no plural in use' }
   # 104: markers of the B1 list that give no plural in use.
   - {
       word: Fasching,

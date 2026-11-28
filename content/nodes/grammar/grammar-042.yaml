@@ -185,7 +185,8 @@ questions:
   - id: q8
     type: multiple-choice
     prompt: "Ich kann nicht Gitarre spielen. Welcher Wunsch passt?"
-    options: [Ich konnte doch Gitarre spielen!, Wenn ich doch Gitarre spielen könnte!, Wenn ich doch Gitarre spielen kann!]
+    options:
+      [Ich konnte doch Gitarre spielen!, Wenn ich doch Gitarre spielen könnte!, Wenn ich doch Gitarre spielen kann!]
     answer: Wenn ich doch Gitarre spielen könnte!
     explanation:
       en: "The wish needs the *Konjunktiv II* *könnte* at the end of the *wenn* clause."

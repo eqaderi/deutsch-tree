@@ -180,7 +180,12 @@ questions:
   - id: q6
     type: multiple-choice
     prompt: "„Das Paket müsste morgen ankommen.“ Was heißt das?"
-    options: ["Das Paket ist schon angekommen.", "Der Sprecher erwartet, dass das Paket morgen ankommt.", "Das Paket darf morgen nicht ankommen."]
+    options:
+      [
+        "Das Paket ist schon angekommen.",
+        "Der Sprecher erwartet, dass das Paket morgen ankommt.",
+        "Das Paket darf morgen nicht ankommen.",
+      ]
     answer: Der Sprecher erwartet, dass das Paket morgen ankommt.
     explanation:
       en: "*Müsste* here is what the speaker expects: it should arrive tomorrow."

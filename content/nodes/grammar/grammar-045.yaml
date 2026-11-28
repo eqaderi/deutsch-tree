@@ -167,7 +167,12 @@ questions:
   - id: q5
     type: multiple-choice
     prompt: "Herr Kahn: „Ich war gestern krank.“ Wie gibt man das weiter?"
-    options: ["Herr Kahn sagt, dass ich gestern krank war.", "Herr Kahn sagt, dass er war gestern krank.", "Herr Kahn sagt, dass er gestern krank war."]
+    options:
+      [
+        "Herr Kahn sagt, dass ich gestern krank war.",
+        "Herr Kahn sagt, dass er war gestern krank.",
+        "Herr Kahn sagt, dass er gestern krank war.",
+      ]
     answer: Herr Kahn sagt, dass er gestern krank war.
     explanation:
       en: "*Ich* becomes *er*, the verb goes to the end, and the tense stays: *dass er gestern krank war*."
@@ -176,7 +181,12 @@ questions:
   - id: q6
     type: multiple-choice
     prompt: "Die Kinder: „Wir haben Hunger.“ Wie gibt man das weiter?"
-    options: ["Die Kinder sagen, dass sie Hunger haben.", "Die Kinder sagen, dass wir Hunger haben.", "Die Kinder sagen, dass sie Hunger hat."]
+    options:
+      [
+        "Die Kinder sagen, dass sie Hunger haben.",
+        "Die Kinder sagen, dass wir Hunger haben.",
+        "Die Kinder sagen, dass sie Hunger hat.",
+      ]
     answer: Die Kinder sagen, dass sie Hunger haben.
     explanation:
       en: "The children's *wir* becomes *sie* (plural), with *haben*."
@@ -185,7 +195,12 @@ questions:
   - id: q7
     type: multiple-choice
     prompt: "Sara: „Ich ziehe nach Hamburg um.“ Wie gibt man das weiter?"
-    options: ["Sara erzählt, dass sie zieht nach Hamburg um.", "Sara erzählt, dass sie nach Hamburg umzieht.", "Sara erzählt, dass sie nach Hamburg zieht um."]
+    options:
+      [
+        "Sara erzählt, dass sie zieht nach Hamburg um.",
+        "Sara erzählt, dass sie nach Hamburg umzieht.",
+        "Sara erzählt, dass sie nach Hamburg zieht um.",
+      ]
     answer: Sara erzählt, dass sie nach Hamburg umzieht.
     explanation:
       en: "At the end of the *dass* clause the separable verb is one word: *umzieht*."
@@ -194,7 +209,12 @@ questions:
   - id: q8
     type: multiple-choice
     prompt: "Paul zu Maria: „Du siehst müde aus.“ Was sagt Maria später?"
-    options: ["Paul hat gesagt, dass ich müde aussehe.", "Paul hat gesagt, dass du müde aussiehst.", "Paul hat gesagt, dass er müde aussieht."]
+    options:
+      [
+        "Paul hat gesagt, dass ich müde aussehe.",
+        "Paul hat gesagt, dass du müde aussiehst.",
+        "Paul hat gesagt, dass er müde aussieht.",
+      ]
     answer: Paul hat gesagt, dass ich müde aussehe.
     explanation:
       en: "Paul's *du* meant Maria, so Maria passes it on with *ich*."

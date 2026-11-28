@@ -61,7 +61,11 @@ explanations:
 table:
   columns:
     - { en: "Real: it can happen", fa: "شرط واقعی: ممکن است پیش بیاید", de: "Real: Es kann passieren" }
-    - { en: "Unreal: it is not so (*Konjunktiv II*)", fa: "شرط غیرواقعی: چنین نیست (*Konjunktiv II*)", de: "Irreal: Es ist nicht so (Konjunktiv II)" }
+    - {
+        en: "Unreal: it is not so (*Konjunktiv II*)",
+        fa: "شرط غیرواقعی: چنین نیست (*Konjunktiv II*)",
+        de: "Irreal: Es ist nicht so (Konjunktiv II)",
+      }
   rows:
     - ["Wenn ich Zeit habe, komme ich mit.", "Wenn ich Zeit hätte, würde ich mitkommen."]
     - ["Wenn das Wetter schön ist, gehen wir schwimmen.", "Wenn das Wetter schön wäre, würden wir schwimmen gehen."]
@@ -185,7 +189,12 @@ questions:
   - id: q7
     type: multiple-choice
     prompt: Welcher Satz ist eine irreale Bedingung?
-    options: ["Wenn ich Zeit habe, rufe ich dich an.", "Wenn ich reich wäre, würde ich viel reisen.", "Wenn es regnet, bleiben wir zu Hause."]
+    options:
+      [
+        "Wenn ich Zeit habe, rufe ich dich an.",
+        "Wenn ich reich wäre, würde ich viel reisen.",
+        "Wenn es regnet, bleiben wir zu Hause.",
+      ]
     answer: Wenn ich reich wäre, würde ich viel reisen.
     explanation:
       en: "Only this one has the *Konjunktiv II* (*wäre*, *würde*): I am not rich."
@@ -307,7 +316,13 @@ questions:
   - id: q22
     type: typed-answer
     prompt: "Irreal: Wenn ich Zeit habe, komme ich mit."
-    answers: ["Wenn ich Zeit hätte, würde ich mitkommen", "Wenn ich Zeit hätte, käme ich mit", "Ich würde mitkommen, wenn ich Zeit hätte", "Ich käme mit, wenn ich Zeit hätte"]
+    answers:
+      [
+        "Wenn ich Zeit hätte, würde ich mitkommen",
+        "Wenn ich Zeit hätte, käme ich mit",
+        "Ich würde mitkommen, wenn ich Zeit hätte",
+        "Ich käme mit, wenn ich Zeit hätte",
+      ]
     explanation:
       en: "*Habe* becomes *hätte*, and *komme mit* becomes *würde mitkommen*."
       fa: "*habe* می‌شود *hätte* و *komme mit* می‌شود *würde mitkommen*."
