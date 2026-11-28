@@ -235,6 +235,8 @@ test.each([
   ['die Distanz', 'die Diss-tanz'],
   ['auf dem Gehsteig in der Einbahnstraße', 'auf dem Geh-steig in der Einbahn-straße'],
   ['Der Fußgänger geht in die Fußgängerzone.', 'Der Fuhs-gänger geht in die Fuhs-gängerzone.'],
+  // #107: the voice stresses the last syllable of vergeblich.
+  ['Wir haben vergeblich auf den Bus gewartet.', 'Wir haben verrgeeplich auf den Bus gewartet.'],
 ])('a word the voice misreads in "%s" is respelt for the voice', (written, spoken) => {
   expect(speakable(written)).toBe(spoken)
 })

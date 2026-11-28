@@ -195,4 +195,7 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   Einbahnstraße: 'Einbahn-straße',
   Fußgänger: 'Fuhs-gänger',
   Fußgängerzone: 'Fuhs-gängerzone',
+
+  // #107: stressed on the last syllable, [fɛɾɡəblˈɪç]; this spelling gives [fɛɾɾɡˈeːplɪç].
+  vergeblich: 'verrgeeplich',
 }
