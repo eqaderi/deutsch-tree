@@ -154,4 +154,6 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   Einbahnstraße: 'Einbahn-straße',
   Fußgänger: 'Fuhs-gänger',
   Fußgängerzone: 'Fuhs-gängerzone',
+  // #111: read as [ɐbskˈɪdspɑːti], "ab-skids"; the hyphen gives [ˈapʃˌiːtspˈɑːti].
+  Abschiedsparty: 'Abschieds-Party',
 }

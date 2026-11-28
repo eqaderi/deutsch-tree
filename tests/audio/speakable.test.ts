@@ -207,6 +207,8 @@ test.each([
   ['die Distanz', 'die Diss-tanz'],
   ['auf dem Gehsteig in der Einbahnstraße', 'auf dem Geh-steig in der Einbahn-straße'],
   ['Der Fußgänger geht in die Fußgängerzone.', 'Der Fuhs-gänger geht in die Fuhs-gängerzone.'],
+  // #111: "Abschieds" read as "ab-skids".
+  ['Wir planen eine Abschiedsparty.', 'Wir planen eine Abschieds-Party.'],
 ])('a word the voice misreads in "%s" is respelt for the voice', (written, spoken) => {
   expect(speakable(written)).toBe(spoken)
 })
