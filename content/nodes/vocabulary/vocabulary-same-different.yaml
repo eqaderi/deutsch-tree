@@ -1,35 +1,445 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-same-different
 kind: vocabulary
 level: B1
 chapter: b1-words-general
 order: 4
-status: coming-soon
+status: published
 title:
   en: "Same or different? Usual or strange?"
   fa: "یکسان یا متفاوت؟ معمولی یا عجیب؟"
   de: "Gleich oder anders? Normal oder seltsam?"
+attemptSize: 15
 words:
   - word: ähnlich
+    class: adjective
+    level: B1
+    meaning:
+      en: similar, alike (almost the same)
+      fa: شبیه، مشابه
+    definition: fast gleich, aber nicht ganz
+    example:
+      de: Du siehst deiner Schwester sehr ähnlich.
+      en: You look very like your sister.
+      fa: خیلی شبیه خواهرت هستی.
+    tooCloseTo: [derselbe, einheitlich]
+
   - word: allgemein
+    class: adjective
+    level: B1
+    meaning:
+      en: general
+      fa: کلی، عمومی
+    definition: für alle oder fast alle, nicht nur für einen einzelnen Fall
+    example:
+      de: Das ist eine allgemeine Regel, aber es gibt Ausnahmen.
+      en: That's a general rule, but there are exceptions.
+      fa: این یک قاعدهٔ کلی است، اما استثنا هم دارد.
+    alsoAccepted: [generell]
+
   - word: speziell
+    class: adjective
+    level: B1
+    meaning:
+      en: special, specific (made for one purpose or group)
+      fa: ویژه، تخصصی
+    definition: nur für einen Zweck oder für eine Gruppe gemacht
+    example:
+      de: Für Kinder gibt es spezielle Kurse am Nachmittag.
+      en: There are special courses for children in the afternoon.
+      fa: برای بچه‌ها بعدازظهرها کلاس‌های ویژه‌ای هست.
+    alsoAccepted: [spezifisch, besondere, besonderer, besonderes]
+    tooCloseTo: [besondere, bestimmt]
+
   - word: besondere
+    class: adjective
+    level: B1
+    meaning:
+      en: special, particular (not like the others)
+      fa: خاص (متفاوت با بقیه)
+    definition: nicht so wie die anderen; oft wichtiger oder schöner als sonst
+    example:
+      de: Heute ist ein besonderer Tag für uns.
+      en: Today is a special day for us.
+      fa: امروز روز خاصی برای ماست.
+    alsoAccepted: [besonderer, besonderes, besonderen, besonders, speziell]
+    tooCloseTo: [speziell, ungewöhnlich, bestimmt]
+
   - word: bestimmt
+    class: adjective
+    level: B1
+    meaning:
+      en: certain, particular (one that is meant, though not named)
+      fa: معین (همان که در نظر است)
+    definition: genau eine Sache oder Person, auch wenn man nicht sagt, welche
+    example:
+      de: Suchst du ein bestimmtes Buch?
+      en: Are you looking for a particular book?
+      fa: دنبال کتاب مشخصی می‌گردی؟
+    tooCloseTo: [speziell, besondere, irgendein]
+
   - word: individuell
+    class: adjective
+    level: B1
+    meaning:
+      en: individual (suited to each person)
+      fa: متناسب با هر فرد
+    definition: für jeden Menschen anders, so, wie er es braucht
+    example:
+      de: Die Lehrerin gibt jedem Schüler individuelle Tipps.
+      en: The teacher gives every pupil individual tips.
+      fa: معلم به هر دانش‌آموز توصیه‌های فردی می‌دهد.
+    tooCloseTo: [persönlich]
+
   - word: persönlich
+    class: adjective
+    level: B1
+    meaning:
+      en: personal; in person
+      fa: شخصی؛ شخصاً، حضوری
+    definition: nur für einen Menschen oder von ihm selbst; oder selbst da, nicht am Telefon
+    example:
+      de: Ich möchte mit dem Chef persönlich sprechen.
+      en: I'd like to speak to the boss in person.
+      fa: می‌خواهم شخصاً با رئیس صحبت کنم.
+    tooCloseTo: [individuell, selber]
+
   - word: einheitlich
+    class: adjective
+    level: B1
+    meaning:
+      en: uniform, the same for all
+      fa: یکسان، یکدست
+    definition: für alle oder überall gleich
+    example:
+      de: Die Preise sind in allen Filialen einheitlich.
+      en: The prices are the same in all branches.
+      fa: قیمت‌ها در همهٔ شعبه‌ها یکسان است.
+    alsoAccepted: [gleich]
+    tooCloseTo: [derselbe, ähnlich]
+
   - word: unterschiedlich
+    class: adjective
+    level: B1
+    meaning:
+      en: different, varying
+      fa: گوناگون (با هم فرق دارند)
+    definition: nicht gleich; mal so, mal anders
+    example:
+      de: Meine Geschwister haben ganz unterschiedliche Hobbys.
+      en: My brothers and sisters have very different hobbies.
+      fa: خواهر و برادرهایم سرگرمی‌های کاملاً متفاوتی دارند.
+    alsoAccepted: [verschieden]
+
   - word: umgekehrt
+    class: adjective
+    level: B1
+    meaning:
+      en: reverse, the other way round
+      fa: برعکس (از آن طرف)
+    definition: genau anders herum
+    example:
+      de: Nicht ich habe ihn angerufen, es war umgekehrt.
+      en: I didn't call him; it was the other way round.
+      fa: من به او زنگ نزدم؛ ماجرا برعکس بود.
+    alsoAccepted: [andersherum, anders herum]
+
   - word: üblich
+    class: adjective
+    level: B1
+    meaning:
+      en: usual, customary
+      fa: معمول، رایج
+    definition: so, wie man es normalerweise macht
+    example:
+      de: In Deutschland ist es üblich, pünktlich zu sein.
+      en: In Germany it is usual to be on time.
+      fa: در آلمان معمول است که آدم سر وقت باشد.
+    alsoAccepted: [gewöhnlich, normal]
+
   - word: ungewöhnlich
+    class: adjective
+    level: B1
+    meaning:
+      en: unusual
+      fa: غیرعادی، نامعمول
+    definition: nicht so, wie es meistens ist
+    example:
+      de: Für Juli ist das Wetter ungewöhnlich kalt.
+      en: The weather is unusually cold for July.
+      fa: هوا برای ماه ژوئیه به‌طور غیرعادی سرد است.
+    alsoAccepted: [außergewöhnlich]
+    tooCloseTo: [merkwürdig, seltsam, besondere]
+
+  # merkwürdig and seltsam mean the same; each accepts the other.
   - word: merkwürdig
+    class: adjective
+    level: B1
+    meaning:
+      en: strange, odd (hard to explain)
+      fa: عجیب، غریب
+    definition: so anders als normal, dass man sich wundert
+    example:
+      de: Gestern ist mir etwas Merkwürdiges passiert.
+      en: Something strange happened to me yesterday.
+      fa: دیروز اتفاق عجیبی برایم افتاد.
+    alsoAccepted: [seltsam, komisch, eigenartig]
+    tooCloseTo: [seltsam, ungewöhnlich]
+
   - word: seltsam
+    class: adjective
+    level: B1
+    meaning:
+      en: strange, weird
+      fa: عجیب، عجیب‌وغریب
+    definition: komisch und nicht normal, sodass man sich ein bisschen wundert
+    example:
+      de: Er benimmt sich in letzter Zeit sehr seltsam.
+      en: He has been behaving very strangely lately.
+      fa: این اواخر خیلی عجیب رفتار می‌کند.
+    alsoAccepted: [merkwürdig, komisch, eigenartig]
+    tooCloseTo: [merkwürdig, ungewöhnlich]
+
   - word: sogenannt
+    class: adjective
+    level: B1
+    meaning:
+      en: so-called
+      fa: به‌اصطلاح
+    definition: so, wie man es oft nennt
+    example:
+      de: Am sogenannten Tag der offenen Tür kann jeder die Schule besuchen.
+      en: On the so-called open day anyone can visit the school.
+      fa: در به‌اصطلاح «روز درهای باز» هر کسی می‌تواند از مدرسه دیدن کند.
+
   - word: solche
+    class: pronoun
+    level: B1
+    meaning:
+      en: such (ones), like these
+      fa: چنین (چیزهایی)، این‌گونه
+    definition: so wie diese
+    example:
+      de: Solche Schuhe trage ich nicht gern.
+      en: I don't like wearing shoes like these.
+      fa: دوست ندارم چنین کفش‌هایی بپوشم.
+    alsoAccepted: [solcher, solches, solch]
+
   - word: derselbe
+    class: pronoun
+    level: B1
+    meaning:
+      en: the same (one), the very same
+      fa: همان
+    definition: genau dieser, kein anderer
+    example:
+      de: Wir wohnen seit zehn Jahren in derselben Straße.
+      en: We have lived in the same street for ten years.
+      fa: ده سال است که در همان خیابان زندگی می‌کنیم.
+    alsoAccepted: [dieselbe, dasselbe, der gleiche, ebendieser]
+    tooCloseTo: [einheitlich, ähnlich]
+
   - word: selber
+    class: pronoun
+    level: B1
+    meaning:
+      en: myself, yourself, himself … (without help)
+      fa: خود (خودم، خودت، خودش …)
+    definition: ohne Hilfe von einer anderen Person; man macht es allein
+    example:
+      de: Hast du den Kuchen selber gebacken?
+      en: Did you bake the cake yourself?
+      fa: کیک را خودت پختی؟
+    alsoAccepted: [selbst]
+    tooCloseTo: [persönlich]
+
   - word: irgendein
+    class: pronoun
+    level: B1
+    meaning:
+      en: some (or other), any (it doesn't matter which)
+      fa: یک … (هر کدام که باشد)، یکی (فرقی نمی‌کند کدام)
+    definition: ein, aber man weiß nicht, welcher, oder es ist egal, welcher
+    example:
+      de: Gib mir irgendein Buch, ich will nur ein bisschen lesen.
+      en: Give me any book; I just want to read a little.
+      fa: یک کتاب، هر کتابی، به من بده؛ فقط می‌خواهم کمی بخوانم.
+    alsoAccepted: [irgendeine, irgendeinen, irgendeinem, irgendeiner, irgendwelche]
+    tooCloseTo: [bestimmt]
+
   - word: auseinander
+    class: adverb
+    level: B1
+    meaning:
+      en: apart
+      fa: از هم دور
+    definition: mit Abstand zwischen den Dingen oder Menschen
+    example:
+      de: Die beiden Dörfer liegen weit auseinander.
+      en: The two villages are far apart.
+      fa: آن دو روستا از هم خیلی دورند.
+    tooCloseTo: [voneinander]
+
   - word: durcheinander
+    class: adverb
+    level: B1
+    meaning:
+      en: in a mess, mixed up; confused
+      fa: به هم ریخته، درهم‌برهم؛ گیج
+    definition: ohne Ordnung; oder so, dass man nicht mehr klar denken kann
+    example:
+      de: Nach der Party war die ganze Wohnung durcheinander.
+      en: After the party the whole flat was in a mess.
+      fa: بعد از مهمانی کل آپارتمان به هم ریخته بود.
+    alsoAccepted: [verwirrt, unordentlich]
+
   - word: voneinander
+    class: adverb
+    level: B1
+    meaning:
+      en: from each other, of each other
+      fa: از یکدیگر، از همدیگر
+    definition: der eine vom anderen und der andere vom einen
+    example:
+      de: Wir haben lange nichts voneinander gehört.
+      en: We haven't heard from each other for a long time.
+      fa: مدت‌هاست که از همدیگر خبری نداریم.
+    tooCloseTo: [auseinander]
+
+review:
+  - reviewer: an independent AI agent
+    date: 2026-11-28
+    questions:
+      w0e9m5jo-meaning-en: d1814cf9
+      w0e9m5jo-meaning-fa: 33b83754
+      w0e9m5jo-meaning-de: d83b06d4
+      w0e9m5jo-word-en: ec132c7b
+      w0e9m5jo-word-fa: 6672259f
+      w0e9m5jo-word-de: 91db66d1
+      w02tkoe8-meaning-en: 2a611e3b
+      w02tkoe8-meaning-fa: e7046d50
+      w02tkoe8-meaning-de: d5ea15e8
+      w02tkoe8-word-en: 642ff60e
+      w02tkoe8-word-fa: e34c4923
+      w02tkoe8-word-de: 1fb57265
+      w1m7eof0-meaning-en: 2f2a1b15
+      w1m7eof0-meaning-fa: 102d1467
+      w1m7eof0-meaning-de: c1babaad
+      w1m7eof0-word-en: e109497a
+      w1m7eof0-word-fa: d1cd33c7
+      w1m7eof0-word-de: 4b5f0ffd
+      w0vwnb7z-meaning-en: 1e8005a9
+      w0vwnb7z-meaning-fa: "72124136"
+      w0vwnb7z-meaning-de: 40e2b316
+      w0vwnb7z-word-en: a9acc098
+      w0vwnb7z-word-fa: f1e0c4c5
+      w0vwnb7z-word-de: 51f7a346
+      w0dso8gc-meaning-en: 6b85fdb1
+      w0dso8gc-meaning-fa: 3b773e72
+      w0dso8gc-meaning-de: a6bfcc3c
+      w0dso8gc-word-en: 4af632b1
+      w0dso8gc-word-fa: 164ca2c5
+      w0dso8gc-word-de: 014fbc7a
+      w0l4mv51-meaning-en: 47ece844
+      w0l4mv51-meaning-fa: 32baa7a0
+      w0l4mv51-meaning-de: 5c3b4809
+      w0l4mv51-word-en: 89010e2c
+      w0l4mv51-word-fa: fad0e296
+      w0l4mv51-word-de: c9609908
+      w0vj4x17-meaning-en: 943ec34c
+      w0vj4x17-meaning-fa: 9a8248e1
+      w0vj4x17-meaning-de: 14b66f35
+      w0vj4x17-word-en: "15640593"
+      w0vj4x17-word-fa: 10aec36c
+      w0vj4x17-word-de: a1321ae4
+      w1nx7j5o-meaning-en: d7b4eb81
+      w1nx7j5o-meaning-fa: 675b139c
+      w1nx7j5o-meaning-de: c93a1f55
+      w1nx7j5o-word-en: ab11f3d8
+      w1nx7j5o-word-fa: bd91baaa
+      w1nx7j5o-word-de: ae99bd44
+      w1hyeh56-meaning-en: e61430db
+      w1hyeh56-meaning-fa: d886105f
+      w1hyeh56-meaning-de: 8822d670
+      w1hyeh56-word-en: 6cb3b161
+      w1hyeh56-word-fa: 9035924d
+      w1hyeh56-word-de: 4a10c3d8
+      w0a5ma8e-meaning-en: 12934a64
+      w0a5ma8e-meaning-fa: b7199198
+      w0a5ma8e-meaning-de: 47e285c7
+      w0a5ma8e-word-en: 9583a778
+      w0a5ma8e-word-fa: efa2c965
+      w0a5ma8e-word-de: d41f1646
+      w1u6m65i-meaning-en: da106a1a
+      w1u6m65i-meaning-fa: e4b50392
+      w1u6m65i-meaning-de: c6bf708e
+      w1u6m65i-word-en: f1cb9be9
+      w1u6m65i-word-fa: b6a7ba2c
+      w1u6m65i-word-de: 0357b41d
+      w0zr15fy-meaning-en: 1fff3f6f
+      w0zr15fy-meaning-fa: 1d79e55c
+      w0zr15fy-meaning-de: 3744e51b
+      w0zr15fy-word-en: fb83eaeb
+      w0zr15fy-word-fa: 56f1707f
+      w0zr15fy-word-de: d921596c
+      w19e951f-meaning-en: cebb1415
+      w19e951f-meaning-fa: f6a5d22c
+      w19e951f-meaning-de: a916314e
+      w19e951f-word-en: 706336c6
+      w19e951f-word-fa: c2bb3b69
+      w19e951f-word-de: dfdb11fc
+      w1ibj8ws-meaning-en: fbb8a93d
+      w1ibj8ws-meaning-fa: eeb50b5e
+      w1ibj8ws-meaning-de: c05e3f65
+      w1ibj8ws-word-en: 59c9198b
+      w1ibj8ws-word-fa: 3ee7580c
+      w1ibj8ws-word-de: bef881f7
+      w0k2oowy-meaning-en: a0a29fc9
+      w0k2oowy-meaning-fa: 7d91f772
+      w0k2oowy-meaning-de: cb778b92
+      w0k2oowy-word-en: 6210cb28
+      w0k2oowy-word-fa: e3688077
+      w0k2oowy-word-de: 9c135e85
+      w1fu8n4a-meaning-en: 4906ed66
+      w1fu8n4a-meaning-fa: f3424dd7
+      w1fu8n4a-meaning-de: 44657ab3
+      w1fu8n4a-word-en: eb62838f
+      w1fu8n4a-word-fa: 7d4e900f
+      w1fu8n4a-word-de: bb2d1e64
+      w1f2u3ex-meaning-en: b00a2255
+      w1f2u3ex-meaning-fa: 2ff87507
+      w1f2u3ex-meaning-de: 1f00667d
+      w1f2u3ex-word-en: 4f98e550
+      w1f2u3ex-word-fa: 07130a8e
+      w1f2u3ex-word-de: 649513a2
+      w140rd69-meaning-en: f1e1461e
+      w140rd69-meaning-fa: 3e1cc11b
+      w140rd69-meaning-de: a12fa7df
+      w140rd69-word-en: 00ebb963
+      w140rd69-word-fa: 11b68913
+      w140rd69-word-de: 2e7833d8
+      w1sxpe7j-meaning-en: 24a59877
+      w1sxpe7j-meaning-fa: 89faf34f
+      w1sxpe7j-meaning-de: b810f81e
+      w1sxpe7j-word-en: bf3684a7
+      w1sxpe7j-word-fa: aeabd042
+      w1sxpe7j-word-de: "41e75591"
+      w1s4oz3t-meaning-en: 98ef5e03
+      w1s4oz3t-meaning-fa: f20140d3
+      w1s4oz3t-meaning-de: e88f0f95
+      w1s4oz3t-word-en: 2a4a5769
+      w1s4oz3t-word-fa: 2fc7870e
+      w1s4oz3t-word-de: 19c5bab1
+      w16sq68b-meaning-en: 4f01f27b
+      w16sq68b-meaning-fa: b3ceff0c
+      w16sq68b-meaning-de: fe139eaf
+      w16sq68b-word-en: d5c22559
+      w16sq68b-word-fa: 457ae9ae
+      w16sq68b-word-de: c6e571ad
+      w07wjg45-meaning-en: 43a82bb4
+      w07wjg45-meaning-fa: 450d396f
+      w07wjg45-meaning-de: 4b7ce159
+      w07wjg45-word-en: 0f0f7278
+      w07wjg45-word-fa: 69e4e59e
+      w07wjg45-word-de: 0ab2ebef

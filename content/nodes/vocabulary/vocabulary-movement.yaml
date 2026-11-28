@@ -1,39 +1,526 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-movement
 kind: vocabulary
 level: B1
 chapter: b1-words-general
 order: 1
-status: coming-soon
+status: published
 title:
   en: "Moving and handling"
   fa: "حرکت دادن و به دست گرفتن"
   de: "Bewegen und Anfassen"
+attemptSize: 15
 words:
   - word: drehen
+    class: verb
+    level: B1
+    meaning:
+      en: to turn (something round)
+      fa: چرخاندن
+    definition: etwas im Kreis bewegen, zum Beispiel einen Schlüssel im Schloss
+    example:
+      de: Du musst den Schlüssel zweimal nach links drehen.
+      en: You have to turn the key to the left twice.
+      fa: باید کلید را دو بار به چپ بچرخانی.
+    alsoAccepted: [umdrehen]
+    tooCloseTo: [umdrehen]
+
+  # The scope list gives "(sich)": the node teaches "sich umdrehen", to turn round.
   - word: umdrehen
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to turn round (to face the other way)
+      fa: برگشتن، رو برگرداندن (به سمت پشت سر)
+    definition: den Kopf oder den ganzen Körper in die andere Richtung drehen
+    example:
+      de: Als ich meinen Namen hörte, drehte ich mich um.
+      en: When I heard my name, I turned round.
+      fa: وقتی اسمم را شنیدم، برگشتم و پشت سرم را نگاه کردم.
+    alsoAccepted: [sich herumdrehen]
+    tooCloseTo: [drehen]
+
   - word: heben
+    class: verb
+    level: B1
+    meaning:
+      en: to lift, to raise
+      fa: بلند کردن (از زمین)، بالا بردن
+    definition: etwas nach oben bewegen, zum Beispiel eine schwere Kiste
+    example:
+      de: Kannst du mir helfen, das Sofa zu heben?
+      en: Can you help me lift the sofa?
+      fa: می‌توانی کمکم کنی کاناپه را بلند کنیم؟
+    alsoAccepted: [hochheben, anheben]
+
   - word: schieben
+    class: verb
+    level: B1
+    meaning:
+      en: to push (along), to slide
+      fa: هل دادن (روی زمین)، سُراندن
+    definition: etwas vor sich her bewegen, ohne es zu heben, zum Beispiel einen Kinderwagen
+    example:
+      de: Wir schieben die Fahrräder den Berg hinauf.
+      en: We push the bikes up the hill.
+      fa: دوچرخه‌ها را تا بالای تپه هل می‌دهیم.
+    tooCloseTo: [stoßen]
+
+  # The scope list gives "(sich)": the node teaches "stoßen", to knock or bump someone or something.
   - word: stoßen
+    class: verb
+    level: B1
+    meaning:
+      en: to knock, to bump, to shove
+      fa: تنه زدن، ناگهان هل دادن
+    definition: schnell und mit Kraft gegen jemanden oder etwas kommen, zum Beispiel mit dem Ellbogen
+    example:
+      de: Im vollen Bus hat mich jemand von hinten gestoßen.
+      en: On the crowded bus someone shoved me from behind.
+      fa: در اتوبوس شلوغ کسی از پشت به من تنه زد.
+    alsoAccepted: [schubsen, anstoßen, anrempeln, rempeln]
+    tooCloseTo: [schieben, schlagen]
+
   - word: schlagen
+    class: verb
+    level: B1
+    meaning:
+      en: to hit, to beat
+      fa: زدن، کتک زدن
+    definition: mit der Hand oder mit einem Gegenstand hart auf jemanden oder etwas treffen
+    example:
+      de: Man darf Kinder nicht schlagen.
+      en: You must not hit children.
+      fa: نباید بچه‌ها را کتک زد.
+    alsoAccepted: [hauen]
+    tooCloseTo: [stoßen]
+
   - word: schütteln
+    class: verb
+    level: B1
+    meaning:
+      en: to shake
+      fa: تند تکان دادن (به این سو و آن سو)
+    definition: etwas schnell hin und her bewegen
+    example:
+      de: Sie schüttelte den Kopf und sagte nichts.
+      en: She shook her head and said nothing.
+      fa: سرش را به نشانهٔ «نه» تکان داد و چیزی نگفت.
+
   - word: greifen
+    class: verb
+    level: B1
+    meaning:
+      en: to reach (for something with your hand)
+      fa: دست دراز کردن (به سوی چیزی)
+    definition: die Hand schnell zu etwas bewegen, um es zu nehmen
+    example:
+      de: Das Kind greift nach dem Ball.
+      en: The child reaches for the ball.
+      fa: بچه دستش را به سوی توپ دراز می‌کند.
+    alsoAccepted: [zugreifen]
+    tooCloseTo: [fassen, festhalten]
+
   - word: fassen
+    class: verb
+    level: B1
+    meaning:
+      en: to take hold of, to grip
+      fa: (مثلاً بازوی کسی را) با دست گرفتن
+    definition: etwas oder jemanden mit der Hand nehmen und halten
+    example:
+      de: Er fasste sie am Arm und zog sie zur Seite.
+      en: He took hold of her arm and pulled her aside.
+      fa: بازویش را گرفت و او را به کناری کشید.
+    alsoAccepted: [packen, ergreifen, greifen]
+    tooCloseTo: [greifen, festhalten]
+
   - word: festhalten
+    class: verb
+    level: B1
+    meaning:
+      en: to hold tight, to hold on to
+      fa: محکم گرفتن (تا نیفتد یا نرود)
+    definition: etwas oder jemanden so halten, dass es nicht wegkann oder nicht fällt
+    example:
+      de: Bitte halten Sie Ihr Kind an der Hand fest.
+      en: Please hold your child firmly by the hand.
+      fa: لطفاً دست کودکتان را محکم بگیرید.
+    tooCloseTo: [fassen, greifen]
+
   - word: stecken
+    class: verb
+    level: B1
+    meaning:
+      en: to put (into), to stick (into)
+      fa: (در چیزی) فرو کردن، (داخل جیب یا سوراخ) گذاشتن
+    definition: etwas in ein Loch, in eine Öffnung oder in eine Tasche tun
+    example:
+      de: Er steckt das Handy in die Jackentasche.
+      en: He puts his phone in his jacket pocket.
+      fa: گوشی‌اش را در جیب کاپشنش می‌گذارد.
+    alsoAccepted: [hineinstecken, einstecken]
+
   - word: treiben
+    class: verb
+    level: B1
+    meaning:
+      en: to drive (along); to drift (in water or wind)
+      fa: پیش راندن؛ (با آب یا باد) برده شدن
+    definition: jemanden oder etwas vor sich her in eine Richtung bewegen; oder vom Wasser oder vom Wind bewegt werden
+    example:
+      de: Der Wind treibt das kleine Boot aufs Meer hinaus.
+      en: The wind drives the little boat out to sea.
+      fa: باد قایق کوچک را به سوی دریا پیش می‌راند.
+
   - word: zugehen
+    class: verb
+    level: B1
+    meaning:
+      en: to walk up to, to go towards (someone)
+      fa: به طرف کسی رفتن
+    definition: in die Richtung von jemandem gehen, bis man nah bei ihm ist
+    example:
+      de: Er ging auf die Frau zu und fragte nach dem Weg.
+      en: He walked up to the woman and asked the way.
+      fa: به طرف آن زن رفت و راه را پرسید.
+    alsoAccepted: [hingehen, herangehen]
+    tooCloseTo: [nähern, entgegenkommen]
+
+  # The scope list gives "sich": the verb is always "sich nähern".
   - word: nähern
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to approach, to come closer
+      fa: نزدیک شدن
+    definition: Schritt für Schritt nah an jemanden oder etwas herankommen
+    example:
+      de: Der Zug nähert sich dem Bahnhof.
+      en: The train is approaching the station.
+      fa: قطار به ایستگاه نزدیک می‌شود.
+    alsoAccepted: [näherkommen, näher kommen, herankommen]
+    tooCloseTo: [zugehen, entgegenkommen]
+
   - word: eilen
+    class: verb
+    level: B1
+    meaning:
+      en: to hurry, to rush (somewhere)
+      fa: شتافتن، با عجله رفتن
+    definition: sich beeilen und schnell irgendwohin gehen
+    example:
+      de: Nach der Arbeit eilte sie zum Bahnhof.
+      en: After work she hurried to the station.
+      fa: بعد از کار با عجله به ایستگاه رفت.
+    alsoAccepted: [sich beeilen, hetzen, hasten]
+    tooCloseTo: [Eile]
+
   - word: Eile
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: hurry, haste
+      fa: عجله
+    definition: wenn man sich beeilen muss
+    example:
+      de: Ich bin in Eile. Können wir später telefonieren?
+      en: I'm in a hurry. Can we talk on the phone later?
+      fa: عجله دارم. می‌شود بعداً تلفنی صحبت کنیم؟
+    alsoAccepted: [die Hast]
+
   - word: eintreten
+    class: verb
+    level: B1
+    meaning:
+      en: to enter, to come in
+      fa: وارد شدن، داخل شدن
+    definition: in einen Raum oder in ein Haus hineingehen
+    example:
+      de: Bitte klopfen Sie, bevor Sie eintreten.
+      en: Please knock before you come in.
+      fa: لطفاً پیش از وارد شدن در بزنید.
+    alsoAccepted: [hereinkommen, reinkommen, hineingehen, reingehen, betreten]
+
   - word: verlassen
+    class: verb
+    level: B1
+    meaning:
+      en: to leave (a place or a person)
+      fa: ترک کردن
+    definition: von einem Ort weggehen; oder sich von einem Menschen trennen
+    example:
+      de: Er verlässt jeden Morgen um sieben Uhr das Haus.
+      en: He leaves the house at seven every morning.
+      fa: او هر روز صبح ساعت هفت خانه را ترک می‌کند.
+
   - word: aufhalten
+    class: verb
+    level: B1
+    meaning:
+      en: to hold up, to delay (someone)
+      fa: معطل کردن، (کسی را از رفتن) نگه داشتن
+    definition: machen, dass jemand nicht weiterkann oder später ankommt
+    example:
+      de: Ich will dich nicht länger aufhalten.
+      en: I don't want to hold you up any longer.
+      fa: نمی‌خواهم بیشتر از این معطلت کنم.
+
+  # The scope list gives "sich": the verb is always "sich befinden".
   - word: befinden
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to be (somewhere; a formal word)
+      fa: (در جایی) بودن، قرار داشتن (واژهٔ رسمی)
+    definition: an einem Ort sein; das sagt man vor allem in Texten und Durchsagen
+    example:
+      de: Die Toiletten befinden sich im ersten Stock.
+      en: The toilets are on the first floor.
+      fa: دست‌شویی‌ها در طبقهٔ اول قرار دارند.
+
   - word: stehen bleiben
+    class: verb
+    level: B1
+    meaning:
+      en: to stop (walking), to stand still
+      fa: ایستادن، از رفتن باز ماندن
+    definition: nicht mehr weitergehen oder weiterfahren
+    example:
+      de: Plötzlich blieb er stehen und sah nach oben.
+      en: Suddenly he stopped and looked up.
+      fa: ناگهان ایستاد و به بالا نگاه کرد.
+    alsoAccepted: [stehenbleiben, anhalten]
+
   - word: entfernen
+    class: verb
+    level: B1
+    meaning:
+      en: to remove
+      fa: برداشتن، پاک کردن، از بین بردن
+    definition: etwas wegmachen, zum Beispiel einen Fleck oder ein Preisschild
+    example:
+      de: Dieses Mittel entfernt auch alte Flecken.
+      en: This product removes old stains too.
+      fa: این ماده لکه‌های کهنه را هم پاک می‌کند.
+    alsoAccepted: [beseitigen, wegmachen, abmachen]
+
   - word: entgegenkommen
+    class: verb
+    level: B1
+    meaning:
+      en: to come towards (someone, from the other direction)
+      fa: از روبه‌رو به طرف کسی آمدن
+    definition: aus der anderen Richtung auf jemanden zukommen
+    example:
+      de: Auf der Treppe kam mir mein Nachbar entgegen.
+      en: My neighbour came towards me on the stairs.
+      fa: همسایه‌ام روی پله‌ها از روبه‌رو به طرفم آمد.
+    tooCloseTo: [zugehen, nähern]
+
   - word: brechen
+    class: verb
+    level: B1
+    meaning:
+      en: to break (into pieces)
+      fa: شکستن
+    definition: in zwei oder mehr Stücke gehen, zum Beispiel ein Knochen oder ein Ast; oder etwas so teilen
+    example:
+      de: Beim Skifahren hat er sich das Bein gebrochen.
+      en: He broke his leg skiing.
+      fa: موقع اسکی پایش شکست.
+    alsoAccepted: [zerbrechen]
+
   - word: Schritt
+    class: noun
+    article: der
+    plural: Schritte
+    level: B1
+    meaning:
+      en: step (in walking)
+      fa: قدم
+    definition: die Bewegung, wenn man beim Gehen einen Fuß vor den anderen setzt
+    example:
+      de: Bis zum Bahnhof sind es nur ein paar Schritte.
+      en: It's only a few steps to the station.
+      fa: تا ایستگاه فقط چند قدم راه است.
+
   - word: los
+    class: adverb
+    level: B1
+    meaning:
+      en: off (to set off, to get going), go!
+      fa: حرکت! (برای راه افتادن یا شروع کردن کاری)
+    definition: das sagt man, wenn man jetzt weggehen oder jetzt anfangen will
+    example:
+      de: Wir müssen jetzt los, sonst verpassen wir den Zug.
+      en: We have to be off now, or we'll miss the train.
+      fa: حالا باید راه بیفتیم، وگرنه به قطار نمی‌رسیم.
+    alsoAccepted: [los geht's, auf geht's]
+
+review:
+  - reviewer: an independent AI agent
+    date: 2026-11-28
+    questions:
+      w0mf315d-meaning-en: f9d0ae12
+      w0mf315d-meaning-fa: 54dbace7
+      w0mf315d-meaning-de: b3398aa5
+      w0mf315d-word-en: a55e2a65
+      w0mf315d-word-fa: c404b500
+      w0mf315d-word-de: 9111812e
+      w1ajcyte-meaning-en: "7e831400"
+      w1ajcyte-meaning-fa: 98b89ce3
+      w1ajcyte-meaning-de: 6d171904
+      w1ajcyte-word-en: 1c4f026e
+      w1ajcyte-word-fa: bba4fc75
+      w1ajcyte-word-de: 6471cb24
+      w07q11px-meaning-en: 43e98aa4
+      w07q11px-meaning-fa: 87700c19
+      w07q11px-meaning-de: 7668d1f4
+      w07q11px-word-en: "35111587"
+      w07q11px-word-fa: "88468290"
+      w07q11px-word-de: 1bfab4dc
+      w10h80gv-meaning-en: aa428bbf
+      w10h80gv-meaning-fa: 446d1e5f
+      w10h80gv-meaning-de: 780c39ee
+      w10h80gv-word-en: c65946c1
+      w10h80gv-word-fa: e2b33ad6
+      w10h80gv-word-de: 3813c028
+      w15euu0q-meaning-en: 6d271170
+      w15euu0q-meaning-fa: 5100dc61
+      w15euu0q-meaning-de: c4eaa414
+      w15euu0q-word-en: 8c8c2dcd
+      w15euu0q-word-fa: c4544da1
+      w15euu0q-word-de: 91c82ac7
+      w1fbgzmp-meaning-en: 3a65cb2e
+      w1fbgzmp-meaning-fa: 15cb7f7c
+      w1fbgzmp-meaning-de: 61170c3b
+      w1fbgzmp-word-en: d1f3e09d
+      w1fbgzmp-word-fa: 31a0f9dd
+      w1fbgzmp-word-de: ebc72aca
+      w14q7qfe-meaning-en: f87ccd9d
+      w14q7qfe-meaning-fa: ac73985a
+      w14q7qfe-meaning-de: 13a4ea75
+      w14q7qfe-word-en: 5d8de588
+      w14q7qfe-word-fa: 6ff81ee2
+      w14q7qfe-word-de: e4857e2a
+      w00v5h7i-meaning-en: f2583607
+      w00v5h7i-meaning-fa: 9b125ddf
+      w00v5h7i-meaning-de: a5059d8b
+      w00v5h7i-word-en: a5f6c2a7
+      w00v5h7i-word-fa: 8dd88393
+      w00v5h7i-word-de: 2cdc6a79
+      w05uc3cu-meaning-en: 7dc0b021
+      w05uc3cu-meaning-fa: 5a4f484a
+      w05uc3cu-meaning-de: 98af1cf8
+      w05uc3cu-word-en: 17eb907e
+      w05uc3cu-word-fa: 06982dff
+      w05uc3cu-word-de: d240b964
+      w1jje7js-meaning-en: dda5e40c
+      w1jje7js-meaning-fa: 153ad51d
+      w1jje7js-meaning-de: 7e70d694
+      w1jje7js-word-en: 5fd163ac
+      w1jje7js-word-fa: 8b6086fb
+      w1jje7js-word-de: 3f7cfc14
+      w1rfofxe-meaning-en: 9214ef3f
+      w1rfofxe-meaning-fa: 0cfca1d2
+      w1rfofxe-meaning-de: 97581fd7
+      w1rfofxe-word-en: 7786314d
+      w1rfofxe-word-fa: 1a2403dc
+      w1rfofxe-word-de: 8f1f29d9
+      w0sjcqhv-meaning-en: e59899eb
+      w0sjcqhv-meaning-fa: c5729aa9
+      w0sjcqhv-meaning-de: 8ab23381
+      w0sjcqhv-word-en: a244b0e1
+      w0sjcqhv-word-fa: 68d705c3
+      w0sjcqhv-word-de: 9745a94b
+      w0h81dx1-meaning-en: bf836710
+      w0h81dx1-meaning-fa: 8ebd3e11
+      w0h81dx1-meaning-de: "19799113"
+      w0h81dx1-word-en: ceea583e
+      w0h81dx1-word-fa: 2d50b907
+      w0h81dx1-word-de: 5c5a5361
+      w0bhd5vr-meaning-en: 18dbdef5
+      w0bhd5vr-meaning-fa: c9c27a93
+      w0bhd5vr-meaning-de: e78b3ccf
+      w0bhd5vr-word-en: 16220dcf
+      w0bhd5vr-word-fa: 783b36f0
+      w0bhd5vr-word-de: 9cce1090
+      w17veicj-meaning-en: 792bbc19
+      w17veicj-meaning-fa: c3c32bc8
+      w17veicj-meaning-de: 3cde501b
+      w17veicj-word-en: 6192ba8d
+      w17veicj-word-fa: 6a9c78c4
+      w17veicj-word-de: d0c2f163
+      w1r6rz5m-meaning-en: 3e2c6150
+      w1r6rz5m-meaning-fa: 1afe0f80
+      w1r6rz5m-meaning-de: db6643c5
+      w1r6rz5m-word-en: 57a145bf
+      w1r6rz5m-word-fa: 3974f5f5
+      w1r6rz5m-word-de: b47b399f
+      w101xtdz-meaning-en: ad5aaff9
+      w101xtdz-meaning-fa: 3f56f3b4
+      w101xtdz-meaning-de: 13b746e0
+      w101xtdz-word-en: 01edb386
+      w101xtdz-word-fa: 8ca624a6
+      w101xtdz-word-de: c6e8ab0d
+      w01h8r37-meaning-en: a9d10554
+      w01h8r37-meaning-fa: "02565125"
+      w01h8r37-meaning-de: 82ad566c
+      w01h8r37-word-en: a7858a6c
+      w01h8r37-word-fa: 1353e78f
+      w01h8r37-word-de: ef7ef6e2
+      w1s3en57-meaning-en: cc267826
+      w1s3en57-meaning-fa: 70ec6dff
+      w1s3en57-meaning-de: 0bf5696d
+      w1s3en57-word-en: 0310a4c1
+      w1s3en57-word-fa: 6f02c7b4
+      w1s3en57-word-de: 8dc903ff
+      w0wg76yq-meaning-en: 0d46938a
+      w0wg76yq-meaning-fa: d31bbe8b
+      w0wg76yq-meaning-de: 0333f3ef
+      w0wg76yq-word-en: d24fa512
+      w0wg76yq-word-fa: b8bc781e
+      w0wg76yq-word-de: a172c7f9
+      w0wvobnq-meaning-en: 19b8edbc
+      w0wvobnq-meaning-fa: 26d0015b
+      w0wvobnq-meaning-de: cec96524
+      w0wvobnq-word-en: dcc9535d
+      w0wvobnq-word-fa: 7506013d
+      w0wvobnq-word-de: de061cfb
+      w1ololmz-meaning-en: 35ec5a2d
+      w1ololmz-meaning-fa: de2d271d
+      w1ololmz-meaning-de: 7138a36e
+      w1ololmz-word-en: c3a3043f
+      w1ololmz-word-fa: b9670f8d
+      w1ololmz-word-de: c1b0f00d
+      w083s36b-meaning-en: "80473e21"
+      w083s36b-meaning-fa: 8e147f02
+      w083s36b-meaning-de: c46e86c4
+      w083s36b-word-en: d6990bc6
+      w083s36b-word-fa: 0cdee744
+      w083s36b-word-de: 078453d5
+      w1hvgdl7-meaning-en: 27fe45af
+      w1hvgdl7-meaning-fa: ef1ff68f
+      w1hvgdl7-meaning-de: 9ea76664
+      w1hvgdl7-word-en: dedc4963
+      w1hvgdl7-word-fa: ef78ad89
+      w1hvgdl7-word-de: 50282af0
+      w14kyn20-meaning-en: 457d3be8
+      w14kyn20-meaning-fa: 67a53479
+      w14kyn20-meaning-de: 245bc98f
+      w14kyn20-word-en: 8e2c24fb
+      w14kyn20-word-fa: 7b09028b
+      w14kyn20-word-de: bba2c984
+      w0owwqeu-meaning-en: 5f33a103
+      w0owwqeu-meaning-fa: 315c8a5c
+      w0owwqeu-meaning-de: 4617ee7c
+      w0owwqeu-word-en: 28d92b12
+      w0owwqeu-word-fa: 7436f30e
+      w0owwqeu-word-de: cc6ed416

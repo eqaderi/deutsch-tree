@@ -251,7 +251,24 @@ questions:
       de: "Die Wörter auf den Schildern kommen von diesen Verben: *geöffnet*, *geschlossen*, *verboten*, *reserviert*."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: f1cb585dc043966e
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 3efa9bc3
+      gap-2: 258be32e
+      gap-3: 5ea5b771
+      gap-4: 3c8074f1
+      choice-1: 2c726b22
+      choice-2: 69b31f9c
+      choice-3: c76184a0
+      true-1: a1f3e844
+      true-2: 037d0d7c
+      true-3: e288526e
+      error-1: db155653
+      error-2: e78a60e2
+      typed-gap-1: 5e96290f
+      typed-gap-2: 49a59e8c
+      typed-gap-3: 2b07a58e
+      order-1: 55968c46
+      match-1: 765e628f

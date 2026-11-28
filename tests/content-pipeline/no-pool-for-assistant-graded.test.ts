@@ -1,6 +1,5 @@
 import { expect, test } from 'vitest'
 import { compileContent } from '../../src/content-pipeline/index.ts'
-import { reviewFingerprint } from '../../src/content-pipeline/review.ts'
 import { changeNode, fixtureContent, fixtureContentWith, SPEAKING, WRITING } from './fixture.ts'
 
 /**
@@ -55,7 +54,7 @@ test('a writing node may not hold a question pool', async () => {
 test('a speaking node may not carry a review record, since there is no pool that was reviewed', async () => {
   const content = await fixtureContentWith({
     [SPEAKING]: changeNode((node) => {
-      node.review = { reviewer: 'Fixture reviewer', date: '2026-11-26', pool: reviewFingerprint({}) }
+      node.review = [{ reviewer: 'Fixture reviewer', date: '2026-11-26', questions: { q1: '0123abcd' } }]
     }),
   })
 

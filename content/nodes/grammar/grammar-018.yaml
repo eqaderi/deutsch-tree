@@ -340,8 +340,34 @@ questions:
       de: "Stamm ohne Umlaut + *-te*: *konnte*, *musste*, *durfte*, *wollte*, *sollte*."
 
 review:
-  reviewer: "an independent AI agent (Claude Opus 5.5 subagents: one blind pass on
-    the review sheet, a second fresh one on typed-1 and typed-2 after their keys
-    were widened; not a person)"
-  date: 2026-11-28
-  pool: 2ce1855df63dc40d
+  - reviewer: "an independent AI agent (Claude Opus 5.5 subagents: one blind pass on
+      the review sheet, a second fresh one on typed-1 and typed-2 after their
+      keys were widened; not a person)"
+    date: 2026-11-28
+    questions:
+      gap-1: 83bc9744
+      gap-2: fe6cea62
+      gap-3: 8c30e077
+      gap-4: 4a937e31
+      choice-1: 417c8941
+      choice-2: 3c931a48
+      choice-3: 22a37aa2
+      choice-4: ef4f64a2
+      true-1: 44c80716
+      true-2: 87820bee
+      true-3: 0cb9e321
+      true-4: 696fd324
+      error-1: af4b014a
+      error-2: 0f43c6af
+      error-3: d4b3e6d6
+      error-4: db762e5d
+      typed-gap-1: 7431138e
+      typed-gap-2: 96a6e33d
+      typed-gap-3: eb4c6af4
+      typed-gap-4: 9c1f3e12
+      typed-gap-5: e91762e3
+      typed-1: 6d2d6b3c
+      typed-2: bf7cf4ac
+      order-1: 34b9d2be
+      order-2: fd2027ad
+      match-1: 0b70edd0

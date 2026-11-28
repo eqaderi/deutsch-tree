@@ -371,8 +371,30 @@ questions:
       de: "*Legen*: *Wohin?*, Akkusativ (*den Tisch*, *die Bank*). *Liegen*: *Wo?*, Dativ (*dem Tisch*, *der Bank*)."
 
 review:
-  reviewer: two independent AI agents (Claude Opus 5.5 subagents, blind passes on
-    the review sheet only; a second fresh agent re-answered the changed
-    questions; not a person)
-  date: 2026-11-28
-  pool: 8dcc49aac48f49e0
+  - reviewer: two independent AI agents (Claude Opus 5.5 subagents, blind passes on
+      the review sheet only; a second fresh agent re-answered the changed
+      questions; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 622fa1af
+      gap-2: de12a220
+      gap-3: 9364ac64
+      gap-4: 46edc552
+      gap-5: 8a742cc1
+      choice-1: 0fede1ea
+      choice-2: "85295435"
+      choice-3: 932bf7a5
+      true-1: 3e730b36
+      true-2: fdcd1199
+      true-3: 1f55c1cd
+      true-4: e3650eca
+      typed-gap-1: 57ac31b5
+      typed-gap-2: "62e08498"
+      typed-gap-3: 44a274be
+      typed-gap-4: 78225cf8
+      typed-1: a6c0c34d
+      typed-2: b70c8ff9
+      error-1: e10cf7b1
+      error-2: a0fb09f2
+      order-1: ca585219
+      match-1: 7c260a2c

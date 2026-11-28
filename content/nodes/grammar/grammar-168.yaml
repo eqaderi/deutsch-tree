@@ -366,7 +366,30 @@ questions:
       de: "*Nach* steht vor einem Nomen, *nachdem* vor einem Satz mit dem Verb am Ende. *Danach* steht allein, danach kommt das Verb."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: 3c86264813693484
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 965c2b89
+      gap-2: 345cf372
+      gap-3: 18cb1eff
+      gap-4: 2becacfc
+      gap-5: 30de5f29
+      choice-1: 2d55ac99
+      choice-2: "90426992"
+      choice-3: c41bb827
+      true-1: a29f01ea
+      true-2: 23acb056
+      true-3: 51b7d7c6
+      true-4: 8c2440dd
+      true-5: 70a44162
+      typed-gap-1: 5f2232d5
+      typed-gap-2: 9b64d7d9
+      typed-gap-3: d8737244
+      typed-gap-4: 3ed50bb5
+      typed-gap-5: 578981c8
+      error-1: 789562a8
+      error-2: 9e60bc6c
+      order-1: 7997edd6
+      order-2: d1b89490
+      match-1: ad086fdf

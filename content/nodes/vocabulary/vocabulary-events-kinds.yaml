@@ -1,32 +1,414 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-events-kinds
 kind: vocabulary
 level: B1
 chapter: b1-words-general
 order: 3
-status: coming-soon
+status: published
 title:
   en: "Events, kinds and details"
   fa: "رویدادها، گونه‌ها و جزئیات"
   de: "Ereignisse, Arten und Einzelheiten"
+attemptSize: 15
 words:
+  # geschehen, sich ereignen and vorkommen all mean "to happen"; each accepts the others,
+  # and none is offered as a wrong meaning of another.
   - word: geschehen
+    class: verb
+    level: B1
+    meaning:
+      en: to happen
+      fa: اتفاق افتادن، رخ دادن
+    definition: passieren; so sagt man es vor allem in Texten
+    example:
+      de: Niemand weiß genau, was in dieser Nacht geschehen ist.
+      en: Nobody knows exactly what happened that night.
+      fa: هیچ‌کس دقیقاً نمی‌داند آن شب چه اتفاقی افتاد.
+    alsoAccepted: [passieren, sich ereignen, vorkommen]
+    tooCloseTo: [ereignen, vorkommen]
+
+  # The scope list gives "sich": the verb is always "sich ereignen".
   - word: ereignen
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to occur, to happen (an accident, an event)
+      fa: روی دادن (حادثه یا رویداد)
+    definition: passieren; man sagt es vor allem von einem Unfall oder von etwas Wichtigem
+    example:
+      de: Der Unfall ereignete sich gegen 22 Uhr auf der Autobahn.
+      en: The accident took place at around 10 pm on the motorway.
+      fa: تصادف حدود ساعت ۲۲ در بزرگراه روی داد.
+    alsoAccepted: [geschehen, passieren]
+    tooCloseTo: [geschehen, vorkommen, Ereignis]
+
   - word: Ereignis
+    class: noun
+    article: das
+    plural: Ereignisse
+    level: B1
+    meaning:
+      en: event, occurrence
+      fa: رویداد
+    definition: etwas Wichtiges oder Besonderes, das passiert
+    example:
+      de: Die Hochzeit war das Ereignis des Jahres im Dorf.
+      en: The wedding was the event of the year in the village.
+      fa: آن عروسی رویداد سال در روستا بود.
+    alsoAccepted: [das Geschehnis, das Vorkommnis]
+
   - word: vorkommen
+    class: verb
+    level: B1
+    meaning:
+      en: to happen (now and then), to occur
+      fa: (گاه‌به‌گاه) پیش آمدن
+    definition: ab und zu passieren
+    example:
+      de: So ein Fehler darf nicht wieder vorkommen.
+      en: A mistake like that must not happen again.
+      fa: چنین اشتباهی نباید دوباره پیش بیاید.
+    alsoAccepted: [passieren, geschehen]
+    tooCloseTo: [geschehen, ereignen]
+
   - word: ausfallen
+    class: verb
+    level: B1
+    meaning:
+      en: to be cancelled, not to take place
+      fa: لغو شدن، برگزار نشدن
+    definition: nicht stattfinden, obwohl es geplant war
+    example:
+      de: Heute fällt der Deutschkurs aus, die Lehrerin ist krank.
+      en: The German class is cancelled today; the teacher is ill.
+      fa: کلاس آلمانی امروز برگزار نمی‌شود؛ معلم بیمار است.
+    alsoAccepted: [entfallen]
+
   - word: eröffnen
+    class: verb
+    level: B1
+    meaning:
+      en: to open (for the first time)
+      fa: افتتاح کردن، گشایش دادن
+    definition: etwas Neues zum ersten Mal für Kunden oder Besucher aufmachen, zum Beispiel ein Geschäft
+    example:
+      de: Im Mai eröffnet hier ein neues Café.
+      en: A new café is opening here in May.
+      fa: ماه مه یک کافهٔ تازه این‌جا افتتاح می‌شود.
+    tooCloseTo: [Eröffnung]
+
   - word: Eröffnung
+    class: noun
+    article: die
+    plural: Eröffnungen
+    level: B1
+    meaning:
+      en: opening (of something new)
+      fa: افتتاح، افتتاحیه
+    definition: der erste Tag, an dem ein neues Geschäft oder Haus offen ist, oft mit einer Feier
+    example:
+      de: Zur Eröffnung gibt es Kaffee und Kuchen gratis.
+      en: For the opening there is free coffee and cake.
+      fa: به مناسبت افتتاح، قهوه و کیک رایگان است.
+    alsoAccepted: [die Einweihung]
+
   - word: Fall
+    class: noun
+    article: der
+    plural: Fälle
+    level: B1
+    meaning:
+      en: case (a situation that can happen)
+      fa: مورد (در این مورد، در هر صورت)
+    definition: eine Situation, die so oder so ähnlich passieren kann
+    example:
+      de: In diesem Fall müssen Sie einen neuen Antrag stellen.
+      en: In this case you have to make a new application.
+      fa: در این مورد باید درخواست تازه‌ای بدهید.
+
   - word: Zustand
+    class: noun
+    article: der
+    plural: Zustände
+    level: B1
+    meaning:
+      en: condition, state
+      fa: وضعیت (مثلاً نو، کهنه یا خراب)
+    definition: wie etwas oder jemand gerade ist, zum Beispiel neu, alt, gesund oder kaputt
+    example:
+      de: Das Auto ist alt, aber in einem guten Zustand.
+      en: The car is old, but in good condition.
+      fa: ماشین قدیمی است، اما وضعیتش خوب است.
+    alsoAccepted: [die Verfassung]
+
   - word: Stufe
+    class: noun
+    article: die
+    plural: Stufen
+    level: B1
+    meaning:
+      en: step (of a stair); level, stage
+      fa: پله؛ مرحله، سطح
+    definition: ein Teil von einer Treppe; oder ein Teil in einer Reihe von unten nach oben
+    example:
+      de: Vorsicht, hier ist eine Stufe!
+      en: Careful, there's a step here!
+      fa: مواظب باشید، این‌جا یک پله هست!
+
   - word: Art
+    class: noun
+    article: die
+    plural: Arten
+    level: B1
+    meaning:
+      en: kind, sort; way (of doing something)
+      fa: نوع، گونه؛ شیوه
+    definition: eine Gruppe von Dingen oder Tieren, die gleich oder ähnlich sind; oder wie man etwas macht
+    example:
+      de: In unserem Garten gibt es viele Arten von Vögeln.
+      en: There are many kinds of birds in our garden.
+      fa: در باغ ما گونه‌های زیادی پرنده هست.
+    alsoAccepted: [die Sorte]
+    tooCloseTo: [Typ]
+
   - word: Bereich
+    class: noun
+    article: der
+    plural: Bereiche
+    level: B1
+    meaning:
+      en: area, field
+      fa: حوزه، بخش
+    definition: ein Teil von einem Ort oder von einem Thema, zum Beispiel in der Arbeit
+    example:
+      de: Sie arbeitet seit zehn Jahren im sozialen Bereich.
+      en: She has been working in the social sector for ten years.
+      fa: او ده سال است که در حوزهٔ امور اجتماعی کار می‌کند.
+    alsoAccepted: [das Gebiet, das Feld]
+
   - word: Struktur
+    class: noun
+    article: die
+    plural: Strukturen
+    level: B1
+    meaning:
+      en: structure
+      fa: ساختار
+    definition: wie etwas aus seinen Teilen gebaut oder geordnet ist
+    example:
+      de: Der Text hat eine klare Struktur.
+      en: The text has a clear structure.
+      fa: این متن ساختار روشنی دارد.
+    alsoAccepted: [der Aufbau]
+
   - word: System
+    class: noun
+    article: das
+    plural: Systeme
+    level: B1
+    meaning:
+      en: system
+      fa: سیستم، نظام
+    definition: viele Teile, die nach festen Regeln zusammenarbeiten
+    example:
+      de: Das Schulsystem ist in jedem Bundesland ein bisschen anders.
+      en: The school system is a little different in each federal state.
+      fa: نظام آموزشی در هر ایالت کمی فرق دارد.
+
+  # Detail and Einzelheit mean the same; each accepts the other.
   - word: Detail
+    class: noun
+    article: das
+    plural: Details
+    level: B1
+    meaning:
+      en: detail
+      fa: جزء، نکتهٔ جزئی
+    definition: ein kleiner Punkt, den man oft nicht gleich sieht, zum Beispiel in einem Bild oder in einem Plan
+    example:
+      de: Die Details besprechen wir morgen.
+      en: We'll discuss the details tomorrow.
+      fa: جزئیات را فردا بررسی می‌کنیم.
+    alsoAccepted: [die Einzelheit]
+    tooCloseTo: [Einzelheit]
+
   - word: Einzelheit
+    class: noun
+    article: die
+    plural: Einzelheiten
+    level: B1
+    meaning:
+      en: detail, particular (point)
+      fa: نکتهٔ ریز، جزئیات
+    definition: ein kleiner Punkt in einer Geschichte oder einer Sache
+    example:
+      de: Er hat mir alles bis in die letzte Einzelheit erzählt.
+      en: He told me everything down to the last detail.
+      fa: همه‌چیز را با تمام جزئیات برایم تعریف کرد.
+    alsoAccepted: [das Detail]
+    tooCloseTo: [Detail]
+
   - word: Modell
+    class: noun
+    article: das
+    plural: Modelle
+    level: B1
+    meaning:
+      en: model (of a product)
+      fa: مدل
+    definition: ein Produkt, das eine Firma unter einem eigenen Namen baut und verkauft, zum Beispiel ein Auto oder ein Handy
+    example:
+      de: Dieses Handy ist das neueste Modell.
+      en: This phone is the latest model.
+      fa: این گوشی تازه‌ترین مدل است.
+    tooCloseTo: [Typ]
+
   - word: Liste
+    class: noun
+    article: die
+    plural: Listen
+    level: B1
+    meaning:
+      en: list
+      fa: فهرست (مثلاً فهرست خرید)
+    definition: Namen oder Dinge, die man untereinander aufschreibt
+    example:
+      de: Ich schreibe eine Liste, damit ich beim Einkaufen nichts vergesse.
+      en: I write a list so that I don't forget anything when I go shopping.
+      fa: فهرستی می‌نویسم تا موقع خرید چیزی یادم نرود.
+
   - word: Typ
+    class: noun
+    article: der
+    plural: Typen
+    level: B1
+    meaning:
+      en: type; guy (informal)
+      fa: تیپ، نوع؛ آدم (در زبان محاوره)
+    definition: eine Art von Mensch oder Ding; oder, beim lockeren Sprechen, ein Mann
+    example:
+      de: Er ist ein ruhiger Typ.
+      en: He's a quiet type.
+      fa: آدم آرامی است.
+    tooCloseTo: [Art, Modell]
+
+review:
+  - reviewer: an independent AI agent
+    date: 2026-11-28
+    questions:
+      w0gdtp3h-meaning-en: 4abed9d8
+      w0gdtp3h-meaning-fa: b8f21ec9
+      w0gdtp3h-meaning-de: 83b37ad6
+      w0gdtp3h-word-en: 96691a00
+      w0gdtp3h-word-fa: 86e300a5
+      w0gdtp3h-word-de: bdd1fa45
+      w0eyeyl1-meaning-en: a64def99
+      w0eyeyl1-meaning-fa: 61d6ae90
+      w0eyeyl1-meaning-de: d26a3a7f
+      w0eyeyl1-word-en: 8a8489c4
+      w0eyeyl1-word-fa: a06ef0a7
+      w0eyeyl1-word-de: 02f910dc
+      w0wxzrn3-meaning-en: ad0d927e
+      w0wxzrn3-meaning-fa: 40f0e7bd
+      w0wxzrn3-meaning-de: 9ed0c6b9
+      w0wxzrn3-word-en: 1656783c
+      w0wxzrn3-word-fa: e2743a7c
+      w0wxzrn3-word-de: 8009adb8
+      w1w4dzxv-meaning-en: 28affff5
+      w1w4dzxv-meaning-fa: 91d75185
+      w1w4dzxv-meaning-de: ea3c0df7
+      w1w4dzxv-word-en: 358b9b94
+      w1w4dzxv-word-fa: 04937c64
+      w1w4dzxv-word-de: 4fec4a95
+      w0gdfp7k-meaning-en: e87397e5
+      w0gdfp7k-meaning-fa: 26d4a400
+      w0gdfp7k-meaning-de: c0e06886
+      w0gdfp7k-word-en: 1d277819
+      w0gdfp7k-word-fa: 35909fc6
+      w0gdfp7k-word-de: 343922d0
+      w0ivtlg5-meaning-en: 4767733f
+      w0ivtlg5-meaning-fa: "41504206"
+      w0ivtlg5-meaning-de: f916da51
+      w0ivtlg5-word-en: 1a7d87a1
+      w0ivtlg5-word-fa: cd835a8e
+      w0ivtlg5-word-de: df9ae702
+      w09hw5jv-meaning-en: 704d9988
+      w09hw5jv-meaning-fa: 856ad6b0
+      w09hw5jv-meaning-de: "2e685010"
+      w09hw5jv-word-en: 4ce01462
+      w09hw5jv-word-fa: "68249930"
+      w09hw5jv-word-de: 1ddb0855
+      w0xct6ua-meaning-en: 5790107a
+      w0xct6ua-meaning-fa: 0a3f0728
+      w0xct6ua-meaning-de: 3b964dac
+      w0xct6ua-word-en: 492f9fb3
+      w0xct6ua-word-fa: d3a1430f
+      w0xct6ua-word-de: 4168a4c8
+      w0mu7mds-meaning-en: c5746c86
+      w0mu7mds-meaning-fa: c57d4839
+      w0mu7mds-meaning-de: 609f63e0
+      w0mu7mds-word-en: 4d9b3fc5
+      w0mu7mds-word-fa: 7e5842bf
+      w0mu7mds-word-de: edb3906a
+      w08b1kyd-meaning-en: d4ec3c02
+      w08b1kyd-meaning-fa: e6b1cc4a
+      w08b1kyd-meaning-de: f9651533
+      w08b1kyd-word-en: 8446bef3
+      w08b1kyd-word-fa: f69dac9f
+      w08b1kyd-word-de: 8be7e04c
+      w17bhnw0-meaning-en: acbb7f20
+      w17bhnw0-meaning-fa: b97a9de8
+      w17bhnw0-meaning-de: 05f08db1
+      w17bhnw0-word-en: 09f4b31a
+      w17bhnw0-word-fa: c90f20c0
+      w17bhnw0-word-de: 01a00a25
+      w0f3yx3y-meaning-en: 23fc65a1
+      w0f3yx3y-meaning-fa: 6398611b
+      w0f3yx3y-meaning-de: ee532584
+      w0f3yx3y-word-en: 3279eb4d
+      w0f3yx3y-word-fa: fcb22a96
+      w0f3yx3y-word-de: df716cba
+      w1lwva0y-meaning-en: 08bb9889
+      w1lwva0y-meaning-fa: a3da993d
+      w1lwva0y-meaning-de: f5ae792c
+      w1lwva0y-word-en: 4cf52faf
+      w1lwva0y-word-fa: de68034d
+      w1lwva0y-word-de: 4d70061e
+      w01j2ksg-meaning-en: 5590f9d1
+      w01j2ksg-meaning-fa: e673fac2
+      w01j2ksg-meaning-de: 32c12924
+      w01j2ksg-word-en: 5e91e390
+      w01j2ksg-word-fa: 4ce62efa
+      w01j2ksg-word-de: 08df399e
+      w0shv3di-meaning-en: 4e75d44d
+      w0shv3di-meaning-fa: 33ed86d8
+      w0shv3di-meaning-de: e3b0d0f4
+      w0shv3di-word-en: ae96d968
+      w0shv3di-word-fa: 12320fc5
+      w0shv3di-word-de: 9b0d4538
+      w1483pyf-meaning-en: "45789884"
+      w1483pyf-meaning-fa: efdb0e70
+      w1483pyf-meaning-de: 9f207274
+      w1483pyf-word-en: 3b3e962c
+      w1483pyf-word-fa: 03fa16e3
+      w1483pyf-word-de: 93c5f84a
+      w084ukb7-meaning-en: 88b0a395
+      w084ukb7-meaning-fa: add04acb
+      w084ukb7-meaning-de: be137187
+      w084ukb7-word-en: 22a47cbe
+      w084ukb7-word-fa: 3cdd081f
+      w084ukb7-word-de: c019d8b4
+      w18ehr67-meaning-en: da33dd63
+      w18ehr67-meaning-fa: 2b88164f
+      w18ehr67-meaning-de: 55214f93
+      w18ehr67-word-en: a1dad4d5
+      w18ehr67-word-fa: 1aaac922
+      w18ehr67-word-de: 658a10d2
+      w00ygmou-meaning-en: d7f7eaa8
+      w00ygmou-meaning-fa: d9691659
+      w00ygmou-meaning-de: "1e290342"
+      w00ygmou-word-en: 2dd24ff8
+      w00ygmou-word-fa: dd5603f3
+      w00ygmou-word-de: cb8e00f9

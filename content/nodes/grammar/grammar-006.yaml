@@ -278,6 +278,26 @@ questions:
       de: "*Verstehe* ist ein Wort auf Position 2. *Nicht* steht am Ende."
 
 review:
-  reviewer: an independent AI agent (Claude, fresh blind subagent; not a person)
-  date: 2026-11-28
-  pool: 6939dbe981bb5079
+  - reviewer: an independent AI agent (Claude, fresh blind subagent; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 5b116c69
+      gap-2: 4aa3aadd
+      gap-3: 9c177619
+      gap-4: 66b87b24
+      choice-1: 0d96a3f4
+      choice-2: fc397408
+      choice-3: 48b752ba
+      choice-4: ba4fa2b0
+      typed-gap-1: 7425662f
+      typed-gap-2: 6b3efb22
+      typed-gap-3: c960508c
+      typed-gap-4: 23d3d70c
+      typed-gap-5: ce493b9f
+      true-1: 01491fd2
+      true-2: 504c1f8b
+      true-3: 73e3c245
+      error-1: 5c3c2bec
+      error-2: c0d51ca4
+      match-1: 3b8c2cfc
+      order-1: b9dbd051

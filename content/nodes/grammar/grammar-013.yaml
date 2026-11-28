@@ -285,7 +285,28 @@ questions:
       de: "Das Präteritum von *haben*: *ich hatte*, *du hattest*, *ihr hattet*, *wir hatten*."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: be4f71bbcca2d9e7
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: c656785f
+      gap-2: 89b92c64
+      gap-3: e05d6684
+      gap-4: 29f417d0
+      choice-1: 336b71b2
+      choice-2: 387dff57
+      choice-3: a976db7a
+      choice-4: 195535bb
+      true-1: d89cd377
+      true-2: 665d2144
+      true-3: f0b7f6dd
+      true-4: 370a5d03
+      error-1: 0a325cc9
+      error-2: bbcfa64a
+      typed-gap-1: "9e485144"
+      typed-gap-2: 8fb88c07
+      typed-gap-3: 481f96ed
+      typed-gap-4: eb31eb99
+      order-1: 6994c94d
+      match-1: fdac042d
+      match-2: 8007bf5b

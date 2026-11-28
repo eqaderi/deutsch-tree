@@ -343,7 +343,30 @@ questions:
       de: "Das Fragewort kommt von der Präposition des Verbs: *auf* – *worauf*, *von* – *wovon*, *an* – *woran*, *für* – *wofür*, *vor* – *wovor*."
 
 review:
-  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, sheet only;
-    23 questions)
-  date: 2026-11-28
-  pool: bb0173e118831203
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, sheet only;
+      23 questions)
+    date: 2026-11-28
+    questions:
+      gap-1: 3dc8ab53
+      gap-2: 78baf8be
+      gap-3: 19033b6f
+      gap-4: 09f015a5
+      gap-5: b8983fcd
+      gap-6: f824f70e
+      choice-1: bc371f5e
+      choice-2: 47d0e7e7
+      choice-3: f3141e2c
+      true-1: 088ba8f3
+      true-2: 3900bec1
+      true-3: 431e3aeb
+      true-4: ea5a4247
+      typed-gap-1: 56a0d8e0
+      typed-gap-2: df18f7cf
+      typed-gap-3: c7447eff
+      typed-gap-4: 9e9b39f9
+      typed-gap-5: 776d1469
+      error-1: 8248c0f3
+      error-2: 8c06f5a3
+      order-1: 3e9f687f
+      order-2: 7a1d438f
+      match-1: 1ca913df

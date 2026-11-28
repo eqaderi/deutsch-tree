@@ -1,13 +1,394 @@
-# Grammar list row 201.
+# Grammar list row 201. The file format is described in content/README.md.
+# Builds on grammar-197 (-ung) and grammar-198 (un-, -los, -bar). The rule of
+# thumb for -keit (after -ig, -lich, -bar, -sam) is taught; the words that
+# break it (dunkel - Dunkelheit) stay out of the test.
 id: grammar-201
 kind: grammar
 level: B1
 chapter: b1-fractions-words-particles
 order: 2
-status: coming-soon
+status: published
 recogniseOnly: false
 prerequisites: [grammar-197, grammar-198]
 title:
   en: "*-heit*/*-keit*; *-ig*, *-lich*, *-wert*"
   fa: "*-heit* / *-keit*؛ *-ig*، *-lich*، *-wert*"
   de: "Nomen mit *-heit* / *-keit*; Adjektive mit *-ig*, *-lich*, *-wert*"
+
+explanations:
+  en:
+    rule: >
+      *-heit* and *-keit* make nouns from adjectives: *gesund* → *die
+      Gesundheit* (health), *möglich* → *die Möglichkeit* (possibility). These
+      nouns are always feminine, and the plural ends in *-en*. Use *-keit*
+      after an adjective that ends in *-ig*, *-lich*, *-bar* or *-sam*
+      (*schwierig* → *die Schwierigkeit*, *pünktlich* → *die
+      Pünktlichkeit*), otherwise *-heit* (*krank* → *die Krankheit*, *frei* →
+      *die Freiheit*). *-heit* also goes after a few nouns: *das Kind* → *die
+      Kindheit*. The other way round, *-ig* and *-lich* make adjectives from
+      nouns: *die Sonne* → *sonnig*, *der Hunger* → *hungrig*, *das Glück* →
+      *glücklich*, *der Tag* → *täglich* (every day), often with an umlaut.
+      Which of the two a word takes must be learned with it. *-wert* after a
+      verb, with a linking *-s-*, means "worth doing": *lesen* →
+      *lesenswert*, *sehen* → *sehenswert*; *preiswert* means good value.
+  fa:
+    rule: >
+      پسوندهای *-heit* و *-keit* از صفت اسم می‌سازند، مانند «ـی» در
+      «تندرستی»: *gesund* و *die Gesundheit* (سلامتی)، *möglich* و *die
+      Möglichkeit* (امکان). این اسم‌ها همیشه مؤنث‌اند و جمعشان با *-en*
+      ساخته می‌شود. پس از صفتی که به *-ig*، *-lich*، *-bar* یا *-sam* ختم
+      می‌شود *-keit* می‌آید (*schwierig* و *die Schwierigkeit*، *pünktlich* و
+      *die Pünktlichkeit*)، و در بقیهٔ موارد *-heit* (*krank* و *die
+      Krankheit*، *frei* و *die Freiheit*). *-heit* پس از چند اسم هم می‌آید:
+      *das Kind* و *die Kindheit* (کودکی). برعکس، *-ig* و *-lich* از اسم صفت
+      می‌سازند: *die Sonne* و *sonnig* (آفتابی)، *der Hunger* و *hungrig*
+      (گرسنه)، *das Glück* و *glücklich* (خوشحال)، *der Tag* و *täglich*
+      (روزانه)، اغلب با دو نقطه (*Umlaut*). اینکه واژه کدام‌یک را می‌گیرد،
+      باید همراه خود واژه یاد گرفته شود. *-wert* پس از مصدر و با حرف میانجی
+      *-s-* یعنی «ارزش انجام دادن دارد»: *lesen* و *lesenswert* (خواندنی)،
+      *sehen* و *sehenswert* (دیدنی). *preiswert* یعنی «ارزان و به‌صرفه».
+  de:
+    rule: >
+      Mit *-heit* und *-keit* macht man aus einem Adjektiv ein Nomen: *gesund*
+      – *die Gesundheit*, *möglich* – *die Möglichkeit*. Diese Nomen sind
+      immer feminin. Der Plural hat *-en*. Nach *-ig*, *-lich*, *-bar* und
+      *-sam* kommt *-keit*: *schwierig* – *die Schwierigkeit*, *pünktlich* –
+      *die Pünktlichkeit*. Sonst kommt *-heit*: *krank* – *die Krankheit*,
+      *frei* – *die Freiheit*. *-heit* geht auch nach einigen Nomen: *das
+      Kind* – *die Kindheit*. Mit *-ig* und *-lich* macht man aus einem Nomen
+      ein Adjektiv: *die Sonne* – *sonnig*, *der Hunger* – *hungrig*, *das
+      Glück* – *glücklich*, *der Tag* – *täglich* (= jeden Tag). Oft gibt es
+      einen Umlaut. Welche Endung ein Wort hat, lernt man mit dem Wort.
+      *-wert* nach einem Verb, mit *-s-*, heißt „man sollte es tun“: *lesen* –
+      *lesenswert*, *sehen* – *sehenswert*. *Preiswert* heißt: nicht teuer
+      und gut.
+
+table:
+  columns:
+    - { en: Suffix, fa: پسوند, de: Suffix }
+    - { en: From, fa: واژهٔ پایه, de: Aus }
+    - { en: New word, fa: واژهٔ تازه, de: Neues Wort }
+    - { en: Example, fa: مثال, de: Beispiel }
+  rows:
+    - ["-heit", gesund, die Gesundheit (Plural -en), Gesundheit ist wichtig.]
+    - ["-heit", krank, die Krankheit, Er hat eine schwere Krankheit.]
+    - ["-heit", das Kind, die Kindheit, In meiner Kindheit war ich oft am Meer.]
+    - ["-keit", möglich (-lich), die Möglichkeit, Es gibt keine andere Möglichkeit.]
+    - ["-keit", schwierig (-ig), die Schwierigkeit, Wir hatten keine Schwierigkeiten.]
+    - ["-keit", pünktlich (-lich), die Pünktlichkeit, Pünktlichkeit ist mir wichtig.]
+    - ["-ig", die Sonne, sonnig, Morgen wird es sonnig.]
+    - ["-ig", der Hunger, hungrig, Ich bin hungrig.]
+    - ["-lich", das Glück, glücklich, Sie ist sehr glücklich.]
+    - ["-lich", der Tag, täglich (mit Umlaut), Der Bus fährt täglich.]
+    - ["-wert", lesen, lesenswert (mit -s-), Das Buch ist lesenswert.]
+    - ["-wert", sehen, sehenswert (mit -s-), Die Altstadt ist sehenswert.]
+    - ["-wert", der Preis, preiswert, Das Hotel ist preiswert.]
+
+examples:
+  - de: Gesundheit ist wichtiger als Geld.
+    en: Health is more important than money.
+    fa: سلامتی از پول مهم‌تر است.
+  - de: Vielen Dank für Ihre Freundlichkeit!
+    en: Thank you very much for your kindness!
+    fa: از لطفتان بسیار سپاسگزارم!
+  - de: Gibt es noch eine andere Möglichkeit?
+    en: Is there another possibility?
+    fa: راه دیگری هم هست؟
+  - de: Wir hatten große Schwierigkeiten mit der Wohnung.
+    en: We had big problems with the flat.
+    fa: با آپارتمان مشکلات زیادی داشتیم.
+  - de: In meiner Kindheit habe ich auf dem Land gewohnt.
+    en: In my childhood I lived in the country.
+    fa: در کودکی در روستا زندگی می‌کردم.
+  - de: Heute ist es sonnig, aber sehr windig.
+    en: Today it's sunny but very windy.
+    fa: امروز هوا آفتابی است، ولی باد زیادی می‌وزد.
+  - de: Nach dem Sport bin ich immer hungrig und durstig.
+    en: After sport I'm always hungry and thirsty.
+    fa: بعد از ورزش همیشه گرسنه و تشنه‌ام.
+  - de: Ich bin sehr glücklich in meiner neuen Wohnung.
+    en: I'm very happy in my new flat.
+    fa: در آپارتمان تازه‌ام خیلی خوشحالم.
+  - de: Die Zeitung erscheint täglich.
+    en: The newspaper comes out every day.
+    fa: این روزنامه هر روز منتشر می‌شود.
+  - de: Dieses Buch ist wirklich lesenswert.
+    en: This book is really worth reading.
+    fa: این کتاب واقعاً خواندنی است.
+  - de: Die Altstadt ist sehr sehenswert.
+    en: The old town is well worth seeing.
+    fa: شهر قدیمی بسیار دیدنی است.
+  - de: Das Restaurant ist gut und preiswert.
+    en: The restaurant is good and good value.
+    fa: این رستوران خوب و ارزان است.
+
+mistakes:
+  - wrong: Es gibt keine andere Möglichheit.
+    right: Es gibt keine andere Möglichkeit.
+    why:
+      en: "After an adjective in *-lich* comes *-keit*: *möglich* → *Möglichkeit*."
+      fa: "پس از صفتی که به *-lich* ختم می‌شود *-keit* می‌آید: *möglich* و *Möglichkeit*."
+      de: "Nach *-lich* kommt *-keit*: *möglich* – *Möglichkeit*."
+  - wrong: Mein Opa hat einen schweren Krankheit.
+    right: Mein Opa hat eine schwere Krankheit.
+    why:
+      en: "Nouns in *-heit* and *-keit* are always feminine: *eine schwere Krankheit*."
+      fa: "اسم‌هایی که به *-heit* و *-keit* ختم می‌شوند همیشه مؤنث‌اند: *eine schwere Krankheit*."
+      de: "Nomen mit *-heit* und *-keit* sind immer feminin: *eine schwere Krankheit*."
+  - wrong: Heute ist es sehr Wind.
+    right: Heute ist es sehr windig.
+    why:
+      en: "After *sein* you need the adjective, made with *-ig*: *der Wind* → *windig*."
+      fa: "پس از *sein* صفت لازم است که با *-ig* ساخته می‌شود: *der Wind* و *windig*."
+      de: "Nach *sein* braucht man das Adjektiv mit *-ig*: *der Wind* – *windig*."
+  - wrong: Der Dom ist wirklich sehenwert.
+    right: Der Dom ist wirklich sehenswert.
+    why:
+      en: "Between the verb and *-wert* stands a linking *-s-*: *sehenswert*."
+      fa: "میان فعل و *-wert* حرف میانجی *-s-* می‌آید: *sehenswert*."
+      de: "Zwischen dem Verb und *-wert* steht ein *-s-*: *sehenswert*."
+  - wrong: Ich gehe taglich joggen.
+    right: Ich gehe täglich joggen.
+    why:
+      en: "*-lich* often brings an umlaut: *der Tag* → *täglich*."
+      fa: "*-lich* اغلب دو نقطه (*Umlaut*) می‌آورد: *der Tag* و *täglich*."
+      de: "Mit *-lich* gibt es oft einen Umlaut: *der Tag* – *täglich*."
+
+questions:
+  - id: q1
+    type: gap-fill
+    prompt: Es gibt leider keine andere ___.
+    options: [Möglichheit, Möglichigkeit, Möglichkeit]
+    answer: Möglichkeit
+    explanation:
+      en: "After *-lich* comes *-keit*: *möglich* → *die Möglichkeit*."
+      fa: "پس از *-lich* پسوند *-keit* می‌آید: *möglich* و *die Möglichkeit*."
+      de: "Nach *-lich* kommt *-keit*: *möglich* – *die Möglichkeit*."
+  - id: q2
+    type: gap-fill
+    prompt: In meiner ___ habe ich auf dem Land gewohnt.
+    options: [Kindheit, Kindkeit]
+    answer: Kindheit
+    explanation:
+      en: "*-heit* after the noun *das Kind*: *die Kindheit* (childhood)."
+      fa: "*-heit* پس از اسم *das Kind*: *die Kindheit* (کودکی)."
+      de: "*-heit* nach dem Nomen *das Kind*: *die Kindheit*."
+  - id: q3
+    type: gap-fill
+    prompt: Vielen Dank für Ihre ___!
+    options: [Freundlichheit, Freundlichkeit]
+    answer: Freundlichkeit
+    explanation:
+      en: "*freundlich* ends in *-lich*, so the noun takes *-keit*: *die Freundlichkeit*."
+      fa: "*freundlich* به *-lich* ختم می‌شود، پس اسم آن *-keit* می‌گیرد: *die Freundlichkeit*."
+      de: "*Freundlich* endet auf *-lich*. Darum: *die Freundlichkeit*."
+  - id: q4
+    type: gap-fill
+    prompt: Nach dem Training bin ich immer sehr ___.
+    options: [Hunger, hungrig, hungerlich]
+    answer: hungrig
+    explanation:
+      en: "After *sein* comes the adjective: *der Hunger* → *hungrig*."
+      fa: "پس از *sein* صفت می‌آید: *der Hunger* و *hungrig*."
+      de: "Nach *sein* kommt das Adjektiv: *der Hunger* – *hungrig*."
+  - id: q5
+    type: gap-fill
+    prompt: Heute ist es kalt und sehr ___.
+    options: [windlich, Wind, windig]
+    answer: windig
+    explanation:
+      en: "Weather adjectives often take *-ig*: *der Wind* → *windig*."
+      fa: "صفت‌های آب‌وهوا اغلب با *-ig* ساخته می‌شوند: *der Wind* و *windig*."
+      de: "Wetter-Adjektive haben oft *-ig*: *der Wind* – *windig*."
+  - id: q6
+    type: gap-fill
+    prompt: Der Bus fährt ___, auch am Sonntag.
+    options: [täglich, tagig, taglich]
+    answer: täglich
+    explanation:
+      en: "*der Tag* + *-lich*, with an umlaut: *täglich* (every day)."
+      fa: "*der Tag* و *-lich*، با دو نقطه (*Umlaut*): *täglich* (هر روز)."
+      de: "*Der Tag* + *-lich*, mit Umlaut: *täglich* (= jeden Tag)."
+  - id: q7
+    type: gap-fill
+    prompt: Das Buch ist wirklich ___. Du musst es lesen!
+    options: [gelesen, lesenswert, lesenwert]
+    answer: lesenswert
+    explanation:
+      en: "*lesen* + *-s-* + *-wert*: *lesenswert*, worth reading."
+      fa: "*lesen* و *-s-* و *-wert*: *lesenswert*، یعنی خواندنی."
+      de: "*Lesen* + *-s-* + *-wert*: *lesenswert*. Man sollte es lesen."
+  - id: q8
+    type: gap-fill
+    prompt: Das Hotel ist gut und ___. Ein Zimmer kostet nur 50 Euro.
+    options: [Preis, preiswert, preislich]
+    answer: preiswert
+    explanation:
+      en: "*preiswert* means good value, not expensive."
+      fa: "*preiswert* یعنی ارزان و به‌صرفه."
+      de: "*Preiswert* heißt: nicht teuer und gut."
+  - id: q9
+    type: gap-fill
+    prompt: Ich habe die Prüfung bestanden. Ich bin so ___!
+    options: [glücklich, Glück, glückig]
+    answer: glücklich
+    explanation:
+      en: "*das Glück* + *-lich*: *glücklich* (happy)."
+      fa: "*das Glück* و *-lich*: *glücklich* (خوشحال)."
+      de: "*Das Glück* + *-lich*: *glücklich*."
+  - id: q10
+    type: multiple-choice
+    prompt: Welches Nomen hat den Artikel „die“?
+    options: [Fenster, Kühlschrank, Sicherheit]
+    answer: Sicherheit
+    explanation:
+      en: "Nouns in *-heit* and *-keit* are always feminine: *die Sicherheit*."
+      fa: "اسم‌هایی که به *-heit* و *-keit* ختم می‌شوند همیشه مؤنث‌اند: *die Sicherheit*."
+      de: "Nomen mit *-heit* und *-keit* sind immer feminin: *die Sicherheit*."
+  - id: q11
+    type: multiple-choice
+    prompt: "„Der Dom ist sehenswert.“ Was bedeutet das?"
+    options: [Man kann den Dom nicht sehen., Man sollte den Dom unbedingt ansehen., Man sieht den Dom jeden Tag.]
+    answer: Man sollte den Dom unbedingt ansehen.
+    explanation:
+      en: "*-wert* after a verb means worth doing: the cathedral is worth seeing."
+      fa: "*-wert* پس از فعل یعنی ارزش انجام دادن دارد: کلیسای جامع دیدنی است."
+      de: "*-wert* nach einem Verb heißt: Man sollte es tun. Man sollte den Dom sehen."
+  - id: q12
+    type: multiple-choice
+    prompt: "„Die Zeitschrift erscheint monatlich.“ Was bedeutet das?"
+    options: [Sie erscheint jeden Tag., Sie erscheint nur im Sommer., Sie erscheint einmal im Monat.]
+    answer: Sie erscheint einmal im Monat.
+    explanation:
+      en: "*der Monat* + *-lich*: *monatlich*, every month."
+      fa: "*der Monat* و *-lich*: *monatlich*، یعنی ماهانه."
+      de: "*Der Monat* + *-lich*: *monatlich* = jeden Monat."
+  - id: q13
+    type: true-false
+    prompt: Pünktlichkeit ist für mich sehr wichtig.
+    answer: true
+    explanation:
+      en: "*pünktlich* ends in *-lich*, so *-keit*: *die Pünktlichkeit*. The sentence is correct."
+      fa: "*pünktlich* به *-lich* ختم می‌شود، پس *-keit*: *die Pünktlichkeit*. جمله درست است."
+      de: "*Pünktlich* endet auf *-lich*, also *-keit*: *die Pünktlichkeit*. Der Satz ist richtig."
+  - id: q14
+    type: true-false
+    prompt: Meine Oma hat eine schwere Krankkeit.
+    answer: false
+    explanation:
+      en: "*krank* has none of the endings *-ig*, *-lich*, *-bar*, *-sam*, so *-heit*: *die Krankheit*."
+      fa: "*krank* به هیچ‌یک از *-ig*، *-lich*، *-bar* و *-sam* ختم نمی‌شود، پس *-heit*: *die Krankheit*."
+      de: "*Krank* endet nicht auf *-ig*, *-lich*, *-bar* oder *-sam*, also *-heit*: *die Krankheit*."
+  - id: q15
+    type: true-false
+    prompt: Morgen wird das Wetter sonnig und warm.
+    answer: true
+    explanation:
+      en: "*die Sonne* + *-ig*: *sonnig*. The sentence is correct."
+      fa: "*die Sonne* و *-ig*: *sonnig*. جمله درست است."
+      de: "*Die Sonne* + *-ig*: *sonnig*. Der Satz ist richtig."
+  - id: q16
+    type: true-false
+    prompt: Der Film ist wirklich sehenwert.
+    answer: false
+    explanation:
+      en: "A linking *-s-* stands before *-wert*: *sehenswert*."
+      fa: "پیش از *-wert* حرف میانجی *-s-* می‌آید: *sehenswert*."
+      de: "Vor *-wert* steht ein *-s-*: *sehenswert*."
+  - id: q17
+    type: find-error
+    prompt: Wir hatten viele Schwierigheiten mit dem Vermieter.
+    answer: Schwierigheiten
+    explanation:
+      en: "*schwierig* ends in *-ig*, so the noun takes *-keit*: *Schwierigkeiten*."
+      fa: "*schwierig* به *-ig* ختم می‌شود، پس اسم آن *-keit* می‌گیرد: *Schwierigkeiten*."
+      de: "*Schwierig* endet auf *-ig*, also *-keit*: *Schwierigkeiten*."
+  - id: q18
+    type: find-error
+    prompt: Ich danke Ihnen für Ihre Ehrlichheit.
+    answer: Ehrlichheit
+    explanation:
+      en: "*ehrlich* ends in *-lich*, so *-keit*: *die Ehrlichkeit*."
+      fa: "*ehrlich* به *-lich* ختم می‌شود، پس *-keit*: *die Ehrlichkeit*."
+      de: "*Ehrlich* endet auf *-lich*, also *-keit*: *die Ehrlichkeit*."
+  - id: q19
+    type: typed-gap-fill
+    prompt: gesund – die ___
+    answers: [Gesundheit]
+    explanation:
+      en: "*gesund* takes *-heit*: *die Gesundheit*."
+      fa: "*gesund* پسوند *-heit* می‌گیرد: *die Gesundheit*."
+      de: "*Gesund* bekommt *-heit*: *die Gesundheit*."
+  - id: q20
+    type: typed-gap-fill
+    prompt: möglich – die ___
+    answers: [Möglichkeit]
+    explanation:
+      en: "After *-lich* comes *-keit*: *die Möglichkeit*."
+      fa: "پس از *-lich* پسوند *-keit* می‌آید: *die Möglichkeit*."
+      de: "Nach *-lich* kommt *-keit*: *die Möglichkeit*."
+  - id: q21
+    type: typed-gap-fill
+    prompt: mit viel Sonne = ___ (-ig)
+    answers: [sonnig]
+    explanation:
+      en: "*die Sonne* + *-ig*: *sonnig*."
+      fa: "*die Sonne* و *-ig*: *sonnig*."
+      de: "*Die Sonne* + *-ig*: *sonnig*."
+  - id: q22
+    type: typed-gap-fill
+    prompt: jeden Tag = ___ (-lich)
+    answers: [täglich]
+    explanation:
+      en: "*der Tag* + *-lich*, with an umlaut: *täglich*."
+      fa: "*der Tag* و *-lich*، با دو نقطه (*Umlaut*): *täglich*."
+      de: "*Der Tag* + *-lich*, mit Umlaut: *täglich*."
+  - id: q23
+    type: typed-gap-fill
+    prompt: Man sollte das Buch lesen. Es ist ___ (-wert).
+    answers: [lesenswert]
+    explanation:
+      en: "*lesen* + *-s-* + *-wert*: *lesenswert*."
+      fa: "*lesen* و *-s-* و *-wert*: *lesenswert*."
+      de: "*Lesen* + *-s-* + *-wert*: *lesenswert*."
+  - id: q24
+    type: matching
+    answer:
+      - [die Krankheit, krank]
+      - [die Freundlichkeit, freundlich]
+      - [die Kindheit, das Kind]
+      - [die Schwierigkeit, schwierig]
+    explanation:
+      en: "*-keit* after *-lich* and *-ig*, otherwise *-heit*, also after a few nouns."
+      fa: "*-keit* پس از *-lich* و *-ig*، و در بقیهٔ موارد *-heit*، که پس از چند اسم هم می‌آید."
+      de: "*-keit* nach *-lich* und *-ig*, sonst *-heit*, auch nach einigen Nomen."
+
+review:
+  - reviewer: an independent AI agent (fresh Claude Opus 5.5 subagent, blind pass on
+      the review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      q1: 787d28ef
+      q2: b8089cc9
+      q3: 0b53576f
+      q4: 002f3c6b
+      q5: 215ab93a
+      q6: b786eb86
+      q7: e0fb5d2f
+      q8: 7bf7d041
+      q9: 0f65eb55
+      q10: 91fb0243
+      q11: f7c86924
+      q12: a79bc4c5
+      q13: f94e459d
+      q14: 8d87e58b
+      q15: 4f6bf341
+      q16: 6a19f97a
+      q17: 8eee93bd
+      q18: 67df495b
+      q19: 81fb1f1f
+      q20: 5104dd3f
+      q21: 549fdf93
+      q22: 677d0358
+      q23: e2b3f323
+      q24: 09ada1c7

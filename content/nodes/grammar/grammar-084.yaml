@@ -269,7 +269,27 @@ questions:
       de: "Das Verb steht an Position 2. *Man* steht direkt davor oder danach."
 
 review:
-  reviewer: two independent AI agents (Claude Opus 5.5 subagents, blind passes on
-    the review sheet only; the second on the rewritten order-1; not people)
-  date: 2026-11-28
-  pool: 1db03042af89f8ca
+  - reviewer: two independent AI agents (Claude Opus 5.5 subagents, blind passes on
+      the review sheet only; the second on the rewritten order-1; not people)
+    date: 2026-11-28
+    questions:
+      gap-1: d42b9227
+      gap-2: 584e5f46
+      gap-3: 88ebf3bb
+      gap-4: 3232d13e
+      choice-1: df797b29
+      choice-2: c60547ea
+      choice-3: c3eada7e
+      true-1: eaead8fe
+      true-2: acbe4fd2
+      true-3: 02dbdf24
+      true-4: 07687db7
+      typed-gap-1: ac67d085
+      typed-gap-2: e7fb16fc
+      typed-gap-3: ad47e3ce
+      typed-gap-4: a59db548
+      typed-gap-5: 41e7938c
+      error-1: d2d67366
+      error-2: 0d20fdf4
+      order-1: ee46252b
+      order-2: 6841b498
