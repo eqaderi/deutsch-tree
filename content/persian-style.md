@@ -136,6 +136,8 @@ its first mention in a node.
 | participle (*Partizip I* or *II*), in general | Partizip | صفت فعلی |
 | principal parts (*gehen*, *ging*, *ist gegangen*) | Stammformen | سه صورت اصلی فعل |
 | Konjunktiv II | Konjunktiv II | *Konjunktiv II* (وجه شرطی) |
+| Konjunktiv I (reported speech, *er sei*) | Konjunktiv I | *Konjunktiv I* (وجه نقل‌قول) |
+| indicative (the ordinary form of the verb) | Indikativ | وجه اخباری (*Indikativ*) |
 | passive | Passiv | مجهول |
 | active (the opposite of passive) | Aktiv | معلوم |
 | negation | Negation | نفی |

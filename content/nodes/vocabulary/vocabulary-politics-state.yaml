@@ -1,39 +1,398 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-politics-state
 kind: vocabulary
 level: B1
 chapter: b1-words-society
 order: 1
-status: coming-soon
+status: published
 title:
   en: "Politics and the state"
   fa: "سیاست و دولت"
   de: "Politik und Staat"
+attemptSize: 15
 words:
+  # Staat is the country as a political whole, Regierung the people who govern it.
   - word: Staat
+    class: noun
+    article: der
+    plural: Staaten
+    level: B1
+    meaning:
+      en: state (a country as a political unit)
+      fa: کشور (به‌عنوان واحد سیاسی)، حکومت
+    definition: ein Land mit seinen Gesetzen, seinen Ämtern und seiner Regierung
+    example:
+      de: Der Staat bezahlt einen Teil der Kosten für den Kindergarten.
+      en: The state pays part of the cost of the nursery.
+      fa: حکومت بخشی از هزینهٔ مهدکودک را می‌پردازد.
+    tooCloseTo: [Regierung, Bund]
+
   - word: Regierung
+    class: noun
+    article: die
+    plural: Regierungen
+    level: B1
+    meaning:
+      en: government (the people who govern a country)
+      fa: دولت (هیئت وزیران)
+    definition: die Gruppe von Politikern, die ein Land führt, zum Beispiel der Kanzler und die Minister
+    example:
+      de: Die neue Regierung will mehr Geld für Schulen ausgeben.
+      en: The new government wants to spend more money on schools.
+      fa: دولت جدید می‌خواهد پول بیشتری برای مدرسه‌ها خرج کند.
+    alsoAccepted: [das Kabinett]
+    tooCloseTo: [Staat]
+
   - word: Parlament
+    class: noun
+    article: das
+    plural: Parlamente
+    level: B1
+    meaning:
+      en: parliament
+      fa: مجلس، پارلمان
+    definition: die Versammlung von gewählten Politikern, die über neue Gesetze entscheidet
+    example:
+      de: Das Parlament hat gestern über das neue Gesetz diskutiert.
+      en: Parliament discussed the new law yesterday.
+      fa: مجلس دیروز دربارهٔ قانون تازه بحث کرد.
+    alsoAccepted: [die Volksvertretung]
+    tooCloseTo: [Bundestag, Europäische Parlament]
+
   - word: Bundestag
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: the Bundestag (the German federal parliament)
+      fa: بوندستاگ (مجلس فدرال آلمان)
+    definition: das Parlament von ganz Deutschland, das in Berlin sitzt
+    example:
+      de: Alle vier Jahre wählen die Deutschen einen neuen Bundestag.
+      en: Every four years the Germans elect a new Bundestag.
+      fa: آلمانی‌ها هر چهار سال یک بار بوندستاگ تازه‌ای انتخاب می‌کنند.
+    tooCloseTo: [Parlament, Europäische Parlament]
+
   - word: Bundeskanzler
+    class: noun
+    article: der
+    plural: Bundeskanzler
+    level: B1
+    meaning:
+      en: Federal Chancellor (head of the German government)
+      fa: صدراعظم (رئیس دولت آلمان)
+    definition: der Politiker, der die Regierung in Deutschland oder Österreich leitet
+    example:
+      de: Der Bundeskanzler hat heute eine Rede im Bundestag gehalten.
+      en: The Chancellor gave a speech in the Bundestag today.
+      fa: صدراعظم امروز در بوندستاگ سخنرانی کرد.
+    alsoAccepted: [die Bundeskanzlerin, der Kanzler, die Kanzlerin]
+    tooCloseTo: [Bundespräsident]
+
   - word: Bundespräsident
+    class: noun
+    article: der
+    plural: Bundespräsidenten
+    level: B1
+    meaning:
+      en: Federal President (head of state of Germany or Austria)
+      fa: رئیس‌جمهور فدرال (رئیس کشور در آلمان یا اتریش)
+    definition: der Politiker an der Spitze des Staates in Deutschland oder Österreich, der aber nicht die Regierung führt
+    example:
+      de: Der Bundespräsident besucht nächste Woche Frankreich.
+      en: The Federal President is visiting France next week.
+      fa: رئیس‌جمهور فدرال هفتهٔ آینده به فرانسه سفر می‌کند.
+    alsoAccepted: [die Bundespräsidentin]
+    tooCloseTo: [Bundeskanzler]
+
   - word: Minister
+    class: noun
+    article: der
+    plural: Minister
+    level: B1
+    meaning:
+      en: minister (member of the government)
+      fa: وزیر
+    definition: ein Mitglied der Regierung, das für einen Bereich verantwortlich ist, zum Beispiel für Gesundheit
+    example:
+      de: Der Minister für Umwelt besucht heute unsere Stadt.
+      en: The environment minister is visiting our town today.
+      fa: وزیر محیط زیست امروز از شهر ما دیدن می‌کند.
+    alsoAccepted: [die Ministerin]
+
   - word: Bürgermeister
+    class: noun
+    article: der
+    plural: Bürgermeister
+    level: B1
+    meaning:
+      en: mayor
+      fa: شهردار
+    definition: die Person, die eine Stadt oder ein Dorf leitet
+    example:
+      de: Der Bürgermeister hat den neuen Spielplatz eröffnet.
+      en: The mayor opened the new playground.
+      fa: شهردار زمین بازی تازه را افتتاح کرد.
+    alsoAccepted: [die Bürgermeisterin]
+
   - word: Politik
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: politics
+      fa: سیاست
+    definition: alles, was mit der Führung eines Landes, mit Parteien und Wahlen zu tun hat
+    example:
+      de: Mein Bruder interessiert sich sehr für Politik.
+      en: My brother is very interested in politics.
+      fa: برادرم به سیاست خیلی علاقه دارد.
+
   - word: Politiker
+    class: noun
+    article: der
+    plural: Politiker
+    level: B1
+    meaning:
+      en: politician
+      fa: سیاستمدار
+    definition: eine Person, die in einer Partei, im Parlament oder in der Regierung arbeitet
+    example:
+      de: Viele Politiker sprechen vor der Wahl über Wohnungen.
+      en: Many politicians talk about housing before the election.
+      fa: بسیاری از سیاستمداران پیش از انتخابات دربارهٔ مسکن حرف می‌زنند.
+    alsoAccepted: [die Politikerin]
+
   - word: politisch
+    class: adjective
+    level: B1
+    meaning:
+      en: political
+      fa: سیاسی
+    definition: so, dass es mit der Führung eines Landes, mit Parteien oder Wahlen zu tun hat
+    example:
+      de: Wir sprechen beim Essen nicht über politische Themen.
+      en: We don't talk about political topics at dinner.
+      fa: سر غذا دربارهٔ موضوع‌های سیاسی حرف نمی‌زنیم.
+
   - word: Partei
+    class: noun
+    article: die
+    plural: Parteien
+    level: B1
+    meaning:
+      en: (political) party
+      fa: حزب
+    definition: eine Gruppe von Menschen mit ähnlichen politischen Zielen, die man wählen kann
+    example:
+      de: Welche Partei hast du bei der letzten Wahl gewählt?
+      en: Which party did you vote for in the last election?
+      fa: در انتخابات گذشته به کدام حزب رأی دادی؟
+
   - word: Wahl
+    class: noun
+    article: die
+    plural: Wahlen
+    level: B1
+    meaning:
+      en: election
+      fa: انتخابات
+    definition: wenn die Bürger entscheiden, wer im Parlament oder im Rathaus sitzt
+    example:
+      de: Die nächste Wahl ist im September.
+      en: The next election is in September.
+      fa: انتخابات بعدی در ماه سپتامبر است.
+
   - word: abstimmen
+    class: verb
+    level: B1
+    meaning:
+      en: to vote (on a question or a proposal)
+      fa: رأی دادن (دربارهٔ پیشنهاد یا موضوعی)
+    definition: zusammen entscheiden, indem jeder Ja oder Nein sagt oder die Hand hebt
+    example:
+      de: Am Ende der Versammlung stimmen alle Mitglieder über den Plan ab.
+      en: At the end of the meeting all the members vote on the plan.
+      fa: در پایان جلسه، همهٔ اعضا دربارهٔ این طرح رأی می‌دهند.
+
   - word: Demokratie
+    class: noun
+    article: die
+    plural: Demokratien
+    level: B1
+    meaning:
+      en: democracy
+      fa: دموکراسی، مردم‌سالاری
+    definition: eine Form des Staates, in der das Volk die Regierung wählt
+    example:
+      de: In einer Demokratie darf jeder seine Meinung sagen.
+      en: In a democracy everyone may say what they think.
+      fa: در دموکراسی هر کسی حق دارد نظرش را بگوید.
+    tooCloseTo: [demokratisch]
+
   - word: demokratisch
+    class: adjective
+    level: B1
+    meaning:
+      en: democratic
+      fa: دموکراتیک، مردم‌سالارانه
+    definition: so, dass alle mitbestimmen dürfen und die Mehrheit entscheidet
+    example:
+      de: Wir haben den Klassensprecher demokratisch gewählt.
+      en: We elected the class representative democratically.
+      fa: نمایندهٔ کلاس را به‌شیوهٔ دموکراتیک انتخاب کردیم.
+    tooCloseTo: [Demokratie]
+
   - word: konservativ
+    class: adjective
+    level: B1
+    meaning:
+      en: conservative
+      fa: محافظه‌کار
+    definition: so, dass man alte Werte und Traditionen behalten und wenig ändern möchte
+    example:
+      de: Mein Großvater wählt seit vielen Jahren eine konservative Partei.
+      en: My grandfather has voted for a conservative party for many years.
+      fa: پدربزرگم سال‌هاست به یک حزب محافظه‌کار رأی می‌دهد.
+
   - word: liberal
+    class: adjective
+    level: B1
+    meaning:
+      en: liberal
+      fa: لیبرال، آزادی‌خواه
+    definition: so, dass einem die Freiheit jedes einzelnen Menschen sehr wichtig ist
+    example:
+      de: Die Stadt ist für ihre liberale Politik bekannt.
+      en: The city is known for its liberal politics.
+      fa: این شهر به سیاست‌های لیبرالش شناخته می‌شود.
+    alsoAccepted: [freiheitlich]
+
   - word: Bund
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: the Federation (the federal level, as opposed to the federal states)
+      fa: فدراسیون (کل کشور در برابر ایالت‌ها)
+    definition: in Deutschland der ganze Staat, im Unterschied zu den einzelnen Ländern wie Bayern oder Hessen
+    example:
+      de: Die Autobahnen bezahlt der Bund, die Schulen bezahlen die Länder.
+      en: The federal government pays for the motorways, the states pay for the schools.
+      fa: هزینهٔ بزرگراه‌ها را دولت فدرال می‌پردازد و هزینهٔ مدرسه‌ها را ایالت‌ها.
+    tooCloseTo: [Staat, Bundesrepublik Deutschland]
+
   - word: Bundesland
+    class: noun
+    article: das
+    plural: Bundesländer
+    level: B1
+    meaning:
+      en: federal state (of Germany or Austria)
+      fa: ایالت (در آلمان یا اتریش)
+    definition: ein Teil von Deutschland oder Österreich mit eigener Regierung, zum Beispiel Bayern oder Tirol
+    example:
+      de: Deutschland hat sechzehn Bundesländer.
+      en: Germany has sixteen federal states.
+      fa: آلمان شانزده ایالت دارد.
+    alsoAccepted: [das Land]
+
   - word: Bundesrepublik Deutschland
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: the Federal Republic of Germany (the official name of Germany)
+      fa: جمهوری فدرال آلمان (نام رسمی آلمان)
+    definition: der offizielle Name des Staates mit der Hauptstadt Berlin
+    example:
+      de: Die Bundesrepublik Deutschland wurde im Jahr 1949 gegründet.
+      en: The Federal Republic of Germany was founded in 1949.
+      fa: جمهوری فدرال آلمان در سال ۱۹۴۹ بنیان گذاشته شد.
+    alsoAccepted: [Deutschland]
+    tooCloseTo: [Bund]
+
+  # EU and Europäische Union are the same; each is right when the other is asked for.
   - word: EU
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: the EU (the short name)
+      fa: اتحادیهٔ اروپا (نام کوتاه)
+    definition: die Abkürzung für die Gemeinschaft von vielen Staaten in Europa mit Sitz in Brüssel
+    example:
+      de: Viele Länder der EU bezahlen mit dem Euro.
+      en: Many countries of the EU pay with the euro.
+      fa: بسیاری از کشورهای اتحادیهٔ اروپا با یورو پرداخت می‌کنند.
+    alsoAccepted: [die Europäische Union]
+    tooCloseTo: [Europäische Union, Europäische Parlament]
+
   - word: Europäische Union
-  - word: Europäisches Parlament
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: the European Union (the full name)
+      fa: اتحادیهٔ اروپا (نام کامل)
+    definition: der lange Name für die Gemeinschaft von vielen Staaten in Europa mit Sitz in Brüssel
+    example:
+      de: In der Europäischen Union kann man ohne Visum reisen und arbeiten.
+      en: In the European Union you can travel and work without a visa.
+      fa: در اتحادیهٔ اروپا می‌توان بدون روادید سفر کرد و کار کرد.
+    alsoAccepted: [die EU]
+    tooCloseTo: [EU, Europäische Parlament]
+
+  - word: Europäische Parlament
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: the European Parliament
+      fa: پارلمان اروپا
+    definition: die Versammlung von Politikern aus allen Ländern der EU, die die Bürger direkt wählen
+    example:
+      de: Das Europäische Parlament trifft sich oft in Straßburg.
+      en: The European Parliament often meets in Strasbourg.
+      fa: پارلمان اروپا اغلب در استراسبورگ تشکیل جلسه می‌دهد.
+    alsoAccepted: [das Europaparlament, das EU-Parlament]
+    tooCloseTo: [Parlament, Bundestag, EU, Europäische Union]
+
   - word: staatlich
+    class: adjective
+    level: B1
+    meaning:
+      en: state, state-run (of or run by the state)
+      fa: دولتی
+    definition: so, dass es dem Staat gehört oder vom Staat kommt
+    example:
+      de: Meine Tochter geht auf eine staatliche Schule.
+      en: My daughter goes to a state school.
+      fa: دخترم به مدرسه‌ای دولتی می‌رود.
+
   - word: national
+    class: adjective
+    level: B1
+    meaning:
+      en: national (of a whole country)
+      fa: ملی
+    definition: so, dass es zu einem Volk oder einem Staat als Ganzem gehört, zum Beispiel eine Fahne oder ein Feiertag
+    example:
+      de: Der dritte Oktober ist in Deutschland ein nationaler Feiertag.
+      en: The third of October is a national holiday in Germany.
+      fa: سوم اکتبر در آلمان تعطیل ملی است.
+
+review:
+  reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+    sheets only: all 156 questions, then the 8 changed after the first one's
+    answers and objection; not people)"
+  date: 2026-11-28
+  pool: dbd34085d8647791

@@ -1,13 +1,342 @@
-# Grammar list row 40.
+# Grammar list row 40. könnte as a form is row 39; here the Konjunktiv II
+# of müssen, dürfen, können and sollen and what each one is used for.
 id: grammar-040
 kind: grammar
 level: B1
 chapter: b1-modal-konjunktiv
 order: 3
-status: coming-soon
+status: published
 recogniseOnly: false
 prerequisites: [grammar-018, grammar-039]
 title:
   en: "*Konjunktiv II* of modal verbs"
   fa: "*Konjunktiv II* فعل‌های وجهی"
   de: "Konjunktiv II der Modalverben"
+
+explanations:
+  en:
+    rule: >
+      The *Konjunktiv II* of a modal verb is its past (*Präteritum*), with an
+      umlaut where the infinitive has one: *konnte* → *könnte*, *musste* →
+      *müsste*, *durfte* → *dürfte*. *Sollen* has no umlaut, so *sollte* looks
+      like the past, and the situation shows which one is meant. The endings
+      are those of *könnte*: *ich* and *er* / *sie* / *es* without one, *du
+      -st*, *wir* and *sie* / *Sie -n*, *ihr -t*. The infinitive goes to the
+      end. Each form has its own use. *Sollte* gives advice: *Du solltest
+      mehr schlafen.* *Müsste* says what would really be necessary (*Ich
+      müsste mehr Sport machen.*) or what you expect (*Der Bus müsste gleich
+      kommen.*). *Könnte* makes a suggestion or a polite request, or says
+      that something is possible: *Wir könnten ins Kino gehen.* *Dürfte*
+      asks for permission very politely: *Dürfte ich kurz stören?*
+  fa:
+    rule: >
+      *Konjunktiv II* (وجه شرطی) فعل وجهی همان گذشتهٔ ساده (*Präteritum*) آن
+      است، با دو نقطه (*Umlaut*) اگر مصدر دو نقطه دارد: *könnte* از *konnte*،
+      *müsste* از *musste* و *dürfte* از *durfte*. *sollen* دو نقطه ندارد، پس
+      *sollte* شبیه گذشته است و موقعیت نشان می‌دهد کدام منظور است. شناسه‌ها
+      همان شناسه‌های *könnte* است: *ich* و *er* / *sie* / *es* بدون شناسه،
+      *du* با *-st*، *wir* و *sie* / *Sie* با *-n*، *ihr* با *-t*. مصدر به
+      پایان جمله می‌رود. هر صورت کاربرد خودش را دارد. *sollte* توصیه است:
+      *Du solltest mehr schlafen.* *müsste* می‌گوید چه کاری در واقع لازم است
+      (*Ich müsste mehr Sport machen.*) یا چه چیزی را انتظار دارید (*Der Bus
+      müsste gleich kommen.*). *könnte* پیشنهاد یا درخواست مؤدبانه است، یا
+      می‌گوید چیزی ممکن است: *Wir könnten ins Kino gehen.* *dürfte* بسیار
+      مؤدبانه اجازه می‌خواهد: *Dürfte ich kurz stören?*
+  de:
+    rule: >
+      Den Konjunktiv II eines Modalverbs bildet man aus dem Präteritum. Hat
+      der Infinitiv einen Umlaut, bekommt auch die Form einen: *konnte* →
+      *könnte*, *musste* → *müsste*, *durfte* → *dürfte*. *Sollen* hat keinen
+      Umlaut. Darum sieht *sollte* wie das Präteritum aus, und die Situation
+      zeigt, was gemeint ist. Die Endungen sind wie bei *könnte*: *ich* und
+      *er* / *sie* / *es* ohne Endung, *du -st*, *wir* und *sie* / *Sie -n*,
+      *ihr -t*. Der Infinitiv steht am Ende. Jede Form hat ihre Aufgabe.
+      *Sollte* ist ein Rat: *Du solltest mehr schlafen.* *Müsste* sagt, was
+      eigentlich nötig ist (*Ich müsste mehr Sport machen.*), oder was man
+      erwartet (*Der Bus müsste gleich kommen.*). *Könnte* ist ein Vorschlag,
+      eine höfliche Bitte oder eine Möglichkeit: *Wir könnten ins Kino
+      gehen.* Mit *dürfte* fragt man sehr höflich um Erlaubnis: *Dürfte ich
+      kurz stören?*
+
+table:
+  columns:
+    - { en: Person, fa: شخص, de: Person }
+    - { en: "*können*", fa: "*können*", de: "*können*" }
+    - { en: "*müssen*", fa: "*müssen*", de: "*müssen*" }
+    - { en: "*dürfen*", fa: "*dürfen*", de: "*dürfen*" }
+    - { en: "*sollen*", fa: "*sollen*", de: "*sollen*" }
+  rows:
+    - [ich, könnte, müsste, dürfte, sollte]
+    - [du, könntest, müsstest, dürftest, solltest]
+    - [er / sie / es, könnte, müsste, dürfte, sollte]
+    - [wir, könnten, müssten, dürften, sollten]
+    - [ihr, könntet, müsstet, dürftet, solltet]
+    - [sie / Sie, könnten, müssten, dürften, sollten]
+
+examples:
+  - de: Du hast Fieber. Du solltest zum Arzt gehen.
+    en: You have a temperature. You should go to the doctor.
+    fa: تب داری. بهتر است پیش پزشک بروی.
+  - de: Ihr solltet nicht so spät ins Bett gehen.
+    en: You (plural) shouldn't go to bed so late.
+    fa: بهتر است این‌قدر دیر نخوابید.
+  - de: Ich müsste eigentlich mehr Sport machen.
+    en: I really ought to do more sport.
+    fa: راستش باید بیشتر ورزش کنم.
+  - de: Der Bus müsste gleich kommen.
+    en: The bus should be here any minute.
+    fa: اتوبوس قاعدتاً باید همین الان برسد.
+  - de: Das müsste eigentlich funktionieren.
+    en: That ought to work.
+    fa: قاعدتاً باید کار کند.
+  - de: Wir könnten am Wochenende zusammen kochen.
+    en: We could cook together at the weekend.
+    fa: می‌توانیم آخر هفته با هم آشپزی کنیم.
+  - de: Könnten Sie mir bitte helfen?
+    en: Could you help me, please?
+    fa: ممکن است کمکم کنید؟
+  - de: Dürfte ich kurz Ihr Telefon benutzen?
+    en: Might I use your phone for a moment?
+    fa: اجازه می‌دهید یک لحظه از تلفنتان استفاده کنم؟
+
+mistakes:
+  - wrong: Du söllest mehr Wasser trinken.
+    right: Du solltest mehr Wasser trinken.
+    why:
+      en: "*Sollen* takes no umlaut in the *Konjunktiv II*: *du solltest*."
+      fa: "*sollen* در *Konjunktiv II* دو نقطه نمی‌گیرد: *du solltest*."
+      de: "*Sollen* hat im Konjunktiv II keinen Umlaut: *du solltest*."
+  - wrong: Der Zug musste gleich ankommen.
+    right: Der Zug müsste gleich ankommen.
+    why:
+      en: "*Musste* is the past and does not fit *gleich*. What you expect is *müsste*, with *ü*."
+      fa: "*musste* گذشته است و با *gleich* جور نیست. برای انتظار، *müsste* با *ü* لازم است."
+      de: "*Musste* ist Präteritum und passt nicht zu *gleich*. Eine Erwartung braucht *müsste* mit *ü*."
+  - wrong: Durfte ich bitte das Fenster aufmachen?
+    right: Dürfte ich bitte das Fenster aufmachen?
+    why:
+      en: "A polite question about now needs *dürfte*, with *ü*. *Durfte* is the past."
+      fa: "پرسش مؤدبانه دربارهٔ اکنون *dürfte* با *ü* لازم دارد. *durfte* گذشته است."
+      de: "Eine höfliche Frage jetzt braucht *dürfte* mit *ü*. *Durfte* ist Präteritum."
+  - wrong: Ihr solltest früher losfahren.
+    right: Ihr solltet früher losfahren.
+    why:
+      en: "With *ihr* the ending is *-t*: *ihr solltet*."
+      fa: "با *ihr* شناسه *-t* است: *ihr solltet*."
+      de: "Bei *ihr* ist die Endung *-t*: *ihr solltet*."
+  - wrong: Du solltest mehr zu schlafen.
+    right: Du solltest mehr schlafen.
+    why:
+      en: "After a modal verb the infinitive has no *zu*."
+      fa: "پس از فعل وجهی، مصدر بدون *zu* می‌آید."
+      de: "Nach einem Modalverb steht der Infinitiv ohne *zu*."
+
+questions:
+  - id: q1
+    type: gap-fill
+    prompt: Du hast Fieber. Du ___ zum Arzt gehen.
+    options: [sollte, solltest, solltet]
+    answer: solltest
+    explanation:
+      en: "With *du* the ending is *-st*: *solltest*."
+      fa: "با *du* شناسه *-st* است: *solltest*."
+      de: "Bei *du* ist die Endung *-st*: *solltest*."
+  - id: q2
+    type: gap-fill
+    prompt: Der Zug ist pünktlich. Er ___ in fünf Minuten ankommen.
+    options: [müsstet, müsste, musste]
+    answer: müsste
+    explanation:
+      en: "An expectation about the next minutes: *müsste*, with *ü*. *Musste* is the past."
+      fa: "انتظاری دربارهٔ چند دقیقهٔ بعد: *müsste* با *ü*. *musste* گذشته است."
+      de: "Eine Erwartung für die nächsten Minuten: *müsste* mit *ü*. *Musste* ist Präteritum."
+  - id: q3
+    type: gap-fill
+    prompt: ___ ich kurz Ihr Telefon benutzen?
+    options: [Dürftet, Durfte, Dürfte]
+    answer: Dürfte
+    explanation:
+      en: "A very polite request for permission now: *Dürfte ich …?*"
+      fa: "خواستن اجازه به‌صورت بسیار مؤدبانه دربارهٔ اکنون: *Dürfte ich …?*"
+      de: "Sehr höflich um Erlaubnis fragen, jetzt: *Dürfte ich …?*"
+  - id: q4
+    type: gap-fill
+    prompt: Wir ___ am Wochenende ins Kino gehen. Hast du Lust?
+    options: [könnten, konnten, könntet]
+    answer: könnten
+    explanation:
+      en: "A suggestion with *wir*: *könnten*, with *ö*."
+      fa: "پیشنهاد با *wir*: *könnten* با *ö*."
+      de: "Ein Vorschlag mit *wir*: *könnten* mit *ö*."
+  - id: q5
+    type: multiple-choice
+    prompt: "„Du solltest weniger Kaffee trinken.“ Was ist das?"
+    options: [ein Verbot, ein Rat, eine Frage]
+    answer: ein Rat
+    explanation:
+      en: "*Sollte* + infinitive is advice."
+      fa: "*sollte* با مصدر توصیه است."
+      de: "*Sollte* + Infinitiv ist ein Rat."
+  - id: q6
+    type: multiple-choice
+    prompt: "„Das Paket müsste morgen ankommen.“ Was heißt das?"
+    options:
+      [
+        "Das Paket ist schon angekommen.",
+        "Der Sprecher erwartet, dass das Paket morgen ankommt.",
+        "Das Paket darf morgen nicht ankommen.",
+      ]
+    answer: Der Sprecher erwartet, dass das Paket morgen ankommt.
+    explanation:
+      en: "*Müsste* here is what the speaker expects: it should arrive tomorrow."
+      fa: "*müsste* این‌جا انتظار گوینده است: قاعدتاً باید فردا برسد."
+      de: "*Müsste* ist hier eine Erwartung: Es kommt wahrscheinlich morgen an."
+  - id: q7
+    type: multiple-choice
+    prompt: "„Dürfte ich Sie kurz etwas fragen?“ Was macht der Sprecher?"
+    options: ["Er erzählt von gestern.", "Er sagt, dass er fragen muss.", "Er bittet sehr höflich um Erlaubnis."]
+    answer: Er bittet sehr höflich um Erlaubnis.
+    explanation:
+      en: "*Dürfte ich …?* asks for permission very politely."
+      fa: "*Dürfte ich …?* بسیار مؤدبانه اجازه می‌خواهد."
+      de: "*Dürfte ich …?* fragt sehr höflich um Erlaubnis."
+  - id: q8
+    type: multiple-choice
+    prompt: Welche Form ist Konjunktiv II?
+    options: [ich musste, ich muss, ich müsste]
+    answer: ich müsste
+    explanation:
+      en: "*Musste* with an umlaut: *müsste*. *Muss* is the present, *musste* the past."
+      fa: "*musste* با دو نقطه (*Umlaut*): *müsste*. *muss* زمان حال است و *musste* گذشته."
+      de: "*Musste* mit Umlaut: *müsste*. *Muss* ist Präsens, *musste* Präteritum."
+  - id: q9
+    type: true-false
+    prompt: Du solltest mehr Sport machen.
+    answer: true
+    explanation:
+      en: "*Solltest* with *du*, the infinitive at the end: advice. The sentence is correct."
+      fa: "*solltest* با *du* و مصدر در پایان: توصیه. جمله درست است."
+      de: "*Solltest* bei *du*, der Infinitiv am Ende: ein Rat. Der Satz ist richtig."
+  - id: q10
+    type: true-false
+    prompt: Ihr solltest früher ins Bett gehen.
+    answer: false
+    explanation:
+      en: "With *ihr* the form is *solltet*."
+      fa: "با *ihr* صورت فعل *solltet* است."
+      de: "Bei *ihr* heißt es *solltet*."
+  - id: q11
+    type: true-false
+    prompt: Könntest du mir bitte das Salz geben?
+    answer: true
+    explanation:
+      en: "A polite request with *könntest*. The sentence is correct."
+      fa: "درخواست مؤدبانه با *könntest*. جمله درست است."
+      de: "Eine höfliche Bitte mit *könntest*. Der Satz ist richtig."
+  - id: q12
+    type: true-false
+    prompt: Er söllte mehr lernen.
+    answer: false
+    explanation:
+      en: "*Sollen* has no umlaut: *er sollte*."
+      fa: "*sollen* دو نقطه نمی‌گیرد: *er sollte*."
+      de: "*Sollen* hat keinen Umlaut: *er sollte*."
+  - id: q13
+    type: find-error
+    prompt: Ihr müsstest eigentlich schon zu Hause sein.
+    answer: müsstest
+    explanation:
+      en: "With *ihr* the form is *müsstet*."
+      fa: "با *ihr* صورت فعل *müsstet* است."
+      de: "Bei *ihr* heißt es *müsstet*."
+  - id: q14
+    type: find-error
+    prompt: Dürftest ich kurz Ihr Handy benutzen?
+    answer: Dürftest
+    explanation:
+      en: "With *ich* there is no ending: *Dürfte ich …?*"
+      fa: "با *ich* شناسه‌ای نمی‌آید: *Dürfte ich …?*"
+      de: "Bei *ich* gibt es keine Endung: *Dürfte ich …?*"
+  - id: q15
+    type: word-order
+    answers:
+      - [was, sollte, ich, jetzt, machen]
+    end: "?"
+    explanation:
+      en: "Question word, *sollte*, the subject, then the infinitive at the end."
+      fa: "واژهٔ پرسشی، *sollte*، فاعل و سپس مصدر در پایان."
+      de: "Fragewort, *sollte*, Subjekt, und der Infinitiv am Ende."
+  - id: q16
+    type: word-order
+    answers:
+      - [könnten, Sie, mir, helfen]
+    end: "?"
+    explanation:
+      en: "A yes/no question starts with the verb: *Könnten Sie …*, and the infinitive goes to the end."
+      fa: "پرسش بله/نه با فعل آغاز می‌شود: *Könnten Sie …* و مصدر به پایان می‌رود."
+      de: "Eine Ja/Nein-Frage beginnt mit dem Verb: *Könnten Sie …*, und der Infinitiv steht am Ende."
+  - id: q17
+    type: typed-gap-fill
+    prompt: Du ___ (sollen, Konjunktiv II) weniger arbeiten.
+    answers: [solltest]
+    explanation:
+      en: "*Sollen* in the *Konjunktiv II*, with *du*: *solltest*, without an umlaut."
+      fa: "*sollen* در *Konjunktiv II* با *du*: *solltest*، بدون دو نقطه."
+      de: "*Sollen* im Konjunktiv II bei *du*: *solltest*, ohne Umlaut."
+  - id: q18
+    type: typed-gap-fill
+    prompt: Wir ___ (müssen, Konjunktiv II) eigentlich mehr lernen.
+    answers: [müssten]
+    explanation:
+      en: "*Musste* with an umlaut, and *-n* for *wir*: *müssten*."
+      fa: "*musste* با دو نقطه و شناسهٔ *-n* برای *wir*: *müssten*."
+      de: "*Musste* mit Umlaut und *-n* bei *wir*: *müssten*."
+  - id: q19
+    type: typed-gap-fill
+    prompt: ___ (dürfen, Konjunktiv II) ich Sie etwas fragen?
+    answers: [Dürfte]
+    explanation:
+      en: "*Durfte* with an umlaut: *Dürfte ich …?*"
+      fa: "*durfte* با دو نقطه: *Dürfte ich …?*"
+      de: "*Durfte* mit Umlaut: *Dürfte ich …?*"
+  - id: q20
+    type: typed-gap-fill
+    prompt: Ihr ___ (können, Konjunktiv II) uns am Sonntag besuchen.
+    answers: [könntet]
+    explanation:
+      en: "*Konnte* with an umlaut, and *-t* for *ihr*: *könntet*."
+      fa: "*konnte* با دو نقطه و شناسهٔ *-t* برای *ihr*: *könntet*."
+      de: "*Konnte* mit Umlaut und *-t* bei *ihr*: *könntet*."
+  - id: q21
+    type: typed-answer
+    prompt: "Präteritum: du durftest → Konjunktiv II: du ___"
+    answers: [dürftest, du dürftest]
+    explanation:
+      en: "*Durftest* with an umlaut: *du dürftest*."
+      fa: "*durftest* با دو نقطه: *du dürftest*."
+      de: "*Durftest* mit Umlaut: *du dürftest*."
+  - id: q22
+    type: typed-answer
+    prompt: "Präteritum: sie sollten → Konjunktiv II: sie ___"
+    answers: [sollten, sie sollten]
+    explanation:
+      en: "*Sollen* has no umlaut, so the form stays the same: *sie sollten*."
+      fa: "*sollen* دو نقطه ندارد، پس صورت فعل همان می‌ماند: *sie sollten*."
+      de: "*Sollen* hat keinen Umlaut. Die Form bleibt gleich: *sie sollten*."
+  - id: q23
+    type: matching
+    answer:
+      - [Du solltest zum Arzt gehen., ein Rat]
+      - [Dürfte ich das Fenster öffnen?, eine höfliche Bitte um Erlaubnis]
+      - [Der Bus müsste gleich kommen., eine Erwartung]
+    explanation:
+      en: "*Sollte*: advice. *Dürfte ich …?*: polite permission. *Müsste*: what you expect."
+      fa: "*sollte*: توصیه. *Dürfte ich …?*: اجازهٔ مؤدبانه. *müsste*: انتظار."
+      de: "*Sollte*: ein Rat. *Dürfte ich …?*: höfliche Erlaubnis. *Müsste*: eine Erwartung."
+
+review:
+  reviewer: independent AI agents (fresh Claude Opus 5.5 subagents, blind, review
+    sheet only; a second fresh one for the questions changed after the first
+    review; not people)
+  date: 2026-11-28
+  pool: eb1ebdb9f1b6d6a3
