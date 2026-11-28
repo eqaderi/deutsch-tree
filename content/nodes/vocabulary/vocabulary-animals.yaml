@@ -123,6 +123,7 @@ words:
       de: Auf dem Feld springt ein Hase.
       en: A hare is jumping about in the field.
       fa: خرگوشی در کشتزار جست‌وخیز می‌کند.
+    alsoAccepted: [das Kaninchen]
 
   - word: Insekt
     class: noun
@@ -366,9 +367,6 @@ review:
       w1mh3edu-meaning-en: 3a03dbfe
       w1mh3edu-meaning-fa: "90477033"
       w1mh3edu-meaning-de: 76402bd5
-      w1mh3edu-word-en: c37d9740
-      w1mh3edu-word-fa: 5f28b3be
-      w1mh3edu-word-de: fc727e22
       w12l3f7g-meaning-en: 2bde49d7
       w12l3f7g-meaning-fa: fde5a94c
       w12l3f7g-meaning-de: da9e918f
@@ -384,9 +382,6 @@ review:
       w178o37x-meaning-en: 5ae9c608
       w178o37x-meaning-fa: 5574c4b1
       w178o37x-meaning-de: 1e4a2bb9
-      w178o37x-word-en: 2d40d46b
-      w178o37x-word-fa: 148b91ab
-      w178o37x-word-de: a05e8542
       w0r0b92a-meaning-en: 5c627542
       w0r0b92a-meaning-fa: 466efe20
       w0r0b92a-meaning-de: fcde7f5f
@@ -396,9 +391,6 @@ review:
       w1qsqse8-meaning-en: cefcbdcb
       w1qsqse8-meaning-fa: ad2d2296
       w1qsqse8-meaning-de: bc3744ce
-      w1qsqse8-word-en: 0a32ce9d
-      w1qsqse8-word-fa: 7873fd79
-      w1qsqse8-word-de: 0f835a58
       w0avo9ej-meaning-en: 4f3055de
       w0avo9ej-meaning-fa: fc275a4b
       w0avo9ej-meaning-de: b285fa66
@@ -408,9 +400,6 @@ review:
       w014bo0a-meaning-en: 126c97d9
       w014bo0a-meaning-fa: e4badc7e
       w014bo0a-meaning-de: 3219d2e9
-      w014bo0a-word-en: a6cfb6db
-      w014bo0a-word-fa: 23ade8ea
-      w014bo0a-word-de: d820ef80
       w1ovg6uo-meaning-en: 6672879e
       w1ovg6uo-meaning-fa: 7176ecbf
       w1ovg6uo-meaning-de: aec969ba
@@ -432,9 +421,6 @@ review:
       w1r3bcqn-meaning-en: e497ae72
       w1r3bcqn-meaning-fa: d278c003
       w1r3bcqn-meaning-de: d019cf12
-      w1r3bcqn-word-en: b5a4d0a8
-      w1r3bcqn-word-fa: cd012a66
-      w1r3bcqn-word-de: 73dfbc1b
       w0nq9oao-meaning-en: 788166a1
       w0nq9oao-meaning-fa: 02d11c34
       w0nq9oao-meaning-de: 01a3d705
@@ -495,3 +481,23 @@ review:
       w1y4ua1f-word-en: 89075a7d
       w1y4ua1f-word-fa: b20212e1
       w1y4ua1f-word-de: 15ceae28
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 15 questions changed by the alsoAccepted audit, then 13 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1mh3edu-word-en: 3d334c7a
+      w1mh3edu-word-fa: 482981eb
+      w1mh3edu-word-de: ec9c88e3
+      w178o37x-word-en: a5a11267
+      w178o37x-word-fa: b9221382
+      w178o37x-word-de: "9323e230"
+      w1qsqse8-word-en: 0a32ce9d
+      w1qsqse8-word-fa: 7873fd79
+      w1qsqse8-word-de: 0f835a58
+      w014bo0a-word-en: 6af115ff
+      w014bo0a-word-fa: 2347df71
+      w014bo0a-word-de: 2b5fd5d4
+      w1r3bcqn-word-en: 2e678cf4
+      w1r3bcqn-word-fa: f6b9bdd4
+      w1r3bcqn-word-de: 4fda5dd3

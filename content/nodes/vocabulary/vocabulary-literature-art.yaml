@@ -84,7 +84,7 @@ words:
       de: In dem Buch sind zwölf Erzählungen aus seiner Kindheit.
       en: The book contains twelve stories from his childhood.
       fa: این کتاب دوازده داستان از دوران کودکی او دارد.
-    alsoAccepted: [die Geschichte]
+    alsoAccepted: [die Geschichte, die Kurzgeschichte, die Novelle]
     tooCloseTo: [Roman, Märchen]
 
   - word: Kapitel
@@ -351,9 +351,6 @@ review:
       w1djc59g-meaning-en: 13d0b7cb
       w1djc59g-meaning-fa: 41c83088
       w1djc59g-meaning-de: f4467f16
-      w1djc59g-word-en: d6a22a38
-      w1djc59g-word-fa: b5e61a20
-      w1djc59g-word-de: 65df10d2
       w1wbvnnt-meaning-en: bf5207d2
       w1wbvnnt-meaning-fa: 41ba1739
       w1wbvnnt-meaning-de: 1e97fb05
@@ -444,3 +441,11 @@ review:
       w0odf2dn-word-en: d8cbe421
       w0odf2dn-word-fa: "51462669"
       w0odf2dn-word-de: e5f2cbcf
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1djc59g-word-en: d6a22a38
+      w1djc59g-word-fa: b5e61a20
+      w1djc59g-word-de: 65df10d2

@@ -66,7 +66,7 @@ words:
       de: Ich putze jeden Freitag das Bad.
       en: I clean the bathroom every Friday.
       fa: هر جمعه حمام را تمیز می‌کنم.
-    alsoAccepted: [sauber machen, saubermachen, reinigen]
+    alsoAccepted: [sauber machen, saubermachen, reinigen, säubern]
 
   - word: Wäsche
     class: noun
@@ -95,6 +95,7 @@ words:
       de: Im Bad liegen frische Handtücher.
       en: There are fresh towels in the bathroom.
       fa: در حمام حولهٔ تمیز هست.
+    alsoAccepted: [das Badetuch, das Duschtuch]
 
   - word: Seife
     class: noun
@@ -134,6 +135,7 @@ words:
       de: Deine Schuhe sind ganz schmutzig.
       en: Your shoes are really dirty.
       fa: کفش‌هایت حسابی کثیف است.
+    alsoAccepted: [unsauber, verschmutzt]
 
   - word: Reinigung
     class: noun
@@ -406,9 +408,6 @@ review:
       w0dpmnpf-meaning-en: 5f1092fe
       w0dpmnpf-meaning-fa: ce5ca445
       w0dpmnpf-meaning-de: fa33b2b8
-      w0dpmnpf-word-en: 4d589072
-      w0dpmnpf-word-fa: eaaeb73f
-      w0dpmnpf-word-de: 4d3047f0
       w1kwrghv-meaning-en: 0e728a1a
       w1kwrghv-meaning-fa: 93a62738
       w1kwrghv-meaning-de: 722da8ea
@@ -418,9 +417,6 @@ review:
       w0zck0sh-meaning-en: 27c07114
       w0zck0sh-meaning-fa: ca85fd75
       w0zck0sh-meaning-de: eaa7e076
-      w0zck0sh-word-en: 06ba1f7a
-      w0zck0sh-word-fa: e6945e75
-      w0zck0sh-word-de: e57fa452
       w08i91ds-meaning-en: 0272c509
       w08i91ds-meaning-fa: 2fee4d80
       w08i91ds-meaning-de: 2b9f3856
@@ -436,9 +432,6 @@ review:
       w0loinqj-meaning-en: 0464bdbe
       w0loinqj-meaning-fa: 03eef097
       w0loinqj-meaning-de: 3788e12c
-      w0loinqj-word-en: b7ddfd6e
-      w0loinqj-word-fa: 2ce0605c
-      w0loinqj-word-de: 7a48469a
       w1v2fvgs-meaning-en: 4100bfbc
       w1v2fvgs-meaning-fa: c74f6bf6
       w1v2fvgs-meaning-de: 48a964f8
@@ -520,9 +513,6 @@ review:
       w0s25hv5-meaning-en: aea9b108
       w0s25hv5-meaning-fa: e97df0fb
       w0s25hv5-meaning-de: "818889e0"
-      w0s25hv5-word-en: 2726c333
-      w0s25hv5-word-fa: 3c0910be
-      w0s25hv5-word-de: ebf09f87
       w09fs98b-meaning-en: c9b2d893
       w09fs98b-meaning-fa: d4d0d951
       w09fs98b-meaning-de: 1b3596f7
@@ -547,3 +537,20 @@ review:
       w1qvn4ug-word-en: 9cfa652f
       w1qvn4ug-word-fa: "26077781"
       w1qvn4ug-word-de: f37bcb94
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w0dpmnpf-word-en: a93ec792
+      w0dpmnpf-word-fa: 68379cc9
+      w0dpmnpf-word-de: "36039e06"
+      w0zck0sh-word-en: 06ba1f7a
+      w0zck0sh-word-fa: e6945e75
+      w0zck0sh-word-de: e57fa452
+      w0loinqj-word-en: 99070c32
+      w0loinqj-word-fa: 608a3c4a
+      w0loinqj-word-de: 8784c983
+      w0s25hv5-word-en: 06bf62e9
+      w0s25hv5-word-fa: 782d9af4
+      w0s25hv5-word-de: 91c65205

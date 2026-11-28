@@ -257,7 +257,16 @@ words:
       de: Der Leiter der Abteilung ist heute auf einer Konferenz.
       en: The head of the department is at a conference today.
       fa: مدیر این واحد امروز در یک کنفرانس است.
-    alsoAccepted: [die Leiterin, der Abteilungsleiter, die Abteilungsleiterin, der Gruppenleiter, die Gruppenleiterin]
+    alsoAccepted:
+      [
+        die Leiterin,
+        der Abteilungsleiter,
+        die Abteilungsleiterin,
+        der Gruppenleiter,
+        die Gruppenleiterin,
+        der Chef,
+        die Chefin,
+      ]
     tooCloseTo: [Leitung]
 
   - word: leiten
@@ -423,9 +432,6 @@ review:
       w0u5xvbv-meaning-en: a61c0528
       w0u5xvbv-meaning-fa: 0a488089
       w0u5xvbv-meaning-de: 0ab05739
-      w0u5xvbv-word-en: 87f8b124
-      w0u5xvbv-word-fa: c020c149
-      w0u5xvbv-word-de: a93e006b
       w1pcml0s-meaning-en: 374c3a77
       w1pcml0s-meaning-fa: 191bfc77
       w1pcml0s-meaning-de: 329db933
@@ -450,3 +456,11 @@ review:
       w07ps33f-word-en: c663a15e
       w07ps33f-word-fa: 6acec4a5
       w07ps33f-word-de: b5d7176c
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 3 questions changed by the alsoAccepted audit, then 3 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0u5xvbv-word-en: 374b012c
+      w0u5xvbv-word-fa: bc38da08
+      w0u5xvbv-word-de: c5a5892a

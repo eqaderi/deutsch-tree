@@ -188,7 +188,7 @@ words:
       de: In Sozialkunde sprechen wir über die Wahlen.
       en: In social studies we are talking about the elections.
       fa: در درس علوم اجتماعی دربارهٔ انتخابات صحبت می‌کنیم.
-    alsoAccepted: [die Gemeinschaftskunde]
+    alsoAccepted: [die Gemeinschaftskunde, die Gesellschaftskunde, die Politische Bildung, die Staatskunde]
 
   - word: Heft
     class: noun
@@ -394,7 +394,7 @@ words:
       de: Nach dem Abitur möchte sie Medizin studieren.
       en: After her school-leaving exams she wants to study medicine.
       fa: او می‌خواهد پس از گرفتن دیپلم پزشکی بخواند.
-    alsoAccepted: [die Matura, die Reifeprüfung]
+    alsoAccepted: [die Matura, die Reifeprüfung, die Maturität]
 
   - word: Klassenfahrt
     class: noun
@@ -457,9 +457,6 @@ review:
       w1vrekkw-meaning-en: 6700ee8c
       w1vrekkw-meaning-fa: 5b83d6d2
       w1vrekkw-meaning-de: cf157f4b
-      w1vrekkw-word-en: 5ecfe57a
-      w1vrekkw-word-fa: fdab25db
-      w1vrekkw-word-de: b76ccc65
       w0fs36gz-meaning-en: f836c71a
       w0fs36gz-meaning-fa: 742fe512
       w0fs36gz-meaning-de: 34f22e35
@@ -475,9 +472,6 @@ review:
       w0upikev-meaning-en: a530c017
       w0upikev-meaning-fa: 4150accb
       w0upikev-meaning-de: 5d759388
-      w0upikev-word-en: ca984c97
-      w0upikev-word-fa: "351808e8"
-      w0upikev-word-de: "85345985"
       w1sg44s1-meaning-en: c501f9d0
       w1sg44s1-meaning-fa: 167a3552
       w1sg44s1-meaning-de: bcce1a9f
@@ -487,9 +481,6 @@ review:
       w0nupxol-meaning-en: c3163c59
       w0nupxol-meaning-fa: e94e0a38
       w0nupxol-meaning-de: a1741ff5
-      w0nupxol-word-en: 9a000150
-      w0nupxol-word-fa: bf5aff47
-      w0nupxol-word-de: 68e39cc6
       w052xz9f-meaning-en: a4926a70
       w052xz9f-meaning-fa: 4356d204
       w052xz9f-meaning-de: d85025a3
@@ -571,12 +562,26 @@ review:
       w1o4rsxe-meaning-en: bb383009
       w1o4rsxe-meaning-fa: 3a151f15
       w1o4rsxe-meaning-de: dfebdb6c
-      w1o4rsxe-word-en: 632792ce
-      w1o4rsxe-word-fa: "12721185"
-      w1o4rsxe-word-de: 95bec74a
       w1xvxkn4-meaning-en: de2e7381
       w1xvxkn4-meaning-fa: e976c1f5
       w1xvxkn4-meaning-de: e198b329
       w1xvxkn4-word-en: ef89e5ab
       w1xvxkn4-word-fa: d4aa14f1
       w1xvxkn4-word-de: e79f09a5
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1vrekkw-word-en: fe654b0f
+      w1vrekkw-word-fa: ef3607f3
+      w1vrekkw-word-de: ac06959e
+      w0upikev-word-en: f58be30a
+      w0upikev-word-fa: 5a237e38
+      w0upikev-word-de: 8340aa82
+      w0nupxol-word-en: 84968b27
+      w0nupxol-word-fa: d514d86b
+      w0nupxol-word-de: "71842e42"
+      w1o4rsxe-word-en: b4bf728b
+      w1o4rsxe-word-fa: 7107fccb
+      w1o4rsxe-word-de: 3713191a

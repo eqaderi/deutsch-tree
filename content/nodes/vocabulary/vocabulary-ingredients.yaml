@@ -86,7 +86,7 @@ words:
       de: Für die Suppe brauche ich drei Möhren.
       en: I need three carrots for the soup.
       fa: برای سوپ سه هویج لازم دارم.
-    alsoAccepted: [die Karotte, die Mohrrübe]
+    alsoAccepted: [die Karotte, die Mohrrübe, das Rüebli]
     tooCloseTo: [Karotte]
 
   - word: Zwiebel
@@ -414,9 +414,6 @@ review:
       w1wgj5it-meaning-en: 2fd63ffa
       w1wgj5it-meaning-fa: e8a5ec25
       w1wgj5it-meaning-de: 9ed26008
-      w1wgj5it-word-en: 4366b80d
-      w1wgj5it-word-fa: 37f2c568
-      w1wgj5it-word-de: 64b6a7a8
       w1qm6ssy-meaning-en: d981fe9b
       w1qm6ssy-meaning-fa: f2440c46
       w1qm6ssy-meaning-de: df2b70ea
@@ -426,15 +423,9 @@ review:
       w06unwh5-meaning-en: 28c3f13f
       w06unwh5-meaning-fa: d016092e
       w06unwh5-meaning-de: 3ce0463d
-      w06unwh5-word-en: 0f2202f5
-      w06unwh5-word-fa: 4bf24878
-      w06unwh5-word-de: 5a18aa2b
       w1vxzh1d-meaning-en: 6c58f10c
       w1vxzh1d-meaning-fa: 3c5fdfef
       w1vxzh1d-meaning-de: e5f6b829
-      w1vxzh1d-word-en: c2545504
-      w1vxzh1d-word-fa: 706f6bdd
-      w1vxzh1d-word-de: dfe116f9
       w1fml6hl-meaning-en: 9b233604
       w1fml6hl-meaning-fa: 466f2af8
       w1fml6hl-meaning-de: c35af64e
@@ -444,15 +435,9 @@ review:
       w03llk0z-meaning-en: 34065edc
       w03llk0z-meaning-fa: 3f784262
       w03llk0z-meaning-de: 0387cad1
-      w03llk0z-word-en: 56aa6f4d
-      w03llk0z-word-fa: 50d4b818
-      w03llk0z-word-de: 7d899a40
       w1w1xzld-meaning-en: 45c91dc4
       w1w1xzld-meaning-fa: 289e35db
       w1w1xzld-meaning-de: 48dd3baf
-      w1w1xzld-word-en: 1ed21fd8
-      w1w1xzld-word-fa: ca42581a
-      w1w1xzld-word-de: 1c3ec052
       w1jv7d0u-meaning-en: 8c7f6ff4
       w1jv7d0u-meaning-fa: d310541d
       w1jv7d0u-meaning-de: a2e344c3
@@ -504,9 +489,6 @@ review:
       w08zhwr3-meaning-en: 4f0a6d52
       w08zhwr3-meaning-fa: 16038fe8
       w08zhwr3-meaning-de: 5a3eb820
-      w08zhwr3-word-en: 9a4906eb
-      w08zhwr3-word-fa: e9331870
-      w08zhwr3-word-de: ce7d4793
       w062iz2n-meaning-en: a754b015
       w062iz2n-meaning-fa: f9c29508
       w062iz2n-meaning-de: a0e7244e
@@ -561,3 +543,26 @@ review:
       w1xcndk2-word-en: 7abb0c0e
       w1xcndk2-word-fa: 7b03d2ff
       w1xcndk2-word-de: 31d6f9d8
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 18 questions changed by the alsoAccepted audit, then 13 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1wgj5it-word-en: cab5a718
+      w1wgj5it-word-fa: 68e91cef
+      w1wgj5it-word-de: a9a09223
+      w06unwh5-word-en: 762b3e12
+      w06unwh5-word-fa: 99ce1f61
+      w06unwh5-word-de: 92426c9c
+      w1vxzh1d-word-en: ac4dc6e0
+      w1vxzh1d-word-fa: 3c57f97c
+      w1vxzh1d-word-de: 8ff3c96d
+      w03llk0z-word-en: 7fe8f4b9
+      w03llk0z-word-fa: 003b2219
+      w03llk0z-word-de: 52f0f9de
+      w1w1xzld-word-en: ae6bb573
+      w1w1xzld-word-fa: 44ecfc71
+      w1w1xzld-word-de: 1068473f
+      w08zhwr3-word-en: ebd5e371
+      w08zhwr3-word-fa: 5e67fe51
+      w08zhwr3-word-de: 3c72cb0b

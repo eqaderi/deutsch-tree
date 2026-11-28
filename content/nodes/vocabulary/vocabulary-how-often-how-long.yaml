@@ -64,7 +64,7 @@ words:
       de: Ich wohne vorläufig bei meinem Bruder, bis ich eine Wohnung finde.
       en: For the time being I'm living at my brother's until I find a flat.
       fa: فعلاً تا وقتی آپارتمانی پیدا کنم، پیش برادرم زندگی می‌کنم.
-    alsoAccepted: [vorübergehend, provisorisch, erst einmal]
+    alsoAccepted: [vorübergehend, provisorisch, erst einmal, vorerst, einstweilen, fürs Erste, zunächst, übergangsweise]
 
   - word: rechtzeitig
     class: adjective
@@ -253,6 +253,7 @@ words:
       de: Wochentags stehe ich um halb sechs auf.
       en: On weekdays I get up at half past five.
       fa: در روزهای هفته ساعت پنج و نیم بیدار می‌شوم.
+    alsoAccepted: [unter der Woche]
     tooCloseTo: [werktags]
 
   - word: werktags
@@ -266,6 +267,7 @@ words:
       de: Das Geschäft ist werktags von neun bis zwanzig Uhr geöffnet.
       en: The shop is open on working days from nine a.m. to eight p.m.
       fa: فروشگاه در روزهای کاری از ساعت نه صبح تا هشت شب باز است.
+    alsoAccepted: [an Werktagen]
 
   - word: sonnabends
     class: adverb
@@ -344,7 +346,7 @@ words:
       de: Vielen Dank nochmals für Ihre schnelle Antwort.
       en: Thank you once again for your quick reply.
       fa: بار دیگر از پاسخ سریعتان سپاسگزارم.
-    alsoAccepted: [noch einmal, erneut]
+    alsoAccepted: [noch einmal, erneut, abermals]
 
 review:
   - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
@@ -354,9 +356,6 @@ review:
       w1fgwl4z-meaning-en: d08dbe98
       w1fgwl4z-meaning-fa: 08ac75f5
       w1fgwl4z-meaning-de: 6a81cae1
-      w1fgwl4z-word-en: a122f230
-      w1fgwl4z-word-fa: 3a3f020e
-      w1fgwl4z-word-de: 647eb3c9
       w0c23pyb-meaning-en: 6cc91127
       w0c23pyb-meaning-fa: 1f05689e
       w0c23pyb-meaning-de: d0370a1a
@@ -372,9 +371,6 @@ review:
       w0yzeeor-meaning-en: d2916fa3
       w0yzeeor-meaning-fa: 4aa2deb2
       w0yzeeor-meaning-de: 20cbb554
-      w0yzeeor-word-en: 5fbd22a3
-      w0yzeeor-word-fa: f1c5925e
-      w0yzeeor-word-de: a1be5d7f
       w04lzh7r-meaning-en: de1673b6
       w04lzh7r-meaning-fa: f5509cae
       w04lzh7r-meaning-de: 4b4ddd07
@@ -462,15 +458,9 @@ review:
       w0ubx5nv-meaning-en: 382c3014
       w0ubx5nv-meaning-fa: "96703086"
       w0ubx5nv-meaning-de: ffb8fc16
-      w0ubx5nv-word-en: d171bbf9
-      w0ubx5nv-word-fa: 1e21e1b2
-      w0ubx5nv-word-de: 6579b49a
       w1c6irjs-meaning-en: a6499637
       w1c6irjs-meaning-fa: 3a8d8c5d
       w1c6irjs-meaning-de: 513956ff
-      w1c6irjs-word-en: 369f576f
-      w1c6irjs-word-fa: f5c21817
-      w1c6irjs-word-de: 7bd49729
       w0hezsa3-meaning-en: 2d79e75f
       w0hezsa3-meaning-fa: d1c69cfe
       w0hezsa3-meaning-de: 497dba99
@@ -498,12 +488,29 @@ review:
       w1x319n3-meaning-en: 6b324049
       w1x319n3-meaning-fa: 17abb03f
       w1x319n3-meaning-de: fe769d59
-      w1x319n3-word-en: 326b21b1
-      w1x319n3-word-fa: 0808ad3b
-      w1x319n3-word-de: d6cc875d
       w1s2wngk-meaning-en: 36215f82
       w1s2wngk-meaning-fa: 88d72954
       w1s2wngk-meaning-de: 4ccf0f24
-      w1s2wngk-word-en: bd488e07
-      w1s2wngk-word-fa: 4a968dbf
-      w1s2wngk-word-de: b7b5f282
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 18 questions changed by the alsoAccepted audit, then 1 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1fgwl4z-word-en: 652d608d
+      w1fgwl4z-word-fa: 2848c54b
+      w1fgwl4z-word-de: 708ad2b8
+      w0yzeeor-word-en: 7a14eb49
+      w0yzeeor-word-fa: b06cc5f7
+      w0yzeeor-word-de: 9e3a12af
+      w0ubx5nv-word-en: 7f7d57db
+      w0ubx5nv-word-fa: e48c5133
+      w0ubx5nv-word-de: 84ad4a7d
+      w1c6irjs-word-en: c1105922
+      w1c6irjs-word-fa: 4ee3f4bb
+      w1c6irjs-word-de: d29ec4ee
+      w1x319n3-word-en: "848e9723"
+      w1x319n3-word-fa: ab348b1b
+      w1x319n3-word-de: cf6db161
+      w1s2wngk-word-en: bc11fd72
+      w1s2wngk-word-fa: 83b6f6c8
+      w1s2wngk-word-de: ea54d9f7

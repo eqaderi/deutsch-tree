@@ -183,13 +183,14 @@ words:
     plural: Werktage
     level: A2
     meaning:
-      en: weekday, working day (not a Sunday or a holiday)
+      en: weekday (Monday to Saturday, not a Sunday or a public holiday)
       fa: روز غیرتعطیل (به‌جز یکشنبه و تعطیلات رسمی)
     definition: jeder Tag außer Sonntag und Feiertag, also Montag bis Samstag
     example:
       de: Der Bus fährt nur an Werktagen.
       en: The bus only runs on weekdays.
       fa: این اتوبوس فقط روزهای غیرتعطیل کار می‌کند.
+    alsoAccepted: [der Wochentag]
     tooCloseTo: [Arbeitstag]
 
   - word: Arbeitstag
@@ -198,8 +199,8 @@ words:
     plural: Arbeitstage
     level: A2
     meaning:
-      en: working day, day at work
-      fa: روز کاری
+      en: day at work (the day and the hours you spend working)
+      fa: روز کاری (روز و ساعت‌هایی که آدم سر کار است)
     definition: ein Tag, an dem man arbeitet, und die Stunden, die man dann bei der Arbeit ist
     example:
       de: Heute hatte ich einen langen Arbeitstag.
@@ -271,8 +272,6 @@ review:
       w1rid8iq-word-en: "19332374"
       w1rid8iq-word-fa: e25f12c3
       w1rid8iq-word-de: "85276508"
-      w0w3n8x5-meaning-en: f35a5a3e
-      w0w3n8x5-meaning-fa: 46ea8cec
       w0w3n8x5-meaning-de: 4122b7aa
       w0w3n8x5-word-en: 33f71ecf
       w0w3n8x5-word-fa: 9eb1b90d
@@ -295,8 +294,6 @@ review:
       w049wepz-word-en: 54d45441
       w049wepz-word-fa: 6d58f453
       w049wepz-word-de: b2856892
-      w15tdojv-meaning-en: c8fd7a47
-      w15tdojv-meaning-fa: 9cc663fc
       w15tdojv-meaning-de: 4916dd39
       w15tdojv-word-en: 1b508c5a
       w15tdojv-word-fa: 3b5a8efc
@@ -313,49 +310,32 @@ review:
       w0jl8k7r-word-en: 761e501c
       w0jl8k7r-word-fa: c538e76d
       w0jl8k7r-word-de: da3a5cd5
-      w1f0khb1-meaning-en: cfa73bc4
-      w1f0khb1-meaning-fa: 34abe2bf
       w1f0khb1-meaning-de: 0170516d
       w1f0khb1-word-en: 581d1af6
       w1f0khb1-word-fa: 84fab57a
       w1f0khb1-word-de: 920837b7
-      w1g5yxtg-meaning-en: 13aa6611
       w1g5yxtg-meaning-fa: 1a10357e
       w1g5yxtg-meaning-de: 9db81c25
       w1g5yxtg-word-en: a0c8b86a
       w1g5yxtg-word-fa: 8a1841cb
       w1g5yxtg-word-de: 36a9ed90
-      w0exhwl0-meaning-en: 5228a08d
-      w0exhwl0-meaning-fa: 1a30e034
       w0exhwl0-meaning-de: d872daf9
       w0exhwl0-word-en: 7aa322b0
       w0exhwl0-word-fa: 2af7aaa8
       w0exhwl0-word-de: a4977f7e
-      w0yt58x1-meaning-en: 81f4119c
       w0yt58x1-meaning-fa: 5277cde6
       w0yt58x1-meaning-de: 8a0b3a24
-      w0yt58x1-word-en: 10b692bb
-      w0yt58x1-word-fa: 4a79a5bd
-      w0yt58x1-word-de: 4431a610
-      w0z7sdzn-meaning-en: b52b76ee
-      w0z7sdzn-meaning-fa: 28f5c62f
       w0z7sdzn-meaning-de: c34db418
-      w0z7sdzn-word-en: 287d9e5a
-      w0z7sdzn-word-fa: f1b9f0de
-      w0z7sdzn-word-de: 935c0dda
-      w0laanur-meaning-en: 64fa8f8f
       w0laanur-meaning-fa: 9a947f64
       w0laanur-meaning-de: f017c44e
       w0laanur-word-en: ad51546d
       w0laanur-word-fa: f7672d28
       w0laanur-word-de: de362c5a
-      w0kt61po-meaning-en: 2710937c
       w0kt61po-meaning-fa: 4312ed3b
       w0kt61po-meaning-de: b02960a8
       w0kt61po-word-en: 27a1c9db
       w0kt61po-word-fa: fdbf4f97
       w0kt61po-word-de: e44834c8
-      w15dbxot-meaning-en: a27df829
       w15dbxot-meaning-fa: 9aebea16
       w15dbxot-meaning-de: 89d65efa
       w15dbxot-word-en: a0ded44f
@@ -367,3 +347,29 @@ review:
       w0c32b6g-word-en: 0fd2d5eb
       w0c32b6g-word-fa: 986affcb
       w0c32b6g-word-de: ad7a8249
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w0w3n8x5-meaning-en: "42185279"
+      w0w3n8x5-meaning-fa: 9e60e069
+      w15tdojv-meaning-en: 8699d1ef
+      w15tdojv-meaning-fa: d3e5b17e
+      w1f0khb1-meaning-en: 9c3d3456
+      w1f0khb1-meaning-fa: a5e1a92c
+      w1g5yxtg-meaning-en: ebbe88a6
+      w0exhwl0-meaning-en: 24177d39
+      w0exhwl0-meaning-fa: bd3f03c7
+      w0yt58x1-meaning-en: 1a07d3aa
+      w0yt58x1-word-en: 83cffa76
+      w0yt58x1-word-fa: 21f2099d
+      w0yt58x1-word-de: 5d89cfad
+      w0z7sdzn-meaning-en: 514ed7dc
+      w0z7sdzn-meaning-fa: 2c695998
+      w0z7sdzn-word-en: 085bfbfb
+      w0z7sdzn-word-fa: 57603f69
+      w0z7sdzn-word-de: 4d95376d
+      w0laanur-meaning-en: "83380e24"
+      w0kt61po-meaning-en: 47bad9b5
+      w15dbxot-meaning-en: 4ba29f4a

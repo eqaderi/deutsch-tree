@@ -25,7 +25,7 @@ words:
       de: Im Winter braucht man warme Kleidung.
       en: In winter you need warm clothing.
       fa: در زمستان لباس گرم لازم است.
-    alsoAccepted: [die Kleider, die Sachen]
+    alsoAccepted: [die Kleider, die Sachen, die Bekleidung, das Gewand]
 
   - word: Jacke
     class: noun
@@ -279,15 +279,9 @@ review:
       w1snfs0v-meaning-en: "2e523503"
       w1snfs0v-meaning-fa: 2a828e0a
       w1snfs0v-meaning-de: c31a0c90
-      w1snfs0v-word-en: b5a2cdbf
-      w1snfs0v-word-fa: e3d9ceb1
-      w1snfs0v-word-de: e75c0f52
       w015p4v7-meaning-en: e24a873d
       w015p4v7-meaning-fa: 20be688a
       w015p4v7-meaning-de: "82389212"
-      w015p4v7-word-en: 9dec1c03
-      w015p4v7-word-fa: 6d25d192
-      w015p4v7-word-de: 235cb8f1
       w1ciedp6-meaning-en: 5dd39207
       w1ciedp6-meaning-fa: 5ba875f5
       w1ciedp6-meaning-de: e323d433
@@ -309,15 +303,9 @@ review:
       w0s58kpr-meaning-en: 0c0c6c14
       w0s58kpr-meaning-fa: d578d05b
       w0s58kpr-meaning-de: 0a2c6eb2
-      w0s58kpr-word-en: b71e7458
-      w0s58kpr-word-fa: 065c21d5
-      w0s58kpr-word-de: 8379deb0
       w15lv60q-meaning-en: f5ac7a16
       w15lv60q-meaning-fa: cba85990
       w15lv60q-meaning-de: f42a5bef
-      w15lv60q-word-en: 3c8ec384
-      w15lv60q-word-fa: 24177b81
-      w15lv60q-word-de: 06103ab5
       w1a70jgq-meaning-en: b433f34c
       w1a70jgq-meaning-fa: 03a1c65d
       w1a70jgq-meaning-de: b692714a
@@ -396,3 +384,20 @@ review:
       w1cvfxhp-word-en: 34c4e8b4
       w1cvfxhp-word-fa: 7e2598c9
       w1cvfxhp-word-de: 5472d31b
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 12 questions changed by the alsoAccepted audit, then 7 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1snfs0v-word-en: d538f9bc
+      w1snfs0v-word-fa: 185f2a08
+      w1snfs0v-word-de: 69d5b540
+      w015p4v7-word-en: 2f66f388
+      w015p4v7-word-fa: 4c4e5cd6
+      w015p4v7-word-de: 0cc15131
+      w0s58kpr-word-en: "0e407197"
+      w0s58kpr-word-fa: 98f0c1ef
+      w0s58kpr-word-de: e6fc6a1f
+      w15lv60q-word-en: 2e003c15
+      w15lv60q-word-fa: 44ae78ab
+      w15lv60q-word-de: 26d70259

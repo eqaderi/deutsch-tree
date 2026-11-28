@@ -304,6 +304,7 @@ words:
       de: Diese Woche sind Äpfel im Sonderangebot.
       en: Apples are on special offer this week.
       fa: این هفته سیب حراج است.
+    alsoAccepted: [die Aktion]
     tooCloseTo: [Rabatt]
 
   # erhöhen and die Erhöhung are the verb and the noun; neither is offered as a wrong meaning of the other.
@@ -390,6 +391,7 @@ words:
       de: Beim Flohmarkt haben wir 200 Euro eingenommen.
       en: We took in 200 euros at the flea market.
       fa: در بازار کهنه‌فروش‌ها ۲۰۰ یورو به دست آوردیم.
+    alsoAccepted: [erzielen, verdienen, erlösen]
     tooCloseTo: [Einnahme]
 
 review:
@@ -437,9 +439,6 @@ review:
       w18kw8yg-meaning-en: b4409093
       w18kw8yg-meaning-fa: fae16d67
       w18kw8yg-meaning-de: c4b8e221
-      w18kw8yg-word-en: 7eb847a1
-      w18kw8yg-word-fa: ecddf611
-      w18kw8yg-word-de: f42bcf3b
       w1jxgqd4-meaning-en: 3bead278
       w1jxgqd4-meaning-fa: f98dddf0
       w1jxgqd4-meaning-de: b7ca097f
@@ -515,9 +514,6 @@ review:
       w1fn1ql7-meaning-en: 0eb6565c
       w1fn1ql7-meaning-fa: fe6473d2
       w1fn1ql7-meaning-de: 29f8f723
-      w1fn1ql7-word-en: 88b00d67
-      w1fn1ql7-word-fa: 7cedf6c2
-      w1fn1ql7-word-de: 53a10ce0
       w1qyz1zb-meaning-en: ea451a01
       w1qyz1zb-meaning-fa: 2d728312
       w1qyz1zb-meaning-de: def61fe6
@@ -551,6 +547,17 @@ review:
       w0hkhstz-meaning-en: aabfc310
       w0hkhstz-meaning-fa: c4c5e0e3
       w0hkhstz-meaning-de: 192c523e
-      w0hkhstz-word-en: 353693f3
-      w0hkhstz-word-fa: 05abc0ea
-      w0hkhstz-word-de: 925340d7
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w18kw8yg-word-en: 90566b65
+      w18kw8yg-word-fa: 6c8480a6
+      w18kw8yg-word-de: b99539b0
+      w1fn1ql7-word-en: 7b10a242
+      w1fn1ql7-word-fa: a54f2808
+      w1fn1ql7-word-de: 0b9540dd
+      w0hkhstz-word-en: 69e1e2a6
+      w0hkhstz-word-fa: d237d1d9
+      w0hkhstz-word-de: b937264c

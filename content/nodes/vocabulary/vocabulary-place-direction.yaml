@@ -250,6 +250,7 @@ words:
       de: Geht schon mal voraus, ich komme in fünf Minuten nach.
       en: You go on ahead, I'll follow in five minutes.
       fa: شما جلوتر بروید، من پنج دقیقهٔ دیگر می‌آیم.
+    alsoAccepted: [voran, vor]
 
   - word: im Freien
     class: phrase
@@ -459,9 +460,6 @@ review:
       w1xc0xjl-meaning-en: 6336758d
       w1xc0xjl-meaning-fa: 60927b51
       w1xc0xjl-meaning-de: 7f6de04b
-      w1xc0xjl-word-en: a7fc1630
-      w1xc0xjl-word-fa: 9e83a106
-      w1xc0xjl-word-de: 2fcc2dfa
       w16zrwiu-meaning-en: 93efebf3
       w16zrwiu-meaning-fa: f1fd9ceb
       w16zrwiu-meaning-de: f25c7806
@@ -510,3 +508,11 @@ review:
       w0z92ckt-word-en: bacfbbe1
       w0z92ckt-word-fa: df3cb937
       w0z92ckt-word-de: ef55e969
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1xc0xjl-word-en: 526ff289
+      w1xc0xjl-word-fa: b7559a3a
+      w1xc0xjl-word-de: 6a67d5cd

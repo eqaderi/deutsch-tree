@@ -39,6 +39,7 @@ words:
       de: Möchtest du eine Tasse Tee?
       en: Would you like a cup of tea?
       fa: یک فنجان چای می‌خواهی؟
+    alsoAccepted: [die Schale]
 
   - word: Teller
     class: noun
@@ -340,9 +341,6 @@ review:
       w1n512jn-meaning-en: bff526d1
       w1n512jn-meaning-fa: 29cedc66
       w1n512jn-meaning-de: adff2098
-      w1n512jn-word-en: 2de870bc
-      w1n512jn-word-fa: b1a7a5df
-      w1n512jn-word-de: b15fe608
       w18a4sj8-meaning-en: 4fdeef2d
       w18a4sj8-meaning-fa: 7d406bb5
       w18a4sj8-meaning-de: 269a1c80
@@ -382,21 +380,12 @@ review:
       w1407np6-meaning-en: 118cd73a
       w1407np6-meaning-fa: 1ac891e3
       w1407np6-meaning-de: ebe4dacc
-      w1407np6-word-en: df18bdd2
-      w1407np6-word-fa: ee71cf1b
-      w1407np6-word-de: 8b394718
       w1hxc9j6-meaning-en: bb8d5aa4
       w1hxc9j6-meaning-fa: a01df14b
       w1hxc9j6-meaning-de: b09153fa
-      w1hxc9j6-word-en: 95baddb7
-      w1hxc9j6-word-fa: 71772da1
-      w1hxc9j6-word-de: 9f4fe5b4
       w1bonqtc-meaning-en: cb5c1686
       w1bonqtc-meaning-fa: c0782621
       w1bonqtc-meaning-de: 12f867de
-      w1bonqtc-word-en: ced55de5
-      w1bonqtc-word-fa: 5f0cd2e7
-      w1bonqtc-word-de: 7c96387b
       w1tfnyha-meaning-en: 01956a29
       w1tfnyha-meaning-fa: f66867d5
       w1tfnyha-meaning-de: 77f95ac8
@@ -466,6 +455,23 @@ review:
       w1q1k7kq-meaning-en: 2a8d047c
       w1q1k7kq-meaning-fa: e4c2373b
       w1q1k7kq-meaning-de: 9f154569
-      w1q1k7kq-word-en: 4ded9cdc
-      w1q1k7kq-word-fa: e77aa7d7
-      w1q1k7kq-word-de: fa9a52ae
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 15 questions changed by the alsoAccepted audit, then 3 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1n512jn-word-en: cf8c7f1a
+      w1n512jn-word-fa: 6a9b4741
+      w1n512jn-word-de: b47f97b5
+      w1407np6-word-en: e1be2746
+      w1407np6-word-fa: b6a8414a
+      w1407np6-word-de: 719e2f61
+      w1hxc9j6-word-en: 2427f3d0
+      w1hxc9j6-word-fa: ff35d37e
+      w1hxc9j6-word-de: 7ef7aea3
+      w1bonqtc-word-en: 05bb9e58
+      w1bonqtc-word-fa: bcae1681
+      w1bonqtc-word-de: 0eadedb5
+      w1q1k7kq-word-en: 3e3a56f9
+      w1q1k7kq-word-fa: 04d84384
+      w1q1k7kq-word-de: a1960716

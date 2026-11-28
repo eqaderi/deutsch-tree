@@ -94,7 +94,21 @@ words:
       de: Dein Kuchen schmeckt super!
       en: Your cake tastes really good!
       fa: کیکت محشر است!
-    alsoAccepted: [toll, fantastisch, prima, klasse, großartig, wunderbar, genial, cool, phantastisch]
+    alsoAccepted:
+      [
+        toll,
+        fantastisch,
+        prima,
+        klasse,
+        großartig,
+        wunderbar,
+        genial,
+        cool,
+        phantastisch,
+        hervorragend,
+        ausgezeichnet,
+        spitze,
+      ]
     tooCloseTo: [fantastisch]
 
   - word: fantastisch
@@ -234,7 +248,7 @@ words:
       de: Nach dem Umzug war ich total müde.
       en: After the move I was totally exhausted.
       fa: بعد از اسباب‌کشی کاملاً خسته بودم.
-    alsoAccepted: [völlig, komplett, ganz, gänzlich, vollkommen, absolut]
+    alsoAccepted: [völlig, komplett, ganz, gänzlich, vollkommen, absolut, vollständig]
     tooCloseTo: [ganz, besonders]
 
   - word: ganz
@@ -421,21 +435,12 @@ review:
       w175d5zf-meaning-en: "22079134"
       w175d5zf-meaning-fa: 038a5c55
       w175d5zf-meaning-de: f47ff0d6
-      w175d5zf-word-en: 81a86b44
-      w175d5zf-word-fa: 897fce0a
-      w175d5zf-word-de: a7212412
       w0wxwh63-meaning-en: 88fb38be
       w0wxwh63-meaning-fa: 099b1898
       w0wxwh63-meaning-de: 459078fe
-      w0wxwh63-word-en: a69eb1fc
-      w0wxwh63-word-fa: f0687337
-      w0wxwh63-word-de: d0a02d78
       w0njjgz1-meaning-en: b72d0ddc
       w0njjgz1-meaning-fa: 0e5be033
       w0njjgz1-meaning-de: 2a4c714a
-      w0njjgz1-word-en: 356017ce
-      w0njjgz1-word-fa: 06fdaffb
-      w0njjgz1-word-de: 2d3ea238
       w0qy5hpb-meaning-en: f504c80a
       w0qy5hpb-meaning-fa: cd4f5d4d
       w0qy5hpb-meaning-de: 7dd137a0
@@ -481,9 +486,6 @@ review:
       w09yvg0n-meaning-en: 4a0f2d13
       w09yvg0n-meaning-fa: 7b7dd320
       w09yvg0n-meaning-de: 117a3581
-      w09yvg0n-word-en: b651a9ed
-      w09yvg0n-word-fa: 78af9c46
-      w09yvg0n-word-de: a3ce6b77
       w0403nw6-meaning-en: 2ed5425f
       w0403nw6-meaning-fa: "268395e5"
       w0403nw6-meaning-de: 268c0445
@@ -511,9 +513,6 @@ review:
       w0wct8if-meaning-en: 8c5ace78
       w0wct8if-meaning-fa: 8326a287
       w0wct8if-meaning-de: c6595171
-      w0wct8if-word-en: cdbcb3e8
-      w0wct8if-word-fa: b9374049
-      w0wct8if-word-de: 6e7b310b
       w00xhrtb-meaning-en: e1230edc
       w00xhrtb-meaning-fa: 53fd0e2c
       w00xhrtb-meaning-de: 9b7097fb
@@ -547,12 +546,32 @@ review:
       w0mzt8t1-meaning-en: ac09518c
       w0mzt8t1-meaning-fa: 9562fa10
       w0mzt8t1-meaning-de: e5c20d3a
-      w0mzt8t1-word-en: 541db1cb
-      w0mzt8t1-word-fa: 6425e31e
-      w0mzt8t1-word-de: 3d945199
       w1rgkthm-meaning-en: ed552b16
       w1rgkthm-meaning-fa: 1b8d469a
       w1rgkthm-meaning-de: c4704ec9
       w1rgkthm-word-en: 84959a3b
       w1rgkthm-word-fa: 53653b08
       w1rgkthm-word-de: 38783e8b
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w175d5zf-word-en: 18e8b1b9
+      w175d5zf-word-fa: 0ef823d9
+      w175d5zf-word-de: b38ec50b
+      w0wxwh63-word-en: 2d3b290f
+      w0wxwh63-word-fa: 0cefedcf
+      w0wxwh63-word-de: 3dbc9ebf
+      w0njjgz1-word-en: 9631b754
+      w0njjgz1-word-fa: 2a92acbe
+      w0njjgz1-word-de: f597fdb0
+      w09yvg0n-word-en: 5455644b
+      w09yvg0n-word-fa: 0b83b65b
+      w09yvg0n-word-de: 5703a838
+      w0wct8if-word-en: 7af265c3
+      w0wct8if-word-fa: abd01d39
+      w0wct8if-word-de: d5ad5d24
+      w0mzt8t1-word-en: 6feffc31
+      w0mzt8t1-word-fa: d4fc54c8
+      w0mzt8t1-word-de: c250e8cb

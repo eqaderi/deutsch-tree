@@ -153,12 +153,12 @@ words:
     meaning:
       en: toilet, WC
       fa: توالت، دستشویی
-    definition: ein kleiner Raum mit einer Toilette und oft einem Waschbecken
+    definition: ein kleiner Raum mit Klosett und oft einem Waschbecken
     example:
       de: Das WC ist gleich neben dem Bad.
       en: The toilet is right next to the bathroom.
       fa: توالت درست کنار حمام است.
-    alsoAccepted: [die Toilette]
+    alsoAccepted: [die Toilette, das Klosett]
 
   - word: Stuhl
     class: noun
@@ -409,45 +409,29 @@ review:
       w1ri0nuv-meaning-en: b81eb059
       w1ri0nuv-meaning-fa: bf3d27c4
       w1ri0nuv-meaning-de: 19a76f69
-      w1ri0nuv-word-en: 486e1ea1
-      w1ri0nuv-word-fa: bd1e1c55
-      w1ri0nuv-word-de: 9d7c2d8c
       w0a5rq8l-meaning-en: cbd8052c
       w0a5rq8l-meaning-fa: 322693b9
-      w0a5rq8l-meaning-de: 2d6aaf4a
       w0a5rq8l-word-en: d3d76561
       w0a5rq8l-word-fa: ed1cd82f
       w0a5rq8l-word-de: b3964932
       w1f0r0fz-meaning-en: 599f3634
       w1f0r0fz-meaning-fa: 670c25d7
-      w1f0r0fz-meaning-de: c5e0072e
       w1f0r0fz-word-en: e85557ff
       w1f0r0fz-word-fa: 092f038f
       w1f0r0fz-word-de: c1ea26bf
       w199hrko-meaning-en: 42f440ab
       w199hrko-meaning-fa: 3dd53830
       w199hrko-meaning-de: c204c70a
-      w199hrko-word-en: 69c00944
-      w199hrko-word-fa: 28cc730b
-      w199hrko-word-de: 72d300d2
       w0kg0pii-meaning-en: 84f5ba49
       w0kg0pii-meaning-fa: 17d330a2
-      w0kg0pii-meaning-de: ba0dcf0b
       w0kg0pii-word-en: 8d057acf
       w0kg0pii-word-fa: 1adea2a7
       w0kg0pii-word-de: 67c1c8b2
       w1ws8u5x-meaning-en: 7d54e0bb
       w1ws8u5x-meaning-fa: 975ea67b
       w1ws8u5x-meaning-de: 10c5e089
-      w1ws8u5x-word-en: e42a2ab7
-      w1ws8u5x-word-fa: f26e3eae
-      w1ws8u5x-word-de: 374377ab
       w050vgaz-meaning-en: a768f20f
       w050vgaz-meaning-fa: 8958bf0e
-      w050vgaz-meaning-de: 1ea52b22
-      w050vgaz-word-en: a5a26031
-      w050vgaz-word-fa: 7cdaebb0
-      w050vgaz-word-de: df3181f0
       w0yvkn89-meaning-en: 1f2b3e6b
       w0yvkn89-meaning-fa: 18f8a287
       w0yvkn89-meaning-de: dc83054b
@@ -457,9 +441,6 @@ review:
       w1hsyxjh-meaning-en: 9404713d
       w1hsyxjh-meaning-fa: b2b48aa6
       w1hsyxjh-meaning-de: 3c30c532
-      w1hsyxjh-word-en: "694e7521"
-      w1hsyxjh-word-fa: 94c561b4
-      w1hsyxjh-word-de: 30a05f46
       w1ldcdnh-meaning-en: 8453204e
       w1ldcdnh-meaning-fa: 84c78afe
       w1ldcdnh-meaning-de: ff9b1a65
@@ -469,12 +450,8 @@ review:
       w0s57ski-meaning-en: 581bf871
       w0s57ski-meaning-fa: 239fd1c8
       w0s57ski-meaning-de: 9a58e733
-      w0s57ski-word-en: dac37963
-      w0s57ski-word-fa: 06fc203e
-      w0s57ski-word-de: 033774ea
       w1t6k71w-meaning-en: 69962b56
       w1t6k71w-meaning-fa: 29c8b42a
-      w1t6k71w-meaning-de: b68985ca
       w1t6k71w-word-en: f8ce6e4f
       w1t6k71w-word-fa: 7ba799cb
       w1t6k71w-word-de: 9c24dc3c
@@ -493,9 +470,6 @@ review:
       w0vnt45d-meaning-en: ac49bc2d
       w0vnt45d-meaning-fa: 853b6ca3
       w0vnt45d-meaning-de: ad360e64
-      w0vnt45d-word-en: 75fab88c
-      w0vnt45d-word-fa: aa55d176
-      w0vnt45d-word-de: cee6c224
       w08x3tgv-meaning-en: 1d41bdd8
       w08x3tgv-meaning-fa: 5b5eb64c
       w08x3tgv-meaning-de: e8e9a5e2
@@ -540,7 +514,38 @@ review:
       w1ea51hr-word-de: "88233883"
       w05i2a4j-meaning-en: "27038237"
       w05i2a4j-meaning-fa: 115ef2f4
-      w05i2a4j-meaning-de: abfd745a
       w05i2a4j-word-en: 7dc1a1c2
       w05i2a4j-word-fa: c21837eb
       w05i2a4j-word-de: 38426eb6
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 21 questions changed by the alsoAccepted audit, then 13 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1ri0nuv-word-en: 4ef59bd0
+      w1ri0nuv-word-fa: bf317820
+      w1ri0nuv-word-de: aa6ffbcb
+      w0a5rq8l-meaning-de: cc8833ab
+      w1f0r0fz-meaning-de: cec22529
+      w199hrko-word-en: d115ff10
+      w199hrko-word-fa: cc2d1e39
+      w199hrko-word-de: caa64251
+      w0kg0pii-meaning-de: 9e75d971
+      w1ws8u5x-word-en: 7412af43
+      w1ws8u5x-word-fa: c1c41553
+      w1ws8u5x-word-de: 68641cc7
+      w050vgaz-meaning-de: a311a739
+      w050vgaz-word-en: 1381a7d3
+      w050vgaz-word-fa: 1ac66285
+      w050vgaz-word-de: e1fb0d43
+      w1hsyxjh-word-en: e95d7358
+      w1hsyxjh-word-fa: 231bc4bf
+      w1hsyxjh-word-de: ef937fee
+      w0s57ski-word-en: 4d77d178
+      w0s57ski-word-fa: de0d93b8
+      w0s57ski-word-de: b95b02a2
+      w1t6k71w-meaning-de: b67cba02
+      w0vnt45d-word-en: 584b76f6
+      w0vnt45d-word-fa: 3ef98d04
+      w0vnt45d-word-de: 52babb7c
+      w05i2a4j-meaning-de: bbce36ff

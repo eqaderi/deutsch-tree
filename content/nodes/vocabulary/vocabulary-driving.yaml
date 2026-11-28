@@ -115,7 +115,8 @@ words:
       en: I got a parking ticket again because I parked in the wrong place.
       fa: باز هم برگهٔ جریمه گرفتم، چون جای ممنوع پارک کرده بودم.
 
-  # The scope list gives no "sich": the node teaches "sich anschnallen", to fasten your seat belt.
+    # The scope list gives no "sich": the node teaches "sich anschnallen", to fasten your seat belt.
+    alsoAccepted: [das Strafmandat]
   - word: anschnallen
     class: verb
     reflexive: sich
@@ -440,9 +441,6 @@ review:
       w1o8x0fh-meaning-en: 5c0e4bfd
       w1o8x0fh-meaning-fa: b2e74a09
       w1o8x0fh-meaning-de: 722e32d6
-      w1o8x0fh-word-en: 59d3f490
-      w1o8x0fh-word-fa: 1ad5a3a2
-      w1o8x0fh-word-de: 7c049dea
       w0u4qvwo-meaning-en: c4b61f73
       w0u4qvwo-meaning-fa: 70e4689c
       w0u4qvwo-meaning-de: 34f3c52a
@@ -470,9 +468,6 @@ review:
       w19dux2l-meaning-en: 40374f80
       w19dux2l-meaning-fa: 227aab48
       w19dux2l-meaning-de: ed184109
-      w19dux2l-word-en: 38d25dc5
-      w19dux2l-word-fa: ea9f07a2
-      w19dux2l-word-de: 0ac6ee02
       w0v9q65c-meaning-en: ee04c294
       w0v9q65c-meaning-fa: 9e8b37c1
       w0v9q65c-meaning-de: 79c9cc48
@@ -488,9 +483,6 @@ review:
       w1xj7ndp-meaning-en: 91183cf6
       w1xj7ndp-meaning-fa: 5e71ac55
       w1xj7ndp-meaning-de: d608e6f4
-      w1xj7ndp-word-en: 59f34b85
-      w1xj7ndp-word-fa: 9907a6da
-      w1xj7ndp-word-de: bf2058c8
       w00zfdv2-meaning-en: 16d44cd4
       w00zfdv2-meaning-fa: b40852ab
       w00zfdv2-meaning-de: 6b729952
@@ -500,9 +492,6 @@ review:
       w1yts3u9-meaning-en: a59f9c6d
       w1yts3u9-meaning-fa: ca6219a3
       w1yts3u9-meaning-de: 321a6060
-      w1yts3u9-word-en: 146acf95
-      w1yts3u9-word-fa: 26963d26
-      w1yts3u9-word-de: 980bbe79
       w0tgb8c7-meaning-en: 3e079c39
       w0tgb8c7-meaning-fa: 7da25d59
       w0tgb8c7-meaning-de: 07b6931c
@@ -518,9 +507,6 @@ review:
       w0n39hch-meaning-en: 2da75b4c
       w0n39hch-meaning-fa: 36991cbe
       w0n39hch-meaning-de: d52cc596
-      w0n39hch-word-en: e237d9af
-      w0n39hch-word-fa: 28745a52
-      w0n39hch-word-de: 6720fb66
       w0289d4t-meaning-en: ea2c949e
       w0289d4t-meaning-fa: 1fc7e314
       w0289d4t-meaning-de: 375724b9
@@ -557,3 +543,23 @@ review:
       w01k1hn2-word-en: aaf070f0
       w01k1hn2-word-fa: f7db2e31
       w01k1hn2-word-de: e62d5228
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1o8x0fh-word-en: eb0c203c
+      w1o8x0fh-word-fa: 31292dae
+      w1o8x0fh-word-de: 529559d1
+      w19dux2l-word-en: 15f13127
+      w19dux2l-word-fa: e1acdd67
+      w19dux2l-word-de: 615c784f
+      w1xj7ndp-word-en: bbdd22f1
+      w1xj7ndp-word-fa: ddf87b9d
+      w1xj7ndp-word-de: ec518d0d
+      w1yts3u9-word-en: 786f8765
+      w1yts3u9-word-fa: 2ada4b6c
+      w1yts3u9-word-de: 33d34575
+      w0n39hch-word-en: aee44551
+      w0n39hch-word-fa: 734ea8ea
+      w0n39hch-word-de: 9fed5c0f

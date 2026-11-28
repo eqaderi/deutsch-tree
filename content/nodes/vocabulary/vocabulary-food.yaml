@@ -342,7 +342,7 @@ words:
       de: Gib bitte ein bisschen Öl in die Pfanne.
       en: Please put a little oil in the pan.
       fa: لطفاً کمی روغن در ماهی‌تابه بریز.
-    alsoAccepted: [das Speiseöl]
+    alsoAccepted: [das Speiseöl, das Pflanzenöl]
 
   - word: Hunger
     class: noun
@@ -384,9 +384,6 @@ review:
       w1k2wcgt-meaning-en: 1e727f46
       w1k2wcgt-meaning-fa: 790ae90d
       w1k2wcgt-meaning-de: 1809f1fd
-      w1k2wcgt-word-en: 3047a386
-      w1k2wcgt-word-fa: 69040d31
-      w1k2wcgt-word-de: a6379afe
       w09kwzoi-meaning-en: d2d18469
       w09kwzoi-meaning-fa: b2208720
       w09kwzoi-meaning-de: 7856a981
@@ -414,9 +411,6 @@ review:
       w10m0dp8-meaning-en: aa31ee27
       w10m0dp8-meaning-fa: 8f5431ec
       w10m0dp8-meaning-de: d177186b
-      w10m0dp8-word-en: 318eac85
-      w10m0dp8-word-fa: 3dae35d2
-      w10m0dp8-word-de: d98bca89
       w02slpf5-meaning-en: e7438a6f
       w02slpf5-meaning-fa: 95696ac4
       w02slpf5-meaning-de: bbaa2f6b
@@ -438,9 +432,6 @@ review:
       w0y7l5bd-meaning-en: 8ea40eeb
       w0y7l5bd-meaning-fa: "80614919"
       w0y7l5bd-meaning-de: 3bcf6dff
-      w0y7l5bd-word-en: 465e5ebf
-      w0y7l5bd-word-fa: 96c29647
-      w0y7l5bd-word-de: 4655a8f3
       w0znr1e0-meaning-en: 392f7f1d
       w0znr1e0-meaning-fa: 68c33838
       w0znr1e0-meaning-de: aa00caf8
@@ -486,9 +477,6 @@ review:
       w06m5sis-meaning-en: d14fb2e8
       w06m5sis-meaning-fa: 6ac5fb35
       w06m5sis-meaning-de: 7620a156
-      w06m5sis-word-en: d63edb92
-      w06m5sis-word-fa: bd2bf683
-      w06m5sis-word-de: de93f84c
       w0nyd6a2-meaning-en: 45f9f20f
       w0nyd6a2-meaning-fa: a6033589
       w0nyd6a2-meaning-de: 6efd26ca
@@ -498,12 +486,29 @@ review:
       w1xqrpch-meaning-en: 0304abb9
       w1xqrpch-meaning-fa: 359a87c0
       w1xqrpch-meaning-de: e173ceb2
-      w1xqrpch-word-en: 73645a27
-      w1xqrpch-word-fa: a6146d00
-      w1xqrpch-word-de: a4a7a6da
       w1u2aund-meaning-en: 3d0783bd
       w1u2aund-meaning-fa: d62aaa5c
       w1u2aund-meaning-de: 24cb7c82
       w1u2aund-word-en: 655db5c5
       w1u2aund-word-fa: e3548e6c
       w1u2aund-word-de: 7530f69c
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1k2wcgt-word-en: "56167513"
+      w1k2wcgt-word-fa: 4bef744a
+      w1k2wcgt-word-de: 6f29577d
+      w10m0dp8-word-en: 17749de4
+      w10m0dp8-word-fa: 7265dbae
+      w10m0dp8-word-de: cb0454dd
+      w0y7l5bd-word-en: b71d4f0d
+      w0y7l5bd-word-fa: c198b824
+      w0y7l5bd-word-de: b1ef8d12
+      w06m5sis-word-en: 663be930
+      w06m5sis-word-fa: 9a8f06e1
+      w06m5sis-word-de: f11d1f16
+      w1xqrpch-word-en: bbac5332
+      w1xqrpch-word-fa: c00b71b6
+      w1xqrpch-word-de: d723ca2b

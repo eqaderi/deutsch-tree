@@ -217,14 +217,14 @@ words:
     plural: Aussagen
     level: A1
     meaning:
-      en: statement
+      en: statement (what someone says about something, for example as a witness)
       fa: گزاره، گفته
     definition: ein Satz, der sagt, wie etwas ist; er kann richtig oder falsch sein
     example:
       de: Ist die Aussage richtig oder falsch?
       en: Is the statement right or wrong?
       fa: این گزاره درست است یا نادرست؟
-    alsoAccepted: [die Äußerung]
+    alsoAccepted: [die Äußerung, die Feststellung]
 
   # "das Beispiel" and "zum Beispiel" are close; neither is offered as a wrong meaning of the other.
   - word: Beispiel
@@ -393,9 +393,6 @@ review:
       w0fwxxwg-meaning-en: 20ebcfcb
       w0fwxxwg-meaning-fa: 63aed562
       w0fwxxwg-meaning-de: "75195460"
-      w0fwxxwg-word-en: cbb69ef5
-      w0fwxxwg-word-fa: 1080566f
-      w0fwxxwg-word-de: b3a2b3f9
       w0pln3kr-meaning-en: c63950b4
       w0pln3kr-meaning-fa: f1d055e7
       w0pln3kr-meaning-de: 11dc4f0b
@@ -468,12 +465,8 @@ review:
       w0hf2rjo-word-en: 5252b39d
       w0hf2rjo-word-fa: 63a679ed
       w0hf2rjo-word-de: 678338d0
-      w1er2yya-meaning-en: 8cee6e83
       w1er2yya-meaning-fa: db62fbdc
       w1er2yya-meaning-de: c5fa1ebb
-      w1er2yya-word-en: cb1c0747
-      w1er2yya-word-fa: e0a8f6c3
-      w1er2yya-word-de: 1a0a8381
       w1k8a4sz-meaning-en: ebe740a7
       w1k8a4sz-meaning-fa: 3bdc64a3
       w1k8a4sz-meaning-de: c240a1d9
@@ -540,3 +533,15 @@ review:
       w01pya98-word-en: 3faf6f41
       w01pya98-word-fa: ce1f9906
       w01pya98-word-de: 2bc5bcf1
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w0fwxxwg-word-en: 79ff15db
+      w0fwxxwg-word-fa: 84e990b7
+      w0fwxxwg-word-de: b6afac0a
+      w1er2yya-meaning-en: 5d931798
+      w1er2yya-word-en: 632efed2
+      w1er2yya-word-fa: a563f8fd
+      w1er2yya-word-de: "375718e7"

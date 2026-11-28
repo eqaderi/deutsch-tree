@@ -353,9 +353,9 @@ words:
     plural: Leben
     level: A1
     meaning:
-      en: life
+      en: life (being alive, and the way someone lives)
       fa: زندگی
-    definition: die Zeit von der Geburt bis zum Tod
+    definition: "dass ein Mensch lebt, und wie er lebt: Das … auf dem Land ist ruhig."
     example:
       de: Das Leben in der Stadt ist teuer.
       en: Life in the city is expensive.
@@ -395,15 +395,11 @@ review:
       only; 156, then 2, then 1 question)
     date: 2026-11-27
     questions:
-      w1oktuw1-meaning-en: d35beede
       w1oktuw1-meaning-fa: 51eef5b1
-      w1oktuw1-meaning-de: d576b1e0
       w1oktuw1-word-en: f9239213
       w1oktuw1-word-fa: 199275dd
       w1oktuw1-word-de: 56274cbb
-      w1ynf9zy-meaning-en: 73c27ae5
       w1ynf9zy-meaning-fa: 9551e4b9
-      w1ynf9zy-meaning-de: c8570983
       w1ynf9zy-word-en: e39e2142
       w1ynf9zy-word-fa: 5fc72010
       w1ynf9zy-word-de: 9ebd6f01
@@ -455,15 +451,11 @@ review:
       w1nl3hqt-word-en: e1d71246
       w1nl3hqt-word-fa: 33a9a57a
       w1nl3hqt-word-de: 5ca66206
-      w01f6g34-meaning-en: 64a4f59e
       w01f6g34-meaning-fa: e9bc50d8
-      w01f6g34-meaning-de: "671877e4"
       w01f6g34-word-en: d822e085
       w01f6g34-word-fa: df860c44
       w01f6g34-word-de: 742e84cb
-      w15gvqvw-meaning-en: b57f8c6d
       w15gvqvw-meaning-fa: 3973c10a
-      w15gvqvw-meaning-de: a608cb70
       w15gvqvw-word-en: 9b191d9b
       w15gvqvw-word-fa: 475b0c45
       w15gvqvw-word-de: 6639f490
@@ -500,9 +492,6 @@ review:
       w17bvr41-meaning-en: b29227f1
       w17bvr41-meaning-fa: 05d13462
       w17bvr41-meaning-de: 9aac83a7
-      w17bvr41-word-en: 9b91bc9b
-      w17bvr41-word-fa: cc88e2be
-      w17bvr41-word-de: 6d3b92a7
       w0tt1wwg-meaning-en: 8eb491e3
       w0tt1wwg-meaning-fa: 0c376979
       w0tt1wwg-meaning-de: bb6f9ec2
@@ -515,9 +504,7 @@ review:
       w0rysod8-word-en: db5e2551
       w0rysod8-word-fa: b2387ab9
       w0rysod8-word-de: 9359997f
-      w08zumsi-meaning-en: b3f6ed24
       w08zumsi-meaning-fa: b32bbc10
-      w08zumsi-meaning-de: cd4aa769
       w08zumsi-word-en: 6c506c3b
       w08zumsi-word-fa: "75998612"
       w08zumsi-word-de: ab7674a8
@@ -533,21 +520,39 @@ review:
       w14rqjie-word-en: 93793d2b
       w14rqjie-word-fa: 387aa691
       w14rqjie-word-de: a0eb4209
-      w1r6xhyt-meaning-en: c66360d4
       w1r6xhyt-meaning-fa: 6e71aa9b
-      w1r6xhyt-meaning-de: f644cbf5
-      w1r6xhyt-word-en: 76d5acd0
-      w1r6xhyt-word-fa: 2b50f24e
-      w1r6xhyt-word-de: 6dbfcc91
       w0iepl9p-meaning-en: 09d65687
       w0iepl9p-meaning-fa: 6786dbe3
       w0iepl9p-meaning-de: 8a454666
-      w0iepl9p-word-en: e7ccc079
-      w0iepl9p-word-fa: 84bb4be0
-      w0iepl9p-word-de: 45c27738
       w04hhs1v-meaning-en: d6be7e4e
       w04hhs1v-meaning-fa: 73c1997d
       w04hhs1v-meaning-de: c324d5ff
-      w04hhs1v-word-en: 3b4e04aa
-      w04hhs1v-word-fa: efdcc4a1
-      w04hhs1v-word-de: c13a8ec2
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1oktuw1-meaning-en: 4393cd5d
+      w1oktuw1-meaning-de: a9dcb29f
+      w1ynf9zy-meaning-en: 219e1c69
+      w1ynf9zy-meaning-de: dcfc8da4
+      w01f6g34-meaning-en: fc6a4c49
+      w01f6g34-meaning-de: 5c8a389a
+      w15gvqvw-meaning-en: eb84dbb3
+      w15gvqvw-meaning-de: 48066f55
+      w17bvr41-word-en: 5b195ca9
+      w17bvr41-word-fa: 4e4875ae
+      w17bvr41-word-de: 7d56edf2
+      w08zumsi-meaning-en: 7e1b6bf7
+      w08zumsi-meaning-de: 4fd195c9
+      w1r6xhyt-meaning-en: f4bdad2c
+      w1r6xhyt-meaning-de: 78918fa1
+      w1r6xhyt-word-en: 24dba32c
+      w1r6xhyt-word-fa: e9e459db
+      w1r6xhyt-word-de: "085e9053"
+      w0iepl9p-word-en: 5ab35eee
+      w0iepl9p-word-fa: 84f1ae70
+      w0iepl9p-word-de: e7045ca3
+      w04hhs1v-word-en: a2691f52
+      w04hhs1v-word-fa: 9a763f7d
+      w04hhs1v-word-de: 5a6e0662

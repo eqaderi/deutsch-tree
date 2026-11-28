@@ -203,7 +203,18 @@ words:
       de: Viele Migranten arbeiten in Deutschland in der Pflege.
       en: Many migrants in Germany work in care.
       fa: بسیاری از مهاجران در آلمان در حوزهٔ پرستاری کار می‌کنند.
-    alsoAccepted: [die Migrantin]
+    alsoAccepted:
+      [
+        die Migrantin,
+        der Einwanderer,
+        die Einwanderin,
+        der Auswanderer,
+        die Auswanderin,
+        der Immigrant,
+        die Immigrantin,
+        der Emigrant,
+        die Emigrantin,
+      ]
     tooCloseTo: [Migration]
 
   - word: Migration
@@ -219,6 +230,7 @@ words:
       de: In der Ausstellung geht es um die Geschichte der Migration nach Deutschland.
       en: The exhibition is about the history of migration to Germany.
       fa: این نمایشگاه دربارهٔ تاریخ مهاجرت به آلمان است.
+    alsoAccepted: [die Einwanderung, die Auswanderung, die Immigration, die Emigration]
     tooCloseTo: [Migrant]
 
   - word: Integration
@@ -451,15 +463,9 @@ review:
       w1v497d3-meaning-en: e62aa804
       w1v497d3-meaning-fa: 0e06cb7f
       w1v497d3-meaning-de: 1bb13ae1
-      w1v497d3-word-en: e289d3d4
-      w1v497d3-word-fa: 0cf81f9f
-      w1v497d3-word-de: 209d62f8
       w1fw8tvj-meaning-en: 4cfb8bc8
       w1fw8tvj-meaning-fa: d84315c6
       w1fw8tvj-meaning-de: f955baca
-      w1fw8tvj-word-en: 0575e3cc
-      w1fw8tvj-word-fa: 95dcebdf
-      w1fw8tvj-word-de: f63012ef
       w060l858-meaning-en: ac9651ca
       w060l858-meaning-fa: 3909f51f
       w060l858-meaning-de: 00b64c4a
@@ -520,3 +526,14 @@ review:
       w0nvpxkm-word-en: f133608a
       w0nvpxkm-word-fa: 769610bd
       w0nvpxkm-word-de: 80ae1ff3
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 6 questions changed by the alsoAccepted audit, then 6 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1v497d3-word-en: e289d3d4
+      w1v497d3-word-fa: 0cf81f9f
+      w1v497d3-word-de: 209d62f8
+      w1fw8tvj-word-en: 0575e3cc
+      w1fw8tvj-word-fa: 95dcebdf
+      w1fw8tvj-word-de: f63012ef

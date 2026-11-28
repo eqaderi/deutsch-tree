@@ -347,6 +347,7 @@ words:
       de: Das Baby trägt eine rosa Mütze.
       en: The baby is wearing a pink hat.
       fa: نوزاد کلاه صورتی سرش است.
+    alsoAccepted: [rosafarben, pink]
 
   - word: orange
     class: adjective
@@ -411,9 +412,6 @@ review:
       w0isw0ph-meaning-en: cb68834e
       w0isw0ph-meaning-fa: b9b13356
       w0isw0ph-meaning-de: da564df3
-      w0isw0ph-word-en: 9027cdee
-      w0isw0ph-word-fa: 4d7f7283
-      w0isw0ph-word-de: b5159138
       w0mtgoyf-meaning-en: a5b528a1
       w0mtgoyf-meaning-fa: 1ff02d1f
       w0mtgoyf-meaning-de: cc81336c
@@ -429,9 +427,6 @@ review:
       w0ljxabe-meaning-en: 259f2658
       w0ljxabe-meaning-fa: be78d8c0
       w0ljxabe-meaning-de: 3d994851
-      w0ljxabe-word-en: "23413941"
-      w0ljxabe-word-fa: a4ef2244
-      w0ljxabe-word-de: cee99326
       w0d27ch9-meaning-en: "04433346"
       w0d27ch9-meaning-fa: d34c8d52
       w0d27ch9-meaning-de: 9ad75e8b
@@ -447,21 +442,12 @@ review:
       w1w43qj6-meaning-en: 863620a9
       w1w43qj6-meaning-fa: 2d68cb28
       w1w43qj6-meaning-de: 395bdab1
-      w1w43qj6-word-en: 8bbfc69d
-      w1w43qj6-word-fa: 15f6d2a4
-      w1w43qj6-word-de: 7b0b8d6f
       w19ujxgf-meaning-en: 5119dc80
       w19ujxgf-meaning-fa: 12a7aae4
       w19ujxgf-meaning-de: 8f1566f0
-      w19ujxgf-word-en: "22844263"
-      w19ujxgf-word-fa: dc80892f
-      w19ujxgf-word-de: 896f4f21
       w0mu3ynj-meaning-en: 2848409f
       w0mu3ynj-meaning-fa: 4128a462
       w0mu3ynj-meaning-de: 463bae0b
-      w0mu3ynj-word-en: a060849b
-      w0mu3ynj-word-fa: 132f660e
-      w0mu3ynj-word-de: e10a5bed
       w0s2lpsd-meaning-en: 43696cd3
       w0s2lpsd-meaning-fa: b942f336
       w0s2lpsd-meaning-de: a5a3ff6f
@@ -519,9 +505,6 @@ review:
       w1edue9y-meaning-en: a710e83d
       w1edue9y-meaning-fa: e163b158
       w1edue9y-meaning-de: 033f7b2f
-      w1edue9y-word-en: 37d7b4dd
-      w1edue9y-word-fa: 0774ba02
-      w1edue9y-word-de: 46ff21fa
       w1maa3hb-meaning-en: b3d4de6f
       w1maa3hb-meaning-fa: 5758106a
       w1maa3hb-meaning-de: ae93c629
@@ -534,3 +517,26 @@ review:
       w0jrhp8l-word-en: d913d2a2
       w0jrhp8l-word-fa: 5f444271
       w0jrhp8l-word-de: b9fa70e3
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w0isw0ph-word-en: c742ccbc
+      w0isw0ph-word-fa: d0e9ca57
+      w0isw0ph-word-de: f34a6182
+      w0ljxabe-word-en: db8f908d
+      w0ljxabe-word-fa: 7356216f
+      w0ljxabe-word-de: 1e476e34
+      w1w43qj6-word-en: 968a7e4f
+      w1w43qj6-word-fa: 24337ded
+      w1w43qj6-word-de: b1a892d4
+      w19ujxgf-word-en: 8540fd6d
+      w19ujxgf-word-fa: 2b346434
+      w19ujxgf-word-de: 1577c15f
+      w0mu3ynj-word-en: 5e6a244e
+      w0mu3ynj-word-fa: f963f758
+      w0mu3ynj-word-de: 91f303d6
+      w1edue9y-word-en: f98394a7
+      w1edue9y-word-fa: d0cb930f
+      w1edue9y-word-de: 655da93f

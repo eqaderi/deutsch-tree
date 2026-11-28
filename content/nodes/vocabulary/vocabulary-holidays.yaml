@@ -122,6 +122,7 @@ words:
       de: Im Urlaub haben wir viel Schönes erlebt.
       en: We experienced lots of lovely things on holiday.
       fa: در تعطیلات چیزهای زیبای زیادی را تجربه کردیم.
+    alsoAccepted: [durchleben, miterleben]
 
   - word: Souvenir
     class: noun
@@ -136,7 +137,7 @@ words:
       de: Als Souvenir habe ich eine kleine Tasse aus Wien mitgebracht.
       en: I brought back a little cup from Vienna as a souvenir.
       fa: یک فنجان کوچک از وین سوغاتی آوردم.
-    alsoAccepted: [das Andenken]
+    alsoAccepted: [das Andenken, das Reiseandenken]
 
   - word: Camp
     class: noun
@@ -218,7 +219,7 @@ words:
     level: B1
     meaning:
       en: castle (an old fortified building with thick walls, often on a hill)
-      fa: قلعه، دژ
+      fa: قلعه (ساختمان قدیمی با دیوارهای ضخیم، اغلب روی تپه)
     definition: ein altes, starkes Gebäude mit dicken Mauern, oft auf einem Berg
     example:
       de: Auf dem Hügel über dem Dorf steht eine alte Burg.
@@ -376,15 +377,9 @@ review:
       w0jukusy-meaning-en: decd8921
       w0jukusy-meaning-fa: ecfab87c
       w0jukusy-meaning-de: 96d300a3
-      w0jukusy-word-en: d39ebfa0
-      w0jukusy-word-fa: 1f24eace
-      w0jukusy-word-de: 6316dba3
       w03bgi9r-meaning-en: 8f6f8d35
       w03bgi9r-meaning-fa: 0045f11d
       w03bgi9r-meaning-de: 4b46d6fb
-      w03bgi9r-word-en: 94bb8f32
-      w03bgi9r-word-fa: babcd66e
-      w03bgi9r-word-de: df87053f
       w14a2wtl-meaning-en: e5e27775
       w14a2wtl-meaning-fa: 17e318e8
       w14a2wtl-meaning-de: 182027a6
@@ -412,15 +407,8 @@ review:
       w1y5y6fq-meaning-en: 1235b6f9
       w1y5y6fq-meaning-fa: 8296decc
       w1y5y6fq-meaning-de: 7cd4b7ff
-      w1y5y6fq-word-en: 858c11a9
-      w1y5y6fq-word-fa: 9f730a83
-      w1y5y6fq-word-de: da06e138
       w0oo74t7-meaning-en: 01d37331
-      w0oo74t7-meaning-fa: 17ea5c65
       w0oo74t7-meaning-de: 6b52af05
-      w0oo74t7-word-en: f6492ef9
-      w0oo74t7-word-fa: cab3ebfa
-      w0oo74t7-word-de: e7edbb42
       w04lfdn5-meaning-en: 4e8ae36f
       w04lfdn5-meaning-fa: ef6e43e5
       w04lfdn5-meaning-de: 512dc2d1
@@ -430,9 +418,6 @@ review:
       w0v1fixj-meaning-en: 72bfb100
       w0v1fixj-meaning-fa: 4edca145
       w0v1fixj-meaning-de: "7e159643"
-      w0v1fixj-word-en: 3f909706
-      w0v1fixj-word-fa: df688d75
-      w0v1fixj-word-de: 529096cf
       w1coiq7t-meaning-en: 23f2dc82
       w1coiq7t-meaning-fa: 5a9a799f
       w1coiq7t-meaning-de: 30bb50e7
@@ -460,6 +445,27 @@ review:
       w19cx0wy-meaning-en: 7f2b4aa9
       w19cx0wy-meaning-fa: 5cd4b692
       w19cx0wy-meaning-de: e17388d4
-      w19cx0wy-word-en: 442a86ef
-      w19cx0wy-word-fa: e217bbb0
-      w19cx0wy-word-de: 341e0f56
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w0jukusy-word-en: acf6f3b3
+      w0jukusy-word-fa: 805a6bab
+      w0jukusy-word-de: e2ebb2db
+      w03bgi9r-word-en: 8a3748ba
+      w03bgi9r-word-fa: 8b0e9035
+      w03bgi9r-word-de: e074b1e8
+      w1y5y6fq-word-en: 6b55cdc0
+      w1y5y6fq-word-fa: 1f829706
+      w1y5y6fq-word-de: 49f24b6b
+      w0oo74t7-meaning-fa: f1d9ef9a
+      w0oo74t7-word-en: 208ee54d
+      w0oo74t7-word-fa: 4aa2a4cd
+      w0oo74t7-word-de: 706a6000
+      w0v1fixj-word-en: e8b89fe3
+      w0v1fixj-word-fa: b5d171f1
+      w0v1fixj-word-de: d40c0b6d
+      w19cx0wy-word-en: 90ff5fa9
+      w19cx0wy-word-fa: dcaca0c8
+      w19cx0wy-word-de: ecb6cb75

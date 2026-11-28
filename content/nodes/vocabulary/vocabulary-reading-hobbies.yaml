@@ -202,6 +202,7 @@ words:
       de: In ihrem Zimmer hängt ein Poster von ihrer Lieblingsband.
       en: There's a poster of her favourite band in her room.
       fa: در اتاقش پوستری از گروه موسیقی محبوبش به دیوار است.
+    alsoAccepted: [der Poster]
     tooCloseTo: [Plakat]
 
   - word: Postkarte
@@ -305,6 +306,7 @@ words:
       de: Im Museum darf man nicht fotografieren.
       en: You're not allowed to take photos in the museum.
       fa: در موزه عکس گرفتن ممنوع است.
+    alsoAccepted: [photographieren]
 
   - word: malen
     class: verb
@@ -396,9 +398,6 @@ review:
       w1we9dic-meaning-en: "65260787"
       w1we9dic-meaning-fa: ba7ced59
       w1we9dic-meaning-de: 82fa5201
-      w1we9dic-word-en: c555642c
-      w1we9dic-word-fa: d72c1558
-      w1we9dic-word-de: d3c79d9b
       w1ohfteu-meaning-en: 98982ede
       w1ohfteu-meaning-fa: caa4d1ed
       w1ohfteu-meaning-de: 864f20ad
@@ -438,9 +437,6 @@ review:
       w07t5yeh-meaning-en: 7d164c89
       w07t5yeh-meaning-fa: e2031e73
       w07t5yeh-meaning-de: 9d0e0a18
-      w07t5yeh-word-en: bdcadee4
-      w07t5yeh-word-fa: 8cad743a
-      w07t5yeh-word-de: 835f7120
       w1q7im65-meaning-en: df1d8473
       w1q7im65-meaning-fa: 34ef8298
       w1q7im65-meaning-de: 2b853435
@@ -456,15 +452,9 @@ review:
       w0oiipch-meaning-en: a09628a8
       w0oiipch-meaning-fa: 316fff2b
       w0oiipch-meaning-de: 435c1844
-      w0oiipch-word-en: a6c15db3
-      w0oiipch-word-fa: 4983b931
-      w0oiipch-word-de: 6451b339
       w061qfw2-meaning-en: d0ba26b2
       w061qfw2-meaning-fa: 4863538d
       w061qfw2-meaning-de: 9e9bc99b
-      w061qfw2-word-en: 2ce8365b
-      w061qfw2-word-fa: c67db785
-      w061qfw2-word-de: e517b75c
       w1ikt9na-meaning-en: 0bcedbe0
       w1ikt9na-meaning-fa: "18e62070"
       w1ikt9na-meaning-de: fcf14346
@@ -504,9 +494,6 @@ review:
       w1gk0byl-meaning-en: 2b57d4e3
       w1gk0byl-meaning-fa: 97a18a01
       w1gk0byl-meaning-de: 13eb7827
-      w1gk0byl-word-en: 49456f5b
-      w1gk0byl-word-fa: b83a2916
-      w1gk0byl-word-de: 765d87bb
       w1haaanz-meaning-en: cd31f62e
       w1haaanz-meaning-fa: f4ad97df
       w1haaanz-meaning-de: aabe8ee8
@@ -534,12 +521,32 @@ review:
       w0lw67tv-meaning-en: cb17bd94
       w0lw67tv-meaning-fa: "6e154168"
       w0lw67tv-meaning-de: 87531bf3
-      w0lw67tv-word-en: 97bb3d42
-      w0lw67tv-word-fa: 0472bf87
-      w0lw67tv-word-de: b23deafd
       w1lctdj2-meaning-en: d5f2f1f0
       w1lctdj2-meaning-fa: ffbe2b40
       w1lctdj2-meaning-de: 8dda4a26
       w1lctdj2-word-en: fbd98fa5
       w1lctdj2-word-fa: "53193674"
       w1lctdj2-word-de: 9afd82ed
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 18 questions changed by the alsoAccepted audit, then 5 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1we9dic-word-en: 1f83c42b
+      w1we9dic-word-fa: 593825fc
+      w1we9dic-word-de: 462fce30
+      w07t5yeh-word-en: 4beaf8fd
+      w07t5yeh-word-fa: d3c85d35
+      w07t5yeh-word-de: "51526376"
+      w0oiipch-word-en: a0ed5a87
+      w0oiipch-word-fa: 0093b636
+      w0oiipch-word-de: b8eb687d
+      w061qfw2-word-en: 7d26e48e
+      w061qfw2-word-fa: 30dc97b7
+      w061qfw2-word-de: 56da7dd4
+      w1gk0byl-word-en: 0adc0f8e
+      w1gk0byl-word-fa: cd9e4509
+      w1gk0byl-word-de: a68908d3
+      w0lw67tv-word-en: 3ac65398
+      w0lw67tv-word-fa: "23008222"
+      w0lw67tv-word-de: cae39251

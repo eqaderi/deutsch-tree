@@ -161,7 +161,7 @@ words:
       de: Er hat den Schiedsrichter beleidigt und musste vom Platz.
       en: He insulted the referee and was sent off.
       fa: به داور توهین کرد و مجبور شد زمین را ترک کند.
-    alsoAccepted: [kränken]
+    alsoAccepted: [kränken, beschimpfen]
 
   - word: verzeihen
     class: verb
@@ -451,9 +451,6 @@ review:
       w15l6px9-meaning-en: 4dfe1a4c
       w15l6px9-meaning-fa: d5ffcd24
       w15l6px9-meaning-de: 43da1b05
-      w15l6px9-word-en: acdbd8b4
-      w15l6px9-word-fa: b8451595
-      w15l6px9-word-de: 9b4cbc70
       w0l5iiav-meaning-en: e7b4bc32
       w0l5iiav-meaning-fa: c5c33538
       w0l5iiav-meaning-de: 82c65bf2
@@ -469,9 +466,6 @@ review:
       w0dbx9za-meaning-en: cc9ddb08
       w0dbx9za-meaning-fa: "90937896"
       w0dbx9za-meaning-de: 617785ce
-      w0dbx9za-word-en: c45832b7
-      w0dbx9za-word-fa: 7e8f50c2
-      w0dbx9za-word-de: 55126b21
       w1kuh4n2-meaning-en: 38f7c4ef
       w1kuh4n2-meaning-fa: f446e735
       w1kuh4n2-meaning-de: f6f7eead
@@ -523,9 +517,6 @@ review:
       w0iy3915-meaning-en: 0a80be88
       w0iy3915-meaning-fa: 7cac92c3
       w0iy3915-meaning-de: 72c7be60
-      w0iy3915-word-en: 3354b9a1
-      w0iy3915-word-fa: f5a4b55b
-      w0iy3915-word-de: "90355756"
       w0cqntdm-meaning-en: ffdd1b35
       w0cqntdm-meaning-fa: 6a5c1ee5
       w0cqntdm-meaning-de: 06f6d2ea
@@ -553,9 +544,6 @@ review:
       w0vusqwd-meaning-en: f75f8b0c
       w0vusqwd-meaning-fa: 930853f4
       w0vusqwd-meaning-de: ad7ed3e5
-      w0vusqwd-word-en: a3d5db91
-      w0vusqwd-word-fa: d0087822
-      w0vusqwd-word-de: 78a9040f
       w1qaq8qs-meaning-en: 8201457f
       w1qaq8qs-meaning-fa: 2e64a468
       w1qaq8qs-meaning-de: 48bf00f1
@@ -574,3 +562,20 @@ review:
       w1vvswek-word-en: d0faa569
       w1vvswek-word-fa: 197fdc3c
       w1vvswek-word-de: 9204f705
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 12 questions changed by the alsoAccepted audit, then 8 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w15l6px9-word-en: 02f655c9
+      w15l6px9-word-fa: f2aa9f7b
+      w15l6px9-word-de: 2db2e47d
+      w0dbx9za-word-en: c45832b7
+      w0dbx9za-word-fa: 7e8f50c2
+      w0dbx9za-word-de: 55126b21
+      w0iy3915-word-en: 54598b8a
+      w0iy3915-word-fa: a51907de
+      w0iy3915-word-de: d883269a
+      w0vusqwd-word-en: 173bc32e
+      w0vusqwd-word-fa: 3cb150a5
+      w0vusqwd-word-de: 0844683c

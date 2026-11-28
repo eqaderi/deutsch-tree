@@ -20,7 +20,7 @@ words:
     meaning:
       en: school
       fa: مدرسه
-    definition: dort lernen Kinder lesen, schreiben und rechnen
+    definition: dort haben Kinder und Jugendliche Unterricht, vom ersten Schuljahr bis zum Abschluss
     example:
       de: Die Schule beginnt um acht Uhr.
       en: School starts at eight o'clock.
@@ -54,7 +54,7 @@ words:
       de: Der Lehrer erklärt die Grammatik.
       en: The teacher explains the grammar.
       fa: معلم دستور زبان را توضیح می‌دهد.
-    alsoAccepted: [die Lehrerin]
+    alsoAccepted: [die Lehrerin, die Lehrkraft]
 
   - word: Student
     class: noun
@@ -385,7 +385,8 @@ words:
       de: Bitte füllen Sie diesen Bogen aus.
       en: Please fill in this form.
       fa: لطفاً این برگه را پر کنید.
-    alsoAccepted: [das Blatt, das Formular, das Blatt Papier]
+    alsoAccepted:
+      [das Blatt, das Formular, das Blatt Papier, der Fragebogen, der Antwortbogen, das Arbeitsblatt, der Prüfungsbogen]
 
 review:
   - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
@@ -394,10 +395,6 @@ review:
     questions:
       w1llagnc-meaning-en: b036f517
       w1llagnc-meaning-fa: 4968b254
-      w1llagnc-meaning-de: eb32b8e5
-      w1llagnc-word-en: 1ea3e322
-      w1llagnc-word-fa: 17722abe
-      w1llagnc-word-de: 9b0e1ea2
       w084wk50-meaning-en: fe7c91b3
       w084wk50-meaning-fa: 460494ac
       w084wk50-meaning-de: ebf7ffb2
@@ -407,9 +404,6 @@ review:
       w1b1pred-meaning-en: 1b52318a
       w1b1pred-meaning-fa: ab57bf48
       w1b1pred-meaning-de: 8abfc687
-      w1b1pred-word-en: f8abdb8d
-      w1b1pred-word-fa: e89da593
-      w1b1pred-word-de: 2e68162f
       w0ol57e7-meaning-en: 7db8e21b
       w0ol57e7-meaning-fa: dea79790
       w0ol57e7-meaning-de: 42feb430
@@ -424,22 +418,11 @@ review:
       w1hxz9fh-word-de: 1a9dec5a
       w06buyll-meaning-en: 7eed0cfb
       w06buyll-meaning-fa: 53f5cf11
-      w06buyll-meaning-de: ac5b3fd7
-      w06buyll-word-en: 85b8997f
-      w06buyll-word-fa: b1723ad9
-      w06buyll-word-de: bd80f349
       w1hd74sw-meaning-en: 601e449f
       w1hd74sw-meaning-fa: 158c66a0
       w1hd74sw-meaning-de: 217c3591
-      w1hd74sw-word-en: e6668224
-      w1hd74sw-word-fa: a44f2be7
-      w1hd74sw-word-de: 119f753d
       w0rahjm1-meaning-en: 306c372c
       w0rahjm1-meaning-fa: d2a6c91c
-      w0rahjm1-meaning-de: 0cc47712
-      w0rahjm1-word-en: 56cd49f0
-      w0rahjm1-word-fa: 9aaabfe5
-      w0rahjm1-word-de: 60d98723
       w1w1cwyg-meaning-en: 3ac3387d
       w1w1cwyg-meaning-fa: 46d0d3ea
       w1w1cwyg-meaning-de: aa6985e2
@@ -473,15 +456,9 @@ review:
       w0v61w0u-meaning-en: b6a2d389
       w0v61w0u-meaning-fa: 0061ad56
       w0v61w0u-meaning-de: 0b4bfdda
-      w0v61w0u-word-en: de83f4b8
-      w0v61w0u-word-fa: 3a32a98c
-      w0v61w0u-word-de: 4829f533
       w01j1dd6-meaning-en: cdef1960
       w01j1dd6-meaning-fa: f3282750
       w01j1dd6-meaning-de: 5d8819c3
-      w01j1dd6-word-en: 0e0d88bb
-      w01j1dd6-word-fa: 48ac83e0
-      w01j1dd6-word-de: 19bfabab
       w0arzwm0-meaning-en: 09c7f1d9
       w0arzwm0-meaning-fa: 2c63d154
       w0arzwm0-meaning-de: 75f1387f
@@ -497,21 +474,12 @@ review:
       w1o9ukag-meaning-en: 5e3ac98d
       w1o9ukag-meaning-fa: 319e072f
       w1o9ukag-meaning-de: 89dac913
-      w1o9ukag-word-en: 1b10db2a
-      w1o9ukag-word-fa: 83409fb7
-      w1o9ukag-word-de: 86efe35d
       w0mssq0e-meaning-en: 3deb9374
       w0mssq0e-meaning-fa: ea081f01
       w0mssq0e-meaning-de: ac205bf4
-      w0mssq0e-word-en: 496db458
-      w0mssq0e-word-fa: 7a32eb52
-      w0mssq0e-word-de: 1a1c61c7
       w1i72f96-meaning-en: 7da80a42
       w1i72f96-meaning-fa: dd0794ed
       w1i72f96-meaning-de: c9ef0b82
-      w1i72f96-word-en: 0659aab6
-      w1i72f96-word-fa: a0fbf2e5
-      w1i72f96-word-de: 1312f89f
       w18ug336-meaning-en: eb1d66db
       w18ug336-meaning-fa: bb74298a
       w18ug336-meaning-de: bc241bb1
@@ -532,7 +500,6 @@ review:
       w1caxdq2-word-de: c836b3b0
       w0sxbryr-meaning-en: a62ea65b
       w0sxbryr-meaning-fa: faa9c58f
-      w0sxbryr-meaning-de: fecb791e
       w0sxbryr-word-en: 585ca6f2
       w0sxbryr-word-fa: 6646986b
       w0sxbryr-word-de: e0637f48
@@ -545,6 +512,45 @@ review:
       w1b01a68-meaning-en: 4c4f79f6
       w1b01a68-meaning-fa: f37d8aa6
       w1b01a68-meaning-de: fd6f5c42
-      w1b01a68-word-en: e14b612d
-      w1b01a68-word-fa: c9870f6b
-      w1b01a68-word-de: a0d85960
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1llagnc-meaning-de: 75964b5f
+      w1llagnc-word-en: d22d4942
+      w1llagnc-word-fa: ffe09d90
+      w1llagnc-word-de: 187079c8
+      w1b1pred-word-en: 2a2092c2
+      w1b1pred-word-fa: 16eff6f9
+      w1b1pred-word-de: 9100e63e
+      w06buyll-meaning-de: 2fe773b6
+      w06buyll-word-en: 92a51cd8
+      w06buyll-word-fa: 5331778a
+      w06buyll-word-de: f13b3248
+      w1hd74sw-word-en: b469ea30
+      w1hd74sw-word-fa: a672df9e
+      w1hd74sw-word-de: 60fea58d
+      w0rahjm1-meaning-de: 02938a80
+      w0rahjm1-word-en: 1a613342
+      w0rahjm1-word-fa: 72589a93
+      w0rahjm1-word-de: de65eb6f
+      w0v61w0u-word-en: dfd50101
+      w0v61w0u-word-fa: d8c8e85c
+      w0v61w0u-word-de: c91e797b
+      w01j1dd6-word-en: 8359d47a
+      w01j1dd6-word-fa: "19329718"
+      w01j1dd6-word-de: cee374a5
+      w1o9ukag-word-en: 9aa09044
+      w1o9ukag-word-fa: 1319b0bf
+      w1o9ukag-word-de: a32676cf
+      w0mssq0e-word-en: faad89c0
+      w0mssq0e-word-fa: fb3c98cb
+      w0mssq0e-word-de: a640c363
+      w1i72f96-word-en: "43072324"
+      w1i72f96-word-fa: 1a830e91
+      w1i72f96-word-de: 8d44c08e
+      w0sxbryr-meaning-de: 2e0e4816
+      w1b01a68-word-en: 60cb872c
+      w1b01a68-word-fa: "55608833"
+      w1b01a68-word-de: 573be8c6

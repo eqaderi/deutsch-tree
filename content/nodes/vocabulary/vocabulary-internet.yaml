@@ -57,7 +57,7 @@ words:
       de: Auf dieser Plattform kann man gebrauchte Möbel verkaufen.
       en: You can sell second-hand furniture on this platform.
       fa: روی این بستر اینترنتی می‌شود مبلمان دست‌دوم فروخت.
-    alsoAccepted: [die Internetplattform, die Onlineplattform]
+    alsoAccepted: [die Internetplattform, die Onlineplattform, die Online-Plattform]
     tooCloseTo: [Forum, Chat]
 
   - word: Forum
@@ -361,9 +361,6 @@ review:
       w0u32f6d-meaning-en: a20acfe1
       w0u32f6d-meaning-fa: 73b05469
       w0u32f6d-meaning-de: 76370ec4
-      w0u32f6d-word-en: 710b0e85
-      w0u32f6d-word-fa: 333a62f0
-      w0u32f6d-word-de: b87ba95b
       w1q9r1zh-meaning-en: 2789c651
       w1q9r1zh-meaning-fa: 52298c7a
       w1q9r1zh-meaning-de: c8852714
@@ -457,9 +454,6 @@ review:
       w0v4tooq-meaning-en: f57548eb
       w0v4tooq-meaning-fa: 6283ff33
       w0v4tooq-meaning-de: 69b44ed1
-      w0v4tooq-word-en: 21f6a8c5
-      w0v4tooq-word-fa: f29bce8a
-      w0v4tooq-word-de: ffdb8ad2
       w1rdolh5-meaning-en: 5e649c9c
       w1rdolh5-meaning-fa: c621c171
       w1rdolh5-meaning-de: 11ced11c
@@ -484,3 +478,14 @@ review:
       w13do2cz-word-en: cbf65ae3
       w13do2cz-word-fa: 804734ee
       w13do2cz-word-de: d97476c6
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 6 questions changed by the alsoAccepted audit, then 3 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0u32f6d-word-en: 587876ec
+      w0u32f6d-word-fa: c082afd7
+      w0u32f6d-word-de: c687b0f2
+      w0v4tooq-word-en: c30095c1
+      w0v4tooq-word-fa: 600e03ee
+      w0v4tooq-word-de: 9e5a35b4

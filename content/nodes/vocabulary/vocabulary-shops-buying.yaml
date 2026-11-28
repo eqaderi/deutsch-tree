@@ -72,6 +72,7 @@ words:
       de: Jeden Mittwoch gehe ich auf den Markt.
       en: Every Wednesday I go to the market.
       fa: هر چهارشنبه به بازار می‌روم.
+    alsoAccepted: [der Wochenmarkt]
     tooCloseTo: [Flohmarkt]
 
   - word: Flohmarkt
@@ -212,7 +213,7 @@ words:
       de: Ich habe meine Geldbörse zu Hause vergessen.
       en: I left my wallet at home.
       fa: کیف پولم را در خانه جا گذاشتم.
-    alsoAccepted: [das Portemonnaie, das Portmonee, der Geldbeutel, die Börse]
+    alsoAccepted: [das Portemonnaie, das Portmonee, der Geldbeutel, die Börse, die Geldtasche]
 
   # "wechseln" (money) and "tauschen" (one thing for another) overlap; each is right when the other is asked for.
   - word: wechseln
@@ -358,7 +359,7 @@ words:
       de: Ich gehe morgen zum Friseur, meine Haare sind zu lang.
       en: I'm going to the hairdresser's tomorrow; my hair is too long.
       fa: فردا به آرایشگاه می‌روم، موهایم خیلی بلند شده است.
-    alsoAccepted: [die Friseurin, der Frisör, die Frisörin, der Coiffeur, die Coiffeuse]
+    alsoAccepted: [die Friseurin, der Frisör, die Frisörin, der Coiffeur, die Coiffeuse, der Barbier]
 
   - word: pro
     class: preposition
@@ -400,9 +401,6 @@ review:
       w1flzdnm-meaning-en: 465f7d87
       w1flzdnm-meaning-fa: e53c8cff
       w1flzdnm-meaning-de: 01ec2dd6
-      w1flzdnm-word-en: 095655c7
-      w1flzdnm-word-fa: 6b5b0f9c
-      w1flzdnm-word-de: 1d7187a9
       w132rn0f-meaning-en: 43cbc0c2
       w132rn0f-meaning-fa: d95852b2
       w132rn0f-meaning-de: eea19c03
@@ -460,9 +458,6 @@ review:
       w0bz3znr-meaning-en: cb78a545
       w0bz3znr-meaning-fa: 3d16e8c6
       w0bz3znr-meaning-de: 5e9cb3cb
-      w0bz3znr-word-en: 9994687f
-      w0bz3znr-word-fa: b65bacd7
-      w0bz3znr-word-de: 9279ccb8
       w02hk94w-meaning-en: ee8f4ea7
       w02hk94w-meaning-fa: 2b5e5aaf
       w02hk94w-meaning-de: c825ced2
@@ -490,9 +485,6 @@ review:
       w0gwqvl5-meaning-en: 15ac20e7
       w0gwqvl5-meaning-fa: 3eb0a2b0
       w0gwqvl5-meaning-de: f8e10c9d
-      w0gwqvl5-word-en: b58e0d30
-      w0gwqvl5-word-fa: a8581782
-      w0gwqvl5-word-de: 03b2cf41
       w1n7t418-meaning-en: 3bbdc1ce
       w1n7t418-meaning-fa: 6046421e
       w1n7t418-meaning-de: 76d9fa05
@@ -502,30 +494,44 @@ review:
       w180ggyi-meaning-en: 9550c7c4
       w180ggyi-meaning-fa: db646004
       w180ggyi-meaning-de: d9581376
-      w180ggyi-word-en: 4b4ca9a7
-      w180ggyi-word-fa: "66543092"
-      w180ggyi-word-de: b2d801fd
       w0n77gz3-meaning-en: 7d1e6795
       w0n77gz3-meaning-fa: 044f88c3
       w0n77gz3-meaning-de: 759f7b89
-      w0n77gz3-word-en: c06ef91a
-      w0n77gz3-word-fa: b8e5cf29
-      w0n77gz3-word-de: 8b47444c
       w15temb1-meaning-en: b7b9b30c
       w15temb1-meaning-fa: 72bf0724
       w15temb1-meaning-de: 46cf39a2
-      w15temb1-word-en: 0e5bb9b5
-      w15temb1-word-fa: de7527ad
-      w15temb1-word-de: 3a703ed1
       w0z0hagy-meaning-en: 37fcbc2e
       w0z0hagy-meaning-fa: d4b63250
       w0z0hagy-meaning-de: c9a0e25b
-      w0z0hagy-word-en: d9218bf6
-      w0z0hagy-word-fa: d5d73014
-      w0z0hagy-word-de: af0a9b9f
       w1xz2c7v-meaning-en: 058152da
       w1xz2c7v-meaning-fa: 59813a11
       w1xz2c7v-meaning-de: d21b6ec4
       w1xz2c7v-word-en: bb8cac05
       w1xz2c7v-word-fa: c5246fd6
       w1xz2c7v-word-de: 124ff762
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1flzdnm-word-en: 81c5adb2
+      w1flzdnm-word-fa: d535accb
+      w1flzdnm-word-de: eaa30627
+      w0bz3znr-word-en: 9ce3f8d7
+      w0bz3znr-word-fa: 6acc7ba4
+      w0bz3znr-word-de: 14f5b5c2
+      w0gwqvl5-word-en: cb863f45
+      w0gwqvl5-word-fa: 54822d93
+      w0gwqvl5-word-de: cb997483
+      w180ggyi-word-en: 4f7e94d1
+      w180ggyi-word-fa: 038751a1
+      w180ggyi-word-de: faa0b20d
+      w0n77gz3-word-en: 09c7e891
+      w0n77gz3-word-fa: "56083025"
+      w0n77gz3-word-de: f6f40ef9
+      w15temb1-word-en: ecae69ed
+      w15temb1-word-fa: e435071a
+      w15temb1-word-de: cdc97739
+      w0z0hagy-word-en: 83ed9ec2
+      w0z0hagy-word-fa: 500dbe49
+      w0z0hagy-word-de: 8e76bba0
