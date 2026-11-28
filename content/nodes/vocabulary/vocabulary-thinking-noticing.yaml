@@ -66,7 +66,7 @@ words:
       de: Ich vermute, dass der Zug wieder Verspätung hat.
       en: I suspect the train is late again.
       fa: حدس می‌زنم قطار باز هم تأخیر دارد.
-    alsoAccepted: [annehmen]
+    alsoAccepted: [annehmen, mutmaßen]
     tooCloseTo: [annehmen]
 
   - word: vermutlich
@@ -174,7 +174,7 @@ words:
       de: Hast du bemerkt, dass Lisa eine neue Frisur hat?
       en: Did you notice that Lisa has a new haircut?
       fa: متوجه شدی که لیزا مدل موی تازه‌ای دارد؟
-    alsoAccepted: [merken]
+    alsoAccepted: [merken, wahrnehmen, mitbekommen]
     tooCloseTo: [auffallen]
 
   - word: beobachten
@@ -208,11 +208,12 @@ words:
     meaning:
       en: to establish, to determine (that something is so)
       fa: معلوم کردن، مشخص کردن (که چیزی چنین است)
-    definition: etwas prüfen und dann sicher sagen, wie es ist, zum Beispiel als Arzt
+    definition: etwas prüfen und dann sicher sagen, wie es ist
     example:
       de: Der Arzt hat festgestellt, dass mein Bein gebrochen ist.
       en: The doctor established that my leg is broken.
       fa: پزشک تشخیص داد که پایم شکسته است.
+    alsoAccepted: [ermitteln, bestimmen]
     tooCloseTo: [herausfinden]
 
   - word: herausfinden
@@ -226,6 +227,7 @@ words:
       de: Ich muss herausfinden, wann der letzte Bus fährt.
       en: I need to find out when the last bus leaves.
       fa: باید پیدا کنم آخرین اتوبوس کی حرکت می‌کند.
+    alsoAccepted: [ermitteln]
 
   - word: erfahren
     class: verb
@@ -308,6 +310,7 @@ words:
       de: Die Lehrerin erklärt alles sehr verständlich.
       en: The teacher explains everything very clearly.
       fa: معلم همه‌چیز را خیلی روشن توضیح می‌دهد.
+    alsoAccepted: [nachvollziehbar, begreiflich]
 
   # Taught in the sense "point, purpose" ("Das hat keinen Sinn."), which has no plural.
   - word: Sinn
@@ -318,7 +321,7 @@ words:
     meaning:
       en: point, sense (of doing something)
       fa: فایده، معنا (ی یک کار)
-    definition: der Grund, warum es sich lohnt, etwas zu tun
+    definition: das, was eine Handlung vernünftig macht; „Es hat keinen …“ sagt man, wenn etwas nichts bringt
     example:
       de: Es hat keinen Sinn, heute noch anzurufen, das Büro ist schon zu.
       en: There's no point in calling today, the office is already closed.
@@ -331,12 +334,13 @@ words:
     level: B1
     meaning:
       en: sensible, worthwhile
-      fa: بامعنا، مفید (کاری که ارزش انجامش را دارد)
+      fa: معقول، بامعنا (کاری که ارزش انجامش را دارد)
     definition: so, dass es einen guten Grund gibt, es zu tun
     example:
       de: Es ist sinnvoll, vor der Reise eine Versicherung abzuschließen.
       en: It makes sense to take out insurance before the trip.
       fa: پیش از سفر بیمه گرفتن کار معقولی است.
+    alsoAccepted: [vernünftig, lohnend]
 
   - word: sinnlos
     class: adjective
@@ -359,7 +363,7 @@ words:
     meaning:
       en: meaning (of a word or sign)
       fa: معنی (واژه یا نشانه)
-    definition: das, was man im Wörterbuch zu einem Wort findet; was ein Wort oder ein Zeichen sagt
+    definition: das, was ein Wort oder ein Zeichen sagen will
     example:
       de: Dieses Wort hat zwei Bedeutungen.
       en: This word has two meanings.
