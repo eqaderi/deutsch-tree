@@ -95,7 +95,7 @@ words:
       de: Meine Großmutter wohnt seit einem Jahr in einem Altenheim.
       en: My grandmother has been living in an old people's home for a year.
       fa: مادربزرگم یک سال است که در خانهٔ سالمندان زندگی می‌کند.
-    alsoAccepted: [das Altersheim, das Seniorenheim, das Pflegeheim]
+    alsoAccepted: [das Altersheim, das Seniorenheim, das Seniorenwohnheim, das Altenpflegeheim, das Pflegeheim]
     tooCloseTo: [Altersheim, Heim]
 
   - word: Altersheim
@@ -111,7 +111,7 @@ words:
       de: Am Sonntag besuchen die Kinder ihren Opa im Altersheim.
       en: On Sunday the children visit their grandpa in the old people's home.
       fa: یکشنبه بچه‌ها به دیدن پدربزرگشان در خانهٔ سالمندان می‌روند.
-    alsoAccepted: [das Altenheim, das Seniorenheim, das Pflegeheim]
+    alsoAccepted: [das Altenheim, das Seniorenheim, das Seniorenwohnheim, das Altenpflegeheim, das Pflegeheim]
     tooCloseTo: [Altenheim, Heim]
 
   - word: Tod
@@ -169,7 +169,7 @@ words:
       de: Der Pfleger hilft dem alten Herrn beim Aufstehen.
       en: The nurse helps the old gentleman to get up.
       fa: پرستار به آن آقای سالخورده کمک می‌کند از جایش بلند شود.
-    alsoAccepted: [der Krankenpfleger, der Altenpfleger]
+    alsoAccepted: [der Krankenpfleger, der Pflegefachmann]
     tooCloseTo: [Krankenschwester, Betreuer]
 
   - word: pflegen
@@ -374,15 +374,9 @@ review:
       w020y3k1-meaning-en: 5d803c45
       w020y3k1-meaning-fa: 596f88f3
       w020y3k1-meaning-de: 811ef9ba
-      w020y3k1-word-en: 9ffb265a
-      w020y3k1-word-fa: e52491a8
-      w020y3k1-word-de: eaf64189
       w1tv1a34-meaning-en: f8165582
       w1tv1a34-meaning-fa: 68b89d4d
       w1tv1a34-meaning-de: d42c8900
-      w1tv1a34-word-en: 5b71763b
-      w1tv1a34-word-fa: cbd3bcfb
-      w1tv1a34-word-de: 3e3f4ed1
       w1l388cn-meaning-en: a9626389
       w1l388cn-meaning-fa: 19ce5006
       w1l388cn-meaning-de: b61cf058
@@ -404,9 +398,6 @@ review:
       w0i4er9b-meaning-en: 9d0cd459
       w0i4er9b-meaning-fa: 351136ac
       w0i4er9b-meaning-de: 0761bf1c
-      w0i4er9b-word-en: c987c2be
-      w0i4er9b-word-fa: c6b79595
-      w0i4er9b-word-de: be43a50a
       w1xqqllq-meaning-en: de5f7faf
       w1xqqllq-meaning-fa: c70fd471
       w1xqqllq-meaning-de: 46ddabfe
@@ -479,3 +470,17 @@ review:
       w0uqzmyc-word-en: 59748da5
       w0uqzmyc-word-fa: 780453df
       w0uqzmyc-word-de: 90f5285b
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w020y3k1-word-en: d2f34ff4
+      w020y3k1-word-fa: 16c07c1a
+      w020y3k1-word-de: 2a0d76fd
+      w1tv1a34-word-en: 7adf2d56
+      w1tv1a34-word-fa: 2d6289ba
+      w1tv1a34-word-de: 1d22bb29
+      w0i4er9b-word-en: 7d15f1b4
+      w0i4er9b-word-fa: 64260b1c
+      w0i4er9b-word-de: 82f125ae

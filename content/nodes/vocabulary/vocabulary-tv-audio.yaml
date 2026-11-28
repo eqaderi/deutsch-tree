@@ -150,7 +150,7 @@ words:
       de: Den Spot für das neue Auto sieht man jeden Abend.
       en: You see the commercial for the new car every evening.
       fa: آگهی آن خودروی جدید را هر شب می‌شود دید.
-    alsoAccepted: [der Werbespot, der Werbefilm, die Werbung]
+    alsoAccepted: [der Werbespot, der Werbefilm]
     tooCloseTo: [Show]
 
   - word: Studio
@@ -194,7 +194,6 @@ words:
       de: Hast du das Video von unserem Ausflug schon gesehen?
       en: Have you seen the video of our trip yet?
       fa: ویدیوی گردشمان را دیده‌ای؟
-    alsoAccepted: [der Clip]
     tooCloseTo: [DVD, Kassette]
 
   - word: DVD
@@ -417,9 +416,6 @@ review:
       w1cy4xni-meaning-en: 6de34246
       w1cy4xni-meaning-fa: a6c0e028
       w1cy4xni-meaning-de: 1d77b398
-      w1cy4xni-word-en: 8c0deea5
-      w1cy4xni-word-fa: c26af00a
-      w1cy4xni-word-de: 4cb20470
       w1wxjpud-meaning-en: 8bc7af74
       w1wxjpud-meaning-fa: 272993df
       w1wxjpud-meaning-de: 791fef01
@@ -435,9 +431,6 @@ review:
       w0498lml-meaning-en: e0b500e1
       w0498lml-meaning-fa: 40b66702
       w0498lml-meaning-de: b730b6d6
-      w0498lml-word-en: a2009506
-      w0498lml-word-fa: 439f46a6
-      w0498lml-word-de: 8a8037e5
       w07xw33j-meaning-en: e6e1ee48
       w07xw33j-meaning-fa: 4ff07235
       w07xw33j-meaning-de: 16e284d1
@@ -504,3 +497,14 @@ review:
       w0a1kgy4-word-en: 232efd5e
       w0a1kgy4-word-fa: d6bf4c62
       w0a1kgy4-word-de: d7b9c67c
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1cy4xni-word-en: f006f708
+      w1cy4xni-word-fa: 28f421dd
+      w1cy4xni-word-de: "51184902"
+      w0498lml-word-en: 03cc8ab3
+      w0498lml-word-fa: 7c005152
+      w0498lml-word-de: 8f5d0347

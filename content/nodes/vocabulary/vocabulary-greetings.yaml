@@ -23,7 +23,7 @@ words:
       de: Hallo, Maria! Wie geht es dir?
       en: Hello, Maria! How are you?
       fa: سلام ماریا! حالت چطور است؟
-    alsoAccepted: [hi, servus, moin, Guten Tag, Grüß Gott, Grüß dich]
+    alsoAccepted: [servus, Guten Tag, Grüß Gott, Grüß dich]
 
   # tschüss, Wiedersehen and Wiederhören all end a meeting; none is offered as a wrong meaning of another.
   - word: tschüss
@@ -37,7 +37,7 @@ words:
       de: Tschüss, bis morgen!
       en: Bye, see you tomorrow!
       fa: خداحافظ، تا فردا!
-    alsoAccepted: [tschüs, ciao, servus, Auf Wiedersehen, bis bald, bis dann, bis später]
+    alsoAccepted: [tschüs, servus, Auf Wiedersehen, bis bald, bis dann, bis später]
     tooCloseTo: [Wiedersehen, Wiederhören]
 
   - word: bitte
@@ -91,7 +91,6 @@ words:
       de: Nein, danke, ich habe keinen Hunger.
       en: No, thanks, I'm not hungry.
       fa: نه، ممنون، گرسنه نیستم.
-    alsoAccepted: [nee, nö]
 
   - word: willkommen
     class: adjective
@@ -183,14 +182,14 @@ words:
     plural: Bitten
     level: A1
     meaning:
-      en: request
+      en: request (asking someone politely for something)
       fa: خواهش، درخواست
     definition: das Nomen zu „bitten“, also das, was man höflich von einer Person möchte
     example:
       de: Ich habe eine Bitte. Kannst du mir das Salz geben?
       en: I have a request. Can you pass me the salt?
       fa: خواهشی دارم. نمک را به من می‌دهی؟
-    alsoAccepted: [die Anfrage]
+    alsoAccepted: [das Ersuchen]
 
   - word: bitten
     class: verb
@@ -340,15 +339,9 @@ review:
       w0z8fqf5-meaning-en: 4cbf35c2
       w0z8fqf5-meaning-fa: d6360c86
       w0z8fqf5-meaning-de: 8459b153
-      w0z8fqf5-word-en: 22b10886
-      w0z8fqf5-word-fa: 00121ed0
-      w0z8fqf5-word-de: b1aa1032
       w15y8bcr-meaning-en: 18866b19
       w15y8bcr-meaning-fa: db141812
       w15y8bcr-meaning-de: 8a0d3393
-      w15y8bcr-word-en: 13b14afd
-      w15y8bcr-word-fa: 37cd8234
-      w15y8bcr-word-de: 70ec9cef
       w09axnbx-meaning-en: 5d21af9d
       w09axnbx-meaning-fa: d8d2888c
       w09axnbx-meaning-de: 6c8f05d7
@@ -361,7 +354,6 @@ review:
       w1dyvrd2-word-en: 9ef416be
       w1dyvrd2-word-fa: ec96c9cb
       w1dyvrd2-word-de: 399ba1db
-      w0p28jf1-meaning-en: 0eb2684b
       w0p28jf1-meaning-fa: 482d58a9
       w0p28jf1-meaning-de: 6669827a
       w0p28jf1-word-en: c63b5790
@@ -370,9 +362,6 @@ review:
       w0g62ny0-meaning-en: 69d41cf2
       w0g62ny0-meaning-fa: 81bd0185
       w0g62ny0-meaning-de: 882e602f
-      w0g62ny0-word-en: 970f52c0
-      w0g62ny0-word-fa: 340bbcf6
-      w0g62ny0-word-de: "21812369"
       w1u675ts-meaning-en: cc727b16
       w1u675ts-meaning-fa: 4b690792
       w1u675ts-meaning-de: 97fe15ae
@@ -409,19 +398,14 @@ review:
       w039iq4f-word-en: d001dba3
       w039iq4f-word-fa: 2c3709c6
       w039iq4f-word-de: d3de1781
-      w0azqb9p-meaning-en: 9de41cef
       w0azqb9p-meaning-fa: 7de01994
       w0azqb9p-meaning-de: d69235d5
-      w0azqb9p-word-en: ad6cde78
-      w0azqb9p-word-fa: 3b5e02cb
-      w0azqb9p-word-de: e453bb5d
       w17u9vs2-meaning-en: "67200738"
       w17u9vs2-meaning-fa: 5743b4e4
       w17u9vs2-meaning-de: 96a99375
       w17u9vs2-word-en: 7323eac0
       w17u9vs2-word-fa: 4943d9dc
       w17u9vs2-word-de: f6a37803
-      w010upiz-meaning-en: eafe8a4a
       w010upiz-meaning-fa: 9a3e95db
       w010upiz-meaning-de: 432bb75c
       w010upiz-word-en: 768a872d
@@ -439,19 +423,16 @@ review:
       w09863j1-word-en: 513ce2bc
       w09863j1-word-fa: "53e92060"
       w09863j1-word-de: 7d918189
-      w1swb0af-meaning-en: b713394c
       w1swb0af-meaning-fa: 374ce043
       w1swb0af-meaning-de: bea9dca3
       w1swb0af-word-en: b6e57777
       w1swb0af-word-fa: f0acd48a
       w1swb0af-word-de: a59aa3bc
-      w0vhves6-meaning-en: b6891010
       w0vhves6-meaning-fa: f6b58413
       w0vhves6-meaning-de: 61df2e86
       w0vhves6-word-en: b307ae83
       w0vhves6-word-fa: ea797a6a
       w0vhves6-word-de: 63b42a59
-      w10n38kg-meaning-en: c4ce1316
       w10n38kg-meaning-fa: 47870b9c
       w10n38kg-meaning-de: c3f2566c
       w10n38kg-word-en: c51aa3a3
@@ -475,3 +456,26 @@ review:
       w0kgg79z-word-en: 69ebfc35
       w0kgg79z-word-fa: "7e399318"
       w0kgg79z-word-de: b5e011b5
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w0z8fqf5-word-en: "51e09635"
+      w0z8fqf5-word-fa: 43c4fb09
+      w0z8fqf5-word-de: 71c04fea
+      w15y8bcr-word-en: 1bbac88f
+      w15y8bcr-word-fa: b894f3f2
+      w15y8bcr-word-de: 457c1ee3
+      w0p28jf1-meaning-en: a94cbbdb
+      w0g62ny0-word-en: 9ffbee79
+      w0g62ny0-word-fa: feefaeeb
+      w0g62ny0-word-de: e0504358
+      w0azqb9p-meaning-en: fd74f3f3
+      w0azqb9p-word-en: ab4ba38c
+      w0azqb9p-word-fa: 16127c5d
+      w0azqb9p-word-de: 55ff34fa
+      w010upiz-meaning-en: e6a578e3
+      w1swb0af-meaning-en: bf42571a
+      w0vhves6-meaning-en: 1c0de52a
+      w10n38kg-meaning-en: fd45e1c0

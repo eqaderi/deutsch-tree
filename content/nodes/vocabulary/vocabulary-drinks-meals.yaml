@@ -95,7 +95,7 @@ words:
       de: Zum Frühstück trinke ich einen Saft.
       en: I have a juice with breakfast.
       fa: سر صبحانه یک آب‌میوه می‌خورم.
-    alsoAccepted: [der Fruchtsaft, der Obstsaft, der Orangensaft]
+    alsoAccepted: [der Fruchtsaft, der Obstsaft]
 
   - word: Bier
     class: noun
@@ -152,7 +152,7 @@ words:
       de: Sie trinkt jeden Abend ein Glas Milch.
       en: She drinks a glass of milk every evening.
       fa: او هر شب یک لیوان شیر می‌نوشد.
-    alsoAccepted: [das Trinkglas, der Becher]
+    alsoAccepted: [das Trinkglas]
 
   - word: Durst
     class: noun
@@ -285,7 +285,7 @@ words:
       de: Wir gehen heute Abend ins Restaurant.
       en: We're going to a restaurant tonight.
       fa: امشب به رستوران می‌رویم.
-    alsoAccepted: [das Lokal, die Gaststätte, das Gasthaus, das Wirtshaus, der Gasthof, das Speiselokal]
+    alsoAccepted: [das Lokal, die Gaststätte, das Gasthaus, das Wirtshaus, das Speiselokal]
     tooCloseTo: [Lokal]
 
   - word: Café
@@ -301,7 +301,7 @@ words:
       de: Treffen wir uns um drei im Café?
       en: Shall we meet at three in the café?
       fa: ساعت سه در کافه همدیگر را ببینیم؟
-    alsoAccepted: [das Kaffeehaus, die Konditorei]
+    alsoAccepted: [das Kaffeehaus]
 
   - word: Lokal
     class: noun
@@ -326,8 +326,6 @@ words:
         die Wirtschaft,
         die Gastwirtschaft,
         das Speiselokal,
-        die Bar,
-        das Café,
       ]
     tooCloseTo: [Restaurant, Café]
 
@@ -344,7 +342,7 @@ words:
       de: Können wir bitte die Speisekarte haben?
       en: Could we have the menu, please?
       fa: ممکن است منو را بیاورید؟
-    alsoAccepted: [die Karte, die Menükarte, das Menü]
+    alsoAccepted: [die Karte, die Menükarte]
 
   - word: bestellen
     class: verb
@@ -420,9 +418,6 @@ review:
       w1syfnid-meaning-en: 78d16f8f
       w1syfnid-meaning-fa: c46dd6d0
       w1syfnid-meaning-de: da156826
-      w1syfnid-word-en: 9d7173bd
-      w1syfnid-word-fa: ec9340c7
-      w1syfnid-word-de: 03e5e2a8
       w0bf04zt-meaning-en: 078361b8
       w0bf04zt-meaning-fa: a0367c93
       w0bf04zt-meaning-de: 09d2f7cb
@@ -444,9 +439,6 @@ review:
       w0i99jey-meaning-en: ee2a5047
       w0i99jey-meaning-fa: 6704d0fd
       w0i99jey-meaning-de: abd7d87f
-      w0i99jey-word-en: 2639c5df
-      w0i99jey-word-fa: 170c894a
-      w0i99jey-word-de: 56ddf610
       w1lcn7uv-meaning-en: 9d396cc9
       w1lcn7uv-meaning-fa: c7958b5b
       w1lcn7uv-meaning-de: 558a802f
@@ -504,27 +496,15 @@ review:
       w144o87z-meaning-en: dde193f8
       w144o87z-meaning-fa: 66e9d2bb
       w144o87z-meaning-de: d93a1429
-      w144o87z-word-en: 432b8c3c
-      w144o87z-word-fa: bfcb6294
-      w144o87z-word-de: abac58f8
       w0u1piyp-meaning-en: ba44fe5a
       w0u1piyp-meaning-fa: "12310045"
       w0u1piyp-meaning-de: a21b9e72
-      w0u1piyp-word-en: ffbcc855
-      w0u1piyp-word-fa: 6f023bf9
-      w0u1piyp-word-de: ff15a9e9
       w0t8loh7-meaning-en: 49e8990a
       w0t8loh7-meaning-fa: 10cc7174
       w0t8loh7-meaning-de: f168d44e
-      w0t8loh7-word-en: 53a0b94e
-      w0t8loh7-word-fa: f0a4ef07
-      w0t8loh7-word-de: ade8bae2
       w0h9zjrn-meaning-en: bee07697
       w0h9zjrn-meaning-fa: 95fb2893
       w0h9zjrn-meaning-de: f5e01fc6
-      w0h9zjrn-word-en: 346cb2fa
-      w0h9zjrn-word-fa: bbff13eb
-      w0h9zjrn-word-de: ca720ca3
       w12o4b9h-meaning-en: 682727d1
       w12o4b9h-meaning-fa: 62fb1075
       w12o4b9h-meaning-de: 5b5ec116
@@ -543,3 +523,26 @@ review:
       w128vegi-word-en: b44acbce
       w128vegi-word-fa: 4c9d3461
       w128vegi-word-de: 010ec408
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 18 questions changed by the alsoAccepted audit, then 3 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1syfnid-word-en: c5948d17
+      w1syfnid-word-fa: e248a308
+      w1syfnid-word-de: e288e0ef
+      w0i99jey-word-en: b68b41c6
+      w0i99jey-word-fa: 7aa9d38f
+      w0i99jey-word-de: b17af835
+      w144o87z-word-en: b3a2f2d2
+      w144o87z-word-fa: a4f349bd
+      w144o87z-word-de: c7322a9c
+      w0u1piyp-word-en: 1e8019f8
+      w0u1piyp-word-fa: f5713611
+      w0u1piyp-word-de: e32e5f26
+      w0t8loh7-word-en: 760afa80
+      w0t8loh7-word-fa: 6205d2a6
+      w0t8loh7-word-de: f4355d05
+      w0h9zjrn-word-en: ac93a41e
+      w0h9zjrn-word-fa: 8bfe7583
+      w0h9zjrn-word-de: 3a3ce908

@@ -281,7 +281,7 @@ words:
       de: Räum bitte dein Zeug vom Tisch!
       en: Please clear your stuff off the table!
       fa: لطفاً وسایلت را از روی میز جمع کن!
-    alsoAccepted: [die Sachen, das Zeugs, der Kram]
+    alsoAccepted: [die Sachen, der Kram, die Dinge, das Zeugs, der Krempel, der Krimskrams]
     tooCloseTo: [Gegenstand]
 
   - word: haltbar
@@ -483,9 +483,6 @@ review:
       w06epz9w-meaning-en: e2b31c93
       w06epz9w-meaning-fa: 8643aaf2
       w06epz9w-meaning-de: f7f81001
-      w06epz9w-word-en: c95909de
-      w06epz9w-word-fa: 6224b7eb
-      w06epz9w-word-de: 5990a13f
       w0bf0zrv-meaning-en: 2aaaa78d
       w0bf0zrv-meaning-fa: a5043222
       w0bf0zrv-meaning-de: 314a9abe
@@ -522,3 +519,11 @@ review:
       w1k150j3-word-en: 16033c5c
       w1k150j3-word-fa: feaade6a
       w1k150j3-word-de: c32b2ee0
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w06epz9w-word-en: 40d1ccb6
+      w06epz9w-word-fa: d4b55eba
+      w06epz9w-word-de: ca81eb3d

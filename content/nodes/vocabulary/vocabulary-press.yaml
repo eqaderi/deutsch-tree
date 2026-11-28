@@ -332,13 +332,12 @@ words:
     level: B1
     meaning:
       en: piece, contribution (in a newspaper, a programme or online)
-      fa: مطلب یا گزارش کوتاه (در روزنامه، رادیو یا اینترنت)
+      fa: مطلب (نوشته یا برنامه‌ای کوتاه در روزنامه، رادیو یا اینترنت)
     definition: ein Text für eine Zeitung oder das Internet, oder ein kurzes Stück in einer Sendung im Radio oder im Fernsehen
     example:
       de: Der Beitrag über arme Kinder in unserer Stadt hat viele Leser bewegt.
       en: The piece about poor children in our town moved many readers.
       fa: مطلب مربوط به کودکان فقیر شهر ما بسیاری از خوانندگان را متأثر کرد.
-    alsoAccepted: [der Artikel]
     tooCloseTo: [Bericht, Reportage, Kommentar]
 
 review:
@@ -354,7 +353,6 @@ review:
       w1qjo27s-word-fa: 4c4ce477
       w1qjo27s-word-de: a5495c79
       w1647hjz-meaning-en: d9d5386f
-      w1647hjz-meaning-fa: 860f8488
       w1647hjz-meaning-de: fe7a791a
       w1647hjz-word-en: af7b0019
       w1647hjz-word-fa: d6a38afe
@@ -444,7 +442,6 @@ review:
       w02rjh23-word-fa: 8d6eeec7
       w02rjh23-word-de: de10b3b1
       w1kopgd3-meaning-en: c6e306dc
-      w1kopgd3-meaning-fa: 700cf768
       w1kopgd3-meaning-de: 0c5740a8
       w1kopgd3-word-en: ab76e432
       w1kopgd3-word-fa: 399d0df8
@@ -468,8 +465,15 @@ review:
       w1flr715-word-fa: f553a181
       w1flr715-word-de: 4e7844c3
       w0x6o5fv-meaning-en: 8af9f152
-      w0x6o5fv-meaning-fa: 05223e2e
       w0x6o5fv-meaning-de: 0636175c
-      w0x6o5fv-word-en: b79f2fbd
-      w0x6o5fv-word-fa: e525e952
-      w0x6o5fv-word-de: 84b2e2d4
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1647hjz-meaning-fa: 9fb9a826
+      w1kopgd3-meaning-fa: 6c04027f
+      w0x6o5fv-meaning-fa: e188aa01
+      w0x6o5fv-word-en: da6d5483
+      w0x6o5fv-word-fa: fc218878
+      w0x6o5fv-word-de: ada20bb1

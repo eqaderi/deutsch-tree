@@ -106,13 +106,12 @@ words:
     level: A1
     meaning:
       en: one, you, people (in general)
-      fa: آدم، مردم (به‌طور کلی)
+      fa: ضمیر کلی «آدم» (هر کسی، به‌طور کلی)
     definition: "alle Leute, keine bestimmte Person: In Deutschland isst … oft um zwölf."
     example:
       de: Hier kann man gut essen.
       en: You can eat well here.
       fa: اینجا می‌شود غذای خوبی خورد.
-    alsoAccepted: [die Leute, der Mensch]
 
   - word: dich
     class: pronoun
@@ -367,11 +366,7 @@ review:
       w0tgek2n-word-fa: 7007b080
       w0tgek2n-word-de: cf479243
       w16j3abc-meaning-en: 221095d2
-      w16j3abc-meaning-fa: c42e8249
       w16j3abc-meaning-de: 5f6b0c19
-      w16j3abc-word-en: f6247a1e
-      w16j3abc-word-fa: 0dd67379
-      w16j3abc-word-de: 577b61dc
       w1aeic5k-meaning-en: dcd63c93
       w1aeic5k-meaning-fa: c4ca134f
       w1aeic5k-meaning-de: 44460a77
@@ -385,7 +380,6 @@ review:
       w04h5nih-word-fa: 380a01bf
       w04h5nih-word-de: f349cc55
       w08hwcp1-meaning-en: 6fa7383a
-      w08hwcp1-meaning-fa: 450290da
       w08hwcp1-meaning-de: dda260ab
       w08hwcp1-word-en: e33948af
       w08hwcp1-word-fa: ebf99e8f
@@ -439,7 +433,6 @@ review:
       w0nf6u6q-word-fa: ef595de1
       w0nf6u6q-word-de: 54d3a512
       w1thv9v3-meaning-en: b58c018b
-      w1thv9v3-meaning-fa: 4bf3bf8f
       w1thv9v3-meaning-de: eb74b298
       w1thv9v3-word-en: 1ef29a74
       w1thv9v3-word-fa: 2784ca12
@@ -468,3 +461,14 @@ review:
       w19bvxcc-word-en: cc9761c0
       w19bvxcc-word-fa: 2dfc3237
       w19bvxcc-word-de: 5abd743e
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w16j3abc-meaning-fa: 4b7304c4
+      w16j3abc-word-en: e8196f45
+      w16j3abc-word-fa: 863bedce
+      w16j3abc-word-de: 8d8e9ecb
+      w08hwcp1-meaning-fa: ccdc4409
+      w1thv9v3-meaning-fa: 3c44ba11

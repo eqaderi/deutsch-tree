@@ -202,7 +202,7 @@ words:
       de: Das Pferd frisst gern Äpfel und Karotten.
       en: The horse likes eating apples and carrots.
       fa: اسب سیب و هویج را دوست دارد.
-    alsoAccepted: [das Ross, der Hengst, die Stute]
+    alsoAccepted: [das Ross]
     tooCloseTo: [Tier]
 
   - word: Vogel
@@ -249,7 +249,6 @@ words:
       de: Nach dem Essen machen wir einen Spaziergang.
       en: After the meal we go for a walk.
       fa: بعد از غذا کمی پیاده‌روی می‌کنیم.
-    alsoAccepted: [der Bummel]
     tooCloseTo: [spazieren gehen]
 
   - word: spazieren gehen
@@ -359,9 +358,6 @@ review:
       w1pkqf25-meaning-en: 487d9bbe
       w1pkqf25-meaning-fa: d9f4546c
       w1pkqf25-meaning-de: 2d7a29eb
-      w1pkqf25-word-en: d89cdea2
-      w1pkqf25-word-fa: "86e29450"
-      w1pkqf25-word-de: 3f6ec45f
       w1pcba6o-meaning-en: a26a691f
       w1pcba6o-meaning-fa: ddf70f0e
       w1pcba6o-meaning-de: 15a0ce64
@@ -377,9 +373,6 @@ review:
       w1yx8dm5-meaning-en: 99e318a4
       w1yx8dm5-meaning-fa: a5be5912
       w1yx8dm5-meaning-de: "69574e85"
-      w1yx8dm5-word-en: 06fe32f5
-      w1yx8dm5-word-fa: aa6cce7e
-      w1yx8dm5-word-de: f76ecf05
       w0yfzmd5-meaning-en: f79cd22c
       w0yfzmd5-meaning-fa: 699907c9
       w0yfzmd5-meaning-de: 0ccdf061
@@ -392,3 +385,13 @@ review:
       w1qc47v4-word-en: 6b24f678
       w1qc47v4-word-fa: adc7a7bd
       w1qc47v4-word-de: d587ba4b
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, sheet only;
+      the 6 questions changed by the alsoAccepted audit)
+    date: 2026-11-28
+    questions:
+      w1pkqf25-word-en: 62c1d291
+      w1pkqf25-word-fa: d7b4e7cc
+      w1pkqf25-word-de: 7a3026de
+      w1yx8dm5-word-en: ffb91f12
+      w1yx8dm5-word-fa: 232ea1cc
+      w1yx8dm5-word-de: 51faeeaa

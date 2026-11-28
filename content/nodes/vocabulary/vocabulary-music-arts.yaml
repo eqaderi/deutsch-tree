@@ -170,7 +170,7 @@ words:
       de: Nach dem Konzert wollten alle ein Foto mit dem Star.
       en: After the concert everyone wanted a photo with the star.
       fa: بعد از کنسرت همه می‌خواستند با آن ستاره عکس بگیرند.
-    alsoAccepted: [die Berühmtheit, der Promi]
+    alsoAccepted: [die Berühmtheit, der Prominente, die Prominente]
 
   - word: Kunst
     class: noun
@@ -324,7 +324,6 @@ words:
       de: Am Wochenende gehen wir oft zusammen aus.
       en: At weekends we often go out together.
       fa: آخر هفته‌ها اغلب با هم بیرون می‌رویم.
-    alsoAccepted: [weggehen]
 
   - word: unternehmen
     class: verb
@@ -353,7 +352,6 @@ words:
       de: Was steht heute Abend auf dem Programm?
       en: What's on the programme this evening?
       fa: برنامهٔ امشب چیست؟
-    alsoAccepted: [das Programmheft, der Veranstaltungskalender]
 
   - word: Rundgang
     class: noun
@@ -452,9 +450,6 @@ review:
       w0i2xoda-meaning-en: 07197b04
       w0i2xoda-meaning-fa: d0257cf5
       w0i2xoda-meaning-de: e5502984
-      w0i2xoda-word-en: 102cff4e
-      w0i2xoda-word-fa: 2bda8c76
-      w0i2xoda-word-de: 4c8fd49a
       w046xg1v-meaning-en: 0ca72056
       w046xg1v-meaning-fa: 44b6cbcb
       w046xg1v-meaning-de: 027a4b13
@@ -518,9 +513,6 @@ review:
       w0rhd5pb-meaning-en: 15a03c4a
       w0rhd5pb-meaning-fa: b54f1865
       w0rhd5pb-meaning-de: 0be09cee
-      w0rhd5pb-word-en: 41fd9efb
-      w0rhd5pb-word-fa: 62fa5161
-      w0rhd5pb-word-de: 036cc9ee
       w0p12df4-meaning-en: c178a925
       w0p12df4-meaning-fa: b9047734
       w0p12df4-meaning-de: 91bfe377
@@ -530,9 +522,6 @@ review:
       w0nlh11h-meaning-en: 0408fc89
       w0nlh11h-meaning-fa: 68f3592c
       w0nlh11h-meaning-de: 0b4bae7a
-      w0nlh11h-word-en: 13f2c411
-      w0nlh11h-word-fa: d9996197
-      w0nlh11h-word-de: 519f74e6
       w1cobi7y-meaning-en: 5a9a8f1c
       w1cobi7y-meaning-fa: 7914b751
       w1cobi7y-meaning-de: f4defbb8
@@ -545,3 +534,17 @@ review:
       w1q4hgoa-word-en: 50336d3c
       w1q4hgoa-word-fa: "2142e105"
       w1q4hgoa-word-de: c8418938
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w0i2xoda-word-en: aa070d39
+      w0i2xoda-word-fa: 6520d745
+      w0i2xoda-word-de: 2d9ec763
+      w0rhd5pb-word-en: a8d8bf77
+      w0rhd5pb-word-fa: c0555f28
+      w0rhd5pb-word-de: bb1ae354
+      w0nlh11h-word-en: 2051810b
+      w0nlh11h-word-fa: a95f8a4d
+      w0nlh11h-word-de: 45d94e94

@@ -63,7 +63,7 @@ words:
       de: Zuerst wasche ich das Gemüse, dann schneide ich es.
       en: First I wash the vegetables, then I cut them.
       fa: اول سبزی‌ها را می‌شویم، بعد آن‌ها را خرد می‌کنم.
-    alsoAccepted: [als Erstes, erst, erst einmal, erstmal, zuallererst]
+    alsoAccepted: [als Erstes, erst, erst einmal, zuallererst, zunächst]
     tooCloseTo: [erstens, erst]
 
   - word: zuletzt
@@ -118,7 +118,7 @@ words:
       de: Morgen scheint wieder die Sonne.
       en: Tomorrow the sun will shine again.
       fa: فردا دوباره آفتاب می‌تابد.
-    alsoAccepted: [noch einmal, noch mal, nochmal, erneut]
+    alsoAccepted: [noch einmal, erneut, nochmals, abermals, wiederum, aufs Neue, von Neuem]
 
   - word: erst
     class: adverb
@@ -193,7 +193,7 @@ words:
       de: Ich beende mein Studium im nächsten Jahr.
       en: I'm finishing my degree next year.
       fa: سال آینده تحصیلاتم را به پایان می‌رسانم.
-    alsoAccepted: [abschließen, fertig machen]
+    alsoAccepted: [abschließen, zu Ende bringen]
 
   - word: verschieben
     class: verb
@@ -232,7 +232,7 @@ words:
       de: Hat es mit dem Termin beim Arzt geklappt?
       en: Did it work out with the doctor's appointment?
       fa: وقت دکتر جور شد؟
-    alsoAccepted: [funktionieren, gelingen, hinhauen, gut gehen, gutgehen]
+    alsoAccepted: [funktionieren, gelingen, gut gehen, gutgehen, glücken]
 
   - word: versuchen
     class: verb
@@ -336,9 +336,6 @@ review:
       w0vxg623-meaning-en: 90ffca04
       w0vxg623-meaning-fa: 546d3593
       w0vxg623-meaning-de: e01245e7
-      w0vxg623-word-en: d546091a
-      w0vxg623-word-fa: f5c9bb87
-      w0vxg623-word-de: 017ceed1
       w0c8xc9u-meaning-en: 184cd921
       w0c8xc9u-meaning-fa: 3134bbd2
       w0c8xc9u-meaning-de: 2de507fb
@@ -360,9 +357,6 @@ review:
       w19wuu77-meaning-en: 66cd256a
       w19wuu77-meaning-fa: c35ed3c4
       w19wuu77-meaning-de: a715d680
-      w19wuu77-word-en: 86051e8c
-      w19wuu77-word-fa: af0c1d9d
-      w19wuu77-word-de: f6f8f1ce
       w038nt6l-meaning-en: b66ac501
       w038nt6l-meaning-fa: 620bfbf7
       w038nt6l-meaning-de: 8d97bb1f
@@ -396,9 +390,6 @@ review:
       w0nyj9s6-meaning-en: 602b34ce
       w0nyj9s6-meaning-fa: 695f170f
       w0nyj9s6-meaning-de: 3342006c
-      w0nyj9s6-word-en: c9995f43
-      w0nyj9s6-word-fa: e60236ad
-      w0nyj9s6-word-de: 8c86db00
       w1ikqfqw-meaning-en: 2660b2c1
       w1ikqfqw-meaning-fa: 08c38754
       w1ikqfqw-meaning-de: 022ded16
@@ -414,9 +405,6 @@ review:
       w07scgcd-meaning-en: 6c64958a
       w07scgcd-meaning-fa: dad24469
       w07scgcd-meaning-de: 504dca20
-      w07scgcd-word-en: 10b8849f
-      w07scgcd-word-fa: cbad8710
-      w07scgcd-word-de: 5119edca
       w0iq8qsa-meaning-en: 555c7083
       w0iq8qsa-meaning-fa: 639fa5c5
       w0iq8qsa-meaning-de: e8af4003
@@ -453,3 +441,20 @@ review:
       w1dktlz7-word-en: 913a516c
       w1dktlz7-word-fa: 8fc7b3a0
       w1dktlz7-word-de: a147de0f
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 12 questions changed by the alsoAccepted audit, then 8 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0vxg623-word-en: d74497e4
+      w0vxg623-word-fa: d13bd943
+      w0vxg623-word-de: 6ff40680
+      w19wuu77-word-en: 4043733d
+      w19wuu77-word-fa: bf6e3bd6
+      w19wuu77-word-de: ceecae04
+      w0nyj9s6-word-en: a8a2d8d6
+      w0nyj9s6-word-fa: e893c893
+      w0nyj9s6-word-de: 980ed6ce
+      w07scgcd-word-en: 5691f037
+      w07scgcd-word-fa: "06592771"
+      w07scgcd-word-de: 92d8b6ff

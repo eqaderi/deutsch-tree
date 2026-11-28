@@ -24,7 +24,7 @@ words:
       de: Ich kaufe immer am Samstag ein.
       en: I always do the shopping on Saturday.
       fa: من همیشه شنبه‌ها خرید می‌کنم.
-    alsoAccepted: [einkaufen gehen, shoppen, kaufen, besorgen]
+    alsoAccepted: [einkaufen gehen, kaufen, besorgen, posten]
     tooCloseTo: [kaufen]
 
   - word: kaufen
@@ -96,7 +96,7 @@ words:
       de: Das Geschäft öffnet um neun Uhr.
       en: The shop opens at nine o'clock.
       fa: فروشگاه ساعت نه باز می‌شود.
-    alsoAccepted: [der Laden, das Ladengeschäft, das Kaufhaus]
+    alsoAccepted: [der Laden, das Ladengeschäft]
     tooCloseTo: [Laden]
 
   - word: Laden
@@ -373,9 +373,6 @@ review:
       w1vvqmyj-meaning-en: 47fc2971
       w1vvqmyj-meaning-fa: 38b7c413
       w1vvqmyj-meaning-de: 31f8651e
-      w1vvqmyj-word-en: 611e1ee4
-      w1vvqmyj-word-fa: 0be8c541
-      w1vvqmyj-word-de: 33ed4d0a
       w0cuke5x-meaning-en: 19d3119f
       w0cuke5x-meaning-fa: f005ac39
       w0cuke5x-meaning-de: 25ffecb2
@@ -403,9 +400,6 @@ review:
       w1k5nzt7-meaning-en: bb6c44b8
       w1k5nzt7-meaning-fa: ccbb1dea
       w1k5nzt7-meaning-de: ad9f4748
-      w1k5nzt7-word-en: efaee248
-      w1k5nzt7-word-fa: 67ce0cbd
-      w1k5nzt7-word-de: 89ae0a38
       w10d2hk2-meaning-en: dd74ba13
       w10d2hk2-meaning-fa: 97fc358d
       w10d2hk2-meaning-de: f9258e92
@@ -445,9 +439,6 @@ review:
       w1bmoo1n-meaning-en: 503d5a07
       w1bmoo1n-meaning-fa: 97ecc4cb
       w1bmoo1n-meaning-de: 706b5bd4
-      w1bmoo1n-word-en: fd2ef1e3
-      w1bmoo1n-word-fa: 1a4ca676
-      w1bmoo1n-word-de: f4358222
       w0gj0377-meaning-en: f4106239
       w0gj0377-meaning-fa: 1e04cdb6
       w0gj0377-meaning-de: 1b27aa8f
@@ -520,3 +511,17 @@ review:
       w072ojb7-word-en: ef06281c
       w072ojb7-word-fa: fac3fb2e
       w072ojb7-word-de: becce990
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1vvqmyj-word-en: "96942896"
+      w1vvqmyj-word-fa: 90434d19
+      w1vvqmyj-word-de: 65c62c50
+      w1k5nzt7-word-en: 4ccf8565
+      w1k5nzt7-word-fa: 25aa7825
+      w1k5nzt7-word-de: 7bccac35
+      w1bmoo1n-word-en: fd2ef1e3
+      w1bmoo1n-word-fa: 1a4ca676
+      w1bmoo1n-word-de: f4358222

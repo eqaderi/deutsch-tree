@@ -105,7 +105,6 @@ words:
       de: Wir treffen uns um acht am Bahnhof.
       en: We'll meet at the station at eight.
       fa: ساعت هشت در ایستگاه قطار همدیگر را می‌بینیم.
-    alsoAccepted: [der Hauptbahnhof]
 
   - word: Bahnsteig
     class: noun
@@ -120,7 +119,7 @@ words:
       de: Der Bahnsteig ist voll, alle warten auf den Zug.
       en: The platform is full; everyone is waiting for the train.
       fa: سکو پر است؛ همه منتظر قطارند.
-    alsoAccepted: [der Perron, das Gleis]
+    alsoAccepted: [der Perron, das Perron]
     tooCloseTo: [Gleis]
 
   - word: Gleis
@@ -151,7 +150,7 @@ words:
       de: Die Haltestelle ist gleich um die Ecke.
       en: The stop is just round the corner.
       fa: ایستگاه همین سر کوچه است.
-    alsoAccepted: [die Bushaltestelle]
+    alsoAccepted: [die Station]
 
   - word: Fahrkarte
     class: noun
@@ -337,7 +336,7 @@ words:
       de: Der Fahrer wartet noch auf zwei Leute.
       en: The driver is still waiting for two people.
       fa: راننده هنوز منتظر دو نفر است.
-    alsoAccepted: [die Fahrerin, der Busfahrer, der Taxifahrer]
+    alsoAccepted: [die Fahrerin, der Chauffeur, die Chauffeurin, der Lenker, die Lenkerin]
 
   - word: halten
     class: verb
@@ -416,15 +415,9 @@ review:
       w16l28ca-meaning-en: e59c141d
       w16l28ca-meaning-fa: 63b71c0f
       w16l28ca-meaning-de: d374a695
-      w16l28ca-word-en: 6236dedd
-      w16l28ca-word-fa: 2d3b08f5
-      w16l28ca-word-de: "2917e170"
       w1kyrjmz-meaning-en: 428465a8
       w1kyrjmz-meaning-fa: abe2c9b2
       w1kyrjmz-meaning-de: c4fbff77
-      w1kyrjmz-word-en: d3fa5507
-      w1kyrjmz-word-fa: 8ffea9c3
-      w1kyrjmz-word-de: f693c2d3
       w1btgf0m-meaning-en: a029d8fa
       w1btgf0m-meaning-fa: 88b84aca
       w1btgf0m-meaning-de: 0b12cd3b
@@ -434,9 +427,6 @@ review:
       w06t5l8z-meaning-en: d54792a9
       w06t5l8z-meaning-fa: 2384ebbb
       w06t5l8z-meaning-de: 77b04e34
-      w06t5l8z-word-en: f9e93be0
-      w06t5l8z-word-fa: bd52b04d
-      w06t5l8z-word-de: 667178fc
       w1r528u1-meaning-en: 373a0fde
       w1r528u1-meaning-fa: "04615166"
       w1r528u1-meaning-de: e47094e6
@@ -512,9 +502,6 @@ review:
       w00hred5-meaning-en: eda1473d
       w00hred5-meaning-fa: 6412754c
       w00hred5-meaning-de: 1c30147d
-      w00hred5-word-en: f9d79ec3
-      w00hred5-word-fa: 907e495c
-      w00hred5-word-de: "55929964"
       w14ghhro-meaning-en: 0b69b48f
       w14ghhro-meaning-fa: d7c527dd
       w14ghhro-meaning-de: f85cf6e4
@@ -533,3 +520,20 @@ review:
       w1ilrxu0-word-en: e8f9febd
       w1ilrxu0-word-fa: 1be94ef2
       w1ilrxu0-word-de: d4681bed
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 12 questions changed by the alsoAccepted audit, then 5 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w16l28ca-word-en: 2e0cc87a
+      w16l28ca-word-fa: c0c42c05
+      w16l28ca-word-de: 91befb72
+      w1kyrjmz-word-en: 55fd8d59
+      w1kyrjmz-word-fa: 177fbc58
+      w1kyrjmz-word-de: 4634670b
+      w06t5l8z-word-en: ff9c2c2c
+      w06t5l8z-word-fa: b6c86534
+      w06t5l8z-word-de: 480a161c
+      w00hred5-word-en: a7718def
+      w00hred5-word-fa: c8adc788
+      w00hred5-word-de: 7765b761

@@ -215,7 +215,6 @@ words:
       de: Er steckt die Brieftasche in die Innentasche seiner Jacke.
       en: He puts his wallet in the inside pocket of his jacket.
       fa: او کیف بغلی‌اش را در جیب داخلی کتش می‌گذارد.
-    alsoAccepted: [das Portemonnaie, die Geldbörse]
     tooCloseTo: [Portemonnaie]
 
   - word: Portemonnaie
@@ -231,7 +230,7 @@ words:
       de: Mist, ich habe mein Portemonnaie zu Hause vergessen!
       en: Damn, I've left my purse at home!
       fa: ای وای، کیف پولم را در خانه جا گذاشته‌ام!
-    alsoAccepted: [die Geldbörse, der Geldbeutel, das Portmonee, die Brieftasche]
+    alsoAccepted: [die Geldbörse, der Geldbeutel, das Portmonee, die Börse]
     tooCloseTo: [Brieftasche]
 
   - word: Chipkarte
@@ -327,7 +326,7 @@ words:
       de: Die Kosten für die Reparatur übernimmt die Versicherung.
       en: The insurance covers the costs of the repair.
       fa: هزینهٔ تعمیر را بیمه می‌پردازد.
-    alsoAccepted: [die Unkosten, die Ausgaben]
+    alsoAccepted: [die Unkosten]
     tooCloseTo: [Gebühr]
 
   - word: Zahlung
@@ -480,15 +479,9 @@ review:
       w1xd2g0z-meaning-en: a2399b21
       w1xd2g0z-meaning-fa: 3e4493bd
       w1xd2g0z-meaning-de: 8cc9d7cc
-      w1xd2g0z-word-en: ede423d2
-      w1xd2g0z-word-fa: c58206cf
-      w1xd2g0z-word-de: 6bf944e0
       w1ioixin-meaning-en: 8b519cb4
       w1ioixin-meaning-fa: 5690eb79
       w1ioixin-meaning-de: 94beb503
-      w1ioixin-word-en: 08d143fd
-      w1ioixin-word-fa: 358f46fb
-      w1ioixin-word-de: 234545b1
       w0yxw5x9-meaning-en: bfd8735a
       w0yxw5x9-meaning-fa: 24a3876a
       w0yxw5x9-meaning-de: 0706a721
@@ -522,9 +515,6 @@ review:
       w19a4x9l-meaning-en: 2df00cde
       w19a4x9l-meaning-fa: f41d3a2b
       w19a4x9l-meaning-de: 763a68a2
-      w19a4x9l-word-en: 255c5a09
-      w19a4x9l-word-fa: 013358ce
-      w19a4x9l-word-de: 03b63f4b
       w0s7am03-meaning-en: 30d6f555
       w0s7am03-meaning-fa: ca582641
       w0s7am03-meaning-de: e52654b4
@@ -549,3 +539,17 @@ review:
       w1jf9s1p-word-en: 8057808b
       w1jf9s1p-word-fa: 557dc91e
       w1jf9s1p-word-de: 716b186a
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 9 questions changed by the alsoAccepted audit, then 3 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1xd2g0z-word-en: 029a8846
+      w1xd2g0z-word-fa: 9ae370dd
+      w1xd2g0z-word-de: 576db751
+      w1ioixin-word-en: 72713fb6
+      w1ioixin-word-fa: 03cd1387
+      w1ioixin-word-de: 5a9e89b0
+      w19a4x9l-word-en: 4657097d
+      w19a4x9l-word-fa: 0046356b
+      w19a4x9l-word-de: 4ab5a67d

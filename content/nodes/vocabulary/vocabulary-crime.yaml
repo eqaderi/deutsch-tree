@@ -116,7 +116,7 @@ words:
       de: Man hat mir am Bahnhof mein Fahrrad gestohlen.
       en: My bike was stolen at the station.
       fa: دوچرخه‌ام را در ایستگاه قطار دزدیدند.
-    alsoAccepted: [klauen]
+    alsoAccepted: [entwenden]
     tooCloseTo: [einbrechen]
 
   - word: Täter
@@ -148,7 +148,7 @@ words:
       de: Eine Zeugin hat den Unfall genau gesehen.
       en: A witness saw the accident clearly.
       fa: شاهدی تصادف را به‌دقت دیده است.
-    alsoAccepted: [die Zeugin, der Augenzeuge, die Augenzeugin]
+    alsoAccepted: [die Zeugin]
 
   - word: Verdacht
     class: noun
@@ -294,7 +294,7 @@ words:
       de: Viele Menschen sind vor dem Krieg aus ihrem Land geflohen.
       en: Many people fled their country because of the war.
       fa: بسیاری از مردم به خاطر جنگ از کشورشان گریختند.
-    alsoAccepted: [flüchten, entkommen, abhauen]
+    alsoAccepted: [flüchten, entkommen, sich flüchten]
     tooCloseTo: [Flucht, verschwinden]
 
   - word: Spur
@@ -351,7 +351,7 @@ words:
       de: Der Mann muss drei Jahre ins Gefängnis.
       en: The man has to go to prison for three years.
       fa: آن مرد باید سه سال به زندان برود.
-    alsoAccepted: [die Haftanstalt, die Justizvollzugsanstalt, der Knast]
+    alsoAccepted: [die Haftanstalt, die Justizvollzugsanstalt, die Strafanstalt, die Justizanstalt]
 
 review:
   - reviewer: "independent AI agents (three fresh Claude Opus 5.5 subagents, review
@@ -398,9 +398,6 @@ review:
       w0krkrel-meaning-en: f5b0ac48
       w0krkrel-meaning-fa: c1a13ce8
       w0krkrel-meaning-de: 4a1f78b1
-      w0krkrel-word-en: 43fa8d02
-      w0krkrel-word-fa: 23857d26
-      w0krkrel-word-de: "22622878"
       w1ky8ax0-meaning-en: 458baeed
       w1ky8ax0-meaning-fa: 89bccdc4
       w1ky8ax0-meaning-de: a6076f84
@@ -410,9 +407,6 @@ review:
       w1kquwmi-meaning-en: 0c8d0167
       w1kquwmi-meaning-fa: b99fca3e
       w1kquwmi-meaning-de: 44d90c7d
-      w1kquwmi-word-en: e0e879c6
-      w1kquwmi-word-fa: d756dab4
-      w1kquwmi-word-de: 3c6f71ce
       w1xglci3-meaning-en: 3d3c3acd
       w1xglci3-meaning-fa: 564fa31c
       w1xglci3-meaning-de: 3ca1b61c
@@ -470,9 +464,6 @@ review:
       w1fwkvm0-meaning-en: f7a9bdb9
       w1fwkvm0-meaning-fa: d2c1d2f2
       w1fwkvm0-meaning-de: 5a81d5d6
-      w1fwkvm0-word-en: 82fbf136
-      w1fwkvm0-word-fa: 5bb4ad62
-      w1fwkvm0-word-de: 8e4834e1
       w03w6be2-meaning-en: 6f2cd356
       w03w6be2-meaning-fa: f8ba1848
       w03w6be2-meaning-de: 312c980c
@@ -494,6 +485,20 @@ review:
       w0uhdbm2-meaning-en: bc769a62
       w0uhdbm2-meaning-fa: d0265bec
       w0uhdbm2-meaning-de: 2d50da90
-      w0uhdbm2-word-en: 94b413d1
-      w0uhdbm2-word-fa: b873f848
-      w0uhdbm2-word-de: 15288b80
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 12 questions changed by the alsoAccepted audit, then 8 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0krkrel-word-en: b5227424
+      w0krkrel-word-fa: 548eaee3
+      w0krkrel-word-de: 5d92b371
+      w1kquwmi-word-en: 8c97124f
+      w1kquwmi-word-fa: 4bdd5fea
+      w1kquwmi-word-de: 56b9d4db
+      w1fwkvm0-word-en: 38ecb825
+      w1fwkvm0-word-fa: b0c985a7
+      w1fwkvm0-word-de: 0f68dc76
+      w0uhdbm2-word-en: f0c3edf3
+      w0uhdbm2-word-fa: b6fb3a65
+      w0uhdbm2-word-de: d6a5d224

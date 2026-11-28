@@ -340,7 +340,7 @@ words:
       de: Sie bindet sich ein buntes Tuch um den Hals.
       en: She ties a colourful scarf around her neck.
       fa: دستمال‌گردن رنگارنگی دور گردنش می‌بندد.
-    alsoAccepted: [das Halstuch, das Kopftuch]
+    alsoAccepted: [das Halstuch]
 
   - word: anhaben
     class: verb
@@ -537,9 +537,6 @@ review:
       w0t5kmx9-meaning-en: 6dcb7f58
       w0t5kmx9-meaning-fa: aaac14e4
       w0t5kmx9-meaning-de: 734a38d2
-      w0t5kmx9-word-en: 131100f6
-      w0t5kmx9-word-fa: 35c3070e
-      w0t5kmx9-word-de: 57f23eeb
       w03u1v84-meaning-en: 03bcb981
       w03u1v84-meaning-fa: 2b5b453d
       w03u1v84-meaning-de: ecd49e0a
@@ -564,3 +561,11 @@ review:
       w0g8stdd-word-en: 3aa7898f
       w0g8stdd-word-fa: dacffb74
       w0g8stdd-word-de: d7583bb8
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 3 questions changed by the alsoAccepted audit, then 1 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0t5kmx9-word-en: 1d5748ee
+      w0t5kmx9-word-fa: 32d1f582
+      w0t5kmx9-word-de: 74275dac

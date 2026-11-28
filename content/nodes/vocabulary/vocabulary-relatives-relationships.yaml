@@ -298,7 +298,7 @@ words:
       de: Die Kinder streiten sich oft um das Tablet.
       en: The children often argue about the tablet.
       fa: بچه‌ها اغلب سر تبلت دعوا می‌کنند.
-    alsoAccepted: [sich streiten, zanken, sich zanken, sich zoffen]
+    alsoAccepted: [sich streiten, zanken, sich zanken]
 
   - word: sterben
     class: verb
@@ -382,7 +382,7 @@ words:
       de: Wir haben uns lange über den Urlaub unterhalten.
       en: We talked about the holiday for a long time.
       fa: مدت زیادی دربارهٔ سفرمان با هم گپ زدیم.
-    alsoAccepted: [plaudern, plauschen, quatschen, reden, sprechen]
+    alsoAccepted: [plaudern, reden, sprechen]
 
   - word: verabredet
     class: adjective
@@ -513,9 +513,6 @@ review:
       w1w92rto-meaning-en: 49b52c3b
       w1w92rto-meaning-fa: 076e1f16
       w1w92rto-meaning-de: 73fd8b4f
-      w1w92rto-word-en: 1e46907c
-      w1w92rto-word-fa: b3de0fa5
-      w1w92rto-word-de: c4e621e5
       w0ovw0xd-meaning-en: f84fcc11
       w0ovw0xd-meaning-fa: e3e3a0e9
       w0ovw0xd-meaning-de: dc6c47d8
@@ -549,12 +546,20 @@ review:
       w1nuxr4f-meaning-en: d4f75054
       w1nuxr4f-meaning-fa: d5b9f016
       w1nuxr4f-meaning-de: 0812ea25
-      w1nuxr4f-word-en: 4555b39f
-      w1nuxr4f-word-fa: c37d0d4f
-      w1nuxr4f-word-de: d0b85c7a
       w1syeoag-meaning-en: c2a10346
       w1syeoag-meaning-fa: fdd97a10
       w1syeoag-meaning-de: d003395b
       w1syeoag-word-en: 3a4bd710
       w1syeoag-word-fa: 5d8fe418
       w1syeoag-word-de: "631222e7"
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 6 questions changed by the alsoAccepted audit, then 2 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1w92rto-word-en: 7c3eaf5f
+      w1w92rto-word-fa: cc4ec151
+      w1w92rto-word-de: abff1376
+      w1nuxr4f-word-en: 469029eb
+      w1nuxr4f-word-fa: 7c1a3e65
+      w1nuxr4f-word-de: f308a069

@@ -139,7 +139,7 @@ words:
       de: Meine Schwester ist sehr ordentlich, auf ihrem Schreibtisch liegt nie etwas herum.
       en: My sister is very tidy; nothing is ever lying around on her desk.
       fa: خواهرم خیلی منظم است؛ روی میزش هیچ‌وقت چیزی پخش‌وپلا نیست.
-    alsoAccepted: [aufgeräumt, ordnungsliebend]
+    alsoAccepted: [ordnungsliebend]
 
   - word: sparsam
     class: adjective
@@ -215,7 +215,7 @@ words:
       de: Bei diesem Wetter willst du schwimmen gehen? Du bist ja verrückt!
       en: You want to go swimming in this weather? You're crazy!
       fa: در این هوا می‌خواهی شنا بروی؟ دیوانه‌ای!
-    alsoAccepted: [wahnsinnig, irre]
+    alsoAccepted: [wahnsinnig]
 
   # ernst and ernsthaft overlap; each accepts the other, and neither is offered as a wrong meaning of the other.
   - word: ernst
@@ -272,7 +272,7 @@ words:
       de: Deine neue Jacke ist echt cool!
       en: Your new jacket is really cool!
       fa: کاپشن تازه‌ات واقعاً باحال است!
-    alsoAccepted: [toll, super, klasse, spitze, geil, krass, mega, großartig]
+    alsoAccepted: [toll, super, klasse, großartig, geil, krass, mega, fett]
     tooCloseTo: [locker]
 
   - word: fair
@@ -380,9 +380,6 @@ review:
       w0uischk-meaning-en: 480904ee
       w0uischk-meaning-fa: bb17027b
       w0uischk-meaning-de: 349e7b11
-      w0uischk-word-en: f571dd97
-      w0uischk-word-fa: e8553343
-      w0uischk-word-de: bfa71599
       w0e735kf-meaning-en: 0fe3d4b2
       w0e735kf-meaning-fa: 89fe1595
       w0e735kf-meaning-de: 903a1dc5
@@ -416,9 +413,6 @@ review:
       w1dincso-meaning-en: 8a52412d
       w1dincso-meaning-fa: 158af168
       w1dincso-meaning-de: 083eae7f
-      w1dincso-word-en: c075944a
-      w1dincso-word-fa: 1cc27506
-      w1dincso-word-de: fd4610d6
       w0hlrbgz-meaning-en: 77eb8618
       w0hlrbgz-meaning-fa: ee822dab
       w0hlrbgz-meaning-de: 4f1a1f4e
@@ -440,9 +434,6 @@ review:
       w18n3t45-meaning-en: "313e5844"
       w18n3t45-meaning-fa: fe69fad5
       w18n3t45-meaning-de: 0e58db56
-      w18n3t45-word-en: 157a44d9
-      w18n3t45-word-fa: ac940075
-      w18n3t45-word-de: be81cc4e
       w18e64uz-meaning-en: 0cb0d2c9
       w18e64uz-meaning-fa: e0c29024
       w18e64uz-meaning-de: e2dbad5c
@@ -461,3 +452,17 @@ review:
       w10lehlt-word-en: bef9e444
       w10lehlt-word-fa: f591366b
       w10lehlt-word-de: 616bb67c
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w0uischk-word-en: 21110ddd
+      w0uischk-word-fa: 7a84593f
+      w0uischk-word-de: c44b34f4
+      w1dincso-word-en: 24984ba3
+      w1dincso-word-fa: c480c165
+      w1dincso-word-de: 3703b3de
+      w18n3t45-word-en: 0a2b858e
+      w18n3t45-word-fa: 6133586b
+      w18n3t45-word-de: 0c503acd

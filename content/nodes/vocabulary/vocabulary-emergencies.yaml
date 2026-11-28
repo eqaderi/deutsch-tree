@@ -25,7 +25,7 @@ words:
       de: Im Notfall können Sie mich auch nachts anrufen.
       en: In an emergency you can call me at night too.
       fa: در وضعیت اضطراری شب‌ها هم می‌توانید به من زنگ بزنید.
-    alsoAccepted: [die Notlage]
+    alsoAccepted: [die Notsituation]
 
   - word: Notruf
     class: noun
@@ -55,7 +55,7 @@ words:
       de: In der Notaufnahme mussten wir drei Stunden warten.
       en: We had to wait three hours in A&E.
       fa: در بخش اورژانس سه ساعت منتظر ماندیم.
-    alsoAccepted: [die Notfallstation, die Rettungsstelle]
+    alsoAccepted: [die Notfallstation, die Notfallaufnahme, die Notfallambulanz]
 
   - word: Notausgang
     class: noun
@@ -113,7 +113,7 @@ words:
       de: Mitten in der Nacht ging im Hotel der Alarm los.
       en: In the middle of the night the alarm went off in the hotel.
       fa: نیمه‌شب زنگ خطر هتل به صدا درآمد.
-    alsoAccepted: [das Alarmsignal, das Warnsignal]
+    alsoAccepted: [das Alarmsignal]
 
   - word: Gefahr
     class: noun
@@ -397,9 +397,6 @@ review:
       w0e76ubc-meaning-en: 2df384d9
       w0e76ubc-meaning-fa: db869958
       w0e76ubc-meaning-de: 793378b7
-      w0e76ubc-word-en: 0eb3a1a6
-      w0e76ubc-word-fa: b2b514bc
-      w0e76ubc-word-de: 1b5dba96
       w0e34agk-meaning-en: 7468f448
       w0e34agk-meaning-fa: a6f6df56
       w0e34agk-meaning-de: 5e80e9ff
@@ -409,9 +406,6 @@ review:
       w0uoc6h1-meaning-en: 303ca7c7
       w0uoc6h1-meaning-fa: 4604a2f2
       w0uoc6h1-meaning-de: d7b6ac45
-      w0uoc6h1-word-en: 18a6cc38
-      w0uoc6h1-word-fa: f974c605
-      w0uoc6h1-word-de: d85648eb
       w0agp4cu-meaning-en: 5bdb44c3
       w0agp4cu-meaning-fa: 800bc0cb
       w0agp4cu-meaning-de: a752823d
@@ -433,9 +427,6 @@ review:
       w07cr3nu-meaning-en: 02c9bac3
       w07cr3nu-meaning-fa: 4a17c2f9
       w07cr3nu-meaning-de: aa909cf9
-      w07cr3nu-word-en: "40350977"
-      w07cr3nu-word-fa: 1ae0602f
-      w07cr3nu-word-de: 4a6add59
       w0ugl53d-meaning-en: 7807ffab
       w0ugl53d-meaning-fa: ee74c7a6
       w0ugl53d-meaning-de: a0f81918
@@ -556,3 +547,17 @@ review:
       w0wbx2ny-word-en: 5dc89130
       w0wbx2ny-word-fa: b87bf136
       w0wbx2ny-word-de: 3665c5c9
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w0e76ubc-word-en: b16ca4f7
+      w0e76ubc-word-fa: efd19b9f
+      w0e76ubc-word-de: 7fd0e927
+      w0uoc6h1-word-en: b3361e29
+      w0uoc6h1-word-fa: "53e21576"
+      w0uoc6h1-word-de: 47e5efdf
+      w07cr3nu-word-en: cd0c9b44
+      w07cr3nu-word-fa: 3a2eb3ec
+      w07cr3nu-word-de: 174a70f7

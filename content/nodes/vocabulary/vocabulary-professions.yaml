@@ -85,16 +85,7 @@ words:
       de: Beim Metzger gibt es heute frische Bratwürste.
       en: The butcher has fresh sausages today.
       fa: قصابی امروز سوسیس تازه دارد.
-    alsoAccepted:
-      [
-        die Metzgerin,
-        der Fleischer,
-        die Fleischerin,
-        der Fleischhauer,
-        die Fleischhauerin,
-        der Schlachter,
-        die Schlachterin,
-      ]
+    alsoAccepted: [die Metzgerin, der Fleischer, die Fleischerin, der Fleischhauer, die Fleischhauerin]
 
   - word: Übersetzer
     class: noun
@@ -174,7 +165,7 @@ words:
       de: Der Hausarzt hat mich zu einem Spezialisten für Hautkrankheiten geschickt.
       en: My GP sent me to a specialist in skin diseases.
       fa: پزشک خانواده مرا پیش متخصص بیماری‌های پوست فرستاد.
-    alsoAccepted: [die Spezialistin, der Fachmann, der Experte, der Facharzt]
+    alsoAccepted: [die Spezialistin, der Fachmann, der Experte, die Fachfrau, die Expertin]
     tooCloseTo: [Fachmann, Fachfrau, Fachleute, Profi]
 
   - word: Profi
@@ -244,13 +235,13 @@ words:
     level: B1
     meaning:
       en: manager, executive
-      fa: مدیر اجرایی (شرکت)
+      fa: مدیر (منیجر در یک شرکت بزرگ)
     definition: eine Person, die in einer großen Firma wichtige Entscheidungen trifft und andere führt
     example:
       de: Der Manager fliegt jede Woche zu einem anderen Kunden.
       en: The manager flies to a different client every week.
       fa: آن مدیر هر هفته برای دیدن مشتری دیگری سفر می‌کند.
-    alsoAccepted: [die Managerin, der Geschäftsführer, die Geschäftsführerin]
+    alsoAccepted: [die Managerin, die Führungskraft]
 
   - word: Unternehmer
     class: noun
@@ -318,9 +309,6 @@ review:
       w1337xyj-meaning-en: d31dc41b
       w1337xyj-meaning-fa: 4f252704
       w1337xyj-meaning-de: a8011424
-      w1337xyj-word-en: 89086bcc
-      w1337xyj-word-fa: 597c260d
-      w1337xyj-word-de: d646ef07
       w1wenni5-meaning-en: ba100bc3
       w1wenni5-meaning-fa: b95ce8c0
       w1wenni5-meaning-de: 4bcd8853
@@ -328,11 +316,7 @@ review:
       w1wenni5-word-fa: f2b0be55
       w1wenni5-word-de: 92a37fc5
       w08ebmou-meaning-en: 29d3e25f
-      w08ebmou-meaning-fa: a10f847d
       w08ebmou-meaning-de: e44fcd14
-      w08ebmou-word-en: "83210485"
-      w08ebmou-word-fa: 8f866d19
-      w08ebmou-word-de: 9766b4e0
       w17dvpj6-meaning-en: ccf0e7ec
       w17dvpj6-meaning-fa: ea959a42
       w17dvpj6-meaning-de: 6eb901de
@@ -346,13 +330,11 @@ review:
       w0i47ne6-word-fa: 856ee888
       w0i47ne6-word-de: 6d06656b
       w1s297nx-meaning-en: dccb91cc
-      w1s297nx-meaning-fa: 9a051461
       w1s297nx-meaning-de: c88b3701
       w1s297nx-word-en: dcb5dc7c
       w1s297nx-word-fa: 0f6167b2
       w1s297nx-word-de: a8ba6a0a
       w0a4na5q-meaning-en: "21536870"
-      w0a4na5q-meaning-fa: e240379a
       w0a4na5q-meaning-de: 5c3c9f7f
       w0a4na5q-word-en: 98d3ee4a
       w0a4na5q-word-fa: ffb306bf
@@ -360,9 +342,6 @@ review:
       w1nt8zcs-meaning-en: 1262de34
       w1nt8zcs-meaning-fa: dbe6006d
       w1nt8zcs-meaning-de: 5deeb9db
-      w1nt8zcs-word-en: b6b0239c
-      w1nt8zcs-word-fa: a3ee48d2
-      w1nt8zcs-word-de: 7697a1d3
       w04zgfbf-meaning-en: a06456c6
       w04zgfbf-meaning-fa: 9bc6113c
       w04zgfbf-meaning-de: cb383c46
@@ -388,13 +367,8 @@ review:
       w0jlikza-word-fa: e4ed66a4
       w0jlikza-word-de: 8155bb28
       w1wu3ob2-meaning-en: 169f5e3c
-      w1wu3ob2-meaning-fa: f05bbbbf
       w1wu3ob2-meaning-de: f00e1d04
-      w1wu3ob2-word-en: 65572bc3
-      w1wu3ob2-word-fa: 587554a4
-      w1wu3ob2-word-de: d03ce631
       w05feqks-meaning-en: bd4a1743
-      w05feqks-meaning-fa: "03932558"
       w05feqks-meaning-de: 3fcd8618
       w05feqks-word-en: 071dc643
       w05feqks-word-fa: b3e340bb
@@ -411,3 +385,25 @@ review:
       w0uv05bm-word-en: a541a9a3
       w0uv05bm-word-fa: bb820995
       w0uv05bm-word-de: 780b412c
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1337xyj-word-en: 89086bcc
+      w1337xyj-word-fa: 597c260d
+      w1337xyj-word-de: d646ef07
+      w08ebmou-meaning-fa: e83a6397
+      w08ebmou-word-en: f1d42f0f
+      w08ebmou-word-fa: d135a608
+      w08ebmou-word-de: ce989777
+      w1s297nx-meaning-fa: 50bfc4c0
+      w0a4na5q-meaning-fa: 705ae225
+      w1nt8zcs-word-en: 4f503341
+      w1nt8zcs-word-fa: fd078451
+      w1nt8zcs-word-de: c6a56bc5
+      w1wu3ob2-meaning-fa: 30ed5006
+      w1wu3ob2-word-en: 8d96d1ab
+      w1wu3ob2-word-fa: ce7aa528
+      w1wu3ob2-word-de: 84311b83
+      w05feqks-meaning-fa: ce8bf980
