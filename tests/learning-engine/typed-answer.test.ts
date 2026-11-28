@@ -47,6 +47,7 @@ test.each([
   ['Ich werde Arzt .'],
   ['Ich werde Arzt. '],
   ['Ich werde Arzt...'],
+  ['Ich werde Arzt…'],
   ['Ich werde Arzt!?'],
 ])('%j for "Ich werde Arzt": the mark at the end of the sentence is ignored, with no note', (typed) => {
   expect(checkAnswer(typedAnswer('q1', ['Ich werde Arzt']), typed)).toEqual({
@@ -86,6 +87,21 @@ test('only a full stop, or only marks and spaces, is a wrong answer', () => {
 
   expect(checkAnswer(question, '.').correct).toBe(false)
   expect(checkAnswer(question, ' ?! ').correct).toBe(false)
+})
+
+// ---------- three full stops and the ellipsis character ----------
+
+test('three full stops and the ellipsis character are the same, either way round, with no note', () => {
+  expect(checkAnswer(typedAnswer('q1', ['entweder…oder']), 'entweder...oder')).toEqual({
+    correct: true,
+    notes: [],
+    accepted: 'entweder…oder',
+  })
+  expect(checkAnswer(typedAnswer('q1', ['um ... zu']), 'um … zu')).toEqual({
+    correct: true,
+    notes: [],
+    accepted: 'um ... zu',
+  })
 })
 
 // ---------- ae, oe, ue and ss in place of ä, ö, ü and ß ----------

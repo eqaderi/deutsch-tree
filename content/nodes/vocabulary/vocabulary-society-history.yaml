@@ -1,37 +1,369 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-society-history
 kind: vocabulary
 level: B1
 chapter: b1-words-society
 order: 4
-status: coming-soon
+status: published
 title:
   en: "Society and history"
   fa: "جامعه و تاریخ"
   de: "Gesellschaft und Geschichte"
+attemptSize: 15
 words:
+  # Gesellschaft is all the people of a country; Gemeinschaft a group that belongs together.
   - word: Gesellschaft
+    class: noun
+    article: die
+    plural: Gesellschaften
+    level: B1
+    meaning:
+      en: society
+      fa: جامعه
+    definition: alle Menschen, die in einem Land zusammenleben, mit ihren Regeln und Gewohnheiten
+    example:
+      de: Ältere Menschen sind ein wichtiger Teil unserer Gesellschaft.
+      en: Older people are an important part of our society.
+      fa: سالمندان بخش مهمی از جامعهٔ ما هستند.
+    tooCloseTo: [Gemeinschaft]
+
   - word: Gemeinschaft
+    class: noun
+    article: die
+    plural: Gemeinschaften
+    level: B1
+    meaning:
+      en: community (a group that belongs together)
+      fa: اجتماع (گروهی با پیوند مشترک)
+    definition: eine Gruppe von Menschen, die sich miteinander verbunden fühlen und einander helfen
+    example:
+      de: In unserem Dorf ist die Gemeinschaft sehr stark.
+      en: The community in our village is very strong.
+      fa: در روستای ما پیوند اهالی با هم بسیار محکم است.
+    tooCloseTo: [Gesellschaft, Organisation]
+
   - word: Mitglied
+    class: noun
+    article: das
+    plural: Mitglieder
+    level: B1
+    meaning:
+      en: member
+      fa: عضو
+    definition: eine Person, die zu einem Verein, einer Partei oder einer Gruppe gehört
+    example:
+      de: Ich bin seit zehn Jahren Mitglied im Tennisverein.
+      en: I have been a member of the tennis club for ten years.
+      fa: ده سال است که عضو باشگاه تنیس هستم.
+
   - word: Organisation
+    class: noun
+    article: die
+    plural: Organisationen
+    level: B1
+    meaning:
+      en: organisation
+      fa: سازمان
+    definition: eine Gruppe mit festen Regeln und einem gemeinsamen Ziel, zum Beispiel ein Verein oder eine Hilfsgruppe
+    example:
+      de: Sie arbeitet für eine Organisation, die armen Kindern hilft.
+      en: She works for an organisation that helps poor children.
+      fa: او برای سازمانی کار می‌کند که به کودکان فقیر کمک می‌کند.
+    alsoAccepted: [die Vereinigung]
+    tooCloseTo: [Gemeinschaft]
+
   - word: sozial
+    class: adjective
+    level: B1
+    meaning:
+      en: social (to do with society and helping people)
+      fa: اجتماعی
+    definition: so, dass es mit dem Zusammenleben der Menschen und mit Hilfe für andere zu tun hat
+    example:
+      de: Meine Schwester möchte später einen sozialen Beruf lernen.
+      en: My sister wants to train for a social-care job later.
+      fa: خواهرم می‌خواهد بعدها شغلی در حوزهٔ خدمات اجتماعی یاد بگیرد.
+    alsoAccepted: [gesellschaftlich]
+
   - word: Friede
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: peace
+      fa: صلح
+    definition: wenn Länder und Menschen ohne Krieg und ohne Gewalt zusammenleben
+    example:
+      de: Nach dem Krieg wollten die Menschen nur noch in Frieden leben.
+      en: After the war people only wanted to live in peace.
+      fa: پس از جنگ، مردم فقط می‌خواستند در صلح زندگی کنند.
+    alsoAccepted: [der Frieden]
+
   - word: Krieg
+    class: noun
+    article: der
+    plural: Kriege
+    level: B1
+    meaning:
+      en: war
+      fa: جنگ
+    definition: wenn Länder oder große Gruppen lange mit Waffen gegeneinander kämpfen
+    example:
+      de: Mein Großvater hat als Kind den Krieg erlebt.
+      en: My grandfather lived through the war as a child.
+      fa: پدربزرگم در کودکی جنگ را تجربه کرد.
+
   - word: Protest
+    class: noun
+    article: der
+    plural: Proteste
+    level: B1
+    meaning:
+      en: protest
+      fa: اعتراض (مخالفت آشکار و جمعی)
+    definition: wenn Menschen zeigen, dass sie gegen etwas sind, mit Worten, Briefen oder auf der Straße
+    example:
+      de: Gegen die neue Straße gab es viele Proteste.
+      en: There were many protests against the new road.
+      fa: با جادهٔ تازه مخالفت‌ها و اعتراض‌های زیادی شد.
+    tooCloseTo: [protestieren, Aktion]
+
   - word: protestieren
+    class: verb
+    level: B1
+    meaning:
+      en: to protest
+      fa: اعتراض کردن (به‌طور علنی)
+    definition: öffentlich sagen oder zeigen, dass man gegen etwas ist, zum Beispiel mit einem Brief oder auf der Straße
+    example:
+      de: Die Studenten protestieren gegen die höheren Gebühren.
+      en: The students are protesting against the higher fees.
+      fa: دانشجوها به شهریه‌های بالاتر اعتراض می‌کنند.
+    tooCloseTo: [Protest]
+
   - word: Aktion
+    class: noun
+    article: die
+    plural: Aktionen
+    level: B1
+    meaning:
+      en: campaign, organised action (for a purpose)
+      fa: اقدام گروهی، کارزار (برای هدفی مشخص)
+    definition: etwas, das eine Gruppe für kurze Zeit gemeinsam macht, um auf ein Problem aufmerksam zu machen oder Geld zu sammeln
+    example:
+      de: Bei der Aktion „Saubere Stadt“ haben Kinder Müll im Park gesammelt.
+      en: In the "Clean Town" campaign children collected rubbish in the park.
+      fa: در کارزار «شهر پاکیزه» بچه‌ها زباله‌های پارک را جمع کردند.
+    alsoAccepted: [die Kampagne]
+    tooCloseTo: [Protest]
+
   - word: Gott
+    class: noun
+    article: der
+    plural: Götter
+    level: B1
+    meaning:
+      en: God, a god
+      fa: خدا
+    definition: das höchste Wesen, an das viele Religionen glauben und zu dem Menschen beten
+    example:
+      de: Meine Großmutter glaubt an Gott und geht jeden Sonntag in die Kirche.
+      en: My grandmother believes in God and goes to church every Sunday.
+      fa: مادربزرگم به خدا ایمان دارد و هر یکشنبه به کلیسا می‌رود.
+    alsoAccepted: [Gott]
+
   - word: menschlich
+    class: adjective
+    level: B1
+    meaning:
+      en: human, humane
+      fa: انسانی
+    definition: so, wie Menschen sind, oder freundlich und gut zu anderen Menschen
+    example:
+      de: Fehler zu machen ist menschlich.
+      en: Making mistakes is human.
+      fa: اشتباه کردن کاری انسانی است.
+
+    # Zukunft is the noun, zukünftig the adjective; their meanings are never offered side by side.
+    alsoAccepted: [human]
   - word: Zukunft
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: the future
+      fa: آینده
+    definition: die Zeit, die noch kommt
+    example:
+      de: In Zukunft möchte ich mehr Sport machen.
+      en: In future I want to do more sport.
+      fa: از این به بعد می‌خواهم بیشتر ورزش کنم.
+    tooCloseTo: [zukünftig]
+
   - word: Vergangenheit
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: the past
+      fa: گذشته
+    definition: die Zeit, die schon vorbei ist
+    example:
+      de: Über seine Vergangenheit spricht mein Nachbar nicht gern.
+      en: My neighbour doesn't like talking about his past.
+      fa: همسایه‌ام دوست ندارد دربارهٔ گذشته‌اش حرف بزند.
+
   - word: Jahrhundert
+    class: noun
+    article: das
+    plural: Jahrhunderte
+    level: B1
+    meaning:
+      en: century
+      fa: قرن، سده
+    definition: eine Zeit von hundert Jahren
+    example:
+      de: Die Kirche ist schon mehrere Jahrhunderte alt.
+      en: The church is already several centuries old.
+      fa: این کلیسا چند قرن قدمت دارد.
+
   - word: Jahrtausend
+    class: noun
+    article: das
+    plural: Jahrtausende
+    level: B1
+    meaning:
+      en: millennium
+      fa: هزاره
+    definition: eine Zeit von tausend Jahren
+    example:
+      de: Schon vor Jahrtausenden haben Menschen Brot gebacken.
+      en: People were already baking bread thousands of years ago.
+      fa: انسان‌ها هزاران سال پیش هم نان می‌پختند.
+    alsoAccepted: [das Millennium]
+
   - word: Jahrzehnt
+    class: noun
+    article: das
+    plural: Jahrzehnte
+    level: B1
+    meaning:
+      en: decade
+      fa: دهه
+    definition: eine Zeit von zehn Jahren
+    example:
+      de: Im letzten Jahrzehnt ist die Stadt sehr gewachsen.
+      en: The town has grown a lot in the last decade.
+      fa: این شهر در دههٔ گذشته بسیار بزرگ شده است.
+    alsoAccepted: [die Dekade]
+
   - word: historisch
+    class: adjective
+    level: B1
+    meaning:
+      en: historical, historic
+      fa: تاریخی
+    definition: so, dass es mit der Geschichte, mit der Zeit vor vielen Jahren zu tun hat
+    example:
+      de: Wir haben eine Führung durch die historische Altstadt gemacht.
+      en: We took a guided tour of the historic old town.
+      fa: در بافت تاریخی شهر گشتی با راهنما زدیم.
+    alsoAccepted: [geschichtlich]
+
   - word: König
+    class: noun
+    article: der
+    plural: Könige
+    level: B1
+    meaning:
+      en: king
+      fa: پادشاه، شاه
+    definition: ein Mann, der als Herrscher an der Spitze eines Landes steht, oft weil schon sein Vater dort stand
+    example:
+      de: Der König wohnte früher in diesem Schloss.
+      en: The king used to live in this palace.
+      fa: پادشاه در گذشته در این کاخ زندگی می‌کرد.
+    alsoAccepted: [die Königin, der Monarch]
+
   - word: zukünftig
+    class: adjective
+    level: B1
+    meaning:
+      en: future (adjective), to come
+      fa: آتی، آینده (صفت)
+    definition: so, dass es erst später sein wird oder später kommt
+    example:
+      de: Das ist meine zukünftige Schwiegertochter.
+      en: This is my future daughter-in-law.
+      fa: این عروس آینده‌ام است.
+    alsoAccepted: [künftig]
+    tooCloseTo: [Zukunft]
+
   - word: heutig
+    class: adjective
+    level: B1
+    meaning:
+      en: today's, present-day
+      fa: امروزی، کنونی
+    definition: so, dass es zu heute oder zu unserer Zeit gehört
+    example:
+      de: Die heutige Zeitung habe ich noch nicht gelesen.
+      en: I haven't read today's newspaper yet.
+      fa: روزنامهٔ امروز را هنوز نخوانده‌ام.
+    alsoAccepted: [gegenwärtig]
+
   - word: ursprünglich
+    class: adjective
+    level: B1
+    meaning:
+      en: original, originally (at first)
+      fa: اولیه، در اصل
+    definition: so, wie es am Anfang war, bevor sich etwas geändert hat
+    example:
+      de: Ursprünglich wollten wir nach Italien fahren, aber dann sind wir zu Hause geblieben.
+      en: Originally we wanted to go to Italy, but then we stayed at home.
+      fa: در اصل می‌خواستیم به ایتالیا برویم، ولی بعد در خانه ماندیم.
+
+  # Realität and Wirklichkeit say the same; each is right when the other is asked for.
   - word: Realität
+    class: noun
+    article: die
+    plural: Realitäten
+    level: B1
+    meaning:
+      en: reality
+      fa: واقعیت
+    definition: wie die Dinge tatsächlich sind, nicht wie man sie sich wünscht
+    example:
+      de: Im Urlaub vergisst man die Realität für ein paar Tage.
+      en: On holiday you forget reality for a few days.
+      fa: در تعطیلات آدم واقعیت را چند روزی فراموش می‌کند.
+    alsoAccepted: [die Wirklichkeit]
+    tooCloseTo: [Wirklichkeit]
+
   - word: Wirklichkeit
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: reality, real life (as opposed to dreams or plans)
+      fa: عالم واقع، واقعیت
+    definition: das, was tatsächlich da ist und passiert, nicht das, was man träumt oder plant
+    example:
+      de: In Wirklichkeit ist die Wohnung viel kleiner als auf den Fotos.
+      en: In reality the flat is much smaller than in the photos.
+      fa: آپارتمان در واقع خیلی کوچک‌تر از عکس‌هایش است.
+    alsoAccepted: [die Realität]
+    tooCloseTo: [Realität]
+
+review:
+  reviewer: "independent AI agents (three fresh Claude Opus 5.5 subagents, review
+    sheets only: all 144 questions, then 30 and 6 changed or disputed after the
+    earlier answers and objections; not people)"
+  date: 2026-11-28
+  pool: de9689aba96b24a8

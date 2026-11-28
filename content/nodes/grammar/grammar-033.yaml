@@ -1,13 +1,314 @@
-# Grammar list row 33.
+# Grammar list row 33. Recognise only: sollen for what others say, können
+# for a guess, and werden (wohl) for an assumption, which row 25 teaches.
 id: grammar-033
 kind: grammar
 level: B1
 chapter: b1-modal-konjunktiv
 order: 2
-status: coming-soon
+status: published
 recogniseOnly: true
 prerequisites: [grammar-025, grammar-026, grammar-030]
 title:
   en: "Modal verbs for assumption or hearsay"
   fa: "فعل‌های وجهی برای حدس و برای نقل شنیده‌ها"
   de: "Modalverben für Vermutungen und für Gehörtes"
+
+explanations:
+  en:
+    rule: >
+      Some modal verbs do not always say what someone must or can do. They
+      can also say where a piece of news comes from, or how sure the speaker
+      is. *Sollen* passes on what other people say, without saying whether it
+      is true: *Das neue Café soll sehr gut sein.* (People say it is very
+      good.) *Können* is a guess, a possibility: *Sie kann noch im Büro
+      sein.* (Maybe she is still at the office.) *Werden* with the
+      infinitive (*Futur I*), often with *wohl* or *sicher*, is an
+      assumption about now: *Er wird wohl im Stau stehen.* (I think he is
+      stuck in traffic.) Most often the verb at the end is *sein* or
+      *haben*. The situation tells you the meaning: *Du sollst sofort
+      kommen.* passes on an instruction, *Er soll sehr reich sein.* passes
+      on a rumour. You only need to understand these meanings when you read
+      or hear them.
+  fa:
+    rule: >
+      برخی فعل‌های وجهی همیشه نمی‌گویند که کسی باید یا می‌تواند کاری بکند.
+      آن‌ها می‌توانند نشان دهند که خبری از کجا آمده است یا گوینده چقدر از آن
+      مطمئن است. *sollen* حرف دیگران را نقل می‌کند و نمی‌گوید که درست است یا
+      نه: *Das neue Café soll sehr gut sein.* (می‌گویند کافهٔ تازه خیلی خوب
+      است.) *können* حدس و احتمال است: *Sie kann noch im Büro sein.* (شاید
+      هنوز در اداره باشد.) *werden* با مصدر (زمان آینده، *Futur I*)، اغلب
+      همراه *wohl* یا *sicher*، گمانی دربارهٔ اکنون است: *Er wird wohl im Stau
+      stehen.* (گمانم در ترافیک مانده است.) فعل پایان جمله بیشتر *sein* یا
+      *haben* است. موقعیت معنا را روشن می‌کند: *Du sollst sofort kommen.*
+      دستوری را از کس دیگری می‌رساند، ولی *Er soll sehr reich sein.* شایعه‌ای
+      را نقل می‌کند. لازم است این معناها را هنگام خواندن و شنیدن بفهمید.
+  de:
+    rule: >
+      Manche Modalverben sagen nicht immer, was man tun muss oder kann. Sie
+      können auch sagen, woher eine Information kommt oder wie sicher der
+      Sprecher ist. *Sollen* gibt weiter, was andere Leute sagen. Man weiß
+      nicht, ob es stimmt: *Das neue Café soll sehr gut sein.* (Die Leute
+      sagen, es ist sehr gut.) *Können* ist eine Möglichkeit: *Sie kann noch
+      im Büro sein.* (Vielleicht ist sie noch im Büro.) *Werden* mit
+      Infinitiv (Futur I), oft mit *wohl* oder *sicher*, ist eine Vermutung
+      über jetzt: *Er wird wohl im Stau stehen.* (Ich glaube, er steht im
+      Stau.) Das Verb am Ende ist oft *sein* oder *haben*. Die Situation
+      zeigt die Bedeutung: *Du sollst sofort kommen.* gibt eine Bitte oder
+      einen Auftrag weiter. *Er soll sehr reich sein.* gibt weiter, was man
+      hört. Sie müssen diese Bedeutungen nur beim Lesen und Hören verstehen.
+
+table:
+  columns:
+    - { en: Sentence, fa: جمله, de: Satz }
+    - { en: What it means, fa: معنا, de: Bedeutung }
+  rows:
+    - [Er soll krank sein., "Die Leute sagen: Er ist krank."]
+    - [Das Hotel soll sehr teuer sein., "Ich habe gehört: Es ist sehr teuer."]
+    - [Er kann krank sein., Vielleicht ist er krank.]
+    - [Sie kann noch im Büro sein., Es ist möglich. Sie ist vielleicht noch im Büro.]
+    - [Er wird wohl krank sein., "Ich glaube: Er ist krank."]
+    - [Du sollst sofort kommen., "Jemand sagt dir: Komm sofort!"]
+
+examples:
+  - de: Das neue Café am Markt soll sehr gut sein.
+    en: The new café by the market is said to be very good.
+    fa: می‌گویند کافهٔ تازهٔ کنار بازار خیلی خوب است.
+  - de: Herr Weber soll im Lotto gewonnen haben.
+    en: Mr Weber is said to have won the lottery.
+    fa: می‌گویند آقای وبر در لاتاری برنده شده است.
+  - de: Morgen soll es schneien.
+    en: It's supposed to snow tomorrow.
+    fa: گفته‌اند فردا برف می‌بارد.
+  - de: Wo ist Lena? – Sie kann noch beim Arzt sein.
+    en: Where is Lena? – She may still be at the doctor's.
+    fa: لنا کجاست؟ – شاید هنوز پیش پزشک باشد.
+  - de: Das kann sein, aber ich weiß es nicht.
+    en: That may be so, but I don't know.
+    fa: ممکن است، ولی نمی‌دانم.
+  - de: Tom ist noch nicht da. Er wird wohl im Stau stehen.
+    en: Tom isn't here yet. He's probably stuck in traffic.
+    fa: تام هنوز نیامده است. لابد در ترافیک مانده است.
+  - de: Es klingelt. Das wird der Paketbote sein.
+    en: The doorbell is ringing. That'll be the delivery man.
+    fa: زنگ می‌زنند. لابد مأمور پست است.
+  - de: Du sollst sofort zum Chef kommen.
+    en: You're to go to the boss right away.
+    fa: رئیس گفته است فوراً پیشش بروی.
+
+mistakes:
+  - wrong: "Das Hotel soll sehr teuer sein. Ich war selbst dort, ich weiß es genau."
+    right: "Das Hotel ist sehr teuer. Ich war selbst dort, ich weiß es genau."
+    why:
+      en: "*Soll … sein* passes on what others say. If you know it yourself, simply say *ist*."
+      fa: "*soll … sein* حرف دیگران را نقل می‌کند. اگر خودتان آن را می‌دانید، فقط *ist* بگویید."
+      de: "*Soll … sein* gibt weiter, was andere sagen. Wenn man es selbst weiß, sagt man einfach *ist*."
+  - wrong: Er kann krank ist.
+    right: Er kann krank sein.
+    why:
+      en: "After a modal verb the second verb is an infinitive at the end: *sein*, not *ist*."
+      fa: "پس از فعل وجهی، فعل دوم به صورت مصدر در پایان جمله می‌آید: *sein*، نه *ist*."
+      de: "Nach einem Modalverb steht das zweite Verb im Infinitiv am Ende: *sein*, nicht *ist*."
+  - wrong: Tom ist noch nicht da. Er wird wohl im Stau gestanden.
+    right: Tom ist noch nicht da. Er wird wohl im Stau stehen.
+    why:
+      en: "A guess about now is *werden* + infinitive: *wird … stehen*."
+      fa: "گمان دربارهٔ اکنون با *werden* و مصدر ساخته می‌شود: *wird … stehen*."
+      de: "Eine Vermutung über jetzt ist *werden* + Infinitiv: *wird … stehen*."
+
+questions:
+  - id: q1
+    type: multiple-choice
+    prompt: "Das neue Restaurant soll sehr gut sein. Was heißt das?"
+    options:
+      [
+        "Der Sprecher weiß sicher, dass es sehr gut ist.",
+        "Man sagt, dass es sehr gut ist.",
+        "Der Koch möchte gut kochen.",
+      ]
+    answer: Man sagt, dass es sehr gut ist.
+    explanation:
+      en: "*Soll … sein* passes on what other people say."
+      fa: "*soll … sein* حرف دیگران را نقل می‌کند."
+      de: "*Soll … sein* gibt weiter, was andere Leute sagen."
+  - id: q2
+    type: multiple-choice
+    prompt: "Herr Weber soll sehr reich sein. Was heißt das?"
+    options:
+      [
+        "Herr Weber möchte reich werden.",
+        "Herr Weber muss viel arbeiten.",
+        "Die Leute sagen, dass Herr Weber sehr reich ist.",
+      ]
+    answer: Die Leute sagen, dass Herr Weber sehr reich ist.
+    explanation:
+      en: "*Soll … sein*: a rumour. The speaker heard it from others."
+      fa: "*soll … sein*: شایعه است. گوینده آن را از دیگران شنیده است."
+      de: "*Soll … sein*: Das hat der Sprecher von anderen gehört."
+  - id: q3
+    type: multiple-choice
+    prompt: "Wo ist Lena? – Sie kann noch beim Arzt sein. Was heißt das?"
+    options: [Vielleicht ist Lena noch beim Arzt., Lena darf zum Arzt gehen., Lena ist ganz sicher beim Arzt.]
+    answer: Vielleicht ist Lena noch beim Arzt.
+    explanation:
+      en: "*Kann … sein* is a guess: it is possible, not sure."
+      fa: "*kann … sein* حدس است: ممکن است، ولی قطعی نیست."
+      de: "*Kann … sein* ist eine Vermutung: Es ist möglich, nicht sicher."
+  - id: q4
+    type: multiple-choice
+    prompt: "Tom ist noch nicht da. Er wird wohl im Stau stehen. Was heißt das?"
+    options:
+      [
+        "Tom hat gesagt, dass er im Stau steht.",
+        "Der Sprecher glaubt, dass Tom jetzt im Stau steht.",
+        "Tom wird morgen im Stau stehen.",
+      ]
+    answer: Der Sprecher glaubt, dass Tom jetzt im Stau steht.
+    explanation:
+      en: "*Wird wohl* + infinitive is an assumption about now, not a plan for later."
+      fa: "*wird wohl* با مصدر گمانی دربارهٔ اکنون است، نه برنامه‌ای برای بعد."
+      de: "*Wird wohl* + Infinitiv ist eine Vermutung über jetzt, kein Plan für später."
+  - id: q5
+    type: multiple-choice
+    prompt: "Welcher Satz gibt weiter, was andere Leute sagen?"
+    options: [Der Film wird wohl spannend sein., Der Film soll sehr spannend sein., Der Film kann spannend sein.]
+    answer: Der Film soll sehr spannend sein.
+    explanation:
+      en: "Only *soll* passes on what others say; *kann* and *wird wohl* are the speaker's own guesses."
+      fa: "فقط *soll* حرف دیگران را نقل می‌کند؛ *kann* و *wird wohl* حدس خود گوینده‌اند."
+      de: "Nur *soll* gibt weiter, was andere sagen. *Kann* und *wird wohl* sind Vermutungen des Sprechers."
+  - id: q6
+    type: multiple-choice
+    prompt: "Du sollst sofort zum Chef kommen. Was heißt das hier?"
+    options:
+      ["Der Chef möchte, dass du sofort kommst.", "Man sagt, dass du beim Chef bist.", "Vielleicht kommst du zum Chef."]
+    answer: Der Chef möchte, dass du sofort kommst.
+    explanation:
+      en: "Here *sollen* passes on an instruction: the boss wants you to come."
+      fa: "این‌جا *sollen* دستوری را از دیگری می‌رساند: رئیس می‌خواهد که بیایی."
+      de: "Hier gibt *sollen* einen Auftrag weiter: Der Chef will, dass du kommst."
+  - id: q7
+    type: multiple-choice
+    prompt: "Ich habe gehört, dass das Museum montags geschlossen ist. Welcher Satz bedeutet dasselbe?"
+    options:
+      [
+        Das Museum kann montags geschlossen sein.,
+        Das Museum wird montags wohl geschlossen sein.,
+        Das Museum soll montags geschlossen sein.,
+      ]
+    answer: Das Museum soll montags geschlossen sein.
+    explanation:
+      en: "*Ich habe gehört* = *soll*: you pass on what you heard."
+      fa: "*ich habe gehört* همان *soll* است: آنچه شنیده‌اید را نقل می‌کنید."
+      de: "*Ich habe gehört* = *soll*: Man gibt weiter, was man gehört hat."
+  - id: q8
+    type: multiple-choice
+    prompt: "Es klingelt. „Das wird der Paketbote sein.“ Was meint der Sprecher?"
+    options:
+      [
+        "Er glaubt, dass der Paketbote an der Tür ist.",
+        "Der Paketbote kommt nächste Woche.",
+        "Der Paketbote hat ihm gesagt, dass er kommt.",
+      ]
+    answer: Er glaubt, dass der Paketbote an der Tür ist.
+    explanation:
+      en: "*Das wird … sein* is an assumption about now: he thinks it is the delivery man."
+      fa: "*das wird … sein* گمانی دربارهٔ اکنون است: فکر می‌کند مأمور پست است."
+      de: "*Das wird … sein* ist eine Vermutung über jetzt: Er glaubt, es ist der Paketbote."
+  - id: q9
+    type: multiple-choice
+    prompt: "Maria ist heute nicht im Kurs. Sie kann krank sein. Was weiß der Sprecher?"
+    options:
+      [
+        "Maria hat ihm gesagt, dass sie krank ist.",
+        "Er weiß es nicht. Es ist nur möglich.",
+        "Er weiß sicher, dass Maria krank ist.",
+      ]
+    answer: Er weiß es nicht. Es ist nur möglich.
+    explanation:
+      en: "*Kann … sein* is only a possibility; the speaker does not know."
+      fa: "*kann … sein* فقط یک احتمال است؛ گوینده نمی‌داند."
+      de: "*Kann … sein* ist nur eine Möglichkeit. Der Sprecher weiß es nicht."
+  - id: q10
+    type: gap-fill
+    prompt: "Ich habe in der Zeitung gelesen: Morgen ___ es stark regnen."
+    options: [will, soll, darf]
+    answer: soll
+    explanation:
+      en: "The news comes from the newspaper, so *soll*: it passes on what others say."
+      fa: "خبر از روزنامه است، پس *soll*: حرف دیگران را نقل می‌کند."
+      de: "Die Information kommt aus der Zeitung. Darum *soll*: Es gibt weiter, was andere sagen."
+  - id: q11
+    type: gap-fill
+    prompt: Wo ist mein Schlüssel? – Ich weiß es nicht. Er ___ im Auto sein.
+    options: [darf, will, kann]
+    answer: kann
+    explanation:
+      en: "A guess, a possibility: *kann … sein*."
+      fa: "حدس و احتمال: *kann … sein*."
+      de: "Eine Möglichkeit: *kann … sein*."
+  - id: q12
+    type: gap-fill
+    prompt: Anna geht nicht ans Telefon. Sie ___ wohl schon im Bett sein.
+    options: [hat, wird, ist]
+    answer: wird
+    explanation:
+      en: "*Wird wohl* + *sein*: an assumption about now."
+      fa: "*wird wohl* با *sein*: گمانی دربارهٔ اکنون."
+      de: "*Wird wohl* + *sein*: eine Vermutung über jetzt."
+  - id: q13
+    type: gap-fill
+    prompt: Laut Wetterbericht ___ es morgen warm werden.
+    options: [soll, darf, will]
+    answer: soll
+    explanation:
+      en: "The weather report says so: *soll* passes it on."
+      fa: "گزارش هواشناسی این را می‌گوید و *soll* آن را نقل می‌کند."
+      de: "Der Wetterbericht sagt es, und *soll* gibt es weiter."
+  - id: q14
+    type: true-false
+    prompt: Das Hotel am See soll sehr schön sein.
+    answer: true
+    explanation:
+      en: "*Soll* + *sein* at the end. The sentence is correct."
+      fa: "*soll* و در پایان *sein*. جمله درست است."
+      de: "*Soll* + *sein* am Ende. Der Satz ist richtig."
+  - id: q15
+    type: true-false
+    prompt: Sie wird wohl im Garten ist.
+    answer: false
+    explanation:
+      en: "After *wird* the verb is an infinitive: *Sie wird wohl im Garten sein.*"
+      fa: "پس از *wird* فعل به صورت مصدر می‌آید: *Sie wird wohl im Garten sein.*"
+      de: "Nach *wird* steht der Infinitiv: *Sie wird wohl im Garten sein.*"
+  - id: q16
+    type: true-false
+    prompt: Peter kann noch bei der Arbeit sein.
+    answer: true
+    explanation:
+      en: "*Kann* + *sein* at the end: a guess. The sentence is correct."
+      fa: "*kann* و در پایان *sein*: یک حدس. جمله درست است."
+      de: "*Kann* + *sein* am Ende: eine Vermutung. Der Satz ist richtig."
+  - id: q17
+    type: find-error
+    prompt: Der neue Chef soll sehr streng ist.
+    answer: ist
+    explanation:
+      en: "After *soll* the verb is an infinitive at the end: *soll sehr streng sein*."
+      fa: "پس از *soll* فعل به صورت مصدر در پایان جمله می‌آید: *soll sehr streng sein*."
+      de: "Nach *soll* steht der Infinitiv am Ende: *soll sehr streng sein*."
+  - id: q18
+    type: matching
+    answer:
+      - [Er soll krank sein., Das sagen andere Leute.]
+      - [Er kann krank sein., Das ist möglich.]
+      - [Er muss heute zum Arzt., Das ist nötig.]
+    explanation:
+      en: "*Soll … sein*: others say so. *Kann … sein*: maybe. *Muss*: it is necessary."
+      fa: "*soll … sein*: دیگران این را می‌گویند. *kann … sein*: شاید. *muss*: لازم است."
+      de: "*Soll … sein*: Andere sagen das. *Kann … sein*: vielleicht. *Muss*: Es ist nötig."
+
+review:
+  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind,
+    review sheet only; not a person)
+  date: 2026-11-28
+  pool: 8a5f6d2dcf488111

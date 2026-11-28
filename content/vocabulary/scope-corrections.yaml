@@ -971,7 +971,12 @@ changes:
   - { word: pensioniert werden/sein, rename: pensioniert, class: adjective }
   - { word: Speise-/-speise, rename: Speise, class: noun, article: die, plural: "-n" }
   - { word: Auszubildender, rename: Auszubildende, article: der/die, plural: "-n" }
-  - { word: Europäische Parlament, rename: Europäisches Parlament, article: das, plural: sg }
+  - {
+      word: Europäische Parlament,
+      article: das,
+      plural: sg,
+      reason: 'learned with its article, "das Europäische Parlament"; "das Europäisches Parlament" is no German (#110)',
+    }
   - { word: da(r), isWord: false, reason: 'the first part of "dafür", "darauf": grammar teaches it' }
   # The feminine form or the regional variant that the lists' cross-references do not give.
   - { word: Zeugin, feminineOf: Zeuge }
@@ -1026,6 +1031,13 @@ changes:
       plural: Girokonten/Girokontos,
       reason: 'the marker "-en" would give "Girokontoen"; the plural is "Girokonten" or "Girokontos"',
     }
+  # 110: two markers of the B1 list give no plural in use.
+  - {
+      word: Bundespräsident,
+      plural: "-en",
+      reason: 'the marker "-" would give "die Bundespräsident"; the plural is "Bundespräsidenten"',
+    }
+  - { word: Friede, plural: sg, reason: 'the marker "-" would give "die Friede"; peace has no plural in use' }
   # 104: markers of the B1 list that give no plural in use.
   - {
       word: Fasching,
@@ -1129,7 +1141,12 @@ changes:
   - { word: Ratschlag, article: der, plural: "¨-e" }
   - { word: Verzeihung, article: die, plural: sg }
   - { word: Philosophie, article: die, plural: "-n" }
-  - { word: Griechenland, article: das, plural: sg }
+  - {
+      word: Griechenland,
+      article: none,
+      plural: sg,
+      reason: 'a name of a country, used without article: "in Griechenland", not "das Griechenland" (#110)',
+    }
   - { word: Griechisch, article: das, plural: sg }
   - { word: Türkisch, article: das, plural: sg }
   - { word: Ukrainisch, article: das, plural: sg }
