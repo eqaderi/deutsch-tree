@@ -95,7 +95,7 @@ words:
       de: Es gibt keine dummen Fragen.
       en: There are no stupid questions.
       fa: هیچ پرسشی احمقانه نیست.
-    alsoAccepted: [blöd, doof, dämlich]
+    alsoAccepted: [blöd, unintelligent]
     tooCloseTo: [blöd]
 
   - word: blöd
@@ -109,7 +109,7 @@ words:
       de: So ein blöder Fehler!
       en: What a silly mistake!
       fa: چه اشتباه احمقانه‌ای!
-    alsoAccepted: [doof, dumm, dämlich, ärgerlich]
+    alsoAccepted: [dumm, ärgerlich, blöde, doof]
 
   - word: faul
     class: adjective
@@ -411,15 +411,9 @@ review:
       w03lm005-meaning-en: c1998d58
       w03lm005-meaning-fa: 386d283a
       w03lm005-meaning-de: 611ed421
-      w03lm005-word-en: 6b114241
-      w03lm005-word-fa: d05e09e4
-      w03lm005-word-de: 56fe85f2
       w0hdkcgr-meaning-en: 5616dcf8
       w0hdkcgr-meaning-fa: a08a4a6a
       w0hdkcgr-meaning-de: 7f4c84ef
-      w0hdkcgr-word-en: 12b673de
-      w0hdkcgr-word-fa: 07d3b2c8
-      w0hdkcgr-word-de: 6be72812
       w0366rfy-meaning-en: d83c7845
       w0366rfy-meaning-fa: 28f53966
       w0366rfy-meaning-de: d22de66b
@@ -540,3 +534,14 @@ review:
       w0kpiyk4-word-en: 32bdbfcc
       w0kpiyk4-word-fa: 99e53a00
       w0kpiyk4-word-de: 4ab0aa1b
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w03lm005-word-en: 8da4397a
+      w03lm005-word-fa: 7f9f9c93
+      w03lm005-word-de: 75b919f7
+      w0hdkcgr-word-en: 790da238
+      w0hdkcgr-word-fa: 2156d512
+      w0hdkcgr-word-de: 7e99b5c1

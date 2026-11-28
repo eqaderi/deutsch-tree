@@ -211,7 +211,7 @@ words:
       de: Bei starken Kopfschmerzen nehme ich ein Schmerzmittel.
       en: When I have a bad headache I take a painkiller.
       fa: وقتی سردرد شدید دارم، مسکن می‌خورم.
-    alsoAccepted: [die Schmerztablette]
+    alsoAccepted: [das Schmerzmedikament, das Analgetikum]
 
   - word: Medizin
     class: noun
@@ -381,7 +381,7 @@ words:
       de: Nach der langen Nachtschicht war sie völlig erschöpft.
       en: After the long night shift she was completely exhausted.
       fa: بعد از آن شیفت شب طولانی کاملاً از پا افتاده بود.
-    alsoAccepted: [kaputt, ausgelaugt]
+    alsoAccepted: [ausgelaugt, entkräftet, abgekämpft, ermattet]
 
   - word: Versichertenkarte
     class: noun
@@ -483,9 +483,6 @@ review:
       w1hwoh3j-meaning-en: 9563c4f1
       w1hwoh3j-meaning-fa: 79f60c98
       w1hwoh3j-meaning-de: 1cb23087
-      w1hwoh3j-word-en: dda41705
-      w1hwoh3j-word-fa: 11956b06
-      w1hwoh3j-word-de: 0f38f0ae
       w0i942sj-meaning-en: 1a4c5dc6
       w0i942sj-meaning-fa: b4c38418
       w0i942sj-meaning-de: c317a146
@@ -555,12 +552,20 @@ review:
       w1bo3ove-meaning-en: 39c8c8cb
       w1bo3ove-meaning-fa: cea7e2b3
       w1bo3ove-meaning-de: "98690798"
-      w1bo3ove-word-en: 7ea750c5
-      w1bo3ove-word-fa: 4bba5296
-      w1bo3ove-word-de: 9f0f323d
       w0hicaxe-meaning-en: fb559dbe
       w0hicaxe-meaning-fa: 2c549cb3
       w0hicaxe-meaning-de: edd81b11
       w0hicaxe-word-en: 25f52b06
       w0hicaxe-word-fa: dcf4ad6f
       w0hicaxe-word-de: dd63abd8
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 6 questions changed by the alsoAccepted audit, then 6 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1hwoh3j-word-en: cd70eae3
+      w1hwoh3j-word-fa: 74cf8843
+      w1hwoh3j-word-de: d90c171a
+      w1bo3ove-word-en: a321c2f3
+      w1bo3ove-word-fa: 286f3b0b
+      w1bo3ove-word-de: 8e7ea238

@@ -169,7 +169,7 @@ words:
       de: Bitte unterlassen Sie das Rauchen im Zimmer.
       en: Please refrain from smoking in the room.
       fa: لطفاً در اتاق از سیگار کشیدن خودداری کنید.
-    alsoAccepted: [sich enthalten, lassen, verzichten, sein lassen, bleiben lassen]
+    alsoAccepted: [sich enthalten, lassen, absehen]
 
   # erfordern and verlangen can both mean "to need"; neither is offered as a wrong meaning of the other.
   - word: erfordern
@@ -452,9 +452,6 @@ review:
       w1agzz8i-meaning-en: 8eb3c739
       w1agzz8i-meaning-fa: 0b5a2cfc
       w1agzz8i-meaning-de: af527705
-      w1agzz8i-word-en: 62319f14
-      w1agzz8i-word-fa: 08f8e012
-      w1agzz8i-word-de: 9206204a
       w0qale5j-meaning-en: 2a9b7c72
       w0qale5j-meaning-fa: 0bafee15
       w0qale5j-meaning-de: 5141b4a9
@@ -545,3 +542,11 @@ review:
       w1pzfeva-word-en: b62fbc74
       w1pzfeva-word-fa: 906fe300
       w1pzfeva-word-de: e7d00311
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 3 questions changed by the alsoAccepted audit, then 3 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1agzz8i-word-en: 06ae9134
+      w1agzz8i-word-fa: b37a0bb1
+      w1agzz8i-word-de: 645fbbd8

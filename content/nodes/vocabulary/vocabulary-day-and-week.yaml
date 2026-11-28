@@ -40,7 +40,7 @@ words:
       de: Am Morgen trinke ich immer Tee.
       en: In the morning I always drink tea.
       fa: صبح‌ها همیشه چای می‌نوشم.
-    alsoAccepted: [der Vormittag]
+    alsoAccepted: [die Früh]
     tooCloseTo: [Vormittag]
 
   - word: Vormittag
@@ -377,9 +377,6 @@ review:
       w0gftvge-meaning-en: d61099e5
       w0gftvge-meaning-fa: 091c2d7d
       w0gftvge-meaning-de: "12244692"
-      w0gftvge-word-en: 4da9acc6
-      w0gftvge-word-fa: 6444f26e
-      w0gftvge-word-de: 5eaf334b
       w1i7e0jz-meaning-en: 9580086e
       w1i7e0jz-meaning-fa: dd395f4d
       w1i7e0jz-meaning-de: e0459969
@@ -518,3 +515,11 @@ review:
       w124hmw3-word-en: 3dfd3a96
       w124hmw3-word-fa: 4b2805b0
       w124hmw3-word-de: 82428ec3
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 3 questions changed by the alsoAccepted audit, then 2 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0gftvge-word-en: 86d2092e
+      w0gftvge-word-fa: af98a2cf
+      w0gftvge-word-de: e4afcd92

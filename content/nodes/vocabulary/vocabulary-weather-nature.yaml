@@ -135,7 +135,7 @@ words:
       de: Im Urlaub fahren wir ans Meer.
       en: On holiday we're going to the seaside.
       fa: در تعطیلات به کنار دریا می‌رویم.
-    alsoAccepted: [die See, der Ozean]
+    alsoAccepted: [die See]
 
   # The scope list gives "der/die": "der See" is a lake, "die See" the sea (in the north of Germany).
   # This node teaches "der See"; "die See" means the same as "das Meer", so it is accepted there.
@@ -321,9 +321,6 @@ review:
       w1r3dq02-meaning-en: a640cce4
       w1r3dq02-meaning-fa: a0b739a5
       w1r3dq02-meaning-de: 8351d459
-      w1r3dq02-word-en: f532857a
-      w1r3dq02-word-fa: f008f6e4
-      w1r3dq02-word-de: c38cc7bf
       w0vbisv9-meaning-en: 10c511b2
       w0vbisv9-meaning-fa: e8f2a970
       w0vbisv9-meaning-de: cfa5c1de
@@ -378,3 +375,11 @@ review:
       w1ix6ag9-word-en: "68289e13"
       w1ix6ag9-word-fa: e70ead95
       w1ix6ag9-word-de: 3d3ce7de
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 3 questions changed by the alsoAccepted audit, then 1 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1r3dq02-word-en: ddf2f5f1
+      w1r3dq02-word-fa: 0853f8bd
+      w1r3dq02-word-de: d30d26ac

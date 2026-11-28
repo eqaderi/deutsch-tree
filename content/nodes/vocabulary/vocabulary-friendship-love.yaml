@@ -175,7 +175,7 @@ words:
       de: Gestern bin ich im Supermarkt meiner alten Lehrerin begegnet.
       en: Yesterday I ran into my old teacher at the supermarket.
       fa: دیروز در سوپرمارکت به معلم قدیمی‌ام برخوردم.
-    alsoAccepted: [treffen, zufällig treffen, über den Weg laufen]
+    alsoAccepted: [zufällig treffen, über den Weg laufen, jemandem begegnen]
 
   # begrüßen and grüßen are near each other; neither is offered as a wrong meaning of the other.
   - word: begrüßen
@@ -263,7 +263,6 @@ words:
       de: Heute Abend habe ich eine Verabredung mit Anna.
       en: I have a date with Anna this evening.
       fa: امشب با آنا قرار دارم.
-    alsoAccepted: [das Date]
 
   - word: Treffpunkt
     class: noun
@@ -278,7 +277,6 @@ words:
       de: Unser Treffpunkt ist um acht Uhr vor dem Kino.
       en: We're meeting at eight o'clock in front of the cinema.
       fa: محل قرارمان ساعت هشت جلوی سینماست.
-    alsoAccepted: [der Treff]
 
   - word: begleiten
     class: verb
@@ -432,9 +430,6 @@ review:
       w038eer7-meaning-en: 6e1b7719
       w038eer7-meaning-fa: bd8d3160
       w038eer7-meaning-de: f953d917
-      w038eer7-word-en: cbffc983
-      w038eer7-word-fa: 3398eba5
-      w038eer7-word-de: 1a530f6c
       w1x599na-meaning-en: 139ec14b
       w1x599na-meaning-fa: cb52ac6e
       w1x599na-meaning-de: 029fae50
@@ -468,15 +463,9 @@ review:
       w1olkh5f-meaning-en: 5117742d
       w1olkh5f-meaning-fa: 64c279b5
       w1olkh5f-meaning-de: 4b2c8d71
-      w1olkh5f-word-en: f725d1d6
-      w1olkh5f-word-fa: b81eabf1
-      w1olkh5f-word-de: f0cfef00
       w1emd6qx-meaning-en: 9ec47ed3
       w1emd6qx-meaning-fa: 34b00172
       w1emd6qx-meaning-de: 22d61a32
-      w1emd6qx-word-en: b19251fc
-      w1emd6qx-word-fa: 1215e0e6
-      w1emd6qx-word-de: aa4b750c
       w1br079n-meaning-en: dbcf6bfc
       w1br079n-meaning-fa: fe5ec850
       w1br079n-meaning-de: 4b81e353
@@ -513,3 +502,17 @@ review:
       w1afoz9r-word-en: bda8e4d5
       w1afoz9r-word-fa: 71df1fe9
       w1afoz9r-word-de: ed35a7b0
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 9 questions changed by the alsoAccepted audit, then 6 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w038eer7-word-en: 9ddab05f
+      w038eer7-word-fa: eb1f6385
+      w038eer7-word-de: c5ec443e
+      w1olkh5f-word-en: c90ee8d9
+      w1olkh5f-word-fa: fb2c36c8
+      w1olkh5f-word-de: baf9e90b
+      w1emd6qx-word-en: 98778ea4
+      w1emd6qx-word-fa: b4f296c0
+      w1emd6qx-word-de: 79109ef3

@@ -253,7 +253,7 @@ words:
       de: Es ist halb drei.
       en: It is half past two.
       fa: ساعت دو و نیم است.
-    alsoAccepted: [halbe, halber, halbes, die Hälfte]
+    alsoAccepted: [halbe, halber, halbes]
 
   - word: Viertel
     class: noun
@@ -412,9 +412,6 @@ review:
       w1mzuhns-meaning-en: c2ec2345
       w1mzuhns-meaning-fa: c2bb218e
       w1mzuhns-meaning-de: 471c6922
-      w1mzuhns-word-en: d9f9d20c
-      w1mzuhns-word-fa: 6cf71202
-      w1mzuhns-word-de: cb735cf3
       w14m3fjg-meaning-en: a17cfa89
       w14m3fjg-meaning-fa: 40fd47ae
       w14m3fjg-meaning-de: a70542f3
@@ -433,3 +430,10 @@ review:
       w0b55l9s-word-en: ed3f2c7c
       w0b55l9s-word-fa: 0cb9b57e
       w0b55l9s-word-de: 4a08d96c
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, sheet only;
+      the 3 questions changed by the alsoAccepted audit)
+    date: 2026-11-28
+    questions:
+      w1mzuhns-word-en: 1ae7cd02
+      w1mzuhns-word-fa: 29ad158f
+      w1mzuhns-word-de: cb9fd927

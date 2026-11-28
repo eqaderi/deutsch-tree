@@ -130,7 +130,7 @@ words:
       de: Kannst du mir mal helfen?
       en: Can you give me a hand for a moment?
       fa: می‌توانی یک لحظه کمکم کنی؟
-    alsoAccepted: [einmal, doch]
+    alsoAccepted: [einmal]
     tooCloseTo: [doch]
 
   - word: sogar
@@ -157,7 +157,6 @@ words:
       de: Eigentlich wollte ich heute joggen, aber es regnet.
       en: I actually wanted to go jogging today, but it's raining.
       fa: در اصل می‌خواستم امروز بدوم، اما باران می‌بارد.
-    alsoAccepted: [ursprünglich]
 
   - word: außer
     class: preposition
@@ -291,7 +290,6 @@ words:
       de: Er holt sein Handy aus der Tasche heraus.
       en: He takes his phone out of his bag.
       fa: تلفن همراهش را از کیفش بیرون می‌آورد.
-    alsoAccepted: [raus]
     tooCloseTo: [herein]
 
   - word: herein
@@ -305,7 +303,6 @@ words:
       de: Kommen Sie doch herein!
       en: Do come in!
       fa: بفرمایید داخل!
-    alsoAccepted: [rein]
     tooCloseTo: [heraus]
 
   - word: dabei
@@ -402,9 +399,6 @@ review:
       w0m49pls-meaning-en: e9c47b37
       w0m49pls-meaning-fa: 4d585749
       w0m49pls-meaning-de: a5fc2cbd
-      w0m49pls-word-en: 12d1190f
-      w0m49pls-word-fa: 957d5c99
-      w0m49pls-word-de: 3b0b621f
       w0wu2xzl-meaning-en: 88b5b644
       w0wu2xzl-meaning-fa: 4ba3f9ea
       w0wu2xzl-meaning-de: b5a69726
@@ -414,9 +408,6 @@ review:
       w1gkn7wo-meaning-en: e24c1b50
       w1gkn7wo-meaning-fa: d4e7978b
       w1gkn7wo-meaning-de: b8be9fad
-      w1gkn7wo-word-en: 20aa8e94
-      w1gkn7wo-word-fa: "438e4604"
-      w1gkn7wo-word-de: 9d46c404
       w1hyrpch-meaning-en: 5795ca52
       w1hyrpch-meaning-fa: 62fa748b
       w1hyrpch-meaning-de: 72aa4b00
@@ -474,15 +465,9 @@ review:
       w1iyirsc-meaning-en: d10ecaf6
       w1iyirsc-meaning-fa: 799f34d9
       w1iyirsc-meaning-de: d2f50030
-      w1iyirsc-word-en: "26023316"
-      w1iyirsc-word-fa: 9728c637
-      w1iyirsc-word-de: cb924a88
       w0tzlu2u-meaning-en: d30bf08a
       w0tzlu2u-meaning-fa: 1e6b618a
       w0tzlu2u-meaning-de: 0232d98c
-      w0tzlu2u-word-en: "03764629"
-      w0tzlu2u-word-fa: 304e679a
-      w0tzlu2u-word-de: 2d058a48
       w0pnlxej-meaning-en: f87f94ed
       w0pnlxej-meaning-fa: cdf553b0
       w0pnlxej-meaning-de: 014204a1
@@ -501,3 +486,20 @@ review:
       w1k2639i-word-en: bd396fcf
       w1k2639i-word-fa: 8b0b91a0
       w1k2639i-word-de: b9c499f1
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 12 questions changed by the alsoAccepted audit, then 7 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0m49pls-word-en: 7fd79b3f
+      w0m49pls-word-fa: c295b6dc
+      w0m49pls-word-de: 764c6719
+      w1gkn7wo-word-en: a4d3a59d
+      w1gkn7wo-word-fa: b92e958e
+      w1gkn7wo-word-de: 57d06a81
+      w1iyirsc-word-en: f40c04fa
+      w1iyirsc-word-fa: 509e7bdd
+      w1iyirsc-word-de: 493c47cc
+      w0tzlu2u-word-en: d545450a
+      w0tzlu2u-word-fa: 9188f780
+      w0tzlu2u-word-de: 152ca5c0

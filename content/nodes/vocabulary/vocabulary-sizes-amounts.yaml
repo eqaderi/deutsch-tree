@@ -336,7 +336,7 @@ words:
       de: Die meisten Kinder in der Klasse sprechen zwei Sprachen.
       en: Most of the children in the class speak two languages.
       fa: بیشتر بچه‌های کلاس دو زبان صحبت می‌کنند.
-    alsoAccepted: [die meisten, meisten, das meiste, der meiste, am meisten, die Mehrheit]
+    alsoAccepted: [die meisten, meisten, das meiste, der meiste, am meisten, meist]
 
   - word: wie viel
     class: phrase
@@ -497,12 +497,17 @@ review:
       w0rs61fm-meaning-en: cd4e78b6
       w0rs61fm-meaning-fa: b00d5552
       w0rs61fm-meaning-de: ae72052b
-      w0rs61fm-word-en: 0b446098
-      w0rs61fm-word-fa: aa2fe0e5
-      w0rs61fm-word-de: b2d85f90
       w10wrff0-meaning-en: 02ccf8e2
       w10wrff0-meaning-fa: c5fafa0b
       w10wrff0-meaning-de: befd0ead
       w10wrff0-word-en: 2d2bd457
       w10wrff0-word-fa: a57cd262
       w10wrff0-word-de: a95c4ec3
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w0rs61fm-word-en: b033a1b1
+      w0rs61fm-word-fa: 40be5123
+      w0rs61fm-word-de: 38dcc665

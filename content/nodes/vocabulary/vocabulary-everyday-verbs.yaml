@@ -326,7 +326,7 @@ words:
       de: Wer kümmert sich um den Hund?
       en: Who looks after the dog?
       fa: چه کسی از سگ نگهداری می‌کند؟
-    alsoAccepted: [sich kümmern um, sorgen, sorgen für, aufpassen, aufpassen auf, pflegen, betreuen]
+    alsoAccepted: [sich kümmern um, sorgen, sorgen für, aufpassen, aufpassen auf, betreuen, versorgen]
 
   # The scope list gives "sich": the verb is always "sich freuen".
   - word: freuen
@@ -341,7 +341,7 @@ words:
       de: Wir freuen uns über deinen Besuch.
       en: We're glad about your visit.
       fa: از آمدنت خوشحالیم.
-    alsoAccepted: [froh sein, froh werden]
+    alsoAccepted: [froh sein]
 
   - word: anbieten
     class: verb
@@ -516,15 +516,9 @@ review:
       w0xj5qbh-meaning-en: faaceeee
       w0xj5qbh-meaning-fa: 29c5ae2d
       w0xj5qbh-meaning-de: ef26e71e
-      w0xj5qbh-word-en: 4851b419
-      w0xj5qbh-word-fa: "53281073"
-      w0xj5qbh-word-de: e0321bbe
       w10d4wel-meaning-en: 8d133493
       w10d4wel-meaning-fa: 847baf58
       w10d4wel-meaning-de: fef5e496
-      w10d4wel-word-en: 17d49afa
-      w10d4wel-word-fa: f1cf0890
-      w10d4wel-word-de: aafed22b
       w1qtbkzq-meaning-en: 14ae1d7a
       w1qtbkzq-meaning-fa: e378b684
       w1qtbkzq-meaning-de: c0dcaeaa
@@ -537,3 +531,14 @@ review:
       w15d7a52-word-en: e13fa1b9
       w15d7a52-word-fa: da541f4a
       w15d7a52-word-de: a4566b1c
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 6 questions changed by the alsoAccepted audit, then 2 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0xj5qbh-word-en: b4e62766
+      w0xj5qbh-word-fa: b5a7dead
+      w0xj5qbh-word-de: 9abeb3e0
+      w10d4wel-word-en: 4486f444
+      w10d4wel-word-fa: 57057cc3
+      w10d4wel-word-de: d86edfd5

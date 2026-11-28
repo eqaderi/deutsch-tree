@@ -101,7 +101,7 @@ words:
       de: Das Flugzeug landet um 18 Uhr.
       en: The plane lands at 6 pm.
       fa: هواپیما ساعت ۱۸ فرود می‌آید.
-    alsoAccepted: [die Maschine, der Flieger]
+    alsoAccepted: [die Maschine]
 
   - word: Flughafen
     class: noun
@@ -144,7 +144,7 @@ words:
       de: Wir fliegen morgen früh in Frankfurt ab.
       en: We're flying out of Frankfurt tomorrow morning.
       fa: فردا صبح از فرانکفورت پرواز می‌کنیم.
-    alsoAccepted: [losfliegen, starten, fliegen, wegfliegen]
+    alsoAccepted: [losfliegen, starten, wegfliegen]
     tooCloseTo: [fliegen]
 
   - word: fliegen
@@ -412,9 +412,6 @@ review:
       w1i6l3pk-meaning-en: f7d155eb
       w1i6l3pk-meaning-fa: 81a54844
       w1i6l3pk-meaning-de: 954a2831
-      w1i6l3pk-word-en: 45b17429
-      w1i6l3pk-word-fa: e536aa5f
-      w1i6l3pk-word-de: 571b5af6
       w1ourbb1-meaning-en: 4ab3a092
       w1ourbb1-meaning-fa: bbccce5e
       w1ourbb1-meaning-de: 02975ce6
@@ -430,9 +427,6 @@ review:
       w1jn7jza-meaning-en: b1c53a3d
       w1jn7jza-meaning-fa: 5b20e4de
       w1jn7jza-meaning-de: b76db550
-      w1jn7jza-word-en: e91e476c
-      w1jn7jza-word-fa: 2dd29cda
-      w1jn7jza-word-de: a5c3e8d6
       w0okhm3h-meaning-en: c6d61961
       w0okhm3h-meaning-fa: a53bd901
       w0okhm3h-meaning-de: 62bb1a88
@@ -529,3 +523,14 @@ review:
       w0xrzzh5-word-en: 42d95730
       w0xrzzh5-word-fa: ec0073e8
       w0xrzzh5-word-de: 2dffbf30
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 6 questions changed by the alsoAccepted audit, then 3 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1i6l3pk-word-en: f52df6b9
+      w1i6l3pk-word-fa: ea6fce95
+      w1i6l3pk-word-de: 7e3fce7c
+      w1jn7jza-word-en: 969b91fe
+      w1jn7jza-word-fa: 37c3642a
+      w1jn7jza-word-de: 0299509a

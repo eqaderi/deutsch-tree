@@ -56,7 +56,7 @@ words:
       de: Sie studiert Medizin an der Universität in Heidelberg.
       en: She is studying medicine at the university in Heidelberg.
       fa: او در دانشگاه هایدلبرگ پزشکی می‌خواند.
-    alsoAccepted: [die Uni, die Hochschule]
+    alsoAccepted: [die Hochschule]
 
   - word: Stipendium
     class: noun
@@ -323,9 +323,6 @@ review:
       w1pq2jyr-meaning-en: fe6e2096
       w1pq2jyr-meaning-fa: 38ad43ba
       w1pq2jyr-meaning-de: fd9aa9fa
-      w1pq2jyr-word-en: 8f71725b
-      w1pq2jyr-word-fa: bbc79bd1
-      w1pq2jyr-word-de: 867c4eda
       w0jvl2yw-meaning-en: bf1d236d
       w0jvl2yw-meaning-fa: da1d43b4
       w0jvl2yw-meaning-de: 016f98cb
@@ -434,3 +431,11 @@ review:
       w1li2apk-word-en: 4bccf7ea
       w1li2apk-word-fa: fd5b55a9
       w1li2apk-word-de: e5ed215b
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 3 questions changed by the alsoAccepted audit, then 3 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1pq2jyr-word-en: 7170be87
+      w1pq2jyr-word-fa: c83d36bd
+      w1pq2jyr-word-de: 74b475ec

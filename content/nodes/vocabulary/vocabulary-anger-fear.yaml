@@ -37,7 +37,7 @@ words:
       de: Es ist ärgerlich, dass der Zug schon wieder Verspätung hat.
       en: It's annoying that the train is late again.
       fa: اعصاب‌خردکن است که قطار باز هم تأخیر دارد.
-    alsoAccepted: [nervig, lästig]
+    alsoAccepted: [lästig]
     tooCloseTo: [wütend]
 
   # The scope list gives no "sich": the node teaches "sich aufregen", to get worked up.
@@ -140,7 +140,7 @@ words:
       de: Ich bin erschrocken, als plötzlich das Telefon klingelte.
       en: I got a fright when the phone suddenly rang.
       fa: وقتی تلفن ناگهان زنگ زد، جا خوردم.
-    alsoAccepted: [sich erschrecken, zusammenzucken]
+    alsoAccepted: [sich erschrecken]
     tooCloseTo: [fürchten]
 
   - word: Schreck
@@ -347,7 +347,6 @@ words:
       de: Vor der Prüfung stehe ich unter großem Druck.
       en: Before the exam I'm under a lot of pressure.
       fa: پیش از امتحان زیر فشار زیادی هستم.
-    alsoAccepted: [der Leistungsdruck, der Zeitdruck, der Stress]
 
 review:
   - reviewer: "independent AI agents (three fresh Claude Opus 5.5 subagents, review
@@ -364,9 +363,6 @@ review:
       w0w1iwda-meaning-en: 3e2ba496
       w0w1iwda-meaning-fa: 9df492d1
       w0w1iwda-meaning-de: 75f9b9ca
-      w0w1iwda-word-en: 91e566b6
-      w0w1iwda-word-fa: 75d810a4
-      w0w1iwda-word-de: f659ed12
       w1phvc9h-meaning-en: "91443432"
       w1phvc9h-meaning-fa: 36e551c0
       w1phvc9h-meaning-de: a00610e0
@@ -406,9 +402,6 @@ review:
       w1e377fo-meaning-en: 9690404b
       w1e377fo-meaning-fa: 43df529c
       w1e377fo-meaning-de: 784bc6f6
-      w1e377fo-word-en: 57ea5297
-      w1e377fo-word-fa: 74537f51
-      w1e377fo-word-de: 5e2d9c7e
       w135kp1r-meaning-en: 5a978742
       w135kp1r-meaning-fa: 3577439b
       w135kp1r-meaning-de: e907991c
@@ -496,6 +489,17 @@ review:
       w1yot9bx-meaning-en: b94c6ad3
       w1yot9bx-meaning-fa: 8224c172
       w1yot9bx-meaning-de: 7290dc0c
-      w1yot9bx-word-en: 38247c41
-      w1yot9bx-word-fa: 2d80e5a5
-      w1yot9bx-word-de: f42a32a4
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 9 questions changed by the alsoAccepted audit, then 9 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0w1iwda-word-en: 670c5e4d
+      w0w1iwda-word-fa: f311e0fc
+      w0w1iwda-word-de: f7ff819a
+      w1e377fo-word-en: 0911166b
+      w1e377fo-word-fa: 8630fad0
+      w1e377fo-word-de: 5e2d8a6e
+      w1yot9bx-word-en: 494d471b
+      w1yot9bx-word-fa: b0674445
+      w1yot9bx-word-de: 6a69c09d

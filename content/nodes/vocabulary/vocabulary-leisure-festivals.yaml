@@ -100,7 +100,6 @@ words:
       de: Am Sonntag will ich nur auf dem Sofa liegen und faulenzen.
       en: On Sunday I just want to lie on the sofa and laze about.
       fa: یکشنبه فقط می‌خواهم روی مبل دراز بکشم و تنبلی کنم.
-    alsoAccepted: [gammeln, herumhängen, rumhängen, chillen]
 
   - word: Fasching
     class: noun
@@ -364,9 +363,6 @@ review:
       w1l1zxmy-meaning-en: 4dc1ffa4
       w1l1zxmy-meaning-fa: 0eb1a46e
       w1l1zxmy-meaning-de: 932b0750
-      w1l1zxmy-word-en: 7fff22ea
-      w1l1zxmy-word-fa: 47f258ff
-      w1l1zxmy-word-de: 797e59af
       w0hn2ccg-meaning-en: 737f68da
       w0hn2ccg-meaning-fa: f52d7557
       w0hn2ccg-meaning-de: e12f5e7d
@@ -457,3 +453,11 @@ review:
       w114rdjn-word-en: 1866a5b9
       w114rdjn-word-fa: 97e56eac
       w114rdjn-word-de: d27f8395
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 3 questions changed by the alsoAccepted audit, then 3 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1l1zxmy-word-en: 220e898e
+      w1l1zxmy-word-fa: e2c09c29
+      w1l1zxmy-word-de: db550320

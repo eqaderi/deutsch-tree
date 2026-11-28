@@ -57,7 +57,16 @@ words:
       de: Unsere Firma hat über zweihundert Mitarbeiter.
       en: Our company has over two hundred staff.
       fa: شرکت ما بیش از دویست کارکن دارد.
-    alsoAccepted: [die Mitarbeiterin, der Angestellte, die Angestellte, der Kollege, die Kollegin]
+    alsoAccepted:
+      [
+        die Mitarbeiterin,
+        der Angestellte,
+        die Angestellte,
+        der Kollege,
+        die Kollegin,
+        der Arbeitskollege,
+        die Arbeitskollegin,
+      ]
     tooCloseTo: [Angestellte]
 
   - word: Handwerker
@@ -88,7 +97,7 @@ words:
       de: Der Mechaniker sagt, die Bremsen sind kaputt.
       en: The mechanic says the brakes are broken.
       fa: مکانیک می‌گوید ترمزها خراب است.
-    alsoAccepted: [die Mechanikerin, der Mechatroniker, die Mechatronikerin]
+    alsoAccepted: [die Mechanikerin]
     tooCloseTo: [Techniker]
 
   - word: Techniker
@@ -181,7 +190,6 @@ words:
       de: Ich habe den Vertrag gestern unterschrieben.
       en: I signed the contract yesterday.
       fa: دیروز قرارداد را امضا کردم.
-    alsoAccepted: [der Arbeitsvertrag]
 
   - word: Gehalt
     class: noun
@@ -191,12 +199,11 @@ words:
     meaning:
       en: salary
       fa: حقوق (ماهانه)
-    definition: das Geld, das man jeden Monat von seiner Firma für die Arbeit bekommt
+    definition: das feste Geld, das ein Angestellter jeden Monat für seine Arbeit bekommt
     example:
       de: In der neuen Stelle bekomme ich ein höheres Gehalt.
       en: In my new job I get a higher salary.
       fa: در شغل تازه‌ام حقوق بیشتری می‌گیرم.
-    alsoAccepted: [der Lohn]
 
   - word: kündigen
     class: verb
@@ -400,10 +407,6 @@ review:
       w0tfzmqy-word-de: a0691e3f
       w1q3r3mx-meaning-en: 8a282be2
       w1q3r3mx-meaning-fa: c2c35d44
-      w1q3r3mx-meaning-de: "03497153"
-      w1q3r3mx-word-en: 30338eee
-      w1q3r3mx-word-fa: 269c1aaa
-      w1q3r3mx-word-de: 5ad9ad88
       w0xabedl-meaning-en: 8e4f0cd3
       w0xabedl-meaning-fa: 3799a2a1
       w0xabedl-meaning-de: "76180e43"
@@ -413,9 +416,6 @@ review:
       w1qze746-meaning-en: cd01f92f
       w1qze746-meaning-fa: 181a1e6d
       w1qze746-meaning-de: f72b9c11
-      w1qze746-word-en: 3c957299
-      w1qze746-word-fa: 1009949b
-      w1qze746-word-de: b44a6628
       w0dh5ynx-meaning-en: 504c3293
       w0dh5ynx-meaning-fa: 1f955df6
       w0dh5ynx-meaning-de: 14a2f4c8
@@ -430,7 +430,6 @@ review:
       w0v1vp05-word-de: 82b12258
       w136l5u5-meaning-en: 39a4e44b
       w136l5u5-meaning-fa: d663c1aa
-      w136l5u5-meaning-de: 729cf002
       w136l5u5-word-en: eac3743f
       w136l5u5-word-fa: 9692fe15
       w136l5u5-word-de: 1c77b72e
@@ -449,15 +448,8 @@ review:
       w0jjva66-meaning-en: 9895980a
       w0jjva66-meaning-fa: 00c08fd3
       w0jjva66-meaning-de: 5221c89e
-      w0jjva66-word-en: a8c94425
-      w0jjva66-word-fa: ae9105b5
-      w0jjva66-word-de: 23486fcd
       w1tp0fjn-meaning-en: 638ff851
       w1tp0fjn-meaning-fa: c09570b0
-      w1tp0fjn-meaning-de: d7544292
-      w1tp0fjn-word-en: f159281c
-      w1tp0fjn-word-fa: a08322ef
-      w1tp0fjn-word-de: 0bb03aeb
       w1bmzp5t-meaning-en: 4cc43d63
       w1bmzp5t-meaning-fa: ec60e125
       w1bmzp5t-meaning-de: 68246b5e
@@ -542,3 +534,23 @@ review:
       w0bpjdke-word-en: 2e38f6ee
       w0bpjdke-word-fa: f32831c7
       w0bpjdke-word-de: 6fbff07f
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1q3r3mx-meaning-de: "30601244"
+      w1q3r3mx-word-en: 95dea7c0
+      w1q3r3mx-word-fa: 142a3b34
+      w1q3r3mx-word-de: d6c021ef
+      w1qze746-word-en: c18f9ea4
+      w1qze746-word-fa: cd6fb18b
+      w1qze746-word-de: 514aead8
+      w136l5u5-meaning-de: 056c7677
+      w0jjva66-word-en: 88c47920
+      w0jjva66-word-fa: c01ee6a4
+      w0jjva66-word-de: 7a00338c
+      w1tp0fjn-meaning-de: 58f35a33
+      w1tp0fjn-word-en: f5267d10
+      w1tp0fjn-word-fa: 37c705a9
+      w1tp0fjn-word-de: 1bf52b9e

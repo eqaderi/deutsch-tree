@@ -216,12 +216,12 @@ words:
     meaning:
       en: form (to fill in)
       fa: فرم، برگهٔ درخواست
-    definition: ein Blatt mit Fragen, auf das man zum Beispiel Name und Adresse schreibt
+    definition: ein Blatt mit Feldern, in die man seine Daten schreibt, zum Beispiel beim Amt
     example:
       de: Für die Anmeldung brauchen Sie dieses Formular.
       en: You need this form to register.
       fa: برای ثبت‌نام به این فرم نیاز دارید.
-    alsoAccepted: [der Vordruck, der Fragebogen, der Antrag, das Antragsformular]
+    alsoAccepted: [der Vordruck, das Formblatt]
 
   - word: ausfüllen
     class: verb
@@ -467,10 +467,6 @@ review:
       w0au3t5n-word-de: a3794635
       w09s0n7y-meaning-en: 1fb512f5
       w09s0n7y-meaning-fa: 1dfea1ed
-      w09s0n7y-meaning-de: fbef42ba
-      w09s0n7y-word-en: e8829aa6
-      w09s0n7y-word-fa: 2c88b2b9
-      w09s0n7y-word-de: 1e61e393
       w0h4tgzx-meaning-en: b6459644
       w0h4tgzx-meaning-fa: "91076785"
       w0h4tgzx-meaning-de: 50b018c5
@@ -509,13 +505,11 @@ review:
       w03voovg-word-de: 4c210296
       w0t1ju8k-meaning-en: 691581a7
       w0t1ju8k-meaning-fa: 4a2cdf7d
-      w0t1ju8k-meaning-de: 4abc852e
       w0t1ju8k-word-en: 8d5d1073
       w0t1ju8k-word-fa: fa974e88
       w0t1ju8k-word-de: 0c8062cf
       w14xh6q1-meaning-en: "742e2262"
       w14xh6q1-meaning-fa: 3fe1460c
-      w14xh6q1-meaning-de: 55ee22da
       w14xh6q1-word-en: e24fb902
       w14xh6q1-word-fa: 68b4e591
       w14xh6q1-word-de: 75bb621f
@@ -527,7 +521,6 @@ review:
       w0hrbdgu-word-de: d9182cae
       w14c6s0q-meaning-en: d32c9f4a
       w14c6s0q-meaning-fa: bfb36262
-      w14c6s0q-meaning-de: dc396002
       w14c6s0q-word-en: 856c150f
       w14c6s0q-word-fa: 1bb9bb66
       w14c6s0q-word-de: d397d10d
@@ -537,3 +530,15 @@ review:
       w163uwil-word-en: 1ed35b49
       w163uwil-word-fa: 066257c7
       w163uwil-word-de: cc8f4e19
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w09s0n7y-meaning-de: 4f10382c
+      w09s0n7y-word-en: d3100b3c
+      w09s0n7y-word-fa: 9a392bb9
+      w09s0n7y-word-de: 630bb138
+      w0t1ju8k-meaning-de: bc2e9df2
+      w14xh6q1-meaning-de: 07785fce
+      w14c6s0q-meaning-de: 647c2073

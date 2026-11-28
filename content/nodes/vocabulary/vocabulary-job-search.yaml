@@ -321,7 +321,7 @@ words:
       de: Wegen der Krise hat die Fabrik hundert Arbeiter entlassen.
       en: Because of the crisis the factory has laid off a hundred workers.
       fa: کارخانه به دلیل بحران صد کارگر را اخراج کرده است.
-    alsoAccepted: [kündigen, feuern]
+    alsoAccepted: [kündigen]
 
   # Entlassung and Kündigung overlap; neither is offered as a wrong meaning of the other.
   - word: Entlassung
@@ -526,9 +526,6 @@ review:
       w0nflytu-meaning-en: 237d9cec
       w0nflytu-meaning-fa: 8d5cd969
       w0nflytu-meaning-de: f35663c7
-      w0nflytu-word-en: 0e6adac4
-      w0nflytu-word-fa: 4da68ed6
-      w0nflytu-word-de: f4e97c0e
       w1iokazw-meaning-en: 2cc71df5
       w1iokazw-meaning-fa: "95336340"
       w1iokazw-meaning-de: 34caabfb
@@ -559,3 +556,11 @@ review:
       w0l1vt4f-word-en: 20bad259
       w0l1vt4f-word-fa: 6b6a6517
       w0l1vt4f-word-de: 890b330e
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 3 questions changed by the alsoAccepted audit, then 3 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0nflytu-word-en: 19a32497
+      w0nflytu-word-fa: 858552d1
+      w0nflytu-word-de: feb820a9

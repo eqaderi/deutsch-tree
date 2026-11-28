@@ -379,7 +379,7 @@ words:
       de: Das Glas ist vom Tisch gefallen.
       en: The glass fell off the table.
       fa: لیوان از روی میز افتاد.
-    alsoAccepted: [herunterfallen, runterfallen, stürzen]
+    alsoAccepted: [herunterfallen, stürzen, hinunterfallen]
 
 review:
   - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
@@ -540,6 +540,11 @@ review:
       w0tjh2t2-meaning-en: 04fd50cf
       w0tjh2t2-meaning-fa: 35d12479
       w0tjh2t2-meaning-de: 66a0663e
-      w0tjh2t2-word-en: a8010a56
-      w0tjh2t2-word-fa: fa46116c
-      w0tjh2t2-word-de: 13ed19ce
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 3 questions changed by the alsoAccepted audit, then 3 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0tjh2t2-word-en: 06cf0305
+      w0tjh2t2-word-fa: ce07d411
+      w0tjh2t2-word-de: 59a7c535

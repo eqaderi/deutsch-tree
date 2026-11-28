@@ -1,8 +1,949 @@
-# Original mock exam 3, in the Goethe B1 format. Not written yet: the format is in content/README.md, "Mock exams".
+# Original mock exam 3, in the Goethe B1 format; the format is in content/README.md, "Mock exams".
+# Its themes: courses and learning; environment and nature. Every text is original.
 id: mock-exam-3
 order: 3
-status: coming-soon
+status: published
 title:
   en: Mock exam 3
   fa: امتحان آزمایشی ۳
   de: Übungsprüfung 3
+
+lesen:
+  # Teil 1: one personal text, six statements, Richtig or Falsch.
+  - texts:
+      - id: a
+        title: Endlich wieder Schülerin
+        body: |
+          Liebe Carla,
+
+          entschuldige, dass ich so lange nicht geschrieben habe. Seit Februar sind meine Wochenenden nämlich ziemlich voll: Ich mache eine Ausbildung zur Naturführerin im Nationalpark. Du weißt ja, dass ich schon als Kind am liebsten im Wald war. Als ich im Herbst in der Zeitung eine Anzeige für den Kurs gesehen habe, habe ich mich sofort angemeldet, obwohl ich gar nicht wusste, wie ich das neben meiner Arbeit im Reisebüro schaffen soll.
+
+          Der Kurs dauert ein Jahr. Wir treffen uns jeden zweiten Samstag im Besucherzentrum des Parks, und zwischen den Treffen müssen wir zu Hause Texte lesen und kleine Aufgaben machen. Das ist mehr Arbeit, als ich gedacht hatte. Manchmal sitze ich am Sonntagabend noch über meinen Büchern, während mein Mann schon schläft.
+
+          Wir sind vierzehn Teilnehmer, und die meisten sind älter als ich. Der älteste ist Herr Kowalski, ein Rentner, der früher Förster war. Er weiß über Bäume mehr als unser Kursleiter, und das sagt der Kursleiter sogar selbst! Am meisten Spaß machen mir die Stunden draußen. Letzten Monat sind wir um vier Uhr morgens aufgestanden, um Hirsche zu beobachten. Ich war todmüde, aber als plötzlich ein Hirsch nur zwanzig Meter vor uns stand, war die ganze Mühe vergessen.
+
+          Nicht so leicht finde ich die Tiernamen. Wir müssen nämlich nicht nur die deutschen, sondern auch die lateinischen Namen lernen. Dafür schreibe ich mir Karteikarten und übe damit in der Straßenbahn auf dem Weg zur Arbeit.
+
+          Am Ende des Kurses gibt es eine Prüfung: Jeder muss eine Gruppe von Besuchern zwei Stunden lang durch den Park führen. Davor habe ich ehrlich gesagt ein bisschen Angst. Hättest du nicht Lust, im Januar zu meiner Prüfung zu kommen? Mit einem bekannten Gesicht in der Gruppe wäre ich bestimmt weniger nervös. Übernachten kannst du natürlich bei uns.
+
+          Herzliche Grüße
+          deine Jana
+    items:
+      - id: i1
+        type: richtig-falsch
+        prompt: Jana hat sich für den Kurs angemeldet, ohne lange zu überlegen.
+        answer: true
+        explanation:
+          en: "She writes *habe ich mich sofort angemeldet*: she signed up at once, although she did not know how she would manage it."
+          fa: "او می‌نویسد *habe ich mich sofort angemeldet*؛ یعنی بی‌درنگ ثبت‌نام کرده است، با آن‌که نمی‌دانست چطور از پسش برمی‌آید."
+          de: "Sie schreibt: *Ich habe mich sofort angemeldet.*"
+      - id: i2
+        type: richtig-falsch
+        prompt: Die Teilnehmer treffen sich jedes Wochenende im Nationalpark.
+        answer: false
+        explanation:
+          en: "They meet *jeden zweiten Samstag*: every other Saturday, not every weekend."
+          fa: "آن‌ها *jeden zweiten Samstag* هم را می‌بینند؛ یعنی هر دو هفته یک بار، روز شنبه، نه هر آخر هفته."
+          de: "Sie treffen sich *jeden zweiten Samstag*, also nicht jedes Wochenende."
+      - id: i3
+        type: richtig-falsch
+        prompt: Jana hat erwartet, dass der Kurs so viel Arbeit macht.
+        answer: false
+        explanation:
+          en: "*Das ist mehr Arbeit, als ich gedacht hatte*: it is more work than she had expected."
+          fa: "او می‌نویسد *Das ist mehr Arbeit, als ich gedacht hatte*؛ یعنی کار دوره بیش از انتظارش است."
+          de: "Sie schreibt: *Das ist mehr Arbeit, als ich gedacht hatte.*"
+      - id: i4
+        type: richtig-falsch
+        prompt: Herr Kowalski kennt sich mit Bäumen besser aus als der Kursleiter.
+        answer: true
+        explanation:
+          en: "*Er weiß über Bäume mehr als unser Kursleiter*, and the course leader says so himself."
+          fa: "*Er weiß über Bäume mehr als unser Kursleiter*؛ یعنی او دربارهٔ درختان از مربی دوره بیشتر می‌داند و خود مربی هم این را می‌گوید."
+          de: "*Er weiß über Bäume mehr als unser Kursleiter*, und das sagt der Kursleiter selbst."
+      - id: i5
+        type: richtig-falsch
+        prompt: Die lateinischen Tiernamen lernt Jana auf dem Weg zur Arbeit.
+        answer: true
+        explanation:
+          en: "For the names she writes index cards and practises with them *in der Straßenbahn auf dem Weg zur Arbeit*."
+          fa: "او برای این نام‌ها کارت یادداشت می‌نویسد و *in der Straßenbahn auf dem Weg zur Arbeit*، یعنی در تراموا در راه محل کار، تمرین می‌کند."
+          de: "Sie übt mit Karteikarten *in der Straßenbahn auf dem Weg zur Arbeit*."
+      - id: i6
+        type: richtig-falsch
+        prompt: Bei der Prüfung muss Jana einen Text über den Nationalpark schreiben.
+        answer: false
+        explanation:
+          en: "In the exam each participant leads a group of visitors through the park for two hours; nothing is written."
+          fa: "در امتحان پایانی هر شرکت‌کننده باید گروهی از بازدیدکنندگان را دو ساعت در پارک راهنمایی کند؛ متنی نوشته نمی‌شود."
+          de: "Bei der Prüfung führt jeder eine Gruppe zwei Stunden lang durch den Park."
+
+  # Teil 2: two press texts, three questions each, a, b or c.
+  - texts:
+      - id: a
+        title: Der Biber ist zurück
+        body: |
+          Fast hundertfünfzig Jahre lang hat man an der Ohre keinen Biber mehr gesehen. Jetzt leben wieder mindestens sechs Biberfamilien an dem kleinen Fluss in Sachsen-Anhalt. Das hat eine Zählung des Naturschutzbundes im vergangenen Winter ergeben. „Dass sich die Tiere so schnell vermehren, hat selbst uns überrascht“, sagt die Biologin Petra Lindner, die die Zählung geleitet hat.
+
+          Nicht alle Menschen in der Region freuen sich darüber. Biber fällen Bäume und bauen Dämme, sodass Wiesen und Felder manchmal unter Wasser stehen. Landwirt Gerd Haase hat im Frühjahr fast die Hälfte seiner Wiese verloren. „Ich habe nichts gegen Biber“, sagt er. „Aber jemand muss mir den Schaden bezahlen.“
+
+          Das Land hat nun reagiert. Seit diesem Monat können Bauern Geld bekommen, wenn Biber ihre Felder beschädigen. Außerdem berät ein Biberberater Landwirte und Gemeinden kostenlos. Er zeigt zum Beispiel, wie man wertvolle Bäume mit einem Zaun aus Draht schützen kann. Petra Lindner ist zufrieden: „Wenn Mensch und Biber nebeneinander Platz finden, gewinnt am Ende auch die Natur. Wo Biber leben, gibt es mehr Fische und mehr Vögel.“
+      - id: b
+        title: Studieren ohne Altersgrenze
+        body: |
+          Montagmorgen, Hörsaal drei der Universität Münster: Zwischen den jungen Studierenden sitzt Helga Brandt, zweiundsiebzig Jahre alt, und schreibt fleißig mit. Die frühere Apothekerin besucht seit drei Semestern Vorlesungen in Geschichte. „Dafür hatte ich in meinem Berufsleben nie Zeit“, erzählt sie.
+
+          Wie Frau Brandt nutzen in Münster fast neunhundert Menschen über sechzig das Angebot „Studium im Alter“. Sie können Vorlesungen und Seminare besuchen, ohne Abitur und ohne Prüfungen. Einen Abschluss bekommen sie dafür allerdings nicht. Ein Semester kostet hundertzwanzig Euro.
+
+          Nicht alle jungen Studierenden finden das gut. In vollen Seminaren müssten sie manchmal stehen, während Ältere auf den Stühlen sitzen, beschwert sich ein Student. Die Universität hat deshalb eine Regel eingeführt: In Seminaren mit wenigen Plätzen haben Studierende, die eine Prüfung machen müssen, Vorrang.
+
+          Viele Professoren sehen die älteren Gäste dagegen gern. „Sie stellen gute Fragen und bringen ihre Lebenserfahrung mit“, sagt der Historiker Klaus Wendt. Und Helga Brandt hat inzwischen auch junge Freunde gefunden: Nach der Vorlesung geht sie oft mit zwei Studentinnen in die Mensa.
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: In dem Text geht es um …
+        options:
+          - einen Streit zwischen Bauern und Biologen vor Gericht.
+          - Tiere, die nach langer Zeit wieder an einem Fluss leben.
+          - einen Fluss, der im Winter über die Ufer getreten ist.
+        answer: Tiere, die nach langer Zeit wieder an einem Fluss leben.
+        explanation:
+          en: "The text is about beavers that live at the Ohre again after almost 150 years."
+          fa: "متن دربارهٔ سگ‌های آبی (*Biber*) است که پس از نزدیک به ۱۵۰ سال دوباره کنار رود *Ohre* زندگی می‌کنند."
+          de: "Nach fast hundertfünfzig Jahren leben wieder Biber an der Ohre."
+      - id: i2
+        type: multiple-choice
+        prompt: Die Zählung hat gezeigt, dass …
+        options:
+          - nur noch sechs Biber an der Ohre leben.
+          - die Biber den Fluss bald wieder verlassen.
+          - sich die Biber schneller vermehrt haben als erwartet.
+        answer: sich die Biber schneller vermehrt haben als erwartet.
+        explanation:
+          en: "There are at least six beaver families, and *dass sich die Tiere so schnell vermehren* surprised even the experts."
+          fa: "دست‌کم شش خانوادهٔ سگ آبی آن‌جا زندگی می‌کنند، و این‌که این جانوران چنین سریع زیاد شده‌اند (*so schnell vermehren*) حتی کارشناسان را هم شگفت‌زده کرده است."
+          de: "Es gibt mindestens sechs Familien. *Dass sich die Tiere so schnell vermehren*, hat sogar die Fachleute überrascht."
+      - id: i3
+        type: multiple-choice
+        prompt: Bauern, deren Felder von Bibern beschädigt werden, …
+        options:
+          - können jetzt Geld vom Land bekommen.
+          - müssen einen Zaun selbst bezahlen.
+          - dürfen die Biber fangen lassen.
+        answer: können jetzt Geld vom Land bekommen.
+        explanation:
+          en: "*Seit diesem Monat können Bauern Geld bekommen, wenn Biber ihre Felder beschädigen.*"
+          fa: "از این ماه کشاورزان می‌توانند برای خسارت سگ‌های آبی پول بگیرند (*können Bauern Geld bekommen*)."
+          de: "*Seit diesem Monat können Bauern Geld bekommen*, wenn Biber ihre Felder beschädigen."
+      - id: i4
+        type: multiple-choice
+        prompt: In dem Text geht es um …
+        options:
+          - Studierende, die neben dem Studium arbeiten.
+          - eine Universität, die nur für Rentner da ist.
+          - ältere Menschen, die an der Universität lernen.
+        answer: ältere Menschen, die an der Universität lernen.
+        explanation:
+          en: "It is about people over sixty who attend lectures and seminars at the university, among young students."
+          fa: "متن دربارهٔ افراد بالای شصت سال است که در کنار دانشجویان جوان در کلاس‌ها و سمینارهای دانشگاه شرکت می‌کنند."
+          de: "Es geht um Menschen über sechzig, die an der Universität Vorlesungen und Seminare besuchen."
+      - id: i5
+        type: multiple-choice
+        prompt: Die Teilnehmer von „Studium im Alter“ …
+        options:
+          - machen am Ende eine Prüfung.
+          - bekommen keinen Abschluss.
+          - brauchen ein Abitur.
+        answer: bekommen keinen Abschluss.
+        explanation:
+          en: "They study without *Abitur* and without exams, and *einen Abschluss bekommen sie dafür allerdings nicht*."
+          fa: "آن‌ها بدون *Abitur* و بدون امتحان درس می‌خوانند، ولی مدرکی هم نمی‌گیرند (*einen Abschluss bekommen sie nicht*)."
+          de: "Im Text steht: *Einen Abschluss bekommen sie dafür allerdings nicht.*"
+      - id: i6
+        type: multiple-choice
+        prompt: Wenn ein Seminar nur wenige Plätze hat, …
+        options:
+          - bekommen zuerst die Studierenden einen Platz, die eine Prüfung machen müssen.
+          - entscheidet der Professor, wer bleiben darf.
+          - bietet die Universität ein zweites Seminar an.
+        answer: bekommen zuerst die Studierenden einen Platz, die eine Prüfung machen müssen.
+        explanation:
+          en: "The new rule: students who must take an exam *haben Vorrang*, they come first."
+          fa: "طبق قاعدهٔ تازه، دانشجویانی که باید امتحان بدهند *Vorrang* دارند؛ یعنی اول آن‌ها جا می‌گیرند."
+          de: "Studierende, die eine Prüfung machen müssen, *haben Vorrang*."
+
+  # Teil 3: ten advertisements, seven situations; one situation has no advertisement (0).
+  - texts:
+      - id: a
+        title: Volkshochschule – Italienisch für die Reise
+        body: |
+          Kurzkurs an fünf Abenden im Mai, jeweils von 18 bis 20 Uhr. Für Anfänger ohne Vorkenntnisse: Die wichtigsten Sätze für Restaurant, Hotel und Bahnhof. 45 Euro.
+      - id: b
+        title: Sprachschule Lingua
+        body: |
+          Italienisch für Fortgeschrittene (ab Niveau B1): Wir wiederholen die Grammatik, sprechen viel und lesen Zeitungsartikel. Samstags von 10 bis 13 Uhr, höchstens acht Personen pro Gruppe.
+      - id: c
+        title: Naturschutzbund, Ortsgruppe Seefeld
+        body: |
+          Vogelstimmen erkennen: Morgenspaziergang am Stausee mit einem Fachmann, jeden ersten Sonntag im Monat um 6 Uhr. Bitte ein Fernglas mitbringen. Die Teilnahme ist kostenlos.
+      - id: d
+        title: Repair-Café im Stadtteilzentrum
+        body: |
+          Ihr Toaster ist kaputt? Ihre Lampe geht nicht mehr? Werfen Sie sie nicht weg! Bringen Sie defekte Geräte mit – unsere Ehrenamtlichen reparieren sie gemeinsam mit Ihnen. Jeden dritten Samstag im Monat, 14 bis 17 Uhr.
+      - id: e
+        title: Wildkräuter-Wanderung
+        body: |
+          Lernen Sie bei einer Wanderung durch den Stadtwald essbare Pflanzen kennen. Danach kochen wir zusammen eine Suppe aus dem, was wir gefunden haben. Samstagvormittag, Treffpunkt: Waldparkplatz Nord.
+      - id: f
+        title: Lernstudio Pythagoras
+        body: |
+          Nachhilfe in Mathematik und Physik für Schülerinnen und Schüler der Klassen 5 bis 10. Einzelunterricht bei Ihnen zu Hause oder online. Die erste Stunde ist gratis.
+      - id: g
+        title: „Fit am Computer“ – Kurs für Seniorinnen und Senioren
+        body: |
+          E-Mails schreiben, Fotos speichern und verschicken, sicher im Internet einkaufen. Wir arbeiten langsam und haben viel Zeit für Ihre Fragen. Dienstags von 9 bis 11 Uhr im Bürgerhaus.
+      - id: h
+        title: Abendgymnasium Nord
+        body: |
+          Holen Sie Ihr Abitur nach! Unterricht von Montag bis Donnerstag, 18 bis 21.30 Uhr. Für Berufstätige ab 19 Jahren. Der Unterricht ist kostenlos.
+      - id: i
+        title: Imkerkurs für Anfänger
+        body: |
+          Bienen halten im eigenen Garten: Theorie im Winter, ab April Praxis bei unseren Bienenstöcken. Schutzkleidung und Werkzeug bekommen Sie von uns.
+      - id: j
+        title: Lernwerkstatt
+        body: |
+          Workshop „Besser lernen – weniger vergessen“ für Studierende und Erwachsene in einer Weiterbildung: Lerntechniken für Prüfungen, Zeitplanung, Konzentration. Ein Wochenende, 89 Euro.
+    items:
+      - id: i1
+        type: which-text
+        prompt: Ihre Nachbarin ist 68 und möchte lernen, wie sie ihren Enkeln Fotos per E-Mail schicken kann.
+        answer: g
+        explanation:
+          en: "The computer course for older people teaches e-mails and sending photos, at a slow pace."
+          fa: "دورهٔ رایانه برای سالمندان، نوشتن ایمیل و فرستادن عکس را با سرعتی آرام یاد می‌دهد."
+          de: "Der Computerkurs für Senioren zeigt E-Mails und Fotos, langsam und mit viel Zeit für Fragen."
+      - id: i2
+        type: which-text
+        prompt: Sie fahren im Sommer zum ersten Mal nach Italien und möchten vorher ein paar einfache Sätze lernen.
+        answer: a
+        explanation:
+          en: "The short course is for beginners and teaches sentences for restaurant, hotel and station. *Lingua* (b) is for advanced learners."
+          fa: "این دورهٔ کوتاه برای مبتدی‌هاست و جمله‌های لازم در رستوران، هتل و ایستگاه را یاد می‌دهد. آگهی *b* برای زبان‌آموزان پیشرفته است."
+          de: "Der Kurzkurs ist für Anfänger und hat Sätze für Restaurant, Hotel und Bahnhof. Anzeige b ist für Fortgeschrittene."
+      - id: i3
+        type: which-text
+        prompt: Ihr Sohn geht in die siebte Klasse und hat schlechte Noten in Mathematik.
+        answer: f
+        explanation:
+          en: "*Pythagoras* gives maths tutoring for classes five to ten."
+          fa: "آموزشگاه *Pythagoras* برای کلاس‌های پنجم تا دهم درس خصوصی ریاضی می‌دهد."
+          de: "Das Lernstudio gibt Nachhilfe in Mathematik für die Klassen fünf bis zehn."
+      - id: i4
+        type: which-text
+        prompt: Sie arbeiten tagsüber und haben kein Abitur. Das möchten Sie am Abend nachholen.
+        answer: h
+        explanation:
+          en: "At the evening school working people can take the *Abitur*, from Monday to Thursday in the evening."
+          fa: "در دبیرستان شبانه (*Abendgymnasium*) افراد شاغل می‌توانند شب‌ها، از دوشنبه تا پنجشنبه، *Abitur* بگیرند."
+          de: "Am Abendgymnasium können Berufstätige am Abend das Abitur nachholen."
+      - id: i5
+        type: which-text
+        prompt: Ihr Wasserkocher funktioniert nicht mehr, aber Sie möchten ihn nicht wegwerfen.
+        answer: d
+        explanation:
+          en: "At the *Repair-Café* volunteers repair broken appliances together with you."
+          fa: "در *Repair-Café* داوطلبان وسایل خراب را همراه خودتان تعمیر می‌کنند."
+          de: "Im Repair-Café reparieren Ehrenamtliche defekte Geräte zusammen mit Ihnen."
+      - id: i6
+        type: which-text
+        prompt: Ihr Italienisch ist schon ziemlich gut. Sie möchten es verbessern, haben aber nur unter der Woche am Abend Zeit.
+        answer: "0"
+        explanation:
+          en: "*Lingua* (b) fits your level but is on Saturday mornings; the short course (a) is for beginners. No advertisement fits."
+          fa: "آگهی *b* به سطح شما می‌خورد، ولی کلاس‌هایش شنبه صبح است؛ دورهٔ *a* هم برای مبتدی‌هاست. هیچ آگهی‌ای مناسب نیست."
+          de: "Anzeige b passt zum Niveau, ist aber am Samstag. Kurs a ist für Anfänger. Keine Anzeige passt."
+      - id: i7
+        type: which-text
+        prompt: Sie möchten am Wochenende lernen, welche Pflanzen aus dem Wald man essen kann.
+        answer: e
+        explanation:
+          en: "The wild herb walk shows edible plants in the town forest, on Saturday morning."
+          fa: "در گردش گیاهان خودرو، شنبه صبح گیاهان خوراکی جنگل شهر را نشان می‌دهند."
+          de: "Bei der Wildkräuter-Wanderung lernt man am Samstagvormittag essbare Pflanzen kennen."
+
+  # Teil 4: seven comments on one question; is the writer for it?
+  - texts:
+      - id: a
+        title: Ralf
+        body: |
+          Als Vater von drei Kindern erlebe ich jeden Abend dasselbe: Streit am Küchentisch, Tränen, und am Ende mache ich die Aufgaben fast selbst. Was die Kinder lernen sollen, sollen sie in der Schule lernen, dort sind die Lehrer. Nach sechs oder sieben Stunden Unterricht brauchen Kinder Zeit zum Spielen. Weg mit den Hausaufgaben!
+      - id: b
+        title: Monika
+        body: |
+          Ich unterrichte seit zwanzig Jahren Englisch. Vokabeln lernt niemand in fünfundvierzig Minuten Unterricht, dafür braucht man Wiederholung zu Hause, jeden Tag ein bisschen. Natürlich sollen die Aufgaben nicht stundenlang dauern. Aber ohne Hausaufgaben vergessen die Schüler bis zur nächsten Stunde die Hälfte.
+      - id: c
+        title: Sabine
+        body: |
+          Ich verstehe die ganze Diskussion nicht. Meine Tochter braucht für ihre Hausaufgaben eine halbe Stunde, und dabei lernt sie, selbstständig zu arbeiten und sich die Zeit einzuteilen. Das braucht sie später im Beruf auch. Hausaufgaben verbieten? Auf keinen Fall.
+      - id: d
+        title: Yusuf
+        body: |
+          In meiner Schulzeit hatte ich kein eigenes Zimmer und niemanden, der mir helfen konnte. Meine Mitschüler hatten Eltern mit Studium oder bezahlte Nachhilfe. Hausaufgaben machen den Unterschied zwischen reichen und armen Familien nur größer. Besser wären Lernzeiten in der Schule, mit einem Lehrer. Dann haben alle die gleiche Chance.
+      - id: e
+        title: Elke
+        body: |
+          Früher habe ich auch gedacht, dass man die Hausaufgaben abschaffen sollte. Dann habe ich ein Jahr an einer Schule ohne Hausaufgaben gearbeitet. Das Ergebnis: Die Kinder mussten im Unterricht so viel üben, dass für Projekte und Ausflüge keine Zeit mehr blieb. Seitdem bin ich überzeugt: Ein bisschen Arbeit zu Hause gehört dazu.
+      - id: f
+        title: Tobias
+        body: |
+          Ich bin siebzehn und gehe in die elfte Klasse. Ehrlich gesagt schreiben viele in meiner Klasse die Hausaufgaben morgens im Bus voneinander ab. Was soll das bringen? Die Zeit könnte man viel sinnvoller nutzen. Von mir aus kann man sie sofort abschaffen.
+      - id: g
+        title: Andreas
+        body: |
+          Ich bin Kinderarzt. In meiner Praxis sehe ich immer mehr Kinder, die Kopfschmerzen haben und schlecht schlafen, weil sie zu viel Stress haben. Ein wichtiger Grund dafür sind die vielen Hausaufgaben. Wenn die Schulen darauf verzichten würden, wäre schon viel gewonnen.
+    items:
+      - id: i1
+        type: ja-nein
+        prompt: Ist Ralf für Schulen ohne Hausaufgaben?
+        answer: true
+        explanation:
+          en: "Children should learn at school and play afterwards: *Weg mit den Hausaufgaben!*"
+          fa: "به نظر او بچه‌ها باید در مدرسه یاد بگیرند و بعد از آن بازی کنند: *Weg mit den Hausaufgaben!*"
+          de: "Er schreibt: *Weg mit den Hausaufgaben!*"
+      - id: i2
+        type: ja-nein
+        prompt: Ist Monika für Schulen ohne Hausaufgaben?
+        answer: false
+        explanation:
+          en: "As a teacher she says that without homework pupils forget half; it should only not take hours."
+          fa: "او معلم است و می‌گوید بدون مشق شب، شاگردان نیمی از درس را فراموش می‌کنند؛ فقط مشق نباید ساعت‌ها طول بکشد."
+          de: "Sie sagt: Ohne Hausaufgaben vergessen die Schüler die Hälfte."
+      - id: i3
+        type: ja-nein
+        prompt: Ist Sabine für Schulen ohne Hausaufgaben?
+        answer: false
+        explanation:
+          en: "*Hausaufgaben verbieten? Auf keinen Fall.* Her daughter learns to work on her own."
+          fa: "به نظر او دخترش با مشق شب یاد می‌گیرد مستقل کار کند، و می‌نویسد: *Auf keinen Fall.*"
+          de: "Sie schreibt: *Hausaufgaben verbieten? Auf keinen Fall.*"
+      - id: i4
+        type: ja-nein
+        prompt: Ist Yusuf für Schulen ohne Hausaufgaben?
+        answer: true
+        explanation:
+          en: "Homework widens the gap between rich and poor families; he wants study time at school instead."
+          fa: "به نظر او مشق شب فاصلهٔ خانواده‌های ثروتمند و تهی‌دست را بیشتر می‌کند و ساعت درس‌خواندن در مدرسه بهتر است."
+          de: "Hausaufgaben machen den Unterschied zwischen reichen und armen Familien größer. Er will Lernzeiten in der Schule."
+      - id: i5
+        type: ja-nein
+        prompt: Ist Elke für Schulen ohne Hausaufgaben?
+        answer: false
+        explanation:
+          en: "She used to think so, but after a year at a school without homework she is sure: *Ein bisschen Arbeit zu Hause gehört dazu.*"
+          fa: "او پیش‌تر چنین فکری داشت، ولی پس از یک سال کار در مدرسه‌ای بی‌مشق مطمئن است: *Ein bisschen Arbeit zu Hause gehört dazu.*"
+          de: "Früher war sie dafür. Heute schreibt sie: *Ein bisschen Arbeit zu Hause gehört dazu.*"
+      - id: i6
+        type: ja-nein
+        prompt: Ist Tobias für Schulen ohne Hausaufgaben?
+        answer: true
+        explanation:
+          en: "Many copy their homework on the bus, so *von mir aus kann man sie sofort abschaffen*."
+          fa: "به گفتهٔ او بسیاری مشق‌ها را در اتوبوس از روی هم می‌نویسند؛ پس به نظرش می‌شود همین حالا آن را کنار گذاشت (*sofort abschaffen*)."
+          de: "Er schreibt: *Von mir aus kann man sie sofort abschaffen.*"
+      - id: i7
+        type: ja-nein
+        prompt: Ist Andreas für Schulen ohne Hausaufgaben?
+        answer: true
+        explanation:
+          en: "As a paediatrician he sees stressed children; if schools did without homework, *wäre schon viel gewonnen*."
+          fa: "او پزشک کودکان است و بچه‌های پراسترس زیادی می‌بیند؛ اگر مدرسه‌ها مشق شب ندهند، *wäre schon viel gewonnen*."
+          de: "Er ist Kinderarzt. Ohne Hausaufgaben hätten die Kinder weniger Stress: *Dann wäre schon viel gewonnen.*"
+
+  # Teil 5: one set of rules, four questions, a, b or c.
+  - texts:
+      - id: a
+        title: Volkshochschule Bergstadt – Hinweise für Teilnehmende
+        body: |
+          Anmeldung
+          Sie können sich online, per Post oder persönlich in unserem Büro anmelden. Eine Anmeldung per Telefon ist leider nicht möglich. Die Plätze werden in der Reihenfolge der Anmeldungen vergeben. Sie erhalten eine Bestätigung per E-Mail. Wenn Sie keine E-Mail-Adresse haben, schicken wir Ihnen einen Brief.
+
+          Kursgebühren
+          Die Gebühr wird zwei Wochen vor Kursbeginn von Ihrem Konto abgebucht. Schüler, Studierende und Menschen mit geringem Einkommen bezahlen die Hälfte. Bitte legen Sie dafür bei der Anmeldung einen Nachweis vor. Eine Ermäßigung zu einem späteren Zeitpunkt ist nicht möglich.
+
+          Abmeldung
+          Bis zehn Tage vor Kursbeginn können Sie sich kostenlos abmelden. Danach müssen Sie die volle Gebühr bezahlen, außer wenn eine andere Person Ihren Platz übernimmt. Bei Krankheit wenden Sie sich bitte an unser Büro.
+
+          Kursausfall
+          Wenn sich weniger als acht Personen anmelden, kann ein Kurs nicht stattfinden. Wir informieren Sie spätestens drei Tage vor dem ersten Termin. Bereits bezahlte Gebühren erhalten Sie dann vollständig zurück. Fällt ein einzelner Termin aus, zum Beispiel weil die Kursleitung krank ist, wird er nachgeholt.
+
+          Bescheinigung
+          Wenn Sie an mindestens achtzig Prozent der Termine teilgenommen haben, bekommen Sie auf Wunsch eine Teilnahmebescheinigung.
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: Für einen Kurs anmelden kann man sich …
+        options:
+          - nur über das Internet.
+          - auch am Telefon.
+          - auch persönlich im Büro.
+        answer: auch persönlich im Büro.
+        explanation:
+          en: "You can sign up *online, per Post oder persönlich in unserem Büro*, but not by phone."
+          fa: "ثبت‌نام *online, per Post oder persönlich in unserem Büro* ممکن است، یعنی اینترنتی، با پست یا حضوری در دفتر، ولی تلفنی نه."
+          de: "Man kann sich *persönlich in unserem Büro* anmelden, aber nicht am Telefon."
+      - id: i2
+        type: multiple-choice
+        prompt: Wer weniger bezahlen möchte, …
+        options:
+          - kann das bis zum Ende des Kurses beantragen.
+          - muss schon bei der Anmeldung einen Nachweis zeigen.
+          - bekommt das Geld nach dem Kurs zurück.
+        answer: muss schon bei der Anmeldung einen Nachweis zeigen.
+        explanation:
+          en: "*Bitte legen Sie dafür bei der Anmeldung einen Nachweis vor*; a reduction later is not possible."
+          fa: "باید هنگام ثبت‌نام مدرکی نشان دهید (*bei der Anmeldung einen Nachweis*)؛ تخفیف در زمانی دیرتر ممکن نیست."
+          de: "Man zeigt *bei der Anmeldung einen Nachweis*. Später geht es nicht."
+      - id: i3
+        type: multiple-choice
+        prompt: Wenn Sie sich eine Woche vor Kursbeginn abmelden, …
+        options:
+          - zahlen Sie nichts, wenn jemand anderes für Sie in den Kurs kommt.
+          - bekommen Sie das ganze Geld zurück.
+          - zahlen Sie die Hälfte der Gebühr.
+        answer: zahlen Sie nichts, wenn jemand anderes für Sie in den Kurs kommt.
+        explanation:
+          en: "Free cancellation ends ten days before the start; after that you pay in full, *außer wenn eine andere Person Ihren Platz übernimmt*."
+          fa: "لغو رایگان فقط تا ده روز پیش از آغاز دوره ممکن است؛ پس از آن باید کل هزینه را بپردازید، مگر آن‌که کس دیگری جای شما را بگیرد (*außer wenn eine andere Person Ihren Platz übernimmt*)."
+          de: "Weniger als zehn Tage vor Kursbeginn zahlt man alles, *außer wenn eine andere Person Ihren Platz übernimmt*."
+      - id: i4
+        type: multiple-choice
+        prompt: Wenn ein einzelner Kurstermin ausfällt, …
+        options:
+          - bekommen die Teilnehmenden Geld zurück.
+          - gibt es später einen Ersatztermin.
+          - findet der ganze Kurs nicht statt.
+        answer: gibt es später einen Ersatztermin.
+        explanation:
+          en: "A single cancelled session *wird nachgeholt*: it is made up later."
+          fa: "جلسه‌ای که برگزار نشود *wird nachgeholt*؛ یعنی بعداً جبران می‌شود."
+          de: "Ein Termin, der ausfällt, *wird nachgeholt*."
+
+hoeren:
+  # Teil 1: five short texts, each heard twice; per text a statement, then a question.
+  - texts:
+      - id: a
+        title: Auf dem Anrufbeantworter
+        speakers: [{ name: Frau Hoffmann, voice: kerstin }]
+        lines:
+          - speaker: Frau Hoffmann
+            text: Guten Tag, Herr Demir, hier ist Ulrike Hoffmann von der Sprachschule Wortwahl. Es geht um Ihren Deutschkurs am Donnerstagabend.
+          - speaker: Frau Hoffmann
+            text: Leider ist unser Raum im zweiten Stock diese Woche nicht frei, weil dort die Maler arbeiten. Der Kurs findet deshalb im Gemeindehaus gegenüber statt, zur gleichen Uhrzeit, also um halb sieben. Ab nächster Woche sind wir wieder in unserem normalen Raum.
+          - speaker: Frau Hoffmann
+            text: Bringen Sie bitte auch Ihr Arbeitsbuch mit, wir schreiben am Donnerstag einen kleinen Test. Vielen Dank und bis dann!
+      - id: b
+        title: Im Radio
+        speakers: [{ name: Sprecher, voice: thorsten }]
+        lines:
+          - speaker: Sprecher
+            text: Und jetzt ein Tipp für alle Naturfreunde. Am kommenden Sonntag ist im Naturpark Eichenwald Tag der offenen Tür. Von zehn bis siebzehn Uhr gibt es kostenlose Führungen. Dabei erfahren Sie, wie die Förster den Wald vor Trockenheit schützen.
+          - speaker: Sprecher
+            text: Für Kinder gibt es eine Rallye mit kleinen Preisen. Am Eingang gibt es nur wenige Parkplätze. Deshalb fahren ab dem Bahnhof Lindenau jede halbe Stunde Sonderbusse zum Park, und die Fahrt ist für alle Besucher gratis.
+      - id: c
+        title: Im Botanischen Garten
+        speakers: [{ name: Ansage, voice: kerstin }]
+        lines:
+          - speaker: Ansage
+            text: Liebe Besucherinnen und Besucher, in zwanzig Minuten beginnt im Tropenhaus unsere Führung „Pflanzen aus dem Regenwald“. Treffpunkt ist der Eingang des Tropenhauses. Die Führung dauert etwa vierzig Minuten.
+          - speaker: Ansage
+            text: Wir bitten Sie, im Tropenhaus keine Pflanzen zu berühren. Taschen und Rucksäcke können Sie kostenlos in den Schließfächern neben der Kasse lassen.
+      - id: d
+        title: Auf der Mailbox
+        speakers: [{ name: Jonas, voice: thorsten }]
+        lines:
+          - speaker: Jonas
+            text: Hallo Lea, hier ist Jonas. Du, wir wollten doch am Samstag zusammen für die Matheprüfung lernen. Bei mir geht es leider nicht, ich muss am Samstag im Café von meinem Onkel aushelfen.
+          - speaker: Jonas
+            text: Können wir uns stattdessen am Sonntagnachmittag treffen? Vielleicht in der Bibliothek, da ist es ruhiger als bei mir. Die ist sonntags ab dreizehn Uhr offen. Ruf mich doch heute Abend zurück, nach acht bin ich zu Hause.
+      - id: e
+        title: Im Radio
+        speakers: [{ name: Sprecherin, voice: kerstin }]
+        lines:
+          - speaker: Sprecherin
+            text: Eine Nachricht aus Neustadt. Die Stadtgärtnerei verschenkt am Samstag auf dem Marktplatz junge Obstbäume. Jeder Haushalt kann einen Baum mitnehmen. Bitte bringen Sie Ihren Personalausweis mit, denn die Bäume sind nur für Einwohner von Neustadt.
+          - speaker: Sprecherin
+            text: Mitarbeiter der Stadtgärtnerei erklären Ihnen, wie Sie den Baum richtig pflanzen. Die Aktion beginnt um neun Uhr. Im letzten Jahr waren alle Bäume schon nach zwei Stunden weg.
+    items:
+      - id: i1
+        type: richtig-falsch
+        prompt: Der Deutschkurs fällt diese Woche aus.
+        answer: false
+        explanation:
+          en: "The course takes place, only somewhere else: *im Gemeindehaus gegenüber*."
+          fa: "کلاس برگزار می‌شود، فقط در جای دیگری: *im Gemeindehaus gegenüber*."
+          de: "Der Kurs findet statt, aber *im Gemeindehaus gegenüber*."
+      - id: i2
+        type: multiple-choice
+        prompt: Was soll Herr Demir mitbringen?
+        options: [Seinen Ausweis., Das Geld für den Kurs., Sein Arbeitsbuch.]
+        answer: Sein Arbeitsbuch.
+        explanation:
+          en: "*Bringen Sie bitte auch Ihr Arbeitsbuch mit*: there is a short test on Thursday."
+          fa: "خانم *Hoffmann* می‌گوید *Bringen Sie bitte auch Ihr Arbeitsbuch mit*؛ چون پنجشنبه یک آزمون کوتاه دارند."
+          de: "Frau Hoffmann sagt: *Bringen Sie bitte auch Ihr Arbeitsbuch mit.*"
+      - id: i3
+        type: richtig-falsch
+        prompt: Die Führungen im Naturpark kosten nichts.
+        answer: true
+        explanation:
+          en: "The radio speaks of *kostenlose Führungen*: free guided tours."
+          fa: "رادیو از *kostenlose Führungen*، یعنی بازدیدهای رایگان با راهنما، خبر می‌دهد."
+          de: "Es gibt *kostenlose Führungen*."
+      - id: i4
+        type: multiple-choice
+        prompt: Wie kommen die Besucher am besten zum Naturpark?
+        options: [Mit einem Bus vom Bahnhof., Mit dem eigenen Auto., Mit dem Fahrrad.]
+        answer: Mit einem Bus vom Bahnhof.
+        explanation:
+          en: "There are few parking places, so free special buses run from the station every half hour."
+          fa: "جای پارک کم است، برای همین اتوبوس‌های ویژهٔ رایگان هر نیم ساعت از ایستگاه قطار به پارک می‌روند."
+          de: "Es gibt nur wenige Parkplätze. Deshalb fahren Sonderbusse vom Bahnhof zum Park."
+      - id: i5
+        type: richtig-falsch
+        prompt: Die Führung im Tropenhaus beginnt in vierzig Minuten.
+        answer: false
+        explanation:
+          en: "It begins *in zwanzig Minuten*; forty minutes is how long it lasts."
+          fa: "بازدید *in zwanzig Minuten*، یعنی بیست دقیقهٔ دیگر، آغاز می‌شود؛ چهل دقیقه مدت آن است."
+          de: "Sie beginnt *in zwanzig Minuten* und dauert vierzig Minuten."
+      - id: i6
+        type: multiple-choice
+        prompt: Was sollen die Besucher im Tropenhaus nicht tun?
+        options: [Fotos machen., Die Pflanzen anfassen., Etwas trinken.]
+        answer: Die Pflanzen anfassen.
+        explanation:
+          en: "*Wir bitten Sie, im Tropenhaus keine Pflanzen zu berühren.*"
+          fa: "در اعلان می‌گویند به گیاهان دست نزنید (*keine Pflanzen zu berühren*)."
+          de: "Man soll im Tropenhaus *keine Pflanzen berühren*."
+      - id: i7
+        type: richtig-falsch
+        prompt: Jonas kann am Samstag nicht mit Lea lernen.
+        answer: true
+        explanation:
+          en: "He has to help out in his uncle's café on Saturday: *bei mir geht es leider nicht*."
+          fa: "او شنبه باید در کافهٔ عمویش کمک کند: *bei mir geht es leider nicht*."
+          de: "Er sagt: *Bei mir geht es leider nicht.* Er muss im Café helfen."
+      - id: i8
+        type: multiple-choice
+        prompt: Wann soll Lea Jonas zurückrufen?
+        options: [Heute nach acht Uhr., Heute am Nachmittag., Am Sonntag um ein Uhr.]
+        answer: Heute nach acht Uhr.
+        explanation:
+          en: "*Ruf mich doch heute Abend zurück, nach acht bin ich zu Hause.*"
+          fa: "او می‌خواهد امشب با او تماس بگیرند و می‌گوید از ساعت هشت به بعد خانه است (*nach acht bin ich zu Hause*)."
+          de: "Er sagt: *Ruf mich doch heute Abend zurück, nach acht bin ich zu Hause.*"
+      - id: i9
+        type: richtig-falsch
+        prompt: Man kann so viele Bäume mitnehmen, wie man möchte.
+        answer: false
+        explanation:
+          en: "*Jeder Haushalt kann einen Baum mitnehmen*: one tree per household."
+          fa: "هر خانوار فقط یک درخت می‌گیرد (*Jeder Haushalt kann einen Baum mitnehmen*)."
+          de: "*Jeder Haushalt kann einen Baum mitnehmen*, nicht mehr."
+      - id: i10
+        type: multiple-choice
+        prompt: Wann kommt man am besten?
+        options: [Gegen Mittag., Gleich um neun Uhr., Am Nachmittag.]
+        answer: Gleich um neun Uhr.
+        explanation:
+          en: "It begins at nine, and last year all the trees were gone *nach zwei Stunden*."
+          fa: "پخش درخت‌ها ساعت نه آغاز می‌شود و پارسال همهٔ درخت‌ها *nach zwei Stunden*، یعنی پس از دو ساعت، تمام شده بودند."
+          de: "Die Aktion beginnt um neun, und letztes Jahr waren die Bäume *nach zwei Stunden* weg."
+
+  # Teil 2: one talk to an audience, heard once; five questions, a, b or c.
+  - texts:
+      - id: a
+        title: Eine Wanderung im Moor
+        speakers: [{ name: Herr Albers, voice: thorsten }]
+        lines:
+          - speaker: Herr Albers
+            text: Guten Morgen, liebe Gäste, und herzlich willkommen im Naturschutzgebiet Großes Moor! Mein Name ist Henning Albers. Ich arbeite hier seit zwölf Jahren als Ranger und begleite Sie heute auf unserer Wanderung.
+          - speaker: Herr Albers
+            text: Bevor wir losgehen, ein paar Worte zum Ablauf. Wir laufen ungefähr sechs Kilometer und sind gegen halb eins wieder hier am Besucherzentrum. Unterwegs machen wir eine Pause am Aussichtsturm. Von dort oben sieht man bei gutem Wetter das ganze Moor.
+          - speaker: Herr Albers
+            text: "Eine wichtige Bitte: Bleiben Sie immer auf den Holzwegen. Der Boden neben den Wegen sieht fest aus, ist es aber nicht. Außerdem wachsen dort seltene Pflanzen, die man mit einem einzigen Schritt kaputt machen kann."
+          - speaker: Herr Albers
+            text: Vielleicht fragen Sie sich, warum ein Moor so wichtig ist. Moore speichern sehr viel Wasser, und sie speichern Kohlendioxid, sogar mehr als ein Wald von der gleichen Größe. Früher hat man das Moor hier trockengelegt. Seit zwanzig Jahren bringen wir das Wasser langsam zurück.
+          - speaker: Herr Albers
+            text: Mit etwas Glück sehen wir heute Kraniche. Im Herbst machen hier jedes Jahr Tausende dieser großen Vögel Pause auf ihrem Weg nach Süden. Wenn wir welche sehen, bitte ich Sie, ganz leise zu sein. Deshalb müssen Hunde auch an der Leine bleiben.
+          - speaker: Herr Albers
+            text: Zum Schluss noch etwas Praktisches. Toiletten gibt es nur hier im Besucherzentrum, unterwegs leider nicht. Und wer nach der Wanderung Hunger hat, unser Café ist heute bis achtzehn Uhr geöffnet. So, wenn es keine Fragen gibt, gehen wir los!
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: Wo macht die Gruppe eine Pause?
+        options: [Im Besucherzentrum., Am Aussichtsturm., Im Café.]
+        answer: Am Aussichtsturm.
+        explanation:
+          en: "*Unterwegs machen wir eine Pause am Aussichtsturm.*"
+          fa: "راهنما می‌گوید در میانهٔ راه کنار برج دیدبانی استراحت می‌کنند (*eine Pause am Aussichtsturm*)."
+          de: "Er sagt: *Unterwegs machen wir eine Pause am Aussichtsturm.*"
+      - id: i2
+        type: multiple-choice
+        prompt: Warum sollen die Besucher auf den Holzwegen bleiben?
+        options:
+          - Weil man sonst seltene Pflanzen kaputt machen kann.
+          - Weil die Wege ganz neu sind.
+          - Weil neben den Wegen gefährliche Tiere leben.
+        answer: Weil man sonst seltene Pflanzen kaputt machen kann.
+        explanation:
+          en: "Next to the paths grow rare plants *die man mit einem einzigen Schritt kaputt machen kann*."
+          fa: "کنار راه‌ها گیاهان کمیابی می‌رویند که با یک قدم از بین می‌روند (*mit einem einzigen Schritt kaputt machen*)."
+          de: "Neben den Wegen wachsen seltene Pflanzen. Man kann sie *mit einem einzigen Schritt kaputt machen*."
+      - id: i3
+        type: multiple-choice
+        prompt: Was sagt Herr Albers über Moore?
+        options:
+          - Sie brauchen weniger Wasser als ein Wald.
+          - Man legt sie heute wieder trocken.
+          - Sie speichern mehr Kohlendioxid als ein gleich großer Wald.
+        answer: Sie speichern mehr Kohlendioxid als ein gleich großer Wald.
+        explanation:
+          en: "Moors store carbon dioxide, *sogar mehr als ein Wald von der gleichen Größe*."
+          fa: "به گفتهٔ او مرداب‌ها دی‌اکسید کربن ذخیره می‌کنند، حتی بیشتر از جنگلی هم‌اندازه (*mehr als ein Wald von der gleichen Größe*)."
+          de: "Moore speichern Kohlendioxid, *sogar mehr als ein Wald von der gleichen Größe*."
+      - id: i4
+        type: multiple-choice
+        prompt: Was sollen die Besucher tun, wenn sie Kraniche sehen?
+        options: [Leise sein., Fotos machen., Schnell weitergehen.]
+        answer: Leise sein.
+        explanation:
+          en: "*Wenn wir welche sehen, bitte ich Sie, ganz leise zu sein.*"
+          fa: "راهنما می‌خواهد که در آن هنگام کاملاً آرام باشند (*ganz leise zu sein*)."
+          de: "Er bittet die Gäste, *ganz leise zu sein*."
+      - id: i5
+        type: multiple-choice
+        prompt: Wo gibt es Toiletten?
+        options: [An mehreren Stellen auf dem Weg., Nur im Besucherzentrum., Am Aussichtsturm.]
+        answer: Nur im Besucherzentrum.
+        explanation:
+          en: "*Toiletten gibt es nur hier im Besucherzentrum, unterwegs leider nicht.*"
+          fa: "دستشویی فقط در مرکز بازدیدکنندگان است و در طول راه نیست (*nur hier im Besucherzentrum*)."
+          de: "Er sagt: *Toiletten gibt es nur hier im Besucherzentrum.*"
+
+  # Teil 3: one conversation of two people, heard once; seven statements.
+  - texts:
+      - id: a
+        title: Vor der Volkshochschule
+        speakers:
+          - { name: Lena, voice: kerstin }
+          - { name: Murat, voice: thorsten }
+        lines:
+          - speaker: Murat
+            text: Hallo Lena! Was machst du denn hier an der Volkshochschule?
+          - speaker: Lena
+            text: Hallo Murat! Ich komme gerade aus meinem Englischkurs. Und du?
+          - speaker: Murat
+            text: Ich mache einen Kurs in Buchhaltung. Mein Chef hat ihn mir empfohlen, und die Firma bezahlt ihn sogar.
+          - speaker: Lena
+            text: Toll! Ich bezahle meinen Kurs selbst, aber das ist in Ordnung. Ich brauche Englisch für meine Reise nach Kanada im Sommer.
+          - speaker: Murat
+            text: Kanada? Machst du dort Urlaub?
+          - speaker: Lena
+            text: Nicht nur. Ich arbeite drei Monate auf einer Farm, die Biogemüse anbaut. Dafür bekomme ich Essen und ein Zimmer, aber kein Geld.
+          - speaker: Murat
+            text: Spannend! Und wie läuft dein Kurs?
+          - speaker: Lena
+            text: Inzwischen ganz gut. Am Anfang habe ich kaum etwas verstanden, weil die Lehrerin nur Englisch spricht. Aber jetzt geht es schon viel besser.
+          - speaker: Murat
+            text: Bei mir ist es umgekehrt. Die ersten Wochen waren leicht, aber jetzt wird es richtig schwierig. Nächsten Monat schreiben wir die Abschlussprüfung.
+          - speaker: Lena
+            text: Lernst du allein dafür?
+          - speaker: Murat
+            text: Nein, zweimal pro Woche treffe ich mich mit zwei Leuten aus dem Kurs in der Stadtbibliothek. Allein würde ich das nicht schaffen.
+          - speaker: Lena
+            text: Gute Idee. Und hast du am Wochenende auch mal frei?
+          - speaker: Murat
+            text: Ja, am Samstag mache ich mit meinen Kindern bei der Vogelzählung mit.
+          - speaker: Lena
+            text: Bei der was?
+          - speaker: Murat
+            text: Bei der Vogelzählung. Das ist eine Aktion vom Naturschutzbund. Man beobachtet eine Stunde lang im Garten oder im Park die Vögel und schreibt dann im Internet, welche man gesehen hat. So wissen die Fachleute, wie viele Vögel es noch gibt.
+          - speaker: Lena
+            text: Und das kann jeder machen? Ich kenne doch kaum einen Vogel.
+          - speaker: Murat
+            text: Das macht nichts. Auf der Internetseite gibt es eine Liste mit Bildern. Ein Fernglas ist praktisch, aber man braucht keins.
+          - speaker: Lena
+            text: Vielleicht probiere ich das auch mal. Oh, da kommt schon mein Bus. Ich muss los!
+          - speaker: Murat
+            text: Tschüss, und viel Erfolg mit deinem Englisch!
+          - speaker: Lena
+            text: Danke, und dir viel Glück bei der Prüfung!
+    items:
+      - id: i1
+        type: richtig-falsch
+        prompt: Murat besucht einen Kurs, den seine Firma bezahlt.
+        answer: true
+        explanation:
+          en: "*Die Firma bezahlt ihn sogar*: his company even pays for the course."
+          fa: "او می‌گوید *Die Firma bezahlt ihn sogar*؛ یعنی شرکتش حتی هزینهٔ دوره را می‌پردازد."
+          de: "Murat sagt: *Die Firma bezahlt ihn sogar.*"
+      - id: i2
+        type: richtig-falsch
+        prompt: Lena braucht Englisch für ihre Arbeit in Deutschland.
+        answer: false
+        explanation:
+          en: "She needs English *für meine Reise nach Kanada*, for three months on a farm there."
+          fa: "او انگلیسی را برای سفرش به کانادا لازم دارد (*für meine Reise nach Kanada*)، برای سه ماه کار در یک مزرعه."
+          de: "Sie braucht Englisch *für meine Reise nach Kanada*."
+      - id: i3
+        type: richtig-falsch
+        prompt: Für die Arbeit auf der Farm bekommt Lena Geld.
+        answer: false
+        explanation:
+          en: "She gets food and a room, *aber kein Geld*."
+          fa: "او غذا و اتاق می‌گیرد، *aber kein Geld*؛ یعنی پولی نمی‌گیرد."
+          de: "Sie bekommt Essen und ein Zimmer, *aber kein Geld*."
+      - id: i4
+        type: richtig-falsch
+        prompt: Am Anfang hatte Lena Probleme, die Lehrerin zu verstehen.
+        answer: true
+        explanation:
+          en: "*Am Anfang habe ich kaum etwas verstanden*, because the teacher speaks only English."
+          fa: "او می‌گوید در آغاز تقریباً چیزی نمی‌فهمید (*kaum etwas verstanden*)، چون معلم فقط انگلیسی حرف می‌زند."
+          de: "Sie sagt: *Am Anfang habe ich kaum etwas verstanden.*"
+      - id: i5
+        type: richtig-falsch
+        prompt: Murat findet seinen Kurs jetzt leichter als am Anfang.
+        answer: false
+        explanation:
+          en: "The first weeks were easy, *aber jetzt wird es richtig schwierig*."
+          fa: "هفته‌های اول آسان بود، ولی حالا واقعاً دشوار شده است (*jetzt wird es richtig schwierig*)."
+          de: "Er sagt: *Aber jetzt wird es richtig schwierig.*"
+      - id: i6
+        type: richtig-falsch
+        prompt: Murat lernt zusammen mit anderen für die Prüfung.
+        answer: true
+        explanation:
+          en: "Twice a week he meets *mit zwei Leuten aus dem Kurs* in the library."
+          fa: "او هفته‌ای دو بار با دو نفر از هم‌کلاسی‌هایش (*mit zwei Leuten aus dem Kurs*) در کتابخانه درس می‌خواند."
+          de: "Er trifft sich zweimal pro Woche *mit zwei Leuten aus dem Kurs*."
+      - id: i7
+        type: richtig-falsch
+        prompt: Für die Vogelzählung braucht man ein Fernglas.
+        answer: false
+        explanation:
+          en: "*Ein Fernglas ist praktisch, aber man braucht keins.*"
+          fa: "به گفتهٔ *Murat* دوربین دوچشمی به کار می‌آید، ولی لازم نیست (*aber man braucht keins*)."
+          de: "Murat sagt: *Ein Fernglas ist praktisch, aber man braucht keins.*"
+
+  # Teil 4: one radio discussion of a moderator and two guests, heard twice; who says what?
+  - texts:
+      - id: a
+        title: Kindergarten im Wald – eine gute Idee?
+        speakers:
+          - { name: Moderatorin, voice: kerstin }
+          - { name: Herr Brenner, voice: thorsten }
+          - { name: Frau Seidel, voice: mls-5424 }
+        lines:
+          - speaker: Moderatorin
+            text: Herzlich willkommen zu unserer Sendung „Familie heute“. Immer mehr Eltern schicken ihre Kinder in einen Waldkindergarten. Dort sind die Kinder den ganzen Vormittag draußen, bei jedem Wetter. Ist das eine gute Idee?
+          - speaker: Moderatorin
+            text: Darüber spreche ich heute mit Jan Brenner. Er leitet seit acht Jahren einen Waldkindergarten bei Freiburg. Und mit Claudia Seidel. Sie ist Mutter von zwei Kindern und arbeitet als Grundschullehrerin. Herr Brenner, wie sieht ein ganz normaler Tag bei Ihnen aus?
+          - speaker: Herr Brenner
+            text: Wir treffen uns um acht Uhr an unserem Bauwagen am Waldrand. Dann frühstücken wir zusammen und gehen in den Wald. Spielzeug brauchen wir eigentlich keins. Die Kinder bauen mit Ästen und Steinen, sie beobachten Käfer und klettern auf Baumstämme. Dabei lernen sie ganz nebenbei sehr viel über die Natur.
+          - speaker: Moderatorin
+            text: Frau Seidel, Ihre Kinder waren nicht in einem Waldkindergarten. Warum nicht?
+          - speaker: Frau Seidel
+            text: Ehrlich gesagt hatte ich Angst, dass sie ständig krank sind. Im Winter bei minus fünf Grad stundenlang draußen, das konnte ich mir für ein dreijähriges Kind nicht vorstellen.
+          - speaker: Herr Brenner
+            text: Das hören wir oft. Aber unsere Erfahrung ist eine andere. Unsere Kinder sind sogar seltener erkältet als Kinder in anderen Kindergärten. In geschlossenen Räumen stecken sich die Kinder viel leichter gegenseitig an. Wichtig ist nur die richtige Kleidung.
+          - speaker: Moderatorin
+            text: Viele Eltern fragen sich auch, ob die Kinder im Wald gut auf die Schule vorbereitet werden.
+          - speaker: Frau Seidel
+            text: Genau das ist mein Punkt. Als Lehrerin merke ich, dass manche Kinder aus dem Waldkindergarten Schwierigkeiten haben, lange still zu sitzen. Und mit Stift und Papier haben sie oft weniger geübt.
+          - speaker: Herr Brenner
+            text: Da muss ich widersprechen. Im letzten Jahr vor der Schule malen und schreiben wir auch bei uns, im Bauwagen oder an einem Tisch im Wald. Und ich finde, die Kinder können sich sogar besser konzentrieren, weil sie sich vorher genug bewegt haben.
+          - speaker: Moderatorin
+            text: Ein Waldkindergarten hat meistens nur am Vormittag geöffnet. Was bedeutet das für Eltern, die arbeiten?
+          - speaker: Frau Seidel
+            text: Ich arbeite bis vierzehn Uhr, und viele Waldkindergärten schließen schon um halb eins. Ohne Oma in der Nähe geht das nicht.
+          - speaker: Herr Brenner
+            text: Wir sprechen gerade mit der Gemeinde über eine Betreuung am Nachmittag, zum Beispiel in der Grundschule nebenan. Dann könnten die Kinder dort zu Mittag essen und bis vier Uhr bleiben.
+          - speaker: Moderatorin
+            text: Zum Schluss, Frau Seidel, würden Sie heute anders entscheiden?
+          - speaker: Frau Seidel
+            text: Vielleicht. Ich finde, beides hat Vorteile. Wenn ich noch einmal entscheiden müsste, würde ich mir einen Waldkindergarten zumindest einmal ansehen.
+          - speaker: Moderatorin
+            text: Vielen Dank Ihnen beiden. Und Sie, liebe Hörerinnen und Hörer, schreiben Sie uns gern Ihre Erfahrungen.
+    items:
+      - id: i1
+        type: who-says
+        prompt: Waldkindergärten werden immer beliebter.
+        answer: Moderatorin
+        explanation:
+          en: "The presenter opens with *Immer mehr Eltern schicken ihre Kinder in einen Waldkindergarten.*"
+          fa: "مجری برنامه را با این جمله آغاز می‌کند: *Immer mehr Eltern schicken ihre Kinder in einen Waldkindergarten.*"
+          de: "Die Moderatorin sagt: *Immer mehr Eltern schicken ihre Kinder in einen Waldkindergarten.*"
+      - id: i2
+        type: who-says
+        prompt: Im Wald brauchen die Kinder kaum Spielzeug.
+        answer: Herr Brenner
+        explanation:
+          en: "*Spielzeug brauchen wir eigentlich keins*: the children build with branches and stones."
+          fa: "آقای *Brenner* می‌گوید اسباب‌بازی لازم ندارند (*Spielzeug brauchen wir eigentlich keins*)؛ بچه‌ها با شاخه و سنگ بازی می‌کنند."
+          de: "Herr Brenner sagt: *Spielzeug brauchen wir eigentlich keins.*"
+      - id: i3
+        type: who-says
+        prompt: Für kleine Kinder ist es im Winter zu kalt, um so lange draußen zu bleiben.
+        answer: Frau Seidel
+        explanation:
+          en: "She could not imagine hours outside at minus five degrees *für ein dreijähriges Kind*."
+          fa: "خانم *Seidel* نمی‌توانست ساعت‌ها ماندن در سرمای زیر صفر را برای بچه‌ای سه‌ساله (*für ein dreijähriges Kind*) تصور کند."
+          de: "Frau Seidel konnte sich stundenlang draußen bei minus fünf Grad *für ein dreijähriges Kind* nicht vorstellen."
+      - id: i4
+        type: who-says
+        prompt: Kinder stecken sich in Räumen leichter an als draußen.
+        answer: Herr Brenner
+        explanation:
+          en: "*In geschlossenen Räumen stecken sich die Kinder viel leichter gegenseitig an.*"
+          fa: "آقای *Brenner* می‌گوید بچه‌ها در فضای بسته خیلی آسان‌تر بیماری را به هم منتقل می‌کنند."
+          de: "Herr Brenner sagt: *In geschlossenen Räumen stecken sich die Kinder viel leichter gegenseitig an.*"
+      - id: i5
+        type: who-says
+        prompt: Manche Kinder aus dem Waldkindergarten können in der Schule nicht gut lange still sitzen.
+        answer: Frau Seidel
+        explanation:
+          en: "As a teacher she notices that some of these children *Schwierigkeiten haben, lange still zu sitzen*."
+          fa: "خانم *Seidel* در کلاس خودش می‌بیند که برخی از این بچه‌ها نمی‌توانند مدت زیادی آرام بنشینند (*lange still zu sitzen*)."
+          de: "Frau Seidel merkt als Lehrerin, dass manche Kinder *Schwierigkeiten haben, lange still zu sitzen*."
+      - id: i6
+        type: who-says
+        prompt: Wer sich vorher viel bewegt hat, kann sich besser konzentrieren.
+        answer: Herr Brenner
+        explanation:
+          en: "The children concentrate better, *weil sie sich vorher genug bewegt haben*."
+          fa: "به گفتهٔ آقای *Brenner* بچه‌ها بهتر تمرکز می‌کنند، چون پیش از آن به اندازهٔ کافی تحرک داشته‌اند (*genug bewegt*)."
+          de: "Herr Brenner sagt, die Kinder können sich besser konzentrieren, *weil sie sich vorher genug bewegt haben*."
+      - id: i7
+        type: who-says
+        prompt: Ohne Großeltern in der Nähe ist ein Waldkindergarten für Berufstätige schwierig.
+        answer: Frau Seidel
+        explanation:
+          en: "She works until two and says *Ohne Oma in der Nähe geht das nicht.*"
+          fa: "خانم *Seidel* تا ساعت دو بعدازظهر کار می‌کند و می‌گوید بدون مادربزرگی در همان نزدیکی نمی‌شود (*Ohne Oma in der Nähe geht das nicht*)."
+          de: "Frau Seidel sagt: *Ohne Oma in der Nähe geht das nicht.*"
+      - id: i8
+        type: who-says
+        prompt: Waldkindergärten und andere Kindergärten haben beide gute Seiten.
+        answer: Frau Seidel
+        explanation:
+          en: "At the end she says *Ich finde, beides hat Vorteile.*"
+          fa: "خانم *Seidel* در پایان می‌گوید هر دو مزیت‌هایی دارند (*beides hat Vorteile*)."
+          de: "Am Ende sagt Frau Seidel: *Ich finde, beides hat Vorteile.*"
+
+# Schreiben, Aufgabe 1 to 3, and Sprechen, Teil 1 to 3: each a task in the format of its part,
+# as a writing or speaking node holds it. An AI assistant grades them; they have no key and no review.
+schreiben:
+  - situation: >-
+      Sie besuchen seit einem Monat einen Abendkurs an der Volkshochschule. Ihr Freund Daniel
+      überlegt, ob er auch einen Kurs machen soll.
+    points:
+      - "Beschreiben Sie: Was lernen Sie in Ihrem Kurs?"
+      - "Begründen Sie: Warum haben Sie diesen Kurs gewählt?"
+      - Machen Sie Daniel einen Vorschlag für einen Kurs.
+  - situation: >-
+      Sie haben im Fernsehen eine Sendung zum Thema „Umweltschutz im Alltag“ gesehen.
+      Im Online-Gästebuch der Sendung lesen Sie diese Meinung:
+    opinion:
+      author: Karin
+      text: >-
+        Ich trenne seit Jahren meinen Müll, kaufe Obst und Gemüse aus der Region auf dem Markt und fahre mit dem
+        Fahrrad zur Arbeit. Aber ehrlich gesagt frage ich mich, was das bringt. Solange große Firmen
+        die Umwelt verschmutzen, ändert mein kleiner Beitrag nichts. Da muss die Politik handeln,
+        nicht ich.
+  - situation: >-
+      Sie haben sich an der Volkshochschule für einen Englischkurs angemeldet, der immer montags stattfindet
+      und nächste Woche beginnt. Leider haben sich Ihre Arbeitszeiten geändert, und Sie haben montags keine Zeit mehr.
+      Schreiben Sie an die Kursleiterin, Frau Krüger. Entschuldigen Sie sich höflich und fragen Sie,
+      ob Sie in einen anderen Kurs wechseln können.
+
+sprechen:
+  - situation: >-
+      Im Park in Ihrer Nähe liegt viel Müll. Sie möchten mit Ihrem Gesprächspartner oder Ihrer
+      Gesprächspartnerin am Wochenende eine Aktion organisieren, bei der Nachbarn zusammen den
+      Müll im Park sammeln.
+    points:
+      - Wann und wo treffen?
+      - Wie die Nachbarn informieren?
+      - Was mitbringen? (Säcke, Handschuhe …)
+      - Was nach der Aktion machen?
+  - topic: Sollte man auch im Alter noch etwas Neues lernen?
+  - topic: Sollen Städte mehr Bäume pflanzen, auch wenn dafür Parkplätze wegfallen?
+
+review:
+  - reviewer: Two independent AI agents (Claude Opus 5.5, blind; all 60 items, then
+      Lesen Teil 1 again after a fix to its text)
+    date: 2026-11-28
+    questions:
+      lesen-1/i1: f45537dd
+      lesen-1/i2: 8c4b90dc
+      lesen-1/i3: 8165db9f
+      lesen-1/i4: c0c483a0
+      lesen-1/i5: c663f85d
+      lesen-1/i6: ccabddcf
+      lesen-2/i1: 6af52461
+      lesen-2/i2: 28cec3f2
+      lesen-2/i3: 4c9d7945
+      lesen-2/i4: e628b271
+      lesen-2/i5: dcda2635
+      lesen-2/i6: c1c554c6
+      lesen-3/i1: 87a8a895
+      lesen-3/i2: 6e9aef58
+      lesen-3/i3: 55a5c234
+      lesen-3/i4: 3064c433
+      lesen-3/i5: 80d04309
+      lesen-3/i6: df5c9ea6
+      lesen-3/i7: "53195983"
+      lesen-4/i1: 2d39ca09
+      lesen-4/i2: f4fb6e91
+      lesen-4/i3: fbd98d61
+      lesen-4/i4: 925af9f9
+      lesen-4/i5: 889bf92f
+      lesen-4/i6: c4fb4adf
+      lesen-4/i7: a5b7820b
+      lesen-5/i1: cf06718b
+      lesen-5/i2: a34a6452
+      lesen-5/i3: 776014ba
+      lesen-5/i4: e412af58
+      hoeren-1/i1: c462086f
+      hoeren-1/i2: 96b936ec
+      hoeren-1/i3: 92bd7e7b
+      hoeren-1/i4: 7c186179
+      hoeren-1/i5: 676625c9
+      hoeren-1/i6: 2a79be0c
+      hoeren-1/i7: 56bd432a
+      hoeren-1/i8: a0a571c4
+      hoeren-1/i9: b9e8b7f0
+      hoeren-1/i10: "9007e581"
+      hoeren-2/i1: dc4c39d2
+      hoeren-2/i2: 449fbbe5
+      hoeren-2/i3: 458405aa
+      hoeren-2/i4: 7b239f7a
+      hoeren-2/i5: f0932343
+      hoeren-3/i1: 83dee34e
+      hoeren-3/i2: 00675ab8
+      hoeren-3/i3: 78c41eb5
+      hoeren-3/i4: e9067478
+      hoeren-3/i5: 1c5bb41a
+      hoeren-3/i6: 505da249
+      hoeren-3/i7: af17aacc
+      hoeren-4/i1: 4f4bc4ee
+      hoeren-4/i2: 4eae8dd6
+      hoeren-4/i3: ce804c19
+      hoeren-4/i4: 9bc0d1d0
+      hoeren-4/i5: 502b0574
+      hoeren-4/i6: bfa6531c
+      hoeren-4/i7: b99eebf6
+      hoeren-4/i8: be19d32b
