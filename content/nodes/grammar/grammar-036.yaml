@@ -288,8 +288,27 @@ questions:
       de: "Die Formen von *hätte*: *ich hätte*, *du hättest*, *wir hätten*, *ihr hättet*."
 
 review:
-  reviewer: two independent AI agents (fresh Claude Opus 5.5 subagents, blind
-    passes on the review sheet only; the second on q13 after it was rewritten;
-    not people)
-  date: 2026-11-28
-  pool: 9b5fa47b11048d41
+  - reviewer: two independent AI agents (fresh Claude Opus 5.5 subagents, blind
+      passes on the review sheet only; the second on q13 after it was rewritten;
+      not people)
+    date: 2026-11-28
+    questions:
+      q1: 52eab481
+      q2: 99eaa87e
+      q3: 359bd163
+      q4: 2d4f1544
+      q5: 2dc2abca
+      q6: a96a5f03
+      q7: 456fcd92
+      q8: 48c5a6c0
+      q9: b3a938c4
+      q10: 37edc9ac
+      q11: 7524cfbc
+      q12: 947285f5
+      q13: 3f24e3d6
+      q14: 64c5c212
+      q15: "37968e21"
+      q16: 709f5c45
+      q17: 9487fce3
+      q18: 0aaa31a0
+      q19: 188fa8c6

@@ -291,7 +291,27 @@ questions:
       de: "Jeder *da*-Satz nennt den Grund für seinen Hauptsatz: der kaputte Aufzug, der Durst, die Dunkelheit."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: d5c8e6d250692ded
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: e6637901
+      gap-2: d18510ea
+      gap-3: 97a04162
+      choice-1: cc5d703b
+      choice-2: f701e113
+      choice-3: b2da51b2
+      choice-4: 42c5dfc3
+      true-1: eb44238d
+      true-2: "94844489"
+      true-3: dba475d5
+      true-4: d6376350
+      true-5: 0e0c19c5
+      typed-gap-1: ac6ce44c
+      typed-gap-2: 042a1d03
+      typed-gap-3: d1b2cfc5
+      typed-gap-4: db392d4e
+      order-1: 91fdecc1
+      order-2: 4ebef7c1
+      order-3: bb63fe52
+      match-1: de3d4a17

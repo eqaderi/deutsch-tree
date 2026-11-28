@@ -297,7 +297,26 @@ questions:
       de: "*Alt* bekommt einen Umlaut, *hoch* verliert auch das *c*, *teuer* ein *e*. *Gut* und *viel* haben eigene Formen."
 
 review:
-  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, sheet only;
-    19 questions)
-  date: 2026-11-28
-  pool: 5db621f9654e6b25
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, sheet only;
+      19 questions)
+    date: 2026-11-28
+    questions:
+      gap-1: ee5ecd16
+      gap-2: 7f6aac7b
+      gap-3: 5ce82297
+      gap-4: cbd7187f
+      gap-5: a386ebf2
+      choice-1: d375a3f5
+      choice-2: d9635ead
+      choice-3: e69cb0db
+      true-1: 8ffa990f
+      true-2: ff484844
+      true-3: ec6b99d9
+      typed-gap-1: ee9678e0
+      typed-gap-2: 3992d7e1
+      typed-gap-3: 9c5583fe
+      typed-gap-4: 3dafe67e
+      typed-gap-5: 5515390a
+      error-1: 655dc024
+      error-2: 71cee22a
+      match-1: fd795b1d

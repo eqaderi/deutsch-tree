@@ -307,8 +307,28 @@ questions:
       de: "*Wegen* steht vor einem Nomen, *weil* vor einem Satz mit dem Verb am Ende, und nach *deshalb* kommt das Verb."
 
 review:
-  reviewer: "independent AI agents (two fresh subagents, review sheet only: the
-    whole pool, then the disputed question again after it was rewritten and its
-    key widened; not people)"
-  date: 2026-11-28
-  pool: 37a54ce4bf7d7231
+  - reviewer: "independent AI agents (two fresh subagents, review sheet only: the
+      whole pool, then the disputed question again after it was rewritten and
+      its key widened; not people)"
+    date: 2026-11-28
+    questions:
+      gap-1: a3ac2219
+      gap-2: a2abd979
+      gap-3: 2db04fe9
+      gap-4: 37cda075
+      gap-5: c1b6c45e
+      choice-1: 6c38d85a
+      choice-2: 0591ef7a
+      choice-3: cf04bb17
+      true-1: "226e7585"
+      true-2: 68ff532a
+      true-3: 049ea685
+      true-4: e34f4b8a
+      typed-gap-1: 786d4e32
+      typed-gap-2: fd7afeb0
+      typed-gap-3: 1dac8300
+      typed-gap-4: 82f54274
+      typed-1: 0d8d179b
+      error-1: 877d51ee
+      error-2: 733ade41
+      match-1: 0f384493

@@ -370,7 +370,29 @@ questions:
       de: "*Helfen* hat den Dativ: *dem* (maskulin), *der* (feminin) und *denen* (Plural)."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: 40c2f2078d05bf6d
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: d2dee5ca
+      gap-2: 211f245e
+      gap-3: 86ef787b
+      gap-4: 8f63202d
+      gap-5: 56ec08d9
+      choice-1: 6d54f8ba
+      choice-2: b1f7569b
+      choice-3: 0c9c6c40
+      true-1: b3c8584d
+      true-2: 1469a767
+      true-3: 75efd2a4
+      true-4: 74d5e2b4
+      typed-gap-1: 2434d3a7
+      typed-gap-2: e55e5f51
+      typed-gap-3: 83b15656
+      typed-gap-4: 4b30290e
+      error-1: 2271dfa3
+      error-2: a471a546
+      error-3: d8cb231e
+      order-1: f085fe6a
+      order-2: 61ce4b63
+      match-1: a5843b8f

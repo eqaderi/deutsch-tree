@@ -268,7 +268,24 @@ questions:
       de: "Das Gradwort hat keine Endung: *einen ziemlich großen Hund*."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: d28a9dd46fe9dd27
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: fadb6a2b
+      gap-2: cf5d6c09
+      gap-3: 1cc12b3e
+      choice-1: 5454f520
+      choice-2: e52692b9
+      choice-3: adcc5b0a
+      choice-4: 950374a7
+      true-1: 4ccf2096
+      true-2: db1d62c6
+      true-3: 9b4f14ed
+      true-4: 287a4fb1
+      true-5: d1528b3f
+      typed-gap-1: faf7d0a6
+      typed-gap-2: ef439a6d
+      typed-gap-3: 150a406c
+      typed-gap-4: 0b640f65
+      error-1: 02b6a3a8

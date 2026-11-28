@@ -221,6 +221,14 @@ practice:
           de: "*Normale Abnutzung, zum Beispiel ein stumpfes Sägeblatt, kostet Sie nichts.* Nur bei falscher Benutzung bezahlt man."
 
 review:
-  reviewer: An independent AI agent (Claude Opus 5.5, blind; both tasks, 8 items)
-  date: 2026-11-28
-  pool: fbb0410377f1db4c
+  - reviewer: An independent AI agent (Claude Opus 5.5, blind; both tasks, 8 items)
+    date: 2026-11-28
+    questions:
+      t1/i1: fa9f268e
+      t1/i2: 5e950a2c
+      t1/i3: 5fafb6cb
+      t1/i4: 3d2bef58
+      t2/i1: f3d01019
+      t2/i2: b68e3c53
+      t2/i3: "86507334"
+      t2/i4: 4e01adc1

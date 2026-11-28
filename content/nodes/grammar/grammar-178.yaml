@@ -366,7 +366,29 @@ questions:
       de: "Das Pronomen ist immer das Objekt von *kaufe*, also Akkusativ. Nur das Maskulinum ändert sich: *der Rock*, *den*."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: 3ac841bf66ce2016
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 0f92f9c9
+      gap-2: 01dff277
+      gap-3: fc48b729
+      gap-4: 3b2df909
+      gap-5: 7bf35e82
+      choice-1: 0fc72362
+      choice-2: 6ea6e2d9
+      choice-3: 230e69f1
+      true-1: 64d8c675
+      true-2: a71aa464
+      true-3: 24fdba1e
+      true-4: 6f5d3d40
+      typed-gap-1: 8ecfce4b
+      typed-gap-2: 74ace477
+      typed-gap-3: a67ff6f8
+      typed-gap-4: c4d07155
+      error-1: 815774f8
+      error-2: d4691319
+      error-3: 4aaff56b
+      order-1: 0594db78
+      order-2: 83f0ca55
+      match-1: db6c5ec4

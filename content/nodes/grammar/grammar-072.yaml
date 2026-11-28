@@ -322,8 +322,29 @@ questions:
       de: "Im Genitiv hat die n-Deklination *-n* oder *-en*. *Name* und *Herz* bekommen *-ns* und *-ens*."
 
 review:
-  reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
-    sheet only: every question, then the questions changed or disputed after the
-    first pass; not people)"
-  date: 2026-11-28
-  pool: 6580dec3b0168fc3
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: every question, then the questions changed or disputed after
+      the first pass; not people)"
+    date: 2026-11-28
+    questions:
+      gap-1: 7ded1b37
+      gap-2: b8e17782
+      gap-3: dd621fa4
+      gap-4: 57bf80e8
+      choice-1: 9cfeea9c
+      choice-2: 05932d04
+      choice-3: 40f73090
+      choice-4: c79d33c1
+      true-1: bdd44547
+      true-2: 77b47afd
+      true-3: 735896b9
+      true-4: a6115c31
+      typed-gap-1: 0c27848c
+      typed-gap-2: 922e27b7
+      typed-gap-3: c0d49b17
+      typed-1: 65ac65c1
+      typed-2: a729c9db
+      error-1: 92ffb2d3
+      error-2: 8368b96e
+      error-3: 274c582a
+      match-1: 5f251732

@@ -299,7 +299,28 @@ questions:
       de: "Die drei besonderen Formen: *gern – lieber*, *gut – besser*, *viel – mehr*."
 
 review:
-  reviewer: two independent AI agents (a second fresh agent re-answered the
-    changed or disputed questions)
-  date: 2026-11-28
-  pool: 3860d7833bb53cf0
+  - reviewer: two independent AI agents (a second fresh agent re-answered the
+      changed or disputed questions)
+    date: 2026-11-28
+    questions:
+      gap-1: d1802f37
+      gap-2: 90becce5
+      gap-3: 4d9dca6d
+      gap-4: 644fee55
+      gap-5: 702c299d
+      choice-1: 0ed7d645
+      choice-2: 6d5daf99
+      true-1: b93de1a9
+      true-2: 9d72b85c
+      true-3: ecaee136
+      true-4: bc192c32
+      true-5: 55ae1c90
+      typed-gap-1: ccb8623f
+      typed-gap-2: 91ba7ed5
+      typed-gap-3: 7f693f56
+      typed-gap-4: 7840ebc0
+      error-1: a00664c1
+      error-2: 55c1b54d
+      order-1: 5ad4f0a4
+      order-2: ac8bd225
+      match-1: a860025e

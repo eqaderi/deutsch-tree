@@ -303,8 +303,28 @@ questions:
       de: "*Obwohl* steht vor einem Satz mit dem Verb am Ende, *trotz* vor einem Nomen, und nach *trotzdem* kommt das Verb."
 
 review:
-  reviewer: "independent AI agents (two fresh subagents, review sheet only: the
-    whole pool, then the disputed question again after it was rewritten; not
-    people)"
-  date: 2026-11-28
-  pool: 9b2ede1767df6006
+  - reviewer: "independent AI agents (two fresh subagents, review sheet only: the
+      whole pool, then the disputed question again after it was rewritten; not
+      people)"
+    date: 2026-11-28
+    questions:
+      gap-1: 4d721eec
+      gap-2: 4b7a3904
+      gap-3: 1e385b62
+      gap-4: 6ba418c6
+      gap-5: 056b18a3
+      choice-1: 5df8cb79
+      choice-2: c0e86271
+      choice-3: 47a53a4d
+      true-1: 08f550ea
+      true-2: ddc0378a
+      true-3: 9063e74f
+      true-4: d2e862d7
+      typed-gap-1: 7fa0a518
+      typed-gap-2: 94888c22
+      typed-gap-3: 572c1e2b
+      typed-gap-4: d21ab69c
+      typed-1: e259fde6
+      error-1: c1477399
+      error-2: fa1eaae6
+      match-1: 7a5290df

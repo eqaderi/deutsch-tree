@@ -291,7 +291,26 @@ questions:
       de: "Ohne Artikel hat das Adjektiv die Endung vom Artikel: *der* → *-er*, *die* → *-e*, *das* → *-es*, *dem* → *-em*."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: b51ba5237947adb0
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 494f2cad
+      gap-2: 4e3a7170
+      gap-3: 2405fce5
+      gap-4: 3acc232c
+      gap-5: 0ce51c6f
+      choice-1: 9479835f
+      choice-2: 70c46900
+      choice-3: 09bad7b6
+      true-1: f262b368
+      true-2: "4e687562"
+      true-3: c4a61c19
+      typed-gap-1: 25552bdc
+      typed-gap-2: 24c81e4b
+      typed-gap-3: 6669506d
+      typed-gap-4: "922e3890"
+      typed-gap-5: fddc52ca
+      error-1: f7de1243
+      error-2: a1b0ac10
+      match-1: 54e9739c

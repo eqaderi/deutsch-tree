@@ -293,7 +293,28 @@ questions:
       de: "*Gibt* steht auf Position 2. Steht *es* nicht auf Position 1, kommt es direkt nach *gibt*."
 
 review:
-  reviewer: two independent AI agents (Claude, fresh blind subagents; the second
-    answered order-1 after it was rewritten; not a person)
-  date: 2026-11-28
-  pool: 48eeddab1c1d7a98
+  - reviewer: two independent AI agents (Claude, fresh blind subagents; the second
+      answered order-1 after it was rewritten; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 569e3e1e
+      gap-2: b78b183c
+      gap-3: 9175578d
+      gap-4: f74a4ba6
+      choice-1: 67ff147c
+      choice-2: 20643afb
+      choice-3: 8bf4b0be
+      choice-4: b6e7aeba
+      typed-gap-1: 5c461b25
+      typed-gap-2: 5190c869
+      typed-gap-3: ae755539
+      typed-gap-4: efeab5a8
+      typed-gap-5: b77bef43
+      true-1: af97961a
+      true-2: "7e206652"
+      true-3: 0e397e96
+      error-1: 8a732dd9
+      error-2: 4b7b4800
+      match-1: 2bab0764
+      order-1: efc14e05
+      order-2: 998c5cf0

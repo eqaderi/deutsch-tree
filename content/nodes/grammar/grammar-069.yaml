@@ -271,8 +271,27 @@ questions:
       de: "*Von* + Dativ: *vom Vater* (*von dem*), *von der Mutter* und im Plural *von den Eltern*."
 
 review:
-  reviewer: two independent AI agents (Claude Opus 5.5 subagents, blind passes on
-    the review sheet only; a second fresh agent re-answered the changed
-    questions; not a person)
-  date: 2026-11-28
-  pool: 03ff2bf9ffc7f4ce
+  - reviewer: two independent AI agents (Claude Opus 5.5 subagents, blind passes on
+      the review sheet only; a second fresh agent re-answered the changed
+      questions; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: c02e47e5
+      gap-2: 197593ac
+      gap-3: 2882ccd6
+      gap-4: 0c258582
+      choice-1: 1b51ec0c
+      choice-2: 4cbf7b43
+      choice-3: 5d19f747
+      true-1: ddb18772
+      true-2: 4943d8ce
+      true-3: 74e3f8f3
+      true-4: 90d47bbf
+      typed-gap-1: e387c80b
+      typed-gap-2: d1b919ab
+      typed-gap-3: d8c32622
+      typed-1: 5c8346bd
+      typed-2: 173b460c
+      error-1: d535297c
+      error-2: 73d056ba
+      match-1: 0099f972

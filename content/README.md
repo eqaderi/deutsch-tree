@@ -994,7 +994,11 @@ with `--only` and the ids that step 3 named.
 
 A published node needs a `review:` record. `pnpm content:check` fails without
 one, and again when a question or its answer changes later (explanations may
-change freely). A command writes the record, never a hand:
+change freely). The record is a list of rounds, one per review: who answered,
+when, and a fingerprint of each question that round answered, as it was then.
+A question is reviewed while some round holds its fingerprint as the question
+is now; the check names every question that no round covers, with the
+`--only` list to review it. A command writes the record, never a hand:
 
 1. `pnpm review:pool <id> --out /tmp/<id>.json` writes the review sheet: the
    pool without answers and explanations. The options of a choice stand in
@@ -1006,11 +1010,22 @@ change freely). A command writes the record, never a hand:
    agent: a fresh subagent told to read nothing else). The reviewer fills in
    each `answer`, and an `objection` where a question is flawed.
 3. `pnpm review:record <id> --answers /tmp/<id>.json --reviewer "<who>"` lists
-   every disagreement, or stores the record. Name the reviewer honestly: a
-   person, or "an independent AI agent".
+   every disagreement, or adds a round with the questions on the sheets. Name
+   the reviewer honestly: a person, or "an independent AI agent". A question
+   that is on no sheet needs an earlier round that still covers it; a round
+   keeps only the questions that no later round answered again.
 4. Settle each disagreement by fixing the question or the key, then repeat
    step 3. A changed or disputed question needs a fresh reviewer: `--only q3`
    in step 1, then add that second file with another `--answers`.
+
+After a change to a reviewed node, review only what changed: step 1 with the
+`--only` list that `pnpm content:check` names, then step 3 with that sheet
+alone. The earlier rounds stand for the questions that did not change.
+
+A record in the old form (`reviewer`, `date` and one `pool` fingerprint) is
+turned into a round by `pnpm review:migrate`: a round over every question
+where the old fingerprint still fits the pool, and one that covers nothing
+where it does not, so that such a node still needs its new review.
 
 For an exam part the review covers the texts too. Changing a text after the
 review, like changing an item or its key, means a new review; every item of
@@ -1108,8 +1123,9 @@ A key that the schema does not know is an error, so a misspelt key is caught.
   plural on a word that is no noun; a definition that uses the word itself;
   two words with the same meaning or definition that do not accept each
   other; a `tooCloseTo` that is not a word of the node.
-- A published node with no review record, or whose questions, answers or
-  task texts changed after its review. A `coming-soon` node needs none, and
+- A published node with no review record, or with a question that no round
+  of its record covers as it is now (its question, answer or task texts
+  changed after the review, or it is new). A `coming-soon` node needs none, and
   neither does a writing or speaking node.
 - German of a published node that is spoken (an example, a word) without its
   audio file in `content/audio/`, and spoken German with a number that is not

@@ -274,7 +274,26 @@ questions:
       de: "Jeder *weil*-Satz nennt den Grund und antwortet auf *Warum?*: Durst beim Wasser, Hunger beim Essen, müde beim Bett."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: b09fdc120f08b979
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: c2b09454
+      gap-2: 6891c15d
+      choice-1: 8c26488d
+      choice-2: caa7a51f
+      choice-3: aad986c7
+      choice-4: 4771333f
+      true-1: 1e6650c6
+      true-2: 8eb9a4d2
+      true-3: 5bdfec9c
+      true-4: bbbf7d5c
+      true-5: 8ed3e296
+      true-6: 391b502f
+      typed-gap-1: "20276e56"
+      typed-gap-2: f8474392
+      typed-gap-3: eae4963c
+      order-1: b00ef792
+      order-2: db717445
+      order-3: 476be2f8
+      match-1: c314dba8

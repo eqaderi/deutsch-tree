@@ -289,7 +289,27 @@ questions:
       de: "Die Formen im Akkusativ: *mich*, *dich*, *ihn*, *uns*, *euch*."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: 6a58dff36519fc38
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: d149a5f5
+      gap-2: 1743e2df
+      gap-3: 9fada2b7
+      gap-4: ac90022f
+      gap-5: 54ffe673
+      choice-1: 21503b44
+      choice-2: 447a6a88
+      choice-3: 72e0a0da
+      true-1: 06b8dd71
+      true-2: 72d6faf0
+      true-3: 8265ef53
+      true-4: 4b35a964
+      typed-gap-1: a4844835
+      typed-gap-2: b83d6eac
+      typed-gap-3: b2d5a61d
+      typed-gap-4: 35b3ecdd
+      typed-1: 0c27da2e
+      error-1: 68efc6be
+      error-2: 27f92076
+      match-1: 7ac6a68f

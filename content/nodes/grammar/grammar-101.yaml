@@ -341,7 +341,29 @@ questions:
       de: "*Sich beeilen* hat kein anderes Objekt (*mich*, *dich*). *Sich etwas merken* hat eins, darum Dativ (*mir*, *dir*)."
 
 review:
-  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
-    on the review sheet only; not a person)
-  date: 2026-11-28
-  pool: fd43cdff1092eed6
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
+      on the review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 6d7370fe
+      gap-2: 71cb2106
+      gap-3: e4595d79
+      gap-4: 1ab85b93
+      gap-5: b5fa426b
+      choice-1: edab8ff5
+      choice-2: adc433f3
+      choice-3: 2de7030c
+      true-1: e0645049
+      true-2: 8aeb7adb
+      true-3: 35d25511
+      true-4: 45c0c2db
+      typed-gap-1: 0d100ab7
+      typed-gap-2: 7adb4c80
+      typed-gap-3: d8402575
+      typed-gap-4: "46178239"
+      typed-gap-5: 6b96f9dd
+      error-1: "01080698"
+      error-2: 85a3d52c
+      order-1: ea9061bf
+      order-2: 8b9db02f
+      match-1: 27d0ccf0

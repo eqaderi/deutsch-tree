@@ -307,7 +307,27 @@ questions:
       de: "Die Endung hängt vom Wort davor ab, wie beim Adjektiv: *-er* nach *ein*, *-e* nach *eine* und nach *viele*."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: 9c3e0e522a343eb2
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 088f0b25
+      gap-2: a72357a0
+      gap-3: 37f6076f
+      gap-4: "14935283"
+      gap-5: 848f1122
+      choice-1: 5df3e9ac
+      choice-2: 3eb5a7ab
+      choice-3: a08cb065
+      true-1: fd9e511c
+      true-2: 22f23147
+      true-3: 95359a73
+      true-4: 06cb8efb
+      typed-gap-1: c6ebd18e
+      typed-gap-2: c4a37149
+      typed-gap-3: 0ccb62ab
+      typed-gap-4: d0894293
+      typed-1: 0879f672
+      error-1: 5c030a94
+      error-2: 401a0693
+      match-1: e371da56
