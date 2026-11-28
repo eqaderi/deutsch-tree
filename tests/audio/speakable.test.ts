@@ -235,10 +235,23 @@ test.each([
   ['die Distanz', 'die Diss-tanz'],
   ['auf dem Gehsteig in der Einbahnstraße', 'auf dem Geh-steig in der Einbahn-straße'],
   ['Der Fußgänger geht in die Fußgängerzone.', 'Der Fuhs-gänger geht in die Fuhs-gängerzone.'],
+  // #110: an abbreviation read as a diphthong, and a stress on the wrong syllable.
+  ['Polen ist in der EU.', 'Polen ist in der E U.'],
+  ['die EU', 'die E U'],
+  ['In meinem Kurs sind drei Ukrainer.', 'In meinem Kurs sind drei Ukra-ihner.'],
   // #107: the voice stresses the last syllable of vergeblich.
   ['Wir haben vergeblich auf den Bus gewartet.', 'Wir haben verrgeeplich auf den Bus gewartet.'],
   // #111: "Abschieds" read as "ab-skids".
   ['Wir planen eine Abschiedsparty.', 'Wir planen eine Abschieds-Party.'],
+  // #120: "Westend" read as "Westen-t", "Toaster" with two vowels, "Kapitän" stressed on "Ka".
+  ['Ich wohne im Westend.', 'Ich wohne im West-end.'],
+  ['Der Toaster ist kaputt.', 'Der Tohster ist kaputt.'],
+  ['Hier spricht Ihr Kapitän.', 'Hier spricht Ihr Kappi-tän.'],
+  // #124: "st" and "sp" inside a compound read without "sch", "nsh" read as "nsch", "Fuß" read short.
+  ['Die Ringstraße ist gesperrt.', 'Die Ring-straße ist gesperrt.'],
+  ['Die Stadtsparkasse spendet.', 'Die Stadt-sparkasse spendet.'],
+  ['unser Vereinsheim', 'unser Vereins-heim'],
+  ['im Fußballverein', 'im Fuhsball-verein'],
 ])('a word the voice misreads in "%s" is respelt for the voice', (written, spoken) => {
   expect(speakable(written)).toBe(spoken)
 })
@@ -273,6 +286,9 @@ test.each([
   ['ca.', 'circa'],
   ['Die Fahrt dauert ca. zwei Stunden.', 'Die Fahrt dauert circa zwei Stunden.'],
   ['Es kostet ca. 10 Euro.', 'Es kostet circa zehn Euro.'],
+  // #113: "o.k." comes out as "o-ka", [oːkˈɑː].
+  ['o.k.', 'o-keh'],
+  ['Ist es o.k., wenn ich das Fenster aufmache?', 'Ist es o-keh, wenn ich das Fenster aufmache?'],
 ])('the abbreviation in "%s" is spoken as its words', (written, spoken) => {
   expect(speakable(written)).toBe(spoken)
 })
