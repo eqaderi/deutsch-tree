@@ -243,6 +243,10 @@ test.each([
   ['Wir haben vergeblich auf den Bus gewartet.', 'Wir haben verrgeeplich auf den Bus gewartet.'],
   // #111: "Abschieds" read as "ab-skids".
   ['Wir planen eine Abschiedsparty.', 'Wir planen eine Abschieds-Party.'],
+  // #123: English loanwords read as German, and a long e in "-erinnen".
+  ['Ich rufe bei der Hotline an.', 'Ich rufe bei der Hottlein an.'],
+  ['Ich habe ein Abo beim Streamingdienst.', 'Ich habe ein Abo beim Striemingdienst.'],
+  ['Alle Mitarbeiterinnen sind im Gespräch.', 'Alle Mitarbeiterrinnen sind im Gespräch.'],
 ])('a word the voice misreads in "%s" is respelt for the voice', (written, spoken) => {
   expect(speakable(written)).toBe(spoken)
 })

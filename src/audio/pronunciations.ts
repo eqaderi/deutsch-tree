@@ -205,4 +205,10 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   vergeblich: 'verrgeeplich',
   // #111: read as [ɐbskˈɪdspɑːti], "ab-skids"; the hyphen gives [ˈapʃˌiːtspˈɑːti].
   Abschiedsparty: 'Abschieds-Party',
+  // #123: English loanwords read as German: "Hotline" as [hɔtlˈiːnə], "Streaming" as [ʃtrˈeːamɪŋ];
+  // the spellings give [hˈɔtlaɪn] and [ʃtrˈiːmɪŋ]. The "-erinnen" of "Mitarbeiterinnen" is read
+  // [eːrɪnən]; the double r gives [ɜrɪnən]. Whisper hears all three right in Kerstin's voice.
+  Hotline: 'Hottlein',
+  Streamingdienst: 'Striemingdienst',
+  Mitarbeiterinnen: 'Mitarbeiterrinnen',
 }
