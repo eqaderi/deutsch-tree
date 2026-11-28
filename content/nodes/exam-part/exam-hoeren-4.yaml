@@ -1,13 +1,313 @@
 # Exam-part list: docs/approvals/phrase-and-exam-part-nodes.md. The file format is described in content/README.md.
+# Goethe-Zertifikat B1, Hören, Teil 4. The format follows the exam; the discussions and the items of both tasks are original.
+# Each line is heard in the voice of its speaker: Thorsten for the man, Kerstin for one woman, mls-5424 for the other.
+# Published after a blind review (the review record at the end). A change to a line or an item
+# needs a new review: content/README.md, "Review before publishing".
 id: exam-hoeren-4
 kind: exam-part
 level: B1
 chapter: b1-exam-hoeren
 order: 4
-status: coming-soon
+status: published
 module: hoeren
 part: 4
 title:
   en: "*Hören Teil 4*: a radio discussion, who says what?"
   fa: "*Hören Teil 4*: بحث رادیویی، چه کسی چه می‌گوید؟"
   de: "Hören Teil 4: eine Diskussion im Radio, wer sagt was?"
+
+explanations:
+  en:
+    task: >
+      You hear a discussion on the radio: a moderator and two guests talk
+      about a question of everyday life. You hear it twice. Before it starts
+      you have 60 seconds to read eight statements. For each statement you
+      decide who says it: the moderator or one of the two guests. A sentence
+      before the statements names the show, the guests and the question.
+      The exam begins with one solved example, numbered 0.
+    scoring: >
+      Each right answer is one point; a wrong or empty answer loses nothing.
+      All of *Hören*, with its four parts, has 30 points, which are turned
+      into a result out of 100, and 60 passes. This part is 8 of the 30
+      points. The recording sets the pace; all four parts take about 40
+      minutes. In this app the part counts as done when all eight answers
+      of one practice task are right.
+    approach:
+      - "Use the 60 seconds to read the eight statements. Ask for each one: is it for or against, and which guest would think that?"
+      - "At the start the moderator introduces the guests: what they do, what they have lived through. Note each name with its voice and its view; the rest of the discussion follows from that."
+      - "The statements usually come in the order of the discussion, and they say in other words what a speaker says. Listen for the meaning, not for one word."
+      - "Both guests talk about the same things, often in turn. Listen to the end of what each says: a guest may agree with the other at first and then add a view of their own."
+      - "The moderator asks the questions, but sometimes says one of the statements too: a claim, or what listeners have written in. A question is not a statement."
+      - "In the first listening, mark what you are sure of. In the second, listen for the statements still open and check the others. Play the discussion here only twice too."
+  fa:
+    task: >
+      بحثی رادیویی می‌شنوید: یک مجری و دو مهمان دربارهٔ پرسشی از زندگی روزمره
+      گفت‌وگو می‌کنند. بحث دو بار پخش می‌شود. پیش از آغاز آن ۶۰ ثانیه فرصت
+      دارید تا هشت جمله را بخوانید. سپس برای هر جمله تعیین می‌کنید که چه کسی
+      آن را می‌گوید: مجری یا یکی از دو مهمان. جمله‌ای پیش از این هشت جمله نام
+      برنامه، مهمان‌ها و موضوع بحث را می‌گوید. امتحان با یک نمونهٔ حل‌شده با
+      شمارهٔ صفر آغاز می‌شود.
+    scoring: >
+      هر پاسخ درست یک امتیاز دارد و پاسخ نادرست یا خالی امتیازی کم نمی‌کند.
+      کل مهارت *Hören* با چهار بخشش ۳۰ امتیاز دارد که به نمره‌ای از ۱۰۰ تبدیل
+      می‌شود؛ نمرهٔ قبولی ۶۰ است. سهم این بخش ۸ امتیاز از این ۳۰ امتیاز است.
+      فایل صوتی سرعت را تعیین می‌کند و هر چهار بخش روی هم حدود ۴۰ دقیقه طول
+      می‌کشد. در این برنامه، این بخش وقتی تمام‌شده به شمار می‌آید که در یک
+      تمرین هر هشت پاسخ درست باشد.
+    approach:
+      - "از آن ۶۰ ثانیه برای خواندن هشت جمله استفاده کنید و برای هر کدام بپرسید: موافق است یا مخالف، و کدام مهمان چنین فکری دارد؟"
+      - "در آغاز، مجری مهمان‌ها را معرفی می‌کند: چه کاره‌اند و چه تجربه‌ای دارند. نام هر کدام را با صدا و دیدگاهش به خاطر بسپارید؛ بقیهٔ بحث از همین‌جا روشن می‌شود."
+      - "جمله‌ها معمولاً به ترتیب بحث می‌آیند و حرف گوینده را با واژه‌های دیگری بیان می‌کنند. به معنا گوش کنید، نه به تک‌واژه‌ها."
+      - "هر دو مهمان دربارهٔ موضوع‌های یکسانی حرف می‌زنند، اغلب به نوبت. حرف هر کدام را تا پایان بشنوید: مهمانی ممکن است نخست با دیگری موافقت کند و سپس دیدگاه خودش را بیفزاید."
+      - "مجری پرسش‌ها را می‌پرسد، اما گاهی یکی از جمله‌ها را هم خودش می‌گوید: ادعایی، یا آنچه شنوندگان نوشته‌اند. پرسش او جملهٔ مورد نظر نیست."
+      - "بار نخست، آنچه را مطمئن هستید علامت بزنید. بار دوم، به جمله‌های باقی‌مانده گوش کنید و بقیه را بررسی کنید. این‌جا هم بحث را فقط دو بار پخش کنید."
+  de:
+    task: >
+      Du hörst eine Diskussion im Radio. Ein Moderator oder eine Moderatorin
+      und zwei Gäste sprechen über eine Frage aus dem Alltag. Du hörst die
+      Diskussion zweimal. Vorher hast du 60 Sekunden Zeit. Dann liest du acht
+      Sätze. Bei jedem Satz entscheidest du: Wer sagt das? Die Person, die
+      moderiert, oder einer von den zwei Gästen? Ein Satz vor den Aufgaben
+      sagt dir: Wie heißt die Sendung, wer sind die Gäste, und was ist das
+      Thema? In der Prüfung gibt es zuerst ein Beispiel mit der Nummer 0. Es
+      ist schon gelöst.
+    scoring: >
+      Jede richtige Antwort gibt einen Punkt. Für eine falsche Antwort
+      verlierst du keinen Punkt. Das ganze Modul *Hören* hat 30 Punkte.
+      Daraus macht die Prüfung ein Ergebnis von 0 bis 100. Mit 60 hast du
+      bestanden. Dieser Teil hat 8 von den 30 Punkten. Die Aufnahme bestimmt
+      das Tempo. Alle vier Teile dauern zusammen etwa 40 Minuten. In dieser
+      App ist der Teil fertig, wenn in einer Übung alle acht Antworten
+      richtig sind.
+    approach:
+      - "Lies in den 60 Sekunden die acht Sätze. Frag dich bei jedem Satz: Ist das dafür oder dagegen? Welcher Gast denkt so?"
+      - "Am Anfang stellt die Moderation die Gäste vor: Was machen sie? Was haben sie erlebt? Merk dir jeden Namen mit seiner Stimme und seiner Meinung."
+      - "Die Sätze kommen meistens in der Reihenfolge von der Diskussion. Sie sagen mit anderen Worten, was eine Person sagt. Hör auf die Bedeutung, nicht auf ein Wort."
+      - "Beide Gäste sprechen über die gleichen Dinge, oft nacheinander. Hör jeder Person bis zum Ende zu. Manchmal sagt ein Gast zuerst *Das stimmt* und dann seine eigene Meinung."
+      - "Die Moderation stellt die Fragen. Manchmal sagt sie aber auch einen von den Sätzen, zum Beispiel was Hörer geschrieben haben. Eine Frage ist kein Satz aus den Aufgaben."
+      - "Beim ersten Hören: Kreuz an, was du sicher weißt. Beim zweiten Hören: Achte auf die anderen Sätze und prüf deine Antworten. Spiel die Diskussion auch hier nur zweimal ab."
+
+practice:
+  - id: t1
+    texts:
+      - id: a
+        title: In der Sendung „Thema am Mittag“ spricht die Moderatorin mit der Köchin Paula Sommer und mit Murat Demir über die Frage „Jeden Tag frisch kochen, muss das sein?“.
+        speakers:
+          - { name: Moderatorin, voice: mls-5424 }
+          - { name: Paula Sommer, voice: kerstin }
+          - { name: Murat Demir, voice: thorsten }
+        lines:
+          - speaker: Moderatorin
+            text: Herzlich willkommen zu „Thema am Mittag“! Heute geht es ums Essen, genauer gesagt um die Frage, ob man jeden Tag frisch kochen muss. Bei mir im Studio sind Paula Sommer, sie ist Köchin und schreibt Kochbücher, und Murat Demir. Er kocht, wie er selbst sagt, fast nie. Frau Sommer, kochen Sie denn jeden Tag?
+          - speaker: Paula Sommer
+            text: Ehrlich gesagt, nein. Ich koche ja beruflich den ganzen Tag, und abends habe ich oft keine Lust mehr. Dann mache ich mir ein Brot mit Käse und einen Salat, und das ist völlig in Ordnung. Frisch essen heißt für mich nicht, dass man jeden Tag stundenlang in der Küche stehen muss.
+          - speaker: Murat Demir
+            text: Das beruhigt mich! Ich lebe allein, und für eine Person zu kochen, macht mir einfach keinen Spaß. Man kauft ein, schneidet eine halbe Stunde Gemüse, isst in zehn Minuten, und dann muss man auch noch abwaschen.
+          - speaker: Moderatorin
+            text: Viele Hörerinnen und Hörer haben uns geschrieben, dass Kochen zu teuer ist. Ist das so, Herr Demir?
+          - speaker: Murat Demir
+            text: Für mich schon. Wenn ich für ein Rezept fünf verschiedene Sachen kaufe, brauche ich am Ende nur die Hälfte davon. Den Rest werfe ich nach einer Woche weg. Da ist eine Pizza vom Lieferdienst fast billiger.
+          - speaker: Paula Sommer
+            text: Da muss ich widersprechen. Eine Pizza vom Lieferdienst kostet schnell zwölf Euro. Dafür kann man drei, vier Tage gut essen, wenn man ein bisschen plant. Ich koche zum Beispiel am Sonntag einen großen Topf Gemüsesuppe, und davon esse ich bis Mittwoch.
+          - speaker: Moderatorin
+            text: Bis Mittwoch dieselbe Suppe? Also, ich stelle mir das ziemlich langweilig vor.
+          - speaker: Paula Sommer
+            text: Nicht, wenn man ein bisschen kreativ ist. Am Montag esse ich die Suppe einfach so, am Dienstag mit Reis, und am Mittwoch mache ich daraus eine Soße für Nudeln.
+          - speaker: Murat Demir
+            text: Das klingt gut, aber dafür braucht man Erfahrung. Aus einer Suppe drei verschiedene Essen machen, das kann ich nicht. Bei uns zu Hause hat immer meine Mutter gekocht, und ich habe nie zugeschaut.
+          - speaker: Moderatorin
+            text: Aber man kann es doch auch später noch lernen, oder?
+          - speaker: Paula Sommer
+            text: Natürlich! Ich empfehle immer, mit drei einfachen Gerichten anzufangen, die man gern isst. Wenn die gut klappen, kommt das nächste. Und am besten kocht man am Anfang zusammen mit anderen. Dann macht es mehr Spaß, und man lernt voneinander.
+          - speaker: Murat Demir
+            text: Zusammen kochen, das habe ich tatsächlich schon gemacht, und das war ein schöner Abend. Aber unter der Woche, nach einem langen Tag, will ich einfach nur schnell etwas essen.
+          - speaker: Moderatorin
+            text: Ist Essen vom Lieferdienst denn wirklich so ungesund, wie viele sagen?
+          - speaker: Murat Demir
+            text: Das muss es nicht sein. Ich bestelle inzwischen oft bei einem Lieferdienst, der nur Salate und Gemüsegerichte bringt. Das ist gesund und geht schnell.
+          - speaker: Paula Sommer
+            text: Das ist sicher besser als Pizza. Trotzdem, wenn ich selbst koche, weiß ich genau, wie viel Fett und Salz im Essen ist. Vielleicht probieren Sie meine Idee mit der Suppe ja einmal aus, Herr Demir.
+          - speaker: Murat Demir
+            text: Vielleicht am Sonntag. Versprechen kann ich aber nichts!
+          - speaker: Moderatorin
+            text: Na, das ist doch ein schönes Ende. Vielen Dank Ihnen beiden!
+    items:
+      - id: i1
+        type: who-says
+        prompt: Wer sich frisch ernährt, muss nicht jeden Tag lange kochen.
+        answer: Paula Sommer
+        explanation:
+          en: "Paula Sommer: *Frisch essen heißt für mich nicht, dass man jeden Tag stundenlang in der Küche stehen muss.*"
+          fa: "*Paula Sommer* می‌گوید: *Frisch essen heißt für mich nicht, dass man jeden Tag stundenlang in der Küche stehen muss.*"
+          de: "Paula Sommer sagt: *Frisch essen heißt für mich nicht, dass man jeden Tag stundenlang in der Küche stehen muss.*"
+      - id: i2
+        type: who-says
+        prompt: Nur für sich selbst zu kochen, macht keine Freude.
+        answer: Murat Demir
+        explanation:
+          en: "Murat Demir lives alone: *für eine Person zu kochen, macht mir einfach keinen Spaß*."
+          fa: "*Murat Demir* تنها زندگی می‌کند و می‌گوید: *für eine Person zu kochen, macht mir einfach keinen Spaß*."
+          de: "Murat Demir lebt allein: *Für eine Person zu kochen, macht mir einfach keinen Spaß.*"
+      - id: i3
+        type: who-says
+        prompt: Beim Kochen bleiben oft Lebensmittel übrig, die man am Ende wegwirft.
+        answer: Murat Demir
+        explanation:
+          en: "Murat Demir uses only half of what he buys: *Den Rest werfe ich nach einer Woche weg.*"
+          fa: "*Murat Demir* فقط نیمی از آنچه می‌خرد را مصرف می‌کند: *Den Rest werfe ich nach einer Woche weg.*"
+          de: "Murat Demir braucht nur die Hälfte: *Den Rest werfe ich nach einer Woche weg.*"
+      - id: i4
+        type: who-says
+        prompt: Wer sein Essen plant, kocht billiger, als wenn er bestellt.
+        answer: Paula Sommer
+        explanation:
+          en: "Paula Sommer: a delivered pizza costs twelve euros, and *dafür kann man drei, vier Tage gut essen, wenn man ein bisschen plant*."
+          fa: "*Paula Sommer* می‌گوید پیتزای سفارشی دوازده یورو است و *dafür kann man drei, vier Tage gut essen, wenn man ein bisschen plant*."
+          de: "Paula Sommer: Eine Pizza kostet zwölf Euro, *dafür kann man drei, vier Tage gut essen, wenn man ein bisschen plant*."
+      - id: i5
+        type: who-says
+        prompt: Mehrere Tage dasselbe zu essen, ist wahrscheinlich langweilig.
+        answer: Moderatorin
+        explanation:
+          en: "The moderator: *Also, ich stelle mir das ziemlich langweilig vor.*"
+          fa: "مجری می‌گوید: *Also, ich stelle mir das ziemlich langweilig vor.*"
+          de: "Die Moderatorin sagt: *Also, ich stelle mir das ziemlich langweilig vor.*"
+      - id: i6
+        type: who-says
+        prompt: Aus einem Gericht mehrere Essen zu machen, ist für Anfänger schwer.
+        answer: Murat Demir
+        explanation:
+          en: "Murat Demir: *dafür braucht man Erfahrung. Aus einer Suppe drei verschiedene Essen machen, das kann ich nicht.*"
+          fa: "*Murat Demir* می‌گوید: *dafür braucht man Erfahrung. Aus einer Suppe drei verschiedene Essen machen, das kann ich nicht.*"
+          de: "Murat Demir sagt: *Dafür braucht man Erfahrung. Aus einer Suppe drei verschiedene Essen machen, das kann ich nicht.*"
+      - id: i7
+        type: who-says
+        prompt: Am Anfang sollte man nur wenige einfache Gerichte lernen.
+        answer: Paula Sommer
+        explanation:
+          en: "Paula Sommer advises *mit drei einfachen Gerichten anzufangen*, and to add the next only when those work."
+          fa: "*Paula Sommer* پیشنهاد می‌کند *mit drei einfachen Gerichten anzufangen*، یعنی با سه غذای ساده آغاز کنیم و وقتی خوب از پسشان برآمدیم، غذای بعدی را یاد بگیریم."
+          de: "Paula Sommer empfiehlt, *mit drei einfachen Gerichten anzufangen*."
+      - id: i8
+        type: who-says
+        prompt: Auch bestelltes Essen kann gesund sein.
+        answer: Murat Demir
+        explanation:
+          en: "Murat Demir: *Das muss es nicht sein*; he orders salads and vegetable dishes, *das ist gesund*."
+          fa: "*Murat Demir* می‌گوید: *Das muss es nicht sein*؛ او سالاد و غذای سبزیجات سفارش می‌دهد و *das ist gesund*."
+          de: "Murat Demir: *Das muss es nicht sein.* Er bestellt Salate und Gemüsegerichte, *das ist gesund*."
+
+  - id: t2
+    texts:
+      - id: a
+        title: In der Sendung „Radio Forum“ spricht der Moderator mit Sabine Kaya und Anna Lindner über die Frage „Auswandern, ein Traum für alle?“.
+        speakers:
+          - { name: Moderator, voice: thorsten }
+          - { name: Sabine Kaya, voice: kerstin }
+          - { name: Anna Lindner, voice: mls-5424 }
+        lines:
+          - speaker: Moderator
+            text: Guten Abend und willkommen beim „Radio Forum“! Jedes Jahr verlassen viele tausend Menschen Deutschland und beginnen im Ausland ein neues Leben. Darüber spreche ich heute mit Sabine Kaya. Sie hat sechs Jahre in Spanien gelebt und ist letztes Jahr zurückgekommen. Und am Telefon aus Norwegen ist Anna Lindner. Sie wohnt seit drei Jahren in Bergen. Frau Lindner, warum sind Sie damals weggegangen?
+          - speaker: Anna Lindner
+            text: Ich war schon als Studentin einmal in Norwegen und habe mich sofort in das Land verliebt, in die Natur, die Ruhe, die Menschen. Als mein Mann dann dort eine Stelle bekommen hat, mussten wir nicht lange überlegen.
+          - speaker: Moderator
+            text: Frau Kaya, bei Ihnen war es Spanien. Warum sind Sie zurückgekommen?
+          - speaker: Sabine Kaya
+            text: Das hatte mehrere Gründe. Am Anfang war alles wunderbar, das Wetter, das Essen, das Leben auf der Straße. Aber nach ein paar Jahren habe ich meine Familie und meine alten Freunde sehr vermisst. Ein Videoanruf am Sonntag ist eben nicht dasselbe wie ein gemeinsames Frühstück.
+          - speaker: Moderator
+            text: Kennen Sie dieses Heimweh auch, Frau Lindner?
+          - speaker: Anna Lindner
+            text: Ja, besonders im ersten Winter. In Bergen ist es im Dezember schon um drei Uhr nachmittags dunkel, und es regnet sehr viel. Da habe ich oft gedacht, was mache ich hier eigentlich? Aber als ich dann mehr Norwegisch gesprochen habe, wurde es viel besser.
+          - speaker: Moderator
+            text: Wie wichtig ist denn die Sprache?
+          - speaker: Sabine Kaya
+            text: Sehr wichtig. Ich muss zugeben, mein Spanisch war am Ende gut genug für den Alltag, aber nicht für tiefe Gespräche. Ich hatte viele nette Bekannte, aber kaum echte Freunde. Ich würde allen raten, die Sprache schon vor dem Umzug zu lernen.
+          - speaker: Anna Lindner
+            text: Da bin ich anderer Meinung. Eine Sprache lernt man am besten im Land selbst. Ich konnte am Anfang kein Wort Norwegisch, und heute spreche ich ganz gut. Man muss nur den Mut haben, Fehler zu machen.
+          - speaker: Moderator
+            text: Viele Hörer haben uns geschrieben, dass sie auch gern im Ausland leben würden, aber Angst vor diesem großen Schritt haben.
+          - speaker: Sabine Kaya
+            text: Ein bisschen Angst ist ganz normal. Aber man sollte nicht auswandern, nur weil man zu Hause unzufrieden ist. Die Probleme nimmt man oft einfach mit. Man sollte gehen, weil man das neue Land wirklich interessant findet.
+          - speaker: Anna Lindner
+            text: Und noch etwas ist wichtig. Man sollte sich vorher gut informieren, zum Beispiel über die Preise. In Norwegen ist das Leben sehr teuer, ein Kaffee kostet schnell fünf Euro. Das hat uns am Anfang wirklich überrascht.
+          - speaker: Moderator
+            text: Frau Kaya, tut es Ihnen leid, dass Sie nach Spanien gegangen sind?
+          - speaker: Sabine Kaya
+            text: Nein, überhaupt nicht! Ich habe dort viel über mich selbst gelernt. Ich weiß heute besser, was ich im Leben will. Und ich koche auch heute noch gern spanisch.
+          - speaker: Moderator
+            text: Und Sie, Frau Lindner, kommen Sie irgendwann zurück?
+          - speaker: Anna Lindner
+            text: Im Moment nicht. Aber man weiß ja nie. Vielleicht, wenn ich alt bin und mir die Winter zu lang werden.
+          - speaker: Moderator
+            text: Vielen Dank Ihnen beiden für das Gespräch!
+    items:
+      - id: i1
+        type: who-says
+        prompt: Ein Gespräch am Bildschirm ist kein Ersatz für ein echtes Treffen.
+        answer: Sabine Kaya
+        explanation:
+          en: "Sabine Kaya missed her family: *Ein Videoanruf am Sonntag ist eben nicht dasselbe wie ein gemeinsames Frühstück.*"
+          fa: "*Sabine Kaya* دلتنگ خانواده‌اش بود: *Ein Videoanruf am Sonntag ist eben nicht dasselbe wie ein gemeinsames Frühstück.*"
+          de: "Sabine Kaya sagt: *Ein Videoanruf am Sonntag ist eben nicht dasselbe wie ein gemeinsames Frühstück.*"
+      - id: i2
+        type: who-says
+        prompt: Die dunkle Jahreszeit war am Anfang besonders schwer.
+        answer: Anna Lindner
+        explanation:
+          en: "Anna Lindner felt homesick *besonders im ersten Winter*, when it is dark at three in the afternoon."
+          fa: "*Anna Lindner* به‌ویژه در نخستین زمستان دلتنگ بود (*besonders im ersten Winter*)؛ در آن فصل ساعت سه بعدازظهر هوا تاریک است."
+          de: "Anna Lindner hatte Heimweh, *besonders im ersten Winter*. Da ist es um drei Uhr schon dunkel."
+      - id: i3
+        type: who-says
+        prompt: Man sollte die Sprache des Landes lernen, bevor man dorthin zieht.
+        answer: Sabine Kaya
+        explanation:
+          en: "Sabine Kaya: *Ich würde allen raten, die Sprache schon vor dem Umzug zu lernen.*"
+          fa: "*Sabine Kaya* می‌گوید: *Ich würde allen raten, die Sprache schon vor dem Umzug zu lernen.*"
+          de: "Sabine Kaya sagt: *Ich würde allen raten, die Sprache schon vor dem Umzug zu lernen.*"
+      - id: i4
+        type: who-says
+        prompt: Eine Sprache lernt man am besten in dem Land, in dem sie gesprochen wird.
+        answer: Anna Lindner
+        explanation:
+          en: "Anna Lindner disagrees with Sabine Kaya: *Eine Sprache lernt man am besten im Land selbst.*"
+          fa: "*Anna Lindner* با *Sabine Kaya* هم‌نظر نیست: *Eine Sprache lernt man am besten im Land selbst.*"
+          de: "Anna Lindner ist anderer Meinung: *Eine Sprache lernt man am besten im Land selbst.*"
+      - id: i5
+        type: who-says
+        prompt: Viele Menschen träumen von einem Leben im Ausland, haben aber Angst davor.
+        answer: Moderator
+        explanation:
+          en: "The moderator reads what listeners wrote: they would like to live abroad *aber Angst vor diesem großen Schritt haben*."
+          fa: "مجری از نوشته‌های شنوندگان می‌گوید: آن‌ها دوست دارند در خارج زندگی کنند، *aber Angst vor diesem großen Schritt haben*."
+          de: "Der Moderator sagt, viele Hörer würden gern im Ausland leben, *aber* sie *haben Angst vor diesem großen Schritt*."
+      - id: i6
+        type: who-says
+        prompt: Wer zu Hause unglücklich ist, ist im Ausland nicht automatisch glücklicher.
+        answer: Sabine Kaya
+        explanation:
+          en: "Sabine Kaya: one should not emigrate *nur weil man zu Hause unzufrieden ist. Die Probleme nimmt man oft einfach mit.*"
+          fa: "*Sabine Kaya* می‌گوید نباید مهاجرت کرد *nur weil man zu Hause unzufrieden ist. Die Probleme nimmt man oft einfach mit.*"
+          de: "Sabine Kaya sagt: Man sollte nicht gehen, *nur weil man zu Hause unzufrieden ist. Die Probleme nimmt man oft einfach mit.*"
+      - id: i7
+        type: who-says
+        prompt: Man sollte vorher wissen, wie viel das Leben im neuen Land kostet.
+        answer: Anna Lindner
+        explanation:
+          en: "Anna Lindner: *Man sollte sich vorher gut informieren, zum Beispiel über die Preise.*"
+          fa: "*Anna Lindner* می‌گوید: *Man sollte sich vorher gut informieren, zum Beispiel über die Preise.*"
+          de: "Anna Lindner sagt: *Man sollte sich vorher gut informieren, zum Beispiel über die Preise.*"
+      - id: i8
+        type: who-says
+        prompt: Durch die Zeit im Ausland hat sie sich selbst besser kennengelernt.
+        answer: Sabine Kaya
+        explanation:
+          en: "Sabine Kaya: *Ich habe dort viel über mich selbst gelernt.*"
+          fa: "*Sabine Kaya* می‌گوید: *Ich habe dort viel über mich selbst gelernt.*"
+          de: "Sabine Kaya sagt: *Ich habe dort viel über mich selbst gelernt.*"
+
+review:
+  reviewer: Two independent AI agents (Claude Opus 5.5, blind); t2/i4 re-answered
+    by the second after its prompt was sharpened
+  date: 2026-11-28
+  pool: fa68fc38b46bac07
