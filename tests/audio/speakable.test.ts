@@ -243,6 +243,12 @@ test.each([
   ['Wir haben vergeblich auf den Bus gewartet.', 'Wir haben verrgeeplich auf den Bus gewartet.'],
   // #111: "Abschieds" read as "ab-skids".
   ['Wir planen eine Abschiedsparty.', 'Wir planen eine Abschieds-Party.'],
+  // #122: English "Ranger", French-English "Rallye", and wrong vowels in three German words.
+  ['Ich arbeite als Ranger. Es gibt eine Rallye.', 'Ich arbeite als Rehndscher. Es gibt eine Ralli.'],
+  [
+    'Die Matheprüfung ist im Gemeindehaus. Wir sehen Kraniche.',
+    'Die Mathe-Prüfung ist im Gemeinde-Haus. Wir sehen Krahniche.',
+  ],
   // #121: English "Job" and "Team" read as German, a long e in "Grippe", wrong stresses in compounds.
   ['Die Jobmesse ist am Samstag.', 'Die Dschobmesse ist am Samstag.'],
   ['die Teambesprechung mit meinen Teamleitern', 'die Tiehmbesprechung mit meinen Tiehmleitern'],

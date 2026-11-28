@@ -209,6 +209,13 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   // #111: read as [ɐbskˈɪdspɑːti], "ab-skids"; the hyphen gives [ˈapʃˌiːtspˈɑːti].
   Abschiedsparty: 'Abschieds-Party',
 
+  // #122: "Ranger" read as German [ˈraŋɜ], this gives [ˈreːntʃɜ]; "Rallye" as [ˈraliːə], this gives [ˈraliː];
+  // "Mathe" in the compound as [ˈmatɛ], "Gemeinde" as [ɡəˈmaɪndeː]; "Kraniche" with a short a.
+  Ranger: 'Rehndscher',
+  Rallye: 'Ralli',
+  Matheprüfung: 'Mathe-Prüfung',
+  Gemeindehaus: 'Gemeinde-Haus',
+  Kraniche: 'Krahniche',
   // #121: "Job" and "Team" read in the German way, [jˈɔbmɛsə], [tˈeːam]; the spellings give [dʒɔb],
   // [tiːm]. "Grippefälle" has a long e, [ɡrˈɪpeːfɛlə], and "Zerrung" and "Patin" a wrong stress
   // or a short a ([tsɛɾrˈʊŋ], [pˈɑtɪn]). In three compounds the voice joins the parts wrongly
