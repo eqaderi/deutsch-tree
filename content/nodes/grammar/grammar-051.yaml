@@ -1,13 +1,308 @@
-# Grammar list row 51.
+# Grammar list row 51. Recognise only: the questions ask what a form means or
+# which form a sentence has, never to build it.
 id: grammar-051
 kind: grammar
 level: B1
 chapter: b1-passive
 order: 5
-status: coming-soon
+status: published
 recogniseOnly: true
 prerequisites: [grammar-022, grammar-053, grammar-084]
 title:
   en: "Passive substitutes"
   fa: "جایگزین‌های مجهول (*man*، *sein* + *zu*، *sich lassen*)"
   de: "Ersatzformen für das Passiv (*man*, *sein* + *zu*, *sich lassen*)"
+
+explanations:
+  en:
+    rule: >
+      German often says what a passive says in another way. You need to
+      understand three of these forms when you read or hear them. An active
+      sentence with *man*: *Hier spricht man Deutsch* is *Hier wird Deutsch
+      gesprochen.* *Sein* + *zu* + infinitive says that something can or must
+      be done: *Das Gerät ist leicht zu bedienen* (it can be used easily), but
+      *Der Antrag ist bis Freitag abzugeben* (it must be handed in). The
+      context decides: with *leicht*, *gut*, *schwer* or *nicht* it is
+      usually "can", with a rule or a deadline "must". In a separable verb
+      *zu* stands inside: *abzugeben*. *Sich lassen* + infinitive says that
+      something can be done: *Das Fenster lässt sich nicht öffnen* is *Das
+      Fenster kann nicht geöffnet werden.*
+  fa:
+    rule: >
+      زبان آلمانی معنای جملهٔ مجهول را اغلب به شکل‌های دیگری هم بیان
+      می‌کند. کافی است سه شکل از آن‌ها را هنگام خواندن یا شنیدن بفهمید.
+      نخست، جملهٔ معلوم با *man*: *Hier spricht man Deutsch* همان *Hier wird
+      Deutsch gesprochen* است. دوم، *sein* + *zu* + مصدر، که می‌گوید کاری
+      شدنی یا لازم است: *Das Gerät ist leicht zu bedienen* (کار با این دستگاه
+      آسان است)، اما *Der Antrag ist bis Freitag abzugeben* (درخواست باید تا
+      جمعه تحویل داده شود). بافت جمله معنا را روشن می‌کند: با *leicht*،
+      *gut*، *schwer* یا *nicht* معمولاً یعنی «می‌شود» و با یک قاعده یا
+      مهلت یعنی «باید». در فعل جداشدنی *zu* میان پیشوند و فعل می‌آید:
+      *abzugeben*. سوم، *sich lassen* + مصدر، که می‌گوید کاری شدنی است: *Das
+      Fenster lässt sich nicht öffnen* همان *Das Fenster kann nicht geöffnet
+      werden* است.
+  de:
+    rule: >
+      Was ein Passiv sagt, kann man im Deutschen auch anders sagen. Drei
+      Formen sollten Sie beim Lesen und Hören verstehen. Ein Satz mit *man*:
+      *Hier spricht man Deutsch* heißt *Hier wird Deutsch gesprochen.* *Sein*
+      + *zu* + Infinitiv sagt: Man kann oder man muss etwas machen. *Das
+      Gerät ist leicht zu bedienen* heißt „kann“, *Der Antrag ist bis Freitag
+      abzugeben* heißt „muss“. Der Satz zeigt, was gemeint ist: Mit *leicht*,
+      *gut*, *schwer* oder *nicht* ist es meistens „kann“, bei Regeln und
+      Terminen „muss“. Bei einem trennbaren Verb steht *zu* in der Mitte:
+      *abzugeben*. *Sich lassen* + Infinitiv heißt „kann“: *Das Fenster lässt
+      sich nicht öffnen* heißt *Das Fenster kann nicht geöffnet werden.*
+
+# Each substitute beside the passive it stands for, so its meaning (wird,
+# kann or muss) shows in every row.
+table:
+  columns:
+    - { en: Form, fa: صورت, de: Form }
+    - { en: Substitute, fa: جایگزین, de: Ersatzform }
+    - { en: "Passive (*Passiv*)", fa: "مجهول (*Passiv*)", de: Passiv }
+  rows:
+    - [man, Hier spricht man Deutsch., Hier wird Deutsch gesprochen.]
+    - [man, Wie schreibt man das?, Wie wird das geschrieben?]
+    - [sein + zu, Das Gerät ist leicht zu bedienen., Das Gerät kann leicht bedient werden.]
+    - [sein + zu, Der Antrag ist bis Freitag abzugeben., Der Antrag muss bis Freitag abgegeben werden.]
+    - [sich lassen, Das Fenster lässt sich nicht öffnen., Das Fenster kann nicht geöffnet werden.]
+    - [sich lassen, Die Fehler lassen sich leicht korrigieren., Die Fehler können leicht korrigiert werden.]
+
+examples:
+  - de: Wie schreibt man das?
+    en: How do you spell that?
+    fa: این را چطور می‌نویسند؟
+  - de: Das Gerät ist leicht zu bedienen.
+    en: The device is easy to use.
+    fa: کار با این دستگاه آسان است.
+  - de: Der Antrag ist bis Ende des Monats abzugeben.
+    en: The application must be handed in by the end of the month.
+    fa: درخواست باید تا پایان ماه تحویل داده شود.
+  - de: Das Problem ist leider nicht zu lösen.
+    en: Unfortunately the problem cannot be solved.
+    fa: متأسفانه این مشکل حل‌شدنی نیست.
+  - de: Die Tickets sind an der Kasse zu bezahlen.
+    en: The tickets are to be paid for at the box office.
+    fa: پول بلیت‌ها را باید در گیشه پرداخت کرد.
+  - de: Das Fenster lässt sich nicht öffnen.
+    en: The window won't open.
+    fa: این پنجره باز نمی‌شود.
+  - de: Der Termin lässt sich leicht verschieben.
+    en: The appointment can easily be moved.
+    fa: به‌راحتی می‌شود وقت را عوض کرد.
+  - de: Dieses Wort lässt sich schwer übersetzen.
+    en: This word is hard to translate.
+    fa: ترجمهٔ این واژه دشوار است.
+
+mistakes:
+  - wrong: Das Gerät ist leicht bedienen.
+    right: Das Gerät ist leicht zu bedienen.
+    why:
+      en: "After *sein* the infinitive needs *zu*: *ist leicht zu bedienen*."
+      fa: "پس از *sein*، مصدر با *zu* می‌آید: *ist leicht zu bedienen*."
+      de: "Nach *sein* steht der Infinitiv mit *zu*: *ist leicht zu bedienen*."
+  - wrong: Der Antrag ist bis Freitag zu abgeben.
+    right: Der Antrag ist bis Freitag abzugeben.
+    why:
+      en: "In a separable verb *zu* stands between the prefix and the verb: *abzugeben*."
+      fa: "در فعل جداشدنی *zu* میان پیشوند و فعل می‌آید: *abzugeben*."
+      de: "Bei einem trennbaren Verb steht *zu* zwischen Vorsilbe und Verb: *abzugeben*."
+  - wrong: Die Fenster lässt sich nicht öffnen.
+    right: Die Fenster lassen sich nicht öffnen.
+    why:
+      en: "*Lassen* agrees with the subject: *die Fenster* is plural, so *lassen*."
+      fa: "*lassen* با فاعل مطابقت می‌کند: *die Fenster* جمع است، پس *lassen*."
+      de: "*Lassen* passt zum Subjekt: *Die Fenster* ist Plural, also *lassen*."
+  - wrong: Hier sprechen man Deutsch.
+    right: Hier spricht man Deutsch.
+    why:
+      en: "*Man* takes the verb of the third person singular: *spricht*."
+      fa: "*man* با فعل سوم‌شخص مفرد می‌آید: *spricht*."
+      de: "Nach *man* steht das Verb wie bei *er*: *spricht*."
+
+questions:
+  - id: choice-1
+    type: multiple-choice
+    prompt: Das Gerät ist leicht zu bedienen.
+    options:
+      - Das Gerät kann leicht bedient werden.
+      - Das Gerät muss sofort bedient werden.
+      - Das Gerät wurde leicht bedient.
+    answer: Das Gerät kann leicht bedient werden.
+    explanation:
+      en: "With *leicht*, *sein* + *zu* means \"can\": the device can be used easily."
+      fa: "با *leicht*، ساخت *sein* + *zu* یعنی «می‌شود»: کار با دستگاه آسان است."
+      de: "Mit *leicht* heißt *sein* + *zu* „kann“: Man kann das Gerät leicht bedienen."
+  - id: choice-2
+    type: multiple-choice
+    prompt: Die Rechnung ist bis Freitag zu bezahlen.
+    options:
+      - Die Rechnung wurde am Freitag bezahlt.
+      - Die Rechnung muss bis Freitag bezahlt werden.
+      - Die Rechnung kann man nicht bezahlen.
+    answer: Die Rechnung muss bis Freitag bezahlt werden.
+    explanation:
+      en: "With a deadline (*bis Freitag*), *sein* + *zu* means \"must\"."
+      fa: "با یک مهلت (*bis Freitag*)، ساخت *sein* + *zu* یعنی «باید»."
+      de: "Mit einem Termin (*bis Freitag*) heißt *sein* + *zu* „muss“."
+  - id: choice-3
+    type: multiple-choice
+    prompt: Das Fenster lässt sich nicht öffnen.
+    options:
+      - Das Fenster darf man nicht öffnen.
+      - Man öffnet das Fenster nicht oft.
+      - Das Fenster kann nicht geöffnet werden.
+    answer: Das Fenster kann nicht geöffnet werden.
+    explanation:
+      en: "*Sich lassen* means \"can\": the window cannot be opened."
+      fa: "*sich lassen* یعنی «می‌شود»: پنجره باز نمی‌شود."
+      de: "*Sich lassen* heißt „kann“: Man kann das Fenster nicht öffnen."
+  - id: choice-4
+    type: multiple-choice
+    prompt: Hier spricht man Deutsch.
+    options:
+      - Hier wird Deutsch gesprochen.
+      - Ein Mann spricht hier Deutsch.
+      - Hier muss Deutsch gesprochen werden.
+    answer: Hier wird Deutsch gesprochen.
+    explanation:
+      en: "*Man* names nobody in particular: the sentence says the same as the passive."
+      fa: "*man* کسی را به‌طور خاص نام نمی‌برد: جمله همان معنای مجهول را دارد."
+      de: "*Man* ist keine bestimmte Person: Der Satz sagt dasselbe wie das Passiv."
+  - id: choice-5
+    type: multiple-choice
+    prompt: Das Problem ist leider nicht zu lösen.
+    options:
+      - Das Problem muss nicht gelöst werden.
+      - Das Problem kann nicht gelöst werden.
+      - Das Problem ist schon gelöst.
+    answer: Das Problem kann nicht gelöst werden.
+    explanation:
+      en: "With *nicht*, *sein* + *zu* means \"cannot\": nobody can solve the problem."
+      fa: "با *nicht*، ساخت *sein* + *zu* یعنی «نمی‌شود»: این مشکل حل‌شدنی نیست."
+      de: "Mit *nicht* heißt *sein* + *zu* „kann nicht“: Man kann das Problem nicht lösen."
+  - id: choice-6
+    type: multiple-choice
+    prompt: Der Termin lässt sich leicht verschieben.
+    options:
+      - Der Termin muss verschoben werden.
+      - Der Termin kann leicht verschoben werden.
+      - Der Termin ist verschoben worden.
+    answer: Der Termin kann leicht verschoben werden.
+    explanation:
+      en: "*Sich lassen* means \"can\": the appointment can be moved easily."
+      fa: "*sich lassen* یعنی «می‌شود»: وقت را به‌راحتی می‌شود عوض کرد."
+      de: "*Sich lassen* heißt „kann“: Man kann den Termin leicht verschieben."
+  - id: choice-7
+    type: multiple-choice
+    prompt: Die Tickets sind an der Kasse zu bezahlen.
+    options:
+      - Die Tickets wurden an der Kasse bezahlt.
+      - Die Tickets kann man nicht an der Kasse bezahlen.
+      - Die Tickets müssen an der Kasse bezahlt werden.
+    answer: Die Tickets müssen an der Kasse bezahlt werden.
+    explanation:
+      en: "Here *sein* + *zu* gives a rule: the tickets must be paid for at the box office."
+      fa: "این‌جا *sein* + *zu* یک قاعده را بیان می‌کند: پول بلیت‌ها باید در گیشه پرداخت شود."
+      de: "Hier sagt *sein* + *zu* eine Regel: Man muss die Tickets an der Kasse bezahlen."
+  - id: gap-1
+    type: gap-fill
+    prompt: Das Gerät ist leicht ___ bedienen.
+    options: [um, zu, für]
+    answer: zu
+    explanation:
+      en: "After *sein* the infinitive comes with *zu*: *ist leicht zu bedienen*."
+      fa: "پس از *sein*، مصدر با *zu* می‌آید: *ist leicht zu bedienen*."
+      de: "Nach *sein* steht der Infinitiv mit *zu*: *ist leicht zu bedienen*."
+  - id: gap-2
+    type: gap-fill
+    prompt: Das Fenster ___ sich nicht öffnen.
+    options: [ist, hat, lässt]
+    answer: lässt
+    explanation:
+      en: "The substitute is *sich lassen* + infinitive: *lässt sich nicht öffnen*."
+      fa: "جایگزین مجهول *sich lassen* + مصدر است: *lässt sich nicht öffnen*."
+      de: "Die Ersatzform ist *sich lassen* + Infinitiv: *lässt sich nicht öffnen*."
+  - id: gap-3
+    type: gap-fill
+    prompt: Die Fehler ___ sich leicht korrigieren.
+    options: [lassen, lässt, lasst]
+    answer: lassen
+    explanation:
+      en: "*Die Fehler* is plural, so the form is *lassen*."
+      fa: "*die Fehler* جمع است، پس صورت درست *lassen* است."
+      de: "*Die Fehler* ist Plural. Darum heißt es *lassen*."
+  - id: gap-4
+    type: gap-fill
+    prompt: Das Formular ist bis Montag ___.
+    options: [zu ausfüllen, auszufüllen, ausfüllen zu]
+    answer: auszufüllen
+    explanation:
+      en: "In a separable verb *zu* stands between the prefix and the verb: *auszufüllen*."
+      fa: "در فعل جداشدنی *zu* میان پیشوند و فعل می‌آید: *auszufüllen*."
+      de: "Bei einem trennbaren Verb steht *zu* in der Mitte: *auszufüllen*."
+  - id: true-1
+    type: true-false
+    prompt: Die Tür lässt sich nicht schließen.
+    answer: true
+    explanation:
+      en: "*Sich lassen* + infinitive at the end. The sentence is correct: the door cannot be closed."
+      fa: "*sich lassen* و مصدر در پایان جمله. جمله درست است: در بسته نمی‌شود."
+      de: "*Sich lassen* + Infinitiv am Ende. Der Satz ist richtig: Man kann die Tür nicht schließen."
+  - id: true-2
+    type: true-false
+    prompt: Der Antrag ist bis Montag zu abgeben.
+    answer: false
+    explanation:
+      en: "In a separable verb *zu* stands inside: *Der Antrag ist bis Montag abzugeben.*"
+      fa: "در فعل جداشدنی *zu* میان پیشوند و فعل می‌آید: *Der Antrag ist bis Montag abzugeben.*"
+      de: "Bei einem trennbaren Verb steht *zu* in der Mitte: *Der Antrag ist bis Montag abzugeben.*"
+  - id: true-3
+    type: true-false
+    prompt: Diese Aufgabe ist nicht leicht zu lösen.
+    answer: true
+    explanation:
+      en: "*Sein* + *zu* + infinitive. The sentence is correct: the task cannot be solved easily."
+      fa: "*sein* + *zu* + مصدر. جمله درست است: این تکلیف به‌آسانی حل نمی‌شود."
+      de: "*Sein* + *zu* + Infinitiv. Der Satz ist richtig: Man kann die Aufgabe nicht leicht lösen."
+  - id: true-4
+    type: true-false
+    prompt: Die Fenster lässt sich nicht öffnen.
+    answer: false
+    explanation:
+      en: "*Die Fenster* is plural: *Die Fenster lassen sich nicht öffnen.*"
+      fa: "*die Fenster* جمع است: *Die Fenster lassen sich nicht öffnen.*"
+      de: "*Die Fenster* ist Plural: *Die Fenster lassen sich nicht öffnen.*"
+  - id: error-1
+    type: find-error
+    prompt: Die Maschine ist leicht zu bedient.
+    answer: bedient
+    explanation:
+      en: "After *zu* comes the infinitive: *Die Maschine ist leicht zu bedienen.*"
+      fa: "پس از *zu* مصدر می‌آید: *Die Maschine ist leicht zu bedienen.*"
+      de: "Nach *zu* steht der Infinitiv: *Die Maschine ist leicht zu bedienen.*"
+  - id: error-2
+    type: find-error
+    prompt: Die Türen lässt sich nicht öffnen.
+    answer: lässt
+    explanation:
+      en: "*Die Türen* is plural: *Die Türen lassen sich nicht öffnen.*"
+      fa: "*die Türen* جمع است: *Die Türen lassen sich nicht öffnen.*"
+      de: "*Die Türen* ist Plural: *Die Türen lassen sich nicht öffnen.*"
+  - id: match-1
+    type: matching
+    answer:
+      - [Man repariert das., Das wird repariert.]
+      - [Das lässt sich reparieren., Das kann repariert werden.]
+      - [Das ist bis Montag zu reparieren., Das muss bis Montag repariert werden.]
+    explanation:
+      en: "*Man* is the plain passive, *sich lassen* means \"can\", and *sein* + *zu* with a deadline means \"must\"."
+      fa: "*man* همان مجهول ساده است، *sich lassen* یعنی «می‌شود» و *sein* + *zu* همراه با مهلت یعنی «باید»."
+      de: "*Man* ist das einfache Passiv, *sich lassen* heißt „kann“, *sein* + *zu* mit Termin heißt „muss“."
+
+review:
+  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
+    on the review sheet only; not a person)
+  date: 2026-11-28
+  pool: 178120e03513da3f
