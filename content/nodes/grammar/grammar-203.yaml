@@ -1,13 +1,361 @@
-# Grammar list row 203.
+# Grammar list row 203: "mostly for understanding". The node stays
+# recogniseOnly: false as planned, but its test asks what a particle means
+# and where it stands, with no typed answers. Builds on grammar-202 (doch,
+# mal, denn).
 id: grammar-203
 kind: grammar
 level: B1
 chapter: b1-fractions-words-particles
 order: 3
-status: coming-soon
+status: published
 recogniseOnly: false
 prerequisites: [grammar-202]
 title:
   en: "Modal particles *ja*, *eigentlich*, *eben*, *halt*, *wohl*, *bloß*"
   fa: "ادات وجهی *ja*، *eigentlich*، *eben*، *halt*، *wohl*، *bloß*"
   de: "Modalpartikeln *ja*, *eigentlich*, *eben*, *halt*, *wohl*, *bloß*"
+
+explanations:
+  en:
+    rule: >
+      Like *doch*, *mal* and *denn*, these particles are short and unstressed
+      and change the tone, not the facts. They stand in the middle of the
+      sentence, after the verb and a pronoun. You will hear them more often
+      than you need them. *ja* in a statement says "as you know" (*Du weißt
+      ja, dass …*), or shows surprise (*Das ist ja toll!*). *eigentlich* in a
+      question asks in passing, often on a new subject: *Was machst du
+      eigentlich hier?* In a statement it means "actually, in fact", and
+      then it may stand first: *Eigentlich wollte ich joggen, aber es
+      regnet.* *eben* and *halt* mean "that's just how it is": *Das ist eben
+      so.* *Dann nehmen wir halt den Bus.* *halt* is more usual in the
+      south. *wohl* means "probably": *Er ist wohl krank.* *bloß* makes a
+      question worried (*Wo ist bloß mein Schlüssel?*) and a request a
+      warning (*Komm bloß nicht zu spät!*). Stressed or before a number,
+      *bloß* is "only" and *eben* is "just now": *Ich habe bloß zehn Euro.*
+      *Er war eben noch hier.*
+  fa:
+    rule: >
+      این ادات هم، مانند *doch*، *mal* و *denn*، کوتاه و بی‌تکیه‌اند و لحن
+      جمله را تغییر می‌دهند، نه محتوای آن را. جایشان میانهٔ جمله است، پس از
+      فعل و ضمیر. آن‌ها را بیشتر می‌شنوید تا اینکه خودتان به کار ببرید.
+      *ja* در جملهٔ خبری یعنی «همان‌طور که می‌دانی»، مانند «که» در «تو که
+      می‌دانی» (*Du weißt ja, dass …*)، یا شگفتی را نشان می‌دهد (*Das ist ja
+      toll!*، «چه عالی!»). *eigentlich* در پرسش، پرسشی گذرا است، اغلب دربارهٔ
+      موضوعی تازه، مانند «راستی»: *Was machst du eigentlich hier?* در جملهٔ
+      خبری یعنی «در اصل، راستش»، و آن‌گاه می‌تواند در آغاز جمله بیاید:
+      *Eigentlich wollte ich joggen, aber es regnet.* *eben* و *halt* یعنی
+      «همین است دیگر، کاری نمی‌شود کرد»: *Das ist eben so.* *Dann nehmen wir
+      halt den Bus.* *halt* در جنوب رایج‌تر است. *wohl* یعنی «لابد، احتمالاً»:
+      *Er ist wohl krank.* *bloß* به پرسش رنگ نگرانی می‌دهد، مانند «آخر» در
+      «آخر کلیدم کجاست؟» (*Wo ist bloß mein Schlüssel?*)، و درخواست را به
+      هشدار تبدیل می‌کند، مانند «مبادا» (*Komm bloß nicht zu spät!*). *bloß*
+      وقتی تکیه دارد یا پیش از عدد می‌آید یعنی «فقط»، و *eben* به معنای «همین
+      الان» قید زمان است: *Ich habe bloß zehn Euro.* *Er war eben noch hier.*
+  de:
+    rule: >
+      Diese Partikeln sind wie *doch*, *mal* und *denn*: kurz, nicht betont.
+      Sie ändern den Ton, nicht den Inhalt. Sie stehen in der Satzmitte, nach
+      dem Verb und dem Pronomen. Man hört sie oft. Selbst braucht man sie
+      nicht so oft. *Ja* in einer Aussage heißt: Das weißt du schon (*Du
+      weißt ja, dass …*). Oder man ist überrascht: *Das ist ja toll!*
+      *Eigentlich* in einer Frage fragt nebenbei, oft zu einem neuen Thema:
+      *Was machst du eigentlich hier?* In einer Aussage heißt es „in
+      Wirklichkeit“. Dann kann es am Anfang stehen: *Eigentlich wollte ich
+      joggen, aber es regnet.* *Eben* und *halt* heißen: So ist es, man kann
+      nichts machen. *Das ist eben so.* *Dann nehmen wir halt den Bus.*
+      *Halt* sagt man mehr im Süden. *Wohl* heißt „wahrscheinlich“: *Er ist
+      wohl krank.* *Bloß* in einer Frage zeigt Sorge: *Wo ist bloß mein
+      Schlüssel?* In einer Bitte ist es eine Warnung: *Komm bloß nicht zu
+      spät!* Betont oder vor einer Zahl heißt *bloß* „nur“, und *eben* heißt
+      „gerade“: *Ich habe bloß zehn Euro.* *Er war eben noch hier.*
+
+table:
+  columns:
+    - { en: Word, fa: واژه, de: Wort }
+    - { en: Where, fa: کجا, de: Wo? }
+    - { en: What it says, fa: چه می‌گوید, de: Was sagt es? }
+    - { en: Example, fa: مثال, de: Beispiel }
+  rows:
+    - [ja, in einer Aussage, „Das weißt du schon.“, "Du weißt ja, dass ich kein Auto habe."]
+    - [ja, in einem Ausruf, „Ich bin überrascht.“, Das ist ja toll!]
+    - [eigentlich, in einer Frage, "„Übrigens, …“", Was machst du eigentlich hier?]
+    - [eigentlich, in einer Aussage, „In Wirklichkeit …“, "Eigentlich wollte ich joggen, aber es regnet."]
+    - [eben / halt, in einer Aussage, "„So ist es, man kann nichts machen.“", Das ist eben so.]
+    - [eben / halt, in einer Bitte, „Dann mach es so.“, Dann nimm halt den Bus!]
+    - [wohl, in einer Aussage, „Wahrscheinlich …“, Er ist wohl krank.]
+    - [bloß, in einer Frage, „Ich mache mir Sorgen.“, Wo ist bloß mein Schlüssel?]
+    - [bloß, in einer Bitte, eine Warnung, Komm bloß nicht zu spät!]
+    - [bloß (= nur), vor einem Wort oder einer Zahl, „nur“, Ich habe bloß zehn Euro.]
+    - [eben (= gerade), Zeit, „vor einem Moment“, Er war eben noch hier.]
+
+examples:
+  - de: Das ist ja toll!
+    en: That's great!
+    fa: چه عالی!
+  - de: Du bist ja ganz nass! Regnet es draußen?
+    en: You're soaking wet! Is it raining outside?
+    fa: وای، خیس خیس شده‌ای! بیرون باران می‌آید؟
+  - de: Du weißt ja, dass ich am Montag arbeite.
+    en: You know I'm working on Monday.
+    fa: تو که می‌دانی دوشنبه سر کارم.
+  - de: Was machst du eigentlich hier?
+    en: What are you doing here, anyway?
+    fa: راستی، تو این‌جا چه کار می‌کنی؟
+  - de: Wie alt ist deine Schwester eigentlich?
+    en: How old is your sister, by the way?
+    fa: راستی، خواهرت چند سال دارد؟
+  - de: Eigentlich wollte ich heute joggen, aber es regnet.
+    en: Actually I wanted to go jogging today, but it's raining.
+    fa: راستش می‌خواستم امروز بدوم، ولی باران می‌آید.
+  - de: Das ist eben so.
+    en: That's just the way it is.
+    fa: همین است دیگر.
+  - de: Der Bus ist weg. Dann gehen wir halt zu Fuß.
+    en: The bus has gone. Well, then we'll walk.
+    fa: اتوبوس رفت. خب، پیاده می‌رویم دیگر.
+  - de: Ich habe halt keine Zeit.
+    en: I just don't have time.
+    fa: خب، وقت ندارم دیگر.
+  - de: Er ist wohl krank.
+    en: He's probably ill.
+    fa: لابد مریض است.
+  - de: Das Paket kommt wohl erst morgen.
+    en: The parcel probably won't come until tomorrow.
+    fa: بسته احتمالاً تازه فردا می‌رسد.
+  - de: Wo ist bloß mein Schlüssel?
+    en: Where on earth is my key?
+    fa: آخر کلیدم کجاست؟
+  - de: Komm bloß nicht zu spät!
+    en: Don't you dare be late!
+    fa: مبادا دیر بیایی!
+
+mistakes:
+  - wrong: Halt habe ich keine Zeit.
+    right: Ich habe halt keine Zeit.
+    why:
+      en: "A particle never stands first: *halt* comes after the verb and the pronoun."
+      fa: "ادات هرگز در آغاز جمله نمی‌آیند: *halt* پس از فعل و ضمیر می‌آید."
+      de: "Eine Partikel steht nie am Anfang. *Halt* steht nach dem Verb und dem Pronomen."
+  - wrong: Wo ist halt mein Schlüssel?
+    right: Wo ist bloß mein Schlüssel?
+    why:
+      en: "*eben* and *halt* do not go in questions; a worried question takes *bloß*."
+      fa: "*eben* و *halt* در پرسش نمی‌آیند؛ پرسش نگران *bloß* می‌گیرد."
+      de: "*Eben* und *halt* stehen nicht in Fragen. Eine Frage mit Sorge hat *bloß*."
+  - wrong: Ich weiß es nicht genau, aber er ist halt krank.
+    right: Ich weiß es nicht genau, aber er ist wohl krank.
+    why:
+      en: "To guess, use *wohl* (probably); *halt* says the thing is simply so."
+      fa: "برای حدس *wohl* (لابد) به کار می‌رود؛ *halt* می‌گوید که چیزی همین است و بس."
+      de: "Für eine Vermutung sagt man *wohl*. *Halt* sagt: Es ist einfach so."
+
+questions:
+  - id: q1
+    type: gap-fill
+    prompt: Wo ist ___ mein Handy? Ich finde es nicht!
+    options: [halt, bloß, eben]
+    answer: bloß
+    explanation:
+      en: "*bloß* makes a question worried: where on earth is it?"
+      fa: "*bloß* به پرسش رنگ نگرانی می‌دهد: آخر کجاست؟"
+      de: "*Bloß* in einer Frage zeigt Sorge."
+  - id: q2
+    type: gap-fill
+    prompt: Der Bus kommt nicht, da kann man nichts machen. Dann gehen wir ___ zu Fuß.
+    options: [eigentlich, bloß, halt]
+    answer: halt
+    explanation:
+      en: "*halt* says that's how it is, so we do the next best thing."
+      fa: "*halt* می‌گوید همین است دیگر، پس راه دیگری را انتخاب می‌کنیم."
+      de: "*Halt* heißt: So ist es, man kann nichts machen."
+  - id: q3
+    type: gap-fill
+    prompt: Du bist ___ ganz nass! Regnet es draußen?
+    options: [ja, halt, eben]
+    answer: ja
+    explanation:
+      en: "*ja* shows surprise at what the speaker sees."
+      fa: "*ja* شگفتی گوینده را از چیزی که می‌بیند نشان می‌دهد."
+      de: "*Ja* zeigt: Ich bin überrascht."
+  - id: q4
+    type: gap-fill
+    prompt: Wie heißt deine Freundin ___? Das habe ich dich nie gefragt.
+    options: [halt, eigentlich, ja]
+    answer: eigentlich
+    explanation:
+      en: "*eigentlich* in a question asks in passing, about something not asked before."
+      fa: "*eigentlich* در پرسش، پرسشی گذرا است، دربارهٔ چیزی که پیش‌تر پرسیده نشده."
+      de: "*Eigentlich* in einer Frage fragt nebenbei, nach etwas Neuem."
+  - id: q5
+    type: gap-fill
+    prompt: Ich weiß es nicht genau, aber Peter ist ___ krank.
+    options: [halt, wohl, eben]
+    answer: wohl
+    explanation:
+      en: "*wohl* is a guess: probably. The speaker does not know for sure."
+      fa: "*wohl* حدس است، یعنی احتمالاً. گوینده مطمئن نیست."
+      de: "*Wohl* ist eine Vermutung: wahrscheinlich. Die Person weiß es nicht genau."
+  - id: q6
+    type: gap-fill
+    prompt: Komm ___ nicht zu spät! Der Zug wartet nicht.
+    options: [eigentlich, wohl, bloß]
+    answer: bloß
+    explanation:
+      en: "*bloß* in a request is a warning: don't you dare be late."
+      fa: "*bloß* در درخواست هشدار است: مبادا دیر بیایی."
+      de: "*Bloß* in einer Bitte ist eine Warnung."
+  - id: q7
+    type: gap-fill
+    prompt: ___ wollte ich heute ins Kino gehen, aber ich bin zu müde.
+    options: [Halt, Eigentlich, Bloß]
+    answer: Eigentlich
+    explanation:
+      en: '*eigentlich* means "in fact" here and, unlike a particle, may stand first.'
+      fa: "*eigentlich* این‌جا یعنی «راستش» و برخلاف ادات می‌تواند در آغاز جمله بیاید."
+      de: "*Eigentlich* heißt hier „in Wirklichkeit“ und kann am Anfang stehen."
+  - id: q8
+    type: gap-fill
+    prompt: Das ist ___ toll! Vielen Dank für das Geschenk!
+    options: [wohl, bloß, ja]
+    answer: ja
+    explanation:
+      en: "*ja* in an exclamation shows surprise and joy."
+      fa: "*ja* در جملهٔ تعجبی شگفتی و شادی را نشان می‌دهد."
+      de: "*Ja* in einem Ausruf zeigt Überraschung und Freude."
+  - id: q9
+    type: multiple-choice
+    prompt: "„Er ist wohl schon zu Hause.“ Was meint die Person?"
+    options:
+      [
+        "Ich weiß sicher, dass er zu Hause ist.",
+        Er fühlt sich zu Hause wohl.,
+        "Ich glaube, er ist zu Hause, aber ich weiß es nicht sicher.",
+      ]
+    answer: "Ich glaube, er ist zu Hause, aber ich weiß es nicht sicher."
+    explanation:
+      en: "The particle *wohl* is a guess, not *sich wohlfühlen* (to feel good)."
+      fa: "ادات *wohl* حدس است، نه *sich wohlfühlen* (حال خوبی داشتن)."
+      de: "Die Partikel *wohl* ist eine Vermutung. Es geht nicht um *sich wohlfühlen*."
+  - id: q10
+    type: multiple-choice
+    prompt: "„Das ist eben so.“ Was meint die Person?"
+    options: [Das ist gerade passiert., "So ist es, da kann man nichts machen.", Das ist nicht richtig.]
+    answer: "So ist es, da kann man nichts machen."
+    explanation:
+      en: "*eben* as a particle accepts a fact: that's just how it is."
+      fa: "*eben* به‌عنوان ادات واقعیتی را می‌پذیرد: همین است دیگر."
+      de: "*Eben* als Partikel heißt: So ist es, man kann nichts machen."
+  - id: q11
+    type: multiple-choice
+    prompt: "„Was machst du eigentlich am Wochenende?“ Wie fragt die Person?"
+    options: [Nebenbei und interessiert., Böse und laut., Mit großer Sorge.]
+    answer: Nebenbei und interessiert.
+    explanation:
+      en: "*eigentlich* in a question asks in passing, out of interest."
+      fa: "*eigentlich* در پرسش، پرسشی گذرا و از سر علاقه است."
+      de: "*Eigentlich* in einer Frage fragt nebenbei und interessiert."
+  - id: q12
+    type: multiple-choice
+    prompt: "„Du weißt ja, dass ich kein Auto habe.“ Was meint die Person?"
+    options: [Das weißt du schon., Das weißt du noch nicht., Hast du ein Auto?]
+    answer: Das weißt du schon.
+    explanation:
+      en: '*ja* in a statement says "as you know".'
+      fa: "*ja* در جملهٔ خبری یعنی «همان‌طور که می‌دانی»."
+      de: "*Ja* in einer Aussage heißt: Das weißt du schon."
+  - id: q13
+    type: multiple-choice
+    prompt: In welchem Satz bedeutet „bloß“ „nur“?
+    options: [Komm bloß nicht zu spät!, Wo ist bloß mein Schlüssel?, Ich habe bloß zehn Euro dabei.]
+    answer: Ich habe bloß zehn Euro dabei.
+    explanation:
+      en: 'Before a number *bloß* is "only"; in the question and the request it is the particle.'
+      fa: "*bloß* پیش از عدد یعنی «فقط»؛ در پرسش و درخواست، ادات است."
+      de: "Vor einer Zahl heißt *bloß* „nur“. In der Frage und in der Bitte ist es eine Partikel."
+  - id: q14
+    type: multiple-choice
+    prompt: In welchem Satz bedeutet „eben“ „gerade, vor einem Moment“?
+    options: [Das ist eben so., Er war eben noch hier., Dann nimm eben den Bus!]
+    answer: Er war eben noch hier.
+    explanation:
+      en: "*eben noch* is a time: a moment ago. In the other two *eben* is the particle."
+      fa: "*eben noch* زمان را می‌گوید: همین چند لحظه پیش. در دو جملهٔ دیگر *eben* ادات است."
+      de: "*Eben noch* ist eine Zeit: vor einem Moment. In den anderen Sätzen ist *eben* eine Partikel."
+  - id: q15
+    type: true-false
+    prompt: Ich habe halt keine Zeit.
+    answer: true
+    explanation:
+      en: "*halt* after the verb and the pronoun: that's just how it is. The sentence is correct."
+      fa: "*halt* پس از فعل و ضمیر: همین است دیگر. جمله درست است."
+      de: "*Halt* nach dem Verb und dem Pronomen. Der Satz ist richtig."
+  - id: q16
+    type: true-false
+    prompt: Wo ist halt meine Brille?
+    answer: false
+    explanation:
+      en: "*halt* does not go in a question; a worried question takes *bloß*."
+      fa: "*halt* در پرسش نمی‌آید؛ پرسش نگران *bloß* می‌گیرد."
+      de: "*Halt* steht nicht in Fragen. Eine Frage mit Sorge hat *bloß*."
+  - id: q17
+    type: true-false
+    prompt: Was soll ich bloß machen?
+    answer: true
+    explanation:
+      en: "*bloß* makes the question worried. The sentence is correct."
+      fa: "*bloß* به پرسش رنگ نگرانی می‌دهد. جمله درست است."
+      de: "*Bloß* zeigt Sorge. Der Satz ist richtig."
+  - id: q18
+    type: true-false
+    prompt: Wenn du müde bist, mach halt eine Pause.
+    answer: true
+    explanation:
+      en: "*halt* in a request: then just do it, it is the simple answer. The sentence is correct."
+      fa: "*halt* در درخواست: خب همین کار را بکن، راهش همین است. جمله درست است."
+      de: "*Halt* in einer Bitte: Dann mach es einfach so. Der Satz ist richtig."
+  - id: q19
+    type: find-error
+    prompt: Wie spät ist es halt?
+    answer: halt
+    explanation:
+      en: "*halt* does not go in a question; say *Wie spät ist es eigentlich?* or *denn*."
+      fa: "*halt* در پرسش نمی‌آید؛ *Wie spät ist es eigentlich?* یا با *denn* درست است."
+      de: "*Halt* steht nicht in Fragen. Richtig ist *Wie spät ist es eigentlich?* oder mit *denn*."
+  - id: q20
+    type: matching
+    answer:
+      - [Wo ist bloß mein Schlüssel?, Ich mache mir Sorgen.]
+      - [Er ist wohl krank., Ich vermute es.]
+      - [Das ist ja toll!, Ich bin überrascht.]
+      - [Dann gehen wir halt zu Fuß., Da kann man nichts machen.]
+      - [Wie alt bist du eigentlich?, Ich frage nebenbei.]
+    explanation:
+      en: "*bloß* worries, *wohl* guesses, *ja* is surprised, *halt* accepts, *eigentlich* asks in passing."
+      fa: "*bloß* نگرانی، *wohl* حدس، *ja* شگفتی، *halt* پذیرفتن و *eigentlich* پرسش گذرا را نشان می‌دهد."
+      de: "*Bloß*: Sorge. *Wohl*: Vermutung. *Ja*: Überraschung. *Halt*: So ist es. *Eigentlich*: nebenbei fragen."
+  - id: q21
+    type: word-order
+    answers:
+      - [wo, ist, bloß, mein Schlüssel]
+      - [wo, ist, mein Schlüssel, bloß]
+    end: "?"
+    explanation:
+      en: "The question word, then the verb; *bloß* stands after the verb, before or after the subject."
+      fa: "نخست واژهٔ پرسشی، سپس فعل؛ *bloß* پس از فعل، پیش یا پس از فاعل می‌آید."
+      de: "Zuerst das Fragewort, dann das Verb. *Bloß* steht nach dem Verb, vor oder nach dem Subjekt."
+  - id: q22
+    type: word-order
+    answers:
+      - [was, machst du, eigentlich, hier]
+      - [was, machst du, hier, eigentlich]
+    end: "?"
+    explanation:
+      en: "The question word, then the verb and *du*; *eigentlich* follows the pronoun."
+      fa: "نخست واژهٔ پرسشی، سپس فعل و *du*؛ *eigentlich* پس از ضمیر می‌آید."
+      de: "Zuerst das Fragewort, dann das Verb und *du*. *Eigentlich* steht nach dem Pronomen."
+
+review:
+  reviewer: an independent AI agent (fresh Claude Opus 5.5 subagent, blind pass on
+    the review sheet only; not a person)
+  date: 2026-11-28
+  pool: 47e5b79de0b9109e

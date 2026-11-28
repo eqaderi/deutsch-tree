@@ -1,39 +1,370 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-movement
 kind: vocabulary
 level: B1
 chapter: b1-words-general
 order: 1
-status: coming-soon
+status: published
 title:
   en: "Moving and handling"
   fa: "حرکت دادن و به دست گرفتن"
   de: "Bewegen und Anfassen"
+attemptSize: 15
 words:
   - word: drehen
+    class: verb
+    level: B1
+    meaning:
+      en: to turn (something round)
+      fa: چرخاندن
+    definition: etwas im Kreis bewegen, zum Beispiel einen Schlüssel im Schloss
+    example:
+      de: Du musst den Schlüssel zweimal nach links drehen.
+      en: You have to turn the key to the left twice.
+      fa: باید کلید را دو بار به چپ بچرخانی.
+    alsoAccepted: [umdrehen]
+    tooCloseTo: [umdrehen]
+
+  # The scope list gives "(sich)": the node teaches "sich umdrehen", to turn round.
   - word: umdrehen
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to turn round (to face the other way)
+      fa: برگشتن، رو برگرداندن (به سمت پشت سر)
+    definition: den Kopf oder den ganzen Körper in die andere Richtung drehen
+    example:
+      de: Als ich meinen Namen hörte, drehte ich mich um.
+      en: When I heard my name, I turned round.
+      fa: وقتی اسمم را شنیدم، برگشتم و پشت سرم را نگاه کردم.
+    alsoAccepted: [sich herumdrehen]
+    tooCloseTo: [drehen]
+
   - word: heben
+    class: verb
+    level: B1
+    meaning:
+      en: to lift, to raise
+      fa: بلند کردن (از زمین)، بالا بردن
+    definition: etwas nach oben bewegen, zum Beispiel eine schwere Kiste
+    example:
+      de: Kannst du mir helfen, das Sofa zu heben?
+      en: Can you help me lift the sofa?
+      fa: می‌توانی کمکم کنی کاناپه را بلند کنیم؟
+    alsoAccepted: [hochheben, anheben]
+
   - word: schieben
+    class: verb
+    level: B1
+    meaning:
+      en: to push (along), to slide
+      fa: هل دادن (روی زمین)، سُراندن
+    definition: etwas vor sich her bewegen, ohne es zu heben, zum Beispiel einen Kinderwagen
+    example:
+      de: Wir schieben die Fahrräder den Berg hinauf.
+      en: We push the bikes up the hill.
+      fa: دوچرخه‌ها را تا بالای تپه هل می‌دهیم.
+    tooCloseTo: [stoßen]
+
+  # The scope list gives "(sich)": the node teaches "stoßen", to knock or bump someone or something.
   - word: stoßen
+    class: verb
+    level: B1
+    meaning:
+      en: to knock, to bump, to shove
+      fa: تنه زدن، ناگهان هل دادن
+    definition: schnell und mit Kraft gegen jemanden oder etwas kommen, zum Beispiel mit dem Ellbogen
+    example:
+      de: Im vollen Bus hat mich jemand von hinten gestoßen.
+      en: On the crowded bus someone shoved me from behind.
+      fa: در اتوبوس شلوغ کسی از پشت به من تنه زد.
+    alsoAccepted: [schubsen, anstoßen, anrempeln, rempeln]
+    tooCloseTo: [schieben, schlagen]
+
   - word: schlagen
+    class: verb
+    level: B1
+    meaning:
+      en: to hit, to beat
+      fa: زدن، کتک زدن
+    definition: mit der Hand oder mit einem Gegenstand hart auf jemanden oder etwas treffen
+    example:
+      de: Man darf Kinder nicht schlagen.
+      en: You must not hit children.
+      fa: نباید بچه‌ها را کتک زد.
+    alsoAccepted: [hauen]
+    tooCloseTo: [stoßen]
+
   - word: schütteln
+    class: verb
+    level: B1
+    meaning:
+      en: to shake
+      fa: تند تکان دادن (به این سو و آن سو)
+    definition: etwas schnell hin und her bewegen
+    example:
+      de: Sie schüttelte den Kopf und sagte nichts.
+      en: She shook her head and said nothing.
+      fa: سرش را به نشانهٔ «نه» تکان داد و چیزی نگفت.
+
   - word: greifen
+    class: verb
+    level: B1
+    meaning:
+      en: to reach (for something with your hand)
+      fa: دست دراز کردن (به سوی چیزی)
+    definition: die Hand schnell zu etwas bewegen, um es zu nehmen
+    example:
+      de: Das Kind greift nach dem Ball.
+      en: The child reaches for the ball.
+      fa: بچه دستش را به سوی توپ دراز می‌کند.
+    alsoAccepted: [zugreifen]
+    tooCloseTo: [fassen, festhalten]
+
   - word: fassen
+    class: verb
+    level: B1
+    meaning:
+      en: to take hold of, to grip
+      fa: (مثلاً بازوی کسی را) با دست گرفتن
+    definition: etwas oder jemanden mit der Hand nehmen und halten
+    example:
+      de: Er fasste sie am Arm und zog sie zur Seite.
+      en: He took hold of her arm and pulled her aside.
+      fa: بازویش را گرفت و او را به کناری کشید.
+    alsoAccepted: [packen, ergreifen, greifen]
+    tooCloseTo: [greifen, festhalten]
+
   - word: festhalten
+    class: verb
+    level: B1
+    meaning:
+      en: to hold tight, to hold on to
+      fa: محکم گرفتن (تا نیفتد یا نرود)
+    definition: etwas oder jemanden so halten, dass es nicht wegkann oder nicht fällt
+    example:
+      de: Bitte halten Sie Ihr Kind an der Hand fest.
+      en: Please hold your child firmly by the hand.
+      fa: لطفاً دست کودکتان را محکم بگیرید.
+    tooCloseTo: [fassen, greifen]
+
   - word: stecken
+    class: verb
+    level: B1
+    meaning:
+      en: to put (into), to stick (into)
+      fa: (در چیزی) فرو کردن، (داخل جیب یا سوراخ) گذاشتن
+    definition: etwas in ein Loch, in eine Öffnung oder in eine Tasche tun
+    example:
+      de: Er steckt das Handy in die Jackentasche.
+      en: He puts his phone in his jacket pocket.
+      fa: گوشی‌اش را در جیب کاپشنش می‌گذارد.
+    alsoAccepted: [hineinstecken, einstecken]
+
   - word: treiben
+    class: verb
+    level: B1
+    meaning:
+      en: to drive (along); to drift (in water or wind)
+      fa: پیش راندن؛ (با آب یا باد) برده شدن
+    definition: jemanden oder etwas vor sich her in eine Richtung bewegen; oder vom Wasser oder vom Wind bewegt werden
+    example:
+      de: Der Wind treibt das kleine Boot aufs Meer hinaus.
+      en: The wind drives the little boat out to sea.
+      fa: باد قایق کوچک را به سوی دریا پیش می‌راند.
+
   - word: zugehen
+    class: verb
+    level: B1
+    meaning:
+      en: to walk up to, to go towards (someone)
+      fa: به طرف کسی رفتن
+    definition: in die Richtung von jemandem gehen, bis man nah bei ihm ist
+    example:
+      de: Er ging auf die Frau zu und fragte nach dem Weg.
+      en: He walked up to the woman and asked the way.
+      fa: به طرف آن زن رفت و راه را پرسید.
+    alsoAccepted: [hingehen, herangehen]
+    tooCloseTo: [nähern, entgegenkommen]
+
+  # The scope list gives "sich": the verb is always "sich nähern".
   - word: nähern
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to approach, to come closer
+      fa: نزدیک شدن
+    definition: Schritt für Schritt nah an jemanden oder etwas herankommen
+    example:
+      de: Der Zug nähert sich dem Bahnhof.
+      en: The train is approaching the station.
+      fa: قطار به ایستگاه نزدیک می‌شود.
+    alsoAccepted: [näherkommen, näher kommen, herankommen]
+    tooCloseTo: [zugehen, entgegenkommen]
+
   - word: eilen
+    class: verb
+    level: B1
+    meaning:
+      en: to hurry, to rush (somewhere)
+      fa: شتافتن، با عجله رفتن
+    definition: sich beeilen und schnell irgendwohin gehen
+    example:
+      de: Nach der Arbeit eilte sie zum Bahnhof.
+      en: After work she hurried to the station.
+      fa: بعد از کار با عجله به ایستگاه رفت.
+    alsoAccepted: [sich beeilen, hetzen, hasten]
+    tooCloseTo: [Eile]
+
   - word: Eile
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: hurry, haste
+      fa: عجله
+    definition: wenn man sich beeilen muss
+    example:
+      de: Ich bin in Eile. Können wir später telefonieren?
+      en: I'm in a hurry. Can we talk on the phone later?
+      fa: عجله دارم. می‌شود بعداً تلفنی صحبت کنیم؟
+    alsoAccepted: [die Hast]
+
   - word: eintreten
+    class: verb
+    level: B1
+    meaning:
+      en: to enter, to come in
+      fa: وارد شدن، داخل شدن
+    definition: in einen Raum oder in ein Haus hineingehen
+    example:
+      de: Bitte klopfen Sie, bevor Sie eintreten.
+      en: Please knock before you come in.
+      fa: لطفاً پیش از وارد شدن در بزنید.
+    alsoAccepted: [hereinkommen, reinkommen, hineingehen, reingehen, betreten]
+
   - word: verlassen
+    class: verb
+    level: B1
+    meaning:
+      en: to leave (a place or a person)
+      fa: ترک کردن
+    definition: von einem Ort weggehen; oder sich von einem Menschen trennen
+    example:
+      de: Er verlässt jeden Morgen um sieben Uhr das Haus.
+      en: He leaves the house at seven every morning.
+      fa: او هر روز صبح ساعت هفت خانه را ترک می‌کند.
+
   - word: aufhalten
+    class: verb
+    level: B1
+    meaning:
+      en: to hold up, to delay (someone)
+      fa: معطل کردن، (کسی را از رفتن) نگه داشتن
+    definition: machen, dass jemand nicht weiterkann oder später ankommt
+    example:
+      de: Ich will dich nicht länger aufhalten.
+      en: I don't want to hold you up any longer.
+      fa: نمی‌خواهم بیشتر از این معطلت کنم.
+
+  # The scope list gives "sich": the verb is always "sich befinden".
   - word: befinden
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to be (somewhere; a formal word)
+      fa: (در جایی) بودن، قرار داشتن (واژهٔ رسمی)
+    definition: an einem Ort sein; das sagt man vor allem in Texten und Durchsagen
+    example:
+      de: Die Toiletten befinden sich im ersten Stock.
+      en: The toilets are on the first floor.
+      fa: دست‌شویی‌ها در طبقهٔ اول قرار دارند.
+
   - word: stehen bleiben
+    class: verb
+    level: B1
+    meaning:
+      en: to stop (walking), to stand still
+      fa: ایستادن، از رفتن باز ماندن
+    definition: nicht mehr weitergehen oder weiterfahren
+    example:
+      de: Plötzlich blieb er stehen und sah nach oben.
+      en: Suddenly he stopped and looked up.
+      fa: ناگهان ایستاد و به بالا نگاه کرد.
+    alsoAccepted: [stehenbleiben, anhalten]
+
   - word: entfernen
+    class: verb
+    level: B1
+    meaning:
+      en: to remove
+      fa: برداشتن، پاک کردن، از بین بردن
+    definition: etwas wegmachen, zum Beispiel einen Fleck oder ein Preisschild
+    example:
+      de: Dieses Mittel entfernt auch alte Flecken.
+      en: This product removes old stains too.
+      fa: این ماده لکه‌های کهنه را هم پاک می‌کند.
+    alsoAccepted: [beseitigen, wegmachen, abmachen]
+
   - word: entgegenkommen
+    class: verb
+    level: B1
+    meaning:
+      en: to come towards (someone, from the other direction)
+      fa: از روبه‌رو به طرف کسی آمدن
+    definition: aus der anderen Richtung auf jemanden zukommen
+    example:
+      de: Auf der Treppe kam mir mein Nachbar entgegen.
+      en: My neighbour came towards me on the stairs.
+      fa: همسایه‌ام روی پله‌ها از روبه‌رو به طرفم آمد.
+    tooCloseTo: [zugehen, nähern]
+
   - word: brechen
+    class: verb
+    level: B1
+    meaning:
+      en: to break (into pieces)
+      fa: شکستن
+    definition: in zwei oder mehr Stücke gehen, zum Beispiel ein Knochen oder ein Ast; oder etwas so teilen
+    example:
+      de: Beim Skifahren hat er sich das Bein gebrochen.
+      en: He broke his leg skiing.
+      fa: موقع اسکی پایش شکست.
+    alsoAccepted: [zerbrechen]
+
   - word: Schritt
+    class: noun
+    article: der
+    plural: Schritte
+    level: B1
+    meaning:
+      en: step (in walking)
+      fa: قدم
+    definition: die Bewegung, wenn man beim Gehen einen Fuß vor den anderen setzt
+    example:
+      de: Bis zum Bahnhof sind es nur ein paar Schritte.
+      en: It's only a few steps to the station.
+      fa: تا ایستگاه فقط چند قدم راه است.
+
   - word: los
+    class: adverb
+    level: B1
+    meaning:
+      en: off (to set off, to get going), go!
+      fa: حرکت! (برای راه افتادن یا شروع کردن کاری)
+    definition: das sagt man, wenn man jetzt weggehen oder jetzt anfangen will
+    example:
+      de: Wir müssen jetzt los, sonst verpassen wir den Zug.
+      en: We have to be off now, or we'll miss the train.
+      fa: حالا باید راه بیفتیم، وگرنه به قطار نمی‌رسیم.
+    alsoAccepted: [los geht's, auf geht's]
+
+review:
+  reviewer: an independent AI agent
+  date: 2026-11-28
+  pool: dbcb58a4b336974c

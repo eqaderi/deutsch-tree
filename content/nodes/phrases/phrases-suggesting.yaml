@@ -179,7 +179,7 @@ questions:
   - id: q9
     type: typed-gap-fill
     prompt: "Mein Vorschlag: Wie ___ (sein, Konjunktiv II) es mit einem Spaziergang am See?"
-    answers: [wäre, wär]
+    answers: [wäre]
     explanation:
       en: The phrase is *Wie wäre es mit …?*
       fa: عبارت *Wie wäre es mit …?* است.
@@ -285,6 +285,7 @@ questions:
       de: Nach *von* kommt der Dativ. *der Kochabend*, also *von einem Kochabend*.
 
 review:
-  reviewer: an independent AI agent (two fresh subagents, blind to the key)
-  date: 2026-11-26
-  pool: 63f767fd27085603
+  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, sheet only;
+    20 questions)
+  date: 2026-11-28
+  pool: 10be939d415bc41a
