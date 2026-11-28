@@ -1,6 +1,8 @@
 # Exam-part list: docs/approvals/phrase-and-exam-part-nodes.md. The file format is described in content/README.md.
 # Goethe-Zertifikat B1, Hören, Teil 4. The format follows the exam; the discussions and the items of both tasks are original.
 # Each line is heard in the voice of its speaker: Thorsten for the man, Kerstin for one woman, mls-5424 for the other.
+# mls-5424 babbles on a short sentence (#117), so the woman with the longest turns has it, and none of
+# her sentences is short: keep it so when you change a line of hers.
 # Published after a blind review (the review record at the end). A change to a line or an item
 # needs a new review: content/README.md, "Review before publishing".
 id: exam-hoeren-4
@@ -93,14 +95,14 @@ practice:
       - id: a
         title: In der Sendung „Thema am Mittag“ spricht die Moderatorin mit der Köchin Paula Sommer und mit Murat Demir über die Frage „Jeden Tag frisch kochen, muss das sein?“.
         speakers:
-          - { name: Moderatorin, voice: mls-5424 }
-          - { name: Paula Sommer, voice: kerstin }
+          - { name: Moderatorin, voice: kerstin }
+          - { name: Paula Sommer, voice: mls-5424 }
           - { name: Murat Demir, voice: thorsten }
         lines:
           - speaker: Moderatorin
             text: Herzlich willkommen zu „Thema am Mittag“! Heute geht es ums Essen, genauer gesagt um die Frage, ob man jeden Tag frisch kochen muss. Bei mir im Studio sind Paula Sommer, sie ist Köchin und schreibt Kochbücher, und Murat Demir. Er kocht, wie er selbst sagt, fast nie. Frau Sommer, kochen Sie denn jeden Tag?
           - speaker: Paula Sommer
-            text: Ehrlich gesagt, nein. Ich koche ja beruflich den ganzen Tag, und abends habe ich oft keine Lust mehr. Dann mache ich mir ein Brot mit Käse und einen Salat, und das ist völlig in Ordnung. Frisch essen heißt für mich nicht, dass man jeden Tag stundenlang in der Küche stehen muss.
+            text: Ehrlich gesagt, nein, denn ich koche ja beruflich den ganzen Tag, und abends habe ich oft keine Lust mehr. Dann mache ich mir ein Brot mit Käse und einen Salat, und das ist völlig in Ordnung. Frisch essen heißt für mich nicht, dass man jeden Tag stundenlang in der Küche stehen muss.
           - speaker: Murat Demir
             text: Das beruhigt mich! Ich lebe allein, und für eine Person zu kochen, macht mir einfach keinen Spaß. Man kauft ein, schneidet eine halbe Stunde Gemüse, isst in zehn Minuten, und dann muss man auch noch abwaschen.
           - speaker: Moderatorin
@@ -108,17 +110,17 @@ practice:
           - speaker: Murat Demir
             text: Für mich schon. Wenn ich für ein Rezept fünf verschiedene Sachen kaufe, brauche ich am Ende nur die Hälfte davon. Den Rest werfe ich nach einer Woche weg. Da ist eine Pizza vom Lieferdienst fast billiger.
           - speaker: Paula Sommer
-            text: Da muss ich widersprechen. Eine Pizza vom Lieferdienst kostet schnell zwölf Euro. Dafür kann man drei, vier Tage gut essen, wenn man ein bisschen plant. Ich koche zum Beispiel am Sonntag einen großen Topf Gemüsesuppe, und davon esse ich bis Mittwoch.
+            text: Da muss ich Ihnen widersprechen, denn eine Pizza vom Lieferdienst kostet schnell zwölf Euro. Dafür kann man drei, vier Tage gut essen, wenn man ein bisschen plant. Ich koche zum Beispiel am Sonntag einen großen Topf Gemüsesuppe, und davon esse ich bis Mittwoch.
           - speaker: Moderatorin
             text: Bis Mittwoch dieselbe Suppe? Also, ich stelle mir das ziemlich langweilig vor.
           - speaker: Paula Sommer
-            text: Nicht, wenn man ein bisschen kreativ ist. Am Montag esse ich die Suppe einfach so, am Dienstag mit Reis, und am Mittwoch mache ich daraus eine Soße für Nudeln.
+            text: Nein, nicht wenn man ein bisschen kreativ ist und die Suppe jeden Tag anders isst. Am Montag esse ich die Suppe einfach so, am Dienstag mit Reis, und am Mittwoch mache ich daraus eine Soße für Nudeln.
           - speaker: Murat Demir
             text: Das klingt gut, aber dafür braucht man Erfahrung. Aus einer Suppe drei verschiedene Essen machen, das kann ich nicht. Bei uns zu Hause hat immer meine Mutter gekocht, und ich habe nie zugeschaut.
           - speaker: Moderatorin
             text: Aber man kann es doch auch später noch lernen, oder?
           - speaker: Paula Sommer
-            text: Natürlich! Ich empfehle immer, mit drei einfachen Gerichten anzufangen, die man gern isst. Wenn die gut klappen, kommt das nächste. Und am besten kocht man am Anfang zusammen mit anderen. Dann macht es mehr Spaß, und man lernt voneinander.
+            text: Natürlich kann man das, und ich empfehle immer, mit drei einfachen Gerichten anzufangen, die man gern isst. Wenn die gut klappen, kommt das nächste Gericht dazu, und so geht es Schritt für Schritt weiter. Und am besten kocht man am Anfang zusammen mit anderen. Dann macht es mehr Spaß, und man lernt voneinander.
           - speaker: Murat Demir
             text: Zusammen kochen, das habe ich tatsächlich schon gemacht, und das war ein schöner Abend. Aber unter der Woche, nach einem langen Tag, will ich einfach nur schnell etwas essen.
           - speaker: Moderatorin
@@ -126,7 +128,7 @@ practice:
           - speaker: Murat Demir
             text: Das muss es nicht sein. Ich bestelle inzwischen oft bei einem Lieferdienst, der nur Salate und Gemüsegerichte bringt. Das ist gesund und geht schnell.
           - speaker: Paula Sommer
-            text: Das ist sicher besser als Pizza. Trotzdem, wenn ich selbst koche, weiß ich genau, wie viel Fett und Salz im Essen ist. Vielleicht probieren Sie meine Idee mit der Suppe ja einmal aus, Herr Demir.
+            text: Das ist sicher viel besser, als jeden Abend Pizza zu essen. Trotzdem, wenn ich selbst koche, weiß ich genau, wie viel Fett und Salz im Essen ist. Vielleicht probieren Sie meine Idee mit der Suppe ja einmal aus, Herr Demir.
           - speaker: Murat Demir
             text: Vielleicht am Sonntag. Versprechen kann ich aber nichts!
           - speaker: Moderatorin
@@ -217,19 +219,19 @@ practice:
           - speaker: Moderator
             text: Kennen Sie dieses Heimweh auch, Frau Lindner?
           - speaker: Anna Lindner
-            text: Ja, besonders im ersten Winter. In Bergen ist es im Dezember schon um drei Uhr nachmittags dunkel, und es regnet sehr viel. Da habe ich oft gedacht, was mache ich hier eigentlich? Aber als ich dann mehr Norwegisch gesprochen habe, wurde es viel besser.
+            text: Ja, das habe ich besonders im ersten Winter sehr stark gespürt. In Bergen ist es im Dezember schon um drei Uhr nachmittags dunkel, und es regnet sehr viel. Da habe ich oft gedacht, was mache ich hier eigentlich? Aber als ich dann mehr Norwegisch gesprochen habe, wurde es viel besser.
           - speaker: Moderator
             text: Wie wichtig ist denn die Sprache?
           - speaker: Sabine Kaya
             text: Sehr wichtig. Ich muss zugeben, mein Spanisch war am Ende gut genug für den Alltag, aber nicht für tiefe Gespräche. Ich hatte viele nette Bekannte, aber kaum echte Freunde. Ich würde allen raten, die Sprache schon vor dem Umzug zu lernen.
           - speaker: Anna Lindner
-            text: Da bin ich anderer Meinung. Eine Sprache lernt man am besten im Land selbst. Ich konnte am Anfang kein Wort Norwegisch, und heute spreche ich ganz gut. Man muss nur den Mut haben, Fehler zu machen.
+            text: Da bin ich ganz anderer Meinung als Frau Kaya, denn eine Sprache lernt man am besten im Land selbst. Ich konnte am Anfang kein Wort Norwegisch, und heute spreche ich ganz gut. Man muss nur den Mut haben, Fehler zu machen.
           - speaker: Moderator
             text: Viele Hörer haben uns geschrieben, dass sie auch gern im Ausland leben würden, aber Angst vor diesem großen Schritt haben.
           - speaker: Sabine Kaya
             text: Ein bisschen Angst ist ganz normal. Aber man sollte nicht auswandern, nur weil man zu Hause unzufrieden ist. Die Probleme nimmt man oft einfach mit. Man sollte gehen, weil man das neue Land wirklich interessant findet.
           - speaker: Anna Lindner
-            text: Und noch etwas ist wichtig. Man sollte sich vorher gut informieren, zum Beispiel über die Preise. In Norwegen ist das Leben sehr teuer, ein Kaffee kostet schnell fünf Euro. Das hat uns am Anfang wirklich überrascht.
+            text: Ich finde außerdem wichtig, dass man sich vorher gut informiert, zum Beispiel über die Preise. In Norwegen ist das Leben sehr teuer, ein Kaffee kostet schnell fünf Euro. Das hat meinen Mann und mich am Anfang wirklich sehr überrascht.
           - speaker: Moderator
             text: Frau Kaya, tut es Ihnen leid, dass Sie nach Spanien gegangen sind?
           - speaker: Sabine Kaya
@@ -237,7 +239,7 @@ practice:
           - speaker: Moderator
             text: Und Sie, Frau Lindner, kommen Sie irgendwann zurück?
           - speaker: Anna Lindner
-            text: Im Moment nicht. Aber man weiß ja nie. Vielleicht, wenn ich alt bin und mir die Winter zu lang werden.
+            text: Im Moment nicht, aber man weiß ja nie, was später einmal kommt. Vielleicht komme ich zurück, wenn ich alt bin und mir die Winter zu lang werden.
           - speaker: Moderator
             text: Vielen Dank Ihnen beiden für das Gespräch!
     items:
@@ -270,8 +272,8 @@ practice:
         prompt: Eine Sprache lernt man am besten in dem Land, in dem sie gesprochen wird.
         answer: Anna Lindner
         explanation:
-          en: "Anna Lindner disagrees with Sabine Kaya: *Eine Sprache lernt man am besten im Land selbst.*"
-          fa: "*Anna Lindner* با *Sabine Kaya* هم‌نظر نیست: *Eine Sprache lernt man am besten im Land selbst.*"
+          en: "Anna Lindner disagrees with Sabine Kaya: *eine Sprache lernt man am besten im Land selbst*."
+          fa: "*Anna Lindner* با *Sabine Kaya* هم‌نظر نیست: *eine Sprache lernt man am besten im Land selbst*."
           de: "Anna Lindner ist anderer Meinung: *Eine Sprache lernt man am besten im Land selbst.*"
       - id: i5
         type: who-says
@@ -294,9 +296,9 @@ practice:
         prompt: Man sollte vorher wissen, wie viel das Leben im neuen Land kostet.
         answer: Anna Lindner
         explanation:
-          en: "Anna Lindner: *Man sollte sich vorher gut informieren, zum Beispiel über die Preise.*"
-          fa: "*Anna Lindner* می‌گوید: *Man sollte sich vorher gut informieren, zum Beispiel über die Preise.*"
-          de: "Anna Lindner sagt: *Man sollte sich vorher gut informieren, zum Beispiel über die Preise.*"
+          en: "Anna Lindner: *Ich finde außerdem wichtig, dass man sich vorher gut informiert, zum Beispiel über die Preise.*"
+          fa: "*Anna Lindner* می‌گوید: *Ich finde außerdem wichtig, dass man sich vorher gut informiert, zum Beispiel über die Preise.*"
+          de: "Anna Lindner sagt: *Ich finde außerdem wichtig, dass man sich vorher gut informiert, zum Beispiel über die Preise.*"
       - id: i8
         type: who-says
         prompt: Durch die Zeit im Ausland hat sie sich selbst besser kennengelernt.
@@ -307,7 +309,6 @@ practice:
           de: "Sabine Kaya sagt: *Ich habe dort viel über mich selbst gelernt.*"
 
 review:
-  reviewer: Two independent AI agents (Claude Opus 5.5, blind); t2/i4 re-answered
-    by the second after its prompt was sharpened
+  reviewer: An independent AI agent (Claude Opus 5.5, blind)
   date: 2026-11-28
-  pool: fa68fc38b46bac07
+  pool: db4474fc5d49fb3c
