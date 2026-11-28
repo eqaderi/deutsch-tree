@@ -198,4 +198,6 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
 
   // #107: stressed on the last syllable, [fɛɾɡəblˈɪç]; this spelling gives [fɛɾɾɡˈeːplɪç].
   vergeblich: 'verrgeeplich',
+  // #111: read as [ɐbskˈɪdspɑːti], "ab-skids"; the hyphen gives [ˈapʃˌiːtspˈɑːti].
+  Abschiedsparty: 'Abschieds-Party',
 }
