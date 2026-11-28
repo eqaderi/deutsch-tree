@@ -183,7 +183,7 @@ test('an item that asks who says something offers the speakers of the discussion
   })
   const [text] = teil4?.texts ?? []
   if (!text || !('lines' in text)) throw new Error('the fixture discussion has no lines')
-  expect(new Set(text.lines.map((line) => line.audio.voice))).toEqual(new Set(['kerstin', 'thorsten', 'mls-5424']))
+  expect(new Set(text.lines.map((line) => line.audio.voice))).toEqual(new Set(['kerstin', 'thorsten', 'eva-k']))
 })
 
 test('a part that has not the format of its exam part is rejected, and says which part', async () => {

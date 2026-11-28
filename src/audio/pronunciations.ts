@@ -254,6 +254,7 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   // [dɔøtʃkˈuːɾs]); "Kurrs" gives [kˈʊɐs] and the stress on the first part. "Kurse" is right.
   Kurs: 'Kurrs',
   Deutschkurs: 'Deutschkurrs',
+  Englischkurs: 'Englischkurrs',
   Computerkurs: 'Computerkurrs',
   Kochkurs: 'Kochkurrs',
   Spanischkurs: 'Spanischkurrs',

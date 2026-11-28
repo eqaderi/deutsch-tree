@@ -498,10 +498,15 @@ The rules are in the learning engine, like every rule. The tree
 - German is heard in a stored voice, never the browser's own speech, so it
   sounds the same on every device. The voices (ticket #5) are Piper's
   Thorsten (medium), which says every example and word, and Kerstin (medium),
-  the second voice of a dialogue. The third, `mls-5424` (ticket #27), is
-  speaker 5424 of Piper's MLS (medium) model (Piper's speaker number 12,
-  passed as `--speaker`), for the third speaker of Hören Teil 4: a woman's
-  voice clearly higher than Kerstin's. They are `VOICES` in
+  the second voice of a dialogue. The third, `eva-k` (ticket #27, replaced on
+  spec #39), is Piper's Eva K (x_low), for the third speaker of Hören Teil 4:
+  another woman, a little higher than Kerstin (median pitch about 184 Hz to
+  170), darker and slower. It replaced speaker 5424 of Piper's MLS (medium)
+  model, which a speech recogniser (faster-whisper small, ten lines of
+  mock exam 1) got 18 to 31% of the words wrong in, for every female MLS
+  speaker; Eva K 2.2%, as Kerstin (Thorsten 2.9%). Eva K is trained on the
+  M-AILABS Speech Dataset, under a BSD-style licence that asks to keep its
+  copyright notice; the site credits it. They are `VOICES` in
   `src/content-model/audio.ts`. The format is MP3, 48 kbit/s, mono.
 - **The voice a learner chooses** (ticket #41): Thorsten (male, the main
   voice and the default) or Kerstin (female), for everything one person
@@ -534,8 +539,8 @@ The rules are in the learning engine, like every rule. The tree
   needs no audio. The build copies only the files that published nodes play.
 - **Generating.** Piper (`piper-tts`) and the voice files
   (`de_DE-thorsten-medium.onnx` with its `.onnx.json`, the same for Kerstin)
-  are installed outside the repository, and so is `de_DE-mls-medium.onnx`
-  for the third voice. Then:
+  are installed outside the repository, and so is `de_DE-eva_k-x_low.onnx`
+  for the third voice (from rhasspy/piper-voices on Hugging Face). Then:
 
   ```sh
   pnpm audio:generate --voices <folder of the .onnx files> --piper <path to piper>
@@ -574,8 +579,8 @@ The rules are in the learning engine, like every rule. The tree
   (`spokenInBundle`). Two speakers of a text may not share a voice, so Hören
   Teil 4 uses all three.
 - The licence of the Kerstin voice asks for a credit (Hi-Fi TTS, NVIDIA;
-  reader Cori Samuel), and so does the MLS voice (Multilingual LibriSpeech,
-  CC BY 4.0, Facebook AI; read from LibriVox). It is `voiceCredit` in the
+  reader Cori Samuel), and so does the Eva K voice (the M-AILABS Speech
+  Dataset, BSD-style: its copyright notice is kept; read from LibriVox). It is `voiceCredit` in the
   strings, at the foot of every page.
 
 ## Running the app at home
