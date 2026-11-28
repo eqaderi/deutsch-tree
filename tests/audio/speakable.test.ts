@@ -247,6 +247,11 @@ test.each([
   ['Ich wohne im Westend.', 'Ich wohne im West-end.'],
   ['Der Toaster ist kaputt.', 'Der Tohster ist kaputt.'],
   ['Hier spricht Ihr Kapitän.', 'Hier spricht Ihr Kappi-tän.'],
+  // #124: "st" and "sp" inside a compound read without "sch", "nsh" read as "nsch", "Fuß" read short.
+  ['Die Ringstraße ist gesperrt.', 'Die Ring-straße ist gesperrt.'],
+  ['Die Stadtsparkasse spendet.', 'Die Stadt-sparkasse spendet.'],
+  ['unser Vereinsheim', 'unser Vereins-heim'],
+  ['im Fußballverein', 'im Fuhsball-verein'],
 ])('a word the voice misreads in "%s" is respelt for the voice', (written, spoken) => {
   expect(speakable(written)).toBe(spoken)
 })
