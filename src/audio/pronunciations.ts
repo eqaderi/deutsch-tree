@@ -13,7 +13,8 @@
  *
  * The right side is a spelling the voice reads right. (Piper also takes raw
  * phonemes in double brackets, but `[[ latˈaɪn ]]` came out as "Warte ein!",
- * so keep to spellings.) Add an entry when the voice slips on a word every
+ * so keep to spellings. A hyphen gives each part a stress; an apostrophe
+ * stresses only the part before it, "Zu'fall".) Add an entry when the voice slips on a word every
  * time (a slip on one item only is `--redo <key>`), with the ticket where it
  * was heard; check it first as content/README.md says ("Audio of the
  * German").
@@ -205,4 +206,55 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   vergeblich: 'verrgeeplich',
   // #111: read as [ɐbskˈɪdspɑːti], "ab-skids"; the hyphen gives [ˈapʃˌiːtspˈɑːti].
   Abschiedsparty: 'Abschieds-Party',
+
+  // The sweep before ready (#39; heard in #103, #105, #107, #97, #100).
+  // #103: "größte" is said with a short ö, [ɡrˈœstə]; the h gives the long [ɡrˈøːstə].
+  größte: 'gröhßte',
+  größten: 'gröhßten',
+  größter: 'gröhßter',
+  größtes: 'gröhßtes',
+  zweitgrößte: 'zweitgröhßte',
+  // #105: "Kurs" is said with a long u, [kˈuːɾs], and a compound stresses it ("Deutschkurs" as
+  // [dɔøtʃkˈuːɾs]); "Kurrs" gives [kˈʊɐs] and the stress on the first part. "Kurse" is right.
+  Kurs: 'Kurrs',
+  Deutschkurs: 'Deutschkurrs',
+  Computerkurs: 'Computerkurrs',
+  Kochkurs: 'Kochkurrs',
+  Spanischkurs: 'Spanischkurrs',
+  Tanzkurs: 'Tanzkurrs',
+  // #105: "Intensivkurrs" stresses "In"; the hyphen gives [ˌɪntɛnzˈiːfkˈʊɐs].
+  Intensivkurs: 'Intensiv-kurrs',
+  // #107: the voice never stresses zu-, "Zufall" as [tsuːfˈal]; the apostrophe stresses it,
+  // [tsˈuːfal], as a hyphen does not (it stresses both parts). "stimmen" after it starts with [st],
+  // so it is written "schtimmen". "zufrieden" is right as it is: its stress is on "frie".
+  Zufall: "Zu'fall",
+  Zufälle: "Zu'fälle",
+  zufällig: "zu'fällig",
+  zustimmen: "zu'schtimmen",
+  Zustimmung: "Zu'schtimmung",
+  Zukunft: "Zu'kunft",
+  zukünftig: "zu'künftig",
+  zukünftige: "zu'künftige",
+  zukünftigen: "zu'künftigen",
+  zukünftiger: "zu'künftiger",
+  // #92: "Zu'taten" keeps the stress on "ta"; "tahten" gives [tsˈuːtɑːtən].
+  Zutaten: "Zu'tahten",
+  // #107: stressed on "wi", [vˈiːdɜʃprˌɛçən]; "wieder" is unstressed, as in "wiederholen".
+  widersprechen: 'wiedersprechen',
+  widerspricht: 'wiederspricht',
+  widersprochen: 'wiedersprochen',
+  // #107: stressed on "Kri", [krˈiːtiːk]; the French ending gives [kriːtˈiːk].
+  Kritik: 'Kritique',
+  // #97: stressed on "Ho" with a schwa, [hˈoːtəl]; "Hotell" gives [hoːtˈɛl].
+  Hotel: 'Hotell',
+  Hotels: 'Hotells',
+  // #100: said with the German j, [jˈɔɡən], as "jobben" was.
+  joggen: 'dschoggen',
+  joggt: 'dschoggt',
+  gejoggt: 'gedschoggt',
+  // #100: said with a long e, [ˈandeːrɜzˌaɪts]; the hyphen gives [ˈandərɜzˈaɪts].
+  andererseits: 'anderer-seits',
+  // Not here, as no spelling helps (#92, #90, tried again in the sweep): Aprikose, Marmelade,
+  // Limonade, Karotte, Terrasse, Reklame and Katastrophe keep the stress on the first syllable
+  // with doubled letters, an h, accents or an apostrophe at any place; a hyphen stresses both parts.
 }
