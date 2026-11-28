@@ -302,7 +302,25 @@ questions:
       de: "*Man* ist das einfache Passiv, *sich lassen* heißt „kann“, *sein* + *zu* mit Termin heißt „muss“."
 
 review:
-  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
-    on the review sheet only; not a person)
-  date: 2026-11-28
-  pool: 178120e03513da3f
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
+      on the review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      choice-1: c03f7cfa
+      choice-2: b0575801
+      choice-3: 01a571ee
+      choice-4: 6dfee55e
+      choice-5: 495f2856
+      choice-6: "50245811"
+      choice-7: 5d1701a8
+      gap-1: 4dfafaf1
+      gap-2: c8b09135
+      gap-3: 6f092259
+      gap-4: 5435a834
+      true-1: fd4c7220
+      true-2: b9ff3709
+      true-3: 2fddb31f
+      true-4: 1c8a9615
+      error-1: c4f37576
+      error-2: e961f81f
+      match-1: 881c705d

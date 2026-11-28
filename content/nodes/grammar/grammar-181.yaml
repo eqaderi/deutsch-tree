@@ -381,7 +381,29 @@ questions:
       de: "Nach *mit* steht der Dativ (*dem*, im Plural *denen*), nach *für* der Akkusativ (*den*)."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: 82f6262e68fad9d2
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 3b77f2a6
+      gap-2: b4e1e6ef
+      gap-3: 35e2ea5a
+      gap-4: 1ab2d90c
+      gap-5: e4e75b15
+      choice-1: 9f4a0e78
+      choice-2: 041aa9e2
+      choice-3: 56b0ee10
+      true-1: 18893c52
+      true-2: db79b747
+      true-3: 599c1541
+      true-4: 65918bf4
+      typed-gap-1: c7911543
+      typed-gap-2: 9fb082c8
+      typed-gap-3: ddabc6ec
+      typed-gap-4: db3bacde
+      error-1: b1c394c1
+      error-2: 8a073da8
+      error-3: 0014eb55
+      order-1: 74c03b59
+      order-2: "45874e14"
+      match-1: 217af7c6

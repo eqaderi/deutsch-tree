@@ -391,7 +391,32 @@ questions:
       de: "Jedes Verb hat seine feste Präposition: *warten auf*, *sich interessieren für*, *träumen von*, *Angst haben vor*, *sich kümmern um*."
 
 review:
-  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
-    on the review sheet only; not a person)
-  date: 2026-11-28
-  pool: 5599dd6e79298ae6
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
+      on the review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: d598d5ed
+      gap-2: 3f14c029
+      gap-3: e5596242
+      gap-4: 62b1bd22
+      gap-5: "91895499"
+      gap-6: 082f1a70
+      gap-7: 977dcea9
+      choice-1: 513c97b8
+      choice-2: 5111cc28
+      choice-3: e1e28175
+      true-1: c558675c
+      true-2: 906e71e1
+      true-3: 470c44ae
+      true-4: 7a550ac1
+      typed-gap-1: 8bee0a9c
+      typed-gap-2: a89bf277
+      typed-gap-3: 44aba80d
+      typed-gap-4: 8614e0f6
+      typed-gap-5: 3132e9d2
+      error-1: 33f83673
+      error-2: dfc2a430
+      error-3: 7bb959ff
+      order-1: d50e2bf5
+      order-2: 0cce24dc
+      match-1: ed6c670f

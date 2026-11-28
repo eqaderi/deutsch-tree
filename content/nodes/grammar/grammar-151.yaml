@@ -377,7 +377,29 @@ questions:
       de: "Hunger ist der Grund fürs Kochen (*deshalb*), die Briefmarken sind der Grund für die Post (*denn*), und ohne Jacke wird dir kalt (*sonst*)."
 
 review:
-  reviewer: an independent AI agent (fresh Claude Opus 5.5 subagent, blind pass on
-    the review sheet only; not a person)
-  date: 2026-11-28
-  pool: 06e2334917b641c5
+  - reviewer: an independent AI agent (fresh Claude Opus 5.5 subagent, blind pass on
+      the review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: b8ae0bf3
+      gap-2: d6969338
+      gap-3: c366834b
+      gap-4: 610e1afa
+      gap-5: "60161882"
+      choice-1: 65c32fc2
+      choice-2: 3f370a04
+      choice-3: 0866a7f9
+      true-1: f6c8920b
+      true-2: f82e3644
+      true-3: abb3f0dd
+      true-4: b7e229a0
+      true-5: 20e3bde0
+      typed-gap-1: d8dd4aad
+      typed-gap-2: 5fddde3b
+      typed-gap-3: cba0af0e
+      typed-gap-4: 05fbb87f
+      error-1: 1e570a89
+      error-2: 791c97e4
+      order-1: 23feb7b4
+      order-2: 4b627bb8
+      match-1: 5eeba3da

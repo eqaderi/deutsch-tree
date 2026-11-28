@@ -366,9 +366,32 @@ questions:
       de: "Ohne neues Subjekt: *zu* + Infinitiv. Mit *dass* hat der Satz ein Subjekt, und das Verb passt dazu: *du bist*, *ich bin*."
 
 review:
-  reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
-    sheet only: the whole pool, then typed-gap-5 again after it was rewritten on
-    the first reviewer's objection, its key widened to the second reviewer's
-    answer; not people)"
-  date: 2026-11-28
-  pool: 0989be372e075cd9
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: the whole pool, then typed-gap-5 again after it was rewritten
+      on the first reviewer's objection, its key widened to the second
+      reviewer's answer; not people)"
+    date: 2026-11-28
+    questions:
+      gap-1: 0972cbd7
+      gap-2: 04dd1ca8
+      gap-3: 78b86296
+      gap-4: 41be8025
+      choice-1: 93db18c5
+      choice-2: 65da6940
+      choice-3: 6e45e65b
+      choice-4: 68eae746
+      true-1: 406a86a0
+      true-2: 32b425ae
+      true-3: c6cfe084
+      true-4: 54049e3c
+      true-5: 074dc4cd
+      typed-gap-1: 7560f51f
+      typed-gap-2: f55816ad
+      typed-gap-3: 156bb7ca
+      typed-gap-4: 2d85db9e
+      typed-gap-5: 3fb2064d
+      error-1: bf59109c
+      error-2: 086a1241
+      order-1: e8ff9e7c
+      order-2: 66110f50
+      match-1: 140bc52b

@@ -380,8 +380,32 @@ questions:
       de: "*Die Hälfte* ist besonders. Die anderen sind die Ordinalzahl mit *-el*."
 
 review:
-  reviewer: an independent AI agent (fresh Claude Opus 5.5 subagent, blind pass on
-    the review sheet only; q22 key widened to its answer einundeinhalb and
-    answered again by a second fresh subagent; not a person)
-  date: 2026-11-28
-  pool: 15f7c133fb872633
+  - reviewer: an independent AI agent (fresh Claude Opus 5.5 subagent, blind pass on
+      the review sheet only; q22 key widened to its answer einundeinhalb and
+      answered again by a second fresh subagent; not a person)
+    date: 2026-11-28
+    questions:
+      q1: da72ef27
+      q2: 7d182c42
+      q3: c2b32bfa
+      q4: b38ded68
+      q5: c31376e0
+      q6: 9c16b6e5
+      q7: 522be8b5
+      q8: c0a2bc1d
+      q9: "7e834066"
+      q10: e1f20b08
+      q11: 8a9f771c
+      q12: d5b645a4
+      q13: bee4701f
+      q14: 61d3157c
+      q15: 6294ccc6
+      q16: 0a9ebe6e
+      q17: c5227cc3
+      q18: eff65a0f
+      q19: e5b8d448
+      q20: f81dffba
+      q21: 7bb25da8
+      q22: 204fff12
+      q23: 37b69dd8
+      q24: "60902580"

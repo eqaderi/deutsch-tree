@@ -319,7 +319,28 @@ questions:
       de: "Das Warten dauert bis zur Rückkehr: *bis*. Der Anruf kommt vor der Abfahrt: *bevor*. Das Essen war zuerst fertig, im Plusquamperfekt: *nachdem*."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: ad2b372796ea737a
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 564f5ef7
+      gap-2: daff107e
+      gap-3: 1fccf317
+      gap-4: 7ba9c99f
+      choice-1: 07fdcb62
+      choice-2: e30e398c
+      choice-3: 3f46cfad
+      true-1: 69da2e7b
+      true-2: 909be83c
+      true-3: 99a55e5a
+      true-4: 8355d165
+      true-5: cf34cc21
+      typed-gap-1: 4fad6ebd
+      typed-gap-2: b5e8d7bc
+      typed-gap-3: 831f4d10
+      typed-gap-4: 2d4af9e2
+      error-1: 465668c4
+      error-2: eed3a559
+      order-1: 2efa787e
+      order-2: eb7f75c3
+      match-1: 42a1f44f

@@ -371,7 +371,29 @@ questions:
       de: "Jedes Wort mit seiner negativen Antwort: *schon* – *noch nicht*, *schon einmal* – *noch nie*, *schon etwas* – *noch nichts*, *noch* – *nicht mehr*."
 
 review:
-  reviewer: an independent AI agent (fresh Claude Opus 5.5 subagent, blind pass on
-    the review sheet only; not a person)
-  date: 2026-11-28
-  pool: 13fb3de8b5c1e4b3
+  - reviewer: an independent AI agent (fresh Claude Opus 5.5 subagent, blind pass on
+      the review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 8f35d549
+      gap-2: f3c255a6
+      gap-3: a0b150a4
+      gap-4: b6188927
+      gap-5: "0e407602"
+      gap-6: 12384a26
+      choice-1: 699411be
+      choice-2: 46007f59
+      choice-3: 8a0f8433
+      true-1: 9738e3bd
+      true-2: 37b9c86a
+      true-3: 1929b659
+      true-4: 5c18410e
+      typed-gap-1: e1a60553
+      typed-gap-2: f580f178
+      typed-gap-3: 4f58f25a
+      typed-gap-4: 7d202220
+      error-1: 048aa6f5
+      error-2: 77d783ba
+      order-1: 4253698c
+      order-2: 02d35c62
+      match-1: 86cf658f

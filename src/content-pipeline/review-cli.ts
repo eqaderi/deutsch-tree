@@ -6,15 +6,21 @@
  *
  *   node src/content-pipeline/review-cli.ts record <node-id> --answers <sheet.json> --reviewer "<who>"
  *     Compares the filled-in sheet with the key. Lists every disagreement and
- *     exits with status 1, or stores the review record in the node file.
+ *     exits with status 1, or adds a round to the review record in the node
+ *     file. A sheet may hold only some questions (pool --only): an earlier
+ *     round still stands for a question that has not changed since it.
  *     --answers may be given several times; for a question in several sheets
  *     the last one counts. --date <YYYY-MM-DD> replaces today's date.
  *
- * Both take --content <folder>. Status 2 means the command could not run.
+ *   node src/content-pipeline/review-cli.ts migrate
+ *     Turns every review record in the old form (one fingerprint of the whole
+ *     pool) into a round per question, where the old fingerprint still fits.
+ *
+ * All take --content <folder>. Status 2 means the command could not run.
  */
 import { readFile, writeFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
-import { blindPool, recordReview } from './review.ts'
+import { blindPool, migrateReviewRecords, recordReview } from './review.ts'
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -34,12 +40,20 @@ try {
     await pool(nodeId)
   } else if (command === 'record' && nodeId && values.answers.length > 0 && values.reviewer) {
     await record(nodeId, values.answers, values.reviewer)
+  } else if (command === 'migrate') {
+    const { stillValid, noLongerValid } = await migrateReviewRecords(values.content)
+    console.log(`${stillValid.length} review records in the old form turned into rounds.`)
+    if (noLongerValid.length > 0)
+      console.log(
+        `${noLongerValid.length} were of a pool that has changed since and still need a review: ${noLongerValid.join(', ')}`,
+      )
   } else {
     console.error(
       [
         'Usage:',
         '  pnpm review:pool <node-id> --out <sheet.json> [--only q3,q7]',
         '  pnpm review:record <node-id> --answers <sheet.json> --reviewer "<who answered it>"',
+        '  pnpm review:migrate',
       ].join('\n'),
     )
     process.exitCode = 2
@@ -72,7 +86,12 @@ async function record(nodeId: string, sheetFiles: string[], reviewer: string): P
 
   const result = await recordReview(values.content, nodeId, sheets, { reviewer, date: values.date })
   if (result.record) {
-    console.log(`Review of ${nodeId} recorded: ${result.record.reviewer}, ${result.record.date}.`)
+    const latest = result.record.at(-1)
+    const earlier = result.record.slice(0, -1).reduce((sum, round) => sum + Object.keys(round.questions).length, 0)
+    console.log(
+      `Review of ${nodeId} recorded: ${latest?.reviewer}, ${latest?.date}, ${Object.keys(latest?.questions ?? {}).length} questions.` +
+        (earlier > 0 ? ` Earlier rounds still stand for ${earlier} questions that did not change.` : ''),
+    )
     return
   }
   for (const { question, problem } of result.disagreements)

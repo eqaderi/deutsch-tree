@@ -421,11 +421,15 @@ export interface Disagreement {
   problem: string
 }
 
-export interface ReviewRecord {
+/** One round of a review: who answered which questions, and the fingerprint of each as it was answered. */
+export interface ReviewRound {
   reviewer: string
   date: string
-  pool: string
+  questions: Record<string, string>
 }
+
+/** The rounds of a node's review, the earliest first. */
+export type ReviewRecord = ReviewRound[]
 
 export interface ReviewResult {
   disagreements: Disagreement[]
@@ -464,6 +468,8 @@ export async function recordReview(
     for (const entry of parsed.data.questions) returned.set(entry.id, { ...entry, tasks: parsed.data.tasks ?? [] })
   }
 
+  const fingerprints = questionFingerprints(node)
+  const earlier = stillStanding(node.review ?? [], fingerprints)
   const disagreements: Disagreement[] = []
   for (const one of reviewed) {
     const { id, task } = one
@@ -471,7 +477,8 @@ export async function recordReview(
     const entry = returned.get(id)
     const again = `get it answered with "pnpm review:pool ${nodeId} --only ${id}"`
     if (!entry) {
-      disagree(`no reviewer has seen this question; ${again}`)
+      // An earlier round that answered the question as it is now still stands for it.
+      if (!earlier.some((round) => id in round.questions)) disagree(`no reviewer has seen this question; ${again}`)
       continue
     }
     // A sheet written before the options were mixed for the sheet shows them as written: the same question.
@@ -492,7 +499,15 @@ export async function recordReview(
   }
   if (disagreements.length > 0) return { disagreements, record: null }
 
-  const record = nodeFileSchema.shape.review.unwrap().parse({ ...by, pool: reviewFingerprint(node) })
+  const answeredNow = reviewed.filter((one) => returned.has(one.id)).map((one) => one.id)
+  const round: ReviewRound = {
+    ...by,
+    questions: Object.fromEntries(answeredNow.map((id) => [id, fingerprints[id] as string])),
+  }
+  const kept = earlier
+    .map((old) => ({ ...old, questions: withoutKeys(old.questions, answeredNow) }))
+    .filter((old) => Object.keys(old.questions).length > 0)
+  const record = nodeFileSchema.shape.review.unwrap().parse([...kept, round])
   await writeFile(file, withRecord(source, record))
   return { disagreements, record }
 }
@@ -522,7 +537,7 @@ interface Reviewable {
   kind: 'node' | 'mock-exam'
   file: string
   source: string
-  node: ReviewedContent & { id: string; level: string; title: { en: string } }
+  node: ReviewedContent & { id: string; level: string; title: { en: string }; review?: ReviewRecord }
   withRecord(source: string, record: ReviewRecord): string
 }
 
@@ -561,7 +576,7 @@ async function loadReviewable(contentDir: string, id: string): Promise<Reviewabl
     file,
     source,
     // A mock exam is reviewed as the practice tasks of its parts: "lesen-3/i2" is Lesen, Teil 3, item i2.
-    node: { id: exam.id, level: 'B1', title: exam.title, practice: mockExamTasks(exam) },
+    node: { id: exam.id, level: 'B1', title: exam.title, practice: mockExamTasks(exam), review: exam.review },
     withRecord: (text, record) =>
       withReviewRecord(
         text,
@@ -590,36 +605,125 @@ function readOrRefuse<T>(
 // ---------------------------------------------------------------------------
 
 /**
- * Identifies what a review covers: every question as the reviewer saw it,
- * the options of a choice in the order they are written, not the order the
- * sheet mixes them in (an order says nothing a review checks), and its
- * key; for the items of a practice task also the texts they are answered
- * from. Explanations are not part of it; the reviewer never sees
- * them. Takes the node file, or just the parts of it named here.
+ * A fingerprint of each question a review covers, by its id: the question as
+ * the reviewer saw it, the options of a choice in the order they are
+ * written, not the order the sheet mixes them in (an order says nothing a
+ * review checks), and its key; for an item of a practice task also the texts
+ * it is answered from, so that a changed text calls for a fresh answer to
+ * every item of its task. Explanations are not part of it; the reviewer never
+ * sees them. Takes the node file, or just the parts of it named here.
  */
-export function reviewFingerprint(node: ReviewedContent): string {
-  const questions = reviewedIn(node)
-    .map((entry) => ({ id: entry.id, blind: entry.blind, key: entry.key }))
-    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
-  // A node without practice tasks keeps the fingerprint it had before tasks existed.
-  const covered = node.practice ? { questions, tasks: node.practice.map(textsOf) } : questions
-  return createHash('sha256').update(canonical(covered)).digest('hex').slice(0, 16)
+export function questionFingerprints(node: ReviewedContent): Record<string, string> {
+  return Object.fromEntries(
+    reviewedIn(node).map((entry) => {
+      const covered = {
+        id: entry.id,
+        blind: entry.blind,
+        key: entry.key,
+        ...(entry.task ? { texts: textsOf(entry.task).texts } : {}),
+      }
+      return [entry.id, createHash('sha256').update(canonical(covered)).digest('hex').slice(0, 8)]
+    }),
+  )
+}
+
+/** The rounds of `record`, each with only the questions it answered as they are now; rounds left with none are dropped. */
+function stillStanding(record: ReviewRecord, fingerprints: Record<string, string>): ReviewRecord {
+  return record
+    .map((round) => ({
+      ...round,
+      questions: Object.fromEntries(
+        Object.entries(round.questions).filter(([id, print]) => fingerprints[id] === print),
+      ),
+    }))
+    .filter((round) => Object.keys(round.questions).length > 0)
+}
+
+function withoutKeys(questions: Record<string, string>, ids: string[]): Record<string, string> {
+  return Object.fromEntries(Object.entries(questions).filter(([id]) => !ids.includes(id)))
 }
 
 /**
  * Why a node may not be published as far as its review goes, or undefined
- * when it may. A mock exam is held to the same rule, as the practice tasks
- * of its parts (`what` is then "mock exam").
+ * when it may: every question it asks must be covered by a round of its
+ * review record, as it is now. A mock exam is held to the same rule, as the
+ * practice tasks of its parts (`what` is then "mock exam").
  */
 export function reviewProblem(
   node: ReviewedContent & Pick<NodeFile, 'id' | 'status' | 'review'>,
   what = 'node',
 ): string | undefined {
   if (node.status !== 'published') return undefined
-  const steps = `Run "pnpm review:pool ${node.id}"; the steps are in content/README.md`
-  if (!node.review) return `a published ${what} needs a review record. ${steps}`
-  if (node.review.pool !== reviewFingerprint(node)) {
-    return `the questions, their answers or the texts they are about changed after the review of ${node.review.date}, so the ${what} needs a new review. ${steps}`
+  const steps = `the steps are in content/README.md`
+  if (!node.review) return `a published ${what} needs a review record. Run "pnpm review:pool ${node.id}"; ${steps}`
+  const fingerprints = questionFingerprints(node)
+  const standing = stillStanding(node.review, fingerprints)
+  const open = Object.keys(fingerprints).filter((id) => !standing.some((round) => id in round.questions))
+  if (open.length > 0) {
+    const shown = open.length > 12 ? `${open.slice(0, 12).join(', ')} and ${open.length - 12} more` : open.join(', ')
+    return `${open.length} question${open.length === 1 ? '' : 's'} (${shown}) changed after the review, or came after it, so the ${what} needs a new review of ${open.length === 1 ? 'it' : 'them'}. Run "pnpm review:pool ${node.id} --only ${open.join(',')}"; ${steps}`
   }
   return undefined
+}
+
+// ---------------------------------------------------------------------------
+// Records in the old form
+// ---------------------------------------------------------------------------
+
+/**
+ * The fingerprint a record in the old form held: one for the whole pool, as
+ * `pnpm review:record` wrote it before records had rounds.
+ */
+function oldPoolFingerprint(node: ReviewedContent): string {
+  const questions = reviewedIn(node)
+    .map((entry) => ({ id: entry.id, blind: entry.blind, key: entry.key }))
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+  // A node without practice tasks kept the fingerprint it had before tasks existed.
+  const covered = node.practice ? { questions, tasks: node.practice.map(textsOf) } : questions
+  return createHash('sha256').update(canonical(covered)).digest('hex').slice(0, 16)
+}
+
+/** No fingerprint of a question: what a round holds for a question it answered in a form that is gone. */
+const NONE_NOW = '00000000'
+
+const oldRecord = z.strictObject({ reviewer: z.string(), date: z.string(), pool: z.string() })
+
+/**
+ * Turns every review record in the old form (`reviewer`, `date`, `pool`) under
+ * `contentDir` into a round. Where the pool fingerprint still fits, the round
+ * covers every question as it is now; where it does not, the round names the
+ * questions with no fingerprint of today, so the record still proves nothing
+ * and the check asks for a new review, as it did before.
+ */
+export async function migrateReviewRecords(
+  contentDir: string,
+): Promise<{ stillValid: string[]; noLongerValid: string[] }> {
+  const stillValid: string[] = []
+  const noLongerValid: string[] = []
+  for (const folder of ['nodes', MOCK_EXAMS_FOLDER]) {
+    const dir = path.join(contentDir, folder)
+    const entries = await readdir(dir, { recursive: true }).catch(() => [] as string[])
+    for (const entry of entries.filter((name) => name.endsWith('.yaml')).sort()) {
+      const file = path.join(dir, entry)
+      const source = await readFile(file, 'utf8')
+      const raw = parseYaml(source)
+      const old = oldRecord.safeParse(raw?.review)
+      if (!old.success) continue
+      delete raw.review
+      const covered: ReviewedContent =
+        folder === 'nodes'
+          ? readOrRefuse(file, toYaml(raw), (value) => nodeFileSchema.safeParse(value))
+          : { practice: mockExamTasks(readOrRefuse(file, toYaml(raw), (value) => mockExamFileSchema.safeParse(value))) }
+      const fingerprints = questionFingerprints(covered)
+      const valid = oldPoolFingerprint(covered) === old.data.pool
+      ;(valid ? stillValid : noLongerValid).push(String(raw.id))
+      const questions = valid
+        ? fingerprints
+        : Object.fromEntries(Object.keys(fingerprints).map((question) => [question, NONE_NOW]))
+      const record: ReviewRecord = [{ reviewer: old.data.reviewer, date: old.data.date, questions }]
+      const withoutRecord = source.replace(/^review:.*\n(?:[ \t]+.*(?:\n|$))*/m, '')
+      await writeFile(file, `${withoutRecord.trimEnd()}\n\n${toYaml({ review: record })}`)
+    }
+  }
+  return { stillValid, noLongerValid }
 }

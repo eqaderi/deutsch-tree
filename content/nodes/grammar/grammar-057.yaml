@@ -296,8 +296,30 @@ questions:
       de: "Mit neuem Subjekt: *ohne dass*, das Verb passt dazu (*ich habe*, *wir haben*). Mit demselben Subjekt: *ohne … zu*."
 
 review:
-  reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
-    sheet only: the whole pool, then true-5 and typed-gap-3 again after they
-    were rewritten on the first reviewer's objections; not people)"
-  date: 2026-11-28
-  pool: f6f6983237a66806
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: the whole pool, then true-5 and typed-gap-3 again after they
+      were rewritten on the first reviewer's objections; not people)"
+    date: 2026-11-28
+    questions:
+      gap-1: 541e53fa
+      gap-2: 94bea588
+      gap-3: 8b0843bc
+      gap-4: 91c1298b
+      choice-1: df7201b4
+      choice-2: d59a0b7b
+      choice-3: 4eda22b0
+      true-1: 9978b389
+      true-2: 2d16db9b
+      true-3: 81cb7172
+      true-4: dce3f5d9
+      true-5: f266edb4
+      true-6: 4c3e6374
+      typed-gap-1: 36531eeb
+      typed-gap-2: b99a28c4
+      typed-gap-3: 991b6f79
+      typed-gap-4: "9637e807"
+      error-1: d4bb0dc8
+      error-2: bafe462c
+      order-1: 079f9f8c
+      order-2: 4fa0d180
+      match-1: e17c798f

@@ -288,7 +288,26 @@ questions:
       de: "Wo *ein* keine Endung hat, zeigt das Adjektiv das Genus (*-er*, *-es*). Sonst *-e* oder *-en*."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: 91a61f4d2de2ae59
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 1d06b3a5
+      gap-2: 0f7f84dd
+      gap-3: 1d208c1a
+      gap-4: 07ec3d53
+      gap-5: 0e6004ea
+      choice-1: c2da7f74
+      choice-2: b6525340
+      choice-3: c3357dc5
+      true-1: 9fe2c6b3
+      true-2: a44ea857
+      true-3: 9c814271
+      typed-gap-1: d4b1e5bc
+      typed-gap-2: b91a3b6d
+      typed-gap-3: 883e6ef8
+      typed-gap-4: "66855824"
+      typed-gap-5: "2266e408"
+      error-1: 21f51ff4
+      error-2: 47d5ddf0
+      match-1: c23d7cb5

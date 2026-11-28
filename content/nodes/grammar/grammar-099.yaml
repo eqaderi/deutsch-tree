@@ -307,7 +307,27 @@ questions:
       de: "*Kennen* hat den Akkusativ (*denselben Mann*), *helfen* den Dativ (*derselben Frau*), das Subjekt steht im Nominativ (*dasselbe Kind*)."
 
 review:
-  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
-    on the review sheet only; not a person)
-  date: 2026-11-28
-  pool: bbd23bbbfe07476d
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
+      on the review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 1c053239
+      gap-2: 56cbef75
+      gap-3: 6a8924d7
+      gap-4: df9d8744
+      gap-5: fb109766
+      choice-1: 6684b1f7
+      choice-2: 13d0e791
+      choice-3: 32ac1328
+      true-1: 1dbf8bdd
+      true-2: 1032ffa1
+      true-3: 181d7475
+      typed-gap-1: 6af0baee
+      typed-gap-2: 84985b89
+      typed-gap-3: 764e71e0
+      typed-gap-4: 953921dd
+      typed-1: 0d3ebb75
+      error-1: c9ec224c
+      error-2: d0ec072b
+      order-1: c511a5e6
+      match-1: e23539e1
