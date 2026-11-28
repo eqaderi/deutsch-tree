@@ -197,9 +197,21 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   Einbahnstraße: 'Einbahn-straße',
   Fußgänger: 'Fuhs-gänger',
   Fußgängerzone: 'Fuhs-gängerzone',
+  // #110: "EU" is read as the diphthong of "Euro", [ˈɔø]; two letters with a space are spelt out,
+  // [ˈeː ˈuː] (with a hyphen Kerstin ran them together, heard as "EO").
+  EU: 'E U',
+  // #110: stressed on the first syllable, [ˈʊkraɪnɜ]; this spelling stresses "i", [ˈʊkrɑːˈiːnɜ].
+  Ukrainer: 'Ukra-ihner',
 
   // #107: stressed on the last syllable, [fɛɾɡəblˈɪç]; this spelling gives [fɛɾɾɡˈeːplɪç].
   vergeblich: 'verrgeeplich',
   // #111: read as [ɐbskˈɪdspɑːti], "ab-skids"; the hyphen gives [ˈapʃˌiːtspˈɑːti].
   Abschiedsparty: 'Abschieds-Party',
+
+  // #120: "Westend" read as [vˈɛstənt], "Westen-t"; the hyphen gives [vˈɛstˈɛnt]. "Toaster" read
+  // with two vowels, [tˈoːastɜ]; "Tohster" gives [tˈoːstɜ]. "Kapitän" stressed on the first
+  // syllable only, [kˈɑpiːtˌɛːn]; the hyphen stresses "tän", [kˈapiːtˈɛːn].
+  Westend: 'West-end',
+  Toaster: 'Tohster',
+  Kapitän: 'Kappi-tän',
 }

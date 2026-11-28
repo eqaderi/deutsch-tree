@@ -715,7 +715,7 @@ Comes after the grammar chapter: "Modal verbs and Konjunktiv II"
 5 nodes, 117 words:
 
 **B1-W10.1 Politics and the state** · سیاست و دولت · Politik und Staat · 26 words  
-der Staat · die Regierung · das Parlament · der Bundestag · der Bundeskanzler · der Bundespräsident · der Minister · der Bürgermeister · die Politik · der Politiker · politisch · die Partei · die Wahl · abstimmen · die Demokratie · demokratisch · konservativ · liberal · der Bund · das Bundesland · die Bundesrepublik Deutschland · die EU · die Europäische Union · das Europäisches Parlament · staatlich · national
+der Staat · die Regierung · das Parlament · der Bundestag · der Bundeskanzler · der Bundespräsident · der Minister · der Bürgermeister · die Politik · der Politiker · politisch · die Partei · die Wahl · abstimmen · die Demokratie · demokratisch · konservativ · liberal · der Bund · das Bundesland · die Bundesrepublik Deutschland · die EU · die Europäische Union · das Europäische Parlament · staatlich · national
 
 **B1-W10.2 Law and justice** · قانون و عدالت · Recht und Gerechtigkeit · 20 words  
 das Gesetz · das Recht · rechtlich · der Richter · der Anwalt · der Prozess · das Urteil · verurteilen · die Strafe · bestrafen · strafbar · schuldig · illegal · gerecht · gleichberechtigt · die Freiheit · befreit · das Gewissen · der Beweis · beweisen
@@ -727,7 +727,7 @@ die Kriminalpolizei · der Verbrecher · der Dieb · der Einbrecher · der Einbr
 die Gesellschaft · die Gemeinschaft · das Mitglied · die Organisation · sozial · der Friede · der Krieg · der Protest · protestieren · die Aktion · der Gott · menschlich · die Zukunft · die Vergangenheit · das Jahrhundert · das Jahrtausend · das Jahrzehnt · historisch · der König · zukünftig · heutig · ursprünglich · die Realität · die Wirklichkeit
 
 **B1-W10.5 Countries, origins and migration** · کشورها، خاستگاه و مهاجرت · Länder, Herkunft und Migration · 24 words  
-das Griechenland · der Grieche · das Griechisch · griechisch · die Türkei · der Türke · das Türkisch · türkisch · die Ukraine · der Ukrainer · das Ukrainisch · ukrainisch · der Migrant · die Migration · die Integration · integrieren · interkulturell · die Minderheit · die Mehrheit · die Bevölkerung · der Einwohner · der Bürger · die Herkunft · stammen
+Griechenland · der Grieche · das Griechisch · griechisch · die Türkei · der Türke · das Türkisch · türkisch · die Ukraine · der Ukrainer · das Ukrainisch · ukrainisch · der Migrant · die Migration · die Integration · integrieren · interkulturell · die Minderheit · die Mehrheit · die Bevölkerung · der Einwohner · der Bürger · die Herkunft · stammen
 
 #### B1-W11 Words: general verbs and describing
 
@@ -814,7 +814,7 @@ Each of these is a decision the word lists do not make. Tell me which ones to ch
 The corrections are one file, `content/vocabulary/scope-corrections.yaml`; each has its reason there.
 
 - 24 stems renamed to full words, 11 stems and 15 second spellings joined with their word, 29 entries with a preposition or with *sein* joined with their word (see 3, 4 and 5).
-- 14 headwords printed with brackets, slashes or dots brought to a plain form: *bio(logisch)* to *biologisch*, *nah(e)* to *nah*, *Schreck(en)* to *Schreck*, *Chat(room)* to *Chat*, *auf jeden/keinen Fall* to *auf jeden Fall*, *Speise-/-speise* to *die Speise*, *Europäische Parlament* to *Europäisches Parlament*, *Auszubildender* to *der/die Auszubildende*, *Hinweise* to *der Hinweis*.
+- 13 headwords printed with brackets, slashes or dots brought to a plain form: *bio(logisch)* to *biologisch*, *nah(e)* to *nah*, *Schreck(en)* to *Schreck*, *Chat(room)* to *Chat*, *auf jeden/keinen Fall* to *auf jeden Fall*, *Speise-/-speise* to *die Speise*, *Auszubildender* to *der/die Auszubildende*, *Hinweise* to *der Hinweis*.
 - *da(r)* is a word-building part (the first part of *dafür*, *darauf*), not a word.
 - *Zeugin* is the feminine form of *Zeuge*; the extraction had it under *Zeug*.
 - The region marks: the merged list called a word "not used in Germany" as soon as one of its rows had a mark. Now a word is regional only if it is in the B1 list alone and every row of it has a mark without Germany. That brought back *kosten*, *schlecht*, *Ferien*, *Geldbörse* and *Pension*.

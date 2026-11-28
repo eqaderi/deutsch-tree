@@ -1,13 +1,322 @@
-# Grammar list row 32.
+# Grammar list row 32. The infinitive with zu itself is row 53; here only
+# brauchen + zu as the negative of müssen, and nur brauchen + zu.
 id: grammar-032
 kind: grammar
 level: B1
 chapter: b1-modal-konjunktiv
 order: 1
-status: coming-soon
+status: published
 recogniseOnly: false
 prerequisites: [grammar-028, grammar-053]
 title:
   en: "*nicht* / *nur brauchen* + *zu*"
   fa: "*nicht brauchen* و *nur brauchen* با *zu*"
   de: "*nicht* / *nur brauchen* + *zu*"
+
+explanations:
+  en:
+    rule: >
+      *Nicht brauchen* + *zu* + infinitive means "not have to": it says the
+      same as *nicht müssen*. *Du musst heute nicht kommen.* = *Du brauchst
+      heute nicht zu kommen.* *Brauchen* is a regular verb in position 2
+      (*ich brauche*, *du brauchst*, *er braucht*, *ihr braucht*), and *zu*
+      with the infinitive goes to the end. With *kein* it works the same
+      way (*Ihr braucht keine Angst zu haben.*), and with *nur* it means
+      "only have to": *Sie brauchen das Formular nur zu unterschreiben.* In
+      a separable verb, *zu* goes between the prefix and the verb:
+      *abzuholen*, *aufzustehen*. Use *brauchen* + *zu* only with *nicht*,
+      *kein* or *nur*; for "have to" without them, say *müssen*. In speech
+      the *zu* is often left out, but write it. Do not mix it up with
+      *nicht dürfen*, which means "must not": it is forbidden.
+  fa:
+    rule: >
+      *nicht brauchen* با مصدر همراه *zu* یعنی «لازم نیست» و همان معنای
+      *nicht müssen* را دارد: *Du musst heute nicht kommen.* همان *Du brauchst
+      heute nicht zu kommen.* است. *brauchen* فعلی باقاعده است و در جایگاه
+      دوم صرف می‌شود (*ich brauche*، *du brauchst*، *er braucht*، *ihr
+      braucht*)؛ *zu* و مصدر به پایان جمله می‌روند. با *kein* نیز همین‌طور
+      است (*Ihr braucht keine Angst zu haben.*). با *nur* معنای «فقط کافی است»
+      می‌دهد: *Sie brauchen das Formular nur zu unterschreiben.* در فعل
+      جداشدنی، *zu* میان پیشوند و فعل می‌نشیند: *abzuholen*، *aufzustehen*.
+      این ساخت فقط با *nicht*، *kein* یا *nur* به کار می‌رود؛ بدون آن‌ها برای
+      «باید» از *müssen* استفاده کنید. در گفتار *zu* را اغلب نمی‌گویند، ولی
+      در نوشتن آن را بیاورید. این ساخت را با *nicht dürfen* اشتباه نگیرید؛
+      *nicht dürfen* یعنی «نباید، ممنوع است».
+  de:
+    rule: >
+      *Nicht brauchen* + *zu* + Infinitiv bedeutet: Es ist nicht nötig. Es ist
+      dasselbe wie *nicht müssen*: *Du musst heute nicht kommen.* = *Du
+      brauchst heute nicht zu kommen.* *Brauchen* ist ein regelmäßiges Verb
+      auf Position 2 (*ich brauche*, *du brauchst*, *er braucht*, *ihr
+      braucht*). *Zu* und der Infinitiv stehen am Ende. Mit *kein* geht es
+      genauso (*Ihr braucht keine Angst zu haben.*). Mit *nur* heißt es: Man
+      muss nur das tun, mehr nicht: *Sie brauchen das Formular nur zu
+      unterschreiben.* Bei trennbaren Verben steht *zu* zwischen Präfix und
+      Verb: *abzuholen*, *aufzustehen*. *Brauchen* + *zu* benutzt man nur mit
+      *nicht*, *kein* oder *nur*. Ohne diese Wörter sagt man *müssen*. Beim
+      Sprechen fehlt das *zu* oft, aber schreiben Sie es. Achtung: *Nicht
+      dürfen* heißt etwas anderes: Es ist verboten.
+
+table:
+  columns:
+    - { en: "With *müssen*", fa: "با *müssen*", de: "Mit *müssen*" }
+    - { en: "With *brauchen* + *zu*", fa: "با *brauchen* و *zu*", de: "Mit *brauchen* + *zu*" }
+  rows:
+    - [Du musst heute nicht kommen., Du brauchst heute nicht zu kommen.]
+    - [Ihr müsst kein Geld mitbringen., Ihr braucht kein Geld mitzubringen.]
+    - [Sie müssen nur unterschreiben., Sie brauchen nur zu unterschreiben.]
+    - [Ich muss nicht früh aufstehen., Ich brauche nicht früh aufzustehen.]
+    - [Er muss mich nicht abholen., Er braucht mich nicht abzuholen.]
+
+examples:
+  - de: Du brauchst heute nicht zu kochen. Wir essen im Restaurant.
+    en: You don't have to cook today. We're eating at the restaurant.
+    fa: امروز لازم نیست آشپزی کنی. در رستوران غذا می‌خوریم.
+  - de: Sie brauchen den Antrag nur zu unterschreiben.
+    en: You only have to sign the application.
+    fa: فقط کافی است درخواست را امضا کنید.
+  - de: Ihr braucht keine Angst zu haben. Der Hund ist ganz lieb.
+    en: You (plural) don't need to be afraid. The dog is very friendly.
+    fa: لازم نیست بترسید. سگ خیلی مهربان است.
+  - de: Morgen ist Feiertag. Ich brauche nicht früh aufzustehen.
+    en: Tomorrow is a holiday. I don't have to get up early.
+    fa: فردا تعطیل است. لازم نیست صبح زود بیدار شوم.
+  - de: Du brauchst mich nicht abzuholen. Ich nehme ein Taxi.
+    en: You don't have to pick me up. I'll take a taxi.
+    fa: لازم نیست دنبالم بیایی. تاکسی می‌گیرم.
+  - de: Diese Seite brauchen Sie nicht zu lesen.
+    en: You don't need to read this page.
+    fa: لازم نیست این صفحه را بخوانید.
+  - de: Man braucht nur auf den grünen Knopf zu drücken.
+    en: You only have to press the green button.
+    fa: فقط کافی است دکمهٔ سبز را فشار دهید.
+  - de: Mein Bruder braucht am Samstag nicht zu arbeiten.
+    en: My brother doesn't have to work on Saturday.
+    fa: برادرم شنبه لازم نیست کار کند.
+
+mistakes:
+  - wrong: Du brauchst heute nicht kochen.
+    right: Du brauchst heute nicht zu kochen.
+    why:
+      en: "*Brauchen* takes *zu* before the infinitive. In speech it is often left out; in writing it belongs there."
+      fa: "*brauchen* پیش از مصدر *zu* می‌گیرد. در گفتار گاهی حذف می‌شود، ولی در نوشتار باید بیاید."
+      de: "Nach *brauchen* steht *zu* vor dem Infinitiv. Beim Sprechen fehlt es oft, aber schreiben muss man es."
+  - wrong: Du brauchst mich nicht zu abholen.
+    right: Du brauchst mich nicht abzuholen.
+    why:
+      en: "*Abholen* is separable, so *zu* goes between the prefix and the verb: *abzuholen*, one word."
+      fa: "*abholen* فعل جداشدنی است، پس *zu* میان پیشوند و فعل می‌آید و یک واژه می‌شود: *abzuholen*."
+      de: "*Abholen* ist trennbar. *Zu* steht zwischen Präfix und Verb, in einem Wort: *abzuholen*."
+  - wrong: Du brauchst morgen zu arbeiten.
+    right: Du musst morgen arbeiten.
+    why:
+      en: '*Brauchen* + *zu* needs *nicht*, *kein* or *nur*. For a plain "have to", use *müssen*.'
+      fa: "*brauchen* با *zu* فقط همراه *nicht*، *kein* یا *nur* می‌آید. برای «باید» به‌تنهایی، *müssen* را به کار ببرید."
+      de: "*Brauchen* + *zu* geht nur mit *nicht*, *kein* oder *nur*. Sonst sagt man *müssen*."
+  - wrong: Morgen ist Sonntag. Du darfst nicht früh aufstehen.
+    right: Morgen ist Sonntag. Du brauchst nicht früh aufzustehen.
+    why:
+      en: "*Nicht dürfen* means it is forbidden. If it is only not necessary, say *nicht brauchen* + *zu* (or *nicht müssen*)."
+      fa: "*nicht dürfen* یعنی کاری ممنوع است. اگر فقط لازم نیست، *nicht brauchen* با *zu* (یا *nicht müssen*) بگویید."
+      de: "*Nicht dürfen* heißt: Es ist verboten. Wenn es nur nicht nötig ist, sagt man *nicht brauchen* + *zu* (oder *nicht müssen*)."
+  - wrong: Er brauch heute nicht zu arbeiten.
+    right: Er braucht heute nicht zu arbeiten.
+    why:
+      en: "*Brauchen* is regular: with *er* the ending is *-t*, *er braucht*."
+      fa: "*brauchen* باقاعده است: با *er* شناسهٔ *-t* می‌گیرد: *er braucht*."
+      de: "*Brauchen* ist regelmäßig. Bei *er* ist die Endung *-t*: *er braucht*."
+
+questions:
+  - id: q1
+    type: gap-fill
+    prompt: Du ___ heute nicht zu kochen. Wir essen im Restaurant.
+    options: [musst, darfst, brauchst]
+    answer: brauchst
+    explanation:
+      en: "Only *brauchen* goes with *nicht zu* + infinitive: *Du brauchst nicht zu kochen.*"
+      fa: "فقط *brauchen* با *nicht zu* و مصدر می‌آید: *Du brauchst nicht zu kochen.*"
+      de: "Nur *brauchen* steht mit *nicht zu* + Infinitiv: *Du brauchst nicht zu kochen.*"
+  - id: q2
+    type: gap-fill
+    prompt: Sie brauchen das Formular nur ___.
+    options: [unterschrieben, zu unterschreiben, unterschreiben]
+    answer: zu unterschreiben
+    explanation:
+      en: "After *brauchen* comes *zu* + infinitive: *nur zu unterschreiben*."
+      fa: "پس از *brauchen*، *zu* و مصدر می‌آید: *nur zu unterschreiben*."
+      de: "Nach *brauchen* steht *zu* + Infinitiv: *nur zu unterschreiben*."
+  - id: q3
+    type: gap-fill
+    prompt: Du brauchst mich nicht ___. Ich nehme ein Taxi.
+    options: [zu abholen, abzuholen, abholen zu]
+    answer: abzuholen
+    explanation:
+      en: "*Abholen* is separable, so *zu* goes inside: *abzuholen*."
+      fa: "*abholen* فعل جداشدنی است، پس *zu* میان آن می‌آید: *abzuholen*."
+      de: "*Abholen* ist trennbar, also steht *zu* in der Mitte: *abzuholen*."
+  - id: q4
+    type: gap-fill
+    prompt: Ihr braucht ___ Geld mitzubringen. Das Essen ist gratis.
+    options: [nichts, kein, nicht]
+    answer: kein
+    explanation:
+      en: "A noun without an article is negated with *kein*: *kein Geld*."
+      fa: "اسم بدون حرف تعریف با *kein* منفی می‌شود: *kein Geld*."
+      de: "Ein Nomen ohne Artikel verneint man mit *kein*: *kein Geld*."
+  - id: q5
+    type: multiple-choice
+    prompt: "Was bedeutet „Sie brauchen morgen nicht zu kommen.“?"
+    options: [Sie dürfen morgen nicht kommen., Sie sollen morgen kommen., Sie müssen morgen nicht kommen.]
+    answer: Sie müssen morgen nicht kommen.
+    explanation:
+      en: "*Nicht brauchen* + *zu* means the same as *nicht müssen*: it is not necessary."
+      fa: "*nicht brauchen* با *zu* همان *nicht müssen* است: لازم نیست."
+      de: "*Nicht brauchen* + *zu* ist dasselbe wie *nicht müssen*: Es ist nicht nötig."
+  - id: q6
+    type: multiple-choice
+    prompt: "Was bedeutet „Du brauchst nur anzurufen.“?"
+    options: [Du musst nur anrufen und sonst nichts., Du darfst nicht anrufen., Du musst nicht anrufen.]
+    answer: Du musst nur anrufen und sonst nichts.
+    explanation:
+      en: "*Nur brauchen* + *zu*: this one thing is enough, nothing more is needed."
+      fa: "*nur brauchen* با *zu*: همین یک کار کافی است و کار دیگری لازم نیست."
+      de: "*Nur brauchen* + *zu*: Das eine reicht, mehr ist nicht nötig."
+  - id: q7
+    type: multiple-choice
+    prompt: Es ist Sonntag. Du ___ nicht zur Arbeit zu gehen.
+    options: [musst, brauchst, sollst]
+    answer: brauchst
+    explanation:
+      en: "Only *brauchen* takes *zu* + infinitive; *müssen* and *sollen* take the infinitive without *zu*."
+      fa: "*zu* و مصدر فقط با *brauchen* جور است؛ *müssen* و *sollen* مصدر را بدون *zu* می‌گیرند."
+      de: "*Zu* + Infinitiv passt nur zu *brauchen*. Nach *müssen* und *sollen* steht der Infinitiv ohne *zu*."
+  - id: q8
+    type: multiple-choice
+    prompt: "Welcher Satz bedeutet dasselbe wie „Man muss den Knopf nur drücken.“?"
+    options: [Man braucht den Knopf zu drücken., Man braucht den Knopf nur zu drücken., Man darf den Knopf nur drücken.]
+    answer: Man braucht den Knopf nur zu drücken.
+    explanation:
+      en: "*Nur müssen* is *nur brauchen* + *zu*. Without *nur*, *brauchen* + *zu* is not used."
+      fa: "*nur müssen* همان *nur brauchen* با *zu* است. بدون *nur*، *brauchen* با *zu* به کار نمی‌رود."
+      de: "*Nur müssen* ist *nur brauchen* + *zu*. Ohne *nur* benutzt man *brauchen* + *zu* nicht."
+  - id: q9
+    type: true-false
+    prompt: Ich brauche morgen nicht früh aufzustehen.
+    answer: true
+    explanation:
+      en: "*Nicht brauchen* + *aufzustehen*, with *zu* inside the separable verb. The sentence is correct."
+      fa: "*nicht brauchen* با *aufzustehen* که *zu* میان فعل جداشدنی آمده است. جمله درست است."
+      de: "*Nicht brauchen* + *aufzustehen*, mit *zu* im trennbaren Verb. Der Satz ist richtig."
+  - id: q10
+    type: true-false
+    prompt: Du brauchst heute einzukaufen.
+    answer: false
+    explanation:
+      en: "*Brauchen* + *zu* needs *nicht*, *kein* or *nur*. Say *Du musst heute einkaufen.*"
+      fa: "*brauchen* با *zu* به *nicht*، *kein* یا *nur* نیاز دارد. بگویید: *Du musst heute einkaufen.*"
+      de: "*Brauchen* + *zu* braucht *nicht*, *kein* oder *nur*. Richtig: *Du musst heute einkaufen.*"
+  - id: q11
+    type: true-false
+    prompt: Sie brauchen keine Jacke mitzunehmen. Es ist warm.
+    answer: true
+    explanation:
+      en: "*Kein* + *brauchen* + *mitzunehmen*. The sentence is correct."
+      fa: "*kein* با *brauchen* و *mitzunehmen*. جمله درست است."
+      de: "*Kein* + *brauchen* + *mitzunehmen*. Der Satz ist richtig."
+  - id: q12
+    type: true-false
+    prompt: Du brauchst nicht zu anrufen.
+    answer: false
+    explanation:
+      en: "*Anrufen* is separable: *zu* goes inside, *anzurufen*."
+      fa: "*anrufen* فعل جداشدنی است و *zu* میان آن می‌آید: *anzurufen*."
+      de: "*Anrufen* ist trennbar: *zu* steht in der Mitte, *anzurufen*."
+  - id: q13
+    type: find-error
+    prompt: Er brauch heute nicht zu arbeiten.
+    answer: brauch
+    explanation:
+      en: "With *er* the verb ends in *-t*: *er braucht*."
+      fa: "با *er* فعل به *-t* ختم می‌شود: *er braucht*."
+      de: "Bei *er* endet das Verb auf *-t*: *er braucht*."
+  - id: q14
+    type: find-error
+    prompt: Wir brauchen morgen nicht früh aufstehen.
+    answer: aufstehen
+    explanation:
+      en: "After *brauchen* the infinitive takes *zu*; in a separable verb it goes inside: *aufzustehen*."
+      fa: "پس از *brauchen* مصدر *zu* می‌گیرد و در فعل جداشدنی *zu* میان آن می‌آید: *aufzustehen*."
+      de: "Nach *brauchen* steht der Infinitiv mit *zu*, beim trennbaren Verb in der Mitte: *aufzustehen*."
+  - id: q15
+    type: word-order
+    answers:
+      - [warum, brauchst, du, nicht, zu arbeiten]
+    end: "?"
+    explanation:
+      en: "Question word, *brauchst*, the subject, *nicht*, and *zu* + infinitive at the end."
+      fa: "واژهٔ پرسشی، *brauchst*، فاعل، *nicht* و در پایان *zu* با مصدر."
+      de: "Fragewort, *brauchst*, Subjekt, *nicht* und am Ende *zu* + Infinitiv."
+  - id: q16
+    type: typed-gap-fill
+    prompt: Sie brauchen das Formular nur ___ (unterschreiben).
+    answers: [zu unterschreiben]
+    explanation:
+      en: "After *brauchen*: *zu* + infinitive, *zu unterschreiben*."
+      fa: "پس از *brauchen*: *zu* و مصدر، یعنی *zu unterschreiben*."
+      de: "Nach *brauchen*: *zu* + Infinitiv, *zu unterschreiben*."
+  - id: q17
+    type: typed-gap-fill
+    prompt: Du brauchst mich nicht ___ (abholen).
+    answers: [abzuholen]
+    explanation:
+      en: "Separable verb: *zu* between *ab* and *holen*, *abzuholen*."
+      fa: "فعل جداشدنی: *zu* میان *ab* و *holen*، یعنی *abzuholen*."
+      de: "Trennbares Verb: *zu* zwischen *ab* und *holen*, *abzuholen*."
+  - id: q18
+    type: typed-gap-fill
+    prompt: Wir brauchen morgen nicht früh ___ (aufstehen).
+    answers: [aufzustehen]
+    explanation:
+      en: "Separable verb: *zu* between *auf* and *stehen*, *aufzustehen*."
+      fa: "فعل جداشدنی: *zu* میان *auf* و *stehen*، یعنی *aufzustehen*."
+      de: "Trennbares Verb: *zu* zwischen *auf* und *stehen*, *aufzustehen*."
+  - id: q19
+    type: typed-gap-fill
+    prompt: Meine Schwester ___ (brauchen) am Samstag nicht zu arbeiten.
+    answers: [braucht]
+    explanation:
+      en: "*Meine Schwester* is *sie*, so the ending is *-t*: *braucht*."
+      fa: "*meine Schwester* سوم‌شخص مفرد (*sie*) است، پس شناسه *-t* است: *braucht*."
+      de: "*Meine Schwester* ist *sie*, also Endung *-t*: *braucht*."
+  - id: q20
+    type: typed-answer
+    prompt: "Mit „brauchen“: Du musst nicht warten."
+    answers: [Du brauchst nicht zu warten]
+    explanation:
+      en: "*Musst nicht* becomes *brauchst nicht*, and the infinitive takes *zu*: *Du brauchst nicht zu warten.*"
+      fa: "*musst nicht* می‌شود *brauchst nicht* و مصدر *zu* می‌گیرد: *Du brauchst nicht zu warten.*"
+      de: "*Musst nicht* wird *brauchst nicht*, der Infinitiv bekommt *zu*: *Du brauchst nicht zu warten.*"
+  - id: q21
+    type: typed-answer
+    prompt: "Mit „brauchen“: Ihr müsst kein Geld mitbringen."
+    answers: [Ihr braucht kein Geld mitzubringen]
+    explanation:
+      en: "*Müsst* becomes *braucht*, and *mitbringen* becomes *mitzubringen*."
+      fa: "*müsst* می‌شود *braucht* و *mitbringen* می‌شود *mitzubringen*."
+      de: "*Müsst* wird *braucht*, und *mitbringen* wird *mitzubringen*."
+  - id: q22
+    type: matching
+    answer:
+      - [Du darfst hier nicht rauchen., Das ist verboten.]
+      - [Du brauchst nicht zu kommen., Das ist nicht nötig.]
+      - [Du musst um acht Uhr da sein., Das ist nötig.]
+    explanation:
+      en: "*Nicht dürfen*: forbidden. *Nicht brauchen* + *zu*: not necessary. *Müssen*: necessary."
+      fa: "*nicht dürfen*: ممنوع است. *nicht brauchen* با *zu*: لازم نیست. *müssen*: لازم است."
+      de: "*Nicht dürfen*: verboten. *Nicht brauchen* + *zu*: nicht nötig. *Müssen*: nötig."
+
+review:
+  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind,
+    review sheet only; not a person)
+  date: 2026-11-28
+  pool: d2bd6228e926654f
