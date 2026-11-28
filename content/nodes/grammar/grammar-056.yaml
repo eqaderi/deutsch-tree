@@ -4,10 +4,301 @@ kind: grammar
 level: B1
 chapter: b1-infinitive
 order: 5
-status: coming-soon
+status: published
 recogniseOnly: false
 prerequisites: [grammar-055]
 title:
   en: "*(an)statt … zu*, *ohne … zu*"
   fa: "*(an)statt … zu* و *ohne … zu*"
   de: "*(an)statt … zu*, *ohne … zu*"
+
+explanations:
+  en:
+    rule: >
+      *Ohne … zu* (without …-ing) says that something you might expect does
+      not happen: *Er ist weggefahren, ohne mich zu fragen.* *(An)statt … zu*
+      (instead of …-ing) says that someone does one thing in place of
+      another: *Statt zu lernen, sieht er fern.* *Anstatt* and *statt* mean the
+      same; *statt* is shorter and more common. Both groups are built like *um
+      … zu*: a comma, *ohne* or *statt* at the start, *zu* + infinitive at the
+      end, and no subject of their own. A separable verb takes *zu* inside:
+      *ohne anzurufen*. When the group comes first, it fills position 1, so
+      the conjugated verb follows it: *Statt zu lernen, sieht er fern.*
+  fa:
+    rule: >
+      *ohne … zu* (بدون این‌که، بی‌آن‌که) می‌گوید کاری که انتظارش می‌رود انجام
+      نمی‌شود: *Er ist weggefahren, ohne mich zu fragen.* *(an)statt … zu*
+      (به‌جای این‌که) می‌گوید کسی کاری را به‌جای کار دیگری انجام می‌دهد: *Statt
+      zu lernen, sieht er fern.* *anstatt* و *statt* یک معنا دارند؛ *statt*
+      کوتاه‌تر و رایج‌تر است. هر دو گروه مانند *um … zu* ساخته می‌شوند:
+      ویرگول، *ohne* یا *statt* در آغاز، *zu* و مصدر در پایان، و بی‌فاعل. فعل
+      جداشدنی *zu* را در میان می‌گیرد: *ohne anzurufen*. اگر گروه در آغاز جمله
+      بیاید، جایگاه اول را پر می‌کند و فعل صرف‌شده پس از آن می‌آید: *Statt zu
+      lernen, sieht er fern.*
+  de:
+    rule: >
+      *Ohne … zu* sagt: Etwas passiert nicht, obwohl man es erwartet. *Er ist
+      weggefahren, ohne mich zu fragen.* *(An)statt … zu* sagt: Man macht
+      etwas anderes. *Statt zu lernen, sieht er fern.* *Anstatt* und *statt*
+      bedeuten dasselbe, *statt* ist kürzer und häufiger. Beide sind wie *um …
+      zu* gebaut: ein Komma, am Anfang *ohne* oder *statt*, am Ende *zu* +
+      Infinitiv, kein eigenes Subjekt. Bei trennbaren Verben steht *zu* in der
+      Mitte: *ohne anzurufen*. Steht der Teil am Anfang, ist er Position 1.
+      Dann kommt das konjugierte Verb: *Statt zu lernen, sieht er fern.*
+
+table:
+  columns:
+    - { en: Main clause, fa: جملهٔ پایه, de: Hauptsatz }
+    - { en: Start, fa: آغاز گروه, de: Anfang }
+    - { en: Middle, fa: میانه, de: Mitte }
+    - { en: "End: *zu* + infinitive", fa: "پایان: *zu* و مصدر", de: "Ende: *zu* + Infinitiv" }
+  rows:
+    - ["Er ist weggefahren,", ohne, mich, zu fragen.]
+    - ["Sie hat unterschrieben,", ohne, den Vertrag, zu lesen.]
+    - ["Er ist gegangen,", ohne, sich, zu verabschieden.]
+    - ["Sie hat bezahlt,", ohne, lange, nachzudenken.]
+    - ["Er sieht fern,", statt, für die Prüfung, zu lernen.]
+    - ["Wir nehmen das Fahrrad,", anstatt, mit dem Auto, zu fahren.]
+
+examples:
+  - de: Er ist weggefahren, ohne mich zu fragen.
+    en: He drove off without asking me.
+    fa: بی‌آن‌که از من بپرسد، رفت.
+  - de: Sie hat das Formular unterschrieben, ohne es zu lesen.
+    en: She signed the form without reading it.
+    fa: فرم را نخوانده امضا کرد.
+  - de: Statt zu lernen, sieht er den ganzen Abend fern.
+    en: Instead of studying, he watches TV all evening.
+    fa: به‌جای درس خواندن، تمام شب تلویزیون تماشا می‌کند.
+  - de: Wir nehmen das Fahrrad, anstatt mit dem Auto zu fahren.
+    en: We take the bike instead of going by car.
+    fa: به‌جای این‌که با ماشین برویم، با دوچرخه می‌رویم.
+  - de: Er ist gegangen, ohne sich zu verabschieden.
+    en: He left without saying goodbye.
+    fa: بی‌خداحافظی رفت.
+  - de: Du kannst nicht einfach gehen, ohne etwas zu sagen.
+    en: You can't just leave without saying anything.
+    fa: نمی‌توانی همین‌طور بروی و هیچ چیزی نگویی.
+  - de: Anstatt mich anzurufen, hat sie mir eine Nachricht geschrieben.
+    en: Instead of calling me, she wrote me a message.
+    fa: به‌جای این‌که به من زنگ بزند، برایم پیام نوشت.
+  - de: Sie ist ins Büro gegangen, ohne zu frühstücken.
+    en: She went to the office without having breakfast.
+    fa: بدون صبحانه به اداره رفت.
+
+mistakes:
+  - wrong: Er ist gegangen, ohne zu sagen etwas.
+    right: Er ist gegangen, ohne etwas zu sagen.
+    why:
+      en: "*Zu* + infinitive closes the group; *etwas* comes before it."
+      fa: "*zu* و مصدر گروه را می‌بندند؛ *etwas* پیش از آن‌ها می‌آید."
+      de: "*Zu* + Infinitiv steht am Ende. *Etwas* steht davor."
+  - wrong: Er ist gegangen, ohne er etwas zu sagen.
+    right: Er ist gegangen, ohne etwas zu sagen.
+    why:
+      en: "The *ohne … zu* group has no subject: leave out *er*."
+      fa: "گروه *ohne … zu* فاعل ندارد: *er* نمی‌آید."
+      de: "Der Teil mit *ohne … zu* hat kein Subjekt. *Er* fällt weg."
+  - wrong: Er hat bezahlt, ohne zu nachdenken.
+    right: Er hat bezahlt, ohne nachzudenken.
+    why:
+      en: "*Nachdenken* is separable, so *zu* goes inside: *nachzudenken*."
+      fa: "*nachdenken* فعل جداشدنی است، پس *zu* میان آن می‌آید: *nachzudenken*."
+      de: "*Nachdenken* ist trennbar. *Zu* steht in der Mitte: *nachzudenken*."
+  - wrong: Statt zu lernen, er spielt Fußball.
+    right: Statt zu lernen, spielt er Fußball.
+    why:
+      en: "The *statt* group is position 1, so the verb *spielt* comes next, then *er*."
+      fa: "گروه *statt* جایگاه اول است، پس فعل *spielt* پس از آن می‌آید و سپس *er*."
+      de: "Der Teil mit *statt* ist Position 1. Dann kommt das Verb *spielt*, dann *er*."
+
+questions:
+  - id: gap-1
+    type: gap-fill
+    prompt: Er hat mein Fahrrad genommen, ___ mich zu fragen.
+    options: [um, ohne]
+    answer: ohne
+    explanation:
+      en: "He did not ask me, though he should have: *ohne mich zu fragen*."
+      fa: "از من نپرسید، با این‌که باید می‌پرسید: *ohne mich zu fragen*."
+      de: "Er hat mich nicht gefragt, aber das hätte er tun sollen: *ohne mich zu fragen*."
+  - id: gap-2
+    type: gap-fill
+    prompt: ___ mit dem Auto zu fahren, nehmen wir heute das Fahrrad.
+    options: [Statt, Um]
+    answer: Statt
+    explanation:
+      en: "The bike takes the place of the car: *Statt mit dem Auto zu fahren*."
+      fa: "دوچرخه جای ماشین را می‌گیرد: *Statt mit dem Auto zu fahren*."
+      de: "Das Fahrrad ersetzt das Auto: *Statt mit dem Auto zu fahren*."
+  - id: gap-3
+    type: gap-fill
+    prompt: Er hat den Vertrag unterschrieben, ohne ihn ___.
+    options: [zu lesen, liest, lesen]
+    answer: zu lesen
+    explanation:
+      en: "*Ohne* needs *zu* + infinitive at the end: *zu lesen*."
+      fa: "*ohne* به *zu* و مصدر در پایان نیاز دارد: *zu lesen*."
+      de: "Zu *ohne* gehört *zu* + Infinitiv am Ende: *zu lesen*."
+  - id: gap-4
+    type: gap-fill
+    prompt: Statt zu arbeiten, ___ er den ganzen Tag im Internet.
+    options: [surfen, surft, zu surfen]
+    answer: surft
+    explanation:
+      en: "The *statt* group is position 1, so the conjugated verb *surft* comes next."
+      fa: "گروه *statt* جایگاه اول است، پس فعل صرف‌شدهٔ *surft* پس از آن می‌آید."
+      de: "Der Teil mit *statt* ist Position 1. Danach kommt das konjugierte Verb *surft*."
+  - id: gap-5
+    type: gap-fill
+    prompt: Sie ist gegangen, ohne ___.
+    options: [sich verabschieden, zu sich verabschieden, sich zu verabschieden]
+    answer: sich zu verabschieden
+    explanation:
+      en: "*Sich* comes first, *zu* + infinitive last: *sich zu verabschieden*."
+      fa: "اول *sich* و در پایان *zu* و مصدر: *sich zu verabschieden*."
+      de: "Zuerst *sich*, am Ende *zu* + Infinitiv: *sich zu verabschieden*."
+  - id: choice-1
+    type: multiple-choice
+    prompt: Der Tank war fast leer, aber er ist weitergefahren, …
+    options: [ohne tanken., ohne zu tanken., ohne er tankt.]
+    answer: ohne zu tanken.
+    explanation:
+      en: "*Ohne* + *zu* + infinitive, without a subject: *ohne zu tanken*."
+      fa: "*ohne* با *zu* و مصدر و بدون فاعل: *ohne zu tanken*."
+      de: "*Ohne* + *zu* + Infinitiv, ohne Subjekt: *ohne zu tanken*."
+  - id: choice-2
+    type: multiple-choice
+    prompt: Statt den Arzt anzurufen, …
+    options: [sie hat im Internet gesucht., hat sie im Internet gesucht., im Internet sie hat gesucht.]
+    answer: hat sie im Internet gesucht.
+    explanation:
+      en: "The *statt* group is position 1, so the verb *hat* comes next, then *sie*."
+      fa: "گروه *statt* جایگاه اول است، پس فعل *hat* پس از آن می‌آید و سپس *sie*."
+      de: "Der Teil mit *statt* ist Position 1. Dann kommt das Verb *hat*, dann *sie*."
+  - id: true-1
+    type: true-false
+    prompt: Er hat bezahlt, ohne nachzudenken.
+    answer: true
+    explanation:
+      en: "*Nachdenken* is separable: *nachzudenken*. The sentence is correct."
+      fa: "*nachdenken* فعل جداشدنی است: *nachzudenken*. جمله درست است."
+      de: "*Nachdenken* ist trennbar: *nachzudenken*. Der Satz ist richtig."
+  - id: true-2
+    type: true-false
+    prompt: Sie ist zur Arbeit gefahren, ohne zu frühstücken.
+    answer: true
+    explanation:
+      en: "*Ohne zu frühstücken*: no subject, *zu* + infinitive. The sentence is correct."
+      fa: "*ohne zu frühstücken*: بدون فاعل و با *zu* و مصدر. جمله درست است."
+      de: "*Ohne zu frühstücken*: kein Subjekt, *zu* + Infinitiv. Der Satz ist richtig."
+  - id: true-3
+    type: true-false
+    prompt: Statt zu lernen, er spielt Computerspiele.
+    answer: false
+    explanation:
+      en: "The *statt* group is position 1, so the verb comes next: *Statt zu lernen, spielt er Computerspiele.*"
+      fa: "گروه *statt* جایگاه اول است، پس فعل پس از آن می‌آید: *Statt zu lernen, spielt er Computerspiele.*"
+      de: "Der Teil mit *statt* ist Position 1. Dann kommt das Verb: *Statt zu lernen, spielt er Computerspiele.*"
+  - id: true-4
+    type: true-false
+    prompt: Er ist gegangen, ohne etwas sagen.
+    answer: false
+    explanation:
+      en: "*Ohne* needs *zu*: *ohne etwas zu sagen*."
+      fa: "*ohne* به *zu* نیاز دارد: *ohne etwas zu sagen*."
+      de: "Zu *ohne* gehört *zu*: *ohne etwas zu sagen*."
+  - id: true-5
+    type: true-false
+    prompt: Anstatt mich anzurufen, hat er mir eine E-Mail geschrieben.
+    answer: true
+    explanation:
+      en: "*Anrufen* takes *zu* inside, and *hat* follows the group. The sentence is correct."
+      fa: "*anrufen* *zu* را در میان می‌گیرد و *hat* پس از گروه می‌آید. جمله درست است."
+      de: "*Anrufen* hat *zu* in der Mitte, *hat* steht nach dem Teil. Der Satz ist richtig."
+  - id: true-6
+    type: true-false
+    prompt: Sie hat die Jacke gekauft, ohne zu fragen den Preis.
+    answer: false
+    explanation:
+      en: "*Zu* + infinitive closes the group: *ohne nach dem Preis zu fragen*."
+      fa: "*zu* و مصدر گروه را می‌بندند: *ohne nach dem Preis zu fragen*."
+      de: "*Zu* + Infinitiv steht am Ende: *ohne nach dem Preis zu fragen*."
+  - id: typed-gap-1
+    type: typed-gap-fill
+    prompt: Er ist weggegangen, ohne die Rechnung ___ (bezahlen).
+    answers: [zu bezahlen]
+    explanation:
+      en: "*Bezahlen* is inseparable: *zu bezahlen*."
+      fa: "*bezahlen* فعل جدانشدنی است: *zu bezahlen*."
+      de: "*Bezahlen* ist untrennbar: *zu bezahlen*."
+  - id: typed-gap-2
+    type: typed-gap-fill
+    prompt: Statt den Bus ___ (nehmen), bin ich zu Fuß gegangen.
+    answers: [zu nehmen]
+    explanation:
+      en: "*Statt* + *zu* + infinitive: *zu nehmen*."
+      fa: "*statt* با *zu* و مصدر: *zu nehmen*."
+      de: "*Statt* + *zu* + Infinitiv: *zu nehmen*."
+  - id: typed-gap-3
+    type: typed-gap-fill
+    prompt: Er hat das Formular abgegeben, ohne es ___ (unterschreiben).
+    answers: [zu unterschreiben]
+    explanation:
+      en: "*Unterschreiben* is inseparable: *zu unterschreiben*."
+      fa: "*unterschreiben* فعل جدانشدنی است: *zu unterschreiben*."
+      de: "*Unterschreiben* ist untrennbar: *zu unterschreiben*."
+  - id: typed-gap-4
+    type: typed-gap-fill
+    prompt: Anstatt mich ___ (anrufen), hat sie mir geschrieben.
+    answers: [anzurufen]
+    explanation:
+      en: "*Anrufen* is separable: *anzurufen*."
+      fa: "*anrufen* فعل جداشدنی است: *anzurufen*."
+      de: "*Anrufen* ist trennbar: *anzurufen*."
+  - id: typed-gap-5
+    type: typed-gap-fill
+    prompt: Die Gäste sind gegangen, ohne ___ (aufräumen).
+    answers: [aufzuräumen]
+    explanation:
+      en: "*Aufräumen* is separable: *aufzuräumen*."
+      fa: "*aufräumen* فعل جداشدنی است: *aufzuräumen*."
+      de: "*Aufräumen* ist trennbar: *aufzuräumen*."
+  - id: error-1
+    type: find-error
+    prompt: Er ist gegangen, ohne die Tür abschließen.
+    answer: abschließen
+    explanation:
+      en: "*Ohne* needs *zu*, here inside the separable verb: *abzuschließen*."
+      fa: "*ohne* به *zu* نیاز دارد که این‌جا میان فعل جداشدنی می‌آید: *abzuschließen*."
+      de: "Zu *ohne* gehört *zu*, hier in der Mitte: *abzuschließen*."
+  - id: error-2
+    type: find-error
+    prompt: Sie spielt am Handy, statt ihre Hausaufgaben zu macht.
+    answer: macht
+    explanation:
+      en: "After *zu* comes the infinitive: *zu machen*."
+      fa: "پس از *zu* مصدر می‌آید: *zu machen*."
+      de: "Nach *zu* steht der Infinitiv: *zu machen*."
+  - id: order-1
+    type: word-order
+    answers:
+      - ["er ist gegangen,", ohne, sich, zu verabschieden]
+    explanation:
+      en: "*Ohne* opens the group, *sich* follows, and *zu verabschieden* closes it."
+      fa: "*ohne* گروه را آغاز می‌کند، سپس *sich* و در پایان *zu verabschieden* می‌آید."
+      de: "*Ohne* steht am Anfang, dann *sich*, am Ende *zu verabschieden*."
+  - id: order-2
+    type: word-order
+    answers:
+      - [statt, "zu lernen,", sieht, er, fern]
+    explanation:
+      en: "The *statt* group is position 1, then the verb *sieht*, the subject *er* and the prefix *fern*."
+      fa: "گروه *statt* جایگاه اول است، سپس فعل *sieht*، فاعل *er* و پیشوند *fern* می‌آیند."
+      de: "Der Teil mit *statt* ist Position 1, dann das Verb *sieht*, das Subjekt *er* und *fern*."
+
+review:
+  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+    review sheet only; not a person)
+  date: 2026-11-28
+  pool: d5f09cc40105d387
