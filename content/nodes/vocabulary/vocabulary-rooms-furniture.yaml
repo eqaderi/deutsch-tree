@@ -69,7 +69,6 @@ words:
       de: Unser Auto steht in der Garage.
       en: Our car is in the garage.
       fa: ماشینمان در پارکینگ است.
-    alsoAccepted: [die Tiefgarage]
 
   # The ground floor is one of the floors, so neither meaning is offered as a wrong one for the other.
   - word: Erdgeschoss
@@ -116,7 +115,6 @@ words:
       de: Die Tür zum Garten ist aus Glas.
       en: The door to the garden is made of glass.
       fa: دری که به باغ باز می‌شود شیشه‌ای است.
-    alsoAccepted: [die Haustür, die Wohnungstür, die Zimmertür]
 
   - word: Fenster
     class: noun
@@ -145,7 +143,7 @@ words:
       de: Die Heizung ist kaputt, und die Wohnung ist kalt.
       en: The heating is broken and the flat is cold.
       fa: شوفاژ خراب است و خانه سرد است.
-    alsoAccepted: [der Heizkörper, die Zentralheizung]
+    alsoAccepted: [der Heizkörper]
 
   - word: WC
     class: noun
@@ -160,7 +158,7 @@ words:
       de: Das WC ist gleich neben dem Bad.
       en: The toilet is right next to the bathroom.
       fa: توالت درست کنار حمام است.
-    alsoAccepted: [die Toilette, das Klo, die Gästetoilette]
+    alsoAccepted: [die Toilette]
 
   - word: Stuhl
     class: noun
@@ -189,7 +187,7 @@ words:
       de: Die Lampe über dem Tisch ist neu.
       en: The lamp above the table is new.
       fa: چراغ بالای میز نو است.
-    alsoAccepted: [die Leuchte, die Stehlampe, die Tischlampe, das Licht]
+    alsoAccepted: [die Leuchte]
 
   - word: Fernseher
     class: noun
@@ -221,7 +219,7 @@ words:
       de: Das Gerät ist neu, aber es funktioniert nicht.
       en: The device is new, but it doesn't work.
       fa: این دستگاه نو است، اما کار نمی‌کند.
-    alsoAccepted: [der Apparat, die Maschine, das Elektrogerät]
+    alsoAccepted: [der Apparat, die Maschine]
     tooCloseTo: [Apparat, Fernseher, Lampe]
 
   - word: Apparat
@@ -277,7 +275,7 @@ words:
       de: Im Sommer renovieren wir die Küche.
       en: In the summer we're renovating the kitchen.
       fa: تابستان آشپزخانه را نوسازی می‌کنیم.
-    alsoAccepted: [sanieren, modernisieren, erneuern]
+    alsoAccepted: [sanieren, erneuern]
 
   - word: bauen
     class: verb

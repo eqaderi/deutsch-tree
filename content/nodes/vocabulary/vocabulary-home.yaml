@@ -25,7 +25,7 @@ words:
       de: Das Haus hat einen großen Garten.
       en: The house has a big garden.
       fa: این خانه باغ بزرگی دارد.
-    alsoAccepted: [das Gebäude, das Einfamilienhaus, das Wohnhaus, das Heim, das Zuhause]
+    alsoAccepted: [das Wohnhaus]
 
   # A "Wohnung" may be any size, an "Apartment" is a small one; each is right when the other is asked for.
   - word: Wohnung
@@ -41,7 +41,6 @@ words:
       de: Unsere Wohnung hat einen Balkon.
       en: Our flat has a balcony.
       fa: آپارتمان ما بالکن دارد.
-    alsoAccepted: [das Apartment, die Mietwohnung]
     tooCloseTo: [Apartment]
 
   - word: Apartment
@@ -57,7 +56,7 @@ words:
       de: Im Urlaub mieten wir ein Apartment am Meer.
       en: On holiday we rent a small flat by the sea.
       fa: در تعطیلات یک آپارتمان کوچک کنار دریا اجاره می‌کنیم.
-    alsoAccepted: [die Wohnung, die Einzimmerwohnung, das Studio, die Ferienwohnung]
+    alsoAccepted: [die Einzimmerwohnung, das Studio]
 
   # "Zimmer" is a room of a home or a hotel, "Raum" any room; each is right when the other is asked for.
   - word: Zimmer
@@ -133,7 +132,7 @@ words:
       de: Entschuldigung, wo ist die Toilette?
       en: Excuse me, where is the toilet?
       fa: ببخشید، دستشویی کجاست؟
-    alsoAccepted: [das WC, das Klo]
+    alsoAccepted: [das WC]
 
   - word: Balkon
     class: noun
@@ -176,7 +175,7 @@ words:
       de: Der Aufzug ist kaputt, wir nehmen die Treppe.
       en: The lift is broken, we'll take the stairs.
       fa: آسانسور خراب است، از پله‌ها می‌رویم.
-    alsoAccepted: [die Stiege, die Stufen, das Treppenhaus]
+    alsoAccepted: [die Stiege]
 
   # A floor of a house. "Stöcke" are sticks, so the plural taught is "Stockwerke" (scope-corrections.yaml);
   # after a number "Stock" stays as it is: "drei Stock hoch".
@@ -193,7 +192,7 @@ words:
       de: Ich wohne im vierten Stock, und das Haus hat sechs Stockwerke.
       en: I live on the fourth floor, and the building has six storeys.
       fa: من در طبقهٔ چهارم زندگی می‌کنم و این ساختمان شش طبقه دارد.
-    alsoAccepted: [das Stockwerk, die Etage, das Geschoss, das Obergeschoss]
+    alsoAccepted: [das Stockwerk, die Etage, das Geschoss]
 
   - word: Aufzug
     class: noun
@@ -223,7 +222,6 @@ words:
       de: Der Eingang ist hinter dem Haus.
       en: The entrance is behind the house.
       fa: ورودی پشت ساختمان است.
-    alsoAccepted: [die Eingangstür, die Haustür]
 
   - word: Ausgang
     class: noun
@@ -238,7 +236,6 @@ words:
       de: Wo ist hier der Ausgang?
       en: Where is the exit here?
       fa: خروجی اینجا کجاست؟
-    alsoAccepted: [der Notausgang]
 
   - word: Miete
     class: noun
@@ -253,7 +250,7 @@ words:
       de: Wir zahlen 800 Euro Miete im Monat.
       en: We pay 800 euros rent a month.
       fa: ماهی ۸۰۰ یورو اجاره می‌دهیم.
-    alsoAccepted: [die Kaltmiete, die Warmmiete, die Monatsmiete]
+    alsoAccepted: [die Monatsmiete]
 
   - word: mieten
     class: verb
@@ -293,7 +290,7 @@ words:
       de: Der Vermieter repariert die Heizung.
       en: The landlord is repairing the heating.
       fa: صاحب‌خانه شوفاژ را تعمیر می‌کند.
-    alsoAccepted: [die Vermieterin, der Hausbesitzer, der Hauseigentümer, der Eigentümer, der Hauswirt]
+    alsoAccepted: [die Vermieterin, der Hauswirt]
 
   - word: umziehen
     class: verb
@@ -321,7 +318,6 @@ words:
       de: Ich kann meinen Schlüssel nicht finden.
       en: I can't find my key.
       fa: نمی‌توانم کلیدم را پیدا کنم.
-    alsoAccepted: [der Türschlüssel, der Hausschlüssel]
 
 review:
   reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet

@@ -39,7 +39,6 @@ words:
       de: Möchtest du eine Tasse Tee?
       en: Would you like a cup of tea?
       fa: یک فنجان چای می‌خواهی؟
-    alsoAccepted: [der Becher]
 
   - word: Teller
     class: noun
@@ -135,7 +134,6 @@ words:
       de: Er brät die Kartoffeln in der Pfanne.
       en: He's frying the potatoes in the pan.
       fa: او سیب‌زمینی‌ها را در ماهیتابه سرخ می‌کند.
-    alsoAccepted: [anbraten, frittieren]
 
   # The scope list gives "(sich)": "sich schneiden" is to cut yourself. The word is asked as "to cut".
   - word: schneiden
@@ -149,7 +147,6 @@ words:
       de: Kannst du bitte die Zwiebeln schneiden?
       en: Can you cut the onions, please?
       fa: می‌شود لطفاً پیازها را خرد کنی؟
-    alsoAccepted: [klein schneiden, kleinschneiden, zerschneiden, abschneiden]
 
   - word: probieren
     class: verb
@@ -162,7 +159,7 @@ words:
       de: Probier mal die Soße, ist sie gut so?
       en: Taste the sauce. Is it good like this?
       fa: سس را بچش، همین‌طور خوب است؟
-    alsoAccepted: [kosten, versuchen, ausprobieren, abschmecken]
+    alsoAccepted: [kosten, versuchen, ausprobieren]
 
   - word: Rezept
     class: noun
@@ -326,7 +323,7 @@ words:
       de: Der Koch in diesem Restaurant kommt aus Spanien.
       en: The chef in this restaurant comes from Spain.
       fa: آشپز این رستوران اهل اسپانیاست.
-    alsoAccepted: [die Köchin, der Chefkoch, die Chefköchin]
+    alsoAccepted: [die Köchin]
 
 review:
   reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review

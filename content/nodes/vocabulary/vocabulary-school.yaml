@@ -25,7 +25,6 @@ words:
       de: Die Schule beginnt um acht Uhr.
       en: School starts at eight o'clock.
       fa: مدرسه ساعت هشت شروع می‌شود.
-    alsoAccepted: [die Grundschule]
 
   - word: Schüler
     class: noun
@@ -55,7 +54,7 @@ words:
       de: Der Lehrer erklärt die Grammatik.
       en: The teacher explains the grammar.
       fa: معلم دستور زبان را توضیح می‌دهد.
-    alsoAccepted: [die Lehrerin, der Kursleiter, die Kursleiterin]
+    alsoAccepted: [die Lehrerin]
 
   - word: Student
     class: noun
@@ -97,7 +96,7 @@ words:
       de: Nach dem Studium möchte ich in Berlin arbeiten.
       en: After my studies I'd like to work in Berlin.
       fa: بعد از پایان دانشگاه می‌خواهم در برلین کار کنم.
-    alsoAccepted: [das Hochschulstudium, der Studiengang, die Studienzeit]
+    alsoAccepted: [das Hochschulstudium, der Studiengang]
 
   - word: Kurs
     class: noun
@@ -112,7 +111,7 @@ words:
       de: Der Kurs beginnt am Montag.
       en: The course starts on Monday.
       fa: دوره از دوشنبه شروع می‌شود.
-    alsoAccepted: [der Deutschkurs, der Sprachkurs, der Lehrgang]
+    alsoAccepted: [der Lehrgang]
 
   - word: Unterricht
     class: noun
@@ -127,7 +126,7 @@ words:
       de: Der Unterricht dauert neunzig Minuten.
       en: The lesson lasts ninety minutes.
       fa: کلاس نود دقیقه طول می‌کشد.
-    alsoAccepted: [die Unterrichtsstunde, die Stunde, die Lektion]
+    alsoAccepted: [die Unterrichtsstunde, die Stunde]
 
   - word: Klasse
     class: noun
@@ -207,7 +206,6 @@ words:
       de: Hast du einen Bleistift für mich?
       en: Do you have a pencil for me?
       fa: یک مداد برای من داری؟
-    alsoAccepted: [der Stift]
 
   - word: Kugelschreiber
     class: noun
@@ -222,7 +220,6 @@ words:
       de: Mein Kugelschreiber schreibt nicht mehr.
       en: My pen doesn't write any more.
       fa: خودکارم دیگر نمی‌نویسد.
-    alsoAccepted: [der Kuli, der Stift]
 
   # A homework is a task too; neither is offered as a wrong meaning of the other.
   - word: Aufgabe
@@ -271,7 +268,7 @@ words:
       de: Morgen schreiben wir einen Test.
       en: We are having a test tomorrow.
       fa: فردا یک آزمون کوتاه داریم.
-    alsoAccepted: [die Prüfung, der Kurztest, die Klassenarbeit]
+    alsoAccepted: [der Kurztest]
     tooCloseTo: [Prüfung]
 
   - word: Prüfung
@@ -287,7 +284,7 @@ words:
       de: Die Prüfung ist im Juni.
       en: The exam is in June.
       fa: امتحان در ماه ژوئن است.
-    alsoAccepted: [das Examen, die Abschlussprüfung, die Klausur, der Test]
+    alsoAccepted: [das Examen, die Klausur]
     tooCloseTo: [Test]
 
   - word: Fehler
@@ -303,7 +300,6 @@ words:
       de: Im Text sind drei Fehler.
       en: There are three mistakes in the text.
       fa: در متن سه اشتباه هست.
-    alsoAccepted: [der Irrtum]
 
   - word: Lösung
     class: noun
@@ -389,8 +385,7 @@ words:
       de: Bitte füllen Sie diesen Bogen aus.
       en: Please fill in this form.
       fa: لطفاً این برگه را پر کنید.
-    alsoAccepted:
-      [das Blatt, das Formular, der Fragebogen, der Antwortbogen, das Arbeitsblatt, das Blatt Papier, der Zettel]
+    alsoAccepted: [das Blatt, das Formular, das Blatt Papier]
 
 review:
   reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet

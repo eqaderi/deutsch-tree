@@ -27,7 +27,6 @@ words:
       de: Jedes Mal, wenn ich koche, klingelt das Telefon.
       en: Every time I cook, the phone rings.
       fa: هر بار که آشپزی می‌کنم، تلفن زنگ می‌زند.
-    alsoAccepted: [jedesmal]
 
   - word: jederzeit
     class: adverb
@@ -65,7 +64,7 @@ words:
       de: Ich wohne vorläufig bei meinem Bruder, bis ich eine Wohnung finde.
       en: For the time being I'm living at my brother's until I find a flat.
       fa: فعلاً تا وقتی آپارتمانی پیدا کنم، پیش برادرم زندگی می‌کنم.
-    alsoAccepted: [vorübergehend, provisorisch, erst mal, erst einmal]
+    alsoAccepted: [vorübergehend, provisorisch, erst einmal]
 
   - word: rechtzeitig
     class: adjective
@@ -254,7 +253,6 @@ words:
       de: Wochentags stehe ich um halb sechs auf.
       en: On weekdays I get up at half past five.
       fa: در روزهای هفته ساعت پنج و نیم بیدار می‌شوم.
-    alsoAccepted: [werktags]
     tooCloseTo: [werktags]
 
   - word: werktags
@@ -268,7 +266,6 @@ words:
       de: Das Geschäft ist werktags von neun bis zwanzig Uhr geöffnet.
       en: The shop is open on working days from nine a.m. to eight p.m.
       fa: فروشگاه در روزهای کاری از ساعت نه صبح تا هشت شب باز است.
-    alsoAccepted: [wochentags]
 
   - word: sonnabends
     class: adverb
@@ -333,7 +330,7 @@ words:
       de: Kannst du das bitte noch mal erklären?
       en: Can you explain that one more time, please?
       fa: می‌شود لطفاً یک بار دیگر توضیحش بدهی؟
-    alsoAccepted: [nochmal, noch einmal, nochmals, wieder]
+    alsoAccepted: [nochmal, noch einmal]
     tooCloseTo: [nochmals]
 
   - word: nochmals
@@ -347,7 +344,7 @@ words:
       de: Vielen Dank nochmals für Ihre schnelle Antwort.
       en: Thank you once again for your quick reply.
       fa: بار دیگر از پاسخ سریعتان سپاسگزارم.
-    alsoAccepted: [noch mal, nochmal, noch einmal, erneut]
+    alsoAccepted: [noch einmal, erneut]
 
 review:
   reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
