@@ -266,7 +266,7 @@ questions:
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: ___ denkst du gerade? – An das Wochenende.
-    answers: [Woran, An was]
+    answers: [Woran]
     explanation:
       en: "*Denken an* and a thing: *woran*. *An* begins with a vowel, so *wo-* takes an *-r-*."
       fa: "*denken an* و یک چیز: *woran*. *an* با واکه شروع می‌شود، پس *wo-* یک *-r-* می‌گیرد."
@@ -274,7 +274,7 @@ questions:
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Morgen beginnt der Urlaub. Ich freue mich schon ___ (da- / auf).
-    answers: [darauf, drauf]
+    answers: [darauf]
     explanation:
       en: "The holiday is still to come: *sich freuen auf*, and for a thing *darauf*."
       fa: "تعطیلات هنوز در پیش است: *sich freuen auf* و برای یک چیز *darauf*."
@@ -290,7 +290,7 @@ questions:
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: ___ geht es in dem Buch? – Um eine Reise.
-    answers: [Worum, Um was]
+    answers: [Worum]
     explanation:
       en: "*Es geht um* and a thing: *worum*."
       fa: "*es geht um* و یک چیز: *worum*."
@@ -343,8 +343,7 @@ questions:
       de: "Das Fragewort kommt von der Präposition des Verbs: *auf* – *worauf*, *von* – *wovon*, *an* – *woran*, *für* – *wofür*, *vor* – *wovor*."
 
 review:
-  reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
-    sheet only: every question, then typed-gap-3 again after its hint was added;
-    not people)"
+  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, sheet only;
+    23 questions)
   date: 2026-11-28
-  pool: fd57ca1cb94416e0
+  pool: bb0173e118831203

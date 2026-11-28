@@ -277,7 +277,7 @@ questions:
   - id: q17
     type: typed-gap-fill
     prompt: Danke für die Einladung, aber ich kann am Samstag nicht kommen. Ich muss dir leider ___.
-    answers: [absagen, einen Korb geben]
+    answers: [absagen]
     explanation:
       en: A polite no is *Ich muss leider absagen.* To say no to a person, *absagen* takes the dative, *dir* or *Ihnen*.
       fa: "پاسخ منفی مؤدبانه *Ich muss leider absagen.* است. برای رد کردن دعوت کسی، *absagen* با حالت *Dativ* می‌آید: *dir* یا *Ihnen*."
@@ -311,6 +311,7 @@ questions:
       de: Bei *du* heißt es *kannst*, und das Verb steht in der Frage vorne.
 
 review:
-  reviewer: an independent AI agent (three fresh subagents, blind to the key)
+  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, sheet only;
+    20 questions)
   date: 2026-11-28
-  pool: 4ff93d3aeeecde8f
+  pool: 4983ecab4fe7eaba

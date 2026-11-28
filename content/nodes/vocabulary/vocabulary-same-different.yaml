@@ -1,35 +1,313 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-same-different
 kind: vocabulary
 level: B1
 chapter: b1-words-general
 order: 4
-status: coming-soon
+status: published
 title:
   en: "Same or different? Usual or strange?"
   fa: "یکسان یا متفاوت؟ معمولی یا عجیب؟"
   de: "Gleich oder anders? Normal oder seltsam?"
+attemptSize: 15
 words:
   - word: ähnlich
+    class: adjective
+    level: B1
+    meaning:
+      en: similar, alike (almost the same)
+      fa: شبیه، مشابه
+    definition: fast gleich, aber nicht ganz
+    example:
+      de: Du siehst deiner Schwester sehr ähnlich.
+      en: You look very like your sister.
+      fa: خیلی شبیه خواهرت هستی.
+    tooCloseTo: [derselbe, einheitlich]
+
   - word: allgemein
+    class: adjective
+    level: B1
+    meaning:
+      en: general
+      fa: کلی، عمومی
+    definition: für alle oder fast alle, nicht nur für einen einzelnen Fall
+    example:
+      de: Das ist eine allgemeine Regel, aber es gibt Ausnahmen.
+      en: That's a general rule, but there are exceptions.
+      fa: این یک قاعدهٔ کلی است، اما استثنا هم دارد.
+    alsoAccepted: [generell]
+
   - word: speziell
+    class: adjective
+    level: B1
+    meaning:
+      en: special, specific (made for one purpose or group)
+      fa: ویژه، تخصصی
+    definition: nur für einen Zweck oder für eine Gruppe gemacht
+    example:
+      de: Für Kinder gibt es spezielle Kurse am Nachmittag.
+      en: There are special courses for children in the afternoon.
+      fa: برای بچه‌ها بعدازظهرها کلاس‌های ویژه‌ای هست.
+    alsoAccepted: [spezifisch, besondere, besonderer, besonderes]
+    tooCloseTo: [besondere, bestimmt]
+
   - word: besondere
+    class: adjective
+    level: B1
+    meaning:
+      en: special, particular (not like the others)
+      fa: خاص (متفاوت با بقیه)
+    definition: nicht so wie die anderen; oft wichtiger oder schöner als sonst
+    example:
+      de: Heute ist ein besonderer Tag für uns.
+      en: Today is a special day for us.
+      fa: امروز روز خاصی برای ماست.
+    alsoAccepted: [besonderer, besonderes, besonderen, besonders, speziell]
+    tooCloseTo: [speziell, ungewöhnlich, bestimmt]
+
   - word: bestimmt
+    class: adjective
+    level: B1
+    meaning:
+      en: certain, particular (one that is meant, though not named)
+      fa: معین (همان که در نظر است)
+    definition: genau eine Sache oder Person, auch wenn man nicht sagt, welche
+    example:
+      de: Suchst du ein bestimmtes Buch?
+      en: Are you looking for a particular book?
+      fa: دنبال کتاب مشخصی می‌گردی؟
+    tooCloseTo: [speziell, besondere, irgendein]
+
   - word: individuell
+    class: adjective
+    level: B1
+    meaning:
+      en: individual (suited to each person)
+      fa: متناسب با هر فرد
+    definition: für jeden Menschen anders, so, wie er es braucht
+    example:
+      de: Die Lehrerin gibt jedem Schüler individuelle Tipps.
+      en: The teacher gives every pupil individual tips.
+      fa: معلم به هر دانش‌آموز توصیه‌های فردی می‌دهد.
+    tooCloseTo: [persönlich]
+
   - word: persönlich
+    class: adjective
+    level: B1
+    meaning:
+      en: personal; in person
+      fa: شخصی؛ شخصاً، حضوری
+    definition: nur für einen Menschen oder von ihm selbst; oder selbst da, nicht am Telefon
+    example:
+      de: Ich möchte mit dem Chef persönlich sprechen.
+      en: I'd like to speak to the boss in person.
+      fa: می‌خواهم شخصاً با رئیس صحبت کنم.
+    tooCloseTo: [individuell, selber]
+
   - word: einheitlich
+    class: adjective
+    level: B1
+    meaning:
+      en: uniform, the same for all
+      fa: یکسان، یکدست
+    definition: für alle oder überall gleich
+    example:
+      de: Die Preise sind in allen Filialen einheitlich.
+      en: The prices are the same in all branches.
+      fa: قیمت‌ها در همهٔ شعبه‌ها یکسان است.
+    alsoAccepted: [gleich]
+    tooCloseTo: [derselbe, ähnlich]
+
   - word: unterschiedlich
+    class: adjective
+    level: B1
+    meaning:
+      en: different, varying
+      fa: گوناگون (با هم فرق دارند)
+    definition: nicht gleich; mal so, mal anders
+    example:
+      de: Meine Geschwister haben ganz unterschiedliche Hobbys.
+      en: My brothers and sisters have very different hobbies.
+      fa: خواهر و برادرهایم سرگرمی‌های کاملاً متفاوتی دارند.
+    alsoAccepted: [verschieden]
+
   - word: umgekehrt
+    class: adjective
+    level: B1
+    meaning:
+      en: reverse, the other way round
+      fa: برعکس (از آن طرف)
+    definition: genau anders herum
+    example:
+      de: Nicht ich habe ihn angerufen, es war umgekehrt.
+      en: I didn't call him; it was the other way round.
+      fa: من به او زنگ نزدم؛ ماجرا برعکس بود.
+    alsoAccepted: [andersherum, anders herum]
+
   - word: üblich
+    class: adjective
+    level: B1
+    meaning:
+      en: usual, customary
+      fa: معمول، رایج
+    definition: so, wie man es normalerweise macht
+    example:
+      de: In Deutschland ist es üblich, pünktlich zu sein.
+      en: In Germany it is usual to be on time.
+      fa: در آلمان معمول است که آدم سر وقت باشد.
+    alsoAccepted: [gewöhnlich, normal]
+
   - word: ungewöhnlich
+    class: adjective
+    level: B1
+    meaning:
+      en: unusual
+      fa: غیرعادی، نامعمول
+    definition: nicht so, wie es meistens ist
+    example:
+      de: Für Juli ist das Wetter ungewöhnlich kalt.
+      en: The weather is unusually cold for July.
+      fa: هوا برای ماه ژوئیه به‌طور غیرعادی سرد است.
+    alsoAccepted: [außergewöhnlich]
+    tooCloseTo: [merkwürdig, seltsam, besondere]
+
+  # merkwürdig and seltsam mean the same; each accepts the other.
   - word: merkwürdig
+    class: adjective
+    level: B1
+    meaning:
+      en: strange, odd (hard to explain)
+      fa: عجیب، غریب
+    definition: so anders als normal, dass man sich wundert
+    example:
+      de: Gestern ist mir etwas Merkwürdiges passiert.
+      en: Something strange happened to me yesterday.
+      fa: دیروز اتفاق عجیبی برایم افتاد.
+    alsoAccepted: [seltsam, komisch, eigenartig]
+    tooCloseTo: [seltsam, ungewöhnlich]
+
   - word: seltsam
+    class: adjective
+    level: B1
+    meaning:
+      en: strange, weird
+      fa: عجیب، عجیب‌وغریب
+    definition: komisch und nicht normal, sodass man sich ein bisschen wundert
+    example:
+      de: Er benimmt sich in letzter Zeit sehr seltsam.
+      en: He has been behaving very strangely lately.
+      fa: این اواخر خیلی عجیب رفتار می‌کند.
+    alsoAccepted: [merkwürdig, komisch, eigenartig]
+    tooCloseTo: [merkwürdig, ungewöhnlich]
+
   - word: sogenannt
+    class: adjective
+    level: B1
+    meaning:
+      en: so-called
+      fa: به‌اصطلاح
+    definition: so, wie man es oft nennt
+    example:
+      de: Am sogenannten Tag der offenen Tür kann jeder die Schule besuchen.
+      en: On the so-called open day anyone can visit the school.
+      fa: در به‌اصطلاح «روز درهای باز» هر کسی می‌تواند از مدرسه دیدن کند.
+
   - word: solche
+    class: pronoun
+    level: B1
+    meaning:
+      en: such (ones), like these
+      fa: چنین (چیزهایی)، این‌گونه
+    definition: so wie diese
+    example:
+      de: Solche Schuhe trage ich nicht gern.
+      en: I don't like wearing shoes like these.
+      fa: دوست ندارم چنین کفش‌هایی بپوشم.
+    alsoAccepted: [solcher, solches, solch]
+
   - word: derselbe
+    class: pronoun
+    level: B1
+    meaning:
+      en: the same (one), the very same
+      fa: همان
+    definition: genau dieser, kein anderer
+    example:
+      de: Wir wohnen seit zehn Jahren in derselben Straße.
+      en: We have lived in the same street for ten years.
+      fa: ده سال است که در همان خیابان زندگی می‌کنیم.
+    alsoAccepted: [dieselbe, dasselbe, der gleiche, ebendieser]
+    tooCloseTo: [einheitlich, ähnlich]
+
   - word: selber
+    class: pronoun
+    level: B1
+    meaning:
+      en: myself, yourself, himself … (without help)
+      fa: خود (خودم، خودت، خودش …)
+    definition: ohne Hilfe von einer anderen Person; man macht es allein
+    example:
+      de: Hast du den Kuchen selber gebacken?
+      en: Did you bake the cake yourself?
+      fa: کیک را خودت پختی؟
+    alsoAccepted: [selbst]
+    tooCloseTo: [persönlich]
+
   - word: irgendein
+    class: pronoun
+    level: B1
+    meaning:
+      en: some (or other), any (it doesn't matter which)
+      fa: یک … (هر کدام که باشد)، یکی (فرقی نمی‌کند کدام)
+    definition: ein, aber man weiß nicht, welcher, oder es ist egal, welcher
+    example:
+      de: Gib mir irgendein Buch, ich will nur ein bisschen lesen.
+      en: Give me any book; I just want to read a little.
+      fa: یک کتاب، هر کتابی، به من بده؛ فقط می‌خواهم کمی بخوانم.
+    alsoAccepted: [irgendeine, irgendeinen, irgendeinem, irgendeiner, irgendwelche]
+    tooCloseTo: [bestimmt]
+
   - word: auseinander
+    class: adverb
+    level: B1
+    meaning:
+      en: apart
+      fa: از هم دور
+    definition: mit Abstand zwischen den Dingen oder Menschen
+    example:
+      de: Die beiden Dörfer liegen weit auseinander.
+      en: The two villages are far apart.
+      fa: آن دو روستا از هم خیلی دورند.
+    tooCloseTo: [voneinander]
+
   - word: durcheinander
+    class: adverb
+    level: B1
+    meaning:
+      en: in a mess, mixed up; confused
+      fa: به هم ریخته، درهم‌برهم؛ گیج
+    definition: ohne Ordnung; oder so, dass man nicht mehr klar denken kann
+    example:
+      de: Nach der Party war die ganze Wohnung durcheinander.
+      en: After the party the whole flat was in a mess.
+      fa: بعد از مهمانی کل آپارتمان به هم ریخته بود.
+    alsoAccepted: [verwirrt, unordentlich]
+
   - word: voneinander
+    class: adverb
+    level: B1
+    meaning:
+      en: from each other, of each other
+      fa: از یکدیگر، از همدیگر
+    definition: der eine vom anderen und der andere vom einen
+    example:
+      de: Wir haben lange nichts voneinander gehört.
+      en: We haven't heard from each other for a long time.
+      fa: مدت‌هاست که از همدیگر خبری نداریم.
+    tooCloseTo: [auseinander]
+
+review:
+  reviewer: an independent AI agent
+  date: 2026-11-28
+  pool: 21caf253e84780ab

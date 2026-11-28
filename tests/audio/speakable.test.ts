@@ -56,7 +56,7 @@ test.each([
   ['Der Zug fährt um 14:35 Uhr.', 'Der Zug fährt um vierzehn Uhr fünfunddreißig.'],
   ['Der Zug fährt um 14.35 Uhr.', 'Der Zug fährt um vierzehn Uhr fünfunddreißig.'],
   ['Wir treffen uns um 8:05.', 'Wir treffen uns um acht Uhr fünf.'],
-  ['Der Kurs beginnt um 9:00 Uhr.', 'Der Kurs beginnt um neun Uhr.'],
+  ['Der Kurs beginnt um 9:00 Uhr.', 'Der Kurrs beginnt um neun Uhr.'],
   ['Ich komme um 1 Uhr.', 'Ich komme um ein Uhr.'],
   ['Wir essen um 12 Uhr.', 'Wir essen um zwölf Uhr.'],
 ])('the time in "%s" is spoken as a time', (written, spoken) => {
@@ -87,7 +87,7 @@ test.each([
   ['Die Anmeldung geht bis 5. Mai.', 'Die Anmeldung geht bis fünften Mai.'],
   ['Wir fahren vom 3. bis 5. Mai weg.', 'Wir fahren vom dritten bis fünften Mai weg.'],
   ['Wir fahren vom 3. bis zum 5. Mai weg.', 'Wir fahren vom dritten bis zum fünften Mai weg.'],
-  ['Der Kurs ist vom 3.–5. Mai.', 'Der Kurs ist vom dritten bis fünften Mai.'],
+  ['Der Kurs ist vom 3.–5. Mai.', 'Der Kurrs ist vom dritten bis fünften Mai.'],
 ])('the date in "%s" is spoken with an ordinal', (written, spoken) => {
   expect(speakable(written)).toBe(spoken)
 })
@@ -148,7 +148,7 @@ test.each([
   ['Sie kann gut mit Kindern umgehen.', 'Sie kann gut mit Kindern ummgehen.'],
   ['Du siehst richtig chic aus.', 'Du siehst richtig schick aus.'],
   // #90: wrong stress, a schwa that is not there, and an English [sk].
-  ['ein Kurs für Senioren', 'ein Kurs für Senjoren'],
+  ['ein Kurs für Senioren', 'ein Kurrs für Senjoren'],
   ['Die Zahncreme ist leer.', 'Die Zahnkreem ist leer.'],
   ['Beim Skifahren', 'Beim Schifahren'],
   ['eine Diät', 'eine Di-ät'],
@@ -216,7 +216,7 @@ test.each([
   ['die Mobilbox', 'die Mobil-box'],
   ['die Reportage', 'die Repor-tahsche'],
   ['die Annonce', 'die Annongse'],
-  ['Im Hotel gibt es Broschüren.', 'Im Hotel gibt es Bro-schüren.'],
+  ['Im Hotel gibt es Broschüren.', 'Im Hotell gibt es Bro-schüren.'],
   ['die Broschüre', 'die Bro-schüre'],
   ['der Profisportler', 'der Proh-fi-Sportler'],
   ['die Kassette', 'die Kass-ette'],
@@ -238,7 +238,7 @@ test.each([
   // #110: an abbreviation read as a diphthong, and a stress on the wrong syllable.
   ['Polen ist in der EU.', 'Polen ist in der E U.'],
   ['die EU', 'die E U'],
-  ['In meinem Kurs sind drei Ukrainer.', 'In meinem Kurs sind drei Ukra-ihner.'],
+  ['In meinem Kurs sind drei Ukrainer.', 'In meinem Kurrs sind drei Ukra-ihner.'],
   // #107: the voice stresses the last syllable of vergeblich.
   ['Wir haben vergeblich auf den Bus gewartet.', 'Wir haben verrgeeplich auf den Bus gewartet.'],
   // #111: "Abschieds" read as "ab-skids".
@@ -252,6 +252,37 @@ test.each([
   ['am Stand der Arbeitsagentur im Erdgeschoss', 'am Stand der Arbeits-agentur im Erd-geschoss'],
   ['Es ist nur eine Zerrung.', 'Es ist nur eine Zärrung.'],
   ['eine Patin oder einen Paten', 'eine Pahtin oder einen Paten'],
+  // The sweep before ready (#39): a short ö, a long u, the stress after zu- and in loanwords.
+  ['Das ist die größte Stadt.', 'Das ist die gröhßte Stadt.'],
+  ['am größten, die zweitgrößte', 'am gröhßten, die zweitgröhßte'],
+  ['Der Kurs beginnt morgen.', 'Der Kurrs beginnt morgen.'],
+  ['Ich mache einen Deutschkurs.', 'Ich mache einen Deutschkurrs.'],
+  ['der Intensivkurs', 'der Intensiv-kurrs'],
+  ['Das war ein Zufall.', "Das war ein Zu'fall."],
+  ['Ich habe sie zufällig getroffen.', "Ich habe sie zu'fällig getroffen."],
+  ['Ich kann dem nicht zustimmen.', "Ich kann dem nicht zu'schtimmen."],
+  ['In Zukunft lerne ich mehr.', "In Zu'kunft lerne ich mehr."],
+  ['Die Zutaten sind frisch.', "Die Zu'tahten sind frisch."],
+  ['Ich muss dir widersprechen.', 'Ich muss dir wiedersprechen.'],
+  ['Kritik ist wichtig.', 'Kritique ist wichtig.'],
+  ['Das Hotel ist neu. Die Hotels sind voll.', 'Das Hotell ist neu. Die Hotells sind voll.'],
+  ['Ich gehe joggen.', 'Ich gehe dschoggen.'],
+  ['Andererseits ist es teuer.', 'Anderer-seits ist es teuer.'],
+  // #120: "Westend" read as "Westen-t", "Toaster" with two vowels, "Kapitän" stressed on "Ka".
+  ['Ich wohne im Westend.', 'Ich wohne im West-end.'],
+  ['Der Toaster ist kaputt.', 'Der Tohster ist kaputt.'],
+  ['Hier spricht Ihr Kapitän.', 'Hier spricht Ihr Kappi-tän.'],
+  // #124: "st" and "sp" inside a compound read without "sch", "nsh" read as "nsch", "Fuß" read short.
+  ['Die Ringstraße ist gesperrt.', 'Die Ring-straße ist gesperrt.'],
+  ['Die Stadtsparkasse spendet.', 'Die Stadt-sparkasse spendet.'],
+  ['unser Vereinsheim', 'unser Vereins-heim'],
+  ['im Fußballverein', 'im Fuhsball-verein'],
+  // Found by mock exam 5 (#124): "st" read as [st], a short ö and [k] for "ch", an ü for "y".
+  ['Das Auto ist in der Werkstatt.', 'Das Auto ist in der Werkschtatt.'],
+  ['Wir gehen in die Innenstadt.', 'Wir gehen in die Innenschtadt.'],
+  ['Die Kostüme sind bunt.', 'Die Koss-tüme sind bunt.'],
+  ['Meine Hobbys sind Lesen und Kochen.', 'Meine Hobbis sind Lesen und Kochen.'],
+  ['Antworten Sie möglichst schnell.', 'Antworten Sie möhklichßt schnell.'],
 ])('a word the voice misreads in "%s" is respelt for the voice', (written, spoken) => {
   expect(speakable(written)).toBe(spoken)
 })
@@ -273,7 +304,7 @@ test.each([
   ['Ich esse gern Obst, z. B. Äpfel und Bananen.', 'Ich esse gern Obst, zum Beispiel Äpfel und Bananen.'],
   ['Ich esse gern Obst, z.B. Äpfel.', 'Ich esse gern Obst, zum Beispiel Äpfel.'],
   ['d. h.', 'das heißt'],
-  ['Der Kurs ist am Wochenende, d. h. am Samstag.', 'Der Kurs ist am Wochenende, das heißt am Samstag.'],
+  ['Der Kurs ist am Wochenende, d. h. am Samstag.', 'Der Kurrs ist am Wochenende, das heißt am Samstag.'],
   ['usw.', 'und so weiter'],
   ['Im Koffer sind Hosen, Hemden, Socken usw.', 'Im Koffer sind Hosen, Hemden, Socken und so weiter.'],
   ['bzw.', 'beziehungsweise'],
@@ -286,10 +317,35 @@ test.each([
   ['ca.', 'circa'],
   ['Die Fahrt dauert ca. zwei Stunden.', 'Die Fahrt dauert circa zwei Stunden.'],
   ['Es kostet ca. 10 Euro.', 'Es kostet circa zehn Euro.'],
+  // #113: "o.k." comes out as "o-ka", [oːkˈɑː].
+  ['o.k.', 'o-keh'],
+  ['Ist es o.k., wenn ich das Fenster aufmache?', 'Ist es o-keh, wenn ich das Fenster aufmache?'],
 ])('the abbreviation in "%s" is spoken as its words', (written, spoken) => {
   expect(speakable(written)).toBe(spoken)
 })
 
 test('a letter with a full stop that is no abbreviation is left as written', () => {
   expect(speakable('Das ist Herr Z. Bauer.')).toBe('Das ist Herr Z. Bauer.')
+})
+
+/**
+ * Piper drops an ellipsis and runs the words on each side into one ("Liebe …,
+ * lieber …," came out as one word, [lˈiːbəlˈiːbɜ]), so a gap left for words
+ * is spoken as a short pause, a comma, and as nothing at the start or the end.
+ */
+test.each([
+  ['Liebe …, lieber …,', 'Liebe, lieber'],
+  ['Guten Tag, Frau …,', 'Guten Tag, Frau'],
+  ['Erstens …, zweitens …', 'Erstens, zweitens'],
+  ['…, denn …', 'denn'],
+  ['Ich lade dich zu … ein.', 'Ich lade dich zu, ein.'],
+  ['Am … kann ich leider nicht, aber am … geht es.', 'Am, kann ich leider nicht, aber am, geht es.'],
+  ['Herzlichen Glückwunsch zum …!', 'Herzlichen Glückwunsch zum!'],
+  ['Stell dir vor, …!', 'Stell dir vor!'],
+  ['Hast du Lust, … zu …?', 'Hast du Lust, zu?'],
+  ['Jetzt zu deiner Frage: …', 'Jetzt zu deiner Frage:'],
+  ['Dein … / Deine …', 'Dein, / Deine'],
+  ['Moment mal ... Sandra?', 'Moment mal, Sandra?'],
+])('the gap "…" in "%s" is a pause, not words run together', (written, spoken) => {
+  expect(speakable(written)).toBe(spoken)
 })

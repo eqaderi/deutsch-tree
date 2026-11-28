@@ -13,7 +13,8 @@
  *
  * The right side is a spelling the voice reads right. (Piper also takes raw
  * phonemes in double brackets, but `[[ latˈaɪn ]]` came out as "Warte ein!",
- * so keep to spellings.) Add an entry when the voice slips on a word every
+ * so keep to spellings. A hyphen gives each part a stress; an apostrophe
+ * stresses only the part before it, "Zu'fall".) Add an entry when the voice slips on a word every
  * time (a slip on one item only is `--redo <key>`), with the ticket where it
  * was heard; check it first as content/README.md says ("Audio of the
  * German").
@@ -33,6 +34,8 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   'etc.': 'ett zetera',
   // #82: the bare headword "ca." comes out as "Ka".
   'ca.': 'circa',
+  // #113: "o.k." comes out as "o-ka", [oːkˈɑː]; the hyphen gives [ˈoːkˈeː], the German "okay".
+  'o.k.': 'o-keh',
 
   // #77: alone ("der ICE") the voice says "Ike"; as three letters whisper hears "ICE" in both voices.
   ICE: 'I C E',
@@ -221,4 +224,76 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   Erdgeschoss: 'Erd-geschoss',
   Zerrung: 'Zärrung',
   Patin: 'Pahtin',
+  // The sweep before ready (#39; heard in #103, #105, #107, #97, #100).
+  // #103: "größte" is said with a short ö, [ɡrˈœstə]; the h gives the long [ɡrˈøːstə].
+  größte: 'gröhßte',
+  größten: 'gröhßten',
+  größter: 'gröhßter',
+  größtes: 'gröhßtes',
+  zweitgrößte: 'zweitgröhßte',
+  // #105: "Kurs" is said with a long u, [kˈuːɾs], and a compound stresses it ("Deutschkurs" as
+  // [dɔøtʃkˈuːɾs]); "Kurrs" gives [kˈʊɐs] and the stress on the first part. "Kurse" is right.
+  Kurs: 'Kurrs',
+  Deutschkurs: 'Deutschkurrs',
+  Computerkurs: 'Computerkurrs',
+  Kochkurs: 'Kochkurrs',
+  Spanischkurs: 'Spanischkurrs',
+  Tanzkurs: 'Tanzkurrs',
+  // #105: "Intensivkurrs" stresses "In"; the hyphen gives [ˌɪntɛnzˈiːfkˈʊɐs].
+  Intensivkurs: 'Intensiv-kurrs',
+  // #107: the voice never stresses zu-, "Zufall" as [tsuːfˈal]; the apostrophe stresses it,
+  // [tsˈuːfal], as a hyphen does not (it stresses both parts). "stimmen" after it starts with [st],
+  // so it is written "schtimmen". "zufrieden" is right as it is: its stress is on "frie".
+  Zufall: "Zu'fall",
+  Zufälle: "Zu'fälle",
+  zufällig: "zu'fällig",
+  zustimmen: "zu'schtimmen",
+  Zustimmung: "Zu'schtimmung",
+  Zukunft: "Zu'kunft",
+  zukünftig: "zu'künftig",
+  zukünftige: "zu'künftige",
+  zukünftigen: "zu'künftigen",
+  zukünftiger: "zu'künftiger",
+  // #92: "Zu'taten" keeps the stress on "ta"; "tahten" gives [tsˈuːtɑːtən].
+  Zutaten: "Zu'tahten",
+  // #107: stressed on "wi", [vˈiːdɜʃprˌɛçən]; "wieder" is unstressed, as in "wiederholen".
+  widersprechen: 'wiedersprechen',
+  widerspricht: 'wiederspricht',
+  widersprochen: 'wiedersprochen',
+  // #107: stressed on "Kri", [krˈiːtiːk]; the French ending gives [kriːtˈiːk].
+  Kritik: 'Kritique',
+  // #97: stressed on "Ho" with a schwa, [hˈoːtəl]; "Hotell" gives [hoːtˈɛl].
+  Hotel: 'Hotell',
+  Hotels: 'Hotells',
+  // #100: said with the German j, [jˈɔɡən], as "jobben" was.
+  joggen: 'dschoggen',
+  joggt: 'dschoggt',
+  gejoggt: 'gedschoggt',
+  // #100: said with a long e, [ˈandeːrɜzˌaɪts]; the hyphen gives [ˈandərɜzˈaɪts].
+  andererseits: 'anderer-seits',
+  // #124: "statt" and "stadt" after the first part come out as [st], [vˈɛɾkstat], [ˈɪnənstˌat];
+  // "scht" gives [ʃt]. "Kostüme" is [kˈɔʃtyːm] as "Kostüm" was; the hyphen gives [kˈɔstˈyːmə].
+  // "Hobbys" has an ü, [hˈɔbyːs]; "Hobbis" gives [hˈɔbɪs]. "möglichst" is [mˈœɡlɪkst]; this
+  // spelling gives [mˈøːklɪçst].
+  Werkstatt: 'Werkschtatt',
+  Innenstadt: 'Innenschtadt',
+  Kostüme: 'Koss-tüme',
+  Hobbys: 'Hobbis',
+  möglichst: 'möhklichßt',
+  // Not here, as no spelling helps (#92, #90, tried again in the sweep): Aprikose, Marmelade,
+  // Limonade, Karotte, Terrasse, Reklame and Katastrophe keep the stress on the first syllable
+  // with doubled letters, an h, accents or an apostrophe at any place; a hyphen stresses both parts.
+  // #120: "Westend" read as [vˈɛstənt], "Westen-t"; the hyphen gives [vˈɛstˈɛnt]. "Toaster" read
+  // with two vowels, [tˈoːastɜ]; "Tohster" gives [tˈoːstɜ]. "Kapitän" stressed on the first
+  // syllable only, [kˈɑpiːtˌɛːn]; the hyphen stresses "tän", [kˈapiːtˈɛːn].
+  Westend: 'West-end',
+  Toaster: 'Tohster',
+  Kapitän: 'Kappi-tän',
+  // #124: "st" and "sp" inside a compound without "sch" ([rˈɪŋstrˌɑːsə], [ʃtˈatspaɾkˌasə]),
+  // "Vereinsheim" as [fɛɾˈaɪnʃˌaɪm], "Fußballverein" with a short u and [fˌeːraɪn]; the hyphen
+  // gives [rˈɪŋʃtrˈɑːsə], [ʃtˈatʃpˈaɾkasə], [fɛɾˈaɪnshˈaɪm] and [fˈuːsbalfɛɾˈaɪn].
+  Ringstraße: 'Ring-straße',
+  Stadtsparkasse: 'Stadt-sparkasse',
+  Vereinsheim: 'Vereins-heim',
+  Fußballverein: 'Fuhsball-verein',
 }

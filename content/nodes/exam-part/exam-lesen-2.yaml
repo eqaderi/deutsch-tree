@@ -1,13 +1,278 @@
 # Exam-part list: docs/approvals/phrase-and-exam-part-nodes.md. The file format is described in content/README.md.
+# Goethe-Zertifikat B1, Lesen, Teil 2. The format follows the exam; the texts and the items of both tasks are original.
+# Topics (#116): pets and weather (t1), moving abroad with food, and a festival in the city (t2); none of them is a mock exam's.
 id: exam-lesen-2
 kind: exam-part
 level: B1
 chapter: b1-exam-lesen
 order: 2
-status: coming-soon
+status: published
 module: lesen
 part: 2
 title:
   en: "*Lesen Teil 2*: two newspaper texts, choose a, b or c"
   fa: "*Lesen Teil 2*: دو متن روزنامه، پرسش چندگزینه‌ای"
   de: "Lesen Teil 2: zwei Zeitungstexte, Antwort a, b oder c"
+
+explanations:
+  en:
+    task: >
+      You read two texts from the press, such as newspaper reports. Each
+      text has three questions with three answers, a, b and c, and only one
+      of them is right. The first question of each text asks what the whole
+      text is about; the other two ask about details. This part has no
+      solved example.
+    scoring: >
+      Each right answer is one point; a wrong or empty answer loses nothing.
+      All of *Lesen*, with its five parts, has 30 points, which are turned
+      into a result out of 100, and 60 passes. This part is 6 of the 30
+      points. The exam suggests 20 minutes for it, of the 65 minutes for
+      *Lesen*: the texts are longer than in the other parts. In this app the
+      part counts as done when all six answers of one practice task are
+      right.
+    approach:
+      - "Read the title and the first lines of a text first: they usually show what the text is about, which is the first question."
+      - "For the first question, choose the answer that fits the whole text. A wrong answer often names a detail that is in the text but is not its subject."
+      - "Then read the other two questions and their answers before you read on. They come in the order of the text."
+      - "Find the place in the text for each question and read it closely, a sentence before and a sentence after."
+      - "Compare the meaning, not the words. A wrong answer often repeats words of the text, or says what someone feared or expected, not what happened."
+      - "Answer every question, and keep to about ten minutes for each text."
+  fa:
+    task: >
+      دو متن مطبوعاتی می‌خوانید، مثلاً دو گزارش روزنامه. هر متن سه پرسش دارد
+      و هر پرسش سه پاسخ، *a*، *b* و *c*، که فقط یکی از آن‌ها درست است. پرسش
+      نخستِ هر متن دربارهٔ موضوع کل متن است و دو پرسش دیگر دربارهٔ جزئیات.
+      این بخش نمونهٔ حل‌شده ندارد.
+    scoring: >
+      هر پاسخ درست یک امتیاز دارد و پاسخ نادرست یا خالی امتیازی کم نمی‌کند.
+      کل مهارت *Lesen* با پنج بخشش ۳۰ امتیاز دارد که به نمره‌ای از ۱۰۰ تبدیل
+      می‌شود؛ نمرهٔ قبولی ۶۰ است. سهم این بخش ۶ امتیاز از این ۳۰ امتیاز است.
+      امتحان از ۶۵ دقیقهٔ *Lesen*، ۲۰ دقیقه را برای این بخش پیشنهاد می‌کند،
+      چون متن‌هایش از بخش‌های دیگر بلندترند. در این برنامه، این بخش وقتی
+      تمام‌شده به شمار می‌آید که در یک تمرین هر شش پاسخ درست باشد.
+    approach:
+      - "نخست عنوان و چند سطر اول متن را بخوانید. این‌ها معمولاً نشان می‌دهند متن دربارهٔ چیست، و پرسش نخست همین را می‌پرسد."
+      - "در پرسش نخست، پاسخی را برگزینید که با کل متن جور است. پاسخ نادرست اغلب به جزئی اشاره می‌کند که در متن هست ولی موضوع اصلی آن نیست."
+      - "سپس پیش از ادامهٔ خواندن، دو پرسش دیگر و پاسخ‌هایشان را بخوانید. این پرسش‌ها به ترتیب متن می‌آیند."
+      - "جای هر پرسش را در متن پیدا کنید و آن‌جا را با دقت بخوانید، همراه با یک جمله پیش و یک جمله پس از آن."
+      - "معنا را با هم بسنجید، نه واژه‌ها را. پاسخ نادرست اغلب واژه‌هایی از متن را تکرار می‌کند، یا چیزی را می‌گوید که کسی از آن می‌ترسید یا انتظارش را داشت، نه آنچه واقعاً روی داد."
+      - "به همهٔ پرسش‌ها پاسخ بدهید و برای هر متن حدود ده دقیقه وقت بگذارید."
+  de:
+    task: >
+      Du liest zwei Texte aus der Zeitung, zum Beispiel zwei Berichte. Zu
+      jedem Text gibt es drei Aufgaben mit drei Antworten: a, b und c. Nur
+      eine Antwort ist richtig. Die erste Aufgabe fragt: Worum geht es im
+      ganzen Text? Die zwei anderen Aufgaben fragen nach Einzelheiten. In
+      diesem Teil gibt es kein Beispiel.
+    scoring: >
+      Jede richtige Antwort gibt einen Punkt. Für eine falsche Antwort
+      verlierst du keinen Punkt. Das ganze Modul *Lesen* hat 30 Punkte.
+      Daraus macht die Prüfung ein Ergebnis von 0 bis 100. Mit 60 hast du
+      bestanden. Dieser Teil hat 6 von den 30 Punkten. Die Prüfung empfiehlt
+      für diesen Teil 20 Minuten, denn die Texte sind länger als in den
+      anderen Teilen. Für das ganze Modul hast du 65 Minuten. In dieser App
+      ist der Teil fertig, wenn in einer Übung alle sechs Antworten richtig
+      sind.
+    approach:
+      - "Lies zuerst den Titel und die ersten Zeilen. Dort steht meistens, worum es im Text geht. Das fragt die erste Aufgabe."
+      - "Wähl bei der ersten Aufgabe die Antwort, die zum ganzen Text passt. Eine falsche Antwort nennt oft eine Einzelheit aus dem Text, aber nicht sein Thema."
+      - "Lies dann die zwei anderen Aufgaben und ihre Antworten, bevor du weiterliest. Sie kommen in der Reihenfolge vom Text."
+      - "Such für jede Aufgabe die Stelle im Text und lies sie genau, auch den Satz davor und den Satz danach."
+      - "Vergleiche die Bedeutung, nicht die Wörter. Eine falsche Antwort hat oft Wörter aus dem Text. Oder sie sagt, was jemand befürchtet oder erwartet hat, nicht was passiert ist."
+      - "Antworte bei jeder Aufgabe. Brauch für jeden Text nicht mehr als etwa zehn Minuten."
+
+practice:
+  - id: t1
+    texts:
+      - id: a
+        title: Kaffee mit Katzen
+        body: |
+          Seit genau einem Jahr gibt es in der Lindenstraße in Hainburg ein Café, das ganz anders ist als die anderen in der Stadt. Wer bei Sandra Kowalski einen Cappuccino bestellt, bekommt oft Besuch: Sechs Katzen wohnen in dem Café und laufen frei zwischen den Tischen herum. Alle sechs kommen aus dem Tierheim der Stadt. „Viele Leute wünschen sich eine Katze, haben aber keine Zeit für ein eigenes Tier“, erklärt die 38-Jährige. „Bei uns können sie wenigstens ein paar Stunden mit Tieren verbringen.“
+
+          Die Idee hatte Kowalski während eines Urlaubs in Japan, wo solche Cafés schon lange beliebt sind. Zurück in Deutschland musste sie zuerst viele Fragen mit der Stadt klären. Die Behörden verlangten zum Beispiel, dass die Küche durch eine Glastür vom Raum für die Gäste getrennt ist und dass die Katzen sie nie betreten. Außerdem gibt es ein ruhiges Zimmer, in das sich die Tiere jederzeit zurückziehen können, wenn ihnen die Gäste zu viel werden.
+
+          Für die Besucher gelten deshalb einige Regeln: Man darf die Katzen streicheln, aber nicht hochheben, und füttern dürfen sie nur die Mitarbeiterinnen. Kinder unter acht Jahren kommen nur mit einem Erwachsenen herein. Die meisten Gäste halten sich gern daran. „Am Anfang hatte ich Angst, dass die Leute nur schnell ein Foto machen und dann wieder gehen“, sagt Kowalski. „Aber viele bleiben stundenlang, lesen oder arbeiten am Laptop, während eine Katze auf ihrem Schoß schläft.“
+
+          Zum Geburtstag hat sich die Besitzerin etwas Besonderes überlegt: Am Samstag gehen alle Einnahmen aus dem Kuchenverkauf an das Tierheim. Zwei der Katzen haben übrigens inzwischen ein neues Zuhause gefunden, bei Stammgästen des Cafés.
+      - id: b
+        title: "Der nasse Juli: Wer verliert, wer gewinnt?"
+        body: |
+          Wer in diesem Sommer im Norden Deutschlands Urlaub gemacht hat, brauchte vor allem eines: einen Regenschirm. Nach Angaben des Wetterdienstes hat es im Juli an zweiundzwanzig von einunddreißig Tagen geregnet, so oft wie seit fünfzig Jahren nicht mehr. Besonders unzufrieden sind die Freibäder. Ins Freibad von Wesselstedt kamen nur halb so viele Besucher wie im letzten Jahr. „An manchen Tagen hatten wir mehr Bademeister als Badegäste“, sagt der Leiter Jens Harder und lacht, obwohl ihm eigentlich nicht zum Lachen ist. Die Stadt muss nun wohl Geld dazugeben, damit das Bad im nächsten Jahr wieder öffnen kann.
+
+          Doch nicht alle ärgern sich über den Regen. Die Bauern in der Region freuen sich, denn nach drei sehr trockenen Sommern haben ihre Felder endlich genug Wasser bekommen. Und wer gern Pilze sammelt, erlebt gerade ein besonders gutes Jahr. Beim Pilzverein Wesselstedt melden sich so viele neue Mitglieder wie nie zuvor, und vor der Pilzberatung am Montagabend warten die Leute in langen Schlangen.
+
+          Die Fachleute warnen allerdings davor, aus einem einzigen Sommer zu viel zu schließen. „Ein nasser Juli sagt nichts darüber, wie der nächste Sommer wird“, erklärt die Meteorologin Carola Brinkmann. Insgesamt würden die Sommer in Deutschland seit Jahren eher wärmer und trockener. Den Freibädern rät sie deshalb, nicht aufzugeben: „Die heißen Sommer kommen bestimmt zurück.“
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: In diesem Text geht es um …
+        options:
+          - ein Tierheim, das ein Café für seine Besucher eröffnet hat.
+          - ein Café, in dem die Gäste Zeit mit Katzen verbringen können.
+          - eine Frau, die Katzen aus Japan nach Deutschland bringt.
+        answer: ein Café, in dem die Gäste Zeit mit Katzen verbringen können.
+        explanation:
+          en: "The whole text is about Sandra Kowalski's café, where six cats live among the guests. The shelter only gave the cats, and Japan only gave the idea."
+          fa: "کل متن دربارهٔ کافهٔ ساندرا کووالسکی است که شش گربه میان مهمانانش زندگی می‌کنند. پناهگاه حیوانات فقط گربه‌ها را داده و ژاپن فقط الهام‌بخش این فکر بوده است."
+          de: "Der ganze Text erzählt von dem Café von Sandra Kowalski. Dort leben sechs Katzen. Die Katzen kommen aus dem Tierheim, die Idee kommt aus Japan."
+      - id: i2
+        type: multiple-choice
+        prompt: Bevor das Café öffnen konnte, …
+        options:
+          - musste Frau Kowalski in Japan lernen, wie man ein Café führt.
+          - durften die Katzen nur in einem kleinen Zimmer wohnen.
+          - musste die Küche vom Raum für die Gäste getrennt werden.
+        answer: musste die Küche vom Raum für die Gäste getrennt werden.
+        explanation:
+          en: "The authorities asked that a glass door separate (*getrennt*) the kitchen from the guests' room. The quiet room is only a place the cats can go to."
+          fa: "مقامات خواستند که آشپزخانه با یک درِ شیشه‌ای از سالن مهمانان جدا شود (*getrennt*). اتاق آرام فقط جایی است که گربه‌ها هر وقت بخواهند به آن می‌روند."
+          de: "Die Behörden wollten: Eine Glastür trennt die Küche vom Raum für die Gäste. In das ruhige Zimmer gehen die Katzen nur, wenn sie wollen."
+      - id: i3
+        type: multiple-choice
+        prompt: Frau Kowalski hat festgestellt, dass viele Gäste …
+        options:
+          - gern lange im Café bleiben.
+          - nur kurz bleiben, um Fotos zu machen.
+          - sich nicht an die Regeln halten.
+        answer: gern lange im Café bleiben.
+        explanation:
+          en: "Quick photos were only what she feared at first (*Am Anfang hatte ich Angst*). In fact many guests stay for hours (*stundenlang*)."
+          fa: "عکس گرفتن و زود رفتن فقط نگرانیِ آغاز کار او بود (*Am Anfang hatte ich Angst*). در واقع بسیاری از مهمانان ساعت‌ها می‌مانند (*stundenlang*)."
+          de: "Am Anfang hatte sie nur *Angst*, dass die Gäste schnell wieder gehen. Aber viele bleiben *stundenlang*."
+      - id: i4
+        type: multiple-choice
+        prompt: In diesem Text geht es darum, …
+        options:
+          - warum es in Deutschland in Zukunft mehr regnen wird.
+          - warum im Norden viele Freibäder schließen müssen.
+          - dass der Regen im Juli für manche ein Problem und für andere gut war.
+        answer: dass der Regen im Juli für manche ein Problem und für andere gut war.
+        explanation:
+          en: "The title asks who loses and who wins: the open-air pools lose, farmers and mushroom pickers win. More rain in the future is what the expert does not expect."
+          fa: "عنوان می‌پرسد چه کسی می‌بازد و چه کسی می‌برد: استخرهای روباز ضرر کرده‌اند و کشاورزان و قارچ‌چین‌ها سود برده‌اند. بارانِ بیشتر در آینده همان چیزی است که کارشناس انتظارش را ندارد."
+          de: "Der Titel fragt: Wer verliert, wer gewinnt? Die Freibäder verlieren, die Bauern und die Pilzsammler gewinnen."
+      - id: i5
+        type: multiple-choice
+        prompt: Ins Freibad von Wesselstedt …
+        options:
+          - kamen viel weniger Gäste als im Jahr davor.
+          - muss man im nächsten Jahr mehr Eintritt bezahlen.
+          - sind in diesem Sommer mehr Bademeister gekommen als sonst.
+        answer: kamen viel weniger Gäste als im Jahr davor.
+        explanation:
+          en: "Only half as many visitors came as last year (*nur halb so viele*). The lifeguards line is a joke about the empty pool."
+          fa: "تنها نیمی از بازدیدکنندگان سال گذشته آمدند (*nur halb so viele*). جملهٔ مربوط به نجات‌غریق‌ها شوخی‌ای دربارهٔ خالی بودن استخر است."
+          de: "Es kamen *nur halb so viele* Besucher wie im letzten Jahr. Der Satz mit den Bademeistern ist ein Witz."
+      - id: i6
+        type: multiple-choice
+        prompt: Die Meteorologin Carola Brinkmann meint, dass …
+        options:
+          - es auch in den nächsten Sommern viel regnen wird.
+          - die Sommer in Deutschland insgesamt eher trockener werden.
+          - die Freibäder lieber schließen sollten.
+        answer: die Sommer in Deutschland insgesamt eher trockener werden.
+        explanation:
+          en: "She says the summers have been getting *eher wärmer und trockener* for years, and she advises the pools not to give up."
+          fa: "او می‌گوید تابستان‌ها سال‌هاست *eher wärmer und trockener*، یعنی گرم‌تر و خشک‌تر، می‌شوند و به استخرها توصیه می‌کند دست نکشند."
+          de: "Sie sagt: Die Sommer werden seit Jahren *eher wärmer und trockener*. Die Freibäder sollen nicht aufgeben."
+
+  - id: t2
+    texts:
+      - id: a
+        title: Brezeln am Atlantik
+        body: |
+          Wer in dem kleinen Ort Ericeira an der portugiesischen Küste morgens frisches Vollkornbrot oder eine Brezel kaufen möchte, geht zu Tobias und Marie Lenz. Vor vier Jahren hat das Paar aus Freiburg sein altes Leben aufgegeben und ist ans Meer gezogen. „Wir haben hier jahrelang Urlaub gemacht und uns immer gefragt, warum es kein richtiges Brot gibt“, erzählt Marie Lenz. „Irgendwann haben wir gesagt: Dann backen wir es eben selbst.“
+
+          Ganz neu war das Handwerk für die beiden nicht. Tobias hatte schon als Jugendlicher jeden Samstag in der Backstube seines Onkels geholfen. Schwieriger war die Sprache. „Am Anfang konnten wir auf Portugiesisch gerade einmal Brot und Kaffee bestellen“, sagt er und lacht. Für die Anträge bei den Behörden brauchten sie monatelang die Hilfe einer Nachbarin.
+
+          In den ersten Monaten kamen fast nur deutsche Touristen in die kleine Bäckerei. Die Einheimischen fanden das dunkle, schwere Brot zuerst seltsam. Marie Lenz hat deshalb ein helleres Brot mit Sonnenblumenkernen erfunden, das inzwischen das beliebteste im Laden ist. Heute sind etwa zwei Drittel der Kunden Portugiesen, und vor Weihnachten bestellen viele Familien ihren Stollen schon im Oktober.
+
+          Ein Café in Lissabon hat schon gefragt, ob die beiden dort eine zweite Bäckerei eröffnen wollen. Doch das Paar hat abgesagt. „Wir sind nicht hierhergekommen, um noch mehr zu arbeiten als in Deutschland“, sagt Tobias Lenz. „Der Laden soll so klein bleiben, wie er ist. Mittags machen wir zu, und dann gehen wir ans Meer.“
+      - id: b
+        title: Ein Kilometer Tisch
+        body: |
+          Am vergangenen Sonntag gab es auf der Hauptstraße von Bad Kellbach keinen einzigen Autofahrer. Stattdessen stand dort ein Tisch, der fast einen Kilometer lang war. Rund zweitausend Menschen saßen daran, aßen, tranken und unterhielten sich. Die „Lange Tafel“ fand zum dritten Mal statt, und sie war so erfolgreich wie nie.
+
+          Das Prinzip ist einfach: Die Stadt stellt Tische und Bänke auf, alles andere bringen die Gäste mit. Jeder soll etwas Selbstgekochtes mitbringen und mit den Leuten am Tisch teilen. „Und wir haben nur eine Bitte“, sagt Helga Marquardt vom Verein „Altstadt lebt“, der das Fest organisiert. „Setzen Sie sich nicht neben Ihre Freunde, sondern neben Menschen, die Sie noch nicht kennen.“ So probierte am Sonntag eine Familie aus Syrien zum ersten Mal Kartoffelsalat mit Würstchen, und ein älteres Ehepaar lernte, wie man Falafel macht.
+
+          Auch das Wetter spielte mit. Im ersten Jahr hatte ein Gewitter das Fest nach zwei Stunden beendet, in diesem Jahr schien den ganzen Tag die Sonne. Über Lärm hat sich niemand beschwert, und am Abend war die Straße schnell wieder sauber, weil viele Gäste beim Aufräumen geholfen haben.
+
+          Nur einige Geschäftsleute aus der Hauptstraße sind nicht ganz zufrieden. Sie wünschen sich, dass die Lange Tafel künftig an einem Samstag stattfindet, damit auch ihre Läden etwas davon haben. Helga Marquardt möchte aber beim Sonntag bleiben: „An einem Samstag hätten viele Leute keine Zeit. Und am Sonntag sind die Menschen einfach entspannter.“
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: In diesem Text geht es um …
+        options:
+          - ein deutsches Paar, das in Portugal eine Bäckerei hat.
+          - ein Rezept für Brezeln, das aus Portugal kommt.
+          - portugiesische Bäcker, die in Deutschland arbeiten.
+        answer: ein deutsches Paar, das in Portugal eine Bäckerei hat.
+        explanation:
+          en: "Tobias and Marie Lenz from Freiburg moved to Ericeira on the Portuguese coast and bake German bread there."
+          fa: "توبیاس و ماری لنتس از فرایبورگ به ارسیرا در ساحل پرتغال رفته‌اند و آن‌جا نان آلمانی می‌پزند."
+          de: "Tobias und Marie Lenz kommen aus Freiburg. Sie sind nach Portugal gezogen und backen dort deutsches Brot."
+      - id: i2
+        type: multiple-choice
+        prompt: In den ersten Monaten …
+        options:
+          - fanden die Portugiesen das dunkle Brot besonders gut.
+          - kauften vor allem Touristen aus Deutschland in der Bäckerei ein.
+          - hatte das Paar keine Probleme mit der Sprache.
+        answer: kauften vor allem Touristen aus Deutschland in der Bäckerei ein.
+        explanation:
+          en: "At first *fast nur deutsche Touristen* came. The locals found the dark bread strange, and the language was hard for the couple."
+          fa: "در آغاز *fast nur deutsche Touristen*، یعنی تقریباً فقط گردشگران آلمانی، می‌آمدند. مردم محلی نان تیره را عجیب می‌دانستند و زبان هم برای این زوج دشوار بود."
+          de: "Am Anfang kamen *fast nur deutsche Touristen*. Die Portugiesen fanden das dunkle Brot seltsam."
+      - id: i3
+        type: multiple-choice
+        prompt: Für die Zukunft planen Tobias und Marie, …
+        options:
+          - eine zweite Bäckerei in Lissabon zu eröffnen.
+          - ihre Bäckerei so klein zu lassen, wie sie ist.
+          - wieder nach Deutschland zurückzugehen.
+        answer: ihre Bäckerei so klein zu lassen, wie sie ist.
+        explanation:
+          en: "They turned down the offer from Lisbon (*abgesagt*): *Der Laden soll so klein bleiben, wie er ist.*"
+          fa: "آن‌ها پیشنهاد لیسبون را رد کردند (*abgesagt*) و می‌گویند: *Der Laden soll so klein bleiben, wie er ist.*"
+          de: "Sie haben Lissabon *abgesagt*. Tobias sagt: *Der Laden soll so klein bleiben, wie er ist.*"
+      - id: i4
+        type: multiple-choice
+        prompt: Der Text berichtet über …
+        options:
+          - ein neues Restaurant in der Hauptstraße von Bad Kellbach.
+          - einen Kochwettbewerb zwischen Familien aus verschiedenen Ländern.
+          - ein Fest, bei dem die Gäste zusammen an einem langen Tisch essen.
+        answer: ein Fest, bei dem die Gäste zusammen an einem langen Tisch essen.
+        explanation:
+          en: "The *Lange Tafel* is a festival: one table almost a kilometre long in the main street, where two thousand people eat together."
+          fa: "*Lange Tafel* جشنی است: میزی نزدیک به یک کیلومتر در خیابان اصلی که دو هزار نفر دور آن با هم غذا می‌خورند."
+          de: "Die *Lange Tafel* ist ein Fest. Auf der Hauptstraße steht ein langer Tisch, und zweitausend Menschen essen zusammen."
+      - id: i5
+        type: multiple-choice
+        prompt: Bei der Langen Tafel …
+        options:
+          - sollen die Gäste Essen mitbringen und mit anderen teilen.
+          - bekommen alle Gäste ein kostenloses Essen von der Stadt.
+          - sitzen die Gäste am besten neben ihren Freunden.
+        answer: sollen die Gäste Essen mitbringen und mit anderen teilen.
+        explanation:
+          en: "The town only sets up tables and benches; *jeder soll etwas Selbstgekochtes mitbringen und teilen*. Guests are asked to sit next to strangers, not friends."
+          fa: "شهر فقط میز و نیمکت می‌گذارد و *jeder soll etwas Selbstgekochtes mitbringen*، یعنی هر کس باید غذایی خانگی بیاورد و با دیگران قسمت کند. از مهمانان خواسته‌اند کنار غریبه‌ها بنشینند، نه کنار دوستانشان."
+          de: "Die Stadt stellt nur Tische und Bänke auf. *Jeder soll etwas Selbstgekochtes mitbringen* und teilen. Man soll neben Fremden sitzen."
+      - id: i6
+        type: multiple-choice
+        prompt: Einige Geschäftsleute aus der Hauptstraße …
+        options:
+          - haben sich über den Lärm beschwert.
+          - möchten, dass das Fest an einem anderen Tag stattfindet.
+          - haben an diesem Sonntag besonders viel verkauft.
+        answer: möchten, dass das Fest an einem anderen Tag stattfindet.
+        explanation:
+          en: "They want the festival on a Saturday instead of a Sunday, so that their shops gain from it too: on the Sunday they did not. Nobody complained about noise."
+          fa: "آن‌ها می‌خواهند جشن به‌جای یکشنبه در روز شنبه برگزار شود تا مغازه‌هایشان هم سودی ببرند؛ یعنی روز یکشنبه سودی نبرده‌اند. کسی هم از سروصدا شکایت نکرد."
+          de: "Sie wollen das Fest an einem *Samstag*, nicht am Sonntag. Dann haben auch ihre Läden etwas davon. Über Lärm hat sich *niemand* beschwert."
+
+review:
+  reviewer: An independent AI agent (Claude Opus 5.5, blind; both tasks, 12 items)
+  date: 2026-11-28
+  pool: 5f158e29f9af4192
