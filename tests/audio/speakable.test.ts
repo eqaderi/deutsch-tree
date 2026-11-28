@@ -259,6 +259,21 @@ test.each([
   ['Das Hotel ist neu. Die Hotels sind voll.', 'Das Hotell ist neu. Die Hotells sind voll.'],
   ['Ich gehe joggen.', 'Ich gehe dschoggen.'],
   ['Andererseits ist es teuer.', 'Anderer-seits ist es teuer.'],
+  // #120: "Westend" read as "Westen-t", "Toaster" with two vowels, "Kapitän" stressed on "Ka".
+  ['Ich wohne im Westend.', 'Ich wohne im West-end.'],
+  ['Der Toaster ist kaputt.', 'Der Tohster ist kaputt.'],
+  ['Hier spricht Ihr Kapitän.', 'Hier spricht Ihr Kappi-tän.'],
+  // #124: "st" and "sp" inside a compound read without "sch", "nsh" read as "nsch", "Fuß" read short.
+  ['Die Ringstraße ist gesperrt.', 'Die Ring-straße ist gesperrt.'],
+  ['Die Stadtsparkasse spendet.', 'Die Stadt-sparkasse spendet.'],
+  ['unser Vereinsheim', 'unser Vereins-heim'],
+  ['im Fußballverein', 'im Fuhsball-verein'],
+  // Found by mock exam 5 (#124): "st" read as [st], a short ö and [k] for "ch", an ü for "y".
+  ['Das Auto ist in der Werkstatt.', 'Das Auto ist in der Werkschtatt.'],
+  ['Wir gehen in die Innenstadt.', 'Wir gehen in die Innenschtadt.'],
+  ['Die Kostüme sind bunt.', 'Die Koss-tüme sind bunt.'],
+  ['Meine Hobbys sind Lesen und Kochen.', 'Meine Hobbis sind Lesen und Kochen.'],
+  ['Antworten Sie möglichst schnell.', 'Antworten Sie möhklichßt schnell.'],
 ])('a word the voice misreads in "%s" is respelt for the voice', (written, spoken) => {
   expect(speakable(written)).toBe(spoken)
 })

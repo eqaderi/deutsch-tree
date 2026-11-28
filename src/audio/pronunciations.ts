@@ -254,7 +254,29 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   gejoggt: 'gedschoggt',
   // #100: said with a long e, [ˈandeːrɜzˌaɪts]; the hyphen gives [ˈandərɜzˈaɪts].
   andererseits: 'anderer-seits',
+  // #124: "statt" and "stadt" after the first part come out as [st], [vˈɛɾkstat], [ˈɪnənstˌat];
+  // "scht" gives [ʃt]. "Kostüme" is [kˈɔʃtyːm] as "Kostüm" was; the hyphen gives [kˈɔstˈyːmə].
+  // "Hobbys" has an ü, [hˈɔbyːs]; "Hobbis" gives [hˈɔbɪs]. "möglichst" is [mˈœɡlɪkst]; this
+  // spelling gives [mˈøːklɪçst].
+  Werkstatt: 'Werkschtatt',
+  Innenstadt: 'Innenschtadt',
+  Kostüme: 'Koss-tüme',
+  Hobbys: 'Hobbis',
+  möglichst: 'möhklichßt',
   // Not here, as no spelling helps (#92, #90, tried again in the sweep): Aprikose, Marmelade,
   // Limonade, Karotte, Terrasse, Reklame and Katastrophe keep the stress on the first syllable
   // with doubled letters, an h, accents or an apostrophe at any place; a hyphen stresses both parts.
+  // #120: "Westend" read as [vˈɛstənt], "Westen-t"; the hyphen gives [vˈɛstˈɛnt]. "Toaster" read
+  // with two vowels, [tˈoːastɜ]; "Tohster" gives [tˈoːstɜ]. "Kapitän" stressed on the first
+  // syllable only, [kˈɑpiːtˌɛːn]; the hyphen stresses "tän", [kˈapiːtˈɛːn].
+  Westend: 'West-end',
+  Toaster: 'Tohster',
+  Kapitän: 'Kappi-tän',
+  // #124: "st" and "sp" inside a compound without "sch" ([rˈɪŋstrˌɑːsə], [ʃtˈatspaɾkˌasə]),
+  // "Vereinsheim" as [fɛɾˈaɪnʃˌaɪm], "Fußballverein" with a short u and [fˌeːraɪn]; the hyphen
+  // gives [rˈɪŋʃtrˈɑːsə], [ʃtˈatʃpˈaɾkasə], [fɛɾˈaɪnshˈaɪm] and [fˈuːsbalfɛɾˈaɪn].
+  Ringstraße: 'Ring-straße',
+  Stadtsparkasse: 'Stadt-sparkasse',
+  Vereinsheim: 'Vereins-heim',
+  Fußballverein: 'Fuhsball-verein',
 }
