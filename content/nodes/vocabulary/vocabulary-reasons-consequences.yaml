@@ -5,7 +5,7 @@ kind: vocabulary
 level: B1
 chapter: b1-words-thinking-talking
 order: 5
-status: coming-soon
+status: published
 title:
   en: "Reasons and consequences"
   fa: "دلیل‌ها و پیامدها"
@@ -101,7 +101,7 @@ words:
       en: The medicine works well against headaches.
       fa: این دارو برای سردرد خوب اثر می‌کند.
     alsoAccepted: [anschlagen]
-    tooCloseTo: [beeinflussen]
+    tooCloseTo: [beeinflussen, nutzen, nützen]
 
   - word: verursachen
     class: verb
@@ -191,11 +191,12 @@ words:
     meaning:
       en: to influence
       fa: تحت تأثیر قرار دادن
-    definition: durch Worte oder Taten bewirken, dass jemand anders denkt oder handelt als vorher
+    definition: eine Wirkung auf eine Person oder Sache haben, zum Beispiel das Wetter auf die Laune
     example:
       de: Das Wetter beeinflusst meine Laune.
       en: The weather influences my mood.
       fa: هوا حال‌وهوای مرا تحت تأثیر قرار می‌دهد.
+    alsoAccepted: [sich auswirken, wirken]
 
   - word: abhängen
     class: verb
@@ -222,14 +223,14 @@ words:
       en: Many young people are financially dependent on their parents.
       fa: بسیاری از جوانان از نظر مالی به پدر و مادرشان وابسته‌اند.
 
-  # Taught in the sense "to lead to (a result)": "Das führt zu ..."
+  # Taught with both senses, "to lead (the way)" and "to lead to (a result)", since the headword is bare.
   - word: führen
     class: verb
     level: B1
     meaning:
-      en: to lead (to a result)
-      fa: منجر شدن (به نتیجه‌ای)
-    definition: als Folge ein bestimmtes Ergebnis haben, zum Beispiel Probleme oder Streit
+      en: to lead (the way, or to a result)
+      fa: راه را نشان دادن؛ منجر شدن (به نتیجه‌ای)
+    definition: vorangehen und anderen den Weg zeigen; oder als Folge ein bestimmtes Ergebnis haben, zum Beispiel Streit
     example:
       de: Zu wenig Schlaf führt oft zu Problemen mit der Konzentration.
       en: Too little sleep often leads to problems with concentration.
@@ -329,3 +330,8 @@ words:
       en: It's no use getting angry.
       fa: عصبانی شدن فایده‌ای ندارد.
     alsoAccepted: [nutzen, helfen]
+
+review:
+  reviewer: an independent AI agent
+  date: 2026-11-28
+  pool: 50e59b97810cd279

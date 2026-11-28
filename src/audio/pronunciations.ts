@@ -138,4 +138,7 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   // #96: stressed on the first syllable; the hyphen stresses "mal" too, as German does.
   minimal: 'mini-mal',
   maximal: 'maxi-mal',
+
+  // #107: stressed on the last syllable, [fɛɾɡəblˈɪç]; this spelling gives [fɛɾɾɡˈeːplɪç].
+  vergeblich: 'verrgeeplich',
 }

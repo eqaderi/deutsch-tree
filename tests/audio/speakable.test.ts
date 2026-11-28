@@ -198,6 +198,8 @@ test.each([
   ['Ich fahre sowieso.', 'Ich fahre so-wie-so.'],
   ['Der Unterschied ist minimal.', 'Der Unterschied ist mini-mal.'],
   ['Maximal acht Personen.', 'Maxi-mal acht Personen.'],
+  // #107: the voice stresses the last syllable of vergeblich.
+  ['Wir haben vergeblich auf den Bus gewartet.', 'Wir haben verrgeeplich auf den Bus gewartet.'],
 ])('a word the voice misreads in "%s" is respelt for the voice', (written, spoken) => {
   expect(speakable(written)).toBe(spoken)
 })
