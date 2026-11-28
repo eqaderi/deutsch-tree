@@ -34,6 +34,8 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   'etc.': 'ett zetera',
   // #82: the bare headword "ca." comes out as "Ka".
   'ca.': 'circa',
+  // #113: "o.k." comes out as "o-ka", [oːkˈɑː]; the hyphen gives [ˈoːkˈeː], the German "okay".
+  'o.k.': 'o-keh',
 
   // #77: alone ("der ICE") the voice says "Ike"; as three letters whisper hears "ICE" in both voices.
   ICE: 'I C E',
