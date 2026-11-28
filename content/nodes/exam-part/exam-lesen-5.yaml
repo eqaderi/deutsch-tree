@@ -1,13 +1,226 @@
 # Exam-part list: docs/approvals/phrase-and-exam-part-nodes.md. The file format is described in content/README.md.
+# Goethe-Zertifikat B1, Lesen, Teil 5. The format follows the exam; the texts and the items of both tasks are original.
+# Topics (#116): a cake contest at a town festival (t1), a shop that lends tools and craft machines (t2); none of them is a mock exam's.
 id: exam-lesen-5
 kind: exam-part
 level: B1
 chapter: b1-exam-lesen
 order: 5
-status: coming-soon
+status: published
 module: lesen
 part: 5
 title:
   en: "*Lesen Teil 5*: rules and instructions"
   fa: "*Lesen Teil 5*: قوانین و دستورالعمل‌ها"
   de: "Lesen Teil 5: Regeln und Anweisungen"
+
+explanations:
+  en:
+    task: >
+      You read one text of rules or instructions, the kind that hangs on a
+      notice board or comes with a form: house rules, the conditions of a
+      contest, how a place may be used. Then you answer four questions,
+      each with three answers, a, b and c, of which only one is right. This
+      part has no solved example.
+    scoring: >
+      Each right answer is one point; a wrong or empty answer loses nothing.
+      All of *Lesen*, with its five parts, has 30 points, which are turned
+      into a result out of 100, and 60 passes. This part is 4 of the 30
+      points. The exam suggests 10 minutes for it, of the 65 minutes for
+      *Lesen*. In this app the part counts as done when all four answers of
+      one practice task are right.
+    approach:
+      - "Read the four questions first. Each one asks about one rule: who may, what you must, when, what it costs, what happens if."
+      - "Use the headings of the text to find the rule quickly. The questions usually come in the order of the text."
+      - "Read the rule to the end. Rules often hold an exception or a condition: *nur*, *außer*, *wenn*, *ab*, *spätestens*, *nicht mehr*."
+      - "Keep *muss*, *darf*, *kann* and *soll* apart: what is only allowed is not required, and what is not required is still allowed."
+      - "A wrong answer often takes a number, a time or a word from another rule of the text. Check that the answer and the rule are about the same thing."
+      - "Answer all four, and keep to about ten minutes."
+  fa:
+    task: >
+      یک متن قاعده یا دستورالعمل می‌خوانید، از آن نوع که روی تابلوی اعلانات
+      نصب می‌شود یا همراه یک فرم می‌آید: مقررات یک ساختمان، شرایط شرکت در یک
+      مسابقه، یا شیوهٔ استفاده از یک مکان. سپس به چهار پرسش پاسخ می‌دهید که
+      هر کدام سه پاسخ دارد، *a*، *b* و *c*، و فقط یکی از آن‌ها درست است. این
+      بخش نمونهٔ حل‌شده ندارد.
+    scoring: >
+      هر پاسخ درست یک امتیاز دارد و پاسخ نادرست یا خالی امتیازی کم نمی‌کند.
+      کل مهارت *Lesen* با پنج بخشش ۳۰ امتیاز دارد که به نمره‌ای از ۱۰۰ تبدیل
+      می‌شود؛ نمرهٔ قبولی ۶۰ است. سهم این بخش ۴ امتیاز از این ۳۰ امتیاز است.
+      امتحان از ۶۵ دقیقهٔ *Lesen*، ۱۰ دقیقه را برای این بخش پیشنهاد می‌کند. در
+      این برنامه، این بخش وقتی تمام‌شده به شمار می‌آید که در یک تمرین هر چهار
+      پاسخ درست باشد.
+    approach:
+      - "نخست چهار پرسش را بخوانید. هر پرسش دربارهٔ یک قاعده است: چه کسی اجازه دارد، چه کاری لازم است، چه زمانی، با چه هزینه‌ای، و اگر چنین شود چه می‌شود."
+      - "با کمک عنوان‌های متن، قاعدهٔ مربوط را زود پیدا کنید. پرسش‌ها معمولاً به ترتیب متن می‌آیند."
+      - "هر قاعده را تا آخر بخوانید. قاعده‌ها اغلب استثنا یا شرطی دارند: *nur*، *außer*، *wenn*، *ab*، *spätestens*، *nicht mehr*."
+      - "*muss*، *darf*، *kann* و *soll* را از هم جدا کنید: آنچه فقط مجاز است اجباری نیست، و آنچه اجباری نیست همچنان مجاز است."
+      - "پاسخ نادرست اغلب عدد، ساعت یا واژه‌ای را از قاعدهٔ دیگری از متن برمی‌دارد. بررسی کنید که پاسخ و قاعده دربارهٔ یک چیز باشند."
+      - "به هر چهار پرسش پاسخ بدهید و روی هم حدود ده دقیقه وقت بگذارید."
+  de:
+    task: >
+      Du liest einen Text mit Regeln oder Anweisungen. So ein Text hängt
+      zum Beispiel am Schwarzen Brett oder kommt mit einem Formular: eine
+      Hausordnung, die Regeln für einen Wettbewerb, die Regeln für einen
+      Ort. Dann beantwortest du vier Aufgaben. Jede hat drei Antworten: a, b
+      und c. Nur eine Antwort ist richtig. In diesem Teil gibt es kein
+      Beispiel.
+    scoring: >
+      Jede richtige Antwort gibt einen Punkt. Für eine falsche Antwort
+      verlierst du keinen Punkt. Das ganze Modul *Lesen* hat 30 Punkte.
+      Daraus macht die Prüfung ein Ergebnis von 0 bis 100. Mit 60 hast du
+      bestanden. Dieser Teil hat 4 von den 30 Punkten. Die Prüfung empfiehlt
+      für diesen Teil 10 Minuten. Für das ganze Modul hast du 65 Minuten. In
+      dieser App ist der Teil fertig, wenn in einer Übung alle vier
+      Antworten richtig sind.
+    approach:
+      - "Lies zuerst die vier Aufgaben. Jede fragt nach einer Regel: Wer darf? Was muss man? Wann? Was kostet es? Was passiert, wenn …?"
+      - "Die Überschriften im Text helfen dir, die Regel schnell zu finden. Die Aufgaben kommen meistens in der Reihenfolge vom Text."
+      - "Lies jede Regel bis zum Ende. Oft gibt es eine Ausnahme oder eine Bedingung: *nur*, *außer*, *wenn*, *ab*, *spätestens*, *nicht mehr*."
+      - "Achte auf *muss*, *darf*, *kann* und *soll*. Was man darf, muss man nicht. Was man nicht muss, darf man trotzdem."
+      - "Eine falsche Antwort hat oft eine Zahl, eine Uhrzeit oder ein Wort aus einer anderen Regel. Prüf, ob die Antwort und die Regel über dieselbe Sache sprechen."
+      - "Antworte bei allen vier Aufgaben. Brauch nicht mehr als etwa zehn Minuten."
+
+practice:
+  - id: t1
+    texts:
+      - id: a
+        title: "Stadtfest Bad Kellbach: Teilnahmebedingungen für den großen Kuchenwettbewerb"
+        body: |
+          Wer darf mitmachen?
+          Mitmachen dürfen alle Hobbybäckerinnen und Hobbybäcker ab 14 Jahren. Wer beruflich in einer Bäckerei oder Konditorei arbeitet, kann leider nicht teilnehmen. Für Kinder unter 14 Jahren gibt es am Sonntag einen eigenen Kinderwettbewerb.
+
+          Anmeldung
+          Bitte melden Sie sich bis spätestens 31. August an, entweder online auf www.stadtfest-kellbach.de oder persönlich im Bürgerbüro im Rathaus. Die Teilnahme ist kostenlos. Jede Person darf nur einen Kuchen anmelden.
+
+          Abgabe der Kuchen
+          Bringen Sie Ihren Kuchen am Samstag, 13. September, zwischen 9 und 11 Uhr zum Wettbewerbszelt auf dem Marktplatz. Der Kuchen muss selbst gebacken sein. Legen Sie bitte eine Karte dazu, auf der alle Zutaten stehen, damit Gäste mit Allergien Bescheid wissen. Das Rezept müssen Sie nicht verraten. Kuchen, die nach 11 Uhr ankommen, können wir leider nicht mehr bewerten. Wir verkaufen sie aber gern zusammen mit den anderen Kuchen.
+
+          Bewertung und Preise
+          Eine Jury aus drei Personen bewertet Geschmack und Aussehen. Außerdem wählen die Besucher des Festes ihren Lieblingskuchen. Die Gewinner werden um 16 Uhr auf der Bühne bekannt gegeben. Wer dann nicht da ist, bekommt eine E-Mail.
+
+          Nach dem Wettbewerb
+          Alle Kuchen werden ab 14 Uhr stückweise verkauft. Das Geld bekommt der städtische Kindergarten. Ihren Teller oder Ihre Kuchenform können Sie bis 18 Uhr am Zelt abholen. Was danach noch übrig ist, schenken wir dem Kindergarten.
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: Wer am Wettbewerb teilnehmen möchte, …
+        options:
+          - muss eine kleine Gebühr bezahlen.
+          - muss sich vorher anmelden.
+          - darf bis zu zwei Kuchen mitbringen.
+        answer: muss sich vorher anmelden.
+        explanation:
+          en: "*Bitte melden Sie sich bis spätestens 31. August an*: you register first. It is free (*kostenlos*), and each person may enter only one cake."
+          fa: "باید از پیش نام‌نویسی کنید: *bis spätestens 31. August*، یعنی حداکثر تا ۳۱ اوت. شرکت رایگان است (*kostenlos*) و هر نفر فقط یک کیک می‌تواند بیاورد."
+          de: "Man muss sich *bis spätestens 31. August* anmelden. Die Teilnahme ist *kostenlos*, und jede Person darf nur *einen* Kuchen anmelden."
+      - id: i2
+        type: multiple-choice
+        prompt: Zusammen mit dem Kuchen muss man …
+        options:
+          - eine Liste mit allen Zutaten abgeben.
+          - das Rezept mit allen Arbeitsschritten abgeben.
+          - ein Foto vom fertigen Kuchen abgeben.
+        answer: eine Liste mit allen Zutaten abgeben.
+        explanation:
+          en: "A card with all the ingredients goes with the cake, for guests with allergies. *Das Rezept müssen Sie nicht verraten*: the recipe can stay secret."
+          fa: "کارتی با فهرست همهٔ مواد همراه کیک می‌آید تا مهمانانِ دارای آلرژی بدانند. *Das Rezept müssen Sie nicht verraten*، یعنی لازم نیست دستور پخت را بگویید."
+          de: "Auf einer Karte stehen *alle Zutaten*. Das Rezept muss man nicht verraten."
+      - id: i3
+        type: multiple-choice
+        prompt: Ein Kuchen, der erst um halb zwölf ankommt, …
+        options:
+          - darf nicht verkauft werden.
+          - bekommt von der Jury weniger Punkte.
+          - kann nicht mehr bewertet werden.
+        answer: kann nicht mehr bewertet werden.
+        explanation:
+          en: "Cakes that arrive after 11 *können wir leider nicht mehr bewerten*, but they are still sold with the others."
+          fa: "کیک‌هایی که پس از ساعت ۱۱ برسند *können wir leider nicht mehr bewerten*، یعنی دیگر داوری نمی‌شوند؛ ولی همراه کیک‌های دیگر فروخته می‌شوند."
+          de: "Kuchen nach 11 Uhr *können wir leider nicht mehr bewerten*. Verkauft werden sie aber."
+      - id: i4
+        type: multiple-choice
+        prompt: Wer seine Kuchenform zurückhaben möchte, …
+        options:
+          - bekommt sie am nächsten Tag im Kindergarten.
+          - muss sie bis achtzehn Uhr am Zelt abholen.
+          - muss bis zur Preisverleihung um sechzehn Uhr warten.
+        answer: muss sie bis achtzehn Uhr am Zelt abholen.
+        explanation:
+          en: "Plates and tins can be collected at the tent until 18. What is left after that goes to the nursery school as a gift, not for collecting."
+          fa: "بشقاب و قالب کیک را تا ساعت ۱۸ می‌توان از چادر تحویل گرفت. آنچه پس از آن بماند به مهدکودک داده می‌شود، نه این‌که آن‌جا تحویلش بگیرید."
+          de: "Teller und Formen holt man *bis 18 Uhr* am Zelt ab. Was danach noch da ist, bekommt der Kindergarten."
+
+  - id: t2
+    texts:
+      - id: a
+        title: "Leihladen Werkzeugkiste: So funktioniert's"
+        body: |
+          Wer kann ausleihen?
+          Bei uns können alle Mitglieder Werkzeuge, Nähmaschinen, Gartengeräte und Dinge für Feste ausleihen. Mitglied werden Sie im Laden mit Ihrem Ausweis. Der Beitrag beträgt 20 € im Jahr, für Schüler und Studierende 10 €.
+
+          Wie viel und wie lange?
+          Jedes Mitglied kann bis zu drei Dinge gleichzeitig ausleihen. Die Leihzeit beträgt eine Woche. Wenn Sie etwas länger brauchen, können Sie die Leihzeit einmal um eine Woche verlängern, per Telefon oder E-Mail. Das geht nur, wenn kein anderes Mitglied die Sache reserviert hat.
+
+          Kaution
+          Für Geräte, die neu mehr als 100 € kosten, zum Beispiel die Bohrmaschine oder die Nähmaschinen, zahlen Sie bei der Ausleihe 50 € Kaution in bar. Sie bekommen das Geld bei der Rückgabe sofort zurück.
+
+          Rückgabe
+          Bitte bringen Sie alles sauber und vollständig zurück. Wenn wir ein Gerät reinigen müssen, kostet das 5 €. Unsere Öffnungszeiten sind Dienstag und Donnerstag von 16 bis 19 Uhr und Samstag von 10 bis 13 Uhr. Außerhalb dieser Zeiten können Sie kleine Dinge in die Rückgabebox neben der Tür legen, Geräte mit Kaution aber nicht.
+
+          Schäden
+          Sagen Sie uns bitte sofort, wenn etwas kaputtgegangen ist. Normale Abnutzung, zum Beispiel ein stumpfes Sägeblatt, kostet Sie nichts. Wenn ein Gerät aber kaputtgeht, weil es falsch benutzt wurde, bezahlen Sie die Reparatur. Wir zeigen Ihnen deshalb gern, wie unsere Maschinen funktionieren.
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: Schüler und Studierende …
+        options:
+          - dürfen auch ohne Mitgliedschaft ausleihen.
+          - zahlen einen niedrigeren Beitrag.
+          - dürfen die Sachen zwei Wochen behalten.
+        answer: zahlen einen niedrigeren Beitrag.
+        explanation:
+          en: "Only members can borrow. The yearly fee is 20 €, and *für Schüler und Studierende 10 €*."
+          fa: "فقط عضوها می‌توانند امانت بگیرند. حق عضویت سالانه ۲۰ یورو است و *für Schüler und Studierende 10 €*، یعنی برای دانش‌آموزان و دانشجویان ۱۰ یورو."
+          de: "Nur Mitglieder können ausleihen. Der Beitrag ist 20 €, *für Schüler und Studierende 10 €*."
+      - id: i2
+        type: multiple-choice
+        prompt: Wenn man eine Sache länger als eine Woche braucht, …
+        options:
+          - kann man die Leihzeit verlängern, wenn niemand sie reserviert hat.
+          - muss man persönlich in den Laden kommen.
+          - zahlt man für die zweite Woche fünf Euro.
+        answer: kann man die Leihzeit verlängern, wenn niemand sie reserviert hat.
+        explanation:
+          en: "You can extend once by phone or e-mail, *nur, wenn kein anderes Mitglied die Sache reserviert hat*. The 5 € is for cleaning."
+          fa: "می‌توان یک بار با تلفن یا ایمیل مدت امانت را تمدید کرد، *nur, wenn kein anderes Mitglied die Sache reserviert hat*. آن ۵ یورو هزینهٔ تمیز کردن است."
+          de: "Man kann einmal verlängern, per Telefon oder E-Mail, aber *nur, wenn kein anderes Mitglied die Sache reserviert hat*. Die 5 € sind für die Reinigung."
+      - id: i3
+        type: multiple-choice
+        prompt: Eine Nähmaschine, die man am Sonntag zurückgeben möchte, …
+        options:
+          - kann man in die Rückgabebox neben der Tür legen.
+          - muss man zu den Öffnungszeiten zurückbringen.
+          - kann man auch am Sonntag im Laden abgeben.
+        answer: muss man zu den Öffnungszeiten zurückbringen.
+        explanation:
+          en: "The shop is closed on Sundays, the sewing machines need a deposit, and things with a deposit may not go into the return box: *Geräte mit Kaution aber nicht*."
+          fa: "فروشگاه یکشنبه‌ها بسته است و برای چرخ خیاطی ودیعه لازم است؛ وسایل دارای ودیعه را هم نمی‌توان در جعبهٔ بازگرداندن گذاشت: *Geräte mit Kaution aber nicht*."
+          de: "Am Sonntag ist der Laden zu. Für die Nähmaschinen zahlt man Kaution, und in die Rückgabebox dürfen *Geräte mit Kaution aber nicht*."
+      - id: i4
+        type: multiple-choice
+        prompt: Wenn ein Sägeblatt durch normale Benutzung stumpf geworden ist, …
+        options:
+          - muss man die Reparatur bezahlen.
+          - kostet das nichts.
+          - bekommt man die Kaution nicht zurück.
+        answer: kostet das nichts.
+        explanation:
+          en: "*Normale Abnutzung, zum Beispiel ein stumpfes Sägeblatt, kostet Sie nichts.* You pay only when a tool breaks through wrong use."
+          fa: "فرسودگی عادی هزینه‌ای ندارد: *Normale Abnutzung … kostet Sie nichts.* فقط اگر وسیله بر اثر استفادهٔ نادرست خراب شود، هزینهٔ تعمیر را می‌پردازید."
+          de: "*Normale Abnutzung, zum Beispiel ein stumpfes Sägeblatt, kostet Sie nichts.* Nur bei falscher Benutzung bezahlt man."
+
+review:
+  reviewer: An independent AI agent (Claude Opus 5.5, blind; both tasks, 8 items)
+  date: 2026-11-28
+  pool: fbb0410377f1db4c
