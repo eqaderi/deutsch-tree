@@ -209,6 +209,21 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   // #111: read as [ɐbskˈɪdspɑːti], "ab-skids"; the hyphen gives [ˈapʃˌiːtspˈɑːti].
   Abschiedsparty: 'Abschieds-Party',
 
+  // #121: "Job" and "Team" read in the German way, [jˈɔbmɛsə], [tˈeːam]; the spellings give [dʒɔb],
+  // [tiːm]. "Grippefälle" has a long e, [ɡrˈɪpeːfɛlə], and "Zerrung" and "Patin" a wrong stress
+  // or a short a ([tsɛɾrˈʊŋ], [pˈɑtɪn]). In three compounds the voice joins the parts wrongly
+  // ("Versichertenkarte" as [tˌɛn], "Mitarbeiterausweis" as [tˌeːraʊs], "Erdgeschoss" stressed
+  // on "ge"); the hyphen keeps them apart.
+  Jobmesse: 'Dschobmesse',
+  Teambesprechung: 'Tiehmbesprechung',
+  Teamleitern: 'Tiehmleitern',
+  Grippefälle: 'Grippe-fälle',
+  Versichertenkarte: 'Versicherten-karte',
+  Mitarbeiterausweis: 'Mitarbeiter-ausweis',
+  Arbeitsagentur: 'Arbeits-agentur',
+  Erdgeschoss: 'Erd-geschoss',
+  Zerrung: 'Zärrung',
+  Patin: 'Pahtin',
   // The sweep before ready (#39; heard in #103, #105, #107, #97, #100).
   // #103: "größte" is said with a short ö, [ɡrˈœstə]; the h gives the long [ɡrˈøːstə].
   größte: 'gröhßte',

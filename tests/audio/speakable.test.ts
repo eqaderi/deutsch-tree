@@ -243,6 +243,15 @@ test.each([
   ['Wir haben vergeblich auf den Bus gewartet.', 'Wir haben verrgeeplich auf den Bus gewartet.'],
   // #111: "Abschieds" read as "ab-skids".
   ['Wir planen eine Abschiedsparty.', 'Wir planen eine Abschieds-Party.'],
+  // #121: English "Job" and "Team" read as German, a long e in "Grippe", wrong stresses in compounds.
+  ['Die Jobmesse ist am Samstag.', 'Die Dschobmesse ist am Samstag.'],
+  ['die Teambesprechung mit meinen Teamleitern', 'die Tiehmbesprechung mit meinen Tiehmleitern'],
+  ['wegen der vielen Grippefälle', 'wegen der vielen Grippe-fälle'],
+  ['Bringen Sie Ihre Versichertenkarte mit.', 'Bringen Sie Ihre Versicherten-karte mit.'],
+  ['mit Ihrem Mitarbeiterausweis', 'mit Ihrem Mitarbeiter-ausweis'],
+  ['am Stand der Arbeitsagentur im Erdgeschoss', 'am Stand der Arbeits-agentur im Erd-geschoss'],
+  ['Es ist nur eine Zerrung.', 'Es ist nur eine Zärrung.'],
+  ['eine Patin oder einen Paten', 'eine Pahtin oder einen Paten'],
   // The sweep before ready (#39): a short ö, a long u, the stress after zu- and in loanwords.
   ['Das ist die größte Stadt.', 'Das ist die gröhßte Stadt.'],
   ['am größten, die zweitgrößte', 'am gröhßten, die zweitgröhßte'],
