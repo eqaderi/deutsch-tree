@@ -1,5 +1,5 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-deciding-planning
 kind: vocabulary
 level: B1
@@ -10,27 +10,321 @@ title:
   en: "Deciding and planning"
   fa: "تصمیم گرفتن و برنامه‌ریزی"
   de: "Entscheiden und Planen"
+attemptSize: 15
 words:
   - word: vorhaben
+    class: verb
+    level: B1
+    meaning:
+      en: to plan, to intend (to do something)
+      fa: قصد داشتن، در نظر داشتن
+    definition: etwas tun wollen und schon daran denken, wann und wie
+    example:
+      de: Was hast du am Wochenende vor?
+      en: What are you planning to do at the weekend?
+      fa: آخر هفته چه برنامه‌ای داری؟
+    tooCloseTo: [Absicht]
+
   - word: Absicht
+    class: noun
+    article: die
+    plural: Absichten
+    level: B1
+    meaning:
+      en: intention
+      fa: قصد، نیت
+    definition: das, was man tun will
+    example:
+      de: Ich hatte nicht die Absicht, dich zu ärgern.
+      en: I had no intention of annoying you.
+      fa: قصد نداشتم ناراحتت کنم.
+
+  # beschließen, entscheiden and sich entschließen all mean "to decide" in everyday use;
+  # each accepts the others, and none is offered as a wrong meaning of another.
   - word: beschließen
+    class: verb
+    level: B1
+    meaning:
+      en: to decide (together or officially), to resolve
+      fa: تصمیم گرفتن (گروهی یا رسمی)
+    definition: nach einer Diskussion etwas festlegen, zum Beispiel in einer Sitzung
+    example:
+      de: Die Stadt hat beschlossen, eine neue Schule zu bauen.
+      en: The town has decided to build a new school.
+      fa: شهرداری تصمیم گرفته است مدرسهٔ تازه‌ای بسازد.
+    alsoAccepted: [entscheiden, sich entscheiden, sich entschließen]
+    tooCloseTo: [entscheiden, entschließen]
+
   - word: entscheiden
+    class: verb
+    level: B1
+    meaning:
+      en: to decide
+      fa: تصمیم گرفتن
+    definition: aus zwei oder mehr Wegen einen wählen
+    example:
+      de: Du musst selbst entscheiden, welchen Job du nimmst.
+      en: You have to decide for yourself which job to take.
+      fa: خودت باید تصمیم بگیری کدام کار را قبول کنی.
+    alsoAccepted: [sich entscheiden, beschließen, sich entschließen]
+    tooCloseTo: [entschließen, Entscheidung]
+
   - word: Entscheidung
+    class: noun
+    article: die
+    plural: Entscheidungen
+    level: B1
+    meaning:
+      en: decision
+      fa: تصمیم
+    definition: das, was man nach langem Nachdenken wählt
+    example:
+      de: Das war eine schwierige Entscheidung.
+      en: That was a difficult decision.
+      fa: تصمیم سختی بود.
+    alsoAccepted: [der Entschluss, der Beschluss]
+
+  # The scope list gives "sich": the verb is always "sich entschließen".
   - word: entschließen
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to make up one's mind (to do something)
+      fa: تصمیم قطعی گرفتن، عزم کردن (به انجام کاری)
+    definition: nach einer Zeit des Zweifelns sicher wissen, was man tun will
+    example:
+      de: Nach langem Überlegen habe ich mich entschlossen, Medizin zu studieren.
+      en: After a lot of thought I made up my mind to study medicine.
+      fa: پس از مدت‌ها فکر کردن، تصمیم قطعی گرفتم پزشکی بخوانم.
+    alsoAccepted: [sich entscheiden, entscheiden, beschließen]
+    tooCloseTo: [entschlossen]
+
   - word: entschlossen
+    class: adjective
+    level: B1
+    meaning:
+      en: determined, resolute
+      fa: مصمم، قاطع
+    definition: so, dass man genau weiß, was man will, und es auch tun wird
+    example:
+      de: Sie ist fest entschlossen, den Marathon zu laufen.
+      en: She is absolutely determined to run the marathon.
+      fa: او کاملاً مصمم است که در ماراتن بدود.
+
   - word: Planung
+    class: noun
+    article: die
+    plural: Planungen
+    level: B1
+    meaning:
+      en: planning
+      fa: برنامه‌ریزی
+    definition: die Arbeit, bei der man vorher festlegt, wann und wie man etwas macht
+    example:
+      de: Die Planung der Hochzeit hat ein ganzes Jahr gedauert.
+      en: Planning the wedding took a whole year.
+      fa: برنامه‌ریزی عروسی یک سال تمام طول کشید.
+
   - word: Zweck
+    class: noun
+    article: der
+    plural: Zwecke
+    level: B1
+    meaning:
+      en: purpose
+      fa: هدف، منظور (از کاری یا چیزی)
+    definition: das, wofür man etwas tut oder benutzt
+    example:
+      de: Für welchen Zweck brauchst du das Geld?
+      en: What purpose do you need the money for?
+      fa: پول را برای چه منظوری لازم داری؟
+
   - word: Vorbereitung
+    class: noun
+    article: die
+    plural: Vorbereitungen
+    level: B1
+    meaning:
+      en: preparation
+      fa: آماده‌سازی، تدارک
+    definition: alles, was man vorher tut, damit etwas später gut klappt
+    example:
+      de: Die Vorbereitung auf die Prüfung kostet viel Zeit.
+      en: Preparing for the exam takes a lot of time.
+      fa: آماده شدن برای امتحان وقت زیادی می‌گیرد.
+
   - word: Versuch
+    class: noun
+    article: der
+    plural: Versuche
+    level: B1
+    meaning:
+      en: attempt, try
+      fa: تلاش، سعی (برای انجام کاری)
+    definition: wenn man etwas probiert und noch nicht weiß, ob es klappt
+    example:
+      de: Beim dritten Versuch hat er die Fahrprüfung bestanden.
+      en: He passed his driving test at the third attempt.
+      fa: او در سومین تلاش امتحان رانندگی را قبول شد.
+
   - word: Chance
+    class: noun
+    article: die
+    plural: Chancen
+    level: B1
+    meaning:
+      en: chance (of success), prospect
+      fa: شانس، بخت (برای موفقیت)
+    definition: wenn es gut sein kann, dass man Erfolg hat oder etwas Gutes bekommt
+    example:
+      de: Mit guten Noten hast du bessere Chancen bei der Bewerbung.
+      en: With good marks you have a better chance when you apply.
+      fa: با نمره‌های خوب، شانس بیشتری برای پذیرفته شدن داری.
+    tooCloseTo: [Gelegenheit, Möglichkeit]
+
   - word: Gelegenheit
+    class: noun
+    article: die
+    plural: Gelegenheiten
+    level: B1
+    meaning:
+      en: opportunity, occasion
+      fa: فرصت، موقعیت
+    definition: ein günstiger Moment, in dem man etwas tun kann
+    example:
+      de: Ich hatte noch keine Gelegenheit, mit ihr zu sprechen.
+      en: I haven't had an opportunity to talk to her yet.
+      fa: هنوز فرصت نکرده‌ام با او صحبت کنم.
+    tooCloseTo: [Möglichkeit]
+
   - word: Möglichkeit
+    class: noun
+    article: die
+    plural: Möglichkeiten
+    level: B1
+    meaning:
+      en: possibility, option
+      fa: امکان، راه
+    definition: ein Weg, wie man etwas machen kann
+    example:
+      de: "Es gibt zwei Möglichkeiten: Wir nehmen den Zug oder das Auto."
+      en: "There are two options: we take the train or the car."
+      fa: "دو راه وجود دارد: با قطار می‌رویم یا با ماشین."
+    tooCloseTo: [Alternative]
+
   - word: Alternative
+    class: noun
+    article: die
+    plural: Alternativen
+    level: B1
+    meaning:
+      en: alternative
+      fa: جایگزین، گزینهٔ دیگر
+    definition: ein anderer Weg, den man statt des ersten wählen kann
+    example:
+      de: Wenn es regnet, ist das Museum eine gute Alternative.
+      en: If it rains, the museum is a good alternative.
+      fa: اگر باران ببارد، موزه جایگزین خوبی است.
+
   - word: lösen
+    class: verb
+    level: B1
+    meaning:
+      en: to solve
+      fa: حل کردن
+    definition: eine Antwort auf ein Problem oder eine Aufgabe finden
+    example:
+      de: Wir müssen das Problem mit der Heizung schnell lösen.
+      en: We have to solve the problem with the heating quickly.
+      fa: باید مشکل شوفاژ را زود حل کنیم.
+
   - word: klären
+    class: verb
+    level: B1
+    meaning:
+      en: to clarify, to sort out
+      fa: روشن کردن (مسئله‌ای)، رفع ابهام کردن
+    definition: über eine offene Frage sprechen, bis alle wissen, wie es ist
+    example:
+      de: Diese Frage klären wir morgen in der Besprechung.
+      en: We'll clarify this question tomorrow in the meeting.
+      fa: این مسئله را فردا در جلسه روشن می‌کنیم.
+
   - word: verzichten
+    class: verb
+    level: B1
+    meaning:
+      en: to do without, to go without (something)
+      fa: صرف‌نظر کردن، چشم پوشیدن (از چیزی)
+    definition: etwas nicht nehmen oder nicht tun, obwohl man es könnte
+    example:
+      de: Ich verzichte heute auf den Nachtisch.
+      en: I'll go without dessert today.
+      fa: امروز از دسر صرف‌نظر می‌کنم.
+
   - word: versäumen
+    class: verb
+    level: B1
+    meaning:
+      en: to miss (an appointment, a chance), to fail to do
+      fa: از دست دادن (فرصت یا وقت)
+    definition: etwas nicht machen oder nicht bekommen, weil man zu spät ist oder es vergisst
+    example:
+      de: Er hat den Termin beim Amt versäumt.
+      en: He missed the appointment at the authority.
+      fa: او وقت اداره را از دست داد.
+    alsoAccepted: [verpassen]
+
+  # Taught in the sense "to agree on" ("Wir haben abgemacht, dass ..."), not "to take off".
   - word: abmachen
+    class: verb
+    level: B1
+    meaning:
+      en: to agree on, to arrange (with someone)
+      fa: قرار گذاشتن، توافق کردن (با کسی)
+    definition: mit einer anderen Person zusammen festlegen, was man tut
+    example:
+      de: Wir haben abgemacht, dass ich die Getränke mitbringe.
+      en: We agreed that I would bring the drinks.
+      fa: قرار گذاشتیم که من نوشیدنی‌ها را بیاورم.
+    alsoAccepted: [vereinbaren, ausmachen]
+
   - word: realisieren
+    class: verb
+    level: B1
+    meaning:
+      en: to carry out, to put into practice (a plan)
+      fa: عملی کردن، اجرا کردن (طرح یا ایده)
+    definition: einen Plan oder eine Idee Wirklichkeit werden lassen
+    example:
+      de: Wir konnten unser Projekt endlich realisieren.
+      en: We were finally able to carry out our project.
+      fa: سرانجام توانستیم طرحمان را عملی کنیم.
+    alsoAccepted: [verwirklichen, umsetzen]
+
   - word: eventuell
+    class: adjective
+    level: B1
+    meaning:
+      en: possibly, perhaps
+      fa: شاید، ممکن است
+    definition: vielleicht; es kann sein, aber es ist nicht sicher
+    example:
+      de: Ich komme eventuell etwas später.
+      en: I may possibly come a bit later.
+      fa: شاید کمی دیرتر بیایم.
+    alsoAccepted: [vielleicht, möglicherweise]
+    tooCloseTo: [voraussichtlich]
+
   - word: voraussichtlich
+    class: adverb
+    level: B1
+    meaning:
+      en: expected to, probably (as planned)
+      fa: طبق پیش‌بینی، به احتمال زیاد
+    definition: so, wie man es nach dem Plan erwartet
+    example:
+      de: Der Zug kommt voraussichtlich um 18:30 Uhr an.
+      en: The train is expected to arrive at 6:30 pm.
+      fa: قطار طبق پیش‌بینی ساعت ۱۸:۳۰ می‌رسد.

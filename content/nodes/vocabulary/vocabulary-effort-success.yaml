@@ -1,5 +1,5 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-effort-success
 kind: vocabulary
 level: B1
@@ -10,29 +10,344 @@ title:
   en: "Effort, support and success"
   fa: "تلاش، پشتیبانی و موفقیت"
   de: "Mühe, Unterstützung und Erfolg"
+attemptSize: 15
 words:
   - word: Herausforderung
+    class: noun
+    article: die
+    plural: Herausforderungen
+    level: B1
+    meaning:
+      en: challenge
+      fa: چالش
+    definition: eine schwierige Aufgabe, bei der man zeigen kann, was man kann
+    example:
+      de: Der neue Job ist eine große Herausforderung für mich.
+      en: The new job is a big challenge for me.
+      fa: کار تازه برایم چالش بزرگی است.
+    tooCloseTo: [Schwierigkeit]
+
   - word: Schwierigkeit
+    class: noun
+    article: die
+    plural: Schwierigkeiten
+    level: B1
+    meaning:
+      en: difficulty
+      fa: دشواری، مشکل
+    definition: etwas, das eine Sache schwer macht
+    example:
+      de: Am Anfang hatte ich Schwierigkeiten mit der Grammatik.
+      en: At first I had difficulties with the grammar.
+      fa: اوایل با دستور زبان مشکل داشتم.
+
   - word: zurechtkommen
+    class: verb
+    level: B1
+    meaning:
+      en: to cope, to manage (with something)
+      fa: از پس کاری برآمدن، کنار آمدن (با چیزی)
+    definition: mit einer Sache oder Situation ohne große Probleme leben oder arbeiten können
+    example:
+      de: Kommst du mit dem neuen Computer zurecht?
+      en: Are you managing with the new computer?
+      fa: با کامپیوتر تازه کنار می‌آیی؟
+
   - word: Mühe
+    class: noun
+    article: die
+    plural: Mühen
+    level: B1
+    meaning:
+      en: effort, trouble
+      fa: زحمت
+    definition: die Kraft und Zeit, die man für etwas Schwieriges braucht
+    example:
+      de: Vielen Dank für Ihre Mühe!
+      en: Thank you very much for your trouble!
+      fa: از زحمتتان بسیار سپاسگزارم!
+
+  # The scope list gives "sich" for bemühen and anstrengen. In "try hard" they mean the same;
+  # each accepts the other.
   - word: bemühen
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to try hard, to make an effort
+      fa: کوشیدن، تلاش کردن
+    definition: viel tun, damit etwas gut wird oder klappt
+    example:
+      de: Ich bemühe mich, pünktlich zu sein.
+      en: I try hard to be on time.
+      fa: می‌کوشم سر وقت باشم.
+    alsoAccepted: [sich anstrengen]
+    tooCloseTo: [anstrengen]
+
   - word: anstrengen
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to exert oneself, to push oneself (hard)
+      fa: به خود فشار آوردن، زحمت کشیدن
+    definition: sehr viel Kraft einsetzen, zum Beispiel beim Sport oder beim Lernen
+    example:
+      de: Du musst dich mehr anstrengen, wenn du die Prüfung bestehen willst.
+      en: You'll have to push yourself harder if you want to pass the exam.
+      fa: اگر می‌خواهی امتحان را قبول شوی، باید بیشتر زحمت بکشی.
+    alsoAccepted: [sich bemühen]
+    tooCloseTo: [anstrengend]
+
   - word: anstrengend
+    class: adjective
+    level: B1
+    meaning:
+      en: tiring, exhausting
+      fa: طاقت‌فرسا، پرزحمت
+    definition: so, dass es viel Kraft kostet und müde macht
+    example:
+      de: Die Arbeit im Krankenhaus ist sehr anstrengend.
+      en: Working in the hospital is very tiring.
+      fa: کار در بیمارستان خیلی طاقت‌فرساست.
+
   - word: aufgeben
+    class: verb
+    level: B1
+    meaning:
+      en: to give up
+      fa: دست کشیدن، تسلیم شدن
+    definition: aufhören, etwas zu versuchen, weil man nicht mehr glaubt, dass es klappt
+    example:
+      de: Gib nicht auf, du schaffst das!
+      en: Don't give up, you can do it!
+      fa: تسلیم نشو، از پسش برمی‌آیی!
+
   - word: Erfolg
+    class: noun
+    article: der
+    plural: Erfolge
+    level: B1
+    meaning:
+      en: success
+      fa: موفقیت
+    definition: wenn man erreicht, was man wollte
+    example:
+      de: Das Konzert war ein großer Erfolg.
+      en: The concert was a great success.
+      fa: کنسرت موفقیت بزرگی بود.
+    tooCloseTo: [erfolgreich, gelingen]
+
   - word: erfolgreich
+    class: adjective
+    level: B1
+    meaning:
+      en: successful
+      fa: موفق
+    definition: so, dass man viel erreicht und gute Ergebnisse hat
+    example:
+      de: Sie ist eine erfolgreiche Ärztin.
+      en: She is a successful doctor.
+      fa: او پزشک موفقی است.
+
+  # Used with the dative: "Es ist mir gelungen, ..."
   - word: gelingen
+    class: verb
+    level: B1
+    meaning:
+      en: to succeed, to turn out well
+      fa: خوب از آب درآمدن، موفق شدن (در کاری)
+    definition: gut klappen, so wie man es wollte
+    example:
+      de: Der Kuchen ist mir heute besonders gut gelungen.
+      en: My cake turned out especially well today.
+      fa: کیکم امروز خیلی خوب از آب درآمد.
+    alsoAccepted: [klappen]
+
   - word: Mangel
+    class: noun
+    article: der
+    plural: Mängel
+    level: B1
+    meaning:
+      en: lack, shortage
+      fa: کمبود
+    definition: wenn es von etwas nicht genug gibt
+    example:
+      de: In vielen Krankenhäusern gibt es einen Mangel an Pflegekräften.
+      en: Many hospitals have a shortage of nursing staff.
+      fa: در بسیاری از بیمارستان‌ها کمبود پرستار وجود دارد.
+
   - word: Nachteil
+    class: noun
+    article: der
+    plural: Nachteile
+    level: B1
+    meaning:
+      en: disadvantage, drawback
+      fa: عیب، جنبهٔ منفی
+    definition: eine schlechte Seite von einer Sache
+    example:
+      de: Der Nachteil der Wohnung ist, dass sie keinen Balkon hat.
+      en: The drawback of the flat is that it has no balcony.
+      fa: عیب این آپارتمان نداشتن بالکن است.
+    tooCloseTo: [Vorteil]
+
   - word: Vorteil
+    class: noun
+    article: der
+    plural: Vorteile
+    level: B1
+    meaning:
+      en: advantage
+      fa: مزیت، جنبهٔ مثبت
+    definition: eine gute Seite von einer Sache
+    example:
+      de: Ein Vorteil vom Fahrrad ist, dass man keinen Parkplatz suchen muss.
+      en: One advantage of a bike is that you don't have to look for a parking space.
+      fa: مزیت دوچرخه این است که لازم نیست دنبال جای پارک بگردید.
+
   - word: vergeblich
+    class: adjective
+    level: B1
+    meaning:
+      en: in vain, futile
+      fa: بیهوده، بی‌نتیجه
+    definition: ohne Erfolg; man hat es versucht, aber es hat nicht geklappt
+    example:
+      de: Wir haben vergeblich auf den Bus gewartet.
+      en: We waited for the bus in vain.
+      fa: بیهوده منتظر اتوبوس ماندیم.
+
   - word: Zufall
+    class: noun
+    article: der
+    plural: Zufälle
+    level: B1
+    meaning:
+      en: coincidence, chance
+      fa: تصادف (اتفاق پیش‌بینی‌نشده)
+    definition: etwas, das passiert, ohne dass es jemand geplant hat
+    example:
+      de: Was für ein Zufall, dass wir uns hier treffen!
+      en: What a coincidence that we're meeting here!
+      fa: چه تصادفی که همدیگر را این‌جا می‌بینیم!
+    tooCloseTo: [zufällig]
+
   - word: zufällig
+    class: adjective
+    level: B1
+    meaning:
+      en: by chance, accidental
+      fa: اتفاقی، تصادفی
+    definition: so, dass es nicht geplant war
+    example:
+      de: Ich habe ihn zufällig im Supermarkt getroffen.
+      en: I met him by chance in the supermarket.
+      fa: او را اتفاقی در سوپرمارکت دیدم.
+
   - word: verhindern
+    class: verb
+    level: B1
+    meaning:
+      en: to prevent
+      fa: جلوگیری کردن (از چیزی)
+    definition: etwas tun, damit etwas Schlechtes nicht passiert
+    example:
+      de: Der Fahrer konnte den Unfall nicht verhindern.
+      en: The driver couldn't prevent the accident.
+      fa: راننده نتوانست از تصادف جلوگیری کند.
+    tooCloseTo: [vermeiden]
+
   - word: vermeiden
+    class: verb
+    level: B1
+    meaning:
+      en: to avoid
+      fa: پرهیز کردن، اجتناب کردن
+    definition: etwas mit Absicht nicht tun oder versuchen, nicht in eine Situation zu kommen
+    example:
+      de: Ich versuche, Zucker zu vermeiden.
+      en: I try to avoid sugar.
+      fa: سعی می‌کنم از شکر پرهیز کنم.
+
   - word: erleichtern
+    class: verb
+    level: B1
+    meaning:
+      en: to make easier
+      fa: آسان کردن
+    definition: etwas einfacher machen
+    example:
+      de: Das neue Programm erleichtert uns die Arbeit.
+      en: The new program makes our work easier.
+      fa: برنامهٔ تازه کارمان را آسان‌تر می‌کند.
+
   - word: Hilfsmittel
+    class: noun
+    article: das
+    plural: Hilfsmittel
+    level: B1
+    meaning:
+      en: aid, tool (something that helps)
+      fa: وسیلهٔ کمکی
+    definition: ein Gegenstand, mit dem man eine Arbeit besser machen kann, zum Beispiel ein Wörterbuch
+    example:
+      de: In der Prüfung sind keine Hilfsmittel erlaubt.
+      en: No aids are allowed in the exam.
+      fa: در امتحان استفاده از هیچ وسیلهٔ کمکی مجاز نیست.
+
   - word: Unterstützung
+    class: noun
+    article: die
+    plural: Unterstützungen
+    level: B1
+    meaning:
+      en: support
+      fa: پشتیبانی، حمایت
+    definition: Hilfe, die man von anderen bekommt
+    example:
+      de: Ohne die Unterstützung meiner Familie hätte ich das nicht geschafft.
+      en: Without my family's support I wouldn't have managed it.
+      fa: بدون حمایت خانواده‌ام از پسش برنمی‌آمدم.
+    tooCloseTo: [unterstützen, Förderung]
+
   - word: unterstützen
+    class: verb
+    level: B1
+    meaning:
+      en: to support
+      fa: حمایت کردن، پشتیبانی کردن
+    definition: jemandem helfen, zum Beispiel mit Geld oder Arbeit
+    example:
+      de: Meine Eltern unterstützen mich während des Studiums.
+      en: My parents support me during my studies.
+      fa: پدر و مادرم در دوران تحصیل از من حمایت می‌کنند.
+    tooCloseTo: [fördern]
+
   - word: Förderung
+    class: noun
+    article: die
+    plural: Förderungen
+    level: B1
+    meaning:
+      en: promotion, funding (to help something develop)
+      fa: تقویت، حمایت مالی (برای رشد)
+    definition: Hilfe, mit der sich eine Person oder Sache besser entwickeln kann, oft mit Geld
+    example:
+      de: Die Stadt gibt Geld für die Förderung von jungen Künstlern.
+      en: The city provides money to promote young artists.
+      fa: شهر برای حمایت از هنرمندان جوان پول می‌دهد.
+    tooCloseTo: [fördern]
+
   - word: fördern
+    class: verb
+    level: B1
+    meaning:
+      en: to encourage, to promote (someone's development)
+      fa: تقویت کردن، پرورش دادن (استعداد یا رشد کسی)
+    definition: helfen, dass sich jemand oder etwas gut entwickelt
+    example:
+      de: Die Schule fördert besonders begabte Kinder.
+      en: The school gives special encouragement to gifted children.
+      fa: مدرسه بچه‌های بااستعداد را به‌ویژه تقویت می‌کند.

@@ -1,5 +1,5 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-reasons-consequences
 kind: vocabulary
 level: B1
@@ -10,27 +10,316 @@ title:
   en: "Reasons and consequences"
   fa: "دلیل‌ها و پیامدها"
   de: "Gründe und Folgen"
+attemptSize: 15
 words:
   - word: Begründung
+    class: noun
+    article: die
+    plural: Begründungen
+    level: B1
+    meaning:
+      en: justification, reasoning (given for something)
+      fa: استدلال، توجیه (دلیلی که آدم می‌آورد)
+    definition: die Sätze, mit denen man erklärt, warum man etwas denkt oder tut
+    example:
+      de: Der Lehrer möchte für jede Antwort eine Begründung.
+      en: The teacher wants a justification for every answer.
+      fa: معلم برای هر پاسخ استدلال می‌خواهد.
+    tooCloseTo: [Grund]
+
   - word: Grund
+    class: noun
+    article: der
+    plural: Gründe
+    level: B1
+    meaning:
+      en: reason
+      fa: دلیل
+    definition: das, warum etwas passiert oder warum man etwas tut
+    example:
+      de: Aus welchem Grund hast du gekündigt?
+      en: For what reason did you hand in your notice?
+      fa: به چه دلیل استعفا دادی؟
+    tooCloseTo: [Ursache]
+
   - word: Ursache
+    class: noun
+    article: die
+    plural: Ursachen
+    level: B1
+    meaning:
+      en: cause
+      fa: علت
+    definition: das, was macht, dass etwas anderes passiert
+    example:
+      de: Die Polizei sucht noch nach der Ursache des Unfalls.
+      en: The police are still looking for the cause of the accident.
+      fa: پلیس هنوز دنبال علت تصادف است.
+
   - word: Folge
+    class: noun
+    article: die
+    plural: Folgen
+    level: B1
+    meaning:
+      en: consequence, result
+      fa: پیامد، نتیجه
+    definition: das, was nach einer Sache und wegen ihr passiert
+    example:
+      de: Der Stress hatte schlimme Folgen für seine Gesundheit.
+      en: The stress had serious consequences for his health.
+      fa: استرس پیامدهای بدی برای سلامتش داشت.
+    tooCloseTo: [Wirkung]
+
   - word: Wirkung
+    class: noun
+    article: die
+    plural: Wirkungen
+    level: B1
+    meaning:
+      en: effect
+      fa: اثر
+    definition: das, was ein Mittel oder eine Handlung bei jemandem oder etwas macht
+    example:
+      de: Das Mittel zeigt schon nach zehn Minuten Wirkung.
+      en: The remedy takes effect after just ten minutes.
+      fa: این دارو بعد از ده دقیقه اثر می‌کند.
+    tooCloseTo: [wirken, Einfluss]
+
   - word: wirken
+    class: verb
+    level: B1
+    meaning:
+      en: to work, to have an effect (of a medicine, for example)
+      fa: اثر کردن (مثلاً دارو)
+    definition: eine Folge haben, so wie man es wollte, zum Beispiel bei einem Medikament
+    example:
+      de: Das Medikament wirkt gut gegen Kopfschmerzen.
+      en: The medicine works well against headaches.
+      fa: این دارو برای سردرد خوب اثر می‌کند.
+    tooCloseTo: [beeinflussen]
+
   - word: verursachen
+    class: verb
+    level: B1
+    meaning:
+      en: to cause
+      fa: باعث شدن، سبب شدن
+    definition: der Grund sein, dass etwas passiert, meistens etwas Schlechtes
+    example:
+      de: Der Sturm hat große Schäden verursacht.
+      en: The storm caused a lot of damage.
+      fa: توفان خسارت زیادی به بار آورد.
+
   - word: Zusammenhang
+    class: noun
+    article: der
+    plural: Zusammenhänge
+    level: B1
+    meaning:
+      en: connection, link
+      fa: ارتباط، رابطه
+    definition: wie zwei oder mehr Dinge miteinander verbunden sind
+    example:
+      de: Gibt es einen Zusammenhang zwischen Schlaf und guten Noten?
+      en: Is there a connection between sleep and good marks?
+      fa: آیا میان خواب و نمرهٔ خوب ارتباطی هست؟
+
   - word: Gegensatz
+    class: noun
+    article: der
+    plural: Gegensätze
+    level: B1
+    meaning:
+      en: contrast, opposite
+      fa: تضاد، نقطهٔ مقابل
+    definition: etwas, das ganz anders ist als etwas anderes, zum Beispiel heiß und kalt
+    example:
+      de: Im Gegensatz zu ihrem Bruder ist sie sehr ruhig.
+      en: In contrast to her brother, she is very quiet.
+      fa: او برخلاف برادرش خیلی آرام است.
+
   - word: Vergleich
+    class: noun
+    article: der
+    plural: Vergleiche
+    level: B1
+    meaning:
+      en: comparison
+      fa: مقایسه
+    definition: wenn man zwei Dinge ansieht und sagt, was gleich und was anders ist
+    example:
+      de: Im Vergleich zu Berlin ist München teuer.
+      en: Compared with Berlin, Munich is expensive.
+      fa: مونیخ در مقایسه با برلین گران است.
+
   - word: unterscheiden
+    class: verb
+    level: B1
+    meaning:
+      en: to tell apart, to distinguish
+      fa: از هم تشخیص دادن، فرق گذاشتن
+    definition: sehen oder wissen, was zwischen zwei Personen oder Dingen anders ist
+    example:
+      de: Kannst du die beiden Schwestern unterscheiden?
+      en: Can you tell the two sisters apart?
+      fa: می‌توانی این دو خواهر را از هم تشخیص بدهی؟
+
   - word: Einfluss
+    class: noun
+    article: der
+    plural: Einflüsse
+    level: B1
+    meaning:
+      en: influence
+      fa: نفوذ، اثرگذاری
+    definition: die Macht, durch die eine Person oder Sache andere verändern kann
+    example:
+      de: Freunde haben großen Einfluss auf Jugendliche.
+      en: Friends have a big influence on teenagers.
+      fa: دوستان روی نوجوانان نفوذ زیادی دارند.
+    tooCloseTo: [beeinflussen]
+
   - word: beeinflussen
+    class: verb
+    level: B1
+    meaning:
+      en: to influence
+      fa: تحت تأثیر قرار دادن
+    definition: machen, dass sich jemand oder etwas verändert
+    example:
+      de: Das Wetter beeinflusst meine Laune.
+      en: The weather influences my mood.
+      fa: هوا حال‌وهوای مرا تحت تأثیر قرار می‌دهد.
+
   - word: abhängen
+    class: verb
+    level: B1
+    meaning:
+      en: to depend (on)
+      fa: بستگی داشتن (به)
+    definition: anders sein, wenn eine andere Sache anders ist
+    example:
+      de: Ob wir grillen, hängt vom Wetter ab.
+      en: Whether we have a barbecue depends on the weather.
+      fa: این‌که کباب درست کنیم یا نه، به هوا بستگی دارد.
+    tooCloseTo: [abhängig]
+
   - word: abhängig
+    class: adjective
+    level: B1
+    meaning:
+      en: dependent (on)
+      fa: وابسته (به)
+    definition: so, dass man ohne eine andere Person oder Sache nicht leben oder handeln kann
+    example:
+      de: Viele junge Leute sind finanziell von ihren Eltern abhängig.
+      en: Many young people are financially dependent on their parents.
+      fa: بسیاری از جوانان از نظر مالی به پدر و مادرشان وابسته‌اند.
+
+  # Taught in the sense "to lead to (a result)": "Das führt zu ..."
   - word: führen
+    class: verb
+    level: B1
+    meaning:
+      en: to lead (to a result)
+      fa: منجر شدن (به نتیجه‌ای)
+    definition: als Ergebnis haben, dass etwas passiert
+    example:
+      de: Zu wenig Schlaf führt oft zu Problemen mit der Konzentration.
+      en: Too little sleep often leads to problems with concentration.
+      fa: کم‌خوابی اغلب به مشکل تمرکز منجر می‌شود.
+    tooCloseTo: [verursachen]
+
   - word: entstehen
+    class: verb
+    level: B1
+    meaning:
+      en: to arise, to come about
+      fa: پدید آمدن، به وجود آمدن
+    definition: neu da sein; anfangen, da zu sein
+    example:
+      de: Wie ist der Streit eigentlich entstanden?
+      en: How did the argument actually come about?
+      fa: این دعوا اصلاً چطور پیش آمد؟
+
   - word: folgen
+    class: verb
+    level: B1
+    meaning:
+      en: to follow
+      fa: دنبال کردن، به دنبال کسی رفتن
+    definition: hinter jemandem gehen oder fahren
+    example:
+      de: Folgen Sie mir bitte, ich zeige Ihnen Ihr Zimmer.
+      en: Please follow me, I'll show you to your room.
+      fa: لطفاً دنبال من بیایید؛ اتاقتان را نشانتان می‌دهم.
+
   - word: Reaktion
+    class: noun
+    article: die
+    plural: Reaktionen
+    level: B1
+    meaning:
+      en: reaction, response
+      fa: واکنش
+    definition: das, was man tut oder sagt, weil etwas passiert ist
+    example:
+      de: Ihre Reaktion auf die Nachricht hat mich überrascht.
+      en: Her reaction to the news surprised me.
+      fa: واکنشش به آن خبر غافلگیرم کرد.
+    tooCloseTo: [reagieren]
+
   - word: reagieren
+    class: verb
+    level: B1
+    meaning:
+      en: to react, to respond
+      fa: واکنش نشان دادن
+    definition: auf etwas, das passiert, mit Worten oder einer Handlung antworten
+    example:
+      de: Wie hat dein Chef reagiert?
+      en: How did your boss react?
+      fa: رئیست چه واکنشی نشان داد؟
+
   - word: dienen
+    class: verb
+    level: B1
+    meaning:
+      en: to serve (as), to be used (for)
+      fa: به کار رفتن (برای)، کاربرد داشتن
+    definition: für einen bestimmten Zweck da sein
+    example:
+      de: Der Keller dient uns als Lager.
+      en: The cellar serves as our storeroom.
+      fa: زیرزمین برای ما کار انبار را می‌کند.
+    tooCloseTo: [nutzen, nützen]
+
+  # nutzen and nützen are one verb in two spellings, used in both senses in different regions;
+  # the node teaches nutzen as "to make use of" and nützen as "to be of use". Each accepts the other.
   - word: nutzen
+    class: verb
+    level: B1
+    meaning:
+      en: to use, to make use of
+      fa: استفاده کردن (از چیزی)، بهره بردن
+    definition: etwas für einen Zweck gebrauchen
+    example:
+      de: Ich nutze die Zeit im Zug zum Lesen.
+      en: I use the time on the train for reading.
+      fa: از وقتم در قطار برای مطالعه استفاده می‌کنم.
+    alsoAccepted: [nützen, benutzen]
+    tooCloseTo: [nützen]
+
   - word: nützen
+    class: verb
+    level: B1
+    meaning:
+      en: to be of use, to help
+      fa: فایده داشتن، به درد خوردن
+    definition: gut oder hilfreich für jemanden sein
+    example:
+      de: Es nützt nichts, sich zu ärgern.
+      en: It's no use getting angry.
+      fa: عصبانی شدن فایده‌ای ندارد.
+    alsoAccepted: [nutzen]

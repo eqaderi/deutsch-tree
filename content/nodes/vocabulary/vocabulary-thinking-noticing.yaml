@@ -1,5 +1,5 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-thinking-noticing
 kind: vocabulary
 level: B1
@@ -10,30 +10,352 @@ title:
   en: "Thinking, noticing and understanding"
   fa: "فکر کردن، متوجه شدن و فهمیدن"
   de: "Denken, Bemerken und Verstehen"
+attemptSize: 15
 words:
+  # nachdenken and überlegen mean the same in "think something over"; each accepts the other.
   - word: nachdenken
+    class: verb
+    level: B1
+    meaning:
+      en: to think (about something), to reflect
+      fa: فکر کردن (دربارهٔ چیزی)، تأمل کردن
+    definition: lange und ruhig über eine Frage oder ein Problem denken
+    example:
+      de: Ich habe lange über deine Frage nachgedacht.
+      en: I've thought about your question for a long time.
+      fa: مدت زیادی دربارهٔ پرسشت فکر کردم.
+    alsoAccepted: [überlegen]
+    tooCloseTo: [überlegen]
+
   - word: überlegen
+    class: verb
+    level: B1
+    meaning:
+      en: to consider, to think over (what to do)
+      fa: سنجیدن، سبک‌سنگین کردن (پیش از تصمیم)
+    definition: prüfen, was man tun soll, bevor man sich entscheidet
+    example:
+      de: Wir überlegen noch, ob wir im Sommer nach Italien fahren.
+      en: We're still considering whether to go to Italy in the summer.
+      fa: هنوز داریم سبک‌سنگین می‌کنیم که تابستان به ایتالیا برویم یا نه.
+    alsoAccepted: [nachdenken]
+
   - word: Gedanke
+    class: noun
+    article: der
+    plural: Gedanken
+    level: B1
+    meaning:
+      en: thought
+      fa: فکر، اندیشه
+    definition: das, was man im Kopf denkt
+    example:
+      de: Der Gedanke an die Prüfung macht mich nervös.
+      en: The thought of the exam makes me nervous.
+      fa: فکر امتحان نگرانم می‌کند.
+
+  # vermuten and annehmen mean the same in "I suppose that ..."; each accepts the other.
   - word: vermuten
+    class: verb
+    level: B1
+    meaning:
+      en: to suspect, to guess
+      fa: حدس زدن، گمان کردن
+    definition: denken, dass etwas wahrscheinlich so ist, ohne es sicher zu wissen
+    example:
+      de: Ich vermute, dass der Zug wieder Verspätung hat.
+      en: I suspect the train is late again.
+      fa: حدس می‌زنم قطار باز هم تأخیر دارد.
+    alsoAccepted: [annehmen]
+    tooCloseTo: [annehmen]
+
   - word: vermutlich
+    class: adverb
+    level: B1
+    meaning:
+      en: presumably, probably
+      fa: احتمالاً، به احتمال زیاد
+    definition: wahrscheinlich, aber nicht ganz sicher
+    example:
+      de: Er ist vermutlich schon zu Hause.
+      en: He's probably already home.
+      fa: او احتمالاً تا حالا به خانه رسیده است.
+    alsoAccepted: [wahrscheinlich]
+
   - word: annehmen
+    class: verb
+    level: B1
+    meaning:
+      en: to assume, to suppose
+      fa: فرض کردن
+    definition: davon ausgehen, dass etwas so ist
+    example:
+      de: Ich nehme an, dass du morgen auch kommst.
+      en: I assume you're coming tomorrow too.
+      fa: فرض من این است که تو هم فردا می‌آیی.
+    alsoAccepted: [vermuten]
+
   - word: zweifeln
+    class: verb
+    level: B1
+    meaning:
+      en: to doubt
+      fa: شک داشتن، تردید داشتن
+    definition: nicht glauben können, dass etwas wahr oder richtig ist
+    example:
+      de: Ich zweifle daran, dass er die Wahrheit sagt.
+      en: I doubt that he's telling the truth.
+      fa: شک دارم که حقیقت را بگوید.
+    tooCloseTo: [Zweifel]
+
   - word: Zweifel
+    class: noun
+    article: der
+    plural: Zweifel
+    level: B1
+    meaning:
+      en: doubt (the feeling)
+      fa: شک، تردید
+    definition: das Gefühl, dass etwas vielleicht nicht wahr oder richtig ist
+    example:
+      de: Ohne Zweifel ist sie die beste Spielerin im Team.
+      en: Without doubt she's the best player in the team.
+      fa: بی‌شک او بهترین بازیکن تیم است.
+
+  # The scope list gives "sich": the verb is always "sich irren".
   - word: irren
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to be mistaken, to be wrong
+      fa: اشتباه کردن (در فکر یا حدس)
+    definition: etwas Falsches glauben oder denken
+    example:
+      de: Du irrst dich, das Konzert ist erst am Samstag.
+      en: You're mistaken, the concert isn't until Saturday.
+      fa: اشتباه می‌کنی؛ کنسرت تازه شنبه است.
+    alsoAccepted: [sich täuschen]
+
   - word: verwechseln
+    class: verb
+    level: B1
+    meaning:
+      en: to mix up, to confuse (two things or people)
+      fa: اشتباه گرفتن (دو چیز یا دو نفر با هم)
+    definition: denken, dass eine Sache oder Person eine andere ist
+    example:
+      de: Ich verwechsle die Zwillinge immer.
+      en: I always mix up the twins.
+      fa: من همیشه دوقلوها را با هم اشتباه می‌گیرم.
+
   - word: erkennen
+    class: verb
+    level: B1
+    meaning:
+      en: to recognise
+      fa: شناختن، بازشناختن
+    definition: wissen, wer oder was etwas ist, wenn man es sieht oder hört
+    example:
+      de: Ich habe dich mit der neuen Brille fast nicht erkannt.
+      en: I almost didn't recognise you with your new glasses.
+      fa: با عینک تازه‌ات نزدیک بود نشناسمت.
+
   - word: bemerken
+    class: verb
+    level: B1
+    meaning:
+      en: to notice
+      fa: متوجه شدن
+    definition: etwas sehen oder hören, oft ohne es zu suchen
+    example:
+      de: Hast du bemerkt, dass Lisa eine neue Frisur hat?
+      en: Did you notice that Lisa has a new haircut?
+      fa: متوجه شدی که لیزا مدل موی تازه‌ای دارد؟
+    tooCloseTo: [auffallen]
+
   - word: beobachten
+    class: verb
+    level: B1
+    meaning:
+      en: to watch, to observe
+      fa: مشاهده کردن، زیر نظر گرفتن
+    definition: lange und genau ansehen, was passiert
+    example:
+      de: Im Park beobachten die Kinder die Vögel.
+      en: In the park the children are watching the birds.
+      fa: بچه‌ها در پارک پرنده‌ها را تماشا می‌کنند.
+
+  # Separable and used with the dative: "Mir ist aufgefallen, dass ..."
   - word: auffallen
+    class: verb
+    level: B1
+    meaning:
+      en: to stand out, to strike (someone)
+      fa: به چشم آمدن، جلب توجه کردن
+    definition: so sein, dass jemand es sofort bemerkt
+    example:
+      de: Mir ist aufgefallen, dass du heute sehr ruhig bist.
+      en: It struck me that you're very quiet today.
+      fa: به چشمم آمد که امروز خیلی ساکتی.
+
   - word: feststellen
+    class: verb
+    level: B1
+    meaning:
+      en: to establish, to determine (that something is so)
+      fa: تشخیص دادن، مشخص کردن (که چیزی چنین است)
+    definition: durch Prüfen oder Sehen sicher wissen, dass etwas so ist
+    example:
+      de: Der Arzt hat festgestellt, dass mein Bein gebrochen ist.
+      en: The doctor established that my leg is broken.
+      fa: پزشک تشخیص داد که پایم شکسته است.
+    tooCloseTo: [herausfinden]
+
   - word: herausfinden
+    class: verb
+    level: B1
+    meaning:
+      en: to find out
+      fa: کشف کردن، پیدا کردن (پاسخ یا اطلاعات)
+    definition: eine Antwort oder Information suchen und am Ende finden
+    example:
+      de: Ich muss herausfinden, wann der letzte Bus fährt.
+      en: I need to find out when the last bus leaves.
+      fa: باید پیدا کنم آخرین اتوبوس کی حرکت می‌کند.
+
   - word: erfahren
+    class: verb
+    level: B1
+    meaning:
+      en: to hear (about), to learn (news)
+      fa: باخبر شدن، خبردار شدن
+    definition: eine Nachricht oder Information bekommen
+    example:
+      de: Ich habe erst gestern von deiner Hochzeit erfahren.
+      en: I only heard about your wedding yesterday.
+      fa: تازه دیروز از عروسی‌ات باخبر شدم.
+
+  # Separable and used with the dative: "Mir fällt ... ein."
   - word: einfallen
+    class: verb
+    level: B1
+    meaning:
+      en: to occur to (someone), to come to mind
+      fa: به ذهن رسیدن، یاد آمدن
+    definition: plötzlich im Kopf sein, zum Beispiel eine Idee oder ein Name
+    example:
+      de: Mir fällt sein Name nicht ein.
+      en: I can't think of his name.
+      fa: اسمش یادم نمی‌آید.
+    tooCloseTo: [Einfall]
+
   - word: Einfall
+    class: noun
+    article: der
+    plural: Einfälle
+    level: B1
+    meaning:
+      en: idea (that suddenly comes to you)
+      fa: ایدهٔ ناگهانی، فکر بکر
+    definition: eine Idee, die man plötzlich hat
+    example:
+      de: Das war ein guter Einfall!
+      en: That was a good idea!
+      fa: فکر خوبی بود!
+    alsoAccepted: [die Idee]
+    tooCloseTo: [Gedanke]
+
   - word: Erinnerung
+    class: noun
+    article: die
+    plural: Erinnerungen
+    level: B1
+    meaning:
+      en: memory (of something)
+      fa: خاطره، یاد
+    definition: etwas aus der Vergangenheit, das man noch im Kopf hat
+    example:
+      de: Ich habe schöne Erinnerungen an meine Schulzeit.
+      en: I have fond memories of my school days.
+      fa: از دوران مدرسه‌ام خاطره‌های خوبی دارم.
+
   - word: Verständnis
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: understanding, sympathy (for others)
+      fa: درک، همدلی
+    definition: wenn man weiß, warum eine andere Person etwas tut oder fühlt, und es nicht schlimm findet
+    example:
+      de: Vielen Dank für Ihr Verständnis.
+      en: Thank you for your understanding.
+      fa: از درک و همراهی شما سپاسگزاریم.
+
   - word: verständlich
+    class: adjective
+    level: B1
+    meaning:
+      en: easy to understand, clear
+      fa: قابل‌فهم، روشن
+    definition: so, dass man es ohne Probleme verstehen kann
+    example:
+      de: Die Lehrerin erklärt alles sehr verständlich.
+      en: The teacher explains everything very clearly.
+      fa: معلم همه‌چیز را خیلی روشن توضیح می‌دهد.
+
+  # Taught in the sense "point, purpose" ("Das hat keinen Sinn."), which has no plural.
   - word: Sinn
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: point, sense (of doing something)
+      fa: فایده، معنا (ی یک کار)
+    definition: das, was eine Sache gut oder wichtig macht; warum es sich lohnt, sie zu tun
+    example:
+      de: Es hat keinen Sinn, heute noch anzurufen, das Büro ist schon zu.
+      en: There's no point in calling today, the office is already closed.
+      fa: امروز دیگر زنگ زدن فایده‌ای ندارد؛ دفتر بسته است.
+    tooCloseTo: [Bedeutung]
+
   - word: sinnvoll
+    class: adjective
+    level: B1
+    meaning:
+      en: sensible, worthwhile
+      fa: معقول، بامعنا
+    definition: so, dass es einen guten Grund gibt, es zu tun
+    example:
+      de: Es ist sinnvoll, vor der Reise eine Versicherung abzuschließen.
+      en: It makes sense to take out insurance before the trip.
+      fa: پیش از سفر بیمه گرفتن کار معقولی است.
+
   - word: sinnlos
+    class: adjective
+    level: B1
+    meaning:
+      en: pointless, senseless
+      fa: بی‌فایده، بی‌معنی
+    definition: so, dass es nichts bringt und keinen Zweck hat
+    example:
+      de: Es ist sinnlos, mit ihm zu streiten.
+      en: It's pointless arguing with him.
+      fa: بحث کردن با او بی‌فایده است.
+
   - word: Bedeutung
+    class: noun
+    article: die
+    plural: Bedeutungen
+    level: B1
+    meaning:
+      en: meaning (of a word or sign)
+      fa: معنی (واژه یا نشانه)
+    definition: das, was ein Wort oder ein Bild sagen will
+    example:
+      de: Dieses Wort hat zwei Bedeutungen.
+      en: This word has two meanings.
+      fa: این واژه دو معنی دارد.

@@ -1,5 +1,5 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-agreeing-disagreeing
 kind: vocabulary
 level: B1
@@ -10,29 +10,345 @@ title:
   en: "Agreeing, disagreeing and advising"
   fa: "موافقت، مخالفت و توصیه"
   de: "Zustimmen, Widersprechen und Raten"
+attemptSize: 15
 words:
   - word: Diskussion
+    class: noun
+    article: die
+    plural: Diskussionen
+    level: B1
+    meaning:
+      en: discussion, debate
+      fa: بحث
+    definition: ein Gespräch, in dem Menschen ihre Meinungen sagen und vergleichen
+    example:
+      de: Nach dem Film gab es eine lange Diskussion.
+      en: After the film there was a long discussion.
+      fa: بعد از فیلم بحث طولانی‌ای درگرفت.
+
   - word: Standpunkt
+    class: noun
+    article: der
+    plural: Standpunkte
+    level: B1
+    meaning:
+      en: point of view, position
+      fa: دیدگاه، موضع
+    definition: wie eine Person ein Thema sieht und was sie darüber denkt
+    example:
+      de: Ich verstehe deinen Standpunkt, aber ich sehe das anders.
+      en: I understand your point of view, but I see it differently.
+      fa: دیدگاهت را می‌فهمم، اما من طور دیگری به آن نگاه می‌کنم.
+    alsoAccepted: [die Ansicht, die Sichtweise]
+    tooCloseTo: [Überzeugung]
+
   - word: Überzeugung
+    class: noun
+    article: die
+    plural: Überzeugungen
+    level: B1
+    meaning:
+      en: conviction, firm belief
+      fa: باور، اعتقاد
+    definition: etwas, das man ganz fest glaubt
+    example:
+      de: Es ist meine Überzeugung, dass jeder Mensch eine zweite Chance verdient.
+      en: It's my conviction that everyone deserves a second chance.
+      fa: باور من این است که هر انسانی سزاوار فرصتی دوباره است.
+
+  # The scope list gives "(sich)": taught without it, "jemanden überzeugen".
   - word: überzeugen
+    class: verb
+    level: B1
+    meaning:
+      en: to convince (with arguments)
+      fa: قانع کردن
+    definition: mit guten Argumenten erreichen, dass jemand etwas glaubt
+    example:
+      de: Sie hat mich mit ihren Argumenten überzeugt.
+      en: She convinced me with her arguments.
+      fa: او با استدلال‌هایش مرا قانع کرد.
+    tooCloseTo: [überreden]
+
   - word: überreden
+    class: verb
+    level: B1
+    meaning:
+      en: to talk (someone) into (something)
+      fa: با اصرار راضی کردن
+    definition: so lange bitten, bis jemand etwas tut, was er eigentlich nicht wollte
+    example:
+      de: Mein Bruder hat mich überredet, mit ins Kino zu kommen.
+      en: My brother talked me into coming to the cinema.
+      fa: برادرم با اصرار راضی‌ام کرد که با او به سینما بروم.
+
   - word: behaupten
+    class: verb
+    level: B1
+    meaning:
+      en: to claim, to assert
+      fa: ادعا کردن
+    definition: sagen, dass etwas wahr ist, auch wenn man es nicht beweisen kann
+    example:
+      de: Er behauptet, dass er den Brief nie bekommen hat.
+      en: He claims that he never received the letter.
+      fa: او ادعا می‌کند که هرگز نامه را نگرفته است.
+
   - word: widersprechen
+    class: verb
+    level: B1
+    meaning:
+      en: to contradict, to disagree (with what someone says)
+      fa: مخالفت کردن (با گفتهٔ کسی)
+    definition: sagen, dass das, was eine andere Person sagt, nicht richtig ist
+    example:
+      de: Da muss ich Ihnen widersprechen.
+      en: I have to disagree with you there.
+      fa: در این مورد باید با شما مخالفت کنم.
+    tooCloseTo: [ablehnen]
+
   - word: zustimmen
+    class: verb
+    level: B1
+    meaning:
+      en: to agree (with someone or something)
+      fa: موافقت کردن، موافق بودن
+    definition: sagen, dass man die gleiche Meinung hat oder mit etwas einverstanden ist
+    example:
+      de: Da stimme ich dir völlig zu.
+      en: I completely agree with you there.
+      fa: در این مورد کاملاً با تو موافقم.
+    tooCloseTo: [Zustimmung]
+
   - word: Zustimmung
+    class: noun
+    article: die
+    plural: Zustimmungen
+    level: B1
+    meaning:
+      en: agreement, approval
+      fa: موافقت، تأیید
+    definition: wenn jemand sagt, dass er einverstanden ist
+    example:
+      de: Für die Reise brauchst du die Zustimmung deiner Eltern.
+      en: You need your parents' approval for the trip.
+      fa: برای این سفر به موافقت پدر و مادرت نیاز داری.
+
+  # zusagen and absagen are taught as a pair: to say you will come, and to call something off.
   - word: zusagen
+    class: verb
+    level: B1
+    meaning:
+      en: to accept (an invitation), to say you will come
+      fa: دعوت را پذیرفتن، قول آمدن دادن
+    definition: sagen, dass man zu einem Termin oder einer Einladung kommt
+    example:
+      de: Ich habe für die Party am Samstag schon zugesagt.
+      en: I've already said I'll come to the party on Saturday.
+      fa: دعوت مهمانی شنبه را پذیرفته‌ام.
+    tooCloseTo: [akzeptieren, absagen]
+
   - word: ablehnen
+    class: verb
+    level: B1
+    meaning:
+      en: to turn down, to reject
+      fa: رد کردن، نپذیرفتن
+    definition: nein sagen zu einem Angebot, einer Bitte oder einer Idee
+    example:
+      de: Sie hat das Angebot der Firma abgelehnt.
+      en: She turned down the company's offer.
+      fa: او پیشنهاد آن شرکت را رد کرد.
+
   - word: akzeptieren
+    class: verb
+    level: B1
+    meaning:
+      en: to accept (something as it is)
+      fa: پذیرفتن، قبول کردن (چیزی که هست)
+    definition: mit etwas einverstanden sein und es so lassen, wie es ist
+    example:
+      de: Ich akzeptiere deine Entscheidung.
+      en: I accept your decision.
+      fa: تصمیمت را می‌پذیرم.
+    tooCloseTo: [anerkennen]
+
   - word: anerkennen
+    class: verb
+    level: B1
+    meaning:
+      en: to recognise (officially), to acknowledge
+      fa: به رسمیت شناختن
+    definition: offiziell sagen, dass etwas gültig ist, zum Beispiel ein Zeugnis
+    example:
+      de: Mein Abschluss aus dem Iran wird in Deutschland anerkannt.
+      en: My qualification from Iran is recognised in Germany.
+      fa: مدرک من از ایران در آلمان به رسمیت شناخته می‌شود.
+
   - word: Kritik
+    class: noun
+    article: die
+    plural: Kritiken
+    level: B1
+    meaning:
+      en: criticism
+      fa: انتقاد
+    definition: wenn man sagt, was an einer Sache oder Person schlecht ist
+    example:
+      de: Der Chef hat meine Kritik ernst genommen.
+      en: The boss took my criticism seriously.
+      fa: رئیس انتقادم را جدی گرفت.
+    tooCloseTo: [kritisieren, kritisch]
+
   - word: kritisch
+    class: adjective
+    level: B1
+    meaning:
+      en: critical
+      fa: انتقادی، منتقدانه
+    definition: so, dass man genau prüft und auch die Fehler sieht
+    example:
+      de: Sie sieht die neuen Pläne sehr kritisch.
+      en: She views the new plans very critically.
+      fa: او با دید بسیار انتقادی به طرح‌های تازه نگاه می‌کند.
+
   - word: kritisieren
+    class: verb
+    level: B1
+    meaning:
+      en: to criticise
+      fa: انتقاد کردن
+    definition: sagen, was an jemandem oder an etwas nicht gut ist
+    example:
+      de: Die Eltern kritisieren, dass die Klassen zu groß sind.
+      en: The parents criticise the fact that the classes are too big.
+      fa: پدر و مادرها از بزرگ بودن کلاس‌ها انتقاد می‌کنند.
+
   - word: Eindruck
+    class: noun
+    article: der
+    plural: Eindrücke
+    level: B1
+    meaning:
+      en: impression
+      fa: برداشت، تصور (از کسی یا چیزی)
+    definition: das Bild, das man von einer Person oder Sache bekommt
+    example:
+      de: Der neue Kollege macht einen netten Eindruck.
+      en: The new colleague makes a nice impression.
+      fa: همکار تازه آدم خوبی به نظر می‌رسد.
+
   - word: Tatsache
+    class: noun
+    article: die
+    plural: Tatsachen
+    level: B1
+    meaning:
+      en: fact
+      fa: واقعیت
+    definition: etwas, das wirklich so ist und das man beweisen kann
+    example:
+      de: Es ist eine Tatsache, dass Rauchen krank macht.
+      en: It's a fact that smoking makes you ill.
+      fa: سیگار بیمار می‌کند؛ این یک واقعیت است.
+    tooCloseTo: [Wahrheit, tatsächlich]
+
   - word: tatsächlich
+    class: adverb
+    level: B1
+    meaning:
+      en: really, actually (in fact)
+      fa: واقعاً، در واقع
+    definition: wirklich so, auch wenn man es vielleicht nicht glaubt
+    example:
+      de: Hast du tatsächlich alles allein gemacht?
+      en: Did you really do it all on your own?
+      fa: واقعاً همه را خودت تنهایی انجام دادی؟
+    alsoAccepted: [wirklich]
+
   - word: Wahrheit
+    class: noun
+    article: die
+    plural: Wahrheiten
+    level: B1
+    meaning:
+      en: truth
+      fa: حقیقت
+    definition: das, was wirklich passiert ist; keine Lüge
+    example:
+      de: Sag mir bitte die Wahrheit!
+      en: Please tell me the truth!
+      fa: لطفاً حقیقت را به من بگو!
+
   - word: absagen
+    class: verb
+    level: B1
+    meaning:
+      en: to cancel, to call off
+      fa: لغو کردن، خبر دادن که نمی‌آیید
+    definition: sagen, dass ein Termin nicht stattfindet oder dass man nicht kommt
+    example:
+      de: Ich muss den Termin morgen leider absagen.
+      en: Unfortunately I have to cancel tomorrow's appointment.
+      fa: متأسفانه باید وقت فردا را لغو کنم.
+
   - word: vorschlagen
+    class: verb
+    level: B1
+    meaning:
+      en: to suggest, to propose
+      fa: پیشنهاد کردن
+    definition: eine Idee nennen, was man machen könnte
+    example:
+      de: Ich schlage vor, dass wir uns um acht treffen.
+      en: I suggest we meet at eight.
+      fa: پیشنهاد می‌کنم ساعت هشت همدیگر را ببینیم.
+    tooCloseTo: [Empfehlung]
+
   - word: Empfehlung
+    class: noun
+    article: die
+    plural: Empfehlungen
+    level: B1
+    meaning:
+      en: recommendation
+      fa: توصیه، سفارش
+    definition: wenn jemand sagt, was gut für einen ist oder was man nehmen sollte
+    example:
+      de: Auf Empfehlung meiner Ärztin mache ich jetzt Yoga.
+      en: On my doctor's recommendation I now do yoga.
+      fa: به توصیهٔ پزشکم حالا یوگا کار می‌کنم.
+    tooCloseTo: [Rat, Ratschlag]
+
+  # Rat and Ratschlag are the same advice; each accepts the other. Rat in this sense has no plural:
+  # "Ratschläge" is used in its place ("Räte" are councils).
   - word: Rat
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: advice
+      fa: راهنمایی، نصیحت
+    definition: Worte, die einem sagen, was man in einer Situation tun soll
+    example:
+      de: Kannst du mir einen Rat geben?
+      en: Can you give me some advice?
+      fa: می‌توانی راهنمایی‌ام کنی؟
+    alsoAccepted: [der Ratschlag]
+    tooCloseTo: [Ratschlag]
+
   - word: Ratschlag
+    class: noun
+    article: der
+    plural: Ratschläge
+    level: B1
+    meaning:
+      en: piece of advice, tip
+      fa: یک نصیحت، توصیهٔ مشخص
+    definition: ein einzelner Tipp, was man tun soll
+    example:
+      de: Danke für deine Ratschläge, sie haben mir sehr geholfen.
+      en: Thanks for your advice, it helped me a lot.
+      fa: ممنون از نصیحت‌هایت؛ خیلی به من کمک کردند.
+    alsoAccepted: [der Rat, der Tipp]
