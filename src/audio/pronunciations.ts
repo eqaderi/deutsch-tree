@@ -200,4 +200,12 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   vergeblich: 'verrgeeplich',
   // #111: read as [ɐbskˈɪdspɑːti], "ab-skids"; the hyphen gives [ˈapʃˌiːtspˈɑːti].
   Abschiedsparty: 'Abschieds-Party',
+
+  // #122: "Ranger" read as German [ˈraŋɜ], this gives [ˈreːntʃɜ]; "Rallye" as [ˈraliːə], this gives [ˈraliː];
+  // "Mathe" in the compound as [ˈmatɛ], "Gemeinde" as [ɡəˈmaɪndeː]; "Kraniche" with a short a.
+  Ranger: 'Rehndscher',
+  Rallye: 'Ralli',
+  Matheprüfung: 'Mathe-Prüfung',
+  Gemeindehaus: 'Gemeinde-Haus',
+  Kraniche: 'Krahniche',
 }
