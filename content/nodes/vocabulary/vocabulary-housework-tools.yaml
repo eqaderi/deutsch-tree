@@ -1,39 +1,536 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-housework-tools
 kind: vocabulary
 level: B1
 chapter: b1-words-home-food
 order: 4
-status: coming-soon
+status: published
 title:
   en: "Cleaning, tools and repairs"
   fa: "نظافت، ابزار و تعمیر"
   de: "Putzen, Werkzeug und Reparaturen"
+attemptSize: 15
 words:
+  # "abwaschen" and "spülen" both name washing the dishes; each is right when the other is asked for.
   - word: abwaschen
+    class: verb
+    level: B1
+    meaning:
+      en: to wash up, to do the dishes
+      fa: ظرف شستن
+    definition: Teller, Tassen und Töpfe nach dem Essen mit Wasser sauber machen
+    example:
+      de: Wer kocht, muss nicht abwaschen.
+      en: Whoever cooks doesn't have to wash up.
+      fa: هر کس آشپزی کند، لازم نیست ظرف بشوید.
+    alsoAccepted: [spülen, abspülen, Geschirr spülen]
+    tooCloseTo: [spülen]
+
   - word: spülen
+    class: verb
+    level: B1
+    meaning:
+      en: to rinse; to wash up; to flush (the toilet)
+      fa: آب کشیدن؛ ظرف شستن؛ سیفون کشیدن
+    definition: etwas mit viel Wasser sauber machen, zum Beispiel das Geschirr; auch das Wasser in der Toilette laufen lassen
+    example:
+      de: Kannst du heute spülen? Ich habe gekocht.
+      en: Can you do the washing-up today? I cooked.
+      fa: امروز تو ظرف‌ها را می‌شویی؟ من آشپزی کردم.
+    alsoAccepted: [abwaschen, abspülen, ausspülen]
+    tooCloseTo: [abwaschen]
+
   - word: staubsaugen
+    class: verb
+    level: B1
+    meaning:
+      en: to vacuum, to hoover
+      fa: جاروبرقی کشیدن
+    definition: den Boden mit einem elektrischen Gerät sauber machen, das den Schmutz in sich hineinzieht
+    example:
+      de: Ich muss noch staubsaugen, dann kommen die Gäste.
+      en: I still have to vacuum, and then the guests are coming.
+      fa: هنوز باید جاروبرقی بکشم، بعد مهمان‌ها می‌آیند.
+    alsoAccepted: [Staub saugen, saugen]
+
   - word: trocknen
+    class: verb
+    level: B1
+    meaning:
+      en: to dry
+      fa: خشک کردن، خشک شدن
+    definition: trocken werden; auch etwas trocken machen, zum Beispiel die Haare oder die Wäsche
+    example:
+      de: Die Wäsche trocknet auf dem Balkon.
+      en: The washing is drying on the balcony.
+      fa: رخت‌ها روی بالکن خشک می‌شود.
+    alsoAccepted: [abtrocknen]
+
   - word: reinigen
+    class: verb
+    level: B1
+    meaning:
+      en: to clean (thoroughly)
+      fa: تمیز کردن (کامل)، پاک کردن
+    definition: ganz sauber machen, oft mit einem besonderen Mittel oder von einer Firma
+    example:
+      de: Den Teppich lassen wir einmal im Jahr reinigen.
+      en: We have the carpet cleaned once a year.
+      fa: سالی یک بار فرش را می‌دهیم بشویند.
+    alsoAccepted: [putzen, säubern, sauber machen, saubermachen]
+
   - word: Waschmittel
+    class: noun
+    article: das
+    plural: Waschmittel
+    level: B1
+    meaning:
+      en: washing powder, laundry detergent
+      fa: پودر لباسشویی، مایع لباسشویی
+    definition: ein Pulver oder eine Flüssigkeit, die man in die Waschmaschine gibt
+    example:
+      de: Das Waschmittel ist fast leer.
+      en: We've almost run out of washing powder.
+      fa: پودر لباسشویی تقریباً تمام شده است.
+    alsoAccepted: [das Waschpulver]
+
   - word: Staub
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: dust
+      fa: گرد و خاک، غبار
+    definition: ganz kleine, graue Teilchen, die nach einiger Zeit auf Möbeln und auf dem Boden liegen
+    example:
+      de: Auf dem Regal liegt viel Staub.
+      en: There's a lot of dust on the shelf.
+      fa: روی قفسه گرد و خاک زیادی نشسته است.
+
+  # "Schmutz" and "Dreck" are both dirt; each is right when the other is asked for.
   - word: Schmutz
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: dirt
+      fa: کثیفی، چرک
+    definition: das, was eine Sache schmutzig macht, zum Beispiel Erde an den Schuhen
+    example:
+      de: Zieh die Schuhe aus, sonst bringst du den ganzen Schmutz in die Wohnung.
+      en: Take your shoes off, or you'll bring all the dirt into the flat.
+      fa: کفش‌هایت را دربیاور، وگرنه همهٔ کثیفی را به خانه می‌آوری.
+    alsoAccepted: [der Dreck]
+    tooCloseTo: [Dreck]
+
   - word: Dreck
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: dirt, muck (informal)
+      fa: کثافت، گل‌ولای (عامیانه)
+    definition: umgangssprachlich für Erde, Schlamm und alles, was nicht sauber ist
+    example:
+      de: Nach dem Fußballspiel sind die Kinder voller Dreck.
+      en: After the football match the children are covered in muck.
+      fa: بچه‌ها بعد از فوتبال سرتاپا گلی‌اند.
+    alsoAccepted: [der Schmutz]
+    tooCloseTo: [Schmutz]
+
   - word: Fleck
+    class: noun
+    article: der
+    plural: Flecken
+    level: B1
+    meaning:
+      en: stain, spot
+      fa: لک
+    definition: eine kleine schmutzige Stelle, zum Beispiel von Kaffee auf einem Hemd
+    example:
+      de: Ich habe einen Fleck auf meiner Hose.
+      en: I've got a stain on my trousers.
+      fa: روی شلوارم لک افتاده است.
+    alsoAccepted: [der Flecken]
+
   - word: entsorgen
+    class: verb
+    level: B1
+    meaning:
+      en: to dispose of (properly)
+      fa: دور انداختن (به روش درست)، دفع کردن
+    definition: Müll oder alte Dinge so wegbringen, wie es die Regeln sagen
+    example:
+      de: Alte Batterien muss man richtig entsorgen.
+      en: Old batteries have to be disposed of properly.
+      fa: باتری‌های کهنه را باید به روش درست دور انداخت.
+    alsoAccepted: [beseitigen]
+
   - word: Werkzeug
+    class: noun
+    article: das
+    plural: Werkzeuge
+    level: B1
+    meaning:
+      en: tool; tools
+      fa: ابزار
+    definition: Dinge, mit denen man etwas baut oder repariert, zum Beispiel eine Säge
+    example:
+      de: Das Werkzeug liegt im Keller.
+      en: The tools are in the cellar.
+      fa: ابزارها در زیرزمین است.
+
   - word: Hammer
+    class: noun
+    article: der
+    plural: Hämmer
+    level: B1
+    meaning:
+      en: hammer
+      fa: چکش
+    definition: ein Werkzeug mit einem schweren Kopf aus Metall, mit dem man auf etwas schlägt
+    example:
+      de: Gibst du mir bitte mal den Hammer?
+      en: Could you pass me the hammer, please?
+      fa: لطفاً چکش را به من می‌دهی؟
+
   - word: Zange
+    class: noun
+    article: die
+    plural: Zangen
+    level: B1
+    meaning:
+      en: pliers
+      fa: انبردست
+    definition: ein Werkzeug mit zwei Armen, mit dem man etwas fest halten oder einen Draht schneiden kann
+    example:
+      de: Mit der Zange ziehe ich den Nagel aus dem Holz.
+      en: I pull the nail out of the wood with the pliers.
+      fa: با انبردست میخ را از چوب بیرون می‌کشم.
+
   - word: Nagel
+    class: noun
+    article: der
+    plural: Nägel
+    level: B1
+    meaning:
+      en: nail
+      fa: میخ؛ ناخن
+    definition: ein kleines, spitzes Stück Metall, das man in die Wand oder in Holz schlägt; auch das Harte am Ende der Finger
+    example:
+      de: Für das Bild brauche ich nur einen Nagel.
+      en: I only need one nail for the picture.
+      fa: برای این تابلو فقط یک میخ لازم دارم.
+
   - word: kleben
+    class: verb
+    level: B1
+    meaning:
+      en: to stick, to glue
+      fa: چسباندن؛ چسبیدن
+    definition: zwei Dinge mit Klebstoff fest zusammenmachen; auch an etwas hängen bleiben
+    example:
+      de: Ich klebe die Briefmarke auf den Umschlag.
+      en: I stick the stamp on the envelope.
+      fa: تمبر را روی پاکت می‌چسبانم.
+
   - word: gießen
+    class: verb
+    level: B1
+    meaning:
+      en: to water (plants); to pour
+      fa: آب دادن (به گیاه)؛ ریختن (مایع)
+    definition: Wasser auf Pflanzen geben; auch Wasser oder Kaffee aus einem Gefäß in etwas laufen lassen
+    example:
+      de: Kannst du im Urlaub meine Blumen gießen?
+      en: Can you water my plants while I'm on holiday?
+      fa: وقتی در سفرم، می‌توانی به گل‌هایم آب بدهی؟
+
   - word: aufheben
+    class: verb
+    level: B1
+    meaning:
+      en: to pick up (from the floor); to keep
+      fa: برداشتن (از زمین)؛ نگه داشتن
+    definition: etwas vom Boden nehmen; auch etwas behalten und nicht wegwerfen
+    example:
+      de: Heb bitte das Papier vom Boden auf.
+      en: Please pick the paper up off the floor.
+      fa: لطفاً کاغذ را از روی زمین بردار.
+
   - word: runterwerfen
+    class: verb
+    level: B1
+    meaning:
+      en: to throw down
+      fa: پایین انداختن
+    definition: etwas von oben nach unten werfen oder fallen lassen
+    example:
+      de: Wirf mir bitte den Schlüssel runter!
+      en: Throw the key down to me, please!
+      fa: لطفاً کلید را برایم پایین بینداز!
+    alsoAccepted: [herunterwerfen, hinunterwerfen]
+
+  # "Streichholz" and "Zündholz" are both a match; each is right when the other is asked for.
   - word: Streichholz
+    class: noun
+    article: das
+    plural: Streichhölzer
+    level: B1
+    meaning:
+      en: match (for lighting a fire)
+      fa: کبریت
+    definition: ein kleines Stück Holz mit einem roten Kopf; man reibt es an der Schachtel, dann brennt es
+    example:
+      de: Hast du ein Streichholz für die Kerze?
+      en: Have you got a match for the candle?
+      fa: برای شمع کبریت داری؟
+    alsoAccepted: [das Zündholz, der Zünder]
+    tooCloseTo: [Zündholz]
+
   - word: Zündholz
+    class: noun
+    article: das
+    plural: Zündhölzer
+    level: B1
+    meaning:
+      en: match (for lighting a fire; said especially in the south)
+      fa: کبریت
+    definition: ein dünnes Hölzchen, mit dem man Feuer macht; so sagt man vor allem in Süddeutschland, Österreich und der Schweiz
+    example:
+      de: In der Hütte liegen Zündhölzer neben dem Ofen.
+      en: In the cabin there are matches next to the stove.
+      fa: در کلبه، کنار بخاری کبریت هست.
+    alsoAccepted: [das Streichholz]
+    tooCloseTo: [Streichholz]
+
   - word: Feuerzeug
+    class: noun
+    article: das
+    plural: Feuerzeuge
+    level: B1
+    meaning:
+      en: lighter
+      fa: فندک
+    definition: ein kleines Gerät mit Gas, mit dem man eine Zigarette oder eine Kerze anmacht
+    example:
+      de: Mein Feuerzeug funktioniert nicht mehr.
+      en: My lighter doesn't work any more.
+      fa: فندکم دیگر کار نمی‌کند.
+
   - word: ordnen
+    class: verb
+    level: B1
+    meaning:
+      en: to put in order, to sort
+      fa: مرتب کردن، به ترتیب چیدن
+    definition: Dinge so legen oder stellen, dass sie in einer bestimmten Reihenfolge sind
+    example:
+      de: Ich ordne die Bücher nach dem Alphabet.
+      en: I'm putting the books in alphabetical order.
+      fa: کتاب‌ها را به ترتیب الفبا مرتب می‌کنم.
+    alsoAccepted: [sortieren, anordnen]
+
   - word: erledigen
+    class: verb
+    level: B1
+    meaning:
+      en: to deal with, to get (a task) done
+      fa: انجام دادن (کار)، رسیدگی کردن
+    definition: eine Aufgabe fertig machen, so dass man nicht mehr daran denken muss
+    example:
+      de: Ich muss heute noch ein paar Sachen erledigen.
+      en: I still have a few things to get done today.
+      fa: امروز هنوز باید چند کار را انجام بدهم.
+
   - word: besorgen
+    class: verb
+    level: B1
+    meaning:
+      en: to get (hold of), to buy
+      fa: تهیه کردن، خریدن
+    definition: etwas, das man braucht, holen oder kaufen
+    example:
+      de: Kannst du auf dem Heimweg noch Brot besorgen?
+      en: Can you get some bread on the way home?
+      fa: می‌توانی سر راه خانه نان هم بگیری؟
+    alsoAccepted: [kaufen, holen, beschaffen]
+
   - word: stinken
+    class: verb
+    level: B1
+    meaning:
+      en: to stink, to smell bad
+      fa: بوی بد دادن، بو گرفتن
+    definition: sehr unangenehm riechen
+    example:
+      de: Der Müll stinkt, bring ihn bitte raus.
+      en: The rubbish stinks; please take it out.
+      fa: زباله بو گرفته است، لطفاً ببرش بیرون.
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheets only: all questions, then the ones changed after the first one's
+      objections; not people)"
+    date: 2026-11-28
+    questions:
+      w0jg5y8a-meaning-en: 8667a281
+      w0jg5y8a-meaning-fa: 6ac32d9d
+      w0jg5y8a-meaning-de: 6123613f
+      w0jg5y8a-word-en: b00df13e
+      w0jg5y8a-word-fa: "45608170"
+      w0jg5y8a-word-de: 77632d82
+      w1ipfyjy-meaning-en: a5f18c53
+      w1ipfyjy-meaning-fa: e1682c8e
+      w1ipfyjy-meaning-de: 842978fb
+      w1ipfyjy-word-en: 38d0aef6
+      w1ipfyjy-word-fa: 2796fc57
+      w1ipfyjy-word-de: b5845441
+      w0w2m9h9-meaning-en: a8dade01
+      w0w2m9h9-meaning-fa: 371484df
+      w0w2m9h9-meaning-de: b594e29a
+      w0w2m9h9-word-en: 4ab1554b
+      w0w2m9h9-word-fa: ba4d6c13
+      w0w2m9h9-word-de: b1665069
+      w1s5qo73-meaning-en: 64eaede1
+      w1s5qo73-meaning-fa: 6745993b
+      w1s5qo73-meaning-de: "31037114"
+      w1s5qo73-word-en: cf9ea094
+      w1s5qo73-word-fa: d65db0cc
+      w1s5qo73-word-de: f8c9adc4
+      w18b626i-meaning-en: 513f64c2
+      w18b626i-meaning-fa: ab51bd17
+      w18b626i-meaning-de: 30302d95
+      w18b626i-word-en: 4ffd56fe
+      w18b626i-word-fa: 486dc67d
+      w18b626i-word-de: 9dd740bd
+      w0k6mvve-meaning-en: "81881313"
+      w0k6mvve-meaning-fa: 7bc1c0c1
+      w0k6mvve-meaning-de: 57ceea20
+      w0k6mvve-word-en: dbbbbebf
+      w0k6mvve-word-fa: fd10959b
+      w0k6mvve-word-de: 472a22ba
+      w113j2g9-meaning-en: cf5806ba
+      w113j2g9-meaning-fa: 40c9c7b7
+      w113j2g9-meaning-de: 972cbb5d
+      w113j2g9-word-en: a1645fea
+      w113j2g9-word-fa: f680dd6c
+      w113j2g9-word-de: 084944dd
+      w0l079in-meaning-en: dc14630a
+      w0l079in-meaning-fa: 3827eaac
+      w0l079in-meaning-de: 8f9be39e
+      w0l079in-word-en: 72e99ec5
+      w0l079in-word-fa: 7ea7484b
+      w0l079in-word-de: a4dc9cd7
+      w0k4auwz-meaning-en: "77e37270"
+      w0k4auwz-meaning-fa: fe47709d
+      w0k4auwz-meaning-de: 1efe7189
+      w0k4auwz-word-en: 18d01f57
+      w0k4auwz-word-fa: 8271fdf5
+      w0k4auwz-word-de: aefb6039
+      w1eydx1b-meaning-en: 83694af1
+      w1eydx1b-meaning-fa: 95f4acd4
+      w1eydx1b-meaning-de: 679b3bff
+      w1eydx1b-word-en: 1a50cf35
+      w1eydx1b-word-fa: ff864782
+      w1eydx1b-word-de: d006c63f
+      w02zp4jn-meaning-en: 18a896e3
+      w02zp4jn-meaning-fa: f4efb60c
+      w02zp4jn-meaning-de: 2d5a679e
+      w02zp4jn-word-en: 2b50d60a
+      w02zp4jn-word-fa: 13a7de45
+      w02zp4jn-word-de: 76265c4c
+      w0voii8w-meaning-en: 887c8bf8
+      w0voii8w-meaning-fa: 2c70838b
+      w0voii8w-meaning-de: b76d2cc5
+      w0voii8w-word-en: 1703578d
+      w0voii8w-word-fa: f796b6d7
+      w0voii8w-word-de: def0fac2
+      w1hff7da-meaning-en: c5281717
+      w1hff7da-meaning-fa: a9bd5367
+      w1hff7da-meaning-de: 963a21c9
+      w1hff7da-word-en: 3221a30c
+      w1hff7da-word-fa: f328c51f
+      w1hff7da-word-de: affa2e65
+      w11e20fu-meaning-en: d3b14490
+      w11e20fu-meaning-fa: 4263722c
+      w11e20fu-meaning-de: f5b27f4e
+      w11e20fu-word-en: 542dff21
+      w11e20fu-word-fa: d3382eb8
+      w11e20fu-word-de: b1cb70f0
+      w0mim3q8-meaning-en: b50599c4
+      w0mim3q8-meaning-fa: 2212ec4c
+      w0mim3q8-meaning-de: 05bd6ecb
+      w0mim3q8-word-en: c2abd707
+      w0mim3q8-word-fa: 6cb1d7d8
+      w0mim3q8-word-de: 931e516d
+      w1jgf8t4-meaning-en: "34957285"
+      w1jgf8t4-meaning-fa: 490dc448
+      w1jgf8t4-meaning-de: 42a6d1f5
+      w1jgf8t4-word-en: c1aabacb
+      w1jgf8t4-word-fa: f0822a4e
+      w1jgf8t4-word-de: ab8dcc5a
+      w1fvxa0d-meaning-en: 0f3db7fd
+      w1fvxa0d-meaning-fa: ac992981
+      w1fvxa0d-meaning-de: 089d68a9
+      w1fvxa0d-word-en: acc8a74d
+      w1fvxa0d-word-fa: 6f67a3e7
+      w1fvxa0d-word-de: bb07802c
+      w0uuuu5v-meaning-en: 8b962faa
+      w0uuuu5v-meaning-fa: f03ef059
+      w0uuuu5v-meaning-de: 2502fa70
+      w0uuuu5v-word-en: 00e0fd0e
+      w0uuuu5v-word-fa: 32ea1f19
+      w0uuuu5v-word-de: 369e52e6
+      w0mz02k8-meaning-en: 4db9cdd5
+      w0mz02k8-meaning-fa: d966471e
+      w0mz02k8-meaning-de: f84a7808
+      w0mz02k8-word-en: d331d8df
+      w0mz02k8-word-fa: 8674c050
+      w0mz02k8-word-de: cad49014
+      w194p1qc-meaning-en: d75a7cbb
+      w194p1qc-meaning-fa: be90448f
+      w194p1qc-meaning-de: 55a2a37f
+      w194p1qc-word-en: a74531b1
+      w194p1qc-word-fa: 7000180c
+      w194p1qc-word-de: 13ac0a61
+      w0004k7i-meaning-en: ca5d2a9c
+      w0004k7i-meaning-fa: a479514f
+      w0004k7i-meaning-de: 7ea2d965
+      w0004k7i-word-en: 85e4c366
+      w0004k7i-word-fa: ec3462c8
+      w0004k7i-word-de: b2982ade
+      w0p3b1xm-meaning-en: f38820b2
+      w0p3b1xm-meaning-fa: 8222669c
+      w0p3b1xm-meaning-de: 293a8d02
+      w0p3b1xm-word-en: 18a63907
+      w0p3b1xm-word-fa: 360899c6
+      w0p3b1xm-word-de: 4317aa3b
+      w1xkxuxa-meaning-en: e1bcb186
+      w1xkxuxa-meaning-fa: f1091fbb
+      w1xkxuxa-meaning-de: 1c57e7e1
+      w1xkxuxa-word-en: 3ac6695d
+      w1xkxuxa-word-fa: 973e7b8a
+      w1xkxuxa-word-de: 8f1e23a3
+      w0ixaifq-meaning-en: 9bad2a80
+      w0ixaifq-meaning-fa: cb5f4548
+      w0ixaifq-meaning-de: 8c3de6a7
+      w0ixaifq-word-en: b8fa62eb
+      w0ixaifq-word-fa: b72f463f
+      w0ixaifq-word-de: 99e319d8
+      w07rvouy-meaning-en: 33f22491
+      w07rvouy-meaning-fa: 48b30434
+      w07rvouy-meaning-de: e635c7bc
+      w07rvouy-word-en: 88c7d53c
+      w07rvouy-word-fa: 6458bf1a
+      w07rvouy-word-de: 2052df65
+      w0djprrt-meaning-en: ef306a8b
+      w0djprrt-meaning-fa: cebf75cd
+      w0djprrt-meaning-de: bf99d4ed
+      w0djprrt-word-en: 483835a1
+      w0djprrt-word-fa: aa16fb9f
+      w0djprrt-word-de: 1b26e8fa

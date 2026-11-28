@@ -1,36 +1,460 @@
 # Vocabulary theme of A2. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# A definition in simple German shows the word's place in a sentence with "…", since a small
+# word is hard to say in other words. `lassen` is taught in the sense "have something done".
 id: vocabulary-order-in-time
 kind: vocabulary
 level: A2
 chapter: a2-words-small-words
 order: 2
-status: coming-soon
+status: published
 title:
   en: "First, then, suddenly: the order of events"
   fa: "اول، بعد، ناگهان: ترتیب رویدادها"
   de: "Zuerst, dann, plötzlich: die Reihenfolge"
+attemptSize: 15
 words:
   - word: damals
+    class: adverb
+    level: A2
+    meaning:
+      en: back then, at that time (in the past)
+      fa: آن زمان، آن موقع (در گذشته)
+    definition: "zu der Zeit in der Vergangenheit, von der man gerade spricht: Ich habe als Student in Rom gewohnt. … war alles noch billig."
+    example:
+      de: Damals gab es noch keine Handys.
+      en: Back then there were no mobile phones yet.
+      fa: آن زمان هنوز تلفن همراه وجود نداشت.
+
   - word: endlich
+    class: adverb
+    level: A2
+    meaning:
+      en: finally, at last (after a long wait)
+      fa: بالاخره (پس از انتظاری طولانی)
+    definition: "nach langem Warten: Der Bus ist … da!"
+    example:
+      de: Endlich ist Wochenende!
+      en: At last it's the weekend!
+      fa: بالاخره آخر هفته شد!
+    tooCloseTo: [zuletzt]
+
   - word: plötzlich
+    class: adverb
+    level: A2
+    meaning:
+      en: suddenly
+      fa: ناگهان، یک‌دفعه
+    definition: sehr schnell und ohne dass man es erwartet
+    example:
+      de: Plötzlich ging das Licht aus.
+      en: Suddenly the light went out.
+      fa: ناگهان چراغ خاموش شد.
+    alsoAccepted: [auf einmal]
+
   - word: zuerst
+    class: adverb
+    level: A2
+    meaning:
+      en: first (before everything else)
+      fa: اول، اول از همه
+    definition: "als Erstes, vor allen anderen Sachen: … essen wir, dann gehen wir spazieren."
+    example:
+      de: Zuerst wasche ich das Gemüse, dann schneide ich es.
+      en: First I wash the vegetables, then I cut them.
+      fa: اول سبزی‌ها را می‌شویم، بعد آن‌ها را خرد می‌کنم.
+    alsoAccepted: [als Erstes, erst, erst einmal, zuallererst, zunächst]
+    tooCloseTo: [erstens, erst]
+
   - word: zuletzt
+    class: adverb
+    level: A2
+    meaning:
+      en: last, at the end (as the last step)
+      fa: در آخر، آخر از همه
+    definition: "als Letztes, nach allen anderen Sachen: … machen wir das Licht aus."
+    example:
+      de: Zuletzt räumen wir die Küche auf.
+      en: Last of all we tidy up the kitchen.
+      fa: در آخر آشپزخانه را مرتب می‌کنیم.
+    alsoAccepted: [als Letztes, zum Schluss, am Ende, schließlich]
+    tooCloseTo: [endlich]
+
   - word: vorher
+    class: adverb
+    level: A2
+    meaning:
+      en: before, beforehand (earlier than that)
+      fa: پیش از آن، از قبل
+    definition: "vor dieser Zeit: Um acht beginnt der Film. Kurz … essen wir noch etwas."
+    example:
+      de: Wir gehen ins Kino, aber vorher essen wir eine Pizza.
+      en: We're going to the cinema, but before that we're having a pizza.
+      fa: به سینما می‌رویم، اما پیش از آن یک پیتزا می‌خوریم.
+    alsoAccepted: [davor, zuvor]
+    tooCloseTo: [damals]
+
   - word: vorbei
+    class: adverb
+    level: A2
+    meaning:
+      en: over, past (of a time, as in "The summer is over")
+      fa: گذشته، به سر آمده (برای زمان، مثلاً تعطیلات)
+    definition: "zu Ende: Der Sommer ist schon …"
+    example:
+      de: Die Ferien sind leider schon vorbei.
+      en: Unfortunately the holidays are already over.
+      fa: متأسفانه تعطیلات دیگر تمام شده است.
+    alsoAccepted: [vorüber, zu Ende, um, aus]
+
   - word: wieder
+    class: adverb
+    level: A2
+    meaning:
+      en: again
+      fa: دوباره، باز
+    definition: noch einmal, wie schon vorher
+    example:
+      de: Morgen scheint wieder die Sonne.
+      en: Tomorrow the sun will shine again.
+      fa: فردا دوباره آفتاب می‌تابد.
+    alsoAccepted: [noch einmal, erneut, nochmals, abermals, wiederum, aufs Neue, von Neuem]
+
   - word: erst
+    class: adverb
+    level: A2
+    meaning:
+      en: not until, only (at a later time than expected)
+      fa: تازه (دیرتر از انتظار)
+    definition: "nicht früher als: Der Zug kommt … um zehn Uhr, nicht schon um neun."
+    example:
+      de: Der Laden öffnet erst um zehn Uhr.
+      en: The shop doesn't open until ten o'clock.
+      fa: مغازه تازه ساعت ده باز می‌شود.
+    tooCloseTo: [zuerst]
+
   - word: erstens
+    class: adverb
+    level: A2
+    meaning:
+      en: firstly (the first point in a list of reasons)
+      fa: اولاً
+    definition: der erste Punkt in einer Liste von Gründen
+    example:
+      de: "Ich kaufe das Auto nicht: Erstens ist es zu teuer, zweitens ist es zu alt."
+      en: "I'm not buying the car: firstly it's too expensive, secondly it's too old."
+      fa: "این ماشین را نمی‌خرم: اولاً خیلی گران است، ثانیاً خیلی کهنه است."
+    tooCloseTo: [zuerst]
+
   - word: zweitens
+    class: adverb
+    level: A2
+    meaning:
+      en: secondly
+      fa: ثانیاً، دوم اینکه
+    definition: der zweite Punkt in einer Liste von Gründen
+    example:
+      de: Ich komme nicht mit. Erstens bin ich müde, und zweitens habe ich keine Zeit.
+      en: I'm not coming along. Firstly I'm tired, and secondly I have no time.
+      fa: با شما نمی‌آیم. اولاً خسته‌ام و ثانیاً وقت ندارم.
+
   - word: drittens
+    class: adverb
+    level: A2
+    meaning:
+      en: thirdly
+      fa: ثالثاً، سوم اینکه
+    definition: der dritte Punkt in einer Liste von Gründen
+    example:
+      de: Und drittens liegt die Wohnung direkt an der Autobahn.
+      en: And thirdly, the flat is right next to the motorway.
+      fa: و ثالثاً آپارتمان درست کنار بزرگراه است.
+
   - word: viertens
+    class: adverb
+    level: A2
+    meaning:
+      en: fourthly
+      fa: رابعاً، چهارم اینکه
+    definition: der vierte Punkt in einer Liste von Gründen
+    example:
+      de: Viertens ist die Miete viel zu hoch.
+      en: Fourthly, the rent is far too high.
+      fa: رابعاً اجاره خیلی زیاد است.
+
   - word: beenden
+    class: verb
+    level: A2
+    meaning:
+      en: to end, to finish (something)
+      fa: به پایان رساندن، تمام کردن
+    definition: eine Sache zu Ende machen
+    example:
+      de: Ich beende mein Studium im nächsten Jahr.
+      en: I'm finishing my degree next year.
+      fa: سال آینده تحصیلاتم را به پایان می‌رسانم.
+    alsoAccepted: [abschließen, zu Ende bringen]
+
   - word: verschieben
+    class: verb
+    level: A2
+    meaning:
+      en: to postpone, to put off
+      fa: به تعویق انداختن
+    definition: einen Termin auf eine spätere Zeit legen
+    example:
+      de: Wir müssen das Treffen auf Freitag verschieben.
+      en: We have to postpone the meeting to Friday.
+      fa: باید جلسه را به جمعه موکول کنیم.
+    alsoAccepted: [aufschieben, verlegen]
+
   - word: passieren
+    class: verb
+    level: A2
+    meaning:
+      en: to happen
+      fa: اتفاق افتادن
+    definition: "als Ereignis kommen, oft ohne Plan: Ein Unfall kann schnell …"
+    example:
+      de: Was ist passiert? Du bist ja ganz nass!
+      en: What happened? You're completely wet!
+      fa: چه اتفاقی افتاده؟ تو که سراپا خیس شده‌ای!
+    alsoAccepted: [geschehen, sich ereignen]
+
   - word: klappen
+    class: verb
+    level: A2
+    meaning:
+      en: to work out, to go well (as planned)
+      fa: جور شدن، خوب پیش رفتن
+    definition: "so gut gehen, wie man es geplant hat: Keine Angst, das wird schon …!"
+    example:
+      de: Hat es mit dem Termin beim Arzt geklappt?
+      en: Did it work out with the doctor's appointment?
+      fa: وقت دکتر جور شد؟
+    alsoAccepted: [funktionieren, gelingen, gut gehen, gutgehen, glücken]
+
   - word: versuchen
+    class: verb
+    level: A2
+    meaning:
+      en: to try (to do something), to attempt
+      fa: سعی کردن (برای انجام کاری)
+    definition: "schauen, ob man etwas schafft: Ich will …, morgen pünktlich zu sein."
+    example:
+      de: Ich versuche, morgen früher zu kommen.
+      en: I'll try to come earlier tomorrow.
+      fa: سعی می‌کنم فردا زودتر بیایم.
+    alsoAccepted: [probieren]
+
   - word: planen
+    class: verb
+    level: A2
+    meaning:
+      en: to plan (work out the steps of something, e.g. a trip)
+      fa: برنامه‌ریزی کردن (مثلاً برای یک سفر)
+    definition: vorher genau überlegen, wie man etwas macht, zum Beispiel eine Reise
+    example:
+      de: Wir planen eine Reise nach Norwegen.
+      en: We're planning a trip to Norway.
+      fa: سفری به نروژ را برنامه‌ریزی می‌کنیم.
+
   - word: vorbereiten
+    class: verb
+    level: A2
+    meaning:
+      en: to prepare (something), to get (something) ready
+      fa: آماده کردن، تدارک دیدن
+    definition: vorher alles fertig machen, was man für einen Termin braucht
+    example:
+      de: Ich muss noch die Präsentation für morgen vorbereiten.
+      en: I still have to prepare the presentation for tomorrow.
+      fa: هنوز باید ارائهٔ فردا را آماده کنم.
+
   - word: organisieren
+    class: verb
+    level: A2
+    meaning:
+      en: to organise
+      fa: ترتیب دادن، سازمان دادن
+    definition: dafür sorgen, dass ein Fest, ein Treffen oder eine Reise gut stattfindet
+    example:
+      de: Meine Schwester organisiert das Familienfest.
+      en: My sister is organising the family party.
+      fa: خواهرم جشن خانوادگی را ترتیب می‌دهد.
+    alsoAccepted: [veranstalten, ausrichten]
+
   - word: beeilen
+    class: verb
+    reflexive: sich
+    level: A2
+    meaning:
+      en: to hurry
+      fa: عجله کردن
+    definition: schnell machen, weil man wenig Zeit hat
+    example:
+      de: Beeil dich, der Bus kommt gleich!
+      en: Hurry up, the bus is coming any minute!
+      fa: عجله کن، اتوبوس الان می‌رسد!
+    alsoAccepted: [eilen]
+
   - word: lassen
+    class: verb
+    level: A2
+    meaning:
+      en: to have (something) done (by someone else)
+      fa: سپردن کاری به دیگری (مثلاً تعمیر ماشین)
+    definition: "eine Arbeit nicht selbst machen, sondern einer anderen Person geben: das Auto reparieren …"
+    example:
+      de: Ich lasse mein Fahrrad in der Werkstatt reparieren.
+      en: I'm having my bike repaired at the workshop.
+      fa: دوچرخه‌ام را برای تعمیر به تعمیرگاه می‌دهم.
+
+review:
+  - reviewer: independent AI agents (four fresh Claude Opus 5.5 subagents, sheet
+      only; 138, then 99, 26 and 21 questions)
+    date: 2026-11-28
+    questions:
+      w10assfu-meaning-en: b4402ff0
+      w10assfu-meaning-fa: 8af739e7
+      w10assfu-meaning-de: 60a3242a
+      w10assfu-word-en: b826ab10
+      w10assfu-word-fa: 2445b75c
+      w10assfu-word-de: e77aa3ee
+      w015z8rc-meaning-en: 9a7b9f90
+      w015z8rc-meaning-fa: 2cf1a211
+      w015z8rc-meaning-de: 9562e87f
+      w015z8rc-word-en: f7343d78
+      w015z8rc-word-fa: 5afec9f7
+      w015z8rc-word-de: 22f0893c
+      w12mahnb-meaning-en: fca35526
+      w12mahnb-meaning-fa: bbaea952
+      w12mahnb-meaning-de: 4e168ed6
+      w12mahnb-word-en: 17960ed8
+      w12mahnb-word-fa: 32b1981c
+      w12mahnb-word-de: 4f2f7440
+      w0vxg623-meaning-en: 90ffca04
+      w0vxg623-meaning-fa: 546d3593
+      w0vxg623-meaning-de: e01245e7
+      w0c8xc9u-meaning-en: 184cd921
+      w0c8xc9u-meaning-fa: 3134bbd2
+      w0c8xc9u-meaning-de: 2de507fb
+      w0c8xc9u-word-en: 41127d48
+      w0c8xc9u-word-fa: 389bd6c7
+      w0c8xc9u-word-de: 79f2877a
+      w0hvtsl9-meaning-en: "78164412"
+      w0hvtsl9-meaning-fa: d1722196
+      w0hvtsl9-meaning-de: 8b25f24a
+      w0hvtsl9-word-en: 93bc1cc4
+      w0hvtsl9-word-fa: 2f32bf9c
+      w0hvtsl9-word-de: 94e9db6d
+      w1fuddnj-meaning-en: fb46d119
+      w1fuddnj-meaning-fa: 48d77641
+      w1fuddnj-meaning-de: 790b9eb6
+      w1fuddnj-word-en: 7b8c14f4
+      w1fuddnj-word-fa: d80d3d03
+      w1fuddnj-word-de: 677afd8a
+      w19wuu77-meaning-en: 66cd256a
+      w19wuu77-meaning-fa: c35ed3c4
+      w19wuu77-meaning-de: a715d680
+      w038nt6l-meaning-en: b66ac501
+      w038nt6l-meaning-fa: 620bfbf7
+      w038nt6l-meaning-de: 8d97bb1f
+      w038nt6l-word-en: b92914a3
+      w038nt6l-word-fa: 0a89356b
+      w038nt6l-word-de: 9550d3d3
+      w009ldfp-meaning-en: c8e35d4e
+      w009ldfp-meaning-fa: c801baec
+      w009ldfp-meaning-de: be1b910d
+      w009ldfp-word-en: 0441db19
+      w009ldfp-word-fa: 88f3a507
+      w009ldfp-word-de: 0cb062c3
+      w1deb3x3-meaning-en: 924edd32
+      w1deb3x3-meaning-fa: "42555e57"
+      w1deb3x3-meaning-de: 4ae85464
+      w1deb3x3-word-en: 2da47f59
+      w1deb3x3-word-fa: b9969c01
+      w1deb3x3-word-de: 649350b4
+      w1kvdhnd-meaning-en: 9ed9d92d
+      w1kvdhnd-meaning-fa: b3f2f7b0
+      w1kvdhnd-meaning-de: 6d4205f9
+      w1kvdhnd-word-en: 429813c7
+      w1kvdhnd-word-fa: 103dc110
+      w1kvdhnd-word-de: 177d320f
+      w00iqlkf-meaning-en: f34f7be4
+      w00iqlkf-meaning-fa: 04d15d26
+      w00iqlkf-meaning-de: d352149b
+      w00iqlkf-word-en: 052bb407
+      w00iqlkf-word-fa: 48afce5f
+      w00iqlkf-word-de: daa0a789
+      w0nyj9s6-meaning-en: 602b34ce
+      w0nyj9s6-meaning-fa: 695f170f
+      w0nyj9s6-meaning-de: 3342006c
+      w1ikqfqw-meaning-en: 2660b2c1
+      w1ikqfqw-meaning-fa: 08c38754
+      w1ikqfqw-meaning-de: 022ded16
+      w1ikqfqw-word-en: 6ece1fee
+      w1ikqfqw-word-fa: 4db43220
+      w1ikqfqw-word-de: 22176df6
+      w021or8w-meaning-en: 7a6c85ed
+      w021or8w-meaning-fa: 7bb8d3fb
+      w021or8w-meaning-de: 5a502ff1
+      w021or8w-word-en: a8f790b3
+      w021or8w-word-fa: 5e7456c3
+      w021or8w-word-de: 2a300a91
+      w07scgcd-meaning-en: 6c64958a
+      w07scgcd-meaning-fa: dad24469
+      w07scgcd-meaning-de: 504dca20
+      w0iq8qsa-meaning-en: 555c7083
+      w0iq8qsa-meaning-fa: 639fa5c5
+      w0iq8qsa-meaning-de: e8af4003
+      w0iq8qsa-word-en: 29baf82f
+      w0iq8qsa-word-fa: 4c4cf83a
+      w0iq8qsa-word-de: 6d95b489
+      w0cr41fm-meaning-en: 70c0d90c
+      w0cr41fm-meaning-fa: 0be156bd
+      w0cr41fm-meaning-de: 36b716fd
+      w0cr41fm-word-en: b1f3d396
+      w0cr41fm-word-fa: 5d7a2c96
+      w0cr41fm-word-de: 23617d46
+      w1xowb8b-meaning-en: ef26fcb8
+      w1xowb8b-meaning-fa: 6e762f69
+      w1xowb8b-meaning-de: 0002bf4a
+      w1xowb8b-word-en: bcfe2535
+      w1xowb8b-word-fa: 69c90f85
+      w1xowb8b-word-de: 27eb7d83
+      w0c0io87-meaning-en: a2e1958a
+      w0c0io87-meaning-fa: b73593d2
+      w0c0io87-meaning-de: 4a594c5e
+      w0c0io87-word-en: a28be561
+      w0c0io87-word-fa: 29b6560d
+      w0c0io87-word-de: b7cb59f5
+      w1gs9wwi-meaning-en: 7149305d
+      w1gs9wwi-meaning-fa: 9877bdc4
+      w1gs9wwi-meaning-de: f643410f
+      w1gs9wwi-word-en: 99ac3184
+      w1gs9wwi-word-fa: ad636c31
+      w1gs9wwi-word-de: 3875863b
+      w1dktlz7-meaning-en: 337c98ea
+      w1dktlz7-meaning-fa: 1e8d8743
+      w1dktlz7-meaning-de: a36e04fe
+      w1dktlz7-word-en: 913a516c
+      w1dktlz7-word-fa: 8fc7b3a0
+      w1dktlz7-word-de: a147de0f
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 12 questions changed by the alsoAccepted audit, then 8 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0vxg623-word-en: d74497e4
+      w0vxg623-word-fa: d13bd943
+      w0vxg623-word-de: 6ff40680
+      w19wuu77-word-en: 4043733d
+      w19wuu77-word-fa: bf6e3bd6
+      w19wuu77-word-de: ceecae04
+      w0nyj9s6-word-en: a8a2d8d6
+      w0nyj9s6-word-fa: e893c893
+      w0nyj9s6-word-de: 980ed6ce
+      w07scgcd-word-en: 5691f037
+      w07scgcd-word-fa: "06592771"
+      w07scgcd-word-de: 92d8b6ff

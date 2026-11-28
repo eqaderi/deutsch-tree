@@ -3,7 +3,7 @@ import { parse, stringify } from 'yaml'
 import { mockExamFileSchema } from '../../src/content-model/index.ts'
 import { bundleFiles, compileContent } from '../../src/content-pipeline/index.ts'
 import { mockExamTasks } from '../../src/content-pipeline/mock-exams.ts'
-import { blindPool, reviewFingerprint } from '../../src/content-pipeline/review.ts'
+import { blindPool, questionFingerprints } from '../../src/content-pipeline/review.ts'
 import { changeNode, fixtureContent, fixtureContentWith } from './fixture.ts'
 
 /** The fixture's published mock exam: all five parts of Lesen and all four of Hören. */
@@ -24,7 +24,7 @@ async function problemsWith(change: (exam: ReturnType<typeof parse>) => void, { 
       change(exam)
       const read = mockExamFileSchema.safeParse(exam)
       if (review && read.success && exam.review)
-        exam.review.pool = reviewFingerprint({ practice: mockExamTasks(read.data) })
+        exam.review = [{ ...exam.review[0], questions: questionFingerprints({ practice: mockExamTasks(read.data) }) }]
       return stringify(exam)
     },
   })
@@ -183,7 +183,7 @@ test('an item that asks who says something offers the speakers of the discussion
   })
   const [text] = teil4?.texts ?? []
   if (!text || !('lines' in text)) throw new Error('the fixture discussion has no lines')
-  expect(new Set(text.lines.map((line) => line.audio.voice))).toEqual(new Set(['kerstin', 'thorsten', 'mls-5424']))
+  expect(new Set(text.lines.map((line) => line.audio.voice))).toEqual(new Set(['kerstin', 'thorsten', 'eva-k']))
 })
 
 test('a part that has not the format of its exam part is rejected, and says which part', async () => {

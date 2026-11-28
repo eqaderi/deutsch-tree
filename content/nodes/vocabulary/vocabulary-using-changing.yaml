@@ -1,37 +1,491 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-using-changing
 kind: vocabulary
 level: B1
 chapter: b1-words-general
 order: 2
-status: coming-soon
+status: published
 title:
   en: "Using, keeping and changing"
   fa: "به کار بردن، نگه داشتن و تغییر دادن"
   de: "Benutzen, Behalten und Verändern"
+attemptSize: 15
 words:
+  # The scope list gives "(sich)": the node teaches "verändern", to change something.
   - word: verändern
+    class: verb
+    level: B1
+    meaning:
+      en: to change, to alter (something)
+      fa: تغییر دادن
+    definition: machen, dass etwas oder jemand anders wird
+    example:
+      de: Das Handy hat unser Leben stark verändert.
+      en: The mobile phone has changed our lives a lot.
+      fa: تلفن همراه زندگی ما را خیلی تغییر داده است.
+    alsoAccepted: [ändern]
+    tooCloseTo: [Änderung]
+
   - word: Änderung
+    class: noun
+    article: die
+    plural: Änderungen
+    level: B1
+    meaning:
+      en: change, alteration
+      fa: تغییر
+    definition: das, was man anders gemacht hat oder was anders geworden ist
+    example:
+      de: Gibt es eine Änderung im Fahrplan?
+      en: Is there a change in the timetable?
+      fa: در جدول حرکت تغییری هست؟
+    alsoAccepted: [die Veränderung]
+
   - word: ersetzen
+    class: verb
+    level: B1
+    meaning:
+      en: to replace
+      fa: جایگزین کردن
+    definition: etwas Neues an die Stelle von etwas Altem oder Kaputtem tun
+    example:
+      de: Wir müssen die alte Waschmaschine ersetzen.
+      en: We have to replace the old washing machine.
+      fa: باید ماشین لباس‌شویی قدیمی را عوض کنیم.
+    alsoAccepted: [austauschen, auswechseln]
+    tooCloseTo: [Ersatz]
+
   - word: Ersatz
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: replacement, substitute
+      fa: جایگزین، جانشین
+    definition: eine Sache oder eine Person, die an die Stelle von einer anderen kommt
+    example:
+      de: Für die kranke Lehrerin gibt es noch keinen Ersatz.
+      en: There is no replacement yet for the teacher who is ill.
+      fa: هنوز جانشینی برای معلمِ بیمار پیدا نشده است.
+
+  # erhalten is taught with both senses: to receive and to preserve.
   - word: erhalten
+    class: verb
+    level: B1
+    meaning:
+      en: to receive; to preserve
+      fa: دریافت کردن؛ حفظ کردن
+    definition: bekommen; oder dafür sorgen, dass etwas so bleibt, wie es ist
+    example:
+      de: Sie erhalten die Unterlagen in den nächsten Tagen per Post.
+      en: You will receive the documents by post in the next few days.
+      fa: مدارک را ظرف چند روز آینده با پست دریافت می‌کنید.
+    alsoAccepted: [bekommen]
+    tooCloseTo: [behalten]
+
   - word: behalten
+    class: verb
+    level: B1
+    meaning:
+      en: to keep (not give back)
+      fa: نگه داشتن (پیش خود)
+    definition: etwas nicht zurückgeben und nicht weggeben
+    example:
+      de: Das Wechselgeld können Sie behalten.
+      en: You can keep the change.
+      fa: باقی پول را می‌توانید نگه دارید.
+    tooCloseTo: [erhalten, besitzen]
+
   - word: besitzen
+    class: verb
+    level: B1
+    meaning:
+      en: to own, to possess
+      fa: مالک بودن، دارا بودن
+    definition: etwas haben, das einem gehört
+    example:
+      de: Meine Großeltern besitzen ein kleines Haus am See.
+      en: My grandparents own a small house by the lake.
+      fa: پدربزرگ و مادربزرگم خانهٔ کوچکی کنار دریاچه دارند.
+    tooCloseTo: [behalten]
+
+  # gebrauchen and verwenden both mean "to use"; each accepts the other,
+  # and neither is offered as a wrong meaning of the other.
   - word: gebrauchen
+    class: verb
+    level: B1
+    meaning:
+      en: to use, to have a use for (something you need)
+      fa: به کار بردن (چیزی که لازم است)
+    definition: etwas benutzen, weil man es braucht
+    example:
+      de: Eine zweite Tasche kann ich auf der Reise gut gebrauchen.
+      en: I can make good use of a second bag on the trip.
+      fa: یک کیف دوم در سفر خیلی به دردم می‌خورد.
+    alsoAccepted: [benutzen, verwenden, nutzen, brauchen, benützen]
+    tooCloseTo: [verwenden, anwenden, einsetzen]
+
   - word: verwenden
+    class: verb
+    level: B1
+    meaning:
+      en: to use
+      fa: استفاده کردن (از)
+    definition: etwas für einen Zweck nehmen
+    example:
+      de: Für den Kuchen verwende ich nur frische Eier.
+      en: I only use fresh eggs for the cake.
+      fa: برای کیک فقط از تخم‌مرغ تازه استفاده می‌کنم.
+    alsoAccepted: [benutzen, gebrauchen, nutzen, benützen]
+    tooCloseTo: [gebrauchen, anwenden, einsetzen]
+
   - word: anwenden
+    class: verb
+    level: B1
+    meaning:
+      en: to apply (a rule, a method)
+      fa: به کار بستن (قاعده یا روش)
+    definition: eine Regel, eine Methode oder ein Wissen in der Praxis benutzen
+    example:
+      de: Im Test müsst ihr die neue Regel anwenden.
+      en: In the test you have to apply the new rule.
+      fa: در آزمون باید قاعدهٔ تازه را به کار ببندید.
+    tooCloseTo: [verwenden, gebrauchen, einsetzen]
+
   - word: einsetzen
+    class: verb
+    level: B1
+    meaning:
+      en: to put in, to insert (for example a word in a gap)
+      fa: (در جای خالی) گذاشتن، قرار دادن
+    definition: etwas in eine Lücke oder an die richtige Stelle tun
+    example:
+      de: Setzen Sie das passende Wort in die Lücke ein.
+      en: Put the right word into the gap.
+      fa: واژهٔ مناسب را در جای خالی بگذارید.
+    alsoAccepted: [einfügen, eintragen]
+    tooCloseTo: [anwenden, verwenden, gebrauchen]
+
   - word: einführen
+    class: verb
+    level: B1
+    meaning:
+      en: to introduce (something new)
+      fa: (چیز تازه‌ای را) راه انداختن، برقرار کردن
+    definition: etwas Neues zum ersten Mal benutzen oder gelten lassen, zum Beispiel eine Regel
+    example:
+      de: Die Firma hat ein neues Computersystem eingeführt.
+      en: The company has introduced a new computer system.
+      fa: شرکت یک سیستم رایانه‌ای تازه راه انداخته است.
+    tooCloseTo: [Einführung]
+
   - word: Einführung
+    class: noun
+    article: die
+    plural: Einführungen
+    level: B1
+    meaning:
+      en: introduction (to a subject, or of something new)
+      fa: آشنایی مقدماتی (با یک موضوع)، راه‌اندازی (چیز تازه)
+    definition: ein erster, kurzer Kurs zu einem Thema; oder der Anfang von etwas Neuem
+    example:
+      de: Am ersten Tag gibt es eine kurze Einführung für alle neuen Mitarbeiter.
+      en: On the first day there is a short introduction for all new staff.
+      fa: روز اول برای همهٔ کارمندان تازه یک جلسهٔ آشنایی کوتاه برگزار می‌شود.
+
   - word: auflösen
+    class: verb
+    level: B1
+    meaning:
+      en: to dissolve; to break up (a group)
+      fa: حل کردن (در آب)؛ منحل کردن
+    definition: etwas in Wasser ganz verschwinden lassen; oder eine Gruppe beenden
+    example:
+      de: Lösen Sie die Tablette in einem Glas Wasser auf.
+      en: Dissolve the tablet in a glass of water.
+      fa: قرص را در یک لیوان آب حل کنید.
+
   - word: verbinden
+    class: verb
+    level: B1
+    meaning:
+      en: to connect, to link
+      fa: وصل کردن، به هم پیوند دادن
+    definition: zwei Dinge oder Orte zusammenbringen, sodass sie zusammenhängen
+    example:
+      de: Die neue Brücke verbindet die beiden Stadtteile.
+      en: The new bridge connects the two parts of the town.
+      fa: پل تازه دو محلهٔ شهر را به هم وصل می‌کند.
+    alsoAccepted: [verknüpfen]
+
   - word: verteilen
+    class: verb
+    level: B1
+    meaning:
+      en: to hand out, to distribute
+      fa: پخش کردن، تقسیم کردن
+    definition: etwas an mehrere Personen geben oder an mehrere Orte bringen
+    example:
+      de: Die Lehrerin verteilt die Arbeitsblätter.
+      en: The teacher hands out the worksheets.
+      fa: معلم برگه‌های تمرین را پخش می‌کند.
+    alsoAccepted: [austeilen]
+
   - word: vergrößern
+    class: verb
+    level: B1
+    meaning:
+      en: to enlarge (for example a photo), to make bigger
+      fa: بزرگ‌تر کردن
+    definition: etwas größer machen
+    example:
+      de: Kannst du das Foto ein bisschen vergrößern?
+      en: Can you enlarge the photo a little?
+      fa: می‌توانی عکس را کمی بزرگ‌تر کنی؟
+
   - word: enthalten
+    class: verb
+    level: B1
+    meaning:
+      en: to contain
+      fa: حاوی بودن، (در خود) داشتن
+    definition: etwas in sich haben
+    example:
+      de: Dieser Saft enthält viel Zucker.
+      en: This juice contains a lot of sugar.
+      fa: این آبمیوه شکر زیادی دارد.
+    alsoAccepted: [beinhalten]
+    tooCloseTo: [Inhalt]
+
   - word: Inhalt
+    class: noun
+    article: der
+    plural: Inhalte
+    level: B1
+    meaning:
+      en: contents, content
+      fa: محتوا، محتویات
+    definition: das, was in etwas drin ist, zum Beispiel in einer Kiste oder in einem Buch
+    example:
+      de: Erzähl mal kurz den Inhalt des Films.
+      en: Tell me briefly what happens in the film.
+      fa: محتوای فیلم را خلاصه تعریف کن.
+
+  # The scope list gives "sich": the verb is always "sich eignen".
   - word: eignen
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to be suitable (for a purpose or a person)
+      fa: مناسب بودن (برای کاری یا کسی)
+    definition: die richtigen Eigenschaften für einen Zweck oder für eine Person haben
+    example:
+      de: Das Buch eignet sich gut für Anfänger.
+      en: The book is well suited to beginners.
+      fa: این کتاب برای مبتدی‌ها خیلی مناسب است.
+    alsoAccepted: [geeignet sein, taugen, passen]
+    tooCloseTo: [geeignet]
+
   - word: geeignet
+    class: adjective
+    level: B1
+    meaning:
+      en: suitable, fit (for something)
+      fa: مناسب (برای کاری)
+    definition: so, dass es für einen Zweck gut passt
+    example:
+      de: Diese Wohnung ist für eine Familie mit Kindern nicht geeignet.
+      en: This flat is not suitable for a family with children.
+      fa: این آپارتمان برای خانواده‌ای با بچه مناسب نیست.
+    alsoAccepted: [passend, tauglich]
+
   - word: stimmen
+    class: verb
+    level: B1
+    meaning:
+      en: to be right, to be true
+      fa: درست بودن، راست بودن
+    definition: richtig oder wahr sein
+    example:
+      de: Stimmt es, dass du nach Hamburg ziehst?
+      en: Is it true that you're moving to Hamburg?
+      fa: راست است که به هامبورگ نقل مکان می‌کنی؟
+    alsoAccepted: [richtig sein, wahr sein, zutreffen]
+
   - word: besetzen
+    class: verb
+    level: B1
+    meaning:
+      en: to occupy, to take (a place)
+      fa: اشغال کردن، گرفتن (جا)
+    definition: einen Platz, einen Raum oder ein Haus für sich nehmen
+    example:
+      de: Die Studenten haben das Gebäude der Universität besetzt.
+      en: The students have occupied the university building.
+      fa: دانشجویان ساختمان دانشگاه را اشغال کرده‌اند.
+    alsoAccepted: [belegen, einnehmen]
+
   - word: erstellen
+    class: verb
+    level: B1
+    meaning:
+      en: to create, to draw up (a plan, a list, a file)
+      fa: تهیه کردن، تنظیم کردن (برنامه، فهرست، فایل)
+    definition: etwas machen, zum Beispiel einen Plan, eine Liste oder eine Datei
+    example:
+      de: Ich erstelle eine Liste mit allen Gästen.
+      en: I'm drawing up a list of all the guests.
+      fa: فهرستی از همهٔ مهمان‌ها تهیه می‌کنم.
+    alsoAccepted: [anfertigen, anlegen, aufstellen]
+
+review:
+  - reviewer: an independent AI agent
+    date: 2026-11-28
+    questions:
+      w04u265b-meaning-en: f1fabb9a
+      w04u265b-meaning-fa: de432a5a
+      w04u265b-meaning-de: e1605721
+      w04u265b-word-en: ef37be9e
+      w04u265b-word-fa: 182395dc
+      w04u265b-word-de: dd7f3372
+      w18uxxzf-meaning-en: 81e0521e
+      w18uxxzf-meaning-fa: 4e54b6b3
+      w18uxxzf-meaning-de: 9249b328
+      w18uxxzf-word-en: 4e92b6fc
+      w18uxxzf-word-fa: 2c21f927
+      w18uxxzf-word-de: 428eea69
+      w15j7w9b-meaning-en: 069774bd
+      w15j7w9b-meaning-fa: b7daebd0
+      w15j7w9b-meaning-de: 3c2b380e
+      w15j7w9b-word-en: 1d0b40e5
+      w15j7w9b-word-fa: 06ff050e
+      w15j7w9b-word-de: c4bd7777
+      w1j5exck-meaning-en: 189a6cb5
+      w1j5exck-meaning-fa: a12ce378
+      w1j5exck-meaning-de: a87c3313
+      w1j5exck-word-en: 9bb30f70
+      w1j5exck-word-fa: 7cefab8f
+      w1j5exck-word-de: 5faba991
+      w18yc1uj-meaning-en: ef697c72
+      w18yc1uj-meaning-fa: 28afb726
+      w18yc1uj-meaning-de: 89ad344d
+      w18yc1uj-word-en: ef000d99
+      w18yc1uj-word-fa: a418e66e
+      w18yc1uj-word-de: ee9529ab
+      w0ostgvl-meaning-en: bc1484d0
+      w0ostgvl-meaning-fa: 3294ba16
+      w0ostgvl-meaning-de: 77e774c8
+      w0ostgvl-word-en: "69614254"
+      w0ostgvl-word-fa: 59c2507d
+      w0ostgvl-word-de: d1772446
+      w0x1g819-meaning-en: 4047df5d
+      w0x1g819-meaning-fa: 8e282d3c
+      w0x1g819-meaning-de: "5e207107"
+      w0x1g819-word-en: 0165d46d
+      w0x1g819-word-fa: 3c567752
+      w0x1g819-word-de: f1aa9d64
+      w1uxou7v-meaning-en: aff36886
+      w1uxou7v-meaning-fa: 282514c4
+      w1uxou7v-meaning-de: 863eca49
+      w1uxou7v-word-en: 63fd428f
+      w1uxou7v-word-fa: 7af6bf0e
+      w1uxou7v-word-de: 698519eb
+      w1bghpsd-meaning-en: 69f635f2
+      w1bghpsd-meaning-fa: b9b18159
+      w1bghpsd-meaning-de: 81c554d5
+      w1bghpsd-word-en: cd2be474
+      w1bghpsd-word-fa: 254305dc
+      w1bghpsd-word-de: def154ef
+      w039s2ja-meaning-en: 980f7062
+      w039s2ja-meaning-fa: 1d669f89
+      w039s2ja-meaning-de: "06030806"
+      w039s2ja-word-en: 501013d2
+      w039s2ja-word-fa: 6c9b15b3
+      w039s2ja-word-de: 3c19cec5
+      w0tapoy6-meaning-en: 76864c11
+      w0tapoy6-meaning-fa: d4436137
+      w0tapoy6-meaning-de: 93c90dbc
+      w0tapoy6-word-en: 1f68ece4
+      w0tapoy6-word-fa: 2c286fd3
+      w0tapoy6-word-de: 9f8874f1
+      w08cv39d-meaning-en: "57264524"
+      w08cv39d-meaning-fa: f8fa32c3
+      w08cv39d-meaning-de: 0a24b579
+      w08cv39d-word-en: 4bbc5fe9
+      w08cv39d-word-fa: 68cbee0c
+      w08cv39d-word-de: 51a0c423
+      w19d9c76-meaning-en: b89d2ef9
+      w19d9c76-meaning-fa: 5eac2c46
+      w19d9c76-meaning-de: 4158232c
+      w19d9c76-word-en: f2a8502a
+      w19d9c76-word-fa: 50bb455d
+      w19d9c76-word-de: 1be78ab2
+      w09ph1i1-meaning-en: 635e39b1
+      w09ph1i1-meaning-fa: 91069b4b
+      w09ph1i1-meaning-de: 813d12fc
+      w09ph1i1-word-en: 8277930d
+      w09ph1i1-word-fa: 84e17e1a
+      w09ph1i1-word-de: 2691c342
+      w0fb437p-meaning-en: 8ada1d64
+      w0fb437p-meaning-fa: 91e5f936
+      w0fb437p-meaning-de: d0fb7848
+      w0fb437p-word-en: d6194706
+      w0fb437p-word-fa: 667decb2
+      w0fb437p-word-de: 873df0a9
+      w0ia7f56-meaning-en: 4a7657b7
+      w0ia7f56-meaning-fa: "06767271"
+      w0ia7f56-meaning-de: 0199754d
+      w0ia7f56-word-en: 52d38922
+      w0ia7f56-word-fa: 090b3c7a
+      w0ia7f56-word-de: 808ec3ca
+      w1xz7k01-meaning-en: bf5f2c97
+      w1xz7k01-meaning-fa: c8355e15
+      w1xz7k01-meaning-de: a1690dda
+      w1xz7k01-word-en: fdcaed43
+      w1xz7k01-word-fa: c51d4e85
+      w1xz7k01-word-de: c922ac24
+      w1nl870s-meaning-en: 099fec1c
+      w1nl870s-meaning-fa: efe92cc0
+      w1nl870s-meaning-de: 23145f6a
+      w1nl870s-word-en: b1739051
+      w1nl870s-word-fa: 36c5ebf0
+      w1nl870s-word-de: ed9a0810
+      w152hqjm-meaning-en: 2fdaa7c5
+      w152hqjm-meaning-fa: fbee3349
+      w152hqjm-meaning-de: 5064c113
+      w152hqjm-word-en: 9dce9880
+      w152hqjm-word-fa: 8acee5db
+      w152hqjm-word-de: fdbdb705
+      w1p1qrhj-meaning-en: 95b58f79
+      w1p1qrhj-meaning-fa: 78db7e54
+      w1p1qrhj-meaning-de: 306018d3
+      w1p1qrhj-word-en: fa5a59f6
+      w1p1qrhj-word-fa: 0e4693d9
+      w1p1qrhj-word-de: 382f1dc9
+      w0t6bsex-meaning-en: 06bdaa7d
+      w0t6bsex-meaning-fa: 797ff0b2
+      w0t6bsex-meaning-de: 37ac03a4
+      w0t6bsex-word-en: ca46815d
+      w0t6bsex-word-fa: f77f505b
+      w0t6bsex-word-de: b2b8cd37
+      w03b6y9m-meaning-en: 50b5bd20
+      w03b6y9m-meaning-fa: 01ce6c48
+      w03b6y9m-meaning-de: 9510c541
+      w03b6y9m-word-en: 8eab6866
+      w03b6y9m-word-fa: 8bc4e25a
+      w03b6y9m-word-de: 6857673d
+      w0m2ofio-meaning-en: 703a19c0
+      w0m2ofio-meaning-fa: ab1ea541
+      w0m2ofio-meaning-de: 6c5d1e33
+      w0m2ofio-word-en: f92cb6c5
+      w0m2ofio-word-fa: ab763059
+      w0m2ofio-word-de: 5cf469b9
+      w0321d4o-meaning-en: 332f010e
+      w0321d4o-meaning-fa: a7e545a9
+      w0321d4o-meaning-de: f50f7916
+      w0321d4o-word-en: 16d715e8
+      w0321d4o-word-fa: 18b183ae
+      w0321d4o-word-de: e7cd6592

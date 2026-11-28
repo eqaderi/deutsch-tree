@@ -1,31 +1,373 @@
 # Vocabulary theme of A1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# besser and beste are the forms of gut; `alsoAccepted` takes the other forms of beste.
 id: vocabulary-describing
 kind: vocabulary
 level: A1
 chapter: a1-words-small-words
 order: 6
-status: coming-soon
+status: published
 title:
   en: "Good, bad, easy: describing"
   fa: "خوب، بد، آسان: توصیف کردن"
   de: "Gut, schlecht, einfach: Beschreiben"
+attemptSize: 15
 words:
   - word: gut
+    class: adjective
+    level: A1
+    meaning:
+      en: good; well
+      fa: خوب
+    definition: so, wie es sein soll; nicht schlecht
+    example:
+      de: Du sprichst sehr gut Deutsch.
+      en: You speak German very well.
+      fa: خیلی خوب آلمانی صحبت می‌کنی.
+
   - word: schlecht
+    class: adjective
+    level: A1
+    meaning:
+      en: bad; badly
+      fa: بد
+    definition: nicht gut, nicht so, wie es sein soll
+    example:
+      de: Das Essen war leider schlecht.
+      en: Unfortunately the food was bad.
+      fa: متأسفانه غذا بد بود.
+    tooCloseTo: [böse]
+
   - word: besser
+    class: adjective
+    level: A1
+    meaning:
+      en: better
+      fa: بهتر
+    definition: "der Komparativ von „gut“: Heute geht es mir … als gestern."
+    example:
+      de: Heute geht es mir besser.
+      en: I'm feeling better today.
+      fa: امروز حالم بهتر است.
+
   - word: beste
+    class: adjective
+    level: A1
+    meaning:
+      en: best
+      fa: بهترین
+    definition: so gut, dass nichts anderes besser ist
+    example:
+      de: Sie ist meine beste Freundin.
+      en: She is my best friend.
+      fa: او بهترین دوست من است.
+    alsoAccepted: [bester, bestes, besten, am besten]
+
   - word: einfach
+    class: adjective
+    level: A1
+    meaning:
+      en: easy, simple
+      fa: آسان، ساده
+    definition: nicht schwer und nicht kompliziert
+    example:
+      de: Die Aufgabe ist ganz einfach.
+      en: The exercise is really easy.
+      fa: تمرین خیلی آسان است.
+    alsoAccepted: [leicht]
+
   - word: normal
+    class: adjective
+    level: A1
+    meaning:
+      en: normal, usual
+      fa: عادی، معمولی
+    definition: so, wie es meistens ist; nichts Besonderes
+    example:
+      de: Heute ist ein ganz normaler Tag.
+      en: Today is a perfectly normal day.
+      fa: امروز یک روز کاملاً عادی است.
+    alsoAccepted: [gewöhnlich, üblich]
+
   - word: klar
+    class: adjective
+    level: A1
+    meaning:
+      en: clear; of course
+      fa: روشن، واضح؛ البته
+    definition: "leicht zu verstehen; auch eine Antwort: natürlich, ja!"
+    example:
+      de: Kommst du mit? – Klar!
+      en: Are you coming along? – Of course!
+      fa: با ما می‌آیی؟ – البته!
+
   - word: wunderbar
+    class: adjective
+    level: A1
+    meaning:
+      en: wonderful
+      fa: فوق‌العاده، عالی
+    definition: ganz toll, sehr, sehr gut
+    example:
+      de: Das Konzert war wunderbar.
+      en: The concert was wonderful.
+      fa: کنسرت فوق‌العاده بود.
+    alsoAccepted:
+      [
+        wundervoll,
+        herrlich,
+        wunderschön,
+        toll,
+        großartig,
+        super,
+        fantastisch,
+        ausgezeichnet,
+        hervorragend,
+        prima,
+        klasse,
+      ]
+
   - word: glücklich
+    class: adjective
+    level: A1
+    meaning:
+      en: happy
+      fa: خوشبخت، شاد
+    definition: voller Freude, weil das Leben schön ist
+    example:
+      de: Die beiden sind sehr glücklich zusammen.
+      en: The two of them are very happy together.
+      fa: آن دو با هم خیلی خوشبخت‌اند.
+    alsoAccepted: [froh]
+    tooCloseTo: [zufrieden]
+
   - word: zufrieden
+    class: adjective
+    level: A1
+    meaning:
+      en: satisfied, content
+      fa: راضی
+    definition: man hat, was man möchte, und will es nicht anders
+    example:
+      de: Bist du mit deiner neuen Wohnung zufrieden?
+      en: Are you satisfied with your new flat?
+      fa: از آپارتمان جدیدت راضی هستی؟
+    tooCloseTo: [glücklich]
+
   - word: böse
+    class: adjective
+    level: A1
+    meaning:
+      en: angry; bad, evil
+      fa: عصبانی؛ بدجنس
+    definition: "sehr unzufrieden mit einer Person; auch: nicht lieb, gemein"
+    example:
+      de: Bist du mir böse?
+      en: Are you angry with me?
+      fa: از دست من عصبانی هستی؟
+    alsoAccepted: [wütend, sauer]
+    tooCloseTo: [schlecht]
+
   - word: lieb
+    class: adjective
+    level: A1
+    meaning:
+      en: kind, sweet, dear
+      fa: مهربان، عزیز
+    definition: "sehr nett zu anderen; auch am Anfang von einem Brief: „Liebe Anna, …“"
+    example:
+      de: Das ist sehr lieb von dir.
+      en: That's very kind of you.
+      fa: خیلی لطف داری.
+    alsoAccepted: [nett, freundlich]
+
   - word: ruhig
+    class: adjective
+    level: A1
+    meaning:
+      en: quiet, calm
+      fa: آرام، ساکت
+    definition: ohne Lärm; auch nicht nervös
+    example:
+      de: Unsere Straße ist sehr ruhig.
+      en: Our street is very quiet.
+      fa: خیابان ما خیلی آرام است.
+    alsoAccepted: [still, leise]
+
   - word: schnell
+    class: adjective
+    level: A1
+    meaning:
+      en: fast, quick
+      fa: سریع، تند
+    definition: nicht langsam
+    example:
+      de: Der Zug fährt sehr schnell.
+      en: The train goes very fast.
+      fa: قطار خیلی سریع حرکت می‌کند.
+    alsoAccepted: [rasch]
+    tooCloseTo: [eilig]
+
   - word: eilig
+    class: adjective
+    level: A1
+    meaning:
+      en: urgent; in a hurry
+      fa: فوری؛ عجله‌ای
+    definition: "es muss schnell gehen, zum Beispiel in „Ich habe es …“"
+    example:
+      de: Ich habe es eilig.
+      en: I'm in a hurry.
+      fa: عجله دارم.
+    alsoAccepted: [dringend]
+    tooCloseTo: [schnell]
+
   - word: kulturell
+    class: adjective
+    level: A1
+    meaning:
+      en: cultural
+      fa: فرهنگی
+    definition: es hat mit Kultur zu tun, zum Beispiel mit Theater, Musik und Kunst
+    example:
+      de: Die Stadt hat ein großes kulturelles Angebot.
+      en: The city has a lot of cultural events.
+      fa: این شهر برنامه‌های فرهنگی زیادی دارد.
+
   - word: automatisch
+    class: adjective
+    level: A1
+    meaning:
+      en: automatic, automatically
+      fa: خودکار
+    definition: ohne Hilfe von einem Menschen, ganz von selbst
+    example:
+      de: Die Tür öffnet sich automatisch.
+      en: The door opens automatically.
+      fa: در به‌طور خودکار باز می‌شود.
+
   - word: möglich
+    class: adjective
+    level: A1
+    meaning:
+      en: possible
+      fa: ممکن
+    definition: so, dass es gehen oder passieren kann
+    example:
+      de: Ist es möglich, heute noch einen Termin zu bekommen?
+      en: Is it possible to get an appointment today?
+      fa: ممکن است امروز وقت بگیرم؟
+
+review:
+  - reviewer: independent AI agents (three fresh Claude Opus 5.5 subagents, sheet
+      only; 108, then 26, then 6 questions)
+    date: 2026-11-28
+    questions:
+      w01ereg3-meaning-en: a0a5b929
+      w01ereg3-meaning-fa: acd9a173
+      w01ereg3-meaning-de: 318a32d6
+      w01ereg3-word-en: 1f6bd440
+      w01ereg3-word-fa: c4210dbf
+      w01ereg3-word-de: 0a327184
+      w09oaixg-meaning-en: 708bfe72
+      w09oaixg-meaning-fa: 4fc5f097
+      w09oaixg-meaning-de: f33f052e
+      w09oaixg-word-en: e9102339
+      w09oaixg-word-fa: a51517c3
+      w09oaixg-word-de: 0934fe08
+      w1lqsx8i-meaning-en: 771b92c6
+      w1lqsx8i-meaning-fa: 72541b2c
+      w1lqsx8i-meaning-de: d5c1c2a6
+      w1lqsx8i-word-en: 80c3d44d
+      w1lqsx8i-word-fa: 289bc6e4
+      w1lqsx8i-word-de: e1e0e4a9
+      w0sgrj1b-meaning-en: faed9b4c
+      w0sgrj1b-meaning-fa: da3a48a9
+      w0sgrj1b-meaning-de: 5e16ad7a
+      w0sgrj1b-word-en: 24633f40
+      w0sgrj1b-word-fa: 23207a94
+      w0sgrj1b-word-de: 350ba4c1
+      w1s04alp-meaning-en: 7a7f0ad0
+      w1s04alp-meaning-fa: 3cebe267
+      w1s04alp-meaning-de: cf4b0ded
+      w1s04alp-word-en: 835894d1
+      w1s04alp-word-fa: 7d0682b9
+      w1s04alp-word-de: b18fe44d
+      w00m5p99-meaning-en: 35494ec5
+      w00m5p99-meaning-fa: 09eaf3b1
+      w00m5p99-meaning-de: 764e5d7b
+      w00m5p99-word-en: 41031a2f
+      w00m5p99-word-fa: 5967babc
+      w00m5p99-word-de: 7636b47e
+      w01rpefg-meaning-en: 3d7bcbc7
+      w01rpefg-meaning-fa: 915cf110
+      w01rpefg-meaning-de: 50bda198
+      w01rpefg-word-en: cb01aaaf
+      w01rpefg-word-fa: a3a1d77c
+      w01rpefg-word-de: 5f43a9d0
+      w0xurz9i-meaning-en: "53955148"
+      w0xurz9i-meaning-fa: cc8a9f5c
+      w0xurz9i-meaning-de: ab5bb680
+      w0xurz9i-word-en: 9ecafd31
+      w0xurz9i-word-fa: 31609bbf
+      w0xurz9i-word-de: 7998b290
+      w0tnl4ac-meaning-en: 91a82ae2
+      w0tnl4ac-meaning-fa: cfb13c51
+      w0tnl4ac-meaning-de: d2800113
+      w0tnl4ac-word-en: 67cf8e6a
+      w0tnl4ac-word-fa: 3084020c
+      w0tnl4ac-word-de: c2546c70
+      w12fkrdj-meaning-en: 34aaf2e6
+      w12fkrdj-meaning-fa: 45cb3233
+      w12fkrdj-meaning-de: 2c8d9aa4
+      w12fkrdj-word-en: "54e04393"
+      w12fkrdj-word-fa: "38e70479"
+      w12fkrdj-word-de: 42e20b63
+      w1gbamvv-meaning-en: "83748708"
+      w1gbamvv-meaning-fa: 6f0cffda
+      w1gbamvv-meaning-de: dd43cc89
+      w1gbamvv-word-en: ad22e512
+      w1gbamvv-word-fa: 7ceec51e
+      w1gbamvv-word-de: fe0a83cb
+      w05rs2w0-meaning-en: 9d9bbf3f
+      w05rs2w0-meaning-fa: c3721c11
+      w05rs2w0-meaning-de: a899274b
+      w05rs2w0-word-en: bc1ee716
+      w05rs2w0-word-fa: d92d9ee4
+      w05rs2w0-word-de: c7c332ee
+      w1f7xre0-meaning-en: 74f6a168
+      w1f7xre0-meaning-fa: 9213bfb1
+      w1f7xre0-meaning-de: 0a41e1d5
+      w1f7xre0-word-en: 9a2e6e9a
+      w1f7xre0-word-fa: 65af1de8
+      w1f7xre0-word-de: eb23edde
+      w002mkup-meaning-en: ffeb0c47
+      w002mkup-meaning-fa: 0e9633fe
+      w002mkup-meaning-de: f5243e15
+      w002mkup-word-en: 53cbcb45
+      w002mkup-word-fa: 7aba9cce
+      w002mkup-word-de: 9021d0e1
+      w1ywm1ge-meaning-en: fa5437aa
+      w1ywm1ge-meaning-fa: 0eb2f715
+      w1ywm1ge-meaning-de: 959c7d2a
+      w1ywm1ge-word-en: 1e17400f
+      w1ywm1ge-word-fa: f25cacba
+      w1ywm1ge-word-de: e5e735af
+      w1kdiw1q-meaning-en: e894713c
+      w1kdiw1q-meaning-fa: ab00eb21
+      w1kdiw1q-meaning-de: aa647eb7
+      w1kdiw1q-word-en: 7a7adf5f
+      w1kdiw1q-word-fa: e19d7652
+      w1kdiw1q-word-de: e8e1e912
+      w1e7picm-meaning-en: fbeb6ae3
+      w1e7picm-meaning-fa: 3eec73ba
+      w1e7picm-meaning-de: ba1d5a5d
+      w1e7picm-word-en: 59f78091
+      w1e7picm-word-fa: 1c23fb3e
+      w1e7picm-word-de: 11551c76
+      w19cltyn-meaning-en: "53e25173"
+      w19cltyn-meaning-fa: 83d64d32
+      w19cltyn-meaning-de: f6d1c1a5
+      w19cltyn-word-en: a7f1312c
+      w19cltyn-word-fa: 03f993b8
+      w19cltyn-word-de: b779e0c8

@@ -1,34 +1,453 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-stage-music
 kind: vocabulary
 level: B1
 chapter: b1-words-media-free-time
 order: 6
-status: coming-soon
+status: published
 title:
   en: "Stage and music"
   fa: "صحنه و موسیقی"
   de: "Bühne und Musik"
+attemptSize: 15
 words:
   - word: Oper
+    class: noun
+    article: die
+    plural: Opern
+    level: B1
+    meaning:
+      en: opera; opera house
+      fa: اپرا؛ سالن اپرا
+    definition: ein Stück auf der Bühne, in dem die Personen singen statt sprechen; auch das Haus, in dem man es zeigt
+    example:
+      de: Am Samstag gehen wir in die Oper.
+      en: We're going to the opera on Saturday.
+      fa: شنبه به اپرا می‌رویم.
+
   - word: Orchester
+    class: noun
+    article: das
+    plural: Orchester
+    level: B1
+    meaning:
+      en: orchestra
+      fa: ارکستر
+    definition: eine große Gruppe von Musikern, die zusammen vor allem klassische Musik spielen
+    example:
+      de: Das Orchester spielt heute Abend Musik von Mozart.
+      en: The orchestra is playing music by Mozart tonight.
+      fa: ارکستر امشب قطعه‌هایی از موتسارت می‌نوازد.
+
+  # Ballett and Tanz are both dancing; neither is offered as a wrong meaning of the other.
   - word: Ballett
+    class: noun
+    article: das
+    plural: Ballette
+    level: B1
+    meaning:
+      en: ballet
+      fa: باله
+    definition: ein klassischer Tanz auf der Bühne, der ohne Worte eine Geschichte erzählt
+    example:
+      de: Meine Tochter geht zweimal pro Woche zum Ballett.
+      en: My daughter goes to ballet twice a week.
+      fa: دخترم هفته‌ای دو بار به کلاس باله می‌رود.
+    tooCloseTo: [Tanz]
+
   - word: Tanz
+    class: noun
+    article: der
+    plural: Tänze
+    level: B1
+    meaning:
+      en: (a) dance, e.g. a waltz
+      fa: رقص
+    definition: eine bestimmte Folge von Schritten, mit der man sich zu Musik bewegt, zum Beispiel ein Walzer
+    example:
+      de: Darf ich Sie um den nächsten Tanz bitten?
+      en: May I have the next dance?
+      fa: اجازه می‌دهید رقص بعدی را با شما باشم؟
+    tooCloseTo: [Ballett]
+
   - word: Jazz
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: jazz
+      fa: موسیقی جاز
+    definition: eine Musik aus Amerika, bei der die Musiker oft frei spielen, was ihnen gerade einfällt
+    example:
+      de: Mein Vater hört am liebsten Jazz.
+      en: My father likes listening to jazz best.
+      fa: پدرم بیشتر از همه موسیقی جاز گوش می‌دهد.
+
+  # Hit and Song are both songs; neither is offered as a wrong meaning of the other.
   - word: Hit
+    class: noun
+    article: der
+    plural: Hits
+    level: B1
+    meaning:
+      en: hit (a very popular song)
+      fa: آهنگ پرطرفدار
+    definition: ein Lied, das sehr viele Menschen hören und kaufen
+    example:
+      de: Dieses Lied war in den Neunzigern ein großer Hit.
+      en: This song was a big hit in the nineties.
+      fa: این آهنگ در دههٔ نود خیلی پرطرفدار بود.
+    tooCloseTo: [Song]
+
   - word: Song
+    class: noun
+    article: der
+    plural: Songs
+    level: B1
+    meaning:
+      en: song (pop or rock)
+      fa: ترانه (پاپ یا راک)
+    definition: ein Lied, vor allem in der Pop- oder Rockmusik
+    example:
+      de: Die Sängerin hat einen neuen Song über ihre Heimat geschrieben.
+      en: The singer has written a new song about her home town.
+      fa: این خواننده ترانهٔ تازه‌ای دربارهٔ زادگاهش ساخته است.
+    alsoAccepted: [das Lied]
+    tooCloseTo: [Hit]
+
   - word: Flöte
+    class: noun
+    article: die
+    plural: Flöten
+    level: B1
+    meaning:
+      en: flute; recorder
+      fa: فلوت، نی
+    definition: ein dünnes Instrument, das man zum Spielen quer vor den Mund hält; auch ein kleines aus Holz, das viele Kinder in der Schule lernen
+    example:
+      de: Mit sechs Jahren hat sie angefangen, Flöte zu spielen.
+      en: She started playing the recorder at the age of six.
+      fa: او از شش‌سالگی فلوت زدن را شروع کرد.
+    alsoAccepted: [die Blockflöte, die Querflöte]
+
+  # Bühne and Szene are both a "stage"; neither is offered as a wrong meaning of the other.
   - word: Bühne
+    class: noun
+    article: die
+    plural: Bühnen
+    level: B1
+    meaning:
+      en: stage (in a theatre or hall)
+      fa: سکوی صحنه (در تئاتر یا سالن)
+    definition: der hohe Platz vorne im Theater, auf dem die Schauspieler oder Musiker stehen
+    example:
+      de: Nach dem Konzert kam die Sängerin noch einmal auf die Bühne.
+      en: After the concert the singer came back onto the stage once more.
+      fa: پس از کنسرت، خواننده یک بار دیگر روی صحنه آمد.
+    tooCloseTo: [Szene]
+
+  # Auftritt, auftreten, aufführen and Vorstellung are all about performing; none is offered as a wrong meaning of another.
   - word: Auftritt
+    class: noun
+    article: der
+    plural: Auftritte
+    level: B1
+    meaning:
+      en: appearance, performance (of an artist on stage)
+      fa: اجرای هنرمند (روی صحنه)
+    definition: wenn ein Künstler vor Publikum auf die Bühne kommt und singt, spielt oder spricht
+    example:
+      de: Vor ihrem ersten Auftritt war die Sängerin sehr nervös.
+      en: The singer was very nervous before her first performance.
+      fa: خواننده پیش از نخستین اجرایش خیلی مضطرب بود.
+    tooCloseTo: [auftreten, aufführen, Vorstellung]
+
   - word: auftreten
+    class: verb
+    level: B1
+    meaning:
+      en: to perform, to appear (on stage)
+      fa: روی صحنه رفتن، برنامه اجرا کردن
+    definition: vor Publikum singen, spielen oder sprechen, zum Beispiel bei einem Konzert
+    example:
+      de: Der Chor tritt am Freitag im Jugendzentrum auf.
+      en: The choir is performing at the youth centre on Friday.
+      fa: این گروه کر جمعه در مرکز جوانان برنامه اجرا می‌کند.
+    tooCloseTo: [Auftritt, aufführen, Vorstellung]
+
   - word: aufführen
+    class: verb
+    level: B1
+    meaning:
+      en: to stage, to put on (a play or piece)
+      fa: به صحنه بردن (نمایش)
+    definition: ein Theaterstück, eine Oper oder ein Konzert vor Publikum zeigen
+    example:
+      de: Die Schüler führen am Ende des Schuljahres ein Theaterstück auf.
+      en: The pupils are putting on a play at the end of the school year.
+      fa: دانش‌آموزان در پایان سال تحصیلی یک نمایش به صحنه می‌برند.
+    alsoAccepted: [inszenieren]
+    tooCloseTo: [Auftritt, auftreten, Vorstellung]
+
   - word: Vorstellung
+    class: noun
+    article: die
+    plural: Vorstellungen
+    level: B1
+    meaning:
+      en: performance, show (in a theatre or cinema)
+      fa: سانس، اجرا (در تئاتر یا سینما)
+    definition: wenn ein Theaterstück oder ein Film zu einer bestimmten Zeit für das Publikum gezeigt wird
+    example:
+      de: Die Vorstellung beginnt um 20 Uhr, bitte seien Sie pünktlich.
+      en: The performance begins at 8 p.m.; please be on time.
+      fa: اجرا ساعت ۲۰ شروع می‌شود؛ لطفاً سر وقت بیایید.
+    alsoAccepted: [die Aufführung]
+    tooCloseTo: [Auftritt, auftreten, aufführen]
+
+  # Rolle and Szene are both parts of a play; neither is offered as a wrong meaning of the other.
   - word: Rolle
+    class: noun
+    article: die
+    plural: Rollen
+    level: B1
+    meaning:
+      en: role, part (in a play or film)
+      fa: نقش
+    definition: der Teil, den ein Schauspieler in einem Film oder einem Theaterstück bekommt und spielt
+    example:
+      de: In dem neuen Film spielt sie die Rolle einer Ärztin.
+      en: In the new film she plays the part of a doctor.
+      fa: او در فیلم تازه نقش یک پزشک را بازی می‌کند.
+    tooCloseTo: [Szene]
+
   - word: Szene
+    class: noun
+    article: die
+    plural: Szenen
+    level: B1
+    meaning:
+      en: scene (a part of a film or play)
+      fa: صحنه (بخشی از فیلم یا نمایش)
+    definition: ein kurzer Teil von einem Film oder einem Theaterstück, der an einem Ort spielt
+    example:
+      de: Die letzte Szene des Films war sehr traurig.
+      en: The last scene of the film was very sad.
+      fa: صحنهٔ آخر فیلم خیلی غم‌انگیز بود.
+    tooCloseTo: [Bühne, Rolle]
+
   - word: musikalisch
+    class: adjective
+    level: B1
+    meaning:
+      en: musical (good at music; to do with music)
+      fa: اهل موسیقی، با استعداد در موسیقی؛ موسیقایی
+    definition: so, dass jemand gut singen oder ein Instrument spielen kann; auch was mit Musik zu tun hat
+    example:
+      de: Unsere ganze Familie ist sehr musikalisch.
+      en: Our whole family is very musical.
+      fa: همهٔ اعضای خانواده‌مان خیلی اهل موسیقی‌اند.
+
   - word: Saal
+    class: noun
+    article: der
+    plural: Säle
+    level: B1
+    meaning:
+      en: (large) hall, auditorium (a room inside a building)
+      fa: سالن (اتاق بزرگ درون ساختمان)
+    definition: ein sehr großer Raum in einem Gebäude, in dem viele Menschen sitzen können, zum Beispiel für Konzerte oder Feste
+    example:
+      de: Der Saal war bis auf den letzten Platz voll.
+      en: The hall was full to the last seat.
+      fa: سالن تا آخرین صندلی پر بود.
+
   - word: klingen
+    class: verb
+    level: B1
+    meaning:
+      en: to sound
+      fa: به گوش رسیدن، صدا دادن
+    definition: einen bestimmten Ton haben oder einen bestimmten Eindruck machen, wenn man es hört
+    example:
+      de: Deine Idee klingt gut, lass uns das so machen!
+      en: Your idea sounds good, let's do it that way!
+      fa: فکرت خوب به نظر می‌رسد؛ بیا همین کار را بکنیم!
+    alsoAccepted: [sich anhören]
+
   - word: Held
+    class: noun
+    article: der
+    plural: Helden
+    level: B1
+    meaning:
+      en: hero
+      fa: قهرمان (داستان یا ماجرا)
+    definition: eine Person, die etwas sehr Mutiges tut, oder die wichtigste Person in einer Geschichte
+    example:
+      de: Der Held des Films rettet am Ende die ganze Stadt.
+      en: The hero of the film saves the whole city in the end.
+      fa: قهرمان فیلم در پایان تمام شهر را نجات می‌دهد.
+    alsoAccepted: [die Heldin]
+
   - word: Lärm
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: noise (loud and unpleasant)
+      fa: سروصدا
+    definition: laute Töne, die stören und unangenehm sind
+    example:
+      de: Wegen des Lärms von der Baustelle kann ich nicht schlafen.
+      en: I can't sleep because of the noise from the building site.
+      fa: به خاطر سروصدای کارگاه ساختمانی نمی‌توانم بخوابم.
+    alsoAccepted: [der Krach]
+
   - word: still
+    class: adjective
+    level: B1
+    meaning:
+      en: quiet and still (no sound, no movement)
+      fa: ساکت و آرام، بی‌حرکت
+    definition: so, dass man nichts hört und sich nichts bewegt
+    example:
+      de: Als der Film anfing, wurde es im Saal ganz still.
+      en: When the film started, the hall went completely silent.
+      fa: وقتی فیلم شروع شد، سالن کاملاً ساکت شد.
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheets only: all questions, then the ones changed to settle the first
+      one's answers and objections; not people)"
+    date: 2026-11-28
+    questions:
+      w0hiu6i3-meaning-en: 7095573b
+      w0hiu6i3-meaning-fa: b13319b7
+      w0hiu6i3-meaning-de: 03d77ecd
+      w0hiu6i3-word-en: 8afc0657
+      w0hiu6i3-word-fa: 6d435e9b
+      w0hiu6i3-word-de: f7a6ef3e
+      w0yjryri-meaning-en: 515e479a
+      w0yjryri-meaning-fa: 22fe1c89
+      w0yjryri-meaning-de: 06933bf6
+      w0yjryri-word-en: 6a10bb9e
+      w0yjryri-word-fa: 50ca1f9c
+      w0yjryri-word-de: da9ca784
+      w1iqkgqt-meaning-en: 0c89c210
+      w1iqkgqt-meaning-fa: 5e07d29c
+      w1iqkgqt-meaning-de: e045b5f5
+      w1iqkgqt-word-en: 144a2a71
+      w1iqkgqt-word-fa: b7b6a209
+      w1iqkgqt-word-de: ddecfe4d
+      w191rvp5-meaning-en: 784dc232
+      w191rvp5-meaning-fa: 724f5561
+      w191rvp5-meaning-de: 82a098c9
+      w191rvp5-word-en: 884c434b
+      w191rvp5-word-fa: ae2e195c
+      w191rvp5-word-de: d7668034
+      w1y0oy47-meaning-en: 89b6ea8d
+      w1y0oy47-meaning-fa: bb18fcea
+      w1y0oy47-meaning-de: 3bac702d
+      w1y0oy47-word-en: a31b6e1e
+      w1y0oy47-word-fa: d200de34
+      w1y0oy47-word-de: 4aea7e5b
+      w1cye7ib-meaning-en: 284678db
+      w1cye7ib-meaning-fa: 22dd2053
+      w1cye7ib-meaning-de: 65ab0a42
+      w1cye7ib-word-en: "81303111"
+      w1cye7ib-word-fa: 8aa0f2ab
+      w1cye7ib-word-de: 5ca2528d
+      w0al70ed-meaning-en: d8aafa9b
+      w0al70ed-meaning-fa: 167406f0
+      w0al70ed-meaning-de: b32ef61b
+      w0al70ed-word-en: 9b2b7509
+      w0al70ed-word-fa: 40c9e4e4
+      w0al70ed-word-de: 8f0b1ca3
+      w0qwf2ny-meaning-en: 6e1593d7
+      w0qwf2ny-meaning-fa: 0a542b15
+      w0qwf2ny-meaning-de: aad5cff0
+      w0qwf2ny-word-en: e7bcd4d2
+      w0qwf2ny-word-fa: dd848edb
+      w0qwf2ny-word-de: a7520ccd
+      w0o0bjgp-meaning-en: 6ad26d5e
+      w0o0bjgp-meaning-fa: 9eb2d20a
+      w0o0bjgp-meaning-de: 7fa64c63
+      w0o0bjgp-word-en: 4e7108e4
+      w0o0bjgp-word-fa: 6c43a478
+      w0o0bjgp-word-de: eb3b2743
+      w0wgp0ip-meaning-en: 810d82bf
+      w0wgp0ip-meaning-fa: 0296d4be
+      w0wgp0ip-meaning-de: df852fec
+      w0wgp0ip-word-en: d141fb18
+      w0wgp0ip-word-fa: d6b64566
+      w0wgp0ip-word-de: 86f87ea1
+      w0yaqdqe-meaning-en: 96c05bab
+      w0yaqdqe-meaning-fa: 89c1860c
+      w0yaqdqe-meaning-de: aed4a8b0
+      w0yaqdqe-word-en: 23a131cb
+      w0yaqdqe-word-fa: c89aa770
+      w0yaqdqe-word-de: 4818f32c
+      w1d8tbm8-meaning-en: df399f89
+      w1d8tbm8-meaning-fa: de908f49
+      w1d8tbm8-meaning-de: c07262af
+      w1d8tbm8-word-en: cdb7f33a
+      w1d8tbm8-word-fa: 34ce42e9
+      w1d8tbm8-word-de: ce0a8156
+      w1hhfg81-meaning-en: 2413322c
+      w1hhfg81-meaning-fa: bce59d77
+      w1hhfg81-meaning-de: edf8fc4f
+      w1hhfg81-word-en: 4d780e3a
+      w1hhfg81-word-fa: d827a885
+      w1hhfg81-word-de: cfd62536
+      w030hor9-meaning-en: c60ed3b1
+      w030hor9-meaning-fa: 2bb018f6
+      w030hor9-meaning-de: e92c63ca
+      w030hor9-word-en: 7d686879
+      w030hor9-word-fa: cca79dba
+      w030hor9-word-de: "23750983"
+      w0z8cxof-meaning-en: 881e382d
+      w0z8cxof-meaning-fa: bd967e53
+      w0z8cxof-meaning-de: 5c483d24
+      w0z8cxof-word-en: 195b4154
+      w0z8cxof-word-fa: c9d63c07
+      w0z8cxof-word-de: 9c318e05
+      w0yun99x-meaning-en: ac94d750
+      w0yun99x-meaning-fa: 23e3899f
+      w0yun99x-meaning-de: d70672ab
+      w0yun99x-word-en: d2f25f97
+      w0yun99x-word-fa: 709f6205
+      w0yun99x-word-de: 45977b92
+      w0fduvvy-meaning-en: 145cbcd2
+      w0fduvvy-meaning-fa: c56617b9
+      w0fduvvy-meaning-de: d3160255
+      w0fduvvy-word-en: 74a6f624
+      w0fduvvy-word-fa: b5d95c4e
+      w0fduvvy-word-de: 03baf786
+      w15aa0vz-meaning-en: a0fb4adc
+      w15aa0vz-meaning-fa: 20af3769
+      w15aa0vz-meaning-de: "41198193"
+      w15aa0vz-word-en: faba1b5e
+      w15aa0vz-word-fa: a3ca6091
+      w15aa0vz-word-de: d7b0fea2
+      w0p9p8vk-meaning-en: bc5b4fb8
+      w0p9p8vk-meaning-fa: c2e95007
+      w0p9p8vk-meaning-de: 07d3a1aa
+      w0p9p8vk-word-en: e50b5492
+      w0p9p8vk-word-fa: 0b0341ec
+      w0p9p8vk-word-de: 7d72213f
+      w1v7oy9n-meaning-en: 10a8d6d2
+      w1v7oy9n-meaning-fa: 3e69be15
+      w1v7oy9n-meaning-de: f6e85392
+      w1v7oy9n-word-en: cfb2bc7d
+      w1v7oy9n-word-fa: e17d3ec4
+      w1v7oy9n-word-de: f249f8ea
+      w0q7i9u3-meaning-en: 6baf10db
+      w0q7i9u3-meaning-fa: d298adab
+      w0q7i9u3-meaning-de: b09e4668
+      w0q7i9u3-word-en: ee326af1
+      w0q7i9u3-word-fa: 1fbd7100
+      w0q7i9u3-word-de: 43f11a04

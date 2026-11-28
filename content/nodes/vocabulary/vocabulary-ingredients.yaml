@@ -1,39 +1,568 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-ingredients
 kind: vocabulary
 level: B1
 chapter: b1-words-home-food
 order: 6
-status: coming-soon
+status: published
 title:
   en: "Ingredients"
   fa: "مواد غذایی"
   de: "Zutaten"
+attemptSize: 15
 words:
   - word: Aprikose
+    class: noun
+    article: die
+    plural: Aprikosen
+    level: B1
+    meaning:
+      en: apricot
+      fa: زردآلو
+    definition: eine kleine, runde, orange Frucht mit einem großen Kern
+    example:
+      de: Aus den Aprikosen machen wir Marmelade.
+      en: We're making jam from the apricots.
+      fa: از زردآلوها مربا درست می‌کنیم.
+    alsoAccepted: [die Marille]
+
   - word: Pflaume
+    class: noun
+    article: die
+    plural: Pflaumen
+    level: B1
+    meaning:
+      en: plum
+      fa: آلو
+    definition: eine dunkelblaue oder rote Frucht mit einem Kern, die im Spätsommer reif wird
+    example:
+      de: Die Pflaumen aus unserem Garten sind sehr süß.
+      en: The plums from our garden are very sweet.
+      fa: آلوهای باغ ما خیلی شیرین است.
+
   - word: Frucht
+    class: noun
+    article: die
+    plural: Früchte
+    level: B1
+    meaning:
+      en: fruit
+      fa: میوه
+    definition: der Teil einer Pflanze, in dem die Samen sind und den man oft essen kann, zum Beispiel ein Apfel
+    example:
+      de: Im Sommer essen wir viele frische Früchte.
+      en: In summer we eat lots of fresh fruit.
+      fa: تابستان‌ها میوهٔ تازهٔ زیادی می‌خوریم.
+    alsoAccepted: [das Obst]
+
+  # "Karotte" and "Möhre" are both a carrot; each is right when the other is asked for.
   - word: Karotte
+    class: noun
+    article: die
+    plural: Karotten
+    level: B1
+    meaning:
+      en: carrot
+      fa: هویج
+    definition: ein langes, orangefarbenes Gemüse, das in der Erde wächst
+    example:
+      de: Kaninchen fressen gern Karotten.
+      en: Rabbits like eating carrots.
+      fa: خرگوش‌ها هویج دوست دارند.
+    alsoAccepted: [die Möhre, die Mohrrübe, das Rüebli]
+    tooCloseTo: [Möhre]
+
   - word: Möhre
+    class: noun
+    article: die
+    plural: Möhren
+    level: B1
+    meaning:
+      en: carrot
+      fa: هویج
+    definition: ein orangefarbenes Gemüse, das man roh oder gekocht isst; so sagt man vor allem in Norddeutschland
+    example:
+      de: Für die Suppe brauche ich drei Möhren.
+      en: I need three carrots for the soup.
+      fa: برای سوپ سه هویج لازم دارم.
+    alsoAccepted: [die Karotte, die Mohrrübe, das Rüebli]
+    tooCloseTo: [Karotte]
+
   - word: Zwiebel
+    class: noun
+    article: die
+    plural: Zwiebeln
+    level: B1
+    meaning:
+      en: onion
+      fa: پیاز
+    definition: ein rundes Gemüse mit starkem Geschmack; wenn man es schneidet, muss man oft weinen
+    example:
+      de: Schneid bitte die Zwiebel in kleine Stücke.
+      en: Please cut the onion into small pieces.
+      fa: لطفاً پیاز را ریز خرد کن.
+
   - word: Pilz
+    class: noun
+    article: der
+    plural: Pilze
+    level: B1
+    meaning:
+      en: mushroom
+      fa: قارچ
+    definition: etwas, das im Wald wächst, oft mit einem runden Hut; manche kann man essen, manche sind giftig
+    example:
+      de: Im Herbst sammeln wir Pilze im Wald.
+      en: In autumn we gather mushrooms in the forest.
+      fa: پاییز در جنگل قارچ جمع می‌کنیم.
+    alsoAccepted: [das Schwammerl]
+
   - word: Hackfleisch
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: mince, minced meat
+      fa: گوشت چرخ‌کرده
+    definition: Fleisch, das in ganz kleine Stücke gemacht wurde, zum Beispiel für Frikadellen
+    example:
+      de: Für die Soße brauche ich 500 Gramm Hackfleisch.
+      en: I need 500 grams of mince for the sauce.
+      fa: برای سس ۵۰۰ گرم گوشت چرخ‌کرده لازم دارم.
+    alsoAccepted: [das Gehackte, das Faschierte]
+
   - word: Braten
+    class: noun
+    article: der
+    plural: Braten
+    level: B1
+    meaning:
+      en: roast, joint (of meat)
+      fa: گوشت بریان (در فر)
+    definition: ein großes Stück Fleisch, das man lange im Ofen gart
+    example:
+      de: Am Sonntag gibt es bei uns Braten mit Kartoffeln.
+      en: On Sundays we have a roast with potatoes.
+      fa: یکشنبه‌ها در خانهٔ ما گوشت بریان با سیب‌زمینی داریم.
+
   - word: Schnitzel
+    class: noun
+    article: das
+    plural: Schnitzel
+    level: B1
+    meaning:
+      en: schnitzel, escalope (in breadcrumbs)
+      fa: شنیسل
+    definition: ein dünnes Stück Fleisch, das man in Ei und Brotkrumen taucht und in der Pfanne brät
+    example:
+      de: Ich nehme das Schnitzel mit Pommes.
+      en: I'll have the schnitzel with chips.
+      fa: من شنیسل با سیب‌زمینی سرخ‌کرده سفارش می‌دهم.
+
   - word: Steak
+    class: noun
+    article: das
+    plural: Steaks
+    level: B1
+    meaning:
+      en: steak
+      fa: استیک
+    definition: ein dickes Stück Rindfleisch, das man kurz in der Pfanne brät oder grillt
+    example:
+      de: Das Steak ist innen noch rosa.
+      en: The steak is still pink inside.
+      fa: استیک هنوز وسطش صورتی است.
+
   - word: Mehl
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: flour
+      fa: آرد
+    definition: ein weißes Pulver aus Getreide, das man zum Backen von Brot und Kuchen braucht
+    example:
+      de: Für den Kuchen brauchen wir 250 Gramm Mehl.
+      en: We need 250 grams of flour for the cake.
+      fa: برای کیک ۲۵۰ گرم آرد لازم داریم.
+
   - word: Honig
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: honey
+      fa: عسل
+    definition: etwas Süßes und Goldgelbes, das Bienen machen
+    example:
+      de: Ich trinke meinen Tee gern mit Honig.
+      en: I like my tea with honey.
+      fa: چایم را دوست دارم با عسل بنوشم.
+
   - word: Marmelade
+    class: noun
+    article: die
+    plural: Marmeladen
+    level: B1
+    meaning:
+      en: jam
+      fa: مربا
+    definition: etwas Süßes aus gekochtem Obst und Zucker, das man auf Brot isst
+    example:
+      de: Zum Frühstück esse ich ein Brötchen mit Marmelade.
+      en: For breakfast I have a roll with jam.
+      fa: صبحانه نان با مربا می‌خورم.
+    alsoAccepted: [die Konfitüre]
+
   - word: Margarine
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: margarine
+      fa: مارگارین
+    definition: ein weiches Fett aus Pflanzen, das man statt Butter benutzt
+    example:
+      de: Statt Butter nehme ich zum Backen Margarine.
+      en: I use margarine instead of butter for baking.
+      fa: برای شیرینی‌پزی به‌جای کره از مارگارین استفاده می‌کنم.
+
+  # "Sahne" is cream, "Schlagsahne" whipped cream; neither is offered as a wrong meaning of the other.
   - word: Sahne
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: cream
+      fa: خامه
+    definition: der dicke, fette Teil von der Milch
+    example:
+      de: Möchtest du Sahne in den Kaffee?
+      en: Would you like cream in your coffee?
+      fa: در قهوه‌ات خامه می‌خواهی؟
+    alsoAccepted: [der Rahm, das Obers]
+    tooCloseTo: [Schlagsahne]
+
   - word: Schlagsahne
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: whipped cream
+      fa: خامهٔ زده‌شده (فرم‌گرفته)
+    definition: Sahne, die man so lange schlägt, bis sie fest und luftig ist; man isst sie zum Beispiel zu Kuchen
+    example:
+      de: Einen Apfelkuchen mit Schlagsahne, bitte.
+      en: An apple cake with whipped cream, please.
+      fa: یک کیک سیب با خامهٔ زده‌شده، لطفاً.
+    alsoAccepted: [das Schlagobers, der Schlagrahm]
+    tooCloseTo: [Sahne]
+
   - word: Essig
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: vinegar
+      fa: سرکه
+    definition: eine saure Flüssigkeit, die man zum Beispiel an den Salat gibt
+    example:
+      de: Für den Salat brauche ich Öl und Essig.
+      en: I need oil and vinegar for the salad.
+      fa: برای سالاد روغن و سرکه لازم دارم.
+
   - word: Pfeffer
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: pepper (the spice)
+      fa: فلفل (سیاه یا سفید)
+    definition: ein scharfes Gewürz, schwarz oder weiß, das man oft zusammen mit Salz benutzt
+    example:
+      de: Kannst du mir bitte den Pfeffer geben?
+      en: Could you pass me the pepper, please?
+      fa: لطفاً فلفل را به من می‌دهی؟
+
   - word: Gewürz
+    class: noun
+    article: das
+    plural: Gewürze
+    level: B1
+    meaning:
+      en: spice
+      fa: ادویه
+    definition: etwas, das man in kleinen Mengen ins Essen gibt, damit es besser schmeckt, zum Beispiel Zimt
+    example:
+      de: In der persischen Küche benutzt man viele Gewürze.
+      en: Persian cooking uses lots of spices.
+      fa: در آشپزی ایرانی ادویهٔ زیادی به کار می‌رود.
+
   - word: Soße
+    class: noun
+    article: die
+    plural: Soßen
+    level: B1
+    meaning:
+      en: sauce, gravy
+      fa: سس
+    definition: eine dicke Flüssigkeit, die man zu Fleisch, Nudeln oder Salat isst
+    example:
+      de: Die Soße ist ein bisschen zu salzig.
+      en: The sauce is a bit too salty.
+      fa: سس کمی زیادی شور است.
+    alsoAccepted: [die Sauce]
+
+  # The scope list gives "der/das" for "Ketchup": the node teaches "der Ketchup" and accepts "das Ketchup".
   - word: Ketchup
+    class: noun
+    article: der
+    plural: Ketchups
+    level: B1
+    meaning:
+      en: ketchup
+      fa: سس گوجه‌فرنگی
+    definition: eine rote, süße Soße aus Tomaten, die man oft zu Pommes isst
+    example:
+      de: Die Kinder essen Pommes mit Ketchup.
+      en: The children eat chips with ketchup.
+      fa: بچه‌ها سیب‌زمینی سرخ‌کرده را با سس گوجه‌فرنگی می‌خورند.
+    alsoAccepted: [das Ketchup]
+
+  # "Kloß" and "Knödel" are the same dish; each is right when the other is asked for.
   - word: Kloß
+    class: noun
+    article: der
+    plural: Klöße
+    level: B1
+    meaning:
+      en: dumpling
+      fa: کوفتهٔ سیب‌زمینی یا نان (غذای آلمانی)
+    definition: eine runde Kugel aus Kartoffeln oder Brot, die man in heißem Wasser kocht
+    example:
+      de: Zum Braten gibt es Klöße und Rotkohl.
+      en: With the roast there are dumplings and red cabbage.
+      fa: کنار گوشت بریان کوفتهٔ سیب‌زمینی و کلم قرمز هست.
+    alsoAccepted: [der Knödel]
+    tooCloseTo: [Knödel]
+
   - word: Knödel
+    class: noun
+    article: der
+    plural: Knödel
+    level: B1
+    meaning:
+      en: dumpling (the word used in Bavaria and Austria)
+      fa: کوفتهٔ سیب‌زمینی یا نان (غذای آلمانی)
+    definition: eine Kugel aus Teig, Kartoffeln oder Brot; so sagt man vor allem in Bayern und Österreich
+    example:
+      de: In Bayern isst man Knödel oft zum Schweinebraten.
+      en: In Bavaria people often eat dumplings with roast pork.
+      fa: در باواریا کوفته را اغلب با گوشت بریان خوک می‌خورند.
+    alsoAccepted: [der Kloß]
+    tooCloseTo: [Kloß]
+
   - word: Zutaten
+    class: noun
+    article: die
+    number: plural-only
+    level: B1
+    meaning:
+      en: ingredients
+      fa: مواد لازم (غذا)
+    definition: alles, was man für ein Gericht oder einen Kuchen braucht
+    example:
+      de: Hast du alle Zutaten für den Kuchen?
+      en: Have you got all the ingredients for the cake?
+      fa: همهٔ مواد لازم کیک را داری؟
+
   - word: Fett
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: fat
+      fa: چربی
+    definition: Öl, Butter und Ähnliches; auch der weiße Teil vom Fleisch
+    example:
+      de: Dieses Essen hat zu viel Fett.
+      en: This food has too much fat in it.
+      fa: این غذا چربی زیادی دارد.
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheets only: all questions, then the ones changed after the first one's
+      objections; not people)"
+    date: 2026-11-28
+    questions:
+      w1ujh9nr-meaning-en: 2e3aa469
+      w1ujh9nr-meaning-fa: "3837e667"
+      w1ujh9nr-meaning-de: 3eadd75d
+      w1ujh9nr-word-en: e2f76c3e
+      w1ujh9nr-word-fa: a816f740
+      w1ujh9nr-word-de: e2f104f2
+      w1wgj5it-meaning-en: 2fd63ffa
+      w1wgj5it-meaning-fa: e8a5ec25
+      w1wgj5it-meaning-de: 9ed26008
+      w1qm6ssy-meaning-en: d981fe9b
+      w1qm6ssy-meaning-fa: f2440c46
+      w1qm6ssy-meaning-de: df2b70ea
+      w1qm6ssy-word-en: 5edde1e7
+      w1qm6ssy-word-fa: 21c0a13d
+      w1qm6ssy-word-de: c8a4f2d6
+      w06unwh5-meaning-en: 28c3f13f
+      w06unwh5-meaning-fa: d016092e
+      w06unwh5-meaning-de: 3ce0463d
+      w1vxzh1d-meaning-en: 6c58f10c
+      w1vxzh1d-meaning-fa: 3c5fdfef
+      w1vxzh1d-meaning-de: e5f6b829
+      w1fml6hl-meaning-en: 9b233604
+      w1fml6hl-meaning-fa: 466f2af8
+      w1fml6hl-meaning-de: c35af64e
+      w1fml6hl-word-en: 0ae2cbd1
+      w1fml6hl-word-fa: fb584a77
+      w1fml6hl-word-de: 6f0acedc
+      w03llk0z-meaning-en: 34065edc
+      w03llk0z-meaning-fa: 3f784262
+      w03llk0z-meaning-de: 0387cad1
+      w1w1xzld-meaning-en: 45c91dc4
+      w1w1xzld-meaning-fa: 289e35db
+      w1w1xzld-meaning-de: 48dd3baf
+      w1jv7d0u-meaning-en: 8c7f6ff4
+      w1jv7d0u-meaning-fa: d310541d
+      w1jv7d0u-meaning-de: a2e344c3
+      w1jv7d0u-word-en: 597eec9a
+      w1jv7d0u-word-fa: aaad2e2b
+      w1jv7d0u-word-de: e207522a
+      w1ubn4xq-meaning-en: bc74f16c
+      w1ubn4xq-meaning-fa: 1863cb35
+      w1ubn4xq-meaning-de: 66a40d9f
+      w1ubn4xq-word-en: 0827262d
+      w1ubn4xq-word-fa: "06930323"
+      w1ubn4xq-word-de: f9aa506d
+      w03g79hm-meaning-en: aac0a0d2
+      w03g79hm-meaning-fa: 4a43b49a
+      w03g79hm-meaning-de: 59a88f53
+      w03g79hm-word-en: 9dfce4d9
+      w03g79hm-word-fa: 2b7eb1c1
+      w03g79hm-word-de: 11c8d71b
+      w0bl1ebi-meaning-en: 8005b44c
+      w0bl1ebi-meaning-fa: 3b450f32
+      w0bl1ebi-meaning-de: 3d2119c5
+      w0bl1ebi-word-en: 503785a5
+      w0bl1ebi-word-fa: 73d7318e
+      w0bl1ebi-word-de: 4bc57bd2
+      w1tvewgc-meaning-en: b96ec3e7
+      w1tvewgc-meaning-fa: 3422776d
+      w1tvewgc-meaning-de: d35cd6e8
+      w1tvewgc-word-en: 756cea77
+      w1tvewgc-word-fa: afd6e556
+      w1tvewgc-word-de: c8acbb2d
+      w1luhfmf-meaning-en: 05105fff
+      w1luhfmf-meaning-fa: 157271c2
+      w1luhfmf-meaning-de: 5db3ab92
+      w1luhfmf-word-en: c1f5df49
+      w1luhfmf-word-fa: 2e52303a
+      w1luhfmf-word-de: c2ba0d8e
+      w19quvbf-meaning-en: b5776634
+      w19quvbf-meaning-fa: 15df4a57
+      w19quvbf-meaning-de: e4f6aed3
+      w19quvbf-word-en: 541eedcf
+      w19quvbf-word-fa: 5c9d6354
+      w19quvbf-word-de: "8e642611"
+      w0wrke0h-meaning-en: f775f816
+      w0wrke0h-meaning-fa: 379a70c8
+      w0wrke0h-meaning-de: 872a639d
+      w0wrke0h-word-en: 6322fa10
+      w0wrke0h-word-fa: 5704cf5f
+      w0wrke0h-word-de: 29adf2a5
+      w08zhwr3-meaning-en: 4f0a6d52
+      w08zhwr3-meaning-fa: 16038fe8
+      w08zhwr3-meaning-de: 5a3eb820
+      w062iz2n-meaning-en: a754b015
+      w062iz2n-meaning-fa: f9c29508
+      w062iz2n-meaning-de: a0e7244e
+      w062iz2n-word-en: 31b27d96
+      w062iz2n-word-fa: 326dcffa
+      w062iz2n-word-de: 5717ff1b
+      w1e1e36e-meaning-en: 2ee2fc84
+      w1e1e36e-meaning-fa: 0808444d
+      w1e1e36e-meaning-de: 273a253f
+      w1e1e36e-word-en: 7b8b4cc2
+      w1e1e36e-word-fa: dd4e78ea
+      w1e1e36e-word-de: 66bd20e6
+      w06i0jvx-meaning-en: 13e293db
+      w06i0jvx-meaning-fa: db056121
+      w06i0jvx-meaning-de: c5c74fc2
+      w06i0jvx-word-en: cf0eb12f
+      w06i0jvx-word-fa: 311134c7
+      w06i0jvx-word-de: c8462f00
+      w13skw8x-meaning-en: a5814640
+      w13skw8x-meaning-fa: edf0a950
+      w13skw8x-meaning-de: 8019b27f
+      w13skw8x-word-en: 8a33c7b9
+      w13skw8x-word-fa: 4daa96cc
+      w13skw8x-word-de: 2295133e
+      w0fzj78c-meaning-en: 6f325d1f
+      w0fzj78c-meaning-fa: a42129ed
+      w0fzj78c-meaning-de: "14496643"
+      w0fzj78c-word-en: fd2bf8b3
+      w0fzj78c-word-fa: 88f0b8c7
+      w0fzj78c-word-de: a055ef8c
+      w0gkwsok-meaning-en: 8bc00ad3
+      w0gkwsok-meaning-fa: 1c404bd5
+      w0gkwsok-meaning-de: 3337a889
+      w0gkwsok-word-en: ad808074
+      w0gkwsok-word-fa: bd7c9e33
+      w0gkwsok-word-de: 079b4d79
+      w1h5y07s-meaning-en: 799ba34b
+      w1h5y07s-meaning-fa: c172c85e
+      w1h5y07s-meaning-de: ddd7ee38
+      w1h5y07s-word-en: 4443487a
+      w1h5y07s-word-fa: 786f7fee
+      w1h5y07s-word-de: 5ccb38a2
+      w1yj7it2-meaning-en: ae3ca4ac
+      w1yj7it2-meaning-fa: ff8e92d3
+      w1yj7it2-meaning-de: 40a33c49
+      w1yj7it2-word-en: 1a41d42d
+      w1yj7it2-word-fa: d3d5b5ee
+      w1yj7it2-word-de: e84e2cc4
+      w1xcndk2-meaning-en: 4f715047
+      w1xcndk2-meaning-fa: 013fe78a
+      w1xcndk2-meaning-de: 53cc6c76
+      w1xcndk2-word-en: 7abb0c0e
+      w1xcndk2-word-fa: 7b03d2ff
+      w1xcndk2-word-de: 31d6f9d8
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 18 questions changed by the alsoAccepted audit, then 13 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1wgj5it-word-en: cab5a718
+      w1wgj5it-word-fa: 68e91cef
+      w1wgj5it-word-de: a9a09223
+      w06unwh5-word-en: 762b3e12
+      w06unwh5-word-fa: 99ce1f61
+      w06unwh5-word-de: 92426c9c
+      w1vxzh1d-word-en: ac4dc6e0
+      w1vxzh1d-word-fa: 3c57f97c
+      w1vxzh1d-word-de: 8ff3c96d
+      w03llk0z-word-en: 7fe8f4b9
+      w03llk0z-word-fa: 003b2219
+      w03llk0z-word-de: 52f0f9de
+      w1w1xzld-word-en: ae6bb573
+      w1w1xzld-word-fa: 44ecfc71
+      w1w1xzld-word-de: 1068473f
+      w08zhwr3-word-en: ebd5e371
+      w08zhwr3-word-fa: 5e67fe51
+      w08zhwr3-word-de: 3c72cb0b

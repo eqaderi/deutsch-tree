@@ -1,38 +1,505 @@
 # Vocabulary theme of A2. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# A definition in simple German shows the word's place in a sentence with "…", since a small
+# word is hard to say in other words. Each word with several uses is taught in one of them:
+# "als" for one time in the past, "doch" as the answer to a negative question, "mal" in a
+# request, "dabei" as "with you".
 id: vocabulary-connectors
 kind: vocabulary
 level: A2
 chapter: a2-words-small-words
 order: 3
-status: coming-soon
+status: published
 title:
   en: "Because, that, if: connecting words"
   fa: "چون، که، اگر: واژه‌های ربط"
   de: "Weil, dass, wenn: Verbindungswörter"
+attemptSize: 15
 words:
   - word: als
+    class: conjunction
+    level: A2
+    meaning:
+      en: when (one time in the past)
+      fa: وقتی که (یک بار در گذشته)
+    definition: "für eine Zeit in der Vergangenheit, die nur einmal war: … ich klein war, wohnten wir in Köln."
+    example:
+      de: Als ich nach Deutschland kam, konnte ich kein Deutsch.
+      en: When I came to Germany, I couldn't speak any German.
+      fa: وقتی به آلمان آمدم، آلمانی بلد نبودم.
+
   - word: dass
+    class: conjunction
+    level: A2
+    meaning:
+      en: that (I know that …)
+      fa: که (می‌دانم که …)
+    definition: "leitet einen Satz ein, der sagt, was man hofft, denkt oder weiß: Ich hoffe, … du bald kommst."
+    example:
+      de: Ich hoffe, dass du bald wieder gesund bist.
+      en: I hope that you'll soon be well again.
+      fa: امیدوارم که به‌زودی حالت خوب شود.
+
   - word: weil
+    class: conjunction
+    level: A2
+    meaning:
+      en: because
+      fa: چون، زیرا
+    definition: "nennt den Grund: Ich bleibe zu Hause, … ich krank bin."
+    example:
+      de: Ich komme heute nicht, weil ich arbeiten muss.
+      en: I'm not coming today because I have to work.
+      fa: امروز نمی‌آیم، چون باید کار کنم.
+    alsoAccepted: [da, denn]
+
   - word: wenn
+    class: conjunction
+    level: A2
+    meaning:
+      en: if; whenever
+      fa: اگر؛ هر وقت که
+    definition: "für eine Bedingung oder für jedes Mal: … es regnet, bleiben wir zu Hause."
+    example:
+      de: Wenn du Zeit hast, ruf mich an.
+      en: If you have time, give me a call.
+      fa: اگر وقت داری، به من زنگ بزن.
+    alsoAccepted: [falls]
+    tooCloseTo: [als]
+
   - word: deshalb
+    class: adverb
+    level: A2
+    meaning:
+      en: that's why, for this reason
+      fa: به همین دلیل، برای همین
+    definition: "aus diesem Grund: Ich bin krank, … bleibe ich zu Hause."
+    example:
+      de: Es regnet, deshalb nehme ich den Bus.
+      en: It's raining, that's why I'm taking the bus.
+      fa: باران می‌بارد، به همین دلیل با اتوبوس می‌روم.
+    alsoAccepted: [deswegen, darum, daher, also]
+
   - word: außerdem
+    class: adverb
+    level: A2
+    meaning:
+      en: besides, in addition
+      fa: علاوه بر این، به‌علاوه
+    definition: "und noch dazu: Die Wohnung ist schön, … ist sie billig."
+    example:
+      de: Das Hotel liegt zentral, außerdem ist das Frühstück sehr gut.
+      en: The hotel is central; besides, the breakfast is very good.
+      fa: هتل در مرکز شهر است؛ علاوه بر این، صبحانه‌اش هم خیلی خوب است.
+    alsoAccepted: [zudem, dazu, darüber hinaus, zusätzlich]
+
   - word: sonst
+    class: adverb
+    level: A2
+    meaning:
+      en: otherwise, or else
+      fa: وگرنه، در غیر این صورت
+    definition: "wenn nicht: Beeil dich, … kommen wir zu spät."
+    example:
+      de: Nimm einen Schirm mit, sonst wirst du nass.
+      en: Take an umbrella, otherwise you'll get wet.
+      fa: چتر با خودت ببر، وگرنه خیس می‌شوی.
+    alsoAccepted: [andernfalls, ansonsten]
+
   - word: doch
+    class: particle
+    level: A2
+    meaning:
+      en: yes (to contradict a negative question)
+      fa: چرا (در پاسخ مثبت به پرسش منفی)
+    definition: "ja, als Antwort auf eine Frage mit „nicht“ oder „kein“: Kommst du nicht mit? – …, ich komme!"
+    example:
+      de: Hast du keinen Hunger? – Doch, ich habe großen Hunger.
+      en: Aren't you hungry? – Yes, I'm very hungry.
+      fa: گرسنه نیستی؟ – چرا، خیلی گرسنه‌ام.
+    tooCloseTo: [mal]
+
   - word: mal
+    class: particle
+    level: A2
+    meaning:
+      en: just (makes a request softer, as in "Just listen!")
+      fa: یک لحظه، یک (برای نرم‌تر کردن خواهش)
+    definition: "macht eine Bitte freundlicher und lockerer: Komm bitte … her!"
+    example:
+      de: Kannst du mir mal helfen?
+      en: Can you give me a hand for a moment?
+      fa: می‌توانی یک لحظه کمکم کنی؟
+    alsoAccepted: [einmal]
+    tooCloseTo: [doch]
+
   - word: sogar
+    class: adverb
+    level: A2
+    meaning:
+      en: even (more than you would expect)
+      fa: حتی
+    definition: "und das ist mehr, als man denkt: Er spricht fünf Sprachen, … Chinesisch."
+    example:
+      de: Im Winter schwimmt mein Opa sogar im See.
+      en: My grandpa even swims in the lake in winter.
+      fa: پدربزرگم در زمستان حتی در دریاچه شنا می‌کند.
+    alsoAccepted: [selbst]
+
   - word: eigentlich
+    class: adverb
+    level: A2
+    meaning:
+      en: actually (what was really meant or planned)
+      fa: در اصل، راستش
+    definition: "so, wie es geplant war oder wirklich ist: … wollte ich heute joggen, aber es regnet."
+    example:
+      de: Eigentlich wollte ich heute joggen, aber es regnet.
+      en: I actually wanted to go jogging today, but it's raining.
+      fa: در اصل می‌خواستم امروز بدوم، اما باران می‌بارد.
+
   - word: außer
+    class: preposition
+    level: A2
+    meaning:
+      en: except, apart from
+      fa: به جز، غیر از
+    definition: "ohne diese eine Person oder Sache: Alle kommen, … Peter."
+    example:
+      de: Außer mir waren alle schon da.
+      en: Apart from me, everyone was already there.
+      fa: به جز من، همه آنجا بودند.
+    alsoAccepted: [bis auf, abgesehen von, ausgenommen]
+
   - word: wegen
+    class: preposition
+    level: A2
+    meaning:
+      en: because of
+      fa: به خاطر، به دلیل
+    definition: "nennt den Grund, mit einem Nomen: Das Spiel fällt … des Regens aus."
+    example:
+      de: Wegen des Streiks fährt heute kein Zug.
+      en: Because of the strike there are no trains today.
+      fa: به خاطر اعتصاب، امروز هیچ قطاری حرکت نمی‌کند.
+    alsoAccepted: [aufgrund, infolge]
+
   - word: anders
+    class: adverb
+    level: A2
+    meaning:
+      en: differently, in another way
+      fa: جور دیگر، به شکل دیگری
+    definition: nicht so, sondern auf eine andere Art
+    example:
+      de: In Österreich sagt man das anders.
+      en: In Austria they say that differently.
+      fa: در اتریش این را جور دیگری می‌گویند.
+    tooCloseTo: [verschieden]
+
   - word: selbst
+    class: pronoun
+    level: A2
+    meaning:
+      en: myself, yourself … (in person, without help)
+      fa: خود (خودم، خودت …، بدون کمک دیگران)
+    definition: "ohne Hilfe von einer anderen Person: Das habe ich ganz allein … gemacht."
+    example:
+      de: Hast du den Kuchen selbst gebacken?
+      en: Did you bake the cake yourself?
+      fa: این کیک را خودت پختی؟
+    alsoAccepted: [selber]
+    tooCloseTo: [sogar, eigen]
+
   - word: eigen
+    class: adjective
+    level: A2
+    meaning:
+      en: own (belonging to oneself)
+      fa: شخصی، مال خود
+    definition: so, dass es nur dieser einen Person gehört und nicht anderen
+    example:
+      de: Meine Tochter möchte ein eigenes Zimmer.
+      en: My daughter would like her own room.
+      fa: دخترم اتاق شخصی می‌خواهد.
+    alsoAccepted: [eigene, eigenes, eigener]
+    tooCloseTo: [selbst]
+
   - word: einzeln
+    class: adjective
+    level: A2
+    meaning:
+      en: one by one, individually (not together)
+      fa: تک‌تک، جداجدا
+    definition: nicht zusammen mit den anderen, sondern jeder für sich allein
+    example:
+      de: Die Schüler kommen einzeln ins Zimmer.
+      en: The pupils come into the room one by one.
+      fa: دانش‌آموزان تک‌تک وارد اتاق می‌شوند.
+
   - word: verschieden
+    class: adjective
+    level: A2
+    meaning:
+      en: different, various
+      fa: گوناگون، مختلف
+    definition: nicht gleich, sondern von mehreren Arten
+    example:
+      de: In der Bäckerei gibt es verschiedene Brötchen.
+      en: There are various kinds of rolls at the bakery.
+      fa: در نانوایی نان‌های گوناگونی هست.
+    alsoAccepted: [unterschiedlich, verschiedene, unterschiedliche, diverse]
+    tooCloseTo: [anders]
+
   - word: her
+    class: adverb
+    level: A2
+    meaning:
+      en: (to) here, towards the speaker (as in "Come here!")
+      fa: به این سو، به طرف گوینده
+    definition: "zu mir, zu dem Ort, wo ich bin: Komm …!"
+    example:
+      de: Komm bitte mal her!
+      en: Come here for a moment, please!
+      fa: لطفاً یک لحظه بیا اینجا!
+    alsoAccepted: [hierher]
+    tooCloseTo: [hin]
+
   - word: hin
+    class: adverb
+    level: A2
+    meaning:
+      en: there, away from the speaker (as in "Go there!")
+      fa: به آن سو، دور از گوینده
+    definition: "von mir weg, zu einem anderen Ort: Das Konzert ist heute. Gehst du …?"
+    example:
+      de: Das Konzert ist am Samstag. Gehst du hin?
+      en: The concert is on Saturday. Are you going?
+      fa: کنسرت شنبه است. تو هم می‌روی؟
+    alsoAccepted: [dahin, dorthin]
+    tooCloseTo: [her]
+
   - word: heraus
+    class: adverb
+    level: A2
+    meaning:
+      en: out (from inside, towards the speaker)
+      fa: بیرون (از درون به سوی گوینده)
+    definition: "von drinnen nach draußen, zu mir: Komm aus dem Wasser …!"
+    example:
+      de: Er holt sein Handy aus der Tasche heraus.
+      en: He takes his phone out of his bag.
+      fa: تلفن همراهش را از کیفش بیرون می‌آورد.
+    tooCloseTo: [herein]
+
   - word: herein
+    class: adverb
+    level: A2
+    meaning:
+      en: in (from outside, towards the speaker, as in "Come in!")
+      fa: تو، داخل (از بیرون به سوی گوینده)
+    definition: "von draußen nach drinnen, zu mir: Kommen Sie doch …!"
+    example:
+      de: Kommen Sie doch herein!
+      en: Do come in!
+      fa: بفرمایید داخل!
+    tooCloseTo: [heraus]
+
   - word: dabei
+    class: adverb
+    level: A2
+    meaning:
+      en: with you, on you (to have something with you)
+      fa: همراه (با خود)
+    definition: "so, dass man es bei sich hat: Hast du deinen Ausweis …?"
+    example:
+      de: Ich habe leider kein Geld dabei.
+      en: Unfortunately I don't have any money on me.
+      fa: متأسفانه پولی همراهم نیست.
+
   - word: genau
+    class: adjective
+    level: A2
+    meaning:
+      en: exact, exactly
+      fa: دقیق، دقیقاً
+    definition: "ganz richtig, ohne Fehler: Meine Uhr geht sehr …"
+    example:
+      de: Weißt du die genaue Adresse?
+      en: Do you know the exact address?
+      fa: نشانی دقیق را می‌دانی؟
+    alsoAccepted: [exakt, genaue, exakte]
+
   - word: fast
+    class: adverb
+    level: A2
+    meaning:
+      en: almost, nearly
+      fa: تقریباً (هنوز نه کاملاً)
+    definition: "nicht ganz, aber nur ein bisschen weniger: Das Glas ist … voll."
+    example:
+      de: Ich bin fast fertig.
+      en: I'm almost done.
+      fa: تقریباً کارم تمام شده است.
+    alsoAccepted: [beinahe, nahezu]
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; 150, then 102 questions)
+    date: 2026-11-28
+    questions:
+      w1kudkvh-meaning-en: f8fe15a7
+      w1kudkvh-meaning-fa: be69f143
+      w1kudkvh-meaning-de: 131d5a68
+      w1kudkvh-word-en: 5c24579b
+      w1kudkvh-word-fa: 5c85c2e0
+      w1kudkvh-word-de: "604971e8"
+      w14a0ugi-meaning-en: d97f961f
+      w14a0ugi-meaning-fa: ec738913
+      w14a0ugi-meaning-de: d40e0dfb
+      w14a0ugi-word-en: ead63b48
+      w14a0ugi-word-fa: b99e44be
+      w14a0ugi-word-de: 98a364b6
+      w03hd9p4-meaning-en: 71a3fc82
+      w03hd9p4-meaning-fa: 5f2f3841
+      w03hd9p4-meaning-de: e98699f1
+      w03hd9p4-word-en: 533362a9
+      w03hd9p4-word-fa: 8d988f7c
+      w03hd9p4-word-de: 4bfc4bb5
+      w0yaz3yo-meaning-en: a7020bfb
+      w0yaz3yo-meaning-fa: bb33b7b5
+      w0yaz3yo-meaning-de: 5490a266
+      w0yaz3yo-word-en: c0ae6877
+      w0yaz3yo-word-fa: eb2f7c36
+      w0yaz3yo-word-de: f9d45151
+      w14tsd1f-meaning-en: cdb7129b
+      w14tsd1f-meaning-fa: 08fef660
+      w14tsd1f-meaning-de: f5695a9d
+      w14tsd1f-word-en: 2f6054bd
+      w14tsd1f-word-fa: 2d7a9fc0
+      w14tsd1f-word-de: 12d5cf98
+      w1t7ur15-meaning-en: a7e8ae57
+      w1t7ur15-meaning-fa: 9f595554
+      w1t7ur15-meaning-de: ea2286dc
+      w1t7ur15-word-en: a2ae3b92
+      w1t7ur15-word-fa: 74c42ab2
+      w1t7ur15-word-de: 224ef511
+      w0d4y31y-meaning-en: "392e2923"
+      w0d4y31y-meaning-fa: 14e6b80c
+      w0d4y31y-meaning-de: 6af15f91
+      w0d4y31y-word-en: 2d5d413b
+      w0d4y31y-word-fa: 862b449f
+      w0d4y31y-word-de: 58a058ea
+      w0ohqmrp-meaning-en: 30f4534b
+      w0ohqmrp-meaning-fa: 7f4d17a5
+      w0ohqmrp-meaning-de: 233fab9d
+      w0ohqmrp-word-en: f5f4fcc6
+      w0ohqmrp-word-fa: e81da8ac
+      w0ohqmrp-word-de: 63ceb954
+      w0m49pls-meaning-en: e9c47b37
+      w0m49pls-meaning-fa: 4d585749
+      w0m49pls-meaning-de: a5fc2cbd
+      w0wu2xzl-meaning-en: 88b5b644
+      w0wu2xzl-meaning-fa: 4ba3f9ea
+      w0wu2xzl-meaning-de: b5a69726
+      w0wu2xzl-word-en: 75c4caab
+      w0wu2xzl-word-fa: 5aee9a8d
+      w0wu2xzl-word-de: bc79618d
+      w1gkn7wo-meaning-en: e24c1b50
+      w1gkn7wo-meaning-fa: d4e7978b
+      w1gkn7wo-meaning-de: b8be9fad
+      w1hyrpch-meaning-en: 5795ca52
+      w1hyrpch-meaning-fa: 62fa748b
+      w1hyrpch-meaning-de: 72aa4b00
+      w1hyrpch-word-en: 145fe252
+      w1hyrpch-word-fa: 8aa1ed07
+      w1hyrpch-word-de: 9982e0e2
+      w0xjk3h0-meaning-en: e1548bc1
+      w0xjk3h0-meaning-fa: 77334c85
+      w0xjk3h0-meaning-de: b0f0f906
+      w0xjk3h0-word-en: eff551ac
+      w0xjk3h0-word-fa: 79e3190f
+      w0xjk3h0-word-de: 248518ef
+      w1mhxig4-meaning-en: 405a47d9
+      w1mhxig4-meaning-fa: 11edc506
+      w1mhxig4-meaning-de: 0006937e
+      w1mhxig4-word-en: a8c2df81
+      w1mhxig4-word-fa: 3f2beaaa
+      w1mhxig4-word-de: 4acd0636
+      w1iumsj0-meaning-en: d77faf7c
+      w1iumsj0-meaning-fa: e77ecec8
+      w1iumsj0-meaning-de: 7be671b0
+      w1iumsj0-word-en: 4204c2e1
+      w1iumsj0-word-fa: 0e81c7cb
+      w1iumsj0-word-de: 43a05d73
+      w0ag5guq-meaning-en: "26023355"
+      w0ag5guq-meaning-fa: 6d1906e8
+      w0ag5guq-meaning-de: c4a085f0
+      w0ag5guq-word-en: e1be51eb
+      w0ag5guq-word-fa: bbadf7d4
+      w0ag5guq-word-de: 02c87078
+      w0lk774p-meaning-en: 6cbee734
+      w0lk774p-meaning-fa: 3f21d891
+      w0lk774p-meaning-de: 9d3d947b
+      w0lk774p-word-en: 1f4adef4
+      w0lk774p-word-fa: 5e0cb749
+      w0lk774p-word-de: 96403df3
+      w1bayrxw-meaning-en: 1020ba65
+      w1bayrxw-meaning-fa: 6d968af1
+      w1bayrxw-meaning-de: 974564fd
+      w1bayrxw-word-en: fa202ac1
+      w1bayrxw-word-fa: f44d4c23
+      w1bayrxw-word-de: 3f77705c
+      w1e841l7-meaning-en: 9bd2b567
+      w1e841l7-meaning-fa: 4428b8de
+      w1e841l7-meaning-de: 4368a825
+      w1e841l7-word-en: "03272992"
+      w1e841l7-word-fa: 839e142b
+      w1e841l7-word-de: f0f4a4a4
+      w0l1zcml-meaning-en: 36f4c1bc
+      w0l1zcml-meaning-fa: dc9b4729
+      w0l1zcml-meaning-de: b29d14ce
+      w0l1zcml-word-en: c2f6643e
+      w0l1zcml-word-fa: fdf1e15d
+      w0l1zcml-word-de: 469aa5d3
+      w1iyirsc-meaning-en: d10ecaf6
+      w1iyirsc-meaning-fa: 799f34d9
+      w1iyirsc-meaning-de: d2f50030
+      w0tzlu2u-meaning-en: d30bf08a
+      w0tzlu2u-meaning-fa: 1e6b618a
+      w0tzlu2u-meaning-de: 0232d98c
+      w0pnlxej-meaning-en: f87f94ed
+      w0pnlxej-meaning-fa: cdf553b0
+      w0pnlxej-meaning-de: 014204a1
+      w0pnlxej-word-en: 4d911bcf
+      w0pnlxej-word-fa: a135df1b
+      w0pnlxej-word-de: 263b532b
+      w1bpviid-meaning-en: 2b57d873
+      w1bpviid-meaning-fa: 28be0daf
+      w1bpviid-meaning-de: 815a50b9
+      w1bpviid-word-en: 55bd15f6
+      w1bpviid-word-fa: ea98253a
+      w1bpviid-word-de: 11ecfe75
+      w1k2639i-meaning-en: 476dfd66
+      w1k2639i-meaning-fa: 1845236c
+      w1k2639i-meaning-de: ee7fbc6b
+      w1k2639i-word-en: bd396fcf
+      w1k2639i-word-fa: 8b0b91a0
+      w1k2639i-word-de: b9c499f1
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 12 questions changed by the alsoAccepted audit, then 7 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0m49pls-word-en: 7fd79b3f
+      w0m49pls-word-fa: c295b6dc
+      w0m49pls-word-de: 764c6719
+      w1gkn7wo-word-en: a4d3a59d
+      w1gkn7wo-word-fa: b92e958e
+      w1gkn7wo-word-de: 57d06a81
+      w1iyirsc-word-en: f40c04fa
+      w1iyirsc-word-fa: 509e7bdd
+      w1iyirsc-word-de: 493c47cc
+      w0tzlu2u-word-en: d545450a
+      w0tzlu2u-word-fa: 9188f780
+      w0tzlu2u-word-de: 152ca5c0

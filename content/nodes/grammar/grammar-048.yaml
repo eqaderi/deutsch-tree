@@ -4,10 +4,330 @@ kind: grammar
 level: B1
 chapter: b1-passive
 order: 1
-status: coming-soon
+status: published
 recogniseOnly: false
 prerequisites: [grammar-019, grammar-047]
 title:
   en: "*Passiv Präteritum*"
   fa: "مجهول در گذشتهٔ ساده (*Passiv Präteritum*)"
   de: "Passiv Präteritum"
+
+explanations:
+  en:
+    rule: >
+      The *Passiv Präteritum* tells what was done in the past: *Das Rathaus
+      wurde 1890 gebaut.* (The town hall was built in 1890.) It is the
+      *Passiv Präsens* with *werden* in the *Präteritum*: *wurde* in position
+      2 and the *Partizip II* at the end. The forms are *ich wurde*, *du
+      wurdest*, *er* / *sie* / *es wurde* (with no *-t*), *wir wurden*, *ihr
+      wurdet*, *sie* / *Sie wurden*; *wurde* agrees with the subject, as
+      *wird* does: *Die Briefe wurden verschickt.* To name the person who did
+      it, use *von* + *Dativ*: *Das Haus wurde von meinem Großvater gebaut.*
+      This form is the usual one in writing: in news, reports and stories
+      about the past.
+  fa:
+    rule: >
+      مجهول در گذشتهٔ ساده (*Passiv Präteritum*) می‌گوید در گذشته چه کاری
+      انجام شد: *Das Rathaus wurde 1890 gebaut.* (ساختمان شهرداری در سال
+      ۱۸۹۰ ساخته شد.) این همان مجهول در زمان حال است، با این تفاوت که
+      *werden* در گذشتهٔ ساده می‌آید: *wurde* در جایگاه دوم و صفت مفعولی
+      (*Partizip II*) در پایان جمله. صورت‌های آن این‌هاست: *ich wurde*، *du
+      wurdest*، *er/sie/es wurde* (بدون *-t*)، *wir wurden*، *ihr wurdet*،
+      *sie/Sie wurden*. *wurde* نیز مانند *wird* با فاعل مطابقت می‌کند:
+      *Die Briefe wurden verschickt.* برای نام بردن از کسی که کار را انجام
+      داد، *von* + حالت *Dativ* (حالت مفعول باواسطه) به کار می‌رود: *Das Haus
+      wurde von meinem Großvater gebaut.* این صورت در نوشتار رایج است: در
+      خبر، گزارش و روایت رویدادهای گذشته.
+  de:
+    rule: >
+      Das Passiv Präteritum sagt, was in der Vergangenheit gemacht wurde:
+      *Das Rathaus wurde 1890 gebaut.* Man bildet es wie das Passiv Präsens,
+      aber mit *werden* im Präteritum: *wurde* auf Position 2 und das
+      Partizip II am Ende. Die Formen sind *ich wurde*, *du wurdest*,
+      *er/sie/es wurde* (ohne *-t*), *wir wurden*, *ihr wurdet*, *sie/Sie
+      wurden*. *Wurde* passt zum Subjekt: *Die Briefe wurden verschickt.* Die
+      Person nennt man mit *von* + Dativ: *Das Haus wurde von meinem
+      Großvater gebaut.* Man benutzt diese Form vor allem beim Schreiben: in
+      Nachrichten, Berichten und Geschichten.
+
+# The forms of werden in the Präteritum, each with a whole passive sentence,
+# so the agreement of wurde with the subject shows in every row.
+table:
+  columns:
+    - { en: Person, fa: شخص, de: Person }
+    - { en: "*werden* in the *Präteritum*", fa: "*werden* در گذشتهٔ ساده", de: "*werden* im Präteritum" }
+    - { en: Example, fa: مثال, de: Beispiel }
+  rows:
+    - [ich, wurde, Ich wurde vom Lärm geweckt.]
+    - [du, wurdest, Du wurdest im Büro gesucht.]
+    - [er / sie / es, wurde, Das Rathaus wurde 1890 gebaut.]
+    - [wir, wurden, Wir wurden sehr freundlich empfangen.]
+    - [ihr, wurdet, Ihr wurdet zum Essen eingeladen.]
+    - [sie / Sie, wurden, Die Briefe wurden gestern verschickt.]
+
+examples:
+  - de: Das Rathaus wurde 1890 gebaut.
+    en: The town hall was built in 1890.
+    fa: ساختمان شهرداری در سال ۱۸۹۰ ساخته شد.
+  - de: Frau Keller wurde zur Bürgermeisterin gewählt.
+    en: Ms Keller was elected mayor.
+    fa: خانم کلر به‌عنوان شهردار انتخاب شد.
+  - de: Die Briefe wurden gestern verschickt.
+    en: The letters were sent yesterday.
+    fa: نامه‌ها دیروز فرستاده شدند.
+  - de: Ich wurde heute Nacht vom Lärm geweckt.
+    en: I was woken by the noise last night.
+    fa: دیشب سروصدا بیدارم کرد.
+  - de: Das Konzert wurde wegen des Regens abgesagt.
+    en: The concert was cancelled because of the rain.
+    fa: کنسرت به خاطر باران لغو شد.
+  - de: Das Haus wurde von meinem Großvater gebaut.
+    en: The house was built by my grandfather.
+    fa: این خانه را پدربزرگم ساخت.
+  - de: Wann wurde die Brücke gebaut?
+    en: When was the bridge built?
+    fa: این پل کی ساخته شد؟
+  - de: Wir wurden sehr freundlich empfangen.
+    en: We were welcomed very warmly.
+    fa: از ما بسیار گرم استقبال کردند.
+
+mistakes:
+  - wrong: Das Rathaus wurde 1890 bauen.
+    right: Das Rathaus wurde 1890 gebaut.
+    why:
+      en: "The passive needs the *Partizip II* at the end: *gebaut*, not the infinitive."
+      fa: "در مجهول صفت مفعولی (*Partizip II*) در پایان جمله می‌آید: *gebaut*، نه مصدر."
+      de: "Im Passiv steht das Partizip II am Ende: *gebaut*, nicht der Infinitiv."
+  - wrong: Die Briefe wurde gestern verschickt.
+    right: Die Briefe wurden gestern verschickt.
+    why:
+      en: "*Die Briefe* is plural, so *wurde* is plural too: *wurden*."
+      fa: "*die Briefe* جمع است، پس *wurde* نیز جمع می‌آید: *wurden*."
+      de: "*Die Briefe* ist Plural. Darum steht *wurden*."
+  - wrong: Das Auto wird gestern repariert.
+    right: Das Auto wurde gestern repariert.
+    why:
+      en: "*Gestern* is in the past, so *werden* is in the *Präteritum*: *wurde*."
+      fa: "*gestern* به گذشته اشاره دارد، پس *werden* در گذشتهٔ ساده می‌آید: *wurde*."
+      de: "*Gestern* ist Vergangenheit. Darum steht *werden* im Präteritum: *wurde*."
+  - wrong: Das Haus wurde von mein Großvater gebaut.
+    right: Das Haus wurde von meinem Großvater gebaut.
+    why:
+      en: "*Von* takes the *Dativ*: *mein Großvater* becomes *meinem Großvater*."
+      fa: "*von* با حالت *Dativ* می‌آید: *mein Großvater* می‌شود *meinem Großvater*."
+      de: "Nach *von* steht der Dativ: *meinem Großvater*."
+
+questions:
+  - id: gap-1
+    type: gap-fill
+    prompt: Die Brücke ___ 1965 gebaut.
+    options: [wurden, wurde, wurdest]
+    answer: wurde
+    explanation:
+      en: "*Die Brücke* is singular, so the form is *wurde*."
+      fa: "*die Brücke* مفرد است، پس صورت درست *wurde* است."
+      de: "*Die Brücke* ist Singular. Darum heißt es *wurde*."
+  - id: gap-2
+    type: gap-fill
+    prompt: Die Gäste ___ am Bahnhof abgeholt.
+    options: [wurden, wurde, wurdet]
+    answer: wurden
+    explanation:
+      en: "*Die Gäste* is plural, so the form is *wurden*."
+      fa: "*die Gäste* جمع است، پس صورت درست *wurden* است."
+      de: "*Die Gäste* ist Plural. Darum heißt es *wurden*."
+  - id: gap-3
+    type: gap-fill
+    prompt: Das Paket wurde gestern ___.
+    options: [abholen, abgeholt, abholt]
+    answer: abgeholt
+    explanation:
+      en: "The passive takes the *Partizip II*: *abgeholt*, with *-ge-* after the prefix."
+      fa: "مجهول با صفت مفعولی ساخته می‌شود: *abgeholt*، با *-ge-* پس از پیشوند."
+      de: "Im Passiv steht das Partizip II: *abgeholt*, mit *-ge-* nach der Vorsilbe."
+  - id: gap-4
+    type: gap-fill
+    prompt: Gestern ___ das Auto repariert.
+    options: [wird, werden, wurde]
+    answer: wurde
+    explanation:
+      en: "*Gestern* is in the past, so *werden* is in the *Präteritum*: *wurde*."
+      fa: "*gestern* به گذشته اشاره دارد، پس *werden* در گذشتهٔ ساده می‌آید: *wurde*."
+      de: "*Gestern* ist Vergangenheit. Darum steht *wurde*."
+  - id: gap-5
+    type: gap-fill
+    prompt: Ihr ___ alle zur Hochzeit eingeladen.
+    options: [wurdet, wurden, wurdest]
+    answer: wurdet
+    explanation:
+      en: "With *ihr* the form is *wurdet*."
+      fa: "با *ihr* صورت درست *wurdet* است."
+      de: "Mit *ihr* heißt es *wurdet*."
+  - id: choice-1
+    type: multiple-choice
+    prompt: Man renovierte das Museum.
+    options:
+      - Das Museum wurde renoviert.
+      - Das Museum wird renoviert.
+      - Das Museum renovierte.
+    answer: Das Museum wurde renoviert.
+    explanation:
+      en: "*Renovierte* is in the past, so the passive is *wurde* + *Partizip II*."
+      fa: "*renovierte* در گذشتهٔ ساده است، پس مجهول آن *wurde* + صفت مفعولی است."
+      de: "*Renovierte* ist Präteritum. Das Passiv ist *wurde* + Partizip II."
+  - id: choice-2
+    type: multiple-choice
+    prompt: Das Bild wurde von einer jungen Künstlerin gemalt.
+    options:
+      - Das Bild zeigt eine junge Künstlerin.
+      - Eine junge Künstlerin malte das Bild.
+      - Eine junge Künstlerin kaufte das Bild.
+    answer: Eine junge Künstlerin malte das Bild.
+    explanation:
+      en: "*Von einer jungen Künstlerin* names the person who did it: she painted the picture."
+      fa: "*von einer jungen Künstlerin* کسی را نام می‌برد که کار را انجام داد: آن هنرمند جوان تابلو را کشید."
+      de: "*Von einer jungen Künstlerin* nennt die Person: Sie malte das Bild."
+  - id: choice-3
+    type: multiple-choice
+    prompt: Der Dieb ___ gestern von der Polizei gefunden.
+    options: [hat, ist, wurde]
+    answer: wurde
+    explanation:
+      en: "The passive is formed with *werden*; in the past it is *wurde*."
+      fa: "مجهول با *werden* ساخته می‌شود و در گذشتهٔ ساده *wurde* است."
+      de: "Das Passiv bildet man mit *werden*, im Präteritum mit *wurde*."
+  - id: true-1
+    type: true-false
+    prompt: Die Fenster wurden letzte Woche geputzt.
+    answer: true
+    explanation:
+      en: "Plural subject, *wurden*, *Partizip II* at the end. The sentence is correct."
+      fa: "فاعل جمع، *wurden*، و صفت مفعولی در پایان جمله. جمله درست است."
+      de: "Subjekt im Plural, *wurden*, Partizip II am Ende. Der Satz ist richtig."
+  - id: true-2
+    type: true-false
+    prompt: Das Konzert wurde wegen des Regens absagen.
+    answer: false
+    explanation:
+      en: "The passive needs the *Partizip II*: *Das Konzert wurde wegen des Regens abgesagt.*"
+      fa: "مجهول صفت مفعولی می‌خواهد: *Das Konzert wurde wegen des Regens abgesagt.*"
+      de: "Im Passiv steht das Partizip II: *Das Konzert wurde wegen des Regens abgesagt.*"
+  - id: true-3
+    type: true-false
+    prompt: Ich wurde um sechs Uhr geweckt.
+    answer: true
+    explanation:
+      en: "With *ich* the form is *wurde*, with no *-t*. The sentence is correct."
+      fa: "با *ich* صورت درست *wurde* است، بدون *-t*. جمله درست است."
+      de: "Mit *ich* heißt es *wurde*, ohne *-t*. Der Satz ist richtig."
+  - id: true-4
+    type: true-false
+    prompt: Die Kinder wurde gestern von ihrem Opa abgeholt.
+    answer: false
+    explanation:
+      en: "*Die Kinder* is plural: *Die Kinder wurden gestern von ihrem Opa abgeholt.*"
+      fa: "*die Kinder* جمع است: *Die Kinder wurden gestern von ihrem Opa abgeholt.*"
+      de: "*Die Kinder* ist Plural: *Die Kinder wurden gestern von ihrem Opa abgeholt.*"
+  - id: typed-gap-1
+    type: typed-gap-fill
+    prompt: Die Straßen ___ (werden) letzte Nacht gesperrt.
+    answers: [wurden]
+    explanation:
+      en: "*Die Straßen* is plural and the time is past: *wurden*."
+      fa: "*die Straßen* جمع است و زمان گذشته: *wurden*."
+      de: "*Die Straßen* ist Plural, und es ist Vergangenheit: *wurden*."
+  - id: typed-gap-2
+    type: typed-gap-fill
+    prompt: Du ___ (werden) gestern im Büro gesucht.
+    answers: [wurdest]
+    explanation:
+      en: "With *du* the *Präteritum* of *werden* is *wurdest*."
+      fa: "با *du* گذشتهٔ سادهٔ *werden* می‌شود *wurdest*."
+      de: "Mit *du* heißt das Präteritum von *werden* *wurdest*."
+  - id: typed-gap-3
+    type: typed-gap-fill
+    prompt: Das Fahrrad wurde gestern ___ (reparieren).
+    answers: [repariert]
+    explanation:
+      en: "The *Partizip II* of *reparieren* is *repariert*, without *ge-*."
+      fa: "صفت مفعولی *reparieren* می‌شود *repariert*، بدون *ge-*."
+      de: "Das Partizip II von *reparieren* ist *repariert*, ohne *ge-*."
+  - id: typed-gap-4
+    type: typed-gap-fill
+    prompt: Der Brief wurde schon letzte Woche ___ (schreiben).
+    answers: [geschrieben]
+    explanation:
+      en: "The *Partizip II* of *schreiben* is *geschrieben*."
+      fa: "صفت مفعولی *schreiben* می‌شود *geschrieben*."
+      de: "Das Partizip II von *schreiben* ist *geschrieben*."
+  - id: typed-1
+    type: typed-answer
+    prompt: "Passiv Präteritum: Das Auto wird repariert."
+    answers: [Das Auto wurde repariert.]
+    explanation:
+      en: "Only *werden* changes: *wird* becomes *wurde*; the *Partizip II* stays."
+      fa: "فقط *werden* تغییر می‌کند: *wird* می‌شود *wurde*؛ صفت مفعولی همان می‌ماند."
+      de: "Nur *werden* ändert sich: aus *wird* wird *wurde*. Das Partizip II bleibt."
+  - id: error-1
+    type: find-error
+    prompt: Die Briefe wurde gestern verschickt.
+    answer: wurde
+    explanation:
+      en: "*Die Briefe* is plural: *Die Briefe wurden gestern verschickt.*"
+      fa: "*die Briefe* جمع است: *Die Briefe wurden gestern verschickt.*"
+      de: "*Die Briefe* ist Plural: *Die Briefe wurden gestern verschickt.*"
+  - id: error-2
+    type: find-error
+    prompt: Das Haus wurde von mein Onkel verkauft.
+    answer: mein
+    explanation:
+      en: "*Von* takes the *Dativ*: *Das Haus wurde von meinem Onkel verkauft.*"
+      fa: "*von* با حالت *Dativ* می‌آید: *Das Haus wurde von meinem Onkel verkauft.*"
+      de: "Nach *von* steht der Dativ: *Das Haus wurde von meinem Onkel verkauft.*"
+  - id: order-1
+    type: word-order
+    answers:
+      - [wann, wurde, die Brücke, gebaut]
+    end: "?"
+    explanation:
+      en: "*Wurde* comes after the question word, the *Partizip II* at the end."
+      fa: "*wurde* پس از واژهٔ پرسشی می‌آید و صفت مفعولی در پایان جمله."
+      de: "*Wurde* steht nach dem Fragewort, das Partizip II am Ende."
+  - id: match-1
+    type: matching
+    answer:
+      - [ich, wurde]
+      - [du, wurdest]
+      - [wir, wurden]
+      - [ihr, wurdet]
+    explanation:
+      en: "The *Präteritum* of *werden*: *ich wurde*, *du wurdest*, *wir wurden*, *ihr wurdet*."
+      fa: "گذشتهٔ سادهٔ *werden*: *ich wurde*، *du wurdest*، *wir wurden*، *ihr wurdet*."
+      de: "Das Präteritum von *werden*: *ich wurde*, *du wurdest*, *wir wurden*, *ihr wurdet*."
+
+review:
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
+      on the review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 6f85b62e
+      gap-2: 25b6c058
+      gap-3: 4fe3894e
+      gap-4: c96af3f0
+      gap-5: 57bc9b4b
+      choice-1: 01d70e96
+      choice-2: "16432871"
+      choice-3: 23fc3806
+      true-1: c20c5be2
+      true-2: 6b0fcba0
+      true-3: 1f44f517
+      true-4: 62236ea3
+      typed-gap-1: cdd2f1c1
+      typed-gap-2: 3ee4c0d5
+      typed-gap-3: 91929c6e
+      typed-gap-4: a7776e36
+      typed-1: 53f3fdc1
+      error-1: 503fa027
+      error-2: bd96e0c3
+      order-1: 340b92f9
+      match-1: 0bfc5e29

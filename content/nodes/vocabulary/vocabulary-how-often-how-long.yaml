@@ -1,39 +1,516 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# A definition in simple German shows the word's place in a sentence with "…", since a small
+# word is hard to say in other words. Words that overlap (dauernd, ständig; gewöhnlich,
+# normalerweise; wochentags, werktags; noch mal, nochmals) each have one sharpened sense,
+# accept each other and are never offered as a wrong meaning of each other.
 id: vocabulary-how-often-how-long
 kind: vocabulary
 level: B1
 chapter: b1-words-time-amounts
 order: 2
-status: coming-soon
+status: published
 title:
   en: "How often and how long"
   fa: "چند وقت یک‌بار و چه مدت"
   de: "Wie oft und wie lange"
+attemptSize: 15
 words:
   - word: jedes Mal
+    class: phrase
+    level: B1
+    meaning:
+      en: every time
+      fa: هر بار
+    definition: "immer, wenn etwas passiert: …, wenn ich sie anrufe, ist sie nicht zu Hause."
+    example:
+      de: Jedes Mal, wenn ich koche, klingelt das Telefon.
+      en: Every time I cook, the phone rings.
+      fa: هر بار که آشپزی می‌کنم، تلفن زنگ می‌زند.
+
   - word: jederzeit
+    class: adverb
+    level: B1
+    meaning:
+      en: at any time
+      fa: هر وقت، در هر زمان
+    definition: "zu jeder Zeit, wann man will: Sie können mich … anrufen."
+    example:
+      de: Bei Fragen können Sie mich jederzeit anrufen.
+      en: If you have questions, you can call me at any time.
+      fa: اگر پرسشی داشتید، هر وقت خواستید می‌توانید به من زنگ بزنید.
+
   - word: endgültig
+    class: adjective
+    level: B1
+    meaning:
+      en: final, for good (it will not change)
+      fa: قطعی، برای همیشه (دیگر تغییر نمی‌کند)
+    definition: "so, dass es sich nicht mehr ändert: Die Entscheidung ist …, wir ziehen nach Wien."
+    example:
+      de: Nach langem Überlegen hat sie sich endgültig gegen das Angebot entschieden.
+      en: After thinking it over for a long time, she has turned the offer down for good.
+      fa: او پس از مدت‌ها فکر کردن، سرانجام به‌طور قطعی پیشنهاد را رد کرد.
+    alsoAccepted: [definitiv]
+
   - word: vorläufig
+    class: adjective
+    level: B1
+    meaning:
+      en: provisional, for the time being
+      fa: موقت، فعلاً
+    definition: "nur für die erste Zeit; später kann es anders werden: Ich wohne … bei meinem Bruder."
+    example:
+      de: Ich wohne vorläufig bei meinem Bruder, bis ich eine Wohnung finde.
+      en: For the time being I'm living at my brother's until I find a flat.
+      fa: فعلاً تا وقتی آپارتمانی پیدا کنم، پیش برادرم زندگی می‌کنم.
+    alsoAccepted: [vorübergehend, provisorisch, erst einmal, vorerst, einstweilen, fürs Erste, zunächst, übergangsweise]
+
   - word: rechtzeitig
+    class: adjective
+    level: B1
+    meaning:
+      en: in time (early enough)
+      fa: به‌موقع (به اندازهٔ کافی زود)
+    definition: "früh genug, nicht zu spät: Wir sind … zum Zug gekommen."
+    example:
+      de: Zum Glück waren wir rechtzeitig am Flughafen.
+      en: Luckily we were at the airport in time.
+      fa: خوشبختانه به‌موقع در فرودگاه بودیم.
+
   - word: spätestens
+    class: adverb
+    level: B1
+    meaning:
+      en: at the latest
+      fa: حداکثر تا، نه دیرتر از
+    definition: "nicht später als: Bitte schicken Sie das Formular … am Freitag."
+    example:
+      de: Ich bin spätestens um acht Uhr zu Hause.
+      en: I'll be home by eight o'clock at the latest.
+      fa: حداکثر تا ساعت هشت خانه هستم.
+
   - word: gleichzeitig
+    class: adjective
+    level: B1
+    meaning:
+      en: at the same time, simultaneous
+      fa: هم‌زمان
+    definition: "zur gleichen Zeit: Ich kann nicht … kochen und telefonieren."
+    example:
+      de: Alle Gäste sind gleichzeitig angekommen.
+      en: All the guests arrived at the same time.
+      fa: همهٔ مهمان‌ها هم‌زمان رسیدند.
+    alsoAccepted: [zugleich]
+
   - word: dauernd
+    class: adjective
+    level: B1
+    meaning:
+      en: all the time, non-stop (it gets on your nerves)
+      fa: مدام، یک‌ریز (طوری که آدم کلافه می‌شود)
+    definition: "immer wieder, ohne Pause, sodass es stört: Das Telefon klingelt …, ich kann nicht arbeiten."
+    example:
+      de: Mein Bruder fragt mich dauernd nach Geld.
+      en: My brother keeps asking me for money all the time.
+      fa: برادرم مدام از من پول می‌خواهد.
+    alsoAccepted: [ständig, andauernd, ununterbrochen, die ganze Zeit]
+    tooCloseTo: [ständig]
+
   - word: ständig
+    class: adjective
+    level: B1
+    meaning:
+      en: constantly, again and again
+      fa: پیوسته، همیشه و بارها
+    definition: "sehr oft, fast immer: Er kommt … zu spät."
+    example:
+      de: In diesem Sommer regnet es ständig.
+      en: It's raining constantly this summer.
+      fa: این تابستان پیوسته باران می‌بارد.
+    alsoAccepted: [dauernd, andauernd, immer wieder, die ganze Zeit]
+
   - word: häufig
+    class: adjective
+    level: B1
+    meaning:
+      en: frequent, often
+      fa: اغلب، بارها
+    definition: "oft, viele Male: Im Winter ist sie … erkältet."
+    example:
+      de: Auf dieser Straße gibt es häufig Unfälle.
+      en: There are often accidents on this road.
+      fa: در این خیابان اغلب تصادف رخ می‌دهد.
+    alsoAccepted: [oft, öfter]
+
   - word: selten
+    class: adjective
+    level: B1
+    meaning:
+      en: rare, seldom
+      fa: به‌ندرت، کم‌پیش‌آمده
+    definition: "nicht oft, nur wenige Male: Wir gehen nur … ins Kino."
+    example:
+      de: Meine Großeltern fahren nur selten in die Stadt.
+      en: My grandparents only rarely go into town.
+      fa: پدربزرگ و مادربزرگم فقط به‌ندرت به شهر می‌روند.
+
   - word: regelmäßig
+    class: adjective
+    level: B1
+    meaning:
+      en: regular, at fixed times
+      fa: منظم، مرتب (در زمان‌های ثابت)
+    definition: "immer wieder in den gleichen Abständen, zum Beispiel jeden Montag: Ich gehe … schwimmen."
+    example:
+      de: Sie sollten die Tabletten regelmäßig nehmen.
+      en: You should take the tablets regularly.
+      fa: باید قرص‌ها را به‌طور منظم بخورید.
+
   - word: gewöhnlich
+    class: adjective
+    level: B1
+    meaning:
+      en: usual, as a rule (what one does by habit)
+      fa: معمولاً، طبق عادت
+    definition: "so, wie man es meistens aus Gewohnheit macht: Ich stehe … um sechs Uhr auf."
+    example:
+      de: Am Sonntag frühstücken wir gewöhnlich lange.
+      en: On Sundays we usually have a long breakfast.
+      fa: یکشنبه‌ها طبق عادت صبحانهٔ مفصلی می‌خوریم.
+    alsoAccepted: [normalerweise, meistens, üblicherweise]
+    tooCloseTo: [normalerweise]
+
   - word: normalerweise
+    class: adverb
+    level: B1
+    meaning:
+      en: normally (when nothing special happens)
+      fa: در حالت عادی (وقتی اتفاق خاصی نیفتد)
+    definition: "an den meisten Tagen, wenn nichts Besonderes passiert"
+    example:
+      de: Normalerweise fahre ich mit dem Rad, aber heute nehme ich den Bus.
+      en: Normally I cycle, but today I'm taking the bus.
+      fa: در حالت عادی با دوچرخه می‌روم، اما امروز با اتوبوس می‌روم.
+    alsoAccepted: [gewöhnlich, meistens, üblicherweise]
+
   - word: stündlich
+    class: adjective
+    level: B1
+    meaning:
+      en: hourly, every hour
+      fa: هر ساعت، ساعتی یک بار
+    definition: "jede Stunde, einmal in sechzig Minuten: Der Zug nach Bonn fährt …"
+    example:
+      de: Der Bus zum Flughafen fährt stündlich.
+      en: The bus to the airport runs every hour.
+      fa: اتوبوس فرودگاه هر ساعت حرکت می‌کند.
+
   - word: wöchentlich
+    class: adjective
+    level: B1
+    meaning:
+      en: weekly, every week
+      fa: هفتگی، هر هفته
+    definition: "jede Woche, einmal in sieben Tagen: Wir treffen uns …"
+    example:
+      de: Der Deutschkurs findet wöchentlich am Dienstag statt.
+      en: The German course takes place every week on Tuesday.
+      fa: کلاس آلمانی هر هفته سه‌شنبه برگزار می‌شود.
+
   - word: monatlich
+    class: adjective
+    level: B1
+    meaning:
+      en: monthly, every month
+      fa: ماهانه، هر ماه
+    definition: "jeden Monat, zwölfmal im Jahr: Die Miete zahlt man …"
+    example:
+      de: Die Miete kostet monatlich 750 Euro.
+      en: The rent is 750 euros a month.
+      fa: اجاره ماهانه ۷۵۰ یورو است.
+
   - word: jährlich
+    class: adjective
+    level: B1
+    meaning:
+      en: yearly, every year
+      fa: سالانه، هر سال
+    definition: "jedes Jahr, einmal in zwölf Monaten: Das Stadtfest findet … im Juli statt."
+    example:
+      de: Das Stadtfest findet jährlich im August statt.
+      en: The town festival takes place every year in August.
+      fa: جشن شهر هر سال در ماه اوت برگزار می‌شود.
+
   - word: wochentags
+    class: adverb
+    level: B1
+    meaning:
+      en: on weekdays (not at the weekend)
+      fa: در روزهای هفته (نه آخر هفته)
+    definition: "an den Tagen von Montag bis Freitag, nicht am Wochenende: … stehe ich früh auf."
+    example:
+      de: Wochentags stehe ich um halb sechs auf.
+      en: On weekdays I get up at half past five.
+      fa: در روزهای هفته ساعت پنج و نیم بیدار می‌شوم.
+    alsoAccepted: [unter der Woche]
+    tooCloseTo: [werktags]
+
   - word: werktags
+    class: adverb
+    level: B1
+    meaning:
+      en: on working days (not on Sundays and public holidays)
+      fa: در روزهای کاری (نه یکشنبه‌ها و روزهای تعطیل)
+    definition: "an allen Tagen, an denen man arbeitet, nicht an Sonntagen und Feiertagen: Die Post ist … geöffnet."
+    example:
+      de: Das Geschäft ist werktags von neun bis zwanzig Uhr geöffnet.
+      en: The shop is open on working days from nine a.m. to eight p.m.
+      fa: فروشگاه در روزهای کاری از ساعت نه صبح تا هشت شب باز است.
+    alsoAccepted: [an Werktagen]
+
   - word: sonnabends
+    class: adverb
+    level: B1
+    meaning:
+      en: on Saturdays (said mostly in the north and east of Germany)
+      fa: شنبه‌ها (بیشتر در شمال و شرق آلمان)
+    definition: "an jedem Samstag; so sagt man vor allem in Nord- und Ostdeutschland"
+    example:
+      de: Sonnabends gehen wir immer auf den Markt.
+      en: On Saturdays we always go to the market.
+      fa: شنبه‌ها همیشه به بازار می‌رویم.
+    alsoAccepted: [samstags]
+
   - word: ewig
+    class: adjective
+    level: B1
+    meaning:
+      en: forever, eternal; for ages
+      fa: همیشگی، تا ابد؛ مدتی بسیار طولانی
+    definition: "ohne Ende, für immer; auch: sehr lange: Ich warte schon … auf den Bus!"
+    example:
+      de: Wir haben uns ewig nicht gesehen!
+      en: We haven't seen each other for ages!
+      fa: خیلی وقت است همدیگر را ندیده‌ایم!
+
   - word: fortsetzen
+    class: verb
+    level: B1
+    meaning:
+      en: to continue (after a break)
+      fa: ادامه دادن (پس از وقفه)
+    definition: "nach einer Pause mit etwas weitermachen"
+    example:
+      de: Nach dem Mittagessen setzen wir die Sitzung fort.
+      en: After lunch we'll continue the meeting.
+      fa: بعد از ناهار جلسه را ادامه می‌دهیم.
+    alsoAccepted: [weitermachen, fortführen, weiterführen]
+
   - word: Fortsetzung
+    class: noun
+    article: die
+    plural: Fortsetzungen
+    level: B1
+    meaning:
+      en: continuation, sequel (the next part)
+      fa: ادامه، دنباله (قسمت بعدی)
+    definition: "das Weitermachen nach einer Pause; auch: ein zweiter Film oder ein zweites Buch, das die Geschichte weitererzählt"
+    example:
+      de: Die Fortsetzung des Films kommt nächstes Jahr ins Kino.
+      en: The sequel to the film is coming to cinemas next year.
+      fa: دنبالهٔ این فیلم سال آینده به سینماها می‌آید.
+
   - word: noch mal
+    class: phrase
+    level: B1
+    meaning:
+      en: one more time, again (in speech)
+      fa: یک بار دیگر، دوباره (در گفتار)
+    definition: "ein weiteres Mal, so sagt man oft beim Sprechen: Kannst du das bitte … sagen?"
+    example:
+      de: Kannst du das bitte noch mal erklären?
+      en: Can you explain that one more time, please?
+      fa: می‌شود لطفاً یک بار دیگر توضیحش بدهی؟
+    alsoAccepted: [nochmal, noch einmal]
+    tooCloseTo: [nochmals]
+
   - word: nochmals
+    class: adverb
+    level: B1
+    meaning:
+      en: once again (more formal, often in writing)
+      fa: بار دیگر (رسمی‌تر، بیشتر در نوشتار)
+    definition: "ein weiteres Mal, so schreibt man oft in Briefen: Ich danke Ihnen … für Ihre Hilfe."
+    example:
+      de: Vielen Dank nochmals für Ihre schnelle Antwort.
+      en: Thank you once again for your quick reply.
+      fa: بار دیگر از پاسخ سریعتان سپاسگزارم.
+    alsoAccepted: [noch einmal, erneut, abermals]
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; 156, then 7 questions)
+    date: 2026-11-28
+    questions:
+      w1fgwl4z-meaning-en: d08dbe98
+      w1fgwl4z-meaning-fa: 08ac75f5
+      w1fgwl4z-meaning-de: 6a81cae1
+      w0c23pyb-meaning-en: 6cc91127
+      w0c23pyb-meaning-fa: 1f05689e
+      w0c23pyb-meaning-de: d0370a1a
+      w0c23pyb-word-en: abe95907
+      w0c23pyb-word-fa: 2c1204f7
+      w0c23pyb-word-de: e7cf2f8b
+      w0uum28r-meaning-en: bbf6c095
+      w0uum28r-meaning-fa: 73b5de92
+      w0uum28r-meaning-de: 62ca1d61
+      w0uum28r-word-en: f4d2bf86
+      w0uum28r-word-fa: 72ee9f19
+      w0uum28r-word-de: 09e40d6e
+      w0yzeeor-meaning-en: d2916fa3
+      w0yzeeor-meaning-fa: 4aa2deb2
+      w0yzeeor-meaning-de: 20cbb554
+      w04lzh7r-meaning-en: de1673b6
+      w04lzh7r-meaning-fa: f5509cae
+      w04lzh7r-meaning-de: 4b4ddd07
+      w04lzh7r-word-en: bbee1c4d
+      w04lzh7r-word-fa: 7108eab2
+      w04lzh7r-word-de: 034cc8e0
+      w0zqepiw-meaning-en: a44e7af8
+      w0zqepiw-meaning-fa: 9fb399c5
+      w0zqepiw-meaning-de: dccde8b2
+      w0zqepiw-word-en: 800b1889
+      w0zqepiw-word-fa: 42bf8545
+      w0zqepiw-word-de: "00976105"
+      w1k9i3l6-meaning-en: d6c94eae
+      w1k9i3l6-meaning-fa: 03e1daa2
+      w1k9i3l6-meaning-de: 8f31370f
+      w1k9i3l6-word-en: a69d6bf5
+      w1k9i3l6-word-fa: "21572794"
+      w1k9i3l6-word-de: 3385b600
+      w1caadjs-meaning-en: f4e78c0e
+      w1caadjs-meaning-fa: 6f24473d
+      w1caadjs-meaning-de: ecca390a
+      w1caadjs-word-en: 4a5113c9
+      w1caadjs-word-fa: 46246f9c
+      w1caadjs-word-de: e65fa41a
+      w0ajvttk-meaning-en: 8a7f9417
+      w0ajvttk-meaning-fa: 23266dbb
+      w0ajvttk-meaning-de: 26a2b9ea
+      w0ajvttk-word-en: 7958e9f4
+      w0ajvttk-word-fa: c2f6081a
+      w0ajvttk-word-de: dc696411
+      w0mkzkth-meaning-en: 586fa8ab
+      w0mkzkth-meaning-fa: 23418f83
+      w0mkzkth-meaning-de: 53e5f907
+      w0mkzkth-word-en: 3fb83200
+      w0mkzkth-word-fa: 3c46b3dc
+      w0mkzkth-word-de: 8065bd50
+      w1l6ensq-meaning-en: 9391b750
+      w1l6ensq-meaning-fa: 9671438b
+      w1l6ensq-meaning-de: ba2beaa5
+      w1l6ensq-word-en: 5ca10d85
+      w1l6ensq-word-fa: 0a5d6bd4
+      w1l6ensq-word-de: 1b05d915
+      w1p5kelv-meaning-en: 919a4faf
+      w1p5kelv-meaning-fa: 90bbebcd
+      w1p5kelv-meaning-de: dd33493a
+      w1p5kelv-word-en: aa74dd0e
+      w1p5kelv-word-fa: 2b93e7fb
+      w1p5kelv-word-de: 2602e9c8
+      w1b25rdo-meaning-en: b6b95858
+      w1b25rdo-meaning-fa: f09bfe8b
+      w1b25rdo-meaning-de: e0c31254
+      w1b25rdo-word-en: 8213398a
+      w1b25rdo-word-fa: b1f10665
+      w1b25rdo-word-de: d80e2327
+      w0hmsox9-meaning-en: f98898b2
+      w0hmsox9-meaning-fa: 82b82a1f
+      w0hmsox9-meaning-de: ee4a7a84
+      w0hmsox9-word-en: 9b59829f
+      w0hmsox9-word-fa: 3a1229cc
+      w0hmsox9-word-de: 3120ad16
+      w18ajtak-meaning-en: 4119d5f2
+      w18ajtak-meaning-fa: 76fc2346
+      w18ajtak-meaning-de: bfc553e6
+      w18ajtak-word-en: af47a904
+      w18ajtak-word-fa: c78c668e
+      w18ajtak-word-de: 4232a370
+      w15sq3rp-meaning-en: 3c142dce
+      w15sq3rp-meaning-fa: 62ee1237
+      w15sq3rp-meaning-de: 2d09ab93
+      w15sq3rp-word-en: 0be910cb
+      w15sq3rp-word-fa: 702b74c0
+      w15sq3rp-word-de: 79c96d37
+      w19zfxy2-meaning-en: 012b48e7
+      w19zfxy2-meaning-fa: 46daa8f6
+      w19zfxy2-meaning-de: dd62e291
+      w19zfxy2-word-en: e0f4c1b4
+      w19zfxy2-word-fa: b6c9fd04
+      w19zfxy2-word-de: ebcc1f69
+      w0i0rdgv-meaning-en: 551011c4
+      w0i0rdgv-meaning-fa: fa73738d
+      w0i0rdgv-meaning-de: ff72c4cf
+      w0i0rdgv-word-en: 203486a5
+      w0i0rdgv-word-fa: 3f916835
+      w0i0rdgv-word-de: dbe77c9a
+      w0ubx5nv-meaning-en: 382c3014
+      w0ubx5nv-meaning-fa: "96703086"
+      w0ubx5nv-meaning-de: ffb8fc16
+      w1c6irjs-meaning-en: a6499637
+      w1c6irjs-meaning-fa: 3a8d8c5d
+      w1c6irjs-meaning-de: 513956ff
+      w0hezsa3-meaning-en: 2d79e75f
+      w0hezsa3-meaning-fa: d1c69cfe
+      w0hezsa3-meaning-de: 497dba99
+      w0hezsa3-word-en: b733f2bb
+      w0hezsa3-word-fa: d7447e52
+      w0hezsa3-word-de: 348cbe72
+      w0rp05j8-meaning-en: 3b39fcd6
+      w0rp05j8-meaning-fa: 5bc2526c
+      w0rp05j8-meaning-de: a6a5b811
+      w0rp05j8-word-en: dbd43b4f
+      w0rp05j8-word-fa: e3ef933d
+      w0rp05j8-word-de: 636f1353
+      w11wnech-meaning-en: 97bfc1fc
+      w11wnech-meaning-fa: 78eed1f1
+      w11wnech-meaning-de: 2dc347dd
+      w11wnech-word-en: 85fafe51
+      w11wnech-word-fa: 4381620c
+      w11wnech-word-de: 78b4444e
+      w1hsbsyf-meaning-en: 2b706920
+      w1hsbsyf-meaning-fa: 8c79812a
+      w1hsbsyf-meaning-de: 65f29ef1
+      w1hsbsyf-word-en: 1e286ce8
+      w1hsbsyf-word-fa: 41a8b0fe
+      w1hsbsyf-word-de: 228b5a5c
+      w1x319n3-meaning-en: 6b324049
+      w1x319n3-meaning-fa: 17abb03f
+      w1x319n3-meaning-de: fe769d59
+      w1s2wngk-meaning-en: 36215f82
+      w1s2wngk-meaning-fa: 88d72954
+      w1s2wngk-meaning-de: 4ccf0f24
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 18 questions changed by the alsoAccepted audit, then 1 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1fgwl4z-word-en: 652d608d
+      w1fgwl4z-word-fa: 2848c54b
+      w1fgwl4z-word-de: 708ad2b8
+      w0yzeeor-word-en: 7a14eb49
+      w0yzeeor-word-fa: b06cc5f7
+      w0yzeeor-word-de: 9e3a12af
+      w0ubx5nv-word-en: 7f7d57db
+      w0ubx5nv-word-fa: e48c5133
+      w0ubx5nv-word-de: 84ad4a7d
+      w1c6irjs-word-en: c1105922
+      w1c6irjs-word-fa: 4ee3f4bb
+      w1c6irjs-word-de: d29ec4ee
+      w1x319n3-word-en: "848e9723"
+      w1x319n3-word-fa: ab348b1b
+      w1x319n3-word-de: cf6db161
+      w1s2wngk-word-en: bc11fd72
+      w1s2wngk-word-fa: 83b6f6c8
+      w1s2wngk-word-de: ea54d9f7

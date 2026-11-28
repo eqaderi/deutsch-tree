@@ -1,39 +1,530 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# A definition in simple German shows the word's place in a sentence with "…", since a small
+# word is hard to say in other words. Each word with several uses is taught in one of them:
+# "knapp" as "just under", "extra" as "specially", "per" as "by" (per E-Mail), "so viel" as
+# "as much as". Words that overlap (etwa, ungefähr; höchstens, maximal; minimal, gering;
+# gesamt, insgesamt; einzig, ausschließlich) accept each other where they mean the same and
+# are never offered as a wrong meaning of each other.
 id: vocabulary-quantity
 kind: vocabulary
 level: B1
 chapter: b1-words-time-amounts
 order: 6
-status: coming-soon
+status: published
 title:
   en: "How much? About, at most, in total"
   fa: "چقدر؟ حدوداً، حداکثر، در مجموع"
   de: "Wie viel? Ungefähr, höchstens, insgesamt"
+attemptSize: 15
 words:
   - word: etwa
+    class: adverb
+    level: B1
+    meaning:
+      en: about, around (before a number)
+      fa: حدوداً، در حدودِ
+    definition: "vor einer Zahl, die nicht genau gezählt ist: Es waren … dreißig Leute da."
+    example:
+      de: Die Fahrt nach Hamburg dauert etwa drei Stunden.
+      en: The journey to Hamburg takes about three hours.
+      fa: سفر به هامبورگ حدوداً سه ساعت طول می‌کشد.
+    alsoAccepted: [ungefähr, zirka, circa, rund]
+    tooCloseTo: [ungefähr, knapp]
+
   - word: ungefähr
+    class: adverb
+    level: B1
+    meaning:
+      en: roughly, approximately
+      fa: به‌طور تقریبی، نه دقیق
+    definition: "nicht ganz genau, nur so ähnlich: Ich bin in … zehn Minuten da."
+    example:
+      de: Ich bin in ungefähr zehn Minuten bei dir.
+      en: I'll be at your place in roughly ten minutes.
+      fa: تقریباً ده دقیقهٔ دیگر پیش تو هستم.
+    alsoAccepted: [etwa, zirka, circa, rund]
+    tooCloseTo: [knapp]
+
   - word: höchstens
+    class: adverb
+    level: B1
+    meaning:
+      en: at (the) most, not more than
+      fa: حداکثر، نه بیشتر از
+    definition: "nicht mehr als: Ich kann … eine Stunde bleiben, dann muss ich gehen."
+    example:
+      de: Ich kann höchstens eine Stunde bleiben.
+      en: I can stay for an hour at most.
+      fa: حداکثر یک ساعت می‌توانم بمانم.
+    alsoAccepted: [maximal]
+    tooCloseTo: [maximal]
+
   - word: zumindest
+    class: adverb
+    level: B1
+    meaning:
+      en: at least (if nothing more)
+      fa: دست‌کم، لااقل
+    definition: "wenn es schon nicht mehr ist, dann das: Du hättest … anrufen können!"
+    example:
+      de: Es hat geregnet, aber zumindest war es warm.
+      en: It rained, but at least it was warm.
+      fa: باران بارید، اما دست‌کم هوا گرم بود.
+    alsoAccepted: [wenigstens, mindestens]
+
   - word: maximal
+    class: adjective
+    level: B1
+    meaning:
+      en: maximum, the most allowed
+      fa: بیشینه، حداکثرِ مجاز
+    definition: "so viel, wie erlaubt oder möglich ist, nicht mehr: In den Aufzug passen … acht Personen."
+    example:
+      de: In den Aufzug dürfen maximal acht Personen.
+      en: A maximum of eight people are allowed in the lift.
+      fa: حداکثر هشت نفر اجازه دارند سوار آسانسور شوند.
+    alsoAccepted: [höchstens]
+
   - word: minimal
+    class: adjective
+    level: B1
+    meaning:
+      en: minimal, the least possible
+      fa: کمترین، حداقلی
+    definition: "so klein, wie es geht; das Gegenteil von „maximal“: Der Unterschied ist nur …"
+    example:
+      de: Der Unterschied zwischen den beiden Angeboten ist minimal.
+      en: The difference between the two offers is minimal.
+      fa: تفاوت میان این دو پیشنهاد بسیار ناچیز است.
+    tooCloseTo: [gering]
+
   - word: knapp
+    class: adjective
+    level: B1
+    meaning:
+      en: just under, barely (a little less than)
+      fa: کمی کمتر از، به‌زور
+    definition: "ein bisschen weniger als die Zahl: Wir haben … zwei Stunden gewartet, nicht ganz zwei."
+    example:
+      de: Bis zum Bahnhof sind es knapp fünf Kilometer.
+      en: It's just under five kilometres to the station.
+      fa: تا ایستگاه کمی کمتر از پنج کیلومتر راه است.
+    alsoAccepted: [fast, beinahe]
+    tooCloseTo: [gering]
+
   - word: gering
+    class: adjective
+    level: B1
+    meaning:
+      en: small, low (an amount or a risk)
+      fa: کم، اندک (مقدار یا خطر)
+    definition: "klein, nicht viel, zum Beispiel ein Preis oder eine Gefahr: Das Risiko ist sehr …"
+    example:
+      de: Die Kosten für den Kurs sind gering.
+      en: The cost of the course is low.
+      fa: هزینهٔ این کلاس اندک است.
+    alsoAccepted: [klein, niedrig, wenig]
+
   - word: zahlreich
+    class: adjective
+    level: B1
+    meaning:
+      en: numerous, many
+      fa: پرشمار، فراوان
+    definition: "sehr viele, in großer Zahl: Die Gäste sind … gekommen."
+    example:
+      de: Zum Konzert im Park kamen zahlreiche Besucher.
+      en: Numerous visitors came to the concert in the park.
+      fa: بازدیدکنندگان فراوانی به کنسرت پارک آمدند.
+    alsoAccepted: [zahlreiche, viele]
+
   - word: mehrere
+    class: pronoun
+    level: B1
+    meaning:
+      en: several
+      fa: چندین، چند
+    definition: "mehr als zwei, aber nicht sehr viele: Ich habe … Briefe geschrieben."
+    example:
+      de: Ich habe schon mehrere Male angerufen.
+      en: I've already called several times.
+      fa: تا حالا چندین بار زنگ زده‌ام.
+    alsoAccepted: [einige, ein paar]
+
   - word: sämtliche
+    class: pronoun
+    level: B1
+    meaning:
+      en: all (every single one, without exception)
+      fa: همهٔ، تمامیِ (بی‌استثنا)
+    definition: "alle, ohne Ausnahme: … Plätze im Saal waren besetzt."
+    example:
+      de: Sämtliche Zimmer im Hotel waren ausgebucht.
+      en: All the rooms in the hotel were booked up.
+      fa: تمامی اتاق‌های هتل رزرو شده بود.
+    alsoAccepted: [alle]
+
   - word: einzig
+    class: adjective
+    level: B1
+    meaning:
+      en: only, single (there is no other)
+      fa: تنها، یگانه (دیگری نیست)
+    definition: "nur diese eine Person oder Sache, keine andere; steht meistens vor einem Nomen"
+    example:
+      de: Er ist der einzige Mensch, der mein Geheimnis kennt.
+      en: He is the only person who knows my secret.
+      fa: او تنها کسی است که راز مرا می‌داند.
+    tooCloseTo: [ausschließlich]
+    alsoAccepted: [einzige]
+
   - word: gesamt
+    class: adjective
+    level: B1
+    meaning:
+      en: whole, entire (before a noun)
+      fa: کل، تمامِ (پیش از اسم)
+    definition: "ganz, mit allen Teilen zusammen; steht vor einem Nomen"
+    example:
+      de: Die gesamte Familie hat beim Umzug geholfen.
+      en: The whole family helped with the move.
+      fa: کل خانواده در اسباب‌کشی کمک کرد.
+    alsoAccepted: [gesamte, ganz]
+    tooCloseTo: [insgesamt]
+
   - word: insgesamt
+    class: adverb
+    level: B1
+    meaning:
+      en: in total, altogether
+      fa: روی هم، در مجموع
+    definition: "alles zusammengezählt: Das Essen und die Getränke kosten … sechzig Euro."
+    example:
+      de: Insgesamt haben an dem Kurs zwölf Leute teilgenommen.
+      en: Altogether twelve people took part in the course.
+      fa: روی هم دوازده نفر در این کلاس شرکت کردند.
+    alsoAccepted: [zusammen, im Ganzen]
+
   - word: übrig
+    class: adjective
+    level: B1
+    meaning:
+      en: left (over), remaining
+      fa: باقی‌مانده، اضافه
+    definition: "noch da, wenn das andere schon weg ist: Ist noch Kuchen …?"
+    example:
+      de: Von der Party ist noch viel Essen übrig.
+      en: There's still a lot of food left over from the party.
+      fa: از مهمانی هنوز غذای زیادی باقی مانده است.
+
   - word: Anzahl
+    class: noun
+    article: die
+    plural: Anzahlen
+    level: B1
+    meaning:
+      en: number (how many there are)
+      fa: تعداد
+    definition: "wie viele Personen oder Sachen es gibt: Die … der Plätze im Kurs ist begrenzt."
+    example:
+      de: Die Anzahl der Teilnehmer ist auf zwanzig begrenzt.
+      en: The number of participants is limited to twenty.
+      fa: تعداد شرکت‌کنندگان به بیست نفر محدود است.
+    alsoAccepted: [die Zahl]
+
   - word: Hälfte
+    class: noun
+    article: die
+    plural: Hälften
+    level: B1
+    meaning:
+      en: half
+      fa: نصف، نیمه
+    definition: "einer von zwei gleich großen Teilen: Ich esse nur die … von der Pizza."
+    example:
+      de: Die Hälfte der Klasse ist heute krank.
+      en: Half of the class is ill today.
+      fa: نصف کلاس امروز بیمار است.
+
   - word: Drittel
+    class: noun
+    article: das
+    plural: Drittel
+    level: B1
+    meaning:
+      en: third (one of three equal parts)
+      fa: یک‌سوم
+    definition: "einer von drei gleich großen Teilen"
+    example:
+      de: Ein Drittel meines Gehalts geht für die Miete weg.
+      en: A third of my salary goes on rent.
+      fa: یک‌سوم حقوقم صرف اجاره می‌شود.
+
   - word: so viel
+    class: phrase
+    level: B1
+    meaning:
+      en: as much (as), so much
+      fa: این‌قدر، به همان اندازه که
+    definition: "eine Menge, die gleich groß ist wie eine andere oder sehr groß: Nimm dir, … du möchtest."
+    example:
+      de: Nimm dir so viel Kuchen, wie du möchtest.
+      en: Take as much cake as you like.
+      fa: هر قدر کیک که می‌خواهی بردار.
+    alsoAccepted: [genauso viel, ebenso viel]
+
   - word: zusätzlich
+    class: adjective
+    level: B1
+    meaning:
+      en: additional, in addition
+      fa: اضافی، علاوه بر آن
+    definition: "noch dazu, mehr als das Normale: Für den Koffer zahlt man … zwanzig Euro."
+    example:
+      de: Für einen Koffer zahlen Sie zusätzlich dreißig Euro.
+      en: For a suitcase you pay an additional thirty euros.
+      fa: برای یک چمدان سی یورو اضافه می‌پردازید.
+    alsoAccepted: [extra]
+
   - word: extra
+    class: adverb
+    level: B1
+    meaning:
+      en: specially, on purpose (just for this)
+      fa: مخصوصاً، فقط برای همین
+    definition: "nur für diesen einen Zweck, mit Absicht: Ich habe den Kuchen … für dich gebacken."
+    example:
+      de: Ich bin extra früher aufgestanden, um dir zu helfen.
+      en: I got up earlier specially to help you.
+      fa: مخصوصاً زودتر بیدار شدم تا کمکت کنم.
+    alsoAccepted: [eigens, speziell]
+    tooCloseTo: [zusätzlich]
+
   - word: einschließlich
+    class: preposition
+    level: B1
+    meaning:
+      en: including
+      fa: با احتسابِ، شاملِ
+    definition: "mit dabei, mitgezählt: Der Preis ist … Frühstück."
+    example:
+      de: Das Zimmer kostet neunzig Euro einschließlich Frühstück.
+      en: The room costs ninety euros including breakfast.
+      fa: اتاق با احتساب صبحانه نود یورو است.
+    alsoAccepted: [inklusive]
+
   - word: ausschließlich
+    class: adverb
+    level: B1
+    meaning:
+      en: exclusively, solely
+      fa: منحصراً، فقط و فقط
+    definition: "nur das und nichts anderes: Der Parkplatz ist … für Kunden."
+    example:
+      de: Dieser Parkplatz ist ausschließlich für Kunden.
+      en: This car park is exclusively for customers.
+      fa: این پارکینگ منحصراً برای مشتریان است.
+    alsoAccepted: [nur, allein]
+
   - word: plus
+    class: preposition
+    level: B1
+    meaning:
+      en: plus, and on top
+      fa: به‌علاوهٔ، به اضافهٔ
+    definition: "das Zeichen + beim Rechnen; auch: und noch dazu"
+    example:
+      de: Die Miete beträgt sechshundert Euro plus Nebenkosten.
+      en: The rent is six hundred euros plus bills.
+      fa: اجاره ششصد یورو است، به اضافهٔ هزینه‌های جانبی.
+    alsoAccepted: [zuzüglich]
+
   - word: minus
+    class: preposition
+    level: B1
+    meaning:
+      en: minus, less (taken away)
+      fa: منهای، کم از
+    definition: "weniger, abgezogen, das Zeichen −: Zehn … drei ist sieben."
+    example:
+      de: Heute Nacht wird es minus zehn Grad kalt.
+      en: Tonight it will be minus ten degrees.
+      fa: امشب دما به منفی ده درجه می‌رسد.
+    alsoAccepted: [weniger, abzüglich]
+
   - word: per
+    class: preposition
+    level: B1
+    meaning:
+      en: by (by e-mail, by post)
+      fa: با، از راهِ (مثلاً با ایمیل یا پست)
+    definition: "mit, auf diesem Weg geschickt: Ich schicke Ihnen die Rechnung … E-Mail."
+    example:
+      de: Wir schicken Ihnen die Unterlagen per Post.
+      en: We'll send you the documents by post.
+      fa: مدارک را با پست برایتان می‌فرستیم.
+
+    alsoAccepted: [via]
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; 156, then 40 questions)
+    date: 2026-11-28
+    questions:
+      w0bjcnkn-meaning-en: "00433619"
+      w0bjcnkn-meaning-fa: a2c9af60
+      w0bjcnkn-meaning-de: 0207cee0
+      w0bjcnkn-word-en: d574fe69
+      w0bjcnkn-word-fa: 3d8c81d7
+      w0bjcnkn-word-de: 05fe1d28
+      w0ozs2fr-meaning-en: 229a5a7f
+      w0ozs2fr-meaning-fa: 914de75e
+      w0ozs2fr-meaning-de: 9c2b02ea
+      w0ozs2fr-word-en: 6a18170f
+      w0ozs2fr-word-fa: 7ee4929d
+      w0ozs2fr-word-de: 3ce8d1f1
+      w0hbs33k-meaning-en: 5d1c79ab
+      w0hbs33k-meaning-fa: 0ff72584
+      w0hbs33k-meaning-de: 04be794a
+      w0hbs33k-word-en: e9ae56c5
+      w0hbs33k-word-fa: 50e10e8a
+      w0hbs33k-word-de: 08d638ff
+      w1hd2o00-meaning-en: 2b2ea673
+      w1hd2o00-meaning-fa: 871ffaa8
+      w1hd2o00-meaning-de: d0aa0131
+      w1hd2o00-word-en: fa2134de
+      w1hd2o00-word-fa: 69e1fe8b
+      w1hd2o00-word-de: 597e6f00
+      w0nrcrxz-meaning-en: 383e1d89
+      w0nrcrxz-meaning-fa: 04c5727c
+      w0nrcrxz-meaning-de: 27539d22
+      w0nrcrxz-word-en: d5e6cba3
+      w0nrcrxz-word-fa: e2129222
+      w0nrcrxz-word-de: 9a4d8475
+      w07c6tet-meaning-en: b23256de
+      w07c6tet-meaning-fa: 29a71f8f
+      w07c6tet-meaning-de: 43f16f97
+      w07c6tet-word-en: 7c3295ac
+      w07c6tet-word-fa: fa0e45a2
+      w07c6tet-word-de: 65c39afb
+      w1wqnfdj-meaning-en: fc6031fd
+      w1wqnfdj-meaning-fa: a1df4aff
+      w1wqnfdj-meaning-de: cd5be1e6
+      w1wqnfdj-word-en: bb0c7121
+      w1wqnfdj-word-fa: 73c7fcb2
+      w1wqnfdj-word-de: 3cf6d757
+      w0pgjdij-meaning-en: 8bcf5bb8
+      w0pgjdij-meaning-fa: 79c96663
+      w0pgjdij-meaning-de: cdda70ff
+      w0pgjdij-word-en: 2642a72c
+      w0pgjdij-word-fa: c934b15c
+      w0pgjdij-word-de: 55ae8adb
+      w00k5e3g-meaning-en: c135072b
+      w00k5e3g-meaning-fa: 95017bf0
+      w00k5e3g-meaning-de: 9e3a03fd
+      w00k5e3g-word-en: 70c6f23d
+      w00k5e3g-word-fa: 54f24eb3
+      w00k5e3g-word-de: f45cfb06
+      w04d9p6w-meaning-en: 76cf9d21
+      w04d9p6w-meaning-fa: 7e2b8ed2
+      w04d9p6w-meaning-de: 84ecce89
+      w04d9p6w-word-en: 951c1b84
+      w04d9p6w-word-fa: 086a01e2
+      w04d9p6w-word-de: e4d880d5
+      w0m5pizq-meaning-en: 412df181
+      w0m5pizq-meaning-fa: 057e668a
+      w0m5pizq-meaning-de: 8a53daa7
+      w0m5pizq-word-en: f65ab8d3
+      w0m5pizq-word-fa: ffcc1357
+      w0m5pizq-word-de: d56a8338
+      w0es4ii7-meaning-en: 5c342bbf
+      w0es4ii7-meaning-fa: 9a7d4fb1
+      w0es4ii7-meaning-de: 59bf3295
+      w0es4ii7-word-en: cbbbda28
+      w0es4ii7-word-fa: c0b49fb1
+      w0es4ii7-word-de: 8dd6ced9
+      w0qm3j7q-meaning-en: 8c57a325
+      w0qm3j7q-meaning-fa: 865c898c
+      w0qm3j7q-meaning-de: 783e19bd
+      w0qm3j7q-word-en: 37b5780e
+      w0qm3j7q-word-fa: 66a491a1
+      w0qm3j7q-word-de: def72be5
+      w0f0k7o5-meaning-en: 40b23861
+      w0f0k7o5-meaning-fa: 3b09a584
+      w0f0k7o5-meaning-de: 5853b760
+      w0f0k7o5-word-en: 2f8e04e4
+      w0f0k7o5-word-fa: 82e79a50
+      w0f0k7o5-word-de: 0ca530b3
+      w0w0l7s4-meaning-en: 9aa0f78f
+      w0w0l7s4-meaning-fa: dde9067b
+      w0w0l7s4-meaning-de: a824211d
+      w0w0l7s4-word-en: b8c307f8
+      w0w0l7s4-word-fa: 88fa0f08
+      w0w0l7s4-word-de: d1b894ab
+      w02o5ucu-meaning-en: 4d98c5f8
+      w02o5ucu-meaning-fa: dfbceb35
+      w02o5ucu-meaning-de: 1faa4546
+      w02o5ucu-word-en: a6155967
+      w02o5ucu-word-fa: 67b54c71
+      w02o5ucu-word-de: 456b20d0
+      w03i2yd3-meaning-en: c4c2f838
+      w03i2yd3-meaning-fa: 0f5cbfce
+      w03i2yd3-meaning-de: 37340f35
+      w03i2yd3-word-en: ea6a8ed5
+      w03i2yd3-word-fa: 22c70013
+      w03i2yd3-word-de: 4f134c3f
+      w0909vc5-meaning-en: 3f7146a9
+      w0909vc5-meaning-fa: f84707c1
+      w0909vc5-meaning-de: "59479387"
+      w0909vc5-word-en: "02072533"
+      w0909vc5-word-fa: ddd27e79
+      w0909vc5-word-de: 1695532c
+      w1l1uq71-meaning-en: f10dac4a
+      w1l1uq71-meaning-fa: 7f158dd5
+      w1l1uq71-meaning-de: 735a36d1
+      w1l1uq71-word-en: 32dd6f1e
+      w1l1uq71-word-fa: fe6959e7
+      w1l1uq71-word-de: bb6ac499
+      w11uesbc-meaning-en: 5cc15e2f
+      w11uesbc-meaning-fa: d9db5d08
+      w11uesbc-meaning-de: 6dfdf460
+      w11uesbc-word-en: ab3de990
+      w11uesbc-word-fa: 415eeb36
+      w11uesbc-word-de: 8a0c8480
+      w0xkymax-meaning-en: 99851b20
+      w0xkymax-meaning-fa: 5452ac17
+      w0xkymax-meaning-de: 73f53763
+      w0xkymax-word-en: ee684600
+      w0xkymax-word-fa: a9c60bd6
+      w0xkymax-word-de: b58c0ce7
+      w0dhsx37-meaning-en: cb510562
+      w0dhsx37-meaning-fa: 2eebda11
+      w0dhsx37-meaning-de: 5ea0bf42
+      w0dhsx37-word-en: 411d7be5
+      w0dhsx37-word-fa: 1a0f0050
+      w0dhsx37-word-de: 35390dc2
+      w0kyyu3j-meaning-en: 5a931690
+      w0kyyu3j-meaning-fa: f59b0cf3
+      w0kyyu3j-meaning-de: "83071761"
+      w0kyyu3j-word-en: 04fe2a4f
+      w0kyyu3j-word-fa: ab5b3e6b
+      w0kyyu3j-word-de: 023006da
+      w0r4eupd-meaning-en: 7d44d4b6
+      w0r4eupd-meaning-fa: 76e4b24e
+      w0r4eupd-meaning-de: 62a05237
+      w0r4eupd-word-en: "09648765"
+      w0r4eupd-word-fa: 4dba57ef
+      w0r4eupd-word-de: 73b74799
+      w0utorbl-meaning-en: 43d711a3
+      w0utorbl-meaning-fa: 27a63dd4
+      w0utorbl-meaning-de: 53c10812
+      w0utorbl-word-en: bbe4d252
+      w0utorbl-word-fa: 4e934a09
+      w0utorbl-word-de: 470d0d15
+      w1fujgt7-meaning-en: 74481f86
+      w1fujgt7-meaning-fa: c66b80af
+      w1fujgt7-meaning-de: 0af9b269
+      w1fujgt7-word-en: 2e406e00
+      w1fujgt7-word-fa: 0442fcff
+      w1fujgt7-word-de: 9657e6da

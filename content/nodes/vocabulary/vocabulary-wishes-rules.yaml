@@ -1,32 +1,385 @@
 # Vocabulary theme of A1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# The modal verbs and the words of liking are close in meaning; `tooCloseTo` keeps a close one
+# from being offered as a wrong meaning.
 id: vocabulary-wishes-rules
 kind: vocabulary
 level: A1
 chapter: a1-words-small-words
 order: 2
-status: coming-soon
+status: published
 title:
   en: "Can, must, may: wishes and rules"
   fa: "توانستن، بایستن، اجازه داشتن: خواسته‌ها و قانون‌ها"
   de: "Können, müssen, dürfen: Wünsche und Regeln"
+attemptSize: 15
 words:
   - word: dürfen
+    class: verb
+    level: A1
+    meaning:
+      en: to be allowed to, may
+      fa: اجازه داشتن
+    definition: etwas tun können, weil es erlaubt ist
+    example:
+      de: Darf ich das Fenster öffnen?
+      en: May I open the window?
+      fa: اجازه هست پنجره را باز کنم؟
+
   - word: können
+    class: verb
+    level: A1
+    meaning:
+      en: can, to be able to
+      fa: توانستن
+    definition: gelernt haben, wie etwas geht, zum Beispiel schwimmen oder Auto fahren
+    example:
+      de: Kannst du mir helfen?
+      en: Can you help me?
+      fa: می‌توانی کمکم کنی؟
+
   - word: müssen
+    class: verb
+    level: A1
+    meaning:
+      en: must, to have to
+      fa: مجبور بودن، باید
+    definition: etwas tun, weil es nötig ist oder weil eine Regel es sagt
+    example:
+      de: Ich muss morgen früh aufstehen.
+      en: I have to get up early tomorrow.
+      fa: فردا باید زود بیدار شوم.
+    tooCloseTo: [sollen]
+
   - word: sollen
+    class: verb
+    level: A1
+    meaning:
+      en: should, to be supposed to
+      fa: باید (چون کس دیگری می‌خواهد)، قرار بودن
+    definition: "fast wie „müssen“, aber der Wunsch kommt von einer anderen Person: Mama sagt, ich … mein Zimmer aufräumen."
+    example:
+      de: Der Arzt sagt, ich soll viel Wasser trinken.
+      en: The doctor says I should drink a lot of water.
+      fa: پزشک می‌گوید باید آب زیادی بنوشم.
+    tooCloseTo: [müssen]
+
   - word: wollen
+    class: verb
+    level: A1
+    meaning:
+      en: to want (to)
+      fa: خواستن
+    definition: einen festen Wunsch oder Plan haben
+    example:
+      de: Wir wollen im Sommer nach Italien fahren.
+      en: We want to go to Italy in the summer.
+      fa: می‌خواهیم تابستان به ایتالیا برویم.
+    tooCloseTo: [möchten]
+
   - word: möchten
+    class: verb
+    level: A1
+    meaning:
+      en: would like (to)
+      fa: مایل بودن (مؤدبانه)
+    definition: höflich sagen, was man haben oder tun will
+    example:
+      de: Ich möchte bitte ein Glas Wasser.
+      en: I'd like a glass of water, please.
+      fa: یک لیوان آب، لطفاً.
+    tooCloseTo: [wollen, mögen]
+
   - word: mögen
+    class: verb
+    level: A1
+    meaning:
+      en: to like
+      fa: پسندیدن، دوست داشتن
+    definition: eine Sache oder eine Person gut finden
+    example:
+      de: Ich mag keinen Fisch.
+      en: I don't like fish.
+      fa: ماهی دوست ندارم.
+    alsoAccepted: [gern haben, gefallen]
+    tooCloseTo: [möchten, gern]
+
   - word: brauchen
+    class: verb
+    level: A1
+    meaning:
+      en: to need
+      fa: نیاز داشتن، لازم داشتن
+    definition: ohne etwas nicht gut leben oder arbeiten können
+    example:
+      de: Ich brauche einen neuen Computer.
+      en: I need a new computer.
+      fa: به کامپیوتر تازه‌ای نیاز دارم.
+    alsoAccepted: [benötigen]
+
   - word: erlauben
+    class: verb
+    level: A1
+    meaning:
+      en: to allow, to permit
+      fa: اجازه دادن
+    definition: sagen, dass eine Person etwas tun darf
+    example:
+      de: Der Lehrer erlaubt uns, das Wörterbuch zu benutzen.
+      en: The teacher allows us to use the dictionary.
+      fa: معلم به ما اجازه می‌دهد از واژه‌نامه استفاده کنیم.
+
   - word: verboten
+    class: adjective
+    level: A1
+    meaning:
+      en: forbidden, not allowed
+      fa: ممنوع
+    definition: nicht erlaubt
+    example:
+      de: Parken ist hier verboten.
+      en: Parking is forbidden here.
+      fa: پارک کردن در اینجا ممنوع است.
+
+  # Achtung and Vorsicht both warn; each is right when the other is asked for.
   - word: Achtung
+    class: noun
+    article: die
+    number: singular-only
+    level: A1
+    meaning:
+      en: attention (a warning or an announcement)
+      fa: توجه (هشدار یا اعلام)
+    definition: "das hört oder liest man vor einer wichtigen Nachricht, zum Beispiel am Bahnhof: „… an Gleis drei!“"
+    example:
+      de: Achtung! Der Boden ist nass.
+      en: Attention! The floor is wet.
+      fa: توجه! زمین خیس است.
+    alsoAccepted: [die Vorsicht]
+    tooCloseTo: [Vorsicht]
+
   - word: Vorsicht
+    class: noun
+    article: die
+    number: singular-only
+    level: A1
+    meaning:
+      en: caution, care
+      fa: احتیاط
+    definition: "das sagt man, wenn etwas gefährlich ist und eine Person gut aufpassen muss: „…, heiß!“"
+    example:
+      de: Vorsicht, die Suppe ist heiß!
+      en: Careful, the soup is hot!
+      fa: مراقب باش، سوپ داغ است!
+    alsoAccepted: [die Achtung]
+    tooCloseTo: [Achtung]
+
   - word: gültig
+    class: adjective
+    level: A1
+    meaning:
+      en: valid
+      fa: معتبر
+    definition: man kann es noch benutzen, zum Beispiel ein Ticket oder einen Pass
+    example:
+      de: Mein Pass ist noch zwei Jahre gültig.
+      en: My passport is valid for two more years.
+      fa: گذرنامه‌ام تا دو سال دیگر معتبر است.
+
   - word: besetzt
+    class: adjective
+    level: A1
+    meaning:
+      en: occupied, taken; engaged (a phone line)
+      fa: اشغال
+    definition: nicht frei, weil schon eine Person da ist, zum Beispiel ein Platz oder eine Toilette
+    example:
+      de: Ist dieser Platz besetzt?
+      en: Is this seat taken?
+      fa: این صندلی جای کسی است؟
+    tooCloseTo: [frei]
+
   - word: frei
+    class: adjective
+    level: A1
+    meaning:
+      en: free, vacant; off (not working)
+      fa: آزاد، خالی؛ تعطیل (بدون کار)
+    definition: "nicht besetzt; auch: ohne Arbeit, zum Beispiel ein Tag"
+    example:
+      de: Morgen habe ich frei.
+      en: I have the day off tomorrow.
+      fa: فردا تعطیلم.
+    tooCloseTo: [besetzt]
+
   - word: vielleicht
+    class: adverb
+    level: A1
+    meaning:
+      en: maybe, perhaps
+      fa: شاید
+    definition: es ist möglich, aber nicht sicher
+    example:
+      de: Vielleicht regnet es morgen.
+      en: Maybe it will rain tomorrow.
+      fa: شاید فردا باران ببارد.
+    alsoAccepted: [eventuell, möglicherweise]
+
   - word: leider
+    class: adverb
+    level: A1
+    meaning:
+      en: unfortunately
+      fa: متأسفانه
+    definition: das sagt man, wenn etwas schade ist
+    example:
+      de: Ich kann leider nicht kommen.
+      en: Unfortunately I can't come.
+      fa: متأسفانه نمی‌توانم بیایم.
+
   - word: gern
+    class: adverb
+    level: A1
+    meaning:
+      en: gladly, with pleasure (like doing)
+      fa: با کمال میل، با علاقه
+    definition: "mit Freude, zum Beispiel: Ich schwimme …, Schwimmen macht mir Spaß."
+    example:
+      de: Ich trinke gern Tee.
+      en: I like drinking tea.
+      fa: چای را دوست دارم.
+    alsoAccepted: [gerne]
+    tooCloseTo: [lieber, mögen]
+
   - word: lieber
+    class: adverb
+    level: A1
+    meaning:
+      en: rather, preferably
+      fa: ترجیحاً
+    definition: "der Komparativ von „gern“: man findet das eine besser als das andere"
+    example:
+      de: Ich trinke lieber Tee als Kaffee.
+      en: I'd rather drink tea than coffee.
+      fa: چای را به قهوه ترجیح می‌دهم.
+    tooCloseTo: [gern]
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; 114, then 25 questions)
+    date: 2026-11-28
+    questions:
+      w1mpf0ob-meaning-en: cff6d583
+      w1mpf0ob-meaning-fa: baf27c54
+      w1mpf0ob-meaning-de: 6c886a0d
+      w1mpf0ob-word-en: d2ca0d41
+      w1mpf0ob-word-fa: dbce06ec
+      w1mpf0ob-word-de: 657949f3
+      w0w7ctzl-meaning-en: d471a8a7
+      w0w7ctzl-meaning-fa: 31cc143b
+      w0w7ctzl-meaning-de: cc114595
+      w0w7ctzl-word-en: 890042ec
+      w0w7ctzl-word-fa: 9d05e55f
+      w0w7ctzl-word-de: "92e40963"
+      w0fwglce-meaning-en: 3c9bdbdc
+      w0fwglce-meaning-fa: 7d19016b
+      w0fwglce-meaning-de: c0b452ab
+      w0fwglce-word-en: b2d256ca
+      w0fwglce-word-fa: 39b6905d
+      w0fwglce-word-de: 111830d5
+      w17bnm4r-meaning-en: 3fe7193b
+      w17bnm4r-meaning-fa: c2368314
+      w17bnm4r-meaning-de: 1ffd5e7e
+      w17bnm4r-word-en: f8ff0105
+      w17bnm4r-word-fa: 3decfae9
+      w17bnm4r-word-de: 3d73e813
+      w148nyd6-meaning-en: 8bd35fb4
+      w148nyd6-meaning-fa: 483fa663
+      w148nyd6-meaning-de: 3a5386c2
+      w148nyd6-word-en: 982fcc75
+      w148nyd6-word-fa: 32dd86ea
+      w148nyd6-word-de: 8d8dd423
+      w1d5hlvf-meaning-en: 568145dd
+      w1d5hlvf-meaning-fa: 254a16b5
+      w1d5hlvf-meaning-de: d2424ba2
+      w1d5hlvf-word-en: a4012438
+      w1d5hlvf-word-fa: 27177fc8
+      w1d5hlvf-word-de: ed98a676
+      w1hzu4lu-meaning-en: d83019a9
+      w1hzu4lu-meaning-fa: b503bd51
+      w1hzu4lu-meaning-de: e10a479a
+      w1hzu4lu-word-en: 1fd3937b
+      w1hzu4lu-word-fa: 076b1b93
+      w1hzu4lu-word-de: 8f1749c9
+      w0dvwd2m-meaning-en: f3d974c3
+      w0dvwd2m-meaning-fa: 9e94f12f
+      w0dvwd2m-meaning-de: d7fd76ba
+      w0dvwd2m-word-en: "21104703"
+      w0dvwd2m-word-fa: 41fd89cb
+      w0dvwd2m-word-de: ec3ec3a0
+      w0xrlw6p-meaning-en: 2903086c
+      w0xrlw6p-meaning-fa: e1263953
+      w0xrlw6p-meaning-de: 7fbd418c
+      w0xrlw6p-word-en: e81ed720
+      w0xrlw6p-word-fa: eef5aa46
+      w0xrlw6p-word-de: cdc30ef6
+      w15mob7h-meaning-en: d5cb4e11
+      w15mob7h-meaning-fa: 214fb5db
+      w15mob7h-meaning-de: 8112cf1f
+      w15mob7h-word-en: 7f479a48
+      w15mob7h-word-fa: c4d8db96
+      w15mob7h-word-de: c4230ec4
+      w0ph12f1-meaning-en: 1f98a81b
+      w0ph12f1-meaning-fa: 67987b22
+      w0ph12f1-meaning-de: 57a907f0
+      w0ph12f1-word-en: 880fcdf3
+      w0ph12f1-word-fa: 5d142a05
+      w0ph12f1-word-de: f9c8ae4c
+      w0k6lyfz-meaning-en: bb5d157e
+      w0k6lyfz-meaning-fa: 99bbfdef
+      w0k6lyfz-meaning-de: 29ba4360
+      w0k6lyfz-word-en: a889afb3
+      w0k6lyfz-word-fa: 9d54e8dd
+      w0k6lyfz-word-de: 841a9b2f
+      w0ktl0xa-meaning-en: 071001f5
+      w0ktl0xa-meaning-fa: 88e2e2fc
+      w0ktl0xa-meaning-de: 186f3cb2
+      w0ktl0xa-word-en: 9af236f7
+      w0ktl0xa-word-fa: 9f880d6d
+      w0ktl0xa-word-de: e8b4bac6
+      w04qmcnq-meaning-en: fd4b778b
+      w04qmcnq-meaning-fa: 326fb2a1
+      w04qmcnq-meaning-de: 77eafb14
+      w04qmcnq-word-en: 128dedcf
+      w04qmcnq-word-fa: ca70e59b
+      w04qmcnq-word-de: 43f77518
+      w0ccdsms-meaning-en: f79fc821
+      w0ccdsms-meaning-fa: 165e5d65
+      w0ccdsms-meaning-de: 1e89cc49
+      w0ccdsms-word-en: f16406e2
+      w0ccdsms-word-fa: 7e6151e2
+      w0ccdsms-word-de: ad4a75d6
+      w1o274jk-meaning-en: 9a82656e
+      w1o274jk-meaning-fa: d90e5a84
+      w1o274jk-meaning-de: 3887a441
+      w1o274jk-word-en: e6ba1717
+      w1o274jk-word-fa: ff84f0fb
+      w1o274jk-word-de: 544b3ad8
+      w0kx2tgs-meaning-en: d5298fa3
+      w0kx2tgs-meaning-fa: 58d549b0
+      w0kx2tgs-meaning-de: 6138d7cb
+      w0kx2tgs-word-en: ffe38c22
+      w0kx2tgs-word-fa: 35ff1023
+      w0kx2tgs-word-de: "10717095"
+      w15p9kyy-meaning-en: "932e8749"
+      w15p9kyy-meaning-fa: af92d178
+      w15p9kyy-meaning-de: 51a195f2
+      w15p9kyy-word-en: a652b270
+      w15p9kyy-word-fa: baf35eb0
+      w15p9kyy-word-de: "55256184"
+      w1x3wor0-meaning-en: 572fa553
+      w1x3wor0-meaning-fa: 9d7c4afe
+      w1x3wor0-meaning-de: 12a05bfc
+      w1x3wor0-word-en: 7073fb18
+      w1x3wor0-word-fa: d1d18afb
+      w1x3wor0-word-de: aa6e142c

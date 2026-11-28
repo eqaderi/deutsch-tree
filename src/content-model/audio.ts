@@ -5,13 +5,14 @@
  * The voices were chosen on ticket #5: Piper's Thorsten (medium) reads
  * everything, and Kerstin (medium) is the second voice of a dialogue. A
  * third voice, for the radio discussion of three people in Hören, Teil 4,
- * was added on ticket #27: one speaker of Piper's MLS (medium) model. Since
+ * was added on ticket #27 and replaced on spec #39 by Piper's Eva K (x_low),
+ * because the MLS speaker it was could hardly be understood. Since
  * ticket #41 the learner chooses Thorsten or Kerstin for everything that one
  * person says (`CHOOSABLE_VOICES`); a dialogue keeps its speakers' voices.
  */
 import { z } from 'zod'
 
-export const VOICE_IDS = ['thorsten', 'kerstin', 'mls-5424'] as const
+export const VOICE_IDS = ['thorsten', 'kerstin', 'eva-k'] as const
 /** A voice by name. A content field that names who speaks takes one of these (`voiceSchema`). */
 export type VoiceId = (typeof VOICE_IDS)[number]
 
@@ -42,17 +43,20 @@ export interface Voice {
 /**
  * The voices. Thorsten and Kerstin are CC0. Kerstin is trained on top of a
  * model made from Hi-Fi TTS (CC BY 4.0, NVIDIA; reader Cori Samuel), so the
- * site credits it. The MLS model is trained on Multilingual LibriSpeech (CC
- * BY 4.0, Facebook AI; read from LibriVox audiobooks), so the site credits it
- * too. `mls-5424` is its speaker 5424 of that data set, Piper's speaker 12:
- * a voice clearly higher than Kerstin's, so three speakers of one text are
- * told apart by ear. Changing a voice's model keeps its audio keys:
+ * site credits it. Eva K is trained on the M-AILABS Speech Dataset (a
+ * BSD-style licence that asks to keep its copyright notice; read from
+ * LibriVox audiobooks), so the site credits it too. It is another woman than
+ * Kerstin, a little higher (median pitch about 184 Hz to Kerstin's 170) and
+ * darker, slower and plainer (16 kHz), so three speakers of one text are
+ * told apart by ear, and as easy to understand as Kerstin (spec #39: 2.2%
+ * word errors of a speech recogniser on ten lines, as Kerstin; the MLS
+ * speakers 18 to 31%). Changing a voice's model keeps its audio keys:
  * regenerate with `--force`.
  */
 export const VOICES: Readonly<Record<VoiceId, Voice>> = {
   thorsten: { model: 'de_DE-thorsten-medium', needsCredit: false },
   kerstin: { model: 'de_DE-kerstin-medium', needsCredit: true },
-  'mls-5424': { model: 'de_DE-mls-medium', speaker: 12, needsCredit: true },
+  'eva-k': { model: 'de_DE-eva_k-x_low', needsCredit: true },
 }
 
 /**

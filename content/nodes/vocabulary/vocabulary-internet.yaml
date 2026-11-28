@@ -1,36 +1,491 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-internet
 kind: vocabulary
 level: B1
 chapter: b1-words-media-free-time
 order: 2
-status: coming-soon
+status: published
 title:
   en: "The internet and messages"
   fa: "اینترنت و پیام‌ها"
   de: "Internet und Nachrichten"
+attemptSize: 15
 words:
+  # Netz and Netzwerk are both networks; neither is offered as a wrong meaning of the other.
   - word: Netz
+    class: noun
+    article: das
+    plural: Netze
+    level: B1
+    meaning:
+      en: (mobile) network, signal; the net (internet)
+      fa: آنتن (تلفن همراه)؛ اینترنت
+    definition: das Internet, oder die Verbindung, die ein Handy zum Telefonieren braucht
+    example:
+      de: Hier in den Bergen habe ich leider kein Netz.
+      en: Unfortunately I've got no signal up here in the mountains.
+      fa: متأسفانه اینجا در کوهستان آنتن ندارم.
+    tooCloseTo: [Netzwerk]
+
   - word: Netzwerk
+    class: noun
+    article: das
+    plural: Netzwerke
+    level: B1
+    meaning:
+      en: network (of computers or of people)
+      fa: شبکه (رایانه‌ها یا آدم‌ها)
+    definition: mehrere Computer, die miteinander verbunden sind; auch eine Gruppe von Menschen, die sich kennen und helfen
+    example:
+      de: Alle Computer im Büro sind in einem Netzwerk verbunden.
+      en: All the computers in the office are connected in a network.
+      fa: همهٔ رایانه‌های دفتر در یک شبکه به هم وصل‌اند.
+    tooCloseTo: [Netz]
+
+  # Plattform, Forum and Chat are all places to meet online; none is offered as a wrong meaning of another.
   - word: Plattform
+    class: noun
+    article: die
+    plural: Plattformen
+    level: B1
+    meaning:
+      en: (online) platform
+      fa: بستر اینترنتی، پلتفرم
+    definition: ein Dienst im Internet, bei dem viele Menschen etwas anbieten, suchen oder mit anderen teilen
+    example:
+      de: Auf dieser Plattform kann man gebrauchte Möbel verkaufen.
+      en: You can sell second-hand furniture on this platform.
+      fa: روی این بستر اینترنتی می‌شود مبلمان دست‌دوم فروخت.
+    alsoAccepted: [die Internetplattform, die Onlineplattform, die Online-Plattform]
+    tooCloseTo: [Forum, Chat]
+
   - word: Forum
+    class: noun
+    article: das
+    plural: Foren
+    level: B1
+    meaning:
+      en: (online) forum
+      fa: انجمن اینترنتی، تالار گفت‌وگو
+    definition: eine Seite im Internet, auf der Menschen über ein Thema schreiben, Fragen stellen und diskutieren
+    example:
+      de: In einem Forum habe ich eine Lösung für mein Problem gefunden.
+      en: I found a solution to my problem in a forum.
+      fa: در یک انجمن اینترنتی راه‌حل مشکلم را پیدا کردم.
+    tooCloseTo: [Plattform, Chat]
+
   - word: Chat
+    class: noun
+    article: der
+    plural: Chats
+    level: B1
+    meaning:
+      en: chat (online), chat group
+      fa: گفت‌وگوی اینترنتی، چت
+    definition: ein Gespräch im Internet, bei dem man kurze Texte schreibt und sofort eine Antwort bekommt
+    example:
+      de: Im Chat haben wir schnell einen Termin für das Treffen gefunden.
+      en: In the chat we quickly found a date for the meeting.
+      fa: در گروه گفت‌وگو زود یک وقت برای دیدار پیدا کردیم.
+    alsoAccepted: [das Chat]
+    tooCloseTo: [Plattform, Forum]
+
   - word: User
+    class: noun
+    article: der
+    plural: User
+    level: B1
+    meaning:
+      en: user (of a computer, an app or a website)
+      fa: کاربر
+    definition: eine Person, die einen Computer, ein Programm oder eine Seite im Internet benutzt
+    example:
+      de: Die Seite hat schon über eine Million User.
+      en: The site already has over a million users.
+      fa: این سایت تا حالا بیش از یک میلیون کاربر دارد.
+    alsoAccepted: [die Userin, der Nutzer, die Nutzerin, der Benutzer, die Benutzerin]
+
   - word: Daten
+    class: noun
+    article: die
+    number: plural-only
+    level: B1
+    meaning:
+      en: data
+      fa: داده‌ها، اطلاعات
+    definition: Informationen, die man auf einem Computer speichert oder schickt, zum Beispiel Namen, Zahlen und Bilder
+    example:
+      de: Bitte geben Sie Ihre persönlichen Daten in das Formular ein.
+      en: Please enter your personal details in the form.
+      fa: لطفاً اطلاعات شخصی‌تان را در فرم وارد کنید.
+
+  # Klick and klicken name the same act; neither is offered as a wrong meaning of the other.
   - word: Klick
+    class: noun
+    article: der
+    plural: Klicks
+    level: B1
+    meaning:
+      en: a click (of the mouse)
+      fa: کلیک
+    definition: ein kurzes Drücken auf die Maustaste oder auf den Bildschirm
+    example:
+      de: Mit einem Klick können Sie das Ticket kaufen.
+      en: You can buy the ticket with one click.
+      fa: با یک کلیک می‌توانید بلیت را بخرید.
+    alsoAccepted: [der Mausklick]
+    tooCloseTo: [klicken]
+
   - word: klicken
+    class: verb
+    level: B1
+    meaning:
+      en: to click
+      fa: کلیک کردن
+    definition: mit der Maus kurz auf etwas auf dem Bildschirm drücken, zum Beispiel auf einen Link
+    example:
+      de: Klicken Sie hier, um sich anzumelden.
+      en: Click here to log in.
+      fa: برای ورود به حساب کاربری اینجا کلیک کنید.
+    alsoAccepted: [anklicken]
+    tooCloseTo: [Klick]
+
   - word: googeln
+    class: verb
+    level: B1
+    meaning:
+      en: to google, to look up online
+      fa: در گوگل جست‌وجو کردن
+    definition: mit einer Suchmaschine im Internet nach etwas suchen
+    example:
+      de: Die Öffnungszeiten habe ich schnell gegoogelt.
+      en: I quickly googled the opening hours.
+      fa: ساعت کار را زود در گوگل پیدا کردم.
+
+  # bloggen and twittern both mean writing online for others to read; neither is offered as a wrong meaning of the other.
   - word: bloggen
+    class: verb
+    level: B1
+    meaning:
+      en: to blog, to write a blog
+      fa: وبلاگ نوشتن
+    definition: regelmäßig Texte über ein Thema oder über sein Leben ins Internet schreiben, die alle lesen können
+    example:
+      de: Meine Schwester bloggt über ihre Reisen durch Asien.
+      en: My sister blogs about her travels through Asia.
+      fa: خواهرم دربارهٔ سفرهایش در آسیا وبلاگ می‌نویسد.
+    tooCloseTo: [twittern]
+
   - word: twittern
+    class: verb
+    level: B1
+    meaning:
+      en: to tweet, to post short messages
+      fa: توییت کردن
+    definition: sehr kurze Nachrichten auf einer bekannten Plattform im Internet schreiben, die viele lesen
+    example:
+      de: Der Minister hat am Morgen über die Wahl getwittert.
+      en: The minister tweeted about the election in the morning.
+      fa: وزیر صبح دربارهٔ انتخابات توییت کرد.
+    tooCloseTo: [bloggen]
+
   - word: mailen
+    class: verb
+    level: B1
+    meaning:
+      en: to email, to send by email
+      fa: ایمیل کردن، با ایمیل فرستادن
+    definition: eine Nachricht oder eine Datei per E-Mail schicken
+    example:
+      de: Können Sie mir den Vertrag bis morgen mailen?
+      en: Can you email me the contract by tomorrow?
+      fa: می‌توانید قرارداد را تا فردا برایم ایمیل کنید؟
+    alsoAccepted: [e-mailen]
+
   - word: hochladen
+    class: verb
+    level: B1
+    meaning:
+      en: to upload
+      fa: بارگذاری کردن، آپلود کردن
+    definition: eine Datei vom eigenen Computer oder Handy ins Internet bringen
+    example:
+      de: Ich lade die Fotos von der Hochzeit heute Abend hoch.
+      en: I'll upload the wedding photos this evening.
+      fa: عکس‌های عروسی را امشب بارگذاری می‌کنم.
+    alsoAccepted: [uploaden]
+
   - word: löschen
+    class: verb
+    level: B1
+    meaning:
+      en: to delete, to erase
+      fa: پاک کردن، حذف کردن
+    definition: eine Datei, eine Nachricht oder ein Foto wegmachen, sodass es nicht mehr da ist
+    example:
+      de: Ich habe aus Versehen alle Nachrichten gelöscht.
+      en: I accidentally deleted all my messages.
+      fa: ناخواسته همهٔ پیام‌ها را پاک کردم.
+    alsoAccepted: [entfernen]
+
   - word: tippen
+    class: verb
+    level: B1
+    meaning:
+      en: to type, to tap (on a keyboard or screen)
+      fa: تایپ کردن
+    definition: mit den Fingern auf einer Tastatur oder einem Bildschirm schreiben
+    example:
+      de: Sie tippt im Bus eine lange Nachricht an ihre Freundin.
+      en: On the bus she's typing a long message to her friend.
+      fa: او در اتوبوس پیام بلندی برای دوستش تایپ می‌کند.
+
+  # virtuell and digital are near each other; neither is offered as a wrong meaning of the other.
   - word: virtuell
+    class: adjective
+    level: B1
+    meaning:
+      en: virtual
+      fa: مجازی
+    definition: nicht wirklich da, sondern nur im Computer oder im Internet
+    example:
+      de: Das Museum bietet auch einen virtuellen Rundgang an.
+      en: The museum also offers a virtual tour.
+      fa: موزه بازدید مجازی هم دارد.
+    tooCloseTo: [digital]
+
   - word: digital
+    class: adjective
+    level: B1
+    meaning:
+      en: digital (as data, not on paper)
+      fa: دیجیتال (به‌صورت داده، نه روی کاغذ)
+    definition: als Daten auf einem Computer gespeichert oder geschickt, nicht auf Papier
+    example:
+      de: Die Zeitung kann man auch digital lesen.
+      en: You can also read the newspaper digitally.
+      fa: این روزنامه را به‌صورت دیجیتال هم می‌شود خواند.
+    alsoAccepted: [elektronisch]
+    tooCloseTo: [virtuell]
+
   - word: checken
+    class: verb
+    level: B1
+    meaning:
+      en: to check (informal), to have a quick look
+      fa: (محاوره‌ای) سریع بررسی کردن، نگاهی انداختن
+    definition: schnell nachsehen, ob etwas stimmt oder ob es etwas Neues gibt
+    example:
+      de: Ich checke kurz meine E-Mails, dann können wir los.
+      en: I'll quickly check my emails, then we can go.
+      fa: یک نگاه سریع به ایمیل‌هایم می‌اندازم، بعد می‌توانیم برویم.
+    alsoAccepted: [kontrollieren, überprüfen, prüfen, nachsehen, nachschauen]
+
   - word: Mobilbox
+    class: noun
+    article: die
+    plural: Mobilboxen
+    level: B1
+    meaning:
+      en: voicemail (of a mobile phone)
+      fa: پیغام‌گیر تلفن همراه
+    definition: ein Dienst, bei dem ein Anrufer eine Nachricht sprechen kann, wenn man nicht ans Handy geht
+    example:
+      de: Ich habe dir eine Nachricht auf die Mobilbox gesprochen.
+      en: I left you a message on your voicemail.
+      fa: روی پیغام‌گیر گوشی‌ات برایت پیغام گذاشتم.
+    alsoAccepted: [die Mailbox]
+
   - word: Rufnummer
+    class: noun
+    article: die
+    plural: Rufnummern
+    level: B1
+    meaning:
+      en: (telephone) number
+      fa: شمارهٔ تلفن
+    definition: die Zahlen, die man wählt, wenn man jemanden anrufen will
+    example:
+      de: Unsere Rufnummer finden Sie auf der Webseite.
+      en: You'll find our phone number on the website.
+      fa: شمارهٔ تلفن ما را در وب‌سایت پیدا می‌کنید.
+    alsoAccepted: [die Telefonnummer, die Nummer]
+
   - word: faxen
+    class: verb
+    level: B1
+    meaning:
+      en: to fax
+      fa: فکس کردن
+    definition: ein Blatt über die Telefonleitung an ein anderes Gerät schicken, das es dort ausdruckt
+    example:
+      de: Die Arztpraxis faxt das Rezept direkt an die Apotheke.
+      en: The doctor's surgery faxes the prescription straight to the pharmacy.
+      fa: مطب نسخه را مستقیم به داروخانه فکس می‌کند.
+
   - word: Briefumschlag
+    class: noun
+    article: der
+    plural: Briefumschläge
+    level: B1
+    meaning:
+      en: envelope
+      fa: پاکت نامه
+    definition: eine Hülle aus Papier, in die man einen Brief steckt, bevor man ihn schickt
+    example:
+      de: Vergiss nicht, die Briefmarke auf den Briefumschlag zu kleben.
+      en: Don't forget to stick the stamp on the envelope.
+      fa: یادت نرود تمبر را روی پاکت بچسبانی.
+    alsoAccepted: [der Umschlag, das Kuvert, das Couvert]
+
+review:
+  - reviewer: "independent AI agents (three fresh Claude Opus 5.5 subagents, review
+      sheets only: all questions, then the ones changed to settle the first
+      one's answers and objections, then the ones left open after the second
+      one's; not people)"
+    date: 2026-11-28
+    questions:
+      w0uy4s7m-meaning-en: 12ba72d2
+      w0uy4s7m-meaning-fa: ecaeaa74
+      w0uy4s7m-meaning-de: d5a87859
+      w0uy4s7m-word-en: d88a4257
+      w0uy4s7m-word-fa: 6917ee5b
+      w0uy4s7m-word-de: 0475c0b4
+      w18rpc53-meaning-en: bf325d48
+      w18rpc53-meaning-fa: 8e60fa3f
+      w18rpc53-meaning-de: "63571042"
+      w18rpc53-word-en: 1dcbf566
+      w18rpc53-word-fa: 1542515e
+      w18rpc53-word-de: aba813f9
+      w0u32f6d-meaning-en: a20acfe1
+      w0u32f6d-meaning-fa: 73b05469
+      w0u32f6d-meaning-de: 76370ec4
+      w1q9r1zh-meaning-en: 2789c651
+      w1q9r1zh-meaning-fa: 52298c7a
+      w1q9r1zh-meaning-de: c8852714
+      w1q9r1zh-word-en: 402ea8a6
+      w1q9r1zh-word-fa: 8c3e3b01
+      w1q9r1zh-word-de: d66789e2
+      w0k2045u-meaning-en: 7c36343e
+      w0k2045u-meaning-fa: 7cf5bdcf
+      w0k2045u-meaning-de: 8936d048
+      w0k2045u-word-en: 246bc7fe
+      w0k2045u-word-fa: b3626754
+      w0k2045u-word-de: deac2736
+      w08ejzcq-meaning-en: 509ad7f3
+      w08ejzcq-meaning-fa: c34ac0a3
+      w08ejzcq-meaning-de: 5d32e0d0
+      w08ejzcq-word-en: d7ad7461
+      w08ejzcq-word-fa: 215943c6
+      w08ejzcq-word-de: 8e468a98
+      w09rfj54-meaning-en: fdd1c93d
+      w09rfj54-meaning-fa: ebf2f54a
+      w09rfj54-meaning-de: 9dce137d
+      w09rfj54-word-en: eb38941f
+      w09rfj54-word-fa: b71fcd6d
+      w09rfj54-word-de: b83c9ab3
+      w03dvtl4-meaning-en: 8a738047
+      w03dvtl4-meaning-fa: 950077dc
+      w03dvtl4-meaning-de: 26c419b6
+      w03dvtl4-word-en: f43db701
+      w03dvtl4-word-fa: 7b1258f4
+      w03dvtl4-word-de: af17c972
+      w0tlqebg-meaning-en: 834325f2
+      w0tlqebg-meaning-fa: 1f984321
+      w0tlqebg-meaning-de: c4b24f32
+      w0tlqebg-word-en: 72e2fc60
+      w0tlqebg-word-fa: d1e0da07
+      w0tlqebg-word-de: a7678e70
+      w1e2zuy6-meaning-en: b9ca752b
+      w1e2zuy6-meaning-fa: 287f84ed
+      w1e2zuy6-meaning-de: e38e5337
+      w1e2zuy6-word-en: 854a8835
+      w1e2zuy6-word-fa: 24653e5b
+      w1e2zuy6-word-de: 3eeb98c7
+      w1kcnw3f-meaning-en: 7cc0b146
+      w1kcnw3f-meaning-fa: 0f6eec8e
+      w1kcnw3f-meaning-de: f42f5a9d
+      w1kcnw3f-word-en: 945dfacf
+      w1kcnw3f-word-fa: 847d72fe
+      w1kcnw3f-word-de: 215f102c
+      w1271jks-meaning-en: 16998c9a
+      w1271jks-meaning-fa: 4a6e1136
+      w1271jks-meaning-de: cfdb8b6b
+      w1271jks-word-en: a9191bfa
+      w1271jks-word-fa: 55fa8409
+      w1271jks-word-de: f64d3af4
+      w0vx96ok-meaning-en: 080d49f1
+      w0vx96ok-meaning-fa: ffe27794
+      w0vx96ok-meaning-de: 826fdd31
+      w0vx96ok-word-en: 37f0743e
+      w0vx96ok-word-fa: 0c78a649
+      w0vx96ok-word-de: 089db605
+      w0uodkrc-meaning-en: a7cae175
+      w0uodkrc-meaning-fa: afaf13b2
+      w0uodkrc-meaning-de: be9b0cef
+      w0uodkrc-word-en: 83b0c1af
+      w0uodkrc-word-fa: 744796fe
+      w0uodkrc-word-de: ad70e38f
+      w1pxv2sc-meaning-en: 86aec2bc
+      w1pxv2sc-meaning-fa: eb883268
+      w1pxv2sc-meaning-de: dbf36da2
+      w1pxv2sc-word-en: 88b938b5
+      w1pxv2sc-word-fa: ebcb9c20
+      w1pxv2sc-word-de: f7b0ecb7
+      w131bmc6-meaning-en: 75f98112
+      w131bmc6-meaning-fa: 388c3cca
+      w131bmc6-meaning-de: 85883b75
+      w131bmc6-word-en: 7afc8af7
+      w131bmc6-word-fa: "0e221135"
+      w131bmc6-word-de: "4e442532"
+      w0mv7h9t-meaning-en: 190a2ee7
+      w0mv7h9t-meaning-fa: ddc89987
+      w0mv7h9t-meaning-de: 84d20158
+      w0mv7h9t-word-en: "82746487"
+      w0mv7h9t-word-fa: d4750572
+      w0mv7h9t-word-de: b4d42a1c
+      w02pim91-meaning-en: e87a6bb9
+      w02pim91-meaning-fa: fa672313
+      w02pim91-meaning-de: 4d2164a3
+      w02pim91-word-en: 35e6bd35
+      w02pim91-word-fa: 2764d0fc
+      w02pim91-word-de: "345e7984"
+      w0v4tooq-meaning-en: f57548eb
+      w0v4tooq-meaning-fa: 6283ff33
+      w0v4tooq-meaning-de: 69b44ed1
+      w1rdolh5-meaning-en: 5e649c9c
+      w1rdolh5-meaning-fa: c621c171
+      w1rdolh5-meaning-de: 11ced11c
+      w1rdolh5-word-en: ef1038f6
+      w1rdolh5-word-fa: ff0a1941
+      w1rdolh5-word-de: e3dfffa1
+      w00tqgv7-meaning-en: cbe54852
+      w00tqgv7-meaning-fa: c7f1d329
+      w00tqgv7-meaning-de: 6f803238
+      w00tqgv7-word-en: 720b390f
+      w00tqgv7-word-fa: 73867f8b
+      w00tqgv7-word-de: d310eff8
+      w1xn6jjp-meaning-en: a04f6f0a
+      w1xn6jjp-meaning-fa: 2a2da790
+      w1xn6jjp-meaning-de: e6cb398d
+      w1xn6jjp-word-en: d50219d6
+      w1xn6jjp-word-fa: 131d1c71
+      w1xn6jjp-word-de: c5755f60
+      w13do2cz-meaning-en: 4841012d
+      w13do2cz-meaning-fa: 2841f1c9
+      w13do2cz-meaning-de: 8abd08bd
+      w13do2cz-word-en: cbf65ae3
+      w13do2cz-word-fa: 804734ee
+      w13do2cz-word-de: d97476c6
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 6 questions changed by the alsoAccepted audit, then 3 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0u32f6d-word-en: 587876ec
+      w0u32f6d-word-fa: c082afd7
+      w0u32f6d-word-de: c687b0f2
+      w0v4tooq-word-en: c30095c1
+      w0v4tooq-word-fa: 600e03ee
+      w0v4tooq-word-de: 9e5a35b4

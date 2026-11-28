@@ -1,34 +1,454 @@
 # Vocabulary theme of A1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-work
 kind: vocabulary
 level: A1
 chapter: a1-words-daily-life
 order: 3
-status: coming-soon
+status: published
 title:
   en: "Work and jobs"
   fa: "کار و شغل"
   de: "Arbeit und Beruf"
+attemptSize: 15
 words:
+  # Arbeit, Job, Beruf, Stelle and Arbeitsplatz overlap: each has a meaning of its own,
+  # and the closest ones are never offered as wrong meanings of each other.
   - word: Arbeit
+    class: noun
+    article: die
+    plural: Arbeiten
+    level: A1
+    meaning:
+      en: work
+      fa: کار
+    definition: eine Tätigkeit, für die man Geld bekommt, oder etwas, das viel Mühe macht
+    example:
+      de: Ich fahre mit dem Fahrrad zur Arbeit.
+      en: I cycle to work.
+      fa: با دوچرخه سر کار می‌روم.
+    alsoAccepted: [der Job]
+    tooCloseTo: [Job, Stelle, Beruf]
+
   - word: arbeiten
+    class: verb
+    level: A1
+    meaning:
+      en: to work
+      fa: کار کردن
+    definition: einen Beruf ausüben; in einer Firma, in einem Büro oder in einem Geschäft tätig sein
+    example:
+      de: Meine Schwester arbeitet in einem Krankenhaus.
+      en: My sister works in a hospital.
+      fa: خواهرم در یک بیمارستان کار می‌کند.
+
   - word: Beruf
+    class: noun
+    article: der
+    plural: Berufe
+    level: A1
+    meaning:
+      en: profession, occupation
+      fa: شغل، حرفه
+    definition: was man gelernt hat und viele Jahre lang macht, um Geld zu verdienen, zum Beispiel Koch oder Lehrerin
+    example:
+      de: Was sind Sie von Beruf?
+      en: What do you do for a living?
+      fa: شغلتان چیست؟
+    alsoAccepted: [der Job, die Tätigkeit]
+    tooCloseTo: [Job]
+
   - word: Job
+    class: noun
+    article: der
+    plural: Jobs
+    level: A1
+    meaning:
+      en: job (often a short or side job)
+      fa: کار (اغلب موقت یا پاره‌وقت)
+    definition: eine Arbeit, oft nur für kurze Zeit oder neben der Schule oder dem Studium
+    example:
+      de: Im Sommer habe ich einen Job in einem Café.
+      en: In the summer I have a job in a café.
+      fa: تابستان‌ها در یک کافه کار موقت دارم.
+    alsoAccepted: [die Arbeit, die Stelle]
+    tooCloseTo: [Arbeit, Beruf, Stelle]
+
   - word: Arbeitsplatz
+    class: noun
+    article: der
+    plural: Arbeitsplätze
+    level: A1
+    meaning:
+      en: workplace, place of work
+      fa: محل کار
+    definition: der Ort, an dem man jeden Tag arbeitet, zum Beispiel ein Tisch im Büro
+    example:
+      de: Mein Arbeitsplatz ist im dritten Stock.
+      en: My workplace is on the third floor.
+      fa: محل کار من در طبقهٔ سوم است.
+    alsoAccepted: [die Arbeitsstelle, die Arbeitsstätte]
+    tooCloseTo: [Stelle]
+
   - word: Firma
+    class: noun
+    article: die
+    plural: Firmen
+    level: A1
+    meaning:
+      en: company, firm
+      fa: شرکت
+    definition: ein Unternehmen, das Waren macht oder verkauft oder Dienste anbietet
+    example:
+      de: Die Firma hat fünfzig Mitarbeiter.
+      en: The company has fifty employees.
+      fa: این شرکت پنجاه کارمند دارد.
+    alsoAccepted: [das Unternehmen, der Betrieb]
+
   - word: Chef
+    class: noun
+    article: der
+    plural: Chefs
+    level: A1
+    meaning:
+      en: boss, head
+      fa: رئیس
+    definition: die Person, die bei der Arbeit sagt, was die anderen tun sollen
+    example:
+      de: Der Chef ist heute nicht im Büro.
+      en: The boss isn't in the office today.
+      fa: رئیس امروز در دفتر نیست.
+    alsoAccepted: [die Chefin, der Vorgesetzte, die Vorgesetzte, der Leiter, die Leiterin]
+
+  # A woman is "die Beamtin"; without an article it is "ein Beamter".
   - word: Beamte
+    class: noun
+    article: der
+    plural: Beamten
+    level: A1
+    meaning:
+      en: civil servant, official
+      fa: کارمند دولت
+    definition: eine Person, die für den Staat arbeitet, zum Beispiel in einem Amt
+    example:
+      de: Der Beamte hilft mir mit dem Formular.
+      en: The official helps me with the form.
+      fa: کارمند اداره در پر کردن فرم کمکم می‌کند.
+    alsoAccepted: [die Beamtin, ein Beamter, der Staatsbeamte]
+
   - word: Hausfrau
+    class: noun
+    article: die
+    plural: Hausfrauen
+    level: A1
+    meaning:
+      en: housewife
+      fa: زن خانه‌دار
+    definition: eine Frau, die keinen Beruf hat und zu Hause für die Familie sorgt
+    example:
+      de: Meine Mutter war lange Hausfrau.
+      en: My mother was a housewife for a long time.
+      fa: مادرم سال‌ها خانه‌دار بود.
+
   - word: Hausmann
+    class: noun
+    article: der
+    plural: Hausmänner
+    level: A1
+    meaning:
+      en: househusband
+      fa: مرد خانه‌دار
+    definition: ein Mann, der zu Hause bleibt, kocht und sich um die Kinder kümmert
+    example:
+      de: Mein Mann ist zurzeit Hausmann.
+      en: My husband is a househusband at the moment.
+      fa: شوهرم فعلاً خانه‌دار است.
+
   - word: Praktikum
+    class: noun
+    article: das
+    plural: Praktika
+    level: A1
+    meaning:
+      en: internship, work placement
+      fa: کارآموزی کوتاه‌مدت (در یک شرکت)
+    definition: man arbeitet eine Zeit lang in einer Firma, um einen Beruf kennenzulernen
+    example:
+      de: Im Juli mache ich ein Praktikum bei einer Bank.
+      en: In July I'm doing an internship at a bank.
+      fa: در ماه ژوئیه در یک بانک کارآموزی می‌کنم.
+
   - word: Stelle
+    class: noun
+    article: die
+    plural: Stellen
+    level: A1
+    meaning:
+      en: position, post (a job in a company)
+      fa: موقعیت شغلی، پست
+    definition: eine Arbeit in einer Firma, für die man sich bewerben kann
+    example:
+      de: Ich suche eine neue Stelle.
+      en: I'm looking for a new position.
+      fa: دنبال موقعیت شغلی تازه‌ای هستم.
+    alsoAccepted: [die Arbeitsstelle, die Position, der Posten, der Job, der Arbeitsplatz]
+    tooCloseTo: [Arbeit, Job, Arbeitsplatz]
+
   - word: verdienen
+    class: verb
+    level: A1
+    meaning:
+      en: to earn
+      fa: درآمد داشتن، پول درآوردن
+    definition: für die Arbeit Geld bekommen
+    example:
+      de: Er verdient nicht viel.
+      en: He doesn't earn much.
+      fa: درآمد زیادی ندارد.
+
   - word: arbeitslos
+    class: adjective
+    level: A1
+    meaning:
+      en: unemployed, out of work
+      fa: بیکار
+    definition: ohne Arbeit; man sucht eine Stelle
+    example:
+      de: Seit März ist er arbeitslos.
+      en: He has been unemployed since March.
+      fa: از ماه مارس بیکار است.
+    alsoAccepted: [erwerbslos, ohne Arbeit]
+
   - word: selbstständig
+    class: adjective
+    level: A1
+    meaning:
+      en: self-employed
+      fa: خویش‌فرما، دارای کار آزاد
+    definition: so, dass man für sich selbst arbeitet und keinen Chef hat
+    example:
+      de: Meine Tante ist selbstständig, sie hat ein kleines Geschäft.
+      en: My aunt is self-employed; she has a small shop.
+      fa: خاله‌ام کار آزاد دارد؛ مغازهٔ کوچکی دارد.
+    alsoAccepted: [selbständig]
+
   - word: Termin
+    class: noun
+    article: der
+    plural: Termine
+    level: A1
+    meaning:
+      en: appointment
+      fa: وقت قبلی، قرار ملاقات
+    definition: eine feste Zeit, zu der man zum Beispiel zum Arzt geht oder eine Person trifft
+    example:
+      de: Ich habe morgen um zehn einen Termin beim Arzt.
+      en: I have a doctor's appointment at ten tomorrow.
+      fa: فردا ساعت ده وقت دکتر دارم.
+
   - word: Plan
+    class: noun
+    article: der
+    plural: Pläne
+    level: A1
+    meaning:
+      en: plan
+      fa: طرح، نقشه (برای کارهای آینده)
+    definition: die Idee, was man in der Zukunft machen will und wie
+    example:
+      de: Hast du schon Pläne für das Wochenende?
+      en: Do you have any plans for the weekend yet?
+      fa: برای آخر هفته برنامه‌ای داری؟
+    alsoAccepted: [das Vorhaben]
+
   - word: Problem
+    class: noun
+    article: das
+    plural: Probleme
+    level: A1
+    meaning:
+      en: problem
+      fa: مشکل
+    definition: etwas Schwieriges, für das man eine Lösung braucht
+    example:
+      de: Kein Problem, ich helfe dir.
+      en: No problem, I'll help you.
+      fa: مشکلی نیست، کمکت می‌کنم.
+    alsoAccepted: [die Schwierigkeit]
+
   - word: Ordnung
+    class: noun
+    article: die
+    plural: Ordnungen
+    level: A1
+    meaning:
+      en: order, tidiness
+      fa: نظم، ترتیب
+    definition: der Zustand, wenn alles an seinem Platz ist
+    example:
+      de: Auf meinem Schreibtisch ist immer Ordnung.
+      en: My desk is always tidy.
+      fa: میز کارم همیشه مرتب است.
+
   - word: wichtig
+    class: adjective
+    level: A1
+    meaning:
+      en: important
+      fa: مهم
+    definition: von großer Bedeutung
+    example:
+      de: Morgen habe ich ein wichtiges Gespräch.
+      en: I have an important meeting tomorrow.
+      fa: فردا گفت‌وگوی مهمی دارم.
+    alsoAccepted: [bedeutend, bedeutsam]
+
   - word: fertig
+    class: adjective
+    level: A1
+    meaning:
+      en: finished, done, ready
+      fa: تمام، آماده
+    definition: so, dass nichts mehr zu tun ist
+    example:
+      de: Bist du fertig? Wir müssen los.
+      en: Are you ready? We have to go.
+      fa: آماده‌ای؟ باید راه بیفتیم.
+    alsoAccepted: [bereit, erledigt, beendet]
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; 126, then 34 questions)
+    date: 2026-11-28
+    questions:
+      w0hjipom-meaning-en: e602deaa
+      w0hjipom-meaning-fa: eb53985e
+      w0hjipom-meaning-de: 9297ea8e
+      w0hjipom-word-en: 4c56db11
+      w0hjipom-word-fa: 3dd89f71
+      w0hjipom-word-de: efcf3b2e
+      w17v3tdi-meaning-en: d94edbf4
+      w17v3tdi-meaning-fa: 50ed6cf5
+      w17v3tdi-meaning-de: d02b54ea
+      w17v3tdi-word-en: 3349dfdb
+      w17v3tdi-word-fa: 8354b60e
+      w17v3tdi-word-de: fc4a1450
+      w0evbjk1-meaning-en: 53d84da1
+      w0evbjk1-meaning-fa: ac735f76
+      w0evbjk1-word-en: 8deb5973
+      w0evbjk1-word-fa: c250769b
+      w0evbjk1-word-de: b286ce1d
+      w05064hp-meaning-en: 443a64ff
+      w05064hp-meaning-fa: a1a703dd
+      w120tzi6-meaning-en: b38f7fdf
+      w120tzi6-meaning-fa: 9a15408f
+      w120tzi6-meaning-de: 3a27c955
+      w120tzi6-word-en: dc7a80d3
+      w120tzi6-word-fa: d1f499ca
+      w120tzi6-word-de: d6d2344c
+      w0oh1itk-meaning-en: ae1fbb77
+      w0oh1itk-meaning-fa: 0a4e9c40
+      w0oh1itk-meaning-de: "25896919"
+      w0oh1itk-word-en: 6c1f8102
+      w0oh1itk-word-fa: d12fe16c
+      w0oh1itk-word-de: 2e4b2241
+      w06acoyz-meaning-en: 2e591aa1
+      w06acoyz-meaning-fa: c5996197
+      w06acoyz-meaning-de: f17a25ef
+      w06acoyz-word-en: f12e4937
+      w06acoyz-word-fa: 646d135f
+      w06acoyz-word-de: 3caaa3e2
+      w0fne1vf-meaning-en: 5fd8d155
+      w0fne1vf-meaning-fa: 94af67fd
+      w0fne1vf-meaning-de: aaba0df3
+      w0fne1vf-word-en: 421ddf90
+      w0fne1vf-word-fa: 1ea60eca
+      w0fne1vf-word-de: 9e46629c
+      w1xkabj8-meaning-en: 89fc204d
+      w1xkabj8-meaning-fa: c8e3b7e7
+      w1xkabj8-word-en: c3b69a00
+      w1xkabj8-word-fa: eebd5637
+      w1xkabj8-word-de: 7de76d3d
+      w0s4q28r-meaning-en: b260e284
+      w0s4q28r-meaning-fa: cd0bb6b9
+      w0s4q28r-meaning-de: 9cc825ef
+      w0s4q28r-word-en: 79daf1a5
+      w0s4q28r-word-fa: 531f1098
+      w0s4q28r-word-de: de82fa4b
+      w1od3r5h-meaning-en: eff5226b
+      w1od3r5h-meaning-fa: 46a31d3d
+      w1od3r5h-meaning-de: bab969e6
+      w1od3r5h-word-en: 9c4918d7
+      w1od3r5h-word-fa: 7fa09a8e
+      w1od3r5h-word-de: ad1dae5d
+      w06hsagz-meaning-en: 85cbc1dc
+      w06hsagz-meaning-fa: 15e563d0
+      w06hsagz-meaning-de: 163fb98f
+      w06hsagz-word-en: 73aa5523
+      w06hsagz-word-fa: 4470948e
+      w06hsagz-word-de: bb43f957
+      w1pj3471-meaning-en: 12db815e
+      w1pj3471-meaning-fa: a73bc66d
+      w1pj3471-meaning-de: e256a4ab
+      w1pj3471-word-en: f0a4aab4
+      w1pj3471-word-fa: 8c806001
+      w1pj3471-word-de: abd6608e
+      w0u0cko2-meaning-en: e4e872dc
+      w0u0cko2-meaning-fa: 3436d2ae
+      w0u0cko2-meaning-de: 1f696439
+      w0u0cko2-word-en: 9c8503ad
+      w0u0cko2-word-fa: 8b8c250f
+      w0u0cko2-word-de: 1e03db9f
+      w0bue62p-meaning-en: bcfae62f
+      w0bue62p-meaning-fa: 23751af6
+      w0bue62p-meaning-de: 987a6a46
+      w1wl15dk-meaning-en: b5ed4059
+      w1wl15dk-meaning-fa: 00c4f50e
+      w1wl15dk-meaning-de: 1ce9f606
+      w1rs3pnc-meaning-en: 06639da8
+      w1rs3pnc-meaning-fa: cf1fd539
+      w1r4ri0g-meaning-en: 0cf75114
+      w1r4ri0g-meaning-fa: 61f27132
+      w1r4ri0g-meaning-de: 46d03359
+      w1r4ri0g-word-en: 4e6984b4
+      w1r4ri0g-word-fa: 47e4f972
+      w1r4ri0g-word-de: 4485f9ac
+      w1bkirmv-meaning-en: 011dabaa
+      w1bkirmv-meaning-fa: 268cc31e
+      w1bkirmv-meaning-de: 08b72e61
+      w1bkirmv-word-en: e752ff56
+      w1bkirmv-word-fa: 6623f8c3
+      w1bkirmv-word-de: e5c26719
+      w0edzv5k-meaning-en: 3992fff0
+      w0edzv5k-meaning-fa: 80ba2d4d
+      w0edzv5k-meaning-de: 22cd937d
+      w0edzv5k-word-en: 16c53e6f
+      w0edzv5k-word-fa: 7d4cc6ad
+      w0edzv5k-word-de: cff8b555
+      w13cq4o7-meaning-en: 6f4bec09
+      w13cq4o7-meaning-fa: 9e8ab02a
+      w13cq4o7-meaning-de: 0e437ccb
+      w13cq4o7-word-en: 4dba9bb6
+      w13cq4o7-word-fa: 09b626be
+      w13cq4o7-word-de: b5bca69e
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w0evbjk1-meaning-de: 6b1599e4
+      w05064hp-meaning-de: e0d24aac
+      w05064hp-word-en: f26a115d
+      w05064hp-word-fa: 9bbe8b0d
+      w05064hp-word-de: 1184f746
+      w1xkabj8-meaning-de: e45f6160
+      w0bue62p-word-en: 31d6c631
+      w0bue62p-word-fa: 2dd89b84
+      w0bue62p-word-de: 2f5e7785
+      w1wl15dk-word-en: 456e2ab2
+      w1wl15dk-word-fa: adb09470
+      w1wl15dk-word-de: 0b945b1a
+      w1rs3pnc-meaning-de: ea92cce2
+      w1rs3pnc-word-en: 24bd4af3
+      w1rs3pnc-word-fa: 1149c429
+      w1rs3pnc-word-de: 5b11045e

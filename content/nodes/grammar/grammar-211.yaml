@@ -1,13 +1,325 @@
-# Grammar list row 211.
+# Grammar list row 211. A review: no new forms. The full verb is row 21, the
+# Futur I row 25, the passive rows 47 to 49.
 id: grammar-211
 kind: grammar
 level: B1
 chapter: b1-passive
 order: 3
-status: coming-soon
+status: published
 recogniseOnly: false
 prerequisites: [grammar-021, grammar-025, grammar-049]
 title:
   en: "*werden*: three functions compared (review)"
   fa: "*werden*: مقایسهٔ سه نقش (مرور)"
   de: "*werden*: drei Funktionen im Vergleich (Wiederholung)"
+
+explanations:
+  en:
+    rule: >
+      *Werden* has three jobs, and the word that goes with it shows which
+      one. With an adjective or a noun it is a full verb and means "become":
+      *Es wird dunkel.* With a *Partizip II* it forms the passive: *Die Straße
+      wird gesperrt.* With an infinitive it forms the *Futur I*, for a plan,
+      a prediction or a guess: *Wir werden pünktlich sein.* In the *Perfekt*
+      both the full verb and the passive take *sein*, but their forms differ:
+      the full verb has *geworden* (*Sie ist Ingenieurin geworden.*), the
+      passive has *worden* (*Das Haus ist verkauft worden.*). A future time
+      word alone does not make a *Futur I*: *Er wird nächstes Jahr Vater* is
+      the full verb.
+  fa:
+    rule: >
+      فعل *werden* سه نقش دارد و واژه‌ای که همراه آن می‌آید نشان می‌دهد
+      کدام نقش را دارد. همراه با صفت یا اسم، فعل اصلی است و یعنی «شدن»: *Es
+      wird dunkel.* (هوا تاریک می‌شود.) همراه با صفت مفعولی (*Partizip II*)
+      جملهٔ مجهول می‌سازد: *Die Straße wird gesperrt.* (خیابان بسته می‌شود.)
+      همراه با مصدر، زمان آینده (*Futur I*) را می‌سازد که برای برنامه،
+      پیش‌بینی یا حدس به کار می‌رود: *Wir werden pünktlich sein.* در گذشتهٔ
+      نقلی (*Perfekt*) هم فعل اصلی و هم مجهول با *sein* می‌آیند، اما
+      صورتشان فرق دارد: فعل اصلی *geworden* می‌گیرد (*Sie ist Ingenieurin
+      geworden.*) و مجهول *worden* (*Das Haus ist verkauft worden.*). قید
+      زمان آینده به‌تنهایی جمله را زمان آینده نمی‌کند: در *Er wird nächstes
+      Jahr Vater* فعل *werden* فعل اصلی است.
+  de:
+    rule: >
+      *Werden* hat drei Funktionen. Das Wort dazu zeigt, welche. Mit einem
+      Adjektiv oder Nomen ist *werden* ein Vollverb: *Es wird dunkel.* Mit
+      einem Partizip II bildet es das Passiv: *Die Straße wird gesperrt.* Mit
+      einem Infinitiv bildet es das Futur I, für Pläne, Vorhersagen und
+      Vermutungen: *Wir werden pünktlich sein.* Im Perfekt haben das Vollverb
+      und das Passiv beide *sein*, aber die Formen sind anders: Das Vollverb
+      hat *geworden* (*Sie ist Ingenieurin geworden.*), das Passiv hat
+      *worden* (*Das Haus ist verkauft worden.*). Ein Wort wie *nächstes Jahr*
+      macht noch kein Futur I: *Er wird nächstes Jahr Vater* ist das Vollverb.
+
+# One row per function: what comes with werden, its Perfekt, an example.
+table:
+  columns:
+    - { en: Function, fa: نقش, de: Funktion }
+    - { en: "*werden* + …", fa: "*werden* + …", de: "*werden* + …" }
+    - { en: "*Perfekt*", fa: "گذشتهٔ نقلی (*Perfekt*)", de: Perfekt }
+    - { en: Example, fa: مثال, de: Beispiel }
+  rows:
+    - [Vollverb, Adjektiv / Nomen, ist … geworden, Es wird dunkel.]
+    - [Passiv, Partizip II, ist … worden, Die Straße wird gesperrt.]
+    - [Futur I, Infinitiv, –, Wir werden pünktlich sein.]
+
+examples:
+  - de: Im Herbst wird es früh dunkel.
+    en: In autumn it gets dark early.
+    fa: در پاییز هوا زود تاریک می‌شود.
+  - de: Sie ist Ingenieurin geworden.
+    en: She became an engineer.
+    fa: او مهندس شد.
+  - de: Die Straße wird morgen gesperrt.
+    en: The road will be closed tomorrow.
+    fa: خیابان فردا بسته می‌شود.
+  - de: Das Haus ist letztes Jahr verkauft worden.
+    en: The house was sold last year.
+    fa: خانه پارسال فروخته شد.
+  - de: Wir werden pünktlich sein.
+    en: We will be on time.
+    fa: سر وقت می‌رسیم.
+  - de: Er wird wohl noch im Büro sein.
+    en: He is probably still at the office.
+    fa: احتمالاً هنوز در دفتر است.
+  - de: Mein Bruder wird nächstes Jahr Vater.
+    en: My brother is going to be a father next year.
+    fa: برادرم سال آینده پدر می‌شود.
+  - de: Das Wetter ist am Nachmittag besser geworden.
+    en: The weather got better in the afternoon.
+    fa: بعدازظهر هوا بهتر شد.
+
+mistakes:
+  - wrong: Sie ist Ärztin worden.
+    right: Sie ist Ärztin geworden.
+    why:
+      en: '*Werden* meaning "become" has *geworden* in the *Perfekt*.'
+      fa: "*werden* به معنای «شدن» در گذشتهٔ نقلی *geworden* می‌گیرد."
+      de: "*Werden* als Vollverb hat im Perfekt *geworden*."
+  - wrong: Das Haus ist verkauft geworden.
+    right: Das Haus ist verkauft worden.
+    why:
+      en: "In the passive the form is *worden*, without *ge-*."
+      fa: "در مجهول صورت درست *worden* است، بدون *ge-*."
+      de: "Im Passiv heißt die Form *worden*, ohne *ge-*."
+  - wrong: Er wird morgen kommt.
+    right: Er wird morgen kommen.
+    why:
+      en: "The *Futur I* needs the infinitive at the end: *kommen*."
+      fa: "زمان آینده مصدر را در پایان جمله می‌خواهد: *kommen*."
+      de: "Im Futur I steht der Infinitiv am Ende: *kommen*."
+  - wrong: Das Wetter ist besser worden.
+    right: Das Wetter ist besser geworden.
+    why:
+      en: 'With an adjective *werden* means "become", so the *Perfekt* has *geworden*.'
+      fa: "*werden* همراه با صفت یعنی «شدن»، پس در گذشتهٔ نقلی *geworden* می‌آید."
+      de: "Mit einem Adjektiv ist *werden* ein Vollverb. Darum: *geworden*."
+
+questions:
+  - id: choice-1
+    type: multiple-choice
+    prompt: Es wird langsam kalt.
+    options: [Passiv, Vollverb, Futur I]
+    answer: Vollverb
+    explanation:
+      en: '*Werden* goes with an adjective (*kalt*): it means "become".'
+      fa: "*werden* همراه با صفت (*kalt*) آمده است و یعنی «شدن»."
+      de: "*Werden* steht mit einem Adjektiv (*kalt*): Vollverb."
+  - id: choice-2
+    type: multiple-choice
+    prompt: Das Fenster wird gleich geöffnet.
+    options: [Vollverb, Futur I, Passiv]
+    answer: Passiv
+    explanation:
+      en: "*Werden* goes with a *Partizip II* (*geöffnet*): the passive."
+      fa: "*werden* همراه با صفت مفعولی (*geöffnet*) آمده است: مجهول."
+      de: "*Werden* steht mit einem Partizip II (*geöffnet*): Passiv."
+  - id: choice-3
+    type: multiple-choice
+    prompt: Ich werde dich morgen anrufen.
+    options: [Futur I, Passiv, Vollverb]
+    answer: Futur I
+    explanation:
+      en: "*Werden* goes with an infinitive (*anrufen*): the *Futur I*."
+      fa: "*werden* همراه با مصدر (*anrufen*) آمده است: زمان آینده."
+      de: "*Werden* steht mit einem Infinitiv (*anrufen*): Futur I."
+  - id: choice-4
+    type: multiple-choice
+    prompt: Mein Sohn wird bald zehn.
+    options: [Futur I, Vollverb, Passiv]
+    answer: Vollverb
+    explanation:
+      en: 'There is no infinitive and no *Partizip II*: *werden* means "become", here an age.'
+      fa: "در جمله نه مصدر هست و نه صفت مفعولی: *werden* یعنی «شدن»، این‌جا برای سن."
+      de: "Hier gibt es keinen Infinitiv und kein Partizip II: Vollverb, hier für das Alter."
+  - id: choice-5
+    type: multiple-choice
+    prompt: Sie wird wohl schon zu Hause sein.
+    options: [Passiv, Futur I, Vollverb]
+    answer: Futur I
+    explanation:
+      en: "*Werden* with the infinitive *sein* and *wohl*: a guess, in the *Futur I*."
+      fa: "*werden* همراه با مصدر *sein* و *wohl*: حدسی در زمان آینده."
+      de: "*Werden* mit dem Infinitiv *sein* und *wohl*: eine Vermutung im Futur I."
+  - id: choice-6
+    type: multiple-choice
+    prompt: Hier wird ein neues Kino gebaut.
+    options: [Vollverb, Passiv, Futur I]
+    answer: Passiv
+    explanation:
+      en: "*Werden* goes with a *Partizip II* (*gebaut*): the passive."
+      fa: "*werden* همراه با صفت مفعولی (*gebaut*) آمده است: مجهول."
+      de: "*Werden* steht mit einem Partizip II (*gebaut*): Passiv."
+  - id: gap-1
+    type: gap-fill
+    prompt: Sie ist letztes Jahr Ärztin ___.
+    options: [worden, geworden, werden]
+    answer: geworden
+    explanation:
+      en: '*Werden* with a noun means "become"; its *Perfekt* has *geworden*.'
+      fa: "*werden* همراه با اسم یعنی «شدن» و در گذشتهٔ نقلی *geworden* می‌گیرد."
+      de: "*Werden* mit einem Nomen ist ein Vollverb. Im Perfekt: *geworden*."
+  - id: gap-2
+    type: gap-fill
+    prompt: Das Haus ist letztes Jahr verkauft ___.
+    options: [geworden, werden, worden]
+    answer: worden
+    explanation:
+      en: "After a *Partizip II* (*verkauft*) the passive has *worden*."
+      fa: "پس از صفت مفعولی (*verkauft*) مجهول *worden* می‌گیرد."
+      de: "Nach dem Partizip II (*verkauft*) steht im Passiv *worden*."
+  - id: gap-3
+    type: gap-fill
+    prompt: Es ist plötzlich sehr kalt ___.
+    options: [worden, geworden, werden]
+    answer: geworden
+    explanation:
+      en: '*Kalt* is an adjective: *werden* means "become", so *geworden*.'
+      fa: "*kalt* صفت است: *werden* یعنی «شدن»، پس *geworden*."
+      de: "*Kalt* ist ein Adjektiv. Darum: *geworden*."
+  - id: gap-4
+    type: gap-fill
+    prompt: Morgen ___ es bestimmt regnen.
+    options: [ist, wird, hat]
+    answer: wird
+    explanation:
+      en: "With the infinitive *regnen* at the end, it is the *Futur I*: *wird*."
+      fa: "با مصدر *regnen* در پایان جمله، زمان آینده است: *wird*."
+      de: "Mit dem Infinitiv *regnen* am Ende ist es Futur I: *wird*."
+  - id: typed-gap-1
+    type: typed-gap-fill
+    prompt: Mein Bruder ist Lehrer ___ (werden).
+    answers: [geworden]
+    explanation:
+      en: '*Werden* with a noun means "become"; its *Perfekt* has *geworden*.'
+      fa: "*werden* همراه با اسم یعنی «شدن» و در گذشتهٔ نقلی *geworden* می‌گیرد."
+      de: "*Werden* mit einem Nomen ist ein Vollverb. Im Perfekt: *geworden*."
+  - id: typed-gap-2
+    type: typed-gap-fill
+    prompt: Die Brücke ist 1965 gebaut ___ (werden).
+    answers: [worden]
+    explanation:
+      en: "After a *Partizip II* (*gebaut*) the passive has *worden*."
+      fa: "پس از صفت مفعولی (*gebaut*) مجهول *worden* می‌گیرد."
+      de: "Nach dem Partizip II (*gebaut*) steht im Passiv *worden*."
+  - id: typed-gap-3
+    type: typed-gap-fill
+    prompt: Das Wetter ist am Nachmittag besser ___ (werden).
+    answers: [geworden]
+    explanation:
+      en: '*Besser* is an adjective: *werden* means "become", so *geworden*.'
+      fa: "*besser* صفت است: *werden* یعنی «شدن»، پس *geworden*."
+      de: "*Besser* ist ein Adjektiv. Darum: *geworden*."
+  - id: typed-gap-4
+    type: typed-gap-fill
+    prompt: Die Straße ist gestern gesperrt ___ (werden).
+    answers: [worden]
+    explanation:
+      en: "After a *Partizip II* (*gesperrt*) the passive has *worden*."
+      fa: "پس از صفت مفعولی (*gesperrt*) مجهول *worden* می‌گیرد."
+      de: "Nach dem Partizip II (*gesperrt*) steht im Passiv *worden*."
+  - id: true-1
+    type: true-false
+    prompt: Das Wetter ist schlechter worden.
+    answer: false
+    explanation:
+      en: "With an adjective it is the full verb: *Das Wetter ist schlechter geworden.*"
+      fa: "همراه با صفت، *werden* فعل اصلی است: *Das Wetter ist schlechter geworden.*"
+      de: "Mit einem Adjektiv ist *werden* ein Vollverb: *Das Wetter ist schlechter geworden.*"
+  - id: true-2
+    type: true-false
+    prompt: Das Fahrrad ist schon repariert worden.
+    answer: true
+    explanation:
+      en: "*Partizip II* + *worden*: the *Passiv Perfekt*. The sentence is correct."
+      fa: "صفت مفعولی + *worden*: مجهول در گذشتهٔ نقلی. جمله درست است."
+      de: "Partizip II + *worden*: Passiv Perfekt. Der Satz ist richtig."
+  - id: true-3
+    type: true-false
+    prompt: Er wird morgen kommt.
+    answer: false
+    explanation:
+      en: "The *Futur I* needs the infinitive: *Er wird morgen kommen.*"
+      fa: "زمان آینده مصدر می‌خواهد: *Er wird morgen kommen.*"
+      de: "Im Futur I steht der Infinitiv: *Er wird morgen kommen.*"
+  - id: true-4
+    type: true-false
+    prompt: Meine Schwester ist Mutter geworden.
+    answer: true
+    explanation:
+      en: "*Werden* with a noun has *geworden* in the *Perfekt*. The sentence is correct."
+      fa: "*werden* همراه با اسم در گذشتهٔ نقلی *geworden* می‌گیرد. جمله درست است."
+      de: "*Werden* mit einem Nomen hat im Perfekt *geworden*. Der Satz ist richtig."
+  - id: error-1
+    type: find-error
+    prompt: Die Kinder sind sehr müde worden.
+    answer: worden
+    explanation:
+      en: "*Müde* is an adjective: *Die Kinder sind sehr müde geworden.*"
+      fa: "*müde* صفت است: *Die Kinder sind sehr müde geworden.*"
+      de: "*Müde* ist ein Adjektiv: *Die Kinder sind sehr müde geworden.*"
+  - id: error-2
+    type: find-error
+    prompt: Das Paket ist gestern geliefert geworden.
+    answer: geworden
+    explanation:
+      en: "After a *Partizip II* the passive has *worden*: *Das Paket ist gestern geliefert worden.*"
+      fa: "پس از صفت مفعولی، مجهول *worden* می‌گیرد: *Das Paket ist gestern geliefert worden.*"
+      de: "Nach dem Partizip II steht im Passiv *worden*: *Das Paket ist gestern geliefert worden.*"
+  - id: match-1
+    type: matching
+    answer:
+      - [Es wird dunkel., Vollverb]
+      - [Das Auto wird repariert., Passiv]
+      - [Ich werde dich besuchen., Futur I]
+    explanation:
+      en: "Adjective: full verb. *Partizip II*: passive. Infinitive: *Futur I*."
+      fa: "با صفت: فعل اصلی. با صفت مفعولی: مجهول. با مصدر: زمان آینده."
+      de: "Mit Adjektiv: Vollverb. Mit Partizip II: Passiv. Mit Infinitiv: Futur I."
+
+review:
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
+      on the review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      choice-1: 2886c7ed
+      choice-2: cf9c6739
+      choice-3: a3c79ba2
+      choice-4: a5f9b797
+      choice-5: e9b62123
+      choice-6: 5b00bf24
+      gap-1: b62f361b
+      gap-2: 2a1eecd2
+      gap-3: 189130b4
+      gap-4: f9dc77f4
+      typed-gap-1: 34d210ad
+      typed-gap-2: d017b03a
+      typed-gap-3: 62dfff74
+      typed-gap-4: a2f7d030
+      true-1: b5ba7dc5
+      true-2: 0d6b17d6
+      true-3: 2802a21e
+      true-4: 109dff4a
+      error-1: 374059b2
+      error-2: a4b5cf73
+      match-1: 4b7b20f2

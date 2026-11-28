@@ -1,39 +1,554 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-politics-state
 kind: vocabulary
 level: B1
 chapter: b1-words-society
 order: 1
-status: coming-soon
+status: published
 title:
   en: "Politics and the state"
   fa: "سیاست و دولت"
   de: "Politik und Staat"
+attemptSize: 15
 words:
+  # Staat is the country as a political whole, Regierung the people who govern it.
   - word: Staat
+    class: noun
+    article: der
+    plural: Staaten
+    level: B1
+    meaning:
+      en: state (a country as a political unit)
+      fa: کشور (به‌عنوان واحد سیاسی)، حکومت
+    definition: ein Land mit seinen Gesetzen, seinen Ämtern und seiner Regierung
+    example:
+      de: Der Staat bezahlt einen Teil der Kosten für den Kindergarten.
+      en: The state pays part of the cost of the nursery.
+      fa: حکومت بخشی از هزینهٔ مهدکودک را می‌پردازد.
+    tooCloseTo: [Regierung, Bund]
+
   - word: Regierung
+    class: noun
+    article: die
+    plural: Regierungen
+    level: B1
+    meaning:
+      en: government (the people who govern a country)
+      fa: دولت (هیئت وزیران)
+    definition: die Gruppe von Politikern, die ein Land führt, zum Beispiel der Kanzler und die Minister
+    example:
+      de: Die neue Regierung will mehr Geld für Schulen ausgeben.
+      en: The new government wants to spend more money on schools.
+      fa: دولت جدید می‌خواهد پول بیشتری برای مدرسه‌ها خرج کند.
+    alsoAccepted: [das Kabinett]
+    tooCloseTo: [Staat]
+
   - word: Parlament
+    class: noun
+    article: das
+    plural: Parlamente
+    level: B1
+    meaning:
+      en: parliament
+      fa: مجلس، پارلمان
+    definition: die Versammlung von gewählten Politikern, die über neue Gesetze entscheidet
+    example:
+      de: Das Parlament hat gestern über das neue Gesetz diskutiert.
+      en: Parliament discussed the new law yesterday.
+      fa: مجلس دیروز دربارهٔ قانون تازه بحث کرد.
+    alsoAccepted: [die Volksvertretung]
+    tooCloseTo: [Bundestag, Europäische Parlament]
+
   - word: Bundestag
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: the Bundestag (the German federal parliament)
+      fa: بوندستاگ (مجلس فدرال آلمان)
+    definition: das Parlament von ganz Deutschland, das in Berlin sitzt
+    example:
+      de: Alle vier Jahre wählen die Deutschen einen neuen Bundestag.
+      en: Every four years the Germans elect a new Bundestag.
+      fa: آلمانی‌ها هر چهار سال یک بار بوندستاگ تازه‌ای انتخاب می‌کنند.
+    tooCloseTo: [Parlament, Europäische Parlament]
+
   - word: Bundeskanzler
+    class: noun
+    article: der
+    plural: Bundeskanzler
+    level: B1
+    meaning:
+      en: Federal Chancellor (head of the German government)
+      fa: صدراعظم (رئیس دولت آلمان)
+    definition: der Politiker, der die Regierung in Deutschland oder Österreich leitet
+    example:
+      de: Der Bundeskanzler hat heute eine Rede im Bundestag gehalten.
+      en: The Chancellor gave a speech in the Bundestag today.
+      fa: صدراعظم امروز در بوندستاگ سخنرانی کرد.
+    alsoAccepted: [die Bundeskanzlerin, der Kanzler, die Kanzlerin]
+    tooCloseTo: [Bundespräsident]
+
   - word: Bundespräsident
+    class: noun
+    article: der
+    plural: Bundespräsidenten
+    level: B1
+    meaning:
+      en: Federal President (head of state of Germany or Austria)
+      fa: رئیس‌جمهور فدرال (رئیس کشور در آلمان یا اتریش)
+    definition: der Politiker an der Spitze des Staates in Deutschland oder Österreich, der aber nicht die Regierung führt
+    example:
+      de: Der Bundespräsident besucht nächste Woche Frankreich.
+      en: The Federal President is visiting France next week.
+      fa: رئیس‌جمهور فدرال هفتهٔ آینده به فرانسه سفر می‌کند.
+    alsoAccepted: [die Bundespräsidentin]
+    tooCloseTo: [Bundeskanzler]
+
   - word: Minister
+    class: noun
+    article: der
+    plural: Minister
+    level: B1
+    meaning:
+      en: minister (member of the government)
+      fa: وزیر
+    definition: ein Mitglied der Regierung, das für einen Bereich verantwortlich ist, zum Beispiel für Gesundheit
+    example:
+      de: Der Minister für Umwelt besucht heute unsere Stadt.
+      en: The environment minister is visiting our town today.
+      fa: وزیر محیط زیست امروز از شهر ما دیدن می‌کند.
+    alsoAccepted: [die Ministerin]
+
   - word: Bürgermeister
+    class: noun
+    article: der
+    plural: Bürgermeister
+    level: B1
+    meaning:
+      en: mayor
+      fa: شهردار
+    definition: die Person, die eine Stadt oder ein Dorf leitet
+    example:
+      de: Der Bürgermeister hat den neuen Spielplatz eröffnet.
+      en: The mayor opened the new playground.
+      fa: شهردار زمین بازی تازه را افتتاح کرد.
+    alsoAccepted: [die Bürgermeisterin]
+
   - word: Politik
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: politics
+      fa: سیاست
+    definition: alles, was mit der Führung eines Landes, mit Parteien und Wahlen zu tun hat
+    example:
+      de: Mein Bruder interessiert sich sehr für Politik.
+      en: My brother is very interested in politics.
+      fa: برادرم به سیاست خیلی علاقه دارد.
+
   - word: Politiker
+    class: noun
+    article: der
+    plural: Politiker
+    level: B1
+    meaning:
+      en: politician
+      fa: سیاستمدار
+    definition: eine Person, die in einer Partei, im Parlament oder in der Regierung arbeitet
+    example:
+      de: Viele Politiker sprechen vor der Wahl über Wohnungen.
+      en: Many politicians talk about housing before the election.
+      fa: بسیاری از سیاستمداران پیش از انتخابات دربارهٔ مسکن حرف می‌زنند.
+    alsoAccepted: [die Politikerin]
+
   - word: politisch
+    class: adjective
+    level: B1
+    meaning:
+      en: political
+      fa: سیاسی
+    definition: so, dass es mit der Führung eines Landes, mit Parteien oder Wahlen zu tun hat
+    example:
+      de: Wir sprechen beim Essen nicht über politische Themen.
+      en: We don't talk about political topics at dinner.
+      fa: سر غذا دربارهٔ موضوع‌های سیاسی حرف نمی‌زنیم.
+
   - word: Partei
+    class: noun
+    article: die
+    plural: Parteien
+    level: B1
+    meaning:
+      en: (political) party
+      fa: حزب
+    definition: eine Gruppe von Menschen mit ähnlichen politischen Zielen, die man wählen kann
+    example:
+      de: Welche Partei hast du bei der letzten Wahl gewählt?
+      en: Which party did you vote for in the last election?
+      fa: در انتخابات گذشته به کدام حزب رأی دادی؟
+
   - word: Wahl
+    class: noun
+    article: die
+    plural: Wahlen
+    level: B1
+    meaning:
+      en: election
+      fa: انتخابات
+    definition: wenn die Bürger entscheiden, wer im Parlament oder im Rathaus sitzt
+    example:
+      de: Die nächste Wahl ist im September.
+      en: The next election is in September.
+      fa: انتخابات بعدی در ماه سپتامبر است.
+
   - word: abstimmen
+    class: verb
+    level: B1
+    meaning:
+      en: to vote (on a question or a proposal)
+      fa: رأی دادن (دربارهٔ پیشنهاد یا موضوعی)
+    definition: zusammen entscheiden, indem jeder Ja oder Nein sagt oder die Hand hebt
+    example:
+      de: Am Ende der Versammlung stimmen alle Mitglieder über den Plan ab.
+      en: At the end of the meeting all the members vote on the plan.
+      fa: در پایان جلسه، همهٔ اعضا دربارهٔ این طرح رأی می‌دهند.
+
   - word: Demokratie
+    class: noun
+    article: die
+    plural: Demokratien
+    level: B1
+    meaning:
+      en: democracy
+      fa: دموکراسی، مردم‌سالاری
+    definition: eine Form des Staates, in der das Volk die Regierung wählt
+    example:
+      de: In einer Demokratie darf jeder seine Meinung sagen.
+      en: In a democracy everyone may say what they think.
+      fa: در دموکراسی هر کسی حق دارد نظرش را بگوید.
+    tooCloseTo: [demokratisch]
+
   - word: demokratisch
+    class: adjective
+    level: B1
+    meaning:
+      en: democratic
+      fa: دموکراتیک، مردم‌سالارانه
+    definition: so, dass alle mitbestimmen dürfen und die Mehrheit entscheidet
+    example:
+      de: Wir haben den Klassensprecher demokratisch gewählt.
+      en: We elected the class representative democratically.
+      fa: نمایندهٔ کلاس را به‌شیوهٔ دموکراتیک انتخاب کردیم.
+    tooCloseTo: [Demokratie]
+
   - word: konservativ
+    class: adjective
+    level: B1
+    meaning:
+      en: conservative
+      fa: محافظه‌کار
+    definition: so, dass man alte Werte und Traditionen behalten und wenig ändern möchte
+    example:
+      de: Mein Großvater wählt seit vielen Jahren eine konservative Partei.
+      en: My grandfather has voted for a conservative party for many years.
+      fa: پدربزرگم سال‌هاست به یک حزب محافظه‌کار رأی می‌دهد.
+
   - word: liberal
+    class: adjective
+    level: B1
+    meaning:
+      en: liberal
+      fa: لیبرال، آزادی‌خواه
+    definition: so, dass einem die Freiheit jedes einzelnen Menschen sehr wichtig ist
+    example:
+      de: Die Stadt ist für ihre liberale Politik bekannt.
+      en: The city is known for its liberal politics.
+      fa: این شهر به سیاست‌های لیبرالش شناخته می‌شود.
+    alsoAccepted: [freiheitlich]
+
   - word: Bund
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: the Federation (the federal level, as opposed to the federal states)
+      fa: فدراسیون (کل کشور در برابر ایالت‌ها)
+    definition: in Deutschland der ganze Staat, im Unterschied zu den einzelnen Ländern wie Bayern oder Hessen
+    example:
+      de: Die Autobahnen bezahlt der Bund, die Schulen bezahlen die Länder.
+      en: The federal government pays for the motorways, the states pay for the schools.
+      fa: هزینهٔ بزرگراه‌ها را دولت فدرال می‌پردازد و هزینهٔ مدرسه‌ها را ایالت‌ها.
+    tooCloseTo: [Staat, Bundesrepublik Deutschland]
+
   - word: Bundesland
+    class: noun
+    article: das
+    plural: Bundesländer
+    level: B1
+    meaning:
+      en: federal state (of Germany or Austria)
+      fa: ایالت (در آلمان یا اتریش)
+    definition: ein Teil von Deutschland oder Österreich mit eigener Regierung, zum Beispiel Bayern oder Tirol
+    example:
+      de: Deutschland hat sechzehn Bundesländer.
+      en: Germany has sixteen federal states.
+      fa: آلمان شانزده ایالت دارد.
+    alsoAccepted: [das Land]
+
   - word: Bundesrepublik Deutschland
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: the Federal Republic of Germany (the official name of Germany)
+      fa: جمهوری فدرال آلمان (نام رسمی آلمان)
+    definition: der offizielle Name des Staates mit der Hauptstadt Berlin
+    example:
+      de: Die Bundesrepublik Deutschland wurde im Jahr 1949 gegründet.
+      en: The Federal Republic of Germany was founded in 1949.
+      fa: جمهوری فدرال آلمان در سال ۱۹۴۹ بنیان گذاشته شد.
+    alsoAccepted: [Deutschland]
+    tooCloseTo: [Bund]
+
+  # EU and Europäische Union are the same; each is right when the other is asked for.
   - word: EU
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: the EU (the short name)
+      fa: اتحادیهٔ اروپا (نام کوتاه)
+    definition: die Abkürzung für die Gemeinschaft von vielen Staaten in Europa mit Sitz in Brüssel
+    example:
+      de: Viele Länder der EU bezahlen mit dem Euro.
+      en: Many countries of the EU pay with the euro.
+      fa: بسیاری از کشورهای اتحادیهٔ اروپا با یورو پرداخت می‌کنند.
+    alsoAccepted: [die Europäische Union]
+    tooCloseTo: [Europäische Union, Europäische Parlament]
+
   - word: Europäische Union
-  - word: Europäisches Parlament
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: the European Union (the full name)
+      fa: اتحادیهٔ اروپا (نام کامل)
+    definition: der lange Name für die Gemeinschaft von vielen Staaten in Europa mit Sitz in Brüssel
+    example:
+      de: In der Europäischen Union kann man ohne Visum reisen und arbeiten.
+      en: In the European Union you can travel and work without a visa.
+      fa: در اتحادیهٔ اروپا می‌توان بدون روادید سفر کرد و کار کرد.
+    alsoAccepted: [die EU]
+    tooCloseTo: [EU, Europäische Parlament]
+
+  - word: Europäische Parlament
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: the European Parliament
+      fa: پارلمان اروپا
+    definition: die Versammlung von Politikern aus allen Ländern der EU, die die Bürger direkt wählen
+    example:
+      de: Das Europäische Parlament trifft sich oft in Straßburg.
+      en: The European Parliament often meets in Strasbourg.
+      fa: پارلمان اروپا اغلب در استراسبورگ تشکیل جلسه می‌دهد.
+    alsoAccepted: [das Europaparlament, das EU-Parlament]
+    tooCloseTo: [Parlament, Bundestag, EU, Europäische Union]
+
   - word: staatlich
+    class: adjective
+    level: B1
+    meaning:
+      en: state, state-run (of or run by the state)
+      fa: دولتی
+    definition: so, dass es dem Staat gehört oder vom Staat kommt
+    example:
+      de: Meine Tochter geht auf eine staatliche Schule.
+      en: My daughter goes to a state school.
+      fa: دخترم به مدرسه‌ای دولتی می‌رود.
+
   - word: national
+    class: adjective
+    level: B1
+    meaning:
+      en: national (of a whole country)
+      fa: ملی
+    definition: so, dass es zu einem Volk oder einem Staat als Ganzem gehört, zum Beispiel eine Fahne oder ein Feiertag
+    example:
+      de: Der dritte Oktober ist in Deutschland ein nationaler Feiertag.
+      en: The third of October is a national holiday in Germany.
+      fa: سوم اکتبر در آلمان تعطیل ملی است.
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheets only: all 156 questions, then the 8 changed after the first one's
+      answers and objection; not people)"
+    date: 2026-11-28
+    questions:
+      w1a8awwm-meaning-en: 623b5151
+      w1a8awwm-meaning-fa: c3415dc0
+      w1a8awwm-meaning-de: d1d812f1
+      w1a8awwm-word-en: ff75dc5f
+      w1a8awwm-word-fa: 60a3ef9e
+      w1a8awwm-word-de: eda49716
+      w0w1gcdl-meaning-en: 2b69d530
+      w0w1gcdl-meaning-fa: 2e253cde
+      w0w1gcdl-meaning-de: 53a77921
+      w0w1gcdl-word-en: d864c3bc
+      w0w1gcdl-word-fa: c1af33d6
+      w0w1gcdl-word-de: 59bd2345
+      w12oco0h-meaning-en: 42a499df
+      w12oco0h-meaning-fa: f4e87023
+      w12oco0h-meaning-de: 93721ef7
+      w12oco0h-word-en: cde2faed
+      w12oco0h-word-fa: 4b5eb316
+      w12oco0h-word-de: 96ab97da
+      w0c956g9-meaning-en: ba474ce4
+      w0c956g9-meaning-fa: d152bfcd
+      w0c956g9-meaning-de: 4f8ca527
+      w0c956g9-word-en: 34ae3709
+      w0c956g9-word-fa: "73e00541"
+      w0c956g9-word-de: 20a98804
+      w08t8g0v-meaning-en: 9b159c0b
+      w08t8g0v-meaning-fa: 7fea8644
+      w08t8g0v-meaning-de: 294d54dd
+      w08t8g0v-word-en: bd9f1036
+      w08t8g0v-word-fa: 99a05c22
+      w08t8g0v-word-de: d05bf3cb
+      w09ryuvi-meaning-en: 8709f315
+      w09ryuvi-meaning-fa: "06329557"
+      w09ryuvi-meaning-de: e8753db6
+      w09ryuvi-word-en: bf67483c
+      w09ryuvi-word-fa: c013e227
+      w09ryuvi-word-de: 0dbbf94c
+      w0odd478-meaning-en: d644d1b9
+      w0odd478-meaning-fa: dfe792b7
+      w0odd478-meaning-de: b640fdd5
+      w0odd478-word-en: c4e2fc05
+      w0odd478-word-fa: 22fea933
+      w0odd478-word-de: 1a74133a
+      w0fn8lfi-meaning-en: c7633060
+      w0fn8lfi-meaning-fa: 2ed271f1
+      w0fn8lfi-meaning-de: cd9d65cb
+      w0fn8lfi-word-en: 8b1f5d34
+      w0fn8lfi-word-fa: cfcb57c5
+      w0fn8lfi-word-de: d1e7d313
+      w0jmqx3b-meaning-en: c241df80
+      w0jmqx3b-meaning-fa: 65d2ce22
+      w0jmqx3b-meaning-de: 1bcc319b
+      w0jmqx3b-word-en: f108ace9
+      w0jmqx3b-word-fa: b6aaf9ef
+      w0jmqx3b-word-de: ac7ea60c
+      w144rguv-meaning-en: 35e0a738
+      w144rguv-meaning-fa: 532c3c39
+      w144rguv-meaning-de: 0572af3a
+      w144rguv-word-en: b9f81d1d
+      w144rguv-word-fa: 678785fe
+      w144rguv-word-de: 2f0b3b8c
+      w12p4pil-meaning-en: 8dee6fa6
+      w12p4pil-meaning-fa: 8adad7e1
+      w12p4pil-meaning-de: 1621b33e
+      w12p4pil-word-en: 6cf4fc75
+      w12p4pil-word-fa: 97fcfd28
+      w12p4pil-word-de: c56aedbf
+      w1bvb7zw-meaning-en: 9ecd1ad2
+      w1bvb7zw-meaning-fa: "8555e020"
+      w1bvb7zw-meaning-de: 050201f0
+      w1bvb7zw-word-en: 60a5bbbc
+      w1bvb7zw-word-fa: e7be421d
+      w1bvb7zw-word-de: db68b86e
+      w1pp4gbm-meaning-en: 5ed1e2ab
+      w1pp4gbm-meaning-fa: b082e1a9
+      w1pp4gbm-meaning-de: d72160d1
+      w1pp4gbm-word-en: 21d12ca0
+      w1pp4gbm-word-fa: db298db3
+      w1pp4gbm-word-de: 895bdc93
+      w013jgh5-meaning-en: 52b64482
+      w013jgh5-meaning-fa: 92c07729
+      w013jgh5-meaning-de: 4dba0459
+      w013jgh5-word-en: f58ec80e
+      w013jgh5-word-fa: af861736
+      w013jgh5-word-de: 9165719e
+      w05g5jiv-meaning-en: e8856857
+      w05g5jiv-meaning-fa: fc57de52
+      w05g5jiv-meaning-de: 89181fe2
+      w05g5jiv-word-en: 599a72a5
+      w05g5jiv-word-fa: 747e301b
+      w05g5jiv-word-de: 6b36df9f
+      w07z86ud-meaning-en: a3dbe1d4
+      w07z86ud-meaning-fa: fda247d7
+      w07z86ud-meaning-de: 922da01d
+      w07z86ud-word-en: 6e31e774
+      w07z86ud-word-fa: 3eb1a3e0
+      w07z86ud-word-de: 1d93f01e
+      w0hzbrlr-meaning-en: 1ed409bb
+      w0hzbrlr-meaning-fa: c6036e01
+      w0hzbrlr-meaning-de: 29c9359d
+      w0hzbrlr-word-en: 431bc28e
+      w0hzbrlr-word-fa: f38140c8
+      w0hzbrlr-word-de: e5762972
+      w1cqm6sk-meaning-en: 16d2019a
+      w1cqm6sk-meaning-fa: aa664e96
+      w1cqm6sk-meaning-de: 028efb8b
+      w1cqm6sk-word-en: 38354c5b
+      w1cqm6sk-word-fa: 6ce38260
+      w1cqm6sk-word-de: 9e1a462b
+      w06m2zpm-meaning-en: 787c4dd8
+      w06m2zpm-meaning-fa: b04b4758
+      w06m2zpm-meaning-de: dd6250e3
+      w06m2zpm-word-en: f8f37b81
+      w06m2zpm-word-fa: de3feb63
+      w06m2zpm-word-de: 41bc00d1
+      w1t18tf3-meaning-en: 75c1016a
+      w1t18tf3-meaning-fa: bc2810b8
+      w1t18tf3-meaning-de: 69ca83d3
+      w1t18tf3-word-en: ce817ded
+      w1t18tf3-word-fa: 335c64c8
+      w1t18tf3-word-de: d04a459e
+      w0d3ingm-meaning-en: 33d6634b
+      w0d3ingm-meaning-fa: f77c3daf
+      w0d3ingm-meaning-de: 9371718c
+      w0d3ingm-word-en: 2332a76f
+      w0d3ingm-word-fa: 50f55859
+      w0d3ingm-word-de: cc535924
+      w0m334uv-meaning-en: 2e632e17
+      w0m334uv-meaning-fa: 890dd091
+      w0m334uv-meaning-de: 933637a3
+      w0m334uv-word-en: 23fb47fe
+      w0m334uv-word-fa: 9325a0a5
+      w0m334uv-word-de: 6a6e0276
+      w1e3uqjj-meaning-en: c08d121b
+      w1e3uqjj-meaning-fa: b4d6ac14
+      w1e3uqjj-meaning-de: 08d58560
+      w1e3uqjj-word-en: 2e6dd5c3
+      w1e3uqjj-word-fa: 3be5e47e
+      w1e3uqjj-word-de: 52a94a0c
+      w0rkz60d-meaning-en: 9fecd89c
+      w0rkz60d-meaning-fa: 450919d3
+      w0rkz60d-meaning-de: b70b037e
+      w0rkz60d-word-en: 16eaf552
+      w0rkz60d-word-fa: 2601dff4
+      w0rkz60d-word-de: a3b544cc
+      w1n2asm0-meaning-en: 017b18dd
+      w1n2asm0-meaning-fa: a18a2a45
+      w1n2asm0-meaning-de: 22faa9d9
+      w1n2asm0-word-en: 97e8fe55
+      w1n2asm0-word-fa: 55a5d847
+      w1n2asm0-word-de: 523a234f
+      w0snosrj-meaning-en: acff7c8e
+      w0snosrj-meaning-fa: 77ba9408
+      w0snosrj-meaning-de: c6ce712c
+      w0snosrj-word-en: 1b42c9a8
+      w0snosrj-word-fa: "5e639665"
+      w0snosrj-word-de: 1786f9d4

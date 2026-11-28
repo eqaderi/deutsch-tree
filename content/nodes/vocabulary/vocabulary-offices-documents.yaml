@@ -1,40 +1,578 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-offices-documents
 kind: vocabulary
 level: B1
 chapter: b1-words-work-money
 order: 8
-status: coming-soon
+status: published
 title:
   en: "Offices and documents"
   fa: "اداره‌ها و مدارک"
   de: "Ämter und Dokumente"
+attemptSize: 15
 words:
+  # Das Amt and die Behörde are the same thing in everyday use; each is right when the other is asked for.
   - word: Amt
+    class: noun
+    article: das
+    plural: Ämter
+    level: B1
+    meaning:
+      en: (government) office
+      fa: اداره (دولتی)
+    definition: ein Büro des Staates oder der Stadt, das sich um bestimmte Aufgaben kümmert, zum Beispiel um Pässe oder Steuern
+    example:
+      de: Morgen muss ich wegen meines Passes aufs Amt.
+      en: Tomorrow I have to go to the office about my passport.
+      fa: فردا به خاطر گذرنامه‌ام باید به اداره بروم.
+    alsoAccepted: [die Behörde]
+    tooCloseTo: [Behörde, Verwaltung]
+
   - word: Behörde
+    class: noun
+    article: die
+    plural: Behörden
+    level: B1
+    meaning:
+      en: authority, public body
+      fa: مرجع دولتی، سازمان دولتی
+    definition: eine Stelle des Staates, die öffentliche Aufgaben erledigt und Entscheidungen trifft
+    example:
+      de: Die Behörde hat meinen Antrag abgelehnt.
+      en: The authority rejected my application.
+      fa: سازمان دولتی درخواستم را رد کرد.
+    alsoAccepted: [das Amt]
+    tooCloseTo: [Amt, Verwaltung]
+
   - word: Verwaltung
+    class: noun
+    article: die
+    plural: Verwaltungen
+    level: B1
+    meaning:
+      en: administration
+      fa: امور اداری، مدیریت اداری
+    definition: die Leute und Büros, die in einer Stadt, einer Firma oder einer Schule alles organisieren
+    example:
+      de: Die Verwaltung der Universität ist im ersten Stock.
+      en: The university administration is on the first floor.
+      fa: بخش امور اداری دانشگاه در طبقهٔ اول است.
+    alsoAccepted: [die Administration]
+    tooCloseTo: [Amt, Behörde]
+
   - word: Gemeinde
+    class: noun
+    article: die
+    plural: Gemeinden
+    level: B1
+    meaning:
+      en: municipality, local council
+      fa: شهرداری (واحد محلی)
+    definition: ein Dorf oder eine kleine Stadt, die sich selbst organisiert und eigene Aufgaben hat
+    example:
+      de: Unsere Gemeinde baut einen neuen Kindergarten.
+      en: Our municipality is building a new nursery school.
+      fa: شهرداری ما یک مهدکودک جدید می‌سازد.
+    alsoAccepted: [die Kommune]
+
+  # Der Antrag is the written request, beantragen is to make it; neither is offered as a wrong meaning of the other.
   - word: Antrag
+    class: noun
+    article: der
+    plural: Anträge
+    level: B1
+    meaning:
+      en: application (a written request to an office)
+      fa: درخواست‌نامه، تقاضای کتبی
+    definition: ein Formular oder ein Brief, mit dem man ein Amt um etwas bittet
+    example:
+      de: Den Antrag für das Kindergeld müssen Sie online ausfüllen.
+      en: You have to fill in the application for child benefit online.
+      fa: درخواست‌نامهٔ کمک‌هزینهٔ فرزند را باید آنلاین پر کنید.
+    tooCloseTo: [beantragen]
+
   - word: beantragen
+    class: verb
+    level: B1
+    meaning:
+      en: to apply for (a document or a permit, at an office)
+      fa: درخواست دادن (برای مدرک یا مجوز)
+    definition: bei einem Amt offiziell um etwas bitten, meistens mit einem Formular
+    example:
+      de: Ich habe einen neuen Pass beantragt.
+      en: I've applied for a new passport.
+      fa: برای گذرنامهٔ جدید درخواست داده‌ام.
+    alsoAccepted: [einen Antrag stellen]
+    tooCloseTo: [Antrag]
+
   - word: genehmigen
+    class: verb
+    level: B1
+    meaning:
+      en: to approve, to permit (officially)
+      fa: تأیید کردن، مجوز دادن (به‌طور رسمی)
+    definition: offiziell Ja zu etwas sagen, sodass man es machen darf
+    example:
+      de: Die Stadt hat den Bau des neuen Spielplatzes genehmigt.
+      en: The town has approved the building of the new playground.
+      fa: شهر ساخت زمین بازی جدید را تأیید کرده است.
+    alsoAccepted: [bewilligen, erlauben]
+
   - word: Frist
+    class: noun
+    article: die
+    plural: Fristen
+    level: B1
+    meaning:
+      en: deadline, time limit
+      fa: مهلت
+    definition: die Zeit, die man hat, um etwas zu erledigen, zum Beispiel zwei Wochen
+    example:
+      de: Die Frist für die Steuererklärung endet am 31. Juli.
+      en: The deadline for the tax return is 31 July.
+      fa: مهلت اظهارنامهٔ مالیاتی ۳۱ ژوئیه تمام می‌شود.
+    alsoAccepted: [die Deadline]
+
   - word: Personalien
+    class: noun
+    article: die
+    number: plural-only
+    level: B1
+    meaning:
+      en: personal details (name, date of birth, address)
+      fa: مشخصات فردی
+    definition: Name, Geburtstag, Adresse und andere Informationen über eine Person
+    example:
+      de: Die Polizistin hat meine Personalien aufgeschrieben.
+      en: The police officer wrote down my personal details.
+      fa: مأمور پلیس مشخصات فردی‌ام را یادداشت کرد.
+    alsoAccepted: [die persönlichen Daten, die Personendaten]
+
   - word: Visum
+    class: noun
+    article: das
+    plural: Visa
+    level: B1
+    meaning:
+      en: visa
+      fa: روادید، ویزا
+    definition: ein Stempel oder ein Papier im Pass, mit dem man in ein anderes Land reisen darf
+    example:
+      de: Für die Reise nach Indien brauche ich ein Visum.
+      en: I need a visa for the trip to India.
+      fa: برای سفر به هند روادید لازم دارم.
+
+  # Das Konsulat and die Botschaft both stand for a country abroad; neither is offered as a wrong meaning of the other.
   - word: Konsulat
+    class: noun
+    article: das
+    plural: Konsulate
+    level: B1
+    meaning:
+      en: consulate
+      fa: کنسولگری
+    definition: ein Büro eines Landes im Ausland, oft in einer großen Stadt, die nicht die Hauptstadt ist; dort bekommt man zum Beispiel einen Pass oder ein Visum
+    example:
+      de: Den neuen Pass bekomme ich beim Konsulat in Frankfurt.
+      en: I get the new passport at the consulate in Frankfurt.
+      fa: گذرنامهٔ جدید را از کنسولگری در فرانکفورت می‌گیرم.
+    tooCloseTo: [Botschaft]
+
   - word: Botschaft
+    class: noun
+    article: die
+    plural: Botschaften
+    level: B1
+    meaning:
+      en: embassy
+      fa: سفارت
+    definition: das wichtigste Büro eines Landes in der Hauptstadt eines anderen Landes
+    example:
+      de: Die iranische Botschaft ist in Berlin.
+      en: The Iranian embassy is in Berlin.
+      fa: سفارت ایران در برلین است.
+    tooCloseTo: [Konsulat]
+
   - word: Asyl
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: asylum
+      fa: پناهندگی
+    definition: Schutz, den ein Staat Menschen gibt, die in ihrem Land in Gefahr sind
+    example:
+      de: Die Familie hat in Deutschland Asyl beantragt.
+      en: The family applied for asylum in Germany.
+      fa: این خانواده در آلمان درخواست پناهندگی داده است.
+
   - word: Aufenthalt
+    class: noun
+    article: der
+    plural: Aufenthalte
+    level: B1
+    meaning:
+      en: a stay (in a place)
+      fa: اقامت (مدت ماندن در جایی)
+    definition: die Zeit, die man an einem Ort ist, zum Beispiel in einem anderen Land
+    example:
+      de: Während meines Aufenthalts in Wien habe ich viel gelernt.
+      en: During my stay in Vienna I learned a lot.
+      fa: در مدت اقامتم در وین چیزهای زیادی یاد گرفتم.
+
   - word: Bestätigung
+    class: noun
+    article: die
+    plural: Bestätigungen
+    level: B1
+    meaning:
+      en: confirmation
+      fa: تأییدیه
+    definition: wenn jemand offiziell sagt oder schreibt, dass etwas stimmt, zum Beispiel dass ein Termin fest ist
+    example:
+      de: Die Bestätigung der Buchung kommt per E-Mail.
+      en: The booking confirmation comes by email.
+      fa: تأییدیهٔ رزرو با ایمیل می‌آید.
+
   - word: ausstellen
+    class: verb
+    level: B1
+    meaning:
+      en: to issue (a document)
+      fa: صادر کردن (مدرک)
+    definition: ein offizielles Papier schreiben und jemandem geben, zum Beispiel einen Pass
+    example:
+      de: Das Bürgeramt stellt den Ausweis in drei Wochen aus.
+      en: The citizens' office issues the ID card in three weeks.
+      fa: ادارهٔ امور شهروندی کارت شناسایی را ظرف سه هفته صادر می‌کند.
+
   - word: verlängern
+    class: verb
+    level: B1
+    meaning:
+      en: to extend, to renew
+      fa: تمدید کردن
+    definition: machen, dass etwas länger gilt oder länger dauert
+    example:
+      de: Ich muss mein Visum bis Ende März verlängern.
+      en: I have to renew my visa by the end of March.
+      fa: باید روادیدم را تا آخر مارس تمدید کنم.
+    alsoAccepted: [erneuern]
+
   - word: fällig
+    class: adjective
+    level: B1
+    meaning:
+      en: due (to be paid or done)
+      fa: سررسیده (وقت پرداخت یا انجامش رسیده)
+    definition: so, dass man etwas jetzt bezahlen oder machen muss, weil der Termin da ist
+    example:
+      de: Die Miete ist am Ersten des Monats fällig.
+      en: The rent is due on the first of the month.
+      fa: موعد پرداخت اجاره اول ماه است.
+
   - word: erforderlich
+    class: adjective
+    level: B1
+    meaning:
+      en: required, necessary
+      fa: لازم، ضروری
+    definition: so, dass man es unbedingt haben oder machen muss
+    example:
+      de: Für die Anmeldung ist ein gültiger Pass erforderlich.
+      en: A valid passport is required for registration.
+      fa: برای ثبت‌نام، گذرنامهٔ معتبر لازم است.
+    alsoAccepted: [notwendig, nötig]
+
+  # Die Vorschrift, die Pflicht and verpflichtet all say what must be done; none is offered as a wrong meaning of another.
   - word: Vorschrift
+    class: noun
+    article: die
+    plural: Vorschriften
+    level: B1
+    meaning:
+      en: regulation (an official rule you must follow)
+      fa: مقررات، آیین‌نامه
+    definition: eine Regel von einem Amt oder einer Firma, an die man sich halten muss
+    example:
+      de: Nach der Vorschrift muss jeder Mitarbeiter einen Helm tragen.
+      en: According to the regulations every worker must wear a helmet.
+      fa: طبق مقررات، هر کارمندی باید کلاه ایمنی بگذارد.
+    alsoAccepted: [die Regelung, die Bestimmung, die Verordnung, die Vorschriften]
+    tooCloseTo: [Pflicht]
+
   - word: Pflicht
+    class: noun
+    article: die
+    plural: Pflichten
+    level: B1
+    meaning:
+      en: duty, obligation
+      fa: وظیفه، الزام
+    definition: etwas, das man machen muss, weil ein Gesetz oder eine Regel es so will
+    example:
+      de: In Deutschland ist der Schulbesuch Pflicht.
+      en: In Germany going to school is compulsory.
+      fa: در آلمان رفتن به مدرسه اجباری است.
+    alsoAccepted: [die Verpflichtung]
+    tooCloseTo: [Vorschrift, verpflichtet]
+
   - word: verpflichtet
+    class: adjective
+    level: B1
+    meaning:
+      en: obliged, bound (to do something)
+      fa: موظف، ملزم
+    definition: so, dass man etwas machen muss, weil eine Regel oder ein Vertrag es sagt
+    example:
+      de: Der Vermieter ist verpflichtet, die Heizung zu reparieren.
+      en: The landlord is obliged to repair the heating.
+      fa: صاحب‌خانه موظف است شوفاژ را تعمیر کند.
+    tooCloseTo: [Pflicht, erforderlich]
+
   - word: offiziell
+    class: adjective
+    level: B1
+    meaning:
+      en: official
+      fa: رسمی (از طرف اداره یا دولت)
+    definition: so, wie es ein Amt oder eine Regierung sagt oder macht
+    example:
+      de: Die offizielle Sprache in Österreich ist Deutsch.
+      en: The official language in Austria is German.
+      fa: زبان رسمی اتریش آلمانی است.
+    alsoAccepted: [amtlich, behördlich]
+
   - word: Einschreiben
+    class: noun
+    article: das
+    plural: Einschreiben
+    level: B1
+    meaning:
+      en: registered letter
+      fa: نامهٔ سفارشی
+    definition: ein Brief, bei dem die Post bestätigt, dass er angekommen ist
+    example:
+      de: Die Kündigung schicke ich per Einschreiben.
+      en: I'm sending the notice by registered letter.
+      fa: نامهٔ فسخ قرارداد را سفارشی می‌فرستم.
+    alsoAccepted: [der Einschreibebrief]
+
   - word: Kennzeichen
+    class: noun
+    article: das
+    plural: Kennzeichen
+    level: B1
+    meaning:
+      en: number plate, licence plate
+      fa: پلاک (خودرو)
+    definition: das Schild mit Buchstaben und Zahlen vorne und hinten am Auto
+    example:
+      de: Der Zeuge hat sich das Kennzeichen des Autos gemerkt.
+      en: The witness remembered the car's number plate.
+      fa: شاهد شمارهٔ پلاک ماشین را به خاطر سپرد.
+    alsoAccepted: [das Nummernschild, das Autokennzeichen]
+
   - word: Anlage
+    class: noun
+    article: die
+    plural: Anlagen
+    level: B1
+    meaning:
+      en: enclosure, attachment (to a letter or an email)
+      fa: پیوست
+    definition: ein Dokument, das man zusammen mit einem Brief oder einer E-Mail schickt
+    example:
+      de: In der Anlage finden Sie meinen Lebenslauf.
+      en: Please find my CV enclosed.
+      fa: رزومه‌ام پیوست است.
+    alsoAccepted: [der Anhang]
+
   - word: angeben
+    class: verb
+    level: B1
+    meaning:
+      en: to state, to give (information)
+      fa: اعلام کردن (اطلاعاتی مثل شمارهٔ تلفن)
+    definition: eine Information sagen oder in ein Formular schreiben
+    example:
+      de: Bitte geben Sie Ihre Telefonnummer an.
+      en: Please give your phone number.
+      fa: لطفاً شمارهٔ تلفنتان را ذکر کنید.
+    alsoAccepted: [nennen, mitteilen]
+
+review:
+  - reviewer: "independent AI agents (three fresh Claude Opus 5.5 subagents, review
+      sheets only: all questions, then the ones changed after the first one's
+      objections, then the ones changed after the second one's; not people)"
+    date: 2026-11-28
+    questions:
+      w0vghx6e-meaning-en: eca287fd
+      w0vghx6e-meaning-fa: d657c419
+      w0vghx6e-meaning-de: feb8e621
+      w0vghx6e-word-en: d523dbfd
+      w0vghx6e-word-fa: c0ffcf47
+      w0vghx6e-word-de: 725dfb96
+      w10sob0q-meaning-en: 1294a907
+      w10sob0q-meaning-fa: 043c43db
+      w10sob0q-meaning-de: 7c93b10c
+      w10sob0q-word-en: 754cca12
+      w10sob0q-word-fa: 0933f932
+      w10sob0q-word-de: 678d3440
+      w1wab5j1-meaning-en: c75b72d0
+      w1wab5j1-meaning-fa: 701cf16e
+      w1wab5j1-meaning-de: ab0c3f94
+      w1wab5j1-word-en: cbcbe9db
+      w1wab5j1-word-fa: c1b19aad
+      w1wab5j1-word-de: fcc27e66
+      w0xxv39a-meaning-en: f4afc09a
+      w0xxv39a-meaning-fa: 84c32ec5
+      w0xxv39a-meaning-de: 8127f296
+      w0xxv39a-word-en: 78fe1ddd
+      w0xxv39a-word-fa: c4984e1b
+      w0xxv39a-word-de: 201acf32
+      w0q070zd-meaning-en: e9855df0
+      w0q070zd-meaning-fa: f4570b78
+      w0q070zd-meaning-de: 5257532c
+      w0q070zd-word-en: 4eae0148
+      w0q070zd-word-fa: d5d73108
+      w0q070zd-word-de: b325ff45
+      w01eslta-meaning-en: 484be713
+      w01eslta-meaning-fa: b6221acd
+      w01eslta-meaning-de: fdde9ee6
+      w01eslta-word-en: 57f6f719
+      w01eslta-word-fa: e5885759
+      w01eslta-word-de: 5c4b2537
+      w0vakpqi-meaning-en: 0af3647d
+      w0vakpqi-meaning-fa: 5ef792b2
+      w0vakpqi-meaning-de: eb6e8682
+      w0vakpqi-word-en: 9f123a17
+      w0vakpqi-word-fa: d328a6c3
+      w0vakpqi-word-de: 42f8b88e
+      w1cuss9z-meaning-en: 55f737d4
+      w1cuss9z-meaning-fa: 31c158d5
+      w1cuss9z-meaning-de: 16ce073f
+      w1cuss9z-word-en: 2591c027
+      w1cuss9z-word-fa: cdc26e21
+      w1cuss9z-word-de: 5c61ad3c
+      w18a5t8k-meaning-en: f29e8e40
+      w18a5t8k-meaning-fa: 1fdd6585
+      w18a5t8k-meaning-de: b18de8ac
+      w18a5t8k-word-en: 1ee3d3c1
+      w18a5t8k-word-fa: 68a50d4e
+      w18a5t8k-word-de: d65617de
+      w0vofujj-meaning-en: 24ae2c0d
+      w0vofujj-meaning-fa: b836a27e
+      w0vofujj-meaning-de: 5f0749da
+      w0vofujj-word-en: 553dd635
+      w0vofujj-word-fa: 9c36b600
+      w0vofujj-word-de: 344f554d
+      w1frdwcz-meaning-en: 1e9e4235
+      w1frdwcz-meaning-fa: 44e5200c
+      w1frdwcz-meaning-de: dd8af84c
+      w185ilms-meaning-en: 0973d05e
+      w185ilms-meaning-fa: ad1624c8
+      w185ilms-meaning-de: eb545f39
+      w185ilms-word-en: bc16c898
+      w185ilms-word-fa: dddad49f
+      w185ilms-word-de: "92229552"
+      w0ybqenr-meaning-en: 9c0ebfd6
+      w0ybqenr-meaning-fa: 0b69a1a3
+      w0ybqenr-meaning-de: 5a33bc63
+      w0ybqenr-word-en: 00e5becd
+      w0ybqenr-word-fa: 8370902b
+      w0ybqenr-word-de: 6b4a6fa8
+      w0hgoo4q-meaning-en: e7d2d373
+      w0hgoo4q-meaning-fa: 11333d92
+      w0hgoo4q-meaning-de: 1cf2f179
+      w0hgoo4q-word-en: fa0f772f
+      w0hgoo4q-word-fa: "525939e4"
+      w0hgoo4q-word-de: 445ed039
+      w1anoicy-meaning-en: 81838ff0
+      w1anoicy-meaning-fa: d6be4d87
+      w1anoicy-meaning-de: de8d5bdb
+      w1anoicy-word-en: 6306883a
+      w1anoicy-word-fa: 9671f92e
+      w1anoicy-word-de: 6856cddc
+      w01mvpcr-meaning-en: b2345891
+      w01mvpcr-meaning-fa: 636614b5
+      w01mvpcr-meaning-de: 02c76e22
+      w01mvpcr-word-en: 5986777b
+      w01mvpcr-word-fa: cfe3243d
+      w01mvpcr-word-de: abd20312
+      w0oszy2l-meaning-en: 499a76ce
+      w0oszy2l-meaning-fa: de423cfb
+      w0oszy2l-meaning-de: 18f2f156
+      w0oszy2l-word-en: a6214f65
+      w0oszy2l-word-fa: e372ff0a
+      w0oszy2l-word-de: dc27eb59
+      w1k33obe-meaning-en: 607901f4
+      w1k33obe-meaning-fa: fbaf1ea0
+      w1k33obe-meaning-de: 61f1b93d
+      w1k33obe-word-en: a9e42516
+      w1k33obe-word-fa: 3ab83941
+      w1k33obe-word-de: 4024260d
+      w0qb2m2d-meaning-en: 142eb036
+      w0qb2m2d-meaning-fa: 4fd34fe1
+      w0qb2m2d-meaning-de: 7f94618b
+      w0qb2m2d-word-en: d115758a
+      w0qb2m2d-word-fa: 07a90dce
+      w0qb2m2d-word-de: 9eadefb9
+      w0dzh7fz-meaning-en: 43902dfe
+      w0dzh7fz-meaning-fa: 5f262b01
+      w0dzh7fz-meaning-de: ec215724
+      w0dzh7fz-word-en: 7a7b9fcb
+      w0dzh7fz-word-fa: e92a3bd6
+      w0dzh7fz-word-de: 31e409a6
+      w1ixqgkw-meaning-en: 27ab9c86
+      w1ixqgkw-meaning-fa: 98ec2299
+      w1ixqgkw-meaning-de: f0ee8db4
+      w1ixqgkw-word-en: 19c1abd7
+      w1ixqgkw-word-fa: 8747a338
+      w1ixqgkw-word-de: 7dba078d
+      w0he6nvq-meaning-en: 1738c024
+      w0he6nvq-meaning-fa: 4d12de6f
+      w0he6nvq-meaning-de: f99406ab
+      w0he6nvq-word-en: 83501bc0
+      w0he6nvq-word-fa: 529fedb2
+      w0he6nvq-word-de: d84f5a91
+      w1jjt9sp-meaning-en: dab83f4b
+      w1jjt9sp-meaning-fa: b904a3fc
+      w1jjt9sp-meaning-de: ec8f559b
+      w1jjt9sp-word-en: "89732343"
+      w1jjt9sp-word-fa: 0f6425a0
+      w1jjt9sp-word-de: 8d650da1
+      w1wi488d-meaning-en: 0092c887
+      w1wi488d-meaning-fa: ebdb298f
+      w1wi488d-meaning-de: e7e04acf
+      w1wi488d-word-en: 615de8ea
+      w1wi488d-word-fa: 2b369a7d
+      w1wi488d-word-de: 33dbb982
+      w1c2za18-meaning-en: 48abf86c
+      w1c2za18-meaning-fa: ed2d8b4e
+      w1c2za18-meaning-de: b412df32
+      w1c2za18-word-en: 68b84304
+      w1c2za18-word-fa: 69ad3484
+      w1c2za18-word-de: 971f6b7c
+      w1ajkpf3-meaning-en: 55954fc0
+      w1ajkpf3-meaning-fa: 036d5843
+      w1ajkpf3-meaning-de: 7b7ad84f
+      w1ajkpf3-word-en: 627fda13
+      w1ajkpf3-word-fa: 28724f21
+      w1ajkpf3-word-de: 5f23ef30
+      w017g0f0-meaning-en: cc6225dc
+      w017g0f0-meaning-fa: 5e8c6b71
+      w017g0f0-meaning-de: 12e97f66
+      w017g0f0-word-en: e09e9774
+      w017g0f0-word-fa: 977b3c23
+      w017g0f0-word-de: 0c60cd35
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 3 questions changed by the alsoAccepted audit, then 3 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1frdwcz-word-en: c55dc2b4
+      w1frdwcz-word-fa: 856f31e4
+      w1frdwcz-word-de: 2d72a0e5

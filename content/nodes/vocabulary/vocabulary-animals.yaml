@@ -1,37 +1,503 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-animals
 kind: vocabulary
 level: B1
 chapter: b1-words-travel-nature
 order: 7
-status: coming-soon
+status: published
 title:
   en: "Animals"
   fa: "حیوانات"
   de: "Tiere"
+attemptSize: 15
 words:
   - word: Affe
+    class: noun
+    article: der
+    plural: Affen
+    level: B1
+    meaning:
+      en: monkey, ape
+      fa: میمون
+    definition: ein Tier, das gut auf Bäume klettert und dem Menschen ähnlich sieht
+    example:
+      de: Im Zoo schauen die Kinder am liebsten den Affen zu.
+      en: At the zoo the children like watching the monkeys best.
+      fa: در باغ‌وحش، بچه‌ها بیشتر از همه دوست دارند میمون‌ها را تماشا کنند.
+
   - word: Bär
+    class: noun
+    article: der
+    plural: Bären
+    level: B1
+    meaning:
+      en: bear
+      fa: خرس
+    definition: ein großes, starkes Tier mit dickem braunem Fell, das im Wald lebt
+    example:
+      de: In Kanada haben wir im Wald einen Bären gesehen.
+      en: We saw a bear in the forest in Canada.
+      fa: در کانادا در جنگل یک خرس دیدیم.
+
   - word: Biene
+    class: noun
+    article: die
+    plural: Bienen
+    level: B1
+    meaning:
+      en: bee
+      fa: زنبور عسل
+    definition: ein kleines fliegendes Insekt, das Honig macht
+    example:
+      de: Die Bienen fliegen von Blume zu Blume.
+      en: The bees fly from flower to flower.
+      fa: زنبورهای عسل از گلی به گل دیگر می‌روند.
+
   - word: Elefant
+    class: noun
+    article: der
+    plural: Elefanten
+    level: B1
+    meaning:
+      en: elephant
+      fa: فیل
+    definition: ein sehr großes graues Tier mit einer langen Nase und großen Ohren
+    example:
+      de: Ein Elefant frisst jeden Tag sehr viel Gras und Blätter.
+      en: An elephant eats a lot of grass and leaves every day.
+      fa: فیل هر روز مقدار زیادی علف و برگ می‌خورد.
+
   - word: Ente
+    class: noun
+    article: die
+    plural: Enten
+    level: B1
+    meaning:
+      en: duck
+      fa: اردک
+    definition: ein Vogel, der einen breiten, flachen Schnabel hat, gut schwimmen kann, auf Seen und Flüssen lebt und „quak“ macht
+    example:
+      de: Auf dem See schwimmen viele Enten.
+      en: Lots of ducks are swimming on the lake.
+      fa: اردک‌های زیادی روی دریاچه شنا می‌کنند.
+
   - word: Fliege
+    class: noun
+    article: die
+    plural: Fliegen
+    level: B1
+    meaning:
+      en: fly (the insect)
+      fa: مگس
+    definition: ein kleines schwarzes Insekt, das im Sommer oft durch das Haus fliegt und auf dem Essen sitzt
+    example:
+      de: Mach das Fenster zu, sonst kommen die Fliegen herein!
+      en: Close the window, or the flies will come in!
+      fa: پنجره را ببند، وگرنه مگس‌ها داخل می‌آیند!
+
   - word: Giraffe
+    class: noun
+    article: die
+    plural: Giraffen
+    level: B1
+    meaning:
+      en: giraffe
+      fa: زرافه
+    definition: ein Tier aus Afrika mit einem sehr langen Hals
+    example:
+      de: Die Giraffe frisst die Blätter ganz oben am Baum.
+      en: The giraffe eats the leaves right at the top of the tree.
+      fa: زرافه برگ‌های بالای درخت را می‌خورد.
+
   - word: Hase
+    class: noun
+    article: der
+    plural: Hasen
+    level: B1
+    meaning:
+      en: hare, rabbit
+      fa: خرگوش
+    definition: ein kleines Tier mit langen Ohren, das schnell laufen und springen kann
+    example:
+      de: Auf dem Feld springt ein Hase.
+      en: A hare is jumping about in the field.
+      fa: خرگوشی در کشتزار جست‌وخیز می‌کند.
+    alsoAccepted: [das Kaninchen]
+
   - word: Insekt
+    class: noun
+    article: das
+    plural: Insekten
+    level: B1
+    meaning:
+      en: insect
+      fa: حشره
+    definition: ein kleines Tier mit sechs Beinen, zum Beispiel eine Fliege oder eine Ameise
+    example:
+      de: Im Sommer gibt es im Garten viele Insekten.
+      en: In summer there are lots of insects in the garden.
+      fa: تابستان در باغچه حشره‌های زیادی هست.
+
   - word: Krokodil
+    class: noun
+    article: das
+    plural: Krokodile
+    level: B1
+    meaning:
+      en: crocodile
+      fa: تمساح
+    definition: ein großes, gefährliches Tier mit vielen Zähnen, das im Wasser und an Land lebt
+    example:
+      de: Das Krokodil liegt am Fluss in der Sonne.
+      en: The crocodile is lying in the sun by the river.
+      fa: تمساح کنار رودخانه زیر آفتاب دراز کشیده است.
+
   - word: Kuh
+    class: noun
+    article: die
+    plural: Kühe
+    level: B1
+    meaning:
+      en: cow
+      fa: گاو (ماده)
+    definition: ein großes Tier auf dem Bauernhof, das Milch gibt
+    example:
+      de: Die Kühe stehen auf der Wiese und fressen Gras.
+      en: The cows are standing in the meadow, eating grass.
+      fa: گاوها در مرغزار ایستاده‌اند و علف می‌خورند.
+
   - word: Löwe
+    class: noun
+    article: der
+    plural: Löwen
+    level: B1
+    meaning:
+      en: lion
+      fa: شیر (حیوان)
+    definition: ein großes, gelbbraunes Tier aus Afrika, das man den König der Tiere nennt
+    example:
+      de: Der Löwe schläft fast den ganzen Tag.
+      en: The lion sleeps almost all day.
+      fa: شیر تقریباً تمام روز را می‌خوابد.
+
   - word: Maus
+    class: noun
+    article: die
+    plural: Mäuse
+    level: B1
+    meaning:
+      en: mouse
+      fa: موش
+    definition: ein sehr kleines graues Tier mit einem langen Schwanz, das Katzen gern fangen
+    example:
+      de: Unsere Katze hat eine Maus gefangen.
+      en: Our cat caught a mouse.
+      fa: گربهٔ ما یک موش گرفت.
+
   - word: Mücke
+    class: noun
+    article: die
+    plural: Mücken
+    level: B1
+    meaning:
+      en: mosquito, gnat
+      fa: پشه
+    definition: ein kleines fliegendes Insekt, das Menschen sticht und ihr Blut trinkt
+    example:
+      de: Am See haben mich die Mücken die ganze Nacht gestochen.
+      en: At the lake the mosquitoes bit me all night.
+      fa: کنار دریاچه پشه‌ها تمام شب نیشم زدند.
+    alsoAccepted: [der Moskito, die Gelse, die Stechmücke]
+
   - word: Pinguin
+    class: noun
+    article: der
+    plural: Pinguine
+    level: B1
+    meaning:
+      en: penguin
+      fa: پنگوئن
+    definition: ein schwarz-weißer Vogel, der nicht fliegen, aber sehr gut schwimmen kann
+    example:
+      de: Pinguine leben dort, wo es sehr kalt ist.
+      en: Penguins live where it is very cold.
+      fa: پنگوئن‌ها جایی زندگی می‌کنند که خیلی سرد است.
+
   - word: Schaf
+    class: noun
+    article: das
+    plural: Schafe
+    level: B1
+    meaning:
+      en: sheep
+      fa: گوسفند
+    definition: ein Tier auf dem Bauernhof, das uns Wolle gibt
+    example:
+      de: Auf dem Hügel stehen viele Schafe.
+      en: There are lots of sheep on the hill.
+      fa: گوسفندهای زیادی روی تپه هستند.
+
   - word: Schildkröte
+    class: noun
+    article: die
+    plural: Schildkröten
+    level: B1
+    meaning:
+      en: tortoise, turtle
+      fa: لاک‌پشت
+    definition: ein langsames Tier mit einem harten Panzer auf dem Rücken
+    example:
+      de: Unsere Schildkröte ist schon 40 Jahre alt.
+      en: Our tortoise is already 40 years old.
+      fa: لاک‌پشت ما چهل سال دارد.
+
   - word: Schlange
+    class: noun
+    article: die
+    plural: Schlangen
+    level: B1
+    meaning:
+      en: snake; also a queue (of people waiting)
+      fa: مار؛ همچنین صف (آدم‌های منتظر)
+    definition: ein langes Tier ohne Beine; auch eine lange Reihe von Menschen, die warten
+    example:
+      de: Vorsicht, im hohen Gras können Schlangen sein!
+      en: Careful, there may be snakes in the long grass!
+      fa: مراقب باشید، ممکن است در علف‌های بلند مار باشد!
+
   - word: Haustier
+    class: noun
+    article: das
+    plural: Haustiere
+    level: B1
+    meaning:
+      en: pet
+      fa: حیوان خانگی
+    definition: ein Tier, das bei Menschen in der Wohnung lebt, zum Beispiel eine Katze
+    example:
+      de: In unserem Haus sind Haustiere leider verboten.
+      en: Unfortunately pets are not allowed in our building.
+      fa: متأسفانه نگهداری حیوان خانگی در ساختمان ما ممنوع است.
+
   - word: füttern
+    class: verb
+    level: B1
+    meaning:
+      en: to feed (an animal or a baby)
+      fa: غذا دادن (به حیوان یا بچهٔ کوچک)
+    definition: einem Tier oder einem kleinen Kind zu essen geben
+    example:
+      de: Kannst du bitte die Katze füttern, wenn ich weg bin?
+      en: Can you feed the cat while I'm away, please?
+      fa: می‌توانی وقتی نیستم به گربه غذا بدهی؟
+
+  # beißen is with the teeth, stechen with a sting or a point; neither is offered as a wrong meaning of the other.
   - word: beißen
+    class: verb
+    level: B1
+    meaning:
+      en: to bite (with the teeth)
+      fa: گاز گرفتن (با دندان)
+    definition: die Zähne fest in etwas oder in jemanden drücken
+    example:
+      de: Keine Angst, unser Hund beißt nicht.
+      en: Don't worry, our dog doesn't bite.
+      fa: نترسید، سگ ما گاز نمی‌گیرد.
+    tooCloseTo: [stechen]
+
   - word: stechen
+    class: verb
+    level: B1
+    meaning:
+      en: to sting (of a bee or a mosquito); to prick
+      fa: نیش زدن (زنبور یا پشه)؛ سوراخ کردن با چیز تیز
+    definition: mit etwas Spitzem in die Haut eindringen, so wie eine Biene es tut
+    example:
+      de: Eine Biene hat mich in den Finger gestochen.
+      en: A bee stung me on the finger.
+      fa: زنبوری انگشتم را نیش زد.
+    tooCloseTo: [beißen]
+
   - word: wild
+    class: adjective
+    level: B1
+    meaning:
+      en: wild (living free in nature, not kept by people)
+      fa: وحشی (حیوان)، آزاد در طبیعت
+    definition: frei in der Natur lebend und nicht bei Menschen
+    example:
+      de: In diesem Wald leben noch wilde Pferde.
+      en: Wild horses still live in this forest.
+      fa: هنوز در این جنگل اسب‌های وحشی زندگی می‌کنند.
+
   - word: Tierpark
+    class: noun
+    article: der
+    plural: Tierparks
+    level: B1
+    meaning:
+      en: zoo, wildlife park
+      fa: باغ‌وحش، پارک حیات وحش
+    definition: ein großer Park, in dem man viele Tiere ansehen kann
+    example:
+      de: Am Sonntag gehen wir mit den Kindern in den Tierpark.
+      en: On Sunday we're going to the zoo with the children.
+      fa: یکشنبه با بچه‌ها به باغ‌وحش می‌رویم.
+    alsoAccepted: [der Zoo, der Tiergarten, der Wildpark]
+
+review:
+  - reviewer: "independent AI agents (three fresh Claude Opus 5.5 subagents, review
+      sheet only: all 144 questions, then 9 and 4 changed or disputed ones; not
+      people)"
+    date: 2026-11-28
+    questions:
+      w1legq8r-meaning-en: d0092aa3
+      w1legq8r-meaning-fa: 2c056d8b
+      w1legq8r-meaning-de: "31241826"
+      w1legq8r-word-en: 8d270f6b
+      w1legq8r-word-fa: 5ea952c7
+      w1legq8r-word-de: ee557583
+      w069naf4-meaning-en: d5a065f9
+      w069naf4-meaning-fa: bd170069
+      w069naf4-meaning-de: bae8d99d
+      w069naf4-word-en: a8a8ebaf
+      w069naf4-word-fa: b9cc6852
+      w069naf4-word-de: "00619734"
+      w1mh3edu-meaning-en: 3a03dbfe
+      w1mh3edu-meaning-fa: "90477033"
+      w1mh3edu-meaning-de: 76402bd5
+      w12l3f7g-meaning-en: 2bde49d7
+      w12l3f7g-meaning-fa: fde5a94c
+      w12l3f7g-meaning-de: da9e918f
+      w12l3f7g-word-en: 8ad20b9b
+      w12l3f7g-word-fa: b7a43867
+      w12l3f7g-word-de: a940fa07
+      w04e0vzp-meaning-en: ce1a7f83
+      w04e0vzp-meaning-fa: 27e202bb
+      w04e0vzp-meaning-de: a55ad630
+      w04e0vzp-word-en: 9bce5a4d
+      w04e0vzp-word-fa: 4c35fb10
+      w04e0vzp-word-de: d4e4fd0b
+      w178o37x-meaning-en: 5ae9c608
+      w178o37x-meaning-fa: 5574c4b1
+      w178o37x-meaning-de: 1e4a2bb9
+      w0r0b92a-meaning-en: 5c627542
+      w0r0b92a-meaning-fa: 466efe20
+      w0r0b92a-meaning-de: fcde7f5f
+      w0r0b92a-word-en: e01b06e3
+      w0r0b92a-word-fa: a3503cd7
+      w0r0b92a-word-de: "90805976"
+      w1qsqse8-meaning-en: cefcbdcb
+      w1qsqse8-meaning-fa: ad2d2296
+      w1qsqse8-meaning-de: bc3744ce
+      w0avo9ej-meaning-en: 4f3055de
+      w0avo9ej-meaning-fa: fc275a4b
+      w0avo9ej-meaning-de: b285fa66
+      w0avo9ej-word-en: cbea54cc
+      w0avo9ej-word-fa: cb8e6b7a
+      w0avo9ej-word-de: 62c7ce47
+      w014bo0a-meaning-en: 126c97d9
+      w014bo0a-meaning-fa: e4badc7e
+      w014bo0a-meaning-de: 3219d2e9
+      w1ovg6uo-meaning-en: 6672879e
+      w1ovg6uo-meaning-fa: 7176ecbf
+      w1ovg6uo-meaning-de: aec969ba
+      w1ovg6uo-word-en: 289c6d17
+      w1ovg6uo-word-fa: 6fad5aed
+      w1ovg6uo-word-de: 9e01e864
+      w0smge41-meaning-en: aa8da2e6
+      w0smge41-meaning-fa: db5e8115
+      w0smge41-meaning-de: 4f90fe7a
+      w0smge41-word-en: 3a28a448
+      w0smge41-word-fa: 6c5d7454
+      w0smge41-word-de: 82ca42fe
+      w0gzmkrd-meaning-en: 7ad67c9c
+      w0gzmkrd-meaning-fa: 83219b60
+      w0gzmkrd-meaning-de: 225cdcd5
+      w0gzmkrd-word-en: 9348f35c
+      w0gzmkrd-word-fa: 13655ede
+      w0gzmkrd-word-de: 65ca81f3
+      w1r3bcqn-meaning-en: e497ae72
+      w1r3bcqn-meaning-fa: d278c003
+      w1r3bcqn-meaning-de: d019cf12
+      w0nq9oao-meaning-en: 788166a1
+      w0nq9oao-meaning-fa: 02d11c34
+      w0nq9oao-meaning-de: 01a3d705
+      w0nq9oao-word-en: 5bfd2531
+      w0nq9oao-word-fa: 62a1cff8
+      w0nq9oao-word-de: 38f69f5f
+      w0wz3i8j-meaning-en: d4b026fb
+      w0wz3i8j-meaning-fa: 4f7f370e
+      w0wz3i8j-meaning-de: 9418dbfa
+      w0wz3i8j-word-en: 75f043f7
+      w0wz3i8j-word-fa: bdfb1660
+      w0wz3i8j-word-de: f3714072
+      w0dra7kk-meaning-en: e48502c4
+      w0dra7kk-meaning-fa: db43269a
+      w0dra7kk-meaning-de: 9e6b0053
+      w0dra7kk-word-en: 2ee449a2
+      w0dra7kk-word-fa: cba44faa
+      w0dra7kk-word-de: 46b7b693
+      w1egnko3-meaning-en: 47a6fea7
+      w1egnko3-meaning-fa: e55e2e80
+      w1egnko3-meaning-de: f00c0a3d
+      w1egnko3-word-en: "20989273"
+      w1egnko3-word-fa: 53d984b3
+      w1egnko3-word-de: dbb6385c
+      w143363p-meaning-en: 75f2b925
+      w143363p-meaning-fa: 861b7d72
+      w143363p-meaning-de: eb8a6b97
+      w143363p-word-en: a215d0a9
+      w143363p-word-fa: 909face7
+      w143363p-word-de: 17b4a9d1
+      w1k56ehz-meaning-en: 6e9f1f19
+      w1k56ehz-meaning-fa: 872fe328
+      w1k56ehz-meaning-de: ee3e1a2b
+      w1k56ehz-word-en: d7e14546
+      w1k56ehz-word-fa: 8de9cf5f
+      w1k56ehz-word-de: 113ebfc7
+      w1uigezi-meaning-en: 14223a71
+      w1uigezi-meaning-fa: a7ffa713
+      w1uigezi-meaning-de: 35dc613c
+      w1uigezi-word-en: 02f221a8
+      w1uigezi-word-fa: c47da666
+      w1uigezi-word-de: 915ac0ee
+      w18rh3az-meaning-en: 37d69a54
+      w18rh3az-meaning-fa: 6d6bb18d
+      w18rh3az-meaning-de: 1cbf67e1
+      w18rh3az-word-en: a0365ddc
+      w18rh3az-word-fa: 38422dd9
+      w18rh3az-word-de: "89116497"
+      w1kkm8fy-meaning-en: 92675c7f
+      w1kkm8fy-meaning-fa: 06d5d788
+      w1kkm8fy-meaning-de: a54345f8
+      w1kkm8fy-word-en: c5a0516b
+      w1kkm8fy-word-fa: cca413f7
+      w1kkm8fy-word-de: 1b74c4eb
+      w1y4ua1f-meaning-en: 3fc107e6
+      w1y4ua1f-meaning-fa: 562380f4
+      w1y4ua1f-meaning-de: 7484bac5
+      w1y4ua1f-word-en: 89075a7d
+      w1y4ua1f-word-fa: b20212e1
+      w1y4ua1f-word-de: 15ceae28
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 15 questions changed by the alsoAccepted audit, then 13 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1mh3edu-word-en: 3d334c7a
+      w1mh3edu-word-fa: 482981eb
+      w1mh3edu-word-de: ec9c88e3
+      w178o37x-word-en: a5a11267
+      w178o37x-word-fa: b9221382
+      w178o37x-word-de: "9323e230"
+      w1qsqse8-word-en: 0a32ce9d
+      w1qsqse8-word-fa: 7873fd79
+      w1qsqse8-word-de: 0f835a58
+      w014bo0a-word-en: 6af115ff
+      w014bo0a-word-fa: 2347df71
+      w014bo0a-word-de: 2b5fd5d4
+      w1r3bcqn-word-en: 2e678cf4
+      w1r3bcqn-word-fa: f6b9bdd4
+      w1r3bcqn-word-de: 4fda5dd3

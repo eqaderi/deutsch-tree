@@ -1,38 +1,536 @@
 # Vocabulary theme of A1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# Telefon and Handy, and anrufen and telefonieren, are close; `tooCloseTo` keeps a close one
+# from being offered as a wrong meaning, and `alsoAccepted` takes it as right where it fits.
+# The scope list gives E-Mail "die/das": the node takes "die" and accepts "das E-Mail".
 id: vocabulary-post-phone-computer
 kind: vocabulary
 level: A1
 chapter: a1-words-town-travel
 order: 5
-status: coming-soon
+status: published
 title:
   en: "Post, phone and computer"
   fa: "پست، تلفن و کامپیوتر"
   de: "Post, Telefon und Computer"
+attemptSize: 15
 words:
   - word: Brief
+    class: noun
+    article: der
+    plural: Briefe
+    level: A1
+    meaning:
+      en: letter (that you send)
+      fa: نامه
+    definition: ein Text auf Papier, den man in einem Umschlag an eine Person schickt
+    example:
+      de: Ich schreibe meiner Oma einen Brief.
+      en: I'm writing my grandma a letter.
+      fa: برای مامان‌بزرگم نامه می‌نویسم.
+
   - word: Karte
+    class: noun
+    article: die
+    plural: Karten
+    level: A1
+    meaning:
+      en: card, postcard
+      fa: کارت، کارت‌پستال
+    definition: ein Stück festes Papier, auf das man einen kurzen Gruß schreibt
+    example:
+      de: Wir schicken euch eine Karte aus Spanien.
+      en: We'll send you a card from Spain.
+      fa: از اسپانیا برایتان کارت‌پستال می‌فرستیم.
+    alsoAccepted: [die Postkarte, die Ansichtskarte, die Grußkarte]
+
   - word: Briefmarke
+    class: noun
+    article: die
+    plural: Briefmarken
+    level: A1
+    meaning:
+      en: (postage) stamp
+      fa: تمبر
+    definition: ein kleines Bild aus Papier; man klebt es auf den Brief und bezahlt so die Post
+    example:
+      de: Ich brauche zwei Briefmarken, bitte.
+      en: I need two stamps, please.
+      fa: لطفاً دو تمبر می‌خواهم.
+
   - word: Absender
+    class: noun
+    article: der
+    plural: Absender
+    level: A1
+    meaning:
+      en: sender
+      fa: فرستنده
+    definition: die Person, von der ein Brief oder ein Paket kommt
+    example:
+      de: Auf dem Brief steht kein Absender.
+      en: There's no sender's name on the letter.
+      fa: روی نامه نام فرستنده نیامده است.
+    alsoAccepted: [die Absenderin]
+
   - word: Empfänger
+    class: noun
+    article: der
+    plural: Empfänger
+    level: A1
+    meaning:
+      en: recipient, addressee
+      fa: گیرنده
+    definition: die Person, die einen Brief oder ein Paket bekommt
+    example:
+      de: Schreiben Sie die Adresse vom Empfänger in die Mitte.
+      en: Write the recipient's address in the middle.
+      fa: نشانی گیرنده را وسط بنویسید.
+    alsoAccepted: [die Empfängerin, der Adressat]
+
   - word: schicken
+    class: verb
+    level: A1
+    meaning:
+      en: to send
+      fa: فرستادن
+    definition: etwas mit der Post oder per E-Mail an eine andere Person senden
+    example:
+      de: Kannst du mir die Fotos schicken?
+      en: Can you send me the photos?
+      fa: می‌توانی عکس‌ها را برایم بفرستی؟
+    alsoAccepted: [senden, verschicken, abschicken, versenden]
+
   - word: Telefon
+    class: noun
+    article: das
+    plural: Telefone
+    level: A1
+    meaning:
+      en: telephone, phone
+      fa: تلفن
+    definition: damit spricht man mit Menschen, die weit weg sind; oft steht es zu Hause oder im Büro
+    example:
+      de: Das Telefon klingelt!
+      en: The phone is ringing!
+      fa: تلفن زنگ می‌زند!
+    alsoAccepted: [der Telefonapparat]
+    tooCloseTo: [Handy]
+
   - word: Handy
+    class: noun
+    article: das
+    plural: Handys
+    level: A1
+    meaning:
+      en: mobile phone, cell phone
+      fa: تلفن همراه، گوشی
+    definition: ein kleines Telefon, das man immer in der Tasche mitnehmen kann
+    example:
+      de: Mein Handy ist leer, ich muss es laden.
+      en: My mobile is flat; I have to charge it.
+      fa: شارژ گوشی‌ام تمام شده و باید شارژش کنم.
+    alsoAccepted: [das Mobiltelefon, das Natel]
+    tooCloseTo: [Telefon]
+
   - word: Anruf
+    class: noun
+    article: der
+    plural: Anrufe
+    level: A1
+    meaning:
+      en: (phone) call
+      fa: تماس تلفنی
+    definition: ein Gespräch am Telefon, oder der Versuch, jemanden am Telefon zu erreichen
+    example:
+      de: Danke für deinen Anruf!
+      en: Thanks for your call!
+      fa: ممنون که زنگ زدی!
+    alsoAccepted: [das Telefonat, der Telefonanruf, das Telefongespräch]
+
   - word: anrufen
+    class: verb
+    level: A1
+    meaning:
+      en: to call, to ring (someone)
+      fa: زنگ زدن (به کسی)
+    definition: die Nummer von einer Person wählen, um mit ihr zu sprechen
+    example:
+      de: Ich rufe dich heute Abend an.
+      en: I'll ring you this evening.
+      fa: امشب به تو زنگ می‌زنم.
+    tooCloseTo: [telefonieren]
+
   - word: telefonieren
+    class: verb
+    level: A1
+    meaning:
+      en: to be on the phone, to talk on the phone
+      fa: تلفنی صحبت کردن
+    definition: mit jemandem am Telefon sprechen
+    example:
+      de: Mein Vater telefoniert gerade mit seinem Bruder.
+      en: My father is on the phone with his brother right now.
+      fa: پدرم الان با برادرش تلفنی صحبت می‌کند.
+    tooCloseTo: [anrufen]
+
   - word: Anrufbeantworter
+    class: noun
+    article: der
+    plural: Anrufbeantworter
+    level: A1
+    meaning:
+      en: answering machine
+      fa: پیغام‌گیر
+    definition: ein Gerät am Telefon; wenn niemand da ist, kann man darauf eine Nachricht sprechen
+    example:
+      de: Ich habe dir eine Nachricht auf den Anrufbeantworter gesprochen.
+      en: I left you a message on the answering machine.
+      fa: روی پیغام‌گیرت برایت پیغام گذاشتم.
+
   - word: Vorwahl
+    class: noun
+    article: die
+    plural: Vorwahlen
+    level: A1
+    meaning:
+      en: dialling code, area code
+      fa: پیش‌شماره
+    definition: die Zahlen vor der Telefonnummer, zum Beispiel für eine Stadt oder ein Land
+    example:
+      de: Wie ist die Vorwahl von Wien?
+      en: What's the dialling code for Vienna?
+      fa: پیش‌شمارهٔ وین چند است؟
+    alsoAccepted: [die Vorwahlnummer]
+
   - word: Nummer
+    class: noun
+    article: die
+    plural: Nummern
+    level: A1
+    meaning:
+      en: number (for example a phone number)
+      fa: شماره
+    definition: die Zahlen, mit denen man eine Person am Telefon erreicht; auch die Zahl von einem Haus
+    example:
+      de: Kannst du mir deine Nummer geben?
+      en: Can you give me your number?
+      fa: شماره‌ات را به من می‌دهی؟
+    alsoAccepted: [die Telefonnummer]
+
   - word: Fax
+    class: noun
+    article: das
+    plural: Faxe
+    level: A1
+    meaning:
+      en: fax
+      fa: فکس، دورنگار
+    definition: ein Blatt Papier, das man über das Telefon an ein anderes Gerät schickt
+    example:
+      de: Bitte schicken Sie uns das Formular per Fax.
+      en: Please send us the form by fax.
+      fa: لطفاً فرم را با فکس برایمان بفرستید.
+    alsoAccepted: [das Telefax]
+
   - word: E-Mail
+    class: noun
+    article: die
+    plural: E-Mails
+    level: A1
+    meaning:
+      en: email
+      fa: ایمیل، نامهٔ الکترونیکی
+    definition: ein Brief, den man über das Internet schickt
+    example:
+      de: Ich schreibe dir morgen eine E-Mail.
+      en: I'll write you an email tomorrow.
+      fa: فردا برایت ایمیل می‌نویسم.
+    alsoAccepted: [das E-Mail, die Mail]
+
   - word: Internet
+    class: noun
+    article: das
+    number: singular-only
+    level: A1
+    meaning:
+      en: internet
+      fa: اینترنت
+    definition: das große Netz, in dem Computer auf der ganzen Welt verbunden sind
+    example:
+      de: Im Hotel gibt es kostenlos Internet.
+      en: There's free internet at the hotel.
+      fa: در هتل اینترنت رایگان هست.
+    alsoAccepted: [das Netz]
+
   - word: Computer
+    class: noun
+    article: der
+    plural: Computer
+    level: A1
+    meaning:
+      en: computer
+      fa: کامپیوتر، رایانه
+    definition: ein Gerät mit Bildschirm und Tastatur, oft auf dem Schreibtisch; damit arbeitet man und geht ins Internet
+    example:
+      de: Mein Computer ist sehr langsam.
+      en: My computer is very slow.
+      fa: کامپیوترم خیلی کند است.
+    alsoAccepted: [der Rechner, der PC]
+
   - word: Drucker
+    class: noun
+    article: der
+    plural: Drucker
+    level: A1
+    meaning:
+      en: printer
+      fa: چاپگر، پرینتر
+    definition: ein Gerät, das Texte und Bilder vom Computer auf Papier bringt
+    example:
+      de: Der Drucker hat kein Papier mehr.
+      en: The printer has run out of paper.
+      fa: کاغذ چاپگر تمام شده است.
+
   - word: drucken
+    class: verb
+    level: A1
+    meaning:
+      en: to print
+      fa: چاپ کردن
+    definition: einen Text oder ein Bild vom Computer auf Papier bringen
+    example:
+      de: Kannst du mir die Fahrkarte drucken?
+      en: Can you print the ticket for me?
+      fa: می‌توانی بلیت را برایم چاپ کنی؟
+    alsoAccepted: [ausdrucken]
+
   - word: anklicken
+    class: verb
+    level: A1
+    meaning:
+      en: to click (on)
+      fa: کلیک کردن (روی چیزی)
+    definition: am Computer mit der Maus auf ein Bild oder ein Wort klicken
+    example:
+      de: Klicken Sie das Bild an.
+      en: Click on the picture.
+      fa: روی تصویر کلیک کنید.
+    alsoAccepted: [klicken]
+
   - word: drücken
+    class: verb
+    level: A1
+    meaning:
+      en: to press (for example a button)
+      fa: فشار دادن (مثلاً دکمه)
+    definition: einen Knopf oder eine Taste mit dem Finger nach unten bewegen
+    example:
+      de: Drück auf den grünen Knopf.
+      en: Press the green button.
+      fa: دکمهٔ سبز را فشار بده.
+    alsoAccepted: [betätigen]
+
   - word: Zeitung
+    class: noun
+    article: die
+    plural: Zeitungen
+    level: A1
+    meaning:
+      en: newspaper
+      fa: روزنامه
+    definition: große Blätter Papier mit Nachrichten, jeden Tag oder jede Woche neu
+    example:
+      de: Steht das schon in der Zeitung?
+      en: Is that in the paper already?
+      fa: این خبر در روزنامه هم آمده است؟
+
   - word: Anzeige
+    class: noun
+    article: die
+    plural: Anzeigen
+    level: A1
+    meaning:
+      en: advertisement, (small) ad
+      fa: آگهی
+    definition: ein kurzer Text in der Zeitung oder im Internet; jemand sucht oder verkauft etwas
+    example:
+      de: Ich habe die Wohnung über eine Anzeige gefunden.
+      en: I found the flat through an ad.
+      fa: آپارتمان را از طریق یک آگهی پیدا کردم.
+    alsoAccepted: [die Annonce, das Inserat, die Kleinanzeige]
+
   - word: Papier
+    class: noun
+    article: das
+    plural: Papiere
+    level: A1
+    meaning:
+      en: paper
+      fa: کاغذ
+    definition: das Material von Büchern und Heften; man schreibt oder druckt darauf
+    example:
+      de: Hast du ein Blatt Papier für mich?
+      en: Have you got a sheet of paper for me?
+      fa: یک برگ کاغذ برایم داری؟
+
+review:
+  - reviewer: independent AI agents (four fresh Claude Opus 5.5 subagents, sheet
+      only; 150, then 44, then 12, then 6 questions)
+    date: 2026-11-28
+    questions:
+      w088wodc-meaning-en: 036c1553
+      w088wodc-meaning-fa: 29ec953d
+      w088wodc-meaning-de: 7bcee1cc
+      w088wodc-word-en: 388322c2
+      w088wodc-word-fa: faa03e34
+      w088wodc-word-de: b6306f5c
+      w0bq2gmj-meaning-en: 4f3126e8
+      w0bq2gmj-meaning-fa: "46634942"
+      w0bq2gmj-meaning-de: 43ee3365
+      w0bq2gmj-word-en: 2064d068
+      w0bq2gmj-word-fa: c6d00cda
+      w0bq2gmj-word-de: 5aacf108
+      w1xv7edh-meaning-en: 738f8092
+      w1xv7edh-meaning-fa: de13b6ab
+      w1xv7edh-meaning-de: 50b32221
+      w1xv7edh-word-en: 4a8ed678
+      w1xv7edh-word-fa: 0258d5cc
+      w1xv7edh-word-de: 7f67a049
+      w0icdl20-meaning-fa: 670caae4
+      w0icdl20-meaning-de: c69f831b
+      w0icdl20-word-en: 9895a5e5
+      w0icdl20-word-fa: 2e1bbb7d
+      w0icdl20-word-de: c8534628
+      w1n3i6lt-meaning-fa: 8a4a7ad7
+      w1n3i6lt-meaning-de: 03e4df5e
+      w1n3i6lt-word-en: aaca8d64
+      w1n3i6lt-word-fa: 8a3f4e9d
+      w1n3i6lt-word-de: 2eea28e3
+      w0y01q4j-meaning-en: 4da20a03
+      w0y01q4j-meaning-fa: fcf63e36
+      w0y01q4j-meaning-de: b24617d2
+      w0y01q4j-word-en: d2902580
+      w0y01q4j-word-fa: 79af17fa
+      w0y01q4j-word-de: b6968c7f
+      w18vva6z-meaning-en: 1250323a
+      w18vva6z-meaning-fa: 54be47ab
+      w18vva6z-meaning-de: b4861bf5
+      w0wjv0xt-meaning-en: a5d371e6
+      w0wjv0xt-meaning-fa: 7b9e4f3e
+      w0wjv0xt-meaning-de: d0db5af5
+      w0jj71oi-meaning-en: 7be05cd6
+      w0jj71oi-meaning-fa: bde637c0
+      w0jj71oi-meaning-de: cdfc949c
+      w0jj71oi-word-en: "011293e4"
+      w0jj71oi-word-fa: 124eb3ba
+      w0jj71oi-word-de: 40b02949
+      w13s70tj-meaning-en: 2ac418a0
+      w13s70tj-meaning-fa: e74c54f4
+      w13s70tj-meaning-de: a9fca6af
+      w13s70tj-word-en: 10da73c8
+      w13s70tj-word-fa: 586b6991
+      w13s70tj-word-de: 10269c72
+      w1ps298s-meaning-en: d8acd189
+      w1ps298s-meaning-fa: 15a4573f
+      w1ps298s-meaning-de: 7bbbe2ec
+      w1ps298s-word-en: 3efc0d5b
+      w1ps298s-word-fa: 2508f9bf
+      w1ps298s-word-de: 794d2ca2
+      w0ucadcc-meaning-fa: 0138c9db
+      w0ucadcc-meaning-de: cf9d1e69
+      w0yc0u9t-meaning-en: 49ef1e65
+      w0yc0u9t-meaning-fa: d8396f62
+      w0yc0u9t-meaning-de: 1e9eccc4
+      w0yc0u9t-word-en: d6711a2a
+      w0yc0u9t-word-fa: 7b856969
+      w0yc0u9t-word-de: 6dc05629
+      w1lozp7i-meaning-fa: 16c86b74
+      w1lozp7i-meaning-de: 8549a4d1
+      w17fmd4q-meaning-en: ea67c2b4
+      w17fmd4q-meaning-fa: "63e36580"
+      w17fmd4q-meaning-de: 87561f94
+      w17fmd4q-word-en: e3cf5579
+      w17fmd4q-word-fa: f6bf5b26
+      w17fmd4q-word-de: 6230748f
+      w1qvz522-meaning-en: 7daae68c
+      w1qvz522-meaning-fa: dcac10db
+      w1qvz522-meaning-de: 8ee39001
+      w1qvz522-word-en: d59ec18d
+      w1qvz522-word-fa: a383be09
+      w1qvz522-word-de: f215884b
+      w150vbxa-meaning-en: 1e846caf
+      w150vbxa-meaning-fa: ed6d857f
+      w150vbxa-meaning-de: ca02a65f
+      w150vbxa-word-en: 43900b4c
+      w150vbxa-word-fa: "8e339481"
+      w150vbxa-word-de: cc3b9c10
+      w0rd4t2y-meaning-en: 4f1ef0c4
+      w0rd4t2y-meaning-fa: 15ba91d4
+      w0rd4t2y-meaning-de: d97d6209
+      w03cep03-meaning-en: b7466431
+      w03cep03-meaning-fa: f2858752
+      w03cep03-meaning-de: 2978007d
+      w03cep03-word-en: ad223c34
+      w03cep03-word-fa: "1785e923"
+      w03cep03-word-de: c7ffd30d
+      w17yrmki-meaning-en: 1525574d
+      w17yrmki-meaning-fa: d9d78c06
+      w17yrmki-meaning-de: 70c808a3
+      w17yrmki-word-en: a14c9492
+      w17yrmki-word-fa: 32cd76da
+      w17yrmki-word-de: c0ced131
+      w07f6vho-meaning-en: 140a73af
+      w07f6vho-meaning-fa: 018eee32
+      w07f6vho-meaning-de: 65de5e9c
+      w07f6vho-word-en: 490f6f3b
+      w07f6vho-word-fa: 315b4354
+      w07f6vho-word-de: 513d55d9
+      w18p10zt-meaning-en: fe5f534a
+      w18p10zt-meaning-fa: ad17566c
+      w18p10zt-meaning-de: 25707c54
+      w1bh8suj-meaning-en: "04959483"
+      w1bh8suj-meaning-fa: cf192a29
+      w1bh8suj-meaning-de: 5e24c18c
+      w1bh8suj-word-en: 6ae68d2c
+      w1bh8suj-word-fa: f22d5699
+      w1bh8suj-word-de: 6035be7d
+      w0t6ph9o-meaning-fa: ffbdbed8
+      w0t6ph9o-meaning-de: 7df06de9
+      w1k9p933-meaning-en: 5bc1c136
+      w1k9p933-meaning-fa: 35ff17aa
+      w1k9p933-meaning-de: f0ee685c
+      w1k9p933-word-en: e9cd8406
+      w1k9p933-word-fa: ed6018ee
+      w1k9p933-word-de: 1613c8f8
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w0icdl20-meaning-en: b74a2c30
+      w1n3i6lt-meaning-en: 8cacdb05
+      w18vva6z-word-en: aa2d3d66
+      w18vva6z-word-fa: be1062d9
+      w18vva6z-word-de: e3c316a1
+      w0wjv0xt-word-en: 0df8c720
+      w0wjv0xt-word-fa: 8ed644a1
+      w0wjv0xt-word-de: 9a30d0cb
+      w0ucadcc-meaning-en: "4117e130"
+      w0ucadcc-word-en: bbadfec7
+      w0ucadcc-word-fa: "6e936435"
+      w0ucadcc-word-de: 3cbb60f3
+      w1lozp7i-meaning-en: cc29f4ee
+      w1lozp7i-word-en: a1786861
+      w1lozp7i-word-fa: "80280392"
+      w1lozp7i-word-de: aa7e9627
+      w0rd4t2y-word-en: 9db32e27
+      w0rd4t2y-word-fa: c8f35765
+      w0rd4t2y-word-de: dd27efcf
+      w18p10zt-word-en: 90302c5d
+      w18p10zt-word-fa: 27c20023
+      w18p10zt-word-de: 7a70c54b
+      w0t6ph9o-meaning-en: 714cf482
+      w0t6ph9o-word-en: b2981c6c
+      w0t6ph9o-word-fa: 0b157a66
+      w0t6ph9o-word-de: a893fec7

@@ -4,10 +4,394 @@ kind: grammar
 level: B1
 chapter: b1-infinitive
 order: 1
-status: coming-soon
+status: published
 recogniseOnly: false
 prerequisites: [grammar-144, grammar-159]
 title:
   en: "*Infinitiv mit zu*"
   fa: "مصدر با *zu*"
   de: "Infinitiv mit *zu*"
+
+explanations:
+  en:
+    rule: >
+      After many verbs (*versuchen*, *vergessen*, *anfangen*, *hoffen*,
+      *beschließen*), after nouns such as *Lust*, *Zeit* or *Angst*, and after
+      *es ist* + an adjective (*es ist wichtig*, *es ist schwer*), a second
+      verb follows as an infinitive with *zu*. It goes to the very end, and a
+      comma usually comes before the group: *Ich versuche, pünktlich zu sein.*
+      *Zu* stands right before the infinitive. With two verbs it goes before
+      the last one: *Hast du Lust, mit mir einkaufen zu gehen?* *Ich hoffe,
+      dich bald besuchen zu können.* The *zu* group has no subject of its own:
+      who does it is clear from the main clause. When the doer is someone
+      else, use a *dass* clause: *Ich hoffe, bald fertig zu sein.* (I will be
+      ready) but *Ich hoffe, dass du bald fertig bist.* (you will be ready).
+  fa:
+    rule: >
+      پس از بسیاری از فعل‌ها (*versuchen*، *vergessen*، *anfangen*، *hoffen*،
+      *beschließen*)، پس از اسم‌هایی مانند *Lust*، *Zeit* و *Angst*، و پس از
+      *es ist* همراه با یک صفت (*es ist wichtig*، *es ist schwer*)، فعل دوم به
+      شکل مصدر با *zu* می‌آید. این مصدر به پایان جمله می‌رود و معمولاً پیش از
+      این گروه ویرگول می‌آید: *Ich versuche, pünktlich zu sein.* *zu* درست پیش
+      از مصدر می‌نشیند. اگر دو فعل باشد، *zu* پیش از فعل آخر می‌آید: *Hast du
+      Lust, mit mir einkaufen zu gehen?* و *Ich hoffe, dich bald besuchen zu
+      können.* گروه *zu* فاعل جداگانه ندارد و کنندهٔ کار از جملهٔ پایه معلوم
+      است. اگر کنندهٔ کار کس دیگری باشد، جملهٔ پیرو با *dass* به کار می‌رود:
+      *Ich hoffe, bald fertig zu sein.* (خودم کارم را تمام می‌کنم)، اما *Ich
+      hoffe, dass du bald fertig bist.* (تو کارت را تمام می‌کنی).
+  de:
+    rule: >
+      Nach vielen Verben (*versuchen*, *vergessen*, *anfangen*, *hoffen*,
+      *beschließen*), nach Nomen wie *Lust*, *Zeit* oder *Angst* und nach *es
+      ist* + Adjektiv (*es ist wichtig*, *es ist schwer*) steht ein zweites
+      Verb im Infinitiv mit *zu*. Es steht ganz am Ende. Davor steht meistens
+      ein Komma: *Ich versuche, pünktlich zu sein.* *Zu* steht direkt vor dem
+      Infinitiv. Bei zwei Verben steht *zu* vor dem letzten Verb: *Hast du
+      Lust, mit mir einkaufen zu gehen?* *Ich hoffe, dich bald besuchen zu
+      können.* Der Teil mit *zu* hat kein eigenes Subjekt. Wer es macht, sagt
+      schon der Hauptsatz. Macht es eine andere Person, nimmt man einen Satz
+      mit *dass*: *Ich hoffe, bald fertig zu sein.* (ich bin fertig), aber *Ich
+      hoffe, dass du bald fertig bist.* (du bist fertig).
+
+table:
+  columns:
+    - { en: Main clause, fa: جملهٔ پایه, de: Hauptsatz }
+    - { en: Middle, fa: میانهٔ جمله, de: Mitte }
+    - { en: "End: *zu* + infinitive", fa: "پایان جمله: *zu* و مصدر", de: "Ende: *zu* + Infinitiv" }
+  rows:
+    - ["Ich versuche,", pünktlich, zu sein.]
+    - ["Ich habe vergessen,", die Tür, zu schließen.]
+    - ["Wir haben beschlossen,", im Sommer nach Spanien, zu fahren.]
+    - ["Hast du Lust,", mit mir ins Kino, zu gehen?]
+    - ["Ich habe heute keine Zeit,", Sport, zu machen.]
+    - ["Es ist wichtig,", viel Wasser, zu trinken.]
+    - ["Hast du Lust,", mit mir einkaufen, zu gehen?]
+    - ["Ich hoffe,", dich bald besuchen, zu können.]
+
+# The same main clause twice: once with zu (the same person), once with dass
+# (another person). The labels say which; the German is in the boxes.
+diagrams:
+  - caption:
+      en: >
+        *Ich hoffe, bald zu kommen.* and *Ich hoffe, dass du bald kommst.* When
+        the same person hopes and comes, *zu* + infinitive closes the sentence
+        (shaded). When another person comes, a *dass* clause with its own
+        subject and the verb at the end takes its place.
+      fa: >
+        دو جمله با *hoffen*: *Ich hoffe, bald zu kommen.* و *Ich hoffe, dass du
+        bald kommst.* اگر کسی که امیدوار است همان کسی باشد که می‌آید، *zu* و
+        مصدر جمله را می‌بندند (رنگی). اگر کس دیگری بیاید، به‌جای آن جملهٔ پیرو
+        با *dass* می‌آید که فاعل خودش را دارد و فعلش در پایان است.
+      de: >
+        *Ich hoffe, bald zu kommen.* und *Ich hoffe, dass du bald kommst.* Hofft
+        und kommt dieselbe Person, steht am Ende *zu* + Infinitiv (farbig).
+        Kommt eine andere Person, steht dort ein Satz mit *dass*, mit eigenem
+        Subjekt und dem Verb am Ende.
+    labels:
+      same: { en: the same person, fa: همان شخص, de: dieselbe Person }
+      other: { en: another person, fa: شخصی دیگر, de: eine andere Person }
+    svg: |
+      <svg viewBox="0 0 320 172">
+        <!-- Ich hoffe, bald zu kommen. -->
+        <text class="note" x="160" y="18" text-anchor="middle">{{same}}</text>
+        <rect class="surface" x="2" y="28" width="96" height="40"/>
+        <rect class="surface" x="102" y="28" width="104" height="40"/>
+        <rect class="shade" x="210" y="28" width="108" height="40"/>
+        <text class="label" x="50" y="54" text-anchor="middle">Ich hoffe,</text>
+        <text class="label" x="154" y="54" text-anchor="middle">bald</text>
+        <text class="label" x="264" y="54" text-anchor="middle">zu kommen.</text>
+        <!-- Ich hoffe, dass du bald kommst. -->
+        <text class="note" x="160" y="116" text-anchor="middle">{{other}}</text>
+        <rect class="surface" x="2" y="126" width="96" height="40"/>
+        <rect class="surface" x="102" y="126" width="104" height="40"/>
+        <rect class="shade" x="210" y="126" width="108" height="40"/>
+        <text class="label" x="50" y="152" text-anchor="middle">Ich hoffe,</text>
+        <text class="label" x="154" y="152" text-anchor="middle">dass du bald</text>
+        <text class="label" x="264" y="152" text-anchor="middle">kommst.</text>
+      </svg>
+
+examples:
+  - de: Ich versuche, pünktlich zu sein.
+    en: I try to be on time.
+    fa: سعی می‌کنم سر وقت باشم.
+  - de: Hast du Lust, mit mir einkaufen zu gehen?
+    en: Do you feel like going shopping with me?
+    fa: دوست داری با من به خرید برویم؟
+  - de: Er hat leider keine Zeit, mit seinen Kindern zu spielen.
+    en: Sadly, he has no time to play with his children.
+    fa: متأسفانه وقت ندارد با بچه‌هایش بازی کند.
+  - de: Es ist wichtig, viel Wasser zu trinken.
+    en: It is important to drink a lot of water.
+    fa: مهم است که زیاد آب بنوشیم.
+  - de: Wir haben beschlossen, im Sommer nach Spanien zu fahren.
+    en: We have decided to go to Spain in the summer.
+    fa: تصمیم گرفته‌ایم تابستان به اسپانیا برویم.
+  - de: Mein Sohn hat angefangen, Gitarre zu lernen.
+    en: My son has started learning the guitar.
+    fa: پسرم یادگرفتن گیتار را شروع کرده است.
+  - de: Es macht mir Spaß, mit Kindern zu arbeiten.
+    en: I enjoy working with children.
+    fa: کار کردن با بچه‌ها برایم لذت‌بخش است.
+  - de: Vergiss nicht, die Fenster zu schließen!
+    en: Don't forget to close the windows!
+    fa: یادت نرود پنجره‌ها را ببندی!
+  - de: Ich hoffe, dich nächste Woche besuchen zu können.
+    en: I hope to be able to visit you next week.
+    fa: امیدوارم بتوانم هفتهٔ آینده به دیدنت بیایم.
+  - de: Ich hoffe, dass du bald wieder gesund bist.
+    en: I hope you'll be well again soon.
+    fa: امیدوارم زود حالت خوب شود.
+
+mistakes:
+  - wrong: Ich versuche, pünktlich sein.
+    right: Ich versuche, pünktlich zu sein.
+    why:
+      en: "After *versuchen* the second verb needs *zu*: *pünktlich zu sein*."
+      fa: "پس از *versuchen* فعل دوم *zu* لازم دارد: *pünktlich zu sein*."
+      de: "Nach *versuchen* braucht das zweite Verb *zu*: *pünktlich zu sein*."
+  - wrong: Hast du Lust, mit mir zu einkaufen gehen?
+    right: Hast du Lust, mit mir einkaufen zu gehen?
+    why:
+      en: "With two verbs *zu* goes before the last one: *einkaufen zu gehen*."
+      fa: "اگر دو فعل باشد، *zu* پیش از فعل آخر می‌آید: *einkaufen zu gehen*."
+      de: "Bei zwei Verben steht *zu* vor dem letzten Verb: *einkaufen zu gehen*."
+  - wrong: Ich freue mich, dich zu sehen morgen.
+    right: Ich freue mich, dich morgen zu sehen.
+    why:
+      en: "*Zu* + infinitive closes the sentence; *morgen* comes before it."
+      fa: "*zu* و مصدر جمله را می‌بندند؛ *morgen* پیش از آن‌ها می‌آید."
+      de: "*Zu* + Infinitiv steht ganz am Ende. *Morgen* steht davor."
+  - wrong: Er hofft, dass er die Prüfung zu bestehen.
+    right: Er hofft, die Prüfung zu bestehen.
+    why:
+      en: "Use either a *dass* clause (*dass er die Prüfung besteht*) or *zu* + infinitive, never both."
+      fa: "یا جملهٔ پیرو با *dass* (*dass er die Prüfung besteht*) یا *zu* و مصدر؛ هر دو با هم نمی‌آیند."
+      de: "Entweder ein Satz mit *dass* (*dass er die Prüfung besteht*) oder *zu* + Infinitiv, nie beides."
+
+questions:
+  - id: gap-1
+    type: gap-fill
+    prompt: Ich versuche, heute früh ins Bett ___.
+    options: [gehen, zu gehen, gehe]
+    answer: zu gehen
+    explanation:
+      en: "After *versuchen* the second verb is an infinitive with *zu*: *zu gehen*."
+      fa: "پس از *versuchen* فعل دوم به شکل مصدر با *zu* می‌آید: *zu gehen*."
+      de: "Nach *versuchen* steht der Infinitiv mit *zu*: *zu gehen*."
+  - id: gap-2
+    type: gap-fill
+    prompt: Hast du Lust, mit mir Pizza ___?
+    options: [isst, essen, zu essen]
+    answer: zu essen
+    explanation:
+      en: "After *Lust haben* comes *zu* + infinitive: *Pizza zu essen*."
+      fa: "پس از *Lust haben*، *zu* و مصدر می‌آید: *Pizza zu essen*."
+      de: "Nach *Lust haben* steht *zu* + Infinitiv: *Pizza zu essen*."
+  - id: gap-3
+    type: gap-fill
+    prompt: Es ist nicht leicht, eine Wohnung ___.
+    options: [zu finden, findet, finden]
+    answer: zu finden
+    explanation:
+      en: "After *es ist* + adjective comes *zu* + infinitive: *zu finden*."
+      fa: "پس از *es ist* و صفت، *zu* و مصدر می‌آید: *zu finden*."
+      de: "Nach *es ist* + Adjektiv steht *zu* + Infinitiv: *zu finden*."
+  - id: gap-4
+    type: gap-fill
+    prompt: Ich hoffe, dich bald ___.
+    options: [zu besuchen können, besuchen zu können, können zu besuchen]
+    answer: besuchen zu können
+    explanation:
+      en: "With two verbs *zu* goes before the last one: *besuchen zu können*."
+      fa: "اگر دو فعل باشد، *zu* پیش از فعل آخر می‌آید: *besuchen zu können*."
+      de: "Bei zwei Verben steht *zu* vor dem letzten Verb: *besuchen zu können*."
+  - id: choice-1
+    type: multiple-choice
+    prompt: Ich muss noch viel arbeiten, aber ich hoffe, …
+    options: [bald fertig sein., zu bald fertig sein., bald fertig zu sein.]
+    answer: bald fertig zu sein.
+    explanation:
+      en: "I hope and I will be ready: the same person, so *zu* + infinitive at the end: *fertig zu sein*."
+      fa: "کسی که امیدوار است و کسی که کارش تمام می‌شود یکی است، پس *zu* و مصدر در پایان می‌آیند: *fertig zu sein*."
+      de: "Ich hoffe, und ich bin fertig: dieselbe Person. Darum *zu* + Infinitiv am Ende: *fertig zu sein*."
+  - id: choice-2
+    type: multiple-choice
+    prompt: Maria hofft, …
+    options: [ihr Bruder bald zu kommen., dass ihr Bruder bald kommt., dass ihr Bruder bald zu kommen.]
+    answer: dass ihr Bruder bald kommt.
+    explanation:
+      en: "Maria hopes, but her brother comes: another person, so a *dass* clause with the verb at the end."
+      fa: "ماریا امیدوار است، اما برادرش می‌آید؛ کس دیگری است، پس جملهٔ پیرو با *dass* می‌آید و فعل در پایان آن است."
+      de: "Maria hofft, aber der Bruder kommt: eine andere Person. Darum ein Satz mit *dass*, das Verb am Ende."
+  - id: choice-3
+    type: multiple-choice
+    prompt: Hast du Lust, …?
+    options: [mit mir zu schwimmen gehen, mit mir schwimmen gehen zu, mit mir schwimmen zu gehen]
+    answer: mit mir schwimmen zu gehen
+    explanation:
+      en: "With two verbs *zu* goes before the last one: *schwimmen zu gehen*."
+      fa: "اگر دو فعل باشد، *zu* پیش از فعل آخر می‌آید: *schwimmen zu gehen*."
+      de: "Bei zwei Verben steht *zu* vor dem letzten Verb: *schwimmen zu gehen*."
+  - id: choice-4
+    type: multiple-choice
+    prompt: Er hat vergessen, …
+    options: [mir zu schicken die E-Mail., mir die E-Mail zu schicken., zu mir die E-Mail schicken.]
+    answer: mir die E-Mail zu schicken.
+    explanation:
+      en: "*Zu* + infinitive closes the sentence; the objects come before it."
+      fa: "*zu* و مصدر جمله را می‌بندند و مفعول‌ها پیش از آن‌ها می‌آیند."
+      de: "*Zu* + Infinitiv steht am Ende. Die Objekte stehen davor."
+  - id: true-1
+    type: true-false
+    prompt: Ich habe heute keine Zeit, Sport zu machen.
+    answer: true
+    explanation:
+      en: "After *keine Zeit haben* comes *zu* + infinitive at the end. The sentence is correct."
+      fa: "پس از *keine Zeit haben*، *zu* و مصدر در پایان جمله می‌آیند. جمله درست است."
+      de: "Nach *keine Zeit haben* steht *zu* + Infinitiv am Ende. Der Satz ist richtig."
+  - id: true-2
+    type: true-false
+    prompt: Es ist wichtig, jeden Tag Deutsch zu sprechen.
+    answer: true
+    explanation:
+      en: "After *es ist wichtig* comes *zu* + infinitive. The sentence is correct."
+      fa: "پس از *es ist wichtig*، *zu* و مصدر می‌آید. جمله درست است."
+      de: "Nach *es ist wichtig* steht *zu* + Infinitiv. Der Satz ist richtig."
+  - id: true-3
+    type: true-false
+    prompt: Ich versuche, mehr Sport machen.
+    answer: false
+    explanation:
+      en: "After *versuchen* the infinitive needs *zu*: *mehr Sport zu machen*."
+      fa: "پس از *versuchen* مصدر *zu* لازم دارد: *mehr Sport zu machen*."
+      de: "Nach *versuchen* braucht der Infinitiv *zu*: *mehr Sport zu machen*."
+  - id: true-4
+    type: true-false
+    prompt: Er hofft, dass er das Spiel zu gewinnen.
+    answer: false
+    explanation:
+      en: "Either *dass er das Spiel gewinnt* or *das Spiel zu gewinnen*, never *dass* and *zu* together."
+      fa: "یا *dass er das Spiel gewinnt* یا *das Spiel zu gewinnen*؛ *dass* و *zu* با هم نمی‌آیند."
+      de: "Entweder *dass er das Spiel gewinnt* oder *das Spiel zu gewinnen*, nie *dass* und *zu* zusammen."
+  - id: true-5
+    type: true-false
+    prompt: Wir haben beschlossen, nach Berlin zu ziehen.
+    answer: true
+    explanation:
+      en: "After *beschließen* comes *zu* + infinitive at the end. The sentence is correct."
+      fa: "پس از *beschließen*، *zu* و مصدر در پایان جمله می‌آیند. جمله درست است."
+      de: "Nach *beschließen* steht *zu* + Infinitiv am Ende. Der Satz ist richtig."
+  - id: typed-gap-1
+    type: typed-gap-fill
+    prompt: Ich habe vergessen, Brot ___ (kaufen).
+    answers: [zu kaufen]
+    explanation:
+      en: "After *vergessen* comes *zu* + infinitive: *zu kaufen*."
+      fa: "پس از *vergessen*، *zu* و مصدر می‌آید: *zu kaufen*."
+      de: "Nach *vergessen* steht *zu* + Infinitiv: *zu kaufen*."
+  - id: typed-gap-2
+    type: typed-gap-fill
+    prompt: Es macht mir Spaß, mit dir ___ (tanzen).
+    answers: [zu tanzen]
+    explanation:
+      en: "After *es macht mir Spaß* comes *zu* + infinitive: *zu tanzen*."
+      fa: "پس از *es macht mir Spaß*، *zu* و مصدر می‌آید: *zu tanzen*."
+      de: "Nach *es macht mir Spaß* steht *zu* + Infinitiv: *zu tanzen*."
+  - id: typed-gap-3
+    type: typed-gap-fill
+    prompt: Ich hoffe, dich morgen sehen ___ (können).
+    answers: [zu können]
+    explanation:
+      en: "With two verbs *zu* goes before the last one: *sehen zu können*."
+      fa: "اگر دو فعل باشد، *zu* پیش از فعل آخر می‌آید: *sehen zu können*."
+      de: "Bei zwei Verben steht *zu* vor dem letzten Verb: *sehen zu können*."
+  - id: typed-gap-4
+    type: typed-gap-fill
+    prompt: Hast du morgen Zeit, mir ___ (helfen)?
+    answers: [zu helfen]
+    explanation:
+      en: "After *Zeit haben* comes *zu* + infinitive: *zu helfen*."
+      fa: "پس از *Zeit haben*، *zu* و مصدر می‌آید: *zu helfen*."
+      de: "Nach *Zeit haben* steht *zu* + Infinitiv: *zu helfen*."
+  - id: typed-gap-5
+    type: typed-gap-fill
+    prompt: Es war schön, dich gestern ___ (treffen).
+    answers: [zu treffen, getroffen zu haben]
+    explanation:
+      en: "After *es war schön* comes *zu* + infinitive: *zu treffen* (or, for the past, *getroffen zu haben*)."
+      fa: "پس از *es war schön*، *zu* و مصدر می‌آید: *zu treffen* (یا برای گذشته *getroffen zu haben*)."
+      de: "Nach *es war schön* steht *zu* + Infinitiv: *zu treffen* (oder für die Vergangenheit *getroffen zu haben*)."
+  - id: error-1
+    type: find-error
+    prompt: Er hat versucht, die Tür zu öffnet.
+    answer: öffnet
+    explanation:
+      en: "After *zu* comes the infinitive, not a conjugated form: *zu öffnen*."
+      fa: "پس از *zu* مصدر می‌آید، نه فعل صرف‌شده: *zu öffnen*."
+      de: "Nach *zu* steht der Infinitiv, keine konjugierte Form: *zu öffnen*."
+  - id: error-2
+    type: find-error
+    prompt: Hast du Lust, mit uns Fußball zu spielst?
+    answer: spielst
+    explanation:
+      en: "After *zu* comes the infinitive: *zu spielen*."
+      fa: "پس از *zu* مصدر می‌آید: *zu spielen*."
+      de: "Nach *zu* steht der Infinitiv: *zu spielen*."
+  - id: order-1
+    type: word-order
+    answers:
+      - ["es ist nicht leicht,", eine Wohnung, zu finden]
+    explanation:
+      en: "The main clause comes first, then the object, and *zu finden* closes the sentence."
+      fa: "اول جملهٔ پایه، سپس مفعول، و در پایان *zu finden* می‌آید."
+      de: "Zuerst der Hauptsatz, dann das Objekt, am Ende *zu finden*."
+  - id: order-2
+    type: word-order
+    answers:
+      - ["hast du Lust,", mit mir, einkaufen, zu gehen]
+    end: "?"
+    explanation:
+      en: "With two verbs *zu* stands before the last one, so *einkaufen zu gehen* closes the question."
+      fa: "اگر دو فعل باشد، *zu* پیش از فعل آخر می‌آید، پس *einkaufen zu gehen* پرسش را می‌بندد."
+      de: "Bei zwei Verben steht *zu* vor dem letzten Verb. Am Ende steht *einkaufen zu gehen*."
+  - id: match-1
+    type: matching
+    answer:
+      - ["Ich hoffe,", bald gesund zu sein.]
+      - ["Ich hoffe, dass du", bald gesund bist.]
+      - ["Ich hoffe, dass ich", bald gesund bin.]
+    explanation:
+      en: "Without a new subject: *zu* + infinitive. With *dass* the clause has its subject, and the verb fits it: *du bist*, *ich bin*."
+      fa: "بدون فاعل تازه: *zu* و مصدر. با *dass* جمله فاعل خودش را دارد و فعل با آن جور است: *du bist* و *ich bin*."
+      de: "Ohne neues Subjekt: *zu* + Infinitiv. Mit *dass* hat der Satz ein Subjekt, und das Verb passt dazu: *du bist*, *ich bin*."
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: the whole pool, then typed-gap-5 again after it was rewritten
+      on the first reviewer's objection, its key widened to the second
+      reviewer's answer; not people)"
+    date: 2026-11-28
+    questions:
+      gap-1: 0972cbd7
+      gap-2: 04dd1ca8
+      gap-3: 78b86296
+      gap-4: 41be8025
+      choice-1: 93db18c5
+      choice-2: 65da6940
+      choice-3: 6e45e65b
+      choice-4: 68eae746
+      true-1: 406a86a0
+      true-2: 32b425ae
+      true-3: c6cfe084
+      true-4: 54049e3c
+      true-5: 074dc4cd
+      typed-gap-1: 7560f51f
+      typed-gap-2: f55816ad
+      typed-gap-3: 156bb7ca
+      typed-gap-4: 2d85db9e
+      typed-gap-5: 3fb2064d
+      error-1: bf59109c
+      error-2: 086a1241
+      order-1: e8ff9e7c
+      order-2: 66110f50
+      match-1: 140bc52b

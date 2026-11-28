@@ -4,10 +4,322 @@ kind: grammar
 level: B1
 chapter: b1-infinitive
 order: 6
-status: coming-soon
+status: published
 recogniseOnly: false
 prerequisites: [grammar-056, grammar-159]
 title:
   en: "*ohne dass*, *(an)statt dass*"
   fa: "*ohne dass* و *(an)statt dass*"
   de: "*ohne dass*, *(an)statt dass*"
+
+explanations:
+  en:
+    rule: >
+      *Ohne … zu* and *(an)statt … zu* have no subject, so they only work when
+      the main clause and the group share one. When the second part has
+      another subject, use *ohne dass* or *(an)statt dass*. They start a
+      subordinate clause with its own subject, and the conjugated verb goes to
+      the end: *Er ist gegangen, ohne dass ich es gemerkt habe.* *Statt dass
+      die Firma neue Leute einstellt, müssen wir mehr arbeiten.* The meaning
+      stays the same: *ohne dass* says that something does not happen,
+      *(an)statt dass* that something else happens in its place. With one
+      subject the short *zu* group is the usual choice: *Er ist gegangen, ohne
+      sich zu verabschieden.*
+  fa:
+    rule: >
+      *ohne … zu* و *(an)statt … zu* فاعل ندارند، پس فقط وقتی به کار می‌روند
+      که جملهٔ پایه و گروه یک فاعل داشته باشند. اگر بخش دوم فاعل دیگری داشته
+      باشد، *ohne dass* یا *(an)statt dass* به کار می‌رود. این دو جملهٔ پیروی
+      را آغاز می‌کنند که فاعل خودش را دارد و فعل صرف‌شده‌اش به پایان می‌رود:
+      *Er ist gegangen, ohne dass ich es gemerkt habe.* و *Statt dass die Firma
+      neue Leute einstellt, müssen wir mehr arbeiten.* معنا همان است: *ohne
+      dass* می‌گوید کاری انجام نمی‌شود و *(an)statt dass* می‌گوید کار دیگری
+      به‌جای آن انجام می‌شود. اگر فاعل یکی باشد، معمولاً همان گروه کوتاه با
+      *zu* را به کار می‌برند: *Er ist gegangen, ohne sich zu verabschieden.*
+  de:
+    rule: >
+      *Ohne … zu* und *(an)statt … zu* haben kein Subjekt. Man benutzt sie
+      nur, wenn beide Teile dasselbe Subjekt haben. Hat der zweite Teil ein
+      anderes Subjekt, nimmt man *ohne dass* oder *(an)statt dass*. Damit
+      beginnt ein Nebensatz mit eigenem Subjekt. Das konjugierte Verb steht am
+      Ende: *Er ist gegangen, ohne dass ich es gemerkt habe.* *Statt dass die
+      Firma neue Leute einstellt, müssen wir mehr arbeiten.* Die Bedeutung
+      bleibt gleich: *Ohne dass* sagt, etwas passiert nicht. *(An)statt dass*
+      sagt, etwas anderes passiert. Bei einem Subjekt nimmt man meistens den
+      kurzen Teil mit *zu*: *Er ist gegangen, ohne sich zu verabschieden.*
+
+table:
+  columns:
+    - { en: Main clause, fa: جملهٔ پایه, de: Hauptsatz }
+    - { en: Conjunction, fa: حرف ربط, de: Konjunktion }
+    - { en: "Subject and the rest", fa: فاعل و بقیهٔ جمله, de: Subjekt und Rest }
+    - { en: "End: verb", fa: "پایان جمله: فعل", de: "Ende: Verb" }
+  rows:
+    - ["Er ist gegangen,", ohne dass, ich es, gemerkt habe.]
+    - ["Die Kinder spielen draußen,", ohne dass, die Eltern es, wissen.]
+    - ["Sie hat mir geholfen,", ohne dass, ich sie, gefragt habe.]
+    - ["Der Zug ist abgefahren,", ohne dass, wir, einsteigen konnten.]
+    - ["Wir müssen mehr arbeiten,", statt dass, die Firma neue Leute, einstellt.]
+    - ["Wir rufen selbst einen Techniker,", anstatt dass, der Vermieter die Heizung, repariert.]
+
+examples:
+  - de: Er ist gegangen, ohne dass ich es gemerkt habe.
+    en: He left without my noticing.
+    fa: رفت، بی‌آن‌که من متوجه شوم.
+  - de: Die Kinder sind in den Park gegangen, ohne dass die Eltern es wussten.
+    en: The children went to the park without their parents knowing.
+    fa: بچه‌ها بی‌آن‌که پدر و مادرشان بدانند، به پارک رفتند.
+  - de: Mein Kollege hat mir geholfen, ohne dass ich ihn gefragt habe.
+    en: My colleague helped me without my asking him.
+    fa: همکارم بی‌آن‌که از او خواسته باشم، به من کمک کرد.
+  - de: Mein Sohn hat sein Zimmer aufgeräumt, ohne dass ich etwas sagen musste.
+    en: My son tidied his room without my having to say anything.
+    fa: پسرم بی‌آن‌که لازم باشد من چیزی بگویم، اتاقش را مرتب کرد.
+  - de: Der Zug ist abgefahren, ohne dass wir einsteigen konnten.
+    en: The train left before we could get on.
+    fa: قطار حرکت کرد، بی‌آن‌که بتوانیم سوار شویم.
+  - de: Statt dass die Firma neue Leute einstellt, müssen wir mehr arbeiten.
+    en: Instead of the company hiring new people, we have to work more.
+    fa: به‌جای این‌که شرکت کارمند تازه استخدام کند، ما باید بیشتر کار کنیم.
+  - de: Anstatt dass der Vermieter die Heizung repariert, sollen wir selbst einen Techniker rufen.
+    en: Instead of the landlord repairing the heating, we are supposed to call a technician ourselves.
+    fa: به‌جای این‌که صاحب‌خانه شوفاژ را تعمیر کند، قرار است خودمان تعمیرکار خبر کنیم.
+  - de: Er ist weggefahren, ohne sich zu verabschieden.
+    en: He drove off without saying goodbye.
+    fa: بی‌خداحافظی رفت.
+
+mistakes:
+  - wrong: Die Kinder spielen draußen, ohne die Eltern es zu wissen.
+    right: Die Kinder spielen draußen, ohne dass die Eltern es wissen.
+    why:
+      en: "The parents are a new subject, so *ohne dass* with the verb at the end, not *ohne … zu*."
+      fa: "*die Eltern* فاعل تازه‌اند، پس *ohne dass* و فعل در پایان جمله، نه *ohne … zu*."
+      de: "*Die Eltern* sind ein neues Subjekt. Darum *ohne dass* mit dem Verb am Ende, nicht *ohne … zu*."
+  - wrong: Sie hat mir geholfen, ohne dass ich habe sie gefragt.
+    right: Sie hat mir geholfen, ohne dass ich sie gefragt habe.
+    why:
+      en: "After *ohne dass* the conjugated verb goes to the very end: *gefragt habe*."
+      fa: "پس از *ohne dass* فعل صرف‌شده به پایان جمله می‌رود: *gefragt habe*."
+      de: "Nach *ohne dass* steht das konjugierte Verb ganz am Ende: *gefragt habe*."
+  - wrong: Er hat das Auto genommen, ohne ich es wusste.
+    right: Er hat das Auto genommen, ohne dass ich es wusste.
+    why:
+      en: "A clause with its own subject needs *ohne dass*; *ohne* alone takes only *zu* + infinitive."
+      fa: "جمله‌ای که فاعل خودش را دارد *ohne dass* لازم دارد؛ *ohne* تنها فقط با *zu* و مصدر می‌آید."
+      de: "Ein Satz mit eigenem Subjekt braucht *ohne dass*. *Ohne* allein geht nur mit *zu* + Infinitiv."
+
+questions:
+  - id: gap-1
+    type: gap-fill
+    prompt: Die Kinder sind weggegangen, ohne ___ die Eltern es wussten.
+    options: [zu, dass]
+    answer: dass
+    explanation:
+      en: "*Die Eltern* is a new subject, so *ohne dass*."
+      fa: "*die Eltern* فاعل تازه است، پس *ohne dass*."
+      de: "*Die Eltern* ist ein neues Subjekt, also *ohne dass*."
+  - id: gap-2
+    type: gap-fill
+    prompt: Er hat das Fenster geöffnet, ohne dass ich ihn ___.
+    options: [gefragt habe, habe gefragt, zu fragen]
+    answer: gefragt habe
+    explanation:
+      en: "After *ohne dass* the conjugated verb *habe* goes to the very end."
+      fa: "پس از *ohne dass* فعل صرف‌شدهٔ *habe* به پایان جمله می‌رود."
+      de: "Nach *ohne dass* steht das konjugierte Verb *habe* ganz am Ende."
+  - id: gap-3
+    type: gap-fill
+    prompt: Mein Kollege hat das Problem gelöst, ohne dass der Chef etwas ___.
+    options: [zu merken, gemerkt hat, hat gemerkt]
+    answer: gemerkt hat
+    explanation:
+      en: "After *ohne dass* the conjugated verb *hat* goes to the very end."
+      fa: "پس از *ohne dass* فعل صرف‌شدهٔ *hat* به پایان جمله می‌رود."
+      de: "Nach *ohne dass* steht das konjugierte Verb *hat* ganz am Ende."
+  - id: gap-4
+    type: gap-fill
+    prompt: ___ die Firma neue Leute einstellt, müssen wir mehr arbeiten.
+    options: [Um, Statt, Statt dass]
+    answer: Statt dass
+    explanation:
+      en: "A clause with its own subject (*die Firma*) and the verb at the end needs *statt dass*."
+      fa: "جمله‌ای با فاعل خودش (*die Firma*) و فعل در پایان، *statt dass* لازم دارد."
+      de: "Ein Satz mit eigenem Subjekt (*die Firma*) und dem Verb am Ende braucht *statt dass*."
+  - id: choice-1
+    type: multiple-choice
+    prompt: Die Kinder spielen im Garten, …
+    options: [ohne die Eltern es zu wissen., ohne dass die Eltern wissen es., ohne dass die Eltern es wissen.]
+    answer: ohne dass die Eltern es wissen.
+    explanation:
+      en: "A new subject (*die Eltern*): *ohne dass*, with *wissen* at the end."
+      fa: "فاعل تازه (*die Eltern*): *ohne dass* و *wissen* در پایان جمله."
+      de: "Ein neues Subjekt (*die Eltern*): *ohne dass*, *wissen* am Ende."
+  - id: choice-2
+    type: multiple-choice
+    prompt: Ich habe die Wohnung gefunden, …
+    options: [ohne mir jemand zu helfen., ohne dass mir jemand geholfen hat., ohne dass mir jemand hat geholfen.]
+    answer: ohne dass mir jemand geholfen hat.
+    explanation:
+      en: "*Jemand* is a new subject: *ohne dass*, with *hat* at the very end."
+      fa: "*jemand* فاعل تازه است: *ohne dass* و *hat* در پایان جمله."
+      de: "*Jemand* ist ein neues Subjekt: *ohne dass*, *hat* ganz am Ende."
+  - id: choice-3
+    type: multiple-choice
+    prompt: Der Zug ist abgefahren, …
+    options: [ohne wir einsteigen zu können., ohne dass wir konnten einsteigen., ohne dass wir einsteigen konnten.]
+    answer: ohne dass wir einsteigen konnten.
+    explanation:
+      en: "*Wir* is a new subject: *ohne dass*, with the conjugated *konnten* last."
+      fa: "*wir* فاعل تازه است: *ohne dass* و فعل صرف‌شدهٔ *konnten* در آخر."
+      de: "*Wir* ist ein neues Subjekt: *ohne dass*, das konjugierte *konnten* am Ende."
+  - id: true-1
+    type: true-false
+    prompt: Sie ist eingeschlafen, ohne dass wir es gemerkt haben.
+    answer: true
+    explanation:
+      en: "A new subject (*wir*), *ohne dass*, and *haben* at the end. The sentence is correct."
+      fa: "فاعل تازه (*wir*)، *ohne dass* و *haben* در پایان جمله. جمله درست است."
+      de: "Ein neues Subjekt (*wir*), *ohne dass* und *haben* am Ende. Der Satz ist richtig."
+  - id: true-2
+    type: true-false
+    prompt: Er hat mir geholfen, ohne dass ich habe ihn gefragt.
+    answer: false
+    explanation:
+      en: "After *ohne dass* the verb goes to the end: *ohne dass ich ihn gefragt habe*."
+      fa: "پس از *ohne dass* فعل به پایان جمله می‌رود: *ohne dass ich ihn gefragt habe*."
+      de: "Nach *ohne dass* steht das Verb am Ende: *ohne dass ich ihn gefragt habe*."
+  - id: true-3
+    type: true-false
+    prompt: Die Kinder sind weggelaufen, ohne die Lehrerin es zu sehen.
+    answer: false
+    explanation:
+      en: "*Die Lehrerin* is a new subject: *ohne dass die Lehrerin es gesehen hat*."
+      fa: "*die Lehrerin* فاعل تازه است: *ohne dass die Lehrerin es gesehen hat*."
+      de: "*Die Lehrerin* ist ein neues Subjekt: *ohne dass die Lehrerin es gesehen hat*."
+  - id: true-4
+    type: true-false
+    prompt: Statt dass der Vermieter die Heizung repariert, sollen wir einen Techniker rufen.
+    answer: true
+    explanation:
+      en: "A new subject (*der Vermieter*), *repariert* at the end, then the verb *sollen*. The sentence is correct."
+      fa: "فاعل تازه (*der Vermieter*)، *repariert* در پایان و سپس فعل *sollen*. جمله درست است."
+      de: "Ein neues Subjekt (*der Vermieter*), *repariert* am Ende, dann das Verb *sollen*. Der Satz ist richtig."
+  - id: true-5
+    type: true-false
+    prompt: Ich habe die Rechnung bezahlt, ohne dass mein Mann es wusste.
+    answer: true
+    explanation:
+      en: "A new subject (*mein Mann*), *ohne dass*, and *wusste* at the end. The sentence is correct."
+      fa: "فاعل تازه (*mein Mann*)، *ohne dass* و *wusste* در پایان جمله. جمله درست است."
+      de: "Ein neues Subjekt (*mein Mann*), *ohne dass* und *wusste* am Ende. Der Satz ist richtig."
+  - id: true-6
+    type: true-false
+    prompt: Mein Sohn hat aufgeräumt, ohne ich etwas gesagt habe.
+    answer: false
+    explanation:
+      en: "A clause with its own subject needs *ohne dass*: *ohne dass ich etwas gesagt habe*."
+      fa: "جمله‌ای با فاعل خودش *ohne dass* لازم دارد: *ohne dass ich etwas gesagt habe*."
+      de: "Ein Satz mit eigenem Subjekt braucht *ohne dass*: *ohne dass ich etwas gesagt habe*."
+  - id: typed-gap-1
+    type: typed-gap-fill
+    prompt: Er hat mein Auto genommen, ohne ___ ich es wusste.
+    answers: [dass]
+    explanation:
+      en: "*Ich* is a new subject, so *ohne dass*."
+      fa: "*ich* فاعل تازه است، پس *ohne dass*."
+      de: "*Ich* ist ein neues Subjekt, also *ohne dass*."
+  - id: typed-gap-2
+    type: typed-gap-fill
+    prompt: Die Kinder essen Schokolade, ohne dass die Mutter es ___ (merken).
+    answers: [merkt, gemerkt hat]
+    explanation:
+      en: "With *die Mutter* the verb is *merkt*, at the end of the *dass* clause."
+      fa: "با *die Mutter* فعل *merkt* است و در پایان جملهٔ پیرو می‌آید."
+      de: "Bei *die Mutter* heißt das Verb *merkt*. Es steht am Ende vom Nebensatz."
+  - id: typed-gap-3
+    type: typed-gap-fill
+    prompt: Das Baby schläft weiter, ohne dass wir es ___ (wecken).
+    answers: [wecken]
+    explanation:
+      en: "With *wir* the verb is *wecken*, at the end of the *dass* clause."
+      fa: "با *wir* فعل *wecken* است و در پایان جملهٔ پیرو می‌آید."
+      de: "Bei *wir* heißt das Verb *wecken*. Es steht am Ende vom Nebensatz."
+  - id: typed-gap-4
+    type: typed-gap-fill
+    prompt: Statt ___ die Firma neue Leute einstellt, müssen wir mehr arbeiten.
+    answers: [dass]
+    explanation:
+      en: "*Die Firma* is a new subject, so *statt dass*."
+      fa: "*die Firma* فاعل تازه است، پس *statt dass*."
+      de: "*Die Firma* ist ein neues Subjekt, also *statt dass*."
+  - id: error-1
+    type: find-error
+    prompt: Sie ist eingeschlafen, ohne dass wir es gemerkt hat.
+    answer: hat
+    explanation:
+      en: "The subject of the *dass* clause is *wir*, so the verb is *haben*: *gemerkt haben*."
+      fa: "فاعل جملهٔ پیرو *wir* است، پس فعل *haben* است: *gemerkt haben*."
+      de: "Das Subjekt im Nebensatz ist *wir*. Darum *haben*: *gemerkt haben*."
+  - id: error-2
+    type: find-error
+    prompt: Die Kinder essen Schokolade, ohne zu die Mutter es merkt.
+    answer: zu
+    explanation:
+      en: "*Die Mutter* is a new subject and *merkt* is conjugated, so *dass*: *ohne dass die Mutter es merkt*."
+      fa: "*die Mutter* فاعل تازه است و *merkt* صرف‌شده، پس *dass* لازم است: *ohne dass die Mutter es merkt*."
+      de: "*Die Mutter* ist ein neues Subjekt, *merkt* ist konjugiert. Darum *dass*: *ohne dass die Mutter es merkt*."
+  - id: order-1
+    type: word-order
+    answers:
+      - ["er ist gegangen,", ohne dass, ich, es, gemerkt habe]
+    explanation:
+      en: "After *ohne dass* comes the subject *ich*, then *es*, and the verb *gemerkt habe* last."
+      fa: "پس از *ohne dass* اول فاعل *ich*، سپس *es* و در آخر فعل *gemerkt habe* می‌آید."
+      de: "Nach *ohne dass* kommt das Subjekt *ich*, dann *es*, am Ende *gemerkt habe*."
+  - id: order-2
+    type: word-order
+    answers:
+      - [statt dass, die Firma, neue Leute, "einstellt,", müssen wir mehr arbeiten]
+    explanation:
+      en: "The *statt dass* clause comes first with *einstellt* at its end; then the verb *müssen* of the main clause."
+      fa: "جملهٔ *statt dass* در آغاز می‌آید و *einstellt* در پایان آن است؛ سپس فعل *müssen* جملهٔ پایه."
+      de: "Zuerst der Satz mit *statt dass*, *einstellt* am Ende. Dann das Verb *müssen* vom Hauptsatz."
+  - id: match-1
+    type: matching
+    answer:
+      - ["Er ist gegangen, ohne dass ich", es gemerkt habe.]
+      - ["Er ist gegangen, ohne dass wir", es gemerkt haben.]
+      - ["Er ist gegangen, ohne", sich zu verabschieden.]
+    explanation:
+      en: "With a new subject: *ohne dass*, and the verb fits it (*ich habe*, *wir haben*). With the same subject: *ohne … zu*."
+      fa: "با فاعل تازه: *ohne dass* و فعل با فاعل جور است (*ich habe*، *wir haben*). با همان فاعل: *ohne … zu*."
+      de: "Mit neuem Subjekt: *ohne dass*, das Verb passt dazu (*ich habe*, *wir haben*). Mit demselben Subjekt: *ohne … zu*."
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: the whole pool, then true-5 and typed-gap-3 again after they
+      were rewritten on the first reviewer's objections; not people)"
+    date: 2026-11-28
+    questions:
+      gap-1: 541e53fa
+      gap-2: 94bea588
+      gap-3: 8b0843bc
+      gap-4: 91c1298b
+      choice-1: df7201b4
+      choice-2: d59a0b7b
+      choice-3: 4eda22b0
+      true-1: 9978b389
+      true-2: 2d16db9b
+      true-3: 81cb7172
+      true-4: dce3f5d9
+      true-5: f266edb4
+      true-6: 4c3e6374
+      typed-gap-1: 36531eeb
+      typed-gap-2: b99a28c4
+      typed-gap-3: 991b6f79
+      typed-gap-4: "9637e807"
+      error-1: d4bb0dc8
+      error-2: bafe462c
+      order-1: 079f9f8c
+      order-2: 4fa0d180
+      match-1: e17c798f

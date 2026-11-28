@@ -1,37 +1,474 @@
 # Vocabulary theme of A1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# An article or a pronoun that changes with the gender is learned in its dictionary form (der,
+# ein, dieser); its other forms are taken as right where they fit (die, das; eine; diese, dieses).
 id: vocabulary-pronouns-articles
 kind: vocabulary
 level: A1
 chapter: a1-words-small-words
 order: 3
-status: coming-soon
+status: published
 title:
   en: "I, you, my, this: pronouns and articles"
   fa: "من، تو، مالِ من، این: ضمیرها و حرف‌های تعریف"
   de: "Ich, du, mein, dieser: Pronomen und Artikel"
+attemptSize: 15
 words:
   - word: ich
+    class: pronoun
+    level: A1
+    meaning:
+      en: I
+      fa: من
+    definition: "das sagt die Person, die spricht, über sich: … heiße Anna."
+    example:
+      de: Ich komme aus dem Iran.
+      en: I come from Iran.
+      fa: من اهل ایران هستم.
+
   - word: er
+    class: pronoun
+    level: A1
+    meaning:
+      en: he; it (for a masculine noun)
+      fa: او (مرد)؛ آن (برای اسم مذکر)
+    definition: "für einen Mann oder ein Nomen mit „der“: Peter ist krank, … bleibt zu Hause."
+    example:
+      de: Das ist Peter. Er arbeitet bei einer Bank.
+      en: This is Peter. He works at a bank.
+      fa: این پیتر است. او در یک بانک کار می‌کند.
+    tooCloseTo: [es]
+
   - word: es
+    class: pronoun
+    level: A1
+    meaning:
+      en: it (for a neuter noun)
+      fa: آن (برای اسم خنثی)
+    definition: "für ein Nomen mit „das“: Das Kind spielt, … ist fünf Jahre alt."
+    example:
+      de: Wo ist das Buch? Es liegt auf dem Tisch.
+      en: Where is the book? It's on the table.
+      fa: کتاب کجاست؟ روی میز است.
+    tooCloseTo: [er, sie]
+
   - word: sie
+    class: pronoun
+    level: A1
+    meaning:
+      en: she; they
+      fa: او (زن)؛ آن‌ها
+    definition: "für eine Frau oder ein Nomen mit „die“, und für mehrere Personen: Anna ist krank, … bleibt zu Hause."
+    example:
+      de: Meine Eltern? Sie wohnen in Köln.
+      en: My parents? They live in Cologne.
+      fa: پدر و مادرم؟ آن‌ها در کلن زندگی می‌کنند.
+    tooCloseTo: [es]
+
   - word: Sie
+    class: pronoun
+    level: A1
+    meaning:
+      en: you (polite, to one or more people)
+      fa: شما (رسمی)
+    definition: die höfliche Form für eine Person oder mehrere Personen, mit denen man spricht
+    example:
+      de: Sprechen Sie Deutsch?
+      en: Do you speak German?
+      fa: آلمانی صحبت می‌کنید؟
+
   - word: wir
+    class: pronoun
+    level: A1
+    meaning:
+      en: we
+      fa: ما
+    definition: die Person, die spricht, und andere Personen zusammen
+    example:
+      de: Wir lernen zusammen Deutsch.
+      en: We're learning German together.
+      fa: ما با هم آلمانی یاد می‌گیریم.
+
   - word: ihr
+    class: pronoun
+    level: A1
+    meaning:
+      en: you (informal, to more than one person)
+      fa: شما (جمع، خودمانی)
+    definition: mehrere Personen, zu denen man „du“ sagt
+    example:
+      de: Kommt ihr heute Abend mit?
+      en: Are you coming along this evening?
+      fa: شما امشب با ما می‌آیید؟
+
   - word: man
+    class: pronoun
+    level: A1
+    meaning:
+      en: one, you, people (in general)
+      fa: ضمیر کلی «آدم» (هر کسی، به‌طور کلی)
+    definition: "alle Leute, keine bestimmte Person: In Deutschland isst … oft um zwölf."
+    example:
+      de: Hier kann man gut essen.
+      en: You can eat well here.
+      fa: اینجا می‌شود غذای خوبی خورد.
+
   - word: dich
+    class: pronoun
+    level: A1
+    meaning:
+      en: you (informal, one person, accusative)
+      fa: تو را
+    definition: "„du“ im Akkusativ: Ich besuche … am Sonntag."
+    example:
+      de: Ich besuche dich am Sonntag.
+      en: I'll visit you on Sunday.
+      fa: یکشنبه به دیدنت می‌آیم.
+    tooCloseTo: [dir]
+
   - word: dir
+    class: pronoun
+    level: A1
+    meaning:
+      en: (to) you (informal, one person, dative)
+      fa: به تو
+    definition: "„du“ im Dativ: Ich helfe … gern."
+    example:
+      de: Ich gebe dir mein Buch.
+      en: I'll give you my book.
+      fa: کتابم را به تو می‌دهم.
+    tooCloseTo: [dich]
+
   - word: sich
+    class: pronoun
+    level: A1
+    meaning:
+      en: himself, herself, itself, themselves (reflexive)
+      fa: خودش، خودشان (ضمیر انعکاسی)
+    definition: "das Reflexivpronomen für er, sie und es: Er wäscht … die Hände."
+    example:
+      de: Sie freut sich über das Geschenk.
+      en: She is pleased with the present.
+      fa: او از هدیه خوشحال است.
+
   - word: mein
+    class: article
+    level: A1
+    meaning:
+      en: my
+      fa: مال من
+    definition: "zeigt, dass etwas zu „ich“ gehört: … Buch, meine Tasche"
+    example:
+      de: Das ist mein Bruder.
+      en: This is my brother.
+      fa: این برادرم است.
+    alsoAccepted: [meine]
+
   - word: dein
+    class: article
+    level: A1
+    meaning:
+      en: your (informal, one person)
+      fa: مال تو
+    definition: "zeigt, dass etwas zu „du“ gehört: … Buch, deine Tasche"
+    example:
+      de: Ist das dein Fahrrad?
+      en: Is that your bike?
+      fa: این دوچرخهٔ توست؟
+    alsoAccepted: [deine]
+
   - word: unser
+    class: article
+    level: A1
+    meaning:
+      en: our
+      fa: مال ما
+    definition: "zeigt, dass etwas zu „wir“ gehört: … Haus, unsere Wohnung"
+    example:
+      de: Unser Haus ist klein, aber schön.
+      en: Our house is small but nice.
+      fa: خانهٔ ما کوچک اما زیباست.
+    alsoAccepted: [unsere]
+
   - word: euer
+    class: article
+    level: A1
+    meaning:
+      en: your (informal, more than one person)
+      fa: مال شما (جمع، خودمانی)
+    definition: "zeigt, dass etwas zu „ihr“ gehört: … Garten, eure Wohnung"
+    example:
+      de: Wo ist euer Auto?
+      en: Where is your car?
+      fa: ماشینتان کجاست؟
+    alsoAccepted: [eure]
+
   - word: der
+    class: article
+    level: A1
+    meaning:
+      en: the (definite article)
+      fa: حرف تعریف معین
+    definition: "bestimmter Artikel: … Mann, die Frau, das Kind"
+    example:
+      de: Der Kaffee ist heiß.
+      en: The coffee is hot.
+      fa: قهوه داغ است.
+    alsoAccepted: [die, das]
+
   - word: ein
+    class: article
+    level: A1
+    meaning:
+      en: a, an (indefinite article)
+      fa: حرف تعریف نامعین، یک
+    definition: "unbestimmter Artikel: … Mann, eine Frau, … Kind"
+    example:
+      de: Ich habe ein Fahrrad.
+      en: I have a bike.
+      fa: یک دوچرخه دارم.
+    alsoAccepted: [eine]
+
   - word: kein
+    class: article
+    level: A1
+    meaning:
+      en: no, not a (negative article)
+      fa: هیچ (حرف تعریف منفی)
+    definition: "negativer Artikel: … Mann, keine Frau, … Kind"
+    example:
+      de: Ich habe heute keine Zeit.
+      en: I have no time today.
+      fa: امروز وقت ندارم.
+    alsoAccepted: [keine]
+
   - word: dieser
+    class: article
+    level: A1
+    meaning:
+      en: this, these
+      fa: این (حرف تعریف اشاره)
+    definition: "zeigt auf eine bestimmte Sache oder Person hier: … Tisch, diese Lampe"
+    example:
+      de: Dieser Pullover ist sehr schön.
+      en: This jumper is very nice.
+      fa: این پلیور خیلی قشنگ است.
+    alsoAccepted: [diese, dieses]
+
   - word: jeder
+    class: pronoun
+    level: A1
+    meaning:
+      en: every, each
+      fa: هر
+    definition: alle, aber man denkt an eine Person oder Sache nach der anderen
+    example:
+      de: Ich gehe jeden Tag spazieren.
+      en: I go for a walk every day.
+      fa: هر روز پیاده‌روی می‌کنم.
+    alsoAccepted: [jede, jedes]
+
   - word: alle
+    class: pronoun
+    level: A1
+    meaning:
+      en: all, all of them
+      fa: همه
+    definition: jede Person oder jede Sache, keine fehlt
+    example:
+      de: Alle sind schon da.
+      en: Everyone is already here.
+      fa: همه آمده‌اند.
+    alsoAccepted: [sämtliche]
+
   - word: andere
+    class: pronoun
+    level: A1
+    meaning:
+      en: other, others
+      fa: دیگر، دیگران
+    definition: nicht diese Person oder Sache, sondern eine zweite
+    example:
+      de: Die anderen kommen später.
+      en: The others are coming later.
+      fa: بقیه بعداً می‌آیند.
+    alsoAccepted: [anderer, anderes]
+
   - word: beide
+    class: pronoun
+    level: A1
+    meaning:
+      en: both
+      fa: هر دو
+    definition: die zwei zusammen, nicht nur eine Person oder Sache
+    example:
+      de: Beide Kinder gehen schon zur Schule.
+      en: Both children already go to school.
+      fa: هر دو بچه به مدرسه می‌روند.
+
   - word: nichts
+    class: pronoun
+    level: A1
+    meaning:
+      en: nothing
+      fa: هیچ‌چیز
+    definition: keine Sache, null
+    example:
+      de: Ich habe heute noch nichts gegessen.
+      en: I haven't eaten anything yet today.
+      fa: امروز هنوز چیزی نخورده‌ام.
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; 144, then 21 questions)
+    date: 2026-11-28
+    questions:
+      w0bvdr1q-meaning-en: 025517f0
+      w0bvdr1q-meaning-fa: 31a9fba1
+      w0bvdr1q-meaning-de: 99b7cdf3
+      w0bvdr1q-word-en: 2b0d8928
+      w0bvdr1q-word-fa: "43855327"
+      w0bvdr1q-word-de: a0de3c64
+      w0rtcgbs-meaning-en: bbfcaaab
+      w0rtcgbs-meaning-fa: 34e9917c
+      w0rtcgbs-meaning-de: e640555b
+      w0rtcgbs-word-en: 9d3082b9
+      w0rtcgbs-word-fa: 129fce88
+      w0rtcgbs-word-de: e9e10e2a
+      w1s4iiet-meaning-en: e65e214a
+      w1s4iiet-meaning-fa: 0f3970de
+      w1s4iiet-meaning-de: "83383087"
+      w1s4iiet-word-en: baa98612
+      w1s4iiet-word-fa: 516ece79
+      w1s4iiet-word-de: 37b0af1a
+      w054ia5x-meaning-en: e635f148
+      w054ia5x-meaning-fa: e1bd0105
+      w054ia5x-meaning-de: 09479b90
+      w054ia5x-word-en: 0a24aa83
+      w054ia5x-word-fa: a400a45e
+      w054ia5x-word-de: 9a5ac2f4
+      w1hr6ja4-meaning-en: 272f414f
+      w1hr6ja4-meaning-fa: f25ffc21
+      w1hr6ja4-meaning-de: 4d8ff42c
+      w1hr6ja4-word-en: 2e0149ce
+      w1hr6ja4-word-fa: 97fcf642
+      w1hr6ja4-word-de: 510425cb
+      w1qj7l4q-meaning-en: 92142bea
+      w1qj7l4q-meaning-fa: 73a561f2
+      w1qj7l4q-meaning-de: 845d3a1b
+      w1qj7l4q-word-en: 3e8ab22d
+      w1qj7l4q-word-fa: 3ff3a668
+      w1qj7l4q-word-de: 74cfff31
+      w0tgek2n-meaning-en: d2f37bfc
+      w0tgek2n-meaning-fa: d36887d0
+      w0tgek2n-meaning-de: 51610cbf
+      w0tgek2n-word-en: 9b1d6361
+      w0tgek2n-word-fa: 7007b080
+      w0tgek2n-word-de: cf479243
+      w16j3abc-meaning-en: 221095d2
+      w16j3abc-meaning-de: 5f6b0c19
+      w1aeic5k-meaning-en: dcd63c93
+      w1aeic5k-meaning-fa: c4ca134f
+      w1aeic5k-meaning-de: 44460a77
+      w1aeic5k-word-en: 2f688c60
+      w1aeic5k-word-fa: de70b5b5
+      w1aeic5k-word-de: 64749f12
+      w04h5nih-meaning-en: ea21d90b
+      w04h5nih-meaning-fa: 82bcaedf
+      w04h5nih-meaning-de: 332ee61d
+      w04h5nih-word-en: d9c89db1
+      w04h5nih-word-fa: 380a01bf
+      w04h5nih-word-de: f349cc55
+      w08hwcp1-meaning-en: 6fa7383a
+      w08hwcp1-meaning-de: dda260ab
+      w08hwcp1-word-en: e33948af
+      w08hwcp1-word-fa: ebf99e8f
+      w08hwcp1-word-de: 7d70164d
+      w1slygkl-meaning-en: 7be11f3f
+      w1slygkl-meaning-fa: 32e653c9
+      w1slygkl-meaning-de: 9133a3a1
+      w1slygkl-word-en: 69f1507a
+      w1slygkl-word-fa: ac07f8ed
+      w1slygkl-word-de: 27b7e611
+      w1k07bp5-meaning-en: 8a58f833
+      w1k07bp5-meaning-fa: bc16e439
+      w1k07bp5-meaning-de: f5d52004
+      w1k07bp5-word-en: 0a0fcb3e
+      w1k07bp5-word-fa: e1a73987
+      w1k07bp5-word-de: b95142bd
+      w0z0mzpm-meaning-en: fe400563
+      w0z0mzpm-meaning-fa: 8fcda9ee
+      w0z0mzpm-meaning-de: af2ba4f9
+      w0z0mzpm-word-en: efbc9afb
+      w0z0mzpm-word-fa: 58424a16
+      w0z0mzpm-word-de: f97ce04b
+      w17hpsnm-meaning-en: 39b922fe
+      w17hpsnm-meaning-fa: "38477e73"
+      w17hpsnm-meaning-de: b98dd1a0
+      w17hpsnm-word-en: 818ad489
+      w17hpsnm-word-fa: 1683cc15
+      w17hpsnm-word-de: bdef1358
+      w1jkpv64-meaning-en: e6a0e2b0
+      w1jkpv64-meaning-fa: 31ff09b2
+      w1jkpv64-meaning-de: 52b2652f
+      w1jkpv64-word-en: 391612bd
+      w1jkpv64-word-fa: fbd624e4
+      w1jkpv64-word-de: fc629269
+      w0ppjtj1-meaning-en: be5a17ee
+      w0ppjtj1-meaning-fa: 68e39d15
+      w0ppjtj1-meaning-de: 54f47505
+      w0ppjtj1-word-en: 71e7f7f3
+      w0ppjtj1-word-fa: f1bde093
+      w0ppjtj1-word-de: 8a67c2f9
+      w1wyl8b3-meaning-en: 2173dfe1
+      w1wyl8b3-meaning-fa: 2ece1966
+      w1wyl8b3-meaning-de: 18ea6e26
+      w1wyl8b3-word-en: 00bc5198
+      w1wyl8b3-word-fa: ed6f8907
+      w1wyl8b3-word-de: 2fcd604c
+      w0nf6u6q-meaning-en: 519c700a
+      w0nf6u6q-meaning-fa: eb22d99e
+      w0nf6u6q-meaning-de: efdc8c9e
+      w0nf6u6q-word-en: b7357a43
+      w0nf6u6q-word-fa: ef595de1
+      w0nf6u6q-word-de: 54d3a512
+      w1thv9v3-meaning-en: b58c018b
+      w1thv9v3-meaning-de: eb74b298
+      w1thv9v3-word-en: 1ef29a74
+      w1thv9v3-word-fa: 2784ca12
+      w1thv9v3-word-de: 198bcec9
+      w0oznxq7-meaning-en: aeae65a8
+      w0oznxq7-meaning-fa: 3b238a85
+      w0oznxq7-meaning-de: abdf9f06
+      w0oznxq7-word-en: 7d6c1e12
+      w0oznxq7-word-fa: ba8ab0e5
+      w0oznxq7-word-de: 4dcbab18
+      w0kkkrfr-meaning-en: f539429b
+      w0kkkrfr-meaning-fa: 2cfba2d8
+      w0kkkrfr-meaning-de: 17d78443
+      w0kkkrfr-word-en: 2563d8ab
+      w0kkkrfr-word-fa: d1d71a92
+      w0kkkrfr-word-de: 7d4ae0e3
+      w1q6i57k-meaning-en: ef32e98d
+      w1q6i57k-meaning-fa: f01f34c0
+      w1q6i57k-meaning-de: fd399140
+      w1q6i57k-word-en: 9e5586d7
+      w1q6i57k-word-fa: aeca014b
+      w1q6i57k-word-de: b2d7f611
+      w19bvxcc-meaning-en: 2aae237e
+      w19bvxcc-meaning-fa: 1bc1309d
+      w19bvxcc-meaning-de: 8fa905be
+      w19bvxcc-word-en: cc9761c0
+      w19bvxcc-word-fa: 2dfc3237
+      w19bvxcc-word-de: 5abd743e
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w16j3abc-meaning-fa: 4b7304c4
+      w16j3abc-word-en: e8196f45
+      w16j3abc-word-fa: 863bedce
+      w16j3abc-word-de: 8d8e9ecb
+      w08hwcp1-meaning-fa: ccdc4409
+      w1thv9v3-meaning-fa: 3c44ba11

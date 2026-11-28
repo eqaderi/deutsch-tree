@@ -1,35 +1,443 @@
 # Vocabulary theme of A2. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# The words for parts of the day are close in meaning; each meaning names its part of the day,
+# and `tooCloseTo` keeps a neighbouring part from being offered as a wrong meaning.
 id: vocabulary-when-how-often
 kind: vocabulary
 level: A2
 chapter: a2-words-small-words
 order: 1
-status: coming-soon
+status: published
 title:
   en: "When and how often"
   fa: "کِی و چند وقت یک‌بار"
   de: "Wann und wie oft"
+attemptSize: 15
 words:
   - word: montags
+    class: adverb
+    level: A2
+    meaning:
+      en: on Mondays
+      fa: دوشنبه‌ها
+    definition: an jedem Montag
+    example:
+      de: Montags gehe ich nach der Arbeit schwimmen.
+      en: On Mondays I go swimming after work.
+      fa: دوشنبه‌ها بعد از کار به شنا می‌روم.
+    alsoAccepted: [jeden Montag]
+
   - word: dienstags
+    class: adverb
+    level: A2
+    meaning:
+      en: on Tuesdays
+      fa: سه‌شنبه‌ها
+    definition: an jedem Dienstag
+    example:
+      de: Dienstags ist das Museum geschlossen.
+      en: The museum is closed on Tuesdays.
+      fa: موزه سه‌شنبه‌ها تعطیل است.
+    alsoAccepted: [jeden Dienstag]
+
   - word: mittwochs
+    class: adverb
+    level: A2
+    meaning:
+      en: on Wednesdays
+      fa: چهارشنبه‌ها
+    definition: an jedem Mittwoch
+    example:
+      de: Mittwochs kocht mein Mann für die ganze Familie.
+      en: On Wednesdays my husband cooks for the whole family.
+      fa: چهارشنبه‌ها شوهرم برای همهٔ خانواده آشپزی می‌کند.
+    alsoAccepted: [jeden Mittwoch]
+
   - word: donnerstags
+    class: adverb
+    level: A2
+    meaning:
+      en: on Thursdays
+      fa: پنج‌شنبه‌ها
+    definition: an jedem Donnerstag
+    example:
+      de: Der Deutschkurs ist immer donnerstags.
+      en: The German course is always on Thursdays.
+      fa: کلاس آلمانی همیشه پنج‌شنبه‌ها برگزار می‌شود.
+    alsoAccepted: [jeden Donnerstag]
+
   - word: freitags
+    class: adverb
+    level: A2
+    meaning:
+      en: on Fridays
+      fa: جمعه‌ها
+    definition: an jedem Freitag
+    example:
+      de: Freitags arbeite ich nur bis zwölf Uhr.
+      en: On Fridays I only work until twelve o'clock.
+      fa: جمعه‌ها فقط تا ساعت دوازده کار می‌کنم.
+    alsoAccepted: [jeden Freitag]
+
   - word: samstags
+    class: adverb
+    level: A2
+    meaning:
+      en: on Saturdays
+      fa: شنبه‌ها
+    definition: an jedem Samstag
+    example:
+      de: Samstags gehen wir auf den Markt.
+      en: On Saturdays we go to the market.
+      fa: شنبه‌ها به بازار می‌رویم.
+    alsoAccepted: [jeden Samstag, sonnabends]
+
   - word: sonntags
+    class: adverb
+    level: A2
+    meaning:
+      en: on Sundays
+      fa: یکشنبه‌ها
+    definition: an jedem Sonntag
+    example:
+      de: Sonntags schlafe ich lange.
+      en: On Sundays I sleep in.
+      fa: یکشنبه‌ها تا دیروقت می‌خوابم.
+    alsoAccepted: [jeden Sonntag]
+
   - word: morgens
+    class: adverb
+    level: A2
+    meaning:
+      en: in the mornings (early, after getting up)
+      fa: صبح‌ها (اول روز)
+    definition: jeden Tag am Anfang vom Tag, kurz nach dem Aufstehen
+    example:
+      de: Morgens trinke ich immer zuerst einen Kaffee.
+      en: In the mornings I always have a coffee first.
+      fa: صبح‌ها همیشه اول یک قهوه می‌نوشم.
+    alsoAccepted: [jeden Morgen]
+    tooCloseTo: [vormittags, früh]
+
   - word: vormittags
+    class: adverb
+    level: A2
+    meaning:
+      en: in the late mornings (before noon)
+      fa: پیش از ظهرها
+    definition: jeden Tag in der Zeit nach dem Morgen und vor dem Mittag
+    example:
+      de: Vormittags bin ich im Büro, nachmittags arbeite ich zu Hause.
+      en: In the late mornings I'm at the office; in the afternoons I work at home.
+      fa: پیش از ظهرها در دفترم و بعدازظهرها در خانه کار می‌کنم.
+    alsoAccepted: [jeden Vormittag]
+    tooCloseTo: [morgens]
+
   - word: mittags
+    class: adverb
+    level: A2
+    meaning:
+      en: at midday, at lunchtime (every day)
+      fa: ظهرها
+    definition: jeden Tag gegen zwölf Uhr, wenn man zu Mittag isst
+    example:
+      de: Mittags essen die Kinder in der Schule.
+      en: At lunchtime the children eat at school.
+      fa: بچه‌ها ظهرها در مدرسه ناهار می‌خورند.
+    alsoAccepted: [jeden Mittag]
+
   - word: nachmittags
+    class: adverb
+    level: A2
+    meaning:
+      en: in the afternoons
+      fa: بعدازظهرها
+    definition: jeden Tag in der Zeit nach dem Mittag und vor dem Abend
+    example:
+      de: Nachmittags spiele ich oft mit meinem Sohn Fußball.
+      en: In the afternoons I often play football with my son.
+      fa: بعدازظهرها اغلب با پسرم فوتبال بازی می‌کنم.
+    alsoAccepted: [jeden Nachmittag]
+
   - word: abends
+    class: adverb
+    level: A2
+    meaning:
+      en: in the evenings
+      fa: شب‌ها (سر شب)
+    definition: jeden Tag nach der Arbeit, bevor man schlafen geht
+    example:
+      de: Abends sehen wir gern zusammen fern.
+      en: In the evenings we like watching TV together.
+      fa: شب‌ها دوست داریم با هم تلویزیون تماشا کنیم.
+    alsoAccepted: [jeden Abend]
+    tooCloseTo: [nachts]
+
   - word: nachts
+    class: adverb
+    level: A2
+    meaning:
+      en: at night (while people sleep)
+      fa: شب‌ها (دیروقت، هنگام خواب)
+    definition: in der Zeit, in der die meisten Menschen schlafen
+    example:
+      de: Nachts ist es in unserer Straße sehr ruhig.
+      en: At night it is very quiet in our street.
+      fa: شب‌ها خیابان ما خیلی آرام است.
+    alsoAccepted: [jede Nacht]
+    tooCloseTo: [abends]
+
   - word: übermorgen
+    class: adverb
+    level: A2
+    meaning:
+      en: the day after tomorrow
+      fa: پس‌فردا
+    definition: in zwei Tagen, an dem Tag nach morgen
+    example:
+      de: Übermorgen fahren wir in den Urlaub.
+      en: The day after tomorrow we're going on holiday.
+      fa: پس‌فردا به تعطیلات می‌رویم.
+
   - word: vorgestern
+    class: adverb
+    level: A2
+    meaning:
+      en: the day before yesterday
+      fa: پریروز
+    definition: vor zwei Tagen, an dem Tag vor gestern
+    example:
+      de: Vorgestern war ich beim Zahnarzt.
+      en: The day before yesterday I was at the dentist's.
+      fa: پریروز به دندان‌پزشکی رفتم.
+
   - word: früh
+    class: adjective
+    level: A2
+    meaning:
+      en: early
+      fa: زود
+    definition: am Anfang von einer Zeit, nicht spät
+    example:
+      de: Ich stehe jeden Tag früh auf.
+      en: I get up early every day.
+      fa: هر روز زود بیدار می‌شوم.
+    alsoAccepted: [zeitig]
+    tooCloseTo: [morgens]
+
   - word: zweimal
+    class: adverb
+    level: A2
+    meaning:
+      en: twice, two times
+      fa: دو بار
+    definition: einmal und dann noch einmal
+    example:
+      de: Ich putze mir zweimal am Tag die Zähne.
+      en: I brush my teeth twice a day.
+      fa: روزی دو بار مسواک می‌زنم.
+    alsoAccepted: [zwei Mal]
+
   - word: dreimal
+    class: adverb
+    level: A2
+    meaning:
+      en: three times
+      fa: سه بار
+    definition: einmal, noch einmal und dann noch einmal
+    example:
+      de: Nehmen Sie die Tabletten dreimal am Tag.
+      en: Take the tablets three times a day.
+      fa: قرص‌ها را روزی سه بار بخورید.
+    alsoAccepted: [drei Mal]
+
   - word: viermal
+    class: adverb
+    level: A2
+    meaning:
+      en: four times
+      fa: چهار بار
+    definition: so oft wie zweimal und dann noch zweimal
+    example:
+      de: Wir waren schon viermal in Italien im Urlaub.
+      en: We've been on holiday in Italy four times already.
+      fa: تا حالا چهار بار برای تعطیلات به ایتالیا رفته‌ایم.
+    alsoAccepted: [vier Mal]
+
   - word: manchmal
+    class: adverb
+    level: A2
+    meaning:
+      en: sometimes
+      fa: گاهی، گاهی وقت‌ها
+    definition: an einigen Tagen ja, an anderen Tagen nicht
+    example:
+      de: Manchmal fahre ich mit dem Fahrrad zur Arbeit.
+      en: Sometimes I cycle to work.
+      fa: گاهی با دوچرخه سر کار می‌روم.
+    alsoAccepted: [ab und zu, hin und wieder, gelegentlich, mitunter]
+
   - word: meistens
+    class: adverb
+    level: A2
+    meaning:
+      en: mostly, most of the time
+      fa: بیشتر وقت‌ها
+    definition: fast immer, aber nicht immer
+    example:
+      de: Meistens esse ich mittags in der Kantine.
+      en: Most of the time I have lunch in the canteen.
+      fa: بیشتر وقت‌ها ظهر در غذاخوری محل کار غذا می‌خورم.
+    alsoAccepted: [meist]
+
   - word: Mal
+    class: noun
+    article: das
+    plural: Male
+    level: A2
+    meaning:
+      en: time (an occasion, as in "the first time")
+      fa: بار، دفعه (مثل «اولین بار»)
+    definition: "so zählt man, wie oft etwas passiert: das erste …, das letzte …"
+    example:
+      de: Beim nächsten Mal komme ich pünktlich.
+      en: Next time I'll be on time.
+      fa: دفعهٔ بعد سر وقت می‌آیم.
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; 132, then 9 questions)
+    date: 2026-11-28
+    questions:
+      w0zw4p70-meaning-en: "02e10929"
+      w0zw4p70-meaning-fa: bbfd168c
+      w0zw4p70-meaning-de: 821346c9
+      w0zw4p70-word-en: fe9d4729
+      w0zw4p70-word-fa: 4a3a5edf
+      w0zw4p70-word-de: "08820e05"
+      w1qgz3f3-meaning-en: 587f0995
+      w1qgz3f3-meaning-fa: ea487390
+      w1qgz3f3-meaning-de: cb92ef15
+      w1qgz3f3-word-en: d38f179d
+      w1qgz3f3-word-fa: 6512732b
+      w1qgz3f3-word-de: 6676eb76
+      w1irpxc5-meaning-en: "65428420"
+      w1irpxc5-meaning-fa: c252b875
+      w1irpxc5-meaning-de: 0cd89a44
+      w1irpxc5-word-en: 7db50fb7
+      w1irpxc5-word-fa: c3f203b5
+      w1irpxc5-word-de: 75be952b
+      w1no97jk-meaning-en: 00d33be2
+      w1no97jk-meaning-fa: e093b923
+      w1no97jk-meaning-de: 939dd6f7
+      w1no97jk-word-en: 584a5cac
+      w1no97jk-word-fa: 23a1f0c6
+      w1no97jk-word-de: 32e63ba3
+      w0mqljns-meaning-en: 911a1dba
+      w0mqljns-meaning-fa: f8d8ecd5
+      w0mqljns-meaning-de: 6f17de1b
+      w0mqljns-word-en: 21927ed4
+      w0mqljns-word-fa: b675290e
+      w0mqljns-word-de: 8e7d7b95
+      w0tnm6b9-meaning-en: 7fa0c811
+      w0tnm6b9-meaning-fa: 212d8c82
+      w0tnm6b9-meaning-de: 130eeb31
+      w0tnm6b9-word-en: e0699be1
+      w0tnm6b9-word-fa: ca49939b
+      w0tnm6b9-word-de: 79bf2f6b
+      w0vvz46o-meaning-en: bb682059
+      w0vvz46o-meaning-fa: c8726d83
+      w0vvz46o-meaning-de: 12b74368
+      w0vvz46o-word-en: e482d106
+      w0vvz46o-word-fa: aa16da6e
+      w0vvz46o-word-de: 2467a21f
+      w11e94hv-meaning-en: dca1eb74
+      w11e94hv-meaning-fa: 2570ac60
+      w11e94hv-meaning-de: 10db037a
+      w11e94hv-word-en: 564f5f2f
+      w11e94hv-word-fa: feb203f5
+      w11e94hv-word-de: a48c8758
+      w0j7ut54-meaning-en: db4aa7fa
+      w0j7ut54-meaning-fa: d5cedd0a
+      w0j7ut54-meaning-de: 6e5e5644
+      w0j7ut54-word-en: "79711025"
+      w0j7ut54-word-fa: 21ad1259
+      w0j7ut54-word-de: 564bc6a7
+      w01uvkxt-meaning-en: 1a45d963
+      w01uvkxt-meaning-fa: 0bc01119
+      w01uvkxt-meaning-de: 60f501dc
+      w01uvkxt-word-en: fe1dc12a
+      w01uvkxt-word-fa: "042184e4"
+      w01uvkxt-word-de: 5fe3c98a
+      w0arii3t-meaning-en: 6a4c7b90
+      w0arii3t-meaning-fa: 1db0ada6
+      w0arii3t-meaning-de: 3097262d
+      w0arii3t-word-en: b36ee027
+      w0arii3t-word-fa: 3049ee23
+      w0arii3t-word-de: b62e1b5d
+      w032k35p-meaning-en: d91bbdf7
+      w032k35p-meaning-fa: 893aee2e
+      w032k35p-meaning-de: 10bc7bf0
+      w032k35p-word-en: 4d2c7c13
+      w032k35p-word-fa: 81c5eeb9
+      w032k35p-word-de: 241ce90a
+      w1rft214-meaning-en: 034747cf
+      w1rft214-meaning-fa: 7083ecc1
+      w1rft214-meaning-de: 8cf9f528
+      w1rft214-word-en: 3b256354
+      w1rft214-word-fa: aa6467f7
+      w1rft214-word-de: "72562731"
+      w009kkpn-meaning-en: c0c68c84
+      w009kkpn-meaning-fa: 1610ac97
+      w009kkpn-meaning-de: "58929774"
+      w009kkpn-word-en: 4c67048e
+      w009kkpn-word-fa: 7548c428
+      w009kkpn-word-de: b8613f28
+      w0ta9v58-meaning-en: e76d97bf
+      w0ta9v58-meaning-fa: 018964a0
+      w0ta9v58-meaning-de: 14dca4f7
+      w0ta9v58-word-en: d3e308eb
+      w0ta9v58-word-fa: e9d01a48
+      w0ta9v58-word-de: 64f4a5ea
+      w1i7m7tx-meaning-en: b2d3ceeb
+      w1i7m7tx-meaning-fa: edddd260
+      w1i7m7tx-meaning-de: 89b1e322
+      w1i7m7tx-word-en: bb97a112
+      w1i7m7tx-word-fa: 80d17e90
+      w1i7m7tx-word-de: d0f643a7
+      w1at7u73-meaning-en: ff59b42b
+      w1at7u73-meaning-fa: d1e51b76
+      w1at7u73-meaning-de: 851ced96
+      w1at7u73-word-en: ff72782c
+      w1at7u73-word-fa: 184c29fa
+      w1at7u73-word-de: 166fcb83
+      w12fiw0l-meaning-en: 5f3bd8f2
+      w12fiw0l-meaning-fa: 3d969423
+      w12fiw0l-meaning-de: e0fa5efe
+      w12fiw0l-word-en: ac7b0902
+      w12fiw0l-word-fa: 0457353d
+      w12fiw0l-word-de: 577f2002
+      w014cvj3-meaning-en: eb0436f3
+      w014cvj3-meaning-fa: c0e8b7c9
+      w014cvj3-meaning-de: d64a1bf9
+      w014cvj3-word-en: c18261b9
+      w014cvj3-word-fa: 81cf0628
+      w014cvj3-word-de: 33d27a7e
+      w1qny4dm-meaning-en: a9513d81
+      w1qny4dm-meaning-fa: 22fbf164
+      w1qny4dm-meaning-de: 7a56b892
+      w1qny4dm-word-en: a36f9b08
+      w1qny4dm-word-fa: 36485eca
+      w1qny4dm-word-de: e4330711
+      w18c98i0-meaning-en: 0c6f2429
+      w18c98i0-meaning-fa: 95a879ce
+      w18c98i0-meaning-de: 7dbda98f
+      w18c98i0-word-en: 28b00f41
+      w18c98i0-word-fa: a763450a
+      w18c98i0-word-de: 8111ae82
+      w0p48cho-meaning-en: e092d4d2
+      w0p48cho-meaning-fa: b2b8960c
+      w0p48cho-meaning-de: 7722d722
+      w0p48cho-word-en: ee0e7269
+      w0p48cho-word-fa: 80c4a8fb
+      w0p48cho-word-de: 0605c0f8

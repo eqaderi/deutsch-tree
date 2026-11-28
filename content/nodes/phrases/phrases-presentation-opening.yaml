@@ -4,13 +4,309 @@ kind: phrases
 level: B1
 chapter: b1-phrases-presentation
 order: 1
-status: coming-soon
+status: published
 title:
   en: "Opening a presentation"
   fa: "شروع ارائه"
   de: "Eine Präsentation beginnen"
 purpose:
   en: "Name your topic and say which parts your presentation has."
-  fa: "موضوعتان را بگویید و بگویید ارائهٔ شما چه بخش‌هایی دارد."
+  fa: "موضوعتان را نام ببرید و بگویید ارائه‌تان چه بخش‌هایی دارد."
   de: "Das Thema nennen und sagen, welche Teile die Präsentation hat."
 examTasks: [exam-sprechen-2]
+
+# The Persian follows content/persian-style.md.
+phrases:
+  - de: Ich möchte Ihnen heute … vorstellen.
+    meaning:
+      en: Today I'd like to present … to you. Opens the presentation and names the topic. *möchte* is in second place and *vorstellen* goes to the end. To friends it is *Ich möchte euch heute … vorstellen.*
+      fa: «امروز می‌خواهم … را به شما معرفی کنم.» با این جمله ارائه را آغاز می‌کنید و موضوع را نام می‌برید. *möchte* در جایگاه دوم است و مصدر *vorstellen* به پایان جمله می‌رود. به دوستان می‌گویید *Ich möchte euch heute … vorstellen.*
+      de: So beginnt man die Präsentation und nennt das Thema. *möchte* steht auf Position 2, *vorstellen* steht am Ende. Zu Freunden sagt man *euch* statt *Ihnen*.
+    examTasks: [exam-sprechen-2]
+    example:
+      de: Ich möchte Ihnen heute das Thema „Haustiere in der Stadt“ vorstellen.
+      en: Today I'd like to present the topic "Pets in the city" to you.
+      fa: امروز می‌خواهم موضوع «حیوانات خانگی در شهر» را به شما معرفی کنم.
+
+  - de: Das Thema meiner Präsentation ist …
+    meaning:
+      en: The topic of my presentation is … Names the topic directly. *meiner* is the Genitiv of *meine*, as in *die Präsentation*, *das Thema meiner Präsentation*.
+      fa: "«موضوع ارائهٔ من … است.» موضوع را مستقیم نام می‌برد. *meiner* شکل حالت *Genitiv* (حالت ملکی) *meine* است: *die Präsentation*، *das Thema meiner Präsentation*."
+      de: So nennt man das Thema direkt. *meiner* ist der Genitiv von *meine*, zum Beispiel *die Präsentation*, *das Thema meiner Präsentation*.
+    examTasks: [exam-sprechen-2]
+    example:
+      de: Das Thema meiner Präsentation ist das Leben auf dem Land.
+      en: The topic of my presentation is life in the countryside.
+      fa: موضوع ارائهٔ من زندگی در روستاست.
+
+  - de: Ich möchte heute über … sprechen.
+    meaning:
+      en: Today I'd like to talk about … Another way to name the topic. *über* takes the Akkusativ here, as in *über den Sport*, *über das Thema*.
+      fa: «امروز می‌خواهم دربارهٔ … صحبت کنم.» راه دیگری برای نام بردن موضوع است. *über* اینجا با حالت *Akkusativ* (حالت مفعولی) می‌آید، مانند *über den Sport*، *über das Thema*.
+      de: Auch so nennt man das Thema. Nach *über* kommt hier der Akkusativ, zum Beispiel *über den Sport*, *über das Thema*.
+    examTasks: [exam-sprechen-2]
+    example:
+      de: Ich möchte heute über gesundes Essen in der Schule sprechen.
+      en: Today I'd like to talk about healthy food at school.
+      fa: امروز می‌خواهم دربارهٔ غذای سالم در مدرسه صحبت کنم.
+
+  - de: Meine Präsentation besteht aus … Teilen.
+    meaning:
+      en: My presentation has … parts. Tells the listeners how the presentation is built. *bestehen aus* takes the Dativ, so the plural gets *-n*, as in *aus fünf Teilen*.
+      fa: «ارائهٔ من از … بخش تشکیل شده است.» به شنوندگان می‌گوید ارائه چه ساختاری دارد. *bestehen aus* با حالت *Dativ* (حالت مفعول باواسطه) می‌آید، پس اسم جمع *-n* می‌گیرد، مانند *aus fünf Teilen*.
+      de: So sagt man, wie die Präsentation aufgebaut ist. Nach *aus* kommt der Dativ, im Plural mit *-n*, zum Beispiel *aus fünf Teilen*.
+    examTasks: [exam-sprechen-2]
+    example:
+      de: Meine Präsentation besteht aus fünf Teilen.
+      en: My presentation has five parts.
+      fa: ارائهٔ من از پنج بخش تشکیل شده است.
+
+  - de: Zuerst erzähle ich von …
+    meaning:
+      en: First I'll tell you about … Names the first part. The verb comes right after *zuerst*. Go on with *dann* or *danach*, as in *Danach spreche ich über …* *von* takes the Dativ.
+      fa: «اول از … می‌گویم.» بخش اول را معرفی می‌کند. فعل بلافاصله پس از *zuerst* می‌آید. برای ادامه *dann* یا *danach* به کار می‌رود، مانند *Danach spreche ich über …* و *von* با حالت *Dativ* می‌آید.
+      de: So nennt man den ersten Teil. Das Verb kommt direkt nach *zuerst*. Weiter geht es mit *dann* oder *danach*, zum Beispiel *Danach spreche ich über …* Nach *von* kommt der Dativ.
+    examTasks: [exam-sprechen-2]
+    example:
+      de: Zuerst erzähle ich von meinen eigenen Erfahrungen, danach spreche ich über die Situation in meinem Heimatland.
+      en: First I'll tell you about my own experiences, then I'll talk about the situation in my home country.
+      fa: اول از تجربه‌های خودم می‌گویم، بعد دربارهٔ وضعیت در کشورم صحبت می‌کنم.
+
+  - de: Im ersten Teil geht es um …
+    meaning:
+      en: The first part is about … Says what one part is about. *es geht um* takes the Akkusativ. After *im* the ordinal ends in *-en*, as in *im zweiten Teil*, *im letzten Teil*.
+      fa: «بخش اول دربارهٔ … است.» می‌گوید هر بخش دربارهٔ چیست. *es geht um* با حالت *Akkusativ* می‌آید. پس از *im* عدد ترتیبی پایانهٔ *-en* می‌گیرد، مانند *im zweiten Teil*، *im letzten Teil*.
+      de: So sagt man, worum es in einem Teil geht. Nach *um* kommt der Akkusativ. Nach *im* heißt es *ersten*, *zweiten*, *letzten*.
+    examTasks: [exam-sprechen-2]
+    example:
+      de: Im ersten Teil geht es um meine eigenen Erfahrungen mit dem Thema.
+      en: The first part is about my own experiences with the topic.
+      fa: بخش اول دربارهٔ تجربه‌های خودم با این موضوع است.
+
+  - de: Fragen können Sie gern am Ende stellen.
+    meaning:
+      en: "You're welcome to ask questions at the end. Tells the listeners when they can ask. *Fragen* stands first, so *können* comes right after it and *stellen* goes to the end. In German you *stellen* a question: *eine Frage stellen*."
+      fa: «پرسش‌هایتان را می‌توانید در پایان مطرح کنید.» به شنوندگان می‌گوید کی می‌توانند بپرسند. *Fragen* در آغاز جمله آمده است، پس *können* بلافاصله پس از آن می‌آید و *stellen* به پایان جمله می‌رود. در آلمانی می‌گویند *eine Frage stellen*.
+      de: So sagt man, wann die Zuhörer fragen können. *Fragen* steht am Anfang, *können* direkt danach und *stellen* am Ende. Man sagt *eine Frage stellen*.
+    examTasks: [exam-sprechen-2]
+    example:
+      de: Meine Präsentation dauert etwa fünf Minuten. Fragen können Sie gern am Ende stellen.
+      en: My presentation takes about five minutes. You're welcome to ask questions at the end.
+      fa: ارائهٔ من حدود پنج دقیقه طول می‌کشد. پرسش‌هایتان را می‌توانید در پایان مطرح کنید.
+
+# 20 questions: 7 answered without typing and 13 typed, so no attempt of 10 is passed
+# by recognising the phrases alone (the pass mark is 9).
+questions:
+  - id: q1
+    type: multiple-choice
+    prompt: Sie beginnen Ihre Präsentation. Was sagen Sie?
+    options:
+      - Ich möchte Ihnen heute vorstellen mein Thema.
+      - Ich möchte Ihnen heute mein Thema vorstellen.
+      - Ich möchte Ihnen heute mein Thema vor.
+    answer: Ich möchte Ihnen heute mein Thema vorstellen.
+    explanation:
+      en: After *möchte* the whole infinitive *vorstellen* goes to the very end.
+      fa: پس از *möchte* مصدر *vorstellen* به‌صورت کامل در آخر جمله می‌آید.
+      de: Nach *möchte* steht das ganze Verb *vorstellen* ganz am Ende.
+
+  - id: q2
+    type: gap-fill
+    prompt: Das Thema ___ Präsentation ist das Leben auf dem Land.
+    options: [meine, meinem, meiner]
+    answer: meiner
+    explanation:
+      en: "*die Präsentation* is feminine, and its Genitiv is *meiner Präsentation*: the topic of my presentation."
+      fa: "*Präsentation* اسم مؤنث (*die*) است و شکل حالت *Genitiv* آن *meiner Präsentation* است."
+      de: "Es heißt *die Präsentation*, im Genitiv *meiner Präsentation*."
+
+  - id: q3
+    type: true-false
+    prompt: Meine Präsentation besteht aus fünf Teile.
+    answer: false
+    explanation:
+      en: "*aus* takes the Dativ, and in the Dativ plural the noun gets *-n*: *aus fünf Teilen*."
+      fa: "*aus* با حالت *Dativ* می‌آید و اسم جمع در حالت *Dativ* پایانهٔ *-n* می‌گیرد: *aus fünf Teilen*."
+      de: "Nach *aus* kommt der Dativ, und im Dativ Plural bekommt das Nomen *-n*: *aus fünf Teilen*."
+
+  - id: q4
+    type: find-error
+    prompt: Im ersten Teil geht es um meinen eigenen Erfahrungen.
+    answer: meinen
+    explanation:
+      en: "*um* takes the Akkusativ, and the Akkusativ plural is *meine*: *um meine eigenen Erfahrungen*."
+      fa: "*um* با حالت *Akkusativ* می‌آید و شکل جمع آن در این حالت *meine* است: *um meine eigenen Erfahrungen*."
+      de: "Nach *um* kommt der Akkusativ, im Plural *meine*: *um meine eigenen Erfahrungen*."
+
+  - id: q5
+    type: matching
+    answer:
+      - [Ich möchte Ihnen heute, das Thema vorstellen.]
+      - [Meine Präsentation besteht, aus drei Teilen.]
+      - [Im ersten Teil geht es, um meine Erfahrungen.]
+      - [Fragen können Sie gern, am Ende stellen.]
+    explanation:
+      en: "The four phrases are *Ich möchte Ihnen heute … vorstellen*, *besteht aus*, *es geht um* and *Fragen … stellen*."
+      fa: "چهار عبارت این‌ها هستند: *Ich möchte Ihnen heute … vorstellen*، *besteht aus*، *es geht um* و *Fragen … stellen*."
+      de: "Die vier Ausdrücke heißen *Ich möchte Ihnen heute … vorstellen*, *besteht aus*, *es geht um* und *Fragen … stellen*."
+
+  - id: q6
+    type: gap-fill
+    prompt: Im ersten Teil geht es ___ meine eigenen Erfahrungen.
+    options: [über, um, von]
+    answer: um
+    explanation:
+      en: The phrase is *es geht um*, with the Akkusativ.
+      fa: عبارت *es geht um* است و با حالت *Akkusativ* می‌آید.
+      de: Der Ausdruck heißt *es geht um*, mit dem Akkusativ.
+
+  - id: q7
+    type: true-false
+    prompt: Fragen können Sie gern am Ende stellen.
+    answer: true
+    explanation:
+      en: Right. *Fragen* is in position 1, *können* in position 2 and *stellen* at the end.
+      fa: درست است. *Fragen* در جایگاه اول، *können* در جایگاه دوم و *stellen* در پایان جمله است.
+      de: Richtig. *Fragen* steht auf Position 1, *können* auf Position 2 und *stellen* am Ende.
+
+  - id: q8
+    type: typed-gap-fill
+    prompt: Ich ___ (möchten) Ihnen heute das Thema „Haustiere in der Stadt“ vorstellen.
+    answers: [möchte]
+    explanation:
+      en: With *ich* the form is *möchte*, without an ending.
+      fa: شکل این فعل با *ich* می‌شود *möchte*، بدون شناسه.
+      de: Bei *ich* heißt es *möchte*, ohne Endung.
+
+  - id: q9
+    type: typed-gap-fill
+    prompt: Ich möchte ___ (Sie) heute das Thema „Haustiere in der Stadt“ vorstellen.
+    answers: [Ihnen]
+    explanation:
+      en: You present something *to* the listeners, so they are in the Dativ. The Dativ of *Sie* is *Ihnen*.
+      fa: چیزی را به شنوندگان معرفی می‌کنید، پس آن‌ها در حالت *Dativ* می‌آیند. شکل حالت *Dativ* ضمیر *Sie* می‌شود *Ihnen*.
+      de: Man stellt den Zuhörern etwas vor, also Dativ. Der Dativ von *Sie* ist *Ihnen*.
+
+  - id: q10
+    type: typed-gap-fill
+    prompt: Das Thema ___ (meine) Präsentation ist das Leben auf dem Land.
+    answers: [meiner]
+    explanation:
+      en: "*die Präsentation* is feminine, so its Genitiv is *meiner Präsentation*."
+      fa: "*Präsentation* اسم مؤنث (*die*) است، پس شکل حالت *Genitiv* آن *meiner Präsentation* است."
+      de: "Es heißt *die Präsentation*, also im Genitiv *meiner Präsentation*."
+
+  - id: q11
+    type: typed-gap-fill
+    prompt: Worüber sprechen Sie heute? – Ich möchte heute ___ das Thema „Schulessen“ sprechen.
+    answers: [über]
+    explanation:
+      en: The question asks *worüber*, and the answer is *über das Thema sprechen*.
+      fa: پرسش با *worüber* است و پاسخ *über das Thema sprechen* است.
+      de: Die Frage heißt *worüber*, also *über das Thema sprechen*.
+
+  - id: q12
+    type: typed-gap-fill
+    prompt: Meine Präsentation besteht ___ fünf Teilen.
+    answers: [aus]
+    explanation:
+      en: The phrase is *bestehen aus*, with the Dativ.
+      fa: عبارت *bestehen aus* است و با حالت *Dativ* می‌آید.
+      de: Der Ausdruck heißt *bestehen aus*, mit dem Dativ.
+
+  - id: q13
+    type: typed-gap-fill
+    prompt: Meine Präsentation besteht aus fünf ___ (Teil, Plural).
+    answers: [Teilen]
+    explanation:
+      en: "*aus* takes the Dativ, and in the Dativ plural *Teile* becomes *Teilen*."
+      fa: "*aus* با حالت *Dativ* می‌آید و *Teile* در حالت *Dativ* جمع می‌شود *Teilen*."
+      de: "Nach *aus* kommt der Dativ. Im Dativ Plural wird *Teile* zu *Teilen*."
+
+  - id: q14
+    type: typed-gap-fill
+    prompt: Meine Präsentation ___ (bestehen) aus fünf Teilen.
+    answers: [besteht]
+    explanation:
+      en: "*die Präsentation* is the subject, third person singular: *besteht*."
+      fa: "*Präsentation* فاعل جمله و سوم‌شخص مفرد است، پس *besteht*."
+      de: "*die Präsentation* ist das Subjekt, 3. Person Singular: *besteht*."
+
+  - id: q15
+    type: typed-gap-fill
+    prompt: Zuerst ___ (erzählen) ich von meinen eigenen Erfahrungen.
+    answers: [erzähle, erzählte]
+    explanation:
+      en: With *ich* the form is *erzähle*, and it comes right after *zuerst*. *erzählte* is also correct German.
+      fa: شکل این فعل با *ich* می‌شود *erzähle* و بلافاصله پس از *zuerst* می‌آید. *erzählte* هم درست است.
+      de: Bei *ich* heißt es *erzähle*, direkt nach *zuerst*. *erzählte* ist auch richtig.
+
+  - id: q16
+    type: typed-gap-fill
+    prompt: Zuerst erzähle ich ___ meinen eigenen Erfahrungen.
+    answers: [von, aus]
+    explanation:
+      en: You tell *von* something, with the Dativ. *aus meinen Erfahrungen erzählen* is also correct German.
+      fa: در آلمانی *von etwas erzählen* می‌گویند و *von* با حالت *Dativ* می‌آید. *aus meinen Erfahrungen erzählen* هم درست است.
+      de: Man erzählt *von* etwas, mit dem Dativ. *aus meinen Erfahrungen erzählen* ist auch richtig.
+
+  - id: q17
+    type: typed-gap-fill
+    prompt: Im ___ (erst-) Teil geht es um meine eigenen Erfahrungen.
+    answers: [ersten]
+    explanation:
+      en: "*im* is *in dem*, so the ordinal ends in *-en*: *im ersten Teil*."
+      fa: "*im* همان *in dem* است، پس عدد ترتیبی پایانهٔ *-en* می‌گیرد: *im ersten Teil*."
+      de: "*im* ist *in dem*, also hat die Zahl die Endung *-en*: *im ersten Teil*."
+
+  - id: q18
+    type: typed-gap-fill
+    prompt: Im ersten Teil geht ___ um meine eigenen Erfahrungen.
+    answers: [es]
+    explanation:
+      en: The phrase is *es geht um*; *es* is always there.
+      fa: عبارت *es geht um* است و *es* همیشه در آن هست.
+      de: Der Ausdruck heißt *es geht um*. *es* steht immer dabei.
+
+  - id: q19
+    type: typed-gap-fill
+    prompt: Im ersten Teil geht es um ___ (mein / der Hund).
+    answers: [meinen Hund, meinen]
+    explanation:
+      en: "*um* takes the Akkusativ, and *der Hund* is masculine: *um meinen Hund*."
+      fa: "*um* با حالت *Akkusativ* می‌آید و *Hund* اسم مذکر (*der*) است: *um meinen Hund*."
+      de: "Nach *um* kommt der Akkusativ. Es heißt *der Hund*, also *um meinen Hund*."
+
+  - id: q20
+    type: typed-gap-fill
+    prompt: Fragen ___ (können) Sie gern am Ende stellen.
+    answers: [können, könnten]
+    explanation:
+      en: With *Sie* the form is *können*, in position 2 after *Fragen*. *könnten* is also correct German.
+      fa: شکل این فعل با *Sie* می‌شود *können* و پس از *Fragen* در جایگاه دوم می‌آید. *könnten* هم درست است.
+      de: Bei *Sie* heißt es *können*, auf Position 2 nach *Fragen*. *könnten* ist auch richtig.
+
+review:
+  - reviewer: an independent AI agent (a fresh subagent, blind to the key)
+    date: 2026-11-28
+    questions:
+      q1: c0247910
+      q2: "403e7581"
+      q3: 5f81d3ba
+      q4: 13c41ad6
+      q5: d5b4ccd7
+      q6: 3cb969df
+      q7: 8709ccfe
+      q8: e2480bc8
+      q9: fd395be9
+      q10: 100e6c53
+      q11: 0e0a7bca
+      q12: ae49e5e3
+      q13: 59896f60
+      q14: bc8f652a
+      q15: 95b20576
+      q16: b926c5ea
+      q17: e3389136
+      q18: 943c81a9
+      q19: e673e94f
+      q20: 720d6310

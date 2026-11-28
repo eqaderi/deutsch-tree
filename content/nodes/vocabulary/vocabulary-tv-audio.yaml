@@ -1,36 +1,510 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-tv-audio
 kind: vocabulary
 level: B1
 chapter: b1-words-media-free-time
 order: 4
-status: coming-soon
+status: published
 title:
   en: "Television, film and sound"
   fa: "تلویزیون، فیلم و صدا"
   de: "Fernsehen, Film und Ton"
+attemptSize: 15
 words:
+  # Fernsehen and TV are the same thing; each is right when the other is asked for.
   - word: Fernsehen
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: television (the medium and its programmes)
+      fa: تلویزیون (رسانه و برنامه‌هایش)
+    definition: das Medium, das Sendungen mit Bild und Ton nach Hause bringt, und die Programme, die man dort sieht
+    example:
+      de: Was kommt heute Abend im Fernsehen?
+      en: What's on television tonight?
+      fa: امشب تلویزیون چه برنامه‌ای دارد؟
+    alsoAccepted: [das TV]
+    tooCloseTo: [TV]
+
   - word: TV
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: TV (short word for television as a medium)
+      fa: تی‌وی (شکل کوتاه تلویزیون به‌عنوان رسانه)
+    definition: ein kurzes Wort aus zwei Buchstaben für das Fernsehen
+    example:
+      de: Das Endspiel läuft am Sonntag im TV.
+      en: The final is on TV on Sunday.
+      fa: فینال یکشنبه از تلویزیون پخش می‌شود.
+    alsoAccepted: [das Fernsehen]
+    tooCloseTo: [Fernsehen]
+
+  # Sender, senden and übertragen are all about broadcasting; none is offered as a wrong meaning of another.
   - word: Sender
+    class: noun
+    article: der
+    plural: Sender
+    level: B1
+    meaning:
+      en: (TV or radio) channel, station
+      fa: شبکه (تلویزیونی یا رادیویی)
+    definition: eine Firma, die Programme für das Radio oder das Fernsehen macht und ausstrahlt
+    example:
+      de: Auf welchem Sender läuft das Fußballspiel?
+      en: Which channel is the football match on?
+      fa: مسابقهٔ فوتبال از کدام شبکه پخش می‌شود؟
+    alsoAccepted: [der Kanal, das Programm]
+    tooCloseTo: [senden, übertragen]
+
   - word: senden
-  - word: Serie
-  - word: Show
-  - word: Castingshow
-  - word: Spot
-  - word: Studio
+    class: verb
+    level: B1
+    meaning:
+      en: to broadcast; to send
+      fa: پخش کردن (برنامه)؛ فرستادن
+    definition: eine Sendung im Radio oder im Fernsehen bringen; auch etwas an jemanden schicken
+    example:
+      de: Das Konzert wird am Samstag im Radio gesendet.
+      en: The concert will be broadcast on the radio on Saturday.
+      fa: این کنسرت شنبه از رادیو پخش می‌شود.
+    alsoAccepted: [ausstrahlen]
+    tooCloseTo: [Sender, übertragen]
+
   - word: übertragen
+    class: verb
+    level: B1
+    meaning:
+      en: to broadcast (an event, usually live), to transmit
+      fa: پخش کردن (مسابقه یا رویداد، معمولاً زنده)
+    definition: ein Spiel oder eine Veranstaltung im Radio oder im Fernsehen bringen, während sie stattfindet
+    example:
+      de: Das Endspiel wird live im Fernsehen übertragen.
+      en: The final is being broadcast live on television.
+      fa: فینال به‌طور زنده از تلویزیون پخش می‌شود.
+    alsoAccepted: [senden, ausstrahlen, live übertragen, live senden]
+    tooCloseTo: [Sender, senden, live]
+
+  # Serie, Show, Castingshow and Spot are all things on TV; none is offered as a wrong meaning of another.
+  - word: Serie
+    class: noun
+    article: die
+    plural: Serien
+    level: B1
+    meaning:
+      en: series (on TV or online)
+      fa: سریال
+    definition: eine Geschichte im Fernsehen oder im Internet, die in vielen Teilen gezeigt wird
+    example:
+      de: Kennst du die neue Serie über die Polizei in Hamburg?
+      en: Do you know the new series about the police in Hamburg?
+      fa: سریال تازه دربارهٔ پلیس هامبورگ را می‌شناسی؟
+    tooCloseTo: [Show, Castingshow]
+
+  - word: Show
+    class: noun
+    article: die
+    plural: Shows
+    level: B1
+    meaning:
+      en: show (entertainment with music, games or guests)
+      fa: شو، برنامهٔ سرگرمی
+    definition: eine Sendung oder Veranstaltung mit Musik, Spielen oder Gästen, die das Publikum unterhalten soll
+    example:
+      de: In der Show am Samstag singt eine bekannte Sängerin.
+      en: A famous singer is singing on the show on Saturday.
+      fa: در برنامهٔ شنبه یک خوانندهٔ معروف آواز می‌خواند.
+    tooCloseTo: [Serie, Castingshow, Spot]
+
+  - word: Castingshow
+    class: noun
+    article: die
+    plural: Castingshows
+    level: B1
+    meaning:
+      en: talent show (on TV)
+      fa: مسابقهٔ استعدادیابی تلویزیونی
+    definition: eine Sendung im Fernsehen, in der Menschen singen oder tanzen und eine Jury die Besten aussucht
+    example:
+      de: Sie ist durch eine Castingshow berühmt geworden.
+      en: She became famous through a talent show.
+      fa: او با یک مسابقهٔ استعدادیابی تلویزیونی مشهور شد.
+    alsoAccepted: [die Talentshow]
+    tooCloseTo: [Serie, Show]
+
+  - word: Spot
+    class: noun
+    article: der
+    plural: Spots
+    level: B1
+    meaning:
+      en: (TV or radio) commercial, ad
+      fa: آگهی تبلیغاتی کوتاه (تلویزیون یا رادیو)
+    definition: ein kurzer Film im Fernsehen oder im Kino, der für ein Produkt Werbung macht
+    example:
+      de: Den Spot für das neue Auto sieht man jeden Abend.
+      en: You see the commercial for the new car every evening.
+      fa: آگهی آن خودروی جدید را هر شب می‌شود دید.
+    alsoAccepted: [der Werbespot, der Werbefilm]
+    tooCloseTo: [Show]
+
+  - word: Studio
+    class: noun
+    article: das
+    plural: Studios
+    level: B1
+    meaning:
+      en: studio
+      fa: استودیو
+    definition: ein Raum, in dem man Sendungen, Filme oder Musik aufnimmt
+    example:
+      de: Die Sängerin nimmt ihre neuen Lieder in einem Studio in Berlin auf.
+      en: The singer is recording her new songs in a studio in Berlin.
+      fa: این خواننده آهنگ‌های تازه‌اش را در استودیویی در برلین ضبط می‌کند.
+
   - word: live
+    class: adverb
+    level: B1
+    meaning:
+      en: live (as it happens)
+      fa: زنده (پخش یا اجرا)
+    definition: genau in dem Moment, in dem es passiert, und nicht vorher aufgenommen
+    example:
+      de: Das Konzert kommt heute Abend live im Radio.
+      en: The concert is on the radio live tonight.
+      fa: این کنسرت امشب به‌طور زنده از رادیو پخش می‌شود.
+    tooCloseTo: [übertragen]
+
+  # Video, DVD and Kassette all hold films or music; none is offered as a wrong meaning of another.
   - word: Video
+    class: noun
+    article: das
+    plural: Videos
+    level: B1
+    meaning:
+      en: video
+      fa: ویدیو
+    definition: ein kurzer Film, den man zum Beispiel mit dem Handy macht oder im Internet sieht
+    example:
+      de: Hast du das Video von unserem Ausflug schon gesehen?
+      en: Have you seen the video of our trip yet?
+      fa: ویدیوی گردشمان را دیده‌ای؟
+    tooCloseTo: [DVD, Kassette]
+
   - word: DVD
+    class: noun
+    article: die
+    plural: DVDs
+    level: B1
+    meaning:
+      en: DVD
+      fa: دی‌وی‌دی
+    definition: eine runde, flache Scheibe, die aussieht wie eine CD und auf der meistens ein ganzer Film gespeichert ist
+    example:
+      de: Den Film gibt es jetzt auch auf DVD.
+      en: The film is now also available on DVD.
+      fa: این فیلم حالا روی دی‌وی‌دی هم هست.
+    tooCloseTo: [Video, Kassette]
+
   - word: Kassette
+    class: noun
+    article: die
+    plural: Kassetten
+    level: B1
+    meaning:
+      en: cassette (tape)
+      fa: نوار کاست
+    definition: ein kleiner Kasten aus Plastik mit einem Band darin, auf dem früher Musik oder Filme waren
+    example:
+      de: Meine Eltern haben noch alte Kassetten mit Musik aus den Achtzigern.
+      en: My parents still have old cassettes with music from the eighties.
+      fa: پدر و مادرم هنوز نوارهای کاست قدیمی با آهنگ‌های دههٔ هشتاد دارند.
+    tooCloseTo: [Video, DVD]
+
   - word: CD-Player
+    class: noun
+    article: der
+    plural: CD-Player
+    level: B1
+    meaning:
+      en: CD player
+      fa: دستگاه پخش سی‌دی
+    definition: ein Gerät, mit dem man Musik von runden, silbernen Scheiben hört
+    example:
+      de: Im alten Auto gibt es noch einen CD-Player.
+      en: There's still a CD player in the old car.
+      fa: در آن ماشین قدیمی هنوز دستگاه پخش سی‌دی هست.
+    alsoAccepted: [der CD-Spieler]
+
   - word: Fernbedienung
+    class: noun
+    article: die
+    plural: Fernbedienungen
+    level: B1
+    meaning:
+      en: remote control
+      fa: کنترل از راه دور
+    definition: ein kleines Gerät mit Tasten, mit dem man zum Beispiel den Fernseher vom Sofa aus bedient
+    example:
+      de: Wo ist denn schon wieder die Fernbedienung?
+      en: Where on earth is the remote control this time?
+      fa: باز کنترل تلویزیون کجا رفته؟
+
   - word: Lautsprecher
+    class: noun
+    article: der
+    plural: Lautsprecher
+    level: B1
+    meaning:
+      en: loudspeaker, speaker
+      fa: بلندگو
+    definition: ein Gerät, aus dem Musik oder Stimmen laut herauskommen
+    example:
+      de: Aus den Lautsprechern kam laute Musik.
+      en: Loud music was coming out of the speakers.
+      fa: از بلندگوها موسیقی بلندی پخش می‌شد.
+    alsoAccepted: [die Box, die Lautsprecherbox]
+
   - word: Kabel
+    class: noun
+    article: das
+    plural: Kabel
+    level: B1
+    meaning:
+      en: cable, lead
+      fa: کابل، سیم
+    definition: ein langer, dünner Draht mit Plastik darum, der Strom oder Daten zu einem Gerät bringt
+    example:
+      de: Das Kabel ist zu kurz, ich komme nicht bis zur Steckdose.
+      en: The cable is too short; I can't reach the socket.
+      fa: کابل کوتاه است و به پریز نمی‌رسد.
+
+  # zuschauen, gucken and schauen are all ways of watching; none is offered as a wrong meaning of another.
   - word: zuschauen
+    class: verb
+    level: B1
+    meaning:
+      en: to watch (what others do or what happens), to look on
+      fa: تماشا کردن (کار دیگران یا اتفاقی)
+    definition: ansehen, was andere machen oder was gerade passiert
+    example:
+      de: Darf ich beim Training zuschauen?
+      en: May I watch the training session?
+      fa: می‌توانم تمرین را تماشا کنم؟
+    alsoAccepted: [zusehen]
+    tooCloseTo: [gucken, schauen]
+
+  # gucken and schauen are the same word in the north and in the south; each is right when the other is asked for.
   - word: gucken
+    class: verb
+    level: B1
+    meaning:
+      en: to look, to watch (informal, esp. in the north)
+      fa: نگاه کردن، تماشا کردن (محاوره‌ای، بیشتر در شمال آلمان)
+    definition: mit den Augen auf etwas sehen; man sagt es locker, vor allem im Norden von Deutschland
+    example:
+      de: Wollen wir heute Abend einen Film gucken?
+      en: Shall we watch a film tonight?
+      fa: امشب فیلم ببینیم؟
+    alsoAccepted: [kucken, schauen]
+    tooCloseTo: [schauen, zuschauen]
+
   - word: schauen
+    class: verb
+    level: B1
+    meaning:
+      en: to look, to watch (esp. in the south)
+      fa: نگاه کردن، تماشا کردن (بیشتر در جنوب آلمان)
+    definition: mit den Augen auf etwas sehen; so sagt man vor allem im Süden von Deutschland, in Österreich und in der Schweiz
+    example:
+      de: Schau mal, da drüben sitzt ein Eichhörnchen!
+      en: Look, there's a squirrel sitting over there!
+      fa: نگاه کن، آنجا یک سنجاب نشسته!
+    alsoAccepted: [gucken, kucken]
+    tooCloseTo: [gucken, zuschauen]
+
+  # Aufnahme and aufnehmen belong together; neither is offered as a wrong meaning of the other.
   - word: Aufnahme
+    class: noun
+    article: die
+    plural: Aufnahmen
+    level: B1
+    meaning:
+      en: recording (of sound or pictures)
+      fa: صدا یا تصویر ضبط‌شده
+    definition: Musik, Töne oder Bilder, die man mit einem Gerät gespeichert hat, damit man sie später noch einmal hören oder sehen kann
+    example:
+      de: Auf dieser alten Aufnahme hört man meinen Großvater singen.
+      en: On this old recording you can hear my grandfather singing.
+      fa: در این صدای ضبط‌شدهٔ قدیمی، آواز پدربزرگم را می‌شنوید.
+    alsoAccepted: [die Aufzeichnung]
+    tooCloseTo: [aufnehmen]
+
   - word: aufnehmen
+    class: verb
+    level: B1
+    meaning:
+      en: to record (sound or film)
+      fa: ضبط کردن
+    definition: Musik, Töne oder einen Film mit einem Gerät speichern
+    example:
+      de: Kannst du die Sendung für mich aufnehmen? Ich bin heute Abend nicht da.
+      en: Can you record the programme for me? I'm out tonight.
+      fa: می‌توانی آن برنامه را برایم ضبط کنی؟ امشب خانه نیستم.
+    alsoAccepted: [aufzeichnen]
+    tooCloseTo: [Aufnahme]
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheets only: all questions, then the ones changed to settle the first
+      one's answers and objections; not people)"
+    date: 2026-11-28
+    questions:
+      w1vb1170-meaning-en: 6558c232
+      w1vb1170-meaning-fa: f834dacf
+      w1vb1170-meaning-de: 6b75db93
+      w1vb1170-word-en: e2ac1b33
+      w1vb1170-word-fa: 975f2ec7
+      w1vb1170-word-de: fbf79bd0
+      w0mg4wq3-meaning-en: "6e288680"
+      w0mg4wq3-meaning-fa: c9188b8d
+      w0mg4wq3-meaning-de: 7c6a3653
+      w0mg4wq3-word-en: 809a8445
+      w0mg4wq3-word-fa: 235f1465
+      w0mg4wq3-word-de: 7ffaff52
+      w1jzz2e5-meaning-en: "90e11766"
+      w1jzz2e5-meaning-fa: 1c8145dc
+      w1jzz2e5-meaning-de: dfd08386
+      w1jzz2e5-word-en: 8c2b022e
+      w1jzz2e5-word-fa: 0303d4a6
+      w1jzz2e5-word-de: 755d81c8
+      w1210mw6-meaning-en: 32f9d547
+      w1210mw6-meaning-fa: b14c360a
+      w1210mw6-meaning-de: 4079209e
+      w1210mw6-word-en: 88e45f16
+      w1210mw6-word-fa: 9fc198fb
+      w1210mw6-word-de: b9e9b378
+      w0664tj4-meaning-en: f0a41eaf
+      w0664tj4-meaning-fa: 58d0f1c9
+      w0664tj4-meaning-de: c3af9fd6
+      w0664tj4-word-en: b3cf05d0
+      w0664tj4-word-fa: 8705a1aa
+      w0664tj4-word-de: cb90339a
+      w1l60o6n-meaning-en: 4255b9c6
+      w1l60o6n-meaning-fa: 1f878e66
+      w1l60o6n-meaning-de: afb0f40b
+      w1l60o6n-word-en: 4c212947
+      w1l60o6n-word-fa: "73905880"
+      w1l60o6n-word-de: e4fad435
+      w02zzyhc-meaning-en: c9060324
+      w02zzyhc-meaning-fa: 9f2a225e
+      w02zzyhc-meaning-de: a8daf09f
+      w02zzyhc-word-en: edbb0677
+      w02zzyhc-word-fa: 858d7f8d
+      w02zzyhc-word-de: 1caf0f15
+      w0hh9fm0-meaning-en: 01a2b16a
+      w0hh9fm0-meaning-fa: 90d6cf08
+      w0hh9fm0-meaning-de: ddd755ee
+      w0hh9fm0-word-en: d31e0156
+      w0hh9fm0-word-fa: cc2b6893
+      w0hh9fm0-word-de: db0b4685
+      w1cy4xni-meaning-en: 6de34246
+      w1cy4xni-meaning-fa: a6c0e028
+      w1cy4xni-meaning-de: 1d77b398
+      w1wxjpud-meaning-en: 8bc7af74
+      w1wxjpud-meaning-fa: 272993df
+      w1wxjpud-meaning-de: 791fef01
+      w1wxjpud-word-en: 9d9e03f5
+      w1wxjpud-word-fa: 58605d44
+      w1wxjpud-word-de: aefd967d
+      w1keqbb2-meaning-en: bc1739e4
+      w1keqbb2-meaning-fa: 48108c41
+      w1keqbb2-meaning-de: f5861b30
+      w1keqbb2-word-en: 8d05ba59
+      w1keqbb2-word-fa: a8330029
+      w1keqbb2-word-de: f4575b1d
+      w0498lml-meaning-en: e0b500e1
+      w0498lml-meaning-fa: 40b66702
+      w0498lml-meaning-de: b730b6d6
+      w07xw33j-meaning-en: e6e1ee48
+      w07xw33j-meaning-fa: 4ff07235
+      w07xw33j-meaning-de: 16e284d1
+      w07xw33j-word-en: 4066d276
+      w07xw33j-word-fa: cce6c1be
+      w07xw33j-word-de: 338f1000
+      w025tv8u-meaning-en: 7f54abf3
+      w025tv8u-meaning-fa: dcff7511
+      w025tv8u-meaning-de: c26e3dc6
+      w025tv8u-word-en: a4320541
+      w025tv8u-word-fa: e1bca10f
+      w025tv8u-word-de: 8f1888c6
+      w023hw3d-meaning-en: 86f66a2a
+      w023hw3d-meaning-fa: 4202ec2d
+      w023hw3d-meaning-de: 95ea447f
+      w023hw3d-word-en: 9a8f90a7
+      w023hw3d-word-fa: c24691c6
+      w023hw3d-word-de: 899f1081
+      w1p6tgbb-meaning-en: 300feb89
+      w1p6tgbb-meaning-fa: 5a02ca65
+      w1p6tgbb-meaning-de: 6c82fd14
+      w1p6tgbb-word-en: 7a1524c9
+      w1p6tgbb-word-fa: d205ebc4
+      w1p6tgbb-word-de: 7aaec314
+      w1m04dyc-meaning-en: 7e71744f
+      w1m04dyc-meaning-fa: a5fa687a
+      w1m04dyc-meaning-de: 5e3f8a9a
+      w1m04dyc-word-en: 918b9967
+      w1m04dyc-word-fa: 011ec393
+      w1m04dyc-word-de: ed6bd7d4
+      w1fxmnxp-meaning-en: e052de48
+      w1fxmnxp-meaning-fa: 3e358e14
+      w1fxmnxp-meaning-de: 2d99dd76
+      w1fxmnxp-word-en: d2c4c35b
+      w1fxmnxp-word-fa: d689cd2f
+      w1fxmnxp-word-de: "12455486"
+      w0ryrx3r-meaning-en: 91b32735
+      w0ryrx3r-meaning-fa: 7e70c45d
+      w0ryrx3r-meaning-de: 7eef3270
+      w0ryrx3r-word-en: a104ff35
+      w0ryrx3r-word-fa: 436aac93
+      w0ryrx3r-word-de: 517cbfb9
+      w13wtahi-meaning-en: 101a3c0d
+      w13wtahi-meaning-fa: 41ee85a6
+      w13wtahi-meaning-de: ddbc9412
+      w13wtahi-word-en: 62029c99
+      w13wtahi-word-fa: 46df9fa5
+      w13wtahi-word-de: 57cae0d9
+      w0e2pjqt-meaning-en: "06463936"
+      w0e2pjqt-meaning-fa: e6f77316
+      w0e2pjqt-meaning-de: 1f599740
+      w0e2pjqt-word-en: 8a20ac45
+      w0e2pjqt-word-fa: ac8f4d63
+      w0e2pjqt-word-de: bdc8e024
+      w0bxv0c3-meaning-en: "5e371118"
+      w0bxv0c3-meaning-fa: 5dc155f6
+      w0bxv0c3-meaning-de: 1ae6161f
+      w0bxv0c3-word-en: "078e1487"
+      w0bxv0c3-word-fa: 4fcce17f
+      w0bxv0c3-word-de: d7804426
+      w0a1kgy4-meaning-en: d3b8c60a
+      w0a1kgy4-meaning-fa: 10e7a44c
+      w0a1kgy4-meaning-de: a1c04034
+      w0a1kgy4-word-en: 232efd5e
+      w0a1kgy4-word-fa: d6bf4c62
+      w0a1kgy4-word-de: d7b9c67c
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1cy4xni-word-en: f006f708
+      w1cy4xni-word-fa: 28f421dd
+      w1cy4xni-word-de: "51184902"
+      w0498lml-word-en: 03cc8ab3
+      w0498lml-word-fa: 7c005152
+      w0498lml-word-de: 8f5d0347

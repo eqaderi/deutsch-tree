@@ -77,7 +77,7 @@ export const de: Strings = {
   voice: 'Stimme',
   voiceNames: { thorsten: 'Männlich (Thorsten)', kerstin: 'Weiblich (Kerstin)' },
   voiceCredit:
-    'Deutsche Aufnahmen: die Piper-Stimmen Thorsten, Kerstin und MLS. Die Stimme Kerstin beruht auf Hi-Fi TTS von NVIDIA (CC BY 4.0), gelesen von Cori Samuel. Die Stimme MLS beruht auf Multilingual LibriSpeech von Facebook AI (CC BY 4.0), gelesen aus Hörbüchern von LibriVox.',
+    'Deutsche Aufnahmen: die Piper-Stimmen Thorsten, Kerstin und Eva K. Die Stimme Kerstin beruht auf Hi-Fi TTS von NVIDIA (CC BY 4.0), gelesen von Cori Samuel. Die Stimme Eva K beruht auf dem M-AILABS Speech Dataset, Copyright (c) 2017-2019 by the original creators @ M-AILABS und (c) 2020 I. Celeste Aurora Solak (BSD-artige Lizenz), gelesen aus Hörbüchern von LibriVox.',
   commonMistakes: 'Häufige Fehler',
   wrong: 'Falsch',
   right: 'Richtig',
@@ -156,7 +156,8 @@ export const de: Strings = {
     'typed-answer': 'Schreib die Antwort.',
     'typed-gap-fill': 'Schreib das Wort für die Lücke.',
     'meaning-of-word': 'Was bedeutet dieses Wort?',
-    'word-for-meaning': 'Welches Wort ist das? Schreib es. Ein Nomen braucht seinen Artikel.',
+    'word-for-meaning':
+      'Welches Wort ist das? Schreib es. Ein Nomen braucht seinen Artikel, wenn es einen hat, ein reflexives Verb sein „sich“.',
     'richtig-falsch': 'Ist dieser Satz richtig oder falsch? Die Antwort steht im Text.',
     'ja-nein': 'Ja oder Nein? Die Antwort steht im Text von dieser Person.',
     'which-text': 'Welche Anzeige passt? Wähle den Buchstaben. Wenn keine passt: 0.',

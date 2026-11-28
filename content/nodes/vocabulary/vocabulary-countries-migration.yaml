@@ -1,37 +1,539 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-countries-migration
 kind: vocabulary
 level: B1
 chapter: b1-words-society
 order: 5
-status: coming-soon
+status: published
 title:
   en: "Countries, origins and migration"
   fa: "کشورها، خاستگاه و مهاجرت"
   de: "Länder, Herkunft und Migration"
+attemptSize: 15
 words:
   - word: Griechenland
+    class: noun
+    article: none
+    number: singular-only
+    level: B1
+    meaning:
+      en: Greece
+      fa: یونان
+    definition: das Land im Süden von Europa, in dem Athen die Hauptstadt ist
+    example:
+      de: Im Sommer fliegen wir nach Griechenland ans Meer.
+      en: In the summer we're flying to Greece, to the seaside.
+      fa: تابستان برای رفتن به کنار دریا به یونان پرواز می‌کنیم.
+
   - word: Grieche
+    class: noun
+    article: der
+    plural: Griechen
+    level: B1
+    meaning:
+      en: a Greek (a person from Greece)
+      fa: فرد یونانی، اهل یونان
+    definition: ein Mann oder eine Frau aus Griechenland
+    example:
+      de: Der Besitzer des Restaurants ist Grieche.
+      en: The owner of the restaurant is Greek.
+      fa: صاحب این رستوران اهل یونان است.
+    alsoAccepted: [die Griechin]
+    tooCloseTo: [griechisch, Griechisch]
+
+  # The node teaches the language with its article and accepts the bare word, as school subjects do.
   - word: Griechisch
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: Greek (the language)
+      fa: زبان یونانی
+    definition: die Sprache, die man in Griechenland und auf Zypern spricht
+    example:
+      de: Mein Mann lernt seit einem Jahr Griechisch.
+      en: My husband has been learning Greek for a year.
+      fa: شوهرم یک سال است که یونانی یاد می‌گیرد.
+    alsoAccepted: [Griechisch, das Griechische]
+    tooCloseTo: [griechisch, Grieche]
+
   - word: griechisch
+    class: adjective
+    level: B1
+    meaning:
+      en: Greek (from or of Greece)
+      fa: یونانی (مربوط به یونان)
+    definition: aus Griechenland oder typisch für Griechenland
+    example:
+      de: Zum Abendessen gibt es griechischen Salat mit Schafskäse.
+      en: For dinner there is Greek salad with feta cheese.
+      fa: شام سالاد یونانی با پنیر فتا داریم.
+    tooCloseTo: [Grieche, Griechisch]
+
   - word: Türkei
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: Turkey (the country)
+      fa: ترکیه
+    definition: das Land zwischen Europa und Asien, in dem Ankara die Hauptstadt ist
+    example:
+      de: Meine Kollegin macht jedes Jahr Urlaub in der Türkei.
+      en: My colleague goes on holiday to Turkey every year.
+      fa: همکارم هر سال تعطیلاتش را در ترکیه می‌گذراند.
+
   - word: Türke
+    class: noun
+    article: der
+    plural: Türken
+    level: B1
+    meaning:
+      en: a Turk (a person from Turkey)
+      fa: فرد ترک، اهل ترکیه
+    definition: ein Mann oder eine Frau aus der Türkei
+    example:
+      de: Unser Nachbar ist Türke und lebt seit dreißig Jahren in Köln.
+      en: Our neighbour is Turkish and has lived in Cologne for thirty years.
+      fa: همسایهٔ ما اهل ترکیه است و سی سال است که در کلن زندگی می‌کند.
+    alsoAccepted: [die Türkin]
+    tooCloseTo: [türkisch, Türkisch]
+
   - word: Türkisch
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: Turkish (the language)
+      fa: زبان ترکی (ترکیه‌ای)
+    definition: die Sprache, die man in der Türkei spricht
+    example:
+      de: Die Kinder sprechen zu Hause Türkisch und in der Schule Deutsch.
+      en: The children speak Turkish at home and German at school.
+      fa: بچه‌ها در خانه ترکی و در مدرسه آلمانی حرف می‌زنند.
+    alsoAccepted: [Türkisch, das Türkische]
+    tooCloseTo: [türkisch, Türke]
+
   - word: türkisch
+    class: adjective
+    level: B1
+    meaning:
+      en: Turkish (from or of Turkey)
+      fa: ترکیه‌ای (مربوط به ترکیه)
+    definition: aus der Türkei oder typisch für die Türkei
+    example:
+      de: Gleich um die Ecke gibt es einen türkischen Supermarkt.
+      en: There is a Turkish supermarket just round the corner.
+      fa: همین سر کوچه یک سوپرمارکت ترکیه‌ای هست.
+    tooCloseTo: [Türke, Türkisch]
+
   - word: Ukraine
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: Ukraine
+      fa: اوکراین
+    definition: das große Land im Osten von Europa, in dem Kiew die Hauptstadt ist
+    example:
+      de: Meine Großeltern kommen aus der Ukraine.
+      en: My grandparents come from Ukraine.
+      fa: پدربزرگ و مادربزرگم اهل اوکراین‌اند.
+
   - word: Ukrainer
+    class: noun
+    article: der
+    plural: Ukrainer
+    level: B1
+    meaning:
+      en: a Ukrainian (a person from Ukraine)
+      fa: فرد اوکراینی، اهل اوکراین
+    definition: ein Mann oder eine Frau aus der Ukraine
+    example:
+      de: In meinem Deutschkurs sind drei Ukrainer und zwei Syrer.
+      en: In my German course there are three Ukrainians and two Syrians.
+      fa: در کلاس آلمانی من سه اوکراینی و دو سوری هستند.
+    alsoAccepted: [die Ukrainerin]
+    tooCloseTo: [ukrainisch, Ukrainisch]
+
   - word: Ukrainisch
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: Ukrainian (the language)
+      fa: زبان اوکراینی
+    definition: die Sprache, die man in der Ukraine spricht
+    example:
+      de: Meine Nachbarin übersetzt die Briefe vom Amt ins Ukrainische.
+      en: My neighbour translates the letters from the authorities into Ukrainian.
+      fa: همسایه‌ام نامه‌های اداره را به اوکراینی ترجمه می‌کند.
+    alsoAccepted: [Ukrainisch, das Ukrainische]
+    tooCloseTo: [ukrainisch, Ukrainer]
+
   - word: ukrainisch
+    class: adjective
+    level: B1
+    meaning:
+      en: Ukrainian (from or of Ukraine)
+      fa: اوکراینی (مربوط به اوکراین)
+    definition: aus der Ukraine oder typisch für die Ukraine
+    example:
+      de: Zum Fest hat sie ein ukrainisches Gericht gekocht.
+      en: She cooked a Ukrainian dish for the party.
+      fa: او برای جشن یک غذای اوکراینی پخت.
+    tooCloseTo: [Ukrainer, Ukrainisch]
+
   - word: Migrant
+    class: noun
+    article: der
+    plural: Migranten
+    level: B1
+    meaning:
+      en: migrant
+      fa: مهاجر
+    definition: eine Person, die ihr Land verlassen hat, um in einem anderen Land zu leben
+    example:
+      de: Viele Migranten arbeiten in Deutschland in der Pflege.
+      en: Many migrants in Germany work in care.
+      fa: بسیاری از مهاجران در آلمان در حوزهٔ پرستاری کار می‌کنند.
+    alsoAccepted:
+      [
+        die Migrantin,
+        der Einwanderer,
+        die Einwanderin,
+        der Auswanderer,
+        die Auswanderin,
+        der Immigrant,
+        die Immigrantin,
+        der Emigrant,
+        die Emigrantin,
+      ]
+    tooCloseTo: [Migration]
+
   - word: Migration
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: migration
+      fa: مهاجرت
+    definition: wenn Menschen ihr Land verlassen und in einem anderen Land leben
+    example:
+      de: In der Ausstellung geht es um die Geschichte der Migration nach Deutschland.
+      en: The exhibition is about the history of migration to Germany.
+      fa: این نمایشگاه دربارهٔ تاریخ مهاجرت به آلمان است.
+    alsoAccepted: [die Einwanderung, die Auswanderung, die Immigration, die Emigration]
+    tooCloseTo: [Migrant]
+
   - word: Integration
+    class: noun
+    article: die
+    plural: Integrationen
+    level: B1
+    meaning:
+      en: integration (into a society or a group)
+      fa: ادغام، جذب (در جامعه یا گروه)
+    definition: wenn neue Menschen ein Teil einer Gruppe oder eines Landes werden und dazugehören
+    example:
+      de: Die Sprache ist für die Integration besonders wichtig.
+      en: Language is especially important for integration.
+      fa: زبان برای جذب شدن در جامعه اهمیت ویژه‌ای دارد.
+    alsoAccepted: [die Eingliederung]
+    tooCloseTo: [integrieren]
+
   - word: integrieren
+    class: verb
+    level: B1
+    meaning:
+      en: to integrate (someone into a group)
+      fa: ادغام کردن، جذب کردن (کسی در گروه)
+    definition: jemandem helfen, ein Teil einer Gruppe zu werden, sodass er dazugehört
+    example:
+      de: Unsere Lehrerin integriert neue Schüler schnell in die Klasse.
+      en: Our teacher quickly integrates new pupils into the class.
+      fa: معلم ما شاگردان تازه را زود جذب کلاس می‌کند.
+    alsoAccepted: [eingliedern]
+    tooCloseTo: [Integration]
+
   - word: interkulturell
+    class: adjective
+    level: B1
+    meaning:
+      en: intercultural
+      fa: میان‌فرهنگی
+    definition: so, dass Menschen aus verschiedenen Kulturen zusammenkommen oder etwas miteinander zu tun haben
+    example:
+      de: Im Stadtteilzentrum gibt es jeden Freitag ein interkulturelles Café.
+      en: The community centre has an intercultural café every Friday.
+      fa: مرکز محله هر جمعه یک کافهٔ میان‌فرهنگی برگزار می‌کند.
+
   - word: Minderheit
+    class: noun
+    article: die
+    plural: Minderheiten
+    level: B1
+    meaning:
+      en: minority
+      fa: اقلیت
+    definition: der kleinere Teil einer Gruppe, weniger als die Hälfte
+    example:
+      de: Nur eine Minderheit der Schüler fährt mit dem Auto zur Schule.
+      en: Only a minority of the pupils go to school by car.
+      fa: فقط اقلیتی از دانش‌آموزان با ماشین به مدرسه می‌روند.
+    alsoAccepted: [die Minorität]
+
   - word: Mehrheit
+    class: noun
+    article: die
+    plural: Mehrheiten
+    level: B1
+    meaning:
+      en: majority
+      fa: اکثریت
+    definition: der größere Teil einer Gruppe, mehr als die Hälfte
+    example:
+      de: Die Mehrheit im Verein war für den neuen Plan.
+      en: The majority in the club were in favour of the new plan.
+      fa: اکثریت اعضای باشگاه موافق طرح تازه بودند.
+    alsoAccepted: [die Majorität]
+
   - word: Bevölkerung
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: population (all the people of a place)
+      fa: جمعیت، مردم (یک کشور یا منطقه)
+    definition: alle Menschen, die in einem Land, einer Stadt oder einer Region leben
+    example:
+      de: Ein Viertel der Bevölkerung ist älter als sechzig Jahre.
+      en: A quarter of the population is over sixty.
+      fa: یک‌چهارم جمعیت بیش از شصت سال سن دارند.
+    alsoAccepted: [die Einwohnerschaft]
+    tooCloseTo: [Einwohner]
+
   - word: Einwohner
+    class: noun
+    article: der
+    plural: Einwohner
+    level: B1
+    meaning:
+      en: inhabitant, resident
+      fa: ساکن (یک شهر یا کشور)
+    definition: eine Person, die in einer Stadt, einem Dorf oder einem Land wohnt
+    example:
+      de: Unser Dorf hat nur achthundert Einwohner.
+      en: Our village has only eight hundred inhabitants.
+      fa: روستای ما فقط هشتصد ساکن دارد.
+    alsoAccepted: [die Einwohnerin, der Bewohner, die Bewohnerin]
+    tooCloseTo: [Bevölkerung, Bürger]
+
   - word: Bürger
+    class: noun
+    article: der
+    plural: Bürger
+    level: B1
+    meaning:
+      en: citizen
+      fa: شهروند
+    definition: eine Person, die zu einem Staat oder einer Stadt gehört und dort Rechte und Pflichten hat
+    example:
+      de: Alle Bürger ab achtzehn Jahren dürfen wählen.
+      en: All citizens aged eighteen and over may vote.
+      fa: همهٔ شهروندان هجده‌ساله و بالاتر حق رأی دارند.
+    alsoAccepted: [die Bürgerin, der Staatsbürger, die Staatsbürgerin]
+    tooCloseTo: [Einwohner]
+
   - word: Herkunft
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: origin, background (where someone or something comes from)
+      fa: خاستگاه، اصل و نسب
+    definition: das Land, die Familie oder der Ort, aus dem jemand oder etwas kommt
+    example:
+      de: In unserer Klasse sind Kinder unterschiedlicher Herkunft.
+      en: Our class has children of different backgrounds.
+      fa: در کلاس ما بچه‌هایی با خاستگاه‌های گوناگون هستند.
+    alsoAccepted: [der Ursprung, die Abstammung]
+    tooCloseTo: [stammen]
+
   - word: stammen
+    class: verb
+    level: B1
+    meaning:
+      en: to come from, to originate (from)
+      fa: اهل جایی بودن، ریشه داشتن (در جایی)
+    definition: aus einem Land, einer Familie oder einer Zeit kommen
+    example:
+      de: Die Familie meiner Frau stammt aus dem Iran.
+      en: My wife's family comes from Iran.
+      fa: خانوادهٔ همسرم اهل ایران‌اند.
+    alsoAccepted: [kommen, herkommen, abstammen]
+    tooCloseTo: [Herkunft]
+
+review:
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, review
+      sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      w0cwwzq1-meaning-en: 3ea2cea5
+      w0cwwzq1-meaning-fa: 8128a55d
+      w0cwwzq1-meaning-de: 42c63780
+      w0cwwzq1-word-en: aebea04d
+      w0cwwzq1-word-fa: 0cfc4715
+      w0cwwzq1-word-de: 00d747eb
+      w0e6p4nr-meaning-en: 7cfb9911
+      w0e6p4nr-meaning-fa: fc13c865
+      w0e6p4nr-meaning-de: cef6796a
+      w0e6p4nr-word-en: 8eeddc1e
+      w0e6p4nr-word-fa: 1bf0691b
+      w0e6p4nr-word-de: 1ce3ff56
+      w0negvj5-meaning-en: 034496ca
+      w0negvj5-meaning-fa: 313fe736
+      w0negvj5-meaning-de: 238d9157
+      w0negvj5-word-en: aec9e0f0
+      w0negvj5-word-fa: 1191654f
+      w0negvj5-word-de: d505a23e
+      w0gpao48-meaning-en: 0fd3864f
+      w0gpao48-meaning-fa: 172a8234
+      w0gpao48-meaning-de: 342fe5c3
+      w0gpao48-word-en: 68d0eb8a
+      w0gpao48-word-fa: eda52bb3
+      w0gpao48-word-de: 6b4e65fb
+      w1br49mb-meaning-en: ca09af8d
+      w1br49mb-meaning-fa: c21b61bc
+      w1br49mb-meaning-de: a1a2380f
+      w1br49mb-word-en: 7ebcdc09
+      w1br49mb-word-fa: 9ff0864c
+      w1br49mb-word-de: b0894202
+      w08yq0vo-meaning-en: 541d575f
+      w08yq0vo-meaning-fa: 6eb7ff58
+      w08yq0vo-meaning-de: "71099015"
+      w08yq0vo-word-en: 253b2789
+      w08yq0vo-word-fa: "8125e671"
+      w08yq0vo-word-de: ebb9f24c
+      w1qccqii-meaning-en: a0cc6ce1
+      w1qccqii-meaning-fa: c498eff3
+      w1qccqii-meaning-de: 155886af
+      w1qccqii-word-en: 0a9d42ea
+      w1qccqii-word-fa: b45a3bd6
+      w1qccqii-word-de: 5682ab4f
+      w0tqxrzq-meaning-en: e17fb97c
+      w0tqxrzq-meaning-fa: 289df954
+      w0tqxrzq-meaning-de: b67c84f8
+      w0tqxrzq-word-en: 843fca5e
+      w0tqxrzq-word-fa: 1257ef1d
+      w0tqxrzq-word-de: b22614c7
+      w0zcvpqy-meaning-en: d331238a
+      w0zcvpqy-meaning-fa: 21f0fe97
+      w0zcvpqy-meaning-de: ecab8677
+      w0zcvpqy-word-en: 3d3e7ac6
+      w0zcvpqy-word-fa: "16332e79"
+      w0zcvpqy-word-de: 93d11ed8
+      w1ixybz4-meaning-en: 43802ec4
+      w1ixybz4-meaning-fa: 5dac61bd
+      w1ixybz4-meaning-de: "98019496"
+      w1ixybz4-word-en: ba6ee8c4
+      w1ixybz4-word-fa: b8bef2f6
+      w1ixybz4-word-de: d9dce5c8
+      w1931fol-meaning-en: c6b32d1a
+      w1931fol-meaning-fa: 3f72e1ec
+      w1931fol-meaning-de: 0d441aea
+      w1931fol-word-en: 6aa18964
+      w1931fol-word-fa: d31fc695
+      w1931fol-word-de: 76739afb
+      w1e7zm1y-meaning-en: 4d60be8c
+      w1e7zm1y-meaning-fa: 46b8b4cd
+      w1e7zm1y-meaning-de: "56730e34"
+      w1e7zm1y-word-en: be6eeaff
+      w1e7zm1y-word-fa: 7ccb058e
+      w1e7zm1y-word-de: bf186dba
+      w1v497d3-meaning-en: e62aa804
+      w1v497d3-meaning-fa: 0e06cb7f
+      w1v497d3-meaning-de: 1bb13ae1
+      w1fw8tvj-meaning-en: 4cfb8bc8
+      w1fw8tvj-meaning-fa: d84315c6
+      w1fw8tvj-meaning-de: f955baca
+      w060l858-meaning-en: ac9651ca
+      w060l858-meaning-fa: 3909f51f
+      w060l858-meaning-de: 00b64c4a
+      w060l858-word-en: 97c6baa8
+      w060l858-word-fa: e48501fc
+      w060l858-word-de: b0752917
+      w1vljv6o-meaning-en: 5278480e
+      w1vljv6o-meaning-fa: 47b56a92
+      w1vljv6o-meaning-de: a317a945
+      w1vljv6o-word-en: 4bb4cfb9
+      w1vljv6o-word-fa: afca83fe
+      w1vljv6o-word-de: 38f8fb92
+      w05nhlh0-meaning-en: b67c8e74
+      w05nhlh0-meaning-fa: f4360627
+      w05nhlh0-meaning-de: 92da9698
+      w05nhlh0-word-en: 87c732e9
+      w05nhlh0-word-fa: 5a0af9d2
+      w05nhlh0-word-de: ced1b726
+      w1a5hkg2-meaning-en: "39321744"
+      w1a5hkg2-meaning-fa: b2cc6b1d
+      w1a5hkg2-meaning-de: 3c295cba
+      w1a5hkg2-word-en: 0bfd1eaf
+      w1a5hkg2-word-fa: 0b98b33b
+      w1a5hkg2-word-de: 523c8b87
+      w063aqeu-meaning-en: a444dfab
+      w063aqeu-meaning-fa: 9525a564
+      w063aqeu-meaning-de: 5fd6e4bb
+      w063aqeu-word-en: 09baefc1
+      w063aqeu-word-fa: 9140700c
+      w063aqeu-word-de: ac66e591
+      w0alvijr-meaning-en: 6a81e5aa
+      w0alvijr-meaning-fa: aaadb763
+      w0alvijr-meaning-de: 096b61d2
+      w0alvijr-word-en: 3de439e0
+      w0alvijr-word-fa: e1667589
+      w0alvijr-word-de: 609439a1
+      w0aweby6-meaning-en: "11040330"
+      w0aweby6-meaning-fa: "47724792"
+      w0aweby6-meaning-de: bcb488a9
+      w0aweby6-word-en: 2ad7273a
+      w0aweby6-word-fa: 4ab64f61
+      w0aweby6-word-de: de782662
+      w19vpj57-meaning-en: 8cd80467
+      w19vpj57-meaning-fa: d9d86741
+      w19vpj57-meaning-de: 582cc39e
+      w19vpj57-word-en: a2e383f1
+      w19vpj57-word-fa: 4ce33184
+      w19vpj57-word-de: e9a7ca33
+      w1r1s4ks-meaning-en: 01da2215
+      w1r1s4ks-meaning-fa: fa87ecde
+      w1r1s4ks-meaning-de: 687e0f1d
+      w1r1s4ks-word-en: 2cd305ad
+      w1r1s4ks-word-fa: 1da97f70
+      w1r1s4ks-word-de: b9c4dcc4
+      w0nvpxkm-meaning-en: 0f9afb7b
+      w0nvpxkm-meaning-fa: 437a287c
+      w0nvpxkm-meaning-de: d41abb76
+      w0nvpxkm-word-en: f133608a
+      w0nvpxkm-word-fa: 769610bd
+      w0nvpxkm-word-de: 80ae1ff3
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 6 questions changed by the alsoAccepted audit, then 6 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1v497d3-word-en: e289d3d4
+      w1v497d3-word-fa: 0cf81f9f
+      w1v497d3-word-de: 209d62f8
+      w1fw8tvj-word-en: 0575e3cc
+      w1fw8tvj-word-fa: 95dcebdf
+      w1fw8tvj-word-de: f63012ef

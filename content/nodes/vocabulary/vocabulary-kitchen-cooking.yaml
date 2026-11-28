@@ -1,36 +1,477 @@
 # Vocabulary theme of A2. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-kitchen-cooking
 kind: vocabulary
 level: A2
 chapter: a2-words-home-food
 order: 3
-status: coming-soon
+status: published
 title:
   en: "In the kitchen"
   fa: "در آشپزخانه"
   de: "In der Küche"
+attemptSize: 15
 words:
   - word: Geschirr
+    class: noun
+    article: das
+    number: singular-only
+    level: A2
+    meaning:
+      en: dishes, crockery
+      fa: ظرف‌ها، ظروف
+    definition: alle Teller, Tassen und Schüsseln in einem Haushalt
+    example:
+      de: Wer spült heute das Geschirr?
+      en: Who's washing the dishes today?
+      fa: امروز چه کسی ظرف‌ها را می‌شوید؟
+
   - word: Tasse
+    class: noun
+    article: die
+    plural: Tassen
+    level: A2
+    meaning:
+      en: cup
+      fa: فنجان
+    definition: daraus trinkt man Kaffee oder Tee; sie hat einen Henkel
+    example:
+      de: Möchtest du eine Tasse Tee?
+      en: Would you like a cup of tea?
+      fa: یک فنجان چای می‌خواهی؟
+    alsoAccepted: [die Schale]
+
   - word: Teller
+    class: noun
+    article: der
+    plural: Teller
+    level: A2
+    meaning:
+      en: plate
+      fa: بشقاب
+    definition: darauf liegt das Essen, wenn man am Tisch isst
+    example:
+      de: Die Teller stehen schon auf dem Tisch.
+      en: The plates are already on the table.
+      fa: بشقاب‌ها روی میز چیده شده‌اند.
+
   - word: Gabel
+    class: noun
+    article: die
+    plural: Gabeln
+    level: A2
+    meaning:
+      en: fork
+      fa: چنگال
+    definition: damit isst man zum Beispiel Fleisch oder Salat; sie hat drei oder vier Spitzen
+    example:
+      de: Ich brauche noch eine Gabel.
+      en: I need another fork.
+      fa: یک چنگال دیگر لازم دارم.
+
   - word: Löffel
+    class: noun
+    article: der
+    plural: Löffel
+    level: A2
+    meaning:
+      en: spoon
+      fa: قاشق
+    definition: damit isst man Suppe, oder man rührt damit den Kaffee um
+    example:
+      de: Die Suppe isst man mit dem Löffel.
+      en: You eat soup with a spoon.
+      fa: سوپ را با قاشق می‌خورند.
+
   - word: Messer
+    class: noun
+    article: das
+    plural: Messer
+    level: A2
+    meaning:
+      en: knife
+      fa: چاقو، کارد
+    definition: damit schneidet man Brot, Fleisch oder Gemüse
+    example:
+      de: Vorsicht, das Messer ist sehr scharf!
+      en: Careful, the knife is very sharp!
+      fa: مواظب باش، چاقو خیلی تیز است!
+
   - word: Topf
+    class: noun
+    article: der
+    plural: Töpfe
+    level: A2
+    meaning:
+      en: pot, saucepan
+      fa: قابلمه
+    definition: darin kocht man auf dem Herd zum Beispiel Suppe, Reis oder Kartoffeln
+    example:
+      de: Der Topf ist zu klein für die ganze Suppe.
+      en: The pot is too small for all the soup.
+      fa: قابلمه برای این همه سوپ کوچک است.
+    alsoAccepted: [der Kochtopf]
+
   - word: backen
+    class: verb
+    level: A2
+    meaning:
+      en: to bake
+      fa: پختن (در فر)
+    definition: Kuchen oder Brot im Ofen machen
+    example:
+      de: Am Sonntag backe ich einen Kuchen.
+      en: On Sunday I'm baking a cake.
+      fa: یکشنبه کیک می‌پزم.
+
   - word: braten
+    class: verb
+    level: A2
+    meaning:
+      en: to fry, to roast
+      fa: سرخ کردن، بریان کردن
+    definition: Fleisch, Fisch oder Kartoffeln in heißem Fett in der Pfanne oder im Ofen machen
+    example:
+      de: Er brät die Kartoffeln in der Pfanne.
+      en: He's frying the potatoes in the pan.
+      fa: او سیب‌زمینی‌ها را در ماهیتابه سرخ می‌کند.
+
+  # The scope list gives "(sich)": "sich schneiden" is to cut yourself. The word is asked as "to cut".
   - word: schneiden
+    class: verb
+    level: A2
+    meaning:
+      en: to cut
+      fa: بریدن، خرد کردن
+    definition: mit einem Messer oder einer Schere in Teile teilen
+    example:
+      de: Kannst du bitte die Zwiebeln schneiden?
+      en: Can you cut the onions, please?
+      fa: می‌شود لطفاً پیازها را خرد کنی؟
+
   - word: probieren
+    class: verb
+    level: A2
+    meaning:
+      en: to taste, to try
+      fa: چشیدن، امتحان کردن
+    definition: ein bisschen essen oder trinken, um zu wissen, wie es schmeckt; auch etwas zum ersten Mal machen
+    example:
+      de: Probier mal die Soße, ist sie gut so?
+      en: Taste the sauce. Is it good like this?
+      fa: سس را بچش، همین‌طور خوب است؟
+    alsoAccepted: [kosten, versuchen, ausprobieren]
+
   - word: Rezept
+    class: noun
+    article: das
+    plural: Rezepte
+    level: A2
+    meaning:
+      en: recipe; prescription
+      fa: دستور پخت؛ نسخه (پزشک)
+    definition: ein Text, der sagt, wie man ein Essen kocht; auch ein Zettel vom Arzt für Medikamente
+    example:
+      de: Das Rezept für diesen Kuchen ist von meiner Oma.
+      en: The recipe for this cake is from my grandma.
+      fa: دستور پخت این کیک از مادربزرگم است.
+    alsoAccepted: [das Kochrezept]
+
   - word: Gericht
+    class: noun
+    article: das
+    plural: Gerichte
+    level: A2
+    meaning:
+      en: dish (a kind of food)
+      fa: خوراک، نوعی غذا
+    definition: ein Essen, das man nach einem Rezept kocht, zum Beispiel eine Suppe oder Spaghetti
+    example:
+      de: Dieses Gericht kommt aus Italien.
+      en: This dish comes from Italy.
+      fa: این غذا ایتالیایی است.
+    alsoAccepted: [die Speise, das Essen]
+
   - word: Portion
+    class: noun
+    article: die
+    plural: Portionen
+    level: A2
+    meaning:
+      en: portion, serving
+      fa: پرس، سهم (غذا)
+    definition: so viel Essen, wie eine Person auf einmal bekommt
+    example:
+      de: Eine Portion Pommes, bitte!
+      en: One portion of chips, please!
+      fa: یک پرس سیب‌زمینی سرخ‌کرده، لطفاً!
+
   - word: Mittagessen
+    class: noun
+    article: das
+    plural: Mittagessen
+    level: A2
+    meaning:
+      en: lunch
+      fa: ناهار
+    definition: das Essen in der Mitte des Tages, zum Beispiel um zwölf oder um eins
+    example:
+      de: Was gibt es heute zum Mittagessen?
+      en: What's for lunch today?
+      fa: امروز ناهار چه داریم؟
+
   - word: Stück
+    class: noun
+    article: das
+    plural: Stücke
+    level: A2
+    meaning:
+      en: piece
+      fa: تکه، قطعه
+    definition: ein Teil von einer Sache, zum Beispiel von einem Kuchen oder von einem Brot
+    example:
+      de: Möchtest du noch ein Stück Kuchen?
+      en: Would you like another piece of cake?
+      fa: یک تکه کیک دیگر می‌خواهی؟
+
   - word: frisch
+    class: adjective
+    level: A2
+    meaning:
+      en: fresh
+      fa: تازه
+    definition: gerade gemacht, gekauft oder geerntet, nicht alt
+    example:
+      de: Das Brot ist ganz frisch, es ist noch warm.
+      en: The bread is really fresh; it's still warm.
+      fa: نان کاملاً تازه است و هنوز گرم است.
+
   - word: süß
+    class: adjective
+    level: A2
+    meaning:
+      en: sweet
+      fa: شیرین
+    definition: mit viel Zucker, so wie Schokolade oder Honig schmeckt
+    example:
+      de: Der Kaffee ist mir zu süß.
+      en: The coffee is too sweet for me.
+      fa: این قهوه برای من زیادی شیرین است.
+
   - word: sauer
+    class: adjective
+    level: A2
+    meaning:
+      en: sour; annoyed (informal)
+      fa: ترش؛ دلخور (در گفتار)
+    definition: so, wie eine Zitrone schmeckt; auch ein bisschen böse auf eine Person
+    example:
+      de: Die Äpfel sind noch grün und sauer.
+      en: The apples are still green and sour.
+      fa: سیب‌ها هنوز کال و ترش‌اند.
+
   - word: scharf
+    class: adjective
+    level: A2
+    meaning:
+      en: spicy, hot; sharp
+      fa: تند (مزه)؛ تیز
+    definition: mit viel Pfeffer oder Chili, so dass es im Mund brennt; auch so, dass ein Messer gut schneidet
+    example:
+      de: Das Essen ist sehr scharf, ich brauche Wasser!
+      en: The food is very spicy; I need water!
+      fa: غذا خیلی تند است، آب لازم دارم!
+
   - word: fett
+    class: adjective
+    level: A2
+    meaning:
+      en: fatty, greasy
+      fa: چرب
+    definition: mit viel Öl, Butter oder Speck
+    example:
+      de: Pommes sind lecker, aber sehr fett.
+      en: Chips are tasty but very greasy.
+      fa: سیب‌زمینی سرخ‌کرده خوشمزه است، اما خیلی چرب است.
+    alsoAccepted: [fettig]
+
   - word: Kellner
+    class: noun
+    article: der
+    plural: Kellner
+    level: A2
+    meaning:
+      en: waiter
+      fa: پیشخدمت (رستوران)، گارسون
+    definition: eine Person, die im Restaurant das Essen und die Getränke an den Tisch bringt
+    example:
+      de: Der Kellner bringt uns die Speisekarte.
+      en: The waiter brings us the menu.
+      fa: پیشخدمت منو را برایمان می‌آورد.
+    alsoAccepted:
+      [die Kellnerin, die Bedienung, der Ober, der Serviceangestellte, die Serviceangestellte, die Servicekraft]
+
   - word: Koch
+    class: noun
+    article: der
+    plural: Köche
+    level: A2
+    meaning:
+      en: cook, chef
+      fa: آشپز
+    definition: eine Person, die beruflich das Essen macht, zum Beispiel in einem Restaurant
+    example:
+      de: Der Koch in diesem Restaurant kommt aus Spanien.
+      en: The chef in this restaurant comes from Spain.
+      fa: آشپز این رستوران اهل اسپانیاست.
+    alsoAccepted: [die Köchin]
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: all 138 questions, then the 5 changed after the first one's
+      objections; not people)"
+    date: 2026-11-28
+    questions:
+      w1oddqy2-meaning-en: 435e36b4
+      w1oddqy2-meaning-fa: 503a8eaf
+      w1oddqy2-meaning-de: b40953b1
+      w1oddqy2-word-en: b8edbfb9
+      w1oddqy2-word-fa: cf817bfb
+      w1oddqy2-word-de: 5cd3f4c2
+      w1n512jn-meaning-en: bff526d1
+      w1n512jn-meaning-fa: 29cedc66
+      w1n512jn-meaning-de: adff2098
+      w18a4sj8-meaning-en: 4fdeef2d
+      w18a4sj8-meaning-fa: 7d406bb5
+      w18a4sj8-meaning-de: 269a1c80
+      w18a4sj8-word-en: 9bbd9bc2
+      w18a4sj8-word-fa: 136d53e8
+      w18a4sj8-word-de: eab5785c
+      w0f4twyl-meaning-en: 1285af0d
+      w0f4twyl-meaning-fa: c7edc70f
+      w0f4twyl-meaning-de: c7358a98
+      w0f4twyl-word-en: f05fd135
+      w0f4twyl-word-fa: fda56f22
+      w0f4twyl-word-de: 219e31c7
+      w1c5ye1n-meaning-en: d08d9a56
+      w1c5ye1n-meaning-fa: f8582e75
+      w1c5ye1n-meaning-de: 0497fd4d
+      w1c5ye1n-word-en: e9540b8b
+      w1c5ye1n-word-fa: 72376d76
+      w1c5ye1n-word-de: 3e3567ae
+      w01m5x6k-meaning-en: f6fb3d19
+      w01m5x6k-meaning-fa: 9ae88d20
+      w01m5x6k-meaning-de: "33553442"
+      w01m5x6k-word-en: 9edf6174
+      w01m5x6k-word-fa: b72b96bf
+      w01m5x6k-word-de: 94c35509
+      w1ftkpg0-meaning-en: 77cdff92
+      w1ftkpg0-meaning-fa: d416e1d2
+      w1ftkpg0-meaning-de: 934c1f61
+      w1ftkpg0-word-en: 6bf70e81
+      w1ftkpg0-word-fa: 5d0ee14e
+      w1ftkpg0-word-de: 1c38a1d6
+      w0x5bnla-meaning-en: 243ee496
+      w0x5bnla-meaning-fa: "0923e229"
+      w0x5bnla-meaning-de: 4f026495
+      w0x5bnla-word-en: ac1199cd
+      w0x5bnla-word-fa: 08d093f4
+      w0x5bnla-word-de: 6220ce24
+      w1407np6-meaning-en: 118cd73a
+      w1407np6-meaning-fa: 1ac891e3
+      w1407np6-meaning-de: ebe4dacc
+      w1hxc9j6-meaning-en: bb8d5aa4
+      w1hxc9j6-meaning-fa: a01df14b
+      w1hxc9j6-meaning-de: b09153fa
+      w1bonqtc-meaning-en: cb5c1686
+      w1bonqtc-meaning-fa: c0782621
+      w1bonqtc-meaning-de: 12f867de
+      w1tfnyha-meaning-en: 01956a29
+      w1tfnyha-meaning-fa: f66867d5
+      w1tfnyha-meaning-de: 77f95ac8
+      w1tfnyha-word-en: 030fffc0
+      w1tfnyha-word-fa: e5f62540
+      w1tfnyha-word-de: fb40eaa9
+      w0hlbtsr-meaning-en: 2dd20398
+      w0hlbtsr-meaning-fa: 56b5394d
+      w0hlbtsr-meaning-de: be765236
+      w0hlbtsr-word-en: 39ec97e2
+      w0hlbtsr-word-fa: 79adea24
+      w0hlbtsr-word-de: 50969c49
+      w0dmvehu-meaning-en: f9ba99d2
+      w0dmvehu-meaning-fa: 6a7b7f05
+      w0dmvehu-meaning-de: c551dfcd
+      w0dmvehu-word-en: 110be47d
+      w0dmvehu-word-fa: 619f5ac2
+      w0dmvehu-word-de: d418759c
+      w1jrbv2j-meaning-en: d41aed87
+      w1jrbv2j-meaning-fa: be491fea
+      w1jrbv2j-meaning-de: 6cadf649
+      w1jrbv2j-word-en: 8c9a719f
+      w1jrbv2j-word-fa: 70037ecf
+      w1jrbv2j-word-de: c68b87e9
+      w1u64mci-meaning-en: 65a12e14
+      w1u64mci-meaning-fa: d942d525
+      w1u64mci-meaning-de: 18e29b33
+      w1u64mci-word-en: fbb26211
+      w1u64mci-word-fa: 63bd6233
+      w1u64mci-word-de: e61f3f9f
+      w1hia0hi-meaning-en: 58adbf28
+      w1hia0hi-meaning-fa: 1ef7b38e
+      w1hia0hi-meaning-de: b0d311bb
+      w1hia0hi-word-en: 4017f4d4
+      w1hia0hi-word-fa: 99e8a353
+      w1hia0hi-word-de: b7009183
+      w1xzwoll-meaning-en: 3692601f
+      w1xzwoll-meaning-fa: 5bd1761a
+      w1xzwoll-meaning-de: 6e024f7d
+      w1xzwoll-word-en: 3b25008a
+      w1xzwoll-word-fa: 22d20d5a
+      w1xzwoll-word-de: 159fa8ca
+      w1hrpqm3-meaning-en: 7927fc57
+      w1hrpqm3-meaning-fa: d9f52a01
+      w1hrpqm3-meaning-de: 11ca20ae
+      w1hrpqm3-word-en: 570b2852
+      w1hrpqm3-word-fa: 200c3905
+      w1hrpqm3-word-de: 22f04e56
+      w1csulco-meaning-en: 03867dd8
+      w1csulco-meaning-fa: 34215c60
+      w1csulco-meaning-de: acacf96b
+      w1csulco-word-en: 2625a8f1
+      w1csulco-word-fa: 9f3441c8
+      w1csulco-word-de: 7a7ab732
+      w0mh3uto-meaning-en: ad044424
+      w0mh3uto-meaning-fa: 03fc3270
+      w0mh3uto-meaning-de: 676953ff
+      w0mh3uto-word-en: 3b1dba4c
+      w0mh3uto-word-fa: 96aeddb9
+      w0mh3uto-word-de: 53175b60
+      w0zibmjb-meaning-en: a52252b2
+      w0zibmjb-meaning-fa: a9ca345d
+      w0zibmjb-meaning-de: 399313dd
+      w0zibmjb-word-en: df1618cd
+      w0zibmjb-word-fa: bbdcdd9a
+      w0zibmjb-word-de: 1a9f4a43
+      w1q1k7kq-meaning-en: 2a8d047c
+      w1q1k7kq-meaning-fa: e4c2373b
+      w1q1k7kq-meaning-de: 9f154569
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 15 questions changed by the alsoAccepted audit, then 3 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1n512jn-word-en: cf8c7f1a
+      w1n512jn-word-fa: 6a9b4741
+      w1n512jn-word-de: b47f97b5
+      w1407np6-word-en: e1be2746
+      w1407np6-word-fa: b6a8414a
+      w1407np6-word-de: 719e2f61
+      w1hxc9j6-word-en: 2427f3d0
+      w1hxc9j6-word-fa: ff35d37e
+      w1hxc9j6-word-de: 7ef7aea3
+      w1bonqtc-word-en: 05bb9e58
+      w1bonqtc-word-fa: bcae1681
+      w1bonqtc-word-de: 0eadedb5
+      w1q1k7kq-word-en: 3e3a56f9
+      w1q1k7kq-word-fa: 04d84384
+      w1q1k7kq-word-de: a1960716

@@ -1,40 +1,556 @@
 # Vocabulary theme of A2. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-housework
 kind: vocabulary
 level: A2
 chapter: a2-words-home-food
 order: 2
-status: coming-soon
+status: published
 title:
   en: "Housework and things"
   fa: "کارهای خانه و وسایل"
   de: "Hausarbeit und Dinge"
+attemptSize: 15
 words:
   - word: Haushalt
+    class: noun
+    article: der
+    plural: Haushalte
+    level: A2
+    meaning:
+      en: household, housework
+      fa: خانه‌داری، امور خانه
+    definition: die Menschen, die zusammen wohnen, und die ganze Arbeit, die sie zu Hause machen müssen
+    example:
+      de: Bei uns helfen alle im Haushalt mit.
+      en: At our place everyone helps with the housework.
+      fa: در خانهٔ ما همه در کارهای خانه کمک می‌کنند.
+    alsoAccepted: [die Hausarbeit]
+
   - word: Müll
+    class: noun
+    article: der
+    number: singular-only
+    level: A2
+    meaning:
+      en: rubbish, garbage
+      fa: زباله، آشغال
+    definition: alte Sachen und Reste, die man wegwirft
+    example:
+      de: Bringst du bitte den Müll raus?
+      en: Will you take the rubbish out, please?
+      fa: لطفاً زباله‌ها را بیرون می‌بری؟
+    alsoAccepted: [der Abfall]
+
   - word: aufräumen
+    class: verb
+    level: A2
+    meaning:
+      en: to tidy up
+      fa: مرتب کردن، جمع‌وجور کردن
+    definition: alle Sachen wieder an ihren Platz legen
+    example:
+      de: Am Samstag räumen die Kinder ihr Zimmer auf.
+      en: On Saturday the children tidy their room.
+      fa: شنبه‌ها بچه‌ها اتاقشان را مرتب می‌کنند.
+    alsoAccepted: [Ordnung machen]
+
   - word: putzen
+    class: verb
+    level: A2
+    meaning:
+      en: to clean
+      fa: تمیز کردن، نظافت کردن
+    definition: mit Wasser und einem Tuch sauber machen, zum Beispiel das Bad oder die Fenster
+    example:
+      de: Ich putze jeden Freitag das Bad.
+      en: I clean the bathroom every Friday.
+      fa: هر جمعه حمام را تمیز می‌کنم.
+    alsoAccepted: [sauber machen, saubermachen, reinigen, säubern]
+
   - word: Wäsche
+    class: noun
+    article: die
+    plural: Wäschen
+    level: A2
+    meaning:
+      en: laundry, washing
+      fa: رخت، لباس‌های شستنی
+    definition: Kleidung, Handtücher und Bettzeug, die man wäscht oder gerade gewaschen hat
+    example:
+      de: Die Wäsche hängt draußen in der Sonne.
+      en: The washing is hanging outside in the sun.
+      fa: رخت‌ها بیرون زیر آفتاب آویزان است.
+
   - word: Handtuch
+    class: noun
+    article: das
+    plural: Handtücher
+    level: A2
+    meaning:
+      en: towel
+      fa: حوله
+    definition: damit macht man sich nach dem Duschen oder Waschen trocken
+    example:
+      de: Im Bad liegen frische Handtücher.
+      en: There are fresh towels in the bathroom.
+      fa: در حمام حولهٔ تمیز هست.
+    alsoAccepted: [das Badetuch, das Duschtuch]
+
   - word: Seife
+    class: noun
+    article: die
+    plural: Seifen
+    level: A2
+    meaning:
+      en: soap
+      fa: صابون
+    definition: damit wäscht man sich die Hände; sie macht mit Wasser Schaum
+    example:
+      de: Wasch dir die Hände mit Seife!
+      en: Wash your hands with soap!
+      fa: دست‌هایت را با صابون بشوی!
+
   - word: sauber
+    class: adjective
+    level: A2
+    meaning:
+      en: clean
+      fa: تمیز
+    definition: ohne Schmutz, gerade gewaschen oder geputzt
+    example:
+      de: Die Küche ist jetzt wieder sauber.
+      en: The kitchen is clean again now.
+      fa: آشپزخانه حالا دوباره تمیز است.
+    alsoAccepted: [rein]
+
   - word: schmutzig
+    class: adjective
+    level: A2
+    meaning:
+      en: dirty
+      fa: کثیف
+    definition: nicht sauber, mit Flecken oder Staub
+    example:
+      de: Deine Schuhe sind ganz schmutzig.
+      en: Your shoes are really dirty.
+      fa: کفش‌هایت حسابی کثیف است.
+    alsoAccepted: [unsauber, verschmutzt]
+
   - word: Reinigung
+    class: noun
+    article: die
+    plural: Reinigungen
+    level: A2
+    meaning:
+      en: cleaning; dry cleaner's
+      fa: نظافت؛ خشکشویی
+    definition: das Saubermachen; auch ein Geschäft, das Kleidung für Geld sauber macht
+    example:
+      de: Ich bringe den Anzug in die Reinigung.
+      en: I'm taking the suit to the dry cleaner's.
+      fa: کت‌وشلوار را به خشکشویی می‌برم.
+    alsoAccepted: [die chemische Reinigung, die Putzerei, das Putzen, das Saubermachen]
+
   - word: Schere
+    class: noun
+    article: die
+    plural: Scheren
+    level: A2
+    meaning:
+      en: scissors
+      fa: قیچی
+    definition: damit schneidet man Papier oder Haare; sie hat zwei scharfe Teile
+    example:
+      de: Wo ist die Schere? Ich will das Paket aufmachen.
+      en: Where are the scissors? I want to open the parcel.
+      fa: قیچی کجاست؟ می‌خواهم بسته را باز کنم.
+
+  # "Ding" and "Sache" are both a thing; each is right when the other is asked for.
   - word: Ding
+    class: noun
+    article: das
+    plural: Dinge
+    level: A2
+    meaning:
+      en: thing, object
+      fa: چیز، شیء
+    definition: ein Gegenstand, oft einer, dessen Namen man nicht kennt
+    example:
+      de: Was ist denn das für ein Ding?
+      en: What on earth is that thing?
+      fa: این دیگر چه چیزی است؟
+    alsoAccepted: [die Sache, der Gegenstand]
+    tooCloseTo: [Sache]
+
   - word: Sache
+    class: noun
+    article: die
+    plural: Sachen
+    level: A2
+    meaning:
+      en: thing, matter; things (your belongings)
+      fa: چیز، موضوع؛ وسایل (در جمع)
+    definition: etwas, das man hat oder über das man spricht; im Plural auch die Kleidung und andere Dinge einer Person
+    example:
+      de: Pack deine Sachen, wir fahren gleich los.
+      en: Pack your things; we're leaving soon.
+      fa: وسایلت را جمع کن، الان راه می‌افتیم.
+    alsoAccepted: [das Ding, der Gegenstand, die Angelegenheit]
+
   - word: leer
+    class: adjective
+    level: A2
+    meaning:
+      en: empty
+      fa: خالی
+    definition: ohne Inhalt; nichts ist darin
+    example:
+      de: Der Kühlschrank ist leer, wir müssen einkaufen.
+      en: The fridge is empty; we have to go shopping.
+      fa: یخچال خالی است، باید خرید کنیم.
+
   - word: voll
+    class: adjective
+    level: A2
+    meaning:
+      en: full
+      fa: پر
+    definition: so, dass nichts mehr hineinpasst
+    example:
+      de: Der Mülleimer ist schon wieder voll.
+      en: The bin is full again already.
+      fa: سطل زباله باز پر شده است.
+
   - word: nass
+    class: adjective
+    level: A2
+    meaning:
+      en: wet
+      fa: خیس
+    definition: mit Wasser darauf oder darin, nicht trocken
+    example:
+      de: Meine Haare sind noch nass.
+      en: My hair is still wet.
+      fa: موهایم هنوز خیس است.
+
   - word: trocken
+    class: adjective
+    level: A2
+    meaning:
+      en: dry
+      fa: خشک
+    definition: ohne Wasser, nicht nass
+    example:
+      de: Ist die Wäsche schon trocken?
+      en: Is the washing dry yet?
+      fa: رخت‌ها خشک شده‌اند؟
+
   - word: wecken
+    class: verb
+    level: A2
+    meaning:
+      en: to wake (someone) up
+      fa: بیدار کردن
+    definition: eine Person aus dem Schlaf holen
+    example:
+      de: Kannst du mich morgen um sechs wecken?
+      en: Can you wake me at six tomorrow?
+      fa: می‌توانی فردا ساعت شش بیدارم کنی؟
+    alsoAccepted: [aufwecken]
+
+  # The scope list gives "(sich)": the verb is used as "sich ausruhen".
   - word: ausruhen
+    class: verb
+    reflexive: sich
+    level: A2
+    meaning:
+      en: to rest, to have a rest
+      fa: استراحت کردن
+    definition: eine Pause machen und nichts tun, damit man wieder Kraft hat
+    example:
+      de: Nach dem Putzen ruhe ich mich auf dem Sofa aus.
+      en: After the cleaning I have a rest on the sofa.
+      fa: بعد از نظافت روی کاناپه استراحت می‌کنم.
+    alsoAccepted: [sich erholen, ausspannen, sich entspannen, ruhen]
+
+  # "packen" is to pack a bag, "einpacken" to put a thing into a bag or paper; neither is offered as a wrong meaning of the other.
   - word: packen
+    class: verb
+    level: A2
+    meaning:
+      en: to pack (a bag, a suitcase)
+      fa: بستن (چمدان یا ساک)
+    definition: Kleidung und andere Dinge in einen Koffer oder eine Tasche tun, zum Beispiel vor einer Reise
+    example:
+      de: Ich packe heute Abend meinen Koffer.
+      en: I'm packing my suitcase this evening.
+      fa: امشب چمدانم را می‌بندم.
+    alsoAccepted: [einpacken]
+    tooCloseTo: [einpacken]
+
   - word: einpacken
+    class: verb
+    level: A2
+    meaning:
+      en: to wrap (up), to pack (into something)
+      fa: پیچیدن (در کاغذ)، بسته‌بندی کردن
+    definition: etwas in Papier, eine Tüte oder einen Karton tun, zum Beispiel ein Geschenk
+    example:
+      de: Können Sie mir das Geschenk bitte einpacken?
+      en: Could you wrap the present for me, please?
+      fa: ممکن است لطفاً هدیه را برایم کادو کنید؟
+    alsoAccepted: [verpacken, einwickeln, packen]
+
   - word: auspacken
+    class: verb
+    level: A2
+    meaning:
+      en: to unpack, to unwrap
+      fa: باز کردن و خالی کردن (چمدان یا بسته)
+    definition: Dinge aus einem Koffer, einer Tasche oder einem Paket herausnehmen
+    example:
+      de: Nach der Reise packe ich sofort den Koffer aus.
+      en: After a trip I unpack my suitcase straight away.
+      fa: بعد از سفر فوراً چمدانم را خالی می‌کنم.
+    alsoAccepted: [auswickeln]
+
   - word: Mittel
+    class: noun
+    article: das
+    plural: Mittel
+    level: A2
+    meaning:
+      en: product, agent (e.g. for cleaning); means; remedy
+      fa: ماده (مثلاً شوینده)، وسیله، دارو
+    definition: etwas, das man für einen Zweck benutzt, zum Beispiel zum Putzen oder gegen Schmerzen
+    example:
+      de: Mit diesem Mittel wird der Herd wieder sauber.
+      en: With this product the cooker gets clean again.
+      fa: با این ماده اجاق دوباره تمیز می‌شود.
+
+  # The scope list gives "(sich)": the node teaches "sich setzen", to sit down.
   - word: setzen
+    class: verb
+    reflexive: sich
+    level: A2
+    meaning:
+      en: to sit down
+      fa: نشستن (از حالت ایستاده)
+    definition: vom Stehen zum Sitzen kommen, zum Beispiel auf einen Stuhl oder ein Sofa
+    example:
+      de: Setz dich bitte, das Essen ist gleich fertig.
+      en: Do sit down; the food is nearly ready.
+      fa: لطفاً بنشین، غذا الان آماده می‌شود.
+    alsoAccepted: [sich hinsetzen, Platz nehmen]
+
   - word: ziehen
+    class: verb
+    level: A2
+    meaning:
+      en: to pull; to move (to another place)
+      fa: کشیدن؛ نقل مکان کردن
+    definition: etwas zu sich hin bewegen, zum Beispiel eine Tür; auch in eine andere Stadt gehen und dort wohnen
+    example:
+      de: Du musst an der Tür ziehen, nicht drücken.
+      en: You have to pull the door, not push it.
+      fa: در را باید بکشی، نه اینکه هل بدهی.
+    alsoAccepted: [umziehen]
+
   - word: rund
+    class: adjective
+    level: A2
+    meaning:
+      en: round
+      fa: گرد
+    definition: wie ein Kreis oder ein Ball, ohne Ecken
+    example:
+      de: In der Küche haben wir einen runden Tisch.
+      en: We have a round table in the kitchen.
+      fa: در آشپزخانه یک میز گرد داریم.
+
   - word: wach
+    class: adjective
+    level: A2
+    meaning:
+      en: awake
+      fa: بیدار
+    definition: nicht mehr im Schlaf; die Augen sind offen
+    example:
+      de: Um sechs Uhr bin ich schon wach.
+      en: By six o'clock I'm already awake.
+      fa: ساعت شش دیگر بیدارم.
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: all 162 questions, then the 9 changed after the first one's
+      objections; not people)"
+    date: 2026-11-28
+    questions:
+      w1inuhjg-meaning-en: 28dd13dc
+      w1inuhjg-meaning-fa: c7c797af
+      w1inuhjg-meaning-de: b291197e
+      w1inuhjg-word-en: 8d85684c
+      w1inuhjg-word-fa: 3f89f6ec
+      w1inuhjg-word-de: 29dc0bd0
+      w0clhquo-meaning-en: 0d7eaa0e
+      w0clhquo-meaning-fa: aeaf4b62
+      w0clhquo-meaning-de: e42db2c7
+      w0clhquo-word-en: 813f2bb4
+      w0clhquo-word-fa: 1a2fac96
+      w0clhquo-word-de: b08fc993
+      w0gchqji-meaning-en: "81565246"
+      w0gchqji-meaning-fa: 0d2a8100
+      w0gchqji-meaning-de: 1fcab3e7
+      w0gchqji-word-en: 0709275c
+      w0gchqji-word-fa: 848e47b8
+      w0gchqji-word-de: bd3496e1
+      w0dpmnpf-meaning-en: 5f1092fe
+      w0dpmnpf-meaning-fa: ce5ca445
+      w0dpmnpf-meaning-de: fa33b2b8
+      w1kwrghv-meaning-en: 0e728a1a
+      w1kwrghv-meaning-fa: 93a62738
+      w1kwrghv-meaning-de: 722da8ea
+      w1kwrghv-word-en: d2694606
+      w1kwrghv-word-fa: 36011a45
+      w1kwrghv-word-de: 0134ae05
+      w0zck0sh-meaning-en: 27c07114
+      w0zck0sh-meaning-fa: ca85fd75
+      w0zck0sh-meaning-de: eaa7e076
+      w08i91ds-meaning-en: 0272c509
+      w08i91ds-meaning-fa: 2fee4d80
+      w08i91ds-meaning-de: 2b9f3856
+      w08i91ds-word-en: ab989e28
+      w08i91ds-word-fa: 413fc17e
+      w08i91ds-word-de: cfbbd542
+      w0ggxszf-meaning-en: 93b78a3c
+      w0ggxszf-meaning-fa: d0d5f080
+      w0ggxszf-meaning-de: 7151d579
+      w0ggxszf-word-en: 255c2ccb
+      w0ggxszf-word-fa: bbe12fc9
+      w0ggxszf-word-de: 6c16a6be
+      w0loinqj-meaning-en: 0464bdbe
+      w0loinqj-meaning-fa: 03eef097
+      w0loinqj-meaning-de: 3788e12c
+      w1v2fvgs-meaning-en: 4100bfbc
+      w1v2fvgs-meaning-fa: c74f6bf6
+      w1v2fvgs-meaning-de: 48a964f8
+      w1v2fvgs-word-en: aa2d187e
+      w1v2fvgs-word-fa: 507bb0a6
+      w1v2fvgs-word-de: 1e4f6e17
+      w00stm3z-meaning-en: affb16c9
+      w00stm3z-meaning-fa: "74370469"
+      w00stm3z-meaning-de: "711222e2"
+      w00stm3z-word-en: 7e30e79c
+      w00stm3z-word-fa: 9efc22ce
+      w00stm3z-word-de: ffdb1c3b
+      w1goycuo-meaning-en: f51ebf18
+      w1goycuo-meaning-fa: 6e87e08a
+      w1goycuo-meaning-de: fff0652b
+      w1goycuo-word-en: 3ac525f5
+      w1goycuo-word-fa: 4d2c122c
+      w1goycuo-word-de: d34c8914
+      w0p7kwqk-meaning-en: 4ee4ac2e
+      w0p7kwqk-meaning-fa: 76dc6981
+      w0p7kwqk-meaning-de: 57c3888f
+      w0p7kwqk-word-en: 28e061dc
+      w0p7kwqk-word-fa: 8d27e6b3
+      w0p7kwqk-word-de: 1b26dea9
+      w0xqsiw3-meaning-en: 3026ae03
+      w0xqsiw3-meaning-fa: 3477f33a
+      w0xqsiw3-meaning-de: 7c48cb92
+      w0xqsiw3-word-en: c6cf2506
+      w0xqsiw3-word-fa: 2fa647f2
+      w0xqsiw3-word-de: "84027680"
+      w127y50v-meaning-en: 581dbcbd
+      w127y50v-meaning-fa: af1be5a6
+      w127y50v-meaning-de: 6beea02a
+      w127y50v-word-en: 99f40e74
+      w127y50v-word-fa: 8d8906a7
+      w127y50v-word-de: 95a2a703
+      w0x4il6t-meaning-en: c22795a0
+      w0x4il6t-meaning-fa: 1d8412bd
+      w0x4il6t-meaning-de: 82c80dc8
+      w0x4il6t-word-en: c363c38b
+      w0x4il6t-word-fa: ecdb64f6
+      w0x4il6t-word-de: "24809290"
+      w0zrjnw4-meaning-en: 8b754aa7
+      w0zrjnw4-meaning-fa: 0773f566
+      w0zrjnw4-meaning-de: 66f0c133
+      w0zrjnw4-word-en: 3420db5b
+      w0zrjnw4-word-fa: b65afc9b
+      w0zrjnw4-word-de: 3fbeca46
+      w0he3oct-meaning-en: d7de621e
+      w0he3oct-meaning-fa: f31614f5
+      w0he3oct-meaning-de: 2e453e33
+      w0he3oct-word-en: 8b650a7b
+      w0he3oct-word-fa: 48cbc991
+      w0he3oct-word-de: b8d8cda8
+      w1t3egsx-meaning-en: cb660778
+      w1t3egsx-meaning-fa: e6949490
+      w1t3egsx-meaning-de: 33d15deb
+      w1t3egsx-word-en: bf087ada
+      w1t3egsx-word-fa: 4fe6c0f2
+      w1t3egsx-word-de: b4666b9c
+      w04e7d6n-meaning-en: b7490694
+      w04e7d6n-meaning-fa: a952878d
+      w04e7d6n-meaning-de: 6e923a06
+      w04e7d6n-word-en: "716e5468"
+      w04e7d6n-word-fa: 210e5b3b
+      w04e7d6n-word-de: cdfef712
+      w0jyaba5-meaning-en: af0b0ff2
+      w0jyaba5-meaning-fa: ec8886d1
+      w0jyaba5-meaning-de: 3f47c2ad
+      w0jyaba5-word-en: dd07c7ff
+      w0jyaba5-word-fa: 00c884e0
+      w0jyaba5-word-de: 67d69b43
+      w1qbcbgf-meaning-en: 447a8df7
+      w1qbcbgf-meaning-fa: 09832f79
+      w1qbcbgf-meaning-de: 2b7902d5
+      w1qbcbgf-word-en: 1a7ff795
+      w1qbcbgf-word-fa: d50cbfb4
+      w1qbcbgf-word-de: 1abddbcd
+      w0s25hv5-meaning-en: aea9b108
+      w0s25hv5-meaning-fa: e97df0fb
+      w0s25hv5-meaning-de: "818889e0"
+      w09fs98b-meaning-en: c9b2d893
+      w09fs98b-meaning-fa: d4d0d951
+      w09fs98b-meaning-de: 1b3596f7
+      w09fs98b-word-en: 7d2a2b28
+      w09fs98b-word-fa: bfec49ac
+      w09fs98b-word-de: ddc39b74
+      w0xo8kup-meaning-en: dc8d95d3
+      w0xo8kup-meaning-fa: 0a740eb8
+      w0xo8kup-meaning-de: 54a540dc
+      w0xo8kup-word-en: c91bc024
+      w0xo8kup-word-fa: 99c3b0f4
+      w0xo8kup-word-de: e94f77e3
+      w1js7ill-meaning-en: 07f3fc37
+      w1js7ill-meaning-fa: 5fe6bc8a
+      w1js7ill-meaning-de: e5d023d6
+      w1js7ill-word-en: af17517b
+      w1js7ill-word-fa: 8cf09388
+      w1js7ill-word-de: a33e6bf4
+      w1qvn4ug-meaning-en: fb1b9311
+      w1qvn4ug-meaning-fa: f9144706
+      w1qvn4ug-meaning-de: f4b893fd
+      w1qvn4ug-word-en: 9cfa652f
+      w1qvn4ug-word-fa: "26077781"
+      w1qvn4ug-word-de: f37bcb94
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w0dpmnpf-word-en: a93ec792
+      w0dpmnpf-word-fa: 68379cc9
+      w0dpmnpf-word-de: "36039e06"
+      w0zck0sh-word-en: 06ba1f7a
+      w0zck0sh-word-fa: e6945e75
+      w0zck0sh-word-de: e57fa452
+      w0loinqj-word-en: 99070c32
+      w0loinqj-word-fa: 608a3c4a
+      w0loinqj-word-de: 8784c983
+      w0s25hv5-word-en: 06bf62e9
+      w0s25hv5-word-fa: 782d9af4
+      w0s25hv5-word-de: 91c65205

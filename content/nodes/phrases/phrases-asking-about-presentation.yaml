@@ -4,13 +4,310 @@ kind: phrases
 level: B1
 chapter: b1-phrases-presentation
 order: 5
-status: coming-soon
+status: published
 title:
   en: "Asking a question about a presentation"
-  fa: "پرسیدن سؤال دربارهٔ یک ارائه"
+  fa: "پرسیدن دربارهٔ یک ارائه"
   de: "Eine Frage zu einer Präsentation stellen"
 purpose:
   en: "Lead into a question and ask the speaker for more detail or for their opinion."
-  fa: "مقدمه‌ای برای سؤالتان بگویید و از ارائه‌دهنده جزئیات بیشتر یا نظرش را بپرسید."
+  fa: "پرسشتان را با مقدمه‌ای کوتاه آغاز کنید و از ارائه‌دهنده جزئیات بیشتر یا نظرش را بپرسید."
   de: "Eine Frage einleiten und die Person nach mehr Informationen oder nach ihrer Meinung fragen."
 examTasks: [exam-sprechen-3]
+
+# The Persian follows content/persian-style.md.
+phrases:
+  - de: Darf ich eine Frage stellen?
+    meaning:
+      en: May I ask a question? Asks politely before you ask. In German you *put* a question, *eine Frage stellen*.
+      fa: «اجازه هست پرسشی مطرح کنم؟» پیش از پرسیدن، مؤدبانه اجازه می‌گیرد. در آلمانی می‌گویند *eine Frage stellen*.
+      de: So fragt man höflich, bevor man die Frage stellt. Man sagt *eine Frage stellen*.
+    examTasks: [exam-sprechen-3]
+    example:
+      de: Darf ich eine Frage stellen? Wie lange lernst du schon online?
+      en: May I ask a question? How long have you been learning online?
+      fa: اجازه هست پرسشی مطرح کنم؟ چه مدت است که آنلاین درس می‌خوانی؟
+
+  - de: Kannst du noch etwas mehr über … erzählen?
+    meaning:
+      en: Can you tell us a bit more about …? Asks for more detail. *über* takes the Akkusativ here, as in *über deinen Kurs*. With *Sie* it is *Können Sie …?*
+      fa: «می‌توانی کمی بیشتر دربارهٔ … بگویی؟» جزئیات بیشتری می‌خواهد. *über* اینجا با حالت *Akkusativ* (حالت مفعولی) می‌آید، مانند *über deinen Kurs*. با *Sie* می‌شود *Können Sie …?*
+      de: So fragt man nach mehr Informationen. Nach *über* kommt hier der Akkusativ, zum Beispiel *über deinen Kurs*. Bei *Sie* heißt es *Können Sie …?*
+    examTasks: [exam-sprechen-3]
+    example:
+      de: Kannst du noch etwas mehr über deinen Onlinekurs erzählen?
+      en: Can you tell us a bit more about your online course?
+      fa: می‌توانی کمی بیشتر دربارهٔ دورهٔ آنلاینت بگویی؟
+
+  - de: Du hast gesagt, dass …
+    meaning:
+      en: You said that … Points back to something the speaker said, and then you ask about it. After *dass* the verb goes to the end.
+      fa: «گفتی که …» به حرفی از ارائه‌دهنده اشاره می‌کند و پس از آن پرسشتان را دربارهٔ همان می‌پرسید. پس از *dass* فعل به پایان جمله می‌رود.
+      de: So zeigt man auf etwas, das die Person gesagt hat. Danach stellt man die Frage. Nach *dass* steht das Verb am Ende.
+    examTasks: [exam-sprechen-3]
+    example:
+      de: Du hast gesagt, dass du online mehr lernst. Warum ist das so?
+      en: You said that you learn more online. Why is that?
+      fa: گفتی که آنلاین بیشتر یاد می‌گیری. چرا این‌طور است؟
+
+  - de: Kannst du dafür ein Beispiel nennen?
+    meaning:
+      en: Can you give an example of that? Asks the speaker to make a point concrete. *dafür* points to what has just been said.
+      fa: «می‌توانی برای این یک مثال بزنی؟» از ارائه‌دهنده می‌خواهد نکته‌ای را روشن‌تر کند. *dafür* به همان چیزی اشاره دارد که گفته شد.
+      de: So bittet man um ein Beispiel. *dafür* zeigt auf das, was die Person gerade gesagt hat.
+    examTasks: [exam-sprechen-3]
+    example:
+      de: Du hast gesagt, dass Onlinekurse auch Nachteile haben. Kannst du dafür ein Beispiel nennen?
+      en: You said that online courses also have disadvantages. Can you give an example of that?
+      fa: گفتی که دوره‌های آنلاین معایبی هم دارند. می‌توانی برای این یک مثال بزنی؟
+
+  - de: Wie ist das eigentlich in deinem Heimatland?
+    meaning:
+      en: What is it actually like in your home country? Asks about the situation in the speaker's country. *eigentlich* makes the question sound interested and friendly.
+      fa: «راستی این موضوع در کشور تو چطور است؟» دربارهٔ وضعیت در کشور ارائه‌دهنده می‌پرسد. *eigentlich* پرسش را صمیمی‌تر و کنجکاوانه‌تر می‌کند.
+      de: So fragt man nach der Situation im Heimatland. *eigentlich* macht die Frage freundlich und interessiert.
+    examTasks: [exam-sprechen-3]
+    example:
+      de: Hier in Deutschland lernen viele Leute online. Wie ist das eigentlich in deinem Heimatland?
+      en: Here in Germany a lot of people learn online. What is it actually like in your home country?
+      fa: اینجا در آلمان خیلی‌ها آنلاین یاد می‌گیرند. راستی این موضوع در کشور تو چطور است؟
+
+  - de: Hast du selbst schon Erfahrungen mit … gemacht?
+    meaning:
+      en: Have you had any experience with … yourself? Asks about the speaker's own life. *mit* takes the Dativ, as in *mit Sprachkursen*.
+      fa: «خودت تا حالا با … تجربه‌ای داشته‌ای؟» دربارهٔ زندگی خود ارائه‌دهنده می‌پرسد. *mit* با حالت *Dativ* (حالت مفعول باواسطه) می‌آید، مانند *mit Sprachkursen*.
+      de: So fragt man nach dem eigenen Leben der Person. Nach *mit* kommt der Dativ, zum Beispiel *mit Sprachkursen*.
+    examTasks: [exam-sprechen-3]
+    example:
+      de: Hast du selbst schon Erfahrungen mit Sprachkursen im Ausland gemacht?
+      en: Have you had any experience with language courses abroad yourself?
+      fa: خودت تا حالا با کلاس‌های زبان در خارج از کشور تجربه‌ای داشته‌ای؟
+
+  - de: Was ist deine persönliche Meinung dazu?
+    meaning:
+      en: What is your personal opinion on it? Asks for the speaker's own view. *die Meinung* is feminine, so *deine persönliche Meinung*. With *Sie* it is *Ihre persönliche Meinung*.
+      fa: «نظر شخصی تو در این باره چیست؟» دیدگاه خود ارائه‌دهنده را می‌پرسد. *Meinung* اسم مؤنث (*die*) است، پس *deine persönliche Meinung*. با *Sie* می‌شود *Ihre persönliche Meinung*.
+      de: So fragt man nach der eigenen Meinung der Person. Es heißt *die Meinung*, also *deine persönliche Meinung*. Bei *Sie* heißt es *Ihre persönliche Meinung*.
+    examTasks: [exam-sprechen-3]
+    example:
+      de: Du hast viele Vorteile und Nachteile genannt. Was ist deine persönliche Meinung dazu?
+      en: You named a lot of advantages and disadvantages. What is your personal opinion on it?
+      fa: مزایا و معایب زیادی را نام بردی. نظر شخصی تو در این باره چیست؟
+
+# 20 questions: 7 answered without typing and 13 typed, so no attempt of 10 is passed
+# by recognising the phrases alone (the pass mark is 9).
+questions:
+  - id: q1
+    type: multiple-choice
+    prompt: Dein Partner hat seine Präsentation beendet. Du möchtest höflich fragen, ob du eine Frage stellen darfst. Was sagst du?
+    options:
+      - Darf ich eine Frage machen?
+      - Darf ich eine Frage fragen?
+      - Darf ich eine Frage stellen?
+    answer: Darf ich eine Frage stellen?
+    explanation:
+      en: In German you *put* a question, *eine Frage stellen*.
+      fa: در آلمانی می‌گویند *eine Frage stellen*.
+      de: Man sagt *eine Frage stellen*.
+
+  - id: q2
+    type: gap-fill
+    prompt: Kannst du noch etwas mehr ___ deinen Onlinekurs erzählen?
+    options: [von, über, um]
+    answer: über
+    explanation:
+      en: "*deinen* is Akkusativ, so the preposition is *über*: *über etwas erzählen*. *von* would need the Dativ, *von deinem Onlinekurs*."
+      fa: "*deinen* در حالت *Akkusativ* است، پس حرف اضافه *über* است: *über etwas erzählen*. *von* حالت *Dativ* می‌خواهد: *von deinem Onlinekurs*."
+      de: "*deinen* ist Akkusativ, also *über*: *über etwas erzählen*. Nach *von* käme der Dativ: *von deinem Onlinekurs*."
+
+  - id: q3
+    type: true-false
+    prompt: Du hast gesagt, dass du lernst online mehr.
+    answer: false
+    explanation:
+      en: "After *dass* the verb goes to the end: *Du hast gesagt, dass du online mehr lernst.*"
+      fa: "پس از *dass* فعل به پایان جمله می‌رود: *Du hast gesagt, dass du online mehr lernst.*"
+      de: "Nach *dass* steht das Verb am Ende: *Du hast gesagt, dass du online mehr lernst.*"
+
+  - id: q4
+    type: true-false
+    prompt: Hast du selbst schon Erfahrungen mit Sprachkursen im Ausland gemacht?
+    answer: true
+    explanation:
+      en: Right. *mit* takes the Dativ, *mit Sprachkursen*, and *gemacht* is at the end.
+      fa: درست است. *mit* با حالت *Dativ* می‌آید، *mit Sprachkursen*، و *gemacht* در پایان جمله است.
+      de: Richtig. Nach *mit* kommt der Dativ, *mit Sprachkursen*, und *gemacht* steht am Ende.
+
+  - id: q5
+    type: find-error
+    prompt: Was ist deinen persönliche Meinung dazu?
+    answer: deinen
+    explanation:
+      en: "*die Meinung* is feminine and the subject here, so it is *deine persönliche Meinung*."
+      fa: "*Meinung* اسم مؤنث (*die*) و اینجا فاعل است، پس *deine persönliche Meinung*."
+      de: "Es heißt *die Meinung*, und sie ist hier das Subjekt, also *deine persönliche Meinung*."
+
+  - id: q6
+    type: matching
+    answer:
+      - [Kannst du noch etwas mehr, über deinen Kurs erzählen?]
+      - [Was ist deine persönliche, Meinung dazu?]
+      - [Wie ist das eigentlich, in deinem Heimatland?]
+      - [Hast du selbst schon Erfahrungen, mit Onlinekursen gemacht?]
+    explanation:
+      en: "The four phrases are *Kannst du noch etwas mehr über … erzählen?*, *Was ist deine persönliche Meinung dazu?*, *Wie ist das eigentlich in deinem Heimatland?* and *Hast du selbst schon Erfahrungen mit … gemacht?*"
+      fa: "چهار عبارت این‌ها هستند: *Kannst du noch etwas mehr über … erzählen?*، *Was ist deine persönliche Meinung dazu?*، *Wie ist das eigentlich in deinem Heimatland?* و *Hast du selbst schon Erfahrungen mit … gemacht?*"
+      de: "Die vier Ausdrücke heißen *Kannst du noch etwas mehr über … erzählen?*, *Was ist deine persönliche Meinung dazu?*, *Wie ist das eigentlich in deinem Heimatland?* und *Hast du selbst schon Erfahrungen mit … gemacht?*"
+
+  - id: q7
+    type: gap-fill
+    prompt: Du hast gesagt, dass Onlinekurse auch Nachteile haben. Kannst du ___ ein Beispiel nennen?
+    options: [damit, darauf, dafür]
+    answer: dafür
+    explanation:
+      en: You give an example *for* something, *ein Beispiel für etwas*, so *dafür*.
+      fa: در آلمانی می‌گویند *ein Beispiel für etwas*، پس *dafür*.
+      de: Man sagt *ein Beispiel für etwas*, also *dafür*.
+
+  - id: q8
+    type: typed-gap-fill
+    prompt: ___ (dürfen) ich eine Frage stellen?
+    answers: [Darf, Dürfte]
+    explanation:
+      en: A yes-no question starts with the verb. With *ich* the form is *darf*. *Dürfte* is also correct German.
+      fa: پرسش بله و خیر با فعل شروع می‌شود. شکل این فعل با *ich* می‌شود *darf*. *Dürfte* هم درست است.
+      de: Eine Ja-Nein-Frage beginnt mit dem Verb. Bei *ich* heißt es *darf*. *Dürfte* ist auch richtig.
+
+  - id: q9
+    type: typed-gap-fill
+    prompt: Du hast gesagt, dass Onlinekurse auch Nachteile haben. Kannst du ___ (da + für) ein Beispiel nennen?
+    answers: [dafür]
+    explanation:
+      en: You give an example *for* something, *ein Beispiel für etwas*. *für* and *da* together make *dafür*.
+      fa: در آلمانی می‌گویند *ein Beispiel für etwas* و از *da* و *für* واژهٔ *dafür* ساخته می‌شود.
+      de: Man sagt *ein Beispiel für etwas*. Aus *da* und *für* wird *dafür*.
+
+  - id: q10
+    type: typed-gap-fill
+    prompt: Kannst du noch etwas mehr über ___ (dein / der Kurs) erzählen?
+    answers: [deinen Kurs, deinen]
+    explanation:
+      en: "*über* takes the Akkusativ here, and *der Kurs* is masculine: *über deinen Kurs*."
+      fa: "*über* اینجا با حالت *Akkusativ* می‌آید و *Kurs* اسم مذکر (*der*) است: *über deinen Kurs*."
+      de: "Nach *über* kommt hier der Akkusativ. Es heißt *der Kurs*, also *über deinen Kurs*."
+
+  - id: q11
+    type: typed-gap-fill
+    prompt: ___ (können) du noch etwas mehr über deinen Onlinekurs erzählen?
+    answers: [Kannst, Könntest]
+    explanation:
+      en: With *du* the form is *kannst*. *Könntest* is also correct German, and a little more polite.
+      fa: شکل این فعل با *du* می‌شود *kannst*. *Könntest* هم درست و کمی مؤدبانه‌تر است.
+      de: Bei *du* heißt es *kannst*. *Könntest* ist auch richtig und etwas höflicher.
+
+  - id: q12
+    type: typed-gap-fill
+    prompt: Du hast gesagt, ___ du online mehr lernst. Warum ist das so?
+    answers: [dass]
+    explanation:
+      en: The verb *lernst* is at the end, so the clause starts with *dass*.
+      fa: فعل *lernst* در پایان جمله است، پس جملهٔ پیرو با *dass* شروع می‌شود.
+      de: Das Verb *lernst* steht am Ende, also beginnt der Nebensatz mit *dass*.
+
+  - id: q13
+    type: typed-gap-fill
+    prompt: Du hast ___ (sagen), dass du online mehr lernst. Warum ist das so?
+    answers: [gesagt]
+    explanation:
+      en: The Perfekt is *hast … gesagt*.
+      fa: گذشتهٔ نقلی (*Perfekt*) آن *hast … gesagt* است.
+      de: Das Perfekt heißt *hast … gesagt*.
+
+  - id: q14
+    type: typed-gap-fill
+    prompt: Du hast gesagt, dass du online mehr ___ (lernen). Warum ist das so?
+    answers: [lernst, lerntest]
+    explanation:
+      en: After *dass* the verb goes to the end, and with *du* it is *lernst*. *lerntest* is also correct German.
+      fa: پس از *dass* فعل به پایان جمله می‌رود و با *du* می‌شود *lernst*. *lerntest* هم درست است.
+      de: Nach *dass* steht das Verb am Ende, bei *du* *lernst*. *lerntest* ist auch richtig.
+
+  - id: q15
+    type: typed-gap-fill
+    prompt: Du hast gesagt, dass Onlinekurse auch Nachteile haben. Kannst du dafür ein ___ nennen?
+    answers: [Beispiel]
+    explanation:
+      en: The phrase is *ein Beispiel nennen*.
+      fa: عبارت *ein Beispiel nennen* است.
+      de: Der Ausdruck heißt *ein Beispiel nennen*.
+
+  - id: q16
+    type: typed-gap-fill
+    prompt: Hier in Deutschland lernen viele Leute online. Wie ist das eigentlich in ___ (dein / das Heimatland)?
+    answers: [deinem Heimatland, deinem]
+    explanation:
+      en: "*in* answers *wo?* here, so it takes the Dativ, and *das Heimatland* is neuter: *in deinem Heimatland*."
+      fa: "*in* اینجا به پرسش *wo?* پاسخ می‌دهد، پس با حالت *Dativ* می‌آید، و *Heimatland* اسم خنثی (*das*) است: *in deinem Heimatland*."
+      de: "*in* antwortet hier auf *wo?*, also Dativ. Es heißt *das Heimatland*, also *in deinem Heimatland*."
+
+  - id: q17
+    type: typed-gap-fill
+    prompt: Hast du selbst schon Erfahrungen ___ Sprachkursen im Ausland gemacht?
+    answers: [mit]
+    explanation:
+      en: The phrase is *Erfahrungen mit etwas machen*, with the Dativ.
+      fa: عبارت *Erfahrungen mit etwas machen* است و با حالت *Dativ* می‌آید.
+      de: Der Ausdruck heißt *Erfahrungen mit etwas machen*, mit dem Dativ.
+
+  - id: q18
+    type: typed-gap-fill
+    prompt: Hast du selbst schon Erfahrungen mit Sprachkursen im Ausland ___ (machen)?
+    answers: [gemacht]
+    explanation:
+      en: The Perfekt is *hast … gemacht*. In German you *make* experiences.
+      fa: گذشتهٔ نقلی (*Perfekt*) آن *hast … gemacht* است. در آلمانی می‌گویند *Erfahrungen machen*.
+      de: Das Perfekt heißt *hast … gemacht*. Man sagt *Erfahrungen machen*.
+
+  - id: q19
+    type: typed-gap-fill
+    prompt: Was ist ___ (dein) persönliche Meinung dazu?
+    answers: [deine]
+    explanation:
+      en: "*die Meinung* is feminine and the subject here: *deine*."
+      fa: "*Meinung* اسم مؤنث (*die*) و اینجا فاعل است: *deine*."
+      de: "Es heißt *die Meinung*, und sie ist hier das Subjekt: *deine*."
+
+  - id: q20
+    type: typed-gap-fill
+    prompt: Was ist deine ___ (persönlich) Meinung dazu?
+    answers: [persönliche]
+    explanation:
+      en: "After *deine* the adjective ends in *-e* with a feminine noun in the Nominativ: *deine persönliche Meinung*."
+      fa: "پس از *deine* و پیش از اسم مؤنث در حالت *Nominativ* (حالت فاعلی)، صفت پایانهٔ *-e* می‌گیرد: *deine persönliche Meinung*."
+      de: "Nach *deine* hat das Adjektiv bei einem femininen Nomen im Nominativ die Endung *-e*: *deine persönliche Meinung*."
+
+review:
+  - reviewer: an independent AI agent (a fresh subagent, blind to the key); q9 by a
+      second fresh agent
+    date: 2026-11-28
+    questions:
+      q1: 32d4dc98
+      q2: 9b258def
+      q3: 12ded199
+      q4: 02045c38
+      q5: a7326647
+      q6: 150442b3
+      q7: 3cca7705
+      q8: 22ad2ec0
+      q9: e51a6ff5
+      q10: a617a3c0
+      q11: 0ceb0219
+      q12: 19657fa7
+      q13: c5ae2d44
+      q14: 6e96d0fc
+      q15: 07ec7f0b
+      q16: 40fee767
+      q17: cd9361dc
+      q18: a0c6d1ca
+      q19: e5b397e1
+      q20: a4510428

@@ -1,32 +1,408 @@
 # Vocabulary theme of A2. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# Homepage and Webseite are used for the same thing; `tooCloseTo` keeps one from being
+# offered as a wrong meaning of the other, and `alsoAccepted` takes it as right.
 id: vocabulary-computer-phone
 kind: vocabulary
 level: A2
 chapter: a2-words-free-time
 order: 4
-status: coming-soon
+status: published
 title:
   en: "Computer and phone"
   fa: "کامپیوتر و تلفن"
   de: "Computer und Telefon"
+attemptSize: 15
 words:
   - word: Blog
+    class: noun
+    article: der
+    plural: Blogs
+    level: A2
+    meaning:
+      en: blog
+      fa: وبلاگ
+    definition: eine Seite im Internet, auf der eine Person regelmäßig über ihr Leben oder über ein Thema schreibt
+    example:
+      de: Sie schreibt einen Blog über das Kochen.
+      en: She writes a blog about cooking.
+      fa: او وبلاگی دربارهٔ آشپزی می‌نویسد.
+    alsoAccepted: [das Blog]
+
   - word: E-Book
+    class: noun
+    article: das
+    plural: E-Books
+    level: A2
+    meaning:
+      en: e-book
+      fa: کتاب الکترونیکی
+    definition: ein Buch, das man nicht auf Papier, sondern auf einem Bildschirm liest
+    example:
+      de: Im Urlaub lese ich nur E-Books, die sind leichter.
+      en: On holiday I only read e-books; they're lighter.
+      fa: در سفر فقط کتاب الکترونیکی می‌خوانم؛ سبک‌ترند.
+
   - word: Homepage
+    class: noun
+    article: die
+    plural: Homepages
+    level: A2
+    meaning:
+      en: homepage, website (of a person or a firm)
+      fa: وب‌سایت (شخص یا شرکت)، صفحهٔ اصلی وب‌سایت
+    definition: die Seiten im Internet von einer Firma oder einer Person, mit allen Informationen über sie; auch die erste von diesen Seiten
+    example:
+      de: Die Öffnungszeiten stehen auf unserer Homepage.
+      en: The opening hours are on our website.
+      fa: ساعت‌های کاری روی وب‌سایت ما آمده است.
+    alsoAccepted: [die Webseite, die Website, die Internetseite]
+    tooCloseTo: [Webseite]
+
   - word: Webseite
+    class: noun
+    article: die
+    plural: Webseiten
+    level: A2
+    meaning:
+      en: web page, website
+      fa: صفحهٔ وب
+    definition: eine Seite im Internet, die man mit dem Computer oder dem Handy öffnet und liest
+    example:
+      de: Auf dieser Webseite kann man Bahnfahrkarten kaufen.
+      en: You can buy train tickets on this website.
+      fa: در این وب‌سایت می‌شود بلیت قطار خرید.
+    alsoAccepted: [die Website, die Internetseite, die Homepage]
+    tooCloseTo: [Homepage]
+
   - word: Link
+    class: noun
+    article: der
+    plural: Links
+    level: A2
+    meaning:
+      en: link
+      fa: لینک، پیوند
+    definition: ein Wort oder eine Adresse im Internet; man klickt darauf und kommt zu einer anderen Seite
+    example:
+      de: Ich schicke dir den Link per E-Mail.
+      en: I'll send you the link by email.
+      fa: لینک را با ایمیل برایت می‌فرستم.
+    alsoAccepted: [der Hyperlink]
+
   - word: Datei
+    class: noun
+    article: die
+    plural: Dateien
+    level: A2
+    meaning:
+      en: file (on a computer)
+      fa: فایل
+    definition: ein Text, ein Bild oder ein Programm, das im Computer gespeichert ist
+    example:
+      de: Ich kann die Datei leider nicht öffnen.
+      en: Unfortunately I can't open the file.
+      fa: متأسفانه نمی‌توانم فایل را باز کنم.
+
   - word: Passwort
+    class: noun
+    article: das
+    plural: Passwörter
+    level: A2
+    meaning:
+      en: password
+      fa: رمز عبور، گذرواژه
+    definition: ein geheimes Wort, das man eingeben muss, damit man in sein Konto oder in sein Handy kommt
+    example:
+      de: Ich habe mein Passwort vergessen.
+      en: I've forgotten my password.
+      fa: رمز عبورم را فراموش کرده‌ام.
+    alsoAccepted: [das Kennwort]
+
   - word: PC
+    class: noun
+    article: der
+    plural: PCs
+    level: A2
+    meaning:
+      en: PC, personal computer
+      fa: کامپیوتر شخصی
+    definition: ein Computer für eine Person, meistens auf dem Schreibtisch, zu Hause oder im Büro
+    example:
+      de: Mein PC ist schon acht Jahre alt.
+      en: My PC is already eight years old.
+      fa: کامپیوترم دیگر هشت‌ساله شده است.
+    alsoAccepted: [der Computer, der Rechner, der Personal Computer]
+
   - word: Laptop
+    class: noun
+    article: der
+    plural: Laptops
+    level: A2
+    meaning:
+      en: laptop
+      fa: لپ‌تاپ
+    definition: ein kleiner Computer, den man zuklappen und überallhin mitnehmen kann
+    example:
+      de: Im Zug arbeite ich oft am Laptop.
+      en: On the train I often work on my laptop.
+      fa: در قطار اغلب با لپ‌تاپ کار می‌کنم.
+    alsoAccepted: [das Laptop, das Notebook]
+
   - word: Tablet
+    class: noun
+    article: das
+    plural: Tablets
+    level: A2
+    meaning:
+      en: tablet (computer)
+      fa: تبلت
+    definition: ein flacher Computer ohne Tastatur, viel größer als ein Handy; man tippt mit dem Finger auf den Bildschirm
+    example:
+      de: Meine Oma liest die Zeitung auf dem Tablet.
+      en: My grandma reads the newspaper on her tablet.
+      fa: مادربزرگم روزنامه را روی تبلت می‌خواند.
+    alsoAccepted: [der Tablet-PC, der Tablet-Computer]
+
   - word: Mobiltelefon
+    class: noun
+    article: das
+    plural: Mobiltelefone
+    level: A2
+    meaning:
+      en: mobile phone (the formal word)
+      fa: تلفن همراه (واژهٔ رسمی)
+    definition: ein Telefon ohne Kabel, das man überall mitnehmen kann; im Alltag sagt man meistens Handy
+    example:
+      de: Bitte schalten Sie jetzt Ihr Mobiltelefon aus.
+      en: Please switch off your mobile phone now.
+      fa: لطفاً اکنون تلفن همراه خود را خاموش کنید.
+
   - word: SMS
+    class: noun
+    article: die
+    plural: SMS
+    level: A2
+    meaning:
+      en: text message
+      fa: پیامک
+    definition: eine kurze Nachricht, die man mit dem Handy schreibt und an eine Telefonnummer schickt
+    example:
+      de: Schick mir eine SMS, wenn du angekommen bist.
+      en: Send me a text when you've arrived.
+      fa: وقتی رسیدی، برایم پیامک بفرست.
+    alsoAccepted: [das SMS, die Kurznachricht, die Textnachricht]
+
   - word: Mailbox
+    class: noun
+    article: die
+    plural: Mailboxen
+    level: A2
+    meaning:
+      en: voicemail box, mailbox (on a mobile phone)
+      fa: پیغام‌گیر تلفن همراه
+    definition: dort kann ein Anrufer eine Nachricht sprechen, wenn man nicht ans Handy geht
+    example:
+      de: Er geht nicht ans Telefon, ich spreche ihm auf die Mailbox.
+      en: He isn't answering, so I'll leave him a voicemail.
+      fa: گوشی را برنمی‌دارد؛ برایش پیغام صوتی می‌گذارم.
+
   - word: chatten
+    class: verb
+    level: A2
+    meaning:
+      en: to chat (online)
+      fa: چت کردن
+    definition: im Internet kurze Nachrichten hin und her schreiben und sofort Antworten bekommen
+    example:
+      de: Abends chattet sie oft stundenlang mit ihren Freundinnen.
+      en: In the evenings she often chats with her friends for hours.
+      fa: شب‌ها اغلب ساعت‌ها با دوستانش چت می‌کند.
+
   - word: surfen
+    class: verb
+    level: A2
+    meaning:
+      en: to surf (the internet)
+      fa: وب‌گردی کردن
+    definition: im Internet von einer Seite zur anderen gehen und sich vieles ansehen
+    example:
+      de: In der Mittagspause surfe ich ein bisschen im Internet.
+      en: In my lunch break I surf the internet for a bit.
+      fa: در وقت ناهار کمی در اینترنت می‌گردم.
+
   - word: speichern
+    class: verb
+    level: A2
+    meaning:
+      en: to save (a file, a number)
+      fa: ذخیره کردن
+    definition: einen Text, ein Bild oder eine Nummer im Computer oder im Handy behalten, damit sie später noch da sind
+    example:
+      de: Vergiss nicht, die Datei zu speichern!
+      en: Don't forget to save the file!
+      fa: یادت نرود فایل را ذخیره کنی!
+    alsoAccepted: [abspeichern, sichern]
+
   - word: herunterladen
+    class: verb
+    level: A2
+    meaning:
+      en: to download
+      fa: دانلود کردن
+    definition: eine Datei aus dem Internet auf den eigenen Computer oder auf das Handy holen
+    example:
+      de: Die App kann man kostenlos herunterladen.
+      en: You can download the app for free.
+      fa: این برنامه را می‌شود رایگان دانلود کرد.
+    alsoAccepted: [downloaden]
+
   - word: online
+    class: adverb
+    level: A2
+    meaning:
+      en: online
+      fa: آنلاین، برخط
+    definition: im Internet, mit dem Internet verbunden
+    example:
+      de: Die Tickets kann man auch online kaufen.
+      en: You can also buy the tickets online.
+      fa: بلیت‌ها را آنلاین هم می‌شود خرید.
+
   - word: austauschen
+    class: verb
+    level: A2
+    meaning:
+      en: to exchange, to swap
+      fa: رد و بدل کردن، مبادله کردن
+    definition: einer anderen Person etwas geben und dafür etwas von ihr bekommen, zum Beispiel Telefonnummern oder Ideen
+    example:
+      de: Nach dem Kurs haben wir unsere Handynummern ausgetauscht.
+      en: After the course we exchanged mobile numbers.
+      fa: بعد از کلاس شماره‌هایمان را با هم رد و بدل کردیم.
+    alsoAccepted: [tauschen]
+
+review:
+  - reviewer: "an independent AI agent (two fresh reviewers: the whole sheet, then
+      the changed and disputed questions)"
+    date: 2026-11-28
+    questions:
+      w13hoxj1-meaning-en: ccae9b61
+      w13hoxj1-meaning-fa: e2d3f3c7
+      w13hoxj1-meaning-de: 539bd6dc
+      w13hoxj1-word-en: f502eca0
+      w13hoxj1-word-fa: 00dbe325
+      w13hoxj1-word-de: a7b145fc
+      w1oqi6uf-meaning-en: 1910045c
+      w1oqi6uf-meaning-fa: a2afcef6
+      w1oqi6uf-meaning-de: fb94e161
+      w1oqi6uf-word-en: a646ff10
+      w1oqi6uf-word-fa: d16a50b2
+      w1oqi6uf-word-de: 0d3765b7
+      w1caxrbg-meaning-en: 91b0bf08
+      w1caxrbg-meaning-fa: f9bdd315
+      w1caxrbg-meaning-de: e8767412
+      w1caxrbg-word-en: 256b2470
+      w1caxrbg-word-fa: 2985edb1
+      w1caxrbg-word-de: b406c3e7
+      w068hppu-meaning-en: 20dd2379
+      w068hppu-meaning-fa: 132c0048
+      w068hppu-meaning-de: 3221259b
+      w068hppu-word-en: f689f1db
+      w068hppu-word-fa: 08e69d68
+      w068hppu-word-de: 789c9a29
+      w0isuhue-meaning-en: a0d4c538
+      w0isuhue-meaning-fa: b8156087
+      w0isuhue-meaning-de: 9c7739b1
+      w0isuhue-word-en: f7d19098
+      w0isuhue-word-fa: 4614dbb0
+      w0isuhue-word-de: f5940424
+      w0g43jc0-meaning-en: 6d1a2fa7
+      w0g43jc0-meaning-fa: 56c08056
+      w0g43jc0-meaning-de: 499ddf46
+      w0g43jc0-word-en: 2c74f64a
+      w0g43jc0-word-fa: "49841709"
+      w0g43jc0-word-de: 04aaec05
+      w1uvz0l8-meaning-en: 4bf336bf
+      w1uvz0l8-meaning-fa: eba9541d
+      w1uvz0l8-meaning-de: c4928474
+      w1uvz0l8-word-en: f440fc31
+      w1uvz0l8-word-fa: cbac0683
+      w1uvz0l8-word-de: 9d6e5a9c
+      w0apn5xn-meaning-en: 7595dba8
+      w0apn5xn-meaning-fa: 73dd6822
+      w0apn5xn-meaning-de: 80d8fbd7
+      w0apn5xn-word-en: f2dda7ab
+      w0apn5xn-word-fa: ab092712
+      w0apn5xn-word-de: b51af752
+      w0f48vr9-meaning-en: d8d9c782
+      w0f48vr9-meaning-fa: 5af0c680
+      w0f48vr9-meaning-de: 8fe27f71
+      w0f48vr9-word-en: 9a43cfae
+      w0f48vr9-word-fa: b07560ec
+      w0f48vr9-word-de: cbdaaad4
+      w178lv0g-meaning-en: 487f670b
+      w178lv0g-meaning-fa: 147d55ed
+      w178lv0g-meaning-de: c84f941b
+      w178lv0g-word-en: "22036322"
+      w178lv0g-word-fa: 04ff3f04
+      w178lv0g-word-de: c15ec57b
+      w12t6sgo-meaning-en: "64684646"
+      w12t6sgo-meaning-fa: bce0ca8f
+      w12t6sgo-meaning-de: 8b68256c
+      w06zo6ns-meaning-en: f9f1f240
+      w06zo6ns-meaning-fa: d0aab4b1
+      w06zo6ns-meaning-de: 8da7dfb3
+      w06zo6ns-word-en: c8059509
+      w06zo6ns-word-fa: "6493e179"
+      w06zo6ns-word-de: 3051e2fd
+      w0wuolxp-meaning-en: "84005897"
+      w0wuolxp-meaning-fa: 370aa9b6
+      w0wuolxp-meaning-de: e8c8f28d
+      w108ovht-meaning-en: 7d99a473
+      w108ovht-meaning-fa: 5ffb1ae4
+      w108ovht-meaning-de: 9501be35
+      w108ovht-word-en: 192e3a08
+      w108ovht-word-fa: d6ec067a
+      w108ovht-word-de: c987a321
+      w1kqz3ip-meaning-en: fe78c755
+      w1kqz3ip-meaning-fa: fe278c61
+      w1kqz3ip-meaning-de: 7bfb15dd
+      w1kqz3ip-word-en: 18ffb3d9
+      w1kqz3ip-word-fa: "40826822"
+      w1kqz3ip-word-de: cd4205db
+      w1md6mpw-meaning-en: 458b1cee
+      w1md6mpw-meaning-fa: d7e429e7
+      w1md6mpw-meaning-de: 36fd3f26
+      w1md6mpw-word-en: 0a626f7e
+      w1md6mpw-word-fa: 9a252b6e
+      w1md6mpw-word-de: 3949ca55
+      w0dfj3dk-meaning-en: 39f3c4c5
+      w0dfj3dk-meaning-fa: 4791e3c0
+      w0dfj3dk-meaning-de: 4e964e93
+      w0l26z7x-meaning-en: 91ed136f
+      w0l26z7x-meaning-fa: 25a05ab0
+      w0l26z7x-meaning-de: 15b56975
+      w0l26z7x-word-en: 5c9c6187
+      w0l26z7x-word-fa: a505ca98
+      w0l26z7x-word-de: 0152555b
+      w1em5ci1-meaning-en: aba55adf
+      w1em5ci1-meaning-fa: a701923f
+      w1em5ci1-meaning-de: 0e697e3e
+      w1em5ci1-word-en: 0bf66b2d
+      w1em5ci1-word-fa: dc865f9c
+      w1em5ci1-word-de: 7a7862ad
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 9 questions changed by the alsoAccepted audit, then 6 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w12t6sgo-word-en: 9dfb2558
+      w12t6sgo-word-fa: 23b84412
+      w12t6sgo-word-de: 2a8d718e
+      w0wuolxp-word-en: 156e27e5
+      w0wuolxp-word-fa: 7aa0d84e
+      w0wuolxp-word-de: 756c96bb
+      w0dfj3dk-word-en: b9ff9162
+      w0dfj3dk-word-fa: a911ea97
+      w0dfj3dk-word-de: 97f3c65e

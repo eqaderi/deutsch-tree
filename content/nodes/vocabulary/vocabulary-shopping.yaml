@@ -1,38 +1,527 @@
 # Vocabulary theme of A1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-shopping
 kind: vocabulary
 level: A1
 chapter: a1-words-food-home
 order: 5
-status: coming-soon
+status: published
 title:
   en: "Shopping and money"
   fa: "خرید و پول"
   de: "Einkaufen und Geld"
+attemptSize: 15
 words:
+  # "einkaufen" (go shopping) and "kaufen" (buy) are close; neither is offered as a wrong meaning of the other.
   - word: einkaufen
+    class: verb
+    level: A1
+    meaning:
+      en: to go shopping, to do the shopping
+      fa: به خرید رفتن، خرید کردن
+    definition: in Geschäfte gehen und dort zum Beispiel Lebensmittel für die Woche holen
+    example:
+      de: Ich kaufe immer am Samstag ein.
+      en: I always do the shopping on Saturday.
+      fa: من همیشه شنبه‌ها خرید می‌کنم.
+    alsoAccepted: [einkaufen gehen, kaufen, besorgen, posten]
+    tooCloseTo: [kaufen]
+
   - word: kaufen
+    class: verb
+    level: A1
+    meaning:
+      en: to buy
+      fa: خریدن
+    definition: für Geld eine Sache bekommen
+    example:
+      de: Ich kaufe mir eine neue Jacke.
+      en: I'm buying myself a new jacket.
+      fa: برای خودم یک کاپشن نو می‌خرم.
+    alsoAccepted: [einkaufen, erwerben, besorgen]
+
   - word: verkaufen
+    class: verb
+    level: A1
+    meaning:
+      en: to sell
+      fa: فروختن
+    definition: eine Sache einer anderen Person geben und dafür Geld bekommen
+    example:
+      de: Wir verkaufen unser altes Auto.
+      en: We're selling our old car.
+      fa: ماشین قدیمی‌مان را می‌فروشیم.
+
   - word: Verkäufer
+    class: noun
+    article: der
+    plural: Verkäufer
+    level: A1
+    meaning:
+      en: salesperson, shop assistant
+      fa: فروشنده
+    definition: eine Person, die in einem Laden arbeitet und den Leuten Sachen verkauft
+    example:
+      de: Der Verkäufer ist sehr freundlich.
+      en: The shop assistant is very friendly.
+      fa: فروشنده خیلی خوش‌برخورد است.
+    alsoAccepted: [die Verkäuferin]
+
   - word: Kunde
+    class: noun
+    article: der
+    plural: Kunden
+    level: A1
+    meaning:
+      en: customer
+      fa: مشتری
+    definition: eine Person, die in einem Laden etwas kauft
+    example:
+      de: Im Laden warten viele Kunden.
+      en: Lots of customers are waiting in the shop.
+      fa: در مغازه مشتری‌های زیادی منتظرند.
+    alsoAccepted: [die Kundin, der Käufer, die Käuferin]
+
+  # "Geschäft" and "Laden" are both a shop; each is right when the other is asked for.
   - word: Geschäft
+    class: noun
+    article: das
+    plural: Geschäfte
+    level: A1
+    meaning:
+      en: shop, store
+      fa: فروشگاه، مغازه
+    definition: dort verkauft man Sachen, zum Beispiel Schuhe, Bücher oder Kleidung
+    example:
+      de: Das Geschäft öffnet um neun Uhr.
+      en: The shop opens at nine o'clock.
+      fa: فروشگاه ساعت نه باز می‌شود.
+    alsoAccepted: [der Laden, das Ladengeschäft]
+    tooCloseTo: [Laden]
+
   - word: Laden
+    class: noun
+    article: der
+    plural: Läden
+    level: A1
+    meaning:
+      en: shop
+      fa: مغازه
+    definition: ein Geschäft, in dem man etwas kaufen kann, zum Beispiel Brot oder Blumen
+    example:
+      de: Der kleine Laden an der Ecke hat auch am Sonntag auf.
+      en: The little shop on the corner is open on Sundays too.
+      fa: مغازهٔ کوچک سر نبش یکشنبه‌ها هم باز است.
+    alsoAccepted: [das Geschäft, das Ladengeschäft]
+
   - word: Kasse
+    class: noun
+    article: die
+    plural: Kassen
+    level: A1
+    meaning:
+      en: checkout, till
+      fa: صندوق (پرداخت)
+    definition: dort bezahlt man im Supermarkt
+    example:
+      de: Bitte zahlen Sie an der Kasse.
+      en: Please pay at the checkout.
+      fa: لطفاً پای صندوق پرداخت کنید.
+    alsoAccepted: [die Kassa]
+
   - word: Preis
+    class: noun
+    article: der
+    plural: Preise
+    level: A1
+    meaning:
+      en: price
+      fa: قیمت
+    definition: so viel Geld kostet eine Sache
+    example:
+      de: Der Preis steht auf dem Schild.
+      en: The price is on the label.
+      fa: قیمت روی برچسب نوشته شده است.
+
   - word: kosten
+    class: verb
+    level: A1
+    meaning:
+      en: to cost
+      fa: قیمت داشتن، هزینه داشتن
+    definition: einen Preis haben
+    example:
+      de: Was kostet das T-Shirt?
+      en: How much is the T-shirt?
+      fa: این تی‌شرت چند است؟
+
+  # "bezahlen" and "zahlen" both mean to pay; each is right when the other is asked for.
   - word: bezahlen
+    class: verb
+    level: A1
+    meaning:
+      en: to pay for
+      fa: پول (چیزی را) دادن
+    definition: Geld für eine Sache geben, die man kauft oder bekommt
+    example:
+      de: Wer bezahlt das Essen?
+      en: Who's paying for the meal?
+      fa: چه کسی پول غذا را می‌دهد؟
+    alsoAccepted: [zahlen]
+    tooCloseTo: [zahlen]
+
   - word: zahlen
+    class: verb
+    level: A1
+    meaning:
+      en: to pay
+      fa: پرداختن، پرداخت کردن
+    definition: Geld geben, zum Beispiel an der Kasse oder im Restaurant
+    example:
+      de: Zahlen, bitte!
+      en: The bill, please!
+      fa: صورت‌حساب، لطفاً!
+    alsoAccepted: [bezahlen]
+
   - word: Geld
+    class: noun
+    article: das
+    number: singular-only
+    level: A1
+    meaning:
+      en: money
+      fa: پول
+    definition: Münzen und Scheine; damit kauft man etwas
+    example:
+      de: Ich habe kein Geld dabei.
+      en: I don't have any money on me.
+      fa: پول همراهم نیست.
+    alsoAccepted: [das Bargeld]
+
   - word: Euro
+    class: noun
+    article: der
+    plural: Euros
+    level: A1
+    meaning:
+      en: euro
+      fa: یورو
+    definition: das Geld in Deutschland, Österreich und vielen anderen Ländern in Europa
+    example:
+      de: Das Buch kostet 12 Euro.
+      en: The book costs 12 euros.
+      fa: این کتاب ۱۲ یورو است.
+
   - word: Cent
+    class: noun
+    article: der
+    plural: Cents
+    level: A1
+    meaning:
+      en: cent
+      fa: سنت (پول)
+    definition: eine kleine Münze; hundert davon sind ein Euro
+    example:
+      de: Die Tüte kostet 20 Cent.
+      en: The bag costs 20 cents.
+      fa: کیسه ۲۰ سنت است.
+
+  # "billig" and "günstig" both say a thing costs little; each is right when the other is asked for.
   - word: billig
+    class: adjective
+    level: A1
+    meaning:
+      en: cheap
+      fa: ارزان
+    definition: so ist eine Sache, wenn sie wenig Geld kostet, manchmal auch nicht gut
+    example:
+      de: Die Schuhe sind billig, aber nicht gut.
+      en: The shoes are cheap, but not good.
+      fa: این کفش‌ها ارزان‌اند، ولی خوب نیستند.
+    alsoAccepted: [günstig, preiswert, preisgünstig]
+    tooCloseTo: [günstig]
+
   - word: teuer
+    class: adjective
+    level: A1
+    meaning:
+      en: expensive
+      fa: گران
+    definition: so ist eine Sache, wenn sie viel Geld kostet
+    example:
+      de: Das Restaurant ist schön, aber teuer.
+      en: The restaurant is nice, but expensive.
+      fa: رستوران قشنگ است، ولی گران.
+    alsoAccepted: [kostspielig]
+
   - word: günstig
+    class: adjective
+    level: A1
+    meaning:
+      en: good value, reasonably priced
+      fa: به‌صرفه، با قیمت مناسب
+    definition: für den Preis gut; nicht teuer
+    example:
+      de: Im Moment sind die Flüge sehr günstig.
+      en: Flights are very good value at the moment.
+      fa: این روزها قیمت پروازها خیلی مناسب است.
+    alsoAccepted: [billig, preiswert, preisgünstig]
+
   - word: Angebot
+    class: noun
+    article: das
+    plural: Angebote
+    level: A1
+    meaning:
+      en: special offer, offer
+      fa: پیشنهاد ویژه، حراج
+    definition: etwas, das im Geschäft für kurze Zeit weniger kostet als sonst
+    example:
+      de: Heute sind Äpfel im Angebot.
+      en: Apples are on special offer today.
+      fa: امروز سیب حراج است.
+    alsoAccepted: [das Sonderangebot]
+
   - word: Rechnung
+    class: noun
+    article: die
+    plural: Rechnungen
+    level: A1
+    meaning:
+      en: bill, invoice
+      fa: صورت‌حساب، فاکتور
+    definition: ein Papier, auf dem steht, wie viel man bezahlen muss
+    example:
+      de: Die Rechnung kommt mit der Post.
+      en: The bill comes by post.
+      fa: صورت‌حساب با پست می‌آید.
+
   - word: bar
+    class: adjective
+    level: A1
+    meaning:
+      en: in cash
+      fa: نقد، نقدی
+    definition: mit Münzen und Scheinen, nicht mit einer Karte
+    example:
+      de: Ich zahle bar.
+      en: I'll pay in cash.
+      fa: نقد پرداخت می‌کنم.
+    alsoAccepted: [in bar, mit Bargeld]
+
   - word: Kreditkarte
+    class: noun
+    article: die
+    plural: Kreditkarten
+    level: A1
+    meaning:
+      en: credit card
+      fa: کارت اعتباری
+    definition: eine Karte von der Bank; damit bezahlt man jetzt, und das Geld geht später vom Konto weg
+    example:
+      de: Nehmen Sie Kreditkarten?
+      en: Do you take credit cards?
+      fa: کارت اعتباری قبول می‌کنید؟
+
   - word: Konto
+    class: noun
+    article: das
+    plural: Konten
+    level: A1
+    meaning:
+      en: bank account
+      fa: حساب بانکی
+    definition: dort ist das Geld von einer Person bei der Bank
+    example:
+      de: Mein Gehalt kommt jeden Monat auf mein Konto.
+      en: My salary goes into my account every month.
+      fa: حقوقم هر ماه به حسابم واریز می‌شود.
+    alsoAccepted: [das Bankkonto, das Girokonto]
+
   - word: überweisen
+    class: verb
+    level: A1
+    meaning:
+      en: to transfer (money)
+      fa: واریز کردن، انتقال دادن (پول)
+    definition: Geld von einem Konto auf ein anderes Konto schicken
+    example:
+      de: Ich überweise die Miete immer am Monatsanfang.
+      en: I always transfer the rent at the start of the month.
+      fa: اجاره را همیشه اول ماه واریز می‌کنم.
+
   - word: Prospekt
+    class: noun
+    article: der
+    plural: Prospekte
+    level: A1
+    meaning:
+      en: brochure, leaflet
+      fa: بروشور، آگهی تبلیغاتی
+    definition: ein Heft oder ein Papier mit Bildern und Preisen, zum Beispiel vom Supermarkt
+    example:
+      de: Im Prospekt stehen die Angebote der Woche.
+      en: The week's special offers are in the brochure.
+      fa: پیشنهادهای ویژهٔ این هفته در بروشور آمده است.
+    alsoAccepted: [die Broschüre, das Faltblatt, der Flyer]
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; 150, then 32 questions)
+    date: 2026-11-28
+    questions:
+      w1vvqmyj-meaning-en: 47fc2971
+      w1vvqmyj-meaning-fa: 38b7c413
+      w1vvqmyj-meaning-de: 31f8651e
+      w0cuke5x-meaning-en: 19d3119f
+      w0cuke5x-meaning-fa: f005ac39
+      w0cuke5x-meaning-de: 25ffecb2
+      w0cuke5x-word-en: e9f87b75
+      w0cuke5x-word-fa: 0fe40b76
+      w0cuke5x-word-de: 471fa587
+      w1g1jcid-meaning-en: 786e164d
+      w1g1jcid-meaning-fa: 4a0ad561
+      w1g1jcid-meaning-de: ea238f67
+      w1g1jcid-word-en: 461a9c9d
+      w1g1jcid-word-fa: 1a775216
+      w1g1jcid-word-de: 6e9f7ed4
+      w14qu0tn-meaning-en: ee2d20cf
+      w14qu0tn-meaning-fa: 7a210595
+      w14qu0tn-meaning-de: 3584e56d
+      w14qu0tn-word-en: e5d3f4ef
+      w14qu0tn-word-fa: 89749a64
+      w14qu0tn-word-de: bc811dee
+      w0yn7k8b-meaning-en: 92004c03
+      w0yn7k8b-meaning-fa: 09acd946
+      w0yn7k8b-meaning-de: "12809408"
+      w0yn7k8b-word-en: 75616c6f
+      w0yn7k8b-word-fa: 8fd7cd6f
+      w0yn7k8b-word-de: 737a13e4
+      w1k5nzt7-meaning-en: bb6c44b8
+      w1k5nzt7-meaning-fa: ccbb1dea
+      w1k5nzt7-meaning-de: ad9f4748
+      w10d2hk2-meaning-en: dd74ba13
+      w10d2hk2-meaning-fa: 97fc358d
+      w10d2hk2-meaning-de: f9258e92
+      w10d2hk2-word-en: c805e904
+      w10d2hk2-word-fa: 58755d86
+      w10d2hk2-word-de: e4e92a98
+      w1u5chc9-meaning-en: 768988b0
+      w1u5chc9-meaning-fa: f013b4b4
+      w1u5chc9-meaning-de: 2690915e
+      w1u5chc9-word-en: 148ca973
+      w1u5chc9-word-fa: c8413a2e
+      w1u5chc9-word-de: 9c0703cd
+      w189tzi7-meaning-en: 90aa02d2
+      w189tzi7-meaning-fa: e33d273e
+      w189tzi7-meaning-de: a1413b5c
+      w189tzi7-word-en: 55377b8e
+      w189tzi7-word-fa: 4b772f80
+      w189tzi7-word-de: fbf708ab
+      w0vest4t-meaning-en: f1ea65f8
+      w0vest4t-meaning-fa: bc627ff6
+      w0vest4t-meaning-de: 349bf5e6
+      w0vest4t-word-en: c2093f05
+      w0vest4t-word-fa: d06ec105
+      w0vest4t-word-de: c4b76d40
+      w0o29y8k-meaning-en: df5749a3
+      w0o29y8k-meaning-fa: 0ad98ee6
+      w0o29y8k-meaning-de: d345efae
+      w0o29y8k-word-en: 7b32a96a
+      w0o29y8k-word-fa: ec997aa9
+      w0o29y8k-word-de: 6cedb033
+      w0zqai9b-meaning-en: 88b10743
+      w0zqai9b-meaning-fa: d7ec7782
+      w0zqai9b-meaning-de: fe3be2ad
+      w0zqai9b-word-en: a9c9cdf0
+      w0zqai9b-word-fa: 8dda446e
+      w0zqai9b-word-de: 6e61bef8
+      w1bmoo1n-meaning-en: 503d5a07
+      w1bmoo1n-meaning-fa: 97ecc4cb
+      w1bmoo1n-meaning-de: 706b5bd4
+      w0gj0377-meaning-en: f4106239
+      w0gj0377-meaning-fa: 1e04cdb6
+      w0gj0377-meaning-de: 1b27aa8f
+      w0gj0377-word-en: 7ad7ddbd
+      w0gj0377-word-fa: 6b40a4b8
+      w0gj0377-word-de: 22dfec6a
+      w1bjz3kx-meaning-en: e14024fa
+      w1bjz3kx-meaning-fa: a3556d51
+      w1bjz3kx-meaning-de: d47e84ad
+      w1bjz3kx-word-en: 27ebad35
+      w1bjz3kx-word-fa: 6097bb7b
+      w1bjz3kx-word-de: 9bc56032
+      w1vnm2x0-meaning-en: 9c6a9c3a
+      w1vnm2x0-meaning-fa: bd51affa
+      w1vnm2x0-meaning-de: bd36b21c
+      w1vnm2x0-word-en: d99ad5b1
+      w1vnm2x0-word-fa: d9015b74
+      w1vnm2x0-word-de: add859e1
+      w008y0ed-meaning-en: dd8718ae
+      w008y0ed-meaning-fa: c16840bc
+      w008y0ed-meaning-de: 87546e2c
+      w008y0ed-word-en: "7e673634"
+      w008y0ed-word-fa: 52d6f014
+      w008y0ed-word-de: 43cb8444
+      w0wiiqv2-meaning-en: aa6d80ac
+      w0wiiqv2-meaning-fa: 33f2ced7
+      w0wiiqv2-meaning-de: 42ae3626
+      w0wiiqv2-word-en: f7f7ffea
+      w0wiiqv2-word-fa: cf8eee6d
+      w0wiiqv2-word-de: 9e87afa4
+      w03j6c20-meaning-en: d9e20581
+      w03j6c20-meaning-fa: 9c377769
+      w03j6c20-meaning-de: 201da894
+      w03j6c20-word-en: a28857b0
+      w03j6c20-word-fa: 7f84c27b
+      w03j6c20-word-de: 61b047ae
+      w0ch0aq6-meaning-en: 015e227b
+      w0ch0aq6-meaning-fa: c7e7fafb
+      w0ch0aq6-meaning-de: 9d351487
+      w0ch0aq6-word-en: 2901f2b4
+      w0ch0aq6-word-fa: 092863fe
+      w0ch0aq6-word-de: 79237bea
+      w1grwckf-meaning-en: fb1f463f
+      w1grwckf-meaning-fa: 0554c876
+      w1grwckf-meaning-de: b2db2260
+      w1grwckf-word-en: 001a3fdf
+      w1grwckf-word-fa: e7645260
+      w1grwckf-word-de: 4860b4c3
+      w0qoxgsa-meaning-en: 0f498e62
+      w0qoxgsa-meaning-fa: 640f1f26
+      w0qoxgsa-meaning-de: c580b7a0
+      w0qoxgsa-word-en: 458573cb
+      w0qoxgsa-word-fa: 8edb3813
+      w0qoxgsa-word-de: f5f8a99b
+      w0gp4wxc-meaning-en: f40a6232
+      w0gp4wxc-meaning-fa: e4bd2fb3
+      w0gp4wxc-meaning-de: c2796546
+      w0gp4wxc-word-en: 82880fe5
+      w0gp4wxc-word-fa: c18cda26
+      w0gp4wxc-word-de: 8c47dda6
+      w0ey9x90-meaning-en: 7b2b31ed
+      w0ey9x90-meaning-fa: a0c7a852
+      w0ey9x90-meaning-de: 2949eee0
+      w0ey9x90-word-en: 2b3c8335
+      w0ey9x90-word-fa: d4dd3a54
+      w0ey9x90-word-de: c25751b4
+      w072ojb7-meaning-en: a93ab524
+      w072ojb7-meaning-fa: 9357ca8d
+      w072ojb7-meaning-de: 54ac28e1
+      w072ojb7-word-en: ef06281c
+      w072ojb7-word-fa: fac3fb2e
+      w072ojb7-word-de: becce990
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1vvqmyj-word-en: "96942896"
+      w1vvqmyj-word-fa: 90434d19
+      w1vvqmyj-word-de: 65c62c50
+      w1k5nzt7-word-en: 4ccf8565
+      w1k5nzt7-word-fa: 25aa7825
+      w1k5nzt7-word-de: 7bccac35
+      w1bmoo1n-word-en: fd2ef1e3
+      w1bmoo1n-word-fa: 1a4ca676
+      w1bmoo1n-word-de: f4358222

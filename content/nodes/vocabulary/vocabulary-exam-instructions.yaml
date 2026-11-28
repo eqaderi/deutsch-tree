@@ -1,39 +1,551 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-exam-instructions
 kind: vocabulary
 level: B1
 chapter: b1-words-learning
 order: 4
-status: coming-soon
+status: published
 title:
   en: "The language of exam tasks"
   fa: "زبانِ دستورهای امتحان"
   de: "Die Sprache der Prüfungsaufgaben"
+attemptSize: 15
 words:
   - word: Aufforderung
+    class: noun
+    article: die
+    plural: Aufforderungen
+    level: B1
+    meaning:
+      en: call, request (telling someone firmly to do something)
+      fa: درخواست قاطع (برای انجام کاری)
+    definition: eine deutliche Bitte an eine Person, etwas zu tun
+    example:
+      de: Er hat die Rechnung erst nach der dritten Aufforderung bezahlt.
+      en: He only paid the bill after the third request.
+      fa: او صورت‌حساب را تازه بعد از سومین درخواست پرداخت.
+    alsoAccepted: [die Anweisung]
+
   - word: Abschnitt
+    class: noun
+    article: der
+    plural: Abschnitte
+    level: B1
+    meaning:
+      en: section (a part of a text, shorter than a chapter)
+      fa: قسمتی از متن (کوتاه‌تر از یک فصل، اغلب با چند بند)
+    definition: ein Teil von einem Text, kürzer als ein Kapitel, oft mit mehreren Absätzen
+    example:
+      de: Lesen Sie zuerst den ersten Abschnitt.
+      en: First read the first section.
+      fa: اول قسمت نخست را بخوانید.
+
   - word: Zeile
+    class: noun
+    article: die
+    plural: Zeilen
+    level: B1
+    meaning:
+      en: line (of a text)
+      fa: سطر
+    definition: Wörter, die in einem Text nebeneinander stehen, vom linken bis zum rechten Rand
+    example:
+      de: Die Antwort steht in Zeile 12.
+      en: The answer is in line 12.
+      fa: پاسخ در سطر ۱۲ است.
+
   - word: Überschrift
+    class: noun
+    article: die
+    plural: Überschriften
+    level: B1
+    meaning:
+      en: heading, title (above a text)
+      fa: عنوان، تیتر (بالای یک متن)
+    definition: die Wörter, die groß über einem Text stehen und sagen, worum es geht
+    example:
+      de: Welche Überschrift passt zu welchem Text?
+      en: Which heading goes with which text?
+      fa: کدام عنوان به کدام متن می‌خورد؟
+    alsoAccepted: [der Titel]
+
+  # Abbildung and Grafik can both be a picture in a text.
   - word: Abbildung
+    class: noun
+    article: die
+    plural: Abbildungen
+    level: B1
+    meaning:
+      en: illustration, figure (a picture in a book or text)
+      fa: تصویر، شکل (در کتاب یا متن)
+    definition: ein Bild oder eine Zeichnung in einem Buch oder Text
+    example:
+      de: Beschreiben Sie die Abbildung auf Seite 5.
+      en: Describe the illustration on page 5.
+      fa: تصویر صفحهٔ ۵ را توصیف کنید.
+    alsoAccepted: [die Illustration, das Bild]
+    tooCloseTo: [Grafik]
+
   - word: Tabelle
+    class: noun
+    article: die
+    plural: Tabellen
+    level: B1
+    meaning:
+      en: table (of rows and columns)
+      fa: جدول
+    definition: Zahlen oder Wörter, die in Reihen und Spalten geordnet sind
+    example:
+      de: In der Tabelle sehen Sie die Preise für alle Kurse.
+      en: In the table you can see the prices of all the courses.
+      fa: در جدول قیمت همهٔ دوره‌ها را می‌بینید.
+
   - word: Grafik
+    class: noun
+    article: die
+    plural: Grafiken
+    level: B1
+    meaning:
+      en: chart, graph (a picture that shows numbers)
+      fa: نمودار (تصویری که عددها را نشان می‌دهد)
+    definition: ein Bild mit Linien, Balken oder Kreisen, das Zahlen zeigt
+    example:
+      de: Die Grafik zeigt, wie viele Menschen in Deutschland mit dem Fahrrad zur Arbeit fahren.
+      en: The chart shows how many people in Germany cycle to work.
+      fa: این نمودار نشان می‌دهد چند نفر در آلمان با دوچرخه سر کار می‌روند.
+    alsoAccepted: [das Diagramm, das Schaubild]
+    tooCloseTo: [Abbildung]
+
   - word: Textaufbau
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: structure of a text
+      fa: ساختار متن
+    definition: wie ein Text geordnet ist, also was am Anfang, in der Mitte und am Ende steht
+    example:
+      de: "Achten Sie auf den Textaufbau: Einleitung, Hauptteil und Schluss."
+      en: "Pay attention to the structure of the text: introduction, main part and conclusion."
+      fa: "به ساختار متن توجه کنید: مقدمه، بدنه و نتیجه‌گیری."
+    alsoAccepted: [die Textstruktur, der Aufbau, die Gliederung]
+
   - word: Einleitung
+    class: noun
+    article: die
+    plural: Einleitungen
+    level: B1
+    meaning:
+      en: introduction (the first part of a text or talk)
+      fa: مقدمه (بخش آغازین خود متن یا سخنرانی)
+    definition: der erste Teil von einem Text oder Vortrag, der sagt, worum es geht
+    example:
+      de: In der Einleitung nennen Sie das Thema.
+      en: In the introduction you name the topic.
+      fa: در مقدمه موضوع را بیان کنید.
+    alsoAccepted: [die Einführung]
+
   - word: Reihenfolge
+    class: noun
+    article: die
+    plural: Reihenfolgen
+    level: B1
+    meaning:
+      en: order, sequence
+      fa: ترتیب (اینکه چه چیزی اول و چه چیزی بعد می‌آید)
+    definition: wie Dinge nacheinander kommen, zuerst das eine, dann das andere
+    example:
+      de: Bringen Sie die Bilder in die richtige Reihenfolge.
+      en: Put the pictures in the right order.
+      fa: تصویرها را به ترتیب درست مرتب کنید.
+    alsoAccepted: [die Abfolge]
+
+  # ergänzen and einfügen can both be "to fill in a gap".
   - word: ergänzen
+    class: verb
+    level: B1
+    meaning:
+      en: to complete, to add (what is missing)
+      fa: کامل کردن، تکمیل کردن
+    definition: etwas vollständig machen, indem man schreibt, was noch fehlt
+    example:
+      de: Ergänzen Sie die Sätze.
+      en: Complete the sentences.
+      fa: جمله‌ها را کامل کنید.
+    alsoAccepted: [vervollständigen]
+    tooCloseTo: [einfügen]
+
   - word: zuordnen
+    class: verb
+    level: B1
+    meaning:
+      en: to match (each thing to the one it belongs to)
+      fa: جفت کردن (هر چیز با چیزی که به آن مربوط است)
+    definition: sagen, welche Sache zu welcher anderen gehört
+    example:
+      de: Ordnen Sie die Überschriften den Texten zu.
+      en: Match the headings to the texts.
+      fa: هر عنوان را به متن مربوطش وصل کنید.
+
   - word: einfügen
+    class: verb
+    level: B1
+    meaning:
+      en: to insert, to put in (into a gap); to paste
+      fa: گذاشتن، جا دادن (در جای خالی)؛ چسباندن (در رایانه)
+    definition: etwas in eine Lücke oder zwischen andere Dinge setzen
+    example:
+      de: Fügen Sie das passende Wort in die Lücke ein.
+      en: Insert the right word into the gap.
+      fa: واژهٔ مناسب را در جای خالی بگذارید.
+    alsoAccepted: [einsetzen]
+    tooCloseTo: [ergänzen]
+
   - word: auswählen
+    class: verb
+    level: B1
+    meaning:
+      en: to choose, to select
+      fa: انتخاب کردن، برگزیدن
+    definition: aus mehreren Dingen eines nehmen, das man haben möchte oder das passt
+    example:
+      de: Wählen Sie für jede Aufgabe die richtige Lösung aus.
+      en: Choose the right answer for each task.
+      fa: برای هر پرسش، پاسخ درست را انتخاب کنید.
+    alsoAccepted: [wählen, aussuchen]
+
   - word: zusammenfassen
+    class: verb
+    level: B1
+    meaning:
+      en: to summarize
+      fa: خلاصه کردن
+    definition: das Wichtigste von einem Text oder Gespräch kurz sagen oder schreiben
+    example:
+      de: Fassen Sie den Text in drei Sätzen zusammen.
+      en: Summarize the text in three sentences.
+      fa: متن را در سه جمله خلاصه کنید.
+
+  # Referat, Präsentation and Vortrag are all a talk in front of others.
   - word: Referat
+    class: noun
+    article: das
+    plural: Referate
+    level: B1
+    meaning:
+      en: paper (a talk on a topic that a pupil or student prepares for the class)
+      fa: گزارش تحقیقی کلاسی (که دانش‌آموز یا دانشجو جلوی کلاس می‌خواند)
+    definition: ein Text über ein Thema, den ein Schüler oder Student vorbereitet und vor der Klasse vorträgt
+    example:
+      de: Nächste Woche halte ich ein Referat über Solarenergie.
+      en: Next week I'm giving a presentation on solar energy.
+      fa: هفتهٔ آینده دربارهٔ انرژی خورشیدی ارائهٔ کلاسی دارم.
+    tooCloseTo: [Präsentation, Vortrag]
+
   - word: Präsentation
+    class: noun
+    article: die
+    plural: Präsentationen
+    level: B1
+    meaning:
+      en: presentation (often with slides)
+      fa: ارائه (اغلب با اسلاید)
+    definition: wenn man vor anderen Leuten etwas zeigt und erklärt, oft mit Bildern vom Computer
+    example:
+      de: Meine Präsentation dauert zehn Minuten.
+      en: My presentation lasts ten minutes.
+      fa: ارائه‌ام ده دقیقه طول می‌کشد.
+    tooCloseTo: [Referat, Vortrag]
+
   - word: präsentieren
+    class: verb
+    level: B1
+    meaning:
+      en: to present (show and explain in front of others)
+      fa: ارائه کردن، عرضه کردن
+    definition: etwas vor anderen Leuten zeigen und erklären
+    example:
+      de: Die Gruppe präsentiert ihre Ergebnisse vor der Klasse.
+      en: The group presents its results to the class.
+      fa: گروه نتایج کارش را جلوی کلاس ارائه می‌کند.
+    alsoAccepted: [vorstellen, vorführen]
+
   - word: Vortrag
+    class: noun
+    article: der
+    plural: Vorträge
+    level: B1
+    meaning:
+      en: lecture, talk (by an expert to an audience, for example in a museum)
+      fa: سخنرانی (یک کارشناس برای حاضران، مثلاً در موزه)
+    definition: wenn eine Person vor Publikum über ein Thema spricht und ihr Wissen weitergibt, zum Beispiel in einem Museum
+    example:
+      de: Heute Abend gibt es im Museum einen Vortrag über die Geschichte der Stadt.
+      en: This evening there is a talk at the museum about the history of the town.
+      fa: امشب در موزه سخنرانی‌ای دربارهٔ تاریخ شهر برگزار می‌شود.
+    tooCloseTo: [Referat, Präsentation]
+
   - word: Modul
+    class: noun
+    article: das
+    plural: Module
+    level: B1
+    meaning:
+      en: module (one part of a course or an exam)
+      fa: ماژول، واحد (یکی از قسمت‌های یک دوره یا امتحان)
+    definition: ein Teil von einem Kurs oder einer Prüfung, zum Beispiel Lesen oder Hören
+    example:
+      de: "Die Prüfung hat vier Module: Lesen, Hören, Schreiben und Sprechen."
+      en: "The exam has four modules: reading, listening, writing and speaking."
+      fa: "این امتحان چهار مهارت دارد: خواندن، شنیدن، نوشتن و صحبت کردن."
+
   - word: Hinweis
+    class: noun
+    article: der
+    plural: Hinweise
+    level: B1
+    meaning:
+      en: tip, hint (a short piece of help)
+      fa: نکته، راهنمایی
+    definition: eine kurze Information, die einem hilft oder auf etwas aufmerksam macht
+    example:
+      de: Bitte beachten Sie die Hinweise auf dem Aufgabenblatt.
+      en: Please note the tips on the task sheet.
+      fa: لطفاً به نکته‌های برگهٔ پرسش‌ها توجه کنید.
+    alsoAccepted: [der Tipp]
+
   - word: Angabe
-  - word: "vgl."
-  - word: "bzw."
-  - word: "etc."
+    class: noun
+    article: die
+    plural: Angaben
+    level: B1
+    meaning:
+      en: detail given (for example your name or date of birth on a form)
+      fa: مشخصات واردشده (مثلاً نام یا تاریخ تولد در فرم)
+    definition: eine Information, die man zum Beispiel in ein Formular schreibt, wie der Name oder das Datum
+    example:
+      de: Bitte prüfen Sie Ihre Angaben noch einmal.
+      en: Please check your details once more.
+      fa: لطفاً مشخصاتتان را یک بار دیگر بررسی کنید.
+
+  - word: vgl.
+    class: abbreviation
+    level: B1
+    meaning:
+      en: cf., compare (pointing to another place)
+      fa: مقایسه کنید، نگاه کنید به (به‌صورت کوتاه‌نوشت)
+    definition: kurz für „vergleiche“, wenn man auf eine andere Stelle zeigt
+    example:
+      de: Die Zahl der Radfahrer ist gestiegen (vgl. Tabelle 2).
+      en: The number of cyclists has risen (cf. table 2).
+      fa: شمار دوچرخه‌سواران بالا رفته است (نگاه کنید به جدول ۲).
+    alsoAccepted: [vergleiche]
+
+  - word: bzw.
+    class: abbreviation
+    level: B1
+    meaning:
+      en: respectively; or (to be more exact)
+      fa: به ترتیب؛ یا (به بیان دقیق‌تر)
+    definition: kurz für „beziehungsweise“, für zwei Dinge in der gleichen Reihenfolge oder für „oder“
+    example:
+      de: Die Kurse kosten 80 bzw. 120 Euro.
+      en: The courses cost 80 and 120 euros respectively.
+      fa: این دوره‌ها به ترتیب ۸۰ و ۱۲۰ یورو قیمت دارند.
+    alsoAccepted: [beziehungsweise]
+
+  - word: etc.
+    class: abbreviation
+    level: B1
+    meaning:
+      en: etc., et cetera
+      fa: و غیره، و جز آن
+    definition: kurz für „et cetera“, wenn es noch mehr davon gibt
+    example:
+      de: Im Kurs lernen wir Grammatik, Wörter, Aussprache etc.
+      en: In the course we learn grammar, words, pronunciation, etc.
+      fa: در کلاس دستور زبان، واژه، تلفظ و غیره یاد می‌گیریم.
+    alsoAccepted: [usw., und so weiter, et cetera]
+
   - word: folgend
+    class: adjective
+    level: B1
+    meaning:
+      en: following
+      fa: زیر (صفت، مثلاً در «پرسش‌های زیر»)
+    definition: im Text gleich danach stehend, zum Beispiel die Fragen unter einer Aufgabe
+    example:
+      de: Beantworten Sie die folgenden Fragen.
+      en: Answer the following questions.
+      fa: به پرسش‌های زیر پاسخ دهید.
+    alsoAccepted: [nachfolgend, nachstehend]
+
+review:
+  - reviewer: "independent AI agents (four fresh Claude Opus 5.5 subagents, review
+      sheet only: all 156 questions, then 67, 31 and 11 changed or disputed
+      ones; not people)"
+    date: 2026-11-28
+    questions:
+      w0jnfkkd-meaning-fa: ee0625c6
+      w0485o9z-meaning-en: "07483221"
+      w0485o9z-meaning-fa: 05482c09
+      w0485o9z-meaning-de: ee8dd812
+      w0485o9z-word-en: 90c36823
+      w0485o9z-word-fa: d0f28294
+      w0485o9z-word-de: 8cf5eb4e
+      w0kvctgk-meaning-en: "13752992"
+      w0kvctgk-meaning-fa: 38892e8f
+      w0kvctgk-meaning-de: 28b72337
+      w0kvctgk-word-en: 1f5e0dd7
+      w0kvctgk-word-fa: 91bda90c
+      w0kvctgk-word-de: 87d4f3e9
+      w1yxzc46-meaning-fa: af56d69d
+      w1yxzc46-word-en: 9bc767fc
+      w1yxzc46-word-fa: 00e502c6
+      w1yxzc46-word-de: ad261838
+      w096p9us-meaning-en: e02bac6f
+      w096p9us-meaning-fa: 0d732dd1
+      w096p9us-meaning-de: dc49a78e
+      w096p9us-word-en: 05c872c1
+      w096p9us-word-fa: "79472280"
+      w096p9us-word-de: 4159b610
+      w15pqo5l-meaning-en: c67223b0
+      w15pqo5l-meaning-fa: 4d31f876
+      w15pqo5l-meaning-de: 7bf8d793
+      w15pqo5l-word-en: e9506117
+      w15pqo5l-word-fa: 8f29ed04
+      w15pqo5l-word-de: 464d996a
+      w17wwk9q-meaning-en: 09b12fc3
+      w17wwk9q-meaning-fa: 962abad9
+      w17wwk9q-meaning-de: ea3770a9
+      w17wwk9q-word-en: 086b552d
+      w17wwk9q-word-fa: 0321bab7
+      w17wwk9q-word-de: dd7c16b9
+      w0n1j4gk-meaning-en: 74d0a407
+      w0n1j4gk-meaning-fa: 543fa084
+      w0n1j4gk-meaning-de: 36229cf8
+      w0n1j4gk-word-en: 4673f1e5
+      w0n1j4gk-word-fa: 9652e04d
+      w0n1j4gk-word-de: 803945f0
+      w1tclosj-meaning-en: 48ab1593
+      w1tclosj-meaning-fa: 6b46868c
+      w1tclosj-meaning-de: 0d2d5894
+      w1tclosj-word-en: c9c3e702
+      w1tclosj-word-fa: 387390cd
+      w1tclosj-word-de: "01765068"
+      w12kc1gr-meaning-en: e368f195
+      w12kc1gr-meaning-fa: d75e085d
+      w12kc1gr-meaning-de: "95413544"
+      w12kc1gr-word-en: ee01cd67
+      w12kc1gr-word-fa: f9e76731
+      w12kc1gr-word-de: 3c414c8a
+      w10re4nh-meaning-en: 51d75cb2
+      w10re4nh-meaning-fa: 0e710f0a
+      w10re4nh-meaning-de: cdbe658f
+      w10re4nh-word-en: "83277651"
+      w10re4nh-word-fa: b0610228
+      w10re4nh-word-de: e21f9788
+      w1ik5upj-meaning-en: "694e5539"
+      w1ik5upj-meaning-fa: "500e4573"
+      w1ik5upj-meaning-de: 97ae1ba0
+      w1ik5upj-word-en: cef84c48
+      w1ik5upj-word-fa: bac18f9b
+      w1ik5upj-word-de: 18011aee
+      w1exg672-meaning-en: dacfa957
+      w1exg672-meaning-fa: 8853926f
+      w1exg672-meaning-de: ddecffb4
+      w1exg672-word-en: 93059c22
+      w1exg672-word-fa: 1843dae7
+      w1exg672-word-de: 6dae7486
+      w053uc8t-meaning-en: 45ec4f2c
+      w053uc8t-meaning-fa: bab1aa47
+      w053uc8t-meaning-de: 29de3fd8
+      w053uc8t-word-en: 481f9717
+      w053uc8t-word-fa: f033b010
+      w053uc8t-word-de: 50030dee
+      w1qp11zk-meaning-en: aa3f7f13
+      w1qp11zk-meaning-fa: caa7dbed
+      w1qp11zk-meaning-de: 487d81a7
+      w1qp11zk-word-en: 6c831fdd
+      w1qp11zk-word-fa: 5a03c847
+      w1qp11zk-word-de: 63a3de9a
+      w0coagu3-meaning-en: e724572d
+      w0coagu3-meaning-fa: f77c73b1
+      w0coagu3-meaning-de: d32d5690
+      w0coagu3-word-en: bccca77d
+      w0coagu3-word-fa: 32c79963
+      w0coagu3-word-de: 76bde5c9
+      w0e9pvki-meaning-en: 9b57bed8
+      w0e9pvki-meaning-fa: c1aef25c
+      w0e9pvki-meaning-de: 9ad0c0ab
+      w0e9pvki-word-en: eb532745
+      w0e9pvki-word-fa: a51ef1f3
+      w0e9pvki-word-de: f2e20756
+      w00oukys-meaning-en: 0f64e6c3
+      w00oukys-meaning-fa: cd23710a
+      w00oukys-meaning-de: e808f4bb
+      w00oukys-word-en: 95ecb2b1
+      w00oukys-word-fa: 452a22c5
+      w00oukys-word-de: 00951b53
+      w04ciu1u-meaning-en: "70387283"
+      w04ciu1u-meaning-fa: fd3d5fab
+      w04ciu1u-meaning-de: 056c7d21
+      w04ciu1u-word-en: befd5063
+      w04ciu1u-word-fa: 7761786d
+      w04ciu1u-word-de: 431f42a4
+      w1v36ya2-meaning-en: d6b221d6
+      w1v36ya2-meaning-fa: 9ff01f1e
+      w1v36ya2-meaning-de: 025937ca
+      w1v36ya2-word-en: c6b9a641
+      w1v36ya2-word-fa: 302d44c6
+      w1v36ya2-word-de: b8a63ef3
+      w18orjvn-meaning-en: e9cecbde
+      w18orjvn-meaning-fa: 6ac1e3ce
+      w18orjvn-meaning-de: 81bbc06a
+      w18orjvn-word-en: fe77fc27
+      w18orjvn-word-fa: dc596197
+      w18orjvn-word-de: 42a1cf04
+      w1ywgfzc-meaning-fa: 007fd19d
+      w1ywgfzc-word-en: 95c8e993
+      w1ywgfzc-word-fa: 03b72b9e
+      w1ywgfzc-word-de: f7114ff1
+      w1jhfhgx-meaning-en: 1db25ce3
+      w1jhfhgx-meaning-fa: 4100916f
+      w1jhfhgx-meaning-de: cc902584
+      w1jhfhgx-word-en: 9732ba15
+      w1jhfhgx-word-fa: f6de8df1
+      w1jhfhgx-word-de: 8dd6f378
+      w1jylqyx-meaning-fa: 886c1852
+      w1jylqyx-word-en: "2536e759"
+      w1jylqyx-word-fa: c86e4224
+      w1jylqyx-word-de: 8783a05d
+      w12yocez-meaning-en: cd6c0978
+      w12yocez-meaning-fa: 276d3fab
+      w12yocez-meaning-de: 0cc39c53
+      w12yocez-word-en: 36ba7d34
+      w12yocez-word-fa: e4fb8a43
+      w12yocez-word-de: 42f0eaff
+      w1sem3yf-meaning-en: 3f2d3e1d
+      w1sem3yf-meaning-fa: 8e682aa6
+      w1sem3yf-meaning-de: 7763a7cf
+      w1sem3yf-word-en: 49be2a63
+      w1sem3yf-word-fa: 3bbd993e
+      w1sem3yf-word-de: a8cf0198
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w0jnfkkd-meaning-en: 50ac7e43
+      w0jnfkkd-meaning-de: 5ea21d39
+      w0jnfkkd-word-en: 5e2bd904
+      w0jnfkkd-word-fa: 355965ff
+      w0jnfkkd-word-de: e82555f5
+      w1yxzc46-meaning-en: 6c1446be
+      w1yxzc46-meaning-de: b8950bf3
+      w1ywgfzc-meaning-en: 95f37f05
+      w1ywgfzc-meaning-de: d4e91594
+      w1jylqyx-meaning-en: a2bcb579
+      w1jylqyx-meaning-de: 8e91cf7c

@@ -1,38 +1,513 @@
 # Vocabulary theme of A1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-sizes-amounts
 kind: vocabulary
 level: A1
 chapter: a1-words-food-home
 order: 6
-status: coming-soon
+status: published
 title:
   en: "Sizes, weights and amounts"
   fa: "اندازه، وزن و مقدار"
   de: "Größen, Gewichte und Mengen"
+attemptSize: 15
 words:
   - word: Gramm
+    class: noun
+    article: das
+    plural: Gramme
+    level: A1
+    meaning:
+      en: gram
+      fa: گرم (وزن)
+    definition: ein ganz kleines Gewicht; tausend davon sind ein Kilo
+    example:
+      de: Ich brauche 200 Gramm Käse.
+      en: I need 200 grams of cheese.
+      fa: ۲۰۰ گرم پنیر لازم دارم.
+    alsoAccepted: [der Gramm]
+
   - word: Kilogramm
+    class: noun
+    article: das
+    plural: Kilogramme
+    level: A1
+    meaning:
+      en: kilogram
+      fa: کیلوگرم
+    definition: tausend Gramm
+    example:
+      de: Ein Kilogramm Tomaten kostet drei Euro.
+      en: A kilogram of tomatoes costs three euros.
+      fa: یک کیلو گوجه‌فرنگی سه یورو است.
+    alsoAccepted: [das Kilo, der Kilogramm]
+
   - word: Pfund
+    class: noun
+    article: das
+    plural: Pfunde
+    level: A1
+    meaning:
+      en: pound (half a kilo)
+      fa: نیم کیلو
+    definition: ein halbes Kilo, also fünfhundert Gramm
+    example:
+      de: Ein Pfund Hackfleisch, bitte.
+      en: A pound of mince, please.
+      fa: نیم کیلو گوشت چرخ‌کرده، لطفاً.
+
   - word: Liter
+    class: noun
+    article: der
+    plural: Liter
+    level: A1
+    meaning:
+      en: litre
+      fa: لیتر
+    definition: damit misst man, wie viel Milch oder Wasser es ist
+    example:
+      de: Ich trinke jeden Tag zwei Liter Wasser.
+      en: I drink two litres of water every day.
+      fa: هر روز دو لیتر آب می‌نوشم.
+    alsoAccepted: [das Liter]
+
   - word: Meter
+    class: noun
+    article: der
+    plural: Meter
+    level: A1
+    meaning:
+      en: metre
+      fa: متر
+    definition: hundert Zentimeter
+    example:
+      de: Das Zimmer ist vier Meter lang.
+      en: The room is four metres long.
+      fa: اتاق چهار متر طول دارد.
+    alsoAccepted: [das Meter]
+
   - word: Zentimeter
+    class: noun
+    article: der
+    plural: Zentimeter
+    level: A1
+    meaning:
+      en: centimetre
+      fa: سانتی‌متر
+    definition: ein ganz kleines Stück von einem Meter; hundert davon sind ein Meter
+    example:
+      de: Das Baby ist 50 Zentimeter groß.
+      en: The baby is 50 centimetres long.
+      fa: نوزاد ۵۰ سانتی‌متر قد دارد.
+    alsoAccepted: [das Zentimeter]
+
   - word: Kilometer
+    class: noun
+    article: der
+    plural: Kilometer
+    level: A1
+    meaning:
+      en: kilometre
+      fa: کیلومتر
+    definition: tausend Meter
+    example:
+      de: Bis zum Bahnhof sind es zwei Kilometer.
+      en: It's two kilometres to the station.
+      fa: تا ایستگاه قطار دو کیلومتر راه است.
+
   - word: Quadratmeter
+    class: noun
+    article: der
+    plural: Quadratmeter
+    level: A1
+    meaning:
+      en: square metre
+      fa: متر مربع
+    definition: ein Quadrat, einen Meter lang und einen Meter breit; damit misst man Wohnungen
+    example:
+      de: Die Wohnung hat 70 Quadratmeter.
+      en: The flat is 70 square metres.
+      fa: این آپارتمان ۷۰ متر مربع است.
+    alsoAccepted: [das Quadratmeter]
+
   - word: Gewicht
+    class: noun
+    article: das
+    plural: Gewichte
+    level: A1
+    meaning:
+      en: weight
+      fa: وزن
+    definition: wie schwer eine Sache oder eine Person ist, zum Beispiel in Kilo
+    example:
+      de: Das Gewicht steht auf der Packung.
+      en: The weight is on the packet.
+      fa: وزن روی بسته نوشته شده است.
+
   - word: Größe
+    class: noun
+    article: die
+    plural: Größen
+    level: A1
+    meaning:
+      en: size; height
+      fa: اندازه، سایز؛ قد
+    definition: wie groß eine Sache oder eine Person ist, zum Beispiel bei Kleidung oder Schuhen
+    example:
+      de: Haben Sie die Hose auch in Größe 40?
+      en: Do you have the trousers in size 40 too?
+      fa: این شلوار را در سایز ۴۰ هم دارید؟
+
   - word: groß
+    class: adjective
+    level: A1
+    meaning:
+      en: big, large
+      fa: بزرگ
+    definition: nicht klein, zum Beispiel ein Elefant
+    example:
+      de: Unsere Küche ist groß und hell.
+      en: Our kitchen is big and bright.
+      fa: آشپزخانهٔ ما بزرگ و روشن است.
+
   - word: klein
+    class: adjective
+    level: A1
+    meaning:
+      en: small, little
+      fa: کوچک
+    definition: nicht groß, zum Beispiel eine Maus
+    example:
+      de: Ich wohne in einer kleinen Wohnung.
+      en: I live in a small flat.
+      fa: من در آپارتمان کوچکی زندگی می‌کنم.
+
   - word: lang
+    class: adjective
+    level: A1
+    meaning:
+      en: long
+      fa: دراز، طولانی
+    definition: nicht kurz, zum Beispiel ein Fluss oder ein Weg von hundert Kilometern
+    example:
+      de: Sie hat lange Haare.
+      en: She has long hair.
+      fa: او موهای بلندی دارد.
+
   - word: kurz
+    class: adjective
+    level: A1
+    meaning:
+      en: short
+      fa: کوتاه
+    definition: nicht lang, zum Beispiel eine Pause von fünf Minuten
+    example:
+      de: Der Weg zur Schule ist kurz.
+      en: The way to school is short.
+      fa: راه مدرسه کوتاه است.
+
   - word: breit
+    class: adjective
+    level: A1
+    meaning:
+      en: wide, broad
+      fa: پهن، عریض
+    definition: von einer Seite bis zur anderen Seite groß, zum Beispiel eine Straße mit viel Platz für Autos
+    example:
+      de: Die Straße ist hier sehr breit.
+      en: The road is very wide here.
+      fa: خیابان اینجا خیلی پهن است.
+
   - word: hoch
+    class: adjective
+    level: A1
+    meaning:
+      en: high, tall (a building, a mountain)
+      fa: بلند، مرتفع
+    definition: weit nach oben, zum Beispiel ein Berg oder ein Turm
+    example:
+      de: Der Berg ist fast 3000 Meter hoch.
+      en: The mountain is almost 3,000 metres high.
+      fa: این کوه نزدیک به ۳۰۰۰ متر ارتفاع دارد.
+
   - word: schwer
+    class: adjective
+    level: A1
+    meaning:
+      en: heavy; difficult
+      fa: سنگین؛ سخت
+    definition: mit viel Gewicht, man kann es kaum tragen; oder nicht einfach
+    example:
+      de: Der Koffer ist sehr schwer.
+      en: The suitcase is very heavy.
+      fa: چمدان خیلی سنگین است.
+    alsoAccepted: [schwierig]
+
   - word: leicht
+    class: adjective
+    level: A1
+    meaning:
+      en: light (not heavy); easy
+      fa: سبک؛ آسان
+    definition: mit wenig Gewicht, man kann es gut tragen; oder einfach
+    example:
+      de: Die Tasche ist ganz leicht.
+      en: The bag is really light.
+      fa: کیف خیلی سبک است.
+    alsoAccepted: [einfach]
+
   - word: viel
+    class: pronoun
+    level: A1
+    meaning:
+      en: much, a lot (of)
+      fa: زیاد، مقدار زیادی
+    definition: eine große Menge, nicht wenig
+    example:
+      de: Er trinkt viel Kaffee.
+      en: He drinks a lot of coffee.
+      fa: او قهوهٔ زیادی می‌نوشد.
+    alsoAccepted: [viele, eine Menge, sehr viel]
+
+  # "wenig" (not much) and "bisschen" (a little) are close; neither is offered as a wrong meaning of the other.
   - word: wenig
+    class: pronoun
+    level: A1
+    meaning:
+      en: little, not much
+      fa: کم، نه چندان زیاد
+    definition: nicht viel, oft weniger, als man braucht
+    example:
+      de: Ich habe heute wenig Zeit.
+      en: I have little time today.
+      fa: امروز وقت کمی دارم.
+    alsoAccepted: [wenige, nicht viel]
+    tooCloseTo: [bisschen]
+
   - word: mehr
+    class: adverb
+    level: A1
+    meaning:
+      en: more
+      fa: بیشتر
+    definition: eine größere Menge als vorher oder als bei einer anderen Sache
+    example:
+      de: Möchtest du noch mehr Suppe?
+      en: Would you like some more soup?
+      fa: باز هم سوپ می‌خواهی؟
+
   - word: bisschen
+    class: adverb
+    level: A1
+    meaning:
+      en: a little, a bit
+      fa: کمی، اندکی
+    definition: eine kleine Menge, aber nicht nichts, zum Beispiel etwas Salz in der Suppe
+    example:
+      de: Ich spreche ein bisschen Deutsch.
+      en: I speak a little German.
+      fa: کمی آلمانی صحبت می‌کنم.
+    alsoAccepted: [ein bisschen, ein wenig, etwas]
+
+  # The scope list gives "das/der": "der Teil" is a part of a whole, "das Teil" also a single piece.
   - word: Teil
+    class: noun
+    article: der
+    plural: Teile
+    level: A1
+    meaning:
+      en: part
+      fa: بخش، قسمت
+    definition: ein Stück von einer Sache, aber nicht alles
+    example:
+      de: Ein Teil von der Pizza ist noch da.
+      en: Part of the pizza is still there.
+      fa: بخشی از پیتزا هنوز مانده است.
+    alsoAccepted: [das Teil, das Stück]
+
   - word: meiste
+    class: adjective
+    level: A1
+    meaning:
+      en: most
+      fa: بیشترین، اکثر
+    definition: mehr als die Hälfte; die größte Zahl oder Menge
+    example:
+      de: Die meisten Kinder in der Klasse sprechen zwei Sprachen.
+      en: Most of the children in the class speak two languages.
+      fa: بیشتر بچه‌های کلاس دو زبان صحبت می‌کنند.
+    alsoAccepted: [die meisten, meisten, das meiste, der meiste, am meisten, meist]
+
   - word: wie viel
+    class: phrase
+    level: A1
+    meaning:
+      en: how much, how many
+      fa: چقدر، چند تا
+    definition: damit fragt man nach einer Zahl oder einer Menge
+    example:
+      de: Wie viel Zucker nimmst du in den Tee?
+      en: How much sugar do you take in your tea?
+      fa: چقدر شکر در چایت می‌ریزی؟
+    alsoAccepted: [wie viele]
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; 150, then 17 questions)
+    date: 2026-11-28
+    questions:
+      w1vv429f-meaning-en: 63755df7
+      w1vv429f-meaning-fa: b84d734a
+      w1vv429f-meaning-de: 5e382d6b
+      w1vv429f-word-en: e025fde7
+      w1vv429f-word-fa: 6fd845b6
+      w1vv429f-word-de: 481b428c
+      w1j52x0x-meaning-en: 43b07177
+      w1j52x0x-meaning-fa: c44f0882
+      w1j52x0x-meaning-de: fa8a318b
+      w1j52x0x-word-en: 54a120ca
+      w1j52x0x-word-fa: 7f82effc
+      w1j52x0x-word-de: 36d366eb
+      w07kfsz6-meaning-en: 2aa230bd
+      w07kfsz6-meaning-fa: c24f3aa9
+      w07kfsz6-meaning-de: 2f3108ff
+      w07kfsz6-word-en: 3670f620
+      w07kfsz6-word-fa: cb03845a
+      w07kfsz6-word-de: c1a98aa8
+      w06wgswz-meaning-en: 2b76a775
+      w06wgswz-meaning-fa: b7199e3d
+      w06wgswz-meaning-de: 73d7269a
+      w06wgswz-word-en: 388f8cce
+      w06wgswz-word-fa: 6c355b11
+      w06wgswz-word-de: 34ec3cd4
+      w13yoxog-meaning-en: 28930b57
+      w13yoxog-meaning-fa: fad38918
+      w13yoxog-meaning-de: 40cc765b
+      w13yoxog-word-en: e27ec193
+      w13yoxog-word-fa: a53bb3d5
+      w13yoxog-word-de: 0a232cd4
+      w17rr7zl-meaning-en: eba291ab
+      w17rr7zl-meaning-fa: 73f198e5
+      w17rr7zl-meaning-de: 38c46c3c
+      w17rr7zl-word-en: a1996387
+      w17rr7zl-word-fa: 8124ae35
+      w17rr7zl-word-de: 57e10a1d
+      w03tnrmp-meaning-en: afb89c09
+      w03tnrmp-meaning-fa: 3bba9a90
+      w03tnrmp-meaning-de: 886b0947
+      w03tnrmp-word-en: 7f47dd83
+      w03tnrmp-word-fa: 90dc1357
+      w03tnrmp-word-de: 227e7a36
+      w0sgpgcd-meaning-en: a814a5ed
+      w0sgpgcd-meaning-fa: 3ed45c5d
+      w0sgpgcd-meaning-de: a09e6ddc
+      w0sgpgcd-word-en: 2d7d333a
+      w0sgpgcd-word-fa: 58fab576
+      w0sgpgcd-word-de: cbed5a19
+      w1feexvu-meaning-en: 40ee81d2
+      w1feexvu-meaning-fa: b631c935
+      w1feexvu-meaning-de: d4b4e098
+      w1feexvu-word-en: 2387f8c2
+      w1feexvu-word-fa: 3857cd9d
+      w1feexvu-word-de: c747c922
+      w0psixri-meaning-en: cf38ca8d
+      w0psixri-meaning-fa: 3e491d56
+      w0psixri-meaning-de: ae8d66f6
+      w0psixri-word-en: 35225a16
+      w0psixri-word-fa: abdaffc4
+      w0psixri-word-de: 006a6829
+      w0kxlfdn-meaning-en: 65f4c0c0
+      w0kxlfdn-meaning-fa: dc4f6667
+      w0kxlfdn-meaning-de: cca9b912
+      w0kxlfdn-word-en: b1f618c5
+      w0kxlfdn-word-fa: fe921f8b
+      w0kxlfdn-word-de: 6ae21197
+      w1oeeq36-meaning-en: e17d35db
+      w1oeeq36-meaning-fa: f74b95a2
+      w1oeeq36-meaning-de: 758e5fc8
+      w1oeeq36-word-en: 0d54a58b
+      w1oeeq36-word-fa: "68043522"
+      w1oeeq36-word-de: 5a76f1ee
+      w0o3ci5l-meaning-en: c83ff50d
+      w0o3ci5l-meaning-fa: 1b939572
+      w0o3ci5l-meaning-de: e4acb584
+      w0o3ci5l-word-en: 1a5310f3
+      w0o3ci5l-word-fa: 1d942b74
+      w0o3ci5l-word-de: a5435f32
+      w09q2l2j-meaning-en: d59674c5
+      w09q2l2j-meaning-fa: 65f88fd1
+      w09q2l2j-meaning-de: 3b37ab35
+      w09q2l2j-word-en: 31d888e2
+      w09q2l2j-word-fa: 7e90a092
+      w09q2l2j-word-de: da499986
+      w0qbtm99-meaning-en: b92b9d99
+      w0qbtm99-meaning-fa: bc9f3483
+      w0qbtm99-meaning-de: d0c36678
+      w0qbtm99-word-en: 37502d95
+      w0qbtm99-word-fa: 22319faa
+      w0qbtm99-word-de: c7d59007
+      w0rbv8i9-meaning-en: adc039ed
+      w0rbv8i9-meaning-fa: a6e9bf9f
+      w0rbv8i9-meaning-de: ba714f1e
+      w0rbv8i9-word-en: 9d053b8d
+      w0rbv8i9-word-fa: edb35730
+      w0rbv8i9-word-de: aa216b36
+      w1uaqeeq-meaning-en: 027702ed
+      w1uaqeeq-meaning-fa: "61003714"
+      w1uaqeeq-meaning-de: 33365da8
+      w1uaqeeq-word-en: d0d4b31d
+      w1uaqeeq-word-fa: 380be53e
+      w1uaqeeq-word-de: 6b0ef0dc
+      w10gotod-meaning-en: f11afc09
+      w10gotod-meaning-fa: ce16fd39
+      w10gotod-meaning-de: 55eefa2f
+      w10gotod-word-en: 1427a2ad
+      w10gotod-word-fa: 52b5325d
+      w10gotod-word-de: 68b8e145
+      w1hkx9ad-meaning-en: "09069e96"
+      w1hkx9ad-meaning-fa: "93964338"
+      w1hkx9ad-meaning-de: 42b15571
+      w1hkx9ad-word-en: 6f8c1ab9
+      w1hkx9ad-word-fa: b4805e7f
+      w1hkx9ad-word-de: 79985b60
+      w0d9xb21-meaning-en: da7e729b
+      w0d9xb21-meaning-fa: bdaff30f
+      w0d9xb21-meaning-de: 34cbbbb1
+      w0d9xb21-word-en: b932d05b
+      w0d9xb21-word-fa: 69a0f090
+      w0d9xb21-word-de: ee70ba8e
+      w1gd36oy-meaning-en: 513de4cd
+      w1gd36oy-meaning-fa: e8aa6642
+      w1gd36oy-meaning-de: 7563b4af
+      w1gd36oy-word-en: 2aac5660
+      w1gd36oy-word-fa: a6b2e158
+      w1gd36oy-word-de: "868588e6"
+      w0ctrs7y-meaning-en: 0158e0f2
+      w0ctrs7y-meaning-fa: 3a52c20f
+      w0ctrs7y-meaning-de: 03a835aa
+      w0ctrs7y-word-en: 7dbbccc5
+      w0ctrs7y-word-fa: 0dc2e41d
+      w0ctrs7y-word-de: 843b1d24
+      w1g0h8bv-meaning-en: b4b24cb7
+      w1g0h8bv-meaning-fa: 2731f0e8
+      w1g0h8bv-meaning-de: 6ddb40a6
+      w1g0h8bv-word-en: ad591877
+      w1g0h8bv-word-fa: 52db3f07
+      w1g0h8bv-word-de: f52934cb
+      w0rs61fm-meaning-en: cd4e78b6
+      w0rs61fm-meaning-fa: b00d5552
+      w0rs61fm-meaning-de: ae72052b
+      w10wrff0-meaning-en: 02ccf8e2
+      w10wrff0-meaning-fa: c5fafa0b
+      w10wrff0-meaning-de: befd0ead
+      w10wrff0-word-en: 2d2bd457
+      w10wrff0-word-fa: a57cd262
+      w10wrff0-word-de: a95c4ec3
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w0rs61fm-word-en: b033a1b1
+      w0rs61fm-word-fa: 40be5123
+      w0rs61fm-word-de: 38dcc665

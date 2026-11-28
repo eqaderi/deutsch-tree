@@ -1,34 +1,465 @@
 # Vocabulary theme of A1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-home
 kind: vocabulary
 level: A1
 chapter: a1-words-food-home
 order: 3
-status: coming-soon
+status: published
 title:
   en: "House and flat"
   fa: "خانه و آپارتمان"
   de: "Haus und Wohnung"
+attemptSize: 15
 words:
   - word: Haus
+    class: noun
+    article: das
+    plural: Häuser
+    level: A1
+    meaning:
+      en: house
+      fa: خانه (ساختمان)
+    definition: ein Gebäude, in dem Menschen wohnen
+    example:
+      de: Das Haus hat einen großen Garten.
+      en: The house has a big garden.
+      fa: این خانه باغ بزرگی دارد.
+    alsoAccepted: [das Wohnhaus]
+
+  # A "Wohnung" may be any size, an "Apartment" is a small one; each is right when the other is asked for.
   - word: Wohnung
+    class: noun
+    article: die
+    plural: Wohnungen
+    level: A1
+    meaning:
+      en: flat (a home in a building)
+      fa: آپارتمان، واحد مسکونی
+    definition: Zimmer, Küche und Bad für eine Person oder eine Familie, oft in einem großen Haus
+    example:
+      de: Unsere Wohnung hat einen Balkon.
+      en: Our flat has a balcony.
+      fa: آپارتمان ما بالکن دارد.
+    tooCloseTo: [Apartment]
+
   - word: Apartment
+    class: noun
+    article: das
+    plural: Apartments
+    level: A1
+    meaning:
+      en: small flat, studio flat
+      fa: آپارتمان کوچک، سوئیت
+    definition: eine kleine Wohnung, oft mit nur einem Zimmer
+    example:
+      de: Im Urlaub mieten wir ein Apartment am Meer.
+      en: On holiday we rent a small flat by the sea.
+      fa: در تعطیلات یک آپارتمان کوچک کنار دریا اجاره می‌کنیم.
+    alsoAccepted:
+      [
+        die Einzimmerwohnung,
+        das Studio,
+        das Appartement,
+        die Ein-Zimmer-Wohnung,
+        die 1-Zimmer-Wohnung,
+        die Kleinwohnung,
+      ]
+
+  # "Zimmer" is a room of a home or a hotel, "Raum" any room; each is right when the other is asked for.
   - word: Zimmer
+    class: noun
+    article: das
+    plural: Zimmer
+    level: A1
+    meaning:
+      en: room (in a home or a hotel)
+      fa: اتاق
+    definition: ein Teil von einer Wohnung mit Tür und Fenster, zum Beispiel zum Schlafen
+    example:
+      de: Die Wohnung hat drei Zimmer.
+      en: The flat has three rooms.
+      fa: این آپارتمان سه اتاق دارد.
+    alsoAccepted: [der Raum]
+    tooCloseTo: [Raum]
+
   - word: Raum
+    class: noun
+    article: der
+    plural: Räume
+    level: A1
+    meaning:
+      en: room, space
+      fa: فضا، اتاق (در هر ساختمانی)
+    definition: ein Zimmer in einem Gebäude, zum Beispiel für den Unterricht oder für eine Sitzung
+    example:
+      de: Der Deutschkurs ist in Raum 12.
+      en: The German course is in room 12.
+      fa: کلاس آلمانی در اتاق ۱۲ است.
+    alsoAccepted: [das Zimmer]
+
   - word: Küche
+    class: noun
+    article: die
+    plural: Küchen
+    level: A1
+    meaning:
+      en: kitchen
+      fa: آشپزخانه
+    definition: das Zimmer, in dem man kocht
+    example:
+      de: Wir essen meistens in der Küche.
+      en: We mostly eat in the kitchen.
+      fa: ما بیشتر وقت‌ها در آشپزخانه غذا می‌خوریم.
+
   - word: Bad
+    class: noun
+    article: das
+    plural: Bäder
+    level: A1
+    meaning:
+      en: bathroom
+      fa: حمام
+    definition: das Zimmer mit Dusche oder Badewanne, dort wäscht man sich
+    example:
+      de: Das Bad ist neben dem Schlafzimmer.
+      en: The bathroom is next to the bedroom.
+      fa: حمام کنار اتاق خواب است.
+    alsoAccepted: [das Badezimmer]
+
   - word: Toilette
+    class: noun
+    article: die
+    plural: Toiletten
+    level: A1
+    meaning:
+      en: toilet
+      fa: توالت، دستشویی
+    definition: ein kleiner Raum mit WC und Waschbecken
+    example:
+      de: Entschuldigung, wo ist die Toilette?
+      en: Excuse me, where is the toilet?
+      fa: ببخشید، دستشویی کجاست؟
+    alsoAccepted: [das WC]
+
   - word: Balkon
+    class: noun
+    article: der
+    plural: Balkone
+    level: A1
+    meaning:
+      en: balcony
+      fa: بالکن
+    definition: ein kleiner Platz draußen an einer Wohnung, oben im Haus
+    example:
+      de: Im Sommer frühstücken wir auf dem Balkon.
+      en: In summer we have breakfast on the balcony.
+      fa: تابستان‌ها در بالکن صبحانه می‌خوریم.
+
   - word: Garten
+    class: noun
+    article: der
+    plural: Gärten
+    level: A1
+    meaning:
+      en: garden
+      fa: باغ، باغچه، حیاط
+    definition: ein Stück Land beim Haus, mit Blumen, Bäumen oder Gemüse
+    example:
+      de: Mein Vater arbeitet gern im Garten.
+      en: My father likes working in the garden.
+      fa: پدرم دوست دارد در باغچه کار کند.
+
   - word: Treppe
+    class: noun
+    article: die
+    plural: Treppen
+    level: A1
+    meaning:
+      en: stairs, staircase
+      fa: پله‌ها، راه‌پله
+    definition: viele Stufen, auf denen man zu Fuß nach oben oder nach unten geht
+    example:
+      de: Der Aufzug ist kaputt, wir nehmen die Treppe.
+      en: The lift is broken, we'll take the stairs.
+      fa: آسانسور خراب است، از پله‌ها می‌رویم.
+    alsoAccepted: [die Stiege]
+
+  # A floor of a house. "Stöcke" are sticks, so the plural taught is "Stockwerke" (scope-corrections.yaml);
+  # after a number "Stock" stays as it is: "drei Stock hoch".
   - word: Stock
+    class: noun
+    article: der
+    plural: Stockwerke
+    level: A1
+    meaning:
+      en: floor, storey (of a building)
+      fa: طبقه (ساختمان)
+    definition: "ein Teil von einem Haus auf einer Höhe; man zählt: der erste, der zweite, der dritte"
+    example:
+      de: Ich wohne im vierten Stock, und das Haus hat sechs Stockwerke.
+      en: I live on the fourth floor, and the building has six storeys.
+      fa: من در طبقهٔ چهارم زندگی می‌کنم و این ساختمان شش طبقه دارد.
+    alsoAccepted: [das Stockwerk, die Etage, das Geschoss, das Geschoß]
+
   - word: Aufzug
+    class: noun
+    article: der
+    plural: Aufzüge
+    level: A1
+    meaning:
+      en: lift, elevator
+      fa: آسانسور
+    definition: damit fährt man im Haus nach oben oder nach unten
+    example:
+      de: Der Aufzug fährt bis in den achten Stock.
+      en: The lift goes up to the eighth floor.
+      fa: آسانسور تا طبقهٔ هشتم می‌رود.
+    alsoAccepted: [der Fahrstuhl, der Lift]
+
   - word: Eingang
+    class: noun
+    article: der
+    plural: Eingänge
+    level: A1
+    meaning:
+      en: entrance, way in
+      fa: ورودی، در ورود
+    definition: der Ort, wo man in ein Gebäude hineingeht
+    example:
+      de: Der Eingang ist hinter dem Haus.
+      en: The entrance is behind the house.
+      fa: ورودی پشت ساختمان است.
+
   - word: Ausgang
+    class: noun
+    article: der
+    plural: Ausgänge
+    level: A1
+    meaning:
+      en: exit, way out
+      fa: خروجی، در خروج
+    definition: der Ort, wo man aus einem Gebäude hinausgeht
+    example:
+      de: Wo ist hier der Ausgang?
+      en: Where is the exit here?
+      fa: خروجی اینجا کجاست؟
+
   - word: Miete
+    class: noun
+    article: die
+    plural: Mieten
+    level: A1
+    meaning:
+      en: rent (the money)
+      fa: اجاره‌بها
+    definition: das Geld, das man jeden Monat für eine Wohnung bezahlt
+    example:
+      de: Wir zahlen 800 Euro Miete im Monat.
+      en: We pay 800 euros rent a month.
+      fa: ماهی ۸۰۰ یورو اجاره می‌دهیم.
+    alsoAccepted: [die Monatsmiete, der Mietzins]
+
   - word: mieten
+    class: verb
+    level: A1
+    meaning:
+      en: to rent (from someone)
+      fa: اجاره کردن
+    definition: für Geld eine Wohnung oder ein Auto eine Zeit lang haben
+    example:
+      de: Wir möchten eine Wohnung in der Stadt mieten.
+      en: We'd like to rent a flat in town.
+      fa: می‌خواهیم آپارتمانی در شهر اجاره کنیم.
+    alsoAccepted: [anmieten]
+
   - word: vermieten
+    class: verb
+    level: A1
+    meaning:
+      en: to rent out, to let
+      fa: اجاره دادن
+    definition: eine Wohnung oder ein Zimmer gegen Geld einer anderen Person geben
+    example:
+      de: Frau Keller vermietet ein Zimmer an Studenten.
+      en: Mrs Keller rents out a room to students.
+      fa: خانم کلر اتاقی را به دانشجوها اجاره می‌دهد.
+
   - word: Vermieter
+    class: noun
+    article: der
+    plural: Vermieter
+    level: A1
+    meaning:
+      en: landlord
+      fa: صاحب‌خانه، موجر
+    definition: die Person, der die Wohnung gehört und die sie gegen Geld an andere gibt
+    example:
+      de: Der Vermieter repariert die Heizung.
+      en: The landlord is repairing the heating.
+      fa: صاحب‌خانه شوفاژ را تعمیر می‌کند.
+    alsoAccepted: [die Vermieterin, der Hauswirt]
+
   - word: umziehen
+    class: verb
+    level: A1
+    meaning:
+      en: to move (house)
+      fa: اسباب‌کشی کردن، نقل مکان کردن
+    definition: aus der alten Wohnung gehen und in einer neuen Wohnung wohnen
+    example:
+      de: Nächsten Monat ziehen wir nach Köln um.
+      en: Next month we're moving to Cologne.
+      fa: ماه آینده به کلن اسباب‌کشی می‌کنیم.
+    alsoAccepted: [übersiedeln, ziehen]
+
   - word: Schlüssel
+    class: noun
+    article: der
+    plural: Schlüssel
+    level: A1
+    meaning:
+      en: key
+      fa: کلید
+    definition: damit schließt man eine Tür auf und zu
+    example:
+      de: Ich kann meinen Schlüssel nicht finden.
+      en: I can't find my key.
+      fa: نمی‌توانم کلیدم را پیدا کنم.
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; 126, then 26 questions)
+    date: 2026-11-28
+    questions:
+      w17kwtfh-meaning-en: dee886a6
+      w17kwtfh-meaning-fa: ebc987f1
+      w17kwtfh-meaning-de: dfefe6a9
+      w1e7yv19-meaning-en: c2cf764c
+      w1e7yv19-meaning-fa: b5c204e7
+      w1e7yv19-meaning-de: 05aa81c0
+      w1lguvu3-meaning-en: 423da175
+      w1lguvu3-meaning-fa: afd66da2
+      w1lguvu3-meaning-de: fb88b8e9
+      w11qwjqv-meaning-en: 07aa9261
+      w11qwjqv-meaning-fa: fb840f28
+      w11qwjqv-meaning-de: 08d9c31d
+      w11qwjqv-word-en: d36d9028
+      w11qwjqv-word-fa: 91ceccdc
+      w11qwjqv-word-de: f0bf1b0e
+      w1bjtvo3-meaning-en: 070fcb47
+      w1bjtvo3-meaning-fa: 889f55e4
+      w1bjtvo3-meaning-de: dbef9a62
+      w1bjtvo3-word-en: 76f8dd80
+      w1bjtvo3-word-fa: 18c506c7
+      w1bjtvo3-word-de: "96148254"
+      w11f6ff0-meaning-en: bff1e8fa
+      w11f6ff0-meaning-fa: d5b85bad
+      w11f6ff0-meaning-de: "59185e82"
+      w11f6ff0-word-en: 5bfb7857
+      w11f6ff0-word-fa: 66449f2d
+      w11f6ff0-word-de: 8ad6d27d
+      w0bbghnn-meaning-en: 31a0cf39
+      w0bbghnn-meaning-fa: 27a0d853
+      w0bbghnn-meaning-de: dc2ec9ec
+      w0bbghnn-word-en: 134667f6
+      w0bbghnn-word-fa: a462f927
+      w0bbghnn-word-de: 7c6c2151
+      w1rgm9l9-meaning-en: 8236a30c
+      w1rgm9l9-meaning-fa: b21ba993
+      w1rgm9l9-meaning-de: 00bd7ac1
+      w0xno6in-meaning-en: e6ba06f3
+      w0xno6in-meaning-fa: 8cb903ef
+      w0xno6in-meaning-de: 9b45ffa0
+      w0xno6in-word-en: a3127a54
+      w0xno6in-word-fa: 3e59f81c
+      w0xno6in-word-de: 30165b37
+      w13q87s2-meaning-en: 55ab5c87
+      w13q87s2-meaning-fa: 1ce3a0f2
+      w13q87s2-meaning-de: 6b54170d
+      w13q87s2-word-en: 640cbead
+      w13q87s2-word-fa: dffeb6af
+      w13q87s2-word-de: 7bac5e8a
+      w157s8qi-meaning-en: d20e7d67
+      w157s8qi-meaning-fa: 291dc69d
+      w157s8qi-meaning-de: f4d1fef4
+      w033y7or-meaning-en: 0f9812c6
+      w033y7or-meaning-fa: 8bb9e3cf
+      w033y7or-meaning-de: cff8103e
+      w1r5707q-meaning-en: 1527da3c
+      w1r5707q-meaning-fa: b727f4c0
+      w1r5707q-meaning-de: f94b1102
+      w1r5707q-word-en: d1af7a3f
+      w1r5707q-word-fa: f703564a
+      w1r5707q-word-de: 26cbef40
+      w1ru56rp-meaning-en: dfbe1729
+      w1ru56rp-meaning-fa: 448caa2d
+      w1ru56rp-meaning-de: b3591f57
+      w1w0p1fs-meaning-en: 6a6b2f96
+      w1w0p1fs-meaning-fa: 2de9ca9e
+      w1w0p1fs-meaning-de: cb8b48ac
+      w1iob38b-meaning-en: 06080f6a
+      w1iob38b-meaning-fa: 2dabff5a
+      w1iob38b-meaning-de: 67d2b6ec
+      w17kloy1-meaning-en: f3f64bed
+      w17kloy1-meaning-fa: 1e88c389
+      w17kloy1-meaning-de: e8cb6a80
+      w17kloy1-word-en: 5e334af2
+      w17kloy1-word-fa: 0562e6b5
+      w17kloy1-word-de: 694ca652
+      w0o7mqrz-meaning-en: 6b060b1c
+      w0o7mqrz-meaning-fa: 70cb363c
+      w0o7mqrz-meaning-de: 015c7af5
+      w0o7mqrz-word-en: 60a73111
+      w0o7mqrz-word-fa: "75e03082"
+      w0o7mqrz-word-de: e8add6d0
+      w0v8sujw-meaning-en: 308440cf
+      w0v8sujw-meaning-fa: 7ba43791
+      w0v8sujw-meaning-de: dab177f8
+      w0e5j5ur-meaning-en: f4f19c03
+      w0e5j5ur-meaning-fa: eabb78fb
+      w0e5j5ur-meaning-de: 2fcf1c5d
+      w0e5j5ur-word-en: dea7a8a6
+      w0e5j5ur-word-fa: 7d04e845
+      w0e5j5ur-word-de: fcc7278b
+      w0w735pd-meaning-en: 9f30ffb5
+      w0w735pd-meaning-fa: 190da8b2
+      w0w735pd-meaning-de: d28d9255
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 33 questions changed by the alsoAccepted audit, then 11 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w17kwtfh-word-en: 3250b5bd
+      w17kwtfh-word-fa: 564c6f44
+      w17kwtfh-word-de: ab952f4f
+      w1e7yv19-word-en: 82ce62f7
+      w1e7yv19-word-fa: 778044f5
+      w1e7yv19-word-de: 2c567594
+      w1lguvu3-word-en: 9fb986b9
+      w1lguvu3-word-fa: 3908597d
+      w1lguvu3-word-de: 5f00ecc3
+      w1rgm9l9-word-en: 03a6e104
+      w1rgm9l9-word-fa: 6d8c1ce7
+      w1rgm9l9-word-de: 32c5f319
+      w157s8qi-word-en: 3b82be8e
+      w157s8qi-word-fa: ca7eddcb
+      w157s8qi-word-de: a7f50163
+      w033y7or-word-en: "87251675"
+      w033y7or-word-fa: ceb248ef
+      w033y7or-word-de: a8a319fa
+      w1ru56rp-word-en: 0c685c96
+      w1ru56rp-word-fa: db41ad68
+      w1ru56rp-word-de: 913a11d4
+      w1w0p1fs-word-en: 2de3e403
+      w1w0p1fs-word-fa: "42880208"
+      w1w0p1fs-word-de: 33fc14b7
+      w1iob38b-word-en: 3f7cabf8
+      w1iob38b-word-fa: 4fad65eb
+      w1iob38b-word-de: da0722c3
+      w0v8sujw-word-en: c80e962a
+      w0v8sujw-word-fa: 06edd13a
+      w0v8sujw-word-de: fc88f7fd
+      w0w735pd-word-en: aa383402
+      w0w735pd-word-fa: 750d82d3
+      w0w735pd-word-de: 734ed83b

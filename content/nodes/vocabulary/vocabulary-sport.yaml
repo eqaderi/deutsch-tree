@@ -1,32 +1,404 @@
 # Vocabulary theme of A2. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# Mannschaft and Team are the same thing in sport; `tooCloseTo` keeps one from being
+# offered as a wrong meaning of the other, and `alsoAccepted` takes it as right.
 id: vocabulary-sport
 kind: vocabulary
 level: A2
 chapter: a2-words-free-time
 order: 1
-status: coming-soon
+status: published
 title:
   en: "Sport and games"
   fa: "ورزش و بازی"
   de: "Sport und Spiele"
+attemptSize: 15
 words:
   - word: Ball
+    class: noun
+    article: der
+    plural: Bälle
+    level: A2
+    meaning:
+      en: ball
+      fa: توپ
+    definition: ein runder Gegenstand aus Leder oder Gummi, den man wirft, fängt oder mit dem Fuß tritt
+    example:
+      de: Die Kinder spielen im Park mit dem Ball.
+      en: The children are playing with the ball in the park.
+      fa: بچه‌ها در پارک با توپ بازی می‌کنند.
+
   - word: Basketball
+    class: noun
+    article: der
+    plural: Basketbälle
+    level: A2
+    meaning:
+      en: basketball
+      fa: بسکتبال
+    definition: ein Spiel mit zwei Mannschaften; man wirft den Ball von oben in einen hohen Korb
+    example:
+      de: Mein Bruder spielt zweimal pro Woche Basketball.
+      en: My brother plays basketball twice a week.
+      fa: برادرم هفته‌ای دو بار بسکتبال بازی می‌کند.
+
   - word: Volleyball
+    class: noun
+    article: der
+    plural: Volleybälle
+    level: A2
+    meaning:
+      en: volleyball
+      fa: والیبال
+    definition: ein Spiel mit zwei Mannschaften; man schlägt den Ball mit den Händen über ein hohes Netz
+    example:
+      de: Im Sommer spielen wir am Strand Volleyball.
+      en: In summer we play volleyball on the beach.
+      fa: تابستان‌ها کنار دریا والیبال بازی می‌کنیم.
+
   - word: Tennis
+    class: noun
+    article: das
+    number: singular-only
+    level: A2
+    meaning:
+      en: tennis
+      fa: تنیس
+    definition: ein Spiel für zwei oder vier Personen auf einem großen Platz; man schlägt einen kleinen gelben Ball mit einem Schläger über ein Netz
+    example:
+      de: Spielst du am Samstag mit mir Tennis?
+      en: Will you play tennis with me on Saturday?
+      fa: شنبه با من تنیس بازی می‌کنی؟
+
   - word: Ski
+    class: noun
+    article: der
+    plural: Skier
+    level: A2
+    meaning:
+      en: ski
+      fa: چوب اسکی
+    definition: ein langes, schmales Brett unter dem Schuh; damit fährt man im Schnee den Berg hinunter
+    example:
+      de: Im Winter fahren wir in Österreich Ski.
+      en: In winter we go skiing in Austria.
+      fa: زمستان‌ها در اتریش اسکی می‌کنیم.
+    alsoAccepted: [der Schi]
+
   - word: Mannschaft
+    class: noun
+    article: die
+    plural: Mannschaften
+    level: A2
+    meaning:
+      en: team (in sport), side
+      fa: تیم (ورزشی)
+    definition: eine Gruppe von Spielern, die zusammen gegen eine andere Gruppe spielen
+    example:
+      de: Unsere Mannschaft hat heute zum ersten Mal gewonnen.
+      en: Our team won today for the first time.
+      fa: تیم ما امروز برای اولین بار برد.
+    alsoAccepted: [das Team]
+    tooCloseTo: [Team]
+
   - word: Team
+    class: noun
+    article: das
+    plural: Teams
+    level: A2
+    meaning:
+      en: team (at work or in sport)
+      fa: تیم، گروه (در کار یا ورزش)
+    definition: eine Gruppe von Menschen, die zusammen arbeiten oder zusammen spielen
+    example:
+      de: Im Büro arbeite ich in einem kleinen Team.
+      en: At the office I work in a small team.
+      fa: در اداره در یک تیم کوچک کار می‌کنم.
+    alsoAccepted: [die Mannschaft]
+    tooCloseTo: [Mannschaft]
+
   - word: Training
+    class: noun
+    article: das
+    plural: Trainings
+    level: A2
+    meaning:
+      en: training, practice (session)
+      fa: تمرین (ورزشی)
+    definition: die Stunden, in denen man regelmäßig übt, damit man im Sport besser wird
+    example:
+      de: Das Training ist jeden Dienstag und Donnerstag.
+      en: Training is every Tuesday and Thursday.
+      fa: تمرین هر سه‌شنبه و پنج‌شنبه است.
+
   - word: trainieren
+    class: verb
+    level: A2
+    meaning:
+      en: to train, to practise
+      fa: تمرین کردن
+    definition: regelmäßig Sport machen und üben, damit man besser oder stärker wird
+    example:
+      de: Sie trainiert jeden Morgen für den Marathon.
+      en: She trains every morning for the marathon.
+      fa: او هر روز صبح برای ماراتن تمرین می‌کند.
+    alsoAccepted: [üben]
+
   - word: joggen
+    class: verb
+    level: A2
+    meaning:
+      en: to jog
+      fa: آهسته دویدن (برای ورزش)
+    definition: nicht schnell laufen, weil man fit bleiben will, zum Beispiel im Park
+    example:
+      de: Am Wochenende gehe ich im Park joggen.
+      en: At the weekend I go jogging in the park.
+      fa: آخر هفته‌ها برای دویدن به پارک می‌روم.
+
   - word: Sportplatz
+    class: noun
+    article: der
+    plural: Sportplätze
+    level: A2
+    meaning:
+      en: sports ground (outdoors, often at a school or a club)
+      fa: زمین ورزشی روباز (مثلاً کنار مدرسه یا باشگاه)
+    definition: ein Platz draußen, oft bei einer Schule oder einem Verein, auf dem man Sport macht, zum Beispiel Fußball oder Laufen
+    example:
+      de: Nach der Schule treffen wir uns auf dem Sportplatz.
+      en: After school we meet at the sports ground.
+      fa: بعد از مدرسه در زمین ورزش همدیگر را می‌بینیم.
+
   - word: Spiel
+    class: noun
+    article: das
+    plural: Spiele
+    level: A2
+    meaning:
+      en: game, match
+      fa: بازی
+    definition: etwas, das man nach festen Regeln spielt, zum Beispiel mit Karten oder mit einem Ball
+    example:
+      de: Hast du gestern das Spiel im Fernsehen gesehen?
+      en: Did you see the match on TV yesterday?
+      fa: دیروز مسابقه را در تلویزیون دیدی؟
+    alsoAccepted: [das Match]
+    tooCloseTo: [Basketball, Volleyball, Tennis]
+
   - word: Wettbewerb
+    class: noun
+    article: der
+    plural: Wettbewerbe
+    level: A2
+    meaning:
+      en: competition, contest
+      fa: مسابقه، رقابت
+    definition: Menschen zeigen, was sie können, und am Ende bekommt der Beste einen Preis
+    example:
+      de: Unsere Schule macht bei einem Wettbewerb für junge Musiker mit.
+      en: Our school is taking part in a competition for young musicians.
+      fa: مدرسهٔ ما در مسابقه‌ای برای نوازندگان جوان شرکت می‌کند.
+    alsoAccepted: [der Wettkampf]
+
   - word: verlieren
+    class: verb
+    level: A2
+    meaning:
+      en: to lose (a game; a thing)
+      fa: باختن؛ گم کردن
+    definition: ein Spiel nicht gewinnen; auch etwas nicht mehr haben, weil man es nicht mehr findet
+    example:
+      de: Leider haben wir das Spiel verloren.
+      en: Unfortunately we lost the match.
+      fa: متأسفانه بازی را باختیم.
+
   - word: Fan
+    class: noun
+    article: der
+    plural: Fans
+    level: A2
+    meaning:
+      en: fan, supporter
+      fa: طرفدار
+    definition: eine Person, die eine Mannschaft, einen Sänger oder eine Band sehr gern mag
+    example:
+      de: Er ist ein großer Fan von Bayern München.
+      en: He's a big Bayern Munich fan.
+      fa: او طرفدار سرسخت بایرن مونیخ است.
+    alsoAccepted: [der Anhänger, die Anhängerin]
+
   - word: Club
+    class: noun
+    article: der
+    plural: Clubs
+    level: A2
+    meaning:
+      en: club
+      fa: کلوب، باشگاه (انجمن ورزشی یا تفریحی)
+    definition: eine Gruppe von Menschen mit dem gleichen Hobby, zum Beispiel Sport, und der Ort, wo sie sich treffen
+    example:
+      de: Er spielt seit fünf Jahren in diesem Club.
+      en: He has been playing at this club for five years.
+      fa: او پنج سال است که در این باشگاه بازی می‌کند.
+    alsoAccepted: [der Klub, der Verein]
+
   - word: Ziel
+    class: noun
+    article: das
+    plural: Ziele
+    level: A2
+    meaning:
+      en: aim, goal (what you want to reach); finish (of a race)
+      fa: هدف؛ خط پایان (مسابقه)
+    definition: das, was man erreichen will; beim Laufen auch das Ende der Strecke
+    example:
+      de: Mein Ziel ist, nächstes Jahr einen Marathon zu laufen.
+      en: My aim is to run a marathon next year.
+      fa: هدفم این است که سال آینده در یک ماراتن بدوم.
+
   - word: schaffen
+    class: verb
+    level: A2
+    meaning:
+      en: to manage (to do), to make it
+      fa: از پس کاری برآمدن، موفق شدن
+    definition: etwas Schweres am Ende doch machen können
+    example:
+      de: Das ist schwer, aber du schaffst das!
+      en: It's hard, but you can do it!
+      fa: سخت است، ولی از پسش برمی‌آیی!
+
   - word: Punkt
+    class: noun
+    article: der
+    plural: Punkte
+    level: A2
+    meaning:
+      en: point (in a game or test); full stop
+      fa: امتیاز؛ نقطه
+    definition: das, was man in einem Spiel bekommt, und wer am Ende mehr hat, gewinnt; auch das kleine Zeichen am Ende von einem Satz
+    example:
+      de: Unsere Mannschaft hat jetzt zehn Punkte.
+      en: Our team now has ten points.
+      fa: تیم ما حالا ده امتیاز دارد.
+
+review:
+  - reviewer: "an independent AI agent (two fresh reviewers: the whole sheet, then
+      the changed and disputed questions)"
+    date: 2026-11-28
+    questions:
+      w04t97nk-meaning-en: 21ce470d
+      w04t97nk-meaning-fa: 9ac804aa
+      w04t97nk-meaning-de: 12fa7529
+      w04t97nk-word-en: f35f460e
+      w04t97nk-word-fa: "24001326"
+      w04t97nk-word-de: d9f5bd6b
+      w1mt3cq2-meaning-en: 3349dea0
+      w1mt3cq2-meaning-fa: dc926887
+      w1mt3cq2-meaning-de: bfddd660
+      w1mt3cq2-word-en: 9263f8f4
+      w1mt3cq2-word-fa: "19548748"
+      w1mt3cq2-word-de: 89c0d0d6
+      w0xwcezv-meaning-en: 11e39cbe
+      w0xwcezv-meaning-fa: a345e370
+      w0xwcezv-meaning-de: 8653bbb5
+      w0xwcezv-word-en: "10959982"
+      w0xwcezv-word-fa: cd5564a7
+      w0xwcezv-word-de: 73fa4929
+      w15mlev3-meaning-en: 884147da
+      w15mlev3-meaning-fa: f97c8ed4
+      w15mlev3-meaning-de: 91d63562
+      w15mlev3-word-en: 33c4d369
+      w15mlev3-word-fa: 7fd8c6b3
+      w15mlev3-word-de: "04346812"
+      w0jx6g7h-meaning-en: 0190a662
+      w0jx6g7h-meaning-fa: 25a4fabf
+      w0jx6g7h-meaning-de: 5d82e7a8
+      w0jx6g7h-word-en: f188935f
+      w0jx6g7h-word-fa: b2b9ed8d
+      w0jx6g7h-word-de: 5f86b5eb
+      w19joisq-meaning-en: 38edb159
+      w19joisq-meaning-fa: 988000f6
+      w19joisq-meaning-de: ad26e0c1
+      w19joisq-word-en: d2e25edd
+      w19joisq-word-fa: 0e177f02
+      w19joisq-word-de: 1a0b69ab
+      w1bx0bdq-meaning-en: e43a864c
+      w1bx0bdq-meaning-fa: 2bd445d4
+      w1bx0bdq-meaning-de: 88c2a048
+      w1bx0bdq-word-en: db6aaa0f
+      w1bx0bdq-word-fa: 4eb1968b
+      w1bx0bdq-word-de: be7f632f
+      w0dvmo94-meaning-en: e1ceb880
+      w0dvmo94-meaning-fa: 95b06ed5
+      w0dvmo94-meaning-de: c2b7a636
+      w0dvmo94-word-en: 13dd34c4
+      w0dvmo94-word-fa: 6fd52116
+      w0dvmo94-word-de: 2572ffe9
+      w1o7cub8-meaning-en: c70e3dd1
+      w1o7cub8-meaning-fa: c43a602e
+      w1o7cub8-meaning-de: 7013ab03
+      w1o7cub8-word-en: 66a83e6f
+      w1o7cub8-word-fa: a610b293
+      w1o7cub8-word-de: b2533776
+      w0p4zbrx-meaning-en: 26d358c4
+      w0p4zbrx-meaning-fa: 2f6fdb58
+      w0p4zbrx-meaning-de: a2204155
+      w0p4zbrx-word-en: c937a221
+      w0p4zbrx-word-fa: f9bb9303
+      w0p4zbrx-word-de: a8f06a64
+      w1svdapu-meaning-en: e120cdf5
+      w1svdapu-meaning-fa: 44e660b0
+      w1svdapu-meaning-de: 917103b9
+      w1svdapu-word-en: "39830355"
+      w1svdapu-word-fa: 8d484fde
+      w1svdapu-word-de: e5bc0e79
+      w00pv4k8-meaning-en: 9c96df92
+      w00pv4k8-meaning-fa: 7e692b1c
+      w00pv4k8-meaning-de: cc68920d
+      w00pv4k8-word-en: a0a5c2ee
+      w00pv4k8-word-fa: ef1b08ed
+      w00pv4k8-word-de: 8ac2ea4d
+      w1162ks9-meaning-en: cea27d9c
+      w1162ks9-meaning-fa: b4dfdf7b
+      w1162ks9-meaning-de: 1b179e19
+      w1162ks9-word-en: 323fda74
+      w1162ks9-word-fa: d90af6d9
+      w1162ks9-word-de: c8adf929
+      w0ajcn51-meaning-en: cfd6270d
+      w0ajcn51-meaning-fa: b6e31a52
+      w0ajcn51-meaning-de: 302adf0b
+      w0ajcn51-word-en: 78fb3092
+      w0ajcn51-word-fa: f4dc2631
+      w0ajcn51-word-de: 0e4a2364
+      w19g90zo-meaning-en: f79e6227
+      w19g90zo-meaning-fa: c364b2dd
+      w19g90zo-meaning-de: aa1a16da
+      w19g90zo-word-en: 4e7a1c14
+      w19g90zo-word-fa: a6c6162b
+      w19g90zo-word-de: c8f02944
+      w1y1ogbx-meaning-en: 4736a7f8
+      w1y1ogbx-meaning-fa: b07a1744
+      w1y1ogbx-meaning-de: d955b548
+      w1y1ogbx-word-en: 741e5d25
+      w1y1ogbx-word-fa: b1707ea5
+      w1y1ogbx-word-de: b2780bb5
+      w1arrioj-meaning-en: 993caa2a
+      w1arrioj-meaning-fa: 6b8d61fb
+      w1arrioj-meaning-de: cea10879
+      w1arrioj-word-en: bbb23cf6
+      w1arrioj-word-fa: 095269c4
+      w1arrioj-word-de: 9452d88a
+      w155geug-meaning-en: f8aa36ba
+      w155geug-meaning-fa: d7ac5d99
+      w155geug-meaning-de: 35259c1f
+      w155geug-word-en: ace7fa13
+      w155geug-word-fa: 05fc8493
+      w155geug-word-de: d11b87f6
+      w0mds5oa-meaning-en: bcb76573
+      w0mds5oa-meaning-fa: c062b5c4
+      w0mds5oa-meaning-de: "6e771335"
+      w0mds5oa-word-en: 0548784c
+      w0mds5oa-word-fa: 5da0568c
+      w0mds5oa-word-de: 4648fd11

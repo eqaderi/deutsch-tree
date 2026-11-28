@@ -1,13 +1,307 @@
 # Exam-part list: docs/approvals/phrase-and-exam-part-nodes.md. The file format is described in content/README.md.
+# Goethe-Zertifikat B1, Lesen, Teil 3. The format follows the exam; the advertisements and the situations of both tasks are original.
+# Topics (#116): pets (t1), hobbies and crafts with food (t2); none of them is a mock exam's.
 id: exam-lesen-3
 kind: exam-part
 level: B1
 chapter: b1-exam-lesen
 order: 3
-status: coming-soon
+status: published
 module: lesen
 part: 3
 title:
   en: "*Lesen Teil 3*: the right advertisement for each situation"
   fa: "*Lesen Teil 3*: آگهی مناسب برای هر موقعیت"
   de: "Lesen Teil 3: die passende Anzeige für jede Situation"
+
+explanations:
+  en:
+    task: >
+      You read seven short situations: people who are looking for
+      something. Then you read ten advertisements, *a* to *j*. For each
+      situation you choose the advertisement that fits it. You can use each
+      advertisement only once, so some are left over. For one situation no
+      advertisement fits; there you choose *0*. Before the seven situations
+      the exam shows one solved example, and its advertisement cannot be
+      used again.
+    scoring: >
+      Each right answer is one point; a wrong or empty answer loses nothing.
+      All of *Lesen*, with its five parts, has 30 points, which are turned
+      into a result out of 100, and 60 passes. This part is 7 of the 30
+      points. The exam suggests 10 minutes for it, of the 65 minutes for
+      *Lesen*. In this app the part counts as done when all seven answers
+      of one practice task are right.
+    approach:
+      - "Read the seven situations first and mark in each what the person really needs: what, for whom, when, where, at what price."
+      - "Then skim the advertisements. You do not need every word: look for the facts that the situations ask about."
+      - "An advertisement fits only when it fits every point of the situation. Many advertisements fit the topic but fail one detail: the day, the age, the place, or who does the work."
+      - "Do the easy matches first and cross out the advertisements you have used; the hard ones become easier with fewer left."
+      - "Expect one situation without an advertisement. Choose *0* only when you have checked every advertisement that is left, not just because a match is hard."
+      - "Answer all seven, and keep to about ten minutes."
+  fa:
+    task: >
+      هفت موقعیت کوتاه می‌خوانید: آدم‌هایی که دنبال چیزی هستند. سپس ده آگهی
+      می‌خوانید، از *a* تا *j*. برای هر موقعیت آگهی‌ای را برمی‌گزینید که با
+      آن جور است. هر آگهی را فقط یک بار می‌توانید به کار ببرید، پس چند آگهی
+      بی‌استفاده می‌ماند. برای یکی از موقعیت‌ها هیچ آگهی مناسبی نیست و آن‌جا
+      *0* را برمی‌گزینید. پیش از هفت موقعیت، نمونه‌ای حل‌شده آمده است و آگهیِ
+      آن را دیگر نمی‌توان به کار برد.
+    scoring: >
+      هر پاسخ درست یک امتیاز دارد و پاسخ نادرست یا خالی امتیازی کم نمی‌کند.
+      کل مهارت *Lesen* با پنج بخشش ۳۰ امتیاز دارد که به نمره‌ای از ۱۰۰ تبدیل
+      می‌شود؛ نمرهٔ قبولی ۶۰ است. سهم این بخش ۷ امتیاز از این ۳۰ امتیاز است.
+      امتحان از ۶۵ دقیقهٔ *Lesen*، ۱۰ دقیقه را برای این بخش پیشنهاد می‌کند. در
+      این برنامه، این بخش وقتی تمام‌شده به شمار می‌آید که در یک تمرین هر هفت
+      پاسخ درست باشد.
+    approach:
+      - "نخست هفت موقعیت را بخوانید و در هر کدام مشخص کنید آن شخص دقیقاً چه می‌خواهد: چه چیزی، برای چه کسی، چه زمانی، کجا و با چه هزینه‌ای."
+      - "سپس آگهی‌ها را سریع از نظر بگذرانید. لازم نیست همهٔ واژه‌ها را بفهمید؛ دنبال نکته‌هایی بگردید که موقعیت‌ها می‌پرسند."
+      - "آگهی فقط وقتی مناسب است که با همهٔ نکته‌های موقعیت جور باشد. بسیاری از آگهی‌ها با موضوع جورند ولی در یک نکته نه: روز، سن، مکان، یا این‌که کار را چه کسی انجام می‌دهد."
+      - "نخست جفت‌های آسان را پیدا کنید و آگهی‌های به‌کاررفته را خط بزنید؛ با کم شدن آگهی‌ها، موقعیت‌های دشوار هم آسان‌تر می‌شوند."
+      - "انتظار داشته باشید که یک موقعیت آگهی نداشته باشد. *0* را فقط وقتی برگزینید که همهٔ آگهی‌های باقی‌مانده را سنجیده باشید، نه فقط چون پیدا کردن جفت دشوار است."
+      - "به هر هفت موقعیت پاسخ بدهید و روی هم حدود ده دقیقه وقت بگذارید."
+  de:
+    task: >
+      Du liest sieben kurze Situationen. Die Personen suchen etwas. Dann
+      liest du zehn Anzeigen, *a* bis *j*. Für jede Situation wählst du die
+      passende Anzeige. Jede Anzeige kannst du nur einmal nehmen. Einige
+      Anzeigen bleiben übrig. Für eine Situation passt keine Anzeige. Dann
+      wählst du *0*. Vor den sieben Situationen steht in der Prüfung ein
+      Beispiel. Es ist schon gelöst, und seine Anzeige kannst du nicht noch
+      einmal nehmen.
+    scoring: >
+      Jede richtige Antwort gibt einen Punkt. Für eine falsche Antwort
+      verlierst du keinen Punkt. Das ganze Modul *Lesen* hat 30 Punkte.
+      Daraus macht die Prüfung ein Ergebnis von 0 bis 100. Mit 60 hast du
+      bestanden. Dieser Teil hat 7 von den 30 Punkten. Die Prüfung empfiehlt
+      für diesen Teil 10 Minuten. Für das ganze Modul hast du 65 Minuten. In
+      dieser App ist der Teil fertig, wenn in einer Übung alle sieben
+      Antworten richtig sind.
+    approach:
+      - "Lies zuerst die sieben Situationen. Was braucht die Person genau? Was, für wen, wann, wo, für welchen Preis?"
+      - "Lies dann die Anzeigen schnell. Du musst nicht jedes Wort verstehen. Such die Informationen, nach denen die Situationen fragen."
+      - "Eine Anzeige passt nur, wenn alles passt. Viele Anzeigen haben das richtige Thema, aber ein Punkt passt nicht: der Tag, das Alter, der Ort oder wer die Arbeit macht."
+      - "Mach zuerst die leichten Situationen und streich die Anzeigen durch, die du schon genommen hast. Dann sind die schweren leichter."
+      - "Eine Situation hat keine Anzeige. Wähl *0* aber erst, wenn du alle übrigen Anzeigen geprüft hast."
+      - "Antworte bei allen sieben Situationen. Brauch nicht mehr als etwa zehn Minuten."
+
+practice:
+  - id: t1
+    texts:
+      - id: a
+        title: Hundepension Waldblick
+        body: |
+          Sie verreisen, und Ihr Hund kann nicht mit? Bei uns wohnt er wie zu Hause: in hellen Zimmern, mit großem Garten und täglichen Spaziergängen im Wald. Für einen Tag oder für mehrere Wochen. Nur Hunde, keine anderen Tiere.
+          Anmeldung: Tel. 06172 48 31 90
+      - id: b
+        title: Katzensitterin Mira
+        body: |
+          Ihre Katze bleibt lieber in ihrer gewohnten Umgebung? Ich komme zweimal am Tag zu Ihnen nach Hause, füttere, spiele, mache das Katzenklo sauber und gieße auch gern Ihre Blumen. Auch für Kaninchen und Meerschweinchen. 15 € pro Besuch.
+      - id: c
+        title: Hundeschule Pfotenglück
+        body: |
+          Ihr Hund zieht an der Leine, springt Besucher an oder kommt nicht, wenn Sie rufen? In kleinen Gruppen üben wir mit Hunden jeden Alters. Kurse samstags und sonntags von 10 bis 12 Uhr auf unserem Platz am Stadtrand.
+      - id: d
+        title: Welpentreff im Stadtpark
+        body: |
+          Für Hunde bis sechs Monate: Spielen und erste Regeln lernen mit anderen jungen Hunden. Montag bis Freitag um 9.30 Uhr am Eingang Süd. Die Teilnahme ist kostenlos, eine Anmeldung ist nicht nötig.
+      - id: e
+        title: Kinderbauernhof Sonnenwiese
+        body: |
+          Werden Sie Tierpate! Kinder ab acht Jahren übernehmen ein halbes Jahr lang die Patenschaft für ein Pony, eine Ziege oder ein Kaninchen. Jeden Mittwochnachmittag füttern und pflegen sie „ihr“ Tier mit unseren Betreuern. 10 € im Monat.
+      - id: f
+        title: Aquaristik Meyer
+        body: |
+          Von kleinen Becken für Anfänger bis zum großen Aquarium fürs Wohnzimmer: Wir beraten Sie gern, welche Fische zusammenpassen und was ein Aquarium braucht. Geschenkgutscheine erhältlich. Mo–Sa 9–19 Uhr, Marktgasse 4.
+      - id: g
+        title: Tierärztlicher Notdienst
+        body: |
+          Ihr Tier ist krank, und Ihre Praxis hat geschlossen? Am Wochenende und an Feiertagen sind wir von 8 bis 22 Uhr für Hunde, Katzen und Kleintiere da. Bitte rufen Sie vorher an: 06172 99 00 11.
+      - id: h
+        title: "Ausstellung: Unsere Lieblinge"
+        body: |
+          Der Fotoclub Hainburg zeigt die schönsten Bilder von Hunden, Katzen, Pferden und Vögeln aus unserer Region. Vom 3. bis 24. Mai im Foyer des Rathauses, Mo–Fr 8–18 Uhr. Eintritt frei.
+      - id: i
+        title: Katzenhotel Schnurr
+        body: |
+          Ihre Katze macht auch Urlaub! Ruhige Einzelzimmer mit Kratzbaum und Blick ins Grüne, liebevolle Betreuung rund um die Uhr. Bitte bringen Sie das gewohnte Futter Ihrer Katze mit. Nur für Katzen.
+      - id: j
+        title: Tierarztpraxis Dr. Albers
+        body: |
+          Impfungen, Vorsorge und Beratung für Hund, Katze, Kaninchen und Vogel. Sprechstunden: Montag bis Freitag 8–12 und 15–18 Uhr, Samstag nach Vereinbarung. Wir freuen uns auf Sie und Ihr Tier!
+    items:
+      - id: i1
+        type: which-text
+        prompt: Sie fahren drei Wochen in den Urlaub. Ihr Hund soll in dieser Zeit gut untergebracht sein.
+        answer: a
+        explanation:
+          en: "The *Hundepension* takes dogs in for one day or for several weeks. The cat hotel (i) takes only cats."
+          fa: "*Hundepension* سگ را از یک روز تا چند هفته نگه می‌دارد. هتل گربه (*i*) فقط گربه می‌پذیرد."
+          de: "Die *Hundepension* nimmt Hunde für einen Tag oder für mehrere Wochen. Das Katzenhotel (i) ist nur für Katzen."
+      - id: i2
+        type: which-text
+        prompt: Ihre Nachbarin muss eine Woche beruflich verreisen. Ihre zwei Katzen sollen in dieser Zeit in der Wohnung bleiben.
+        answer: b
+        explanation:
+          en: "Mira comes to the home twice a day (*Ich komme zu Ihnen nach Hause*), so the cats stay where they are. In the cat hotel (i) they would have to move."
+          fa: "میرا روزی دو بار به خانه می‌آید (*Ich komme zu Ihnen nach Hause*)، پس گربه‌ها در خانه می‌مانند. در هتل گربه (*i*) باید جابه‌جا شوند."
+          de: "Mira kommt zweimal am Tag *nach Hause*. Die Katzen bleiben in der Wohnung. Im Katzenhotel (i) wären sie nicht zu Hause."
+      - id: i3
+        type: which-text
+        prompt: Ihr junger Hund hört nicht, wenn Sie ihn rufen. Sie möchten mit ihm üben, haben aber nur am Wochenende Zeit.
+        answer: c
+        explanation:
+          en: "*Pfotenglück* trains dogs of every age that do not come when called, on Saturdays and Sundays. The puppy meeting (d) is only on weekdays."
+          fa: "*Pfotenglück* با سگ‌هایی از هر سنی که وقتی صدایشان می‌زنید نمی‌آیند، شنبه و یکشنبه تمرین می‌کند. دیدار توله‌سگ‌ها (*d*) فقط در روزهای کاری است."
+          de: "*Pfotenglück* übt mit Hunden jeden Alters, *samstags und sonntags*. Der Welpentreff (d) ist nur von Montag bis Freitag."
+      - id: i4
+        type: which-text
+        prompt: Ihr Sohn ist zehn und wünscht sich ein Haustier. Bei Ihnen zu Hause geht das nicht, aber er möchte sich regelmäßig um ein Tier kümmern.
+        answer: e
+        explanation:
+          en: "On the children's farm, children from eight look after *their* animal every Wednesday for half a year, without taking it home."
+          fa: "در مزرعهٔ کودکان، بچه‌های هشت سال به بالا شش ماه هر چهارشنبه از حیوانِ خودشان مراقبت می‌کنند، بی‌آن‌که آن را به خانه ببرند."
+          de: "Auf dem Kinderbauernhof pflegen Kinder *ab acht Jahren* jeden Mittwoch „ihr“ Tier. Es bleibt auf dem Hof."
+      - id: i5
+        type: which-text
+        prompt: Sie möchten Ihrem Freund zum Geburtstag ein Aquarium schenken und brauchen Beratung.
+        answer: f
+        explanation:
+          en: "*Aquaristik Meyer* sells aquariums and gives advice (*Wir beraten Sie gern*), and it even has gift vouchers."
+          fa: "*Aquaristik Meyer* آکواریوم می‌فروشد و راهنمایی می‌کند (*Wir beraten Sie gern*)، و حتی کارت هدیه هم دارد."
+          de: "*Aquaristik Meyer* verkauft Aquarien und *berät* gern. Es gibt auch Geschenkgutscheine."
+      - id: i6
+        type: which-text
+        prompt: Es ist Sonntagmorgen, und Ihr Kaninchen frisst seit gestern nichts mehr.
+        answer: g
+        explanation:
+          en: "The emergency service (*Notdienst*) is open at weekends for small animals too. Dr Albers (j) has no surgery hours on a Sunday."
+          fa: "*Notdienst*، یعنی خدمات اورژانس دامپزشکی، آخر هفته‌ها برای حیوانات کوچک هم باز است. مطب دکتر آلبرس (*j*) یکشنبه‌ها ساعت کاری ندارد."
+          de: "Der *Notdienst* hat am Wochenende geöffnet, auch für Kleintiere. Dr. Albers (j) hat am Sonntag keine Sprechstunde."
+      - id: i7
+        type: which-text
+        prompt: Sie suchen einen Fotografen, der zu Ihnen kommt und schöne Bilder von Ihrem Hund macht.
+        answer: "0"
+        explanation:
+          en: "No advertisement offers a photographer. The exhibition (h) only shows pictures that the photo club has already taken."
+          fa: "هیچ آگهی‌ای عکاس معرفی نمی‌کند. نمایشگاه (*h*) فقط عکس‌هایی را نشان می‌دهد که باشگاه عکاسی پیش‌تر گرفته است."
+          de: "Keine Anzeige bietet einen Fotografen an. Die Ausstellung (h) zeigt nur Fotos. Also: *0*."
+
+  - id: t2
+    texts:
+      - id: a
+        title: Brot wie früher
+        body: |
+          Sauerteig, Vollkorn, knusprige Kruste: In unserem Workshop backen Sie Ihr eigenes Brot und nehmen es warm mit nach Hause. Jeden Donnerstag von 18 bis 21 Uhr in der alten Backstube am Mühlenweg. 35 €, alle Zutaten inklusive.
+      - id: b
+        title: Torten wie vom Konditor
+        body: |
+          Lernen Sie, wie man Sahnetorten, Obstkuchen und Geburtstagstorten backt und schön verziert. Samstagvormittag, 9 bis 13 Uhr, in der Lehrküche am Marktplatz. Bitte bringen Sie eine Schürze mit.
+      - id: c
+        title: Nähcafé Faden & Co.
+        body: |
+          Sie haben eine Nähmaschine, wissen aber nicht genau, wie sie funktioniert? Bringen Sie sie mit! Jeden Dienstagabend nähen wir gemeinsam, zeigen Ihnen alle Tricks und helfen bei Ihrem eigenen Projekt, ob Kinderkleid oder Kissen. Kaffee und Kuchen gibt es auch.
+      - id: d
+        title: Änderungsschneiderei Yilmaz
+        body: |
+          Zu lang, zu weit, Reißverschluss kaputt? Wir ändern und reparieren Ihre Kleidung schnell und günstig. Hosen kürzen ab 12 €, oft schon am nächsten Tag fertig. Mo–Fr 9–18 Uhr, Sa 9–13 Uhr.
+      - id: e
+        title: Offene Holzwerkstatt
+        body: |
+          Ein Stuhl wackelt, ein Regal soll neu gestrichen werden? Bei uns finden Sie alle Werkzeuge und Maschinen, die Sie brauchen, und erfahrene Helfer, die Ihnen Tipps geben. Die Arbeit machen Sie selbst. Mittwoch und Freitag 15–20 Uhr, 5 € pro Besuch.
+      - id: f
+        title: Antik & Holz
+        body: |
+          Wir restaurieren Ihre alten Möbel mit viel Liebe und Erfahrung. Ob Großmutters Schrank oder ein alter Küchentisch: Bringen Sie uns Ihr Stück, und Sie bekommen es wie neu zurück. Kostenloser Kostenvoranschlag.
+      - id: g
+        title: Einkochen wie bei Oma
+        body: |
+          Zu viele Äpfel, Pflaumen oder Beeren im Garten? An diesem Abend zeigen wir Ihnen, wie Sie daraus Marmelade, Kompott und Saft machen und alles richtig in Gläser füllen. Bringen Sie Ihr eigenes Obst mit. Gläser bekommen Sie bei uns. Freitag, 19 Uhr, Gemeindehaus.
+      - id: h
+        title: Hofladen Brunner
+        body: |
+          Frisch vom Hof: Kartoffeln, Eier, Gemüse der Saison und hausgemachte Marmelade aus unseren eigenen Früchten. Dienstag und Freitag 8–18 Uhr, Samstag 8–12 Uhr. Direkt an der Landstraße nach Kellbach.
+      - id: i
+        title: Töpfern mit Groß und Klein
+        body: |
+          Schalen, Tassen, kleine Tiere aus Ton: Eltern und Kinder von sechs bis zwölf Jahren töpfern zusammen. Jeden Samstag von 14 bis 16 Uhr in der Töpferei am Bach. Ton und Brennen inklusive, 18 € pro Paar.
+      - id: j
+        title: Töpferkurs für Erwachsene
+        body: |
+          Lernen Sie an der Töpferscheibe Ihre eigenen Teller und Vasen zu machen. Ein Kurs mit sechs Abenden, immer montags von 19 bis 21.30 Uhr. Teilnahme ab 16 Jahren. Kleine Gruppen von höchstens acht Personen.
+    items:
+      - id: i1
+        type: which-text
+        prompt: Sie möchten lernen, wie man Brot selbst backt, haben aber nur abends nach der Arbeit Zeit.
+        answer: a
+        explanation:
+          en: "The bread workshop is on Thursday evenings, 18 to 21. The cake course (b) is about cakes and is on Saturday morning."
+          fa: "کارگاه نان پنجشنبه‌ها از ساعت ۱۸ تا ۲۱ است. دورهٔ کیک‌پزی (*b*) دربارهٔ کیک است و شنبه صبح برگزار می‌شود."
+          de: "Der Brot-Workshop ist donnerstags von 18 bis 21 Uhr. Der Tortenkurs (b) ist am Samstagvormittag und nicht für Brot."
+      - id: i2
+        type: which-text
+        prompt: Ihre Freundin hat eine alte Nähmaschine geschenkt bekommen und möchte damit selbst Kleider für ihre Kinder nähen.
+        answer: c
+        explanation:
+          en: "The sewing café helps people sew their own projects with their own machine, *ob Kinderkleid oder Kissen*. The tailor (d) does the work for you."
+          fa: "کافهٔ خیاطی کمک می‌کند هر کس با چرخ خیاطی خودش کار خودش را بدوزد، *ob Kinderkleid oder Kissen*. خیاطی (*d*) کار را به‌جای شما انجام می‌دهد."
+          de: "Im Nähcafé näht man selbst, mit der eigenen Maschine, *ob Kinderkleid oder Kissen*. Die Schneiderei (d) macht die Arbeit für Sie."
+      - id: i3
+        type: which-text
+        prompt: Ihr Bruder repariert gern alte Möbel selbst. Er hat aber zu Hause kein Werkzeug.
+        answer: e
+        explanation:
+          en: "The open workshop has all the tools, and *Die Arbeit machen Sie selbst*. *Antik & Holz* (f) repairs the furniture for you."
+          fa: "کارگاه باز همهٔ ابزارها را دارد و *Die Arbeit machen Sie selbst*، یعنی کار را خودتان انجام می‌دهید. *Antik & Holz* (*f*) مبل را برایتان تعمیر می‌کند."
+          de: "In der Holzwerkstatt gibt es alle Werkzeuge, und *die Arbeit machen Sie selbst*. *Antik & Holz* (f) repariert die Möbel für Sie."
+      - id: i4
+        type: which-text
+        prompt: In Ihrem Garten wachsen viele Pflaumen. Sie möchten lernen, wie man daraus Marmelade kocht.
+        answer: g
+        explanation:
+          en: "The *Einkochen* evening shows how to make jam from your own fruit, plums too. The farm shop (h) only sells jam."
+          fa: "شبِ *Einkochen* نشان می‌دهد چطور از میوه‌های خودتان، از جمله آلو، مربا درست کنید. فروشگاه مزرعه (*h*) فقط مربا می‌فروشد."
+          de: "Beim *Einkochen* lernt man, wie man aus eigenem Obst Marmelade macht, auch aus Pflaumen. Der Hofladen (h) verkauft nur Marmelade."
+      - id: i5
+        type: which-text
+        prompt: Sie möchten mit Ihrer achtjährigen Tochter zusammen etwas aus Ton machen.
+        answer: i
+        explanation:
+          en: "*Töpfern mit Groß und Klein* is for parents with children from six to twelve. The adult course (j) starts at sixteen."
+          fa: "آگهیِ *Töpfern mit Groß und Klein* برای پدر و مادرها همراه با بچه‌های شش تا دوازده‌ساله است. دورهٔ بزرگسالان (*j*) برای شانزده سال به بالاست."
+          de: "*Töpfern mit Groß und Klein* ist für Eltern und Kinder von sechs bis zwölf Jahren. Der Kurs (j) ist erst *ab 16 Jahren*."
+      - id: i6
+        type: which-text
+        prompt: Ihre neue Hose ist zu lang. Sie haben keine Zeit, sie selbst zu kürzen.
+        answer: d
+        explanation:
+          en: "The tailor shortens trousers for you (*Hosen kürzen ab 12 €*), often by the next day. In the sewing café (c) you would sew yourself."
+          fa: "خیاطی شلوار را برایتان کوتاه می‌کند (*Hosen kürzen ab 12 €*) و اغلب تا فردا آماده است. در کافهٔ خیاطی (*c*) باید خودتان بدوزید."
+          de: "Die Schneiderei kürzt Hosen für Sie, oft bis zum nächsten Tag. Im Nähcafé (c) müssten Sie selbst nähen."
+      - id: i7
+        type: which-text
+        prompt: Sie möchten für den Geburtstag Ihrer Mutter eine große Torte bestellen.
+        answer: "0"
+        explanation:
+          en: "No advertisement takes orders for a cake. The cake course (b) teaches you to bake one yourself."
+          fa: "هیچ آگهی‌ای سفارش کیک نمی‌پذیرد. دورهٔ کیک‌پزی (*b*) فقط یاد می‌دهد خودتان کیک بپزید."
+          de: "Keine Anzeige nimmt Bestellungen für Torten an. Im Tortenkurs (b) backt man selbst. Also: *0*."
+
+review:
+  - reviewer: An independent AI agent (Claude Opus 5.5, blind; both tasks, 14 items)
+    date: 2026-11-28
+    questions:
+      t1/i1: 260aaf4f
+      t1/i2: "13971108"
+      t1/i3: d4bb5258
+      t1/i4: d33f0eef
+      t1/i5: d0276322
+      t1/i6: 80efcf99
+      t1/i7: e3a9cd94
+      t2/i1: b8c2854d
+      t2/i2: 0c608042
+      t2/i3: d2bc319e
+      t2/i4: b81d2430
+      t2/i5: d9d52a51
+      t2/i6: 0094ce57
+      t2/i7: 7f418f7f

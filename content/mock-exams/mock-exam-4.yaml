@@ -1,8 +1,989 @@
-# Original mock exam 4, in the Goethe B1 format. Not written yet: the format is in content/README.md, "Mock exams".
+# Original mock exam 4, in the Goethe B1 format (content/README.md, "Mock exams").
+# Its themes: media and technology; shopping and complaints. Every text and task is
+# original; none is copied or reworked from an official set, a book or another node.
 id: mock-exam-4
 order: 4
-status: coming-soon
+status: published
 title:
   en: Mock exam 4
   fa: امتحان آزمایشی ۴
   de: Übungsprüfung 4
+
+lesen:
+  # Teil 1: one personal text, six statements, Richtig or Falsch.
+  - texts:
+      - id: a
+        title: Vier Wochen ohne Smartphone
+        body: |
+          Liebe Tanja,
+
+          danke für deine Nachricht! Du hast recht, ich habe mich lange nicht gemeldet. Das hat einen Grund: Ich habe vier Wochen lang ohne Smartphone gelebt. Mein altes Handy ist Anfang Oktober ins Waschbecken gefallen und war danach kaputt. Ein neues wollte ich nicht sofort kaufen, weil die Modelle, die mir gefallen, fast tausend Euro kosten. Also habe ich aus der Not ein Experiment gemacht.
+
+          Die erste Woche war wirklich schwer. Ich habe ständig in meine Jackentasche gegriffen, obwohl da nichts war. Am meisten hat mir der Wecker gefehlt: Zweimal bin ich zu spät zur Arbeit gekommen. Danach habe ich mir auf dem Flohmarkt einen alten Wecker für drei Euro gekauft. Er tickt so laut, dass sich mein Mitbewohner schon beschwert hat.
+
+          Schwierig war auch die Arbeit. Mein Chef schickt Termine sonst immer über eine Chat-App. Jetzt musste er mich im Büro anrufen oder mir eine E-Mail schreiben. Er war nicht begeistert, aber nach ein paar Tagen hat es gut funktioniert. Und meine Mutter hat sich sogar gefreut, weil ich sie wieder vom Festnetz aus angerufen habe, und zwar viel länger als früher.
+
+          Das Beste an den vier Wochen: Ich habe wieder richtig gelesen. Früher habe ich in der U-Bahn nur Videos angeschaut. Jetzt lese ich auf dem Weg zur Arbeit, und in einem Monat habe ich drei Romane geschafft. Außerdem schlafe ich besser, weil ich abends nicht mehr bis Mitternacht im Bett auf den Bildschirm schaue.
+
+          Natürlich gab es auch Momente, in denen ich mein Handy vermisst habe. Als ich in Leipzig eine Adresse gesucht habe, musste ich drei Leute auf der Straße nach dem Weg fragen. Das war ein bisschen peinlich, aber eine ältere Dame hat mich sogar bis zur Haustür gebracht.
+
+          Seit gestern habe ich wieder ein Smartphone, ein gebrauchtes von meiner Schwester. Ich habe mir aber vorgenommen, ein paar Regeln zu behalten: kein Handy im Schlafzimmer und keine Nachrichten am Sonntag. Mal sehen, wie lange ich das schaffe!
+
+          Wie geht es dir denn? Wir könnten uns mal wieder treffen, ganz altmodisch im Café um die Ecke.
+
+          Viele Grüße
+          dein Jonas
+    items:
+      - id: i1
+        type: richtig-falsch
+        prompt: Jonas hat nicht sofort ein neues Smartphone gekauft, weil ihm die Geräte zu teuer waren.
+        answer: true
+        explanation:
+          en: "He did not want to buy one at once because the models he likes cost *fast tausend Euro*: almost a thousand euros."
+          fa: "او نخواست بی‌درنگ گوشی تازه بخرد، چون مدل‌هایی که می‌پسندد *fast tausend Euro*، یعنی نزدیک به هزار یورو، قیمت دارند."
+          de: "Er wollte nicht sofort ein neues kaufen, weil die Modelle *fast tausend Euro* kosten."
+      - id: i2
+        type: richtig-falsch
+        prompt: Der Mitbewohner von Jonas findet den neuen Wecker gut.
+        answer: false
+        explanation:
+          en: "The alarm clock ticks so loudly that his flatmate *sich schon beschwert hat*: has already complained."
+          fa: "ساعت زنگ‌دار چنان بلند تیک‌تاک می‌کند که هم‌خانه‌اش *sich schon beschwert hat*، یعنی همین حالا هم از آن شکایت کرده است."
+          de: "Der Wecker tickt so laut, dass sich der Mitbewohner *schon beschwert hat*."
+      - id: i3
+        type: richtig-falsch
+        prompt: Der Chef von Jonas war über die neue Situation zuerst nicht froh.
+        answer: true
+        explanation:
+          en: "Jonas writes that his boss *war nicht begeistert*, was not pleased; only after a few days did it work well."
+          fa: "*Jonas* می‌نویسد که رئیسش *nicht begeistert* بود، یعنی از این وضع خوشحال نبود؛ کار فقط پس از چند روز به‌خوبی پیش رفت."
+          de: "Der Chef *war nicht begeistert*. Erst nach ein paar Tagen hat es gut funktioniert."
+      - id: i4
+        type: richtig-falsch
+        prompt: In den vier Wochen hat Jonas kürzer mit seiner Mutter telefoniert als früher.
+        answer: false
+        explanation:
+          en: "He called her from the landline *viel länger als früher*: much longer than before, not shorter."
+          fa: "او با تلفن ثابت به مادرش زنگ زد، آن هم *viel länger als früher*، یعنی بسیار طولانی‌تر از گذشته، نه کوتاه‌تر."
+          de: "Er hat *viel länger als früher* mit ihr telefoniert, nicht kürzer."
+      - id: i5
+        type: richtig-falsch
+        prompt: Ohne Smartphone hat Jonas mehr gelesen als vorher.
+        answer: true
+        explanation:
+          en: "Before, he only watched videos on the underground; now he reads on the way to work and finished *drei Romane* in a month."
+          fa: "او پیش‌تر در مترو فقط ویدیو تماشا می‌کرد؛ اکنون در راه کار کتاب می‌خواند و در یک ماه *drei Romane*، یعنی سه رمان، را به پایان رسانده است."
+          de: "Früher hat er nur Videos angeschaut. Jetzt liest er und hat in einem Monat *drei Romane* geschafft."
+      - id: i6
+        type: richtig-falsch
+        prompt: Mit dem neuen Smartphone will Jonas wieder alles so machen wie früher.
+        answer: false
+        explanation:
+          en: "He means to keep some rules: *kein Handy im Schlafzimmer* (no phone in the bedroom) and no messages on Sundays."
+          fa: "او تصمیم دارد چند قاعده را نگه دارد: *kein Handy im Schlafzimmer*، یعنی گوشی در اتاق خواب نباشد، و یکشنبه‌ها هم پیامی نخواند."
+          de: "Er will ein paar Regeln behalten: *kein Handy im Schlafzimmer* und keine Nachrichten am Sonntag."
+
+  # Teil 2: two press texts, three questions each, a, b or c; the first on what the text is about.
+  - texts:
+      - id: a
+        title: "Reparieren statt wegwerfen: Das Reparatur-Café wird fünf"
+        body: |
+          Jeden ersten Samstag im Monat ist im Gemeindehaus der Lutherkirche in Kassel viel los. Dann stehen auf langen Tischen Toaster, Lampen, Kaffeemaschinen und Radios, und an jedem Tisch sitzen Menschen, die zusammen schrauben, kleben und nähen. Das Reparatur-Café feiert in diesem Monat seinen fünften Geburtstag.
+
+          Die Idee hatte der pensionierte Elektriker Werner Haas. „Ich habe mich jedes Mal geärgert, wenn meine Nachbarn ein Radio weggeworfen haben, nur weil ein Kabel locker war“, erzählt er. Heute helfen zwanzig Freiwillige mit, darunter eine Schneiderin, zwei Informatikstudenten und ein Fahrradmechaniker.
+
+          Die Reparatur selbst kostet nichts. Wer möchte, kann etwas Geld in eine Kasse werfen; davon kaufen die Helfer Werkzeug und Ersatzteile. Wichtig ist den Organisatoren aber, dass die Besucher nicht nur warten, bis ihr Gerät fertig ist. „Wir reparieren zusammen mit den Leuten. Viele merken dann, dass das gar nicht so schwer ist“, sagt Haas.
+
+          Nicht jedes Gerät kann gerettet werden. Bei vielen modernen Handys zum Beispiel ist der Akku fest eingeklebt, und es gibt keine Ersatzteile. Trotzdem schafft das Team nach eigenen Angaben etwa zwei Drittel aller Reparaturen. Im letzten Jahr waren das über sechshundert Geräte, die sonst im Müll gelandet wären.
+
+          Zum Geburtstag am Samstag gibt es Kaffee und Kuchen und eine Bitte: Das Reparatur-Café sucht dringend Helfer, die sich mit Computern auskennen.
+      - id: b
+        title: Der „Talbote“ kommt bald nur noch digital
+        body: |
+          Seit über siebzig Jahren liegt der „Talbote“ jeden Morgen in den Briefkästen von Neustadt und den Dörfern rundherum. Ab Januar ist damit Schluss: Die Lokalzeitung erscheint dann nur noch im Internet und als App.
+
+          Der Grund ist vor allem das Geld. Papier und Druck sind in den letzten Jahren viel teurer geworden, und es wird immer schwieriger, Austräger zu finden, die die Zeitung frühmorgens verteilen. Gleichzeitig ist die Zahl der Abonnenten der gedruckten Zeitung in zehn Jahren um die Hälfte gesunken. „Wir wollen die Arbeit unserer Redaktion retten, nicht das Papier“, sagt Chefredakteurin Sabine Krüger. Keine Journalistin und kein Journalist soll die Stelle verlieren.
+
+          Nicht alle Leser sind begeistert. Besonders ältere Menschen haben sich bei der Zeitung beschwert, weil sie keinen Computer haben oder mit einem Tablet nicht zurechtkommen. Die Zeitung reagiert darauf: Wer ein Abonnement hat, kann ein Tablet für einen Euro im Monat leihen. Außerdem erklären Mitarbeiter im Dezember jeden Dienstag in der Geschäftsstelle am Marktplatz, wie die App funktioniert.
+
+          Das digitale Abonnement kostet mit vierzehn Euro im Monat etwa die Hälfte des bisherigen Preises. Wer lieber auf Papier liest, kann sich einzelne Artikel übrigens weiterhin ausdrucken: Diese Funktion bietet die App ausdrücklich an.
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: In dem Text geht es um …
+        options:
+          - ein Geschäft, das gebrauchte Geräte verkauft.
+          - ein Angebot, bei dem Menschen zusammen Dinge reparieren.
+          - einen Kurs, in dem man Elektriker werden kann.
+        answer: ein Angebot, bei dem Menschen zusammen Dinge reparieren.
+        explanation:
+          en: "The text is about the *Reparatur-Café*, where volunteers and visitors repair things together, on its fifth birthday."
+          fa: "متن دربارهٔ *Reparatur-Café* است، جایی که داوطلبان و مراجعان با هم وسایل را تعمیر می‌کنند و اکنون پنج‌ساله شده است."
+          de: "Es geht um das *Reparatur-Café*: Dort reparieren Helfer und Besucher zusammen Geräte."
+      - id: i2
+        type: multiple-choice
+        prompt: Die Besucher des Reparatur-Cafés …
+        options:
+          - sollen bei der Reparatur selbst mitmachen.
+          - müssen für jede Reparatur einen festen Preis bezahlen.
+          - geben ihr Gerät ab und holen es später wieder.
+        answer: sollen bei der Reparatur selbst mitmachen.
+        explanation:
+          en: "The visitors should *nicht nur warten*, not just wait; Haas says *Wir reparieren zusammen mit den Leuten*. The repair is free."
+          fa: "مراجعان نباید فقط منتظر بمانند (*nicht nur warten*)؛ *Haas* می‌گوید *Wir reparieren zusammen mit den Leuten*، یعنی همراه خود مردم تعمیر می‌کنیم. تعمیر هم رایگان است."
+          de: "Die Besucher sollen *nicht nur warten*. Haas sagt: *Wir reparieren zusammen mit den Leuten.* Die Reparatur kostet nichts."
+      - id: i3
+        type: multiple-choice
+        prompt: Das Reparatur-Café …
+        options:
+          - kann fast alle modernen Handys reparieren.
+          - feiert seinen Geburtstag mit einem Konzert.
+          - sucht Helfer, die sich mit Computern auskennen.
+        answer: sucht Helfer, die sich mit Computern auskennen.
+        explanation:
+          en: "At the end it *sucht dringend Helfer* who know about computers. Many modern phones cannot be repaired."
+          fa: "در پایان متن آمده است که کافه *sucht dringend Helfer*، یعنی فوراً به کمک کسانی نیاز دارد که از رایانه سر درمی‌آورند. بسیاری از گوشی‌های امروزی را نمی‌توان تعمیر کرد."
+          de: "Das Café *sucht dringend Helfer*, die sich mit Computern auskennen. Viele moderne Handys kann man nicht reparieren."
+      - id: i4
+        type: multiple-choice
+        prompt: In dem Text geht es um …
+        options:
+          - eine Zeitung, die es bald nur noch digital gibt.
+          - eine neue Zeitung für Neustadt und die Dörfer.
+          - eine Zeitung, die bald ganz aufhört.
+        answer: eine Zeitung, die es bald nur noch digital gibt.
+        explanation:
+          en: "From January the local paper appears *nur noch im Internet und als App*: it does not close, it stops being printed."
+          fa: "این روزنامهٔ محلی از ژانویه *nur noch im Internet und als App* منتشر می‌شود؛ یعنی تعطیل نمی‌شود، فقط دیگر چاپ نمی‌شود."
+          de: "Die Zeitung erscheint bald *nur noch im Internet und als App*. Sie hört nicht auf, sie wird nur nicht mehr gedruckt."
+      - id: i5
+        type: multiple-choice
+        prompt: Ein Grund für die Entscheidung ist, …
+        options:
+          - dass die Zeitung zu wenige Journalisten hat.
+          - dass Papier und Druck viel mehr kosten als früher.
+          - dass niemand die Zeitung im Internet lesen will.
+        answer: dass Papier und Druck viel mehr kosten als früher.
+        explanation:
+          en: "*Der Grund ist vor allem das Geld*: paper and printing have become much more expensive. No journalist is to lose their job."
+          fa: "*Der Grund ist vor allem das Geld*، یعنی دلیل اصلی پول است: کاغذ و چاپ بسیار گران‌تر شده‌اند. هیچ روزنامه‌نگاری هم قرار نیست کارش را از دست بدهد."
+          de: "*Der Grund ist vor allem das Geld*: Papier und Druck sind viel teurer geworden."
+      - id: i6
+        type: multiple-choice
+        prompt: Für Leser, die sich mit Computern nicht auskennen, …
+        options:
+          - druckt die Zeitung weiter eine kleine Ausgabe.
+          - wird das Abonnement kostenlos.
+          - gibt es Tablets zum Leihen und Hilfe bei der App.
+        answer: gibt es Tablets zum Leihen und Hilfe bei der App.
+        explanation:
+          en: "Subscribers can borrow a tablet for one euro a month, and in December staff explain the app every Tuesday."
+          fa: "مشترکان می‌توانند ماهی یک یورو تبلتی امانت بگیرند و در دسامبر هر سه‌شنبه کارکنان روزنامه کار با اپلیکیشن را توضیح می‌دهند."
+          de: "Abonnenten können ein Tablet für einen Euro im Monat leihen. Im Dezember erklären Mitarbeiter jeden Dienstag die App."
+
+  # Teil 3: ten advertisements, seven situations; one situation has no advertisement (0).
+  - texts:
+      - id: a
+        title: Handy-Doktor
+        body: |
+          Display gebrochen? Akku schwach? Wir reparieren Smartphones und Tablets aller Marken, meistens noch am selben Tag. Kommen Sie einfach vorbei, ein Termin ist nicht nötig.
+          Mo–Sa 10–19 Uhr, Bahnhofstraße 12
+      - id: b
+        title: Zweite Chance – gebrauchte Elektronik
+        body: |
+          Geprüfte gebrauchte Laptops, Kameras und Spielkonsolen mit zwölf Monaten Garantie, bis zu 50 % günstiger als neu. Wir kaufen auch Ihre alten Computer, Handys und Kameras an: Bringen Sie das Gerät vorbei, und Sie bekommen sofort ein Angebot.
+      - id: c
+        title: Verbraucherberatung im Rathaus
+        body: |
+          Ärger mit einem Online-Shop? Ihre Reklamation wird nicht akzeptiert? Unsere Fachleute erklären Ihnen Ihre Rechte als Kundin oder Kunde und helfen beim Brief an die Firma. Persönlich oder am Telefon; 15 Minuten Beratung kosten 10 Euro.
+      - id: d
+        title: Fotostudio Lichtblick
+        body: |
+          Ihre Erinnerungen sollen nicht verloren gehen: Wir digitalisieren alte Fotos, Dias und Videokassetten. Sie bekommen alles auf einem USB-Stick und können es am Computer oder am Fernseher ansehen. Fertig in zwei Wochen.
+      - id: e
+        title: Kinderflohmarkt auf dem Schulhof
+        body: |
+          Spielzeug, Kinderkleidung und Kinderbücher aus zweiter Hand. Sonntag, 9–14 Uhr, Grundschule am Park. Ein Verkaufstisch kostet 5 Euro; bitte melden Sie sich bis Freitag an.
+      - id: f
+        title: PC-Hilfe Engel
+        body: |
+          Ihr Computer ist langsam, der Drucker druckt nicht, oder das WLAN funktioniert nicht? Wir kommen zu Ihnen nach Hause, richten neue Geräte ein und erklären alles in Ruhe, auch abends und am Wochenende.
+      - id: g
+        title: Stadtbibliothek – nicht nur Bücher
+        body: |
+          Bei uns leihen Sie auch Filme, Hörbücher und Spiele für die Konsole aus. Mit dem Bibliotheksausweis (20 Euro im Jahr) können Sie außerdem E-Books und Hörbücher kostenlos auf Ihr Handy laden.
+      - id: h
+        title: Möbelhaus Wohnwelt
+        body: |
+          Großer Räumungsverkauf: Alle Sofas, Sessel und Betten bis zu 40 % reduziert. Ab einem Einkauf von 500 Euro liefern wir kostenlos und bauen die Möbel bei Ihnen auf.
+      - id: i
+        title: Radio Welle 7 sucht Sie!
+        body: |
+          Sie wohnen gern in Ihrem Stadtteil und möchten davon erzählen? Kommen Sie zu uns ins Studio und sprechen Sie in unserer Sendung „Mein Viertel“. Erfahrung ist nicht nötig.
+      - id: j
+        title: Elektromarkt Strom & Co.
+        body: |
+          Nur diese Woche: neue Waschmaschinen und Kühlschränke zu Sonderpreisen. Wenn wir Ihr neues Gerät liefern, nehmen wir das alte kostenlos mit.
+    items:
+      - id: i1
+        type: which-text
+        prompt: Ihr Nachbar möchte seinen alten Laptop verkaufen.
+        answer: b
+        explanation:
+          en: "*Zweite Chance* also buys old computers: *Wir kaufen auch Ihre alten Computer … an*."
+          fa: "فروشگاه *Zweite Chance* رایانه‌های کهنه را هم می‌خرد: *Wir kaufen auch Ihre alten Computer … an*."
+          de: "*Zweite Chance* kauft auch alte Computer an."
+      - id: i2
+        type: which-text
+        prompt: Ihre Freundin hat im Internet eine Jacke bestellt. Die Jacke ist kaputt, aber der Shop will sie nicht zurücknehmen.
+        answer: c
+        explanation:
+          en: "The consumer advice service explains your rights when a shop does not accept a complaint (*Reklamation*)."
+          fa: "مرکز مشاورهٔ مصرف‌کنندگان حقوق مشتری را توضیح می‌دهد، وقتی فروشگاهی شکایت از کالا (*Reklamation*) را نمی‌پذیرد."
+          de: "Die Verbraucherberatung hilft, wenn ein Shop eine *Reklamation* nicht akzeptiert."
+      - id: i3
+        type: which-text
+        prompt: Ihre Eltern haben viele alte Urlaubsvideos auf Kassetten und möchten sie am Computer ansehen.
+        answer: d
+        explanation:
+          en: "*Lichtblick* digitalises old video cassettes (*Videokassetten*) and puts them on a USB stick."
+          fa: "استودیوی *Lichtblick* نوارهای ویدیویی کهنه (*Videokassetten*) را دیجیتال می‌کند و روی حافظهٔ *USB* می‌ریزد."
+          de: "*Lichtblick* digitalisiert *Videokassetten*. Man bekommt sie auf einem USB-Stick."
+      - id: i4
+        type: which-text
+        prompt: Das Display vom Handy Ihres Kollegen ist kaputt. Er braucht das Handy schnell wieder.
+        answer: a
+        explanation:
+          en: "*Handy-Doktor* repairs broken displays, *meistens noch am selben Tag*: usually the same day, without an appointment."
+          fa: "*Handy-Doktor* صفحه‌نمایش شکسته را تعمیر می‌کند، *meistens noch am selben Tag*، یعنی معمولاً همان روز و بی‌آنکه وقت قبلی لازم باشد."
+          de: "Der *Handy-Doktor* repariert ein gebrochenes Display *meistens noch am selben Tag*."
+      - id: i5
+        type: which-text
+        prompt: Ihre Großmutter hat einen neuen Laptop. Sie braucht jemanden, der ihr zu Hause das Internet einrichtet.
+        answer: f
+        explanation:
+          en: "*PC-Hilfe Engel* comes to your home (*zu Ihnen nach Hause*), sets up new devices and helps when the Wi-Fi does not work."
+          fa: "*PC-Hilfe Engel* به خانهٔ مشتری می‌آید (*zu Ihnen nach Hause*)، دستگاه‌های تازه را راه‌اندازی می‌کند و در مشکل *WLAN* کمک می‌کند."
+          de: "*PC-Hilfe Engel* kommt *zu Ihnen nach Hause* und richtet neue Geräte und das WLAN ein."
+      - id: i6
+        type: which-text
+        prompt: Sie hören gern Hörbücher, möchten aber nicht viel Geld dafür ausgeben.
+        answer: g
+        explanation:
+          en: "With a library card for 20 euros a year you borrow audiobooks or download them free of charge (*kostenlos*)."
+          fa: "با کارت کتابخانه به بهای سالی ۲۰ یورو می‌توان کتاب صوتی امانت گرفت یا آن را رایگان (*kostenlos*) روی گوشی آورد."
+          de: "Mit dem Bibliotheksausweis für 20 Euro im Jahr leiht man Hörbücher oder lädt sie *kostenlos* auf das Handy."
+      - id: i7
+        type: which-text
+        prompt: Sie haben ein neues Sofa gekauft und möchten Ihr altes Sofa verkaufen.
+        answer: "0"
+        explanation:
+          en: "No advertisement buys furniture: *Wohnwelt* sells sofas, *Zweite Chance* buys only electronic devices, and *Strom & Co.* takes away old appliances."
+          fa: "هیچ آگهی‌ای مبل نمی‌خرد: *Wohnwelt* مبل می‌فروشد، *Zweite Chance* فقط دستگاه‌های الکترونیکی می‌خرد و *Strom & Co.* فقط لوازم برقی کهنه را می‌برد."
+          de: "Keine Anzeige kauft Möbel: *Wohnwelt* verkauft Sofas, *Zweite Chance* kauft nur Elektronik, *Strom & Co.* nimmt alte Haushaltsgeräte mit."
+
+  # Teil 4: seven comments on one question (Sollen Geschäfte auch am Sonntag öffnen?); is the writer for it?
+  - texts:
+      - id: a
+        title: Tim
+        body: |
+          Ich arbeite von Montag bis Samstag oft bis spät am Abend. Wann soll ich denn in Ruhe einkaufen? Am Sonntag hätte ich endlich Zeit, durch die Geschäfte zu bummeln. In vielen anderen Ländern ist das ganz normal, und niemand findet es schlimm.
+      - id: b
+        title: Petra
+        body: |
+          Ich bin Verkäuferin in einem Kaufhaus und stehe schon jetzt jeden Samstag an der Kasse. Wenn die Läden auch sonntags offen sind, sehe ich meine Familie bald gar nicht mehr. Ein Tag in der Woche muss für alle frei bleiben.
+      - id: c
+        title: Murat
+        body: |
+          Ich habe einen kleinen Laden mit Geschenkartikeln. Die Leute bestellen heute immer mehr im Internet, und das auch am Sonntag. Solange ich an diesem Tag nicht öffnen darf, verliere ich Kunden an die großen Online-Shops. Für kleine Geschäfte wie meins wäre der Sonntag eine Chance.
+      - id: d
+        title: Lea
+        body: |
+          Ehrlich gesagt verstehe ich die ganze Diskussion nicht. Wer am Sonntag Milch braucht, bekommt sie an der Tankstelle oder im Bahnhof. Mir gefällt, dass die Stadt am Sonntag ruhig ist und die Leute in den Park oder ins Museum gehen statt ins Kaufhaus. So soll es bleiben.
+      - id: e
+        title: Günter
+        body: |
+          Früher habe ich auch so gedacht wie die meisten in meinem Alter: Der Sonntag gehört der Familie. Aber heute sehe ich, wie leer unsere Innenstadt geworden ist. Ein paar offene Sonntage mehr im Jahr würden wieder Leben in die Stadt bringen. Jeden Sonntag muss es ja nicht sein.
+      - id: f
+        title: Sandra
+        body: |
+          Als Mutter von drei Kindern ist mir der Sonntag als Familientag wichtig. Wir machen Ausflüge oder kochen zusammen. Wenn die Geschäfte offen wären, würden meine Kinder bestimmt den ganzen Tag ins Einkaufszentrum wollen. Nein danke!
+      - id: g
+        title: Felix
+        body: |
+          Ich verstehe die Sorgen der Verkäuferinnen und Verkäufer. Aber man könnte doch klare Regeln machen: Wer sonntags arbeitet, bekommt mehr Geld und dafür einen anderen Tag frei. Dann hätten alle etwas davon, und ich könnte meine Einkäufe endlich am Wochenende erledigen.
+    items:
+      - id: i1
+        type: ja-nein
+        prompt: Ist Tim dafür, dass die Geschäfte am Sonntag öffnen?
+        answer: true
+        explanation:
+          en: "He works long hours all week; on Sunday *hätte ich endlich Zeit*, he would at last have time to shop."
+          fa: "او تمام هفته تا دیروقت کار می‌کند و روز یکشنبه *hätte ich endlich Zeit*، یعنی سرانجام برای خرید وقت داشت."
+          de: "Er arbeitet die ganze Woche lang. Am Sonntag *hätte er endlich Zeit* zum Einkaufen."
+      - id: i2
+        type: ja-nein
+        prompt: Ist Petra dafür, dass die Geschäfte am Sonntag öffnen?
+        answer: false
+        explanation:
+          en: "As a shop assistant she would hardly see her family; *Ein Tag in der Woche muss für alle frei bleiben*."
+          fa: "او فروشنده است و در این صورت خانواده‌اش را تقریباً نمی‌بیند؛ می‌گوید *Ein Tag in der Woche muss für alle frei bleiben*، یعنی یک روز هفته باید برای همه تعطیل بماند."
+          de: "Sie ist Verkäuferin. Sie sagt: *Ein Tag in der Woche muss für alle frei bleiben.*"
+      - id: i3
+        type: ja-nein
+        prompt: Ist Murat dafür, dass die Geschäfte am Sonntag öffnen?
+        answer: true
+        explanation:
+          en: "He loses customers to online shops; for small shops Sunday *wäre eine Chance*: would be a chance."
+          fa: "او مشتری‌هایش را به فروشگاه‌های اینترنتی می‌بازد؛ به نظرش یکشنبه برای مغازه‌های کوچک *wäre eine Chance*، یعنی فرصتی می‌شد."
+          de: "Er verliert Kunden an Online-Shops. Für kleine Geschäfte *wäre der Sonntag eine Chance*."
+      - id: i4
+        type: ja-nein
+        prompt: Ist Lea dafür, dass die Geschäfte am Sonntag öffnen?
+        answer: false
+        explanation:
+          en: "She likes the quiet Sunday city and says *So soll es bleiben*: it should stay as it is."
+          fa: "او شهر آرام روز یکشنبه را دوست دارد و می‌گوید *So soll es bleiben*، یعنی همین‌طور بماند."
+          de: "Ihr gefällt die ruhige Stadt am Sonntag. Sie sagt: *So soll es bleiben.*"
+      - id: i5
+        type: ja-nein
+        prompt: Ist Günter dafür, dass die Geschäfte am Sonntag öffnen?
+        answer: true
+        explanation:
+          en: "He used to think otherwise; now he wants *ein paar offene Sonntage mehr*, a few more open Sundays, though not every Sunday."
+          fa: "او پیش‌تر طور دیگری فکر می‌کرد؛ اکنون *ein paar offene Sonntage mehr*، یعنی چند یکشنبهٔ باز بیشتر در سال، می‌خواهد، هرچند نه هر یکشنبه."
+          de: "Früher war er dagegen. Heute möchte er *ein paar offene Sonntage mehr*, aber nicht jeden Sonntag."
+      - id: i6
+        type: ja-nein
+        prompt: Ist Sandra dafür, dass die Geschäfte am Sonntag öffnen?
+        answer: false
+        explanation:
+          en: "Sunday is her family day; open shops would draw her children to the shopping centre. *Nein danke!*"
+          fa: "یکشنبه برای او روز خانواده است؛ اگر مغازه‌ها باز باشند، بچه‌هایش می‌خواهند به مرکز خرید بروند. *Nein danke!*، یعنی نه، ممنون!"
+          de: "Der Sonntag ist ihr Familientag. Sie schreibt: *Nein danke!*"
+      - id: i7
+        type: ja-nein
+        prompt: Ist Felix dafür, dass die Geschäfte am Sonntag öffnen?
+        answer: true
+        explanation:
+          en: "He wants clear rules for the staff, *Dann hätten alle etwas davon*, and he could shop at the weekend."
+          fa: "او برای کارکنان قاعده‌های روشنی می‌خواهد و می‌گوید *Dann hätten alle etwas davon*، یعنی آن‌وقت همه سود می‌بردند؛ خودش هم می‌توانست آخر هفته خرید کند."
+          de: "Er will klare Regeln für die Verkäufer. *Dann hätten alle etwas davon*, und er könnte am Wochenende einkaufen."
+
+  # Teil 5: one set of rules, four questions, a, b or c.
+  - texts:
+      - id: a
+        title: "Kaufhaus Becker: Umtausch, Rückgabe und Reklamation"
+        body: |
+          Umtausch und Rückgabe
+          Sie haben etwas gekauft, das Ihnen nicht gefällt oder nicht passt? Kein Problem: Innerhalb von 30 Tagen nach dem Kauf können Sie fast alle Artikel umtauschen oder zurückgeben. Bitte bringen Sie dafür den Kassenbon mit. Die Ware muss unbenutzt und in der Originalverpackung sein. Den Kaufpreis bekommen Sie so zurück, wie Sie bezahlt haben: bar oder auf Ihre Karte.
+
+          Nicht umgetauscht werden: Unterwäsche und Badebekleidung, geöffnete CDs, DVDs und Computerspiele sowie Waren aus dem Sonderverkauf, auf denen „Kein Umtausch“ steht.
+
+          Online bestellt?
+          Artikel aus unserem Online-Shop können Sie in jeder Filiale zurückgeben oder kostenlos mit der Post zurückschicken. Den Rücksendeschein finden Sie in Ihrem Kundenkonto.
+
+          Reklamation
+          Ist ein Artikel kaputt oder funktioniert er nicht richtig, haben Sie zwei Jahre Gewährleistung. Melden Sie den Fehler bitte so schnell wie möglich an der Kundeninformation im Erdgeschoss. Zuerst versuchen wir, den Artikel zu reparieren. Ist das nicht möglich, bekommen Sie einen neuen Artikel oder Ihr Geld zurück. Große Geräte wie Waschmaschinen holen wir bei Ihnen zu Hause ab; rufen Sie dafür bitte unseren Kundenservice an.
+
+          Ohne Kassenbon?
+          Haben Sie den Kassenbon verloren, können wir Ihnen leider kein Geld zurückzahlen. Wenn wir Ihren Kauf in unserem System finden, zum Beispiel weil Sie mit Karte bezahlt haben, bekommen Sie einen Gutschein über den Kaufpreis.
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: Wenn Sie einen Artikel mit Kassenbon zurückgeben, bekommen Sie das Geld …
+        options:
+          - immer bar.
+          - als Gutschein.
+          - so zurück, wie Sie bezahlt haben.
+        answer: so zurück, wie Sie bezahlt haben.
+        explanation:
+          en: "*Den Kaufpreis bekommen Sie so zurück, wie Sie bezahlt haben*: in cash or on your card."
+          fa: "*Den Kaufpreis bekommen Sie so zurück, wie Sie bezahlt haben*؛ یعنی پول به همان شکلی برمی‌گردد که پرداخت شده است: نقدی یا به کارت."
+          de: "*Den Kaufpreis bekommen Sie so zurück, wie Sie bezahlt haben*: bar oder auf die Karte."
+      - id: i2
+        type: multiple-choice
+        prompt: Was können Sie nicht umtauschen?
+        options:
+          - Eine Badehose.
+          - Einen Pullover, der Ihnen nicht passt.
+          - Ein Computerspiel, das noch verpackt ist.
+        answer: Eine Badehose.
+        explanation:
+          en: "*Badebekleidung*, swimwear, is never exchanged. Computer games are excluded only once they are opened (*geöffnet*)."
+          fa: "لباس شنا (*Badebekleidung*) تعویض نمی‌شود. بازی رایانه‌ای فقط وقتی تعویض نمی‌شود که باز شده باشد (*geöffnet*)."
+          de: "*Badebekleidung* wird nicht umgetauscht. Computerspiele nur dann nicht, wenn sie *geöffnet* sind."
+      - id: i3
+        type: multiple-choice
+        prompt: Ihr neuer Föhn funktioniert nach drei Monaten nicht mehr. Was passiert zuerst?
+        options:
+          - Sie bekommen sofort einen neuen Föhn.
+          - Das Kaufhaus versucht, den Föhn zu reparieren.
+          - Sie bekommen Ihr Geld zurück.
+        answer: Das Kaufhaus versucht, den Föhn zu reparieren.
+        explanation:
+          en: "*Zuerst versuchen wir, den Artikel zu reparieren*: a new item or the money only comes if the repair is not possible."
+          fa: "*Zuerst versuchen wir, den Artikel zu reparieren*؛ یعنی نخست تعمیر را امتحان می‌کنند و فقط اگر ممکن نباشد، کالای تازه یا پول می‌دهند."
+          de: "*Zuerst versuchen wir, den Artikel zu reparieren.* Erst wenn das nicht geht, gibt es einen neuen Artikel oder das Geld."
+      - id: i4
+        type: multiple-choice
+        prompt: Sie haben den Kassenbon verloren, aber mit Karte bezahlt. Dann …
+        options:
+          - bekommen Sie das Geld auf Ihre Karte zurück.
+          - können Sie einen Gutschein bekommen.
+          - können Sie den Artikel gar nicht zurückgeben.
+        answer: können Sie einen Gutschein bekommen.
+        explanation:
+          en: "Without a receipt there is no money back, but if the shop finds the card payment, you get a voucher (*Gutschein*)."
+          fa: "بی رسید خرید پولی پس داده نمی‌شود، ولی اگر فروشگاه پرداخت با کارت را پیدا کند، به‌جای آن کارت هدیه (*Gutschein*) می‌گیرید."
+          de: "Ohne Kassenbon gibt es kein Geld zurück. Findet das Kaufhaus die Zahlung mit Karte, bekommen Sie einen *Gutschein*."
+
+hoeren:
+  # Teil 1: five short texts, each heard twice; per text a statement, then a question.
+  - texts:
+      - id: a
+        title: Auf dem Anrufbeantworter
+        speakers:
+          - { name: Herr Brandt, voice: thorsten }
+        lines:
+          - speaker: Herr Brandt
+            text: Guten Tag, Frau Yilmaz, hier ist Peter Brandt vom Computerladen Brandt in der Schillerstraße. Es geht um Ihren Laptop. Er ist leider noch nicht fertig, denn das Ersatzteil für die Tastatur ist erst heute Morgen gekommen.
+          - speaker: Herr Brandt
+            text: Wir bauen es morgen ein, dann können Sie den Laptop am Donnerstag ab vierzehn Uhr abholen. Und eine gute Nachricht habe ich auch noch. Die Reparatur wird billiger als gedacht, nicht neunzig, sondern nur siebzig Euro. Bis Donnerstag!
+      - id: b
+        title: Im Radio
+        speakers:
+          - { name: Moderatorin, voice: kerstin }
+        lines:
+          - speaker: Moderatorin
+            text: Und jetzt noch ein Tipp für alle, die sich für Technik interessieren. Am Samstag und Sonntag findet in der Stadthalle die Messe „Technik zum Anfassen“ statt. Dort können Sie kleine Roboter selbst bauen, Drohnen fliegen lassen und die neuesten Spielkonsolen ausprobieren.
+          - speaker: Moderatorin
+            text: Kinder unter zwölf Jahren kommen kostenlos hinein, Erwachsene zahlen acht Euro. Wer die Eintrittskarte vorher im Internet kauft, zahlt nur sechs Euro. Die Messe ist an beiden Tagen von zehn bis achtzehn Uhr geöffnet.
+      - id: c
+        title: Im Kaufhaus
+        speakers:
+          - { name: Ansage, voice: thorsten }
+        lines:
+          - speaker: Ansage
+            text: Liebe Kundinnen und Kunden, herzlich willkommen im Kaufhaus Lindner. Nur heute bis Ladenschluss bekommen Sie in unserer Abteilung für Haushaltsgeräte im dritten Stock alle Kaffeemaschinen zwanzig Prozent günstiger.
+          - speaker: Ansage
+            text: Mit unserer Kundenkarte bekommen Sie außerdem ein Paket Kaffee gratis dazu. Sie haben noch keine Kundenkarte? Die bekommen Sie kostenlos an der Information im Erdgeschoss.
+      - id: d
+        title: Eine Nachricht von Mia
+        speakers:
+          - { name: Mia, voice: kerstin }
+        lines:
+          - speaker: Mia
+            text: Hallo Ben, hier ist Mia. Du, ich habe gerade gesehen, dass die neue Staffel von der Krimiserie da ist, von der ich dir erzählt habe. Wollen wir sie am Freitagabend zusammen bei mir anschauen?
+          - speaker: Mia
+            text: Das Problem ist nur, ich habe mein Abo bei dem Streamingdienst letzten Monat gekündigt. Kannst du dich vielleicht mit deinem Konto bei mir anmelden? Ich mache dafür Pizza für uns beide. Ruf mich doch zurück!
+      - id: e
+        title: Beim Kundenservice
+        speakers:
+          - { name: Ansage, voice: kerstin }
+        lines:
+          - speaker: Ansage
+            text: Herzlich willkommen beim Kundenservice von Netzfix, Ihrem Internetanbieter. Leider sind im Moment alle Mitarbeiterinnen und Mitarbeiter im Gespräch. Die Wartezeit beträgt etwa fünfzehn Minuten.
+          - speaker: Ansage
+            text: Viele Störungen können Sie aber auch selbst beheben. Ziehen Sie den Stecker Ihres Routers für dreißig Sekunden aus der Steckdose und stecken Sie ihn dann wieder ein. Funktioniert Ihr Internet danach immer noch nicht, bleiben Sie bitte in der Leitung.
+    items:
+      - id: i1
+        type: richtig-falsch
+        prompt: Der Laptop von Frau Yilmaz ist schon repariert.
+        answer: false
+        explanation:
+          en: "*Er ist leider noch nicht fertig*: the spare part only came this morning; it is fitted tomorrow."
+          fa: "*Er ist leider noch nicht fertig*، یعنی لپ‌تاپ هنوز آماده نیست؛ قطعهٔ یدکی تازه امروز صبح رسیده و فردا نصب می‌شود."
+          de: "*Er ist leider noch nicht fertig.* Das Ersatzteil ist erst heute gekommen."
+      - id: i2
+        type: multiple-choice
+        prompt: Wie viel kostet die Reparatur?
+        options:
+          - 90 Euro.
+          - 14 Euro.
+          - 70 Euro.
+        answer: 70 Euro.
+        explanation:
+          en: "*Nicht neunzig, sondern nur siebzig Euro*: not ninety but only seventy euros. Fourteen is the time (two p.m.)."
+          fa: "*nicht neunzig, sondern nur siebzig Euro*، یعنی نه نود، بلکه فقط هفتاد یورو. عدد چهارده به ساعت تحویل مربوط است: ساعت ۱۴."
+          de: "Er sagt: *nicht neunzig, sondern nur siebzig Euro.* Vierzehn ist die Uhrzeit."
+      - id: i3
+        type: richtig-falsch
+        prompt: Die Messe ist am Samstag und am Sonntag.
+        answer: true
+        explanation:
+          en: "*Am Samstag und Sonntag findet … die Messe … statt*, and it is open *an beiden Tagen*: on both days."
+          fa: "نمایشگاه شنبه و یکشنبه برگزار می‌شود (*am Samstag und Sonntag*) و *an beiden Tagen*، یعنی هر دو روز، باز است."
+          de: "Die Messe ist *am Samstag und Sonntag*. Sie ist *an beiden Tagen* geöffnet."
+      - id: i4
+        type: multiple-choice
+        prompt: Wie bekommen Erwachsene die Eintrittskarte billiger?
+        options:
+          - Wenn sie mit Kindern kommen.
+          - Wenn sie die Karte im Internet kaufen.
+          - Wenn sie am Sonntag kommen.
+        answer: Wenn sie die Karte im Internet kaufen.
+        explanation:
+          en: "Bought *vorher im Internet*, in advance online, the ticket costs six euros instead of eight."
+          fa: "اگر بلیت را *vorher im Internet*، یعنی از پیش و از راه اینترنت، بخرند، به‌جای هشت یورو شش یورو می‌پردازند."
+          de: "Wer die Karte *vorher im Internet* kauft, zahlt sechs statt acht Euro."
+      - id: i5
+        type: richtig-falsch
+        prompt: Die Kaffeemaschinen sind die ganze Woche billiger.
+        answer: false
+        explanation:
+          en: "The offer is *nur heute bis Ladenschluss*: only today, until the shop closes."
+          fa: "این تخفیف *nur heute bis Ladenschluss* است، یعنی فقط امروز تا وقت بسته شدن فروشگاه."
+          de: "Das Angebot gilt *nur heute bis Ladenschluss*."
+      - id: i6
+        type: multiple-choice
+        prompt: Wo bekommt man die Kundenkarte?
+        options:
+          - Im dritten Stock.
+          - An der Kasse.
+          - Im Erdgeschoss.
+        answer: Im Erdgeschoss.
+        explanation:
+          en: "The card is free *an der Information im Erdgeschoss*: at the information desk on the ground floor."
+          fa: "کارت مشتری را *an der Information im Erdgeschoss*، یعنی در باجهٔ اطلاعات طبقهٔ همکف، رایگان می‌دهند."
+          de: "Man bekommt sie kostenlos *an der Information im Erdgeschoss*."
+      - id: i7
+        type: richtig-falsch
+        prompt: Mia lädt Ben zu sich nach Hause ein.
+        answer: true
+        explanation:
+          en: "She asks him to watch the series together *bei mir*, at her place, on Friday evening."
+          fa: "او از *Ben* می‌خواهد که جمعه شب سریال را با هم *bei mir*، یعنی در خانهٔ او، تماشا کنند."
+          de: "Sie möchte die Serie am Freitagabend *bei mir*, also bei sich zu Hause, ansehen."
+      - id: i8
+        type: multiple-choice
+        prompt: Was ist Mias Problem?
+        options:
+          - Sie hat kein Abo mehr.
+          - Ihr Fernseher ist kaputt.
+          - Sie hat am Freitag keine Zeit.
+        answer: Sie hat kein Abo mehr.
+        explanation:
+          en: "She *hat ihr Abo … gekündigt*, cancelled her subscription, so Ben should sign in with his account."
+          fa: "او اشتراکش را لغو کرده است (*Abo … gekündigt*)؛ برای همین *Ben* باید با حساب خودش وارد شود."
+          de: "Sie hat ihr *Abo gekündigt*. Ben soll sich mit seinem Konto anmelden."
+      - id: i9
+        type: richtig-falsch
+        prompt: Im Moment muss man etwa eine Viertelstunde warten.
+        answer: true
+        explanation:
+          en: "*Die Wartezeit beträgt etwa fünfzehn Minuten*: about fifteen minutes, a quarter of an hour."
+          fa: "*Die Wartezeit beträgt etwa fünfzehn Minuten*، یعنی زمان انتظار حدود پانزده دقیقه، یک ربع ساعت، است."
+          de: "*Die Wartezeit beträgt etwa fünfzehn Minuten*, also eine Viertelstunde."
+      - id: i10
+        type: multiple-choice
+        prompt: Was kann man bei einer Störung selbst machen?
+        options:
+          - Einen neuen Router kaufen.
+          - Den Router kurz vom Strom trennen.
+          - Später noch einmal anrufen.
+        answer: Den Router kurz vom Strom trennen.
+        explanation:
+          en: "Pull the router's plug out of the socket (*Steckdose*) for thirty seconds and put it back in."
+          fa: "دوشاخهٔ مودم را سی ثانیه از پریز (*Steckdose*) بیرون بکشید و دوباره وصل کنید."
+          de: "Man zieht den Stecker vom Router für dreißig Sekunden aus der *Steckdose*."
+
+  # Teil 2: one talk to an audience, heard once; five questions, a, b or c.
+  - texts:
+      - id: a
+        title: Eine Führung durch das Funkhaus
+        speakers:
+          - { name: Herr Hofmann, voice: thorsten }
+        lines:
+          - speaker: Herr Hofmann
+            text: Guten Morgen, meine Damen und Herren, und herzlich willkommen bei Radio Mittelland! Mein Name ist Daniel Hofmann. Ich arbeite seit zwölf Jahren hier als Redakteur und führe Sie heute durch unser Funkhaus. Die Führung dauert ungefähr eine Stunde.
+          - speaker: Herr Hofmann
+            text: Bevor wir anfangen, habe ich eine Bitte. In den Studios muss es ganz ruhig sein. Schalten Sie Ihre Handys deshalb bitte jetzt schon aus, nicht nur leise. Auch ein Handy, das nur vibriert, hört man im Mikrofon.
+          - speaker: Herr Hofmann
+            text: Wir beginnen im Keller, in unserem Archiv. Dort stehen über zweihunderttausend Schallplatten und CDs. Die meiste Musik spielen wir heute zwar vom Computer, aber für besondere Sendungen holen die Kollegen immer noch gern eine alte Platte aus dem Regal.
+          - speaker: Herr Hofmann
+            text: Danach gehen wir in den ersten Stock, in die Nachrichtenredaktion. Dort wird Tag und Nacht gearbeitet, denn wir senden jede Stunde Nachrichten, auch am Wochenende. Die Kollegen dort haben wenig Zeit. Stellen Sie Ihre Fragen deshalb bitte erst, wenn wir wieder draußen auf dem Flur sind.
+          - speaker: Herr Hofmann
+            text: Der Höhepunkt ist dann Studio drei. Dort läuft gerade unsere Morgensendung, live. Immer wenn die Moderatorin Musik spielt, dürfen Sie kurz hineingehen und sich an das Mikrofon setzen. Fotos sind im Studio erlaubt, aber bitte ohne Blitz.
+          - speaker: Herr Hofmann
+            text: Zum Schluss haben wir noch eine kleine Überraschung für Sie. In unserem Übungsstudio können Sie selbst eine kurze Nachricht sprechen, wie ein richtiger Sprecher. Die Aufnahme schicken wir Ihnen danach per E-Mail. Und wer möchte, trinkt am Ende noch einen Kaffee in unserer Kantine.
+          - speaker: Herr Hofmann
+            text: So, haben Sie noch Fragen? Nein? Dann folgen Sie mir bitte zum Aufzug.
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: Warum sollen die Besucher ihr Handy ausschalten?
+        options:
+          - Weil man im Funkhaus nicht telefonieren darf.
+          - Weil man auch ein Handy, das nur vibriert, im Mikrofon hört.
+          - Weil Fotos im Funkhaus verboten sind.
+        answer: Weil man auch ein Handy, das nur vibriert, im Mikrofon hört.
+        explanation:
+          en: "*Auch ein Handy, das nur vibriert, hört man im Mikrofon*: even a vibrating phone can be heard on the microphone."
+          fa: "*Auch ein Handy, das nur vibriert, hört man im Mikrofon*، یعنی حتی صدای گوشی‌ای که فقط می‌لرزد در میکروفون شنیده می‌شود."
+          de: "Er sagt: *Auch ein Handy, das nur vibriert, hört man im Mikrofon.*"
+      - id: i2
+        type: multiple-choice
+        prompt: Was erfahren die Besucher über das Archiv?
+        options:
+          - Die Kollegen spielen manchmal noch alte Schallplatten.
+          - Dort gibt es nur noch Musik auf dem Computer.
+          - Besucher dürfen das Archiv nicht betreten.
+        answer: Die Kollegen spielen manchmal noch alte Schallplatten.
+        explanation:
+          en: "For special programmes the colleagues *holen … immer noch gern eine alte Platte aus dem Regal*: still like to take out an old record."
+          fa: "همکاران برای برنامه‌های ویژه *immer noch gern eine alte Platte* از قفسه برمی‌دارند، یعنی هنوز هم با میل صفحهٔ گرامافون قدیمی پخش می‌کنند."
+          de: "Für besondere Sendungen holen die Kollegen *immer noch gern eine alte Platte aus dem Regal*."
+      - id: i3
+        type: multiple-choice
+        prompt: In der Nachrichtenredaktion sollen die Besucher …
+        options:
+          - mit den Journalisten sprechen.
+          - eine Nachricht sprechen.
+          - ihre Fragen erst später stellen.
+        answer: ihre Fragen erst später stellen.
+        explanation:
+          en: "The colleagues in the newsroom have little time, so questions come *erst, wenn wir wieder draußen auf dem Flur sind*: only back in the corridor."
+          fa: "همکاران بخش خبر وقت کمی دارند؛ پس پرسش‌ها را باید *erst, wenn wir wieder draußen auf dem Flur sind*، یعنی پس از بیرون آمدن به راهرو، پرسید."
+          de: "Die Kollegen haben wenig Zeit. Fragen sollen die Besucher *erst draußen auf dem Flur* stellen."
+      - id: i4
+        type: multiple-choice
+        prompt: Im Studio drei dürfen die Besucher …
+        options:
+          - sich kurz an das Mikrofon setzen.
+          - mit Blitz fotografieren.
+          - die Morgensendung moderieren.
+        answer: sich kurz an das Mikrofon setzen.
+        explanation:
+          en: "While music plays they may go in *und sich an das Mikrofon setzen*. Photos are allowed, but *ohne Blitz*: without flash."
+          fa: "وقتی موسیقی پخش می‌شود، می‌توانند وارد شوند و پشت میکروفون بنشینند (*sich an das Mikrofon setzen*). عکس گرفتن آزاد است، اما *ohne Blitz*، یعنی بدون فلاش."
+          de: "Wenn Musik läuft, dürfen sie *sich an das Mikrofon setzen*. Fotos nur *ohne Blitz*."
+      - id: i5
+        type: multiple-choice
+        prompt: Was bekommen die Besucher nach der Führung?
+        options:
+          - Eine alte CD aus dem Archiv.
+          - Ein Mittagessen in der Kantine.
+          - Ihre eigene Aufnahme per E-Mail.
+        answer: Ihre eigene Aufnahme per E-Mail.
+        explanation:
+          en: "They record a short message in the practice studio, and *Die Aufnahme schicken wir Ihnen … per E-Mail*."
+          fa: "آن‌ها در استودیوی تمرین پیام کوتاهی ضبط می‌کنند و *Die Aufnahme schicken wir Ihnen … per E-Mail*، یعنی فایل ضبط‌شده با ایمیل برایشان فرستاده می‌شود."
+          de: "Sie sprechen eine Nachricht im Übungsstudio. *Die Aufnahme schicken wir Ihnen per E-Mail.*"
+
+  # Teil 3: one conversation of two people, heard once; seven statements.
+  - texts:
+      - id: a
+        title: In der Kaffeeküche im Büro
+        speakers:
+          - { name: Lena, voice: kerstin }
+          - { name: Markus, voice: thorsten }
+        lines:
+          - speaker: Markus
+            text: Morgen, Lena! Du siehst müde aus. Ist alles in Ordnung?
+          - speaker: Lena
+            text: Ach, frag nicht. Ich habe mich gestern den ganzen Abend über unser neues Sofa geärgert.
+          - speaker: Markus
+            text: Ihr habt ein neues Sofa? Das ist doch schön.
+          - speaker: Lena
+            text: Eigentlich schon. Wir haben es in einem Online-Shop bestellt. Sie haben gesagt, die Lieferung dauert zwei Wochen. Gekommen ist es dann nach fünf.
+          - speaker: Markus
+            text: Na ja, Hauptsache, es ist endlich da.
+          - speaker: Lena
+            text: Schön wär's. Wir hatten ein blaues bestellt, und gekommen ist ein graues. Und an einer Seite ist der Stoff kaputt.
+          - speaker: Markus
+            text: Oh nein. Hast du schon mit dem Shop gesprochen?
+          - speaker: Lena
+            text: Ich habe sofort bei der Hotline angerufen. Aber nach vierzig Minuten in der Warteschleife war die Verbindung plötzlich weg. Danach habe ich eine E-Mail mit Fotos geschrieben.
+          - speaker: Markus
+            text: Gut. Fotos sind bei einer Reklamation immer wichtig. Haben sie schon geantwortet?
+          - speaker: Lena
+            text: Ja, heute Morgen. Sie holen das Sofa nächste Woche ab und zahlen uns das ganze Geld zurück. Ein blaues gibt es nämlich erst im Frühling wieder.
+          - speaker: Markus
+            text: Und wartet ihr bis zum Frühling?
+          - speaker: Lena
+            text: Nein, auf keinen Fall. Diesmal kaufen wir in einem richtigen Möbelgeschäft. Da kann ich vorher probesitzen und sehe die Farbe mit meinen eigenen Augen.
+          - speaker: Markus
+            text: Das verstehe ich. Kleidung bestelle ich auch gern im Internet, aber große Sachen kaufe ich lieber im Geschäft.
+          - speaker: Lena
+            text: Und du? Du wolltest dir doch ein neues Handy kaufen.
+          - speaker: Markus
+            text: Das habe ich letzte Woche gemacht, aber kein neues, sondern ein gebrauchtes. Das ist viel billiger und besser für die Umwelt.
+          - speaker: Lena
+            text: Und funktioniert es gut?
+          - speaker: Markus
+            text: Bis jetzt schon. Ich habe es bei einem Händler gekauft, der ein Jahr Garantie gibt. Von einer Privatperson hätte ich kein gebrauchtes Handy gekauft.
+          - speaker: Lena
+            text: Klug. Meine Schwester hat mal eins auf dem Flohmarkt gekauft, und nach zwei Tagen war der Akku kaputt.
+          - speaker: Markus
+            text: Siehst du. Übrigens, mein Bruder arbeitet im Möbelhaus am Stadtrand. Soll ich ihn mal fragen, ob sie gerade Sofas im Angebot haben?
+          - speaker: Lena
+            text: Oh ja, das wäre super! Danke, Markus. So, jetzt muss ich los, meine Besprechung fängt gleich an.
+    items:
+      - id: i1
+        type: richtig-falsch
+        prompt: Das Sofa ist später gekommen als versprochen.
+        answer: true
+        explanation:
+          en: "The shop said two weeks; *Gekommen ist es dann nach fünf*: it came after five."
+          fa: "فروشگاه گفته بود دو هفته طول می‌کشد، ولی *Gekommen ist es dann nach fünf*، یعنی مبل پس از پنج هفته رسید."
+          de: "Der Shop hat zwei Wochen gesagt. *Gekommen ist es dann nach fünf.*"
+      - id: i2
+        type: richtig-falsch
+        prompt: Das Sofa hat die Farbe, die Lena bestellt hat.
+        answer: false
+        explanation:
+          en: "*Wir hatten ein blaues bestellt, und gekommen ist ein graues*: they ordered blue and got grey."
+          fa: "*Wir hatten ein blaues bestellt, und gekommen ist ein graues*، یعنی مبل آبی سفارش داده بودند و مبل خاکستری رسید."
+          de: "Lena sagt: *Wir hatten ein blaues bestellt, und gekommen ist ein graues.*"
+      - id: i3
+        type: richtig-falsch
+        prompt: Lena hat sich zuerst per E-Mail beim Shop beschwert.
+        answer: false
+        explanation:
+          en: "First she rang the hotline (*Ich habe sofort bei der Hotline angerufen*); she wrote the e-mail only after the call was cut off."
+          fa: "او نخست به خط پشتیبانی زنگ زد (*Ich habe sofort bei der Hotline angerufen*) و فقط پس از قطع شدن تماس ایمیل نوشت."
+          de: "Zuerst hat sie *bei der Hotline angerufen*. Die E-Mail hat sie erst *danach* geschrieben."
+      - id: i4
+        type: richtig-falsch
+        prompt: Lena bekommt vom Shop ihr Geld zurück.
+        answer: true
+        explanation:
+          en: "*Sie holen das Sofa nächste Woche ab und zahlen uns das ganze Geld zurück*: the whole price comes back."
+          fa: "*Sie holen das Sofa nächste Woche ab und zahlen uns das ganze Geld zurück*، یعنی هفتهٔ آینده مبل را می‌برند و همهٔ پول را پس می‌دهند."
+          de: "*Sie holen das Sofa nächste Woche ab und zahlen uns das ganze Geld zurück.*"
+      - id: i5
+        type: richtig-falsch
+        prompt: Markus kauft alles lieber im Geschäft als im Internet.
+        answer: false
+        explanation:
+          en: "*Kleidung bestelle ich auch gern im Internet*: he likes to order clothes online; only big things he buys in a shop."
+          fa: "*Kleidung bestelle ich auch gern im Internet*، یعنی لباس را با میل از اینترنت سفارش می‌دهد؛ فقط چیزهای بزرگ را از مغازه می‌خرد."
+          de: "*Kleidung bestelle ich auch gern im Internet.* Nur große Sachen kauft er im Geschäft."
+      - id: i6
+        type: richtig-falsch
+        prompt: Markus hat sein Handy von einer Privatperson gekauft.
+        answer: false
+        explanation:
+          en: "He bought it *bei einem Händler*, a dealer with a year's guarantee; from a private person he would not have bought one."
+          fa: "او گوشی را *bei einem Händler*، یعنی از فروشنده‌ای با یک سال ضمانت، خرید؛ از یک شخص عادی گوشی دست‌دوم نمی‌خرید."
+          de: "Er hat es *bei einem Händler* mit Garantie gekauft. Von einer Privatperson hätte er keins gekauft."
+      - id: i7
+        type: richtig-falsch
+        prompt: Markus will Lena bei der Suche nach einem neuen Sofa helfen.
+        answer: true
+        explanation:
+          en: "He offers to ask his brother at the furniture store *ob sie gerade Sofas im Angebot haben*: whether sofas are on offer."
+          fa: "او پیشنهاد می‌کند از برادرش که در فروشگاه مبل کار می‌کند بپرسد *ob sie gerade Sofas im Angebot haben*، یعنی آیا اکنون مبل با تخفیف دارند."
+          de: "Er will seinen Bruder im Möbelhaus fragen, *ob sie gerade Sofas im Angebot haben*."
+
+  # Teil 4: one radio discussion of a moderator and two guests, heard twice; who says what?
+  - texts:
+      - id: a
+        title: Bezahlen ohne Bargeld?
+        speakers:
+          - { name: Moderator, voice: thorsten }
+          - { name: Frau Becker, voice: eva-k }
+          - { name: Frau Novak, voice: kerstin }
+        lines:
+          - speaker: Moderator
+            text: Guten Abend und willkommen zu unserer Sendung „Thema des Tages“. Immer mehr Menschen bezahlen mit Karte oder mit dem Handy, und manche Geschäfte nehmen gar kein Bargeld mehr an. Brauchen wir Münzen und Scheine überhaupt noch?
+          - speaker: Moderator
+            text: Darüber spreche ich heute mit zwei Gästen. Frau Becker hat eine Bäckerei in der Innenstadt, und Frau Novak arbeitet bei einer Beratungsstelle für Verbraucher. Frau Becker, wie bezahlen Ihre Kunden?
+          - speaker: Frau Becker
+            text: Das hat sich in den letzten Jahren stark verändert. Früher haben fast alle bar bezahlt. Heute zahlt mehr als die Hälfte mit Karte oder Handy, sogar für ein einzelnes Brötchen. Für mich ist das praktisch. Am Abend muss ich nicht mehr so lange Geld zählen, und ich muss nicht jeden Tag zur Bank fahren.
+          - speaker: Moderator
+            text: Aber die Zahlung mit Karte kostet Sie als Geschäft doch auch etwas, oder?
+          - speaker: Frau Becker
+            text: Ja, für jede Zahlung bezahle ich eine kleine Gebühr. Aber das ist es mir wert. Ich spare viel Zeit, und in der Kasse gibt es keine Fehler mehr.
+          - speaker: Moderator
+            text: Frau Novak, Sie sehen das kritischer.
+          - speaker: Frau Novak
+            text: Ja. Ich habe nichts gegen Karten, ich benutze sie selbst. Aber in unsere Beratung kommen viele Menschen, die mit dem digitalen Bezahlen Probleme haben. Ältere Leute ohne Smartphone zum Beispiel, oder Menschen, die bei keiner Bank ein Konto bekommen. Wenn ein Geschäft kein Bargeld mehr annimmt, können diese Menschen dort nicht mehr einkaufen.
+          - speaker: Moderator
+            text: Das habe ich selbst einmal erlebt. Ich stand mit einem Zehn-Euro-Schein in einem Café und konnte meinen Kaffee nicht bezahlen. Darüber habe ich mich ziemlich geärgert.
+          - speaker: Frau Becker
+            text: So etwas würde es bei mir nie geben. Ich nehme beides an, Bargeld und Karte. Jeder Kunde soll selbst entscheiden, wie er bezahlt.
+          - speaker: Frau Novak
+            text: Es geht aber noch um etwas anderes. Mit Bargeld behält man den Überblick. Wer jede Woche einen festen Betrag im Portemonnaie hat, sieht genau, wie viel noch übrig ist. Mit der Karte gibt man oft mehr aus, als man eigentlich wollte. Das sehen wir bei jungen Leuten, die mit Schulden zu uns kommen.
+          - speaker: Moderator
+            text: Und was ist mit der Sicherheit? Viele Menschen haben Angst, dass ihre Daten gestohlen werden.
+          - speaker: Frau Novak
+            text: Ganz falsch ist diese Angst nicht. Bei jeder Zahlung mit Karte entstehen Daten. Die zeigen, wo und wann man was gekauft hat. Wer bar bezahlt, hinterlässt keine solchen Spuren.
+          - speaker: Frau Becker
+            text: Na ja, Bargeld kann man aber auch verlieren, oder es wird gestohlen. In meine Bäckerei wurde vor zwei Jahren eingebrochen, und die ganze Kasse war weg. Seitdem habe ich viel weniger Bargeld im Laden, und ich schlafe ruhiger.
+          - speaker: Moderator
+            text: Zum Schluss noch ein Blick in die Zukunft. Wird es in zwanzig Jahren noch Bargeld geben?
+          - speaker: Frau Becker
+            text: Ich glaube, es wird immer weniger, aber ganz verschwinden wird es nicht. Auf dem Wochenmarkt oder auf dem Flohmarkt zahlen die Leute gern bar.
+          - speaker: Frau Novak
+            text: Ich wünsche mir ein Gesetz, das jedes Geschäft verpflichtet, Scheine und Münzen anzunehmen. Dann wird niemand ausgeschlossen.
+          - speaker: Moderator
+            text: Vielen Dank an meine beiden Gäste. Und Sie, liebe Hörerinnen und Hörer, schreiben Sie uns doch, wie Sie am liebsten bezahlen.
+    items:
+      - id: i1
+        type: who-says
+        prompt: Wenn die Kunden mit Karte zahlen, muss man seltener zur Bank.
+        answer: Frau Becker
+        explanation:
+          en: "Frau Becker: with card payments *muss ich nicht jeden Tag zur Bank fahren*."
+          fa: "*Frau Becker* می‌گوید با پرداخت کارتی *muss ich nicht jeden Tag zur Bank fahren*، یعنی لازم نیست هر روز به بانک برود."
+          de: "Frau Becker sagt: *Ich muss nicht jeden Tag zur Bank fahren.*"
+      - id: i2
+        type: who-says
+        prompt: Manche Menschen können nicht digital bezahlen.
+        answer: Frau Novak
+        explanation:
+          en: "Frau Novak speaks of older people without a smartphone and people without a bank account."
+          fa: "*Frau Novak* از سالمندانی که گوشی هوشمند ندارند و کسانی که حساب بانکی نمی‌گیرند سخن می‌گوید."
+          de: "Frau Novak nennt ältere Leute ohne Smartphone und Menschen ohne Konto."
+      - id: i3
+        type: who-says
+        prompt: Es ist ärgerlich, wenn man nicht bar bezahlen kann.
+        answer: Moderator
+        explanation:
+          en: "The moderator could not pay with a ten-euro note in a café: *Darüber habe ich mich ziemlich geärgert*."
+          fa: "مجری در کافه‌ای نتوانست با اسکناس ده یورویی پول قهوه را بدهد و می‌گوید *Darüber habe ich mich ziemlich geärgert*، یعنی از این بسیار ناراحت شد."
+          de: "Der Moderator konnte im Café nicht bar bezahlen: *Darüber habe ich mich ziemlich geärgert.*"
+      - id: i4
+        type: who-says
+        prompt: Die Kunden sollen selbst wählen, wie sie bezahlen.
+        answer: Frau Becker
+        explanation:
+          en: "Frau Becker takes both: *Jeder Kunde soll selbst entscheiden, wie er bezahlt*."
+          fa: "*Frau Becker* هر دو را می‌پذیرد: *Jeder Kunde soll selbst entscheiden, wie er bezahlt*، یعنی هر مشتری خودش تصمیم بگیرد چگونه بپردازد."
+          de: "Frau Becker: *Jeder Kunde soll selbst entscheiden, wie er bezahlt.*"
+      - id: i5
+        type: who-says
+        prompt: Mit Bargeld weiß man besser, wie viel Geld man ausgibt.
+        answer: Frau Novak
+        explanation:
+          en: "Frau Novak: *Mit Bargeld behält man den Überblick*; with a card people often spend more than they meant to."
+          fa: "*Frau Novak* می‌گوید *Mit Bargeld behält man den Überblick*، یعنی با پول نقد حساب خرج از دست نمی‌رود؛ با کارت آدم اغلب بیش از قصدش خرج می‌کند."
+          de: "Frau Novak: *Mit Bargeld behält man den Überblick.* Mit Karte gibt man oft mehr aus."
+      - id: i6
+        type: who-says
+        prompt: Wer mit Karte zahlt, gibt Informationen über seine Einkäufe weiter.
+        answer: Frau Novak
+        explanation:
+          en: "Frau Novak: every card payment creates data *wo und wann man was gekauft hat*: where, when and what one bought."
+          fa: "به گفتهٔ *Frau Novak* هر پرداخت کارتی داده‌هایی می‌سازد که نشان می‌دهد *wo und wann man was gekauft hat*، یعنی چه چیزی را کجا و کی خریده‌اید."
+          de: "Frau Novak: Bei jeder Kartenzahlung entstehen Daten, *wo und wann man was gekauft hat*."
+      - id: i7
+        type: who-says
+        prompt: Mit wenig Bargeld im Geschäft hat man weniger Sorgen.
+        answer: Frau Becker
+        explanation:
+          en: "After a break-in Frau Becker keeps little cash in the shop, *und ich schlafe ruhiger*: and sleeps more calmly."
+          fa: "*Frau Becker* پس از دزدی از نانوایی‌اش پول نقد کمی در مغازه نگه می‌دارد و می‌گوید *ich schlafe ruhiger*، یعنی آسوده‌تر می‌خوابد."
+          de: "Nach dem Einbruch hat Frau Becker wenig Bargeld im Laden, *und ich schlafe ruhiger*."
+      - id: i8
+        type: who-says
+        prompt: Jedes Geschäft sollte Bargeld annehmen müssen.
+        answer: Frau Novak
+        explanation:
+          en: "Frau Novak wants a law *das jedes Geschäft verpflichtet, Scheine und Münzen anzunehmen*."
+          fa: "*Frau Novak* قانونی می‌خواهد *das jedes Geschäft verpflichtet, Scheine und Münzen anzunehmen*، یعنی هر مغازه‌ای را به پذیرفتن اسکناس و سکه موظف کند."
+          de: "Frau Novak wünscht sich ein Gesetz, *das jedes Geschäft verpflichtet, Scheine und Münzen anzunehmen*."
+
+# Schreiben, Aufgabe 1 to 3, and Sprechen, Teil 1 to 3: each a task in the format of its part,
+# as a writing or speaking node holds it. An AI assistant grades them; they have no key and no review.
+schreiben:
+  - situation: >-
+      Sie haben sich letzten Monat einen neuen Laptop gekauft. Ihr Freund Paul möchte sich auch
+      bald einen neuen Computer kaufen und hat Sie nach Ihren Erfahrungen gefragt.
+    points:
+      - "Beschreiben Sie: Was für einen Laptop haben Sie gekauft, und wo?"
+      - "Begründen Sie: Warum sind Sie mit dem Laptop zufrieden oder nicht zufrieden?"
+      - Machen Sie Paul einen Vorschlag, wie Sie ihm beim Kauf helfen können.
+  - situation: >-
+      Sie haben im Fernsehen eine Diskussionssendung zum Thema „Das Handy beim Essen“ gesehen.
+      Im Online-Gästebuch der Sendung lesen Sie folgende Meinung:
+    opinion:
+      author: Katrin
+      text: >-
+        Bei uns zu Hause gibt es eine klare Regel: Beim Essen liegt kein Handy auf dem Tisch,
+        auch nicht bei den Erwachsenen. Seitdem reden wir in der Familie endlich wieder
+        miteinander. Ich finde, jede Familie sollte so eine Regel haben.
+  - situation: >-
+      Sie haben im Elektrogeschäft Schneider eine Waschmaschine gekauft. Herr Schneider liefert sie
+      am Freitag um zehn Uhr. Sie können an diesem Tag nicht zu Hause sein.
+      Schreiben Sie an Herrn Schneider: Entschuldigen Sie sich höflich und bitten Sie um einen anderen Termin.
+
+sprechen:
+  - situation: >-
+      Ihre Kollegin Frau Wagner geht nach zwanzig Jahren in Ihrer Firma in Rente. Sie möchten zusammen
+      mit Ihrem Gesprächspartner oder Ihrer Gesprächspartnerin ein Abschiedsgeschenk für sie kaufen.
+    points:
+      - Was schenken?
+      - Wie viel Geld ausgeben?
+      - Im Internet oder im Geschäft kaufen?
+      - Wann und wie das Geschenk übergeben?
+  - topic: Einkaufen im Internet oder im Geschäft?
+  - topic: Brauchen wir noch gedruckte Zeitungen und Bücher?
+
+review:
+  - reviewer: Two independent AI agents (Claude Opus 5.5, blind; all 60 items with
+      their texts, then Hören Teil 2 again after one line changed)
+    date: 2026-11-28
+    questions:
+      lesen-1/i1: 45ef67eb
+      lesen-1/i2: 2bf6de66
+      lesen-1/i3: b9ba6b9b
+      lesen-1/i4: 68345ebd
+      lesen-1/i5: 8ffb403e
+      lesen-1/i6: 4bbebe23
+      lesen-2/i1: 77d2731e
+      lesen-2/i2: 1ff0f0cd
+      lesen-2/i3: 11467a31
+      lesen-2/i4: 7a7c48e8
+      lesen-2/i5: 350a075a
+      lesen-2/i6: 0aedffde
+      lesen-3/i1: 3c613632
+      lesen-3/i2: 4d4be306
+      lesen-3/i3: 782540cb
+      lesen-3/i4: 147d78f7
+      lesen-3/i5: 251bb4f7
+      lesen-3/i6: 6e3c1611
+      lesen-3/i7: 6f166c8d
+      lesen-4/i1: 1be5fea8
+      lesen-4/i2: bab82025
+      lesen-4/i3: 00ba8596
+      lesen-4/i4: 94a298eb
+      lesen-4/i5: 84fab9fb
+      lesen-4/i6: 716bf952
+      lesen-4/i7: eb83a6f7
+      lesen-5/i1: d6355ee2
+      lesen-5/i2: d8e648c3
+      lesen-5/i3: f9c1adc6
+      lesen-5/i4: 91b2a2b8
+      hoeren-1/i1: eb7ed0c4
+      hoeren-1/i2: 1b475013
+      hoeren-1/i3: 8a27a374
+      hoeren-1/i4: "39e12037"
+      hoeren-1/i5: df0cb094
+      hoeren-1/i6: c8709a6e
+      hoeren-1/i7: "43491870"
+      hoeren-1/i8: 8fe010bc
+      hoeren-1/i9: 3b18916a
+      hoeren-1/i10: f92d7f38
+      hoeren-2/i1: 854df243
+      hoeren-2/i2: 4fa583ab
+      hoeren-2/i3: 27f862f1
+      hoeren-2/i4: e32b01db
+      hoeren-2/i5: 9efbfff0
+      hoeren-3/i1: 744c1ea8
+      hoeren-3/i2: 4dcacee1
+      hoeren-3/i3: 677402a6
+      hoeren-3/i4: 11effaa9
+      hoeren-3/i5: a5166e6a
+      hoeren-3/i6: c5031b55
+      hoeren-3/i7: 472e7caa
+      hoeren-4/i1: d0e45f73
+      hoeren-4/i2: 680aa86c
+      hoeren-4/i3: 87c16233
+      hoeren-4/i4: a81ebcea
+      hoeren-4/i5: 6172c496
+      hoeren-4/i6: 44bcb100
+      hoeren-4/i7: 0bf94fe5
+      hoeren-4/i8: dae8bd85

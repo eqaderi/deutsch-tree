@@ -1,39 +1,550 @@
 # Vocabulary theme of A2. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-body-illness
 kind: vocabulary
 level: A2
 chapter: a2-words-health-town
 order: 1
-status: coming-soon
+status: published
 title:
   en: "The body and being ill"
   fa: "بدن و بیماری"
   de: "Der Körper und Kranksein"
+attemptSize: 15
 words:
   - word: Körper
+    class: noun
+    article: der
+    plural: Körper
+    level: A2
+    meaning:
+      en: body
+      fa: بدن، جسم
+    definition: alles an einem Menschen oder einem Tier, vom Kopf bis zu den Füßen
+    example:
+      de: Sport ist gut für den Körper.
+      en: Sport is good for the body.
+      fa: ورزش برای بدن مفید است.
+
   - word: Gesicht
+    class: noun
+    article: das
+    plural: Gesichter
+    level: A2
+    meaning:
+      en: face
+      fa: صورت، چهره
+    definition: der vordere Teil vom Kopf mit Augen, Nase und Mund
+    example:
+      de: Wasch dir bitte das Gesicht!
+      en: Please wash your face!
+      fa: لطفاً صورتت را بشوی!
+
   - word: Hals
+    class: noun
+    article: der
+    plural: Hälse
+    level: A2
+    meaning:
+      en: neck; throat
+      fa: گردن؛ گلو
+    definition: der Teil zwischen dem Kopf und den Schultern
+    example:
+      de: Mein Hals tut weh, ich kann kaum sprechen.
+      en: My throat hurts; I can hardly speak.
+      fa: گلویم درد می‌کند و به‌سختی می‌توانم حرف بزنم.
+
   - word: Ohr
+    class: noun
+    article: das
+    plural: Ohren
+    level: A2
+    meaning:
+      en: ear
+      fa: گوش
+    definition: damit hört man; man hat zwei, links und rechts am Kopf
+    example:
+      de: Er hört auf einem Ohr nicht gut.
+      en: He doesn't hear well in one ear.
+      fa: او با یکی از گوش‌هایش خوب نمی‌شنود.
+
   - word: Zahn
+    class: noun
+    article: der
+    plural: Zähne
+    level: A2
+    meaning:
+      en: tooth
+      fa: دندان
+    definition: er ist weiß und hart und steht im Mund; damit beißt man
+    example:
+      de: Putz dir vor dem Schlafen die Zähne!
+      en: Brush your teeth before you go to sleep!
+      fa: قبل از خواب دندان‌هایت را مسواک بزن!
+
   - word: Rücken
+    class: noun
+    article: der
+    plural: Rücken
+    level: A2
+    meaning:
+      en: back (of the body)
+      fa: کمر، پشت (بدن)
+    definition: die hintere Seite vom Menschen, zwischen den Schultern und den Beinen
+    example:
+      de: Nach der Gartenarbeit tut mir der Rücken weh.
+      en: After working in the garden my back hurts.
+      fa: بعد از کار در باغچه کمرم درد می‌کند.
+
   - word: Magen
+    class: noun
+    article: der
+    plural: Mägen
+    level: A2
+    meaning:
+      en: stomach (the organ that digests food)
+      fa: معده (اندامی که غذا را هضم می‌کند)
+    definition: dorthin kommt das Essen, wenn man es geschluckt hat
+    example:
+      de: Ich habe zu viel gegessen, jetzt tut mir der Magen weh.
+      en: I've eaten too much; now my stomach hurts.
+      fa: بیش از اندازه غذا خورده‌ام و حالا معده‌ام درد می‌کند.
+
   - word: Gesundheit
+    class: noun
+    article: die
+    number: singular-only
+    level: A2
+    meaning:
+      en: health
+      fa: سلامتی، تندرستی
+    definition: der gute Zustand von Körper und Kopf; man wünscht sie zum Geburtstag
+    example:
+      de: Rauchen ist schlecht für die Gesundheit.
+      en: Smoking is bad for your health.
+      fa: سیگار کشیدن برای سلامتی مضر است.
+
+  # Healthy and fit overlap; neither meaning is offered as a wrong one for the other.
   - word: gesund
+    class: adjective
+    level: A2
+    meaning:
+      en: healthy, well
+      fa: سالم، تندرست
+    definition: nicht krank
+    example:
+      de: Ich war krank, aber jetzt bin ich wieder gesund.
+      en: I was ill, but now I'm well again.
+      fa: بیمار بودم، اما حالا دوباره سالمم.
+    tooCloseTo: [fit]
+
+  # The flu is one illness; neither meaning is offered as a wrong one for the other.
   - word: Krankheit
+    class: noun
+    article: die
+    plural: Krankheiten
+    level: A2
+    meaning:
+      en: illness, disease
+      fa: بیماری
+    definition: das, was man hat, wenn man nicht gesund ist, zum Beispiel Grippe oder Masern
+    example:
+      de: Die Krankheit dauert meistens eine Woche.
+      en: The illness usually lasts a week.
+      fa: این بیماری معمولاً یک هفته طول می‌کشد.
+    alsoAccepted: [die Erkrankung]
+    tooCloseTo: [Grippe]
+
   - word: Grippe
+    class: noun
+    article: die
+    number: singular-only
+    level: A2
+    meaning:
+      en: flu, influenza
+      fa: آنفولانزا
+    definition: eine Krankheit mit hohem Fieber, Husten und Schmerzen im ganzen Körper
+    example:
+      de: Sie hat Grippe und liegt im Bett.
+      en: She has the flu and is in bed.
+      fa: او آنفولانزا گرفته و در رختخواب است.
+    alsoAccepted: [die Influenza]
+    tooCloseTo: [Krankheit]
+
   - word: erkältet
+    class: adjective
+    level: A2
+    meaning:
+      en: having a cold
+      fa: سرماخورده
+    definition: so ist man, wenn man Schnupfen und Husten hat und nur ein bisschen krank ist
+    example:
+      de: Ich bin erkältet und bleibe heute zu Hause.
+      en: I've got a cold and I'm staying at home today.
+      fa: سرما خورده‌ام و امروز در خانه می‌مانم.
+
   - word: husten
+    class: verb
+    level: A2
+    meaning:
+      en: to cough
+      fa: سرفه کردن
+    definition: Luft plötzlich und laut aus dem Mund stoßen, zum Beispiel bei einer Erkältung
+    example:
+      de: Das Kind hustet die ganze Nacht.
+      en: The child coughs all night long.
+      fa: بچه تمام شب سرفه می‌کند.
+
   - word: Schmerz
+    class: noun
+    article: der
+    plural: Schmerzen
+    level: A2
+    meaning:
+      en: pain, ache
+      fa: درد
+    definition: das Gefühl, wenn etwas am Körper wehtut
+    example:
+      de: Nach zwei Tagen war der Schmerz im Knie weg.
+      en: After two days the pain in my knee was gone.
+      fa: بعد از دو روز درد زانویم برطرف شد.
+
+  # A tablet is one kind of medicine; neither meaning is offered as a wrong one for the other.
   - word: Medikament
+    class: noun
+    article: das
+    plural: Medikamente
+    level: A2
+    meaning:
+      en: medicine, medication (a drug)
+      fa: دارو
+    definition: das nimmt man gegen eine Krankheit, zum Beispiel Tropfen oder Tabletten
+    example:
+      de: Dieses Medikament bekommen Sie nur mit Rezept.
+      en: You can only get this medicine with a prescription.
+      fa: این دارو را فقط با نسخه می‌توانید بگیرید.
+    alsoAccepted: [das Arzneimittel, die Arznei, die Medizin]
+    tooCloseTo: [Tablette]
+
   - word: Tablette
+    class: noun
+    article: die
+    plural: Tabletten
+    level: A2
+    meaning:
+      en: tablet, pill
+      fa: قرص
+    definition: ein kleines, rundes Medikament, das man mit Wasser schluckt
+    example:
+      de: Nehmen Sie dreimal am Tag eine Tablette.
+      en: Take one tablet three times a day.
+      fa: روزی سه بار یک قرص بخورید.
+    alsoAccepted: [die Pille]
+    tooCloseTo: [Medikament]
+
   - word: Apotheke
+    class: noun
+    article: die
+    plural: Apotheken
+    level: A2
+    meaning:
+      en: pharmacy, chemist's
+      fa: داروخانه
+    definition: ein Geschäft, in dem man Medikamente kauft
+    example:
+      de: Die Apotheke am Markt hat auch sonntags geöffnet.
+      en: The pharmacy at the market is open on Sundays too.
+      fa: داروخانهٔ کنار بازار یکشنبه‌ها هم باز است.
+
   - word: Krankenhaus
+    class: noun
+    article: das
+    plural: Krankenhäuser
+    level: A2
+    meaning:
+      en: hospital
+      fa: بیمارستان
+    definition: dort bleiben sehr kranke Menschen Tag und Nacht, und Ärzte machen sie wieder gesund
+    example:
+      de: Nach dem Unfall war er drei Tage im Krankenhaus.
+      en: After the accident he was in hospital for three days.
+      fa: بعد از تصادف، سه روز در بیمارستان بود.
+    alsoAccepted: [die Klinik, das Spital]
+
   - word: Krankenkasse
+    class: noun
+    article: die
+    plural: Krankenkassen
+    level: A2
+    meaning:
+      en: health insurance (company)
+      fa: بیمهٔ درمانی
+    definition: man zahlt ihr jeden Monat Geld, und sie bezahlt dafür den Arzt und das Krankenhaus
+    example:
+      de: Die Krankenkasse bezahlt die Brille nicht.
+      en: The health insurance doesn't pay for the glasses.
+      fa: بیمهٔ درمانی هزینهٔ عینک را نمی‌پردازد.
+    alsoAccepted: [die Krankenversicherung]
+
   - word: Krankenpfleger
+    class: noun
+    article: der
+    plural: Krankenpfleger
+    level: A2
+    meaning:
+      en: nurse
+      fa: پرستار
+    definition: ein Mann, der im Krankenhaus für kranke Menschen sorgt, aber kein Arzt ist
+    example:
+      de: Der Krankenpfleger bringt mir ein Glas Wasser.
+      en: The nurse brings me a glass of water.
+      fa: پرستار برایم یک لیوان آب می‌آورد.
+    alsoAccepted: [die Krankenpflegerin, die Krankenschwester, der Pfleger, die Pflegerin]
+
   - word: Sprechstunde
+    class: noun
+    article: die
+    plural: Sprechstunden
+    level: A2
+    meaning:
+      en: consulting hours, office hours (when a doctor or teacher sees people)
+      fa: ساعت‌های پذیرش (پزشک یا استاد)
+    definition: die Zeit, in der man zum Arzt in die Praxis kommen kann
+    example:
+      de: Die Sprechstunde ist montags von acht bis zwölf Uhr.
+      en: Consulting hours are on Mondays from eight to twelve.
+      fa: ساعت‌های پذیرش دوشنبه‌ها از ساعت هشت تا دوازده است.
+    alsoAccepted: [die Sprechzeit]
+
   - word: untersuchen
+    class: verb
+    level: A2
+    meaning:
+      en: to examine (a patient)
+      fa: معاینه کردن (بیمار)
+    definition: genau ansehen, was jemand hat; das macht zum Beispiel der Arzt
+    example:
+      de: Die Ärztin untersucht das Kind.
+      en: The doctor examines the child.
+      fa: پزشک بچه را معاینه می‌کند.
+
   - word: verletzen
+    class: verb
+    reflexive: sich
+    level: A2
+    meaning:
+      en: to injure oneself, to get injured
+      fa: آسیب دیدن، زخمی شدن
+    definition: bei einem Unfall oder beim Sport eine Wunde bekommen oder sich etwas brechen
+    example:
+      de: Ich habe mich beim Fußball am Knie verletzt.
+      en: I hurt my knee playing football.
+      fa: موقع فوتبال زانویم آسیب دید.
+
   - word: Unfall
+    class: noun
+    article: der
+    plural: Unfälle
+    level: A2
+    meaning:
+      en: accident
+      fa: تصادف، حادثه
+    definition: etwas Schlimmes, das plötzlich passiert, zum Beispiel wenn zwei Autos zusammenstoßen
+    example:
+      de: Auf der Autobahn gab es einen Unfall.
+      en: There was an accident on the motorway.
+      fa: در بزرگراه تصادفی رخ داد.
+
   - word: fit
+    class: adjective
+    level: A2
+    meaning:
+      en: fit, in good shape
+      fa: سرحال، روی فرم
+    definition: körperlich in guter Form, so dass man sich stark und gesund fühlt
+    example:
+      de: "Meine Oma ist noch sehr fit: Sie fährt jeden Tag Rad."
+      en: "My grandma is still very fit: she cycles every day."
+      fa: مادربزرگم هنوز خیلی سرحال است و هر روز دوچرخه‌سواری می‌کند.
+    tooCloseTo: [gesund]
+
   - word: fallen
+    class: verb
+    level: A2
+    meaning:
+      en: to fall (from above, downwards)
+      fa: افتادن (از بالا به پایین)
+    definition: von oben nach unten kommen, zum Beispiel ein Glas vom Tisch
+    example:
+      de: Das Glas ist vom Tisch gefallen.
+      en: The glass fell off the table.
+      fa: لیوان از روی میز افتاد.
+    alsoAccepted: [herunterfallen, stürzen, hinunterfallen]
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: all 156 questions, then the 29 changed after the first one's
+      answers; not people)"
+    date: 2026-11-28
+    questions:
+      w0crthwq-meaning-en: 2c219f76
+      w0crthwq-meaning-fa: ced0d8c0
+      w0crthwq-meaning-de: 3b749a80
+      w0crthwq-word-en: 402d5590
+      w0crthwq-word-fa: 270abf1d
+      w0crthwq-word-de: f0a23f31
+      w0tcku1s-meaning-en: 6a83c667
+      w0tcku1s-meaning-fa: "01643894"
+      w0tcku1s-meaning-de: f7f6b48d
+      w0tcku1s-word-en: 9b48e710
+      w0tcku1s-word-fa: 9351fa67
+      w0tcku1s-word-de: 922969b3
+      w1j2q6l9-meaning-en: 5e10f9d3
+      w1j2q6l9-meaning-fa: 199a0652
+      w1j2q6l9-meaning-de: "82963121"
+      w1j2q6l9-word-en: 1b74e382
+      w1j2q6l9-word-fa: 995cfabb
+      w1j2q6l9-word-de: 8200bcb6
+      w1a0idn4-meaning-en: 705da9f4
+      w1a0idn4-meaning-fa: 77317cb5
+      w1a0idn4-meaning-de: 956c2d22
+      w1a0idn4-word-en: d7cd95a6
+      w1a0idn4-word-fa: f5ec5777
+      w1a0idn4-word-de: e7e7759f
+      w0d8xwxu-meaning-en: 74c46105
+      w0d8xwxu-meaning-fa: ff0b01eb
+      w0d8xwxu-meaning-de: bc3d8613
+      w0d8xwxu-word-en: 2a7e9f90
+      w0d8xwxu-word-fa: 758355fb
+      w0d8xwxu-word-de: 3d0cd384
+      w1kdnzlf-meaning-en: 5cfee6da
+      w1kdnzlf-meaning-fa: ea377d30
+      w1kdnzlf-meaning-de: ed9c3917
+      w1kdnzlf-word-en: 9dad4a9e
+      w1kdnzlf-word-fa: 1a554186
+      w1kdnzlf-word-de: c8a9d9e2
+      w02pars4-meaning-en: c8503312
+      w02pars4-meaning-fa: d31e1a66
+      w02pars4-meaning-de: f1be00e7
+      w02pars4-word-en: cc212342
+      w02pars4-word-fa: b1731ce4
+      w02pars4-word-de: b7eb4c76
+      w0d74486-meaning-en: ebfbc8d7
+      w0d74486-meaning-fa: 51f383e8
+      w0d74486-meaning-de: 449b3cbb
+      w0d74486-word-en: f6b79b15
+      w0d74486-word-fa: "53509819"
+      w0d74486-word-de: 7bcf8aa1
+      w0q1tv4v-meaning-en: 61022a88
+      w0q1tv4v-meaning-fa: 3edcf51a
+      w0q1tv4v-meaning-de: 4c066510
+      w0q1tv4v-word-en: "24156838"
+      w0q1tv4v-word-fa: 6ffc7ea0
+      w0q1tv4v-word-de: 7d26eec8
+      w10y5mjz-meaning-en: 8350b0a9
+      w10y5mjz-meaning-fa: f0a1c901
+      w10y5mjz-meaning-de: 5487b38e
+      w10y5mjz-word-en: 3533ec27
+      w10y5mjz-word-fa: "61350398"
+      w10y5mjz-word-de: bb1043df
+      w0bebmat-meaning-en: d98660a8
+      w0bebmat-meaning-fa: e06e23a7
+      w0bebmat-meaning-de: 7e55489a
+      w0bebmat-word-en: 55a26394
+      w0bebmat-word-fa: 92e2ea87
+      w0bebmat-word-de: 95dbe19d
+      w1sq0p4o-meaning-en: 202f0e55
+      w1sq0p4o-meaning-fa: b1070d8f
+      w1sq0p4o-meaning-de: 708003ef
+      w1sq0p4o-word-en: bd5b1155
+      w1sq0p4o-word-fa: 8442bcac
+      w1sq0p4o-word-de: 8bdef8c8
+      w1knj6o0-meaning-en: 26d60a28
+      w1knj6o0-meaning-fa: 2ff47495
+      w1knj6o0-meaning-de: 291fcfd4
+      w1knj6o0-word-en: f03fbc8e
+      w1knj6o0-word-fa: 753643ee
+      w1knj6o0-word-de: e128a7ad
+      w0pwayp6-meaning-en: b0ea1be9
+      w0pwayp6-meaning-fa: b86ba82f
+      w0pwayp6-meaning-de: 93a2dfd9
+      w0pwayp6-word-en: 7bc12838
+      w0pwayp6-word-fa: dc68f573
+      w0pwayp6-word-de: 803e76b2
+      w0okvjbz-meaning-en: e5612119
+      w0okvjbz-meaning-fa: 24fb50ed
+      w0okvjbz-meaning-de: d81811f7
+      w0okvjbz-word-en: d32292f9
+      w0okvjbz-word-fa: 4139439a
+      w0okvjbz-word-de: 74f2acb8
+      w0risqet-meaning-en: 98dd6b82
+      w0risqet-meaning-fa: 5250254b
+      w0risqet-meaning-de: 956fd078
+      w0risqet-word-en: 413e21ca
+      w0risqet-word-fa: b05014ab
+      w0risqet-word-de: 8143f55f
+      w0bua2w6-meaning-en: 1d72a9ad
+      w0bua2w6-meaning-fa: 5f76a8be
+      w0bua2w6-meaning-de: 58866d10
+      w0bua2w6-word-en: ca913347
+      w0bua2w6-word-fa: b4a468ef
+      w0bua2w6-word-de: a2dad96f
+      w19ogox2-meaning-en: f8e24304
+      w19ogox2-meaning-fa: c012261e
+      w19ogox2-meaning-de: 30e89bc5
+      w19ogox2-word-en: e46e4d78
+      w19ogox2-word-fa: 1b01e7d0
+      w19ogox2-word-de: d11b040a
+      w0eu0azf-meaning-en: c3852af0
+      w0eu0azf-meaning-fa: 94f88163
+      w0eu0azf-meaning-de: d15ac21e
+      w0eu0azf-word-en: 5a849612
+      w0eu0azf-word-fa: 6439ac8d
+      w0eu0azf-word-de: 288bb593
+      w1mlko5z-meaning-en: 2f3d9ed4
+      w1mlko5z-meaning-fa: 98b98348
+      w1mlko5z-meaning-de: 901cc302
+      w1mlko5z-word-en: e831a6cb
+      w1mlko5z-word-fa: 6e0fc8d4
+      w1mlko5z-word-de: 9ee801a0
+      w0x76biu-meaning-en: "7293e318"
+      w0x76biu-meaning-fa: "02238328"
+      w0x76biu-meaning-de: e1fa5cbb
+      w0x76biu-word-en: "02285e36"
+      w0x76biu-word-fa: 192babda
+      w0x76biu-word-de: e19aaea5
+      w1rr1tys-meaning-en: 6b467181
+      w1rr1tys-meaning-fa: 3455c18e
+      w1rr1tys-meaning-de: aa72fcfb
+      w1rr1tys-word-en: 0c318615
+      w1rr1tys-word-fa: 113a5d23
+      w1rr1tys-word-de: 9d0f3791
+      w0qmk2g6-meaning-en: dbf46433
+      w0qmk2g6-meaning-fa: fe331c89
+      w0qmk2g6-meaning-de: a94f1893
+      w0qmk2g6-word-en: a18b32fa
+      w0qmk2g6-word-fa: 524681b1
+      w0qmk2g6-word-de: ec7c00bd
+      w1rqp4pk-meaning-en: be14c64d
+      w1rqp4pk-meaning-fa: "48599729"
+      w1rqp4pk-meaning-de: 22e9f7d1
+      w1rqp4pk-word-en: 2276b91b
+      w1rqp4pk-word-fa: d877746d
+      w1rqp4pk-word-de: a723cbce
+      w1u6e9qx-meaning-en: 99b8f60f
+      w1u6e9qx-meaning-fa: e5401378
+      w1u6e9qx-meaning-de: f2524ba7
+      w1u6e9qx-word-en: e0fcc97a
+      w1u6e9qx-word-fa: 218305c6
+      w1u6e9qx-word-de: 8ab876fc
+      w0tjh2t2-meaning-en: 04fd50cf
+      w0tjh2t2-meaning-fa: 35d12479
+      w0tjh2t2-meaning-de: 66a0663e
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 3 questions changed by the alsoAccepted audit, then 3 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0tjh2t2-word-en: 06cf0305
+      w0tjh2t2-word-fa: ce07d411
+      w0tjh2t2-word-de: 59a7c535

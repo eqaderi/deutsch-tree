@@ -1,37 +1,503 @@
 # Vocabulary theme of A1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-furniture
 kind: vocabulary
 level: A1
 chapter: a1-words-food-home
 order: 4
-status: coming-soon
+status: published
 title:
   en: "Furniture and things at home"
   fa: "مبلمان و وسایل خانه"
   de: "Möbel und Dinge im Haus"
+attemptSize: 15
 words:
+  # Learned in the plural, "die Möbel" (scope-corrections.yaml); one piece is "das Möbelstück".
   - word: Möbel
+    class: noun
+    article: die
+    number: plural-only
+    level: A1
+    meaning:
+      en: furniture
+      fa: مبلمان، اثاثیه
+    definition: Tische, Stühle, Betten und Schränke in einer Wohnung
+    example:
+      de: Alle Möbel sind neu, nur ein Möbelstück ist alt, der Schrank.
+      en: All the furniture is new; only one piece is old, the wardrobe.
+      fa: همهٔ مبلمان نو است و فقط یک تکه از آن کهنه است، کمد.
+    alsoAccepted: [das Möbelstück, das Mobiliar, die Einrichtung]
+
   - word: Tisch
+    class: noun
+    article: der
+    plural: Tische
+    level: A1
+    meaning:
+      en: table
+      fa: میز
+    definition: darauf stellt man beim Essen die Teller; er hat oft vier Beine
+    example:
+      de: Das Essen steht schon auf dem Tisch.
+      en: The food is already on the table.
+      fa: غذا روی میز است.
+
   - word: Bett
+    class: noun
+    article: das
+    plural: Betten
+    level: A1
+    meaning:
+      en: bed
+      fa: تخت، تختخواب
+    definition: darauf liegt man in der Nacht und schläft, mit Kissen und Decke
+    example:
+      de: Die Kinder gehen um acht ins Bett.
+      en: The children go to bed at eight.
+      fa: بچه‌ها ساعت هشت به رختخواب می‌روند.
+
   - word: Schrank
+    class: noun
+    article: der
+    plural: Schränke
+    level: A1
+    meaning:
+      en: cupboard, wardrobe
+      fa: کمد
+    definition: ein hoher Kasten mit Türen; darin sind Kleider oder Teller
+    example:
+      de: Die Teller sind im Schrank links.
+      en: The plates are in the cupboard on the left.
+      fa: بشقاب‌ها در کمد سمت چپ است.
+    alsoAccepted: [der Kleiderschrank, der Kasten]
+
   - word: Sofa
+    class: noun
+    article: das
+    plural: Sofas
+    level: A1
+    meaning:
+      en: sofa, couch
+      fa: کاناپه، مبل
+    definition: darauf sitzen zwei oder drei Personen bequem, zum Beispiel im Wohnzimmer
+    example:
+      de: Er liegt auf dem Sofa und sieht fern.
+      en: He's lying on the sofa watching TV.
+      fa: او روی کاناپه دراز کشیده و تلویزیون تماشا می‌کند.
+    alsoAccepted: [die Couch, das Kanapee]
+
   - word: Herd
+    class: noun
+    article: der
+    plural: Herde
+    level: A1
+    meaning:
+      en: cooker, stove
+      fa: اجاق، اجاق گاز
+    definition: darauf kocht man in der Küche das Essen, zum Beispiel in einem Topf
+    example:
+      de: Der Topf steht noch auf dem Herd.
+      en: The pot is still on the cooker.
+      fa: قابلمه هنوز روی اجاق است.
+    alsoAccepted: [der Kochherd]
+
   - word: Kühlschrank
+    class: noun
+    article: der
+    plural: Kühlschränke
+    level: A1
+    meaning:
+      en: fridge, refrigerator
+      fa: یخچال
+    definition: darin bleiben Milch, Butter und Fleisch kalt
+    example:
+      de: Ist noch Milch im Kühlschrank?
+      en: Is there any milk left in the fridge?
+      fa: هنوز در یخچال شیر هست؟
+
   - word: Dusche
+    class: noun
+    article: die
+    plural: Duschen
+    level: A1
+    meaning:
+      en: shower
+      fa: دوش
+    definition: dort wäscht man sich im Stehen, und das Wasser kommt von oben
+    example:
+      de: Ich gehe schnell unter die Dusche.
+      en: I'm just going to have a quick shower.
+      fa: سریع دوش می‌گیرم.
+
   - word: Licht
+    class: noun
+    article: das
+    plural: Lichter
+    level: A1
+    meaning:
+      en: light
+      fa: نور، چراغ
+    definition: das braucht man in der Nacht, um etwas zu sehen; es kommt zum Beispiel von einer Lampe
+    example:
+      de: Das Licht in der Küche ist sehr hell.
+      en: The light in the kitchen is very bright.
+      fa: نور آشپزخانه خیلی زیاد است.
+    alsoAccepted: [die Beleuchtung]
+
   - word: Bild
+    class: noun
+    article: das
+    plural: Bilder
+    level: A1
+    meaning:
+      en: picture
+      fa: تصویر، تابلو
+    definition: ein Foto oder etwas Gemaltes, zum Beispiel an der Wand
+    example:
+      de: Über dem Sofa hängt ein schönes Bild.
+      en: A beautiful picture hangs above the sofa.
+      fa: بالای کاناپه تابلوی زیبایی آویزان است.
+    alsoAccepted: [die Abbildung]
+
   - word: Maschine
+    class: noun
+    article: die
+    plural: Maschinen
+    level: A1
+    meaning:
+      en: machine
+      fa: دستگاه، ماشین
+    definition: ein Ding mit Motor, das für die Menschen eine Arbeit macht
+    example:
+      de: Diese Maschine macht sehr guten Kaffee.
+      en: This machine makes very good coffee.
+      fa: این دستگاه قهوهٔ خیلی خوبی درست می‌کند.
+    alsoAccepted: [das Gerät, der Apparat]
+
   - word: anmachen
+    class: verb
+    level: A1
+    meaning:
+      en: to switch on, to turn on
+      fa: روشن کردن
+    definition: machen, dass das Licht, das Radio oder der Fernseher an ist
+    example:
+      de: Kannst du bitte das Radio anmachen?
+      en: Can you switch on the radio, please?
+      fa: می‌توانی لطفاً رادیو را روشن کنی؟
+    alsoAccepted: [einschalten, anschalten, anstellen]
+
   - word: ausmachen
+    class: verb
+    level: A1
+    meaning:
+      en: to switch off, to turn off
+      fa: خاموش کردن
+    definition: machen, dass das Licht, das Radio oder der Fernseher aus ist
+    example:
+      de: Mach bitte das Licht aus, wenn du gehst.
+      en: Please switch off the light when you leave.
+      fa: وقتی می‌روی، لطفاً چراغ را خاموش کن.
+    alsoAccepted: [ausschalten, abschalten, abstellen]
+
   - word: an sein
+    class: verb
+    level: A1
+    meaning:
+      en: to be on (switched on)
+      fa: روشن بودن
+    definition: das Licht brennt oder das Radio spielt, weil man es angemacht hat
+    example:
+      de: Der Fernseher ist noch an.
+      en: The TV is still on.
+      fa: تلویزیون هنوز روشن است.
+    alsoAccepted: [an, eingeschaltet sein, angeschaltet sein, eingeschaltet, angeschaltet]
+
   - word: aus sein
+    class: verb
+    level: A1
+    meaning:
+      en: to be off (switched off)
+      fa: خاموش بودن
+    definition: das Licht brennt nicht oder das Radio spielt nicht, weil man es ausgemacht hat
+    example:
+      de: Warum ist die Heizung aus?
+      en: Why is the heating off?
+      fa: چرا شوفاژ خاموش است؟
+    alsoAccepted: [aus, ausgeschaltet sein, abgeschaltet sein, ausgeschaltet, abgeschaltet]
+
+  # "auf sein" and "geöffnet" say the same of a shop; neither is offered as a wrong meaning of the other.
   - word: auf sein
+    class: verb
+    level: A1
+    meaning:
+      en: to be open
+      fa: باز بودن
+    definition: man kann hineingehen oder hineinsehen, zum Beispiel bei einer Tür, einem Fenster oder einem Laden
+    example:
+      de: Ist die Bäckerei am Sonntag auf?
+      en: Is the bakery open on Sunday?
+      fa: نانوایی یکشنبه باز است؟
+    alsoAccepted: [offen sein, geöffnet sein, auf, offen, geöffnet]
+    tooCloseTo: [geöffnet, öffnen]
+
   - word: zu sein
+    class: verb
+    level: A1
+    meaning:
+      en: to be closed, to be shut
+      fa: بسته بودن
+    definition: man kann nicht hineingehen, zum Beispiel bei einer Tür oder einem Laden
+    example:
+      de: Die Tür ist zu, und ich habe keinen Schlüssel.
+      en: The door is shut and I haven't got a key.
+      fa: در بسته است و من کلید ندارم.
+    alsoAccepted: [geschlossen sein, zu, geschlossen]
+    tooCloseTo: [geschlossen, schließen]
+
   - word: öffnen
+    class: verb
+    level: A1
+    meaning:
+      en: to open
+      fa: باز کردن
+    definition: machen, dass zum Beispiel eine Tür, ein Fenster oder eine Flasche nicht mehr zu ist
+    example:
+      de: Kannst du bitte das Fenster öffnen?
+      en: Can you open the window, please?
+      fa: می‌توانی لطفاً پنجره را باز کنی؟
+    alsoAccepted: [aufmachen]
+
   - word: schließen
+    class: verb
+    level: A1
+    meaning:
+      en: to close, to shut
+      fa: بستن
+    definition: machen, dass zum Beispiel eine Tür oder ein Fenster nicht mehr offen ist
+    example:
+      de: Bitte schließen Sie die Tür.
+      en: Please close the door.
+      fa: لطفاً در را ببندید.
+    alsoAccepted: [zumachen]
+
   - word: geöffnet
+    class: adjective
+    level: A1
+    meaning:
+      en: open (of a shop or an office)
+      fa: باز (مغازه یا اداره)
+    definition: so ist ein Geschäft, wenn man hineingehen und etwas kaufen kann
+    example:
+      de: Der Supermarkt ist bis 22 Uhr geöffnet.
+      en: The supermarket is open until 10 pm.
+      fa: سوپرمارکت تا ساعت ۲۲ باز است.
+    alsoAccepted: [offen, auf, geöffnet sein, offen sein, auf sein]
+
   - word: geschlossen
+    class: adjective
+    level: A1
+    meaning:
+      en: closed (of a shop or an office)
+      fa: بسته (مغازه یا اداره)
+    definition: so ist ein Geschäft, wenn man nicht hineingehen und nichts kaufen kann
+    example:
+      de: Am Sonntag sind die Geschäfte geschlossen.
+      en: On Sundays the shops are closed.
+      fa: یکشنبه‌ها مغازه‌ها بسته‌اند.
+    alsoAccepted: [zu, geschlossen sein, zu sein]
+
   - word: kaputt
+    class: adjective
+    level: A1
+    meaning:
+      en: broken
+      fa: خراب
+    definition: so ist ein Gerät, wenn es nicht mehr funktioniert
+    example:
+      de: Mein Handy ist kaputt.
+      en: My mobile is broken.
+      fa: گوشی‌ام خراب است.
+    alsoAccepted: [defekt]
+
   - word: reparieren
+    class: verb
+    level: A1
+    meaning:
+      en: to repair, to fix
+      fa: تعمیر کردن
+    definition: machen, dass etwas wieder funktioniert
+    example:
+      de: Wer kann die Waschmaschine reparieren?
+      en: Who can repair the washing machine?
+      fa: چه کسی می‌تواند ماشین لباسشویی را تعمیر کند؟
+    alsoAccepted: [instand setzen, in Ordnung bringen]
+
   - word: Reparatur
+    class: noun
+    article: die
+    plural: Reparaturen
+    level: A1
+    meaning:
+      en: repair
+      fa: تعمیر
+    definition: die Arbeit, wenn man etwas Kaputtes wieder ganz macht
+    example:
+      de: Die Reparatur kostet 120 Euro.
+      en: The repair costs 120 euros.
+      fa: هزینهٔ تعمیر ۱۲۰ یورو است.
+
+review:
+  - reviewer: independent AI agents (three fresh Claude Opus 5.5 subagents, sheet
+      only; 144, then 42, then 12 questions)
+    date: 2026-11-28
+    questions:
+      w0co434r-meaning-en: 697cfd10
+      w0co434r-meaning-fa: 06ef4e40
+      w0co434r-meaning-de: b10ff20a
+      w0co434r-word-en: 26a19ba2
+      w0co434r-word-fa: 6d3d5c2f
+      w0co434r-word-de: 20ef8c98
+      w06vkmak-meaning-en: 4e2ce1c6
+      w06vkmak-meaning-fa: 1db5f9cf
+      w06vkmak-meaning-de: 73f9017b
+      w0blt6d7-meaning-en: bf3021b3
+      w0blt6d7-meaning-fa: f66b561e
+      w0blt6d7-meaning-de: 1c027894
+      w0blt6d7-word-en: 1461cca7
+      w0blt6d7-word-fa: e86e6e57
+      w0blt6d7-word-de: 18da299a
+      w01gnk85-meaning-en: 520f8530
+      w01gnk85-meaning-fa: 2ccb82c4
+      w01gnk85-meaning-de: 81a0712f
+      w1xzm546-meaning-en: 7602dd2f
+      w1xzm546-meaning-fa: 69eb85c4
+      w1xzm546-meaning-de: 8979c020
+      w1xzm546-word-en: 525c263c
+      w1xzm546-word-fa: bfbd9f58
+      w1xzm546-word-de: 95ce09df
+      w1hbfeh2-meaning-en: 3f3e37fa
+      w1hbfeh2-meaning-fa: dc1e9347
+      w1hbfeh2-meaning-de: 0cb7b091
+      w0jfup0s-meaning-en: ef1b9d81
+      w0jfup0s-meaning-fa: 4675546b
+      w0jfup0s-meaning-de: 1efbf78f
+      w0jfup0s-word-en: 39fdea0d
+      w0jfup0s-word-fa: 88d593a7
+      w0jfup0s-word-de: 5aa38ccb
+      w1uh63ib-meaning-en: 9d102753
+      w1uh63ib-meaning-fa: a3618a87
+      w1uh63ib-meaning-de: 78ebf950
+      w1uh63ib-word-en: c6354a36
+      w1uh63ib-word-fa: c08f5036
+      w1uh63ib-word-de: 0bb6942e
+      w081h3jz-meaning-en: fa76d84f
+      w081h3jz-meaning-fa: f23f2f42
+      w081h3jz-meaning-de: c8474102
+      w09jchoa-meaning-en: db6fab5e
+      w09jchoa-meaning-fa: 8a49b3cc
+      w09jchoa-meaning-de: b8ce30f9
+      w1j7nu0t-meaning-en: 058c9003
+      w1j7nu0t-meaning-fa: 741a1288
+      w1j7nu0t-meaning-de: d2e59a72
+      w1j7nu0t-word-en: ae31fd80
+      w1j7nu0t-word-fa: "41997348"
+      w1j7nu0t-word-de: ecb18b1a
+      w11lgupf-meaning-en: 78e71aa9
+      w11lgupf-meaning-fa: 8959f231
+      w11lgupf-meaning-de: 108c0e0f
+      w1rqseeb-meaning-en: bb0f8e75
+      w1rqseeb-meaning-fa: a25423a4
+      w1rqseeb-meaning-de: daae11b6
+      w1jfjavp-meaning-en: 9a19097f
+      w1jfjavp-meaning-fa: e0d47783
+      w1jfjavp-meaning-de: bcd6db90
+      w1fpvfej-meaning-en: 6172c05f
+      w1fpvfej-meaning-fa: 5f889520
+      w1fpvfej-meaning-de: e239e061
+      w1fpvfej-word-en: "3543e750"
+      w1fpvfej-word-fa: 336f455c
+      w1fpvfej-word-de: 91b4a96b
+      w01qxo08-meaning-en: 3c50a187
+      w01qxo08-meaning-fa: 7dc89223
+      w01qxo08-meaning-de: 690665d6
+      w01qxo08-word-en: 1cbbdc60
+      w01qxo08-word-fa: 1daa976f
+      w01qxo08-word-de: f6e8ac0a
+      w1cdz9oz-meaning-en: 4d336b0d
+      w1cdz9oz-meaning-fa: db61031a
+      w1cdz9oz-meaning-de: ad32b848
+      w1cdz9oz-word-en: a7a7c1b3
+      w1cdz9oz-word-fa: 24800f33
+      w1cdz9oz-word-de: d7737b44
+      w1gwza4a-meaning-en: 4bd3f8be
+      w1gwza4a-meaning-fa: 400a2c25
+      w1gwza4a-meaning-de: 2e4a4acf
+      w1gwza4a-word-en: 6589a47b
+      w1gwza4a-word-fa: 51ac56d8
+      w1gwza4a-word-de: 37ebf8a2
+      w149d4xp-meaning-en: 8d8a7f23
+      w149d4xp-meaning-fa: "18927288"
+      w149d4xp-meaning-de: 20fd1e9f
+      w149d4xp-word-en: 1091fa49
+      w149d4xp-word-fa: e6bb1fc4
+      w149d4xp-word-de: 989adb91
+      w1fgiwb9-meaning-en: c78b65dc
+      w1fgiwb9-meaning-fa: a7035b53
+      w1fgiwb9-meaning-de: fd33fe09
+      w1fgiwb9-word-en: 5411dc72
+      w1fgiwb9-word-fa: 72575da5
+      w1fgiwb9-word-de: b2cca615
+      w1nmr2kk-meaning-en: 4d06a9d4
+      w1nmr2kk-meaning-fa: 9c38c864
+      w1nmr2kk-meaning-de: 255e0e8b
+      w1nmr2kk-word-en: 36163a52
+      w1nmr2kk-word-fa: 9e3e779d
+      w1nmr2kk-word-de: 0af38f31
+      w0ntcqov-meaning-en: f6dda595
+      w0ntcqov-meaning-fa: 8ceb592c
+      w0ntcqov-meaning-de: 90f21dea
+      w0ntcqov-word-en: "250425e9"
+      w0ntcqov-word-fa: b9858cb9
+      w0ntcqov-word-de: 3ddb8f8a
+      w00mtrnk-meaning-en: b4ee3d7b
+      w00mtrnk-meaning-fa: 88c0e424
+      w00mtrnk-meaning-de: 2c1d78c0
+      w0lx8kj6-meaning-en: b15b9b98
+      w0lx8kj6-meaning-fa: 9e7a8a9f
+      w0lx8kj6-meaning-de: bb67d6f2
+      w0lx8kj6-word-en: 3355652f
+      w0lx8kj6-word-fa: 0aa0ec5b
+      w0lx8kj6-word-de: 6d0d7f0a
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 27 questions changed by the alsoAccepted audit, then 19 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w06vkmak-word-en: b5766c95
+      w06vkmak-word-fa: 8fa6b009
+      w06vkmak-word-de: 584e1f17
+      w01gnk85-word-en: b6f54678
+      w01gnk85-word-fa: d13dc17f
+      w01gnk85-word-de: 6001eeb3
+      w1hbfeh2-word-en: 40b032fa
+      w1hbfeh2-word-fa: a9b7ced7
+      w1hbfeh2-word-de: 2c02575c
+      w081h3jz-word-en: 2ea2a1ab
+      w081h3jz-word-fa: e178fcc1
+      w081h3jz-word-de: 609de55f
+      w09jchoa-word-en: 2908ecf4
+      w09jchoa-word-fa: db0a3e43
+      w09jchoa-word-de: 1fff3fb0
+      w11lgupf-word-en: 8974f7b9
+      w11lgupf-word-fa: 560bde78
+      w11lgupf-word-de: 14ce7c5d
+      w1rqseeb-word-en: ecd094db
+      w1rqseeb-word-fa: 1ecec1e7
+      w1rqseeb-word-de: 7f598cc4
+      w1jfjavp-word-en: a8573776
+      w1jfjavp-word-fa: 0ffc8190
+      w1jfjavp-word-de: ebc49542
+      w00mtrnk-word-en: 44843ee0
+      w00mtrnk-word-fa: 39023d3c
+      w00mtrnk-word-de: d66f53f4

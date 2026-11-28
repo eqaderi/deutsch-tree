@@ -1,39 +1,556 @@
 # Vocabulary theme of A1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-school
 kind: vocabulary
 level: A1
 chapter: a1-words-daily-life
 order: 1
-status: coming-soon
+status: published
 title:
   en: "School and the German course"
   fa: "مدرسه و کلاس آلمانی"
   de: "Schule und Deutschkurs"
+attemptSize: 15
 words:
   - word: Schule
+    class: noun
+    article: die
+    plural: Schulen
+    level: A1
+    meaning:
+      en: school
+      fa: مدرسه
+    definition: dort haben Kinder und Jugendliche Unterricht, vom ersten Schuljahr bis zum Abschluss
+    example:
+      de: Die Schule beginnt um acht Uhr.
+      en: School starts at eight o'clock.
+      fa: مدرسه ساعت هشت شروع می‌شود.
+
   - word: Schüler
+    class: noun
+    article: der
+    plural: Schüler
+    level: A1
+    meaning:
+      en: pupil, schoolchild
+      fa: دانش‌آموز
+    definition: ein Kind oder ein junger Mensch, der in die Schule geht
+    example:
+      de: Die Schüler machen gerade eine Pause.
+      en: The pupils are having a break right now.
+      fa: دانش‌آموزان الان زنگ تفریح دارند.
+    alsoAccepted: [die Schülerin, das Schulkind]
+
   - word: Lehrer
+    class: noun
+    article: der
+    plural: Lehrer
+    level: A1
+    meaning:
+      en: teacher
+      fa: معلم
+    definition: eine Person, die in einer Schule oder in einem Kurs unterrichtet
+    example:
+      de: Der Lehrer erklärt die Grammatik.
+      en: The teacher explains the grammar.
+      fa: معلم دستور زبان را توضیح می‌دهد.
+    alsoAccepted: [die Lehrerin, die Lehrkraft]
+
   - word: Student
+    class: noun
+    article: der
+    plural: Studenten
+    level: A1
+    meaning:
+      en: university student
+      fa: دانشجو
+    definition: eine Person, die an einer Universität lernt
+    example:
+      de: Mein Bruder ist Student in Leipzig.
+      en: My brother is a student in Leipzig.
+      fa: برادرم در لایپزیگ دانشجوست.
+    alsoAccepted: [die Studentin, der Studierende, die Studierende]
+
   - word: studieren
+    class: verb
+    level: A1
+    meaning:
+      en: to study (at university)
+      fa: در دانشگاه درس خواندن، تحصیل کردن
+    definition: an einer Universität ein Fach lernen
+    example:
+      de: Sie studiert Medizin in Wien.
+      en: She is studying medicine in Vienna.
+      fa: او در وین پزشکی می‌خواند.
+
   - word: Studium
+    class: noun
+    article: das
+    plural: Studien
+    level: A1
+    meaning:
+      en: university studies, degree course
+      fa: تحصیلات دانشگاهی
+    definition: die Zeit, in der man an einer Universität lernt
+    example:
+      de: Nach dem Studium möchte ich in Berlin arbeiten.
+      en: After my studies I'd like to work in Berlin.
+      fa: بعد از پایان دانشگاه می‌خواهم در برلین کار کنم.
+    alsoAccepted: [das Hochschulstudium, der Studiengang]
+
   - word: Kurs
+    class: noun
+    article: der
+    plural: Kurse
+    level: A1
+    meaning:
+      en: course (for example a German course)
+      fa: دورهٔ آموزشی (مثلاً دورهٔ زبان)
+    definition: dort lernt man ein paar Wochen oder Monate zusammen mit anderen etwas, zum Beispiel eine Sprache
+    example:
+      de: Der Kurs beginnt am Montag.
+      en: The course starts on Monday.
+      fa: دوره از دوشنبه شروع می‌شود.
+    alsoAccepted: [der Lehrgang]
+
   - word: Unterricht
+    class: noun
+    article: der
+    number: singular-only
+    level: A1
+    meaning:
+      en: lessons, teaching
+      fa: درس (در کلاس)، آموزش
+    definition: die Zeit, in der ein Lehrer etwas zeigt und erklärt und die Schüler lernen
+    example:
+      de: Der Unterricht dauert neunzig Minuten.
+      en: The lesson lasts ninety minutes.
+      fa: کلاس نود دقیقه طول می‌کشد.
+    alsoAccepted: [die Unterrichtsstunde, die Stunde]
+
   - word: Klasse
+    class: noun
+    article: die
+    plural: Klassen
+    level: A1
+    meaning:
+      en: class, form (a group of pupils)
+      fa: کلاس (گروهی از دانش‌آموزان)
+    definition: die Schüler, die in der Schule jeden Tag zusammen in einem Raum Unterricht haben
+    example:
+      de: In meiner Klasse sind zwanzig Kinder.
+      en: There are twenty children in my class.
+      fa: در کلاس ما بیست بچه هست.
+    alsoAccepted: [die Schulklasse]
+
   - word: lernen
+    class: verb
+    level: A1
+    meaning:
+      en: to learn
+      fa: یاد گرفتن، آموختن
+    definition: üben, bis man etwas weiß oder kann
+    example:
+      de: Ich lerne seit einem Jahr Deutsch.
+      en: I have been learning German for a year.
+      fa: یک سال است که آلمانی یاد می‌گیرم.
+
   - word: lesen
+    class: verb
+    level: A1
+    meaning:
+      en: to read
+      fa: خواندن (متن یا کتاب)
+    definition: einen Text mit den Augen ansehen und verstehen
+    example:
+      de: Am Abend lese ich gern ein Buch.
+      en: In the evening I like to read a book.
+      fa: شب‌ها دوست دارم کتاب بخوانم.
+
   - word: schreiben
+    class: verb
+    level: A1
+    meaning:
+      en: to write
+      fa: نوشتن
+    definition: Buchstaben und Wörter mit einem Stift auf Papier oder am Computer machen
+    example:
+      de: Schreiben Sie bitte Ihren Namen hier.
+      en: Please write your name here.
+      fa: لطفاً نامتان را اینجا بنویسید.
+
   - word: Buch
+    class: noun
+    article: das
+    plural: Bücher
+    level: A1
+    meaning:
+      en: book
+      fa: کتاب
+    definition: ein langer Text auf vielen Seiten, fest gebunden, zum Beispiel ein Roman oder ein Wörterbuch
+    example:
+      de: Das Buch liegt auf dem Tisch.
+      en: The book is on the table.
+      fa: کتاب روی میز است.
+
   - word: Bleistift
+    class: noun
+    article: der
+    plural: Bleistifte
+    level: A1
+    meaning:
+      en: pencil
+      fa: مداد
+    definition: ein Stift aus Holz; was man mit ihm schreibt, ist grau und geht wieder weg
+    example:
+      de: Hast du einen Bleistift für mich?
+      en: Do you have a pencil for me?
+      fa: یک مداد برای من داری؟
+
   - word: Kugelschreiber
+    class: noun
+    article: der
+    plural: Kugelschreiber
+    level: A1
+    meaning:
+      en: ballpoint pen, pen
+      fa: خودکار
+    definition: ein Stift mit einer kleinen Kugel an der Spitze; was man mit ihm schreibt, geht nicht weg
+    example:
+      de: Mein Kugelschreiber schreibt nicht mehr.
+      en: My pen doesn't write any more.
+      fa: خودکارم دیگر نمی‌نویسد.
+
+  # A homework is a task too; neither is offered as a wrong meaning of the other.
   - word: Aufgabe
+    class: noun
+    article: die
+    plural: Aufgaben
+    level: A1
+    meaning:
+      en: task, exercise
+      fa: تمرین، کار خواسته‌شده
+    definition: etwas, das man machen oder lösen soll, zum Beispiel in einem Buch oder in einer Prüfung
+    example:
+      de: Lesen Sie die Aufgabe genau.
+      en: Read the task carefully.
+      fa: تمرین را با دقت بخوانید.
+    alsoAccepted: [die Übung]
+    tooCloseTo: [Hausaufgabe]
+
   - word: Hausaufgabe
+    class: noun
+    article: die
+    plural: Hausaufgaben
+    level: A1
+    meaning:
+      en: homework
+      fa: تکلیف خانه، مشق
+    definition: Arbeit für die Schule oder für den Kurs, die man zu Hause macht
+    example:
+      de: Hast du deine Hausaufgaben schon gemacht?
+      en: Have you done your homework yet?
+      fa: تکلیف‌هایت را انجام داده‌ای؟
+    alsoAccepted: [die Hausaufgaben]
+    tooCloseTo: [Aufgabe]
+
+  # A test is a small exam; neither is offered as a wrong meaning of the other.
   - word: Test
+    class: noun
+    article: der
+    plural: Tests
+    level: A1
+    meaning:
+      en: test (a short one), quiz
+      fa: آزمون کوتاه، تست
+    definition: eine kleine, kurze Prüfung, zum Beispiel im Kurs am Ende einer Woche
+    example:
+      de: Morgen schreiben wir einen Test.
+      en: We are having a test tomorrow.
+      fa: فردا یک آزمون کوتاه داریم.
+    alsoAccepted: [der Kurztest]
+    tooCloseTo: [Prüfung]
+
   - word: Prüfung
+    class: noun
+    article: die
+    plural: Prüfungen
+    level: A1
+    meaning:
+      en: exam, examination
+      fa: امتحان
+    definition: ein großer, wichtiger Test am Ende von einem Kurs oder von der Schule; danach bekommt man ein Zeugnis oder ein Zertifikat
+    example:
+      de: Die Prüfung ist im Juni.
+      en: The exam is in June.
+      fa: امتحان در ماه ژوئن است.
+    alsoAccepted: [das Examen, die Klausur]
+    tooCloseTo: [Test]
+
   - word: Fehler
+    class: noun
+    article: der
+    plural: Fehler
+    level: A1
+    meaning:
+      en: mistake, error
+      fa: اشتباه
+    definition: etwas, das man falsch gemacht hat
+    example:
+      de: Im Text sind drei Fehler.
+      en: There are three mistakes in the text.
+      fa: در متن سه اشتباه هست.
+
   - word: Lösung
+    class: noun
+    article: die
+    plural: Lösungen
+    level: A1
+    meaning:
+      en: solution, answer (to a task)
+      fa: راه‌حل، پاسخ (تمرین)
+    definition: die richtige Antwort auf eine Aufgabe oder auf ein Problem
+    example:
+      de: Die Lösungen stehen hinten im Buch.
+      en: The answers are at the back of the book.
+      fa: پاسخ‌ها آخر کتاب آمده است.
+    alsoAccepted: [die Antwort]
+
   - word: Ergebnis
+    class: noun
+    article: das
+    plural: Ergebnisse
+    level: A1
+    meaning:
+      en: result
+      fa: نتیجه
+    definition: das, was am Ende herauskommt, zum Beispiel bei einer Prüfung
+    example:
+      de: Das Ergebnis kommt in zwei Wochen.
+      en: The result comes in two weeks.
+      fa: نتیجه دو هفتهٔ دیگر اعلام می‌شود.
+    alsoAccepted: [das Resultat]
+
   - word: richtig
+    class: adjective
+    level: A1
+    meaning:
+      en: right, correct
+      fa: درست، صحیح
+    definition: so, wie es sein soll; ohne Fehler
+    example:
+      de: Ihre Antwort ist richtig.
+      en: Your answer is right.
+      fa: پاسخ شما درست است.
+    alsoAccepted: [korrekt, fehlerfrei]
+
   - word: falsch
+    class: adjective
+    level: A1
+    meaning:
+      en: wrong, incorrect
+      fa: نادرست، غلط
+    definition: nicht so, wie es sein soll; mit Fehlern
+    example:
+      de: Die Telefonnummer ist leider falsch.
+      en: Unfortunately the phone number is wrong.
+      fa: متأسفانه شمارهٔ تلفن غلط است.
+    alsoAccepted: [inkorrekt, unrichtig, fehlerhaft]
+
   - word: Pause
+    class: noun
+    article: die
+    plural: Pausen
+    level: A1
+    meaning:
+      en: break (a short rest)
+      fa: استراحت کوتاه، زنگ تفریح
+    definition: eine kurze Zeit, in der man nicht arbeitet oder lernt
+    example:
+      de: Wir machen jetzt zehn Minuten Pause.
+      en: We're taking a ten-minute break now.
+      fa: حالا ده دقیقه استراحت می‌کنیم.
+
+  # In a course "der Bogen" is a sheet of paper, often with questions on it.
   - word: Bogen
+    class: noun
+    article: der
+    plural: Bögen
+    level: A1
+    meaning:
+      en: sheet (a printed sheet to fill in)
+      fa: برگه (برگهٔ چاپی برای پر کردن)
+    definition: ein Blatt Papier mit Fragen oder Feldern, die man ausfüllen soll, zum Beispiel in einer Prüfung
+    example:
+      de: Bitte füllen Sie diesen Bogen aus.
+      en: Please fill in this form.
+      fa: لطفاً این برگه را پر کنید.
+    alsoAccepted:
+      [das Blatt, das Formular, das Blatt Papier, der Fragebogen, der Antwortbogen, das Arbeitsblatt, der Prüfungsbogen]
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; 156, then 31 questions)
+    date: 2026-11-28
+    questions:
+      w1llagnc-meaning-en: b036f517
+      w1llagnc-meaning-fa: 4968b254
+      w084wk50-meaning-en: fe7c91b3
+      w084wk50-meaning-fa: 460494ac
+      w084wk50-meaning-de: ebf7ffb2
+      w084wk50-word-en: ce2e8349
+      w084wk50-word-fa: bced84b8
+      w084wk50-word-de: 8dc13a9a
+      w1b1pred-meaning-en: 1b52318a
+      w1b1pred-meaning-fa: ab57bf48
+      w1b1pred-meaning-de: 8abfc687
+      w0ol57e7-meaning-en: 7db8e21b
+      w0ol57e7-meaning-fa: dea79790
+      w0ol57e7-meaning-de: 42feb430
+      w0ol57e7-word-en: 55eb643f
+      w0ol57e7-word-fa: 09d62852
+      w0ol57e7-word-de: 2fc24ffb
+      w1hxz9fh-meaning-en: "45917e24"
+      w1hxz9fh-meaning-fa: 9b3e290a
+      w1hxz9fh-meaning-de: f531c291
+      w1hxz9fh-word-en: ebdabafb
+      w1hxz9fh-word-fa: a0ed5ff4
+      w1hxz9fh-word-de: 1a9dec5a
+      w06buyll-meaning-en: 7eed0cfb
+      w06buyll-meaning-fa: 53f5cf11
+      w1hd74sw-meaning-en: 601e449f
+      w1hd74sw-meaning-fa: 158c66a0
+      w1hd74sw-meaning-de: 217c3591
+      w0rahjm1-meaning-en: 306c372c
+      w0rahjm1-meaning-fa: d2a6c91c
+      w1w1cwyg-meaning-en: 3ac3387d
+      w1w1cwyg-meaning-fa: 46d0d3ea
+      w1w1cwyg-meaning-de: aa6985e2
+      w1w1cwyg-word-en: d3bb7429
+      w1w1cwyg-word-fa: 685607bd
+      w1w1cwyg-word-de: 43cc9756
+      w1v17gft-meaning-en: 7c6743ce
+      w1v17gft-meaning-fa: c17e4e5e
+      w1v17gft-meaning-de: aeb53819
+      w1v17gft-word-en: d95b6cc6
+      w1v17gft-word-fa: a6094d8f
+      w1v17gft-word-de: 27777cfa
+      w1g88xox-meaning-en: b3239ec3
+      w1g88xox-meaning-fa: 56be5cbb
+      w1g88xox-meaning-de: bc5b64ef
+      w1g88xox-word-en: 502eb91e
+      w1g88xox-word-fa: f3b5d4ac
+      w1g88xox-word-de: a1546915
+      w1pudwxi-meaning-en: ec7bf7cb
+      w1pudwxi-meaning-fa: 41d1895e
+      w1pudwxi-meaning-de: 23aa128f
+      w1pudwxi-word-en: a356742e
+      w1pudwxi-word-fa: 6aaf91c4
+      w1pudwxi-word-de: 0494f30d
+      w0ep2ecm-meaning-en: 828a1786
+      w0ep2ecm-meaning-fa: 093b7c93
+      w0ep2ecm-meaning-de: "01067028"
+      w0ep2ecm-word-en: 1d917425
+      w0ep2ecm-word-fa: 4cbf358b
+      w0ep2ecm-word-de: 54e1df01
+      w0v61w0u-meaning-en: b6a2d389
+      w0v61w0u-meaning-fa: 0061ad56
+      w0v61w0u-meaning-de: 0b4bfdda
+      w01j1dd6-meaning-en: cdef1960
+      w01j1dd6-meaning-fa: f3282750
+      w01j1dd6-meaning-de: 5d8819c3
+      w0arzwm0-meaning-en: 09c7f1d9
+      w0arzwm0-meaning-fa: 2c63d154
+      w0arzwm0-meaning-de: 75f1387f
+      w0arzwm0-word-en: 70a144b2
+      w0arzwm0-word-fa: 6c5836d2
+      w0arzwm0-word-de: 8735221b
+      w0qb00w2-meaning-en: ed00ef86
+      w0qb00w2-meaning-fa: af909393
+      w0qb00w2-meaning-de: "82490389"
+      w0qb00w2-word-en: f72f9a2f
+      w0qb00w2-word-fa: "61053025"
+      w0qb00w2-word-de: dc55d36f
+      w1o9ukag-meaning-en: 5e3ac98d
+      w1o9ukag-meaning-fa: 319e072f
+      w1o9ukag-meaning-de: 89dac913
+      w0mssq0e-meaning-en: 3deb9374
+      w0mssq0e-meaning-fa: ea081f01
+      w0mssq0e-meaning-de: ac205bf4
+      w1i72f96-meaning-en: 7da80a42
+      w1i72f96-meaning-fa: dd0794ed
+      w1i72f96-meaning-de: c9ef0b82
+      w18ug336-meaning-en: eb1d66db
+      w18ug336-meaning-fa: bb74298a
+      w18ug336-meaning-de: bc241bb1
+      w18ug336-word-en: 7ce870ff
+      w18ug336-word-fa: a11008b4
+      w18ug336-word-de: e4e322d1
+      w0f1a392-meaning-en: 384af9b6
+      w0f1a392-meaning-fa: 09137d34
+      w0f1a392-meaning-de: 7af9a602
+      w0f1a392-word-en: af9b9def
+      w0f1a392-word-fa: 45011d73
+      w0f1a392-word-de: a89a4ada
+      w1caxdq2-meaning-en: 5baef326
+      w1caxdq2-meaning-fa: 79bda923
+      w1caxdq2-meaning-de: dd6c4958
+      w1caxdq2-word-en: 525338f4
+      w1caxdq2-word-fa: 1b3db401
+      w1caxdq2-word-de: c836b3b0
+      w0sxbryr-meaning-en: a62ea65b
+      w0sxbryr-meaning-fa: faa9c58f
+      w0sxbryr-word-en: 585ca6f2
+      w0sxbryr-word-fa: 6646986b
+      w0sxbryr-word-de: e0637f48
+      w1f620tc-meaning-en: 462a95c4
+      w1f620tc-meaning-fa: 33b89a34
+      w1f620tc-meaning-de: f86cad12
+      w1f620tc-word-en: 86bb0a1f
+      w1f620tc-word-fa: ebcad154
+      w1f620tc-word-de: f6ac27bb
+      w1b01a68-meaning-en: 4c4f79f6
+      w1b01a68-meaning-fa: f37d8aa6
+      w1b01a68-meaning-de: fd6f5c42
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1llagnc-meaning-de: 75964b5f
+      w1llagnc-word-en: d22d4942
+      w1llagnc-word-fa: ffe09d90
+      w1llagnc-word-de: 187079c8
+      w1b1pred-word-en: 2a2092c2
+      w1b1pred-word-fa: 16eff6f9
+      w1b1pred-word-de: 9100e63e
+      w06buyll-meaning-de: 2fe773b6
+      w06buyll-word-en: 92a51cd8
+      w06buyll-word-fa: 5331778a
+      w06buyll-word-de: f13b3248
+      w1hd74sw-word-en: b469ea30
+      w1hd74sw-word-fa: a672df9e
+      w1hd74sw-word-de: 60fea58d
+      w0rahjm1-meaning-de: 02938a80
+      w0rahjm1-word-en: 1a613342
+      w0rahjm1-word-fa: 72589a93
+      w0rahjm1-word-de: de65eb6f
+      w0v61w0u-word-en: dfd50101
+      w0v61w0u-word-fa: d8c8e85c
+      w0v61w0u-word-de: c91e797b
+      w01j1dd6-word-en: 8359d47a
+      w01j1dd6-word-fa: "19329718"
+      w01j1dd6-word-de: cee374a5
+      w1o9ukag-word-en: 9aa09044
+      w1o9ukag-word-fa: 1319b0bf
+      w1o9ukag-word-de: a32676cf
+      w0mssq0e-word-en: faad89c0
+      w0mssq0e-word-fa: fb3c98cb
+      w0mssq0e-word-de: a640c363
+      w1i72f96-word-en: "43072324"
+      w1i72f96-word-fa: 1a830e91
+      w1i72f96-word-de: 8d44c08e
+      w0sxbryr-meaning-de: 2e0e4816
+      w1b01a68-word-en: 60cb872c
+      w1b01a68-word-fa: "55608833"
+      w1b01a68-word-de: 573be8c6

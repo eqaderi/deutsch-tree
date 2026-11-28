@@ -1,40 +1,545 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-body
 kind: vocabulary
 level: B1
 chapter: b1-words-health
 order: 1
-status: coming-soon
+status: published
 title:
   en: "The body"
   fa: "بدن"
   de: "Der Körper"
+attemptSize: 15
 words:
   - word: Brust
+    class: noun
+    article: die
+    plural: Brüste
+    level: B1
+    meaning:
+      en: chest; breast
+      fa: سینه، قفسهٔ سینه
+    definition: der vordere Teil vom Körper zwischen dem Hals und dem Bauch
+    example:
+      de: Nach dem Laufen tut mir die Brust weh.
+      en: My chest hurts after running.
+      fa: بعد از دویدن سینه‌ام درد می‌کند.
+    alsoAccepted: [der Brustkorb]
+
   - word: Finger
+    class: noun
+    article: der
+    plural: Finger
+    level: B1
+    meaning:
+      en: finger
+      fa: انگشت (دست)
+    definition: Eine Hand hat fünf davon.
+    example:
+      de: Ich habe mich beim Kochen in den Finger geschnitten.
+      en: I cut my finger while cooking.
+      fa: موقع آشپزی انگشتم را بریدم.
+
   - word: Herz
+    class: noun
+    article: das
+    plural: Herzen
+    level: B1
+    meaning:
+      en: heart
+      fa: قلب
+    definition: das Organ in der Brust, das das Blut durch den Körper pumpt
+    example:
+      de: Wenn ich Angst habe, schlägt mein Herz schneller.
+      en: When I am scared, my heart beats faster.
+      fa: وقتی می‌ترسم، قلبم تندتر می‌زند.
+
   - word: Haut
+    class: noun
+    article: die
+    plural: Häute
+    level: B1
+    meaning:
+      en: skin
+      fa: پوست
+    definition: was den ganzen Körper außen bedeckt
+    example:
+      de: Im Sommer braucht die Haut Schutz vor der Sonne.
+      en: In summer the skin needs protection from the sun.
+      fa: پوست در تابستان به محافظت در برابر آفتاب نیاز دارد.
+
   - word: Knie
+    class: noun
+    article: das
+    plural: Knie
+    level: B1
+    meaning:
+      en: knee
+      fa: زانو
+    definition: das Gelenk in der Mitte vom Bein
+    example:
+      de: Seit dem Fußballspiel tut mir das linke Knie weh.
+      en: My left knee has hurt since the football match.
+      fa: از آن مسابقهٔ فوتبال، زانوی چپم درد می‌کند.
+
   - word: Knochen
+    class: noun
+    article: der
+    plural: Knochen
+    level: B1
+    meaning:
+      en: bone
+      fa: استخوان
+    definition: ein harter, weißer Teil im Körper; ein Mensch hat über 200 davon
+    example:
+      de: Beim Skifahren hat er sich einen Knochen im Bein gebrochen.
+      en: He broke a bone in his leg while skiing.
+      fa: موقع اسکی یکی از استخوان‌های پایش شکست.
+
   - word: Lippe
+    class: noun
+    article: die
+    plural: Lippen
+    level: B1
+    meaning:
+      en: lip
+      fa: لب
+    definition: der obere oder der untere Rand vom Mund
+    example:
+      de: Im Winter sind meine Lippen oft trocken.
+      en: In winter my lips are often dry.
+      fa: در زمستان لب‌هایم اغلب خشک است.
+
   - word: Muskel
+    class: noun
+    article: der
+    plural: Muskeln
+    level: B1
+    meaning:
+      en: muscle
+      fa: ماهیچه، عضله
+    definition: ein Teil vom Körper, mit dem man sich bewegt und der durch Sport stärker wird
+    example:
+      de: Nach dem ersten Training tun mir alle Muskeln weh.
+      en: After the first training session all my muscles hurt.
+      fa: بعد از اولین تمرین همهٔ عضله‌هایم درد می‌کند.
+
   - word: Nase
+    class: noun
+    article: die
+    plural: Nasen
+    level: B1
+    meaning:
+      en: nose
+      fa: بینی
+    definition: der Teil mitten im Gesicht, mit dem man riecht
+    example:
+      de: Meine Nase läuft, ich brauche ein Taschentuch.
+      en: My nose is running; I need a tissue.
+      fa: آب بینی‌ام راه افتاده است و دستمال لازم دارم.
+
   - word: Schulter
+    class: noun
+    article: die
+    plural: Schultern
+    level: B1
+    meaning:
+      en: shoulder
+      fa: شانه، کتف
+    definition: der Teil vom Körper zwischen dem Hals und dem Arm
+    example:
+      de: Sie trägt die schwere Tasche auf der rechten Schulter.
+      en: She carries the heavy bag on her right shoulder.
+      fa: او کیف سنگین را روی شانهٔ راستش می‌برد.
+
   - word: Blut
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: blood
+      fa: خون
+    definition: die rote Flüssigkeit, die durch den Körper fließt
+    example:
+      de: Beim Arzt hat man mir heute Blut abgenommen.
+      en: At the doctor's they took a blood sample from me today.
+      fa: امروز در مطب پزشک از من خون گرفتند.
+
   - word: bluten
+    class: verb
+    level: B1
+    meaning:
+      en: to bleed
+      fa: خون‌ریزی کردن، خون آمدن
+    definition: Blut verlieren, zum Beispiel aus einer kleinen Wunde
+    example:
+      de: Das Kind ist hingefallen und blutet am Knie.
+      en: The child has fallen over and is bleeding from the knee.
+      fa: بچه زمین خورده است و از زانویش خون می‌آید.
+
   - word: Atem
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: breath
+      fa: نفس
+    definition: die Luft, die aus dem Mund oder aus der Nase kommt
+    example:
+      de: Nach der langen Treppe war ich ganz außer Atem.
+      en: After the long flight of stairs I was completely out of breath.
+      fa: بعد از آن پله‌های طولانی حسابی نفسم بند آمده بود.
+
   - word: atmen
+    class: verb
+    level: B1
+    meaning:
+      en: to breathe
+      fa: نفس کشیدن
+    definition: Luft in den Körper holen und wieder hinauslassen
+    example:
+      de: Bitte atmen Sie ruhig durch die Nase.
+      en: Please breathe calmly through your nose.
+      fa: لطفاً آرام از راه بینی نفس بکشید.
+
   - word: Stimme
+    class: noun
+    article: die
+    plural: Stimmen
+    level: B1
+    meaning:
+      en: voice
+      fa: صدا (صدای انسان)
+    definition: was man hört, wenn ein Mensch spricht oder singt
+    example:
+      de: Nach dem Konzert hatte die Sängerin keine Stimme mehr.
+      en: After the concert the singer had lost her voice.
+      fa: خواننده بعد از کنسرت دیگر صدایش درنمی‌آمد.
+
   - word: körperlich
+    class: adjective
+    level: B1
+    meaning:
+      en: physical, bodily
+      fa: جسمی، بدنی
+    definition: so, dass es mit dem Körper zu tun hat und nicht mit dem Kopf oder den Gefühlen
+    example:
+      de: Die Arbeit auf dem Bau ist körperlich sehr anstrengend.
+      en: Work on a building site is physically very demanding.
+      fa: کار در ساختمان‌سازی از نظر جسمی بسیار سخت است.
+    alsoAccepted: [physisch]
+
   - word: Kraft
+    class: noun
+    article: die
+    plural: Kräfte
+    level: B1
+    meaning:
+      en: strength, power
+      fa: نیرو، توان
+    definition: was man in den Muskeln hat und braucht, um etwas Schweres zu heben
+    example:
+      de: Nach der Grippe hatte ich keine Kraft, die Treppe hochzugehen.
+      en: After the flu I had no strength to walk up the stairs.
+      fa: بعد از آنفولانزا توان بالا رفتن از پله‌ها را نداشتم.
+    alsoAccepted: [die Stärke]
+
   - word: schwitzen
+    class: verb
+    level: B1
+    meaning:
+      en: to sweat
+      fa: عرق کردن
+    definition: Wasser über die Haut verlieren, wenn es heiß ist oder wenn man Sport macht
+    example:
+      de: Im Sommer schwitze ich schon auf dem Weg zur Arbeit.
+      en: In summer I already sweat on my way to work.
+      fa: تابستان‌ها همان سر راه محل کار عرق می‌کنم.
+
   - word: frieren
+    class: verb
+    level: B1
+    meaning:
+      en: to be cold, to freeze (of a person)
+      fa: احساس سرما کردن، یخ کردن
+    definition: am ganzen Körper Kälte fühlen
+    example:
+      de: Zieh lieber eine Jacke an, sonst frierst du!
+      en: You had better put a jacket on, or you'll be cold!
+      fa: بهتر است کاپشن بپوشی، وگرنه سردت می‌شود!
+
   - word: Schlaf
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: sleep
+      fa: خواب (حالت خوابیدن، نه رؤیا)
+    definition: die Zeit, meistens in der Nacht, in der man mit geschlossenen Augen liegt und sich ausruht
+    example:
+      de: Ich brauche jede Nacht mindestens sieben Stunden Schlaf.
+      en: I need at least seven hours of sleep every night.
+      fa: هر شب دست‌کم هفت ساعت خواب لازم دارم.
+
   - word: aufwachen
+    class: verb
+    level: B1
+    meaning:
+      en: to wake up
+      fa: بیدار شدن
+    definition: nach dem Schlafen die Augen öffnen
+    example:
+      de: Heute bin ich schon um fünf Uhr aufgewacht.
+      en: Today I woke up at five o'clock already.
+      fa: امروز ساعت پنج صبح بیدار شدم.
+
   - word: bewegen
+    class: verb
+    level: B1
+    meaning:
+      en: to move (a part of the body, a thing)
+      fa: حرکت دادن، تکان دادن
+    definition: die Lage von etwas ändern, zum Beispiel vom Arm oder von den Fingern
+    example:
+      de: Nach dem Unfall konnte er den Arm nicht mehr bewegen.
+      en: After the accident he could no longer move his arm.
+      fa: بعد از تصادف دیگر نمی‌توانست دستش را تکان بدهد.
+
   - word: Bewegung
+    class: noun
+    article: die
+    plural: Bewegungen
+    level: B1
+    meaning:
+      en: movement; exercise
+      fa: حرکت، تحرک
+    definition: wenn man den Körper nicht still hält, zum Beispiel beim Gehen oder beim Sport
+    example:
+      de: Der Arzt sagt, ich brauche mehr Bewegung an der frischen Luft.
+      en: The doctor says I need more exercise in the fresh air.
+      fa: دکتر می‌گوید باید در هوای آزاد بیشتر تحرک داشته باشم.
+
   - word: wiegen
+    class: verb
+    level: B1
+    meaning:
+      en: to weigh
+      fa: وزن داشتن، وزن کردن
+    definition: ein bestimmtes Gewicht haben, zum Beispiel 70 Kilo, oder das Gewicht von etwas messen
+    example:
+      de: Das Baby wiegt jetzt schon vier Kilo.
+      en: The baby already weighs four kilos now.
+      fa: نوزاد حالا دیگر چهار کیلو وزن دارد.
+
   - word: Fitness
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: fitness
+      fa: آمادگی جسمانی
+    definition: wenn der Körper gesund und stark ist und viel leisten kann
+    example:
+      de: Für meine Fitness fahre ich jeden Tag mit dem Fahrrad zur Arbeit.
+      en: To stay fit I cycle to work every day.
+      fa: برای حفظ آمادگی جسمانی‌ام هر روز با دوچرخه سر کار می‌روم.
+    alsoAccepted: [die Kondition]
+
   - word: Gymnastik
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: keep-fit exercises, gymnastics
+      fa: نرمش، ژیمناستیک
+    definition: einfache Übungen, die den Körper beweglich halten
+    example:
+      de: Meine Oma macht jeden Morgen zehn Minuten Gymnastik.
+      en: My grandma does ten minutes of exercises every morning.
+      fa: مادربزرگم هر روز صبح ده دقیقه نرمش می‌کند.
+
   - word: spüren
+    class: verb
+    level: B1
+    meaning:
+      en: to feel, to sense
+      fa: حس کردن
+    definition: mit dem Körper oder mit den Gefühlen merken, zum Beispiel einen Schmerz
+    example:
+      de: Nach der Spritze spürt man fast nichts mehr.
+      en: After the injection you hardly feel anything any more.
+      fa: بعد از آمپول تقریباً دیگر چیزی حس نمی‌شود.
+    alsoAccepted: [fühlen]
+
+review:
+  - reviewer: an independent AI agent
+    date: 2026-11-28
+    questions:
+      w1mmuhzx-meaning-en: 30dd41a1
+      w1mmuhzx-meaning-fa: 4de64bea
+      w1mmuhzx-meaning-de: 91b7d357
+      w1mmuhzx-word-en: 937dd941
+      w1mmuhzx-word-fa: 06b1b06d
+      w1mmuhzx-word-de: a98c4e2d
+      w0udjvjn-meaning-en: e57e9e0f
+      w0udjvjn-meaning-fa: 1913922a
+      w0udjvjn-meaning-de: 052e9a70
+      w0udjvjn-word-en: 3aa3e58e
+      w0udjvjn-word-fa: 32bba9a4
+      w0udjvjn-word-de: 3eed07d0
+      w0p0nja7-meaning-en: bffcf0bf
+      w0p0nja7-meaning-fa: ac2f49aa
+      w0p0nja7-meaning-de: 3f29f22c
+      w0p0nja7-word-en: ccc70e15
+      w0p0nja7-word-fa: 3743ffa8
+      w0p0nja7-word-de: 461ac6bb
+      w161cgmj-meaning-en: 73b0a342
+      w161cgmj-meaning-fa: 4218ff7e
+      w161cgmj-meaning-de: 278d82ca
+      w161cgmj-word-en: d93f6e91
+      w161cgmj-word-fa: f10980f9
+      w161cgmj-word-de: 86f679af
+      w15700cz-meaning-en: 9f2f820b
+      w15700cz-meaning-fa: 2dc5247e
+      w15700cz-meaning-de: a2f9c2dc
+      w15700cz-word-en: ddf5613a
+      w15700cz-word-fa: a0f73aa0
+      w15700cz-word-de: 06c50eec
+      w1880tri-meaning-en: e3ddb73b
+      w1880tri-meaning-fa: 8580f54e
+      w1880tri-meaning-de: 9de388d5
+      w1880tri-word-en: 2f2bb452
+      w1880tri-word-fa: d31740cc
+      w1880tri-word-de: a6a2b08a
+      w1dfbv3l-meaning-en: ddf16690
+      w1dfbv3l-meaning-fa: c0446d44
+      w1dfbv3l-meaning-de: b6e7820b
+      w1dfbv3l-word-en: 8f152584
+      w1dfbv3l-word-fa: e3adb8e2
+      w1dfbv3l-word-de: 9506672d
+      w0cwxpzn-meaning-en: 782cd32d
+      w0cwxpzn-meaning-fa: 3b22073e
+      w0cwxpzn-meaning-de: 1ffb6e58
+      w0cwxpzn-word-en: 144aa6c9
+      w0cwxpzn-word-fa: bd15d94c
+      w0cwxpzn-word-de: e7835c37
+      w1oxm401-meaning-en: 47499df4
+      w1oxm401-meaning-fa: a3ef5d29
+      w1oxm401-meaning-de: 1205f49e
+      w1oxm401-word-en: 5294c093
+      w1oxm401-word-fa: 92d56c61
+      w1oxm401-word-de: 5764f954
+      w1tvo8pa-meaning-en: 89a0828b
+      w1tvo8pa-meaning-fa: b35e9be2
+      w1tvo8pa-meaning-de: 1e06e3b6
+      w1tvo8pa-word-en: d4e434ab
+      w1tvo8pa-word-fa: 3f7ac393
+      w1tvo8pa-word-de: 52a4e046
+      w1ow6cxm-meaning-en: a19ff142
+      w1ow6cxm-meaning-fa: e3231fa4
+      w1ow6cxm-meaning-de: b26300b1
+      w1ow6cxm-word-en: e0d882cd
+      w1ow6cxm-word-fa: 8dd9ed00
+      w1ow6cxm-word-de: 7315756e
+      w1uxrkfu-meaning-en: 0bfd8811
+      w1uxrkfu-meaning-fa: 85b4dfec
+      w1uxrkfu-meaning-de: d436493f
+      w1uxrkfu-word-en: fdb21b60
+      w1uxrkfu-word-fa: 4f9256ed
+      w1uxrkfu-word-de: 744c3aa7
+      w1ef0an6-meaning-en: ef7b9903
+      w1ef0an6-meaning-fa: 8b59210e
+      w1ef0an6-meaning-de: 12be9a4d
+      w1ef0an6-word-en: 508d9c56
+      w1ef0an6-word-fa: f645892d
+      w1ef0an6-word-de: 41b8d40a
+      w187mnpz-meaning-en: "96496075"
+      w187mnpz-meaning-fa: 574d5913
+      w187mnpz-meaning-de: 8d8771ad
+      w187mnpz-word-en: 23369cf1
+      w187mnpz-word-fa: f7de731f
+      w187mnpz-word-de: 58af3737
+      w17b0a1v-meaning-en: a7c8d26b
+      w17b0a1v-meaning-fa: d46c93dc
+      w17b0a1v-meaning-de: e02f2efa
+      w17b0a1v-word-en: 381dab55
+      w17b0a1v-word-fa: 348fc143
+      w17b0a1v-word-de: 817bfbdc
+      w1btq66g-meaning-en: 41d4b825
+      w1btq66g-meaning-fa: c82795d7
+      w1btq66g-meaning-de: 1200db7c
+      w1btq66g-word-en: f1be8247
+      w1btq66g-word-fa: dcd33151
+      w1btq66g-word-de: e4560c97
+      w1rk9ace-meaning-en: ad167636
+      w1rk9ace-meaning-fa: 5de6312d
+      w1rk9ace-meaning-de: 0214144d
+      w1rk9ace-word-en: 760c3d7d
+      w1rk9ace-word-fa: 088155c6
+      w1rk9ace-word-de: "291504e7"
+      w1ubxst8-meaning-en: e6a1e470
+      w1ubxst8-meaning-fa: c9783bc8
+      w1ubxst8-meaning-de: c37a7831
+      w1ubxst8-word-en: d02eaa74
+      w1ubxst8-word-fa: 69d17202
+      w1ubxst8-word-de: 69dfc3e7
+      w01qtzh6-meaning-en: 1fdf9f1e
+      w01qtzh6-meaning-fa: 1e4b58fd
+      w01qtzh6-meaning-de: a2a86b87
+      w01qtzh6-word-en: 888c9b4d
+      w01qtzh6-word-fa: 5f372747
+      w01qtzh6-word-de: 2ee11a70
+      w0ufe44x-meaning-en: ac77595f
+      w0ufe44x-meaning-fa: 0baff930
+      w0ufe44x-meaning-de: 312935f0
+      w0ufe44x-word-en: 3b39256a
+      w0ufe44x-word-fa: 7ea227f0
+      w0ufe44x-word-de: bb59bf31
+      w1ydflab-meaning-en: 6843abab
+      w1ydflab-meaning-fa: 03accfae
+      w1ydflab-meaning-de: "81916994"
+      w1ydflab-word-en: de1a1550
+      w1ydflab-word-fa: a0fa3492
+      w1ydflab-word-de: ebacd9fe
+      w15tlbhs-meaning-en: 3e69e6ce
+      w15tlbhs-meaning-fa: 09677c5e
+      w15tlbhs-meaning-de: 1fbab1ee
+      w15tlbhs-word-en: f69ee03a
+      w15tlbhs-word-fa: 3ab7f6fa
+      w15tlbhs-word-de: ed9b647e
+      w1lxoz1s-meaning-en: 5297c8e5
+      w1lxoz1s-meaning-fa: ae2a558e
+      w1lxoz1s-meaning-de: d689b9b7
+      w1lxoz1s-word-en: 5e40f624
+      w1lxoz1s-word-fa: "60928571"
+      w1lxoz1s-word-de: ee809321
+      w1v5m5ox-meaning-en: 56eb5c47
+      w1v5m5ox-meaning-fa: 70c22c7f
+      w1v5m5ox-meaning-de: 07863d96
+      w1v5m5ox-word-en: fa6dba76
+      w1v5m5ox-word-fa: df366abe
+      w1v5m5ox-word-de: 13337b3c
+      w0ilft13-meaning-en: f9a6811d
+      w0ilft13-meaning-fa: 7bde8454
+      w0ilft13-meaning-de: 055e5edc
+      w0ilft13-word-en: bb444005
+      w0ilft13-word-fa: 0c0a9f95
+      w0ilft13-word-de: ca5396be
+      w08qxrae-meaning-en: 0643de4c
+      w08qxrae-meaning-fa: d6486b53
+      w08qxrae-meaning-de: e4c02b63
+      w08qxrae-word-en: 0ee6847c
+      w08qxrae-word-fa: b671e1e4
+      w08qxrae-word-de: 7f757199
+      w137j03x-meaning-en: 247eeac3
+      w137j03x-meaning-fa: 0a08eba7
+      w137j03x-meaning-de: 1114660a
+      w137j03x-word-en: be2a4b6f
+      w137j03x-word-fa: db4d8431
+      w137j03x-word-de: 3696439a

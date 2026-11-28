@@ -1,36 +1,468 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-character
 kind: vocabulary
 level: B1
 chapter: b1-words-people-feelings
 order: 3
-status: coming-soon
+status: published
 title:
   en: "Character"
   fa: "شخصیت و اخلاق"
   de: "Charakter"
+attemptSize: 15
 words:
   - word: ehrlich
+    class: adjective
+    level: B1
+    meaning:
+      en: honest
+      fa: صادق، روراست
+    definition: so, dass man immer die Wahrheit sagt
+    example:
+      de: Sei ehrlich, gefällt dir mein neues Kleid?
+      en: Be honest, do you like my new dress?
+      fa: راستش را بگو، لباس تازه‌ام را دوست داری؟
+    alsoAccepted: [aufrichtig]
+
   - word: höflich
+    class: adjective
+    level: B1
+    meaning:
+      en: polite
+      fa: مؤدب
+    definition: so, dass man freundlich „bitte“ und „danke“ sagt und andere mit Respekt behandelt
+    example:
+      de: Der Verkäufer war sehr höflich zu uns.
+      en: The shop assistant was very polite to us.
+      fa: فروشنده با ما خیلی مؤدب بود.
+
   - word: frech
+    class: adjective
+    level: B1
+    meaning:
+      en: cheeky, rude (especially a child)
+      fa: گستاخ، پررو
+    definition: so, dass man zu Erwachsenen Dinge sagt, die man nicht sagen soll, besonders als Kind
+    example:
+      de: Der Junge war heute sehr frech zu seiner Lehrerin.
+      en: The boy was very cheeky to his teacher today.
+      fa: پسرک امروز با معلمش خیلی گستاخی کرد.
+    alsoAccepted: [unverschämt, vorlaut, dreist]
+
   - word: mutig
+    class: adjective
+    level: B1
+    meaning:
+      en: brave
+      fa: شجاع، دلیر
+    definition: so, dass man keine Angst hat, etwas Gefährliches oder Schwieriges zu tun
+    example:
+      de: Die mutige Frau hat das Kind aus dem Wasser geholt.
+      en: The brave woman pulled the child out of the water.
+      fa: آن زن شجاع بچه را از آب بیرون کشید.
+    alsoAccepted: [tapfer, couragiert, furchtlos]
+
   - word: Mut
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: courage
+      fa: شجاعت، جرئت
+    definition: die Kraft, etwas Schwieriges oder Gefährliches trotz Angst zu tun
+    example:
+      de: Es hat viel Mut gekostet, vor allen Leuten zu sprechen.
+      en: It took a lot of courage to speak in front of everyone.
+      fa: صحبت کردن جلوی همه جرئت زیادی می‌خواست.
+    alsoAccepted: [die Tapferkeit, die Courage]
+
   - word: neugierig
+    class: adjective
+    level: B1
+    meaning:
+      en: curious, nosy
+      fa: کنجکاو (گاهی فضول)
+    definition: so, dass man alles wissen möchte, auch Dinge, die einen nichts angehen
+    example:
+      de: Kleine Kinder sind neugierig und fragen sehr viel.
+      en: Small children are curious and ask a lot of questions.
+      fa: بچه‌های کوچک کنجکاوند و زیاد می‌پرسند.
+
   - word: stolz
+    class: adjective
+    level: B1
+    meaning:
+      en: proud (of someone or something)
+      fa: مفتخر، سربلند
+    definition: froh, weil man selbst oder eine Person, die man gern hat, etwas Gutes geschafft hat
+    example:
+      de: Wir sind sehr stolz auf unsere Tochter.
+      en: We are very proud of our daughter.
+      fa: به دخترمان خیلی افتخار می‌کنیم.
+
   - word: tolerant
+    class: adjective
+    level: B1
+    meaning:
+      en: tolerant
+      fa: اهل مدارا، روادار
+    definition: so, dass man andere Meinungen und Arten zu leben akzeptiert, auch wenn man sie selbst nicht gut findet
+    example:
+      de: Meine Eltern sind tolerant, ich darf meine eigenen Entscheidungen treffen.
+      en: My parents are tolerant; I'm allowed to make my own decisions.
+      fa: پدر و مادرم اهل مدارا هستند و می‌گذارند خودم تصمیم بگیرم.
+    alsoAccepted: [duldsam]
+
   - word: zuverlässig
+    class: adjective
+    level: B1
+    meaning:
+      en: reliable
+      fa: قابل اعتماد، خوش‌قول
+    definition: so, dass man immer das macht, was man versprochen hat
+    example:
+      de: Mein Kollege ist sehr zuverlässig, er kommt nie zu spät.
+      en: My colleague is very reliable; he's never late.
+      fa: همکارم خیلی قابل اعتماد است؛ هیچ‌وقت دیر نمی‌آید.
+    alsoAccepted: [verlässlich]
+
   - word: ordentlich
+    class: adjective
+    level: B1
+    meaning:
+      en: tidy, orderly (a person who keeps things in order)
+      fa: مرتب، منظم
+    definition: so, dass alles immer an seinem Platz ist
+    example:
+      de: Meine Schwester ist sehr ordentlich, auf ihrem Schreibtisch liegt nie etwas herum.
+      en: My sister is very tidy; nothing is ever lying around on her desk.
+      fa: خواهرم خیلی منظم است؛ روی میزش هیچ‌وقت چیزی پخش‌وپلا نیست.
+    alsoAccepted: [ordnungsliebend]
+
   - word: sparsam
+    class: adjective
+    level: B1
+    meaning:
+      en: thrifty, careful with money
+      fa: صرفه‌جو
+    definition: so, dass man wenig Geld ausgibt und nichts verschwendet
+    example:
+      de: Mein Opa ist sehr sparsam und kauft nur das Nötigste.
+      en: My grandpa is very thrifty and only buys what he really needs.
+      fa: پدربزرگم خیلی صرفه‌جوست و فقط چیزهای ضروری می‌خرد.
+
   - word: kreativ
+    class: adjective
+    level: B1
+    meaning:
+      en: creative
+      fa: خلاق
+    definition: so, dass man viele neue Ideen hat und gern etwas Neues macht
+    example:
+      de: Meine Tochter malt gern und ist sehr kreativ.
+      en: My daughter likes painting and is very creative.
+      fa: دخترم نقاشی را دوست دارد و خیلی خلاق است.
+    alsoAccepted: [schöpferisch, einfallsreich]
+
   - word: optimistisch
+    class: adjective
+    level: B1
+    meaning:
+      en: optimistic
+      fa: خوش‌بین
+    definition: so, dass man glaubt, dass am Ende alles gut wird
+    example:
+      de: Trotz der Probleme bleibt sie optimistisch.
+      en: Despite the problems she remains optimistic.
+      fa: با وجود مشکلات، همچنان خوش‌بین است.
+    alsoAccepted: [zuversichtlich]
+
   - word: realistisch
+    class: adjective
+    level: B1
+    meaning:
+      en: realistic
+      fa: واقع‌بین
+    definition: so, dass man die Dinge so sieht, wie sie wirklich sind
+    example:
+      de: Sei realistisch, in zwei Wochen lernst du nicht fließend Deutsch.
+      en: Be realistic, you won't learn fluent German in two weeks.
+      fa: واقع‌بین باش، در دو هفته آلمانی را روان یاد نمی‌گیری.
+
   - word: vernünftig
+    class: adjective
+    level: B1
+    meaning:
+      en: sensible, reasonable
+      fa: عاقل، معقول
+    definition: so, dass man nicht verrückt handelt, sondern ruhig überlegt, was sinnvoll ist
+    example:
+      de: Es ist vernünftig, vor der Prüfung früh ins Bett zu gehen.
+      en: It's sensible to go to bed early before the exam.
+      fa: عاقلانه است که پیش از امتحان زود بخوابی.
+    alsoAccepted: [verständig, besonnen]
+
   - word: verrückt
+    class: adjective
+    level: B1
+    meaning:
+      en: crazy, mad
+      fa: دیوانه
+    definition: ganz anders als normal, ohne Vernunft
+    example:
+      de: Bei diesem Wetter willst du schwimmen gehen? Du bist ja verrückt!
+      en: You want to go swimming in this weather? You're crazy!
+      fa: در این هوا می‌خواهی شنا بروی؟ دیوانه‌ای!
+    alsoAccepted: [wahnsinnig]
+
+  # ernst and ernsthaft overlap; each accepts the other, and neither is offered as a wrong meaning of the other.
   - word: ernst
+    class: adjective
+    level: B1
+    meaning:
+      en: serious (not laughing or joking)
+      fa: جدی (بی‌شوخی و خنده)
+    definition: mit einem Gesicht ohne Lächeln, weil etwas wichtig oder schwierig ist
+    example:
+      de: Warum machst du so ein ernstes Gesicht?
+      en: Why are you looking so serious?
+      fa: چرا این‌قدر قیافه‌ات جدی است؟
+    alsoAccepted: [ernsthaft]
+    tooCloseTo: [ernsthaft]
+
   - word: ernsthaft
+    class: adjective
+    level: B1
+    meaning:
+      en: serious, really meant (not as a joke)
+      fa: جدی، از روی قصد واقعی
+    definition: wirklich so gemeint und nicht als Spaß
+    example:
+      de: Denkst du ernsthaft darüber nach, nach Kanada zu ziehen?
+      en: Are you seriously thinking about moving to Canada?
+      fa: جداً به رفتن به کانادا فکر می‌کنی؟
+    alsoAccepted: [ernst, ernstlich, ernst gemeint]
+    tooCloseTo: [ernst]
+
+  # locker and cool are near each other; neither is offered as a wrong meaning of the other.
   - word: locker
+    class: adjective
+    level: B1
+    meaning:
+      en: easy-going, relaxed (a person)
+      fa: راحت، بی‌تکلف (آدم)
+    definition: entspannt und nicht streng, so dass man sich mit dieser Person wohlfühlt
+    example:
+      de: Unser neuer Chef ist ganz locker.
+      en: Our new boss is really easy-going.
+      fa: رئیس تازه‌مان آدم خیلی راحتی است.
+    alsoAccepted: [entspannt, lässig, unkompliziert, gelassen]
+    tooCloseTo: [cool]
+
   - word: cool
+    class: adjective
+    level: B1
+    meaning:
+      en: cool, great (said by young people)
+      fa: باحال، عالی (در زبان جوان‌ها)
+    definition: sehr gut und toll; so sagen es besonders junge Leute
+    example:
+      de: Deine neue Jacke ist echt cool!
+      en: Your new jacket is really cool!
+      fa: کاپشن تازه‌ات واقعاً باحال است!
+    alsoAccepted: [toll, super, klasse, großartig, geil, krass, mega, fett]
+    tooCloseTo: [locker]
+
   - word: fair
+    class: adjective
+    level: B1
+    meaning:
+      en: fair, just
+      fa: منصف، منصفانه
+    definition: so, dass man alle Menschen gleich und richtig behandelt
+    example:
+      de: Es ist nicht fair, dass nur ich die Küche putzen muss.
+      en: It isn't fair that I'm the only one who has to clean the kitchen.
+      fa: منصفانه نیست که فقط من آشپزخانه را تمیز کنم.
+    alsoAccepted: [gerecht]
+
   - word: Humor
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: sense of humour
+      fa: شوخ‌طبعی
+    definition: wenn man gern lacht, Witze macht und auch über sich selbst lachen kann
+    example:
+      de: Mein Vater hat viel Humor.
+      en: My father has a great sense of humour.
+      fa: پدرم خیلی شوخ‌طبع است.
+    alsoAccepted: [der Sinn für Humor]
+
   - word: Geduld
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: patience
+      fa: صبر، حوصله
+    definition: wenn man ruhig warten kann und nicht schnell nervös wird
+    example:
+      de: Mit kleinen Kindern braucht man viel Geduld.
+      en: You need a lot of patience with small children.
+      fa: با بچه‌های کوچک باید صبر زیادی داشت.
+
+review:
+  - reviewer: "independent AI agents (three fresh Claude Opus 5.5 subagents, review
+      sheet only: all 138 questions, then the 24 and the 14 changed after the
+      earlier answers; not people)"
+    date: 2026-11-28
+    questions:
+      w16i9btu-meaning-en: 73f43b7c
+      w16i9btu-meaning-fa: 700191fa
+      w16i9btu-meaning-de: 7a10449e
+      w16i9btu-word-en: 23097aee
+      w16i9btu-word-fa: abd61734
+      w16i9btu-word-de: c0fbc757
+      w17grqfz-meaning-en: f7bfd66a
+      w17grqfz-meaning-fa: a64d12b6
+      w17grqfz-meaning-de: d951ce33
+      w17grqfz-word-en: 29c65a4a
+      w17grqfz-word-fa: 5643d301
+      w17grqfz-word-de: 68c5db4f
+      w15sopdt-meaning-en: 1fc35c0f
+      w15sopdt-meaning-fa: bd771599
+      w15sopdt-meaning-de: ea086055
+      w15sopdt-word-en: ec6e0da7
+      w15sopdt-word-fa: 1b78892f
+      w15sopdt-word-de: 8d4b15ce
+      w1t7kf96-meaning-en: 245da1db
+      w1t7kf96-meaning-fa: 3faba2ef
+      w1t7kf96-meaning-de: c9e95525
+      w1t7kf96-word-en: ae364782
+      w1t7kf96-word-fa: 263765d8
+      w1t7kf96-word-de: 1ffe9c09
+      w1g1bo2z-meaning-en: 311de4dc
+      w1g1bo2z-meaning-fa: 75d69f43
+      w1g1bo2z-meaning-de: 89454ba9
+      w1g1bo2z-word-en: 3184e72c
+      w1g1bo2z-word-fa: 86dc1c81
+      w1g1bo2z-word-de: 5accfd8c
+      w05qm2wf-meaning-en: 7032773c
+      w05qm2wf-meaning-fa: 1ea5151f
+      w05qm2wf-meaning-de: 113c94b4
+      w05qm2wf-word-en: 4098744b
+      w05qm2wf-word-fa: b769c6ff
+      w05qm2wf-word-de: 87e45edd
+      w0yldr4i-meaning-en: b80b5ccc
+      w0yldr4i-meaning-fa: 7374af9c
+      w0yldr4i-meaning-de: fc209cba
+      w0yldr4i-word-en: 77fa38c5
+      w0yldr4i-word-fa: 8f4ae93d
+      w0yldr4i-word-de: 918e8af4
+      w0k3ckcw-meaning-en: c3565f1f
+      w0k3ckcw-meaning-fa: 0fa03fde
+      w0k3ckcw-meaning-de: 697685fa
+      w0k3ckcw-word-en: 9a6cea51
+      w0k3ckcw-word-fa: 846295c3
+      w0k3ckcw-word-de: 6bda59e5
+      w1uyy95d-meaning-en: ba6e3bd3
+      w1uyy95d-meaning-fa: a36630a6
+      w1uyy95d-meaning-de: 379ef8aa
+      w1uyy95d-word-en: 5eccc108
+      w1uyy95d-word-fa: dce420c5
+      w1uyy95d-word-de: d502c256
+      w0uischk-meaning-en: 480904ee
+      w0uischk-meaning-fa: bb17027b
+      w0uischk-meaning-de: 349e7b11
+      w0e735kf-meaning-en: 0fe3d4b2
+      w0e735kf-meaning-fa: 89fe1595
+      w0e735kf-meaning-de: 903a1dc5
+      w0e735kf-word-en: 23f861bb
+      w0e735kf-word-fa: dafa19a6
+      w0e735kf-word-de: 77f8f899
+      w1rp6mp6-meaning-en: c5db79d5
+      w1rp6mp6-meaning-fa: 497bcc88
+      w1rp6mp6-meaning-de: d8e9b074
+      w1rp6mp6-word-en: 0ab21d0b
+      w1rp6mp6-word-fa: 6656ae31
+      w1rp6mp6-word-de: 835ba993
+      w0jxj8m5-meaning-en: a0948a60
+      w0jxj8m5-meaning-fa: 48a201bf
+      w0jxj8m5-meaning-de: d1f76157
+      w0jxj8m5-word-en: ee159bd5
+      w0jxj8m5-word-fa: a3cbafb9
+      w0jxj8m5-word-de: "71691696"
+      w0kx88ar-meaning-en: e4fe27d3
+      w0kx88ar-meaning-fa: b886b9dd
+      w0kx88ar-meaning-de: ce48ff8c
+      w0kx88ar-word-en: da481285
+      w0kx88ar-word-fa: 3d73f90f
+      w0kx88ar-word-de: fb1e8358
+      w0bnuafn-meaning-en: 9463327b
+      w0bnuafn-meaning-fa: 6f88b31b
+      w0bnuafn-meaning-de: 375ee678
+      w0bnuafn-word-en: 78f426ee
+      w0bnuafn-word-fa: ec5db836
+      w0bnuafn-word-de: 3a2a09cb
+      w1dincso-meaning-en: 8a52412d
+      w1dincso-meaning-fa: 158af168
+      w1dincso-meaning-de: 083eae7f
+      w0hlrbgz-meaning-en: 77eb8618
+      w0hlrbgz-meaning-fa: ee822dab
+      w0hlrbgz-meaning-de: 4f1a1f4e
+      w0hlrbgz-word-en: 6d9690cd
+      w0hlrbgz-word-fa: "8288e624"
+      w0hlrbgz-word-de: a1b68f74
+      w15xkhvd-meaning-en: f1116b8d
+      w15xkhvd-meaning-fa: a24ea693
+      w15xkhvd-meaning-de: fd1afe0a
+      w15xkhvd-word-en: 78b8d4ca
+      w15xkhvd-word-fa: 7958264d
+      w15xkhvd-word-de: 56cbca24
+      w00i4otq-meaning-en: 3779c33f
+      w00i4otq-meaning-fa: 89244ae4
+      w00i4otq-meaning-de: ea368c33
+      w00i4otq-word-en: eebc87e5
+      w00i4otq-word-fa: e910d99f
+      w00i4otq-word-de: 21d70fd9
+      w18n3t45-meaning-en: "313e5844"
+      w18n3t45-meaning-fa: fe69fad5
+      w18n3t45-meaning-de: 0e58db56
+      w18e64uz-meaning-en: 0cb0d2c9
+      w18e64uz-meaning-fa: e0c29024
+      w18e64uz-meaning-de: e2dbad5c
+      w18e64uz-word-en: ba1c6c73
+      w18e64uz-word-fa: c6a95cf6
+      w18e64uz-word-de: 17b00ab8
+      w1x8j61f-meaning-en: "79082656"
+      w1x8j61f-meaning-fa: dbc93c40
+      w1x8j61f-meaning-de: 5333c711
+      w1x8j61f-word-en: ac39e162
+      w1x8j61f-word-fa: 17caedda
+      w1x8j61f-word-de: bc0d63bf
+      w10lehlt-meaning-en: 3024cd79
+      w10lehlt-meaning-fa: cdb52020
+      w10lehlt-meaning-de: 7ca3ddf9
+      w10lehlt-word-en: bef9e444
+      w10lehlt-word-fa: f591366b
+      w10lehlt-word-de: 616bb67c
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w0uischk-word-en: 21110ddd
+      w0uischk-word-fa: 7a84593f
+      w0uischk-word-de: c44b34f4
+      w1dincso-word-en: 24984ba3
+      w1dincso-word-fa: c480c165
+      w1dincso-word-de: 3703b3de
+      w18n3t45-word-en: 0a2b858e
+      w18n3t45-word-fa: 6133586b
+      w18n3t45-word-de: 0c503acd

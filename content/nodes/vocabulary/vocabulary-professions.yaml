@@ -1,31 +1,409 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-professions
 kind: vocabulary
 level: B1
 chapter: b1-words-work-money
 order: 4
-status: coming-soon
+status: published
 title:
   en: "More jobs"
   fa: "شغل‌های بیشتر"
   de: "Mehr Berufe"
+attemptSize: 15
 words:
   - word: Architekt
+    class: noun
+    article: der
+    plural: Architekten
+    level: B1
+    meaning:
+      en: architect
+      fa: معمار
+    definition: eine Person, die Häuser und andere Gebäude plant und zeichnet
+    example:
+      de: Die Architektin zeigt uns die Pläne für das neue Rathaus.
+      en: The architect is showing us the plans for the new town hall.
+      fa: معمار نقشه‌های ساختمان تازهٔ شهرداری را به ما نشان می‌دهد.
+    alsoAccepted: [die Architektin]
+
   - word: Briefträger
+    class: noun
+    article: der
+    plural: Briefträger
+    level: B1
+    meaning:
+      en: postman, mail carrier
+      fa: نامه‌رسان، پستچی
+    definition: eine Person, die bei der Post arbeitet und Briefe und Pakete zu den Häusern bringt
+    example:
+      de: Der Briefträger kommt bei uns meistens gegen elf Uhr.
+      en: The postman usually comes to us at around eleven.
+      fa: پستچی معمولاً حدود ساعت یازده به خانهٔ ما می‌آید.
+    alsoAccepted: [die Briefträgerin, der Postbote, die Postbotin, der Pöstler, die Pöstlerin]
+
   - word: Händler
+    class: noun
+    article: der
+    plural: Händler
+    level: B1
+    meaning:
+      en: dealer, trader
+      fa: تاجر، بازرگان
+    definition: eine Person, die Waren kauft und weiterverkauft, oft in einem eigenen Geschäft
+    example:
+      de: Den Gebrauchtwagen haben wir bei einem Händler in der Nähe gekauft.
+      en: We bought the used car from a dealer nearby.
+      fa: این خودروی دست‌دوم را از فروشنده‌ای در همین نزدیکی خریدیم.
+    alsoAccepted: [die Händlerin, der Kaufmann, die Kauffrau]
+
   - word: Ingenieur
+    class: noun
+    article: der
+    plural: Ingenieure
+    level: B1
+    meaning:
+      en: engineer
+      fa: مهندس
+    definition: eine Person, die an einer Hochschule Technik studiert hat und zum Beispiel Maschinen oder Brücken plant
+    example:
+      de: Mein Bruder arbeitet als Ingenieur bei einer Autofirma.
+      en: My brother works as an engineer at a car company.
+      fa: برادرم در یک شرکت خودروسازی مهندس است.
+    alsoAccepted: [die Ingenieurin]
+
   - word: Metzger
+    class: noun
+    article: der
+    plural: Metzger
+    level: B1
+    meaning:
+      en: butcher
+      fa: قصاب
+    definition: eine Person, die Fleisch und Wurst macht und verkauft
+    example:
+      de: Beim Metzger gibt es heute frische Bratwürste.
+      en: The butcher has fresh sausages today.
+      fa: قصابی امروز سوسیس تازه دارد.
+    alsoAccepted: [die Metzgerin, der Fleischer, die Fleischerin, der Fleischhauer, die Fleischhauerin]
+
   - word: Übersetzer
+    class: noun
+    article: der
+    plural: Übersetzer
+    level: B1
+    meaning:
+      en: translator
+      fa: مترجم (متن نوشتاری)
+    definition: eine Person, die Texte aus einer Sprache in eine andere Sprache bringt
+    example:
+      de: Für die Dokumente brauche ich einen Übersetzer für Persisch und Deutsch.
+      en: For the documents I need a translator for Persian and German.
+      fa: برای این مدارک به مترجم فارسی و آلمانی نیاز دارم.
+    alsoAccepted: [die Übersetzerin]
+
+  # Fachmann, Fachfrau and Fachleute are one word in three forms; the meaning names the form.
+  # Spezialist and Profi are near them, so none of them is offered as a wrong meaning of another.
   - word: Fachmann
+    class: noun
+    article: der
+    plural: Fachleute
+    level: B1
+    meaning:
+      en: expert, specialist (a man)
+      fa: کارشناس، متخصص (مرد)
+    definition: ein Mann, der in einem Bereich viel weiß und kann, weil er ihn gelernt hat
+    example:
+      de: Für die Heizung sollten Sie lieber einen Fachmann rufen.
+      en: You'd better call an expert for the heating.
+      fa: بهتر است برای شوفاژ یک متخصص خبر کنید.
+    alsoAccepted: [der Spezialist, der Experte]
+    tooCloseTo: [Fachfrau, Fachleute, Spezialist, Profi]
+
   - word: Fachfrau
+    class: noun
+    article: die
+    plural: Fachfrauen
+    level: B1
+    meaning:
+      en: expert, specialist (a woman)
+      fa: کارشناس، متخصص (زن)
+    definition: eine Frau, die in einem Bereich viel weiß und kann, weil sie ihn gelernt hat
+    example:
+      de: Frau Yilmaz ist bei uns die Fachfrau für Steuern.
+      en: Ms Yilmaz is our expert on taxes.
+      fa: خانم ییلماز در شرکت ما کارشناس امور مالیاتی است.
+    alsoAccepted: [die Spezialistin, die Expertin]
+    tooCloseTo: [Fachmann, Fachleute, Spezialist, Profi]
+
   - word: Fachleute
+    class: noun
+    article: die
+    number: plural-only
+    level: B1
+    meaning:
+      en: experts, specialists (several people)
+      fa: کارشناسان، متخصصان
+    definition: mehrere Personen, die in einem Bereich viel wissen und können
+    example:
+      de: Fachleute erwarten, dass die Preise weiter steigen.
+      en: Experts expect prices to keep rising.
+      fa: کارشناسان پیش‌بینی می‌کنند که قیمت‌ها باز هم بالا برود.
+    alsoAccepted: [die Experten, die Spezialisten, die Fachmänner]
+    tooCloseTo: [Fachmann, Fachfrau, Spezialist, Profi]
+
   - word: Spezialist
+    class: noun
+    article: der
+    plural: Spezialisten
+    level: B1
+    meaning:
+      en: specialist (in one narrow field)
+      fa: متخصص (در یک رشتهٔ خاص)
+    definition: eine Person, die sich in einem kleinen, genauen Bereich sehr gut auskennt, zum Beispiel ein Arzt für das Herz
+    example:
+      de: Der Hausarzt hat mich zu einem Spezialisten für Hautkrankheiten geschickt.
+      en: My GP sent me to a specialist in skin diseases.
+      fa: پزشک خانواده مرا پیش متخصص بیماری‌های پوست فرستاد.
+    alsoAccepted: [die Spezialistin, der Fachmann, der Experte, die Fachfrau, die Expertin]
+    tooCloseTo: [Fachmann, Fachfrau, Fachleute, Profi]
+
   - word: Profi
+    class: noun
+    article: der
+    plural: Profis
+    level: B1
+    meaning:
+      en: pro, professional (who does something very well or for money)
+      fa: حرفه‌ای (کسی که کاری را خیلی خوب یا برای پول انجام می‌دهد)
+    definition: eine Person, die etwas sehr gut kann oder mit einer Sache, zum Beispiel einem Sport, ihr Geld verdient
+    example:
+      de: Beim Fotografieren ist meine Schwester ein echter Profi.
+      en: When it comes to taking photos, my sister is a real pro.
+      fa: خواهرم در عکاسی واقعاً حرفه‌ای است.
+    tooCloseTo: [Fachmann, Fachfrau, Fachleute, Spezialist]
+
   - word: Sekretär
+    class: noun
+    article: der
+    plural: Sekretäre
+    level: B1
+    meaning:
+      en: secretary
+      fa: منشی
+    definition: eine Person, die im Büro Briefe schreibt, Termine macht und Anrufe annimmt
+    example:
+      de: Bitte melden Sie sich bei der Sekretärin im ersten Stock.
+      en: Please report to the secretary on the first floor.
+      fa: لطفاً به منشی طبقهٔ اول مراجعه کنید.
+    alsoAccepted: [die Sekretärin]
+
   - word: Meister
+    class: noun
+    article: der
+    plural: Meister
+    level: B1
+    meaning:
+      en: master craftsman
+      fa: استادکار
+    definition: eine Person, die nach der Lehre noch eine schwere Prüfung im Handwerk gemacht hat und Lehrlinge ausbilden darf
+    example:
+      de: Nach drei Jahren als Geselle will Jonas Meister werden.
+      en: After three years as a journeyman, Jonas wants to become a master craftsman.
+      fa: یوناس پس از سه سال کار به‌عنوان کارگر ماهر می‌خواهد استادکار شود.
+    alsoAccepted: [die Meisterin, der Handwerksmeister, die Handwerksmeisterin]
+
   - word: Arbeiter
+    class: noun
+    article: der
+    plural: Arbeiter
+    level: B1
+    meaning:
+      en: worker, labourer
+      fa: کارگر
+    definition: eine Person, die mit den Händen arbeitet, zum Beispiel in einer Fabrik oder auf dem Bau
+    example:
+      de: In der Fabrik sind über zweihundert Arbeiter beschäftigt.
+      en: More than two hundred workers are employed in the factory.
+      fa: بیش از دویست کارگر در این کارخانه کار می‌کنند.
+    alsoAccepted: [die Arbeiterin]
+
   - word: Manager
+    class: noun
+    article: der
+    plural: Manager
+    level: B1
+    meaning:
+      en: manager, executive
+      fa: مدیر (منیجر در یک شرکت بزرگ)
+    definition: eine Person, die in einer großen Firma wichtige Entscheidungen trifft und andere führt
+    example:
+      de: Der Manager fliegt jede Woche zu einem anderen Kunden.
+      en: The manager flies to a different client every week.
+      fa: آن مدیر هر هفته برای دیدن مشتری دیگری سفر می‌کند.
+    alsoAccepted: [die Managerin, die Führungskraft]
+
   - word: Unternehmer
+    class: noun
+    article: der
+    plural: Unternehmer
+    level: B1
+    meaning:
+      en: entrepreneur, business owner
+      fa: کارآفرین، صاحب کسب‌وکار
+    definition: eine Person, der eine Firma gehört und die sie selbst führt
+    example:
+      de: Als Unternehmer trägt er das Risiko für seine Firma allein.
+      en: As a business owner he alone bears the risk for his company.
+      fa: او در مقام صاحب کسب‌وکار، خطر شرکتش را به‌تنهایی به دوش می‌کشد.
+    alsoAccepted: [die Unternehmerin, der Firmeninhaber, die Firmeninhaberin]
+
   - word: Reporter
+    class: noun
+    article: der
+    plural: Reporter
+    level: B1
+    meaning:
+      en: reporter
+      fa: گزارشگر (خبری)
+    definition: eine Person, die für eine Zeitung, das Radio oder das Fernsehen dorthin geht, wo etwas passiert, und davon berichtet
+    example:
+      de: Die Reporterin spricht direkt vom Bahnhof, wo der Streik begonnen hat.
+      en: The reporter is speaking live from the station where the strike has begun.
+      fa: خبرنگار به‌طور زنده از ایستگاه قطار، جایی که اعتصاب آغاز شده، گزارش می‌دهد.
+    alsoAccepted: [die Reporterin, der Berichterstatter, die Berichterstatterin]
+
   - word: Moderator
+    class: noun
+    article: der
+    plural: Moderatoren
+    level: B1
+    meaning:
+      en: presenter, host (of a show)
+      fa: مجری (برنامه)
+    definition: eine Person, die eine Sendung im Radio oder Fernsehen leitet und die Gäste vorstellt
+    example:
+      de: Der Moderator begrüßt die Zuschauer und stellt die Gäste vor.
+      en: The presenter welcomes the viewers and introduces the guests.
+      fa: مجری به بینندگان خوش‌آمد می‌گوید و مهمان‌ها را معرفی می‌کند.
+    alsoAccepted: [die Moderatorin]
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheets only: all questions, then the ones changed after the first one's
+      objections; not people)"
+    date: 2026-11-28
+    questions:
+      w0cuszi9-meaning-en: e8a74929
+      w0cuszi9-meaning-fa: 620dd4f7
+      w0cuszi9-meaning-de: 9096ed05
+      w0cuszi9-word-en: dc492fa1
+      w0cuszi9-word-fa: f1dbeeb9
+      w0cuszi9-word-de: 226a51db
+      w1pnbnt2-meaning-en: e6294837
+      w1pnbnt2-meaning-fa: 60d90eef
+      w1pnbnt2-meaning-de: de4ab54a
+      w1pnbnt2-word-en: fc5e5004
+      w1pnbnt2-word-fa: e78b4bbb
+      w1pnbnt2-word-de: 6046f7e7
+      w1337xyj-meaning-en: d31dc41b
+      w1337xyj-meaning-fa: 4f252704
+      w1337xyj-meaning-de: a8011424
+      w1wenni5-meaning-en: ba100bc3
+      w1wenni5-meaning-fa: b95ce8c0
+      w1wenni5-meaning-de: 4bcd8853
+      w1wenni5-word-en: c959d4e7
+      w1wenni5-word-fa: f2b0be55
+      w1wenni5-word-de: 92a37fc5
+      w08ebmou-meaning-en: 29d3e25f
+      w08ebmou-meaning-de: e44fcd14
+      w17dvpj6-meaning-en: ccf0e7ec
+      w17dvpj6-meaning-fa: ea959a42
+      w17dvpj6-meaning-de: 6eb901de
+      w17dvpj6-word-en: 87c1646d
+      w17dvpj6-word-fa: 5bfec443
+      w17dvpj6-word-de: 9a472c9d
+      w0i47ne6-meaning-en: 2905b384
+      w0i47ne6-meaning-fa: aec2e29f
+      w0i47ne6-meaning-de: fd4645c3
+      w0i47ne6-word-en: a8d0c391
+      w0i47ne6-word-fa: 856ee888
+      w0i47ne6-word-de: 6d06656b
+      w1s297nx-meaning-en: dccb91cc
+      w1s297nx-meaning-de: c88b3701
+      w1s297nx-word-en: dcb5dc7c
+      w1s297nx-word-fa: 0f6167b2
+      w1s297nx-word-de: a8ba6a0a
+      w0a4na5q-meaning-en: "21536870"
+      w0a4na5q-meaning-de: 5c3c9f7f
+      w0a4na5q-word-en: 98d3ee4a
+      w0a4na5q-word-fa: ffb306bf
+      w0a4na5q-word-de: bf31d74d
+      w1nt8zcs-meaning-en: 1262de34
+      w1nt8zcs-meaning-fa: dbe6006d
+      w1nt8zcs-meaning-de: 5deeb9db
+      w04zgfbf-meaning-en: a06456c6
+      w04zgfbf-meaning-fa: 9bc6113c
+      w04zgfbf-meaning-de: cb383c46
+      w04zgfbf-word-en: 083f63c1
+      w04zgfbf-word-fa: 010877f7
+      w04zgfbf-word-de: d1e396c8
+      w1um0aa3-meaning-en: 35d56b4d
+      w1um0aa3-meaning-fa: c6837e53
+      w1um0aa3-meaning-de: ca78817d
+      w1um0aa3-word-en: 2158c973
+      w1um0aa3-word-fa: 6438a537
+      w1um0aa3-word-de: 78f7be6b
+      w0a12b7i-meaning-en: 4f4e1c8d
+      w0a12b7i-meaning-fa: 57496a4b
+      w0a12b7i-meaning-de: bf8e1b05
+      w0a12b7i-word-en: 67ce675a
+      w0a12b7i-word-fa: 8795fe20
+      w0a12b7i-word-de: 2da014d2
+      w0jlikza-meaning-en: 4d4ed2e4
+      w0jlikza-meaning-fa: 43cb8166
+      w0jlikza-meaning-de: e6037b33
+      w0jlikza-word-en: 42de18c3
+      w0jlikza-word-fa: e4ed66a4
+      w0jlikza-word-de: 8155bb28
+      w1wu3ob2-meaning-en: 169f5e3c
+      w1wu3ob2-meaning-de: f00e1d04
+      w05feqks-meaning-en: bd4a1743
+      w05feqks-meaning-de: 3fcd8618
+      w05feqks-word-en: 071dc643
+      w05feqks-word-fa: b3e340bb
+      w05feqks-word-de: a9442fe5
+      w0i15jwx-meaning-en: 2d5b4284
+      w0i15jwx-meaning-fa: 04d94c52
+      w0i15jwx-meaning-de: cb19291c
+      w0i15jwx-word-en: 43361b46
+      w0i15jwx-word-fa: 2b9473f6
+      w0i15jwx-word-de: b04da605
+      w0uv05bm-meaning-en: b3c6ed40
+      w0uv05bm-meaning-fa: 9d1ee314
+      w0uv05bm-meaning-de: 14bc3455
+      w0uv05bm-word-en: a541a9a3
+      w0uv05bm-word-fa: bb820995
+      w0uv05bm-word-de: 780b412c
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1337xyj-word-en: 89086bcc
+      w1337xyj-word-fa: 597c260d
+      w1337xyj-word-de: d646ef07
+      w08ebmou-meaning-fa: e83a6397
+      w08ebmou-word-en: f1d42f0f
+      w08ebmou-word-fa: d135a608
+      w08ebmou-word-de: ce989777
+      w1s297nx-meaning-fa: 50bfc4c0
+      w0a4na5q-meaning-fa: 705ae225
+      w1nt8zcs-word-en: 4f503341
+      w1nt8zcs-word-fa: fd078451
+      w1nt8zcs-word-de: c6a56bc5
+      w1wu3ob2-meaning-fa: 30ed5006
+      w1wu3ob2-word-en: 8d96d1ab
+      w1wu3ob2-word-fa: ce7aa528
+      w1wu3ob2-word-de: 84311b83
+      w05feqks-meaning-fa: ce8bf980

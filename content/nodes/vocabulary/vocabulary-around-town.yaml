@@ -1,39 +1,538 @@
 # Vocabulary theme of A2. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-around-town
 kind: vocabulary
 level: A2
 chapter: a2-words-health-town
 order: 2
-status: coming-soon
+status: published
 title:
   en: "Getting around town"
   fa: "رفت‌وآمد در شهر"
   de: "Unterwegs in der Stadt"
+attemptSize: 15
 words:
   - word: Verkehr
+    class: noun
+    article: der
+    number: singular-only
+    level: A2
+    meaning:
+      en: traffic
+      fa: ترافیک، آمدوشد خودروها
+    definition: alle Autos, Busse, Fahrräder und Menschen, die auf den Straßen fahren und gehen
+    example:
+      de: Am Morgen ist in der Stadt viel Verkehr.
+      en: In the morning there's a lot of traffic in town.
+      fa: صبح‌ها در شهر ترافیک زیاد است.
+
   - word: Verkehrsmittel
+    class: noun
+    article: das
+    plural: Verkehrsmittel
+    level: A2
+    meaning:
+      en: means of transport
+      fa: وسیلهٔ حمل‌ونقل
+    definition: damit kommt man von einem Ort zu einem anderen, zum Beispiel Bus, Bahn oder Auto
+    example:
+      de: Welches Verkehrsmittel nimmst du zur Arbeit?
+      en: Which means of transport do you take to work?
+      fa: برای رفتن به سر کار از کدام وسیلهٔ حمل‌ونقل استفاده می‌کنی؟
+    alsoAccepted: [das Transportmittel, das Fortbewegungsmittel]
+
   - word: Ampel
+    class: noun
+    article: die
+    plural: Ampeln
+    level: A2
+    meaning:
+      en: traffic lights
+      fa: چراغ راهنمایی
+    definition: sie steht an der Straße und zeigt Rot, Gelb oder Grün
+    example:
+      de: Bei Rot musst du an der Ampel warten.
+      en: When it's red you have to wait at the lights.
+      fa: وقتی چراغ قرمز است، باید پشت چراغ منتظر بمانی.
+    alsoAccepted: [die Verkehrsampel]
+
   - word: Kreuzung
+    class: noun
+    article: die
+    plural: Kreuzungen
+    level: A2
+    meaning:
+      en: crossroads, junction
+      fa: چهارراه، تقاطع
+    definition: eine Stelle, an der sich zwei oder mehr Straßen treffen
+    example:
+      de: An der nächsten Kreuzung gehen Sie links.
+      en: At the next crossroads, turn left.
+      fa: سر چهارراه بعدی به چپ بپیچید.
+    alsoAccepted: [die Straßenkreuzung]
+
   - word: Brücke
+    class: noun
+    article: die
+    plural: Brücken
+    level: A2
+    meaning:
+      en: bridge
+      fa: پل
+    definition: auf ihr fährt oder geht man über einen Fluss oder eine Straße
+    example:
+      de: Wir gehen über die Brücke in die Altstadt.
+      en: We walk over the bridge into the old town.
+      fa: از روی پل به بخش قدیمی شهر می‌رویم.
+
   - word: Baustelle
+    class: noun
+    article: die
+    plural: Baustellen
+    level: A2
+    meaning:
+      en: building site; roadworks
+      fa: محل ساخت‌وساز؛ محل تعمیر خیابان
+    definition: ein Ort, an dem Arbeiter ein Haus oder eine Straße bauen
+    example:
+      de: Wegen der Baustelle fährt der Bus heute anders.
+      en: Because of the roadworks the bus is taking a different route today.
+      fa: به‌خاطر تعمیر خیابان، اتوبوس امروز از مسیر دیگری می‌رود.
+
   - word: Weg
+    class: noun
+    article: der
+    plural: Wege
+    level: A2
+    meaning:
+      en: way (to a place)
+      fa: راه (رسیدن به جایی)
+    definition: so geht oder fährt man, um an einen Ort zu kommen; danach fragt man, wenn man den Bahnhof nicht findet
+    example:
+      de: Können Sie mir den Weg zum Bahnhof zeigen?
+      en: Can you show me the way to the station?
+      fa: می‌توانید راه ایستگاه قطار را به من نشان بدهید؟
+
   - word: Nähe
+    class: noun
+    article: die
+    number: singular-only
+    level: A2
+    meaning:
+      en: nearness, closeness (being not far away)
+      fa: نزدیکی (دور نبودن)
+    definition: ein kleiner Abstand, wenn etwas nicht weit weg ist
+    example:
+      de: Gibt es hier in der Nähe eine Apotheke?
+      en: Is there a pharmacy near here?
+      fa: آیا در این نزدیکی داروخانه‌ای هست؟
+
   - word: Zentrum
+    class: noun
+    article: das
+    plural: Zentren
+    level: A2
+    meaning:
+      en: centre (of a town)
+      fa: مرکز (شهر)
+    definition: der mittlere Teil einer Stadt mit vielen Geschäften
+    example:
+      de: Unsere Wohnung liegt im Zentrum.
+      en: Our flat is in the centre.
+      fa: آپارتمان ما در مرکز شهر است.
+    alsoAccepted: [die Innenstadt, die Stadtmitte, das Stadtzentrum]
+
   - word: Rathaus
+    class: noun
+    article: das
+    plural: Rathäuser
+    level: A2
+    meaning:
+      en: town hall
+      fa: ساختمان شهرداری
+    definition: das Haus, in dem der Bürgermeister und die Verwaltung der Stadt arbeiten
+    example:
+      de: Das Rathaus steht am Marktplatz.
+      en: The town hall is on the market square.
+      fa: ساختمان شهرداری در میدان بازار است.
+
   - word: Kirche
+    class: noun
+    article: die
+    plural: Kirchen
+    level: A2
+    meaning:
+      en: church
+      fa: کلیسا
+    definition: ein Gebäude, in dem Christen beten; fast jedes Dorf hat eins
+    example:
+      de: Die Kirche ist über achthundert Jahre alt.
+      en: The church is over eight hundred years old.
+      fa: این کلیسا بیش از هشتصد سال قدمت دارد.
+
   - word: Park
+    class: noun
+    article: der
+    plural: Parks
+    level: A2
+    meaning:
+      en: park
+      fa: پارک
+    definition: ein großes Stück Land mit Bäumen, Wiesen und Wegen, in dem alle spazieren gehen können
+    example:
+      de: Am Sonntag machen wir ein Picknick im Park.
+      en: On Sunday we're having a picnic in the park.
+      fa: یکشنبه در پارک پیک‌نیک می‌کنیم.
+    alsoAccepted: [die Grünanlage, die Parkanlage]
+
   - word: Stadtplan
+    class: noun
+    article: der
+    plural: Stadtpläne
+    level: A2
+    meaning:
+      en: street map, map of a town
+      fa: نقشهٔ شهر
+    definition: eine Karte, auf der man alle Straßen einer Stadt sieht
+    example:
+      de: Ohne Stadtplan finde ich das Museum nicht.
+      en: I can't find the museum without a street map.
+      fa: بدون نقشهٔ شهر موزه را پیدا نمی‌کنم.
+    alsoAccepted: [die Stadtkarte]
+
   - word: Hauptstadt
+    class: noun
+    article: die
+    plural: Hauptstädte
+    level: A2
+    meaning:
+      en: capital (city)
+      fa: پایتخت
+    definition: die wichtigste Stadt eines Landes; dort sitzt die Regierung
+    example:
+      de: Wien ist die Hauptstadt von Österreich.
+      en: Vienna is the capital of Austria.
+      fa: وین پایتخت اتریش است.
+
   - word: Polizist
+    class: noun
+    article: der
+    plural: Polizisten
+    level: A2
+    meaning:
+      en: police officer, policeman
+      fa: مأمور پلیس
+    definition: ein Mann, der bei der Polizei arbeitet
+    example:
+      de: Der Polizist hilft dem Kind über die Straße.
+      en: The policeman helps the child across the road.
+      fa: مأمور پلیس به بچه کمک می‌کند از خیابان رد شود.
+    alsoAccepted: [die Polizistin, der Polizeibeamte, die Polizeibeamtin]
+
   - word: Fundsachen
+    class: noun
+    article: die
+    number: plural-only
+    level: A2
+    meaning:
+      en: lost property, things that someone has found
+      fa: اشیای پیداشده
+    definition: Dinge, die jemand verloren und ein anderer gefunden hat
+    example:
+      de: Die Fundsachen kann man im Rathaus abholen.
+      en: Lost property can be collected at the town hall.
+      fa: اشیای پیداشده را می‌توان از ساختمان شهرداری تحویل گرفت.
+    alsoAccepted: [die Fundsache, die Fundstücke]
+
   - word: gegenüber
+    class: preposition
+    level: A2
+    meaning:
+      en: opposite, across from (a preposition)
+      fa: روبه‌روی (حرف اضافه)
+    definition: "auf der anderen Seite, mit dem Gesicht zu jemandem, zum Beispiel am Tisch: Er sitzt … von mir"
+    example:
+      de: Die Bank ist gegenüber dem Bahnhof.
+      en: The bank is opposite the station.
+      fa: بانک روبه‌روی ایستگاه قطار است.
+    alsoAccepted: [gegenüber von]
+
   - word: neben
+    class: preposition
+    level: A2
+    meaning:
+      en: next to, beside (a preposition)
+      fa: کنار، پهلوی (حرف اضافه)
+    definition: "ganz nah an der Seite von etwas, zum Beispiel: Der Park liegt … der Schule"
+    example:
+      de: Der Park liegt neben der Schule.
+      en: The park is next to the school.
+      fa: پارک کنار مدرسه است.
+
   - word: hinter
+    class: preposition
+    level: A2
+    meaning:
+      en: behind (a preposition)
+      fa: پشت (حرف اضافه)
+    definition: "auf der Rückseite von etwas, zum Beispiel: Das Fahrrad steht … dem Haus"
+    example:
+      de: Das Fahrrad steht hinter dem Haus.
+      en: The bike is behind the house.
+      fa: دوچرخه پشت خانه است.
+
   - word: außerhalb
+    class: preposition
+    level: A2
+    meaning:
+      en: outside (of) (a preposition)
+      fa: خارج از (حرف اضافه)
+    definition: "nicht drinnen, sondern draußen, zum Beispiel: Rauchen ist nur … des Gebäudes erlaubt"
+    example:
+      de: Wir wohnen außerhalb der Stadt.
+      en: We live outside the town.
+      fa: ما بیرون از شهر زندگی می‌کنیم.
+    alsoAccepted: [außerhalb von]
+
   - word: drüben
+    class: adverb
+    level: A2
+    meaning:
+      en: over there (on the other side)
+      fa: آن طرف، آن‌سو
+    definition: dort, auf der anderen Seite; man zeigt mit der Hand hin
+    example:
+      de: Siehst du das Café da drüben?
+      en: Can you see the café over there?
+      fa: آن کافه را آن طرف می‌بینی؟
+    alsoAccepted: [da drüben, dort drüben]
+
   - word: überall
+    class: adverb
+    level: A2
+    meaning:
+      en: everywhere
+      fa: همه‌جا
+    definition: an jedem Ort
+    example:
+      de: Im Dezember gibt es überall in der Stadt Lichter.
+      en: In December there are lights everywhere in town.
+      fa: در ماه دسامبر همه‌جای شهر چراغانی است.
+
   - word: nirgends
+    class: adverb
+    level: A2
+    meaning:
+      en: nowhere
+      fa: هیچ‌جا
+    definition: an keinem Ort
+    example:
+      de: Ich finde meinen Schlüssel nirgends.
+      en: I can't find my key anywhere.
+      fa: کلیدم را هیچ‌جا پیدا نمی‌کنم.
+    alsoAccepted: [nirgendwo]
+
   - word: direkt
+    class: adjective
+    level: A2
+    meaning:
+      en: direct, directly (without a stop or a detour)
+      fa: مستقیم، بی‌واسطه
+    definition: ohne Umweg und ohne Halt; auch ganz nah bei etwas
+    example:
+      de: Der Bus fährt direkt zum Flughafen.
+      en: The bus goes directly to the airport.
+      fa: این اتوبوس مستقیم به فرودگاه می‌رود.
+    alsoAccepted: [geradewegs]
+
+  # At the front and forwards are close; neither meaning is offered as a wrong one for the other.
   - word: vorn
+    class: adverb
+    level: A2
+    meaning:
+      en: at the front, in front
+      fa: جلو، در قسمت جلو
+    definition: nicht hinten, sondern am Anfang, zum Beispiel im Bus beim Fahrer
+    example:
+      de: Im Kino sitze ich gern ganz vorn.
+      en: At the cinema I like sitting right at the front.
+      fa: در سینما دوست دارم در ردیف‌های جلو بنشینم.
+    alsoAccepted: [vorne]
+    tooCloseTo: [vorwärts]
+
   - word: vorwärts
+    class: adverb
+    level: A2
+    meaning:
+      en: forward, forwards
+      fa: رو به جلو، به جلو
+    definition: in die Richtung nach vorn, nicht zurück
+    example:
+      de: Fahren Sie bitte noch ein Stück vorwärts!
+      en: Please drive forward a little more!
+      fa: لطفاً کمی دیگر جلو بروید!
+    alsoAccepted: [nach vorn, nach vorne]
+    tooCloseTo: [vorn]
+
+review:
+  - reviewer: "independent AI agents (three fresh Claude Opus 5.5 subagents, review
+      sheet only: all 156 questions, then the 59 changed after the first one's
+      answers, then the 17 changed after the second one's; not people)"
+    date: 2026-11-28
+    questions:
+      w0thhvne-meaning-en: ad61d6b2
+      w0thhvne-meaning-fa: "27347617"
+      w0thhvne-meaning-de: 1346db98
+      w0thhvne-word-en: b50b33e8
+      w0thhvne-word-fa: 5096dcae
+      w0thhvne-word-de: 70f118e5
+      w16scv4o-meaning-en: e98b4eb0
+      w16scv4o-meaning-fa: 368426f7
+      w16scv4o-meaning-de: cf40332d
+      w16scv4o-word-en: fe8c54cc
+      w16scv4o-word-fa: 391ec8d7
+      w16scv4o-word-de: fe7d8eea
+      w09j6qc8-meaning-en: c37bb4ff
+      w09j6qc8-meaning-fa: 926990b4
+      w09j6qc8-meaning-de: 5adc181e
+      w09j6qc8-word-en: cb297c85
+      w09j6qc8-word-fa: 0d74c200
+      w09j6qc8-word-de: b12078c6
+      w1j3tnzy-meaning-en: 42aa5ce6
+      w1j3tnzy-meaning-fa: 9c51df5b
+      w1j3tnzy-meaning-de: 9e27131d
+      w1j3tnzy-word-en: 018821d8
+      w1j3tnzy-word-fa: 18e59ef1
+      w1j3tnzy-word-de: 899a1165
+      w1xf85p3-meaning-en: ccf9a0bb
+      w1xf85p3-meaning-fa: 7884f8cb
+      w1xf85p3-meaning-de: 326c7c01
+      w1xf85p3-word-en: 55f82f60
+      w1xf85p3-word-fa: cf7ce8e9
+      w1xf85p3-word-de: b2848f98
+      w0mpncdr-meaning-en: f688aa7a
+      w0mpncdr-meaning-fa: 49f3631f
+      w0mpncdr-meaning-de: 6efd3eb5
+      w0mpncdr-word-en: cf78afa0
+      w0mpncdr-word-fa: cfde10fe
+      w0mpncdr-word-de: a64aec7b
+      w0fbiexz-meaning-en: 60fcf2da
+      w0fbiexz-meaning-fa: 6ff180d1
+      w0fbiexz-meaning-de: d6e6c10c
+      w0fbiexz-word-en: 903e079d
+      w0fbiexz-word-fa: ef4b7087
+      w0fbiexz-word-de: 733e0b86
+      w02x4ikk-meaning-en: 4ecf36d3
+      w02x4ikk-meaning-fa: f5b09efb
+      w02x4ikk-meaning-de: d6dbca27
+      w02x4ikk-word-en: dc5cfb13
+      w02x4ikk-word-fa: 21877afa
+      w02x4ikk-word-de: bd217f12
+      w1l9r9dt-meaning-en: 019e8f1c
+      w1l9r9dt-meaning-fa: b688b487
+      w1l9r9dt-meaning-de: 4cc9daa3
+      w1l9r9dt-word-en: d1ddab1c
+      w1l9r9dt-word-fa: 88e41a1e
+      w1l9r9dt-word-de: 4837fc19
+      w0pywp9b-meaning-en: 6b9db791
+      w0pywp9b-meaning-fa: 8e6c988b
+      w0pywp9b-meaning-de: 3a24b33d
+      w0pywp9b-word-en: e522a5aa
+      w0pywp9b-word-fa: 8fe662b3
+      w0pywp9b-word-de: 6dfd7a9d
+      w0kepd17-meaning-en: f6949b2d
+      w0kepd17-meaning-fa: a8dffc42
+      w0kepd17-meaning-de: 0d5402cc
+      w0kepd17-word-en: 3f730357
+      w0kepd17-word-fa: 74769faa
+      w0kepd17-word-de: d571a9f9
+      w10hbzqw-meaning-en: e9f05cb8
+      w10hbzqw-meaning-fa: 1e4d05a2
+      w10hbzqw-meaning-de: fbc47a5b
+      w10hbzqw-word-en: 597d462f
+      w10hbzqw-word-fa: 15a81f26
+      w10hbzqw-word-de: b582d167
+      w1holi92-meaning-en: b5d40c95
+      w1holi92-meaning-fa: 211a1135
+      w1holi92-meaning-de: 3959a246
+      w1holi92-word-en: 75d27e1d
+      w1holi92-word-fa: 9a2c9258
+      w1holi92-word-de: a5f74a8f
+      w06f6pac-meaning-en: 539a4af5
+      w06f6pac-meaning-fa: 49c0e421
+      w06f6pac-meaning-de: 4774aaee
+      w06f6pac-word-en: 0bade476
+      w06f6pac-word-fa: 7fd92ec7
+      w06f6pac-word-de: db45095e
+      w1bysrqm-meaning-en: 80df8ce8
+      w1bysrqm-meaning-fa: ee44daeb
+      w1bysrqm-meaning-de: 8ba3285f
+      w1bysrqm-word-en: 64eb5d03
+      w1bysrqm-word-fa: 711feaf6
+      w1bysrqm-word-de: f9c36063
+      w0y5ka1w-meaning-en: cbe2d9d1
+      w0y5ka1w-meaning-fa: 25ffe572
+      w0y5ka1w-meaning-de: 0c60ec4f
+      w0y5ka1w-word-en: 3e119fd3
+      w0y5ka1w-word-fa: afd95fd9
+      w0y5ka1w-word-de: 1c537da5
+      w1b8fsqk-meaning-en: 7ecc88fe
+      w1b8fsqk-meaning-fa: 3f0e19de
+      w1b8fsqk-meaning-de: a4bc1f4e
+      w1b8fsqk-word-en: 6d8ba1dc
+      w1b8fsqk-word-fa: d4e088d5
+      w1b8fsqk-word-de: 9efb36cc
+      w059cyu2-meaning-en: 61f34477
+      w059cyu2-meaning-fa: a1cd4a76
+      w059cyu2-meaning-de: e1d33692
+      w059cyu2-word-en: e464ff38
+      w059cyu2-word-fa: f183637e
+      w059cyu2-word-de: "651971e0"
+      w0cze42r-meaning-en: 9fa3e201
+      w0cze42r-meaning-fa: 161dd684
+      w0cze42r-meaning-de: 5fc095fb
+      w0cze42r-word-en: a7daa772
+      w0cze42r-word-fa: dcba58f2
+      w0cze42r-word-de: 8d5e683d
+      w0e05yk9-meaning-en: e2f4ff15
+      w0e05yk9-meaning-fa: 6b852ebf
+      w0e05yk9-meaning-de: 5f7d6e05
+      w0e05yk9-word-en: ab8ba09a
+      w0e05yk9-word-fa: 76d493cf
+      w0e05yk9-word-de: 1ed6de58
+      w02g3cin-meaning-en: 8fb0e7cb
+      w02g3cin-meaning-fa: 2d2151aa
+      w02g3cin-meaning-de: fc5a1381
+      w02g3cin-word-en: d62b5b64
+      w02g3cin-word-fa: f3853d8b
+      w02g3cin-word-de: c872c0d3
+      w13xjaoo-meaning-en: 02904add
+      w13xjaoo-meaning-fa: c62eadd2
+      w13xjaoo-meaning-de: 244923c0
+      w13xjaoo-word-en: "22114905"
+      w13xjaoo-word-fa: 35c424dd
+      w13xjaoo-word-de: 6d7df66f
+      w1516rs7-meaning-en: ab7d6e2e
+      w1516rs7-meaning-fa: 840b3bf3
+      w1516rs7-meaning-de: 5510595f
+      w1516rs7-word-en: "01850872"
+      w1516rs7-word-fa: ccdfa2c7
+      w1516rs7-word-de: 96db6e8c
+      w1f4qkh0-meaning-en: e96b257f
+      w1f4qkh0-meaning-fa: 3c5ac899
+      w1f4qkh0-meaning-de: 9641c57b
+      w1f4qkh0-word-en: eeac7966
+      w1f4qkh0-word-fa: "00773137"
+      w1f4qkh0-word-de: d4a86c2c
+      w0f3h9bt-meaning-en: 249d8d51
+      w0f3h9bt-meaning-fa: 343d77f5
+      w0f3h9bt-meaning-de: 0c30d8d0
+      w0f3h9bt-word-en: 341bea56
+      w0f3h9bt-word-fa: be073860
+      w0f3h9bt-word-de: 0f3f3f92
+      w07tijss-meaning-en: e345aafa
+      w07tijss-meaning-fa: 73c0d16e
+      w07tijss-meaning-de: 1bfee0f5
+      w07tijss-word-en: 0406f292
+      w07tijss-word-fa: 3a04ca46
+      w07tijss-word-de: d3f1429b

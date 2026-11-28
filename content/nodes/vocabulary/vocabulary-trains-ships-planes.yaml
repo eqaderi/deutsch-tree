@@ -1,35 +1,470 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-trains-ships-planes
 kind: vocabulary
 level: B1
 chapter: b1-words-travel-nature
 order: 3
-status: coming-soon
+status: published
 title:
   en: "Trains, ships and planes"
   fa: "قطار، کشتی و هواپیما"
   de: "Züge, Schiffe und Flugzeuge"
+attemptSize: 15
 words:
   - word: U-Bahn
+    class: noun
+    article: die
+    plural: U-Bahnen
+    level: B1
+    meaning:
+      en: underground, subway, metro
+      fa: مترو
+    definition: ein Zug in der Stadt, der meistens unter der Erde fährt
+    example:
+      de: Ich fahre jeden Tag mit der U-Bahn zur Arbeit.
+      en: I take the underground to work every day.
+      fa: هر روز با مترو سر کار می‌روم.
+    alsoAccepted: [die Metro]
+
   - word: Eisenbahn
+    class: noun
+    article: die
+    plural: Eisenbahnen
+    level: B1
+    meaning:
+      en: railway, railroad
+      fa: راه‌آهن
+    definition: die Züge und die Schienen, auf denen sie fahren
+    example:
+      de: Die erste deutsche Eisenbahn fuhr 1835 von Nürnberg nach Fürth.
+      en: The first German railway ran from Nuremberg to Fürth in 1835.
+      fa: نخستین راه‌آهن آلمان در سال ۱۸۳۵ میان نورنبرگ و فورت راه افتاد.
+    alsoAccepted: [die Bahn]
+
   - word: Hauptbahnhof
+    class: noun
+    article: der
+    plural: Hauptbahnhöfe
+    level: B1
+    meaning:
+      en: main station, central station (of a town)
+      fa: ایستگاه مرکزی راه‌آهن (در یک شهر)
+    definition: der größte und wichtigste Bahnhof einer Stadt
+    example:
+      de: Treffen wir uns um acht am Hauptbahnhof?
+      en: Shall we meet at the main station at eight?
+      fa: ساعت هشت در ایستگاه مرکزی راه‌آهن همدیگر را ببینیم؟
+
   - word: Station
+    class: noun
+    article: die
+    plural: Stationen
+    level: B1
+    meaning:
+      en: stop, station (of the underground, a tram or a bus)
+      fa: ایستگاه (مترو، تراموا یا اتوبوس)
+    definition: ein Ort, an dem eine U-Bahn, eine Straßenbahn oder ein Bus hält
+    example:
+      de: Sie müssen an der nächsten Station aussteigen.
+      en: You have to get off at the next stop.
+      fa: باید در ایستگاه بعدی پیاده شوید.
+    alsoAccepted: [die Haltestelle]
+
   - word: Linie
+    class: noun
+    article: die
+    plural: Linien
+    level: B1
+    meaning:
+      en: line, route (of a bus, a tram or the underground, with a number)
+      fa: خط (اتوبوس، تراموا یا مترو)
+    definition: der feste Weg mit einer Nummer, den ein Bus oder eine Bahn immer fährt
+    example:
+      de: Nehmen Sie die Linie 5 bis zum Rathaus.
+      en: Take the number 5 to the town hall.
+      fa: با خط ۵ تا شهرداری بروید.
+
   - word: Speisewagen
+    class: noun
+    article: der
+    plural: Speisewagen
+    level: B1
+    meaning:
+      en: dining car, restaurant car (of a train)
+      fa: واگن رستوران (در قطار)
+    definition: der Teil eines Zuges, in dem man essen und trinken kann
+    example:
+      de: Im Speisewagen gibt es warmes Essen und Kaffee.
+      en: There is hot food and coffee in the dining car.
+      fa: در واگن رستوران غذای گرم و قهوه هست.
+    alsoAccepted: [das Bordrestaurant]
+
+  # Rückfahrt is the journey back, Rückkehr the coming back; neither is offered as a wrong meaning of the other.
   - word: Rückfahrt
+    class: noun
+    article: die
+    plural: Rückfahrten
+    level: B1
+    meaning:
+      en: return journey, the way back (by car, bus or train)
+      fa: راه برگشت، سفر برگشت (با خودرو، اتوبوس یا قطار)
+    definition: die Fahrt zurück an den Ort, von dem man gekommen ist
+    example:
+      de: Auf der Rückfahrt haben wir im Zug geschlafen.
+      en: We slept on the train on the way back.
+      fa: در راه برگشت در قطار خوابیدیم.
+    alsoAccepted: [die Rückreise, der Rückweg]
+    tooCloseTo: [Rückkehr]
+
   - word: Verbindung
+    class: noun
+    article: die
+    plural: Verbindungen
+    level: B1
+    meaning:
+      en: connection (a train, bus or flight that takes you from one place to another)
+      fa: اتصال (قطار، اتوبوس یا پروازی که از جایی به جای دیگر می‌رود)
+    definition: ein Zug, ein Bus oder ein Flug, mit dem man von einem Ort zu einem anderen kommt
+    example:
+      de: Gibt es eine direkte Verbindung von Köln nach Wien?
+      en: Is there a direct connection from Cologne to Vienna?
+      fa: از کلن به وین قطار یا پرواز مستقیم هست؟
+    alsoAccepted: [der Anschluss]
+
   - word: Fähre
+    class: noun
+    article: die
+    plural: Fähren
+    level: B1
+    meaning:
+      en: ferry
+      fa: کشتی مسافربری کوتاه‌مسیر (برای عبور از رود یا دریا)
+    definition: ein Schiff, das Menschen und Autos über einen Fluss oder über das Meer bringt
+    example:
+      de: Mit der Fähre dauert es eine Stunde bis zur Insel.
+      en: It takes an hour by ferry to the island.
+      fa: با کشتی تا جزیره یک ساعت راه است.
+
   - word: Boot
+    class: noun
+    article: das
+    plural: Boote
+    level: B1
+    meaning:
+      en: boat
+      fa: قایق
+    definition: ein kleines Schiff
+    example:
+      de: Am Sonntag haben wir auf dem See ein Boot gemietet.
+      en: On Sunday we hired a boat on the lake.
+      fa: یکشنبه روی دریاچه یک قایق کرایه کردیم.
+
   - word: Hafen
+    class: noun
+    article: der
+    plural: Häfen
+    level: B1
+    meaning:
+      en: port, harbour
+      fa: بندر
+    definition: ein Ort an der Küste oder an einem Fluss, wo Schiffe ankommen und abfahren
+    example:
+      de: Hamburg hat einen der größten Häfen Europas.
+      en: Hamburg has one of the largest ports in Europe.
+      fa: هامبورگ یکی از بزرگ‌ترین بندرهای اروپا را دارد.
+
   - word: Landung
+    class: noun
+    article: die
+    plural: Landungen
+    level: B1
+    meaning:
+      en: landing (of a plane)
+      fa: فرود (هواپیما)
+    definition: der Moment, in dem ein Flugzeug wieder auf den Boden kommt
+    example:
+      de: Bitte bleiben Sie bis nach der Landung angeschnallt.
+      en: Please keep your seat belt fastened until after landing.
+      fa: لطفاً تا پس از فرود، کمربند ایمنی‌تان را باز نکنید.
+
   - word: landen
+    class: verb
+    level: B1
+    meaning:
+      en: to land
+      fa: فرود آمدن، به زمین نشستن
+    definition: nach dem Flug wieder auf den Boden kommen
+    example:
+      de: Unser Flugzeug ist pünktlich in Frankfurt gelandet.
+      en: Our plane landed in Frankfurt on time.
+      fa: هواپیمای ما سر وقت در فرانکفورت به زمین نشست.
+
   - word: starten
+    class: verb
+    level: B1
+    meaning:
+      en: to take off (of a plane); to start
+      fa: از زمین بلند شدن (هواپیما)؛ شروع کردن
+    definition: vom Boden abheben und losfliegen; auch mit etwas anfangen
+    example:
+      de: Das Flugzeug startet in zehn Minuten.
+      en: The plane takes off in ten minutes.
+      fa: هواپیما ده دقیقهٔ دیگر از زمین بلند می‌شود.
+
   - word: Start
+    class: noun
+    article: der
+    plural: Starts
+    level: B1
+    meaning:
+      en: take-off (of a plane); start
+      fa: برخاست (هواپیما)؛ آغاز
+    definition: der Moment, in dem ein Flugzeug vom Boden abhebt; auch der Anfang
+    example:
+      de: Beim Start müssen alle Handys im Flugmodus sein.
+      en: During take-off all mobile phones must be in flight mode.
+      fa: هنگام برخاستن هواپیما، همهٔ تلفن‌های همراه باید در حالت پرواز باشند.
+
   - word: Terminal
+    class: noun
+    article: der
+    plural: Terminals
+    level: B1
+    meaning:
+      en: terminal (a building at an airport)
+      fa: ترمینال (ساختمان فرودگاه)
+    definition: ein großes Gebäude am Flughafen, in dem die Reisenden auf ihren Flug warten
+    example:
+      de: Unser Flug geht von Terminal 2.
+      en: Our flight leaves from Terminal 2.
+      fa: پرواز ما از ترمینال ۲ است.
+    alsoAccepted: [das Terminal]
+
   - word: Passagier
+    class: noun
+    article: der
+    plural: Passagiere
+    level: B1
+    meaning:
+      en: passenger (on a plane, a ship or a train)
+      fa: مسافر (هواپیما، کشتی یا قطار)
+    definition: eine Person, die mit einem Flugzeug, einem Schiff oder einem Zug reist
+    example:
+      de: Die Passagiere warten seit zwei Stunden auf ihren Flug.
+      en: The passengers have been waiting two hours for their flight.
+      fa: مسافران دو ساعت است که منتظر پروازشان هستند.
+    alsoAccepted: [die Passagierin, der Fahrgast, der Fluggast, der Reisende, die Reisende]
+
   - word: Kabine
+    class: noun
+    article: die
+    plural: Kabinen
+    level: B1
+    meaning:
+      en: cabin (a small room on a ship; the room for passengers in a plane)
+      fa: کابین (اتاقک کشتی؛ بخش مسافران در هواپیما)
+    definition: ein kleiner Raum auf einem Schiff; auch der Raum für die Reisenden im Flugzeug
+    example:
+      de: Unsere Kabine auf dem Schiff hatte ein kleines Fenster.
+      en: Our cabin on the ship had a small window.
+      fa: کابین ما در کشتی پنجرهٔ کوچکی داشت.
+
   - word: Sitz
+    class: noun
+    article: der
+    plural: Sitze
+    level: B1
+    meaning:
+      en: seat (in a car, a train, a plane or a cinema)
+      fa: صندلی (در خودرو، قطار، هواپیما یا سینما)
+    definition: ein Platz zum Sitzen, zum Beispiel im Auto, im Zug oder im Kino
+    example:
+      de: Bitte stellen Sie Ihr Gepäck nicht auf den Sitz.
+      en: Please don't put your luggage on the seat.
+      fa: لطفاً چمدانتان را روی صندلی نگذارید.
+    alsoAccepted: [der Sitzplatz, der Platz]
+
   - word: Rückkehr
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: return, coming back (home or to a place)
+      fa: بازگشت (به خانه یا به جایی)
+    definition: das Zurückkommen nach Hause oder an einen Ort
+    example:
+      de: Nach seiner Rückkehr aus Japan hat er viel erzählt.
+      en: After his return from Japan he had a lot to tell.
+      fa: پس از بازگشتش از ژاپن، چیزهای زیادی تعریف کرد.
+    tooCloseTo: [Rückfahrt]
+
   - word: Steward
+    class: noun
+    article: der
+    plural: Stewards
+    level: B1
+    meaning:
+      en: steward, flight attendant (a man)
+      fa: مهماندار مرد (هواپیما یا کشتی)
+    definition: ein Mann, der im Flugzeug oder auf einem Schiff für die Reisenden sorgt
+    example:
+      de: Der Steward bringt uns Wasser und ein Sandwich.
+      en: The steward brings us water and a sandwich.
+      fa: مهماندار برایمان آب و ساندویچ می‌آورد.
+    alsoAccepted: [der Flugbegleiter]
+
   - word: Stewardess
+    class: noun
+    article: die
+    plural: Stewardessen
+    level: B1
+    meaning:
+      en: stewardess, flight attendant (a woman)
+      fa: مهماندار زن (هواپیما)
+    definition: eine Frau, die im Flugzeug für die Reisenden sorgt
+    example:
+      de: Die Stewardess erklärt, wie man die Schwimmweste anzieht.
+      en: The stewardess explains how to put on the life jacket.
+      fa: مهماندار توضیح می‌دهد که جلیقهٔ نجات را چطور باید پوشید.
+    alsoAccepted: [die Flugbegleiterin]
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: all 132 questions, then 19 changed or disputed ones; not
+      people)"
+    date: 2026-11-28
+    questions:
+      w1xzkjn1-meaning-en: 3bed6976
+      w1xzkjn1-meaning-fa: 36f31ff0
+      w1xzkjn1-meaning-de: 849519db
+      w1xzkjn1-word-en: 5591213f
+      w1xzkjn1-word-fa: 4c72336e
+      w1xzkjn1-word-de: d7991ed2
+      w0x9ddlb-meaning-en: cb26b360
+      w0x9ddlb-meaning-fa: d64dfa8a
+      w0x9ddlb-meaning-de: 13f73bce
+      w0x9ddlb-word-en: "7756e556"
+      w0x9ddlb-word-fa: a7a96429
+      w0x9ddlb-word-de: f6a22a74
+      w0b9d2h8-meaning-en: 8fe94f24
+      w0b9d2h8-meaning-fa: 43ada8ab
+      w0b9d2h8-meaning-de: 51ab29d5
+      w0b9d2h8-word-en: 307b31cd
+      w0b9d2h8-word-fa: d5d84b83
+      w0b9d2h8-word-de: 7b1fe1e1
+      w0tyb89w-meaning-en: 98f03ffe
+      w0tyb89w-meaning-fa: 4228c1ea
+      w0tyb89w-meaning-de: 6b901d28
+      w0tyb89w-word-en: "84943170"
+      w0tyb89w-word-fa: ddc99cc3
+      w0tyb89w-word-de: e472b547
+      w0gizcsx-meaning-en: 984cb34a
+      w0gizcsx-meaning-fa: b06dd1a0
+      w0gizcsx-meaning-de: f9036116
+      w0gizcsx-word-en: 56d60419
+      w0gizcsx-word-fa: 958adaf6
+      w0gizcsx-word-de: 3359e8e4
+      w1w6ojgj-meaning-en: 96726f67
+      w1w6ojgj-meaning-fa: 6a382090
+      w1w6ojgj-meaning-de: 0fef6d9a
+      w1w6ojgj-word-en: 9ccd032e
+      w1w6ojgj-word-fa: 99db2849
+      w1w6ojgj-word-de: 49f79486
+      w1p34ibe-meaning-en: 63d94922
+      w1p34ibe-meaning-fa: 127f4fb6
+      w1p34ibe-meaning-de: a373ee1e
+      w1p34ibe-word-en: afe0bc41
+      w1p34ibe-word-fa: fbb6184a
+      w1p34ibe-word-de: 575202d1
+      w1etrk1n-meaning-en: "20491939"
+      w1etrk1n-meaning-fa: 5da951c6
+      w1etrk1n-meaning-de: 28dc7a21
+      w1etrk1n-word-en: bc72765b
+      w1etrk1n-word-fa: 90c9a75c
+      w1etrk1n-word-de: e7c2f70a
+      w0ay6fee-meaning-en: 12651bb7
+      w0ay6fee-meaning-fa: bdc86114
+      w0ay6fee-meaning-de: f8f2055f
+      w0ay6fee-word-en: "27405871"
+      w0ay6fee-word-fa: "98531379"
+      w0ay6fee-word-de: 46de31e8
+      w1v352da-meaning-en: f5473cac
+      w1v352da-meaning-fa: e27845f1
+      w1v352da-meaning-de: 8c6a42ff
+      w1v352da-word-en: 5b1b1a51
+      w1v352da-word-fa: 39ffc59e
+      w1v352da-word-de: ac626434
+      w0c7l09t-meaning-en: 5be81781
+      w0c7l09t-meaning-fa: 8aa13b71
+      w0c7l09t-meaning-de: a2afc238
+      w0c7l09t-word-en: 21f06e50
+      w0c7l09t-word-fa: 0aee4d5b
+      w0c7l09t-word-de: "23759374"
+      w0d8q4j7-meaning-en: b1a9731e
+      w0d8q4j7-meaning-fa: aea7ab97
+      w0d8q4j7-meaning-de: 04e278d3
+      w0d8q4j7-word-en: 5d718bcc
+      w0d8q4j7-word-fa: 7454982f
+      w0d8q4j7-word-de: 19e07af4
+      w1jb9mkp-meaning-en: 949d7215
+      w1jb9mkp-meaning-fa: 5d37e82a
+      w1jb9mkp-meaning-de: 48c17afb
+      w1jb9mkp-word-en: 91e56f6d
+      w1jb9mkp-word-fa: "9767e514"
+      w1jb9mkp-word-de: 4b027c6d
+      w0aa0mt9-meaning-en: b9bf83e2
+      w0aa0mt9-meaning-fa: 2ccd170b
+      w0aa0mt9-meaning-de: "93159934"
+      w0aa0mt9-word-en: 8e20cacf
+      w0aa0mt9-word-fa: 41a59442
+      w0aa0mt9-word-de: 41db37b6
+      w0ajl2g0-meaning-en: 4d46ba25
+      w0ajl2g0-meaning-fa: 413ad9ab
+      w0ajl2g0-meaning-de: 7a697534
+      w0ajl2g0-word-en: 7379c2e1
+      w0ajl2g0-word-fa: 554c2171
+      w0ajl2g0-word-de: "41e96674"
+      w1pzgz5u-meaning-en: 631da966
+      w1pzgz5u-meaning-fa: d82befd0
+      w1pzgz5u-meaning-de: ba66276d
+      w1pzgz5u-word-en: a1481850
+      w1pzgz5u-word-fa: "06603455"
+      w1pzgz5u-word-de: e2b527f7
+      w01mydyu-meaning-en: c3b7f0c3
+      w01mydyu-meaning-fa: af3637e8
+      w01mydyu-meaning-de: 20f37b6a
+      w01mydyu-word-en: 8d85bc72
+      w01mydyu-word-fa: d10248d3
+      w01mydyu-word-de: 3638ffae
+      w05eva9x-meaning-en: 59d7d9eb
+      w05eva9x-meaning-fa: 9dce7119
+      w05eva9x-meaning-de: ce2e99b2
+      w05eva9x-word-en: 256f513c
+      w05eva9x-word-fa: bf850a9e
+      w05eva9x-word-de: f0677f27
+      w1sqjzvq-meaning-en: beb25dc2
+      w1sqjzvq-meaning-fa: ab3b8757
+      w1sqjzvq-meaning-de: b31fa7c2
+      w1sqjzvq-word-en: 9c0f4354
+      w1sqjzvq-word-fa: 7dada225
+      w1sqjzvq-word-de: 8e80ae89
+      w0tguynw-meaning-en: 063408de
+      w0tguynw-meaning-fa: b347018f
+      w0tguynw-meaning-de: 5ef19571
+      w0tguynw-word-en: 93b434d9
+      w0tguynw-word-fa: f582406b
+      w0tguynw-word-de: 2af00ba8
+      w16bbooo-meaning-en: 4237bf10
+      w16bbooo-meaning-fa: 2981616c
+      w16bbooo-meaning-de: 50f8de53
+      w16bbooo-word-en: d77d535b
+      w16bbooo-word-fa: b020f306
+      w16bbooo-word-de: 7cc6333b
+      w0xe1j3n-meaning-en: 1a7126c9
+      w0xe1j3n-meaning-fa: "01292736"
+      w0xe1j3n-meaning-de: b46ddaf1
+      w0xe1j3n-word-en: c4bb9b2a
+      w0xe1j3n-word-fa: ed1e840d
+      w0xe1j3n-word-de: 9d574383

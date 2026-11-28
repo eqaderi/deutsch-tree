@@ -1,34 +1,479 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-press
 kind: vocabulary
 level: B1
 chapter: b1-words-media-free-time
 order: 3
-status: coming-soon
+status: published
 title:
   en: "Press and the public"
   fa: "مطبوعات و افکار عمومی"
   de: "Presse und Öffentlichkeit"
+attemptSize: 15
 words:
+  # Medien and Presse overlap; neither is offered as a wrong meaning of the other.
   - word: Medien
+    class: noun
+    article: die
+    number: plural-only
+    level: B1
+    meaning:
+      en: (the) media
+      fa: رسانه‌ها
+    definition: Zeitungen, Radio, Fernsehen und Internet, durch die viele Menschen Informationen bekommen
+    example:
+      de: Über den Unfall haben alle Medien berichtet.
+      en: All the media reported on the accident.
+      fa: همهٔ رسانه‌ها دربارهٔ این تصادف خبر دادند.
+    alsoAccepted: [die Massenmedien]
+    tooCloseTo: [Presse]
+
   - word: Presse
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: (the) press
+      fa: مطبوعات
+    definition: alle Zeitungen und Zeitschriften und die Journalisten, die für sie arbeiten
+    example:
+      de: Der Schauspieler wollte mit der Presse nicht sprechen.
+      en: The actor didn't want to talk to the press.
+      fa: آن بازیگر نمی‌خواست با مطبوعات حرف بزند.
+    tooCloseTo: [Medien]
+
   - word: Magazin
+    class: noun
+    article: das
+    plural: Magazine
+    level: B1
+    meaning:
+      en: magazine
+      fa: مجله
+    definition: ein Heft mit Bildern und Texten, das jede Woche oder jeden Monat neu erscheint
+    example:
+      de: Im Wartezimmer liegen nur alte Magazine.
+      en: There are only old magazines in the waiting room.
+      fa: در اتاق انتظار فقط مجله‌های قدیمی هست.
+    alsoAccepted: [die Zeitschrift, die Illustrierte]
+    tooCloseTo: [Broschüre]
+
   - word: Broschüre
+    class: noun
+    article: die
+    plural: Broschüren
+    level: B1
+    meaning:
+      en: brochure, booklet
+      fa: بروشور، کتابچهٔ اطلاعات
+    definition: ein dünnes Heft mit Informationen, zum Beispiel über eine Stadt oder ein Produkt
+    example:
+      de: Im Hotel gibt es Broschüren über Ausflüge in der Gegend.
+      en: At the hotel there are brochures about trips in the area.
+      fa: در هتل بروشورهایی دربارهٔ گردش‌های اطراف هست.
+    alsoAccepted: [der Prospekt]
+    tooCloseTo: [Magazin]
+
+  # Annonce and Inserat are both advertisements in a newspaper; each is right when the other is asked for.
   - word: Annonce
+    class: noun
+    article: die
+    plural: Annoncen
+    level: B1
+    meaning:
+      en: (classified) advertisement, ad
+      fa: آگهی (در روزنامه یا اینترنت)
+    definition: ein kurzer Text in einer Zeitung oder im Internet, mit dem man etwas verkaufen, suchen oder anbieten will
+    example:
+      de: Die Wohnung habe ich über eine Annonce in der Zeitung gefunden.
+      en: I found the flat through an advertisement in the paper.
+      fa: این آپارتمان را از طریق یک آگهی در روزنامه پیدا کردم.
+    alsoAccepted: [das Inserat, die Anzeige, die Kleinanzeige]
+    tooCloseTo: [Inserat]
+
   - word: Inserat
+    class: noun
+    article: das
+    plural: Inserate
+    level: B1
+    meaning:
+      en: advertisement, listing (that you pay to place)
+      fa: آگهی درج‌شده (با پرداخت هزینه)
+    definition: ein Text, den man gegen Geld in einer Zeitung oder im Internet veröffentlichen lässt, um etwas zu suchen oder anzubieten
+    example:
+      de: Für ihr altes Fahrrad hat sie ein Inserat aufgegeben.
+      en: She placed an ad for her old bike.
+      fa: او برای دوچرخهٔ قدیمی‌اش آگهی داد.
+    alsoAccepted: [die Annonce, die Anzeige, die Kleinanzeige]
+    tooCloseTo: [Annonce]
+
   - word: Verlag
+    class: noun
+    article: der
+    plural: Verlage
+    level: B1
+    meaning:
+      en: publisher, publishing house
+      fa: انتشارات، ناشر
+    definition: eine Firma, die Bücher, Zeitungen oder Zeitschriften macht und verkauft
+    example:
+      de: Mein Onkel arbeitet in einem Verlag für Kinderbücher.
+      en: My uncle works at a publisher of children's books.
+      fa: عمویم در یک انتشارات کتاب کودک کار می‌کند.
+    tooCloseTo: [veröffentlichen]
+
   - word: veröffentlichen
+    class: verb
+    level: B1
+    meaning:
+      en: to publish
+      fa: منتشر کردن
+    definition: einen Text, ein Buch oder ein Foto drucken oder ins Internet stellen, sodass alle es lesen oder sehen können
+    example:
+      de: Die Zeitung hat gestern ein Gespräch mit der Bürgermeisterin veröffentlicht.
+      en: Yesterday the newspaper published an interview with the mayor.
+      fa: روزنامه دیروز گفت‌وگویی با خانم شهردار منتشر کرد.
+    alsoAccepted: [publizieren, herausgeben, herausbringen]
+    tooCloseTo: [Verlag]
+
+  # Bericht, Reportage, Meldung, Neuigkeit and Beitrag are all pieces of news; none is offered as a wrong meaning of another.
   - word: Bericht
+    class: noun
+    article: der
+    plural: Berichte
+    level: B1
+    meaning:
+      en: report
+      fa: گزارش
+    definition: ein Text, in dem jemand genau erzählt, was passiert ist; auch so etwas im Radio oder im Fernsehen
+    example:
+      de: Hast du den Bericht über das Hochwasser im Fernsehen gesehen?
+      en: Did you see the report about the flood on TV?
+      fa: گزارش سیل را در تلویزیون دیدی؟
+    tooCloseTo: [Reportage, Meldung, Beitrag]
+
   - word: Reportage
+    class: noun
+    article: die
+    plural: Reportagen
+    level: B1
+    meaning:
+      en: (in-depth) report, feature from the scene
+      fa: گزارش میدانی، گزارش مستند
+    definition: ein langer Text oder Film, für den ein Journalist an einen Ort fährt und zeigt, was er dort sieht und hört
+    example:
+      de: Die Reportage zeigt, wie die Menschen auf der Insel leben.
+      en: The feature shows how the people on the island live.
+      fa: این گزارش میدانی نشان می‌دهد مردم آن جزیره چطور زندگی می‌کنند.
+    tooCloseTo: [Bericht, Beitrag]
+
   - word: Meldung
+    class: noun
+    article: die
+    plural: Meldungen
+    level: B1
+    meaning:
+      en: (short) news item, announcement
+      fa: خبر کوتاه، اطلاعیه
+    definition: eine kurze Nachricht in der Zeitung, im Radio oder im Fernsehen, oft von einer Behörde
+    example:
+      de: Nach einer Meldung der Polizei ist die Autobahn wieder frei.
+      en: According to a police announcement, the motorway is clear again.
+      fa: طبق اطلاعیهٔ پلیس، بزرگراه دوباره باز است.
+    alsoAccepted: [die Mitteilung, die Kurzmeldung]
+    tooCloseTo: [Bericht, Neuigkeit]
+
   - word: Neuigkeit
+    class: noun
+    article: die
+    plural: Neuigkeiten
+    level: B1
+    meaning:
+      en: (piece of) news
+      fa: خبر تازه
+    definition: etwas, das gerade passiert ist und das man noch nicht wusste
+    example:
+      de: Ich habe eine tolle Neuigkeit, wir bekommen ein Baby!
+      en: I've got some great news, we're having a baby!
+      fa: یک خبر عالی دارم؛ داریم بچه‌دار می‌شویم!
+    alsoAccepted: [die Nachricht]
+    tooCloseTo: [Meldung]
+
   - word: Kommentar
+    class: noun
+    article: der
+    plural: Kommentare
+    level: B1
+    meaning:
+      en: comment, commentary
+      fa: نظر یا تفسیر (دربارهٔ یک خبر یا مطلب)
+    definition: ein kurzer Text unter einem Artikel oder Video oder in der Zeitung, in dem jemand seine Meinung zu einer Nachricht schreibt
+    example:
+      de: Unter dem Video stehen schon über hundert Kommentare.
+      en: There are already over a hundred comments under the video.
+      fa: زیر آن ویدیو تا حالا بیش از صد نظر نوشته شده است.
+    tooCloseTo: [Beitrag]
+
   - word: Leser
+    class: noun
+    article: der
+    plural: Leser
+    level: B1
+    meaning:
+      en: reader
+      fa: خواننده (کتاب یا روزنامه)
+    definition: eine Person, die ein Buch, eine Zeitung oder einen Text liest
+    example:
+      de: Die Zeitung hat jeden Tag fast eine Million Leser.
+      en: The newspaper has almost a million readers every day.
+      fa: این روزنامه هر روز نزدیک به یک میلیون خواننده دارد.
+    alsoAccepted: [die Leserin]
+
+  # Hörer, Zuhörer, Zuschauer and Publikum all name people who take something in; none is offered as a wrong meaning of another.
   - word: Hörer
+    class: noun
+    article: der
+    plural: Hörer
+    level: B1
+    meaning:
+      en: (radio) listener; (telephone) receiver
+      fa: شنوندهٔ رادیو؛ گوشی تلفن
+    definition: eine Person, die Radio hört; auch der Teil vom Telefon, den man ans Ohr hält
+    example:
+      de: Liebe Hörerinnen und Hörer, hier ist das Wetter für morgen.
+      en: Dear listeners, here is the weather for tomorrow.
+      fa: شنوندگان عزیز، این هم وضع هوای فردا.
+    alsoAccepted: [die Hörerin]
+    tooCloseTo: [Zuhörer, Zuschauer, Publikum]
+
   - word: Zuhörer
+    class: noun
+    article: der
+    plural: Zuhörer
+    level: B1
+    meaning:
+      en: listener (in an audience, at a talk)
+      fa: شنونده (در جمع یا سخنرانی)
+    definition: eine Person, die da ist und genau hinhört, wenn jemand spricht, zum Beispiel bei einem Vortrag
+    example:
+      de: Nach dem Vortrag durften die Zuhörer Fragen stellen.
+      en: After the talk the audience were allowed to ask questions.
+      fa: پس از سخنرانی، شنوندگان اجازه داشتند پرسش کنند.
+    alsoAccepted: [die Zuhörerin]
+    tooCloseTo: [Hörer, Zuschauer, Publikum]
+
   - word: Zuschauer
+    class: noun
+    article: der
+    plural: Zuschauer
+    level: B1
+    meaning:
+      en: spectator, viewer
+      fa: تماشاگر، بیننده
+    definition: eine Person, die bei einem Spiel, im Theater oder im Fernsehen etwas ansieht
+    example:
+      de: Zum Finale kamen fünfzigtausend Zuschauer ins Stadion.
+      en: Fifty thousand spectators came to the stadium for the final.
+      fa: پنجاه هزار تماشاگر برای فینال به ورزشگاه آمدند.
+    alsoAccepted: [die Zuschauerin]
+    tooCloseTo: [Hörer, Zuhörer, Publikum]
+
   - word: Publikum
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: audience (all the people watching or listening)
+      fa: حاضران، تماشاگران (همه با هم)
+    definition: alle Menschen, die bei einem Konzert, im Theater oder bei einem Vortrag zusehen und zuhören
+    example:
+      de: Am Ende hat das Publikum lange geklatscht.
+      en: At the end the audience applauded for a long time.
+      fa: در پایان حاضران مدت زیادی دست زدند.
+    tooCloseTo: [Hörer, Zuhörer, Zuschauer, Öffentlichkeit]
+
+  # Öffentlichkeit and öffentlich belong together; neither is offered as a wrong meaning of the other.
   - word: Öffentlichkeit
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: the public, the general public
+      fa: عموم مردم، همگان
+    definition: alle Leute außerhalb einer privaten Gruppe, die von etwas erfahren, wenn man es bekannt macht
+    example:
+      de: Die Pläne für den neuen Flughafen wurden gestern der Öffentlichkeit vorgestellt.
+      en: The plans for the new airport were presented to the public yesterday.
+      fa: طرح فرودگاه جدید دیروز به عموم مردم معرفی شد.
+    alsoAccepted: [die Allgemeinheit]
+    tooCloseTo: [öffentlich, Publikum]
+
   - word: öffentlich
+    class: adjective
+    level: B1
+    meaning:
+      en: public (open to everyone)
+      fa: عمومی (برای همه، نه خصوصی)
+    definition: so, dass alle es benutzen, sehen oder hören dürfen; nicht privat
+    example:
+      de: In öffentlichen Gebäuden darf man nicht rauchen.
+      en: You are not allowed to smoke in public buildings.
+      fa: در ساختمان‌های عمومی سیگار کشیدن ممنوع است.
+    tooCloseTo: [Öffentlichkeit]
+
   - word: Beitrag
+    class: noun
+    article: der
+    plural: Beiträge
+    level: B1
+    meaning:
+      en: piece, contribution (in a newspaper, a programme or online)
+      fa: مطلب (نوشته یا برنامه‌ای کوتاه در روزنامه، رادیو یا اینترنت)
+    definition: ein Text für eine Zeitung oder das Internet, oder ein kurzes Stück in einer Sendung im Radio oder im Fernsehen
+    example:
+      de: Der Beitrag über arme Kinder in unserer Stadt hat viele Leser bewegt.
+      en: The piece about poor children in our town moved many readers.
+      fa: مطلب مربوط به کودکان فقیر شهر ما بسیاری از خوانندگان را متأثر کرد.
+    tooCloseTo: [Bericht, Reportage, Kommentar]
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheets only: all questions, then the ones changed to settle the first
+      one's answers and objections; not people)"
+    date: 2026-11-28
+    questions:
+      w1qjo27s-meaning-en: 0303b7b6
+      w1qjo27s-meaning-fa: 9c3b3b9a
+      w1qjo27s-meaning-de: 690902ca
+      w1qjo27s-word-en: dd456193
+      w1qjo27s-word-fa: 4c4ce477
+      w1qjo27s-word-de: a5495c79
+      w1647hjz-meaning-en: d9d5386f
+      w1647hjz-meaning-de: fe7a791a
+      w1647hjz-word-en: af7b0019
+      w1647hjz-word-fa: d6a38afe
+      w1647hjz-word-de: 167dcf48
+      w19jzaco-meaning-en: 3dd17342
+      w19jzaco-meaning-fa: 7025b084
+      w19jzaco-meaning-de: dbdb67b9
+      w19jzaco-word-en: 9906e2de
+      w19jzaco-word-fa: e58a74e4
+      w19jzaco-word-de: 0dc7c7a5
+      w1aepmge-meaning-en: 79fcf824
+      w1aepmge-meaning-fa: 6b7b3ee3
+      w1aepmge-meaning-de: 98c72ee1
+      w1aepmge-word-en: 9440f7f9
+      w1aepmge-word-fa: 6a2db60d
+      w1aepmge-word-de: 42c14235
+      w0mxgf0t-meaning-en: edf2b0e6
+      w0mxgf0t-meaning-fa: 31ae2822
+      w0mxgf0t-meaning-de: a5b1a9c8
+      w0mxgf0t-word-en: 83b7bbc7
+      w0mxgf0t-word-fa: d1b1d93c
+      w0mxgf0t-word-de: "67179054"
+      w156y0qi-meaning-en: 0fb80f23
+      w156y0qi-meaning-fa: ee2ef171
+      w156y0qi-meaning-de: 0e8196af
+      w156y0qi-word-en: 1f590239
+      w156y0qi-word-fa: 0f645cde
+      w156y0qi-word-de: 7051b698
+      w0ffm2ev-meaning-en: ceae84f2
+      w0ffm2ev-meaning-fa: 52f99db9
+      w0ffm2ev-meaning-de: 58bb7117
+      w0ffm2ev-word-en: ab42523c
+      w0ffm2ev-word-fa: 0926f6fa
+      w0ffm2ev-word-de: b82f0327
+      w0uhyclj-meaning-en: 772f98e7
+      w0uhyclj-meaning-fa: 7b9be47a
+      w0uhyclj-meaning-de: cb559ba3
+      w0uhyclj-word-en: 06f99538
+      w0uhyclj-word-fa: 90e0c8d5
+      w0uhyclj-word-de: 5b0073b2
+      w1s6iopc-meaning-en: 8daa8d51
+      w1s6iopc-meaning-fa: 1c323ade
+      w1s6iopc-meaning-de: 338a1a5e
+      w1s6iopc-word-en: e2225118
+      w1s6iopc-word-fa: 0c62d07d
+      w1s6iopc-word-de: 382655df
+      w1nsuvnl-meaning-en: 402d5596
+      w1nsuvnl-meaning-fa: 2fa2dfc3
+      w1nsuvnl-meaning-de: e3ad37d6
+      w1nsuvnl-word-en: 61ade5b3
+      w1nsuvnl-word-fa: b6fad24f
+      w1nsuvnl-word-de: "13320828"
+      w00ppy8r-meaning-en: 6e9e3639
+      w00ppy8r-meaning-fa: e23ee9dd
+      w00ppy8r-meaning-de: 386c0466
+      w00ppy8r-word-en: 6521ae11
+      w00ppy8r-word-fa: 56399df4
+      w00ppy8r-word-de: 10bac346
+      w02k2rbd-meaning-en: b30a6090
+      w02k2rbd-meaning-fa: 081b58a8
+      w02k2rbd-meaning-de: a2ca9707
+      w02k2rbd-word-en: cc1f8b6f
+      w02k2rbd-word-fa: 6a825f34
+      w02k2rbd-word-de: 861b51c0
+      w00y1aae-meaning-en: 5c3908cf
+      w00y1aae-meaning-fa: ce84d124
+      w00y1aae-meaning-de: 70ec4f00
+      w00y1aae-word-en: 9b764e29
+      w00y1aae-word-fa: 2d7f5751
+      w00y1aae-word-de: ec71e859
+      w14azpxl-meaning-en: be1828ec
+      w14azpxl-meaning-fa: be3111f0
+      w14azpxl-meaning-de: b183a02c
+      w14azpxl-word-en: ba76d965
+      w14azpxl-word-fa: b7d02ec9
+      w14azpxl-word-de: fb334f9d
+      w1rxngop-meaning-en: 29282b68
+      w1rxngop-meaning-fa: 24afcd69
+      w1rxngop-meaning-de: 995dd7f3
+      w1rxngop-word-en: fee6f740
+      w1rxngop-word-fa: dd126bec
+      w1rxngop-word-de: 639a3a81
+      w02rjh23-meaning-en: 11c19b27
+      w02rjh23-meaning-fa: 014d4f0a
+      w02rjh23-meaning-de: b5c06529
+      w02rjh23-word-en: a253326d
+      w02rjh23-word-fa: 8d6eeec7
+      w02rjh23-word-de: de10b3b1
+      w1kopgd3-meaning-en: c6e306dc
+      w1kopgd3-meaning-de: 0c5740a8
+      w1kopgd3-word-en: ab76e432
+      w1kopgd3-word-fa: 399d0df8
+      w1kopgd3-word-de: 3538c6be
+      w1yyt8xy-meaning-en: 41d73cb2
+      w1yyt8xy-meaning-fa: 15f590dd
+      w1yyt8xy-meaning-de: "57204664"
+      w1yyt8xy-word-en: 406b4378
+      w1yyt8xy-word-fa: d98592e1
+      w1yyt8xy-word-de: bef63aa3
+      w120f2t9-meaning-en: be2c9877
+      w120f2t9-meaning-fa: 4dd093e2
+      w120f2t9-meaning-de: 0fe2fe9e
+      w120f2t9-word-en: 18ba5ddb
+      w120f2t9-word-fa: 0e0b10ff
+      w120f2t9-word-de: 5f7c9ed6
+      w1flr715-meaning-en: fab61280
+      w1flr715-meaning-fa: d3dd34d4
+      w1flr715-meaning-de: 3d12a1a7
+      w1flr715-word-en: ea7fc67a
+      w1flr715-word-fa: f553a181
+      w1flr715-word-de: 4e7844c3
+      w0x6o5fv-meaning-en: 8af9f152
+      w0x6o5fv-meaning-de: 0636175c
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1647hjz-meaning-fa: 9fb9a826
+      w1kopgd3-meaning-fa: 6c04027f
+      w0x6o5fv-meaning-fa: e188aa01
+      w0x6o5fv-word-en: da6d5483
+      w0x6o5fv-word-fa: fc218878
+      w0x6o5fv-word-de: ada20bb1

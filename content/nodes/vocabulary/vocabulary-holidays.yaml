@@ -1,35 +1,471 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-holidays
 kind: vocabulary
 level: B1
 chapter: b1-words-travel-nature
 order: 4
-status: coming-soon
+status: published
 title:
   en: "Holidays and sightseeing"
   fa: "تعطیلات و دیدن جاهای دیدنی"
   de: "Urlaub und Sehenswürdigkeiten"
+attemptSize: 15
 words:
   - word: Tourismus
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: tourism
+      fa: گردشگری، جهانگردی
+    definition: das Reisen von vielen Menschen in ihrem Urlaub und alles, was damit zu tun hat, wie Hotels und Ausflüge
+    example:
+      de: Viele Menschen auf der Insel leben vom Tourismus.
+      en: Many people on the island live from tourism.
+      fa: بسیاری از مردم این جزیره از راه گردشگری زندگی می‌کنند.
+    alsoAccepted: [der Fremdenverkehr]
+
   - word: Saison
+    class: noun
+    article: die
+    plural: Saisons
+    level: B1
+    meaning:
+      en: season (the busy time of year, for example for holidays or a sport)
+      fa: فصل (زمان شلوغ سال، مثلاً برای سفر یا یک ورزش)
+    definition: die Zeit im Jahr, in der etwas stattfindet oder in der viele Touristen kommen
+    example:
+      de: In der Saison sind die Hotels am Meer oft ausgebucht.
+      en: In the season the hotels by the sea are often fully booked.
+      fa: در فصل سفر، هتل‌های کنار دریا اغلب پر هستند.
+
   - word: Übernachtung
+    class: noun
+    article: die
+    plural: Übernachtungen
+    level: B1
+    meaning:
+      en: overnight stay, a night (in a hotel)
+      fa: اقامت شبانه، یک شب ماندن (در هتل)
+    definition: das Schlafen für eine Nacht in einem Hotel oder bei anderen Leuten
+    example:
+      de: Eine Übernachtung mit Frühstück kostet 80 Euro.
+      en: One night with breakfast costs 80 euros.
+      fa: یک شب اقامت با صبحانه ۸۰ یورو است.
+
   - word: Rundfahrt
+    class: noun
+    article: die
+    plural: Rundfahrten
+    level: B1
+    meaning:
+      en: tour (by bus or boat, round a place and back to the start)
+      fa: گشت (با اتوبوس یا قایق، دور یک جا و بازگشت به نقطهٔ شروع)
+    definition: eine Fahrt mit dem Bus oder dem Schiff durch einen Ort, bei der man viel sieht und am Ende wieder am Anfang ankommt
+    example:
+      de: Wir haben eine Rundfahrt mit dem Schiff durch den Hafen gemacht.
+      en: We took a boat tour round the harbour.
+      fa: با کشتی گشتی در بندر زدیم.
+
   - word: Wanderung
+    class: noun
+    article: die
+    plural: Wanderungen
+    level: B1
+    meaning:
+      en: hike, long walk (in nature)
+      fa: پیاده‌روی طولانی در طبیعت، کوه‌پیمایی
+    definition: ein langer Weg zu Fuß in der Natur, zum Beispiel in den Bergen
+    example:
+      de: Nach der langen Wanderung waren wir sehr müde.
+      en: After the long hike we were very tired.
+      fa: بعد از پیاده‌روی طولانی خیلی خسته بودیم.
+
   - word: Abenteuer
+    class: noun
+    article: das
+    plural: Abenteuer
+    level: B1
+    meaning:
+      en: adventure
+      fa: ماجراجویی
+    definition: etwas Spannendes und manchmal Gefährliches, das man erlebt
+    example:
+      de: Die Reise durch die Wüste war ein echtes Abenteuer.
+      en: The journey through the desert was a real adventure.
+      fa: سفر در بیابان یک ماجراجویی واقعی بود.
+
   - word: Erlebnis
+    class: noun
+    article: das
+    plural: Erlebnisse
+    level: B1
+    meaning:
+      en: experience (something that happens to you and that you remember)
+      fa: تجربه، رویداد به‌یادماندنی
+    definition: etwas Besonderes, das man selbst mitgemacht hat und nicht vergisst
+    example:
+      de: Das Konzert am Strand war ein tolles Erlebnis.
+      en: The concert on the beach was a great experience.
+      fa: کنسرت کنار ساحل تجربه‌ای فوق‌العاده بود.
+
   - word: erleben
+    class: verb
+    level: B1
+    meaning:
+      en: to experience, to go through
+      fa: تجربه کردن، از سر گذراندن
+    definition: etwas selbst mitmachen oder sehen, wenn es passiert
+    example:
+      de: Im Urlaub haben wir viel Schönes erlebt.
+      en: We experienced lots of lovely things on holiday.
+      fa: در تعطیلات چیزهای زیبای زیادی را تجربه کردیم.
+    alsoAccepted: [durchleben, miterleben]
+
   - word: Souvenir
+    class: noun
+    article: das
+    plural: Souvenirs
+    level: B1
+    meaning:
+      en: souvenir
+      fa: سوغاتی، یادگاری
+    definition: ein kleiner Gegenstand, den man auf einer Reise kauft, um sich später an sie zu erinnern
+    example:
+      de: Als Souvenir habe ich eine kleine Tasse aus Wien mitgebracht.
+      en: I brought back a little cup from Vienna as a souvenir.
+      fa: یک فنجان کوچک از وین سوغاتی آوردم.
+    alsoAccepted: [das Andenken, das Reiseandenken]
+
   - word: Camp
+    class: noun
+    article: das
+    plural: Camps
+    level: B1
+    meaning:
+      en: camp (a place with tents or huts where people stay together for a time)
+      fa: اردوگاه (جایی با چادر یا کلبه که مردم مدتی با هم در آن می‌مانند)
+    definition: ein Platz mit Zelten oder kleinen Häusern, wo Menschen für eine Zeit zusammen wohnen
+    example:
+      de: Im Sommer fahren die Kinder in ein Camp am See.
+      en: In the summer the children go to a camp by the lake.
+      fa: بچه‌ها تابستان به اردوگاهی کنار دریاچه می‌روند.
+    alsoAccepted: [das Lager, das Zeltlager]
+
+  # campen is with a tent or a caravan, zelten with a tent only; neither is offered as a wrong meaning of the other.
   - word: campen
+    class: verb
+    level: B1
+    meaning:
+      en: to camp, to go camping (in a tent or a caravan)
+      fa: کمپینگ رفتن (با چادر یا کاروان)
+    definition: Urlaub machen und dabei im Zelt oder im Wohnwagen schlafen
+    example:
+      de: Letzten Sommer haben wir an der Ostsee gecampt.
+      en: Last summer we went camping on the Baltic coast.
+      fa: تابستان گذشته کنار دریای بالتیک کمپینگ رفتیم.
+    tooCloseTo: [zelten]
+
   - word: zelten
+    class: verb
+    level: B1
+    meaning:
+      en: to camp in a tent, to sleep in a tent
+      fa: چادر زدن، در چادر خوابیدن
+    definition: draußen in einem Zelt übernachten
+    example:
+      de: Wir haben drei Nächte am See gezeltet.
+      en: We camped in a tent by the lake for three nights.
+      fa: سه شب کنار دریاچه چادر زدیم.
+    alsoAccepted: [campen]
+    tooCloseTo: [campen]
+
   - word: Aussicht
+    class: noun
+    article: die
+    plural: Aussichten
+    level: B1
+    meaning:
+      en: view (what you can see from a high place)
+      fa: منظره، چشم‌انداز (از جایی بلند)
+    definition: das, was man von einem hohen Ort aus sehen kann
+    example:
+      de: Vom Turm hat man eine wunderbare Aussicht auf die Stadt.
+      en: From the tower you have a wonderful view of the town.
+      fa: از بالای برج منظرهٔ شگفت‌انگیزی از شهر دیده می‌شود.
+    alsoAccepted: [der Ausblick, der Blick]
+
   - word: Denkmal
+    class: noun
+    article: das
+    plural: Denkmäler
+    level: B1
+    meaning:
+      en: monument, memorial
+      fa: بنای یادبود، یادمان
+    definition: eine Figur oder ein Bau, der an eine Person oder an ein wichtiges Ereignis erinnert
+    example:
+      de: Vor dem Rathaus steht ein Denkmal für den Gründer der Stadt.
+      en: In front of the town hall there is a monument to the founder of the town.
+      fa: جلوی شهرداری بنای یادبودی برای بنیان‌گذار شهر هست.
+    alsoAccepted: [das Monument]
+
   - word: Burg
+    class: noun
+    article: die
+    plural: Burgen
+    level: B1
+    meaning:
+      en: castle (an old fortified building with thick walls, often on a hill)
+      fa: قلعه (ساختمان قدیمی با دیوارهای ضخیم، اغلب روی تپه)
+    definition: ein altes, starkes Gebäude mit dicken Mauern, oft auf einem Berg
+    example:
+      de: Auf dem Hügel über dem Dorf steht eine alte Burg.
+      en: An old castle stands on the hill above the village.
+      fa: روی تپهٔ بالای روستا قلعه‌ای قدیمی هست.
+
   - word: Turm
+    class: noun
+    article: der
+    plural: Türme
+    level: B1
+    meaning:
+      en: tower
+      fa: برج
+    definition: ein hoher, schmaler Bau, zum Beispiel an einer Kirche
+    example:
+      de: Der Turm der Kirche ist über hundert Meter hoch.
+      en: The church tower is over a hundred metres high.
+      fa: برج کلیسا بیش از صد متر ارتفاع دارد.
+
   - word: Metropole
+    class: noun
+    article: die
+    plural: Metropolen
+    level: B1
+    meaning:
+      en: metropolis (a very large and important city)
+      fa: کلان‌شهر
+    definition: eine sehr große und wichtige Stadt, zum Beispiel Paris oder London
+    example:
+      de: Berlin ist eine Metropole mit fast vier Millionen Einwohnern.
+      en: Berlin is a metropolis with almost four million inhabitants.
+      fa: برلین کلان‌شهری با نزدیک به چهار میلیون نفر جمعیت است.
+    alsoAccepted: [die Weltstadt]
+
   - word: City
+    class: noun
+    article: die
+    plural: Citys
+    level: B1
+    meaning:
+      en: city centre, town centre (with the shops)
+      fa: مرکز شهر (با مغازه‌ها)
+    definition: die Mitte einer großen Stadt mit vielen Geschäften
+    example:
+      de: Am Samstag ist die City voller Menschen.
+      en: On Saturdays the city centre is full of people.
+      fa: شنبه‌ها مرکز شهر پر از آدم است.
+    alsoAccepted: [die Innenstadt, das Zentrum, das Stadtzentrum]
+
   - word: verbringen
+    class: verb
+    level: B1
+    meaning:
+      en: to spend (time)
+      fa: گذراندن (وقت)
+    definition: eine Zeit, zum Beispiel den Urlaub oder einen Abend, an einem Ort oder mit einer Sache zubringen
+    example:
+      de: Wir verbringen unseren Urlaub dieses Jahr in den Bergen.
+      en: We're spending our holiday in the mountains this year.
+      fa: امسال تعطیلاتمان را در کوهستان می‌گذرانیم.
+    alsoAccepted: [zubringen]
+
   - word: Empfang
+    class: noun
+    article: der
+    plural: Empfänge
+    level: B1
+    meaning:
+      en: reception (the desk in a hotel where guests arrive)
+      fa: پذیرش (در هتل)
+    definition: der Platz im Hotel, wo die Gäste ankommen und ihren Schlüssel bekommen
+    example:
+      de: Den Schlüssel bekommen Sie am Empfang.
+      en: You'll get the key at reception.
+      fa: کلید را از پذیرش می‌گیرید.
+    alsoAccepted: [die Rezeption]
+
   - word: empfangen
+    class: verb
+    level: B1
+    meaning:
+      en: to receive, to welcome (guests)
+      fa: پذیرفتن، استقبال کردن (از مهمان)
+    definition: Gäste begrüßen, wenn sie ankommen
+    example:
+      de: Der Besitzer des Hotels hat uns sehr freundlich empfangen.
+      en: The owner of the hotel welcomed us very warmly.
+      fa: صاحب هتل خیلی گرم از ما استقبال کرد.
+    alsoAccepted: [begrüßen]
+
   - word: Pension
+    class: noun
+    article: die
+    plural: Pensionen
+    level: B1
+    meaning:
+      en: guest house, B&B (a small, simple hotel)
+      fa: مهمان‌خانه، پانسیون (هتل کوچک و ساده)
+    definition: ein kleines, einfaches Hotel, oft von einer Familie geführt
+    example:
+      de: Wir haben in einer kleinen Pension direkt am Meer gewohnt.
+      en: We stayed in a small guest house right by the sea.
+      fa: در مهمان‌خانهٔ کوچکی درست کنار دریا اقامت داشتیم.
+    alsoAccepted: [das Gästehaus]
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: all 132 questions, then 4 changed or disputed ones; not
+      people)"
+    date: 2026-11-28
+    questions:
+      w11t5zkj-meaning-en: 4aca36dc
+      w11t5zkj-meaning-fa: a1c60bbd
+      w11t5zkj-meaning-de: 6e78d670
+      w11t5zkj-word-en: e9ee1090
+      w11t5zkj-word-fa: 27aa922d
+      w11t5zkj-word-de: 2097ead5
+      w1jjbs4m-meaning-en: 71fbb5c1
+      w1jjbs4m-meaning-fa: a548964a
+      w1jjbs4m-meaning-de: d58c2491
+      w1jjbs4m-word-en: ae3a06fe
+      w1jjbs4m-word-fa: 77db13d5
+      w1jjbs4m-word-de: ab27d746
+      w1m4qnkj-meaning-en: 81781d40
+      w1m4qnkj-meaning-fa: 4487fdff
+      w1m4qnkj-meaning-de: a1e7bb05
+      w1m4qnkj-word-en: f903b333
+      w1m4qnkj-word-fa: 8f5b3972
+      w1m4qnkj-word-de: 5b6c4601
+      w03lmgso-meaning-en: 0b4bf7ca
+      w03lmgso-meaning-fa: 4103aa52
+      w03lmgso-meaning-de: 393b1aec
+      w03lmgso-word-en: 064cdecf
+      w03lmgso-word-fa: e2d55d28
+      w03lmgso-word-de: 61863f61
+      w1q5wgut-meaning-en: 496fbb87
+      w1q5wgut-meaning-fa: 5d36163d
+      w1q5wgut-meaning-de: 86e5f90a
+      w1q5wgut-word-en: 899cc3a7
+      w1q5wgut-word-fa: 44d1c825
+      w1q5wgut-word-de: 0202172c
+      w1pkbl6p-meaning-en: 9fee1570
+      w1pkbl6p-meaning-fa: 5b77aca4
+      w1pkbl6p-meaning-de: 0d41235f
+      w1pkbl6p-word-en: 6d3c1c6b
+      w1pkbl6p-word-fa: 2770c4c5
+      w1pkbl6p-word-de: 46a6fb06
+      w08yws0c-meaning-en: 0a59a785
+      w08yws0c-meaning-fa: 671fe812
+      w08yws0c-meaning-de: cb784b1c
+      w08yws0c-word-en: 2893dc2e
+      w08yws0c-word-fa: 2a0712c5
+      w08yws0c-word-de: f041146a
+      w0jukusy-meaning-en: decd8921
+      w0jukusy-meaning-fa: ecfab87c
+      w0jukusy-meaning-de: 96d300a3
+      w03bgi9r-meaning-en: 8f6f8d35
+      w03bgi9r-meaning-fa: 0045f11d
+      w03bgi9r-meaning-de: 4b46d6fb
+      w14a2wtl-meaning-en: e5e27775
+      w14a2wtl-meaning-fa: 17e318e8
+      w14a2wtl-meaning-de: 182027a6
+      w14a2wtl-word-en: 62503ef0
+      w14a2wtl-word-fa: c9604b6d
+      w14a2wtl-word-de: 882d816a
+      w1sodzz7-meaning-en: 69b17c2a
+      w1sodzz7-meaning-fa: 9249494b
+      w1sodzz7-meaning-de: 6af1f138
+      w1sodzz7-word-en: ebe7a6ad
+      w1sodzz7-word-fa: eaef6940
+      w1sodzz7-word-de: ed6dfa89
+      w1ouoa56-meaning-en: 6ed5de25
+      w1ouoa56-meaning-fa: 31e1d0d2
+      w1ouoa56-meaning-de: 84b474bd
+      w1ouoa56-word-en: e76995ba
+      w1ouoa56-word-fa: e9e6f0ea
+      w1ouoa56-word-de: 15d09afc
+      w07gpodr-meaning-en: 7de84e16
+      w07gpodr-meaning-fa: a2ca4bf0
+      w07gpodr-meaning-de: 01637d92
+      w07gpodr-word-en: eb663c54
+      w07gpodr-word-fa: 36ae920d
+      w07gpodr-word-de: 95f27953
+      w1y5y6fq-meaning-en: 1235b6f9
+      w1y5y6fq-meaning-fa: 8296decc
+      w1y5y6fq-meaning-de: 7cd4b7ff
+      w0oo74t7-meaning-en: 01d37331
+      w0oo74t7-meaning-de: 6b52af05
+      w04lfdn5-meaning-en: 4e8ae36f
+      w04lfdn5-meaning-fa: ef6e43e5
+      w04lfdn5-meaning-de: 512dc2d1
+      w04lfdn5-word-en: 02f42b25
+      w04lfdn5-word-fa: db870009
+      w04lfdn5-word-de: "055950e3"
+      w0v1fixj-meaning-en: 72bfb100
+      w0v1fixj-meaning-fa: 4edca145
+      w0v1fixj-meaning-de: "7e159643"
+      w1coiq7t-meaning-en: 23f2dc82
+      w1coiq7t-meaning-fa: 5a9a799f
+      w1coiq7t-meaning-de: 30bb50e7
+      w1coiq7t-word-en: 2e44f057
+      w1coiq7t-word-fa: 54efe5d0
+      w1coiq7t-word-de: caee17d2
+      w08tbm7g-meaning-en: aea3bc33
+      w08tbm7g-meaning-fa: 7d9cb8fc
+      w08tbm7g-meaning-de: 66b70f3f
+      w08tbm7g-word-en: 8e61a3f2
+      w08tbm7g-word-fa: aae17f9f
+      w08tbm7g-word-de: 98525fc0
+      w1xbg3lr-meaning-en: 0f9218db
+      w1xbg3lr-meaning-fa: cc1f5ae9
+      w1xbg3lr-meaning-de: c15cd896
+      w1xbg3lr-word-en: 3c8cce5a
+      w1xbg3lr-word-fa: 902419c1
+      w1xbg3lr-word-de: "447865e0"
+      w1o8dho1-meaning-en: e603b527
+      w1o8dho1-meaning-fa: 504be7b3
+      w1o8dho1-meaning-de: 620a2c03
+      w1o8dho1-word-en: 0b94fe51
+      w1o8dho1-word-fa: 1298a79c
+      w1o8dho1-word-de: af39f0d9
+      w19cx0wy-meaning-en: 7f2b4aa9
+      w19cx0wy-meaning-fa: 5cd4b692
+      w19cx0wy-meaning-de: e17388d4
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w0jukusy-word-en: acf6f3b3
+      w0jukusy-word-fa: 805a6bab
+      w0jukusy-word-de: e2ebb2db
+      w03bgi9r-word-en: 8a3748ba
+      w03bgi9r-word-fa: 8b0e9035
+      w03bgi9r-word-de: e074b1e8
+      w1y5y6fq-word-en: 6b55cdc0
+      w1y5y6fq-word-fa: 1f829706
+      w1y5y6fq-word-de: 49f24b6b
+      w0oo74t7-meaning-fa: f1d9ef9a
+      w0oo74t7-word-en: 208ee54d
+      w0oo74t7-word-fa: 4aa2a4cd
+      w0oo74t7-word-de: 706a6000
+      w0v1fixj-word-en: e8b89fe3
+      w0v1fixj-word-fa: b5d171f1
+      w0v1fixj-word-de: d40c0b6d
+      w19cx0wy-word-en: 90ff5fa9
+      w19cx0wy-word-fa: dcaca0c8
+      w19cx0wy-word-de: ecb6cb75

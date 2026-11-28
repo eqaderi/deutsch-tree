@@ -1,39 +1,541 @@
 # Vocabulary theme of A2. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# Österreich and Luxemburg take no article ("article: none"): they are shown and asked bare
+# (ticket #48); die Schweiz keeps its article. A noun for a person accepts the woman's form.
 id: vocabulary-countries-amounts
 kind: vocabulary
 level: A2
 chapter: a2-words-small-words
 order: 4
-status: coming-soon
+status: published
 title:
   en: "Countries, numbers and amounts"
   fa: "کشورها، عددها و مقدارها"
   de: "Länder, Zahlen und Mengen"
+attemptSize: 15
 words:
   - word: Österreich
+    class: noun
+    article: none
+    number: singular-only
+    level: A2
+    meaning:
+      en: Austria
+      fa: اتریش
+    definition: das Land, in dem Wien die Hauptstadt ist
+    example:
+      de: Im Sommer fahren wir nach Österreich.
+      en: In the summer we're going to Austria.
+      fa: تابستان به اتریش می‌رویم.
+
   - word: Schweiz
+    class: noun
+    article: die
+    number: singular-only
+    level: A2
+    meaning:
+      en: Switzerland
+      fa: سوئیس
+    definition: das Land, in dem Bern die Hauptstadt ist
+    example:
+      de: Meine Tante wohnt in der Schweiz.
+      en: My aunt lives in Switzerland.
+      fa: خاله‌ام در سوئیس زندگی می‌کند.
+
   - word: Luxemburg
+    class: noun
+    article: none
+    number: singular-only
+    level: A2
+    meaning:
+      en: Luxembourg
+      fa: لوکزامبورگ
+    definition: ein kleines Land zwischen Deutschland, Frankreich und Belgien
+    example:
+      de: Luxemburg ist ein sehr kleines Land.
+      en: Luxembourg is a very small country.
+      fa: لوکزامبورگ کشور بسیار کوچکی است.
+
   - word: Österreicher
+    class: noun
+    article: der
+    plural: Österreicher
+    level: A2
+    meaning:
+      en: an Austrian (a person from Austria)
+      fa: فرد اتریشی، اهل اتریش
+    definition: ein Mann oder eine Frau aus Österreich
+    example:
+      de: Unser neuer Kollege ist Österreicher.
+      en: Our new colleague is Austrian.
+      fa: همکار تازه‌مان اهل اتریش است.
+    alsoAccepted: [die Österreicherin]
+    tooCloseTo: [österreichisch]
+
   - word: Schweizer
+    class: noun
+    article: der
+    plural: Schweizer
+    level: A2
+    meaning:
+      en: a Swiss (a person from Switzerland)
+      fa: فرد سوئیسی، اهل سوئیس
+    definition: ein Mann oder eine Frau aus der Schweiz
+    example:
+      de: Viele Schweizer sprechen drei Sprachen.
+      en: Many Swiss people speak three languages.
+      fa: بسیاری از سوئیسی‌ها سه زبان صحبت می‌کنند.
+    alsoAccepted: [die Schweizerin]
+    tooCloseTo: [schweizerisch]
+
   - word: Luxemburger
+    class: noun
+    article: der
+    plural: Luxemburger
+    level: A2
+    meaning:
+      en: a Luxembourger (a person from Luxembourg)
+      fa: فرد لوکزامبورگی، اهل لوکزامبورگ
+    definition: ein Mann oder eine Frau aus Luxemburg
+    example:
+      de: Mein Nachbar ist Luxemburger und arbeitet in Trier.
+      en: My neighbour is from Luxembourg and works in Trier.
+      fa: همسایه‌ام اهل لوکزامبورگ است و در تریر کار می‌کند.
+    alsoAccepted: [die Luxemburgerin]
+    tooCloseTo: [luxemburgisch]
+
   - word: österreichisch
+    class: adjective
+    level: A2
+    meaning:
+      en: Austrian (from or of Austria)
+      fa: اتریشی (مربوط به اتریش)
+    definition: aus Österreich oder typisch für Österreich
+    example:
+      de: Wir haben einen österreichischen Nachbarn.
+      en: We have an Austrian neighbour.
+      fa: همسایه‌ای اتریشی داریم.
+    tooCloseTo: [Österreicher]
+
   - word: schweizerisch
+    class: adjective
+    level: A2
+    meaning:
+      en: Swiss (from or of Switzerland)
+      fa: سوئیسی (مربوط به سوئیس)
+    definition: aus der Schweiz oder typisch für die Schweiz
+    example:
+      de: Sie arbeitet für eine schweizerische Firma.
+      en: She works for a Swiss company.
+      fa: او برای یک شرکت سوئیسی کار می‌کند.
+    alsoAccepted: [Schweizer]
+    tooCloseTo: [Schweizer]
+
   - word: luxemburgisch
+    class: adjective
+    level: A2
+    meaning:
+      en: Luxembourgish (from or of Luxembourg)
+      fa: لوکزامبورگی (مربوط به لوکزامبورگ)
+    definition: aus Luxemburg oder typisch für Luxemburg
+    example:
+      de: Mein Bruder hat ein Konto bei einer luxemburgischen Bank.
+      en: My brother has an account with a Luxembourg bank.
+      fa: برادرم در یک بانک لوکزامبورگی حساب دارد.
+    alsoAccepted: [Luxemburger]
+    tooCloseTo: [Luxemburger]
+
   - word: Franken
+    class: noun
+    article: der
+    plural: Franken
+    level: A2
+    meaning:
+      en: franc (the money of Switzerland)
+      fa: فرانک (پول سوئیس)
+    definition: "das Geld in der Schweiz: Der Kaffee kostet fünf …"
+    example:
+      de: Ein Kaffee kostet hier fünf Franken.
+      en: A coffee costs five francs here.
+      fa: یک قهوه اینجا پنج فرانک است.
+    tooCloseTo: [Rappen]
+
   - word: Rappen
+    class: noun
+    article: der
+    plural: Rappen
+    level: A2
+    meaning:
+      en: centime (a hundredth of a Swiss franc)
+      fa: راپن (یک‌صدم فرانک سوئیس)
+    definition: in der Schweiz der hundertste Teil von einem Franken
+    example:
+      de: Das Brötchen kostet achtzig Rappen.
+      en: The roll costs eighty centimes.
+      fa: این نان کوچک هشتاد راپن است.
+    tooCloseTo: [Franken]
+
   - word: Zahl
+    class: noun
+    article: die
+    plural: Zahlen
+    level: A2
+    meaning:
+      en: number (a figure such as 3 or 100)
+      fa: عدد
+    definition: zum Beispiel eins, zwei, drei oder hundert
+    example:
+      de: Schreib die Zahl bitte noch einmal.
+      en: Please write the number again.
+      fa: لطفاً عدد را یک بار دیگر بنویس.
+
   - word: rechnen
+    class: verb
+    level: A2
+    meaning:
+      en: to calculate, to do sums
+      fa: حساب کردن
+    definition: mit Zahlen arbeiten, zum Beispiel plus und minus
+    example:
+      de: Mein Sohn kann schon gut rechnen.
+      en: My son can already do sums well.
+      fa: پسرم حالا دیگر خوب حساب می‌کند.
+    alsoAccepted: [ausrechnen, berechnen]
+
   - word: zweitausendeins
+    class: numeral
+    level: A2
+    meaning:
+      en: two thousand and one (2001)
+      fa: دو هزار و یک (۲۰۰۱)
+    definition: die Zahl nach zweitausend
+    example:
+      de: Meine Schwester ist zweitausendeins geboren.
+      en: My sister was born in 2001.
+      fa: خواهرم متولد سال ۲۰۰۱ است.
+    alsoAccepted: [zweitausendundeins]
+
   - word: viertel
+    class: numeral
+    level: A2
+    meaning:
+      en: quarter (a fourth)
+      fa: یک چهارم، ربع
+    definition: "ein Teil von vier gleichen Teilen: ein … Liter"
+    example:
+      de: Ich trinke jeden Morgen einen viertel Liter Milch.
+      en: I drink a quarter of a litre of milk every morning.
+      fa: هر روز صبح یک چهارم لیتر شیر می‌نوشم.
+    alsoAccepted: [das Viertel]
+
   - word: mindestens
+    class: adverb
+    level: A2
+    meaning:
+      en: at least (not less than a number)
+      fa: دست‌کم، حداقل (نه کمتر از)
+    definition: "nicht weniger als: Ich schlafe … sieben Stunden."
+    example:
+      de: Für die Fahrt brauchen wir mindestens drei Stunden.
+      en: We need at least three hours for the journey.
+      fa: برای این سفر دست‌کم سه ساعت وقت لازم داریم.
+    alsoAccepted: [wenigstens, zumindest]
+    tooCloseTo: [wenigstens]
+
   - word: wenigstens
+    class: adverb
+    level: A2
+    meaning:
+      en: at least (that is something; better than nothing)
+      fa: لااقل (همین هم غنیمت است)
+    definition: "das ist nicht viel, aber besser als nichts: Es regnet, aber … ist es warm."
+    example:
+      de: Der Urlaub war kurz, aber wenigstens hatten wir gutes Wetter.
+      en: The holiday was short, but at least we had good weather.
+      fa: تعطیلات کوتاه بود، اما لااقل هوا خوب بود.
+    alsoAccepted: [zumindest, immerhin]
+    tooCloseTo: [mindestens]
+
   - word: "ca."
+    class: abbreviation
+    level: A2
+    meaning:
+      en: approx., about (the short form)
+      fa: حدوداً (به‌صورت کوتاه‌شده)
+    definition: "die kurze Form für „circa“, also ungefähr: Das kostet … zehn Euro."
+    example:
+      de: Die Fahrt dauert ca. zwei Stunden.
+      en: The journey takes approx. two hours.
+      fa: سفر حدوداً دو ساعت طول می‌کشد.
+    alsoAccepted: [circa, zirka]
+
   - word: genug
+    class: adverb
+    level: A2
+    meaning:
+      en: enough
+      fa: کافی، به اندازهٔ کافی
+    definition: so viel, wie man braucht
+    example:
+      de: Haben wir genug Brot für morgen?
+      en: Do we have enough bread for tomorrow?
+      fa: برای فردا به اندازهٔ کافی نان داریم؟
+    alsoAccepted: [ausreichend, genügend]
+
   - word: ein paar
+    class: phrase
+    level: A2
+    meaning:
+      en: a few, a couple of (two or three)
+      fa: چندتا (دو سه تا)
+    definition: "nicht viele, vielleicht zwei oder drei: Ich bleibe noch … Tage."
+    example:
+      de: Ich bleibe noch ein paar Tage in Hamburg.
+      en: I'm staying in Hamburg for a few more days.
+      fa: چند روز دیگر در هامبورگ می‌مانم.
+    tooCloseTo: [einige, manche, etwas]
+
   - word: einige
+    class: pronoun
+    level: A2
+    meaning:
+      en: several, quite a few
+      fa: چندین
+    definition: "mehr als zwei oder drei, aber nicht sehr viele: Ich war schon … Male in Paris."
+    example:
+      de: Ich habe einige Freunde in Berlin.
+      en: I have several friends in Berlin.
+      fa: در برلین چندین دوست دارم.
+    alsoAccepted: [mehrere]
+    tooCloseTo: [ein paar, manche]
+
   - word: manche
+    class: pronoun
+    level: A2
+    meaning:
+      en: some (but not all)
+      fa: برخی، بعضی (نه همه)
+    definition: "nicht alle, nur ein Teil von ihnen: … Leute essen kein Fleisch."
+    example:
+      de: Manche Kinder gehen zu Fuß zur Schule.
+      en: Some children walk to school.
+      fa: برخی از بچه‌ها پیاده به مدرسه می‌روند.
+    alsoAccepted: [einige]
+    tooCloseTo: [einige, ein paar]
+
   - word: etwas
+    class: pronoun
+    level: A2
+    meaning:
+      en: some, a little (of a thing you cannot count)
+      fa: کمی، مقداری
+    definition: "ein bisschen, eine kleine Menge: Möchtest du … Zucker?"
+    example:
+      de: Möchtest du noch etwas Suppe?
+      en: Would you like some more soup?
+      fa: کمی دیگر سوپ می‌خواهی؟
+    alsoAccepted: [ein bisschen, ein wenig]
+    tooCloseTo: [ein paar]
+
   - word: Rest
+    class: noun
+    article: der
+    plural: Reste
+    level: A2
+    meaning:
+      en: remainder, rest (what is left over)
+      fa: باقی‌مانده، بقیه
+    definition: "was noch da ist, wenn das andere weg ist: der … vom Kuchen"
+    example:
+      de: Den Rest vom Kuchen essen wir morgen.
+      en: We'll eat the rest of the cake tomorrow.
+      fa: بقیهٔ کیک را فردا می‌خوریم.
+
   - word: Menge
+    class: noun
+    article: die
+    plural: Mengen
+    level: A2
+    meaning:
+      en: amount, quantity (of something such as salt or water)
+      fa: مقدار (مثلاً مقدار نمک یا آب)
+    definition: "wie viel von einer Sache da ist: eine kleine … Salz"
+    example:
+      de: Für das Rezept brauchst du nur eine kleine Menge Salz.
+      en: For the recipe you only need a small amount of salt.
+      fa: برای این دستور پخت فقط مقدار کمی نمک لازم داری.
+
   - word: teilen
+    class: verb
+    level: A2
+    meaning:
+      en: to share; to divide
+      fa: تقسیم کردن، شریک شدن
+    definition: eine Sache mit einer anderen Person zusammen haben oder benutzen, zum Beispiel ein Zimmer
+    example:
+      de: Ich teile die Pizza mit meinem Bruder.
+      en: I'm sharing the pizza with my brother.
+      fa: پیتزا را با برادرم تقسیم می‌کنم.
+    alsoAccepted: [aufteilen, sich teilen]
+
+review:
+  - reviewer: independent AI agents (four fresh Claude Opus 5.5 subagents, sheet
+      only; 156, then 65, 9 and 3 questions)
+    date: 2026-11-28
+    questions:
+      w0guu2pf-meaning-en: 326add6d
+      w0guu2pf-meaning-fa: 225ea91d
+      w0guu2pf-meaning-de: 61062acf
+      w0guu2pf-word-en: 4abe5d50
+      w0guu2pf-word-fa: "44640e48"
+      w0guu2pf-word-de: e3a74de2
+      w0x4p2ph-meaning-en: "81e30270"
+      w0x4p2ph-meaning-fa: a6f44184
+      w0x4p2ph-meaning-de: b4e75e0f
+      w0x4p2ph-word-en: fad1c1a1
+      w0x4p2ph-word-fa: a1786c7f
+      w0x4p2ph-word-de: 495b005d
+      w1d1stk0-meaning-en: f833a349
+      w1d1stk0-meaning-fa: bcc4f430
+      w1d1stk0-meaning-de: 8a7e8914
+      w1d1stk0-word-en: 640d6fc9
+      w1d1stk0-word-fa: e985346f
+      w1d1stk0-word-de: a7a824c5
+      w0kf7v1q-meaning-en: 76ecac76
+      w0kf7v1q-meaning-fa: f8faaace
+      w0kf7v1q-meaning-de: f648d781
+      w0kf7v1q-word-en: da828f60
+      w0kf7v1q-word-fa: "49619685"
+      w0kf7v1q-word-de: "12086294"
+      w0hkgx2c-meaning-en: 1efcc486
+      w0hkgx2c-meaning-fa: "74757702"
+      w0hkgx2c-meaning-de: 624b6ac3
+      w0hkgx2c-word-en: be40c5f1
+      w0hkgx2c-word-fa: e8caa93c
+      w0hkgx2c-word-de: 814a4def
+      w1a4jlhb-meaning-en: 94d8cfa7
+      w1a4jlhb-meaning-fa: 5c5f2692
+      w1a4jlhb-meaning-de: 04d491ff
+      w1a4jlhb-word-en: 0b65bd31
+      w1a4jlhb-word-fa: 370ccd69
+      w1a4jlhb-word-de: 6f007deb
+      w0pivfd8-meaning-en: e11ed253
+      w0pivfd8-meaning-fa: 4bde3f67
+      w0pivfd8-meaning-de: 6b5dd0fe
+      w0pivfd8-word-en: f9434dd6
+      w0pivfd8-word-fa: b5699457
+      w0pivfd8-word-de: 7eac3d60
+      w1o0ozif-meaning-en: 32e355cc
+      w1o0ozif-meaning-fa: 3d358888
+      w1o0ozif-meaning-de: b5ef7bd8
+      w1o0ozif-word-en: 8d627907
+      w1o0ozif-word-fa: 8446e9d3
+      w1o0ozif-word-de: 7da8ea84
+      w1hog3ra-meaning-en: e1e7ffc3
+      w1hog3ra-meaning-fa: bc1b6911
+      w1hog3ra-meaning-de: 8cd74fdd
+      w1hog3ra-word-en: b8e54eb1
+      w1hog3ra-word-fa: 53db9ea0
+      w1hog3ra-word-de: 44d01b73
+      w02cwd7z-meaning-en: "96827828"
+      w02cwd7z-meaning-fa: 8280298f
+      w02cwd7z-meaning-de: 45813fb8
+      w02cwd7z-word-en: "97592942"
+      w02cwd7z-word-fa: d13cb616
+      w02cwd7z-word-de: fac6b8e6
+      w17xlqik-meaning-en: f51a544e
+      w17xlqik-meaning-fa: 1d68fcb9
+      w17xlqik-meaning-de: f441d21e
+      w17xlqik-word-en: 113ffb53
+      w17xlqik-word-fa: 33b2f9d6
+      w17xlqik-word-de: d4b46241
+      w1lqfvwx-meaning-en: 6a720fdc
+      w1lqfvwx-meaning-fa: 8c769569
+      w1lqfvwx-meaning-de: 2bf18a4c
+      w1lqfvwx-word-en: 3a3d6e3a
+      w1lqfvwx-word-fa: 2d3d8308
+      w1lqfvwx-word-de: f8d067ba
+      w01ijpah-meaning-en: 6d54c615
+      w01ijpah-meaning-fa: ccdee050
+      w01ijpah-meaning-de: b877759a
+      w01ijpah-word-en: 5f72123c
+      w01ijpah-word-fa: "16260092"
+      w01ijpah-word-de: 0ab6ad2d
+      w1mctm54-meaning-en: dddefc1c
+      w1mctm54-meaning-fa: 4692920e
+      w1mctm54-meaning-de: 357f0bf1
+      w1mctm54-word-en: 6bda00ed
+      w1mctm54-word-fa: bb689e49
+      w1mctm54-word-de: 7294ff58
+      w0mln3nd-meaning-en: 22f4c101
+      w0mln3nd-meaning-fa: 62e0c27c
+      w0mln3nd-meaning-de: 38e6d2b9
+      w0mln3nd-word-en: 23d24a7c
+      w0mln3nd-word-fa: "29000701"
+      w0mln3nd-word-de: 6b6bfcee
+      w09a6hyu-meaning-en: 5440293c
+      w09a6hyu-meaning-fa: 44750c73
+      w09a6hyu-meaning-de: c6e1141f
+      w09a6hyu-word-en: 2bbeace2
+      w09a6hyu-word-fa: e7078954
+      w09a6hyu-word-de: c53be58d
+      w1ebbfne-meaning-en: 6fef626a
+      w1ebbfne-meaning-fa: c5566c42
+      w1ebbfne-meaning-de: 20f4570e
+      w1ebbfne-word-en: faedc522
+      w1ebbfne-word-fa: 235d5b70
+      w1ebbfne-word-de: 71dab94b
+      w1y7acd4-meaning-en: "37613852"
+      w1y7acd4-meaning-fa: e04e234e
+      w1y7acd4-meaning-de: bd7f4844
+      w1y7acd4-word-en: 3dff209c
+      w1y7acd4-word-fa: afaaaf17
+      w1y7acd4-word-de: db7b547b
+      w09fm9cl-meaning-en: d75227fd
+      w09fm9cl-meaning-fa: 2dc4e294
+      w09fm9cl-meaning-de: 4e07c104
+      w09fm9cl-word-en: 1b6a9123
+      w09fm9cl-word-fa: b7bff3e6
+      w09fm9cl-word-de: 2bcbc3a6
+      w1y4r7a6-meaning-en: 385a9bcd
+      w1y4r7a6-meaning-fa: 5e678e81
+      w1y4r7a6-meaning-de: 3af1858a
+      w1y4r7a6-word-en: 401a6e82
+      w1y4r7a6-word-fa: 53e4c76a
+      w1y4r7a6-word-de: 857ecbbb
+      w0nxh11k-meaning-en: a0ab2b0a
+      w0nxh11k-meaning-fa: 57eea7cf
+      w0nxh11k-meaning-de: 00b8d5cd
+      w0nxh11k-word-en: 92411cd5
+      w0nxh11k-word-fa: ecd4cb62
+      w0nxh11k-word-de: 89fccd95
+      w1f8sssq-meaning-en: f1b83bf8
+      w1f8sssq-meaning-fa: af96a6bc
+      w1f8sssq-meaning-de: f126e7fc
+      w1f8sssq-word-en: 2089b51c
+      w1f8sssq-word-fa: 5d25a728
+      w1f8sssq-word-de: 51a9bed5
+      w1o70umu-meaning-en: d57c2bdb
+      w1o70umu-meaning-fa: d79965c7
+      w1o70umu-meaning-de: 8490d387
+      w1o70umu-word-en: 52f6cd29
+      w1o70umu-word-fa: c7ecf032
+      w1o70umu-word-de: 4e7da274
+      w0af3wiw-meaning-en: 8d64340a
+      w0af3wiw-meaning-fa: edd0f6d5
+      w0af3wiw-meaning-de: b87d1882
+      w0af3wiw-word-en: edaa6d94
+      w0af3wiw-word-fa: 900f8354
+      w0af3wiw-word-de: 07d4ad27
+      w0tdnk7l-meaning-en: 84c527e8
+      w0tdnk7l-meaning-fa: d58dba09
+      w0tdnk7l-meaning-de: 0ca33c78
+      w0tdnk7l-word-en: 288bffa2
+      w0tdnk7l-word-fa: 44f67f2d
+      w0tdnk7l-word-de: 201f5d66
+      w1sx7dm2-meaning-en: cdf56cf2
+      w1sx7dm2-meaning-fa: 7ac893ee
+      w1sx7dm2-meaning-de: a03ffa49
+      w1sx7dm2-word-en: 8904d046
+      w1sx7dm2-word-fa: f13385eb
+      w1sx7dm2-word-de: 113c8c05

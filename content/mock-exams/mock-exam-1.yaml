@@ -1,8 +1,971 @@
-# Original mock exam 1, in the Goethe B1 format. Not written yet: the format is in content/README.md, "Mock exams".
+# Original mock exam 1, in the Goethe B1 format: content/README.md, "Mock exams".
+# Its themes: housing and the neighbourhood; travel and transport. Every text and task is original,
+# written for this project; none is copied or reworked from an official set or a book.
 id: mock-exam-1
 order: 1
-status: coming-soon
+status: published
 title:
   en: Mock exam 1
   fa: امتحان آزمایشی ۱
   de: Übungsprüfung 1
+
+lesen:
+  # Teil 1: one personal text, six statements, Richtig or Falsch.
+  - texts:
+      - id: a
+        title: Mein neues Zuhause
+        body: |
+          Lieber Lukas,
+
+          entschuldige, dass ich mich so lange nicht gemeldet habe. Die letzten Wochen waren ziemlich chaotisch, denn ich bin Anfang März umgezogen. Du weißt ja, dass ich in meiner alten WG nicht mehr glücklich war: Wir waren zu fünft, die Küche war nie sauber, und im Winter ist die Miete schon wieder gestiegen.
+
+          Jetzt wohne ich bei Frau Albers, einer Dame von 82 Jahren. Das klingt vielleicht komisch, aber dafür gibt es an der Uni ein Programm, das „Wohnen für Hilfe“ heißt. Ältere Menschen, die allein in einer großen Wohnung leben, vermieten ein Zimmer an Studenten. Statt Miete zu zahlen, hilft man im Haushalt, und zwar für jeden Quadratmeter eine Stunde im Monat. Mein Zimmer hat 16 Quadratmeter, also helfe ich 16 Stunden im Monat. Nur Strom und Wasser bezahle ich selbst.
+
+          Was ich mache? Ich trage die Getränkekisten in den dritten Stock, weil es im Haus keinen Aufzug gibt, ich kaufe zweimal pro Woche ein und bringe den Müll runter. Putzen muss ich nicht, dafür kommt einmal pro Woche eine Firma. Am Anfang hatte ich Angst, dass Frau Albers mir dauernd sagt, was ich tun soll. Aber das Gegenteil ist der Fall: Sie ist sehr selbstständig und will vieles noch allein machen.
+
+          Auch das Viertel gefällt mir. Früher habe ich am Stadtrand gewohnt und bin jeden Tag 40 Minuten mit dem Bus zur Uni gefahren. Jetzt brauche ich mit dem Fahrrad nur zehn Minuten. Unten im Haus ist eine Bäckerei, und gegenüber liegt ein kleiner Park, in dem ich morgens jogge.
+
+          Eine Sache ist allerdings schwierig: Frau Albers geht sehr früh schlafen, und ab zehn Uhr muss es in der Wohnung ruhig sein. Freunde zum Kochen oder zu einem Filmabend einladen kann ich deshalb nicht. Wir treffen uns jetzt meistens bei Jana.
+
+          Am Sonntag hat Frau Albers Geburtstag, und ihre ganze Familie kommt zu Besuch. Sie hat mich gefragt, ob ich einen Kuchen backen kann. Ich habe natürlich Ja gesagt, obwohl ich noch nie einen gebacken habe! Hast du vielleicht ein einfaches Rezept für mich? Deine Mutter macht doch diesen tollen Apfelkuchen.
+
+          Viele Grüße
+          dein Tarek
+    items:
+      - id: i1
+        type: richtig-falsch
+        prompt: In seiner alten Wohnung hat Tarek mit mehreren Leuten zusammengewohnt.
+        answer: true
+        explanation:
+          en: "His old shared flat (*WG*) had five people in it: *Wir waren zu fünft*."
+          fa: "در خانهٔ اشتراکی قبلی (*WG*) پنج نفر زندگی می‌کردند: *Wir waren zu fünft*."
+          de: "In seiner alten WG haben fünf Leute gewohnt: *Wir waren zu fünft*."
+      - id: i2
+        type: richtig-falsch
+        prompt: Wie viele Stunden Tarek hilft, hängt von der Größe seines Zimmers ab.
+        answer: true
+        explanation:
+          en: "One hour of help a month for each square metre: his room of 16 square metres means 16 hours."
+          fa: "برای هر متر مربع، یک ساعت کمک در ماه: اتاق ۱۶ متری او یعنی ۱۶ ساعت کمک."
+          de: "*Für jeden Quadratmeter eine Stunde im Monat*: Sein Zimmer hat 16 Quadratmeter, also hilft er 16 Stunden."
+      - id: i3
+        type: richtig-falsch
+        prompt: Tarek muss auch die Wohnung von Frau Albers putzen.
+        answer: false
+        explanation:
+          en: "*Putzen muss ich nicht*: he does not clean; a company comes once a week for that."
+          fa: "*Putzen muss ich nicht*، یعنی نظافت کار او نیست؛ هفته‌ای یک بار یک شرکت برای نظافت می‌آید."
+          de: "Er schreibt: *Putzen muss ich nicht.* Dafür kommt einmal pro Woche eine Firma."
+      - id: i4
+        type: richtig-falsch
+        prompt: Frau Albers möchte, dass Tarek ihr bei allem hilft.
+        answer: false
+        explanation:
+          en: "*Das Gegenteil ist der Fall*: she is very independent and still wants to do a lot on her own."
+          fa: "*Das Gegenteil ist der Fall*، یعنی برعکس است: او بسیار مستقل است و هنوز می‌خواهد بیشتر کارها را خودش انجام دهد."
+          de: "*Das Gegenteil ist der Fall*: Sie ist sehr selbstständig und will vieles noch allein machen."
+      - id: i5
+        type: richtig-falsch
+        prompt: Tarek ist jetzt schneller an der Uni als früher.
+        answer: true
+        explanation:
+          en: "Before, the bus took 40 minutes; now the bicycle takes only ten."
+          fa: "قبلاً با اتوبوس ۴۰ دقیقه در راه بود؛ حالا با دوچرخه فقط ده دقیقه."
+          de: "Früher ist er 40 Minuten mit dem Bus gefahren, jetzt braucht er mit dem Fahrrad nur zehn Minuten."
+      - id: i6
+        type: richtig-falsch
+        prompt: Abends kann Tarek seine Freunde zum Kochen einladen.
+        answer: false
+        explanation:
+          en: "From ten o'clock the flat must be quiet, so he cannot invite friends; they now meet at Jana's."
+          fa: "از ساعت ده شب خانه باید ساکت باشد، پس نمی‌تواند دوستانش را دعوت کند؛ آن‌ها حالا بیشتر خانهٔ *Jana* جمع می‌شوند."
+          de: "Ab zehn Uhr muss es ruhig sein. Er kann keine Freunde einladen; sie treffen sich bei Jana."
+
+  # Teil 2: two press texts, three questions on each; the first is on what the text is about.
+  - texts:
+      - id: a
+        title: Mit dem Nachtzug nach Wien
+        body: |
+          Hamburg. Wer abends in Hamburg in den Zug steigt, kann ab Dezember am nächsten Morgen in Wien frühstücken. Die Bahngesellschaft NordExpress bietet dann dreimal pro Woche eine neue Nachtverbindung zwischen den beiden Städten an. Der Zug fährt um 20.15 Uhr ab und kommt um 9.30 Uhr in Wien an.
+
+          Die Wagen sind ganz neu. Neben normalen Sitzplätzen gibt es kleine Kabinen für eine oder zwei Personen, jede mit eigener Dusche und Toilette. Familien können außerdem ein Abteil mit sechs Liegen buchen. Das Frühstück ist im Preis enthalten.
+
+          Schon in der ersten Woche hat das Unternehmen mehr als 5000 Fahrkarten verkauft, vor allem an junge Leute und an Familien mit Kindern. „Viele Menschen wollen heute bewusst nicht mehr fliegen“, sagt Sprecherin Petra Lindner. „Und im Zug verliert man keine Zeit: Man schläft und ist am Morgen schon da.“
+
+          Kritik gibt es trotzdem. Ein Platz in einer Kabine kostet ab 129 Euro und ist damit oft teurer als ein Flug. Verbraucherschützer fordern deshalb niedrigere Preise für Familien. NordExpress verspricht, dass Kinder unter sechs Jahren ab dem Frühjahr kostenlos mitfahren.
+      - id: b
+        title: Große Wohnung gegen kleine Wohnung
+        body: |
+          Kassel. Viele ältere Menschen wohnen allein in einer großen Wohnung, seit ihre Kinder ausgezogen sind. Gleichzeitig suchen junge Familien oft jahrelang nach mehr Platz. Die städtische Wohnungsgesellschaft möchte beiden helfen: Seit Januar können ihre Mieterinnen und Mieter ihre Wohnungen tauschen.
+
+          Das Besondere daran: Beide zahlen nach dem Tausch die gleiche Miete pro Quadratmeter wie vorher. Wer in eine kleinere Wohnung zieht, zahlt also insgesamt weniger. Außerdem bezahlt die Gesellschaft die Umzugsfirma, bis zu 2000 Euro.
+
+          Bisher haben sich etwa 300 Haushalte auf der Internetseite angemeldet, getauscht haben aber erst 25. „Viele ältere Menschen möchten ihr Viertel nicht verlassen, weil dort ihre Freunde und ihr Hausarzt sind“, erklärt Projektleiter Markus Heine. Deshalb sucht die Gesellschaft jetzt vor allem Tauschpartner, die in derselben Straße oder ganz in der Nähe wohnen.
+
+          Die 74-jährige Ingrid Becker hat schon getauscht. Vierzig Jahre lang hat sie in einer Vierzimmerwohnung im dritten Stock gelebt. Jetzt wohnt sie zwei Häuser weiter in zwei Zimmern, und das Haus hat einen Aufzug. „Die vielen Treppen waren mir zu anstrengend geworden“, sagt sie. In ihrer alten Wohnung lebt jetzt eine Familie mit drei Kindern.
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: In dem Text geht es um …
+        options:
+          - billigere Flüge nach Österreich.
+          - eine neue Zugverbindung in der Nacht.
+          - Probleme mit alten Schlafwagen.
+        answer: eine neue Zugverbindung in der Nacht.
+        explanation:
+          en: "The text is about the new night train of NordExpress from Hamburg to Vienna."
+          fa: "متن دربارهٔ قطار شبانهٔ تازهٔ *NordExpress* از هامبورگ به وین است."
+          de: "Es geht um die neue Nachtverbindung von Hamburg nach Wien."
+      - id: i2
+        type: multiple-choice
+        prompt: Die Kabinen im neuen Zug …
+        options:
+          - haben ein eigenes kleines Bad.
+          - sind nur für Familien gedacht.
+          - sind billiger als ein Flug.
+        answer: haben ein eigenes kleines Bad.
+        explanation:
+          en: "Each cabin has *eigene Dusche und Toilette*: its own shower and toilet. It is often dearer than a flight."
+          fa: "هر کابین *eigene Dusche und Toilette*، یعنی دوش و توالت جداگانه دارد. قیمتش اغلب از پرواز بیشتر است."
+          de: "Jede Kabine hat *eigene Dusche und Toilette*. Sie ist oft teurer als ein Flug."
+      - id: i3
+        type: multiple-choice
+        prompt: Was verspricht NordExpress für das Frühjahr?
+        options:
+          - Der Zug fährt dann jeden Tag.
+          - Das Frühstück kostet dann extra.
+          - Kleine Kinder fahren dann kostenlos.
+        answer: Kleine Kinder fahren dann kostenlos.
+        explanation:
+          en: "From spring, children under six travel free (*kostenlos*)."
+          fa: "از بهار، کودکان زیر شش سال رایگان (*kostenlos*) سفر می‌کنند."
+          de: "Ab dem Frühjahr fahren Kinder unter sechs Jahren *kostenlos* mit."
+      - id: i4
+        type: multiple-choice
+        prompt: In dem Text geht es um …
+        options:
+          - den Bau von neuen Wohnungen.
+          - höhere Mieten in der Stadt.
+          - ein Angebot zum Tausch von Wohnungen.
+        answer: ein Angebot zum Tausch von Wohnungen.
+        explanation:
+          en: "Tenants of the city's housing company can now swap flats (*Wohnungen tauschen*)."
+          fa: "مستأجران شرکت مسکن شهر حالا می‌توانند خانه‌هایشان را با هم عوض کنند (*Wohnungen tauschen*)."
+          de: "Die Mieter der städtischen Gesellschaft können jetzt ihre *Wohnungen tauschen*."
+      - id: i5
+        type: multiple-choice
+        prompt: Warum haben bisher nur wenige Haushalte getauscht?
+        options:
+          - Viele möchten in ihrem Viertel bleiben.
+          - Der Umzug ist für viele zu teuer.
+          - Kaum jemand kennt das Angebot.
+        answer: Viele möchten in ihrem Viertel bleiben.
+        explanation:
+          en: "Many older people do not want to leave their district, where their friends and doctor are. The company pays the move, and 300 households have signed up."
+          fa: "بسیاری از سالمندان نمی‌خواهند محله‌شان را ترک کنند، چون دوستان و پزشکشان آن‌جا هستند. هزینهٔ اسباب‌کشی را شرکت می‌دهد و ۳۰۰ خانوار هم ثبت‌نام کرده‌اند."
+          de: "Viele ältere Menschen möchten *ihr Viertel nicht verlassen*. Den Umzug bezahlt die Gesellschaft, und 300 Haushalte haben sich angemeldet."
+      - id: i6
+        type: multiple-choice
+        prompt: Frau Becker …
+        options:
+          - lebt jetzt mit einer Familie zusammen.
+          - wohnt jetzt ganz in der Nähe ihrer alten Wohnung.
+          - hat jetzt mehr Zimmer als vorher.
+        answer: wohnt jetzt ganz in der Nähe ihrer alten Wohnung.
+        explanation:
+          en: "She now lives *zwei Häuser weiter*: two houses along from her old flat, in two rooms instead of four."
+          fa: "او حالا *zwei Häuser weiter*، یعنی دو خانه آن‌طرف‌تر از خانهٔ قبلی‌اش، در دو اتاق به جای چهار اتاق زندگی می‌کند."
+          de: "Sie wohnt jetzt *zwei Häuser weiter*, in zwei statt vier Zimmern."
+
+  # Teil 3: ten advertisements, seven situations; one situation has no advertisement (0).
+  - texts:
+      - id: a
+        title: Wohnen auf Zeit
+        body: |
+          Sie kommen für ein Praktikum, ein Projekt oder einen Sprachkurs nach Hamburg? Wir vermitteln möblierte Zimmer und kleine Apartments für eine Woche bis sechs Monate. Bettwäsche, Internet und eine Küche sind immer dabei. Rufen Sie uns an oder besuchen Sie unsere Internetseite.
+      - id: b
+        title: Mobil am Bahnhof – Autovermietung
+        body: |
+          Ob Kleinwagen oder Bus mit neun Sitzen: Bei uns mieten Sie Ihr Auto direkt am Hauptbahnhof, schon ab 39 Euro pro Tag. Am Wochenende sind alle Preise 15 % günstiger. Bitte bringen Sie Ihren Führerschein und eine Kreditkarte mit.
+      - id: c
+        title: Tiefgarage Lessingstraße
+        body: |
+          Stellplätze frei! In unserer neuen Tiefgarage vermieten wir feste Plätze für Autos und Motorräder, ab 65 Euro im Monat. Die Garage ist rund um die Uhr geöffnet und wird mit Kameras überwacht.
+      - id: d
+        title: Stadtrad-Touren
+        body: |
+          Entdecken Sie die Stadt vom Sattel aus! Jeden Samstag und Sonntag um 10 Uhr starten unsere Radtouren mit Stadtführer am Rathausplatz: drei Stunden durch die Altstadt und am Fluss entlang, mit vielen Geschichten. Kein eigenes Rad? Kein Problem, Sie können bei uns eins leihen.
+      - id: e
+        title: Platz da! – Lagerräume
+        body: |
+          Zu viele Kartons im Flur, kein Platz im Keller? Bei uns mieten Sie trockene und saubere Lagerräume für Möbel und alles andere, schon ab einem Monat. Sie bringen Ihre Sachen, wir geben Ihnen den Schlüssel.
+      - id: f
+        title: Sonnenschein-Reisen
+        body: |
+          Fünf Tage Ostsee mit dem Bus: Abfahrt jeden Montag am Busbahnhof, Hotel mit Frühstück direkt am Strand, ein Ausflug nach Rügen ist im Preis enthalten. Besonders beliebt bei unseren älteren Gästen: Auf Wunsch holen wir Sie zu Hause ab.
+      - id: g
+        title: Fahrradwerkstatt Speiche
+        body: |
+          Platten, kaputte Bremse, das Licht geht nicht? Unsere Mechaniker reparieren alle Fahrräder und E-Bikes, meistens noch am selben Tag. Sie brauchen keinen Termin. Montag bis Freitag 9 bis 18 Uhr, Samstag 10 bis 14 Uhr.
+      - id: h
+        title: Umzüge Krause
+        body: |
+          Sie ziehen um? Wir packen, tragen und fahren, in der Stadt und in ganz Deutschland. Auf Wunsch bauen wir Ihre Möbel in der neuen Wohnung auch wieder auf. Nach einem Besuch bei Ihnen bekommen Sie ein kostenloses Angebot.
+      - id: i
+        title: Studentenwohnheim Campus Nord
+        body: |
+          Günstige Einzelzimmer für Studierende aller Hochschulen, ab 290 Euro im Monat mit Nebenkosten. Der Mietvertrag gilt mindestens für zwei Semester. Bitte bewerben Sie sich mit Ihrer Studienbescheinigung.
+      - id: j
+        title: Fahr mit!
+        body: |
+          Allein im Auto ist es teuer und langweilig. Auf unserer Internetseite finden Fahrer und Mitfahrer zueinander: Sie teilen sich die Benzinkosten und kommen günstig von Stadt zu Stadt. Jeden Tag gibt es bei uns über 2000 Fahrten in ganz Deutschland.
+    items:
+      - id: i1
+        type: which-text
+        prompt: Sie möchten am Wochenende mit einer Gruppe und einem Führer die Stadt mit dem Fahrrad kennenlernen.
+        answer: d
+        explanation:
+          en: "Ad d offers guided bike tours of the town every Saturday and Sunday."
+          fa: "آگهی *d* هر شنبه و یکشنبه گشت دوچرخه‌سواری با راهنما در شهر برگزار می‌کند."
+          de: "Anzeige d: Radtouren mit Stadtführer, jeden Samstag und Sonntag."
+      - id: i2
+        type: which-text
+        prompt: Eine Freundin zieht nach Köln und sucht jemanden, der ihre Möbel dorthin bringt.
+        answer: h
+        explanation:
+          en: "Ad h is a removal firm that moves furniture within the town and all over Germany."
+          fa: "آگهی *h* یک شرکت باربری است که وسایل را در شهر و در سراسر آلمان جابه‌جا می‌کند."
+          de: "Anzeige h: Die Umzugsfirma fährt in ganz Deutschland. (Bei e muss man die Sachen selbst bringen.)"
+      - id: i3
+        type: which-text
+        prompt: Sie machen ab nächstem Monat ein Praktikum von acht Wochen in Hamburg und brauchen ein Zimmer mit Möbeln.
+        answer: a
+        explanation:
+          en: "Ad a rents furnished rooms in Hamburg for one week to six months. The hall of residence (i) wants students and two semesters."
+          fa: "آگهی *a* در هامبورگ اتاق مبله برای یک هفته تا شش ماه اجاره می‌دهد. خوابگاه (*i*) فقط دانشجو و حداقل دو ترم می‌پذیرد."
+          de: "Anzeige a: möblierte Zimmer in Hamburg für eine Woche bis sechs Monate. Das Wohnheim (i) ist nur für Studierende und mindestens zwei Semester."
+      - id: i4
+        type: which-text
+        prompt: Ein Freund möchte in einem Kurs lernen, wie er sein Fahrrad selbst reparieren kann.
+        answer: "0"
+        explanation:
+          en: "No ad offers a course. The workshop (g) repairs bikes for you; it does not teach you."
+          fa: "هیچ آگهی‌ای دوره‌ای برگزار نمی‌کند. تعمیرگاه (*g*) دوچرخه را برایتان تعمیر می‌کند، ولی تعمیر کردن را یاد نمی‌دهد."
+          de: "Keine Anzeige bietet einen Kurs an. Die Werkstatt (g) repariert das Fahrrad, aber sie zeigt nicht, wie man es selbst macht."
+      - id: i5
+        type: which-text
+        prompt: Ihr Kollege hat kein Auto. Er möchte am Freitag günstig bei jemandem nach München mitfahren.
+        answer: j
+        explanation:
+          en: "On the site in ad j, drivers and passengers find each other and share the cost of petrol."
+          fa: "در وب‌سایت آگهی *j* راننده‌ها و مسافرها یکدیگر را پیدا می‌کنند و هزینهٔ بنزین را با هم تقسیم می‌کنند."
+          de: "Anzeige j: Fahrer und Mitfahrer finden sich und teilen die Benzinkosten."
+      - id: i6
+        type: which-text
+        prompt: Ihre Eltern möchten eine Reise ans Meer machen, aber nicht selbst Auto fahren.
+        answer: f
+        explanation:
+          en: "Ad f is a coach trip of five days to the Baltic Sea (*Ostsee*), with a pick-up at home if wanted."
+          fa: "آگهی *f* سفری پنج‌روزه با اتوبوس به دریای بالتیک (*Ostsee*) است و در صورت تمایل مسافران را از خانه سوار می‌کند."
+          de: "Anzeige f: fünf Tage mit dem Bus an die *Ostsee*, auf Wunsch mit Abholung zu Hause."
+      - id: i7
+        type: which-text
+        prompt: Sie haben ein Auto, aber in Ihrer Straße gibt es nie einen freien Parkplatz. Sie möchten einen festen Platz mieten.
+        answer: c
+        explanation:
+          en: "Ad c rents fixed parking spaces (*feste Plätze*) in an underground car park by the month."
+          fa: "آگهی *c* جای پارک ثابت (*feste Plätze*) در یک پارکینگ زیرزمینی را ماهانه اجاره می‌دهد."
+          de: "Anzeige c: Die Tiefgarage vermietet *feste Plätze* für Autos, ab 65 Euro im Monat."
+
+  # Teil 4: seven comments on one question; is the writer for it?
+  - texts:
+      - id: a
+        title: Henrik
+        body: |
+          Ich fahre jeden Tag mit dem Auto zur Arbeit, weil die Monatskarte fast so viel kostet wie das Benzin. Wenn Busse und Bahnen nichts mehr kosten, lasse ich das Auto sofort stehen. Für die Luft in unserer Stadt wäre das ein großer Gewinn.
+      - id: b
+        title: Marlene
+        body: |
+          Wer soll das bezahlen? Am Ende zahlen wir alle höhere Steuern. Außerdem sind die Busse bei uns schon heute morgens so voll, dass man oft nicht mehr einsteigen kann. Zuerst brauchen wir mehr Busse und mehr Fahrer, keine Gratisfahrten.
+      - id: c
+        title: Bärbel
+        body: |
+          Ich wohne auf dem Dorf. Hier fährt der Bus zweimal am Tag, am Wochenende gar nicht. Was nützt mir ein kostenloser Bus, der nie kommt? Das Geld sollte man lieber in bessere Verbindungen auf dem Land stecken.
+      - id: d
+        title: Yusuf
+        body: |
+          Ich bin Student und habe wenig Geld. Für Leute wie mich wäre das eine große Hilfe, denn dann könnte ich auch am Wochenende meine Familie besuchen. In Luxemburg fährt man schon seit Jahren gratis, und es funktioniert.
+      - id: e
+        title: Tobias
+        body: |
+          Am Anfang war ich skeptisch. Ich dachte, dass dann nur Leute im Bus sitzen, die sonst zu Fuß gehen oder Rad fahren. Inzwischen habe ich meine Meinung geändert: Nur wenn die Fahrt gar nichts kostet, steigen genug Autofahrer um. Deshalb bin ich dafür.
+      - id: f
+        title: Claudia
+        body: |
+          Günstige Fahrkarten finde ich wichtig, zum Beispiel für Kinder und Rentner. Aber ganz kostenlos? Was nichts kostet, ist den Leuten oft auch nichts wert. Ich fürchte, dass in den Bahnen dann noch mehr kaputt gemacht wird.
+      - id: g
+        title: Ole
+        body: |
+          In unserer Stadt ist der Bus seit einem Jahr am Samstag gratis. Seitdem ist die Innenstadt am Wochenende viel voller, und die Geschäfte freuen sich. Warum also nicht an allen Tagen?
+    items:
+      - id: i1
+        type: ja-nein
+        prompt: Ist Henrik für kostenlose Busse und Bahnen?
+        answer: true
+        explanation:
+          en: "If buses and trains were free, he would leave his car at home at once."
+          fa: "اگر اتوبوس و قطار رایگان باشد، او فوراً ماشینش را کنار می‌گذارد."
+          de: "Wenn Busse und Bahnen nichts kosten, *lässt er das Auto sofort stehen*."
+      - id: i2
+        type: ja-nein
+        prompt: Ist Marlene für kostenlose Busse und Bahnen?
+        answer: false
+        explanation:
+          en: "She fears higher taxes and wants more buses and drivers first, *keine Gratisfahrten*."
+          fa: "او از بالا رفتن مالیات‌ها نگران است و می‌خواهد اول اتوبوس و راننده بیشتر شود، نه *Gratisfahrten*."
+          de: "Sie will zuerst mehr Busse und Fahrer, *keine Gratisfahrten*."
+      - id: i3
+        type: ja-nein
+        prompt: Ist Bärbel für kostenlose Busse und Bahnen?
+        answer: false
+        explanation:
+          en: "A free bus that hardly comes is no use to her; the money should go into better connections in the country."
+          fa: "اتوبوس رایگانی که تقریباً نمی‌آید به کارش نمی‌آید؛ به نظر او این پول باید صرف ارتباط بهتر در روستاها شود."
+          de: "*Was nützt mir ein kostenloser Bus, der nie kommt?* Sie will lieber bessere Verbindungen auf dem Land."
+      - id: i4
+        type: ja-nein
+        prompt: Ist Yusuf für kostenlose Busse und Bahnen?
+        answer: true
+        explanation:
+          en: "For students like him it would be *eine große Hilfe*, and it works in Luxembourg."
+          fa: "برای دانشجویانی مثل او این کار *eine große Hilfe*، یعنی کمک بزرگی است، و در لوکزامبورگ هم جواب داده است."
+          de: "Für ihn wäre das *eine große Hilfe*, und in Luxemburg funktioniert es."
+      - id: i5
+        type: ja-nein
+        prompt: Ist Tobias für kostenlose Busse und Bahnen?
+        answer: true
+        explanation:
+          en: "He was sceptical at first but changed his mind: *Deshalb bin ich dafür*."
+          fa: "او اول تردید داشت، ولی نظرش عوض شد: *Deshalb bin ich dafür*."
+          de: "Er hat seine Meinung geändert: *Deshalb bin ich dafür.*"
+      - id: i6
+        type: ja-nein
+        prompt: Ist Claudia für kostenlose Busse und Bahnen?
+        answer: false
+        explanation:
+          en: "She wants cheap tickets, not free ones: what costs nothing is worth nothing to people."
+          fa: "او بلیت ارزان می‌خواهد، نه رایگان: به نظرش چیزی که پولی ندارد برای مردم ارزشی هم ندارد."
+          de: "Sie will günstige Fahrkarten, aber *nicht ganz kostenlos*: Was nichts kostet, ist nichts wert."
+      - id: i7
+        type: ja-nein
+        prompt: Ist Ole für kostenlose Busse und Bahnen?
+        answer: true
+        explanation:
+          en: "The free Saturday bus has been good for the town centre: *Warum also nicht an allen Tagen?*"
+          fa: "اتوبوس رایگانِ روز شنبه برای مرکز شهر خوب بوده است: *Warum also nicht an allen Tagen?*"
+          de: "Der Gratisbus am Samstag hat der Innenstadt geholfen. *Warum also nicht an allen Tagen?*"
+
+  # Teil 5: one set of rules, four questions.
+  - texts:
+      - id: a
+        title: Hausordnung der Wohnanlage Lindenhof
+        body: |
+          1. Ruhe im Haus
+          Von 22 bis 7 Uhr und sonntags den ganzen Tag gilt die Ruhezeit. Dann sind laute Arbeiten wie Bohren oder Staubsaugen nicht erlaubt. Stellen Sie Musik und Fernseher immer so leise, dass Ihre Nachbarn nicht gestört werden. Wenn Sie eine Feier planen, informieren Sie Ihre Nachbarn bitte mindestens drei Tage vorher mit einem Zettel am Hauseingang.
+
+          2. Treppenhaus und Keller
+          Das Treppenhaus ist ein Fluchtweg und muss frei bleiben. Schuhe, Kinderwagen und Fahrräder dürfen dort nicht stehen. Kinderwagen können Sie im Raum neben dem Hauseingang abstellen, Fahrräder im Fahrradkeller. Das Treppenhaus wird jede Woche von einer Firma geputzt; die Kosten sind in den Nebenkosten enthalten.
+
+          3. Müll
+          Bitte trennen Sie Ihren Müll: Für Papier, Glas, Verpackungen und Restmüll stehen eigene Tonnen im Hof. Große Gegenstände wie alte Möbel dürfen nicht neben die Tonnen gestellt werden. Melden Sie sie bei der Stadt an, dann werden sie kostenlos abgeholt.
+
+          4. Balkon
+          Blumenkästen müssen an der Innenseite des Balkons hängen. Grillen ist nur mit einem Elektrogrill erlaubt, Grillen mit Holzkohle ist verboten.
+
+          5. Waschküche
+          Die Waschmaschinen im Keller können Sie von Montag bis Samstag zwischen 8 und 20 Uhr benutzen. Tragen Sie sich dafür vorher in die Liste an der Tür ein.
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: Was müssen Sie tun, wenn Sie eine Party machen möchten?
+        options:
+          - Die Hausverwaltung um Erlaubnis bitten.
+          - Die Nachbarn einige Tage vorher informieren.
+          - Einen Zettel in jeden Briefkasten werfen.
+        answer: Die Nachbarn einige Tage vorher informieren.
+        explanation:
+          en: "Rule 1: tell your neighbours at least three days before, with a note at the front door, not in the letterboxes."
+          fa: "بند ۱: همسایه‌ها را دست‌کم سه روز پیش‌تر با یادداشتی کنار در ورودی خبر کنید، نه در صندوق‌های نامه."
+          de: "Regel 1: die Nachbarn *mindestens drei Tage vorher* informieren, mit einem Zettel am Hauseingang."
+      - id: i2
+        type: multiple-choice
+        prompt: Ihren Kinderwagen stellen Sie …
+        options:
+          - im Raum neben dem Hauseingang ab.
+          - im Treppenhaus ab.
+          - im Keller bei den Waschmaschinen ab.
+        answer: im Raum neben dem Hauseingang ab.
+        explanation:
+          en: "Rule 2: prams must not stand in the stairwell; they go in the room next to the front door."
+          fa: "بند ۲: کالسکهٔ بچه نباید در راه‌پله بماند؛ جای آن اتاق کنار در ورودی است."
+          de: "Regel 2: Kinderwagen dürfen nicht im Treppenhaus stehen, sondern *im Raum neben dem Hauseingang*."
+      - id: i3
+        type: multiple-choice
+        prompt: Ein altes Sofa …
+        options:
+          - stellen Sie im Hof neben die Tonnen.
+          - bringen Sie selbst zur Stadt.
+          - wird nach einer Anmeldung kostenlos abgeholt.
+        answer: wird nach einer Anmeldung kostenlos abgeholt.
+        explanation:
+          en: "Rule 3: old furniture must not go next to the bins; you tell the town, and it is collected free."
+          fa: "بند ۳: مبلمان کهنه را نباید کنار سطل‌ها گذاشت؛ به شهرداری خبر می‌دهید و آن را رایگان می‌برند."
+          de: "Regel 3: Alte Möbel bei der Stadt anmelden, *dann werden sie kostenlos abgeholt*."
+      - id: i4
+        type: multiple-choice
+        prompt: Auf dem Balkon …
+        options:
+          - darf man mit einem Elektrogrill grillen.
+          - darf man überhaupt nicht grillen.
+          - dürfen keine Blumenkästen hängen.
+        answer: darf man mit einem Elektrogrill grillen.
+        explanation:
+          en: "Rule 4: grilling is allowed with an electric grill only; window boxes may hang on the inside."
+          fa: "بند ۴: کباب کردن فقط با کباب‌پز برقی مجاز است؛ گلدان‌ها هم می‌توانند سمت داخل بالکن آویزان باشند."
+          de: "Regel 4: *Grillen ist nur mit einem Elektrogrill erlaubt.* Blumenkästen hängen innen."
+
+hoeren:
+  # Teil 1: five short texts, one speaker each, heard twice; per text a statement, then a question.
+  - texts:
+      - id: a
+        title: Am Bahnhof
+        speakers: [{ name: Ansage, voice: kerstin }]
+        lines:
+          - speaker: Ansage
+            text: Achtung an Gleis vier. Der Regionalexpress nach Rostock, Abfahrt siebzehn Uhr zwölf, fährt heute nicht von Gleis vier, sondern von Gleis neun.
+          - speaker: Ansage
+            text: Wegen einer technischen Störung hat der Zug heute nur drei Wagen. Die erste Klasse fällt deshalb aus. Fahrgäste mit einer Fahrkarte für die erste Klasse können sich in die zweite Klasse setzen.
+      - id: b
+        title: Auf dem Anrufbeantworter
+        speakers: [{ name: Herr Brandt, voice: thorsten }]
+        lines:
+          - speaker: Herr Brandt
+            text: Guten Tag, Frau Yilmaz, hier ist Brandt von der Hausverwaltung. Es geht um die Heizung in Ihrer Wohnung.
+          - speaker: Herr Brandt
+            text: Der Techniker kann leider nicht wie geplant am Mittwoch kommen, weil ein Ersatzteil noch nicht da ist. Er kommt jetzt am Freitagvormittag, zwischen neun und zwölf Uhr.
+          - speaker: Herr Brandt
+            text: Wenn Sie dann nicht zu Hause sind, können Sie den Schlüssel bei Ihrer Nachbarin, Frau Kowalski, lassen. Sie hat schon zugesagt.
+          - speaker: Herr Brandt
+            text: Rufen Sie mich aber bitte bis morgen zurück, damit ich weiß, ob das so klappt. Sie erreichen mich im Büro bis sechzehn Uhr. Vielen Dank!
+      - id: c
+        title: Im Radio
+        speakers: [{ name: Sprecherin, voice: kerstin }]
+        lines:
+          - speaker: Sprecherin
+            text: Und jetzt die Verkehrsmeldungen. Auf der Autobahn sieben von Hannover in Richtung Hamburg ist kurz hinter Soltau nach einem Unfall nur eine Spur frei.
+          - speaker: Sprecherin
+            text: Der Stau ist zurzeit acht Kilometer lang. Rechnen Sie mit einer Stunde mehr Fahrzeit. Wer kann, fährt am besten schon in Soltau von der Autobahn ab und nimmt die Bundesstraße.
+      - id: d
+        title: Auf der Fähre
+        speakers: [{ name: Kapitän, voice: thorsten }]
+        lines:
+          - speaker: Kapitän
+            text: Liebe Fahrgäste, hier spricht Ihr Kapitän. Wegen des starken Windes kommen wir heute etwa vierzig Minuten später auf Helgoland an. Unser Restaurant auf Deck zwei bleibt deshalb länger geöffnet.
+          - speaker: Kapitän
+            text: Und noch eine wichtige Information für die Rückfahrt. Die Fähre fährt heute nicht um sechzehn Uhr zurück, sondern schon um fünfzehn Uhr dreißig. Bitte seien Sie spätestens eine Viertelstunde vor der Abfahrt am Hafen.
+      - id: e
+        title: Eine Nachricht von Lena
+        speakers: [{ name: Lena, voice: kerstin }]
+        lines:
+          - speaker: Lena
+            text: Hallo Jan, hier ist Lena. Du, wegen Samstag. Wir wollten doch mit meinem Auto zu Mias Hochzeit nach Freiburg fahren. Aber das Auto ist seit gestern in der Werkstatt und wird erst nächste Woche fertig.
+          - speaker: Lena
+            text: Ich habe schon nach Zügen geschaut. Es gibt einen um sieben Uhr zehn, da sind wir mittags in Freiburg, und die Trauung ist ja erst um drei.
+          - speaker: Lena
+            text: Wenn wir heute noch buchen, kosten die Fahrkarten zusammen nur hundertzwanzig Euro. Ab morgen wird es teurer. Sag mir also bitte bis heute Abend Bescheid, dann buche ich für uns beide.
+    items:
+      - id: i1
+        type: richtig-falsch
+        prompt: Der Zug nach Rostock fährt heute von einem anderen Gleis ab.
+        answer: true
+        explanation:
+          en: "It leaves *nicht von Gleis vier, sondern von Gleis neun*: from platform nine instead of four."
+          fa: "قطار *nicht von Gleis vier, sondern von Gleis neun*، یعنی به جای سکوی چهار از سکوی نه حرکت می‌کند."
+          de: "Er fährt *nicht von Gleis vier, sondern von Gleis neun*."
+      - id: i2
+        type: multiple-choice
+        prompt: Was gilt heute für Fahrgäste der ersten Klasse?
+        options:
+          - Sie können in der zweiten Klasse sitzen.
+          - Sie müssen einen anderen Zug nehmen.
+          - Sie bekommen ihr Geld zurück.
+        answer: Sie können in der zweiten Klasse sitzen.
+        explanation:
+          en: "There is no first class today; those passengers may sit in second class."
+          fa: "امروز درجهٔ یک وجود ندارد و این مسافران می‌توانند در درجهٔ دو بنشینند."
+          de: "Die erste Klasse fällt aus. Die Fahrgäste *können sich in die zweite Klasse setzen*."
+      - id: i3
+        type: richtig-falsch
+        prompt: Der Techniker kommt wie geplant am Mittwoch.
+        answer: false
+        explanation:
+          en: "He cannot come on Wednesday, because a spare part is missing; he comes on Friday morning."
+          fa: "تکنسین چهارشنبه نمی‌تواند بیاید، چون قطعهٔ یدکی هنوز نرسیده است؛ جمعه صبح می‌آید."
+          de: "Er kann *nicht wie geplant am Mittwoch* kommen. Er kommt am Freitagvormittag."
+      - id: i4
+        type: multiple-choice
+        prompt: Was soll Frau Yilmaz tun?
+        options:
+          - Den Schlüssel ins Büro bringen.
+          - Herrn Brandt zurückrufen.
+          - Den Techniker anrufen.
+        answer: Herrn Brandt zurückrufen.
+        explanation:
+          en: "*Rufen Sie mich bitte bis morgen zurück*: she should call Mr Brandt back by tomorrow. The key can stay with her neighbour."
+          fa: "*Rufen Sie mich bitte bis morgen zurück*، یعنی تا فردا با آقای *Brandt* تماس بگیرد. کلید را هم می‌تواند پیش همسایه بگذارد."
+          de: "Herr Brandt sagt: *Rufen Sie mich bitte bis morgen zurück.* Den Schlüssel kann sie bei der Nachbarin lassen."
+      - id: i5
+        type: richtig-falsch
+        prompt: Auf der Autobahn sieben sind alle Spuren gesperrt.
+        answer: false
+        explanation:
+          en: "After the accident *nur eine Spur frei*: one lane is still open."
+          fa: "پس از تصادف *nur eine Spur frei*، یعنی هنوز یک خط باز است."
+          de: "Nach dem Unfall ist *nur eine Spur frei*, aber sie ist frei."
+      - id: i6
+        type: multiple-choice
+        prompt: Was empfiehlt die Sprecherin?
+        options:
+          - Eine Pause zu machen.
+          - Mit dem Zug weiterzufahren.
+          - In Soltau von der Autobahn abzufahren.
+        answer: In Soltau von der Autobahn abzufahren.
+        explanation:
+          en: "She advises leaving the motorway at Soltau and taking the main road (*Bundesstraße*)."
+          fa: "او توصیه می‌کند در *Soltau* از بزرگراه خارج شوید و از جادهٔ اصلی (*Bundesstraße*) بروید."
+          de: "*Wer kann, fährt schon in Soltau von der Autobahn ab* und nimmt die *Bundesstraße*."
+      - id: i7
+        type: richtig-falsch
+        prompt: Die Fähre kommt heute später auf Helgoland an als geplant.
+        answer: true
+        explanation:
+          en: "Because of the wind, the ferry arrives about forty minutes later."
+          fa: "به خاطر باد شدید، کشتی حدود چهل دقیقه دیرتر می‌رسد."
+          de: "Wegen des Windes kommt die Fähre *etwa vierzig Minuten später* an."
+      - id: i8
+        type: multiple-choice
+        prompt: Wann fährt die Fähre heute zurück?
+        options:
+          - Um 16 Uhr.
+          - Um 15:15 Uhr.
+          - Um 15:30 Uhr.
+        answer: Um 15:30 Uhr.
+        explanation:
+          en: "Not at four o'clock but at *fünfzehn Uhr dreißig*. A quarter of an hour before that, people should be at the port."
+          fa: "نه ساعت ۱۶، بلکه ساعت *fünfzehn Uhr dreißig*، یعنی ۱۵:۳۰. مسافران باید یک ربع پیش از آن در بندر باشند."
+          de: "*Nicht um sechzehn Uhr, sondern schon um fünfzehn Uhr dreißig.* Eine Viertelstunde vorher soll man am Hafen sein."
+      - id: i9
+        type: richtig-falsch
+        prompt: Lena und Jan fahren mit Lenas Auto zur Hochzeit.
+        answer: false
+        explanation:
+          en: "Lena's car is at the garage until next week, so she suggests the train."
+          fa: "ماشین *Lena* تا هفتهٔ بعد در تعمیرگاه است، پس او قطار را پیشنهاد می‌کند."
+          de: "Lenas Auto ist *in der Werkstatt* und erst nächste Woche fertig. Sie möchte mit dem Zug fahren."
+      - id: i10
+        type: multiple-choice
+        prompt: Warum soll Jan sich schnell melden?
+        options:
+          - Weil der Zug bald voll ist.
+          - Weil die Fahrkarten heute günstiger sind.
+          - Weil die Hochzeit früher beginnt.
+        answer: Weil die Fahrkarten heute günstiger sind.
+        explanation:
+          en: "Booked today, the tickets cost only 120 euros together; from tomorrow they cost more."
+          fa: "اگر امروز رزرو کنند، بلیت‌ها روی هم فقط ۱۲۰ یورو است؛ از فردا گران‌تر می‌شود."
+          de: "*Wenn wir heute noch buchen*, kosten die Fahrkarten nur 120 Euro. *Ab morgen wird es teurer.*"
+
+  # Teil 2: one talk to an audience, heard once; five questions.
+  - texts:
+      - id: a
+        title: Ein Spaziergang für neue Nachbarn
+        speakers: [{ name: Frau Lorenz, voice: kerstin }]
+        lines:
+          - speaker: Frau Lorenz
+            text: Guten Tag und herzlich willkommen zu unserem Spaziergang für neue Nachbarinnen und Nachbarn! Mein Name ist Ulrike Lorenz. Ich arbeite im Stadtteilbüro hier im Westend und wohne selbst schon seit über zwanzig Jahren im Viertel.
+          - speaker: Frau Lorenz
+            text: Unser Spaziergang dauert ungefähr zwei Stunden. Wir gehen langsam, und unterwegs machen wir zwei Pausen. Wer nicht so gut zu Fuß ist, kann nach der Hälfte des Weges auch mit der Straßenbahn zurückfahren. Die Haltestelle liegt direkt an unserem Weg.
+          - speaker: Frau Lorenz
+            text: Zuerst gehen wir zur Markthalle. Dort gibt es von Dienstag bis Samstag frisches Obst und Gemüse aus der Region. Am Donnerstag ist die Markthalle bis einundzwanzig Uhr geöffnet. Das ist praktisch für alle, die lange arbeiten.
+          - speaker: Frau Lorenz
+            text: Danach besuchen wir das Nachbarschaftszentrum in der Schillerstraße. Dort können Sie Räume für Feiern mieten, und jeden Mittwochabend gibt es ein Sprachcafé, in dem man Deutsch üben kann. Das Sprachcafé kostet nichts, und Sie müssen sich nicht anmelden.
+          - speaker: Frau Lorenz
+            text: Im gleichen Haus ist am ersten Samstag im Monat das Reparatur-Café. Freiwillige helfen Ihnen dort, kaputte Lampen, Toaster oder Kleidung selbst zu reparieren.
+          - speaker: Frau Lorenz
+            text: Zum Schluss kommen wir in den Stadtpark. Dort steht seit letztem Sommer ein Bücherschrank. Sie können Bücher herausnehmen und andere hineinstellen, ganz ohne Ausweis.
+          - speaker: Frau Lorenz
+            text: Am Ende bekommt jeder von Ihnen eine Mappe mit einem Stadtplan und allen wichtigen Adressen. Und wenn Sie später Fragen haben, ist das Stadtteilbüro von Montag bis Freitag am Vormittag für Sie da. So, jetzt geht es los. Bitte bleiben Sie zusammen!
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: Frau Lorenz …
+        options:
+          - ist selbst vor Kurzem ins Viertel gezogen.
+          - arbeitet und wohnt im Viertel.
+          - macht heute zum ersten Mal eine Führung.
+        answer: arbeitet und wohnt im Viertel.
+        explanation:
+          en: "She works at the district office and has lived in the district for over twenty years."
+          fa: "او در دفتر محله کار می‌کند و بیش از بیست سال است که در همین محله زندگی می‌کند."
+          de: "Sie arbeitet im Stadtteilbüro und wohnt *seit über zwanzig Jahren im Viertel*."
+      - id: i2
+        type: multiple-choice
+        prompt: Wer nicht lange laufen kann, …
+        options:
+          - kann unterwegs mit der Straßenbahn zurückfahren.
+          - sollte heute lieber zu Hause bleiben.
+          - kann den ganzen Weg mit dem Bus fahren.
+        answer: kann unterwegs mit der Straßenbahn zurückfahren.
+        explanation:
+          en: "Halfway, people can take the tram back; the stop is on the way."
+          fa: "در نیمهٔ راه می‌توان با تراموا برگشت؛ ایستگاه سر راه است."
+          de: "*Nach der Hälfte des Weges* kann man *mit der Straßenbahn zurückfahren*."
+      - id: i3
+        type: multiple-choice
+        prompt: Was ist am Donnerstag in der Markthalle anders?
+        options:
+          - Sie ist geschlossen.
+          - Obst und Gemüse sind billiger.
+          - Sie ist bis zum Abend geöffnet.
+        answer: Sie ist bis zum Abend geöffnet.
+        explanation:
+          en: "On Thursdays the market hall is open until nine in the evening."
+          fa: "پنجشنبه‌ها بازار سرپوشیده تا ساعت نه شب باز است."
+          de: "Am Donnerstag ist die Markthalle *bis einundzwanzig Uhr* geöffnet."
+      - id: i4
+        type: multiple-choice
+        prompt: Das Sprachcafé …
+        options:
+          - findet jeden Samstag statt.
+          - ist kostenlos.
+          - muss man vorher buchen.
+        answer: ist kostenlos.
+        explanation:
+          en: "*Das Sprachcafé kostet nichts*, and no booking is needed. It is on Wednesday evenings."
+          fa: "*Das Sprachcafé kostet nichts*، یعنی رایگان است و ثبت‌نام هم لازم ندارد. چهارشنبه شب‌ها برگزار می‌شود."
+          de: "*Das Sprachcafé kostet nichts*, und man muss sich nicht anmelden. Es ist am Mittwochabend."
+      - id: i5
+        type: multiple-choice
+        prompt: Was bekommen die Teilnehmer am Ende?
+        options:
+          - Einen Stadtplan und wichtige Adressen.
+          - Ein Buch aus dem Bücherschrank.
+          - Einen Ausweis für die Bibliothek.
+        answer: Einen Stadtplan und wichtige Adressen.
+        explanation:
+          en: "Everyone gets a folder with a town map and all the important addresses."
+          fa: "هر کس پوشه‌ای با نقشهٔ شهر و همهٔ نشانی‌های مهم می‌گیرد."
+          de: "Jeder bekommt *eine Mappe mit einem Stadtplan und allen wichtigen Adressen*."
+
+  # Teil 3: one conversation of two people, heard once; seven statements.
+  - texts:
+      - id: a
+        title: Montagmorgen im Büro
+        speakers:
+          - { name: Anja, voice: kerstin }
+          - { name: Felix, voice: thorsten }
+        lines:
+          - speaker: Anja
+            text: Hallo Felix! Na, wieder da? Du siehst richtig erholt aus.
+          - speaker: Felix
+            text: Hallo Anja. Ja, danke, die zwei Wochen waren wunderbar. Ich bin mit dem Fahrrad an der Donau entlanggefahren, von Passau bis nach Wien.
+          - speaker: Anja
+            text: Mit dem Fahrrad? Das ist doch total weit!
+          - speaker: Felix
+            text: Ach, das sind ungefähr dreihundert Kilometer. Ich bin jeden Tag nur fünfzig oder sechzig Kilometer gefahren, und der Weg ist fast immer flach. Das schafft wirklich jeder.
+          - speaker: Anja
+            text: Und wie bist du nach Passau gekommen? Mit dem Auto?
+          - speaker: Felix
+            text: Nein, mit dem Zug. Das Fahrrad konnte ich mitnehmen, ich musste nur vorher einen Platz dafür reservieren. Das war im Sommer gar nicht so einfach, weil viele Leute die gleiche Idee haben. Ich habe schon im März gebucht.
+          - speaker: Anja
+            text: Und wo hast du übernachtet? Hast du gezeltet?
+          - speaker: Felix
+            text: Am Anfang schon, ich hatte mein Zelt dabei. Aber nach drei Nächten hat es zwei Tage lang geregnet, und danach habe ich in kleinen Pensionen geschlafen. Die sind dort nicht teuer, und das Frühstück war super.
+          - speaker: Anja
+            text: Klingt toll. Wir überlegen nämlich gerade, was wir in den Herbstferien mit den Kindern machen. Lukas ist ja erst acht. Meinst du, das geht auch mit Kindern?
+          - speaker: Felix
+            text: Auf jeden Fall. Ich habe unterwegs viele Familien getroffen. Die meisten sind kürzere Strecken gefahren, so dreißig Kilometer am Tag. Und es gibt Firmen, die das Gepäck von Hotel zu Hotel bringen. Dann fährt man nur mit einer kleinen Tasche.
+          - speaker: Anja
+            text: Das ist eine gute Idee. Mein Mann wollte ja eigentlich lieber ans Meer fliegen. Aber die Flüge sind in den Ferien so teuer.
+          - speaker: Felix
+            text: Und am Meer ist es im Oktober auch schon ziemlich kalt. Wenn du willst, schicke ich dir heute Abend die Adresse von der Pension in Linz. Die war am schönsten.
+          - speaker: Anja
+            text: Ja, gern! Und in der Mittagspause musst du mir ein paar Fotos zeigen.
+          - speaker: Felix
+            text: Mache ich. Jetzt muss ich aber erst mal meine E-Mails lesen. Es sind über zweihundert.
+    items:
+      - id: i1
+        type: richtig-falsch
+        prompt: Felix war zwei Wochen im Urlaub.
+        answer: true
+        explanation:
+          en: "He says *die zwei Wochen waren wunderbar*."
+          fa: "خودش می‌گوید: *die zwei Wochen waren wunderbar*، یعنی آن دو هفته عالی بود."
+          de: "Er sagt: *Die zwei Wochen waren wunderbar.*"
+      - id: i2
+        type: richtig-falsch
+        prompt: Felix ist mit dem Auto nach Passau gefahren.
+        answer: false
+        explanation:
+          en: "*Nein, mit dem Zug*: he went to Passau by train and took his bike along."
+          fa: "*Nein, mit dem Zug*، یعنی با قطار به *Passau* رفت و دوچرخه‌اش را هم با خود برد."
+          de: "*Nein, mit dem Zug.* Das Fahrrad hat er mitgenommen."
+      - id: i3
+        type: richtig-falsch
+        prompt: Für das Fahrrad im Zug brauchte Felix eine Reservierung.
+        answer: true
+        explanation:
+          en: "He had to book a place for the bike in advance; he did it in March."
+          fa: "او باید از قبل برای دوچرخه جا رزرو می‌کرد؛ این کار را در ماه مارس انجام داد."
+          de: "Er *musste vorher einen Platz dafür reservieren* und hat im März gebucht."
+      - id: i4
+        type: richtig-falsch
+        prompt: Felix hat jede Nacht im Zelt geschlafen.
+        answer: false
+        explanation:
+          en: "Only the first three nights; after two days of rain he slept in small guesthouses (*Pensionen*)."
+          fa: "فقط سه شب اول؛ پس از دو روز باران، در مهمان‌خانه‌های کوچک (*Pensionen*) خوابید."
+          de: "Nur am Anfang. Nach dem Regen hat er *in kleinen Pensionen* geschlafen."
+      - id: i5
+        type: richtig-falsch
+        prompt: Felix hat auf der Tour Familien mit Kindern getroffen.
+        answer: true
+        explanation:
+          en: "*Ich habe unterwegs viele Familien getroffen*: he met many families on the way."
+          fa: "*Ich habe unterwegs viele Familien getroffen*، یعنی در راه خانواده‌های زیادی دید."
+          de: "Er sagt: *Ich habe unterwegs viele Familien getroffen.*"
+      - id: i6
+        type: richtig-falsch
+        prompt: Anjas Mann hatte eine andere Idee für die Ferien.
+        answer: true
+        explanation:
+          en: "Her husband had wanted to fly to the sea instead (*wollte lieber ans Meer fliegen*)."
+          fa: "شوهرش ترجیح می‌داد با هواپیما به کنار دریا بروند (*wollte lieber ans Meer fliegen*)."
+          de: "Ihr Mann *wollte eigentlich lieber ans Meer fliegen*."
+      - id: i7
+        type: richtig-falsch
+        prompt: Felix schickt Anja heute Abend Fotos von seiner Reise.
+        answer: false
+        explanation:
+          en: "Tonight he sends the address of the guesthouse in Linz; the photos he shows her at lunch."
+          fa: "امشب نشانی مهمان‌خانهٔ *Linz* را می‌فرستد؛ عکس‌ها را سر ناهار نشانش می‌دهد."
+          de: "Heute Abend schickt er *die Adresse von der Pension*. Die Fotos zeigt er ihr in der Mittagspause."
+
+  # Teil 4: one radio discussion of a moderator and two guests, heard twice; who says what?
+  - texts:
+      - id: a
+        title: Wohnen auf dem Land, arbeiten in der Stadt?
+        speakers:
+          - { name: Moderatorin, voice: kerstin }
+          - { name: Herr Albrecht, voice: thorsten }
+          - { name: Frau Demir, voice: eva-k }
+        lines:
+          - speaker: Moderatorin
+            text: Guten Abend und willkommen zu unserer Sendung. Die Mieten in den großen Städten steigen und steigen. Immer mehr Familien ziehen deshalb aufs Land und fahren jeden Tag zur Arbeit in die Stadt. Ist das eine gute Lösung? Darüber spreche ich heute mit Herrn Albrecht und Frau Demir. Herr Albrecht, Sie haben das selbst gemacht.
+          - speaker: Herr Albrecht
+            text: Ja, genau. Wir haben vor drei Jahren ein altes Haus in einem Dorf gekauft, ungefähr fünfzig Kilometer von der Stadt entfernt. In der Stadt hätten wir für das gleiche Geld nur eine kleine Wohnung bekommen. Jetzt haben unsere Kinder einen Garten und viel Platz zum Spielen.
+          - speaker: Moderatorin
+            text: Frau Demir, Sie wohnen mitten in der Stadt. Wäre das nichts für Sie?
+          - speaker: Frau Demir
+            text: Für mich nicht. Ich wohne mit meinem Mann und unserer Tochter in drei Zimmern. Das ist eng, das gebe ich zu. Aber ich bin in fünf Minuten bei der Arbeit, die Schule ist um die Ecke, und ein Auto brauchen wir gar nicht. Diese Zeit möchte ich nicht jeden Tag im Zug verbringen.
+          - speaker: Herr Albrecht
+            text: Na ja, die Zeit im Zug ist für mich keine verlorene Zeit. Ich lese, oder ich beantworte schon meine E-Mails. Wenn ich im Büro ankomme, habe ich oft schon eine Stunde gearbeitet.
+          - speaker: Moderatorin
+            text: Aber der Zug ist ja nicht immer pünktlich.
+          - speaker: Herr Albrecht
+            text: Das stimmt leider. Im Winter fällt er manchmal ganz aus. Dann muss ich doch mit dem Auto fahren, und das ist teuer und anstrengend.
+          - speaker: Frau Demir
+            text: Und genau das ist für mich das Problem. Auf dem Land braucht man für alles ein Auto, zum Einkaufen, zum Arzt, für die Kinder zum Sport. Das kostet viel Geld und viel Zeit.
+          - speaker: Moderatorin
+            text: Viele Firmen erlauben inzwischen, dass man ein paar Tage pro Woche zu Hause arbeitet. Macht das das Leben auf dem Land leichter?
+          - speaker: Herr Albrecht
+            text: Auf jeden Fall. Ich arbeite zwei Tage pro Woche von zu Hause aus. Ohne diese Möglichkeit wären wir wahrscheinlich gar nicht umgezogen.
+          - speaker: Frau Demir
+            text: Bei mir geht das leider nicht, ich arbeite in einer Buchhandlung. Und ehrlich gesagt würde ich auch das Leben im Viertel vermissen. Hier kenne ich viele Leute, und es gibt Cafés, Kinos und ein Theater. Das alles ist für mich Lebensqualität.
+          - speaker: Herr Albrecht
+            text: Auf dem Dorf ist man übrigens auch nicht einsam. Wir haben bei der Feuerwehr und im Sportverein schnell Freunde gefunden. Man muss nur selbst offen sein.
+          - speaker: Moderatorin
+            text: Zum Schluss noch eine Frage. Was raten Sie Familien, die über einen Umzug aufs Land nachdenken?
+          - speaker: Herr Albrecht
+            text: Fahren Sie die Strecke zur Arbeit vorher ein paar Mal am Morgen, wenn viel Verkehr ist. Dann wissen Sie, was Sie erwartet.
+          - speaker: Frau Demir
+            text: Und rechnen Sie genau. Ein zweites Auto, Benzin, Fahrkarten. Am Ende ist das Leben auf dem Land oft nicht so billig, wie man denkt.
+          - speaker: Moderatorin
+            text: Vielen Dank Ihnen beiden. Und Sie, liebe Hörerinnen und Hörer, schreiben Sie uns doch, wie Sie wohnen!
+    items:
+      - id: i1
+        type: who-says
+        prompt: Wegen der hohen Mieten ziehen immer mehr Familien aus der Stadt weg.
+        answer: Moderatorin
+        explanation:
+          en: "The moderator opens with it: rents keep rising, so more and more families move to the country."
+          fa: "مجری برنامه را با همین آغاز می‌کند: اجاره‌ها بالا می‌رود و خانواده‌های بیشتری به روستا می‌روند."
+          de: "Die Moderatorin sagt am Anfang: *Immer mehr Familien ziehen deshalb aufs Land.*"
+      - id: i2
+        type: who-says
+        prompt: In der Stadt hätte man für dasselbe Geld viel weniger Platz bekommen.
+        answer: Herr Albrecht
+        explanation:
+          en: "Mr Albrecht: for the same money they would only have got a small flat in the city."
+          fa: "آقای *Albrecht*: با همین پول در شهر فقط آپارتمانی کوچک گیرشان می‌آمد."
+          de: "Herr Albrecht: *In der Stadt hätten wir für das gleiche Geld nur eine kleine Wohnung bekommen.*"
+      - id: i3
+        type: who-says
+        prompt: Die eigene Wohnung ist ziemlich klein für die Familie.
+        answer: Frau Demir
+        explanation:
+          en: "Ms Demir lives with her family in three rooms: *Das ist eng, das gebe ich zu*."
+          fa: "خانم *Demir* با خانواده‌اش در سه اتاق زندگی می‌کند: *Das ist eng, das gebe ich zu*، یعنی قبول دارم که جا تنگ است."
+          de: "Frau Demir: *Das ist eng, das gebe ich zu.*"
+      - id: i4
+        type: who-says
+        prompt: Auf dem Weg zur Arbeit kann man schon arbeiten.
+        answer: Herr Albrecht
+        explanation:
+          en: "Mr Albrecht answers his e-mails on the train and has often worked an hour before he arrives."
+          fa: "آقای *Albrecht* در قطار به ایمیل‌هایش پاسخ می‌دهد و اغلب پیش از رسیدن یک ساعت کار کرده است."
+          de: "Herr Albrecht: Im Zug beantwortet er E-Mails und hat *oft schon eine Stunde gearbeitet*."
+      - id: i5
+        type: who-says
+        prompt: Wer auf dem Land wohnt, ist für fast alle Wege auf ein Auto angewiesen.
+        answer: Frau Demir
+        explanation:
+          en: "Ms Demir: in the country you need a car for everything, for shopping, the doctor and the children's sport."
+          fa: "خانم *Demir*: در روستا برای همه‌چیز ماشین لازم است، برای خرید، دکتر و ورزش بچه‌ها."
+          de: "Frau Demir: *Auf dem Land braucht man für alles ein Auto.*"
+      - id: i6
+        type: who-says
+        prompt: Ohne die Arbeit zu Hause wäre die Familie wohl nicht umgezogen.
+        answer: Herr Albrecht
+        explanation:
+          en: "Mr Albrecht works from home two days a week; without that they would probably not have moved."
+          fa: "آقای *Albrecht* هفته‌ای دو روز از خانه کار می‌کند؛ بدون این امکان احتمالاً اسباب‌کشی نمی‌کردند."
+          de: "Herr Albrecht: *Ohne diese Möglichkeit wären wir wahrscheinlich gar nicht umgezogen.*"
+      - id: i7
+        type: who-says
+        prompt: Auch auf dem Dorf lernt man schnell neue Leute kennen.
+        answer: Herr Albrecht
+        explanation:
+          en: "Mr Albrecht found friends quickly in the fire brigade and the sports club."
+          fa: "آقای *Albrecht* در آتش‌نشانی داوطلب و باشگاه ورزشی زود دوست پیدا کرد."
+          de: "Herr Albrecht: *Wir haben bei der Feuerwehr und im Sportverein schnell Freunde gefunden.*"
+      - id: i8
+        type: who-says
+        prompt: Das Leben auf dem Land ist am Ende oft teurer als gedacht.
+        answer: Frau Demir
+        explanation:
+          en: "Ms Demir: with a second car, petrol and tickets, country life is often not as cheap as people think."
+          fa: "خانم *Demir*: با ماشین دوم، بنزین و بلیت، زندگی در روستا اغلب آن‌قدر که فکر می‌کنند ارزان نیست."
+          de: "Frau Demir: *Am Ende ist das Leben auf dem Land oft nicht so billig, wie man denkt.*"
+
+# Schreiben, Aufgabe 1 to 3, and Sprechen, Teil 1 to 3: each a task in the format of its part.
+# An AI assistant grades them; they have no key and no review.
+schreiben:
+  - situation: >-
+      Sie wollten am Wochenende mit dem Zug zum Geburtstag Ihres Freundes Max fahren.
+      Unterwegs ist Ihr Zug ausgefallen, und Sie sind nicht bei der Feier angekommen.
+    points:
+      - "Beschreiben Sie: Was ist auf der Reise passiert?"
+      - "Begründen Sie: Warum sind Sie nicht mit einem Bus oder Taxi weitergefahren?"
+      - Machen Sie einen Vorschlag für ein Treffen.
+  - situation: >-
+      Sie haben im Fernsehen eine Sendung zum Thema „Nachbarn“ gesehen.
+      Im Online-Gästebuch der Sendung lesen Sie folgende Meinung:
+    opinion:
+      author: Robert
+      text: >-
+        Ich wohne seit sechs Jahren in meinem Haus und kenne meine Nachbarn kaum. Das finde ich auch gut so.
+        Zu Hause möchte ich meine Ruhe haben und nicht jeden Tag mit Leuten im Treppenhaus reden.
+        Wenn ich Hilfe brauche, frage ich meine Freunde.
+  - situation: >-
+      Ihre Hausverwaltung hat alle Mieterinnen und Mieter für Donnerstagabend zu einer Versammlung eingeladen.
+      Es geht um die Renovierung des Treppenhauses. Sie können nicht kommen.
+      Schreiben Sie an Frau Kaiser von der Hausverwaltung. Entschuldigen Sie sich höflich
+      und schreiben Sie, was Ihnen bei der Renovierung wichtig ist.
+
+sprechen:
+  - situation: >-
+      Ihre Nachbarin, Frau Hoffmann, wohnt seit dreißig Jahren in Ihrem Haus. Nächsten Monat zieht sie
+      zu ihrer Tochter in eine andere Stadt. Sie möchten mit allen Nachbarn zusammen einen Abschied für sie organisieren.
+    points:
+      - Wann und wo?
+      - Wie die Nachbarn einladen?
+      - Essen und Getränke?
+      - Abschiedsgeschenk?
+  - topic: Urlaub mit dem Zug statt mit dem Flugzeug?
+  - topic: Wohngemeinschaft oder eigene Wohnung – wie sollen junge Leute wohnen?
+
+review:
+  - reviewer: an independent AI agent
+    date: 2026-11-28
+    questions:
+      lesen-1/i1: 86b3ab0e
+      lesen-1/i2: ce257c8a
+      lesen-1/i3: c677da69
+      lesen-1/i4: c7b8cd58
+      lesen-1/i5: 1d3201d4
+      lesen-1/i6: 4a3a5216
+      lesen-2/i1: 4619866c
+      lesen-2/i2: 3061c8a7
+      lesen-2/i3: 34ff6366
+      lesen-2/i4: 971bb379
+      lesen-2/i5: d0ccd3d8
+      lesen-2/i6: fb08a26a
+      lesen-3/i1: "53922443"
+      lesen-3/i2: 259f7746
+      lesen-3/i3: eba58e87
+      lesen-3/i4: 653ae5cb
+      lesen-3/i5: bd0e4e4d
+      lesen-3/i6: 65e890bf
+      lesen-3/i7: 390b361e
+      lesen-4/i1: 93aeab9a
+      lesen-4/i2: 56552b2a
+      lesen-4/i3: 94af4691
+      lesen-4/i4: "33488310"
+      lesen-4/i5: 7a0ae12a
+      lesen-4/i6: d0ea8fae
+      lesen-4/i7: c5c9ff16
+      lesen-5/i1: 39aad4ce
+      lesen-5/i2: a401753d
+      lesen-5/i3: 427bbba7
+      lesen-5/i4: 03e5bf16
+      hoeren-1/i1: 7b725847
+      hoeren-1/i2: 34bb55dc
+      hoeren-1/i3: d023205b
+      hoeren-1/i4: 31227cdc
+      hoeren-1/i5: f7b0c974
+      hoeren-1/i6: a8dbda13
+      hoeren-1/i7: 4cccaae8
+      hoeren-1/i8: 3611ca03
+      hoeren-1/i9: ceadaee2
+      hoeren-1/i10: 2358c220
+      hoeren-2/i1: afcfcd6f
+      hoeren-2/i2: 62f3081a
+      hoeren-2/i3: 3a6a454b
+      hoeren-2/i4: c0db7fc1
+      hoeren-2/i5: ef36b262
+      hoeren-3/i1: f05f4f68
+      hoeren-3/i2: 229a31d5
+      hoeren-3/i3: 04e4a3f8
+      hoeren-3/i4: "37555386"
+      hoeren-3/i5: "95e07705"
+      hoeren-3/i6: 38a2212a
+      hoeren-3/i7: d24c5d4b
+      hoeren-4/i1: 1fb70d8f
+      hoeren-4/i2: 95074af0
+      hoeren-4/i3: 56fdbbcb
+      hoeren-4/i4: b481a1a0
+      hoeren-4/i5: "92952446"
+      hoeren-4/i6: a6e533bc
+      hoeren-4/i7: 1f4b5e3c
+      hoeren-4/i8: be8b14a0

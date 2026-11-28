@@ -1,40 +1,564 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-sport-competition
 kind: vocabulary
 level: B1
 chapter: b1-words-media-free-time
 order: 7
-status: coming-soon
+status: published
 title:
   en: "Sport and competition"
   fa: "ورزش و رقابت"
   de: "Sport und Wettkampf"
+attemptSize: 15
 words:
   - word: Sportart
+    class: noun
+    article: die
+    plural: Sportarten
+    level: B1
+    meaning:
+      en: (kind of) sport, e.g. tennis or swimming
+      fa: رشتهٔ ورزشی
+    definition: eine bestimmte Art von Sport, zum Beispiel Fußball, Tennis oder Schwimmen
+    example:
+      de: Welche Sportart machst du am liebsten?
+      en: Which sport do you like doing best?
+      fa: کدام رشتهٔ ورزشی را بیشتر از همه دوست داری؟
+    alsoAccepted: [die Disziplin, der Sport]
+
+  # Sportler, Profisportler and Spieler all do sport; none is offered as a wrong meaning of another.
   - word: Sportler
+    class: noun
+    article: der
+    plural: Sportler
+    level: B1
+    meaning:
+      en: athlete, sportsman
+      fa: ورزشکار
+    definition: eine Person, die regelmäßig und viel Sport treibt
+    example:
+      de: Viele Sportler essen am Abend vor dem Wettkampf Nudeln.
+      en: Many athletes eat pasta the evening before a competition.
+      fa: بسیاری از ورزشکاران شب پیش از مسابقه ماکارونی می‌خورند.
+    alsoAccepted: [die Sportlerin, der Athlet, die Athletin]
+    tooCloseTo: [Profisportler, Spieler]
+
   - word: Profisportler
+    class: noun
+    article: der
+    plural: Profisportler
+    level: B1
+    meaning:
+      en: professional athlete
+      fa: ورزشکار حرفه‌ای
+    definition: eine Person, für die Sport der Beruf ist und die damit ihr Geld verdient
+    example:
+      de: Als Profisportler trainiert er jeden Tag sechs Stunden.
+      en: As a professional athlete he trains for six hours every day.
+      fa: او در مقام ورزشکار حرفه‌ای هر روز شش ساعت تمرین می‌کند.
+    alsoAccepted: [die Profisportlerin, der Profi, der Berufssportler, die Berufssportlerin]
+    tooCloseTo: [Sportler, Spieler]
+
   - word: Spieler
+    class: noun
+    article: der
+    plural: Spieler
+    level: B1
+    meaning:
+      en: player
+      fa: بازیکن
+    definition: eine Person, die bei einem Spiel mitmacht oder in einer Mannschaft spielt
+    example:
+      de: Ein Spieler hat sich am Knie verletzt und muss vom Platz.
+      en: One player has hurt his knee and has to leave the pitch.
+      fa: یکی از بازیکنان از ناحیهٔ زانو آسیب دیده و باید از زمین بیرون برود.
+    alsoAccepted: [die Spielerin]
+    tooCloseTo: [Sportler, Profisportler]
+
   - word: Trainer
+    class: noun
+    article: der
+    plural: Trainer
+    level: B1
+    meaning:
+      en: coach, trainer
+      fa: مربی
+    definition: eine Person, die Sportlern zeigt, wie sie besser werden, und die Übungen leitet
+    example:
+      de: Der Trainer ist mit der Mannschaft sehr zufrieden.
+      en: The coach is very pleased with the team.
+      fa: مربی از تیم بسیار راضی است.
+    alsoAccepted: [die Trainerin, der Coach]
+
   - word: Gegner
+    class: noun
+    article: der
+    plural: Gegner
+    level: B1
+    meaning:
+      en: opponent
+      fa: حریف
+    definition: die Person oder die Mannschaft, gegen die man spielt oder kämpft
+    example:
+      de: Unser Gegner im Finale ist sehr stark.
+      en: Our opponent in the final is very strong.
+      fa: حریف ما در فینال بسیار قوی است.
+    alsoAccepted: [die Gegnerin]
+
+  # Sieg, Sieger and siegen belong together; none is offered as a wrong meaning of another.
   - word: Sieg
+    class: noun
+    article: der
+    plural: Siege
+    level: B1
+    meaning:
+      en: victory, win
+      fa: پیروزی
+    definition: wenn man ein Spiel oder einen Kampf gewinnt
+    example:
+      de: Nach dem Sieg haben die Spieler die ganze Nacht gefeiert.
+      en: After the win the players celebrated all night.
+      fa: پس از پیروزی، بازیکنان تمام شب جشن گرفتند.
+    tooCloseTo: [Sieger, siegen]
+
   - word: Sieger
+    class: noun
+    article: der
+    plural: Sieger
+    level: B1
+    meaning:
+      en: winner
+      fa: برنده
+    definition: die Person oder die Mannschaft, die ein Spiel oder einen Wettkampf gewonnen hat
+    example:
+      de: Der Sieger bekommt einen Pokal und tausend Euro.
+      en: The winner gets a cup and a thousand euros.
+      fa: برنده یک جام و هزار یورو جایزه می‌گیرد.
+    alsoAccepted: [die Siegerin, der Gewinner, die Gewinnerin]
+    tooCloseTo: [Sieg, siegen]
+
   - word: siegen
+    class: verb
+    level: B1
+    meaning:
+      en: to win, to be victorious
+      fa: پیروز شدن
+    definition: in einem Spiel, einem Kampf oder einer Wahl besser sein als die anderen
+    example:
+      de: Am Ende hat die Mannschaft aus München mit zwei zu eins gesiegt.
+      en: In the end the team from Munich won two-one.
+      fa: در پایان تیم مونیخ دو بر یک پیروز شد.
+    alsoAccepted: [gewinnen]
+    tooCloseTo: [Sieg, Sieger]
+
   - word: Verlierer
+    class: noun
+    article: der
+    plural: Verlierer
+    level: B1
+    meaning:
+      en: loser
+      fa: بازنده
+    definition: die Person oder die Mannschaft, die bei einem Spiel oder einem Wettkampf nicht gewonnen hat
+    example:
+      de: Auch die Verlierer haben heute gut gespielt.
+      en: The losers played well today too.
+      fa: بازنده‌ها هم امروز خوب بازی کردند.
+    alsoAccepted: [die Verliererin]
+
   - word: Rekord
+    class: noun
+    article: der
+    plural: Rekorde
+    level: B1
+    meaning:
+      en: record (the best result so far)
+      fa: رکورد
+    definition: das beste Ergebnis, das es in einer Sportart bis jetzt gegeben hat
+    example:
+      de: Bei den Olympischen Spielen ist sie einen neuen Rekord geschwommen.
+      en: At the Olympic Games she swam a new record.
+      fa: او در بازی‌های المپیک در شنا رکورد تازه‌ای ثبت کرد.
+
   - word: Stadion
+    class: noun
+    article: das
+    plural: Stadien
+    level: B1
+    meaning:
+      en: stadium
+      fa: ورزشگاه، استادیوم
+    definition: ein großer Platz für Sport, um den herum Sitzplätze für viele Zuschauer sind
+    example:
+      de: Zum Spiel am Samstag fahren wir mit der Straßenbahn ins Stadion.
+      en: We're taking the tram to the stadium for Saturday's match.
+      fa: برای مسابقهٔ شنبه با تراموا به ورزشگاه می‌رویم.
+
   - word: Tor
+    class: noun
+    article: das
+    plural: Tore
+    level: B1
+    meaning:
+      en: goal (in football); gate
+      fa: گل، دروازه (در فوتبال)؛ دروازهٔ بزرگ
+    definition: beim Fußball das Netz zwischen zwei Stangen, in das der Ball soll, und auch ein Punkt dafür; auch eine sehr große Tür
+    example:
+      de: In der letzten Minute hat er noch ein Tor geschossen.
+      en: He scored a goal in the very last minute.
+      fa: او در دقیقهٔ آخر یک گل زد.
+
   - word: Golf
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: golf
+      fa: گلف
+    definition: ein Sport, bei dem man einen kleinen Ball mit einem Schläger in ein Loch im Rasen schlägt
+    example:
+      de: Mein Chef spielt am Wochenende gern Golf.
+      en: My boss likes playing golf at the weekend.
+      fa: رئیسم آخر هفته‌ها گلف بازی می‌کند.
+
   - word: klettern
+    class: verb
+    level: B1
+    meaning:
+      en: to climb
+      fa: بالا رفتن، صخره‌نوردی کردن
+    definition: mit Händen und Füßen auf einen Berg, einen Baum oder eine Wand steigen
+    example:
+      de: Am Wochenende gehen wir in den Alpen klettern.
+      en: At the weekend we're going climbing in the Alps.
+      fa: آخر هفته برای صخره‌نوردی به کوه‌های آلپ می‌رویم.
+
   - word: tauchen
+    class: verb
+    level: B1
+    meaning:
+      en: to dive (under water)
+      fa: غواصی کردن، زیر آب رفتن
+    definition: mit dem ganzen Körper unter das Wasser gehen und dort schwimmen
+    example:
+      de: Im Urlaub am Roten Meer haben wir jeden Tag getaucht.
+      en: On holiday at the Red Sea we went diving every day.
+      fa: در تعطیلات کنار دریای سرخ هر روز غواصی کردیم.
+
   - word: springen
+    class: verb
+    level: B1
+    meaning:
+      en: to jump
+      fa: پریدن
+    definition: sich mit den Beinen kräftig vom Boden wegdrücken, sodass man kurz in der Luft ist
+    example:
+      de: Die Kinder springen vom Beckenrand ins Wasser.
+      en: The children jump into the water from the edge of the pool.
+      fa: بچه‌ها از لبهٔ استخر توی آب می‌پرند.
+
   - word: rennen
+    class: verb
+    level: B1
+    meaning:
+      en: to run fast, to dash
+      fa: به‌سرعت دویدن
+    definition: sehr schnell laufen
+    example:
+      de: Ich musste rennen, um den Bus noch zu bekommen.
+      en: I had to run to catch the bus.
+      fa: مجبور شدم بدوم تا به اتوبوس برسم.
+    alsoAccepted: [sprinten]
+
+  # werfen and fangen belong together; neither is offered as a wrong meaning of the other.
   - word: werfen
+    class: verb
+    level: B1
+    meaning:
+      en: to throw
+      fa: پرتاب کردن، انداختن
+    definition: etwas mit der Hand kräftig durch die Luft fliegen lassen
+    example:
+      de: Er kann den Ball sehr weit werfen.
+      en: He can throw the ball a very long way.
+      fa: او می‌تواند توپ را خیلی دور پرتاب کند.
+    tooCloseTo: [fangen]
+
   - word: fangen
+    class: verb
+    level: B1
+    meaning:
+      en: to catch
+      fa: گرفتن (چیزی در هوا)
+    definition: etwas, das durch die Luft fliegt, mit den Händen festhalten
+    example:
+      de: Der Hund fängt den Ball mit dem Maul.
+      en: The dog catches the ball in its mouth.
+      fa: سگ توپ را با دهانش می‌گیرد.
+    tooCloseTo: [werfen]
+
+  # schießen and treten are both done with the foot; neither is offered as a wrong meaning of the other.
   - word: schießen
+    class: verb
+    level: B1
+    meaning:
+      en: to shoot; to kick (a ball hard)
+      fa: شوت کردن؛ تیراندازی کردن
+    definition: einen Ball kräftig mit dem Fuß ins Tor oder zu einem Spieler bringen; auch mit einer Waffe auf jemanden oder etwas feuern
+    example:
+      de: Er hat den Ball direkt ins Tor geschossen.
+      en: He shot the ball straight into the goal.
+      fa: او توپ را مستقیم به دروازه شوت کرد.
+    tooCloseTo: [treten]
+
   - word: treten
+    class: verb
+    level: B1
+    meaning:
+      en: to kick (someone or something); to step
+      fa: لگد زدن؛ پا گذاشتن
+    definition: mit dem Fuß gegen jemanden oder etwas stoßen; auch einen Schritt irgendwohin machen
+    example:
+      de: Der Spieler hat seinen Gegner absichtlich getreten.
+      en: The player kicked his opponent on purpose.
+      fa: آن بازیکن عمداً به حریفش لگد زد.
+    tooCloseTo: [schießen]
+
+  # kämpfen and Kampf belong together; neither is offered as a wrong meaning of the other.
   - word: kämpfen
+    class: verb
+    level: B1
+    meaning:
+      en: to fight, to struggle
+      fa: جنگیدن، مبارزه کردن
+    definition: mit aller Kraft gegen jemanden oder für etwas aktiv sein, um zu gewinnen
+    example:
+      de: Die Mannschaft hat bis zur letzten Minute gekämpft.
+      en: The team fought until the very last minute.
+      fa: تیم تا دقیقهٔ آخر جنگید.
+    tooCloseTo: [Kampf]
+
   - word: Kampf
+    class: noun
+    article: der
+    plural: Kämpfe
+    level: B1
+    meaning:
+      en: fight, battle, struggle
+      fa: نبرد، مبارزه
+    definition: eine Situation, in der Menschen sich schlagen oder mit Waffen gegeneinander vorgehen; auch große Mühe für ein Ziel
+    example:
+      de: Der Kampf um den ersten Platz war bis zum Ende spannend.
+      en: The battle for first place was exciting right to the end.
+      fa: نبرد بر سر مقام اول تا پایان هیجان‌انگیز بود.
+    tooCloseTo: [kämpfen]
+
   - word: unentschieden
+    class: adjective
+    level: B1
+    meaning:
+      en: drawn, tied (with no winner)
+      fa: مساوی
+    definition: so, dass am Ende beide Seiten gleich viele Punkte oder Tore haben
+    example:
+      de: Das Spiel endete unentschieden, eins zu eins.
+      en: The match ended in a draw, one all.
+      fa: بازی یک بر یک مساوی شد.
+
   - word: Runde
+    class: noun
+    article: die
+    plural: Runden
+    level: B1
+    meaning:
+      en: round (of a competition); lap
+      fa: دور (مسابقه یا پیست)
+    definition: ein Teil von einem Wettkampf oder einem Spiel; auch einmal ganz um eine Strecke herum
+    example:
+      de: Unsere Mannschaft ist schon in der ersten Runde ausgeschieden.
+      en: Our team was knocked out in the very first round.
+      fa: تیم ما همان دور اول حذف شد.
+
   - word: wetten
+    class: verb
+    level: B1
+    meaning:
+      en: to bet
+      fa: شرط بستن
+    definition: sagen, was passieren wird, und Geld oder etwas anderes verlieren, wenn man nicht recht hat
+    example:
+      de: Ich wette, dass es morgen regnet.
+      en: I bet it'll rain tomorrow.
+      fa: شرط می‌بندم فردا باران می‌بارد.
+
+review:
+  - reviewer: "independent AI agents (three fresh Claude Opus 5.5 subagents, review
+      sheets only: all questions, then the ones changed to settle the first
+      one's answers and objections, then the ones left open after the second
+      one's; not people)"
+    date: 2026-11-28
+    questions:
+      w1xd8otb-meaning-en: ef3713aa
+      w1xd8otb-meaning-fa: e81b4354
+      w1xd8otb-meaning-de: 46dbc1e7
+      w1xd8otb-word-en: 99efea55
+      w1xd8otb-word-fa: dfbb96c5
+      w1xd8otb-word-de: df8ee601
+      w0uobi4c-meaning-en: cca0e39e
+      w0uobi4c-meaning-fa: 6fd885be
+      w0uobi4c-meaning-de: 037ba049
+      w0uobi4c-word-en: 9cabe59d
+      w0uobi4c-word-fa: 93238c8b
+      w0uobi4c-word-de: 0ed5f58b
+      w0aqqiro-meaning-en: a5f094ec
+      w0aqqiro-meaning-fa: d5088611
+      w0aqqiro-meaning-de: 270433f9
+      w0aqqiro-word-en: 1a42a315
+      w0aqqiro-word-fa: d1522b52
+      w0aqqiro-word-de: c1449a5d
+      w0wfgg08-meaning-en: 02f6c6fd
+      w0wfgg08-meaning-fa: 8db953b4
+      w0wfgg08-meaning-de: cd236e0f
+      w0wfgg08-word-en: f958dbec
+      w0wfgg08-word-fa: f0487bc3
+      w0wfgg08-word-de: 760002b3
+      w0sx3m4v-meaning-en: aa3b001f
+      w0sx3m4v-meaning-fa: 5883455f
+      w0sx3m4v-meaning-de: dfda2eee
+      w0sx3m4v-word-en: 7ba10fc7
+      w0sx3m4v-word-fa: 4a84e59a
+      w0sx3m4v-word-de: 10ec83af
+      w0pvtrns-meaning-en: 699d7101
+      w0pvtrns-meaning-fa: 7de2adb4
+      w0pvtrns-meaning-de: 8803d41c
+      w0pvtrns-word-en: 6dc3e79a
+      w0pvtrns-word-fa: 4c8112b5
+      w0pvtrns-word-de: 5a7a485e
+      w0iykqst-meaning-en: 73e69b24
+      w0iykqst-meaning-fa: d3fd4df6
+      w0iykqst-meaning-de: f732eb36
+      w0iykqst-word-en: 649ec5d7
+      w0iykqst-word-fa: 3c9cf361
+      w0iykqst-word-de: ed93d1a8
+      w1cz25kh-meaning-en: 697fa3d1
+      w1cz25kh-meaning-fa: 59ef812a
+      w1cz25kh-meaning-de: 61cc08c8
+      w1cz25kh-word-en: 8d7c42c9
+      w1cz25kh-word-fa: dc0e2bf3
+      w1cz25kh-word-de: d1185f01
+      w1a81rc0-meaning-en: 75a30f2c
+      w1a81rc0-meaning-fa: a28a2a08
+      w1a81rc0-meaning-de: 04da7733
+      w1a81rc0-word-en: 325a10ad
+      w1a81rc0-word-fa: b8692c33
+      w1a81rc0-word-de: 0f2dc9d4
+      w1vuhx20-meaning-en: 07b6cdee
+      w1vuhx20-meaning-fa: 94ee3183
+      w1vuhx20-meaning-de: 4f58cc31
+      w1vuhx20-word-en: 5dfc579a
+      w1vuhx20-word-fa: "04765176"
+      w1vuhx20-word-de: "93687802"
+      w16hdu65-meaning-en: baf653a3
+      w16hdu65-meaning-fa: "36620762"
+      w16hdu65-meaning-de: 460983d3
+      w16hdu65-word-en: f28172c3
+      w16hdu65-word-fa: a334acd7
+      w16hdu65-word-de: b8ccf9c7
+      w0dcurei-meaning-en: c7d57e4b
+      w0dcurei-meaning-fa: "06402295"
+      w0dcurei-meaning-de: 71be1aa8
+      w0dcurei-word-en: 0617efcd
+      w0dcurei-word-fa: 7761bdeb
+      w0dcurei-word-de: 3819a2eb
+      w0vevnza-meaning-en: 5a29f61f
+      w0vevnza-meaning-fa: 967484d9
+      w0vevnza-meaning-de: "25514817"
+      w0vevnza-word-en: e3815fec
+      w0vevnza-word-fa: 879c6bc1
+      w0vevnza-word-de: addf9a68
+      w1hvhrgj-meaning-en: 49c6e625
+      w1hvhrgj-meaning-fa: 94b5616e
+      w1hvhrgj-meaning-de: 9c62bfac
+      w1hvhrgj-word-en: 3aa16166
+      w1hvhrgj-word-fa: 1955ac38
+      w1hvhrgj-word-de: 7be34257
+      w1k0e2h3-meaning-en: 4e4e3ef8
+      w1k0e2h3-meaning-fa: 84645ad7
+      w1k0e2h3-meaning-de: 2323cb73
+      w1k0e2h3-word-en: 65a1570e
+      w1k0e2h3-word-fa: f3d78c45
+      w1k0e2h3-word-de: 27f7cf1f
+      w0v81hof-meaning-en: 98b9d6f2
+      w0v81hof-meaning-fa: 46a927af
+      w0v81hof-meaning-de: 71ef069e
+      w0v81hof-word-en: 872d48aa
+      w0v81hof-word-fa: 98b83b86
+      w0v81hof-word-de: ca741d67
+      w0jkmgvm-meaning-en: 1be9f7c2
+      w0jkmgvm-meaning-fa: 63be211b
+      w0jkmgvm-meaning-de: 821ac749
+      w0jkmgvm-word-en: 45b99100
+      w0jkmgvm-word-fa: 5d7faf88
+      w0jkmgvm-word-de: 6e01e72d
+      w0ahn3if-meaning-en: 140c4613
+      w0ahn3if-meaning-fa: 29babdb8
+      w0ahn3if-meaning-de: 0d4b5a4d
+      w0ahn3if-word-en: 8c4a6513
+      w0ahn3if-word-fa: e808de48
+      w0ahn3if-word-de: 177616c3
+      w1k55gvt-meaning-en: d727b269
+      w1k55gvt-meaning-fa: 479729fe
+      w1k55gvt-meaning-de: 393330ed
+      w1k55gvt-word-en: 6cfb63fe
+      w1k55gvt-word-fa: c1ea84e6
+      w1k55gvt-word-de: 67e4b7a2
+      w1l493zl-meaning-en: 6021ba29
+      w1l493zl-meaning-fa: a49b544c
+      w1l493zl-meaning-de: 3b776c59
+      w1l493zl-word-en: e47cd355
+      w1l493zl-word-fa: 900b354b
+      w1l493zl-word-de: 9bea0e37
+      w1oph0ww-meaning-en: d6fb8fde
+      w1oph0ww-meaning-fa: 5b5c31c8
+      w1oph0ww-meaning-de: 439b00fd
+      w1oph0ww-word-en: 67aa38a7
+      w1oph0ww-word-fa: 82f965bc
+      w1oph0ww-word-de: 24d986b7
+      w0ksie6n-meaning-en: 69df7863
+      w0ksie6n-meaning-fa: e4b90a94
+      w0ksie6n-meaning-de: b014bdce
+      w0ksie6n-word-en: f8faab64
+      w0ksie6n-word-fa: 0127211d
+      w0ksie6n-word-de: f94ad74b
+      w0kcrv3l-meaning-en: 08fc9aeb
+      w0kcrv3l-meaning-fa: 8e520c81
+      w0kcrv3l-meaning-de: b9471380
+      w0kcrv3l-word-en: a0bdce2e
+      w0kcrv3l-word-fa: f3d80e87
+      w0kcrv3l-word-de: "03939e64"
+      w0cfbbs8-meaning-en: da85d4d1
+      w0cfbbs8-meaning-fa: "42347160"
+      w0cfbbs8-meaning-de: f69541ea
+      w0cfbbs8-word-en: 9d40f467
+      w0cfbbs8-word-fa: 9f761d57
+      w0cfbbs8-word-de: 3bbf013d
+      w0evpy2v-meaning-en: 7ffee105
+      w0evpy2v-meaning-fa: 5cb552ad
+      w0evpy2v-meaning-de: 3d488668
+      w0evpy2v-word-en: e6db9134
+      w0evpy2v-word-fa: c41e8796
+      w0evpy2v-word-de: 710e77cd
+      w1ikqv1w-meaning-en: 3274c144
+      w1ikqv1w-meaning-fa: f0c99bfc
+      w1ikqv1w-meaning-de: 7df832af
+      w1ikqv1w-word-en: 2e0226a8
+      w1ikqv1w-word-fa: ae529f61
+      w1ikqv1w-word-de: e1bdaebf
+      w0b8bxwv-meaning-en: 1a6ec214
+      w0b8bxwv-meaning-fa: 847d78cc
+      w0b8bxwv-meaning-de: 7b1a96b7
+      w0b8bxwv-word-en: 13468ed7
+      w0b8bxwv-word-fa: 355cbd78
+      w0b8bxwv-word-de: 3385be7f

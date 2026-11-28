@@ -1,34 +1,430 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# A definition in simple German shows the word's place in a sentence with "…", since a small
+# word is hard to say in other words. "während" is taught as the conjunction (the scope list's
+# class), "soviel" as "soviel ich weiß". A two-part connector is written with "…" between its
+# parts, which few keyboards have, so it also accepts "..." and the parts with a space between.
+# Pairs that are easy to confuse (damit, sodass, um … zu; obwohl, trotz; statt, sondern) are
+# never offered as a wrong meaning of each other.
 id: vocabulary-conjunctions
 kind: vocabulary
 level: B1
 chapter: b1-words-time-amounts
 order: 3
-status: coming-soon
+status: published
 title:
   en: "Although, as soon as, in order to: conjunctions"
   fa: "اگرچه، همین‌که، برای اینکه: حرف‌های ربط"
   de: "Obwohl, sobald, um … zu: Konjunktionen"
+attemptSize: 15
 words:
   - word: sobald
+    class: conjunction
+    level: B1
+    meaning:
+      en: as soon as
+      fa: همین‌که، به محض اینکه
+    definition: "gleich in dem Moment, wenn etwas passiert ist: Ich rufe dich an, … ich zu Hause bin."
+    example:
+      de: Ich rufe dich an, sobald ich in Berlin angekommen bin.
+      en: I'll call you as soon as I've arrived in Berlin.
+      fa: همین‌که به برلین رسیدم، به تو زنگ می‌زنم.
+    alsoAccepted: [sowie]
+
   - word: solange
+    class: conjunction
+    level: B1
+    meaning:
+      en: as long as (for the whole time that)
+      fa: تا وقتی که، در تمام مدتی که
+    definition: "die ganze Zeit, in der etwas so ist: … du Fieber hast, bleibst du im Bett."
+    example:
+      de: Solange es regnet, bleiben die Kinder im Haus.
+      en: As long as it's raining, the children are staying indoors.
+      fa: تا وقتی باران می‌بارد، بچه‌ها در خانه می‌مانند.
+
   - word: bevor
+    class: conjunction
+    level: B1
+    meaning:
+      en: before (+ a clause)
+      fa: پیش از آنکه، قبل از اینکه
+    definition: "früher als etwas anderes: … wir essen, waschen wir uns die Hände."
+    example:
+      de: Bevor ich zur Arbeit gehe, trinke ich einen Kaffee.
+      en: Before I go to work, I have a coffee.
+      fa: پیش از آنکه سر کار بروم، یک قهوه می‌نوشم.
+    alsoAccepted: [ehe]
+
   - word: nachdem
+    class: conjunction
+    level: B1
+    meaning:
+      en: after (+ a clause)
+      fa: پس از آنکه، بعد از اینکه
+    definition: "wenn eine Sache schon fertig ist, kommt die nächste: … er gegessen hatte, ging er schlafen."
+    example:
+      de: Nachdem wir das Museum besucht hatten, gingen wir essen.
+      en: After we had visited the museum, we went for a meal.
+      fa: پس از آنکه از موزه بازدید کردیم، برای غذا خوردن رفتیم.
+
   - word: während
+    class: conjunction
+    level: B1
+    meaning:
+      en: while (at the same time as)
+      fa: در حالی که، هنگامی که
+    definition: "in der gleichen Zeit, in der etwas anderes passiert: … ich koche, hört mein Mann Musik."
+    example:
+      de: Während ich koche, deckt mein Sohn den Tisch.
+      en: While I cook, my son lays the table.
+      fa: در حالی که من آشپزی می‌کنم، پسرم میز را می‌چیند.
+    tooCloseTo: [solange]
+
   - word: falls
+    class: conjunction
+    level: B1
+    meaning:
+      en: in case, if (it should happen)
+      fa: در صورتی که، اگر احیاناً
+    definition: "für den Fall, dass: … es regnet, bleiben wir zu Hause."
+    example:
+      de: Falls du später kommst, schreib mir bitte eine Nachricht.
+      en: In case you come later, please send me a message.
+      fa: اگر احیاناً دیرتر آمدی، لطفاً برایم پیام بفرست.
+    alsoAccepted: [wenn, sofern]
+
   - word: indem
+    class: conjunction
+    level: B1
+    meaning:
+      en: by (doing something)
+      fa: با این کار که، از این راه که
+    definition: "sagt, wie man etwas macht, mit welchem Mittel: Man lernt eine Sprache, … man viel spricht."
+    example:
+      de: Man lernt eine Sprache am besten, indem man viel mit Leuten spricht.
+      en: You learn a language best by talking to people a lot.
+      fa: زبان را از همه بهتر با زیاد حرف زدن با مردم یاد می‌گیرند.
+
   - word: ob
+    class: conjunction
+    level: B1
+    meaning:
+      en: whether (in an indirect yes-or-no question)
+      fa: آیا، که آیا (در پرسش غیرمستقیم)
+    definition: "für eine Frage mit Ja oder Nein in einem Nebensatz: Ich weiß nicht, … er heute kommt."
+    example:
+      de: Weißt du, ob die Apotheke am Samstag geöffnet ist?
+      en: Do you know whether the pharmacy is open on Saturday?
+      fa: می‌دانی که آیا داروخانه شنبه باز است؟
+
   - word: obwohl
+    class: conjunction
+    level: B1
+    meaning:
+      en: although (+ a clause)
+      fa: با اینکه، اگرچه (همراه جمله)
+    definition: "man denkt, etwas passiert nicht, aber es passiert doch: Er geht spazieren, … es regnet."
+    example:
+      de: Obwohl sie müde war, ist sie noch ins Kino gegangen.
+      en: Although she was tired, she still went to the cinema.
+      fa: با اینکه خسته بود، باز هم به سینما رفت.
+    alsoAccepted: [obgleich, obschon, wenngleich]
+    tooCloseTo: [trotz]
+
   - word: sodass
+    class: conjunction
+    level: B1
+    meaning:
+      en: so that (with the result that)
+      fa: به‌طوری که، چنان‌که (نتیجه)
+    definition: "nennt die Folge von etwas: Es regnete stark, … das Spiel ausfallen musste."
+    example:
+      de: Der Zug hatte Verspätung, sodass ich den Anschluss verpasst habe.
+      en: The train was late, so that I missed my connection.
+      fa: قطار تأخیر داشت، به‌طوری که به قطار بعدی‌ام نرسیدم.
+    alsoAccepted: [so dass]
+    tooCloseTo: [damit]
+
   - word: damit
+    class: conjunction
+    level: B1
+    meaning:
+      en: so that (with a goal), in order that
+      fa: تا، برای اینکه (هدف)
+    definition: "nennt das Ziel, mit einem eigenen Subjekt: Ich spreche laut, … alle mich hören."
+    example:
+      de: Ich schreibe dir die Adresse auf, damit du sie nicht vergisst.
+      en: I'll write the address down for you so that you don't forget it.
+      fa: نشانی را برایت می‌نویسم تا فراموشش نکنی.
+    tooCloseTo: [um … zu]
+
   - word: als ob
+    class: conjunction
+    level: B1
+    meaning:
+      en: as if, as though
+      fa: انگار که، مثل اینکه
+    definition: "so, wie es aussieht, aber es ist vielleicht nicht wahr: Er tut so, … er nichts gehört hätte."
+    example:
+      de: Er tut so, als ob er mich nicht kennen würde.
+      en: He acts as if he didn't know me.
+      fa: طوری رفتار می‌کند که انگار مرا نمی‌شناسد.
+    alsoAccepted: [als wenn, wie wenn]
+
   - word: sondern
+    class: conjunction
+    level: B1
+    meaning:
+      en: but (rather), after a negative
+      fa: بلکه
+    definition: "nach „nicht“ oder „kein“, für das Richtige: Ich komme nicht heute, … morgen."
+    example:
+      de: Das ist kein Tee, sondern Kaffee.
+      en: That isn't tea, it's coffee.
+      fa: این چای نیست، بلکه قهوه است.
+    tooCloseTo: [statt]
+
   - word: "entweder … oder"
+    class: conjunction
+    level: B1
+    meaning:
+      en: either … or
+      fa: یا … یا
+    definition: "nur eine von zwei Möglichkeiten, nicht beide: Wir fahren … ans Meer … in die Berge."
+    example:
+      de: Wir fahren im Sommer entweder nach Italien oder nach Spanien.
+      en: In the summer we're going either to Italy or to Spain.
+      fa: تابستان یا به ایتالیا می‌رویم یا به اسپانیا.
+    alsoAccepted: ["entweder ... oder", "entweder...oder", "entweder…oder", "entweder oder"]
+
   - word: "weder … noch"
+    class: conjunction
+    level: B1
+    meaning:
+      en: neither … nor
+      fa: نه … نه
+    definition: "nicht das eine und auch nicht das andere: Er trinkt … Kaffee … Tee."
+    example:
+      de: Ich habe weder Zeit noch Lust auf eine Party.
+      en: I have neither the time nor the wish to go to a party.
+      fa: نه وقت مهمانی دارم، نه حوصله‌اش را.
+    alsoAccepted: ["weder ... noch", "weder...noch", "weder…noch", "weder noch"]
+
   - word: "sowohl … als auch"
+    class: conjunction
+    level: B1
+    meaning:
+      en: both … and, … as well as …
+      fa: هم … هم
+    definition: "das eine und das andere, beide: Sie spricht … Englisch … Französisch."
+    example:
+      de: Sie spricht sowohl Englisch als auch Französisch.
+      en: She speaks both English and French.
+      fa: او هم انگلیسی صحبت می‌کند و هم فرانسوی.
+    alsoAccepted:
+      [
+        "sowohl ... als auch",
+        "sowohl...als auch",
+        "sowohl…als auch",
+        "sowohl als auch",
+        "sowohl … wie auch",
+        "sowohl ... wie auch",
+      ]
+
   - word: "je … desto"
+    class: conjunction
+    level: B1
+    meaning:
+      en: the more …, the more … (the …, the …)
+      fa: هرچه …، … (هرچه بیشتر، بهتر)
+    definition: "eine Sache wächst mit der anderen: … mehr ich übe, … besser spreche ich."
+    example:
+      de: Je mehr ich übe, desto besser spreche ich Deutsch.
+      en: The more I practise, the better I speak German.
+      fa: هرچه بیشتر تمرین می‌کنم، آلمانی را بهتر صحبت می‌کنم.
+    alsoAccepted: ["je ... desto", "je...desto", "je…desto", "je desto", "je … umso", "je ... umso"]
+
   - word: "um … zu"
+    class: conjunction
+    level: B1
+    meaning:
+      en: in order to (+ an infinitive)
+      fa: برای اینکه، به این منظور که (همراه مصدر)
+    definition: "nennt das Ziel, mit einem Infinitiv am Ende: Ich lerne Deutsch, … in Deutschland … arbeiten."
+    example:
+      de: Ich lerne Deutsch, um in Deutschland zu studieren.
+      en: I'm learning German in order to study in Germany.
+      fa: آلمانی یاد می‌گیرم تا در آلمان درس بخوانم.
+    alsoAccepted: ["um ... zu", "um...zu", "um…zu", "um zu"]
+
   - word: soviel
+    class: conjunction
+    level: B1
+    meaning:
+      en: as far as (as far as I know)
+      fa: تا جایی که (تا جایی که می‌دانم)
+    definition: "nach dem, was man weiß oder gehört hat: … ich weiß, ist das Büro heute geschlossen."
+    example:
+      de: Soviel ich weiß, ist die Bibliothek heute geschlossen.
+      en: As far as I know, the library is closed today.
+      fa: تا جایی که می‌دانم، کتابخانه امروز تعطیل است.
+    alsoAccepted: [soweit]
+
   - word: statt
+    class: preposition
+    level: B1
+    meaning:
+      en: instead of
+      fa: به جای
+    definition: "nicht diese Sache, eine andere: Ich trinke heute Tee … Kaffee."
+    example:
+      de: Statt eines Autos hat er sich ein Fahrrad gekauft.
+      en: Instead of a car, he bought himself a bicycle.
+      fa: او به جای ماشین برای خودش یک دوچرخه خرید.
+    alsoAccepted: [anstatt, anstelle, an Stelle]
+
   - word: trotz
+    class: preposition
+    level: B1
+    meaning:
+      en: despite, in spite of (+ a noun)
+      fa: با وجودِ، به‌رغمِ (همراه اسم)
+    definition: "auch wenn etwas dagegen spricht, mit einem Nomen: Wir gehen … des Regens spazieren."
+    example:
+      de: Trotz des schlechten Wetters sind wir wandern gegangen.
+      en: Despite the bad weather we went hiking.
+      fa: با وجود هوای بد، به پیاده‌روی رفتیم.
+    alsoAccepted: [ungeachtet]
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; 126, then 5 questions)
+    date: 2026-11-28
+    questions:
+      w1h74tg5-meaning-en: 521568bd
+      w1h74tg5-meaning-fa: 5926031a
+      w1h74tg5-meaning-de: fa769c95
+      w1h74tg5-word-en: 8c34b225
+      w1h74tg5-word-fa: fe4e38d0
+      w1h74tg5-word-de: 23e32a78
+      w18tuod2-meaning-en: 359ad45c
+      w18tuod2-meaning-fa: 114db301
+      w18tuod2-meaning-de: eedfb8ba
+      w18tuod2-word-en: e0c09109
+      w18tuod2-word-fa: 4a1c454f
+      w18tuod2-word-de: facbea82
+      w1dtn48q-meaning-en: c2ce6e5a
+      w1dtn48q-meaning-fa: cda95b89
+      w1dtn48q-meaning-de: eaec618a
+      w1dtn48q-word-en: f89913e8
+      w1dtn48q-word-fa: a5a5ed1f
+      w1dtn48q-word-de: 9482cfa2
+      w010qacl-meaning-en: 11f90c9a
+      w010qacl-meaning-fa: 58fd0697
+      w010qacl-meaning-de: 069bf8d8
+      w010qacl-word-en: 3f7cb939
+      w010qacl-word-fa: 2c4a9c94
+      w010qacl-word-de: f4f30312
+      w0xif0xr-meaning-en: c075dbf1
+      w0xif0xr-meaning-fa: 93a309c6
+      w0xif0xr-meaning-de: 7bb88f89
+      w0xif0xr-word-en: 3be00a0d
+      w0xif0xr-word-fa: 06b99ee2
+      w0xif0xr-word-de: 257342df
+      w0eihwe3-meaning-en: 2932ea70
+      w0eihwe3-meaning-fa: fbda8b02
+      w0eihwe3-meaning-de: 9e02b147
+      w0eihwe3-word-en: 53ae8bfe
+      w0eihwe3-word-fa: 3fe92de7
+      w0eihwe3-word-de: f6118977
+      w199nhv1-meaning-en: b884cf1f
+      w199nhv1-meaning-fa: 8981e7b8
+      w199nhv1-meaning-de: 994fdb8b
+      w199nhv1-word-en: cc5051f0
+      w199nhv1-word-fa: 5a4d8a0f
+      w199nhv1-word-de: d8037571
+      w1hxkspy-meaning-en: c6ee44ac
+      w1hxkspy-meaning-fa: 4ccd4957
+      w1hxkspy-meaning-de: 15f35279
+      w1hxkspy-word-en: 07bfbc77
+      w1hxkspy-word-fa: 08415ae7
+      w1hxkspy-word-de: a4cb2f28
+      w129qa23-meaning-en: c8c0b4d0
+      w129qa23-meaning-fa: 448f2e30
+      w129qa23-meaning-de: ede7a5ba
+      w129qa23-word-en: b7d546d4
+      w129qa23-word-fa: 58b5f592
+      w129qa23-word-de: eb1c8fbf
+      w0i6qyr8-meaning-en: 5aa07129
+      w0i6qyr8-meaning-fa: 35adff02
+      w0i6qyr8-meaning-de: 29df5cdf
+      w0i6qyr8-word-en: 108fab6c
+      w0i6qyr8-word-fa: 9ecc0c74
+      w0i6qyr8-word-de: edb8a1a8
+      w06jbwtc-meaning-en: "57997344"
+      w06jbwtc-meaning-fa: 83719a10
+      w06jbwtc-meaning-de: 4544cf35
+      w06jbwtc-word-en: f9d6d188
+      w06jbwtc-word-fa: 513700d4
+      w06jbwtc-word-de: eccf00cc
+      w0y0bkdl-meaning-en: 1cf4e66d
+      w0y0bkdl-meaning-fa: e4807b8c
+      w0y0bkdl-meaning-de: 175afce0
+      w0y0bkdl-word-en: 28eae199
+      w0y0bkdl-word-fa: ae2a2130
+      w0y0bkdl-word-de: 1bcfd728
+      w04xjh4d-meaning-en: 2b06b900
+      w04xjh4d-meaning-fa: "42492341"
+      w04xjh4d-meaning-de: d7308f11
+      w04xjh4d-word-en: 92df7bb4
+      w04xjh4d-word-fa: 6989b879
+      w04xjh4d-word-de: d65e4bbd
+      w18p7x8x-meaning-en: a2a09050
+      w18p7x8x-meaning-fa: 9bf29c6e
+      w18p7x8x-meaning-de: 0f95adc0
+      w18p7x8x-word-en: 2f35d02a
+      w18p7x8x-word-fa: e9b949cf
+      w18p7x8x-word-de: b8fdcdda
+      w08fy4ln-meaning-en: ab3c503d
+      w08fy4ln-meaning-fa: fd8e1039
+      w08fy4ln-meaning-de: 555f035c
+      w08fy4ln-word-en: 09b3c9c9
+      w08fy4ln-word-fa: b68a0650
+      w08fy4ln-word-de: 4afab9f9
+      w1422g2l-meaning-en: ad5e0127
+      w1422g2l-meaning-fa: 3b0df750
+      w1422g2l-meaning-de: db2bac9d
+      w1422g2l-word-en: aafe3ec5
+      w1422g2l-word-fa: fb92614e
+      w1422g2l-word-de: 39703fa8
+      w1luogq2-meaning-en: 209a2e9b
+      w1luogq2-meaning-fa: fff7d2d8
+      w1luogq2-meaning-de: 0b3fe587
+      w1luogq2-word-en: 99dd3f09
+      w1luogq2-word-fa: 43348a1a
+      w1luogq2-word-de: 14248fdb
+      w0uahht4-meaning-en: 2783cff4
+      w0uahht4-meaning-fa: f42863e2
+      w0uahht4-meaning-de: 9a5061d2
+      w0uahht4-word-en: e4bb9200
+      w0uahht4-word-fa: 23da6d8e
+      w0uahht4-word-de: 950d6c70
+      w0jrughn-meaning-en: a31e818b
+      w0jrughn-meaning-fa: a6a7daab
+      w0jrughn-meaning-de: 6717acc1
+      w0jrughn-word-en: dcd7f5bd
+      w0jrughn-word-fa: 3ce97a72
+      w0jrughn-word-de: 0bb9cc09
+      w1mfl6iv-meaning-en: 192f7b77
+      w1mfl6iv-meaning-fa: "90689396"
+      w1mfl6iv-meaning-de: f29a2584
+      w1mfl6iv-word-en: "4403e528"
+      w1mfl6iv-word-fa: 53aafe09
+      w1mfl6iv-word-de: 4335a8fe
+      w0yw9oit-meaning-en: 0f7a0b56
+      w0yw9oit-meaning-fa: 2f9b1d73
+      w0yw9oit-meaning-de: 50b99c7e
+      w0yw9oit-word-en: aeac7ed6
+      w0yw9oit-word-fa: b8e40108
+      w0yw9oit-word-de: d8c6f3f6

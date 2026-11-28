@@ -1,38 +1,524 @@
 # Vocabulary theme of A2. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-vehicles-trips
 kind: vocabulary
 level: A2
 chapter: a2-words-health-town
 order: 3
-status: coming-soon
+status: published
 title:
   en: "Vehicles and trips"
   fa: "وسیله‌های نقلیه و سفر"
   de: "Fahrzeuge und Reisen"
+attemptSize: 15
 words:
+  # "parkieren" is the Swiss word for the same thing.
   - word: parken
+    class: verb
+    level: A2
+    meaning:
+      en: to park
+      fa: پارک کردن (خودرو)
+    definition: ein Auto an einem Ort abstellen und dort stehen lassen
+    example:
+      de: Hier dürfen Sie nicht parken.
+      en: You can't park here.
+      fa: اینجا نباید پارک کنید.
+    alsoAccepted: [parkieren]
+
   - word: Wagen
+    class: noun
+    article: der
+    plural: Wagen
+    level: A2
+    meaning:
+      en: car; carriage, coach (of a train)
+      fa: خودرو؛ واگن (قطار)
+    definition: ein anderes Wort für ein Auto; auch ein Teil von einem Zug
+    example:
+      de: Unser Wagen ist leider kaputt.
+      en: Unfortunately our car has broken down.
+      fa: متأسفانه خودرومان خراب شده است.
+
   - word: Motor
+    class: noun
+    article: der
+    plural: Motoren
+    level: A2
+    meaning:
+      en: engine, motor
+      fa: موتور (ماشین)
+    definition: die Maschine in einem Auto oder Boot, die es bewegt
+    example:
+      de: Der Motor macht komische Geräusche.
+      en: The engine is making strange noises.
+      fa: موتور صداهای عجیبی می‌دهد.
+
+  # A tyre sits on a wheel; neither meaning is offered as a wrong one for the other.
   - word: Reifen
+    class: noun
+    article: der
+    plural: Reifen
+    level: A2
+    meaning:
+      en: tyre
+      fa: لاستیک (چرخ)
+    definition: der Ring aus Gummi mit Luft darin, der um ein Rad liegt
+    example:
+      de: Im Winter brauchen wir andere Reifen.
+      en: In winter we need different tyres.
+      fa: در زمستان لاستیک‌های دیگری لازم داریم.
+    tooCloseTo: [Rad]
+
   - word: Motorroller
+    class: noun
+    article: der
+    plural: Motorroller
+    level: A2
+    meaning:
+      en: (motor) scooter
+      fa: اسکوتر موتوری
+    definition: ein leichtes Fahrzeug mit zwei kleinen Rädern und einem Motor, auf dem man wie auf einem Stuhl sitzt
+    example:
+      de: In der Stadt fährt sie mit dem Motorroller zur Arbeit.
+      en: In town she rides her scooter to work.
+      fa: او در شهر با اسکوتر موتوری سر کار می‌رود.
+    alsoAccepted: [der Roller]
+
   - word: Rad
+    class: noun
+    article: das
+    plural: Räder
+    level: A2
+    meaning:
+      en: wheel; bike (short for bicycle)
+      fa: چرخ؛ دوچرخه
+    definition: das runde Teil, auf dem ein Auto rollt; auch kurz für Fahrrad
+    example:
+      de: Ein Auto hat vier Räder.
+      en: A car has four wheels.
+      fa: خودرو چهار چرخ دارد.
+    tooCloseTo: [Reifen]
+
   - word: Werkstatt
+    class: noun
+    article: die
+    plural: Werkstätten
+    level: A2
+    meaning:
+      en: (repair) garage, workshop
+      fa: تعمیرگاه، کارگاه
+    definition: dort repariert man Autos oder andere Dinge
+    example:
+      de: Das Auto ist seit Montag in der Werkstatt.
+      en: The car has been at the garage since Monday.
+      fa: خودرو از دوشنبه در تعمیرگاه است.
+    alsoAccepted: [die Autowerkstatt]
+
+  # "der Führerausweis" is the Swiss word for the same thing.
   - word: Führerschein
+    class: noun
+    article: der
+    plural: Führerscheine
+    level: A2
+    meaning:
+      en: driving licence
+      fa: گواهینامهٔ رانندگی
+    definition: ein Dokument, das zeigt, dass eine Person Auto fahren darf
+    example:
+      de: Mit achtzehn hat er den Führerschein gemacht.
+      en: He got his driving licence at eighteen.
+      fa: او در هجده‌سالگی گواهینامهٔ رانندگی گرفت.
+    alsoAccepted: [der Führerausweis]
+
   - word: Fahrplan
+    class: noun
+    article: der
+    plural: Fahrpläne
+    level: A2
+    meaning:
+      en: timetable (of trains or buses)
+      fa: جدول زمان حرکت (قطار یا اتوبوس)
+    definition: eine Liste, auf der steht, wann Busse oder Züge abfahren und ankommen
+    example:
+      de: Laut Fahrplan kommt der Bus um 7:15 Uhr.
+      en: According to the timetable, the bus comes at 7.15.
+      fa: طبق جدول حرکت، اتوبوس ساعت ۷:۱۵ می‌آید.
+
   - word: ICE
+    class: noun
+    article: der
+    plural: ICEs
+    level: A2
+    meaning:
+      en: the German high-speed train (Intercity-Express)
+      fa: قطار سریع‌السیر آلمان
+    definition: ein sehr schneller Zug der Deutschen Bahn zwischen großen Städten
+    example:
+      de: Mit dem ICE sind wir in vier Stunden in München.
+      en: By ICE we'll be in Munich in four hours.
+      fa: با قطار سریع‌السیر چهار ساعته به مونیخ می‌رسیم.
+    alsoAccepted: [der Intercity-Express]
+
   - word: Verspätung
+    class: noun
+    article: die
+    plural: Verspätungen
+    level: A2
+    meaning:
+      en: delay, late arrival
+      fa: تأخیر (قطار، اتوبوس یا هواپیما)
+    definition: wenn ein Zug oder Bus später kommt, als er soll
+    example:
+      de: Der Zug hat zwanzig Minuten Verspätung.
+      en: The train is twenty minutes late.
+      fa: قطار بیست دقیقه تأخیر دارد.
+
   - word: umsteigen
+    class: verb
+    level: A2
+    meaning:
+      en: to change (trains or buses)
+      fa: عوض کردن (قطار یا اتوبوس)
+    definition: aus einem Zug oder Bus aussteigen und in einen anderen einsteigen
+    example:
+      de: In Köln müssen wir umsteigen.
+      en: We have to change in Cologne.
+      fa: در کلن باید قطار عوض کنیم.
+
   - word: verpassen
+    class: verb
+    level: A2
+    meaning:
+      en: to miss (a train, a bus, a chance)
+      fa: از دست دادن (قطار، اتوبوس، فرصت)
+    definition: zu spät kommen, so dass der Zug oder Bus schon weg ist
+    example:
+      de: Beeil dich, sonst verpassen wir den Bus!
+      en: Hurry up, or we'll miss the bus!
+      fa: عجله کن، وگرنه به اتوبوس نمی‌رسیم!
+    alsoAccepted: [versäumen]
+
   - word: erreichen
+    class: verb
+    level: A2
+    meaning:
+      en: to reach (a place, a person by phone); to catch (a train in time)
+      fa: رسیدن به (جایی)؛ به‌موقع رسیدن (به قطار)
+    definition: zu einem Ort kommen, zu dem man wollte, oder eine Person am Telefon sprechen können
+    example:
+      de: Wir haben den Zug gerade noch erreicht.
+      en: We only just caught the train.
+      fa: به‌زحمت به قطار رسیدیم.
+
   - word: Flug
+    class: noun
+    article: der
+    plural: Flüge
+    level: A2
+    meaning:
+      en: flight
+      fa: پرواز
+    definition: eine Reise in der Luft von einem Flughafen zu einem anderen; sie hat eine Nummer und eine feste Zeit
+    example:
+      de: Der Flug nach Rom dauert zwei Stunden.
+      en: The flight to Rome takes two hours.
+      fa: پرواز به رم دو ساعت طول می‌کشد.
+
   - word: Schiff
+    class: noun
+    article: das
+    plural: Schiffe
+    level: A2
+    meaning:
+      en: ship
+      fa: کشتی
+    definition: ein großes Boot, das Menschen oder Waren über das Meer bringt
+    example:
+      de: Wir fahren mit dem Schiff auf die Insel.
+      en: We're going to the island by ship.
+      fa: با کشتی به جزیره می‌رویم.
+
+  # Booking and reserving overlap; neither meaning is offered as a wrong one for the other.
   - word: buchen
+    class: verb
+    level: A2
+    meaning:
+      en: to book (a trip, a flight, a course)
+      fa: رزرو کردن و خریدن (سفر، پرواز، دوره)
+    definition: eine Reise, einen Flug oder einen Kurs fest bestellen
+    example:
+      de: Wir haben den Urlaub schon im Januar gebucht.
+      en: We booked the holiday back in January.
+      fa: تعطیلات را از همان ژانویه رزرو کرده‌ایم.
+    tooCloseTo: [reservieren]
+
   - word: reservieren
+    class: verb
+    level: A2
+    meaning:
+      en: to reserve (a table, a seat)
+      fa: جا رزرو کردن (میز یا صندلی)
+    definition: sagen, dass man einen Tisch im Restaurant oder einen Platz haben möchte, damit er frei bleibt
+    example:
+      de: Ich möchte einen Tisch für vier Personen reservieren.
+      en: I'd like to reserve a table for four.
+      fa: می‌خواهم میزی برای چهار نفر رزرو کنم.
+    alsoAccepted: [vorbestellen]
+    tooCloseTo: [buchen]
+
   - word: verreisen
+    class: verb
+    level: A2
+    meaning:
+      en: to go away (on a trip)
+      fa: برای مدتی به سفر رفتن و از خانه دور بودن
+    definition: für einige Zeit von zu Hause wegfahren, zum Beispiel in den Urlaub
+    example:
+      de: Im August verreisen wir für zwei Wochen.
+      en: In August we're going away for two weeks.
+      fa: در ماه اوت دو هفته به سفر می‌رویم.
+    alsoAccepted: [wegfahren]
+
   - word: Tour
+    class: noun
+    article: die
+    plural: Touren
+    level: A2
+    meaning:
+      en: tour (to several places, by bike, by bus or on foot)
+      fa: تور، گشت (به چند جا، با دوچرخه، اتوبوس یا پیاده)
+    definition: eine Fahrt oder Wanderung zu mehreren Orten, mit dem Rad, dem Bus oder zu Fuß
+    example:
+      de: Am Wochenende machen wir eine Tour mit dem Fahrrad.
+      en: At the weekend we're going on a bike tour.
+      fa: آخر هفته با دوچرخه به گشت می‌رویم.
+
   - word: Tourist
+    class: noun
+    article: der
+    plural: Touristen
+    level: A2
+    meaning:
+      en: tourist
+      fa: گردشگر، توریست
+    definition: jemand, der eine fremde Stadt oder ein fremdes Land besucht, um die Sehenswürdigkeiten zu sehen
+    example:
+      de: Im Sommer sind viele Touristen in der Altstadt.
+      en: In summer there are lots of tourists in the old town.
+      fa: تابستان‌ها گردشگران زیادی در بخش قدیمی شهر هستند.
+    alsoAccepted: [die Touristin]
+
+  # A youth hostel is one kind of accommodation; neither meaning is offered as a wrong one for the other.
   - word: Unterkunft
+    class: noun
+    article: die
+    plural: Unterkünfte
+    level: A2
+    meaning:
+      en: accommodation, place to stay
+      fa: محل اقامت در سفر، جای خواب (مثلاً هتل)
+    definition: ein Ort, an dem man auf einer Reise schläft, zum Beispiel ein Hotel
+    example:
+      de: Wir suchen noch eine günstige Unterkunft in Hamburg.
+      en: We're still looking for cheap accommodation in Hamburg.
+      fa: هنوز دنبال محل اقامت ارزانی در هامبورگ هستیم.
+    tooCloseTo: [Jugendherberge]
+
   - word: Jugendherberge
+    class: noun
+    article: die
+    plural: Jugendherbergen
+    level: A2
+    meaning:
+      en: youth hostel
+      fa: مهمان‌سرای جوانان
+    definition: dort übernachten Schulklassen auf einer Klassenfahrt; sie ist billig und hat Zimmer mit vielen Betten
+    example:
+      de: Die Klasse übernachtet in einer Jugendherberge.
+      en: The class is staying the night in a youth hostel.
+      fa: کلاس شب را در مهمان‌سرای جوانان می‌گذراند.
+    tooCloseTo: [Unterkunft]
+
   - word: Zelt
+    class: noun
+    article: das
+    plural: Zelte
+    level: A2
+    meaning:
+      en: tent
+      fa: چادر (مسافرتی)
+    definition: ein kleines Haus aus Stoff, in dem man beim Camping schläft
+    example:
+      de: Wir schlafen im Zelt am See.
+      en: We're sleeping in a tent by the lake.
+      fa: در چادری کنار دریاچه می‌خوابیم.
+
   - word: unterwegs
+    class: adverb
+    level: A2
+    meaning:
+      en: on the way, on the road
+      fa: در راه، در سفر
+    definition: auf dem Weg von einem Ort zu einem anderen
+    example:
+      de: Ich bin schon unterwegs und komme in zehn Minuten.
+      en: I'm already on my way and will be there in ten minutes.
+      fa: در راهم و ده دقیقهٔ دیگر می‌رسم.
+
+review:
+  - reviewer: "independent AI agents (three fresh Claude Opus 5.5 subagents, review
+      sheet only: all 150 questions, then the 59 changed after the first one's
+      answers, then the 9 changed after the second one's; not people)"
+    date: 2026-11-28
+    questions:
+      w04kn40m-meaning-en: 3720e2a6
+      w04kn40m-meaning-fa: 0005015b
+      w04kn40m-meaning-de: 2dca8281
+      w04kn40m-word-en: f222b97d
+      w04kn40m-word-fa: e46e9845
+      w04kn40m-word-de: a2d9e06d
+      w0h9zc3m-meaning-en: 43841d77
+      w0h9zc3m-meaning-fa: cd94d90f
+      w0h9zc3m-meaning-de: 1a0c8951
+      w0h9zc3m-word-en: f4ca48d8
+      w0h9zc3m-word-fa: 980c7c3b
+      w0h9zc3m-word-de: c62da5a8
+      w1c9h2ai-meaning-en: 6b6291ad
+      w1c9h2ai-meaning-fa: 8e57a7f0
+      w1c9h2ai-meaning-de: 5cf6b300
+      w1c9h2ai-word-en: "25808e49"
+      w1c9h2ai-word-fa: 81c95e6c
+      w1c9h2ai-word-de: 1ab1f933
+      w0lja8zi-meaning-en: b9b68311
+      w0lja8zi-meaning-fa: c17e4c97
+      w0lja8zi-meaning-de: 061feb47
+      w0lja8zi-word-en: b6d55cbc
+      w0lja8zi-word-fa: 1319eb04
+      w0lja8zi-word-de: 50d50d1f
+      w1oodqx6-meaning-en: 308dfcde
+      w1oodqx6-meaning-fa: 34dd2475
+      w1oodqx6-meaning-de: ffe1c0bc
+      w1oodqx6-word-en: 2cae5617
+      w1oodqx6-word-fa: b065909f
+      w1oodqx6-word-de: aa4ee9d6
+      w1vd8ytm-meaning-en: 3dd21841
+      w1vd8ytm-meaning-fa: 5a4e81a3
+      w1vd8ytm-meaning-de: 2e5036a4
+      w1vd8ytm-word-en: "9998e416"
+      w1vd8ytm-word-fa: "80108e26"
+      w1vd8ytm-word-de: 9c553416
+      w0fp95yl-meaning-en: ea367ca8
+      w0fp95yl-meaning-fa: e0c8837f
+      w0fp95yl-meaning-de: 7f553b86
+      w0fp95yl-word-en: bfa14104
+      w0fp95yl-word-fa: d2bf49bd
+      w0fp95yl-word-de: 5dcc8b29
+      w11bylcz-meaning-en: 970b3d01
+      w11bylcz-meaning-fa: 7b62b2f1
+      w11bylcz-meaning-de: 0ac6abcb
+      w11bylcz-word-en: 6e15f913
+      w11bylcz-word-fa: 779715aa
+      w11bylcz-word-de: 14763abc
+      w0c1xern-meaning-en: 279a184d
+      w0c1xern-meaning-fa: f9d6e323
+      w0c1xern-meaning-de: 5c02a358
+      w0c1xern-word-en: 3d6a2d6f
+      w0c1xern-word-fa: 78c83982
+      w0c1xern-word-de: 6b01e005
+      w1tsi79s-meaning-en: f47d248b
+      w1tsi79s-meaning-fa: a7d7a51b
+      w1tsi79s-meaning-de: 054b86f7
+      w1tsi79s-word-en: fb00c5c2
+      w1tsi79s-word-fa: 78b25860
+      w1tsi79s-word-de: 015f6706
+      w0s8djvt-meaning-en: 5ec5d1f6
+      w0s8djvt-meaning-fa: f1d20128
+      w0s8djvt-meaning-de: cc9bcad6
+      w0s8djvt-word-en: b6d7978a
+      w0s8djvt-word-fa: 9e63cf2e
+      w0s8djvt-word-de: 2491b89e
+      w0kbshn5-meaning-en: f3cc4e6a
+      w0kbshn5-meaning-fa: 6b298a0c
+      w0kbshn5-meaning-de: 9a6f58c3
+      w0kbshn5-word-en: ea724759
+      w0kbshn5-word-fa: f4a29c6f
+      w0kbshn5-word-de: 8a967ab6
+      w0gaho0x-meaning-en: fa9f7978
+      w0gaho0x-meaning-fa: 58a71e4d
+      w0gaho0x-meaning-de: 0415ca10
+      w0gaho0x-word-en: 70059f78
+      w0gaho0x-word-fa: 8b163be8
+      w0gaho0x-word-de: 312a28a3
+      w0pdfzwa-meaning-en: 8f754965
+      w0pdfzwa-meaning-fa: 673a6a88
+      w0pdfzwa-meaning-de: edeb4f4a
+      w0pdfzwa-word-en: 2d04cf1f
+      w0pdfzwa-word-fa: 1b6bfdbc
+      w0pdfzwa-word-de: c16000ca
+      w0cezp9b-meaning-en: eb228ab5
+      w0cezp9b-meaning-fa: 62da059e
+      w0cezp9b-meaning-de: 7d723038
+      w0cezp9b-word-en: f04eee09
+      w0cezp9b-word-fa: 9c42f44c
+      w0cezp9b-word-de: ff19c59c
+      w1yyqdr9-meaning-en: 5771dd6c
+      w1yyqdr9-meaning-fa: 96dda432
+      w1yyqdr9-meaning-de: 69d0f05c
+      w1yyqdr9-word-en: dbce02ea
+      w1yyqdr9-word-fa: f82e844a
+      w1yyqdr9-word-de: 187f035f
+      w124ki0x-meaning-en: 599fc69a
+      w124ki0x-meaning-fa: d609aea6
+      w124ki0x-meaning-de: bfd2a05f
+      w124ki0x-word-en: 81d2adc4
+      w124ki0x-word-fa: 11058c09
+      w124ki0x-word-de: c52486e2
+      w14su96h-meaning-en: ff078491
+      w14su96h-meaning-fa: 790e37fa
+      w14su96h-meaning-de: 65f91691
+      w14su96h-word-en: 09d234fe
+      w14su96h-word-fa: b88d8e4f
+      w14su96h-word-de: e2d71fb8
+      w1nmdc9a-meaning-en: d0ed361f
+      w1nmdc9a-meaning-fa: 2f9490fa
+      w1nmdc9a-meaning-de: a3c6285c
+      w1nmdc9a-word-en: 7eb25e88
+      w1nmdc9a-word-fa: 28caf37b
+      w1nmdc9a-word-de: 7013f2e8
+      w198thjd-meaning-en: bd375935
+      w198thjd-meaning-fa: 02d4aef7
+      w198thjd-meaning-de: ee6c3154
+      w198thjd-word-en: 35bb1ada
+      w198thjd-word-fa: 19316c91
+      w198thjd-word-de: 4aa178af
+      w0rde9ct-meaning-en: ca00601f
+      w0rde9ct-meaning-fa: 0b968f75
+      w0rde9ct-meaning-de: 1dd458ff
+      w0rde9ct-word-en: fde83cd0
+      w0rde9ct-word-fa: 9003a4c7
+      w0rde9ct-word-de: 12f949c8
+      w0m5y7tn-meaning-en: 1cd62ce2
+      w0m5y7tn-meaning-fa: eb34b39b
+      w0m5y7tn-meaning-de: 35e21e36
+      w0m5y7tn-word-en: c4374288
+      w0m5y7tn-word-fa: a734d00d
+      w0m5y7tn-word-de: "3e714146"
+      w0o0w92z-meaning-en: 2e4e8a74
+      w0o0w92z-meaning-fa: 95e0467a
+      w0o0w92z-meaning-de: 473a6120
+      w0o0w92z-word-en: ecc3bf3d
+      w0o0w92z-word-fa: 2de7d22f
+      w0o0w92z-word-de: e29b417e
+      w1mp2hg9-meaning-en: 0346fee6
+      w1mp2hg9-meaning-fa: 1c451165
+      w1mp2hg9-meaning-de: 2b1343d3
+      w1mp2hg9-word-en: 6a10eca2
+      w1mp2hg9-word-fa: 4a508b06
+      w1mp2hg9-word-de: cae0c6d3
+      w06arg6p-meaning-en: a648f38e
+      w06arg6p-meaning-fa: 46e1afe5
+      w06arg6p-meaning-de: 69b15266
+      w06arg6p-word-en: 68e33f0e
+      w06arg6p-word-fa: 6853b88f
+      w06arg6p-word-de: b7f1d767

@@ -1,40 +1,587 @@
 # Vocabulary theme of A2. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-school-subjects
 kind: vocabulary
 level: A2
 chapter: a2-words-school-work
 order: 1
-status: coming-soon
+status: published
 title:
   en: "School and school subjects"
   fa: "مدرسه و درس‌ها"
   de: "Schule und Schulfächer"
+attemptSize: 15
 words:
   - word: Fach
-  - word: Biologie
-  - word: Chemie
-  - word: Deutsch
-  - word: Englisch
-  - word: Französisch
-  - word: Geografie
-  - word: Latein
-  - word: Mathematik
-  - word: Physik
-  - word: Sozialkunde
+    class: noun
+    article: das
+    plural: Fächer
+    level: A2
+    meaning:
+      en: subject (at school)
+      fa: درس، مادهٔ درسی
+    definition: ein Teil vom Unterricht in der Schule, zum Beispiel Kunst oder Sport
+    example:
+      de: Welches Fach hast du am liebsten?
+      en: Which subject do you like best?
+      fa: کدام درس را از همه بیشتر دوست داری؟
+    alsoAccepted: [das Schulfach, das Unterrichtsfach]
+
   - word: Stundenplan
-  - word: Klassenfahrt
-  - word: Sekretariat
-  - word: Direktor
-  - word: Note
-  - word: Zeugnis
+    class: noun
+    article: der
+    plural: Stundenpläne
+    level: A2
+    meaning:
+      en: timetable (of lessons)
+      fa: برنامهٔ هفتگی کلاس‌ها
+    definition: eine Liste, auf der steht, an welchem Tag und um wie viel Uhr man welchen Unterricht hat
+    example:
+      de: Laut Stundenplan haben wir am Montag zuerst Sport.
+      en: According to the timetable we have PE first on Monday.
+      fa: طبق برنامهٔ هفتگی، دوشنبه اول ورزش داریم.
+
+  # Languages are mostly said without an article ("Ich lerne Deutsch"), but they are neuter
+  # ("Mein Deutsch ist nicht so gut"): the node teaches the article and accepts the bare word.
+  - word: Deutsch
+    class: noun
+    article: das
+    number: singular-only
+    level: A2
+    meaning:
+      en: German (the language, also the school subject)
+      fa: زبان آلمانی، آلمانی (درس)
+    definition: die Sprache, die man in Deutschland, in Österreich und in der Schweiz spricht
+    example:
+      de: Mein Deutsch wird jeden Tag ein bisschen besser.
+      en: My German is getting a little better every day.
+      fa: آلمانی‌ام هر روز کمی بهتر می‌شود.
+    alsoAccepted: [Deutsch, das Deutsche]
+
+  - word: Englisch
+    class: noun
+    article: das
+    number: singular-only
+    level: A2
+    meaning:
+      en: English (the language, also the school subject)
+      fa: زبان انگلیسی، انگلیسی (درس)
+    definition: die Sprache, die man in England, in den USA und in Australien spricht
+    example:
+      de: Wir haben dreimal in der Woche Englisch.
+      en: We have English three times a week.
+      fa: هفته‌ای سه بار انگلیسی داریم.
+    alsoAccepted: [Englisch, das Englische]
+
+  - word: Französisch
+    class: noun
+    article: das
+    number: singular-only
+    level: A2
+    meaning:
+      en: French (the language, also the school subject)
+      fa: زبان فرانسوی، فرانسوی (درس)
+    definition: die Sprache, die man in Frankreich spricht
+    example:
+      de: Meine Schwester lernt seit zwei Jahren Französisch.
+      en: My sister has been learning French for two years.
+      fa: خواهرم دو سال است که فرانسوی یاد می‌گیرد.
+    alsoAccepted: [Französisch, das Französische]
+
+  - word: Latein
+    class: noun
+    article: das
+    number: singular-only
+    level: A2
+    meaning:
+      en: Latin (the old language, also the school subject)
+      fa: زبان لاتین، لاتین (درس)
+    definition: die alte Sprache der Römer, die man heute fast nur noch in der Schule lernt
+    example:
+      de: Latein ist schwer, aber es hilft beim Lernen von anderen Sprachen.
+      en: Latin is hard, but it helps with learning other languages.
+      fa: لاتین سخت است، اما به یادگیری زبان‌های دیگر کمک می‌کند.
+    alsoAccepted: [Latein, das Lateinische]
+
+  - word: Mathematik
+    class: noun
+    article: die
+    number: singular-only
+    level: A2
+    meaning:
+      en: mathematics, maths
+      fa: ریاضی، ریاضیات
+    definition: das Fach, in dem man mit Zahlen rechnet und Aufgaben löst
+    example:
+      de: Mathematik war in der Schule nie mein Lieblingsfach.
+      en: Maths was never my favourite subject at school.
+      fa: ریاضی در مدرسه هیچ‌وقت درس محبوبم نبود.
+
+  - word: Physik
+    class: noun
+    article: die
+    number: singular-only
+    level: A2
+    meaning:
+      en: physics
+      fa: فیزیک
+    definition: das Fach, in dem man lernt, wie Licht, Wärme, Strom und Bewegung funktionieren
+    example:
+      de: In Physik machen wir heute ein Experiment mit Magneten.
+      en: In physics we are doing an experiment with magnets today.
+      fa: امروز در درس فیزیک با آهن‌ربا آزمایش انجام می‌دهیم.
+
+  - word: Chemie
+    class: noun
+    article: die
+    number: singular-only
+    level: A2
+    meaning:
+      en: chemistry
+      fa: شیمی
+    definition: das Fach, in dem man lernt, woraus Wasser, Luft und andere Materialien bestehen
+    example:
+      de: Morgen schreiben wir einen Test in Chemie.
+      en: Tomorrow we have a chemistry test.
+      fa: فردا امتحان شیمی داریم.
+
+  - word: Biologie
+    class: noun
+    article: die
+    number: singular-only
+    level: A2
+    meaning:
+      en: biology
+      fa: زیست‌شناسی
+    definition: das Fach, in dem man etwas über Pflanzen, Tiere und den menschlichen Körper lernt
+    example:
+      de: In Biologie sprechen wir gerade über Bienen.
+      en: In biology we are talking about bees at the moment.
+      fa: این روزها در درس زیست‌شناسی دربارهٔ زنبورهای عسل صحبت می‌کنیم.
+
+  - word: Geografie
+    class: noun
+    article: die
+    number: singular-only
+    level: A2
+    meaning:
+      en: geography
+      fa: جغرافیا
+    definition: das Fach, in dem man etwas über Länder, Berge, Flüsse und das Klima auf der Erde lernt
+    example:
+      de: In Geografie lernen wir die Hauptstädte von Europa.
+      en: In geography we are learning the capitals of Europe.
+      fa: در درس جغرافیا پایتخت‌های اروپا را یاد می‌گیریم.
+    alsoAccepted: [die Geographie, die Erdkunde]
+
+  # The subject has other names in some German states: Gemeinschaftskunde, Politik.
+  - word: Sozialkunde
+    class: noun
+    article: die
+    number: singular-only
+    level: A2
+    meaning:
+      en: social studies, civics
+      fa: علوم اجتماعی (درس)
+    definition: das Fach, in dem man etwas über Politik und das Leben in der Gesellschaft lernt
+    example:
+      de: In Sozialkunde sprechen wir über die Wahlen.
+      en: In social studies we are talking about the elections.
+      fa: در درس علوم اجتماعی دربارهٔ انتخابات صحبت می‌کنیم.
+    alsoAccepted: [die Gemeinschaftskunde, die Gesellschaftskunde, die Politische Bildung, die Staatskunde]
+
   - word: Heft
+    class: noun
+    article: das
+    plural: Hefte
+    level: A2
+    meaning:
+      en: exercise book
+      fa: دفتر مشق، دفترچه
+    definition: einige Blätter Papier mit einem dünnen Umschlag, in die man in der Schule schreibt
+    example:
+      de: Schreibt die neuen Wörter bitte in euer Heft.
+      en: Please write the new words in your exercise books.
+      fa: لطفاً واژه‌های تازه را در دفترتان بنویسید.
+    alsoAccepted: [das Schulheft, das Übungsheft]
+
   - word: Stift
+    class: noun
+    article: der
+    plural: Stifte
+    level: A2
+    meaning:
+      en: pen or pencil (the general word for anything you write with)
+      fa: قلم، خودکار یا مداد
+    definition: das allgemeine Wort für Kuli, Bleistift oder Füller, also für eine Sache zum Schreiben oder Malen
+    example:
+      de: Kannst du mir bitte einen Stift leihen?
+      en: Can you lend me a pen, please?
+      fa: می‌توانی یک خودکار به من قرض بدهی؟
+    alsoAccepted: [der Schreibstift]
+
   - word: Tafel
+    class: noun
+    article: die
+    plural: Tafeln
+    level: A2
+    meaning:
+      en: board (in a classroom)
+      fa: تخته (کلاس)
+    definition: die große Fläche an der Wand im Klassenzimmer, auf die die Lehrerin schreibt
+    example:
+      de: Die Lehrerin schreibt die Aufgabe an die Tafel.
+      en: The teacher writes the exercise on the board.
+      fa: معلم تمرین را روی تخته می‌نویسد.
+    alsoAccepted: [die Wandtafel, die Schultafel]
+
   - word: Wörterbuch
+    class: noun
+    article: das
+    plural: Wörterbücher
+    level: A2
+    meaning:
+      en: dictionary
+      fa: فرهنگ لغت، واژه‌نامه
+    definition: ein Buch, in dem man nachsehen kann, was ein Wort bedeutet
+    example:
+      de: Darf man in der Prüfung ein Wörterbuch benutzen?
+      en: Are you allowed to use a dictionary in the exam?
+      fa: در امتحان می‌شود از فرهنگ لغت استفاده کرد؟
+
   - word: Bibliothek
+    class: noun
+    article: die
+    plural: Bibliotheken
+    level: A2
+    meaning:
+      en: library
+      fa: کتابخانه
+    definition: ein Haus oder ein Raum mit vielen Büchern, die man dort lesen oder nach Hause mitnehmen kann
+    example:
+      de: Nach dem Unterricht lerne ich oft in der Bibliothek.
+      en: After lessons I often study in the library.
+      fa: بعد از کلاس اغلب در کتابخانه درس می‌خوانم.
+    alsoAccepted: [die Bücherei]
+
   - word: Cafeteria
+    class: noun
+    article: die
+    plural: Cafeterias
+    level: A2
+    meaning:
+      en: cafeteria (a small, simple café at a school, a university or a firm)
+      fa: کافه‌تریا
+    definition: ein kleines, einfaches Café in einer Schule, einer Universität oder einer Firma, wo man Kaffee und kleine Snacks kauft
+    example:
+      de: In der Pause kaufen wir uns etwas in der Cafeteria.
+      en: In the break we buy ourselves something in the cafeteria.
+      fa: زنگ تفریح از کافه‌تریا چیزی برای خودمان می‌خریم.
+
+  - word: Sekretariat
+    class: noun
+    article: das
+    plural: Sekretariate
+    level: A2
+    meaning:
+      en: (school) office, secretary's office
+      fa: دبیرخانه، دفتر مدرسه
+    definition: das Büro in einer Schule, in dem man Formulare bekommt und Fragen stellen kann
+    example:
+      de: Die Formulare für die Klassenfahrt bekommst du im Sekretariat.
+      en: You can get the forms for the school trip from the office.
+      fa: فرم‌های اردو را از دفتر مدرسه می‌گیری.
+
+  - word: Direktor
+    class: noun
+    article: der
+    plural: Direktoren
+    level: A2
+    meaning:
+      en: head teacher, principal
+      fa: مدیر مدرسه
+    definition: der Mann, der eine Schule leitet und dort der Chef ist
+    example:
+      de: Der Direktor begrüßt die neuen Schüler.
+      en: The head teacher welcomes the new pupils.
+      fa: مدیر مدرسه به دانش‌آموزان تازه خوشامد می‌گوید.
+    alsoAccepted: [die Direktorin, der Schulleiter, die Schulleiterin, der Rektor, die Rektorin]
+
+  - word: Note
+    class: noun
+    article: die
+    plural: Noten
+    level: A2
+    meaning:
+      en: mark, grade (at school)
+      fa: نمره
+    definition: eine Zahl, die zeigt, wie gut eine Arbeit oder ein Test in der Schule war
+    example:
+      de: In Mathe habe ich eine gute Note bekommen.
+      en: I got a good mark in maths.
+      fa: در ریاضی نمرهٔ خوبی گرفتم.
+    alsoAccepted: [die Zensur, die Schulnote]
+
+  - word: Zeugnis
+    class: noun
+    article: das
+    plural: Zeugnisse
+    level: A2
+    meaning:
+      en: school report (with the marks)
+      fa: کارنامه
+    definition: ein Papier, auf dem die Noten von einem Schuljahr stehen
+    example:
+      de: Am letzten Schultag bekommen die Kinder ihr Zeugnis.
+      en: On the last day of school the children get their reports.
+      fa: بچه‌ها روز آخر مدرسه کارنامه‌شان را می‌گیرند.
+    alsoAccepted: [das Schulzeugnis]
+
   - word: Antwortbogen
+    class: noun
+    article: der
+    plural: Antwortbögen
+    level: A2
+    meaning:
+      en: answer sheet
+      fa: پاسخ‌نامه
+    definition: das Blatt Papier in einer Prüfung, auf das man die Lösungen schreibt
+    example:
+      de: Schreiben Sie Ihre Lösungen auf den Antwortbogen.
+      en: Write your answers on the answer sheet.
+      fa: پاسخ‌هایتان را روی پاسخ‌نامه بنویسید.
+    alsoAccepted: [das Antwortblatt]
+
   - word: Prüfer
+    class: noun
+    article: der
+    plural: Prüfer
+    level: A2
+    meaning:
+      en: examiner
+      fa: ممتحن، آزمونگر
+    definition: eine Person, die in einer Prüfung Fragen stellt und dann sagt, wie gut die Antworten waren
+    example:
+      de: Der Prüfer stellt Ihnen ein paar Fragen über Ihre Familie.
+      en: The examiner asks you a few questions about your family.
+      fa: ممتحن چند پرسش دربارهٔ خانواده‌تان از شما می‌پرسد.
+    alsoAccepted: [die Prüferin]
+
+  # The node teaches "bestehen" = to pass (an exam), not "bestehen aus" = to consist of.
   - word: bestehen
+    class: verb
+    level: A2
+    meaning:
+      en: to pass (an exam or a test)
+      fa: قبول شدن (در امتحان)
+    definition: bei einer Prüfung genug Punkte bekommen und nicht durchfallen
+    example:
+      de: Ich habe die Prüfung bestanden!
+      en: I passed the exam!
+      fa: در امتحان قبول شدم!
+    alsoAccepted: [schaffen]
+
   - word: Abitur
+    class: noun
+    article: das
+    number: singular-only
+    level: A2
+    meaning:
+      en: school-leaving exam (needed to go to university)
+      fa: دیپلم متوسطه (امتحان پایان دبیرستان)
+    definition: die Prüfung am Ende vom Gymnasium, nach der man studieren darf
+    example:
+      de: Nach dem Abitur möchte sie Medizin studieren.
+      en: After her school-leaving exams she wants to study medicine.
+      fa: او می‌خواهد پس از گرفتن دیپلم پزشکی بخواند.
+    alsoAccepted: [die Matura, die Reifeprüfung, die Maturität]
+
+  - word: Klassenfahrt
+    class: noun
+    article: die
+    plural: Klassenfahrten
+    level: A2
+    meaning:
+      en: class trip of several days (with nights away)
+      fa: اردوی چندروزهٔ مدرسه
+    definition: eine Reise von einer Schulklasse mit ihren Lehrern für ein paar Tage, mit Übernachtung
+    example:
+      de: Im Juni machen wir eine Klassenfahrt nach Berlin.
+      en: In June we are going on a class trip to Berlin.
+      fa: ژوئن با کلاس به اردوی برلین می‌رویم.
+    alsoAccepted: [die Klassenreise]
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the first one's objections were settled, its answers set aside
+      because it chose options by position; all 162 questions answered by the
+      second)
+    date: 2026-11-28
+    questions:
+      w0ebq660-meaning-en: ec8e01dc
+      w0ebq660-meaning-fa: 9d74bfa5
+      w0ebq660-meaning-de: 0a2235bf
+      w0ebq660-word-en: b4cceca8
+      w0ebq660-word-fa: 13f90aab
+      w0ebq660-word-de: 4739527a
+      w0mxratg-meaning-en: 6154096d
+      w0mxratg-meaning-fa: 573ca01d
+      w0mxratg-meaning-de: a5925183
+      w0mxratg-word-en: ca0fa260
+      w0mxratg-word-fa: 116cf642
+      w0mxratg-word-de: 5e450e18
+      w1cvakkl-meaning-en: 7dfc73f5
+      w1cvakkl-meaning-fa: 6c35c45b
+      w1cvakkl-meaning-de: dc31e316
+      w1cvakkl-word-en: f48031b4
+      w1cvakkl-word-fa: bb393bd1
+      w1cvakkl-word-de: fadef3fe
+      w1d0ovzu-meaning-en: 089cdadc
+      w1d0ovzu-meaning-fa: a54c22ad
+      w1d0ovzu-meaning-de: 0ba0d1b6
+      w1d0ovzu-word-en: 8e66f9f1
+      w1d0ovzu-word-fa: 2307b729
+      w1d0ovzu-word-de: fff97048
+      w0v6f6rb-meaning-en: b17ba51d
+      w0v6f6rb-meaning-fa: 59b60984
+      w0v6f6rb-meaning-de: b9385ff6
+      w0v6f6rb-word-en: ad98e479
+      w0v6f6rb-word-fa: a2cfd06f
+      w0v6f6rb-word-de: 650b61ab
+      w1jtn0ca-meaning-en: 6b2e299b
+      w1jtn0ca-meaning-fa: 0f2bc830
+      w1jtn0ca-meaning-de: c768115b
+      w1jtn0ca-word-en: 08d713a7
+      w1jtn0ca-word-fa: f1fe7fb4
+      w1jtn0ca-word-de: 84e0699a
+      w1vrekkw-meaning-en: 6700ee8c
+      w1vrekkw-meaning-fa: 5b83d6d2
+      w1vrekkw-meaning-de: cf157f4b
+      w0fs36gz-meaning-en: f836c71a
+      w0fs36gz-meaning-fa: 742fe512
+      w0fs36gz-meaning-de: 34f22e35
+      w0fs36gz-word-en: 626bf7b0
+      w0fs36gz-word-fa: 28b54111
+      w0fs36gz-word-de: 15eecaed
+      w1psksl7-meaning-en: 429c1dee
+      w1psksl7-meaning-fa: d0d3b9ae
+      w1psksl7-meaning-de: 46214f0d
+      w1psksl7-word-en: e29df4eb
+      w1psksl7-word-fa: 507dd9d2
+      w1psksl7-word-de: dc75f8ff
+      w0upikev-meaning-en: a530c017
+      w0upikev-meaning-fa: 4150accb
+      w0upikev-meaning-de: 5d759388
+      w1sg44s1-meaning-en: c501f9d0
+      w1sg44s1-meaning-fa: 167a3552
+      w1sg44s1-meaning-de: bcce1a9f
+      w1sg44s1-word-en: 89ecf267
+      w1sg44s1-word-fa: 2606456f
+      w1sg44s1-word-de: 1c8ca47f
+      w0nupxol-meaning-en: c3163c59
+      w0nupxol-meaning-fa: e94e0a38
+      w0nupxol-meaning-de: a1741ff5
+      w052xz9f-meaning-en: a4926a70
+      w052xz9f-meaning-fa: 4356d204
+      w052xz9f-meaning-de: d85025a3
+      w052xz9f-word-en: e9ee79e8
+      w052xz9f-word-fa: cdcb6ac4
+      w052xz9f-word-de: 4b355772
+      w0yl5lux-meaning-en: 009658a1
+      w0yl5lux-meaning-fa: 02916ef3
+      w0yl5lux-meaning-de: "87576583"
+      w0yl5lux-word-en: e12cce62
+      w0yl5lux-word-fa: a1933b9b
+      w0yl5lux-word-de: 0ac283b9
+      w1196fkm-meaning-en: 476c588e
+      w1196fkm-meaning-fa: 5c60020c
+      w1196fkm-meaning-de: 522290be
+      w1196fkm-word-en: a4e83d4f
+      w1196fkm-word-fa: b193a504
+      w1196fkm-word-de: 614a250a
+      w1573jeg-meaning-en: 6cd8352f
+      w1573jeg-meaning-fa: 244eb343
+      w1573jeg-meaning-de: facda4f3
+      w1573jeg-word-en: 2ab2aacf
+      w1573jeg-word-fa: 5a42cf72
+      w1573jeg-word-de: 0c0fd3f7
+      w09co0jf-meaning-en: b1b3b3cc
+      w09co0jf-meaning-fa: 5ea0e6c0
+      w09co0jf-meaning-de: 76631dca
+      w09co0jf-word-en: 9c7b2a10
+      w09co0jf-word-fa: 397aad68
+      w09co0jf-word-de: c8f41b66
+      w0lo8pyq-meaning-en: "0e667842"
+      w0lo8pyq-meaning-fa: c5d4ad59
+      w0lo8pyq-meaning-de: "40020579"
+      w0lo8pyq-word-en: b25f4696
+      w0lo8pyq-word-fa: b2b4877b
+      w0lo8pyq-word-de: 088bc0d2
+      w0eo8zt3-meaning-en: 7dd01730
+      w0eo8zt3-meaning-fa: c52a46ce
+      w0eo8zt3-meaning-de: 19fe6b51
+      w0eo8zt3-word-en: 3aa719b6
+      w0eo8zt3-word-fa: 02f00e77
+      w0eo8zt3-word-de: 6d5e0c50
+      w1chle61-meaning-en: "1122e255"
+      w1chle61-meaning-fa: 5d996dcb
+      w1chle61-meaning-de: cab7718c
+      w1chle61-word-en: fe6520c6
+      w1chle61-word-fa: d02de9dd
+      w1chle61-word-de: b9b1958f
+      w0mdfaou-meaning-en: 9de2c6cb
+      w0mdfaou-meaning-fa: 0660cc08
+      w0mdfaou-meaning-de: 8b1fce05
+      w0mdfaou-word-en: ca8c3b49
+      w0mdfaou-word-fa: 2e84b90a
+      w0mdfaou-word-de: 33638c05
+      w0eyw8r4-meaning-en: "20707121"
+      w0eyw8r4-meaning-fa: 1b0e25da
+      w0eyw8r4-meaning-de: 3a7d90f7
+      w0eyw8r4-word-en: 38b6812d
+      w0eyw8r4-word-fa: f19851ef
+      w0eyw8r4-word-de: 95bfa28f
+      w16jyw51-meaning-en: 1f1aab29
+      w16jyw51-meaning-fa: 983d0b79
+      w16jyw51-meaning-de: 0112c853
+      w16jyw51-word-en: 0163a854
+      w16jyw51-word-fa: dd25d9e5
+      w16jyw51-word-de: cf1f8ab9
+      w0adgm4v-meaning-en: bffef7a4
+      w0adgm4v-meaning-fa: 4151b2b7
+      w0adgm4v-meaning-de: c9dee428
+      w0adgm4v-word-en: bfeb8c60
+      w0adgm4v-word-fa: 979f2d22
+      w0adgm4v-word-de: 2015ebea
+      w1brup9v-meaning-en: a40ca05f
+      w1brup9v-meaning-fa: "11e23937"
+      w1brup9v-meaning-de: 6ff2aaa3
+      w1brup9v-word-en: 6c440605
+      w1brup9v-word-fa: ec2c5f22
+      w1brup9v-word-de: 6a655eee
+      w1o4rsxe-meaning-en: bb383009
+      w1o4rsxe-meaning-fa: 3a151f15
+      w1o4rsxe-meaning-de: dfebdb6c
+      w1xvxkn4-meaning-en: de2e7381
+      w1xvxkn4-meaning-fa: e976c1f5
+      w1xvxkn4-meaning-de: e198b329
+      w1xvxkn4-word-en: ef89e5ab
+      w1xvxkn4-word-fa: d4aa14f1
+      w1xvxkn4-word-de: e79f09a5
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1vrekkw-word-en: fe654b0f
+      w1vrekkw-word-fa: ef3607f3
+      w1vrekkw-word-de: ac06959e
+      w0upikev-word-en: f58be30a
+      w0upikev-word-fa: 5a237e38
+      w0upikev-word-de: 8340aa82
+      w0nupxol-word-en: 84968b27
+      w0nupxol-word-fa: d514d86b
+      w0nupxol-word-de: "71842e42"
+      w1o4rsxe-word-en: b4bf728b
+      w1o4rsxe-word-fa: 7107fccb
+      w1o4rsxe-word-de: 3713191a

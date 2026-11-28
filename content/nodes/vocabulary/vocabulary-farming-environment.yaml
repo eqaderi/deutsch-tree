@@ -1,35 +1,459 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-farming-environment
 kind: vocabulary
 level: B1
 chapter: b1-words-travel-nature
 order: 8
-status: coming-soon
+status: published
 title:
   en: "Farming and the environment"
   fa: "کشاورزی و محیط زیست"
   de: "Landwirtschaft und Umwelt"
+attemptSize: 15
 words:
   - word: Bauernhof
+    class: noun
+    article: der
+    plural: Bauernhöfe
+    level: B1
+    meaning:
+      en: farm (the house, the animals and the land of a farmer)
+      fa: مزرعه (خانه، حیوانات و زمین یک کشاورز)
+    definition: ein Hof auf dem Land mit Tieren und Feldern, wo eine Familie von der Landwirtschaft lebt
+    example:
+      de: In den Ferien waren die Kinder auf einem Bauernhof und haben Kühe gesehen.
+      en: In the holidays the children stayed on a farm and saw cows.
+      fa: بچه‌ها در تعطیلات به مزرعه‌ای رفتند و گاو دیدند.
+    alsoAccepted: [der Hof]
+
   - word: Bauer
+    class: noun
+    article: der
+    plural: Bauern
+    level: B1
+    meaning:
+      en: farmer
+      fa: کشاورز
+    definition: eine Person, die auf dem Land Tiere hält und Pflanzen anbaut
+    example:
+      de: Der Bauer steht jeden Morgen um fünf Uhr auf.
+      en: The farmer gets up at five every morning.
+      fa: کشاورز هر روز ساعت پنج صبح بیدار می‌شود.
+    alsoAccepted: [die Bäuerin, der Landwirt, die Landwirtin]
+
   - word: Ernte
+    class: noun
+    article: die
+    plural: Ernten
+    level: B1
+    meaning:
+      en: harvest
+      fa: برداشت محصول، محصول
+    definition: das Sammeln von Obst, Gemüse oder Getreide, wenn es reif ist
+    example:
+      de: Wegen des trockenen Sommers war die Ernte dieses Jahr schlecht.
+      en: Because of the dry summer the harvest was poor this year.
+      fa: به دلیل تابستان خشک، محصول امسال کم بود.
+    alsoAccepted: [das Ernten]
+
   - word: Landwirtschaft
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: agriculture, farming
+      fa: کشاورزی
+    definition: die Arbeit mit Tieren und Pflanzen, um Lebensmittel zu produzieren
+    example:
+      de: Früher haben in unserem Dorf fast alle in der Landwirtschaft gearbeitet.
+      en: In the past almost everyone in our village worked in farming.
+      fa: در گذشته تقریباً همهٔ اهالی روستای ما در کشاورزی کار می‌کردند.
+
   - word: pflanzen
+    class: verb
+    level: B1
+    meaning:
+      en: to plant
+      fa: کاشتن (گیاه یا نهال در خاک)
+    definition: etwas in die Erde setzen, damit es dort wächst
+    example:
+      de: Im Frühling pflanzen wir Tomaten im Garten.
+      en: In spring we plant tomatoes in the garden.
+      fa: بهار در باغچه گوجه‌فرنگی می‌کاریم.
+    alsoAccepted: [anpflanzen, einpflanzen]
+
   - word: wachsen
+    class: verb
+    level: B1
+    meaning:
+      en: to grow (get bigger)
+      fa: رشد کردن، روییدن
+    definition: größer werden, so wie eine Pflanze oder ein Kind
+    example:
+      de: Bei diesem warmen Wetter wächst das Gras sehr schnell.
+      en: In this warm weather the grass grows very fast.
+      fa: در این هوای گرم، علف‌ها خیلی سریع رشد می‌کنند.
+
   - word: blühen
+    class: verb
+    level: B1
+    meaning:
+      en: to bloom, to flower, to blossom
+      fa: شکوفه دادن، گل دادن
+    definition: Blüten haben, zum Beispiel im Frühling
+    example:
+      de: Im April blühen die Apfelbäume.
+      en: The apple trees blossom in April.
+      fa: درخت‌های سیب در آوریل شکوفه می‌دهند.
+    alsoAccepted: [aufblühen, erblühen]
+
   - word: Gras
+    class: noun
+    article: das
+    plural: Gräser
+    level: B1
+    meaning:
+      en: grass
+      fa: علف
+    definition: die grünen, dünnen Pflanzen, die auf einer Wiese wachsen
+    example:
+      de: Die Kühe fressen frisches Gras.
+      en: The cows are eating fresh grass.
+      fa: گاوها علف تازه می‌خورند.
+
   - word: Rasen
+    class: noun
+    article: der
+    plural: Rasen
+    level: B1
+    meaning:
+      en: lawn
+      fa: چمن (کوتاه‌شده، در باغ یا پارک)
+    definition: kurzes, gepflegtes Gras in einem Garten oder in einem Park
+    example:
+      de: Am Samstag muss ich den Rasen mähen.
+      en: On Saturday I have to mow the lawn.
+      fa: شنبه باید چمن را کوتاه کنم.
+
   - word: Wiese
+    class: noun
+    article: die
+    plural: Wiesen
+    level: B1
+    meaning:
+      en: meadow (a large piece of land with grass and flowers)
+      fa: مرغزار (زمین پر از علف و گل)
+    definition: ein großes Stück Land mit hohem Gras und Blumen
+    example:
+      de: Im Sommer machen wir gern ein Picknick auf der Wiese.
+      en: In summer we like having a picnic in the meadow.
+      fa: تابستان دوست داریم در مرغزار پیک‌نیک کنیم.
+
   - word: Feld
+    class: noun
+    article: das
+    plural: Felder
+    level: B1
+    meaning:
+      en: field (for crops)
+      fa: کشتزار، زمین کشاورزی
+    definition: ein großes Stück Land, auf dem ein Bauer zum Beispiel Getreide oder Kartoffeln anbaut
+    example:
+      de: Auf diesem Feld wächst im Sommer Mais.
+      en: Maize grows in this field in summer.
+      fa: در این کشتزار تابستان ذرت می‌روید.
+    alsoAccepted: [der Acker]
+
   - word: Erde
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: soil, earth; the Earth (the planet)
+      fa: خاک؛ کرهٔ زمین
+    definition: das, worin Pflanzen wachsen; auch der Planet, auf dem wir leben
+    example:
+      de: Die Erde im Garten ist nach dem Regen ganz nass.
+      en: The soil in the garden is completely wet after the rain.
+      fa: خاک باغچه بعد از باران کاملاً خیس است.
+
   - word: Umwelt
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: environment (the natural world around us)
+      fa: محیط زیست
+    definition: die Natur um uns herum, also Luft, Wasser, Boden, Pflanzen und Tiere
+    example:
+      de: Wer mit dem Rad fährt, schützt die Umwelt.
+      en: Anyone who cycles protects the environment.
+      fa: کسی که با دوچرخه رفت‌وآمد می‌کند، از محیط زیست محافظت می‌کند.
+
   - word: Umweltschutz
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: environmental protection, protecting the environment
+      fa: حفاظت از محیط زیست
+    definition: alles, was man tut, damit die Natur, die Luft und das Wasser sauber und gesund bleiben
+    example:
+      de: Umweltschutz beginnt im Alltag, zum Beispiel beim Einkaufen.
+      en: Protecting the environment starts in everyday life, for example when you go shopping.
+      fa: حفاظت از محیط زیست از زندگی روزمره شروع می‌شود، مثلاً هنگام خرید.
+
   - word: Umweltverschmutzung
+    class: noun
+    article: die
+    plural: Umweltverschmutzungen
+    level: B1
+    meaning:
+      en: pollution (of the environment)
+      fa: آلودگی محیط زیست
+    definition: der Schmutz in der Luft, im Wasser und im Boden, den die Menschen machen
+    example:
+      de: Autos und Fabriken sind schuld an der Umweltverschmutzung.
+      en: Cars and factories are to blame for pollution.
+      fa: خودروها و کارخانه‌ها مقصر آلودگی محیط زیست هستند.
+
   - word: Abgase
+    class: noun
+    article: die
+    number: plural-only
+    level: B1
+    meaning:
+      en: exhaust fumes, exhaust gases
+      fa: دود اگزوز، گازهای خروجی
+    definition: die schmutzige Luft, die aus Autos und Fabriken kommt
+    example:
+      de: In der Innenstadt riecht man die Abgase der vielen Autos.
+      en: In the city centre you can smell the exhaust fumes of all the cars.
+      fa: در مرکز شهر بوی دود اگزوز خودروهای زیاد به مشام می‌رسد.
+    alsoAccepted: [das Abgas]
+
   - word: verschmutzen
+    class: verb
+    level: B1
+    meaning:
+      en: to pollute, to make dirty
+      fa: آلوده کردن
+    definition: etwas schmutzig machen, zum Beispiel Wasser oder Luft
+    example:
+      de: Die Fabrik hat jahrelang den Fluss verschmutzt.
+      en: The factory polluted the river for years.
+      fa: این کارخانه سال‌ها رودخانه را آلوده کرد.
+    alsoAccepted: [verunreinigen, beschmutzen]
+
   - word: Energie
+    class: noun
+    article: die
+    plural: Energien
+    level: B1
+    meaning:
+      en: energy
+      fa: انرژی
+    definition: die Kraft, mit der Maschinen arbeiten, zum Beispiel aus Sonne, Wind oder Kohle
+    example:
+      de: Wir sparen Energie und machen das Licht aus, wenn wir gehen.
+      en: We save energy and turn off the light when we leave.
+      fa: ما در مصرف انرژی صرفه‌جویی می‌کنیم و هنگام رفتن چراغ را خاموش می‌کنیم.
+
   - word: Kraftwerk
+    class: noun
+    article: das
+    plural: Kraftwerke
+    level: B1
+    meaning:
+      en: power station, power plant
+      fa: نیروگاه
+    definition: eine große Anlage, die Strom produziert
+    example:
+      de: Das alte Kraftwerk am Fluss wird bald geschlossen.
+      en: The old power station by the river will soon be closed.
+      fa: نیروگاه قدیمی کنار رودخانه به‌زودی تعطیل می‌شود.
+    alsoAccepted: [das Elektrizitätswerk]
+
   - word: Strom
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: electricity, power
+      fa: برق
+    definition: die Energie, die durch Kabel kommt und mit der Lampen leuchten und Geräte laufen
+    example:
+      de: Seit gestern Abend haben wir keinen Strom.
+      en: We've had no electricity since yesterday evening.
+      fa: از دیشب برق نداریم.
+    alsoAccepted: [die Elektrizität]
+
   - word: biologisch
+    class: adjective
+    level: B1
+    meaning:
+      en: organic (grown without chemicals); biological
+      fa: ارگانیک (بدون مواد شیمیایی)؛ زیستی
+    definition: ohne Chemie angebaut oder hergestellt; auch das Leben und die Natur betreffend
+    example:
+      de: Dieses Gemüse kommt aus biologischem Anbau.
+      en: These vegetables are organically grown.
+      fa: این سبزی‌ها به روش ارگانیک کشت شده‌اند.
+    alsoAccepted: [bio, ökologisch]
+
   - word: alternativ
+    class: adjective
+    level: B1
+    meaning:
+      en: alternative (different from the usual, another possibility)
+      fa: جایگزین (مثلاً در «انرژی جایگزین»)
+    definition: anders als das Übliche, als andere Möglichkeit
+    example:
+      de: Wind und Sonne sind alternative Energien.
+      en: Wind and sun are alternative sources of energy.
+      fa: باد و خورشید منابع جایگزین انرژی هستند.
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: all 132 questions, then 29 changed or disputed ones; not
+      people)"
+    date: 2026-11-28
+    questions:
+      w1ygtbya-meaning-en: 54a2eab3
+      w1ygtbya-meaning-fa: e8eef87c
+      w1ygtbya-meaning-de: baa7133d
+      w1ygtbya-word-en: "41312867"
+      w1ygtbya-word-fa: 946c66ff
+      w1ygtbya-word-de: aa472675
+      w0km5qmj-meaning-en: 1737d275
+      w0km5qmj-meaning-fa: 94debbaa
+      w0km5qmj-meaning-de: a721097a
+      w0km5qmj-word-en: fbc2651e
+      w0km5qmj-word-fa: f8680a44
+      w0km5qmj-word-de: f3888356
+      w09uh5c5-meaning-en: 52b75a2f
+      w09uh5c5-meaning-fa: 7c107316
+      w09uh5c5-meaning-de: 264b3b18
+      w09uh5c5-word-en: 16e8e1bc
+      w09uh5c5-word-fa: 3cfd84e0
+      w09uh5c5-word-de: 31ed11bf
+      w0gjv8dr-meaning-en: d6740b22
+      w0gjv8dr-meaning-fa: 62df4571
+      w0gjv8dr-meaning-de: c7f5b8bf
+      w0gjv8dr-word-en: "22581801"
+      w0gjv8dr-word-fa: 6a1b48c7
+      w0gjv8dr-word-de: 7f21ad11
+      w0zjxny7-meaning-en: 52e1da13
+      w0zjxny7-meaning-fa: 4e7b2070
+      w0zjxny7-meaning-de: "7020e910"
+      w0zjxny7-word-en: 4bfd7b34
+      w0zjxny7-word-fa: 5097337a
+      w0zjxny7-word-de: 4fbb1533
+      w11yvnix-meaning-en: bdb6100e
+      w11yvnix-meaning-fa: 4faf5ea6
+      w11yvnix-meaning-de: 57a41552
+      w11yvnix-word-en: b7b4ff30
+      w11yvnix-word-fa: 24fe9a1e
+      w11yvnix-word-de: "4364e677"
+      w1wguyvx-meaning-en: e1783d4c
+      w1wguyvx-meaning-fa: 620a2337
+      w1wguyvx-meaning-de: 4bc17467
+      w1wguyvx-word-en: a0ad23a9
+      w1wguyvx-word-fa: b0f8c95f
+      w1wguyvx-word-de: 8f1d501c
+      w1h8423j-meaning-en: a31d431b
+      w1h8423j-meaning-fa: 736417d8
+      w1h8423j-meaning-de: 1468383a
+      w1h8423j-word-en: 8cd71479
+      w1h8423j-word-fa: 049567f4
+      w1h8423j-word-de: 3f82511d
+      w0s9yu9v-meaning-en: 78e9141d
+      w0s9yu9v-meaning-fa: ca30217e
+      w0s9yu9v-meaning-de: 2265c359
+      w0s9yu9v-word-en: b33984f3
+      w0s9yu9v-word-fa: fd0362fa
+      w0s9yu9v-word-de: e78612c0
+      w1iq5ww1-meaning-en: "84664445"
+      w1iq5ww1-meaning-fa: f0f2e7b3
+      w1iq5ww1-meaning-de: cf701088
+      w1iq5ww1-word-en: e4d8b06e
+      w1iq5ww1-word-fa: 3595c809
+      w1iq5ww1-word-de: b4497c97
+      w0wbz1y3-meaning-en: c544ebb8
+      w0wbz1y3-meaning-fa: 9c62c76b
+      w0wbz1y3-meaning-de: 39a3ca9b
+      w0wbz1y3-word-en: 7c387a5a
+      w0wbz1y3-word-fa: 1a1ecd97
+      w0wbz1y3-word-de: fc0a2cf2
+      w1offdsk-meaning-en: 08ef5f98
+      w1offdsk-meaning-fa: 0aa21c9d
+      w1offdsk-meaning-de: 6893f52b
+      w1offdsk-word-en: c5dba2a9
+      w1offdsk-word-fa: 305cbfba
+      w1offdsk-word-de: f342d11b
+      w1k5jdrl-meaning-en: 1833218f
+      w1k5jdrl-meaning-fa: 0f56a567
+      w1k5jdrl-meaning-de: dae096f9
+      w1k5jdrl-word-en: 0cdd0691
+      w1k5jdrl-word-fa: 802a726f
+      w1k5jdrl-word-de: 9a631374
+      w1rmlmfr-meaning-en: bef4742b
+      w1rmlmfr-meaning-fa: "60234560"
+      w1rmlmfr-meaning-de: 29fb544a
+      w1rmlmfr-word-en: 65ff0c0e
+      w1rmlmfr-word-fa: dac5c7d2
+      w1rmlmfr-word-de: 6c66cc2f
+      w0o4u2ue-meaning-en: b89f0981
+      w0o4u2ue-meaning-fa: bdbfa397
+      w0o4u2ue-meaning-de: e69f595a
+      w0o4u2ue-word-en: feee8d63
+      w0o4u2ue-word-fa: "73269886"
+      w0o4u2ue-word-de: 26fbc47f
+      w06gbpwk-meaning-en: b39677a3
+      w06gbpwk-meaning-fa: 59c04867
+      w06gbpwk-meaning-de: 5207929d
+      w06gbpwk-word-en: aca389fd
+      w06gbpwk-word-fa: 164c6dec
+      w06gbpwk-word-de: 00c79718
+      w14e47td-meaning-en: 91dce29e
+      w14e47td-meaning-fa: c9111bdf
+      w14e47td-meaning-de: "19288469"
+      w14e47td-word-en: 14389bc1
+      w14e47td-word-fa: 9bbc3e3f
+      w14e47td-word-de: c5ad6013
+      w1awr2pt-meaning-en: f909f2c9
+      w1awr2pt-meaning-fa: d93e1240
+      w1awr2pt-meaning-de: 5be9ab2a
+      w1awr2pt-word-en: 755ea294
+      w1awr2pt-word-fa: 04e83a8b
+      w1awr2pt-word-de: 8add4ec2
+      w0asgnva-meaning-en: fc9ef3fb
+      w0asgnva-meaning-fa: c323ed63
+      w0asgnva-meaning-de: d554b2ad
+      w0asgnva-word-en: 154e63dc
+      w0asgnva-word-fa: 1a2dd61d
+      w0asgnva-word-de: 599078dd
+      w1677cxi-meaning-en: 5422075c
+      w1677cxi-meaning-fa: 63662c79
+      w1677cxi-meaning-de: 0c88675a
+      w1677cxi-word-en: ca438ed9
+      w1677cxi-word-fa: 3c3c033c
+      w1677cxi-word-de: 2bb2a77f
+      w0r7eyyu-meaning-en: 2e867eab
+      w0r7eyyu-meaning-fa: 7c9ef16c
+      w0r7eyyu-meaning-de: ac422c42
+      w0r7eyyu-word-en: 4d0dbb9a
+      w0r7eyyu-word-fa: 20cce4d5
+      w0r7eyyu-word-de: 9c0629c4
+      w1703kvl-meaning-en: 899dfe88
+      w1703kvl-meaning-fa: dd71ab7c
+      w1703kvl-meaning-de: 64025b68
+      w1703kvl-word-en: b27b4f2f
+      w1703kvl-word-fa: 3a1f0f1c
+      w1703kvl-word-de: c4f55dc9

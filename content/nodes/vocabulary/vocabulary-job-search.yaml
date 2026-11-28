@@ -1,39 +1,566 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-job-search
 kind: vocabulary
 level: B1
 chapter: b1-words-work-money
 order: 1
-status: coming-soon
+status: published
 title:
   en: "Looking for a job"
   fa: "جست‌وجوی کار"
   de: "Arbeitssuche"
+attemptSize: 15
 words:
   - word: Arbeitsstelle
+    class: noun
+    article: die
+    plural: Arbeitsstellen
+    level: B1
+    meaning:
+      en: job, position (a place of work)
+      fa: شغل، جای کار
+    definition: ein Platz in einer Firma, an dem man arbeitet und Geld verdient
+    example:
+      de: Nach drei Monaten Suche hat sie endlich eine neue Arbeitsstelle gefunden.
+      en: After three months of looking she has finally found a new job.
+      fa: او پس از سه ماه جست‌وجو سرانجام کار تازه‌ای پیدا کرده است.
+    alsoAccepted: [die Stelle, der Arbeitsplatz, der Job]
+
   - word: Lehrstelle
+    class: noun
+    article: die
+    plural: Lehrstellen
+    level: B1
+    meaning:
+      en: apprenticeship (a place to train for a trade)
+      fa: جای کارآموزی (برای یادگرفتن یک حرفه)
+    definition: ein Platz in einem Betrieb, an dem ein junger Mensch einen Beruf lernt
+    example:
+      de: Mein Sohn sucht eine Lehrstelle als Elektriker.
+      en: My son is looking for an apprenticeship as an electrician.
+      fa: پسرم دنبال جای کارآموزی در رشتهٔ برق‌کاری است.
+    alsoAccepted: [der Ausbildungsplatz, die Ausbildungsstelle]
+
+  # Lehrling and Azubi are the same person; each is right when the other is asked for.
   - word: Lehrling
+    class: noun
+    article: der
+    plural: Lehrlinge
+    level: B1
+    meaning:
+      en: apprentice
+      fa: شاگرد (کارآموز یک حرفه)
+    definition: ein junger Mensch, der in einem Betrieb bei einem Meister einen Beruf lernt
+    example:
+      de: In der Bäckerei arbeiten zwei Lehrlinge.
+      en: Two apprentices work in the bakery.
+      fa: در این نانوایی دو شاگرد کار می‌کنند.
+    alsoAccepted: [der Azubi, die Azubi, der Auszubildende, die Auszubildende]
+    tooCloseTo: [Azubi]
+
   - word: Azubi
+    class: noun
+    article: der
+    plural: Azubis
+    level: B1
+    meaning:
+      en: trainee (in vocational training)
+      fa: کارآموز (در دورهٔ آموزش حرفه‌ای)
+    definition: kurz für eine Person, die gerade in einem Betrieb und in der Berufsschule einen Beruf lernt
+    example:
+      de: Unser Azubi macht nächstes Jahr seine Prüfung.
+      en: Our trainee takes his exam next year.
+      fa: کارآموز ما سال آینده امتحانش را می‌دهد.
+    alsoAccepted: [die Azubi, der Auszubildende, die Auszubildende, der Lehrling]
+    tooCloseTo: [Lehrling]
+
   - word: Praktikant
+    class: noun
+    article: der
+    plural: Praktikanten
+    level: B1
+    meaning:
+      en: intern (on a work placement)
+      fa: کارورز
+    definition: eine Person, die für kurze Zeit in einer Firma mitarbeitet, um die Arbeit dort kennenzulernen
+    example:
+      de: Im Sommer arbeitet ein Praktikant aus Spanien in unserem Büro.
+      en: In the summer an intern from Spain is working in our office.
+      fa: تابستان یک کارورز اسپانیایی در دفتر ما کار می‌کند.
+    alsoAccepted: [die Praktikantin]
+
   - word: Aushilfe
+    class: noun
+    article: die
+    plural: Aushilfen
+    level: B1
+    meaning:
+      en: temporary helper, temp
+      fa: نیروی کمکی موقت
+    definition: eine Person, die nur für kurze Zeit oder ein paar Stunden in der Woche mitarbeitet, zum Beispiel in einem Geschäft
+    example:
+      de: Für die Weihnachtszeit sucht der Supermarkt noch zwei Aushilfen.
+      en: The supermarket is still looking for two temps for the Christmas season.
+      fa: سوپرمارکت برای ایام کریسمس هنوز دو نیروی کمکی موقت لازم دارد.
+    alsoAccepted: [die Aushilfskraft]
+
   - word: Lebenslauf
+    class: noun
+    article: der
+    plural: Lebensläufe
+    level: B1
+    meaning:
+      en: CV, résumé
+      fa: رزومه، شرح سوابق
+    definition: ein Text, in dem man seine Schule, seine Ausbildung und seine Arbeit der Reihe nach aufschreibt
+    example:
+      de: Bitte schicken Sie uns Ihren Lebenslauf mit einem Foto.
+      en: Please send us your CV with a photo.
+      fa: لطفاً رزومه‌تان را همراه با یک عکس برای ما بفرستید.
+
   - word: Vorstellungsgespräch
+    class: noun
+    article: das
+    plural: Vorstellungsgespräche
+    level: B1
+    meaning:
+      en: job interview
+      fa: مصاحبهٔ استخدامی
+    definition: ein Treffen, bei dem eine Firma eine Person kennenlernt, die bei ihr arbeiten möchte
+    example:
+      de: Morgen um zehn Uhr habe ich ein Vorstellungsgespräch bei einer Bank.
+      en: Tomorrow at ten I have a job interview at a bank.
+      fa: فردا ساعت ده در یک بانک مصاحبهٔ استخدامی دارم.
+    alsoAccepted: [das Bewerbungsgespräch]
+
   - word: Unterlagen
+    class: noun
+    article: die
+    number: plural-only
+    level: B1
+    meaning:
+      en: documents, papers (for an application or a file)
+      fa: مدارک (برای درخواست یا پرونده)
+    definition: alle Papiere, die man für etwas braucht, zum Beispiel die Zeugnisse für eine Bewerbung
+    example:
+      de: Haben Sie alle Unterlagen für die Bewerbung dabei?
+      en: Do you have all the documents for the application with you?
+      fa: همهٔ مدارک درخواست کار را همراهتان دارید؟
+    alsoAccepted: [die Papiere, die Dokumente, die Bewerbungsunterlagen]
+
   - word: Voraussetzung
+    class: noun
+    article: die
+    plural: Voraussetzungen
+    level: B1
+    meaning:
+      en: precondition, prerequisite
+      fa: شرط لازم، پیش‌شرط
+    definition: etwas, das man haben oder können muss, damit etwas anderes möglich ist
+    example:
+      de: Gute Englischkenntnisse sind eine Voraussetzung für diese Stelle.
+      en: Good English is a requirement for this job.
+      fa: دانستن انگلیسی در حد خوب شرط لازم این شغل است.
+    alsoAccepted: [die Bedingung, die Vorbedingung]
+
   - word: Karriere
+    class: noun
+    article: die
+    plural: Karrieren
+    level: B1
+    meaning:
+      en: career
+      fa: پیشرفت شغلی، مسیر حرفه‌ای
+    definition: der Weg, den man im Beruf geht, oft mit immer wichtigeren Stellen
+    example:
+      de: Für ihre Karriere ist sie nach München gezogen.
+      en: She moved to Munich for her career.
+      fa: او برای پیشرفت شغلی‌اش به مونیخ رفت.
+    alsoAccepted: [die Laufbahn]
+
+  # Fortbildung and Weiterbildung are near the same; each is right when the other is asked for.
   - word: Fortbildung
+    class: noun
+    article: die
+    plural: Fortbildungen
+    level: B1
+    meaning:
+      en: further training (in your own job)
+      fa: دورهٔ آموزش ضمن خدمت
+    definition: ein Kurs, in dem man in seinem Beruf Neues lernt, damit man auf dem aktuellen Stand bleibt
+    example:
+      de: Nächste Woche besuchen alle Lehrer eine Fortbildung zum Thema Computer.
+      en: Next week all the teachers are attending a training course on computers.
+      fa: هفتهٔ آینده همهٔ معلم‌ها در دورهٔ آموزش ضمن خدمت دربارهٔ رایانه شرکت می‌کنند.
+    alsoAccepted: [die Weiterbildung]
+    tooCloseTo: [Weiterbildung]
+
   - word: Weiterbildung
+    class: noun
+    article: die
+    plural: Weiterbildungen
+    level: B1
+    meaning:
+      en: further education, continuing training
+      fa: آموزش تکمیلی، ادامهٔ تحصیل حرفه‌ای
+    definition: wenn man nach der Ausbildung weiter lernt, zum Beispiel in Kursen, um im Beruf mehr zu können
+    example:
+      de: Die Firma bezahlt mir eine Weiterbildung zur Buchhalterin.
+      en: The company is paying for me to train further as a bookkeeper.
+      fa: شرکت هزینهٔ آموزش تکمیلی مرا برای حسابداری می‌پردازد.
+    alsoAccepted: [die Fortbildung]
+    tooCloseTo: [Fortbildung]
+
   - word: ausgebildet
+    class: adjective
+    level: B1
+    meaning:
+      en: trained, qualified
+      fa: آموزش‌دیده، دارای مدرک حرفه‌ای
+    definition: so, dass man einen Beruf richtig gelernt und eine Prüfung gemacht hat
+    example:
+      de: Sie ist ausgebildete Krankenpflegerin.
+      en: She is a qualified nurse.
+      fa: او پرستار آموزش‌دیده است.
+    alsoAccepted: [qualifiziert, gelernt]
+
   - word: beruflich
+    class: adjective
+    level: B1
+    meaning:
+      en: professional, work-related; for work
+      fa: شغلی، کاری
+    definition: so, dass es mit der Arbeit zu tun hat, die man macht
+    example:
+      de: Ich bin beruflich oft in Wien.
+      en: I'm often in Vienna for work.
+      fa: به خاطر کارم زیاد به وین می‌روم.
+    alsoAccepted: [dienstlich]
+
   - word: berufstätig
+    class: adjective
+    level: B1
+    meaning:
+      en: working, in employment
+      fa: شاغل
+    definition: so, dass man eine Arbeit hat und damit Geld verdient
+    example:
+      de: Beide Eltern sind berufstätig, deshalb geht das Kind in den Kindergarten.
+      en: Both parents work, so the child goes to nursery school.
+      fa: پدر و مادر هر دو شاغل‌اند، برای همین بچه به مهدکودک می‌رود.
+    alsoAccepted: [erwerbstätig, beschäftigt]
+
   - word: Arbeitslosigkeit
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: unemployment
+      fa: بیکاری
+    definition: wenn eine Person oder viele Menschen keine Arbeit haben
+    example:
+      de: In dieser Region ist die Arbeitslosigkeit gesunken.
+      en: Unemployment has fallen in this region.
+      fa: در این منطقه بیکاری کاهش یافته است.
+    alsoAccepted: [die Erwerbslosigkeit]
+
   - word: Arbeitserlaubnis
+    class: noun
+    article: die
+    plural: Arbeitserlaubnisse
+    level: B1
+    meaning:
+      en: work permit
+      fa: اجازهٔ کار
+    definition: ein Papier vom Amt, mit dem eine Person aus dem Ausland in einem Land arbeiten darf
+    example:
+      de: Ohne Arbeitserlaubnis darf er in Deutschland nicht arbeiten.
+      en: He isn't allowed to work in Germany without a work permit.
+      fa: او بدون اجازهٔ کار نمی‌تواند در آلمان کار کند.
+    alsoAccepted: [die Arbeitsgenehmigung]
+
+  # einstellen and anstellen both mean giving someone a job; each is right when the other is asked for.
   - word: einstellen
+    class: verb
+    level: B1
+    meaning:
+      en: to hire, to take on (staff)
+      fa: استخدام کردن
+    definition: einer Person eine Stelle in der Firma geben
+    example:
+      de: Das Hotel stellt im Frühling neue Mitarbeiter ein.
+      en: The hotel takes on new staff in the spring.
+      fa: این هتل در بهار کارمند تازه استخدام می‌کند.
+    alsoAccepted: [anstellen]
+    tooCloseTo: [anstellen]
+
   - word: anstellen
+    class: verb
+    level: B1
+    meaning:
+      en: to hire (on a contract)
+      fa: استخدام کردن (با قرارداد)
+    definition: einer Person einen Arbeitsvertrag geben, sodass sie fest für einen arbeitet
+    example:
+      de: Die Firma hat ihn nach dem Praktikum fest angestellt.
+      en: The company gave him a permanent job after the internship.
+      fa: شرکت بعد از دورهٔ کارورزی او را به‌طور دائم به کار گرفت.
+    alsoAccepted: [einstellen]
+    tooCloseTo: [einstellen]
+
   - word: entlassen
+    class: verb
+    level: B1
+    meaning:
+      en: to dismiss, to lay off
+      fa: اخراج کردن (از کار)
+    definition: einer Person sagen, dass sie nicht mehr in der Firma arbeiten darf
+    example:
+      de: Wegen der Krise hat die Fabrik hundert Arbeiter entlassen.
+      en: Because of the crisis the factory has laid off a hundred workers.
+      fa: کارخانه به دلیل بحران صد کارگر را اخراج کرده است.
+    alsoAccepted: [kündigen]
+
+  # Entlassung and Kündigung overlap; neither is offered as a wrong meaning of the other.
   - word: Entlassung
+    class: noun
+    article: die
+    plural: Entlassungen
+    level: B1
+    meaning:
+      en: dismissal, layoff
+      fa: اخراج (از کار)
+    definition: wenn eine Firma einer Person sagt, dass sie gehen muss und nicht mehr dort arbeitet
+    example:
+      de: Nach seiner Entlassung hat er ein eigenes Geschäft aufgemacht.
+      en: After his dismissal he opened his own shop.
+      fa: او پس از اخراج، مغازهٔ خودش را باز کرد.
+    alsoAccepted: [die Kündigung]
+    tooCloseTo: [Kündigung]
+
   - word: Kündigung
+    class: noun
+    article: die
+    plural: Kündigungen
+    level: B1
+    meaning:
+      en: notice (ending a job, a flat or a contract)
+      fa: اعلام فسخ قرارداد (کار، اجاره یا اشتراک)
+    definition: wenn man sagt oder schreibt, dass ein Vertrag, zum Beispiel für eine Arbeit oder eine Wohnung, endet
+    example:
+      de: Ich habe meine Kündigung geschrieben, weil ich eine bessere Stelle habe.
+      en: I've handed in my notice because I've got a better job.
+      fa: استعفانامه‌ام را نوشته‌ام، چون کار بهتری پیدا کرده‌ام.
+    tooCloseTo: [Entlassung]
+
   - word: jobben
+    class: verb
+    level: B1
+    meaning:
+      en: to do casual work, to have a casual job
+      fa: کار موقت کردن، کار دانشجویی کردن
+    definition: für kurze Zeit eine einfache Arbeit machen, oft neben dem Studium, um Geld zu verdienen
+    example:
+      de: In den Ferien jobbt Lukas in einem Café.
+      en: During the holidays Lukas has a casual job in a café.
+      fa: لوکاس در تعطیلات در یک کافه کار موقت می‌کند.
+
   - word: Beratung
+    class: noun
+    article: die
+    plural: Beratungen
+    level: B1
+    meaning:
+      en: counselling, advice service
+      fa: مشاوره (جلسه یا خدمات مشاوره)
+    definition: ein Gespräch, in dem eine Person, die sich gut auskennt, einem sagt, was man tun kann
+    example:
+      de: Bei der Agentur für Arbeit bekommen Sie eine kostenlose Beratung.
+      en: At the job centre you get free advice.
+      fa: در ادارهٔ کار می‌توانید رایگان مشاوره بگیرید.
+    alsoAccepted: [das Beratungsgespräch]
+
   - word: Vermittlung
+    class: noun
+    article: die
+    plural: Vermittlungen
+    level: B1
+    meaning:
+      en: placement, finding someone a job (or a partner, a flat)
+      fa: کاریابی، معرفی (به کار یا طرف معامله)
+    definition: wenn jemand hilft, dass zwei Seiten zusammenkommen, zum Beispiel eine Person ohne Arbeit und eine Firma
+    example:
+      de: Durch die Vermittlung einer Freundin habe ich die Stelle bekommen.
+      en: I got the job through a friend who put me in touch.
+      fa: با معرفی یکی از دوستانم این کار را گرفتم.
+    alsoAccepted: [die Arbeitsvermittlung]
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheets only: all questions, then the ones changed after the first one's
+      objections; not people)"
+    date: 2026-11-28
+    questions:
+      w0ej1ebl-meaning-en: 395f9a74
+      w0ej1ebl-meaning-fa: e9d2fdc1
+      w0ej1ebl-meaning-de: fcef2aae
+      w0ej1ebl-word-en: c48bb007
+      w0ej1ebl-word-fa: 7c1931f3
+      w0ej1ebl-word-de: c5240fc6
+      w1ejc8u4-meaning-en: 225dafe1
+      w1ejc8u4-meaning-fa: 34df0fff
+      w1ejc8u4-meaning-de: ee15ed41
+      w1ejc8u4-word-en: aa75b8ed
+      w1ejc8u4-word-fa: 6d6d288d
+      w1ejc8u4-word-de: 3e99e0eb
+      w1bm875o-meaning-en: 3da8cf1a
+      w1bm875o-meaning-fa: dd139825
+      w1bm875o-meaning-de: 744af8ef
+      w1bm875o-word-en: 8d0ae14a
+      w1bm875o-word-fa: c35bfafa
+      w1bm875o-word-de: f38b4d03
+      w1h5kdsi-meaning-en: d3678b17
+      w1h5kdsi-meaning-fa: 017046b7
+      w1h5kdsi-meaning-de: f578d0c7
+      w1h5kdsi-word-en: 0f0203f9
+      w1h5kdsi-word-fa: 771deb69
+      w1h5kdsi-word-de: ad69919a
+      w0hq5kqq-meaning-en: 6cf305f1
+      w0hq5kqq-meaning-fa: 7628a60f
+      w0hq5kqq-meaning-de: 9d6fc157
+      w0hq5kqq-word-en: 362d6d40
+      w0hq5kqq-word-fa: 4ac641db
+      w0hq5kqq-word-de: 6d6276a2
+      w1s6ibk8-meaning-en: 87a58101
+      w1s6ibk8-meaning-fa: e3f0f1b7
+      w1s6ibk8-meaning-de: 0781a222
+      w1s6ibk8-word-en: 1a2f74b1
+      w1s6ibk8-word-fa: b15bb0cd
+      w1s6ibk8-word-de: d7fbe76f
+      w1l55ooe-meaning-en: 49bf70c3
+      w1l55ooe-meaning-fa: 6ba1f9b4
+      w1l55ooe-meaning-de: 03d1290d
+      w1l55ooe-word-en: 3d0611c6
+      w1l55ooe-word-fa: "97737e72"
+      w1l55ooe-word-de: a3ea2040
+      w1oytwuw-meaning-en: 36964e9c
+      w1oytwuw-meaning-fa: 81dc13a7
+      w1oytwuw-meaning-de: 1f5b4cde
+      w1oytwuw-word-en: "18526637"
+      w1oytwuw-word-fa: e44deed1
+      w1oytwuw-word-de: 6ee5823d
+      w0bf613w-meaning-en: ab23fafe
+      w0bf613w-meaning-fa: 066a3547
+      w0bf613w-meaning-de: 733f1eda
+      w0bf613w-word-en: 6bf6b262
+      w0bf613w-word-fa: 7cc9068c
+      w0bf613w-word-de: e50cd363
+      w0k5fw5i-meaning-en: dbeb94f1
+      w0k5fw5i-meaning-fa: "4e350170"
+      w0k5fw5i-meaning-de: 25f69f20
+      w0k5fw5i-word-en: 49fc969f
+      w0k5fw5i-word-fa: 9a8199f3
+      w0k5fw5i-word-de: fd43d1c0
+      w1387alz-meaning-en: d1f20361
+      w1387alz-meaning-fa: 07dadeef
+      w1387alz-meaning-de: ade07c2f
+      w1387alz-word-en: e17af9c1
+      w1387alz-word-fa: 84b20a6b
+      w1387alz-word-de: db484306
+      w02vcs45-meaning-en: 1d3b5b9c
+      w02vcs45-meaning-fa: d308995b
+      w02vcs45-meaning-de: 219cb991
+      w02vcs45-word-en: 9a7ff9a3
+      w02vcs45-word-fa: d29a3f35
+      w02vcs45-word-de: 6dc18372
+      w14mifnw-meaning-en: 3a2e6af1
+      w14mifnw-meaning-fa: 3efd4a4e
+      w14mifnw-meaning-de: 9a22ad5f
+      w14mifnw-word-en: 2c0a4132
+      w14mifnw-word-fa: 6686aebd
+      w14mifnw-word-de: 8f43c7de
+      w0hl6qql-meaning-en: 54e1a916
+      w0hl6qql-meaning-fa: 86d3dc9f
+      w0hl6qql-meaning-de: 1d5ced37
+      w0hl6qql-word-en: 029f561a
+      w0hl6qql-word-fa: 2ce013e2
+      w0hl6qql-word-de: b86dfb61
+      w0yi0e9d-meaning-en: 6cb3993c
+      w0yi0e9d-meaning-fa: "10737444"
+      w0yi0e9d-meaning-de: d7d7ae63
+      w0yi0e9d-word-en: 014807a1
+      w0yi0e9d-word-fa: d851ec5c
+      w0yi0e9d-word-de: bc1d5112
+      w0kuepzw-meaning-en: c0d0c4a6
+      w0kuepzw-meaning-fa: 93553ce4
+      w0kuepzw-meaning-de: 3a910855
+      w0kuepzw-word-en: e9c7f76f
+      w0kuepzw-word-fa: "19976997"
+      w0kuepzw-word-de: 08c2e226
+      w18kcv5g-meaning-en: f63dfc46
+      w18kcv5g-meaning-fa: 0fe88674
+      w18kcv5g-meaning-de: d02cd970
+      w18kcv5g-word-en: cff6c5a9
+      w18kcv5g-word-fa: 88f5c1d0
+      w18kcv5g-word-de: 2a8f7aa9
+      w0l15k2d-meaning-en: d1e432b7
+      w0l15k2d-meaning-fa: 5bfe9a14
+      w0l15k2d-meaning-de: 423b3ac8
+      w0l15k2d-word-en: 32520c6e
+      w0l15k2d-word-fa: 077dffa5
+      w0l15k2d-word-de: 24ab7314
+      w1432i2o-meaning-en: 3e957a73
+      w1432i2o-meaning-fa: 074922c4
+      w1432i2o-meaning-de: "38304391"
+      w1432i2o-word-en: 1a5de984
+      w1432i2o-word-fa: 9e1d62ac
+      w1432i2o-word-de: a52071a1
+      w0kqou7m-meaning-en: ed3ed8ee
+      w0kqou7m-meaning-fa: 4496ec85
+      w0kqou7m-meaning-de: b3dc0686
+      w0kqou7m-word-en: a8a158e8
+      w0kqou7m-word-fa: c46780d2
+      w0kqou7m-word-de: 70e0cd3a
+      w0nflytu-meaning-en: 237d9cec
+      w0nflytu-meaning-fa: 8d5cd969
+      w0nflytu-meaning-de: f35663c7
+      w1iokazw-meaning-en: 2cc71df5
+      w1iokazw-meaning-fa: "95336340"
+      w1iokazw-meaning-de: 34caabfb
+      w1iokazw-word-en: 664eb8e7
+      w1iokazw-word-fa: 89ec381c
+      w1iokazw-word-de: 92cd8df0
+      w1umgko0-meaning-en: 21aab391
+      w1umgko0-meaning-fa: e4896710
+      w1umgko0-meaning-de: 58a53f09
+      w1umgko0-word-en: 3a3254a1
+      w1umgko0-word-fa: 791a7d90
+      w1umgko0-word-de: c4a3dcaa
+      w1e53519-meaning-en: dacd576f
+      w1e53519-meaning-fa: 5b84681a
+      w1e53519-meaning-de: 967032ed
+      w1e53519-word-en: 6d7654f0
+      w1e53519-word-fa: d8f2779c
+      w1e53519-word-de: 0d44a90a
+      w0pgap0n-meaning-en: dac72c10
+      w0pgap0n-meaning-fa: 2da46c4a
+      w0pgap0n-meaning-de: d8a6350f
+      w0pgap0n-word-en: 7bd6d979
+      w0pgap0n-word-fa: 33eb7873
+      w0pgap0n-word-de: 2849debd
+      w0l1vt4f-meaning-en: 66d1ce93
+      w0l1vt4f-meaning-fa: d23a5b3e
+      w0l1vt4f-meaning-de: a8ee91fe
+      w0l1vt4f-word-en: 20bad259
+      w0l1vt4f-word-fa: 6b6a6517
+      w0l1vt4f-word-de: 890b330e
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 3 questions changed by the alsoAccepted audit, then 3 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0nflytu-word-en: 19a32497
+      w0nflytu-word-fa: 858552d1
+      w0nflytu-word-de: feb820a9

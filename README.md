@@ -45,13 +45,13 @@ ending, because the pipeline runs directly in Node.
 | `src/vocabulary-scope/` | Which words are in scope: the extracted word lists in, the scope list in `content/vocabulary/` out. `SCOPE_RULE` is the one setting that decides it. `approval.ts` writes the lists of the vocabulary approval document. |
 | `src/learning-engine/` | The rules of learning as pure functions: draw an attempt, check answers, score, apply a result to progress, name the milestones reached. No interface, no storage; randomness is passed in. |
 | `src/assistant-grading/` | Writing and speaking, which the app cannot score: the official marking criteria (`criteria.ts`), the task as the learner reads it, the prompt to paste into an AI assistant, and the rule for the score out of 100. Pure functions on a task; the app calls no AI service. |
-| `src/audio/` | German in the compiled content to the audio files that say it: `speakable` writes numbers as words, `spoken` gives a piece of German one person says its key in each voice a learner may choose and `spokenBy` a dialogue line its key in its speaker's voice, `spokenItems` finds everything a page can play, `generateAudio` makes the missing files with a voice engine passed in (`piper.ts`), and `cli.ts` is the command. The voices are in `src/content-model/audio.ts`. |
+| `src/audio/` | German in the compiled content to the audio files that say it: `speakable` writes numbers as words and respells what the voice misreads (`pronunciations.ts`), `spoken` gives a piece of German one person says its key in each voice a learner may choose and `spokenBy` a dialogue line its key in its speaker's voice, `spokenItems` finds everything a page can play, `generateAudio` makes the missing files with a voice engine passed in (`piper.ts`), and `cli.ts` is the command. The voices are in `src/content-model/audio.ts`. |
 | `src/anki-export/` | Vocabulary words in, the text of a file that Anki imports out. Pure functions; the app saves the file in the browser. |
 | `src/progress-store/` | Keeps progress in browser storage, with a version number, and writes and reads the progress file a learner exports. It reads every older version and refuses a newer one. It only stores; the learning engine decides how progress changes. |
 | `src/app/` | App shell: routes, tree, node page, test, backup, search page, overview page. `styles.css` holds the design tokens. `progress.ts` gives components the progress. |
 | `src/language/` | Interface strings in English, Persian and simple German, the language in use and the page direction. Components take every word from here. `persian-spelling.ts` holds the spelling rules of `content/persian-style.md` that a program can check, for content and strings alike. |
 | `tests/fixtures/content/` | Small invented content that tests run on. Tests of code never depend on the real content. |
-| `tests/real-content/` | The one exception: the real content held against facts of the approved lists that no check can know, such as "the grammar list has 212 rows" or "the exam has 15 parts" or "every vocabulary node holds words of its own level". |
+| `tests/real-content/` | The one exception: the real content held against facts of the approved lists that no check can know, such as "the grammar list has 212 rows" or "the exam has 15 parts" or "every vocabulary node holds words of its own level". They read all of the content, so `vitest.config.ts` gives them a minute per test, not the default 5 seconds. |
 | `tests/content-pipeline/` | Seam 1: run the pipeline on fixture content and assert on the report. |
 | `tests/vocabulary-scope/` | The scope rule and the corrections, on invented rows of a word list. |
 | `tests/learning-engine/` | Seam 2: the learning engine's functions, with a seeded stand-in for randomness. |
@@ -186,7 +186,8 @@ GitHub Pages and from a local folder.
   of other questions it is `drawAttempt`. Its page is
   `src/app/VocabularySections.tsx`. The words, as `VocabularyWord`, are what
   an export (Anki) or audio of words reads; `asLearned(word)` is the word
-  with its article, as it is said and asked.
+  with its article, or a reflexive verb with its *sich*, as it is said,
+  shown, exported, found and asked.
 - A vocabulary page ends with the export to Anki (`src/app/AnkiExport.tsx`):
   the words of that node, or of every vocabulary node the learner has
   started, as a file the browser saves. "Started" is `startedVocabulary` in
@@ -497,10 +498,15 @@ The rules are in the learning engine, like every rule. The tree
 - German is heard in a stored voice, never the browser's own speech, so it
   sounds the same on every device. The voices (ticket #5) are Piper's
   Thorsten (medium), which says every example and word, and Kerstin (medium),
-  the second voice of a dialogue. The third, `mls-5424` (ticket #27), is
-  speaker 5424 of Piper's MLS (medium) model (Piper's speaker number 12,
-  passed as `--speaker`), for the third speaker of Hören Teil 4: a woman's
-  voice clearly higher than Kerstin's. They are `VOICES` in
+  the second voice of a dialogue. The third, `eva-k` (ticket #27, replaced on
+  spec #39), is Piper's Eva K (x_low), for the third speaker of Hören Teil 4:
+  another woman, a little higher than Kerstin (median pitch about 184 Hz to
+  170), darker and slower. It replaced speaker 5424 of Piper's MLS (medium)
+  model, which a speech recogniser (faster-whisper small, ten lines of
+  mock exam 1) got 18 to 31% of the words wrong in, for every female MLS
+  speaker; Eva K 2.2%, as Kerstin (Thorsten 2.9%). Eva K is trained on the
+  M-AILABS Speech Dataset, under a BSD-style licence that asks to keep its
+  copyright notice; the site credits it. They are `VOICES` in
   `src/content-model/audio.ts`. The format is MP3, 48 kbit/s, mono.
 - **The voice a learner chooses** (ticket #41): Thorsten (male, the main
   voice and the default) or Kerstin (female), for everything one person
@@ -533,8 +539,8 @@ The rules are in the learning engine, like every rule. The tree
   needs no audio. The build copies only the files that published nodes play.
 - **Generating.** Piper (`piper-tts`) and the voice files
   (`de_DE-thorsten-medium.onnx` with its `.onnx.json`, the same for Kerstin)
-  are installed outside the repository, and so is `de_DE-mls-medium.onnx`
-  for the third voice. Then:
+  are installed outside the repository, and so is `de_DE-eva_k-x_low.onnx`
+  for the third voice (from rhasspy/piper-voices on Hugging Face). Then:
 
   ```sh
   pnpm audio:generate --voices <folder of the .onnx files> --piper <path to piper>
@@ -573,8 +579,8 @@ The rules are in the learning engine, like every rule. The tree
   (`spokenInBundle`). Two speakers of a text may not share a voice, so Hören
   Teil 4 uses all three.
 - The licence of the Kerstin voice asks for a credit (Hi-Fi TTS, NVIDIA;
-  reader Cori Samuel), and so does the MLS voice (Multilingual LibriSpeech,
-  CC BY 4.0, Facebook AI; read from LibriVox). It is `voiceCredit` in the
+  reader Cori Samuel), and so does the Eva K voice (the M-AILABS Speech
+  Dataset, BSD-style: its copyright notice is kept; read from LibriVox). It is `voiceCredit` in the
   strings, at the foot of every page.
 
 ## Running the app at home

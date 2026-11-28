@@ -80,7 +80,7 @@ export const fa: Strings = {
   voice: 'صدا',
   voiceNames: { thorsten: `مرد (${german('Thorsten')})`, kerstin: `زن (${german('Kerstin')})` },
   // The names in Latin letters read left to right; the hyphen of Hi-Fi does not break the line.
-  voiceCredit: `صدای آلمانی: صداهای ${german('Thorsten')}، ${german('Kerstin')} و ${german('MLS')} از ${german('Piper')}. صدای ${german('Kerstin')} بر پایهٔ ${german('Hi‑Fi TTS')} از ${german('NVIDIA')}، با پروانهٔ ${german('CC BY 4.0')} و با خوانش ${german('Cori Samuel')} ساخته شده است. صدای ${german('MLS')} بر پایهٔ ${german('Multilingual LibriSpeech')} از ${german('Facebook AI')}، با پروانهٔ ${german('CC BY 4.0')} و از کتاب‌های صوتی ${german('LibriVox')} ساخته شده است.`,
+  voiceCredit: `صدای آلمانی: صداهای ${german('Thorsten')}، ${german('Kerstin')} و ${german('Eva K')} از ${german('Piper')}. صدای ${german('Kerstin')} بر پایهٔ ${german('Hi‑Fi TTS')} از ${german('NVIDIA')}، با پروانهٔ ${german('CC BY 4.0')} و با خوانش ${german('Cori Samuel')} ساخته شده است. صدای ${german('Eva K')} بر پایهٔ ${german('M-AILABS Speech Dataset')}، ${german('Copyright (c) 2017-2019 by the original creators @ M-AILABS')} و ${german('(c) 2020 I. Celeste Aurora Solak')}، با پروانه‌ای از گونهٔ ${german('BSD')} و از کتاب‌های صوتی ${german('LibriVox')} ساخته شده است.`,
   commonMistakes: 'اشتباه‌های رایج',
   wrong: 'نادرست',
   right: 'درست',
@@ -159,7 +159,7 @@ export const fa: Strings = {
     'typed-answer': 'پاسخ را بنویسید.',
     'typed-gap-fill': 'واژه‌ای را که در جای خالی درست است بنویسید.',
     'meaning-of-word': 'معنای این واژه چیست؟',
-    'word-for-meaning': 'واژهٔ آلمانی را بنویسید. اسم را با حرف تعریفش بنویسید.',
+    'word-for-meaning': `واژهٔ آلمانی را بنویسید. اسم را، اگر حرف تعریف دارد، با حرف تعریفش و فعل انعکاسی را با ${german('sich')} بنویسید.`,
     'richtig-falsch': 'این جمله بنا بر متن درست است یا نادرست؟',
     'ja-nein': `بله (${german('Ja')}) یا نه (${german('Nein')})؟ پاسخ در متنِ همین شخص است.`,
     'which-text': 'کدام آگهی مناسب است؟ حرف آن را انتخاب کنید، یا اگر هیچ‌کدام مناسب نیست، ۰ را.',

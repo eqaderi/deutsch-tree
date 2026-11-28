@@ -1,30 +1,375 @@
 # Vocabulary theme of A2. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# Weihnachten, Ostern, Silvester and Neujahr take no article ("article: none"): they are
+# shown and asked bare, as in "an Ostern" and "frohe Weihnachten" (ticket #48).
+# Fest and Feier, Werktag and Arbeitstag are close; `tooCloseTo` keeps a close one from
+# being offered as a wrong meaning, and `alsoAccepted` takes it as right. Karneval is one
+# kind of Fest, so the two are never offered beside each other either.
 id: vocabulary-festivals
 kind: vocabulary
 level: A2
 chapter: a2-words-free-time
 order: 5
-status: coming-soon
+status: published
 title:
   en: "Festivals and holidays"
   fa: "جشن‌ها و تعطیلی‌ها"
   de: "Feste und Feiertage"
+attemptSize: 15
 words:
   - word: Fest
+    class: noun
+    article: das
+    plural: Feste
+    level: A2
+    meaning:
+      en: festival, celebration (a special day or a big party)
+      fa: جشن، عید
+    definition: ein besonderer Tag oder Abend, an dem Menschen zusammen feiern, zum Beispiel in der Familie, im Dorf oder in der Kirche
+    example:
+      de: Im Sommer gibt es in unserem Dorf ein großes Fest.
+      en: In summer there's a big festival in our village.
+      fa: تابستان‌ها در روستای ما جشن بزرگی برپا می‌شود.
+    alsoAccepted: [die Feier]
+    tooCloseTo: [Feier, Karneval]
+
   - word: Feier
+    class: noun
+    article: die
+    plural: Feiern
+    level: A2
+    meaning:
+      en: party, celebration (for an occasion such as a birthday)
+      fa: مهمانی، جشن (به مناسبتی)
+    definition: ein Treffen von Freunden, Familie oder Kollegen, weil etwas Besonderes passiert ist, zum Beispiel eine Hochzeit
+    example:
+      de: Nach der Hochzeit machen wir eine kleine Feier im Restaurant.
+      en: After the wedding we're having a small party at a restaurant.
+      fa: بعد از مراسم ازدواج، در رستوران جشن کوچکی می‌گیریم.
+    alsoAccepted: [das Fest, die Party]
+    tooCloseTo: [Fest]
+
   - word: Feiertag
+    class: noun
+    article: der
+    plural: Feiertage
+    level: A2
+    meaning:
+      en: public holiday
+      fa: تعطیل رسمی
+    definition: ein besonderer Tag, an dem die meisten Menschen nicht arbeiten und die Geschäfte zu sind, zum Beispiel der erste Mai
+    example:
+      de: Am Montag ist ein Feiertag, da haben die Geschäfte zu.
+      en: Monday is a public holiday, so the shops are closed.
+      fa: دوشنبه تعطیل رسمی است و مغازه‌ها بسته‌اند.
+
   - word: Weihnachten
+    class: noun
+    article: none
+    number: singular-only
+    level: A2
+    meaning:
+      en: Christmas
+      fa: کریسمس، عید میلاد مسیح
+    definition: das Fest im Dezember, an dem Christen die Geburt von Jesus feiern
+    example:
+      de: An Weihnachten besuchen wir meine Eltern.
+      en: At Christmas we visit my parents.
+      fa: کریسمس به دیدن پدر و مادرم می‌رویم.
+
   - word: Ostern
+    class: noun
+    article: none
+    number: singular-only
+    level: A2
+    meaning:
+      en: Easter
+      fa: عید پاک
+    definition: das christliche Fest im Frühling, im März oder im April
+    example:
+      de: Zu Ostern suchen die Kinder im Garten bunte Eier.
+      en: At Easter the children look for coloured eggs in the garden.
+      fa: در عید پاک بچه‌ها در باغ دنبال تخم‌مرغ‌های رنگی می‌گردند.
+
   - word: Silvester
+    class: noun
+    article: none
+    number: singular-only
+    level: A2
+    meaning:
+      en: New Year's Eve
+      fa: شب سال نوی میلادی
+    definition: der letzte Tag im Jahr, der einunddreißigste Dezember, und die Party in dieser Nacht
+    example:
+      de: An Silvester gibt es um Mitternacht ein Feuerwerk.
+      en: On New Year's Eve there are fireworks at midnight.
+      fa: شب سال نو، نیمه‌شب آتش‌بازی می‌شود.
+    alsoAccepted: [der Silvesterabend]
+
   - word: Neujahr
+    class: noun
+    article: none
+    number: singular-only
+    level: A2
+    meaning:
+      en: New Year's Day
+      fa: روز اول سال نوی میلادی
+    definition: der erste Tag im neuen Jahr, der erste Januar
+    example:
+      de: An Neujahr schlafen viele Leute lange.
+      en: On New Year's Day lots of people sleep in.
+      fa: روز اول سال نو خیلی‌ها تا دیروقت می‌خوابند.
+    alsoAccepted: [der Neujahrstag]
+
   - word: Karneval
+    class: noun
+    article: der
+    plural: Karnevals
+    level: A2
+    meaning:
+      en: carnival
+      fa: کارناوال
+    definition: die Tage im Februar oder März, an denen sich viele Menschen verkleiden und auf der Straße feiern, zum Beispiel in Köln
+    example:
+      de: Zum Karneval fahren wir jedes Jahr nach Köln.
+      en: Every year we go to Cologne for the carnival.
+      fa: هر سال برای کارناوال به کلن می‌رویم.
+    alsoAccepted: [der Fasching, die Fastnacht]
+
   - word: Ferien
+    class: noun
+    article: die
+    number: plural-only
+    level: A2
+    meaning:
+      en: holidays (from school or university), vacation
+      fa: تعطیلات (مدرسه یا دانشگاه)
+    definition: die Wochen, in denen die Schüler keine Schule haben
+    example:
+      de: In den Ferien fahren wir an die Ostsee.
+      en: In the holidays we're going to the Baltic Sea.
+      fa: در تعطیلات به دریای بالتیک می‌رویم.
+    alsoAccepted: [die Schulferien]
+
   - word: schenken
+    class: verb
+    level: A2
+    meaning:
+      en: to give (as a present)
+      fa: هدیه دادن
+    definition: einer Person etwas geben, das sie behalten darf, zum Beispiel zum Geburtstag
+    example:
+      de: Was schenkst du deiner Mutter zu Weihnachten?
+      en: What are you giving your mother for Christmas?
+      fa: برای کریسمس به مادرت چه هدیه‌ای می‌دهی؟
+
   - word: Religion
+    class: noun
+    article: die
+    plural: Religionen
+    level: A2
+    meaning:
+      en: religion
+      fa: دین، مذهب
+    definition: der Glaube an Gott oder an Götter, mit eigenen Festen, Gebeten und Regeln
+    example:
+      de: In unserer Klasse gibt es Kinder mit verschiedenen Religionen.
+      en: There are children of different religions in our class.
+      fa: در کلاس ما بچه‌هایی با دین‌های مختلف هستند.
+
   - word: Werktag
+    class: noun
+    article: der
+    plural: Werktage
+    level: A2
+    meaning:
+      en: weekday (Monday to Saturday, not a Sunday or a public holiday)
+      fa: روز غیرتعطیل (به‌جز یکشنبه و تعطیلات رسمی)
+    definition: jeder Tag außer Sonntag und Feiertag, also Montag bis Samstag
+    example:
+      de: Der Bus fährt nur an Werktagen.
+      en: The bus only runs on weekdays.
+      fa: این اتوبوس فقط روزهای غیرتعطیل کار می‌کند.
+    alsoAccepted: [der Wochentag]
+    tooCloseTo: [Arbeitstag]
+
   - word: Arbeitstag
+    class: noun
+    article: der
+    plural: Arbeitstage
+    level: A2
+    meaning:
+      en: day at work (the day and the hours you spend working)
+      fa: روز کاری (روز و ساعت‌هایی که آدم سر کار است)
+    definition: ein Tag, an dem man arbeitet, und die Stunden, die man dann bei der Arbeit ist
+    example:
+      de: Heute hatte ich einen langen Arbeitstag.
+      en: I had a long day at work today.
+      fa: امروز روز کاری طولانی‌ای داشتم.
+    tooCloseTo: [Werktag]
+
   - word: Mitternacht
+    class: noun
+    article: die
+    number: singular-only
+    level: A2
+    meaning:
+      en: midnight
+      fa: نیمه‌شب
+    definition: zwölf Uhr in der Nacht, wenn ein neuer Tag beginnt
+    example:
+      de: Die Party war erst nach Mitternacht zu Ende.
+      en: The party didn't finish until after midnight.
+      fa: مهمانی تازه بعد از نیمه‌شب تمام شد.
+
   - word: Kalender
+    class: noun
+    article: der
+    plural: Kalender
+    level: A2
+    meaning:
+      en: calendar, diary
+      fa: تقویم
+    definition: eine Liste von allen Tagen, Wochen und Monaten im Jahr, oft an der Wand oder im Handy
+    example:
+      de: Ich schreibe mir den Termin gleich in den Kalender.
+      en: I'll put the appointment in my diary right away.
+      fa: قرار را همین الان در تقویمم می‌نویسم.
+    alsoAccepted: [der Terminkalender]
+
   - word: täglich
+    class: adjective
+    level: A2
+    meaning:
+      en: daily, every day
+      fa: روزانه، هر روز
+    definition: an jedem Tag
+    example:
+      de: Das Museum ist täglich von zehn bis achtzehn Uhr geöffnet.
+      en: The museum is open daily from ten a.m. to six p.m.
+      fa: موزه هر روز از ساعت ۱۰ تا ۱۸ باز است.
+
   - word: tagsüber
+    class: adverb
+    level: A2
+    meaning:
+      en: during the day
+      fa: در طول روز
+    definition: am Tag, wenn es hell ist, nicht in der Nacht
+    example:
+      de: Tagsüber arbeite ich, abends habe ich Zeit.
+      en: During the day I work; in the evenings I have time.
+      fa: در طول روز کار می‌کنم و شب‌ها وقت دارم.
+
+review:
+  - reviewer: "an independent AI agent (three fresh reviewers: the whole sheet, then
+      the changed and disputed questions twice)"
+    date: 2026-11-28
+    questions:
+      w1rid8iq-meaning-en: 7a4d1e66
+      w1rid8iq-meaning-fa: e445cdec
+      w1rid8iq-meaning-de: 3212935e
+      w1rid8iq-word-en: "19332374"
+      w1rid8iq-word-fa: e25f12c3
+      w1rid8iq-word-de: "85276508"
+      w0w3n8x5-meaning-de: 4122b7aa
+      w0w3n8x5-word-en: 33f71ecf
+      w0w3n8x5-word-fa: 9eb1b90d
+      w0w3n8x5-word-de: bf0f8aac
+      w0asdn5z-meaning-en: 1cac4393
+      w0asdn5z-meaning-fa: 0350fe73
+      w0asdn5z-meaning-de: ef90e68b
+      w0asdn5z-word-en: 030d5ab4
+      w0asdn5z-word-fa: a9e68153
+      w0asdn5z-word-de: d73c0041
+      w1gibvfg-meaning-en: 0ef90b11
+      w1gibvfg-meaning-fa: 63a5bb61
+      w1gibvfg-meaning-de: ff16df65
+      w1gibvfg-word-en: 78f8aaff
+      w1gibvfg-word-fa: "71e86135"
+      w1gibvfg-word-de: e21a4233
+      w049wepz-meaning-en: b5e1757f
+      w049wepz-meaning-fa: 486d0844
+      w049wepz-meaning-de: eb7c7f3f
+      w049wepz-word-en: 54d45441
+      w049wepz-word-fa: 6d58f453
+      w049wepz-word-de: b2856892
+      w15tdojv-meaning-de: 4916dd39
+      w15tdojv-word-en: 1b508c5a
+      w15tdojv-word-fa: 3b5a8efc
+      w15tdojv-word-de: 5481845a
+      w171cqru-meaning-en: e5abd7f7
+      w171cqru-meaning-fa: "478e9056"
+      w171cqru-meaning-de: c303539b
+      w171cqru-word-en: 70addb9e
+      w171cqru-word-fa: fe7fc9b0
+      w171cqru-word-de: b505441e
+      w0jl8k7r-meaning-en: 072672d5
+      w0jl8k7r-meaning-fa: c198ec55
+      w0jl8k7r-meaning-de: 7b8eefc1
+      w0jl8k7r-word-en: 761e501c
+      w0jl8k7r-word-fa: c538e76d
+      w0jl8k7r-word-de: da3a5cd5
+      w1f0khb1-meaning-de: 0170516d
+      w1f0khb1-word-en: 581d1af6
+      w1f0khb1-word-fa: 84fab57a
+      w1f0khb1-word-de: 920837b7
+      w1g5yxtg-meaning-fa: 1a10357e
+      w1g5yxtg-meaning-de: 9db81c25
+      w1g5yxtg-word-en: a0c8b86a
+      w1g5yxtg-word-fa: 8a1841cb
+      w1g5yxtg-word-de: 36a9ed90
+      w0exhwl0-meaning-de: d872daf9
+      w0exhwl0-word-en: 7aa322b0
+      w0exhwl0-word-fa: 2af7aaa8
+      w0exhwl0-word-de: a4977f7e
+      w0yt58x1-meaning-fa: 5277cde6
+      w0yt58x1-meaning-de: 8a0b3a24
+      w0z7sdzn-meaning-de: c34db418
+      w0laanur-meaning-fa: 9a947f64
+      w0laanur-meaning-de: f017c44e
+      w0laanur-word-en: ad51546d
+      w0laanur-word-fa: f7672d28
+      w0laanur-word-de: de362c5a
+      w0kt61po-meaning-fa: 4312ed3b
+      w0kt61po-meaning-de: b02960a8
+      w0kt61po-word-en: 27a1c9db
+      w0kt61po-word-fa: fdbf4f97
+      w0kt61po-word-de: e44834c8
+      w15dbxot-meaning-fa: 9aebea16
+      w15dbxot-meaning-de: 89d65efa
+      w15dbxot-word-en: a0ded44f
+      w15dbxot-word-fa: 54915ebc
+      w15dbxot-word-de: 7c330c20
+      w0c32b6g-meaning-en: 6127ee22
+      w0c32b6g-meaning-fa: "40145510"
+      w0c32b6g-meaning-de: 38a9ef56
+      w0c32b6g-word-en: 0fd2d5eb
+      w0c32b6g-word-fa: 986affcb
+      w0c32b6g-word-de: ad7a8249
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w0w3n8x5-meaning-en: "42185279"
+      w0w3n8x5-meaning-fa: 9e60e069
+      w15tdojv-meaning-en: 8699d1ef
+      w15tdojv-meaning-fa: d3e5b17e
+      w1f0khb1-meaning-en: 9c3d3456
+      w1f0khb1-meaning-fa: a5e1a92c
+      w1g5yxtg-meaning-en: ebbe88a6
+      w0exhwl0-meaning-en: 24177d39
+      w0exhwl0-meaning-fa: bd3f03c7
+      w0yt58x1-meaning-en: 1a07d3aa
+      w0yt58x1-word-en: 83cffa76
+      w0yt58x1-word-fa: 21f2099d
+      w0yt58x1-word-de: 5d89cfad
+      w0z7sdzn-meaning-en: 514ed7dc
+      w0z7sdzn-meaning-fa: 2c695998
+      w0z7sdzn-word-en: 085bfbfb
+      w0z7sdzn-word-fa: 57603f69
+      w0z7sdzn-word-de: 4d95376d
+      w0laanur-meaning-en: "83380e24"
+      w0kt61po-meaning-en: 47bad9b5
+      w15dbxot-meaning-en: 4ba29f4a

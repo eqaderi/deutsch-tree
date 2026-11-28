@@ -1,35 +1,460 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-landscape
 kind: vocabulary
 level: B1
 chapter: b1-words-travel-nature
 order: 5
-status: coming-soon
+status: published
 title:
   en: "Land, sea and sky"
   fa: "خشکی، دریا و آسمان"
   de: "Land, Meer und Himmel"
+attemptSize: 15
 words:
   - word: Nordsee
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: North Sea
+      fa: دریای شمال (میان آلمان و بریتانیا)
+    definition: das Meer im Nordwesten von Deutschland, zwischen Deutschland und Großbritannien
+    example:
+      de: Im Sommer fahren viele Familien an die Nordsee.
+      en: In summer many families go to the North Sea.
+      fa: تابستان خانواده‌های زیادی به کنار دریای شمال می‌روند.
+
   - word: Ostsee
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: Baltic Sea
+      fa: دریای بالتیک
+    definition: das Meer im Nordosten von Deutschland, zwischen Deutschland, Polen und Skandinavien
+    example:
+      de: Die Ostsee ist im Sommer oft wärmer als die Nordsee.
+      en: In summer the Baltic is often warmer than the North Sea.
+      fa: دریای بالتیک تابستان‌ها اغلب از دریای شمال گرم‌تر است.
+
   - word: Ozean
+    class: noun
+    article: der
+    plural: Ozeane
+    level: B1
+    meaning:
+      en: ocean
+      fa: اقیانوس
+    definition: ein sehr großes Meer, zum Beispiel der Atlantik
+    example:
+      de: Mit dem Schiff hat die Reise über den Ozean zwei Wochen gedauert.
+      en: The journey across the ocean by ship took two weeks.
+      fa: سفر با کشتی از آن سوی اقیانوس دو هفته طول کشید.
+    alsoAccepted: [das Weltmeer]
+
+  # Küste is by the sea, Ufer by a river or a lake; neither is offered as a wrong meaning of the other.
   - word: Küste
+    class: noun
+    article: die
+    plural: Küsten
+    level: B1
+    meaning:
+      en: coast (the land by the sea)
+      fa: کرانهٔ دریا، منطقهٔ ساحلی
+    definition: das Land direkt am Meer
+    example:
+      de: Wir sind mit dem Fahrrad an der Küste entlanggefahren.
+      en: We cycled along the coast.
+      fa: با دوچرخه در امتداد ساحل دریا رکاب زدیم.
+    tooCloseTo: [Ufer]
+
   - word: Ufer
+    class: noun
+    article: das
+    plural: Ufer
+    level: B1
+    meaning:
+      en: bank, shore (of a river or a lake)
+      fa: کنارهٔ رود یا دریاچه
+    definition: das Land direkt am Rand von einem Fluss oder einem See
+    example:
+      de: Am Ufer des Flusses kann man schön spazieren gehen.
+      en: You can take lovely walks along the river bank.
+      fa: کنار رودخانه می‌شود پیاده‌روی خوبی کرد.
+    tooCloseTo: [Küste]
+
   - word: Gebirge
+    class: noun
+    article: das
+    plural: Gebirge
+    level: B1
+    meaning:
+      en: mountains, mountain range
+      fa: رشته‌کوه، کوهستان
+    definition: viele hohe Berge, die zusammen liegen
+    example:
+      de: Die Alpen sind das höchste Gebirge in Europa.
+      en: The Alps are the highest mountain range in Europe.
+      fa: آلپ بلندترین رشته‌کوه اروپاست.
+    alsoAccepted: [die Bergkette]
+
   - word: Hügel
+    class: noun
+    article: der
+    plural: Hügel
+    level: B1
+    meaning:
+      en: hill
+      fa: تپه
+    definition: ein kleiner, niedriger Berg
+    example:
+      de: Hinter unserem Dorf liegt ein Hügel mit einem schönen Blick.
+      en: Behind our village there is a hill with a lovely view.
+      fa: پشت روستای ما تپه‌ای با منظرهٔ زیبا هست.
+
   - word: Tal
+    class: noun
+    article: das
+    plural: Täler
+    level: B1
+    meaning:
+      en: valley
+      fa: دره
+    definition: das tiefe Land zwischen zwei Bergen
+    example:
+      de: Unten im Tal fließt ein kleiner Fluss.
+      en: A small river flows down in the valley.
+      fa: پایین دره رود کوچکی جاری است.
+
+  # Gebiet and Region both name a part of a country; each is right for the other.
   - word: Gebiet
+    class: noun
+    article: das
+    plural: Gebiete
+    level: B1
+    meaning:
+      en: area (a piece of land, for example around a town or a river)
+      fa: ناحیه (بخشی از زمین، مثلاً اطراف یک شهر یا رود)
+    definition: ein Stück Land, zum Beispiel um eine Stadt oder an einem Fluss
+    example:
+      de: In diesem Gebiet gibt es viele seltene Vögel.
+      en: There are lots of rare birds in this area.
+      fa: در این ناحیه پرندگان کمیاب زیادی هست.
+    alsoAccepted: [die Region, die Gegend]
+    tooCloseTo: [Region]
+
   - word: Region
+    class: noun
+    article: die
+    plural: Regionen
+    level: B1
+    meaning:
+      en: region (a larger part of a country with something in common)
+      fa: منطقه (بخش بزرگی از یک کشور با ویژگی‌های مشترک)
+    definition: ein größerer Teil eines Landes mit gemeinsamen Merkmalen, zum Beispiel derselben Landschaft oder Sprache
+    example:
+      de: Die Region um den Bodensee ist bei Touristen sehr beliebt.
+      en: The region around Lake Constance is very popular with tourists.
+      fa: منطقهٔ اطراف دریاچهٔ کنستانس میان گردشگران بسیار محبوب است.
+    alsoAccepted: [das Gebiet, die Gegend]
+    tooCloseTo: [Gebiet]
+
   - word: regional
+    class: adjective
+    level: B1
+    meaning:
+      en: regional, local (from the area where you are)
+      fa: منطقه‌ای، محلی
+    definition: aus einer bestimmten Gegend, nicht von weit weg
+    example:
+      de: Auf dem Markt kaufe ich gern regionales Obst und Gemüse.
+      en: At the market I like buying local fruit and vegetables.
+      fa: دوست دارم از بازار میوه و سبزی محلی بخرم.
+    alsoAccepted: [lokal]
+
   - word: Grenze
+    class: noun
+    article: die
+    plural: Grenzen
+    level: B1
+    meaning:
+      en: border, frontier
+      fa: مرز
+    definition: die Linie zwischen zwei Ländern
+    example:
+      de: Wir haben an der Grenze zur Schweiz kurz angehalten.
+      en: We stopped briefly at the Swiss border.
+      fa: در مرز سوئیس کمی توقف کردیم.
+
   - word: nördlich
+    class: adjective
+    level: B1
+    meaning:
+      en: northern, to the north (of)
+      fa: شمالی، در شمالِ
+    definition: im Norden oder in Richtung Norden
+    example:
+      de: Hamburg liegt nördlich von Hannover.
+      en: Hamburg lies to the north of Hanover.
+      fa: هامبورگ در شمال هانوفر قرار دارد.
+
   - word: südlich
+    class: adjective
+    level: B1
+    meaning:
+      en: southern, to the south (of)
+      fa: جنوبی، در جنوبِ
+    definition: im Süden oder in Richtung Süden
+    example:
+      de: Im südlichen Teil des Landes ist es wärmer.
+      en: It is warmer in the southern part of the country.
+      fa: در بخش جنوبی کشور هوا گرم‌تر است.
+
   - word: östlich
+    class: adjective
+    level: B1
+    meaning:
+      en: eastern, to the east (of)
+      fa: شرقی، در شرقِ
+    definition: im Osten oder in Richtung Osten
+    example:
+      de: Die Stadt liegt etwa 50 Kilometer östlich von München.
+      en: The town lies about 50 kilometres east of Munich.
+      fa: این شهر حدود ۵۰ کیلومتر در شرق مونیخ قرار دارد.
+
   - word: westlich
+    class: adjective
+    level: B1
+    meaning:
+      en: western, to the west (of)
+      fa: غربی، در غربِ
+    definition: im Westen oder in Richtung Westen
+    example:
+      de: Der Wind kommt heute aus westlicher Richtung.
+      en: The wind is coming from the west today.
+      fa: امروز باد از سمت غرب می‌وزد.
+
   - word: Kanal
+    class: noun
+    article: der
+    plural: Kanäle
+    level: B1
+    meaning:
+      en: canal (a waterway built for ships); also a TV channel
+      fa: آبراه، کانال (همچنین کانال تلویزیون)
+    definition: eine künstliche Wasserstraße für Schiffe; auch ein Sender im Fernsehen
+    example:
+      de: In Venedig fährt man mit dem Boot durch die Kanäle.
+      en: In Venice you go through the canals by boat.
+      fa: در ونیز با قایق از میان کانال‌ها رفت‌وآمد می‌کنند.
+
   - word: Mond
+    class: noun
+    article: der
+    plural: Monde
+    level: B1
+    meaning:
+      en: moon
+      fa: ماه (در آسمان)
+    definition: das große runde Licht, das man nachts am Himmel sieht
+    example:
+      de: Heute Nacht ist der Mond ganz rund und hell.
+      en: Tonight the moon is completely round and bright.
+      fa: امشب ماه کاملاً گرد و روشن است.
+
   - word: Stern
+    class: noun
+    article: der
+    plural: Sterne
+    level: B1
+    meaning:
+      en: star
+      fa: ستاره
+    definition: einer der vielen kleinen hellen Punkte am Himmel in der Nacht
+    example:
+      de: Auf dem Land sieht man nachts viel mehr Sterne als in der Stadt.
+      en: In the country you see many more stars at night than in town.
+      fa: در روستا شب‌ها خیلی بیشتر از شهر ستاره دیده می‌شود.
+
   - word: Luft
+    class: noun
+    article: die
+    plural: Lüfte
+    level: B1
+    meaning:
+      en: air
+      fa: هوا (که نفس می‌کشیم)
+    definition: das, was wir atmen
+    example:
+      de: Am Meer ist die Luft frisch und sauber.
+      en: By the sea the air is fresh and clean.
+      fa: کنار دریا هوا تازه و پاک است.
+
   - word: Schatten
+    class: noun
+    article: der
+    plural: Schatten
+    level: B1
+    meaning:
+      en: shade, shadow
+      fa: سایه
+    definition: die dunkle Fläche hinter einem Baum, einem Haus oder einem Menschen, wenn die Sonne scheint
+    example:
+      de: Es ist so heiß, setzen wir uns lieber in den Schatten.
+      en: It's so hot, let's sit in the shade.
+      fa: خیلی گرم است، بیایید در سایه بنشینیم.
+
   - word: fließen
+    class: verb
+    level: B1
+    meaning:
+      en: to flow
+      fa: جاری بودن، روان بودن (آب)
+    definition: sich wie das Wasser in einem Fluss ohne Pause in eine Richtung bewegen
+    example:
+      de: Der Rhein fließt durch Köln.
+      en: The Rhine flows through Cologne.
+      fa: رود راین از میان کلن می‌گذرد.
+    alsoAccepted: [strömen]
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: all 132 questions, then 20 changed or disputed ones; not
+      people)"
+    date: 2026-11-28
+    questions:
+      w08a5i1s-meaning-en: 8af319fc
+      w08a5i1s-meaning-fa: 88113a49
+      w08a5i1s-meaning-de: e194e923
+      w08a5i1s-word-en: 574a0a3e
+      w08a5i1s-word-fa: 6e1d51f2
+      w08a5i1s-word-de: 907c142e
+      w169fcdh-meaning-en: 2b5ae639
+      w169fcdh-meaning-fa: 2f1edc45
+      w169fcdh-meaning-de: 229f3585
+      w169fcdh-word-en: 9637d7d2
+      w169fcdh-word-fa: 24fc4346
+      w169fcdh-word-de: 8b57253c
+      w1pe9nm8-meaning-en: "99846537"
+      w1pe9nm8-meaning-fa: 361df007
+      w1pe9nm8-meaning-de: 0e3299d8
+      w1pe9nm8-word-en: ab430916
+      w1pe9nm8-word-fa: a0eef5b8
+      w1pe9nm8-word-de: ace7959b
+      w1y4bqyo-meaning-en: fea0ff12
+      w1y4bqyo-meaning-fa: c4f2b8db
+      w1y4bqyo-meaning-de: a816bfb1
+      w1y4bqyo-word-en: ac830e3e
+      w1y4bqyo-word-fa: 065c9d1b
+      w1y4bqyo-word-de: 11c8561b
+      w1rt7pxw-meaning-en: 74b60501
+      w1rt7pxw-meaning-fa: fdb97bf1
+      w1rt7pxw-meaning-de: b83b9773
+      w1rt7pxw-word-en: 904c9557
+      w1rt7pxw-word-fa: b431b2ba
+      w1rt7pxw-word-de: 6788a63d
+      w0nal9lx-meaning-en: f7c6e228
+      w0nal9lx-meaning-fa: "61574105"
+      w0nal9lx-meaning-de: 69ac5f78
+      w0nal9lx-word-en: 0278e5d3
+      w0nal9lx-word-fa: 22638c69
+      w0nal9lx-word-de: 60fd865e
+      w1jyn741-meaning-en: e0f88562
+      w1jyn741-meaning-fa: 04a4a1ea
+      w1jyn741-meaning-de: 2fc15623
+      w1jyn741-word-en: 1ee89eeb
+      w1jyn741-word-fa: 5252cb71
+      w1jyn741-word-de: 05e6f3d9
+      w1mtrzs9-meaning-en: 3c3e0c2d
+      w1mtrzs9-meaning-fa: c9c10a8c
+      w1mtrzs9-meaning-de: 2c182944
+      w1mtrzs9-word-en: d3f0be6a
+      w1mtrzs9-word-fa: 3e0f07f5
+      w1mtrzs9-word-de: 0e72591e
+      w0kx2mt0-meaning-en: ffd79539
+      w0kx2mt0-meaning-fa: 9a679438
+      w0kx2mt0-meaning-de: 1572d16c
+      w0kx2mt0-word-en: b6f88955
+      w0kx2mt0-word-fa: c75dc638
+      w0kx2mt0-word-de: 41c54229
+      w067bczy-meaning-en: 7f4970dc
+      w067bczy-meaning-fa: fa14a6e9
+      w067bczy-meaning-de: a1e4195f
+      w067bczy-word-en: 7dd44c60
+      w067bczy-word-fa: 1feb9c83
+      w067bczy-word-de: 7369ed8a
+      w1tyepei-meaning-en: ba9d2900
+      w1tyepei-meaning-fa: e601b3dd
+      w1tyepei-meaning-de: 9ee4878d
+      w1tyepei-word-en: a91c0482
+      w1tyepei-word-fa: d57503e4
+      w1tyepei-word-de: 8639cdb8
+      w1bjd18x-meaning-en: fb8be540
+      w1bjd18x-meaning-fa: 191df59f
+      w1bjd18x-meaning-de: 2eb919fd
+      w1bjd18x-word-en: 4767184e
+      w1bjd18x-word-fa: ea81d9f7
+      w1bjd18x-word-de: 64f5d6e7
+      w1bsb87m-meaning-en: b2204541
+      w1bsb87m-meaning-fa: 9cfe0114
+      w1bsb87m-meaning-de: 3727d711
+      w1bsb87m-word-en: 295bef5e
+      w1bsb87m-word-fa: 87e64d30
+      w1bsb87m-word-de: 7c3429f0
+      w0ty6os0-meaning-en: eb0b488a
+      w0ty6os0-meaning-fa: e574d8b5
+      w0ty6os0-meaning-de: 181ccf39
+      w0ty6os0-word-en: cf90ed58
+      w0ty6os0-word-fa: cba583f0
+      w0ty6os0-word-de: 4a845228
+      w1lthoef-meaning-en: 59c9cdf3
+      w1lthoef-meaning-fa: "63828446"
+      w1lthoef-meaning-de: bdce34dd
+      w1lthoef-word-en: f418dbb9
+      w1lthoef-word-fa: d2c0c3b1
+      w1lthoef-word-de: d89e44d1
+      w19dill5-meaning-en: 4ac4ed50
+      w19dill5-meaning-fa: bb552f2d
+      w19dill5-meaning-de: 9b62ca52
+      w19dill5-word-en: "04102074"
+      w19dill5-word-fa: f495ef01
+      w19dill5-word-de: fd788253
+      w0z5om1e-meaning-en: "31023756"
+      w0z5om1e-meaning-fa: c318d2b5
+      w0z5om1e-meaning-de: cef46907
+      w0z5om1e-word-en: 8a5b7125
+      w0z5om1e-word-fa: bff8d3f3
+      w0z5om1e-word-de: 248ea8b2
+      w0o3bb7o-meaning-en: bf570dee
+      w0o3bb7o-meaning-fa: 0b77067e
+      w0o3bb7o-meaning-de: ca603d85
+      w0o3bb7o-word-en: 7cf89d42
+      w0o3bb7o-word-fa: cfc6d0ef
+      w0o3bb7o-word-de: f820b9a3
+      w0xp3vwe-meaning-en: c43a5f7d
+      w0xp3vwe-meaning-fa: b0bc1a8f
+      w0xp3vwe-meaning-de: 5fd43e0e
+      w0xp3vwe-word-en: d953cc1a
+      w0xp3vwe-word-fa: e000d0a8
+      w0xp3vwe-word-de: 10ebda1f
+      w1vz1vwo-meaning-en: aec28df5
+      w1vz1vwo-meaning-fa: 2b88a040
+      w1vz1vwo-meaning-de: d23b4837
+      w1vz1vwo-word-en: fa1ecb69
+      w1vz1vwo-word-fa: 53a6d171
+      w1vz1vwo-word-de: 2cd54434
+      w0wqgcz8-meaning-en: d79e2305
+      w0wqgcz8-meaning-fa: 0fed5ea3
+      w0wqgcz8-meaning-de: c327da2c
+      w0wqgcz8-word-en: 39372b92
+      w0wqgcz8-word-fa: 4d8280f6
+      w0wqgcz8-word-de: a341fd7e
+      w0cb1k4d-meaning-en: ce748257
+      w0cb1k4d-meaning-fa: c195e30f
+      w0cb1k4d-meaning-de: dbfba8e2
+      w0cb1k4d-word-en: 8205ea37
+      w0cb1k4d-word-fa: d7317532
+      w0cb1k4d-word-de: 7eb4f323

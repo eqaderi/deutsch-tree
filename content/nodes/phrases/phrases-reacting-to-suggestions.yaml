@@ -4,13 +4,317 @@ kind: phrases
 level: B1
 chapter: b1-phrases-planning
 order: 3
-status: coming-soon
+status: published
 title:
   en: "Reacting to a suggestion"
   fa: "واکنش به پیشنهاد"
   de: "Auf einen Vorschlag reagieren"
 purpose:
   en: "Accept a suggestion, turn it down with a reason, or answer with a suggestion of your own."
-  fa: "پیشنهادی را بپذیرید، با ذکر دلیل رد کنید یا با پیشنهاد خودتان جواب بدهید."
+  fa: "پیشنهادی را بپذیرید، با ذکر دلیل رد کنید یا با پیشنهاد خودتان پاسخ دهید."
   de: "Einen Vorschlag annehmen, mit einem Grund ablehnen oder selbst etwas anderes vorschlagen."
 examTasks: [exam-sprechen-1]
+
+# The Persian follows content/persian-style.md.
+phrases:
+  - de: Das ist eine gute Idee!
+    meaning:
+      en: That's a good idea! You accept a suggestion gladly. With *wirklich* it is stronger, as in *Das ist wirklich eine gute Idee!*
+      fa: «فکر خوبی است!» پیشنهادی را با خوشحالی می‌پذیرید. با *wirklich* قوی‌تر می‌شود، مانند *Das ist wirklich eine gute Idee!*
+      de: So nimmt man einen Vorschlag gern an. Mit *wirklich* ist es noch stärker, zum Beispiel *Das ist wirklich eine gute Idee!*
+    examTasks: [exam-sprechen-1]
+    example:
+      de: Ein Picknick am See? Das ist eine gute Idee!
+      en: A picnic by the lake? That's a good idea!
+      fa: پیک‌نیک کنار دریاچه؟ فکر خوبی است!
+
+  - de: Das klingt gut.
+    meaning:
+      en: That sounds good. You say yes to a suggestion you have just heard. *klingt* is from *klingen*, "to sound".
+      fa: «به نظر خوب می‌آید.» به پیشنهادی که همین حالا شنیده‌اید پاسخ مثبت می‌دهید. *klingt* از فعل *klingen* است.
+      de: So sagt man Ja zu einem Vorschlag, den man gerade gehört hat. *klingt* kommt von *klingen*.
+    examTasks: [exam-sprechen-1]
+    example:
+      de: Das klingt gut, dann fahren wir mit dem Fahrrad.
+      en: That sounds good, then we'll go by bike.
+      fa: به نظر خوب می‌آید، پس با دوچرخه می‌رویم.
+
+  - de: Einverstanden!
+    meaning:
+      en: Agreed! A short yes to a plan. As a whole sentence it is *Ich bin einverstanden.* or *Ich bin damit einverstanden.*
+      fa: «موافقم!» پاسخ مثبت و کوتاهی به یک برنامه. در جملهٔ کامل می‌شود *Ich bin einverstanden.* یا *Ich bin damit einverstanden.*
+      de: Ein kurzes Ja zu einem Plan. Als ganzer Satz heißt es *Ich bin einverstanden.* oder *Ich bin damit einverstanden.*
+    examTasks: [exam-sprechen-1]
+    example:
+      de: Einverstanden! Dann treffen wir uns um zehn am Bahnhof.
+      en: Agreed! Then we'll meet at the station at ten.
+      fa: موافقم! پس ساعت ده در ایستگاه قطار همدیگر را می‌بینیم.
+
+  - de: Ich weiß nicht so recht.
+    meaning:
+      en: I'm not so sure. You hesitate before you say no, so that the no sounds softer. A reason usually follows.
+      fa: «زیاد مطمئن نیستم.» پیش از اینکه نه بگویید، تردید نشان می‌دهید تا مخالفتتان ملایم‌تر باشد. معمولاً پس از آن دلیلی می‌آید.
+      de: Man zögert, bevor man Nein sagt. So klingt das Nein weicher. Danach kommt meistens ein Grund.
+    examTasks: [exam-sprechen-1]
+    example:
+      de: Ich weiß nicht so recht, das Wetter soll am Samstag schlecht werden.
+      en: I'm not so sure, the weather is supposed to turn bad on Saturday.
+      fa: زیاد مطمئن نیستم، می‌گویند هوا شنبه بد می‌شود.
+
+  - de: Das geht leider nicht, weil …
+    meaning:
+      en: Unfortunately that won't work, because … You turn a suggestion down and give the reason. After *weil* the verb goes to the end.
+      fa: «متأسفانه نمی‌شود، چون …» پیشنهادی را رد می‌کنید و دلیلش را می‌گویید. پس از *weil* فعل به پایان جمله می‌رود.
+      de: So lehnt man einen Vorschlag ab und sagt den Grund. Nach *weil* steht das Verb am Ende.
+    examTasks: [exam-sprechen-1]
+    example:
+      de: Das geht leider nicht, weil ich am Freitag arbeiten muss.
+      en: Unfortunately that won't work, because I have to work on Friday.
+      fa: متأسفانه نمی‌شود، چون جمعه باید کار کنم.
+
+  - de: Ich würde lieber …
+    meaning:
+      en: I'd rather … You answer with what you would prefer to do. *lieber* is the comparative of *gern*, and the second verb goes to the end.
+      fa: «ترجیح می‌دهم …» با کاری پاسخ می‌دهید که خودتان ترجیح می‌دهید. *lieber* شکل تفضیلی *gern* است و مصدر به پایان جمله می‌رود.
+      de: Man sagt, was man selbst lieber machen möchte. *lieber* ist der Komparativ von *gern*. Das zweite Verb steht am Ende.
+    examTasks: [exam-sprechen-1]
+    example:
+      de: Ich würde lieber am Sonntag fahren, dann haben wir mehr Zeit.
+      en: I'd rather go on Sunday, then we'll have more time.
+      fa: ترجیح می‌دهم یکشنبه برویم؛ این‌طور وقت بیشتری داریم.
+
+  - de: "Ich hätte eine andere Idee: …"
+    meaning:
+      en: "I'd have another idea: … You bring in a suggestion of your own in place of your partner's. *hätte* is the Konjunktiv II of *haben* and makes it polite."
+      fa: "«من فکر دیگری دارم: …» پیشنهاد خودتان را به جای پیشنهاد هم‌صحبتتان مطرح می‌کنید. *hätte* شکل *Konjunktiv II* فعل *haben* است و جمله را مؤدبانه می‌کند."
+      de: "Man bringt einen eigenen Vorschlag statt des Vorschlags vom Partner. *hätte* ist der Konjunktiv II von *haben* und klingt höflich."
+    examTasks: [exam-sprechen-1]
+    example:
+      de: "Ich hätte eine andere Idee: Wir feiern bei mir im Garten."
+      en: "I'd have another idea: we celebrate in my garden."
+      fa: "من فکر دیگری دارم: در حیاط خانهٔ من جشن بگیریم."
+
+  - de: Wäre es nicht besser, wenn …?
+    meaning:
+      en: Wouldn't it be better if …? A polite counter-suggestion in the form of a question. After *wenn* the verb goes to the end.
+      fa: «بهتر نیست که …؟» پیشنهادی مخالف، مؤدبانه و به شکل پرسش. پس از *wenn* فعل به پایان جمله می‌رود.
+      de: Ein höflicher Gegenvorschlag als Frage. Nach *wenn* steht das Verb am Ende.
+    examTasks: [exam-sprechen-1]
+    example:
+      de: Wäre es nicht besser, wenn wir den Kuchen selbst backen?
+      en: Wouldn't it be better if we baked the cake ourselves?
+      fa: بهتر نیست کیک را خودمان بپزیم؟
+
+# 20 questions: 7 answered without typing and 13 typed, so no attempt of 10 is passed
+# by recognising the phrases alone (the pass mark is 9).
+questions:
+  - id: q1
+    type: multiple-choice
+    prompt: "Deine Freundin sagt: „Wir könnten am Samstag grillen.“ Du findest die Idee super. Was sagst du?"
+    options:
+      - Das ist eine gute Idee!
+      - Das ist ein guter Idee!
+      - Das ist eine gut Idee!
+    answer: Das ist eine gute Idee!
+    explanation:
+      en: "*die Idee* is feminine, so it is *eine gute Idee*."
+      fa: "*Idee* اسم مؤنث (*die*) است، پس می‌شود *eine gute Idee*."
+      de: "Es heißt *die Idee*, also *eine gute Idee*."
+
+  - id: q2
+    type: gap-fill
+    prompt: Ich ___ lieber am Sonntag fahren, dann haben wir mehr Zeit.
+    options: [würden, würde, würdest]
+    answer: würde
+    explanation:
+      en: With *ich* the Konjunktiv II of *werden* is *würde*. *würdest* is for *du*, *würden* for *wir* and *Sie*.
+      fa: شکل *Konjunktiv II* فعل *werden* با *ich* می‌شود *würde*. *würdest* برای *du* است و *würden* برای *wir* و *Sie*.
+      de: Bei *ich* ist der Konjunktiv II von *werden* *würde*. *würdest* ist für *du*, *würden* für *wir* und *Sie*.
+
+  - id: q3
+    type: true-false
+    prompt: Das klingt gut, dann fahren wir mit dem Fahrrad.
+    answer: true
+    explanation:
+      en: "*Das klingt gut.* is correct, and after *dann* the verb *fahren* comes before *wir*."
+      fa: جملهٔ *Das klingt gut.* درست است و پس از *dann* فعل *fahren* پیش از *wir* آمده است.
+      de: "*Das klingt gut.* ist richtig, und nach *dann* steht das Verb *fahren* vor *wir*."
+
+  - id: q4
+    type: true-false
+    prompt: Wäre es nicht besser, wenn wir backen den Kuchen selbst?
+    answer: false
+    explanation:
+      en: After *wenn* the verb goes to the end. *Wäre es nicht besser, wenn wir den Kuchen selbst backen?*
+      fa: "پس از *wenn* فعل به پایان جمله می‌رود: *Wäre es nicht besser, wenn wir den Kuchen selbst backen?*"
+      de: "Nach *wenn* steht das Verb am Ende: *Wäre es nicht besser, wenn wir den Kuchen selbst backen?*"
+
+  - id: q5
+    type: find-error
+    prompt: "Ich hätte eine anderen Idee: Wir feiern bei mir im Garten."
+    answer: anderen
+    explanation:
+      en: "*die Idee* is feminine, so it is *eine andere Idee*."
+      fa: "*Idee* اسم مؤنث (*die*) است، پس می‌شود *eine andere Idee*."
+      de: "Es heißt *die Idee*, also *eine andere Idee*."
+
+  - id: q6
+    type: word-order
+    answers:
+      - ["das geht leider nicht,", weil, ich, am Freitag, arbeiten, muss]
+    explanation:
+      en: "After *weil* comes the subject *ich*, and the modal verb *muss* goes to the very end: *Das geht leider nicht, weil ich am Freitag arbeiten muss.*"
+      fa: "پس از *weil* فاعل یعنی *ich* می‌آید و فعل وجهی *muss* در آخر جمله قرار می‌گیرد: *Das geht leider nicht, weil ich am Freitag arbeiten muss.*"
+      de: "Nach *weil* kommt das Subjekt *ich*, und das Modalverb *muss* steht ganz am Ende: *Das geht leider nicht, weil ich am Freitag arbeiten muss.*"
+
+  - id: q7
+    type: gap-fill
+    prompt: Das ___ gut, dann fahren wir mit dem Fahrrad.
+    options: [klinge, klingt, klingen]
+    answer: klingt
+    explanation:
+      en: With *das* the verb is in the third person singular. *Das klingt gut.*
+      fa: "با *das* فعل سوم‌شخص مفرد است: *Das klingt gut.*"
+      de: "Bei *das* steht das Verb in der 3. Person Singular: *Das klingt gut.*"
+
+  - id: q8
+    type: typed-gap-fill
+    prompt: Ein Picknick am See? Das ist eine ___ (gut) Idee!
+    answers: [gute]
+    explanation:
+      en: "*die Idee* is feminine, so after *eine* the adjective ends in *-e*. *eine gute Idee*."
+      fa: "*Idee* اسم مؤنث (*die*) است، پس پس از *eine* صفت پایانهٔ *-e* می‌گیرد: *eine gute Idee*."
+      de: "Es heißt *die Idee*, also hat das Adjektiv nach *eine* die Endung *-e*: *eine gute Idee*."
+
+  - id: q9
+    type: typed-gap-fill
+    prompt: Das ___ (klingen) gut, dann fahren wir mit dem Fahrrad.
+    answers: [klingt]
+    explanation:
+      en: The phrase is *Das klingt gut.* With *das*, *klingen* becomes *klingt*.
+      fa: عبارت *Das klingt gut.* است. *klingen* با *das* می‌شود *klingt*.
+      de: Der Ausdruck heißt *Das klingt gut.* Bei *das* wird *klingen* zu *klingt*.
+
+  - id: q10
+    type: typed-gap-fill
+    prompt: Treffen wir uns um zehn am Bahnhof? – Ja, ich ___ (sein) damit einverstanden.
+    answers: [bin]
+    explanation:
+      en: The whole sentence is *Ich bin damit einverstanden.*; the short form is *Einverstanden!*
+      fa: جملهٔ کامل *Ich bin damit einverstanden.* است و شکل کوتاه آن *Einverstanden!*
+      de: Der ganze Satz heißt *Ich bin damit einverstanden.*, kurz *Einverstanden!*
+
+  - id: q11
+    type: typed-gap-fill
+    prompt: Ich weiß nicht so ___, das Wetter soll am Samstag schlecht werden.
+    answers: [recht, genau, richtig]
+    explanation:
+      en: The phrase is *Ich weiß nicht so recht.* *genau* and *richtig* are also correct German.
+      fa: عبارت *Ich weiß nicht so recht.* است. *genau* و *richtig* هم درست‌اند.
+      de: Der Ausdruck heißt *Ich weiß nicht so recht.* *genau* und *richtig* sind auch richtig.
+
+  - id: q12
+    type: typed-gap-fill
+    prompt: Ich ___ (wissen) nicht so recht, das Wetter soll am Samstag schlecht werden.
+    answers: [weiß]
+    explanation:
+      en: "*wissen* is irregular: *ich weiß*."
+      fa: "*wissen* بی‌قاعده است: *ich weiß*."
+      de: "*wissen* ist unregelmäßig: *ich weiß*."
+
+  - id: q13
+    type: typed-gap-fill
+    prompt: Das ___ (gehen) leider nicht, weil ich am Freitag arbeiten muss.
+    answers: [geht, ginge]
+    explanation:
+      en: The phrase is *Das geht leider nicht, weil …* *ginge* is also correct German.
+      fa: عبارت *Das geht leider nicht, weil …* است. *ginge* هم درست است.
+      de: Der Ausdruck heißt *Das geht leider nicht, weil …* *ginge* ist auch richtig.
+
+  - id: q14
+    type: typed-gap-fill
+    prompt: Das geht leider nicht, ___ ich am Freitag arbeiten muss.
+    answers: [weil, da]
+    explanation:
+      en: The verb *muss* is at the end, so a word like *weil* comes first. *da* is also right.
+      fa: فعل *muss* در پایان جمله است، پس واژه‌ای مانند *weil* لازم است. *da* هم درست است.
+      de: Das Verb *muss* steht am Ende, also braucht man ein Wort wie *weil*. *da* ist auch richtig.
+
+  - id: q15
+    type: typed-gap-fill
+    prompt: Das geht leider nicht, weil ich am Freitag arbeiten ___ (müssen).
+    answers: [muss, musste, müsste]
+    explanation:
+      en: After *weil* the verb goes to the end, after *arbeiten*. *musste* and *müsste* are also correct German.
+      fa: پس از *weil* فعل به پایان جمله، پس از *arbeiten*، می‌رود. *musste* و *müsste* هم درست‌اند.
+      de: Nach *weil* steht das Verb am Ende, nach *arbeiten*. *musste* und *müsste* sind auch richtig.
+
+  - id: q16
+    type: typed-gap-fill
+    prompt: Ich würde ___ (gern, Komparativ) am Sonntag fahren, dann haben wir mehr Zeit.
+    answers: [lieber]
+    explanation:
+      en: The phrase is *Ich würde lieber …* The comparative of *gern* is *lieber*.
+      fa: عبارت *Ich würde lieber …* است. شکل تفضیلی *gern* می‌شود *lieber*.
+      de: Der Ausdruck heißt *Ich würde lieber …* Der Komparativ von *gern* ist *lieber*.
+
+  - id: q17
+    type: typed-gap-fill
+    prompt: Ich ___ (werden, Konjunktiv II) lieber am Sonntag fahren, dann haben wir mehr Zeit.
+    answers: [würde]
+    explanation:
+      en: With *ich* the Konjunktiv II of *werden* is *würde*. *Ich würde lieber …*
+      fa: "شکل *Konjunktiv II* فعل *werden* با *ich* می‌شود *würde*: *Ich würde lieber …*"
+      de: "Bei *ich* ist der Konjunktiv II von *werden* *würde*: *Ich würde lieber …*"
+
+  - id: q18
+    type: typed-gap-fill
+    prompt: "Ich ___ (haben, Konjunktiv II) eine andere Idee: Wir feiern bei mir im Garten."
+    answers: [hätte]
+    explanation:
+      en: The Konjunktiv II of *haben* with *ich* is *hätte*. *Ich hätte eine andere Idee.*
+      fa: "شکل *Konjunktiv II* فعل *haben* با *ich* می‌شود *hätte*: *Ich hätte eine andere Idee.*"
+      de: "Der Konjunktiv II von *haben* bei *ich* ist *hätte*: *Ich hätte eine andere Idee.*"
+
+  - id: q19
+    type: typed-gap-fill
+    prompt: "Ich hätte eine ___ (ander-) Idee: Wir feiern bei mir im Garten."
+    answers: [andere]
+    explanation:
+      en: "*die Idee* is feminine, so after *eine* the adjective ends in *-e*. *eine andere Idee*."
+      fa: "*Idee* اسم مؤنث (*die*) است، پس پس از *eine* صفت پایانهٔ *-e* می‌گیرد: *eine andere Idee*."
+      de: "Es heißt *die Idee*, also hat das Adjektiv nach *eine* die Endung *-e*: *eine andere Idee*."
+
+  - id: q20
+    type: typed-gap-fill
+    prompt: ___ (sein, Konjunktiv II) es nicht besser, wenn wir den Kuchen selbst backen?
+    answers: [Wäre]
+    explanation:
+      en: The phrase is *Wäre es nicht besser, wenn …?* *wäre* is the Konjunktiv II of *sein*.
+      fa: عبارت *Wäre es nicht besser, wenn …?* است. *wäre* شکل *Konjunktiv II* فعل *sein* است.
+      de: Der Ausdruck heißt *Wäre es nicht besser, wenn …?* *wäre* ist der Konjunktiv II von *sein*.
+
+review:
+  - reviewer: an independent AI agent (a fresh subagent, blind to the key)
+    date: 2026-11-28
+    questions:
+      q1: f24e12ef
+      q2: 60ce6e09
+      q3: 675b19a0
+      q4: 25f84e8f
+      q5: 777af37c
+      q6: 88221e2c
+      q7: a98b875c
+      q8: 483b3db1
+      q9: 3bdee5c3
+      q10: 196363ae
+      q11: 282d87d3
+      q12: 128653ca
+      q13: e336c767
+      q14: 2222c65f
+      q15: 6c80367b
+      q16: d9e3d6ae
+      q17: e80505ae
+      q18: 422aba6a
+      q19: 4164501a
+      q20: c5c4bb2d

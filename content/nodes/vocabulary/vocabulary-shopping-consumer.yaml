@@ -1,38 +1,536 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-shopping-consumer
 kind: vocabulary
 level: B1
 chapter: b1-words-home-food
 order: 9
-status: coming-soon
+status: published
 title:
   en: "Shopping and goods"
   fa: "خرید و کالا"
   de: "Einkaufen und Waren"
+attemptSize: 15
 words:
+  # "Einkauf" is the shopping you do, "Kauf" the buying of one thing; neither is offered as a wrong meaning of the other.
   - word: Einkauf
+    class: noun
+    article: der
+    plural: Einkäufe
+    level: B1
+    meaning:
+      en: shopping; purchases (what you have bought)
+      fa: خرید روزانه؛ خریدها (چیزهای خریده‌شده)
+    definition: wenn man in Geschäfte geht und Dinge kauft; auch die Dinge, die man gekauft hat
+    example:
+      de: Kannst du mir mit den Einkäufen helfen?
+      en: Can you help me with the shopping?
+      fa: می‌توانی در آوردن خریدها کمکم کنی؟
+    alsoAccepted: [das Einkaufen, die Einkäufe]
+    tooCloseTo: [Kauf]
+
   - word: Kauf
+    class: noun
+    article: der
+    plural: Käufe
+    level: B1
+    meaning:
+      en: purchase, buying (of one thing)
+      fa: خرید (یک چیز)، معامله
+    definition: wenn man eine Sache für Geld bekommt, zum Beispiel ein Auto oder eine Wohnung
+    example:
+      de: Vor dem Kauf sollte man die Preise vergleichen.
+      en: Before buying you should compare prices.
+      fa: پیش از خرید بهتر است قیمت‌ها را مقایسه کرد.
+    alsoAccepted: [der Erwerb]
+    tooCloseTo: [Einkauf]
+
   - word: Käufer
+    class: noun
+    article: der
+    plural: Käufer
+    level: B1
+    meaning:
+      en: buyer, purchaser
+      fa: خریدار
+    definition: eine Person, die etwas für Geld bekommt
+    example:
+      de: Für unser altes Auto haben wir schnell einen Käufer gefunden.
+      en: We quickly found a buyer for our old car.
+      fa: برای ماشین قدیمی‌مان زود خریدار پیدا کردیم.
+    alsoAccepted: [die Käuferin]
+
   - word: Ware
+    class: noun
+    article: die
+    plural: Waren
+    level: B1
+    meaning:
+      en: goods, merchandise
+      fa: کالا، جنس
+    definition: Dinge, die man in einem Geschäft verkauft
+    example:
+      de: Die Ware kommt morgen mit der Lieferung.
+      en: The goods are coming tomorrow with the delivery.
+      fa: کالا فردا با محموله می‌رسد.
+    alsoAccepted: [das Produkt, der Artikel, die Waren]
+
   - word: Marke
+    class: noun
+    article: die
+    plural: Marken
+    level: B1
+    meaning:
+      en: brand, make
+      fa: مارک، برند
+    definition: der Name, den eine Firma ihren Produkten gibt, damit man sie erkennt
+    example:
+      de: Welche Marke ist dein Handy?
+      en: What make is your phone?
+      fa: گوشی‌ات چه مارکی است؟
+    alsoAccepted: [der Markenname]
+
   - word: Auswahl
+    class: noun
+    article: die
+    plural: Auswahlen
+    level: B1
+    meaning:
+      en: selection, range, choice
+      fa: تنوع، حق انتخاب
+    definition: viele verschiedene Dinge, von denen man eins nehmen kann
+    example:
+      de: Der Laden hat eine große Auswahl an Schuhen.
+      en: The shop has a large selection of shoes.
+      fa: این مغازه تنوع زیادی کفش دارد.
+    alsoAccepted: [das Sortiment, die Vielfalt, das Angebot]
+
+  # The scope list gives "(sich etwas)": the node teaches the verb without "sich" and accepts it with.
   - word: aussuchen
+    class: verb
+    level: B1
+    meaning:
+      en: to choose, to pick (out)
+      fa: انتخاب کردن، برگزیدن
+    definition: aus mehreren Dingen das nehmen, das man am liebsten möchte
+    example:
+      de: Sie hat für ihre Mutter einen schönen Schal ausgesucht.
+      en: She picked out a lovely scarf for her mother.
+      fa: او برای مادرش شال قشنگی انتخاب کرد.
+    alsoAccepted: [auswählen, wählen, sich etwas aussuchen]
+
   - word: Katalog
+    class: noun
+    article: der
+    plural: Kataloge
+    level: B1
+    meaning:
+      en: catalogue
+      fa: کاتالوگ
+    definition: ein dickes Heft oder Buch mit Bildern und Preisen von allen Sachen, die eine Firma verkauft
+    example:
+      de: Ich habe die Lampe aus einem Katalog bestellt.
+      en: I ordered the lamp from a catalogue.
+      fa: چراغ را از روی کاتالوگ سفارش دادم.
+
   - word: Schaufenster
+    class: noun
+    article: das
+    plural: Schaufenster
+    level: B1
+    meaning:
+      en: shop window
+      fa: ویترین (مغازه)
+    definition: das große Fenster von einem Geschäft, in dem man die Sachen sieht, die es verkauft
+    example:
+      de: Im Schaufenster hängt ein schönes Kleid.
+      en: There's a lovely dress in the shop window.
+      fa: در ویترین لباس قشنگی آویزان است.
+
   - word: Buchhandlung
+    class: noun
+    article: die
+    plural: Buchhandlungen
+    level: B1
+    meaning:
+      en: bookshop
+      fa: کتاب‌فروشی
+    definition: ein Geschäft, in dem man Bücher kaufen kann
+    example:
+      de: In der Buchhandlung am Bahnhof gibt es auch Zeitschriften.
+      en: The bookshop at the station sells magazines too.
+      fa: کتاب‌فروشی کنار ایستگاه مجله هم دارد.
+    alsoAccepted: [der Buchladen]
+
+  # "Reklame" and "Werbung" are both advertising; each is right when the other is asked for.
   - word: Reklame
+    class: noun
+    article: die
+    plural: Reklamen
+    level: B1
+    meaning:
+      en: advertising, adverts (a little old-fashioned)
+      fa: آگهی تبلیغاتی، تبلیغ (واژهٔ کهنه‌تر)
+    definition: ein älteres Wort für Plakate, Anzeigen oder kurze Filme, die für ein Produkt werben
+    example:
+      de: Im Briefkasten ist schon wieder nur Reklame.
+      en: There's nothing but adverts in the letterbox again.
+      fa: باز هم در صندوق پست فقط آگهی تبلیغاتی است.
+    alsoAccepted: [die Werbung]
+    tooCloseTo: [Werbung]
+
   - word: Werbung
+    class: noun
+    article: die
+    plural: Werbungen
+    level: B1
+    meaning:
+      en: advertising, publicity
+      fa: تبلیغات
+    definition: Bilder, Texte und Filme, mit denen eine Firma zeigt, warum man ihr Produkt kaufen soll
+    example:
+      de: Im Fernsehen gibt es zu viel Werbung.
+      en: There's too much advertising on TV.
+      fa: در تلویزیون تبلیغات زیادی پخش می‌شود.
+    alsoAccepted: [die Reklame]
+    tooCloseTo: [Reklame]
+
   - word: Garantie
+    class: noun
+    article: die
+    plural: Garantien
+    level: B1
+    meaning:
+      en: guarantee, warranty
+      fa: ضمانت، گارانتی
+    definition: das Versprechen von einer Firma, dass sie ein Gerät repariert, wenn es in einer bestimmten Zeit kaputtgeht
+    example:
+      de: Auf den Fernseher gibt es zwei Jahre Garantie.
+      en: The TV comes with a two-year guarantee.
+      fa: این تلویزیون دو سال گارانتی دارد.
+    alsoAccepted: [die Gewährleistung]
+
   - word: garantieren
+    class: verb
+    level: B1
+    meaning:
+      en: to guarantee
+      fa: تضمین کردن
+    definition: fest versprechen, dass etwas so ist oder so passieren wird
+    example:
+      de: Wir garantieren die Lieferung innerhalb von 24 Stunden.
+      en: We guarantee delivery within 24 hours.
+      fa: تحویل ظرف ۲۴ ساعت را تضمین می‌کنیم.
+    alsoAccepted: [zusichern, gewährleisten]
+
   - word: Umtausch
+    class: noun
+    article: der
+    plural: Umtausche
+    level: B1
+    meaning:
+      en: exchange (of something you bought)
+      fa: تعویض (کالای خریده‌شده)
+    definition: wenn man eine gekaufte Sache in das Geschäft zurückbringt und eine andere dafür bekommt
+    example:
+      de: Ein Umtausch ist nur mit dem Kassenbon möglich.
+      en: An exchange is only possible with the receipt.
+      fa: تعویض کالا فقط با رسید خرید ممکن است.
+
   - word: umtauschen
+    class: verb
+    level: B1
+    meaning:
+      en: to exchange (something you bought)
+      fa: تعویض کردن، عوض کردن (کالای خریده‌شده)
+    definition: eine gekaufte Sache in das Geschäft zurückbringen und eine andere dafür nehmen
+    example:
+      de: Die Hose ist zu klein, ich tausche sie morgen um.
+      en: The trousers are too small; I'll exchange them tomorrow.
+      fa: این شلوار کوچک است، فردا عوضش می‌کنم.
+    alsoAccepted: [tauschen]
+
   - word: Lieferung
+    class: noun
+    article: die
+    plural: Lieferungen
+    level: B1
+    meaning:
+      en: delivery
+      fa: تحویل، ارسال (کالا)
+    definition: wenn eine Firma bestellte Sachen zu einem Kunden bringt; auch die Sachen, die gebracht werden
+    example:
+      de: Ab 50 Euro ist die Lieferung kostenlos.
+      en: Delivery is free on orders over 50 euros.
+      fa: ارسال برای خریدهای بالای ۵۰ یورو رایگان است.
+    alsoAccepted: [die Zustellung]
+
   - word: verpacken
+    class: verb
+    level: B1
+    meaning:
+      en: to pack, to package
+      fa: بسته‌بندی کردن
+    definition: etwas in Papier, eine Kiste oder Plastik tun, damit man es schicken oder verkaufen kann
+    example:
+      de: Die Gläser sind gut verpackt, damit nichts kaputtgeht.
+      en: The glasses are well packed so that nothing breaks.
+      fa: لیوان‌ها خوب بسته‌بندی شده‌اند تا چیزی نشکند.
+    alsoAccepted: [einpacken, packen]
+
   - word: anschaffen
+    class: verb
+    level: B1
+    meaning:
+      en: to buy, to get (something to keep and use for a long time)
+      fa: خریدن، تهیه کردن (وسیله‌ای ماندگار)
+    definition: etwas Größeres kaufen, das man lange benutzen will, zum Beispiel ein Auto oder Möbel
+    example:
+      de: Wir wollen uns eine neue Waschmaschine anschaffen.
+      en: We want to get ourselves a new washing machine.
+      fa: می‌خواهیم یک ماشین لباسشویی نو بخریم.
+    alsoAccepted: [sich anschaffen, sich etwas anschaffen, kaufen, erwerben]
+
   - word: Salon
+    class: noun
+    article: der
+    plural: Salons
+    level: B1
+    meaning:
+      en: salon (hairdresser's, beauty salon)
+      fa: سالن (آرایش یا زیبایی)
+    definition: ein Geschäft, in dem man sich die Haare machen oder sich schminken lassen kann; das Wort steht oft im Namen des Geschäfts
+    example:
+      de: Sie hat um drei einen Termin im Salon.
+      en: She has an appointment at the salon at three.
+      fa: او ساعت سه در سالن آرایش وقت دارد.
+    alsoAccepted: [der Friseursalon, der Schönheitssalon]
+
   - word: Fundbüro
+    class: noun
+    article: das
+    plural: Fundbüros
+    level: B1
+    meaning:
+      en: lost property office
+      fa: دفتر اشیای گمشده
+    definition: ein Amt, bei dem man Sachen abholen kann, die man verloren hat
+    example:
+      de: Meinen Schirm habe ich im Fundbüro wiederbekommen.
+      en: I got my umbrella back from the lost property office.
+      fa: چترم را از دفتر اشیای گمشده پس گرفتم.
+
+  # "Abo" is the short, everyday form of "Abonnement"; each is right when the other is asked for.
   - word: Abo
+    class: noun
+    article: das
+    plural: Abos
+    level: B1
+    meaning:
+      en: subscription (informal)
+      fa: اشتراک (عامیانه)
+    definition: kurz und umgangssprachlich für einen Vertrag, mit dem man etwas regelmäßig bekommt und jeden Monat dafür zahlt
+    example:
+      de: Ich habe ein Abo für das Fitnessstudio.
+      en: I have a gym subscription.
+      fa: اشتراک باشگاه ورزشی دارم.
+    alsoAccepted: [das Abonnement]
+    tooCloseTo: [Abonnement]
+
   - word: Abonnement
+    class: noun
+    article: das
+    plural: Abonnements
+    level: B1
+    meaning:
+      en: subscription
+      fa: اشتراک
+    definition: ein Vertrag, mit dem man zum Beispiel eine Zeitung jede Woche bekommt oder mehrmals ins Theater gehen kann
+    example:
+      de: Das Abonnement der Zeitung kostet zwanzig Euro im Monat.
+      en: The newspaper subscription costs twenty euros a month.
+      fa: اشتراک این روزنامه ماهی بیست یورو است.
+    alsoAccepted: [das Abo]
+    tooCloseTo: [Abo]
+
   - word: abonnieren
+    class: verb
+    level: B1
+    meaning:
+      en: to subscribe (to)
+      fa: مشترک شدن
+    definition: einen Vertrag machen, damit man eine Zeitung oder einen Kanal regelmäßig bekommt
+    example:
+      de: Ich habe den Newsletter abonniert.
+      en: I've subscribed to the newsletter.
+      fa: مشترک این خبرنامه شده‌ام.
+
   - word: bieten
+    class: verb
+    level: B1
+    meaning:
+      en: to offer
+      fa: ارائه دادن، عرضه کردن
+    definition: sagen oder zeigen, dass man jemandem etwas geben will, zum Beispiel Hilfe, Geld oder einen Service
+    example:
+      de: Das Geschäft bietet einen kostenlosen Lieferservice.
+      en: The shop offers a free delivery service.
+      fa: این فروشگاه خدمات ارسال رایگان ارائه می‌دهد.
+    alsoAccepted: [anbieten]
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheets only: all questions, then the ones changed after the first one's
+      objections; not people)"
+    date: 2026-11-28
+    questions:
+      w1hq78gx-meaning-en: 18efc263
+      w1hq78gx-meaning-fa: e3d37ed1
+      w1hq78gx-meaning-de: f1ac6429
+      w1hq78gx-word-en: ace80610
+      w1hq78gx-word-fa: fd482a29
+      w1hq78gx-word-de: b8e730e0
+      w0hni2qy-meaning-en: f5b65c0d
+      w0hni2qy-meaning-fa: 4e7f52c8
+      w0hni2qy-meaning-de: be6f9092
+      w0hni2qy-word-en: 326b47b4
+      w0hni2qy-word-fa: a95facaa
+      w0hni2qy-word-de: afa66b2b
+      w03vugmb-meaning-en: 0c036517
+      w03vugmb-meaning-fa: dd58360e
+      w03vugmb-meaning-de: 0f217426
+      w03vugmb-word-en: 10ed07d3
+      w03vugmb-word-fa: 7c436c24
+      w03vugmb-word-de: f9d49d45
+      w1gira6f-meaning-en: 3378ecc0
+      w1gira6f-meaning-fa: b6f7bdcc
+      w1gira6f-meaning-de: aeb9fd92
+      w1gira6f-word-en: 3ffb4533
+      w1gira6f-word-fa: 878a5144
+      w1gira6f-word-de: b1a7aa35
+      w11a8j29-meaning-en: 75f67a24
+      w11a8j29-meaning-fa: f0486735
+      w11a8j29-meaning-de: 3f27c669
+      w11a8j29-word-en: e6e90866
+      w11a8j29-word-fa: "81715663"
+      w11a8j29-word-de: c67ac3ac
+      w05ryipu-meaning-en: 3d4f07cd
+      w05ryipu-meaning-fa: b70bf255
+      w05ryipu-meaning-de: f7d71bf3
+      w05ryipu-word-en: 009c6033
+      w05ryipu-word-fa: 99d16c97
+      w05ryipu-word-de: 89170fa6
+      w037gq5b-meaning-en: 2b93d1c2
+      w037gq5b-meaning-fa: ab8d1ebf
+      w037gq5b-meaning-de: fdd6da18
+      w037gq5b-word-en: 2f85e08e
+      w037gq5b-word-fa: 5261ec50
+      w037gq5b-word-de: a55939a4
+      w0ivyiwl-meaning-en: 67c1bfc6
+      w0ivyiwl-meaning-fa: c8b19173
+      w0ivyiwl-meaning-de: d1d76415
+      w0ivyiwl-word-en: 1d19497a
+      w0ivyiwl-word-fa: 26b89da6
+      w0ivyiwl-word-de: 499626ed
+      w1voaos4-meaning-en: 22ba757b
+      w1voaos4-meaning-fa: 0ba4e480
+      w1voaos4-meaning-de: 0ba46e7a
+      w1voaos4-word-en: 3665a7d1
+      w1voaos4-word-fa: 706a2536
+      w1voaos4-word-de: 9c5bcf5a
+      w17u1haf-meaning-en: 31b04fc1
+      w17u1haf-meaning-fa: 8b9ec5d4
+      w17u1haf-meaning-de: f66c3221
+      w17u1haf-word-en: c650b6d2
+      w17u1haf-word-fa: 349334c0
+      w17u1haf-word-de: c8956ecc
+      w1vhxtrr-meaning-en: c65932e9
+      w1vhxtrr-meaning-fa: 12fb9a52
+      w1vhxtrr-meaning-de: 8c66b69b
+      w1vhxtrr-word-en: e40c3818
+      w1vhxtrr-word-fa: 0e8b2c8f
+      w1vhxtrr-word-de: 26d97fcb
+      w1l0oqvv-meaning-en: d5b0384f
+      w1l0oqvv-meaning-fa: 9079e7b8
+      w1l0oqvv-meaning-de: 677320df
+      w1l0oqvv-word-en: f90964c4
+      w1l0oqvv-word-fa: 79d24aab
+      w1l0oqvv-word-de: b2617ded
+      w07j8iqv-meaning-en: afef3c71
+      w07j8iqv-meaning-fa: 6d95ae1d
+      w07j8iqv-meaning-de: aefd0216
+      w07j8iqv-word-en: def20082
+      w07j8iqv-word-fa: 62078bae
+      w07j8iqv-word-de: bff9218f
+      w0g26ao2-meaning-en: 74683be6
+      w0g26ao2-meaning-fa: 59e0f9b4
+      w0g26ao2-meaning-de: 1d19813a
+      w0g26ao2-word-en: 12a5e8fd
+      w0g26ao2-word-fa: fc85d00e
+      w0g26ao2-word-de: 6369d18b
+      w0erc886-meaning-en: 9e833e95
+      w0erc886-meaning-fa: b4cbd05d
+      w0erc886-meaning-de: c51688aa
+      w0erc886-word-en: 4d86a01b
+      w0erc886-word-fa: 930864b4
+      w0erc886-word-de: c41ef99a
+      w0aah8iy-meaning-en: 64fedf6e
+      w0aah8iy-meaning-fa: 7ff8e682
+      w0aah8iy-meaning-de: 0686cd81
+      w0aah8iy-word-en: a8e1161f
+      w0aah8iy-word-fa: c6899bc4
+      w0aah8iy-word-de: 4bbbfb88
+      w0g6xcer-meaning-en: 58093dd1
+      w0g6xcer-meaning-fa: 58142f9e
+      w0g6xcer-meaning-de: 9b06f15f
+      w0g6xcer-word-en: 5b942a9b
+      w0g6xcer-word-fa: fd2b3c4d
+      w0g6xcer-word-de: 2ae3ca2d
+      w0ycxkgs-meaning-en: 50e9c475
+      w0ycxkgs-meaning-fa: 71aa7e2f
+      w0ycxkgs-meaning-de: ac98fd50
+      w0ycxkgs-word-en: 300d23a0
+      w0ycxkgs-word-fa: a9da41bb
+      w0ycxkgs-word-de: 0cb1458a
+      w1jbursj-meaning-en: 5f8cd04a
+      w1jbursj-meaning-fa: e8a7e8c4
+      w1jbursj-meaning-de: 21fee50f
+      w1jbursj-word-en: 4aaff27b
+      w1jbursj-word-fa: 91a6f6f9
+      w1jbursj-word-de: 161345a3
+      w0y9t7fx-meaning-en: ce92c4c4
+      w0y9t7fx-meaning-fa: 3096b998
+      w0y9t7fx-meaning-de: 80b7e233
+      w0y9t7fx-word-en: 5df0b7b3
+      w0y9t7fx-word-fa: c4ca7df2
+      w0y9t7fx-word-de: c3aaa412
+      w0ovf16g-meaning-en: 45cf0d1f
+      w0ovf16g-meaning-fa: 2fec76bc
+      w0ovf16g-meaning-de: 54bab3e9
+      w0ovf16g-word-en: 3dd1bca7
+      w0ovf16g-word-fa: 37e9fdd1
+      w0ovf16g-word-de: d4ca01df
+      w1dczu2x-meaning-en: 225d2744
+      w1dczu2x-meaning-fa: 75fba2ea
+      w1dczu2x-meaning-de: d62b27fa
+      w1dczu2x-word-en: 2e7dcdbd
+      w1dczu2x-word-fa: 3d6b8bf1
+      w1dczu2x-word-de: a69c3e3b
+      w047v1ww-meaning-en: d092ba38
+      w047v1ww-meaning-fa: d90bd9e5
+      w047v1ww-meaning-de: 2b671fc2
+      w047v1ww-word-en: a57fe6fa
+      w047v1ww-word-fa: cead3235
+      w047v1ww-word-de: c69fbb64
+      w1mytqmt-meaning-en: 7d36390c
+      w1mytqmt-meaning-fa: 304fa662
+      w1mytqmt-meaning-de: 07bc66bf
+      w1mytqmt-word-en: 6cd0e2b9
+      w1mytqmt-word-fa: dd433b3a
+      w1mytqmt-word-de: 9ad56510
+      w1n0yn5q-meaning-en: 460ffcf9
+      w1n0yn5q-meaning-fa: 4bd9db21
+      w1n0yn5q-meaning-de: 60064de7
+      w1n0yn5q-word-en: ea2b6b4a
+      w1n0yn5q-word-fa: 702877c4
+      w1n0yn5q-word-de: 1971be12

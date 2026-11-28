@@ -1,39 +1,577 @@
 # Vocabulary theme of A2. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# Many words here are near each other (very bad, very good, real, whole); such words are never
+# offered as wrong meanings of each other (tooCloseTo); one is right for the other only where they mean the same.
 id: vocabulary-great-or-terrible
 kind: vocabulary
 level: A2
 chapter: a2-words-people
 order: 4
-status: coming-soon
+status: published
 title:
   en: "Great or terrible? Saying how something is"
   fa: "عالی یا افتضاح؟ گفتنِ اینکه چیزی چطور است"
   de: "Toll oder schrecklich? Sagen, wie etwas ist"
+attemptSize: 15
 words:
   - word: furchtbar
+    class: adjective
+    level: A2
+    meaning:
+      en: awful, dreadful
+      fa: افتضاح، خیلی بد
+    definition: sehr, sehr schlecht und gar nicht angenehm, zum Beispiel das Wetter
+    example:
+      de: Das Wetter ist heute furchtbar.
+      en: The weather is awful today.
+      fa: هوا امروز افتضاح است.
+    alsoAccepted: [schrecklich, fürchterlich, entsetzlich, grauenhaft, grässlich, scheußlich]
+    tooCloseTo: [schrecklich, schlimm]
+
   - word: schrecklich
+    class: adjective
+    level: A2
+    meaning:
+      en: terrible, horrible
+      fa: وحشتناک
+    definition: so schlecht, dass man es kaum ansehen oder hören kann
+    example:
+      de: Gestern habe ich einen schrecklichen Unfall gesehen.
+      en: Yesterday I saw a terrible accident.
+      fa: دیروز تصادف وحشتناکی دیدم.
+    alsoAccepted: [furchtbar, fürchterlich, entsetzlich, grauenhaft, grässlich, scheußlich, grauenvoll]
+    tooCloseTo: [schlimm]
+
   - word: schlimm
+    class: adjective
+    level: A2
+    meaning:
+      en: bad, serious (a problem, an illness)
+      fa: بد، جدی، وخیم
+    definition: schlecht und ernst, zum Beispiel ein Unfall oder eine Krankheit
+    example:
+      de: Keine Sorge, das ist nicht so schlimm.
+      en: Don't worry, it's not that bad.
+      fa: نگران نباش، آن‌قدرها بد نیست.
+    alsoAccepted: [schlecht, ernst, schwer, übel, ernsthaft, schwerwiegend, gravierend]
+
   - word: toll
+    class: adjective
+    level: A2
+    meaning:
+      en: great, brilliant
+      fa: عالی، معرکه
+    definition: sehr gut und schön, so dass man sich freut
+    example:
+      de: Das war ein toller Abend!
+      en: That was a great evening!
+      fa: شب معرکه‌ای بود!
+    alsoAccepted:
+      [
+        super,
+        fantastisch,
+        prima,
+        klasse,
+        großartig,
+        wunderbar,
+        genial,
+        cool,
+        phantastisch,
+        ausgezeichnet,
+        hervorragend,
+        herrlich,
+      ]
+    tooCloseTo: [super, fantastisch]
+
   - word: super
+    class: adjective
+    level: A2
+    meaning:
+      en: super, really good
+      fa: محشر، خیلی خوب
+    definition: (umgangssprachlich) sehr, sehr gut
+    example:
+      de: Dein Kuchen schmeckt super!
+      en: Your cake tastes really good!
+      fa: کیکت محشر است!
+    alsoAccepted:
+      [
+        toll,
+        fantastisch,
+        prima,
+        klasse,
+        großartig,
+        wunderbar,
+        genial,
+        cool,
+        phantastisch,
+        hervorragend,
+        ausgezeichnet,
+        spitze,
+      ]
+    tooCloseTo: [fantastisch]
+
   - word: fantastisch
+    class: adjective
+    level: A2
+    meaning:
+      en: fantastic, amazing
+      fa: شگفت‌انگیز، بی‌نظیر
+    definition: so gut, dass man es kaum glauben kann
+    example:
+      de: Von hier hat man einen fantastischen Blick auf die Berge.
+      en: From here you have a fantastic view of the mountains.
+      fa: از اینجا منظرهٔ فوق‌العاده‌ای از کوه‌ها پیداست.
+    alsoAccepted:
+      [
+        phantastisch,
+        toll,
+        super,
+        großartig,
+        wunderbar,
+        genial,
+        unglaublich,
+        erstaunlich,
+        klasse,
+        prima,
+        sagenhaft,
+        hervorragend,
+        traumhaft,
+        wundervoll,
+        fabelhaft,
+        phänomenal,
+        einmalig,
+      ]
+
   - word: langweilig
+    class: adjective
+    level: A2
+    meaning:
+      en: boring
+      fa: کسل‌کننده، خسته‌کننده
+    definition: so, dass man keine Lust hat und immer auf die Uhr schaut
+    example:
+      de: Der Film war so langweilig, dass ich eingeschlafen bin.
+      en: The film was so boring that I fell asleep.
+      fa: فیلم آن‌قدر کسل‌کننده بود که خوابم برد.
+    alsoAccepted: [öde, fad, uninteressant, fade]
+
   - word: interessant
+    class: adjective
+    level: A2
+    meaning:
+      en: interesting
+      fa: جالب
+    definition: so, dass man gern mehr darüber wissen möchte, zum Beispiel ein Thema oder eine Frage
+    example:
+      de: Das Buch ist sehr interessant.
+      en: The book is very interesting.
+      fa: این کتاب خیلی جالب است.
+
   - word: spannend
+    class: adjective
+    level: A2
+    meaning:
+      en: gripping, thrilling (a story, a film)
+      fa: پرکشش، نفس‌گیر (داستان یا فیلم)
+    definition: so, dass man unbedingt wissen will, wie es weitergeht, zum Beispiel ein Krimi
+    example:
+      de: Das Fußballspiel war bis zum Ende spannend.
+      en: The football match was gripping right to the end.
+      fa: بازی فوتبال تا آخر نفس‌گیر بود.
+    alsoAccepted: [aufregend, packend, fesselnd, mitreißend]
+    tooCloseTo: [aufregend, interessant]
+
   - word: aufregend
+    class: adjective
+    level: A2
+    meaning:
+      en: exciting (an event, a day)
+      fa: پرهیجان، هیجان‌انگیز
+    definition: so, dass man ein bisschen nervös ist und sich sehr freut, zum Beispiel der erste Tag in einer neuen Stadt
+    example:
+      de: Die erste Reise allein war sehr aufregend.
+      en: The first trip on my own was very exciting.
+      fa: اولین سفر تنهایی‌ام خیلی هیجان‌انگیز بود.
+    alsoAccepted: [spannend]
+    tooCloseTo: [stressig]
+
   - word: stressig
+    class: adjective
+    level: A2
+    meaning:
+      en: stressful
+      fa: پراسترس، پرفشار
+    definition: mit viel Arbeit und wenig Zeit, so dass man unruhig wird
+    example:
+      de: Die Woche vor dem Urlaub war sehr stressig.
+      en: The week before the holiday was very stressful.
+      fa: هفتهٔ قبل از سفر خیلی پرفشار بود.
+    alsoAccepted: [hektisch, belastend, stressreich]
+
   - word: echt
+    class: adjective
+    level: A2
+    meaning:
+      en: real, genuine; (spoken) really
+      fa: اصل، واقعی؛ واقعاً (در گفتار)
+    definition: nicht künstlich und nicht kopiert, zum Beispiel Gold oder Leder; auch sehr
+    example:
+      de: Ist die Tasche aus echtem Leder?
+      en: Is the bag made of real leather?
+      fa: این کیف از چرم اصل است؟
+    alsoAccepted: [wirklich, original, authentisch]
+    tooCloseTo: [wirklich, wahr, total]
+
   - word: wirklich
+    class: adjective
+    level: A2
+    meaning:
+      en: really, truly; real
+      fa: واقعاً، به‌راستی؛ واقعی
+    definition: in Wahrheit so, nicht nur gedacht; auch sehr
+    example:
+      de: Das Hotel war wirklich schön.
+      en: The hotel was really nice.
+      fa: هتل واقعاً قشنگ بود.
+    alsoAccepted: [echt, tatsächlich, wahrhaftig]
+    tooCloseTo: [wahr, total, besonders]
+
   - word: total
+    class: adjective
+    level: A2
+    meaning:
+      en: total; totally, completely
+      fa: کلی؛ کاملاً، به‌کلی
+    definition: (umgangssprachlich) völlig, ohne Ausnahme; auch sehr
+    example:
+      de: Nach dem Umzug war ich total müde.
+      en: After the move I was totally exhausted.
+      fa: بعد از اسباب‌کشی کاملاً خسته بودم.
+    alsoAccepted: [völlig, komplett, ganz, gänzlich, vollkommen, absolut, vollständig]
+    tooCloseTo: [ganz, besonders]
+
   - word: ganz
+    class: adjective
+    level: A2
+    meaning:
+      en: whole, entire; quite
+      fa: تمام، کل؛ نسبتاً
+    definition: alles, nichts fehlt; auch ziemlich, zum Beispiel „… gut“
+    example:
+      de: Ich habe den ganzen Tag gearbeitet.
+      en: I worked the whole day.
+      fa: تمام روز کار کردم.
+    alsoAccepted: [gesamt, ziemlich]
+    tooCloseTo: [besonders]
+
   - word: besonders
+    class: adverb
+    level: A2
+    meaning:
+      en: especially, particularly
+      fa: به‌خصوص، مخصوصاً
+    definition: mehr als bei anderen Dingen oder Personen
+    example:
+      de: Ich mag Obst, besonders Erdbeeren.
+      en: I like fruit, especially strawberries.
+      fa: میوه دوست دارم، به‌خصوص توت‌فرنگی.
+    alsoAccepted: [vor allem, speziell, insbesondere]
+
   - word: typisch
+    class: adjective
+    level: A2
+    meaning:
+      en: typical
+      fa: تیپیک، ویژهٔ (یک آدم یا یک جا)
+    definition: so, wie es oft oder immer bei einer Person, einem Land oder einer Sache ist
+    example:
+      de: Das ist typisch für ihn, er kommt immer zu spät.
+      en: That's typical of him; he's always late.
+      fa: این کار همیشگی اوست، همیشه دیر می‌آید.
+    alsoAccepted: [charakteristisch, bezeichnend, kennzeichnend]
+
   - word: modern
+    class: adjective
+    level: A2
+    meaning:
+      en: modern
+      fa: امروزی، مدرن
+    definition: neu und von heute, nicht alt
+    example:
+      de: Die Wohnung hat eine moderne Küche.
+      en: The flat has a modern kitchen.
+      fa: این آپارتمان آشپزخانهٔ مدرنی دارد.
+    alsoAccepted: [zeitgemäß]
+
   - word: praktisch
+    class: adjective
+    level: A2
+    meaning:
+      en: practical, handy
+      fa: کاربردی، راحت برای استفاده
+    definition: gut und einfach zu benutzen
+    example:
+      de: Die kleine Tasche ist sehr praktisch für die Reise.
+      en: The small bag is very handy for the trip.
+      fa: این کیف کوچک برای سفر خیلی کاربردی است.
+    alsoAccepted: [zweckmäßig, handlich]
+    tooCloseTo: [nützlich, bequem]
+
   - word: nützlich
+    class: adjective
+    level: A2
+    meaning:
+      en: useful
+      fa: مفید، سودمند
+    definition: so, dass es einem hilft
+    example:
+      de: Danke für die nützlichen Tipps!
+      en: Thanks for the useful tips!
+      fa: ممنون برای نکته‌های مفید!
+    alsoAccepted: [hilfreich, brauchbar]
+
   - word: notwendig
+    class: adjective
+    level: A2
+    meaning:
+      en: necessary
+      fa: لازم، ضروری
+    definition: so, dass man es unbedingt braucht
+    example:
+      de: Für die Reise ist ein Pass notwendig.
+      en: A passport is necessary for the trip.
+      fa: برای این سفر گذرنامه لازم است.
+    alsoAccepted: [nötig, erforderlich, unbedingt nötig, unerlässlich, unverzichtbar, unentbehrlich]
+
   - word: schwierig
+    class: adjective
+    level: A2
+    meaning:
+      en: difficult
+      fa: دشوار، سخت
+    definition: nicht leicht, man braucht viel Arbeit oder Zeit
+    example:
+      de: Die letzte Aufgabe war sehr schwierig.
+      en: The last task was very difficult.
+      fa: تکلیف آخر خیلی دشوار بود.
+    alsoAccepted: [schwer]
+
   - word: gefährlich
+    class: adjective
+    level: A2
+    meaning:
+      en: dangerous
+      fa: خطرناک
+    definition: so, dass man sich verletzen oder sterben kann
+    example:
+      de: Im Winter ist diese Straße gefährlich.
+      en: In winter this road is dangerous.
+      fa: این جاده در زمستان خطرناک است.
+    alsoAccepted: [riskant]
+
   - word: wahr
+    class: adjective
+    level: A2
+    meaning:
+      en: "true"
+      fa: درست، راست
+    definition: so, wie es wirklich ist, keine Lüge
+    example:
+      de: Ist das wahr, du ziehst nach Wien?
+      en: Is it true you're moving to Vienna?
+      fa: راست است که به وین اسباب‌کشی می‌کنی؟
+    alsoAccepted: [richtig, zutreffend]
+
   - word: schädlich
+    class: adjective
+    level: A2
+    meaning:
+      en: harmful
+      fa: زیان‌آور، مضر
+    definition: schlecht für die Gesundheit oder für die Natur
+    example:
+      de: Rauchen ist schädlich für die Gesundheit.
+      en: Smoking is harmful to your health.
+      fa: سیگار کشیدن برای سلامتی زیان‌آور است.
+    tooCloseTo: [gefährlich]
+
   - word: bequem
+    class: adjective
+    level: A2
+    meaning:
+      en: comfortable
+      fa: راحت (مثلاً کفش یا مبل)
+    definition: angenehm für den Körper, zum Beispiel ein Sofa oder Schuhe
+    example:
+      de: Diese Schuhe sind sehr bequem.
+      en: These shoes are very comfortable.
+      fa: این کفش‌ها خیلی راحت‌اند.
+    alsoAccepted: [komfortabel]
+
+review:
+  - reviewer: independent AI agents (five fresh Claude Opus 5.5 subagents, sheet
+      only; 156, then 4, 63, 19 and 7 questions)
+    date: 2026-11-28
+    questions:
+      w1dyoe6s-meaning-en: 7653197b
+      w1dyoe6s-meaning-fa: b86a39aa
+      w1dyoe6s-meaning-de: b3c28fa5
+      w1dyoe6s-word-en: 31e2b685
+      w1dyoe6s-word-fa: 16b5657c
+      w1dyoe6s-word-de: 2e12b606
+      w0i7lei6-meaning-en: 85fe4b60
+      w0i7lei6-meaning-fa: 1e72ffe5
+      w0i7lei6-meaning-de: 2e01a0b4
+      w0i7lei6-word-en: 7719b7bb
+      w0i7lei6-word-fa: b8184c69
+      w0i7lei6-word-de: 363e911e
+      w1bd9fvy-meaning-en: 89a55c0e
+      w1bd9fvy-meaning-fa: "50167268"
+      w1bd9fvy-meaning-de: 76ef6d82
+      w1bd9fvy-word-en: 9efa5875
+      w1bd9fvy-word-fa: aba43471
+      w1bd9fvy-word-de: 7c55a474
+      w175d5zf-meaning-en: "22079134"
+      w175d5zf-meaning-fa: 038a5c55
+      w175d5zf-meaning-de: f47ff0d6
+      w0wxwh63-meaning-en: 88fb38be
+      w0wxwh63-meaning-fa: 099b1898
+      w0wxwh63-meaning-de: 459078fe
+      w0njjgz1-meaning-en: b72d0ddc
+      w0njjgz1-meaning-fa: 0e5be033
+      w0njjgz1-meaning-de: 2a4c714a
+      w0qy5hpb-meaning-en: f504c80a
+      w0qy5hpb-meaning-fa: cd4f5d4d
+      w0qy5hpb-meaning-de: 7dd137a0
+      w0qy5hpb-word-en: 0640b507
+      w0qy5hpb-word-fa: 05d3244e
+      w0qy5hpb-word-de: c89f22bd
+      w0odc6jw-meaning-en: 38f09983
+      w0odc6jw-meaning-fa: 3386fbd7
+      w0odc6jw-meaning-de: 66e830b0
+      w0odc6jw-word-en: 9ba5032f
+      w0odc6jw-word-fa: 28ba98cb
+      w0odc6jw-word-de: d2ddf93e
+      w1amboqc-meaning-en: "979e5595"
+      w1amboqc-meaning-fa: bfe39519
+      w1amboqc-meaning-de: "29102669"
+      w1amboqc-word-en: 7a70b0cd
+      w1amboqc-word-fa: 115b0d14
+      w1amboqc-word-de: 4bffdf07
+      w081plcn-meaning-en: f9f37853
+      w081plcn-meaning-fa: ae453d78
+      w081plcn-meaning-de: 97846cf4
+      w081plcn-word-en: 4fc8b55a
+      w081plcn-word-fa: feef560f
+      w081plcn-word-de: 97249ae6
+      w07v1q2k-meaning-en: "66050998"
+      w07v1q2k-meaning-fa: c50c4329
+      w07v1q2k-meaning-de: adb45dbb
+      w07v1q2k-word-en: 611ad382
+      w07v1q2k-word-fa: ce3f0022
+      w07v1q2k-word-de: 7340d28d
+      w0oyqutt-meaning-en: 082f3938
+      w0oyqutt-meaning-fa: eb4f8757
+      w0oyqutt-meaning-de: 3fe065b5
+      w0oyqutt-word-en: 27378e3b
+      w0oyqutt-word-fa: 28a6e1b6
+      w0oyqutt-word-de: 3da66486
+      w1ktjhu6-meaning-en: 9686fdc7
+      w1ktjhu6-meaning-fa: 63cee0ae
+      w1ktjhu6-meaning-de: d003c78c
+      w1ktjhu6-word-en: 59f75ea2
+      w1ktjhu6-word-fa: c8d6da9a
+      w1ktjhu6-word-de: 610a468f
+      w09yvg0n-meaning-en: 4a0f2d13
+      w09yvg0n-meaning-fa: 7b7dd320
+      w09yvg0n-meaning-de: 117a3581
+      w0403nw6-meaning-en: 2ed5425f
+      w0403nw6-meaning-fa: "268395e5"
+      w0403nw6-meaning-de: 268c0445
+      w0403nw6-word-en: 32ef03f6
+      w0403nw6-word-fa: "79665973"
+      w0403nw6-word-de: b917e91b
+      w0eqofal-meaning-en: cc412179
+      w0eqofal-meaning-fa: 73205e9d
+      w0eqofal-meaning-de: 2aa6ef7d
+      w0eqofal-word-en: 35f64d22
+      w0eqofal-word-fa: 72796e9a
+      w0eqofal-word-de: "86438361"
+      w0b4luxu-meaning-en: 1234d9fd
+      w0b4luxu-meaning-fa: cab4e25d
+      w0b4luxu-meaning-de: cebefff1
+      w0b4luxu-word-en: e53be1ff
+      w0b4luxu-word-fa: 2839df94
+      w0b4luxu-word-de: ea33647e
+      w0u68rv1-meaning-en: 494445af
+      w0u68rv1-meaning-fa: 5e743d1b
+      w0u68rv1-meaning-de: "40847363"
+      w0u68rv1-word-en: bd642a4a
+      w0u68rv1-word-fa: 8573429d
+      w0u68rv1-word-de: dabbc64e
+      w0wct8if-meaning-en: 8c5ace78
+      w0wct8if-meaning-fa: 8326a287
+      w0wct8if-meaning-de: c6595171
+      w00xhrtb-meaning-en: e1230edc
+      w00xhrtb-meaning-fa: 53fd0e2c
+      w00xhrtb-meaning-de: 9b7097fb
+      w00xhrtb-word-en: 56013bd6
+      w00xhrtb-word-fa: dc553c18
+      w00xhrtb-word-de: e1a54d30
+      w0aro7ib-meaning-en: 48f9ea84
+      w0aro7ib-meaning-fa: 2ed47f8d
+      w0aro7ib-meaning-de: 836b9bc7
+      w0aro7ib-word-en: 9421e3f5
+      w0aro7ib-word-fa: 07d09fe4
+      w0aro7ib-word-de: f494056e
+      w0kiutja-meaning-en: 07a75000
+      w0kiutja-meaning-fa: 68f29d2b
+      w0kiutja-meaning-de: b8830b0e
+      w0kiutja-word-en: d3699d9c
+      w0kiutja-word-fa: 89d4cd89
+      w0kiutja-word-de: f5654271
+      w0bra8a8-meaning-en: b1bb80b6
+      w0bra8a8-meaning-fa: 80637f9a
+      w0bra8a8-meaning-de: 10240c67
+      w0bra8a8-word-en: "59162343"
+      w0bra8a8-word-fa: b5cd2ae1
+      w0bra8a8-word-de: d8b4d86b
+      w12b4k90-meaning-en: b675d09b
+      w12b4k90-meaning-fa: 434b15a5
+      w12b4k90-meaning-de: 9f04c041
+      w12b4k90-word-en: a72225bc
+      w12b4k90-word-fa: 355c2c3d
+      w12b4k90-word-de: 2d3d4cc6
+      w0mzt8t1-meaning-en: ac09518c
+      w0mzt8t1-meaning-fa: 9562fa10
+      w0mzt8t1-meaning-de: e5c20d3a
+      w1rgkthm-meaning-en: ed552b16
+      w1rgkthm-meaning-fa: 1b8d469a
+      w1rgkthm-meaning-de: c4704ec9
+      w1rgkthm-word-en: 84959a3b
+      w1rgkthm-word-fa: 53653b08
+      w1rgkthm-word-de: 38783e8b
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w175d5zf-word-en: 18e8b1b9
+      w175d5zf-word-fa: 0ef823d9
+      w175d5zf-word-de: b38ec50b
+      w0wxwh63-word-en: 2d3b290f
+      w0wxwh63-word-fa: 0cefedcf
+      w0wxwh63-word-de: 3dbc9ebf
+      w0njjgz1-word-en: 9631b754
+      w0njjgz1-word-fa: 2a92acbe
+      w0njjgz1-word-de: f597fdb0
+      w09yvg0n-word-en: 5455644b
+      w09yvg0n-word-fa: 0b83b65b
+      w09yvg0n-word-de: 5703a838
+      w0wct8if-word-en: 7af265c3
+      w0wct8if-word-fa: abd01d39
+      w0wct8if-word-de: d5ad5d24
+      w0mzt8t1-word-en: 6feffc31
+      w0mzt8t1-word-fa: d4fc54c8
+      w0mzt8t1-word-de: c250e8cb

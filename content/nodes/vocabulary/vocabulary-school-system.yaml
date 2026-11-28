@@ -1,37 +1,524 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-school-system
 kind: vocabulary
 level: B1
 chapter: b1-words-learning
 order: 1
-status: coming-soon
+status: published
 title:
   en: "Schools and universities"
   fa: "مدرسه‌ها و دانشگاه‌ها"
   de: "Schulen und Hochschulen"
+attemptSize: 15
 words:
   - word: Grundschule
+    class: noun
+    article: die
+    plural: Grundschulen
+    level: B1
+    meaning:
+      en: primary school
+      fa: دبستان
+    definition: die erste Schule für Kinder, ungefähr von sechs bis zehn Jahren
+    example:
+      de: Unsere Tochter kommt im Herbst in die Grundschule.
+      en: Our daughter starts primary school in the autumn.
+      fa: دخترمان پاییز به دبستان می‌رود.
+
   - word: Gymnasium
+    class: noun
+    article: das
+    plural: Gymnasien
+    level: B1
+    meaning:
+      en: academic secondary school (it ends with the exam for university)
+      fa: دبیرستان نظری (که با مدرک ورود به دانشگاه تمام می‌شود)
+    definition: eine Schule nach der Grundschule, die mit dem Abitur endet
+    example:
+      de: Nach der vierten Klasse ist Jonas aufs Gymnasium gewechselt.
+      en: After year four Jonas moved up to an academic secondary school.
+      fa: یوناس بعد از کلاس چهارم به دبیرستان نظری رفت.
+
+  # Realschule and Mittelschule are both secondary schools after primary school.
   - word: Realschule
+    class: noun
+    article: die
+    plural: Realschulen
+    level: B1
+    meaning:
+      en: secondary school up to year ten (between the general and the academic school)
+      fa: مدرسهٔ متوسطه تا پایهٔ دهم (میان مدرسهٔ عمومی و دبیرستان نظری)
+    definition: eine Schule nach der Grundschule, die nach der zehnten Klasse mit einem mittleren Abschluss endet
+    example:
+      de: Nach der Realschule möchte Lea eine Ausbildung als Erzieherin machen.
+      en: After secondary school Lea wants to train as a nursery teacher.
+      fa: لئا بعد از مدرسهٔ متوسطه می‌خواهد دورهٔ آموزش مربی کودک را بگذراند.
+    tooCloseTo: [Mittelschule]
+
   - word: Gesamtschule
+    class: noun
+    article: die
+    plural: Gesamtschulen
+    level: B1
+    meaning:
+      en: comprehensive school (all pupils learn together after primary school)
+      fa: مدرسهٔ جامع (همهٔ دانش‌آموزان بعد از دبستان با هم درس می‌خوانند)
+    definition: eine Schule, in der alle Kinder nach der Grundschule zusammen lernen, egal welchen Abschluss sie später machen
+    example:
+      de: An der Gesamtschule kann man auch das Abitur machen.
+      en: At a comprehensive school you can also take the exam for university.
+      fa: در مدرسهٔ جامع هم می‌توان مدرک ورود به دانشگاه گرفت.
+
   - word: Mittelschule
+    class: noun
+    article: die
+    plural: Mittelschulen
+    level: B1
+    meaning:
+      en: general secondary school after primary school (in Bavaria and Austria)
+      fa: مدرسهٔ متوسطهٔ عمومی بعد از دبستان (در بایرن و اتریش)
+    definition: in Bayern und Österreich eine Schule nach der Grundschule, oft für Kinder, die später eine Ausbildung machen
+    example:
+      de: Mein Sohn geht in Wien in die Mittelschule.
+      en: My son goes to secondary school in Vienna.
+      fa: پسرم در وین به مدرسهٔ متوسطه می‌رود.
+    tooCloseTo: [Realschule]
+
   - word: Sonderschule
+    class: noun
+    article: die
+    plural: Sonderschulen
+    level: B1
+    meaning:
+      en: special school (for children who need special help with learning)
+      fa: مدرسهٔ استثنایی
+    definition: eine Schule für Kinder, die wegen einer Behinderung oder Krankheit besondere Hilfe beim Lernen brauchen
+    example:
+      de: Die Sonderschule hat kleine Klassen mit nur acht Kindern.
+      en: The special school has small classes of only eight children.
+      fa: مدرسهٔ استثنایی کلاس‌های کوچکی با فقط هشت بچه دارد.
+    alsoAccepted: [die Förderschule]
+
   - word: Berufsschule
+    class: noun
+    article: die
+    plural: Berufsschulen
+    level: B1
+    meaning:
+      en: vocational school (attended alongside an apprenticeship)
+      fa: مدرسهٔ فنی و حرفه‌ای (در کنار دورهٔ کارآموزی)
+    definition: eine Schule, die man während der Ausbildung neben der Arbeit in einer Firma besucht
+    example:
+      de: Mehmet ist zwei Tage pro Woche in der Berufsschule und drei Tage im Betrieb.
+      en: Mehmet is at vocational school two days a week and at the company three days.
+      fa: محمد هفته‌ای دو روز در مدرسهٔ فنی و حرفه‌ای است و سه روز سر کار.
+
+  # Hochschule is the general word: a Universität and a Fachhochschule are both one.
   - word: Hochschule
+    class: noun
+    article: die
+    plural: Hochschulen
+    level: B1
+    meaning:
+      en: institution of higher education (a university or college)
+      fa: مؤسسهٔ آموزش عالی (دانشگاه یا دانشکده)
+    definition: jede Schule nach dem Abitur, an der man studieren kann, also eine Universität, eine Fachhochschule oder eine Kunsthochschule
+    example:
+      de: Nach dem Abitur möchte er an einer Hochschule Musik studieren.
+      en: After his final school exams he wants to study music at a college.
+      fa: او بعد از گرفتن مدرک ورود به دانشگاه می‌خواهد در یک مؤسسهٔ آموزش عالی موسیقی بخواند.
+    tooCloseTo: [Uni, Fachhochschule]
+
   - word: Fachhochschule
+    class: noun
+    article: die
+    plural: Fachhochschulen
+    level: B1
+    meaning:
+      en: university of applied sciences (practical, job-related studies)
+      fa: دانشگاه علوم کاربردی (تحصیل عملی و شغل‌محور)
+    definition: eine Hochschule, an der man sehr praktisch und für einen bestimmten Beruf studiert
+    example:
+      de: Sie studiert Sozialarbeit an der Fachhochschule in Köln.
+      en: She is studying social work at the university of applied sciences in Cologne.
+      fa: او در دانشگاه علوم کاربردی کلن مددکاری اجتماعی می‌خواند.
+    alsoAccepted: [die FH]
+
   - word: Volkshochschule
+    class: noun
+    article: die
+    plural: Volkshochschulen
+    level: B1
+    meaning:
+      en: adult education centre (cheap courses for everyone)
+      fa: مرکز آموزش بزرگسالان (دوره‌های ارزان برای همه)
+    definition: eine Schule für Erwachsene mit günstigen Kursen, zum Beispiel für Sprachen, Kochen oder Computer
+    example:
+      de: Ich mache an der Volkshochschule einen Spanischkurs.
+      en: I'm doing a Spanish course at the adult education centre.
+      fa: در مرکز آموزش بزرگسالان در کلاس اسپانیایی شرکت می‌کنم.
+    alsoAccepted: [die VHS]
+
   - word: Uni
+    class: noun
+    article: die
+    plural: Unis
+    level: B1
+    meaning:
+      en: uni (the short, everyday word for university)
+      fa: دانشگاه (صورت کوتاه و محاوره‌ای)
+    definition: kurz für Universität
+    example:
+      de: Ich fahre jeden Morgen mit dem Fahrrad zur Uni.
+      en: I cycle to uni every morning.
+      fa: هر روز صبح با دوچرخه به دانشگاه می‌روم.
+    alsoAccepted: [die Universität]
+    tooCloseTo: [Hochschule]
+
   - word: Institut
+    class: noun
+    article: das
+    plural: Institute
+    level: B1
+    meaning:
+      en: institute
+      fa: مؤسسه، پژوهشگاه
+    definition: eine Einrichtung, oft an einer Universität, in der man zu einem bestimmten Thema forscht oder lehrt
+    example:
+      de: Meinen ersten Deutschkurs habe ich am Goethe-Institut gemacht.
+      en: I did my first German course at the Goethe-Institut.
+      fa: نخستین دورهٔ آلمانی‌ام را در مؤسسهٔ گوته گذراندم.
+
+  # Kita is the short form of Kindertagesstätte: each is right for the other.
   - word: Kindertagesstätte
+    class: noun
+    article: die
+    plural: Kindertagesstätten
+    level: B1
+    meaning:
+      en: day-care centre for children up to school age (the official word)
+      fa: مرکز نگهداری روزانهٔ کودکان تا سن مدرسه (واژهٔ رسمی)
+    definition: das offizielle lange Wort für ein Haus, in dem Kinder bis zur Schule am Tag betreut werden
+    example:
+      de: Die Kindertagesstätte ist von 7 bis 17 Uhr geöffnet.
+      en: The day-care centre is open from 7 a.m. to 5 p.m.
+      fa: مرکز نگهداری روزانهٔ کودکان از ساعت ۷ تا ۱۷ باز است.
+    alsoAccepted: [die Kita]
+    tooCloseTo: [Kita]
+
   - word: Kita
+    class: noun
+    article: die
+    plural: Kitas
+    level: B1
+    meaning:
+      en: nursery, day care (the short, everyday word)
+      fa: مهدکودک (واژهٔ کوتاه و رایج)
+    definition: kurz für Kindertagesstätte
+    example:
+      de: Ich bringe meinen Sohn jeden Morgen um acht in die Kita.
+      en: I take my son to nursery at eight every morning.
+      fa: هر روز صبح ساعت هشت پسرم را به مهدکودک می‌برم.
+    alsoAccepted: [die Kindertagesstätte]
+    tooCloseTo: [Kindertagesstätte]
+
   - word: Krippe
+    class: noun
+    article: die
+    plural: Krippen
+    level: B1
+    meaning:
+      en: crèche (day care for children under three)
+      fa: شیرخوارگاه (برای کودکان زیر سه سال)
+    definition: ein Ort, an dem Babys und Kinder unter drei Jahren am Tag betreut werden
+    example:
+      de: Unsere Tochter ist ein Jahr alt und geht seit Mai in die Krippe.
+      en: Our daughter is one year old and has been going to a crèche since May.
+      fa: دخترمان یک‌ساله است و از ماه مه به شیرخوارگاه می‌رود.
+    alsoAccepted: [die Kinderkrippe]
+    tooCloseTo: [Kita, Kindertagesstätte]
+
   - word: Semester
+    class: noun
+    article: das
+    plural: Semester
+    level: B1
+    meaning:
+      en: semester, term (half of a university year)
+      fa: نیم‌سال تحصیلی، ترم
+    definition: ein halbes Jahr an einer Universität oder Hochschule, mit Kursen und Prüfungen
+    example:
+      de: Ich studiere jetzt im dritten Semester Informatik.
+      en: I'm now in my third semester of computer science.
+      fa: الان ترم سوم رشتهٔ علوم رایانه هستم.
+
   - word: Seminar
+    class: noun
+    article: das
+    plural: Seminare
+    level: B1
+    meaning:
+      en: seminar (a university class in which a small group discusses)
+      fa: سمینار، کلاس بحث (در دانشگاه)
+    definition: ein Kurs an der Universität, in dem eine kleine Gruppe zusammen über ein Thema spricht und arbeitet
+    example:
+      de: Im Seminar müssen wir jede Woche einen Text lesen.
+      en: In the seminar we have to read a text every week.
+      fa: در سمینار باید هر هفته یک متن بخوانیم.
+
+  # The scope list gives "der/die": a man is "der Studierende", a woman "die Studierende".
   - word: Studierende
+    class: noun
+    article: der
+    plural: Studierenden
+    level: B1
+    meaning:
+      en: student (at a university)
+      fa: دانشجو
+    definition: eine Person, die an einer Universität oder Hochschule studiert
+    example:
+      de: Viele Studierende arbeiten neben dem Studium.
+      en: Many students work alongside their studies.
+      fa: بسیاری از دانشجویان در کنار تحصیل کار می‌کنند.
+    alsoAccepted: [die Studierende, der Student, die Studentin]
+
   - word: Professor
+    class: noun
+    article: der
+    plural: Professoren
+    level: B1
+    meaning:
+      en: professor
+      fa: استاد (دانشگاه)
+    definition: eine Person, die an einer Universität lehrt und forscht und dort die höchste Stelle hat
+    example:
+      de: Unser Professor hält die Vorlesung immer ohne Notizen.
+      en: Our professor always gives the lecture without notes.
+      fa: استادمان همیشه بدون یادداشت درس می‌دهد.
+    alsoAccepted: [die Professorin]
+
   - word: Kursleiter
+    class: noun
+    article: der
+    plural: Kursleiter
+    level: B1
+    meaning:
+      en: course leader, course teacher
+      fa: مدرس دوره
+    definition: eine Person, die einen Kurs leitet, zum Beispiel an der Volkshochschule
+    example:
+      de: Der Kursleiter gibt uns jede Woche Hausaufgaben.
+      en: The course leader gives us homework every week.
+      fa: مدرس دوره هر هفته به ما تمرین برای خانه می‌دهد.
+    alsoAccepted: [die Kursleiterin]
+
   - word: Lerner
+    class: noun
+    article: der
+    plural: Lerner
+    level: B1
+    meaning:
+      en: learner (above all of a language)
+      fa: زبان‌آموز، یادگیرنده
+    definition: eine Person, die etwas lernt, besonders eine Sprache
+    example:
+      de: Dieses Wörterbuch ist speziell für Lerner geschrieben.
+      en: This dictionary is written especially for learners.
+      fa: این فرهنگ لغت مخصوص زبان‌آموزان نوشته شده است.
+    alsoAccepted: [die Lernerin, der Lernende, die Lernende]
+
   - word: Teilnehmer
+    class: noun
+    article: der
+    plural: Teilnehmer
+    level: B1
+    meaning:
+      en: participant
+      fa: شرکت‌کننده
+    definition: eine Person, die bei einem Kurs oder einer Veranstaltung mitmacht
+    example:
+      de: Der Kurs hat zwölf Teilnehmer aus acht Ländern.
+      en: The course has twelve participants from eight countries.
+      fa: این دوره دوازده شرکت‌کننده از هشت کشور دارد.
+    alsoAccepted: [die Teilnehmerin]
+
   - word: Teilnahme
+    class: noun
+    article: die
+    plural: Teilnahmen
+    level: B1
+    meaning:
+      en: participation, attendance
+      fa: شرکت، حضور
+    definition: das Mitmachen bei einem Kurs oder einer Veranstaltung
+    example:
+      de: Die Teilnahme am Kurs ist kostenlos.
+      en: Taking part in the course is free.
+      fa: شرکت در این دوره رایگان است.
+    alsoAccepted: [die Beteiligung]
+
   - word: beteiligen
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to take part, to get involved
+      fa: شرکت کردن، مشارکت کردن
+    definition: bei einer Sache mitmachen und selbst etwas dazu tun
+    example:
+      de: Alle Schüler haben sich an dem Projekt beteiligt.
+      en: All the pupils took part in the project.
+      fa: همهٔ دانش‌آموزان در این پروژه مشارکت کردند.
+    alsoAccepted: [teilnehmen, mitmachen, mitwirken]
+
+review:
+  - reviewer: "independent AI agents (three fresh Claude Opus 5.5 subagents, review
+      sheet only: all 144 questions, then 34 and 8 changed or disputed ones; not
+      people)"
+    date: 2026-11-28
+    questions:
+      w1gz1me8-meaning-en: "69199590"
+      w1gz1me8-meaning-fa: 48f5a69c
+      w1gz1me8-meaning-de: 1b392030
+      w1gz1me8-word-en: 6b122792
+      w1gz1me8-word-fa: 43a7620d
+      w1gz1me8-word-de: 7236fdfc
+      w1t0me9t-meaning-en: 1a55b005
+      w1t0me9t-meaning-fa: 32cd9f46
+      w1t0me9t-meaning-de: 8e59e4a2
+      w1t0me9t-word-en: 5eb16513
+      w1t0me9t-word-fa: e31448d5
+      w1t0me9t-word-de: afe4c7e8
+      w0imiv2b-meaning-en: cc603348
+      w0imiv2b-meaning-fa: 31b6c38d
+      w0imiv2b-meaning-de: b4e70fb3
+      w0imiv2b-word-en: 5f040154
+      w0imiv2b-word-fa: e8a21a99
+      w0imiv2b-word-de: 2a2ca3f8
+      w026w7py-meaning-en: "671e1503"
+      w026w7py-meaning-fa: 409388a1
+      w026w7py-meaning-de: 1ec4c981
+      w026w7py-word-en: 29c12658
+      w026w7py-word-fa: 2c4d5ef2
+      w026w7py-word-de: 5c5e93c2
+      w0tch65l-meaning-en: c1278831
+      w0tch65l-meaning-fa: f971ec18
+      w0tch65l-meaning-de: f2c963b9
+      w0tch65l-word-en: b4c32a30
+      w0tch65l-word-fa: 629a1160
+      w0tch65l-word-de: 5cb1e884
+      w1uv3om1-meaning-en: 8fe7b89b
+      w1uv3om1-meaning-fa: c33a5337
+      w1uv3om1-meaning-de: ac30214a
+      w1uv3om1-word-en: fed09d2f
+      w1uv3om1-word-fa: 2f93c93f
+      w1uv3om1-word-de: c75087d3
+      w1ki5aoj-meaning-en: ff536ffc
+      w1ki5aoj-meaning-fa: "8538e108"
+      w1ki5aoj-meaning-de: 615a1a3d
+      w1ki5aoj-word-en: 0dd328eb
+      w1ki5aoj-word-fa: 29bb9d0a
+      w1ki5aoj-word-de: 26a217f0
+      w13o38bu-meaning-en: 8a3e898b
+      w13o38bu-meaning-fa: 7c0f85d0
+      w13o38bu-meaning-de: d4a24318
+      w13o38bu-word-en: 7b8e973b
+      w13o38bu-word-fa: a3305001
+      w13o38bu-word-de: 9238b4ef
+      w0fecwpt-meaning-en: a47ed7b8
+      w0fecwpt-meaning-fa: 12913b3d
+      w0fecwpt-meaning-de: 543cc9be
+      w0fecwpt-word-en: 0e299bc1
+      w0fecwpt-word-fa: 0a18b38a
+      w0fecwpt-word-de: da279046
+      w1yxvr95-meaning-en: d1bcdf79
+      w1yxvr95-meaning-fa: 34893bc1
+      w1yxvr95-meaning-de: 6078de4d
+      w1yxvr95-word-en: 6b424fb3
+      w1yxvr95-word-fa: 289d2912
+      w1yxvr95-word-de: 470d37e2
+      w15gnuy3-meaning-en: e51a01f0
+      w15gnuy3-meaning-fa: b66b5778
+      w15gnuy3-meaning-de: 287853a8
+      w15gnuy3-word-en: 8ed8050a
+      w15gnuy3-word-fa: "21234426"
+      w15gnuy3-word-de: b83cc57f
+      w10cweke-meaning-en: d2b23ac8
+      w10cweke-meaning-fa: c0d688be
+      w10cweke-meaning-de: 7937f7a3
+      w10cweke-word-en: "50551030"
+      w10cweke-word-fa: 74f160d9
+      w10cweke-word-de: df74d0d4
+      w1p3k55i-meaning-en: c949bb84
+      w1p3k55i-meaning-fa: e1450915
+      w1p3k55i-meaning-de: da329196
+      w1p3k55i-word-en: 136c8923
+      w1p3k55i-word-fa: 4a202638
+      w1p3k55i-word-de: be5bcaa8
+      w0eedkch-meaning-en: 387dee08
+      w0eedkch-meaning-fa: a5e988ab
+      w0eedkch-meaning-de: 46cb14fc
+      w0eedkch-word-en: 9ecf581a
+      w0eedkch-word-fa: bf92b5ae
+      w0eedkch-word-de: dda26c2b
+      w17jumhu-meaning-en: e521f188
+      w17jumhu-meaning-fa: e30b0f5f
+      w17jumhu-meaning-de: 4f60cec8
+      w17jumhu-word-en: aa00e3ab
+      w17jumhu-word-fa: 66390ead
+      w17jumhu-word-de: ec1c72a6
+      w17g5v21-meaning-en: "29248411"
+      w17g5v21-meaning-fa: c16f9a97
+      w17g5v21-meaning-de: 452d9ebe
+      w17g5v21-word-en: 59e39f67
+      w17g5v21-word-fa: 28aaa53a
+      w17g5v21-word-de: 1ddfefac
+      w1hqr7cn-meaning-en: 8b4664df
+      w1hqr7cn-meaning-fa: 72291d1b
+      w1hqr7cn-meaning-de: ec169f7b
+      w1hqr7cn-word-en: "39420e57"
+      w1hqr7cn-word-fa: "95723640"
+      w1hqr7cn-word-de: 2d9b1583
+      w0k9xq0d-meaning-en: a4a2e869
+      w0k9xq0d-meaning-fa: 70021ddb
+      w0k9xq0d-meaning-de: 49c0cd3f
+      w0k9xq0d-word-en: 256b60ac
+      w0k9xq0d-word-fa: cdbf2847
+      w0k9xq0d-word-de: a4f0e08d
+      w00x13pq-meaning-en: 66b656b1
+      w00x13pq-meaning-fa: 2ef11766
+      w00x13pq-meaning-de: 5361d96d
+      w00x13pq-word-en: 0bfb7079
+      w00x13pq-word-fa: 9e5b183f
+      w00x13pq-word-de: 2a9ecf31
+      w0g1vz6n-meaning-en: 36a1e0ef
+      w0g1vz6n-meaning-fa: f2594895
+      w0g1vz6n-meaning-de: e4dd3136
+      w0g1vz6n-word-en: c5e78d5e
+      w0g1vz6n-word-fa: d6104aaf
+      w0g1vz6n-word-de: a9ce7687
+      w16676g9-meaning-en: 335f1d07
+      w16676g9-meaning-fa: 67937feb
+      w16676g9-meaning-de: 6352ce77
+      w16676g9-word-en: c29fe15f
+      w16676g9-word-fa: d1423085
+      w16676g9-word-de: 355d61eb
+      w0vi24nr-meaning-en: dbc34b0c
+      w0vi24nr-meaning-fa: 0cb73190
+      w0vi24nr-meaning-de: c1edcc8f
+      w0vi24nr-word-en: 14faf294
+      w0vi24nr-word-fa: 4b94fd83
+      w0vi24nr-word-de: 000d4770
+      w18feilv-meaning-en: de1194b8
+      w18feilv-meaning-fa: 0c5203ab
+      w18feilv-meaning-de: 7fe01810
+      w18feilv-word-en: 7399e3b4
+      w18feilv-word-fa: 6141e09b
+      w18feilv-word-de: 5ec3fb6e
+      w1kg9iek-meaning-en: b3b81dcf
+      w1kg9iek-meaning-fa: 83947b09
+      w1kg9iek-meaning-de: dc71ca39
+      w1kg9iek-word-en: 07ca086f
+      w1kg9iek-word-fa: 83356aeb
+      w1kg9iek-word-de: b0992f66

@@ -1,33 +1,421 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-law
 kind: vocabulary
 level: B1
 chapter: b1-words-society
 order: 2
-status: coming-soon
+status: published
 title:
   en: "Law and justice"
   fa: "قانون و عدالت"
   de: "Recht und Gerechtigkeit"
+attemptSize: 15
 words:
   - word: Gesetz
+    class: noun
+    article: das
+    plural: Gesetze
+    level: B1
+    meaning:
+      en: law (one rule made by parliament)
+      fa: قانون
+    definition: eine feste Regel, die das Parlament beschließt und an die sich alle halten müssen
+    example:
+      de: Nach dem neuen Gesetz darf man im Restaurant nicht mehr rauchen.
+      en: Under the new law you may no longer smoke in restaurants.
+      fa: طبق قانون تازه دیگر نمی‌توان در رستوران سیگار کشید.
+
+  # Recht is taught as "a right"; the law as one rule is Gesetz.
   - word: Recht
+    class: noun
+    article: das
+    plural: Rechte
+    level: B1
+    meaning:
+      en: right (what a person may do or have by law)
+      fa: حق
+    definition: das, was man tun darf oder bekommen kann, weil die Regeln des Staates es erlauben
+    example:
+      de: Jedes Kind hat das Recht, in die Schule zu gehen.
+      en: Every child has the right to go to school.
+      fa: هر کودکی حق دارد به مدرسه برود.
+    alsoAccepted: [der Anspruch, die Berechtigung]
+
   - word: rechtlich
+    class: adjective
+    level: B1
+    meaning:
+      en: legal (concerning the law, as in a legal question)
+      fa: حقوقی (مربوط به مسائل حقوقی)
+    definition: so, dass es um Fragen geht, die Anwälte und Richter beantworten
+    example:
+      de: Bei rechtlichen Fragen hilft Ihnen die Beratungsstelle.
+      en: The advice centre will help you with legal questions.
+      fa: مرکز مشاوره در پرسش‌های حقوقی به شما کمک می‌کند.
+    alsoAccepted: [juristisch]
+
   - word: Richter
+    class: noun
+    article: der
+    plural: Richter
+    level: B1
+    meaning:
+      en: judge
+      fa: قاضی
+    definition: die Person, die im Gericht entscheidet, ob jemand schuldig ist
+    example:
+      de: Die Richterin hat lange mit den Zeugen gesprochen.
+      en: The judge spoke with the witnesses for a long time.
+      fa: قاضی مدت زیادی با شاهدان صحبت کرد.
+    alsoAccepted: [die Richterin]
+
   - word: Anwalt
+    class: noun
+    article: der
+    plural: Anwälte
+    level: B1
+    meaning:
+      en: lawyer
+      fa: وکیل
+    definition: eine Person, die Jura studiert hat und anderen Menschen vor Gericht oder bei einem Streit hilft
+    example:
+      de: Ich habe einen Anwalt gefragt, ob mein Vermieter das darf.
+      en: I asked a lawyer whether my landlord is allowed to do that.
+      fa: از وکیلی پرسیدم که آیا صاحب‌خانه‌ام اجازهٔ چنین کاری را دارد.
+    alsoAccepted: [die Anwältin, der Rechtsanwalt, die Rechtsanwältin]
+
   - word: Prozess
+    class: noun
+    article: der
+    plural: Prozesse
+    level: B1
+    meaning:
+      en: trial (a case in court)
+      fa: محاکمه، دادرسی
+    definition: wenn ein Gericht einen Fall prüft und am Ende entscheidet
+    example:
+      de: Der Prozess gegen die beiden Männer beginnt im Mai.
+      en: The trial of the two men begins in May.
+      fa: محاکمهٔ آن دو مرد در ماه مه آغاز می‌شود.
+    alsoAccepted: [das Gerichtsverfahren, das Verfahren, die Gerichtsverhandlung, die Verhandlung]
+
   - word: Urteil
+    class: noun
+    article: das
+    plural: Urteile
+    level: B1
+    meaning:
+      en: verdict, judgement (of a court)
+      fa: حکم دادگاه، رأی دادگاه
+    definition: was der Richter am Ende entscheidet, zum Beispiel wie hoch die Strafe ist
+    example:
+      de: Das Urteil kommt erst nächste Woche.
+      en: The verdict won't come until next week.
+      fa: حکم دادگاه تازه هفتهٔ آینده صادر می‌شود.
+
+    # verurteilen is what a court does; bestrafen is any punishment, also by parents or a teacher.
+    alsoAccepted: [der Urteilsspruch, der Richterspruch]
   - word: verurteilen
+    class: verb
+    level: B1
+    meaning:
+      en: to sentence, to convict (in court)
+      fa: محکوم کردن (در دادگاه)
+    definition: als Richter entscheiden, dass jemand schuldig ist und eine Strafe bekommt
+    example:
+      de: Das Gericht hat den Mann zu zwei Jahren Gefängnis verurteilt.
+      en: The court sentenced the man to two years in prison.
+      fa: دادگاه آن مرد را به دو سال زندان محکوم کرد.
+    tooCloseTo: [bestrafen]
+
   - word: Strafe
+    class: noun
+    article: die
+    plural: Strafen
+    level: B1
+    meaning:
+      en: punishment, penalty
+      fa: مجازات، کیفر
+    definition: was jemand bekommt, wenn er etwas Verbotenes getan hat, zum Beispiel Gefängnis oder Geld bezahlen
+    example:
+      de: Wer zu schnell fährt, muss eine Strafe bezahlen.
+      en: Anyone who drives too fast has to pay a fine.
+      fa: هر کس با سرعت زیاد رانندگی کند، باید جریمه بپردازد.
+    alsoAccepted: [die Bestrafung]
+
   - word: bestrafen
+    class: verb
+    level: B1
+    meaning:
+      en: to punish
+      fa: مجازات کردن، تنبیه کردن
+    definition: jemandem etwas Unangenehmes geben, weil er etwas Falsches oder Verbotenes getan hat
+    example:
+      de: Die Lehrerin bestraft die Kinder nie, wenn sie zu spät kommen.
+      en: The teacher never punishes the children when they arrive late.
+      fa: معلم هیچ‌وقت بچه‌ها را به خاطر دیر آمدن تنبیه نمی‌کند.
+    alsoAccepted: [strafen]
+    tooCloseTo: [verurteilen]
+
   - word: strafbar
+    class: adjective
+    level: B1
+    meaning:
+      en: punishable (by law)
+      fa: قابل مجازات (طبق قانون)
+    definition: so, dass man dafür nach dem Gesetz eine Strafe bekommen kann
+    example:
+      de: Es ist strafbar, ohne Führerschein Auto zu fahren.
+      en: Driving a car without a licence is a criminal offence.
+      fa: رانندگی بدون گواهی‌نامه جرم است.
+    tooCloseTo: [illegal]
+
   - word: schuldig
+    class: adjective
+    level: B1
+    meaning:
+      en: guilty
+      fa: مقصر، گناهکار
+    definition: so, dass man etwas Verbotenes getan hat und dafür verantwortlich ist
+    example:
+      de: Der Richter glaubt nicht, dass die Frau schuldig ist.
+      en: The judge does not believe that the woman is guilty.
+      fa: قاضی باور ندارد که آن زن گناهکار است.
+
   - word: illegal
+    class: adjective
+    level: B1
+    meaning:
+      en: illegal
+      fa: غیرقانونی
+    definition: so, dass es das Gesetz verbietet
+    example:
+      de: Es ist illegal, Musik aus dem Internet zu verkaufen, die einem nicht gehört.
+      en: It is illegal to sell music from the internet that doesn't belong to you.
+      fa: فروختن موسیقی‌ای از اینترنت که مال شما نیست، غیرقانونی است.
+    alsoAccepted: [ungesetzlich, rechtswidrig, gesetzwidrig, verboten]
+    tooCloseTo: [strafbar]
+
   - word: gerecht
+    class: adjective
+    level: B1
+    meaning:
+      en: fair, just
+      fa: عادلانه، منصفانه
+    definition: so, dass jeder das bekommt, was richtig für ihn ist, und niemand Nachteile hat
+    example:
+      de: Ich finde es nicht gerecht, dass mein Bruder mehr Taschengeld bekommt.
+      en: I don't think it's fair that my brother gets more pocket money.
+      fa: به نظرم عادلانه نیست که برادرم پول توجیبی بیشتری می‌گیرد.
+    alsoAccepted: [fair]
+    tooCloseTo: [gleichberechtigt]
+
   - word: gleichberechtigt
+    class: adjective
+    level: B1
+    meaning:
+      en: having equal rights
+      fa: برابرحقوق، دارای حقوق برابر
+    definition: so, dass man dieselben Rechte hat wie die anderen
+    example:
+      de: In unserer Familie sind Mann und Frau gleichberechtigt.
+      en: In our family husband and wife have equal rights.
+      fa: در خانوادهٔ ما زن و شوهر حقوق برابر دارند.
+    tooCloseTo: [gerecht]
+
   - word: Freiheit
+    class: noun
+    article: die
+    plural: Freiheiten
+    level: B1
+    meaning:
+      en: freedom
+      fa: آزادی
+    definition: wenn man selbst entscheiden und tun kann, was man will, ohne dass einen jemand daran hindert
+    example:
+      de: Für viele junge Leute bedeutet ein Auto Freiheit.
+      en: For many young people a car means freedom.
+      fa: برای بسیاری از جوان‌ها ماشین یعنی آزادی.
+
   - word: befreit
+    class: adjective
+    level: B1
+    meaning:
+      en: exempt, excused (from a duty or a fee)
+      fa: معاف
+    definition: so, dass man etwas nicht tun oder nicht bezahlen muss, was die anderen tun oder bezahlen müssen
+    example:
+      de: Kinder unter sechs Jahren sind vom Eintritt befreit.
+      en: Children under six are exempt from the entrance fee.
+      fa: کودکان زیر شش سال از پرداخت ورودیه معاف‌اند.
+    alsoAccepted: [freigestellt, entbunden]
+
   - word: Gewissen
+    class: noun
+    article: das
+    plural: Gewissen
+    level: B1
+    meaning:
+      en: conscience
+      fa: وجدان
+    definition: das Gefühl in einem Menschen, das ihm sagt, was gut und was schlecht ist
+    example:
+      de: Nach dem Streit hatte ich ein schlechtes Gewissen.
+      en: After the argument I had a guilty conscience.
+      fa: بعد از آن دعوا عذاب وجدان داشتم.
+
   - word: Beweis
+    class: noun
+    article: der
+    plural: Beweise
+    level: B1
+    meaning:
+      en: proof, evidence
+      fa: مدرک، دلیل (برای اثبات)
+    definition: etwas, das zeigt, dass eine Sache wirklich wahr ist
+    example:
+      de: Die Polizei hat keine Beweise gegen ihn gefunden.
+      en: The police found no evidence against him.
+      fa: پلیس هیچ مدرکی علیه او پیدا نکرد.
+    alsoAccepted: [das Beweismittel, der Nachweis]
+
   - word: beweisen
+    class: verb
+    level: B1
+    meaning:
+      en: to prove
+      fa: ثابت کردن، اثبات کردن
+    definition: zeigen, dass etwas sicher wahr ist
+    example:
+      de: Können Sie beweisen, dass Sie an diesem Abend zu Hause waren?
+      en: Can you prove that you were at home that evening?
+      fa: می‌توانید ثابت کنید که آن شب در خانه بودید؟
+    alsoAccepted: [nachweisen]
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheets only: all 120 questions, then the 39 changed after the first one's
+      answers and objections; not people)"
+    date: 2026-11-28
+    questions:
+      w1grtg1z-meaning-en: 0a4f02f4
+      w1grtg1z-meaning-fa: aed45773
+      w1grtg1z-meaning-de: eede2c63
+      w1grtg1z-word-en: 77f732b2
+      w1grtg1z-word-fa: 2ace9732
+      w1grtg1z-word-de: 86f16318
+      w0a4imn3-meaning-en: f1107d54
+      w0a4imn3-meaning-fa: deab6ca2
+      w0a4imn3-meaning-de: 9361cea8
+      w0a4imn3-word-en: 04237f41
+      w0a4imn3-word-fa: d1fd5f54
+      w0a4imn3-word-de: 95cb3cf4
+      w1yy5kh2-meaning-en: 9288f17e
+      w1yy5kh2-meaning-fa: f004a272
+      w1yy5kh2-meaning-de: 17c839e0
+      w1yy5kh2-word-en: 0b01700e
+      w1yy5kh2-word-fa: 1b7ebe2f
+      w1yy5kh2-word-de: 7c6f54bb
+      w0t228nq-meaning-en: 0ddc6e98
+      w0t228nq-meaning-fa: ea2ca132
+      w0t228nq-meaning-de: 42f0a578
+      w0t228nq-word-en: 8fd6f113
+      w0t228nq-word-fa: "4352e772"
+      w0t228nq-word-de: f26b8e9f
+      w0n7qzs1-meaning-en: 0ae4eefd
+      w0n7qzs1-meaning-fa: eccb5f94
+      w0n7qzs1-meaning-de: 6dc38fac
+      w0n7qzs1-word-en: d7bb600c
+      w0n7qzs1-word-fa: 3fbe5a31
+      w0n7qzs1-word-de: 490c2b0a
+      w0e7spqh-meaning-en: "82825e87"
+      w0e7spqh-meaning-fa: 898fc538
+      w0e7spqh-meaning-de: 5551a579
+      w0e7spqh-word-en: 716d35af
+      w0e7spqh-word-fa: d159063c
+      w0e7spqh-word-de: 1551fdb6
+      w0iaywca-meaning-en: 3b6c4000
+      w0iaywca-meaning-fa: 3d4cc340
+      w0iaywca-meaning-de: 83087d69
+      w0iaywca-word-en: 5ca66106
+      w0iaywca-word-fa: f757c17b
+      w0iaywca-word-de: 06cf064b
+      w07kx4ul-meaning-en: 0cca4e16
+      w07kx4ul-meaning-fa: 96e4b5d4
+      w07kx4ul-meaning-de: e3eecafa
+      w07kx4ul-word-en: 0495f4da
+      w07kx4ul-word-fa: 6bf1f62e
+      w07kx4ul-word-de: 02d0ff54
+      w0lpfggn-meaning-en: 1967f6c2
+      w0lpfggn-meaning-fa: 8c519785
+      w0lpfggn-meaning-de: 4d9b7c20
+      w0lpfggn-word-en: 0ca70610
+      w0lpfggn-word-fa: 7485a31e
+      w0lpfggn-word-de: 9cf1a611
+      w0pbx4k7-meaning-en: "92777123"
+      w0pbx4k7-meaning-fa: 346d460c
+      w0pbx4k7-meaning-de: 9d7ed46d
+      w0pbx4k7-word-en: c8a3105a
+      w0pbx4k7-word-fa: 65957a5f
+      w0pbx4k7-word-de: c652584d
+      w1lu0gey-meaning-en: aef0da51
+      w1lu0gey-meaning-fa: df963da9
+      w1lu0gey-meaning-de: 0fa74f7d
+      w1lu0gey-word-en: c3ab9e4e
+      w1lu0gey-word-fa: d4816741
+      w1lu0gey-word-de: a43bea1b
+      w06eoljd-meaning-en: e144ff2c
+      w06eoljd-meaning-fa: c8653088
+      w06eoljd-meaning-de: 111508d6
+      w06eoljd-word-en: bbac301f
+      w06eoljd-word-fa: d96abb80
+      w06eoljd-word-de: d72e3034
+      w1ley7x1-meaning-en: 9b13f1b2
+      w1ley7x1-meaning-fa: eaf8c763
+      w1ley7x1-meaning-de: 2dec9cad
+      w1ley7x1-word-en: 3ab0f218
+      w1ley7x1-word-fa: 87b894fe
+      w1ley7x1-word-de: 95dba642
+      w06rv2vw-meaning-en: 182da146
+      w06rv2vw-meaning-fa: 42a8fd16
+      w06rv2vw-meaning-de: "59403e65"
+      w06rv2vw-word-en: a1d65cf1
+      w06rv2vw-word-fa: 6d639900
+      w06rv2vw-word-de: aaff3ba8
+      w153hez2-meaning-en: 4e3e92ae
+      w153hez2-meaning-fa: c3e1c188
+      w153hez2-meaning-de: 8b09f446
+      w153hez2-word-en: 2be77010
+      w153hez2-word-fa: "15098753"
+      w153hez2-word-de: 2b615fe0
+      w068l8nm-meaning-en: 0f05d063
+      w068l8nm-meaning-fa: 2578ea2d
+      w068l8nm-meaning-de: 123fd181
+      w068l8nm-word-en: f0091283
+      w068l8nm-word-fa: b6648f8c
+      w068l8nm-word-de: 2a570c70
+      w0jzq48e-meaning-en: cb56746b
+      w0jzq48e-meaning-fa: 43ff93e2
+      w0jzq48e-meaning-de: 274a2dc1
+      w0jzq48e-word-en: 212d9229
+      w0jzq48e-word-fa: c581e26f
+      w0jzq48e-word-de: 22f0f354
+      w0kp4e4q-meaning-en: e52f84f7
+      w0kp4e4q-meaning-fa: cbef02a3
+      w0kp4e4q-meaning-de: 4b3db321
+      w0kp4e4q-word-en: 947973fd
+      w0kp4e4q-word-fa: d2a4e54d
+      w0kp4e4q-word-de: 39d821b7
+      w0uxmjtq-meaning-en: 710071ff
+      w0uxmjtq-meaning-fa: f86e79ab
+      w0uxmjtq-meaning-de: cd90e9f4
+      w0uxmjtq-word-en: 569c42aa
+      w0uxmjtq-word-fa: 228b9517
+      w0uxmjtq-word-de: 7e7e775b
+      w07pdt0p-meaning-en: "41643299"
+      w07pdt0p-meaning-fa: 14fbe246
+      w07pdt0p-meaning-de: ae1b75ad
+      w07pdt0p-word-en: e1062595
+      w07pdt0p-word-fa: 5d69e1e6
+      w07pdt0p-word-de: dcb2e9b1

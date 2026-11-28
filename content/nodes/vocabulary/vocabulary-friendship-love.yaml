@@ -1,38 +1,518 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-friendship-love
 kind: vocabulary
 level: B1
 chapter: b1-words-people-feelings
 order: 2
-status: coming-soon
+status: published
 title:
   en: "Friendship, love and meeting people"
   fa: "دوستی، عشق و دیدار با دیگران"
   de: "Freundschaft, Liebe und Begegnungen"
+attemptSize: 15
 words:
   - word: Freundschaft
+    class: noun
+    article: die
+    plural: Freundschaften
+    level: B1
+    meaning:
+      en: friendship
+      fa: دوستی
+    definition: wenn zwei oder mehr Menschen Freunde sind
+    example:
+      de: Unsere Freundschaft hat in der Schule angefangen.
+      en: Our friendship began at school.
+      fa: دوستی ما از مدرسه شروع شد.
+
   - word: Liebe
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: love
+      fa: عشق
+    definition: ein sehr starkes Gefühl für eine Person, die man sehr gern hat
+    example:
+      de: Für mich war es Liebe auf den ersten Blick.
+      en: For me it was love at first sight.
+      fa: برای من عشق در نگاه اول بود.
+
+  # Beziehung and Verhältnis both name how people stand to each other; neither is offered as a wrong meaning of the other.
   - word: Beziehung
+    class: noun
+    article: die
+    plural: Beziehungen
+    level: B1
+    meaning:
+      en: relationship (as a couple)
+      fa: رابطهٔ عاطفی (میان دو نفر)
+    definition: wenn zwei Menschen ein Paar sind, verheiratet oder nicht
+    example:
+      de: Sie ist seit zwei Jahren in einer festen Beziehung.
+      en: She has been in a steady relationship for two years.
+      fa: دو سال است که در یک رابطهٔ جدی است.
+    alsoAccepted: [die Partnerschaft, die Liebesbeziehung]
+    tooCloseTo: [Verhältnis]
+
   - word: Verhältnis
+    class: noun
+    article: das
+    plural: Verhältnisse
+    level: B1
+    meaning:
+      en: relations, how well people get on with each other
+      fa: رابطه، میانهٔ دو نفر با هم
+    definition: wie gut oder schlecht zwei Menschen miteinander auskommen
+    example:
+      de: Mit meinem Bruder habe ich ein sehr gutes Verhältnis.
+      en: I get on very well with my brother.
+      fa: رابطه‌ام با برادرم خیلی خوب است.
+    alsoAccepted: [die Beziehung]
+    tooCloseTo: [Beziehung]
+
   - word: Kuss
+    class: noun
+    article: der
+    plural: Küsse
+    level: B1
+    meaning:
+      en: kiss (noun)
+      fa: بوسه
+    definition: eine kurze Berührung mit den Lippen, zum Beispiel aus Liebe oder zur Begrüßung
+    example:
+      de: Zum Abschied gab sie ihm einen Kuss.
+      en: She gave him a kiss goodbye.
+      fa: موقع خداحافظی او را بوسید.
+
   - word: küssen
+    class: verb
+    level: B1
+    meaning:
+      en: to kiss
+      fa: بوسیدن
+    definition: eine Person mit den Lippen berühren, weil man sie liebt oder begrüßt
+    example:
+      de: Er küsst seine Frau, bevor er zur Arbeit geht.
+      en: He kisses his wife before he goes to work.
+      fa: پیش از رفتن به سر کار، همسرش را می‌بوسد.
+
   - word: umarmen
+    class: verb
+    level: B1
+    meaning:
+      en: to hug, to embrace
+      fa: در آغوش گرفتن، بغل کردن
+    definition: die Arme um eine Person legen und sie an sich drücken
+    example:
+      de: Die Großmutter umarmt ihre Enkel am Bahnhof.
+      en: The grandmother hugs her grandchildren at the station.
+      fa: مادربزرگ نوه‌هایش را در ایستگاه در آغوش می‌گیرد.
+    alsoAccepted: [in den Arm nehmen, in die Arme nehmen]
+
   - word: verliebt
+    class: adjective
+    level: B1
+    meaning:
+      en: in love
+      fa: عاشق (کسی)
+    definition: so, dass man immer an eine Person denkt und sie mit ganzem Herzen gern hat
+    example:
+      de: Paul ist total in seine Kollegin verliebt.
+      en: Paul is head over heels in love with his colleague.
+      fa: پل سخت عاشق همکارش شده است.
+
   - word: treu
+    class: adjective
+    level: B1
+    meaning:
+      en: faithful, loyal
+      fa: وفادار
+    definition: so, dass man immer zu einer Person hält und sie nicht verlässt
+    example:
+      de: Er ist seiner Frau immer treu geblieben.
+      en: He has always stayed faithful to his wife.
+      fa: او همیشه به همسرش وفادار مانده است.
+    alsoAccepted: [loyal]
+
   - word: vertrauen
+    class: verb
+    level: B1
+    meaning:
+      en: to trust
+      fa: اعتماد کردن
+    definition: sicher sein, dass eine Person ehrlich ist und einem nichts Schlechtes tut
+    example:
+      de: Ich vertraue meiner besten Freundin.
+      en: I trust my best friend.
+      fa: به بهترین دوستم اعتماد دارم.
+    alsoAccepted: [trauen]
+
   - word: Vertrauen
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: trust (the feeling)
+      fa: اعتماد
+    definition: das sichere Gefühl, dass man sich auf eine Person verlassen kann
+    example:
+      de: Ohne Vertrauen hält keine Beziehung lange.
+      en: Without trust no relationship lasts long.
+      fa: هیچ رابطه‌ای بدون اعتماد دوام نمی‌آورد.
+
   - word: begegnen
+    class: verb
+    level: B1
+    meaning:
+      en: to meet by chance, to run into
+      fa: (اتفاقی) به کسی برخوردن
+    definition: eine Person zufällig sehen und treffen, ohne dass man es geplant hat
+    example:
+      de: Gestern bin ich im Supermarkt meiner alten Lehrerin begegnet.
+      en: Yesterday I ran into my old teacher at the supermarket.
+      fa: دیروز در سوپرمارکت به معلم قدیمی‌ام برخوردم.
+    alsoAccepted: [zufällig treffen, über den Weg laufen, jemandem begegnen]
+
+  # begrüßen and grüßen are near each other; neither is offered as a wrong meaning of the other.
   - word: begrüßen
+    class: verb
+    level: B1
+    meaning:
+      en: to welcome (someone who arrives)
+      fa: خوشامد گفتن، به استقبال (کسی) رفتن
+    definition: einen Gast freundlich empfangen, wenn er ankommt
+    example:
+      de: Die Gastgeberin begrüßt jeden Gast an der Tür.
+      en: The hostess welcomes every guest at the door.
+      fa: میزبان دم در به هر مهمان خوشامد می‌گوید.
+    alsoAccepted: [willkommen heißen, empfangen]
+    tooCloseTo: [grüßen]
+
   - word: grüßen
+    class: verb
+    level: B1
+    meaning:
+      en: to say hello (to someone you pass)
+      fa: سلام کردن (به آشنایی که از کنارش می‌گذرید)
+    definition: im Vorbeigehen „Hallo“ oder „Guten Tag“ zu einer Person sagen, die man kennt
+    example:
+      de: Unser Nachbar grüßt uns jeden Morgen freundlich.
+      en: Our neighbour says a friendly hello to us every morning.
+      fa: همسایه‌مان هر روز صبح با خوش‌رویی به ما سلام می‌کند.
+    tooCloseTo: [begrüßen]
+
+  # The scope list gives "(sich)": the node teaches "sich verabschieden", to say goodbye.
   - word: verabschieden
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to say goodbye
+      fa: خداحافظی کردن
+    definition: „Tschüss“ oder „Auf Wiedersehen“ sagen, wenn man geht
+    example:
+      de: Ich muss mich jetzt leider verabschieden, mein Zug fährt gleich.
+      en: I'm afraid I have to say goodbye now, my train is about to leave.
+      fa: متأسفانه باید خداحافظی کنم، قطارم الان حرکت می‌کند.
+    alsoAccepted: [Abschied nehmen]
+    tooCloseTo: [Abschied]
+
   - word: Abschied
+    class: noun
+    article: der
+    plural: Abschiede
+    level: B1
+    meaning:
+      en: farewell, parting
+      fa: وداع، لحظهٔ جدایی
+    definition: der Moment, in dem Menschen auseinandergehen und sich lange nicht sehen
+    example:
+      de: Der Abschied am Flughafen war sehr traurig.
+      en: The farewell at the airport was very sad.
+      fa: وداع در فرودگاه خیلی غم‌انگیز بود.
+
+  # The scope list gives "(sich)": the node teaches "sich verabreden", to arrange to meet.
   - word: verabreden
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to arrange to meet (someone)
+      fa: قرار گذاشتن (با کسی)
+    definition: mit einer Person eine Zeit und einen Ort für ein Treffen ausmachen
+    example:
+      de: Wir haben uns für Samstag im Café verabredet.
+      en: We've arranged to meet at the café on Saturday.
+      fa: برای شنبه در کافه قرار گذاشته‌ایم.
+    tooCloseTo: [Verabredung]
+
   - word: Verabredung
+    class: noun
+    article: die
+    plural: Verabredungen
+    level: B1
+    meaning:
+      en: date, arrangement to meet (a friend)
+      fa: قرار (دیدار با کسی)
+    definition: ein privates Treffen mit einem Freund oder einer Freundin, das man ausgemacht hat
+    example:
+      de: Heute Abend habe ich eine Verabredung mit Anna.
+      en: I have a date with Anna this evening.
+      fa: امشب با آنا قرار دارم.
+
   - word: Treffpunkt
+    class: noun
+    article: der
+    plural: Treffpunkte
+    level: B1
+    meaning:
+      en: meeting place, meeting point
+      fa: محل قرار
+    definition: der Ort, an dem man sich mit anderen trifft
+    example:
+      de: Unser Treffpunkt ist um acht Uhr vor dem Kino.
+      en: We're meeting at eight o'clock in front of the cinema.
+      fa: محل قرارمان ساعت هشت جلوی سینماست.
+
   - word: begleiten
+    class: verb
+    level: B1
+    meaning:
+      en: to accompany, to go with (someone)
+      fa: همراهی کردن
+    definition: mit einer Person zusammen irgendwohin gehen
+    example:
+      de: Kannst du mich morgen zum Arzt begleiten?
+      en: Can you come with me to the doctor tomorrow?
+      fa: می‌توانی فردا با من پیش دکتر بیایی؟
+    alsoAccepted: [mitgehen, mitkommen]
+
   - word: vermissen
+    class: verb
+    level: B1
+    meaning:
+      en: to miss (someone who is not there)
+      fa: دلتنگ (کسی) بودن
+    definition: traurig sein, weil eine Person nicht da ist
+    example:
+      de: Ich vermisse meine Familie in Teheran.
+      en: I miss my family in Tehran.
+      fa: دلم برای خانواده‌ام در تهران تنگ شده است.
+
   - word: Heimweh
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: homesickness
+      fa: دلتنگی برای خانه و وطن
+    definition: das traurige Gefühl, wenn man weit weg von zu Hause ist und zurück möchte
+    example:
+      de: In den ersten Wochen in Deutschland hatte ich großes Heimweh.
+      en: In my first weeks in Germany I was very homesick.
+      fa: هفته‌های اول در آلمان خیلی دلتنگ خانه بودم.
+
   - word: einsam
+    class: adjective
+    level: B1
+    meaning:
+      en: lonely
+      fa: تنها و بی‌همدم
+    definition: allein und traurig, weil niemand da ist, mit dem man reden kann
+    example:
+      de: Seit dem Tod seiner Frau fühlt er sich oft einsam.
+      en: Since his wife died he often feels lonely.
+      fa: از وقتی همسرش درگذشته، اغلب احساس تنهایی می‌کند.
+
   - word: gemeinsam
+    class: adjective
+    level: B1
+    meaning:
+      en: shared, in common
+      fa: مشترک
+    definition: so, dass zwei oder mehr Personen es zusammen haben
+    example:
+      de: Wir haben viele gemeinsame Interessen.
+      en: We have a lot of interests in common.
+      fa: علایق مشترک زیادی داریم.
+    tooCloseTo: [miteinander]
+
   - word: miteinander
+    class: adverb
+    level: B1
+    meaning:
+      en: with each other, with one another
+      fa: با یکدیگر
+    definition: der eine mit dem anderen
+    example:
+      de: Die Nachbarn reden kaum miteinander.
+      en: The neighbours hardly talk to each other.
+      fa: همسایه‌ها به‌ندرت با یکدیگر حرف می‌زنند.
+    tooCloseTo: [gemeinsam]
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: all 150 questions, then the 22 changed after the first one's
+      answers; not people)"
+    date: 2026-11-28
+    questions:
+      w0yb4l1d-meaning-en: f2450eb3
+      w0yb4l1d-meaning-fa: 42f6ae1f
+      w0yb4l1d-meaning-de: 2ca0fca3
+      w0yb4l1d-word-en: 918372c1
+      w0yb4l1d-word-fa: 95c2d8ae
+      w0yb4l1d-word-de: ad939423
+      w09gmmc4-meaning-en: 2ad9f182
+      w09gmmc4-meaning-fa: f3c3b66f
+      w09gmmc4-meaning-de: 16a20ded
+      w09gmmc4-word-en: 763f89ef
+      w09gmmc4-word-fa: 7e1e9b00
+      w09gmmc4-word-de: 684719d6
+      w1p9a6j6-meaning-en: 430fb6b4
+      w1p9a6j6-meaning-fa: 9e98a57a
+      w1p9a6j6-meaning-de: 5fd41f29
+      w1p9a6j6-word-en: 44e5958d
+      w1p9a6j6-word-fa: bd463cdf
+      w1p9a6j6-word-de: b3f9ec4e
+      w0tgdn21-meaning-en: da4aa4d1
+      w0tgdn21-meaning-fa: b4055dca
+      w0tgdn21-meaning-de: 8b6f2379
+      w0tgdn21-word-en: 0cb407c3
+      w0tgdn21-word-fa: d4d3aebb
+      w0tgdn21-word-de: d72d129c
+      w0jgpx5b-meaning-en: 1be19660
+      w0jgpx5b-meaning-fa: 532fe498
+      w0jgpx5b-meaning-de: 2f25b482
+      w0jgpx5b-word-en: b47561d8
+      w0jgpx5b-word-fa: 9f76861a
+      w0jgpx5b-word-de: 7688859e
+      w0rowm7j-meaning-en: 64b4e570
+      w0rowm7j-meaning-fa: be173ba2
+      w0rowm7j-meaning-de: 1003f89d
+      w0rowm7j-word-en: 75373ccc
+      w0rowm7j-word-fa: 0692fd2c
+      w0rowm7j-word-de: 0012b90a
+      w06qdhcm-meaning-en: 25ed53b6
+      w06qdhcm-meaning-fa: ae916f3a
+      w06qdhcm-meaning-de: 34bdbd20
+      w06qdhcm-word-en: 8d94803a
+      w06qdhcm-word-fa: 02b40179
+      w06qdhcm-word-de: 8d85a885
+      w1015o1z-meaning-en: b3a9c38a
+      w1015o1z-meaning-fa: 18e59d87
+      w1015o1z-meaning-de: 4ff38cf8
+      w1015o1z-word-en: 3f3290f2
+      w1015o1z-word-fa: c423375a
+      w1015o1z-word-de: 200f063d
+      w0j4ztg1-meaning-en: "93498818"
+      w0j4ztg1-meaning-fa: 7eb566af
+      w0j4ztg1-meaning-de: f0e3e1e4
+      w0j4ztg1-word-en: b42db463
+      w0j4ztg1-word-fa: 853d3069
+      w0j4ztg1-word-de: bb2f69f9
+      w01tt6zq-meaning-en: "53220041"
+      w01tt6zq-meaning-fa: 5d2b022b
+      w01tt6zq-meaning-de: 8f3bff9f
+      w01tt6zq-word-en: "573e9594"
+      w01tt6zq-word-fa: 92dcdac4
+      w01tt6zq-word-de: 02ffc580
+      w1hy7yqe-meaning-en: 2ada779d
+      w1hy7yqe-meaning-fa: a94489a9
+      w1hy7yqe-meaning-de: 7f3d2f08
+      w1hy7yqe-word-en: bbccbcfa
+      w1hy7yqe-word-fa: f08e905d
+      w1hy7yqe-word-de: b1857499
+      w038eer7-meaning-en: 6e1b7719
+      w038eer7-meaning-fa: bd8d3160
+      w038eer7-meaning-de: f953d917
+      w1x599na-meaning-en: 139ec14b
+      w1x599na-meaning-fa: cb52ac6e
+      w1x599na-meaning-de: 029fae50
+      w1x599na-word-en: 82171c38
+      w1x599na-word-fa: b703f5f9
+      w1x599na-word-de: e228329b
+      w17tsix0-meaning-en: 2b5d30bc
+      w17tsix0-meaning-fa: 3dac0026
+      w17tsix0-meaning-de: 529d49f9
+      w17tsix0-word-en: f3e0c97e
+      w17tsix0-word-fa: "84610059"
+      w17tsix0-word-de: a708bd0a
+      w0gtpwh1-meaning-en: "31596337"
+      w0gtpwh1-meaning-fa: 72ba3954
+      w0gtpwh1-meaning-de: 8641a79e
+      w0gtpwh1-word-en: 10640dc5
+      w0gtpwh1-word-fa: f0e8722c
+      w0gtpwh1-word-de: 955ceeeb
+      w0cl4j82-meaning-en: 342cdaef
+      w0cl4j82-meaning-fa: "82538847"
+      w0cl4j82-meaning-de: 457ce1a0
+      w0cl4j82-word-en: "33372498"
+      w0cl4j82-word-fa: 8a21084b
+      w0cl4j82-word-de: cf0fcebd
+      w0peypxy-meaning-en: 3011f00b
+      w0peypxy-meaning-fa: 949e247d
+      w0peypxy-meaning-de: 11c096cf
+      w0peypxy-word-en: e7327f22
+      w0peypxy-word-fa: 5f446dc2
+      w0peypxy-word-de: 9299a88a
+      w1olkh5f-meaning-en: 5117742d
+      w1olkh5f-meaning-fa: 64c279b5
+      w1olkh5f-meaning-de: 4b2c8d71
+      w1emd6qx-meaning-en: 9ec47ed3
+      w1emd6qx-meaning-fa: 34b00172
+      w1emd6qx-meaning-de: 22d61a32
+      w1br079n-meaning-en: dbcf6bfc
+      w1br079n-meaning-fa: fe5ec850
+      w1br079n-meaning-de: 4b81e353
+      w1br079n-word-en: 2624bba0
+      w1br079n-word-fa: 00410e2f
+      w1br079n-word-de: 9d1e1ede
+      w02pd9u0-meaning-en: badb254e
+      w02pd9u0-meaning-fa: af02af02
+      w02pd9u0-meaning-de: "33388740"
+      w02pd9u0-word-en: 87e8036e
+      w02pd9u0-word-fa: 321de815
+      w02pd9u0-word-de: 8a2bf01b
+      w0jbjkii-meaning-en: 95a9ec95
+      w0jbjkii-meaning-fa: ec22468d
+      w0jbjkii-meaning-de: 7d1e9b59
+      w0jbjkii-word-en: c7812234
+      w0jbjkii-word-fa: 9af1b140
+      w0jbjkii-word-de: 221013ba
+      w1gktgao-meaning-en: 44289b4c
+      w1gktgao-meaning-fa: 82a9aa0b
+      w1gktgao-meaning-de: 96fbfcdd
+      w1gktgao-word-en: c979ff22
+      w1gktgao-word-fa: 76bfcda5
+      w1gktgao-word-de: a20add04
+      w196ul0d-meaning-en: 6fd13174
+      w196ul0d-meaning-fa: e29442d8
+      w196ul0d-meaning-de: a7002bec
+      w196ul0d-word-en: df973146
+      w196ul0d-word-fa: 45518c65
+      w196ul0d-word-de: 191a7414
+      w1afoz9r-meaning-en: 710fd6f2
+      w1afoz9r-meaning-fa: 4cddaaf2
+      w1afoz9r-meaning-de: 51375c63
+      w1afoz9r-word-en: bda8e4d5
+      w1afoz9r-word-fa: 71df1fe9
+      w1afoz9r-word-de: ed35a7b0
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 9 questions changed by the alsoAccepted audit, then 6 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w038eer7-word-en: 9ddab05f
+      w038eer7-word-fa: eb1f6385
+      w038eer7-word-de: c5ec443e
+      w1olkh5f-word-en: c90ee8d9
+      w1olkh5f-word-fa: fb2c36c8
+      w1olkh5f-word-de: baf9e90b
+      w1emd6qx-word-en: 98778ea4
+      w1emd6qx-word-fa: b4f296c0
+      w1emd6qx-word-de: 79109ef3

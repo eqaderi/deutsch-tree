@@ -93,7 +93,7 @@ export const en = {
   voiceNames: { thorsten: 'Male (Thorsten)', kerstin: 'Female (Kerstin)' } satisfies Record<ChoosableVoice, string>,
   /** The credit that a voice's licence asks for, shown at the foot of every page. */
   voiceCredit:
-    'German audio: the Piper voices Thorsten, Kerstin and MLS. The Kerstin voice is built on Hi-Fi TTS by NVIDIA (CC BY 4.0), read by Cori Samuel. The MLS voice is built on Multilingual LibriSpeech by Facebook AI (CC BY 4.0), read from LibriVox audiobooks.',
+    'German audio: the Piper voices Thorsten, Kerstin and Eva K. The Kerstin voice is built on Hi-Fi TTS by NVIDIA (CC BY 4.0), read by Cori Samuel. The Eva K voice is built on the M-AILABS Speech Dataset, copyright (c) 2017-2019 by the original creators @ M-AILABS and (c) 2020 I. Celeste Aurora Solak (BSD-style licence), read from LibriVox audiobooks.',
   commonMistakes: 'Common mistakes',
   wrong: 'Wrong',
   right: 'Right',
@@ -186,7 +186,8 @@ export const en = {
     'typed-answer': 'Type the answer.',
     'typed-gap-fill': 'Type the word that fits the gap.',
     'meaning-of-word': 'What does this word mean?',
-    'word-for-meaning': 'Type the German word. A noun needs its article.',
+    'word-for-meaning':
+      'Type the German word. A noun needs its article, if it takes one, and a reflexive verb its sich.',
     'richtig-falsch': 'Is this statement right or wrong? The text decides.',
     'ja-nein': 'Answer yes (Ja) or no (Nein). The text of this person decides.',
     'which-text': 'Which advertisement fits? Choose its letter, or 0 if none fits.',

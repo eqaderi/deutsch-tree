@@ -1,8 +1,977 @@
-# Original mock exam 2, in the Goethe B1 format. Not written yet: the format is in content/README.md, "Mock exams".
+# Original mock exam 2, in the Goethe B1 format (content/README.md, "Mock exams").
+# Themes: work and applying for a job; health and the doctor. Every text and task is
+# original: it follows the format of the exam, not the wording of any official or published set.
 id: mock-exam-2
 order: 2
-status: coming-soon
+status: published
 title:
   en: Mock exam 2
   fa: امتحان آزمایشی ۲
   de: Übungsprüfung 2
+
+lesen:
+  # Teil 1: one personal e-mail, six statements, Richtig or Falsch.
+  - texts:
+      - id: a
+        title: Endlich eine neue Stelle!
+        body: |
+          Liebe Hanna,
+
+          danke für deine lange Nachricht! Entschuldige, dass ich erst heute antworte, aber die letzten Wochen waren total verrückt. Du weißt ja, dass ich nach meiner Ausbildung zur Köchin in dem kleinen Restaurant am Markt geblieben bin. Die Arbeit dort hat mir Spaß gemacht, aber der Chef konnte mir keinen festen Vertrag geben, und an den Wochenenden musste ich fast immer arbeiten.
+
+          Im Februar habe ich deshalb angefangen, mich zu bewerben. Ich habe bestimmt fünfzehn Bewerbungen geschrieben, und am Anfang kamen nur Absagen. Dann hat sich meine Nachbarin meine Unterlagen angesehen. Sie arbeitet bei einer Personalfirma und kennt sich aus. Sie hat gesagt, dass mein Lebenslauf viel zu lang ist und das Foto zu dunkel. Ich habe alles geändert, und schon zwei Wochen später hatte ich drei Einladungen zum Vorstellungsgespräch.
+
+          Am besten hat mir die Stelle in der Kantine eines Krankenhauses in Freiburg gefallen. Dort kocht man jeden Tag für fast tausend Menschen: für die Patienten, aber auch für die Ärzte und die Pflegekräfte. Das Gespräch war sehr freundlich. Danach durfte ich einen Tag zur Probe mitarbeiten, und am Abend hat mir die Küchenchefin die Stelle angeboten. Ich bekomme einen unbefristeten Vertrag, und das Beste ist: Die Kantine ist am Wochenende geschlossen! Endlich habe ich samstags und sonntags frei.
+
+          Natürlich gibt es auch einen Nachteil. Ich muss nach Freiburg umziehen, und dort ist es nicht leicht, eine Wohnung zu finden. Für die ersten drei Monate kann ich in einem Zimmer im Wohnheim des Krankenhauses wohnen. Das ist klein, aber billig, und so habe ich Zeit, in Ruhe etwas Schönes zu suchen.
+
+          Anfangen werde ich am 1. Mai. Vorher möchte ich noch eine Woche Urlaub machen, vielleicht an der Ostsee. Hast du nicht Lust, mitzukommen? Wir waren schon so lange nicht mehr zusammen weg. Ruf mich doch am Wochenende an, dann können wir alles besprechen.
+
+          Viele Grüße
+          deine Selin
+    items:
+      - id: i1
+        type: richtig-falsch
+        prompt: Im Restaurant am Markt hatte Selin einen festen Vertrag.
+        answer: false
+        explanation:
+          en: "The boss *konnte mir keinen festen Vertrag geben*: he could not give her a permanent contract."
+          fa: "رئیس رستوران *konnte mir keinen festen Vertrag geben*؛ یعنی نتوانست به او قرارداد دائمی بدهد."
+          de: "Sie schreibt: Der Chef *konnte mir keinen festen Vertrag geben*."
+      - id: i2
+        type: richtig-falsch
+        prompt: Auf ihre ersten Bewerbungen hat Selin nur negative Antworten bekommen.
+        answer: true
+        explanation:
+          en: "*Am Anfang kamen nur Absagen*: at first she only got rejections."
+          fa: "*Am Anfang kamen nur Absagen*؛ یعنی در آغاز فقط پاسخ منفی گرفت."
+          de: "*Am Anfang kamen nur Absagen*. Eine Absage ist eine negative Antwort."
+      - id: i3
+        type: richtig-falsch
+        prompt: Eine Nachbarin hat Selin geholfen, ihre Bewerbung zu verbessern.
+        answer: true
+        explanation:
+          en: "Her neighbour looked at her papers and said what to change: the CV was too long, the photo too dark."
+          fa: "همسایه‌اش مدارک او را دید و گفت چه چیزی را باید تغییر دهد: رزومه خیلی بلند و عکس خیلی تیره بود."
+          de: "Die Nachbarin hat die Unterlagen angesehen. Danach hat Selin den Lebenslauf und das Foto geändert."
+      - id: i4
+        type: richtig-falsch
+        prompt: In der Kantine kocht man nur für die Patienten.
+        answer: false
+        explanation:
+          en: "The canteen cooks for the patients *aber auch für die Ärzte und die Pflegekräfte*."
+          fa: "آشپزخانه برای بیماران غذا می‌پزد، *aber auch für die Ärzte und die Pflegekräfte*؛ یعنی برای پزشکان و پرستاران هم."
+          de: "Man kocht für die Patienten, *aber auch für die Ärzte und die Pflegekräfte*."
+      - id: i5
+        type: richtig-falsch
+        prompt: In der neuen Stelle muss Selin auch am Wochenende arbeiten.
+        answer: false
+        explanation:
+          en: "*Die Kantine ist am Wochenende geschlossen*: she will have Saturdays and Sundays off."
+          fa: "*Die Kantine ist am Wochenende geschlossen*؛ پس شنبه‌ها و یکشنبه‌ها تعطیل است."
+          de: "*Die Kantine ist am Wochenende geschlossen*. Samstags und sonntags hat sie frei."
+      - id: i6
+        type: richtig-falsch
+        prompt: Selin möchte vor ihrem ersten Arbeitstag mit Hanna verreisen.
+        answer: true
+        explanation:
+          en: "Before she starts she wants a week at the Baltic Sea and asks: *Hast du nicht Lust, mitzukommen?*"
+          fa: "پیش از شروع کار می‌خواهد یک هفته به کنار دریای بالتیک برود و می‌پرسد: *Hast du nicht Lust, mitzukommen?*"
+          de: "Vor dem 1. Mai will sie an die Ostsee fahren und fragt Hanna: *Hast du nicht Lust, mitzukommen?*"
+
+  # Teil 2: two press texts, three questions on each, a, b or c.
+  - texts:
+      - id: a
+        title: Beim Arzt per Video
+        body: |
+          Im Landkreis Waldbach gibt es immer weniger Hausärzte. Viele Ärzte sind in den letzten Jahren in Rente gegangen, und junge Mediziner arbeiten lieber in der Stadt. Für die Menschen in den Dörfern bedeutet das oft lange Wege und wochenlange Wartezeiten. Seit März testet der Landkreis deshalb ein neues Angebot: In sechs Apotheken gibt es jetzt einen kleinen Raum, in dem Patienten über einen Bildschirm mit einem Arzt sprechen können.
+
+          Der Arzt sitzt dabei in einer Praxis in der Kreisstadt. Eine Mitarbeiterin der Apotheke misst vorher Fieber und Blutdruck und schickt die Werte an den Arzt. Wenn es nötig ist, schreibt der Arzt auch ein Rezept, und der Patient bekommt das Medikament gleich in der Apotheke.
+
+          „Für eine Erkältung oder ein neues Rezept muss niemand mehr vierzig Kilometer fahren“, sagt die Apothekerin Monika Reuter. Besonders ältere Menschen ohne Auto nutzen das Angebot gern. Einen Termin bekommen sie meistens schon am selben Tag.
+
+          Aber nicht alles kann man per Video behandeln. Bei starken Schmerzen oder schweren Krankheiten schickt der Arzt die Patienten in eine Praxis oder ins Krankenhaus. Ob das Projekt nach dem Test weitergeht, entscheidet der Landkreis im Herbst. Bisher sind die Ergebnisse gut: Neun von zehn Patienten sind zufrieden.
+      - id: b
+        title: Mit 52 noch einmal Azubi
+        body: |
+          Fünfundzwanzig Jahre lang hat Thomas Wendt in einer Möbelfabrik gearbeitet. Als die Fabrik vor zwei Jahren schließen musste, war er zuerst verzweifelt. „Ich dachte, mit über fünfzig nimmt mich keiner mehr“, erzählt er. Tatsächlich bekam er auf seine ersten Bewerbungen keine einzige Antwort.
+
+          Bei einer Beratung im Jobcenter hörte er dann zum ersten Mal von einer Ausbildung zum Altenpfleger. „Am Anfang konnte ich mir das überhaupt nicht vorstellen“, sagt Wendt. Trotzdem machte er ein Praktikum von zwei Wochen in einem Pflegeheim – und war begeistert. „Die alten Menschen freuen sich so, wenn man Zeit für sie hat. So viel Dankbarkeit habe ich in der Fabrik nie erlebt.“
+
+          Heute ist Wendt im zweiten Ausbildungsjahr. Drei Tage in der Woche arbeitet er im Heim, zwei Tage geht er zur Berufsschule. Das Lernen ist für ihn manchmal anstrengend, denn seine Mitschüler sind fast alle jünger als seine eigenen Kinder. „Aber sie helfen mir bei den Hausaufgaben am Computer, und ich erkläre ihnen, wie man mit schwierigen Bewohnern ruhig bleibt.“
+
+          Das Heim ist froh über den neuen Kollegen. Pflegekräfte werden überall gesucht, und die Leiterin hat Wendt schon versprochen, dass er nach der Ausbildung bleiben kann.
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: In dem Text geht es um …
+        options:
+          - ein neues Krankenhaus in der Kreisstadt.
+          - Gespräche mit einem Arzt über einen Bildschirm in Apotheken.
+          - Apotheken, die Medikamente nach Hause bringen.
+        answer: Gespräche mit einem Arzt über einen Bildschirm in Apotheken.
+        explanation:
+          en: "In six pharmacies patients can talk to a doctor *über einen Bildschirm*: by video."
+          fa: "در شش داروخانه بیماران می‌توانند *über einen Bildschirm*، یعنی از راه تصویر، با پزشک صحبت کنند."
+          de: "In sechs Apotheken können Patienten *über einen Bildschirm* mit einem Arzt sprechen."
+      - id: i2
+        type: multiple-choice
+        prompt: In der Apotheke …
+        options:
+          - misst eine Mitarbeiterin zuerst Fieber und Blutdruck.
+          - untersucht ein Arzt die Patienten persönlich.
+          - warten die Patienten oft wochenlang auf einen Termin.
+        answer: misst eine Mitarbeiterin zuerst Fieber und Blutdruck.
+        explanation:
+          en: "*Eine Mitarbeiterin der Apotheke misst vorher Fieber und Blutdruck*; the doctor is in the town, and an appointment usually comes the same day."
+          fa: "*Eine Mitarbeiterin der Apotheke misst vorher Fieber und Blutdruck*؛ پزشک در شهر است و نوبت معمولاً همان روز داده می‌شود."
+          de: "*Eine Mitarbeiterin der Apotheke misst vorher Fieber und Blutdruck.* Der Arzt sitzt in der Kreisstadt."
+      - id: i3
+        type: multiple-choice
+        prompt: Bei schweren Krankheiten …
+        options:
+          - schreibt der Arzt per Video ein Rezept.
+          - hilft die Apothekerin selbst weiter.
+          - schickt der Arzt die Patienten in eine Praxis oder ins Krankenhaus.
+        answer: schickt der Arzt die Patienten in eine Praxis oder ins Krankenhaus.
+        explanation:
+          en: "*Bei starken Schmerzen oder schweren Krankheiten schickt der Arzt die Patienten in eine Praxis oder ins Krankenhaus.*"
+          fa: "متن می‌گوید: *Bei starken Schmerzen oder schweren Krankheiten schickt der Arzt die Patienten in eine Praxis oder ins Krankenhaus.*"
+          de: "*Bei starken Schmerzen oder schweren Krankheiten schickt der Arzt die Patienten in eine Praxis oder ins Krankenhaus.*"
+      - id: i4
+        type: multiple-choice
+        prompt: In dem Text geht es um …
+        options:
+          - eine Möbelfabrik, die neue Mitarbeiter sucht.
+          - ein Pflegeheim, das schließen muss.
+          - einen Mann, der mit über fünfzig einen neuen Beruf lernt.
+        answer: einen Mann, der mit über fünfzig einen neuen Beruf lernt.
+        explanation:
+          en: "After twenty-five years in a factory, Thomas Wendt is training to be a carer for the elderly (*Altenpfleger*)."
+          fa: "*Thomas Wendt* پس از بیست‌وپنج سال کار در کارخانه، حالا دورهٔ آموزش پرستاری سالمندان (*Altenpfleger*) را می‌گذراند."
+          de: "Thomas Wendt hat fünfundzwanzig Jahre in einer Fabrik gearbeitet. Jetzt macht er eine Ausbildung zum *Altenpfleger*."
+      - id: i5
+        type: multiple-choice
+        prompt: Herr Wendt hat sich für die Ausbildung entschieden, …
+        options:
+          - weil er in der Fabrik schon alte Menschen gepflegt hatte.
+          - nachdem er ein Praktikum in einem Pflegeheim gemacht hatte.
+          - weil seine Kinder auch in der Pflege arbeiten.
+        answer: nachdem er ein Praktikum in einem Pflegeheim gemacht hatte.
+        explanation:
+          en: "At first he could not imagine it; then he did a two-week placement (*Praktikum*) *und war begeistert*."
+          fa: "در آغاز نمی‌توانست چنین کاری را تصور کند؛ بعد دو هفته کارآموزی (*Praktikum*) کرد *und war begeistert*، یعنی شیفتهٔ آن شد."
+          de: "Zuerst konnte er es sich nicht vorstellen. Dann hat er ein *Praktikum* gemacht *und war begeistert*."
+      - id: i6
+        type: multiple-choice
+        prompt: In der Berufsschule …
+        options:
+          - helfen ihm die jüngeren Mitschüler am Computer.
+          - erklärt Herr Wendt den anderen, wie man am Computer arbeitet.
+          - hat Herr Wendt oft Streit mit den Lehrern.
+        answer: helfen ihm die jüngeren Mitschüler am Computer.
+        explanation:
+          en: "*Sie helfen mir bei den Hausaufgaben am Computer*; what he explains to them is how to stay calm with difficult residents."
+          fa: "*Sie helfen mir bei den Hausaufgaben am Computer*؛ چیزی که او به آن‌ها یاد می‌دهد آرام ماندن با ساکنان دشوار است، نه کار با رایانه."
+          de: "*Sie helfen mir bei den Hausaufgaben am Computer.* Er erklärt ihnen etwas anderes: wie man ruhig bleibt."
+
+  # Teil 3: ten advertisements, seven situations; one situation has none (0).
+  - texts:
+      - id: a
+        title: Rückenschule im Sportverein Lindenau
+        body: |
+          Schmerzen im Rücken? In unserem Kurs lernen Sie in kleinen Gruppen Übungen, die Ihren Rücken stark machen. Zehn Termine, immer mittwochs von 18 bis 19 Uhr. Viele Krankenkassen bezahlen einen Teil der Kosten. Anmeldung im Vereinsbüro.
+      - id: b
+        title: Pflegedienst Sonnenschein
+        body: |
+          Wir helfen älteren Menschen im Alltag: beim Einkaufen, im Haushalt und beim Weg zum Arzt. Unsere Mitarbeiterinnen kommen montags bis freitags zwischen 8 und 18 Uhr zu Ihnen nach Hause. Rufen Sie uns an!
+      - id: c
+        title: Bäckerei Kornfeld
+        body: |
+          Wir suchen freundliche Aushilfen für den Verkauf: samstags von 6 bis 14 Uhr und sonntags von 7 bis 12 Uhr. Ideal für Schüler und Studenten. Gute Bezahlung, nette Kollegen. Kommen Sie einfach in unserer Filiale am Rathausplatz vorbei.
+      - id: d
+        title: Modehaus Berger
+        body: |
+          Zum 1. September bieten wir zwei Ausbildungsplätze als Kaufmann oder Kauffrau im Einzelhandel. Sie haben einen guten Schulabschluss und Freude am Kontakt mit Kunden? Dann schicken Sie uns Ihre Bewerbung per E-Mail.
+      - id: e
+        title: Zahnärztlicher Notdienst
+        body: |
+          An Wochenenden und Feiertagen ist immer eine Zahnarztpraxis in der Region für Sie da. Welche Praxis heute geöffnet hat, erfahren Sie rund um die Uhr unter unserer Telefonnummer oder auf unserer Internetseite.
+      - id: f
+        title: Bewerbungswerkstatt im Bürgerhaus
+        body: |
+          Ihre Bewerbung ist fertig, aber Sie sind nicht sicher, ob alles stimmt? Erfahrene Personalberater lesen Ihren Lebenslauf und Ihr Anschreiben und geben Ihnen Tipps. Jeden Dienstag von 16 bis 19 Uhr, kostenlos und ohne Anmeldung.
+      - id: g
+        title: Fotostudio Lichtblick
+        body: |
+          Der erste Eindruck zählt! Professionelle Bewerbungsfotos in 20 Minuten, auf Wunsch auch digital. Montag bis Samstag, ohne Termin.
+      - id: h
+        title: Gesundheitszentrum am Park
+        body: |
+          Endlich rauchfrei! In sechs Wochen ohne Zigarette: Unser Kurs hilft Ihnen mit Tipps, Gesprächen und Übungen. Beginn am 3. Oktober, immer abends von 19 bis 20.30 Uhr. Die Krankenkasse übernimmt die Kosten.
+      - id: i
+        title: Physiotherapie Hoffmann
+        body: |
+          Massage und Krankengymnastik nach Verordnung durch Ihren Arzt. Wir behandeln Sie in Einzelterminen, ganz in Ruhe. Termine auch am frühen Morgen.
+      - id: j
+        title: Rotes Kreuz, Ortsverein Nord
+        body: |
+          Erste Hilfe für alle: An zwei Abenden lernen Sie, was im Notfall zu tun ist, zum Beispiel bei einem Unfall oder wenn jemand bewusstlos ist. Dienstag und Donnerstag, 18 bis 21.30 Uhr. Auch für den Führerschein geeignet.
+    items:
+      - id: i1
+        type: which-text
+        prompt: Ihre Schwester studiert und sucht einen Job für Samstag und Sonntag.
+        answer: c
+        explanation:
+          en: "The bakery is looking for helpers on Saturdays and Sundays, *ideal für Schüler und Studenten*."
+          fa: "نانوایی برای شنبه‌ها و یکشنبه‌ها نیروی کمکی می‌خواهد، *ideal für Schüler und Studenten*."
+          de: "Die Bäckerei sucht Aushilfen samstags und sonntags, *ideal für Schüler und Studenten*."
+      - id: i2
+        type: which-text
+        prompt: Ein Freund hat eine Bewerbung geschrieben und möchte, dass jemand sie kontrolliert.
+        answer: f
+        explanation:
+          en: "In the *Bewerbungswerkstatt* advisers read your CV and cover letter. The photo studio only takes photos."
+          fa: "در *Bewerbungswerkstatt* مشاوران رزومه و نامهٔ درخواست را می‌خوانند. عکاسی فقط عکس می‌گیرد."
+          de: "In der *Bewerbungswerkstatt* lesen Berater den Lebenslauf und das Anschreiben. Das Fotostudio macht nur Fotos."
+      - id: i3
+        type: which-text
+        prompt: Sie haben oft Rückenschmerzen und möchten zusammen mit anderen etwas dagegen tun.
+        answer: a
+        explanation:
+          en: "The back course works *in kleinen Gruppen*; the physiotherapist treats people only *in Einzelterminen*, one at a time."
+          fa: "کلاس کمر *in kleinen Gruppen* برگزار می‌شود؛ فیزیوتراپی فقط *in Einzelterminen*، یعنی تک‌نفره، درمان می‌کند."
+          de: "Die Rückenschule ist *in kleinen Gruppen*. Die Physiotherapie hat nur *Einzeltermine*."
+      - id: i4
+        type: which-text
+        prompt: Ihr Kollege raucht und möchte damit aufhören.
+        answer: h
+        explanation:
+          en: "*Endlich rauchfrei!*: the health centre runs a course for people who want to stop smoking."
+          fa: "*Endlich rauchfrei!*؛ مرکز سلامت برای کسانی که می‌خواهند سیگار را ترک کنند کلاس دارد."
+          de: "*Endlich rauchfrei!* Das Gesundheitszentrum hat einen Kurs für Raucher, die aufhören möchten."
+      - id: i5
+        type: which-text
+        prompt: Sie haben am Sonntag plötzlich starke Zahnschmerzen.
+        answer: e
+        explanation:
+          en: "The emergency dental service is there *an Wochenenden und Feiertagen*."
+          fa: "خدمات اورژانس دندان‌پزشکی *an Wochenenden und Feiertagen*، یعنی آخر هفته‌ها و روزهای تعطیل، در دسترس است."
+          de: "Der zahnärztliche Notdienst ist *an Wochenenden und Feiertagen* für Sie da."
+      - id: i6
+        type: which-text
+        prompt: Ihre Großmutter braucht jemanden, der in der Nacht bei ihr bleibt.
+        answer: "0"
+        explanation:
+          en: "No advertisement fits: the care service comes only on weekdays *zwischen 8 und 18 Uhr*, not at night."
+          fa: "هیچ آگهی مناسب نیست: خدمات مراقبت فقط روزهای کاری *zwischen 8 und 18 Uhr* می‌آید، نه شب."
+          de: "Keine Anzeige passt. Der Pflegedienst kommt nur *zwischen 8 und 18 Uhr*, nicht in der Nacht."
+      - id: i7
+        type: which-text
+        prompt: Sie möchten nach der Arbeit lernen, wie man bei einem Unfall hilft.
+        answer: j
+        explanation:
+          en: "The Red Cross teaches first aid *an zwei Abenden*, for example *bei einem Unfall*."
+          fa: "صلیب سرخ *an zwei Abenden*، یعنی در دو شب، کمک‌های اولیه را آموزش می‌دهد، از جمله *bei einem Unfall*."
+          de: "Das Rote Kreuz hat einen Erste-Hilfe-Kurs *an zwei Abenden*, zum Beispiel für Hilfe *bei einem Unfall*."
+
+  # Teil 4: seven comments on one question; is the writer for it?
+  # The question: Sollen Firmen ihren Mitarbeitern Sport während der Arbeitszeit anbieten?
+  - texts:
+      - id: a
+        title: Klara
+        body: |
+          In meiner Firma gibt es seit einem Jahr zweimal pro Woche eine halbe Stunde Gymnastik, und die zählt als Arbeitszeit. Seitdem habe ich kaum noch Nackenschmerzen. Ich bin überzeugt: Gesunde Mitarbeiter arbeiten auch besser. Jeder Chef sollte das verstehen.
+      - id: b
+        title: Henrik
+        body: |
+          Sport ist Privatsache. Ich gehe dreimal pro Woche joggen, aber dafür brauche ich meinen Arbeitgeber nicht. Wenn die Firma Geld übrig hat, soll sie lieber die Löhne erhöhen. Dann kann jeder selbst entscheiden, ob er das Geld für ein Fitnessstudio ausgibt oder für etwas anderes.
+      - id: c
+        title: Paul
+        body: |
+          Natürlich ist Bewegung wichtig, das sagt ja jeder Arzt. Aber in einer kleinen Firma wie unserer, mit sechs Leuten, geht das einfach nicht. Wenn einer beim Sport ist, muss ein anderer seine Arbeit machen. Die Arbeitszeit ist zum Arbeiten da, finde ich.
+      - id: d
+        title: Dragana
+        body: |
+          Ich arbeite als Krankenschwester im Schichtdienst. Nach der Arbeit bin ich oft zu müde für Sport, und die Kurse im Verein passen nie zu meinen Zeiten. Wenn ich während der Schicht zwanzig Minuten trainieren könnte, würde ich das sofort machen. Leider gibt es so etwas bei uns noch nicht.
+      - id: e
+        title: Murat
+        body: |
+          Früher fand ich die Idee gut. Dann hat meine Firma einen Fitnessraum eingerichtet, und die Kollegen haben angefangen, sich gegenseitig zu beobachten: Wer trainiert wie oft? Wer ist zu dick? Das war mir sehr unangenehm. Seitdem trenne ich Arbeit und Freizeit lieber ganz klar.
+      - id: f
+        title: Ines
+        body: |
+          In unserem Büro sitzen alle acht Stunden am Schreibtisch. Ich habe unserer Chefin vorgeschlagen, eine Yogalehrerin einzuladen, die jeden Freitag eine Stunde mit uns übt – während der Arbeitszeit natürlich. Die Chefin war erst skeptisch, aber jetzt macht sie selbst mit.
+      - id: g
+        title: Sophie
+        body: |
+          Ich leite ein Team mit zwanzig Leuten. Seit wir einmal pro Woche gemeinsam eine Stunde Rad fahren oder spazieren gehen, sind deutlich weniger Kollegen krank. Die Stunde, die wir dafür verlieren, holen wir doppelt wieder herein.
+    items:
+      - id: i1
+        type: ja-nein
+        prompt: Ist Klara dafür, dass Firmen Sport während der Arbeitszeit anbieten?
+        answer: true
+        explanation:
+          en: "Her neck pain has almost gone since the gymnastics at work: *Gesunde Mitarbeiter arbeiten auch besser.*"
+          fa: "از وقتی در محل کار ورزش می‌کند، گردن‌دردش تقریباً از بین رفته است: *Gesunde Mitarbeiter arbeiten auch besser.*"
+          de: "Seit der Gymnastik hat sie kaum Nackenschmerzen. Sie sagt: *Gesunde Mitarbeiter arbeiten auch besser.*"
+      - id: i2
+        type: ja-nein
+        prompt: Ist Henrik dafür, dass Firmen Sport während der Arbeitszeit anbieten?
+        answer: false
+        explanation:
+          en: "*Sport ist Privatsache*: the firm should rather pay higher wages."
+          fa: "*Sport ist Privatsache*؛ یعنی ورزش کاری شخصی است و شرکت بهتر است دستمزد را بالا ببرد."
+          de: "*Sport ist Privatsache.* Die Firma soll lieber mehr Lohn bezahlen."
+      - id: i3
+        type: ja-nein
+        prompt: Ist Paul dafür, dass Firmen Sport während der Arbeitszeit anbieten?
+        answer: false
+        explanation:
+          en: "He agrees exercise is important, but says *Die Arbeitszeit ist zum Arbeiten da*."
+          fa: "او می‌پذیرد که تحرک مهم است، اما می‌گوید: *Die Arbeitszeit ist zum Arbeiten da*؛ یعنی ساعت کار برای کار کردن است."
+          de: "Bewegung ist wichtig, aber er sagt: *Die Arbeitszeit ist zum Arbeiten da.*"
+      - id: i4
+        type: ja-nein
+        prompt: Ist Dragana dafür, dass Firmen Sport während der Arbeitszeit anbieten?
+        answer: true
+        explanation:
+          en: "*Wenn ich während der Schicht zwanzig Minuten trainieren könnte, würde ich das sofort machen.*"
+          fa: "او می‌نویسد: *Wenn ich während der Schicht zwanzig Minuten trainieren könnte, würde ich das sofort machen.*"
+          de: "Sie schreibt: *Wenn ich während der Schicht zwanzig Minuten trainieren könnte, würde ich das sofort machen.*"
+      - id: i5
+        type: ja-nein
+        prompt: Ist Murat dafür, dass Firmen Sport während der Arbeitszeit anbieten?
+        answer: false
+        explanation:
+          en: "He liked the idea *früher*; after the colleagues started watching each other, he keeps work and free time apart."
+          fa: "او *früher*، یعنی پیش‌تر، این فکر را خوب می‌دانست؛ اما حالا کار و اوقات فراغت را جدا نگه می‌دارد."
+          de: "*Früher* fand er die Idee gut. Jetzt trennt er Arbeit und Freizeit lieber."
+      - id: i6
+        type: ja-nein
+        prompt: Ist Ines dafür, dass Firmen Sport während der Arbeitszeit anbieten?
+        answer: true
+        explanation:
+          en: "She suggested yoga every Friday *während der Arbeitszeit natürlich*."
+          fa: "او خودش پیشنهاد داد هر جمعه یوگا باشد، *während der Arbeitszeit natürlich*؛ یعنی البته در ساعت کار."
+          de: "Sie hat Yoga am Freitag vorgeschlagen, *während der Arbeitszeit natürlich*."
+      - id: i7
+        type: ja-nein
+        prompt: Ist Sophie dafür, dass Firmen Sport während der Arbeitszeit anbieten?
+        answer: true
+        explanation:
+          en: "Since her team exercises together, fewer people are ill, and they *holen die Stunde doppelt wieder herein*."
+          fa: "از وقتی گروهش با هم ورزش می‌کنند، کمتر کسی بیمار می‌شود و آن یک ساعت را دو برابر جبران می‌کنند."
+          de: "Seit dem gemeinsamen Sport sind weniger Kollegen krank. Die Stunde holen sie *doppelt wieder herein*."
+
+  # Teil 5: one set of rules, four questions, a, b or c.
+  - texts:
+      - id: a
+        title: "Krank – was nun? Informationen für alle Mitarbeiterinnen und Mitarbeiter"
+        body: |
+          Liebe Kolleginnen und Kollegen,
+
+          damit die Arbeit auch dann gut weitergeht, wenn jemand krank ist, beachten Sie bitte die folgenden Regeln.
+
+          Krankmeldung
+          Wenn Sie wegen einer Krankheit nicht zur Arbeit kommen können, rufen Sie bitte vor Beginn Ihrer Arbeitszeit Ihre Teamleitung an. Eine E-Mail oder eine Nachricht auf dem Handy reicht nicht, weil wir die Nachrichten am Morgen oft zu spät lesen. Ist Ihre Teamleitung nicht zu erreichen, melden Sie sich bei der Personalabteilung.
+
+          Bescheinigung vom Arzt
+          Dauert die Krankheit länger als drei Kalendertage, brauchen wir eine Bescheinigung von Ihrem Arzt. Diese müssen Sie nicht mehr selbst abgeben: Die Praxis schickt sie elektronisch an Ihre Krankenkasse, und wir holen sie dort ab. Teilen Sie uns bitte nur mit, wie lange Sie wahrscheinlich fehlen.
+
+          Krank im Urlaub
+          Werden Sie während Ihres Urlaubs krank, gehen Sie bitte schon am ersten Tag zum Arzt. Mit einer Bescheinigung zählen die Krankheitstage nicht als Urlaub, und Sie bekommen diese Tage zurück.
+
+          Krankes Kind
+          Wenn Ihr Kind krank ist und Sie zu Hause bleiben müssen, melden Sie sich genauso wie bei Ihrer eigenen Krankheit. In diesem Fall brauchen wir aber schon ab dem ersten Tag eine Bescheinigung vom Kinderarzt.
+
+          Zurück an die Arbeit
+          Nach einer langen Krankheit von mehr als sechs Wochen bieten wir Ihnen ein Gespräch an. Gemeinsam überlegen wir, ob Sie zum Beispiel zuerst mit weniger Stunden wieder anfangen möchten. Das Gespräch ist freiwillig.
+
+          Ihre Personalabteilung
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: Wie sollen Sie sich krankmelden?
+        options:
+          - Mit einer E-Mail an die Teamleitung.
+          - Mit einem Anruf vor Arbeitsbeginn.
+          - Mit einer Nachricht auf dem Handy der Teamleitung.
+        answer: Mit einem Anruf vor Arbeitsbeginn.
+        explanation:
+          en: "*Rufen Sie bitte vor Beginn Ihrer Arbeitszeit Ihre Teamleitung an*; an e-mail or a text message is not enough."
+          fa: "*Rufen Sie bitte vor Beginn Ihrer Arbeitszeit Ihre Teamleitung an*؛ ایمیل یا پیام کوتاه کافی نیست."
+          de: "*Rufen Sie bitte vor Beginn Ihrer Arbeitszeit Ihre Teamleitung an.* Eine E-Mail oder eine Nachricht reicht nicht."
+      - id: i2
+        type: multiple-choice
+        prompt: Die Bescheinigung vom Arzt …
+        options:
+          - bringen Sie selbst in die Personalabteilung.
+          - brauchen Sie bei jeder eigenen Krankheit schon am ersten Tag.
+          - kommt über die Krankenkasse zur Firma.
+        answer: kommt über die Krankenkasse zur Firma.
+        explanation:
+          en: "The practice sends it to your health insurance, *und wir holen sie dort ab*."
+          fa: "مطب گواهی را به بیمهٔ درمانی می‌فرستد *und wir holen sie dort ab*؛ یعنی شرکت آن را از همان‌جا می‌گیرد."
+          de: "Die Praxis schickt sie an die Krankenkasse, *und wir holen sie dort ab*."
+      - id: i3
+        type: multiple-choice
+        prompt: Wenn Sie im Urlaub krank werden, …
+        options:
+          - bekommen Sie die Krankheitstage mit einer Bescheinigung zurück.
+          - verlieren Sie diese Urlaubstage.
+          - müssen Sie sofort an die Arbeit zurückkommen.
+        answer: bekommen Sie die Krankheitstage mit einer Bescheinigung zurück.
+        explanation:
+          en: "*Mit einer Bescheinigung zählen die Krankheitstage nicht als Urlaub, und Sie bekommen diese Tage zurück.*"
+          fa: "متن می‌گوید: *Mit einer Bescheinigung zählen die Krankheitstage nicht als Urlaub, und Sie bekommen diese Tage zurück.*"
+          de: "*Mit einer Bescheinigung zählen die Krankheitstage nicht als Urlaub, und Sie bekommen diese Tage zurück.*"
+      - id: i4
+        type: multiple-choice
+        prompt: Nach einer Krankheit von mehr als sechs Wochen …
+        options:
+          - müssen Sie zuerst weniger Stunden arbeiten.
+          - können Sie mit der Firma über Ihre Rückkehr an die Arbeit sprechen.
+          - brauchen Sie eine neue Bescheinigung vom Arzt.
+        answer: können Sie mit der Firma über Ihre Rückkehr an die Arbeit sprechen.
+        explanation:
+          en: "The firm offers a talk about coming back; fewer hours is only an example, and *Das Gespräch ist freiwillig*."
+          fa: "شرکت گفت‌وگویی دربارهٔ بازگشت به کار پیشنهاد می‌کند؛ ساعت کمتر فقط یک مثال است و *Das Gespräch ist freiwillig*."
+          de: "Die Firma bietet ein Gespräch an. Weniger Stunden sind nur ein Beispiel, und *das Gespräch ist freiwillig*."
+
+hoeren:
+  # Teil 1: five short texts, each heard twice; per text a statement, then a question.
+  - texts:
+      - id: a
+        title: Auf dem Anrufbeantworter
+        speakers: [{ name: Praxis, voice: kerstin }]
+        lines:
+          - speaker: Praxis
+            text: Guten Tag, Herr Demir, hier ist die Praxis Doktor Schulte. Sie haben am Donnerstag um zehn Uhr einen Termin bei uns.
+          - speaker: Praxis
+            text: Leider ist Frau Doktor Schulte an diesem Tag nicht in der Praxis. Wir können Ihnen einen neuen Termin am Freitag um halb neun anbieten. Oder Sie gehen am Donnerstag zu ihrer Vertretung, Herrn Doktor Lang, in der Goethestraße.
+          - speaker: Praxis
+            text: Bitte rufen Sie uns kurz zurück, damit wir wissen, was Sie möchten. Und bringen Sie bitte Ihre Versichertenkarte mit. Die haben wir in diesem Quartal noch nicht gesehen.
+      - id: b
+        title: Im Radio
+        speakers: [{ name: Moderator, voice: thorsten }]
+        lines:
+          - speaker: Moderator
+            text: Und jetzt ein Tipp für alle, die eine neue Stelle oder einen Ausbildungsplatz suchen. Am Samstag findet in der Stadthalle die große Jobmesse statt.
+          - speaker: Moderator
+            text: Mehr als achtzig Firmen aus der Region stellen sich vor, vom Handwerksbetrieb bis zum Krankenhaus. Der Eintritt ist frei.
+          - speaker: Moderator
+            text: Bringen Sie am besten gleich Ihren Lebenslauf mit, denn viele Firmen führen schon auf der Messe erste Gespräche. Und am Stand der Arbeitsagentur im Erdgeschoss macht ein Fotograf kostenlos Fotos für Ihre Bewerbung.
+      - id: c
+        title: Eine Nachricht auf dem Handy
+        speakers: [{ name: Lukas, voice: thorsten }]
+        lines:
+          - speaker: Lukas
+            text: Hallo Martina, hier ist Lukas. Ich wollte dir nur schnell sagen, dass die Teambesprechung morgen nicht um neun, sondern erst um elf anfängt. Der Chef hat am Morgen noch einen Termin bei einem Kunden.
+          - speaker: Lukas
+            text: Wir treffen uns auch nicht im Besprechungsraum, weil dort die Maler sind, sondern in der Kantine im ersten Stock.
+          - speaker: Lukas
+            text: Ach ja, kannst du bitte die Zahlen vom letzten Monat ausdrucken und mitbringen? Ich schaffe das heute nicht mehr. Danke dir und bis morgen!
+      - id: d
+        title: Im Krankenhaus
+        speakers: [{ name: Ansage, voice: kerstin }]
+        lines:
+          - speaker: Ansage
+            text: Liebe Besucherinnen und Besucher, bitte beachten Sie, dass wegen der vielen Grippefälle in unserem Krankenhaus ab heute neue Regeln gelten.
+          - speaker: Ansage
+            text: Jeder Patient darf pro Tag nur noch zwei Besucher bekommen. Kinder unter zwölf Jahren dürfen die Stationen leider gar nicht mehr besuchen.
+          - speaker: Ansage
+            text: Bitte tragen Sie auf den Stationen eine Maske. Masken bekommen Sie kostenlos am Empfang. Vielen Dank für Ihr Verständnis.
+      - id: e
+        title: Der Gesundheitstipp
+        speakers: [{ name: Sprecher, voice: thorsten }]
+        lines:
+          - speaker: Sprecher
+            text: Und nun unser Gesundheitstipp der Woche. Viele Menschen trinken im Winter zu wenig, weil sie keinen Durst haben.
+          - speaker: Sprecher
+            text: Dabei braucht unser Körper auch in der kalten Jahreszeit etwa anderthalb Liter am Tag. Warmer Tee ist dafür ideal, Kaffee zählt aber nur zum Teil.
+          - speaker: Sprecher
+            text: Ein einfacher Trick ist, sich am Morgen eine große Flasche Wasser auf den Schreibtisch zu stellen. Am Abend sehen Sie dann sofort, ob Sie genug getrunken haben.
+    items:
+      - id: i1
+        type: richtig-falsch
+        prompt: Herr Demir kann am Donnerstag nicht zu Frau Doktor Schulte gehen.
+        answer: true
+        explanation:
+          en: "*Leider ist Frau Doktor Schulte an diesem Tag nicht in der Praxis*: he can see her stand-in or come on Friday."
+          fa: "*Leider ist Frau Doktor Schulte an diesem Tag nicht in der Praxis*؛ او می‌تواند نزد جانشین برود یا جمعه بیاید."
+          de: "*Leider ist Frau Doktor Schulte an diesem Tag nicht in der Praxis.* Er kann zur Vertretung oder am Freitag kommen."
+      - id: i2
+        type: multiple-choice
+        prompt: Was soll Herr Demir mitbringen?
+        options: [Ein Rezept., Seine Versichertenkarte., Einen Brief von Doktor Lang.]
+        answer: Seine Versichertenkarte.
+        explanation:
+          en: "*Bringen Sie bitte Ihre Versichertenkarte mit*: his health insurance card."
+          fa: "*Bringen Sie bitte Ihre Versichertenkarte mit*؛ یعنی کارت بیمهٔ درمانی‌اش را بیاورد."
+          de: "Die Praxis sagt: *Bringen Sie bitte Ihre Versichertenkarte mit.*"
+      - id: i3
+        type: richtig-falsch
+        prompt: Für die Jobmesse muss man Eintritt bezahlen.
+        answer: false
+        explanation:
+          en: "*Der Eintritt ist frei*: entry costs nothing."
+          fa: "*Der Eintritt ist frei*؛ یعنی ورود رایگان است."
+          de: "Im Radio heißt es: *Der Eintritt ist frei.*"
+      - id: i4
+        type: multiple-choice
+        prompt: Was kann man am Stand der Arbeitsagentur machen?
+        options:
+          [Seinen Lebenslauf schreiben lassen., Mit allen Firmen sprechen., Ein Foto für die Bewerbung machen lassen.]
+        answer: Ein Foto für die Bewerbung machen lassen.
+        explanation:
+          en: "At that stand *macht ein Fotograf kostenlos Fotos für Ihre Bewerbung*."
+          fa: "در آن غرفه *macht ein Fotograf kostenlos Fotos für Ihre Bewerbung*؛ یعنی عکاسی رایگان برای درخواست کار عکس می‌گیرد."
+          de: "Am Stand der Arbeitsagentur *macht ein Fotograf kostenlos Fotos für Ihre Bewerbung*."
+      - id: i5
+        type: richtig-falsch
+        prompt: Die Teambesprechung beginnt morgen später als geplant.
+        answer: true
+        explanation:
+          en: "*Nicht um neun, sondern erst um elf*: two hours later."
+          fa: "*Nicht um neun, sondern erst um elf*؛ یعنی دو ساعت دیرتر."
+          de: "Sie beginnt *nicht um neun, sondern erst um elf*."
+      - id: i6
+        type: multiple-choice
+        prompt: Wo findet die Besprechung statt?
+        options: [In der Kantine., Im Besprechungsraum., Bei einem Kunden.]
+        answer: In der Kantine.
+        explanation:
+          en: "Not in the meeting room, where the painters are, *sondern in der Kantine im ersten Stock*."
+          fa: "نه در اتاق جلسه که نقاش‌ها آنجا هستند، *sondern in der Kantine im ersten Stock*."
+          de: "Nicht im Besprechungsraum, *sondern in der Kantine im ersten Stock*."
+      - id: i7
+        type: richtig-falsch
+        prompt: Kinder unter zwölf Jahren dürfen mit ihren Eltern auf die Stationen.
+        answer: false
+        explanation:
+          en: "Children under twelve *dürfen die Stationen leider gar nicht mehr besuchen*: not at all."
+          fa: "کودکان زیر دوازده سال *dürfen die Stationen leider gar nicht mehr besuchen*؛ یعنی اصلاً اجازهٔ ورود به بخش‌ها را ندارند."
+          de: "Kinder unter zwölf *dürfen die Stationen leider gar nicht mehr besuchen*, auch nicht mit den Eltern."
+      - id: i8
+        type: multiple-choice
+        prompt: Wo bekommt man eine Maske?
+        options: [In der Apotheke., Am Empfang., Auf der Station.]
+        answer: Am Empfang.
+        explanation:
+          en: "*Masken bekommen Sie kostenlos am Empfang*: at the reception desk."
+          fa: "*Masken bekommen Sie kostenlos am Empfang*؛ یعنی ماسک را رایگان در پذیرش می‌دهند."
+          de: "*Masken bekommen Sie kostenlos am Empfang.*"
+      - id: i9
+        type: richtig-falsch
+        prompt: Im Winter trinken viele Menschen zu wenig.
+        answer: true
+        explanation:
+          en: "*Viele Menschen trinken im Winter zu wenig, weil sie keinen Durst haben.*"
+          fa: "گوینده می‌گوید: *Viele Menschen trinken im Winter zu wenig, weil sie keinen Durst haben.*"
+          de: "Der Sprecher sagt: *Viele Menschen trinken im Winter zu wenig.*"
+      - id: i10
+        type: multiple-choice
+        prompt: Was empfiehlt der Sprecher?
+        options:
+          - Mehr Kaffee trinken.
+          - Morgens eine Flasche Wasser auf den Schreibtisch stellen.
+          - Am Abend viel kaltes Wasser trinken.
+        answer: Morgens eine Flasche Wasser auf den Schreibtisch stellen.
+        explanation:
+          en: "His trick: *am Morgen eine große Flasche Wasser auf den Schreibtisch* stellen."
+          fa: "ترفند او این است: *am Morgen eine große Flasche Wasser auf den Schreibtisch* گذاشتن."
+          de: "Sein Trick: *am Morgen eine große Flasche Wasser auf den Schreibtisch* stellen."
+
+  # Teil 2: one talk to an audience, heard once; five questions in the order they are heard.
+  - texts:
+      - id: a
+        title: Der erste Tag im Klinikum
+        speakers: [{ name: Herr Kramer, voice: thorsten }]
+        lines:
+          - speaker: Herr Kramer
+            text: Guten Morgen und herzlich willkommen im Klinikum am Stadtpark! Mein Name ist Peter Kramer, ich leite die Ausbildung, und ich freue mich sehr, dass Sie heute alle hier sind.
+          - speaker: Herr Kramer
+            text: Sie sind in diesem Jahr vierunddreißig neue Auszubildende. Die meisten von Ihnen lernen einen Beruf in der Pflege, einige auch in der Küche, in der Verwaltung oder in der Technik.
+          - speaker: Herr Kramer
+            text: Bevor Sie auf Ihre Stationen gehen, bleiben Sie die ersten zwei Wochen alle zusammen. In dieser Zeit haben Sie Unterricht hier im Haus, und Sie lernen das Krankenhaus kennen.
+          - speaker: Herr Kramer
+            text: Heute Vormittag machen wir zuerst eine Führung. Danach bekommen Sie im Keller Ihre Arbeitskleidung. Bitte probieren Sie alles gleich an, denn umtauschen kann man die Sachen nur heute.
+          - speaker: Herr Kramer
+            text: Um zwölf Uhr essen wir zusammen in der Kantine. Das Mittagessen kostet für Auszubildende nur zwei Euro fünfzig. Bargeld brauchen Sie nicht, Sie bezahlen mit Ihrem Mitarbeiterausweis.
+          - speaker: Herr Kramer
+            text: Den Ausweis bekommen Sie gleich nach der Führung. Dafür brauchen wir ein Foto von Ihnen. Wer kein Foto mitgebracht hat, muss sich keine Sorgen machen. Wir machen es hier.
+          - speaker: Herr Kramer
+            text: Ein wichtiger Punkt noch, nämlich Ihre Arbeitszeit. In der Pflege arbeiten Sie später auch früh am Morgen, am Abend und am Wochenende. Nachtdienste machen Sie aber erst ab dem zweiten Ausbildungsjahr.
+          - speaker: Herr Kramer
+            text: Und wenn Sie einmal Probleme haben, mit der Arbeit, mit Kollegen oder auch privat, dann hat jede Gruppe eine Patin oder einen Paten aus dem dritten Ausbildungsjahr. Die können Sie immer ansprechen.
+          - speaker: Herr Kramer
+            text: So, jetzt geht es los. Bitte folgen Sie mir zum Haupteingang.
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: Was machen die neuen Auszubildenden in den ersten zwei Wochen?
+        options:
+          - Sie arbeiten schon auf ihren Stationen.
+          - Sie haben Unterricht im Krankenhaus.
+          - Sie besuchen eine Berufsschule in einer anderen Stadt.
+        answer: Sie haben Unterricht im Krankenhaus.
+        explanation:
+          en: "They stay together for two weeks: *In dieser Zeit haben Sie Unterricht hier im Haus.*"
+          fa: "آن‌ها دو هفته با هم می‌مانند: *In dieser Zeit haben Sie Unterricht hier im Haus*؛ یعنی در خود بیمارستان درس دارند."
+          de: "Zwei Wochen bleiben alle zusammen: *In dieser Zeit haben Sie Unterricht hier im Haus.*"
+      - id: i2
+        type: multiple-choice
+        prompt: Die Arbeitskleidung …
+        options:
+          - bekommen die Auszubildenden in der Kantine.
+          - müssen die Auszubildenden selbst kaufen.
+          - kann man nur heute umtauschen.
+        answer: kann man nur heute umtauschen.
+        explanation:
+          en: "They get it in the basement, and *umtauschen kann man die Sachen nur heute*."
+          fa: "لباس کار را در زیرزمین می‌گیرند و *umtauschen kann man die Sachen nur heute*؛ یعنی فقط امروز می‌شود آن را عوض کرد."
+          de: "Sie bekommen die Kleidung im Keller, und *umtauschen kann man die Sachen nur heute*."
+      - id: i3
+        type: multiple-choice
+        prompt: Das Mittagessen bezahlen die Auszubildenden …
+        options:
+          - mit Bargeld an der Kasse.
+          - mit ihrem Mitarbeiterausweis.
+          - gar nicht, denn es ist kostenlos.
+        answer: mit ihrem Mitarbeiterausweis.
+        explanation:
+          en: "*Bargeld brauchen Sie nicht, Sie bezahlen mit Ihrem Mitarbeiterausweis*; the meal costs two euros fifty."
+          fa: "*Bargeld brauchen Sie nicht, Sie bezahlen mit Ihrem Mitarbeiterausweis*؛ ناهار دو یورو و پنجاه سنت است."
+          de: "*Bargeld brauchen Sie nicht, Sie bezahlen mit Ihrem Mitarbeiterausweis.* Das Essen kostet zwei Euro fünfzig."
+      - id: i4
+        type: multiple-choice
+        prompt: Nachtdienste machen die Auszubildenden …
+        options:
+          - schon in den ersten Wochen.
+          - ab dem zweiten Ausbildungsjahr.
+          - während der ganzen Ausbildung nicht.
+        answer: ab dem zweiten Ausbildungsjahr.
+        explanation:
+          en: "*Nachtdienste machen Sie aber erst ab dem zweiten Ausbildungsjahr.*"
+          fa: "او می‌گوید: *Nachtdienste machen Sie aber erst ab dem zweiten Ausbildungsjahr*؛ یعنی شیفت شب از سال دوم آموزش."
+          de: "Er sagt: *Nachtdienste machen Sie aber erst ab dem zweiten Ausbildungsjahr.*"
+      - id: i5
+        type: multiple-choice
+        prompt: Wer hilft den Auszubildenden bei Problemen?
+        options:
+          - Die Ärzte auf ihrer Station.
+          - Eine Patin oder ein Pate aus dem dritten Ausbildungsjahr.
+          - Die Kolleginnen aus der Verwaltung.
+        answer: Eine Patin oder ein Pate aus dem dritten Ausbildungsjahr.
+        explanation:
+          en: "Each group has *eine Patin oder einen Paten aus dem dritten Ausbildungsjahr*, a mentor from the third year."
+          fa: "هر گروه *eine Patin oder einen Paten aus dem dritten Ausbildungsjahr* دارد؛ یعنی راهنمایی از سال سوم آموزش."
+          de: "Jede Gruppe hat *eine Patin oder einen Paten aus dem dritten Ausbildungsjahr*."
+
+  # Teil 3: one conversation of two people, heard once; seven statements in the order they are heard.
+  - texts:
+      - id: a
+        title: Im Café nach der Arbeit
+        speakers:
+          - { name: Nina, voice: kerstin }
+          - { name: Jonas, voice: thorsten }
+        lines:
+          - speaker: Jonas
+            text: Hallo Nina! Du siehst ja fröhlich aus. Wie war denn gestern dein Vorstellungsgespräch?
+          - speaker: Nina
+            text: Hallo Jonas! Ich glaube, ganz gut. Aber vorher war ich so nervös, dass ich in der Nacht kaum geschlafen habe.
+          - speaker: Jonas
+            text: Das kenne ich. Und wie lief das Gespräch?
+          - speaker: Nina
+            text: Es waren drei Leute da, der Chef der Abteilung, eine Frau aus der Personalabteilung und eine zukünftige Kollegin. Am Anfang war ich unsicher, aber sie waren alle sehr freundlich.
+          - speaker: Jonas
+            text: Haben sie dich nach deinen Schwächen gefragt? Das fragen sie doch immer.
+          - speaker: Nina
+            text: Nein, gar nicht. Sie wollten vor allem wissen, wie ich in meiner alten Firma mit schwierigen Kunden umgegangen bin. Da konnte ich viel erzählen.
+          - speaker: Jonas
+            text: Und das Gehalt? Hast du danach gefragt?
+          - speaker: Nina
+            text: Ja, ganz am Ende. Es ist ein bisschen weniger als jetzt. Aber dafür muss ich nicht mehr jeden Tag eine Stunde mit dem Auto fahren. Die Firma ist nur zehn Minuten von meiner Wohnung entfernt.
+          - speaker: Jonas
+            text: Das ist doch viel wert. Wann weißt du, ob du die Stelle bekommst?
+          - speaker: Nina
+            text: Sie wollen sich bis Ende nächster Woche melden. Bis dahin muss ich einfach warten. Und du? Du wolltest doch gestern zum Arzt.
+          - speaker: Jonas
+            text: Ja, wegen meines Knies. Seit dem Fußballspiel am Sonntag tut es mir weh, besonders auf der Treppe.
+          - speaker: Nina
+            text: Oh nein. Und was hat der Arzt gesagt?
+          - speaker: Jonas
+            text: Zum Glück ist nichts gebrochen. Es ist nur eine Zerrung. Ich soll das Knie kühlen und mich zwei Wochen schonen.
+          - speaker: Nina
+            text: Dann musst du jetzt zu Hause bleiben, oder?
+          - speaker: Jonas
+            text: Nein, krankgeschrieben hat er mich nicht. Im Büro sitze ich ja den ganzen Tag. Aber Fußball ist erst mal verboten.
+          - speaker: Nina
+            text: Das ist bestimmt schwer für dich.
+          - speaker: Jonas
+            text: Sehr! Am Samstag haben wir ein wichtiges Spiel. Ich gehe trotzdem hin und feuere die anderen an.
+          - speaker: Nina
+            text: Soll ich mitkommen? Ich habe am Samstag Zeit.
+          - speaker: Jonas
+            text: Gern! Das Spiel beginnt um drei. Wir treffen uns um halb drei am Sportplatz.
+          - speaker: Nina
+            text: Abgemacht!
+    items:
+      - id: i1
+        type: richtig-falsch
+        prompt: Nina war vor dem Vorstellungsgespräch sehr aufgeregt.
+        answer: true
+        explanation:
+          en: "She was *so nervös, dass ich in der Nacht kaum geschlafen habe*."
+          fa: "او *so nervös, dass ich in der Nacht kaum geschlafen habe* بود؛ یعنی آن‌قدر مضطرب بود که شب تقریباً نخوابید."
+          de: "Sie war *so nervös, dass ich in der Nacht kaum geschlafen habe*."
+      - id: i2
+        type: richtig-falsch
+        prompt: Nina hat nur mit dem Chef der Abteilung gesprochen.
+        answer: false
+        explanation:
+          en: "*Es waren drei Leute da*: the head of department, a woman from human resources and a future colleague."
+          fa: "*Es waren drei Leute da*؛ یعنی سه نفر بودند: رئیس بخش، خانمی از امور کارکنان و یک همکار آینده."
+          de: "*Es waren drei Leute da*: der Chef, eine Frau aus der Personalabteilung und eine Kollegin."
+      - id: i3
+        type: richtig-falsch
+        prompt: Man hat Nina nach ihren Schwächen gefragt.
+        answer: false
+        explanation:
+          en: "*Nein, gar nicht*: they asked how she dealt with difficult customers."
+          fa: "*Nein, gar nicht*؛ آن‌ها پرسیدند که با مشتریان دشوار چگونه رفتار می‌کرده است."
+          de: "*Nein, gar nicht.* Sie wollten wissen, wie sie mit schwierigen Kunden umgegangen ist."
+      - id: i4
+        type: richtig-falsch
+        prompt: In der neuen Firma hätte Nina einen kürzeren Weg zur Arbeit.
+        answer: true
+        explanation:
+          en: "Now she drives an hour; the new firm is *nur zehn Minuten von meiner Wohnung entfernt*."
+          fa: "او الان یک ساعت رانندگی می‌کند؛ شرکت تازه *nur zehn Minuten von meiner Wohnung entfernt* است."
+          de: "Jetzt fährt sie eine Stunde. Die neue Firma ist *nur zehn Minuten von meiner Wohnung entfernt*."
+      - id: i5
+        type: richtig-falsch
+        prompt: Nina weiß schon, dass sie die Stelle bekommt.
+        answer: false
+        explanation:
+          en: "*Sie wollen sich bis Ende nächster Woche melden*: she has to wait for their answer."
+          fa: "*Sie wollen sich bis Ende nächster Woche melden*؛ یعنی باید منتظر پاسخ آن‌ها بماند."
+          de: "*Sie wollen sich bis Ende nächster Woche melden.* Sie muss noch warten."
+      - id: i6
+        type: richtig-falsch
+        prompt: Jonas hat sich beim Fußball am Knie verletzt.
+        answer: true
+        explanation:
+          en: "His knee has hurt *seit dem Fußballspiel am Sonntag*; the doctor found a strain (*Zerrung*)."
+          fa: "زانویش *seit dem Fußballspiel am Sonntag*، یعنی از مسابقهٔ فوتبال یکشنبه، درد می‌کند؛ پزشک گفت کشیدگی (*Zerrung*) است."
+          de: "Das Knie tut *seit dem Fußballspiel am Sonntag* weh. Der Arzt sagt: eine *Zerrung*."
+      - id: i7
+        type: richtig-falsch
+        prompt: Der Arzt hat Jonas für zwei Wochen krankgeschrieben.
+        answer: false
+        explanation:
+          en: "*Krankgeschrieben hat er mich nicht*: he works at a desk; he should only rest his knee and not play football."
+          fa: "*Krankgeschrieben hat er mich nicht*؛ یعنی پزشک برایش مرخصی استعلاجی ننوشت، چون پشت میز کار می‌کند."
+          de: "*Krankgeschrieben hat er mich nicht.* Im Büro sitzt er ja. Nur Fußball ist verboten."
+
+  # Teil 4: one radio discussion of a moderator and two guests, heard twice; who says what?
+  - texts:
+      - id: a
+        title: Krank zur Arbeit?
+        speakers:
+          - { name: Moderatorin, voice: eva-k }
+          - { name: Herr Albers, voice: thorsten }
+          - { name: Frau Yilmaz, voice: kerstin }
+        lines:
+          - speaker: Moderatorin
+            text: Guten Abend und willkommen zu unserer Sendung. Heute geht es um eine Frage, die fast jeden betrifft. Soll man krank zur Arbeit gehen? Bei mir im Studio sind Herr Albers, Hausarzt in Hannover, und Frau Yilmaz. Sie leitet die Personalabteilung einer Supermarktkette.
+          - speaker: Moderatorin
+            text: Herr Albers, sehen Sie in Ihrer Praxis oft Patienten, die trotz Krankheit arbeiten?
+          - speaker: Herr Albers
+            text: Leider sehr oft. Viele kommen erst zu mir, wenn sie schon eine Woche mit Fieber im Büro gesessen haben. Sie wollen nicht, dass die Kollegen zu viel Arbeit haben. Aber damit hilft man niemandem. Man steckt die anderen an, und am Ende sind drei Leute krank statt einer.
+          - speaker: Moderatorin
+            text: Frau Yilmaz, wie sehen Sie das als Arbeitgeberin?
+          - speaker: Frau Yilmaz
+            text: Ich gebe Herrn Albers recht. Wer krank ist, gehört ins Bett. Bei uns im Supermarkt haben die Mitarbeiter den ganzen Tag Kontakt mit Kunden, und da gibt man eine Erkältung sehr schnell weiter. Ich sage meinen Teamleitern immer, dass sie kranke Leute nach Hause schicken sollen.
+          - speaker: Moderatorin
+            text: Aber ist das so einfach? Viele Menschen haben das Gefühl, dass sie ihren Arbeitsplatz verlieren könnten, wenn sie oft fehlen.
+          - speaker: Frau Yilmaz
+            text: Ja, das ist ein echtes Problem. Deshalb müssen die Chefs ein gutes Vorbild sein. Wenn die Chefin selbst mit Husten zur Arbeit kommt, denken alle, dass man das so machen muss.
+          - speaker: Herr Albers
+            text: Und noch etwas anderes. Viele Menschen denken, dass eine Grippe nach drei Tagen vorbei ist. Wer aber zu früh wieder anfängt, wird oft ein zweites Mal krank und fehlt dann am Ende viel länger.
+          - speaker: Moderatorin
+            text: Wie ist es mit dem Homeoffice? Man könnte ja sagen, mit einer leichten Erkältung kann ich auch von zu Hause arbeiten.
+          - speaker: Frau Yilmaz
+            text: Bei einer leichten Erkältung finde ich das in Ordnung, wenn der Mitarbeiter es selbst möchte. Aber das geht natürlich nur in der Verwaltung. An der Kasse kann niemand von zu Hause arbeiten.
+          - speaker: Herr Albers
+            text: Da bin ich vorsichtiger. Auch zu Hause braucht der Körper Ruhe. Wer krank ist, soll sich erholen und nicht am Laptop E-Mails beantworten.
+          - speaker: Moderatorin
+            text: Wir haben auch Nachrichten von unseren Hörern bekommen. Eine Hörerin schreibt, dass sie sich nicht traut, ihren Chef anzurufen und sich krankzumelden.
+          - speaker: Frau Yilmaz
+            text: Das finde ich traurig. Krank sein ist doch nichts, wofür man sich schämen muss. Bei uns reicht ein kurzer Anruf, und niemand muss erklären, welche Krankheit er genau hat.
+          - speaker: Herr Albers
+            text: Ich kann Ihrer Hörerin nur sagen, ihre Gesundheit ist wichtiger. Kein Arbeitgeber hat etwas davon, wenn sich jemand krank zur Arbeit schleppt.
+          - speaker: Moderatorin
+            text: Vielen Dank Ihnen beiden für das Gespräch.
+    items:
+      - id: i1
+        type: who-says
+        prompt: Wer krank arbeitet, steckt oft mehrere Kollegen an.
+        answer: Herr Albers
+        explanation:
+          en: "The doctor: *Man steckt die anderen an, und am Ende sind drei Leute krank statt einer.*"
+          fa: "پزشک می‌گوید: *Man steckt die anderen an, und am Ende sind drei Leute krank statt einer.*"
+          de: "Herr Albers sagt: *Man steckt die anderen an, und am Ende sind drei Leute krank statt einer.*"
+      - id: i2
+        type: who-says
+        prompt: Wer mit Kunden arbeitet, gibt eine Erkältung schnell weiter.
+        answer: Frau Yilmaz
+        explanation:
+          en: "She speaks of the supermarket: *da gibt man eine Erkältung sehr schnell weiter*."
+          fa: "او دربارهٔ سوپرمارکت می‌گوید: *da gibt man eine Erkältung sehr schnell weiter*."
+          de: "Frau Yilmaz über den Supermarkt: *Da gibt man eine Erkältung sehr schnell weiter.*"
+      - id: i3
+        type: who-says
+        prompt: Chefs sollen ein gutes Beispiel geben.
+        answer: Frau Yilmaz
+        explanation:
+          en: "*Deshalb müssen die Chefs ein gutes Vorbild sein*: if the boss works with a cough, everyone does."
+          fa: "*Deshalb müssen die Chefs ein gutes Vorbild sein*؛ یعنی رئیس‌ها باید الگوی خوبی باشند."
+          de: "Frau Yilmaz sagt: *Deshalb müssen die Chefs ein gutes Vorbild sein.*"
+      - id: i4
+        type: who-says
+        prompt: Wer nach einer Grippe zu früh wieder arbeitet, wird oft noch einmal krank.
+        answer: Herr Albers
+        explanation:
+          en: "*Wer aber zu früh wieder anfängt, wird oft ein zweites Mal krank.*"
+          fa: "پزشک می‌گوید: *Wer aber zu früh wieder anfängt, wird oft ein zweites Mal krank.*"
+          de: "Herr Albers: *Wer aber zu früh wieder anfängt, wird oft ein zweites Mal krank.*"
+      - id: i5
+        type: who-says
+        prompt: Mit einer leichten Erkältung kann man von zu Hause arbeiten, wenn man das möchte.
+        answer: Frau Yilmaz
+        explanation:
+          en: "*Bei einer leichten Erkältung finde ich das in Ordnung, wenn der Mitarbeiter es selbst möchte.*"
+          fa: "او می‌گوید: *Bei einer leichten Erkältung finde ich das in Ordnung, wenn der Mitarbeiter es selbst möchte.*"
+          de: "Frau Yilmaz: *Bei einer leichten Erkältung finde ich das in Ordnung, wenn der Mitarbeiter es selbst möchte.*"
+      - id: i6
+        type: who-says
+        prompt: Auch im Homeoffice soll man sich bei Krankheit ausruhen.
+        answer: Herr Albers
+        explanation:
+          en: "*Auch zu Hause braucht der Körper Ruhe*: a sick person should rest, not answer e-mails."
+          fa: "*Auch zu Hause braucht der Körper Ruhe*؛ یعنی بیمار باید استراحت کند، نه این‌که به ایمیل‌ها پاسخ دهد."
+          de: "Herr Albers: *Auch zu Hause braucht der Körper Ruhe.*"
+      - id: i7
+        type: who-says
+        prompt: Eine Hörerin hat Angst, sich bei ihrem Chef krankzumelden.
+        answer: Moderatorin
+        explanation:
+          en: "The presenter reads the message: *Eine Hörerin schreibt, dass sie sich nicht traut, ihren Chef anzurufen.*"
+          fa: "مجری پیام را می‌خواند: *Eine Hörerin schreibt, dass sie sich nicht traut, ihren Chef anzurufen.*"
+          de: "Die Moderatorin liest vor: *Eine Hörerin schreibt, dass sie sich nicht traut, ihren Chef anzurufen.*"
+      - id: i8
+        type: who-says
+        prompt: Man muss dem Arbeitgeber nicht sagen, was für eine Krankheit man hat.
+        answer: Frau Yilmaz
+        explanation:
+          en: "*Niemand muss erklären, welche Krankheit er genau hat*: a short call is enough."
+          fa: "*Niemand muss erklären, welche Krankheit er genau hat*؛ یک تماس کوتاه کافی است."
+          de: "Frau Yilmaz: *Niemand muss erklären, welche Krankheit er genau hat.*"
+
+# Schreiben, Aufgabe 1 to 3, and Sprechen, Teil 1 to 3: each a task in the format of its part.
+# An AI assistant grades them; they have no key and no review.
+schreiben:
+  - situation: >-
+      Sie hatten letzte Woche einen Unfall mit dem Fahrrad und mussten drei Tage im Krankenhaus bleiben.
+      Deshalb konnten Sie nicht zur Geburtstagsfeier Ihrer Freundin Carla kommen. Carla weiß noch nicht, warum.
+    points:
+      - "Beschreiben Sie: Was ist passiert?"
+      - "Begründen Sie: Warum haben Sie sich nicht früher gemeldet?"
+      - Machen Sie einen Vorschlag für ein Treffen.
+  - situation: >-
+      Sie haben im Fernsehen eine Diskussionssendung zum Thema „Bis siebzig arbeiten?“ gesehen.
+      Im Online-Gästebuch der Sendung lesen Sie diese Meinung:
+    opinion:
+      author: Bernd
+      text: >-
+        Ich bin zweiundsechzig und arbeite als Dachdecker. Mein Rücken tut jeden Tag weh, und ich zähle die
+        Tage bis zur Rente. Wer verlangt, dass wir bis siebzig arbeiten, hat nie mit seinen Händen gearbeitet.
+  - situation: >-
+      Sie haben nächsten Dienstag um zehn Uhr ein Vorstellungsgespräch bei der Firma Kessler. Ihr
+      Ansprechpartner ist Herr Petersen. Sie können an diesem Tag nicht kommen. Schreiben Sie Herrn
+      Petersen: Entschuldigen Sie sich höflich und bitten Sie um einen neuen Termin.
+
+sprechen:
+  - situation: >-
+      Ihr Kollege Markus hatte eine Operation am Bein und liegt seit einer Woche im Krankenhaus.
+      Sie möchten ihn zusammen mit Ihrer Kollegin oder Ihrem Kollegen besuchen.
+    points: [Wann besuchen?, Wie hinkommen?, Was mitbringen?, Wer kommt noch mit?]
+  - topic: Ein Leben lang im selben Beruf arbeiten?
+  - topic: "Bei einer Erkältung: Hausmittel oder Medikamente?"
+
+review:
+  - reviewer: an independent AI agent
+    date: 2026-11-28
+    questions:
+      lesen-1/i1: 7d22ef42
+      lesen-1/i2: bf3a7c24
+      lesen-1/i3: bf79c1e5
+      lesen-1/i4: c5e76d23
+      lesen-1/i5: d310065c
+      lesen-1/i6: d1a86db2
+      lesen-2/i1: 78e4c19e
+      lesen-2/i2: 5f692ff4
+      lesen-2/i3: e5a86904
+      lesen-2/i4: 7f135eaa
+      lesen-2/i5: dae3614a
+      lesen-2/i6: 223332bf
+      lesen-3/i1: 82775bd2
+      lesen-3/i2: c199f241
+      lesen-3/i3: 19ed9093
+      lesen-3/i4: cc462e40
+      lesen-3/i5: 2a2fdc14
+      lesen-3/i6: 85a96d68
+      lesen-3/i7: 0c2756a4
+      lesen-4/i1: 52a2ab83
+      lesen-4/i2: 772459dd
+      lesen-4/i3: 159984c9
+      lesen-4/i4: 01007aad
+      lesen-4/i5: 1298f32c
+      lesen-4/i6: ef30f00f
+      lesen-4/i7: 4d03924c
+      lesen-5/i1: d42c9d35
+      lesen-5/i2: 2d12c2c1
+      lesen-5/i3: a84fd1ca
+      lesen-5/i4: 53532a72
+      hoeren-1/i1: 21d270a7
+      hoeren-1/i2: 93460f2c
+      hoeren-1/i3: 7f742b31
+      hoeren-1/i4: 3c98b87d
+      hoeren-1/i5: a69e1a1e
+      hoeren-1/i6: d5260acf
+      hoeren-1/i7: 21abf417
+      hoeren-1/i8: a3ac34f6
+      hoeren-1/i9: ecbcd228
+      hoeren-1/i10: 85433d7d
+      hoeren-2/i1: 7a9d139b
+      hoeren-2/i2: ef33ff00
+      hoeren-2/i3: 7c035b3e
+      hoeren-2/i4: af38be42
+      hoeren-2/i5: 7c89337c
+      hoeren-3/i1: eac61571
+      hoeren-3/i2: 6b2f4139
+      hoeren-3/i3: 9830e92b
+      hoeren-3/i4: 618c9f42
+      hoeren-3/i5: 69ad8a6a
+      hoeren-3/i6: 9097c0f3
+      hoeren-3/i7: 5eb5f1af
+      hoeren-4/i1: c467113c
+      hoeren-4/i2: 626d3b61
+      hoeren-4/i3: 546e606b
+      hoeren-4/i4: "03491e54"
+      hoeren-4/i5: 18a17e32
+      hoeren-4/i6: 711aa74e
+      hoeren-4/i7: 99382c11
+      hoeren-4/i8: 1cc0c1de

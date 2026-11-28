@@ -1,39 +1,559 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-building
 kind: vocabulary
 level: B1
 chapter: b1-words-home-food
 order: 1
-status: coming-soon
+status: published
 title:
   en: "The building"
   fa: "ساختمان"
   de: "Das Gebäude"
+attemptSize: 15
 words:
   - word: Gebäude
+    class: noun
+    article: das
+    plural: Gebäude
+    level: B1
+    meaning:
+      en: building
+      fa: ساختمان، بنا
+    definition: ein großes Haus, zum Beispiel eine Schule, ein Krankenhaus oder ein Haus mit Büros
+    example:
+      de: Das Gebäude hat zwölf Stockwerke.
+      en: The building has twelve storeys.
+      fa: این ساختمان دوازده طبقه دارد.
+    alsoAccepted: [der Bau]
+
   - word: Dach
+    class: noun
+    article: das
+    plural: Dächer
+    level: B1
+    meaning:
+      en: roof
+      fa: بام، پشت‌بام
+    definition: der oberste Teil von einem Haus; es schützt vor Regen und Schnee
+    example:
+      de: Im Winter liegt oft Schnee auf dem Dach.
+      en: In winter there is often snow on the roof.
+      fa: زمستان‌ها اغلب روی بام برف نشسته است.
+
+  # "Wand" is the wall of a room, "Mauer" a wall of stone outside; neither is offered as a wrong meaning of the other.
   - word: Wand
+    class: noun
+    article: die
+    plural: Wände
+    level: B1
+    meaning:
+      en: wall (of a room)
+      fa: دیوار (اتاق)
+    definition: eine Seite von einem Zimmer; man kann Bilder oder Regale daran hängen
+    example:
+      de: An der Wand hängt ein großes Foto von meinen Eltern.
+      en: A big photo of my parents hangs on the wall.
+      fa: عکس بزرگی از پدر و مادرم به دیوار آویزان است.
+    tooCloseTo: [Mauer]
+
   - word: Mauer
+    class: noun
+    article: die
+    plural: Mauern
+    level: B1
+    meaning:
+      en: wall (outside, of stone or brick)
+      fa: دیوار (بیرونی، از سنگ یا آجر)
+    definition: eine feste Wand aus Steinen, oft draußen um einen Garten, einen Hof oder eine alte Stadt
+    example:
+      de: Um den Garten steht eine alte Mauer.
+      en: There is an old wall around the garden.
+      fa: دور باغ دیواری قدیمی کشیده‌اند.
+    tooCloseTo: [Wand]
+
   - word: Boden
+    class: noun
+    article: der
+    plural: Böden
+    level: B1
+    meaning:
+      en: floor (that you stand on); ground
+      fa: کف (اتاق)؛ زمین
+    definition: die Fläche unten in einem Zimmer, auf der man steht; auch die Erde draußen
+    example:
+      de: Die Kinder sitzen auf dem Boden und spielen.
+      en: The children are sitting on the floor, playing.
+      fa: بچه‌ها روی زمین نشسته‌اند و بازی می‌کنند.
+    alsoAccepted: [der Fußboden]
+
   - word: Decke
+    class: noun
+    article: die
+    plural: Decken
+    level: B1
+    meaning:
+      en: ceiling; blanket
+      fa: سقف (اتاق)؛ پتو
+    definition: die Fläche oben in einem Zimmer; auch ein großes, warmes Stück Stoff für das Bett oder das Sofa
+    example:
+      de: Die Decke in unserem Wohnzimmer ist sehr hoch.
+      en: The ceiling in our living room is very high.
+      fa: سقف اتاق نشیمن ما خیلی بلند است.
+
+  # "Flur", "Gang" and "Korridor" all name a corridor; each is right when another is asked for.
   - word: Flur
+    class: noun
+    article: der
+    plural: Flure
+    level: B1
+    meaning:
+      en: hall, hallway
+      fa: راهرو (ورودی خانه)
+    definition: der Raum direkt hinter der Wohnungstür, von dem man in die anderen Zimmer kommt
+    example:
+      de: Die Schuhe bleiben bitte im Flur.
+      en: Please leave your shoes in the hall.
+      fa: لطفاً کفش‌ها را در راهرو بگذارید.
+    alsoAccepted: [der Gang, der Korridor, die Diele]
+    tooCloseTo: [Gang, Korridor]
+
   - word: Gang
+    class: noun
+    article: der
+    plural: Gänge
+    level: B1
+    meaning:
+      en: passage, corridor; aisle
+      fa: راهرو، دالان
+    definition: ein langer, schmaler Weg in einem Gebäude oder zwischen den Regalen im Supermarkt
+    example:
+      de: Die Toiletten sind am Ende des Gangs links.
+      en: The toilets are on the left at the end of the corridor.
+      fa: دستشویی‌ها ته راهرو، سمت چپ است.
+    alsoAccepted: [der Flur, der Korridor]
+    tooCloseTo: [Flur, Korridor]
+
   - word: Korridor
+    class: noun
+    article: der
+    plural: Korridore
+    level: B1
+    meaning:
+      en: corridor
+      fa: کریدور، راهروی دراز
+    definition: ein langer Raum in einem großen Haus, zum Beispiel in einem Hotel, an dem viele Zimmer liegen
+    example:
+      de: Im Korridor des Hotels liegt ein roter Teppich.
+      en: There is a red carpet in the hotel corridor.
+      fa: در راهروی هتل فرش قرمزی پهن است.
+    alsoAccepted: [der Gang, der Flur]
+    tooCloseTo: [Flur, Gang]
+
   - word: Treppenhaus
+    class: noun
+    article: das
+    plural: Treppenhäuser
+    level: B1
+    meaning:
+      en: stairwell
+      fa: راه‌پله (فضای پله‌های ساختمان)
+    definition: der Teil von einem Haus mit den Stufen, die zu allen Stockwerken führen
+    example:
+      de: Im Treppenhaus ist das Licht schon wieder kaputt.
+      en: The light in the stairwell is broken again.
+      fa: چراغ راه‌پله باز هم خراب شده است.
+    alsoAccepted: [das Stiegenhaus]
+
   - word: Lift
+    class: noun
+    article: der
+    plural: Lifte
+    level: B1
+    meaning:
+      en: lift, elevator
+      fa: آسانسور
+    definition: eine kleine Kabine, die Menschen in einem Haus nach oben und nach unten bringt
+    example:
+      de: Der Lift ist leider kaputt, wir müssen die Treppe nehmen.
+      en: Unfortunately the lift is out of order; we have to take the stairs.
+      fa: متأسفانه آسانسور خراب است و باید از پله‌ها برویم.
+    alsoAccepted: [der Aufzug, der Fahrstuhl]
+
   - word: Etage
+    class: noun
+    article: die
+    plural: Etagen
+    level: B1
+    meaning:
+      en: floor, storey (level of a building)
+      fa: طبقه (ساختمان)
+    definition: alle Räume von einem Haus, die auf der gleichen Höhe liegen
+    example:
+      de: Wir wohnen in der vierten Etage, ganz oben.
+      en: We live on the fourth floor, right at the top.
+      fa: ما در طبقهٔ چهارم زندگی می‌کنیم، بالای بالا.
+    alsoAccepted: [der Stock, das Stockwerk, das Geschoss]
+
+  # EG, OG and UG are the short forms on signs and in flat adverts; the voice reads them out in full.
   - word: EG
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: ground floor (short form)
+      fa: طبقهٔ همکف (کوتاه‌شده)
+    definition: kurz für das Stockwerk, das auf der Höhe der Straße liegt
+    example:
+      de: Die Rezeption ist im EG, gleich links.
+      en: Reception is on the ground floor, just on the left.
+      fa: پذیرش در طبقهٔ همکف است، همین سمت چپ.
+    alsoAccepted: [das Erdgeschoss, das Parterre]
+
   - word: OG
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: upper floor (short form)
+      fa: طبقهٔ بالا (کوتاه‌شده)
+    definition: kurz für ein Stockwerk über dem Stockwerk auf der Höhe der Straße
+    example:
+      de: Die Arztpraxis ist im zweiten OG.
+      en: The doctor's surgery is on the second floor.
+      fa: مطب در طبقهٔ دوم است.
+    alsoAccepted: [das Obergeschoss]
+
   - word: UG
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: basement level (short form)
+      fa: طبقهٔ زیرزمین (کوتاه‌شده)
+    definition: kurz für ein Stockwerk unter der Erde
+    example:
+      de: Die Garage ist im UG.
+      en: The garage is on the basement level.
+      fa: پارکینگ در طبقهٔ زیرزمین است.
+    alsoAccepted: [das Untergeschoss, das KG, das Kellergeschoss]
+
   - word: Terrasse
+    class: noun
+    article: die
+    plural: Terrassen
+    level: B1
+    meaning:
+      en: terrace, patio
+      fa: تراس
+    definition: ein Platz direkt am Haus, draußen, mit einem festen Boden, wo man sitzen und essen kann
+    example:
+      de: Bei schönem Wetter frühstücken wir auf der Terrasse.
+      en: In nice weather we have breakfast on the terrace.
+      fa: در هوای خوب روی تراس صبحانه می‌خوریم.
+
   - word: Hof
+    class: noun
+    article: der
+    plural: Höfe
+    level: B1
+    meaning:
+      en: courtyard, yard; farm
+      fa: حیاط؛ مزرعه
+    definition: ein Platz ohne Dach hinter oder zwischen Häusern; auch ein Bauernhaus mit Feldern und Tieren
+    example:
+      de: Unsere Fahrräder stehen im Hof.
+      en: Our bikes are in the courtyard.
+      fa: دوچرخه‌هایمان در حیاط است.
+
   - word: Grundstück
+    class: noun
+    article: das
+    plural: Grundstücke
+    level: B1
+    meaning:
+      en: plot (of land), property
+      fa: قطعه‌زمین، ملک
+    definition: ein Stück Land, das einer Person gehört, oft mit einem Haus darauf
+    example:
+      de: Sie haben ein Grundstück am Stadtrand gekauft.
+      en: They have bought a plot of land on the edge of town.
+      fa: آن‌ها در حاشیهٔ شهر قطعه‌زمینی خریده‌اند.
+
   - word: Klingel
+    class: noun
+    article: die
+    plural: Klingeln
+    level: B1
+    meaning:
+      en: (door)bell
+      fa: زنگ (در)
+    definition: der Knopf an der Haustür; wenn man darauf drückt, hört man drinnen einen Ton
+    example:
+      de: Die Klingel geht nicht, bitte klopf einfach.
+      en: The bell isn't working; just knock.
+      fa: زنگ کار نمی‌کند، لطفاً در بزن.
+    alsoAccepted: [die Türklingel, der Klingelknopf]
+
   - word: klingeln
+    class: verb
+    level: B1
+    meaning:
+      en: to ring (a bell), to ring the doorbell
+      fa: زنگ زدن (زنگ در)، زنگ خوردن
+    definition: auf den Knopf an der Tür drücken, damit jemand aufmacht; auch einen Ton machen wie ein Telefon oder ein Wecker
+    example:
+      de: Es hat geklingelt. Machst du bitte auf?
+      en: Someone has rung the bell. Will you get the door, please?
+      fa: زنگ در را زدند. لطفاً در را باز می‌کنی؟
+    alsoAccepted: [läuten]
+
   - word: klopfen
+    class: verb
+    level: B1
+    meaning:
+      en: to knock
+      fa: در زدن، ضربه زدن
+    definition: mit der Hand ein paar Mal leicht gegen eine Tür schlagen
+    example:
+      de: Bitte klopfen Sie, bevor Sie hereinkommen.
+      en: Please knock before you come in.
+      fa: لطفاً پیش از وارد شدن در بزنید.
+    alsoAccepted: [anklopfen]
+
   - word: Briefkasten
+    class: noun
+    article: der
+    plural: Briefkästen
+    level: B1
+    meaning:
+      en: letterbox, mailbox
+      fa: صندوق پست
+    definition: ein Kasten am Haus oder an der Straße, in den Briefe kommen
+    example:
+      de: Ich schaue jeden Abend in den Briefkasten.
+      en: I check the letterbox every evening.
+      fa: هر شب صندوق پست را نگاه می‌کنم.
+
   - word: Steckdose
+    class: noun
+    article: die
+    plural: Steckdosen
+    level: B1
+    meaning:
+      en: (power) socket
+      fa: پریز (برق)
+    definition: die Stelle an der Wand, aus der der Strom für ein Gerät kommt
+    example:
+      de: Gibt es hier eine Steckdose für mein Handy?
+      en: Is there a socket here for my phone?
+      fa: اینجا پریزی برای گوشی‌ام هست؟
+
   - word: Stecker
+    class: noun
+    article: der
+    plural: Stecker
+    level: B1
+    meaning:
+      en: (electric) plug
+      fa: دوشاخه
+    definition: das Teil am Ende von einem Kabel, das man in die Wand steckt, damit ein Gerät Strom bekommt
+    example:
+      de: Zieh bitte den Stecker, bevor du das Gerät putzt.
+      en: Please pull the plug out before you clean the appliance.
+      fa: لطفاً پیش از تمیز کردن دستگاه، دوشاخه را از پریز بکش.
+    alsoAccepted: [der Netzstecker]
+
   - word: heizen
+    class: verb
+    level: B1
+    meaning:
+      en: to heat (a room, a home)
+      fa: گرم کردن (خانه یا اتاق)
+    definition: ein Zimmer oder eine Wohnung warm machen, zum Beispiel mit Gas oder Holz
+    example:
+      de: Im Winter heizen wir nur das Wohnzimmer.
+      en: In winter we only heat the living room.
+      fa: زمستان‌ها فقط اتاق نشیمن را گرم می‌کنیم.
+    alsoAccepted: [beheizen]
+
   - word: Klimaanlage
+    class: noun
+    article: die
+    plural: Klimaanlagen
+    level: B1
+    meaning:
+      en: air conditioning
+      fa: کولر، دستگاه تهویهٔ مطبوع
+    definition: ein Gerät, das die Luft in einem Raum oder einem Auto kühl macht
+    example:
+      de: Im Sommer läuft im Büro den ganzen Tag die Klimaanlage.
+      en: In summer the air conditioning runs all day in the office.
+      fa: تابستان‌ها کولر دفتر تمام روز روشن است.
+    alsoAccepted: [das Klimagerät]
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheets only: all questions, then the ones changed after the first one's
+      objections; not people)"
+    date: 2026-11-28
+    questions:
+      w0dscs3v-meaning-en: a2488955
+      w0dscs3v-meaning-fa: d4abd581
+      w0dscs3v-meaning-de: 6e27adab
+      w0dscs3v-word-en: 39fd17ac
+      w0dscs3v-word-fa: 55ad71f9
+      w0dscs3v-word-de: 45f37261
+      w0m7jv7o-meaning-en: 96bf606c
+      w0m7jv7o-meaning-fa: b73c914b
+      w0m7jv7o-meaning-de: f2ad8538
+      w0m7jv7o-word-en: c61f82fc
+      w0m7jv7o-word-fa: 10acea11
+      w0m7jv7o-word-de: 1f7447ee
+      w1fawfe2-meaning-en: 5695e5a7
+      w1fawfe2-meaning-fa: 40ab8051
+      w1fawfe2-meaning-de: a5dcbdb7
+      w1fawfe2-word-en: 9c486d0f
+      w1fawfe2-word-fa: 949a763d
+      w1fawfe2-word-de: 7281219b
+      w1i82aln-meaning-en: fff7997c
+      w1i82aln-meaning-fa: efc92525
+      w1i82aln-meaning-de: 3e65294a
+      w1i82aln-word-en: 0448f365
+      w1i82aln-word-fa: d159dc42
+      w1i82aln-word-de: ceec4a5a
+      w09u8aqb-meaning-en: e68d8b3d
+      w09u8aqb-meaning-fa: 44ef9b44
+      w09u8aqb-meaning-de: bca7b8f9
+      w09u8aqb-word-en: 4ca5f7db
+      w09u8aqb-word-fa: cec607b5
+      w09u8aqb-word-de: b698b214
+      w1o8m2n2-meaning-en: affbb718
+      w1o8m2n2-meaning-fa: b5ccc883
+      w1o8m2n2-meaning-de: b4109140
+      w1o8m2n2-word-en: 4f9d6948
+      w1o8m2n2-word-fa: eb09d19d
+      w1o8m2n2-word-de: 9cf0ba33
+      w0qagxl4-meaning-en: a26f9743
+      w0qagxl4-meaning-fa: 96bea1c9
+      w0qagxl4-meaning-de: 102191ac
+      w0qagxl4-word-en: "968e9566"
+      w0qagxl4-word-fa: 32511ee4
+      w0qagxl4-word-de: 610b1b7f
+      w0f2glju-meaning-en: ca3039af
+      w0f2glju-meaning-fa: 5acc1c11
+      w0f2glju-meaning-de: b8691b71
+      w0f2glju-word-en: 9c27aca9
+      w0f2glju-word-fa: 26941a02
+      w0f2glju-word-de: a07a85bc
+      w0qn44vr-meaning-en: 363b43f2
+      w0qn44vr-meaning-fa: 26249f36
+      w0qn44vr-meaning-de: 1d85d6e9
+      w0qn44vr-word-en: c9e0a651
+      w0qn44vr-word-fa: 38bbfe56
+      w0qn44vr-word-de: f28f6de5
+      w1yc4507-meaning-en: a9ec1478
+      w1yc4507-meaning-fa: 5cb4214b
+      w1yc4507-meaning-de: 53a42bef
+      w1yc4507-word-en: 08d07112
+      w1yc4507-word-fa: "64943576"
+      w1yc4507-word-de: c66c71ed
+      w1vy8fxr-meaning-en: 89e35a41
+      w1vy8fxr-meaning-fa: 00237b3d
+      w1vy8fxr-meaning-de: 129d0848
+      w1vy8fxr-word-en: 913a9e7a
+      w1vy8fxr-word-fa: 419f1d26
+      w1vy8fxr-word-de: cb85a8c4
+      w0qzwf6y-meaning-en: "4e711682"
+      w0qzwf6y-meaning-fa: 413af53c
+      w0qzwf6y-meaning-de: a3e50706
+      w0qzwf6y-word-en: 29bcce43
+      w0qzwf6y-word-fa: b3159e2e
+      w0qzwf6y-word-de: f5ac666d
+      w032h78k-meaning-en: 6e36955c
+      w032h78k-meaning-fa: 8694bbe4
+      w032h78k-meaning-de: f1135b9e
+      w032h78k-word-en: 2c277520
+      w032h78k-word-fa: 81449ac4
+      w032h78k-word-de: 5af19a6b
+      w0wj95sw-meaning-en: 1d5a77d5
+      w0wj95sw-meaning-fa: e5965b87
+      w0wj95sw-meaning-de: 0acbd9a3
+      w0wj95sw-word-en: 1d23b866
+      w0wj95sw-word-fa: 4172f5e1
+      w0wj95sw-word-de: 0f4b27f9
+      w0ju0q7p-meaning-en: 651ea168
+      w0ju0q7p-meaning-fa: 3fed6a6e
+      w0ju0q7p-meaning-de: f90d716c
+      w0ju0q7p-word-en: d2a08ecc
+      w0ju0q7p-word-fa: d23ce106
+      w0ju0q7p-word-de: 2dca725d
+      w1hbhea8-meaning-en: c40dfb53
+      w1hbhea8-meaning-fa: 8bb9a239
+      w1hbhea8-meaning-de: ce95949b
+      w1hbhea8-word-en: "161e5098"
+      w1hbhea8-word-fa: 30b19dee
+      w1hbhea8-word-de: bcbb6457
+      w0oqj6hd-meaning-en: 849d76cd
+      w0oqj6hd-meaning-fa: 74a453cf
+      w0oqj6hd-meaning-de: c4d7102f
+      w0oqj6hd-word-en: cfa3eb7d
+      w0oqj6hd-word-fa: "23413731"
+      w0oqj6hd-word-de: 1e1d84cf
+      w0r99qtq-meaning-en: 1b9b2ef3
+      w0r99qtq-meaning-fa: abe9116c
+      w0r99qtq-meaning-de: f461bf8c
+      w0r99qtq-word-en: c34a1ce0
+      w0r99qtq-word-fa: 3367023c
+      w0r99qtq-word-de: f685780b
+      w0v6zhaj-meaning-en: 43b0933c
+      w0v6zhaj-meaning-fa: 2fbabdf3
+      w0v6zhaj-meaning-de: 96b45031
+      w0v6zhaj-word-en: ec5ae26e
+      w0v6zhaj-word-fa: 5f60544c
+      w0v6zhaj-word-de: 364d9543
+      w1s9pe2j-meaning-en: adb2ff5b
+      w1s9pe2j-meaning-fa: 9ccab2b4
+      w1s9pe2j-meaning-de: f1517be0
+      w1s9pe2j-word-en: 58fd8fe0
+      w1s9pe2j-word-fa: bc2b0b6c
+      w1s9pe2j-word-de: 5c19ea7f
+      w000c4xb-meaning-en: a25e310d
+      w000c4xb-meaning-fa: 5442a8ed
+      w000c4xb-meaning-de: becebdae
+      w000c4xb-word-en: de55225c
+      w000c4xb-word-fa: e93c87ec
+      w000c4xb-word-de: 987f0df5
+      w1wlo09w-meaning-en: "80036826"
+      w1wlo09w-meaning-fa: c494d9be
+      w1wlo09w-meaning-de: 73917c3e
+      w1wlo09w-word-en: c8aed814
+      w1wlo09w-word-fa: 9d290923
+      w1wlo09w-word-de: 07f28089
+      w0j5am5r-meaning-en: c9584b9a
+      w0j5am5r-meaning-fa: f9144707
+      w0j5am5r-meaning-de: 1915167a
+      w0j5am5r-word-en: 3b73f95b
+      w0j5am5r-word-fa: b285e162
+      w0j5am5r-word-de: cf732ad4
+      w0rhqnzv-meaning-en: 1bd7ceab
+      w0rhqnzv-meaning-fa: 3fb1b74c
+      w0rhqnzv-meaning-de: 4540e31b
+      w0rhqnzv-word-en: 4006c6b5
+      w0rhqnzv-word-fa: b3e43d03
+      w0rhqnzv-word-de: cfee43b8
+      w16wf03f-meaning-en: cf69b771
+      w16wf03f-meaning-fa: b4cda65b
+      w16wf03f-meaning-de: 74848a90
+      w16wf03f-word-en: 181359bd
+      w16wf03f-word-fa: 0d0c7a79
+      w16wf03f-word-de: 15be563b
+      w1uvyi7l-meaning-en: c2d627d4
+      w1uvyi7l-meaning-fa: af0f7f97
+      w1uvyi7l-meaning-de: 0510fc21
+      w1uvyi7l-word-en: a4442946
+      w1uvyi7l-word-fa: 715b95ea
+      w1uvyi7l-word-de: 8f75d4d2

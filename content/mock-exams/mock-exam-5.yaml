@@ -1,8 +1,999 @@
-# Original mock exam 5, in the Goethe B1 format. Not written yet: the format is in content/README.md, "Mock exams".
+# Original mock exam 5, in the Goethe B1 format: content/README.md, "Mock exams".
+# Its themes: sport, leisure and culture; family, friends and volunteering.
+# Every text, item and task is original; the format follows the exam, not the wording of any
+# official or published set. Each line of Hören is heard in the voice of its speaker.
+# Published after a blind review (the review record at the end). A change to a text, a line or an
+# item needs a new review: content/README.md, "Review before publishing".
 id: mock-exam-5
 order: 5
-status: coming-soon
+status: published
 title:
   en: Mock exam 5
   fa: امتحان آزمایشی ۵
   de: Übungsprüfung 5
+
+lesen:
+  # Teil 1: one personal e-mail, six statements, Richtig or Falsch.
+  - texts:
+      - id: a
+        title: Du wirst es nicht glauben!
+        body: |
+          Liebe Hanna,
+
+          entschuldige, dass ich so lange nicht geschrieben habe. In den letzten Wochen hatte ich fast jeden Abend etwas vor, und du wirst nie raten, was: Ich spiele Theater! Du erinnerst dich vielleicht, dass ich in der Schule immer zu schüchtern war, um vor der Klasse ein Gedicht aufzusagen. Deshalb kann ich es selbst kaum glauben.
+
+          Angefangen hat alles im Januar. Mein Nachbar, Herr Petersen, leitet seit vielen Jahren eine Theatergruppe im Gemeindehaus. Eine Schauspielerin aus der Gruppe ist plötzlich für ein halbes Jahr nach Spanien gezogen, und Herr Petersen hat mich im Treppenhaus gefragt, ob ich nicht für sie einspringen möchte. Ich wollte sofort Nein sagen, aber dann bin ich doch zu einer Probe mitgegangen, nur zum Zuschauen, wie ich dachte.
+
+          Die Gruppe hat mich sehr herzlich aufgenommen. Die Leute sind zwischen 19 und 75 Jahre alt: eine Studentin, ein Busfahrer, zwei Rentnerinnen, eine Ärztin … Profis sind wir alle nicht, aber alle nehmen das Theater ernst. Wir proben zweimal pro Woche, dienstags und donnerstags, und vor der Premiere kommen noch drei Samstage dazu.
+
+          Meine Rolle ist zum Glück nicht sehr groß. Ich spiele die Köchin in einem alten Gasthaus und habe nur ungefähr zwanzig Sätze. Trotzdem war das Auswendiglernen am Anfang schwer für mich. Jetzt übe ich jeden Morgen in der Straßenbahn, und abends fragt mich mein Sohn Felix den Text ab. Er kennt ihn inzwischen besser als ich!
+
+          Am meisten Spaß machen mir aber nicht die Proben, sondern die Abende danach. Meistens gehen wir noch zusammen in die Pizzeria an der Ecke, und ich habe in der Gruppe zwei richtig gute Freundinnen gefunden.
+
+          Die Premiere ist am 14. Juni um 19 Uhr. Die Karten kosten nichts, aber am Ende sammeln wir Geld für die Renovierung des Gemeindehauses. Hast du Lust zu kommen? Du kannst gern bei uns übernachten, das Gästezimmer ist frei.
+
+          Liebe Grüße
+          deine Martina
+    items:
+      - id: i1
+        type: richtig-falsch
+        prompt: Martina ist schon als Schülerin gern vor anderen Leuten aufgetreten.
+        answer: false
+        explanation:
+          en: "At school she was always *zu schüchtern*, too shy, to recite a poem in front of the class."
+          fa: "او در مدرسه همیشه *zu schüchtern*، یعنی بیش از اندازه خجالتی، بود و نمی‌توانست جلوی کلاس شعری بخواند."
+          de: "Sie war in der Schule immer *zu schüchtern*, um vor der Klasse ein Gedicht aufzusagen."
+      - id: i2
+        type: richtig-falsch
+        prompt: Martina ist zur Theatergruppe gekommen, weil jemand aus der Gruppe weggezogen ist.
+        answer: true
+        explanation:
+          en: "An actress moved to Spain for half a year, so Herr Petersen asked Martina to take her place (*einspringen*)."
+          fa: "یکی از بازیگران گروه برای شش ماه به اسپانیا رفت؛ برای همین آقای *Petersen* از *Martina* خواست جای او را بگیرد (*einspringen*)."
+          de: "Eine Schauspielerin ist für ein halbes Jahr nach Spanien gezogen. Deshalb sollte Martina für sie *einspringen*."
+      - id: i3
+        type: richtig-falsch
+        prompt: Die Theatergruppe probt mehrmals in der Woche.
+        answer: true
+        explanation:
+          en: "They rehearse *zweimal pro Woche*, on Tuesdays and Thursdays."
+          fa: "گروه *zweimal pro Woche*، یعنی هفته‌ای دو بار، سه‌شنبه‌ها و پنجشنبه‌ها تمرین می‌کند."
+          de: "Die Gruppe probt *zweimal pro Woche*: dienstags und donnerstags."
+      - id: i4
+        type: richtig-falsch
+        prompt: Das Lernen des Textes war für Martina von Anfang an leicht.
+        answer: false
+        explanation:
+          en: "She writes that learning the lines by heart was hard for her *am Anfang*, at first."
+          fa: "او می‌نویسد که از بر کردن متن *am Anfang*، یعنی در آغاز، برایش دشوار بود."
+          de: "Sie schreibt: Das Auswendiglernen war *am Anfang* schwer für sie."
+      - id: i5
+        type: richtig-falsch
+        prompt: Nach den Proben geht Martina meistens direkt nach Hause.
+        answer: false
+        explanation:
+          en: "After rehearsals the group *meistens*, mostly, goes on to the pizzeria on the corner together."
+          fa: "پس از تمرین، گروه *meistens*، یعنی بیشتر وقت‌ها، با هم به پیتزافروشی سر کوچه می‌رود."
+          de: "Nach den Proben gehen sie *meistens* noch zusammen in die Pizzeria an der Ecke."
+      - id: i6
+        type: richtig-falsch
+        prompt: Für die Premiere muss man keine Eintrittskarte bezahlen.
+        answer: true
+        explanation:
+          en: "*Die Karten kosten nichts*: the tickets are free. Money is only collected at the end, for the renovation."
+          fa: "*Die Karten kosten nichts*؛ یعنی بلیت رایگان است. فقط در پایان برای نوسازی ساختمان پول جمع می‌کنند."
+          de: "*Die Karten kosten nichts.* Am Ende sammelt die Gruppe nur Geld für die Renovierung."
+
+  # Teil 2: two press texts, three questions on each, a, b or c.
+  - texts:
+      - id: a
+        title: Freiwillige retten das Freibad Lindenau
+        body: |
+          Das Freibad im Stadtteil Lindenau bleibt geöffnet, dank der Hilfe von über hundert Freiwilligen. Im vergangenen Herbst hatte die Stadt angekündigt, das alte Bad aus Kostengründen zu schließen. Vor allem das Personal für Kasse, Kiosk und Reinigung sei zu teuer, hieß es damals.
+
+          Daraufhin gründeten Anwohner einen Förderverein. „Wir wollten nicht zusehen, wie unser Bad verschwindet“, sagt die Vorsitzende Gisela Brandt, die selbst seit vierzig Jahren dort schwimmt. Der Verein schloss mit der Stadt einen Vertrag: Die Stadt bezahlt weiterhin die Bademeister und das Wasser, die Mitglieder des Vereins arbeiten ohne Lohn an der Kasse und im Kiosk.
+
+          Inzwischen hat der Verein 340 Mitglieder. Wer mitmachen will, muss sich für mindestens vier Schichten pro Saison eintragen. Besonders viele Helfer sind Rentner, aber auch Schülerinnen und Schüler machen mit. Sie bekommen dafür eine Bescheinigung, die sie ihren Bewerbungen beilegen können.
+
+          Die neue Saison beginnt am 15. Mai. Der Eintritt kostet wie im letzten Jahr drei Euro für Erwachsene, Kinder unter sechs Jahren schwimmen kostenlos. Mit dem Geld aus dem Kiosk will der Verein im nächsten Jahr einen Spielplatz neben dem Becken bauen.
+      - id: b
+        title: Ein Museumssonntag für Großeltern und Enkel
+        body: |
+          Das Stadtmuseum Bergheim hat ein neues Angebot, das sich an zwei Generationen gleichzeitig richtet: An jedem ersten Sonntag im Monat können Großeltern mit ihren Enkelkindern kostenlos an einer besonderen Führung teilnehmen. Das Thema ist „Kindheit früher und heute“.
+
+          Die Idee stammt von der Museumspädagogin Ayşe Demir. „Viele Kinder finden Museen langweilig, weil sie nur schauen und nichts anfassen dürfen“, erklärt sie. Bei ihrer Führung ist das anders: Die Kinder dürfen mit altem Spielzeug spielen, auf einer Schreibmaschine schreiben oder ein Telefon mit Wählscheibe ausprobieren. Die Großeltern erzählen dabei, wie sie selbst als Kinder gelebt haben.
+
+          Zum ersten Termin im März kamen über sechzig Besucher, viel mehr, als das Museum erwartet hatte. Einige Familien mussten sogar wieder nach Hause geschickt werden. Deshalb gibt es ab April zwei Führungen, um 11 und um 15 Uhr. Eine Anmeldung ist jetzt nötig, entweder telefonisch oder auf der Internetseite des Museums.
+
+          Auch Kinder, deren Großeltern weit weg wohnen, sollen mitmachen können. Mehrere Senioren aus dem Stadtteil haben sich bereit erklärt, als „Leih-Großeltern“ mitzukommen.
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: In dem Text geht es um …
+        options:
+          - ein Schwimmbad, das wegen fehlender Besucher schließt.
+          - eine Stadt, die ein neues Schwimmbad baut.
+          - Bürger, die ein Schwimmbad mit ihrer Arbeit retten.
+        answer: Bürger, die ein Schwimmbad mit ihrer Arbeit retten.
+        explanation:
+          en: "The city wanted to close the pool to save money; more than a hundred volunteers now keep it open."
+          fa: "شهر می‌خواست برای صرفه‌جویی استخر را ببندد، ولی اکنون بیش از صد داوطلب آن را باز نگه می‌دارند."
+          de: "Die Stadt wollte das Bad aus Kostengründen schließen. Über hundert Freiwillige halten es jetzt offen."
+      - id: i2
+        type: multiple-choice
+        prompt: Die Mitglieder des Vereins …
+        options:
+          - arbeiten ohne Lohn an der Kasse und im Kiosk.
+          - bekommen einen kleinen Lohn für ihre Arbeit.
+          - bezahlen zusammen mit der Stadt die Bademeister.
+        answer: arbeiten ohne Lohn an der Kasse und im Kiosk.
+        explanation:
+          en: "The city still pays the lifeguards; the members work *ohne Lohn*, without pay, at the till and the kiosk."
+          fa: "شهر همچنان دستمزد نجات‌غریق‌ها را می‌پردازد و اعضای انجمن *ohne Lohn*، یعنی بی‌مزد، در صندوق و دکهٔ استخر کار می‌کنند."
+          de: "Die Stadt bezahlt die Bademeister. Die Mitglieder arbeiten *ohne Lohn* an der Kasse und im Kiosk."
+      - id: i3
+        type: multiple-choice
+        prompt: Schülerinnen und Schüler, die mithelfen, …
+        options:
+          - bekommen für die ganze Saison freien Eintritt.
+          - müssen weniger Schichten machen als die Rentner.
+          - bekommen ein Papier, das ihnen bei Bewerbungen hilft.
+        answer: bekommen ein Papier, das ihnen bei Bewerbungen hilft.
+        explanation:
+          en: "They get *eine Bescheinigung*, a certificate, which they can add to their job applications."
+          fa: "آن‌ها یک گواهی (*eine Bescheinigung*) می‌گیرند که می‌توانند آن را همراه درخواست‌های کارشان بفرستند."
+          de: "Sie bekommen *eine Bescheinigung*, die sie ihren Bewerbungen beilegen können."
+      - id: i4
+        type: multiple-choice
+        prompt: In dem Text geht es um …
+        options:
+          - eine Ausstellung über die Geschichte des Telefons.
+          - ein Angebot eines Museums für Kinder und ihre Großeltern.
+          - Senioren, die im Museum als Führer arbeiten.
+        answer: ein Angebot eines Museums für Kinder und ihre Großeltern.
+        explanation:
+          en: "The city museum has a new monthly tour for grandparents together with their grandchildren."
+          fa: "موزهٔ شهر برنامهٔ تازه‌ای دارد: بازدیدی ماهانه برای پدربزرگ‌ها و مادربزرگ‌ها همراه نوه‌هایشان."
+          de: "Das Museum hat eine neue Führung für Großeltern zusammen mit ihren Enkeln."
+      - id: i5
+        type: multiple-choice
+        prompt: Bei der Führung dürfen die Kinder …
+        options:
+          - nur schauen und nichts anfassen.
+          - ihr eigenes Spielzeug mitbringen.
+          - alte Gegenstände selbst ausprobieren.
+        answer: alte Gegenstände selbst ausprobieren.
+        explanation:
+          en: "The children may play with old toys, type on a typewriter or try out a dial telephone."
+          fa: "بچه‌ها می‌توانند با اسباب‌بازی‌های قدیمی بازی کنند، با ماشین تحریر بنویسند یا تلفن شماره‌گردان را امتحان کنند."
+          de: "Die Kinder dürfen mit altem Spielzeug spielen, auf einer Schreibmaschine schreiben oder ein altes Telefon ausprobieren."
+      - id: i6
+        type: multiple-choice
+        prompt: Wer ab April an der Führung teilnehmen möchte, …
+        options:
+          - muss eine Karte an der Kasse kaufen.
+          - muss sich vorher anmelden.
+          - kann nur um elf Uhr kommen.
+        answer: muss sich vorher anmelden.
+        explanation:
+          en: "*Eine Anmeldung ist jetzt nötig*: you now have to register, by phone or on the museum's website."
+          fa: "*Eine Anmeldung ist jetzt nötig*؛ یعنی اکنون باید از پیش، تلفنی یا در وب‌سایت موزه، نام‌نویسی کرد."
+          de: "*Eine Anmeldung ist jetzt nötig*, am Telefon oder auf der Internetseite."
+
+  # Teil 3: ten advertisements, seven situations; one situation has no advertisement (0).
+  - texts:
+      - id: a
+        title: Tanzschule Rhythmus
+        body: |
+          Salsa für Anfänger: jeden Freitag von 19 bis 21 Uhr. Sie brauchen keinen Partner, bei uns wird gewechselt! Zehn Abende für 90 Euro.
+      - id: b
+        title: TSV Grünwald, Gesundheitssport
+        body: |
+          Gymnastik 60 plus: ruhige Bewegung für Rücken und Gelenke, in kleinen Gruppen mit höchstens zwölf Personen. Dienstag und Donnerstag um 10 Uhr in der Turnhalle der Grundschule. Die erste Stunde ist kostenlos.
+      - id: c
+        title: Ferienwerk der Stadt
+        body: |
+          Für unsere Kinderwanderungen an Samstagen suchen wir freiwillige Begleiterinnen und Begleiter ab 18 Jahren. Sie bekommen eine kurze Schulung, und wir bezahlen Ihre Fahrtkosten.
+      - id: d
+        title: Puppenbühne Kasper & Co.
+        body: |
+          Jeden Sonntag um 15 Uhr: „Der kleine Drache Fridolin“, ein Stück für Kinder ab drei Jahren und ihre Eltern. Dauer: 45 Minuten. Familienkarte 15 Euro.
+      - id: e
+        title: FitPoint
+        body: |
+          Unser Studio ist rund um die Uhr geöffnet: über 100 moderne Geräte, laute Musik und Kurse wie Power-Workout und Spinning. Jetzt ohne Anmeldegebühr!
+      - id: f
+        title: Lernhilfe Nordstadt e. V.
+        body: |
+          Wir suchen Freiwillige, die Grundschulkindern bei den Hausaufgaben helfen. Montag bis Donnerstag, 14 bis 16 Uhr, im Jugendhaus Nordstadt.
+      - id: g
+        title: Stadttheater
+        body: |
+          Neu im Programm: „Mord im Nebel“, ein spannender Krimi für Jugendliche ab 16 Jahren und Erwachsene. Vorstellungen freitags und samstags um 20 Uhr.
+      - id: h
+        title: Musikschule Klangfarbe
+        body: |
+          Gitarre, Klavier, Geige: Einzel- und Gruppenunterricht für Erwachsene, auch abends bis 21 Uhr. Kein Instrument? Kein Problem: Sie können eins bei uns leihen.
+      - id: i
+        title: Familienzentrum Regenbogen
+        body: |
+          Haben Sie Kinderbücher, Puzzles oder Spiele, die nur noch im Schrank liegen? Bringen Sie sie zu uns! Wir geben sie kostenlos an Familien weiter, die wenig Geld haben.
+      - id: j
+        title: Sommerkino im Stadtpark
+        body: |
+          Im Juli und August zeigen wir jeden Mittwoch und Samstag Filme unter freiem Himmel, sobald es dunkel ist. Bringen Sie eine Decke oder einen Stuhl mit!
+    items:
+      - id: i1
+        type: which-text
+        prompt: Ihre Nachbarin ist 72 Jahre alt und möchte sich mehr bewegen. Sie trainiert nicht gern in großen Gruppen.
+        answer: b
+        explanation:
+          en: "Gentle exercise for people over 60, in small groups of at most twelve. The gym (e) is loud and not for her."
+          fa: "ورزش آرام برای افراد بالای شصت سال، در گروه‌های کوچک با حداکثر دوازده نفر. باشگاه *FitPoint* (*e*) شلوغ و پرسروصداست."
+          de: "Gymnastik 60 plus: ruhig, in kleinen Gruppen mit höchstens zwölf Personen. Das Studio (e) ist laut."
+      - id: i2
+        type: which-text
+        prompt: Ihre Kollegin möchte Klavier spielen lernen. Sie arbeitet bis 17 Uhr und hat kein Klavier zu Hause.
+        answer: h
+        explanation:
+          en: "The music school teaches adults until 9 p.m. and lends instruments."
+          fa: "این آموزشگاه موسیقی تا ساعت ۹ شب به بزرگسالان آموزش می‌دهد و ساز هم امانت می‌دهد."
+          de: "Die Musikschule hat Unterricht bis 21 Uhr und verleiht Instrumente."
+      - id: i3
+        type: which-text
+        prompt: Sie möchten am Sonntagnachmittag mit Freunden tanzen gehen.
+        answer: "0"
+        explanation:
+          en: "The only dance offer, the salsa course (a), is on Friday evenings. No advertisement fits."
+          fa: "تنها آگهی رقص، کلاس سالسا (*a*)، جمعه‌شب‌هاست. هیچ آگهی‌ای مناسب نیست."
+          de: "Der Salsakurs (a) ist nur freitags am Abend. Keine Anzeige passt."
+      - id: i4
+        type: which-text
+        prompt: Ein Freund möchte in seiner Freizeit etwas mit Kindern machen. Von Montag bis Freitag arbeitet er bis 18 Uhr.
+        answer: c
+        explanation:
+          en: "The children's hikes on Saturdays need volunteers. The homework help (f) is on weekday afternoons, while he works."
+          fa: "پیاده‌روی کودکان در روزهای شنبه به همراه داوطلب نیاز دارد. کمک در تکلیف‌های مدرسه (*f*) بعدازظهرِ روزهای کاری است که او سر کار است."
+          de: "Die Kinderwanderungen sind samstags. Die Hausaufgabenhilfe (f) ist nachmittags unter der Woche, dann arbeitet er."
+      - id: i5
+        type: which-text
+        prompt: Sie möchten mit Freunden an einem Sommerabend draußen einen Film sehen.
+        answer: j
+        explanation:
+          en: "The summer cinema in the park shows films outdoors in July and August."
+          fa: "سینمای تابستانی پارک شهر در ماه‌های ژوئیه و اوت فیلم‌ها را در فضای باز نشان می‌دهد."
+          de: "Das Sommerkino zeigt im Juli und August Filme unter freiem Himmel."
+      - id: i6
+        type: which-text
+        prompt: Sie möchten mit Ihren Kindern, drei und fünf Jahre alt, ein Theaterstück sehen.
+        answer: d
+        explanation:
+          en: "The puppet theatre plays a piece for children from three. The crime play (g) is for 16 and over."
+          fa: "نمایش عروسکی برای کودکان از سه سالگی است. نمایش جنایی (*g*) برای شانزده سال به بالاست."
+          de: "Das Puppentheater ist für Kinder ab drei Jahren. Der Krimi (g) ist erst ab 16."
+      - id: i7
+        type: which-text
+        prompt: Ihre Kinder sind groß. Sie möchten ihre alten Bücher und Spiele Familien schenken, die sie brauchen.
+        answer: i
+        explanation:
+          en: "The family centre collects children's books and games and passes them on free to families with little money."
+          fa: "مرکز خانواده کتاب‌ها و بازی‌های کودکان را جمع می‌کند و رایگان به خانواده‌های کم‌درآمد می‌دهد."
+          de: "Das Familienzentrum sammelt Bücher und Spiele und gibt sie an Familien mit wenig Geld weiter."
+
+  # Teil 4: seven comments on one question (should young people have to do a social year?); is the writer for it?
+  - texts:
+      - id: a
+        title: Jana
+        body: |
+          Ich habe nach dem Abitur ein Jahr lang in einem Kindergarten gearbeitet, freiwillig. Es war eine wunderbare Zeit, und ich weiß jetzt, dass ich Erzieherin werden möchte. Aber genau deshalb bin ich gegen eine Pflicht: Das Jahr war so gut, weil ich es selbst gewählt habe. Wer gezwungen wird, hat keine Lust, und darunter leiden am Ende die Kinder oder die alten Menschen.
+      - id: b
+        title: Murat
+        body: |
+          Viele junge Leute wissen nach der Schule überhaupt nicht, was sie wollen. Ein Jahr im Krankenhaus oder im Altenheim würde ihnen zeigen, wie andere Menschen leben, und sie würden selbstständiger werden. Außerdem fehlen in diesen Bereichen überall Leute. Ich finde, so ein Jahr sollte für alle selbstverständlich sein.
+      - id: c
+        title: Daniel
+        body: |
+          Mein Sohn hat ein Jahr beim Rettungsdienst gearbeitet, eigentlich nur, weil er keinen Studienplatz bekommen hat. Am Anfang hat er sich jeden Tag beschwert. Heute sagt er, dass es das wichtigste Jahr seines Lebens war. Manchmal muss man junge Menschen eben zu ihrem Glück zwingen. Von mir aus kann man das sofort einführen.
+      - id: d
+        title: Ingrid
+        body: |
+          Ich bin Rentnerin und mache seit Jahren beim Besuchsdienst in unserem Altenheim mit. Junge Helfer sind bei uns immer willkommen. Trotzdem: Pflege ist eine anspruchsvolle Arbeit, für die man eine Ausbildung braucht. Man kann nicht einfach jeden jungen Menschen für ein Jahr dorthin schicken und hoffen, dass es gut geht. Ich halte von dieser Idee nichts.
+      - id: e
+        title: Sophie
+        body: |
+          Ich habe gerade mein Abitur gemacht und fange im Oktober mit dem Studium an. Ein Pflichtjahr würde bedeuten, dass ich ein Jahr später fertig werde und ein Jahr später Geld verdiene. Wer helfen will, kann das schon heute freiwillig tun. Den anderen sollte man ihre eigenen Pläne lassen.
+      - id: f
+        title: Andreas
+        body: |
+          Natürlich kostet so ein Jahr Zeit. Aber unsere Gesellschaft wird immer älter, und Junge und Alte haben kaum noch Kontakt miteinander. Wenn jeder einmal ein Jahr für andere arbeitet, lernen sich die Generationen wieder kennen. Wichtig ist nur, dass die jungen Leute dafür ein ordentliches Taschengeld bekommen. Dann bin ich auf jeden Fall dafür.
+      - id: g
+        title: Petra
+        body: |
+          Ich leite einen Sportverein, und ohne Ehrenamtliche gäbe es bei uns kein Training für Kinder. Ich wünsche mir also mehr Menschen, die sich engagieren. Aber mit Zwang erreicht man das nicht. Viel besser wäre es, wenn die Schulen schon früh zeigen, wie viel Spaß es macht, anderen zu helfen. Dann kommen die Leute von selbst.
+    items:
+      - id: i1
+        type: ja-nein
+        prompt: Ist Jana für ein soziales Pflichtjahr für junge Leute?
+        answer: false
+        explanation:
+          en: "Her own year was good *weil ich es selbst gewählt habe*, so she is *gegen eine Pflicht*: against making it compulsory."
+          fa: "سال داوطلبانهٔ خودش خوب بود، *weil ich es selbst gewählt habe*؛ برای همین با اجباری شدن آن مخالف است (*gegen eine Pflicht*)."
+          de: "Ihr Jahr war gut, weil sie es selbst gewählt hat. Deshalb ist sie *gegen eine Pflicht*."
+      - id: i2
+        type: ja-nein
+        prompt: Ist Murat für ein soziales Pflichtjahr für junge Leute?
+        answer: true
+        explanation:
+          en: "He says *so ein Jahr sollte für alle selbstverständlich sein*: such a year should be normal for everyone."
+          fa: "او می‌گوید *so ein Jahr sollte für alle selbstverständlich sein*؛ یعنی چنین سالی باید برای همه امری عادی باشد."
+          de: "Er sagt: *So ein Jahr sollte für alle selbstverständlich sein.*"
+      - id: i3
+        type: ja-nein
+        prompt: Ist Daniel für ein soziales Pflichtjahr für junge Leute?
+        answer: true
+        explanation:
+          en: "*Von mir aus kann man das sofort einführen*: as far as he is concerned, it can be brought in at once."
+          fa: "*Von mir aus kann man das sofort einführen*؛ یعنی به نظر او می‌توان آن را همین حالا اجرا کرد."
+          de: "Er sagt: *Von mir aus kann man das sofort einführen.*"
+      - id: i4
+        type: ja-nein
+        prompt: Ist Ingrid für ein soziales Pflichtjahr für junge Leute?
+        answer: false
+        explanation:
+          en: "Care work needs training, she says, and *ich halte von dieser Idee nichts*: she thinks nothing of the idea."
+          fa: "به نظر او پرستاری آموزش لازم دارد. او می‌گوید *Ich halte von dieser Idee nichts*؛ یعنی این فکر را اصلاً درست نمی‌داند."
+          de: "Pflege braucht eine Ausbildung. Sie sagt: *Ich halte von dieser Idee nichts.*"
+      - id: i5
+        type: ja-nein
+        prompt: Ist Sophie für ein soziales Pflichtjahr für junge Leute?
+        answer: false
+        explanation:
+          en: "A compulsory year would delay her studies; those who want to help can already do so freely, and the others should keep their own plans."
+          fa: "سال اجباری درس او را یک سال عقب می‌اندازد. به نظر او هر که بخواهد، همین حالا هم داوطلبانه کمک می‌کند و دیگران را باید با برنامه‌های خودشان آزاد گذاشت."
+          de: "Mit einem Pflichtjahr wird sie ein Jahr später fertig. Wer helfen will, kann das schon heute freiwillig tun."
+      - id: i6
+        type: ja-nein
+        prompt: Ist Andreas für ein soziales Pflichtjahr für junge Leute?
+        answer: true
+        explanation:
+          en: "If the young people get proper pocket money, *dann bin ich auf jeden Fall dafür*: then he is all for it."
+          fa: "اگر جوان‌ها پول توجیبی مناسبی بگیرند، *dann bin ich auf jeden Fall dafür*؛ یعنی حتماً موافق است."
+          de: "Mit einem ordentlichen Taschengeld ist er *auf jeden Fall dafür*."
+      - id: i7
+        type: ja-nein
+        prompt: Ist Petra für ein soziales Pflichtjahr für junge Leute?
+        answer: false
+        explanation:
+          en: "She wants more volunteers, *aber mit Zwang erreicht man das nicht*: force will not bring them."
+          fa: "او داوطلبان بیشتری می‌خواهد، *aber mit Zwang erreicht man das nicht*؛ یعنی با اجبار نمی‌توان به این هدف رسید."
+          de: "Sie wünscht sich mehr Helfer, *aber mit Zwang erreicht man das nicht*."
+
+  # Teil 5: one set of rules, four questions, a, b or c.
+  - texts:
+      - id: a
+        title: Benutzungsordnung der Kletterhalle Steilwand
+        body: |
+          1. Anmeldung
+          Bei Ihrem ersten Besuch füllen Sie an der Kasse ein Anmeldeformular aus. Kinder und Jugendliche unter 18 Jahren brauchen dafür die Unterschrift eines Elternteils. Kinder unter 14 Jahren dürfen nur in Begleitung eines Erwachsenen klettern, der selbst sicher klettern kann.
+
+          2. Sicherheit
+          Klettern ist ein Sport mit Risiken. Wer an den hohen Wänden mit Seil klettern möchte, muss zeigen, dass er richtig sichern kann. Dafür machen Sie an Ihrem ersten Tag einen kurzen Test mit unserem Personal. Wer den Test nicht besteht, darf nur im Boulderbereich klettern. Dort sind die Wände höchstens vier Meter hoch, und man braucht kein Seil.
+
+          3. Ausrüstung
+          Kletterschuhe, Gurte und Seile können Sie an der Kasse ausleihen. Straßenschuhe sind in der Kletterhalle nicht erlaubt. Bitte tragen Sie beim Klettern keinen Schmuck und keine Uhr, weil Sie damit an den Griffen hängen bleiben können.
+
+          4. Essen und Trinken
+          Getränke in Plastikflaschen dürfen Sie mit in die Halle nehmen. Gläser und Essen bleiben bitte im Bistro im Erdgeschoss.
+
+          5. Öffnungszeiten
+          Montag bis Freitag von 10 bis 23 Uhr, Samstag und Sonntag von 9 bis 22 Uhr. An Feiertagen gelten die Zeiten vom Sonntag. Letzter Einlass ist eine Stunde vor Schluss.
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: Ein zwölfjähriges Kind …
+        options:
+          - darf allein klettern, wenn ein Elternteil unterschrieben hat.
+          - darf nur im Boulderbereich klettern.
+          - darf nur mit einem Erwachsenen klettern, der selbst klettern kann.
+        answer: darf nur mit einem Erwachsenen klettern, der selbst klettern kann.
+        explanation:
+          en: "Children under 14 may climb only with an adult who can climb safely himself or herself."
+          fa: "کودکان زیر چهارده سال فقط همراه بزرگسالی صعود می‌کنند که خودش به‌خوبی صخره‌نوردی بلد باشد."
+          de: "Kinder unter 14 dürfen nur mit einem Erwachsenen klettern, der selbst sicher klettern kann."
+      - id: i2
+        type: multiple-choice
+        prompt: Wer den Test zum Sichern nicht besteht, …
+        options:
+          - darf nur an den niedrigen Wänden ohne Seil klettern.
+          - muss an einem anderen Tag wiederkommen.
+          - muss zuerst einen Kletterkurs buchen.
+        answer: darf nur an den niedrigen Wänden ohne Seil klettern.
+        explanation:
+          en: "Without the test you may only use the bouldering area: walls of at most four metres, no rope needed."
+          fa: "کسی که در آزمون قبول نشود فقط در بخش *Boulderbereich* صعود می‌کند: دیواره‌هایی با حداکثر چهار متر ارتفاع که طناب لازم ندارند."
+          de: "Man darf nur im Boulderbereich klettern. Dort sind die Wände höchstens vier Meter hoch, und man braucht kein Seil."
+      - id: i3
+        type: multiple-choice
+        prompt: In der Kletterhalle …
+        options:
+          - darf man eine Uhr tragen, wenn sie aus Plastik ist.
+          - darf man aus einer Plastikflasche trinken.
+          - darf man mit normalen Schuhen klettern.
+        answer: darf man aus einer Plastikflasche trinken.
+        explanation:
+          en: "Drinks in plastic bottles may be taken into the hall; watches and street shoes are not allowed."
+          fa: "نوشیدنی در بطری پلاستیکی را می‌توان به سالن برد؛ ساعت مچی و کفش بیرون مجاز نیست."
+          de: "Getränke in Plastikflaschen sind in der Halle erlaubt. Uhren und Straßenschuhe sind nicht erlaubt."
+      - id: i4
+        type: multiple-choice
+        prompt: An einem Feiertag kommt man spätestens um … in die Halle.
+        options:
+          - 20 Uhr
+          - 21 Uhr
+          - 22 Uhr
+        answer: 21 Uhr
+        explanation:
+          en: "Holidays have the Sunday hours, 9 a.m. to 10 p.m., and the last entry is one hour before closing."
+          fa: "روزهای تعطیل ساعت‌های یکشنبه را دارند، از ۹ تا ۲۲، و آخرین ورود یک ساعت پیش از بسته شدن است."
+          de: "Am Feiertag gelten die Zeiten vom Sonntag, 9 bis 22 Uhr. Der letzte Einlass ist eine Stunde vor Schluss."
+
+hoeren:
+  # Teil 1: five short texts, one speaker each, heard twice; per text a statement and a question.
+  - texts:
+      - id: a
+        title: Auf der Mailbox
+        speakers: [{ name: Nina, voice: kerstin }]
+        lines:
+          - speaker: Nina
+            text: Hallo Paul, hier ist Nina. Es geht um das Konzert am Samstag.
+          - speaker: Nina
+            text: Die Band hat das Konzert leider um eine Stunde verschoben. Es fängt also erst um neun Uhr an und nicht um acht.
+          - speaker: Nina
+            text: Ich schlage vor, dass wir vorher zusammen essen gehen, dann haben wir mehr Zeit. Ich reserviere einen Tisch beim Italiener am Marktplatz, für halb sieben.
+          - speaker: Nina
+            text: Die Karten habe ich übrigens schon, du musst also nichts mitbringen. Ruf mich bitte kurz zurück, ob das für dich passt. Tschüss!
+      - id: b
+        title: Im Radio
+        speakers: [{ name: Sprecher, voice: thorsten }]
+        lines:
+          - speaker: Sprecher
+            text: Und nun ein Hinweis für alle, die am Sonntag in der Innenstadt unterwegs sind. Von neun bis vierzehn Uhr findet der Stadtlauf statt.
+          - speaker: Sprecher
+            text: Rund dreitausend Läuferinnen und Läufer starten am Rathaus. Die Ringstraße ist in dieser Zeit für Autos gesperrt.
+          - speaker: Sprecher
+            text: Zuschauer sind herzlich willkommen. Am Ziel im Stadtpark gibt es Musik und Getränke.
+          - speaker: Sprecher
+            text: Und noch eine gute Nachricht. Für jeden Läufer, der ins Ziel kommt, spendet die Stadtsparkasse zwei Euro an das Kinderkrankenhaus.
+      - id: c
+        title: Im Theater
+        speakers: [{ name: Ansage, voice: kerstin }]
+        lines:
+          - speaker: Ansage
+            text: Liebes Publikum, herzlich willkommen im Stadttheater.
+          - speaker: Ansage
+            text: Wegen einer technischen Störung beginnt die Vorstellung heute etwa zwanzig Minuten später. Bitte bleiben Sie noch im Foyer.
+          - speaker: Ansage
+            text: Die Bar ist geöffnet, und alle Besucher bekommen ein Getränk gratis.
+          - speaker: Ansage
+            text: Wir erinnern Sie außerdem daran, dass Fotos und Filmaufnahmen während der Vorstellung nicht erlaubt sind. Vielen Dank für Ihr Verständnis.
+      - id: d
+        title: Auf dem Anrufbeantworter
+        speakers: [{ name: Vater, voice: thorsten }]
+        lines:
+          - speaker: Vater
+            text: Hallo Miriam, hier ist Papa. Ich rufe wegen Omas Geburtstag an.
+          - speaker: Vater
+            text: Wir feiern ja nächsten Sonntag bei uns im Garten, und Oma wünscht sich, dass die ganze Familie kommt, auch Onkel Bernd aus Hamburg.
+          - speaker: Vater
+            text: Kannst du bitte einen Kuchen backen? Deinen Apfelkuchen mag sie am liebsten.
+          - speaker: Vater
+            text: Für das Geschenk sammeln wir Geld. Jeder gibt zwanzig Euro, und davon kaufen wir ihr ein neues Fahrrad. Das soll aber eine Überraschung sein, also sag ihr bitte nichts. Bis bald!
+      - id: e
+        title: Im Lokalradio
+        speakers: [{ name: Sprecherin, voice: kerstin }]
+        lines:
+          - speaker: Sprecherin
+            text: Sie haben ein bisschen freie Zeit und möchten etwas Sinnvolles tun? Dann kommen Sie am Donnerstag zum Informationsabend der Freiwilligenagentur.
+          - speaker: Sprecherin
+            text: Vereine und Organisationen stellen dort ihre Projekte vor, zum Beispiel die Tafel, den Besuchsdienst im Krankenhaus und die Hausaufgabenhilfe.
+          - speaker: Sprecherin
+            text: Sie müssen sich nicht sofort entscheiden. Viele Projekte kann man erst einmal einen Tag lang ausprobieren.
+          - speaker: Sprecherin
+            text: Der Abend beginnt um neunzehn Uhr in der Stadtbibliothek. Der Eintritt ist frei, und Sie müssen sich nicht anmelden.
+    items:
+      - id: i1
+        type: richtig-falsch
+        prompt: Das Konzert beginnt früher als geplant.
+        answer: false
+        explanation:
+          en: "The band has put it back by an hour: it begins *erst um neun*, not at eight."
+          fa: "گروه موسیقی کنسرت را یک ساعت عقب انداخته است: *erst um neun* شروع می‌شود، نه ساعت هشت."
+          de: "Das Konzert beginnt eine Stunde später, *erst um neun Uhr*."
+      - id: i2
+        type: multiple-choice
+        prompt: Was möchte Nina vor dem Konzert machen?
+        options:
+          - Die Karten abholen.
+          - Mit Paul essen gehen.
+          - Die Band treffen.
+        answer: Mit Paul essen gehen.
+        explanation:
+          en: "She suggests they eat together first and books a table for half past six."
+          fa: "او پیشنهاد می‌کند پیش از کنسرت با هم غذا بخورند و برای ساعت شش و نیم میز رزرو می‌کند."
+          de: "Sie möchte vorher mit Paul essen gehen und reserviert einen Tisch für halb sieben."
+      - id: i3
+        type: richtig-falsch
+        prompt: Am Sonntag ist eine Straße in der Innenstadt für Autos gesperrt.
+        answer: true
+        explanation:
+          en: "*Die Ringstraße ist in dieser Zeit für Autos gesperrt*: the ring road is closed to cars during the race."
+          fa: "*Die Ringstraße ist in dieser Zeit für Autos gesperrt*؛ یعنی در ساعت‌های مسابقه، این خیابان به روی خودروها بسته است."
+          de: "Der Sprecher sagt: *Die Ringstraße ist in dieser Zeit für Autos gesperrt.*"
+      - id: i4
+        type: multiple-choice
+        prompt: Was passiert mit dem Geld der Stadtsparkasse?
+        options:
+          - Die Läufer bekommen es als Preis.
+          - Die Stadt baut damit einen Park.
+          - Es geht an ein Krankenhaus für Kinder.
+        answer: Es geht an ein Krankenhaus für Kinder.
+        explanation:
+          en: "The savings bank gives two euros for every runner who finishes to the children's hospital."
+          fa: "بانک به ازای هر دونده‌ای که به خط پایان برسد، دو یورو به بیمارستان کودکان می‌دهد."
+          de: "Die Sparkasse spendet für jeden Läufer zwei Euro an das Kinderkrankenhaus."
+      - id: i5
+        type: richtig-falsch
+        prompt: Die Vorstellung fängt nicht pünktlich an.
+        answer: true
+        explanation:
+          en: "Because of a technical fault it begins about twenty minutes later."
+          fa: "به دلیل اشکال فنی، اجرا حدود بیست دقیقه دیرتر شروع می‌شود."
+          de: "Wegen einer technischen Störung beginnt sie etwa zwanzig Minuten später."
+      - id: i6
+        type: multiple-choice
+        prompt: Was bekommen die Besucher?
+        options:
+          - Einen Teil des Geldes zurück.
+          - Eine Karte für eine andere Vorstellung.
+          - Ein kostenloses Getränk.
+        answer: Ein kostenloses Getränk.
+        explanation:
+          en: "*Alle Besucher bekommen ein Getränk gratis*: every visitor gets a free drink."
+          fa: "*Alle Besucher bekommen ein Getränk gratis*؛ یعنی همهٔ تماشاگران یک نوشیدنی رایگان می‌گیرند."
+          de: "*Alle Besucher bekommen ein Getränk gratis.*"
+      - id: i7
+        type: richtig-falsch
+        prompt: Die Großmutter feiert ihren Geburtstag in einem Restaurant.
+        answer: false
+        explanation:
+          en: "They celebrate *bei uns im Garten*: in the parents' garden."
+          fa: "جشن *bei uns im Garten*، یعنی در باغچهٔ خانهٔ پدر و مادر، برگزار می‌شود."
+          de: "Sie feiern *bei uns im Garten*, also zu Hause."
+      - id: i8
+        type: multiple-choice
+        prompt: Was soll Miriam machen?
+        options:
+          - Einen Kuchen backen.
+          - Ein Fahrrad kaufen.
+          - Onkel Bernd abholen.
+        answer: Einen Kuchen backen.
+        explanation:
+          en: "Her father asks her to bake her apple cake, grandma's favourite. The family buys the bicycle together."
+          fa: "پدرش از او می‌خواهد کیک سیبش را بپزد که مادربزرگ از همه بیشتر دوست دارد. دوچرخه را همهٔ خانواده با هم می‌خرند."
+          de: "Der Vater fragt: *Kannst du bitte einen Kuchen backen?* Das Fahrrad kauft die ganze Familie."
+      - id: i9
+        type: richtig-falsch
+        prompt: Bei vielen Projekten kann man zuerst einen Tag lang mitmachen.
+        answer: true
+        explanation:
+          en: "*Viele Projekte kann man erst einmal einen Tag lang ausprobieren*: many projects can be tried for a day first."
+          fa: "*Viele Projekte kann man erst einmal einen Tag lang ausprobieren*؛ یعنی بسیاری از طرح‌ها را می‌توان نخست یک روز امتحان کرد."
+          de: "Die Sprecherin sagt: *Viele Projekte kann man erst einmal einen Tag lang ausprobieren.*"
+      - id: i10
+        type: multiple-choice
+        prompt: Wo findet der Informationsabend statt?
+        options:
+          - Im Krankenhaus.
+          - In der Stadtbibliothek.
+          - Im Rathaus.
+        answer: In der Stadtbibliothek.
+        explanation:
+          en: "The evening begins at seven *in der Stadtbibliothek*, the city library."
+          fa: "این نشست ساعت هفت *in der Stadtbibliothek*، یعنی در کتابخانهٔ شهر، آغاز می‌شود."
+          de: "Der Abend beginnt um neunzehn Uhr *in der Stadtbibliothek*."
+
+  # Teil 2: one talk to an audience, heard once; five questions, a, b or c.
+  - texts:
+      - id: a
+        title: Eine Führung hinter den Kulissen
+        speakers: [{ name: Frau Albers, voice: kerstin }]
+        lines:
+          - speaker: Frau Albers
+            text: Guten Abend, meine Damen und Herren, und herzlich willkommen im Stadttheater! Mein Name ist Carola Albers. Ich arbeite hier seit fünfzehn Jahren als Maskenbildnerin, und heute zeige ich Ihnen, was das Publikum normalerweise nicht sieht.
+          - speaker: Frau Albers
+            text: Unsere Führung dauert ungefähr anderthalb Stunden. Bitte bleiben Sie immer bei der Gruppe, denn hinter der Bühne gibt es viele Treppen und schwere Technik.
+          - speaker: Frau Albers
+            text: Wir beginnen hier unten in der Werkstatt. Hier bauen unsere Schreiner und Maler alles, was Sie später auf der Bühne sehen, Häuser, Bäume, sogar ein ganzes Schiff. Für ein neues Stück brauchen sie oft drei Monate.
+          - speaker: Frau Albers
+            text: Danach gehen wir in die Schneiderei. Dort nähen zwölf Leute die Kostüme. Nach der letzten Vorstellung eines Stückes heben wir die Kostüme zuerst auf. Aber einmal im Jahr verkaufen wir die alten auf unserem Theaterflohmarkt, und das Geld bekommt unsere Jugendgruppe.
+          - speaker: Frau Albers
+            text: Anschließend besuchen wir meinen eigenen Arbeitsplatz, die Maske. Dort können Sie selbst ausprobieren, wie man aus einem jungen Gesicht in wenigen Minuten ein altes macht.
+          - speaker: Frau Albers
+            text: Zum Schluss stehen wir auf der großen Bühne. Ganz nach vorne können wir heute leider nicht gehen, denn die Techniker richten dort gerade das Licht für die Premiere am Freitag ein. Bitte machen Sie deshalb auf der Bühne auch keine Fotos. Überall sonst dürfen Sie gern fotografieren.
+          - speaker: Frau Albers
+            text: Und für alle, die nach der Führung Lust auf mehr bekommen, habe ich noch einen Tipp. Mit Ihrer Eintrittskarte von heute bekommen Sie an der Theaterkasse zehn Prozent Rabatt auf alle Vorstellungen im nächsten Monat.
+          - speaker: Frau Albers
+            text: So, haben Sie noch Fragen? Nein? Dann folgen Sie mir bitte in die Werkstatt.
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: Was macht Frau Albers im Theater?
+        options:
+          - Sie spielt auf der Bühne.
+          - Sie arbeitet in der Maske.
+          - Sie leitet die Schneiderei.
+        answer: Sie arbeitet in der Maske.
+        explanation:
+          en: "She is a make-up artist (*Maskenbildnerin*), and the make-up room, *die Maske*, is her workplace."
+          fa: "او گریمور (*Maskenbildnerin*) است و اتاق گریم، *die Maske*، محل کار اوست."
+          de: "Sie ist *Maskenbildnerin*. Die Maske ist ihr Arbeitsplatz."
+      - id: i2
+        type: multiple-choice
+        prompt: In der Werkstatt …
+        options:
+          - baut man die Sachen, die man auf der Bühne sieht.
+          - nähen zwölf Leute die Kostüme.
+          - proben die Schauspieler neue Stücke.
+        answer: baut man die Sachen, die man auf der Bühne sieht.
+        explanation:
+          en: "In the workshop carpenters and painters build everything seen on stage: houses, trees, even a ship. The costumes are sewn in the *Schneiderei*."
+          fa: "در کارگاه، نجارها و نقاش‌ها هر چیزی را می‌سازند که روی صحنه دیده می‌شود: خانه، درخت و حتی یک کشتی. لباس‌ها را در *Schneiderei*، یعنی خیاط‌خانه، می‌دوزند."
+          de: "In der Werkstatt bauen Schreiner und Maler alles für die Bühne. Die Kostüme nähen die Leute in der Schneiderei."
+      - id: i3
+        type: multiple-choice
+        prompt: Was passiert mit alten Kostümen?
+        options:
+          - Sie werden auf einem Flohmarkt verkauft.
+          - Sie werden der Jugendgruppe geschenkt.
+          - Sie werden nach der letzten Vorstellung weggeworfen.
+        answer: Sie werden auf einem Flohmarkt verkauft.
+        explanation:
+          en: "Once a year the old costumes are sold at the theatre's flea market; the youth group gets the money, not the costumes."
+          fa: "سالی یک بار لباس‌های قدیمی در بازارچهٔ دست‌دوم تئاتر فروخته می‌شوند؛ گروه نوجوانان پول آن را می‌گیرد، نه خود لباس‌ها را."
+          de: "Einmal im Jahr verkauft das Theater die alten Kostüme auf dem Flohmarkt. Das Geld bekommt die Jugendgruppe."
+      - id: i4
+        type: multiple-choice
+        prompt: Warum kann die Gruppe nicht ganz nach vorne auf die Bühne gehen?
+        options:
+          - Weil die Schauspieler dort gerade proben.
+          - Weil die Bühne gerade repariert wird.
+          - Weil Techniker dort das Licht vorbereiten.
+        answer: Weil Techniker dort das Licht vorbereiten.
+        explanation:
+          en: "The technicians are setting up the lights there for Friday's premiere."
+          fa: "فنی‌کاران همین حالا آن‌جا نور را برای نخستین اجرای روز جمعه تنظیم می‌کنند."
+          de: "Die Techniker richten dort gerade das Licht für die Premiere am Freitag ein."
+      - id: i5
+        type: multiple-choice
+        prompt: Was bekommen die Teilnehmer der Führung?
+        options:
+          - Eine kostenlose Karte für die Premiere.
+          - Billigere Karten für Vorstellungen im nächsten Monat.
+          - Ein Foto mit einem Schauspieler.
+        answer: Billigere Karten für Vorstellungen im nächsten Monat.
+        explanation:
+          en: "With today's ticket they get ten per cent off all performances next month."
+          fa: "با بلیت امروز، برای همهٔ اجراهای ماه آینده ده درصد تخفیف می‌گیرند."
+          de: "Mit der Karte von heute gibt es zehn Prozent Rabatt auf alle Vorstellungen im nächsten Monat."
+
+  # Teil 3: one conversation of two people, heard once; seven statements, Richtig or Falsch.
+  - texts:
+      - id: a
+        title: Nach dem Volleyballtraining
+        speakers:
+          - { name: Lena, voice: kerstin }
+          - { name: Jakob, voice: thorsten }
+        lines:
+          - speaker: Jakob
+            text: Lena! Schön, dass du wieder da bist. Wir haben dich beim Training vermisst.
+          - speaker: Lena
+            text: Hallo Jakob! Ja, ich war drei Wochen lang fast jeden Abend bei meiner Schwester. Sie hat im März ihr zweites Kind bekommen, und ihr Mann musste gerade dann für seine Firma ins Ausland.
+          - speaker: Jakob
+            text: Oh, herzlichen Glückwunsch! Dann bist du jetzt zum zweiten Mal Tante. Ein Junge oder ein Mädchen?
+          - speaker: Lena
+            text: Ein Mädchen, Emma. Sie ist total süß, aber sie schläft nachts kaum. Meine Schwester war am Ende ihrer Kräfte. Deshalb habe ich abends gekocht und ihren großen Sohn ins Bett gebracht.
+          - speaker: Jakob
+            text: Das ist lieb von dir. Und kannst du am Samstag beim Turnier mitspielen? Uns fehlt noch eine Spielerin.
+          - speaker: Lena
+            text: Leider nicht. Ich helfe doch jeden zweiten Samstag bei der Tafel, und diesen Samstag bin ich dran.
+          - speaker: Jakob
+            text: Ach ja, stimmt. Was machst du da eigentlich genau?
+          - speaker: Lena
+            text: Morgens holen wir mit einem kleinen Bus Lebensmittel aus den Supermärkten ab, die sie nicht mehr verkaufen können. Dann sortieren wir alles, und am Nachmittag geben wir es an die Leute aus. Das Ausgeben mag ich am liebsten, weil man da mit den Menschen ins Gespräch kommt.
+          - speaker: Jakob
+            text: Das klingt nach viel Arbeit.
+          - speaker: Lena
+            text: Ist es auch. Aber das Team ist super. Und bei dir? Gibt es etwas Neues?
+          - speaker: Jakob
+            text: Ich bin gerade ziemlich im Stress. Meine Eltern sind im Juni vierzig Jahre verheiratet, und ich organisiere das Fest. Mein Bruder wohnt ja in Kanada, er kann mir also kaum helfen.
+          - speaker: Lena
+            text: Vierzig Jahre! Wie viele Gäste kommen denn?
+          - speaker: Jakob
+            text: Ungefähr fünfzig. Und genau das ist das Problem. Im Garten meiner Eltern ist dafür zu wenig Platz, und die Restaurants in der Gegend sind mir zu teuer.
+          - speaker: Lena
+            text: Hast du schon an unser Vereinsheim gedacht? Mitglieder können es am Wochenende mieten, für nur fünfzig Euro. Eine Küche gibt es da auch.
+          - speaker: Jakob
+            text: Wirklich? Das wusste ich gar nicht. Wen muss ich denn fragen?
+          - speaker: Lena
+            text: Frau Hoffmann vom Vorstand. Sie ist donnerstags immer beim Kindertraining. Ich schicke dir ihre Telefonnummer.
+          - speaker: Jakob
+            text: Das wäre super. Und wenn es klappt, bist du natürlich auch eingeladen.
+          - speaker: Lena
+            text: Sehr gern! Dann bringe ich einen Kuchen mit. Im Backen bin ich inzwischen richtig gut.
+    items:
+      - id: i1
+        type: richtig-falsch
+        prompt: Lena war in den letzten Wochen nicht beim Training, weil sie ihrer Schwester geholfen hat.
+        answer: true
+        explanation:
+          en: "For three weeks she was at her sister's almost every evening, because her sister had just had a baby."
+          fa: "او سه هفته تقریباً هر شب پیش خواهرش بود، چون خواهرش تازه بچه‌دار شده بود."
+          de: "Sie war drei Wochen fast jeden Abend bei ihrer Schwester, denn die Schwester hat ein Baby bekommen."
+      - id: i2
+        type: richtig-falsch
+        prompt: Lenas Schwester hat ihr erstes Kind bekommen.
+        answer: false
+        explanation:
+          en: "It is her *zweites Kind*, her second child; she already has a son."
+          fa: "این *zweites Kind*، یعنی فرزند دوم، اوست؛ او پسری هم دارد."
+          de: "Es ist ihr *zweites Kind*. Sie hat schon einen großen Sohn."
+      - id: i3
+        type: richtig-falsch
+        prompt: Lena kann am Samstag beim Turnier mitspielen.
+        answer: false
+        explanation:
+          en: "*Leider nicht*: this Saturday it is her turn at the food bank (*die Tafel*)."
+          fa: "*Leider nicht*؛ این شنبه نوبت کار او در بانک غذا (*die Tafel*) است."
+          de: "Sie sagt *Leider nicht*. An diesem Samstag hilft sie bei der Tafel."
+      - id: i4
+        type: richtig-falsch
+        prompt: Bei der Tafel gefällt Lena der Kontakt mit den Menschen am besten.
+        answer: true
+        explanation:
+          en: "She likes handing out the food best, *weil man da mit den Menschen ins Gespräch kommt*: because you get talking with people."
+          fa: "او پخش کردن خوراکی‌ها را از همه بیشتر دوست دارد، *weil man da mit den Menschen ins Gespräch kommt*؛ یعنی چون با مردم هم‌سخن می‌شود."
+          de: "Das Ausgeben mag sie am liebsten, *weil man da mit den Menschen ins Gespräch kommt*."
+      - id: i5
+        type: richtig-falsch
+        prompt: Jakobs Bruder hilft ihm viel bei der Organisation des Festes.
+        answer: false
+        explanation:
+          en: "His brother lives in Canada and *kann mir also kaum helfen*: can hardly help him."
+          fa: "برادرش در کانادا زندگی می‌کند و *kann mir also kaum helfen*؛ یعنی تقریباً کمکی از دستش برنمی‌آید."
+          de: "Sein Bruder wohnt in Kanada und kann ihm *kaum helfen*."
+      - id: i6
+        type: richtig-falsch
+        prompt: Jakob findet die Restaurants in der Nähe zu teuer für das Fest.
+        answer: true
+        explanation:
+          en: "He says *die Restaurants in der Gegend sind mir zu teuer*: the restaurants nearby are too expensive for him."
+          fa: "او می‌گوید *die Restaurants in der Gegend sind mir zu teuer*؛ یعنی رستوران‌های آن اطراف برایش بیش از اندازه گران‌اند."
+          de: "Er sagt: *Die Restaurants in der Gegend sind mir zu teuer.*"
+      - id: i7
+        type: richtig-falsch
+        prompt: Jakob wusste schon, dass man das Vereinsheim mieten kann.
+        answer: false
+        explanation:
+          en: "He answers *Das wusste ich gar nicht*: he did not know at all."
+          fa: "او پاسخ می‌دهد *Das wusste ich gar nicht*؛ یعنی این را اصلاً نمی‌دانست."
+          de: "Er sagt: *Das wusste ich gar nicht.*"
+
+  # Teil 4: one radio discussion of a presenter and two guests, heard twice; who says what?
+  - texts:
+      - id: a
+        title: Freizeitstress bei Kindern
+        speakers:
+          - { name: Moderatorin, voice: kerstin }
+          - { name: Herr Yilmaz, voice: thorsten }
+          - { name: Frau Kaiser, voice: eva-k }
+        lines:
+          - speaker: Moderatorin
+            text: Guten Abend und willkommen zu „Familie heute“. Viele Kinder haben heute einen Terminkalender wie Manager. Montags Klavier, dienstags Schwimmen, mittwochs Englisch und am Wochenende Turniere. Ist das zu viel?
+          - speaker: Moderatorin
+            text: Darüber spreche ich heute mit Frau Kaiser, sie ist Familienberaterin, und mit Herrn Yilmaz. Er ist Vater von drei Kindern und trainiert eine Jugendmannschaft im Fußballverein. Frau Kaiser, sehen Sie in Ihrer Beratung viele gestresste Kinder?
+          - speaker: Frau Kaiser
+            text: Ja, leider immer mehr. Viele Eltern meinen es gut. Sie möchten, dass ihr Kind alles ausprobiert und möglichst viel lernt. Aber Kinder brauchen auch Zeit, in der nichts geplant ist. Wenn sie sich langweilen, entstehen oft die besten Ideen.
+          - speaker: Moderatorin
+            text: Herr Yilmaz, Sie sehen das wahrscheinlich anders. Sie wollen ja, dass die Kinder zum Training kommen.
+          - speaker: Herr Yilmaz
+            text: Natürlich freue ich mich über jedes Kind. Aber ich merke auch, wenn ein Kind keine Kraft mehr hat. Manche Jungen kommen direkt von der Nachhilfe zu uns und können sich kaum noch konzentrieren. Für mich ist wichtig, dass die Kinder selbst entscheiden, ob sie Fußball spielen wollen, und nicht die Eltern.
+          - speaker: Moderatorin
+            text: Und bei Ihnen zu Hause? Wie viele Termine haben Ihre Kinder in der Woche?
+          - speaker: Herr Yilmaz
+            text: Wir haben eine einfache Regel. Jedes Kind darf sich ein oder zwei Hobbys aussuchen, mehr nicht. Mehr schaffen wir als Familie auch gar nicht, denn irgendjemand muss die Kinder ja überall hinfahren.
+          - speaker: Frau Kaiser
+            text: Das finde ich eine gute Regel. Ich würde noch etwas dazu sagen. Wenigstens ein Nachmittag in der Woche sollte ganz frei sein, auch von Hausaufgaben.
+          - speaker: Moderatorin
+            text: Nun gibt es aber auch Eltern, die sagen, wenn mein Kind nachmittags nichts vorhat, sitzt es nur vor dem Bildschirm.
+          - speaker: Frau Kaiser
+            text: Diese Sorge verstehe ich. Aber das Problem löst man nicht mit noch mehr Kursen. Man kann zusammen feste Zeiten für Handy und Fernseher vereinbaren und die Kinder zum Spielen nach draußen schicken.
+          - speaker: Herr Yilmaz
+            text: Da hat Frau Kaiser recht. Und ein Sportverein ist ja auch kein Kurs wie jeder andere. Bei uns finden viele Kinder ihre besten Freunde. Das Training ist für sie kein Termin, sondern Zeit mit der Clique.
+          - speaker: Moderatorin
+            text: Frau Kaiser, woran merken Eltern denn, dass ihr Kind zu viel macht?
+          - speaker: Frau Kaiser
+            text: Ein Warnzeichen ist, wenn ein Kind schlecht schläft, oft Bauchschmerzen hat oder sich auf nichts mehr freut, nicht einmal auf sein Lieblingshobby. Dann sollte man mit dem Kind reden und gemeinsam überlegen, was es weglassen kann.
+          - speaker: Moderatorin
+            text: Zum Schluss noch ein Satz von Ihnen beiden für die Eltern, die jetzt das neue Schuljahr planen. Herr Yilmaz?
+          - speaker: Herr Yilmaz
+            text: Weniger ist mehr. Lieber ein Hobby, das dem Kind richtig Spaß macht, als vier, die es nur halb macht.
+          - speaker: Frau Kaiser
+            text: Und die Eltern dürfen dabei auch an sich selbst denken. Wer jeden Nachmittag Taxi fährt, hat keine Zeit mehr für die eigenen Freunde.
+          - speaker: Moderatorin
+            text: Vielen Dank Ihnen beiden für das Gespräch.
+    items:
+      - id: i1
+        type: who-says
+        prompt: Viele Kinder haben heute so viele Termine wie Berufstätige.
+        answer: Moderatorin
+        explanation:
+          en: "The presenter opens the programme: many children have a diary *wie Manager*, like managers."
+          fa: "مجری برنامه را با این جمله آغاز می‌کند که بسیاری از کودکان تقویمی *wie Manager*، یعنی مثل مدیران، دارند."
+          de: "Die Moderatorin sagt: Viele Kinder haben einen Terminkalender *wie Manager*."
+      - id: i2
+        type: who-says
+        prompt: Langeweile kann für Kinder etwas Gutes sein.
+        answer: Frau Kaiser
+        explanation:
+          en: "Frau Kaiser: *Wenn sie sich langweilen, entstehen oft die besten Ideen*: boredom often brings the best ideas."
+          fa: "خانم *Kaiser* می‌گوید: *Wenn sie sich langweilen, entstehen oft die besten Ideen*؛ یعنی بهترین فکرها اغلب در وقت بی‌حوصلگی به ذهن می‌رسد."
+          de: "Frau Kaiser sagt: *Wenn sie sich langweilen, entstehen oft die besten Ideen.*"
+      - id: i3
+        type: who-says
+        prompt: Die Kinder sollen selbst über ihr Hobby entscheiden.
+        answer: Herr Yilmaz
+        explanation:
+          en: "Herr Yilmaz wants the children themselves to decide whether they play football, *und nicht die Eltern*."
+          fa: "آقای *Yilmaz* می‌خواهد خود بچه‌ها تصمیم بگیرند که فوتبال بازی کنند یا نه، *und nicht die Eltern*."
+          de: "Herr Yilmaz sagt: Die Kinder sollen selbst entscheiden, ob sie Fußball spielen, *und nicht die Eltern*."
+      - id: i4
+        type: who-says
+        prompt: "Zu Hause gilt eine Regel: höchstens zwei Hobbys für jedes Kind."
+        answer: Herr Yilmaz
+        explanation:
+          en: "In his family each child may choose one or two hobbies, *mehr nicht*: no more."
+          fa: "در خانوادهٔ او هر کودک یک یا دو سرگرمی انتخاب می‌کند، *mehr nicht*؛ یعنی نه بیشتر."
+          de: "Bei Herrn Yilmaz darf jedes Kind ein oder zwei Hobbys haben, *mehr nicht*."
+      - id: i5
+        type: who-says
+        prompt: Kinder brauchen jede Woche einen Nachmittag ohne Pflichten.
+        answer: Frau Kaiser
+        explanation:
+          en: "Frau Kaiser: at least one afternoon a week should be *ganz frei*, even of homework."
+          fa: "خانم *Kaiser* می‌گوید دست‌کم یک بعدازظهر در هفته باید *ganz frei*، یعنی کاملاً آزاد، باشد، حتی بی‌تکلیف مدرسه."
+          de: "Frau Kaiser sagt: Ein Nachmittag in der Woche soll *ganz frei* sein, auch von Hausaufgaben."
+      - id: i6
+        type: who-says
+        prompt: Einige Eltern glauben, dass ihr Kind ohne Hobbys zu viel fernsieht oder am Handy ist.
+        answer: Moderatorin
+        explanation:
+          en: "The presenter brings in what some parents say: without plans, the child only sits in front of a screen."
+          fa: "مجری حرف برخی پدر و مادرها را پیش می‌کشد: بچه‌ای که برنامه‌ای ندارد فقط جلوی صفحهٔ نمایش می‌نشیند."
+          de: "Die Moderatorin sagt: Manche Eltern meinen, ihr Kind sitzt ohne Termine nur vor dem Bildschirm."
+      - id: i7
+        type: who-says
+        prompt: Für viele Kinder ist das Training vor allem Zeit mit Freunden.
+        answer: Herr Yilmaz
+        explanation:
+          en: "Herr Yilmaz: for many children training is *Zeit mit der Clique*, time with their friends."
+          fa: "آقای *Yilmaz* می‌گوید تمرین برای بسیاری از بچه‌ها *Zeit mit der Clique* است، یعنی وقتی که با دوستانشان می‌گذرانند."
+          de: "Herr Yilmaz sagt: Das Training ist für viele Kinder *Zeit mit der Clique*."
+      - id: i8
+        type: who-says
+        prompt: Schlechter Schlaf kann zeigen, dass ein Kind zu viel Stress hat.
+        answer: Frau Kaiser
+        explanation:
+          en: "Frau Kaiser names sleeping badly as *ein Warnzeichen*, a warning sign."
+          fa: "خانم *Kaiser* بد خوابیدن را *ein Warnzeichen*، یعنی نشانهٔ هشدار، می‌داند."
+          de: "Frau Kaiser nennt schlechten Schlaf *ein Warnzeichen*."
+
+# Schreiben, Aufgabe 1 to 3, and Sprechen, Teil 1 to 3: each a task in the format of its part,
+# as a writing or speaking node holds it. An AI assistant grades them; they have no key and no review.
+schreiben:
+  - situation: >-
+      Sie helfen seit drei Wochen jeden Mittwoch ehrenamtlich in einem Seniorenheim. Ihre Freundin
+      Carla weiß noch nichts davon.
+    points:
+      - "Beschreiben Sie: Was machen Sie im Seniorenheim?"
+      - "Begründen Sie: Warum haben Sie mit dieser Arbeit angefangen?"
+      - Machen Sie Carla einen Vorschlag, wie sie einmal mitkommen kann.
+  - situation: >-
+      Sie haben im Fernsehen eine Sendung zum Thema „Großeltern als Babysitter“ gesehen. Im
+      Online-Gästebuch der Sendung lesen Sie diese Meinung:
+    opinion:
+      author: Marion
+      text: >-
+        Meine Eltern holen meine Kinder dreimal pro Woche vom Kindergarten ab. Für mich ist das die
+        beste Lösung: Die Kinder lieben ihre Großeltern, und ich muss nichts bezahlen. Ich finde,
+        Großeltern sollten ihren erwachsenen Kindern so viel wie möglich helfen.
+  - situation: >-
+      Sie singen in einem Chor. Ihre Chorleiterin, Frau Wagner, hat für nächsten Samstag eine
+      zusätzliche Probe vor dem Konzert geplant. Sie können an diesem Tag nicht kommen. Schreiben
+      Sie Frau Wagner: Entschuldigen Sie sich höflich und erklären Sie, warum Sie nicht kommen können.
+
+sprechen:
+  - situation: >-
+      Ihre Freundin Maria hat vor zwei Wochen ein Baby bekommen. Sie und ihr Mann haben gerade sehr
+      wenig Zeit und sind oft müde. Sie möchten der jungen Familie zusammen in den nächsten Wochen helfen.
+    points:
+      - Wie helfen? (Einkaufen, Kochen …)
+      - Wann und wie oft?
+      - Wer macht was?
+      - Kleines Geschenk für das Baby?
+  - topic: Sollten Kinder in ihrer Freizeit in einem Sportverein sein?
+  - topic: Sollte der Eintritt in Museen kostenlos sein?
+
+review:
+  - reviewer: An independent AI agent (Claude Opus 5.5, blind; all 9 parts, 60 items)
+    date: 2026-11-28
+    questions:
+      lesen-1/i1: 2ca510f6
+      lesen-1/i2: e812c8a3
+      lesen-1/i3: f7df02fb
+      lesen-1/i4: 75d0c965
+      lesen-1/i5: b427e00d
+      lesen-1/i6: c8778173
+      lesen-2/i1: 47235f72
+      lesen-2/i2: b49e5e89
+      lesen-2/i3: 0242297c
+      lesen-2/i4: 4f36bcf1
+      lesen-2/i5: edc383fd
+      lesen-2/i6: f6f3e2ad
+      lesen-3/i1: a15892ce
+      lesen-3/i2: 5a130fce
+      lesen-3/i3: 7f51dd47
+      lesen-3/i4: e71cdb38
+      lesen-3/i5: c96659fb
+      lesen-3/i6: 41dd55ff
+      lesen-3/i7: e9778ee3
+      lesen-4/i1: b9cd2898
+      lesen-4/i2: c361cbf7
+      lesen-4/i3: e3a26511
+      lesen-4/i4: 4f22cb03
+      lesen-4/i5: b242b41c
+      lesen-4/i6: 8c63a415
+      lesen-4/i7: 3e29ad50
+      lesen-5/i1: 3f3d0913
+      lesen-5/i2: faf09935
+      lesen-5/i3: 886224c6
+      lesen-5/i4: 01f81e01
+      hoeren-1/i1: 7475ef75
+      hoeren-1/i2: 715cbf4f
+      hoeren-1/i3: 473ccce9
+      hoeren-1/i4: 3729b211
+      hoeren-1/i5: e97d3456
+      hoeren-1/i6: b74d2740
+      hoeren-1/i7: c8b04edd
+      hoeren-1/i8: 5952904b
+      hoeren-1/i9: d9ee397c
+      hoeren-1/i10: fd0d3ce2
+      hoeren-2/i1: 501c157e
+      hoeren-2/i2: 484b30f0
+      hoeren-2/i3: c8baac8f
+      hoeren-2/i4: 605a812c
+      hoeren-2/i5: "4e594970"
+      hoeren-3/i1: 6b8a12d4
+      hoeren-3/i2: 66ec0de0
+      hoeren-3/i3: "97e83427"
+      hoeren-3/i4: 1d85a6d2
+      hoeren-3/i5: 6e6dae40
+      hoeren-3/i6: ab3c61b5
+      hoeren-3/i7: ce9a36a6
+      hoeren-4/i1: 8ddcca58
+      hoeren-4/i2: 76483b0e
+      hoeren-4/i3: 2e19786c
+      hoeren-4/i4: b3b16da8
+      hoeren-4/i5: 87718ee3
+      hoeren-4/i6: b556507a
+      hoeren-4/i7: 7e70de6b
+      hoeren-4/i8: 4feee773

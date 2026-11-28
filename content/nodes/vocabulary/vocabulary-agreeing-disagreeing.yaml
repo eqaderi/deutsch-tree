@@ -1,38 +1,519 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-agreeing-disagreeing
 kind: vocabulary
 level: B1
 chapter: b1-words-thinking-talking
 order: 4
-status: coming-soon
+status: published
 title:
   en: "Agreeing, disagreeing and advising"
   fa: "موافقت، مخالفت و توصیه"
   de: "Zustimmen, Widersprechen und Raten"
+attemptSize: 15
 words:
   - word: Diskussion
+    class: noun
+    article: die
+    plural: Diskussionen
+    level: B1
+    meaning:
+      en: discussion, debate
+      fa: بحث
+    definition: ein Gespräch, in dem Menschen ihre Meinungen sagen und vergleichen
+    example:
+      de: Nach dem Film gab es eine lange Diskussion.
+      en: After the film there was a long discussion.
+      fa: بعد از فیلم بحث طولانی‌ای درگرفت.
+    alsoAccepted: [die Debatte]
+
   - word: Standpunkt
+    class: noun
+    article: der
+    plural: Standpunkte
+    level: B1
+    meaning:
+      en: point of view, position
+      fa: دیدگاه، موضع
+    definition: wie eine Person ein Thema sieht und was sie darüber denkt
+    example:
+      de: Ich verstehe deinen Standpunkt, aber ich sehe das anders.
+      en: I understand your point of view, but I see it differently.
+      fa: دیدگاهت را می‌فهمم، اما من طور دیگری به آن نگاه می‌کنم.
+    alsoAccepted: [die Ansicht, die Sichtweise, die Position, die Meinung, die Auffassung]
+    tooCloseTo: [Überzeugung]
+
   - word: Überzeugung
+    class: noun
+    article: die
+    plural: Überzeugungen
+    level: B1
+    meaning:
+      en: conviction, firm belief
+      fa: اعتقاد راسخ، یقین (به درستی چیزی)
+    definition: eine feste Meinung, an die man glaubt, zum Beispiel über Politik oder Religion
+    example:
+      de: Es ist meine Überzeugung, dass jeder Mensch eine zweite Chance verdient.
+      en: It's my conviction that everyone deserves a second chance.
+      fa: باور من این است که هر انسانی سزاوار فرصتی دوباره است.
+
+  # The scope list gives "(sich)": taught without it, "jemanden überzeugen".
   - word: überzeugen
+    class: verb
+    level: B1
+    meaning:
+      en: to convince (with arguments)
+      fa: قانع کردن
+    definition: mit guten Argumenten erreichen, dass jemand etwas glaubt
+    example:
+      de: Sie hat mich mit ihren Argumenten überzeugt.
+      en: She convinced me with her arguments.
+      fa: او با استدلال‌هایش مرا قانع کرد.
+    tooCloseTo: [überreden]
+
   - word: überreden
+    class: verb
+    level: B1
+    meaning:
+      en: to talk (someone) into (something)
+      fa: با اصرار راضی کردن
+    definition: so lange bitten, bis jemand etwas tut, was er eigentlich nicht wollte
+    example:
+      de: Mein Bruder hat mich überredet, mit ins Kino zu kommen.
+      en: My brother talked me into coming to the cinema.
+      fa: برادرم با اصرار راضی‌ام کرد که با او به سینما بروم.
+
   - word: behaupten
+    class: verb
+    level: B1
+    meaning:
+      en: to claim, to assert
+      fa: ادعا کردن
+    definition: sagen, dass etwas wahr ist, auch wenn man es nicht beweisen kann
+    example:
+      de: Er behauptet, dass er den Brief nie bekommen hat.
+      en: He claims that he never received the letter.
+      fa: او ادعا می‌کند که هرگز نامه را نگرفته است.
+
   - word: widersprechen
+    class: verb
+    level: B1
+    meaning:
+      en: to contradict, to disagree (with what someone says)
+      fa: مخالفت کردن (با گفتهٔ کسی)
+    definition: sagen, dass das, was eine andere Person sagt, nicht richtig ist
+    example:
+      de: Da muss ich Ihnen widersprechen.
+      en: I have to disagree with you there.
+      fa: در این مورد باید با شما مخالفت کنم.
+    tooCloseTo: [ablehnen]
+
   - word: zustimmen
+    class: verb
+    level: B1
+    meaning:
+      en: to agree (with someone or something)
+      fa: موافقت کردن، موافق بودن
+    definition: sagen, dass man die gleiche Meinung hat oder mit etwas einverstanden ist
+    example:
+      de: Da stimme ich dir völlig zu.
+      en: I completely agree with you there.
+      fa: در این مورد کاملاً با تو موافقم.
+    alsoAccepted: [einverstanden sein]
+    tooCloseTo: [Zustimmung]
+
   - word: Zustimmung
+    class: noun
+    article: die
+    plural: Zustimmungen
+    level: B1
+    meaning:
+      en: agreement, approval
+      fa: موافقت، تأیید
+    definition: wenn jemand sagt, dass er einverstanden ist
+    example:
+      de: Für die Reise brauchst du die Zustimmung deiner Eltern.
+      en: You need your parents' approval for the trip.
+      fa: برای این سفر به موافقت پدر و مادرت نیاز داری.
+    alsoAccepted: [das Einverständnis]
+
+  # zusagen and absagen are taught as a pair: to say you will come, and to call something off.
   - word: zusagen
+    class: verb
+    level: B1
+    meaning:
+      en: to accept (an invitation), to say you will come
+      fa: دعوت را پذیرفتن، قول آمدن دادن
+    definition: sagen, dass man zu einem Termin oder einer Einladung kommt
+    example:
+      de: Ich habe für die Party am Samstag schon zugesagt.
+      en: I've already said I'll come to the party on Saturday.
+      fa: دعوت مهمانی شنبه را پذیرفته‌ام.
+    tooCloseTo: [akzeptieren, absagen]
+
   - word: ablehnen
+    class: verb
+    level: B1
+    meaning:
+      en: to turn down, to reject
+      fa: رد کردن، نپذیرفتن
+    definition: nein sagen zu einem Angebot, einer Bitte oder einer Idee
+    example:
+      de: Sie hat das Angebot der Firma abgelehnt.
+      en: She turned down the company's offer.
+      fa: او پیشنهاد آن شرکت را رد کرد.
+
   - word: akzeptieren
+    class: verb
+    level: B1
+    meaning:
+      en: to accept (something as it is)
+      fa: پذیرفتن، قبول کردن (چیزی که هست)
+    definition: etwas annehmen, auch wenn man es nicht gut findet
+    example:
+      de: Ich akzeptiere deine Entscheidung.
+      en: I accept your decision.
+      fa: تصمیمت را می‌پذیرم.
+    alsoAccepted: [hinnehmen]
+    tooCloseTo: [anerkennen]
+
   - word: anerkennen
+    class: verb
+    level: B1
+    meaning:
+      en: to recognise (officially), to acknowledge
+      fa: به رسمیت شناختن
+    definition: offiziell sagen, dass etwas gültig ist, zum Beispiel ein Zeugnis
+    example:
+      de: Mein Abschluss aus dem Iran wird in Deutschland anerkannt.
+      en: My qualification from Iran is recognised in Germany.
+      fa: مدرک من از ایران در آلمان به رسمیت شناخته می‌شود.
+
   - word: Kritik
+    class: noun
+    article: die
+    plural: Kritiken
+    level: B1
+    meaning:
+      en: criticism
+      fa: انتقاد
+    definition: wenn man sagt, was an einer Sache oder Person schlecht ist
+    example:
+      de: Der Chef hat meine Kritik ernst genommen.
+      en: The boss took my criticism seriously.
+      fa: رئیس انتقادم را جدی گرفت.
+    tooCloseTo: [kritisieren, kritisch]
+
   - word: kritisch
+    class: adjective
+    level: B1
+    meaning:
+      en: critical
+      fa: انتقادی، منتقدانه
+    definition: so, dass man genau prüft und auch die Fehler sieht
+    example:
+      de: Sie sieht die neuen Pläne sehr kritisch.
+      en: She views the new plans very critically.
+      fa: او با دید بسیار انتقادی به طرح‌های تازه نگاه می‌کند.
+
   - word: kritisieren
+    class: verb
+    level: B1
+    meaning:
+      en: to criticise
+      fa: انتقاد کردن
+    definition: sagen, was an jemandem oder an etwas nicht gut ist
+    example:
+      de: Die Eltern kritisieren, dass die Klassen zu groß sind.
+      en: The parents criticise the fact that the classes are too big.
+      fa: پدر و مادرها از بزرگ بودن کلاس‌ها انتقاد می‌کنند.
+
   - word: Eindruck
+    class: noun
+    article: der
+    plural: Eindrücke
+    level: B1
+    meaning:
+      en: impression
+      fa: برداشت، تصور (از کسی یا چیزی)
+    definition: das Bild, das man von einer Person oder Sache bekommt
+    example:
+      de: Der neue Kollege macht einen netten Eindruck.
+      en: The new colleague makes a nice impression.
+      fa: همکار تازه آدم خوبی به نظر می‌رسد.
+
   - word: Tatsache
+    class: noun
+    article: die
+    plural: Tatsachen
+    level: B1
+    meaning:
+      en: fact
+      fa: واقعیت (امری که ثابت شده است)
+    definition: etwas, das wirklich so ist und das man beweisen kann
+    example:
+      de: Es ist eine Tatsache, dass Rauchen krank macht.
+      en: It's a fact that smoking makes you ill.
+      fa: سیگار بیمار می‌کند؛ این یک واقعیت است.
+    alsoAccepted: [der Fakt]
+    tooCloseTo: [Wahrheit, tatsächlich]
+
   - word: tatsächlich
+    class: adverb
+    level: B1
+    meaning:
+      en: really, actually (in fact)
+      fa: واقعاً، در واقع
+    definition: wirklich so, auch wenn man es vielleicht nicht glaubt
+    example:
+      de: Hast du tatsächlich alles allein gemacht?
+      en: Did you really do it all on your own?
+      fa: واقعاً همه را خودت تنهایی انجام دادی؟
+    alsoAccepted: [wirklich]
+
   - word: Wahrheit
+    class: noun
+    article: die
+    plural: Wahrheiten
+    level: B1
+    meaning:
+      en: truth
+      fa: حقیقت
+    definition: das, was wirklich passiert ist; keine Lüge
+    example:
+      de: Sag mir bitte die Wahrheit!
+      en: Please tell me the truth!
+      fa: لطفاً حقیقت را به من بگو!
+
   - word: absagen
+    class: verb
+    level: B1
+    meaning:
+      en: to call off (a meeting or a visit)
+      fa: لغو کردن، خبر دادن که نمی‌آیید
+    definition: sagen, dass ein Termin nicht stattfindet oder dass man nicht kommt
+    example:
+      de: Ich muss den Termin morgen leider absagen.
+      en: Unfortunately I have to cancel tomorrow's appointment.
+      fa: متأسفانه باید وقت فردا را لغو کنم.
+
   - word: vorschlagen
+    class: verb
+    level: B1
+    meaning:
+      en: to suggest, to propose
+      fa: پیشنهاد کردن
+    definition: eine Idee nennen, was man machen könnte
+    example:
+      de: Ich schlage vor, dass wir uns um acht treffen.
+      en: I suggest we meet at eight.
+      fa: پیشنهاد می‌کنم ساعت هشت همدیگر را ببینیم.
+    tooCloseTo: [Empfehlung]
+
   - word: Empfehlung
+    class: noun
+    article: die
+    plural: Empfehlungen
+    level: B1
+    meaning:
+      en: recommendation
+      fa: سفارش، توصیه (به چیزی یا کسی)
+    definition: wenn jemand sagt, welches Produkt, welcher Ort oder welche Person gut ist
+    example:
+      de: Auf Empfehlung meiner Ärztin mache ich jetzt Yoga.
+      en: On my doctor's recommendation I now do yoga.
+      fa: به توصیهٔ پزشکم حالا یوگا کار می‌کنم.
+    tooCloseTo: [Rat, Ratschlag]
+
+  # Rat and Ratschlag are the same advice: they share a meaning and accept each other. Rat in this
+  # sense has no plural: "Ratschläge" is used in its place ("Räte" are councils).
   - word: Rat
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: advice, piece of advice
+      fa: نصیحت، راهنمایی
+    definition: Worte, die einem sagen, was man in einer Situation am besten tun soll
+    example:
+      de: Kannst du mir einen Rat geben?
+      en: Can you give me some advice?
+      fa: می‌توانی راهنمایی‌ام کنی؟
+    alsoAccepted: [der Ratschlag]
+    tooCloseTo: [Ratschlag]
+
   - word: Ratschlag
+    class: noun
+    article: der
+    plural: Ratschläge
+    level: B1
+    meaning:
+      en: advice, piece of advice
+      fa: نصیحت، راهنمایی
+    definition: Worte, die einem sagen, was man in einer Situation am besten tun soll
+    example:
+      de: Danke für deine Ratschläge, sie haben mir sehr geholfen.
+      en: Thanks for your advice, it helped me a lot.
+      fa: ممنون از نصیحت‌هایت؛ خیلی به من کمک کردند.
+    alsoAccepted: [der Rat]
+    tooCloseTo: [Rat]
+
+review:
+  - reviewer: an independent AI agent
+    date: 2026-11-28
+    questions:
+      w0pw81r0-meaning-en: 6206fd5c
+      w0pw81r0-meaning-fa: 2800b4b1
+      w0pw81r0-meaning-de: ddd7c356
+      w0pw81r0-word-en: d57f8d32
+      w0pw81r0-word-fa: f1db9f5e
+      w0pw81r0-word-de: 204d68c1
+      w042ww6q-meaning-en: 7ecddcd2
+      w042ww6q-meaning-fa: 31fd4219
+      w042ww6q-meaning-de: 48f16cd1
+      w042ww6q-word-en: 00d79ffb
+      w042ww6q-word-fa: 6e90a15d
+      w042ww6q-word-de: ccac0da2
+      w1oj45x0-meaning-en: 72a97bb4
+      w1oj45x0-meaning-fa: 1848f4c2
+      w1oj45x0-meaning-de: e4f02518
+      w1oj45x0-word-en: bcb948a0
+      w1oj45x0-word-fa: bbb1bee4
+      w1oj45x0-word-de: "88172784"
+      w1g4xbox-meaning-en: "68745983"
+      w1g4xbox-meaning-fa: 4d67e546
+      w1g4xbox-meaning-de: a2add3ab
+      w1g4xbox-word-en: b4259258
+      w1g4xbox-word-fa: 543feb30
+      w1g4xbox-word-de: 8ebc5db6
+      w1baw06m-meaning-en: dfec42c2
+      w1baw06m-meaning-fa: 24a08365
+      w1baw06m-meaning-de: 4adbfd57
+      w1baw06m-word-en: 92b0afda
+      w1baw06m-word-fa: 398d9be2
+      w1baw06m-word-de: ae5d71d6
+      w1bkc03s-meaning-en: c6397c86
+      w1bkc03s-meaning-fa: b9116ca2
+      w1bkc03s-meaning-de: 9b0202aa
+      w1bkc03s-word-en: 48c58c91
+      w1bkc03s-word-fa: 31a26a99
+      w1bkc03s-word-de: aa04aa89
+      w0v7hhq6-meaning-en: "890486e1"
+      w0v7hhq6-meaning-fa: 70a34142
+      w0v7hhq6-meaning-de: 74029f7f
+      w0v7hhq6-word-en: fea35edb
+      w0v7hhq6-word-fa: 95a0b197
+      w0v7hhq6-word-de: b2566012
+      w0vwue5h-meaning-en: "457e5360"
+      w0vwue5h-meaning-fa: acda6dca
+      w0vwue5h-meaning-de: ef1db2bd
+      w0vwue5h-word-en: 747703bf
+      w0vwue5h-word-fa: cff3693d
+      w0vwue5h-word-de: 411173b4
+      w0x31lrq-meaning-en: cdeab294
+      w0x31lrq-meaning-fa: 7d3baf88
+      w0x31lrq-meaning-de: e9a96c60
+      w0x31lrq-word-en: 2abd0855
+      w0x31lrq-word-fa: 986a2371
+      w0x31lrq-word-de: ee1629ae
+      w0anyrks-meaning-en: 40567fde
+      w0anyrks-meaning-fa: 5ef5c4a3
+      w0anyrks-meaning-de: 82ff8bad
+      w0anyrks-word-en: 21362b08
+      w0anyrks-word-fa: c4058ac1
+      w0anyrks-word-de: 6e3b4b50
+      w1cwghvb-meaning-en: 49a41aed
+      w1cwghvb-meaning-fa: 5ac8f563
+      w1cwghvb-meaning-de: 7a90fe3b
+      w1cwghvb-word-en: 958a387d
+      w1cwghvb-word-fa: d615096b
+      w1cwghvb-word-de: 9e802b56
+      w1goc8qr-meaning-en: b7deca3a
+      w1goc8qr-meaning-fa: 2124779b
+      w1goc8qr-meaning-de: fee691f4
+      w1q2pp3j-meaning-en: 1945fdae
+      w1q2pp3j-meaning-fa: 92a88707
+      w1q2pp3j-meaning-de: b201f22a
+      w1q2pp3j-word-en: 04a94262
+      w1q2pp3j-word-fa: f8b7faaf
+      w1q2pp3j-word-de: 7e0f0e29
+      w0uptfz1-meaning-en: ea4fce72
+      w0uptfz1-meaning-fa: 4a74b140
+      w0uptfz1-meaning-de: 230a12ea
+      w0uptfz1-word-en: 8bcb82bd
+      w0uptfz1-word-fa: 288bfeb9
+      w0uptfz1-word-de: 38f92633
+      w1iv9z3t-meaning-en: 78dbd109
+      w1iv9z3t-meaning-fa: 984ea3e0
+      w1iv9z3t-meaning-de: d26e4cec
+      w1iv9z3t-word-en: 3b5afd55
+      w1iv9z3t-word-fa: a27a10e6
+      w1iv9z3t-word-de: dcd882c6
+      w0y1nc12-meaning-en: c7e285ef
+      w0y1nc12-meaning-fa: a872533b
+      w0y1nc12-meaning-de: 42a89bc3
+      w0y1nc12-word-en: 6eb5f46a
+      w0y1nc12-word-fa: d6feadd1
+      w0y1nc12-word-de: d2a5e332
+      w0u02zd3-meaning-en: e365c197
+      w0u02zd3-meaning-fa: 0f468f30
+      w0u02zd3-meaning-de: 9b772247
+      w0u02zd3-word-en: a92aad97
+      w0u02zd3-word-fa: e1d723ac
+      w0u02zd3-word-de: "862e0123"
+      w1wn8c8u-meaning-en: 3e390ac3
+      w1wn8c8u-meaning-fa: 5de93476
+      w1wn8c8u-meaning-de: 5007ff47
+      w1wn8c8u-word-en: 079d0178
+      w1wn8c8u-word-fa: 971171a0
+      w1wn8c8u-word-de: 26da15cd
+      w091qw5b-meaning-en: 04ba4185
+      w091qw5b-meaning-fa: 10cc47e6
+      w091qw5b-meaning-de: 912857cd
+      w091qw5b-word-en: 0b5e3c0c
+      w091qw5b-word-fa: 5bc01283
+      w091qw5b-word-de: 83b8112a
+      w0yigbie-meaning-en: 9b7b8917
+      w0yigbie-meaning-fa: 37dd65ff
+      w0yigbie-meaning-de: 3e43a324
+      w0yigbie-word-en: fbfcdeb8
+      w0yigbie-word-fa: 5bb22faf
+      w0yigbie-word-de: 8759118c
+      w0ewb4p3-meaning-en: "65e67516"
+      w0ewb4p3-meaning-fa: 3ec37611
+      w0ewb4p3-meaning-de: 4d4da3a5
+      w0ewb4p3-word-en: f33a6bb8
+      w0ewb4p3-word-fa: e50dc077
+      w0ewb4p3-word-de: 6e1bc6b8
+      w1nonfrn-meaning-en: 4f4c2be4
+      w1nonfrn-meaning-fa: d1bfbe4f
+      w1nonfrn-meaning-de: 4c0ce770
+      w1nonfrn-word-en: 9fd1a220
+      w1nonfrn-word-fa: "03954592"
+      w1nonfrn-word-de: b3d15c1c
+      w0ozk9as-meaning-en: 4549381e
+      w0ozk9as-meaning-fa: a915556c
+      w0ozk9as-meaning-de: 2204fb1d
+      w0ozk9as-word-en: 7947c6ed
+      w0ozk9as-word-fa: 0efb55ea
+      w0ozk9as-word-de: 8d7ed140
+      w114o8ot-meaning-en: 93ea4d35
+      w114o8ot-meaning-fa: 31ee7b80
+      w114o8ot-meaning-de: 7d714bb7
+      w114o8ot-word-en: 31dae187
+      w114o8ot-word-fa: 9024aa53
+      w114o8ot-word-de: 6f9accd6
+      w00ksgqh-meaning-en: 7155b0e5
+      w00ksgqh-meaning-fa: c6901ebf
+      w00ksgqh-meaning-de: 6bda7292
+      w00ksgqh-word-en: 28b3da50
+      w00ksgqh-word-fa: dd725bbd
+      w00ksgqh-word-de: a456e39a
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, sheet only;
+      the 3 questions changed by the alsoAccepted audit)
+    date: 2026-11-28
+    questions:
+      w1goc8qr-word-en: 701a36e7
+      w1goc8qr-word-fa: be826816
+      w1goc8qr-word-de: 6da087e7

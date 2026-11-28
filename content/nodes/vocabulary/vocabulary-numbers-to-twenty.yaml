@@ -1,33 +1,381 @@
 # Vocabulary theme of A1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# The examples write each number as a word, as it is learned here.
 id: vocabulary-numbers-to-twenty
 kind: vocabulary
 level: A1
 chapter: a1-words-numbers-time
 order: 1
-status: coming-soon
+status: published
 title:
   en: "Numbers 1 to 20"
   fa: "عددهای ۱ تا ۲۰"
   de: "Zahlen von 1 bis 20"
+attemptSize: 15
 words:
   - word: eins
+    class: numeral
+    level: A1
+    meaning:
+      en: one
+      fa: یک
+    definition: die erste Zahl, wenn man zählt
+    example:
+      de: Wir treffen uns um eins.
+      en: We are meeting at one.
+      fa: ساعت یک همدیگر را می‌بینیم.
+
   - word: zwei
+    class: numeral
+    level: A1
+    meaning:
+      en: two
+      fa: دو
+    definition: eins plus eins
+    example:
+      de: Wir haben zwei Kinder.
+      en: We have two children.
+      fa: ما دو بچه داریم.
+
   - word: drei
+    class: numeral
+    level: A1
+    meaning:
+      en: three
+      fa: سه
+    definition: zwei plus eins
+    example:
+      de: Ich trinke drei Tassen Kaffee am Tag.
+      en: I drink three cups of coffee a day.
+      fa: روزی سه فنجان قهوه می‌نوشم.
+
   - word: vier
+    class: numeral
+    level: A1
+    meaning:
+      en: four
+      fa: چهار
+    definition: zwei plus zwei
+    example:
+      de: Unsere Wohnung hat vier Zimmer.
+      en: Our flat has four rooms.
+      fa: آپارتمان ما چهار اتاق دارد.
+
   - word: fünf
+    class: numeral
+    level: A1
+    meaning:
+      en: five
+      fa: پنج
+    definition: so viele Finger hat eine Hand
+    example:
+      de: Der Kurs beginnt in fünf Minuten.
+      en: The course starts in five minutes.
+      fa: کلاس پنج دقیقهٔ دیگر شروع می‌شود.
+
   - word: sechs
+    class: numeral
+    level: A1
+    meaning:
+      en: six
+      fa: شش
+    definition: drei plus drei
+    example:
+      de: Ich stehe um sechs Uhr auf.
+      en: I get up at six o'clock.
+      fa: ساعت شش بیدار می‌شوم.
+
   - word: sieben
+    class: numeral
+    level: A1
+    meaning:
+      en: seven
+      fa: هفت
+    definition: so viele Tage hat eine Woche
+    example:
+      de: Mein Sohn ist sieben Jahre alt.
+      en: My son is seven years old.
+      fa: پسرم هفت سال دارد.
+
   - word: acht
+    class: numeral
+    level: A1
+    meaning:
+      en: eight
+      fa: هشت
+    definition: vier plus vier
+    example:
+      de: Die Schule beginnt um acht.
+      en: School starts at eight.
+      fa: مدرسه ساعت هشت شروع می‌شود.
+
+  # The digit tells the number «نه» from the word for "no".
   - word: neun
+    class: numeral
+    level: A1
+    meaning:
+      en: nine
+      fa: نه (۹)
+    definition: drei mal drei
+    example:
+      de: In der Klasse sind neun Mädchen.
+      en: There are nine girls in the class.
+      fa: در این کلاس نُه دختر هستند.
+
   - word: zehn
+    class: numeral
+    level: A1
+    meaning:
+      en: ten
+      fa: ده
+    definition: fünf plus fünf
+    example:
+      de: Ich arbeite zehn Stunden am Tag.
+      en: I work ten hours a day.
+      fa: روزی ده ساعت کار می‌کنم.
+
   - word: elf
+    class: numeral
+    level: A1
+    meaning:
+      en: eleven
+      fa: یازده
+    definition: zehn plus eins
+    example:
+      de: Eine Fußballmannschaft hat elf Spieler.
+      en: A football team has eleven players.
+      fa: هر تیم فوتبال یازده بازیکن دارد.
+
   - word: zwölf
+    class: numeral
+    level: A1
+    meaning:
+      en: twelve
+      fa: دوازده
+    definition: so viele Monate hat ein Jahr
+    example:
+      de: Um zwölf essen wir zu Mittag.
+      en: At twelve we have lunch.
+      fa: ساعت دوازده ناهار می‌خوریم.
+
   - word: dreizehn
+    class: numeral
+    level: A1
+    meaning:
+      en: thirteen
+      fa: سیزده
+    definition: zehn plus drei
+    example:
+      de: Mein Bruder ist dreizehn.
+      en: My brother is thirteen.
+      fa: برادرم سیزده سال دارد.
+
   - word: vierzehn
+    class: numeral
+    level: A1
+    meaning:
+      en: fourteen
+      fa: چهارده
+    definition: sieben plus sieben
+    example:
+      de: Der Urlaub dauert vierzehn Tage.
+      en: The holiday lasts fourteen days.
+      fa: مرخصی چهارده روز طول می‌کشد.
+
   - word: fünfzehn
+    class: numeral
+    level: A1
+    meaning:
+      en: fifteen
+      fa: پانزده
+    definition: zehn plus fünf
+    example:
+      de: Bis zum Bahnhof sind es fünfzehn Minuten.
+      en: It is fifteen minutes to the station.
+      fa: تا ایستگاه قطار پانزده دقیقه راه است.
+
   - word: sechzehn
+    class: numeral
+    level: A1
+    meaning:
+      en: sixteen
+      fa: شانزده
+    definition: acht plus acht
+    example:
+      de: Das Haus hat sechzehn Wohnungen.
+      en: The building has sixteen flats.
+      fa: این ساختمان شانزده آپارتمان دارد.
+
   - word: siebzehn
+    class: numeral
+    level: A1
+    meaning:
+      en: seventeen
+      fa: هفده
+    definition: zehn plus sieben
+    example:
+      de: Der Bus Nummer siebzehn fährt zum Zentrum.
+      en: The number seventeen bus goes to the centre.
+      fa: اتوبوس شمارهٔ هفده به مرکز شهر می‌رود.
+
   - word: achtzehn
+    class: numeral
+    level: A1
+    meaning:
+      en: eighteen
+      fa: هجده
+    definition: neun plus neun
+    example:
+      de: Mit achtzehn darf man in Deutschland wählen.
+      en: At eighteen you can vote in Germany.
+      fa: در آلمان از هجده‌سالگی می‌توان رأی داد.
+
   - word: neunzehn
+    class: numeral
+    level: A1
+    meaning:
+      en: nineteen
+      fa: نوزده
+    definition: zehn plus neun
+    example:
+      de: Die Studentin ist neunzehn Jahre alt.
+      en: The student is nineteen years old.
+      fa: این دانشجو نوزده سال دارد.
+
   - word: zwanzig
+    class: numeral
+    level: A1
+    meaning:
+      en: twenty
+      fa: بیست
+    definition: zehn plus zehn
+    example:
+      de: Im Kurs sind zwanzig Leute.
+      en: There are twenty people in the course.
+      fa: در این کلاس بیست نفر هستند.
+
+review:
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, sheet only;
+      120 questions)
+    date: 2026-11-28
+    questions:
+      w1fj8k73-meaning-en: 26f28ff1
+      w1fj8k73-meaning-fa: d4396627
+      w1fj8k73-meaning-de: 0dd79d54
+      w1fj8k73-word-en: ff0cd49e
+      w1fj8k73-word-fa: 9490fd9a
+      w1fj8k73-word-de: b3693046
+      w1t14i8h-meaning-en: 5903ef4f
+      w1t14i8h-meaning-fa: 42fed3aa
+      w1t14i8h-meaning-de: bf76cf6e
+      w1t14i8h-word-en: 694a9a94
+      w1t14i8h-word-fa: "61772652"
+      w1t14i8h-word-de: 4c14a82f
+      w03l7qr3-meaning-en: 358a940d
+      w03l7qr3-meaning-fa: c03eb959
+      w03l7qr3-meaning-de: 2c227bc6
+      w03l7qr3-word-en: 20d19369
+      w03l7qr3-word-fa: 2ccbe233
+      w03l7qr3-word-de: "52187052"
+      w02cjkma-meaning-en: 9f13528d
+      w02cjkma-meaning-fa: a1720357
+      w02cjkma-meaning-de: 72eaef81
+      w02cjkma-word-en: 47733a32
+      w02cjkma-word-fa: acf93979
+      w02cjkma-word-de: cbe59059
+      w0jwogu7-meaning-en: "78502496"
+      w0jwogu7-meaning-fa: 92146bdc
+      w0jwogu7-meaning-de: 941be298
+      w0jwogu7-word-en: be870417
+      w0jwogu7-word-fa: bfa8823e
+      w0jwogu7-word-de: 400caa89
+      w08a7nr5-meaning-en: 77af3351
+      w08a7nr5-meaning-fa: 30aeeeee
+      w08a7nr5-meaning-de: 95581c7c
+      w08a7nr5-word-en: 235f9e3c
+      w08a7nr5-word-fa: "94034502"
+      w08a7nr5-word-de: 073fc3e4
+      w0qssegt-meaning-en: 02f25fe2
+      w0qssegt-meaning-fa: f98d93e7
+      w0qssegt-meaning-de: ff0f6314
+      w0qssegt-word-en: 6b975d04
+      w0qssegt-word-fa: c6810915
+      w0qssegt-word-de: 84d4c74b
+      w0wt3ged-meaning-en: 4431dd8f
+      w0wt3ged-meaning-fa: 0a5a642b
+      w0wt3ged-meaning-de: "53669594"
+      w0wt3ged-word-en: d8bfe14f
+      w0wt3ged-word-fa: f65831cb
+      w0wt3ged-word-de: 201b7baf
+      w1p56ys2-meaning-en: ac3b9fa5
+      w1p56ys2-meaning-fa: 0ab9ae69
+      w1p56ys2-meaning-de: 486b1df8
+      w1p56ys2-word-en: 880e25df
+      w1p56ys2-word-fa: f7322e74
+      w1p56ys2-word-de: f11ed86a
+      w1ia7kik-meaning-en: 8764c3c5
+      w1ia7kik-meaning-fa: "45216233"
+      w1ia7kik-meaning-de: ac20b788
+      w1ia7kik-word-en: 3d20a14c
+      w1ia7kik-word-fa: 8414294c
+      w1ia7kik-word-de: 374ca966
+      w0idaw3f-meaning-en: afc3a446
+      w0idaw3f-meaning-fa: ff0ad287
+      w0idaw3f-meaning-de: "55014281"
+      w0idaw3f-word-en: 7744cb5f
+      w0idaw3f-word-fa: 3cabd025
+      w0idaw3f-word-de: e0facf6f
+      w1hbm5c5-meaning-en: 0e63afd2
+      w1hbm5c5-meaning-fa: 0009aba9
+      w1hbm5c5-meaning-de: 3098ee76
+      w1hbm5c5-word-en: dfb4036e
+      w1hbm5c5-word-fa: b7289c28
+      w1hbm5c5-word-de: 54b13fa2
+      w044fa0n-meaning-en: 2f9e2fe6
+      w044fa0n-meaning-fa: 8950b257
+      w044fa0n-meaning-de: 2e80a6ec
+      w044fa0n-word-en: a2c2ee22
+      w044fa0n-word-fa: 8670abe3
+      w044fa0n-word-de: 78a23eea
+      w1ng2k6n-meaning-en: 83f690dd
+      w1ng2k6n-meaning-fa: 7dbbc8ee
+      w1ng2k6n-meaning-de: 24aa7f60
+      w1ng2k6n-word-en: cc0315ec
+      w1ng2k6n-word-fa: 6e3886a8
+      w1ng2k6n-word-de: a43628c5
+      w03b7z4m-meaning-en: fe30c91b
+      w03b7z4m-meaning-fa: baeb2d9c
+      w03b7z4m-meaning-de: "00256911"
+      w03b7z4m-word-en: 742f23a1
+      w03b7z4m-word-fa: c1afbbcf
+      w03b7z4m-word-de: 5e0a802a
+      w1wuc7hu-meaning-en: 743a736d
+      w1wuc7hu-meaning-fa: ecd712cc
+      w1wuc7hu-meaning-de: b7690c08
+      w1wuc7hu-word-en: 916c5c6a
+      w1wuc7hu-word-fa: 2a272b32
+      w1wuc7hu-word-de: 42290a00
+      w0oidfvl-meaning-en: a48ad737
+      w0oidfvl-meaning-fa: ec770f45
+      w0oidfvl-meaning-de: 3b27a73f
+      w0oidfvl-word-en: 3594700f
+      w0oidfvl-word-fa: 799b05f5
+      w0oidfvl-word-de: f166e9ea
+      w1pdzg67-meaning-en: fe337237
+      w1pdzg67-meaning-fa: "75355670"
+      w1pdzg67-meaning-de: 070add49
+      w1pdzg67-word-en: e872899c
+      w1pdzg67-word-fa: 7f84eac5
+      w1pdzg67-word-de: bbd2adef
+      w0c3wx3a-meaning-en: 2a20b501
+      w0c3wx3a-meaning-fa: e9f5bd3c
+      w0c3wx3a-meaning-de: 6b2910aa
+      w0c3wx3a-word-en: 355f779e
+      w0c3wx3a-word-fa: 53e1688d
+      w0c3wx3a-word-de: 0bdcb00f
+      w1tphwp6-meaning-en: b86d59d6
+      w1tphwp6-meaning-fa: 070cab25
+      w1tphwp6-meaning-de: 06243c04
+      w1tphwp6-word-en: 40becbb6
+      w1tphwp6-word-fa: 9796a41b
+      w1tphwp6-word-de: 13bb38dc

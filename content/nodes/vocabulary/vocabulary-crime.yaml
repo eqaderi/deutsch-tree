@@ -1,36 +1,504 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-crime
 kind: vocabulary
 level: B1
 chapter: b1-words-society
 order: 3
-status: coming-soon
+status: published
 title:
   en: "Crime and the police"
   fa: "جرم و پلیس"
   de: "Kriminalität und Polizei"
+attemptSize: 15
 words:
   - word: Kriminalpolizei
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: criminal investigation police, CID
+      fa: پلیس آگاهی
+    definition: der Teil der Polizei, der schwere Verbrechen aufklärt
+    example:
+      de: Die Kriminalpolizei sucht Zeugen für den Überfall am Bahnhof.
+      en: The CID is looking for witnesses to the robbery at the station.
+      fa: پلیس آگاهی دنبال شاهدانی برای سرقت مسلحانه در ایستگاه قطار است.
+    alsoAccepted: [die Kripo]
+
+  # Verbrecher is a person who commits crimes; Täter the one who did a given act.
   - word: Verbrecher
+    class: noun
+    article: der
+    plural: Verbrecher
+    level: B1
+    meaning:
+      en: criminal
+      fa: جنایتکار، تبهکار
+    definition: eine Person, die schwere Taten gegen das Gesetz begeht, zum Beispiel Menschen verletzt oder ausraubt
+    example:
+      de: Die Polizei hat den Verbrecher nach drei Tagen gefunden.
+      en: The police found the criminal after three days.
+      fa: پلیس جنایتکار را پس از سه روز پیدا کرد.
+    alsoAccepted: [die Verbrecherin, der Kriminelle, die Kriminelle, der Straftäter, die Straftäterin]
+    tooCloseTo: [Täter, Killer]
+
   - word: Dieb
+    class: noun
+    article: der
+    plural: Diebe
+    level: B1
+    meaning:
+      en: thief
+      fa: دزد
+    definition: eine Person, die Sachen nimmt, die anderen gehören
+    example:
+      de: Ein Dieb hat mir im Bus das Handy aus der Tasche genommen.
+      en: A thief took my phone out of my bag on the bus.
+      fa: دزدی در اتوبوس گوشی‌ام را از کیفم برداشت.
+    alsoAccepted: [die Diebin]
+    tooCloseTo: [Einbrecher]
+
   - word: Einbrecher
+    class: noun
+    article: der
+    plural: Einbrecher
+    level: B1
+    meaning:
+      en: burglar
+      fa: سارق منزل (دزدی که به زور وارد خانه می‌شود)
+    definition: eine Person, die eine Tür oder ein Fenster aufbricht, um in einem Haus etwas zu stehlen
+    example:
+      de: Die Einbrecher sind durch das Fenster in die Wohnung gekommen.
+      en: The burglars got into the flat through the window.
+      fa: سارقان از پنجره وارد آپارتمان شدند.
+    alsoAccepted: [die Einbrecherin]
+    tooCloseTo: [Dieb, Einbruch, einbrechen]
+
   - word: Einbruch
+    class: noun
+    article: der
+    plural: Einbrüche
+    level: B1
+    meaning:
+      en: burglary, break-in
+      fa: دستبرد (به خانه یا مغازه)
+    definition: wenn jemand mit Gewalt in ein Haus, eine Wohnung oder ein Geschäft geht, um etwas zu stehlen
+    example:
+      de: Nach dem Einbruch haben wir ein neues Schloss gekauft.
+      en: After the break-in we bought a new lock.
+      fa: بعد از دستبرد، قفل تازه‌ای خریدیم.
+    alsoAccepted: [der Einbruchdiebstahl]
+    tooCloseTo: [Einbrecher, einbrechen]
+
   - word: einbrechen
+    class: verb
+    level: B1
+    meaning:
+      en: to break in (to steal)
+      fa: دستبرد زدن (به زور وارد جایی شدن برای دزدی)
+    definition: mit Gewalt in ein Haus oder eine Wohnung gehen, um etwas zu stehlen
+    example:
+      de: Letzte Nacht sind Diebe in die Bäckerei eingebrochen.
+      en: Thieves broke into the bakery last night.
+      fa: دیشب دزدها به نانوایی دستبرد زدند.
+    tooCloseTo: [Einbruch, Einbrecher, stehlen]
+
   - word: stehlen
+    class: verb
+    level: B1
+    meaning:
+      en: to steal
+      fa: دزدیدن
+    definition: etwas nehmen, das einem anderen gehört, ohne zu fragen und ohne zu bezahlen
+    example:
+      de: Man hat mir am Bahnhof mein Fahrrad gestohlen.
+      en: My bike was stolen at the station.
+      fa: دوچرخه‌ام را در ایستگاه قطار دزدیدند.
+    alsoAccepted: [entwenden]
+    tooCloseTo: [einbrechen]
+
   - word: Täter
+    class: noun
+    article: der
+    plural: Täter
+    level: B1
+    meaning:
+      en: perpetrator, offender (the one who did it)
+      fa: عامل جرم، مجرم
+    definition: die Person, die eine bestimmte verbotene Sache getan hat
+    example:
+      de: Der Täter trug eine schwarze Jacke und eine Mütze.
+      en: The offender was wearing a black jacket and a cap.
+      fa: عامل جرم کاپشن سیاه و کلاه به تن داشت.
+    alsoAccepted: [die Täterin, der Straftäter, die Straftäterin]
+    tooCloseTo: [Verbrecher, Killer, Tat]
+
   - word: Zeuge
+    class: noun
+    article: der
+    plural: Zeugen
+    level: B1
+    meaning:
+      en: witness
+      fa: شاهد
+    definition: eine Person, die gesehen oder gehört hat, was passiert ist, und das später erzählt
+    example:
+      de: Eine Zeugin hat den Unfall genau gesehen.
+      en: A witness saw the accident clearly.
+      fa: شاهدی تصادف را به‌دقت دیده است.
+    alsoAccepted: [die Zeugin]
+
   - word: Verdacht
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: suspicion (that someone did something wrong)
+      fa: سوءظن (گمان به خطای کسی)
+    definition: wenn man glaubt, aber noch nicht sicher weiß, dass jemand etwas Schlechtes getan hat
+    example:
+      de: Die Polizei hat einen Verdacht, wer das Auto gestohlen hat.
+      en: The police have a suspicion about who stole the car.
+      fa: پلیس حدس می‌زند چه کسی ماشین را دزدیده است.
+    alsoAccepted: [der Argwohn]
+    tooCloseTo: [verdächtig]
+
   - word: verdächtig
+    class: adjective
+    level: B1
+    meaning:
+      en: suspicious (making people think something is wrong)
+      fa: مشکوک
+    definition: so, dass man glaubt, dass etwas nicht in Ordnung ist oder dass jemand etwas Verbotenes tut
+    example:
+      de: Bitte melden Sie verdächtige Taschen sofort dem Personal.
+      en: Please report suspicious bags to the staff at once.
+      fa: لطفاً کیف‌های مشکوک را فوراً به کارکنان اطلاع دهید.
+    alsoAccepted: [suspekt]
+    tooCloseTo: [Verdacht]
+
+  # verhaften and festnehmen both mean taking someone in; each is right when the other is asked for.
   - word: verhaften
+    class: verb
+    level: B1
+    meaning:
+      en: to arrest
+      fa: بازداشت کردن
+    definition: als Polizei jemanden mitnehmen und einsperren, weil er etwas Verbotenes getan haben soll
+    example:
+      de: Die Polizei hat gestern zwei Männer verhaftet.
+      en: The police arrested two men yesterday.
+      fa: پلیس دیروز دو مرد را بازداشت کرد.
+    alsoAccepted: [festnehmen, inhaftieren]
+    tooCloseTo: [festnehmen]
+
   - word: festnehmen
+    class: verb
+    level: B1
+    meaning:
+      en: to take into custody, to detain
+      fa: دستگیر کردن
+    definition: als Polizei jemanden fangen und zur Wache mitnehmen
+    example:
+      de: Die Polizisten haben den Dieb direkt im Geschäft festgenommen.
+      en: The police officers detained the thief right in the shop.
+      fa: مأموران پلیس دزد را همان‌جا در مغازه دستگیر کردند.
+    alsoAccepted: [verhaften, in Gewahrsam nehmen]
+    tooCloseTo: [verhaften]
+
   - word: anzeigen
+    class: verb
+    level: B1
+    meaning:
+      en: to report to the police, to press charges
+      fa: شکایت کردن (نزد پلیس)
+    definition: bei der Polizei offiziell sagen, dass jemand etwas Verbotenes getan hat, damit er bestraft wird
+    example:
+      de: Ich habe den Diebstahl bei der Polizei angezeigt.
+      en: I reported the theft to the police.
+      fa: سرقت را به پلیس گزارش دادم.
+    alsoAccepted: [Anzeige erstatten]
+
   - word: Tat
+    class: noun
+    article: die
+    plural: Taten
+    level: B1
+    meaning:
+      en: act, deed (often a crime)
+      fa: عمل، کار (اغلب جرم)
+    definition: etwas, das jemand getan hat, oft etwas Verbotenes
+    example:
+      de: Zur Zeit der Tat war der Mann schon im Urlaub.
+      en: At the time of the crime the man was already on holiday.
+      fa: آن مرد هنگام وقوع جرم در تعطیلات بود.
+    alsoAccepted: [die Straftat]
+    tooCloseTo: [Täter]
+
   - word: Gewalt
+    class: noun
+    article: die
+    plural: Gewalten
+    level: B1
+    meaning:
+      en: violence, force
+      fa: خشونت، زور
+    definition: wenn jemand mit Kraft andere Menschen verletzt oder Sachen kaputt macht
+    example:
+      de: Viele Eltern finden, dass es in Filmen zu viel Gewalt gibt.
+      en: Many parents think there is too much violence in films.
+      fa: بسیاری از پدر و مادرها معتقدند فیلم‌ها بیش از حد خشونت دارند.
+
   - word: Killer
+    class: noun
+    article: der
+    plural: Killer
+    level: B1
+    meaning:
+      en: killer, hit man (someone who kills, often for money)
+      fa: آدم‌کش، قاتل (اغلب در ازای پول)
+    definition: eine Person, die andere Menschen tötet, oft weil sie dafür Geld bekommt
+    example:
+      de: In dem Film sucht ein Polizist einen gefährlichen Killer.
+      en: In the film a police officer is hunting a dangerous killer.
+      fa: در این فیلم یک پلیس دنبال قاتلی خطرناک است.
+    alsoAccepted: [die Killerin, der Mörder, die Mörderin, der Auftragsmörder, die Auftragsmörderin, der Auftragskiller]
+    tooCloseTo: [Verbrecher, Täter]
+
   - word: Flucht
+    class: noun
+    article: die
+    plural: Fluchten
+    level: B1
+    meaning:
+      en: escape, flight (running away)
+      fa: فرار
+    definition: wenn jemand schnell von einem Ort weggeht, weil er Angst hat oder nicht gefangen werden will
+    example:
+      de: Auf der Flucht hat der Dieb seine Tasche verloren.
+      en: The thief lost his bag while running away.
+      fa: دزد هنگام فرار کیفش را گم کرد.
+    tooCloseTo: [fliehen]
+
   - word: fliehen
+    class: verb
+    level: B1
+    meaning:
+      en: to flee, to escape
+      fa: فرار کردن، گریختن
+    definition: schnell weggehen oder weglaufen, weil man in Gefahr ist oder nicht gefangen werden will
+    example:
+      de: Viele Menschen sind vor dem Krieg aus ihrem Land geflohen.
+      en: Many people fled their country because of the war.
+      fa: بسیاری از مردم به خاطر جنگ از کشورشان گریختند.
+    alsoAccepted: [flüchten, entkommen, sich flüchten]
+    tooCloseTo: [Flucht, verschwinden]
+
   - word: Spur
+    class: noun
+    article: die
+    plural: Spuren
+    level: B1
+    meaning:
+      en: trace, track (a mark left behind)
+      fa: رد، اثر (نشانه‌ای که از کسی یا چیزی به جا مانده)
+    definition: ein Zeichen, das zeigt, dass jemand an einem Ort war, zum Beispiel ein Fußabdruck
+    example:
+      de: Im Schnee sieht man die Spuren eines Fuchses.
+      en: You can see a fox's tracks in the snow.
+      fa: در برف ردپای یک روباه دیده می‌شود.
+    alsoAccepted: [die Fährte]
+
   - word: verstecken
+    class: verb
+    level: B1
+    meaning:
+      en: to hide (something or someone)
+      fa: پنهان کردن، قایم کردن
+    definition: etwas an einen Ort legen, wo andere es nicht sehen und nicht finden
+    example:
+      de: Meine Mutter versteckt die Schokolade immer im Schrank.
+      en: My mother always hides the chocolate in the cupboard.
+      fa: مادرم همیشه شکلات را در کمد قایم می‌کند.
+    alsoAccepted: [verbergen]
+
   - word: verschwinden
+    class: verb
+    level: B1
+    meaning:
+      en: to disappear, to vanish
+      fa: ناپدید شدن، غیب شدن
+    definition: plötzlich nicht mehr da sein, sodass man es oder ihn nicht mehr sehen kann
+    example:
+      de: Meine Brille ist schon wieder verschwunden.
+      en: My glasses have disappeared again.
+      fa: عینکم باز غیب شده است.
+    tooCloseTo: [fliehen]
+
   - word: Gefängnis
+    class: noun
+    article: das
+    plural: Gefängnisse
+    level: B1
+    meaning:
+      en: prison
+      fa: زندان
+    definition: ein Haus mit Mauern, in dem Menschen als Strafe für eine bestimmte Zeit leben müssen
+    example:
+      de: Der Mann muss drei Jahre ins Gefängnis.
+      en: The man has to go to prison for three years.
+      fa: آن مرد باید سه سال به زندان برود.
+    alsoAccepted: [die Haftanstalt, die Justizvollzugsanstalt, die Strafanstalt, die Justizanstalt]
+
+review:
+  - reviewer: "independent AI agents (three fresh Claude Opus 5.5 subagents, review
+      sheets only: all 138 questions, then 44 and 3 changed after the earlier
+      answers and objections; not people)"
+    date: 2026-11-28
+    questions:
+      w1hk1j6c-meaning-en: b576106d
+      w1hk1j6c-meaning-fa: f0bec3a0
+      w1hk1j6c-meaning-de: 3009124c
+      w1hk1j6c-word-en: dbb7ec1a
+      w1hk1j6c-word-fa: 63ee5085
+      w1hk1j6c-word-de: 5866d3a6
+      w0e9tv2d-meaning-en: d9988cc6
+      w0e9tv2d-meaning-fa: 8404324c
+      w0e9tv2d-meaning-de: "10849435"
+      w0e9tv2d-word-en: 9fbb28d8
+      w0e9tv2d-word-fa: 2fddc2b4
+      w0e9tv2d-word-de: d5880283
+      w0xfts8z-meaning-en: 7762c791
+      w0xfts8z-meaning-fa: d38f7e96
+      w0xfts8z-meaning-de: 24914f7f
+      w0xfts8z-word-en: 1cf50945
+      w0xfts8z-word-fa: 898352d6
+      w0xfts8z-word-de: 1e86d7a6
+      w1qpniue-meaning-en: dadef9dc
+      w1qpniue-meaning-fa: 0e87c662
+      w1qpniue-meaning-de: 45d0f1f6
+      w1qpniue-word-en: c61e67e6
+      w1qpniue-word-fa: 121e710f
+      w1qpniue-word-de: 0842c0b8
+      w1r1yhim-meaning-en: 9ae3b78c
+      w1r1yhim-meaning-fa: e125e1dc
+      w1r1yhim-meaning-de: d7438b7d
+      w1r1yhim-word-en: a37f21f6
+      w1r1yhim-word-fa: 467dd428
+      w1r1yhim-word-de: 8bf49629
+      w1bixsst-meaning-en: 173dd810
+      w1bixsst-meaning-fa: 6298a5c3
+      w1bixsst-meaning-de: 8beb8698
+      w1bixsst-word-en: cb6cddba
+      w1bixsst-word-fa: 832610a3
+      w1bixsst-word-de: 928af055
+      w0krkrel-meaning-en: f5b0ac48
+      w0krkrel-meaning-fa: c1a13ce8
+      w0krkrel-meaning-de: 4a1f78b1
+      w1ky8ax0-meaning-en: 458baeed
+      w1ky8ax0-meaning-fa: 89bccdc4
+      w1ky8ax0-meaning-de: a6076f84
+      w1ky8ax0-word-en: abfd23d3
+      w1ky8ax0-word-fa: 6e784def
+      w1ky8ax0-word-de: 8ac818fa
+      w1kquwmi-meaning-en: 0c8d0167
+      w1kquwmi-meaning-fa: b99fca3e
+      w1kquwmi-meaning-de: 44d90c7d
+      w1xglci3-meaning-en: 3d3c3acd
+      w1xglci3-meaning-fa: 564fa31c
+      w1xglci3-meaning-de: 3ca1b61c
+      w1xglci3-word-en: 876a849d
+      w1xglci3-word-fa: 9afe5472
+      w1xglci3-word-de: 6f672ddd
+      w1et8kek-meaning-en: fdeeb666
+      w1et8kek-meaning-fa: ceaf144b
+      w1et8kek-meaning-de: dc0bdd96
+      w1et8kek-word-en: bc9496bd
+      w1et8kek-word-fa: ec083cb3
+      w1et8kek-word-de: df5b04c8
+      w0r28i5a-meaning-en: 3b2e5319
+      w0r28i5a-meaning-fa: b0d68c84
+      w0r28i5a-meaning-de: 77a4f6d0
+      w0r28i5a-word-en: fec3800f
+      w0r28i5a-word-fa: 5c711970
+      w0r28i5a-word-de: 74adba0e
+      w0v3ilbm-meaning-en: f5d9306d
+      w0v3ilbm-meaning-fa: f4d38a3c
+      w0v3ilbm-meaning-de: dce141dd
+      w0v3ilbm-word-en: 429a3f4c
+      w0v3ilbm-word-fa: efeeda42
+      w0v3ilbm-word-de: 0c030687
+      w06nkb74-meaning-en: da652190
+      w06nkb74-meaning-fa: cc1bd9b7
+      w06nkb74-meaning-de: b1568717
+      w06nkb74-word-en: 03b6885c
+      w06nkb74-word-fa: 0b1bfeb2
+      w06nkb74-word-de: "30225446"
+      w0sj85rx-meaning-en: da15fd35
+      w0sj85rx-meaning-fa: cd6a2d9a
+      w0sj85rx-meaning-de: 33c314a3
+      w0sj85rx-word-en: b8d5a92c
+      w0sj85rx-word-fa: "400133e2"
+      w0sj85rx-word-de: 289dd7b4
+      w07tpt7g-meaning-en: 3957a6a8
+      w07tpt7g-meaning-fa: 2f2ffd9f
+      w07tpt7g-meaning-de: 093d478c
+      w07tpt7g-word-en: cbc22a96
+      w07tpt7g-word-fa: f2ebb100
+      w07tpt7g-word-de: b70791b8
+      w0kcunrv-meaning-en: 02f8d4c3
+      w0kcunrv-meaning-fa: 735273ef
+      w0kcunrv-meaning-de: 9a8a2a0f
+      w0kcunrv-word-en: a445fcb3
+      w0kcunrv-word-fa: 9af1d6ef
+      w0kcunrv-word-de: 7eeb3179
+      w0wjrez2-meaning-en: aef0efd1
+      w0wjrez2-meaning-fa: a67f3583
+      w0wjrez2-meaning-de: 49ab0020
+      w0wjrez2-word-en: fe8b32a2
+      w0wjrez2-word-fa: 7aa35aa2
+      w0wjrez2-word-de: f7e61559
+      w1fwkvm0-meaning-en: f7a9bdb9
+      w1fwkvm0-meaning-fa: d2c1d2f2
+      w1fwkvm0-meaning-de: 5a81d5d6
+      w03w6be2-meaning-en: 6f2cd356
+      w03w6be2-meaning-fa: f8ba1848
+      w03w6be2-meaning-de: 312c980c
+      w03w6be2-word-en: a4f4b422
+      w03w6be2-word-fa: bb3ce826
+      w03w6be2-word-de: fcd65544
+      w00h1bxd-meaning-en: 5ce70bb5
+      w00h1bxd-meaning-fa: 6d039f89
+      w00h1bxd-meaning-de: 04de8d15
+      w00h1bxd-word-en: dbd02281
+      w00h1bxd-word-fa: 02de0b73
+      w00h1bxd-word-de: aa7a24ad
+      w08jukg0-meaning-en: 69f7ac40
+      w08jukg0-meaning-fa: 57fc2d8a
+      w08jukg0-meaning-de: 9b662f00
+      w08jukg0-word-en: a70db865
+      w08jukg0-word-fa: a95d0d22
+      w08jukg0-word-de: c422c4e4
+      w0uhdbm2-meaning-en: bc769a62
+      w0uhdbm2-meaning-fa: d0265bec
+      w0uhdbm2-meaning-de: 2d50da90
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 12 questions changed by the alsoAccepted audit, then 8 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0krkrel-word-en: b5227424
+      w0krkrel-word-fa: 548eaee3
+      w0krkrel-word-de: 5d92b371
+      w1kquwmi-word-en: 8c97124f
+      w1kquwmi-word-fa: 4bdd5fea
+      w1kquwmi-word-de: 56b9d4db
+      w1fwkvm0-word-en: 38ecb825
+      w1fwkvm0-word-fa: b0c985a7
+      w1fwkvm0-word-de: 0f68dc76
+      w0uhdbm2-word-en: f0c3edf3
+      w0uhdbm2-word-fa: b6fb3a65
+      w0uhdbm2-word-de: d6a5d224

@@ -1,34 +1,401 @@
 # Vocabulary theme of A1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# A preposition has several meanings; each entry names the one or two met first, with a word in
+# brackets that tells it apart from its neighbours (aus, von, ab; nach, zu). The definition in
+# simple German shows the word's place in a sentence with "…".
 id: vocabulary-prepositions
 kind: vocabulary
 level: A1
 chapter: a1-words-small-words
 order: 5
-status: coming-soon
+status: published
 title:
   en: "Prepositions"
   fa: "حرف‌های اضافه"
   de: "Präpositionen"
+attemptSize: 15
 words:
-  - word: an
-  - word: auf
-  - word: aus
-  - word: bei
-  - word: bis
-  - word: durch
-  - word: für
-  - word: gegen
   - word: in
-  - word: mit
-  - word: nach
-  - word: ohne
-  - word: seit
-  - word: über
-  - word: um
+    class: preposition
+    level: A1
+    meaning:
+      en: in, into
+      fa: در، داخل
+    definition: "drinnen, nicht draußen: … dem Haus, … der Stadt"
+    example:
+      de: Ich wohne in Hamburg.
+      en: I live in Hamburg.
+      fa: در هامبورگ زندگی می‌کنم.
+
+  - word: auf
+    class: preposition
+    level: A1
+    meaning:
+      en: on (on top of)
+      fa: روی
+    definition: "oben, mit Kontakt: Die Tasse steht … dem Tisch."
+    example:
+      de: Die Katze schläft auf dem Sofa.
+      en: The cat is sleeping on the sofa.
+      fa: گربه روی مبل خوابیده است.
+
+  - word: an
+    class: preposition
+    level: A1
+    meaning:
+      en: at, on (at the side of, touching)
+      fa: کنار، به (چسبیده به چیزی)
+    definition: "ganz nah, mit Kontakt zur Seite: Das Bild hängt … der Wand."
+    example:
+      de: Wir treffen uns an der Haltestelle.
+      en: We're meeting at the bus stop.
+      fa: سر ایستگاه اتوبوس همدیگر را می‌بینیم.
+
   - word: unter
-  - word: von
+    class: preposition
+    level: A1
+    meaning:
+      en: under, below
+      fa: زیر
+    definition: "tiefer als etwas: Die Katze liegt … dem Bett."
+    example:
+      de: Der Hund schläft unter dem Tisch.
+      en: The dog sleeps under the table.
+      fa: سگ زیر میز می‌خوابد.
+
+  - word: über
+    class: preposition
+    level: A1
+    meaning:
+      en: above, over; about (a topic)
+      fa: بالای (بدون تماس)؛ دربارهٔ
+    definition: "oben, aber ohne Kontakt: Die Lampe hängt … dem Tisch. Auch das Thema: ein Buch … Berlin"
+    example:
+      de: Wir sprechen über das Wetter.
+      en: We're talking about the weather.
+      fa: دربارهٔ هوا صحبت می‌کنیم.
+
   - word: vor
-  - word: zu
+    class: preposition
+    level: A1
+    meaning:
+      en: in front of; before; ago
+      fa: جلوی؛ قبل از؛ پیش
+    definition: "auf der Seite vorne: Das Auto steht … dem Haus. Auch: früher als, zum Beispiel … dem Essen"
+    example:
+      de: Das Auto steht vor dem Haus.
+      en: The car is in front of the house.
+      fa: ماشین جلوی خانه است.
+
   - word: zwischen
+    class: preposition
+    level: A1
+    meaning:
+      en: between
+      fa: بین، میان
+    definition: "in der Mitte von zwei Sachen: Das Kind sitzt … Mama und Papa."
+    example:
+      de: Die Apotheke ist zwischen der Bank und der Post.
+      en: The pharmacy is between the bank and the post office.
+      fa: داروخانه بین بانک و ادارهٔ پست است.
+
+  - word: aus
+    class: preposition
+    level: A1
+    meaning:
+      en: out of; from (a country or a town)
+      fa: از (درون چیزی، از کشوری یا شهری)
+    definition: "von innen nach draußen; auch das Land, wo man herkommt: Ich komme … Polen."
+    example:
+      de: Sie kommt aus Afghanistan.
+      en: She is from Afghanistan.
+      fa: او اهل افغانستان است.
+
+  - word: von
+    class: preposition
+    level: A1
+    meaning:
+      en: from (a person or a starting point); of
+      fa: از (کسی یا نقطهٔ شروع)
+    definition: "nennt den Anfang oder die Person: ein Brief … meiner Mutter, … Montag bis Freitag"
+    example:
+      de: Ich habe eine E-Mail von meinem Chef bekommen.
+      en: I got an e-mail from my boss.
+      fa: از رئیسم ایمیلی گرفتم.
+
   - word: ab
+    class: preposition
+    level: A1
+    meaning:
+      en: from (a time on), starting at
+      fa: از (این زمان به بعد)
+    definition: "nennt den Anfang, und es geht danach weiter: … Montag habe ich Urlaub."
+    example:
+      de: Ab Montag arbeite ich wieder.
+      en: From Monday I'm working again.
+      fa: از دوشنبه دوباره کار می‌کنم.
+    tooCloseTo: [von]
+
+  - word: nach
+    class: preposition
+    level: A1
+    meaning:
+      en: after; to (a town or a country)
+      fa: بعد از؛ به (شهری یا کشوری)
+    definition: "später als: … dem Essen; auch das Ziel einer Reise: Ich fahre … Berlin."
+    example:
+      de: Nach der Arbeit fahre ich nach Hause.
+      en: After work I go home.
+      fa: بعد از کار به خانه می‌روم.
+
+  - word: zu
+    class: preposition
+    level: A1
+    meaning:
+      en: to (a person, or a place such as the doctor's)
+      fa: به سوی (کسی یا جایی)، پیش (کسی)
+    definition: "nennt das Ziel, eine Person oder einen Ort: Ich gehe … meiner Oma."
+    example:
+      de: Ich fahre mit dem Rad zu meiner Freundin.
+      en: I'm cycling to my friend's.
+      fa: با دوچرخه پیش دوستم می‌روم.
+
+  - word: bei
+    class: preposition
+    level: A1
+    meaning:
+      en: at (someone's home or company), near
+      fa: نزد (کسی)، در (شرکتی)، نزدیک
+    definition: "am Ort von einer Person oder Firma: Ich wohne … meinen Eltern."
+    example:
+      de: Ich arbeite bei einer Bank.
+      en: I work at a bank.
+      fa: در یک بانک کار می‌کنم.
+
+  - word: mit
+    class: preposition
+    level: A1
+    meaning:
+      en: with
+      fa: با
+    definition: "zusammen; auch womit man etwas macht: Ich fahre … dem Bus."
+    example:
+      de: Ich gehe mit meiner Freundin ins Kino.
+      en: I'm going to the cinema with my friend.
+      fa: با دوستم به سینما می‌روم.
+
+  - word: ohne
+    class: preposition
+    level: A1
+    meaning:
+      en: without
+      fa: بدون
+    definition: "nicht mit: Kaffee … Zucker"
+    example:
+      de: Ich trinke Kaffee ohne Milch.
+      en: I drink coffee without milk.
+      fa: قهوه را بدون شیر می‌نوشم.
+
+  - word: für
+    class: preposition
+    level: A1
+    meaning:
+      en: for
+      fa: برای
+    definition: "nennt die Person, die etwas bekommt, oder den Zweck: Das Geschenk ist … dich."
+    example:
+      de: Das Geschenk ist für meine Mutter.
+      en: The present is for my mother.
+      fa: هدیه برای مادرم است.
+
+  - word: gegen
+    class: preposition
+    level: A1
+    meaning:
+      en: against; at about (a time)
+      fa: علیه، در برابر؛ حدود (ساعتی)
+    definition: "nicht für, sondern dagegen; auch: ungefähr um, zum Beispiel … acht Uhr"
+    example:
+      de: Heute spielen wir gegen Bremen.
+      en: Today we're playing against Bremen.
+      fa: امروز مقابل برمن بازی می‌کنیم.
+
+  - word: durch
+    class: preposition
+    level: A1
+    meaning:
+      en: through
+      fa: از میان، از وسط
+    definition: "von einer Seite zur anderen Seite: … den Park gehen"
+    example:
+      de: Wir gehen durch den Park.
+      en: We walk through the park.
+      fa: از وسط پارک می‌رویم.
+
+  - word: um
+    class: preposition
+    level: A1
+    meaning:
+      en: at (a clock time); around
+      fa: ساعت (زمان دقیق)؛ دور (چیزی)
+    definition: "nennt die genaue Uhrzeit: … acht Uhr; auch: rundherum"
+    example:
+      de: Der Film beginnt um acht Uhr.
+      en: The film starts at eight o'clock.
+      fa: فیلم ساعت هشت شروع می‌شود.
+
+  - word: bis
+    class: preposition
+    level: A1
+    meaning:
+      en: until, up to
+      fa: تا
+    definition: "nennt das Ende von einer Zeit oder einem Weg: von Montag … Freitag"
+    example:
+      de: Der Laden ist bis acht Uhr offen.
+      en: The shop is open until eight o'clock.
+      fa: مغازه تا ساعت هشت باز است.
+
+  - word: seit
+    class: preposition
+    level: A1
+    meaning:
+      en: since, for (a time up to now)
+      fa: از (زمانی در گذشته تا حالا)
+    definition: "von einem Punkt in der Vergangenheit bis jetzt: … zwei Jahren"
+    example:
+      de: Ich lerne seit drei Monaten Deutsch.
+      en: I've been learning German for three months.
+      fa: سه ماه است که آلمانی یاد می‌گیرم.
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; 126, then 14 questions)
+    date: 2026-11-28
+    questions:
+      w0k6c8yy-meaning-en: b8342bbd
+      w0k6c8yy-meaning-fa: 003816f4
+      w0k6c8yy-meaning-de: 4c16dfb1
+      w0k6c8yy-word-en: dcd27aa1
+      w0k6c8yy-word-fa: 3a948e22
+      w0k6c8yy-word-de: ccfa020c
+      w13ew1tz-meaning-en: c09a3968
+      w13ew1tz-meaning-fa: 99432e7c
+      w13ew1tz-meaning-de: fa4a3182
+      w13ew1tz-word-en: a9166418
+      w13ew1tz-word-fa: 2b7ee9c1
+      w13ew1tz-word-de: b7677954
+      w0h1540s-meaning-en: 19b3f02f
+      w0h1540s-meaning-fa: 9a70f740
+      w0h1540s-meaning-de: c4e35f24
+      w0h1540s-word-en: 008e2c40
+      w0h1540s-word-fa: 046f86ab
+      w0h1540s-word-de: 8870832b
+      w19cldmt-meaning-en: f24d646e
+      w19cldmt-meaning-fa: 44fb8293
+      w19cldmt-meaning-de: 16ec0949
+      w19cldmt-word-en: 1625fe62
+      w19cldmt-word-fa: 0bb4ffb8
+      w19cldmt-word-de: 4c677279
+      w0k6ae88-meaning-en: "738e8509"
+      w0k6ae88-meaning-fa: 1bafb13f
+      w0k6ae88-meaning-de: aa94b933
+      w0k6ae88-word-en: 70ea0564
+      w0k6ae88-word-fa: 4fcbf111
+      w0k6ae88-word-de: b93475c1
+      w0afshim-meaning-en: b45d51bf
+      w0afshim-meaning-fa: bc5c3e89
+      w0afshim-meaning-de: 65794eca
+      w0afshim-word-en: 2bc69ab6
+      w0afshim-word-fa: fd218849
+      w0afshim-word-de: 3964fb05
+      w1qqxn5k-meaning-en: d14cef4a
+      w1qqxn5k-meaning-fa: 4c4ffd32
+      w1qqxn5k-meaning-de: 5bcc41ce
+      w1qqxn5k-word-en: 44c2c7f6
+      w1qqxn5k-word-fa: 60bb5026
+      w1qqxn5k-word-de: b461f4df
+      w01v174a-meaning-en: abe10dbc
+      w01v174a-meaning-fa: 72c98f7f
+      w01v174a-meaning-de: 94ba4d22
+      w01v174a-word-en: a829bc8a
+      w01v174a-word-fa: a222a51a
+      w01v174a-word-de: e2d155f6
+      w0o9pnhp-meaning-en: 3ed0f331
+      w0o9pnhp-meaning-fa: ec8d0e14
+      w0o9pnhp-meaning-de: "11464699"
+      w0o9pnhp-word-en: f0900643
+      w0o9pnhp-word-fa: 0cc38d68
+      w0o9pnhp-word-de: 9752e41b
+      w0yndx4e-meaning-en: 895a471f
+      w0yndx4e-meaning-fa: 06609b8b
+      w0yndx4e-meaning-de: f74ed17c
+      w0yndx4e-word-en: "03304023"
+      w0yndx4e-word-fa: abfd6f5c
+      w0yndx4e-word-de: 5e67a26e
+      w1qjbo61-meaning-en: a90a951c
+      w1qjbo61-meaning-fa: ced39f6d
+      w1qjbo61-meaning-de: 39e7326a
+      w1qjbo61-word-en: c3dfcee9
+      w1qjbo61-word-fa: 1d768679
+      w1qjbo61-word-de: 7b20b23d
+      w0idfp8n-meaning-en: 7880ac8a
+      w0idfp8n-meaning-fa: "58438419"
+      w0idfp8n-meaning-de: cd54e063
+      w0idfp8n-word-en: dfd79c24
+      w0idfp8n-word-fa: 9b0e42b5
+      w0idfp8n-word-de: b78b07e7
+      w19kl24p-meaning-en: e3f7ea56
+      w19kl24p-meaning-fa: 3de45479
+      w19kl24p-meaning-de: 24ff0098
+      w19kl24p-word-en: 31a0b7fe
+      w19kl24p-word-fa: c0fec3ae
+      w19kl24p-word-de: 0f56395c
+      w1yz7qud-meaning-en: cb9f7c37
+      w1yz7qud-meaning-fa: d394fe35
+      w1yz7qud-meaning-de: dde8cfb6
+      w1yz7qud-word-en: 736ba3f0
+      w1yz7qud-word-fa: a37396bd
+      w1yz7qud-word-de: "59672450"
+      w0ed1lws-meaning-en: 19fb3b3b
+      w0ed1lws-meaning-fa: 5c0cea50
+      w0ed1lws-meaning-de: b7452871
+      w0ed1lws-word-en: 3358826b
+      w0ed1lws-word-fa: 7d59d656
+      w0ed1lws-word-de: 28fa6ecd
+      w099vyqb-meaning-en: dbecf0ab
+      w099vyqb-meaning-fa: 065d2e0b
+      w099vyqb-meaning-de: e5375923
+      w099vyqb-word-en: 4f2fc995
+      w099vyqb-word-fa: "65442976"
+      w099vyqb-word-de: 6f79f887
+      w0szc7ao-meaning-en: 0c59d85f
+      w0szc7ao-meaning-fa: 225e0b1f
+      w0szc7ao-meaning-de: 037b73bc
+      w0szc7ao-word-en: d47d7e88
+      w0szc7ao-word-fa: 87a8d0ea
+      w0szc7ao-word-de: 6490464b
+      w1nqub1l-meaning-en: 9d2989a2
+      w1nqub1l-meaning-fa: c227d296
+      w1nqub1l-meaning-de: 9fa4c523
+      w1nqub1l-word-en: 4f1d8681
+      w1nqub1l-word-fa: a20c06fe
+      w1nqub1l-word-de: d9b17f15
+      w0jf5qf7-meaning-en: 86bb8b39
+      w0jf5qf7-meaning-fa: c852c318
+      w0jf5qf7-meaning-de: ed5b3cd1
+      w0jf5qf7-word-en: ea6d7703
+      w0jf5qf7-word-fa: decea3c7
+      w0jf5qf7-word-de: fcf53d11
+      w1f25cxv-meaning-en: 6909a2a4
+      w1f25cxv-meaning-fa: 98fd1324
+      w1f25cxv-meaning-de: 0862a1fc
+      w1f25cxv-word-en: 25d8465b
+      w1f25cxv-word-fa: "19810463"
+      w1f25cxv-word-de: d635a600
+      w0daizt2-meaning-en: dd71ce5c
+      w0daizt2-meaning-fa: f6cd9e0c
+      w0daizt2-meaning-de: 3d3bebdc
+      w0daizt2-word-en: 4b460845
+      w0daizt2-word-fa: b54ad4f7
+      w0daizt2-word-de: 5e74ee27

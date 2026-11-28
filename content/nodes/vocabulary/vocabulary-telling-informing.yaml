@@ -1,40 +1,546 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-telling-informing
 kind: vocabulary
 level: B1
 chapter: b1-words-thinking-talking
 order: 6
-status: coming-soon
+status: published
 title:
   en: "Telling and informing"
   fa: "خبر دادن و آگاه کردن"
   de: "Mitteilen und Informieren"
+attemptSize: 15
 words:
   - word: mitteilen
+    class: verb
+    level: B1
+    meaning:
+      en: to inform, to notify (often officially)
+      fa: اطلاع دادن، به اطلاع رساندن (اغلب رسمی)
+    definition: jemandem eine Information geben, oft in einem Brief oder offiziell
+    example:
+      de: Wir teilen Ihnen mit, dass Ihr Antrag angenommen wurde.
+      en: We are writing to inform you that your application has been approved.
+      fa: به اطلاع شما می‌رسانیم که درخواستتان پذیرفته شد.
+    tooCloseTo: [Bescheid geben, Bescheid sagen, melden]
+
+  # Taught in the sense "to report": "einen Schaden melden".
   - word: melden
+    class: verb
+    level: B1
+    meaning:
+      en: to report (to an office or a person in charge)
+      fa: گزارش دادن (به مقام مسئول)
+    definition: einem Amt, der Polizei oder einer Versicherung offiziell sagen, dass etwas passiert ist
+    example:
+      de: Bitte melden Sie den Schaden sofort der Versicherung.
+      en: Please report the damage to the insurance company immediately.
+      fa: لطفاً خسارت را فوراً به شرکت بیمه گزارش دهید.
+
   - word: ankündigen
+    class: verb
+    level: B1
+    meaning:
+      en: to announce (in advance)
+      fa: از پیش خبر دادن
+    definition: vorher sagen, dass etwas bald kommt oder passiert
+    example:
+      de: Der Lehrer hat für Freitag einen Test angekündigt.
+      en: The teacher has announced a test for Friday.
+      fa: معلم از پیش خبر داده است که جمعه امتحان داریم.
+    tooCloseTo: [bekannt geben]
+
   - word: bekannt geben
+    class: verb
+    level: B1
+    meaning:
+      en: to make public, to make known (officially)
+      fa: اعلام کردن (به همه)
+    definition: eine Information offiziell allen sagen
+    example:
+      de: Die Firma hat heute die neuen Preise bekannt gegeben.
+      en: The company announced the new prices today.
+      fa: شرکت امروز قیمت‌های تازه را اعلام کرد.
+    alsoAccepted: [bekanntgeben, bekannt machen, bekanntmachen, veröffentlichen, verkünden]
+
+  # Bescheid geben and Bescheid sagen are the same; they share a meaning and accept each other.
   - word: Bescheid geben
+    class: verb
+    level: B1
+    meaning:
+      en: to let (someone) know
+      fa: خبر دادن (به کسی)
+    definition: jemandem sagen, was er wissen muss, zum Beispiel ob man kommt
+    example:
+      de: Gib mir bitte Bescheid, wenn du angekommen bist.
+      en: Please let me know when you've arrived.
+      fa: لطفاً وقتی رسیدی به من خبر بده.
+    alsoAccepted: [Bescheid sagen]
+    tooCloseTo: [Bescheid sagen]
+
   - word: Bescheid sagen
+    class: verb
+    level: B1
+    meaning:
+      en: to let (someone) know
+      fa: خبر دادن (به کسی)
+    definition: jemandem sagen, was er wissen muss, zum Beispiel ob man kommt
+    example:
+      de: Sag mir Bescheid, ob du am Sonntag Zeit hast.
+      en: Let me know whether you're free on Sunday.
+      fa: به من خبر بده که یکشنبه وقت داری یا نه.
+    alsoAccepted: [Bescheid geben]
+
   - word: ansprechen
+    class: verb
+    level: B1
+    meaning:
+      en: to raise (a topic), to speak to (someone)
+      fa: مطرح کردن (موضوعی)، سر صحبت را با کسی باز کردن
+    definition: ein Thema in einem Gespräch zur Sprache bringen oder mit einer fremden Person ein Gespräch beginnen
+    example:
+      de: Ich möchte heute ein schwieriges Thema ansprechen.
+      en: I'd like to raise a difficult topic today.
+      fa: امروز می‌خواهم موضوع دشواری را مطرح کنم.
+    tooCloseTo: [besprechen]
+
   - word: besprechen
+    class: verb
+    level: B1
+    meaning:
+      en: to discuss, to talk over
+      fa: گفت‌وگو کردن (دربارهٔ چیزی)، بررسی کردن
+    definition: über etwas genau sprechen, um eine Lösung zu finden
+    example:
+      de: Das besprechen wir morgen in Ruhe.
+      en: We'll talk it over calmly tomorrow.
+      fa: فردا با آرامش درباره‌اش گفت‌وگو می‌کنیم.
+
+  # The scope list gives "sich": the verb is always "sich erkundigen".
   - word: erkundigen
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to enquire, to ask (for information)
+      fa: پرس‌وجو کردن، جویا شدن
+    definition: nach Informationen fragen
+    example:
+      de: Ich habe mich nach den Öffnungszeiten erkundigt.
+      en: I enquired about the opening hours.
+      fa: دربارهٔ ساعت‌های کاری پرس‌وجو کردم.
+    alsoAccepted: [sich informieren]
+
   - word: hinweisen
+    class: verb
+    level: B1
+    meaning:
+      en: to point out
+      fa: اشاره کردن (به نکته‌ای)، تذکر دادن
+    definition: jemandem sagen, dass er auf etwas achten soll
+    example:
+      de: Ich möchte Sie darauf hinweisen, dass das Rauchen hier verboten ist.
+      en: I'd like to point out that smoking is not allowed here.
+      fa: لازم است تذکر بدهم که سیگار کشیدن این‌جا ممنوع است.
+
   - word: ausrichten
+    class: verb
+    level: B1
+    meaning:
+      en: to pass on (a message)
+      fa: رساندن (پیغام)
+    definition: eine Nachricht von einer Person an eine andere weitergeben
+    example:
+      de: Kannst du ihm ausrichten, dass ich später komme?
+      en: Can you tell him I'll be coming later?
+      fa: می‌توانی به او بگویی که دیرتر می‌آیم؟
+    alsoAccepted: [weitergeben, weitersagen]
+    tooCloseTo: [hinterlassen]
+
   - word: hinterlassen
+    class: verb
+    level: B1
+    meaning:
+      en: to leave (a message)
+      fa: گذاشتن (پیغام)
+    definition: eine Nachricht für jemanden dalassen, der gerade nicht da ist
+    example:
+      de: Sie können gern eine Nachricht hinterlassen.
+      en: You're welcome to leave a message.
+      fa: می‌توانید پیغام بگذارید.
+
   - word: unterbrechen
+    class: verb
+    level: B1
+    meaning:
+      en: to interrupt
+      fa: قطع کردن (حرف یا کار کسی)
+    definition: jemanden beim Sprechen stoppen, weil man selbst etwas sagen will
+    example:
+      de: Entschuldigung, dass ich Sie unterbreche.
+      en: Sorry to interrupt you.
+      fa: ببخشید که حرفتان را قطع می‌کنم.
+    alsoAccepted: [ins Wort fallen]
+
   - word: schweigen
+    class: verb
+    level: B1
+    meaning:
+      en: to be silent, to say nothing
+      fa: سکوت کردن، ساکت ماندن
+    definition: nichts sagen
+    example:
+      de: Er hat die ganze Zeit geschwiegen.
+      en: He said nothing the whole time.
+      fa: او تمام مدت سکوت کرد.
+
   - word: versprechen
+    class: verb
+    level: B1
+    meaning:
+      en: to promise
+      fa: قول دادن
+    definition: sagen, dass man etwas ganz sicher tun wird
+    example:
+      de: Ich verspreche dir, dass ich pünktlich bin.
+      en: I promise you I'll be on time.
+      fa: قول می‌دهم سر وقت بیایم.
+
   - word: Rückmeldung
+    class: noun
+    article: die
+    plural: Rückmeldungen
+    level: B1
+    meaning:
+      en: feedback, reply
+      fa: بازخورد، پاسخ
+    definition: eine Antwort oder Meinung zu etwas, das man gemacht oder gefragt hat
+    example:
+      de: Bitte geben Sie mir bis Freitag eine Rückmeldung.
+      en: Please get back to me by Friday.
+      fa: لطفاً تا جمعه به من پاسخ بدهید.
+    alsoAccepted: [das Feedback]
+
   - word: Kommunikation
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: communication
+      fa: ارتباط، برقراری ارتباط
+    definition: der Austausch von Informationen zwischen Menschen
+    example:
+      de: Gute Kommunikation ist im Team sehr wichtig.
+      en: Good communication is very important in a team.
+      fa: ارتباط خوب در کار گروهی بسیار مهم است.
+
   - word: Dialog
+    class: noun
+    article: der
+    plural: Dialoge
+    level: B1
+    meaning:
+      en: dialogue
+      fa: گفت‌وگو، دیالوگ
+    definition: ein Gespräch zwischen zwei oder mehr Personen
+    example:
+      de: Hört den Dialog und beantwortet die Fragen.
+      en: Listen to the dialogue and answer the questions.
+      fa: به گفت‌وگو گوش کنید و به پرسش‌ها پاسخ دهید.
+    alsoAccepted: [das Gespräch]
+
   - word: Rede
+    class: noun
+    article: die
+    plural: Reden
+    level: B1
+    meaning:
+      en: speech (to an audience)
+      fa: سخنرانی
+    definition: wenn eine Person vor vielen Menschen spricht
+    example:
+      de: Der Bürgermeister hat eine kurze Rede gehalten.
+      en: The mayor gave a short speech.
+      fa: شهردار سخنرانی کوتاهی کرد.
+
+  # Taught in the sense "expression" (plural Ausdrücke), not "printout" (plural Ausdrucke).
   - word: Ausdruck
+    class: noun
+    article: der
+    plural: Ausdrücke
+    level: B1
+    meaning:
+      en: expression (a word or phrase)
+      fa: اصطلاح، عبارت
+    definition: ein Wort oder eine feste Gruppe von Wörtern, mit denen man etwas Bestimmtes sagt
+    example:
+      de: Diesen Ausdruck kenne ich nicht. Was bedeutet er?
+      en: I don't know this expression. What does it mean?
+      fa: این اصطلاح را نمی‌شناسم. معنی‌اش چیست؟
+    alsoAccepted: [die Wendung, die Redewendung]
+
   - word: Erklärung
+    class: noun
+    article: die
+    plural: Erklärungen
+    level: B1
+    meaning:
+      en: explanation
+      fa: توضیح
+    definition: Worte, mit denen man sagt, wie oder warum etwas so ist
+    example:
+      de: Danke für die gute Erklärung, jetzt verstehe ich es.
+      en: Thanks for the good explanation, now I understand it.
+      fa: ممنون از توضیح خوبت؛ حالا می‌فهمم.
+    tooCloseTo: [Beschreibung]
+
   - word: Beschreibung
+    class: noun
+    article: die
+    plural: Beschreibungen
+    level: B1
+    meaning:
+      en: description
+      fa: توصیف، شرح
+    definition: Worte, die sagen, wie eine Person oder Sache aussieht oder ist
+    example:
+      de: Die Beschreibung der Wohnung im Internet war besser als die Wohnung selbst.
+      en: The description of the flat online was better than the flat itself.
+      fa: توصیف آپارتمان در اینترنت بهتر از خود آپارتمان بود.
+
   - word: duzen
+    class: verb
+    level: B1
+    meaning:
+      en: to use the informal "you" (du) with someone
+      fa: کسی را «تو» خطاب کردن
+    definition: zu einer Person „du“ sagen, nicht „Sie“
+    example:
+      de: In unserer Firma duzen sich alle.
+      en: In our company everyone uses "du" with each other.
+      fa: در شرکت ما همه همدیگر را «تو» خطاب می‌کنند.
+    tooCloseTo: [siezen]
+
+  # The scope list gives "(sich)": taught without it, "jemanden siezen" ("wir siezen uns" is reciprocal).
   - word: siezen
+    class: verb
+    level: B1
+    meaning:
+      en: to use the formal "you" (Sie) with someone
+      fa: کسی را «شما» خطاب کردن
+    definition: zu einer Person „Sie“ sagen, nicht „du“
+    example:
+      de: Meinen Chef sieze ich.
+      en: I use "Sie" with my boss.
+      fa: رئیسم را «شما» خطاب می‌کنم.
+
   - word: winken
+    class: verb
+    level: B1
+    meaning:
+      en: to wave
+      fa: دست تکان دادن
+    definition: die Hand hin und her bewegen, zum Beispiel um jemanden zu grüßen
+    example:
+      de: Die Kinder winken dem Zug.
+      en: The children wave at the train.
+      fa: بچه‌ها برای قطار دست تکان می‌دهند.
+
   - word: Zeichen
+    class: noun
+    article: das
+    plural: Zeichen
+    level: B1
+    meaning:
+      en: sign, signal
+      fa: نشانه، علامت
+    definition: etwas, das man sieht oder hört und das etwas sagen will, zum Beispiel eine Bewegung mit der Hand
+    example:
+      de: Er hat mir ein Zeichen gegeben, dass ich anfangen soll.
+      en: He gave me a sign to start.
+      fa: به من علامت داد که شروع کنم.
+    tooCloseTo: [Symbol]
+
   - word: Symbol
+    class: noun
+    article: das
+    plural: Symbole
+    level: B1
+    meaning:
+      en: symbol
+      fa: نماد
+    definition: ein Bild oder Ding, das für eine Idee steht, zum Beispiel ein Herz für die Liebe
+    example:
+      de: Die Taube ist ein Symbol für den Frieden.
+      en: The dove is a symbol of peace.
+      fa: کبوتر نماد صلح است.
+    alsoAccepted: [das Zeichen, das Sinnbild]
+
+review:
+  - reviewer: an independent AI agent
+    date: 2026-11-28
+    questions:
+      w1y4fqek-meaning-en: 961c8e14
+      w1y4fqek-meaning-fa: 2bf26d7b
+      w1y4fqek-meaning-de: 28a63b99
+      w1y4fqek-word-en: b1bd775b
+      w1y4fqek-word-fa: 22e3ad3c
+      w1y4fqek-word-de: 3bf47648
+      w1v3wrc1-meaning-en: d2e64956
+      w1v3wrc1-meaning-fa: b0b72a1f
+      w1v3wrc1-meaning-de: 29ac806f
+      w1v3wrc1-word-en: ac55ef41
+      w1v3wrc1-word-fa: b34fc292
+      w1v3wrc1-word-de: 379f57aa
+      w1559mwu-meaning-en: def1210a
+      w1559mwu-meaning-fa: 7edfdea4
+      w1559mwu-meaning-de: 8c094728
+      w1559mwu-word-en: c399ac58
+      w1559mwu-word-fa: a1830e2c
+      w1559mwu-word-de: b6349e12
+      w0n739ot-meaning-en: 50593a80
+      w0n739ot-meaning-fa: 7766f08f
+      w0n739ot-meaning-de: f9dcf2a6
+      w0n739ot-word-en: f2be2cf0
+      w0n739ot-word-fa: 1cb7c6ee
+      w0n739ot-word-de: 21046d89
+      w0seqx0z-meaning-en: 40c85ba6
+      w0seqx0z-meaning-fa: "32003292"
+      w0seqx0z-meaning-de: 1b31ee63
+      w0seqx0z-word-en: ad3b47c5
+      w0seqx0z-word-fa: a24d66ec
+      w0seqx0z-word-de: a49d5a46
+      w08qirmc-meaning-en: 9c728d63
+      w08qirmc-meaning-fa: 47fa2bfa
+      w08qirmc-meaning-de: 0224f8bd
+      w08qirmc-word-en: 63a70ebf
+      w08qirmc-word-fa: b56b487f
+      w08qirmc-word-de: 8189ff71
+      w12gctir-meaning-en: 5147ba13
+      w12gctir-meaning-fa: dc212d11
+      w12gctir-meaning-de: b27b34de
+      w12gctir-word-en: f2905b31
+      w12gctir-word-fa: ba927383
+      w12gctir-word-de: 876752da
+      w06erswk-meaning-en: d780ad35
+      w06erswk-meaning-fa: "51117990"
+      w06erswk-meaning-de: 27cde8e9
+      w06erswk-word-en: 6d2f5ff9
+      w06erswk-word-fa: f6812d3f
+      w06erswk-word-de: 741d9bae
+      w0ay8gz9-meaning-en: 9a550996
+      w0ay8gz9-meaning-fa: 8d5ca115
+      w0ay8gz9-meaning-de: 13079b3f
+      w0ay8gz9-word-en: 369d3821
+      w0ay8gz9-word-fa: 2736eadb
+      w0ay8gz9-word-de: c9e5e73e
+      w09dm9d9-meaning-en: 8e56eea1
+      w09dm9d9-meaning-fa: 957ef2d1
+      w09dm9d9-meaning-de: 6aab961b
+      w09dm9d9-word-en: 2dd6f0d9
+      w09dm9d9-word-fa: f7f6a54b
+      w09dm9d9-word-de: 91305d99
+      w0qbcib7-meaning-en: 4c671993
+      w0qbcib7-meaning-fa: 49d52027
+      w0qbcib7-meaning-de: b8db9510
+      w0qbcib7-word-en: ec6f351c
+      w0qbcib7-word-fa: b4f8a62a
+      w0qbcib7-word-de: 4f305ec3
+      w0i0r98a-meaning-en: 6e9e533b
+      w0i0r98a-meaning-fa: e6101a95
+      w0i0r98a-meaning-de: 424f603e
+      w0i0r98a-word-en: 74cb92f1
+      w0i0r98a-word-fa: 23a55b00
+      w0i0r98a-word-de: 7a317e11
+      w0r0t34t-meaning-en: 1fd38d7a
+      w0r0t34t-meaning-fa: b2fe3559
+      w0r0t34t-meaning-de: 2872b0b6
+      w0r0t34t-word-en: 0d9ed3b3
+      w0r0t34t-word-fa: 2d02186b
+      w0r0t34t-word-de: 336cfec7
+      w0vw9coe-meaning-en: 30c567fb
+      w0vw9coe-meaning-fa: 58f5734b
+      w0vw9coe-meaning-de: 4d64959f
+      w0vw9coe-word-en: 6e5a6bbc
+      w0vw9coe-word-fa: f9649ae6
+      w0vw9coe-word-de: ef6273cf
+      w09zqjyg-meaning-en: "5e449414"
+      w09zqjyg-meaning-fa: d742d1d5
+      w09zqjyg-meaning-de: aa767a8c
+      w09zqjyg-word-en: 2726b962
+      w09zqjyg-word-fa: 289be159
+      w09zqjyg-word-de: 2a7aa2a0
+      w1rmwpsx-meaning-en: f52f09c3
+      w1rmwpsx-meaning-fa: 72d51d4d
+      w1rmwpsx-meaning-de: 70fdad13
+      w1rmwpsx-word-en: ec323613
+      w1rmwpsx-word-fa: 648ba1ec
+      w1rmwpsx-word-de: "10453e79"
+      w1f2jdbf-meaning-en: 91e2cf54
+      w1f2jdbf-meaning-fa: ef5d3632
+      w1f2jdbf-meaning-de: 69fceef8
+      w1f2jdbf-word-en: e6d7b42b
+      w1f2jdbf-word-fa: feb22877
+      w1f2jdbf-word-de: 0fc74ea3
+      w0873uug-meaning-en: 666a9c65
+      w0873uug-meaning-fa: ab1015da
+      w0873uug-meaning-de: 056ca543
+      w0873uug-word-en: 7acd985e
+      w0873uug-word-fa: e2b1e076
+      w0873uug-word-de: 9db047e4
+      w1j2novp-meaning-en: 5d35a2bd
+      w1j2novp-meaning-fa: ee7137d1
+      w1j2novp-meaning-de: 302a9553
+      w1j2novp-word-en: "39340e62"
+      w1j2novp-word-fa: f9c7e2b6
+      w1j2novp-word-de: 4ebc4740
+      w14gn5zi-meaning-en: 2df35dbb
+      w14gn5zi-meaning-fa: b4e5d2b7
+      w14gn5zi-meaning-de: d61017d3
+      w14gn5zi-word-en: c1991e89
+      w14gn5zi-word-fa: 1fc14369
+      w14gn5zi-word-de: 6727b1b9
+      w1mv8mrr-meaning-en: 89bf7999
+      w1mv8mrr-meaning-fa: 15674b6f
+      w1mv8mrr-meaning-de: dbc040ae
+      w1mv8mrr-word-en: 8f4f1047
+      w1mv8mrr-word-fa: 603772de
+      w1mv8mrr-word-de: ad2fc4d4
+      w0kjrpnf-meaning-en: cb039101
+      w0kjrpnf-meaning-fa: a3d8d145
+      w0kjrpnf-meaning-de: 7b083f08
+      w0kjrpnf-word-en: 9ee58fbd
+      w0kjrpnf-word-fa: ba2f005e
+      w0kjrpnf-word-de: 41001ff7
+      w1qa5no4-meaning-en: 9f778342
+      w1qa5no4-meaning-fa: ac234be9
+      w1qa5no4-meaning-de: 875d126f
+      w1qa5no4-word-en: 77be1262
+      w1qa5no4-word-fa: f597b7d5
+      w1qa5no4-word-de: f5a3559c
+      w09car8o-meaning-en: e77da86c
+      w09car8o-meaning-fa: 7c7bdd24
+      w09car8o-meaning-de: 204a4a7a
+      w09car8o-word-en: "72816824"
+      w09car8o-word-fa: 7ae83f03
+      w09car8o-word-de: a4aebcd7
+      w11wdfey-meaning-en: 9ff0fcdd
+      w11wdfey-meaning-fa: 8c2593a5
+      w11wdfey-meaning-de: 0b855b8f
+      w11wdfey-word-en: "54586963"
+      w11wdfey-word-fa: d55ab9a5
+      w11wdfey-word-de: cbf36ec3
+      w1bcfs2g-meaning-en: 3d31d091
+      w1bcfs2g-meaning-fa: 7fc1831c
+      w1bcfs2g-meaning-de: f55039d9
+      w1bcfs2g-word-en: a5bf3c3f
+      w1bcfs2g-word-fa: a17789c5
+      w1bcfs2g-word-de: 938c04d1
+      w1vezn32-meaning-en: 7ca3e8f6
+      w1vezn32-meaning-fa: ab6729ca
+      w1vezn32-meaning-de: 77733a5a
+      w1vezn32-word-en: 357c37e8
+      w1vezn32-word-fa: 5eaeb01f
+      w1vezn32-word-de: 6edd586f

@@ -1,13 +1,248 @@
 # Exam-part list: docs/approvals/phrase-and-exam-part-nodes.md. The file format is described in content/README.md.
+# Goethe-Zertifikat B1, Hören, Teil 2. The format follows the exam; the talks and the items of both tasks are original.
+# The one speaker of each talk is heard in a fixed voice: Kerstin for the woman, Thorsten for the man.
+# Published after a blind review (the review record at the end). A change to a line or an item
+# needs a new review: content/README.md, "Review before publishing".
 id: exam-hoeren-2
 kind: exam-part
 level: B1
 chapter: b1-exam-hoeren
 order: 2
-status: coming-soon
+status: published
 module: hoeren
 part: 2
 title:
   en: "*Hören Teil 2*: a guided tour or a short talk"
   fa: "*Hören Teil 2*: بازدید با راهنما یا سخنرانی کوتاه"
   de: "Hören Teil 2: eine Führung oder ein kurzer Vortrag"
+
+explanations:
+  en:
+    task: >
+      You hear one person speak to a group, for example a guide on a tour
+      of a museum, a firm or a town. One sentence tells you the situation:
+      you are taking part in the tour. You hear the talk once. Before it
+      starts you have 60 seconds to read five items. Each item is a
+      question or the start of a sentence, with three answers (a, b or c);
+      you choose the right one. This part has no solved example.
+    scoring: >
+      Each right answer is one point; a wrong or empty answer loses nothing.
+      All of *Hören*, with its four parts, has 30 points, which are turned
+      into a result out of 100, and 60 passes. This part is 5 of the 30
+      points. The recording sets the pace; all four parts take about 40
+      minutes. In this app the part counts as done when all five answers of
+      one practice task are right.
+    approach:
+      - "Use the 60 seconds to read the five items and their answers. Mark the word in each item that says what to listen for: a year, a rule, a place, what comes at the end."
+      - "The items come in the order of the talk. A guide moves from one place or topic to the next; when the talk moves on, move on to the next item."
+      - "Most of the answers are named in the talk, often all three. What counts is what the speaker says about each: did it happen, is it allowed, is it the first or the last?"
+      - "Listen for corrections: *nicht ..., wie viele denken, sondern*, *erst*, *damals*, *heute*. The speaker often first names a wrong idea and then the right one."
+      - "Rules and requests come with *bitte*, *dürfen*, *müssen* and *nicht*. Note exactly what is allowed and what is not."
+      - "You hear the talk only once. If you miss an item, let it go and listen for the next one; at the end, mark your best guess for it. Play the talk here only once too."
+  fa:
+    task: >
+      یک نفر را می‌شنوید که برای گروهی حرف می‌زند، مثلاً راهنمایی که گروهی را
+      در یک موزه، یک کارخانه یا یک شهر می‌گرداند. یک جمله موقعیت را به شما
+      می‌گوید: شما در این بازدید شرکت دارید. متن فقط یک بار پخش می‌شود. پیش از
+      آغاز آن ۶۰ ثانیه فرصت دارید تا پنج پرسش را بخوانید. هر پرسش یا جمله‌ای
+      پرسشی است یا آغاز یک جمله، با سه گزینه (*a*، *b* یا *c*)، و شما گزینهٔ
+      درست را انتخاب می‌کنید. این بخش نمونهٔ حل‌شده ندارد.
+    scoring: >
+      هر پاسخ درست یک امتیاز دارد و پاسخ نادرست یا خالی امتیازی کم نمی‌کند.
+      کل مهارت *Hören* با چهار بخشش ۳۰ امتیاز دارد که به نمره‌ای از ۱۰۰ تبدیل
+      می‌شود؛ نمرهٔ قبولی ۶۰ است. سهم این بخش ۵ امتیاز از این ۳۰ امتیاز است.
+      فایل صوتی سرعت را تعیین می‌کند و هر چهار بخش روی هم حدود ۴۰ دقیقه طول
+      می‌کشد. در این برنامه، این بخش وقتی تمام‌شده به شمار می‌آید که در یک
+      تمرین هر پنج پاسخ درست باشد.
+    approach:
+      - "از آن ۶۰ ثانیه برای خواندن پنج پرسش و گزینه‌هایشان استفاده کنید. در هر پرسش واژه‌ای را که می‌گوید به چه باید گوش کنید علامت بزنید: یک سال، یک قاعده، یک مکان، یا آنچه در پایان می‌آید."
+      - "پرسش‌ها به ترتیب متن می‌آیند. راهنما از یک جا یا یک موضوع به سراغ بعدی می‌رود؛ وقتی متن پیش رفت، شما هم به پرسش بعدی بروید."
+      - "بیشتر گزینه‌ها در متن نام برده می‌شوند، اغلب هر سه گزینه. مهم این است که گوینده دربارهٔ هر کدام چه می‌گوید: آیا رخ داده است، آیا مجاز است، آیا نخستین است یا آخرین؟"
+      - "به اصلاح‌ها گوش کنید: *nicht ..., wie viele denken, sondern*، *erst*، *damals*، *heute*. گوینده اغلب نخست تصوری نادرست را می‌گوید و سپس درستش را."
+      - "قاعده‌ها و درخواست‌ها با *bitte*، *dürfen*، *müssen* و *nicht* می‌آیند. دقیق یادداشت کنید چه کاری مجاز است و چه کاری نیست."
+      - "متن فقط یک بار پخش می‌شود. اگر پرسشی را از دست دادید، رهایش کنید و به پرسش بعدی گوش بدهید؛ در پایان برای آن بهترین حدستان را علامت بزنید. این‌جا هم متن را فقط یک بار پخش کنید."
+  de:
+    task: >
+      Du hörst eine Person. Sie spricht zu einer Gruppe, zum Beispiel bei
+      einer Führung durch ein Museum, eine Firma oder eine Stadt. Ein Satz
+      sagt dir die Situation: Du bist bei dieser Führung dabei. Du hörst den
+      Text nur einmal. Vorher hast du 60 Sekunden Zeit. Dann liest du fünf
+      Aufgaben. Jede Aufgabe ist eine Frage oder der Anfang von einem Satz.
+      Es gibt drei Antworten (a, b oder c). Du wählst die richtige. In
+      diesem Teil gibt es kein Beispiel.
+    scoring: >
+      Jede richtige Antwort gibt einen Punkt. Für eine falsche Antwort
+      verlierst du keinen Punkt. Das ganze Modul *Hören* hat 30 Punkte.
+      Daraus macht die Prüfung ein Ergebnis von 0 bis 100. Mit 60 hast du
+      bestanden. Dieser Teil hat 5 von den 30 Punkten. Die Aufnahme bestimmt
+      das Tempo. Alle vier Teile dauern zusammen etwa 40 Minuten. In dieser
+      App ist der Teil fertig, wenn in einer Übung alle fünf Antworten
+      richtig sind.
+    approach:
+      - "Lies in den 60 Sekunden die fünf Aufgaben und die Antworten. Markier in jeder Aufgabe das wichtige Wort: ein Jahr, eine Regel, einen Ort, was am Ende kommt."
+      - "Die Aufgaben kommen in der Reihenfolge vom Text. Die Person geht von einem Ort oder Thema zum nächsten. Ist der Text schon weiter, geh zur nächsten Aufgabe."
+      - "Oft hörst du alle drei Antworten im Text. Wichtig ist: Was sagt die Person darüber? Ist es passiert? Ist es erlaubt? Ist es das Erste oder das Letzte?"
+      - "Achte auf Korrekturen: *nicht ..., wie viele denken, sondern*, *erst*, *damals*, *heute*. Oft sagt die Person zuerst etwas Falsches und dann das Richtige."
+      - "Regeln und Bitten kommen mit *bitte*, *dürfen*, *müssen* und *nicht*. Merk dir genau: Was ist erlaubt, was nicht?"
+      - "Du hörst den Text nur einmal. Hast du eine Aufgabe verpasst, hör einfach bei der nächsten weiter. Am Ende kreuzt du für sie die beste Antwort an. Spiel den Text auch hier nur einmal ab."
+
+practice:
+  - id: t1
+    texts:
+      - id: a
+        title: Sie nehmen an einer Führung durch eine Schokoladenfabrik teil.
+        speakers:
+          - { name: Frau Albrecht, voice: kerstin }
+        lines:
+          - speaker: Frau Albrecht
+            text: Guten Morgen und herzlich willkommen in der Schokoladenfabrik Brenner! Mein Name ist Katrin Albrecht, und ich führe Sie heute durch unser Haus. Die Führung dauert ungefähr eine Stunde, und am Ende dürfen Sie natürlich auch probieren.
+          - speaker: Frau Albrecht
+            text: Zuerst ein paar Worte zu unserer Geschichte. Wilhelm Brenner hat die Firma vor über hundert Jahren gegründet, damals noch als kleine Konditorei in der Altstadt. Dort gab es Torten, Kuchen und ein paar Pralinen. Erst sein Enkel hat dann vor ungefähr fünfzig Jahren angefangen, nur noch Schokolade herzustellen.
+          - speaker: Frau Albrecht
+            text: Bevor wir in die Produktion gehen, habe ich eine Bitte. Ziehen Sie bitte diese weißen Mäntel an und setzen Sie die Mützen auf, das ist wegen der Hygiene. Fotografieren dürfen Sie gern, aber bitte ohne Blitz. Das stört unsere Mitarbeiter bei der Arbeit. Und bitte fassen Sie die Maschinen nicht an.
+          - speaker: Frau Albrecht
+            text: Hier sehen Sie die Kakaobohnen. Wir bekommen sie aus Südamerika und aus Afrika. Die Bohnen werden zuerst geröstet, so wie Kaffee. Riechen Sie mal! Danach mahlen wir sie und mischen sie mit Zucker und Milch. Diese Masse rührt die Maschine dort drüben drei Tage lang. Erst dann ist die Schokolade schön weich.
+          - speaker: Frau Albrecht
+            text: Unsere bekannteste Sorte ist übrigens nicht die Vollmilchschokolade, wie viele denken, sondern die Schokolade mit Chili. Die haben wir vor zehn Jahren zum ersten Mal gemacht, eigentlich nur als Spaß zu Weihnachten. Aber die Leute wollten sie dann das ganze Jahr haben.
+          - speaker: Frau Albrecht
+            text: So, das war unser Rundgang. Bitte geben Sie die Mäntel und Mützen jetzt hier in den Korb. Und dann gehen wir zusammen ins Erdgeschoss. Dort stehen schon alle unsere Sorten auf einem großen Tisch, und Sie können probieren, so viel Sie möchten.
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: Die Firma Brenner …
+        options:
+          [
+            hat schon immer nur Schokolade gemacht.,
+            war am Anfang eine Konditorei.,
+            gibt es seit ungefähr fünfzig Jahren.,
+          ]
+        answer: war am Anfang eine Konditorei.
+        explanation:
+          en: "Wilhelm Brenner founded it over a hundred years ago, *damals noch als kleine Konditorei*. Only fifty years ago did it start to make chocolate alone."
+          fa: "*Wilhelm Brenner* بیش از صد سال پیش آن را بنیاد گذاشت، *damals noch als kleine Konditorei*، یعنی آن زمان یک شیرینی‌فروشی کوچک بود. تولید فقط شکلات از پنجاه سال پیش آغاز شد."
+          de: "Die Firma war *damals noch eine kleine Konditorei*. Erst seit ungefähr fünfzig Jahren macht sie nur Schokolade."
+      - id: i2
+        type: multiple-choice
+        prompt: Bei der Führung dürfen die Besucher …
+        options: [keine Fotos machen., die Maschinen anfassen., Fotos ohne Blitz machen.]
+        answer: Fotos ohne Blitz machen.
+        explanation:
+          en: "*Fotografieren dürfen Sie gern, aber bitte ohne Blitz.* The machines must not be touched."
+          fa: "*Fotografieren dürfen Sie gern, aber bitte ohne Blitz*؛ یعنی عکس گرفتن آزاد است، اما بدون فلاش. به دستگاه‌ها نباید دست زد."
+          de: "*Fotografieren dürfen Sie gern, aber bitte ohne Blitz.* Die Maschinen soll man nicht anfassen."
+      - id: i3
+        type: multiple-choice
+        prompt: Was passiert zuerst mit den Kakaobohnen?
+        options: [Man röstet sie., Man mischt sie mit Milch., Man rührt sie drei Tage lang.]
+        answer: Man röstet sie.
+        explanation:
+          en: "*Die Bohnen werden zuerst geröstet*; they are ground and mixed only after that."
+          fa: "*Die Bohnen werden zuerst geröstet*؛ یعنی دانه‌ها نخست برشته می‌شوند و پس از آن آسیاب و مخلوط می‌شوند."
+          de: "*Die Bohnen werden zuerst geröstet.* Danach mahlt und mischt man sie."
+      - id: i4
+        type: multiple-choice
+        prompt: Die Schokolade mit Chili …
+        options: [gibt es nur zu Weihnachten., ist die bekannteste Sorte der Firma., ist ganz neu.]
+        answer: ist die bekannteste Sorte der Firma.
+        explanation:
+          en: "*Unsere bekannteste Sorte ist ... nicht die Vollmilchschokolade, ... sondern die Schokolade mit Chili.* It began as a Christmas idea ten years ago and is now sold all year."
+          fa: "*Unsere bekannteste Sorte ist ... nicht die Vollmilchschokolade, ... sondern die Schokolade mit Chili*. این شکلات ده سال پیش برای کریسمس ساخته شد و اکنون در تمام سال فروخته می‌شود."
+          de: "Die bekannteste Sorte ist *nicht die Vollmilchschokolade, ... sondern die Schokolade mit Chili*. Es gibt sie seit zehn Jahren und das ganze Jahr."
+      - id: i5
+        type: multiple-choice
+        prompt: Am Ende der Führung …
+        options:
+          [
+            bekommen die Besucher einen weißen Mantel.,
+            machen die Besucher selbst Pralinen.,
+            können die Besucher Schokolade probieren.,
+          ]
+        answer: können die Besucher Schokolade probieren.
+        explanation:
+          en: "Downstairs all kinds stand on a table, *und Sie können probieren, so viel Sie möchten*. The coats are handed back."
+          fa: "در طبقهٔ همکف همهٔ گونه‌ها روی میزی چیده شده‌اند، *und Sie können probieren, so viel Sie möchten*. روپوش‌ها را باید پس داد."
+          de: "Im Erdgeschoss stehen alle Sorten auf einem Tisch, *und Sie können probieren, so viel Sie möchten*. Die Mäntel gibt man zurück."
+
+  - id: t2
+    texts:
+      - id: a
+        title: Sie sind beim Tag der offenen Tür in einem Tierheim.
+        speakers:
+          - { name: Herr Krüger, voice: thorsten }
+        lines:
+          - speaker: Herr Krüger
+            text: Hallo und herzlich willkommen im Tierheim Waldblick! Schön, dass heute so viele gekommen sind. Ich bin Martin Krüger und arbeite hier als Tierpfleger. Ich zeige Ihnen jetzt unser Haus und erzähle ein bisschen von unseren Tieren.
+          - speaker: Herr Krüger
+            text: Im Moment leben bei uns etwa hundertzwanzig Tiere. Das sind vor allem Katzen, aber auch dreißig Hunde, Kaninchen und sogar zwei Papageien. Viele Leute glauben, dass unsere Tiere weggelaufen sind. Aber das stimmt meistens nicht. Die meisten kommen zu uns, weil ihre Besitzer umziehen, krank werden oder einfach keine Zeit mehr für sie haben.
+          - speaker: Herr Krüger
+            text: Hier links ist das Katzenhaus. Bitte gehen Sie leise hinein, denn viele Katzen haben Angst vor fremden Menschen. Und bitte geben Sie den Tieren nichts zu fressen, auch wenn sie noch so lieb schauen. Viele bekommen ein besonderes Futter.
+          - speaker: Herr Krüger
+            text: Jetzt kommen wir zu den Hunden. Sie laufen jeden Tag zweimal in unserem großen Garten hinter dem Haus. Wer einen Hund zu sich nehmen möchte, sollte ihn vorher mehrmals besuchen. So lernen Sie sich kennen, und wir sehen, ob Sie zusammenpassen. Das dauert meistens zwei bis drei Wochen.
+          - speaker: Herr Krüger
+            text: Viele fragen mich, was ein Tier bei uns kostet. Für eine Katze bezahlen Sie achtzig Euro, für einen Hund zweihundert. Das ist nicht viel, denn alle Tiere waren schon beim Tierarzt. Das Geld brauchen wir für Futter und Medikamente.
+          - speaker: Herr Krüger
+            text: Zum Schluss noch etwas für Ihren Hunger. Im Hof gibt es Kaffee und Kuchen. Und um drei zeigen Ihnen unsere Hunde dort, was sie bei uns gelernt haben. Viel Spaß!
+    items:
+      - id: i1
+        type: multiple-choice
+        prompt: Die meisten Tiere im Tierheim …
+        options:
+          - sind Hunde.
+          - sind weggelaufen.
+          - kommen von Besitzern, die sie nicht mehr behalten können.
+        answer: kommen von Besitzern, die sie nicht mehr behalten können.
+        explanation:
+          en: "That they ran away *stimmt meistens nicht*: most come because their owners move, fall ill or have no time. Most animals are cats."
+          fa: "این‌که حیوانات فرار کرده باشند *stimmt meistens nicht*، یعنی بیشتر وقت‌ها درست نیست؛ بیشتر آن‌ها آمده‌اند چون صاحبشان اسباب‌کشی می‌کند، بیمار می‌شود یا وقت ندارد. بیشتر حیوانات گربه‌اند."
+          de: "Dass die Tiere weggelaufen sind, *stimmt meistens nicht*. Ihre Besitzer ziehen um, werden krank oder haben keine Zeit. Die meisten Tiere sind Katzen."
+      - id: i2
+        type: multiple-choice
+        prompt: Im Katzenhaus sollen die Besucher …
+        options: [leise sein., die Katzen füttern., die Katzen auf den Arm nehmen.]
+        answer: leise sein.
+        explanation:
+          en: "*Bitte gehen Sie leise hinein*, because many cats are afraid of strangers. Feeding them is not allowed."
+          fa: "*Bitte gehen Sie leise hinein*؛ یعنی آرام وارد شوید، چون بسیاری از گربه‌ها از غریبه‌ها می‌ترسند. غذا دادن به آن‌ها مجاز نیست."
+          de: "*Bitte gehen Sie leise hinein*, denn viele Katzen haben Angst. Füttern soll man sie nicht."
+      - id: i3
+        type: multiple-choice
+        prompt: Wer einen Hund aus dem Tierheim möchte, …
+        options: [kann ihn am selben Tag mitnehmen., sollte ihn vorher öfter besuchen., muss einen großen Garten haben.]
+        answer: sollte ihn vorher öfter besuchen.
+        explanation:
+          en: "*Wer einen Hund zu sich nehmen möchte, sollte ihn vorher mehrmals besuchen*; this usually takes two to three weeks."
+          fa: "*Wer einen Hund zu sich nehmen möchte, sollte ihn vorher mehrmals besuchen*؛ یعنی باید پیش از آن چند بار به دیدنش بیاید، و این معمولاً دو تا سه هفته طول می‌کشد."
+          de: "*Wer einen Hund zu sich nehmen möchte, sollte ihn vorher mehrmals besuchen.* Das dauert meistens zwei bis drei Wochen."
+      - id: i4
+        type: multiple-choice
+        prompt: Eine Katze aus dem Tierheim …
+        options: [kostet genauso viel wie ein Hund., kostet nichts., ist billiger als ein Hund.]
+        answer: ist billiger als ein Hund.
+        explanation:
+          en: "A cat costs *achtzig Euro*, a dog *zweihundert*."
+          fa: "گربه *achtzig Euro* و سگ *zweihundert* یورو قیمت دارد."
+          de: "Eine Katze kostet *achtzig Euro*, ein Hund *zweihundert*."
+      - id: i5
+        type: multiple-choice
+        prompt: Am Nachmittag können die Besucher im Hof …
+        options: [Kuchen backen., den Hunden zusehen., mit den Hunden spazieren gehen.]
+        answer: den Hunden zusehen.
+        explanation:
+          en: "*Um drei zeigen Ihnen unsere Hunde dort, was sie bei uns gelernt haben*: the dogs show what they can do. The cake is there to eat."
+          fa: "*Um drei zeigen Ihnen unsere Hunde dort, was sie bei uns gelernt haben*؛ یعنی ساعت سه سگ‌ها نشان می‌دهند چه یاد گرفته‌اند. کیک برای خوردن است."
+          de: "*Um drei zeigen Ihnen unsere Hunde dort, was sie bei uns gelernt haben.* Den Kuchen kann man essen."
+
+review:
+  - reviewer: An independent AI agent (Claude Opus 5.5, blind)
+    date: 2026-11-28
+    questions:
+      t1/i1: c4c4295f
+      t1/i2: 2c9d0a81
+      t1/i3: 995c0dfb
+      t1/i4: e35c8f98
+      t1/i5: c1f98699
+      t2/i1: 2a519b94
+      t2/i2: 92c92cf1
+      t2/i3: 41ea56f5
+      t2/i4: f499f3dd
+      t2/i5: 4c15ad67

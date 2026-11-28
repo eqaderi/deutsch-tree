@@ -1,13 +1,347 @@
-# Grammar list row 42.
+# Grammar list row 42. Wishes about now with wenn ... doch / nur / bloß, or
+# with the verb first; wishes about the past are row 43.
 id: grammar-042
 kind: grammar
 level: B1
 chapter: b1-modal-konjunktiv
 order: 5
-status: coming-soon
+status: published
 recogniseOnly: false
 prerequisites: [grammar-041]
 title:
   en: "Unreal wishes"
   fa: "آرزوی غیرواقعی"
   de: "Irreale Wünsche"
+
+explanations:
+  en:
+    rule: >
+      An unreal wish says that you would like things to be different now:
+      *Wenn ich doch mehr Zeit hätte!* (I don't have enough time.) It is the
+      *wenn* clause of an unreal condition on its own, with *doch*, *nur* or
+      *bloß*, and an exclamation mark. The verb is in the *Konjunktiv II* and
+      goes to the end: *Wenn es nur nicht so kalt wäre!* You can also leave
+      out *wenn*; then the verb comes first: *Hätte ich doch mehr Zeit!*
+      *Wäre es nur nicht so kalt!* As in the conditions, *sein*, *haben* and
+      the modal verbs use their own forms (*wäre*, *hätte*, *könnte*), and
+      other verbs mostly *würde* + infinitive: *Wenn er doch endlich anrufen
+      würde!* You will also read *Ich wünschte, ich hätte mehr Zeit.*, which
+      says the same.
+  fa:
+    rule: >
+      آرزوی غیرواقعی می‌گوید دلتان می‌خواهد وضع اکنون طور دیگری بود: *Wenn ich
+      doch mehr Zeit hätte!* (کاش وقت بیشتری داشتم؛ ولی ندارم.) این همان جملهٔ
+      *wenn* در شرط غیرواقعی است که تنها می‌آید، همراه *doch*، *nur* یا *bloß*
+      و با علامت تعجب. فعل در *Konjunktiv II* (وجه شرطی) است و به پایان جمله
+      می‌رود: *Wenn es nur nicht so kalt wäre!* می‌توان *wenn* را حذف کرد؛ آن
+      وقت فعل اول می‌آید: *Hätte ich doch mehr Zeit!* *Wäre es nur nicht so
+      kalt!* مانند شرط غیرواقعی، *sein*، *haben* و فعل‌های وجهی صورت خودشان را
+      دارند (*wäre*، *hätte*، *könnte*) و فعل‌های دیگر بیشتر *würde* با مصدر
+      می‌گیرند: *Wenn er doch endlich anrufen würde!* جملهٔ *Ich wünschte, ich
+      hätte mehr Zeit.* را نیز خواهید دید که همین معنا را دارد. در فارسی همهٔ
+      این‌ها با «کاش» گفته می‌شود.
+  de:
+    rule: >
+      Ein irrealer Wunsch sagt: Ich möchte, dass es jetzt anders ist. *Wenn
+      ich doch mehr Zeit hätte!* (Ich habe nicht genug Zeit.) Das ist der
+      *wenn*-Satz einer irrealen Bedingung allein, mit *doch*, *nur* oder
+      *bloß* und mit Ausrufezeichen. Das Verb steht im Konjunktiv II am Ende:
+      *Wenn es nur nicht so kalt wäre!* Man kann *wenn* auch weglassen. Dann
+      steht das Verb am Anfang: *Hätte ich doch mehr Zeit!* *Wäre es nur
+      nicht so kalt!* Wie bei den Bedingungen haben *sein*, *haben* und die
+      Modalverben eigene Formen (*wäre*, *hätte*, *könnte*). Andere Verben
+      nehmen meistens *würde* + Infinitiv: *Wenn er doch endlich anrufen
+      würde!* Man liest auch *Ich wünschte, ich hätte mehr Zeit.* Das
+      bedeutet dasselbe.
+
+table:
+  columns:
+    - { en: How it is, fa: واقعیت, de: So ist es }
+    - { en: "Wish with *wenn*", fa: "آرزو با *wenn*", de: "Wunsch mit *wenn*" }
+    - { en: "Wish without *wenn*", fa: "آرزو بدون *wenn*", de: "Wunsch ohne *wenn*" }
+  rows:
+    - [Ich habe keine Zeit., Wenn ich doch Zeit hätte!, Hätte ich doch Zeit!]
+    - [Heute ist erst Montag., Wenn doch schon Freitag wäre!, Wäre doch schon Freitag!]
+    - [Ich kann nicht schwimmen., Wenn ich nur schwimmen könnte!, Könnte ich nur schwimmen!]
+    - [Du bist nicht hier., Wenn du bloß hier wärst!, Wärst du bloß hier!]
+    - [Er ruft nicht an., Wenn er doch anrufen würde!, Würde er doch anrufen!]
+
+examples:
+  - de: Wenn ich doch mehr Zeit für meine Kinder hätte!
+    en: If only I had more time for my children!
+    fa: کاش برای بچه‌هایم وقت بیشتری داشتم!
+  - de: Ach, wenn doch schon Wochenende wäre!
+    en: Oh, if only it were the weekend already!
+    fa: آه، کاش آخر هفته بود!
+  - de: Wäre ich nur nicht so müde!
+    en: If only I weren't so tired!
+    fa: کاش این‌قدر خسته نبودم!
+  - de: Hätte ich bloß ein Auto!
+    en: If only I had a car!
+    fa: کاش ماشین داشتم!
+  - de: Wenn ich nur besser kochen könnte!
+    en: If only I could cook better!
+    fa: کاش بهتر آشپزی بلد بودم!
+  - de: Wenn der Bus doch endlich kommen würde!
+    en: If only the bus would come at last!
+    fa: کاش اتوبوس بالاخره می‌آمد!
+  - de: Wärst du doch hier!
+    en: If only you were here!
+    fa: کاش این‌جا بودی!
+  - de: Ich wünschte, ich hätte mehr Geld.
+    en: I wish I had more money.
+    fa: کاش پول بیشتری داشتم.
+
+mistakes:
+  - wrong: Wenn ich doch mehr Zeit habe!
+    right: Wenn ich doch mehr Zeit hätte!
+    why:
+      en: "A wish for what is not so needs the *Konjunktiv II*: *hätte*, not *habe*."
+      fa: "آرزو برای چیزی که واقعیت ندارد *Konjunktiv II* لازم دارد: *hätte*، نه *habe*."
+      de: "Ein Wunsch, der nicht wahr ist, braucht Konjunktiv II: *hätte*, nicht *habe*."
+  - wrong: Wenn hätte ich doch ein Auto!
+    right: Hätte ich doch ein Auto!
+    why:
+      en: "With *wenn* the verb goes to the end (*Wenn ich doch ein Auto hätte!*); without *wenn* it comes first."
+      fa: "با *wenn* فعل به پایان می‌رود (*Wenn ich doch ein Auto hätte!*)؛ بدون *wenn* فعل اول می‌آید."
+      de: "Mit *wenn* steht das Verb am Ende (*Wenn ich doch ein Auto hätte!*), ohne *wenn* am Anfang."
+  - wrong: Ich doch hätte mehr Geld!
+    right: Hätte ich doch mehr Geld!
+    why:
+      en: "A wish without *wenn* starts with the verb: *Hätte ich doch …!*"
+      fa: "آرزوی بدون *wenn* با فعل آغاز می‌شود: *Hätte ich doch …!*"
+      de: "Ein Wunsch ohne *wenn* beginnt mit dem Verb: *Hätte ich doch …!*"
+  - wrong: Wenn ich nur besser kochen kann!
+    right: Wenn ich nur besser kochen könnte!
+    why:
+      en: "The modal verb is in the *Konjunktiv II* too: *könnte*, with *ö*."
+      fa: "فعل وجهی نیز در *Konjunktiv II* می‌آید: *könnte* با *ö*."
+      de: "Auch das Modalverb steht im Konjunktiv II: *könnte* mit *ö*."
+
+questions:
+  - id: q1
+    type: gap-fill
+    prompt: Wenn ich doch mehr Geld ___!
+    options: [habe, hätte, hatte]
+    answer: hätte
+    explanation:
+      en: "A wish for what is not so: *Konjunktiv II*, *hätte*."
+      fa: "آرزو برای چیزی که واقعیت ندارد: *Konjunktiv II*، یعنی *hätte*."
+      de: "Ein Wunsch, der nicht wahr ist: Konjunktiv II, *hätte*."
+  - id: q2
+    type: gap-fill
+    prompt: ___ ich doch nur am Meer!
+    options: [Bin, War, Wäre]
+    answer: Wäre
+    explanation:
+      en: "A wish without *wenn* starts with the verb in the *Konjunktiv II*: *Wäre ich …!*"
+      fa: "آرزوی بدون *wenn* با فعل در *Konjunktiv II* آغاز می‌شود: *Wäre ich …!*"
+      de: "Ein Wunsch ohne *wenn* beginnt mit dem Verb im Konjunktiv II: *Wäre ich …!*"
+  - id: q3
+    type: gap-fill
+    prompt: Wenn es doch nur nicht so kalt ___!
+    options: [wäre, ist, war]
+    answer: wäre
+    explanation:
+      en: "*Sein* in the *Konjunktiv II*, at the end: *wäre*."
+      fa: "*sein* در *Konjunktiv II*، در پایان جمله: *wäre*."
+      de: "*Sein* im Konjunktiv II, am Ende: *wäre*."
+  - id: q4
+    type: gap-fill
+    prompt: Wenn ich nur besser tanzen ___!
+    options: [kann, könnte, konnte]
+    answer: könnte
+    explanation:
+      en: "The modal verb in the *Konjunktiv II*: *könnte*."
+      fa: "فعل وجهی در *Konjunktiv II*: *könnte*."
+      de: "Das Modalverb im Konjunktiv II: *könnte*."
+  - id: q5
+    type: multiple-choice
+    prompt: "„Hätte ich doch mehr Zeit!“ Was stimmt?"
+    options: [Ich habe viel Zeit., Ich hatte gestern viel Zeit., Ich habe nicht genug Zeit.]
+    answer: Ich habe nicht genug Zeit.
+    explanation:
+      en: "An unreal wish: you wish for time because you do not have enough."
+      fa: "آرزوی غیرواقعی: آرزوی وقت دارید، چون وقت کافی ندارید."
+      de: "Ein irrealer Wunsch: Man wünscht sich Zeit, weil man nicht genug hat."
+  - id: q6
+    type: multiple-choice
+    prompt: "„Wenn er doch endlich anrufen würde!“ Was stimmt?"
+    options: ["Er ruft gerade an.", "Er ruft nicht an, und ich warte darauf.", "Ich möchte nicht, dass er anruft."]
+    answer: Er ruft nicht an, und ich warte darauf.
+    explanation:
+      en: "The wish says it is not so: he is not calling, and you want him to."
+      fa: "آرزو می‌گوید چنین نیست: او زنگ نمی‌زند و شما می‌خواهید زنگ بزند."
+      de: "Der Wunsch sagt: Es ist nicht so. Er ruft nicht an, und man möchte das."
+  - id: q7
+    type: multiple-choice
+    prompt: Welcher Satz ist ein irrealer Wunsch?
+    options: [Bist du schon zu Hause?, Ich bin schon zu Hause., Wäre ich doch schon zu Hause!]
+    answer: Wäre ich doch schon zu Hause!
+    explanation:
+      en: "*Wäre* first, with *doch* and an exclamation mark: an unreal wish."
+      fa: "*wäre* در آغاز، همراه *doch* و علامت تعجب: آرزوی غیرواقعی."
+      de: "*Wäre* am Anfang, mit *doch* und Ausrufezeichen: ein irrealer Wunsch."
+  - id: q8
+    type: multiple-choice
+    prompt: "Ich kann nicht Gitarre spielen. Welcher Wunsch passt?"
+    options:
+      [Ich konnte doch Gitarre spielen!, Wenn ich doch Gitarre spielen könnte!, Wenn ich doch Gitarre spielen kann!]
+    answer: Wenn ich doch Gitarre spielen könnte!
+    explanation:
+      en: "The wish needs the *Konjunktiv II* *könnte* at the end of the *wenn* clause."
+      fa: "آرزو *könnte* در *Konjunktiv II* را در پایان جملهٔ *wenn* لازم دارد."
+      de: "Der Wunsch braucht den Konjunktiv II *könnte* am Ende vom *wenn*-Satz."
+  - id: q9
+    type: true-false
+    prompt: Wäre doch schon Freitag!
+    answer: true
+    explanation:
+      en: "A wish without *wenn*, with *wäre* first. The sentence is correct."
+      fa: "آرزوی بدون *wenn* با *wäre* در آغاز. جمله درست است."
+      de: "Ein Wunsch ohne *wenn*, *wäre* am Anfang. Der Satz ist richtig."
+  - id: q10
+    type: true-false
+    prompt: Wenn ich doch mehr Zeit habe!
+    answer: false
+    explanation:
+      en: "An unreal wish needs the *Konjunktiv II*: *Wenn ich doch mehr Zeit hätte!*"
+      fa: "آرزوی غیرواقعی *Konjunktiv II* لازم دارد: *Wenn ich doch mehr Zeit hätte!*"
+      de: "Ein irrealer Wunsch braucht Konjunktiv II: *Wenn ich doch mehr Zeit hätte!*"
+  - id: q11
+    type: true-false
+    prompt: Wenn du doch hier wärst!
+    answer: true
+    explanation:
+      en: "*Wärst* at the end of the *wenn* clause. The sentence is correct."
+      fa: "*wärst* در پایان جملهٔ *wenn*. جمله درست است."
+      de: "*Wärst* am Ende vom *wenn*-Satz. Der Satz ist richtig."
+  - id: q12
+    type: true-false
+    prompt: Wenn hätte ich doch ein Fahrrad!
+    answer: false
+    explanation:
+      en: "With *wenn* the verb goes to the end: *Wenn ich doch ein Fahrrad hätte!* Or without *wenn*: *Hätte ich doch ein Fahrrad!*"
+      fa: "با *wenn* فعل به پایان می‌رود: *Wenn ich doch ein Fahrrad hätte!* یا بدون *wenn*: *Hätte ich doch ein Fahrrad!*"
+      de: "Mit *wenn* steht das Verb am Ende: *Wenn ich doch ein Fahrrad hätte!* Oder ohne *wenn*: *Hätte ich doch ein Fahrrad!*"
+  - id: q13
+    type: find-error
+    prompt: Wenn ich doch nur Urlaub hatte!
+    answer: hatte
+    explanation:
+      en: "*Hatte* is the past. The wish needs *hätte*."
+      fa: "*hatte* گذشته است. آرزو *hätte* لازم دارد."
+      de: "*Hatte* ist Präteritum. Der Wunsch braucht *hätte*."
+  - id: q14
+    type: find-error
+    prompt: Wenn es nur nicht so laut ist!
+    answer: ist
+    explanation:
+      en: "An unreal wish takes the *Konjunktiv II*: *wäre*."
+      fa: "آرزوی غیرواقعی *Konjunktiv II* می‌گیرد: *wäre*."
+      de: "Ein irrealer Wunsch hat Konjunktiv II: *wäre*."
+  - id: q15
+    type: word-order
+    answers:
+      - [hätte, ich, doch, mehr Zeit]
+    end: "!"
+    explanation:
+      en: "Without *wenn*: the verb first, then the subject, *doch* and the rest."
+      fa: "بدون *wenn*: اول فعل، سپس فاعل، *doch* و بقیهٔ جمله."
+      de: "Ohne *wenn*: zuerst das Verb, dann Subjekt, *doch* und der Rest."
+  - id: q16
+    type: word-order
+    answers:
+      - [wenn, ich, doch nur, schwimmen, könnte]
+    end: "!"
+    explanation:
+      en: "With *wenn*: the subject, *doch nur*, and the conjugated verb at the very end."
+      fa: "با *wenn*: فاعل، *doch nur* و فعل صرف‌شده در پایان جمله."
+      de: "Mit *wenn*: Subjekt, *doch nur*, und das konjugierte Verb ganz am Ende."
+  - id: q17
+    type: typed-gap-fill
+    prompt: Wenn ich doch nur Zeit ___ (haben)!
+    answers: [hätte]
+    explanation:
+      en: "*Haben* in the *Konjunktiv II* with *ich*: *hätte*."
+      fa: "*haben* در *Konjunktiv II* با *ich*: *hätte*."
+      de: "*Haben* im Konjunktiv II bei *ich*: *hätte*."
+  - id: q18
+    type: typed-gap-fill
+    prompt: ___ (sein) ich doch schon im Urlaub!
+    answers: [Wäre]
+    explanation:
+      en: "Without *wenn* the verb comes first: *Wäre ich …!*"
+      fa: "بدون *wenn* فعل اول می‌آید: *Wäre ich …!*"
+      de: "Ohne *wenn* steht das Verb am Anfang: *Wäre ich …!*"
+  - id: q19
+    type: typed-gap-fill
+    prompt: Wenn wir nur besser Deutsch ___ (können)!
+    answers: [könnten]
+    explanation:
+      en: "*Können* in the *Konjunktiv II* with *wir*: *könnten*."
+      fa: "*können* در *Konjunktiv II* با *wir*: *könnten*."
+      de: "*Können* im Konjunktiv II bei *wir*: *könnten*."
+  - id: q20
+    type: typed-gap-fill
+    prompt: ___ (haben) du doch nur ein Handy!
+    answers: [Hättest]
+    explanation:
+      en: "Without *wenn* the verb comes first; with *du*: *Hättest du …!*"
+      fa: "بدون *wenn* فعل اول می‌آید و با *du*: *Hättest du …!*"
+      de: "Ohne *wenn* steht das Verb am Anfang, bei *du*: *Hättest du …!*"
+  - id: q21
+    type: typed-gap-fill
+    prompt: Wenn der Bus doch endlich ___ (kommen)!
+    answers: [kommen würde, käme]
+    explanation:
+      en: "*Kommen* is not *sein*, *haben* or a modal verb, so mostly *würde* + infinitive: *kommen würde*."
+      fa: "*kommen* از فعل‌های *sein*، *haben* یا وجهی نیست، پس بیشتر *würde* با مصدر می‌آید: *kommen würde*."
+      de: "*Kommen* ist nicht *sein*, *haben* oder ein Modalverb. Darum meistens *würde* + Infinitiv: *kommen würde*."
+  - id: q22
+    type: typed-answer
+    prompt: "Ohne „wenn“: Wenn ich doch reich wäre!"
+    answers: [Wäre ich doch reich]
+    explanation:
+      en: "Leave out *wenn* and put the verb first: *Wäre ich doch reich!*"
+      fa: "*wenn* را حذف کنید و فعل را اول بیاورید: *Wäre ich doch reich!*"
+      de: "*Wenn* fällt weg, und das Verb steht am Anfang: *Wäre ich doch reich!*"
+  - id: q23
+    type: matching
+    answer:
+      - [Ich habe Hunger., Hätte ich doch etwas zu essen!]
+      - [Ich bin so müde., Könnte ich doch schlafen!]
+      - [Ich bin allein., Wärst du doch hier!]
+    explanation:
+      en: "Each wish says what you would like to be different."
+      fa: "هر آرزو می‌گوید دلتان می‌خواهد چه چیزی طور دیگری بود."
+      de: "Jeder Wunsch sagt, was anders sein soll."
+
+review:
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind,
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      q1: 5f17b93f
+      q2: 63a0f003
+      q3: 35b61456
+      q4: 64ada421
+      q5: 5101a6cb
+      q6: 5679434d
+      q7: 241b5ecb
+      q8: ecb2fcea
+      q9: 980876f1
+      q10: fb5fdb21
+      q11: a8672ffc
+      q12: aacbc25d
+      q13: e66bf4fa
+      q14: 542eb0e1
+      q15: 57371a95
+      q16: afd79e21
+      q17: bd8e3e1c
+      q18: 6c9a0584
+      q19: 086ccae9
+      q20: 23f0181d
+      q21: f781cf4e
+      q22: 92700cc7
+      q23: 4e4bbaf9

@@ -1,40 +1,549 @@
 # Vocabulary theme of A1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-free-time
 kind: vocabulary
 level: A1
 chapter: a1-words-daily-life
 order: 6
-status: coming-soon
+status: published
 title:
   en: "Free time and celebrations"
   fa: "اوقات فراغت و جشن‌ها"
   de: "Freizeit und Feste"
+attemptSize: 15
 words:
   - word: Freizeit
+    class: noun
+    article: die
+    number: singular-only
+    level: A1
+    meaning:
+      en: free time, leisure
+      fa: اوقات فراغت، وقت آزاد
+    definition: die Zeit, in der man nicht arbeiten oder lernen muss
+    example:
+      de: Was machst du in deiner Freizeit?
+      en: What do you do in your free time?
+      fa: در اوقات فراغتت چه می‌کنی؟
+
   - word: Hobby
+    class: noun
+    article: das
+    plural: Hobbys
+    level: A1
+    meaning:
+      en: hobby
+      fa: سرگرمی
+    definition: etwas, das man in der Freizeit oft und gern macht
+    example:
+      de: Mein Hobby ist Kochen.
+      en: My hobby is cooking.
+      fa: سرگرمی من آشپزی است.
+
   - word: Sport
+    class: noun
+    article: der
+    number: singular-only
+    level: A1
+    meaning:
+      en: sport, sports
+      fa: ورزش
+    definition: Bewegung wie Laufen, Schwimmen oder Fußball, oft mit anderen zusammen
+    example:
+      de: Ich mache dreimal pro Woche Sport.
+      en: I do sport three times a week.
+      fa: هفته‌ای سه بار ورزش می‌کنم.
+
   - word: Fußball
+    class: noun
+    article: der
+    plural: Fußbälle
+    level: A1
+    meaning:
+      en: football, soccer
+      fa: فوتبال
+    definition: zwei Mannschaften spielen und schießen einen Ball mit dem Fuß ins Tor
+    example:
+      de: Am Samstag spielen wir Fußball.
+      en: On Saturday we're playing football.
+      fa: شنبه فوتبال بازی می‌کنیم.
+
   - word: spielen
+    class: verb
+    level: A1
+    meaning:
+      en: to play
+      fa: بازی کردن، نواختن
+    definition: zum Spaß etwas machen, zum Beispiel mit einem Ball oder mit Karten; auch Musik machen
+    example:
+      de: Die Kinder spielen im Park.
+      en: The children are playing in the park.
+      fa: بچه‌ها در پارک بازی می‌کنند.
+
   - word: schwimmen
+    class: verb
+    level: A1
+    meaning:
+      en: to swim
+      fa: شنا کردن
+    definition: sich im Wasser mit Armen und Beinen bewegen
+    example:
+      de: Im Sommer schwimme ich gern im See.
+      en: In summer I like swimming in the lake.
+      fa: تابستان‌ها دوست دارم در دریاچه شنا کنم.
+
   - word: tanzen
+    class: verb
+    level: A1
+    meaning:
+      en: to dance
+      fa: رقصیدن
+    definition: sich zur Musik bewegen
+    example:
+      de: Tanzt du gern?
+      en: Do you like dancing?
+      fa: رقصیدن را دوست داری؟
+
   - word: wandern
+    class: verb
+    level: A1
+    meaning:
+      en: to hike, to go walking (in the country)
+      fa: کوه‌پیمایی کردن، پیاده‌روی کردن در طبیعت
+    definition: lange zu Fuß gehen, in der Natur oder in den Bergen
+    example:
+      de: Am Sonntag wandern wir in den Bergen.
+      en: On Sunday we're going hiking in the mountains.
+      fa: یکشنبه در کوهستان پیاده‌روی می‌کنیم.
+
   - word: Verein
+    class: noun
+    article: der
+    plural: Vereine
+    level: A1
+    meaning:
+      en: club, association
+      fa: باشگاه، انجمن
+    definition: eine Gruppe von Menschen mit festen Regeln, die zusammen etwas machen, zum Beispiel Sport
+    example:
+      de: Mein Sohn ist in einem Verein und spielt dort Fußball.
+      en: My son is in a club and plays football there.
+      fa: پسرم عضو باشگاهی است و آنجا فوتبال بازی می‌کند.
+    alsoAccepted: [der Club, der Klub]
+
   - word: Film
+    class: noun
+    article: der
+    plural: Filme
+    level: A1
+    meaning:
+      en: film, movie
+      fa: فیلم
+    definition: eine Geschichte in bewegten Bildern, im Kino oder im Fernsehen
+    example:
+      de: Der Film beginnt um acht.
+      en: The film starts at eight.
+      fa: فیلم ساعت هشت شروع می‌شود.
+
   - word: Lied
+    class: noun
+    article: das
+    plural: Lieder
+    level: A1
+    meaning:
+      en: song
+      fa: آهنگ، ترانه
+    definition: Musik mit Worten, die man singt
+    example:
+      de: Kennst du dieses Lied?
+      en: Do you know this song?
+      fa: این آهنگ را می‌شناسی؟
+    alsoAccepted: [der Song]
+
   - word: fernsehen
+    class: verb
+    level: A1
+    meaning:
+      en: to watch television
+      fa: تلویزیون تماشا کردن
+    definition: zu Hause Filme oder Nachrichten auf dem Bildschirm ansehen
+    example:
+      de: Am Abend sehen wir oft fern.
+      en: In the evening we often watch TV.
+      fa: شب‌ها اغلب تلویزیون تماشا می‌کنیم.
+    alsoAccepted: [fernschauen]
+
   - word: Foto
+    class: noun
+    article: das
+    plural: Fotos
+    level: A1
+    meaning:
+      en: photo, photograph
+      fa: عکس
+    definition: ein Bild, das man mit einer Kamera oder mit einem Handy macht
+    example:
+      de: Kannst du ein Foto von uns machen?
+      en: Can you take a photo of us?
+      fa: می‌توانی از ما عکس بگیری؟
+    alsoAccepted: [das Bild, das Photo, die Aufnahme]
+
   - word: CD
+    class: noun
+    article: die
+    plural: CDs
+    level: A1
+    meaning:
+      en: CD, compact disc
+      fa: سی‌دی، لوح فشرده
+    definition: eine kleine, silberne Scheibe mit Musik darauf, zum Beispiel mit einem Album von einer Band
+    example:
+      de: Ich habe noch viele alte CDs.
+      en: I still have lots of old CDs.
+      fa: هنوز سی‌دی‌های قدیمی زیادی دارم.
+
   - word: Party
+    class: noun
+    article: die
+    plural: Partys
+    level: A1
+    meaning:
+      en: party
+      fa: مهمانی
+    definition: ein Fest mit Musik, Essen und Freunden, oft am Abend
+    example:
+      de: Am Samstag mache ich eine Party.
+      en: I'm having a party on Saturday.
+      fa: شنبه مهمانی می‌گیرم.
+    alsoAccepted: [die Feier, das Fest]
+
   - word: feiern
+    class: verb
+    level: A1
+    meaning:
+      en: to celebrate
+      fa: جشن گرفتن
+    definition: ein Fest machen, weil heute ein besonderer Tag ist
+    example:
+      de: Heute feiern wir den Geburtstag von Oma.
+      en: Today we're celebrating Grandma's birthday.
+      fa: امروز تولد مامان‌بزرگ را جشن می‌گیریم.
+
   - word: Geschenk
+    class: noun
+    article: das
+    plural: Geschenke
+    level: A1
+    meaning:
+      en: present, gift
+      fa: هدیه، کادو
+    definition: etwas, das man einer Person gibt, ohne Geld dafür zu wollen, zum Beispiel zum Geburtstag
+    example:
+      de: Danke für das schöne Geschenk!
+      en: Thanks for the lovely present!
+      fa: ممنون برای هدیهٔ قشنگ!
+
   - word: Geburtstag
+    class: noun
+    article: der
+    plural: Geburtstage
+    level: A1
+    meaning:
+      en: birthday
+      fa: تولد، سالروز تولد
+    definition: der Tag im Jahr, an dem man geboren ist
+    example:
+      de: Wann hast du Geburtstag?
+      en: When is your birthday?
+      fa: تولدت کی است؟
+
   - word: Glückwunsch
+    class: noun
+    article: der
+    plural: Glückwünsche
+    level: A1
+    meaning:
+      en: congratulations, good wishes
+      fa: تبریک
+    definition: freundliche Worte, die man zu einem Fest oder nach einem Erfolg sagt
+    example:
+      de: Herzlichen Glückwunsch zum Geburtstag!
+      en: Happy birthday!
+      fa: تولدت مبارک!
+    alsoAccepted: [die Glückwünsche, die Gratulation]
+
   - word: gratulieren
+    class: verb
+    level: A1
+    meaning:
+      en: to congratulate
+      fa: تبریک گفتن
+    definition: einer Person zu einem Fest oder einem Erfolg Gutes wünschen
+    example:
+      de: Ich gratuliere dir zur bestandenen Prüfung!
+      en: Congratulations on passing your exam!
+      fa: قبولی‌ات در امتحان را تبریک می‌گویم!
+    alsoAccepted: [beglückwünschen]
+
   - word: Glück
+    class: noun
+    article: das
+    number: singular-only
+    level: A1
+    meaning:
+      en: luck; happiness
+      fa: شانس؛ خوشبختی
+    definition: wenn etwas Gutes passiert, das man nicht planen kann; auch ein sehr gutes Gefühl
+    example:
+      de: Viel Glück bei der Prüfung!
+      en: Good luck in the exam!
+      fa: در امتحان موفق باشی!
+
   - word: gewinnen
+    class: verb
+    level: A1
+    meaning:
+      en: to win
+      fa: بردن، برنده شدن
+    definition: bei einem Spiel als Erster oder als Bester am Ende stehen
+    example:
+      de: Unsere Mannschaft hat gewonnen.
+      en: Our team won.
+      fa: تیم ما برد.
+    alsoAccepted: [siegen]
+
   - word: lachen
+    class: verb
+    level: A1
+    meaning:
+      en: to laugh
+      fa: خندیدن
+    definition: mit dem Mund und mit Tönen zeigen, dass man etwas komisch findet
+    example:
+      de: Warum lachst du?
+      en: Why are you laughing?
+      fa: چرا می‌خندی؟
+
   - word: lustig
+    class: adjective
+    level: A1
+    meaning:
+      en: funny, fun
+      fa: خنده‌دار، بامزه
+    definition: so, dass man lachen muss oder viel Spaß hat
+    example:
+      de: Der Film war sehr lustig.
+      en: The film was very funny.
+      fa: فیلم خیلی خنده‌دار بود.
+    alsoAccepted: [komisch, witzig]
+
   - word: mitkommen
+    class: verb
+    level: A1
+    meaning:
+      en: to come along (with someone)
+      fa: همراه کسی آمدن
+    definition: mit anderen Personen zusammen an einen Ort gehen
+    example:
+      de: Wir gehen ins Kino. Kommst du mit?
+      en: We're going to the cinema. Are you coming along?
+      fa: به سینما می‌رویم. تو هم می‌آیی؟
+    alsoAccepted: [mitgehen]
+
   - word: mitmachen
+    class: verb
+    level: A1
+    meaning:
+      en: to take part, to join in
+      fa: شرکت کردن (در کاری یا بازی)
+    definition: bei etwas dabei sein und es zusammen mit anderen tun
+    example:
+      de: Möchtest du beim Spiel mitmachen?
+      en: Would you like to join in the game?
+      fa: می‌خواهی در بازی شرکت کنی؟
+    alsoAccepted: [teilnehmen, mitspielen]
+
   - word: mitbringen
+    class: verb
+    level: A1
+    meaning:
+      en: to bring (along)
+      fa: با خود آوردن
+    definition: etwas zu einem Besuch oder zu einem Treffen bringen
+    example:
+      de: Bring bitte einen Salat zur Party mit.
+      en: Please bring a salad to the party.
+      fa: لطفاً برای مهمانی یک سالاد بیاور.
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; 162, then 17 questions)
+    date: 2026-11-28
+    questions:
+      w0awhkab-meaning-en: 043dc0ee
+      w0awhkab-meaning-fa: d89ba65c
+      w0awhkab-meaning-de: f9d0b56c
+      w0awhkab-word-en: 01168aa4
+      w0awhkab-word-fa: 4c969afe
+      w0awhkab-word-de: 6817cb56
+      w1gq58z8-meaning-en: ec38a5a0
+      w1gq58z8-meaning-fa: 21850a6a
+      w1gq58z8-meaning-de: 3101efc4
+      w1gq58z8-word-en: 260c0818
+      w1gq58z8-word-fa: 4da8a676
+      w1gq58z8-word-de: "20e73733"
+      w0haxsq7-meaning-en: 5c9471b9
+      w0haxsq7-meaning-fa: 412694d7
+      w0haxsq7-meaning-de: 3fa2b560
+      w0haxsq7-word-en: 912ddfe2
+      w0haxsq7-word-fa: 7c3055f1
+      w0haxsq7-word-de: bda9e918
+      w19udnw6-meaning-en: 683250a0
+      w19udnw6-meaning-fa: f2b826f1
+      w19udnw6-meaning-de: 46a9c0cf
+      w19udnw6-word-en: dc3871eb
+      w19udnw6-word-fa: d62ac172
+      w19udnw6-word-de: 223e96b4
+      w026en3f-meaning-en: b5269715
+      w026en3f-meaning-fa: 2ddfe900
+      w026en3f-meaning-de: 4b766b04
+      w026en3f-word-en: eeac2367
+      w026en3f-word-fa: 356ff31c
+      w026en3f-word-de: e5c4d7e7
+      w0dmzkwk-meaning-en: 0d4a0bd0
+      w0dmzkwk-meaning-fa: dd668a55
+      w0dmzkwk-meaning-de: 999541a0
+      w0dmzkwk-word-en: "71434834"
+      w0dmzkwk-word-fa: ca1ca1fe
+      w0dmzkwk-word-de: 65c68a19
+      w0eiul3w-meaning-en: 68bb4dd3
+      w0eiul3w-meaning-fa: e82cf477
+      w0eiul3w-meaning-de: "223335e1"
+      w0eiul3w-word-en: 09e009f1
+      w0eiul3w-word-fa: 983d419a
+      w0eiul3w-word-de: abbcd925
+      w1ikrkwt-meaning-en: cfc363ed
+      w1ikrkwt-meaning-fa: a8744d6c
+      w1ikrkwt-meaning-de: 1b6fd5e1
+      w1ikrkwt-word-en: 25b772dc
+      w1ikrkwt-word-fa: 8a1ebdb6
+      w1ikrkwt-word-de: 16637c50
+      w0fbmv5o-meaning-en: 47a64491
+      w0fbmv5o-meaning-fa: 98384d1a
+      w0fbmv5o-meaning-de: "66593e05"
+      w0fbmv5o-word-en: 1e8ae2ad
+      w0fbmv5o-word-fa: fe49041e
+      w0fbmv5o-word-de: 39b4e4f1
+      w0d4p7qk-meaning-en: 70de40bc
+      w0d4p7qk-meaning-fa: e6097dd9
+      w0d4p7qk-meaning-de: 54882afb
+      w0d4p7qk-word-en: 1ab3e2b0
+      w0d4p7qk-word-fa: 3991071b
+      w0d4p7qk-word-de: cb2830a8
+      w1a6g41q-meaning-en: 43d38df4
+      w1a6g41q-meaning-fa: c69fcb8c
+      w1a6g41q-meaning-de: af3ee0a3
+      w1a6g41q-word-en: 6d8196c8
+      w1a6g41q-word-fa: bcf1cafd
+      w1a6g41q-word-de: eb7c1716
+      w1cg7wfn-meaning-en: 082cc2cd
+      w1cg7wfn-meaning-fa: 1bbde4aa
+      w1cg7wfn-meaning-de: 238d9fcc
+      w0vbgtss-meaning-en: a7f3bbc2
+      w0vbgtss-meaning-fa: 69b2af2d
+      w0vbgtss-meaning-de: dac7f5bf
+      w0vbgtss-word-en: 471911c5
+      w0vbgtss-word-fa: 15ed2825
+      w0vbgtss-word-de: 8526ed89
+      w1lsh0vh-meaning-en: 9ecdbc55
+      w1lsh0vh-meaning-fa: 5cdef2dd
+      w1lsh0vh-meaning-de: 481f0391
+      w1lsh0vh-word-en: 34601ddf
+      w1lsh0vh-word-fa: 45044d6f
+      w1lsh0vh-word-de: b5b3168d
+      w0h779xc-meaning-en: cef32e9c
+      w0h779xc-meaning-fa: 9f6b86b5
+      w0h779xc-meaning-de: 0fc885eb
+      w1q1k14d-meaning-en: 8a5e5396
+      w1q1k14d-meaning-fa: 6da51190
+      w1q1k14d-meaning-de: bcbd1b8a
+      w1q1k14d-word-en: "76673103"
+      w1q1k14d-word-fa: 884fa1d3
+      w1q1k14d-word-de: 1fe9997b
+      w16imc8h-meaning-en: "67014293"
+      w16imc8h-meaning-fa: 9dc2550e
+      w16imc8h-meaning-de: 0572be14
+      w16imc8h-word-en: 004d8602
+      w16imc8h-word-fa: 10dfe556
+      w16imc8h-word-de: 9c934251
+      w0abec2e-meaning-en: a35bd02e
+      w0abec2e-meaning-fa: 0437e9e1
+      w0abec2e-meaning-de: f8358667
+      w0abec2e-word-en: 7f38282a
+      w0abec2e-word-fa: ffcf1a2d
+      w0abec2e-word-de: "48233284"
+      w1n1yew0-meaning-en: d48fdb19
+      w1n1yew0-meaning-fa: 8af5edee
+      w1n1yew0-meaning-de: 1d4d57df
+      w1n1yew0-word-en: ea3232d1
+      w1n1yew0-word-fa: 76ff0f64
+      w1n1yew0-word-de: acb4de0d
+      w1ku2500-meaning-en: "53564186"
+      w1ku2500-meaning-fa: a22d0688
+      w1ku2500-meaning-de: e4cbdd4d
+      w1ku2500-word-en: f1ee643b
+      w1ku2500-word-fa: 69f350ea
+      w1ku2500-word-de: 143cac00
+      w0qywua2-meaning-en: d2b18343
+      w0qywua2-meaning-fa: 49ea3b2d
+      w0qywua2-meaning-de: e49525cc
+      w0qywua2-word-en: 476e07ba
+      w0qywua2-word-fa: 76bab973
+      w0qywua2-word-de: 7bfaef38
+      w08y1s77-meaning-en: 95dfe4c4
+      w08y1s77-meaning-fa: "30665556"
+      w08y1s77-meaning-de: 826e6d0e
+      w08y1s77-word-en: 8ebcccb4
+      w08y1s77-word-fa: 3a4ba865
+      w08y1s77-word-de: ce60cef0
+      w11xyr2h-meaning-en: 3e0fbb37
+      w11xyr2h-meaning-fa: 8ec15bae
+      w11xyr2h-meaning-de: ca593c73
+      w11xyr2h-word-en: ed49c344
+      w11xyr2h-word-fa: 5db4d944
+      w11xyr2h-word-de: d446f012
+      w1et4csj-meaning-en: e235d19e
+      w1et4csj-meaning-fa: 3e2b8b8d
+      w1et4csj-meaning-de: 8023920b
+      w1et4csj-word-en: bc0f291a
+      w1et4csj-word-fa: 0519fd0f
+      w1et4csj-word-de: 7020d8a8
+      w0x0trnk-meaning-en: 5d1e5f97
+      w0x0trnk-meaning-fa: 7290411c
+      w0x0trnk-meaning-de: 115d72e8
+      w0x0trnk-word-en: 32a97726
+      w0x0trnk-word-fa: d756c08f
+      w0x0trnk-word-de: fd397a57
+      w03ttxt8-meaning-en: 50fd98df
+      w03ttxt8-meaning-fa: d93db9ac
+      w03ttxt8-meaning-de: d1b2add5
+      w03ttxt8-word-en: 0c75b0b7
+      w03ttxt8-word-fa: c908da56
+      w03ttxt8-word-de: 37420a94
+      w1euvhbw-meaning-en: f94983f8
+      w1euvhbw-meaning-fa: 9924119d
+      w1euvhbw-meaning-de: 204af96f
+      w1euvhbw-word-en: d436af4d
+      w1euvhbw-word-fa: aca87518
+      w1euvhbw-word-de: 84bda197
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 6 questions changed by the alsoAccepted audit, then 6 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1cg7wfn-word-en: 80a77081
+      w1cg7wfn-word-fa: ab544c6a
+      w1cg7wfn-word-de: f5fca15e
+      w0h779xc-word-en: e97ef2c4
+      w0h779xc-word-fa: 2bb20678
+      w0h779xc-word-de: c577d5f0

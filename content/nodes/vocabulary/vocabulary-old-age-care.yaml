@@ -1,36 +1,486 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-old-age-care
 kind: vocabulary
 level: B1
 chapter: b1-words-health
 order: 5
-status: coming-soon
+status: published
 title:
   en: "Old age and care"
   fa: "سالمندی و مراقبت"
   de: "Alter und Pflege"
+attemptSize: 15
 words:
   - word: Senioren
+    class: noun
+    article: die
+    number: plural-only
+    level: B1
+    meaning:
+      en: senior citizens, older people
+      fa: سالمندان
+    definition: ältere Menschen, meistens über 65 Jahre alt
+    example:
+      de: Im Park gibt es jeden Dienstag einen Tanzkurs für Senioren.
+      en: There is a dance class for senior citizens in the park every Tuesday.
+      fa: هر سه‌شنبه در پارک کلاس رقصی برای سالمندان برگزار می‌شود.
+
   - word: Rente
+    class: noun
+    article: die
+    plural: Renten
+    level: B1
+    meaning:
+      en: pension (for old age)
+      fa: حقوق بازنشستگی
+    definition: das Geld, das man jeden Monat bekommt, wenn man alt ist und nicht mehr arbeitet
+    example:
+      de: Meine Rente reicht gerade für die Miete und das Essen.
+      en: My pension is just enough for the rent and food.
+      fa: حقوق بازنشستگی‌ام فقط کفاف اجاره و خورد و خوراک را می‌دهد.
+    alsoAccepted: [die Pension]
+
   - word: in Rente gehen
+    class: verb
+    level: B1
+    meaning:
+      en: to retire
+      fa: بازنشسته شدن
+    definition: aufhören zu arbeiten, weil man alt genug dafür ist
+    example:
+      de: Mein Vater geht nächstes Jahr in Rente.
+      en: My father is retiring next year.
+      fa: پدرم سال آینده بازنشسته می‌شود.
+    alsoAccepted: [in Pension gehen, in den Ruhestand gehen]
+    tooCloseTo: [in Pension gehen]
+
   - word: in Pension gehen
+    class: verb
+    level: B1
+    meaning:
+      en: to retire (as a civil servant, or in Austria)
+      fa: بازنشسته شدن (کارمند دولت، یا در اتریش)
+    definition: als Beamter oder in Österreich aufhören zu arbeiten, weil man alt genug dafür ist
+    example:
+      de: Unsere Lehrerin geht im Sommer in Pension.
+      en: Our teacher is retiring in the summer.
+      fa: معلممان تابستان بازنشسته می‌شود.
+    alsoAccepted: [in Rente gehen, in den Ruhestand gehen]
+    tooCloseTo: [in Rente gehen]
+
   - word: pensioniert
+    class: adjective
+    level: B1
+    meaning:
+      en: retired
+      fa: بازنشسته
+    definition: so, dass man wegen seines Alters nicht mehr arbeitet
+    example:
+      de: Unser Nachbar ist ein pensionierter Lehrer.
+      en: Our neighbour is a retired teacher.
+      fa: همسایهٔ ما معلم بازنشسته است.
+    alsoAccepted: [im Ruhestand]
+
   - word: Altenheim
+    class: noun
+    article: das
+    plural: Altenheime
+    level: B1
+    meaning:
+      en: old people's home, care home
+      fa: خانهٔ سالمندان
+    definition: ein Haus, in dem alte Menschen wohnen und Hilfe bekommen
+    example:
+      de: Meine Großmutter wohnt seit einem Jahr in einem Altenheim.
+      en: My grandmother has been living in an old people's home for a year.
+      fa: مادربزرگم یک سال است که در خانهٔ سالمندان زندگی می‌کند.
+    alsoAccepted: [das Altersheim, das Seniorenheim, das Seniorenwohnheim, das Altenpflegeheim, das Pflegeheim]
+    tooCloseTo: [Altersheim, Heim]
+
   - word: Altersheim
+    class: noun
+    article: das
+    plural: Altersheime
+    level: B1
+    meaning:
+      en: old people's home, care home
+      fa: خانهٔ سالمندان
+    definition: ein Haus, in dem alte Menschen wohnen und Hilfe bekommen
+    example:
+      de: Am Sonntag besuchen die Kinder ihren Opa im Altersheim.
+      en: On Sunday the children visit their grandpa in the old people's home.
+      fa: یکشنبه بچه‌ها به دیدن پدربزرگشان در خانهٔ سالمندان می‌روند.
+    alsoAccepted: [das Altenheim, das Seniorenheim, das Seniorenwohnheim, das Altenpflegeheim, das Pflegeheim]
+    tooCloseTo: [Altenheim, Heim]
+
   - word: Tod
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: death
+      fa: مرگ
+    definition: das Ende vom Leben
+    example:
+      de: Nach dem Tod ihres Mannes lebt sie allein.
+      en: Since her husband's death she has lived alone.
+      fa: از زمان مرگ همسرش تنها زندگی می‌کند.
+
+  # The scope list gives "der/die": a man is "der Tote", a woman "die Tote".
   - word: Tote
+    class: noun
+    article: der
+    plural: Toten
+    level: B1
+    meaning:
+      en: dead person
+      fa: مرده، کشته (شخص)
+    definition: ein Mensch, der nicht mehr lebt
+    example:
+      de: Bei dem Unfall gab es zum Glück keine Toten.
+      en: Luckily nobody was killed in the accident.
+      fa: خوشبختانه در آن تصادف کسی کشته نشد.
+    alsoAccepted: [die Tote, der Verstorbene, die Verstorbene]
+
   - word: tödlich
+    class: adjective
+    level: B1
+    meaning:
+      en: deadly, fatal
+      fa: کشنده، مرگبار
+    definition: so, dass jemand daran stirbt oder sterben kann
+    example:
+      de: Diese Krankheit ist heute nicht mehr tödlich.
+      en: This illness is no longer fatal today.
+      fa: این بیماری امروز دیگر کشنده نیست.
+
   - word: Pfleger
+    class: noun
+    article: der
+    plural: Pfleger
+    level: B1
+    meaning:
+      en: male nurse; carer (a man)
+      fa: پرستار مرد، مراقب مرد
+    definition: ein Mann, der beruflich kranke oder alte Menschen versorgt
+    example:
+      de: Der Pfleger hilft dem alten Herrn beim Aufstehen.
+      en: The nurse helps the old gentleman to get up.
+      fa: پرستار به آن آقای سالخورده کمک می‌کند از جایش بلند شود.
+    alsoAccepted: [der Krankenpfleger, der Pflegefachmann]
+    tooCloseTo: [Krankenschwester, Betreuer]
+
   - word: pflegen
+    class: verb
+    level: B1
+    meaning:
+      en: to care for, to nurse (a sick or old person)
+      fa: پرستاری کردن (از بیمار یا سالمند)
+    definition: einem kranken oder alten Menschen jeden Tag helfen, zum Beispiel beim Essen und beim Waschen
+    example:
+      de: Sie pflegt ihre kranke Mutter zu Hause.
+      en: She is caring for her sick mother at home.
+      fa: او در خانه از مادر بیمارش پرستاری می‌کند.
+    tooCloseTo: [betreuen]
+
   - word: Betreuer
+    class: noun
+    article: der
+    plural: Betreuer
+    level: B1
+    meaning:
+      en: person in charge (of someone), carer, supervisor
+      fa: سرپرست، مسئول نگهداری (از کسی)
+    definition: eine Person, die sich um andere Menschen kümmert und auf sie aufpasst, zum Beispiel auf Kinder in einem Ferienlager
+    example:
+      de: Im Ferienlager hat jede Gruppe zwei Betreuer.
+      en: At the holiday camp each group has two supervisors.
+      fa: در اردوی تعطیلات هر گروه دو سرپرست دارد.
+    alsoAccepted: [die Betreuerin]
+    tooCloseTo: [Pfleger]
+
   - word: betreuen
+    class: verb
+    level: B1
+    meaning:
+      en: to look after, to supervise (e.g. children, a group)
+      fa: سرپرستی کردن (کودکان یا یک گروه)
+    definition: sich um jemanden kümmern und auf ihn aufpassen, zum Beispiel auf Kinder oder auf Gäste
+    example:
+      de: Am Nachmittag betreut eine Studentin unsere Kinder.
+      en: In the afternoon a student looks after our children.
+      fa: بعدازظهرها دانشجویی از بچه‌هایمان نگهداری می‌کند.
+    alsoAccepted: [beaufsichtigen]
+    tooCloseTo: [pflegen]
+
   - word: Betreuung
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: supervision, looking after (someone)
+      fa: سرپرستی، نگهداری (از کسی)
+    definition: wenn jemand auf Menschen aufpasst und für sie da ist, zum Beispiel auf Kinder am Nachmittag nach der Schule
+    example:
+      de: Die Betreuung im Altenheim ist sehr gut.
+      en: The care in the old people's home is very good.
+      fa: رسیدگی در خانهٔ سالمندان بسیار خوب است.
+    alsoAccepted: [die Beaufsichtigung, die Aufsicht]
+
   - word: Krankenschwester
+    class: noun
+    article: die
+    plural: Krankenschwestern
+    level: B1
+    meaning:
+      en: nurse (a woman)
+      fa: پرستار زن
+    definition: eine Frau, die im Krankenhaus kranke Menschen versorgt
+    example:
+      de: Die Krankenschwester misst jeden Morgen bei allen Patienten Fieber.
+      en: Every morning the nurse takes all the patients' temperatures.
+      fa: پرستار هر روز صبح تب بیماران را اندازه می‌گیرد.
+    alsoAccepted: [die Krankenpflegerin, die Pflegerin, die Pflegefachfrau]
+    tooCloseTo: [Pfleger]
+
   - word: behindert
+    class: adjective
+    level: B1
+    meaning:
+      en: disabled
+      fa: دارای معلولیت، معلول
+    definition: so, dass man wegen einer Krankheit oder eines Unfalls zum Beispiel nicht gut gehen, sehen oder hören kann
+    example:
+      de: Der Bus hat eine Rampe für behinderte Menschen.
+      en: The bus has a ramp for disabled people.
+      fa: اتوبوس برای افراد دارای معلولیت سطح شیب‌دار دارد.
+
   - word: behindern
+    class: verb
+    level: B1
+    meaning:
+      en: to hinder, to get in the way of
+      fa: مانع شدن، سد راه شدن
+    definition: machen, dass jemand etwas nicht gut oder nicht schnell tun kann
+    example:
+      de: Das falsch geparkte Auto behindert den Krankenwagen.
+      en: The badly parked car is getting in the way of the ambulance.
+      fa: آن ماشین که بد پارک شده، سد راه آمبولانس شده است.
+
   - word: Heim
+    class: noun
+    article: das
+    plural: Heime
+    level: B1
+    meaning:
+      en: home (a place where people live and are cared for, e.g. children or old people)
+      fa: آسایشگاه، مرکز نگهداری
+    definition: ein Haus, in dem Menschen zusammen wohnen und versorgt werden, zum Beispiel Kinder oder alte Menschen
+    example:
+      de: Als sie allein nicht mehr zurechtkam, zog sie in ein Heim.
+      en: When she could no longer manage on her own, she moved into a home.
+      fa: وقتی دیگر نمی‌توانست تنها از پس کارهایش برآید، به یک مرکز نگهداری رفت.
+    tooCloseTo: [Altenheim, Altersheim]
+
   - word: Sozialarbeiter
+    class: noun
+    article: der
+    plural: Sozialarbeiter
+    level: B1
+    meaning:
+      en: social worker
+      fa: مددکار اجتماعی
+    definition: eine Person, die beruflich Menschen mit Problemen hilft, zum Beispiel Familien oder Jugendlichen
+    example:
+      de: Ein Sozialarbeiter hilft der Familie bei den Anträgen.
+      en: A social worker is helping the family with the applications.
+      fa: یک مددکار اجتماعی در پر کردن درخواست‌ها به خانواده کمک می‌کند.
+    alsoAccepted: [die Sozialarbeiterin]
+
   - word: blind
+    class: adjective
+    level: B1
+    meaning:
+      en: blind
+      fa: نابینا
+    definition: so, dass man nichts sehen kann
+    example:
+      de: Seit dem Unfall ist er auf einem Auge blind.
+      en: Since the accident he has been blind in one eye.
+      fa: از زمان تصادف یک چشمش نابیناست.
+
   - word: taub
+    class: adjective
+    level: B1
+    meaning:
+      en: deaf
+      fa: ناشنوا
+    definition: so, dass man nichts hören kann
+    example:
+      de: Mein Opa ist fast taub, man muss sehr laut mit ihm sprechen.
+      en: My grandpa is almost deaf; you have to speak to him very loudly.
+      fa: پدربزرگم تقریباً ناشنواست و باید خیلی بلند با او حرف زد.
+    alsoAccepted: [gehörlos]
+
   - word: stumm
+    class: adjective
+    level: B1
+    meaning:
+      en: mute, unable to speak
+      fa: لال، ناتوان از سخن گفتن
+    definition: so, dass man nicht sprechen kann
+    example:
+      de: Das Mädchen ist von Geburt an stumm und spricht mit den Händen.
+      en: The girl has been mute since birth and speaks with her hands.
+      fa: آن دختر از بدو تولد لال است و با دست‌هایش حرف می‌زند.
+
+review:
+  - reviewer: an independent AI agent
+    date: 2026-11-28
+    questions:
+      w1nbw8a8-meaning-en: d7a14f1e
+      w1nbw8a8-meaning-fa: e07628ab
+      w1nbw8a8-meaning-de: 124e0c69
+      w1nbw8a8-word-en: 2b9f25eb
+      w1nbw8a8-word-fa: 006a92af
+      w1nbw8a8-word-de: 3691b0cb
+      w1r1r8w9-meaning-en: 3f1986c0
+      w1r1r8w9-meaning-fa: 099f7ef9
+      w1r1r8w9-meaning-de: bbf6dda3
+      w1r1r8w9-word-en: 31f610d1
+      w1r1r8w9-word-fa: b6cfe572
+      w1r1r8w9-word-de: 5e24cad1
+      w0sb9mjk-meaning-en: e0492f98
+      w0sb9mjk-meaning-fa: 3c89b850
+      w0sb9mjk-meaning-de: e57ee1b9
+      w0sb9mjk-word-en: 3686953c
+      w0sb9mjk-word-fa: a7a4424d
+      w0sb9mjk-word-de: 74bd57dc
+      w1x6jevf-meaning-en: "13007652"
+      w1x6jevf-meaning-fa: 5376756f
+      w1x6jevf-meaning-de: caf04b87
+      w1x6jevf-word-en: 0817033d
+      w1x6jevf-word-fa: b444a456
+      w1x6jevf-word-de: 5336d3d3
+      w1f9xyi9-meaning-en: 55df943f
+      w1f9xyi9-meaning-fa: 1ff7268a
+      w1f9xyi9-meaning-de: 178fd6c4
+      w1f9xyi9-word-en: c55cf182
+      w1f9xyi9-word-fa: 97e7d573
+      w1f9xyi9-word-de: 7b471c96
+      w020y3k1-meaning-en: 5d803c45
+      w020y3k1-meaning-fa: 596f88f3
+      w020y3k1-meaning-de: 811ef9ba
+      w1tv1a34-meaning-en: f8165582
+      w1tv1a34-meaning-fa: 68b89d4d
+      w1tv1a34-meaning-de: d42c8900
+      w1l388cn-meaning-en: a9626389
+      w1l388cn-meaning-fa: 19ce5006
+      w1l388cn-meaning-de: b61cf058
+      w1l388cn-word-en: a23eb5ea
+      w1l388cn-word-fa: 2b6d1f66
+      w1l388cn-word-de: 4284c85e
+      w1sasswc-meaning-en: b530cbb9
+      w1sasswc-meaning-fa: 7d9fd5af
+      w1sasswc-meaning-de: 9bd6b508
+      w1sasswc-word-en: d636c454
+      w1sasswc-word-fa: 2f49b268
+      w1sasswc-word-de: 5cfd13dd
+      w1otycty-meaning-en: 58127a5d
+      w1otycty-meaning-fa: a4d8e26e
+      w1otycty-meaning-de: 41bd4696
+      w1otycty-word-en: b4842927
+      w1otycty-word-fa: ebe12dc2
+      w1otycty-word-de: adea05c9
+      w0i4er9b-meaning-en: 9d0cd459
+      w0i4er9b-meaning-fa: 351136ac
+      w0i4er9b-meaning-de: 0761bf1c
+      w1xqqllq-meaning-en: de5f7faf
+      w1xqqllq-meaning-fa: c70fd471
+      w1xqqllq-meaning-de: 46ddabfe
+      w1xqqllq-word-en: d9ba6e2b
+      w1xqqllq-word-fa: e417b4d2
+      w1xqqllq-word-de: 212c2aea
+      w019jm2p-meaning-en: 177ed0b6
+      w019jm2p-meaning-fa: ce0d15f3
+      w019jm2p-meaning-de: c0e26f8a
+      w019jm2p-word-en: aa770fb6
+      w019jm2p-word-fa: bbb12959
+      w019jm2p-word-de: b7880434
+      w0880wiz-meaning-en: 2d21d790
+      w0880wiz-meaning-fa: d1ec0422
+      w0880wiz-meaning-de: b9ec80f6
+      w0880wiz-word-en: e3dcdbce
+      w0880wiz-word-fa: b7d40ccf
+      w0880wiz-word-de: 27d30f08
+      w0kxhf1k-meaning-en: 9653f0e6
+      w0kxhf1k-meaning-fa: f402fe61
+      w0kxhf1k-meaning-de: 90ad386d
+      w0kxhf1k-word-en: 5a23f138
+      w0kxhf1k-word-fa: b55b9a56
+      w0kxhf1k-word-de: aac05007
+      w07q16s2-meaning-en: 696da084
+      w07q16s2-meaning-fa: 388f2257
+      w07q16s2-meaning-de: 150ee0a1
+      w07q16s2-word-en: 25d21055
+      w07q16s2-word-fa: b9e91118
+      w07q16s2-word-de: "76506728"
+      w14t3rii-meaning-en: 296aa5a4
+      w14t3rii-meaning-fa: b993e3d6
+      w14t3rii-meaning-de: f0a0c372
+      w14t3rii-word-en: 3ad86478
+      w14t3rii-word-fa: 6e87e138
+      w14t3rii-word-de: 9f9718c2
+      w1x6r1e8-meaning-en: 00bf07ed
+      w1x6r1e8-meaning-fa: "45950756"
+      w1x6r1e8-meaning-de: 3d522da4
+      w1x6r1e8-word-en: 6db5cfac
+      w1x6r1e8-word-fa: 2125a0b6
+      w1x6r1e8-word-de: 2e65c4b5
+      w1dsg4md-meaning-en: d81af83b
+      w1dsg4md-meaning-fa: 2f1d4043
+      w1dsg4md-meaning-de: ad91635a
+      w1dsg4md-word-en: 64f034f4
+      w1dsg4md-word-fa: 07569cb7
+      w1dsg4md-word-de: d440beed
+      w1ipt9zk-meaning-en: 786fd5ce
+      w1ipt9zk-meaning-fa: "95817225"
+      w1ipt9zk-meaning-de: f9258931
+      w1ipt9zk-word-en: 2e4a8bbc
+      w1ipt9zk-word-fa: 3ed93a6f
+      w1ipt9zk-word-de: e925e2ca
+      w138gdb0-meaning-en: 40aaa54d
+      w138gdb0-meaning-fa: 22ec59ec
+      w138gdb0-meaning-de: 51577c5b
+      w138gdb0-word-en: a70a6a2c
+      w138gdb0-word-fa: 23a38027
+      w138gdb0-word-de: 7ea3d424
+      w0thdoqj-meaning-en: 5be9bcb9
+      w0thdoqj-meaning-fa: eff08322
+      w0thdoqj-meaning-de: 15b0764a
+      w0thdoqj-word-en: d5163023
+      w0thdoqj-word-fa: 65b94f82
+      w0thdoqj-word-de: f1890f1d
+      w0uqzmyc-meaning-en: "07825806"
+      w0uqzmyc-meaning-fa: 5d62232b
+      w0uqzmyc-meaning-de: d39e5468
+      w0uqzmyc-word-en: 59748da5
+      w0uqzmyc-word-fa: 780453df
+      w0uqzmyc-word-de: 90f5285b
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w020y3k1-word-en: d2f34ff4
+      w020y3k1-word-fa: 16c07c1a
+      w020y3k1-word-de: 2a0d76fd
+      w1tv1a34-word-en: 7adf2d56
+      w1tv1a34-word-fa: 2d6289ba
+      w1tv1a34-word-de: 1d22bb29
+      w0i4er9b-word-en: 7d15f1b4
+      w0i4er9b-word-fa: 64260b1c
+      w0i4er9b-word-de: 82f125ae

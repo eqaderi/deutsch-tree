@@ -1,38 +1,527 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-joy-hope
 kind: vocabulary
 level: B1
 chapter: b1-words-people-feelings
 order: 5
-status: coming-soon
+status: published
 title:
   en: "Joy, hope and surprise"
   fa: "شادی، امید و شگفتی"
   de: "Freude, Hoffnung und Überraschung"
+attemptSize: 15
 words:
   - word: Freude
+    class: noun
+    article: die
+    plural: Freuden
+    level: B1
+    meaning:
+      en: joy
+      fa: شادی
+    definition: das schöne Gefühl, wenn man glücklich ist
+    example:
+      de: Die Kinder haben vor Freude laut gelacht.
+      en: The children laughed out loud with joy.
+      fa: بچه‌ها از شادی بلند خندیدند.
+    tooCloseTo: [Vergnügen]
+
   - word: Gefühl
+    class: noun
+    article: das
+    plural: Gefühle
+    level: B1
+    meaning:
+      en: feeling
+      fa: احساس
+    definition: was man innen spürt, zum Beispiel Angst, Liebe oder Glück
+    example:
+      de: Ich habe ein gutes Gefühl bei dieser Prüfung.
+      en: I have a good feeling about this exam.
+      fa: دربارهٔ این امتحان حس خوبی دارم.
+    alsoAccepted: [die Empfindung, die Emotion]
+
+  # Laune and Stimmung are near each other; neither is offered as a wrong meaning of the other.
   - word: Laune
+    class: noun
+    article: die
+    plural: Launen
+    level: B1
+    meaning:
+      en: mood (how one person feels)
+      fa: حال و حوصله، خلق
+    definition: wie sich eine Person gerade fühlt, gut oder schlecht
+    example:
+      de: Heute hat der Chef gute Laune.
+      en: The boss is in a good mood today.
+      fa: امروز رئیس سر حال است.
+    alsoAccepted: [die Stimmung]
+    tooCloseTo: [Stimmung]
+
   - word: Stimmung
+    class: noun
+    article: die
+    plural: Stimmungen
+    level: B1
+    meaning:
+      en: atmosphere (of a group or a place)
+      fa: حال و هوا، فضای جمع
+    definition: wie sich die Menschen an einem Ort zusammen fühlen, zum Beispiel auf einer Party
+    example:
+      de: Die Stimmung auf der Party war super.
+      en: The atmosphere at the party was great.
+      fa: حال و هوای مهمانی عالی بود.
+    alsoAccepted: [die Atmosphäre]
+    tooCloseTo: [Laune]
+
   - word: Hoffnung
+    class: noun
+    article: die
+    plural: Hoffnungen
+    level: B1
+    meaning:
+      en: hope
+      fa: امید
+    definition: das Gefühl, dass etwas Gutes, das man sich wünscht, passieren kann
+    example:
+      de: Die Ärzte haben noch Hoffnung.
+      en: The doctors still have hope.
+      fa: پزشکان هنوز امیدوارند.
+
   - word: Überraschung
+    class: noun
+    article: die
+    plural: Überraschungen
+    level: B1
+    meaning:
+      en: a surprise
+      fa: غافلگیری، چیز غیرمنتظره
+    definition: etwas, mit dem man nicht gerechnet hat
+    example:
+      de: Zum Geburtstag haben wir eine Überraschung für dich.
+      en: We have a surprise for you for your birthday.
+      fa: برای تولدت غافلگیری‌ای در نظر گرفته‌ایم.
+
   - word: überraschen
+    class: verb
+    level: B1
+    meaning:
+      en: to surprise (someone)
+      fa: غافلگیر کردن
+    definition: etwas tun, womit eine andere Person nicht rechnet
+    example:
+      de: Wir wollen Oma mit einem Besuch überraschen.
+      en: We want to surprise Grandma with a visit.
+      fa: می‌خواهیم با یک دیدار سرزده مادربزرگ را غافلگیر کنیم.
+    tooCloseTo: [wundern]
+
   - word: Vergnügen
+    class: noun
+    article: das
+    plural: Vergnügen
+    level: B1
+    meaning:
+      en: pleasure, enjoyment
+      fa: لذت، خوشی
+    definition: „Es war mir ein …“, sagt man höflich, wenn man gern geholfen hat
+    example:
+      de: Es war mir ein Vergnügen, Ihnen zu helfen.
+      en: It was a pleasure to help you.
+      fa: کمک به شما برایم مایهٔ خوشحالی بود.
+    alsoAccepted: [der Spaß, der Genuss]
+    tooCloseTo: [Freude]
+
+  # vergnügen and amüsieren overlap; each accepts the other, and neither is offered as a wrong meaning of the other.
   - word: vergnügen
-  - word: vergnügt
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to have a good time, to enjoy oneself
+      fa: خوش گذراندن
+    definition: eine schöne Zeit haben und dabei viel Spaß haben
+    example:
+      de: Die Kinder vergnügen sich im Schwimmbad.
+      en: The children are having a good time at the swimming pool.
+      fa: بچه‌ها در استخر خوش می‌گذرانند.
+    alsoAccepted: [sich amüsieren, Spaß haben]
+    tooCloseTo: [amüsieren, genießen]
+
   - word: amüsieren
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to be amused (by something), to have fun
+      fa: سرگرم شدن، کیف کردن (از چیزی)
+    definition: etwas lustig finden und darüber lachen; Spaß haben
+    example:
+      de: Die Zuschauer amüsieren sich über den Clown.
+      en: The audience is amused by the clown.
+      fa: تماشاگران از کارهای دلقک کیف می‌کنند.
+    alsoAccepted: [sich vergnügen, Spaß haben]
+    tooCloseTo: [vergnügen, genießen]
+
   - word: genießen
+    class: verb
+    level: B1
+    meaning:
+      en: to enjoy (something)
+      fa: لذت بردن (از چیزی)
+    definition: etwas Schönes ganz bewusst und mit Freude erleben
+    example:
+      de: Im Urlaub genießen wir die Sonne und das Meer.
+      en: On holiday we enjoy the sun and the sea.
+      fa: در تعطیلات از آفتاب و دریا لذت می‌بریم.
+    tooCloseTo: [vergnügen, amüsieren]
+
+  # vergnügt and fröhlich overlap; each accepts the other, and neither is offered as a wrong meaning of the other.
+  - word: vergnügt
+    class: adjective
+    level: B1
+    meaning:
+      en: merry, in high spirits (enjoying oneself)
+      fa: سرخوش، سر حال
+    definition: froh, weil man gerade eine schöne Zeit hat
+    example:
+      de: Nach dem Fest gingen alle vergnügt nach Hause.
+      en: After the party everyone went home in high spirits.
+      fa: بعد از جشن، همه سرخوش به خانه رفتند.
+    alsoAccepted: [fröhlich, heiter, gut gelaunt, ausgelassen]
+    tooCloseTo: [fröhlich, begeistert]
+
   - word: fröhlich
+    class: adjective
+    level: B1
+    meaning:
+      en: cheerful, happy (by nature)
+      fa: شاد و خندان، بشاش
+    definition: gut gelaunt; so, dass man viel lacht und gern singt
+    example:
+      de: Meine Kollegin ist immer fröhlich und lacht viel.
+      en: My colleague is always cheerful and laughs a lot.
+      fa: همکارم همیشه شاد است و زیاد می‌خندد.
+    alsoAccepted: [vergnügt, heiter, gut gelaunt, ausgelassen]
+    tooCloseTo: [vergnügt]
+
   - word: begeistert
+    class: adjective
+    level: B1
+    meaning:
+      en: thrilled, enthusiastic
+      fa: ذوق‌زده، شیفته
+    definition: voller Freude, weil man etwas ganz toll findet
+    example:
+      de: Die Kinder waren vom Zirkus begeistert.
+      en: The children were thrilled with the circus.
+      fa: بچه‌ها از سیرک ذوق‌زده بودند.
+    tooCloseTo: [vergnügt, gespannt]
+
   - word: dankbar
+    class: adjective
+    level: B1
+    meaning:
+      en: grateful, thankful
+      fa: سپاسگزار، ممنون
+    definition: so, dass man „danke“ sagen möchte, weil eine Person einem geholfen hat
+    example:
+      de: Ich bin dir sehr dankbar für deine Hilfe.
+      en: I'm very grateful to you for your help.
+      fa: از کمکت خیلی سپاسگزارم.
+
   - word: gespannt
+    class: adjective
+    level: B1
+    meaning:
+      en: eager to know (what will happen)
+      fa: مشتاق دانستن، منتظر و کنجکاو
+    definition: so, dass man nicht warten kann, bis man weiß, was passiert
+    example:
+      de: Ich bin gespannt, wie der Film endet.
+      en: I can't wait to see how the film ends.
+      fa: کنجکاوم ببینم فیلم چطور تمام می‌شود.
+    alsoAccepted: [neugierig]
+    tooCloseTo: [begeistert]
+
   - word: lächeln
+    class: verb
+    level: B1
+    meaning:
+      en: to smile
+      fa: لبخند زدن
+    definition: mit dem Mund freundlich zeigen, dass man froh ist, ohne laut zu lachen
+    example:
+      de: Auf dem Foto lächelt sie.
+      en: She's smiling in the photo.
+      fa: او در عکس لبخند می‌زند.
+
   - word: beruhigen
+    class: verb
+    level: B1
+    meaning:
+      en: to calm (someone) down, to reassure
+      fa: آرام کردن (کسی)
+    definition: machen, dass eine Person keine Angst mehr hat und ruhig wird
+    example:
+      de: Die Mutter beruhigt das weinende Kind.
+      en: The mother calms the crying child down.
+      fa: مادر بچهٔ گریان را آرام می‌کند.
+    alsoAccepted: [besänftigen]
+
+  # The scope list gives "sich": the verb is always "sich wundern".
   - word: wundern
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to be surprised, to wonder (why)
+      fa: تعجب کردن
+    definition: überrascht sein, weil etwas anders ist, als man gedacht hat
+    example:
+      de: Ich wundere mich, dass er heute nicht gekommen ist.
+      en: I'm surprised that he didn't come today.
+      fa: تعجب می‌کنم که امروز نیامده است.
+    alsoAccepted: [staunen, überrascht sein, erstaunt sein]
+    tooCloseTo: [überraschen]
+
   - word: Wunder
+    class: noun
+    article: das
+    plural: Wunder
+    level: B1
+    meaning:
+      en: miracle
+      fa: معجزه
+    definition: etwas sehr Gutes und Unglaubliches, das man nicht erklären kann
+    example:
+      de: Es ist ein Wunder, dass niemand verletzt wurde.
+      en: It's a miracle that nobody was hurt.
+      fa: معجزه است که کسی زخمی نشد.
+
+  # angenehm, gemütlich and entspannend all describe good feelings; none is offered as a wrong meaning of the others.
   - word: angenehm
+    class: adjective
+    level: B1
+    meaning:
+      en: pleasant
+      fa: خوشایند، دلپذیر
+    definition: so, dass man es gern spürt und es einen nicht stört, zum Beispiel warmes Wetter oder eine ruhige Stimme
+    example:
+      de: Heute ist es draußen angenehm warm.
+      en: It's pleasantly warm outside today.
+      fa: امروز هوای بیرون گرم و دلپذیر است.
+    alsoAccepted: [wohltuend]
+    tooCloseTo: [gemütlich, entspannend]
+
   - word: gemütlich
+    class: adjective
+    level: B1
+    meaning:
+      en: cosy (warm, comfortable and relaxed)
+      fa: دنج، گرم و صمیمی
+    definition: so, dass man sich warm, ruhig und wie zu Hause fühlt
+    example:
+      de: Unser Wohnzimmer ist klein, aber gemütlich.
+      en: Our living room is small but cosy.
+      fa: اتاق نشیمن ما کوچک اما دنج است.
+    alsoAccepted: [behaglich]
+    tooCloseTo: [angenehm, entspannend]
+
   - word: entspannend
+    class: adjective
+    level: B1
+    meaning:
+      en: relaxing
+      fa: آرامش‌بخش، خستگی‌درکن
+    definition: so, dass man danach ruhig ist und keinen Stress mehr hat
+    example:
+      de: Ein warmes Bad am Abend ist sehr entspannend.
+      en: A warm bath in the evening is very relaxing.
+      fa: یک حمام گرم در شب خیلی آرامش‌بخش است.
+    alsoAccepted: [erholsam]
+    tooCloseTo: [angenehm, gemütlich]
+
   - word: Respekt
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: respect
+      fa: احترام
+    definition: wenn man eine Person achtet und sie gut und höflich behandelt
+    example:
+      de: Man sollte alten Menschen mit Respekt begegnen.
+      en: One should treat elderly people with respect.
+      fa: باید با سالمندان با احترام رفتار کرد.
+    alsoAccepted: [die Achtung]
+
   - word: erwarten
+    class: verb
+    level: B1
+    meaning:
+      en: to expect
+      fa: انتظار داشتن
+    definition: glauben, dass etwas bestimmt passieren wird
+    example:
+      de: Ich habe nicht erwartet, dass so viele Leute kommen.
+      en: I didn't expect so many people to come.
+      fa: انتظار نداشتم این‌همه آدم بیایند.
+
+review:
+  - reviewer: "independent AI agents (three fresh Claude Opus 5.5 subagents, review
+      sheet only: all 150 questions, then the 8 and the 12 changed after the
+      earlier answers; not people)"
+    date: 2026-11-28
+    questions:
+      w0tgv0s8-meaning-en: a2b75e5d
+      w0tgv0s8-meaning-fa: 6cf9e51f
+      w0tgv0s8-meaning-de: 7a670153
+      w0tgv0s8-word-en: 0c724b6e
+      w0tgv0s8-word-fa: c66384f2
+      w0tgv0s8-word-de: 0e3c2686
+      w07gzzmv-meaning-en: 8be0eb46
+      w07gzzmv-meaning-fa: effc747a
+      w07gzzmv-meaning-de: 76c8cef7
+      w07gzzmv-word-en: e5712c0a
+      w07gzzmv-word-fa: e1a61f1d
+      w07gzzmv-word-de: 21c883bd
+      w1ssbqab-meaning-en: 245495f0
+      w1ssbqab-meaning-fa: dfbf9c6c
+      w1ssbqab-meaning-de: 9ae4b6ea
+      w1ssbqab-word-en: c36f725b
+      w1ssbqab-word-fa: 5a600e82
+      w1ssbqab-word-de: 2802a70c
+      w1ivd8nd-meaning-en: e70650f3
+      w1ivd8nd-meaning-fa: 3d3f642a
+      w1ivd8nd-meaning-de: 41aa7a3d
+      w1ivd8nd-word-en: 8f7e8e67
+      w1ivd8nd-word-fa: 0f04b3e4
+      w1ivd8nd-word-de: 4d7ae7a8
+      w0o56re9-meaning-en: 4062dda3
+      w0o56re9-meaning-fa: 0fd341ee
+      w0o56re9-meaning-de: d455004a
+      w0o56re9-word-en: 57d1cb0b
+      w0o56re9-word-fa: cfae2d19
+      w0o56re9-word-de: fbc1e541
+      w17ljozl-meaning-en: 69b98210
+      w17ljozl-meaning-fa: ea0b31ec
+      w17ljozl-meaning-de: bda6e612
+      w17ljozl-word-en: b8ea624f
+      w17ljozl-word-fa: 379c8090
+      w17ljozl-word-de: 992fb4a6
+      w1ypu4v2-meaning-en: 5cf66484
+      w1ypu4v2-meaning-fa: c0f894e8
+      w1ypu4v2-meaning-de: 4425336e
+      w1ypu4v2-word-en: 135f2174
+      w1ypu4v2-word-fa: 6032ca48
+      w1ypu4v2-word-de: 7adfe46b
+      w0kfebfi-meaning-en: 81e98bfc
+      w0kfebfi-meaning-fa: ecfeb9ce
+      w0kfebfi-meaning-de: 6ef13cbc
+      w0kfebfi-word-en: fd2235b2
+      w0kfebfi-word-fa: 1c0ab815
+      w0kfebfi-word-de: 219eb599
+      w0gwhydz-meaning-en: 45cfda3b
+      w0gwhydz-meaning-fa: eb9bebfc
+      w0gwhydz-meaning-de: 48047de7
+      w0gwhydz-word-en: "02764745"
+      w0gwhydz-word-fa: 7bd157af
+      w0gwhydz-word-de: 679f83e4
+      w0g6u86e-meaning-en: a8bf7b17
+      w0g6u86e-meaning-fa: 53002c83
+      w0g6u86e-meaning-de: 397032ee
+      w0g6u86e-word-en: 537f6fe6
+      w0g6u86e-word-fa: edb6889f
+      w0g6u86e-word-de: 7da9c44d
+      w1ys4noh-meaning-en: 7c04a3b9
+      w1ys4noh-meaning-fa: 8d587562
+      w1ys4noh-meaning-de: c95eceab
+      w1ys4noh-word-en: dc00b0cb
+      w1ys4noh-word-fa: 8479fb38
+      w1ys4noh-word-de: aff222b0
+      w0752i65-meaning-en: bd870c03
+      w0752i65-meaning-fa: "02987492"
+      w0752i65-meaning-de: c9d979aa
+      w0752i65-word-en: df83abff
+      w0752i65-word-fa: 13388d56
+      w0752i65-word-de: aea99f90
+      w0n4q3t8-meaning-en: 91b91ce2
+      w0n4q3t8-meaning-fa: 47ef16b7
+      w0n4q3t8-meaning-de: 24b67a89
+      w0n4q3t8-word-en: c43b6771
+      w0n4q3t8-word-fa: a6bf0281
+      w0n4q3t8-word-de: a0a51291
+      w0qt7ycw-meaning-en: 5849b55a
+      w0qt7ycw-meaning-fa: c66d833e
+      w0qt7ycw-meaning-de: 1a408865
+      w0qt7ycw-word-en: 4ed80dba
+      w0qt7ycw-word-fa: b609ecc6
+      w0qt7ycw-word-de: acfd7464
+      w1nlhi0i-meaning-en: caa657e0
+      w1nlhi0i-meaning-fa: 813c94a3
+      w1nlhi0i-meaning-de: f055e009
+      w1nlhi0i-word-en: 050a6e3e
+      w1nlhi0i-word-fa: 1ae1b020
+      w1nlhi0i-word-de: 4f25df20
+      w0ovph2f-meaning-en: 061e119e
+      w0ovph2f-meaning-fa: 826a9ca7
+      w0ovph2f-meaning-de: 133038ce
+      w0ovph2f-word-en: f27f6c15
+      w0ovph2f-word-fa: 3162607b
+      w0ovph2f-word-de: c56fef22
+      w0ulbt8k-meaning-en: 8a0f1821
+      w0ulbt8k-meaning-fa: 7d901541
+      w0ulbt8k-meaning-de: 49493c52
+      w0ulbt8k-word-en: b0b20ab6
+      w0ulbt8k-word-fa: bfa0fe68
+      w0ulbt8k-word-de: 84df7c6c
+      w0x1r7gq-meaning-en: cf997661
+      w0x1r7gq-meaning-fa: e1fedcfa
+      w0x1r7gq-meaning-de: 6d33eb0b
+      w0x1r7gq-word-en: 56bf0eca
+      w0x1r7gq-word-fa: f715957f
+      w0x1r7gq-word-de: 3a02e933
+      w0jsjj0i-meaning-en: a4c0c020
+      w0jsjj0i-meaning-fa: bfde17aa
+      w0jsjj0i-meaning-de: a7c6bd97
+      w0jsjj0i-word-en: fc149b45
+      w0jsjj0i-word-fa: 2a752696
+      w0jsjj0i-word-de: 7b940013
+      w09vaqdc-meaning-en: 166a0cf3
+      w09vaqdc-meaning-fa: ae337068
+      w09vaqdc-meaning-de: b5bfe38c
+      w09vaqdc-word-en: 829b1c8d
+      w09vaqdc-word-fa: 29d24398
+      w09vaqdc-word-de: c2dd3780
+      w0cp9mqk-meaning-en: 0a396850
+      w0cp9mqk-meaning-fa: 61d158ea
+      w0cp9mqk-meaning-de: bf0bf4d1
+      w0cp9mqk-word-en: b4db27d2
+      w0cp9mqk-word-fa: 17432d4b
+      w0cp9mqk-word-de: 49febfb7
+      w1mrd2jh-meaning-en: 1dae85ab
+      w1mrd2jh-meaning-fa: 7d5db77b
+      w1mrd2jh-meaning-de: b0e515df
+      w1mrd2jh-word-en: 6d660c19
+      w1mrd2jh-word-fa: 093552c0
+      w1mrd2jh-word-de: b2c8318b
+      w0vmy9jh-meaning-en: 20d37616
+      w0vmy9jh-meaning-fa: a1358820
+      w0vmy9jh-meaning-de: f1462669
+      w0vmy9jh-word-en: 6cde0a61
+      w0vmy9jh-word-fa: aa81b91f
+      w0vmy9jh-word-de: 543d2a06
+      w13xbkpu-meaning-en: 1deabd5a
+      w13xbkpu-meaning-fa: 2ec5668e
+      w13xbkpu-meaning-de: f29be2d9
+      w13xbkpu-word-en: 401c4136
+      w13xbkpu-word-fa: 38c79989
+      w13xbkpu-word-de: e5824600
+      w1ttgmof-meaning-en: 137e9d19
+      w1ttgmof-meaning-fa: 73cb62e4
+      w1ttgmof-meaning-de: e16c36b7
+      w1ttgmof-word-en: "09173251"
+      w1ttgmof-word-fa: 45ad4094
+      w1ttgmof-word-de: 85d90059

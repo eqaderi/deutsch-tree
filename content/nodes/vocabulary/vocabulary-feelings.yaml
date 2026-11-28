@@ -1,38 +1,525 @@
 # Vocabulary theme of A2. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-feelings
 kind: vocabulary
 level: A2
 chapter: a2-words-people
 order: 3
-status: coming-soon
+status: published
 title:
   en: "Feelings"
   fa: "احساس‌ها"
   de: "Gefühle"
+attemptSize: 15
 words:
   - word: Angst
+    class: noun
+    article: die
+    plural: Ängste
+    level: A2
+    meaning:
+      en: fear
+      fa: ترس
+    definition: das Gefühl, wenn etwas gefährlich ist oder etwas Schlimmes passieren kann
+    example:
+      de: Mein Sohn hat Angst vor Hunden.
+      en: My son is afraid of dogs.
+      fa: پسرم از سگ می‌ترسد.
+    alsoAccepted: [die Furcht]
+
   - word: Lust
+    class: noun
+    article: die
+    number: singular-only
+    level: A2
+    meaning:
+      en: wanting to do something, being in the mood
+      fa: میل، حوصله (برای کاری)
+    definition: das Gefühl, dass man etwas gern machen möchte
+    example:
+      de: Hast du Lust auf ein Eis?
+      en: Do you fancy an ice cream?
+      fa: حوصلهٔ بستنی داری؟
+
   - word: Spaß
+    class: noun
+    article: der
+    number: singular-only
+    level: A2
+    meaning:
+      en: fun
+      fa: تفریح، لذت
+    definition: das gute Gefühl, wenn etwas lustig ist oder man es gern macht
+    example:
+      de: Das Spiel macht den Kindern viel Spaß.
+      en: The children have a lot of fun with the game.
+      fa: بچه‌ها از این بازی خیلی لذت می‌برند.
+    alsoAccepted: [das Vergnügen]
+
   - word: Stress
+    class: noun
+    article: der
+    number: singular-only
+    level: A2
+    meaning:
+      en: stress
+      fa: استرس، فشار (کار و زندگی)
+    definition: das Gefühl, wenn man zu viel Arbeit und zu wenig Zeit hat
+    example:
+      de: Im Moment habe ich viel Stress bei der Arbeit.
+      en: At the moment I'm under a lot of stress at work.
+      fa: این روزها در کار خیلی استرس دارم.
+    alsoAccepted: [die Belastung]
+
   - word: Ruhe
+    class: noun
+    article: die
+    number: singular-only
+    level: A2
+    meaning:
+      en: peace and quiet, calm
+      fa: آرامش، سکوت
+    definition: kein Lärm, keine Hektik und keine Arbeit
+    example:
+      de: Nach der Arbeit brauche ich ein bisschen Ruhe.
+      en: After work I need a bit of peace and quiet.
+      fa: بعد از کار کمی آرامش لازم دارم.
+    alsoAccepted: [die Stille]
+
+  # Traum and Wunsch are near each other; neither is offered as a wrong meaning of the other.
   - word: Traum
+    class: noun
+    article: der
+    plural: Träume
+    level: A2
+    meaning:
+      en: dream
+      fa: خواب، رؤیا
+    definition: Bilder im Kopf in der Nacht, oder etwas, das man sich sehr wünscht
+    example:
+      de: Ein Haus am Meer ist mein Traum.
+      en: A house by the sea is my dream.
+      fa: خانه‌ای کنار دریا رؤیای من است.
+    tooCloseTo: [Wunsch]
+
   - word: Wunsch
+    class: noun
+    article: der
+    plural: Wünsche
+    level: A2
+    meaning:
+      en: wish
+      fa: آرزو، خواسته
+    definition: etwas, das man gern haben möchte, zum Beispiel zum Geburtstag
+    example:
+      de: Hast du einen Wunsch zum Geburtstag?
+      en: Is there anything you'd like for your birthday?
+      fa: برای تولدت چیزی می‌خواهی؟
+
   - word: froh
+    class: adjective
+    level: A2
+    meaning:
+      en: glad
+      fa: خوشحال
+    definition: "glücklich über etwas, zum Beispiel: „Ich bin …, dass du da bist.“"
+    example:
+      de: Ich bin froh, dass du da bist.
+      en: I'm glad you're here.
+      fa: خوشحالم که اینجایی.
+    alsoAccepted: [glücklich, erfreut]
+
   - word: traurig
+    class: adjective
+    level: A2
+    meaning:
+      en: sad
+      fa: غمگین، ناراحت
+    definition: mit einem schlechten Gefühl, so dass man vielleicht weinen möchte
+    example:
+      de: Das Kind ist traurig, weil sein Freund wegzieht.
+      en: The child is sad because his friend is moving away.
+      fa: بچه غمگین است، چون دوستش از اینجا می‌رود.
+    alsoAccepted: [unglücklich, betrübt, bedrückt]
+
+  # The scope list gives "(sich)": the node teaches "sich ärgern", to be annoyed.
   - word: ärgern
+    class: verb
+    reflexive: sich
+    level: A2
+    meaning:
+      en: to be annoyed, to get cross
+      fa: عصبانی شدن، حرص خوردن
+    definition: böse werden, weil etwas nicht so ist, wie man es möchte
+    example:
+      de: Ich ärgere mich, weil der Bus schon wieder zu spät ist.
+      en: I'm annoyed because the bus is late again.
+      fa: عصبانی‌ام، چون اتوبوس باز هم دیر کرده است.
+    alsoAccepted: [sich aufregen, böse werden, sauer werden]
+
+  # The scope list gives "(sich)": the node teaches "sich fühlen", to feel well, ill or tired.
   - word: fühlen
+    class: verb
+    reflexive: sich
+    level: A2
+    meaning:
+      en: to feel (well, ill or tired)
+      fa: احساس کردن (حال خوب یا بد)
+    definition: merken, wie es einem geht, zum Beispiel gut, krank oder müde
+    example:
+      de: Ich fühle mich heute nicht gut.
+      en: I don't feel well today.
+      fa: امروز احساس خوبی ندارم.
+
+  # hoffen and wünschen are near each other; neither is offered as a wrong meaning of the other.
   - word: hoffen
+    class: verb
+    level: A2
+    meaning:
+      en: to hope
+      fa: امیدوار بودن
+    definition: wünschen und glauben, dass etwas Gutes passiert
+    example:
+      de: Ich hoffe, du kommst bald wieder.
+      en: I hope you come back soon.
+      fa: امیدوارم زود برگردی.
+    tooCloseTo: [wünschen, hoffentlich]
+
   - word: hoffentlich
+    class: adverb
+    level: A2
+    meaning:
+      en: hopefully
+      fa: امیدوارم، خدا کند
+    definition: so sagt man, wenn man sich etwas Gutes wünscht
+    example:
+      de: Hoffentlich regnet es morgen nicht.
+      en: Hopefully it won't rain tomorrow.
+      fa: خدا کند فردا باران نبارد.
+
   - word: weinen
+    class: verb
+    level: A2
+    meaning:
+      en: to cry
+      fa: گریه کردن
+    definition: Tränen in den Augen haben, weil man traurig ist oder Schmerzen hat
+    example:
+      de: Das Baby weint, es hat Hunger.
+      en: The baby is crying; it's hungry.
+      fa: نوزاد گریه می‌کند، گرسنه است.
+
   - word: träumen
+    class: verb
+    level: A2
+    meaning:
+      en: to dream
+      fa: خواب دیدن؛ رؤیا داشتن
+    definition: in der Nacht im Schlaf Bilder sehen; oder sich etwas sehr wünschen
+    example:
+      de: Ich habe heute Nacht von dir geträumt.
+      en: I dreamed about you last night.
+      fa: دیشب خوابت را دیدم.
+
+  # The scope list gives "(sich)": the node teaches "wünschen"; "sich etwas wünschen" is accepted too.
   - word: wünschen
+    class: verb
+    level: A2
+    meaning:
+      en: to wish; to want (as a gift)
+      fa: آرزو کردن؛ خواستن (مثلاً هدیه)
+    definition: sagen oder denken, dass man etwas gern haben möchte oder dass es einer Person gut geht
+    example:
+      de: Ich wünsche dir viel Glück!
+      en: I wish you lots of luck!
+      fa: برایت آرزوی موفقیت می‌کنم!
+    alsoAccepted: [sich wünschen, sich etwas wünschen]
+
+  # schimpfen and beschweren both voice displeasure; neither is offered as a wrong meaning of the other.
   - word: schimpfen
+    class: verb
+    level: A2
+    meaning:
+      en: to tell off, to scold; to grumble
+      fa: سرزنش کردن، دعوا کردن (کسی)؛ غر زدن
+    definition: laut und böse sagen, dass etwas nicht gut ist oder dass eine Person etwas falsch gemacht hat
+    example:
+      de: Mein Vater schimpft, wenn ich zu spät nach Hause komme.
+      en: My father tells me off when I come home late.
+      fa: وقتی دیر به خانه می‌آیم، پدرم دعوایم می‌کند.
+    alsoAccepted: [ausschimpfen, tadeln]
+    tooCloseTo: [beschweren, ärgern]
+
+  # The scope list gives "sich": the verb is always "sich beschweren".
   - word: beschweren
+    class: verb
+    reflexive: sich
+    level: A2
+    meaning:
+      en: to complain
+      fa: شکایت کردن
+    definition: sagen, dass man mit etwas nicht zufrieden ist, zum Beispiel im Hotel
+    example:
+      de: Der Gast beschwert sich über das kalte Essen.
+      en: The guest is complaining about the cold food.
+      fa: مهمان از غذای سرد شکایت می‌کند.
+    alsoAccepted: [sich beklagen, reklamieren]
+
+  # The scope list gives "sich": the verb is always "sich bedanken".
   - word: bedanken
+    class: verb
+    reflexive: sich
+    level: A2
+    meaning:
+      en: to say thank you
+      fa: تشکر کردن
+    definition: Danke sagen
+    example:
+      de: Ich möchte mich für Ihre Hilfe bedanken.
+      en: I would like to thank you for your help.
+      fa: می‌خواهم از کمکتان تشکر کنم.
+    alsoAccepted: [danken, Danke sagen, danke sagen]
+
+  # Said as "Es tut mir leid."
   - word: leidtun
+    class: verb
+    level: A2
+    meaning:
+      en: to be sorry (about something)
+      fa: متأسف بودن
+    definition: traurig sein, weil man einen Fehler gemacht hat oder weil es einer Person schlecht geht
+    example:
+      de: Es tut mir leid, dass ich zu spät komme.
+      en: I'm sorry I'm late.
+      fa: متأسفم که دیر کردم.
+    alsoAccepted: [leid tun, es tut mir leid, bedauern]
+    tooCloseTo: [schade]
+
   - word: schade
+    class: adjective
+    level: A2
+    meaning:
+      en: a pity, a shame
+      fa: حیف
+    definition: bedauerlich, nicht so, wie man es sich gewünscht hat
+    example:
+      de: Schade, dass du nicht kommen kannst.
+      en: What a pity you can't come.
+      fa: حیف که نمی‌توانی بیایی.
+    alsoAccepted: [bedauerlich, ein Jammer]
+
   - word: egal
+    class: adjective
+    level: A2
+    meaning:
+      en: all the same, doesn't matter
+      fa: یکسان، بی‌تفاوت (برای کسی)
+    definition: nicht wichtig; es ist gleich, ob so oder so
+    example:
+      de: Kaffee oder Tee? Das ist mir egal.
+      en: Coffee or tea? I don't mind.
+      fa: قهوه یا چای؟ برایم فرقی نمی‌کند.
+    alsoAccepted: [gleich, gleichgültig, einerlei]
+
   - word: Lüge
+    class: noun
+    article: die
+    plural: Lügen
+    level: A2
+    meaning:
+      en: lie (something untrue)
+      fa: دروغ
+    definition: etwas, das nicht wahr ist, aber man sagt es trotzdem
+    example:
+      de: Das ist eine Lüge, ich war gestern nicht im Kino!
+      en: That's a lie, I wasn't at the cinema yesterday!
+      fa: این دروغ است، من دیروز سینما نبودم!
+    alsoAccepted: [die Unwahrheit]
+
   - word: lügen
+    class: verb
+    level: A2
+    meaning:
+      en: to lie, to tell lies
+      fa: دروغ گفتن
+    definition: etwas sagen, das nicht stimmt, und das genau wissen
+    example:
+      de: Ich glaube, er lügt.
+      en: I think he's lying.
+      fa: فکر می‌کنم دروغ می‌گوید.
+    alsoAccepted: [schwindeln, die Unwahrheit sagen]
+
   - word: stören
+    class: verb
+    level: A2
+    meaning:
+      en: to disturb, to bother
+      fa: مزاحم (کسی) شدن
+    definition: eine Person bei der Arbeit oder beim Schlafen nicht in Ruhe lassen
+    example:
+      de: Entschuldigung, störe ich?
+      en: Excuse me, am I disturbing you?
+      fa: ببخشید، مزاحمتان هستم؟
+    alsoAccepted: [belästigen]
+    tooCloseTo: [ärgern]
+
+review:
+  - reviewer: independent AI agents (six fresh Claude Opus 5.5 subagents, sheet
+      only; 150, then 11, 33, 53, 10 and 5 questions)
+    date: 2026-11-28
+    questions:
+      w0hqo1o0-meaning-en: 0d1d9e2d
+      w0hqo1o0-meaning-fa: 183ae5f2
+      w0hqo1o0-meaning-de: 7d0bf25e
+      w0hqo1o0-word-en: 779d56b6
+      w0hqo1o0-word-fa: 9db59466
+      w0hqo1o0-word-de: c1a71d13
+      w17fm80r-meaning-en: 0618fa61
+      w17fm80r-meaning-fa: a70c9e3a
+      w17fm80r-meaning-de: 93f2f2ee
+      w17fm80r-word-en: 5657abf4
+      w17fm80r-word-fa: e96d6f4f
+      w17fm80r-word-de: 6852a779
+      w0qo2zul-meaning-en: d5502f3b
+      w0qo2zul-meaning-fa: cfb520b9
+      w0qo2zul-meaning-de: 772712a4
+      w0qo2zul-word-en: b1adc917
+      w0qo2zul-word-fa: "32594523"
+      w0qo2zul-word-de: b74a5416
+      w0y7cfql-meaning-en: 64275ced
+      w0y7cfql-meaning-fa: e60b8995
+      w0y7cfql-meaning-de: cc5f28e3
+      w0y7cfql-word-en: 216c5a85
+      w0y7cfql-word-fa: 52642d23
+      w0y7cfql-word-de: e9585ba7
+      w191wt9g-meaning-en: 12f89e97
+      w191wt9g-meaning-fa: 5009bf86
+      w191wt9g-meaning-de: 1974626f
+      w191wt9g-word-en: 99c83e69
+      w191wt9g-word-fa: 8b32fc90
+      w191wt9g-word-de: cb3c710b
+      w1beqi6c-meaning-en: e2df7ceb
+      w1beqi6c-meaning-fa: 5dde6d6b
+      w1beqi6c-meaning-de: b88bf2ae
+      w1beqi6c-word-en: 8b04ad17
+      w1beqi6c-word-fa: 4449e92b
+      w1beqi6c-word-de: c1287da8
+      w08t1x6w-meaning-en: d53e25c5
+      w08t1x6w-meaning-fa: bef2f979
+      w08t1x6w-meaning-de: 1da17182
+      w08t1x6w-word-en: 96edbd04
+      w08t1x6w-word-fa: 942d6825
+      w08t1x6w-word-de: ca4564db
+      w001fkuv-meaning-en: 9cb46fee
+      w001fkuv-meaning-fa: e67f9c9a
+      w001fkuv-meaning-de: 132351fa
+      w001fkuv-word-en: a81cdf6d
+      w001fkuv-word-fa: 02fbb761
+      w001fkuv-word-de: 45eadf7b
+      w1e446xw-meaning-en: 50bbfb8b
+      w1e446xw-meaning-fa: d0271ca4
+      w1e446xw-meaning-de: 1b65763e
+      w1e446xw-word-en: a02c7fa1
+      w1e446xw-word-fa: 43d4feed
+      w1e446xw-word-de: 0c18fead
+      w1jwfzdb-meaning-en: 8926767a
+      w1jwfzdb-meaning-fa: dd1014aa
+      w1jwfzdb-meaning-de: 48cae940
+      w1jwfzdb-word-en: b3fbdc1e
+      w1jwfzdb-word-fa: d032ce4e
+      w1jwfzdb-word-de: 3cbda935
+      w0dip6as-meaning-en: 8ff7c6f2
+      w0dip6as-meaning-fa: dbc4d916
+      w0dip6as-meaning-de: 0808d08d
+      w0dip6as-word-en: "38354929"
+      w0dip6as-word-fa: bbf713fc
+      w0dip6as-word-de: fcafd338
+      w048q2th-meaning-en: "60736780"
+      w048q2th-meaning-fa: ea589c16
+      w048q2th-meaning-de: ec33f50b
+      w048q2th-word-en: fe6846a8
+      w048q2th-word-fa: "37263633"
+      w048q2th-word-de: 0ba2910e
+      w1l0ti9y-meaning-en: e2f42d6c
+      w1l0ti9y-meaning-fa: 97a7a874
+      w1l0ti9y-meaning-de: a5ff9949
+      w1l0ti9y-word-en: 25682de7
+      w1l0ti9y-word-fa: 370b4f21
+      w1l0ti9y-word-de: e6bcd7fb
+      w0sl69n5-meaning-en: 9e4b61dd
+      w0sl69n5-meaning-fa: 709ae445
+      w0sl69n5-meaning-de: 584aca55
+      w0aoeplh-meaning-en: b7405793
+      w0aoeplh-meaning-fa: 27fff37c
+      w0aoeplh-meaning-de: 5fe10120
+      w0aoeplh-word-en: 678100d9
+      w0aoeplh-word-fa: b2a00e65
+      w0aoeplh-word-de: ef337f38
+      w0mlecmu-meaning-en: f7d274b5
+      w0mlecmu-meaning-fa: 0586f290
+      w0mlecmu-meaning-de: ce4f6166
+      w0mlecmu-word-en: c5b11109
+      w0mlecmu-word-fa: 6f5e4dcd
+      w0mlecmu-word-de: 57cf96d0
+      w057xrrx-meaning-en: 0c323b2d
+      w057xrrx-meaning-fa: 0c3dba4b
+      w057xrrx-meaning-de: b75c40b3
+      w04sqp7j-meaning-en: 7b5ce9a6
+      w04sqp7j-meaning-fa: 15678f6d
+      w04sqp7j-meaning-de: 690486f2
+      w04sqp7j-word-en: b9b3dbd1
+      w04sqp7j-word-fa: c37927e6
+      w04sqp7j-word-de: 242649c9
+      w1a6gfyn-meaning-en: a3a4bde7
+      w1a6gfyn-meaning-fa: 21734b9b
+      w1a6gfyn-meaning-de: "1829e138"
+      w1a6gfyn-word-en: bbc56c42
+      w1a6gfyn-word-fa: dd0cf584
+      w1a6gfyn-word-de: 7c14af8b
+      w0d6pr50-meaning-en: 91d064d9
+      w0d6pr50-meaning-fa: 3275555e
+      w0d6pr50-meaning-de: 813080b4
+      w0d6pr50-word-en: 9b57ec59
+      w0d6pr50-word-fa: 8cf1e26a
+      w0d6pr50-word-de: f26f1449
+      w0zv7gmp-meaning-en: 813f7c1a
+      w0zv7gmp-meaning-fa: "32142324"
+      w0zv7gmp-meaning-de: e74adab0
+      w0zv7gmp-word-en: 1f29ab74
+      w0zv7gmp-word-fa: 808310cd
+      w0zv7gmp-word-de: 4598ad56
+      w1aiqu4v-meaning-en: 8d59b871
+      w1aiqu4v-meaning-fa: 1be3ef41
+      w1aiqu4v-meaning-de: 1bf7c4d3
+      w1xsn722-meaning-en: 46bce30e
+      w1xsn722-meaning-fa: c780585d
+      w1xsn722-meaning-de: abb79984
+      w1xsn722-word-en: d5ae91e1
+      w1xsn722-word-fa: fd4a3e47
+      w1xsn722-word-de: "05734e68"
+      w1i8rtzs-meaning-en: 749a4f07
+      w1i8rtzs-meaning-fa: baf347ff
+      w1i8rtzs-meaning-de: 70b8721e
+      w0k9z5we-meaning-en: 50d20940
+      w0k9z5we-meaning-fa: ce581d91
+      w0k9z5we-meaning-de: 87f9466b
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 15 questions changed by the alsoAccepted audit, then 14 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0sl69n5-word-en: a61d9713
+      w0sl69n5-word-fa: 7365f54e
+      w0sl69n5-word-de: 7e2876c7
+      w057xrrx-word-en: 5157ac4d
+      w057xrrx-word-fa: a49e6056
+      w057xrrx-word-de: "2680e727"
+      w1aiqu4v-word-en: e08cdb67
+      w1aiqu4v-word-fa: e57ab139
+      w1aiqu4v-word-de: 9d96cf00
+      w1i8rtzs-word-en: 636ce265
+      w1i8rtzs-word-fa: 54230ea7
+      w1i8rtzs-word-de: 1cd3bfea
+      w0k9z5we-word-en: a3b6adca
+      w0k9z5we-word-fa: bbe59ddf
+      w0k9z5we-word-de: a43e651c

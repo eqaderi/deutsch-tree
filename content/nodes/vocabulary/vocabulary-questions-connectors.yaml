@@ -1,33 +1,390 @@
 # Vocabulary theme of A1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# A definition in simple German shows the word's place in a sentence with "…", since a small
+# word is hard to say in other words.
 id: vocabulary-questions-connectors
 kind: vocabulary
 level: A1
 chapter: a1-words-small-words
 order: 4
-status: coming-soon
+status: published
 title:
   en: "Question words and connecting words"
   fa: "واژه‌های پرسشی و واژه‌های ربط"
   de: "Fragewörter und Verbindungswörter"
+attemptSize: 15
 words:
   - word: wer
+    class: pronoun
+    level: A1
+    meaning:
+      en: who
+      fa: چه کسی
+    definition: "das Fragewort nach einer Person: … ist das?"
+    example:
+      de: Wer kommt heute Abend?
+      en: Who is coming tonight?
+      fa: چه کسی امشب می‌آید؟
+
   - word: was
+    class: pronoun
+    level: A1
+    meaning:
+      en: what
+      fa: چه، چه چیزی
+    definition: "das Fragewort nach einer Sache: … ist das?"
+    example:
+      de: Was isst du gern?
+      en: What do you like to eat?
+      fa: چه غذایی دوست داری؟
+
   - word: wann
+    class: adverb
+    level: A1
+    meaning:
+      en: when (question word)
+      fa: کی، چه زمانی
+    definition: "das Fragewort nach der Zeit: … kommt der Zug?"
+    example:
+      de: Wann beginnt der Kurs?
+      en: When does the course start?
+      fa: کلاس کی شروع می‌شود؟
+
   - word: warum
+    class: adverb
+    level: A1
+    meaning:
+      en: why
+      fa: چرا
+    definition: das Fragewort nach dem Grund
+    example:
+      de: Warum lernst du Deutsch?
+      en: Why are you learning German?
+      fa: چرا آلمانی یاد می‌گیری؟
+    alsoAccepted: [wieso, weshalb]
+
   - word: wie
+    class: adverb
+    level: A1
+    meaning:
+      en: how
+      fa: چطور، چگونه
+    definition: "das Fragewort nach der Art: … geht es dir?"
+    example:
+      de: Wie heißt du?
+      en: What's your name?
+      fa: اسمت چیست؟
+
   - word: wo
+    class: adverb
+    level: A1
+    meaning:
+      en: where (at what place)
+      fa: کجا (در چه جایی)
+    definition: "das Fragewort nach dem Ort: … ist der Bahnhof?"
+    example:
+      de: Wo ist der Bahnhof?
+      en: Where is the station?
+      fa: ایستگاه قطار کجاست؟
+
   - word: woher
+    class: adverb
+    level: A1
+    meaning:
+      en: where from
+      fa: از کجا
+    definition: "das Fragewort nach dem Ort, von dem man kommt: … kommen Sie?"
+    example:
+      de: Woher kommen Sie?
+      en: Where are you from?
+      fa: اهل کجا هستید؟
+
   - word: wohin
+    class: adverb
+    level: A1
+    meaning:
+      en: where to
+      fa: به کجا
+    definition: "das Fragewort nach dem Ziel: … fährst du?"
+    example:
+      de: Wohin fahrt ihr im Urlaub?
+      en: Where are you going on holiday?
+      fa: برای تعطیلات به کجا می‌روید؟
+
   - word: welcher
+    class: pronoun
+    level: A1
+    meaning:
+      en: which
+      fa: کدام
+    definition: "das Fragewort, wenn man aus mehreren Sachen eine wählt: … Bus fährt zum Bahnhof?"
+    example:
+      de: Welchen Bus nimmst du?
+      en: Which bus are you taking?
+      fa: با کدام اتوبوس می‌روی؟
+    alsoAccepted: [welche, welches]
+
   - word: was für ein
+    class: phrase
+    level: A1
+    meaning:
+      en: what kind of
+      fa: چه جور، چه نوع
+    definition: "fragt nach der Art von einer Sache: … Auto hast du?"
+    example:
+      de: Was für ein Auto hast du?
+      en: What kind of car do you have?
+      fa: چه جور ماشینی داری؟
+    alsoAccepted: [was für eine, was für]
+
   - word: und
+    class: conjunction
+    level: A1
+    meaning:
+      en: and
+      fa: و
+    definition: "verbindet zwei Wörter oder zwei Sätze: Brot … Butter"
+    example:
+      de: Wir kaufen Brot und Käse.
+      en: We're buying bread and cheese.
+      fa: نان و پنیر می‌خریم.
+
   - word: oder
+    class: conjunction
+    level: A1
+    meaning:
+      en: or
+      fa: یا
+    definition: "man kann zwischen zwei Sachen wählen: Tee … Kaffee?"
+    example:
+      de: Möchtest du Tee oder Kaffee?
+      en: Would you like tea or coffee?
+      fa: چای می‌خواهی یا قهوه؟
+
   - word: aber
+    class: conjunction
+    level: A1
+    meaning:
+      en: but (however)
+      fa: اما، ولی
+    definition: "verbindet zwei Dinge, die nicht zusammenpassen: klein, … schön"
+    example:
+      de: Das Zimmer ist klein, aber hell.
+      en: The room is small but bright.
+      fa: اتاق کوچک اما روشن است.
+    alsoAccepted: [jedoch, doch]
+
   - word: denn
+    class: conjunction
+    level: A1
+    meaning:
+      en: because, for
+      fa: چون، زیرا
+    definition: "nennt den Grund, wie „weil“, aber das Verb bleibt auf Position 2"
+    example:
+      de: Ich bleibe zu Hause, denn ich bin krank.
+      en: I'm staying at home because I'm ill.
+      fa: در خانه می‌مانم، چون بیمارم.
+    alsoAccepted: [weil, da]
+
   - word: also
+    class: adverb
+    level: A1
+    meaning:
+      en: so, therefore (as a result)
+      fa: پس، بنابراین
+    definition: "nennt die Folge: Es regnet, … nehme ich den Schirm."
+    example:
+      de: Der Bus ist weg, also gehen wir zu Fuß.
+      en: The bus has gone, so we'll walk.
+      fa: اتوبوس رفته است، پس پیاده می‌رویم.
+    alsoAccepted: [deshalb, deswegen, daher, darum]
+
   - word: auch
+    class: adverb
+    level: A1
+    meaning:
+      en: also, too
+      fa: هم، همچنین
+    definition: "genauso wie eine andere Person oder Sache: Ich komme …"
+    example:
+      de: Ich spreche auch ein bisschen Englisch.
+      en: I also speak a little English.
+      fa: من کمی انگلیسی هم صحبت می‌کنم.
+
   - word: nicht
+    class: particle
+    level: A1
+    meaning:
+      en: not
+      fa: نه (برای منفی کردن جمله)
+    definition: "macht einen Satz negativ: Ich komme heute …"
+    example:
+      de: Ich komme heute nicht.
+      en: I'm not coming today.
+      fa: امروز نمی‌آیم.
+
   - word: nur
+    class: adverb
+    level: A1
+    meaning:
+      en: only, just
+      fa: فقط
+    definition: "nicht mehr als das: Ich habe … zehn Euro."
+    example:
+      de: Ich habe nur zehn Minuten Zeit.
+      en: I only have ten minutes.
+      fa: فقط ده دقیقه وقت دارم.
+    alsoAccepted: [bloß, lediglich]
+
   - word: sehr
+    class: adverb
+    level: A1
+    meaning:
+      en: very
+      fa: خیلی، بسیار (پیش از صفت یا قید)
+    definition: "macht ein Wort stärker, zum Beispiel am Anfang von einem Brief: „… geehrte Damen und Herren“"
+    example:
+      de: Das Essen ist sehr gut.
+      en: The food is very good.
+      fa: غذا خیلی خوب است.
+    tooCloseTo: [so]
+
   - word: so
+    class: adverb
+    level: A1
+    meaning:
+      en: like this, in this way; so (very)
+      fa: این‌طور؛ این‌قدر
+    definition: "auf diese Art; auch: sehr, zum Beispiel in „Das ist … schön!“"
+    example:
+      de: So macht man das.
+      en: This is how you do it.
+      fa: این کار را این‌طور انجام می‌دهند.
+    tooCloseTo: [sehr, also]
+
+review:
+  - reviewer: independent AI agents (three fresh Claude Opus 5.5 subagents, sheet
+      only; 120, then 37, then 4 questions)
+    date: 2026-11-28
+    questions:
+      w1vxbdle-meaning-en: 9d2e0f33
+      w1vxbdle-meaning-fa: 298d1c26
+      w1vxbdle-meaning-de: 8041c809
+      w1vxbdle-word-en: 112bc833
+      w1vxbdle-word-fa: b62eec8c
+      w1vxbdle-word-de: 2909c17c
+      w0l157u4-meaning-en: f2a239aa
+      w0l157u4-meaning-fa: f79c2af7
+      w0l157u4-meaning-de: "06162e85"
+      w0l157u4-word-en: 2d347740
+      w0l157u4-word-fa: b1d33385
+      w0l157u4-word-de: 921517a0
+      w069n660-meaning-en: 860b5cec
+      w069n660-meaning-fa: b94a2a44
+      w069n660-meaning-de: c9a2cc81
+      w069n660-word-en: "34978623"
+      w069n660-word-fa: 460e6dc7
+      w069n660-word-de: 3134bd35
+      w0k6qd8n-meaning-en: c110f8f6
+      w0k6qd8n-meaning-fa: 3a1917d3
+      w0k6qd8n-meaning-de: 6b7831ed
+      w0k6qd8n-word-en: a8263ba2
+      w0k6qd8n-word-fa: 7ac830d1
+      w0k6qd8n-word-de: eed9d930
+      w1s4y0if-meaning-en: 38fab97b
+      w1s4y0if-meaning-fa: 9503f86e
+      w1s4y0if-meaning-de: 38b161b6
+      w1s4y0if-word-en: 0ece5300
+      w1s4y0if-word-fa: f8117412
+      w1s4y0if-word-de: fff88bab
+      w0k464dy-meaning-en: 965cd49d
+      w0k464dy-meaning-fa: 854b7051
+      w0k464dy-meaning-de: bed28232
+      w0k464dy-word-en: 5f08f832
+      w0k464dy-word-fa: 3883872f
+      w0k464dy-word-de: 951f4d30
+      w1nof72n-meaning-en: ea5070c2
+      w1nof72n-meaning-fa: c270f566
+      w1nof72n-meaning-de: 46cfa11a
+      w1nof72n-word-en: 52f38087
+      w1nof72n-word-fa: 0b6ffddc
+      w1nof72n-word-de: 13eb5e56
+      w1udxrwo-meaning-en: 23fc5bd2
+      w1udxrwo-meaning-fa: 203758ce
+      w1udxrwo-meaning-de: 9c83ae34
+      w1udxrwo-word-en: 41c5537a
+      w1udxrwo-word-fa: 784c3f92
+      w1udxrwo-word-de: 075a49da
+      w06mvkm5-meaning-en: a626ea8b
+      w06mvkm5-meaning-fa: 1350cfce
+      w06mvkm5-meaning-de: 10af5c22
+      w06mvkm5-word-en: 63402f0b
+      w06mvkm5-word-fa: 27611d54
+      w06mvkm5-word-de: 48386d66
+      w0tdxir1-meaning-en: 4ebeae8a
+      w0tdxir1-meaning-fa: d84095a3
+      w0tdxir1-meaning-de: d334b9ba
+      w0tdxir1-word-en: 4158c249
+      w0tdxir1-word-fa: 69a7116c
+      w0tdxir1-word-de: 994ad836
+      w1svwcmu-meaning-en: b1bc22ac
+      w1svwcmu-meaning-fa: c5523b77
+      w1svwcmu-meaning-de: 13c6bec8
+      w1svwcmu-word-en: 3681452d
+      w1svwcmu-word-fa: e8b0684a
+      w1svwcmu-word-de: b43f4e27
+      w0r51trc-meaning-en: 0227934d
+      w0r51trc-meaning-fa: 2924ab89
+      w0r51trc-meaning-de: ac0cc064
+      w0r51trc-word-en: 8b66d094
+      w0r51trc-word-fa: 618582f8
+      w0r51trc-word-de: cac5fa08
+      w0lt1itz-meaning-en: 4b93afa0
+      w0lt1itz-meaning-fa: dbbee8d4
+      w0lt1itz-meaning-de: d46af2f2
+      w0lt1itz-word-en: e928d6f8
+      w0lt1itz-word-fa: 0dd7a188
+      w0lt1itz-word-de: bc80ead4
+      w0yxiecd-meaning-en: 3216d774
+      w0yxiecd-meaning-fa: 3f8db02f
+      w0yxiecd-meaning-de: b2b1af56
+      w0yxiecd-word-en: d4bff569
+      w0yxiecd-word-fa: b85bfcf4
+      w0yxiecd-word-de: ab239bdb
+      w1vcffhl-meaning-en: 4a4bd8e0
+      w1vcffhl-meaning-fa: 053ac945
+      w1vcffhl-meaning-de: a585dae1
+      w1vcffhl-word-en: 5537314c
+      w1vcffhl-word-fa: 932475a7
+      w1vcffhl-word-de: 5beabf64
+      w0wdelhz-meaning-en: 612423ec
+      w0wdelhz-meaning-fa: c45c003a
+      w0wdelhz-meaning-de: f68b290c
+      w0wdelhz-word-en: 0c735340
+      w0wdelhz-word-fa: 6f4d2710
+      w0wdelhz-word-de: 993ae0ca
+      w1loq72e-meaning-en: bb1cc270
+      w1loq72e-meaning-fa: 87481c8e
+      w1loq72e-meaning-de: 36732a8f
+      w1loq72e-word-en: 89bd5a00
+      w1loq72e-word-fa: "55e81424"
+      w1loq72e-word-de: 2bc6705e
+      w198mu5t-meaning-en: 9cabeb9b
+      w198mu5t-meaning-fa: de37d82d
+      w198mu5t-meaning-de: ec60aaf5
+      w198mu5t-word-en: 8f324ad2
+      w198mu5t-word-fa: 5c39369f
+      w198mu5t-word-de: "313851e5"
+      w0ct1zzw-meaning-en: f4917823
+      w0ct1zzw-meaning-fa: 69a1e025
+      w0ct1zzw-meaning-de: 38a79b9b
+      w0ct1zzw-word-en: a3ca29c5
+      w0ct1zzw-word-fa: 2708a712
+      w0ct1zzw-word-de: 736b44d3
+      w17u199a-meaning-en: "5804e453"
+      w17u199a-meaning-fa: 6f62c9a2
+      w17u199a-meaning-de: faed0210
+      w17u199a-word-en: 10c4f2e4
+      w17u199a-word-fa: 5b73f9e2
+      w17u199a-word-de: eac34baa

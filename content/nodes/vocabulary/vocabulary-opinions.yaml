@@ -1,39 +1,551 @@
 # Vocabulary theme of A2. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-opinions
 kind: vocabulary
 level: A2
 chapter: a2-words-people
 order: 5
-status: coming-soon
+status: published
 title:
   en: "Opinions and advice"
   fa: "نظر و توصیه"
   de: "Meinungen und Ratschläge"
+attemptSize: 15
 words:
   - word: Meinung
+    class: noun
+    article: die
+    plural: Meinungen
+    level: A2
+    meaning:
+      en: opinion
+      fa: نظر، عقیده
+    definition: was eine Person über eine Sache denkt
+    example:
+      de: Meiner Meinung nach ist der Film zu lang.
+      en: In my opinion the film is too long.
+      fa: به نظر من فیلم زیادی طولانی است.
+    alsoAccepted: [die Ansicht, die Auffassung, der Standpunkt]
+
+  # meinen and denken are near each other; neither is offered as a wrong meaning of the other.
   - word: meinen
+    class: verb
+    level: A2
+    meaning:
+      en: to think, to be of the opinion; to mean
+      fa: عقیده داشتن؛ منظور داشتن
+    definition: eine Sache so sehen und es sagen; auch sagen wollen
+    example:
+      de: Was meinst du, sollen wir den Zug nehmen?
+      en: What do you think, shall we take the train?
+      fa: نظرت چیست، با قطار برویم؟
+    alsoAccepted: [denken, glauben, finden, der Meinung sein]
+    tooCloseTo: [denken]
+
   - word: denken
+    class: verb
+    level: A2
+    meaning:
+      en: to think (use your mind)
+      fa: فکر کردن، اندیشیدن
+    definition: mit dem Kopf arbeiten; auch glauben
+    example:
+      de: Ich denke, wir sind zu früh.
+      en: I think we're too early.
+      fa: فکر می‌کنم زیادی زود آمده‌ایم.
+    alsoAccepted: [nachdenken, überlegen]
+
   - word: diskutieren
+    class: verb
+    level: A2
+    meaning:
+      en: to discuss, to debate
+      fa: بحث کردن
+    definition: mit anderen über ein Thema sprechen und verschiedene Meinungen sagen
+    example:
+      de: Im Kurs diskutieren wir oft über Politik.
+      en: In the course we often discuss politics.
+      fa: در کلاس اغلب دربارهٔ سیاست بحث می‌کنیم.
+    alsoAccepted: [besprechen, debattieren, erörtern]
+
+  # Idee, Vorschlag and Tipp are near each other; none is offered as a wrong meaning of another.
   - word: Idee
+    class: noun
+    article: die
+    plural: Ideen
+    level: A2
+    meaning:
+      en: idea
+      fa: ایده، فکر
+    definition: ein neuer Gedanke, zum Beispiel für ein Problem oder ein Geschenk
+    example:
+      de: Das ist eine gute Idee!
+      en: That's a good idea!
+      fa: فکر خوبی است!
+    alsoAccepted: [der Einfall, der Gedanke]
+    tooCloseTo: [Vorschlag, Tipp, Ahnung]
+
   - word: Vorschlag
+    class: noun
+    article: der
+    plural: Vorschläge
+    level: A2
+    meaning:
+      en: suggestion, proposal
+      fa: پیشنهاد (برای کاری که می‌شود کرد)
+    definition: "das, was man einer Person sagt, damit sie es vielleicht macht, zum Beispiel: „Gehen wir ins Kino?“"
+    example:
+      de: Hast du einen Vorschlag für das Wochenende?
+      en: Do you have a suggestion for the weekend?
+      fa: برای آخر هفته پیشنهادی داری؟
+    alsoAccepted: [die Anregung]
+    tooCloseTo: [Tipp]
+
   - word: Tipp
+    class: noun
+    article: der
+    plural: Tipps
+    level: A2
+    meaning:
+      en: tip, piece of advice
+      fa: نکته، توصیه
+    definition: ein kleiner, guter Rat, der einer Person hilft
+    example:
+      de: Kannst du mir einen Tipp für ein gutes Restaurant geben?
+      en: Can you give me a tip for a good restaurant?
+      fa: می‌توانی یک رستوران خوب به من توصیه کنی؟
+    alsoAccepted: [der Rat, der Ratschlag, der Hinweis, die Empfehlung]
+
+  # raten and beraten are near each other; neither is offered as a wrong meaning of the other.
   - word: raten
+    class: verb
+    level: A2
+    meaning:
+      en: to advise; to guess
+      fa: توصیه کردن؛ حدس زدن
+    definition: einer Person sagen, was sie am besten tun soll; auch eine Antwort suchen, die man nicht weiß
+    example:
+      de: Der Arzt rät mir, mehr Sport zu machen.
+      en: The doctor advises me to do more sport.
+      fa: دکتر به من توصیه می‌کند بیشتر ورزش کنم.
+    alsoAccepted: [empfehlen, einen Rat geben, schätzen, vermuten]
+    tooCloseTo: [beraten]
+
   - word: beraten
+    class: verb
+    level: A2
+    meaning:
+      en: to give advice, to advise (a customer, a client)
+      fa: مشاوره دادن، راهنمایی کردن
+    definition: einer Person helfen, die richtige Entscheidung zu finden, zum Beispiel im Geschäft
+    example:
+      de: Die Verkäuferin hat mich sehr gut beraten.
+      en: The shop assistant gave me very good advice.
+      fa: فروشنده خیلی خوب راهنمایی‌ام کرد.
+    alsoAccepted: [raten, einen Rat geben]
+
   - word: begründen
+    class: verb
+    level: A2
+    meaning:
+      en: to give reasons for, to justify
+      fa: دلیل آوردن (برای چیزی)
+    definition: Gründe für eine Meinung oder eine Entscheidung nennen
+    example:
+      de: Bitte begründen Sie Ihre Meinung.
+      en: Please give reasons for your opinion.
+      fa: لطفاً برای نظرتان دلیل بیاورید.
+    alsoAccepted: [rechtfertigen]
+
   - word: recht haben
+    class: verb
+    level: A2
+    meaning:
+      en: to be right
+      fa: حق داشتن، درست گفتن
+    definition: das Richtige sagen oder denken
+    example:
+      de: Du hast recht, das war mein Fehler.
+      en: You're right, that was my mistake.
+      fa: حق با توست، اشتباه از من بود.
+    alsoAccepted: [Recht haben, richtigliegen, richtig liegen]
+
+  # einverstanden and dafür are near each other; neither is offered as a wrong meaning of the other.
   - word: einverstanden
+    class: adjective
+    level: A2
+    meaning:
+      en: agreed, in agreement
+      fa: موافق، رضایت‌داده (به پیشنهاد کسی)
+    definition: so ist man, wenn man zu dem Plan von einer anderen Person Ja sagt und nichts dagegen hat
+    example:
+      de: Wir treffen uns um acht. Bist du einverstanden?
+      en: We'll meet at eight. Is that all right with you?
+      fa: ساعت هشت همدیگر را می‌بینیم. موافقی؟
+    alsoAccepted: [einig, abgemacht]
+    tooCloseTo: [dafür, natürlich]
+
   - word: dafür
+    class: adverb
+    level: A2
+    meaning:
+      en: for it, in favour (of it)
+      fa: طرفدار آن، به نفع آن
+    definition: so, dass man eine Sache gut findet und sie will; auch für diese Sache
+    example:
+      de: Ich bin dafür, dass wir am Samstag grillen.
+      en: I'm in favour of having a barbecue on Saturday.
+      fa: من طرفدار این هستم که شنبه کباب درست کنیم.
+    alsoAccepted: [pro]
+    tooCloseTo: [dagegen]
+
   - word: dagegen
+    class: adverb
+    level: A2
+    meaning:
+      en: against it
+      fa: مخالف آن، علیه آن
+    definition: so, dass man eine Sache nicht gut findet und sie nicht will
+    example:
+      de: Mein Mann ist dagegen, dass wir einen Hund kaufen.
+      en: My husband is against us buying a dog.
+      fa: شوهرم مخالف این است که سگ بخریم.
+    alsoAccepted: [contra, kontra]
+
+  # auf jeden Fall, unbedingt, sicher and natürlich are near each other; none is offered as a wrong meaning of another.
   - word: auf jeden Fall
+    class: phrase
+    level: A2
+    meaning:
+      en: in any case, definitely
+      fa: در هر صورت، قطعاً
+    definition: ganz sicher, egal was passiert
+    example:
+      de: Ich komme auf jeden Fall zu deiner Party.
+      en: I'm definitely coming to your party.
+      fa: در هر صورت به مهمانی‌ات می‌آیم.
+    alsoAccepted: [auf alle Fälle, in jedem Fall, bestimmt, definitiv]
+    tooCloseTo: [unbedingt, sicher, natürlich, wahrscheinlich]
+
   - word: natürlich
+    class: adjective
+    level: A2
+    meaning:
+      en: of course; natural
+      fa: البته؛ طبیعی
+    definition: das ist klar, so erwartet man es; auch von der Natur und nicht künstlich
+    example:
+      de: Natürlich helfe ich dir.
+      en: Of course I'll help you.
+      fa: البته که کمکت می‌کنم.
+    alsoAccepted: [selbstverständlich, klar]
+    tooCloseTo: [sicher, unbedingt]
+
   - word: sicher
+    class: adjective
+    level: A2
+    meaning:
+      en: sure, certain; safe
+      fa: مطمئن؛ امن
+    definition: ohne Zweifel; auch ohne Gefahr
+    example:
+      de: Bist du sicher, dass der Laden heute offen ist?
+      en: Are you sure that the shop is open today?
+      fa: مطمئنی که مغازه امروز باز است؟
+    alsoAccepted: [bestimmt, gewiss, sicherlich, überzeugt]
+    tooCloseTo: [unbedingt, wahrscheinlich]
+
   - word: wahrscheinlich
+    class: adverb
+    level: A2
+    meaning:
+      en: probably
+      fa: احتمالاً
+    definition: nicht ganz sicher, aber man glaubt es
+    example:
+      de: Morgen regnet es wahrscheinlich.
+      en: It will probably rain tomorrow.
+      fa: فردا احتمالاً باران می‌آید.
+    alsoAccepted: [vermutlich, wohl, voraussichtlich]
+
   - word: unbedingt
+    class: adverb
+    level: A2
+    meaning:
+      en: absolutely, by all means, at all costs
+      fa: حتماً، به هر قیمتی
+    definition: "das sagt man, wenn etwas sehr wichtig ist, zum Beispiel: „Du musst … kommen!“"
+    example:
+      de: Den Film musst du unbedingt sehen!
+      en: You absolutely have to see that film!
+      fa: این فیلم را حتماً باید ببینی!
+    alsoAccepted: [auf jeden Fall, auf alle Fälle, in jedem Fall, absolut, definitiv, um jeden Preis]
+
   - word: Unterschied
+    class: noun
+    article: der
+    plural: Unterschiede
+    level: A2
+    meaning:
+      en: difference
+      fa: تفاوت، فرق
+    definition: was bei zwei Sachen oder Personen nicht gleich ist
+    example:
+      de: Was ist der Unterschied zwischen den beiden Handys?
+      en: What's the difference between the two mobile phones?
+      fa: فرق این دو گوشی چیست؟
+    alsoAccepted: [die Differenz]
+    tooCloseTo: [Gegenteil]
+
   - word: Gegenteil
+    class: noun
+    article: das
+    plural: Gegenteile
+    level: A2
+    meaning:
+      en: the opposite
+      fa: عکس، ضد
+    definition: etwas, das ganz anders ist, zum Beispiel „groß“ und „klein“
+    alsoAccepted: [der Gegensatz]
+    example:
+      de: Das Gegenteil von „warm“ ist „kalt“.
+      en: The opposite of "warm" is "cold".
+      fa: متضاد «گرم»، «سرد» است.
+
   - word: vergleichen
+    class: verb
+    level: A2
+    meaning:
+      en: to compare
+      fa: مقایسه کردن
+    definition: sehen, was bei zwei Sachen gleich und was anders ist
+    example:
+      de: Vergleichen Sie die Preise im Internet.
+      en: Compare the prices on the internet.
+      fa: قیمت‌ها را در اینترنت مقایسه کنید.
+    alsoAccepted: [gegenüberstellen]
+
   - word: Ahnung
+    class: noun
+    article: die
+    plural: Ahnungen
+    level: A2
+    meaning:
+      en: notion, clue (as in "no clue")
+      fa: تصور (مثلاً در «هیچ تصوری ندارم»)
+    definition: "ein bisschen Wissen über etwas; „keine …“ heißt: Ich weiß es nicht"
+    example:
+      de: Hast du eine Ahnung, wo mein Handy ist?
+      en: Do you have any idea where my phone is?
+      fa: خبر داری گوشی‌ام کجاست؟
+    alsoAccepted: [die Vorstellung]
+
+  # Interesse and interessieren are noun and verb of one idea.
   - word: Interesse
+    class: noun
+    article: das
+    plural: Interessen
+    level: A2
+    meaning:
+      en: interest (in something)
+      fa: علاقه
+    definition: die Lust, mehr über eine Sache zu wissen oder sie zu machen, zum Beispiel bei Musik oder Sport
+    example:
+      de: Mein Sohn hat großes Interesse an Musik.
+      en: My son has a great interest in music.
+      fa: پسرم علاقهٔ زیادی به موسیقی دارد.
+
+  # The scope list gives "(sich)": the node teaches "sich interessieren (für)", to be interested in.
   - word: interessieren
+    class: verb
+    reflexive: sich
+    level: A2
+    meaning:
+      en: to be interested (in)
+      fa: علاقه داشتن (به چیزی)
+    definition: etwas gern wissen oder kennenlernen wollen, zum Beispiel ein Hobby
+    example:
+      de: Meine Tochter interessiert sich für Autos.
+      en: My daughter is interested in cars.
+      fa: دخترم به ماشین علاقه دارد.
+    alsoAccepted: [sich interessieren für, Interesse haben]
+
   - word: wählen
+    class: verb
+    level: A2
+    meaning:
+      en: to choose; to vote
+      fa: انتخاب کردن؛ رأی دادن
+    definition: aus mehreren Sachen eine nehmen; auch bei einer Wahl die Stimme geben
+    example:
+      de: Sie können zwischen Fisch und Fleisch wählen.
+      en: You can choose between fish and meat.
+      fa: می‌توانید بین ماهی و گوشت انتخاب کنید.
+    alsoAccepted: [aussuchen, auswählen, abstimmen]
+
+review:
+  - reviewer: independent AI agents (six fresh Claude Opus 5.5 subagents, sheet
+      only; 156, then 50, 23, 48, 16 and 4 questions)
+    date: 2026-11-28
+    questions:
+      w16lrfeg-meaning-en: a61b1e01
+      w16lrfeg-meaning-fa: c40afa2c
+      w16lrfeg-meaning-de: 711633cf
+      w16lrfeg-word-en: 2fb63b22
+      w16lrfeg-word-fa: "29109378"
+      w16lrfeg-word-de: 423f0b95
+      w0nkqy0s-meaning-en: 537c06aa
+      w0nkqy0s-meaning-fa: 6e2080ee
+      w0nkqy0s-meaning-de: 2ab852dd
+      w0nkqy0s-word-en: 1eb11e33
+      w0nkqy0s-word-fa: c6e23d89
+      w0nkqy0s-word-de: e5b76713
+      w0k3pean-meaning-en: f5761178
+      w0k3pean-meaning-fa: c6a3a995
+      w0k3pean-meaning-de: 2303ef5f
+      w0k3pean-word-en: 7af44dad
+      w0k3pean-word-fa: 1821eb0f
+      w0k3pean-word-de: "48366187"
+      w1gc9pd0-meaning-en: a0892fa7
+      w1gc9pd0-meaning-fa: 59b27f77
+      w1gc9pd0-meaning-de: "510534e3"
+      w1gc9pd0-word-en: 19b82856
+      w1gc9pd0-word-fa: "45540e93"
+      w1gc9pd0-word-de: 7feeffa0
+      w1idqoaq-meaning-en: c43cf57d
+      w1idqoaq-meaning-fa: 2822de1b
+      w1idqoaq-meaning-de: fbe975e3
+      w1idqoaq-word-en: ee66dff5
+      w1idqoaq-word-fa: 395da107
+      w1idqoaq-word-de: 886f9075
+      w0eudvym-meaning-en: d169d4fd
+      w0eudvym-meaning-fa: 83470f6d
+      w0eudvym-meaning-de: 1fca2af6
+      w0eudvym-word-en: 3d19ed1f
+      w0eudvym-word-fa: bc99c2b5
+      w0eudvym-word-de: 05fc4f82
+      w0xhm4k7-meaning-en: 60f1b6e9
+      w0xhm4k7-meaning-fa: 3f47295d
+      w0xhm4k7-meaning-de: 1146133c
+      w0xhm4k7-word-en: 9372ae44
+      w0xhm4k7-word-fa: 4e78e6e2
+      w0xhm4k7-word-de: 5d623c5f
+      w04v481a-meaning-en: b9735c46
+      w04v481a-meaning-fa: 76a27a6b
+      w04v481a-meaning-de: 4f8847c6
+      w1267zyd-meaning-en: 28b7a6cf
+      w1267zyd-meaning-fa: a6b71b01
+      w1267zyd-meaning-de: 1ee64468
+      w1267zyd-word-en: 19eee3aa
+      w1267zyd-word-fa: f6fd8047
+      w1267zyd-word-de: 133afbf2
+      w0h04ufr-meaning-en: d12332c4
+      w0h04ufr-meaning-fa: 898e442c
+      w0h04ufr-meaning-de: d7977dca
+      w0h04ufr-word-en: 9309f37d
+      w0h04ufr-word-fa: 86a55e05
+      w0h04ufr-word-de: "89293837"
+      w17jm3w1-meaning-en: adfa0a6b
+      w17jm3w1-meaning-fa: 8d34794a
+      w17jm3w1-meaning-de: 369a4139
+      w17jm3w1-word-en: 9d308500
+      w17jm3w1-word-fa: 225ade7a
+      w17jm3w1-word-de: 125f07d9
+      w0hpgwqa-meaning-en: ae36a577
+      w0hpgwqa-meaning-fa: c81b2c48
+      w0hpgwqa-meaning-de: 3ab9022b
+      w0hpgwqa-word-en: 738c989b
+      w0hpgwqa-word-fa: 5a713593
+      w0hpgwqa-word-de: 76e015c1
+      w07yxg0v-meaning-en: c8dd5b18
+      w07yxg0v-meaning-fa: 16f0ddd3
+      w07yxg0v-meaning-de: 139095c7
+      w07yxg0v-word-en: 4f648c78
+      w07yxg0v-word-fa: 897dd53f
+      w07yxg0v-word-de: c2d3cfae
+      w0jozslb-meaning-en: f0b05726
+      w0jozslb-meaning-fa: b05eecbc
+      w0jozslb-meaning-de: 556e8de8
+      w0jozslb-word-en: ceb77ae9
+      w0jozslb-word-fa: f58914bd
+      w0jozslb-word-de: cdf420f2
+      w0mwvqlq-meaning-en: edc2aa5d
+      w0mwvqlq-meaning-fa: 2eca06b5
+      w0mwvqlq-meaning-de: 40b07d87
+      w1e6vt4t-meaning-en: 3f0ed067
+      w1e6vt4t-meaning-fa: 06d16e65
+      w1e6vt4t-meaning-de: 90f4ee20
+      w0prj1y5-meaning-en: 2e14f6ab
+      w0prj1y5-meaning-fa: 3c791283
+      w0prj1y5-meaning-de: 6297cf52
+      w0prj1y5-word-en: 9b0737c6
+      w0prj1y5-word-fa: 127dfd49
+      w0prj1y5-word-de: 0d341834
+      w04whc2o-meaning-en: 00d6629b
+      w04whc2o-meaning-fa: d1681607
+      w04whc2o-meaning-de: 417be5f7
+      w04whc2o-word-en: 9bc78cd0
+      w04whc2o-word-fa: f128b81d
+      w04whc2o-word-de: b4733a8f
+      w0ymmm7z-meaning-en: 0c0d07f5
+      w0ymmm7z-meaning-fa: 6bb90582
+      w0ymmm7z-meaning-de: 3d46b121
+      w0ymmm7z-word-en: 38c85b58
+      w0ymmm7z-word-fa: "71670863"
+      w0ymmm7z-word-de: 6389763f
+      w0gxjob5-meaning-en: b4471065
+      w0gxjob5-meaning-fa: "1561e439"
+      w0gxjob5-meaning-de: c93c9fcb
+      w0gxjob5-word-en: 6a52893d
+      w0gxjob5-word-fa: 45012cc7
+      w0gxjob5-word-de: 9515e1ff
+      w09r7bp5-meaning-en: 0f90ca4f
+      w09r7bp5-meaning-fa: b5ef8eb2
+      w09r7bp5-meaning-de: fae369b0
+      w09r7bp5-word-en: d2df586a
+      w09r7bp5-word-fa: "62410770"
+      w09r7bp5-word-de: de5abfe3
+      w1k3fov9-meaning-en: "11022165"
+      w1k3fov9-meaning-fa: b8bf0919
+      w1k3fov9-meaning-de: 257dc5da
+      w1k3fov9-word-en: 44d86303
+      w1k3fov9-word-fa: 41acc7aa
+      w1k3fov9-word-de: 1783960d
+      w04kcoq2-meaning-en: 53cd6c1a
+      w04kcoq2-meaning-fa: c7714835
+      w04kcoq2-meaning-de: 0c9f04d7
+      w07ufegt-meaning-en: 2ef44ea4
+      w07ufegt-meaning-fa: 38638a0d
+      w07ufegt-meaning-de: 076e7ee1
+      w07ufegt-word-en: b1b92fc5
+      w07ufegt-word-fa: bc25dc21
+      w07ufegt-word-de: f138ce46
+      w1hjfx6m-meaning-en: 3dc08bba
+      w1hjfx6m-meaning-fa: 357cfda7
+      w1hjfx6m-meaning-de: c2c1529d
+      w1hjfx6m-word-en: 86d304ef
+      w1hjfx6m-word-fa: 77f6ff10
+      w1hjfx6m-word-de: 75d9d964
+      w1g4hxbm-meaning-en: 2796c6aa
+      w1g4hxbm-meaning-fa: 3481dfa4
+      w1g4hxbm-meaning-de: 4df76c80
+      w1g4hxbm-word-en: a1f3f274
+      w1g4hxbm-word-fa: ca10402b
+      w1g4hxbm-word-de: 0375f3b4
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 12 questions changed by the alsoAccepted audit, then 3 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w04v481a-word-en: 0f390b09
+      w04v481a-word-fa: c9fec001
+      w04v481a-word-de: 109b2ca3
+      w0mwvqlq-word-en: 2f0869d9
+      w0mwvqlq-word-fa: c904d687
+      w0mwvqlq-word-de: 5a4819d9
+      w1e6vt4t-word-en: b42547de
+      w1e6vt4t-word-fa: "14943997"
+      w1e6vt4t-word-de: a33d03d9
+      w04kcoq2-word-en: e46124e4
+      w04kcoq2-word-fa: b943dca4
+      w04kcoq2-word-de: b7a2a8f9

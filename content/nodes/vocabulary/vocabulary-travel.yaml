@@ -1,38 +1,536 @@
 # Vocabulary theme of A1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# abfliegen and fliegen, and Koffer and Gepäck, are close; `tooCloseTo` keeps a close one
+# from being offered as a wrong meaning, and `alsoAccepted` takes it as right where it fits.
+# The scope list gives Abflug and Einzelzimmer no plural marker; their plurals are written
+# out from the dictionary.
 id: vocabulary-travel
 kind: vocabulary
 level: A1
 chapter: a1-words-town-travel
 order: 4
-status: coming-soon
+status: published
 title:
   en: "Car, plane and holidays"
   fa: "ماشین، هواپیما و تعطیلات"
   de: "Auto, Flugzeug und Urlaub"
+attemptSize: 15
 words:
   - word: Auto
+    class: noun
+    article: das
+    plural: Autos
+    level: A1
+    meaning:
+      en: car
+      fa: ماشین، خودرو
+    definition: ein Fahrzeug mit vier Rädern für ein paar Personen
+    example:
+      de: Unser Auto ist schon zwölf Jahre alt.
+      en: Our car is already twelve years old.
+      fa: ماشین ما دوازده سال دارد.
+    alsoAccepted: [der Wagen, der Pkw, der PKW]
+
   - word: Lkw
+    class: noun
+    article: der
+    plural: Lkws
+    level: A1
+    meaning:
+      en: lorry, truck
+      fa: کامیون
+    definition: ein großes, schweres Auto, das Waren von Ort zu Ort bringt
+    example:
+      de: Auf der Autobahn fahren heute viele Lkws.
+      en: There are a lot of lorries on the motorway today.
+      fa: امروز کامیون‌های زیادی در بزرگراه هستند.
+    alsoAccepted: [der LKW, der Lastwagen, der Laster, der Lastkraftwagen]
+
   - word: Autobahn
+    class: noun
+    article: die
+    plural: Autobahnen
+    level: A1
+    meaning:
+      en: motorway, highway
+      fa: بزرگراه، آزادراه
+    definition: eine breite Straße zwischen den Städten, auf der man sehr schnell fahren darf
+    example:
+      de: Nach Köln fahren wir zwei Stunden auf der Autobahn.
+      en: We drive for two hours on the motorway to Cologne.
+      fa: تا کلن دو ساعت در بزرگراه رانندگی می‌کنیم.
+
   - word: Fahrrad
+    class: noun
+    article: das
+    plural: Fahrräder
+    level: A1
+    meaning:
+      en: bicycle, bike
+      fa: دوچرخه
+    definition: ein Fahrzeug mit zwei Rädern und Pedalen, ohne Motor
+    example:
+      de: Ich fahre jeden Tag mit dem Fahrrad zur Arbeit.
+      en: I cycle to work every day.
+      fa: هر روز با دوچرخه سر کار می‌روم.
+    alsoAccepted: [das Rad, das Velo]
+
   - word: Rad fahren
+    class: verb
+    level: A1
+    meaning:
+      en: to cycle, to ride a bike
+      fa: دوچرخه‌سواری کردن
+    definition: mit dem Fahrrad unterwegs sein
+    example:
+      de: Im Sommer fahren wir oft Rad.
+      en: In summer we often go cycling.
+      fa: تابستان‌ها اغلب دوچرخه‌سواری می‌کنیم.
+    alsoAccepted: [radeln, Fahrrad fahren]
+
   - word: Flugzeug
+    class: noun
+    article: das
+    plural: Flugzeuge
+    level: A1
+    meaning:
+      en: plane, aeroplane
+      fa: هواپیما
+    definition: damit reist man durch die Luft in andere Länder
+    example:
+      de: Das Flugzeug landet um 18 Uhr.
+      en: The plane lands at 6 pm.
+      fa: هواپیما ساعت ۱۸ فرود می‌آید.
+    alsoAccepted: [die Maschine]
+
   - word: Flughafen
+    class: noun
+    article: der
+    plural: Flughäfen
+    level: A1
+    meaning:
+      en: airport
+      fa: فرودگاه
+    definition: dort fliegen die Flugzeuge ab und kommen an
+    example:
+      de: Wie komme ich zum Flughafen?
+      en: How do I get to the airport?
+      fa: چطور به فرودگاه بروم؟
+    alsoAccepted: [der Flugplatz]
+
   - word: Abflug
+    class: noun
+    article: der
+    plural: Abflüge
+    level: A1
+    meaning:
+      en: departure (of a plane), take-off
+      fa: حرکت هواپیما، عزیمت
+    definition: der Start von einem Flugzeug, wenn es den Flughafen verlässt
+    example:
+      de: Der Abflug ist um 7:40 Uhr.
+      en: The flight leaves at 7:40.
+      fa: پرواز ساعت ۷:۴۰ است.
+    alsoAccepted: [der Start]
+
   - word: abfliegen
+    class: verb
+    level: A1
+    meaning:
+      en: to take off, to leave (by plane)
+      fa: با هواپیما عازم شدن، از زمین بلند شدن
+    definition: mit dem Flugzeug einen Ort verlassen
+    example:
+      de: Wir fliegen morgen früh in Frankfurt ab.
+      en: We're flying out of Frankfurt tomorrow morning.
+      fa: فردا صبح از فرانکفورت پرواز می‌کنیم.
+    alsoAccepted: [losfliegen, starten, wegfliegen]
+    tooCloseTo: [fliegen]
+
   - word: fliegen
+    class: verb
+    level: A1
+    meaning:
+      en: to fly
+      fa: پرواز کردن
+    definition: durch die Luft reisen, wie ein Vogel oder mit dem Flugzeug
+    example:
+      de: Im Sommer fliegen wir nach Teheran.
+      en: In summer we're flying to Tehran.
+      fa: تابستان با هواپیما به تهران می‌رویم.
+    tooCloseTo: [abfliegen]
+
   - word: Reise
+    class: noun
+    article: die
+    plural: Reisen
+    level: A1
+    meaning:
+      en: journey, trip
+      fa: سفر
+    definition: eine lange Fahrt an einen anderen Ort, oft für mehrere Tage
+    example:
+      de: Wir machen eine Reise nach Italien.
+      en: We're going on a trip to Italy.
+      fa: سفری به ایتالیا می‌رویم.
+    alsoAccepted: [die Fahrt]
+
   - word: reisen
+    class: verb
+    level: A1
+    meaning:
+      en: to travel
+      fa: سفر کردن
+    definition: an andere Orte oder in andere Länder fahren oder fliegen
+    example:
+      de: Meine Eltern reisen gern.
+      en: My parents like travelling.
+      fa: پدر و مادرم سفر کردن را دوست دارند.
+    alsoAccepted: [verreisen]
+
   - word: Reisebüro
+    class: noun
+    article: das
+    plural: Reisebüros
+    level: A1
+    meaning:
+      en: travel agency
+      fa: آژانس مسافرتی
+    definition: ein Geschäft, in dem man Flüge und Hotels für den Urlaub buchen kann
+    example:
+      de: Wir haben die Reise im Reisebüro gebucht.
+      en: We booked the trip at the travel agency.
+      fa: سفر را در آژانس مسافرتی رزرو کردیم.
+
   - word: Reiseführer
+    class: noun
+    article: der
+    plural: Reiseführer
+    level: A1
+    meaning:
+      en: guidebook; tour guide
+      fa: کتاب راهنمای سفر؛ راهنمای تور
+    definition: ein Buch mit Informationen über ein Land oder eine Stadt; auch eine Person, die Touristen alles zeigt
+    example:
+      de: Im Reiseführer stehen die schönsten Sehenswürdigkeiten.
+      en: The guidebook lists the finest sights.
+      fa: زیباترین جاهای دیدنی در کتاب راهنما آمده است.
+    alsoAccepted: [die Reiseführerin, der Führer, der Fremdenführer]
+
   - word: Urlaub
+    class: noun
+    article: der
+    plural: Urlaube
+    level: A1
+    meaning:
+      en: holiday, vacation; time off work
+      fa: تعطیلات، مرخصی
+    definition: freie Tage, an denen man nicht arbeitet und oft verreist
+    example:
+      de: Im August haben wir drei Wochen Urlaub.
+      en: In August we have three weeks' holiday.
+      fa: ماه اوت سه هفته مرخصی داریم.
+    alsoAccepted: [die Ferien]
+
   - word: Ausflug
+    class: noun
+    article: der
+    plural: Ausflüge
+    level: A1
+    meaning:
+      en: outing, day trip
+      fa: گردش یک‌روزه
+    definition: eine kurze Fahrt zu einem schönen Ort, und am Abend ist man wieder zu Hause
+    example:
+      de: Am Sonntag machen wir einen Ausflug an den See.
+      en: On Sunday we're going on a trip to the lake.
+      fa: یکشنبه برای گردش به کنار دریاچه می‌رویم.
+    alsoAccepted: [der Tagesausflug]
+
   - word: Koffer
+    class: noun
+    article: der
+    plural: Koffer
+    level: A1
+    meaning:
+      en: suitcase
+      fa: چمدان
+    definition: eine große, feste Tasche, in die man für die Reise Kleider packt
+    example:
+      de: Mein Koffer ist zu schwer.
+      en: My suitcase is too heavy.
+      fa: چمدانم خیلی سنگین است.
+
   - word: Gepäck
+    class: noun
+    article: das
+    number: singular-only
+    level: A1
+    meaning:
+      en: luggage, baggage
+      fa: بار، وسایل سفر
+    definition: alle Koffer und Taschen, die man auf eine Reise mitnimmt
+    example:
+      de: Wo kann ich mein Gepäck abgeben?
+      en: Where can I leave my luggage?
+      fa: بارم را کجا می‌توانم تحویل بدهم؟
+    alsoAccepted: [das Reisegepäck]
+    tooCloseTo: [Koffer]
+
   - word: Zoll
+    class: noun
+    article: der
+    plural: Zölle
+    level: A1
+    meaning:
+      en: customs
+      fa: گمرک
+    definition: dort kontrolliert man an der Grenze, was die Reisenden mitbringen
+    example:
+      de: Am Zoll muss ich meinen Koffer öffnen.
+      en: At customs I have to open my suitcase.
+      fa: در گمرک باید چمدانم را باز کنم.
+
   - word: Hotel
+    class: noun
+    article: das
+    plural: Hotels
+    level: A1
+    meaning:
+      en: hotel
+      fa: هتل
+    definition: ein großes Haus mit vielen Zimmern für Gäste, mit Rezeption und oft mit Restaurant
+    example:
+      de: Unser Hotel liegt direkt am Meer.
+      en: Our hotel is right by the sea.
+      fa: هتل ما درست کنار دریاست.
+
   - word: Rezeption
+    class: noun
+    article: die
+    plural: Rezeptionen
+    level: A1
+    meaning:
+      en: reception (desk)
+      fa: پذیرش (هتل)
+    definition: dort meldet man sich im Hotel an und bekommt den Schlüssel
+    example:
+      de: Den Schlüssel bekommen Sie an der Rezeption.
+      en: You get the key at reception.
+      fa: کلید را از پذیرش می‌گیرید.
+    alsoAccepted: [der Empfang]
+
   - word: Einzelzimmer
+    class: noun
+    article: das
+    plural: Einzelzimmer
+    level: A1
+    meaning:
+      en: single room
+      fa: اتاق یک‌نفره
+    definition: ein Zimmer im Hotel für eine Person
+    example:
+      de: Ein Einzelzimmer kostet 80 Euro pro Nacht.
+      en: A single room costs 80 euros a night.
+      fa: اتاق یک‌نفره شبی ۸۰ یورو است.
+
   - word: Doppelzimmer
+    class: noun
+    article: das
+    plural: Doppelzimmer
+    level: A1
+    meaning:
+      en: double room
+      fa: اتاق دونفره
+    definition: ein Zimmer im Hotel für zwei Personen
+    example:
+      de: Haben Sie noch ein Doppelzimmer frei?
+      en: Do you still have a double room free?
+      fa: هنوز اتاق دونفرهٔ خالی دارید؟
+
   - word: Halbpension
+    class: noun
+    article: die
+    number: singular-only
+    level: A1
+    meaning:
+      en: half board
+      fa: نیم‌پانسیون (صبحانه و شام)
+    definition: im Hotel bekommt man Frühstück und Abendessen, aber kein Mittagessen
+    example:
+      de: Wir haben ein Zimmer mit Halbpension gebucht.
+      en: We have booked a room with half board.
+      fa: اتاقی با صبحانه و شام رزرو کرده‌ایم.
+
   - word: übernachten
+    class: verb
+    level: A1
+    meaning:
+      en: to stay the night, to spend the night
+      fa: شب ماندن، شب را گذراندن
+    definition: eine Nacht an einem Ort schlafen, der nicht das eigene Zuhause ist
+    example:
+      de: Wir übernachten bei Freunden in Graz.
+      en: We're staying the night with friends in Graz.
+      fa: شب را پیش دوستانمان در گراتس می‌مانیم.
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; 150, then 22 questions)
+    date: 2026-11-28
+    questions:
+      w0gb6qyg-meaning-en: a260e285
+      w0gb6qyg-meaning-fa: a1f25f43
+      w0gb6qyg-meaning-de: 291327d3
+      w0gb6qyg-word-en: f0c5750d
+      w0gb6qyg-word-fa: 1c0f1154
+      w0gb6qyg-word-de: e63ba262
+      w025pe6n-meaning-en: 3bdf374e
+      w025pe6n-meaning-fa: 5244da8e
+      w025pe6n-meaning-de: 76543a24
+      w025pe6n-word-en: 0b7c89e6
+      w025pe6n-word-fa: 58e176ae
+      w025pe6n-word-de: d2df687b
+      w0cwtxze-meaning-en: fcd835dd
+      w0cwtxze-meaning-fa: b1923e91
+      w0cwtxze-meaning-de: 396218a2
+      w0cwtxze-word-en: 73c01646
+      w0cwtxze-word-fa: 197079df
+      w0cwtxze-word-de: 340a57e4
+      w0fo5jit-meaning-en: 4fcf3989
+      w0fo5jit-meaning-fa: ef3b1579
+      w0fo5jit-meaning-de: 503d6b88
+      w0fo5jit-word-en: b65788ae
+      w0fo5jit-word-fa: "02833700"
+      w0fo5jit-word-de: 847e674f
+      w0s7rtmu-meaning-en: 4ae2626b
+      w0s7rtmu-meaning-fa: 150c278e
+      w0s7rtmu-meaning-de: 0fda07f4
+      w0s7rtmu-word-en: 19c6e21d
+      w0s7rtmu-word-fa: ab56380b
+      w0s7rtmu-word-de: 96a2f846
+      w1i6l3pk-meaning-en: f7d155eb
+      w1i6l3pk-meaning-fa: 81a54844
+      w1i6l3pk-meaning-de: 954a2831
+      w1ourbb1-meaning-en: 4ab3a092
+      w1ourbb1-meaning-fa: bbccce5e
+      w1ourbb1-meaning-de: 02975ce6
+      w1ourbb1-word-en: 3cc47130
+      w1ourbb1-word-fa: 95e3722a
+      w1ourbb1-word-de: 62c41f35
+      w12wdgix-meaning-en: 9febc76d
+      w12wdgix-meaning-fa: aabb6557
+      w12wdgix-meaning-de: a0172b3f
+      w12wdgix-word-en: 21d68179
+      w12wdgix-word-fa: 100528bd
+      w12wdgix-word-de: 84346f8b
+      w1jn7jza-meaning-en: b1c53a3d
+      w1jn7jza-meaning-fa: 5b20e4de
+      w1jn7jza-meaning-de: b76db550
+      w0okhm3h-meaning-en: c6d61961
+      w0okhm3h-meaning-fa: a53bd901
+      w0okhm3h-meaning-de: 62bb1a88
+      w0okhm3h-word-en: 06fe2fdd
+      w0okhm3h-word-fa: d18ce6ff
+      w0okhm3h-word-de: d9b29f56
+      w0mj4i28-meaning-en: 28b87bfc
+      w0mj4i28-meaning-fa: b6e73d52
+      w0mj4i28-meaning-de: "75756944"
+      w0mj4i28-word-en: e8d8eaf3
+      w0mj4i28-word-fa: aa7e018d
+      w0mj4i28-word-de: e736de48
+      w1q9h1go-meaning-en: 6b55db15
+      w1q9h1go-meaning-fa: fefc5e23
+      w1q9h1go-meaning-de: d2b91c0f
+      w1q9h1go-word-en: a111e175
+      w1q9h1go-word-fa: 479ee7d0
+      w1q9h1go-word-de: 75e2ffa7
+      w0ftc4bd-meaning-en: 986f8000
+      w0ftc4bd-meaning-fa: 2891cd14
+      w0ftc4bd-meaning-de: b5a5b90f
+      w0ftc4bd-word-en: 6d6c8ec9
+      w0ftc4bd-word-fa: 15f682e9
+      w0ftc4bd-word-de: "88321417"
+      w1ymndkx-meaning-en: 4b52dcd0
+      w1ymndkx-meaning-fa: 5a49eb45
+      w1ymndkx-meaning-de: f859c857
+      w1ymndkx-word-en: 6c7d017a
+      w1ymndkx-word-fa: 0643579c
+      w1ymndkx-word-de: e454e2c1
+      w0lqtjsn-meaning-en: 869dc4a4
+      w0lqtjsn-meaning-fa: 5431b100
+      w0lqtjsn-meaning-de: 0432f099
+      w0lqtjsn-word-en: 636a67a9
+      w0lqtjsn-word-fa: 7c604e6e
+      w0lqtjsn-word-de: "2e268695"
+      w1qkj7no-meaning-en: ff0ab3df
+      w1qkj7no-meaning-fa: a0649940
+      w1qkj7no-meaning-de: d733a1cc
+      w1qkj7no-word-en: a64b2b06
+      w1qkj7no-word-fa: c2415f45
+      w1qkj7no-word-de: 482e8fd6
+      w1soc60b-meaning-en: 4e9f65c2
+      w1soc60b-meaning-fa: 199b7fbf
+      w1soc60b-meaning-de: 47af0bc4
+      w1soc60b-word-en: f2911a90
+      w1soc60b-word-fa: 692b4305
+      w1soc60b-word-de: 3de33b5b
+      w1e1sisg-meaning-en: 694b215a
+      w1e1sisg-meaning-fa: f6765434
+      w1e1sisg-meaning-de: 91cffbbe
+      w1e1sisg-word-en: d79a23d8
+      w1e1sisg-word-fa: bcfd9ec7
+      w1e1sisg-word-de: 115ae4ee
+      w0h5om3n-meaning-en: 0cbfc36d
+      w0h5om3n-meaning-fa: fa69724e
+      w0h5om3n-meaning-de: 54bb9747
+      w0h5om3n-word-en: 344c50a5
+      w0h5om3n-word-fa: dbf749b7
+      w0h5om3n-word-de: f31fc0d6
+      w0bqbql8-meaning-en: db29e966
+      w0bqbql8-meaning-fa: 221b4ec7
+      w0bqbql8-meaning-de: afb17906
+      w0bqbql8-word-en: f53a57fa
+      w0bqbql8-word-fa: f3b940ca
+      w0bqbql8-word-de: 68d8294f
+      w0wwuxnb-meaning-en: d7a11c0d
+      w0wwuxnb-meaning-fa: 6fbe8e6e
+      w0wwuxnb-meaning-de: 944812ec
+      w0wwuxnb-word-en: 49b9483f
+      w0wwuxnb-word-fa: 6b14dfda
+      w0wwuxnb-word-de: da698ccd
+      w0gei7t9-meaning-en: 25d825d4
+      w0gei7t9-meaning-fa: 48bd4fe5
+      w0gei7t9-meaning-de: b4e4d8fc
+      w0gei7t9-word-en: 823e2d2b
+      w0gei7t9-word-fa: e91ac47f
+      w0gei7t9-word-de: c2d04c08
+      w0a2tsgj-meaning-en: 757554ee
+      w0a2tsgj-meaning-fa: 65a18c7d
+      w0a2tsgj-meaning-de: ae311533
+      w0a2tsgj-word-en: 47ed5eb0
+      w0a2tsgj-word-fa: 21bf0b9e
+      w0a2tsgj-word-de: 3fa2f655
+      w1yuqwxm-meaning-en: 41838bf6
+      w1yuqwxm-meaning-fa: 7a63f18d
+      w1yuqwxm-meaning-de: 1f536ad1
+      w1yuqwxm-word-en: 2721a55a
+      w1yuqwxm-word-fa: ed8f9b4b
+      w1yuqwxm-word-de: 6d792a69
+      w0xrzzh5-meaning-en: 1bdf883e
+      w0xrzzh5-meaning-fa: b915f01b
+      w0xrzzh5-meaning-de: d702e7b8
+      w0xrzzh5-word-en: 42d95730
+      w0xrzzh5-word-fa: ec0073e8
+      w0xrzzh5-word-de: 2dffbf30
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 6 questions changed by the alsoAccepted audit, then 3 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w1i6l3pk-word-en: f52df6b9
+      w1i6l3pk-word-fa: ea6fce95
+      w1i6l3pk-word-de: 7e3fce7c
+      w1jn7jza-word-en: 969b91fe
+      w1jn7jza-word-fa: 37c3642a
+      w1jn7jza-word-de: 0299509a

@@ -275,7 +275,7 @@ words:
       de: Das Baby schläft jetzt.
       en: The baby is asleep now.
       fa: نوزاد اکنون خواب است.
-    alsoAccepted: [der Säugling, das Neugeborene]
+    alsoAccepted: [der Säugling]
 
   # The scope list gives "der/die": a man is "der Verwandte", a woman "die Verwandte".
   - word: Verwandte
@@ -353,14 +353,13 @@ words:
     plural: Leben
     level: A1
     meaning:
-      en: life
+      en: life (being alive, and the way someone lives)
       fa: زندگی
-    definition: die Zeit von der Geburt bis zum Tod
+    definition: "dass ein Mensch lebt, und wie er lebt: Das … auf dem Land ist ruhig."
     example:
       de: Das Leben in der Stadt ist teuer.
       en: Life in the city is expensive.
       fa: زندگی در شهر گران است.
-    alsoAccepted: [die Lebenszeit]
 
   # Both say that a life has ended; each is right when the other is asked for.
   - word: gestorben
@@ -374,7 +373,7 @@ words:
       de: Sein Großvater ist letztes Jahr gestorben.
       en: His grandfather died last year.
       fa: پدربزرگش سال گذشته درگذشت.
-    alsoAccepted: [tot, verstorben, ist gestorben, starb]
+    alsoAccepted: [verstorben, ist gestorben, starb]
     tooCloseTo: [tot]
 
   - word: tot
@@ -388,11 +387,172 @@ words:
       de: Die Pflanze ist leider tot.
       en: Sadly, the plant is dead.
       fa: متأسفانه گیاه مرده است.
-    alsoAccepted: [gestorben, verstorben, leblos]
+    alsoAccepted: [verstorben, leblos]
     tooCloseTo: [gestorben]
 
 review:
-  reviewer: independent AI agents (three fresh Claude Opus 5.5 subagents, sheet
-    only; 156, then 2, then 1 question)
-  date: 2026-11-27
-  pool: c29dd8934e945777
+  - reviewer: independent AI agents (three fresh Claude Opus 5.5 subagents, sheet
+      only; 156, then 2, then 1 question)
+    date: 2026-11-27
+    questions:
+      w1oktuw1-meaning-fa: 51eef5b1
+      w1oktuw1-word-en: f9239213
+      w1oktuw1-word-fa: 199275dd
+      w1oktuw1-word-de: 56274cbb
+      w1ynf9zy-meaning-fa: 9551e4b9
+      w1ynf9zy-word-en: e39e2142
+      w1ynf9zy-word-fa: 5fc72010
+      w1ynf9zy-word-de: 9ebd6f01
+      w0la3cg0-meaning-en: df8f765f
+      w0la3cg0-meaning-fa: 36acf21c
+      w0la3cg0-meaning-de: 9e185e26
+      w0la3cg0-word-en: abfffa3c
+      w0la3cg0-word-fa: 1066da7d
+      w0la3cg0-word-de: "063242e5"
+      w0owqjz8-meaning-en: 7226eb7e
+      w0owqjz8-meaning-fa: ae9e112a
+      w0owqjz8-meaning-de: "69049967"
+      w0owqjz8-word-en: 4c28e120
+      w0owqjz8-word-fa: ca32669a
+      w0owqjz8-word-de: ade72fb5
+      w0yz5ght-meaning-en: 29f8c091
+      w0yz5ght-meaning-fa: 1ce3ed12
+      w0yz5ght-meaning-de: 32fe6b3c
+      w0yz5ght-word-en: 4fa80d5c
+      w0yz5ght-word-fa: 57b53a90
+      w0yz5ght-word-de: 9a15b85d
+      w086z4sq-meaning-en: bc76fb16
+      w086z4sq-meaning-fa: d82b2de8
+      w086z4sq-meaning-de: 993c34ed
+      w086z4sq-word-en: c21d6d49
+      w086z4sq-word-fa: 21b31158
+      w086z4sq-word-de: ffc97803
+      w02q8zca-meaning-en: 422adcb4
+      w02q8zca-meaning-fa: d5790c3c
+      w02q8zca-meaning-de: 2a721902
+      w02q8zca-word-en: 435e6a89
+      w02q8zca-word-fa: 254c5f78
+      w02q8zca-word-de: 8e6f8586
+      w1ha8qd7-meaning-en: dd824152
+      w1ha8qd7-meaning-fa: c51e9279
+      w1ha8qd7-meaning-de: a1e78693
+      w1ha8qd7-word-en: 85c65c3e
+      w1ha8qd7-word-fa: 1ecc42f7
+      w1ha8qd7-word-de: 8fe0c656
+      w1lmshpj-meaning-en: 44eef458
+      w1lmshpj-meaning-fa: f1401db1
+      w1lmshpj-meaning-de: 102820a6
+      w1lmshpj-word-en: 5a5741b5
+      w1lmshpj-word-fa: 4ba499e1
+      w1lmshpj-word-de: 6e65856b
+      w1nl3hqt-meaning-en: 43861c35
+      w1nl3hqt-meaning-fa: 0bf711c6
+      w1nl3hqt-meaning-de: b830d2e6
+      w1nl3hqt-word-en: e1d71246
+      w1nl3hqt-word-fa: 33a9a57a
+      w1nl3hqt-word-de: 5ca66206
+      w01f6g34-meaning-fa: e9bc50d8
+      w01f6g34-word-en: d822e085
+      w01f6g34-word-fa: df860c44
+      w01f6g34-word-de: 742e84cb
+      w15gvqvw-meaning-fa: 3973c10a
+      w15gvqvw-word-en: 9b191d9b
+      w15gvqvw-word-fa: 475b0c45
+      w15gvqvw-word-de: 6639f490
+      w1kgu00n-meaning-en: d4ee22e3
+      w1kgu00n-meaning-fa: c7474fea
+      w1kgu00n-meaning-de: 329f10d8
+      w1kgu00n-word-en: b0e81cdb
+      w1kgu00n-word-fa: 483c6fd2
+      w1kgu00n-word-de: dceb4933
+      w0cg0myo-meaning-en: e1194d89
+      w0cg0myo-meaning-fa: 02f6505d
+      w0cg0myo-meaning-de: ece9443f
+      w0cg0myo-word-en: 9cd52927
+      w0cg0myo-word-fa: c5835939
+      w0cg0myo-word-de: "709578e8"
+      w161taku-meaning-en: b7af3aa8
+      w161taku-meaning-fa: ec2c345a
+      w161taku-meaning-de: a4e9716a
+      w161taku-word-en: 8a50ebaf
+      w161taku-word-fa: 0b13c27d
+      w161taku-word-de: d99f9903
+      w0swi87r-meaning-en: 97e9d728
+      w0swi87r-meaning-fa: "83850842"
+      w0swi87r-meaning-de: 61bdee23
+      w0swi87r-word-en: 70bc538e
+      w0swi87r-word-fa: 3d7076e4
+      w0swi87r-word-de: 4d734829
+      w1oswx82-meaning-en: 66fc2a0d
+      w1oswx82-meaning-fa: d569cb18
+      w1oswx82-meaning-de: 3b154f34
+      w1oswx82-word-en: 5d001649
+      w1oswx82-word-fa: 9cc4a8bb
+      w1oswx82-word-de: d46b5272
+      w17bvr41-meaning-en: b29227f1
+      w17bvr41-meaning-fa: 05d13462
+      w17bvr41-meaning-de: 9aac83a7
+      w0tt1wwg-meaning-en: 8eb491e3
+      w0tt1wwg-meaning-fa: 0c376979
+      w0tt1wwg-meaning-de: bb6f9ec2
+      w0tt1wwg-word-en: 604c3c42
+      w0tt1wwg-word-fa: c93dba1b
+      w0tt1wwg-word-de: 8e8bd93c
+      w0rysod8-meaning-en: 869a6f3d
+      w0rysod8-meaning-fa: f01cdecd
+      w0rysod8-meaning-de: f3011922
+      w0rysod8-word-en: db5e2551
+      w0rysod8-word-fa: b2387ab9
+      w0rysod8-word-de: 9359997f
+      w08zumsi-meaning-fa: b32bbc10
+      w08zumsi-word-en: 6c506c3b
+      w08zumsi-word-fa: "75998612"
+      w08zumsi-word-de: ab7674a8
+      w1l86v5w-meaning-en: ca9cf7b2
+      w1l86v5w-meaning-fa: 3ea6a9b4
+      w1l86v5w-meaning-de: 208dd845
+      w1l86v5w-word-en: 1477d126
+      w1l86v5w-word-fa: c58a8650
+      w1l86v5w-word-de: 33e9c973
+      w14rqjie-meaning-en: f11db93c
+      w14rqjie-meaning-fa: 62ae2a2d
+      w14rqjie-meaning-de: 1957b4b9
+      w14rqjie-word-en: 93793d2b
+      w14rqjie-word-fa: 387aa691
+      w14rqjie-word-de: a0eb4209
+      w1r6xhyt-meaning-fa: 6e71aa9b
+      w0iepl9p-meaning-en: 09d65687
+      w0iepl9p-meaning-fa: 6786dbe3
+      w0iepl9p-meaning-de: 8a454666
+      w04hhs1v-meaning-en: d6be7e4e
+      w04hhs1v-meaning-fa: 73c1997d
+      w04hhs1v-meaning-de: c324d5ff
+  - reviewer: "independent AI agents (4 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1oktuw1-meaning-en: 4393cd5d
+      w1oktuw1-meaning-de: a9dcb29f
+      w1ynf9zy-meaning-en: 219e1c69
+      w1ynf9zy-meaning-de: dcfc8da4
+      w01f6g34-meaning-en: fc6a4c49
+      w01f6g34-meaning-de: 5c8a389a
+      w15gvqvw-meaning-en: eb84dbb3
+      w15gvqvw-meaning-de: 48066f55
+      w17bvr41-word-en: 5b195ca9
+      w17bvr41-word-fa: 4e4875ae
+      w17bvr41-word-de: 7d56edf2
+      w08zumsi-meaning-en: 7e1b6bf7
+      w08zumsi-meaning-de: 4fd195c9
+      w1r6xhyt-meaning-en: f4bdad2c
+      w1r6xhyt-meaning-de: 78918fa1
+      w1r6xhyt-word-en: 24dba32c
+      w1r6xhyt-word-fa: e9e459db
+      w1r6xhyt-word-de: "085e9053"
+      w0iepl9p-word-en: 5ab35eee
+      w0iepl9p-word-fa: 84f1ae70
+      w0iepl9p-word-de: e7045ca3
+      w04hhs1v-word-en: a2691f52
+      w04hhs1v-word-fa: 9a763f7d
+      w04hhs1v-word-de: 5a6e0662

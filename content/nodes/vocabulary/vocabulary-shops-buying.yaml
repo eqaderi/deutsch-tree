@@ -1,38 +1,537 @@
 # Vocabulary theme of A2. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-shops-buying
 kind: vocabulary
 level: A2
 chapter: a2-words-home-food
 order: 6
-status: coming-soon
+status: published
 title:
   en: "Shops and buying"
   fa: "مغازه‌ها و خرید کردن"
   de: "Geschäfte und Kaufen"
+attemptSize: 15
 words:
   - word: Supermarkt
+    class: noun
+    article: der
+    plural: Supermärkte
+    level: A2
+    meaning:
+      en: supermarket
+      fa: سوپرمارکت
+    definition: ein großes Geschäft, in dem man Lebensmittel und Dinge für den Haushalt selbst aus dem Regal nimmt
+    example:
+      de: Der Supermarkt hat bis 22 Uhr geöffnet.
+      en: The supermarket is open until 10 p.m.
+      fa: سوپرمارکت تا ساعت ۲۲ باز است.
+
+  # A department store and a shopping centre are both big places to shop; neither meaning is offered as a wrong one for the other.
   - word: Kaufhaus
+    class: noun
+    article: das
+    plural: Kaufhäuser
+    level: A2
+    meaning:
+      en: department store
+      fa: فروشگاه بزرگ چندطبقه
+    definition: ein großes Geschäft mit mehreren Etagen; dort gibt es Kleidung, Spielzeug, Bücher und vieles mehr
+    example:
+      de: Die Kinderkleidung ist im Kaufhaus im zweiten Stock.
+      en: The children's clothes are on the second floor of the department store.
+      fa: لباس بچه در طبقهٔ دوم فروشگاه است.
+    alsoAccepted: [das Warenhaus]
+    tooCloseTo: [Einkaufszentrum]
+
   - word: Einkaufszentrum
+    class: noun
+    article: das
+    plural: Einkaufszentren
+    level: A2
+    meaning:
+      en: shopping centre, mall
+      fa: مرکز خرید
+    definition: ein großes Gebäude mit vielen verschiedenen Geschäften, Cafés und oft einem Kino
+    example:
+      de: Am Samstag ist das Einkaufszentrum sehr voll.
+      en: On Saturdays the shopping centre is very crowded.
+      fa: شنبه‌ها مرکز خرید خیلی شلوغ است.
+    alsoAccepted: [die Mall, die Shoppingmall, das Shoppingcenter, das Shopping-Center]
+
+  # A flea market is one kind of market; neither meaning is offered as a wrong one for the other.
   - word: Markt
+    class: noun
+    article: der
+    plural: Märkte
+    level: A2
+    meaning:
+      en: market
+      fa: بازار
+    definition: ein Platz, auf dem man draußen an Ständen Obst, Gemüse und andere Dinge kaufen kann
+    example:
+      de: Jeden Mittwoch gehe ich auf den Markt.
+      en: Every Wednesday I go to the market.
+      fa: هر چهارشنبه به بازار می‌روم.
+    alsoAccepted: [der Wochenmarkt]
+    tooCloseTo: [Flohmarkt]
+
   - word: Flohmarkt
+    class: noun
+    article: der
+    plural: Flohmärkte
+    level: A2
+    meaning:
+      en: flea market
+      fa: بازار اجناس دست‌دوم
+    definition: dort verkaufen Leute alte und gebrauchte Sachen, oft am Wochenende und draußen
+    example:
+      de: Auf dem Flohmarkt habe ich eine alte Lampe gekauft.
+      en: I bought an old lamp at the flea market.
+      fa: از بازار اجناس دست‌دوم یک چراغ قدیمی خریدم.
+    alsoAccepted: [der Trödelmarkt]
+
   - word: Produkt
+    class: noun
+    article: das
+    plural: Produkte
+    level: A2
+    meaning:
+      en: product
+      fa: محصول، کالا
+    definition: eine Sache, die eine Firma macht und verkauft
+    example:
+      de: Dieses Produkt kommt aus der Region.
+      en: This product comes from the local area.
+      fa: این محصول از همین منطقه است.
+    alsoAccepted: [die Ware, der Artikel, das Erzeugnis]
+
   - word: Qualität
+    class: noun
+    article: die
+    plural: Qualitäten
+    level: A2
+    meaning:
+      en: quality
+      fa: کیفیت
+    definition: wie gut oder schlecht eine Sache ist
+    example:
+      de: Die Schuhe sind teuer, aber die Qualität ist gut.
+      en: The shoes are expensive, but the quality is good.
+      fa: کفش‌ها گران‌اند، اما کیفیتشان خوب است.
+
   - word: Ermäßigung
+    class: noun
+    article: die
+    plural: Ermäßigungen
+    level: A2
+    meaning:
+      en: reduction, discount
+      fa: تخفیف
+    definition: ein kleinerer Preis, zum Beispiel für Studenten, Kinder oder Rentner
+    example:
+      de: Mit dem Studentenausweis bekommst du eine Ermäßigung.
+      en: With your student card you get a discount.
+      fa: با کارت دانشجویی تخفیف می‌گیری.
+    alsoAccepted:
+      [der Rabatt, die Preisermäßigung, der Nachlass, der Preisnachlass, die Reduzierung, der ermäßigte Preis]
+
   - word: preiswert
+    class: adjective
+    level: A2
+    meaning:
+      en: good value, inexpensive
+      fa: ارزان، به‌صرفه
+    definition: nicht teuer, und man bekommt viel für sein Geld
+    example:
+      de: Das Restaurant ist gut und preiswert.
+      en: The restaurant is good and reasonably priced.
+      fa: این رستوران هم خوب است و هم به‌صرفه.
+    alsoAccepted: [günstig, billig, preisgünstig]
+
   - word: kostenlos
+    class: adjective
+    level: A2
+    meaning:
+      en: free (of charge)
+      fa: رایگان، مجانی
+    definition: so, dass man nichts dafür bezahlen muss
+    example:
+      de: Der Eintritt ist für Kinder kostenlos.
+      en: Entry is free for children.
+      fa: ورود برای بچه‌ها رایگان است.
+    alsoAccepted: [gratis, umsonst, kostenfrei, gebührenfrei]
+
   - word: ausgeben
+    class: verb
+    level: A2
+    meaning:
+      en: to spend (money)
+      fa: خرج کردن
+    definition: Geld für etwas bezahlen, so dass man es danach nicht mehr hat
+    example:
+      de: Für Kleidung gebe ich nicht viel Geld aus.
+      en: I don't spend much money on clothes.
+      fa: برای لباس پول زیادی خرج نمی‌کنم.
+
   - word: sparen
+    class: verb
+    level: A2
+    meaning:
+      en: to save (money)
+      fa: پس‌انداز کردن، صرفه‌جویی کردن
+    definition: Geld nicht ausgeben, sondern für später behalten
+    example:
+      de: Wir sparen für eine größere Wohnung.
+      en: We're saving for a bigger flat.
+      fa: برای خانهٔ بزرگ‌تری پس‌انداز می‌کنیم.
+
   - word: Kredit
+    class: noun
+    article: der
+    plural: Kredite
+    level: A2
+    meaning:
+      en: loan, credit
+      fa: وام، اعتبار
+    definition: Geld, das man von einer Bank bekommt und später mit Zinsen zurückzahlt
+    example:
+      de: Für das Auto haben wir einen Kredit aufgenommen.
+      en: We took out a loan for the car.
+      fa: برای خرید ماشین وام گرفتیم.
+    alsoAccepted: [das Darlehen]
+
   - word: Geldbörse
+    class: noun
+    article: die
+    plural: Geldbörsen
+    level: A2
+    meaning:
+      en: purse, wallet
+      fa: کیف پول
+    definition: eine kleine Tasche für Münzen, Scheine und Karten
+    example:
+      de: Ich habe meine Geldbörse zu Hause vergessen.
+      en: I left my wallet at home.
+      fa: کیف پولم را در خانه جا گذاشتم.
+    alsoAccepted: [das Portemonnaie, das Portmonee, der Geldbeutel, die Börse, die Geldtasche]
+
+  # "wechseln" (money) and "tauschen" (one thing for another) overlap; each is right when the other is asked for.
   - word: wechseln
+    class: verb
+    level: A2
+    meaning:
+      en: to change (money, a bill)
+      fa: عوض کردن؛ خرد کردن (پول)
+    definition: einen großen Schein in Kleingeld umtauschen, oder Geld in eine andere Währung, zum Beispiel Euro in Dollar
+    example:
+      de: Können Sie mir zwanzig Euro wechseln?
+      en: Can you change twenty euros for me?
+      fa: می‌توانید بیست یورو را برایم خرد کنید؟
+    alsoAccepted: [tauschen, umtauschen, eintauschen]
+    tooCloseTo: [tauschen]
+
   - word: tauschen
+    class: verb
+    level: A2
+    meaning:
+      en: to swap, to trade
+      fa: معاوضه کردن، با هم عوض کردن
+    definition: einer Person etwas geben und dafür etwas anderes von ihr bekommen
+    example:
+      de: Wollen wir die Plätze tauschen?
+      en: Shall we swap seats?
+      fa: می‌خواهی جاهایمان را عوض کنیم؟
+    alsoAccepted: [wechseln, umtauschen, eintauschen]
+
   - word: leihen
+    class: verb
+    level: A2
+    meaning:
+      en: to lend; to borrow
+      fa: قرض دادن؛ قرض گرفتن
+    definition: einer Person etwas für kurze Zeit geben, oder etwas für kurze Zeit bekommen und dann zurückgeben
+    example:
+      de: Kannst du mir bis Freitag zehn Euro leihen?
+      en: Can you lend me ten euros until Friday?
+      fa: می‌توانی تا جمعه ده یورو به من قرض بدهی؟
+    alsoAccepted: [ausleihen, verleihen, borgen]
+
   - word: liefern
+    class: verb
+    level: A2
+    meaning:
+      en: to deliver
+      fa: تحویل دادن، رساندن (کالا)
+    definition: Waren zu einer Person nach Hause oder in ein Geschäft bringen
+    example:
+      de: Das Sofa wird nächste Woche geliefert.
+      en: The sofa is being delivered next week.
+      fa: کاناپه را هفتهٔ آینده تحویل می‌دهند.
+    alsoAccepted: [zustellen, ausliefern, bringen]
+
   - word: Paket
+    class: noun
+    article: das
+    plural: Pakete
+    level: A2
+    meaning:
+      en: parcel, package
+      fa: بستهٔ پستی
+    definition: ein Karton mit Sachen darin, den man mit der Post schickt
+    example:
+      de: Für dich ist ein Paket gekommen.
+      en: A parcel has come for you.
+      fa: یک بسته برایت آمده است.
+    alsoAccepted: [die Sendung]
+
   - word: Service
+    class: noun
+    article: der
+    number: singular-only
+    level: A2
+    meaning:
+      en: service (to customers)
+      fa: خدمات (به مشتری)
+    definition: die Hilfe und die Arbeit, die ein Geschäft, ein Hotel oder ein Restaurant für die Kunden macht
+    example:
+      de: Der Service in diesem Hotel ist sehr gut.
+      en: The service in this hotel is very good.
+      fa: خدمات این هتل خیلی خوب است.
+    alsoAccepted: [der Kundendienst, der Kundenservice, die Bedienung]
+
+  # Cream and perfume are cosmetics; neither meaning is offered as a wrong one for cosmetics, or the other way.
   - word: Kosmetik
+    class: noun
+    article: die
+    number: singular-only
+    level: A2
+    meaning:
+      en: cosmetics, beauty products
+      fa: لوازم آرایشی و بهداشتی
+    definition: Mittel für eine schöne Haut, ein schönes Gesicht und schöne Haare, zum Beispiel Lippenstift
+    example:
+      de: Kosmetik gibt es im Kaufhaus im Erdgeschoss.
+      en: Cosmetics are on the ground floor of the department store.
+      fa: لوازم آرایشی در طبقهٔ همکف فروشگاه است.
+    alsoAccepted: [die Kosmetika, die Kosmetikartikel]
+    tooCloseTo: [Creme, Parfüm]
+
   - word: Parfüm
+    class: noun
+    article: das
+    plural: Parfüms
+    level: A2
+    meaning:
+      en: perfume
+      fa: عطر
+    definition: eine Flüssigkeit, die gut riecht; man tut ein bisschen davon auf die Haut
+    example:
+      de: Zum Geburtstag schenke ich meiner Mutter ein Parfüm.
+      en: For her birthday I'm giving my mother some perfume.
+      fa: برای تولد مادرم به او عطر هدیه می‌دهم.
+    alsoAccepted: [das Parfum]
+
   - word: Creme
+    class: noun
+    article: die
+    plural: Cremes
+    level: A2
+    meaning:
+      en: cream (for the skin)
+      fa: کرم (پوست)
+    definition: etwas Weiches aus der Tube oder aus der Dose, das man auf die Haut tut
+    example:
+      de: Im Winter brauche ich eine Creme für die Hände.
+      en: In winter I need hand cream.
+      fa: زمستان‌ها کرم دست لازم دارم.
+    alsoAccepted: [die Hautcreme]
+
   - word: Friseur
+    class: noun
+    article: der
+    plural: Friseure
+    level: A2
+    meaning:
+      en: hairdresser, barber
+      fa: آرایشگر؛ آرایشگاه
+    definition: eine Person, die beruflich Haare schneidet und wäscht; auch das Geschäft, in dem sie arbeitet
+    example:
+      de: Ich gehe morgen zum Friseur, meine Haare sind zu lang.
+      en: I'm going to the hairdresser's tomorrow; my hair is too long.
+      fa: فردا به آرایشگاه می‌روم، موهایم خیلی بلند شده است.
+    alsoAccepted: [die Friseurin, der Frisör, die Frisörin, der Coiffeur, die Coiffeuse, der Barbier]
+
   - word: pro
+    class: preposition
+    level: A2
+    meaning:
+      en: per, for each
+      fa: برای هر (مثلاً هر کیلو یا هر نفر)
+    definition: für jedes, für jeden oder für jede, zum Beispiel bei einem Preis
+    example:
+      de: Die Äpfel kosten zwei Euro pro Kilo.
+      en: The apples cost two euros per kilo.
+      fa: سیب کیلویی دو یورو است.
+    alsoAccepted: [je]
+
+review:
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: all 150 questions, then the 4 changed after the first one's
+      objections; not people)"
+    date: 2026-11-28
+    questions:
+      w1irssjz-meaning-en: 9b66a24b
+      w1irssjz-meaning-fa: fc27316e
+      w1irssjz-meaning-de: f9208125
+      w1irssjz-word-en: 68778fe5
+      w1irssjz-word-fa: 98ce2286
+      w1irssjz-word-de: e644377d
+      w0btb8an-meaning-en: 7f65f585
+      w0btb8an-meaning-fa: f9a7ea80
+      w0btb8an-meaning-de: 38830c9e
+      w0btb8an-word-en: ef20f9dc
+      w0btb8an-word-fa: 4819afd9
+      w0btb8an-word-de: 39b172ce
+      w0lvkl13-meaning-en: b92aaa5f
+      w0lvkl13-meaning-fa: 5f528bef
+      w0lvkl13-meaning-de: 3a8ec8ca
+      w0lvkl13-word-en: f425c0f8
+      w0lvkl13-word-fa: a594cfb3
+      w0lvkl13-word-de: "870e3477"
+      w1flzdnm-meaning-en: 465f7d87
+      w1flzdnm-meaning-fa: e53c8cff
+      w1flzdnm-meaning-de: 01ec2dd6
+      w132rn0f-meaning-en: 43cbc0c2
+      w132rn0f-meaning-fa: d95852b2
+      w132rn0f-meaning-de: eea19c03
+      w132rn0f-word-en: 4ef3dd6c
+      w132rn0f-word-fa: 32a698d9
+      w132rn0f-word-de: 25d3bdb4
+      w0br0svs-meaning-en: 683e80d0
+      w0br0svs-meaning-fa: 6874f927
+      w0br0svs-meaning-de: 2992bcf3
+      w0br0svs-word-en: dec2897d
+      w0br0svs-word-fa: a69240e4
+      w0br0svs-word-de: 08bb32ba
+      w0di4r4p-meaning-en: 29766a02
+      w0di4r4p-meaning-fa: 5950db3b
+      w0di4r4p-meaning-de: 54e90f5e
+      w0di4r4p-word-en: 6f1598bf
+      w0di4r4p-word-fa: 0bd5c35f
+      w0di4r4p-word-de: 74c092f3
+      w0dx8ml2-meaning-en: 15a13586
+      w0dx8ml2-meaning-fa: 39d6720d
+      w0dx8ml2-meaning-de: b93e36b5
+      w0dx8ml2-word-en: d81a1ad1
+      w0dx8ml2-word-fa: d903363c
+      w0dx8ml2-word-de: 01eaeeac
+      w05fxqal-meaning-en: c3cb5b3c
+      w05fxqal-meaning-fa: bb600e07
+      w05fxqal-meaning-de: 6142daea
+      w05fxqal-word-en: 2f9c2087
+      w05fxqal-word-fa: 546d32b7
+      w05fxqal-word-de: 21b3f3e4
+      w1octpfo-meaning-en: 068b860f
+      w1octpfo-meaning-fa: a602d5bc
+      w1octpfo-meaning-de: ccedae23
+      w1octpfo-word-en: d148ba05
+      w1octpfo-word-fa: 420aefc2
+      w1octpfo-word-de: 5b18fa77
+      w1b2eoty-meaning-en: 231f04a3
+      w1b2eoty-meaning-fa: 1f49fd32
+      w1b2eoty-meaning-de: b7cfd4a4
+      w1b2eoty-word-en: 33d9116f
+      w1b2eoty-word-fa: 5cab2201
+      w1b2eoty-word-de: fa8f0a00
+      w1rerdbk-meaning-en: 2bbb9441
+      w1rerdbk-meaning-fa: "50426365"
+      w1rerdbk-meaning-de: 9e69a8b9
+      w1rerdbk-word-en: 3129c298
+      w1rerdbk-word-fa: 884d9467
+      w1rerdbk-word-de: 3da538fa
+      w1u27e2u-meaning-en: 07979c7a
+      w1u27e2u-meaning-fa: 2f601698
+      w1u27e2u-meaning-de: b6b23122
+      w1u27e2u-word-en: 125f3811
+      w1u27e2u-word-fa: 6ffdf2d2
+      w1u27e2u-word-de: 7a43334b
+      w0bz3znr-meaning-en: cb78a545
+      w0bz3znr-meaning-fa: 3d16e8c6
+      w0bz3znr-meaning-de: 5e9cb3cb
+      w02hk94w-meaning-en: ee8f4ea7
+      w02hk94w-meaning-fa: 2b5e5aaf
+      w02hk94w-meaning-de: c825ced2
+      w02hk94w-word-en: 014af8a2
+      w02hk94w-word-fa: 5c8dd422
+      w02hk94w-word-de: b46880c3
+      w0kn7fyi-meaning-en: 021f499b
+      w0kn7fyi-meaning-fa: 3575ef83
+      w0kn7fyi-meaning-de: 3b13b7ef
+      w0kn7fyi-word-en: 884e425c
+      w0kn7fyi-word-fa: 3facd7f7
+      w0kn7fyi-word-de: 14a8282a
+      w17l1nsz-meaning-en: 14feaebf
+      w17l1nsz-meaning-fa: 21fbdceb
+      w17l1nsz-meaning-de: 43f55ce2
+      w17l1nsz-word-en: 70a0fe30
+      w17l1nsz-word-fa: 35c89089
+      w17l1nsz-word-de: 7670116c
+      w1djstuv-meaning-en: 5d0c4adf
+      w1djstuv-meaning-fa: "919e2338"
+      w1djstuv-meaning-de: d4e07441
+      w1djstuv-word-en: 0985015c
+      w1djstuv-word-fa: 1b8920eb
+      w1djstuv-word-de: c8f27e8b
+      w0gwqvl5-meaning-en: 15ac20e7
+      w0gwqvl5-meaning-fa: 3eb0a2b0
+      w0gwqvl5-meaning-de: f8e10c9d
+      w1n7t418-meaning-en: 3bbdc1ce
+      w1n7t418-meaning-fa: 6046421e
+      w1n7t418-meaning-de: 76d9fa05
+      w1n7t418-word-en: "44811926"
+      w1n7t418-word-fa: b305e0cd
+      w1n7t418-word-de: 577c84a7
+      w180ggyi-meaning-en: 9550c7c4
+      w180ggyi-meaning-fa: db646004
+      w180ggyi-meaning-de: d9581376
+      w0n77gz3-meaning-en: 7d1e6795
+      w0n77gz3-meaning-fa: 044f88c3
+      w0n77gz3-meaning-de: 759f7b89
+      w15temb1-meaning-en: b7b9b30c
+      w15temb1-meaning-fa: 72bf0724
+      w15temb1-meaning-de: 46cf39a2
+      w0z0hagy-meaning-en: 37fcbc2e
+      w0z0hagy-meaning-fa: d4b63250
+      w0z0hagy-meaning-de: c9a0e25b
+      w1xz2c7v-meaning-en: 058152da
+      w1xz2c7v-meaning-fa: 59813a11
+      w1xz2c7v-meaning-de: d21b6ec4
+      w1xz2c7v-word-en: bb8cac05
+      w1xz2c7v-word-fa: c5246fd6
+      w1xz2c7v-word-de: 124ff762
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1flzdnm-word-en: 81c5adb2
+      w1flzdnm-word-fa: d535accb
+      w1flzdnm-word-de: eaa30627
+      w0bz3znr-word-en: 9ce3f8d7
+      w0bz3znr-word-fa: 6acc7ba4
+      w0bz3znr-word-de: 14f5b5c2
+      w0gwqvl5-word-en: cb863f45
+      w0gwqvl5-word-fa: 54822d93
+      w0gwqvl5-word-de: cb997483
+      w180ggyi-word-en: 4f7e94d1
+      w180ggyi-word-fa: 038751a1
+      w180ggyi-word-de: faa0b20d
+      w0n77gz3-word-en: 09c7e891
+      w0n77gz3-word-fa: "56083025"
+      w0n77gz3-word-de: f6f40ef9
+      w15temb1-word-en: ecae69ed
+      w15temb1-word-fa: e435071a
+      w15temb1-word-de: cdc97739
+      w0z0hagy-word-en: 83ed9ec2
+      w0z0hagy-word-fa: 500dbe49
+      w0z0hagy-word-de: 8e76bba0

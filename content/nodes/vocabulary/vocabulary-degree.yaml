@@ -1,38 +1,511 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# A definition in simple German shows the word's place in a sentence with "…", since a small
+# word is hard to say in other words. Each word with several uses is taught in one of them:
+# "bloß" as "only", "je" as "ever", "überhaupt" in a question ("even"), "meinetwegen" as
+# "fine by me". Words that overlap (absolut, völlig, komplett; ziemlich, relativ; extrem,
+# wahnsinnig, unglaublich; gar, überhaupt; wohl, offenbar) accept each other where they mean
+# the same and are never offered as a wrong meaning of each other.
 id: vocabulary-degree
 kind: vocabulary
 level: B1
 chapter: b1-words-time-amounts
 order: 5
-status: coming-soon
+status: published
 title:
   en: "Quite, hardly, absolutely: words of degree"
   fa: "نسبتاً، به‌سختی، کاملاً: واژه‌های شدت"
   de: "Ziemlich, kaum, absolut: Gradwörter"
+attemptSize: 15
 words:
   - word: absolut
+    class: adjective
+    level: B1
+    meaning:
+      en: absolutely (one hundred per cent, without doubt)
+      fa: مطلقاً، صددرصد (بی هیچ تردیدی)
+    definition: "ohne jeden Zweifel, zu hundert Prozent: Da hast du … recht."
+    example:
+      de: Da hast du absolut recht.
+      en: You're absolutely right there.
+      fa: در این مورد صددرصد حق با توست.
+    alsoAccepted: [völlig, vollkommen, total, komplett, hundertprozentig]
+    tooCloseTo: [völlig, komplett]
+
   - word: völlig
+    class: adjective
+    level: B1
+    meaning:
+      en: completely, totally
+      fa: به‌کلی، کاملاً
+    definition: "ganz und gar, in jeder Hinsicht: Nach der Arbeit bin ich … kaputt."
+    example:
+      de: Nach dem langen Tag war ich völlig erschöpft.
+      en: After the long day I was completely exhausted.
+      fa: بعد از آن روز طولانی کاملاً از پا افتاده بودم.
+    alsoAccepted: [vollkommen, total, komplett, ganz, absolut]
+    tooCloseTo: [komplett]
+
   - word: komplett
+    class: adjective
+    level: B1
+    meaning:
+      en: complete, whole (nothing is missing)
+      fa: کامل، تمام و کمال (چیزی کم نیست)
+    definition: "mit allen Teilen, ohne dass etwas fehlt: Die Küche ist … neu."
+    example:
+      de: Wir haben die Wohnung komplett renoviert.
+      en: We've completely renovated the flat.
+      fa: آپارتمان را به‌طور کامل نوسازی کرده‌ایم.
+    alsoAccepted: [vollständig, völlig, ganz, total]
+
   - word: ziemlich
+    class: adverb
+    level: B1
+    meaning:
+      en: quite, rather (more than a little)
+      fa: نسبتاً، کمابیش زیاد
+    definition: "mehr als normal, aber nicht sehr: Heute ist es … kalt."
+    example:
+      de: Der Weg zum Bahnhof ist ziemlich weit.
+      en: The way to the station is quite far.
+      fa: راه ایستگاه نسبتاً دور است.
+    alsoAccepted: [recht]
+    tooCloseTo: [relativ]
+
   - word: relativ
+    class: adjective
+    level: B1
+    meaning:
+      en: relatively (compared with others)
+      fa: در مقایسه، به نسبت دیگران
+    definition: "wenn man es mit anderen Sachen vergleicht: Für Berlin ist die Miete … billig."
+    example:
+      de: Für eine Großstadt ist die Wohnung relativ günstig.
+      en: For a big city the flat is relatively cheap.
+      fa: برای یک شهر بزرگ، این آپارتمان به نسبت ارزان است.
+    alsoAccepted: [verhältnismäßig, vergleichsweise]
+
   - word: extrem
+    class: adjective
+    level: B1
+    meaning:
+      en: extremely, extreme
+      fa: بی‌اندازه، بسیار شدید
+    definition: "sehr, sehr stark, mehr geht fast nicht: Im Sommer ist es hier … heiß."
+    example:
+      de: Im Juli war es extrem heiß.
+      en: In July it was extremely hot.
+      fa: در ماه ژوئیه هوا بی‌اندازه گرم بود.
+    alsoAccepted: [äußerst, wahnsinnig, unglaublich]
+    tooCloseTo: [wahnsinnig, unglaublich]
+
   - word: wahnsinnig
+    class: adjective
+    level: B1
+    meaning:
+      en: insanely, incredibly (very, in speech)
+      fa: فوق‌العاده، به‌شدت (در گفتار)
+    definition: "eigentlich: verrückt; beim Sprechen meistens: sehr, sehr stark"
+    example:
+      de: Ich habe mich wahnsinnig über dein Geschenk gefreut.
+      en: I was terribly pleased about your present.
+      fa: از هدیه‌ات فوق‌العاده خوشحال شدم.
+    alsoAccepted: [unglaublich, total, extrem]
+    tooCloseTo: [unglaublich]
+
   - word: unglaublich
+    class: adjective
+    level: B1
+    meaning:
+      en: unbelievable, incredible
+      fa: باورنکردنی، غیرقابل باور
+    definition: "so, dass man es kaum glauben kann: Das Konzert war … schön."
+    example:
+      de: Die Aussicht vom Berg war unglaublich schön.
+      en: The view from the mountain was incredibly beautiful.
+      fa: منظره از بالای کوه به طرز باورنکردنی زیبا بود.
+    alsoAccepted: [unfassbar, wahnsinnig]
+
   - word: kaum
+    class: adverb
+    level: B1
+    meaning:
+      en: hardly, scarcely
+      fa: به‌سختی، تقریباً اصلاً
+    definition: "fast nicht, nur sehr wenig: Ich habe heute Nacht … geschlafen."
+    example:
+      de: Es war so laut, dass ich dich kaum verstanden habe.
+      en: It was so loud that I could hardly understand you.
+      fa: آن‌قدر سروصدا بود که به‌سختی حرفت را فهمیدم.
+
   - word: beinahe
+    class: adverb
+    level: B1
+    meaning:
+      en: almost, nearly
+      fa: نزدیک بود، تقریباً
+    definition: "nicht ganz, aber fast: Ich habe … den Zug verpasst."
+    example:
+      de: Ich habe beinahe meinen Schlüssel im Büro vergessen.
+      en: I almost forgot my key in the office.
+      fa: نزدیک بود کلیدم را در دفتر جا بگذارم.
+    alsoAccepted: [fast]
+
   - word: möglichst
+    class: adverb
+    level: B1
+    meaning:
+      en: as … as possible
+      fa: تا حد امکان، تا جایی که بشود
+    definition: "so viel oder so gut, wie es geht: Bitte antworten Sie … schnell."
+    example:
+      de: Bitte schicken Sie mir die Unterlagen möglichst bald.
+      en: Please send me the documents as soon as possible.
+      fa: لطفاً مدارک را هرچه زودتر برایم بفرستید.
+
   - word: eher
+    class: adverb
+    level: B1
+    meaning:
+      en: rather, more (one thing than the other)
+      fa: بیشتر، بیشتر به … نزدیک است
+    definition: "mehr das eine als das andere: Der Film war … langweilig als spannend."
+    example:
+      de: Ich bin eher ein ruhiger Mensch.
+      en: I'm more of a quiet person.
+      fa: من بیشتر آدم آرامی هستم.
+    alsoAccepted: [mehr]
+
   - word: halt
+    class: particle
+    level: B1
+    meaning:
+      en: just, simply (that's how it is)
+      fa: دیگر، خب (همین است که هست)
+    definition: "sagt man beim Sprechen, wenn man etwas nicht ändern kann: Das ist … so."
+    example:
+      de: Der Bus ist weg, dann müssen wir halt laufen.
+      en: The bus has gone, so we'll just have to walk.
+      fa: اتوبوس رفته، خب دیگر باید پیاده برویم.
+    alsoAccepted: [eben, nun einmal, einfach]
+
   - word: wohl
+    class: adverb
+    level: B1
+    meaning:
+      en: probably, I suppose
+      fa: احتمالاً، لابد
+    definition: "man ist nicht sicher, aber man glaubt es: Er ist heute nicht da, er ist … krank."
+    example:
+      de: Das Licht ist aus, sie sind wohl schon im Bett.
+      en: The light is off, they've probably gone to bed already.
+      fa: چراغ خاموش است، لابد خوابیده‌اند.
+    alsoAccepted: [wahrscheinlich, vermutlich]
+    tooCloseTo: [offenbar]
+
   - word: bloß
+    class: adverb
+    level: B1
+    meaning:
+      en: only, merely
+      fa: فقط، تنها
+    definition: "nicht mehr als das: Ich habe … zehn Euro dabei."
+    example:
+      de: Ich wollte dich bloß kurz etwas fragen.
+      en: I only wanted to ask you something quickly.
+      fa: فقط می‌خواستم چیزی کوتاه از تو بپرسم.
+    alsoAccepted: [nur, lediglich]
+
   - word: gar
+    class: adverb
+    level: B1
+    meaning:
+      en: at all (makes not or no stronger)
+      fa: اصلاً (همراه نه یا هیچ)
+    definition: "macht „nicht“ oder „kein“ stärker: Das ist … nicht schwer."
+    example:
+      de: Ich habe heute gar keine Lust auf Sport.
+      en: I don't feel like sport at all today.
+      fa: امروز اصلاً حوصلهٔ ورزش ندارم.
+    alsoAccepted: [überhaupt]
+    tooCloseTo: [überhaupt]
+
   - word: umso
+    class: adverb
+    level: B1
+    meaning:
+      en: all the (more, better)
+      fa: چه بهتر، به همان نسبت بیشتر
+    definition: "noch mehr, aus diesem Grund: Du kommst auch mit? … besser!"
+    example:
+      de: Du hast morgen frei? Umso besser, dann können wir zusammen frühstücken.
+      en: You're off tomorrow? All the better, then we can have breakfast together.
+      fa: فردا تعطیلی؟ چه بهتر، پس می‌توانیم با هم صبحانه بخوریم.
+    alsoAccepted: [um so, desto]
+
   - word: je
+    class: adverb
+    level: B1
+    meaning:
+      en: ever (at any time, mostly in questions)
+      fa: تا حالا، تا به حال (در پرسش)
+    definition: "zu einer Zeit im Leben, meistens in einer Frage: Hast du so etwas … gesehen?"
+    example:
+      de: Das ist das beste Essen, das ich je gegessen habe.
+      en: That's the best food I've ever eaten.
+      fa: این بهترین غذایی است که تا به حال خورده‌ام.
+    alsoAccepted: [jemals, schon einmal]
+
   - word: jeweils
+    class: adverb
+    level: B1
+    meaning:
+      en: each (for each one separately)
+      fa: هر کدام، برای هر یک جداگانه
+    definition: "für jede Person oder Sache einzeln: Die beiden Kinder bekommen … fünf Euro."
+    example:
+      de: Die beiden Tickets kosten jeweils zwölf Euro.
+      en: The two tickets cost twelve euros each.
+      fa: آن دو بلیت هر کدام دوازده یورو قیمت دارند.
+    alsoAccepted: [je]
+    tooCloseTo: [je]
+
   - word: meinetwegen
+    class: adverb
+    level: B1
+    meaning:
+      en: fine by me, I don't mind
+      fa: از نظر من اشکالی ندارد، باشد
+    definition: "ich habe nichts dagegen: Du willst heute das Auto haben? …, ich brauche es nicht."
+    example:
+      de: Meinetwegen können wir auch später essen.
+      en: We can eat later too, I don't mind.
+      fa: از نظر من اشکالی ندارد، می‌توانیم دیرتر هم غذا بخوریم.
+    alsoAccepted: [von mir aus]
+
   - word: sowieso
+    class: adverb
+    level: B1
+    meaning:
+      en: anyway (it happens even without this)
+      fa: به هر حال (حتی بدون این موضوع هم)
+    definition: "auch ohne das, egal, was passiert: Ich fahre … in die Stadt, ich kann dich mitnehmen."
+    example:
+      de: Ich fahre sowieso zum Supermarkt, soll ich dir etwas mitbringen?
+      en: I'm going to the supermarket anyway; shall I bring you something?
+      fa: به هر حال به سوپرمارکت می‌روم، چیزی برایت بیاورم؟
+    alsoAccepted: [ohnehin, so oder so, ohnedies]
+
   - word: überhaupt
+    class: adverb
+    level: B1
+    meaning:
+      en: even, at all (in a question)
+      fa: اصلاً (در پرسش)، اساساً
+    definition: "in einer Frage, wenn man zweifelt, ob es wirklich so ist; mit „nicht“: gar nicht"
+    example:
+      de: Weißt du überhaupt, wie spät es ist?
+      en: Do you even know what time it is?
+      fa: اصلاً می‌دانی ساعت چند است؟
+    alsoAccepted: [gar]
+
   - word: selbstverständlich
+    class: adjective
+    level: B1
+    meaning:
+      en: of course, naturally
+      fa: البته، بدیهی است
+    definition: "so klar, dass man nicht danach fragen oder darüber sprechen muss"
+    example:
+      de: Selbstverständlich helfe ich dir beim Umzug.
+      en: Of course I'll help you with the move.
+      fa: البته که در اسباب‌کشی کمکت می‌کنم.
+    alsoAccepted: [natürlich, klar]
+
   - word: eindeutig
+    class: adjective
+    level: B1
+    meaning:
+      en: clear, unambiguous (only one answer is possible)
+      fa: آشکارا، روشن (فقط یک پاسخ ممکن است)
+    definition: "so klar, dass man es nur auf eine Art verstehen kann: Das Ergebnis ist …, wir haben gewonnen."
+    example:
+      de: "Die Antwort war eindeutig: Sie wollte nicht mitkommen."
+      en: "The answer was clear: she didn't want to come along."
+      fa: "پاسخ روشن بود: او نمی‌خواست همراه ما بیاید."
+    alsoAccepted: [klar, deutlich]
+
   - word: offenbar
+    class: adjective
+    level: B1
+    meaning:
+      en: apparently, evidently (as it seems)
+      fa: ظاهراً، پیداست که
+    definition: "so, wie man es sehen oder merken kann, ohne es genau zu wissen"
+    example:
+      de: Die Nachbarn sind offenbar in den Urlaub gefahren.
+      en: The neighbours have apparently gone on holiday.
+      fa: ظاهراً همسایه‌ها به تعطیلات رفته‌اند.
+    alsoAccepted: [offensichtlich, anscheinend]
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; 150, then 37 questions)
+    date: 2026-11-28
+    questions:
+      w0ddm8ie-meaning-en: 80394a9f
+      w0ddm8ie-meaning-fa: 29b1b1d2
+      w0ddm8ie-meaning-de: 98e2b61f
+      w0ddm8ie-word-en: 2b19b39c
+      w0ddm8ie-word-fa: 6828b511
+      w0ddm8ie-word-de: 4fed0929
+      w0v353xs-meaning-en: f65b9720
+      w0v353xs-meaning-fa: fa8cdb1b
+      w0v353xs-meaning-de: 2f50a432
+      w0v353xs-word-en: 85626c54
+      w0v353xs-word-fa: 8ba0f75c
+      w0v353xs-word-de: 8cf8d99e
+      w0glj2qx-meaning-en: 455f6bee
+      w0glj2qx-meaning-fa: 249bac9f
+      w0glj2qx-meaning-de: 396216af
+      w0glj2qx-word-en: db68974d
+      w0glj2qx-word-fa: a4468232
+      w0glj2qx-word-de: 36922bb2
+      w1g4jaby-meaning-en: c184efc7
+      w1g4jaby-meaning-fa: 4db94b7c
+      w1g4jaby-meaning-de: ad652b5d
+      w0mo5lxq-meaning-en: 0b8c2cef
+      w0mo5lxq-meaning-fa: 140dd59e
+      w0mo5lxq-meaning-de: 685e04f3
+      w00wojk8-meaning-en: b9bab9a8
+      w00wojk8-meaning-fa: 55a805f6
+      w00wojk8-meaning-de: 4ad35b56
+      w00wojk8-word-en: d3e91825
+      w00wojk8-word-fa: 33b86fa3
+      w00wojk8-word-de: 3c0f5734
+      w1xugt1k-meaning-en: 0e79e240
+      w1xugt1k-meaning-fa: fe7b1cdc
+      w1xugt1k-meaning-de: e213f236
+      w0w40ydg-meaning-en: 87d678b5
+      w0w40ydg-meaning-fa: cd49d256
+      w0w40ydg-meaning-de: b393559a
+      w0w40ydg-word-en: d53e99d5
+      w0w40ydg-word-fa: 478bc529
+      w0w40ydg-word-de: 2f40cb02
+      w00ab2ic-meaning-en: 7c91530a
+      w00ab2ic-meaning-fa: "74247859"
+      w00ab2ic-meaning-de: 6c34a99e
+      w00ab2ic-word-en: 2ed06896
+      w00ab2ic-word-fa: 2a6d5e32
+      w00ab2ic-word-de: 39cfaa22
+      w0x784bg-meaning-en: b71e11a4
+      w0x784bg-meaning-fa: b1a266c2
+      w0x784bg-meaning-de: 41134a3b
+      w0x784bg-word-en: f9d9af02
+      w0x784bg-word-fa: 07a4af69
+      w0x784bg-word-de: aa312349
+      w1l5kspg-meaning-en: d640286e
+      w1l5kspg-meaning-fa: 2635ab4f
+      w1l5kspg-meaning-de: e0d312a9
+      w1l5kspg-word-en: 198b8f12
+      w1l5kspg-word-fa: 7432538c
+      w1l5kspg-word-de: 22731a72
+      w1xnftes-meaning-en: 709edfd2
+      w1xnftes-meaning-fa: 512e2d9b
+      w1xnftes-meaning-de: 39939f27
+      w1xnftes-word-en: 970d5aea
+      w1xnftes-word-fa: 1c1b6776
+      w1xnftes-word-de: 80c81704
+      w1i68fa5-meaning-fa: ab2192a2
+      w1i68fa5-meaning-de: a04dad08
+      w0dmbp2h-meaning-en: 78153d3a
+      w0dmbp2h-meaning-fa: 01d8c10c
+      w0dmbp2h-meaning-de: fd2f0ad7
+      w0dmbp2h-word-en: 85a83c5f
+      w0dmbp2h-word-fa: a44b21af
+      w0dmbp2h-word-de: 71d5df9c
+      w06s0tj2-meaning-en: 8328efd2
+      w06s0tj2-meaning-fa: badd2740
+      w06s0tj2-meaning-de: 5510cdb3
+      w06s0tj2-word-en: 71e49f8b
+      w06s0tj2-word-fa: 74f2e7ad
+      w06s0tj2-word-de: e7504567
+      w0rxb1ud-meaning-fa: 414de336
+      w0rxb1ud-meaning-de: 4bd320cf
+      w0rxb1ud-word-en: fe28f883
+      w0rxb1ud-word-fa: 4676462e
+      w0rxb1ud-word-de: ba96d2e3
+      w1utv6lx-meaning-en: 94bcc6ca
+      w1utv6lx-meaning-fa: fb50e82c
+      w1utv6lx-meaning-de: 17444fc7
+      w1utv6lx-word-en: 4f17ad14
+      w1utv6lx-word-fa: ea82f6db
+      w1utv6lx-word-de: 75d426e0
+      w1odzch7-meaning-en: 815d922e
+      w1odzch7-meaning-fa: d3163fa1
+      w1odzch7-meaning-de: 821cd5a0
+      w0561wi9-meaning-fa: b0c0838a
+      w0561wi9-meaning-de: bfbc8255
+      w0561wi9-word-en: 3598d207
+      w0561wi9-word-fa: cdd9e14c
+      w0561wi9-word-de: 327289b5
+      w18dvzha-meaning-fa: ddd36af5
+      w18dvzha-meaning-de: 6bbc5c1f
+      w18dvzha-word-en: "12343331"
+      w18dvzha-word-fa: 6f4f600c
+      w18dvzha-word-de: 495421f7
+      w0vnfzci-meaning-fa: 08ce3634
+      w0vnfzci-meaning-de: 13f0eff3
+      w0m7sbvj-meaning-fa: a17f6e21
+      w0m7sbvj-meaning-de: 65b24796
+      w0m7sbvj-word-en: 68c486a5
+      w0m7sbvj-word-fa: 98e5ba9f
+      w0m7sbvj-word-de: 76e79c26
+      w1151vmn-meaning-en: b99de361
+      w1151vmn-meaning-fa: c62926ba
+      w1151vmn-meaning-de: 2b323883
+      w1151vmn-word-en: 79e785ae
+      w1151vmn-word-fa: 4b6eaca1
+      w1151vmn-word-de: 3e8c78b8
+      w1s09z60-meaning-en: 0ea99286
+      w1s09z60-meaning-fa: 6acd4324
+      w1s09z60-meaning-de: 148abeeb
+      w1s09z60-word-en: 1c103921
+      w1s09z60-word-fa: c3dcd43c
+      w1s09z60-word-de: a23b26a7
+      w1okt0ht-meaning-en: 7b882067
+      w1okt0ht-meaning-fa: e1334cc3
+      w1okt0ht-meaning-de: f9ac3e80
+      w1okt0ht-word-en: c22b05e5
+      w1okt0ht-word-fa: 2d40df59
+      w1okt0ht-word-de: b096dc32
+  - reviewer: "independent AI agents (3 fresh Claude Opus 5.5 subagents, sheet only,
+      one per pass: the questions changed by the alsoAccepted audit, then the
+      disputed ones; the later passes told the course's accepted-answer rule)"
+    date: 2026-11-28
+    questions:
+      w1g4jaby-word-en: a278e37c
+      w1g4jaby-word-fa: d74bc891
+      w1g4jaby-word-de: d72d5560
+      w0mo5lxq-word-en: 0d4dac4a
+      w0mo5lxq-word-fa: 01a420a6
+      w0mo5lxq-word-de: b8a61c07
+      w1xugt1k-word-en: bcd5399c
+      w1xugt1k-word-fa: 48b4d61a
+      w1xugt1k-word-de: f3c7ff4e
+      w1i68fa5-meaning-en: ba539032
+      w1i68fa5-word-en: 0425ffd8
+      w1i68fa5-word-fa: ada159e7
+      w1i68fa5-word-de: 6807b2b7
+      w0rxb1ud-meaning-en: 97bc331a
+      w1odzch7-word-en: 93d20419
+      w1odzch7-word-fa: cba41caa
+      w1odzch7-word-de: 845b0b69
+      w0561wi9-meaning-en: 34ff34ce
+      w18dvzha-meaning-en: 00d3fb21
+      w0vnfzci-meaning-en: d00720ad
+      w0vnfzci-word-en: e5a5e448
+      w0vnfzci-word-fa: 45e2582f
+      w0vnfzci-word-de: 552c44d7
+      w0m7sbvj-meaning-en: 9caa7167

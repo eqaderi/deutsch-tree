@@ -1,39 +1,530 @@
 # Vocabulary theme of A1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
+# Several of these words are close in meaning; `tooCloseTo` keeps a close one from being
+# offered as a wrong meaning, and `alsoAccepted` takes it as right where it fits.
 id: vocabulary-time-words
 kind: vocabulary
 level: A1
 chapter: a1-words-numbers-time
 order: 5
-status: coming-soon
+status: published
 title:
   en: "Now, soon, always: words for time"
   fa: "حالا، زود، همیشه: واژه‌های زمان"
   de: "Jetzt, bald, immer: Wörter für die Zeit"
+attemptSize: 15
 words:
   - word: jetzt
+    class: adverb
+    level: A1
+    meaning:
+      en: now
+      fa: حالا، اکنون
+    definition: zu dieser Zeit, nicht vorher und nicht nachher
+    example:
+      de: Ich habe jetzt keine Zeit.
+      en: I don't have time now.
+      fa: حالا وقت ندارم.
+    alsoAccepted: [nun, gerade]
+    tooCloseTo: [gerade, zurzeit, sofort, gleich]
+
   - word: bald
+    class: adverb
+    level: A1
+    meaning:
+      en: soon
+      fa: به‌زودی
+    definition: in kurzer Zeit, nicht jetzt, aber auch nicht viel später
+    example:
+      de: Der Zug kommt bald.
+      en: The train is coming soon.
+      fa: قطار به‌زودی می‌رسد.
+    alsoAccepted: [gleich, demnächst]
+    tooCloseTo: [gleich, später, dann]
+
   - word: sofort
+    class: adverb
+    level: A1
+    meaning:
+      en: immediately, at once
+      fa: فوراً، بی‌درنگ
+    definition: jetzt, ohne zu warten
+    example:
+      de: Komm bitte sofort nach Hause!
+      en: Please come home at once!
+      fa: لطفاً فوراً به خانه بیا!
+    alsoAccepted: [gleich]
+    tooCloseTo: [gleich, jetzt]
+
   - word: gleich
+    class: adjective
+    level: A1
+    meaning:
+      en: in a moment, right away; the same
+      fa: تا چند لحظهٔ دیگر؛ یکسان
+    definition: in ein paar Minuten; auch so, dass es keinen Unterschied gibt
+    example:
+      de: Warte, ich komme gleich!
+      en: Wait, I'm coming in a moment!
+      fa: صبر کن، الان می‌آیم!
+    alsoAccepted: [sofort, bald]
+    tooCloseTo: [sofort, bald, jetzt]
+
   - word: später
+    class: adverb
+    level: A1
+    meaning:
+      en: later
+      fa: بعداً، دیرتر
+    definition: nach einiger Zeit, nicht jetzt
+    example:
+      de: Ich rufe dich später an.
+      en: I'll call you later.
+      fa: بعداً به تو زنگ می‌زنم.
+    alsoAccepted: [danach, nachher]
+    tooCloseTo: [dann, bald]
+
   - word: früher
+    class: adverb
+    level: A1
+    meaning:
+      en: earlier; in the past
+      fa: زودتر؛ در گذشته
+    definition: vor dieser Zeit; auch vor vielen Jahren
+    example:
+      de: Früher habe ich in Teheran gewohnt.
+      en: I used to live in Tehran.
+      fa: قبلاً در تهران زندگی می‌کردم.
+    alsoAccepted: [eher]
+    tooCloseTo: [schon]
+
   - word: spät
+    class: adjective
+    level: A1
+    meaning:
+      en: late
+      fa: دیر
+    definition: nicht früh, nach der normalen Zeit
+    example:
+      de: Es ist schon spät, ich gehe nach Hause.
+      en: It's late already; I'm going home.
+      fa: دیروقت است، به خانه می‌روم.
+    alsoAccepted: [verspätet]
+
   - word: immer
+    class: adverb
+    level: A1
+    meaning:
+      en: always
+      fa: همیشه
+    definition: jedes Mal, zu jeder Zeit
+    example:
+      de: Er kommt immer zu spät.
+      en: He is always late.
+      fa: او همیشه دیر می‌آید.
+    alsoAccepted: [stets]
+
   - word: oft
+    class: adverb
+    level: A1
+    meaning:
+      en: often
+      fa: اغلب، بیشتر وقت‌ها
+    definition: viele Male
+    example:
+      de: Wir essen oft Reis.
+      en: We often eat rice.
+      fa: ما اغلب برنج می‌خوریم.
+    alsoAccepted: [häufig, oftmals]
+
   - word: nie
+    class: adverb
+    level: A1
+    meaning:
+      en: never
+      fa: هرگز، هیچ‌وقت
+    definition: kein einziges Mal
+    example:
+      de: Am Abend trinke ich nie Kaffee.
+      en: I never drink coffee in the evening.
+      fa: شب‌ها هیچ‌وقت قهوه نمی‌نوشم.
+    alsoAccepted: [niemals]
+
   - word: einmal
+    class: adverb
+    level: A1
+    meaning:
+      en: once
+      fa: یک بار
+    definition: nicht zweimal oder dreimal, nur ein einziges Mal
+    example:
+      de: Ich war einmal in Berlin.
+      en: I have been to Berlin once.
+      fa: یک بار به برلین رفته‌ام.
+
   - word: schon
+    class: adverb
+    level: A1
+    meaning:
+      en: already
+      fa: قبلاً، دیگر
+    definition: früher, als man denkt
+    example:
+      de: Bist du schon fertig?
+      en: Are you finished already?
+      fa: به این زودی کارت تمام شد؟
+    alsoAccepted: [bereits]
+    tooCloseTo: [früher]
+
   - word: noch
+    class: adverb
+    level: A1
+    meaning:
+      en: still, yet
+      fa: هنوز
+    definition: bis jetzt und weiter, nicht zu Ende
+    example:
+      de: Das Baby schläft noch.
+      en: The baby is still asleep.
+      fa: نوزاد هنوز خواب است.
+    alsoAccepted: [immer noch]
+
   - word: lange
+    class: adverb
+    level: A1
+    meaning:
+      en: for a long time, long
+      fa: مدت زیادی، مدت طولانی
+    definition: viel Zeit, viele Stunden oder Tage
+    example:
+      de: Wir haben lange auf den Bus gewartet.
+      en: We waited a long time for the bus.
+      fa: مدت زیادی منتظر اتوبوس ماندیم.
+    alsoAccepted: [lang]
+
   - word: zurzeit
+    class: adverb
+    level: A1
+    meaning:
+      en: at the moment, currently
+      fa: در حال حاضر، فعلاً
+    definition: in dieser Zeit, in diesen Tagen und Wochen
+    example:
+      de: Zurzeit wohne ich bei meinem Bruder.
+      en: At the moment I'm living with my brother.
+      fa: فعلاً پیش برادرم زندگی می‌کنم.
+    alsoAccepted: [momentan, derzeit, im Moment, gerade, jetzt]
+    tooCloseTo: [jetzt, gerade]
+
   - word: gerade
+    class: adverb
+    level: A1
+    meaning:
+      en: right now, just
+      fa: همین الان، درست در همین لحظه
+    definition: genau in diesem Moment
+    example:
+      de: Ich koche gerade, ich rufe dich später zurück.
+      en: I'm cooking right now; I'll call you back later.
+      fa: دارم آشپزی می‌کنم، بعداً به تو زنگ می‌زنم.
+    alsoAccepted: [jetzt, eben]
+    tooCloseTo: [jetzt, zurzeit]
+
   - word: dann
+    class: adverb
+    level: A1
+    meaning:
+      en: then, after that
+      fa: بعد، سپس
+    definition: danach, als Nächstes
+    example:
+      de: Zuerst essen wir, dann gehen wir spazieren.
+      en: First we eat, then we go for a walk.
+      fa: اول غذا می‌خوریم، بعد قدم می‌زنیم.
+    alsoAccepted: [danach, anschließend]
+    tooCloseTo: [später]
+
   - word: pünktlich
+    class: adjective
+    level: A1
+    meaning:
+      en: on time, punctual
+      fa: سر وقت، وقت‌شناس
+    definition: genau zur richtigen Zeit, nicht zu spät
+    example:
+      de: Der Zug ist heute pünktlich.
+      en: The train is on time today.
+      fa: قطار امروز سر وقت است.
+    alsoAccepted: [rechtzeitig]
+
   - word: dauern
+    class: verb
+    level: A1
+    meaning:
+      en: to last, to take (time)
+      fa: طول کشیدن
+    definition: eine bestimmte Zeit brauchen
+    example:
+      de: Die Reise dauert drei Stunden.
+      en: The journey takes three hours.
+      fa: سفر سه ساعت طول می‌کشد.
+
+  # anfangen and beginnen mean the same; each is right when the other is asked for.
   - word: anfangen
+    class: verb
+    level: A1
+    meaning:
+      en: to start
+      fa: شروع کردن، شروع شدن
+    definition: mit etwas starten
+    example:
+      de: Der Unterricht fängt um acht Uhr an.
+      en: Lessons start at eight o'clock.
+      fa: کلاس ساعت هشت شروع می‌شود.
+    alsoAccepted: [beginnen, starten]
+    tooCloseTo: [beginnen]
+
   - word: beginnen
+    class: verb
+    level: A1
+    meaning:
+      en: to begin
+      fa: آغاز کردن، آغاز شدن
+    definition: den ersten Schritt von etwas machen
+    example:
+      de: Das Konzert beginnt um zwanzig Uhr.
+      en: The concert begins at eight p.m.
+      fa: کنسرت ساعت هشت شب آغاز می‌شود.
+    alsoAccepted: [anfangen, starten]
+    tooCloseTo: [anfangen]
+
   - word: aufhören
+    class: verb
+    level: A1
+    meaning:
+      en: to stop (doing something)
+      fa: دست کشیدن، دست برداشتن
+    definition: etwas nicht mehr machen
+    example:
+      de: Um fünf Uhr höre ich mit der Arbeit auf.
+      en: I stop work at five o'clock.
+      fa: ساعت پنج دست از کار می‌کشم.
+    alsoAccepted: [stoppen, beenden]
+    tooCloseTo: [enden]
+
   - word: enden
+    class: verb
+    level: A1
+    meaning:
+      en: to end, to come to an end
+      fa: تمام شدن، به پایان رسیدن
+    definition: nicht mehr weitergehen
+    example:
+      de: Der Kurs endet im Juli.
+      en: The course ends in July.
+      fa: کلاس در ژوئیه تمام می‌شود.
+    alsoAccepted: [aufhören, zu Ende gehen]
+    tooCloseTo: [aufhören]
+
   - word: Schluss
+    class: noun
+    article: der
+    plural: Schlüsse
+    level: A1
+    meaning:
+      en: end, close
+      fa: پایان، آخر کار
+    definition: der letzte Teil von etwas
+    example:
+      de: Zum Schluss singen alle zusammen.
+      en: At the end everyone sings together.
+      fa: در پایان همه با هم آواز می‌خوانند.
+    alsoAccepted: [das Ende]
+
   - word: letzte
+    class: adjective
+    level: A1
+    meaning:
+      en: last (final; the one before)
+      fa: آخرین؛ گذشته
+    definition: ganz am Ende; auch die Woche oder das Jahr vor dieser Zeit
+    example:
+      de: Letzte Woche war ich krank.
+      en: Last week I was ill.
+      fa: هفتهٔ گذشته بیمار بودم.
+    alsoAccepted: [letzter, letztes, letzten, vorige]
+
   - word: nächste
+    class: adjective
+    level: A1
+    meaning:
+      en: next
+      fa: بعدی؛ آینده
+    definition: als Erstes danach; auch die Woche oder das Jahr nach dieser Zeit
+    example:
+      de: Die nächste Haltestelle ist der Bahnhof.
+      en: The next stop is the station.
+      fa: ایستگاه بعدی ایستگاه قطار است.
+    alsoAccepted: [nächster, nächstes, nächsten, kommende]
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; 156, then 18 questions)
+    date: 2026-11-28
+    questions:
+      w1laacyg-meaning-en: e287f717
+      w1laacyg-meaning-fa: af4969e2
+      w1laacyg-meaning-de: 5c11ca17
+      w1laacyg-word-en: f584bfee
+      w1laacyg-word-fa: 127a84d1
+      w1laacyg-word-de: 24a14fe4
+      w1j4gemy-meaning-en: e351af05
+      w1j4gemy-meaning-fa: 9a6ec33b
+      w1j4gemy-meaning-de: 52ed52d6
+      w1j4gemy-word-en: b63c612b
+      w1j4gemy-word-fa: d2e23254
+      w1j4gemy-word-de: 0399296f
+      w10dth4s-meaning-en: 3900f006
+      w10dth4s-meaning-fa: 595fc604
+      w10dth4s-meaning-de: 0849ed2e
+      w10dth4s-word-en: a4c84d2b
+      w10dth4s-word-fa: 3a70884a
+      w10dth4s-word-de: 5bc13876
+      w1mjotye-meaning-en: 8421cf5c
+      w1mjotye-meaning-fa: f75717d4
+      w1mjotye-meaning-de: 9fbd94eb
+      w1mjotye-word-en: "03619375"
+      w1mjotye-word-fa: 5122b461
+      w1mjotye-word-de: dd605e04
+      w19dcab7-meaning-en: 0749c688
+      w19dcab7-meaning-fa: ba16de9a
+      w19dcab7-meaning-de: f98ca297
+      w19dcab7-word-en: "14705072"
+      w19dcab7-word-fa: 0796f202
+      w19dcab7-word-de: 7a01c4ee
+      w1oe4zg5-meaning-en: 82f80099
+      w1oe4zg5-meaning-fa: f6738373
+      w1oe4zg5-meaning-de: ad9ac382
+      w1oe4zg5-word-en: 84a68ef6
+      w1oe4zg5-word-fa: 8daa987c
+      w1oe4zg5-word-de: 26f89c78
+      w1cdt5rg-meaning-en: ada5b7db
+      w1cdt5rg-meaning-fa: "92147849"
+      w1cdt5rg-meaning-de: 4578eb3d
+      w1cdt5rg-word-en: "544134e5"
+      w1cdt5rg-word-fa: cff16bea
+      w1cdt5rg-word-de: c914d536
+      w1te6bke-meaning-en: 2c438521
+      w1te6bke-meaning-fa: cc6d836c
+      w1te6bke-meaning-de: d1f81e5e
+      w1te6bke-word-en: 9cb266ff
+      w1te6bke-word-fa: 781efc81
+      w1te6bke-word-de: 9fa3007d
+      w1hae549-meaning-en: c8a7d042
+      w1hae549-meaning-fa: 06d55c6a
+      w1hae549-meaning-de: fb061609
+      w1hae549-word-en: e9b0da92
+      w1hae549-word-fa: e7bdca4f
+      w1hae549-word-de: daa557af
+      w1svsk4n-meaning-en: e5a3c3bc
+      w1svsk4n-meaning-fa: 0cefd67b
+      w1svsk4n-meaning-de: bd6a3f60
+      w1svsk4n-word-en: 21f910fa
+      w1svsk4n-word-fa: 949df0b9
+      w1svsk4n-word-de: 887d61cb
+      w0l9wmy3-meaning-en: 6ce57dc1
+      w0l9wmy3-meaning-fa: a7f2dbec
+      w0l9wmy3-meaning-de: 7d80dcbb
+      w0l9wmy3-word-en: 22038d4e
+      w0l9wmy3-word-fa: 788b5137
+      w0l9wmy3-word-de: bab73cb8
+      w1jkt7jn-meaning-en: 4b50e33b
+      w1jkt7jn-meaning-fa: 947ff44f
+      w1jkt7jn-meaning-de: 0a6a3f65
+      w1jkt7jn-word-en: 6d6ddf80
+      w1jkt7jn-word-fa: 27aea919
+      w1jkt7jn-word-de: c625e2f8
+      w18uce7m-meaning-en: 73223b90
+      w18uce7m-meaning-fa: 008ce18a
+      w18uce7m-meaning-de: 615ba715
+      w18uce7m-word-en: c63e0a92
+      w18uce7m-word-fa: ed2f26f4
+      w18uce7m-word-de: aaaea9b5
+      w11gpg6v-meaning-en: 5626141c
+      w11gpg6v-meaning-fa: fd8226ac
+      w11gpg6v-meaning-de: 36bc0113
+      w11gpg6v-word-en: 38ba918c
+      w11gpg6v-word-fa: 803881b7
+      w11gpg6v-word-de: "49195e22"
+      w05j9c2k-meaning-en: 5195fb79
+      w05j9c2k-meaning-fa: "40535957"
+      w05j9c2k-meaning-de: 7457ea3f
+      w05j9c2k-word-en: 1b4e560a
+      w05j9c2k-word-fa: bf2649ca
+      w05j9c2k-word-de: da8dd1ee
+      w0vod9il-meaning-en: 9928fd22
+      w0vod9il-meaning-fa: 14d69844
+      w0vod9il-meaning-de: 667704f0
+      w0vod9il-word-en: 1c0f5cc7
+      w0vod9il-word-fa: a082deb5
+      w0vod9il-word-de: f1c10915
+      w11wtabp-meaning-en: 2c8c2a92
+      w11wtabp-meaning-fa: 2c297a6d
+      w11wtabp-meaning-de: d76abf9c
+      w11wtabp-word-en: 4948f866
+      w11wtabp-word-fa: "73488821"
+      w11wtabp-word-de: 806352fe
+      w1f3t370-meaning-en: 65cc9bfb
+      w1f3t370-meaning-fa: d61f0050
+      w1f3t370-meaning-de: 6cfddb03
+      w1f3t370-word-en: e56c69a0
+      w1f3t370-word-fa: 80b2ef10
+      w1f3t370-word-de: f5b9ee9c
+      w1m64znq-meaning-en: 27279c27
+      w1m64znq-meaning-fa: 0874357b
+      w1m64znq-meaning-de: 550be615
+      w1m64znq-word-en: 45fa4bb7
+      w1m64znq-word-fa: 926e6eae
+      w1m64znq-word-de: "568947e0"
+      w0u9b26c-meaning-en: 9c353cd4
+      w0u9b26c-meaning-fa: e4ba691e
+      w0u9b26c-meaning-de: dd99329f
+      w0u9b26c-word-en: b1644ad2
+      w0u9b26c-word-fa: 0f82d23a
+      w0u9b26c-word-de: 49ea1e31
+      w0s6flhh-meaning-en: 95ac7552
+      w0s6flhh-meaning-fa: 3620bd30
+      w0s6flhh-meaning-de: 1cb06e3c
+      w0s6flhh-word-en: f8ebdb92
+      w0s6flhh-word-fa: 86a9bb2e
+      w0s6flhh-word-de: 5049140a
+      w0zzjzg0-meaning-en: b0c17b3f
+      w0zzjzg0-meaning-fa: 7ea68c22
+      w0zzjzg0-meaning-de: 3f1d473d
+      w0zzjzg0-word-en: f8088194
+      w0zzjzg0-word-fa: 601e4beb
+      w0zzjzg0-word-de: c949ada6
+      w0z22esg-meaning-en: d785e2f0
+      w0z22esg-meaning-fa: fd5e8d4f
+      w0z22esg-meaning-de: a04add3f
+      w0z22esg-word-en: fdec1b05
+      w0z22esg-word-fa: c23b5b6e
+      w0z22esg-word-de: 73c5ec6c
+      w0o88y4v-meaning-en: 13dd1a25
+      w0o88y4v-meaning-fa: 0661a0f2
+      w0o88y4v-meaning-de: d27a7fda
+      w0o88y4v-word-en: 9afdfade
+      w0o88y4v-word-fa: b176f8ef
+      w0o88y4v-word-de: 5f84889d
+      w0b4gtre-meaning-en: ae2aa853
+      w0b4gtre-meaning-fa: 5d8f4b66
+      w0b4gtre-meaning-de: e5f1b160
+      w0b4gtre-word-en: 4d5203c2
+      w0b4gtre-word-fa: 1559d6c4
+      w0b4gtre-word-de: 1066565c
+      w1glbqrc-meaning-en: 6701f2bc
+      w1glbqrc-meaning-fa: "10512944"
+      w1glbqrc-meaning-de: "3e295075"
+      w1glbqrc-word-en: 0a636783
+      w1glbqrc-word-fa: "10601613"
+      w1glbqrc-word-de: 3a59a54a

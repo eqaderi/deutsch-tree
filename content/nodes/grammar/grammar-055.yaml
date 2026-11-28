@@ -4,10 +4,344 @@ kind: grammar
 level: B1
 chapter: b1-infinitive
 order: 4
-status: coming-soon
+status: published
 recogniseOnly: false
 prerequisites: [grammar-053, grammar-161]
 title:
   en: "*um … zu*"
   fa: "*um … zu*"
   de: "*um … zu*"
+
+explanations:
+  en:
+    rule: >
+      *Um … zu* (in order to) gives a purpose: what you do something for. A
+      comma comes first, *um* opens the group and *zu* + infinitive closes it:
+      *Wir sind nach Berlin gekommen, um zu arbeiten.* The group has no
+      subject of its own, so it is used when the subject of the main clause
+      also does the second action. With different subjects use
+      *damit*: *Ich rufe Anna an, damit sie mir hilft.* The purpose is already
+      in *um … zu*, so *wollen* and *möchten* are left out: *um ein Auto zu
+      kaufen*, not *um ein Auto kaufen zu wollen*. A separable verb takes *zu*
+      inside: *um einzukaufen*. The question is *Wozu?* (what for?), and the
+      answer can be the group alone: *Wozu brauchst du das? – Um Zeit zu
+      sparen.*
+  fa:
+    rule: >
+      *um … zu* (برای این‌که، تا) هدف را بیان می‌کند، یعنی این‌که کاری برای
+      چیست. اول ویرگول می‌آید، *um* گروه را آغاز می‌کند و *zu* و مصدر آن را
+      می‌بندند: *Wir sind nach Berlin gekommen, um zu arbeiten.* این گروه فاعل
+      جداگانه ندارد، پس وقتی به کار می‌رود که فاعل جملهٔ پایه کار دوم را هم
+      انجام دهد. اگر فاعل‌ها یکی نباشند، *damit* به کار می‌رود: *Ich rufe Anna an,
+      damit sie mir hilft.* معنای هدف در خود *um … zu* هست، پس *wollen* و
+      *möchten* نمی‌آیند: *um ein Auto zu kaufen*، نه *um ein Auto kaufen zu
+      wollen*. فعل جداشدنی *zu* را در میان می‌گیرد: *um einzukaufen*. واژهٔ
+      پرسشی آن *Wozu?* (برای چه؟) است و پاسخ می‌تواند تنها همین گروه باشد:
+      *Wozu brauchst du das? – Um Zeit zu sparen.*
+  de:
+    rule: >
+      *Um … zu* nennt ein Ziel: wozu man etwas macht. Zuerst steht ein Komma,
+      dann *um*, am Ende *zu* + Infinitiv: *Wir sind nach Berlin gekommen, um
+      zu arbeiten.* Der Teil hat kein eigenes Subjekt. Man benutzt ihn, wenn
+      das Subjekt vom Hauptsatz auch das Zweite macht. Bei verschiedenen Subjekten
+      nimmt man *damit*: *Ich rufe Anna an, damit sie mir hilft.* Das Ziel
+      steckt schon in *um … zu*. Darum fallen *wollen* und *möchten* weg: *um
+      ein Auto zu kaufen*, nicht *um ein Auto kaufen zu wollen*. Bei
+      trennbaren Verben steht *zu* in der Mitte: *um einzukaufen*. Die Frage
+      ist *Wozu?*. Die Antwort kann allein stehen: *Wozu brauchst du das? – Um
+      Zeit zu sparen.*
+
+table:
+  columns:
+    - { en: Main clause, fa: جملهٔ پایه, de: Hauptsatz }
+    - { en: Start, fa: آغاز گروه, de: Anfang }
+    - { en: Middle, fa: میانه, de: Mitte }
+    - { en: "End: *zu* + infinitive", fa: "پایان: *zu* و مصدر", de: "Ende: *zu* + Infinitiv" }
+  rows:
+    - ["Ich lerne Deutsch,", um, in Deutschland, zu studieren.]
+    - ["Sie fährt in die Stadt,", um, Schuhe, zu kaufen.]
+    - ["Wir stehen früh auf,", um, den Zug nicht, zu verpassen.]
+    - ["Er geht zum Supermarkt,", um, für das Wochenende, einzukaufen.]
+    - ["Ich mache einen Kurs,", um, besser kochen, zu können.]
+    - ["Wozu brauchst du das? –", Um, Zeit, zu sparen.]
+
+examples:
+  - de: Wir sind nach Berlin gekommen, um zu arbeiten.
+    en: We came to Berlin to work.
+    fa: برای کار به برلین آمده‌ایم.
+  - de: Ich lerne Deutsch, um in Deutschland zu studieren.
+    en: I'm learning German so that I can study in Germany.
+    fa: آلمانی یاد می‌گیرم تا در آلمان درس بخوانم.
+  - de: Wozu brauchst du das Auto? – Um meine Eltern zu besuchen.
+    en: What do you need the car for? – To visit my parents.
+    fa: ماشین را برای چه می‌خواهی؟ – برای این‌که به پدر و مادرم سر بزنم.
+  - de: Sie stehen früh auf, um den Zug nicht zu verpassen.
+    en: They get up early so as not to miss the train.
+    fa: زود بیدار می‌شوند تا از قطار جا نمانند.
+  - de: Ich gehe in die Stadt, um einzukaufen.
+    en: I'm going into town to do some shopping.
+    fa: برای خرید به شهر می‌روم.
+  - de: Um Geld zu sparen, fahre ich mit dem Fahrrad zur Arbeit.
+    en: To save money, I cycle to work.
+    fa: برای صرفه‌جویی، با دوچرخه سر کار می‌روم.
+  - de: Er macht einen Kurs, um besser kochen zu können.
+    en: He is taking a course to be able to cook better.
+    fa: در یک دوره شرکت می‌کند تا بتواند بهتر آشپزی کند.
+  - de: Ich rufe Anna an, damit sie mir hilft.
+    en: I'm calling Anna so that she helps me.
+    fa: به آنا زنگ می‌زنم تا به من کمک کند.
+
+mistakes:
+  - wrong: Ich lerne Deutsch, um in Deutschland arbeiten.
+    right: Ich lerne Deutsch, um in Deutschland zu arbeiten.
+    why:
+      en: "*Um* needs *zu* before the infinitive at the end: *zu arbeiten*."
+      fa: "*um* به *zu* پیش از مصدر پایان جمله نیاز دارد: *zu arbeiten*."
+      de: "Zu *um* gehört *zu* vor dem Infinitiv am Ende: *zu arbeiten*."
+  - wrong: Ich lerne Deutsch, um ich in Deutschland zu arbeiten.
+    right: Ich lerne Deutsch, um in Deutschland zu arbeiten.
+    why:
+      en: "The *um … zu* group has no subject: leave out *ich*."
+      fa: "گروه *um … zu* فاعل ندارد: *ich* نمی‌آید."
+      de: "Der Teil mit *um … zu* hat kein Subjekt. *Ich* fällt weg."
+  - wrong: Ich spare Geld, um ein Auto kaufen zu wollen.
+    right: Ich spare Geld, um ein Auto zu kaufen.
+    why:
+      en: "*Um … zu* already says what you want, so *wollen* is left out."
+      fa: "*um … zu* خودش خواستن را می‌رساند، پس *wollen* نمی‌آید."
+      de: "*Um … zu* sagt schon das Ziel. *Wollen* fällt weg."
+  - wrong: Ich gebe dir Geld, um du Brot zu kaufen.
+    right: Ich gebe dir Geld, damit du Brot kaufst.
+    why:
+      en: "I give, you buy: two different subjects, so *damit* with the verb at the end."
+      fa: "من می‌دهم و تو می‌خری؛ دو فاعل متفاوت‌اند، پس *damit* می‌آید و فعل در پایان جمله است."
+      de: "Ich gebe, du kaufst: zwei verschiedene Subjekte. Darum *damit*, das Verb am Ende."
+  - wrong: Ich gehe in die Stadt, um zu einkaufen.
+    right: Ich gehe in die Stadt, um einzukaufen.
+    why:
+      en: "*Einkaufen* is separable, so *zu* goes inside it: *einzukaufen*."
+      fa: "*einkaufen* فعل جداشدنی است، پس *zu* میان آن می‌آید: *einzukaufen*."
+      de: "*Einkaufen* ist trennbar. *Zu* steht in der Mitte: *einzukaufen*."
+
+questions:
+  - id: gap-1
+    type: gap-fill
+    prompt: Ich fahre zum Bahnhof, ___ meine Schwester abzuholen.
+    options: [damit, um]
+    answer: um
+    explanation:
+      en: "The group ends in *zu* + infinitive (*abzuholen*) and has no subject: *um*."
+      fa: "گروه با *zu* و مصدر (*abzuholen*) تمام می‌شود و فاعل ندارد: *um*."
+      de: "Am Ende steht *zu* + Infinitiv (*abzuholen*), es gibt kein Subjekt: *um*."
+  - id: gap-2
+    type: gap-fill
+    prompt: Ich erkläre es noch einmal, ___ du es verstehst.
+    options: [um, damit]
+    answer: damit
+    explanation:
+      en: "A new subject (*du*) and a conjugated verb at the end: *damit*."
+      fa: "فاعل تازه (*du*) و فعل صرف‌شده در پایان جمله: *damit*."
+      de: "Ein neues Subjekt (*du*) und ein konjugiertes Verb am Ende: *damit*."
+  - id: gap-3
+    type: gap-fill
+    prompt: Wir sparen, ___ im Sommer nach Italien zu fahren.
+    options: [um, damit]
+    answer: um
+    explanation:
+      en: "No subject and *zu fahren* at the end: *um … zu*."
+      fa: "بدون فاعل و با *zu fahren* در پایان: *um … zu*."
+      de: "Kein Subjekt und *zu fahren* am Ende: *um … zu*."
+  - id: gap-4
+    type: gap-fill
+    prompt: Mein Vater arbeitet viel, ___ wir studieren können.
+    options: [damit, um]
+    answer: damit
+    explanation:
+      en: "Father works, we study: two subjects, so *damit*."
+      fa: "پدر کار می‌کند و ما درس می‌خوانیم؛ دو فاعل‌اند، پس *damit*."
+      de: "Der Vater arbeitet, wir studieren: zwei Subjekte, also *damit*."
+  - id: gap-5
+    type: gap-fill
+    prompt: Ich gehe zur Bank, um Geld ___.
+    options: [abheben, zu abheben, abzuheben]
+    answer: abzuheben
+    explanation:
+      en: "*Abheben* is separable, so *zu* goes inside: *abzuheben*."
+      fa: "*abheben* فعل جداشدنی است، پس *zu* میان آن می‌آید: *abzuheben*."
+      de: "*Abheben* ist trennbar. *Zu* steht in der Mitte: *abzuheben*."
+  - id: choice-1
+    type: multiple-choice
+    prompt: Wozu lernst du Deutsch? – …
+    options: [Um ich in Wien zu studieren., Um in Wien zu studieren., Um in Wien studieren.]
+    answer: Um in Wien zu studieren.
+    explanation:
+      en: "The answer to *Wozu?* can be the *um … zu* group alone, without a subject and with *zu*."
+      fa: "پاسخ *Wozu?* می‌تواند تنها گروه *um … zu* باشد، بدون فاعل و با *zu*."
+      de: "Auf *Wozu?* kann der Teil mit *um … zu* allein stehen, ohne Subjekt und mit *zu*."
+  - id: choice-2
+    type: multiple-choice
+    prompt: Er macht einen Kurs, …
+    options: [um besser Englisch sprechen zu wollen., um er besser Englisch spricht., um besser Englisch zu sprechen.]
+    answer: um besser Englisch zu sprechen.
+    explanation:
+      en: "No subject in the group, and no *wollen*: *um besser Englisch zu sprechen*."
+      fa: "گروه فاعل ندارد و *wollen* هم نمی‌آید: *um besser Englisch zu sprechen*."
+      de: "Kein Subjekt und kein *wollen*: *um besser Englisch zu sprechen*."
+  - id: choice-3
+    type: multiple-choice
+    prompt: Ich stehe früh auf, …
+    options: [damit den Bus nicht zu verpassen., um den Bus nicht zu verpassen., um den Bus nicht verpassen.]
+    answer: um den Bus nicht zu verpassen.
+    explanation:
+      en: "*Um* opens the group and *zu verpassen* closes it. *Damit* would need a subject and a conjugated verb."
+      fa: "*um* گروه را آغاز می‌کند و *zu verpassen* آن را می‌بندد. *damit* فاعل و فعل صرف‌شده لازم دارد."
+      de: "*Um* steht am Anfang, *zu verpassen* am Ende. *Damit* braucht ein Subjekt und ein konjugiertes Verb."
+  - id: true-1
+    type: true-false
+    prompt: Ich gehe in die Bibliothek, um zu lernen.
+    answer: true
+    explanation:
+      en: "Same subject, *um* at the start, *zu lernen* at the end. The sentence is correct."
+      fa: "فاعل یکی است، *um* در آغاز و *zu lernen* در پایان گروه. جمله درست است."
+      de: "Dasselbe Subjekt, *um* am Anfang, *zu lernen* am Ende. Der Satz ist richtig."
+  - id: true-2
+    type: true-false
+    prompt: Sie ruft ihre Mutter an, um sie zum Essen einzuladen.
+    answer: true
+    explanation:
+      en: "*Einladen* is separable: *einzuladen*. The sentence is correct."
+      fa: "*einladen* فعل جداشدنی است: *einzuladen*. جمله درست است."
+      de: "*Einladen* ist trennbar: *einzuladen*. Der Satz ist richtig."
+  - id: true-3
+    type: true-false
+    prompt: Ich mache das Fenster auf, um frische Luft ins Zimmer kommt.
+    answer: false
+    explanation:
+      en: "The air comes in: a new subject, so *damit frische Luft ins Zimmer kommt*."
+      fa: "هوا وارد می‌شود؛ فاعل تازه‌ای است، پس *damit frische Luft ins Zimmer kommt*."
+      de: "Die Luft kommt: ein neues Subjekt. Darum *damit frische Luft ins Zimmer kommt*."
+  - id: true-4
+    type: true-false
+    prompt: Er trainiert jeden Tag, um fit zu bleiben.
+    answer: true
+    explanation:
+      en: "Same subject, *um … zu bleiben*. The sentence is correct."
+      fa: "فاعل یکی است: *um … zu bleiben*. جمله درست است."
+      de: "Dasselbe Subjekt: *um … zu bleiben*. Der Satz ist richtig."
+  - id: true-5
+    type: true-false
+    prompt: Wir fahren nach Hamburg, um dort zu einkaufen.
+    answer: false
+    explanation:
+      en: "*Einkaufen* is separable: *um dort einzukaufen*."
+      fa: "*einkaufen* فعل جداشدنی است: *um dort einzukaufen*."
+      de: "*Einkaufen* ist trennbar: *um dort einzukaufen*."
+  - id: true-6
+    type: true-false
+    prompt: Ich spare Geld, um mir ein Fahrrad kaufen zu möchten.
+    answer: false
+    explanation:
+      en: "*Möchten* is left out: *um mir ein Fahrrad zu kaufen*."
+      fa: "*möchten* نمی‌آید: *um mir ein Fahrrad zu kaufen*."
+      de: "*Möchten* fällt weg: *um mir ein Fahrrad zu kaufen*."
+  - id: typed-gap-1
+    type: typed-gap-fill
+    prompt: Ich lerne Deutsch, um in Deutschland ___ (arbeiten).
+    answers: [zu arbeiten]
+    explanation:
+      en: "*Um* … *zu* + infinitive: *zu arbeiten*."
+      fa: "*um* … *zu* و مصدر: *zu arbeiten*."
+      de: "*Um* … *zu* + Infinitiv: *zu arbeiten*."
+  - id: typed-gap-2
+    type: typed-gap-fill
+    prompt: Sie geht zum Supermarkt, um Milch ___ (kaufen).
+    answers: [zu kaufen]
+    explanation:
+      en: "*Um* … *zu* + infinitive: *zu kaufen*."
+      fa: "*um* … *zu* و مصدر: *zu kaufen*."
+      de: "*Um* … *zu* + Infinitiv: *zu kaufen*."
+  - id: typed-gap-3
+    type: typed-gap-fill
+    prompt: Ich rufe im Hotel an, um ein Zimmer ___ (reservieren).
+    answers: [zu reservieren]
+    explanation:
+      en: "*Um* … *zu* + infinitive: *zu reservieren*."
+      fa: "*um* … *zu* و مصدر: *zu reservieren*."
+      de: "*Um* … *zu* + Infinitiv: *zu reservieren*."
+  - id: typed-gap-4
+    type: typed-gap-fill
+    prompt: Er fährt in die Stadt, um ___ (einkaufen).
+    answers: [einzukaufen]
+    explanation:
+      en: "*Einkaufen* is separable, so *zu* goes inside: *einzukaufen*."
+      fa: "*einkaufen* فعل جداشدنی است، پس *zu* میان آن می‌آید: *einzukaufen*."
+      de: "*Einkaufen* ist trennbar. *Zu* steht in der Mitte: *einzukaufen*."
+  - id: typed-gap-5
+    type: typed-gap-fill
+    prompt: Wozu brauchst du das Wörterbuch? – ___ neue Wörter zu lernen.
+    answers: [Um]
+    explanation:
+      en: "A purpose with *zu* + infinitive at the end starts with *um*: *Um neue Wörter zu lernen.*"
+      fa: "گروه هدف که با *zu* و مصدر تمام می‌شود با *um* آغاز می‌شود: *Um neue Wörter zu lernen.*"
+      de: "Ein Ziel mit *zu* + Infinitiv am Ende beginnt mit *um*: *Um neue Wörter zu lernen.*"
+  - id: error-1
+    type: find-error
+    prompt: Ich spare Geld, um ein neues Handy kaufen.
+    answer: kaufen
+    explanation:
+      en: "After *um* the infinitive at the end needs *zu*: *zu kaufen*."
+      fa: "پس از *um* مصدر پایان جمله *zu* لازم دارد: *zu kaufen*."
+      de: "Nach *um* braucht der Infinitiv am Ende *zu*: *zu kaufen*."
+  - id: error-2
+    type: find-error
+    prompt: Ich gebe dir meine Nummer, um du mich anrufen kannst.
+    answer: um
+    explanation:
+      en: "A new subject (*du*) and a conjugated verb at the end need *damit*: *damit du mich anrufen kannst*."
+      fa: "فاعل تازه (*du*) و فعل صرف‌شده در پایان جمله *damit* می‌خواهند: *damit du mich anrufen kannst*."
+      de: "Ein neues Subjekt (*du*) und ein konjugiertes Verb am Ende brauchen *damit*: *damit du mich anrufen kannst*."
+  - id: order-1
+    type: word-order
+    answers:
+      - ["ich fahre in die Stadt,", um, neue Schuhe, zu kaufen]
+    explanation:
+      en: "*Um* opens the group, the object follows, and *zu kaufen* closes it."
+      fa: "*um* گروه را آغاز می‌کند، سپس مفعول می‌آید و *zu kaufen* گروه را می‌بندد."
+      de: "*Um* steht am Anfang, dann das Objekt, am Ende *zu kaufen*."
+  - id: order-2
+    type: word-order
+    answers:
+      - ["wir lernen viel,", um, die Prüfung, zu bestehen]
+    explanation:
+      en: "*Um* opens the group, the object follows, and *zu bestehen* closes it."
+      fa: "*um* گروه را آغاز می‌کند، سپس مفعول می‌آید و *zu bestehen* گروه را می‌بندد."
+      de: "*Um* steht am Anfang, dann das Objekt, am Ende *zu bestehen*."
+
+review:
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: ac4170e3
+      gap-2: e32b1085
+      gap-3: 39f912d1
+      gap-4: c431e5b0
+      gap-5: "70820117"
+      choice-1: 360dc64d
+      choice-2: 66b650e2
+      choice-3: c83658e6
+      true-1: c8c87a3b
+      true-2: "79543132"
+      true-3: 89c44666
+      true-4: 0a98ffed
+      true-5: 5d7a82b1
+      true-6: 5ad43b78
+      typed-gap-1: d0707504
+      typed-gap-2: e58c9c56
+      typed-gap-3: 68951cc9
+      typed-gap-4: 9f567123
+      typed-gap-5: 865656ff
+      error-1: c5fac34f
+      error-2: e8207670
+      order-1: 80d6d90d
+      order-2: fa4fa5fb

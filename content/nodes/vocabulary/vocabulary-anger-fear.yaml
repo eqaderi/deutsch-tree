@@ -1,37 +1,505 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-anger-fear
 kind: vocabulary
 level: B1
 chapter: b1-words-people-feelings
 order: 6
-status: coming-soon
+status: published
 title:
   en: "Anger, fear and worry"
   fa: "خشم، ترس و نگرانی"
   de: "Ärger, Angst und Sorgen"
+attemptSize: 15
 words:
   - word: Ärger
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: annoyance; trouble (problems)
+      fa: دلخوری؛ دردسر
+    definition: das Gefühl, wenn man böse ist, weil etwas schlecht gelaufen ist; oder Probleme
+    example:
+      de: Mit dem neuen Auto hatten wir nur Ärger.
+      en: We've had nothing but trouble with the new car.
+      fa: با ماشین تازه فقط دردسر داشتیم.
+
   - word: ärgerlich
+    class: adjective
+    level: B1
+    meaning:
+      en: annoying (a situation)
+      fa: آزاردهنده، اعصاب‌خردکن
+    definition: so, dass es einen böse macht
+    example:
+      de: Es ist ärgerlich, dass der Zug schon wieder Verspätung hat.
+      en: It's annoying that the train is late again.
+      fa: اعصاب‌خردکن است که قطار باز هم تأخیر دارد.
+    alsoAccepted: [lästig]
+    tooCloseTo: [wütend]
+
+  # The scope list gives no "sich": the node teaches "sich aufregen", to get worked up.
   - word: aufregen
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to get worked up, to get upset (about something)
+      fa: حرص خوردن، از کوره در رفتن
+    definition: sehr nervös oder böse über etwas werden
+    example:
+      de: Mein Vater regt sich über jede Kleinigkeit auf.
+      en: My father gets worked up about every little thing.
+      fa: پدرم سر هر چیز کوچکی حرص می‌خورد.
+    alsoAccepted: [sich ärgern]
+
   - word: wütend
+    class: adjective
+    level: B1
+    meaning:
+      en: furious, angry
+      fa: خشمگین، عصبانی
+    definition: sehr, sehr böse auf eine Person oder eine Sache
+    example:
+      de: Als er die Rechnung sah, wurde er wütend.
+      en: When he saw the bill, he became furious.
+      fa: وقتی صورت‌حساب را دید، عصبانی شد.
+    alsoAccepted: [zornig, sauer, böse]
+
   - word: Sorge
+    class: noun
+    article: die
+    plural: Sorgen
+    level: B1
+    meaning:
+      en: worry, concern
+      fa: نگرانی
+    definition: das unruhige Gefühl, wenn man an ein Problem oder an eine Person denkt, der es schlecht gehen könnte
+    example:
+      de: Mach dir keine Sorgen, ich komme bald zurück.
+      en: Don't worry, I'll be back soon.
+      fa: نگران نباش، زود برمی‌گردم.
+    alsoAccepted: [die Besorgnis]
+
+  # The scope list gives no "sich": the node teaches "sich sorgen", to worry about someone.
   - word: sorgen
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to worry (about someone)
+      fa: نگران (کسی) بودن
+    definition: Angst haben, dass einer Person etwas Schlimmes passiert
+    example:
+      de: Die Eltern sorgen sich um ihren kranken Sohn.
+      en: The parents are worried about their sick son.
+      fa: پدر و مادر نگران پسر بیمارشان هستند.
+    alsoAccepted: [sich Sorgen machen]
+    tooCloseTo: [fürchten]
+
+  # The scope list gives "(sich)": the node teaches "sich fürchten", to be afraid; "fürchten" is accepted too.
   - word: fürchten
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to be afraid (of something)
+      fa: ترسیدن (از چیزی)
+    definition: Angst vor einer Person oder einer Sache haben
+    example:
+      de: Meine Tochter fürchtet sich vor großen Hunden.
+      en: My daughter is afraid of big dogs.
+      fa: دخترم از سگ‌های بزرگ می‌ترسد.
+    alsoAccepted: [fürchten, Angst haben, sich ängstigen]
+    tooCloseTo: [sorgen, erschrecken]
+
   - word: ängstlich
+    class: adjective
+    level: B1
+    meaning:
+      en: timid, easily frightened
+      fa: ترسو، زودترس
+    definition: so, dass man schnell Angst bekommt
+    example:
+      de: Unser Hund ist sehr ängstlich und versteckt sich bei Gewitter.
+      en: Our dog is very timid and hides when there's a thunderstorm.
+      fa: سگمان خیلی ترسوست و موقع رعد و برق پنهان می‌شود.
+    alsoAccepted: [furchtsam, schreckhaft]
+
+  # The node teaches "erschrecken" (erschrak, ist erschrocken), to get a fright.
   - word: erschrecken
+    class: verb
+    level: B1
+    meaning:
+      en: to get a fright, to be startled
+      fa: جا خوردن، یکه خوردن
+    definition: plötzlich Angst bekommen, zum Beispiel bei einem lauten Geräusch
+    example:
+      de: Ich bin erschrocken, als plötzlich das Telefon klingelte.
+      en: I got a fright when the phone suddenly rang.
+      fa: وقتی تلفن ناگهان زنگ زد، جا خوردم.
+    alsoAccepted: [sich erschrecken]
+    tooCloseTo: [fürchten]
+
   - word: Schreck
+    class: noun
+    article: der
+    plural: Schrecke
+    level: B1
+    meaning:
+      en: fright, scare (a sudden fear)
+      fa: ترس ناگهانی، وحشت
+    definition: eine plötzliche, kurze Angst
+    example:
+      de: Du hast mir einen großen Schreck eingejagt!
+      en: You gave me a real fright!
+      fa: حسابی مرا ترساندی!
+    alsoAccepted: [der Schrecken]
+
   - word: Enttäuschung
+    class: noun
+    article: die
+    plural: Enttäuschungen
+    level: B1
+    meaning:
+      en: disappointment
+      fa: سرخوردگی، ناامیدی
+    definition: das traurige Gefühl, wenn etwas nicht so gut ist, wie man gehofft hat
+    example:
+      de: Das Ergebnis war eine große Enttäuschung für die Mannschaft.
+      en: The result was a big disappointment for the team.
+      fa: نتیجه برای تیم مایهٔ سرخوردگی بزرگی بود.
+
   - word: enttäuschen
+    class: verb
+    level: B1
+    meaning:
+      en: to disappoint
+      fa: ناامید کردن، سرخورده کردن
+    definition: nicht so gut sein, wie eine andere Person gehofft hat
+    example:
+      de: Der Film hat mich enttäuscht.
+      en: The film disappointed me.
+      fa: فیلم ناامیدم کرد.
+
   - word: Langeweile
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: boredom
+      fa: کسالت، بی‌حوصلگی
+    definition: das Gefühl, wenn man nichts zu tun hat und die Zeit nicht vergeht
+    example:
+      de: Aus Langeweile hat er den ganzen Tag am Handy gespielt.
+      en: Out of boredom he played on his phone all day.
+      fa: از سر بی‌حوصلگی تمام روز با گوشی‌اش بازی کرد.
+
+  # The scope list gives "sich": the node teaches "sich langweilen", to be bored.
   - word: langweilen
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to be bored
+      fa: حوصلهٔ (کسی) سر رفتن
+    definition: nichts Interessantes zu tun haben und keinen Spaß haben
+    example:
+      de: Im Wartezimmer habe ich mich zwei Stunden gelangweilt.
+      en: I was bored for two hours in the waiting room.
+      fa: در اتاق انتظار دو ساعت حوصله‌ام سر رفت.
+
   - word: Pech
+    class: noun
+    article: das
+    number: singular-only
+    level: B1
+    meaning:
+      en: bad luck
+      fa: بدشانسی
+    definition: wenn man zufällig kein Glück hat, zum Beispiel wenn der Bus gerade weggefahren ist
+    example:
+      de: So ein Pech, der Bus ist gerade weggefahren!
+      en: What bad luck, the bus has just left!
+      fa: چه بدشانسی‌ای، اتوبوس همین الان رفت!
+
   - word: leiden
+    class: verb
+    level: B1
+    meaning:
+      en: to suffer
+      fa: رنج بردن
+    definition: Schmerzen haben oder sich lange sehr schlecht fühlen
+    example:
+      de: Sie leidet sehr unter der Trennung.
+      en: She is suffering a lot from the break-up.
+      fa: او از این جدایی خیلی رنج می‌برد.
+    tooCloseTo: [klagen]
+
   - word: klagen
+    class: verb
+    level: B1
+    meaning:
+      en: to moan, to lament (about pain or problems)
+      fa: نالیدن، شکوه کردن
+    definition: oft und traurig sagen, dass man Schmerzen oder Probleme hat
+    example:
+      de: Mein Opa klagt oft über Rückenschmerzen.
+      en: My grandpa often complains about back pain.
+      fa: پدربزرگم اغلب از کمردرد می‌نالد.
+    alsoAccepted: [jammern, sich beklagen]
+    tooCloseTo: [leiden]
+
   - word: hassen
+    class: verb
+    level: B1
+    meaning:
+      en: to hate
+      fa: متنفر بودن
+    definition: eine Person oder eine Sache überhaupt nicht mögen, mit einem sehr starken Gefühl
+    example:
+      de: Ich hasse es, früh aufzustehen.
+      en: I hate getting up early.
+      fa: از صبح زود بیدار شدن متنفرم.
+    alsoAccepted: [verabscheuen]
+
   - word: Träne
+    class: noun
+    article: die
+    plural: Tränen
+    level: B1
+    meaning:
+      en: tear (from the eye)
+      fa: اشک
+    definition: ein Tropfen Wasser, der aus dem Auge kommt, wenn man weint
+    example:
+      de: Beim Abschied hatte sie Tränen in den Augen.
+      en: When they said goodbye she had tears in her eyes.
+      fa: هنگام خداحافظی اشک در چشمانش حلقه زده بود.
+
   - word: schreien
+    class: verb
+    level: B1
+    meaning:
+      en: to scream, to shout
+      fa: فریاد زدن، جیغ کشیدن
+    definition: sehr laut rufen, zum Beispiel aus Angst oder aus Wut
+    example:
+      de: Das Kind schrie, als es die Spinne sah.
+      en: The child screamed when it saw the spider.
+      fa: بچه وقتی عنکبوت را دید، جیغ کشید.
+    alsoAccepted: [brüllen, kreischen]
+
   - word: peinlich
+    class: adjective
+    level: B1
+    meaning:
+      en: embarrassing
+      fa: خجالت‌آور
+    definition: so, dass man sich schämt und vielleicht rot wird
+    example:
+      de: Es war mir peinlich, dass ich ihren Namen vergessen hatte.
+      en: I was embarrassed that I had forgotten her name.
+      fa: خجالت کشیدم که اسمش را فراموش کرده بودم.
+    alsoAccepted: [beschämend]
+
   - word: unheimlich
+    class: adjective
+    level: B1
+    meaning:
+      en: eerie, creepy
+      fa: وهم‌انگیز، دلهره‌آور (مثلاً جایی تاریک)
+    definition: so, dass man ein bisschen Angst bekommt, zum Beispiel nachts im Wald
+    example:
+      de: Nachts ist der Park ziemlich unheimlich.
+      en: At night the park is quite creepy.
+      fa: پارک شب‌ها نسبتاً وهم‌انگیز است.
+    alsoAccepted: [gruselig, schaurig]
+
   - word: Nerv
+    class: noun
+    article: der
+    plural: Nerven
+    level: B1
+    meaning:
+      en: nerve (in the body); nerves
+      fa: عصب، اعصاب
+    definition: eine dünne Verbindung im Körper, die Gefühle und Schmerzen zum Kopf bringt
+    example:
+      de: Der Lärm geht mir auf die Nerven.
+      en: The noise gets on my nerves.
+      fa: سروصدا اعصابم را خرد می‌کند.
+    alsoAccepted: [die Nerven]
+
   - word: Druck
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: pressure (to do something fast or well)
+      fa: فشار (برای انجام کاری، مثلاً پیش از امتحان)
+    definition: das Gefühl, dass man etwas schnell oder sehr gut machen muss
+    example:
+      de: Vor der Prüfung stehe ich unter großem Druck.
+      en: Before the exam I'm under a lot of pressure.
+      fa: پیش از امتحان زیر فشار زیادی هستم.
+
+review:
+  - reviewer: "independent AI agents (three fresh Claude Opus 5.5 subagents, review
+      sheet only: all 144 questions, then the 7 and the 27 changed after the
+      earlier answers; not people)"
+    date: 2026-11-28
+    questions:
+      w13bgszi-meaning-en: 07e602c0
+      w13bgszi-meaning-fa: 6b6bbd01
+      w13bgszi-meaning-de: 25a0f408
+      w13bgszi-word-en: 1e557a9c
+      w13bgszi-word-fa: de44a973
+      w13bgszi-word-de: 4b448128
+      w0w1iwda-meaning-en: 3e2ba496
+      w0w1iwda-meaning-fa: 9df492d1
+      w0w1iwda-meaning-de: 75f9b9ca
+      w1phvc9h-meaning-en: "91443432"
+      w1phvc9h-meaning-fa: 36e551c0
+      w1phvc9h-meaning-de: a00610e0
+      w1phvc9h-word-en: ce2d82c0
+      w1phvc9h-word-fa: c8491228
+      w1phvc9h-word-de: 83f1c41a
+      w10z04a8-meaning-en: 17a5b9dc
+      w10z04a8-meaning-fa: f4fe7f58
+      w10z04a8-meaning-de: 2feacefa
+      w10z04a8-word-en: 5bbdec05
+      w10z04a8-word-fa: 2fda5614
+      w10z04a8-word-de: 0e62cd52
+      w09n8t53-meaning-en: 3d0fd876
+      w09n8t53-meaning-fa: 7427805c
+      w09n8t53-meaning-de: 990be1f8
+      w09n8t53-word-en: 5042f93f
+      w09n8t53-word-fa: 3a1c4b31
+      w09n8t53-word-de: 74bb5a0d
+      w0rtg5fu-meaning-en: b384e0a0
+      w0rtg5fu-meaning-fa: 7a896cbb
+      w0rtg5fu-meaning-de: da16a4e3
+      w0rtg5fu-word-en: a449486e
+      w0rtg5fu-word-fa: 7a689e1b
+      w0rtg5fu-word-de: 237fc7b9
+      w0jf1xr6-meaning-en: "48156936"
+      w0jf1xr6-meaning-fa: a5f7c777
+      w0jf1xr6-meaning-de: ab4156c5
+      w0jf1xr6-word-en: 5976fb5b
+      w0jf1xr6-word-fa: 112679fc
+      w0jf1xr6-word-de: "12147191"
+      w1t5smvk-meaning-en: 92b3e96f
+      w1t5smvk-meaning-fa: fc5908da
+      w1t5smvk-meaning-de: 039e7db7
+      w1t5smvk-word-en: "07359768"
+      w1t5smvk-word-fa: 6ca8924c
+      w1t5smvk-word-de: ff04e669
+      w1e377fo-meaning-en: 9690404b
+      w1e377fo-meaning-fa: 43df529c
+      w1e377fo-meaning-de: 784bc6f6
+      w135kp1r-meaning-en: 5a978742
+      w135kp1r-meaning-fa: 3577439b
+      w135kp1r-meaning-de: e907991c
+      w135kp1r-word-en: f35802bf
+      w135kp1r-word-fa: a84fccb7
+      w135kp1r-word-de: 7d12b141
+      w0ipwn2h-meaning-en: 24e4d986
+      w0ipwn2h-meaning-fa: 566d3259
+      w0ipwn2h-meaning-de: ef33e1ec
+      w0ipwn2h-word-en: c18eee7f
+      w0ipwn2h-word-fa: b7d94ee9
+      w0ipwn2h-word-de: 5ff4fe81
+      w1tbd212-meaning-en: e13507ce
+      w1tbd212-meaning-fa: 94d5137d
+      w1tbd212-meaning-de: d0a68ef3
+      w1tbd212-word-en: 8775eebe
+      w1tbd212-word-fa: 95d7867f
+      w1tbd212-word-de: 731372bd
+      w0l2uso5-meaning-en: 0f7f14dc
+      w0l2uso5-meaning-fa: 7db772d8
+      w0l2uso5-meaning-de: 7d566a1b
+      w0l2uso5-word-en: bc419bf0
+      w0l2uso5-word-fa: 8e7f0836
+      w0l2uso5-word-de: a3a3fbce
+      w0vybjcr-meaning-en: "69364816"
+      w0vybjcr-meaning-fa: a363609e
+      w0vybjcr-meaning-de: d1128257
+      w0vybjcr-word-en: 454648bc
+      w0vybjcr-word-fa: c1290dad
+      w0vybjcr-word-de: 17ba170a
+      w0u547oh-meaning-en: 246df36c
+      w0u547oh-meaning-fa: 4f7e2e6f
+      w0u547oh-meaning-de: 2a8b9407
+      w0u547oh-word-en: 1e787ef4
+      w0u547oh-word-fa: "44052501"
+      w0u547oh-word-de: a48968cd
+      w0o2yxh7-meaning-en: e495013f
+      w0o2yxh7-meaning-fa: 1de4390f
+      w0o2yxh7-meaning-de: 1c3dbd42
+      w0o2yxh7-word-en: 3bcf58ef
+      w0o2yxh7-word-fa: d07152b9
+      w0o2yxh7-word-de: 8a652950
+      w176kx72-meaning-en: ff112a24
+      w176kx72-meaning-fa: 8bd85485
+      w176kx72-meaning-de: 4d0b0296
+      w176kx72-word-en: 7bdffb69
+      w176kx72-word-fa: 7d35f4d6
+      w176kx72-word-de: a91f20f8
+      w1t1icw9-meaning-en: 7e4b6737
+      w1t1icw9-meaning-fa: a9f81777
+      w1t1icw9-meaning-de: af901f2a
+      w1t1icw9-word-en: 66f607ab
+      w1t1icw9-word-fa: 3c44097f
+      w1t1icw9-word-de: 74d2cc39
+      w07lrl16-meaning-en: caa858e5
+      w07lrl16-meaning-fa: 8b2432fb
+      w07lrl16-meaning-de: 391e2a55
+      w07lrl16-word-en: ab288cc4
+      w07lrl16-word-fa: 4bce75c7
+      w07lrl16-word-de: 59b6fbc0
+      w0lm6ixr-meaning-en: 8086db29
+      w0lm6ixr-meaning-fa: 04a32f62
+      w0lm6ixr-meaning-de: f44634b2
+      w0lm6ixr-word-en: 9f841841
+      w0lm6ixr-word-fa: ca6abdd9
+      w0lm6ixr-word-de: 8518d2be
+      w0bfgzp0-meaning-en: c1df1827
+      w0bfgzp0-meaning-fa: "69382582"
+      w0bfgzp0-meaning-de: 5000743f
+      w0bfgzp0-word-en: ad7f0a09
+      w0bfgzp0-word-fa: ae4092d1
+      w0bfgzp0-word-de: e95aac7f
+      w02ptcrj-meaning-en: 1926d7bf
+      w02ptcrj-meaning-fa: ccbcd816
+      w02ptcrj-meaning-de: d2176715
+      w02ptcrj-word-en: 4f2c258e
+      w02ptcrj-word-fa: 70cda70f
+      w02ptcrj-word-de: fde67f3c
+      w19k3d6d-meaning-en: babe7673
+      w19k3d6d-meaning-fa: fefd6d8f
+      w19k3d6d-meaning-de: c1b13f1f
+      w19k3d6d-word-en: 194c04cf
+      w19k3d6d-word-fa: f86028bb
+      w19k3d6d-word-de: 6d1442d4
+      w1yot9bx-meaning-en: b94c6ad3
+      w1yot9bx-meaning-fa: 8224c172
+      w1yot9bx-meaning-de: 7290dc0c
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; the 9 questions changed by the alsoAccepted audit, then 9 disputed
+      ones, the second told the course's accepted-answer rule)
+    date: 2026-11-28
+    questions:
+      w0w1iwda-word-en: 670c5e4d
+      w0w1iwda-word-fa: f311e0fc
+      w0w1iwda-word-de: f7ff819a
+      w1e377fo-word-en: 0911166b
+      w1e377fo-word-fa: 8630fad0
+      w1e377fo-word-de: 5e2d8a6e
+      w1yot9bx-word-en: 494d471b
+      w1yot9bx-word-fa: b0674445
+      w1yot9bx-word-de: 6a69c09d

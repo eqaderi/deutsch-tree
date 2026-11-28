@@ -1,36 +1,481 @@
 # Vocabulary theme of A1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-body-health
 kind: vocabulary
 level: A1
 chapter: a1-words-daily-life
 order: 4
-status: coming-soon
+status: published
 title:
   en: "Body and health"
   fa: "بدن و سلامت"
   de: "Körper und Gesundheit"
+attemptSize: 15
 words:
   - word: Kopf
+    class: noun
+    article: der
+    plural: Köpfe
+    level: A1
+    meaning:
+      en: head
+      fa: سر
+    definition: der oberste Teil vom Körper, mit den Augen, dem Mund und den Haaren
+    example:
+      de: Der Kopf tut mir weh.
+      en: My head hurts.
+      fa: سرم درد می‌کند.
+
   - word: Auge
+    class: noun
+    article: das
+    plural: Augen
+    level: A1
+    meaning:
+      en: eye
+      fa: چشم
+    definition: der Teil vom Kopf, mit dem man sieht
+    example:
+      de: Sie hat blaue Augen.
+      en: She has blue eyes.
+      fa: چشم‌هایش آبی است.
+
   - word: Mund
+    class: noun
+    article: der
+    plural: Münder
+    level: A1
+    meaning:
+      en: mouth
+      fa: دهان
+    definition: damit isst und spricht man
+    example:
+      de: Mach bitte den Mund auf.
+      en: Open your mouth, please.
+      fa: لطفاً دهانت را باز کن.
+
   - word: Haar
+    class: noun
+    article: das
+    plural: Haare
+    level: A1
+    meaning:
+      en: hair
+      fa: مو
+    definition: es wächst auf dem Kopf; man kann es schneiden und kämmen
+    example:
+      de: Er hat kurze, schwarze Haare.
+      en: He has short black hair.
+      fa: موهایش کوتاه و مشکی است.
+    alsoAccepted: [die Haare]
+
   - word: Hand
+    class: noun
+    article: die
+    plural: Hände
+    level: A1
+    meaning:
+      en: hand
+      fa: دست (از مچ تا سر انگشتان)
+    definition: der Teil am Ende vom Arm, mit fünf Fingern
+    example:
+      de: Wasch dir bitte die Hände.
+      en: Please wash your hands.
+      fa: لطفاً دست‌هایت را بشوی.
+
   - word: Arm
+    class: noun
+    article: der
+    plural: Arme
+    level: A1
+    meaning:
+      en: arm
+      fa: بازو (از شانه تا مچ)
+    definition: der Teil vom Körper zwischen der Schulter und der Hand
+    example:
+      de: Er hat sich den Arm gebrochen.
+      en: He has broken his arm.
+      fa: بازویش شکسته است.
+
+  # Persian says «پا» for both; the meanings say which part is meant.
   - word: Bein
+    class: noun
+    article: das
+    plural: Beine
+    level: A1
+    meaning:
+      en: leg
+      fa: پا (از ران تا مچ)
+    definition: damit geht und steht man; es ist zwischen dem Bauch und dem Fuß
+    example:
+      de: Nach dem Wandern tun mir die Beine weh.
+      en: My legs hurt after hiking.
+      fa: بعد از کوه‌پیمایی پاهایم درد می‌کند.
+
   - word: Fuß
+    class: noun
+    article: der
+    plural: Füße
+    level: A1
+    meaning:
+      en: foot
+      fa: پا (از مچ به پایین)، کف پا
+    definition: der unterste Teil vom Bein, auf dem man steht
+    example:
+      de: Mein Fuß ist kalt.
+      en: My foot is cold.
+      fa: پایم سرد است.
+
   - word: Bauch
+    class: noun
+    article: der
+    plural: Bäuche
+    level: A1
+    meaning:
+      en: belly, stomach
+      fa: شکم
+    definition: der vordere Teil vom Körper zwischen der Brust und den Beinen
+    example:
+      de: Mir tut der Bauch weh.
+      en: My stomach hurts.
+      fa: شکمم درد می‌کند.
+
   - word: krank
+    class: adjective
+    level: A1
+    meaning:
+      en: ill, sick
+      fa: بیمار، مریض
+    definition: nicht gesund
+    example:
+      de: Ich bin krank und bleibe heute zu Hause.
+      en: I'm ill and am staying at home today.
+      fa: بیمارم و امروز در خانه می‌مانم.
+
   - word: Fieber
+    class: noun
+    article: das
+    number: singular-only
+    level: A1
+    meaning:
+      en: fever, (high) temperature
+      fa: تب
+    definition: der Körper ist zu warm, weil man krank ist
+    example:
+      de: Das Kind hat hohes Fieber.
+      en: The child has a high temperature.
+      fa: بچه تب بالایی دارد.
+
   - word: wehtun
+    class: verb
+    level: A1
+    meaning:
+      en: to hurt, to ache
+      fa: درد کردن
+    definition: Schmerzen machen
+    example:
+      de: Wo tut es weh?
+      en: Where does it hurt?
+      fa: کجایت درد می‌کند؟
+    alsoAccepted: [weh tun, schmerzen]
+
   - word: müde
+    class: adjective
+    level: A1
+    meaning:
+      en: tired
+      fa: خسته
+    definition: so, dass man schlafen möchte
+    example:
+      de: Nach der Arbeit bin ich immer sehr müde.
+      en: I'm always very tired after work.
+      fa: بعد از کار همیشه خیلی خسته‌ام.
+
+  # "Arzt" is the doctor; "Doktor" is the title, and what people often call the doctor.
+  # Neither is offered as a wrong meaning of the other.
   - word: Arzt
+    class: noun
+    article: der
+    plural: Ärzte
+    level: A1
+    meaning:
+      en: doctor, physician
+      fa: پزشک
+    definition: eine Person, die Medizin studiert hat und kranken Menschen hilft
+    example:
+      de: Du hast Fieber, geh bitte zum Arzt.
+      en: You have a temperature; please go to the doctor.
+      fa: تب داری، لطفاً پیش پزشک برو.
+    alsoAccepted: [die Ärztin, der Doktor, die Doktorin, der Mediziner, die Medizinerin]
+    tooCloseTo: [Doktor]
+
   - word: Doktor
+    class: noun
+    article: der
+    plural: Doktoren
+    level: A1
+    meaning:
+      en: Doctor (the title, also a word for the doctor)
+      fa: دکتر (عنوان)
+    definition: ein Titel nach einer langen Arbeit an der Universität; so sagt man auch oft zum Arzt
+    example:
+      de: Herr Doktor, ich habe Kopfschmerzen.
+      en: Doctor, I have a headache.
+      fa: آقای دکتر، سرم درد می‌کند.
+    alsoAccepted: [die Doktorin, der Arzt, die Ärztin]
+    tooCloseTo: [Arzt]
+
+  # In Austria the doctor's practice is "die Ordination".
   - word: Praxis
+    class: noun
+    article: die
+    plural: Praxen
+    level: A1
+    meaning:
+      en: (doctor's) practice, surgery
+      fa: مطب
+    definition: die Räume, in denen ein Arzt arbeitet und Kranke empfängt
+    example:
+      de: Die Praxis ist am Mittwochnachmittag geschlossen.
+      en: The practice is closed on Wednesday afternoon.
+      fa: مطب چهارشنبه بعدازظهر تعطیل است.
+    alsoAccepted: [die Arztpraxis, die Ordination]
+
   - word: rauchen
+    class: verb
+    level: A1
+    meaning:
+      en: to smoke
+      fa: سیگار کشیدن
+    definition: eine Zigarette anzünden und den Rauch einatmen
+    example:
+      de: Hier darf man nicht rauchen.
+      en: You aren't allowed to smoke here.
+      fa: اینجا سیگار کشیدن ممنوع است.
+
   - word: Zigarette
+    class: noun
+    article: die
+    plural: Zigaretten
+    level: A1
+    meaning:
+      en: cigarette
+      fa: سیگار
+    definition: ein kleines, dünnes Ding aus Papier und Tabak zum Rauchen
+    example:
+      de: Er raucht zehn Zigaretten am Tag.
+      en: He smokes ten cigarettes a day.
+      fa: او روزی ده نخ سیگار می‌کشد.
+
   - word: schlafen
+    class: verb
+    level: A1
+    meaning:
+      en: to sleep
+      fa: خوابیدن
+    definition: mit geschlossenen Augen im Bett liegen und sich in der Nacht ausruhen
+    example:
+      de: Ich schlafe jede Nacht acht Stunden.
+      en: I sleep eight hours every night.
+      fa: هر شب هشت ساعت می‌خوابم.
+
   - word: aufstehen
+    class: verb
+    level: A1
+    meaning:
+      en: to get up
+      fa: از جا بلند شدن، از خواب برخاستن
+    definition: am Morgen aus dem Bett kommen, oder vom Stuhl hochkommen
+    example:
+      de: Ich stehe jeden Tag um sechs Uhr auf.
+      en: I get up at six o'clock every day.
+      fa: هر روز ساعت شش از خواب بلند می‌شوم.
+
+  # The scope list gives "(sich)": "sich waschen" is to wash oneself.
   - word: waschen
+    class: verb
+    level: A1
+    meaning:
+      en: to wash
+      fa: شستن
+    definition: mit Wasser und Seife sauber machen
+    example:
+      de: Am Samstag wasche ich mein Auto.
+      en: On Saturday I wash my car.
+      fa: شنبه ماشینم را می‌شویم.
+    alsoAccepted: [sich waschen]
+
   - word: baden
+    class: verb
+    level: A1
+    meaning:
+      en: to have a bath, to bathe
+      fa: در وان حمام کردن، آب‌تنی کردن
+    definition: in einer Wanne voll Wasser sitzen und sich sauber machen, oder im See schwimmen
+    example:
+      de: Die Kinder baden gern am Abend.
+      en: The children like having a bath in the evening.
+      fa: بچه‌ها دوست دارند شب‌ها در وان حمام کنند.
+    alsoAccepted: [sich baden]
+
+  # The scope list gives "(sich)": "sich duschen" is said too.
   - word: duschen
+    class: verb
+    level: A1
+    meaning:
+      en: to shower, to have a shower
+      fa: دوش گرفتن
+    definition: sich waschen, während Wasser von oben auf einen fällt
+    example:
+      de: Nach dem Sport dusche ich immer.
+      en: I always shower after sport.
+      fa: بعد از ورزش همیشه دوش می‌گیرم.
+    alsoAccepted: [sich duschen]
+
+review:
+  - reviewer: independent AI agents (two fresh Claude Opus 5.5 subagents, sheet
+      only; 138, then 16 questions)
+    date: 2026-11-28
+    questions:
+      w1ihthsn-meaning-en: 3e456d54
+      w1ihthsn-meaning-fa: 91bd17a2
+      w1ihthsn-meaning-de: 1d2571fe
+      w1ihthsn-word-en: 8e4c2a3b
+      w1ihthsn-word-fa: 212cafe0
+      w1ihthsn-word-de: 079bead6
+      w0keaehy-meaning-en: 2b5e97e4
+      w0keaehy-meaning-fa: 244266fb
+      w0keaehy-meaning-de: 1b22325f
+      w0keaehy-word-en: "50472740"
+      w0keaehy-word-fa: c7bb21e8
+      w0keaehy-word-de: fab196ec
+      w13pgr11-meaning-en: dca77f1a
+      w13pgr11-meaning-fa: 216f9df3
+      w13pgr11-meaning-de: e0e3bbc6
+      w13pgr11-word-en: b63bd66c
+      w13pgr11-word-fa: "24102510"
+      w13pgr11-word-de: e1f1ff48
+      w1l7zpeg-meaning-en: 63786af1
+      w1l7zpeg-meaning-fa: ab19c0ef
+      w1l7zpeg-meaning-de: 8d7dd3c5
+      w1l7zpeg-word-en: e96cc357
+      w1l7zpeg-word-fa: 036488f5
+      w1l7zpeg-word-de: 01ef68b6
+      w07r7b25-meaning-en: a96e125e
+      w07r7b25-meaning-fa: 4a4bf7cf
+      w07r7b25-meaning-de: 2bbfd3be
+      w07r7b25-word-en: 796aa76f
+      w07r7b25-word-fa: 20f34f1f
+      w07r7b25-word-de: 1223521b
+      w184utpu-meaning-en: 83146a9b
+      w184utpu-meaning-fa: 798cbea6
+      w184utpu-meaning-de: f26c1b69
+      w184utpu-word-en: 4d425747
+      w184utpu-word-fa: 0f380a2e
+      w184utpu-word-de: 899b119f
+      w1m86n9q-meaning-en: a83a74e1
+      w1m86n9q-meaning-fa: 9a6bb494
+      w1m86n9q-meaning-de: 1a500bb5
+      w1m86n9q-word-en: 8f38410d
+      w1m86n9q-word-fa: 7bd2365c
+      w1m86n9q-word-de: 5922cb72
+      w1t10lcj-meaning-en: af1ea48f
+      w1t10lcj-meaning-fa: d9cb716b
+      w1t10lcj-meaning-de: 860f62fb
+      w1t10lcj-word-en: a0bc9a97
+      w1t10lcj-word-fa: 7c984f67
+      w1t10lcj-word-de: 5c755c94
+      w0sebbti-meaning-en: 9da10649
+      w0sebbti-meaning-fa: fd38a37d
+      w0sebbti-meaning-de: 0c026613
+      w0sebbti-word-en: 09f1710a
+      w0sebbti-word-fa: 59a4c929
+      w0sebbti-word-de: 6a5eb02f
+      w16i7r0t-meaning-en: 2666dde1
+      w16i7r0t-meaning-fa: 07e1c8cd
+      w16i7r0t-meaning-de: 22aa5ba1
+      w16i7r0t-word-en: be755427
+      w16i7r0t-word-fa: a7d81556
+      w16i7r0t-word-de: c74647e4
+      w0rz7mi1-meaning-en: 3653a598
+      w0rz7mi1-meaning-fa: 7481a614
+      w0rz7mi1-meaning-de: 765fb901
+      w0rz7mi1-word-en: 76a477cd
+      w0rz7mi1-word-fa: c464604b
+      w0rz7mi1-word-de: d3b63903
+      w1l5qs4o-meaning-en: ded7de6f
+      w1l5qs4o-meaning-fa: 70b6e28e
+      w1l5qs4o-meaning-de: 7ee8b628
+      w1l5qs4o-word-en: c2d5ccce
+      w1l5qs4o-word-fa: 0be4b659
+      w1l5qs4o-word-de: e04f6242
+      w0i2knyg-meaning-en: 6ec69463
+      w0i2knyg-meaning-fa: 2a01442a
+      w0i2knyg-meaning-de: d92e5142
+      w0i2knyg-word-en: 829fca36
+      w0i2knyg-word-fa: 817e817a
+      w0i2knyg-word-de: 958becea
+      w1kqusst-meaning-en: 66bbe4dd
+      w1kqusst-meaning-fa: ba168553
+      w1kqusst-meaning-de: f3dc84fc
+      w0nu2aqs-meaning-en: fa0c9d58
+      w0nu2aqs-meaning-fa: 0ba0dd26
+      w0nu2aqs-meaning-de: ff344f35
+      w0nu2aqs-word-en: cb79b0bc
+      w0nu2aqs-word-fa: e4d56d62
+      w0nu2aqs-word-de: e183e6b9
+      w0ozrqql-meaning-en: "13825335"
+      w0ozrqql-meaning-fa: 9cc3cf6a
+      w0ozrqql-meaning-de: 5c3dfc75
+      w0ozrqql-word-en: 5fd79f2a
+      w0ozrqql-word-fa: f7d6a474
+      w0ozrqql-word-de: a048ab5f
+      w1hg1b4d-meaning-en: 1eb110d2
+      w1hg1b4d-meaning-fa: 3a16bca8
+      w1hg1b4d-meaning-de: 0a6d4d3d
+      w1hg1b4d-word-en: 161e28d3
+      w1hg1b4d-word-fa: 5ca9b3df
+      w1hg1b4d-word-de: 7db56328
+      w1axbosc-meaning-en: 58d17578
+      w1axbosc-meaning-fa: 57c09447
+      w1axbosc-meaning-de: c0d4d0f9
+      w0kmlv77-meaning-en: 5d6a803f
+      w0kmlv77-meaning-fa: ce9d1ad7
+      w0kmlv77-meaning-de: 1ff3ff44
+      w0kmlv77-word-en: ebec0678
+      w0kmlv77-word-fa: b39024f8
+      w0kmlv77-word-de: 03bf7963
+      w0c3lj0b-meaning-en: ccc2c737
+      w0c3lj0b-meaning-fa: 41efb193
+      w0c3lj0b-meaning-de: 6d173d73
+      w0c3lj0b-word-en: c7b7fb42
+      w0c3lj0b-word-fa: 56d6087f
+      w0c3lj0b-word-de: 0d869536
+      w1tn0zsc-meaning-en: c71998a4
+      w1tn0zsc-meaning-fa: 370d7470
+      w1tn0zsc-meaning-de: 2c828ccc
+      w1tn0zsc-word-en: c2ea8050
+      w1tn0zsc-word-fa: 88c567ad
+      w1tn0zsc-word-de: 2cdfde1a
+      w06eb4xm-meaning-en: 89ab7545
+      w06eb4xm-meaning-fa: 513b4858
+      w06eb4xm-meaning-de: dcf5c507
+      w06eb4xm-word-en: 86165f75
+      w06eb4xm-word-fa: b9583e23
+      w06eb4xm-word-de: 9fedfa99
+      w1c1a8m4-meaning-en: 93029bdb
+      w1c1a8m4-meaning-fa: 3923b2ae
+      w1c1a8m4-meaning-de: 2c43e70e
+      w1c1a8m4-word-en: 041d0efc
+      w1c1a8m4-word-fa: c86a2fb6
+      w1c1a8m4-word-de: cc9f4ee7
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, sheet only;
+      the 6 questions changed by the alsoAccepted audit)
+    date: 2026-11-28
+    questions:
+      w1kqusst-word-en: 3805af03
+      w1kqusst-word-fa: 86a1b35f
+      w1kqusst-word-de: d4c1b766
+      w1axbosc-word-en: 7abfaf78
+      w1axbosc-word-fa: 460a89dc
+      w1axbosc-word-de: 3f96e128
