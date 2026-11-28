@@ -1,5 +1,5 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-events-kinds
 kind: vocabulary
 level: B1
@@ -10,23 +10,281 @@ title:
   en: "Events, kinds and details"
   fa: "رویدادها، گونه‌ها و جزئیات"
   de: "Ereignisse, Arten und Einzelheiten"
+attemptSize: 15
 words:
+  # geschehen, sich ereignen and vorkommen all mean "to happen"; each accepts the others,
+  # and none is offered as a wrong meaning of another.
   - word: geschehen
+    class: verb
+    level: B1
+    meaning:
+      en: to happen
+      fa: اتفاق افتادن، رخ دادن
+    definition: passieren; so sagt man es vor allem in Texten
+    example:
+      de: Niemand weiß genau, was in dieser Nacht geschehen ist.
+      en: Nobody knows exactly what happened that night.
+      fa: هیچ‌کس دقیقاً نمی‌داند آن شب چه اتفاقی افتاد.
+    alsoAccepted: [passieren, sich ereignen, vorkommen]
+    tooCloseTo: [ereignen, vorkommen]
+
+  # The scope list gives "sich": the verb is always "sich ereignen".
   - word: ereignen
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to occur, to happen (an accident, an event)
+      fa: روی دادن (حادثه یا رویداد)
+    definition: passieren, vor allem bei einem Unfall oder bei etwas Wichtigem
+    example:
+      de: Der Unfall ereignete sich gegen 22 Uhr auf der Autobahn.
+      en: The accident took place at around 10 pm on the motorway.
+      fa: تصادف حدود ساعت ۲۲ در بزرگراه روی داد.
+    alsoAccepted: [geschehen, passieren]
+    tooCloseTo: [geschehen, vorkommen, Ereignis]
+
   - word: Ereignis
+    class: noun
+    article: das
+    plural: Ereignisse
+    level: B1
+    meaning:
+      en: event, occurrence
+      fa: رویداد
+    definition: etwas Wichtiges oder Besonderes, das passiert
+    example:
+      de: Die Hochzeit war das Ereignis des Jahres im Dorf.
+      en: The wedding was the event of the year in the village.
+      fa: آن عروسی رویداد سال در روستا بود.
+
   - word: vorkommen
+    class: verb
+    level: B1
+    meaning:
+      en: to happen (now and then), to occur
+      fa: (گاه‌به‌گاه) پیش آمدن
+    definition: ab und zu passieren
+    example:
+      de: So ein Fehler darf nicht wieder vorkommen.
+      en: A mistake like that must not happen again.
+      fa: چنین اشتباهی نباید دوباره پیش بیاید.
+    alsoAccepted: [passieren, geschehen]
+    tooCloseTo: [geschehen, ereignen]
+
   - word: ausfallen
+    class: verb
+    level: B1
+    meaning:
+      en: to be cancelled, not to take place
+      fa: لغو شدن، برگزار نشدن
+    definition: nicht stattfinden, obwohl es geplant war
+    example:
+      de: Heute fällt der Deutschkurs aus, die Lehrerin ist krank.
+      en: The German class is cancelled today; the teacher is ill.
+      fa: کلاس آلمانی امروز برگزار نمی‌شود؛ معلم بیمار است.
+
   - word: eröffnen
+    class: verb
+    level: B1
+    meaning:
+      en: to open (for the first time)
+      fa: افتتاح کردن، گشایش دادن
+    definition: etwas Neues zum ersten Mal für Kunden oder Besucher aufmachen, zum Beispiel ein Geschäft
+    example:
+      de: Im Mai eröffnet hier ein neues Café.
+      en: A new café is opening here in May.
+      fa: ماه مه یک کافهٔ تازه این‌جا افتتاح می‌شود.
+    tooCloseTo: [Eröffnung]
+
   - word: Eröffnung
+    class: noun
+    article: die
+    plural: Eröffnungen
+    level: B1
+    meaning:
+      en: opening (of something new)
+      fa: افتتاح، افتتاحیه
+    definition: der erste Tag, an dem ein neues Geschäft oder Haus offen ist, oft mit einer Feier
+    example:
+      de: Zur Eröffnung gibt es Kaffee und Kuchen gratis.
+      en: For the opening there is free coffee and cake.
+      fa: به مناسبت افتتاح، قهوه و کیک رایگان است.
+
   - word: Fall
+    class: noun
+    article: der
+    plural: Fälle
+    level: B1
+    meaning:
+      en: case (a situation that can happen)
+      fa: مورد (در این مورد، در هر صورت)
+    definition: eine Situation, die so oder so ähnlich passieren kann
+    example:
+      de: In diesem Fall müssen Sie einen neuen Antrag stellen.
+      en: In this case you have to make a new application.
+      fa: در این مورد باید درخواست تازه‌ای بدهید.
+
   - word: Zustand
+    class: noun
+    article: der
+    plural: Zustände
+    level: B1
+    meaning:
+      en: condition, state
+      fa: وضعیت، حال
+    definition: wie etwas oder jemand gerade ist, zum Beispiel neu, alt, gesund oder kaputt
+    example:
+      de: Das Auto ist alt, aber in einem guten Zustand.
+      en: The car is old, but in good condition.
+      fa: ماشین قدیمی است، اما وضعیتش خوب است.
+
   - word: Stufe
+    class: noun
+    article: die
+    plural: Stufen
+    level: B1
+    meaning:
+      en: step (of a stair); level, stage
+      fa: پله؛ مرحله، سطح
+    definition: ein Teil von einer Treppe; oder ein Teil in einer Reihe von unten nach oben
+    example:
+      de: Vorsicht, hier ist eine Stufe!
+      en: Careful, there's a step here!
+      fa: مواظب باشید، این‌جا یک پله هست!
+
   - word: Art
+    class: noun
+    article: die
+    plural: Arten
+    level: B1
+    meaning:
+      en: kind, sort; way (of doing something)
+      fa: نوع، گونه؛ شیوه
+    definition: eine Gruppe von Dingen oder Tieren, die gleich oder ähnlich sind; oder wie man etwas macht
+    example:
+      de: In unserem Garten gibt es viele Arten von Vögeln.
+      en: There are many kinds of birds in our garden.
+      fa: در باغ ما گونه‌های زیادی پرنده هست.
+    alsoAccepted: [die Sorte]
+    tooCloseTo: [Typ]
+
   - word: Bereich
+    class: noun
+    article: der
+    plural: Bereiche
+    level: B1
+    meaning:
+      en: area, field
+      fa: حوزه، بخش
+    definition: ein Teil von einem Ort oder von einem Thema, zum Beispiel in der Arbeit
+    example:
+      de: Sie arbeitet seit zehn Jahren im sozialen Bereich.
+      en: She has been working in the social sector for ten years.
+      fa: او ده سال است که در حوزهٔ امور اجتماعی کار می‌کند.
+    alsoAccepted: [das Gebiet]
+
   - word: Struktur
+    class: noun
+    article: die
+    plural: Strukturen
+    level: B1
+    meaning:
+      en: structure
+      fa: ساختار
+    definition: wie etwas aus seinen Teilen gebaut oder geordnet ist
+    example:
+      de: Der Text hat eine klare Struktur.
+      en: The text has a clear structure.
+      fa: این متن ساختار روشنی دارد.
+
   - word: System
+    class: noun
+    article: das
+    plural: Systeme
+    level: B1
+    meaning:
+      en: system
+      fa: سیستم، نظام
+    definition: viele Teile, die nach festen Regeln zusammenarbeiten
+    example:
+      de: Das Schulsystem ist in jedem Bundesland ein bisschen anders.
+      en: The school system is a little different in each federal state.
+      fa: نظام آموزشی در هر ایالت کمی فرق دارد.
+
+  # Detail and Einzelheit mean the same; each accepts the other.
   - word: Detail
+    class: noun
+    article: das
+    plural: Details
+    level: B1
+    meaning:
+      en: detail
+      fa: جزء، نکتهٔ جزئی
+    definition: ein kleiner Teil von etwas Größerem
+    example:
+      de: Die Details besprechen wir morgen.
+      en: We'll discuss the details tomorrow.
+      fa: جزئیات را فردا بررسی می‌کنیم.
+    alsoAccepted: [die Einzelheit]
+    tooCloseTo: [Einzelheit]
+
   - word: Einzelheit
+    class: noun
+    article: die
+    plural: Einzelheiten
+    level: B1
+    meaning:
+      en: detail, particular (point)
+      fa: نکتهٔ ریز، جزئیات
+    definition: ein kleiner Punkt in einer Geschichte oder einer Sache
+    example:
+      de: Er hat mir alles bis in die letzte Einzelheit erzählt.
+      en: He told me everything down to the last detail.
+      fa: همه‌چیز را با تمام جزئیات برایم تعریف کرد.
+    alsoAccepted: [das Detail]
+    tooCloseTo: [Detail]
+
   - word: Modell
+    class: noun
+    article: das
+    plural: Modelle
+    level: B1
+    meaning:
+      en: model (of a product)
+      fa: مدل
+    definition: eine bestimmte Form von einem Produkt, zum Beispiel von einem Auto oder einem Handy
+    example:
+      de: Dieses Handy ist das neueste Modell.
+      en: This phone is the latest model.
+      fa: این گوشی تازه‌ترین مدل است.
+    tooCloseTo: [Typ]
+
   - word: Liste
+    class: noun
+    article: die
+    plural: Listen
+    level: B1
+    meaning:
+      en: list
+      fa: فهرست
+    definition: Namen oder Dinge, die man untereinander aufschreibt
+    example:
+      de: Ich schreibe eine Liste, damit ich beim Einkaufen nichts vergesse.
+      en: I write a list so that I don't forget anything when I go shopping.
+      fa: فهرستی می‌نویسم تا موقع خرید چیزی یادم نرود.
+
   - word: Typ
+    class: noun
+    article: der
+    plural: Typen
+    level: B1
+    meaning:
+      en: type; guy (informal)
+      fa: تیپ، نوع؛ آدم (در زبان محاوره)
+    definition: eine Art von Mensch oder Ding; oder, beim lockeren Sprechen, ein Mann
+    example:
+      de: Er ist ein ruhiger Typ.
+      en: He's a quiet type.
+      fa: آدم آرامی است.
+    tooCloseTo: [Art, Modell]

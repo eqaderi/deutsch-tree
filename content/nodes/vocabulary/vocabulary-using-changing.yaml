@@ -1,5 +1,5 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-using-changing
 kind: vocabulary
 level: B1
@@ -10,28 +10,330 @@ title:
   en: "Using, keeping and changing"
   fa: "به کار بردن، نگه داشتن و تغییر دادن"
   de: "Benutzen, Behalten und Verändern"
+attemptSize: 15
 words:
+  # The scope list gives "(sich)": the node teaches "verändern", to change something.
   - word: verändern
+    class: verb
+    level: B1
+    meaning:
+      en: to change, to alter (something)
+      fa: تغییر دادن
+    definition: machen, dass etwas oder jemand anders wird
+    example:
+      de: Das Handy hat unser Leben stark verändert.
+      en: The mobile phone has changed our lives a lot.
+      fa: تلفن همراه زندگی ما را خیلی تغییر داده است.
+    alsoAccepted: [ändern]
+    tooCloseTo: [Änderung]
+
   - word: Änderung
+    class: noun
+    article: die
+    plural: Änderungen
+    level: B1
+    meaning:
+      en: change, alteration
+      fa: تغییر
+    definition: das, was man anders gemacht hat oder was anders geworden ist
+    example:
+      de: Gibt es eine Änderung im Fahrplan?
+      en: Is there a change in the timetable?
+      fa: در جدول حرکت تغییری هست؟
+    alsoAccepted: [die Veränderung]
+
   - word: ersetzen
+    class: verb
+    level: B1
+    meaning:
+      en: to replace
+      fa: جایگزین کردن
+    definition: etwas Neues an die Stelle von etwas Altem oder Kaputtem tun
+    example:
+      de: Wir müssen die alte Waschmaschine ersetzen.
+      en: We have to replace the old washing machine.
+      fa: باید ماشین لباس‌شویی قدیمی را عوض کنیم.
+    alsoAccepted: [austauschen]
+    tooCloseTo: [Ersatz]
+
   - word: Ersatz
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: replacement, substitute
+      fa: جایگزین، جانشین
+    definition: eine Sache oder eine Person, die an die Stelle von einer anderen kommt
+    example:
+      de: Für die kranke Lehrerin gibt es noch keinen Ersatz.
+      en: There is no replacement yet for the teacher who is ill.
+      fa: هنوز جانشینی برای معلمِ بیمار پیدا نشده است.
+
+  # erhalten is taught with both senses: to receive and to preserve.
   - word: erhalten
+    class: verb
+    level: B1
+    meaning:
+      en: to receive; to preserve
+      fa: دریافت کردن؛ حفظ کردن
+    definition: bekommen; oder dafür sorgen, dass etwas so bleibt, wie es ist
+    example:
+      de: Sie erhalten die Unterlagen in den nächsten Tagen per Post.
+      en: You will receive the documents by post in the next few days.
+      fa: مدارک را ظرف چند روز آینده با پست دریافت می‌کنید.
+    alsoAccepted: [bekommen]
+    tooCloseTo: [behalten]
+
   - word: behalten
+    class: verb
+    level: B1
+    meaning:
+      en: to keep
+      fa: نگه داشتن (پیش خود)
+    definition: etwas nicht zurückgeben und nicht weggeben
+    example:
+      de: Das Wechselgeld können Sie behalten.
+      en: You can keep the change.
+      fa: باقی پول را می‌توانید نگه دارید.
+    tooCloseTo: [erhalten, besitzen]
+
   - word: besitzen
+    class: verb
+    level: B1
+    meaning:
+      en: to own, to possess
+      fa: مالک بودن، دارا بودن
+    definition: etwas haben, das einem gehört
+    example:
+      de: Meine Großeltern besitzen ein kleines Haus am See.
+      en: My grandparents own a small house by the lake.
+      fa: پدربزرگ و مادربزرگم خانهٔ کوچکی کنار دریاچه دارند.
+    tooCloseTo: [behalten]
+
+  # gebrauchen and verwenden both mean "to use"; each accepts the other,
+  # and neither is offered as a wrong meaning of the other.
   - word: gebrauchen
+    class: verb
+    level: B1
+    meaning:
+      en: to use, to have a use for (something you need)
+      fa: به کار بردن (چیزی که لازم است)
+    definition: etwas benutzen, weil man es braucht
+    example:
+      de: Eine zweite Tasche kann ich auf der Reise gut gebrauchen.
+      en: I can make good use of a second bag on the trip.
+      fa: یک کیف دوم در سفر خیلی به دردم می‌خورد.
+    alsoAccepted: [benutzen, verwenden, nutzen]
+    tooCloseTo: [verwenden, anwenden, einsetzen]
+
   - word: verwenden
+    class: verb
+    level: B1
+    meaning:
+      en: to use
+      fa: استفاده کردن (از)
+    definition: etwas für einen Zweck nehmen
+    example:
+      de: Für den Kuchen verwende ich nur frische Eier.
+      en: I only use fresh eggs for the cake.
+      fa: برای کیک فقط از تخم‌مرغ تازه استفاده می‌کنم.
+    alsoAccepted: [benutzen, gebrauchen, nutzen]
+    tooCloseTo: [gebrauchen, anwenden, einsetzen]
+
   - word: anwenden
+    class: verb
+    level: B1
+    meaning:
+      en: to apply (a rule, a method)
+      fa: به کار بستن (قاعده یا روش)
+    definition: eine Regel, eine Methode oder ein Wissen in der Praxis benutzen
+    example:
+      de: Im Test müsst ihr die neue Regel anwenden.
+      en: In the test you have to apply the new rule.
+      fa: در آزمون باید قاعدهٔ تازه را به کار ببندید.
+    tooCloseTo: [verwenden, gebrauchen, einsetzen]
+
   - word: einsetzen
+    class: verb
+    level: B1
+    meaning:
+      en: to put in, to insert (for example a word in a gap)
+      fa: (در جای خالی) گذاشتن، قرار دادن
+    definition: etwas in eine Lücke oder an die richtige Stelle tun
+    example:
+      de: Setzen Sie das passende Wort in die Lücke ein.
+      en: Put the right word into the gap.
+      fa: واژهٔ مناسب را در جای خالی بگذارید.
+    alsoAccepted: [einfügen]
+    tooCloseTo: [anwenden, verwenden, gebrauchen]
+
   - word: einführen
+    class: verb
+    level: B1
+    meaning:
+      en: to introduce (something new)
+      fa: (چیز تازه‌ای را) راه انداختن، برقرار کردن
+    definition: etwas Neues zum ersten Mal benutzen oder gelten lassen, zum Beispiel eine Regel
+    example:
+      de: Die Firma hat ein neues Computersystem eingeführt.
+      en: The company has introduced a new computer system.
+      fa: شرکت یک سیستم رایانه‌ای تازه راه انداخته است.
+    tooCloseTo: [Einführung]
+
   - word: Einführung
+    class: noun
+    article: die
+    plural: Einführungen
+    level: B1
+    meaning:
+      en: introduction (to a subject, or of something new)
+      fa: آشنایی مقدماتی، معرفی
+    definition: ein erster, kurzer Kurs zu einem Thema; oder der Anfang von etwas Neuem
+    example:
+      de: Am ersten Tag gibt es eine kurze Einführung für alle neuen Mitarbeiter.
+      en: On the first day there is a short introduction for all new staff.
+      fa: روز اول برای همهٔ کارمندان تازه یک جلسهٔ آشنایی کوتاه برگزار می‌شود.
+
   - word: auflösen
+    class: verb
+    level: B1
+    meaning:
+      en: to dissolve; to break up (a group)
+      fa: حل کردن (در آب)؛ منحل کردن
+    definition: etwas in Wasser ganz verschwinden lassen; oder eine Gruppe beenden
+    example:
+      de: Lösen Sie die Tablette in einem Glas Wasser auf.
+      en: Dissolve the tablet in a glass of water.
+      fa: قرص را در یک لیوان آب حل کنید.
+
   - word: verbinden
+    class: verb
+    level: B1
+    meaning:
+      en: to connect, to link
+      fa: وصل کردن، به هم پیوند دادن
+    definition: zwei Dinge oder Orte zusammenbringen, sodass sie zusammenhängen
+    example:
+      de: Die neue Brücke verbindet die beiden Stadtteile.
+      en: The new bridge connects the two parts of the town.
+      fa: پل تازه دو محلهٔ شهر را به هم وصل می‌کند.
+
   - word: verteilen
+    class: verb
+    level: B1
+    meaning:
+      en: to hand out, to distribute
+      fa: پخش کردن، تقسیم کردن
+    definition: etwas an mehrere Personen geben oder an mehrere Orte bringen
+    example:
+      de: Die Lehrerin verteilt die Arbeitsblätter.
+      en: The teacher hands out the worksheets.
+      fa: معلم برگه‌های تمرین را پخش می‌کند.
+    alsoAccepted: [austeilen]
+
   - word: vergrößern
+    class: verb
+    level: B1
+    meaning:
+      en: to enlarge, to make bigger
+      fa: بزرگ‌تر کردن
+    definition: etwas größer machen
+    example:
+      de: Kannst du das Foto ein bisschen vergrößern?
+      en: Can you enlarge the photo a little?
+      fa: می‌توانی عکس را کمی بزرگ‌تر کنی؟
+
   - word: enthalten
+    class: verb
+    level: B1
+    meaning:
+      en: to contain
+      fa: دربر داشتن، شامل بودن
+    definition: etwas in sich haben
+    example:
+      de: Dieser Saft enthält viel Zucker.
+      en: This juice contains a lot of sugar.
+      fa: این آبمیوه شکر زیادی دارد.
+    tooCloseTo: [Inhalt]
+
   - word: Inhalt
+    class: noun
+    article: der
+    plural: Inhalte
+    level: B1
+    meaning:
+      en: contents, content
+      fa: محتوا، محتویات
+    definition: das, was in etwas drin ist, zum Beispiel in einer Kiste oder in einem Buch
+    example:
+      de: Erzähl mal kurz den Inhalt des Films.
+      en: Tell me briefly what happens in the film.
+      fa: محتوای فیلم را خلاصه تعریف کن.
+
+  # The scope list gives "sich": the verb is always "sich eignen".
   - word: eignen
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to be suitable (for a purpose or a person)
+      fa: مناسب بودن (برای کاری یا کسی)
+    definition: die richtigen Eigenschaften für einen Zweck oder für eine Person haben
+    example:
+      de: Das Buch eignet sich gut für Anfänger.
+      en: The book is well suited to beginners.
+      fa: این کتاب برای مبتدی‌ها خیلی مناسب است.
+    alsoAccepted: [geeignet sein]
+    tooCloseTo: [geeignet]
+
   - word: geeignet
+    class: adjective
+    level: B1
+    meaning:
+      en: suitable, fit (for something)
+      fa: مناسب، درخور
+    definition: so, dass es für einen Zweck gut passt
+    example:
+      de: Diese Wohnung ist für eine Familie mit Kindern nicht geeignet.
+      en: This flat is not suitable for a family with children.
+      fa: این آپارتمان برای خانواده‌ای با بچه مناسب نیست.
+    alsoAccepted: [passend]
+
   - word: stimmen
+    class: verb
+    level: B1
+    meaning:
+      en: to be right, to be true
+      fa: درست بودن، راست بودن
+    definition: richtig oder wahr sein
+    example:
+      de: Stimmt es, dass du nach Hamburg ziehst?
+      en: Is it true that you're moving to Hamburg?
+      fa: راست است که به هامبورگ نقل مکان می‌کنی؟
+    alsoAccepted: [richtig sein, wahr sein]
+
   - word: besetzen
+    class: verb
+    level: B1
+    meaning:
+      en: to occupy, to take (a place)
+      fa: اشغال کردن، گرفتن (جا)
+    definition: einen Platz, einen Raum oder ein Haus für sich nehmen
+    example:
+      de: Die Studenten haben das Gebäude der Universität besetzt.
+      en: The students have occupied the university building.
+      fa: دانشجویان ساختمان دانشگاه را اشغال کرده‌اند.
+
   - word: erstellen
+    class: verb
+    level: B1
+    meaning:
+      en: to create, to draw up (a plan, a list, a file)
+      fa: تهیه کردن، تنظیم کردن (برنامه، فهرست، فایل)
+    definition: etwas machen, zum Beispiel einen Plan, eine Liste oder eine Datei
+    example:
+      de: Ich erstelle eine Liste mit allen Gästen.
+      en: I'm drawing up a list of all the guests.
+      fa: فهرستی از همهٔ مهمان‌ها تهیه می‌کنم.
+    alsoAccepted: [anfertigen, anlegen]

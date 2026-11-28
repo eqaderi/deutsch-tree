@@ -273,6 +273,9 @@ test.each([
   ['ca.', 'circa'],
   ['Die Fahrt dauert ca. zwei Stunden.', 'Die Fahrt dauert circa zwei Stunden.'],
   ['Es kostet ca. 10 Euro.', 'Es kostet circa zehn Euro.'],
+  // #113: "o.k." comes out as "o-ka", [oːkˈɑː].
+  ['o.k.', 'o-keh'],
+  ['Ist es o.k., wenn ich das Fenster aufmache?', 'Ist es o-keh, wenn ich das Fenster aufmache?'],
 ])('the abbreviation in "%s" is spoken as its words', (written, spoken) => {
   expect(speakable(written)).toBe(spoken)
 })
