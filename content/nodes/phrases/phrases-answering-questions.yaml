@@ -4,13 +4,310 @@ kind: phrases
 level: B1
 chapter: b1-phrases-presentation
 order: 6
-status: coming-soon
+status: published
 title:
   en: "Reacting to feedback and answering questions"
-  fa: "واکنش به بازخورد و جواب دادن به سؤال‌ها"
+  fa: "واکنش به بازخورد و پاسخ به پرسش‌ها"
   de: "Auf Rückmeldung reagieren und Fragen beantworten"
 purpose:
   en: "Thank for feedback, answer a question, and win time when you need to think."
-  fa: "برای بازخورد تشکر کنید، به سؤال جواب بدهید و وقتی باید فکر کنید کمی وقت بخرید."
+  fa: "برای بازخورد تشکر کنید، به پرسش پاسخ دهید و وقتی باید فکر کنید، کمی وقت بخرید."
   de: "Sich für die Rückmeldung bedanken, eine Frage beantworten und Zeit gewinnen, wenn man nachdenken muss."
 examTasks: [exam-sprechen-3]
+
+# The Persian follows content/persian-style.md.
+phrases:
+  - de: Schön, dass dir … gefallen hat.
+    meaning:
+      en: I'm glad you liked … Reacts to praise. After *dass* the verb goes to the end. The person who likes it is in the Dativ, *dir*, and with *Sie* it is *Ihnen*.
+      fa: "«خوشحالم که از … خوشت آمد.» به تعریف دیگران واکنش نشان می‌دهد. پس از *dass* فعل به پایان جمله می‌رود. کسی که خوشش آمده در حالت *Dativ* (حالت مفعول باواسطه) است: *dir*، و با *Sie* می‌شود *Ihnen*."
+      de: So reagiert man auf Lob. Nach *dass* steht das Verb am Ende. Die Person steht im Dativ, *dir*, bei *Sie* *Ihnen*.
+    examTasks: [exam-sprechen-3]
+    example:
+      de: Danke! Schön, dass dir meine Präsentation gefallen hat.
+      en: Thanks! I'm glad you liked my presentation.
+      fa: ممنون! خوشحالم که از ارائه‌ام خوشت آمد.
+
+  - de: Das ist eine gute Frage.
+    meaning:
+      en: That's a good question. Gives you a moment before you answer, and is friendly to the person who asked.
+      fa: «پرسش خوبی است.» پیش از پاسخ کمی فرصت به شما می‌دهد و با پرسشگر هم دوستانه است.
+      de: So gewinnt man etwas Zeit vor der Antwort. Es ist auch freundlich zu der Person, die gefragt hat.
+    examTasks: [exam-sprechen-3]
+    example:
+      de: Das ist eine gute Frage. Ich glaube, in meinem Heimatland ist das ähnlich.
+      en: That's a good question. I think it is similar in my home country.
+      fa: پرسش خوبی است. فکر می‌کنم در کشور من هم وضع مشابهی است.
+
+  - de: Da muss ich kurz überlegen.
+    meaning:
+      en: I need to think about that for a moment. Wins time when you need to think. *muss* is in second place and *überlegen* goes to the end.
+      fa: «باید کمی فکر کنم.» وقتی باید فکر کنید، کمی وقت می‌خرد. *muss* در جایگاه دوم است و *überlegen* به پایان جمله می‌رود.
+      de: So gewinnt man Zeit, wenn man nachdenken muss. *muss* steht auf Position 2, *überlegen* am Ende.
+    examTasks: [exam-sprechen-3]
+    example:
+      de: Da muss ich kurz überlegen. Ich glaube, in meinem Kurs waren etwa zwanzig Leute.
+      en: I need to think about that for a moment. I think there were about twenty people in my course.
+      fa: باید کمی فکر کنم. فکر می‌کنم در کلاسم حدود بیست نفر بودند.
+
+  - de: Das kann ich leider nicht genau sagen.
+    meaning:
+      en: Unfortunately I can't say exactly. An honest answer when you don't know the detail. Then you can say what you do know.
+      fa: «متأسفانه دقیق نمی‌توانم بگویم.» پاسخی صادقانه وقتی جزئیات را نمی‌دانید. پس از آن می‌توانید چیزی را که می‌دانید بگویید.
+      de: Eine ehrliche Antwort, wenn man es nicht genau weiß. Danach kann man sagen, was man weiß.
+    examTasks: [exam-sprechen-3]
+    example:
+      de: Das kann ich leider nicht genau sagen, aber ich glaube, es sind sehr viele.
+      en: Unfortunately I can't say exactly, but I think there are a great many.
+      fa: متأسفانه دقیق نمی‌توانم بگویم، ولی فکر می‌کنم خیلی زیادند.
+
+  - de: Wie ich schon gesagt habe, …
+    meaning:
+      en: As I've already said, … Points back to something in your presentation. After *wie* the verb goes to the end, and after the comma the next verb comes first.
+      fa: «همان‌طور که گفتم، …» به بخشی از ارائه‌تان برمی‌گردد. پس از *wie* فعل به پایان جمله می‌رود و پس از ویرگول، فعل جملهٔ بعد اول می‌آید.
+      de: So zeigt man auf etwas aus der eigenen Präsentation. Nach *wie* steht das Verb am Ende. Nach dem Komma kommt zuerst das nächste Verb.
+    examTasks: [exam-sprechen-3]
+    example:
+      de: Wie ich schon gesagt habe, spart man mit dem Fahrrad viel Zeit.
+      en: As I've already said, you save a lot of time by bike.
+      fa: همان‌طور که گفتم، با دوچرخه وقت زیادی صرفه‌جویی می‌شود.
+
+  - de: Ich meine damit, dass …
+    meaning:
+      en: What I mean by that is that … Explains a point again in other words. After *dass* the verb goes to the end.
+      fa: «منظورم این است که …» نکته‌ای را با واژه‌های دیگر دوباره توضیح می‌دهد. پس از *dass* فعل به پایان جمله می‌رود.
+      de: So erklärt man einen Punkt noch einmal mit anderen Wörtern. Nach *dass* steht das Verb am Ende.
+    examTasks: [exam-sprechen-3]
+    example:
+      de: Ich meine damit, dass man in der Stadt mit dem Fahrrad oft schneller ist.
+      en: What I mean by that is that in town you are often faster by bike.
+      fa: منظورم این است که در شهر با دوچرخه اغلب سریع‌تر می‌رسی.
+
+  - de: Habe ich deine Frage beantwortet?
+    meaning:
+      en: Have I answered your question? Checks at the end of your answer. *beantworten* takes the Akkusativ without a preposition, *die Frage beantworten*, but *auf die Frage antworten*.
+      fa: "«به پرسشت پاسخ دادم؟» در پایان پاسخ، مطمئن می‌شوید. *beantworten* بدون حرف اضافه و با حالت *Akkusativ* (حالت مفعولی) می‌آید: *die Frage beantworten*، ولی *auf die Frage antworten*."
+      de: So fragt man am Ende der Antwort nach. *beantworten* braucht keine Präposition, *die Frage beantworten*, aber *auf die Frage antworten*.
+    examTasks: [exam-sprechen-3]
+    example:
+      de: Ich hoffe, das ist jetzt klarer. Habe ich deine Frage beantwortet?
+      en: I hope that's clearer now. Have I answered your question?
+      fa: امیدوارم حالا روشن‌تر شده باشد. به پرسشت پاسخ دادم؟
+
+# 20 questions: 7 answered without typing and 13 typed, so no attempt of 10 is passed
+# by recognising the phrases alone (the pass mark is 9).
+questions:
+  - id: q1
+    type: multiple-choice
+    prompt: "Deine Partnerin sagt: „Deine Präsentation war toll!“ Was antwortest du?"
+    options:
+      - Schön, dass dich meine Präsentation gefallen hat.
+      - Schön, dass dir meine Präsentation gefallen hat.
+      - Schön, dass dir meine Präsentation hat gefallen.
+    answer: Schön, dass dir meine Präsentation gefallen hat.
+    explanation:
+      en: With *gefallen* the person is in the Dativ, *dir*, and after *dass* the verb *hat* goes to the very end.
+      fa: با فعل *gefallen* شخص در حالت *Dativ* می‌آید، *dir*، و پس از *dass* فعل *hat* در آخر جمله قرار می‌گیرد.
+      de: Bei *gefallen* steht die Person im Dativ, *dir*, und nach *dass* steht *hat* ganz am Ende.
+
+  - id: q2
+    type: gap-fill
+    prompt: Ich hoffe, das ist jetzt klarer. Habe ich deine Frage ___?
+    options: [geantwortet, beantwortet, antwortet]
+    answer: beantwortet
+    explanation:
+      en: "*die Frage* is a direct object here, so the verb is *beantworten*. *antworten* needs *auf*: *auf deine Frage geantwortet*."
+      fa: "*Frage* اینجا مفعول مستقیم است، پس فعل *beantworten* لازم است. *antworten* با *auf* می‌آید: *auf deine Frage geantwortet*."
+      de: "*die Frage* ist hier ein direktes Objekt, also *beantworten*. *antworten* braucht *auf*: *auf deine Frage geantwortet*."
+
+  - id: q3
+    type: true-false
+    prompt: Wie ich schon gesagt habe, spart man mit dem Fahrrad viel Zeit.
+    answer: true
+    explanation:
+      en: Right. After *wie* the verb *habe* is at the end, and after the comma *spart* comes first.
+      fa: درست است. پس از *wie* فعل *habe* در پایان آمده و پس از ویرگول *spart* اول آمده است.
+      de: Richtig. Nach *wie* steht *habe* am Ende, und nach dem Komma kommt zuerst *spart*.
+
+  - id: q4
+    type: true-false
+    prompt: Wie ich schon habe gesagt, spart man mit dem Fahrrad viel Zeit.
+    answer: false
+    explanation:
+      en: "After *wie* the conjugated verb goes to the very end: *Wie ich schon gesagt habe, …*"
+      fa: "پس از *wie* فعل صرف‌شده در آخر جمله می‌آید: *Wie ich schon gesagt habe, …*"
+      de: "Nach *wie* steht das konjugierte Verb ganz am Ende: *Wie ich schon gesagt habe, …*"
+
+  - id: q5
+    type: find-error
+    prompt: Da muss ich kurz überlege.
+    answer: überlege
+    explanation:
+      en: After *muss* the second verb is the infinitive at the end, *überlegen*.
+      fa: "پس از *muss* فعل دوم به‌صورت مصدر در پایان جمله می‌آید: *überlegen*."
+      de: Nach *muss* steht das zweite Verb im Infinitiv am Ende, also *überlegen*.
+
+  - id: q6
+    type: gap-fill
+    prompt: Das ist eine ___ Frage. Ich glaube, in meinem Heimatland ist das ähnlich.
+    options: [guter, gutes, gute]
+    answer: gute
+    explanation:
+      en: "*die Frage* is feminine, so after *eine* the adjective ends in *-e*, *eine gute Frage*."
+      fa: "*Frage* اسم مؤنث (*die*) است، پس پس از *eine* صفت پایانهٔ *-e* می‌گیرد: *eine gute Frage*."
+      de: "Es heißt *die Frage*, also nach *eine* die Endung *-e*: *eine gute Frage*."
+
+  - id: q7
+    type: matching
+    answer:
+      - [Das ist eine gute, Frage.]
+      - [Ich meine damit, dass man länger arbeitet.]
+      - [Wie ich schon gesagt habe, spart man Zeit.]
+      - [Habe ich deine Frage, beantwortet?]
+    explanation:
+      en: "The four phrases are *Das ist eine gute Frage*, *Ich meine damit, dass …*, *Wie ich schon gesagt habe, …* and *Habe ich deine Frage beantwortet?*"
+      fa: "چهار عبارت این‌ها هستند: *Das ist eine gute Frage*، *Ich meine damit, dass …*، *Wie ich schon gesagt habe, …* و *Habe ich deine Frage beantwortet?*"
+      de: "Die vier Ausdrücke heißen *Das ist eine gute Frage*, *Ich meine damit, dass …*, *Wie ich schon gesagt habe, …* und *Habe ich deine Frage beantwortet?*"
+
+  - id: q8
+    type: typed-gap-fill
+    prompt: Danke! Schön, dass ___ (du) meine Präsentation gefallen hat.
+    answers: [dir]
+    explanation:
+      en: With *gefallen* the person is in the Dativ. The Dativ of *du* is *dir*.
+      fa: با فعل *gefallen* شخص در حالت *Dativ* می‌آید. شکل حالت *Dativ* ضمیر *du* می‌شود *dir*.
+      de: Bei *gefallen* steht die Person im Dativ. Der Dativ von *du* ist *dir*.
+
+  - id: q9
+    type: typed-gap-fill
+    prompt: Danke! Schön, dass dir meine Präsentation gefallen ___ (haben).
+    answers: [hat]
+    explanation:
+      en: "*meine Präsentation* is the subject, third person singular, and after *dass* the verb goes to the end: *gefallen hat*."
+      fa: "*meine Präsentation* فاعل و سوم‌شخص مفرد است و پس از *dass* فعل به پایان جمله می‌رود: *gefallen hat*."
+      de: "*meine Präsentation* ist das Subjekt, 3. Person Singular, und nach *dass* steht das Verb am Ende: *gefallen hat*."
+
+  - id: q10
+    type: typed-gap-fill
+    prompt: Danke! Schön, ___ dir meine Präsentation gefallen hat.
+    answers: [dass]
+    explanation:
+      en: The verb *hat* is at the end, so the clause starts with *dass*.
+      fa: فعل *hat* در پایان جمله است، پس جملهٔ پیرو با *dass* شروع می‌شود.
+      de: Das Verb *hat* steht am Ende, also beginnt der Nebensatz mit *dass*.
+
+  - id: q11
+    type: typed-gap-fill
+    prompt: Das ist eine ___ (gut) Frage. Ich glaube, in meinem Heimatland ist das ähnlich.
+    answers: [gute]
+    explanation:
+      en: "*die Frage* is feminine, so after *eine* the adjective ends in *-e*, *eine gute Frage*."
+      fa: "*Frage* اسم مؤنث (*die*) است، پس پس از *eine* صفت پایانهٔ *-e* می‌گیرد: *eine gute Frage*."
+      de: "Es heißt *die Frage*, also nach *eine* die Endung *-e*: *eine gute Frage*."
+
+  - id: q12
+    type: typed-gap-fill
+    prompt: Da ___ (müssen) ich kurz überlegen.
+    answers: [muss, müsste]
+    explanation:
+      en: With *ich* the form is *muss*, in position 2 after *da*. *müsste* is also correct German.
+      fa: شکل این فعل با *ich* می‌شود *muss* و پس از *da* در جایگاه دوم می‌آید. *müsste* هم درست است.
+      de: Bei *ich* heißt es *muss*, auf Position 2 nach *da*. *müsste* ist auch richtig.
+
+  - id: q13
+    type: typed-gap-fill
+    prompt: Das ___ (können) ich leider nicht genau sagen, aber ich glaube, es sind sehr viele.
+    answers: [kann]
+    explanation:
+      en: With *ich* the form is *kann*, in position 2 after *das*.
+      fa: شکل این فعل با *ich* می‌شود *kann* و پس از *das* در جایگاه دوم می‌آید.
+      de: Bei *ich* heißt es *kann*, auf Position 2 nach *das*.
+
+  - id: q14
+    type: typed-gap-fill
+    prompt: Wie ich schon ___ (sagen) habe, spart man mit dem Fahrrad viel Zeit.
+    answers: [gesagt]
+    explanation:
+      en: The Perfekt is *habe … gesagt*. *sagen* is regular.
+      fa: گذشتهٔ نقلی (*Perfekt*) آن *habe … gesagt* است. *sagen* باقاعده است.
+      de: Das Perfekt heißt *habe … gesagt*. *sagen* ist regelmäßig.
+
+  - id: q15
+    type: typed-gap-fill
+    prompt: Wie ich schon gesagt habe, ___ (sparen) man mit dem Fahrrad viel Zeit.
+    answers: [spart, sparte]
+    explanation:
+      en: The clause *Wie ich schon gesagt habe* is in position 1, so the verb comes next. With *man* it is *spart*. *sparte* is also correct German.
+      fa: جملهٔ *Wie ich schon gesagt habe* در جایگاه اول است، پس فعل بلافاصله پس از آن می‌آید. با *man* می‌شود *spart*. *sparte* هم درست است.
+      de: Der Satz *Wie ich schon gesagt habe* steht auf Position 1, also kommt danach das Verb. Bei *man* heißt es *spart*. *sparte* ist auch richtig.
+
+  - id: q16
+    type: typed-gap-fill
+    prompt: Ich ___ (meinen) damit, dass man in der Stadt mit dem Fahrrad oft schneller ist.
+    answers: [meine, meinte]
+    explanation:
+      en: With *ich* the form is *meine*. *meinte* is also correct German.
+      fa: شکل این فعل با *ich* می‌شود *meine*. *meinte* هم درست است.
+      de: Bei *ich* heißt es *meine*. *meinte* ist auch richtig.
+
+  - id: q17
+    type: typed-gap-fill
+    prompt: Ich meine damit, dass man in der Stadt mit dem Fahrrad oft schneller ___ (sein).
+    answers: [ist, war]
+    explanation:
+      en: After *dass* the verb goes to the end. With *man* it is *ist*. *war* is also correct German.
+      fa: پس از *dass* فعل به پایان جمله می‌رود. با *man* می‌شود *ist*. *war* هم درست است.
+      de: Nach *dass* steht das Verb am Ende. Bei *man* heißt es *ist*. *war* ist auch richtig.
+
+  - id: q18
+    type: typed-gap-fill
+    prompt: Ich hoffe, das ist jetzt klarer. Habe ich deine Frage ___ (beantworten)?
+    answers: [beantwortet]
+    explanation:
+      en: "*beantworten* is inseparable, so its Partizip II has no *ge-*: *beantwortet*."
+      fa: "*beantworten* فعل جدانشدنی است، پس صفت مفعولی (*Partizip II*) آن *ge-* ندارد: *beantwortet*."
+      de: "*beantworten* ist untrennbar, also hat das Partizip II kein *ge-*: *beantwortet*."
+
+  - id: q19
+    type: typed-gap-fill
+    prompt: Ich meine ___ (da + mit), dass man in der Stadt mit dem Fahrrad oft schneller ist.
+    answers: [damit]
+    explanation:
+      en: "*damit* points ahead to the *dass* clause: *Ich meine damit, dass …*"
+      fa: "*damit* به جملهٔ پیرو با *dass* اشاره می‌کند: *Ich meine damit, dass …*"
+      de: "*damit* zeigt auf den Satz mit *dass*: *Ich meine damit, dass …*"
+
+  - id: q20
+    type: typed-gap-fill
+    prompt: Ich hoffe, das ist jetzt klarer. Habe ich ___ (dein) Frage beantwortet?
+    answers: [deine]
+    explanation:
+      en: "*die Frage* is feminine and the direct object: *deine Frage*."
+      fa: "*Frage* اسم مؤنث (*die*) و مفعول مستقیم است: *deine Frage*."
+      de: "Es heißt *die Frage*, und sie ist das direkte Objekt: *deine Frage*."
+
+review:
+  - reviewer: an independent AI agent (a fresh subagent, blind to the key); q19 by a
+      second fresh agent
+    date: 2026-11-28
+    questions:
+      q1: 5e7b07c7
+      q2: d1a0926b
+      q3: d92507dc
+      q4: bee386d0
+      q5: 1938051b
+      q6: ad904e24
+      q7: b0250d85
+      q8: 266188f3
+      q9: 86d94af0
+      q10: eb8a6198
+      q11: 531d529e
+      q12: 3f2b9cbe
+      q13: 477d0898
+      q14: 0871910f
+      q15: 9e86d739
+      q16: 353c8475
+      q17: a541c23b
+      q18: 86360eb6
+      q19: e31f1546
+      q20: 51a8854f
