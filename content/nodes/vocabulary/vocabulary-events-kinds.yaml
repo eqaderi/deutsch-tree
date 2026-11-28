@@ -5,7 +5,7 @@ kind: vocabulary
 level: B1
 chapter: b1-words-general
 order: 3
-status: coming-soon
+status: published
 title:
   en: "Events, kinds and details"
   fa: "رویدادها، گونه‌ها و جزئیات"
@@ -36,7 +36,7 @@ words:
     meaning:
       en: to occur, to happen (an accident, an event)
       fa: روی دادن (حادثه یا رویداد)
-    definition: passieren, vor allem bei einem Unfall oder bei etwas Wichtigem
+    definition: passieren; man sagt es vor allem von einem Unfall oder von etwas Wichtigem
     example:
       de: Der Unfall ereignete sich gegen 22 Uhr auf der Autobahn.
       en: The accident took place at around 10 pm on the motorway.
@@ -57,6 +57,7 @@ words:
       de: Die Hochzeit war das Ereignis des Jahres im Dorf.
       en: The wedding was the event of the year in the village.
       fa: آن عروسی رویداد سال در روستا بود.
+    alsoAccepted: [das Geschehnis, das Vorkommnis]
 
   - word: vorkommen
     class: verb
@@ -83,6 +84,7 @@ words:
       de: Heute fällt der Deutschkurs aus, die Lehrerin ist krank.
       en: The German class is cancelled today; the teacher is ill.
       fa: کلاس آلمانی امروز برگزار نمی‌شود؛ معلم بیمار است.
+    alsoAccepted: [entfallen]
 
   - word: eröffnen
     class: verb
@@ -110,6 +112,7 @@ words:
       de: Zur Eröffnung gibt es Kaffee und Kuchen gratis.
       en: For the opening there is free coffee and cake.
       fa: به مناسبت افتتاح، قهوه و کیک رایگان است.
+    alsoAccepted: [die Einweihung]
 
   - word: Fall
     class: noun
@@ -132,12 +135,13 @@ words:
     level: B1
     meaning:
       en: condition, state
-      fa: وضعیت، حال
+      fa: وضعیت (مثلاً نو، کهنه یا خراب)
     definition: wie etwas oder jemand gerade ist, zum Beispiel neu, alt, gesund oder kaputt
     example:
       de: Das Auto ist alt, aber in einem guten Zustand.
       en: The car is old, but in good condition.
       fa: ماشین قدیمی است، اما وضعیتش خوب است.
+    alsoAccepted: [die Verfassung]
 
   - word: Stufe
     class: noun
@@ -182,7 +186,7 @@ words:
       de: Sie arbeitet seit zehn Jahren im sozialen Bereich.
       en: She has been working in the social sector for ten years.
       fa: او ده سال است که در حوزهٔ امور اجتماعی کار می‌کند.
-    alsoAccepted: [das Gebiet]
+    alsoAccepted: [das Gebiet, das Feld]
 
   - word: Struktur
     class: noun
@@ -197,6 +201,7 @@ words:
       de: Der Text hat eine klare Struktur.
       en: The text has a clear structure.
       fa: این متن ساختار روشنی دارد.
+    alsoAccepted: [der Aufbau]
 
   - word: System
     class: noun
@@ -221,7 +226,7 @@ words:
     meaning:
       en: detail
       fa: جزء، نکتهٔ جزئی
-    definition: ein kleiner Teil von etwas Größerem
+    definition: ein kleiner Punkt, den man oft nicht gleich sieht, zum Beispiel in einem Bild oder in einem Plan
     example:
       de: Die Details besprechen wir morgen.
       en: We'll discuss the details tomorrow.
@@ -253,7 +258,7 @@ words:
     meaning:
       en: model (of a product)
       fa: مدل
-    definition: eine bestimmte Form von einem Produkt, zum Beispiel von einem Auto oder einem Handy
+    definition: ein Produkt, das eine Firma unter einem eigenen Namen baut und verkauft, zum Beispiel ein Auto oder ein Handy
     example:
       de: Dieses Handy ist das neueste Modell.
       en: This phone is the latest model.
@@ -267,7 +272,7 @@ words:
     level: B1
     meaning:
       en: list
-      fa: فهرست
+      fa: فهرست (مثلاً فهرست خرید)
     definition: Namen oder Dinge, die man untereinander aufschreibt
     example:
       de: Ich schreibe eine Liste, damit ich beim Einkaufen nichts vergesse.
@@ -288,3 +293,8 @@ words:
       en: He's a quiet type.
       fa: آدم آرامی است.
     tooCloseTo: [Art, Modell]
+
+review:
+  reviewer: an independent AI agent
+  date: 2026-11-28
+  pool: 0dc045fca27b8247

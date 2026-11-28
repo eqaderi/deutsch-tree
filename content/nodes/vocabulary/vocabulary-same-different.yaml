@@ -5,7 +5,7 @@ kind: vocabulary
 level: B1
 chapter: b1-words-general
 order: 4
-status: coming-soon
+status: published
 title:
   en: "Same or different? Usual or strange?"
   fa: "یکسان یا متفاوت؟ معمولی یا عجیب؟"
@@ -16,7 +16,7 @@ words:
     class: adjective
     level: B1
     meaning:
-      en: similar, alike
+      en: similar, alike (almost the same)
       fa: شبیه، مشابه
     definition: fast gleich, aber nicht ganz
     example:
@@ -49,20 +49,21 @@ words:
       de: Für Kinder gibt es spezielle Kurse am Nachmittag.
       en: There are special courses for children in the afternoon.
       fa: برای بچه‌ها بعدازظهرها کلاس‌های ویژه‌ای هست.
+    alsoAccepted: [spezifisch, besondere, besonderer, besonderes]
     tooCloseTo: [besondere, bestimmt]
 
   - word: besondere
     class: adjective
     level: B1
     meaning:
-      en: special, particular (out of the ordinary)
-      fa: خاص، استثنایی
+      en: special, particular (not like the others)
+      fa: خاص (متفاوت با بقیه)
     definition: nicht so wie die anderen; oft wichtiger oder schöner als sonst
     example:
       de: Heute ist ein besonderer Tag für uns.
       en: Today is a special day for us.
       fa: امروز روز خاصی برای ماست.
-    alsoAccepted: [besonderer, besonderes, besonderen]
+    alsoAccepted: [besonderer, besonderes, besonderen, besonders, speziell]
     tooCloseTo: [speziell, ungewöhnlich, bestimmt]
 
   - word: bestimmt
@@ -70,7 +71,7 @@ words:
     level: B1
     meaning:
       en: certain, particular (one that is meant, though not named)
-      fa: معین، مشخص
+      fa: معین (همان که در نظر است)
     definition: genau eine Sache oder Person, auch wenn man nicht sagt, welche
     example:
       de: Suchst du ein bestimmtes Buch?
@@ -83,7 +84,7 @@ words:
     level: B1
     meaning:
       en: individual (suited to each person)
-      fa: فردی، متناسب با هر شخص
+      fa: متناسب با هر فرد
     definition: für jeden Menschen anders, so, wie er es braucht
     example:
       de: Die Lehrerin gibt jedem Schüler individuelle Tipps.
@@ -115,6 +116,7 @@ words:
       de: Die Preise sind in allen Filialen einheitlich.
       en: The prices are the same in all branches.
       fa: قیمت‌ها در همهٔ شعبه‌ها یکسان است.
+    alsoAccepted: [gleich]
     tooCloseTo: [derselbe, ähnlich]
 
   - word: unterschiedlich
@@ -122,7 +124,7 @@ words:
     level: B1
     meaning:
       en: different, varying
-      fa: متفاوت، گوناگون
+      fa: گوناگون (با هم فرق دارند)
     definition: nicht gleich; mal so, mal anders
     example:
       de: Meine Geschwister haben ganz unterschiedliche Hobbys.
@@ -135,12 +137,13 @@ words:
     level: B1
     meaning:
       en: reverse, the other way round
-      fa: برعکس، وارونه
+      fa: برعکس (از آن طرف)
     definition: genau anders herum
     example:
       de: Nicht ich habe ihn angerufen, es war umgekehrt.
       en: I didn't call him; it was the other way round.
       fa: من به او زنگ نزدم؛ ماجرا برعکس بود.
+    alsoAccepted: [andersherum, anders herum]
 
   - word: üblich
     class: adjective
@@ -153,7 +156,7 @@ words:
       de: In Deutschland ist es üblich, pünktlich zu sein.
       en: In Germany it is usual to be on time.
       fa: در آلمان معمول است که آدم سر وقت باشد.
-    alsoAccepted: [gewöhnlich]
+    alsoAccepted: [gewöhnlich, normal]
 
   - word: ungewöhnlich
     class: adjective
@@ -166,6 +169,7 @@ words:
       de: Für Juli ist das Wetter ungewöhnlich kalt.
       en: The weather is unusually cold for July.
       fa: هوا برای ماه ژوئیه به‌طور غیرعادی سرد است.
+    alsoAccepted: [außergewöhnlich]
     tooCloseTo: [merkwürdig, seltsam, besondere]
 
   # merkwürdig and seltsam mean the same; each accepts the other.
@@ -180,7 +184,7 @@ words:
       de: Gestern ist mir etwas Merkwürdiges passiert.
       en: Something strange happened to me yesterday.
       fa: دیروز اتفاق عجیبی برایم افتاد.
-    alsoAccepted: [seltsam, komisch]
+    alsoAccepted: [seltsam, komisch, eigenartig]
     tooCloseTo: [seltsam, ungewöhnlich]
 
   - word: seltsam
@@ -194,7 +198,7 @@ words:
       de: Er benimmt sich in letzter Zeit sehr seltsam.
       en: He has been behaving very strangely lately.
       fa: این اواخر خیلی عجیب رفتار می‌کند.
-    alsoAccepted: [merkwürdig, komisch]
+    alsoAccepted: [merkwürdig, komisch, eigenartig]
     tooCloseTo: [merkwürdig, ungewöhnlich]
 
   - word: sogenannt
@@ -214,7 +218,7 @@ words:
     level: B1
     meaning:
       en: such (ones), like these
-      fa: چنین، این‌گونه
+      fa: چنین (چیزهایی)، این‌گونه
     definition: so wie diese
     example:
       de: Solche Schuhe trage ich nicht gern.
@@ -233,7 +237,7 @@ words:
       de: Wir wohnen seit zehn Jahren in derselben Straße.
       en: We have lived in the same street for ten years.
       fa: ده سال است که در همان خیابان زندگی می‌کنیم.
-    alsoAccepted: [dieselbe, dasselbe, der gleiche]
+    alsoAccepted: [dieselbe, dasselbe, der gleiche, ebendieser]
     tooCloseTo: [einheitlich, ähnlich]
 
   - word: selber
@@ -261,7 +265,7 @@ words:
       de: Gib mir irgendein Buch, ich will nur ein bisschen lesen.
       en: Give me any book; I just want to read a little.
       fa: یک کتاب، هر کتابی، به من بده؛ فقط می‌خواهم کمی بخوانم.
-    alsoAccepted: [irgendeine, irgendeinen, irgendeinem, irgendeiner]
+    alsoAccepted: [irgendeine, irgendeinen, irgendeinem, irgendeiner, irgendwelche]
     tooCloseTo: [bestimmt]
 
   - word: auseinander
@@ -269,8 +273,8 @@ words:
     level: B1
     meaning:
       en: apart
-      fa: دور از هم، جدا از هم
-    definition: nicht zusammen, mit Platz dazwischen
+      fa: از هم دور
+    definition: mit Abstand zwischen den Dingen oder Menschen
     example:
       de: Die beiden Dörfer liegen weit auseinander.
       en: The two villages are far apart.
@@ -288,6 +292,7 @@ words:
       de: Nach der Party war die ganze Wohnung durcheinander.
       en: After the party the whole flat was in a mess.
       fa: بعد از مهمانی کل آپارتمان به هم ریخته بود.
+    alsoAccepted: [verwirrt, unordentlich]
 
   - word: voneinander
     class: adverb
@@ -301,3 +306,8 @@ words:
       en: We haven't heard from each other for a long time.
       fa: مدت‌هاست که از همدیگر خبری نداریم.
     tooCloseTo: [auseinander]
+
+review:
+  reviewer: an independent AI agent
+  date: 2026-11-28
+  pool: 21caf253e84780ab

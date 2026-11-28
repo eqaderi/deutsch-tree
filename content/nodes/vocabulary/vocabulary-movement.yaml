@@ -5,7 +5,7 @@ kind: vocabulary
 level: B1
 chapter: b1-words-general
 order: 1
-status: coming-soon
+status: published
 title:
   en: "Moving and handling"
   fa: "حرکت دادن و به دست گرفتن"
@@ -23,6 +23,7 @@ words:
       de: Du musst den Schlüssel zweimal nach links drehen.
       en: You have to turn the key to the left twice.
       fa: باید کلید را دو بار به چپ بچرخانی.
+    alsoAccepted: [umdrehen]
     tooCloseTo: [umdrehen]
 
   # The scope list gives "(sich)": the node teaches "sich umdrehen", to turn round.
@@ -31,13 +32,14 @@ words:
     reflexive: sich
     level: B1
     meaning:
-      en: to turn round (to look behind you)
-      fa: برگشتن و پشت سر را نگاه کردن
-    definition: den Kopf oder den ganzen Körper so bewegen, dass man nach hinten sieht
+      en: to turn round (to face the other way)
+      fa: برگشتن، رو برگرداندن (به سمت پشت سر)
+    definition: den Kopf oder den ganzen Körper in die andere Richtung drehen
     example:
       de: Als ich meinen Namen hörte, drehte ich mich um.
       en: When I heard my name, I turned round.
       fa: وقتی اسمم را شنیدم، برگشتم و پشت سرم را نگاه کردم.
+    alsoAccepted: [sich herumdrehen]
     tooCloseTo: [drehen]
 
   - word: heben
@@ -78,7 +80,7 @@ words:
       de: Im vollen Bus hat mich jemand von hinten gestoßen.
       en: On the crowded bus someone shoved me from behind.
       fa: در اتوبوس شلوغ کسی از پشت به من تنه زد.
-    alsoAccepted: [schubsen]
+    alsoAccepted: [schubsen, anstoßen, anrempeln, rempeln]
     tooCloseTo: [schieben, schlagen]
 
   - word: schlagen
@@ -111,13 +113,14 @@ words:
     class: verb
     level: B1
     meaning:
-      en: to reach (for), to grab
-      fa: دست دراز کردن (به سوی چیزی)، چنگ زدن
+      en: to reach (for something with your hand)
+      fa: دست دراز کردن (به سوی چیزی)
     definition: die Hand schnell zu etwas bewegen, um es zu nehmen
     example:
       de: Das Kind greift nach dem Ball.
       en: The child reaches for the ball.
       fa: بچه دستش را به سوی توپ دراز می‌کند.
+    alsoAccepted: [zugreifen]
     tooCloseTo: [fassen, festhalten]
 
   - word: fassen
@@ -125,13 +128,13 @@ words:
     level: B1
     meaning:
       en: to take hold of, to grip
-      fa: با دست چسبیدن، (بازوی کسی را) گرفتن
+      fa: (مثلاً بازوی کسی را) با دست گرفتن
     definition: etwas oder jemanden mit der Hand nehmen und halten
     example:
       de: Er fasste sie am Arm und zog sie zur Seite.
       en: He took hold of her arm and pulled her aside.
       fa: بازویش را گرفت و او را به کناری کشید.
-    alsoAccepted: [packen, ergreifen]
+    alsoAccepted: [packen, ergreifen, greifen]
     tooCloseTo: [greifen, festhalten]
 
   - word: festhalten
@@ -158,6 +161,7 @@ words:
       de: Er steckt das Handy in die Jackentasche.
       en: He puts his phone in his jacket pocket.
       fa: گوشی‌اش را در جیب کاپشنش می‌گذارد.
+    alsoAccepted: [hineinstecken, einstecken]
 
   - word: treiben
     class: verb
@@ -182,6 +186,7 @@ words:
       de: Er ging auf die Frau zu und fragte nach dem Weg.
       en: He walked up to the woman and asked the way.
       fa: به طرف آن زن رفت و راه را پرسید.
+    alsoAccepted: [hingehen, herangehen]
     tooCloseTo: [nähern, entgegenkommen]
 
   # The scope list gives "sich": the verb is always "sich nähern".
@@ -197,6 +202,7 @@ words:
       de: Der Zug nähert sich dem Bahnhof.
       en: The train is approaching the station.
       fa: قطار به ایستگاه نزدیک می‌شود.
+    alsoAccepted: [näherkommen, näher kommen, herankommen]
     tooCloseTo: [zugehen, entgegenkommen]
 
   - word: eilen
@@ -205,12 +211,12 @@ words:
     meaning:
       en: to hurry, to rush (somewhere)
       fa: شتافتن، با عجله رفتن
-    definition: sehr schnell irgendwohin gehen, weil man wenig Zeit hat
+    definition: sich beeilen und schnell irgendwohin gehen
     example:
       de: Nach der Arbeit eilte sie zum Bahnhof.
       en: After work she hurried to the station.
       fa: بعد از کار با عجله به ایستگاه رفت.
-    alsoAccepted: [sich beeilen, hetzen]
+    alsoAccepted: [sich beeilen, hetzen, hasten]
     tooCloseTo: [Eile]
 
   - word: Eile
@@ -221,11 +227,12 @@ words:
     meaning:
       en: hurry, haste
       fa: عجله
-    definition: wenn man wenig Zeit hat und schnell sein muss
+    definition: wenn man sich beeilen muss
     example:
       de: Ich bin in Eile. Können wir später telefonieren?
       en: I'm in a hurry. Can we talk on the phone later?
       fa: عجله دارم. می‌شود بعداً تلفنی صحبت کنیم؟
+    alsoAccepted: [die Hast]
 
   - word: eintreten
     class: verb
@@ -270,8 +277,8 @@ words:
     reflexive: sich
     level: B1
     meaning:
-      en: to be (located), to be situated
-      fa: قرار داشتن (در جایی)
+      en: to be (somewhere; a formal word)
+      fa: (در جایی) بودن، قرار داشتن (واژهٔ رسمی)
     definition: an einem Ort sein; das sagt man vor allem in Texten und Durchsagen
     example:
       de: Die Toiletten befinden sich im ersten Stock.
@@ -302,7 +309,7 @@ words:
       de: Dieses Mittel entfernt auch alte Flecken.
       en: This product removes old stains too.
       fa: این ماده لکه‌های کهنه را هم پاک می‌کند.
-    alsoAccepted: [beseitigen, wegmachen]
+    alsoAccepted: [beseitigen, wegmachen, abmachen]
 
   - word: entgegenkommen
     class: verb
@@ -321,13 +328,14 @@ words:
     class: verb
     level: B1
     meaning:
-      en: to break
+      en: to break (into pieces)
       fa: شکستن
-    definition: kaputtgehen, sodass zwei oder mehr Stücke entstehen; oder etwas so kaputtmachen
+    definition: in zwei oder mehr Stücke gehen, zum Beispiel ein Knochen oder ein Ast; oder etwas so teilen
     example:
       de: Beim Skifahren hat er sich das Bein gebrochen.
       en: He broke his leg skiing.
       fa: موقع اسکی پایش شکست.
+    alsoAccepted: [zerbrechen]
 
   - word: Schritt
     class: noun
@@ -354,3 +362,9 @@ words:
       de: Wir müssen jetzt los, sonst verpassen wir den Zug.
       en: We have to be off now, or we'll miss the train.
       fa: حالا باید راه بیفتیم، وگرنه به قطار نمی‌رسیم.
+    alsoAccepted: [los geht's, auf geht's]
+
+review:
+  reviewer: an independent AI agent
+  date: 2026-11-28
+  pool: dbcb58a4b336974c

@@ -5,7 +5,7 @@ kind: vocabulary
 level: B1
 chapter: b1-words-general
 order: 5
-status: coming-soon
+status: published
 title:
   en: "Ideal, correct, necessary: judging things"
   fa: "ایده‌آل، درست، لازم: ارزیابی کردن"
@@ -23,6 +23,7 @@ words:
       de: Das Wetter war ideal für einen Ausflug.
       en: The weather was ideal for an outing.
       fa: هوا برای گردش ایده‌آل بود.
+    alsoAccepted: [optimal]
     tooCloseTo: [perfekt]
 
   - word: perfekt
@@ -36,6 +37,7 @@ words:
       de: Ihr Deutsch ist fast perfekt.
       en: Her German is almost perfect.
       fa: آلمانی او تقریباً بی‌نقص است.
+    alsoAccepted: [vollkommen, makellos, fehlerlos]
     tooCloseTo: [ideal, korrekt]
 
   # prima and klasse are both informal "great"; each accepts the other.
@@ -50,7 +52,7 @@ words:
       de: Das hast du prima gemacht!
       en: You did that really well!
       fa: عالی انجامش دادی!
-    alsoAccepted: [klasse, super, toll, spitze]
+    alsoAccepted: [klasse, super, toll, spitze, genial]
     tooCloseTo: [klasse]
 
   - word: klasse
@@ -64,7 +66,7 @@ words:
       de: Das Konzert gestern war echt klasse.
       en: The concert yesterday was really brilliant.
       fa: کنسرت دیروز واقعاً معرکه بود.
-    alsoAccepted: [prima, super, toll, spitze]
+    alsoAccepted: [prima, super, toll, spitze, genial]
     tooCloseTo: [prima]
 
   - word: positiv
@@ -116,6 +118,7 @@ words:
       de: Vor der Reise haben wir das Auto gründlich geputzt.
       en: Before the trip we cleaned the car thoroughly.
       fa: پیش از سفر ماشین را حسابی و با دقت تمیز کردیم.
+    alsoAccepted: [sorgfältig]
     tooCloseTo: [intensiv]
 
   - word: intensiv
@@ -142,6 +145,7 @@ words:
       de: Die Anleitung ist viel zu kompliziert.
       en: The instructions are far too complicated.
       fa: دفترچهٔ راهنما بیش از حد پیچیده است.
+    alsoAccepted: [komplex]
 
   - word: nötig
     class: adjective
@@ -180,6 +184,7 @@ words:
       de: Meine Arbeitszeiten sind sehr flexibel.
       en: My working hours are very flexible.
       fa: ساعت‌های کاری من خیلی منعطف است.
+    alsoAccepted: [anpassungsfähig]
 
   - word: passiv
     class: adjective
@@ -192,6 +197,7 @@ words:
       de: Im Unterricht ist er oft passiv und sagt nichts.
       en: In class he is often passive and says nothing.
       fa: او سر کلاس اغلب منفعل است و چیزی نمی‌گوید.
+    alsoAccepted: [inaktiv]
 
   - word: populär
     class: adjective
@@ -217,6 +223,7 @@ words:
       de: Bei der Sitzung waren nur sechs Kollegen anwesend.
       en: Only six colleagues were present at the meeting.
       fa: در جلسه فقط شش همکار حاضر بودند.
+    alsoAccepted: [da, zugegen]
     tooCloseTo: [bereit]
 
   - word: abwesend
@@ -230,6 +237,7 @@ words:
       de: Herr Braun ist diese Woche abwesend.
       en: Mr Braun is away this week.
       fa: آقای براون این هفته غایب است.
+    alsoAccepted: [weg, fort, nicht da]
 
   - word: sichtbar
     class: adjective
@@ -254,6 +262,7 @@ words:
       de: Der Park ist für alle frei zugänglich.
       en: The park is freely accessible to everyone.
       fa: پارک برای همه آزادانه در دسترس است.
+    alsoAccepted: [erreichbar]
 
   - word: interessiert
     class: adjective
@@ -278,7 +287,7 @@ words:
       de: Die Zahl der Plätze ist begrenzt.
       en: The number of places is limited.
       fa: تعداد جاها محدود است.
-    alsoAccepted: [beschränkt]
+    alsoAccepted: [beschränkt, limitiert]
 
   - word: recht
     class: adjective
@@ -291,7 +300,7 @@ words:
       de: Ist es Ihnen recht, wenn wir den Termin auf Freitag legen?
       en: Is it all right with you if we move the appointment to Friday?
       fa: اگر قرار را به جمعه منتقل کنیم، برایتان مناسب است؟
-    alsoAccepted: [in Ordnung]
+    alsoAccepted: [in Ordnung, okay]
     tooCloseTo: [o.k., korrekt]
 
   - word: "o.k."
@@ -351,3 +360,8 @@ words:
       fa: می‌شود لطفاً نمک را به من بدهی؟
     alsoAccepted: [ausreichen, genügen]
     tooCloseTo: [ausreichen, genügen]
+
+review:
+  reviewer: an independent AI agent
+  date: 2026-11-28
+  pool: b775a3601b832788
