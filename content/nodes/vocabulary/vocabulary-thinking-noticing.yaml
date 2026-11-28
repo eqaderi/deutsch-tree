@@ -38,7 +38,7 @@ words:
       de: Wir überlegen noch, ob wir im Sommer nach Italien fahren.
       en: We're still considering whether to go to Italy in the summer.
       fa: هنوز داریم سبک‌سنگین می‌کنیم که تابستان به ایتالیا برویم یا نه.
-    alsoAccepted: [nachdenken]
+    alsoAccepted: [nachdenken, sich überlegen, abwägen]
 
   - word: Gedanke
     class: noun
@@ -61,7 +61,7 @@ words:
     meaning:
       en: to suspect, to guess
       fa: حدس زدن، گمان کردن
-    definition: denken, dass etwas wahrscheinlich so ist, ohne es sicher zu wissen
+    definition: raten, was wahrscheinlich stimmt, ohne es sicher zu wissen
     example:
       de: Ich vermute, dass der Zug wieder Verspätung hat.
       en: I suspect the train is late again.
@@ -101,11 +101,12 @@ words:
     meaning:
       en: to doubt
       fa: شک داشتن، تردید داشتن
-    definition: nicht glauben können, dass etwas wahr oder richtig ist
+    definition: nicht sicher sein, ob etwas wahr oder richtig ist
     example:
       de: Ich zweifle daran, dass er die Wahrheit sagt.
       en: I doubt that he's telling the truth.
       fa: شک دارم که حقیقت را بگوید.
+    alsoAccepted: [bezweifeln]
     tooCloseTo: [Zweifel]
 
   - word: Zweifel
@@ -160,18 +161,20 @@ words:
       de: Ich habe dich mit der neuen Brille fast nicht erkannt.
       en: I almost didn't recognise you with your new glasses.
       fa: با عینک تازه‌ات نزدیک بود نشناسمت.
+    alsoAccepted: [wiedererkennen]
 
   - word: bemerken
     class: verb
     level: B1
     meaning:
       en: to notice
-      fa: متوجه شدن
+      fa: متوجه چیزی شدن (با دیدن یا شنیدن)
     definition: etwas sehen oder hören, oft ohne es zu suchen
     example:
       de: Hast du bemerkt, dass Lisa eine neue Frisur hat?
       en: Did you notice that Lisa has a new haircut?
       fa: متوجه شدی که لیزا مدل موی تازه‌ای دارد؟
+    alsoAccepted: [merken]
     tooCloseTo: [auffallen]
 
   - word: beobachten
@@ -204,8 +207,8 @@ words:
     level: B1
     meaning:
       en: to establish, to determine (that something is so)
-      fa: تشخیص دادن، مشخص کردن (که چیزی چنین است)
-    definition: durch Prüfen oder Sehen sicher wissen, dass etwas so ist
+      fa: معلوم کردن، مشخص کردن (که چیزی چنین است)
+    definition: etwas prüfen und dann sicher sagen, wie es ist, zum Beispiel als Arzt
     example:
       de: Der Arzt hat festgestellt, dass mein Bein gebrochen ist.
       en: The doctor established that my leg is broken.
@@ -216,8 +219,8 @@ words:
     class: verb
     level: B1
     meaning:
-      en: to find out
-      fa: کشف کردن، پیدا کردن (پاسخ یا اطلاعات)
+      en: to find out (by searching or asking)
+      fa: پیدا کردن (پاسخ یا اطلاعات، با جست‌وجو یا پرسیدن)
     definition: eine Antwort oder Information suchen und am Ende finden
     example:
       de: Ich muss herausfinden, wann der letzte Bus fährt.
@@ -263,7 +266,7 @@ words:
       de: Das war ein guter Einfall!
       en: That was a good idea!
       fa: فکر خوبی بود!
-    alsoAccepted: [die Idee]
+    alsoAccepted: [die Idee, der Geistesblitz]
     tooCloseTo: [Gedanke]
 
   - word: Erinnerung
@@ -298,8 +301,8 @@ words:
     class: adjective
     level: B1
     meaning:
-      en: easy to understand, clear
-      fa: قابل‌فهم، روشن
+      en: understandable, easy to understand
+      fa: قابل‌فهم، فهمیدنی
     definition: so, dass man es ohne Probleme verstehen kann
     example:
       de: Die Lehrerin erklärt alles sehr verständlich.
@@ -315,11 +318,12 @@ words:
     meaning:
       en: point, sense (of doing something)
       fa: فایده، معنا (ی یک کار)
-    definition: das, was eine Sache gut oder wichtig macht; warum es sich lohnt, sie zu tun
+    definition: der Grund, warum es sich lohnt, etwas zu tun
     example:
       de: Es hat keinen Sinn, heute noch anzurufen, das Büro ist schon zu.
       en: There's no point in calling today, the office is already closed.
       fa: امروز دیگر زنگ زدن فایده‌ای ندارد؛ دفتر بسته است.
+    alsoAccepted: [der Zweck]
     tooCloseTo: [Bedeutung]
 
   - word: sinnvoll
@@ -327,7 +331,7 @@ words:
     level: B1
     meaning:
       en: sensible, worthwhile
-      fa: معقول، بامعنا
+      fa: بامعنا، مفید (کاری که ارزش انجامش را دارد)
     definition: so, dass es einen guten Grund gibt, es zu tun
     example:
       de: Es ist sinnvoll, vor der Reise eine Versicherung abzuschließen.
@@ -345,6 +349,7 @@ words:
       de: Es ist sinnlos, mit ihm zu streiten.
       en: It's pointless arguing with him.
       fa: بحث کردن با او بی‌فایده است.
+    alsoAccepted: [zwecklos, nutzlos]
 
   - word: Bedeutung
     class: noun
@@ -354,7 +359,7 @@ words:
     meaning:
       en: meaning (of a word or sign)
       fa: معنی (واژه یا نشانه)
-    definition: das, was ein Wort oder ein Bild sagen will
+    definition: das, was man im Wörterbuch zu einem Wort findet; was ein Wort oder ein Zeichen sagt
     example:
       de: Dieses Wort hat zwei Bedeutungen.
       en: This word has two meanings.

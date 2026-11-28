@@ -25,6 +25,7 @@ words:
       de: Nach dem Film gab es eine lange Diskussion.
       en: After the film there was a long discussion.
       fa: بعد از فیلم بحث طولانی‌ای درگرفت.
+    alsoAccepted: [die Debatte]
 
   - word: Standpunkt
     class: noun
@@ -39,7 +40,7 @@ words:
       de: Ich verstehe deinen Standpunkt, aber ich sehe das anders.
       en: I understand your point of view, but I see it differently.
       fa: دیدگاهت را می‌فهمم، اما من طور دیگری به آن نگاه می‌کنم.
-    alsoAccepted: [die Ansicht, die Sichtweise]
+    alsoAccepted: [die Ansicht, die Sichtweise, die Position, die Meinung, die Auffassung]
     tooCloseTo: [Überzeugung]
 
   - word: Überzeugung
@@ -49,8 +50,8 @@ words:
     level: B1
     meaning:
       en: conviction, firm belief
-      fa: باور، اعتقاد
-    definition: etwas, das man ganz fest glaubt
+      fa: اعتقاد راسخ، یقین (به درستی چیزی)
+    definition: das sichere Gefühl, dass etwas richtig oder wahr ist
     example:
       de: Es ist meine Überzeugung, dass jeder Mensch eine zweite Chance verdient.
       en: It's my conviction that everyone deserves a second chance.
@@ -118,6 +119,7 @@ words:
       de: Da stimme ich dir völlig zu.
       en: I completely agree with you there.
       fa: در این مورد کاملاً با تو موافقم.
+    alsoAccepted: [einverstanden sein]
     tooCloseTo: [Zustimmung]
 
   - word: Zustimmung
@@ -133,6 +135,7 @@ words:
       de: Für die Reise brauchst du die Zustimmung deiner Eltern.
       en: You need your parents' approval for the trip.
       fa: برای این سفر به موافقت پدر و مادرت نیاز داری.
+    alsoAccepted: [das Einverständnis]
 
   # zusagen and absagen are taught as a pair: to say you will come, and to call something off.
   - word: zusagen
@@ -166,11 +169,12 @@ words:
     meaning:
       en: to accept (something as it is)
       fa: پذیرفتن، قبول کردن (چیزی که هست)
-    definition: mit etwas einverstanden sein und es so lassen, wie es ist
+    definition: etwas annehmen, auch wenn man es nicht gut findet
     example:
       de: Ich akzeptiere deine Entscheidung.
       en: I accept your decision.
       fa: تصمیمت را می‌پذیرم.
+    alsoAccepted: [hinnehmen]
     tooCloseTo: [anerkennen]
 
   - word: anerkennen
@@ -245,12 +249,13 @@ words:
     level: B1
     meaning:
       en: fact
-      fa: واقعیت
+      fa: واقعیت (امری که ثابت شده است)
     definition: etwas, das wirklich so ist und das man beweisen kann
     example:
       de: Es ist eine Tatsache, dass Rauchen krank macht.
       en: It's a fact that smoking makes you ill.
       fa: سیگار بیمار می‌کند؛ این یک واقعیت است.
+    alsoAccepted: [der Fakt]
     tooCloseTo: [Wahrheit, tatsächlich]
 
   - word: tatsächlich
@@ -284,7 +289,7 @@ words:
     class: verb
     level: B1
     meaning:
-      en: to cancel, to call off
+      en: to call off (a meeting or a visit)
       fa: لغو کردن، خبر دادن که نمی‌آیید
     definition: sagen, dass ein Termin nicht stattfindet oder dass man nicht kommt
     example:
@@ -312,25 +317,25 @@ words:
     level: B1
     meaning:
       en: recommendation
-      fa: توصیه، سفارش
-    definition: wenn jemand sagt, was gut für einen ist oder was man nehmen sollte
+      fa: سفارش، توصیه (به چیزی یا کسی)
+    definition: wenn jemand sagt, welches Produkt, welcher Ort oder welche Person gut ist
     example:
       de: Auf Empfehlung meiner Ärztin mache ich jetzt Yoga.
       en: On my doctor's recommendation I now do yoga.
       fa: به توصیهٔ پزشکم حالا یوگا کار می‌کنم.
     tooCloseTo: [Rat, Ratschlag]
 
-  # Rat and Ratschlag are the same advice; each accepts the other. Rat in this sense has no plural:
-  # "Ratschläge" is used in its place ("Räte" are councils).
+  # Rat and Ratschlag are the same advice: they share a meaning and accept each other. Rat in this
+  # sense has no plural: "Ratschläge" is used in its place ("Räte" are councils).
   - word: Rat
     class: noun
     article: der
     number: singular-only
     level: B1
     meaning:
-      en: advice
-      fa: راهنمایی، نصیحت
-    definition: Worte, die einem sagen, was man in einer Situation tun soll
+      en: advice, piece of advice
+      fa: نصیحت، راهنمایی
+    definition: Worte, die einem sagen, was man in einer Situation am besten tun soll
     example:
       de: Kannst du mir einen Rat geben?
       en: Can you give me some advice?
@@ -344,11 +349,12 @@ words:
     plural: Ratschläge
     level: B1
     meaning:
-      en: piece of advice, tip
-      fa: یک نصیحت، توصیهٔ مشخص
-    definition: ein einzelner Tipp, was man tun soll
+      en: advice, piece of advice
+      fa: نصیحت، راهنمایی
+    definition: Worte, die einem sagen, was man in einer Situation am besten tun soll
     example:
       de: Danke für deine Ratschläge, sie haben mir sehr geholfen.
       en: Thanks for your advice, it helped me a lot.
       fa: ممنون از نصیحت‌هایت؛ خیلی به من کمک کردند.
-    alsoAccepted: [der Rat, der Tipp]
+    alsoAccepted: [der Rat]
+    tooCloseTo: [Rat]
