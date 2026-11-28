@@ -389,7 +389,27 @@ practice:
           de: "*Ich komme im Dezember*, *nicht erst im Sommer*, wie sie geschrieben hat."
 
 review:
-  reviewer: Two independent AI agents (Claude Opus 5.5, blind); task t1
-    re-answered by the second after a line of its text was corrected
-  date: 2026-11-28
-  pool: 2a6595318b55c58b
+  - reviewer: Two independent AI agents (Claude Opus 5.5, blind); task t1
+      re-answered by the second after a line of its text was corrected
+    date: 2026-11-28
+    questions:
+      t1/i1: af67ae41
+      t1/i2: 8808bcb6
+      t1/i3: 867c9656
+      t1/i4: 0b94923e
+      t1/i5: 2a318a1e
+      t1/i6: 199c1fe3
+      t1/i7: 2ef41435
+      t1/i8: 41a78a10
+      t1/i9: bd6d7596
+      t1/i10: 26809d45
+      t2/i1: acd6d27c
+      t2/i2: 3c522fa9
+      t2/i3: 60fa2148
+      t2/i4: 22ca51e8
+      t2/i5: e6d1c381
+      t2/i6: "72615591"
+      t2/i7: a661f093
+      t2/i8: abc4eb71
+      t2/i9: 01e5fd40
+      t2/i10: 13a7873b

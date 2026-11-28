@@ -273,7 +273,25 @@ questions:
       de: "Jedes Nomen ist Objekt (Akkusativ): maskulin *einen*, feminin *eine*, neutral *ein*."
 
 review:
-  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, review
-    sheet only; not a person)
-  date: 2026-11-28
-  pool: 7e497a756aa2d37e
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, review
+      sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: cbcc37ab
+      gap-2: b45badf3
+      gap-3: eff891ec
+      gap-4: 7162a02c
+      choice-1: 6e06d20e
+      choice-2: 30da2a07
+      choice-3: af61029a
+      choice-4: 21d47e75
+      true-1: f2b1cc77
+      true-2: f08b7857
+      true-3: f09239d1
+      typed-gap-1: 2e9d5f39
+      typed-gap-2: f185b97b
+      typed-gap-3: d125f9d9
+      typed-gap-4: 0fe204d6
+      error-1: 8b02647a
+      error-2: 08de38dd
+      match-1: 163a5c7c

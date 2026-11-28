@@ -75,7 +75,7 @@ test('a review with no disagreement is recorded with the node, and the node can 
   const result = await recordReview(content, 'grammar-001', [sheet], BY)
 
   expect(result.disagreements).toEqual([])
-  expect(result.record).toMatchObject(BY)
+  expect(result.record).toEqual([expect.objectContaining(BY)])
   const nodeFile = await readFile(path.join(content, PUBLISHED), 'utf8')
   expect(nodeFile).toContain('reviewer: Second fixture reviewer')
   expect(nodeFile).toContain('date: 2026-02-03')
@@ -162,6 +162,46 @@ test('a key that was corrected to settle a disagreement needs no second pass', a
 
   expect(result.disagreements).toEqual([])
   expect(result.record).not.toBeNull()
+})
+
+test('after a change, a review of only the changed question is enough: the others keep their earlier review', async () => {
+  const changed = await fixtureContentWith({
+    [PUBLISHED]: changeNode((node) => {
+      node.questions[1].prompt = 'Du ___ in Bonn.'
+      node.questions[1].options = ['wohne', 'wohnst', 'wohnt']
+    }),
+  })
+  expect((await compileContent(changed)).report.errors).toEqual([
+    expect.objectContaining({ where: 'review', message: expect.stringContaining('--only q2') }),
+  ])
+
+  const second = answered(await blindPool(changed, 'grammar-001', ['q2']), { q2: 'wohnst' })
+  const result = await recordReview(changed, 'grammar-001', [second], BY)
+
+  expect(result.disagreements).toEqual([])
+  expect(result.record).toEqual([
+    expect.objectContaining({ reviewer: 'Fixture reviewer', date: '2026-01-01' }),
+    expect.objectContaining({ ...BY, questions: { q2: expect.any(String) } }),
+  ])
+  expect(Object.keys(result.record?.[0]?.questions ?? {})).not.toContain('q2')
+  expect((await compileContent(changed)).report).toMatchObject({ ok: true, errors: [] })
+})
+
+test('a question that no round of the record covers still needs a reviewer', async () => {
+  const changed = await fixtureContentWith({
+    [PUBLISHED]: changeNode((node) => {
+      node.questions[1].prompt = 'Du ___ in Bonn.'
+      node.questions[1].options = ['wohne', 'wohnst', 'wohnt']
+    }),
+  })
+  const other = answered(await blindPool(changed, 'grammar-001', ['q3']), { q3: 'wohnt' })
+
+  const result = await recordReview(changed, 'grammar-001', [other], BY)
+
+  expect(result.record).toBeNull()
+  expect(result.disagreements).toEqual([
+    { question: 'q2', problem: expect.stringContaining('no reviewer has seen this question') },
+  ])
 })
 
 test('a sheet for another node is refused', async () => {

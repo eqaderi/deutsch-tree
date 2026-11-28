@@ -283,8 +283,27 @@ questions:
       de: "Das Fragewort steht am Anfang, das Verb auf Position 2, die Zeit vor dem Ort."
 
 review:
-  reviewer: two independent AI agents (Claude Opus 5.5 subagents, blind passes on
-    the review sheet only; a second fresh agent re-answered the changed
-    questions; not a person)
-  date: 2026-11-28
-  pool: 0cc41ec32850fe04
+  - reviewer: two independent AI agents (Claude Opus 5.5 subagents, blind passes on
+      the review sheet only; a second fresh agent re-answered the changed
+      questions; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 55453ed4
+      gap-2: ad306c99
+      gap-3: 306acadf
+      gap-4: "57e70284"
+      gap-5: 7ac92866
+      choice-1: 2e31c935
+      true-1: c0ab1d61
+      true-2: 53e7069b
+      true-3: 8b43692f
+      true-4: 4480c4cc
+      true-5: a54dd7f3
+      typed-gap-1: ed17683e
+      typed-gap-2: "92e22183"
+      typed-gap-3: b1b31ef0
+      match-1: 72bac23a
+      order-1: 9540229f
+      order-2: 4a0bec8b
+      order-3: 7f6e4a1d
+      order-4: 99c22f12

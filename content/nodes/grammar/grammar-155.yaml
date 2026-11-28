@@ -319,8 +319,29 @@ questions:
       de: "Leicht ist noch ein Plus der Jacke: *außerdem*. *Ich dagegen* vergleicht mich mit meinem Bruder. Zu *einerseits* gehört *andererseits*."
 
 review:
-  reviewer: an independent AI agent (fresh Claude Opus 5.5 subagents, blind passes
-    on the review sheet only, a second one on the disputed questions; not a
-    person)
-  date: 2026-11-28
-  pool: 06fd4f596a366ee5
+  - reviewer: an independent AI agent (fresh Claude Opus 5.5 subagents, blind passes
+      on the review sheet only, a second one on the disputed questions; not a
+      person)
+    date: 2026-11-28
+    questions:
+      gap-1: 31b4dcdc
+      gap-2: 9b3a3b9d
+      gap-3: a45e1199
+      gap-4: fad3ad10
+      gap-5: a77a40cc
+      choice-1: 6ce4fe47
+      choice-2: 3236419f
+      choice-3: 462ce2e4
+      true-1: 24a98a31
+      true-2: a2609bb7
+      true-3: 259a5d4f
+      true-4: 22a61237
+      true-5: 3278a2f1
+      typed-gap-1: 39559fd2
+      typed-gap-2: fc1e805a
+      typed-gap-3: 73a7ef2b
+      typed-gap-4: e44ad444
+      error-1: a8e2eb43
+      error-2: 07c7ef7c
+      order-1: e3ef1dfb
+      match-1: 4f8bc652

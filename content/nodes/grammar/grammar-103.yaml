@@ -275,7 +275,26 @@ questions:
       de: "*Gern*: Es macht ihm Spaß. *Gut*: Er kann es gut. *Schnell*: Er macht es schnell."
 
 review:
-  reviewer: two independent AI agents (a second fresh agent re-answered the
-    changed or disputed questions)
-  date: 2026-11-28
-  pool: 50378f31805ecb35
+  - reviewer: two independent AI agents (a second fresh agent re-answered the
+      changed or disputed questions)
+    date: 2026-11-28
+    questions:
+      gap-1: 3861b062
+      gap-2: c2f3e7a9
+      gap-3: a48f5729
+      gap-4: 87ea0e65
+      choice-1: 1a6999ec
+      choice-2: 39feee5a
+      true-1: fb290d58
+      true-2: df0aa391
+      true-3: 08d9ec45
+      true-4: 8e59d407
+      true-5: ab971466
+      typed-gap-1: 0b1cb6ce
+      typed-gap-2: 848f9555
+      typed-gap-3: 17c33ebd
+      error-1: 1d089491
+      error-2: 53b366b8
+      order-1: 9f089f17
+      order-2: 948680ad
+      match-1: 2a935f35

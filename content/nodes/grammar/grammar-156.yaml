@@ -368,7 +368,27 @@ questions:
       de: "*Nicht* steht vor dem Partizip (*nicht gelesen*) und vor einem Objekt mit Präposition (*nicht auf den Bus*), aber nach einem Objekt mit *der*, *die* oder *das* (*den Mann nicht*)."
 
 review:
-  reviewer: an independent AI agent (fresh Claude Opus 5.5 subagent, blind pass on
-    the review sheet only; not a person)
-  date: 2026-11-28
-  pool: 5e644243c542b4d5
+  - reviewer: an independent AI agent (fresh Claude Opus 5.5 subagent, blind pass on
+      the review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 1dca16fe
+      gap-2: 06c19585
+      gap-3: 4b1d4b28
+      gap-4: 7a11a2bd
+      choice-1: f10935b3
+      choice-2: b9fc3757
+      choice-3: 4346f1c1
+      true-1: 5e2ce76e
+      true-2: 55d1c6c9
+      true-3: 00ac4c01
+      true-4: d5268a79
+      true-5: 11d6e476
+      typed-gap-1: "53753692"
+      typed-gap-2: 2e324eb3
+      typed-gap-3: 7b3348a9
+      typed-gap-4: ba6f0a1c
+      error-1: "33e55495"
+      order-1: ee82f77d
+      order-2: e9cf7a78
+      match-1: c19b5222

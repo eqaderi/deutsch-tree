@@ -345,7 +345,29 @@ questions:
       de: "Regelmäßige Verben: *ge-* + Stamm + *-t*. Endet der Stamm auf *-t*, dann *-et*: *gearbeitet*, *gewartet*."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: a4eaa95d0ca628a9
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: c82f7fc1
+      gap-2: b4218263
+      gap-3: e24db19a
+      choice-1: eb413e34
+      choice-2: e090571e
+      choice-3: "41107e78"
+      choice-4: 50a72bf4
+      true-1: 0b7d2eba
+      true-2: 33cc1e65
+      true-3: e7a5b236
+      true-4: e6fe1698
+      error-1: fe61cbf3
+      error-2: a0ad7712
+      error-3: 2169e77b
+      typed-gap-1: ca7df2c0
+      typed-gap-2: f05e9ca5
+      typed-gap-3: 505e9e8b
+      typed-gap-4: 58c18356
+      typed-1: bef697a8
+      order-1: 58f1131f
+      order-2: b73b432a
+      match-1: 6cce164d

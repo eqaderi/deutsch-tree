@@ -311,8 +311,30 @@ questions:
       de: "Im Dativ: *der Bus* wird zu *dem Bus*, *die Bahn* zu *der Bahn*, *die Kinder* zu *den Kindern*."
 
 review:
-  reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
-    sheet only: every question again after the hints were rewritten, then the
-    rewritten gaps once more after their key was widened; not people)"
-  date: 2026-11-28
-  pool: fa52dced2bb10055
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: every question again after the hints were rewritten, then the
+      rewritten gaps once more after their key was widened; not people)"
+    date: 2026-11-28
+    questions:
+      gap-1: 6a9a6e7a
+      gap-2: dc070778
+      gap-3: 9619ac71
+      gap-4: 0a03c291
+      gap-5: e1cee8d2
+      choice-1: a01b75c9
+      choice-2: a7f22b13
+      choice-3: a2e08fce
+      true-1: 3eefc279
+      true-2: c4f1d937
+      true-3: 96ed9eca
+      true-4: 3f4e9c5c
+      typed-gap-1: e27fb092
+      typed-gap-2: b412edbe
+      typed-gap-3: 022dbef4
+      typed-gap-4: f82ce57a
+      typed-gap-5: 62456bf5
+      typed-1: 28ccbfb1
+      error-1: 8ba186ff
+      error-2: 65519ac0
+      order-1: 51a0c61a
+      match-1: ffe2493c

@@ -357,7 +357,28 @@ questions:
       de: "Im Nebensatz steht das Modalverb ganz am Ende: *bezahlt werden muss*."
 
 review:
-  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
-    on the review sheet only; not a person)
-  date: 2026-11-28
-  pool: f81cb071cb5c6cd2
+  - reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
+      on the review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      gap-1: 841f43be
+      gap-2: "1338e058"
+      gap-3: e57ebe0d
+      gap-4: 7aed77c7
+      gap-5: 8949c301
+      choice-1: 10eec701
+      choice-2: a556906e
+      choice-3: 84d27087
+      true-1: 92e34e53
+      true-2: 84de7d65
+      true-3: f507f003
+      true-4: e0640d68
+      typed-gap-1: 598733bf
+      typed-gap-2: 619e235e
+      typed-gap-3: f0d3dbe4
+      typed-gap-4: 3a624efb
+      typed-1: 14b5fef9
+      error-1: 792cbe29
+      error-2: 9feba9b9
+      order-1: 3b397fbd
+      order-2: 5f74558e

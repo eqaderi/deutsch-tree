@@ -221,6 +221,21 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   Hygiene: 'Hügi-ehne',
   Kartons: 'Kar-tongs',
   Papageien: 'Papa-geien',
+  // #121: "Job" and "Team" read in the German way, [jˈɔbmɛsə], [tˈeːam]; the spellings give [dʒɔb],
+  // [tiːm]. "Grippefälle" has a long e, [ɡrˈɪpeːfɛlə], and "Zerrung" and "Patin" a wrong stress
+  // or a short a ([tsɛɾrˈʊŋ], [pˈɑtɪn]). In three compounds the voice joins the parts wrongly
+  // ("Versichertenkarte" as [tˌɛn], "Mitarbeiterausweis" as [tˌeːraʊs], "Erdgeschoss" stressed
+  // on "ge"); the hyphen keeps them apart.
+  Jobmesse: 'Dschobmesse',
+  Teambesprechung: 'Tiehmbesprechung',
+  Teamleitern: 'Tiehmleitern',
+  Grippefälle: 'Grippe-fälle',
+  Versichertenkarte: 'Versicherten-karte',
+  Mitarbeiterausweis: 'Mitarbeiter-ausweis',
+  Arbeitsagentur: 'Arbeits-agentur',
+  Erdgeschoss: 'Erd-geschoss',
+  Zerrung: 'Zärrung',
+  Patin: 'Pahtin',
   // The sweep before ready (#39; heard in #103, #105, #107, #97, #100).
   // #103: "größte" is said with a short ö, [ɡrˈœstə]; the h gives the long [ɡrˈøːstə].
   größte: 'gröhßte',
@@ -293,4 +308,11 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   Stadtsparkasse: 'Stadt-sparkasse',
   Vereinsheim: 'Vereins-heim',
   Fußballverein: 'Fuhsball-verein',
+
+  // #123: English loanwords read as German: "Hotline" as [hɔtlˈiːnə], "Streaming" as [ʃtrˈeːamɪŋ];
+  // the spellings give [hˈɔtlaɪn] and [ʃtrˈiːmɪŋ]. The "-erinnen" of "Mitarbeiterinnen" is read
+  // [eːrɪnən]; the double r gives [ɜrɪnən]. Whisper hears all three right in Kerstin's voice.
+  Hotline: 'Hottlein',
+  Streamingdienst: 'Striemingdienst',
+  Mitarbeiterinnen: 'Mitarbeiterrinnen',
 }

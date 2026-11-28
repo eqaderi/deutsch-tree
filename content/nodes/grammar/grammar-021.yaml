@@ -329,8 +329,32 @@ questions:
       de: "*Ich werde*, *du wirst*, *er wird*, *ihr werdet*: Im Singular ist das Verb unregelmäßig."
 
 review:
-  reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
-    sheet only: the whole pool, then typed-1 again after its key was widened to
-    accept a full stop; not people)"
-  date: 2026-11-28
-  pool: 2916359ec1e85cae
+  - reviewer: "independent AI agents (two fresh Claude Opus 5.5 subagents, review
+      sheet only: the whole pool, then typed-1 again after its key was widened
+      to accept a full stop; not people)"
+    date: 2026-11-28
+    questions:
+      gap-1: d9fefb51
+      gap-2: 5269255b
+      gap-3: 215a38a6
+      gap-4: fed241ef
+      choice-1: 1b43c5fc
+      choice-2: e64f984b
+      choice-3: cce6e367
+      choice-4: 1323f5b7
+      choice-5: 8d4e7aa0
+      true-1: f8cef18d
+      true-2: 9fe4b2c5
+      true-3: fd1a3006
+      true-4: 83b15fa0
+      typed-gap-1: 2017be71
+      typed-gap-2: 66d64be5
+      typed-gap-3: 1c831c99
+      typed-gap-4: 23233cb0
+      typed-1: 26a8e327
+      error-1: 503ccd9a
+      error-2: 3753ae4a
+      error-3: de7e5ebc
+      order-1: 636a64fc
+      order-2: ae3751f2
+      match-1: 3cf12d6d

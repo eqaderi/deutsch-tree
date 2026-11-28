@@ -364,7 +364,26 @@ questions:
       de: "Das konjugierte *musst* steht ganz am Schluss, nach dem Infinitiv *arbeiten*."
 
 review:
-  reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
-    review sheet only; not a person)
-  date: 2026-11-28
-  pool: a46ed6ea2e59d8de
+  - reviewer: an independent AI agent (Claude Opus 5.5 subagent, blind pass on the
+      review sheet only; not a person)
+    date: 2026-11-28
+    questions:
+      choice-1: 782c3de1
+      choice-2: ab2a5e38
+      choice-3: fb4bc8dc
+      gap-1: a0f693ef
+      gap-2: 40122c5b
+      gap-3: fc475783
+      gap-4: 4b158ca5
+      true-1: 20a1a4f6
+      true-2: 9293922c
+      true-3: 9ad14f51
+      true-4: eaa4112b
+      true-5: a9e7e217
+      typed-gap-1: b266b6fd
+      typed-gap-2: 1c5c1da5
+      typed-gap-3: 26c1e5f1
+      typed-gap-4: bab89066
+      order-1: 64b26eb4
+      order-2: "24066e14"
+      order-3: 6bbb356c

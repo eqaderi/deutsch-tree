@@ -261,7 +261,25 @@ questions:
       de: "Das Fragewort steht am Anfang, dann das Verb und das Subjekt. *Nichts* steht am Ende."
 
 review:
-  reviewer: two independent AI agents (Claude Opus 5.5 subagents, blind passes on
-    the review sheet only; the second on the rewritten order-1; not people)
-  date: 2026-11-28
-  pool: 45679e0f8fe27ba5
+  - reviewer: two independent AI agents (Claude Opus 5.5 subagents, blind passes on
+      the review sheet only; the second on the rewritten order-1; not people)
+    date: 2026-11-28
+    questions:
+      gap-1: ed9f3fbe
+      gap-2: f1d993b8
+      gap-3: 9f80ab32
+      gap-4: be4e8143
+      choice-1: 30456f08
+      choice-2: 6afdf9f6
+      choice-3: 0c6249ab
+      true-1: 3cf035ef
+      true-2: b0c2a390
+      true-3: 389de0fc
+      true-4: a574d019
+      typed-gap-1: 2b08352d
+      typed-gap-2: b271df3e
+      typed-gap-3: 84ed3e2c
+      typed-gap-4: 841ad1f8
+      error-1: f7c87b5d
+      error-2: b5609f87
+      order-1: 92d6c262
