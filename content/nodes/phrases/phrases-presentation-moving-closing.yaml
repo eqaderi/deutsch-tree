@@ -4,7 +4,7 @@ kind: phrases
 level: B1
 chapter: b1-phrases-presentation
 order: 3
-status: coming-soon
+status: published
 title:
   en: "Moving to the next point and closing a presentation"
   fa: "رفتن به نکتهٔ بعدی و پایان دادن به ارائه"
@@ -14,3 +14,310 @@ purpose:
   fa: "شنوندگان را از بخشی به بخش بعد ببرید، ارائه را تمام کنید و از آن‌ها تشکر کنید."
   de: "Die Zuhörer von einem Teil zum nächsten führen, die Präsentation beenden und sich bedanken."
 examTasks: [exam-sprechen-2]
+
+# The Persian follows content/persian-style.md.
+phrases:
+  - de: So viel zu …
+    meaning:
+      en: So much for … Closes one part before you start the next. *zu* takes the Dativ, as in *So viel zu meinen Erfahrungen.*
+      fa: «تا اینجا دربارهٔ … گفتم.» بخشی را پیش از شروع بخش بعد می‌بندد. *zu* با حالت *Dativ* (حالت مفعول باواسطه) می‌آید، مانند *So viel zu meinen Erfahrungen.*
+      de: So beendet man einen Teil, bevor der nächste beginnt. Nach *zu* kommt der Dativ, zum Beispiel *So viel zu meinen Erfahrungen.*
+    examTasks: [exam-sprechen-2]
+    example:
+      de: So viel zu meinen eigenen Erfahrungen auf dem Land.
+      en: So much for my own experiences in the countryside.
+      fa: تا اینجا دربارهٔ تجربه‌های خودم در روستا گفتم.
+
+  - de: Jetzt komme ich zu …
+    meaning:
+      en: Now I come to … Moves on to the next part. *zu* takes the Dativ and often joins the article, as in *zum nächsten Punkt*, *zur Situation*, *zu den Vorteilen*.
+      fa: «حالا می‌رسم به …» به بخش بعد می‌رود. *zu* با حالت *Dativ* می‌آید و اغلب با حرف تعریف یکی می‌شود، مانند *zum nächsten Punkt*، *zur Situation*، *zu den Vorteilen*.
+      de: So geht man zum nächsten Teil. Nach *zu* kommt der Dativ, oft zusammen mit dem Artikel, zum Beispiel *zum nächsten Punkt*, *zur Situation*, *zu den Vorteilen*.
+    examTasks: [exam-sprechen-2]
+    example:
+      de: Jetzt komme ich zur Situation in meinem Heimatland.
+      en: Now I come to the situation in my home country.
+      fa: حالا می‌رسم به وضعیت در کشورم.
+
+  - de: Als Nächstes möchte ich …
+    meaning:
+      en: Next I'd like to … Announces the next part. *Nächstes* has a capital here, and the verb *möchte* comes right after *als Nächstes*.
+      fa: «در ادامه می‌خواهم …» بخش بعدی را اعلام می‌کند. *Nächstes* اینجا با حرف بزرگ نوشته می‌شود و فعل *möchte* بلافاصله پس از *als Nächstes* می‌آید.
+      de: So kündigt man den nächsten Teil an. *Nächstes* schreibt man hier groß. Das Verb *möchte* kommt direkt nach *als Nächstes*.
+    examTasks: [exam-sprechen-2]
+    example:
+      de: Als Nächstes möchte ich über die Nachteile sprechen.
+      en: Next I'd like to talk about the disadvantages.
+      fa: در ادامه می‌خواهم دربارهٔ معایب صحبت کنم.
+
+  - de: "Ich möchte noch kurz zusammenfassen: …"
+    meaning:
+      en: "I'd just like to sum up briefly: … Repeats the main points before the end. *zusammenfassen* is separable, but after *möchte* it stays whole at the end: *Ich fasse kurz zusammen.*, but *Ich möchte kurz zusammenfassen.*"
+      fa: "«می‌خواهم به‌طور خلاصه جمع‌بندی کنم: …» پیش از پایان، نکته‌های اصلی را تکرار می‌کند. *zusammenfassen* فعل جداشدنی است، ولی پس از *möchte* یکپارچه در پایان جمله می‌آید: *Ich fasse kurz zusammen.*، ولی *Ich möchte kurz zusammenfassen.*"
+      de: "So wiederholt man vor dem Ende die wichtigsten Punkte. *zusammenfassen* ist trennbar, aber nach *möchte* steht es ganz am Ende: *Ich fasse kurz zusammen.*, aber *Ich möchte kurz zusammenfassen.*"
+    examTasks: [exam-sprechen-2]
+    example:
+      de: "Ich möchte noch kurz zusammenfassen: Auf dem Land ist das Leben ruhig, aber man braucht oft ein Auto."
+      en: "I'd just like to sum up briefly: life in the countryside is quiet, but you often need a car."
+      fa: "می‌خواهم به‌طور خلاصه جمع‌بندی کنم: زندگی در روستا آرام است، ولی اغلب به ماشین نیاز دارید."
+
+  - de: Damit bin ich am Ende meiner Präsentation.
+    meaning:
+      en: That brings me to the end of my presentation. Says that you have finished. *meiner* is the Genitiv, as in *das Ende meiner Präsentation*.
+      fa: «به این ترتیب، به پایان ارائه‌ام رسیدم.» می‌گوید کارتان تمام شده است. *meiner* شکل حالت *Genitiv* (حالت ملکی) است، مانند *das Ende meiner Präsentation*.
+      de: So sagt man, dass man fertig ist. *meiner* ist der Genitiv, zum Beispiel *das Ende meiner Präsentation*.
+    examTasks: [exam-sprechen-2]
+    example:
+      de: Gut, damit bin ich am Ende meiner Präsentation.
+      en: Right, that brings me to the end of my presentation.
+      fa: خب، به این ترتیب به پایان ارائه‌ام رسیدم.
+
+  - de: Vielen Dank für Ihre Aufmerksamkeit.
+    meaning:
+      en: Thank you for your attention. The usual last sentence of a presentation. *für* takes the Akkusativ, and *die Aufmerksamkeit* is feminine, so *Ihre*. To friends it is *für eure Aufmerksamkeit*.
+      fa: «از توجهتان سپاسگزارم.» جملهٔ معمول پایان ارائه است. *für* با حالت *Akkusativ* (حالت مفعولی) می‌آید و *Aufmerksamkeit* اسم مؤنث (*die*) است، پس *Ihre*. به دوستان می‌گویید *für eure Aufmerksamkeit*.
+      de: Das ist der normale letzte Satz einer Präsentation. Nach *für* kommt der Akkusativ. Es heißt *die Aufmerksamkeit*, also *Ihre*. Zu Freunden sagt man *für eure Aufmerksamkeit*.
+    examTasks: [exam-sprechen-2]
+    example:
+      de: Damit bin ich am Ende. Vielen Dank für Ihre Aufmerksamkeit.
+      en: That brings me to the end. Thank you for your attention.
+      fa: به پایان رسیدم. از توجهتان سپاسگزارم.
+
+  - de: Danke fürs Zuhören!
+    meaning:
+      en: Thanks for listening! A shorter, more relaxed thank-you. *fürs* is *für das*. *das Zuhören* is the verb *zuhören* used as a noun, so it has a capital.
+      fa: «ممنون که گوش دادید!» تشکری کوتاه‌تر و خودمانی‌تر است. *fürs* همان *für das* است. *das Zuhören* مصدر *zuhören* است که در نقش اسم آمده، پس با حرف بزرگ نوشته می‌شود.
+      de: Ein kürzerer, lockerer Dank. *fürs* ist *für das*. *das Zuhören* ist das Verb *zuhören* als Nomen, darum schreibt man es groß.
+    examTasks: [exam-sprechen-2]
+    example:
+      de: Das war meine Präsentation. Danke fürs Zuhören!
+      en: That was my presentation. Thanks for listening!
+      fa: ارائهٔ من همین بود. ممنون که گوش دادید!
+
+  - de: Haben Sie noch Fragen?
+    meaning:
+      en: Do you have any questions? Invites questions at the very end. To friends it is *Habt ihr noch Fragen?*
+      fa: «پرسشی دارید؟» در پایان، شنوندگان را به پرسیدن دعوت می‌کند. به دوستان می‌گویید *Habt ihr noch Fragen?*
+      de: So lädt man am Ende zu Fragen ein. Zu Freunden sagt man *Habt ihr noch Fragen?*
+    examTasks: [exam-sprechen-2]
+    example:
+      de: Vielen Dank für Ihre Aufmerksamkeit. Haben Sie noch Fragen?
+      en: Thank you for your attention. Do you have any questions?
+      fa: از توجهتان سپاسگزارم. پرسشی دارید؟
+
+# 20 questions: 7 answered without typing and 13 typed, so no attempt of 10 is passed
+# by recognising the phrases alone (the pass mark is 9).
+questions:
+  - id: q1
+    type: multiple-choice
+    prompt: Sie haben von Ihren Erfahrungen erzählt. Jetzt beginnt der nächste Teil. Was sagen Sie?
+    options:
+      - Jetzt komme ich zum Situation in meinem Heimatland.
+      - Jetzt ich komme zur Situation in meinem Heimatland.
+      - Jetzt komme ich zur Situation in meinem Heimatland.
+    answer: Jetzt komme ich zur Situation in meinem Heimatland.
+    explanation:
+      en: "*die Situation* is feminine, so *zu der* becomes *zur*. After *jetzt* the verb *komme* comes next."
+      fa: "*Situation* اسم مؤنث (*die*) است، پس *zu der* می‌شود *zur*. پس از *jetzt* فعل *komme* می‌آید."
+      de: "Es heißt *die Situation*, also wird *zu der* zu *zur*. Nach *jetzt* kommt das Verb *komme*."
+
+  - id: q2
+    type: gap-fill
+    prompt: Vielen Dank für ___ Aufmerksamkeit.
+    options: [Ihrer, Ihre, Ihren]
+    answer: Ihre
+    explanation:
+      en: "*für* takes the Akkusativ, and *die Aufmerksamkeit* is feminine: *für Ihre Aufmerksamkeit*."
+      fa: "*für* با حالت *Akkusativ* می‌آید و *Aufmerksamkeit* اسم مؤنث (*die*) است: *für Ihre Aufmerksamkeit*."
+      de: "Nach *für* kommt der Akkusativ. Es heißt *die Aufmerksamkeit*, also *für Ihre Aufmerksamkeit*."
+
+  - id: q3
+    type: true-false
+    prompt: Damit bin ich am Ende meine Präsentation.
+    answer: false
+    explanation:
+      en: "It is the end *of* the presentation, so the Genitiv: *am Ende meiner Präsentation*."
+      fa: "منظور پایانِ ارائه است، پس حالت *Genitiv* لازم است: *am Ende meiner Präsentation*."
+      de: "Es ist das Ende von der Präsentation, also Genitiv: *am Ende meiner Präsentation*."
+
+  - id: q4
+    type: true-false
+    prompt: So viel zu meinen eigenen Erfahrungen auf dem Land.
+    answer: true
+    explanation:
+      en: Right. *zu* takes the Dativ, and the Dativ plural is *meinen eigenen Erfahrungen*.
+      fa: درست است. *zu* با حالت *Dativ* می‌آید و شکل جمع آن در این حالت *meinen eigenen Erfahrungen* است.
+      de: Richtig. Nach *zu* kommt der Dativ, im Plural *meinen eigenen Erfahrungen*.
+
+  - id: q5
+    type: find-error
+    prompt: "Ich möchte noch kurz zusammenfasse: Auf dem Land ist das Leben ruhig."
+    answer: zusammenfasse
+    explanation:
+      en: After *möchte* the second verb is the infinitive at the end, *zusammenfassen*.
+      fa: "پس از *möchte* فعل دوم به‌صورت مصدر در پایان جمله می‌آید: *zusammenfassen*."
+      de: Nach *möchte* steht das zweite Verb im Infinitiv am Ende, also *zusammenfassen*.
+
+  - id: q6
+    type: matching
+    answer:
+      - [So viel, zu meinen Erfahrungen.]
+      - [Vielen Dank, für Ihre Aufmerksamkeit.]
+      - [Damit bin ich, am Ende meiner Präsentation.]
+      - [Haben Sie, noch Fragen?]
+    explanation:
+      en: "The four phrases are *So viel zu …*, *Vielen Dank für Ihre Aufmerksamkeit*, *Damit bin ich am Ende …* and *Haben Sie noch Fragen?*"
+      fa: "چهار عبارت این‌ها هستند: *So viel zu …*، *Vielen Dank für Ihre Aufmerksamkeit*، *Damit bin ich am Ende …* و *Haben Sie noch Fragen?*"
+      de: "Die vier Ausdrücke heißen *So viel zu …*, *Vielen Dank für Ihre Aufmerksamkeit*, *Damit bin ich am Ende …* und *Haben Sie noch Fragen?*"
+
+  - id: q7
+    type: gap-fill
+    prompt: Das war meine Präsentation. Danke ___ Zuhören!
+    options: [zum, fürs, beim]
+    answer: fürs
+    explanation:
+      en: You thank somebody *für* something. *fürs* is *für das*.
+      fa: در آلمانی برای چیزی با *für* تشکر می‌کنند. *fürs* همان *für das* است.
+      de: Man dankt *für* etwas. *fürs* ist *für das*.
+
+  - id: q8
+    type: typed-gap-fill
+    prompt: Jetzt komme ich ___ (zu / die Situation) in meinem Heimatland.
+    answers: [zur Situation, zu der Situation, zur, zu der]
+    explanation:
+      en: "*zu* takes the Dativ, and *die Situation* is feminine: *zu der*, usually *zur Situation*."
+      fa: "*zu* با حالت *Dativ* می‌آید و *Situation* اسم مؤنث (*die*) است: *zu der*، که معمولاً *zur Situation* می‌شود."
+      de: "Nach *zu* kommt der Dativ. Es heißt *die Situation*, also *zu der*, meistens *zur Situation*."
+
+  - id: q9
+    type: typed-gap-fill
+    prompt: Jetzt ___ (kommen) ich zu den Vorteilen und Nachteilen.
+    answers: [komme]
+    explanation:
+      en: With *ich* the form is *komme*, and it comes right after *jetzt*.
+      fa: شکل این فعل با *ich* می‌شود *komme* و بلافاصله پس از *jetzt* می‌آید.
+      de: Bei *ich* heißt es *komme*, direkt nach *jetzt*.
+
+  - id: q10
+    type: typed-gap-fill
+    prompt: So viel ___ meinen eigenen Erfahrungen auf dem Land.
+    answers: [zu]
+    explanation:
+      en: The phrase is *So viel zu …*, with the Dativ.
+      fa: عبارت *So viel zu …* است و با حالت *Dativ* می‌آید.
+      de: Der Ausdruck heißt *So viel zu …*, mit dem Dativ.
+
+  - id: q11
+    type: typed-gap-fill
+    prompt: Als ___ (nächst-) möchte ich über die Nachteile sprechen.
+    answers: [Nächstes]
+    explanation:
+      en: The phrase is *als Nächstes*, with a capital and the ending *-es*.
+      fa: عبارت *als Nächstes* است، با حرف بزرگ و پایانهٔ *-es*.
+      de: Der Ausdruck heißt *als Nächstes*, groß geschrieben und mit der Endung *-es*.
+
+  - id: q12
+    type: typed-gap-fill
+    prompt: Als Nächstes ___ (möchten) ich über die Nachteile sprechen.
+    answers: [möchte]
+    explanation:
+      en: With *ich* the form is *möchte*, and it comes right after *als Nächstes*.
+      fa: شکل این فعل با *ich* می‌شود *möchte* و بلافاصله پس از *als Nächstes* می‌آید.
+      de: Bei *ich* heißt es *möchte*, direkt nach *als Nächstes*.
+
+  - id: q13
+    type: typed-gap-fill
+    prompt: "Ich ___ (zusammenfassen) noch kurz zusammen: Auf dem Land ist das Leben ruhig."
+    answers: [fasse]
+    explanation:
+      en: "*zusammenfassen* is separable: *ich fasse … zusammen*."
+      fa: "*zusammenfassen* فعل جداشدنی است: *ich fasse … zusammen*."
+      de: "*zusammenfassen* ist trennbar: *ich fasse … zusammen*."
+
+  - id: q14
+    type: typed-gap-fill
+    prompt: Damit bin ich am Ende ___ (meine) Präsentation.
+    answers: [meiner]
+    explanation:
+      en: "*die Präsentation* is feminine, and its Genitiv is *meiner Präsentation*."
+      fa: "*Präsentation* اسم مؤنث (*die*) است و شکل حالت *Genitiv* آن *meiner Präsentation* است."
+      de: "Es heißt *die Präsentation*, im Genitiv *meiner Präsentation*."
+
+  - id: q15
+    type: typed-gap-fill
+    prompt: Damit bin ich am ___ meiner Präsentation.
+    answers: [Ende, Schluss]
+    explanation:
+      en: The phrase is *am Ende*. *am Schluss* is also correct German.
+      fa: عبارت *am Ende* است. *am Schluss* هم درست است.
+      de: Der Ausdruck heißt *am Ende*. *am Schluss* ist auch richtig.
+
+  - id: q16
+    type: typed-gap-fill
+    prompt: Damit ___ (sein) ich am Ende meiner Präsentation.
+    answers: [bin]
+    explanation:
+      en: With *ich* the form of *sein* is *bin*.
+      fa: شکل فعل *sein* با *ich* می‌شود *bin*.
+      de: Bei *ich* heißt *sein* *bin*.
+
+  - id: q17
+    type: typed-gap-fill
+    prompt: Vielen Dank für ___ (Ihr) Aufmerksamkeit.
+    answers: [Ihre]
+    explanation:
+      en: "*die Aufmerksamkeit* is feminine, and *für* takes the Akkusativ: *Ihre*."
+      fa: "*Aufmerksamkeit* اسم مؤنث (*die*) است و *für* با حالت *Akkusativ* می‌آید: *Ihre*."
+      de: "Es heißt *die Aufmerksamkeit*, und nach *für* kommt der Akkusativ: *Ihre*."
+
+  - id: q18
+    type: typed-gap-fill
+    prompt: Vielen Dank ___ Ihre Aufmerksamkeit.
+    answers: [für]
+    explanation:
+      en: You thank somebody *für* something, with the Akkusativ.
+      fa: در آلمانی برای چیزی با *für* تشکر می‌کنند و *für* با حالت *Akkusativ* می‌آید.
+      de: Man dankt *für* etwas, mit dem Akkusativ.
+
+  - id: q19
+    type: typed-gap-fill
+    prompt: Das war meine Präsentation. Danke fürs ___ (zuhören)!
+    answers: [Zuhören]
+    explanation:
+      en: "After *fürs* the verb is used as a noun, so it has a capital: *das Zuhören*."
+      fa: "پس از *fürs* مصدر در نقش اسم می‌آید، پس با حرف بزرگ نوشته می‌شود: *das Zuhören*."
+      de: "Nach *fürs* ist das Verb ein Nomen, also groß: *das Zuhören*."
+
+  - id: q20
+    type: typed-gap-fill
+    prompt: Vielen Dank für Ihre Aufmerksamkeit. ___ (haben) Sie noch Fragen?
+    answers: [Haben, Hätten]
+    explanation:
+      en: A yes-no question starts with the verb. With *Sie* it is *Haben*. *Hätten* is also correct German.
+      fa: پرسش بله و خیر با فعل شروع می‌شود. شکل این فعل با *Sie* می‌شود *Haben*. *Hätten* هم درست است.
+      de: Eine Ja-Nein-Frage beginnt mit dem Verb. Bei *Sie* heißt es *Haben*. *Hätten* ist auch richtig.
+
+review:
+  - reviewer: an independent AI agent (a fresh subagent, blind to the key)
+    date: 2026-11-28
+    questions:
+      q1: "71118e63"
+      q2: 0f5450b9
+      q3: 8a8e4a76
+      q4: 4a96b92b
+      q5: 98d1a53d
+      q6: ee2e69ce
+      q7: f2645078
+      q8: ee297ce3
+      q9: e058ffcf
+      q10: 7be40793
+      q11: "50627548"
+      q12: 9e1d9ad6
+      q13: 0c76ab8c
+      q14: f410e132
+      q15: 775dfd20
+      q16: ec3e8fd7
+      q17: d7a8ae6f
+      q18: 53bfb6f6
+      q19: a84483d8
+      q20: a77aed21
