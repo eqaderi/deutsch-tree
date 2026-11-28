@@ -209,6 +209,18 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   // #111: read as [ɐbskˈɪdspɑːti], "ab-skids"; the hyphen gives [ˈapʃˌiːtspˈɑːti].
   Abschiedsparty: 'Abschieds-Party',
 
+  // #117: inside a compound the voice drops the h of "Handwerker" ([kˈʊnstandvɜkɜ...]), reads
+  // "Gemüse" with a long e ([ɡəmˈyːzeː...]) and "Kakao" with a wrong stress; the hyphens give
+  // [kˈʊnsthˈantvˌɛɾkɜ...], [ɡəmˈyːzə...] and [kˈɑkaʊbˈoːnən]. "Hygiene" comes out as
+  // [hyːɡˈiːənə], "Kartons" as [kˈaɾtoːns], "Papageien" as [pˈɑpaɡˌaɪən]; the spellings give
+  // [hˈyːɡiːˈeːnə], [kˈɑːɾtˈɔŋs] and [pˈɑpɑːɡˈaɪən].
+  Kunsthandwerkermarkt: 'Kunst-Handwerkermarkt',
+  Gemüsesuppe: 'Gemüse-suppe',
+  Gemüsegerichte: 'Gemüse-gerichte',
+  Kakaobohnen: 'Kakau-bohnen',
+  Hygiene: 'Hügi-ehne',
+  Kartons: 'Kar-tongs',
+  Papageien: 'Papa-geien',
   // #122: "Ranger" read as German [ˈraŋɜ], this gives [ˈreːntʃɜ]; "Rallye" as [ˈraliːə], this gives [ˈraliː];
   // "Mathe" in the compound as [ˈmatɛ], "Gemeinde" as [ɡəˈmaɪndeː]; "Kraniche" with a short a.
   Ranger: 'Rehndscher',
