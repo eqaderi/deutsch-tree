@@ -220,12 +220,25 @@ function respelt(match: string): string {
   return RESPELT.get(match) ?? (RESPELT.get(match.replace(/\.(?=\p{L})/gu, '. ')) as string)
 }
 
+/**
+ * A gap left for words ("Liebe …, lieber …") as a short pause. Piper drops an
+ * ellipsis and runs the words on each side into one ("Liebe lieber" as
+ * [lˈiːbəlˈiːbɜ]), so between words it is a comma, before a full stop, "!" or
+ * "?" and at the start or the end of the text nothing. Three dots are an
+ * ellipsis too.
+ */
+function pauseForGaps(text: string): string {
+  if (!/…|\.\.\./.test(text)) return text
+  return text
+    .replace(/\s*(?:…|\.\.\.)\s*/gu, ', ')
+    .replace(/(?:\s*,)+\s*/g, ', ')
+    .replace(/, ([.!?])/g, '$1')
+    .replace(/^, |, $/g, '')
+}
+
 /** The text as the voice says it: tidied, with what the table respells and every number it knows written as words. */
 export function speakable(text: string): string {
-  let spoken = text
-    .normalize('NFC')
-    .replace(/\s+/g, ' ')
-    .trim()
+  let spoken = pauseForGaps(text.normalize('NFC').replace(/\s+/g, ' ').trim())
     // An abbreviation that ends the text keeps the full stop that also ends the sentence: "… usw." is "… und so weiter.".
     .replace(ENTRY, (match: string, at: number, whole: string) =>
       at > 0 && match.endsWith('.') && at + match.length === whole.length ? `${respelt(match)}.` : respelt(match),

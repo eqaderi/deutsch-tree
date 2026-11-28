@@ -4,10 +4,360 @@ kind: grammar
 level: B1
 chapter: b1-passive
 order: 4
-status: coming-soon
+status: published
 recogniseOnly: false
 prerequisites: [grammar-026, grammar-047]
 title:
   en: "Passive with modal verbs"
   fa: "مجهول با فعل‌های وجهی"
   de: "Passiv mit Modalverben"
+
+explanations:
+  en:
+    rule: >
+      A modal verb works in the passive as it does in the active: it stands
+      in position 2, and at the end comes the *Partizip II* followed by
+      *werden* in the infinitive: *Die Wohnung muss noch geputzt werden.*
+      (The flat still has to be cleaned.) The modal verb agrees with the
+      subject: *Die Fenster müssen geputzt werden.* An active sentence with
+      *man* says the same: *Man muss die Wohnung putzen.* For the past, only
+      the modal verb changes, to the *Präteritum*: *Das Auto musste repariert
+      werden.* In a subordinate clause the modal verb goes last: *…, weil die
+      Rechnung bezahlt werden muss.* This form is common in rules, notices and
+      exam tasks: *Das Formular kann online ausgefüllt werden.*
+  fa:
+    rule: >
+      فعل وجهی در جملهٔ مجهول همان جایی را دارد که در جملهٔ معلوم: در
+      جایگاه دوم می‌آید و در پایان جمله صفت مفعولی (*Partizip II*) و پس از
+      آن مصدر *werden*: *Die Wohnung muss noch geputzt werden.* (آپارتمان
+      هنوز باید تمیز شود.) فعل وجهی با فاعل مطابقت می‌کند: *Die Fenster
+      müssen geputzt werden.* جملهٔ معلوم با *man* همین معنا را دارد: *Man
+      muss die Wohnung putzen.* برای گذشته فقط فعل وجهی به گذشتهٔ ساده
+      (*Präteritum*) می‌رود: *Das Auto musste repariert werden.* در جملهٔ
+      پیرو فعل وجهی در آخر می‌آید: *…, weil die Rechnung bezahlt werden
+      muss.* این صورت در مقررات، اطلاعیه‌ها و تکلیف‌های امتحان زیاد دیده
+      می‌شود: *Das Formular kann online ausgefüllt werden.*
+  de:
+    rule: >
+      Ein Modalverb steht im Passiv wie im Aktiv auf Position 2. Am Ende
+      steht das Partizip II und danach *werden* im Infinitiv: *Die Wohnung
+      muss noch geputzt werden.* Das Modalverb passt zum Subjekt: *Die
+      Fenster müssen geputzt werden.* Ein Satz mit *man* sagt das Gleiche:
+      *Man muss die Wohnung putzen.* Für die Vergangenheit steht nur das
+      Modalverb im Präteritum: *Das Auto musste repariert werden.* Im
+      Nebensatz steht das Modalverb ganz am Ende: *…, weil die Rechnung
+      bezahlt werden muss.* Man findet diese Form oft in Regeln, Hinweisen
+      und Prüfungen: *Das Formular kann online ausgefüllt werden.*
+
+# Each active sentence with man beside its passive, so the object turning
+# into the subject and the end "Partizip II + werden" show in every row.
+table:
+  columns:
+    - { en: "Active with *man*", fa: "معلوم با *man*", de: "Aktiv mit *man*" }
+    - { en: "Passive (*Passiv*)", fa: "مجهول (*Passiv*)", de: Passiv }
+  rows:
+    - [Man muss die Wohnung putzen., Die Wohnung muss geputzt werden.]
+    - [Man kann den Termin verschieben., Der Termin kann verschoben werden.]
+    - [Man soll die Fenster schließen., Die Fenster sollen geschlossen werden.]
+    - [Man darf das Handy nicht benutzen., Das Handy darf nicht benutzt werden.]
+    - [Man musste das Auto reparieren., Das Auto musste repariert werden.]
+
+diagrams:
+  - caption:
+      en: >
+        *Die Wohnung muss geputzt werden.* and *…, weil sie geputzt werden
+        muss.* In a main clause the modal verb (shaded) stands in position 2
+        and the *Partizip II* with *werden* (shaded) at the end: the
+        *Satzklammer*. In a subordinate clause all three verbs stand at the
+        end, the modal verb last.
+      fa: >
+        در جملهٔ پایه فعل وجهی (رنگی) در جایگاه دوم است و صفت مفعولی همراه
+        با *werden* (رنگی) در پایان جمله؛ این دو قاب جمله (*Satzklammer*) را
+        می‌سازند. در جملهٔ پیرو هر سه فعل در پایان می‌آیند و فعل وجهی در آخر.
+      de: >
+        *Die Wohnung muss geputzt werden.* und *…, weil sie geputzt werden
+        muss.* Im Hauptsatz steht das Modalverb (farbig) auf Position 2. Das
+        Partizip II und *werden* (farbig) stehen am Ende: die Satzklammer. Im
+        Nebensatz stehen alle drei Verben am Ende, das Modalverb ganz am
+        Schluss.
+    labels:
+      second: { en: position 2, fa: جایگاه دوم, de: Position 2 }
+      end: { en: the end, fa: پایان جمله, de: Ende }
+      sub: { en: subordinate clause, fa: جملهٔ پیرو, de: Nebensatz }
+      verbs: { en: all verbs at the end, fa: همهٔ فعل‌ها در پایان, de: alle Verben am Ende }
+    svg: |
+      <svg viewBox="0 0 320 214">
+        <text class="note" x="140" y="18" text-anchor="middle">{{second}}</text>
+        <text class="note" x="244" y="18" text-anchor="middle">{{end}}</text>
+        <!-- Die Wohnung muss geputzt werden. -->
+        <rect class="surface" x="2" y="26" width="108" height="40"/>
+        <rect class="shade" x="114" y="26" width="52" height="40"/>
+        <rect class="shade" x="170" y="26" width="70" height="40"/>
+        <rect class="shade" x="244" y="26" width="74" height="40"/>
+        <text class="label" x="56" y="52" text-anchor="middle">Die Wohnung</text>
+        <text class="label" x="140" y="52" text-anchor="middle">muss</text>
+        <text class="label" x="205" y="52" text-anchor="middle">geputzt</text>
+        <text class="label" x="281" y="52" text-anchor="middle">werden.</text>
+        <polyline class="line" points="140,70 140,80 244,80 244,70"/>
+        <text class="note" x="192" y="98" text-anchor="middle">Satzklammer</text>
+        <!-- …, weil sie geputzt werden muss. -->
+        <text class="note" x="160" y="126" text-anchor="middle">{{sub}}</text>
+        <rect class="surface" x="2" y="134" width="44" height="40"/>
+        <rect class="surface" x="50" y="134" width="36" height="40"/>
+        <rect class="shade" x="90" y="134" width="76" height="40"/>
+        <rect class="shade" x="170" y="134" width="78" height="40"/>
+        <rect class="shade" x="252" y="134" width="66" height="40"/>
+        <text class="label" x="24" y="160" text-anchor="middle">weil</text>
+        <text class="label" x="68" y="160" text-anchor="middle">sie</text>
+        <text class="label" x="128" y="160" text-anchor="middle">geputzt</text>
+        <text class="label" x="209" y="160" text-anchor="middle">werden</text>
+        <text class="label" x="285" y="160" text-anchor="middle">muss.</text>
+        <polyline class="line" points="90,178 90,188 318,188 318,178"/>
+        <text class="note" x="204" y="206" text-anchor="middle">{{verbs}}</text>
+      </svg>
+
+examples:
+  - de: Die Wohnung muss noch geputzt werden.
+    en: The flat still has to be cleaned.
+    fa: آپارتمان هنوز باید تمیز شود.
+  - de: Der Termin kann leider nicht verschoben werden.
+    en: Unfortunately the appointment cannot be moved.
+    fa: متأسفانه نمی‌شود وقت را عوض کرد.
+  - de: Das Formular kann online ausgefüllt werden.
+    en: The form can be filled in online.
+    fa: این فرم را می‌توان آنلاین پر کرد.
+  - de: Die Fenster sollen jeden Abend geschlossen werden.
+    en: The windows are to be closed every evening.
+    fa: پنجره‌ها باید هر شب بسته شوند.
+  - de: In der Bibliothek darf das Handy nicht benutzt werden.
+    en: Mobile phones must not be used in the library.
+    fa: در کتابخانه نباید از تلفن همراه استفاده کرد.
+  - de: Das Auto musste in die Werkstatt gebracht werden.
+    en: The car had to be taken to the garage.
+    fa: ماشین را باید به تعمیرگاه می‌بردند.
+  - de: Ich weiß nicht, ob das Paket heute noch abgeholt werden kann.
+    en: I don't know whether the parcel can still be collected today.
+    fa: نمی‌دانم امروز هنوز می‌شود بسته را تحویل گرفت یا نه.
+  - de: Muss die Rechnung bis Freitag bezahlt werden?
+    en: Does the bill have to be paid by Friday?
+    fa: صورت‌حساب باید تا جمعه پرداخت شود؟
+
+mistakes:
+  - wrong: Die Wohnung muss geputzt wird.
+    right: Die Wohnung muss geputzt werden.
+    why:
+      en: "After a modal verb *werden* stays in the infinitive, at the end."
+      fa: "پس از فعل وجهی، *werden* به صورت مصدر در پایان جمله می‌آید."
+      de: "Nach einem Modalverb steht *werden* im Infinitiv am Ende."
+  - wrong: Die Wohnung muss putzen werden.
+    right: Die Wohnung muss geputzt werden.
+    why:
+      en: "The passive needs the *Partizip II*: *geputzt*, not *putzen*."
+      fa: "مجهول صفت مفعولی می‌خواهد: *geputzt*، نه *putzen*."
+      de: "Im Passiv steht das Partizip II: *geputzt*, nicht *putzen*."
+  - wrong: Die Fenster muss geputzt werden.
+    right: Die Fenster müssen geputzt werden.
+    why:
+      en: "*Die Fenster* is plural, so the modal verb is plural: *müssen*."
+      fa: "*die Fenster* جمع است، پس فعل وجهی نیز جمع می‌آید: *müssen*."
+      de: "*Die Fenster* ist Plural. Darum steht *müssen*."
+  - wrong: Ich glaube, dass die Rechnung muss bezahlt werden.
+    right: Ich glaube, dass die Rechnung bezahlt werden muss.
+    why:
+      en: "In a subordinate clause the modal verb goes last: *bezahlt werden muss*."
+      fa: "در جملهٔ پیرو فعل وجهی در آخر می‌آید: *bezahlt werden muss*."
+      de: "Im Nebensatz steht das Modalverb ganz am Ende: *bezahlt werden muss*."
+
+questions:
+  - id: gap-1
+    type: gap-fill
+    prompt: Die Wohnung muss noch geputzt ___.
+    options: [wird, worden, werden]
+    answer: werden
+    explanation:
+      en: "After a modal verb *werden* stays in the infinitive: *geputzt werden*."
+      fa: "پس از فعل وجهی، *werden* به صورت مصدر می‌آید: *geputzt werden*."
+      de: "Nach einem Modalverb steht *werden* im Infinitiv: *geputzt werden*."
+  - id: gap-2
+    type: gap-fill
+    prompt: Die Fenster ___ jeden Tag geöffnet werden.
+    options: [müssen, muss, musst]
+    answer: müssen
+    explanation:
+      en: "*Die Fenster* is plural, so the modal verb is *müssen*."
+      fa: "*die Fenster* جمع است، پس فعل وجهی *müssen* است."
+      de: "*Die Fenster* ist Plural. Darum heißt es *müssen*."
+  - id: gap-3
+    type: gap-fill
+    prompt: Der Termin kann leider nicht ___ werden.
+    options: [verschieben, verschoben, verschiebt]
+    answer: verschoben
+    explanation:
+      en: "Before *werden* comes the *Partizip II*: *verschoben*."
+      fa: "پیش از *werden* صفت مفعولی می‌آید: *verschoben*."
+      de: "Vor *werden* steht das Partizip II: *verschoben*."
+  - id: gap-4
+    type: gap-fill
+    prompt: Gestern ___ das Auto in die Werkstatt gebracht werden.
+    options: [muss, musst, musste]
+    answer: musste
+    explanation:
+      en: "*Gestern* is in the past, so the modal verb is in the *Präteritum*: *musste*."
+      fa: "*gestern* به گذشته اشاره دارد، پس فعل وجهی در گذشتهٔ ساده می‌آید: *musste*."
+      de: "*Gestern* ist Vergangenheit. Darum steht das Modalverb im Präteritum: *musste*."
+  - id: gap-5
+    type: gap-fill
+    prompt: Ich weiß nicht, ob das Paket heute abgeholt werden ___.
+    options: [kann, können, kannst]
+    answer: kann
+    explanation:
+      en: "*Das Paket* is singular, and in a subordinate clause the modal verb goes last: *kann*."
+      fa: "*das Paket* مفرد است و فعل وجهی در جملهٔ پیرو در آخر می‌آید: *kann*."
+      de: "*Das Paket* ist Singular, und im Nebensatz steht das Modalverb am Ende: *kann*."
+  - id: choice-1
+    type: multiple-choice
+    prompt: Man muss die Rechnung bezahlen.
+    options:
+      - Die Rechnung muss bezahlt werden.
+      - Die Rechnung muss bezahlen werden.
+      - Die Rechnung wird bezahlt müssen.
+    answer: Die Rechnung muss bezahlt werden.
+    explanation:
+      en: "The modal verb stays in position 2; at the end come the *Partizip II* and *werden*."
+      fa: "فعل وجهی در جایگاه دوم می‌ماند و در پایان جمله صفت مفعولی و *werden* می‌آیند."
+      de: "Das Modalverb bleibt auf Position 2. Am Ende stehen Partizip II und *werden*."
+  - id: choice-2
+    type: multiple-choice
+    prompt: Das Formular kann online ausgefüllt werden.
+    options:
+      - Man muss das Formular online ausfüllen.
+      - Man kann das Formular online ausfüllen.
+      - Man hat das Formular online ausgefüllt.
+    answer: Man kann das Formular online ausfüllen.
+    explanation:
+      en: "*Kann … ausgefüllt werden* is *man kann … ausfüllen*: it is possible, not a must."
+      fa: "*kann … ausgefüllt werden* یعنی *man kann … ausfüllen*: ممکن است، نه اجباری."
+      de: "*Kann … ausgefüllt werden* heißt *man kann … ausfüllen*: Es ist möglich, nicht Pflicht."
+  - id: choice-3
+    type: multiple-choice
+    prompt: Hier darf das Handy nicht benutzt werden.
+    options:
+      - Hier wird das Handy oft benutzt.
+      - Hier muss man das Handy benutzen.
+      - Hier ist das Handy verboten.
+    answer: Hier ist das Handy verboten.
+    explanation:
+      en: "*Darf nicht … werden* says it is not allowed: phones are forbidden here."
+      fa: "*darf nicht … werden* یعنی اجازه ندارد: استفاده از تلفن همراه این‌جا ممنوع است."
+      de: "*Darf nicht … werden* heißt: Es ist nicht erlaubt. Das Handy ist hier verboten."
+  - id: true-1
+    type: true-false
+    prompt: Die Fenster sollen jeden Abend geschlossen werden.
+    answer: true
+    explanation:
+      en: "Plural *sollen*, *Partizip II* and *werden* at the end. The sentence is correct."
+      fa: "*sollen* جمع، و در پایان جمله صفت مفعولی و *werden*. جمله درست است."
+      de: "*Sollen* im Plural, am Ende Partizip II und *werden*. Der Satz ist richtig."
+  - id: true-2
+    type: true-false
+    prompt: Die Küche muss noch aufgeräumt wird.
+    answer: false
+    explanation:
+      en: "After a modal verb *werden* stays in the infinitive: *Die Küche muss noch aufgeräumt werden.*"
+      fa: "پس از فعل وجهی، *werden* به صورت مصدر می‌آید: *Die Küche muss noch aufgeräumt werden.*"
+      de: "Nach einem Modalverb steht *werden* im Infinitiv: *Die Küche muss noch aufgeräumt werden.*"
+  - id: true-3
+    type: true-false
+    prompt: Ich glaube, dass der Termin verschoben werden kann.
+    answer: true
+    explanation:
+      en: "In the subordinate clause the modal verb stands last. The sentence is correct."
+      fa: "در جملهٔ پیرو فعل وجهی در آخر آمده است. جمله درست است."
+      de: "Im Nebensatz steht das Modalverb am Ende. Der Satz ist richtig."
+  - id: true-4
+    type: true-false
+    prompt: Die Briefe muss heute noch verschickt werden.
+    answer: false
+    explanation:
+      en: "*Die Briefe* is plural: *Die Briefe müssen heute noch verschickt werden.*"
+      fa: "*die Briefe* جمع است: *Die Briefe müssen heute noch verschickt werden.*"
+      de: "*Die Briefe* ist Plural: *Die Briefe müssen heute noch verschickt werden.*"
+  - id: typed-gap-1
+    type: typed-gap-fill
+    prompt: Die Rechnung muss bis Freitag bezahlt ___ (werden).
+    answers: [werden]
+    explanation:
+      en: "After a modal verb *werden* stays in the infinitive."
+      fa: "پس از فعل وجهی، *werden* به صورت مصدر می‌آید."
+      de: "Nach einem Modalverb steht *werden* im Infinitiv."
+  - id: typed-gap-2
+    type: typed-gap-fill
+    prompt: Das Paket kann morgen ___ (abholen) werden.
+    answers: [abgeholt]
+    explanation:
+      en: "The *Partizip II* of *abholen* is *abgeholt*, with *-ge-* after the prefix."
+      fa: "صفت مفعولی *abholen* می‌شود *abgeholt*، با *-ge-* پس از پیشوند."
+      de: "Das Partizip II von *abholen* ist *abgeholt*, mit *-ge-* nach der Vorsilbe."
+  - id: typed-gap-3
+    type: typed-gap-fill
+    prompt: Die Medikamente ___ (müssen) kühl gelagert werden.
+    answers: [müssen, mussten]
+    explanation:
+      en: "*Die Medikamente* is plural, so the modal verb is *müssen* (in the past *mussten*)."
+      fa: "*die Medikamente* جمع است، پس فعل وجهی *müssen* است (در گذشته *mussten*)."
+      de: "*Die Medikamente* ist Plural. Darum heißt es *müssen* (Präteritum: *mussten*)."
+  - id: typed-gap-4
+    type: typed-gap-fill
+    prompt: Letzte Woche ___ (können) das Problem nicht gelöst werden.
+    answers: [konnte]
+    explanation:
+      en: "*Letzte Woche* is in the past, and *das Problem* is singular: *konnte*."
+      fa: "*letzte Woche* به گذشته اشاره دارد و *das Problem* مفرد است: *konnte*."
+      de: "*Letzte Woche* ist Vergangenheit, *das Problem* ist Singular: *konnte*."
+  - id: typed-1
+    type: typed-answer
+    prompt: "Passiv: Man muss den Müll trennen."
+    answers: [Der Müll muss getrennt werden.]
+    explanation:
+      en: "The object *den Müll* becomes the subject *der Müll*; at the end come *getrennt werden*."
+      fa: "مفعول *den Müll* فاعل می‌شود (*der Müll*) و در پایان جمله *getrennt werden* می‌آید."
+      de: "Das Objekt *den Müll* wird zum Subjekt *der Müll*. Am Ende steht *getrennt werden*."
+  - id: error-1
+    type: find-error
+    prompt: Das Auto muss morgen reparieren werden.
+    answer: reparieren
+    explanation:
+      en: "The passive needs the *Partizip II*: *Das Auto muss morgen repariert werden.*"
+      fa: "مجهول صفت مفعولی می‌خواهد: *Das Auto muss morgen repariert werden.*"
+      de: "Im Passiv steht das Partizip II: *Das Auto muss morgen repariert werden.*"
+  - id: error-2
+    type: find-error
+    prompt: Die Fenster darf nicht geöffnet werden.
+    answer: darf
+    explanation:
+      en: "*Die Fenster* is plural: *Die Fenster dürfen nicht geöffnet werden.*"
+      fa: "*die Fenster* جمع است: *Die Fenster dürfen nicht geöffnet werden.*"
+      de: "*Die Fenster* ist Plural: *Die Fenster dürfen nicht geöffnet werden.*"
+  - id: order-1
+    type: word-order
+    answers:
+      - [warum, muss, das Auto, repariert, werden]
+    end: "?"
+    explanation:
+      en: "The modal verb comes after the question word; *repariert werden* stands at the end."
+      fa: "فعل وجهی پس از واژهٔ پرسشی می‌آید و *repariert werden* در پایان جمله."
+      de: "Das Modalverb steht nach dem Fragewort, *repariert werden* am Ende."
+  - id: order-2
+    type: word-order
+    answers:
+      - ["ich weiß,", dass, die Rechnung, bezahlt, werden, muss]
+    explanation:
+      en: "In the subordinate clause the modal verb goes last: *bezahlt werden muss*."
+      fa: "در جملهٔ پیرو فعل وجهی در آخر می‌آید: *bezahlt werden muss*."
+      de: "Im Nebensatz steht das Modalverb ganz am Ende: *bezahlt werden muss*."
+
+review:
+  reviewer: an independent AI agent (a fresh Claude Opus 5.5 subagent, blind pass
+    on the review sheet only; not a person)
+  date: 2026-11-28
+  pool: f81cb071cb5c6cd2

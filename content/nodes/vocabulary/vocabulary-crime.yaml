@@ -1,36 +1,361 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-crime
 kind: vocabulary
 level: B1
 chapter: b1-words-society
 order: 3
-status: coming-soon
+status: published
 title:
   en: "Crime and the police"
   fa: "جرم و پلیس"
   de: "Kriminalität und Polizei"
+attemptSize: 15
 words:
   - word: Kriminalpolizei
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: criminal investigation police, CID
+      fa: پلیس آگاهی
+    definition: der Teil der Polizei, der schwere Verbrechen aufklärt
+    example:
+      de: Die Kriminalpolizei sucht Zeugen für den Überfall am Bahnhof.
+      en: The CID is looking for witnesses to the robbery at the station.
+      fa: پلیس آگاهی دنبال شاهدانی برای سرقت مسلحانه در ایستگاه قطار است.
+    alsoAccepted: [die Kripo]
+
+  # Verbrecher is a person who commits crimes; Täter the one who did a given act.
   - word: Verbrecher
+    class: noun
+    article: der
+    plural: Verbrecher
+    level: B1
+    meaning:
+      en: criminal
+      fa: جنایتکار، تبهکار
+    definition: eine Person, die schwere Taten gegen das Gesetz begeht, zum Beispiel Menschen verletzt oder ausraubt
+    example:
+      de: Die Polizei hat den Verbrecher nach drei Tagen gefunden.
+      en: The police found the criminal after three days.
+      fa: پلیس جنایتکار را پس از سه روز پیدا کرد.
+    alsoAccepted: [die Verbrecherin, der Kriminelle, die Kriminelle, der Straftäter, die Straftäterin]
+    tooCloseTo: [Täter, Killer]
+
   - word: Dieb
+    class: noun
+    article: der
+    plural: Diebe
+    level: B1
+    meaning:
+      en: thief
+      fa: دزد
+    definition: eine Person, die Sachen nimmt, die anderen gehören
+    example:
+      de: Ein Dieb hat mir im Bus das Handy aus der Tasche genommen.
+      en: A thief took my phone out of my bag on the bus.
+      fa: دزدی در اتوبوس گوشی‌ام را از کیفم برداشت.
+    alsoAccepted: [die Diebin]
+    tooCloseTo: [Einbrecher]
+
   - word: Einbrecher
+    class: noun
+    article: der
+    plural: Einbrecher
+    level: B1
+    meaning:
+      en: burglar
+      fa: سارق منزل (دزدی که به زور وارد خانه می‌شود)
+    definition: eine Person, die eine Tür oder ein Fenster aufbricht, um in einem Haus etwas zu stehlen
+    example:
+      de: Die Einbrecher sind durch das Fenster in die Wohnung gekommen.
+      en: The burglars got into the flat through the window.
+      fa: سارقان از پنجره وارد آپارتمان شدند.
+    alsoAccepted: [die Einbrecherin]
+    tooCloseTo: [Dieb, Einbruch, einbrechen]
+
   - word: Einbruch
+    class: noun
+    article: der
+    plural: Einbrüche
+    level: B1
+    meaning:
+      en: burglary, break-in
+      fa: دستبرد (به خانه یا مغازه)
+    definition: wenn jemand mit Gewalt in ein Haus, eine Wohnung oder ein Geschäft geht, um etwas zu stehlen
+    example:
+      de: Nach dem Einbruch haben wir ein neues Schloss gekauft.
+      en: After the break-in we bought a new lock.
+      fa: بعد از دستبرد، قفل تازه‌ای خریدیم.
+    alsoAccepted: [der Einbruchdiebstahl]
+    tooCloseTo: [Einbrecher, einbrechen]
+
   - word: einbrechen
+    class: verb
+    level: B1
+    meaning:
+      en: to break in (to steal)
+      fa: دستبرد زدن (به زور وارد جایی شدن برای دزدی)
+    definition: mit Gewalt in ein Haus oder eine Wohnung gehen, um etwas zu stehlen
+    example:
+      de: Letzte Nacht sind Diebe in die Bäckerei eingebrochen.
+      en: Thieves broke into the bakery last night.
+      fa: دیشب دزدها به نانوایی دستبرد زدند.
+    tooCloseTo: [Einbruch, Einbrecher, stehlen]
+
   - word: stehlen
+    class: verb
+    level: B1
+    meaning:
+      en: to steal
+      fa: دزدیدن
+    definition: etwas nehmen, das einem anderen gehört, ohne zu fragen und ohne zu bezahlen
+    example:
+      de: Man hat mir am Bahnhof mein Fahrrad gestohlen.
+      en: My bike was stolen at the station.
+      fa: دوچرخه‌ام را در ایستگاه قطار دزدیدند.
+    alsoAccepted: [klauen]
+    tooCloseTo: [einbrechen]
+
   - word: Täter
+    class: noun
+    article: der
+    plural: Täter
+    level: B1
+    meaning:
+      en: perpetrator, offender (the one who did it)
+      fa: عامل جرم، مجرم
+    definition: die Person, die eine bestimmte verbotene Sache getan hat
+    example:
+      de: Der Täter trug eine schwarze Jacke und eine Mütze.
+      en: The offender was wearing a black jacket and a cap.
+      fa: عامل جرم کاپشن سیاه و کلاه به تن داشت.
+    alsoAccepted: [die Täterin, der Straftäter, die Straftäterin]
+    tooCloseTo: [Verbrecher, Killer, Tat]
+
   - word: Zeuge
+    class: noun
+    article: der
+    plural: Zeugen
+    level: B1
+    meaning:
+      en: witness
+      fa: شاهد
+    definition: eine Person, die gesehen oder gehört hat, was passiert ist, und das später erzählt
+    example:
+      de: Eine Zeugin hat den Unfall genau gesehen.
+      en: A witness saw the accident clearly.
+      fa: شاهدی تصادف را به‌دقت دیده است.
+    alsoAccepted: [die Zeugin, der Augenzeuge, die Augenzeugin]
+
   - word: Verdacht
+    class: noun
+    article: der
+    number: singular-only
+    level: B1
+    meaning:
+      en: suspicion (that someone did something wrong)
+      fa: سوءظن (گمان به خطای کسی)
+    definition: wenn man glaubt, aber noch nicht sicher weiß, dass jemand etwas Schlechtes getan hat
+    example:
+      de: Die Polizei hat einen Verdacht, wer das Auto gestohlen hat.
+      en: The police have a suspicion about who stole the car.
+      fa: پلیس حدس می‌زند چه کسی ماشین را دزدیده است.
+    alsoAccepted: [der Argwohn]
+    tooCloseTo: [verdächtig]
+
   - word: verdächtig
+    class: adjective
+    level: B1
+    meaning:
+      en: suspicious (making people think something is wrong)
+      fa: مشکوک
+    definition: so, dass man glaubt, dass etwas nicht in Ordnung ist oder dass jemand etwas Verbotenes tut
+    example:
+      de: Bitte melden Sie verdächtige Taschen sofort dem Personal.
+      en: Please report suspicious bags to the staff at once.
+      fa: لطفاً کیف‌های مشکوک را فوراً به کارکنان اطلاع دهید.
+    alsoAccepted: [suspekt]
+    tooCloseTo: [Verdacht]
+
+  # verhaften and festnehmen both mean taking someone in; each is right when the other is asked for.
   - word: verhaften
+    class: verb
+    level: B1
+    meaning:
+      en: to arrest
+      fa: بازداشت کردن
+    definition: als Polizei jemanden mitnehmen und einsperren, weil er etwas Verbotenes getan haben soll
+    example:
+      de: Die Polizei hat gestern zwei Männer verhaftet.
+      en: The police arrested two men yesterday.
+      fa: پلیس دیروز دو مرد را بازداشت کرد.
+    alsoAccepted: [festnehmen, inhaftieren]
+    tooCloseTo: [festnehmen]
+
   - word: festnehmen
+    class: verb
+    level: B1
+    meaning:
+      en: to take into custody, to detain
+      fa: دستگیر کردن
+    definition: als Polizei jemanden fangen und zur Wache mitnehmen
+    example:
+      de: Die Polizisten haben den Dieb direkt im Geschäft festgenommen.
+      en: The police officers detained the thief right in the shop.
+      fa: مأموران پلیس دزد را همان‌جا در مغازه دستگیر کردند.
+    alsoAccepted: [verhaften, in Gewahrsam nehmen]
+    tooCloseTo: [verhaften]
+
   - word: anzeigen
+    class: verb
+    level: B1
+    meaning:
+      en: to report to the police, to press charges
+      fa: شکایت کردن (نزد پلیس)
+    definition: bei der Polizei offiziell sagen, dass jemand etwas Verbotenes getan hat, damit er bestraft wird
+    example:
+      de: Ich habe den Diebstahl bei der Polizei angezeigt.
+      en: I reported the theft to the police.
+      fa: سرقت را به پلیس گزارش دادم.
+    alsoAccepted: [Anzeige erstatten]
+
   - word: Tat
+    class: noun
+    article: die
+    plural: Taten
+    level: B1
+    meaning:
+      en: act, deed (often a crime)
+      fa: عمل، کار (اغلب جرم)
+    definition: etwas, das jemand getan hat, oft etwas Verbotenes
+    example:
+      de: Zur Zeit der Tat war der Mann schon im Urlaub.
+      en: At the time of the crime the man was already on holiday.
+      fa: آن مرد هنگام وقوع جرم در تعطیلات بود.
+    alsoAccepted: [die Straftat]
+    tooCloseTo: [Täter]
+
   - word: Gewalt
+    class: noun
+    article: die
+    plural: Gewalten
+    level: B1
+    meaning:
+      en: violence, force
+      fa: خشونت، زور
+    definition: wenn jemand mit Kraft andere Menschen verletzt oder Sachen kaputt macht
+    example:
+      de: Viele Eltern finden, dass es in Filmen zu viel Gewalt gibt.
+      en: Many parents think there is too much violence in films.
+      fa: بسیاری از پدر و مادرها معتقدند فیلم‌ها بیش از حد خشونت دارند.
+
   - word: Killer
+    class: noun
+    article: der
+    plural: Killer
+    level: B1
+    meaning:
+      en: killer, hit man (someone who kills, often for money)
+      fa: آدم‌کش، قاتل (اغلب در ازای پول)
+    definition: eine Person, die andere Menschen tötet, oft weil sie dafür Geld bekommt
+    example:
+      de: In dem Film sucht ein Polizist einen gefährlichen Killer.
+      en: In the film a police officer is hunting a dangerous killer.
+      fa: در این فیلم یک پلیس دنبال قاتلی خطرناک است.
+    alsoAccepted: [die Killerin, der Mörder, die Mörderin, der Auftragsmörder, die Auftragsmörderin, der Auftragskiller]
+    tooCloseTo: [Verbrecher, Täter]
+
   - word: Flucht
+    class: noun
+    article: die
+    plural: Fluchten
+    level: B1
+    meaning:
+      en: escape, flight (running away)
+      fa: فرار
+    definition: wenn jemand schnell von einem Ort weggeht, weil er Angst hat oder nicht gefangen werden will
+    example:
+      de: Auf der Flucht hat der Dieb seine Tasche verloren.
+      en: The thief lost his bag while running away.
+      fa: دزد هنگام فرار کیفش را گم کرد.
+    tooCloseTo: [fliehen]
+
   - word: fliehen
+    class: verb
+    level: B1
+    meaning:
+      en: to flee, to escape
+      fa: فرار کردن، گریختن
+    definition: schnell weggehen oder weglaufen, weil man in Gefahr ist oder nicht gefangen werden will
+    example:
+      de: Viele Menschen sind vor dem Krieg aus ihrem Land geflohen.
+      en: Many people fled their country because of the war.
+      fa: بسیاری از مردم به خاطر جنگ از کشورشان گریختند.
+    alsoAccepted: [flüchten, entkommen, abhauen]
+    tooCloseTo: [Flucht, verschwinden]
+
   - word: Spur
+    class: noun
+    article: die
+    plural: Spuren
+    level: B1
+    meaning:
+      en: trace, track (a mark left behind)
+      fa: رد، اثر (نشانه‌ای که از کسی یا چیزی به جا مانده)
+    definition: ein Zeichen, das zeigt, dass jemand an einem Ort war, zum Beispiel ein Fußabdruck
+    example:
+      de: Im Schnee sieht man die Spuren eines Fuchses.
+      en: You can see a fox's tracks in the snow.
+      fa: در برف ردپای یک روباه دیده می‌شود.
+    alsoAccepted: [die Fährte]
+
   - word: verstecken
+    class: verb
+    level: B1
+    meaning:
+      en: to hide (something or someone)
+      fa: پنهان کردن، قایم کردن
+    definition: etwas an einen Ort legen, wo andere es nicht sehen und nicht finden
+    example:
+      de: Meine Mutter versteckt die Schokolade immer im Schrank.
+      en: My mother always hides the chocolate in the cupboard.
+      fa: مادرم همیشه شکلات را در کمد قایم می‌کند.
+    alsoAccepted: [verbergen]
+
   - word: verschwinden
+    class: verb
+    level: B1
+    meaning:
+      en: to disappear, to vanish
+      fa: ناپدید شدن، غیب شدن
+    definition: plötzlich nicht mehr da sein, sodass man es oder ihn nicht mehr sehen kann
+    example:
+      de: Meine Brille ist schon wieder verschwunden.
+      en: My glasses have disappeared again.
+      fa: عینکم باز غیب شده است.
+    tooCloseTo: [fliehen]
+
   - word: Gefängnis
+    class: noun
+    article: das
+    plural: Gefängnisse
+    level: B1
+    meaning:
+      en: prison
+      fa: زندان
+    definition: ein Haus mit Mauern, in dem Menschen als Strafe für eine bestimmte Zeit leben müssen
+    example:
+      de: Der Mann muss drei Jahre ins Gefängnis.
+      en: The man has to go to prison for three years.
+      fa: آن مرد باید سه سال به زندان برود.
+    alsoAccepted: [die Haftanstalt, die Justizvollzugsanstalt, der Knast]
+
+review:
+  reviewer: "independent AI agents (three fresh Claude Opus 5.5 subagents, review
+    sheets only: all 138 questions, then 44 and 3 changed after the earlier
+    answers and objections; not people)"
+  date: 2026-11-28
+  pool: 2785ec1ab8d819de
