@@ -235,6 +235,10 @@ test.each([
   ['die Distanz', 'die Diss-tanz'],
   ['auf dem Gehsteig in der Einbahnstraße', 'auf dem Geh-steig in der Einbahn-straße'],
   ['Der Fußgänger geht in die Fußgängerzone.', 'Der Fuhs-gänger geht in die Fuhs-gängerzone.'],
+  // #110: an abbreviation read as a diphthong, and a stress on the wrong syllable.
+  ['Polen ist in der EU.', 'Polen ist in der E U.'],
+  ['die EU', 'die E U'],
+  ['In meinem Kurs sind drei Ukrainer.', 'In meinem Kurs sind drei Ukra-ihner.'],
   // #107: the voice stresses the last syllable of vergeblich.
   ['Wir haben vergeblich auf den Bus gewartet.', 'Wir haben verrgeeplich auf den Bus gewartet.'],
   // #111: "Abschieds" read as "ab-skids".
