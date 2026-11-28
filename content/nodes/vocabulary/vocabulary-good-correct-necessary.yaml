@@ -1,39 +1,367 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-good-correct-necessary
 kind: vocabulary
 level: B1
 chapter: b1-words-general
 order: 5
-status: coming-soon
+status: published
 title:
   en: "Ideal, correct, necessary: judging things"
   fa: "ایده‌آل، درست، لازم: ارزیابی کردن"
   de: "Ideal, korrekt, nötig: Dinge beurteilen"
+attemptSize: 15
 words:
   - word: ideal
+    class: adjective
+    level: B1
+    meaning:
+      en: ideal, the best possible (for a purpose)
+      fa: ایده‌آل، بهترین حالت ممکن
+    definition: so gut, dass man es sich für einen Zweck nicht besser denken kann
+    example:
+      de: Das Wetter war ideal für einen Ausflug.
+      en: The weather was ideal for an outing.
+      fa: هوا برای گردش ایده‌آل بود.
+    alsoAccepted: [optimal]
+    tooCloseTo: [perfekt]
+
   - word: perfekt
+    class: adjective
+    level: B1
+    meaning:
+      en: perfect, flawless
+      fa: کامل، بی‌نقص
+    definition: so, dass alles daran stimmt und nichts fehlt
+    example:
+      de: Ihr Deutsch ist fast perfekt.
+      en: Her German is almost perfect.
+      fa: آلمانی او تقریباً بی‌نقص است.
+    alsoAccepted: [vollkommen, makellos, fehlerlos]
+    tooCloseTo: [ideal, korrekt]
+
+  # prima and klasse are both informal "great"; each accepts the other.
   - word: prima
+    class: adjective
+    level: B1
+    meaning:
+      en: great, excellent (informal)
+      fa: عالی، محشر (در زبان محاوره)
+    definition: sehr gut; das sagt man vor allem beim Sprechen
+    example:
+      de: Das hast du prima gemacht!
+      en: You did that really well!
+      fa: عالی انجامش دادی!
+    alsoAccepted: [klasse, super, toll, spitze, genial]
+    tooCloseTo: [klasse]
+
   - word: klasse
+    class: adjective
+    level: B1
+    meaning:
+      en: brilliant, fantastic (informal)
+      fa: فوق‌العاده، معرکه (در زبان محاوره)
+    definition: toll, super; das sagt man locker beim Sprechen
+    example:
+      de: Das Konzert gestern war echt klasse.
+      en: The concert yesterday was really brilliant.
+      fa: کنسرت دیروز واقعاً معرکه بود.
+    alsoAccepted: [prima, super, toll, spitze, genial]
+    tooCloseTo: [prima]
+
   - word: positiv
+    class: adjective
+    level: B1
+    meaning:
+      en: positive
+      fa: مثبت
+    definition: gut; so, dass man das Gute sieht oder dass etwas Gutes daraus kommt
+    example:
+      de: Sie sieht immer alles positiv.
+      en: She always sees everything in a positive light.
+      fa: او همیشه همه‌چیز را مثبت می‌بیند.
+
   - word: negativ
+    class: adjective
+    level: B1
+    meaning:
+      en: negative
+      fa: منفی
+    definition: schlecht; so, dass man das Schlechte sieht oder dass etwas Schlechtes daraus kommt; bei einem Test auch, dass man etwas nicht hat
+    example:
+      de: Der Test war zum Glück negativ.
+      en: Luckily the test was negative.
+      fa: خوشبختانه نتیجهٔ آزمایش منفی بود.
+
   - word: korrekt
+    class: adjective
+    level: B1
+    meaning:
+      en: correct, proper
+      fa: صحیح، درست
+    definition: ohne Fehler; oder so, wie es die Regeln verlangen
+    example:
+      de: Bitte füllen Sie das Formular korrekt aus.
+      en: Please fill in the form correctly.
+      fa: لطفاً فرم را درست پر کنید.
+    alsoAccepted: [richtig]
+    tooCloseTo: [perfekt, recht]
+
   - word: gründlich
+    class: adjective
+    level: B1
+    meaning:
+      en: thorough
+      fa: باحوصله و دقیق، کامل
+    definition: sehr genau und mit viel Mühe, sodass man nichts vergisst
+    example:
+      de: Vor der Reise haben wir das Auto gründlich geputzt.
+      en: Before the trip we cleaned the car thoroughly.
+      fa: پیش از سفر ماشین را حسابی و با دقت تمیز کردیم.
+    alsoAccepted: [sorgfältig]
+    tooCloseTo: [intensiv]
+
   - word: intensiv
+    class: adjective
+    level: B1
+    meaning:
+      en: intensive, intense
+      fa: فشرده، شدید
+    definition: mit viel Kraft und viel Zeit; sehr stark
+    example:
+      de: Vor der Prüfung lerne ich zwei Wochen intensiv.
+      en: Before the exam I study intensively for two weeks.
+      fa: پیش از امتحان دو هفته فشرده درس می‌خوانم.
+    tooCloseTo: [gründlich]
+
   - word: kompliziert
+    class: adjective
+    level: B1
+    meaning:
+      en: complicated
+      fa: پیچیده
+    definition: schwer zu verstehen oder zu machen, weil es viele Teile hat
+    example:
+      de: Die Anleitung ist viel zu kompliziert.
+      en: The instructions are far too complicated.
+      fa: دفترچهٔ راهنما بیش از حد پیچیده است.
+    alsoAccepted: [komplex]
+
   - word: nötig
+    class: adjective
+    level: B1
+    meaning:
+      en: necessary, needed
+      fa: لازم، ضروری
+    definition: so, dass man es braucht
+    example:
+      de: Ist das wirklich nötig?
+      en: Is that really necessary?
+      fa: این واقعاً لازم است؟
+    alsoAccepted: [notwendig, erforderlich]
+
   - word: bereit
+    class: adjective
+    level: B1
+    meaning:
+      en: ready, willing (to do something)
+      fa: آماده، حاضر (برای انجام کاری)
+    definition: so, dass man etwas sofort tun kann oder tun will
+    example:
+      de: Bist du bereit? Dann fahren wir los.
+      en: Are you ready? Then let's go.
+      fa: آماده‌ای؟ پس راه بیفتیم.
+    tooCloseTo: [anwesend]
+
   - word: flexibel
+    class: adjective
+    level: B1
+    meaning:
+      en: flexible
+      fa: انعطاف‌پذیر، منعطف
+    definition: so, dass man sich leicht an neue Situationen anpassen kann
+    example:
+      de: Meine Arbeitszeiten sind sehr flexibel.
+      en: My working hours are very flexible.
+      fa: ساعت‌های کاری من خیلی منعطف است.
+    alsoAccepted: [anpassungsfähig]
+
   - word: passiv
+    class: adjective
+    level: B1
+    meaning:
+      en: passive
+      fa: منفعل، غیرفعال
+    definition: so, dass man nichts selbst tut und nur wartet oder zusieht
+    example:
+      de: Im Unterricht ist er oft passiv und sagt nichts.
+      en: In class he is often passive and says nothing.
+      fa: او سر کلاس اغلب منفعل است و چیزی نمی‌گوید.
+    alsoAccepted: [inaktiv]
+
   - word: populär
+    class: adjective
+    level: B1
+    meaning:
+      en: popular
+      fa: محبوب، پرطرفدار
+    definition: bei sehr vielen Menschen bekannt und beliebt
+    example:
+      de: Fußball ist in Deutschland sehr populär.
+      en: Football is very popular in Germany.
+      fa: فوتبال در آلمان خیلی محبوب است.
+    alsoAccepted: [beliebt]
+
   - word: anwesend
+    class: adjective
+    level: B1
+    meaning:
+      en: present (there, at a place)
+      fa: حاضر (در جایی)
+    definition: da, an dem Ort, wo etwas passiert
+    example:
+      de: Bei der Sitzung waren nur sechs Kollegen anwesend.
+      en: Only six colleagues were present at the meeting.
+      fa: در جلسه فقط شش همکار حاضر بودند.
+    alsoAccepted: [da, zugegen]
+    tooCloseTo: [bereit]
+
   - word: abwesend
+    class: adjective
+    level: B1
+    meaning:
+      en: absent, away
+      fa: غایب
+    definition: nicht da
+    example:
+      de: Herr Braun ist diese Woche abwesend.
+      en: Mr Braun is away this week.
+      fa: آقای براون این هفته غایب است.
+    alsoAccepted: [weg, fort, nicht da]
+
   - word: sichtbar
+    class: adjective
+    level: B1
+    meaning:
+      en: visible
+      fa: پیدا، قابل دیدن
+    definition: so, dass man es sehen kann
+    example:
+      de: Bei klarem Wetter sind die Berge von hier aus sichtbar.
+      en: In clear weather the mountains are visible from here.
+      fa: در هوای صاف، کوه‌ها از این‌جا پیدا هستند.
+
   - word: zugänglich
+    class: adjective
+    level: B1
+    meaning:
+      en: accessible, open (to people)
+      fa: در دسترس، قابل دسترسی
+    definition: so, dass man hinkommen, hineingehen oder es benutzen kann
+    example:
+      de: Der Park ist für alle frei zugänglich.
+      en: The park is freely accessible to everyone.
+      fa: پارک برای همه آزادانه در دسترس است.
+    alsoAccepted: [erreichbar]
+
   - word: interessiert
+    class: adjective
+    level: B1
+    meaning:
+      en: interested
+      fa: علاقه‌مند
+    definition: so, dass man mehr über etwas wissen oder etwas tun möchte
+    example:
+      de: Sie ist sehr an Politik interessiert.
+      en: She is very interested in politics.
+      fa: او به سیاست خیلی علاقه‌مند است.
+
   - word: begrenzt
+    class: adjective
+    level: B1
+    meaning:
+      en: limited
+      fa: محدود
+    definition: nicht ohne Ende, nur bis zu einer bestimmten Zahl oder Zeit
+    example:
+      de: Die Zahl der Plätze ist begrenzt.
+      en: The number of places is limited.
+      fa: تعداد جاها محدود است.
+    alsoAccepted: [beschränkt, limitiert]
+
   - word: recht
+    class: adjective
+    level: B1
+    meaning:
+      en: all right (with someone), agreeable (to someone)
+      fa: مطابق میل (کسی)، قابل‌قبول (برای کسی)
+    definition: so, dass jemand damit einverstanden ist
+    example:
+      de: Ist es Ihnen recht, wenn wir den Termin auf Freitag legen?
+      en: Is it all right with you if we move the appointment to Friday?
+      fa: اگر قرار را به جمعه منتقل کنیم، برایتان مناسب است؟
+    alsoAccepted: [in Ordnung, okay]
+    tooCloseTo: [o.k., korrekt]
+
   - word: "o.k."
+    class: abbreviation
+    level: B1
+    meaning:
+      en: OK, okay
+      fa: باشه، اوکی
+    definition: "die kurze Form für „okay“: in Ordnung, gut"
+    example:
+      de: Ist es o.k., wenn ich das Fenster aufmache?
+      en: Is it OK if I open the window?
+      fa: اشکالی ندارد پنجره را باز کنم؟
+    alsoAccepted: [okay, OK, in Ordnung]
+    tooCloseTo: [recht]
+
+  # ausreichen, genügen and reichen all mean "to be enough"; each accepts the others,
+  # and none is offered as a wrong meaning of another.
   - word: ausreichen
+    class: verb
+    level: B1
+    meaning:
+      en: to be sufficient
+      fa: کافی بودن
+    definition: so viel sein, wie man braucht
+    example:
+      de: Zwei Stunden müssten für die Fahrt ausreichen.
+      en: Two hours should be sufficient for the journey.
+      fa: دو ساعت باید برای این سفر کافی باشد.
+    alsoAccepted: [genügen, reichen]
+    tooCloseTo: [genügen, reichen]
+
   - word: genügen
+    class: verb
+    level: B1
+    meaning:
+      en: to be enough, to suffice
+      fa: بس بودن، کفایت کردن
+    definition: genug sein
+    example:
+      de: Für mich genügt ein kleines Stück Kuchen.
+      en: A small piece of cake is enough for me.
+      fa: برای من یک تکهٔ کوچک کیک بس است.
+    alsoAccepted: [ausreichen, reichen]
+    tooCloseTo: [ausreichen, reichen]
+
   - word: reichen
+    class: verb
+    level: B1
+    meaning:
+      en: to be enough; to hand, to pass (something to someone)
+      fa: کافی بودن، بس بودن؛ دادن (چیزی به دست کسی)
+    definition: genug sein; oder jemandem etwas geben, zum Beispiel am Tisch
+    example:
+      de: Kannst du mir bitte das Salz reichen?
+      en: Can you pass me the salt, please?
+      fa: می‌شود لطفاً نمک را به من بدهی؟
+    alsoAccepted: [ausreichen, genügen]
+    tooCloseTo: [ausreichen, genügen]
+
+review:
+  reviewer: an independent AI agent
+  date: 2026-11-28
+  pool: b775a3601b832788

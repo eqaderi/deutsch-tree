@@ -33,6 +33,8 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   'etc.': 'ett zetera',
   // #82: the bare headword "ca." comes out as "Ka".
   'ca.': 'circa',
+  // #113: "o.k." comes out as "o-ka", [oːkˈɑː]; the hyphen gives [ˈoːkˈeː], the German "okay".
+  'o.k.': 'o-keh',
 
   // #77: alone ("der ICE") the voice says "Ike"; as three letters whisper hears "ICE" in both voices.
   ICE: 'I C E',
@@ -205,6 +207,21 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   vergeblich: 'verrgeeplich',
   // #111: read as [ɐbskˈɪdspɑːti], "ab-skids"; the hyphen gives [ˈapʃˌiːtspˈɑːti].
   Abschiedsparty: 'Abschieds-Party',
+
+  // #120: "Westend" read as [vˈɛstənt], "Westen-t"; the hyphen gives [vˈɛstˈɛnt]. "Toaster" read
+  // with two vowels, [tˈoːastɜ]; "Tohster" gives [tˈoːstɜ]. "Kapitän" stressed on the first
+  // syllable only, [kˈɑpiːtˌɛːn]; the hyphen stresses "tän", [kˈapiːtˈɛːn].
+  Westend: 'West-end',
+  Toaster: 'Tohster',
+  Kapitän: 'Kappi-tän',
+  // #124: "st" and "sp" inside a compound without "sch" ([rˈɪŋstrˌɑːsə], [ʃtˈatspaɾkˌasə]),
+  // "Vereinsheim" as [fɛɾˈaɪnʃˌaɪm], "Fußballverein" with a short u and [fˌeːraɪn]; the hyphen
+  // gives [rˈɪŋʃtrˈɑːsə], [ʃtˈatʃpˈaɾkasə], [fɛɾˈaɪnshˈaɪm] and [fˈuːsbalfɛɾˈaɪn].
+  Ringstraße: 'Ring-straße',
+  Stadtsparkasse: 'Stadt-sparkasse',
+  Vereinsheim: 'Vereins-heim',
+  Fußballverein: 'Fuhsball-verein',
+
   // #123: English loanwords read as German: "Hotline" as [hɔtlˈiːnə], "Streaming" as [ʃtrˈeːamɪŋ];
   // the spellings give [hˈɔtlaɪn] and [ʃtrˈiːmɪŋ]. The "-erinnen" of "Mitarbeiterinnen" is read
   // [eːrɪnən]; the double r gives [ɜrɪnən]. Whisper hears all three right in Kerstin's voice.

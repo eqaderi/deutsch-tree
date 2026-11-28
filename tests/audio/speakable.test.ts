@@ -243,6 +243,15 @@ test.each([
   ['Wir haben vergeblich auf den Bus gewartet.', 'Wir haben verrgeeplich auf den Bus gewartet.'],
   // #111: "Abschieds" read as "ab-skids".
   ['Wir planen eine Abschiedsparty.', 'Wir planen eine Abschieds-Party.'],
+  // #120: "Westend" read as "Westen-t", "Toaster" with two vowels, "Kapitän" stressed on "Ka".
+  ['Ich wohne im Westend.', 'Ich wohne im West-end.'],
+  ['Der Toaster ist kaputt.', 'Der Tohster ist kaputt.'],
+  ['Hier spricht Ihr Kapitän.', 'Hier spricht Ihr Kappi-tän.'],
+  // #124: "st" and "sp" inside a compound read without "sch", "nsh" read as "nsch", "Fuß" read short.
+  ['Die Ringstraße ist gesperrt.', 'Die Ring-straße ist gesperrt.'],
+  ['Die Stadtsparkasse spendet.', 'Die Stadt-sparkasse spendet.'],
+  ['unser Vereinsheim', 'unser Vereins-heim'],
+  ['im Fußballverein', 'im Fuhsball-verein'],
   // #123: English loanwords read as German, and a long e in "-erinnen".
   ['Ich rufe bei der Hotline an.', 'Ich rufe bei der Hottlein an.'],
   ['Ich habe ein Abo beim Streamingdienst.', 'Ich habe ein Abo beim Striemingdienst.'],
@@ -281,6 +290,9 @@ test.each([
   ['ca.', 'circa'],
   ['Die Fahrt dauert ca. zwei Stunden.', 'Die Fahrt dauert circa zwei Stunden.'],
   ['Es kostet ca. 10 Euro.', 'Es kostet circa zehn Euro.'],
+  // #113: "o.k." comes out as "o-ka", [oːkˈɑː].
+  ['o.k.', 'o-keh'],
+  ['Ist es o.k., wenn ich das Fenster aufmache?', 'Ist es o-keh, wenn ich das Fenster aufmache?'],
 ])('the abbreviation in "%s" is spoken as its words', (written, spoken) => {
   expect(speakable(written)).toBe(spoken)
 })
