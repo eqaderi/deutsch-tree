@@ -200,4 +200,11 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   vergeblich: 'verrgeeplich',
   // #111: read as [ɐbskˈɪdspɑːti], "ab-skids"; the hyphen gives [ˈapʃˌiːtspˈɑːti].
   Abschiedsparty: 'Abschieds-Party',
+  // #124: "st" and "sp" inside a compound without "sch" ([rˈɪŋstrˌɑːsə], [ʃtˈatspaɾkˌasə]),
+  // "Vereinsheim" as [fɛɾˈaɪnʃˌaɪm], "Fußballverein" with a short u and [fˌeːraɪn]; the hyphen
+  // gives [rˈɪŋʃtrˈɑːsə], [ʃtˈatʃpˈaɾkasə], [fɛɾˈaɪnshˈaɪm] and [fˈuːsbalfɛɾˈaɪn].
+  Ringstraße: 'Ring-straße',
+  Stadtsparkasse: 'Stadt-sparkasse',
+  Vereinsheim: 'Vereins-heim',
+  Fußballverein: 'Fuhsball-verein',
 }
