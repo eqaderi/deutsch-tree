@@ -1,40 +1,384 @@
 # Vocabulary theme of B1. Its words are waiting for the learner's approval:
-# docs/approvals/vocabulary-themes.md.
+# docs/approvals/vocabulary-themes.md. The Persian follows content/persian-style.md.
 id: vocabulary-telling-informing
 kind: vocabulary
 level: B1
 chapter: b1-words-thinking-talking
 order: 6
-status: coming-soon
+status: published
 title:
   en: "Telling and informing"
   fa: "خبر دادن و آگاه کردن"
   de: "Mitteilen und Informieren"
+attemptSize: 15
 words:
   - word: mitteilen
+    class: verb
+    level: B1
+    meaning:
+      en: to inform, to notify (often officially)
+      fa: اطلاع دادن، به اطلاع رساندن (اغلب رسمی)
+    definition: jemandem eine Information geben, oft in einem Brief oder offiziell
+    example:
+      de: Wir teilen Ihnen mit, dass Ihr Antrag angenommen wurde.
+      en: We are writing to inform you that your application has been approved.
+      fa: به اطلاع شما می‌رسانیم که درخواستتان پذیرفته شد.
+    tooCloseTo: [Bescheid geben, Bescheid sagen, melden]
+
+  # Taught in the sense "to report": "einen Schaden melden".
   - word: melden
+    class: verb
+    level: B1
+    meaning:
+      en: to report (to an office or a person in charge)
+      fa: گزارش دادن (به مقام مسئول)
+    definition: einem Amt, der Polizei oder einer Versicherung offiziell sagen, dass etwas passiert ist
+    example:
+      de: Bitte melden Sie den Schaden sofort der Versicherung.
+      en: Please report the damage to the insurance company immediately.
+      fa: لطفاً خسارت را فوراً به شرکت بیمه گزارش دهید.
+
   - word: ankündigen
+    class: verb
+    level: B1
+    meaning:
+      en: to announce (in advance)
+      fa: از پیش خبر دادن
+    definition: vorher sagen, dass etwas bald kommt oder passiert
+    example:
+      de: Der Lehrer hat für Freitag einen Test angekündigt.
+      en: The teacher has announced a test for Friday.
+      fa: معلم از پیش خبر داده است که جمعه امتحان داریم.
+    tooCloseTo: [bekannt geben]
+
   - word: bekannt geben
+    class: verb
+    level: B1
+    meaning:
+      en: to make public, to make known (officially)
+      fa: اعلام کردن (به همه)
+    definition: eine Information offiziell allen sagen
+    example:
+      de: Die Firma hat heute die neuen Preise bekannt gegeben.
+      en: The company announced the new prices today.
+      fa: شرکت امروز قیمت‌های تازه را اعلام کرد.
+    alsoAccepted: [bekanntgeben, bekannt machen, bekanntmachen, veröffentlichen, verkünden]
+
+  # Bescheid geben and Bescheid sagen are the same; they share a meaning and accept each other.
   - word: Bescheid geben
+    class: verb
+    level: B1
+    meaning:
+      en: to let (someone) know
+      fa: خبر دادن (به کسی)
+    definition: jemandem sagen, was er wissen muss, zum Beispiel ob man kommt
+    example:
+      de: Gib mir bitte Bescheid, wenn du angekommen bist.
+      en: Please let me know when you've arrived.
+      fa: لطفاً وقتی رسیدی به من خبر بده.
+    alsoAccepted: [Bescheid sagen]
+    tooCloseTo: [Bescheid sagen]
+
   - word: Bescheid sagen
+    class: verb
+    level: B1
+    meaning:
+      en: to let (someone) know
+      fa: خبر دادن (به کسی)
+    definition: jemandem sagen, was er wissen muss, zum Beispiel ob man kommt
+    example:
+      de: Sag mir Bescheid, ob du am Sonntag Zeit hast.
+      en: Let me know whether you're free on Sunday.
+      fa: به من خبر بده که یکشنبه وقت داری یا نه.
+    alsoAccepted: [Bescheid geben]
+
   - word: ansprechen
+    class: verb
+    level: B1
+    meaning:
+      en: to raise (a topic), to speak to (someone)
+      fa: مطرح کردن (موضوعی)، سر صحبت را با کسی باز کردن
+    definition: ein Thema in einem Gespräch zur Sprache bringen oder mit einer fremden Person ein Gespräch beginnen
+    example:
+      de: Ich möchte heute ein schwieriges Thema ansprechen.
+      en: I'd like to raise a difficult topic today.
+      fa: امروز می‌خواهم موضوع دشواری را مطرح کنم.
+    tooCloseTo: [besprechen]
+
   - word: besprechen
+    class: verb
+    level: B1
+    meaning:
+      en: to discuss, to talk over
+      fa: گفت‌وگو کردن (دربارهٔ چیزی)، بررسی کردن
+    definition: über etwas genau sprechen, um eine Lösung zu finden
+    example:
+      de: Das besprechen wir morgen in Ruhe.
+      en: We'll talk it over calmly tomorrow.
+      fa: فردا با آرامش درباره‌اش گفت‌وگو می‌کنیم.
+
+  # The scope list gives "sich": the verb is always "sich erkundigen".
   - word: erkundigen
+    class: verb
+    reflexive: sich
+    level: B1
+    meaning:
+      en: to enquire, to ask (for information)
+      fa: پرس‌وجو کردن، جویا شدن
+    definition: nach Informationen fragen
+    example:
+      de: Ich habe mich nach den Öffnungszeiten erkundigt.
+      en: I enquired about the opening hours.
+      fa: دربارهٔ ساعت‌های کاری پرس‌وجو کردم.
+    alsoAccepted: [sich informieren]
+
   - word: hinweisen
+    class: verb
+    level: B1
+    meaning:
+      en: to point out
+      fa: اشاره کردن (به نکته‌ای)، تذکر دادن
+    definition: jemandem sagen, dass er auf etwas achten soll
+    example:
+      de: Ich möchte Sie darauf hinweisen, dass das Rauchen hier verboten ist.
+      en: I'd like to point out that smoking is not allowed here.
+      fa: لازم است تذکر بدهم که سیگار کشیدن این‌جا ممنوع است.
+
   - word: ausrichten
+    class: verb
+    level: B1
+    meaning:
+      en: to pass on (a message)
+      fa: رساندن (پیغام)
+    definition: eine Nachricht von einer Person an eine andere weitergeben
+    example:
+      de: Kannst du ihm ausrichten, dass ich später komme?
+      en: Can you tell him I'll be coming later?
+      fa: می‌توانی به او بگویی که دیرتر می‌آیم؟
+    alsoAccepted: [weitergeben, weitersagen]
+    tooCloseTo: [hinterlassen]
+
   - word: hinterlassen
+    class: verb
+    level: B1
+    meaning:
+      en: to leave (a message)
+      fa: گذاشتن (پیغام)
+    definition: eine Nachricht für jemanden dalassen, der gerade nicht da ist
+    example:
+      de: Sie können gern eine Nachricht hinterlassen.
+      en: You're welcome to leave a message.
+      fa: می‌توانید پیغام بگذارید.
+
   - word: unterbrechen
+    class: verb
+    level: B1
+    meaning:
+      en: to interrupt
+      fa: قطع کردن (حرف یا کار کسی)
+    definition: jemanden beim Sprechen stoppen, weil man selbst etwas sagen will
+    example:
+      de: Entschuldigung, dass ich Sie unterbreche.
+      en: Sorry to interrupt you.
+      fa: ببخشید که حرفتان را قطع می‌کنم.
+    alsoAccepted: [ins Wort fallen]
+
   - word: schweigen
+    class: verb
+    level: B1
+    meaning:
+      en: to be silent, to say nothing
+      fa: سکوت کردن، ساکت ماندن
+    definition: nichts sagen
+    example:
+      de: Er hat die ganze Zeit geschwiegen.
+      en: He said nothing the whole time.
+      fa: او تمام مدت سکوت کرد.
+
   - word: versprechen
+    class: verb
+    level: B1
+    meaning:
+      en: to promise
+      fa: قول دادن
+    definition: sagen, dass man etwas ganz sicher tun wird
+    example:
+      de: Ich verspreche dir, dass ich pünktlich bin.
+      en: I promise you I'll be on time.
+      fa: قول می‌دهم سر وقت بیایم.
+
   - word: Rückmeldung
+    class: noun
+    article: die
+    plural: Rückmeldungen
+    level: B1
+    meaning:
+      en: feedback, reply
+      fa: بازخورد، پاسخ
+    definition: eine Antwort oder Meinung zu etwas, das man gemacht oder gefragt hat
+    example:
+      de: Bitte geben Sie mir bis Freitag eine Rückmeldung.
+      en: Please get back to me by Friday.
+      fa: لطفاً تا جمعه به من پاسخ بدهید.
+    alsoAccepted: [das Feedback]
+
   - word: Kommunikation
+    class: noun
+    article: die
+    number: singular-only
+    level: B1
+    meaning:
+      en: communication
+      fa: ارتباط، برقراری ارتباط
+    definition: der Austausch von Informationen zwischen Menschen
+    example:
+      de: Gute Kommunikation ist im Team sehr wichtig.
+      en: Good communication is very important in a team.
+      fa: ارتباط خوب در کار گروهی بسیار مهم است.
+
   - word: Dialog
+    class: noun
+    article: der
+    plural: Dialoge
+    level: B1
+    meaning:
+      en: dialogue
+      fa: گفت‌وگو، دیالوگ
+    definition: ein Gespräch zwischen zwei oder mehr Personen
+    example:
+      de: Hört den Dialog und beantwortet die Fragen.
+      en: Listen to the dialogue and answer the questions.
+      fa: به گفت‌وگو گوش کنید و به پرسش‌ها پاسخ دهید.
+    alsoAccepted: [das Gespräch]
+
   - word: Rede
+    class: noun
+    article: die
+    plural: Reden
+    level: B1
+    meaning:
+      en: speech (to an audience)
+      fa: سخنرانی
+    definition: wenn eine Person vor vielen Menschen spricht
+    example:
+      de: Der Bürgermeister hat eine kurze Rede gehalten.
+      en: The mayor gave a short speech.
+      fa: شهردار سخنرانی کوتاهی کرد.
+
+  # Taught in the sense "expression" (plural Ausdrücke), not "printout" (plural Ausdrucke).
   - word: Ausdruck
+    class: noun
+    article: der
+    plural: Ausdrücke
+    level: B1
+    meaning:
+      en: expression (a word or phrase)
+      fa: اصطلاح، عبارت
+    definition: ein Wort oder eine feste Gruppe von Wörtern, mit denen man etwas Bestimmtes sagt
+    example:
+      de: Diesen Ausdruck kenne ich nicht. Was bedeutet er?
+      en: I don't know this expression. What does it mean?
+      fa: این اصطلاح را نمی‌شناسم. معنی‌اش چیست؟
+    alsoAccepted: [die Wendung, die Redewendung]
+
   - word: Erklärung
+    class: noun
+    article: die
+    plural: Erklärungen
+    level: B1
+    meaning:
+      en: explanation
+      fa: توضیح
+    definition: Worte, mit denen man sagt, wie oder warum etwas so ist
+    example:
+      de: Danke für die gute Erklärung, jetzt verstehe ich es.
+      en: Thanks for the good explanation, now I understand it.
+      fa: ممنون از توضیح خوبت؛ حالا می‌فهمم.
+    tooCloseTo: [Beschreibung]
+
   - word: Beschreibung
+    class: noun
+    article: die
+    plural: Beschreibungen
+    level: B1
+    meaning:
+      en: description
+      fa: توصیف، شرح
+    definition: Worte, die sagen, wie eine Person oder Sache aussieht oder ist
+    example:
+      de: Die Beschreibung der Wohnung im Internet war besser als die Wohnung selbst.
+      en: The description of the flat online was better than the flat itself.
+      fa: توصیف آپارتمان در اینترنت بهتر از خود آپارتمان بود.
+
   - word: duzen
+    class: verb
+    level: B1
+    meaning:
+      en: to use the informal "you" (du) with someone
+      fa: کسی را «تو» خطاب کردن
+    definition: zu einer Person „du“ sagen, nicht „Sie“
+    example:
+      de: In unserer Firma duzen sich alle.
+      en: In our company everyone uses "du" with each other.
+      fa: در شرکت ما همه همدیگر را «تو» خطاب می‌کنند.
+    tooCloseTo: [siezen]
+
+  # The scope list gives "(sich)": taught without it, "jemanden siezen" ("wir siezen uns" is reciprocal).
   - word: siezen
+    class: verb
+    level: B1
+    meaning:
+      en: to use the formal "you" (Sie) with someone
+      fa: کسی را «شما» خطاب کردن
+    definition: zu einer Person „Sie“ sagen, nicht „du“
+    example:
+      de: Meinen Chef sieze ich.
+      en: I use "Sie" with my boss.
+      fa: رئیسم را «شما» خطاب می‌کنم.
+
   - word: winken
+    class: verb
+    level: B1
+    meaning:
+      en: to wave
+      fa: دست تکان دادن
+    definition: die Hand hin und her bewegen, zum Beispiel um jemanden zu grüßen
+    example:
+      de: Die Kinder winken dem Zug.
+      en: The children wave at the train.
+      fa: بچه‌ها برای قطار دست تکان می‌دهند.
+
   - word: Zeichen
+    class: noun
+    article: das
+    plural: Zeichen
+    level: B1
+    meaning:
+      en: sign, signal
+      fa: نشانه، علامت
+    definition: etwas, das man sieht oder hört und das etwas sagen will, zum Beispiel eine Bewegung mit der Hand
+    example:
+      de: Er hat mir ein Zeichen gegeben, dass ich anfangen soll.
+      en: He gave me a sign to start.
+      fa: به من علامت داد که شروع کنم.
+    tooCloseTo: [Symbol]
+
   - word: Symbol
+    class: noun
+    article: das
+    plural: Symbole
+    level: B1
+    meaning:
+      en: symbol
+      fa: نماد
+    definition: ein Bild oder Ding, das für eine Idee steht, zum Beispiel ein Herz für die Liebe
+    example:
+      de: Die Taube ist ein Symbol für den Frieden.
+      en: The dove is a symbol of peace.
+      fa: کبوتر نماد صلح است.
+    alsoAccepted: [das Zeichen, das Sinnbild]
+
+review:
+  reviewer: an independent AI agent
+  date: 2026-11-28
+  pool: 2578663b920d8bfb
