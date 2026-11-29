@@ -8,8 +8,14 @@ import type { ChapterEntry, NodeFile } from '../../content-model/index.ts'
 /** The chapter list, beside the `nodes` folder. */
 export const CHAPTERS_FILE = 'chapters.yaml'
 
-/** One thing a maintainer has to fix. */
+/**
+ * One thing a maintainer has to fix. An error stops the compile (and so
+ * `content:check` and the build); a warning is listed apart, counted, and
+ * fails nothing.
+ */
 export interface ContentProblem {
+  /** Absent means an error. */
+  severity?: 'error' | 'warning'
   /** Path of the file, relative to the content folder. */
   file: string
   /** Id of the node. Absent only when the problem is not about one node. */
@@ -45,7 +51,7 @@ export type ContentCheck = (content: ContentUnderCheck) => ContentProblem[] | Pr
 /** A problem in `node`, with the file and the node id filled in. */
 export function problemIn(
   { file, node }: CheckedNode,
-  rest: { question?: string; where?: string; message: string },
+  rest: { severity?: ContentProblem['severity']; question?: string; where?: string; message: string },
 ): ContentProblem {
   return { file, node: node.id, ...rest }
 }

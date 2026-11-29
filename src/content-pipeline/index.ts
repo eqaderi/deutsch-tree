@@ -65,8 +65,11 @@ export const OFFICIAL_MOCK_EXAMS_JSON = 'official-mock-exams.json'
 export type { ContentProblem }
 
 export interface PipelineReport {
+  /** No errors. Warnings fail nothing. */
   ok: boolean
   errors: ContentProblem[]
+  /** Problems to fix that stop nothing, such as a paragraph that is too long. */
+  warnings: ContentProblem[]
   nodes: { total: number; published: number; comingSoon: number }
   questions: number
 }
@@ -90,6 +93,7 @@ export async function compileContent(
   { requireAudio = true }: CompileOptions = {},
 ): Promise<PipelineResult> {
   const errors: ContentProblem[] = []
+  const warnings: ContentProblem[] = []
   const checked: CheckedNode[] = []
   const ids = new Set<string>()
 
@@ -139,7 +143,9 @@ export async function compileContent(
   const checkedMockExams = await readMockExams(contentDir, errors)
 
   for (const check of CHECKS) {
-    errors.push(...(await check({ contentDir, nodes: checked, ids, chapters })))
+    for (const problem of await check({ contentDir, nodes: checked, ids, chapters })) {
+      ;(problem.severity === 'warning' ? warnings : errors).push(problem)
+    }
   }
 
   // The curriculum order: chapter by chapter, and inside a chapter by `order`.
@@ -163,6 +169,7 @@ export async function compileContent(
   const report: PipelineReport = {
     ok: errors.length === 0,
     errors,
+    warnings,
     nodes: { total: nodes.length, published, comingSoon: nodes.length - published },
     questions: nodes.reduce((sum, node) => sum + questionCount(node.content), 0),
   }
@@ -224,30 +231,52 @@ export async function writeBundle(bundle: ContentBundle, outDir: string): Promis
   }
 }
 
-/** The report as text for a terminal. */
+/**
+ * The report as text for a terminal: the errors, then the warnings apart from
+ * them with their count, and last whether the content compiled.
+ */
 export function formatReport(report: PipelineReport): string {
-  if (!report.ok) return formatErrors(report.errors)
+  const warnings =
+    report.warnings.length === 0
+      ? []
+      : [
+          ...report.warnings.map(formatProblem),
+          `Content has ${counted(report.warnings.length, 'warning')}. They fail nothing.`,
+        ]
+  if (!report.ok) {
+    return [...report.errors.map(formatProblem), ...warnings, errorCount(report.errors)].join('\n')
+  }
   const { total, published, comingSoon } = report.nodes
   return [
-    ...report.errors.map(formatProblem),
+    ...warnings,
     `Content OK. Nodes: ${total} (${published} published, ${comingSoon} coming soon). Questions: ${report.questions}.`,
   ].join('\n')
 }
 
 /** The content errors that stopped a compile, one line each, and their count. */
 export function formatErrors(errors: readonly ContentProblem[]): string {
-  return [
-    ...errors.map(formatProblem),
-    `Content has ${errors.length} error${errors.length === 1 ? '' : 's'}. Nothing was compiled.`,
-  ].join('\n')
+  return [...errors.map(formatProblem), errorCount(errors)].join('\n')
 }
 
-/** "ERROR node grammar-001, question q2 (nodes/grammar/grammar-001.yaml at questions[1].answer): …" */
+function errorCount(errors: readonly ContentProblem[]): string {
+  return `Content has ${counted(errors.length, 'error')}. Nothing was compiled.`
+}
+
+/** "3 warnings", "1 error". */
+function counted(count: number, what: string): string {
+  return `${count} ${what}${count === 1 ? '' : 's'}`
+}
+
+/**
+ * "ERROR node grammar-001, question q2 (nodes/grammar/grammar-001.yaml at questions[1].answer): …",
+ * or "WARNING …" for a warning.
+ */
 function formatProblem(problem: ContentProblem): string {
+  const severity = problem.severity === 'warning' ? 'WARNING' : 'ERROR'
   const place = `${problem.file}${problem.where ? ` at ${problem.where}` : ''}`
-  if (!problem.node) return `ERROR ${place}: ${problem.message}`
+  if (!problem.node) return `${severity} ${place}: ${problem.message}`
   const question = problem.question ? `, question ${problem.question}` : ''
-  return `ERROR node ${problem.node}${question} (${place}): ${problem.message}`
+  return `${severity} node ${problem.node}${question} (${place}): ${problem.message}`
 }
 
 async function findNodeFiles(contentDir: string): Promise<string[]> {
