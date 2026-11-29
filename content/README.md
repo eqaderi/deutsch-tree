@@ -424,6 +424,12 @@ they may have different numbers of points. The simple German may keep its
 with no points, still passes. Points belong to the rule of a grammar node: an
 exam-part node writes none, and a list of points is never empty.
 
+No paragraph or point is longer than three sentences: the main point, each
+point, the reason of a mistake, the explanation of a question or item, and
+an exam part's task, scoring and approach steps, in English and Persian.
+German in asterisks is an example and does not count. For now a longer one
+is a warning (see "What the checks reject").
+
 ```yaml
 status: published
 
@@ -1065,6 +1071,22 @@ A key that the schema does not know is an error, so a misspelt key is caught.
 
 ## What the checks reject
 
+Each of these is an **error**: it fails `pnpm content:check` and the build,
+and nothing is compiled. A **warning** is listed apart in the report, under
+the errors, with its count, and fails nothing. For now one check is a
+warning:
+
+- **Warning, for now:** a paragraph or point of more than three sentences in
+  English or Persian: a rule's main point, a point, the reason of a mistake,
+  the explanation of a question or of a practice item, and an exam-part
+  node's task, scoring and approach steps. A sentence ends at `.`, `!`, `?`
+  or `؟` before a space or the end of the text; German in asterisks is not
+  counted, and neither are the dots of "e.g." and "i.e.". The simple German
+  is not checked yet. Texts not yet rewritten in the new style give this
+  warning; once every chapter is rewritten it becomes an error.
+
+The errors:
+
 - A diagram whose drawing is not one `<svg>` 320 wide, that uses a shape,
   attribute or class a diagram may not have, gives itself a colour or a size,
   has a word outside `<text>`, or is not well-formed. A label that the
@@ -1175,6 +1197,9 @@ A rule about the shape of one field goes in the schema,
    `pool-is-large-enough.ts`): break the fixture content with
    `fixtureContentWith` and `changeNode` from `fixture.ts`, run
    `compileContent`, and compare `report.errors`. Copy `pool-size.test.ts`.
+   A check that warns instead gives each problem `severity: 'warning'`; the
+   pipeline lists it in `report.warnings`, apart from the errors
+   (`paragraphs-are-short.ts`, tested in `long-paragraph.test.ts`).
 4. Run `pnpm check`. If the real content or the fixture content in
    `tests/fixtures/content` breaks the new rule, repair the content.
 
