@@ -54,6 +54,7 @@
   /* The heading of a panel on a node page: normal case, in the body colour. */
   --panel-heading-size: 16px;
   --panel-heading-weight: 500;
+  --panel-heading-gap: 10px;
   /* Persian explanation text: its lines mix Persian with German and need more room than the body's 1.5. */
   --line-height-explanation-fa: 1.9;
 
@@ -76,6 +77,11 @@
   --role-verb-end: #c4d8b4;
   --role-object: #e4d6e8;
   --role-other: #e6ded2;
+  --slot-gap: 6px;
+  --slot-pad-block: 8px;
+  --slot-pad-inline: 12px;
+  --slot-line-gap: 2px;
+  --slot-de-size: 17px;
   --slot-label-size: 13px;
 
   /*
@@ -85,6 +91,7 @@
    */
   --term-underline: var(--text-secondary);
   --term-explanation-line: var(--track);
+  --term-explanation-line-width: 2px;
   --term-explanation-gap: 8px;
   --term-explanation-indent: 12px;
   --term-explanation-size: 15px;
@@ -278,7 +285,7 @@ main.wrap {
 
 /* The heading of a panel on a node page. It reads as a heading, not as a grey label. */
 .panel-heading {
-  margin-block-end: 10px;
+  margin-block-end: var(--panel-heading-gap);
   font-size: var(--panel-heading-size);
   font-weight: var(--panel-heading-weight);
   color: var(--text);
@@ -1074,7 +1081,7 @@ main.wrap {
 .term-explanation {
   margin-block: var(--term-explanation-gap);
   padding-inline-start: var(--term-explanation-indent);
-  border-inline-start: 2px solid var(--term-explanation-line);
+  border-inline-start: var(--term-explanation-line-width) solid var(--term-explanation-line);
   font-size: var(--term-explanation-size);
 }
 
@@ -1095,7 +1102,7 @@ main.wrap {
 .pattern {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--slot-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1108,9 +1115,9 @@ main.wrap {
 .slot {
   display: grid;
   justify-items: center;
-  gap: 2px;
-  border-radius: 12px;
-  padding: 8px 12px;
+  gap: var(--slot-line-gap);
+  border-radius: var(--radius-card);
+  padding: var(--slot-pad-block) var(--slot-pad-inline);
   background: var(--role-other);
   text-align: center;
 }
@@ -1132,7 +1139,7 @@ main.wrap {
 }
 
 .slot-de {
-  font-size: 17px;
+  font-size: var(--slot-de-size);
   font-weight: 500;
 }
 
