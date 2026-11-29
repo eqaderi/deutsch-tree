@@ -4,6 +4,7 @@ import { examTasksAreExamParts } from './exam-tasks-are-exam-parts.ts'
 import { germanInPersianIsMarked } from './german-in-persian-is-marked.ts'
 import { nodeIdsAreUnique, practiceIdsAreUnique, questionIdsAreUnique } from './identifiers-are-unique.ts'
 import { nodesBelongToAChapter } from './nodes-belong-to-a-chapter.ts'
+import { paragraphsAreShort } from './paragraphs-are-short.ts'
 import { persianIsSpeltToTheStyleGuide } from './persian-is-spelt-to-the-style-guide.ts'
 import { phrasesServeTheirNodesExamTasks } from './phrases-serve-their-nodes-exam-tasks.ts'
 import { phrasesTestNeedsATypedAnswer } from './phrases-test-needs-a-typed-answer.ts'
@@ -41,4 +42,5 @@ export const CHECKS: ContentCheck[] = [
   vocabularyCoversTheScopeList,
   vocabularyAgreesWithTheScopeList,
   assistantGradedNodeHasNoPool,
+  paragraphsAreShort,
 ]
