@@ -121,8 +121,17 @@ const nodeId = z
 const explanationIn = (language: Language) =>
   z.strictObject(
     {
-      /** A grammar node: the rule in two or three sentences. */
+      /**
+       * A grammar node: the main point of the rule, in a short paragraph.
+       * The page shows it as a lead, above the points.
+       */
       rule: text.optional(),
+      /**
+       * A grammar node: the details of the rule, as short points in order,
+       * one idea each. Optional: a rule may stand alone, and the English and
+       * Persian rules may have different numbers of points.
+       */
+      points: z.array(text).min(1).optional(),
       /** An exam-part node: what the part asks the candidate to do. */
       task: text.optional(),
       /** An exam-part node: how the part is scored. */
@@ -135,6 +144,8 @@ const explanationIn = (language: Language) =>
 
 const EXAM_PART_EXPLANATIONS = ['task', 'scoring', 'approach'] as const
 const EXPLANATIONS = ['rule', ...EXAM_PART_EXPLANATIONS] as const
+/** What a node may add to its rule, in any language; it belongs where a rule does. */
+const RULE_EXTRAS = ['points'] as const
 
 /** The explanations that a node of this kind writes in every language. */
 function explanationsOf(kind: NodeKind): readonly (typeof EXPLANATIONS)[number][] {
@@ -1138,6 +1149,16 @@ export const nodeFileSchema = z
         })
       }
     }
+    for (const language of value.explanations && !wanted.includes('rule') ? LANGUAGES : []) {
+      for (const name of RULE_EXTRAS) {
+        if (value.explanations?.[language][name] === undefined) continue
+        ctx.addIssue({
+          code: 'custom',
+          path: ['explanations', language, name],
+          message: 'belongs to a grammar node; an exam-part node explains task, scoring and approach',
+        })
+      }
+    }
 
     // What the learner does with an exam part follows from its module: an AI
     // assistant grades a writing or speaking task; a reading part is practised
@@ -1837,7 +1858,8 @@ export interface Pattern {
 }
 
 export interface GrammarContent {
-  explanations: Localised<{ rule: RichText }>
+  /** The rule: its main point, then its points, if it has any. */
+  explanations: Localised<{ rule: RichText; points?: RichText[] }>
   /** Shown right after the rule, before the table. */
   patterns?: Pattern[]
   /** A node explained by a diagram alone has no table. */

@@ -516,8 +516,11 @@ function compileGrammarContent(file: NodeFile): GrammarContent {
   // The schema guarantees these sections for a published node.
   const { explanations, examples, mistakes, questions } = file as Required<NodeFile>
   const { table, diagrams, patterns } = file
-  // The schema guarantees the rule in every language.
-  const rule = (language: Language) => ({ rule: richText(explanations[language].rule ?? '') })
+  // The schema guarantees the rule in every language; its points are optional.
+  const rule = (language: Language) => {
+    const { rule, points } = explanations[language]
+    return { rule: richText(rule ?? ''), ...(points && { points: points.map(richText) }) }
+  }
   return {
     explanations: inEachLanguage(rule),
     ...(patterns && {

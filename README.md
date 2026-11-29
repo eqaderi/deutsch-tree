@@ -468,8 +468,10 @@ The rules are in the learning engine, like every rule. The tree
 - The fixture content has three levels of grammar: A1 with two published
   topics (`grammar-001`, and `grammar-010` with typed questions) and one
   "coming soon", A2 with three published topics (`grammar-101` to
-  `grammar-103`; `grammar-101` has a diagram, `grammar-103` two sentence
-  patterns) and B1 with no published grammar. B1 also holds the
+  `grammar-103`; `grammar-101` has a diagram, `grammar-102` writes its rule
+  as a main point plus points, three in English, two in Persian and none in
+  simple German, and `grammar-103` has two sentence patterns) and B1 with
+  no published grammar. B1 also holds the
   published writing and speaking parts `exam-schreiben-1` and
   `exam-sprechen-1`. A fourth level, B2, holds the published phrases node
   `phrases-greeting` and the "coming soon" exam part `exam-schreiben-3`; its
