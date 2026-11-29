@@ -13,6 +13,7 @@ import type {
   CheckpointPool,
   CompiledNode,
   ContentIndex,
+  Glossary,
   GrammarOverview,
   Language,
   MockExam,
@@ -88,6 +89,11 @@ export function loadSearchData(language: Language): Promise<SearchData> {
 /** What each published topic of a level gives to the level's checkpoint, in curriculum order. */
 export function loadCheckpoint(level: string): Promise<CheckpointPool[]> {
   return load(`checkpoints/${encodeURIComponent(level)}.json`)
+}
+
+/** The glossary terms that published nodes mark, in one language, by id. */
+export function loadGlossary(language: Language): Promise<Glossary> {
+  return load(`glossary/${language}.json`)
 }
 
 /** Every grammar table, for the "all grammar at a glance" page. */
