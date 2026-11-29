@@ -38,7 +38,7 @@ ending, because the pipeline runs directly in Node.
 
 | Folder | Module |
 |---|---|
-| `content/` | The real content: one YAML file per node under `content/nodes/`, the chapters that group them in `content/chapters.yaml`, the original mock exams in `content/mock-exams/`, and the official mock exams the app links to in `content/official-mock-exams.yaml`. |
+| `content/` | The real content: one YAML file per node under `content/nodes/`, the chapters that group them in `content/chapters.yaml`, the grammar terms that texts mark in `content/glossary.yaml` (once there is one), the original mock exams in `content/mock-exams/`, and the official mock exams the app links to in `content/official-mock-exams.yaml`. |
 | `src/content-model/` | The schema of a node file and the types of the compiled bundle. Everything else depends on it. |
 | `src/content-pipeline/` | Node files in, compiled bundle and report out. `cli.ts` is the command; `vite-plugin.ts` runs it inside the build and the dev server. `checks/` holds one file per rule that the schema cannot state; `persian-texts.ts` lists the Persian texts of a node and holds every Persian rule for one text (`persianProblem`). |
 | `src/search/` | Search as pure functions: the node summaries and the search data of one language in, the nodes found for a query out. It decides how typed text meets content (umlauts, capitals, Persian letter forms). No interface, no loading. |
@@ -466,8 +466,9 @@ The rules are in the learning engine, like every rule. The tree
   `rightAnswerText` there. A journey about one type of `grammar-001` calls
   `findQuestion`, which brings a question of that type on screen.
 - The fixture content has three levels of grammar: A1 with two published
-  topics (`grammar-001`, and `grammar-010` with typed questions) and one
-  "coming soon", A2 with three published topics (`grammar-101` to
+  topics (`grammar-001`, and `grammar-010` with typed questions, whose rule
+  and mistake mark the two terms of the fixture glossary,
+  `tests/fixtures/content/glossary.yaml`) and one "coming soon", A2 with three published topics (`grammar-101` to
   `grammar-103`) and B1 with no published grammar. B1 also holds the
   published writing and speaking parts `exam-schreiben-1` and
   `exam-sprechen-1`. A fourth level, B2, holds the published phrases node

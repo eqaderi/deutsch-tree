@@ -34,6 +34,9 @@ section below names a complete example of it; for grammar it is
    asterisks, also a level such as `*B1*`. Without them a Persian page shows
    the German in the wrong order (`-st` as `st-`).
 
+A third mark, for grammar terms, is in "Terms and the glossary" below:
+`[[dativ]]`.
+
 Every Persian text follows the Persian style guide,
 [persian-style.md](persian-style.md): formal standard written Persian, natural
 sentences rather than translated ones, one fixed term for each grammar term,
@@ -284,6 +287,44 @@ the first node of the next chapter.
 - A new level such as B2 is new chapters with `level: B2` after the B1
   chapters, and node files that name them. No code changes.
 
+## Terms and the glossary
+
+A grammar term (*Dativ*, *Partizip II*) is named and explained once, in
+`content/glossary.yaml`, beside the chapter list. A text that uses the term
+marks it with the term's id, and the page shows the glossary's name for it:
+
+```yaml
+- id: plural             # stable; texts mark the term with [[plural]]
+  name:                  # what the page shows for [[plural]]
+    en: plural
+    fa: جمع
+  explanation:           # one plain explanation; German in asterisks
+    en: The form of a noun for more than one thing.
+    fa: …
+```
+
+Every entry has its name and its explanation in English and in Persian.
+There are no German entries yet, so simple German marks no term. A name
+in German goes in asterisks, as German everywhere: `fa: "*Dativ*"`. An
+entry does not mark another term; it names it in words. Content without a
+glossary file marks no term.
+
+In a text, `[[plural]]` shows the term's name in the language of the page.
+When the sentence needs another form, such as a plural, give it after a bar:
+`Many [[plural|plurals]] take an umlaut.` What stands after the bar is shown
+instead of the name, and may mark German in asterisks:
+`the [[partizip-2|*Partizip II* forms]]`. A value that starts with a mark needs
+quotes, or YAML misreads the brackets: `fa: "[[plural|جمعِ]] *der Apfel* …"`.
+
+A mark is allowed in the English and Persian texts that explain: the rule of
+a grammar node, the reason of a mistake, the explanation of a question, and
+the task, scoring and approach of an exam-part node. It is not allowed in
+simple German or anywhere else, such as a title or the translation of an
+example. The page shows the term as plain text in the sentence. The bundle
+keeps the mark as a reference, with `glossary/<language>.json` beside it
+holding the terms that published nodes mark, so a term reads the same on
+every page.
+
 ## Official mock exams
 
 `content/official-mock-exams.yaml` lists the official mock exams of the
@@ -419,7 +460,7 @@ status: published
 
 explanations:            # one section per language
   en:
-    rule: >              # two or three sentences
+    rule: >              # two or three sentences; may mark terms (see "Terms and the glossary")
       A regular verb keeps its stem. With *ich* the ending is *-e*.
   fa:
     rule: >
@@ -449,7 +490,7 @@ examples:                # the German is the same for everyone
 mistakes:
   - wrong: Du wohne hier.
     right: Du wohnst hier.
-    why: { en: …, fa: …, de: … }   # one line
+    why: { en: …, fa: …, de: … }   # one line; en and fa may mark terms
 
 questions:
   - id: q1               # stable inside the node
@@ -457,7 +498,7 @@ questions:
     prompt: Ich ___ in Berlin.      # German
     options: [wohne, wohnst, wohnt]
     answer: wohne                   # the text of the one correct option
-    explanation: { en: …, fa: …, de: … }   # one line: why the answer is right
+    explanation: { en: …, fa: …, de: … }   # one line: why the answer is right; en and fa may mark terms
 ```
 
 ### What search and the overview page take from a node
@@ -468,7 +509,9 @@ sections above.
 - Search finds a published node by its title, its rule, the caption of each
   diagram, the rows of its table,
   its examples with their translations, and the right half and the reason of
-  each common mistake. A phrases node is
+  each common mistake. A marked term is found by what the page shows for it,
+  its name or the text of its mark; the glossary's explanations are not
+  searched. A phrases node is
   found by its purpose, each phrase with its meaning, and each example with
   its translation. Search does not look into the questions. A `coming-soon`
   node is found by its title only.
@@ -725,7 +768,8 @@ explanations:            # one section per language, all three keys in each
 ```
 
 A grammar node explains a `rule`; an exam-part node explains `task`, `scoring`
-and `approach`. The other kind's keys are an error.
+and `approach`. The other kind's keys are an error. The English and Persian
+of all three may mark terms ("Terms and the glossary").
 
 ### Practice tasks (Lesen)
 
@@ -1064,11 +1108,14 @@ A key that the schema does not know is an error, so a misspelt key is caught.
   lacks a language.
 - Persian text (a title, a chapter name, a purpose, an explanation, a
   heading of a table, the caption of a diagram, the meaning of a phrase, the
-  reason of a mistake, of a question or of an item)
+  reason of a mistake, of a question or of an item, and the name and the
+  explanation of a glossary entry)
   with a Latin letter
-  outside asterisks. The Persian meaning of a vocabulary word is plain text
+  outside asterisks. A term mark counts as what it shows: `[[dativ]]` as the
+  glossary's name, which is checked in the glossary, and `[[dativ|…]]` as
+  the text after its bar. The Persian meaning of a vocabulary word is plain text
   and may hold no Latin letter at all.
-- Persian text (the same texts, the meaning of a word, and the Persian of a
+- Persian text (the same texts, the glossary, the meaning of a word, and the Persian of a
   mock exam or of an official mock exam's note) spelt against
   [persian-style.md](persian-style.md): an Arabic ي, ى or ك, a Latin or
   Arabic digit outside asterisks, or a space instead of a half-space after
@@ -1140,6 +1187,12 @@ A key that the schema does not know is an error, so a misspelt key is caught.
   a `which-text` answer that is no text of its part (or "0"), or a text
   that answers two items; a `who-says` answer that is no speaker of its part;
   two texts or two items of one part with the same id.
+- A term mark whose id is not in `glossary.yaml`. A term mark in simple
+  German, and a mark outside the texts that may hold one (a rule, the reason
+  of a mistake, the explanation of a question, an exam part's explanations),
+  where it would be shown as written.
+- A glossary entry without its name or explanation in English or Persian,
+  with a German one, with an id that another entry has, or that marks a term.
 - A list of official mock exams that is missing, has a link that is not a
   full `https://` address, has an exam without a link, has two exams with one
   id, or has fewer than two exams that count toward readiness.
@@ -1163,8 +1216,9 @@ A rule about the shape of one field goes in the schema,
 4. Run `pnpm check`. If the real content or the fixture content in
    `tests/fixtures/content` breaks the new rule, repair the content.
 
-A check gets the node files, and the content folder for a rule that holds a
-node against another file (the chapters, the vocabulary scope list). A rule
+A check gets the node files, the chapters and the glossary, and the content
+folder for a rule that holds a node against another file (the vocabulary
+scope list). A rule
 about a file that is not a node is checked where that file is read: a mock
 exam in `mockExamProblems` (`src/content-pipeline/mock-exams.ts`), the
 official mock exams in `readOfficialMockExams` (`src/content-pipeline/index.ts`).
