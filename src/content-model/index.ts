@@ -214,15 +214,22 @@ const mistake = z.strictObject({ wrong: text, right: text, why: localised })
 /**
  * A sentence pattern of a grammar node: the shape of the sentence its rule
  * describes, as slots in the order of the sentence. Each slot has its German
- * ("haben/sein", or "…" for the rest of the sentence), what it is in each
- * language, and its role, which gives it its colour.
+ * ("haben/sein", or "…" for the rest of the sentence) and its role. The role
+ * gives the slot its colour and its label, which the app takes from the
+ * interface strings, so the same part reads and looks the same on every
+ * page. A slot writes no label of its own.
  */
 const pattern = z.strictObject({
   slots: z
     .array(
       z.strictObject({
         de: text,
-        label: localised,
+        label: z
+          .never({
+            error:
+              'a slot has no label of its own: the page shows the label of its role, the same on every page; write only its de and its role',
+          })
+          .optional(),
         role: z.enum(PATTERN_ROLES, {
           error: `must be one of the roles: ${PATTERN_ROLES.slice(0, -1).join(', ')} or ${PATTERN_ROLES.at(-1)}`,
         }),
@@ -1923,10 +1930,9 @@ export interface PracticeContent {
   practice: ItemTask[]
 }
 
-/** One slot of a sentence pattern: its German, what it is in each language, and its role. */
+/** One slot of a sentence pattern: its German and its role. The page shows the label of its role. */
 export interface PatternSlot {
   de: string
-  label: Localised<RichText>
   role: PatternRole
 }
 

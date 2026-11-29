@@ -83,6 +83,9 @@
   --slot-line-gap: 2px;
   --slot-de-size: 17px;
   --slot-label-size: 13px;
+  /* The one-line key above the slots: quiet, like other help text. */
+  --pattern-key-size: 14px;
+  --pattern-key-gap: 10px;
 
   /*
    * A term in the rule that opens its explanation: the word in the text's own
@@ -1108,6 +1111,13 @@ main.wrap {
 
 .term-explanation p {
   margin: 0;
+}
+
+/* The key above the slots: the colour and the label of a slot show its role. */
+.pattern-key {
+  margin: 0 0 var(--pattern-key-gap);
+  font-size: var(--pattern-key-size);
+  color: var(--text-secondary);
 }
 
 /* A sentence pattern: slots in the order of the German sentence, left to right in every language. */

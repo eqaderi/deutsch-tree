@@ -21,32 +21,23 @@ explanations:
     rule: "Einen Test-Satz verneint man mit *nicht*. Vor einem Nomen ohne Artikel steht *kein*."
 
 # Two sentence patterns: tests/browser/pattern.spec.ts asserts their slots.
+# A slot has its German and its role; the page shows the label of its role.
 patterns:
   - slots:
       - de: Ich
-        label: { en: subject, fa: فاعل, de: Subjekt }
         role: subject
-      - de: habe
-        label: { en: verb, fa: فعل, de: Verb }
+      - de: kann
         role: verb
-      - de: kein
-        label: { en: negation, fa: نفی, de: Verneinung }
-        role: other
-      - de: Auto
-        label: { en: noun, fa: اسم, de: Nomen }
+      - de: kein Auto
         role: object
+      - de: kaufen
+        role: verb-end
   - slots:
       - de: Er
-        label: { en: subject, fa: فاعل, de: Subjekt }
         role: subject
       - de: ist
-        label: { en: verb, fa: فعل, de: Verb }
         role: verb
-      - de: nicht
-        label: { en: negation, fa: نفی, de: Verneinung }
-        role: other
-      - de: müde
-        label: { en: adjective, fa: صفت, de: Adjektiv }
+      - de: nicht müde
         role: other
 
 table:

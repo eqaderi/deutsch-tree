@@ -4,6 +4,8 @@ import { expect, test } from './test.ts'
 
 /** The fixture's negation topic: it has two sentence patterns. */
 const NEGATION = './#/node/grammar-103'
+/** The fixture's plurals topic: it has one sentence pattern, with roles the negation topic has too. */
+const PLURALS = './#/node/grammar-102'
 
 /** Each slot of the pattern panel as its German and its label in the page's language, pattern by pattern. */
 async function slotsOn(page: Page, language: 'en' | 'fa'): Promise<string[][]> {
@@ -23,7 +25,9 @@ async function slotsOn(page: Page, language: 'en' | 'fa'): Promise<string[][]> {
   )
 }
 
-test('the sentence pattern comes right after the rule, each slot with its German and its label', async ({ page }) => {
+test('the sentence pattern comes right after the rule, each slot with its German and the label of its role', async ({
+  page,
+}) => {
   await page.goto(NEGATION)
 
   await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText([
@@ -35,9 +39,28 @@ test('the sentence pattern comes right after the rule, each slot with its German
     'Test',
   ])
   expect(await slotsOn(page, 'en')).toEqual([
-    ['Ich · subject', 'habe · verb', 'kein · negation', 'Auto · noun'],
-    ['Er · subject', 'ist · verb', 'nicht · negation', 'müde · adjective'],
+    ['Ich · subject', 'kann · conjugated verb', 'kein Auto · object', 'kaufen · verb at the end'],
+    ['Er · subject', 'ist · conjugated verb', 'nicht müde · rest of the sentence'],
   ])
+})
+
+test('one short key above the slots says what the colour and the label show', async ({ page }) => {
+  await page.goto(NEGATION)
+
+  const panel = page.getByRole('region', { name: 'Sentence pattern' })
+  const key = panel.getByText('The colour and the word under each part show its job in the sentence.')
+  await expect(key).toBeVisible()
+  await expect(key).toHaveCount(1)
+  const keyBox = await key.boundingBox()
+  const slotsBox = await panel.getByRole('list').first().boundingBox()
+  expect(keyBox?.y ?? 0).toBeLessThan(slotsBox?.y ?? 0)
+
+  await page.getByRole('button', { name: 'فارسی' }).click()
+  await expect(
+    page
+      .getByRole('region', { name: 'الگوی جمله' })
+      .getByText('رنگ هر بخش و کلمهٔ زیرش نشان می‌دهد آن بخش در جمله چه نقشی دارد.'),
+  ).toBeVisible()
 })
 
 test('in Persian the labels are Persian, and the German of a pattern still reads left to right', async ({ page }) => {
@@ -53,17 +76,53 @@ test('in Persian the labels are Persian, and the German of a pattern still reads
     'آزمون',
   ])
   expect(await slotsOn(page, 'fa')).toEqual([
-    ['Ich · فاعل', 'habe · فعل', 'kein · نفی', 'Auto · اسم'],
-    ['Er · فاعل', 'ist · فعل', 'nicht · نفی', 'müde · صفت'],
+    ['Ich · فاعل', 'kann · فعل صرف‌شده', 'kein Auto · مفعول', 'kaufen · فعل آخر جمله'],
+    ['Er · فاعل', 'ist · فعل صرف‌شده', 'nicht müde · بقیهٔ جمله'],
   ])
 
-  // The slots follow the German sentence: "Ich" stands to the left of "habe", on a right-to-left page.
+  // The slots follow the German sentence: "Ich" stands to the left of "kann", on a right-to-left page.
   const panel = page.getByRole('region', { name: 'الگوی جمله' })
   const german = (text: string) => panel.getByText(text, { exact: true })
   const first = await german('Ich').boundingBox()
-  const second = await german('habe').boundingBox()
+  const second = await german('kann').boundingBox()
   expect(first?.x).toBeLessThan(second?.x ?? 0)
-  expect(await readsLeftToRight(german('nicht'))).toBe(true)
+  expect(await readsLeftToRight(german('nicht müde'))).toBe(true)
+})
+
+/** Each slot on a page as its label and its background colour. */
+async function labelsAndColoursOn(page: Page, address: string): Promise<[string, string][]> {
+  await page.goto(address)
+  const panel = page.getByRole('region', { name: 'Sentence pattern' })
+  await expect(panel.getByRole('listitem').first()).toBeVisible()
+  return panel
+    .getByRole('listitem')
+    .evaluateAll((slots) =>
+      slots.map((slot): [string, string] => [
+        slot.querySelector('[lang="en"]')?.textContent ?? '',
+        getComputedStyle(slot).backgroundColor,
+      ]),
+    )
+}
+
+test('the same role has the same label and the same colour on every page', async ({ page }) => {
+  const negation = await labelsAndColoursOn(page, NEGATION)
+  const plurals = await labelsAndColoursOn(page, PLURALS)
+
+  // The plurals topic shares three roles with the negation topic.
+  expect(plurals.map(([label]) => label)).toEqual(['subject', 'conjugated verb', 'rest of the sentence'])
+  const coloursOf = new Map<string, Set<string>>()
+  for (const [label, colour] of [...negation, ...plurals]) {
+    coloursOf.set(label, (coloursOf.get(label) ?? new Set()).add(colour))
+  }
+  expect(Object.fromEntries([...coloursOf].map(([label, colours]) => [label, colours.size]))).toEqual({
+    subject: 1,
+    'conjugated verb': 1,
+    object: 1,
+    'verb at the end': 1,
+    'rest of the sentence': 1,
+  })
+  // And no two roles share a colour.
+  expect(new Set([...coloursOf.values()].map((colours) => [...colours][0])).size).toBe(5)
 })
 
 test('each role has its own colour, and none of them is the orange accent', async ({ page }) => {
@@ -87,7 +146,7 @@ test('each role has its own colour, and none of them is the orange accent', asyn
     }),
   )
 
-  // Subject, verb, other (the negation) and object: four roles, four colours.
+  // Subject, verb, object and the verb at the end: four roles, four colours.
   expect(new Set(colours).size).toBe(4)
   for (const accent of accents) expect(colours).not.toContain(accent)
 })

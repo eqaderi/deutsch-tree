@@ -3,14 +3,11 @@ import type { GrammarContent } from '../../src/content-model/index.ts'
 import { compileContent } from '../../src/content-pipeline/index.ts'
 import { changeNode, fixtureContentWith, PUBLISHED, VOCABULARY } from './fixture.ts'
 
-const subject = { de: 'Ich', label: { en: 'subject', fa: 'فاعل', de: 'Subjekt' }, role: 'subject' }
-const verb = { de: 'habe', label: { en: 'verb', fa: 'فعل', de: 'Verb' }, role: 'verb' }
-const rest = { de: '…', label: { en: 'the rest', fa: 'بقیهٔ جمله', de: 'der Rest' }, role: 'other' }
-const participle = {
-  de: 'gewohnt',
-  label: { en: '*Partizip II*', fa: '*Partizip II*', de: 'Partizip II' },
-  role: 'verb-end',
-}
+// A slot has its German and its role only: the app shows the label of its role.
+const subject = { de: 'Ich', role: 'subject' }
+const verb = { de: 'habe', role: 'verb' }
+const rest = { de: '…', role: 'other' }
+const participle = { de: 'gewohnt', role: 'verb-end' }
 
 /** The fixture's published node with these patterns. */
 async function compileWithPatterns(patterns: unknown) {
@@ -22,7 +19,7 @@ async function compileWithPatterns(patterns: unknown) {
   return compileContent(content)
 }
 
-test('a pattern is compiled into its slots, in order, each with its German, its label and its role', async () => {
+test('a pattern is compiled into its slots, in order, each with its German and its role', async () => {
   const { report, bundle } = await compileWithPatterns([{ slots: [subject, verb, rest, participle] }])
 
   expect(report.errors).toEqual([])
@@ -30,14 +27,10 @@ test('a pattern is compiled into its slots, in order, each with its German, its 
   expect(content?.patterns).toEqual([
     {
       slots: [
-        { de: 'Ich', label: { en: ['subject'], fa: ['فاعل'], de: ['Subjekt'] }, role: 'subject' },
-        { de: 'habe', label: { en: ['verb'], fa: ['فعل'], de: ['Verb'] }, role: 'verb' },
-        { de: '…', label: { en: ['the rest'], fa: ['بقیهٔ جمله'], de: ['der Rest'] }, role: 'other' },
-        {
-          de: 'gewohnt',
-          label: { en: [{ de: 'Partizip II' }], fa: [{ de: 'Partizip II' }], de: ['Partizip II'] },
-          role: 'verb-end',
-        },
+        { de: 'Ich', role: 'subject' },
+        { de: 'habe', role: 'verb' },
+        { de: '…', role: 'other' },
+        { de: 'gewohnt', role: 'verb-end' },
       ],
     },
   ])
@@ -72,17 +65,18 @@ test('a slot with a role that is not one of the roles is rejected, and the repor
   expect(bundle).toBeNull()
 })
 
-test('a slot missing its label in one language is rejected, and the report names the language', async () => {
+test('a slot with a label of its own is rejected: the app shows the label of its role', async () => {
   const { report, bundle } = await compileWithPatterns([
-    { slots: [subject, { ...verb, label: { en: 'verb', de: 'Verb' } }] },
+    { slots: [subject, { ...verb, label: { en: 'verb', fa: 'فعل', de: 'Verb' } }] },
   ])
 
   expect(report.errors).toEqual([
     {
       file: PUBLISHED,
       node: 'grammar-001',
-      where: 'patterns[0].slots[1].label.fa',
-      message: 'is missing; this text is needed in fa',
+      where: 'patterns[0].slots[1].label',
+      message:
+        'a slot has no label of its own: the page shows the label of its role, the same on every page; write only its de and its role',
     },
   ])
   expect(bundle).toBeNull()
@@ -106,23 +100,6 @@ test('only a grammar node has patterns', async () => {
   })
 })
 
-test('the Persian label of a slot is held to the Persian rules: German in asterisks, and the spelling', async () => {
-  const { report } = await compileWithPatterns([
-    {
-      slots: [
-        { ...subject, label: { ...subject.label, fa: 'فاعل يا Subjekt' } },
-        { ...participle, label: { ...participle.label, fa: 'Partizip II' } },
-      ],
-    },
-  ])
-
-  expect(report.errors.map(({ where, message }) => [where, message])).toEqual([
-    ['patterns[0].slots[0].label.fa', expect.stringContaining('"Subjekt"')],
-    ['patterns[0].slots[1].label.fa', expect.stringContaining('"Partizip"')],
-    ['patterns[0].slots[0].label.fa', 'Arabic letter "ي" in Persian text: write the Persian "ی"'],
-  ])
-})
-
 test('search finds a node by the German of its pattern slots, right after its rule, in every language', async () => {
   const { bundle } = await compileWithPatterns([
     { slots: [subject, verb, rest, participle] },
@@ -133,18 +110,4 @@ test('search finds a node by the German of its pattern slots, right after its ru
     const passages = bundle?.search[language].entries.find((entry) => entry.node === 'grammar-001')?.passages
     expect(passages?.slice(1, 3)).toEqual([[{ de: 'Ich habe … gewohnt' }], [{ de: 'Ich bin … gewohnt' }]])
   }
-})
-
-test('a slot label marks no term: a pattern is not one of the texts that explain', async () => {
-  const marked = { ...subject, label: { en: 'the [[plural]]', fa: '[[umlaut|فاعل]]', de: 'Subjekt' } }
-
-  const { report, bundle } = await compileWithPatterns([{ slots: [marked, verb] }])
-
-  const message =
-    'a term mark is allowed only in a rule and its points, the reason of a mistake, the explanation of a question or practice item and the explanations of an exam part; anywhere else it shows as written'
-  expect(report.errors).toEqual([
-    { file: PUBLISHED, node: 'grammar-001', where: 'patterns[0].slots[0].label.en', message },
-    { file: PUBLISHED, node: 'grammar-001', where: 'patterns[0].slots[0].label.fa', message },
-  ])
-  expect(bundle).toBeNull()
 })

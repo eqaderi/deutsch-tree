@@ -30,6 +30,17 @@ explanations:
     # Simple German keeps its rule alone, with no points.
     rule: "Ein Test-Nomen hat eine eigene Pluralform. Viele enden auf *-e*, *-en* oder *-er*."
 
+# One sentence pattern, with roles grammar-103 has too: tests/browser/pattern.spec.ts
+# asserts that the same role looks the same on both pages.
+patterns:
+  - slots:
+      - de: Die Tische
+        role: subject
+      - de: sind
+        role: verb
+      - de: neu
+        role: other
+
 table:
   columns:
     - en: One

@@ -632,7 +632,7 @@ function compileGrammarContent(file: NodeFile): GrammarContent {
     explanations: inEachLanguage(rule),
     ...(patterns && {
       patterns: patterns.map(({ slots }) => ({
-        slots: slots.map((slot) => ({ ...slot, label: richTextIn(slot.label) })),
+        slots: slots.map(({ de, role }) => ({ de, role })),
       })),
     }),
     ...(table && { table: { columns: table.columns.map(richTextIn), rows: table.rows } }),

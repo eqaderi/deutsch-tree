@@ -212,6 +212,7 @@ function GrammarSections({ content }: { content: GrammarContent }) {
 
       {content.patterns && (
         <Panel id="section-pattern" heading={strings.pattern}>
+          <p className="pattern-key">{strings.patternKey}</p>
           {content.patterns.map((pattern, index) => (
             <PatternView key={index} pattern={pattern} />
           ))}
