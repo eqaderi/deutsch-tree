@@ -160,8 +160,8 @@ function TermButton({
 
 /**
  * A term's explanation from the glossary, in the page, starting with the
- * term's name and its equivalent, with a control that closes it again. It
- * stays hidden until its term is opened.
+ * term's name and its equivalent, with a close button (an ×) at the top end
+ * corner of the card. It stays hidden until its term is opened.
  */
 function TermExplanation({
   id,
@@ -185,16 +185,25 @@ function TermExplanation({
         </dfn>
         <button
           type="button"
-          className="text-button term-explanation-close"
+          className="term-explanation-close"
           aria-label={strings.closeTermExplanationOf(plainText(entry.name))}
           onClick={onClose}
         >
-          {strings.closeTermExplanation}
+          <CloseIcon />
         </button>
       </div>
       <p>
         <RichText parts={entry.explanation} />
       </p>
     </div>
+  )
+}
+
+/** The × of a close button. Its button carries the name. */
+function CloseIcon() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+    </svg>
   )
 }

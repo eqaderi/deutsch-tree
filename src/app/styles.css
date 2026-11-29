@@ -92,7 +92,9 @@
    * colour, with a quiet dotted line under it. The explanation opens in the
    * page under its paragraph or point, on a background of its own: a warm
    * parchment, set apart from the panel and never orange. --text keeps 13.3
-   * to 1 on it, and --text-secondary (its close control) 4.75 to 1.
+   * to 1 on it, and --text-secondary (its close button, an ×) 4.75 to 1.
+   * The close button is a full touch target at the top end corner of the
+   * card; the card leaves room for it beside the term's name.
    */
   --term-underline: var(--text-secondary);
   --term-explanation-bg: #efe4d2;
@@ -100,6 +102,8 @@
   --term-explanation-pad-block: 8px;
   --term-explanation-pad-inline: 12px;
   --term-explanation-size: 15px;
+  --close-icon-size: 16px;
+  --close-icon-stroke: 1.75px;
 }
 
 *,
@@ -1084,6 +1088,7 @@ main.wrap {
 
 /* A term's explanation, right after the paragraph or point that holds the term. */
 .term-explanation {
+  position: relative;
   margin-block: var(--term-explanation-gap);
   border-radius: var(--radius-card);
   padding: var(--term-explanation-pad-block) var(--term-explanation-pad-inline);
@@ -1095,13 +1100,39 @@ main.wrap {
   display: none;
 }
 
-/* The term's name at the start, and the control that closes the explanation at the end of the same line. */
+/* The term's name on the first line, clear of the close button in the top end corner. */
 .term-explanation-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  column-gap: var(--term-explanation-gap);
+  padding-inline-end: calc(var(--touch) - var(--term-explanation-pad-inline));
+}
+
+/* A real close button: an × in a full touch target, quiet like the card's secondary text. */
+.term-explanation-close {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  inline-size: var(--touch);
+  block-size: var(--touch);
+  border: 0;
+  border-radius: var(--radius-card);
+  padding: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.term-explanation-close:hover {
+  color: var(--text);
+}
+
+.term-explanation-close svg {
+  inline-size: var(--close-icon-size);
+  block-size: var(--close-icon-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--close-icon-stroke);
+  stroke-linecap: round;
 }
 
 .term-explanation dfn {

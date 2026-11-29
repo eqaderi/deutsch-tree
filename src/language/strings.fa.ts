@@ -73,7 +73,6 @@ export const fa: Strings = {
   rule: 'قاعده',
   termMeaning: (term) => `معنی ${term}`,
   termMeaningShown: (shown, term) => `${shown}: معنی ${term}`,
-  closeTermExplanation: 'بستن',
   closeTermExplanationOf: (term) => `بستن توضیح ${term}`,
   table: 'جدول',
   diagram: 'نمودار',

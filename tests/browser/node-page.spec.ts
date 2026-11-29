@@ -272,9 +272,12 @@ test('an opened explanation has its own close control, which hands the focus bac
 
   await umlaut.click()
 
-  // The control is a word, and its name says which explanation it closes.
+  // The control is a close button: an × in a touch target at the top end corner of the card,
+  // and its name says which explanation it closes.
   await expect(close).toBeVisible()
-  await expect(close).toHaveText('Close')
+  await expect(close).toHaveText('')
+  await expect(close.locator('svg')).toHaveCount(1)
+  expect(await cornerOf(close, explanation)).toEqual({ top: true, side: 'right', touchSized: true })
 
   await close.click()
 
@@ -288,13 +291,32 @@ test('an opened explanation has its own close control, which hands the focus bac
   const persianUmlaut = persianRule.getByRole('button', { name: /معنی .*Umlaut/ })
   await persianUmlaut.click()
   const persianClose = persianRule.getByRole('button', { name: /^بستن توضیح .*Umlaut/ })
-  await expect(persianClose).toHaveText('بستن')
+  await expect(persianClose).toHaveText('')
+  // Right to left, the top end corner is on the left.
+  const persianExplanation = persianRule
+    .locator('.term-explanation')
+    .filter({ hasText: 'این دو نقطه صدا را عوض می‌کنند.' })
+  expect(await cornerOf(persianClose, persianExplanation)).toEqual({ top: true, side: 'left', touchSized: true })
 
   await persianClose.press('Enter')
 
   await expect(persianRule.getByText('این دو نقطه صدا را عوض می‌کنند.')).toBeHidden()
   await expect(persianUmlaut).toBeFocused()
 })
+
+/** Where a control stands in its card: at the top, on which side, and whether it is at least a 44 by 44 touch target. */
+async function cornerOf(control: Locator, card: Locator) {
+  const box = await control.boundingBox()
+  const cardBox = await card.boundingBox()
+  if (!box || !cardBox) throw new Error('The control or its card is not shown')
+  const near = (one: number, other: number) => Math.abs(one - other) <= 1
+  const side = near(box.x + box.width, cardBox.x + cardBox.width)
+    ? 'right'
+    : near(box.x, cardBox.x)
+      ? 'left'
+      : 'neither'
+  return { top: near(box.y, cardBox.y), side, touchSized: box.width >= 44 && box.height >= 44 }
+}
 
 /** The contrast ratio of two CSS colours (WCAG 2), from their computed `rgb(…)` values. */
 function contrast(one: string, other: string): number {
