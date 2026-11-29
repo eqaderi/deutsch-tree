@@ -295,3 +295,49 @@ test('an opened explanation has its own close control, which hands the focus bac
   await expect(persianRule.getByText('این دو نقطه صدا را عوض می‌کنند.')).toBeHidden()
   await expect(persianUmlaut).toBeFocused()
 })
+
+/** The contrast ratio of two CSS colours (WCAG 2), from their computed `rgb(…)` values. */
+function contrast(one: string, other: string): number {
+  const luminance = (colour: string) => {
+    const [red = 0, green = 0, blue = 0] = (colour.match(/[\d.]+/g) ?? []).map((value) => {
+      const channel = Number(value) / 255
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+  }
+  const [lighter, darker] = [luminance(one), luminance(other)].sort((a, b) => b - a)
+  return ((lighter ?? 0) + 0.05) / ((darker ?? 0) + 0.05)
+}
+
+test('an opened explanation stands on its own background, not orange, with readable text', async ({ page }) => {
+  await page.goto('./#/node/grammar-010')
+  const rule = page.getByRole('region', { name: 'Rule' })
+  await rule.getByRole('button', { name: 'What umlaut means' }).click()
+  const explanation = rule.locator('.term-explanation').filter({ hasText: 'The two dots over a, o or u.' })
+  await expect(explanation).toBeVisible()
+
+  const colour = (element: Locator, property: 'color' | 'backgroundColor') =>
+    element.evaluate((one, name) => getComputedStyle(one)[name], property)
+  const background = await colour(explanation, 'backgroundColor')
+  const orange = await page.evaluate(() => {
+    const probe = document.body.appendChild(document.createElement('div'))
+    const values = ['--accent', '--accent-soft'].map((token) => {
+      probe.style.backgroundColor = `var(${token})`
+      return getComputedStyle(probe).backgroundColor
+    })
+    probe.remove()
+    return values
+  })
+
+  expect(background).not.toBe('rgba(0, 0, 0, 0)')
+  expect(background).not.toBe(await colour(rule, 'backgroundColor'))
+  expect(orange).not.toContain(background)
+  // Every text in it keeps at least 4.5 to 1: the name, the explanation and the close control.
+  for (const text of [
+    explanation.locator('dfn'),
+    explanation.getByText('The two dots over a, o or u.'),
+    explanation.getByRole('button', { name: /Close/ }),
+  ]) {
+    expect(contrast(await colour(text, 'color'), background)).toBeGreaterThanOrEqual(4.5)
+  }
+})
