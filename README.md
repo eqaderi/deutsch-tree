@@ -17,7 +17,7 @@ machine `pnpm exec playwright install chromium` for the browser tests.
 | `pnpm check` | Everything below, in this order. Run it before every merge. |
 | `pnpm typecheck` | TypeScript, whole project. |
 | `pnpm lint` | Biome: formatting and lint rules. `pnpm lint:fix` repairs what it can. |
-| `pnpm content:check` | The content pipeline on the real content in `content/`. Prints the report; fails on any error. |
+| `pnpm content:check` | The content pipeline on the real content in `content/`. Prints the report; fails on any error. Warnings are listed apart, counted, and fail nothing. |
 | `pnpm review:pool <id>`, `pnpm review:record <id>` | The blind review that a node needs before it is published. The steps are in [content/README.md](content/README.md). |
 | `pnpm test:unit` | All Vitest tests (`tests/**/*.test.ts`). `pnpm test:pipeline` runs only the content pipeline tests. |
 | `pnpm test:browser` | Playwright journeys (`tests/browser/*.spec.ts`) against the built site with fixture content. |

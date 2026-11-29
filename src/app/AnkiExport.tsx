@@ -42,7 +42,7 @@ export function AnkiExport({ nodeId, words }: { nodeId: string; words: readonly 
 
   return (
     <section className="panel" aria-labelledby="section-anki">
-      <h2 id="section-anki" className="cap">
+      <h2 id="section-anki" className="panel-heading">
         {strings.ankiTitle}
       </h2>
       <p>{strings.ankiText}</p>

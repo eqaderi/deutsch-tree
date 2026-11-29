@@ -53,6 +53,8 @@ Kind tints are used only as the background of a small label that also carries th
 - Both are shipped with the site. The app makes no request to a font service.
 - Big numbers and page titles use weight 300. Body text is 16px with a line height of 1.5; the rule on a node page (its lead, the main point) is 18px with a line height of 1.55, and its points are body text, 10px apart; German sentences in a test are 22px.
 - Letter spacing is never applied to Persian text, because it breaks the joins between letters.
+- Panel headings on a node page, of every kind, are in normal case and the body colour, at 16px and weight 500 (tokens `--panel-heading-size`, `--panel-heading-weight`). They read as headings, not as grey labels: capitals mean nothing in Persian. Small grey capitals stay for the labels of other screens, and on a node page only for two small labels that are not panel headings: "Builds on" under the title, and "Your scores so far" inside the score panel.
+- Persian explanation text (the rule and its points, the reason of a common mistake, and an exam part's task, scoring and steps) has a line height of 1.9 (token `--line-height-explanation-fa`), because lines that mix Persian with German need more room. English and German explanation text keeps its line height.
 
 ## Shapes and depth
 
