@@ -512,6 +512,11 @@ is a warning (see "What the checks reject").
 
 The rest of the writing rules for the explanations:
 
+- **A main point and usually three or four points.** When the rule is a
+  procedure (find the preposition, build the word, add the clause), the
+  points are its steps, in that order. A rare case goes to a common mistake
+  or is cut, and a point that only repeats the main point is cut. A rule
+  that needs more than four points is probably two rules.
 - **The reason of a mistake and the explanation of a question are short
   blocks** in the same style as the points: one to three short sentences
   that say why, not one squeezed line. A German example in asterisks may
@@ -527,6 +532,15 @@ The rest of the writing rules for the explanations:
   «رفته‌ام», and like "I have gone"). Where it works differently, say that
   plainly, so the reader does not carry a habit of their own language into
   German. Leave out a comparison that only half holds.
+- **Lead with the bridge.** Where the reader's language really does the
+  same thing, the main point starts there: a pair of everyday sentences in
+  that language, then the German pair that works the same way. For a
+  *da(r)-* word: «به سفر فکر می‌کنم» and «به این فکر می‌کنم که …», then
+  *Ich denke an die Reise.* and *Ich denke daran, dass …*. The reader then
+  builds on what they already say every day.
+- **A diagram where one word points to, or stands for, another part of the
+  sentence**: a *da(r)-* word and its clause, a pronoun and the noun it
+  stands for. A diagram also suits a position or an order. See "Diagrams".
 - **A sentence pattern** shows the shape of the sentence where the rule has
   one (see "Sentence patterns"); the points then need not describe the
   shape in words as well.

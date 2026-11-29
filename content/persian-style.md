@@ -82,7 +82,10 @@ Do not translate the English sentence word by word.
   German works like Persian, say so in one short sentence: «ساخت *Perfekt*
   شبیه «رفته‌ام» است». Where it works differently, say that plainly: «در
   *Nebensatz* فعل به آخر جمله می‌رود، مثل فارسی». Compare only where the
-  comparison really holds; a forced one misleads.
+  comparison really holds; a forced one misleads. Where Persian really does
+  the same thing, lead with it: the main point starts with the everyday
+  Persian pair, then the German (`content/README.md`, "A published grammar
+  node").
 - **Buttons and headings are short noun phrases**: «شروع آزمون»,
   «ذخیرهٔ نمره», «بازگشت به موضوع». A message is a full sentence with a verb.
 - **Instructions are plain imperatives**: «جواب درست را انتخاب کنید.»
