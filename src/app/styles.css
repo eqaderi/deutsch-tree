@@ -56,6 +56,14 @@
   --panel-heading-weight: 500;
   /* Persian explanation text: its lines mix Persian with German and need more room than the body's 1.5. */
   --line-height-explanation-fa: 1.9;
+
+  /* The rule of a grammar node: its main point is a lead, slightly larger than body text,
+     and its points are spaced apart, each with a small, quiet marker. */
+  --lead-size: 18px;
+  --lead-line-height: 1.55;
+  --point-gap: 10px;
+  --point-indent: 22px;
+  --point-marker: var(--track);
 }
 
 *,
@@ -1003,15 +1011,28 @@ main.wrap {
 }
 
 .rule {
-  font-size: 18px;
-  line-height: 1.55;
+  font-size: var(--lead-size);
+  line-height: var(--lead-line-height);
+}
+
+/* The points of a rule, after its lead: one idea each, with clear space between them. */
+.rule-points {
+  display: grid;
+  gap: var(--point-gap);
+  margin: var(--point-gap) 0 0;
+  padding-inline-start: var(--point-indent);
+}
+
+.rule-points li::marker {
+  color: var(--point-marker);
 }
 
 /*
- * Persian explanation text: the rule, the reason of a mistake, and an exam
- * part's task, scoring and steps. Letter spacing stays off (see :lang(fa)).
+ * Persian explanation text: the rule and its points, the reason of a mistake,
+ * and an exam part's task, scoring and steps. Letter spacing stays off (see :lang(fa)).
  */
 :lang(fa) .rule,
+:lang(fa) .rule-points,
 :lang(fa) .explanation,
 :lang(fa) .mistake p,
 :lang(fa) .steps {

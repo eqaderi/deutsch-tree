@@ -62,6 +62,26 @@ test('Persian explanation text has more line height than English', async ({ page
   expect(await lineHeightOf(page.getByText('پایانه -st است.'))).toBeGreaterThan(1.55)
 })
 
+// In the fixture, grammar-102 writes its rule as a main point plus points.
+test('the points of a Persian rule have more line height than English', async ({ page }) => {
+  await page.goto('./#/node/grammar-102')
+  const points = page.getByRole('region', { name: 'Rule' }).getByRole('listitem')
+  await expect(points.first()).toBeVisible()
+  for (const point of await points.all()) {
+    expect(await lineHeightOf(point)).toBeCloseTo(1.5)
+  }
+
+  await page.getByRole('button', { name: 'فارسی' }).click()
+
+  const rule = page.getByRole('region', { name: 'قاعده' })
+  expect(await lineHeightOf(rule.getByText('هر اسم آزمایشی صورت جمع خودش را دارد.'))).toBeGreaterThan(1.55)
+  const persianPoints = rule.getByRole('listitem')
+  await expect(persianPoints).toHaveCount(2)
+  for (const point of await persianPoints.all()) {
+    expect(await lineHeightOf(point)).toBeGreaterThan(1.55)
+  }
+})
+
 test('Persian exam-part explanations have more line height than English', async ({ page }) => {
   await page.goto('./#/node/exam-lesen-1')
   expect(await lineHeightOf(page.getByText('Each right answer is one fixture point.'))).toBeCloseTo(1.5)
