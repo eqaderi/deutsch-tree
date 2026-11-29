@@ -13,8 +13,8 @@ export const termMarksNameGlossaryEntries: ContentCheck = ({ nodes, glossary }) 
   const ids = new Set(glossary.map((entry) => entry.id))
   const problems: ContentProblem[] = []
   for (const checked of nodes) {
-    for (const { where, question, marks, language } of markedTextsOf(checked.node)) {
-      if (language === undefined || language === 'de') continue
+    for (const { where, question, marks, place } of markedTextsOf(checked.node)) {
+      if (place !== 'allowed') continue
       for (const { id } of marks) {
         if (ids.has(id)) continue
         problems.push(

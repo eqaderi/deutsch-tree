@@ -19,17 +19,31 @@ export interface TermMark {
 
 /** Every term mark in a source text, in order. */
 export function termMarksIn(source: string): TermMark[] {
-  return [...source.matchAll(TERM_MARK)].map(([, id = '', text]) => ({
-    id: id.trim(),
-    ...(text === undefined ? {} : { text: text.trim() }),
-  }))
+  return [...source.matchAll(TERM_MARK)].map(markOf)
+}
+
+/** A source text cut at its term marks: the text before, between and after them (maybe empty), and each mark, in order. */
+export function splitAtTermMarks(source: string): Array<string | TermMark> {
+  const pieces: Array<string | TermMark> = []
+  let from = 0
+  for (const match of source.matchAll(TERM_MARK)) {
+    pieces.push(source.slice(from, match.index), markOf(match))
+    from = match.index + match[0].length
+  }
+  pieces.push(source.slice(from))
+  return pieces
+}
+
+function markOf([, id = '', text]: RegExpMatchArray): TermMark {
+  return { id: id.trim(), ...(text === undefined ? {} : { text: text.trim() }) }
 }
 
 /**
- * The text with each mark replaced by its visible text, or by a space when it
- * shows the glossary name. For the rules about how a text is written, which
- * hold the glossary's names to them where the glossary is checked.
+ * The text with each mark replaced by its visible text, or by `name` when it
+ * shows the glossary name (a space, unless a rule needs a word there). For
+ * the rules about how a text is written, which hold the glossary's names to
+ * them where the glossary is checked.
  */
-export function withoutTermMarks(source: string): string {
-  return source.replace(TERM_MARK, (_mark, _id, text: string | undefined) => text ?? ' ')
+export function withoutTermMarks(source: string, name = ' '): string {
+  return source.replace(TERM_MARK, (_mark, _id, text: string | undefined) => text ?? name)
 }

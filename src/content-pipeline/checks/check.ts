@@ -11,6 +11,9 @@ export const CHAPTERS_FILE = 'chapters.yaml'
 /** The glossary of the terms that texts mark, beside the `nodes` folder. Content without one marks no term. */
 export const GLOSSARY_FILE = 'glossary.yaml'
 
+/** How much a problem stops: an error stops the compile, a warning stops nothing. */
+export type Severity = 'error' | 'warning'
+
 /**
  * One thing a maintainer has to fix. An error stops the compile (and so
  * `content:check` and the build); a warning is listed apart, counted, and
@@ -18,7 +21,7 @@ export const GLOSSARY_FILE = 'glossary.yaml'
  */
 export interface ContentProblem {
   /** Absent means an error. */
-  severity?: 'error' | 'warning'
+  severity?: Severity
   /** Path of the file, relative to the content folder. */
   file: string
   /** Id of the node. Absent only when the problem is not about one node. */
@@ -56,7 +59,7 @@ export type ContentCheck = (content: ContentUnderCheck) => ContentProblem[] | Pr
 /** A problem in `node`, with the file and the node id filled in. */
 export function problemIn(
   { file, node }: CheckedNode,
-  rest: { severity?: ContentProblem['severity']; question?: string; where?: string; message: string },
+  rest: { severity?: Severity; question?: string; where?: string; message: string },
 ): ContentProblem {
   return { file, node: node.id, ...rest }
 }

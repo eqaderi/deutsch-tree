@@ -6,7 +6,7 @@
  * compiled bundle on disk. The command line (cli.ts) and the site build
  * (vite-plugin.ts) are thin callers of these.
  */
-import { access, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { parse as parseYaml } from 'yaml'
 import type { z } from 'zod'
@@ -52,7 +52,7 @@ import {
   WORD,
 } from '../content-model/index.ts'
 import { hasPool, hasPractice, isAssistantGraded } from '../content-model/scoring.ts'
-import { TERM_MARK } from '../content-model/term-marks.ts'
+import { splitAtTermMarks } from '../content-model/term-marks.ts'
 import { READINESS_EXAMS } from '../learning-engine/index.ts'
 import { audioProblems, presentAudio } from './audio.ts'
 import { checkpointData } from './checkpoint-data.ts'
@@ -64,6 +64,7 @@ import {
   formatPath,
   GLOSSARY_FILE,
 } from './checks/index.ts'
+import { markedTextsOf } from './marked-texts.ts'
 import { mixedAwayFrom } from './mix.ts'
 import { compileMockExam, MOCK_EXAMS_JSON, mockExamList, readMockExams } from './mock-exams.ts'
 import { overviewData } from './overview-data.ts'
@@ -192,7 +193,10 @@ export async function compileContent(
     chapters: (chapters ?? []).map((chapter) => ({ ...chapter, title: richTextIn(chapter.title) })),
     nodes: nodes.map(summarise),
   }
-  const terms = compiledGlossary(glossary ?? [], nodes)
+  const terms = compiledGlossary(
+    glossary ?? [],
+    checked.map(({ node }) => node).filter((node) => node.status === 'published'),
+  )
   return {
     report,
     bundle: report.ok
@@ -325,23 +329,17 @@ function readChapters(contentDir: string, errors: ContentProblem[]): Promise<Cha
  * The glossary, or null when it cannot be used; the reason is then added to
  * `errors`. Content without a glossary file has no terms, and marks none.
  */
-async function readGlossary(contentDir: string, errors: ContentProblem[]): Promise<GlossaryEntry[] | null> {
-  const present = await access(path.join(contentDir, GLOSSARY_FILE)).then(
-    () => true,
-    () => false,
-  )
-  if (!present) return []
-  return readListFile(contentDir, GLOSSARY_FILE, glossaryFileSchema, errors, { whenMissing: 'is missing' })
+function readGlossary(contentDir: string, errors: ContentProblem[]): Promise<GlossaryEntry[] | null> {
+  return readListFile(contentDir, GLOSSARY_FILE, glossaryFileSchema, errors, { orWhenMissing: [] })
 }
 
 /**
  * The glossary as the bundle carries it: in each language, the terms that
- * published nodes mark, in the order of the glossary file. A check has made
- * sure that every mark names a term.
+ * the published `nodes` mark, in the order of the glossary file. A check has
+ * made sure that every mark names a term.
  */
-function compiledGlossary(entries: readonly GlossaryEntry[], nodes: readonly CompiledNode[]): Localised<Glossary> {
-  const marked = new Set<string>()
-  for (const node of nodes) termsIn(node.content, marked)
+function compiledGlossary(entries: readonly GlossaryEntry[], nodes: readonly NodeFile[]): Localised<Glossary> {
+  const marked = new Set(nodes.flatMap((node) => markedTextsOf(node).flatMap(({ marks }) => marks.map(({ id }) => id))))
   const used = entries.filter((entry) => marked.has(entry.id))
   return inEachLanguage((language) => {
     const written = (GLOSSARY_LANGUAGES as readonly Language[]).includes(language)
@@ -351,17 +349,6 @@ function compiledGlossary(entries: readonly GlossaryEntry[], nodes: readonly Com
       used.map((entry) => [entry.id, { name: richText(entry.name[of]), explanation: richText(entry.explanation[of]) }]),
     )
   })
-}
-
-/** Adds the id of every term marked anywhere in `value`, compiled content, to `found`. */
-function termsIn(value: unknown, found: Set<string>): void {
-  if (Array.isArray(value)) {
-    for (const item of value) termsIn(item, found)
-  } else if (value !== null && typeof value === 'object') {
-    const { term } = value as { term?: unknown }
-    if (typeof term === 'string') found.add(term)
-    for (const item of Object.values(value)) termsIn(item, found)
-  }
 }
 
 /**
@@ -412,13 +399,18 @@ async function readListFile<T>(
   file: string,
   schema: z.ZodType<T>,
   errors: ContentProblem[],
-  { whenMissing }: { whenMissing: string },
+  missing: { whenMissing: string } | { orWhenMissing: T },
 ): Promise<T | null> {
   let source: string
   try {
     source = await readFile(path.join(contentDir, file), 'utf8')
-  } catch {
-    errors.push({ file, message: whenMissing })
+  } catch (error) {
+    // An optional file that is not there is its default; one that cannot be read is still an error.
+    if ('orWhenMissing' in missing && (error as NodeJS.ErrnoException).code === 'ENOENT') return missing.orWhenMissing
+    errors.push({
+      file,
+      message: 'whenMissing' in missing ? missing.whenMissing : `cannot be read: ${(error as Error).message}`,
+    })
     return null
   }
 
@@ -725,22 +717,17 @@ function richText(source: string): GermanMarkedText {
 }
 
 /**
- * `richText` for a text that may mark terms of the glossary: "The [[dativ]]
+ * `richText` for a text that may mark terms of the glossary, which is a text
+ * that explains (explaining-texts.ts) and nothing else: "The [[dativ]]
  * of *ich* is *mir*." A mark stays a reference, `{ term: 'dativ' }`, with
  * the text after its bar, if any, as what it shows.
  */
 function markedText(source: string): RichText {
-  // `split` with the mark's two groups gives text, id, visible text, text, …
-  const pieces = oneLine(source).split(TERM_MARK)
-  const parts: RichText = []
-  for (let index = 0; index < pieces.length; index += 3) {
-    parts.push(...germanParts(pieces[index] ?? ''))
-    const id = pieces[index + 1]
-    if (id === undefined) break
-    const shown = pieces[index + 2]
-    parts.push({ term: id.trim(), ...(shown === undefined ? {} : { text: germanParts(shown.trim()) }) })
-  }
-  return parts
+  return splitAtTermMarks(oneLine(source)).flatMap<RichText[number]>((piece) =>
+    typeof piece === 'string'
+      ? germanParts(piece)
+      : [{ term: piece.id, ...(piece.text === undefined ? {} : { text: germanParts(piece.text) }) }],
+  )
 }
 
 /** A text on one line: line breaks and runs of spaces become one space. */

@@ -20,7 +20,7 @@ import { vocabularyAgreesWithTheScopeList } from './vocabulary-agrees-with-the-s
 import { vocabularyCoversTheScopeList } from './vocabulary-covers-the-scope-list.ts'
 import { vocabularyMeaningsDiffer } from './vocabulary-meanings-differ.ts'
 
-export type { CheckedNode, ContentCheck, ContentProblem, ContentUnderCheck } from './check.ts'
+export type { CheckedNode, ContentCheck, ContentProblem, ContentUnderCheck, Severity } from './check.ts'
 export { CHAPTERS_FILE, formatPath, GLOSSARY_FILE } from './check.ts'
 
 /** Every content check, in the order their problems appear in the report. */

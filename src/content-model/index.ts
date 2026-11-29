@@ -1541,9 +1541,8 @@ export interface TermPart {
 
 /**
  * Learner-language text, split so that German parts can be rendered as
- * German. Only the texts that may mark a term hold term parts: a rule, its
- * points, the reason of a mistake, the explanation of a question and an
- * exam part's explanations.
+ * German. Only the texts that may mark a term hold term parts: the texts
+ * that explain, listed in src/content-pipeline/explaining-texts.ts.
  */
 export type RichText = Array<string | { de: string } | TermPart>
 

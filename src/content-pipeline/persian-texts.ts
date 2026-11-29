@@ -15,6 +15,7 @@
 import type { GlossaryEntry, NodeFile } from '../content-model/index.ts'
 import { withoutTermMarks } from '../content-model/term-marks.ts'
 import { misspeltPersian } from '../language/persian-spelling.ts'
+import { explanationTextsOf } from './explaining-texts.ts'
 
 /** One Persian text and its place: the field ("title.fa"), and the question or item it belongs to. */
 export interface PersianText {
@@ -48,11 +49,7 @@ function writtenTextsOf(node: NodeFile): PersianText[] {
   return [
     { where: 'title.fa', text: node.title.fa },
     ...(node.purpose ? [{ where: 'purpose.fa', text: node.purpose.fa }] : []),
-    ...Object.entries(node.explanations?.fa ?? {}).flatMap(([name, value]) =>
-      typeof value === 'string'
-        ? [{ where: `explanations.fa.${name}`, text: value }]
-        : value.map((step, index) => ({ where: `explanations.fa.${name}[${index}]`, text: step })),
-    ),
+    ...explanationTextsOf(node, 'fa'),
     ...(node.patterns ?? []).flatMap((pattern, patternIndex) =>
       pattern.slots.map((slot, index) => ({
         where: `patterns[${patternIndex}].slots[${index}].label.fa`,
