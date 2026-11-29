@@ -168,7 +168,12 @@ test('the first mention of a term in the rule opens its explanation right after 
   await page.getByRole('button', { name: 'فارسی' }).click()
 
   const persianRule = page.getByRole('region', { name: 'قاعده' })
-  await expect(persianRule.getByRole('button')).toHaveText(['جمع‌ها', 'Umlaut (دو نقطه)', 'حرف صدادار'])
+  // The term buttons (the open explanation of vowel has its own close button too).
+  await expect(persianRule.getByRole('button', { name: /معنی/ })).toHaveText([
+    'جمع‌ها',
+    'Umlaut (دو نقطه)',
+    'حرف صدادار',
+  ])
   await expect(persianRule.getByRole('button', { name: 'جمع‌ها: معنی جمع', exact: true })).toHaveText('جمع‌ها')
   const persianUmlaut = persianRule.getByRole('button', { name: /معنی.*Umlaut/ })
   const persianExplanation = persianRule.getByText('دو نقطه روی a، o یا u. این دو نقطه صدا را عوض می‌کنند.')
@@ -254,4 +259,85 @@ test('the first mention of a term in the rule gives its equivalent in the reader
 
   const explanation = persianRule.locator('.term-explanation').filter({ hasText: 'این دو نقطه صدا را عوض می‌کنند.' })
   await expect(explanation.locator('dfn')).toHaveText('Umlaut (دو نقطه)')
+})
+
+test('an opened explanation has its own close control, which hands the focus back to its term, in English and in Persian', async ({
+  page,
+}) => {
+  await page.goto('./#/node/grammar-010')
+  const rule = page.getByRole('region', { name: 'Rule' })
+  const umlaut = rule.getByRole('button', { name: 'What umlaut means' })
+  const explanation = rule.locator('.term-explanation').filter({ hasText: 'The two dots over a, o or u.' })
+  const close = explanation.getByRole('button', { name: 'Close the explanation of umlaut' })
+
+  await umlaut.click()
+
+  // The control is a word, and its name says which explanation it closes.
+  await expect(close).toBeVisible()
+  await expect(close).toHaveText('Close')
+
+  await close.click()
+
+  await expect(explanation).toBeHidden()
+  await expect(umlaut).toHaveAttribute('aria-expanded', 'false')
+  await expect(umlaut).toBeFocused()
+
+  await page.getByRole('button', { name: 'فارسی' }).click()
+
+  const persianRule = page.getByRole('region', { name: 'قاعده' })
+  const persianUmlaut = persianRule.getByRole('button', { name: /معنی .*Umlaut/ })
+  await persianUmlaut.click()
+  const persianClose = persianRule.getByRole('button', { name: /^بستن توضیح .*Umlaut/ })
+  await expect(persianClose).toHaveText('بستن')
+
+  await persianClose.press('Enter')
+
+  await expect(persianRule.getByText('این دو نقطه صدا را عوض می‌کنند.')).toBeHidden()
+  await expect(persianUmlaut).toBeFocused()
+})
+
+/** The contrast ratio of two CSS colours (WCAG 2), from their computed `rgb(…)` values. */
+function contrast(one: string, other: string): number {
+  const luminance = (colour: string) => {
+    const [red = 0, green = 0, blue = 0] = (colour.match(/[\d.]+/g) ?? []).map((value) => {
+      const channel = Number(value) / 255
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+  }
+  const [lighter, darker] = [luminance(one), luminance(other)].sort((a, b) => b - a)
+  return ((lighter ?? 0) + 0.05) / ((darker ?? 0) + 0.05)
+}
+
+test('an opened explanation stands on its own background, not orange, with readable text', async ({ page }) => {
+  await page.goto('./#/node/grammar-010')
+  const rule = page.getByRole('region', { name: 'Rule' })
+  await rule.getByRole('button', { name: 'What umlaut means' }).click()
+  const explanation = rule.locator('.term-explanation').filter({ hasText: 'The two dots over a, o or u.' })
+  await expect(explanation).toBeVisible()
+
+  const colour = (element: Locator, property: 'color' | 'backgroundColor') =>
+    element.evaluate((one, name) => getComputedStyle(one)[name], property)
+  const background = await colour(explanation, 'backgroundColor')
+  const orange = await page.evaluate(() => {
+    const probe = document.body.appendChild(document.createElement('div'))
+    const values = ['--accent', '--accent-soft'].map((token) => {
+      probe.style.backgroundColor = `var(${token})`
+      return getComputedStyle(probe).backgroundColor
+    })
+    probe.remove()
+    return values
+  })
+
+  expect(background).not.toBe('rgba(0, 0, 0, 0)')
+  expect(background).not.toBe(await colour(rule, 'backgroundColor'))
+  expect(orange).not.toContain(background)
+  // Every text in it keeps at least 4.5 to 1: the name, the explanation and the close control.
+  for (const text of [
+    explanation.locator('dfn'),
+    explanation.getByText('The two dots over a, o or u.'),
+    explanation.getByRole('button', { name: /Close/ }),
+  ]) {
+    expect(contrast(await colour(text, 'color'), background)).toBeGreaterThanOrEqual(4.5)
+  }
 })

@@ -70,6 +70,8 @@ export const de: Strings = {
   rule: 'Regel',
   termMeaning: (term) => `Was ${term} bedeutet`,
   termMeaningShown: (shown, term) => `${shown}: was ${term} bedeutet`,
+  closeTermExplanation: 'Schließen',
+  closeTermExplanationOf: (term) => `Schließen: die Erklärung zu ${term}`,
   table: 'Tabelle',
   diagram: 'Bild',
   pattern: 'Satzmuster',

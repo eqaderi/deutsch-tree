@@ -87,13 +87,15 @@
   /*
    * A term in the rule that opens its explanation: the word in the text's own
    * colour, with a quiet dotted line under it. The explanation opens in the
-   * page under its paragraph or point, set off by a line at its start.
+   * page under its paragraph or point, on a background of its own: a warm
+   * parchment, set apart from the panel and never orange. --text keeps 13.3
+   * to 1 on it, and --text-secondary (its close control) 4.75 to 1.
    */
   --term-underline: var(--text-secondary);
-  --term-explanation-line: var(--track);
-  --term-explanation-line-width: 2px;
+  --term-explanation-bg: #efe4d2;
   --term-explanation-gap: 8px;
-  --term-explanation-indent: 12px;
+  --term-explanation-pad-block: 8px;
+  --term-explanation-pad-inline: 12px;
   --term-explanation-size: 15px;
 }
 
@@ -1080,13 +1082,23 @@ main.wrap {
 /* A term's explanation, right after the paragraph or point that holds the term. */
 .term-explanation {
   margin-block: var(--term-explanation-gap);
-  padding-inline-start: var(--term-explanation-indent);
-  border-inline-start: var(--term-explanation-line-width) solid var(--term-explanation-line);
+  border-radius: var(--radius-card);
+  padding: var(--term-explanation-pad-block) var(--term-explanation-pad-inline);
+  background: var(--term-explanation-bg);
   font-size: var(--term-explanation-size);
 }
 
 .term-explanation[hidden] {
   display: none;
+}
+
+/* The term's name at the start, and the control that closes the explanation at the end of the same line. */
+.term-explanation-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--term-explanation-gap);
 }
 
 .term-explanation dfn {
