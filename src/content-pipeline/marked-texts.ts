@@ -48,18 +48,24 @@ export function markedTextsOf(node: NodeFile): MarkedText[] {
 
 /** The language of the text at `at` if it is one that may mark terms (in some language), or undefined. */
 function languageOfMarkable(at: readonly PropertyKey[]): Language | undefined {
-  const [section, first, field, language] = at
+  const [section, first, field, language, itemField, itemLanguage] = at
   const inLanguage = (value: PropertyKey | undefined) =>
     (LANGUAGES as readonly PropertyKey[]).includes(value as PropertyKey) ? (value as Language) : undefined
   if (section === 'explanations') return inLanguage(first)
   if (section === 'mistakes' && typeof first === 'number' && field === 'why') return inLanguage(language)
   if (section === 'questions' && typeof first === 'number' && field === 'explanation') return inLanguage(language)
+  if (section === 'practice' && field === 'items' && itemField === 'explanation') return inLanguage(itemLanguage)
   return undefined
 }
 
 /** The id of the question that the place `at` lies in, if any. */
 function questionOf(node: NodeFile, at: readonly PropertyKey[]): string | undefined {
-  const [section, first] = at
+  const [section, first, field, second] = at
   if (section === 'questions' && typeof first === 'number') return node.questions?.[first]?.id
+  if (section === 'practice' && typeof first === 'number' && field === 'items' && typeof second === 'number') {
+    const task = node.practice?.[first]
+    const item = task?.items[second]
+    return task && item ? `${task.id}/${item.id}` : undefined
+  }
   return undefined
 }

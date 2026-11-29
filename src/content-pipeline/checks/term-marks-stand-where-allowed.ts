@@ -16,7 +16,7 @@ export const termMarksStandWhereAllowed: ContentCheck = ({ nodes }) => {
       const message =
         language === 'de'
           ? 'a term mark in simple German: the glossary has no German explanations yet, so simple German names the term in words'
-          : 'a term mark is allowed only in a rule and its points, the reason of a mistake, the explanation of a question and the explanations of an exam part; anywhere else it shows as written'
+          : 'a term mark is allowed only in a rule and its points, the reason of a mistake, the explanation of a question or practice item and the explanations of an exam part; anywhere else it shows as written'
       problems.push(problemIn(checked, { ...(question ? { question } : {}), where, message }))
     }
   }

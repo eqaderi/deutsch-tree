@@ -141,7 +141,7 @@ test('a slot label marks no term: a pattern is not one of the texts that explain
   const { report, bundle } = await compileWithPatterns([{ slots: [marked, verb] }])
 
   const message =
-    'a term mark is allowed only in a rule and its points, the reason of a mistake, the explanation of a question and the explanations of an exam part; anywhere else it shows as written'
+    'a term mark is allowed only in a rule and its points, the reason of a mistake, the explanation of a question or practice item and the explanations of an exam part; anywhere else it shows as written'
   expect(report.errors).toEqual([
     { file: PUBLISHED, node: 'grammar-001', where: 'patterns[0].slots[0].label.en', message },
     { file: PUBLISHED, node: 'grammar-001', where: 'patterns[0].slots[0].label.fa', message },

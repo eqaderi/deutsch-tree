@@ -527,18 +527,25 @@ function compileExamPartExplanations(file: NodeFile): ExamPartExplanations {
 function compilePracticeContent(file: NodeFile): PracticeContent {
   // The schema guarantees the practice tasks for a published reading part.
   const practice = file.practice as NonNullable<NodeFile['practice']>
-  return { explanations: compileExamPartExplanations(file), practice: practice.map(compileItemTask) }
+  return {
+    explanations: compileExamPartExplanations(file),
+    practice: practice.map((task) => compileItemTask(task, markedTextIn)),
+  }
 }
 
 /**
  * A task as the app shows it. Used for a node's practice tasks and for the
- * parts of a mock exam's Lesen and Hören.
+ * parts of a mock exam's Lesen and Hören. `explain` compiles the explanation
+ * of each item: a node's practice item may mark terms, a mock exam's may not.
  */
-export function compileItemTask(task: ItemTaskFile): ItemTask {
+export function compileItemTask(
+  task: ItemTaskFile,
+  explain: (text: Localised) => Localised<RichText> = richTextIn,
+): ItemTask {
   return {
     id: task.id,
     texts: task.texts.map(compileTaskText),
-    items: task.items.map((item) => compileTaskItem(item, task)),
+    items: task.items.map((item) => compileTaskItem(item, task, explain)),
   }
 }
 
@@ -547,8 +554,12 @@ export function compileItemTask(task: ItemTaskFile): ItemTask {
  * texts or speakers gets them as its options, so that it can be shown and
  * checked without its task.
  */
-function compileTaskItem(item: ItemTaskFile['items'][number], task: ItemTaskFile): ItemTask['items'][number] {
-  const explanation = richTextIn(item.explanation)
+function compileTaskItem(
+  item: ItemTaskFile['items'][number],
+  task: ItemTaskFile,
+  explain: (text: Localised) => Localised<RichText>,
+): ItemTask['items'][number] {
+  const explanation = explain(item.explanation)
   switch (item.type) {
     case 'which-text':
       return { ...item, explanation, options: [...task.texts.map((text) => text.id), NO_TEXT] }

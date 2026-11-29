@@ -1,7 +1,15 @@
 import { expect, test } from 'vitest'
-import type { GrammarContent } from '../../src/content-model/index.ts'
+import type { GrammarContent, PracticeContent } from '../../src/content-model/index.ts'
 import { compileContent } from '../../src/content-pipeline/index.ts'
-import { changeNode, fixtureContent, fixtureContentWith, GLOSSARY, MARKS_TERMS } from './fixture.ts'
+import {
+  changeNode,
+  changeReviewedNode,
+  EXAM_PART,
+  fixtureContent,
+  fixtureContentWith,
+  GLOSSARY,
+  MARKS_TERMS,
+} from './fixture.ts'
 
 test('a term mark stays a reference to the glossary, also with a visible text, and the bundle has the entry', async () => {
   const { report, bundle } = await compileContent(fixtureContent)
@@ -170,4 +178,32 @@ test('a point of a rule may mark a term too, and search finds the point by the t
   ])
   const passages = bundle?.search.en.entries.find((entry) => entry.node === 'grammar-010')?.passages
   expect(JSON.stringify(passages?.[0])).toContain('Learn the plural with the noun.')
+})
+
+test('the explanation of an exam part’s practice item may mark a term, and the bundle has the entry', async () => {
+  const content = await fixtureContentWith({
+    [EXAM_PART]: changeReviewedNode((node) => {
+      node.practice[0].items[0].explanation.en = 'He writes *ich wohne* in the [[plural|plural]]? No: one [[vowel]].'
+    }),
+    // No other node marks a vowel, so the glossary ships it only for this item.
+    [MARKS_TERMS]: changeNode((node) => {
+      node.explanations.en.points = ['An [[umlaut]] stands over *a*, *o* or *u*.']
+      node.explanations.fa.points = ['[[umlaut]] روی *a*، *o* یا *u* می‌آید.']
+    }),
+  })
+
+  const { report, bundle } = await compileContent(content)
+
+  expect(report.errors).toEqual([])
+  const part = bundle?.nodes.find((one) => one.id === 'exam-lesen-1')?.content as PracticeContent | undefined
+  expect(part?.practice[0]?.items[0]?.explanation.en).toEqual([
+    'He writes ',
+    { de: 'ich wohne' },
+    ' in the ',
+    { term: 'plural', text: ['plural'] },
+    '? No: one ',
+    { term: 'vowel' },
+    '.',
+  ])
+  expect(Object.keys(bundle?.glossary.en ?? {})).toEqual(['plural', 'umlaut', 'vowel'])
 })
