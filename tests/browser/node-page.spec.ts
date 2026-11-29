@@ -168,6 +168,7 @@ test('the first mention of a term in the rule opens its explanation right after 
 
   const persianRule = page.getByRole('region', { name: 'قاعده' })
   await expect(persianRule.getByRole('button')).toHaveText(['جمع‌ها', 'Umlaut', 'حرف صدادار'])
+  await expect(persianRule.getByRole('button', { name: 'معنی جمع', exact: true })).toHaveText('جمع‌ها')
   const persianUmlaut = persianRule.getByRole('button', { name: /معنی.*Umlaut/ })
   const persianExplanation = persianRule.getByText('دو نقطه روی a، o یا u. این دو نقطه صدا را عوض می‌کنند.')
   await expect(persianExplanation).toBeHidden()
@@ -187,7 +188,8 @@ test('the first mention of a term in the rule opens its explanation right after 
 test('a term opens and closes from the keyboard, and its button says whether it is open', async ({ page }) => {
   await page.goto('./#/node/grammar-010')
   const rule = page.getByRole('region', { name: 'Rule' })
-  const plural = rule.getByRole('button', { name: 'What plurals means' })
+  // The button is named by the term, even where the text shows another form of it ("plurals").
+  const plural = rule.getByRole('button', { name: 'What plural means', exact: true })
   const explanation = rule.getByText('The form of a noun for more than one thing.')
 
   // The term buttons are in the tab order, one after another.

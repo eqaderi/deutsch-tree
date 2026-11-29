@@ -89,7 +89,11 @@ export function ExplainedRule({ rule, points }: { rule: RichTextParts; points?: 
   )
 }
 
-/** The first mention of a term: it shows as the text shows it, and opens or closes the term's explanation. */
+/**
+ * The first mention of a term: it shows as the text shows it, and opens or
+ * closes the term's explanation. It is named by the term's name, also where
+ * the text shows another form of it.
+ */
 function TermButton({
   term,
   open,
@@ -112,7 +116,7 @@ function TermButton({
       className="term"
       aria-expanded={open}
       aria-controls={controls}
-      aria-label={strings.termMeaning(plainText(shown))}
+      aria-label={strings.termMeaning(plainText(entry.name))}
       onClick={onToggle}
     >
       <RichText parts={shown} />
