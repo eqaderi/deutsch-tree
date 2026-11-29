@@ -301,6 +301,17 @@ marks it with the term's id, and the page shows the glossary's name for it:
   explanation:           # one plain explanation; German in asterisks
     en: The form of a noun for more than one thing.
     fa: …
+
+- id: perfekt
+  name:
+    en: "*Perfekt*"
+    fa: "*Perfekt*"
+  equivalent:            # optional, and each language optional: the learner language's own grammar word
+    en: present perfect
+    fa: گذشتهٔ نقلی
+  explanation:
+    en: …
+    fa: …
 ```
 
 The name is the German name the learner meets in books and in the exam
@@ -312,8 +323,23 @@ sentences with one German example, and compares with Persian (in `fa`) or
 English (in `en`) where the comparison holds. `content/persian-style.md`,
 §3, has the rules for naming and explaining a term.
 
+Where the learner's language has its own grammar word for a term with a
+German name, give it as the term's `equivalent` in that language: Persian
+grammar names *Perfekt* «گذشتهٔ نقلی» and *Infinitiv* «مصدر»; English names
+*Perfekt* "present perfect". It is plain text in the learner's language and
+may hold German in asterisks. Each language is optional, and so is the whole
+field: a term whose name is already the everyday word (فعل, جمع, verb) has
+none, and English gets one only where an everyday English term exists. On
+the page, the first mention of the term in the rule, the one that opens its
+explanation, shows the name with the equivalent after it in parentheses,
+«*Perfekt* (گذشتهٔ نقلی)», and the explanation starts with both; every
+other mention shows the name only. The Persian equivalent is held to the
+same checks as the name (German in asterisks, spelling), and like the name
+it marks no term.
+
 Every entry has its name and its explanation in English and in Persian.
-There are no German entries yet, so simple German marks no term. A name
+There are no German entries yet, so simple German marks no term and has no
+equivalent. A name
 in German goes in asterisks, as German everywhere: `fa: "*Dativ*"`. An
 entry does not mark another term; it names it in words. Content without a
 glossary file marks no term.
@@ -332,8 +358,9 @@ exam-part node. It is not allowed in
 simple German or anywhere else, such as a title or the translation of an
 example. The page shows the term as plain text in the sentence. The bundle
 keeps the mark as a reference, with `glossary/<language>.json` beside it
-holding the terms that published nodes mark, so a term reads the same on
-every page.
+holding the terms that published nodes mark (each with its name, its
+equivalent in that language if it has one, and its explanation), so a term
+reads the same on every page.
 
 ## Official mock exams
 
