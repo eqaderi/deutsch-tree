@@ -256,6 +256,16 @@ A Persian page runs right to left; German must stay left to right.
 - **In the start-folder instructions** (`src/start-files/folder/instructions-fa.html`),
   a command, a file name or an address goes in `<code>`, and any other Latin
   word in `<bdi>`.
+- **A German sentence or half sentence is set off on the page.** In an
+  explanation (a rule, a point, the reason of a mistake, the explanation of
+  an answer or a term, an exam part's texts, a caption), German in asterisks
+  with three words or more, or two words or more that end with `.` `!` `?`
+  `…` or hold a comma, shows on a quiet tint, so its edges are clear:
+  *Ich denke an die Reise.*, *…, ob das Wetter gut ist.*, *sich freuen auf*.
+  A word or a short term (*es gab*, *Partizip II*, *Ich denke*) stays plain.
+  So put a whole German sentence, with its end mark, in one pair of
+  asterisks, and the Persian punctuation that follows it outside them
+  (docs/design-direction.md, "Right to left").
 - **A German word is quoted in its dictionary form**, lower case unless it
   is a noun: «*die Kinder* چند نفرند», even at the start of a Persian
   sentence. A German sentence keeps its capital: *Ich wohne in Berlin.*

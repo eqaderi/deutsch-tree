@@ -51,8 +51,9 @@ The route depends on a grouping the spec does not have yet: a **chapter**, a nam
 | Pattern slot: object | `#e4d6e8` |
 | Pattern slot: other | `#e6ded2` |
 | Term explanation in the rule | `#efe4d2` |
+| German sentence in a Persian explanation | the surface under it, darkened by the warm brown `rgb(96 72 40)` at 8% |
 
-Kind tints are used only as the background of a small label that also carries the kind's name. Pattern slot tints are used only as the background of a slot that also carries its label; its label text (`#5e554b`) keeps at least 4.5 to 1 on each of them. The term explanation's background keeps text at 13.3 to 1 and secondary text (its close button's ×) at 4.75 to 1.
+Kind tints are used only as the background of a small label that also carries the kind's name. Pattern slot tints are used only as the background of a slot that also carries its label; its label text (`#5e554b`) keeps at least 4.5 to 1 on each of them. The term explanation's background keeps text at 13.3 to 1 and secondary text (its close button's ×) at 4.75 to 1. A German sentence set off in a Persian explanation ("Right to left") is drawn in the body colour, which keeps more than 10 to 1 on its tint on every surface.
 
 ## Typefaces
 
@@ -82,6 +83,7 @@ Kind tints are used only as the background of a small label that also carries th
 
 - Persian pages are laid out right to left using logical properties (start and end, never left and right).
 - Every piece of German inside a Persian page is isolated and reads left to right. Diagrams, sentence patterns, word-order exercises and the umlaut buttons always read left to right.
+- In Persian explanation text (the rule and its points, a term's explanation, the reason of a common mistake, the explanation after a test answer or a practice item, an exam part's task, scoring and steps, a diagram's caption, and a phrase's purpose and meaning), a German sentence or half sentence is set off so that its edges show: a quiet tint behind it (token `--german-sentence-bg`, never orange), 5px of room at its sides, 6px corners, and the body colour. Broken across two lines, each piece keeps its tint, room and corners (`box-decoration-break: clone`), and it stays one left-to-right whole. A single word or a short term (*es gab*, *Partizip II*) stays as it is, set apart by its letters alone. The one rule for which is which is `isGermanSentence` in `src/language/german-sentence.ts`: three words or more, or two words or more that end with `.`, `!`, `?` or `…` or hold a comma. Titles, table headings and other labels are not explanation text and never set German off. English and simple-German pages keep their German as it was: the learner asked for this where the German breaks into right-to-left text.
 - Arrows and chevrons that mean "forward" or "back" are mirrored in Persian.
 - Numbers in Persian text use Persian digits.
 
