@@ -1,8 +1,9 @@
-import { use, useId, useState } from 'react'
+import { useId, useState } from 'react'
 import type { RichText as RichTextParts, TermPart } from '../content-model/index.ts'
+import { matchPart } from '../content-model/rich-text.ts'
 import { useLanguage } from '../language/index.tsx'
-import { loadGlossary } from './content.ts'
 import { plainText, RichText } from './German.tsx'
+import { useGlossaryEntry } from './glossary.ts'
 
 /** Where a term is first marked: the text (0 is the main point, then each point) and the part within it. */
 interface FirstMark {
@@ -17,9 +18,10 @@ function firstMarks(texts: RichTextParts[]): FirstMark[] {
   const marks: FirstMark[] = []
   texts.forEach((parts, text) => {
     parts.forEach((part, index) => {
-      if (typeof part === 'string' || !('term' in part) || seen.has(part.term)) return
-      seen.add(part.term)
-      marks.push({ term: part.term, text, part: index })
+      const term = matchPart(part, { text: () => undefined, german: () => undefined, term: ({ term }) => term })
+      if (term === undefined || seen.has(term)) return
+      seen.add(term)
+      marks.push({ term, text, part: index })
     })
   })
   return marks
@@ -105,8 +107,8 @@ function TermButton({
   controls: string
   onToggle: () => void
 }) {
-  const { language, strings } = useLanguage()
-  const entry = use(loadGlossary(language))[term.term]
+  const { strings } = useLanguage()
+  const entry = useGlossaryEntry(term.term)
   // The pipeline lets no mark through without its entry; without one, the mark is plain text.
   if (!entry) return <RichText parts={term.text ?? [term.term]} />
   const shown = term.text ?? entry.name
@@ -126,8 +128,7 @@ function TermButton({
 
 /** A term's explanation from the glossary, in the page. It stays hidden until its term is opened. */
 function TermExplanation({ id, term, open }: { id: string; term: string; open: boolean }) {
-  const { language } = useLanguage()
-  const entry = use(loadGlossary(language))[term]
+  const entry = useGlossaryEntry(term)
   if (!entry) return null
   return (
     <div id={id} className="term-explanation" hidden={!open}>

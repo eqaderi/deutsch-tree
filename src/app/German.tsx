@@ -1,7 +1,7 @@
-import { type ReactNode, use } from 'react'
+import type { ReactNode } from 'react'
 import type { RichText as RichTextParts, TermPart } from '../content-model/index.ts'
-import { useLanguage } from '../language/index.tsx'
-import { loadGlossary } from './content.ts'
+import { matchPart } from '../content-model/rich-text.ts'
+import { useGlossaryEntry } from './glossary.ts'
 
 /** German text. It always reads left to right, also inside a right-to-left page. */
 export function German({ children, className }: { children: ReactNode; className?: string }) {
@@ -22,11 +22,13 @@ export function German({ children, className }: { children: ReactNode; className
  */
 export function plainText(parts: RichTextParts): string {
   return parts
-    .map((part) => {
-      if (typeof part === 'string') return part
-      if ('term' in part) return part.text ? plainText(part.text) : part.term
-      return `⁦${part.de}⁩`
-    })
+    .map((part) =>
+      matchPart(part, {
+        text: (text) => text,
+        german: (de) => `\u2066${de}\u2069`,
+        term: (term) => (term.text ? plainText(term.text) : term.term),
+      }),
+    )
     .join('')
 }
 
@@ -43,17 +45,21 @@ export function RichText({
   parts: RichTextParts
   termAt?: (term: TermPart, index: number) => ReactNode
 }) {
-  return parts.map((part, index) => {
-    if (typeof part === 'string') return part
-    if ('term' in part) return termAt?.(part, index) ?? <TermName key={index} term={part} />
-    return <German key={index}>{part.de}</German>
-  })
+  return parts.map((part, index) =>
+    matchPart<ReactNode>(part, {
+      text: (text) => text,
+      german: (de) => <German key={index}>{de}</German>,
+      term: (term) => termAt?.(term, index) ?? <TermName key={index} term={term} />,
+    }),
+  )
 }
 
 /** A marked term as plain text: what the mark shows, or else the term's name in the glossary. */
 function TermName({ term }: { term: TermPart }) {
-  const { language } = useLanguage()
   // The glossary is loaded only for a mark that shows the name.
-  const name = term.text ?? use(loadGlossary(language))[term.term]?.name ?? [term.term]
-  return <RichText parts={name} />
+  return term.text ? <RichText parts={term.text} /> : <GlossaryName term={term.term} />
+}
+
+function GlossaryName({ term }: { term: string }) {
+  return <RichText parts={useGlossaryEntry(term)?.name ?? [term]} />
 }
