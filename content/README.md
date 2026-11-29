@@ -38,9 +38,9 @@ A third mark, for grammar terms, is in "Terms and the glossary" below:
 `[[dativ]]`.
 
 Every Persian text follows the Persian style guide,
-[persian-style.md](persian-style.md): formal standard written Persian, natural
-sentences rather than translated ones, one fixed term for each grammar term,
-and its spelling. Read it before you write or change any Persian.
+[persian-style.md](persian-style.md): plain written Persian in short, direct
+sentences, natural sentences rather than translated ones, each grammar term
+called by its name in the glossary, and its spelling. Read it before you write or change any Persian.
 
 ## Every node
 
@@ -303,6 +303,15 @@ marks it with the term's id, and the page shows the glossary's name for it:
     fa: …
 ```
 
+The name is the German name the learner meets in books and in the exam
+(*Dativ*, *Partizip II*); Persian keeps its own name only for a few terms
+everyone knows, such as فعل and جمع, and English keeps the usual English
+name where English has one (verb, modal verb, main clause). The explanation
+is plain words for a reader with no grammar background, at most three short
+sentences with one German example, and compares with Persian (in `fa`) or
+English (in `en`) where the comparison holds. `content/persian-style.md`,
+§3, has the rules for naming and explaining a term.
+
 Every entry has its name and its explanation in English and in Persian.
 There are no German entries yet, so simple German marks no term. A name
 in German goes in asterisks, as German everywhere: `fa: "*Dativ*"`. An
@@ -431,8 +440,8 @@ das, die), with the changed form beside it (dem, der, dem, den for the
 Dativ), the form with *ein* where it applies (*–* in a row without one), and
 a short example. The first column is headed Nominativ, the next one names
 the form it changes to. A heading marks German in asterisks, as a title does,
-and in Persian a case is named with «حالت» (`content/persian-style.md`, §3
-and §5): «حالت *Dativ*», «با *ein*». The table of `grammar-128` is this
+and calls a term by its name in the glossary (`content/persian-style.md`,
+§3): «*Dativ*», «با *ein*». The table of `grammar-128` is this
 table for the Dativ:
 
 ```yaml
@@ -472,6 +481,27 @@ point, the reason of a mistake, the explanation of a question or item, and
 an exam part's task, scoring and approach steps, in English and Persian.
 German in asterisks is an example and does not count. For now a longer one
 is a warning (see "What the checks reject").
+
+The rest of the writing rules for the explanations:
+
+- **The reason of a mistake and the explanation of a question are short
+  blocks** in the same style as the points: one to three short sentences
+  that say why, not one squeezed line. A German example in asterisks may
+  stand at the end.
+- **Terms are named and marked.** Call a grammar term by its name in the
+  glossary and mark it (`[[dativ]]`), so the reader can open its
+  explanation; do not explain the term again in the node. Mark it each time
+  it is named, so the name stays the glossary's. See "Terms and the glossary" and
+  `content/persian-style.md`, §3.
+- **Compare with the reader's language where the comparison holds**: the
+  Persian with Persian, the English with English. Where German works the
+  same way, say so in a short sentence (the *Perfekt* is built like
+  «رفته‌ام», and like "I have gone"). Where it works differently, say that
+  plainly, so the reader does not carry a habit of their own language into
+  German. Leave out a comparison that only half holds.
+- **A sentence pattern** shows the shape of the sentence where the rule has
+  one (see "Sentence patterns"); the points then need not describe the
+  shape in words as well.
 
 ```yaml
 status: published
@@ -519,7 +549,7 @@ examples:                # the German is the same for everyone
 mistakes:
   - wrong: Du wohne hier.
     right: Du wohnst hier.
-    why: { en: …, fa: …, de: … }   # one line; en and fa may mark terms
+    why: { en: …, fa: …, de: … }   # a short block, at most three sentences; en and fa may mark terms
 
 questions:
   - id: q1               # stable inside the node
@@ -527,7 +557,7 @@ questions:
     prompt: Ich ___ in Berlin.      # German
     options: [wohne, wohnst, wohnt]
     answer: wohne                   # the text of the one correct option
-    explanation: { en: …, fa: …, de: … }   # one line: why the answer is right; en and fa may mark terms
+    explanation: { en: …, fa: …, de: … }   # a short block: why the answer is right; en and fa may mark terms
 ```
 
 ### What search and the overview page take from a node
@@ -872,7 +902,7 @@ practice:                # one task or more; each attempt takes one of them, who
         type: richtig-falsch
         prompt: In der Stadt hat Milena keine Ausbildungsstelle gefunden.   # a statement about the text
         answer: true     # true: right according to the text (Richtig); false: Falsch
-        explanation: { en: …, fa: …, de: … }   # one line: where the text says so
+        explanation: { en: …, fa: …, de: … }   # a short block: where the text says so
 ```
 
 - An item is a question whose answer lies in the texts, so it has what every

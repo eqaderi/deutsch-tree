@@ -1,33 +1,65 @@
 # Persian style guide
 
 Every Persian text in the app follows this guide: the Persian of every node
-and mock exam, the chapter names, and the app's own strings
+and mock exam, the chapter names, the glossary, and the app's own strings
 (`src/language/strings.fa.ts`). The reader is an adult native speaker of
-Persian who is learning German. The Persian must read as if it had been
-written in Persian from the start, not as a translation of the English.
+Persian who is learning German, and who may have no grammar background. The
+Persian must read as if it had been written in Persian from the start, not as
+a translation of the English.
 
 `pnpm content:check` and `pnpm test:unit` enforce what a program can see:
 the letters, the digits, the half-spaces of "Spelling" below, and that German
 is marked. Register, wording and terms are for the writer and the reader to
 judge.
 
-## 1. Register: formal standard written Persian
+Texts written before this version of the guide (nodes not yet rewritten, and
+`strings.fa.ts`) still use the old, more bookish register and the old
+Persian grammar terms. They change chapter by chapter and in one pass over
+the strings; do not fix them piecemeal in an unrelated change.
 
-Write نوشتار معیار: the Persian of a good textbook, a serious newspaper or
-an official website. It is plain and precise, not literary or ornate.
+## 1. Register: plain written Persian
 
-- Address the learner as «شما», with plural verbs: «انتخاب کنید»,
+Write the Persian people write today: an email to a colleague, a clear news
+site, a good how-to page. It is plain written Persian, not literary, not
+academic and not the voice of an old textbook.
+
+- **Written spelling, no spoken forms**: «می‌شود», not «میشه»; «این‌طور»,
+  not «اینجوری»; «است», not «ـه» for "is".
+- **Address the learner as «شما»**, with plural verbs: «انتخاب کنید»,
   «می‌توانید». Never «تو» in an explanation or a button.
-- No spoken forms: «می‌شود», not «میشه»; «این‌طور», not «اینجوری»; «است»,
-  not «ـه» for "is".
-- Translations of German examples follow the German. A sentence with *du*
-  is translated with «تو» and informal verbs («آلمانی یاد می‌گیری؟»), a
-  sentence with *Sie* with «شما». They are still written in standard
+- **The most common everyday word wins**, whether it is Persian or borrowed.
+  Ask which word a reader would use in writing to a friend, then write that
+  word in written spelling. A borrowed word that people use stays: «فایل»,
+  «ایمیل», «لینک», «دانلود», «پرامپت».
+
+  | Bookish (avoid) | Everyday |
+  |---|---|
+  | پاسخ | جواب |
+  | پرسش | سؤال |
+  | واژه | کلمه |
+  | سخن گفتن | حرف زدن |
+  | یافتن | پیدا کردن |
+  | آغاز کردن، آغاز | شروع کردن، شروع |
+  | پایان | آخر |
+  | هنگامی که | وقتی |
+  | زیرا | چون |
+  | نیز | هم |
+  | سپس | بعد |
+  | مانند | مثل |
+  | همان‌گونه که | همان‌طور که |
+  | بی‌درنگ | فوراً |
+  | تازه‌تر | جدیدتر |
+  | فرهنگ لغت | دیکشنری |
+
+- **Short, direct sentences.** One idea in a sentence, and the verb at the
+  end. Two short sentences are better than one long one.
+- **A neutral tone.** Clear and calm: no jokes, no praise, no exclamation
+  marks, no chatty asides, and no stiff officialese. The examples carry the
+  everyday feel; the explanation around them stays plain.
+- **Translations of German examples follow the German.** A sentence with
+  *du* is translated with «تو» and informal verbs («آلمانی یاد می‌گیری؟»), a
+  sentence with *Sie* with «شما». They are still written in written
   spelling, never in spoken forms.
-- Prefer a plain Persian word to a borrowed one when both are in common
-  use: «پاسخ», not «جواب»; «پرسش», not «سؤال»; «واژه», not «کلمه». Keep a
-  borrowed word when it is the one people use: «فایل», «ایمیل», «لینک»,
-  «دانلود», «پرامپت».
 
 ## 2. Natural sentences, not translated ones
 
@@ -42,112 +74,66 @@ Do not translate the English sentence word by word.
 - **No English constructions.** No «توسط» for "by" with a passive: make the
   sentence active. No «در حال … است» for "is …-ing" unless the action is
   really going on. No «این … است که …» for "it is … that …".
-- **Grammar is explained with Persian grammar's words.** A Persian reader
-  knows «شناسه», «سوم‌شخص مفرد» and «مصدر» from school; use them, not a
-  paraphrase of the English ("one person you talk about").
+- **A grammar term is named, explained once, and compared.** Call the term
+  by its name in the glossary (§3) and mark it (`[[dativ]]`), so the reader
+  can open its plain explanation where it stands. Do not explain the term
+  again in every node, and do not paraphrase it instead of naming it. Where
+  German works like Persian, say so in one short sentence: «ساخت *Perfekt*
+  شبیه «رفته‌ام» است». Where it works differently, say that plainly: «در
+  *Nebensatz* فعل به آخر می‌رود، مثل فارسی». Compare only where the
+  comparison really holds; a forced one misleads.
 - **Buttons and headings are short noun phrases**: «شروع آزمون»,
   «ذخیرهٔ نمره», «بازگشت به موضوع». A message is a full sentence with a verb.
-- **Instructions are plain imperatives**: «پاسخ درست را انتخاب کنید.»
+- **Instructions are plain imperatives**: «جواب درست را انتخاب کنید.»
   Leave out «لطفاً».
 
 | Literal (avoid) | Natural |
 |---|---|
-| آنا یک نفر است که درباره‌اش حرف می‌زنیم، پس پایانه *-t* است. | آنا سوم‌شخص مفرد است (*sie*)، پس شناسهٔ فعل *-t* است. |
+| آنا یک نفر است که درباره‌اش حرف می‌زنیم، پس پایانه *-t* است. | آنا مثل *sie* است، پس فعل *-t* می‌گیرد: *Anna wohnt*. |
 | یک فایل آن را امن نگه می‌دارد. | با یک فایل پشتیبان، پیشرفتتان از دست نمی‌رود. |
-| به Anki نسخهٔ 2.1.54 یا جدیدتر نیاز دارید. | نسخهٔ *2.1.54* یا تازه‌تر *Anki* لازم است. |
+| به Anki نسخهٔ 2.1.54 یا جدیدتر نیاز دارید. | نسخهٔ *2.1.54* یا جدیدتر *Anki* لازم است. |
 | موضوع بعدی شما | موضوع بعدی |
 | هیچ‌وقت لازم نیست خودتان آن را بنویسید. | لازم نیست خودتان آن را به کار ببرید. |
 
-## 3. One term for each thing
+## 3. One name for each term: the glossary
 
-Each grammar term has one Persian name, used in every node, every
-explanation and every string. A German term stays beside it in asterisks
-where the samples do this: the tenses and the cases, which the learner will
-meet in German textbooks and in the exam. Give the German term at least at
-its first mention in a node.
+Each grammar term has one name, used in every node and every explanation.
+The one source of that name is the glossary, `content/glossary.yaml`, which
+also holds the term's plain explanation in English and Persian (format:
+`content/README.md`, "Terms and the glossary").
 
-### Grammar
+- **A term goes by its German name**, the one the learner meets in German
+  books and in the exam: *Dativ*, *Perfekt*, *Partizip II*, *Modalverb*,
+  *Nebensatz*. In Persian it stands in asterisks, as German does
+  everywhere: `fa: "*Dativ*"`.
+- **Persian keeps its own name only for the terms everyone knows from daily
+  life and school**: فعل، اسم، فاعل، مفعول، مفرد، جمع. The academic Persian
+  terms go, as names and in brackets: no «شناسه», «صفت مفعولی»,
+  «فعل وجهی», «ادات», «متمم», «قاب جمله», «جملهٔ پیرو»، «گذشتهٔ نقلی» or
+  «حالت مفعولی». An explanation may mention the old Persian name once, as a
+  help for a reader who remembers it: «در فارسی به این‌ها حرف صدادار
+  می‌گویند».
+- **Mark the term** in a text that may hold a mark (a rule and its points,
+  the reason of a mistake, the explanation of a question, an exam part's
+  explanations): «*helfen* با [[dativ]] می‌آید». Where a mark is not allowed
+  (a title, a chapter name, a table heading, a caption, the label of a slot),
+  write the glossary's name as plain text: «*Dativ*».
+- **A German name inside a Persian sentence** is used like a Persian noun:
+  «با *Dativ* می‌آید», with no head word such as «حالت» before it. Add one
+  only where the sentence is unclear without it. The plural takes «ها»,
+  joined with a half-space: «*Modalverb*‌ها», or in a mark
+  `[[modalverb]]‌ها`.
+- **A term the glossary lacks is added to it first**, in the chapter that
+  needs it, with its German name from the books. Its explanation:
+  - is plain words a reader with no grammar background understands, in at
+    most three short sentences;
+  - gives one German example in asterisks;
+  - compares with Persian (in `fa`) or English (in `en`) where the
+    comparison really holds, and says plainly where German differs;
+  - names another term in words (*Akkusativ*), never with a mark.
 
-| English | German | Persian |
-|---|---|---|
-| grammar | Grammatik | دستور زبان |
-| rule | Regel | قاعده |
-| verb | Verb | فعل |
-| infinitive | Infinitiv | مصدر |
-| stem (of a verb) | Stamm | بن |
-| personal ending (of a verb) | Personalendung | شناسه |
-| ending (of an article, adjective or noun) | Endung | پایانه |
-| umlaut (*ä*, *ö*, *ü*) | Umlaut | دو نقطه (*Umlaut*) |
-| conjugation; to conjugate | Konjugation | صرف؛ صرف کردن |
-| regular / irregular | regelmäßig / unregelmäßig | باقاعده / بی‌قاعده |
-| mixed verb (*bringen*, *gebracht*) | gemischtes Verb | فعل آمیخته |
-| person; first person singular | Person | شخص؛ اول‌شخص مفرد (also دوم‌شخص، سوم‌شخص) |
-| singular / plural | Singular / Plural | مفرد / جمع |
-| polite *Sie* | Höflichkeitsform | *Sie* رسمی |
-| noun | Nomen | اسم |
-| *n-Deklination* (*der Kollege*, *den Kollegen*) | n-Deklination | صرف اسم با *-n* (*n-Deklination*) |
-| compound noun (*die Haustür*) | Kompositum | اسم مرکب |
-| linking letter (*-s-* in *Arbeitsplatz*) | Fugenelement | حرف میانجی |
-| article; definite / indefinite | Artikel | حرف تعریف؛ معین / نامعین |
-| masculine / feminine / neuter | maskulin / feminin / neutral | مذکر / مؤنث / خنثی |
-| case | Kasus | حالت |
-| Nominativ | Nominativ | حالت *Nominativ* (حالت فاعلی) |
-| Akkusativ | Akkusativ | حالت *Akkusativ* (حالت مفعولی) |
-| Dativ | Dativ | حالت *Dativ* (حالت مفعول باواسطه) |
-| Genitiv | Genitiv | حالت *Genitiv* (حالت ملکی) |
-| subject / object | Subjekt / Objekt | فاعل / مفعول |
-| direct / indirect object | direktes / indirektes Objekt | مفعول مستقیم / مفعول باواسطه |
-| pronoun; personal, possessive, reflexive, relative | Pronomen | ضمیر؛ شخصی، ملکی، انعکاسی، موصولی |
-| possessive article (*mein*) | Possessivartikel | حرف تعریف ملکی |
-| demonstrative article (*dieser*) | Demonstrativartikel | حرف تعریف اشاره |
-| interrogative article (*welch-*) | Frageartikel | حرف تعریف پرسشی |
-| preposition | Präposition | حرف اضافه |
-| two-way preposition | Wechselpräposition | حرف اضافهٔ دوحالته |
-| adjective; comparative / superlative | Adjektiv; Komparativ / Superlativ | صفت؛ صفت تفضیلی / صفت عالی |
-| adverb | Adverb | قید |
-| degree word (*sehr*, *ziemlich*, *total*) | Gradwort | قید شدت |
-| particle (*doch*, *mal*, *denn*) | Partikel | ادات |
-| conjunction | Konjunktion | حرف ربط |
-| sentence, clause | Satz | جمله |
-| main clause / subordinate clause | Hauptsatz / Nebensatz | جملهٔ پایه / جملهٔ پیرو |
-| relative clause | Relativsatz | جملهٔ موصولی |
-| indirect question | indirekte Frage | پرسش غیرمستقیم |
-| word order; position 2 | Wortstellung; Position 2 | ترتیب واژه‌ها؛ جایگاه دوم |
-| position 0 (of *und*, *aber* …) | Position 0 | جایگاه صفر |
-| sentence bracket | Satzklammer | قاب جمله (*Satzklammer*) |
-| complement (of a verb) | Ergänzung | متمم |
-| intransitive / transitive (verb) | intransitiv / transitiv | (فعل) لازم / متعدی |
-| separable verb; prefix | trennbares Verb; Präfix | فعل جداشدنی؛ پیشوند |
-| suffix (*-ung*, *-bar*) | Suffix | پسوند |
-| diminutive (*das Brötchen*) | Diminutiv | اسم مصغّر |
-| stress (of a word) | Betonung, Wortakzent | تکیه |
-| inseparable verb | untrennbares Verb | فعل جدانشدنی |
-| modal verb | Modalverb | فعل وجهی |
-| reflexive verb | reflexives Verb | فعل انعکاسی |
-| auxiliary verb | Hilfsverb | فعل کمکی |
-| imperative | Imperativ | امر |
-| present tense | Präsens | زمان حال (*Präsens*) |
-| Perfekt | Perfekt | گذشتهٔ نقلی (*Perfekt*) |
-| Präteritum | Präteritum | گذشتهٔ ساده (*Präteritum*) |
-| Plusquamperfekt | Plusquamperfekt | گذشتهٔ بعید (*Plusquamperfekt*) |
-| future | Futur I | زمان آینده (*Futur I*) |
-| past participle | Partizip II | صفت مفعولی (*Partizip II*) |
-| present participle (*spielend*) | Partizip I | صفت فاعلی (*Partizip I*) |
-| participle (*Partizip I* or *II*), in general | Partizip | صفت فعلی |
-| principal parts (*gehen*, *ging*, *ist gegangen*) | Stammformen | سه صورت اصلی فعل |
-| Konjunktiv II | Konjunktiv II | *Konjunktiv II* (وجه شرطی) |
-| Konjunktiv I (reported speech, *er sei*) | Konjunktiv I | *Konjunktiv I* (وجه نقل‌قول) |
-| indicative (the ordinary form of the verb) | Indikativ | وجه اخباری (*Indikativ*) |
-| passive | Passiv | مجهول |
-| active (the opposite of passive) | Aktiv | معلوم |
-| negation | Negation | نفی |
-| question word | Fragewort | واژهٔ پرسشی |
-| question pronoun (*wer*, *was*) | Fragepronomen | ضمیر پرسشی |
-| indefinite pronoun (*jemand*, *einer*, *welche*) | Indefinitpronomen | ضمیر مبهم |
-
-A case is always named with «حالت» before it: «با حالت *Dativ* می‌آید», not
-«با *Dativ* می‌آید». A noun is named by its gender, with the article in
-asterisks when the article is the point: «*Küche* اسم مؤنث (*die*) است».
+A noun is named by its article when the article is the point: «*Küche* با
+*die* می‌آید».
 
 ### The app
 
@@ -158,10 +144,10 @@ asterisks when the article is the point: «*Küche* اسم مؤنث (*die*) اس
 | exam (the Goethe exam) | امتحان | آزمون |
 | mock exam; official mock exam | امتحان آزمایشی؛ امتحان آزمایشی رسمی | آزمون آزمایشی |
 | checkpoint | آزمون مرور | |
-| question | پرسش | سؤال |
-| answer | پاسخ | جواب |
-| right / wrong (an answer, a statement) | درست / نادرست | غلط |
-| word | واژه | کلمه |
+| question | سؤال | پرسش |
+| answer | جواب | پاسخ |
+| right / wrong (an answer, a statement) | درست / غلط | نادرست |
+| word | کلمه | واژه |
 | example; the solved example (*Beispiel*) of an exam part | مثال؛ نمونهٔ حل‌شده | |
 | mistake | اشتباه | خطا |
 | practice task (a part of a node) | تمرین | |
@@ -189,7 +175,7 @@ asterisks when the article is the point: «*Küche* اسم مؤنث (*die*) اس
 - **Half-space** (U+200C, نیم‌فاصله) joins, without a space and without
   running the letters together:
   - the prefixes «می» and «نمی»: «می‌کنم», «نمی‌دانم»;
-  - the plural «ها» and what follows it: «واژه‌ها», «موضوع‌های»,
+  - the plural «ها» and what follows it: «کلمه‌ها», «موضوع‌های»,
     «فعل‌هایی»;
   - «تر» and «ترین»: «کوتاه‌تر», «مهم‌ترین»;
   - the endings after a final «ه»: «خانه‌ام», «جمله‌ای»;
@@ -199,7 +185,7 @@ asterisks when the article is the point: «*Küche* اسم مؤنث (*die*) اس
   The check rejects a space after «می»/«نمی» and before «ها»; the rest is
   for the writer.
 - **Ezafe after a silent «ه»** is «ـهٔ» (the sign U+0654): «همهٔ موضوع‌ها»,
-  «جملهٔ پیرو». After «ا» or «و» it is «ی»: «دانشجوی», «صدای».
+  «جملهٔ کوتاه». After «ا» or «و» it is «ی»: «دانشجوی», «صدای».
 - **Punctuation** is Persian: «،» «؛» «؟», and «» for quotation marks.
   Inside German, German punctuation stays: *Wie geht's?*
 - **Tanwin** only in the words that always have it: «مثلاً», «تقریباً»,
@@ -226,10 +212,9 @@ A Persian page runs right to left; German must stay left to right.
   is a noun: «*die Kinder* چند نفرند», even at the start of a Persian
   sentence. A German sentence keeps its capital: *Ich wohne in Berlin.*
 - **Persian punctuation between German pieces**: «*an*، *auf* و *in*».
-- **The German term goes after the Persian one, in brackets**:
-  «زمان حال (*Präsens*)». Where the Persian term is long or unusual, the
-  German term may stand alone after its first mention, still with its
-  Persian head word: «حالت *Dativ*».
+- **A grammar term is its German name from the glossary** (§3), not a
+  Persian term with the German in brackets: «با *Dativ* می‌آید», not
+  «با حالت مفعول باواسطه (*Dativ*) می‌آید».
 - **The meaning of a vocabulary word** is plain text with no Latin letter at
   all, marked or not: it is shown as written and asked as a prompt.
   Synonyms are separated by «،»; a clarification is in brackets:
