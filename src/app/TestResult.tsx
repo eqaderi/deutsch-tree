@@ -124,7 +124,7 @@ export function WrongAnswers({ wrong }: { wrong: WrongAnswer[] }) {
               </div>
             </dl>
             <p className="wrong-answer-reason">
-              <RichText parts={question.explanation[language]} />
+              <RichText parts={question.explanation[language]} prose />
             </p>
             <ReportProblem nodeId={nodeId} question={question} />
           </li>

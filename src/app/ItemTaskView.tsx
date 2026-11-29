@@ -170,7 +170,7 @@ export function ItemResults({ reportAs, task, result, firstNumber = 1 }: ItemRes
               )}
             </dl>
             <p className="item-result-reason">
-              <RichText parts={question.explanation[language]} />
+              <RichText parts={question.explanation[language]} prose />
             </p>
             <ReportProblem nodeId={reportAs} question={reported(task, question)} />
           </li>

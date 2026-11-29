@@ -19,7 +19,7 @@ export function PhraseSections({ node, content }: { node: NodeSummary; content: 
       {node.purpose && (
         <Panel id="section-purpose" heading={strings.phrasesPurpose}>
           <p className="rule">
-            <RichText parts={node.purpose[language]} />
+            <RichText parts={node.purpose[language]} prose />
           </p>
         </Panel>
       )}
@@ -50,7 +50,7 @@ function PhraseCard({ phrase }: { phrase: Phrase }) {
         <German>{phrase.de}</German>
       </h3>
       <p className="phrase-meaning">
-        <RichText parts={phrase.meaning[language]} />
+        <RichText parts={phrase.meaning[language]} prose />
       </p>
 
       <p className="phrase-label">{strings.phraseExample}</p>

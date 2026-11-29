@@ -104,6 +104,19 @@
   --term-explanation-size: 15px;
   --close-icon-size: 16px;
   --close-icon-stroke: 1.75px;
+
+  /*
+   * A German sentence or half sentence inside a Persian explanation: set off
+   * from the Persian by a quiet tint of the surface under it (the warm brown
+   * of the shadows, at a low opacity, so it shows on a panel, a card and an
+   * opened term alike), with a little room and round corners. Never orange.
+   * Its text is in the body colour, which keeps more than 10 to 1 on it on
+   * every surface of the app.
+   */
+  --german-sentence-bg: rgb(var(--shadow) / 0.08);
+  --german-sentence-pad-block: 1px;
+  --german-sentence-pad-inline: 5px;
+  --german-sentence-radius: 6px;
 }
 
 *,
@@ -136,6 +149,20 @@ body {
   direction: ltr;
   unicode-bidi: isolate;
   font-family: var(--font-latin);
+}
+
+/*
+ * In a Persian explanation, a German sentence or half sentence (src/language/german-sentence.ts)
+ * is set off, so that one can see where it begins and ends. Broken across lines, each piece keeps
+ * its tint, room and corners; it stays one left-to-right whole. A single word stays as it is.
+ */
+:lang(fa) .de-sentence {
+  border-radius: var(--german-sentence-radius);
+  padding: var(--german-sentence-pad-block) var(--german-sentence-pad-inline);
+  background: var(--german-sentence-bg);
+  color: var(--text);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 h1 {

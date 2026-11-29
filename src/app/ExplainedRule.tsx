@@ -71,7 +71,7 @@ export function ExplainedRule({ rule, points }: { rule: RichTextParts; points?: 
         />
       ) : undefined
     return {
-      text: <RichText parts={parts} termAt={termAt} />,
+      text: <RichText parts={parts} termAt={termAt} prose />,
       explanations: here.map((mark) => (
         <TermExplanation
           key={mark.term}
@@ -193,7 +193,7 @@ function TermExplanation({
         </button>
       </div>
       <p>
-        <RichText parts={entry.explanation} />
+        <RichText parts={entry.explanation} prose />
       </p>
     </div>
   )

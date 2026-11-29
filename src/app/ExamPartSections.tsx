@@ -17,13 +17,13 @@ export function ExamPartSections({ explanations }: { explanations: ExamPartExpla
     <>
       <Panel id="section-exam-task" heading={strings.examTask}>
         <p className="rule">
-          <RichText parts={explanation.task} />
+          <RichText parts={explanation.task} prose />
         </p>
       </Panel>
 
       <Panel id="section-exam-scoring" heading={strings.examScoring}>
         <p className="explanation">
-          <RichText parts={explanation.scoring} />
+          <RichText parts={explanation.scoring} prose />
         </p>
       </Panel>
 
@@ -31,7 +31,7 @@ export function ExamPartSections({ explanations }: { explanations: ExamPartExpla
         <ol className="steps" aria-labelledby="section-exam-approach">
           {explanation.approach.map((step, index) => (
             <li key={index}>
-              <RichText parts={step} />
+              <RichText parts={step} prose />
             </li>
           ))}
         </ol>

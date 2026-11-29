@@ -363,3 +363,81 @@ test('an opened explanation stands on its own background, not orange, with reada
     expect(contrast(await colour(text, 'color'), background)).toBeGreaterThanOrEqual(4.5)
   }
 })
+
+/** How a German part is drawn: its background, padding, corners, how it breaks across lines, and its direction. */
+async function lookOfGerman(german: Locator) {
+  return german.evaluate((element) => {
+    const style = getComputedStyle(element)
+    // The surface under the part: the first ancestor with a background of its own.
+    let surface = element.parentElement
+    while (surface && getComputedStyle(surface).backgroundColor === 'rgba(0, 0, 0, 0)') surface = surface.parentElement
+    return {
+      background: style.backgroundColor,
+      surface: surface ? getComputedStyle(surface).backgroundColor : 'rgb(255, 255, 255)',
+      color: style.color,
+      padding: Number.parseFloat(style.paddingInlineStart),
+      radius: Number.parseFloat(style.borderTopLeftRadius),
+      breaks: style.boxDecorationBreak,
+      direction: style.direction,
+      isolated: style.unicodeBidi,
+    }
+  })
+}
+
+/** A colour with some transparency, as it shows over an opaque surface. */
+function over(colour: string, surface: string): string {
+  const [red = 0, green = 0, blue = 0, alpha = 1] = (colour.match(/[\d.]+/g) ?? []).map(Number)
+  const [r = 0, g = 0, b = 0] = (surface.match(/[\d.]+/g) ?? []).map(Number)
+  const mix = (top: number, bottom: number) => Math.round(top * alpha + bottom * (1 - alpha))
+  return `rgb(${mix(red, r)}, ${mix(green, g)}, ${mix(blue, b)})`
+}
+
+// In the fixture, the reason of grammar-103's mistake quotes a German sentence, *Ich habe kein Auto.*, beside the
+// single words *kein*, *die* and *keine*; the second point of grammar-102's rule holds the word *Buch*, and its
+// first the half sentence *der Tisch, die Tische*.
+test('in Persian, a German sentence inside an explanation is set off from the Persian, and a single German word is not', async ({
+  page,
+}) => {
+  await page.goto('./#/node/grammar-103')
+  const reason = page.locator('.mistake p')
+  const sentence = reason.locator('[lang="de"]').filter({ hasText: 'Ich habe kein Auto.' })
+  const word = reason.locator('[lang="de"]').filter({ hasText: /^kein$/ })
+
+  // In English the German stays as it was: no background.
+  expect((await lookOfGerman(sentence)).background).toBe('rgba(0, 0, 0, 0)')
+
+  await page.getByRole('button', { name: 'فارسی' }).click()
+  await expect(reason).toContainText('نفی با kein است: Ich habe kein Auto.')
+
+  const setOff = await lookOfGerman(sentence)
+  expect(setOff.background).not.toBe('rgba(0, 0, 0, 0)')
+  const shown = over(setOff.background, setOff.surface)
+  expect(shown).not.toBe(setOff.surface)
+  const orange = await page.evaluate(() => {
+    const probe = document.body.appendChild(document.createElement('div'))
+    const values = ['--accent', '--accent-soft'].map((token) => {
+      probe.style.backgroundColor = `var(${token})`
+      return getComputedStyle(probe).backgroundColor
+    })
+    probe.remove()
+    return values
+  })
+  expect(orange).not.toContain(shown)
+  expect(contrast(setOff.color, shown)).toBeGreaterThanOrEqual(4.5)
+  expect(setOff.padding).toBeGreaterThan(0)
+  expect(setOff.radius).toBeGreaterThan(0)
+  // Broken across two lines, each piece keeps its own padding and corners; it stays one left-to-right whole.
+  expect(setOff.breaks).toBe('clone')
+  expect(setOff).toMatchObject({ direction: 'ltr', isolated: 'isolate' })
+
+  const plain = await lookOfGerman(word)
+  expect(plain).toMatchObject({ background: 'rgba(0, 0, 0, 0)', padding: 0, direction: 'ltr' })
+
+  // The same holds in the points of a rule.
+  await page.goto('./#/node/grammar-102')
+  const points = page.getByRole('region', { name: 'قاعده' }).getByRole('listitem')
+  const halfSentence = points.locator('[lang="de"]').filter({ hasText: 'der Tisch, die Tische' })
+  expect((await lookOfGerman(halfSentence)).background).not.toBe('rgba(0, 0, 0, 0)')
+  const noun = points.locator('[lang="de"]').filter({ hasText: /^Buch$/ })
+  expect(await lookOfGerman(noun)).toMatchObject({ background: 'rgba(0, 0, 0, 0)', padding: 0 })
+})

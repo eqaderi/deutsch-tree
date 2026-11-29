@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { RichText as RichTextParts, TermPart } from '../content-model/index.ts'
 import { matchPart } from '../content-model/rich-text.ts'
+import { isGermanSentence } from '../language/german-sentence.ts'
 import { useGlossaryEntry } from './glossary.ts'
 
 /** German text. It always reads left to right, also inside a right-to-left page. */
@@ -37,18 +38,30 @@ export function plainText(parts: RichTextParts): string {
  * marked term by its name. `termAt` may show a term part (by its index in
  * `parts`) some other way, as the rule panel does with the first mention of a
  * term; where it gives nothing, the term is its name.
+ *
+ * `prose` says the text is an explanation written in sentences (a rule, a
+ * point, the reason of a mistake, the explanation of an answer or a term, an
+ * exam part's texts, a caption), not a label such as a title. Its German
+ * sentences and half sentences (`isGermanSentence`) are then marked
+ * `de-sentence`, which a Persian page sets off from the Persian around them.
  */
 export function RichText({
   parts,
   termAt,
+  prose = false,
 }: {
   parts: RichTextParts
   termAt?: (term: TermPart, index: number) => ReactNode
+  prose?: boolean
 }) {
   return parts.map((part, index) =>
     matchPart<ReactNode>(part, {
       text: (text) => text,
-      german: (de) => <German key={index}>{de}</German>,
+      german: (de) => (
+        <German key={index} className={prose && isGermanSentence(de) ? 'de-sentence' : undefined}>
+          {de}
+        </German>
+      ),
       term: (term) => termAt?.(term, index) ?? <TermName key={index} term={term} />,
     }),
   )

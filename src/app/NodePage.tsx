@@ -257,7 +257,7 @@ function GrammarSections({ content }: { content: GrammarContent }) {
                 <PlayButton audio={mistake.audio} />
               </div>
               <p>
-                <RichText parts={mistake.why[language]} />
+                <RichText parts={mistake.why[language]} prose />
               </p>
             </li>
           ))}
