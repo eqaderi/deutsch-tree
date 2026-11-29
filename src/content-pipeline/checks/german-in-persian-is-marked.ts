@@ -1,5 +1,5 @@
-import { persianTextsOf, unmarkedGerman } from '../persian-texts.ts'
-import { CHAPTERS_FILE, type ContentCheck, type ContentProblem, problemIn } from './check.ts'
+import { persianTextsOf, persianTextsOfGlossary, unmarkedGerman } from '../persian-texts.ts'
+import { CHAPTERS_FILE, type ContentCheck, type ContentProblem, GLOSSARY_FILE, problemIn } from './check.ts'
 
 /**
  * In Persian text, every piece of German stands in asterisks.
@@ -12,15 +12,15 @@ import { CHAPTERS_FILE, type ContentCheck, type ContentProblem, problemIn } from
  * without any. A level ("B1") or a name in Latin letters goes in asterisks
  * too. It covers the texts in which asterisks mark German: titles, chapter
  * names, purposes, explanations, the headings of tables, the meanings of phrases, captions of
- * diagrams, and the one-line reasons of mistakes, questions and the items
- * of practice tasks. A diagram's labels hold no German at all; the schema
+ * diagrams, the one-line reasons of mistakes, questions and the items
+ * of practice tasks, and the names and explanations of the glossary. A diagram's labels hold no German at all; the schema
  * says so.
  *
  * The meaning of a vocabulary word is plain text: it is shown as written,
  * asterisks and all, and it is the prompt when the word is asked. So it may
  * hold no Latin letter at all, marked or not.
  */
-export const germanInPersianIsMarked: ContentCheck = ({ nodes, chapters }) => {
+export const germanInPersianIsMarked: ContentCheck = ({ nodes, chapters, glossary }) => {
   const problems: ContentProblem[] = []
 
   for (const checked of nodes) {
@@ -47,6 +47,11 @@ export const germanInPersianIsMarked: ContentCheck = ({ nodes, chapters }) => {
     const message = unmarkedGerman(chapter.title.fa)
     if (message) problems.push({ file: CHAPTERS_FILE, where: `[${index}].title.fa`, message })
   })
+
+  for (const { where, text } of persianTextsOfGlossary(glossary ?? [])) {
+    const message = unmarkedGerman(text)
+    if (message) problems.push({ file: GLOSSARY_FILE, where, message })
+  }
 
   return problems
 }

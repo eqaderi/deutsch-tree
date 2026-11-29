@@ -1,12 +1,12 @@
 /**
- * Content pipeline: the chapter list, node files and the list of official
- * mock exams in, compiled bundle and a report out.
+ * Content pipeline: the chapter list, the glossary, node files and the list
+ * of official mock exams in, compiled bundle and a report out.
  *
  * `compileContent` reads and validates; it never writes. `writeBundle` puts a
  * compiled bundle on disk. The command line (cli.ts) and the site build
  * (vite-plugin.ts) are thin callers of these.
  */
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { access, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { parse as parseYaml } from 'yaml'
 import type { z } from 'zod'
@@ -25,7 +25,12 @@ import {
   type ExamTaskContent,
   type FindErrorQuestion,
   GAP,
+  type GermanMarkedText,
+  GLOSSARY_LANGUAGES,
+  type Glossary,
+  type GlossaryEntry,
   type GrammarContent,
+  glossaryFileSchema,
   type ItemTask,
   type ItemTaskFile,
   LANGUAGES,
@@ -47,10 +52,18 @@ import {
   WORD,
 } from '../content-model/index.ts'
 import { hasPool, hasPractice, isAssistantGraded } from '../content-model/scoring.ts'
+import { TERM_MARK } from '../content-model/term-marks.ts'
 import { READINESS_EXAMS } from '../learning-engine/index.ts'
 import { audioProblems, presentAudio } from './audio.ts'
 import { checkpointData } from './checkpoint-data.ts'
-import { CHAPTERS_FILE, CHECKS, type CheckedNode, type ContentProblem, formatPath } from './checks/index.ts'
+import {
+  CHAPTERS_FILE,
+  CHECKS,
+  type CheckedNode,
+  type ContentProblem,
+  formatPath,
+  GLOSSARY_FILE,
+} from './checks/index.ts'
 import { mixedAwayFrom } from './mix.ts'
 import { compileMockExam, MOCK_EXAMS_JSON, mockExamList, readMockExams } from './mock-exams.ts'
 import { overviewData } from './overview-data.ts'
@@ -65,8 +78,11 @@ export const OFFICIAL_MOCK_EXAMS_JSON = 'official-mock-exams.json'
 export type { ContentProblem }
 
 export interface PipelineReport {
+  /** No errors. Warnings fail nothing. */
   ok: boolean
   errors: ContentProblem[]
+  /** Problems to fix that stop nothing, such as a paragraph that is too long. */
+  warnings: ContentProblem[]
   nodes: { total: number; published: number; comingSoon: number }
   questions: number
 }
@@ -90,6 +106,7 @@ export async function compileContent(
   { requireAudio = true }: CompileOptions = {},
 ): Promise<PipelineResult> {
   const errors: ContentProblem[] = []
+  const warnings: ContentProblem[] = []
   const checked: CheckedNode[] = []
   const ids = new Set<string>()
 
@@ -135,11 +152,14 @@ export async function compileContent(
   }
 
   const chapters = await readChapters(contentDir, errors)
+  const glossary = await readGlossary(contentDir, errors)
   const officialMockExams = await readOfficialMockExams(contentDir, errors)
   const checkedMockExams = await readMockExams(contentDir, errors)
 
   for (const check of CHECKS) {
-    errors.push(...(await check({ contentDir, nodes: checked, ids, chapters })))
+    for (const problem of await check({ contentDir, nodes: checked, ids, chapters, glossary })) {
+      ;(problem.severity === 'warning' ? warnings : errors).push(problem)
+    }
   }
 
   // The curriculum order: chapter by chapter, and inside a chapter by `order`.
@@ -163,6 +183,7 @@ export async function compileContent(
   const report: PipelineReport = {
     ok: errors.length === 0,
     errors,
+    warnings,
     nodes: { total: nodes.length, published, comingSoon: nodes.length - published },
     questions: nodes.reduce((sum, node) => sum + questionCount(node.content), 0),
   }
@@ -171,6 +192,7 @@ export async function compileContent(
     chapters: (chapters ?? []).map((chapter) => ({ ...chapter, title: richTextIn(chapter.title) })),
     nodes: nodes.map(summarise),
   }
+  const terms = compiledGlossary(glossary ?? [], nodes)
   return {
     report,
     bundle: report.ok
@@ -179,9 +201,10 @@ export async function compileContent(
           nodes,
           officialMockExams: officialMockExams ?? [],
           mockExams,
-          search: searchData(nodes),
+          search: searchData(nodes, terms),
           overview: overviewData(nodes),
           checkpoints: checkpointData(nodes, index),
+          glossary: terms,
         }
       : null,
   }
@@ -211,6 +234,11 @@ export function bundleFiles(bundle: ContentBundle): Array<{ path: string; json: 
       path: `search/${language}.json`,
       json: JSON.stringify(bundle.search[language]),
     })),
+    // Fetched only when a page shows a marked term by its name.
+    ...LANGUAGES.map((language) => ({
+      path: `glossary/${language}.json`,
+      json: JSON.stringify(bundle.glossary[language]),
+    })),
   ]
 }
 
@@ -224,30 +252,52 @@ export async function writeBundle(bundle: ContentBundle, outDir: string): Promis
   }
 }
 
-/** The report as text for a terminal. */
+/**
+ * The report as text for a terminal: the errors, then the warnings apart from
+ * them with their count, and last whether the content compiled.
+ */
 export function formatReport(report: PipelineReport): string {
-  if (!report.ok) return formatErrors(report.errors)
+  const warnings =
+    report.warnings.length === 0
+      ? []
+      : [
+          ...report.warnings.map(formatProblem),
+          `Content has ${counted(report.warnings.length, 'warning')}. They fail nothing.`,
+        ]
+  if (!report.ok) {
+    return [...report.errors.map(formatProblem), ...warnings, errorCount(report.errors)].join('\n')
+  }
   const { total, published, comingSoon } = report.nodes
   return [
-    ...report.errors.map(formatProblem),
+    ...warnings,
     `Content OK. Nodes: ${total} (${published} published, ${comingSoon} coming soon). Questions: ${report.questions}.`,
   ].join('\n')
 }
 
 /** The content errors that stopped a compile, one line each, and their count. */
 export function formatErrors(errors: readonly ContentProblem[]): string {
-  return [
-    ...errors.map(formatProblem),
-    `Content has ${errors.length} error${errors.length === 1 ? '' : 's'}. Nothing was compiled.`,
-  ].join('\n')
+  return [...errors.map(formatProblem), errorCount(errors)].join('\n')
 }
 
-/** "ERROR node grammar-001, question q2 (nodes/grammar/grammar-001.yaml at questions[1].answer): …" */
+function errorCount(errors: readonly ContentProblem[]): string {
+  return `Content has ${counted(errors.length, 'error')}. Nothing was compiled.`
+}
+
+/** "3 warnings", "1 error". */
+function counted(count: number, what: string): string {
+  return `${count} ${what}${count === 1 ? '' : 's'}`
+}
+
+/**
+ * "ERROR node grammar-001, question q2 (nodes/grammar/grammar-001.yaml at questions[1].answer): …",
+ * or "WARNING …" for a warning.
+ */
 function formatProblem(problem: ContentProblem): string {
+  const severity = problem.severity === 'warning' ? 'WARNING' : 'ERROR'
   const place = `${problem.file}${problem.where ? ` at ${problem.where}` : ''}`
-  if (!problem.node) return `ERROR ${place}: ${problem.message}`
+  if (!problem.node) return `${severity} ${place}: ${problem.message}`
   const question = problem.question ? `, question ${problem.question}` : ''
-  return `ERROR node ${problem.node}${question} (${place}): ${problem.message}`
+  return `${severity} node ${problem.node}${question} (${place}): ${problem.message}`
 }
 
 async function findNodeFiles(contentDir: string): Promise<string[]> {
@@ -269,6 +319,49 @@ function readChapters(contentDir: string, errors: ContentProblem[]): Promise<Cha
   return readListFile(contentDir, CHAPTERS_FILE, chaptersFileSchema, errors, {
     whenMissing: 'is missing: the chapter list that every node file names a chapter of',
   })
+}
+
+/**
+ * The glossary, or null when it cannot be used; the reason is then added to
+ * `errors`. Content without a glossary file has no terms, and marks none.
+ */
+async function readGlossary(contentDir: string, errors: ContentProblem[]): Promise<GlossaryEntry[] | null> {
+  const present = await access(path.join(contentDir, GLOSSARY_FILE)).then(
+    () => true,
+    () => false,
+  )
+  if (!present) return []
+  return readListFile(contentDir, GLOSSARY_FILE, glossaryFileSchema, errors, { whenMissing: 'is missing' })
+}
+
+/**
+ * The glossary as the bundle carries it: in each language, the terms that
+ * published nodes mark, in the order of the glossary file. A check has made
+ * sure that every mark names a term.
+ */
+function compiledGlossary(entries: readonly GlossaryEntry[], nodes: readonly CompiledNode[]): Localised<Glossary> {
+  const marked = new Set<string>()
+  for (const node of nodes) termsIn(node.content, marked)
+  const used = entries.filter((entry) => marked.has(entry.id))
+  return inEachLanguage((language) => {
+    const written = (GLOSSARY_LANGUAGES as readonly Language[]).includes(language)
+    if (!written) return {}
+    const of = language as (typeof GLOSSARY_LANGUAGES)[number]
+    return Object.fromEntries(
+      used.map((entry) => [entry.id, { name: richText(entry.name[of]), explanation: richText(entry.explanation[of]) }]),
+    )
+  })
+}
+
+/** Adds the id of every term marked anywhere in `value`, compiled content, to `found`. */
+function termsIn(value: unknown, found: Set<string>): void {
+  if (Array.isArray(value)) {
+    for (const item of value) termsIn(item, found)
+  } else if (value !== null && typeof value === 'object') {
+    const { term } = value as { term?: unknown }
+    if (typeof term === 'string') found.add(term)
+    for (const item of Object.values(value)) termsIn(item, found)
+  }
 }
 
 /**
@@ -423,9 +516,9 @@ function compileExamPartExplanations(file: NodeFile): ExamPartExplanations {
   // The schema guarantees every explanation of an exam part, in every language, for a published node.
   const explanations = file.explanations as NonNullable<NodeFile['explanations']>
   const explain = (language: Language) => ({
-    task: richText(explanations[language].task ?? ''),
-    scoring: richText(explanations[language].scoring ?? ''),
-    approach: (explanations[language].approach ?? []).map(richText),
+    task: markedText(explanations[language].task ?? ''),
+    scoring: markedText(explanations[language].scoring ?? ''),
+    approach: (explanations[language].approach ?? []).map(markedText),
   })
   return inEachLanguage(explain)
 }
@@ -519,7 +612,7 @@ function compileGrammarContent(file: NodeFile): GrammarContent {
   // The schema guarantees the rule in every language; its points are optional.
   const rule = (language: Language) => {
     const { rule, points } = explanations[language]
-    return { rule: richText(rule ?? ''), ...(points && { points: points.map(richText) }) }
+    return { rule: markedText(rule ?? ''), ...(points && { points: points.map(markedText) }) }
   }
   return {
     explanations: inEachLanguage(rule),
@@ -531,7 +624,7 @@ function compileGrammarContent(file: NodeFile): GrammarContent {
     ...(table && { table: { columns: table.columns.map(richTextIn), rows: table.rows } }),
     ...(diagrams && { diagrams: diagrams.map(compileDiagram) }),
     examples: examples.map((example) => ({ ...example, audio: spoken(example.de) })),
-    mistakes: mistakes.map((mistake) => ({ ...mistake, why: richTextIn(mistake.why), audio: spoken(mistake.right) })),
+    mistakes: mistakes.map((mistake) => ({ ...mistake, why: markedTextIn(mistake.why), audio: spoken(mistake.right) })),
     questions: questions.map(compileQuestion),
     attemptSize: file.attemptSize,
   }
@@ -551,7 +644,7 @@ function compileDiagram(diagram: NonNullable<NodeFile['diagrams']>[number]): Dia
 }
 
 function compileQuestion(question: NonNullable<NodeFile['questions']>[number]): Question {
-  const explanation = richTextIn(question.explanation)
+  const explanation = markedTextIn(question.explanation)
   switch (question.type) {
     case 'gap-fill':
     case 'typed-gap-fill': {
@@ -611,11 +704,41 @@ function inEachLanguage<T>(make: (language: Language) => T): Localised<T> {
   return Object.fromEntries(LANGUAGES.map((language) => [language, make(language)])) as Localised<T>
 }
 
+function markedTextIn(text: Localised): Localised<RichText> {
+  return inEachLanguage((language) => markedText(text[language]))
+}
+
 /** Splits "With *ich* the ending is *-e*." into plain parts and German parts. */
-function richText(source: string): RichText {
+function richText(source: string): GermanMarkedText {
+  return germanParts(oneLine(source))
+}
+
+/**
+ * `richText` for a text that may mark terms of the glossary: "The [[dativ]]
+ * of *ich* is *mir*." A mark stays a reference, `{ term: 'dativ' }`, with
+ * the text after its bar, if any, as what it shows.
+ */
+function markedText(source: string): RichText {
+  // `split` with the mark's two groups gives text, id, visible text, text, …
+  const pieces = oneLine(source).split(TERM_MARK)
+  const parts: RichText = []
+  for (let index = 0; index < pieces.length; index += 3) {
+    parts.push(...germanParts(pieces[index] ?? ''))
+    const id = pieces[index + 1]
+    if (id === undefined) break
+    const shown = pieces[index + 2]
+    parts.push({ term: id.trim(), ...(shown === undefined ? {} : { text: germanParts(shown.trim()) }) })
+  }
+  return parts
+}
+
+/** A text on one line: line breaks and runs of spaces become one space. */
+function oneLine(source: string): string {
+  return source.replace(/\s+/g, ' ').trim()
+}
+
+function germanParts(source: string): GermanMarkedText {
   return source
-    .replace(/\s+/g, ' ')
-    .trim()
     .split(/\*([^*]+)\*/)
     .map((part, index) => (index % 2 === 1 ? { de: part } : part))
     .filter((part) => part !== '')

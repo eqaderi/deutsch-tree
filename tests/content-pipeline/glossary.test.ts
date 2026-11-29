@@ -1,0 +1,161 @@
+import { expect, test } from 'vitest'
+import type { GrammarContent } from '../../src/content-model/index.ts'
+import { compileContent } from '../../src/content-pipeline/index.ts'
+import { changeNode, fixtureContent, fixtureContentWith, GLOSSARY, MARKS_TERMS } from './fixture.ts'
+
+test('a term mark stays a reference to the glossary, also with a visible text, and the bundle has the entry', async () => {
+  const { report, bundle } = await compileContent(fixtureContent)
+
+  expect(report.errors).toEqual([])
+  const node = bundle?.nodes.find((one) => one.id === 'grammar-010')
+  const content = node?.content as GrammarContent
+  expect(content.explanations.en.rule).toEqual([
+    'A fixture word may hold ',
+    { de: 'ä' },
+    ', ',
+    { de: 'ö' },
+    ', ',
+    { de: 'ü' },
+    ' or ',
+    { de: 'ß' },
+    '. Many ',
+    { term: 'plural', text: ['plurals'] },
+    ' take an ',
+    { term: 'umlaut' },
+    ': ',
+    { de: 'der Apfel' },
+    ', ',
+    { de: 'die Äpfel' },
+    '.',
+  ])
+  expect(content.mistakes[0]?.why).toEqual({
+    en: ['The ', { term: 'plural' }, ' of ', { de: 'der Apfel' }, ' takes an ', { term: 'umlaut' }, '.'],
+    fa: [{ term: 'plural', text: ['جمعِ'] }, ' ', { de: 'der Apfel' }, ' ', { term: 'umlaut' }, ' می‌گیرد.'],
+    de: ['Der Plural von ', { de: 'der Apfel' }, ' hat einen Umlaut.'],
+  })
+
+  expect(bundle?.glossary.en).toEqual({
+    plural: { name: ['plural'], explanation: ['The form of a noun for more than one thing.'] },
+    umlaut: {
+      name: ['umlaut'],
+      explanation: [
+        'The two dots over ',
+        { de: 'a' },
+        ', ',
+        { de: 'o' },
+        ' or ',
+        { de: 'u' },
+        '. They change the sound.',
+      ],
+    },
+  })
+  expect(bundle?.glossary.fa.umlaut?.name).toEqual([{ de: 'Umlaut' }])
+  // There are no German entries yet: a mark is never allowed in simple German.
+  expect(bundle?.glossary.de).toEqual({})
+})
+
+test('the Persian of the glossary is held to the spelling and to German in asterisks', async () => {
+  const content = await fixtureContentWith({
+    [GLOSSARY]: (text) =>
+      text
+        .replace('fa: "*Umlaut*"', 'fa: Umlaut')
+        .replace('شکلِ اسم برای بیش از یک چیز.', 'شکلِ اسم برای بیش از يک چیز.'),
+  })
+
+  const { report, bundle } = await compileContent(content)
+
+  expect(report.errors).toEqual([
+    {
+      file: GLOSSARY,
+      where: '[1].name.fa',
+      message: 'German outside asterisks: "Umlaut". A Persian page shows it in the wrong order; write *Umlaut*',
+    },
+    {
+      file: GLOSSARY,
+      where: '[0].explanation.fa',
+      message: 'Arabic letter "ي" in Persian text: write the Persian "ی"',
+    },
+  ])
+  expect(bundle).toBeNull()
+})
+
+test('a term mark in Persian is held to the rules by what it shows', async () => {
+  const content = await fixtureContentWith({
+    [MARKS_TERMS]: changeNode((node) => {
+      // The id is Latin, but the page shows the name: no German outside asterisks.
+      node.explanations.fa.rule = 'بسیاری از جمع‌ها [[umlaut]] می‌گیرند.'
+      // What a mark shows instead is Persian text like any other.
+      node.mistakes[0].why.fa = '[[plural|جمع ها]] *der Apfel* اوملاوت می‌گیرد.'
+    }),
+  })
+
+  const { report } = await compileContent(content)
+
+  expect(report.errors).toEqual([
+    {
+      file: MARKS_TERMS,
+      node: 'grammar-010',
+      where: 'mistakes[0].why.fa',
+      message: 'A space before "ها" in Persian text: join it with a half-space (U+200C), "‌ها"',
+    },
+  ])
+})
+
+test('search finds a marked term by what the page shows for it', async () => {
+  const { bundle } = await compileContent(fixtureContent)
+
+  const passages = (language: 'en' | 'fa') =>
+    bundle?.search[language].entries.find((entry) => entry.node === 'grammar-010')?.passages
+  expect(passages('en')?.[0]).toContain('. Many plurals take an umlaut: ')
+  expect(passages('fa')?.at(-1)).toEqual([
+    { de: 'Die Äpfel sind schön.' },
+    ' – جمعِ ',
+    { de: 'der Apfel' },
+    ' ',
+    { de: 'Umlaut' },
+    ' می‌گیرد.',
+  ])
+})
+
+test('a glossary entry with a language missing is rejected', async () => {
+  const content = await fixtureContentWith({
+    [GLOSSARY]: (text) => text.replace('    fa: دو نقطه', '    de: Zwei Punkte'),
+  })
+
+  const { report } = await compileContent(content)
+
+  expect(report.errors).toEqual([
+    { file: GLOSSARY, where: '[1].explanation.fa', message: 'is missing; this text is needed in fa' },
+    { file: GLOSSARY, where: '[1].explanation', message: 'Unrecognized key: "de"' },
+  ])
+})
+
+test('two glossary entries with one id are rejected', async () => {
+  const content = await fixtureContentWith({
+    [GLOSSARY]: (text) =>
+      `${text}\n- id: plural\n  name: { en: plural, fa: جمع }\n  explanation: { en: More than one., fa: بیش از یکی. }\n`,
+  })
+
+  const { report } = await compileContent(content)
+
+  expect(report.errors).toEqual([{ file: GLOSSARY, where: '[2].id', message: 'duplicated term id: "plural"' }])
+})
+
+test('a point of a rule may mark a term too, and search finds the point by the term name', async () => {
+  const content = await fixtureContentWith({
+    [MARKS_TERMS]: changeNode((node) => {
+      node.explanations.en.points = ['Most [[plural|plurals]] end in *-e*.', 'Learn the [[plural]] with the noun.']
+    }),
+  })
+
+  const { report, bundle } = await compileContent(content)
+
+  expect(report.errors).toEqual([])
+  const node = bundle?.nodes.find((one) => one.id === 'grammar-010')
+  expect((node?.content as GrammarContent | undefined)?.explanations.en.points).toEqual([
+    ['Most ', { term: 'plural', text: ['plurals'] }, ' end in ', { de: '-e' }, '.'],
+    ['Learn the ', { term: 'plural' }, ' with the noun.'],
+  ])
+  const passages = bundle?.search.en.entries.find((entry) => entry.node === 'grammar-010')?.passages
+  expect(JSON.stringify(passages?.[0])).toContain('Learn the plural with the noun.')
+})

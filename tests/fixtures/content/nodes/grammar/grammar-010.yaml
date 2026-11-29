@@ -17,12 +17,12 @@ title:
 explanations:
   en:
     rule: >
-      A fixture word may hold *ä*, *ö*, *ü* or *ß*. Many plurals take an
-      umlaut: *der Apfel*, *die Äpfel*.
+      A fixture word may hold *ä*, *ö*, *ü* or *ß*. Many [[plural|plurals]] take
+      an [[umlaut]]: *der Apfel*, *die Äpfel*.
   fa:
     rule: >
       واژهٔ آزمایشی می‌تواند *ä*، *ö*، *ü* یا *ß* داشته باشد. بسیاری از
-      جمع‌ها اوملاوت می‌گیرند: *der Apfel*، *die Äpfel*.
+      [[plural|جمع‌ها]] [[umlaut]] می‌گیرند: *der Apfel*، *die Äpfel*.
   de:
     rule: >
       Ein Test-Wort kann *ä*, *ö*, *ü* oder *ß* haben. Viele Pluralformen
@@ -52,8 +52,8 @@ mistakes:
   - wrong: Die Apfel sind schön.
     right: Die Äpfel sind schön.
     why:
-      en: The plural of *der Apfel* takes an umlaut.
-      fa: جمعِ *der Apfel* اوملاوت می‌گیرد.
+      en: The [[plural]] of *der Apfel* takes an [[umlaut]].
+      fa: "[[plural|جمعِ]] *der Apfel* [[umlaut]] می‌گیرد."
       de: Der Plural von *der Apfel* hat einen Umlaut.
 
 attemptSize: 15

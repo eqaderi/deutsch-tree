@@ -17,7 +17,7 @@ machine `pnpm exec playwright install chromium` for the browser tests.
 | `pnpm check` | Everything below, in this order. Run it before every merge. |
 | `pnpm typecheck` | TypeScript, whole project. |
 | `pnpm lint` | Biome: formatting and lint rules. `pnpm lint:fix` repairs what it can. |
-| `pnpm content:check` | The content pipeline on the real content in `content/`. Prints the report; fails on any error. |
+| `pnpm content:check` | The content pipeline on the real content in `content/`. Prints the report; fails on any error. Warnings are listed apart, counted, and fail nothing. |
 | `pnpm review:pool <id>`, `pnpm review:record <id>` | The blind review that a node needs before it is published. The steps are in [content/README.md](content/README.md). |
 | `pnpm test:unit` | All Vitest tests (`tests/**/*.test.ts`). `pnpm test:pipeline` runs only the content pipeline tests. |
 | `pnpm test:browser` | Playwright journeys (`tests/browser/*.spec.ts`) against the built site with fixture content. |
@@ -38,7 +38,7 @@ ending, because the pipeline runs directly in Node.
 
 | Folder | Module |
 |---|---|
-| `content/` | The real content: one YAML file per node under `content/nodes/`, the chapters that group them in `content/chapters.yaml`, the original mock exams in `content/mock-exams/`, and the official mock exams the app links to in `content/official-mock-exams.yaml`. |
+| `content/` | The real content: one YAML file per node under `content/nodes/`, the chapters that group them in `content/chapters.yaml`, the grammar terms that texts mark in `content/glossary.yaml` (once there is one), the original mock exams in `content/mock-exams/`, and the official mock exams the app links to in `content/official-mock-exams.yaml`. |
 | `src/content-model/` | The schema of a node file and the types of the compiled bundle. Everything else depends on it. |
 | `src/content-pipeline/` | Node files in, compiled bundle and report out. `cli.ts` is the command; `vite-plugin.ts` runs it inside the build and the dev server. `checks/` holds one file per rule that the schema cannot state; `persian-texts.ts` lists the Persian texts of a node and holds every Persian rule for one text (`persianProblem`). |
 | `src/search/` | Search as pure functions: the node summaries and the search data of one language in, the nodes found for a query out. It decides how typed text meets content (umlauts, capitals, Persian letter forms). No interface, no loading. |
@@ -466,7 +466,9 @@ The rules are in the learning engine, like every rule. The tree
   `rightAnswerText` there. A journey about one type of `grammar-001` calls
   `findQuestion`, which brings a question of that type on screen.
 - The fixture content has three levels of grammar: A1 with two published
-  topics (`grammar-001`, and `grammar-010` with typed questions) and one
+  topics (`grammar-001`, and `grammar-010` with typed questions, whose rule
+  and mistake mark the two terms of the fixture glossary,
+  `tests/fixtures/content/glossary.yaml`) and one
   "coming soon", A2 with three published topics (`grammar-101` to
   `grammar-103`; `grammar-101` has a diagram, `grammar-102` writes its rule
   as a main point plus points, three in English, two in Persian and none in

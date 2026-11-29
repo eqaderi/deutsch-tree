@@ -3,13 +3,22 @@
  * cannot state: it needs the other nodes, other files, or a number of the
  * project. How to add one: content/README.md, "Adding a check".
  */
-import type { ChapterEntry, NodeFile } from '../../content-model/index.ts'
+import type { ChapterEntry, GlossaryEntry, NodeFile } from '../../content-model/index.ts'
 
 /** The chapter list, beside the `nodes` folder. */
 export const CHAPTERS_FILE = 'chapters.yaml'
 
-/** One thing a maintainer has to fix. */
+/** The glossary of the terms that texts mark, beside the `nodes` folder. Content without one marks no term. */
+export const GLOSSARY_FILE = 'glossary.yaml'
+
+/**
+ * One thing a maintainer has to fix. An error stops the compile (and so
+ * `content:check` and the build); a warning is listed apart, counted, and
+ * fails nothing.
+ */
 export interface ContentProblem {
+  /** Absent means an error. */
+  severity?: 'error' | 'warning'
   /** Path of the file, relative to the content folder. */
   file: string
   /** Id of the node. Absent only when the problem is not about one node. */
@@ -37,6 +46,8 @@ export interface ContentUnderCheck {
   ids: ReadonlySet<string>
   /** The chapter list, in curriculum order. Null when chapters.yaml is unusable; the pipeline reports that itself. */
   chapters: readonly ChapterEntry[] | null
+  /** The glossary, in file order: empty when there is no glossary.yaml, and null when it is unusable (the pipeline reports that itself). */
+  glossary: readonly GlossaryEntry[] | null
 }
 
 /** Returns one problem per thing to fix; an empty list when the content passes. */
@@ -45,7 +56,7 @@ export type ContentCheck = (content: ContentUnderCheck) => ContentProblem[] | Pr
 /** A problem in `node`, with the file and the node id filled in. */
 export function problemIn(
   { file, node }: CheckedNode,
-  rest: { question?: string; where?: string; message: string },
+  rest: { severity?: ContentProblem['severity']; question?: string; where?: string; message: string },
 ): ContentProblem {
   return { file, node: node.id, ...rest }
 }

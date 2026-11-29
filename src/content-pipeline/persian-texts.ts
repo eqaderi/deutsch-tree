@@ -12,7 +12,8 @@
  * over `persianTextsOf`: a new rule goes into `persianProblem` and gets its
  * own check.
  */
-import type { NodeFile } from '../content-model/index.ts'
+import type { GlossaryEntry, NodeFile } from '../content-model/index.ts'
+import { withoutTermMarks } from '../content-model/term-marks.ts'
 import { misspeltPersian } from '../language/persian-spelling.ts'
 
 /** One Persian text and its place: the field ("title.fa"), and the question or item it belongs to. */
@@ -35,6 +36,15 @@ export function persianProblem(text: string): string | undefined {
  * meaning of a vocabulary word is not among them: it is plain text.
  */
 export function persianTextsOf(node: NodeFile): PersianText[] {
+  return writtenTextsOf(node).map((written) => ({ ...written, text: withoutTermMarks(written.text) }))
+}
+
+/**
+ * The same texts as written. `persianTextsOf` takes a term mark for its
+ * visible text, which is held to the rules here; a glossary name is held to
+ * them where the glossary is checked.
+ */
+function writtenTextsOf(node: NodeFile): PersianText[] {
   return [
     { where: 'title.fa', text: node.title.fa },
     ...(node.purpose ? [{ where: 'purpose.fa', text: node.purpose.fa }] : []),
@@ -83,4 +93,12 @@ export function unmarkedGerman(text: string): string | undefined {
   const german = LATIN_RUN.exec(outsideAsterisks)?.[0]
   if (german === undefined) return undefined
   return `German outside asterisks: "${german}". A Persian page shows it in the wrong order; write *${german}*`
+}
+
+/** The Persian texts of the glossary: each term's name and explanation, with its place in glossary.yaml. */
+export function persianTextsOfGlossary(glossary: readonly GlossaryEntry[]): PersianText[] {
+  return glossary.flatMap((entry, index) => [
+    { where: `[${index}].name.fa`, text: entry.name.fa },
+    { where: `[${index}].explanation.fa`, text: entry.explanation.fa },
+  ])
 }

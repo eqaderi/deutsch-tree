@@ -132,9 +132,15 @@ export async function fixtureQuestions(): Promise<Map<string, FixtureQuestion>> 
   return questions
 }
 
-/** Rich text as a fixture file writes it: German in asterisks. */
+/** Rich text as a fixture file writes it: German in asterisks, and a term in a term mark. */
 function plain(parts: RichText): string {
-  return parts.map((part) => (typeof part === 'string' ? part : `*${part.de}*`)).join('')
+  return parts
+    .map((part) => {
+      if (typeof part === 'string') return part
+      if ('term' in part) return `[[${part.term}${part.text ? `|${plain(part.text)}` : ''}]]`
+      return `*${part.de}*`
+    })
+    .join('')
 }
 
 /** The pool of one fixture node, by question id. "Fixture verbs" unless a journey says otherwise. */

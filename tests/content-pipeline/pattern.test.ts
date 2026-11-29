@@ -134,3 +134,17 @@ test('search finds a node by the German of its pattern slots, right after its ru
     expect(passages?.slice(1, 3)).toEqual([[{ de: 'Ich habe … gewohnt' }], [{ de: 'Ich bin … gewohnt' }]])
   }
 })
+
+test('a slot label marks no term: a pattern is not one of the texts that explain', async () => {
+  const marked = { ...subject, label: { en: 'the [[plural]]', fa: '[[umlaut|فاعل]]', de: 'Subjekt' } }
+
+  const { report, bundle } = await compileWithPatterns([{ slots: [marked, verb] }])
+
+  const message =
+    'a term mark is allowed only in a rule and its points, the reason of a mistake, the explanation of a question and the explanations of an exam part; anywhere else it shows as written'
+  expect(report.errors).toEqual([
+    { file: PUBLISHED, node: 'grammar-001', where: 'patterns[0].slots[0].label.en', message },
+    { file: PUBLISHED, node: 'grammar-001', where: 'patterns[0].slots[0].label.fa', message },
+  ])
+  expect(bundle).toBeNull()
+})
