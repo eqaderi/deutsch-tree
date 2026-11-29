@@ -8,6 +8,7 @@ import { loadIndex, loadNode } from './content.ts'
 import { DiagramView } from './DiagramView.tsx'
 import { ExamPartSections } from './ExamPartSections.tsx'
 import { ExamTaskSections } from './ExamTaskPage.tsx'
+import { ExplainedRule } from './ExplainedRule.tsx'
 import { German, plainText, RichText } from './German.tsx'
 import { GrammarTableView } from './GrammarTableView.tsx'
 import { KindLabel } from './KindLabel.tsx'
@@ -206,19 +207,7 @@ function GrammarSections({ content }: { content: GrammarContent }) {
   return (
     <>
       <Panel id="section-rule" heading={strings.rule}>
-        {/* The main point, as a lead; then the details, one point each. */}
-        <p className="rule">
-          <RichText parts={rule} />
-        </p>
-        {points && (
-          <ul className="rule-points">
-            {points.map((point, index) => (
-              <li key={index}>
-                <RichText parts={point} />
-              </li>
-            ))}
-          </ul>
-        )}
+        <ExplainedRule rule={rule} points={points} />
       </Panel>
 
       {content.patterns && (

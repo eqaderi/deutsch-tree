@@ -467,8 +467,9 @@ The rules are in the learning engine, like every rule. The tree
   `findQuestion`, which brings a question of that type on screen.
 - The fixture content has three levels of grammar: A1 with two published
   topics (`grammar-001`, and `grammar-010` with typed questions, whose rule
-  and mistake mark the two terms of the fixture glossary,
-  `tests/fixtures/content/glossary.yaml`) and one
+  and mistake mark terms of the fixture glossary,
+  `tests/fixtures/content/glossary.yaml`, and whose points mention two of
+  them a second time) and one
   "coming soon", A2 with three published topics (`grammar-101` to
   `grammar-103`; `grammar-101` has a diagram, `grammar-102` writes its rule
   as a main point plus points, three in English, two in Persian and none in

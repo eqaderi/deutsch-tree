@@ -112,3 +112,96 @@ test('a rule shows its main point as a lead, then its points as a list, in Engli
   expect((point?.x ?? 0) + (point?.width ?? 0)).toBeLessThan((list?.x ?? 0) + (list?.width ?? 0))
   expect(await readsLeftToRight(points.first().locator('[lang="de"]'))).toBe(true)
 })
+
+// In the fixture, grammar-010 "Fixture umlauts" marks "plural" and "umlaut" in its main point, and "vowel" first in
+// its first point. Its points mention "umlaut" and "vowel" again.
+test('the first mention of a term in the rule opens its explanation right after its paragraph or point, and closes it again, in English and in Persian', async ({
+  page,
+}) => {
+  await page.goto('./#/node/grammar-010')
+  const rule = page.getByRole('region', { name: 'Rule' })
+  const lead = rule.getByText('A fixture word may hold')
+  const points = rule.getByRole('listitem')
+
+  // Only the first mention of each term can be tapped; a later one is plain text.
+  await expect(rule.getByRole('button')).toHaveText(['plurals', 'umlaut', 'vowel'])
+  await expect(points.first()).toContainText('An umlaut stands only over a vowel: a, o or u.')
+  // A mark outside the rule panel is a name only.
+  await expect(
+    page.getByRole('region', { name: 'Common mistakes' }).getByRole('button', { name: /means/ }),
+  ).toHaveCount(0)
+
+  const umlaut = rule.getByRole('button', { name: 'What umlaut means' })
+  const umlautExplanation = rule.getByText('The two dots over a, o or u. They change the sound.')
+  await expect(umlaut).toHaveAttribute('aria-expanded', 'false')
+  await expect(umlautExplanation).toBeHidden()
+
+  await umlaut.click()
+
+  await expect(umlaut).toHaveAttribute('aria-expanded', 'true')
+  await expect(umlautExplanation).toBeVisible()
+  // It opens in the page, right after the paragraph that holds the term and before the points.
+  const leadBox = await lead.boundingBox()
+  const explanationBox = await umlautExplanation.boundingBox()
+  const listBox = await rule.getByRole('list').boundingBox()
+  expect(explanationBox?.y ?? 0).toBeGreaterThanOrEqual((leadBox?.y ?? 0) + (leadBox?.height ?? 0))
+  expect((explanationBox?.y ?? 0) + (explanationBox?.height ?? 0)).toBeLessThanOrEqual(listBox?.y ?? 0)
+
+  // Each term opens on its own: "vowel" opens after its point, and "umlaut" stays open.
+  const vowel = rule.getByRole('button', { name: 'What vowel means' })
+  const vowelExplanation = rule.getByText('A letter that is a sound of its own, such as a, o or u.')
+  await vowel.click()
+  await expect(vowel).toHaveAttribute('aria-expanded', 'true')
+  await expect(points.first()).toContainText('A letter that is a sound of its own')
+  const secondPoint = await points.nth(1).boundingBox()
+  const vowelBox = await vowelExplanation.boundingBox()
+  expect((vowelBox?.y ?? 0) + (vowelBox?.height ?? 0)).toBeLessThanOrEqual(secondPoint?.y ?? 0)
+  await expect(umlautExplanation).toBeVisible()
+
+  await umlaut.click()
+
+  await expect(umlaut).toHaveAttribute('aria-expanded', 'false')
+  await expect(umlautExplanation).toBeHidden()
+  await expect(vowelExplanation).toBeVisible()
+
+  await page.getByRole('button', { name: 'فارسی' }).click()
+
+  const persianRule = page.getByRole('region', { name: 'قاعده' })
+  await expect(persianRule.getByRole('button')).toHaveText(['جمع‌ها', 'Umlaut', 'حرف صدادار'])
+  const persianUmlaut = persianRule.getByRole('button', { name: /معنی.*Umlaut/ })
+  const persianExplanation = persianRule.getByText('دو نقطه روی a، o یا u. این دو نقطه صدا را عوض می‌کنند.')
+  await expect(persianExplanation).toBeHidden()
+
+  await persianUmlaut.click()
+
+  await expect(persianUmlaut).toHaveAttribute('aria-expanded', 'true')
+  await expect(persianExplanation).toBeVisible()
+  expect(await readsLeftToRight(persianExplanation)).toBe(false)
+
+  await persianUmlaut.click()
+
+  await expect(persianUmlaut).toHaveAttribute('aria-expanded', 'false')
+  await expect(persianExplanation).toBeHidden()
+})
+
+test('a term opens and closes from the keyboard, and its button says whether it is open', async ({ page }) => {
+  await page.goto('./#/node/grammar-010')
+  const rule = page.getByRole('region', { name: 'Rule' })
+  const plural = rule.getByRole('button', { name: 'What plurals means' })
+  const explanation = rule.getByText('The form of a noun for more than one thing.')
+
+  // The term buttons are in the tab order, one after another.
+  await rule.getByRole('button', { name: 'What umlaut means' }).focus()
+  await page.keyboard.press('Shift+Tab')
+  await expect(plural).toBeFocused()
+
+  await page.keyboard.press('Enter')
+
+  await expect(plural).toHaveAttribute('aria-expanded', 'true')
+  await expect(explanation).toBeVisible()
+
+  await page.keyboard.press('Space')
+
+  await expect(plural).toHaveAttribute('aria-expanded', 'false')
+  await expect(explanation).toBeHidden()
+})
