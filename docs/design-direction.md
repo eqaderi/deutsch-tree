@@ -16,6 +16,7 @@ The learner picked a "warm and calm" reference (cream surfaces, soft raised pane
 
 - **Tree: route.** A horizontal strip shows Start, A1, A2, B1 and the exam, with counts and the "You are here" marker. Below it, the chosen level is one vertical line with a stop for each chapter. A stop shows the chapter name, its kind and "6 of 16 done", and opens to list its topics. The current chapter is open by default. A level ends with its checkpoint and a link to the next level; B1 ends with the exam and the readiness rule.
 - **Node page: stacked cards.** One column of panels in the fixed order (rule, table or diagram, examples, common mistakes), with the "Take the test" button fixed at the bottom of the screen.
+  - **The rule: a lead, then points.** The rule panel opens with the main point as a lead, slightly larger than body text, so the eye finds it first. The details follow as a list of short points, one idea each, with clear space between them and a small, quiet marker in the track colour (never the accent). In Persian the list reads right to left, with its markers on the right. A rule with no points is the lead alone.
 - **Test: one question per screen.** A segmented progress bar at the top, the question in one panel, and one main button at the bottom. The result is a single panel with the score as a big number, the wrong answers with their one-line reasons, and two buttons.
 - **First visit.** The tree opens with one sentence saying what the page is and three numbered steps saying how it works. The steps can be dismissed.
 
@@ -50,7 +51,7 @@ Kind tints are used only as the background of a small label that also carries th
 - Latin text, including all German: **Outfit**, weights 300, 400, 500 and 600.
 - Persian: **Vazirmatn**, same weights.
 - Both are shipped with the site. The app makes no request to a font service.
-- Big numbers and page titles use weight 300. Body text is 16px with a line height of 1.5; the rule on a node page is 18px; German sentences in a test are 22px.
+- Big numbers and page titles use weight 300. Body text is 16px with a line height of 1.5; the rule on a node page (its lead, the main point) is 18px with a line height of 1.55, and its points are body text, 10px apart; German sentences in a test are 22px.
 - Letter spacing is never applied to Persian text, because it breaks the joins between letters.
 
 ## Shapes and depth

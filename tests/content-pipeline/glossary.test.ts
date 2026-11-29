@@ -140,3 +140,22 @@ test('two glossary entries with one id are rejected', async () => {
 
   expect(report.errors).toEqual([{ file: GLOSSARY, where: '[2].id', message: 'duplicated term id: "plural"' }])
 })
+
+test('a point of a rule may mark a term too, and search finds the point by the term name', async () => {
+  const content = await fixtureContentWith({
+    [MARKS_TERMS]: changeNode((node) => {
+      node.explanations.en.points = ['Most [[plural|plurals]] end in *-e*.', 'Learn the [[plural]] with the noun.']
+    }),
+  })
+
+  const { report, bundle } = await compileContent(content)
+
+  expect(report.errors).toEqual([])
+  const node = bundle?.nodes.find((one) => one.id === 'grammar-010')
+  expect((node?.content as GrammarContent | undefined)?.explanations.en.points).toEqual([
+    ['Most ', { term: 'plural', text: ['plurals'] }, ' end in ', { de: '-e' }, '.'],
+    ['Learn the ', { term: 'plural' }, ' with the noun.'],
+  ])
+  const passages = bundle?.search.en.entries.find((entry) => entry.node === 'grammar-010')?.passages
+  expect(JSON.stringify(passages?.[0])).toContain('Learn the plural with the noun.')
+})

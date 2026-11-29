@@ -317,7 +317,7 @@ instead of the name, and may mark German in asterisks:
 quotes, or YAML misreads the brackets: `fa: "[[plural|جمعِ]] *der Apfel* …"`.
 
 A mark is allowed in the English and Persian texts that explain: the rule of
-a grammar node, the reason of a mistake, the explanation of a question, and
+a grammar node and its points, the reason of a mistake, the explanation of a question, and
 the task, scoring and approach of an exam-part node. It is not allowed in
 simple German or anywhere else, such as a title or the translation of an
 example. The page shows the term as plain text in the sentence. The bundle
@@ -455,18 +455,33 @@ bei dem Arzt, beim, bei dem]`). Never `(bei + der) Arzt`: reviewers read the
 article joined to the preposition as the article in the case already, here
 a Dativ *der*.
 
+The rule is written as a **main point plus points**. `rule` is the main
+point: a short paragraph that gives the idea before the details, which the
+page shows as a lead, slightly larger than the text under it. `points` is an
+optional list of short points, in order, one idea each; the page shows them
+as a list under the lead. The English and the Persian are written apart, so
+they may have different numbers of points. The simple German may keep its
+`rule` alone, with no points. A rule written the old way, as one paragraph
+with no points, still passes. Points belong to the rule of a grammar node: an
+exam-part node writes none, and a list of points is never empty.
+
 ```yaml
 status: published
 
 explanations:            # one section per language
   en:
-    rule: >              # two or three sentences; may mark terms (see "Terms and the glossary")
-      A regular verb keeps its stem. With *ich* the ending is *-e*.
+    rule: >              # the main point, in a short paragraph; rule and points may mark terms (see "Terms and the glossary")
+      A regular verb keeps its stem and takes the ending of its person.
+    points:              # optional: the details, one idea each, in order
+      - With *ich* the ending is *-e*.
+      - With *du* the ending is *-st*.
   fa:
     rule: >
       …
+    points:              # may have another number of points than the English
+      - …
   de:
-    rule: >              # simple German, about A2 level
+    rule: >              # simple German, about A2 level; points are optional here too
       …
 
 diagrams:                # optional; see "Diagrams"
@@ -506,8 +521,8 @@ questions:
 Nothing extra is written for them; the content pipeline builds both from the
 sections above.
 
-- Search finds a published node by its title, its rule, the caption of each
-  diagram, the rows of its table,
+- Search finds a published node by its title, its rule (the main point and
+  its points, as one passage), the caption of each diagram, the rows of its table,
   its examples with their translations, and the right half and the reason of
   each common mistake. A marked term is found by what the page shows for it,
   its name or the text of its mark; the glossary's explanations are not
@@ -1188,7 +1203,7 @@ A key that the schema does not know is an error, so a misspelt key is caught.
   that answers two items; a `who-says` answer that is no speaker of its part;
   two texts or two items of one part with the same id.
 - A term mark whose id is not in `glossary.yaml`. A term mark in simple
-  German, and a mark outside the texts that may hold one (a rule, the reason
+  German, and a mark outside the texts that may hold one (a rule and its points, the reason
   of a mistake, the explanation of a question, an exam part's explanations),
   where it would be shown as written.
 - A glossary entry without its name or explanation in English or Persian,

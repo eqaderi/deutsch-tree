@@ -468,8 +468,11 @@ The rules are in the learning engine, like every rule. The tree
 - The fixture content has three levels of grammar: A1 with two published
   topics (`grammar-001`, and `grammar-010` with typed questions, whose rule
   and mistake mark the two terms of the fixture glossary,
-  `tests/fixtures/content/glossary.yaml`) and one "coming soon", A2 with three published topics (`grammar-101` to
-  `grammar-103`) and B1 with no published grammar. B1 also holds the
+  `tests/fixtures/content/glossary.yaml`) and one
+  "coming soon", A2 with three published topics (`grammar-101` to
+  `grammar-103`; `grammar-102` writes its rule as a main point plus points,
+  three in English, two in Persian and none in simple German) and B1 with
+  no published grammar. B1 also holds the
   published writing and speaking parts `exam-schreiben-1` and
   `exam-sprechen-1`. A fourth level, B2, holds the published phrases node
   `phrases-greeting` and the "coming soon" exam part `exam-schreiben-3`; its
