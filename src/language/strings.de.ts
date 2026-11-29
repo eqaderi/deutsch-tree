@@ -69,6 +69,7 @@ export const de: Strings = {
   allTopics: 'Alle Themen',
   rule: 'Regel',
   termMeaning: (term) => `Was ${term} bedeutet`,
+  termMeaningShown: (shown, term) => `${shown}: was ${term} bedeutet`,
   table: 'Tabelle',
   diagram: 'Bild',
   pattern: 'Satzmuster',

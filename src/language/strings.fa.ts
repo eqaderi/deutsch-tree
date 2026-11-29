@@ -72,6 +72,7 @@ export const fa: Strings = {
   allTopics: 'همهٔ موضوع‌ها',
   rule: 'قاعده',
   termMeaning: (term) => `معنی ${term}`,
+  termMeaningShown: (shown, term) => `${shown}: معنی ${term}`,
   table: 'جدول',
   diagram: 'نمودار',
   pattern: 'الگوی جمله',

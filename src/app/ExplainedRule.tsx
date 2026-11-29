@@ -93,8 +93,9 @@ export function ExplainedRule({ rule, points }: { rule: RichTextParts; points?: 
 
 /**
  * The first mention of a term: it shows as the text shows it, and opens or
- * closes the term's explanation. It is named by the term's name, also where
- * the text shows another form of it.
+ * closes the term's explanation. It is named by the term's name; where the
+ * text shows another form of it, the name starts with that form, so that the
+ * name holds what the button shows.
  */
 function TermButton({
   term,
@@ -112,13 +113,14 @@ function TermButton({
   // The pipeline lets no mark through without its entry; without one, the mark is plain text.
   if (!entry) return <RichText parts={term.text ?? [term.term]} />
   const shown = term.text ?? entry.name
+  const [shownText, name] = [plainText(shown), plainText(entry.name)]
   return (
     <button
       type="button"
       className="term"
       aria-expanded={open}
       aria-controls={controls}
-      aria-label={strings.termMeaning(plainText(entry.name))}
+      aria-label={shownText === name ? strings.termMeaning(name) : strings.termMeaningShown(shownText, name)}
       onClick={onToggle}
     >
       <RichText parts={shown} />

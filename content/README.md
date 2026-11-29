@@ -326,8 +326,9 @@ instead of the name, and may mark German in asterisks:
 quotes, or YAML misreads the brackets: `fa: "[[plural|جمعِ]] *der Apfel* …"`.
 
 A mark is allowed in the English and Persian texts that explain: the rule of
-a grammar node and its points, the reason of a mistake, the explanation of a question, and
-the task, scoring and approach of an exam-part node. It is not allowed in
+a grammar node and its points, the reason of a mistake, the explanation of a
+question or of a practice item, and the task, scoring and approach of an
+exam-part node. It is not allowed in
 simple German or anywhere else, such as a title or the translation of an
 example. The page shows the term as plain text in the sentence. The bundle
 keeps the mark as a reference, with `glossary/<language>.json` beside it
@@ -1209,8 +1210,9 @@ warning:
 
 - **Warning, for now:** a paragraph or point of more than three sentences in
   English or Persian: a rule's main point, a point, the reason of a mistake,
-  the explanation of a question or of a practice item, and an exam-part
-  node's task, scoring and approach steps. A sentence ends at `.`, `!`, `?`
+  the explanation of a question or of a practice item, an exam-part node's
+  task, scoring and approach steps, and the explanation of a term in
+  `glossary.yaml`. A sentence ends at `.`, `!`, `?`
   or `؟` before a space or the end of the text; German in asterisks is not
   counted, and neither are the dots of "e.g." and "i.e.". The simple German
   is not checked yet. Texts not yet rewritten in the new style give this
@@ -1317,7 +1319,7 @@ The errors:
   two texts or two items of one part with the same id.
 - A term mark whose id is not in `glossary.yaml`. A term mark in simple
   German, and a mark outside the texts that may hold one (a rule and its points, the reason
-  of a mistake, the explanation of a question, an exam part's explanations),
+  of a mistake, the explanation of a question or of a practice item, an exam part's explanations),
   where it would be shown as written.
 - A glossary entry without its name or explanation in English or Persian,
   with a German one, with an id that another entry has, or that marks a term.

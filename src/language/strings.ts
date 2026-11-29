@@ -81,8 +81,14 @@ export const en = {
 
   allTopics: 'All topics',
   rule: 'Rule',
-  /** The button of a term in the rule, which opens its explanation below; `term` is the term as the text shows it. */
+  /** The button of a term in the rule, which opens its explanation below; `term` is the term's name in the glossary. */
   termMeaning: (term: string) => `What ${term} means`,
+  /**
+   * The same button where the text shows the term in another form (`shown`,
+   * such as "plurals" for the term "plural"). The name starts with what the
+   * button shows, so that a learner who says it out loud finds it.
+   */
+  termMeaningShown: (shown: string, term: string) => `${shown}: what ${term} means`,
   table: 'Table',
   diagram: 'Diagram',
   /** The panel of a grammar page that shows the shape of a sentence as a row of slots. */
