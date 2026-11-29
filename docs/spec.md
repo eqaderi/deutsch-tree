@@ -55,7 +55,7 @@ The site is public and free to visit, and works on phones. Progress is saved in 
 ### Learning a grammar topic
 
 11. As a learner, I want every grammar page to follow the same order (rule, table or diagram, examples, common mistakes, test), so that I always know where to look.
-12. As a learner, I want the rule stated in two or three sentences, so that I get the point before the details.
+12. As a learner, I want the main point first, then the details in short points, so that I get the point before the details.
 13. As a learner, I want diagrams for word order, cases and prepositions, so that I can see a structure I would struggle to picture from text.
 14. As a learner, I want a list of common mistakes for each topic, so that I can avoid the errors learners usually make.
 15. As a learner, I want recognise-only topics clearly labelled, so that I do not waste effort trying to produce forms the exam only expects me to understand.
