@@ -1,6 +1,6 @@
 import type { NodeFile } from '../../content-model/index.ts'
 import { TERM_MARK } from '../../content-model/term-marks.ts'
-import { type ContentCheck, problemIn } from './check.ts'
+import { type ContentCheck, type ContentProblem, GLOSSARY_FILE, problemIn } from './check.ts'
 
 /**
  * No paragraph or point of an explanation is longer than three sentences
@@ -13,29 +13,40 @@ import { type ContentCheck, problemIn } from './check.ts'
  *
  * It looks at the explanations (a grammar rule and its points; an exam
  * part's task, scoring and approach steps), the reason of each mistake, and
- * the explanation of each question and practice item, in English and
- * Persian. The simple German is left as it is until it gets its own pass.
+ * the explanation of each question and practice item, and the explanation
+ * of each glossary term, in English and Persian. The simple German is left as
+ * it is until it gets its own pass.
  */
 const SEVERITY: 'error' | 'warning' = 'warning'
 
 /** The most sentences in one paragraph or point. */
 const MOST_SENTENCES = 3
 
-export const paragraphsAreShort: ContentCheck = ({ nodes }) =>
-  nodes.flatMap((checked) =>
+export const paragraphsAreShort: ContentCheck = ({ nodes, glossary }) => [
+  ...nodes.flatMap((checked) =>
     paragraphsOf(checked.node).flatMap(({ where, text, question }) => {
-      const sentences = sentenceCount(text)
-      if (sentences <= MOST_SENTENCES) return []
-      return [
-        problemIn(checked, {
-          severity: SEVERITY,
-          ...(question ? { question } : {}),
-          where,
-          message: `${sentences} sentences in one paragraph; a paragraph or point has at most ${MOST_SENTENCES}. Keep the main point short and put the details in points of their own`,
-        }),
-      ]
+      const message = tooLong(text)
+      return message
+        ? [problemIn(checked, { severity: SEVERITY, ...(question ? { question } : {}), where, message })]
+        : []
     }),
-  )
+  ),
+  ...(glossary ?? []).flatMap((entry, index) =>
+    LANGUAGES.flatMap((language): ContentProblem[] => {
+      const message = tooLong(entry.explanation[language])
+      return message
+        ? [{ severity: SEVERITY, file: GLOSSARY_FILE, where: `[${index}].explanation.${language}`, message }]
+        : []
+    }),
+  ),
+]
+
+/** What is wrong with a paragraph that is too long, or undefined. */
+function tooLong(text: string): string | undefined {
+  const sentences = sentenceCount(text)
+  if (sentences <= MOST_SENTENCES) return undefined
+  return `${sentences} sentences in one paragraph; a paragraph or point has at most ${MOST_SENTENCES}. Keep the main point short and put the details in points of their own`
+}
 
 /** The languages whose explanations are written in the short style. */
 const LANGUAGES = ['en', 'fa'] as const

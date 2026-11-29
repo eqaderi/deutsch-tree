@@ -6,6 +6,7 @@ import {
   changeReviewedNode,
   EXAM_PART,
   fixtureContentWith,
+  GLOSSARY,
   type LooseNode,
   PUBLISHED,
 } from './fixture.ts'
@@ -172,6 +173,33 @@ test.each(everyText)('%s of four sentences is a warning', async (_, file, change
   expect(report.errors).toEqual([])
   expect(report.warnings).toEqual([
     expect.objectContaining({ severity: 'warning', file, ...place, message: expect.stringContaining('4 sentences') }),
+  ])
+})
+
+test('a glossary explanation of four sentences is a warning, in English and in Persian', async () => {
+  const content = await fixtureContentWith({
+    [GLOSSARY]: (text) =>
+      text
+        .replace('The form of a noun for more than one thing.', FOUR_SENTENCES)
+        .replace('حرفی مثل *a*، *o* یا *u* که خودش صدا دارد.', FOUR_PERSIAN_SENTENCES),
+  })
+
+  const { report } = await compileContent(content)
+
+  expect(report.errors).toEqual([])
+  expect(report.warnings).toEqual([
+    {
+      severity: 'warning',
+      file: GLOSSARY,
+      where: '[0].explanation.en',
+      message: expect.stringContaining('4 sentences'),
+    },
+    {
+      severity: 'warning',
+      file: GLOSSARY,
+      where: '[2].explanation.fa',
+      message: expect.stringContaining('4 sentences'),
+    },
   ])
 })
 
