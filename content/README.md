@@ -597,13 +597,13 @@ patterns:                        # one or more; each is one shape of the sentenc
         label: { en: subject, fa: فاعل, de: Subjekt }
         role: subject
       - de: haben/sein
-        label: { en: "*haben* or *sein*", fa: "*haben* یا *sein*", de: haben oder sein }
+        label: { en: "conjugated verb (*haben* or *sein*)", fa: "فعل صرف‌شده (*haben* یا *sein*)", de: konjugiertes Verb (haben oder sein) }
         role: verb
       - de: …
         label: { en: the rest, fa: بقیهٔ جمله, de: der Rest }
         role: other
       - de: Partizip II
-        label: { en: "*Partizip II*", fa: "*Partizip II*", de: Partizip II }
+        label: { en: "main verb, as *Partizip II*", fa: "فعل اصلی، به شکل صفت مفعولی", de: Hauptverb im Partizip II }
         role: verb-end
 ```
 
@@ -614,9 +614,16 @@ patterns:                        # one or more; each is one shape of the sentenc
   example, a form (*haben/sein*), a name for what goes there (*Partizip II*),
   or `…` for the rest of the sentence. Keep a slot short; a pattern of three
   to six slots reads at a glance.
-- **The label** says what the slot is, in all three languages. It is
-  learner-language text: German in it goes in asterisks, and its Persian is
-  held to the Persian checks like any other Persian text.
+- **The label** says the slot's job in the sentence, in the reader's
+  language, and every slot of a pattern has the same kind of label: «فاعل»,
+  «فعل صرف‌شده», «بقیهٔ جمله», «فعل اصلی، به شکل صفت مفعولی». Never a bare
+  German word: the German is already in the slot, so a label such as
+  "*haben*" tells the reader nothing new. German may stand in a label only
+  beside the job, in brackets: «فعل صرف‌شده (*haben* یا *sein*)». A term in
+  a label is the Persian grammar name, or the German name with it
+  (labels hold no term marks). The label is learner-language text: German
+  in it goes in asterisks, and its Persian is held to the Persian checks like
+  any other Persian text.
 - **The role** gives the slot its colour, the same on every node:
   `subject`, `verb`, `verb-end` (the second part of the verb, at the end of
   the sentence: the *Satzklammer*), `object` and `other` (everything else,
