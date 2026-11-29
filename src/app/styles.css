@@ -50,6 +50,14 @@
   --reading-width: 720px;
   --wide-width: 1120px;
   --touch: 44px;
+
+  /* The rule of a grammar node: its main point is a lead, slightly larger than body text,
+     and its points are spaced apart, each with a small, quiet marker. */
+  --lead-size: 18px;
+  --lead-line-height: 1.55;
+  --point-gap: 10px;
+  --point-indent: 22px;
+  --point-marker: var(--track);
 }
 
 *,
@@ -989,8 +997,20 @@ main.wrap {
 }
 
 .rule {
-  font-size: 18px;
-  line-height: 1.55;
+  font-size: var(--lead-size);
+  line-height: var(--lead-line-height);
+}
+
+/* The points of a rule, after its lead: one idea each, with clear space between them. */
+.rule-points {
+  display: grid;
+  gap: var(--point-gap);
+  margin: var(--point-gap) 0 0;
+  padding-inline-start: var(--point-indent);
+}
+
+.rule-points li::marker {
+  color: var(--point-marker);
 }
 
 .table-scroll {

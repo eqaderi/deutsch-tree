@@ -201,12 +201,23 @@ function BuildsOn({ node }: { node: NodeSummary }) {
 
 function GrammarSections({ content }: { content: GrammarContent }) {
   const { language, strings } = useLanguage()
+  const { rule, points } = content.explanations[language]
   return (
     <>
       <Panel id="section-rule" heading={strings.rule}>
+        {/* The main point, as a lead; then the details, one point each. */}
         <p className="rule">
-          <RichText parts={content.explanations[language].rule} />
+          <RichText parts={rule} />
         </p>
+        {points && (
+          <ul className="rule-points">
+            {points.map((point, index) => (
+              <li key={index}>
+                <RichText parts={point} />
+              </li>
+            ))}
+          </ul>
+        )}
       </Panel>
 
       {content.table && (
