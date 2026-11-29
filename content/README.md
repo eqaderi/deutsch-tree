@@ -414,18 +414,33 @@ bei dem Arzt, beim, bei dem]`). Never `(bei + der) Arzt`: reviewers read the
 article joined to the preposition as the article in the case already, here
 a Dativ *der*.
 
+The rule is written as a **main point plus points**. `rule` is the main
+point: a short paragraph that gives the idea before the details, which the
+page shows as a lead, slightly larger than the text under it. `points` is an
+optional list of short points, in order, one idea each; the page shows them
+as a list under the lead. The English and the Persian are written apart, so
+they may have different numbers of points. The simple German may keep its
+`rule` alone, with no points. A rule written the old way, as one paragraph
+with no points, still passes. Points belong to the rule of a grammar node: an
+exam-part node writes none, and a list of points is never empty.
+
 ```yaml
 status: published
 
 explanations:            # one section per language
   en:
-    rule: >              # two or three sentences
-      A regular verb keeps its stem. With *ich* the ending is *-e*.
+    rule: >              # the main point, in a short paragraph
+      A regular verb keeps its stem and takes the ending of its person.
+    points:              # optional: the details, one idea each, in order
+      - With *ich* the ending is *-e*.
+      - With *du* the ending is *-st*.
   fa:
     rule: >
       …
+    points:              # may have another number of points than the English
+      - …
   de:
-    rule: >              # simple German, about A2 level
+    rule: >              # simple German, about A2 level; points are optional here too
       …
 
 diagrams:                # optional; see "Diagrams"
@@ -465,8 +480,8 @@ questions:
 Nothing extra is written for them; the content pipeline builds both from the
 sections above.
 
-- Search finds a published node by its title, its rule, the caption of each
-  diagram, the rows of its table,
+- Search finds a published node by its title, its rule (the main point and
+  its points, as one passage), the caption of each diagram, the rows of its table,
   its examples with their translations, and the right half and the reason of
   each common mistake. A phrases node is
   found by its purpose, each phrase with its meaning, and each example with
