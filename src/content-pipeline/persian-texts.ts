@@ -92,10 +92,11 @@ export function unmarkedGerman(text: string): string | undefined {
   return `German outside asterisks: "${german}". A Persian page shows it in the wrong order; write *${german}*`
 }
 
-/** The Persian texts of the glossary: each term's name and explanation, with its place in glossary.yaml. */
+/** The Persian texts of the glossary: each term's name, equivalent and explanation, with its place in glossary.yaml. */
 export function persianTextsOfGlossary(glossary: readonly GlossaryEntry[]): PersianText[] {
   return glossary.flatMap((entry, index) => [
     { where: `[${index}].name.fa`, text: entry.name.fa },
+    ...(entry.equivalent?.fa === undefined ? [] : [{ where: `[${index}].equivalent.fa`, text: entry.equivalent.fa }]),
     { where: `[${index}].explanation.fa`, text: entry.explanation.fa },
   ])
 }

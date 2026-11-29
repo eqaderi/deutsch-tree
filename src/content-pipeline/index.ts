@@ -29,6 +29,7 @@ import {
   GLOSSARY_LANGUAGES,
   type Glossary,
   type GlossaryEntry,
+  type GlossaryTerm,
   type GrammarContent,
   glossaryFileSchema,
   type ItemTask,
@@ -346,7 +347,17 @@ function compiledGlossary(entries: readonly GlossaryEntry[], nodes: readonly Nod
     if (!written) return {}
     const of = language as (typeof GLOSSARY_LANGUAGES)[number]
     return Object.fromEntries(
-      used.map((entry) => [entry.id, { name: richText(entry.name[of]), explanation: richText(entry.explanation[of]) }]),
+      used.map((entry): [string, GlossaryTerm] => {
+        const equivalent = entry.equivalent?.[of]
+        return [
+          entry.id,
+          {
+            name: richText(entry.name[of]),
+            ...(equivalent === undefined ? {} : { equivalent: richText(equivalent) }),
+            explanation: richText(entry.explanation[of]),
+          },
+        ]
+      }),
     )
   })
 }

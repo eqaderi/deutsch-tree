@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import type { RichText as RichTextParts, TermPart } from '../content-model/index.ts'
+import type { GermanMarkedText, GlossaryTerm, RichText as RichTextParts, TermPart } from '../content-model/index.ts'
 import { matchPart } from '../content-model/rich-text.ts'
 import { useLanguage } from '../language/index.tsx'
 import { plainText, RichText } from './German.tsx'
@@ -92,10 +92,21 @@ export function ExplainedRule({ rule, points }: { rule: RichTextParts; points?: 
 }
 
 /**
- * The first mention of a term: it shows as the text shows it, and opens or
- * closes the term's explanation. It is named by the term's name; where the
- * text shows another form of it, the name starts with that form, so that the
- * name holds what the button shows.
+ * A term as its first mention and its explanation show it: `shown` (its name,
+ * or the form the text gives it), then its equivalent in the reader's
+ * language in parentheses, where the glossary has one: «*Perfekt* (گذشتهٔ
+ * نقلی)». The parentheses take the direction of the page, so they read
+ * right in Persian with German inside.
+ */
+function withEquivalent(shown: GermanMarkedText, entry: GlossaryTerm): GermanMarkedText {
+  return entry.equivalent ? [...shown, ' (', ...entry.equivalent, ')'] : shown
+}
+
+/**
+ * The first mention of a term: it shows as the text shows it, followed by
+ * the term's equivalent, and opens or closes the term's explanation. It is
+ * named by the term's name; where it shows more than the name, the name
+ * starts with what it shows, so that the name holds what the button shows.
  */
 function TermButton({
   term,
@@ -112,7 +123,7 @@ function TermButton({
   const entry = useGlossaryEntry(term.term)
   // The pipeline lets no mark through without its entry; without one, the mark is plain text.
   if (!entry) return <RichText parts={term.text ?? [term.term]} />
-  const shown = term.text ?? entry.name
+  const shown = withEquivalent(term.text ?? entry.name, entry)
   const [shownText, name] = [plainText(shown), plainText(entry.name)]
   return (
     <button
@@ -128,14 +139,17 @@ function TermButton({
   )
 }
 
-/** A term's explanation from the glossary, in the page. It stays hidden until its term is opened. */
+/**
+ * A term's explanation from the glossary, in the page, starting with the
+ * term's name and its equivalent. It stays hidden until its term is opened.
+ */
 function TermExplanation({ id, term, open }: { id: string; term: string; open: boolean }) {
   const entry = useGlossaryEntry(term)
   if (!entry) return null
   return (
     <div id={id} className="term-explanation" hidden={!open}>
       <dfn>
-        <RichText parts={entry.name} />
+        <RichText parts={withEquivalent(entry.name, entry)} />
       </dfn>
       <p>
         <RichText parts={entry.explanation} />
