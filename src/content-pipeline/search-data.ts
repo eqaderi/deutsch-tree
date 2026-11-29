@@ -65,8 +65,10 @@ function passagesOf(node: CompiledNode, language: Language): RichText[] {
       ]),
     ]
   }
+  const { rule, points = [] } = content.explanations[language]
   return [
-    content.explanations[language].rule,
+    // The points are part of the rule: one passage, so a result shows the rule whole.
+    joined([...rule, ...points.flatMap((point) => [' ', ...point])]),
     // What a diagram shows is said in its caption; the drawing itself is not searched.
     ...(content.diagrams ?? []).map((diagram) => diagram.caption[language]),
     ...(content.table?.rows ?? []).map((row): RichText => [{ de: row.join(CELL) }]),
