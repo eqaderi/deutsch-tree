@@ -1,3 +1,4 @@
+import type { Locator } from '@playwright/test'
 import { readsLeftToRight } from './direction.ts'
 import { expect, test } from './test.ts'
 
@@ -65,7 +66,7 @@ test('a marked term shows as its glossary name, or as the text its mark gives, i
 
   await page.getByRole('button', { name: 'فارسی' }).click()
 
-  await expect(rule).toContainText('بسیاری از جمع‌ها Umlaut می‌گیرند')
+  await expect(rule).toContainText('بسیاری از جمع‌ها Umlaut (دو نقطه) می‌گیرند')
   // The Persian name of the term is German, and reads as German.
   await expect(rule.locator('[lang="de"]').filter({ hasText: 'Umlaut' })).toBeVisible()
   await expect(mistake).toContainText('جمعِ der Apfel Umlaut می‌گیرد.')
@@ -167,7 +168,7 @@ test('the first mention of a term in the rule opens its explanation right after 
   await page.getByRole('button', { name: 'فارسی' }).click()
 
   const persianRule = page.getByRole('region', { name: 'قاعده' })
-  await expect(persianRule.getByRole('button')).toHaveText(['جمع‌ها', 'Umlaut', 'حرف صدادار'])
+  await expect(persianRule.getByRole('button')).toHaveText(['جمع‌ها', 'Umlaut (دو نقطه)', 'حرف صدادار'])
   await expect(persianRule.getByRole('button', { name: 'جمع‌ها: معنی جمع', exact: true })).toHaveText('جمع‌ها')
   const persianUmlaut = persianRule.getByRole('button', { name: /معنی.*Umlaut/ })
   const persianExplanation = persianRule.getByText('دو نقطه روی a، o یا u. این دو نقطه صدا را عوض می‌کنند.')
@@ -206,4 +207,51 @@ test('a term opens and closes from the keyboard, and its button says whether it 
 
   await expect(plural).toHaveAttribute('aria-expanded', 'false')
   await expect(explanation).toBeHidden()
+})
+
+/** Where each text starts on the screen, from the left: the first place the element shows it. */
+async function leftsOf(element: Locator, texts: string[]): Promise<number[]> {
+  return element.evaluate((root, wanted) => {
+    const nodes: Text[] = []
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node as Text)
+    return wanted.map((text) => {
+      const node = nodes.find((one) => one.data.includes(text))
+      if (!node) throw new Error(`"${text}" is not in the element`)
+      const range = document.createRange()
+      range.setStart(node, node.data.indexOf(text))
+      range.setEnd(node, node.data.indexOf(text) + text.length)
+      return range.getBoundingClientRect().left
+    })
+  }, texts)
+}
+
+// In the fixture, the glossary gives umlaut a Persian equivalent, «دو نقطه», and no English one.
+test('the first mention of a term in the rule gives its equivalent in the reader’s language, and its explanation starts with both', async ({
+  page,
+}) => {
+  await page.goto('./#/node/grammar-010')
+  const rule = page.getByRole('region', { name: 'Rule' })
+  // Without an equivalent in English, the term is its name alone.
+  await expect(rule.getByRole('button', { name: 'What umlaut means' })).toHaveText('umlaut')
+
+  await page.getByRole('button', { name: 'فارسی' }).click()
+
+  const persianRule = page.getByRole('region', { name: 'قاعده' })
+  // The name holds what the button shows (the German in it is kept left to right).
+  const umlaut = persianRule.getByRole('button', { name: /Umlaut.* \(دو نقطه\): معنی .*Umlaut/ })
+  await expect(umlaut).toHaveText('Umlaut (دو نقطه)')
+  // A later mention is the name only.
+  await expect(persianRule.getByRole('listitem').first()).toContainText('Umlaut فقط روی حرف صدادار می‌آید')
+
+  // Right to left, the German name comes first, on the right, then the equivalent in its parentheses.
+  const [name, opening, equivalent, closing] = await leftsOf(umlaut, ['Umlaut', '(', 'دو نقطه', ')'])
+  expect(name).toBeGreaterThan(opening ?? 0)
+  expect(opening).toBeGreaterThan(equivalent ?? 0)
+  expect(equivalent).toBeGreaterThan(closing ?? 0)
+
+  await umlaut.click()
+
+  const explanation = persianRule.locator('.term-explanation').filter({ hasText: 'این دو نقطه صدا را عوض می‌کنند.' })
+  await expect(explanation.locator('dfn')).toHaveText('Umlaut (دو نقطه)')
 })
