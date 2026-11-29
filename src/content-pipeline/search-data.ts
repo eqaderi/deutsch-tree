@@ -17,6 +17,7 @@ import {
   type CompiledNode,
   type Example,
   type ExamTask,
+  type Glossary,
   LANGUAGES,
   type Language,
   type Localised,
@@ -24,6 +25,7 @@ import {
   type SearchData,
   type VocabularyWord,
 } from '../content-model/index.ts'
+import { withTermNames } from '../content-model/rich-text.ts'
 import { hasExamTask, hasPool, isPhrases, isVocabulary } from '../content-model/scoring.ts'
 
 /** Stands between a piece of German and what the learner's language says about it. */
@@ -32,13 +34,20 @@ const THEN = ' – '
 /** Stands between the cells of a table row. */
 const CELL = ' · '
 
-export function searchData(nodes: CompiledNode[]): Localised<SearchData> {
+/**
+ * A marked term is searched by what the page shows for it: its visible text,
+ * or its name in `glossary`. The glossary's explanations are not searched.
+ */
+export function searchData(nodes: CompiledNode[], glossary: Localised<Glossary>): Localised<SearchData> {
   return Object.fromEntries(
     LANGUAGES.map((language) => [
       language,
       {
         entries: nodes
-          .map((node) => ({ node: node.id, passages: passagesOf(node, language) }))
+          .map((node) => ({
+            node: node.id,
+            passages: passagesOf(node, language).map((passage) => joined(withTermNames(passage, glossary[language]))),
+          }))
           .filter((entry) => entry.passages.length > 0),
       },
     ]),

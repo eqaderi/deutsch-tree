@@ -13,6 +13,7 @@ import { type Spoken, voiceSchema } from './audio.ts'
 import { type DiagramPart, readDrawing } from './diagram.ts'
 import { WORD_CLASSES, type WordClass } from './scope-list.ts'
 import { ASSISTANT_GRADED_MODULES, type AssistantGradedModule, isAssistantGraded } from './scoring.ts'
+import { termMarksIn } from './term-marks.ts'
 
 export const LANGUAGES = ['en', 'fa', 'de'] as const
 export type Language = (typeof LANGUAGES)[number]
@@ -1283,6 +1284,49 @@ export const chaptersFileSchema = z.array(chapter).superRefine((chapters, ctx) =
 export type ChapterEntry = z.infer<typeof chapter>
 
 // ---------------------------------------------------------------------------
+// Glossary schema (source): glossary.yaml
+// ---------------------------------------------------------------------------
+
+/** The glossary's languages. Simple German has no entries yet, so a mark is not allowed in it. */
+export const GLOSSARY_LANGUAGES = ['en', 'fa'] as const
+
+const termText = z.strictObject({ en: textIn('en'), fa: textIn('fa') })
+
+/**
+ * A grammar term that texts mark with `[[id]]` (term-marks.ts): its name and
+ * a plain explanation, in English and in Persian. German inside them goes in
+ * *asterisks*, as everywhere.
+ */
+const glossaryEntry = z.strictObject({
+  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be lower-case words joined by hyphens, like "partizip-2"'),
+  name: termText,
+  explanation: termText,
+})
+
+export const glossaryFileSchema = z.array(glossaryEntry).superRefine((entries, ctx) => {
+  const seen = new Set<string>()
+  entries.forEach((entry, index) => {
+    if (seen.has(entry.id)) {
+      ctx.addIssue({ code: 'custom', path: [index, 'id'], message: `duplicated term id: "${entry.id}"` })
+    }
+    seen.add(entry.id)
+    for (const field of ['name', 'explanation'] as const) {
+      for (const language of GLOSSARY_LANGUAGES) {
+        if (termMarksIn(entry[field][language]).length > 0) {
+          ctx.addIssue({
+            code: 'custom',
+            path: [index, field, language],
+            message: 'a glossary entry cannot mark a term: write the name of the other term in words',
+          })
+        }
+      }
+    }
+  })
+})
+
+export type GlossaryEntry = z.infer<typeof glossaryEntry>
+
+// ---------------------------------------------------------------------------
 // Original mock exams (source): mock-exams/<id>.yaml
 // ---------------------------------------------------------------------------
 
@@ -1429,8 +1473,38 @@ export type OfficialMockExamEntry = z.infer<typeof officialMockExam>
 // Compiled bundle (what the app loads)
 // ---------------------------------------------------------------------------
 
-/** Learner-language text, split so that German parts can be rendered as German. */
-export type RichText = Array<string | { de: string }>
+/** Learner-language text with its German parts marked, and nothing else: a term's name, or what a term mark shows. */
+export type GermanMarkedText = Array<string | { de: string }>
+
+/**
+ * A term of the glossary, marked in a text (`[[id]]` or `[[id|text]]`). It
+ * stays a reference: the app shows `text` when the mark has one, and
+ * otherwise the term's name from the glossary in the language of the page.
+ */
+export interface TermPart {
+  term: string
+  text?: GermanMarkedText
+}
+
+/**
+ * Learner-language text, split so that German parts can be rendered as
+ * German. Only the texts that may mark a term hold term parts: a rule, its
+ * points, the reason of a mistake, the explanation of a question and an
+ * exam part's explanations.
+ */
+export type RichText = Array<string | { de: string } | TermPart>
+
+/** One term of the glossary in one language, as the app shows it. */
+export interface GlossaryTerm {
+  name: GermanMarkedText
+  explanation: GermanMarkedText
+}
+
+/**
+ * `glossary/<language>.json`: the glossary terms that published nodes mark,
+ * by id. Simple German marks no term yet, so its glossary is empty.
+ */
+export type Glossary = Record<string, GlossaryTerm>
 
 /** What the tree needs to know about a node. */
 export interface NodeSummary {
@@ -2037,4 +2111,6 @@ export interface ContentBundle {
   overview: GrammarOverview
   /** Each level's checkpoint data, by level. */
   checkpoints: Record<string, CheckpointPool[]>
+  /** The glossary terms that published nodes mark, in each language. */
+  glossary: Localised<Glossary>
 }

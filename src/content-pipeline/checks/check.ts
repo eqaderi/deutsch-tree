@@ -3,10 +3,13 @@
  * cannot state: it needs the other nodes, other files, or a number of the
  * project. How to add one: content/README.md, "Adding a check".
  */
-import type { ChapterEntry, NodeFile } from '../../content-model/index.ts'
+import type { ChapterEntry, GlossaryEntry, NodeFile } from '../../content-model/index.ts'
 
 /** The chapter list, beside the `nodes` folder. */
 export const CHAPTERS_FILE = 'chapters.yaml'
+
+/** The glossary of the terms that texts mark, beside the `nodes` folder. Content without one marks no term. */
+export const GLOSSARY_FILE = 'glossary.yaml'
 
 /** One thing a maintainer has to fix. */
 export interface ContentProblem {
@@ -37,6 +40,8 @@ export interface ContentUnderCheck {
   ids: ReadonlySet<string>
   /** The chapter list, in curriculum order. Null when chapters.yaml is unusable; the pipeline reports that itself. */
   chapters: readonly ChapterEntry[] | null
+  /** The glossary, in file order: empty when there is no glossary.yaml, and null when it is unusable (the pipeline reports that itself). */
+  glossary: readonly GlossaryEntry[] | null
 }
 
 /** Returns one problem per thing to fix; an empty list when the content passes. */

@@ -17,6 +17,10 @@ export const EXAM_PART = 'nodes/exam-part/exam-lesen-1.yaml'
 /** The fixture's published listening part: Hören, Teil 3, with two conversations in two voices. */
 export const LISTENING_PART = 'nodes/exam-part/exam-hoeren-3.yaml'
 
+/** The fixture's glossary, and the published node that marks its terms (in its rule and the reason of its mistake). */
+export const GLOSSARY = 'glossary.yaml'
+export const MARKS_TERMS = 'nodes/grammar/grammar-010.yaml'
+
 /** The fixture's published vocabulary node. */
 export const VOCABULARY = 'nodes/vocabulary/vocabulary-fixture-home.yaml'
 /** The fixture's published writing node and speaking node: exam parts that an AI assistant grades. */
