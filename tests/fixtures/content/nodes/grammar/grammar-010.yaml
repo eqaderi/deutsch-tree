@@ -19,10 +19,17 @@ explanations:
     rule: >
       A fixture word may hold *ä*, *ö*, *ü* or *ß*. Many [[plural|plurals]] take
       an [[umlaut]]: *der Apfel*, *die Äpfel*.
+    # The second mention of a term in the rule panel is plain text; only its first opens the explanation.
+    points:
+      - "An [[umlaut]] stands only over a [[vowel]]: *a*, *o* or *u*."
+      - "*ß* is no [[vowel]]. It stands for a sharp *s*."
   fa:
     rule: >
       واژهٔ آزمایشی می‌تواند *ä*، *ö*، *ü* یا *ß* داشته باشد. بسیاری از
       [[plural|جمع‌ها]] [[umlaut]] می‌گیرند: *der Apfel*، *die Äpfel*.
+    points:
+      - "[[umlaut]] فقط روی [[vowel]] می‌آید: *a*، *o* یا *u*."
+      - "*ß* [[vowel]] نیست و مثل یک *s* تیز خوانده می‌شود."
   de:
     rule: >
       Ein Test-Wort kann *ä*, *ö*, *ü* oder *ß* haben. Viele Pluralformen

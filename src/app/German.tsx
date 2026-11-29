@@ -30,11 +30,22 @@ export function plainText(parts: RichTextParts): string {
     .join('')
 }
 
-/** Learner-language text with its German parts marked as German, and each marked term by its name. */
-export function RichText({ parts }: { parts: RichTextParts }) {
+/**
+ * Learner-language text with its German parts marked as German, and each
+ * marked term by its name. `termAt` may show a term part (by its index in
+ * `parts`) some other way, as the rule panel does with the first mention of a
+ * term; where it gives nothing, the term is its name.
+ */
+export function RichText({
+  parts,
+  termAt,
+}: {
+  parts: RichTextParts
+  termAt?: (term: TermPart, index: number) => ReactNode
+}) {
   return parts.map((part, index) => {
     if (typeof part === 'string') return part
-    if ('term' in part) return <TermName key={index} term={part} />
+    if ('term' in part) return termAt?.(part, index) ?? <TermName key={index} term={part} />
     return <German key={index}>{part.de}</German>
   })
 }

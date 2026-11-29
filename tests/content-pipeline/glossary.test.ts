@@ -48,6 +48,18 @@ test('a term mark stays a reference to the glossary, also with a visible text, a
         '. They change the sound.',
       ],
     },
+    vowel: {
+      name: ['vowel'],
+      explanation: [
+        'A letter that is a sound of its own, such as ',
+        { de: 'a' },
+        ', ',
+        { de: 'o' },
+        ' or ',
+        { de: 'u' },
+        '.',
+      ],
+    },
   })
   expect(bundle?.glossary.fa.umlaut?.name).toEqual([{ de: 'Umlaut' }])
   // There are no German entries yet: a mark is never allowed in simple German.
@@ -138,7 +150,7 @@ test('two glossary entries with one id are rejected', async () => {
 
   const { report } = await compileContent(content)
 
-  expect(report.errors).toEqual([{ file: GLOSSARY, where: '[2].id', message: 'duplicated term id: "plural"' }])
+  expect(report.errors).toEqual([{ file: GLOSSARY, where: '[3].id', message: 'duplicated term id: "plural"' }])
 })
 
 test('a point of a rule may mark a term too, and search finds the point by the term name', async () => {

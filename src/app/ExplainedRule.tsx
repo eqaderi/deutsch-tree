@@ -1,0 +1,138 @@
+import { use, useId, useState } from 'react'
+import type { RichText as RichTextParts, TermPart } from '../content-model/index.ts'
+import { useLanguage } from '../language/index.tsx'
+import { loadGlossary } from './content.ts'
+import { plainText, RichText } from './German.tsx'
+
+/** Where a term is first marked: the text (0 is the main point, then each point) and the part within it. */
+interface FirstMark {
+  term: string
+  text: number
+  part: number
+}
+
+/** The first mark of each term across the texts, in reading order. */
+function firstMarks(texts: RichTextParts[]): FirstMark[] {
+  const seen = new Set<string>()
+  const marks: FirstMark[] = []
+  texts.forEach((parts, text) => {
+    parts.forEach((part, index) => {
+      if (typeof part === 'string' || !('term' in part) || seen.has(part.term)) return
+      seen.add(part.term)
+      marks.push({ term: part.term, text, part: index })
+    })
+  })
+  return marks
+}
+
+/**
+ * The text of a grammar rule: its main point as a lead, then its points as a
+ * list. The first mention of each term is a button that opens the term's
+ * explanation from the glossary right after the paragraph or point that holds
+ * it, and closes it again. Each term opens on its own. A later mention of the
+ * term is its name only.
+ */
+export function ExplainedRule({ rule, points }: { rule: RichTextParts; points?: RichTextParts[] }) {
+  const [open, setOpen] = useState<ReadonlySet<string>>(new Set())
+  const baseId = useId()
+  const marks = firstMarks([rule, ...(points ?? [])])
+
+  const toggle = (term: string) =>
+    setOpen((before) => {
+      const after = new Set(before)
+      if (!after.delete(term)) after.add(term)
+      return after
+    })
+  const explanationId = (term: string) => `${baseId}-term-${term}`
+
+  /** One text of the rule, with its first mentions as buttons, and their explanations to follow it. */
+  const explained = (parts: RichTextParts, text: number) => {
+    const here = marks.filter((mark) => mark.text === text)
+    const termAt = (term: TermPart, index: number) =>
+      here.some((mark) => mark.part === index) ? (
+        <TermButton
+          key={index}
+          term={term}
+          open={open.has(term.term)}
+          controls={explanationId(term.term)}
+          onToggle={() => toggle(term.term)}
+        />
+      ) : undefined
+    return {
+      text: <RichText parts={parts} termAt={termAt} />,
+      explanations: here.map((mark) => (
+        <TermExplanation key={mark.term} id={explanationId(mark.term)} term={mark.term} open={open.has(mark.term)} />
+      )),
+    }
+  }
+
+  const lead = explained(rule, 0)
+  return (
+    <>
+      {/* The main point, as a lead; then the details, one point each. */}
+      <p className="rule">{lead.text}</p>
+      {lead.explanations}
+      {points && (
+        <ul className="rule-points">
+          {points.map((point, index) => {
+            const { text, explanations } = explained(point, index + 1)
+            return (
+              <li key={index}>
+                {text}
+                {explanations}
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </>
+  )
+}
+
+/** The first mention of a term: it shows as the text shows it, and opens or closes the term's explanation. */
+function TermButton({
+  term,
+  open,
+  controls,
+  onToggle,
+}: {
+  term: TermPart
+  open: boolean
+  controls: string
+  onToggle: () => void
+}) {
+  const { language, strings } = useLanguage()
+  const entry = use(loadGlossary(language))[term.term]
+  // The pipeline lets no mark through without its entry; without one, the mark is plain text.
+  if (!entry) return <RichText parts={term.text ?? [term.term]} />
+  const shown = term.text ?? entry.name
+  return (
+    <button
+      type="button"
+      className="term"
+      aria-expanded={open}
+      aria-controls={controls}
+      aria-label={strings.termMeaning(plainText(shown))}
+      onClick={onToggle}
+    >
+      <RichText parts={shown} />
+    </button>
+  )
+}
+
+/** A term's explanation from the glossary, in the page. It stays hidden until its term is opened. */
+function TermExplanation({ id, term, open }: { id: string; term: string; open: boolean }) {
+  const { language } = useLanguage()
+  const entry = use(loadGlossary(language))[term]
+  if (!entry) return null
+  return (
+    <div id={id} className="term-explanation" hidden={!open}>
+      <dfn>
+        <RichText parts={entry.name} />
+      </dfn>
+      <p>
+        <RichText parts={entry.explanation} />
+      </p>
+    </div>
+  )
+}

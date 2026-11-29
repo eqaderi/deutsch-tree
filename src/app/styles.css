@@ -77,6 +77,17 @@
   --role-object: #e4d6e8;
   --role-other: #e6ded2;
   --slot-label-size: 13px;
+
+  /*
+   * A term in the rule that opens its explanation: the word in the text's own
+   * colour, with a quiet dotted line under it. The explanation opens in the
+   * page under its paragraph or point, set off by a line at its start.
+   */
+  --term-underline: var(--text-secondary);
+  --term-explanation-line: var(--track);
+  --term-explanation-gap: 8px;
+  --term-explanation-indent: 12px;
+  --term-explanation-size: 15px;
 }
 
 *,
@@ -1040,6 +1051,46 @@ main.wrap {
   color: var(--point-marker);
 }
 
+/* The first mention of a term in the rule: a button that reads as the word it is. */
+.term {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-decoration: underline dotted var(--term-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.term[aria-expanded="true"] {
+  text-decoration-style: solid;
+}
+
+/* A term's explanation, right after the paragraph or point that holds the term. */
+.term-explanation {
+  margin-block: var(--term-explanation-gap);
+  padding-inline-start: var(--term-explanation-indent);
+  border-inline-start: 2px solid var(--term-explanation-line);
+  font-size: var(--term-explanation-size);
+}
+
+.term-explanation[hidden] {
+  display: none;
+}
+
+.term-explanation dfn {
+  font-style: normal;
+  font-weight: 500;
+}
+
+.term-explanation p {
+  margin: 0;
+}
+
 /* A sentence pattern: slots in the order of the German sentence, left to right in every language. */
 .pattern {
   display: flex;
@@ -1096,6 +1147,7 @@ main.wrap {
  */
 :lang(fa) .rule,
 :lang(fa) .rule-points,
+:lang(fa) .term-explanation,
 :lang(fa) .explanation,
 :lang(fa) .mistake p,
 :lang(fa) .steps {

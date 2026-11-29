@@ -81,6 +81,8 @@ export const en = {
 
   allTopics: 'All topics',
   rule: 'Rule',
+  /** The button of a term in the rule, which opens its explanation below; `term` is the term as the text shows it. */
+  termMeaning: (term: string) => `What ${term} means`,
   table: 'Table',
   diagram: 'Diagram',
   /** The panel of a grammar page that shows the shape of a sentence as a row of slots. */
