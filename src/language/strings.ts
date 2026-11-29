@@ -83,6 +83,8 @@ export const en = {
   rule: 'Rule',
   table: 'Table',
   diagram: 'Diagram',
+  /** The panel of a grammar page that shows the shape of a sentence as a row of slots. */
+  pattern: 'Sentence pattern',
   examples: 'Examples',
   /** The play button of a piece of German, and the same button while it plays. */
   listen: 'Listen',

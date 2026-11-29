@@ -73,6 +73,7 @@ export const fa: Strings = {
   rule: 'قاعده',
   table: 'جدول',
   diagram: 'نمودار',
+  pattern: 'الگوی جمله',
   examples: 'مثال‌ها',
   listen: 'گوش دادن',
   stopListening: 'توقف',

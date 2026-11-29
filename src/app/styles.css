@@ -50,6 +50,19 @@
   --reading-width: 720px;
   --wide-width: 1120px;
   --touch: 44px;
+
+  /*
+   * The slots of a sentence pattern, one soft colour for each role. Never the
+   * orange accent. The two parts of a verb share a green, the part at the end
+   * a little deeper, so the sentence bracket shows. Each keeps --tag-text
+   * readable on it.
+   */
+  --role-subject: #d3dfea;
+  --role-verb: #d3e3c8;
+  --role-verb-end: #c4d8b4;
+  --role-object: #e4d6e8;
+  --role-other: #e6ded2;
+  --slot-label-size: 13px;
 }
 
 *,
@@ -991,6 +1004,56 @@ main.wrap {
 .rule {
   font-size: 18px;
   line-height: 1.55;
+}
+
+/* A sentence pattern: slots in the order of the German sentence, left to right in every language. */
+.pattern {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pattern + .pattern {
+  margin-block-start: var(--gap);
+}
+
+.slot {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  border-radius: 12px;
+  padding: 8px 12px;
+  background: var(--role-other);
+  text-align: center;
+}
+
+.slot.role-subject {
+  background: var(--role-subject);
+}
+
+.slot.role-verb {
+  background: var(--role-verb);
+}
+
+.slot.role-verb-end {
+  background: var(--role-verb-end);
+}
+
+.slot.role-object {
+  background: var(--role-object);
+}
+
+.slot-de {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.slot-label {
+  font-size: var(--slot-label-size);
+  color: var(--tag-text);
 }
 
 .table-scroll {

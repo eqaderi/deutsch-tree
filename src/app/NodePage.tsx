@@ -14,6 +14,7 @@ import { KindLabel } from './KindLabel.tsx'
 import { BackToTree, NotFound } from './NotFound.tsx'
 import { PageTitle } from './PageTitle.tsx'
 import { Panel } from './Panel.tsx'
+import { PatternView } from './PatternView.tsx'
 import { PhraseSections } from './PhraseSections.tsx'
 import { PlayButton, SpokenExample } from './PlayButton.tsx'
 import { updateProgress, useProgress } from './progress.ts'
@@ -22,7 +23,7 @@ import { VocabularySections } from './VocabularySections.tsx'
 
 /**
  * A node's page: a column of panels in one fixed order, with the main action
- * at the bottom of the screen. A grammar page is rule, table, diagrams,
+ * at the bottom of the screen. A grammar page is rule, sentence patterns, table, diagrams,
  * examples, common mistakes, test; a phrases page is what the phrases are for and the
  * phrases (PhraseSections.tsx), then the test. Every exam-part page begins
  * with what the part asks, how it is scored and how to approach it; then
@@ -208,6 +209,14 @@ function GrammarSections({ content }: { content: GrammarContent }) {
           <RichText parts={content.explanations[language].rule} />
         </p>
       </Panel>
+
+      {content.patterns && (
+        <Panel id="section-pattern" heading={strings.pattern}>
+          {content.patterns.map((pattern, index) => (
+            <PatternView key={index} pattern={pattern} />
+          ))}
+        </Panel>
+      )}
 
       {content.table && (
         <Panel id="section-table" heading={strings.table}>

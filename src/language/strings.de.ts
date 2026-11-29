@@ -70,6 +70,7 @@ export const de: Strings = {
   rule: 'Regel',
   table: 'Tabelle',
   diagram: 'Bild',
+  pattern: 'Satzmuster',
   examples: 'Beispiele',
   listen: 'Anhören',
   stopListening: 'Stopp',
