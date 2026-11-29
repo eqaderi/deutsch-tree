@@ -139,7 +139,7 @@ test('search finds a marked term by what the page shows for it', async () => {
 
 test('a glossary entry with a language missing is rejected', async () => {
   const content = await fixtureContentWith({
-    [GLOSSARY]: (text) => text.replace('    fa: دو نقطه', '    de: Zwei Punkte'),
+    [GLOSSARY]: (text) => text.replace('    fa: دو نقطه روی', '    de: Zwei Punkte'),
   })
 
   const { report } = await compileContent(content)
@@ -206,4 +206,72 @@ test('the explanation of an exam part’s practice item may mark a term, and the
     '.',
   ])
   expect(Object.keys(bundle?.glossary.en ?? {})).toEqual(['plural', 'umlaut', 'vowel'])
+})
+
+test('a term’s equivalent in a learner language ships with the term in that language only', async () => {
+  const { report, bundle } = await compileContent(fixtureContent)
+
+  expect(report.errors).toEqual([])
+  // The fixture gives umlaut an equivalent in Persian, and none in English.
+  expect(bundle?.glossary.fa.umlaut).toEqual({
+    name: [{ de: 'Umlaut' }],
+    equivalent: ['دو نقطه'],
+    explanation: [
+      'دو نقطه روی ',
+      { de: 'a' },
+      '، ',
+      { de: 'o' },
+      ' یا ',
+      { de: 'u' },
+      '. این دو نقطه صدا را عوض می‌کنند.',
+    ],
+  })
+  expect(bundle?.glossary.en.umlaut).not.toHaveProperty('equivalent')
+  expect(bundle?.glossary.fa.plural).not.toHaveProperty('equivalent')
+})
+
+test('an equivalent may hold German in asterisks, and its Persian is held to the same rules as the name', async () => {
+  const marked = await fixtureContentWith({
+    [GLOSSARY]: (text) => text.replace('    fa: دو نقطه', '    en: two dots over *a*\n    fa: دو نقطه روی *a*'),
+  })
+  const { report: markedReport, bundle } = await compileContent(marked)
+  expect(markedReport.errors).toEqual([])
+  expect(bundle?.glossary.en.umlaut?.equivalent).toEqual(['two dots over ', { de: 'a' }])
+
+  const unmarked = await fixtureContentWith({
+    [GLOSSARY]: (text) => text.replace('    fa: دو نقطه', '    fa: دو نقطه روي a'),
+  })
+  const { report } = await compileContent(unmarked)
+  expect(report.errors).toEqual([
+    {
+      file: GLOSSARY,
+      where: '[1].equivalent.fa',
+      message: 'German outside asterisks: "a". A Persian page shows it in the wrong order; write *a*',
+    },
+    {
+      file: GLOSSARY,
+      where: '[1].equivalent.fa',
+      message: 'Arabic letter "ي" in Persian text: write the Persian "ی"',
+    },
+  ])
+})
+
+test('an equivalent cannot mark a term, and simple German has none', async () => {
+  const marking = await fixtureContentWith({
+    [GLOSSARY]: (text) => text.replace('    fa: دو نقطه', '    fa: دو نقطه روی [[vowel]]'),
+  })
+  expect((await compileContent(marking)).report.errors).toEqual([
+    {
+      file: GLOSSARY,
+      where: '[1].equivalent.fa',
+      message: 'a glossary entry cannot mark a term: write the name of the other term in words',
+    },
+  ])
+
+  const inGerman = await fixtureContentWith({
+    [GLOSSARY]: (text) => text.replace('    fa: دو نقطه', '    fa: دو نقطه\n    de: zwei Punkte'),
+  })
+  expect((await compileContent(inGerman)).report.errors).toEqual([
+    { file: GLOSSARY, where: '[1].equivalent', message: 'Unrecognized key: "de"' },
+  ])
 })

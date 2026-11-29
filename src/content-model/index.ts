@@ -1347,12 +1347,15 @@ const termText = z.strictObject({ en: textIn('en'), fa: textIn('fa') })
 
 /**
  * A grammar term that texts mark with `[[id]]` (term-marks.ts): its name and
- * a plain explanation, in English and in Persian. German inside them goes in
- * *asterisks*, as everywhere.
+ * a plain explanation, in English and in Persian, and, where the learner's
+ * language has its own grammar word for it, that word as its equivalent
+ * ("present perfect" for *Perfekt*). German inside them goes in *asterisks*,
+ * as everywhere.
  */
 const glossaryEntry = z.strictObject({
   id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be lower-case words joined by hyphens, like "partizip-2"'),
   name: termText,
+  equivalent: z.strictObject({ en: textIn('en').optional(), fa: textIn('fa').optional() }).optional(),
   explanation: termText,
 })
 
@@ -1363,9 +1366,9 @@ export const glossaryFileSchema = z.array(glossaryEntry).superRefine((entries, c
       ctx.addIssue({ code: 'custom', path: [index, 'id'], message: `duplicated term id: "${entry.id}"` })
     }
     seen.add(entry.id)
-    for (const field of ['name', 'explanation'] as const) {
+    for (const field of ['name', 'equivalent', 'explanation'] as const) {
       for (const language of GLOSSARY_LANGUAGES) {
-        if (termMarksIn(entry[field][language]).length > 0) {
+        if (termMarksIn(entry[field]?.[language] ?? '').length > 0) {
           ctx.addIssue({
             code: 'custom',
             path: [index, field, language],
@@ -1549,6 +1552,8 @@ export type RichText = Array<string | { de: string } | TermPart>
 /** One term of the glossary in one language, as the app shows it. */
 export interface GlossaryTerm {
   name: GermanMarkedText
+  /** The learner language's own grammar word for the term, where the glossary gives one. */
+  equivalent?: GermanMarkedText
   explanation: GermanMarkedText
 }
 
