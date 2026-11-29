@@ -51,6 +51,12 @@
   --wide-width: 1120px;
   --touch: 44px;
 
+  /* The heading of a panel on a node page: normal case, in the body colour. */
+  --panel-heading-size: 16px;
+  --panel-heading-weight: 500;
+  /* Persian explanation text: its lines mix Persian with German and need more room than the body's 1.5. */
+  --line-height-explanation-fa: 1.9;
+
   /* The rule of a grammar node: its main point is a lead, slightly larger than body text,
      and its points are spaced apart, each with a small, quiet marker. */
   --lead-size: 18px;
@@ -244,6 +250,14 @@ main.wrap {
 :lang(fa) .cap {
   font-size: 13px;
   letter-spacing: 0;
+}
+
+/* The heading of a panel on a node page. It reads as a heading, not as a grey label. */
+.panel-heading {
+  margin-block-end: 10px;
+  font-size: var(--panel-heading-size);
+  font-weight: var(--panel-heading-weight);
+  color: var(--text);
 }
 
 .big-number {
@@ -1011,6 +1025,18 @@ main.wrap {
 
 .rule-points li::marker {
   color: var(--point-marker);
+}
+
+/*
+ * Persian explanation text: the rule and its points, the reason of a mistake,
+ * and an exam part's task, scoring and steps. Letter spacing stays off (see :lang(fa)).
+ */
+:lang(fa) .rule,
+:lang(fa) .rule-points,
+:lang(fa) .explanation,
+:lang(fa) .mistake p,
+:lang(fa) .steps {
+  line-height: var(--line-height-explanation-fa);
 }
 
 .table-scroll {

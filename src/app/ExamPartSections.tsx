@@ -22,7 +22,7 @@ export function ExamPartSections({ explanations }: { explanations: ExamPartExpla
       </Panel>
 
       <Panel id="section-exam-scoring" heading={strings.examScoring}>
-        <p>
+        <p className="explanation">
           <RichText parts={explanation.scoring} />
         </p>
       </Panel>
