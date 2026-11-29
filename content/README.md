@@ -552,9 +552,9 @@ explanations:            # one section per language
 
 patterns:                # optional; see "Sentence patterns"
   - slots:
-      - { de: Ich, label: { en: subject, fa: فاعل, de: Subjekt }, role: subject }
-      - { de: wohne, label: { en: verb, fa: فعل, de: Verb }, role: verb }
-      - { de: …, label: { en: the rest, fa: بقیهٔ جمله, de: der Rest }, role: other }
+      - { de: Ich, role: subject }
+      - { de: wohne, role: verb }
+      - { de: …, role: other }
 
 diagrams:                # optional; see "Diagrams"
   - caption: { en: …, fa: …, de: … }
@@ -610,7 +610,10 @@ sections above.
 ### Sentence patterns
 
 A sentence pattern shows the shape of the sentence a rule describes, as a
-row of slots, each with a word: `[Ich] [habe] … [gewohnt]`. The page shows
+row of slots, each with a word: `[Ich] [habe] … [gewohnt]`. Under each
+word the page shows the label of the slot's role, and one short key line
+above the slots says that the colour and the label show each part's job in
+the sentence. The page shows
 the patterns right after the rule, before the table and the diagrams. Use
 one only where the rule has a clear sentence shape: where the verb goes, a
 bracket (*Perfekt*, a modal verb, a separable verb), the order in a
@@ -621,16 +624,12 @@ instead, and most nodes have no pattern.
 patterns:                        # one or more; each is one shape of the sentence
   - slots:                       # in the order of the German sentence
       - de: Ich                  # German: a word, "haben/sein", or … for the rest
-        label: { en: subject, fa: فاعل, de: Subjekt }
-        role: subject
+        role: subject            # its job; the page shows the label of the role
       - de: haben/sein
-        label: { en: "conjugated verb (*haben* or *sein*)", fa: "فعل صرف‌شده (*haben* یا *sein*)", de: konjugiertes Verb (haben oder sein) }
         role: verb
       - de: …
-        label: { en: the rest, fa: بقیهٔ جمله, de: der Rest }
         role: other
       - de: Partizip II
-        label: { en: "main verb, as *Partizip II*", fa: "فعل اصلی، به شکل صفت مفعولی", de: Hauptverb im Partizip II }
         role: verb-end
 ```
 
@@ -641,22 +640,30 @@ patterns:                        # one or more; each is one shape of the sentenc
   example, a form (*haben/sein*), a name for what goes there (*Partizip II*),
   or `…` for the rest of the sentence. Keep a slot short; a pattern of three
   to six slots reads at a glance.
-- **The label** says the slot's job in the sentence, in the reader's
-  language, and every slot of a pattern has the same kind of label: «فاعل»,
-  «فعل صرف‌شده», «بقیهٔ جمله», «فعل اصلی، به شکل صفت مفعولی». Never a bare
-  German word: the German is already in the slot, so a label such as
-  "*haben*" tells the reader nothing new. German may stand in a label only
-  beside the job, in brackets: «فعل صرف‌شده (*haben* یا *sein*)». A term in
-  a label is the Persian grammar name, or the German name with it
-  (labels hold no term marks). The label is learner-language text: German
-  in it goes in asterisks, and its Persian is held to the Persian checks like
-  any other Persian text.
-- **The role** gives the slot its colour, the same on every node:
-  `subject`, `verb`, `verb-end` (the second part of the verb, at the end of
-  the sentence: the *Satzklammer*), `object` and `other` (everything else,
-  and `…`). Pick the role by what the slot does in the sentence, not by the
-  colour. The colour only supports the words: the label always says what
-  the slot is.
+- **The role** is the slot's job in the sentence. It gives the slot both
+  its colour and its label, the same on every node, so the reader learns
+  each part once:
+
+  | Role | English | Persian | Simple German |
+  |---|---|---|---|
+  | `subject` | subject | فاعل | Subjekt |
+  | `verb` | conjugated verb | فعل صرف‌شده | konjugiertes Verb |
+  | `verb-end` | verb at the end | فعل آخر جمله | Verb am Ende |
+  | `object` | object | مفعول | Objekt |
+  | `other` | rest of the sentence | بقیهٔ جمله | Rest vom Satz |
+
+  `verb` is the conjugated part of the verb, in the second place of a main
+  clause; `verb-end` is the part at the end of the sentence (a *Partizip
+  II*, an infinitive after a modal verb, a separable prefix, the
+  conjugated verb of a subordinate clause: the *Satzklammer*); `other` is
+  everything else, and `…`. Pick the role by what the slot does in the
+  sentence, not by the colour. The labels and the key line are interface
+  strings (`patternRoles` and `patternKey` in `src/language/strings*.ts`);
+  a node never changes them.
+- **No label of its own.** A slot writes only its German and its role. A
+  slot with a `label` is rejected: the label of a role is the same on every
+  page. What a pattern cannot say with these five roles (one word pointing
+  to another part of the sentence, say) belongs in a diagram instead.
 
 A pattern reads left to right in every language, also on a Persian page,
 like the German in it. It is not part of the review record: it may change
@@ -1261,17 +1268,17 @@ The errors:
   alone, and a Persian label with a Latin letter.
 - A published grammar node with neither a table nor a diagram.
 - A sentence pattern with no slots, a slot whose role is not `subject`,
-  `verb`, `verb-end`, `object` or `other`, and a slot without its German or
-  without its label in one of the three languages. `patterns` in a node that
-  is not a grammar node.
+  `verb`, `verb-end`, `object` or `other`, a slot without its German, and a
+  slot with a `label` of its own (the page shows the label of its role).
+  `patterns` in a node that is not a grammar node.
 - A recognise-only node with a typed answer, a typed gap fill or a word
   ordering question.
 
 - A node without a chapter, with a chapter that `chapters.yaml` does not
   have, or of another level or kind than its chapter. A chapter name that
   lacks a language.
-- Persian text (a title, a chapter name, a purpose, an explanation, the
-  label of a slot of a sentence pattern, a heading of a table, the caption of
+- Persian text (a title, a chapter name, a purpose, an explanation, a
+  heading of a table, the caption of
   a diagram, the meaning of a phrase, the reason of a mistake, of a question
   or of an item, and the name, the equivalent and the explanation of a
   glossary entry) with a Latin letter outside asterisks. A term mark counts as what it shows: `[[dativ]]` as the
