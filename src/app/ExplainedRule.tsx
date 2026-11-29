@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import type { GermanMarkedText, GlossaryTerm, RichText as RichTextParts, TermPart } from '../content-model/index.ts'
 import { matchPart } from '../content-model/rich-text.ts'
 import { useLanguage } from '../language/index.tsx'
@@ -37,6 +37,8 @@ function firstMarks(texts: RichTextParts[]): FirstMark[] {
 export function ExplainedRule({ rule, points }: { rule: RichTextParts; points?: RichTextParts[] }) {
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set())
   const baseId = useId()
+  // Each term's button, so that closing its explanation from inside hands the focus back to it.
+  const buttons = useRef(new Map<string, HTMLButtonElement>())
   const marks = firstMarks([rule, ...(points ?? [])])
 
   const toggle = (term: string) =>
@@ -46,6 +48,10 @@ export function ExplainedRule({ rule, points }: { rule: RichTextParts; points?: 
       return after
     })
   const explanationId = (term: string) => `${baseId}-term-${term}`
+  const close = (term: string) => {
+    toggle(term)
+    buttons.current.get(term)?.focus()
+  }
 
   /** One text of the rule, with its first mentions as buttons, and their explanations to follow it. */
   const explained = (parts: RichTextParts, text: number) => {
@@ -58,12 +64,22 @@ export function ExplainedRule({ rule, points }: { rule: RichTextParts; points?: 
           open={open.has(term.term)}
           controls={explanationId(term.term)}
           onToggle={() => toggle(term.term)}
+          buttonRef={(button) => {
+            if (button) buttons.current.set(term.term, button)
+            else buttons.current.delete(term.term)
+          }}
         />
       ) : undefined
     return {
       text: <RichText parts={parts} termAt={termAt} />,
       explanations: here.map((mark) => (
-        <TermExplanation key={mark.term} id={explanationId(mark.term)} term={mark.term} open={open.has(mark.term)} />
+        <TermExplanation
+          key={mark.term}
+          id={explanationId(mark.term)}
+          term={mark.term}
+          open={open.has(mark.term)}
+          onClose={() => close(mark.term)}
+        />
       )),
     }
   }
@@ -113,11 +129,13 @@ function TermButton({
   open,
   controls,
   onToggle,
+  buttonRef,
 }: {
   term: TermPart
   open: boolean
   controls: string
   onToggle: () => void
+  buttonRef: (button: HTMLButtonElement | null) => void
 }) {
   const { strings } = useLanguage()
   const entry = useGlossaryEntry(term.term)
@@ -127,6 +145,7 @@ function TermButton({
   const [shownText, name] = [plainText(shown), plainText(entry.name)]
   return (
     <button
+      ref={buttonRef}
       type="button"
       className="term"
       aria-expanded={open}
@@ -141,16 +160,38 @@ function TermButton({
 
 /**
  * A term's explanation from the glossary, in the page, starting with the
- * term's name and its equivalent. It stays hidden until its term is opened.
+ * term's name and its equivalent, with a control that closes it again. It
+ * stays hidden until its term is opened.
  */
-function TermExplanation({ id, term, open }: { id: string; term: string; open: boolean }) {
+function TermExplanation({
+  id,
+  term,
+  open,
+  onClose,
+}: {
+  id: string
+  term: string
+  open: boolean
+  onClose: () => void
+}) {
+  const { strings } = useLanguage()
   const entry = useGlossaryEntry(term)
   if (!entry) return null
   return (
     <div id={id} className="term-explanation" hidden={!open}>
-      <dfn>
-        <RichText parts={withEquivalent(entry.name, entry)} />
-      </dfn>
+      <div className="term-explanation-head">
+        <dfn>
+          <RichText parts={withEquivalent(entry.name, entry)} />
+        </dfn>
+        <button
+          type="button"
+          className="text-button term-explanation-close"
+          aria-label={strings.closeTermExplanationOf(plainText(entry.name))}
+          onClick={onClose}
+        >
+          {strings.closeTermExplanation}
+        </button>
+      </div>
       <p>
         <RichText parts={entry.explanation} />
       </p>

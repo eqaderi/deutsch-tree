@@ -168,7 +168,12 @@ test('the first mention of a term in the rule opens its explanation right after 
   await page.getByRole('button', { name: 'فارسی' }).click()
 
   const persianRule = page.getByRole('region', { name: 'قاعده' })
-  await expect(persianRule.getByRole('button')).toHaveText(['جمع‌ها', 'Umlaut (دو نقطه)', 'حرف صدادار'])
+  // The term buttons (the open explanation of vowel has its own close button too).
+  await expect(persianRule.getByRole('button', { name: /معنی/ })).toHaveText([
+    'جمع‌ها',
+    'Umlaut (دو نقطه)',
+    'حرف صدادار',
+  ])
   await expect(persianRule.getByRole('button', { name: 'جمع‌ها: معنی جمع', exact: true })).toHaveText('جمع‌ها')
   const persianUmlaut = persianRule.getByRole('button', { name: /معنی.*Umlaut/ })
   const persianExplanation = persianRule.getByText('دو نقطه روی a، o یا u. این دو نقطه صدا را عوض می‌کنند.')
@@ -254,4 +259,39 @@ test('the first mention of a term in the rule gives its equivalent in the reader
 
   const explanation = persianRule.locator('.term-explanation').filter({ hasText: 'این دو نقطه صدا را عوض می‌کنند.' })
   await expect(explanation.locator('dfn')).toHaveText('Umlaut (دو نقطه)')
+})
+
+test('an opened explanation has its own close control, which hands the focus back to its term, in English and in Persian', async ({
+  page,
+}) => {
+  await page.goto('./#/node/grammar-010')
+  const rule = page.getByRole('region', { name: 'Rule' })
+  const umlaut = rule.getByRole('button', { name: 'What umlaut means' })
+  const explanation = rule.locator('.term-explanation').filter({ hasText: 'The two dots over a, o or u.' })
+  const close = explanation.getByRole('button', { name: 'Close the explanation of umlaut' })
+
+  await umlaut.click()
+
+  // The control is a word, and its name says which explanation it closes.
+  await expect(close).toBeVisible()
+  await expect(close).toHaveText('Close')
+
+  await close.click()
+
+  await expect(explanation).toBeHidden()
+  await expect(umlaut).toHaveAttribute('aria-expanded', 'false')
+  await expect(umlaut).toBeFocused()
+
+  await page.getByRole('button', { name: 'فارسی' }).click()
+
+  const persianRule = page.getByRole('region', { name: 'قاعده' })
+  const persianUmlaut = persianRule.getByRole('button', { name: /معنی .*Umlaut/ })
+  await persianUmlaut.click()
+  const persianClose = persianRule.getByRole('button', { name: /^بستن توضیح .*Umlaut/ })
+  await expect(persianClose).toHaveText('بستن')
+
+  await persianClose.press('Enter')
+
+  await expect(persianRule.getByText('این دو نقطه صدا را عوض می‌کنند.')).toBeHidden()
+  await expect(persianUmlaut).toBeFocused()
 })

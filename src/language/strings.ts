@@ -89,6 +89,10 @@ export const en = {
    * button shows, so that a learner who says it out loud finds it.
    */
   termMeaningShown: (shown: string, term: string) => `${shown}: what ${term} means`,
+  /** The control in an opened term explanation that closes it. */
+  closeTermExplanation: 'Close',
+  /** Its accessible name: it starts with what the control shows, then says which term's explanation it closes. */
+  closeTermExplanationOf: (term: string) => `Close the explanation of ${term}`,
   table: 'Table',
   diagram: 'Diagram',
   /** The panel of a grammar page that shows the shape of a sentence as a row of slots. */

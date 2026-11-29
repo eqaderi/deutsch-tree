@@ -1089,6 +1089,15 @@ main.wrap {
   display: none;
 }
 
+/* The term's name at the start, and the control that closes the explanation at the end of the same line. */
+.term-explanation-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--term-explanation-gap);
+}
+
 .term-explanation dfn {
   font-style: normal;
   font-weight: 500;
