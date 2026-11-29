@@ -15,7 +15,8 @@ The learner picked a "warm and calm" reference (cream surfaces, soft raised pane
 ## Chosen layouts
 
 - **Tree: route.** A horizontal strip shows Start, A1, A2, B1 and the exam, with counts and the "You are here" marker. Below it, the chosen level is one vertical line with a stop for each chapter. A stop shows the chapter name, its kind and "6 of 16 done", and opens to list its topics. The current chapter is open by default. A level ends with its checkpoint and a link to the next level; B1 ends with the exam and the readiness rule.
-- **Node page: stacked cards.** One column of panels in the fixed order (rule, table or diagram, examples, common mistakes), with the "Take the test" button fixed at the bottom of the screen.
+- **Node page: stacked cards.** One column of panels in the fixed order (rule, sentence pattern, table or diagram, examples, common mistakes), with the "Take the test" button fixed at the bottom of the screen.
+- **Sentence pattern.** An optional panel right after the rule shows the shape of the sentence the rule describes as a row of slots, such as `[subject] [haben/sein] … [Partizip II]`. Each slot is a small rounded card with its German on top and, under it, what it is in the reader's language. A slot is tinted by its role (subject, verb, verb at the end, object, other), the same on every node; the two parts of a verb share a green, the part at the end a little deeper, so the sentence bracket shows. The tint supports the label and never replaces it, and orange is never used. The row follows the German sentence, so it reads left to right on a Persian page too. A node shows a pattern only where its rule has a clear sentence shape (where the verb goes, a bracket, the order in a subordinate clause); a rule about forms has a table instead.
 - **Test: one question per screen.** A segmented progress bar at the top, the question in one panel, and one main button at the bottom. The result is a single panel with the score as a big number, the wrong answers with their one-line reasons, and two buttons.
 - **First visit.** The tree opens with one sentence saying what the page is and three numbered steps saying how it works. The steps can be dismissed.
 
@@ -43,7 +44,13 @@ The route depends on a grouping the spec does not have yet: a **chapter**, a nam
 | Kind tint: phrases | `#b6c4d4` |
 | Kind tint: exam parts | `#dfb7ac` |
 
-Kind tints are used only as the background of a small label that also carries the kind's name.
+| Pattern slot: subject | `#d3dfea` |
+| Pattern slot: verb | `#d3e3c8` |
+| Pattern slot: verb at the end | `#c4d8b4` |
+| Pattern slot: object | `#e4d6e8` |
+| Pattern slot: other | `#e6ded2` |
+
+Kind tints are used only as the background of a small label that also carries the kind's name. Pattern slot tints are used only as the background of a slot that also carries its label; its label text (`#5e554b`) keeps at least 4.5 to 1 on each of them.
 
 ## Typefaces
 
@@ -69,7 +76,7 @@ Kind tints are used only as the background of a small label that also carries th
 ## Right to left
 
 - Persian pages are laid out right to left using logical properties (start and end, never left and right).
-- Every piece of German inside a Persian page is isolated and reads left to right. Diagrams, word-order exercises and the umlaut buttons always read left to right.
+- Every piece of German inside a Persian page is isolated and reads left to right. Diagrams, sentence patterns, word-order exercises and the umlaut buttons always read left to right.
 - Arrows and chevrons that mean "forward" or "back" are mirrored in Persian.
 - Numbers in Persian text use Persian digits.
 

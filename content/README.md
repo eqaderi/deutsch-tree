@@ -374,8 +374,10 @@ sprechen:                # Sprechen, Teil 1 to Teil 3, in order
 ## A published grammar node
 
 Add the sections below. The page shows them in this fixed order: rule,
-table, diagrams, examples, common mistakes, test, on a phone as on a
-computer, so the forms come right after the rule. A node needs a table, a
+sentence patterns, table, diagrams, examples, common mistakes, test, on a
+phone as on a computer, so the shape of the sentence and the forms come
+right after the rule. Sentence patterns are optional; see "Sentence
+patterns" below. A node needs a table, a
 diagram or both: a table for forms (endings, articles), a diagram for a
 structure that is hard to picture from text (positions, word order, cases).
 The diagram is written as described in "Diagrams" below. A complete example
@@ -428,6 +430,12 @@ explanations:            # one section per language
     rule: >              # simple German, about A2 level
       …
 
+patterns:                # optional; see "Sentence patterns"
+  - slots:
+      - { de: Ich, label: { en: subject, fa: فاعل, de: Subjekt }, role: subject }
+      - { de: wohne, label: { en: verb, fa: فعل, de: Verb }, role: verb }
+      - { de: …, label: { en: the rest, fa: بقیهٔ جمله, de: der Rest }, role: other }
+
 diagrams:                # optional; see "Diagrams"
   - caption: { en: …, fa: …, de: … }
     svg: |
@@ -465,7 +473,8 @@ questions:
 Nothing extra is written for them; the content pipeline builds both from the
 sections above.
 
-- Search finds a published node by its title, its rule, the caption of each
+- Search finds a published node by its title, its rule, the German of each
+  sentence pattern (its slots, one after the other), the caption of each
   diagram, the rows of its table,
   its examples with their translations, and the right half and the reason of
   each common mistake. A phrases node is
@@ -475,6 +484,54 @@ sections above.
 - "All grammar at a glance" shows the table of every published grammar node,
   under its level and chapter. A node with a diagram and no table is not
   there.
+
+### Sentence patterns
+
+A sentence pattern shows the shape of the sentence a rule describes, as a
+row of slots, each with a word: `[Ich] [habe] … [gewohnt]`. The page shows
+the patterns right after the rule, before the table and the diagrams. Use
+one only where the rule has a clear sentence shape: where the verb goes, a
+bracket (*Perfekt*, a modal verb, a separable verb), the order in a
+subordinate clause. A rule about forms (endings, articles) has a table
+instead, and most nodes have no pattern.
+
+```yaml
+patterns:                        # one or more; each is one shape of the sentence
+  - slots:                       # in the order of the German sentence
+      - de: Ich                  # German: a word, "haben/sein", or … for the rest
+        label: { en: subject, fa: فاعل, de: Subjekt }
+        role: subject
+      - de: haben/sein
+        label: { en: "*haben* or *sein*", fa: "*haben* یا *sein*", de: haben oder sein }
+        role: verb
+      - de: …
+        label: { en: the rest, fa: بقیهٔ جمله, de: der Rest }
+        role: other
+      - de: Partizip II
+        label: { en: "*Partizip II*", fa: "*Partizip II*", de: Partizip II }
+        role: verb-end
+```
+
+- **More than one.** A rule with two shapes shows both, one pattern each:
+  *Perfekt* with *haben* and with *sein*, a main clause and a subordinate
+  clause.
+- **The German** of a slot is the same for every learner: a word of an
+  example, a form (*haben/sein*), a name for what goes there (*Partizip II*),
+  or `…` for the rest of the sentence. Keep a slot short; a pattern of three
+  to six slots reads at a glance.
+- **The label** says what the slot is, in all three languages. It is
+  learner-language text: German in it goes in asterisks, and its Persian is
+  held to the Persian checks like any other Persian text.
+- **The role** gives the slot its colour, the same on every node:
+  `subject`, `verb`, `verb-end` (the second part of the verb, at the end of
+  the sentence: the *Satzklammer*), `object` and `other` (everything else,
+  and `…`). Pick the role by what the slot does in the sentence, not by the
+  colour. The colour only supports the words: the label always says what
+  the slot is.
+
+A pattern reads left to right in every language, also on a Persian page,
+like the German in it. It is not part of the review record: it may change
+without a new review.
 
 ### Diagrams
 
@@ -1056,15 +1113,20 @@ A key that the schema does not know is an error, so a misspelt key is caught.
   drawing does not use, a `{{name}}` that is not a label or does not stand
   alone, and a Persian label with a Latin letter.
 - A published grammar node with neither a table nor a diagram.
+- A sentence pattern with no slots, a slot whose role is not `subject`,
+  `verb`, `verb-end`, `object` or `other`, and a slot without its German or
+  without its label in one of the three languages. `patterns` in a node that
+  is not a grammar node.
 - A recognise-only node with a typed answer, a typed gap fill or a word
   ordering question.
 
 - A node without a chapter, with a chapter that `chapters.yaml` does not
   have, or of another level or kind than its chapter. A chapter name that
   lacks a language.
-- Persian text (a title, a chapter name, a purpose, an explanation, a
-  heading of a table, the caption of a diagram, the meaning of a phrase, the
-  reason of a mistake, of a question or of an item)
+- Persian text (a title, a chapter name, a purpose, an explanation, the
+  label of a slot of a sentence pattern, a heading of a table, the caption of
+  a diagram, the meaning of a phrase, the reason of a mistake, of a question
+  or of an item)
   with a Latin letter
   outside asterisks. The Persian meaning of a vocabulary word is plain text
   and may hold no Latin letter at all.
