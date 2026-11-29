@@ -67,6 +67,8 @@ function passagesOf(node: CompiledNode, language: Language): RichText[] {
   }
   return [
     content.explanations[language].rule,
+    // A pattern is found by the German of its slots, as one sentence; their labels are not searched.
+    ...(content.patterns ?? []).map((pattern): RichText => [{ de: pattern.slots.map((slot) => slot.de).join(' ') }]),
     // What a diagram shows is said in its caption; the drawing itself is not searched.
     ...(content.diagrams ?? []).map((diagram) => diagram.caption[language]),
     ...(content.table?.rows ?? []).map((row): RichText => [{ de: row.join(CELL) }]),

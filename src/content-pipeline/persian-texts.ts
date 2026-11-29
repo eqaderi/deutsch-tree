@@ -29,7 +29,8 @@ export function persianProblem(text: string): string | undefined {
 
 /**
  * Every Persian text of a node in which asterisks mark German: titles,
- * purposes, explanations, the headings of a table, captions of diagrams, the meanings of phrases,
+ * purposes, explanations, the labels of pattern slots, the headings of a table, captions of
+ * diagrams, the meanings of phrases,
  * and the one-line reasons of mistakes, questions and practice items. The
  * meaning of a vocabulary word is not among them: it is plain text.
  */
@@ -41,6 +42,12 @@ export function persianTextsOf(node: NodeFile): PersianText[] {
       typeof value === 'string'
         ? [{ where: `explanations.fa.${name}`, text: value }]
         : value.map((step, index) => ({ where: `explanations.fa.${name}[${index}]`, text: step })),
+    ),
+    ...(node.patterns ?? []).flatMap((pattern, patternIndex) =>
+      pattern.slots.map((slot, index) => ({
+        where: `patterns[${patternIndex}].slots[${index}].label.fa`,
+        text: slot.label.fa,
+      })),
     ),
     ...(node.table?.columns ?? []).map((column, index) => ({ where: `table.columns[${index}].fa`, text: column.fa })),
     ...(node.diagrams ?? []).map((diagram, index) => ({

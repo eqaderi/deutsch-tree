@@ -515,11 +515,16 @@ function compilePhrasesContent(file: NodeFile): PhrasesContent {
 function compileGrammarContent(file: NodeFile): GrammarContent {
   // The schema guarantees these sections for a published node.
   const { explanations, examples, mistakes, questions } = file as Required<NodeFile>
-  const { table, diagrams } = file
+  const { table, diagrams, patterns } = file
   // The schema guarantees the rule in every language.
   const rule = (language: Language) => ({ rule: richText(explanations[language].rule ?? '') })
   return {
     explanations: inEachLanguage(rule),
+    ...(patterns && {
+      patterns: patterns.map(({ slots }) => ({
+        slots: slots.map((slot) => ({ ...slot, label: richTextIn(slot.label) })),
+      })),
+    }),
     ...(table && { table: { columns: table.columns.map(richTextIn), rows: table.rows } }),
     ...(diagrams && { diagrams: diagrams.map(compileDiagram) }),
     examples: examples.map((example) => ({ ...example, audio: spoken(example.de) })),

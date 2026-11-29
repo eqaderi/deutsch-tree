@@ -45,6 +45,15 @@ export type NounNumber = (typeof NOUN_NUMBERS)[number]
 export const REFLEXIVES = ['sich', 'sich etwas'] as const
 export type Reflexive = (typeof REFLEXIVES)[number]
 
+/**
+ * The part a slot of a sentence pattern plays in the sentence. Each role has
+ * its own colour on the page (a design token, `--role-…` in styles.css), so
+ * the same part looks the same on every node. `verb-end` is the second part
+ * of the verb that goes to the end of the sentence (the *Satzklammer*).
+ */
+export const PATTERN_ROLES = ['subject', 'verb', 'verb-end', 'object', 'other'] as const
+export type PatternRole = (typeof PATTERN_ROLES)[number]
+
 export const NODE_STATUSES = ['published', 'coming-soon'] as const
 export type NodeStatus = (typeof NODE_STATUSES)[number]
 
@@ -189,6 +198,26 @@ const diagram = z
 const example = z.strictObject({ de: text, en: textIn('en'), fa: textIn('fa') })
 
 const mistake = z.strictObject({ wrong: text, right: text, why: localised })
+
+/**
+ * A sentence pattern of a grammar node: the shape of the sentence its rule
+ * describes, as slots in the order of the sentence. Each slot has its German
+ * ("haben/sein", or "…" for the rest of the sentence), what it is in each
+ * language, and its role, which gives it its colour.
+ */
+const pattern = z.strictObject({
+  slots: z
+    .array(
+      z.strictObject({
+        de: text,
+        label: localised,
+        role: z.enum(PATTERN_ROLES, {
+          error: `must be one of the roles: ${PATTERN_ROLES.slice(0, -1).join(', ')} or ${PATTERN_ROLES.at(-1)}`,
+        }),
+      }),
+    )
+    .min(1),
+})
 
 /**
  * One set phrase of a phrases node. `meaning` says what the phrase means in
@@ -889,6 +918,7 @@ const FIELDS_OF_ONE_KIND = {
   examTasks: 'phrases',
   phrases: 'phrases',
   words: 'vocabulary',
+  patterns: 'grammar',
 } as const satisfies Record<string, NodeKind>
 
 const withArticle = (kind: NodeKind) => `${kind === 'exam-part' ? 'an' : 'a'} ${kind}`
@@ -974,6 +1004,8 @@ export const nodeFileSchema = z
     table: table.optional(),
     /** Drawings, shown after the table (after the rule when there is no table). A published node needs a table, a diagram or both. */
     diagrams: z.array(diagram).min(1).optional(),
+    /** Grammar nodes only: the shapes of the sentence the rule describes, shown right after the rule. */
+    patterns: z.array(pattern).min(1).optional(),
     examples: z.array(example).min(1).optional(),
     mistakes: z.array(mistake).min(1).optional(),
     /** Phrases nodes only: the set phrases, in the order the page shows them. */
@@ -1792,8 +1824,22 @@ export interface PracticeContent {
   practice: ItemTask[]
 }
 
+/** One slot of a sentence pattern: its German, what it is in each language, and its role. */
+export interface PatternSlot {
+  de: string
+  label: Localised<RichText>
+  role: PatternRole
+}
+
+/** The shape of a sentence, as slots in the order of the sentence. */
+export interface Pattern {
+  slots: PatternSlot[]
+}
+
 export interface GrammarContent {
   explanations: Localised<{ rule: RichText }>
+  /** Shown right after the rule, before the table. */
+  patterns?: Pattern[]
   /** A node explained by a diagram alone has no table. */
   table?: GrammarTable
   /** Drawings, shown after the table (after the rule when there is no table). */
