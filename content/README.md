@@ -1273,13 +1273,12 @@ The errors:
 - Persian text (a title, a chapter name, a purpose, an explanation, the
   label of a slot of a sentence pattern, a heading of a table, the caption of
   a diagram, the meaning of a phrase, the reason of a mistake, of a question
-  or of an item, and the name and the explanation of a glossary entry)
-  with a Latin letter
-  outside asterisks. A term mark counts as what it shows: `[[dativ]]` as the
+  or of an item, and the name, the equivalent and the explanation of a
+  glossary entry) with a Latin letter outside asterisks. A term mark counts as what it shows: `[[dativ]]` as the
   glossary's name, which is checked in the glossary, and `[[dativ|…]]` as
   the text after its bar. The Persian meaning of a vocabulary word is plain text
   and may hold no Latin letter at all.
-- Persian text (the same texts, the glossary, the meaning of a word, and the Persian of a
+- Persian text (the same texts, the glossary with its equivalents, the meaning of a word, and the Persian of a
   mock exam or of an official mock exam's note) spelt against
   [persian-style.md](persian-style.md): an Arabic ي, ى or ك, a Latin or
   Arabic digit outside asterisks, or a space instead of a half-space after

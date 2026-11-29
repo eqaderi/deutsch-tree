@@ -161,7 +161,9 @@ also holds the term's plain explanation in English and Persian (format:
   «*Dativ* (حالت مفعول باواسطه)».
 - **A German name inside a Persian sentence** is used like a Persian noun:
   «با *Dativ* می‌آید». The plural takes «ها», joined with a half-space:
-  «*Modalverb*‌ها», or in a mark `[[modalverb]]‌ها`.
+  «*Modalverb*‌ها», or in a mark `[[modalverb]]‌ها`. Not at the first mention,
+  where the page puts the equivalent in brackets after the name and «ها»
+  would follow the bracket: write «هر [[modalverb]]» there.
 - **A term the glossary lacks is added to it first**, in the chapter that
   needs it, with its German name from the books and its Persian grammar
   name as the equivalent. Its explanation:
