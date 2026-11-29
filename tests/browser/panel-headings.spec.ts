@@ -1,4 +1,6 @@
 import type { Locator, Page } from '@playwright/test'
+import { answerTask, itemsOnScreen } from './taking-a-task.ts'
+import { asShown, PERSIAN, takeTest } from './taking-a-test.ts'
 import { expect, test } from './test.ts'
 
 /** How a heading is drawn: its case, its letter spacing and its colour. */
@@ -96,4 +98,32 @@ test('Persian exam-part explanations have more line height than English', async 
       expect(await lineHeightOf(text)).toBeGreaterThan(1.55)
     }
   }
+})
+
+test('the Persian reason after a wrong test answer has more line height than English', async ({ page }) => {
+  await page.goto('./#/node/grammar-001/test')
+  await page.getByRole('button', { name: 'فارسی' }).click()
+  const met = await takeTest(page, () => 'wrong', { words: PERSIAN })
+  const first = page.getByRole('list', { name: 'پاسخ‌های نادرست' }).getByRole('listitem').first()
+
+  const reason = first.getByText(asShown(met[0]?.explanation.fa ?? ''))
+  expect(await lineHeightOf(reason)).toBeGreaterThan(1.55)
+
+  await page.getByRole('button', { name: 'English' }).click()
+  const english = page.getByRole('list', { name: 'Wrong answers' }).getByRole('listitem').first()
+  expect(await lineHeightOf(english.getByText(asShown(met[0]?.explanation.en ?? '')))).toBeCloseTo(1.5)
+})
+
+test('the Persian reason of a practice item has more line height than English', async ({ page }) => {
+  await page.goto('./#/node/exam-lesen-1/test')
+  await page.getByRole('button', { name: 'فارسی' }).click()
+  const task = await answerTask(page, () => 'right', 'پرسش‌ها')
+  await page.getByRole('button', { name: 'بررسی پاسخ‌ها' }).click()
+  const first = itemsOnScreen(page, 'پاسخ‌های شما').first()
+
+  expect(await lineHeightOf(first.getByText(asShown(task.items[0]?.explanation.fa ?? '')))).toBeGreaterThan(1.55)
+
+  await page.getByRole('button', { name: 'English' }).click()
+  const english = itemsOnScreen(page, 'Your answers').first()
+  expect(await lineHeightOf(english.getByText(asShown(task.items[0]?.explanation.en ?? '')))).toBeCloseTo(1.5)
 })

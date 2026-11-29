@@ -1143,14 +1143,17 @@ main.wrap {
 
 /*
  * Persian explanation text: the rule and its points, the reason of a mistake,
- * and an exam part's task, scoring and steps. Letter spacing stays off (see :lang(fa)).
+ * an exam part's task, scoring and steps, and the explanation after a test
+ * answer or a practice item. Letter spacing stays off (see :lang(fa)).
  */
 :lang(fa) .rule,
 :lang(fa) .rule-points,
 :lang(fa) .term-explanation,
 :lang(fa) .explanation,
 :lang(fa) .mistake p,
-:lang(fa) .steps {
+:lang(fa) .steps,
+:lang(fa) .wrong-answer-reason,
+:lang(fa) .item-result-reason {
   line-height: var(--line-height-explanation-fa);
 }
 

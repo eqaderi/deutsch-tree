@@ -63,7 +63,7 @@ Kind tints are used only as the background of a small label that also carries th
 - Letter spacing is never applied to Persian text, because it breaks the joins between letters.
 - Panel headings on a node page, of every kind, are in normal case and the body colour, at 16px and weight 500 (tokens `--panel-heading-size`, `--panel-heading-weight`). They read as headings, not as grey labels: capitals mean nothing in Persian. Small grey capitals stay for the labels of other screens, and on a node page only for two small labels that are not panel headings: "Builds on" under the title, and "Your scores so far" inside the score panel.
 - A term's explanation in the rule is 15px (token `--term-explanation-size`), 8px from the text around it.
-- Persian explanation text (the rule and its points, a term's explanation in the rule, the reason of a common mistake, and an exam part's task, scoring and steps) has a line height of 1.9 (token `--line-height-explanation-fa`), because lines that mix Persian with German need more room. English and German explanation text keeps its line height.
+- Persian explanation text (the rule and its points, a term's explanation in the rule, the reason of a common mistake, an exam part's task, scoring and steps, and the explanation after a test answer or a practice item) has a line height of 1.9 (token `--line-height-explanation-fa`), because lines that mix Persian with German need more room. English and German explanation text keeps its line height.
 
 ## Shapes and depth
 
