@@ -22,14 +22,14 @@ export function ExamTaskSections({ nodeId, task }: { nodeId: string; task: ExamT
   return (
     <>
       <section className="panel" aria-labelledby="section-task">
-        <h2 id="section-task" className="cap">
+        <h2 id="section-task" className="panel-heading">
           {strings.task}
         </h2>
         <TaskSheetView task={task} />
       </section>
 
       <section className="panel" aria-labelledby="section-prompt">
-        <h2 id="section-prompt" className="cap">
+        <h2 id="section-prompt" className="panel-heading">
           {strings.getYourScore}
         </h2>
         <GradingSteps task={task} />
@@ -58,7 +58,7 @@ function NodeScore({ nodeId }: { nodeId: string }) {
   const needed = strings.scoreNeeded(passMark(MAXIMUM_SCORE), MAXIMUM_SCORE)
   return (
     <section className="panel" aria-labelledby="section-score">
-      <h2 id="section-score" className="cap">
+      <h2 id="section-score" className="panel-heading">
         {strings.yourScore}
       </h2>
 
