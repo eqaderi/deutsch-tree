@@ -75,12 +75,13 @@ Do not translate the English sentence word by word.
   sentence active. No «در حال … است» for "is …-ing" unless the action is
   really going on. No «این … است که …» for "it is … that …".
 - **A grammar term is named, explained once, and compared.** Call the term
-  by its name in the glossary (§3) and mark it (`[[dativ]]`), so the reader
-  can open its plain explanation where it stands. Do not explain the term
+  by its name in the glossary (§3) and mark it (`[[dativ]]`). The page then
+  shows its Persian grammar name beside it at the first mention, and the
+  reader can open its plain explanation there. Do not explain the term
   again in every node, and do not paraphrase it instead of naming it. Where
   German works like Persian, say so in one short sentence: «ساخت *Perfekt*
   شبیه «رفته‌ام» است». Where it works differently, say that plainly: «در
-  *Nebensatz* فعل به آخر می‌رود، مثل فارسی». Compare only where the
+  *Nebensatz* فعل به آخر جمله می‌رود، مثل فارسی». Compare only where the
   comparison really holds; a forced one misleads.
 - **Buttons and headings are short noun phrases**: «شروع آزمون»,
   «ذخیرهٔ نمره», «بازگشت به موضوع». A message is a full sentence with a verb.
@@ -95,6 +96,39 @@ Do not translate the English sentence word by word.
 | موضوع بعدی شما | موضوع بعدی |
 | هیچ‌وقت لازم نیست خودتان آن را بنویسید. | لازم نیست خودتان آن را به کار ببرید. |
 
+### Clear to a reader with no grammar background
+
+The reader may have forgotten all school grammar. Every sentence must say
+exactly one thing, and say it so that this reader understands it on the
+first reading. Plain words are not enough: the sentence must also make
+sense.
+
+- **No unclear actor.** Say who does what. «آلمانی» alone could be the
+  language or a person: write «در زبان آلمانی» or «آلمانی‌زبان‌ها», never
+  «آلمانی … به کار می‌برد».
+- **A term is named before it is used**, with its Persian grammar name the
+  first time (the mark does this on the page; in a title, a heading or a
+  label, write it yourself: «*Perfekt* (گذشتهٔ نقلی)»).
+- **No knowledge the reader has not been given.** A sentence may build only
+  on what the page has already said, a term the reader can open, or what
+  everyone knows. "The second part of the verb" needs the page to have said
+  that the verb has two parts.
+- **One idea in a sentence**, in the order the reader needs it: the rule
+  first, then the example.
+- **Concrete beats abstract.** Point at the example instead of describing
+  it: «در *Ich habe gearbeitet.* کلمهٔ *habe* در جای دوم است».
+
+Before you finish, reread every Persian sentence and ask:
+
+1. Who or what is the subject of this sentence? Could it be read two ways?
+2. Is every term in it named, with its Persian grammar name, before or
+   where it is used?
+3. Would a reader with no grammar background understand exactly this, and
+   nothing else?
+4. Does it carry one idea? Would two sentences be clearer?
+5. Is there a more common word for any word in it?
+6. Does the German example show what the sentence says?
+
 ## 3. One name for each term: the glossary
 
 Each grammar term has one name, used in every node and every explanation.
@@ -102,35 +136,44 @@ The one source of that name is the glossary, `content/glossary.yaml`, which
 also holds the term's plain explanation in English and Persian (format:
 `content/README.md`, "Terms and the glossary").
 
-- **A term goes by its German name**, the one the learner meets in German
-  books and in the exam: *Dativ*, *Perfekt*, *Partizip II*, *Modalverb*,
-  *Nebensatz*. In Persian it stands in asterisks, as German does
-  everywhere: `fa: "*Dativ*"`.
-- **Persian keeps its own name only for the terms everyone knows from daily
-  life and school**: فعل، اسم، فاعل، مفعول، مفرد، جمع. The academic Persian
-  terms go, as names and in brackets: no «شناسه», «صفت مفعولی»,
-  «فعل وجهی», «ادات», «متمم», «قاب جمله», «جملهٔ پیرو»، «گذشتهٔ نقلی» or
-  «حالت مفعولی». An explanation may mention the old Persian name once, as a
-  help for a reader who remembers it: «در فارسی به این‌ها حرف صدادار
-  می‌گویند».
+- **A term goes by its German name, with its Persian grammar name beside
+  it.** The name is the one the learner meets in German books and in the
+  exam: *Dativ*, *Perfekt*, *Partizip II*, *Modalverb*, *Nebensatz*. It
+  stands in asterisks in Persian, as German does everywhere:
+  `fa: "*Perfekt*"`. Where Persian grammar has a name for the term, the
+  entry gives it as its `equivalent`: `fa: گذشتهٔ نقلی`. The page shows
+  both at the first mention, «*Perfekt* (گذشتهٔ نقلی)», and the name alone
+  after that. A term that Persian grammar has no name for (the *da(r)-*
+  words) has no equivalent.
+- **The everyday terms stay Persian only**: فعل، اسم، فاعل، مفعول، مفرد،
+  جمع. Everyone knows them, so they need neither a German name nor an
+  equivalent.
+- **English** keeps its usual name where English has one (verb, modal verb,
+  infinitive, main clause) and uses the German name where it has none or
+  already uses German (*Dativ*, *Perfekt*). An English `equivalent` is given
+  only where an everyday English term exists: "present perfect" for
+  *Perfekt*.
 - **Mark the term** in a text that may hold a mark (a rule and its points,
   the reason of a mistake, the explanation of a question, an exam part's
   explanations): «*helfen* با [[dativ]] می‌آید». Where a mark is not allowed
   (a title, a chapter name, a table heading, a caption, the label of a slot),
-  write the glossary's name as plain text: «*Dativ*».
+  write the name as plain text, with the equivalent at its first mention:
+  «*Dativ* (حالت مفعول باواسطه)».
 - **A German name inside a Persian sentence** is used like a Persian noun:
-  «با *Dativ* می‌آید», with no head word such as «حالت» before it. Add one
-  only where the sentence is unclear without it. The plural takes «ها»,
-  joined with a half-space: «*Modalverb*‌ها», or in a mark
-  `[[modalverb]]‌ها`.
+  «با *Dativ* می‌آید». The plural takes «ها», joined with a half-space:
+  «*Modalverb*‌ها», or in a mark `[[modalverb]]‌ها`.
 - **A term the glossary lacks is added to it first**, in the chapter that
-  needs it, with its German name from the books. Its explanation:
-  - is plain words a reader with no grammar background understands, in at
-    most three short sentences;
-  - gives one German example in asterisks;
+  needs it, with its German name from the books and its Persian grammar
+  name as the equivalent. Its explanation:
+  - meets the bar above ("Clear to a reader with no grammar background"), in
+    at most three short sentences;
+  - gives one German example in asterisks, with its translation in
+    brackets;
   - compares with Persian (in `fa`) or English (in `en`) where the
     comparison really holds, and says plainly where German differs;
-  - names another term in words (*Akkusativ*), never with a mark.
+  - names another term in words, with its equivalent in brackets
+    («*Akkusativ* (حالت مفعولی)»), never with a mark; better still, it says
+    what is meant without the other term.
 
 A noun is named by its article when the article is the point: «*Küche* با
 *die* می‌آید».
@@ -212,9 +255,9 @@ A Persian page runs right to left; German must stay left to right.
   is a noun: «*die Kinder* چند نفرند», even at the start of a Persian
   sentence. A German sentence keeps its capital: *Ich wohne in Berlin.*
 - **Persian punctuation between German pieces**: «*an*، *auf* و *in*».
-- **A grammar term is its German name from the glossary** (§3), not a
-  Persian term with the German in brackets: «با *Dativ* می‌آید», not
-  «با حالت مفعول باواسطه (*Dativ*) می‌آید».
+- **A grammar term is its German name from the glossary** (§3), with its
+  Persian grammar name in brackets at the first mention: «*Dativ* (حالت
+  مفعول باواسطه)», not the other way round.
 - **The meaning of a vocabulary word** is plain text with no Latin letter at
   all, marked or not: it is shown as written and asked as a prompt.
   Synonyms are separated by «،»; a clarification is in brackets:
