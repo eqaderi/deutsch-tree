@@ -60,7 +60,7 @@ Kind tints are used only as the background of a small label that also carries th
 - Latin text, including all German: **Outfit**, weights 300, 400, 500 and 600.
 - Persian: **Vazirmatn**, same weights.
 - Both are shipped with the site. The app makes no request to a font service.
-- Big numbers and page titles use weight 300. Body text is 16px with a line height of 1.5; the rule on a node page (its lead, the main point) is 18px with a line height of 1.55, and its points are body text, 10px apart; German sentences in a test are 22px.
+- Big numbers and page titles use weight 300. Body text is 16px with a line height of 1.5; the rule on a node page (its lead, the main point) is 18px with a line height of 1.55, and its points are body text, 16px apart (token `--point-gap`). The lines under a point sit clearly closer, to each other and to their point, so that a point and its lines read as one group: 4px apart in English, and in Persian only the room of their own line height; German sentences in a test are 22px.
 - Letter spacing is never applied to Persian text, because it breaks the joins between letters.
 - Panel headings on a node page, of every kind, are in normal case and the body colour, at 16px and weight 500 (tokens `--panel-heading-size`, `--panel-heading-weight`). They read as headings, not as grey labels: capitals mean nothing in Persian. Small grey capitals stay for the labels of other screens, and on a node page only for two small labels that are not panel headings: "Builds on" under the title, and "Your scores so far" inside the score panel.
 - A term's explanation in the rule is 15px (token `--term-explanation-size`), 8px from the text around it, with 8px of padding above and below and 12px at the sides.

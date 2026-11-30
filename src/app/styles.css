@@ -62,7 +62,7 @@
      and its points are spaced apart, each with a small, quiet marker. */
   --lead-size: 18px;
   --lead-line-height: 1.55;
-  --point-gap: 10px;
+  --point-gap: 16px;
   --point-indent: 22px;
   --point-marker: var(--track);
 
@@ -1102,7 +1102,10 @@ main.wrap {
   line-height: var(--lead-line-height);
 }
 
-/* The points of a rule, after its lead: one idea each, with clear space between them. */
+/*
+ * The points of a rule, after its lead: one idea each, with clear space between them, clearly more
+ * than between the lines of a point, so that a point and its lines read as one group.
+ */
 .rule-points {
   display: grid;
   gap: var(--point-gap);
@@ -1120,15 +1123,22 @@ main.wrap {
  * Persian), and a short tick from it into each line, halfway down the line's
  * first row of text. Each line draws its own piece of the vertical line, so
  * it grows with a line that wraps, and it stops at the tick of the last line
- * (└, not ├).
+ * (└, not ├). The lines sit close to each other and to their point, so
+ * that they read as part of it. In Persian, whose rows have more room
+ * (--line-height-explanation-fa), that room alone parts them.
  */
 .rule-lines {
   display: grid;
-  gap: calc(var(--point-gap) / 2);
-  margin: calc(var(--point-gap) / 2) 0 0;
+  gap: calc(var(--point-gap) / 4);
+  margin: calc(var(--point-gap) / 4) 0 0;
   padding: 0;
   padding-inline-start: var(--point-indent);
   list-style: none;
+}
+
+:lang(fa) .rule-lines {
+  gap: 0;
+  margin-block-start: 0;
 }
 
 .rule-lines > li {
@@ -1152,8 +1162,12 @@ main.wrap {
 
 /* The piece of the vertical line beside a line, down to the next line. */
 .rule-lines > li::after {
-  inset-block: 0 calc(-1 * var(--point-gap) / 2);
+  inset-block: 0 calc(-1 * var(--point-gap) / 4);
   inline-size: 1px;
+}
+
+:lang(fa) .rule-lines > li::after {
+  inset-block-end: 0;
 }
 
 /* Beside the last line, only down to its tick. */

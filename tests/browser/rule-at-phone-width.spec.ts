@@ -63,6 +63,47 @@ const germanWordsBrokenAcrossRows = (rule: Locator) =>
     return broken
   })
 
+/**
+ * The empty space between the texts of the rule's points, in pixels, measured from the letters drawn (not
+ * from the boxes around them): `betweenPoints` from the last row of each point (its last line, if it has
+ * lines) to the first row of the next, and `inTrees` from the text of a point with lines to its first line,
+ * and from each line to the next.
+ */
+const spacesOf = (rule: Locator) =>
+  rule.evaluate((element) => {
+    /** From the top of the first row of letters in `block` to the bottom of its last, leaving out `skip`. */
+    const letters = (block: Element, skip: string) => {
+      let top = Number.POSITIVE_INFINITY
+      let bottom = Number.NEGATIVE_INFINITY
+      const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT)
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (!node.textContent?.trim() || node.parentElement?.closest(skip)) continue
+        const range = document.createRange()
+        range.selectNodeContents(node)
+        for (const row of range.getClientRects()) {
+          top = Math.min(top, row.top)
+          bottom = Math.max(bottom, row.bottom)
+        }
+      }
+      return { top, bottom }
+    }
+    const betweenPoints: number[] = []
+    const inTrees: number[] = []
+    const points = [...element.querySelectorAll('.rule-points > li')]
+    let before: number | undefined
+    for (const point of points) {
+      const text = letters(point, '.rule-lines, .term-explanation')
+      if (before !== undefined) betweenPoints.push(text.top - before)
+      before = text.bottom
+      for (const line of point.querySelectorAll('.rule-lines > li')) {
+        const { top, bottom } = letters(line, '.term-explanation')
+        inTrees.push(top - before)
+        before = bottom
+      }
+    }
+    return { betweenPoints, inTrees }
+  })
+
 for (const language of ['en', 'fa'] as const) {
   test(`in ${language === 'en' ? 'English' : 'Persian'}, a German word in the rule is never broken across rows on a phone`, async ({
     page,
@@ -70,6 +111,21 @@ for (const language of ['en', 'fa'] as const) {
     const rule = await openRule(page, language)
 
     expect(await atEveryPhoneWidth(page, () => germanWordsBrokenAcrossRows(rule))).toEqual([])
+  })
+
+  test(`in ${language === 'en' ? 'English' : 'Persian'}, the lines of a point sit closer to each other and to their point than one point to the next`, async ({
+    page,
+  }) => {
+    const rule = await openRule(page, language)
+
+    const found = await atEveryPhoneWidth(page, async () => {
+      const { betweenPoints, inTrees } = await spacesOf(rule)
+      expect(inTrees.length).toBeGreaterThan(1)
+      // Clearly more: the space between two points is at least twice the largest space inside a tree.
+      return Math.min(...betweenPoints) >= 2 * Math.max(...inTrees) ? [] : [{ betweenPoints, inTrees }]
+    })
+
+    expect(found).toEqual([])
   })
 }
 
