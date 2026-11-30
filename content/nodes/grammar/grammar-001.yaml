@@ -87,18 +87,18 @@ mistakes:
     right: Er wohnt in Köln.
     why:
       en: "With *er*, *sie* and *es* the [[endung]] is *-t*, not *-e*. The *-e* belongs to *ich* only."
-      fa: "با *er*، *sie* و *es* [[endung]] فعل *-t* است، نه *-e*. *-e* فقط مال *ich* است."
+      fa: "با *er*، *sie* و *es*، [[endung]] فعل *-t* است، نه *-e*. *-e* فقط مال *ich* است."
       de: Bei *er*, *sie* und *es* ist die Endung *-t*, nicht *-e*.
   - wrong: Du lernt Deutsch.
     right: Du lernst Deutsch.
     why:
       en: "With *du* the [[endung]] is *-st*: *du lernst*. The *-t* is for *er/sie/es* and *ihr*."
-      fa: "با *du* [[endung]] فعل *-st* است: *du lernst*. *-t* مال *er/sie/es* و *ihr* است."
+      fa: "با *du*، [[endung]] فعل *-st* است: *du lernst*. *-t* مال *er/sie/es* و *ihr* است."
       de: Bei *du* ist die Endung *-st*.
   - wrong: Ich bin wohne in Berlin.
     right: Ich wohne in Berlin.
     why:
-      en: "Do not add *sein* to copy English \"I am living\". *Ich wohne* already means that."
+      en: 'Do not add *sein* to copy English "I am living". *Ich wohne* already means that.'
       fa: "فعل *sein* (بودن) را پیش از فعل دیگر نیاورید. *ich wohne* به‌تنهایی هم یعنی «زندگی می‌کنم» و هم «دارم زندگی می‌کنم»."
       de: Man braucht kein *sein* vor dem Verb. Das Verb allein ist genug.
 
@@ -110,7 +110,7 @@ questions:
     answer: wohne
     explanation:
       en: "With *ich* the [[endung]] is *-e*: *ich wohne*."
-      fa: "با *ich* [[endung]] فعل *-e* است: *ich wohne*."
+      fa: "با *ich*، [[endung]] فعل *-e* است: *ich wohne*."
       de: Bei *ich* ist die Endung *-e*.
   - id: q2
     type: multiple-choice
@@ -119,7 +119,7 @@ questions:
     answer: Lernst
     explanation:
       en: "With *du* the [[endung]] is *-st*: *du lernst*."
-      fa: "با *du* [[endung]] فعل *-st* است: *du lernst*."
+      fa: "با *du*، [[endung]] فعل *-st* است: *du lernst*."
       de: Bei *du* ist die Endung *-st*.
   - id: q3
     type: multiple-choice
@@ -137,7 +137,7 @@ questions:
     answer: spielen
     explanation:
       en: "With *wir* the [[endung]] is *-en*: *wir spielen*."
-      fa: "با *wir* [[endung]] فعل *-en* است: *wir spielen*."
+      fa: "با *wir*، [[endung]] فعل *-en* است: *wir spielen*."
       de: Bei *wir* ist die Endung *-en*.
   - id: q5
     type: multiple-choice
@@ -146,7 +146,7 @@ questions:
     answer: wohnt
     explanation:
       en: "With *ihr* the [[endung]] is *-t*: *ihr wohnt*."
-      fa: "با *ihr* [[endung]] فعل *-t* است: *ihr wohnt*."
+      fa: "با *ihr*، [[endung]] فعل *-t* است: *ihr wohnt*."
       de: Bei *ihr* ist die Endung *-t*.
   - id: q6
     type: multiple-choice
@@ -164,7 +164,7 @@ questions:
     answer: machst
     explanation:
       en: "With *du* the [[endung]] is *-st*: *du machst*."
-      fa: "با *du* [[endung]] فعل *-st* است: *du machst*."
+      fa: "با *du*، [[endung]] فعل *-st* است: *du machst*."
       de: Bei *du* ist die Endung *-st*.
   - id: q8
     type: multiple-choice
@@ -173,7 +173,7 @@ questions:
     answer: wohnen
     explanation:
       en: "With the polite *Sie* the [[endung]] is *-en*: *Wo wohnen Sie?*"
-      fa: "با *Sie* (شما، رسمی) [[endung]] فعل *-en* است: *Wo wohnen Sie?*"
+      fa: "با *Sie* (شما، رسمی)، [[endung]] فعل *-en* است: *Wo wohnen Sie?*"
       de: Bei *Sie* (höflich) ist die Endung *-en*.
   - id: q9
     type: multiple-choice
@@ -182,7 +182,7 @@ questions:
     answer: höre
     explanation:
       en: "With *ich* the [[endung]] is *-e*: *ich höre*."
-      fa: "با *ich* [[endung]] فعل *-e* است: *ich höre*."
+      fa: "با *ich*، [[endung]] فعل *-e* است: *ich höre*."
       de: Bei *ich* ist die Endung *-e*.
   - id: q10
     type: multiple-choice
@@ -200,7 +200,7 @@ questions:
     answer: kommt
     explanation:
       en: "With *ihr* the [[endung]] is *-t*: *ihr kommt*."
-      fa: "با *ihr* [[endung]] فعل *-t* است: *ihr kommt*."
+      fa: "با *ihr*، [[endung]] فعل *-t* است: *ihr kommt*."
       de: Bei *ihr* ist die Endung *-t*.
   - id: q12
     type: multiple-choice
@@ -209,7 +209,7 @@ questions:
     answer: trinken
     explanation:
       en: "With *wir* the [[endung]] is *-en*: *wir trinken*."
-      fa: "با *wir* [[endung]] فعل *-en* است: *wir trinken*."
+      fa: "با *wir*، [[endung]] فعل *-en* است: *wir trinken*."
       de: Bei *wir* ist die Endung *-en*.
   - id: q13
     type: multiple-choice
