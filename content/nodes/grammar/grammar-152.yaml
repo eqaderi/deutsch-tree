@@ -14,30 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Trotzdem* (still, all the same, anyway) says that something happens
-      although the first fact speaks against it: *Das Wasser ist kalt,
-      trotzdem geht sie schwimmen.* It is the opposite of *deshalb*, which
-      gives the result you would expect. Like *deshalb*, *trotzdem* is an
-      adverb, not a conjunction: at the start of a clause it takes position 1,
-      so the verb comes next and the subject after it (*trotzdem geht sie*).
-      It can also stand after the verb, often in a new sentence or after
-      *aber*: *Sie geht trotzdem schwimmen.* *aber sie geht trotzdem
-      schwimmen.* The fact that speaks against it can also go into a clause
-      with *obwohl*, with the verb at the end: *Sie geht schwimmen, obwohl
-      das Wasser kalt ist.*
+    rule: |
+      English says "The water is cold, but she goes swimming all the same." German says this with *trotzdem* (all the same, still): *Das Wasser ist kalt, trotzdem geht sie schwimmen.* The difference is that after *trotzdem* the verb comes before the subject.
+    points:
+      - |
+        The first clause states a fact, and *trotzdem* starts a result you would not expect from it. *Deshalb* is the opposite and starts the result you do expect: *Es regnet, deshalb bleibe ich zu Hause.*
+      - |
+        *Trotzdem* is an [[adverb]], not a [[konjunktion]]. At the start of a clause it takes position 1 itself, so the verb follows in [[position-2]] and the [[subjekt]] after the verb: *trotzdem geht sie*.
+      - |
+        *Trotzdem* can also stand after the verb, often in a new sentence or after *aber*: *Sie geht trotzdem schwimmen.* *…, aber sie geht trotzdem schwimmen.*
+      - |
+        *Obwohl* (although) says the same the other way round: *Sie geht schwimmen, obwohl das Wasser kalt ist.* The *obwohl* clause is a [[nebensatz]], so its verb goes to the end.
   fa:
-    rule: >
-      *trotzdem* (با این حال، با وجود این) می‌گوید کاری انجام می‌شود، هرچند
-      واقعیت نخست با آن جور درنمی‌آید: *Das Wasser ist kalt, trotzdem geht
-      sie schwimmen.* این واژه وارونهٔ *deshalb* است که نتیجهٔ مورد انتظار را
-      می‌آورد. *trotzdem* نیز مانند *deshalb* قید است، نه حرف ربط. اگر در آغاز
-      جمله بیاید، خودش جایگاه اول را می‌گیرد؛ پس فعل پس از آن می‌آید و فاعل
-      پس از فعل: *trotzdem geht sie*. جای آن می‌تواند پس از فعل هم باشد، به‌ویژه
-      در جمله‌ای تازه یا پس از *aber*: *Sie geht trotzdem schwimmen.* و *aber
-      sie geht trotzdem schwimmen.* همان واقعیتِ مخالف را می‌توان در جمله‌ای
-      با *obwohl* هم گفت که فعلش به پایان جمله می‌رود: *Sie geht schwimmen,
-      obwohl das Wasser kalt ist.*
+    rule: |
+      در فارسی می‌گوییم «آب سرد است، با این حال به شنا می‌رود». در زبان آلمانی *trotzdem* (با این حال) همین کار را می‌کند: *Das Wasser ist kalt, trotzdem geht sie schwimmen.* فرقش این است که در زبان آلمانی، بعد از *trotzdem* فعل قبل از فاعل می‌آید.
+    points:
+      - |
+        جملهٔ اول یک واقعیت را می‌گوید. *trotzdem* نتیجه‌ای را شروع می‌کند که از این واقعیت انتظارش را نداریم. *deshalb* (برای همین) برعکس است و نتیجهٔ طبیعی را می‌گوید: *Es regnet, deshalb bleibe ich zu Hause.* (باران می‌بارد، برای همین در خانه می‌مانم).
+      - |
+        *trotzdem* یک [[adverb]] است، نه یک [[konjunktion]]. وقتی اول جمله بیاید، خودش جای اول را می‌گیرد. پس فعل در [[position-2]] می‌آید و [[subjekt]] بعد از فعل: *trotzdem geht sie*.
+      - |
+        *trotzdem* می‌تواند بعد از فعل هم بیاید، مثلاً در یک جملهٔ جدید یا بعد از *aber* (اما): *Sie geht trotzdem schwimmen.* و *…, aber sie geht trotzdem schwimmen.*
+      - |
+        *obwohl* (با این‌که) همین معنا را به ترتیب برعکس می‌گوید: *Sie geht schwimmen, obwohl das Wasser kalt ist.* (به شنا می‌رود، با این‌که آب سرد است). جملهٔ *obwohl* یک [[nebensatz]] است، پس فعلش آخر جمله می‌آید.
   de:
     rule: >
       *Trotzdem* sagt: Etwas passiert, aber man erwartet es nicht. Der erste
@@ -50,6 +49,26 @@ explanations:
       *aber sie geht trotzdem schwimmen.* Man kann das Gleiche auch mit
       *obwohl* sagen. Dann steht das Verb am Ende: *Sie geht schwimmen, obwohl
       das Wasser kalt ist.*
+
+patterns:
+  - slots:
+      - de: trotzdem
+        role: other
+      - de: geht
+        role: verb
+      - de: sie
+        role: subject
+      - de: schwimmen
+        role: verb-end
+  - slots:
+      - de: Sie
+        role: subject
+      - de: geht
+        role: verb
+      - de: trotzdem
+        role: other
+      - de: schwimmen
+        role: verb-end
 
 table:
   columns:
@@ -76,10 +95,10 @@ diagrams:
         *trotzdem* the other way round: the surprise first, then the fact, with
         the verb at the end.
       fa: >
-        یک واقعیت و دو نتیجه. پس از *deshalb* نتیجهٔ طبیعی می‌آید و پس از
-        *trotzdem* نتیجه‌ای که کسی انتظارش را ندارد. *obwohl* همان معنای
-        *trotzdem* را به ترتیب وارونه می‌گوید: نخست نتیجهٔ غیرمنتظره، سپس
-        واقعیت، با فعل در پایان جمله.
+        یک واقعیت و دو نتیجه. بعد از *deshalb* نتیجهٔ طبیعی می‌آید و بعد از
+        *trotzdem* نتیجه‌ای که انتظارش را نداریم. *obwohl* همان معنای
+        *trotzdem* را به ترتیب برعکس می‌گوید: اول نتیجهٔ غیرمنتظره، بعد
+        واقعیت، با فعل آخر جمله.
       de: >
         Eine Tatsache, zwei Folgen. Nach *deshalb* kommt, was man erwartet. Nach
         *trotzdem* kommt, was man nicht erwartet. Mit *obwohl* sagt man das
@@ -153,26 +172,26 @@ mistakes:
   - wrong: Das Wasser ist kalt, trotzdem sie geht schwimmen.
     right: Das Wasser ist kalt, trotzdem geht sie schwimmen.
     why:
-      en: "*Trotzdem* is position 1, so the verb comes next and the subject after it: *trotzdem geht sie*."
-      fa: "*trotzdem* جایگاه اول است، پس فعل پس از آن می‌آید و فاعل پس از فعل: *trotzdem geht sie*."
+      en: "*Trotzdem* takes position 1, so the verb comes right after it and the subject after the verb: *trotzdem geht sie*."
+      fa: "*trotzdem* جای اول را می‌گیرد، پس فعل بلافاصله بعد از آن می‌آید و فاعل بعد از فعل: *trotzdem geht sie*."
       de: "*Trotzdem* ist Position 1. Danach kommt das Verb, dann das Subjekt: *trotzdem geht sie*."
   - wrong: Es regnet, trotzdem bleiben wir zu Hause.
     right: Es regnet, deshalb bleiben wir zu Hause.
     why:
-      en: "Staying at home is what you expect when it rains, so *deshalb*. *Trotzdem* is for what you do not expect: *trotzdem gehen wir spazieren*."
-      fa: "در خانه ماندن هنگام باران نتیجهٔ طبیعی است، پس *deshalb* می‌آید. *trotzdem* برای نتیجهٔ غیرمنتظره است: *trotzdem gehen wir spazieren*."
+      en: "Staying at home is what you expect when it rains, so *deshalb*. *Trotzdem* starts a result you do not expect: *trotzdem gehen wir spazieren*."
+      fa: "در خانه ماندن موقع باران نتیجهٔ طبیعی است، پس *deshalb* می‌آید. *trotzdem* نتیجه‌ای را می‌گوید که انتظارش را نداریم: *trotzdem gehen wir spazieren*."
       de: "Bei Regen zu Hause bleiben: Das erwartet man. Darum *deshalb*. *Trotzdem* sagt man, wenn man es nicht erwartet: *trotzdem gehen wir spazieren*."
   - wrong: Ich gehe spazieren, trotzdem es regnet.
     right: Ich gehe spazieren, obwohl es regnet.
     why:
-      en: "*Trotzdem* starts the surprising result, not the fact against it. To add the fact after the result, use *obwohl* with the verb at the end."
-      fa: "*trotzdem* آغاز نتیجهٔ غیرمنتظره است، نه آغاز واقعیتِ مخالف. برای آوردن آن واقعیت پس از نتیجه، *obwohl* به کار می‌رود و فعل به پایان جمله می‌رود."
+      en: "*Trotzdem* starts the surprising result, not the fact against it. To add that fact after the result, use *obwohl*, with the verb at the end: *obwohl es regnet*."
+      fa: "*trotzdem* نتیجهٔ غیرمنتظره را شروع می‌کند، نه واقعیتی را که با آن جور نیست. برای گفتن این واقعیت بعد از نتیجه، *obwohl* بیاورید و فعل را آخر جمله بگذارید: *obwohl es regnet*."
       de: "Nach *trotzdem* kommt die Überraschung, nicht der Grund dagegen. Den Grund nach der Folge sagt man mit *obwohl*, das Verb steht am Ende."
   - wrong: Ich war müde, aber ich trotzdem habe gearbeitet.
     right: Ich war müde, aber ich habe trotzdem gearbeitet.
     why:
-      en: "After *aber* the subject *ich* is position 1 and the verb *habe* is position 2. *Trotzdem* comes after the verb."
-      fa: "پس از *aber* فاعل *ich* جایگاه اول است و فعل *habe* جایگاه دوم. *trotzdem* پس از فعل می‌آید."
+      en: "*Aber* does not take position 1, so after it the subject *ich* comes first and the verb *habe* second. *Trotzdem* comes after the verb: *ich habe trotzdem gearbeitet*."
+      fa: "*aber* جای اول را نمی‌گیرد. پس بعد از آن اول فاعل *ich* می‌آید و بعد فعل *habe*. *trotzdem* بعد از فعل می‌آید: *ich habe trotzdem gearbeitet*."
       de: "Nach *aber* ist *ich* Position 1 und das Verb *habe* Position 2. *Trotzdem* steht nach dem Verb."
 
 questions:
@@ -182,8 +201,8 @@ questions:
     options: [wir fahren, fahren wir, fahren]
     answer: fahren wir
     explanation:
-      en: "*Trotzdem* is position 1, so the verb *fahren* comes next and *wir* after it."
-      fa: "*trotzdem* جایگاه اول است، پس فعل *fahren* پس از آن می‌آید و *wir* پس از فعل."
+      en: "*Trotzdem* takes position 1, so the verb *fahren* comes right after it and *wir* after the verb."
+      fa: "*trotzdem* جای اول را می‌گیرد، پس فعل *fahren* بلافاصله بعد از آن می‌آید و *wir* بعد از فعل."
       de: "*Trotzdem* ist Position 1. Dann kommt das Verb *fahren* und danach *wir*."
   - id: gap-2
     type: gap-fill
@@ -191,8 +210,8 @@ questions:
     options: [deshalb, trotzdem, denn]
     answer: trotzdem
     explanation:
-      en: "Eating cake without being hungry is not what you expect: *trotzdem*."
-      fa: "کیک خوردن بی‌آن‌که گرسنه باشی، نتیجهٔ طبیعی نیست: *trotzdem*."
+      en: "Eating cake when you are not hungry is not what you expect: *trotzdem*."
+      fa: "کیک خوردن بدون گرسنگی نتیجهٔ طبیعی نیست: *trotzdem*."
       de: "Ohne Hunger Kuchen essen: Das erwartet man nicht. Darum *trotzdem*."
   - id: gap-3
     type: gap-fill
@@ -201,7 +220,7 @@ questions:
     answer: deshalb
     explanation:
       en: "Eating a lot when you are very hungry is what you expect: *deshalb*."
-      fa: "خوردن زیاد هنگام گرسنگی شدید نتیجهٔ طبیعی است: *deshalb*."
+      fa: "وقتی خیلی گرسنه‌اید، زیاد خوردن نتیجهٔ طبیعی است: *deshalb*."
       de: "Mit großem Hunger viel essen: Das erwartet man. Darum *deshalb*."
   - id: gap-4
     type: gap-fill
@@ -209,7 +228,7 @@ questions:
     options: [deshalb, denn, trotzdem]
     answer: trotzdem
     explanation:
-      en: "Arriving on time with a late train is a surprise: *trotzdem*."
+      en: "Arriving on time with a late train is not what you expect: *trotzdem*."
       fa: "با قطاری که تأخیر داشت، به‌موقع رسیدن غیرمنتظره است: *trotzdem*."
       de: "Der Zug war spät, ich war pünktlich: Das erwartet man nicht. Darum *trotzdem*."
   - id: gap-5
@@ -218,8 +237,8 @@ questions:
     options: [obwohl, trotzdem, deshalb]
     answer: obwohl
     explanation:
-      en: "The fact against it comes after the result, with the verb *hat* at the end: that is *obwohl*."
-      fa: "واقعیتِ مخالف پس از نتیجه آمده و فعل *hat* در پایان جمله است؛ پس *obwohl* لازم است."
+      en: "The fact against it comes after the result, and the verb *hat* is at the end. That is an *obwohl* clause."
+      fa: "واقعیتی که با نتیجه جور نیست بعد از نتیجه آمده است و فعل *hat* آخر جمله است. پس *obwohl* لازم است."
       de: "Der Grund dagegen kommt nach der Folge, das Verb *hat* steht am Ende. Das ist *obwohl*."
   - id: choice-1
     type: multiple-choice
@@ -230,8 +249,8 @@ questions:
       - Das Restaurant war teuer, trotzdem sind wir gern hingegangen.
     answer: Das Restaurant war teuer, trotzdem sind wir gern hingegangen.
     explanation:
-      en: "Going gladly to an expensive restaurant is not what you expect: *trotzdem*, with the verb *sind* right after it."
-      fa: "رفتن با میل به رستورانی گران نتیجهٔ طبیعی نیست: *trotzdem* و فعل *sind* درست پس از آن."
+      en: "Gladly going to an expensive restaurant is not what you expect: *trotzdem*, with the verb *sind* right after it."
+      fa: "با میل رفتن به رستورانی گران نتیجهٔ طبیعی نیست: *trotzdem*، و فعل *sind* بلافاصله بعد از آن."
       de: "Gern in ein teures Restaurant gehen: Das erwartet man nicht. Also *trotzdem*, direkt danach das Verb *sind*."
   - id: choice-2
     type: multiple-choice
@@ -243,7 +262,7 @@ questions:
     answer: Lisa ist erkältet, aber sie geht joggen.
     explanation:
       en: "*Trotzdem*: she has a cold, and she goes jogging all the same. The cold is no reason for it."
-      fa: "*trotzdem* یعنی سرما خورده است و با این حال به دویدن می‌رود. سرماخوردگی دلیل دویدن نیست."
+      fa: "*trotzdem* یعنی لیزا سرما خورده است و با این حال به دویدن می‌رود. سرماخوردگی دلیل دویدن نیست."
       de: "*Trotzdem*: Sie ist erkältet und geht doch joggen. Die Erkältung ist kein Grund dafür."
   - id: choice-3
     type: multiple-choice
@@ -251,16 +270,16 @@ questions:
     options: [Trotzdem, Obwohl, Denn]
     answer: Trotzdem
     explanation:
-      en: "Only *trotzdem* can take position 1 and be followed by the verb *habe*. *Obwohl* would send the verb to the end, and *denn* gives a reason."
-      fa: "فقط *trotzdem* می‌تواند جایگاه اول را بگیرد و فعل *habe* پس از آن بیاید. *obwohl* فعل را به پایان جمله می‌فرستد و *denn* دلیل می‌آورد."
+      en: "Only *trotzdem* takes position 1 with the verb *habe* right after it. After *obwohl* the verb would go to the end, and *denn* gives a reason."
+      fa: "فقط *trotzdem* جای اول را می‌گیرد و فعل *habe* بلافاصله بعد از آن می‌آید. بعد از *obwohl* فعل آخر جمله می‌رفت و *denn* دلیل را می‌گوید."
       de: "Nur *trotzdem* ist Position 1 mit dem Verb *habe* danach. Nach *obwohl* steht das Verb am Ende, und *denn* nennt einen Grund."
   - id: true-1
     type: true-false
     prompt: Es ist schon spät, trotzdem arbeitet sie noch.
     answer: true
     explanation:
-      en: "*Trotzdem* in position 1, then the verb *arbeitet*, then *sie*. The sentence is correct."
-      fa: "*trotzdem* در جایگاه اول، سپس فعل *arbeitet* و پس از آن *sie*. جمله درست است."
+      en: "*Trotzdem* takes position 1, then come the verb *arbeitet* and *sie*. The sentence is correct."
+      fa: "*trotzdem* جای اول را گرفته است، بعد فعل *arbeitet* آمده و بعد *sie*. جمله درست است."
       de: "*Trotzdem* auf Position 1, dann das Verb *arbeitet*, dann *sie*. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -268,7 +287,7 @@ questions:
     answer: false
     explanation:
       en: "After *trotzdem* the verb comes first: *trotzdem bin ich zur Party gegangen*."
-      fa: "پس از *trotzdem* نخست فعل می‌آید: *trotzdem bin ich zur Party gegangen*."
+      fa: "بعد از *trotzdem* اول فعل می‌آید: *trotzdem bin ich zur Party gegangen*."
       de: "Nach *trotzdem* kommt zuerst das Verb: *trotzdem bin ich zur Party gegangen*."
   - id: true-3
     type: true-false
@@ -276,31 +295,31 @@ questions:
     answer: true
     explanation:
       en: "*Trotzdem* can stand after the verb. The sentence is correct."
-      fa: "*trotzdem* می‌تواند پس از فعل بیاید. جمله درست است."
+      fa: "*trotzdem* می‌تواند بعد از فعل بیاید. جمله درست است."
       de: "*Trotzdem* kann nach dem Verb stehen. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Er hat wenig Zeit. Trotzdem hilft er uns beim Umzug.
     answer: true
     explanation:
-      en: "*Trotzdem* in position 1, then the verb *hilft*, then *er*. The sentence is correct."
-      fa: "*trotzdem* در جایگاه اول، سپس فعل *hilft* و پس از آن *er*. جمله درست است."
+      en: "*Trotzdem* takes position 1, then come the verb *hilft* and *er*. The sentence is correct."
+      fa: "*trotzdem* جای اول را گرفته است، بعد فعل *hilft* آمده و بعد *er*. جمله درست است."
       de: "*Trotzdem* auf Position 1, dann das Verb *hilft*, dann *er*. Der Satz ist richtig."
   - id: true-5
     type: true-false
     prompt: Das Auto ist alt, aber es fährt trotzdem gut.
     answer: true
     explanation:
-      en: "After *aber* the clause keeps its usual order, and *trotzdem* comes after the verb. The sentence is correct."
-      fa: "پس از *aber* ترتیب عادی جمله حفظ می‌شود و *trotzdem* پس از فعل می‌آید. جمله درست است."
+      en: "*Aber* does not take position 1, so the clause after it keeps its usual order, and *trotzdem* comes after the verb. The sentence is correct."
+      fa: "*aber* جای اول را نمی‌گیرد، پس ترتیب جملهٔ بعد از آن عوض نمی‌شود و *trotzdem* بعد از فعل آمده است. جمله درست است."
       de: "Nach *aber* bleibt die normale Wortstellung, *trotzdem* steht nach dem Verb. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Es ist kalt, trotzdem ___ (gehen) die Kinder in den Garten.
     answers: [gehen]
     explanation:
-      en: "The verb follows *trotzdem* in position 2, with the ending for *die Kinder* (they): *gehen*."
-      fa: "فعل پس از *trotzdem* در جایگاه دوم می‌آید و شناسهٔ آن با *die Kinder* (سوم‌شخص جمع) جور است: *gehen*."
+      en: "The verb comes right after *trotzdem*, in [[position-2]]. *Die Kinder* is like *sie* (they), so the verb is *gehen*."
+      fa: "فعل بلافاصله بعد از *trotzdem* می‌آید، یعنی در [[position-2]]. *die Kinder* (بچه‌ها) مثل *sie* (آن‌ها) است، پس فعل *gehen* است."
       de: "Das Verb steht nach *trotzdem* auf Position 2, passend zu *die Kinder*: *gehen*."
   - id: typed-gap-2
     type: typed-gap-fill
@@ -308,7 +327,7 @@ questions:
     answers: [kauft]
     explanation:
       en: "After *trotzdem* comes the verb, with the ending for *er*: *kauft*."
-      fa: "پس از *trotzdem* فعل می‌آید، با شناسهٔ سوم‌شخص مفرد (*er*): *kauft*."
+      fa: "بعد از *trotzdem* فعل می‌آید. فاعل *er* است، پس فعل *kauft* است."
       de: "Nach *trotzdem* kommt das Verb, passend zu *er*: *kauft*."
   - id: typed-gap-3
     type: typed-gap-fill
@@ -316,7 +335,7 @@ questions:
     answers: [deshalb]
     explanation:
       en: "Going to bed early is what you expect when you are tired: *deshalb*."
-      fa: "زود خوابیدن هنگام خستگی نتیجهٔ طبیعی است: *deshalb*."
+      fa: "وقتی خسته‌اید، زود خوابیدن نتیجهٔ طبیعی است: *deshalb*."
       de: "Müde und früh schlafen gehen: Das erwartet man. Darum *deshalb*."
   - id: typed-gap-4
     type: typed-gap-fill
@@ -324,15 +343,15 @@ questions:
     answers: [trotzdem]
     explanation:
       en: "Enjoying a hard course is not what you expect: *trotzdem*."
-      fa: "لذت بردن از کلاسی دشوار نتیجهٔ طبیعی نیست: *trotzdem*."
+      fa: "لذت بردن از یک کلاس سخت نتیجهٔ طبیعی نیست: *trotzdem*."
       de: "Ein schwerer Kurs macht Spaß: Das erwartet man nicht. Darum *trotzdem*."
   - id: error-1
     type: find-error
     prompt: Er hatte Fieber, obwohl ist er zur Arbeit gegangen.
     answer: obwohl
     explanation:
-      en: "The verb *ist* comes right after this word, so it must be the adverb *trotzdem*: *trotzdem ist er zur Arbeit gegangen*. After *obwohl* the verb would go to the end."
-      fa: "فعل *ist* درست پس از این واژه آمده است، پس باید قید *trotzdem* باشد: *trotzdem ist er zur Arbeit gegangen*. پس از *obwohl* فعل به پایان جمله می‌رفت."
+      en: "The verb *ist* comes right after this word, so it must be the [[adverb]] *trotzdem*: *trotzdem ist er zur Arbeit gegangen*. After *obwohl* the verb would go to the end."
+      fa: "فعل *ist* بلافاصله بعد از این کلمه آمده است، پس این کلمه باید *trotzdem* باشد: *trotzdem ist er zur Arbeit gegangen*. بعد از *obwohl* فعل آخر جمله می‌رفت."
       de: "Direkt danach kommt das Verb *ist*. Darum muss es das Adverb *trotzdem* sein: *trotzdem ist er zur Arbeit gegangen*. Nach *obwohl* steht das Verb am Ende."
   - id: error-2
     type: find-error
@@ -340,7 +359,7 @@ questions:
     answer: trotzdem
     explanation:
       en: "Going to bed is what you expect when you are tired, so it should be *deshalb*."
-      fa: "به رخت‌خواب رفتن هنگام خستگی نتیجهٔ طبیعی است، پس باید *deshalb* بیاید."
+      fa: "خوابیدن موقع خستگی نتیجهٔ طبیعی است، پس باید *deshalb* بیاید."
       de: "Müde ins Bett gehen: Das erwartet man. Darum muss es *deshalb* heißen."
   - id: order-1
     type: word-order
@@ -349,8 +368,8 @@ questions:
       - [sie, geht, trotzdem, schwimmen]
       - [schwimmen, geht, sie, trotzdem]
     explanation:
-      en: "The verb *geht* is position 2. *Trotzdem* stands in position 1 or after the verb and subject."
-      fa: "فعل *geht* در جایگاه دوم است. *trotzdem* یا جایگاه اول را می‌گیرد یا پس از فعل و فاعل می‌آید."
+      en: "The verb *geht* is in [[position-2]]. *Trotzdem* takes position 1, or stands after the verb and the subject."
+      fa: "فعل *geht* در [[position-2]] است. *trotzdem* یا جای اول را می‌گیرد یا بعد از فعل و فاعل می‌آید."
       de: "Das Verb *geht* steht auf Position 2. *Trotzdem* ist Position 1 oder steht nach Verb und Subjekt."
   - id: order-2
     type: word-order
@@ -359,8 +378,8 @@ questions:
       - [er, ist, trotzdem, ins Büro gekommen]
       - [ins Büro gekommen, ist, er, trotzdem]
     explanation:
-      en: "The verb *ist* is position 2 and *gekommen* stays at the end. *Trotzdem* stands in position 1 or after *ist er*."
-      fa: "فعل *ist* در جایگاه دوم است و *gekommen* در پایان جمله می‌ماند. *trotzdem* یا جایگاه اول را می‌گیرد یا پس از *ist er* می‌آید."
+      en: "The verb *ist* is in [[position-2]], and *gekommen* stays at the end. *Trotzdem* takes position 1, or stands after *ist er*."
+      fa: "فعل *ist* در [[position-2]] است و *gekommen* آخر جمله می‌ماند. *trotzdem* یا جای اول را می‌گیرد یا بعد از *ist er* می‌آید."
       de: "Das Verb *ist* steht auf Position 2, *gekommen* am Ende. *Trotzdem* ist Position 1 oder steht nach *ist er*."
   - id: match-1
     type: matching
@@ -370,7 +389,7 @@ questions:
       - ["Wir gehen ins Schwimmbad, …", obwohl es sehr kalt ist.]
     explanation:
       en: "Heat is a reason to swim: *deshalb*. Cold speaks against it: *trotzdem*, or *obwohl* with the fact after the result."
-      fa: "گرما دلیلی برای شناست: *deshalb*. سرما با آن جور درنمی‌آید: *trotzdem*، یا *obwohl* که واقعیت را پس از نتیجه می‌آورد."
+      fa: "گرما دلیلی برای شنا کردن است: *deshalb*. سرما با شنا جور نیست: *trotzdem*، یا *obwohl* که واقعیت را بعد از نتیجه می‌گوید."
       de: "Bei Hitze schwimmen: Das erwartet man, also *deshalb*. Kälte spricht dagegen: *trotzdem*, oder *obwohl* mit dem Grund nach der Folge."
 
 review:
