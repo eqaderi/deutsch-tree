@@ -15,12 +15,16 @@ title:
 explanations:
   en:
     rule: |
-      English says "mine" instead of repeating the noun, and German says *meiner*, *meine* or *meins*: *Wem gehört die Tasche? – Das ist meine.* This word is a [[possessivpronomen]]. Unlike "mine", its ending changes with the noun it stands for.
+      English says "mine" instead of repeating the noun, and German says *meiner*, *meine* or *meins*: *Wem gehört die Tasche? – Das ist meine.* This word is a [[possessivpronomen]].
     points:
       - |
         The first part comes from the owner, as with the [[possessivartikel]]: *mein* for *ich*, *dein* for *du*, *sein* for *er* and *ihr* for *sie* (she). Peter is *er*: *Ist das Peters Jacke? – Ja, das ist seine.*
-      - |
-        The ending is the last letter of the [[artikel]] of the noun it stands for. Instead of *mein Schlüssel* (*der*) you say *meiner*, instead of *meine Tasche* (*die*) *meine*, and instead of *mein Handy* (*das*) *meins*. In the [[plural]] it is *meine* too.
+      - text: 'Unlike "mine", it ends in the last letter of the [[artikel]] of the noun it stands for:'
+        lines:
+          - { label: "*mein Schlüssel* (*der*)", text: "*meiner*" }
+          - { label: "*meine Tasche* (*die*)", text: "*meine*" }
+          - { label: "*mein Handy* (*das*)", text: "*meins*" }
+          - { label: "[[plural]]", text: "*meine*" }
       - |
         In the [[akkusativ]] only *meiner* changes, to *meinen*, as *der* becomes *den*: *Mein Laptop ist kaputt. Kann ich deinen benutzen?*
   fa:
@@ -29,8 +33,12 @@ explanations:
     points:
       - |
         اول کلمه را صاحب تعیین می‌کند، مثل [[possessivartikel]]: *mein* برای *ich*، *dein* برای *du*، *sein* برای *er* و *ihr* برای *sie* (او، زن). پیتر مثل *er* است: *Ist das Peters Jacke? – Ja, das ist seine.* (این کاپشن پیتر است؟ – بله، مال اوست)
-      - |
-        «مال من» هیچ‌وقت عوض نمی‌شود، ولی آخر این کلمه همان حرف آخر [[artikel]] اسمی است که جایش آمده. به‌جای *mein Schlüssel* (با *der*) می‌گویید *meiner*، به‌جای *meine Tasche* (با *die*) می‌گویید *meine* و به‌جای *mein Handy* (با *das*) می‌گویید *meins*. در [[plural]] هم *meine* می‌آید.
+      - text: "«مال من» هیچ‌وقت عوض نمی‌شود، ولی آخر این کلمه همان حرف آخر [[artikel]] اسمی است که جایش آمده:"
+        lines:
+          - { label: "*mein Schlüssel* (با *der*)", text: "*meiner*" }
+          - { label: "*meine Tasche* (با *die*)", text: "*meine*" }
+          - { label: "*mein Handy* (با *das*)", text: "*meins*" }
+          - { label: "[[plural]]", text: "*meine*" }
       - |
         در [[akkusativ]] فقط *meiner* عوض می‌شود و *meinen* می‌شود، همان‌طور که *der* می‌شود *den*: *Mein Laptop ist kaputt. Kann ich deinen benutzen?* (لپ‌تاپم خراب است؛ می‌توانم از مال تو استفاده کنم؟)
   de:
