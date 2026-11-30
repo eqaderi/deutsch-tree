@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!--
+    The app's icon, and the one source of its PNGs (`pnpm icons`, src/app-install/icons-cli.ts).
+    A tree on the page background, its crown in three bands of muted black, red and gold.
+    The whole tree stays inside the central circle of 80% that a maskable icon keeps.
+  -->
+  <title>Deutsch Tree</title>
+  <rect width="512" height="512" fill="#ece6dd"/>
+  <path d="M234 320L227 418Q226 432 240 432H272Q286 432 285 418L278 320Z" fill="#6f5a45"/>
+  <clipPath id="crown">
+    <circle cx="256" cy="170" r="100"/>
+    <circle cx="178" cy="234" r="84"/>
+    <circle cx="334" cy="234" r="84"/>
+    <circle cx="256" cy="262" r="96"/>
+  </clipPath>
+  <g clip-path="url(#crown)">
+    <rect x="88" y="70" width="336" height="96" fill="#3b3531"/>
+    <rect x="88" y="166" width="336" height="96" fill="#a84a3c"/>
+    <rect x="88" y="262" width="336" height="96" fill="#cf9f3e"/>
+    <path d="M88 166H424M88 262H424" stroke="#ece6dd" stroke-width="8"/>
+  </g>
+</svg>
