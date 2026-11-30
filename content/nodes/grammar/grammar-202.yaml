@@ -19,10 +19,15 @@ explanations:
     points:
       - |
         A [[modalpartikel]] never stands first. It stands in the middle of the sentence, after the verb and after a pronoun such as *du* or *mir*: *Wie heißt du denn?*
-      - |
-        In a request, *mal* makes it light and casual, like "just": *Warte mal!* The word *doch* turns a request into a friendly invitation: *Komm doch mit!* Together the order is always *doch mal*: *Ruf mich doch mal an!*
-      - |
-        In a [[aussagesatz]], *doch* reminds someone of what they already know: *Du kennst doch Anna.* The word *mal* makes a statement light too: *Ich frage mal den Kellner.*
+      - text: "In a request:"
+        lines:
+          - { label: "*mal*", text: 'makes it light and casual, like "just": *Warte mal!*' }
+          - { label: "*doch*", text: "turns it into a friendly invitation: *Komm doch mit!*" }
+          - { label: "Together", text: "the order is always *doch mal*: *Ruf mich doch mal an!*" }
+      - text: "In a [[aussagesatz]]:"
+        lines:
+          - { label: "*doch*", text: "reminds someone of what they already know: *Du kennst doch Anna.*" }
+          - { label: "*mal*", text: "makes a statement light too: *Ich frage mal den Kellner.*" }
       - |
         In a question, *denn* shows that you really want to know, and makes the question softer: *Was ist denn los?* This *denn* is only for questions. The *denn* that means "because" is another word: a [[konjunktion]] that joins two clauses.
   fa:
@@ -31,10 +36,18 @@ explanations:
     points:
       - |
         [[modalpartikel]] هیچ‌وقت اول جمله نمی‌آید. جای آن وسط جمله است، بعد از فعل و بعد از ضمیری مثل *du* یا *mir*: *Wie heißt du denn?*
-      - |
-        در درخواست، *mal* حرف را سبک و خودمانی می‌کند، مثل «یک لحظه» در «یک لحظه صبر کن»: *Warte mal!* کلمهٔ *doch* از درخواست یک دعوت دوستانه می‌سازد: *Komm doch mit!* وقتی هر دو با هم بیایند، ترتیبشان همیشه *doch mal* است: *Ruf mich doch mal an!*
-      - |
-        در [[aussagesatz]]، *doch* چیزی را یادآوری می‌کند که شنونده از قبل می‌داند: *Du kennst doch Anna.* (تو که آنا را می‌شناسی) کلمهٔ *mal* هم این‌جا حرف را سبک می‌کند: *Ich frage mal den Kellner.*
+      - text: "در درخواست:"
+        lines:
+          - { label: "*mal*", text: "حرف را سبک و خودمانی می‌کند، مثل «یک لحظه» در «یک لحظه صبر کن»: *Warte mal!*" }
+          - { label: "*doch*", text: "از درخواست یک دعوت دوستانه می‌سازد: *Komm doch mit!*" }
+          - { label: "هر دو با هم", text: "ترتیبشان همیشه *doch mal* است: *Ruf mich doch mal an!*" }
+      - text: "در [[aussagesatz]]:"
+        lines:
+          - {
+              label: "*doch*",
+              text: "چیزی را یادآوری می‌کند که شنونده از قبل می‌داند: *Du kennst doch Anna.* (تو که آنا را می‌شناسی)",
+            }
+          - { label: "*mal*", text: "این‌جا هم حرف را سبک می‌کند: *Ich frage mal den Kellner.*" }
       - |
         در سؤال، *denn* سؤال را نرم‌تر می‌کند و نشان می‌دهد که گوینده واقعاً می‌خواهد جواب را بداند: *Was ist denn los?* این *denn* فقط در سؤال می‌آید. *denn* به معنای «چون» کلمهٔ دیگری است: یک [[konjunktion]] که دو جمله را به هم وصل می‌کند.
   de:
