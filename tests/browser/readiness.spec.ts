@@ -256,7 +256,7 @@ test('the warning is as hard to miss in Persian, and the page reads right to lef
   await card.getByRole('button', { name: 'نشان دادن لینک‌های این امتحان' }).click()
   await expect(card.getByText('این سنجش نهایی شماست؟')).toBeVisible()
   await expect(linksOut(page)).toHaveCount(0)
-  await card.getByRole('button', { name: 'بله، لینک‌ها را نشان بده' }).click()
+  await card.getByRole('button', { name: 'بله، نشان دادن لینک‌ها' }).click()
   await expect(linksOut(card)).toHaveCount(2)
   await expect(card).toContainText('فقط صفحه‌های ۷ تا ۲۸ را ببینید.')
   await expect(card.getByText('Stufe B1')).toHaveAttribute('dir', 'ltr')
