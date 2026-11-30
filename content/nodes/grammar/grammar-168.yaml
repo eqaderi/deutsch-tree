@@ -19,24 +19,40 @@ explanations:
     points:
       - |
         *Nachdem* starts a [[nebensatz]], so the [[konjugiertes-verb]] comes last, even after the [[partizip-2]]: *nachdem wir gegessen hatten*.
+      - text: 'What the *nachdem* clause says was finished before the [[hauptsatz]]. So its verb goes one tense back, even where English says "after we ate":'
+        lines:
+          - label: "[[hauptsatz]] in the [[praeteritum]] or [[perfekt]]"
+            text: "the *nachdem* clause in the [[plusquamperfekt]] (*hatte* or *war* + [[partizip-2]]): *Nachdem wir gegessen hatten, gingen wir spazieren.*"
+          - label: "[[hauptsatz]] in the [[praesens]]"
+            text: "the *nachdem* clause in the [[perfekt]]: *Nachdem ich gegessen habe, gehe ich spazieren.*"
       - |
-        What the *nachdem* clause says was finished before the [[hauptsatz]], so its verb goes one tense back. With the [[hauptsatz]] in the [[praeteritum]] or [[perfekt]], the *nachdem* clause is in the [[plusquamperfekt]] (*hatte* or *war* + [[partizip-2]]): *Nachdem wir gegessen hatten, gingen wir spazieren.* English can say "after we ate" here; German cannot.
-      - |
-        With the [[hauptsatz]] in the [[praesens]], the *nachdem* clause is in the [[perfekt]]: *Nachdem ich gegessen habe, gehe ich spazieren.* A verb that forms its [[perfekt]] with *sein* takes *sein* here too: *Nachdem er angekommen war, …*
-      - |
-        After *nach* the noun is in the [[dativ]]: *nach dem Essen*. "After that" on its own is the [[adverb]] *danach*, and the verb comes right after it: *Danach haben wir zusammen gekocht.*
+        A verb that forms its [[perfekt]] with *sein* takes *sein* here too: *Nachdem er angekommen war, …*
+      - text: "Without a clause, *nach* or *danach* takes the place of *nachdem*:"
+        lines:
+          - label: "*nach*"
+            text: "before a noun, which is in the [[dativ]]: *nach dem Essen*"
+          - label: "*danach*"
+            text: '"after that" on its own, an [[adverb]] with the verb right after it: *Danach haben wir zusammen gekocht.*'
   fa:
     rule: |
       در فارسی پیش از اسم می‌گوییم «بعد از غذا» و پیش از یک جملهٔ کامل «بعد از این‌که غذا خوردیم». در زبان آلمانی هم کلمه عوض می‌شود: *nach dem Essen* و *nachdem wir gegessen hatten*. پس *nachdem* همان «بعد از این‌که» است.
     points:
       - |
         *nachdem* یک [[nebensatz]] را شروع می‌کند، پس [[konjugiertes-verb]] آخر از همه می‌آید، حتی بعد از [[partizip-2]]: *nachdem wir gegessen hatten*.
+      - text: "کار جملهٔ *nachdem* قبل از کار [[hauptsatz]] تمام شده است، پس فعل آن یک زمان عقب‌تر می‌آید:"
+        lines:
+          - label: "[[hauptsatz]] در [[praeteritum]] یا [[perfekt]]"
+            text: "جملهٔ *nachdem* در [[plusquamperfekt]]، یعنی *hatte* یا *war* با [[partizip-2]]: *Nachdem wir gegessen hatten, gingen wir spazieren.* (بعد از این‌که غذا خوردیم، به پیاده‌روی رفتیم)"
+          - label: "[[hauptsatz]] در [[praesens]]"
+            text: "جملهٔ *nachdem* در [[perfekt]]: *Nachdem ich gegessen habe, gehe ich spazieren.*"
       - |
-        کار جملهٔ *nachdem* قبل از کار [[hauptsatz]] تمام شده است، پس فعل آن یک زمان عقب‌تر می‌آید. اگر [[hauptsatz]] در [[praeteritum]] یا [[perfekt]] باشد، جملهٔ *nachdem* در [[plusquamperfekt]] می‌آید، یعنی *hatte* یا *war* با [[partizip-2]]: *Nachdem wir gegessen hatten, gingen wir spazieren.* (بعد از این‌که غذا خوردیم، به پیاده‌روی رفتیم)
-      - |
-        اگر [[hauptsatz]] در [[praesens]] باشد، جملهٔ *nachdem* در [[perfekt]] می‌آید: *Nachdem ich gegessen habe, gehe ich spazieren.* فعلی که [[perfekt]] را با *sein* می‌سازد، این‌جا هم *sein* می‌گیرد: *Nachdem er angekommen war, …*
-      - |
-        *nach* یک [[praeposition]] است و اسم بعد از آن در [[dativ]] می‌آید: *nach dem Essen*. «بعد از آن»، تنها و بدون جمله یا اسم، *danach* است و فعل بلافاصله پشت سرش می‌آید: *Danach haben wir zusammen gekocht.*
+        فعلی که [[perfekt]] را با *sein* می‌سازد، این‌جا هم *sein* می‌گیرد: *Nachdem er angekommen war, …*
+      - text: "بدون جمله، به‌جای *nachdem* کلمهٔ *nach* یا *danach* می‌آید:"
+        lines:
+          - label: "*nach*"
+            text: "یک [[praeposition]] است و اسم بعد از آن در [[dativ]] می‌آید: *nach dem Essen*"
+          - label: "*danach*"
+            text: "یعنی «بعد از آن»، تنها و بدون اسم، و فعل بلافاصله پشت سرش می‌آید: *Danach haben wir zusammen gekocht.*"
   de:
     rule: >
       Mit *nachdem* beginnt ein Nebensatz. Das konjugierte Verb steht am

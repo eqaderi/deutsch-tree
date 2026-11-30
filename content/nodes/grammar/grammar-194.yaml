@@ -18,8 +18,20 @@ explanations:
     rule: |
       English says "on Monday" for one Monday and "on Mondays" for every Monday. German does the same with *am Montag* and *montags*: *Montags habe ich Deutschkurs.* (I have German class on Mondays.)
     points:
-      - |
-        Times of day work the same way: *morgens* (in the mornings), *vormittags*, *mittags* (at lunchtime), *nachmittags* (in the afternoons) and *abends* (in the evenings). *Die Nacht* gives *nachts* (at night), with the *-s* too.
+      - text: "⏰ Times of day work the same way, with the *-s*:"
+        lines:
+          - label: "*morgens*"
+            text: "in the mornings"
+          - label: "*vormittags*"
+            text: "in the late mornings"
+          - label: "*mittags*"
+            text: "at lunchtime"
+          - label: "*nachmittags*"
+            text: "in the afternoons"
+          - label: "*abends*"
+            text: "in the evenings"
+          - label: "*nachts*"
+            text: "at night, from *die Nacht*"
       - |
         These words are [[adverb|adverbs]], not [[nomen|nouns]]. So they take no *am* and no [[artikel]], and they have a small letter: *Ich arbeite abends im Restaurant.* Only at the start of a sentence do they have a capital.
       - |
@@ -30,8 +42,20 @@ explanations:
     rule: |
       در فارسی «دوشنبه» یعنی یک دوشنبه و «دوشنبه‌ها» یعنی هر دوشنبه. در زبان آلمانی هم *am Montag* یعنی یک دوشنبه و *montags* یعنی هر دوشنبه. در فارسی به آخر کلمه «ها» اضافه می‌شود و در زبان آلمانی *-s*: *Montags habe ich Deutschkurs.* (دوشنبه‌ها کلاس آلمانی دارم).
     points:
-      - |
-        بخش‌های روز هم همین‌طورند: *morgens* (صبح‌ها)، *vormittags* (پیش از ظهرها)، *mittags* (ظهرها)، *nachmittags* (بعدازظهرها) و *abends* (سر شب). *die Nacht* هم با *-s* می‌شود *nachts* (شب‌ها).
+      - text: "⏰ بخش‌های روز هم همین‌طورند و *-s* می‌گیرند:"
+        lines:
+          - label: "*morgens*"
+            text: "صبح‌ها"
+          - label: "*vormittags*"
+            text: "پیش از ظهرها"
+          - label: "*mittags*"
+            text: "ظهرها"
+          - label: "*nachmittags*"
+            text: "بعدازظهرها"
+          - label: "*abends*"
+            text: "سر شب"
+          - label: "*nachts*"
+            text: "شب‌ها، از *die Nacht*"
       - |
         این کلمه‌ها [[adverb]] هستند، نه [[nomen]]. پس *am* و [[artikel]] نمی‌گیرند و با حرف کوچک نوشته می‌شوند: *Ich arbeite abends im Restaurant.* (شب‌ها در رستوران کار می‌کنم). فقط اول جمله با حرف بزرگ شروع می‌شوند.
       - |
