@@ -207,13 +207,22 @@ test('the description of the page is in the learner’s language', async ({ page
   )
 })
 
-test.describe('on a first visit with a Persian browser', () => {
-  test.use({ locale: 'fa-IR' })
+test.describe('on a first visit', () => {
+  test.use({ firstLanguage: null })
 
-  test('the site opens in Persian', async ({ page }) => {
+  test('the site opens in Persian, whatever language the browser is in', async ({ page }) => {
     await page.goto('./')
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('آلمانی از صفر تا \u2066B1\u2069')
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+  })
+
+  test('a learner who chose English gets English after a reload', async ({ page }) => {
+    await page.goto('./')
+    await page.getByRole('button', { name: 'English' }).click()
+    await page.reload()
+
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('German from zero to B1')
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr')
   })
 })
