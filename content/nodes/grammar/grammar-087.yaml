@@ -14,24 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      A question word asks for one piece of information and stands at the
-      start of the question: *wo* (where), *woher* (where from), *wohin*
-      (where to), *wann* (when), *wie* (how), *wie viel* (how much) and
-      *warum* (why). English has one "where", German has three: *wo* asks for
-      the place, *woher* for the starting point, *wohin* for the goal. *Wie*
-      also asks for a name (*Wie heißt du?*) and goes with an adjective (*Wie
-      alt bist du?*). *Wie viel* is two words; before a plural noun it is *wie
-      viele*: *Wie viele Kinder hast du?*
+    rule: |
+      As in English, a [[fragewort]] asks for one piece of information and stands at the start of the question: *Wo wohnst du?* (Where do you live?) Most German question words start with *w*, as most English ones start with "wh".
+    points:
+      - |
+        English has one "where", German has three. *Wo* asks for the place where someone is, *woher* for where they come from, and *wohin* for where they go: *Woher kommst du?* (Where are you from?)
+      - |
+        *Wann* (when) asks for a time and *warum* (why) for a reason: *Wann kommst du?*
+      - |
+        *Wie* (how) also asks for a name: *Wie heißt du?* (What's your name?) With an [[adjektiv]] it asks how much of something: *Wie alt bist du?* (How old are you?)
+      - |
+        *Wie viel* (how much) is two words and asks for a price or an amount: *Wie viel kostet das?* Before a noun in the [[plural]] it is *wie viele* (how many): *Wie viele Kinder hast du?*
   fa:
-    rule: >
-      واژهٔ پرسشی یک آگاهی مشخص را می‌پرسد و در آغاز پرسش می‌آید: *wo*
-      (کجا)، *woher* (از کجا)، *wohin* (به کجا)، *wann* (کی، چه وقت)، *wie*
-      (چطور، چگونه)، *wie viel* (چقدر) و *warum* (چرا). آلمانی برای «کجا» سه
-      واژه دارد: *wo* جای چیزی را می‌پرسد، *woher* مبدأ را و *wohin* مقصد را.
-      *wie* برای پرسیدن نام هم به کار می‌رود (*Wie heißt du?*) و با صفت هم
-      می‌آید (*Wie alt bist du?*، «چند سالت است؟»). *wie viel* دو واژهٔ جداست؛
-      پیش از اسم جمع *wie viele* می‌آید: *Wie viele Kinder hast du?*
+    rule: |
+      مثل «کجا» و «چرا» در فارسی، [[fragewort]] یک چیز مشخص را می‌پرسد: یک جا، یک زمان یا یک دلیل. در زبان آلمانی این کلمه همیشه اول سؤال می‌آید: *Wo wohnst du?* (کجا زندگی می‌کنی؟) بیشتر این کلمه‌ها با حرف *w* شروع می‌شوند.
+    points:
+      - |
+        در فارسی می‌گوییم «کجا»، «از کجا» و «به کجا». زبان آلمانی هم برای این‌ها سه کلمه دارد: *wo*، *woher* و *wohin*. *wo* جایی را می‌پرسد که کسی در آن است، *woher* جایی را که از آن می‌آید و *wohin* جایی را که به آن می‌رود.
+      - |
+        *wann* (چه وقت) زمان را می‌پرسد و *warum* (چرا) دلیل را: *Wann kommst du?* (کی می‌آیی؟)
+      - |
+        *wie* (چطور) اسم را هم می‌پرسد: *Wie heißt du?* (اسمت چیست؟) با یک [[adjektiv]]، *wie* یعنی «چقدر» یا «چند»: *Wie alt bist du?* (چند سالت است؟)
+      - |
+        *wie viel* (چقدر، چند) دو کلمهٔ جداست و قیمت یا مقدار را می‌پرسد: *Wie viel kostet das?* (این چند است؟) اگر بعدش اسمی در [[plural]] بیاید، *wie viele* (چند تا) می‌گویید: *Wie viele Kinder hast du?* (چند بچه داری؟)
   de:
     rule: >
       Ein Fragewort fragt nach einer Information. Es steht am Anfang von der
@@ -65,7 +70,7 @@ diagrams:
         where the ball was or will be.
       fa: >
         *wo?* جایی را می‌پرسد که چیزی در آن است، *woher?* جایی را که از آن
-        می‌آید و *wohin?* جایی را که به آن می‌رود. دایرهٔ خط‌چین جای پیشین یا
+        می‌آید و *wohin?* جایی را که به آن می‌رود. دایرهٔ خط‌چین جای قبلی یا
         جای بعدی توپ را نشان می‌دهد.
       de: >
         *Wo?* fragt nach dem Ort, an dem etwas ist. *Woher?* fragt nach dem
@@ -129,26 +134,26 @@ mistakes:
   - wrong: Wo kommst du?
     right: Woher kommst du?
     why:
-      en: "To ask where someone is from, say *woher*. *Wo* asks only where someone or something is."
-      fa: "برای پرسیدن این‌که کسی اهل کجاست *woher* به کار می‌رود. *wo* فقط جای کسی یا چیزی را می‌پرسد."
+      en: "To ask where someone comes from, use *woher*. *Wo* asks only where someone or something is."
+      fa: "برای این‌که بپرسید کسی اهل کجاست، *woher* بگویید. *wo* فقط می‌پرسد کسی یا چیزی کجاست."
       de: "Man fragt *Woher kommst du?* *Wo* fragt nur nach dem Ort, an dem etwas ist."
   - wrong: Wo fährst du?
     right: Wohin fährst du?
     why:
-      en: "*Fahren* goes to a goal, so ask with *wohin*."
-      fa: "*fahren* به سوی مقصدی است، پس با *wohin* می‌پرسیم."
+      en: "*Fahren* means going to a place, so ask with *wohin* (where to)."
+      fa: "*fahren* (با ماشین یا قطار رفتن) یعنی رفتن به جایی، پس با *wohin* (به کجا) بپرسید."
       de: "Bei *fahren* gibt es ein Ziel. Darum fragt man mit *wohin*."
   - wrong: Wenn kommst du?
     right: Wann kommst du?
     why:
-      en: 'The question word for "when" is *wann*. *Wenn* is a different word that you will meet later.'
-      fa: "واژهٔ پرسشی برای «کی» *wann* است. *wenn* واژهٔ دیگری است که بعدها با آن آشنا می‌شوید."
+      en: 'The [[fragewort]] for "when" is *wann*. *Wenn* is a different word that you will meet later.'
+      fa: "[[fragewort]] برای «چه وقت» *wann* است. *wenn* کلمهٔ دیگری است که بعداً با آن آشنا می‌شوید."
       de: "Das Fragewort ist *wann*. *Wenn* ist ein anderes Wort. Das kommt später."
   - wrong: Wieviel kostet das?
     right: Wie viel kostet das?
     why:
       en: "*Wie viel* is written as two words."
-      fa: "*wie viel* دو واژهٔ جدا نوشته می‌شود."
+      fa: "*wie viel* دو کلمهٔ جدا نوشته می‌شود."
       de: "*Wie viel* schreibt man in zwei Wörtern."
 
 questions:
@@ -159,7 +164,7 @@ questions:
     answer: Wo
     explanation:
       en: "The answer is a place where someone is, so *wo*."
-      fa: "پاسخ، جایی است که کسی در آن است، پس *wo* می‌آید."
+      fa: "جواب جایی است که کسی در آن است، پس *wo* می‌آید."
       de: "Die Antwort ist ein Ort: *wo*."
   - id: gap-2
     type: gap-fill
@@ -168,7 +173,7 @@ questions:
     answer: Woher
     explanation:
       en: "*Aus der Türkei* is where someone comes from, so *woher*."
-      fa: "*aus der Türkei* مبدأ را نشان می‌دهد، پس *woher* می‌آید."
+      fa: "*aus der Türkei* (از ترکیه) جایی است که کسی از آن می‌آید، پس *woher* می‌آید."
       de: "*Aus der Türkei* ist der Start: *woher*."
   - id: gap-3
     type: gap-fill
@@ -176,8 +181,8 @@ questions:
     options: [Wohin, Wo, Woher]
     answer: Wohin
     explanation:
-      en: "*Nach Berlin* is a goal, so *wohin*."
-      fa: "*nach Berlin* مقصد را نشان می‌دهد، پس *wohin* می‌آید."
+      en: "*Nach Berlin* is where someone goes, so *wohin*."
+      fa: "*nach Berlin* (به برلین) جایی است که کسی به آن می‌رود، پس *wohin* می‌آید."
       de: "*Nach Berlin* ist das Ziel: *wohin*."
   - id: gap-4
     type: gap-fill
@@ -186,7 +191,7 @@ questions:
     answer: Wann
     explanation:
       en: "The answer is a time, so *wann*."
-      fa: "پاسخ یک زمان است، پس *wann* می‌آید."
+      fa: "جواب یک زمان است، پس *wann* می‌آید."
       de: "Die Antwort ist eine Zeit: *wann*."
   - id: gap-5
     type: gap-fill
@@ -195,7 +200,7 @@ questions:
     answer: Wie
     explanation:
       en: "You ask for a name with *wie*: *Wie heißt du?*"
-      fa: "نام را با *wie* می‌پرسیم: *Wie heißt du?*"
+      fa: "اسم را با *wie* می‌پرسید: *Wie heißt du?*"
       de: "Nach dem Namen fragt man mit *wie*: *Wie heißt du?*"
   - id: gap-6
     type: gap-fill
@@ -204,7 +209,7 @@ questions:
     answer: Wie viel
     explanation:
       en: "You ask for a price with *wie viel*."
-      fa: "قیمت را با *wie viel* می‌پرسیم."
+      fa: "قیمت را با *wie viel* می‌پرسید."
       de: "Nach dem Preis fragt man mit *wie viel*."
   - id: choice-1
     type: multiple-choice
@@ -213,7 +218,7 @@ questions:
     answer: Warum
     explanation:
       en: "The answer gives a reason, so *warum*."
-      fa: "پاسخ دلیلی را می‌گوید، پس *warum* می‌آید."
+      fa: "جواب یک دلیل است، پس *warum* می‌آید."
       de: "Die Antwort ist ein Grund: *warum*."
   - id: choice-2
     type: multiple-choice
@@ -221,8 +226,8 @@ questions:
     options: [Wie viele, Wie, Wann]
     answer: Wie viele
     explanation:
-      en: "You ask for a number of things with *wie viele* before a plural noun."
-      fa: "شمار چیزها را با *wie viele* پیش از اسم جمع می‌پرسیم."
+      en: "You ask for a number of things with *wie viele* before a noun in the [[plural]]."
+      fa: "تعداد را با *wie viele* می‌پرسید، پیش از اسمی که [[plural]] است."
       de: "Nach einer Zahl fragt man vor einem Nomen im Plural mit *wie viele*."
   - id: true-1
     type: true-false
@@ -230,15 +235,15 @@ questions:
     answer: false
     explanation:
       en: "*Aus Spanien* is where someone comes from, so the question is *Woher kommst du?*"
-      fa: "*aus Spanien* مبدأ را نشان می‌دهد، پس پرسش درست *Woher kommst du?* است."
+      fa: "*aus Spanien* (از اسپانیا) جایی است که کسی از آن می‌آید، پس سؤال درست *Woher kommst du?* است."
       de: "*Aus Spanien* ist der Start. Richtig ist: *Woher kommst du?*"
   - id: true-2
     type: true-false
     prompt: Wohin gehst du? – Nach Hause.
     answer: true
     explanation:
-      en: "*Nach Hause* is a goal, so *wohin* is right. The sentence is correct."
-      fa: "*nach Hause* مقصد است، پس *wohin* درست است. جمله درست است."
+      en: "*Nach Hause* is where someone goes, so *wohin* is right. The sentence is correct."
+      fa: "*nach Hause* (به خانه) جایی است که کسی به آن می‌رود، پس *wohin* درست است. جمله درست است."
       de: "*Nach Hause* ist das Ziel, also *wohin*. Der Satz ist richtig."
   - id: true-3
     type: true-false
@@ -246,15 +251,15 @@ questions:
     answer: true
     explanation:
       en: "*Am Montag* is a time, so *wann* is right. The sentence is correct."
-      fa: "*am Montag* یک زمان است، پس *wann* درست است. جمله درست است."
+      fa: "*am Montag* (دوشنبه) یک زمان است، پس *wann* درست است. جمله درست است."
       de: "*Am Montag* ist eine Zeit, also *wann*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Wenn kommt der Bus?
     answer: false
     explanation:
-      en: "The question word is *wann*: *Wann kommt der Bus?*"
-      fa: "واژهٔ پرسشی *wann* است: *Wann kommt der Bus?*"
+      en: "The [[fragewort]] is *wann*: *Wann kommt der Bus?*"
+      fa: "[[fragewort]] این‌جا *wann* است: *Wann kommt der Bus?*"
       de: "Das Fragewort ist *wann*: *Wann kommt der Bus?*"
   - id: typed-gap-1
     type: typed-gap-fill
@@ -262,15 +267,15 @@ questions:
     answers: [Woher, Von wo]
     explanation:
       en: "*Aus Syrien* is where someone comes from, so *woher*."
-      fa: "*aus Syrien* مبدأ را نشان می‌دهد، پس *woher* می‌آید."
+      fa: "*aus Syrien* (از سوریه) جایی است که کسی از آن می‌آید، پس *woher* می‌آید."
       de: "*Aus Syrien* ist der Start: *woher*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: ___ fährst du am Wochenende? – Nach Hamburg.
     answers: [Wohin]
     explanation:
-      en: "*Nach Hamburg* is a goal, so *wohin*."
-      fa: "*nach Hamburg* مقصد را نشان می‌دهد، پس *wohin* می‌آید."
+      en: "*Nach Hamburg* is where someone goes, so *wohin*."
+      fa: "*nach Hamburg* (به هامبورگ) جایی است که کسی به آن می‌رود، پس *wohin* می‌آید."
       de: "*Nach Hamburg* ist das Ziel: *wohin*."
   - id: typed-gap-3
     type: typed-gap-fill
@@ -278,23 +283,23 @@ questions:
     answers: [Wo]
     explanation:
       en: "The answer is a place where something is, so *wo*."
-      fa: "پاسخ، جایی است که چیزی در آن است، پس *wo* می‌آید."
+      fa: "جواب جایی است که چیزی در آن است، پس *wo* می‌آید."
       de: "Die Antwort ist ein Ort: *wo*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: ___ alt bist du? – Ich bin dreißig.
     answers: [Wie]
     explanation:
-      en: "*Wie* goes with an adjective: *Wie alt bist du?*"
-      fa: "*wie* با صفت می‌آید: *Wie alt bist du?*"
+      en: "*Wie* goes with an [[adjektiv]]: *Wie alt bist du?*"
+      fa: "*wie* با یک [[adjektiv]] می‌آید: *Wie alt bist du?*"
       de: "*Wie* steht mit einem Adjektiv: *Wie alt bist du?*"
   - id: error-1
     type: find-error
     prompt: Wann kommen Sie? – Aus Österreich.
     answer: Wann
     explanation:
-      en: "*Aus Österreich* is where someone comes from, so the question word is *woher*."
-      fa: "*aus Österreich* مبدأ را نشان می‌دهد، پس واژهٔ پرسشی *woher* است."
+      en: "*Aus Österreich* is where someone comes from, so the [[fragewort]] is *woher*."
+      fa: "*aus Österreich* (از اتریش) جایی است که کسی از آن می‌آید، پس [[fragewort]] درست *woher* است."
       de: "*Aus Österreich* ist der Start. Das Fragewort ist *woher*."
   - id: match-1
     type: matching
@@ -304,7 +309,7 @@ questions:
       - [wohin, nach Berlin]
     explanation:
       en: "*Wo*: the place (*in*). *Woher*: where from (*aus*). *Wohin*: where to (*nach*)."
-      fa: "*wo*: جای چیزی (*in*). *woher*: مبدأ (*aus*). *wohin*: مقصد (*nach*)."
+      fa: "*wo*: کجا (*in*). *woher*: از کجا (*aus*). *wohin*: به کجا (*nach*)."
       de: "*Wo*: der Ort (*in*). *Woher*: der Start (*aus*). *Wohin*: das Ziel (*nach*)."
   - id: match-2
     type: matching
@@ -322,8 +327,8 @@ questions:
       - [wann, beginnt, der Kurs]
     end: "?"
     explanation:
-      en: "The question word comes first, then the verb, then the subject."
-      fa: "اول واژهٔ پرسشی می‌آید، سپس فعل و بعد فاعل."
+      en: "The [[fragewort]] comes first, then the verb, then the [[subjekt]]."
+      fa: "اول [[fragewort]] می‌آید، بعد فعل و بعد [[subjekt]]."
       de: "Zuerst kommt das Fragewort, dann das Verb, dann das Subjekt."
 
 review:

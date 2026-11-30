@@ -14,21 +14,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      A yes/no question is answered with *ja* (yes) or *nein* (no). A
-      negative question has *nicht* (not) or *kein* (no, not a) in it: *Kommst
-      du nicht?* When the answer to it is positive, say *doch*: *Doch, ich
-      komme.* When you agree with the negative, say *nein*: *Nein, ich komme
-      nicht.* So after a negative question *ja* is wrong; *doch* says "yes,
-      it is so after all".
+    rule: |
+      A [[ja-nein-frage]] gets *ja* (yes) or *nein* (no). But when the question has *nicht* (not) or *kein* (no, not a) in it, a "yes" answer is *doch*: *Kommst du nicht? – Doch, ich komme.*
+    points:
+      - |
+        A question with *nicht* or *kein* is a negative question: *Kommst du nicht?* *Hast du keine Zeit?*
+      - |
+        If the answer is "yes, it is so after all", say *doch*, never *ja*: *Doch, ich komme.* English says "yes" here, which can be unclear; German has its own word.
+      - |
+        If you agree with the negative, say *nein*: *Nein, ich komme nicht.*
   fa:
-    rule: >
-      پاسخ پرسش بله یا نه *ja* (بله) یا *nein* (نه) است. پرسش منفی *nicht*
-      (نه، نمی‌…) یا *kein* (هیچ) دارد: *Kommst du nicht?* («نمی‌آیی؟»). اگر
-      پاسخ این پرسش مثبت باشد، *doch* می‌گوییم: *Doch, ich komme.* *doch* درست
-      مانند «چرا» در فارسی است: «نمی‌آیی؟ – چرا، می‌آیم.» اگر منفی بودن را
-      تأیید کنیم، *nein* می‌گوییم: *Nein, ich komme nicht.* بنابراین پس از پرسش منفی
-      *ja* نادرست است.
+    rule: |
+      در فارسی اگر کسی بپرسد «نمی‌آیی؟» و بخواهید بگویید می‌آیید، جواب می‌دهید «چرا، می‌آیم». *doch* در زبان آلمانی درست همین «چرا» است: *Kommst du nicht? – Doch, ich komme.* به [[ja-nein-frage]] معمولی، مثل فارسی، *ja* (بله) یا *nein* (نه) جواب می‌دهید.
+    points:
+      - |
+        سؤالی که *nicht* (نه) یا *kein* (هیچ) دارد، سؤال منفی است: *Kommst du nicht?* (نمی‌آیی؟)، *Hast du keine Zeit?* (وقت نداری؟)
+      - |
+        اگر به سؤال منفی جواب مثبت می‌دهید، *doch* بگویید، نه *ja*: *Doch, ich komme.* (چرا، می‌آیم).
+      - |
+        اگر جواب شما هم منفی است، *nein* بگویید، مثل «نه» در فارسی: *Nein, ich komme nicht.* (نه، نمی‌آیم).
   de:
     rule: >
       Auf eine Ja/Nein-Frage antwortet man mit *ja* oder *nein*. Eine negative
@@ -72,20 +76,20 @@ mistakes:
   - wrong: Kommst du nicht? – Ja, ich komme.
     right: Kommst du nicht? – Doch, ich komme.
     why:
-      en: "After a negative question a positive answer starts with *doch*, not *ja*."
-      fa: "پس از پرسش منفی، پاسخ مثبت با *doch* آغاز می‌شود، نه با *ja*؛ مانند «چرا» در فارسی."
+      en: "After a negative question, a positive answer starts with *doch*, not *ja*."
+      fa: "بعد از سؤال منفی، جواب مثبت با *doch* شروع می‌شود، نه با *ja*، مثل «چرا» در فارسی."
       de: "Nach einer negativen Frage beginnt eine positive Antwort mit *doch*, nicht mit *ja*."
   - wrong: Hast du keine Zeit? – Doch, ich habe keine Zeit.
     right: Hast du keine Zeit? – Nein, ich habe keine Zeit.
     why:
-      en: "*Doch* says the opposite of the negative. To agree that you have no time, say *nein*."
-      fa: "*doch* خلاف منفی بودن پرسش را می‌گوید. برای تأیید این‌که وقت ندارید، *nein* بگویید."
+      en: "*Doch* says the opposite of the negative question. To agree that you have no time, say *nein*."
+      fa: "*doch* جواب مثبت به سؤال منفی است. اگر واقعاً وقت ندارید، *nein* بگویید، مثل «نه، ندارم» در فارسی."
       de: "*Doch* sagt das Gegenteil. Hat man keine Zeit, sagt man *nein*."
   - wrong: Bist du müde? – Doch, sehr.
     right: Bist du müde? – Ja, sehr.
     why:
       en: "*Doch* answers only a negative question. A question without *nicht* or *kein* gets *ja*."
-      fa: "*doch* فقط پاسخ پرسش منفی است. پرسش بی *nicht* یا *kein* پاسخ *ja* می‌گیرد."
+      fa: "*doch* فقط جواب سؤال منفی است، پس به سؤالی که *nicht* یا *kein* ندارد، *ja* جواب می‌دهید. در فارسی هم به «خسته‌ای؟» نمی‌گوییم «چرا»."
       de: "*Doch* sagt man nur nach einer negativen Frage. Ohne *nicht* oder *kein* sagt man *ja*."
 
 questions:
@@ -96,7 +100,7 @@ questions:
     answer: Doch
     explanation:
       en: "A negative question with a positive answer: *doch*."
-      fa: "پرسش منفی با پاسخ مثبت: *doch*."
+      fa: "سؤال منفی است و جواب مثبت، پس *doch*."
       de: "Negative Frage, positive Antwort: *doch*."
   - id: gap-2
     type: gap-fill
@@ -105,7 +109,7 @@ questions:
     answer: Ja
     explanation:
       en: "The question has no *nicht*, so a positive answer is *ja*."
-      fa: "پرسش *nicht* ندارد، پس پاسخ مثبت *ja* است."
+      fa: "سؤال *nicht* ندارد، پس جواب مثبت *ja* است."
       de: "Die Frage hat kein *nicht*. Die positive Antwort ist *ja*."
   - id: gap-3
     type: gap-fill
@@ -114,7 +118,7 @@ questions:
     answer: Nein
     explanation:
       en: "You agree with the negative question, so *nein*."
-      fa: "پاسخ، منفی بودن پرسش را تأیید می‌کند، پس *nein* می‌آید."
+      fa: "جواب هم مثل سؤال منفی است، پس *nein*."
       de: "Die Antwort ist auch negativ: *nein*."
   - id: gap-4
     type: gap-fill
@@ -123,7 +127,7 @@ questions:
     answer: Doch
     explanation:
       en: "A negative question with a positive answer: *doch*."
-      fa: "پرسش منفی با پاسخ مثبت: *doch*."
+      fa: "سؤال منفی است و جواب مثبت، پس *doch*."
       de: "Negative Frage, positive Antwort: *doch*."
   - id: gap-5
     type: gap-fill
@@ -132,7 +136,7 @@ questions:
     answer: Nein
     explanation:
       en: "The answer is negative, so *nein*."
-      fa: "پاسخ منفی است، پس *nein* می‌آید."
+      fa: "جواب منفی است، پس *nein*."
       de: "Die Antwort ist negativ: *nein*."
   - id: gap-6
     type: gap-fill
@@ -141,7 +145,7 @@ questions:
     answer: Doch
     explanation:
       en: "A negative question (*keine*) with a positive answer: *doch*."
-      fa: "پرسش منفی (*keine*) با پاسخ مثبت: *doch*."
+      fa: "سؤال با *keine* منفی است و جواب مثبت، پس *doch*."
       de: "Negative Frage (*keine*), positive Antwort: *doch*."
   - id: gap-7
     type: gap-fill
@@ -150,7 +154,7 @@ questions:
     answer: Ja
     explanation:
       en: "The question has no *nicht* or *kein*, so a positive answer is *ja*."
-      fa: "پرسش *nicht* یا *kein* ندارد، پس پاسخ مثبت *ja* است."
+      fa: "سؤال *nicht* یا *kein* ندارد، پس جواب مثبت *ja* است."
       de: "Die Frage hat kein *nicht* und kein *kein*. Die positive Antwort ist *ja*."
   - id: choice-1
     type: multiple-choice
@@ -159,7 +163,7 @@ questions:
     answer: Doch, ich habe ein Handy.
     explanation:
       en: "You do have a phone, so the answer to the negative question is *doch*."
-      fa: "گوشی دارید، پس پاسخ پرسش منفی *doch* است."
+      fa: "گوشی دارید، پس جواب این سؤال منفی *doch* است."
       de: "Man hat ein Handy. Die Antwort auf die negative Frage ist *doch*."
   - id: choice-2
     type: multiple-choice
@@ -168,7 +172,7 @@ questions:
     answer: Nein, ich wohne in Hamburg.
     explanation:
       en: "You agree that you do not live in Berlin, so *nein*."
-      fa: "تأیید می‌کنید که در برلین زندگی نمی‌کنید، پس *nein* می‌آید."
+      fa: "قبول دارید که در برلین زندگی نمی‌کنید، پس *nein*."
       de: "Man wohnt nicht in Berlin. Die Antwort ist negativ: *nein*."
   - id: true-1
     type: true-false
@@ -176,7 +180,7 @@ questions:
     answer: false
     explanation:
       en: "After a negative question a positive answer is *doch*: *Doch, sehr.*"
-      fa: "پس از پرسش منفی، پاسخ مثبت *doch* است: *Doch, sehr.*"
+      fa: "بعد از سؤال منفی، جواب مثبت *doch* است: *Doch, sehr.*"
       de: "Nach einer negativen Frage sagt man positiv *doch*: *Doch, sehr.*"
   - id: true-2
     type: true-false
@@ -184,7 +188,7 @@ questions:
     answer: true
     explanation:
       en: "A negative question with a positive answer: *doch*. The sentence is correct."
-      fa: "پرسش منفی با پاسخ مثبت: *doch*. جمله درست است."
+      fa: "سؤال منفی است و جواب مثبت، پس *doch*. جمله درست است."
       de: "Negative Frage, positive Antwort: *doch*. Der Satz ist richtig."
   - id: true-3
     type: true-false
@@ -192,7 +196,7 @@ questions:
     answer: false
     explanation:
       en: "The question is not negative, so the answer is *ja*: *Ja, ich habe Hunger.*"
-      fa: "پرسش منفی نیست، پس پاسخ *ja* است: *Ja, ich habe Hunger.*"
+      fa: "سؤال منفی نیست، پس جواب *ja* است: *Ja, ich habe Hunger.*"
       de: "Die Frage ist nicht negativ. Die Antwort ist *ja*: *Ja, ich habe Hunger.*"
   - id: true-4
     type: true-false
@@ -200,7 +204,7 @@ questions:
     answer: true
     explanation:
       en: "You agree with the negative question, so *nein*. The sentence is correct."
-      fa: "پاسخ، منفی بودن پرسش را تأیید می‌کند، پس *nein* درست است. جمله درست است."
+      fa: "جواب هم مثل سؤال منفی است، پس *nein* درست است. جمله درست است."
       de: "Die Antwort ist auch negativ: *nein*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
@@ -208,7 +212,7 @@ questions:
     answers: [Doch]
     explanation:
       en: "A negative question with a positive answer: *doch*."
-      fa: "پرسش منفی با پاسخ مثبت: *doch*."
+      fa: "سؤال منفی است و جواب مثبت، پس *doch*."
       de: "Negative Frage, positive Antwort: *doch*."
   - id: typed-gap-2
     type: typed-gap-fill
@@ -216,7 +220,7 @@ questions:
     answers: [Nein]
     explanation:
       en: "You agree with the negative question, so *nein*."
-      fa: "پاسخ، منفی بودن پرسش را تأیید می‌کند، پس *nein* می‌آید."
+      fa: "جواب هم مثل سؤال منفی است، پس *nein*."
       de: "Die Antwort ist auch negativ: *nein*."
   - id: typed-gap-3
     type: typed-gap-fill
@@ -224,7 +228,7 @@ questions:
     answers: [Ja]
     explanation:
       en: "The question is not negative, so a positive answer is *ja*."
-      fa: "پرسش منفی نیست، پس پاسخ مثبت *ja* است."
+      fa: "سؤال منفی نیست، پس جواب مثبت *ja* است."
       de: "Die Frage ist nicht negativ. Die positive Antwort ist *ja*."
 
 review:

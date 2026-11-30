@@ -174,6 +174,23 @@
       می‌دهم). بعد از *mit* (با)، *bei* (پیش) و *zu* (به) هم همین شکل می‌آید.
       در این شکل *der* و *das* می‌شوند *dem*، و *die* می‌شود *der*.
 
+- id: genitiv
+  name:
+    en: "*Genitiv*"
+    fa: "*Genitiv*"
+  equivalent:
+    en: genitive
+    fa: حالت ملکی
+  explanation:
+    en: >-
+      The form that shows whose something is. With a name it is just an
+      *-s*: *Annas Buch* (Anna's book). English does the same with "'s", but
+      German writes no apostrophe.
+    fa: >-
+      شکلی که نشان می‌دهد چیزی مال کیست. با یک نام، فقط یک *-s* به نام
+      اضافه می‌شود: *Annas Buch* (کتاب آنا). در فارسی صاحب بعد از آن چیز
+      می‌آید، ولی در زبان آلمانی پیش از آن.
+
 # --- Tenses and verb forms ----------------------------------------------------
 
 - id: praesens
@@ -555,6 +572,24 @@
       شکلی بگیرد: *mit dem Bus* (با اتوبوس)، *für den Mann* (برای مرد). در
       فارسی حرف اضافه شکل اسم را عوض نمی‌کند.
 
+- id: personalpronomen
+  name:
+    en: personal pronoun
+    fa: "*Personalpronomen*"
+  equivalent:
+    fa: ضمیر شخصی
+  explanation:
+    en: >-
+      A short word that stands for a person or a thing, like English "I",
+      "you" and "she": *ich*, *du*, *er*, *sie* … In *Wo ist der Schlüssel?
+      – Er liegt hier.* (Where is the key? – It's here), *er* stands for *der
+      Schlüssel*.
+    fa: >-
+      کلمهٔ کوتاهی که جای اسم یک آدم یا یک چیز را می‌گیرد، مثل «من»، «تو» و
+      «او» در فارسی: *ich*، *du*، *er*، *sie* و چند کلمهٔ دیگر. در *Wo ist der
+      Schlüssel? – Er liegt hier.* (کلید کجاست؟ – این‌جاست)، *er* جای *der
+      Schlüssel* را گرفته است.
+
 - id: adjektiv
   name:
     en: adjective
@@ -572,6 +607,38 @@
       *müde* (خسته). پیش از اسم، آخرش عوض می‌شود: *ein neues Auto* (یک ماشین
       نو). بعد از *sein* (بودن) عوض نمی‌شود: *Das Auto ist neu.* (ماشین نو
       است)
+
+- id: adverb
+  name:
+    en: adverb
+    fa: "*Adverb*"
+  equivalent:
+    fa: قید
+  explanation:
+    en: >-
+      A word that says when, how often, where or how something happens:
+      *Ich komme morgen.* (I'm coming tomorrow). Its form does not change
+      with the rest of the sentence.
+    fa: >-
+      کلمه‌ای که می‌گوید کاری کی، هر چند وقت یک بار، کجا یا چطور انجام
+      می‌شود: *Ich komme morgen.* (فردا می‌آیم). شکلش با بقیهٔ جمله عوض
+      نمی‌شود. در فارسی هم «فردا» و «همیشه» قید هستند.
+
+- id: ordinalzahl
+  name:
+    en: ordinal number
+    fa: "*Ordinalzahl*"
+  equivalent:
+    fa: عدد ترتیبی
+  explanation:
+    en: >-
+      A number that gives a place in a row, like "first" or "third" in
+      English: *der dritte Mai* (the third of May). Written in figures, it
+      has a point after it: *der 3. Mai*.
+    fa: >-
+      عددی که جای چیزی را در یک ردیف نشان می‌دهد، مثل «اول» و «سوم» در
+      فارسی: *der dritte Mai* (سوم مه). وقتی با رقم نوشته شود، بعد از آن نقطه
+      می‌آید: *der 3. Mai*.
 
 - id: maskulin
   name:
@@ -753,6 +820,65 @@
       «ندارم».
 
 # --- Sentences ----------------------------------------------------------------
+
+- id: aussagesatz
+  name:
+    en: statement
+    fa: "*Aussagesatz*"
+  equivalent:
+    fa: جملهٔ خبری
+  explanation:
+    en: >-
+      A sentence that tells something, not a question or a request: *Ich
+      wohne in Berlin.* (I live in Berlin). Its conjugated verb is in second
+      place.
+    fa: >-
+      جمله‌ای که چیزی را خبر می‌دهد و سؤال یا درخواست نیست: *Ich wohne in
+      Berlin.* (در برلین زندگی می‌کنم). فعلی که با فاعل جور شده در جای دوم این
+      جمله است.
+
+- id: w-frage
+  name:
+    en: W-question
+    fa: "*W-Frage*"
+  explanation:
+    en: >-
+      A question that starts with a question word such as *wo* (where) or
+      *wann* (when), so it cannot be answered with yes or no: *Wo wohnst
+      du?* (Where do you live?) Its name comes from the *w* that most German
+      question words start with.
+    fa: >-
+      سؤالی که با کلمهٔ پرسشی مثل *wo* (کجا) یا *wann* (چه وقت) شروع می‌شود و
+      جوابش بله یا نه نیست: *Wo wohnst du?* (کجا زندگی می‌کنی؟) اسمش از حرف
+      *w* است، چون بیشتر کلمه‌های پرسشی آلمانی با این حرف شروع می‌شوند.
+
+- id: ja-nein-frage
+  name:
+    en: yes/no question
+    fa: "*Ja/Nein-Frage*"
+  explanation:
+    en: >-
+      A question that is answered with *ja* (yes) or *nein* (no). It starts
+      with the verb: *Kommst du morgen?* (Are you coming tomorrow?)
+    fa: >-
+      سؤالی که جوابش *ja* (بله) یا *nein* (نه) است. با فعل شروع می‌شود:
+      *Kommst du morgen?* (فردا می‌آیی؟) در فارسی چنین سؤالی را با بالا رفتن
+      صدا در آخر جمله می‌سازیم.
+
+- id: inversion
+  name:
+    en: inversion
+    fa: "*Inversion*"
+  explanation:
+    en: >-
+      The subject comes after the verb, because another part of the
+      sentence, such as a time, stands first: *Heute trinke ich Tee.* (Today
+      I'm drinking tea). The conjugated verb stays in second place. English
+      keeps the subject first: "Today I …".
+    fa: >-
+      وقتی بخش دیگری از جمله، مثلاً یک زمان، اول جمله بیاید، فاعل به بعد از
+      فعل می‌رود: *Heute trinke ich Tee.* (امروز چای می‌خورم). فعل در جای دوم
+      جمله می‌ماند. در فارسی فاعل جایش را عوض نمی‌کند: «امروز من چای می‌خورم».
 
 - id: hauptsatz
   name:
