@@ -14,27 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Wer?* (who?) asks for the person who does something, the subject:
-      *Wer kommt heute?* *Wen?* (whom?) asks for a person in the *Akkusativ*,
-      the object: *Wen besuchst du?* *Wem?* (to whom?) asks for a person in
-      the *Dativ*, after verbs such as *helfen*, *gehören* and *gefallen* and
-      after *mit*: *Wem gehört die Jacke?*, *Mit wem fährst du?* *Was?* (what?)
-      asks for a thing, as subject or as object. The endings are those of the
-      article: *wer*, *wen*, *wem* like *der*, *den*, *dem*. After *wer* the
-      verb is singular, even when the answer is several people: *Wer kommt?*
+    rule: |
+      The [[fragewort]] for a person changes with its job in the sentence, as English "who" and "whom" do: *wer* for the [[subjekt]], *wen* for the [[objekt]] in the [[akkusativ]], *wem* for the [[dativ]]. *Was* asks for a thing.
+    points:
+      - |
+        *Wer?* (who) asks for the one who does something: *Wer kommt heute?* The verb after *wer* is [[singular]], even when the answer is several people: *Wer kommt? – Anna und Tom.*
+      - |
+        *Wen?* (whom) asks for the [[objekt]]: *Wen besuchst du?* Here *du* is the [[subjekt]], and the person you visit is *wen*.
+      - |
+        *Wem?* (to whom) asks for a person in the [[dativ]]. It comes after verbs such as *helfen*, *gehören* and *gefallen*, and after *mit*: *Wem gehört die Jacke?* and *Mit wem fährst du?*
+      - |
+        *Wer*, *wen* and *wem* end like the [[artikel]] *der*, *den* and *dem*. *Was?* (what) asks for a thing and does not change.
   fa:
-    rule: >
-      *Wer?* (چه کسی؟) کسی را می‌پرسد که کاری می‌کند، یعنی فاعل را: *Wer kommt
-      heute?* *Wen?* (چه کسی را؟) شخصی را در حالت *Akkusativ* می‌پرسد، یعنی
-      مفعول را: *Wen besuchst du?* *Wem?* (به چه کسی؟) شخصی را در حالت *Dativ*
-      می‌پرسد، پس از فعل‌هایی مانند *helfen*، *gehören* و *gefallen* و پس از
-      *mit*: *Wem gehört die Jacke?* و *Mit wem fährst du?* *Was?* (چه؟ چه
-      چیزی؟) چیزی را می‌پرسد، چه فاعل باشد چه مفعول. پایانه‌ها همان پایانه‌های
-      حرف تعریف‌اند: *wer*، *wen*، *wem* مانند *der*، *den*، *dem*. در فارسی
-      «چه کسی» ثابت است و فقط «را» یا «به» عوض می‌شود؛ در آلمانی خود ضمیر
-      پرسشی تغییر می‌کند. پس از *wer* فعل مفرد است، حتی اگر پاسخ چند نفر
-      باشد: *Wer kommt?*
+    rule: |
+      در فارسی می‌پرسیم «چه کسی می‌آید»، «چه کسی را می‌بینی» و «به چه کسی کمک می‌کنی». «چه کسی» عوض نمی‌شود و فقط «را» یا «به» کنارش می‌آید. در زبان آلمانی خود [[fragewort]] عوض می‌شود: *wer*، *wen* و *wem*.
+    points:
+      - |
+        *wer* (چه کسی) [[subjekt]] را می‌پرسد، یعنی کسی که کار را انجام می‌دهد: *Wer kommt heute?* (امروز چه کسی می‌آید). بعد از *wer* فعل [[singular]] است، حتی اگر جواب چند نفر باشد: *Wer kommt? – Anna und Tom.*
+      - |
+        *wen* (چه کسی را) [[objekt]] را در [[akkusativ]] می‌پرسد: *Wen besuchst du?* (به دیدن چه کسی می‌روی)
+      - |
+        *wem* (به چه کسی) آدمی را در [[dativ]] می‌پرسد. این کلمه بعد از فعل‌هایی مثل *helfen*، *gehören* و *gefallen* و بعد از *mit* (با) می‌آید: *Wem gehört die Jacke?* (این کت مال کیست) و *Mit wem fährst du?* (با چه کسی می‌روی)
+      - |
+        آخر *wer*، *wen* و *wem* مثل آخر *der*، *den* و *dem* است. *was* (چه، چه چیزی) برای یک چیز است و عوض نمی‌شود.
   de:
     rule: >
       Mit *wer* fragt man nach dem Subjekt, nach einer Person: *Wer kommt
@@ -44,6 +46,31 @@ explanations:
       *was* fragt man nach einer Sache. Die Endungen sind wie beim Artikel:
       *wer*, *wen*, *wem* wie *der*, *den*, *dem*. Nach *wer* steht das Verb im
       Singular: *Wer kommt?*
+
+# The question word takes the place of the part it asks for: the subject
+# (wer), the Akkusativ object (wen) or the Dativ object (wem).
+patterns:
+  - slots:
+      - de: Wer
+        role: subject
+      - de: kommt
+        role: verb
+      - de: heute
+        role: other
+  - slots:
+      - de: Wen
+        role: object
+      - de: besuchst
+        role: verb
+      - de: du
+        role: subject
+  - slots:
+      - de: Wem
+        role: object
+      - de: gehört
+        role: verb
+      - de: die Jacke
+        role: subject
 
 # The article-change table of content/README.md for the question pronouns:
 # wer, wen, wem beside der, den, dem, which share their endings.
@@ -88,26 +115,26 @@ mistakes:
   - wrong: Wer besuchst du?
     right: Wen besuchst du?
     why:
-      en: "*Du* is the subject; the person you ask about is the object, so the *Akkusativ*: *wen*."
-      fa: "*du* فاعل است و شخصی که پرسیده می‌شود مفعول است، پس حالت *Akkusativ*: *wen*."
+      en: "*Du* is the [[subjekt]]. The person you visit is the [[objekt]], so *wen*."
+      fa: "*du* [[subjekt]] جمله است. آدمی که *du* به دیدنش می‌رود [[objekt]] است، پس *wen*."
       de: "*Du* ist das Subjekt. Die Person ist das Objekt, also Akkusativ: *wen*."
   - wrong: Wen gehört das Fahrrad?
     right: Wem gehört das Fahrrad?
     why:
-      en: "*Gehören* takes the *Dativ*, so the question is *wem*."
-      fa: "*gehören* حالت *Dativ* می‌گیرد، پس پرسش با *wem* است."
+      en: "*Gehören* takes the [[dativ]], so the question is *wem*."
+      fa: "*gehören* با [[dativ]] می‌آید، پس سؤال با *wem* است."
       de: "*Gehören* hat den Dativ. Darum fragt man mit *wem*."
   - wrong: Wer kommen heute?
     right: Wer kommt heute?
     why:
-      en: "After *wer* the verb is singular, even when several people come."
-      fa: "پس از *wer* فعل مفرد است، حتی اگر چند نفر بیایند."
+      en: "After *wer* the verb is [[singular]], even when several people come."
+      fa: "بعد از *wer* فعل [[singular]] است، حتی اگر چند نفر بیایند."
       de: "Nach *wer* steht das Verb im Singular, auch bei mehreren Personen."
   - wrong: Mit wen sprichst du?
     right: Mit wem sprichst du?
     why:
-      en: "*Mit* takes the *Dativ*, so *mit wem*."
-      fa: "*mit* حالت *Dativ* می‌گیرد، پس *mit wem*."
+      en: "*Mit* takes the [[dativ]], so *mit wem*."
+      fa: "*mit* با [[dativ]] می‌آید، پس *mit wem*."
       de: "Nach *mit* steht der Dativ: *mit wem*."
 
 questions:
@@ -117,8 +144,8 @@ questions:
     options: [Wer, Wen, Wem]
     answer: Wer
     explanation:
-      en: "The person who comes is the subject, so *wer*."
-      fa: "کسی که می‌آید فاعل است، پس *wer*."
+      en: "The person who comes is the [[subjekt]], so *wer*."
+      fa: "کسی که می‌آید [[subjekt]] است، پس *wer*."
       de: "Die Person ist das Subjekt. Darum: *wer*."
   - id: gap-2
     type: gap-fill
@@ -126,8 +153,8 @@ questions:
     options: [Wen, Wer, Wem]
     answer: Wen
     explanation:
-      en: "*Du* is the subject; the person visited is the object (*Akkusativ*): *wen*."
-      fa: "*du* فاعل است و کسی که به دیدنش می‌روند مفعول (حالت *Akkusativ*): *wen*."
+      en: "*Du* is the [[subjekt]]. The person you visit is the [[objekt]], in the [[akkusativ]]: *wen*."
+      fa: "*du* [[subjekt]] است. آدمی که *du* به دیدنش می‌رود [[objekt]] است و در [[akkusativ]] می‌آید: *wen*."
       de: "*Du* ist das Subjekt. Die Person ist das Objekt (Akkusativ): *wen*."
   - id: gap-3
     type: gap-fill
@@ -135,8 +162,8 @@ questions:
     options: [Wem, Wen, Wer]
     answer: Wem
     explanation:
-      en: "*Gehören* takes the *Dativ*: *wem*."
-      fa: "*gehören* حالت *Dativ* می‌گیرد: *wem*."
+      en: "*Gehören* takes the [[dativ]]: *wem*."
+      fa: "*gehören* با [[dativ]] می‌آید: *wem*."
       de: "*Gehören* hat den Dativ: *wem*."
   - id: gap-4
     type: gap-fill
@@ -145,7 +172,7 @@ questions:
     answer: Was
     explanation:
       en: "The answer is things, so *was*."
-      fa: "پاسخ چیزهایی است، پس *was*."
+      fa: "جواب چند چیز است، پس *was*."
       de: "Die Antwort sind Sachen. Darum: *was*."
   - id: gap-5
     type: gap-fill
@@ -153,8 +180,8 @@ questions:
     options: [wem, wen, wer]
     answer: wem
     explanation:
-      en: "*Mit* takes the *Dativ*: *mit wem*."
-      fa: "*mit* حالت *Dativ* می‌گیرد: *mit wem*."
+      en: "*Mit* takes the [[dativ]]: *mit wem*."
+      fa: "*mit* با [[dativ]] می‌آید: *mit wem*."
       de: "Nach *mit* steht der Dativ: *mit wem*."
   - id: choice-1
     type: multiple-choice
@@ -162,8 +189,8 @@ questions:
     options: [Wem, Wen, Wer]
     answer: Wem
     explanation:
-      en: "*Helfen* takes the *Dativ*: *wem*."
-      fa: "*helfen* حالت *Dativ* می‌گیرد: *wem*."
+      en: "*Helfen* takes the [[dativ]]: *wem*."
+      fa: "*helfen* با [[dativ]] می‌آید: *wem*."
       de: "*Helfen* hat den Dativ: *wem*."
   - id: choice-2
     type: multiple-choice
@@ -171,8 +198,8 @@ questions:
     options: [Wen, Wem, Wer]
     answer: Wen
     explanation:
-      en: "Paul is the object of *sehen* (*Akkusativ*): *wen*."
-      fa: "پاول مفعولِ *sehen* است (حالت *Akkusativ*): *wen*."
+      en: "Paul is the [[objekt]] of *sehen*, in the [[akkusativ]]: *wen*."
+      fa: "پاول [[objekt]] فعل *sehen* است و در [[akkusativ]] می‌آید: *wen*."
       de: "Paul ist das Objekt von *sehen* (Akkusativ): *wen*."
   - id: choice-3
     type: multiple-choice
@@ -180,24 +207,24 @@ questions:
     options: [kommt, kommen, kommst]
     answer: kommt
     explanation:
-      en: "After *wer* the verb is singular, even for two people: *wer kommt*."
-      fa: "پس از *wer* فعل مفرد است، حتی برای دو نفر: *wer kommt*."
+      en: "After *wer* the verb is [[singular]], even for two people: *wer kommt*."
+      fa: "بعد از *wer* فعل [[singular]] است، حتی برای دو نفر: *wer kommt*."
       de: "Nach *wer* steht das Verb im Singular, auch bei zwei Personen: *wer kommt*."
   - id: true-1
     type: true-false
     prompt: Wen fragst du?
     answer: true
     explanation:
-      en: "The person asked is the object of *fragen*: *wen*. The sentence is correct."
-      fa: "کسی که از او پرسیده می‌شود مفعولِ *fragen* است: *wen*. جمله درست است."
+      en: "The person you ask is the [[objekt]] of *fragen*: *wen*. The sentence is correct."
+      fa: "آدمی که *du* از او سؤال می‌کند [[objekt]] فعل *fragen* است: *wen*. جمله درست است."
       de: "Die Person ist das Objekt von *fragen*: *wen*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Wer gefällt der Film?
     answer: false
     explanation:
-      en: "With *gefallen* the film is the subject and the person is in the *Dativ*: *Wem gefällt der Film?*"
-      fa: "با *gefallen* فیلم فاعل است و شخص در حالت *Dativ*: *Wem gefällt der Film?*"
+      en: "With *gefallen* the film is the [[subjekt]] and the person is in the [[dativ]]: *Wem gefällt der Film?*"
+      fa: "با *gefallen*، فیلم [[subjekt]] است و آدم در [[dativ]] می‌آید: *Wem gefällt der Film?*"
       de: "Bei *gefallen* ist der Film das Subjekt, die Person steht im Dativ: *Wem gefällt der Film?*"
   - id: true-3
     type: true-false
@@ -205,71 +232,71 @@ questions:
     answer: true
     explanation:
       en: "*Was* asks for a thing. The sentence is correct."
-      fa: "*was* چیزی را می‌پرسد. جمله درست است."
+      fa: "*was* دربارهٔ یک چیز می‌پرسد. جمله درست است."
       de: "Mit *was* fragt man nach einer Sache. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Wer liebst du?
     answer: false
     explanation:
-      en: "*Du* is the subject; the person loved is the object: *Wen liebst du?*"
-      fa: "*du* فاعل است و کسی که دوستش دارند مفعول: *Wen liebst du?*"
+      en: "*Du* is the [[subjekt]]. The person you love is the [[objekt]]: *Wen liebst du?*"
+      fa: "*du* [[subjekt]] است. آدمی که *du* دوستش دارد [[objekt]] است: *Wen liebst du?*"
       de: "*Du* ist das Subjekt. Die Person ist das Objekt: *Wen liebst du?*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: ___ (wer) gehört die Tasche? – Mir.
     answers: [Wem]
     explanation:
-      en: "*Gehören* takes the *Dativ*: *wer* becomes *wem*."
-      fa: "*gehören* حالت *Dativ* می‌گیرد: *wer* به *wem* تبدیل می‌شود."
+      en: "*Gehören* takes the [[dativ]], so *wer* becomes *wem*."
+      fa: "*gehören* با [[dativ]] می‌آید، پس *wer* می‌شود *wem*."
       de: "*Gehören* hat den Dativ: *wer* wird zu *wem*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: ___ (wer) suchst du? – Meinen Sohn.
     answers: [Wen]
     explanation:
-      en: "The son is the object of *suchen* (*Akkusativ*): *wer* becomes *wen*."
-      fa: "پسر مفعولِ *suchen* است (حالت *Akkusativ*): *wer* به *wen* تبدیل می‌شود."
+      en: "The son is the [[objekt]] of *suchen*, in the [[akkusativ]], so *wer* becomes *wen*."
+      fa: "پسر [[objekt]] فعل *suchen* است و در [[akkusativ]] می‌آید، پس *wer* می‌شود *wen*."
       de: "Der Sohn ist das Objekt von *suchen* (Akkusativ): *wer* wird zu *wen*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: ___ (wer) wohnt hier? – Familie Klein.
     answers: [Wer]
     explanation:
-      en: "The people who live here are the subject: *wer*."
-      fa: "کسانی که این‌جا زندگی می‌کنند فاعل‌اند: *wer*."
+      en: "The people who live here are the [[subjekt]]: *wer*."
+      fa: "کسانی که این‌جا زندگی می‌کنند [[subjekt]] جمله‌اند: *wer*."
       de: "Die Personen sind das Subjekt: *wer*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Mit ___ (wer) sprichst du?
     answers: [wem]
     explanation:
-      en: "*Mit* takes the *Dativ*: *wer* becomes *wem*."
-      fa: "*mit* حالت *Dativ* می‌گیرد: *wer* به *wem* تبدیل می‌شود."
+      en: "*Mit* takes the [[dativ]], so *wer* becomes *wem*."
+      fa: "*mit* با [[dativ]] می‌آید، پس *wer* می‌شود *wem*."
       de: "Nach *mit* steht der Dativ: *wer* wird zu *wem*."
   - id: error-1
     type: find-error
     prompt: Wer besuchst du heute?
     answer: Wer
     explanation:
-      en: "*Du* is the subject; the person visited is the object: *Wen besuchst du heute?*"
-      fa: "*du* فاعل است و کسی که به دیدنش می‌روند مفعول: *Wen besuchst du heute?*"
+      en: "*Du* is the [[subjekt]]. The person you visit is the [[objekt]]: *Wen besuchst du heute?*"
+      fa: "*du* [[subjekt]] است. آدمی که *du* به دیدنش می‌رود [[objekt]] است: *Wen besuchst du heute?*"
       de: "*Du* ist das Subjekt. Die Person ist das Objekt: *Wen besuchst du heute?*"
   - id: error-2
     type: find-error
     prompt: Wen gehört der Schlüssel?
     answer: Wen
     explanation:
-      en: "*Gehören* takes the *Dativ*: *Wem gehört der Schlüssel?*"
-      fa: "*gehören* حالت *Dativ* می‌گیرد: *Wem gehört der Schlüssel?*"
+      en: "*Gehören* takes the [[dativ]]: *Wem gehört der Schlüssel?*"
+      fa: "*gehören* با [[dativ]] می‌آید: *Wem gehört der Schlüssel?*"
       de: "*Gehören* hat den Dativ: *Wem gehört der Schlüssel?*"
   - id: error-3
     type: find-error
     prompt: Mit wen gehst du ins Kino?
     answer: wen
     explanation:
-      en: "*Mit* takes the *Dativ*: *Mit wem gehst du ins Kino?*"
-      fa: "*mit* حالت *Dativ* می‌گیرد: *Mit wem gehst du ins Kino?*"
+      en: "*Mit* takes the [[dativ]]: *Mit wem gehst du ins Kino?*"
+      fa: "*mit* با [[dativ]] می‌آید: *Mit wem gehst du ins Kino?*"
       de: "Nach *mit* steht der Dativ: *Mit wem gehst du ins Kino?*"
   - id: match-1
     type: matching
@@ -279,8 +306,8 @@ questions:
       - [___ kommt? – Tom., Wer]
       - [___ kaufst du? – Brot., Was]
     explanation:
-      en: "*Wem* for the *Dativ* (*helfen*), *wen* for the object, *wer* for the subject, *was* for a thing."
-      fa: "*wem* برای حالت *Dativ* (*helfen*)، *wen* برای مفعول، *wer* برای فاعل و *was* برای چیز."
+      en: "*Wem* for the [[dativ]] (*helfen*), *wen* for the [[objekt]], *wer* for the [[subjekt]], *was* for a thing."
+      fa: "*wem* برای [[dativ]] (*helfen*)، *wen* برای [[objekt]]، *wer* برای [[subjekt]] و *was* برای یک چیز."
       de: "*Wem* im Dativ (*helfen*), *wen* für das Objekt, *wer* für das Subjekt, *was* für eine Sache."
 
 review:

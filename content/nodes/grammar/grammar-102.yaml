@@ -15,23 +15,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      An adjective after *sein* says what someone or something is like:
-      *Das Haus ist modern.* There it never takes an ending. It stays the same
-      for *der*, *die* and *das* nouns and in the plural: *Der Tisch ist neu.
-      Die Stühle sind neu.* Only the verb changes, *ist* or *sind*. Like every
-      part that completes the sentence, the adjective goes to the end; the
-      verb stays in position 2. Before a noun an adjective does take an
-      ending (*der neue Tisch*), but that comes at *A2*.
+    rule: |
+      English says "the table is new" and "the chairs are new": only the verb changes. German works the same way: *Der Tisch ist neu.* and *Die Stühle sind neu.* An [[adjektiv]] after *sein* (to be) never takes an ending.
+    points:
+      - |
+        It does not matter whether the noun goes with *der*, *die* or *das*, or is a [[plural]]: the [[adjektiv]] has one form. Only *sein* changes: *Die Lampe ist neu.* and *Die Stühle sind neu.*
+      - |
+        The verb stands in [[position-2]], and the [[adjektiv]] goes to the end: *Das Essen ist lecker.*
+      - |
+        Before a noun an [[adjektiv]] does take an ending: *der neue Tisch*. That comes at *A2*.
   fa:
-    rule: >
-      صفتی که پس از *sein* می‌آید می‌گوید کسی یا چیزی چگونه است: *Das Haus ist
-      modern.* در این جایگاه صفت هرگز پایانه نمی‌گیرد. با اسم مذکر (*der*)،
-      مؤنث (*die*) و خنثی (*das*) و در جمع یکسان می‌ماند: *Der Tisch ist neu.
-      Die Stühle sind neu.* فقط فعل عوض می‌شود: *ist* یا *sind*. فعل در
-      جایگاه دوم می‌ماند و صفت به پایان جمله می‌رود؛ پس برخلاف فارسی، *ist*
-      پیش از صفت می‌آید. صفتی که پیش از اسم بیاید پایانه می‌گیرد (*der neue
-      Tisch*)، اما این موضوع سطح *A2* است.
+    rule: |
+      در فارسی می‌گوییم «میز نو است» و «صندلی‌ها نو هستند»: فقط فعل عوض می‌شود و «نو» همان می‌ماند. در زبان آلمانی هم [[adjektiv]] بعد از *sein* (بودن) هیچ‌وقت عوض نمی‌شود: *Der Tisch ist neu.* و *Die Stühle sind neu.*
+    points:
+      - |
+        فرقی نمی‌کند اسم با *der*، *die* یا *das* بیاید یا [[plural]] باشد: [[adjektiv]] همیشه یک شکل دارد. فقط *sein* عوض می‌شود: *Die Lampe ist neu.* (چراغ نو است) و *Die Stühle sind neu.* (صندلی‌ها نو هستند).
+      - |
+        در فارسی فعل آخر جمله می‌آید: «غذا خوشمزه است». در زبان آلمانی فعل در [[position-2]] است و [[adjektiv]] بعد از آن، آخر جمله: *Das Essen ist lecker.*
+      - |
+        [[adjektiv]] پیش از اسم عوض می‌شود: *der neue Tisch* (میز نو). این موضوع مال سطح *A2* است.
   de:
     rule: >
       Ein Adjektiv nach *sein* sagt, wie jemand oder etwas ist: *Das Haus ist
@@ -40,6 +42,16 @@ explanations:
       sind neu.* Nur das Verb ändert sich: *ist* oder *sind*. Das Verb steht
       auf Position 2, das Adjektiv am Ende. Vor einem Nomen hat ein Adjektiv
       eine Endung (*der neue Tisch*). Das kommt auf Niveau *A2*.
+
+# The subject, sein in position 2, and the adjective at the end.
+patterns:
+  - slots:
+      - de: Das Haus
+        role: subject
+      - de: ist
+        role: verb
+      - de: modern
+        role: other
 
 # The article-change table, here to show that nothing changes: one row each
 # for der, die, das and the plural, and the adjective the same in all four.
@@ -87,26 +99,26 @@ mistakes:
   - wrong: Das Haus ist moderne.
     right: Das Haus ist modern.
     why:
-      en: "After *sein* an adjective has no ending: *modern*, not *moderne*."
-      fa: "صفت پس از *sein* پایانه نمی‌گیرد: *modern*، نه *moderne*."
+      en: "After *sein* an [[adjektiv]] has no ending: *modern*, not *moderne*."
+      fa: "بعد از *sein*، [[adjektiv]] عوض نمی‌شود و چیزی به آخرش اضافه نمی‌شود: *modern*، نه *moderne*."
       de: "Nach *sein* hat ein Adjektiv keine Endung: *modern*, nicht *moderne*."
   - wrong: Die Schuhe sind teuren.
     right: Die Schuhe sind teuer.
     why:
-      en: "In the plural only the verb changes (*sind*). The adjective stays *teuer*."
-      fa: "در جمع فقط فعل عوض می‌شود (*sind*). صفت همان *teuer* می‌ماند."
+      en: "In the [[plural]] only the verb changes, to *sind*. The [[adjektiv]] stays *teuer*."
+      fa: "در [[plural]] فقط فعل عوض می‌شود و *sind* می‌آید. ولی *teuer* (گران) عوض نمی‌شود."
       de: "Im Plural ändert sich nur das Verb (*sind*). Das Adjektiv bleibt *teuer*."
   - wrong: Das Essen lecker ist.
     right: Das Essen ist lecker.
     why:
-      en: "The verb stands in position 2, so *ist* comes before the adjective."
-      fa: "در فارسی فعل در پایان می‌آید («خوشمزه است»)، ولی در آلمانی فعل در جایگاه دوم است: *ist* پیش از صفت."
+      en: "The verb stands in [[position-2]], so *ist* comes before the [[adjektiv]]: *Das Essen ist lecker.*"
+      fa: "در فارسی فعل آخر جمله می‌آید: «غذا خوشمزه است». ولی در زبان آلمانی فعل در [[position-2]] است، پس *ist* پیش از [[adjektiv]] می‌آید: *Das Essen ist lecker.*"
       de: "Das Verb steht auf Position 2. *Ist* steht also vor dem Adjektiv."
   - wrong: Die Wohnung ist groß und helle.
     right: Die Wohnung ist groß und hell.
     why:
-      en: "Two adjectives after *sein*: neither has an ending."
-      fa: "وقتی دو صفت پس از *sein* می‌آیند، هیچ‌کدام پایانه نمی‌گیرد."
+      en: "Two [[adjektiv|adjectives]] after *sein*: neither has an ending: *groß und hell*."
+      fa: "وقتی دو [[adjektiv]] بعد از *sein* می‌آیند، هیچ‌کدام عوض نمی‌شود: *groß und hell*."
       de: "Zwei Adjektive nach *sein*: Beide haben keine Endung."
 
 # 18 questions.
@@ -117,8 +129,8 @@ questions:
     options: [neu, neue, neues]
     answer: neu
     explanation:
-      en: "After *sein* the adjective has no ending: *neu*."
-      fa: "صفت پس از *sein* پایانه نمی‌گیرد: *neu*."
+      en: "After *sein* the [[adjektiv]] has no ending: *neu*."
+      fa: "بعد از *sein*، [[adjektiv]] عوض نمی‌شود: *neu*."
       de: "Nach *sein* hat das Adjektiv keine Endung: *neu*."
   - id: gap-2
     type: gap-fill
@@ -126,8 +138,8 @@ questions:
     options: [schön, schöne, schönen]
     answer: schön
     explanation:
-      en: "In the plural too, the adjective after *sein* has no ending: *schön*."
-      fa: "در جمع هم صفت پس از *sein* پایانه نمی‌گیرد: *schön*."
+      en: "In the [[plural]] too, the [[adjektiv]] after *sein* has no ending: *schön*."
+      fa: "در [[plural]] هم [[adjektiv]] بعد از *sein* عوض نمی‌شود: *schön*."
       de: "Auch im Plural hat das Adjektiv nach *sein* keine Endung: *schön*."
   - id: gap-3
     type: gap-fill
@@ -135,8 +147,8 @@ questions:
     options: [heiß, heiße, heißen]
     answer: heiß
     explanation:
-      en: "*Der Kaffee* is a *der* noun, but the adjective after *sein* still has no ending: *heiß*."
-      fa: "*Kaffee* اسم مذکر (*der*) است، ولی صفت پس از *sein* باز هم پایانه نمی‌گیرد: *heiß*."
+      en: "*Kaffee* goes with *der*, but the [[adjektiv]] after *sein* still has no ending: *heiß*."
+      fa: "*Kaffee* با *der* می‌آید، ولی [[adjektiv]] بعد از *sein* باز هم عوض نمی‌شود: *heiß*."
       de: "*Kaffee* hat den Artikel *der*. Trotzdem hat das Adjektiv nach *sein* keine Endung: *heiß*."
   - id: gap-4
     type: gap-fill
@@ -144,8 +156,8 @@ questions:
     options: [ist, sind, bist]
     answer: ist
     explanation:
-      en: "*Die Wohnung* is one thing (*sie*), so *ist*."
-      fa: "*die Wohnung* سوم‌شخص مفرد است (*sie*)، پس *ist*."
+      en: "*Die Wohnung* is one thing, like *sie*, so the verb is *ist*."
+      fa: "*die Wohnung* (آپارتمان) یکی است و مثل *sie* است، پس فعل *ist* است."
       de: "*Die Wohnung* ist eine Sache (*sie*). Darum *ist*."
   - id: gap-5
     type: gap-fill
@@ -153,88 +165,88 @@ questions:
     options: [sind, ist, seid]
     answer: sind
     explanation:
-      en: "*Das Zimmer* has the plural *die Zimmer*: several rooms, so *sind*. The adjective stays *hell*."
-      fa: "*die Zimmer* جمعِ *das Zimmer* است، پس *sind*. صفت همان *hell* می‌ماند."
+      en: "*Die Zimmer* is the [[plural]] of *das Zimmer*: several rooms, so *sind*. The [[adjektiv]] stays *hell*."
+      fa: "*die Zimmer* [[plural|جمعِ]] *das Zimmer* است، یعنی چند اتاق. پس فعل *sind* است و *hell* (روشن) عوض نمی‌شود."
       de: "*Die Zimmer* ist der Plural von *das Zimmer*. Darum *sind*. Das Adjektiv bleibt *hell*."
   - id: true-1
     type: true-false
     prompt: Die Stadt ist alt.
     answer: true
     explanation:
-      en: "*Ist* in position 2 and *alt* without an ending. The sentence is correct."
-      fa: "*ist* در جایگاه دوم و *alt* بدون پایانه است. جمله درست است."
+      en: "*Ist* is in [[position-2]], and *alt* has no ending. The sentence is correct."
+      fa: "*ist* در [[position-2]] است و *alt* (قدیمی) عوض نشده است. جمله درست است."
       de: "*Ist* auf Position 2, *alt* ohne Endung. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Die Tasche ist schwere.
     answer: false
     explanation:
-      en: "After *sein* there is no ending: *Die Tasche ist schwer.*"
-      fa: "صفت پس از *sein* پایانه نمی‌گیرد: *Die Tasche ist schwer.*"
+      en: "After *sein* the [[adjektiv]] has no ending: *Die Tasche ist schwer.*"
+      fa: "بعد از *sein*، [[adjektiv]] عوض نمی‌شود: *Die Tasche ist schwer.*"
       de: "Nach *sein* gibt es keine Endung: *Die Tasche ist schwer.*"
   - id: true-3
     type: true-false
     prompt: Das Essen lecker ist.
     answer: false
     explanation:
-      en: "The verb must stand in position 2: *Das Essen ist lecker.*"
-      fa: "فعل باید در جایگاه دوم بیاید: *Das Essen ist lecker.*"
+      en: "The verb stands in [[position-2]], not at the end: *Das Essen ist lecker.*"
+      fa: "فعل باید در [[position-2]] بیاید، نه آخر جمله: *Das Essen ist lecker.*"
       de: "Das Verb steht auf Position 2: *Das Essen ist lecker.*"
   - id: true-4
     type: true-false
     prompt: Meine Eltern sind zufrieden.
     answer: true
     explanation:
-      en: "Plural *sind* and *zufrieden* without an ending. The sentence is correct."
-      fa: "فعل جمع *sind* و *zufrieden* بدون پایانه است. جمله درست است."
+      en: "*Sind* fits the [[plural]], and *zufrieden* has no ending. The sentence is correct."
+      fa: "*sind* برای [[plural]] است و *zufrieden* (راضی) عوض نشده است. جمله درست است."
       de: "Plural *sind* und *zufrieden* ohne Endung. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Das Kind ___ (sein) müde.
     answers: [ist]
     explanation:
-      en: "*Das Kind* is one person (*es*): *ist*."
-      fa: "*das Kind* سوم‌شخص مفرد است (*es*): *ist*."
+      en: "*Das Kind* is one person, like *es*, so the verb is *ist*."
+      fa: "*das Kind* (بچه) یک نفر است و مثل *es* است، پس فعل *ist* است."
       de: "*Das Kind* ist eine Person (*es*): *ist*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Die Straße ist ___ (laut).
     answers: [laut]
     explanation:
-      en: "After *sein* the adjective stays as it is: *laut*."
-      fa: "صفت پس از *sein* بی‌تغییر می‌ماند: *laut*."
+      en: "After *sein* the [[adjektiv]] stays as it is: *laut*."
+      fa: "بعد از *sein*، [[adjektiv]] همان‌طور که هست می‌ماند: *laut*."
       de: "Nach *sein* bleibt das Adjektiv, wie es ist: *laut*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Die Äpfel sind ___ (frisch).
     answers: [frisch]
     explanation:
-      en: "A plural subject, but still no ending: *frisch*."
-      fa: "فاعل جمع است، ولی صفت باز هم پایانه نمی‌گیرد: *frisch*."
+      en: "The [[subjekt]] is [[plural]], but the [[adjektiv]] still has no ending: *frisch*."
+      fa: "[[subjekt]] [[plural]] است، ولی [[adjektiv]] باز هم عوض نمی‌شود: *frisch*."
       de: "Das Subjekt ist Plural, aber das Adjektiv hat keine Endung: *frisch*."
   - id: error-1
     type: find-error
     prompt: Die Wohnung ist kleine.
     answer: kleine
     explanation:
-      en: "After *sein* there is no ending: *klein*."
-      fa: "صفت پس از *sein* پایانه نمی‌گیرد: *klein*."
+      en: "After *sein* the [[adjektiv]] has no ending: *klein*, not *kleine*."
+      fa: "بعد از *sein*، [[adjektiv]] عوض نمی‌شود: *klein*، نه *kleine*."
       de: "Nach *sein* gibt es keine Endung: *klein*."
   - id: error-2
     type: find-error
     prompt: Die Brötchen sind frische.
     answer: frische
     explanation:
-      en: "In the plural too: no ending after *sein*. *Die Brötchen sind frisch.*"
-      fa: "در جمع هم صفت پس از *sein* پایانه نمی‌گیرد: *Die Brötchen sind frisch.*"
+      en: "In the [[plural]] too, the [[adjektiv]] after *sein* has no ending: *Die Brötchen sind frisch.*"
+      fa: "در [[plural]] هم [[adjektiv]] بعد از *sein* عوض نمی‌شود: *Die Brötchen sind frisch.*"
       de: "Auch im Plural keine Endung nach *sein*: *Die Brötchen sind frisch.*"
   - id: error-3
     type: find-error
     prompt: Das Zimmer ist ruhiges.
     answer: ruhiges
     explanation:
-      en: "*Das Zimmer* is a *das* noun, but after *sein* the adjective has no ending: *ruhig*."
-      fa: "*Zimmer* اسم خنثی (*das*) است، ولی صفت پس از *sein* پایانه نمی‌گیرد: *ruhig*."
+      en: "*Zimmer* goes with *das*, but after *sein* the [[adjektiv]] has no ending: *ruhig*."
+      fa: "*Zimmer* با *das* می‌آید، ولی [[adjektiv]] بعد از *sein* عوض نمی‌شود: *ruhig*."
       de: "*Zimmer* hat den Artikel *das*, aber nach *sein* hat das Adjektiv keine Endung: *ruhig*."
   - id: order-1
     type: word-order
@@ -242,8 +254,8 @@ questions:
       - [ist, die Suppe, noch, heiß]
     end: "?"
     explanation:
-      en: "A yes/no question starts with the verb. The adjective goes to the end."
-      fa: "پرسش بله/نه با فعل شروع می‌شود و صفت به پایان جمله می‌رود."
+      en: "A [[ja-nein-frage]] starts with the verb. The [[adjektiv]] goes to the end."
+      fa: "[[ja-nein-frage]] با فعل شروع می‌شود و [[adjektiv]] آخر جمله می‌آید."
       de: "Eine Ja/Nein-Frage beginnt mit dem Verb. Das Adjektiv steht am Ende."
   - id: order-2
     type: word-order
@@ -251,8 +263,8 @@ questions:
       - [mein Handy, ist, leider, kaputt]
       - [leider, ist, mein Handy, kaputt]
     explanation:
-      en: "The verb is in position 2 and the adjective at the end. *Leider* can also stand first."
-      fa: "فعل در جایگاه دوم و صفت در پایان جمله است. *leider* می‌تواند در آغاز جمله هم بیاید."
+      en: "The verb is in [[position-2]] and the [[adjektiv]] at the end. *Leider* (unfortunately) can also stand first."
+      fa: "فعل در [[position-2]] است و [[adjektiv]] آخر جمله. *leider* (متأسفانه) می‌تواند اول جمله هم بیاید."
       de: "Das Verb steht auf Position 2, das Adjektiv am Ende. *Leider* kann auch am Anfang stehen."
   - id: match-1
     type: matching
@@ -262,8 +274,8 @@ questions:
       - [ihr ___ müde, seid]
       - [die Kinder ___ müde, sind]
     explanation:
-      en: "Only *sein* changes with the person: *bin*, *ist*, *seid*, *sind*. *Müde* stays the same."
-      fa: "فقط *sein* با شخص عوض می‌شود: *bin*، *ist*، *seid*، *sind*. *müde* یکسان می‌ماند."
+      en: "Only *sein* changes with the [[subjekt]]: *bin*, *ist*, *seid*, *sind*. *Müde* stays the same."
+      fa: "فقط *sein* با [[subjekt]] عوض می‌شود: *bin*، *ist*، *seid*، *sind*. ولی *müde* (خسته) همیشه یکی است."
       de: "Nur *sein* ändert sich mit der Person: *bin*, *ist*, *seid*, *sind*. *Müde* bleibt gleich."
 
 review:
