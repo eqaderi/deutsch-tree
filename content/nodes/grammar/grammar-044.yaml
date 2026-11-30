@@ -18,26 +18,46 @@ explanations:
     rule: |
       English "as if" compares with something that is not true: "He acts as if he were ill." German *als ob* does the same, with the verb in the [[konjunktiv-2]]: *Er tut so, als ob er krank wäre.* (But he is not ill)
     points:
-      - |
-        The *als ob* clause is a [[nebensatz|subordinate clause]], so its verb goes to the end: *als ob er krank wäre*.
+      - text: "The *als ob* clause is a [[nebensatz|subordinate clause]], so its verb goes to the end. You will also read *als* alone, which means the same, with the verb straight after it."
+        lines:
+          - label: "*als ob*"
+            text: "*als ob er krank wäre*"
+          - label: "*als*"
+            text: "*als wäre er krank*"
       - |
         *Sein*, *haben* and the [[modalverb|modal verbs]] use their own forms: *wäre*, *hätte*, *könnte*. Other verbs take *würde* + [[infinitiv]]: *als ob es gleich regnen würde*.
       - |
         For something earlier, use *hätte* or *wäre* + [[partizip-2]], like English "as if you hadn't slept": *Du siehst aus, als ob du nicht geschlafen hättest.*
-      - |
-        *Als ob* often follows *so tun* (to pretend), *aussehen* (to look) and *sich fühlen* (to feel). You will also read *als* alone with the verb straight after it, which means the same: *als wäre er krank*.
+      - text: "*Als ob* often follows one of these verbs:"
+        lines:
+          - label: "*so tun*"
+            text: "to pretend"
+          - label: "*aussehen*"
+            text: "to look"
+          - label: "*sich fühlen*"
+            text: "to feel"
   fa:
     rule: |
       در فارسی با «انگار» چیزی را با حالتی مقایسه می‌کنیم که واقعی نیست: «طوری وانمود می‌کند که انگار بیمار است». در زبان آلمانی *als ob* همان «انگار» است: *Er tut so, als ob er krank wäre.* فرقش این است که در زبان آلمانی فعل بعد از *als ob* در [[konjunktiv-2]] می‌آید، ولی در فارسی بعد از «انگار» فعل معمولی می‌آید.
     points:
-      - |
-        جملهٔ *als ob* یک [[nebensatz]] است، پس فعل به آخر جمله می‌رود: *als ob er krank wäre*.
+      - text: "جملهٔ *als ob* یک [[nebensatz]] است، پس فعل به آخر جمله می‌رود. گاهی *als* تنها می‌آید، با همان معنا، و فعل بلافاصله بعد از آن."
+        lines:
+          - label: "*als ob*"
+            text: "*als ob er krank wäre*"
+          - label: "*als*"
+            text: "*als wäre er krank*"
       - |
         *sein*، *haben* و هر [[modalverb]] شکل خودش را دارد: *wäre*، *hätte*، *könnte*. فعل‌های دیگر *würde* و [[infinitiv]] می‌گیرند: *als ob es gleich regnen würde*.
       - |
         برای چیزی که قبلاً اتفاق افتاده است، *hätte* یا *wäre* و یک [[partizip-2]] می‌آید: *Du siehst aus, als ob du nicht geschlafen hättest.* (طوری به نظر می‌رسی که انگار نخوابیده‌ای)
-      - |
-        *als ob* اغلب بعد از *so tun* (وانمود کردن)، *aussehen* (به نظر رسیدن) و *sich fühlen* (حس کردن) می‌آید. گاهی *als* تنها می‌آید و فعل بلافاصله بعد از آن: *als wäre er krank*. معنایش همان است.
+      - text: "*als ob* اغلب بعد از یکی از این فعل‌ها می‌آید:"
+        lines:
+          - label: "*so tun*"
+            text: "وانمود کردن"
+          - label: "*aussehen*"
+            text: "به نظر رسیدن"
+          - label: "*sich fühlen*"
+            text: "حس کردن"
   de:
     rule: >
       Mit *als ob* vergleicht man mit etwas, das nicht wahr ist oder an dem
