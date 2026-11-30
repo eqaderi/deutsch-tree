@@ -1,6 +1,7 @@
 import {
   type ChangeEvent,
   type Dispatch,
+  type ReactNode,
   type SetStateAction,
   startTransition,
   use,
@@ -28,7 +29,8 @@ export function packModuleAddress(packId: string, exam: number, module: string):
  * with its modules, and Remove. Above them, the page says how a book is
  * added, and adds one from a zip; with no book, that is all it says, and it
  * adds that a browser may have cleared a book added before. Replacing and
- * removing a book ask first, in the page.
+ * removing a book ask first, in the page. A book whose files were deleted by
+ * hand says so, and has Remove too, so that its space can be freed.
  */
 export function PacksPage() {
   const { strings } = useLanguage()
@@ -59,11 +61,14 @@ export function PacksPage() {
       <AddBook step={step} onStep={setStep} onAdded={booksChanged} noBook={packs.length === 0} />
       {packs.map((pack) =>
         'description' in pack ? (
-          <PackCard key={pack.id} pack={pack.description} onRemoved={bookRemoved} />
+          <BookCard key={pack.id} id={pack.id} name={pack.description.name} onRemoved={bookRemoved}>
+            <PackExams pack={pack.description} />
+          </BookCard>
         ) : (
-          <section key={pack.id} className="panel message" role="alert">
-            <p>{strings.packUnreadable(pack.id)}</p>
-          </section>
+          // Its files were deleted by hand: what is left of it can still be removed.
+          <BookCard key={pack.id} id={pack.id} name={pack.id} onRemoved={bookRemoved}>
+            <p role="alert">{strings.packUnreadable(pack.id)}</p>
+          </BookCard>
         ),
       )}
     </main>
@@ -243,10 +248,19 @@ function Question({ title, text, yes, no, onYes, onNo, busy = false }: QuestionP
   )
 }
 
-/** A book: its name, Remove (which asks first), and its exams with their modules. */
-function PackCard({ pack, onRemoved }: { pack: PackDescription; onRemoved: (name: string) => void }) {
+interface BookCardProps {
+  id: string
+  /** The book's name; its id when its description cannot be read. */
+  name: string
+  onRemoved: (name: string) => void
+  /** What the card says of the book under its name. */
+  children: ReactNode
+}
+
+/** A book: its name, Remove (which asks first), and what there is to say of it. */
+function BookCard({ id, name, onRemoved, children }: BookCardProps) {
   const { strings } = useLanguage()
-  const id = useId()
+  const headingId = useId()
   const [removing, setRemoving] = useState<'asking' | 'removing' | 'kept'>()
   const removeButton = useRef<HTMLButtonElement>(null)
 
@@ -257,16 +271,16 @@ function PackCard({ pack, onRemoved }: { pack: PackDescription; onRemoved: (name
 
   async function remove() {
     setRemoving('removing')
-    await removeBook(pack.id)
-    onRemoved(pack.name)
+    await removeBook(id)
+    onRemoved(name)
   }
 
   const asking = removing === 'asking' || removing === 'removing'
   return (
-    <section className="panel" aria-labelledby={id}>
+    <section className="panel" aria-labelledby={headingId}>
       <div className="pack-head">
-        <h2 id={id} className="pack-name">
-          <bdi>{pack.name}</bdi>
+        <h2 id={headingId} className="pack-name">
+          <bdi>{name}</bdi>
         </h2>
         {!asking && (
           <button
@@ -281,7 +295,7 @@ function PackCard({ pack, onRemoved }: { pack: PackDescription; onRemoved: (name
       </div>
       {asking && (
         <Question
-          title={strings.removeBookQuestion(pack.name)}
+          title={strings.removeBookQuestion(name)}
           text={strings.removeBookText}
           yes={strings.removeBookConfirm}
           no={strings.keepIt}
@@ -290,6 +304,16 @@ function PackCard({ pack, onRemoved }: { pack: PackDescription; onRemoved: (name
           onNo={() => setRemoving('kept')}
         />
       )}
+      {children}
+    </section>
+  )
+}
+
+/** A book's exams, each with its modules. */
+function PackExams({ pack }: { pack: PackDescription }) {
+  const { strings } = useLanguage()
+  return (
+    <>
       <p className="secondary">{strings.examCount(pack.exams.length)}</p>
       <ul className="pack-exams">
         {pack.exams.map((exam) => (
@@ -305,6 +329,6 @@ function PackCard({ pack, onRemoved }: { pack: PackDescription; onRemoved: (name
           </li>
         ))}
       </ul>
-    </section>
+    </>
   )
 }

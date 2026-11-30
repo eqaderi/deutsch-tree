@@ -25,6 +25,21 @@ async function fixtureZipWith(changes: Record<string, Uint8Array<ArrayBuffer> | 
 /** The names of the books on the page, as their headings say. */
 const listedBooks = (page: Page) => page.getByRole('main').getByRole('heading', { level: 2 })
 
+/** Every file in this browser's storage for the site, by its path. */
+function storedFiles(page: Page): Promise<string[]> {
+  return page.evaluate(async () => {
+    const files: string[] = []
+    const walk = async (folder: FileSystemDirectoryHandle, path: string) => {
+      for await (const [name, handle] of folder.entries()) {
+        if (handle.kind === 'directory') await walk(handle as FileSystemDirectoryHandle, `${path}${name}/`)
+        else files.push(`${path}${name}`)
+      }
+    }
+    await walk(await navigator.storage.getDirectory(), '')
+    return files.sort()
+  })
+}
+
 const HOW_TO = [
   'A book comes as one zip file, for example on your flash disk.',
   /Press “Add a book” and choose that zip\. The book is copied into this browser on this laptop; nothing is uploaded\. The zip can stay where it is, so you can add it again on another laptop\./,
@@ -191,18 +206,7 @@ test('a zip that fails while it is copied leaves nothing stored', async ({ page 
   await expect(page.getByRole('button', { name: 'Add a book' })).toBeVisible()
   await expect(page.getByRole('region', { name: 'Fixture book' })).toHaveCount(0)
   // No file of the book is left in the browser's storage, not even in a folder the list does not name.
-  const stored = await page.evaluate(async () => {
-    const files: string[] = []
-    const walk = async (folder: FileSystemDirectoryHandle, path: string) => {
-      for await (const [name, handle] of folder.entries()) {
-        if (handle.kind === 'directory') await walk(handle as FileSystemDirectoryHandle, `${path}${name}/`)
-        else files.push(`${path}${name}`)
-      }
-    }
-    await walk(await navigator.storage.getDirectory(), '')
-    return files
-  })
-  expect(stored).toEqual([])
+  expect(await storedFiles(page)).toEqual([])
 })
 
 const wrongFiles: Array<{ wrong: string; file: () => Promise<ChosenFile>; says: RegExp }> = [
@@ -308,6 +312,31 @@ test('Remove asks in the page, then the book is gone', async ({ page }) => {
   await expect(page.getByText(NO_BOOK)).toBeVisible()
   await expect(listedBooks(page)).toHaveCount(0)
   noDialogsShown()
+})
+
+test('a book that can no longer be read can still be removed', async ({ page }) => {
+  await page.goto('./#/packs')
+  await addBook(page)
+  await expect(listedBooks(page)).toHaveText(['Fixture book'])
+  // Its description is deleted by hand, as a cleaning tool might.
+  await page.evaluate(async () => {
+    const books = await (await navigator.storage.getDirectory()).getDirectoryHandle('books')
+    for await (const [name, handle] of books.entries()) {
+      if (handle.kind === 'directory') await (handle as FileSystemDirectoryHandle).removeEntry('pack.json')
+    }
+  })
+  await page.reload()
+
+  const unreadable = page.getByRole('region', { name: 'fixture-book' })
+  await expect(unreadable).toContainText('The book “fixture-book” in this browser cannot be read. Add its zip again.')
+  await unreadable.getByRole('button', { name: 'Remove', exact: true }).click()
+  await unreadable
+    .getByRole('alertdialog', { name: 'Remove “fixture-book” from this browser?' })
+    .getByRole('button', { name: 'Remove the book' })
+    .click()
+  await expect(page.getByRole('status')).toHaveText('“fixture-book” is removed.')
+  await expect(page.getByText(NO_BOOK)).toBeVisible()
+  expect((await storedFiles(page)).filter((file) => file.startsWith('books/fixture-book'))).toEqual([])
 })
 
 test('adding a book asks the browser to keep this site’s storage', async ({ page }) => {
