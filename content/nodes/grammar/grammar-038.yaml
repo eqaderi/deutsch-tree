@@ -14,28 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Sollte* gives advice: *Du solltest mehr schlafen.* It says what would be
-      good to do, not what you must do, so it is softer than *musst*. *Sollte*
-      is the *Konjunktiv II* of *sollen*. It has no umlaut, so it looks the same
-      as the past (*Präteritum*); the situation tells you which is meant. It
-      works like a modal verb: *sollte* is conjugated in position 2 and the
-      second verb goes to the end as an infinitive. *Ich* and *er* / *sie* /
-      *es* have the same form, *sollte*; *du solltest*, *wir* / *sie* / *Sie
-      sollten*, *ihr solltet*. With *nicht* it is a warning: *Sie sollten
-      nicht so viel arbeiten.* To ask for advice, say *Was sollte ich machen?*
+    rule: |
+      English gives advice with "should", which is softer than "must". German does the same with *sollte*: *Du solltest mehr schlafen.* It says what would be good to do, not what you have to do.
+    points:
+      - |
+        *Sollte* is the [[konjunktiv-2]] of *sollen*. Unlike *könnte*, it takes no [[umlaut]], so it looks just like the [[praeteritum]]. The situation shows which is meant.
+      - |
+        *Sollte* works like a [[modalverb]]: it stands in [[position-2]], and the second verb goes to the end as an [[infinitiv]].
+      - |
+        With *ich* and with *er/sie/es* the form is *sollte*, with no *-t*. The other forms are *du solltest*, *wir/sie/Sie sollten* and *ihr solltet*.
+      - |
+        With *nicht* it is a warning: *Sie sollten nicht so viel arbeiten.* To ask for advice, say *Was sollte ich machen?* (What should I do?)
   fa:
-    rule: >
-      با *sollte* توصیه می‌کنیم: *Du solltest mehr schlafen.* این صورت
-      می‌گوید چه کاری خوب است، نه چه کاری واجب است؛ از این رو نرم‌تر از
-      *musst* است. *sollte* صورت *Konjunktiv II* (وجه شرطی) فعل *sollen* است.
-      دو نقطه (*Umlaut*) ندارد و بنابراین با گذشتهٔ ساده (*Präteritum*) یکسان
-      است؛ موقعیت نشان می‌دهد کدام منظور است. *sollte* مانند فعل وجهی رفتار
-      می‌کند: صرف می‌شود و در جایگاه دوم می‌آید و فعل دوم به شکل مصدر به
-      پایان جمله می‌رود. *ich* و *er* / *sie* / *es* صورت یکسان *sollte* را
-      دارند؛ *du solltest*، *wir* / *sie* / *Sie sollten*، *ihr solltet*. با
-      *nicht* هشدار می‌دهیم: *Sie sollten nicht so viel arbeiten.* برای
-      نظرخواهی می‌پرسیم: *Was sollte ich machen?*
+    rule: |
+      در فارسی برای توصیه می‌گوییم «بهتر است بیشتر بخوابی»، که نرم‌تر از «باید بیشتر بخوابی» است. در زبان آلمانی هم *sollte* همین‌طور نرم‌تر از *musst* است: *Du solltest mehr schlafen.* با *sollte* می‌گویید چه کاری خوب است، نه چه کاری واجب است.
+    points:
+      - |
+        *sollte* شکل [[konjunktiv-2]] فعل *sollen* است. برخلاف *könnte* دو نقطه ([[umlaut]]) نمی‌گیرد، پس شکلش با [[praeteritum]] همین فعل یکی است. از موقعیت معلوم می‌شود کدام منظور است.
+      - |
+        *sollte* مثل یک [[modalverb]] به کار می‌رود: در [[position-2]] می‌آید و فعل دوم به شکل [[infinitiv]] به آخر جمله می‌رود.
+      - |
+        با *ich* و با *er/sie/es* شکل فعل *sollte* است، بدون *-t*. شکل‌های دیگر این‌هاست: *du solltest*، *wir/sie/Sie sollten* و *ihr solltet*.
+      - |
+        با *nicht* هشدار می‌دهید: *Sie sollten nicht so viel arbeiten.* (بهتر است این‌قدر کار نکنید). برای نظر خواستن می‌پرسید: *Was sollte ich machen?* (به نظرتان چه کار کنم؟)
   de:
     rule: >
       Mit *sollte* gibt man einen Rat: *Du solltest mehr schlafen.* Man sagt,
@@ -48,6 +49,16 @@ explanations:
       *wir* / *sie* / *Sie sollten*, *ihr solltet*. Mit *nicht* ist es eine
       Warnung: *Sie sollten nicht so viel arbeiten.* Wenn man einen Rat
       braucht, fragt man: *Was sollte ich machen?*
+patterns:
+  - slots:
+      - de: Du
+        role: subject
+      - de: solltest
+        role: verb
+      - de: mehr
+        role: other
+      - de: schlafen
+        role: verb-end
 
 table:
   columns:
@@ -92,26 +103,26 @@ mistakes:
   - wrong: Du söllst mehr schlafen.
     right: Du solltest mehr schlafen.
     why:
-      en: "*Sollte* has no umlaut, unlike *könnte*. With *du* the form is *solltest*."
-      fa: "*sollte* برخلاف *könnte* دو نقطه (*Umlaut*) ندارد. با *du* صورت فعل *solltest* است."
+      en: "*Sollte* has no [[umlaut]], unlike *könnte*. With *du* the form is *solltest*: *Du solltest mehr schlafen.*"
+      fa: "*sollte* برخلاف *könnte* دو نقطه ([[umlaut]]) ندارد. با *du* شکل فعل *solltest* است: *Du solltest mehr schlafen.*"
       de: "*Sollte* hat keinen Umlaut, anders als *könnte*. Bei *du* heißt es *solltest*."
   - wrong: Er solltest zum Arzt gehen.
     right: Er sollte zum Arzt gehen.
     why:
-      en: "With *er*, *sie* and *es* the form is *sollte*, the same as with *ich*."
-      fa: "با *er*، *sie* و *es* صورت فعل *sollte* است، همانند *ich*."
+      en: "With *er*, *sie* and *es* the form is *sollte*, the same as with *ich*: *Er sollte zum Arzt gehen.*"
+      fa: "با *er*، *sie* و *es* شکل فعل *sollte* است، مثل *ich*: *Er sollte zum Arzt gehen.*"
       de: "Bei *er*, *sie* und *es* heißt es *sollte*, wie bei *ich*."
   - wrong: Du solltest mehr Sport machst.
     right: Du solltest mehr Sport machen.
     why:
-      en: "Only *solltest* is conjugated. The second verb is an infinitive."
-      fa: "فقط *solltest* صرف می‌شود؛ فعل دوم مصدر است."
+      en: "Only *solltest* fits the [[subjekt]]. The second verb stays an [[infinitiv]]: *Du solltest mehr Sport machen.*"
+      fa: "فقط *solltest* با فاعل جور می‌شود. فعل دوم به شکل [[infinitiv]] می‌ماند: *Du solltest mehr Sport machen.*"
       de: "Nur *solltest* ist konjugiert. Das zweite Verb steht im Infinitiv."
   - wrong: Sie sollten gehen zum Arzt.
     right: Sie sollten zum Arzt gehen.
     why:
-      en: "The infinitive goes to the very end of the sentence."
-      fa: "مصدر در پایان جمله می‌آید."
+      en: "The [[infinitiv]] goes to the very end of the sentence: *Sie sollten zum Arzt gehen.*"
+      fa: "[[infinitiv]] به آخر جمله می‌رود: *Sie sollten zum Arzt gehen.*"
       de: "Der Infinitiv steht ganz am Ende."
 
 questions:
@@ -122,7 +133,7 @@ questions:
     answer: solltest
     explanation:
       en: With *du* the form is *solltest*.
-      fa: با *du* صورت فعل *solltest* است.
+      fa: با *du* شکل فعل *solltest* است.
       de: Bei *du* heißt es *solltest*.
   - id: q2
     type: gap-fill
@@ -131,7 +142,7 @@ questions:
     answer: sollten
     explanation:
       en: With the polite *Sie* the form is *sollten*.
-      fa: با *Sie* رسمی صورت فعل *sollten* است.
+      fa: با *Sie* رسمی شکل فعل *sollten* است.
       de: Bei *Sie* (höflich) heißt es *sollten*.
   - id: q3
     type: gap-fill
@@ -140,7 +151,7 @@ questions:
     answer: solltet
     explanation:
       en: With *ihr* the form is *solltet*.
-      fa: با *ihr* صورت فعل *solltet* است.
+      fa: با *ihr* شکل فعل *solltet* است.
       de: Bei *ihr* heißt es *solltet*.
   - id: q4
     type: multiple-choice
@@ -148,8 +159,8 @@ questions:
     options: [sollte, solltest, söllte]
     answer: sollte
     explanation:
-      en: "*Mein Bruder* is *er*: *sollte*, without an umlaut."
-      fa: "*mein Bruder* سوم‌شخص مفرد است (*er*): *sollte*، بی دو نقطه (*Umlaut*)."
+      en: "*Mein Bruder* (my brother) is *er*, so the form is *sollte*, without an [[umlaut]]."
+      fa: "*mein Bruder* (برادرم) مثل *er* (او) است، پس شکل فعل *sollte* است، بدون دو نقطه ([[umlaut]])."
       de: "*Mein Bruder* ist *er*: *sollte*, ohne Umlaut."
   - id: q5
     type: multiple-choice
@@ -158,7 +169,7 @@ questions:
     answer: Das ist ein Rat.
     explanation:
       en: "*Sollte* gives advice: it would be good to see a doctor."
-      fa: "*sollte* توصیه می‌کند: رفتن پیش پزشک کار خوبی است."
+      fa: "با *sollte* توصیه می‌کنید: رفتن پیش پزشک کار خوبی است."
       de: "Mit *sollte* gibt man einen Rat: Es wäre gut, zum Arzt zu gehen."
   - id: q6
     type: multiple-choice
@@ -167,8 +178,8 @@ questions:
       [Du solltest nicht so viel fernsehen., Du solltest fernsehen nicht so viel., Du nicht so viel solltest fernsehen.]
     answer: Du solltest nicht so viel fernsehen.
     explanation:
-      en: "*Solltest* is in position 2 and the infinitive *fernsehen* at the end."
-      fa: "*solltest* در جایگاه دوم است و مصدر *fernsehen* در پایان جمله."
+      en: "*Solltest* is in [[position-2]], and *fernsehen*, the [[infinitiv]], is at the end."
+      fa: "*solltest* در [[position-2]] است، و *fernsehen* که [[infinitiv]] است، آخر جمله می‌آید."
       de: "*Solltest* steht auf Position 2, der Infinitiv *fernsehen* am Ende."
   - id: q7
     type: multiple-choice
@@ -177,23 +188,23 @@ questions:
     answer: Du solltest öfter spazieren gehen.
     explanation:
       en: "*Sollte* gives advice. *Musst* is an obligation and *darfst nicht* a ban."
-      fa: "*sollte* توصیه است. *musst* اجبار را نشان می‌دهد و *darfst nicht* ممنوعیت را."
+      fa: "*sollte* توصیه است. *musst* یعنی اجبار و *darfst nicht* یعنی ممنوع است."
       de: "*Sollte* ist ein Rat. *Musst* ist eine Pflicht, *darfst nicht* ein Verbot."
   - id: q8
     type: true-false
     prompt: Sie sollten mehr Wasser trinken.
     answer: true
     explanation:
-      en: "*Sollten* in position 2, the infinitive at the end. The sentence is correct."
-      fa: "*sollten* در جایگاه دوم و مصدر در پایان جمله است. جمله درست است."
+      en: "*Sollten* is in [[position-2]] and the [[infinitiv]] at the end. The sentence is correct."
+      fa: "*sollten* در [[position-2]] است و [[infinitiv]] آخر جمله. جمله درست است."
       de: "*Sollten* auf Position 2, der Infinitiv am Ende. Der Satz ist richtig."
   - id: q9
     type: true-false
     prompt: Du solltest mehr Gemüse isst.
     answer: false
     explanation:
-      en: "The second verb is an infinitive: *Du solltest mehr Gemüse essen.*"
-      fa: "فعل دوم مصدر است: *Du solltest mehr Gemüse essen.*"
+      en: "The second verb stays an [[infinitiv]]: *Du solltest mehr Gemüse essen.*"
+      fa: "فعل دوم به شکل [[infinitiv]] می‌ماند: *Du solltest mehr Gemüse essen.*"
       de: "Das zweite Verb steht im Infinitiv: *Du solltest mehr Gemüse essen.*"
   - id: q10
     type: true-false
@@ -201,7 +212,7 @@ questions:
     answer: true
     explanation:
       en: "With *wir* the form is *sollten*. The sentence is correct."
-      fa: "با *wir* صورت فعل *sollten* است. جمله درست است."
+      fa: "با *wir* شکل فعل *sollten* است. جمله درست است."
       de: "Bei *wir* heißt es *sollten*. Der Satz ist richtig."
   - id: q11
     type: find-error
@@ -209,15 +220,15 @@ questions:
     answer: solltest
     explanation:
       en: "With *er* the form is *sollte*: *Er sollte mehr Sport machen.*"
-      fa: "با *er* صورت فعل *sollte* است: *Er sollte mehr Sport machen.*"
+      fa: "با *er* شکل فعل *sollte* است: *Er sollte mehr Sport machen.*"
       de: "Bei *er* heißt es *sollte*: *Er sollte mehr Sport machen.*"
   - id: q12
     type: find-error
     prompt: Ihr solltet die Tabletten nehmt.
     answer: nehmt
     explanation:
-      en: "The second verb is an infinitive: *Ihr solltet die Tabletten nehmen.*"
-      fa: "فعل دوم مصدر است: *Ihr solltet die Tabletten nehmen.*"
+      en: "The second verb stays an [[infinitiv]]: *Ihr solltet die Tabletten nehmen.*"
+      fa: "فعل دوم به شکل [[infinitiv]] می‌ماند: *Ihr solltet die Tabletten nehmen.*"
       de: "Das zweite Verb steht im Infinitiv: *Ihr solltet die Tabletten nehmen.*"
   - id: q13
     type: word-order
@@ -225,8 +236,8 @@ questions:
       - [wie viel Wasser, sollte, ich, am Tag, trinken]
     end: "?"
     explanation:
-      en: "*Wie viel Wasser* is the question word, then *sollte*, the subject, and the infinitive at the end."
-      fa: "*wie viel Wasser* بخش پرسشی است، سپس *sollte*، فاعل و در پایان مصدر."
+      en: "*Wie viel Wasser* asks the question and comes first. Then come *sollte* and the [[subjekt]], and the [[infinitiv]] goes to the end."
+      fa: "*wie viel Wasser* سؤال را می‌پرسد و اول جمله می‌آید. بعد *sollte* و فاعل می‌آیند، و [[infinitiv]] آخر جمله."
       de: "*Wie viel Wasser* ist das Fragewort, dann *sollte*, Subjekt, am Ende der Infinitiv."
   - id: q14
     type: word-order
@@ -234,8 +245,8 @@ questions:
       - [wann, sollten, wir, losfahren]
     end: "?"
     explanation:
-      en: "Question word, *sollten*, the subject, and the infinitive at the end."
-      fa: "واژهٔ پرسشی، *sollten*، فاعل و در پایان مصدر."
+      en: "First the [[fragewort]], then *sollten* and the [[subjekt]], and the [[infinitiv]] at the end."
+      fa: "اول [[fragewort]] می‌آید، بعد *sollten* و فاعل، و آخر جمله [[infinitiv]]."
       de: "Fragewort, *sollten*, Subjekt, am Ende der Infinitiv."
   - id: q15
     type: typed-gap-fill
@@ -243,7 +254,7 @@ questions:
     answers: [solltest]
     explanation:
       en: With *du* the form is *solltest*.
-      fa: با *du* صورت فعل *solltest* است.
+      fa: با *du* شکل فعل *solltest* است.
       de: Bei *du* heißt es *solltest*.
   - id: q16
     type: typed-gap-fill
@@ -251,7 +262,7 @@ questions:
     answers: [sollten]
     explanation:
       en: With the polite *Sie* the form is *sollten*.
-      fa: با *Sie* رسمی صورت فعل *sollten* است.
+      fa: با *Sie* رسمی شکل فعل *sollten* است.
       de: Bei *Sie* (höflich) heißt es *sollten*.
   - id: q17
     type: typed-gap-fill
@@ -259,7 +270,7 @@ questions:
     answers: [solltet]
     explanation:
       en: With *ihr* the form is *solltet*.
-      fa: با *ihr* صورت فعل *solltet* است.
+      fa: با *ihr* شکل فعل *solltet* است.
       de: Bei *ihr* heißt es *solltet*.
   - id: q18
     type: matching
@@ -270,7 +281,7 @@ questions:
       - [ihr, solltet]
     explanation:
       en: "The forms of *sollte*: *ich sollte*, *du solltest*, *wir sollten*, *ihr solltet*."
-      fa: "صورت‌های *sollte*: *ich sollte*، *du solltest*، *wir sollten*، *ihr solltet*."
+      fa: "شکل‌های *sollte* این‌هاست: *ich sollte*، *du solltest*، *wir sollten*، *ihr solltet*."
       de: "Die Formen von *sollte*: *ich sollte*, *du solltest*, *wir sollten*, *ihr solltet*."
 
 review:

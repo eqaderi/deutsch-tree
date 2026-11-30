@@ -14,30 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      To ask politely, say *könnte* instead of *kann*: *Könnten Sie mir bitte
-      helfen?* sounds softer than *Können Sie mir helfen?* *Könnte* is the
-      *Konjunktiv II* of *können*: the past *konnte* with an umlaut, *ö*. It
-      works like *kann*: in a yes/no question it comes first, in a statement
-      in position 2, and the second verb goes to the end as an infinitive.
-      *Ich* and *er* / *sie* / *es* have the same form, *könnte*; *du
-      könntest*, *wir* / *sie* / *Sie könnten*, *ihr könntet*. Two more polite
-      forms work the same way: *Würden Sie bitte kurz warten?* asks someone to
-      do something, and *Dürfte ich Sie etwas fragen?* asks for permission. In
-      a statement, *könnte* makes a suggestion: *Wir könnten ins Kino gehen.*
+    rule: |
+      To ask politely, English says "could you" instead of "can you". German does the same with *könnte* instead of *kann*: *Könnten Sie mir bitte helfen?* It sounds softer than *Können Sie mir helfen?*
+    points:
+      - |
+        *Könnte* is the [[konjunktiv-2]] of *können*: *konnte*, the [[praeteritum]], with an [[umlaut]] on the *o*. Its forms are *ich könnte*, *du könntest*, *er/sie/es könnte*, *wir könnten*, *ihr könntet* and *sie/Sie könnten*.
+      - |
+        *Könnte* and *kann* are both forms of *können*, a [[modalverb]]. So *könnte* too stands in [[position-2]] in a [[aussagesatz]], and comes first in a yes/no question. The second verb goes to the end as an [[infinitiv]].
+      - |
+        In a [[aussagesatz]], *könnte* makes a suggestion: *Wir könnten ins Kino gehen.* (We could go to the cinema)
+      - |
+        Two more polite forms work the same way. *Würden Sie bitte kurz warten?* asks someone to do something, and *Dürfte ich Sie etwas fragen?* asks for permission.
   fa:
-    rule: >
-      برای درخواست مؤدبانه به جای *kann* از *könnte* استفاده کنید: *Könnten
-      Sie mir bitte helfen?* نرم‌تر از *Können Sie mir helfen?* است. *könnte*
-      صورت *Konjunktiv II* (وجه شرطی) فعل *können* است: همان گذشتهٔ *konnte*
-      با دو نقطه (*Umlaut*) روی *ö*. این صورت مانند *kann* رفتار می‌کند: در
-      پرسش بله یا نه در آغاز جمله و در جملهٔ خبری در جایگاه دوم می‌آید و فعل
-      دوم به شکل مصدر به پایان جمله می‌رود. *ich* و *er* / *sie* / *es* صورت
-      یکسان *könnte* را دارند؛ *du könntest*، *wir* / *sie* / *Sie könnten*،
-      *ihr könntet*. دو صورت مؤدبانهٔ دیگر نیز همین‌گونه‌اند: با *Würden Sie
-      bitte kurz warten?* از کسی می‌خواهیم کاری بکند و با *Dürfte ich Sie
-      etwas fragen?* اجازه می‌گیریم. در جملهٔ خبری، *könnte* پیشنهاد می‌دهد:
-      *Wir könnten ins Kino gehen.*
+    rule: |
+      در فارسی به‌جای «می‌توانید کمکم کنید» مؤدبانه‌تر می‌پرسیم «ممکن است کمکم کنید». در زبان آلمانی هم برای درخواست مؤدبانه به‌جای *kann* کلمهٔ *könnte* را به کار ببرید: *Könnten Sie mir bitte helfen?* این جمله نرم‌تر از *Können Sie mir helfen?* است.
+    points:
+      - |
+        *könnte* شکل [[konjunktiv-2]] فعل *können* است. از *konnte*، یعنی [[praeteritum]] فعل *können*، ساخته می‌شود: روی *o* دو نقطه ([[umlaut]]) می‌آید. شکل‌هایش این‌هاست: *ich könnte*، *du könntest*، *er/sie/es könnte*، *wir könnten*، *ihr könntet* و *sie/Sie könnten*.
+      - |
+        *könnte* و *kann* هر دو شکلی از *können* هستند، که یک [[modalverb]] است. پس *könnte* هم در [[aussagesatz]] در [[position-2]] می‌آید و در سؤالی که جوابش بله یا نه است، اول جمله. فعل دوم به شکل [[infinitiv]] به آخر جمله می‌رود.
+      - |
+        در [[aussagesatz]]، *könnte* یک پیشنهاد است: *Wir könnten ins Kino gehen.* (می‌توانیم به سینما برویم)
+      - |
+        دو شکل مؤدبانهٔ دیگر هم همین‌طور به کار می‌روند. با *Würden Sie bitte kurz warten?* از کسی می‌خواهید کاری بکند. با *Dürfte ich Sie etwas fragen?* اجازه می‌گیرید.
   de:
     rule: >
       Für eine höfliche Bitte sagt man *könnte* statt *kann*: *Könnten Sie mir
@@ -51,6 +50,27 @@ explanations:
       kurz warten?* bittet man um etwas, mit *Dürfte ich Sie etwas fragen?*
       fragt man um Erlaubnis. Im Aussagesatz macht *könnte* einen Vorschlag:
       *Wir könnten ins Kino gehen.*
+patterns:
+  - slots:
+      - de: Könnten
+        role: verb
+      - de: Sie
+        role: subject
+      - de: mir
+        role: object
+      - de: bitte
+        role: other
+      - de: helfen
+        role: verb-end
+  - slots:
+      - de: Wir
+        role: subject
+      - de: könnten
+        role: verb
+      - de: ins Kino
+        role: other
+      - de: gehen
+        role: verb-end
 
 table:
   columns:
@@ -94,26 +114,26 @@ mistakes:
   - wrong: Konnten Sie mir bitte helfen?
     right: Könnten Sie mir bitte helfen?
     why:
-      en: "*Konnten*, without the umlaut, is the past (*Präteritum*). A polite request needs *könnten*, with *ö*."
-      fa: "*konnten* بی دو نقطه (*Umlaut*) گذشتهٔ ساده (*Präteritum*) است. درخواست مؤدبانه *könnten* با *ö* لازم دارد."
+      en: "*Konnten*, without the [[umlaut]], is the [[praeteritum]]. A polite request needs *könnten*, with *ö*: *Könnten Sie mir bitte helfen?*"
+      fa: "*konnten* بدون دو نقطه ([[umlaut]])، شکل [[praeteritum]] است. درخواست مؤدبانه *könnten* با *ö* لازم دارد: *Könnten Sie mir bitte helfen?*"
       de: "*Konnten* ohne Umlaut ist Präteritum. Für eine höfliche Bitte braucht man *könnten* mit *ö*."
   - wrong: Könntest Sie bitte das Fenster öffnen?
     right: Könnten Sie bitte das Fenster öffnen?
     why:
-      en: "With the polite *Sie* the form is *könnten*, as with *wir*."
-      fa: "با *Sie* رسمی صورت فعل *könnten* است، همانند *wir*."
+      en: "With the polite *Sie* the form is *könnten*, as with *wir*: *Könnten Sie bitte das Fenster öffnen?*"
+      fa: "با *Sie* رسمی شکل فعل *könnten* است، مثل *wir*: *Könnten Sie bitte das Fenster öffnen?*"
       de: "Bei *Sie* (höflich) heißt es *könnten*, wie bei *wir*."
   - wrong: Könntest du mir hilfst?
     right: Könntest du mir helfen?
     why:
-      en: "Only *könntest* is conjugated. The second verb is an infinitive at the end."
-      fa: "فقط *könntest* صرف می‌شود؛ فعل دوم به شکل مصدر در پایان جمله می‌آید."
+      en: "Only *könntest* fits the [[subjekt]]. The second verb goes to the end as an [[infinitiv]]: *Könntest du mir helfen?*"
+      fa: "فقط *könntest* با فاعل جور می‌شود. فعل دوم به شکل [[infinitiv]] آخر جمله می‌آید: *Könntest du mir helfen?*"
       de: "Nur *könntest* ist konjugiert. Das zweite Verb steht im Infinitiv am Ende."
   - wrong: Ihr könntest den Bus nehmen.
     right: Ihr könntet den Bus nehmen.
     why:
-      en: "With *ihr* the form is *könntet*."
-      fa: "با *ihr* صورت فعل *könntet* است."
+      en: "With *ihr* the form is *könntet*: *Ihr könntet den Bus nehmen.*"
+      fa: "با *ihr* شکل فعل *könntet* است: *Ihr könntet den Bus nehmen.*"
       de: "Bei *ihr* heißt es *könntet*."
 
 questions:
@@ -124,7 +144,7 @@ questions:
     answer: Könnten
     explanation:
       en: With the polite *Sie* the form is *könnten*.
-      fa: با *Sie* رسمی صورت فعل *könnten* است.
+      fa: با *Sie* رسمی شکل فعل *könnten* است.
       de: Bei *Sie* (höflich) heißt es *könnten*.
   - id: q2
     type: gap-fill
@@ -133,7 +153,7 @@ questions:
     answer: Könntest
     explanation:
       en: With *du* the form is *könntest*.
-      fa: با *du* صورت فعل *könntest* است.
+      fa: با *du* شکل فعل *könntest* است.
       de: Bei *du* heißt es *könntest*.
   - id: q3
     type: multiple-choice
@@ -142,7 +162,7 @@ questions:
     answer: könntet
     explanation:
       en: "With *ihr* the form is *könntet*. The sentence is a suggestion."
-      fa: "با *ihr* صورت فعل *könntet* است. این جمله یک پیشنهاد است."
+      fa: "با *ihr* شکل فعل *könntet* است. این جمله یک پیشنهاد است."
       de: "Bei *ihr* heißt es *könntet*. Der Satz ist ein Vorschlag."
   - id: q4
     type: gap-fill
@@ -151,7 +171,7 @@ questions:
     answer: Dürfte
     explanation:
       en: "With *ich* the form is *dürfte*: a polite way to ask for permission."
-      fa: "با *ich* صورت فعل *dürfte* است: شیوه‌ای مؤدبانه برای اجازه گرفتن."
+      fa: "با *ich* شکل فعل *dürfte* است. این راهی مؤدبانه برای اجازه گرفتن است."
       de: "Bei *ich* heißt es *dürfte*: So fragt man höflich um Erlaubnis."
   - id: q5
     type: gap-fill
@@ -160,7 +180,7 @@ questions:
     answer: Würden
     explanation:
       en: With the polite *Sie* the form is *würden*.
-      fa: با *Sie* رسمی صورت فعل *würden* است.
+      fa: با *Sie* رسمی شکل فعل *würden* است.
       de: Bei *Sie* (höflich) heißt es *würden*.
   - id: q6
     type: multiple-choice
@@ -169,7 +189,7 @@ questions:
     answer: Könnten Sie bitte das Fenster schließen?
     explanation:
       en: "*Könnten* with *bitte* makes a polite request. The other two are an order and an obligation."
-      fa: "*könnten* همراه با *bitte* درخواستی مؤدبانه می‌سازد. دو جملهٔ دیگر دستور و اجبارند."
+      fa: "*könnten* با *bitte* یک درخواست مؤدبانه است. دو جملهٔ دیگر دستور و اجبارند."
       de: "*Könnten* mit *bitte* ist eine höfliche Bitte. Die anderen Sätze sind ein Befehl und eine Pflicht."
   - id: q7
     type: multiple-choice
@@ -177,16 +197,16 @@ questions:
     options: [ein Vorschlag, eine Bitte um Erlaubnis, ein Befehl]
     answer: ein Vorschlag
     explanation:
-      en: "*Könnte* in a statement makes a suggestion."
-      fa: "*könnte* در جملهٔ خبری پیشنهاد می‌دهد."
+      en: "*Könnte* in a [[aussagesatz]] makes a suggestion: *Wir könnten … schwimmen gehen.*"
+      fa: "*könnte* در [[aussagesatz]] یک پیشنهاد است: *Wir könnten … schwimmen gehen.*"
       de: "*Könnte* im Aussagesatz macht einen Vorschlag."
   - id: q8
     type: true-false
     prompt: Würden Sie bitte die Tür schließen?
     answer: true
     explanation:
-      en: "*Würden* first, the infinitive at the end: a polite request. The sentence is correct."
-      fa: "*würden* در آغاز و مصدر در پایان: درخواستی مؤدبانه. جمله درست است."
+      en: "*Würden* comes first and the [[infinitiv]] at the end: a polite request. The sentence is correct."
+      fa: "*würden* اول جمله است و [[infinitiv]] آخر جمله: یک درخواست مؤدبانه. جمله درست است."
       de: "*Würden* am Anfang, der Infinitiv am Ende: eine höfliche Bitte. Der Satz ist richtig."
   - id: q9
     type: true-false
@@ -194,15 +214,15 @@ questions:
     answer: false
     explanation:
       en: "With *du* the form is *könntest*: *Könntest du mir das Buch geben?*"
-      fa: "با *du* صورت فعل *könntest* است: *Könntest du mir das Buch geben?*"
+      fa: "با *du* شکل فعل *könntest* است: *Könntest du mir das Buch geben?*"
       de: "Bei *du* heißt es *könntest*: *Könntest du mir das Buch geben?*"
   - id: q10
     type: true-false
     prompt: Konnten Sie bitte langsamer sprechen?
     answer: false
     explanation:
-      en: "*Konnten* is the past. A polite request needs the umlaut: *Könnten Sie bitte langsamer sprechen?*"
-      fa: "*konnten* گذشته است. درخواست مؤدبانه دو نقطه (*Umlaut*) لازم دارد: *Könnten Sie bitte langsamer sprechen?*"
+      en: "*Konnten* is the [[praeteritum]]. A polite request needs the [[umlaut]]: *Könnten Sie bitte langsamer sprechen?*"
+      fa: "*konnten* شکل [[praeteritum]] است. درخواست مؤدبانه دو نقطه ([[umlaut]]) لازم دارد: *Könnten Sie bitte langsamer sprechen?*"
       de: "*Konnten* ist Präteritum. Die höfliche Bitte braucht den Umlaut: *Könnten Sie bitte langsamer sprechen?*"
   - id: q11
     type: find-error
@@ -210,15 +230,15 @@ questions:
     answer: Könntest
     explanation:
       en: "With the polite *Sie* the form is *könnten*: *Könnten Sie mir bitte den Weg zeigen?*"
-      fa: "با *Sie* رسمی صورت فعل *könnten* است: *Könnten Sie mir bitte den Weg zeigen?*"
+      fa: "با *Sie* رسمی شکل فعل *könnten* است: *Könnten Sie mir bitte den Weg zeigen?*"
       de: "Bei *Sie* (höflich) heißt es *könnten*: *Könnten Sie mir bitte den Weg zeigen?*"
   - id: q12
     type: find-error
     prompt: Wir könnten am Sonntag ins Museum gehst.
     answer: gehst
     explanation:
-      en: "The second verb is an infinitive: *Wir könnten am Sonntag ins Museum gehen.*"
-      fa: "فعل دوم مصدر است: *Wir könnten am Sonntag ins Museum gehen.*"
+      en: "The second verb stays an [[infinitiv]]: *Wir könnten am Sonntag ins Museum gehen.*"
+      fa: "فعل دوم به شکل [[infinitiv]] می‌ماند: *Wir könnten am Sonntag ins Museum gehen.*"
       de: "Das zweite Verb steht im Infinitiv: *Wir könnten am Sonntag ins Museum gehen.*"
   - id: q13
     type: word-order
@@ -226,8 +246,8 @@ questions:
       - [wann, könnten, wir, uns, treffen]
     end: "?"
     explanation:
-      en: "Question word, *könnten*, the subject, and the infinitive at the end."
-      fa: "واژهٔ پرسشی، *könnten*، فاعل و در پایان مصدر."
+      en: "First the [[fragewort]], then *könnten* and the [[subjekt]], and the [[infinitiv]] at the end."
+      fa: "اول [[fragewort]] می‌آید، بعد *könnten* و فاعل، و آخر جمله [[infinitiv]]."
       de: "Fragewort, *könnten*, Subjekt, am Ende der Infinitiv."
   - id: q14
     type: word-order
@@ -235,8 +255,8 @@ questions:
       - [wo, könnte, ich, hier, parken]
     end: "?"
     explanation:
-      en: "Question word, *könnte*, the subject, and the infinitive at the end."
-      fa: "واژهٔ پرسشی، *könnte*، فاعل و در پایان مصدر."
+      en: "First the [[fragewort]], then *könnte* and the [[subjekt]], and the [[infinitiv]] at the end."
+      fa: "اول [[fragewort]] می‌آید، بعد *könnte* و فاعل، و آخر جمله [[infinitiv]]."
       de: "Fragewort, *könnte*, Subjekt, am Ende der Infinitiv."
   - id: q15
     type: typed-gap-fill
@@ -244,7 +264,7 @@ questions:
     answers: [Könnten]
     explanation:
       en: With the polite *Sie* the form is *könnten*.
-      fa: با *Sie* رسمی صورت فعل *könnten* است.
+      fa: با *Sie* رسمی شکل فعل *könnten* است.
       de: Bei *Sie* (höflich) heißt es *könnten*.
   - id: q16
     type: typed-gap-fill
@@ -252,7 +272,7 @@ questions:
     answers: [könntest]
     explanation:
       en: With *du* the form is *könntest*.
-      fa: با *du* صورت فعل *könntest* است.
+      fa: با *du* شکل فعل *könntest* است.
       de: Bei *du* heißt es *könntest*.
   - id: q17
     type: typed-gap-fill
@@ -260,7 +280,7 @@ questions:
     answers: [könntet]
     explanation:
       en: With *ihr* the form is *könntet*.
-      fa: با *ihr* صورت فعل *könntet* است.
+      fa: با *ihr* شکل فعل *könntet* است.
       de: Bei *ihr* heißt es *könntet*.
   - id: q18
     type: typed-gap-fill
@@ -268,7 +288,7 @@ questions:
     answers: [Würden]
     explanation:
       en: With the polite *Sie* the form is *würden*.
-      fa: با *Sie* رسمی صورت فعل *würden* است.
+      fa: با *Sie* رسمی شکل فعل *würden* است.
       de: Bei *Sie* (höflich) heißt es *würden*.
   - id: q19
     type: matching
@@ -279,7 +299,7 @@ questions:
       - [wir, könnten]
     explanation:
       en: "The forms of *könnte*: *ich könnte*, *du könntest*, *ihr könntet*, *wir könnten*."
-      fa: "صورت‌های *könnte*: *ich könnte*، *du könntest*، *ihr könntet*، *wir könnten*."
+      fa: "شکل‌های *könnte* این‌هاست: *ich könnte*، *du könntest*، *ihr könntet*، *wir könnten*."
       de: "Die Formen von *könnte*: *ich könnte*, *du könntest*, *ihr könntet*, *wir könnten*."
 
 review:
