@@ -14,33 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      Many German sentences have a verb in two parts. The conjugated part
-      stands in position 2, and the second part goes to the very end.
-      Together they frame the rest of the sentence: this is the
-      *Satzklammer* (sentence bracket). Three things make the frame: a modal
-      verb and an infinitive (*Ich will meine Tante besuchen.*), *haben* or
-      *sein* and a *Partizip II* in the *Perfekt* (*Ich habe gestern Tee
-      gemacht.*), and a separable verb and its prefix (*Der Kurs fängt um 9
-      Uhr an.*). Words that belong closely to the verb go to the end too: an
-      adjective after *sein* (*Das Wetter ist heute sehr schön.*) and a noun
-      that makes one idea with the verb (*Ich spiele am Samstag mit Freunden
-      Karten.*). In a question the conjugated part moves, and the second part
-      still stays at the end: *Kannst du mir heute helfen?*
+    rule: |
+      English keeps the two parts of a verb together: "I want to visit my aunt". German splits them: the first part stands in [[position-2]], and the second goes to the very end: *Ich will meine Tante besuchen.* The two parts frame the rest of the sentence, and this frame is called the [[satzklammer]].
+    points:
+      - |
+        The first part is the [[konjugiertes-verb]]: its form fits the [[subjekt]]. The second part does not change with the subject, and it comes after everything else: *Wir müssen heute lange arbeiten.*
+      - |
+        Three kinds of verb make the frame: a [[modalverb]] with an [[infinitiv]] (*Ich will meine Tante besuchen.*), *haben* or *sein* with a [[partizip-2]] in the [[perfekt]] (*Ich habe gestern Tee gemacht.*), and a [[trennbares-verb]] with its [[praefix]] (*Der Kurs fängt um 9 Uhr an.*).
+      - |
+        A word that belongs closely to the verb goes to the end too. An [[adjektiv]] after *sein* does: *Das Wetter ist heute sehr schön.* So does a noun that makes one idea with the verb, such as *Karten spielen* (to play cards): *Ich spiele am Samstag mit Freunden Karten.*
+      - |
+        In a yes/no question the first part comes first, and the second part still stays at the end: *Kannst du mir heute helfen?* After a [[fragewort]] the first part is in [[position-2]]: *Wann fängt der Kurs an?*
   fa:
-    rule: >
-      در بسیاری از جمله‌های آلمانی فعل دو بخش دارد. بخش صرف‌شده در جایگاه دوم
-      می‌آید و بخش دوم به پایان جمله می‌رود. این دو بخش بقیهٔ جمله را در میان
-      می‌گیرند؛ به این قاب جمله (*Satzklammer*) می‌گویند. قاب جمله سه گونه
-      است: فعل وجهی و مصدر (*Ich will meine Tante besuchen.*)، *haben* یا
-      *sein* و صفت مفعولی (*Partizip II*) در گذشتهٔ نقلی (*Perfekt*) (*Ich
-      habe gestern Tee gemacht.*)، و فعل جداشدنی و پیشوندش (*Der Kurs fängt
-      um 9 Uhr an.*). واژه‌هایی که پیوند نزدیکی با فعل دارند نیز به پایان
-      جمله می‌روند: صفت پس از *sein* (*Das Wetter ist heute sehr schön.*) و
-      اسمی که با فعل یک معنا می‌سازد (*Ich spiele am Samstag mit Freunden
-      Karten.*). در پرسش، بخش صرف‌شده جابه‌جا می‌شود، ولی بخش دوم باز هم در
-      پایان جمله می‌ماند: *Kannst du mir heute helfen?* در فارسی هم فعل در
-      پایان جمله است؛ در آلمانی فقط بخش دوم آن به پایان می‌رود.
+    rule: |
+      در فارسی می‌گوییم «می‌خواهم عمه‌ام را ببینم»: «می‌خواهم» اول می‌آید و فعل دوم، «ببینم»، آخر جمله. در زبان آلمانی هم فعل دوم آخر جمله می‌آید: *Ich will meine Tante besuchen.* کلمهٔ *will* در [[position-2]] است و *besuchen* آخر جمله. این دو مثل یک قاب دور بقیهٔ جمله هستند و اسم این قاب [[satzklammer]] است.
+    points:
+      - |
+        فعل در این جمله‌ها دو بخش دارد. بخش اول [[konjugiertes-verb]] است، یعنی شکلش با [[subjekt]] جور می‌شود. بخش دوم با فاعل عوض نمی‌شود و بعد از همهٔ کلمه‌های دیگر می‌آید: *Wir müssen heute lange arbeiten.* (امروز باید تا دیروقت کار کنیم).
+      - |
+        سه نوع فعل این قاب را می‌سازند: یک [[modalverb]] و یک [[infinitiv]] (*Ich will meine Tante besuchen.*)، *haben* یا *sein* و یک [[partizip-2]] در [[perfekt]] (*Ich habe gestern Tee gemacht.*)، و یک [[trennbares-verb]] و [[praefix]] آن (*Der Kurs fängt um 9 Uhr an.*).
+      - |
+        کلمه‌ای که خیلی به فعل نزدیک است هم آخر جمله می‌آید. یک [[adjektiv]] بعد از *sein* (بودن) این‌طور است: *Das Wetter ist heute sehr schön.* (امروز هوا خیلی خوب است). اسمی هم که با فعل یک معنا می‌سازد آخر جمله می‌آید، مثل «ورق» در «ورق بازی می‌کنم»: *Ich spiele am Samstag mit Freunden Karten.*
+      - |
+        در سؤالی که جوابش بله یا نه است، بخش اول فعل به اول جمله می‌رود و بخش دوم باز هم آخر جمله می‌ماند: *Kannst du mir heute helfen?* (امروز می‌توانی به من کمک کنی؟) بعد از یک [[fragewort]]، بخش اول در [[position-2]] است: *Wann fängt der Kurs an?*
   de:
     rule: >
       Oft hat das Verb zwei Teile. Der konjugierte Teil steht auf Position 2,
@@ -53,6 +49,26 @@ explanations:
       dem Verb zusammengehört (*Ich spiele am Samstag mit Freunden Karten.*),
       stehen am Ende. In der Frage steht der konjugierte Teil an einer anderen
       Stelle, der zweite Teil bleibt am Ende: *Kannst du mir heute helfen?*
+
+patterns:
+  - slots:
+      - de: Ich
+        role: subject
+      - de: will
+        role: verb
+      - de: meine Tante
+        role: object
+      - de: besuchen
+        role: verb-end
+  - slots:
+      - de: Kannst
+        role: verb
+      - de: du
+        role: subject
+      - de: mir heute
+        role: other
+      - de: helfen
+        role: verb-end
 
 table:
   columns:
@@ -81,9 +97,9 @@ diagrams:
         the *Satzklammer*.
       fa: >
         *Ich will meine Tante besuchen.*، *Ich habe gestern Tee gemacht.* و
-        *Er ruft dich morgen an.* در هر جمله دو بخش فعل (رنگی) در جایگاه دوم
-        و در پایان جمله می‌آیند و بقیهٔ جمله را در میان می‌گیرند: قاب جمله
-        (*Satzklammer*).
+        *Er ruft dich morgen an.* در هر جمله دو بخش فعل رنگی‌اند: یکی در جایگاه
+        دوم و یکی آخر جمله. این دو مثل یک قاب دور بقیهٔ جمله هستند: *Satzklammer*
+        (قاب جمله).
       de: >
         *Ich will meine Tante besuchen.*, *Ich habe gestern Tee gemacht.* und
         *Er ruft dich morgen an.* In jedem Satz stehen die zwei Teile vom Verb
@@ -91,7 +107,7 @@ diagrams:
         den Rest.
     labels:
       second: { en: position 2, fa: جایگاه دوم, de: Position 2 }
-      end: { en: the end, fa: پایان جمله, de: Ende }
+      end: { en: the end, fa: آخر جمله, de: Ende }
     svg: |
       <svg viewBox="0 0 320 286">
         <text class="note" x="84" y="18" text-anchor="middle">{{second}}</text>
@@ -164,26 +180,26 @@ mistakes:
   - wrong: Ich will besuchen meine Tante.
     right: Ich will meine Tante besuchen.
     why:
-      en: "The infinitive goes to the very end, after everything else: *meine Tante besuchen*."
-      fa: "مصدر به پایان جمله می‌رود، پس از همهٔ اجزای دیگر: *meine Tante besuchen*."
+      en: "The [[infinitiv]] goes to the very end, after everything else: *Ich will meine Tante besuchen.*"
+      fa: "[[infinitiv]] بعد از همهٔ کلمه‌های دیگر، آخر جمله می‌آید: *Ich will meine Tante besuchen.*"
       de: "Der Infinitiv steht ganz am Ende, nach allem anderen: *meine Tante besuchen*."
   - wrong: Ich habe gemacht Tee.
     right: Ich habe Tee gemacht.
     why:
-      en: "In the *Perfekt* the *Partizip II* closes the sentence: *Tee gemacht*."
-      fa: "در گذشتهٔ نقلی (*Perfekt*) صفت مفعولی (*Partizip II*) جمله را می‌بندد: *Tee gemacht*."
+      en: "In the [[perfekt]] the [[partizip-2]] goes to the end: *Ich habe Tee gemacht.*"
+      fa: "در [[perfekt]]، [[partizip-2]] آخر جمله می‌آید: *Ich habe Tee gemacht.*"
       de: "Im Perfekt steht das Partizip II am Ende: *Tee gemacht*."
   - wrong: Der Kurs anfängt um 9 Uhr.
     right: Der Kurs fängt um 9 Uhr an.
     why:
-      en: "In a sentence the prefix comes off: *fängt* in position 2, *an* at the end."
-      fa: "در جمله پیشوند از فعل جدا می‌شود: *fängt* در جایگاه دوم و *an* در پایان جمله."
+      en: "*Anfangen* is a [[trennbares-verb]]: *fängt* stands in [[position-2]] and *an* goes to the end."
+      fa: "*anfangen* یک [[trennbares-verb]] است: *fängt* در [[position-2]] می‌آید و *an* آخر جمله."
       de: "Im Satz ist das Präfix getrennt: *fängt* auf Position 2, *an* am Ende."
   - wrong: Kannst du helfen mir heute?
     right: Kannst du mir heute helfen?
     why:
-      en: "In a question too the infinitive stays at the end; *mir* and *heute* come before it."
-      fa: "در پرسش نیز مصدر در پایان جمله می‌ماند و *mir* و *heute* پیش از آن می‌آیند."
+      en: "In a question too the [[infinitiv]] stays at the end, and *mir* and *heute* come before it: *Kannst du mir heute helfen?*"
+      fa: "در سؤال هم [[infinitiv]] آخر جمله می‌ماند و *mir* و *heute* قبل از آن می‌آیند: *Kannst du mir heute helfen?*"
       de: "Auch in der Frage steht der Infinitiv am Ende. *Mir* und *heute* stehen davor."
 
 questions:
@@ -193,8 +209,8 @@ questions:
     options: [besuchen, besuche, besucht]
     answer: besuchen
     explanation:
-      en: "After the modal verb *will* the second verb stands at the end as an infinitive: *besuchen*."
-      fa: "پس از فعل وجهی *will*، فعل دوم به شکل مصدر در پایان جمله می‌آید: *besuchen*."
+      en: "After the [[modalverb]] *will* the second verb stands at the end as an [[infinitiv]]: *besuchen*."
+      fa: "بعد از *will*، که یک [[modalverb]] است، فعل دوم به شکل [[infinitiv]] آخر جمله می‌آید: *besuchen*."
       de: "Nach dem Modalverb *will* steht das zweite Verb im Infinitiv am Ende: *besuchen*."
   - id: gap-2
     type: gap-fill
@@ -202,8 +218,8 @@ questions:
     options: [gespielt, spielen, spielt]
     answer: gespielt
     explanation:
-      en: "*Haben* in position 2 makes the *Perfekt*, so the *Partizip II* *gespielt* closes the sentence."
-      fa: "*haben* در جایگاه دوم گذشتهٔ نقلی (*Perfekt*) می‌سازد، پس صفت مفعولی *gespielt* در پایان جمله می‌آید."
+      en: "*Haben* in [[position-2]] shows that the sentence is in the [[perfekt]]. So the [[partizip-2]] closes the sentence: *gespielt*."
+      fa: "*haben* در [[position-2]] نشان می‌دهد که جمله در [[perfekt]] است. پس آخر جمله [[partizip-2]] می‌آید: *gespielt*."
       de: "*Haben* auf Position 2 bildet das Perfekt. Am Ende steht das Partizip II *gespielt*."
   - id: choice-1
     type: multiple-choice
@@ -211,8 +227,8 @@ questions:
     options: [Der Film fängt um 8 Uhr an., Der Film anfängt um 8 Uhr., Der Film um 8 Uhr anfängt.]
     answer: Der Film fängt um 8 Uhr an.
     explanation:
-      en: "*Fängt* in position 2, the prefix *an* at the very end."
-      fa: "*fängt* در جایگاه دوم و پیشوند *an* در پایان جمله."
+      en: "*Anfangen* is a [[trennbares-verb]]: *fängt* in [[position-2]], the [[praefix]] *an* at the very end."
+      fa: "*anfangen* یک [[trennbares-verb]] است: *fängt* در [[position-2]] می‌آید و [[praefix]] آن، یعنی *an*، آخر جمله."
       de: "*Fängt* auf Position 2, das Präfix *an* ganz am Ende."
   - id: choice-2
     type: multiple-choice
@@ -220,8 +236,8 @@ questions:
     options: [Ich muss heute arbeiten., Ich muss arbeiten heute., Ich arbeiten muss heute.]
     answer: Ich muss heute arbeiten.
     explanation:
-      en: "The modal verb *muss* in position 2, the infinitive *arbeiten* at the end, *heute* between them."
-      fa: "فعل وجهی *muss* در جایگاه دوم، مصدر *arbeiten* در پایان جمله و *heute* میان آن دو."
+      en: "The [[modalverb]] *muss* is in [[position-2]] and the [[infinitiv]] *arbeiten* at the end, with *heute* between them."
+      fa: "*muss* یک [[modalverb]] است و در [[position-2]] می‌آید. *arbeiten* به شکل [[infinitiv]] آخر جمله است و *heute* بین این دو."
       de: "Das Modalverb *muss* auf Position 2, der Infinitiv *arbeiten* am Ende, *heute* dazwischen."
   - id: choice-3
     type: multiple-choice
@@ -230,8 +246,8 @@ questions:
       [Wir sind gestern ins Kino gegangen., Wir sind gegangen gestern ins Kino., Wir gestern sind ins Kino gegangen.]
     answer: Wir sind gestern ins Kino gegangen.
     explanation:
-      en: "*Sind* in position 2, the *Partizip II* *gegangen* at the end, the rest in the middle."
-      fa: "*sind* در جایگاه دوم، صفت مفعولی *gegangen* در پایان جمله و بقیه در میانه."
+      en: "*Sind* is in [[position-2]] and the [[partizip-2]] *gegangen* at the end, with the rest between them."
+      fa: "*sind* در [[position-2]] است و *gegangen*، که [[partizip-2]] است، آخر جمله. بقیهٔ کلمه‌ها بین این دو می‌آیند."
       de: "*Sind* auf Position 2, das Partizip II *gegangen* am Ende, der Rest in der Mitte."
   - id: choice-4
     type: multiple-choice
@@ -239,96 +255,96 @@ questions:
     options: [Kannst du mir helfen?, Kannst helfen du mir?, Kannst du helfen mir?]
     answer: Kannst du mir helfen?
     explanation:
-      en: "In a yes/no question *kannst* comes first, and the infinitive *helfen* still stays at the end."
-      fa: "در پرسش بله یا نه *kannst* در آغاز می‌آید و مصدر *helfen* باز هم در پایان جمله می‌ماند."
+      en: "In a yes/no question *kannst* comes first, and the [[infinitiv]] *helfen* still stays at the end."
+      fa: "در سؤالی که جوابش بله یا نه است، *kannst* اول جمله می‌آید و *helfen*، که [[infinitiv]] است، باز هم آخر جمله می‌ماند."
       de: "In der Ja/Nein-Frage steht *kannst* am Anfang. Der Infinitiv *helfen* bleibt am Ende."
   - id: true-1
     type: true-false
     prompt: Ich will heute ins Kino gehen.
     answer: true
     explanation:
-      en: "*Will* in position 2, the infinitive *gehen* at the end. The sentence is correct."
-      fa: "*will* در جایگاه دوم و مصدر *gehen* در پایان جمله است. جمله درست است."
+      en: "*Will* is in [[position-2]] and the [[infinitiv]] *gehen* at the end. The sentence is correct."
+      fa: "*will* در [[position-2]] است و *gehen*، که [[infinitiv]] است، آخر جمله. جمله درست است."
       de: "*Will* auf Position 2, der Infinitiv *gehen* am Ende. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Ich habe gekauft ein Buch.
     answer: false
     explanation:
-      en: "The *Partizip II* goes to the end: *Ich habe ein Buch gekauft.*"
-      fa: "صفت مفعولی (*Partizip II*) به پایان جمله می‌رود: *Ich habe ein Buch gekauft.*"
+      en: "The [[partizip-2]] goes to the end: *Ich habe ein Buch gekauft.*"
+      fa: "[[partizip-2]] آخر جمله می‌آید: *Ich habe ein Buch gekauft.*"
       de: "Das Partizip II steht am Ende: *Ich habe ein Buch gekauft.*"
   - id: true-3
     type: true-false
     prompt: Wir stehen morgen früh auf.
     answer: true
     explanation:
-      en: "*Stehen* in position 2, the prefix *auf* at the end. The sentence is correct."
-      fa: "*stehen* در جایگاه دوم و پیشوند *auf* در پایان جمله است. جمله درست است."
+      en: "*Aufstehen* splits: *stehen* is in [[position-2]] and the [[praefix]] *auf* at the end. The sentence is correct."
+      fa: "*aufstehen* دو بخش می‌شود: *stehen* در [[position-2]] است و *auf* آخر جمله. جمله درست است."
       de: "*Stehen* auf Position 2, das Präfix *auf* am Ende. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Er ruft an seine Mutter.
     answer: false
     explanation:
-      en: "The prefix *an* goes to the very end: *Er ruft seine Mutter an.*"
-      fa: "پیشوند *an* به پایان جمله می‌رود: *Er ruft seine Mutter an.*"
+      en: "The [[praefix]] *an* goes to the very end: *Er ruft seine Mutter an.*"
+      fa: "*an* یک [[praefix]] است و به آخر جمله می‌رود: *Er ruft seine Mutter an.*"
       de: "Das Präfix *an* steht ganz am Ende: *Er ruft seine Mutter an.*"
   - id: true-5
     type: true-false
     prompt: Am Samstag spiele ich mit Freunden Karten.
     answer: true
     explanation:
-      en: "*Karten spielen* is one idea, so *Karten* goes to the end. The sentence is correct."
-      fa: "*Karten spielen* یک معنا می‌سازد، پس *Karten* به پایان جمله می‌رود. جمله درست است."
+      en: "*Karten spielen* (to play cards) is one idea, so *Karten* goes to the end. The sentence is correct."
+      fa: "*Karten spielen* (ورق بازی کردن) یک معنا می‌سازد، پس *Karten* آخر جمله می‌آید. جمله درست است."
       de: "*Karten spielen* gehört zusammen. *Karten* steht am Ende. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Der Bus fährt um 7 Uhr ___ (abfahren).
     answers: [ab]
     explanation:
-      en: "*Abfahren* is separable: *fährt* in position 2, *ab* at the end."
-      fa: "*abfahren* فعل جداشدنی است: *fährt* در جایگاه دوم و *ab* در پایان جمله."
+      en: "*Abfahren* is a [[trennbares-verb]]: *fährt* in [[position-2]], *ab* at the end."
+      fa: "*abfahren* یک [[trennbares-verb]] است: *fährt* در [[position-2]] می‌آید و *ab* آخر جمله."
       de: "*Abfahren* ist trennbar: *fährt* auf Position 2, *ab* am Ende."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Kannst du mir morgen ___ (helfen)?
     answers: [helfen]
     explanation:
-      en: "After the modal verb *kannst* the second verb stays an infinitive at the end: *helfen*."
-      fa: "پس از فعل وجهی *kannst*، فعل دوم به شکل مصدر در پایان جمله می‌ماند: *helfen*."
+      en: "After the [[modalverb]] *kannst* the second verb stays at the end as an [[infinitiv]]: *helfen*."
+      fa: "بعد از *kannst*، که یک [[modalverb]] است، فعل دوم به شکل [[infinitiv]] آخر جمله می‌ماند: *helfen*."
       de: "Nach dem Modalverb *kannst* bleibt das zweite Verb im Infinitiv am Ende: *helfen*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Ich habe gestern eine Pizza ___ (machen).
     answers: [gemacht]
     explanation:
-      en: "*Habe* makes the *Perfekt*; at the end stands the *Partizip II* of *machen*: *gemacht*."
-      fa: "*habe* گذشتهٔ نقلی (*Perfekt*) می‌سازد و در پایان جمله صفت مفعولی *machen* می‌آید: *gemacht*."
+      en: "*Habe* shows that the sentence is in the [[perfekt]], so the end needs the [[partizip-2]] of *machen*: *gemacht*."
+      fa: "*habe* نشان می‌دهد که جمله در [[perfekt]] است. پس آخر جمله [[partizip-2]] فعل *machen* می‌آید: *gemacht*."
       de: "*Habe* bildet das Perfekt. Am Ende steht das Partizip II von *machen*: *gemacht*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Wann stehst du morgen ___ (aufstehen)?
     answers: [auf]
     explanation:
-      en: "*Aufstehen* is separable: *stehst* after the question word, *auf* at the end."
-      fa: "*aufstehen* فعل جداشدنی است: *stehst* پس از واژهٔ پرسشی و *auf* در پایان جمله."
+      en: "*Aufstehen* is a [[trennbares-verb]]: *stehst* comes right after the [[fragewort]], and *auf* goes to the end."
+      fa: "*aufstehen* یک [[trennbares-verb]] است: *stehst* بلافاصله بعد از [[fragewort]] می‌آید و *auf* آخر جمله."
       de: "*Aufstehen* ist trennbar: *stehst* nach dem Fragewort, *auf* am Ende."
   - id: error-1
     type: find-error
     prompt: Wir wollen morgen nach Berlin fahrt.
     answer: fahrt
     explanation:
-      en: "After the modal verb *wollen* the verb at the end is an infinitive: *fahren*."
-      fa: "پس از فعل وجهی *wollen*، فعل پایان جمله مصدر است: *fahren*."
+      en: "After the [[modalverb]] *wollen* the verb at the end is an [[infinitiv]]: *fahren*."
+      fa: "بعد از *wollen*، که یک [[modalverb]] است، فعل آخر جمله [[infinitiv]] است: *fahren*."
       de: "Nach dem Modalverb *wollen* steht am Ende der Infinitiv: *fahren*."
   - id: error-2
     type: find-error
     prompt: Ich habe gestern Tee machen.
     answer: machen
     explanation:
-      en: "With *habe* the sentence is in the *Perfekt*, so the end needs the *Partizip II*: *gemacht*."
-      fa: "با *habe* جمله در گذشتهٔ نقلی (*Perfekt*) است، پس در پایان صفت مفعولی لازم است: *gemacht*."
+      en: "With *habe* the sentence is in the [[perfekt]], so the end needs the [[partizip-2]]: *gemacht*."
+      fa: "با *habe* جمله در [[perfekt]] است، پس آخر جمله [[partizip-2]] لازم است: *gemacht*."
       de: "Mit *habe* ist der Satz im Perfekt. Am Ende steht das Partizip II: *gemacht*."
   - id: order-1
     type: word-order
@@ -336,8 +352,8 @@ questions:
       - [der Zug, kommt, um 8 Uhr, an]
       - [um 8 Uhr, kommt, der Zug, an]
     explanation:
-      en: "*Kommt* stays in position 2 and *an* at the end; the subject and the time can swap places."
-      fa: "*kommt* در جایگاه دوم و *an* در پایان جمله می‌ماند؛ فاعل و زمان می‌توانند جایشان را با هم عوض کنند."
+      en: "*Kommt* stays in [[position-2]] and *an* at the end. The [[subjekt]] and the time can swap places."
+      fa: "*kommt* در [[position-2]] و *an* آخر جمله می‌ماند. فاعل و زمان می‌توانند جایشان را با هم عوض کنند."
       de: "*Kommt* bleibt auf Position 2, *an* am Ende. Subjekt und Zeit können den Platz tauschen."
   - id: match-1
     type: matching
@@ -346,8 +362,8 @@ questions:
       - [Ich habe gestern Tee, getrunken.]
       - [Wir müssen jetzt nach Hause, gehen.]
     explanation:
-      en: "Each sentence needs its second verb part at the end: the prefix *an*, the *Partizip II* *getrunken*, the infinitive *gehen*."
-      fa: "هر جمله بخش دوم فعلش را در پایان لازم دارد: پیشوند *an*، صفت مفعولی *getrunken* و مصدر *gehen*."
+      en: "Each sentence needs the second part of its verb at the end: the [[praefix]] *an*, the [[partizip-2]] *getrunken*, the [[infinitiv]] *gehen*."
+      fa: "هر جمله بخش دوم فعلش را آخر جمله لازم دارد: *an* با *fängt* جور است، *getrunken* با *habe* و *gehen* با *müssen*."
       de: "Jeder Satz braucht am Ende den zweiten Teil vom Verb: das Präfix *an*, das Partizip II *getrunken*, den Infinitiv *gehen*."
 
 review:
