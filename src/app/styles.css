@@ -1582,8 +1582,9 @@ main.wrap {
   margin-block-start: 10px;
 }
 
-/* German quoted inside an explanation stands out a little. */
+/* German quoted inside an explanation stands out a little: in the main point, its points and their lines alike. */
 .rule .de,
+.rule-points .de:not(.term-explanation .de),
 .mistake p .de {
   font-weight: 500;
 }

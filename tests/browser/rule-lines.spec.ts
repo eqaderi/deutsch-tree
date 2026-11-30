@@ -169,3 +169,25 @@ test('a term first named in a line opens its explanation after the whole point, 
 
   await expect(explanation).toBeHidden()
 })
+
+for (const language of ['en', 'fa'] as const) {
+  test(`in ${language === 'en' ? 'English' : 'Persian'}, German in a point and in a line is as heavy as in the main point, and heavier than the text around it`, async ({
+    page,
+  }) => {
+    await page.goto('./#/node/grammar-102')
+    if (language === 'fa') await page.getByRole('button', { name: 'فارسی' }).click()
+    const rule = page.getByRole('region', { name: language === 'en' ? 'Rule' : 'قاعده' })
+    const points = pointsOf(rule)
+    const lines = points.last().getByRole('list')
+    const german = (where: Locator, text: string) => where.locator('[lang="de"]').filter({ hasText: text }).first()
+
+    const inMainPoint = await weightOf(german(rule.locator('p').first(), '-er'))
+    const inPoint = await weightOf(german(points.first(), 'der Tisch, die Tische'))
+    const wordInPoint = await weightOf(german(points.nth(1), 'Buch'))
+    const inLine = await weightOf(german(lines, 'der Hund, die Hunde'))
+
+    expect([inPoint, wordInPoint, inLine]).toEqual([inMainPoint, inMainPoint, inMainPoint])
+    expect(inPoint).toBeGreaterThan(await weightOf(points.first()))
+    expect(inLine).toBeGreaterThan(await weightOf(lines.getByRole('listitem').first().locator('.rule-line-text')))
+  })
+}
