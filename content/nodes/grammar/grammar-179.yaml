@@ -20,9 +20,14 @@ explanations:
       - |
         A [[relativsatz]] in the middle has two commas: one before it and one after it.
       - |
-        The noun and its relative clause together take position 1 of the [[hauptsatz]]. So right after the second comma comes the [[konjugiertes-verb]] of the main clause, in [[position-2]]: *…, ist mein Chef.*
-      - |
-        Each clause keeps its own verb. The [[subjekt]] of *steht* is *der*, and *steht* stands at the end of the relative clause. The subject of *ist* is *der Mann*.
+        🧩 The noun and its relative clause together take position 1 of the [[hauptsatz]]. So right after the second comma comes the [[konjugiertes-verb]] of the main clause, in [[position-2]]: *…, ist mein Chef.*
+      - text: "Each clause keeps its own verb:"
+        lines:
+          - {
+              label: "*steht*",
+              text: "its [[subjekt]] is *der*, and the verb stands at the end of the relative clause",
+            }
+          - { label: "*ist*", text: "its subject is *der Mann*" }
       - |
         The [[relativpronomen]] is in the [[nominativ]] or the [[akkusativ]], depending on its job in the relative clause: *Der Tisch, den wir gekauft haben, war kaputt.*
   fa:
@@ -32,9 +37,11 @@ explanations:
       - |
         [[relativsatz]] وسط جمله دو ویرگول دارد: یکی پیش از آن و یکی بعد از آن.
       - |
-        اسم و [[relativsatz]] آن با هم جای اول [[hauptsatz]] را می‌گیرند. پس بلافاصله بعد از ویرگول دوم، فعل [[hauptsatz]] می‌آید، چون جای آن [[position-2]] است: *…, ist mein Chef.* در فارسی فعل آخر جمله است، ولی در زبان آلمانی این‌جا نه.
-      - |
-        هر جمله فعل خودش را دارد. [[subjekt]] فعل *steht* کلمهٔ *der* است و *steht* آخر [[relativsatz]] می‌آید. فاعل *ist* هم *der Mann* است.
+        🧩 اسم و [[relativsatz]] آن با هم جای اول [[hauptsatz]] را می‌گیرند. پس بلافاصله بعد از ویرگول دوم، فعل [[hauptsatz]] می‌آید، چون جای آن [[position-2]] است: *…, ist mein Chef.* در فارسی فعل آخر جمله است، ولی در زبان آلمانی این‌جا نه.
+      - text: "هر جمله فعل خودش را دارد:"
+        lines:
+          - { label: "*steht*", text: "[[subjekt]] آن کلمهٔ *der* است و این فعل آخر [[relativsatz]] می‌آید" }
+          - { label: "*ist*", text: "فاعل آن *der Mann* است" }
       - |
         [[relativpronomen]] بسته به کارش در [[relativsatz]]، در [[nominativ]] یا [[akkusativ]] است: *Der Tisch, den wir gekauft haben, war kaputt.*
   de:
