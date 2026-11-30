@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-073, grammar-085]
 title:
   en: "Adjectives as neuter nouns"
-  fa: "صفت به‌عنوان اسم خنثی (*etwas Neues*، *nichts Besonderes*)"
+  fa: "*Adjektiv* (صفت) به‌عنوان اسم با *das*: *etwas Neues*، *nichts Besonderes*"
   de: "Adjektive als neutrale Nomen (*etwas Neues*, *nichts Besonderes*)"
 
 explanations:
@@ -55,13 +55,13 @@ explanations:
 # groups of words.
 table:
   columns:
-    - { en: Adjective, fa: صفت, de: Adjektiv }
+    - { en: Adjective, fa: "*Adjektiv*", de: Adjektiv }
     - {
         en: "After *etwas*, *nichts*, *viel*, *wenig*",
-        fa: "پس از *etwas*، *nichts*، *viel*، *wenig*",
+        fa: "بعد از *etwas*، *nichts*، *viel*، *wenig*",
         de: "Nach *etwas*, *nichts*, *viel*, *wenig*",
       }
-    - { en: "After *alles*, *das*", fa: "پس از *alles*، *das*", de: "Nach *alles*, *das*" }
+    - { en: "After *alles*, *das*", fa: "بعد از *alles*، *das*", de: "Nach *alles*, *das*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [neu, etwas Neues, alles Neue, Gibt es etwas Neues?]

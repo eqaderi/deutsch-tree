@@ -69,8 +69,12 @@ patterns:
 
 table:
   columns:
-    - { en: "*Je* clause: verb at the end", fa: "جملهٔ پیرو با *je*: فعل در پایان", de: "*Je*-Satz: Verb am Ende" }
-    - { en: "*Desto* / *umso* + comparative", fa: "*desto* / *umso* + صفت تفضیلی", de: "*Desto* / *umso* + Komparativ" }
+    - { en: "*Je* clause: verb at the end", fa: "جملهٔ *je*: فعل آخر جمله", de: "*Je*-Satz: Verb am Ende" }
+    - {
+        en: "*Desto* / *umso* + comparative",
+        fa: "*desto* / *umso* + *Komparativ*",
+        de: "*Desto* / *umso* + Komparativ",
+      }
     - { en: Verb, fa: فعل, de: Verb }
     - { en: The rest, fa: بقیهٔ جمله, de: Rest }
   rows:

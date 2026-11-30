@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-107, grammar-108]
 title:
   en: "Adjectives and participles as nouns"
-  fa: "صفت و صفت فعلی به‌عنوان اسم"
+  fa: "*Adjektiv* (صفت) و *Partizip* به‌عنوان اسم"
   de: "Adjektive und Partizipien als Nomen"
 
 explanations:
@@ -111,10 +111,10 @@ diagrams:
 # "ein" holds the plural without an article, which takes the same ending.
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "With *ein* or no article", fa: "با *ein* یا بدون حرف تعریف", de: "Mit *ein* oder ohne Artikel" }
-    - { en: "*Akkusativ*", fa: "حالت *Akkusativ*", de: Akkusativ }
-    - { en: "*Dativ*", fa: "حالت *Dativ*", de: Dativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "With *ein* or no article", fa: "با *ein* یا بدون *Artikel*", de: "Mit *ein* oder ohne Artikel" }
+    - { en: "*Akkusativ*", fa: "*Akkusativ*", de: Akkusativ }
+    - { en: "*Dativ*", fa: "*Dativ*", de: Dativ }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Bekannte, ein Bekannter, den Bekannten, dem Bekannten, Er ist ein Bekannter von mir.]

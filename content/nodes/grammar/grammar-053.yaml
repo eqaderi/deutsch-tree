@@ -8,8 +8,8 @@ status: published
 recogniseOnly: false
 prerequisites: [grammar-144, grammar-159]
 title:
-  en: "*Infinitiv mit zu*"
-  fa: "مصدر با *zu*"
+  en: "Infinitive with *zu*"
+  fa: "*Infinitiv mit zu* (مصدر با *zu*)"
   de: "Infinitiv mit *zu*"
 
 explanations:
@@ -64,9 +64,9 @@ patterns:
 
 table:
   columns:
-    - { en: Main clause, fa: جملهٔ پایه, de: Hauptsatz }
-    - { en: Middle, fa: میانهٔ جمله, de: Mitte }
-    - { en: "End: *zu* + infinitive", fa: "پایان جمله: *zu* و مصدر", de: "Ende: *zu* + Infinitiv" }
+    - { en: Main clause, fa: "*Hauptsatz*", de: Hauptsatz }
+    - { en: Middle, fa: "وسط جمله", de: Mitte }
+    - { en: "End: *zu* + infinitive", fa: "آخر جمله: *zu* و *Infinitiv*", de: "Ende: *zu* + Infinitiv" }
   rows:
     - ["Ich versuche,", pünktlich, zu sein.]
     - ["Ich habe vergessen,", die Tür, zu schließen.]
@@ -94,8 +94,8 @@ diagrams:
         Kommt eine andere Person, steht dort ein Satz mit *dass*, mit eigenem
         Subjekt und dem Verb am Ende.
     labels:
-      same: { en: the same person, fa: همان شخص, de: dieselbe Person }
-      other: { en: another person, fa: شخصی دیگر, de: eine andere Person }
+      same: { en: the same person, fa: "همان آدم", de: dieselbe Person }
+      other: { en: another person, fa: "آدم دیگر", de: eine andere Person }
     svg: |
       <svg viewBox="0 0 320 172">
         <!-- Ich hoffe, bald zu kommen. -->

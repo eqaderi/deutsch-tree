@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-153]
 title:
   en: "Text connectors"
-  fa: "واژه‌های پیونددهندهٔ متن (*außerdem*، *allerdings*، *jedoch* …)"
+  fa: "کلمه‌های پیونددهندهٔ متن (*außerdem*، *allerdings*، *jedoch* …)"
   de: "Wörter, die Sätze im Text verbinden (*außerdem*, *allerdings*, *jedoch* …)"
 
 explanations:
@@ -74,8 +74,8 @@ patterns:
 
 table:
   columns:
-    - { en: Word, fa: واژه, de: Wort }
-    - { en: Means about the same as, fa: تقریباً هم‌معنای, de: Bedeutet etwa }
+    - { en: Word, fa: "کلمه", de: Wort }
+    - { en: Means about the same as, fa: "تقریباً هم‌معنا با", de: Bedeutet etwa }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [außerdem, und auch, "Die Wohnung ist hell. Außerdem hat sie einen Balkon."]
