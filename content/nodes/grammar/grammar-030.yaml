@@ -14,28 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Sollen* says that another person wants something done. It passes on
-      an instruction: *Der Arzt sagt, ich soll viel trinken.* It asks for one:
-      *Was soll ich machen?* And in a question it offers help or makes a
-      suggestion: *Soll ich das Fenster aufmachen? Sollen wir ein Taxi
-      nehmen?* Like every modal verb, *sollen* is conjugated in position 2 and
-      the second verb goes to the end as an infinitive. *Ich* and *er* /
-      *sie* / *es* have the same form, *soll*, with no ending; the vowel never
-      changes. When the meaning is clear, the infinitive can be dropped:
-      *Wohin soll der Tisch?*
+    rule: |
+      English offers help with "Shall I open the window?", and German with *Soll ich das Fenster aufmachen?* *Sollen* is a [[modalverb]] that says another person wants something done. In this question, you ask what the listener wants.
+    points:
+      - |
+        With *sollen* you pass on what someone else wants: *Der Arzt sagt, ich soll viel trinken.* (The doctor says I should drink a lot). You also ask what someone wants you to do: *Was soll ich machen?*
+      - |
+        In a question it also makes a suggestion: *Sollen wir ein Taxi nehmen?* (Shall we take a taxi?)
+      - |
+        *Soll* stands in [[position-2]], and the second verb goes to the end as an [[infinitiv]]. With *ich* and with *er/sie/es* the form is *soll*, with no [[endung]]. The *o* never changes.
+      - |
+        When the meaning is clear, the second verb can be left out: *Wohin soll der Tisch?* (Where should the table go?)
   fa:
-    rule: >
-      *sollen* می‌گوید کس دیگری انجام کاری را می‌خواهد. با آن دستور یا
-      خواستهٔ کسی را نقل می‌کنیم: *Der Arzt sagt, ich soll viel trinken.*
-      با آن می‌پرسیم چه باید بکنیم: *Was soll ich machen?* و در پرسش، کمک
-      خود را پیشنهاد می‌کنیم یا کاری را به دیگران پیشنهاد می‌دهیم: *Soll ich
-      das Fenster aufmachen? Sollen wir ein Taxi nehmen?*
-      مانند همهٔ فعل‌های وجهی، *sollen* صرف می‌شود و در جایگاه دوم می‌آید و
-      فعل دوم به شکل مصدر به پایان جمله می‌رود. *ich* و *er* / *sie* / *es*
-      صورت یکسان *soll* را دارند، بدون شناسه، و واکهٔ آن هیچ‌گاه تغییر
-      نمی‌کند. اگر معنا روشن باشد، مصدر را می‌توان انداخت: *Wohin soll der
-      Tisch?*
+    rule: |
+      در فارسی می‌پرسیم «پنجره را باز کنم؟» و در زبان آلمانی می‌پرسیم *Soll ich das Fenster aufmachen?* فعل *sollen* یک [[modalverb]] است و می‌گوید کس دیگری انجام کاری را می‌خواهد. در این سؤال، می‌پرسید شنونده چه می‌خواهد.
+    points:
+      - |
+        با *sollen* خواستهٔ کس دیگری را نقل می‌کنید: *Der Arzt sagt, ich soll viel trinken.* (دکتر می‌گوید باید زیاد آب بنوشم). با آن می‌پرسید دیگران چه کاری از شما می‌خواهند: *Was soll ich machen?* (چه کار کنم؟)
+      - |
+        در سؤال، با *sollen* کاری را پیشنهاد هم می‌کنید: *Sollen wir ein Taxi nehmen?* (تاکسی بگیریم؟)
+      - |
+        *soll* در [[position-2]] می‌آید و فعل دوم به شکل [[infinitiv]] به آخر جمله می‌رود. با *ich* و با *er/sie/es* شکل فعل *soll* است و [[endung]] نمی‌گیرد. حرف *o* هیچ‌وقت عوض نمی‌شود.
+      - |
+        اگر معنا روشن باشد، لازم نیست فعل دوم بیاید: *Wohin soll der Tisch?* (میز را کجا بگذاریم؟)
   de:
     rule: >
       Mit *sollen* sagt man: Eine andere Person will das. Man gibt eine
@@ -46,6 +47,16 @@ explanations:
       zweite Verb steht im Infinitiv am Ende. *Ich* und *er* / *sie* / *es*
       haben die gleiche Form *soll*, ohne Endung. Ist die Bedeutung klar, kann
       der Infinitiv fehlen: *Wohin soll der Tisch?*
+patterns:
+  - slots:
+      - de: Soll
+        role: verb
+      - de: ich
+        role: subject
+      - de: das Fenster
+        role: object
+      - de: aufmachen
+        role: verb-end
 
 table:
   columns:
@@ -90,26 +101,26 @@ mistakes:
   - wrong: Sollst ich die Tür aufmachen?
     right: Soll ich die Tür aufmachen?
     why:
-      en: With *ich* the form is *soll*, with no ending.
-      fa: با *ich* صورت فعل *soll* است، بدون شناسه.
+      en: "With *ich* the form is *soll*, with no [[endung]]."
+      fa: "با *ich* شکل فعل *soll* است، بدون [[endung]]."
       de: Bei *ich* heißt es *soll*, ohne Endung.
   - wrong: Er sollt um acht Uhr kommen.
     right: Er soll um acht Uhr kommen.
     why:
-      en: With *er*, *sie* and *es* the form is *soll*, with no *-t*.
-      fa: با *er*، *sie* و *es* صورت فعل *soll* است، بدون *-t*.
+      en: "With *er/sie/es* the form is *soll*, with no *-t*."
+      fa: "با *er/sie/es* شکل فعل *soll* است، بدون *-t*."
       de: Bei *er*, *sie* und *es* heißt es *soll*, ohne *-t*.
   - wrong: Sollen wir nehmen ein Taxi?
     right: Sollen wir ein Taxi nehmen?
     why:
-      en: In a question too, the infinitive goes to the very end.
-      fa: در پرسش هم مصدر به پایان جمله می‌رود.
+      en: "In a question too, the [[infinitiv]] goes to the very end: *Sollen wir ein Taxi nehmen?*"
+      fa: "در سؤال هم [[infinitiv]] به آخر جمله می‌رود: *Sollen wir ein Taxi nehmen?*"
       de: Auch in der Frage steht der Infinitiv ganz am Ende.
   - wrong: Was soll ich mache?
     right: Was soll ich machen?
     why:
-      en: Only the modal verb is conjugated. The second verb stays an infinitive.
-      fa: فقط فعل وجهی صرف می‌شود؛ فعل دوم به شکل مصدر می‌ماند.
+      en: "Only *soll* fits the [[subjekt]]. The second verb stays an [[infinitiv]]: *Was soll ich machen?*"
+      fa: "فقط *soll* با فاعل جور می‌شود. فعل دوم به شکل [[infinitiv]] می‌ماند: *Was soll ich machen?*"
       de: Nur das Modalverb ist konjugiert. Das zweite Verb bleibt im Infinitiv.
 
 questions:
@@ -119,8 +130,8 @@ questions:
     options: [Soll, Sollst, Sollen]
     answer: Soll
     explanation:
-      en: With *ich* the form is *soll*, with no ending.
-      fa: با *ich* صورت فعل *soll* است، بدون شناسه.
+      en: "With *ich* the form is *soll*, with no [[endung]]."
+      fa: "با *ich* شکل فعل *soll* است، بدون [[endung]]."
       de: Bei *ich* heißt es *soll*, ohne Endung.
   - id: q2
     type: multiple-choice
@@ -128,8 +139,8 @@ questions:
     options: [soll, sollst, sollt]
     answer: sollst
     explanation:
-      en: With *du* the form is *sollst*.
-      fa: با *du* صورت فعل *sollst* است.
+      en: "With *du* the form is *sollst*."
+      fa: "با *du* شکل فعل *sollst* است."
       de: Bei *du* heißt es *sollst*.
   - id: q3
     type: gap-fill
@@ -137,8 +148,8 @@ questions:
     options: [Soll, Sollt, Sollen]
     answer: Sollen
     explanation:
-      en: With *wir* the form is *sollen*, like the infinitive.
-      fa: با *wir* صورت فعل *sollen* است، همانند مصدر.
+      en: "With *wir* the form is *sollen*, the same as the [[infinitiv]]."
+      fa: "با *wir* شکل فعل *sollen* است، مثل [[infinitiv]]."
       de: Bei *wir* ist die Form *sollen*, wie der Infinitiv.
   - id: q4
     type: gap-fill
@@ -146,8 +157,8 @@ questions:
     options: [sollt, sollst, sollen]
     answer: sollt
     explanation:
-      en: With *ihr* the form is *sollt*.
-      fa: با *ihr* صورت فعل *sollt* است.
+      en: "With *ihr* the form is *sollt*."
+      fa: "با *ihr* شکل فعل *sollt* است."
       de: Bei *ihr* heißt es *sollt*.
   - id: q5
     type: gap-fill
@@ -155,8 +166,8 @@ questions:
     options: [soll, sollt, sollen]
     answer: soll
     explanation:
-      en: "Paul is *er*: the form is *soll*, the same as with *ich*."
-      fa: "پاول سوم‌شخص مفرد است (*er*): صورت فعل *soll* است، همانند *ich*."
+      en: "Paul is *er* (he), so the form is *soll*, the same as with *ich*."
+      fa: "پاول مثل *er* (او) است، پس شکل فعل *soll* است، مثل *ich*."
       de: "Paul ist *er*. Die Form ist *soll*, wie bei *ich*."
   - id: q6
     type: multiple-choice
@@ -164,8 +175,8 @@ questions:
     options: [Soll ich den Tisch decken?, Soll ich decken den Tisch?, Soll den Tisch ich decken?]
     answer: Soll ich den Tisch decken?
     explanation:
-      en: "In a yes/no question *soll* comes first, and the infinitive *decken* stays at the end."
-      fa: "در پرسش بله یا نه *soll* در آغاز می‌آید و مصدر *decken* در پایان جمله می‌ماند."
+      en: "In a yes/no question *soll* comes first, and *decken* stays at the end."
+      fa: "در سؤالی که جوابش بله یا نه است، *soll* اول جمله می‌آید و *decken* آخر جمله می‌ماند."
       de: "In der Ja/Nein-Frage steht *soll* am Anfang, der Infinitiv *decken* bleibt am Ende."
   - id: q7
     type: multiple-choice
@@ -178,32 +189,32 @@ questions:
       ]
     answer: Die Ärztin sagt, ich soll mehr schlafen.
     explanation:
-      en: "After *Die Ärztin sagt,* comes a normal statement: *soll* in position 2, *schlafen* at the end."
-      fa: "پس از *die Ärztin sagt* یک جملهٔ خبری عادی می‌آید: *soll* در جایگاه دوم و *schlafen* در پایان."
+      en: "After *Die Ärztin sagt,* comes an ordinary sentence: *soll* in [[position-2]], *schlafen* at the end."
+      fa: "بعد از *Die Ärztin sagt,* یک جملهٔ معمولی می‌آید: *soll* در [[position-2]] و *schlafen* آخر جمله."
       de: "Nach *Die Ärztin sagt* kommt ein normaler Aussagesatz: *soll* auf Position 2, *schlafen* am Ende."
   - id: q8
     type: true-false
     prompt: Wo soll ich unterschreiben?
     answer: true
     explanation:
-      en: "*Soll* is in position 2 after the question word, and the infinitive is at the end. The sentence is correct."
-      fa: "*soll* پس از واژهٔ پرسشی در جایگاه دوم است و مصدر در پایان. جمله درست است."
+      en: "After the [[fragewort]] *wo*, *soll* is in [[position-2]], and the [[infinitiv]] is at the end. The sentence is correct."
+      fa: "اول *wo* آمده است، که یک [[fragewort]] است. بعد *soll* در [[position-2]] است و [[infinitiv]] آخر جمله. جمله درست است."
       de: "*Soll* steht nach dem Fragewort auf Position 2, der Infinitiv am Ende. Der Satz ist richtig."
   - id: q9
     type: true-false
     prompt: Sie sollt hier warten.
     answer: false
     explanation:
-      en: "With *sie* (singular) the form is *soll*, and with *Sie* or *sie* (plural) it is *sollen*. *Sollt* goes only with *ihr*."
-      fa: "با *sie* مفرد صورت فعل *soll* است و با *Sie* یا *sie* جمع *sollen*. *sollt* فقط با *ihr* می‌آید."
+      en: "With *sie* (she) the form is *soll*, and with *Sie* or *sie* (they) it is *sollen*. *Sollt* goes only with *ihr*."
+      fa: "با *sie* (او) شکل فعل *soll* است و با *Sie* یا *sie* (آن‌ها) شکلش *sollen* است. *sollt* فقط با *ihr* می‌آید."
       de: "Bei *sie* (Singular) heißt es *soll*, bei *Sie* oder *sie* (Plural) *sollen*. *Sollt* gibt es nur bei *ihr*."
   - id: q10
     type: true-false
     prompt: Was soll ich kochen?
     answer: true
     explanation:
-      en: "This asks what another person wants. *Soll* is in position 2 and *kochen* at the end. The sentence is correct."
-      fa: "این پرسش می‌پرسد دیگری چه می‌خواهد. *soll* در جایگاه دوم و *kochen* در پایان است. جمله درست است."
+      en: "This asks what another person wants. *Soll* is in [[position-2]] and *kochen* at the end. The sentence is correct."
+      fa: "این سؤال می‌پرسد کس دیگری چه می‌خواهد. *soll* در [[position-2]] است و *kochen* آخر جمله. جمله درست است."
       de: "Man fragt, was eine andere Person will. *Soll* steht auf Position 2, *kochen* am Ende. Der Satz ist richtig."
   - id: q11
     type: find-error
@@ -211,15 +222,15 @@ questions:
     answer: Sollst
     explanation:
       en: "With *ich* the form is *soll*: *Soll ich dir helfen?*"
-      fa: "با *ich* صورت فعل *soll* است: *Soll ich dir helfen?*"
+      fa: "با *ich* شکل فعل *soll* است: *Soll ich dir helfen?*"
       de: "Bei *ich* heißt es *soll*: *Soll ich dir helfen?*"
   - id: q12
     type: find-error
     prompt: Wir sollen um neun Uhr da sind.
     answer: sind
     explanation:
-      en: "The second verb is an infinitive: *Wir sollen um neun Uhr da sein.*"
-      fa: "فعل دوم مصدر است: *Wir sollen um neun Uhr da sein.*"
+      en: "The second verb is an [[infinitiv]]: *Wir sollen um neun Uhr da sein.*"
+      fa: "فعل دوم به شکل [[infinitiv]] می‌آید: *Wir sollen um neun Uhr da sein.*"
       de: "Das zweite Verb steht im Infinitiv: *Wir sollen um neun Uhr da sein.*"
   - id: q13
     type: word-order
@@ -227,8 +238,8 @@ questions:
       - [sollen, wir, ins Kino, gehen]
     end: "?"
     explanation:
-      en: "A suggestion as a question: *sollen* first, the infinitive at the end."
-      fa: "پیشنهاد به شکل پرسش: *sollen* در آغاز و مصدر در پایان جمله."
+      en: "This is a suggestion as a question: *sollen* comes first, and the [[infinitiv]] goes to the end."
+      fa: "این یک پیشنهاد به شکل سؤال است: *sollen* اول جمله می‌آید و [[infinitiv]] آخر جمله."
       de: "Ein Vorschlag als Frage: *sollen* am Anfang, der Infinitiv am Ende."
   - id: q14
     type: word-order
@@ -236,24 +247,24 @@ questions:
       - [wann, soll, ich, kommen]
     end: "?"
     explanation:
-      en: "After the question word comes the modal verb in position 2; the infinitive goes to the end."
-      fa: "پس از واژهٔ پرسشی، فعل وجهی در جایگاه دوم می‌آید و مصدر به پایان جمله می‌رود."
+      en: "After the [[fragewort]] *wann* comes *soll*, in [[position-2]]. The [[infinitiv]] goes to the end."
+      fa: "اول *wann* می‌آید، که یک [[fragewort]] است. بعد *soll* در [[position-2]] می‌آید و [[infinitiv]] آخر جمله."
       de: "Nach dem Fragewort steht das Modalverb auf Position 2. Der Infinitiv steht am Ende."
   - id: q15
     type: typed-gap-fill
     prompt: Du ___ (sollen) bitte das Licht ausmachen.
     answers: [sollst]
     explanation:
-      en: With *du* the form is *sollst*.
-      fa: با *du* صورت فعل *sollst* است.
+      en: "With *du* the form is *sollst*."
+      fa: "با *du* شکل فعل *sollst* است."
       de: Bei *du* heißt es *sollst*.
   - id: q16
     type: typed-gap-fill
     prompt: Herr Roth, Sie ___ (sollen) morgen den Chef anrufen.
     answers: [sollen]
     explanation:
-      en: With the polite *Sie* the form is *sollen*.
-      fa: با *Sie* رسمی صورت فعل *sollen* است.
+      en: "With *Sie* (formal you) the form is *sollen*."
+      fa: "با *Sie* رسمی شکل فعل *sollen* است."
       de: Bei *Sie* (höflich) heißt es *sollen*.
   - id: q17
     type: matching
@@ -264,7 +275,7 @@ questions:
       - [ihr, sollt]
     explanation:
       en: "The forms of *sollen*: *ich soll*, *du sollst*, *wir sollen*, *ihr sollt*."
-      fa: "صورت‌های *sollen*: *ich soll*، *du sollst*، *wir sollen*، *ihr sollt*."
+      fa: "شکل‌های *sollen*: *ich soll*، *du sollst*، *wir sollen*، *ihr sollt*."
       de: "Die Formen von *sollen*: *ich soll*, *du sollst*, *wir sollen*, *ihr sollt*."
 
 review:

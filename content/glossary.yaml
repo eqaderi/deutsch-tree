@@ -395,6 +395,58 @@
       که با *dass* (که) یا *weil* (چون) شروع شود، فعل یک‌جا در آخر جمله
       می‌ماند: *…, dass ich dich anrufe.*
 
+- id: untrennbares-verb
+  name:
+    en: inseparable verb
+    fa: "*untrennbares Verb*"
+  equivalent:
+    fa: فعل جدانشدنی
+  explanation:
+    en: >-
+      A verb whose first part never splits off: *verstehen* (to understand),
+      *bekommen* (to get). Most of them start with *be-*, *ver-*, *er-* or
+      *ent-*. Such a verb stays one word in every sentence: *Ich verstehe
+      dich.* (I understand you)
+    fa: >-
+      فعلی که بخش اولش هیچ‌وقت جدا نمی‌شود، مثل *verstehen* (فهمیدن) و
+      *bekommen* (گرفتن). بیشتر این فعل‌ها با *be-*، *ver-*، *er-* یا *ent-*
+      شروع می‌شوند. چنین فعلی در هر جمله‌ای یک کلمه می‌ماند: *Ich verstehe
+      dich.* (حرفت را می‌فهمم)
+
+- id: praefix
+  name:
+    en: prefix
+    fa: "*Präfix*"
+  equivalent:
+    fa: پیشوند
+  explanation:
+    en: >-
+      A short part at the start of a word that changes its meaning: *an-* in
+      *ankommen* (to arrive), made from *kommen* (to come). English has
+      prefixes too, such as "un-" in "unhappy".
+    fa: >-
+      بخش کوتاهی در اول کلمه که معنای آن را عوض می‌کند: *an-* در *ankommen*
+      (رسیدن)، که از *kommen* (آمدن) ساخته شده است. در فارسی هم «بر» در
+      «برگشتن» همین کار را می‌کند.
+
+- id: imperativ
+  name:
+    en: imperative
+    fa: "*Imperativ*"
+  equivalent:
+    fa: فعل امر
+  explanation:
+    en: >-
+      The form of a verb for asking or telling someone to do something:
+      *Komm!* (come). As in English, the verb comes first. German has one
+      form for *du*, one for *ihr* and one for *Sie*: *Komm!*, *Kommt!*,
+      *Kommen Sie!*
+    fa: >-
+      شکلی از فعل برای این‌که از کسی بخواهید کاری بکند: *Komm!* (بیا). در
+      فارسی دو شکل داریم، برای یک نفر «بیا» و برای چند نفر «بیایید». در زبان
+      آلمانی سه شکل هست، برای *du*، *ihr* و *Sie*: *Komm!*، *Kommt!*،
+      *Kommen Sie!*
+
 - id: stamm
   name:
     en: stem
@@ -569,6 +621,75 @@
       هر اسم در زبان آلمانی با یکی از *der*، *die* یا *das* می‌آید و باید آن
       را همراه اسم یاد گرفت: *der Tisch* (میز). فارسی چنین کلمه‌ای ندارد و
       فقط «یک» در «یک میز» شبیه *ein* است.
+
+- id: possessivartikel
+  name:
+    en: "*Possessivartikel*"
+    fa: "*Possessivartikel*"
+  equivalent:
+    en: possessive
+    fa: حرف تعریف ملکی
+  explanation:
+    en: >-
+      A word before a noun that says whose it is, like English "my" and
+      "your": *mein Bruder* (my brother), *dein Auto* (your car). Its end
+      changes just as the end of *ein* does: *meine Mutter* (my mother).
+    fa: >-
+      کلمه‌ای پیش از اسم که می‌گوید آن چیز مال کیست: *mein Bruder* (برادرم)،
+      *dein Auto* (ماشینت). در فارسی «ـم» و «ـت» در آخر اسم همین کار را
+      می‌کنند. آخر این کلمه مثل آخر *ein* عوض می‌شود: *meine Mutter* (مادرم).
+
+- id: demonstrativartikel
+  name:
+    en: "*Demonstrativartikel*"
+    fa: "*Demonstrativartikel*"
+  equivalent:
+    en: demonstrative
+    fa: حرف تعریف اشاره
+  explanation:
+    en: >-
+      A word before a noun that points to one particular thing, like English
+      "this": *dieser Zug* (this train). It takes the place of *der*, *die* or
+      *das*, and its end follows theirs: *diese Jacke* (this jacket).
+    fa: >-
+      کلمه‌ای پیش از اسم که به یک چیز مشخص اشاره می‌کند، مثل «این» در «این
+      قطار»: *dieser Zug* (این قطار). جای *der*، *die* یا *das* را می‌گیرد و
+      آخرش مثل آخر آن‌ها عوض می‌شود: *diese Jacke* (این کاپشن).
+
+- id: demonstrativpronomen
+  name:
+    en: "*Demonstrativpronomen*"
+    fa: "*Demonstrativpronomen*"
+  equivalent:
+    en: demonstrative pronoun
+    fa: ضمیر اشاره
+  explanation:
+    en: >-
+      *Der*, *die* or *das* standing alone, without a noun, for a person or a
+      thing just named, like English "that one": *Die Jacke? Die ist gut!*
+      (The jacket? That one's good!) It is very common in speech.
+    fa: >-
+      *der*، *die* یا *das* که بدون اسم می‌آید و جای اسمی را می‌گیرد که همین
+      الان گفته شد، مثل «این یکی» در فارسی: *Die Jacke? Die ist gut!* (کاپشن؟
+      این یکی خوب است!) در حرف زدن خیلی به کار می‌رود.
+
+- id: frageartikel
+  name:
+    en: "*Frageartikel*"
+    fa: "*Frageartikel*"
+  equivalent:
+    fa: حرف تعریف پرسشی
+  explanation:
+    en: >-
+      *Welcher* before a noun, like English "which": *Welcher Bus fährt zum
+      Bahnhof?* (Which bus goes to the station?) It asks for one out of
+      several, and its end changes with the noun after it: *welche Farbe*
+      (which colour).
+    fa: >-
+      کلمهٔ *welcher* پیش از اسم، مثل «کدام» در فارسی: *Welcher Bus fährt zum
+      Bahnhof?* (کدام اتوبوس به ایستگاه قطار می‌رود؟) با آن یکی را از میان
+      چند چیز می‌پرسید. آخرش با اسم بعد از آن عوض می‌شود: *welche Farbe*
+      (کدام رنگ).
 
 - id: praeposition
   name:
