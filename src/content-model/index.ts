@@ -115,6 +115,30 @@ const nodeId = z
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be lower-case words joined by hyphens, like "grammar-001"')
 
 /**
+ * A line under a point of a rule: a text, or a short label from the
+ * explanation's own words and a text. The page draws the lines of a point as
+ * a small tree under it, and adds the arrow after a label itself.
+ */
+const ruleLine = z.union([text, z.strictObject({ label: text.optional(), text })], {
+  error: 'is a line: a text, or a label and a text',
+})
+
+/**
+ * A point of a rule: a text, or a text with the lines that hang under it,
+ * one level deep. A single line is no tree: it belongs in the point's text.
+ */
+const rulePoint = z.union(
+  [
+    text,
+    z.strictObject({
+      text,
+      lines: z.array(ruleLine).min(2, 'a point has at least 2 lines; write a single line as part of the point'),
+    }),
+  ],
+  { error: 'is a point: a text, or a text with its lines' },
+)
+
+/**
  * What a node explains in one language. Which of these a node must have
  * follows from its kind (`EXPLANATIONS_OF` below); the node schema checks it.
  * German inside any of them goes in *asterisks*.
@@ -126,13 +150,23 @@ const explanationIn = (language: Language) =>
        * A grammar node: the main point of the rule, in a short paragraph.
        * The page shows it as a lead, above the points.
        */
-      rule: text.optional(),
+      rule: z
+        .string({
+          error: (issue) =>
+            issue.input !== null && typeof issue.input === 'object'
+              ? 'is the main point: one short text, with no lines under it; lines go under a point'
+              : undefined,
+        })
+        .trim()
+        .min(1, 'must not be empty')
+        .optional(),
       /**
        * A grammar node: the details of the rule, as short points in order,
        * one idea each. Optional: a rule may stand alone, and the English and
-       * Persian rules may have different numbers of points.
+       * Persian rules may have different numbers of points. A point may have
+       * lines under it.
        */
-      points: z.array(text).min(1).optional(),
+      points: z.array(rulePoint).min(1).optional(),
       /** An exam-part node: what the part asks the candidate to do. */
       task: text.optional(),
       /** An exam-part node: how the part is scored. */
@@ -1302,6 +1336,49 @@ function taskFitsItsPart(
 }
 
 export type NodeFile = z.infer<typeof nodeFileSchema>
+/** A point of a rule as a node file writes it: a text, or a text with its lines. */
+export type RulePointFile = z.infer<typeof rulePoint>
+
+/** A text of a point in a node file, and where it stands in the point: `.text`, `.lines[0].label` …, or nothing for a point written as a text. */
+export interface PointFileText {
+  at: string
+  text: string
+}
+
+/** A line under a point in a node file, at `at` in the point: its text, after its label if it has one. */
+export interface PointFileLine {
+  at: string
+  label?: PointFileText
+  text: PointFileText
+}
+
+/**
+ * A point of a rule as a node file writes it, in one shape: its text and its
+ * lines, which a point written as a text has none of, each line with its
+ * label if it has one. Each text keeps where it stands in the point, so that a
+ * problem with it can name its place in the file.
+ */
+export function pointFileParts(point: RulePointFile): { text: PointFileText; lines: PointFileLine[] } {
+  if (typeof point === 'string') return { text: { at: '', text: point }, lines: [] }
+  return {
+    text: { at: '.text', text: point.text },
+    lines: point.lines.map((line, index) => {
+      const at = `.lines[${index}]`
+      if (typeof line === 'string') return { at, text: { at, text: line } }
+      return {
+        at,
+        ...(line.label === undefined ? {} : { label: { at: `${at}.label`, text: line.label } }),
+        text: { at: `${at}.text`, text: line.text },
+      }
+    }),
+  }
+}
+
+/** The texts of a point in a node file in reading order: its text, then the label and the text of each line. */
+export function textsOfPointFile(point: RulePointFile): PointFileText[] {
+  const { text, lines } = pointFileParts(point)
+  return [text, ...lines.flatMap(({ label, text }) => (label ? [label, text] : [text]))]
+}
 
 /**
  * The question types in which the learner produces the form: types it, or
@@ -1555,6 +1632,15 @@ export interface TermPart {
  * that explain, listed in src/content-pipeline/explaining-texts.ts.
  */
 export type RichText = Array<string | { de: string } | TermPart>
+
+/** A line under a point of a rule: its text, after its label if it has one. */
+export interface RuleLine {
+  label?: RichText
+  text: RichText
+}
+
+/** A point of a rule: its text, as rich text, or its text with the lines that hang under it. */
+export type RulePoint = RichText | { text: RichText; lines: RuleLine[] }
 
 /** One term of the glossary in one language, as the app shows it. */
 export interface GlossaryTerm {
@@ -1943,7 +2029,7 @@ export interface Pattern {
 
 export interface GrammarContent {
   /** The rule: its main point, then its points, if it has any. */
-  explanations: Localised<{ rule: RichText; points?: RichText[] }>
+  explanations: Localised<{ rule: RichText; points?: RulePoint[] }>
   /** Shown right after the rule, before the table. */
   patterns?: Pattern[]
   /** A node explained by a diagram alone has no table. */

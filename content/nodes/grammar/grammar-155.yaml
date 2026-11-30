@@ -15,26 +15,38 @@ title:
 explanations:
   en:
     rule: |
-      English links a sentence to the one before it with words such as "besides", "however" and "on the one hand … on the other". German does this with *außerdem*, *allerdings*, *jedoch*, *dagegen* and *einerseits … andererseits*. The difference is that when one of them starts the sentence, the verb comes before the subject.
+      English links a sentence to the one before it with words such as "besides", "however" and "on the one hand … on the other". German has such words too. The difference is that when one of them starts the sentence, the verb comes before the subject.
     points:
-      - |
-        *Außerdem* (besides, also) adds one more point: *Die Wohnung ist hell. Außerdem hat sie einen Balkon.*
-      - |
-        *Allerdings* (however, though) adds a limit or a drawback to what was just said. *Jedoch* (however) sets up a contrast like *aber*, and sounds more formal: *Das Hotel war schön. Das Essen war jedoch schlecht.*
-      - |
-        *Dagegen* (by contrast) compares two people or things, and often stands right after the one compared: *Mein Bruder liebt Sport. Ich dagegen lese lieber.* *Einerseits … andererseits* (on the one hand … on the other) weighs two sides of one thing.
+      - text: "Each of them links the sentences in its own way:"
+        lines:
+          - label: "*außerdem* (besides, also)"
+            text: "adds one more point: *Die Wohnung ist hell. Außerdem hat sie einen Balkon.*"
+          - label: "*allerdings* (however, though)"
+            text: "adds a limit or a drawback to what was just said"
+          - label: "*jedoch* (however)"
+            text: "sets up a contrast like *aber*, and sounds more formal: *Das Hotel war schön. Das Essen war jedoch schlecht.*"
+          - label: "*dagegen* (by contrast)"
+            text: "compares two people or things, and often stands right after the one compared: *Mein Bruder liebt Sport. Ich dagegen lese lieber.*"
+          - label: "*einerseits … andererseits* (on the one hand … on the other)"
+            text: "weighs two sides of one thing"
       - |
         Like *deshalb*, these words are [[adverb|adverbs]]. At the start of a clause they take position 1, so the verb follows in [[position-2]] and the [[subjekt]] after it: *Außerdem hat sie einen Balkon.* Most can also stand after the verb: *Sie ist allerdings teuer.*
   fa:
     rule: |
-      در فارسی جمله‌ها را با کلمه‌هایی مثل «علاوه بر این»، «البته» و «از یک طرف … از طرف دیگر» به هم وصل می‌کنیم. در زبان آلمانی *außerdem*، *allerdings*، *jedoch*، *dagegen* و *einerseits … andererseits* همین کار را می‌کنند. فرقش این است که وقتی یکی از این کلمه‌ها اول جمله بیاید، فعل قبل از فاعل می‌آید.
+      در فارسی جمله‌ها را با کلمه‌هایی مثل «علاوه بر این»، «البته» و «از یک طرف … از طرف دیگر» به هم وصل می‌کنیم. زبان آلمانی هم این کلمه‌ها را دارد. فرقش این است که وقتی یکی از این کلمه‌ها اول جمله بیاید، فعل قبل از فاعل می‌آید.
     points:
-      - |
-        *außerdem* (علاوه بر این) یک نکتهٔ دیگر اضافه می‌کند: *Die Wohnung ist hell. Außerdem hat sie einen Balkon.* (آپارتمان روشن است؛ علاوه بر این، بالکن هم دارد).
-      - |
-        *allerdings* (البته، ولی) یک عیب یا محدودیت را به حرف قبلی اضافه می‌کند. *jedoch* (اما، با این حال) مثل *aber* دو چیز مخالف را کنار هم می‌گذارد و رسمی‌تر است: *Das Hotel war schön. Das Essen war jedoch schlecht.* (هتل خوب بود، اما غذایش بد بود).
-      - |
-        *dagegen* (در مقابل) دو آدم یا دو چیز را با هم مقایسه می‌کند و اغلب بلافاصله بعد از کسی می‌آید که مقایسه می‌شود: *Mein Bruder liebt Sport. Ich dagegen lese lieber.* (برادرم عاشق ورزش است؛ من در مقابل، کتاب خواندن را بیشتر دوست دارم). *einerseits … andererseits* (از یک طرف … از طرف دیگر) دو طرف یک موضوع را کنار هم می‌گذارد.
+      - text: "هر کدام از این کلمه‌ها جمله‌ها را به شکل خودش به هم وصل می‌کند:"
+        lines:
+          - label: "*außerdem* (علاوه بر این)"
+            text: "یک نکتهٔ دیگر اضافه می‌کند: *Die Wohnung ist hell. Außerdem hat sie einen Balkon.* (آپارتمان روشن است؛ علاوه بر این، بالکن هم دارد)"
+          - label: "*allerdings* (البته، ولی)"
+            text: "یک عیب یا محدودیت را به حرف قبلی اضافه می‌کند"
+          - label: "*jedoch* (اما، با این حال)"
+            text: "مثل *aber* دو چیز مخالف را کنار هم می‌گذارد و رسمی‌تر است: *Das Hotel war schön. Das Essen war jedoch schlecht.* (هتل خوب بود، اما غذایش بد بود)"
+          - label: "*dagegen* (در مقابل)"
+            text: "دو آدم یا دو چیز را با هم مقایسه می‌کند و اغلب بلافاصله بعد از کسی می‌آید که مقایسه می‌شود: *Mein Bruder liebt Sport. Ich dagegen lese lieber.* (برادرم عاشق ورزش است؛ من در مقابل، کتاب خواندن را بیشتر دوست دارم)"
+          - label: "*einerseits … andererseits* (از یک طرف … از طرف دیگر)"
+            text: "دو طرف یک موضوع را کنار هم می‌گذارد"
       - |
         این کلمه‌ها، مثل *deshalb*، [[adverb]] هستند. اگر اول جمله بیایند، جای اول را می‌گیرند، پس فعل در [[position-2]] می‌آید و [[subjekt]] بعد از فعل: *Außerdem hat sie einen Balkon.* بیشترشان بعد از فعل هم می‌آیند: *Sie ist allerdings teuer.*
   de:

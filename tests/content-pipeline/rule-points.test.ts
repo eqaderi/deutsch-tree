@@ -1,22 +1,22 @@
 import { expect, test } from 'vitest'
-import type { CompiledNode, GrammarContent } from '../../src/content-model/index.ts'
 import { compileContent } from '../../src/content-pipeline/index.ts'
 import { prepareSearch } from '../../src/search/index.ts'
-import { changeNode, EXAM_PART, fixtureContent, fixtureContentWith } from './fixture.ts'
+import { changeNode, EXAM_PART, explanationsOf, fixtureContent, fixtureContentWith } from './fixture.ts'
 
 // In the fixture, grammar-102 "Fixture plurals" writes its rule as a main point plus points:
-// three in English, two in Persian, none in simple German. grammar-001 is written the old way.
+// four in English, three in Persian, none in simple German; the last point of each has lines under it
+// (rule-lines.test.ts). grammar-001 is written the old way.
 const POINTS = 'nodes/grammar/grammar-102.yaml'
-
-const explanationsOf = (nodes: CompiledNode[] | undefined, id: string) =>
-  (nodes?.find((node) => node.id === id)?.content as GrammarContent | undefined)?.explanations
 
 test('a rule written as a main point plus points compiles, with the points in order, and each language has its own number of points', async () => {
   const { report, bundle } = await compileContent(fixtureContent)
 
   expect(report.errors).toEqual([])
   const explanations = explanationsOf(bundle?.nodes, 'grammar-102')
-  expect(explanations?.en).toEqual({
+  expect(explanations?.en.points).toHaveLength(4)
+  expect(explanations?.fa.points).toHaveLength(3)
+  // A point without lines compiles as it always has: as rich text.
+  expect({ ...explanations?.en, points: explanations?.en.points?.slice(0, 3) }).toEqual({
     rule: [
       'A fixture noun has its own plural form. Many end in ',
       { de: '-e' },
@@ -32,7 +32,7 @@ test('a rule written as a main point plus points compiles, with the points in or
       ['Many words from other languages end in ', { de: '-s' }, ', as in ', { de: 'Autos' }, '.'],
     ],
   })
-  expect(explanations?.fa.points).toEqual([
+  expect(explanations?.fa.points?.slice(0, 2)).toEqual([
     ['هر اسم را همراه با جمعش یاد بگیرید، مثل ', { de: 'der Tisch, die Tische' }, '.'],
     ['بعضی جمع‌ها دو نقطه (', { de: 'Umlaut' }, ') هم می‌گیرند: ', { de: 'Buch' }, ' می‌شود ', { de: 'Bücher' }, '.'],
   ])
@@ -114,7 +114,15 @@ test('search finds a node by a word that stands only in one of its points, and s
     { de: '-s' },
     ', as in ',
     { de: 'Autos' },
-    '.',
+    '. Two forms are common: Mostly masculine ',
+    { de: '-e' },
+    ', as in ',
+    { de: 'der Hund, die Hunde' },
+    '. Mostly feminine ',
+    { de: '-en' },
+    ', as in ',
+    { de: 'die Frau, die Frauen' },
+    '. Each plural is also in the table below.',
   ])
 
   const persian = prepareSearch(bundle.index.nodes, bundle.search.fa, 'fa')('همراه با جمعش')

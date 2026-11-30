@@ -1,45 +1,99 @@
-import { useId, useRef, useState } from 'react'
-import type { GermanMarkedText, GlossaryTerm, RichText as RichTextParts, TermPart } from '../content-model/index.ts'
-import { matchPart } from '../content-model/rich-text.ts'
+import { type ReactNode, useId, useRef, useState } from 'react'
+import type {
+  GermanMarkedText,
+  GlossaryTerm,
+  RichText as RichTextParts,
+  RulePoint,
+  TermPart,
+} from '../content-model/index.ts'
+import { matchPart, pointParts } from '../content-model/rich-text.ts'
 import { useLanguage } from '../language/index.tsx'
 import { plainText, RichText } from './German.tsx'
 import { useGlossaryEntry } from './glossary.ts'
 
-/** Where a term is first marked: the text (0 is the main point, then each point) and the part within it. */
+/** One text of the rule, numbered in reading order, and the block that holds it (0 is the main point, then each point with its lines). */
+interface NumberedText {
+  parts: RichTextParts
+  text: number
+  block: number
+}
+
+/** A point of the rule with its texts numbered: its text, then the label and the text of each line. */
+interface NumberedPoint {
+  text: NumberedText
+  lines: { label?: NumberedText; text: NumberedText }[]
+}
+
+/**
+ * The texts of the rule, each numbered once, in reading order: the main
+ * point, then each point's text and the label and text of each of its lines.
+ * The page shows them in this structure and finds the first marks in
+ * `inOrder`, so both follow the one order given here.
+ */
+function numberedRule(
+  rule: RichTextParts,
+  points: RulePoint[],
+): { lead: NumberedText; points: NumberedPoint[]; inOrder: NumberedText[] } {
+  const inOrder: NumberedText[] = []
+  const numbered = (parts: RichTextParts, block: number): NumberedText => {
+    const text = { parts, text: inOrder.length, block }
+    inOrder.push(text)
+    return text
+  }
+  const lead = numbered(rule, 0)
+  const numberedPoints = points.map((point, index): NumberedPoint => {
+    const block = index + 1
+    const { text, lines } = pointParts(point)
+    return {
+      text: numbered(text, block),
+      lines: lines.map((line) => ({
+        ...(line.label && { label: numbered(line.label, block) }),
+        text: numbered(line.text, block),
+      })),
+    }
+  })
+  return { lead, points: numberedPoints, inOrder }
+}
+
+/** Where a term is first marked: its block, its text and the part within that text. */
 interface FirstMark {
   term: string
+  block: number
   text: number
   part: number
 }
 
-/** The first mark of each term across the texts, in reading order. */
-function firstMarks(texts: RichTextParts[]): FirstMark[] {
+/** The first mark of each term across the texts of the rule, in reading order. */
+function firstMarks(texts: NumberedText[]): FirstMark[] {
   const seen = new Set<string>()
   const marks: FirstMark[] = []
-  texts.forEach((parts, text) => {
+  for (const { parts, text, block } of texts) {
     parts.forEach((part, index) => {
       const term = matchPart(part, { text: () => undefined, german: () => undefined, term: ({ term }) => term })
       if (term === undefined || seen.has(term)) return
       seen.add(term)
-      marks.push({ term, text, part: index })
+      marks.push({ term, block, text, part: index })
     })
-  })
+  }
   return marks
 }
 
 /**
  * The text of a grammar rule: its main point as a lead, then its points as a
- * list. The first mention of each term is a button that opens the term's
+ * list. A point may have lines, drawn as a small tree under it: a nested list,
+ * each line with its label first, then an arrow the page adds, then its text.
+ * The first mention of each term is a button that opens the term's
  * explanation from the glossary right after the paragraph or point that holds
- * it, and closes it again. Each term opens on its own. A later mention of the
- * term is its name only.
+ * it (after a point's last line), and closes it again. Each term opens on its
+ * own. A later mention of the term is its name only.
  */
-export function ExplainedRule({ rule, points }: { rule: RichTextParts; points?: RichTextParts[] }) {
+export function ExplainedRule({ rule, points = [] }: { rule: RichTextParts; points?: RulePoint[] }) {
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set())
   const baseId = useId()
   // Each term's button, so that closing its explanation from inside hands the focus back to it.
   const buttons = useRef(new Map<string, HTMLButtonElement>())
-  const marks = firstMarks([rule, ...(points ?? [])])
+  const numbered = numberedRule(rule, points)
+  const marks = firstMarks(numbered.inOrder)
 
   const toggle = (term: string) =>
     setOpen((before) => {
@@ -53,8 +107,8 @@ export function ExplainedRule({ rule, points }: { rule: RichTextParts; points?: 
     buttons.current.get(term)?.focus()
   }
 
-  /** One text of the rule, with its first mentions as buttons, and their explanations to follow it. */
-  const explained = (parts: RichTextParts, text: number) => {
+  /** One text of the rule, with its first mentions as buttons. */
+  const shown = ({ parts, text }: NumberedText): ReactNode => {
     const here = marks.filter((mark) => mark.text === text)
     const termAt = (term: TermPart, index: number) =>
       here.some((mark) => mark.part === index) ? (
@@ -70,9 +124,14 @@ export function ExplainedRule({ rule, points }: { rule: RichTextParts; points?: 
           }}
         />
       ) : undefined
-    return {
-      text: <RichText parts={parts} termAt={termAt} prose />,
-      explanations: here.map((mark) => (
+    return <RichText parts={parts} termAt={termAt} prose />
+  }
+
+  /** The explanations of the terms first named in a block, to follow it. */
+  const explanationsAfter = (block: number) =>
+    marks
+      .filter((mark) => mark.block === block)
+      .map((mark) => (
         <TermExplanation
           key={mark.term}
           id={explanationId(mark.term)}
@@ -80,27 +139,38 @@ export function ExplainedRule({ rule, points }: { rule: RichTextParts; points?: 
           open={open.has(mark.term)}
           onClose={() => close(mark.term)}
         />
-      )),
-    }
-  }
+      ))
 
-  const lead = explained(rule, 0)
   return (
     <>
       {/* The main point, as a lead; then the details, one point each. */}
-      <p className="rule">{lead.text}</p>
-      {lead.explanations}
-      {points && (
+      <p className="rule">{shown(numbered.lead)}</p>
+      {explanationsAfter(0)}
+      {numbered.points.length > 0 && (
         <ul className="rule-points">
-          {points.map((point, index) => {
-            const { text, explanations } = explained(point, index + 1)
-            return (
-              <li key={index}>
-                {text}
-                {explanations}
-              </li>
-            )
-          })}
+          {numbered.points.map(({ text, lines }, index) => (
+            <li key={index}>
+              {shown(text)}
+              {lines.length > 0 && (
+                <ul className="rule-lines">
+                  {lines.map((line, lineIndex) => (
+                    <li key={lineIndex}>
+                      {line.label && (
+                        <>
+                          <span className="rule-line-label">{shown(line.label)}</span>
+                          <span className="rule-line-arrow flip" aria-hidden="true">
+                            →
+                          </span>{' '}
+                        </>
+                      )}
+                      <span className="rule-line-text">{shown(line.text)}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {explanationsAfter(index + 1)}
+            </li>
+          ))}
         </ul>
       )}
     </>

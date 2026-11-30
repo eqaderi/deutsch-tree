@@ -18,8 +18,16 @@ explanations:
     rule: |
       English "you should go" is softer than "you must go". In German too, each [[modalverb|modal verb]] has a softer form, its [[konjunktiv-2]]: *Du solltest zum Arzt gehen.* (You should go to the doctor)
     points:
-      - |
-        It is built from the [[praeteritum]], with an [[umlaut]] where the [[infinitiv]] has one: *konnte* becomes *könnte*, *musste* becomes *müsste*, and *durfte* becomes *dürfte*. *Sollen* has none, so *sollte* looks just like the [[praeteritum]], and the situation shows which one is meant.
+      - text: "It is built from the [[praeteritum]], with an [[umlaut]] where the [[infinitiv]] has one:"
+        lines:
+          - label: "*konnte*"
+            text: "*könnte*"
+          - label: "*musste*"
+            text: "*müsste*"
+          - label: "*durfte*"
+            text: "*dürfte*"
+          - label: "*sollte*"
+            text: "*sollte*, just like the [[praeteritum]], because *sollen* has no [[umlaut]]; the situation shows which one is meant"
       - |
         The [[endung|endings]] are those of *könnte*, as the table shows: with *ich* and *er/sie/es* there is none (*ich müsste*, *er müsste*). The second verb goes to the end as an [[infinitiv]].
       - |
@@ -30,8 +38,16 @@ explanations:
     rule: |
       در فارسی «باید بروی» محکم است و «بهتر است بروی» نرم‌تر. در زبان آلمانی هم هر [[modalverb]] یک شکل نرم‌تر دارد، که [[konjunktiv-2]] آن است: *Du solltest zum Arzt gehen.* (بهتر است پیش پزشک بروی)
     points:
-      - |
-        این شکل از [[praeteritum]] ساخته می‌شود و اگر [[infinitiv]] دو نقطه ([[umlaut]]) دارد، این شکل هم دو نقطه می‌گیرد: *konnte* می‌شود *könnte*، *musste* می‌شود *müsste* و *durfte* می‌شود *dürfte*. *sollen* دو نقطه ندارد، پس *sollte* درست مثل [[praeteritum]] است و موقعیت نشان می‌دهد کدام منظور است.
+      - text: "این شکل از [[praeteritum]] ساخته می‌شود و اگر [[infinitiv]] دو نقطه ([[umlaut]]) دارد، این شکل هم دو نقطه می‌گیرد:"
+        lines:
+          - label: "*konnte*"
+            text: "*könnte*"
+          - label: "*musste*"
+            text: "*müsste*"
+          - label: "*durfte*"
+            text: "*dürfte*"
+          - label: "*sollte*"
+            text: "*sollte*، درست مثل [[praeteritum]]، چون *sollen* دو نقطه ندارد؛ موقعیت نشان می‌دهد کدام منظور است"
       - |
         همهٔ این شکل‌ها [[endung]] را مثل *könnte* می‌گیرند و جدول همه را نشان می‌دهد. با *ich* و با *er/sie/es* فعل هیچ [[endung]] ندارد: *ich müsste*، *er müsste*. فعل دوم به شکل [[infinitiv]] به آخر جمله می‌رود.
       - |

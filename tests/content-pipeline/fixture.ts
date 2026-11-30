@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse, stringify } from 'yaml'
-import { nodeFileSchema } from '../../src/content-model/index.ts'
+import { type CompiledNode, type GrammarContent, nodeFileSchema } from '../../src/content-model/index.ts'
 import { questionFingerprints } from '../../src/content-pipeline/review.ts'
 
 /** The small, valid content folder that tests start from. */
@@ -26,6 +26,10 @@ export const VOCABULARY = 'nodes/vocabulary/vocabulary-fixture-home.yaml'
 /** The fixture's published writing node and speaking node: exam parts that an AI assistant grades. */
 export const WRITING = 'nodes/exam-part/exam-schreiben-1.yaml'
 export const SPEAKING = 'nodes/exam-part/exam-sprechen-1.yaml'
+
+/** The compiled explanations of the grammar node `id` among `nodes`, if it is there. */
+export const explanationsOf = (nodes: CompiledNode[] | undefined, id: string) =>
+  (nodes?.find((node) => node.id === id)?.content as GrammarContent | undefined)?.explanations
 
 /**
  * A temporary copy of the fixture content with some files rewritten or added.

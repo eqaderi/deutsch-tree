@@ -15,28 +15,40 @@ title:
 explanations:
   en:
     rule: |
-      As in English, a [[fragewort]] asks for one piece of information and stands at the start of the question: *Wo wohnst du?* (Where do you live?) Most German question words start with *w*, as most English ones start with "wh".
+      As in English, a [[fragewort]] asks for one piece of information and starts the question: *Wo wohnst du?* (Where do you live?) Most German question words start with *w*, as most English ones start with "wh".
     points:
-      - |
-        English has one "where", German has three. *Wo* asks for the place where someone is, *woher* for where they come from, and *wohin* for where they go: *Woher kommst du?* (Where are you from?)
+      - text: 'English has one "where", German has three:'
+        lines:
+          - label: "📍 *wo*"
+            text: "where someone is"
+          - label: "🏠 *woher*"
+            text: "where they come from: *Woher kommst du?* (Where are you from?)"
+          - label: "🎯 *wohin*"
+            text: "where they go"
       - |
         *Wann* (when) asks for a time and *warum* (why) for a reason: *Wann kommst du?*
       - |
         *Wie* (how) also asks for a name: *Wie heißt du?* (What's your name?) With an [[adjektiv]] it asks how much of something: *Wie alt bist du?* (How old are you?)
       - |
-        *Wie viel* (how much) is two words and asks for a price or an amount: *Wie viel kostet das?* Before a noun in the [[plural]] it is *wie viele* (how many): *Wie viele Kinder hast du?*
+        🔢 *Wie viel* (how much) is two words and asks for a price or an amount: *Wie viel kostet das?* Before a noun in the [[plural]] it is *wie viele* (how many): *Wie viele Kinder hast du?*
   fa:
     rule: |
-      مثل «کجا» و «چرا» در فارسی، [[fragewort]] یک چیز مشخص را می‌پرسد: یک جا، یک زمان یا یک دلیل. در زبان آلمانی این کلمه همیشه اول سؤال می‌آید: *Wo wohnst du?* (کجا زندگی می‌کنی؟) بیشتر این کلمه‌ها با حرف *w* شروع می‌شوند.
+      مثل «کجا» و «چرا» در فارسی، [[fragewort]] یک چیز مشخص را می‌پرسد. در زبان آلمانی این کلمه همیشه اول سؤال می‌آید: *Wo wohnst du?* (کجا زندگی می‌کنی؟)
     points:
-      - |
-        در فارسی می‌گوییم «کجا»، «از کجا» و «به کجا». زبان آلمانی هم برای این‌ها سه کلمه دارد: *wo*، *woher* و *wohin*. *wo* جایی را می‌پرسد که کسی در آن است، *woher* جایی را که از آن می‌آید و *wohin* جایی را که به آن می‌رود.
+      - text: "در فارسی می‌گوییم «کجا»، «از کجا» و «به کجا». زبان آلمانی هم برای این‌ها سه کلمه دارد:"
+        lines:
+          - label: "📍 *wo*"
+            text: "جایی که کسی در آن است"
+          - label: "🏠 *woher*"
+            text: "جایی که از آن می‌آید"
+          - label: "🎯 *wohin*"
+            text: "جایی که به آن می‌رود"
       - |
         *wann* (چه وقت) زمان را می‌پرسد و *warum* (چرا) دلیل را: *Wann kommst du?* (کی می‌آیی؟)
       - |
         *wie* (چطور) اسم را هم می‌پرسد: *Wie heißt du?* (اسمت چیست؟) با یک [[adjektiv]]، *wie* یعنی «چقدر» یا «چند»: *Wie alt bist du?* (چند سالت است؟)
       - |
-        *wie viel* (چقدر، چند) دو کلمهٔ جداست و قیمت یا مقدار را می‌پرسد: *Wie viel kostet das?* (این چند است؟) اگر بعدش اسمی در [[plural]] بیاید، *wie viele* (چند تا) می‌گویید: *Wie viele Kinder hast du?* (چند بچه داری؟)
+        🔢 *wie viel* (چقدر، چند) دو کلمهٔ جداست و قیمت یا مقدار را می‌پرسد: *Wie viel kostet das?* (این چند است؟) اگر بعدش اسمی در [[plural]] بیاید، *wie viele* (چند تا) می‌گویید: *Wie viele Kinder hast du?* (چند بچه داری؟)
   de:
     rule: >
       Ein Fragewort fragt nach einer Information. Es steht am Anfang von der

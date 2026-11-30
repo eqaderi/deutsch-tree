@@ -21,8 +21,12 @@ explanations:
         *Damit* is used mostly when the two clauses have different [[subjekt|subjects]]: in *Ich rufe sie an, damit sie auch mitkommt.* the first subject is *ich*, the second *sie*.
       - |
         The purpose is already in *damit*, so *wollen*, *möchten* and *sollen* are left out: *…, damit sie mitkommt*, not *…, damit sie mitkommen soll*. *Können* may stay: *…, damit du mich anrufen kannst.*
-      - |
-        Keep *damit* and *weil* (because) apart. *Weil* gives a reason, something already true: *Ich nehme einen Schirm mit, weil es regnet.* *Damit* gives a goal, something that should happen: *Ich spreche langsam, damit du mich verstehst.*
+      - text: "Keep *damit* and *weil* (because) apart:"
+        lines:
+          - label: "*weil*"
+            text: "a reason, something already true: *Ich nehme einen Schirm mit, weil es regnet.*"
+          - label: "*damit*"
+            text: "a goal, something that should happen: *Ich spreche langsam, damit du mich verstehst.*"
   fa:
     rule: |
       در فارسی هدف را با «تا» می‌گوییم: «آهسته حرف می‌زنم تا حرفم را بفهمی». *damit* همان «تا» است و یک [[nebensatz]] را شروع می‌کند. فعل جملهٔ *damit* هم، مثل فارسی، آخر جمله است: *Ich spreche langsam, damit du mich verstehst.*
@@ -31,8 +35,12 @@ explanations:
         *damit* بیشتر وقتی می‌آید که [[subjekt]] دو جمله یکی نیست. در *Ich rufe sie an, damit sie auch mitkommt.* فاعل اول *ich* است و فاعل دوم *sie*.
       - |
         معنای هدف در خود *damit* هست. پس *wollen*، *möchten* و *sollen* در جملهٔ *damit* نمی‌آیند: *…, damit sie mitkommt*، نه *…, damit sie mitkommen soll*. ولی *können* می‌تواند بماند: *…, damit du mich anrufen kannst.*
-      - |
-        *damit* را با *weil* (چون) اشتباه نکنید. *weil* علت را می‌گوید، یعنی چیزی که همین حالا درست است: *Ich nehme einen Schirm mit, weil es regnet.* ولی *damit* هدف را می‌گوید، یعنی چیزی که قرار است اتفاق بیفتد: *Ich spreche langsam, damit du mich verstehst.*
+      - text: "*damit* را با *weil* (چون) اشتباه نکنید:"
+        lines:
+          - label: "*weil*"
+            text: "علت را می‌گوید، یعنی چیزی که همین حالا درست است: *Ich nehme einen Schirm mit, weil es regnet.*"
+          - label: "*damit*"
+            text: "هدف را می‌گوید، یعنی چیزی که قرار است اتفاق بیفتد: *Ich spreche langsam, damit du mich verstehst.*"
   de:
     rule: >
       *Damit* nennt ein Ziel: wozu man etwas macht. Mit *damit* beginnt ein

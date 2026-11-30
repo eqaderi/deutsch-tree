@@ -25,7 +25,7 @@ import {
   type SearchData,
   type VocabularyWord,
 } from '../content-model/index.ts'
-import { withTermNames } from '../content-model/rich-text.ts'
+import { textsOfPoint, withTermNames } from '../content-model/rich-text.ts'
 import { hasExamTask, hasPool, isPhrases, isVocabulary } from '../content-model/scoring.ts'
 
 /** Stands between a piece of German and what the learner's language says about it. */
@@ -77,7 +77,8 @@ function passagesOf(node: CompiledNode, language: Language): RichText[] {
   const { rule, points = [] } = content.explanations[language]
   return [
     // The points are part of the rule: one passage, so a result shows the rule whole.
-    joined([...rule, ...points.flatMap((point) => [' ', ...point])]),
+    // A point with lines gives its text, then each line's label and text.
+    joined([...rule, ...points.flatMap(textsOfPoint).flatMap((text) => [' ', ...text])]),
     // A pattern is found by the German of its slots, as one sentence. A slot has no label of its own to search.
     ...(content.patterns ?? []).map((pattern): RichText => [{ de: pattern.slots.map((slot) => slot.de).join(' ') }]),
     // What a diagram shows is said in its caption; the drawing itself is not searched.

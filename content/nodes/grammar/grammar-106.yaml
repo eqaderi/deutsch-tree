@@ -20,24 +20,52 @@ explanations:
     rule: |
       English adds "-th" to a number to give its place in a row: "fourth", "tenth". German adds *-te*: *vierte*, *zehnte*. These are [[ordinalzahl|ordinal numbers]]: *der erste Tag* (the first day).
     points:
-      - |
-        Up to 19, add *-te* to the number: *zweite*, *vierte*. From 20 on, add *-ste*: *zwanzigste*, *einundzwanzigste*.
-      - |
-        Four have their own form, as "first" and "third" do in English: *erste* (1st), *dritte* (3rd), *siebte* (7th) and *achte* (8th, with one *t*).
-      - |
-        Before a noun the end changes, as with an [[adjektiv]]. After *der*, *die* and *das* in the [[nominativ]] it is *-e*: *die zweite Straße*. After *am*, *im*, *zum* and the other [[dativ]] forms, after *den* and in the [[plural]] it is *-en*: *im dritten Stock*, *die ersten Tage*.
+      - text: |
+          Add *-te* or *-ste* to the number:
+        lines:
+          - { label: "Up to 19", text: "*-te*: *zweite*, *vierte*" }
+          - { label: "From 20 on", text: "*-ste*: *zwanzigste*, *einundzwanzigste*" }
+      - text: |
+          Four have their own form, as "first" and "third" do in English:
+        lines:
+          - { label: "*erste*", text: "1st" }
+          - { label: "*dritte*", text: "3rd" }
+          - { label: "*siebte*", text: "7th" }
+          - { label: "*achte*", text: "8th, with one *t*" }
+      - text: |
+          Before a noun the end changes, as with an [[adjektiv]]:
+        lines:
+          - { label: "*-e*", text: "after *der*, *die* and *das* in the [[nominativ]]: *die zweite Straße*" }
+          - {
+              label: "*-en*",
+              text: "after *am*, *im*, *zum* and the other [[dativ]] forms, after *den* and in the [[plural]]: *im dritten Stock*, *die ersten Tage*",
+            }
       - |
         In figures, a point follows the number: *der 3. Mai* is read *der dritte Mai*.
   fa:
     rule: |
       در فارسی به عدد «ـم» اضافه می‌کنیم: «چهار» می‌شود «چهارم» و «ده» می‌شود «دهم». در زبان آلمانی به عدد *-te* اضافه می‌شود: *vier* می‌شود *vierte* و *zehn* می‌شود *zehnte*. به این عددها [[ordinalzahl]] می‌گویند: *der erste Tag* (روز اول).
     points:
-      - |
-        تا ۱۹، *-te* به عدد اضافه می‌شود: *zweite*، *vierte*. از ۲۰ به بعد *-ste* اضافه می‌شود: *zwanzigste*، *einundzwanzigste*.
-      - |
-        چهار عدد شکل خودشان را دارند: *erste* (اول)، *dritte* (سوم)، *siebte* (هفتم) و *achte* (هشتم، با یک *t*). در فارسی هم «اول» از «یک» ساخته نشده است.
-      - |
-        پیش از اسم، آخر [[ordinalzahl]] مثل یک [[adjektiv]] عوض می‌شود. بعد از *der*، *die* و *das* در [[nominativ]]، آخرش *-e* است: *die zweite Straße* (خیابان دوم). بعد از *am*، *im*، *zum* و بقیهٔ شکل‌های [[dativ]]، بعد از *den* و در [[plural]]، آخرش *-en* است: *im dritten Stock* (در طبقهٔ سوم)، *die ersten Tage* (روزهای اول).
+      - text: |
+          به عدد *-te* یا *-ste* اضافه می‌شود:
+        lines:
+          - { label: "تا ۱۹", text: "*-te*: *zweite*، *vierte*" }
+          - { label: "از ۲۰ به بعد", text: "*-ste*: *zwanzigste*، *einundzwanzigste*" }
+      - text: |
+          در فارسی «اول» از «یک» ساخته نشده است. در زبان آلمانی هم چهار عدد شکل خودشان را دارند:
+        lines:
+          - { label: "*erste*", text: "اول" }
+          - { label: "*dritte*", text: "سوم" }
+          - { label: "*siebte*", text: "هفتم" }
+          - { label: "*achte*", text: "هشتم، با یک *t*" }
+      - text: |
+          پیش از اسم، آخر [[ordinalzahl]] مثل یک [[adjektiv]] عوض می‌شود:
+        lines:
+          - { label: "*-e*", text: "بعد از *der*، *die* و *das* در [[nominativ]]: *die zweite Straße* (خیابان دوم)" }
+          - {
+              label: "*-en*",
+              text: "بعد از *am*، *im*، *zum* و بقیهٔ شکل‌های [[dativ]]، بعد از *den* و در [[plural]]: *im dritten Stock* (در طبقهٔ سوم)، *die ersten Tage* (روزهای اول)",
+            }
       - |
         با رقم، بعد از عدد یک نقطه می‌آید: *der 3. Mai* را *der dritte Mai* می‌خوانند (سوم مه).
   de:

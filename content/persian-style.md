@@ -326,7 +326,8 @@ A Persian page runs right to left; German must stay left to right.
   with three words or more, or two words or more that end with `.` `!` `?`
   `…` or hold a comma, shows on a quiet tint, so its edges are clear:
   *Ich denke an die Reise.*, *…, ob das Wetter gut ist.*, *sich freuen auf*.
-  A word or a short term (*es gab*, *Partizip II*, *Ich denke*) stays plain.
+  A word or a short term (*es gab*, *Partizip II*, *Ich denke*) stays plain,
+  and the page keeps it whole on one line.
   So put a whole German sentence, with its end mark, in one pair of
   asterisks, and the Persian punctuation that follows it outside them
   (docs/design-direction.md, "Right to left").

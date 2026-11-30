@@ -62,9 +62,14 @@
      and its points are spaced apart, each with a small, quiet marker. */
   --lead-size: 18px;
   --lead-line-height: 1.55;
-  --point-gap: 10px;
+  --point-gap: 16px;
   --point-indent: 22px;
   --point-marker: var(--track);
+  /* The small tree of lines under a point: each line's tick sits level with the middle of its
+     first row (half a line down, in the line's own line height), and an arrow follows a label. */
+  --line-tick-inset: 0.5lh;
+  --line-tick-size: calc(var(--point-indent) * 0.6);
+  --line-arrow-gap: 0.3em;
 
   /*
    * The slots of a sentence pattern, one soft colour for each role. Never the
@@ -153,6 +158,11 @@ body {
   font-family: var(--font-latin);
 }
 
+/* A German word with a hyphen or a slash in it (*-en*, *er/sie/es*): it never breaks inside itself. */
+.de-word {
+  white-space: nowrap;
+}
+
 /* A half-space after German (src/app/German.tsx): the room between the German and the Persian after it. */
 .half-space {
   margin-inline-start: var(--half-space);
@@ -160,16 +170,32 @@ body {
 
 /*
  * In a Persian explanation, a German sentence or half sentence (src/language/german-sentence.ts)
- * is set off, so that one can see where it begins and ends. Broken across lines, each piece keeps
- * its tint, room and corners; it stays one left-to-right whole. A single word stays as it is.
+ * is set off, so that one can see where it begins and ends. It stays in one piece: on the rest of
+ * the row if it fits there, else whole on the next row, and a sentence longer than a row wraps
+ * inside its own box, left to right and top to bottom. A single word stays as it is.
  */
 :lang(fa) .de-sentence {
+  display: inline-block;
+  max-inline-size: 100%;
   border-radius: var(--german-sentence-radius);
   padding: var(--german-sentence-pad-block) var(--german-sentence-pad-inline);
   background: var(--german-sentence-bg);
   color: var(--text);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  line-height: normal;
+  white-space: normal;
+}
+
+/*
+ * In a Persian explanation, German shorter than a sentence (a word or a phrase such as *sie wohnt*)
+ * stays whole on one row: it is never split between the end of one row and the start of the next.
+ */
+:lang(fa) .de-phrase {
+  white-space: nowrap;
+}
+
+/* The marks right after a German sentence («.», «،») stay on its row: a row never starts with them. */
+:lang(fa) .de-sentence-and-marks {
+  white-space: nowrap;
 }
 
 h1 {
@@ -1089,7 +1115,10 @@ main.wrap {
   line-height: var(--lead-line-height);
 }
 
-/* The points of a rule, after its lead: one idea each, with clear space between them. */
+/*
+ * The points of a rule, after its lead: one idea each, with clear space between them, clearly more
+ * than between the lines of a point, so that a point and its lines read as one group.
+ */
 .rule-points {
   display: grid;
   gap: var(--point-gap);
@@ -1099,6 +1128,75 @@ main.wrap {
 
 .rule-points li::marker {
   color: var(--point-marker);
+}
+
+/*
+ * The lines under a point, drawn as a small tree in the markers' track
+ * colour: a thin vertical line along their start edge (the right in
+ * Persian), and a short tick from it into each line, halfway down the line's
+ * first row of text. Each line draws its own piece of the vertical line, so
+ * it grows with a line that wraps, and it stops at the tick of the last line
+ * (└, not ├). The lines sit close to each other and to their point, so
+ * that they read as part of it. In Persian, whose rows have more room
+ * (--line-height-explanation-fa), that room alone parts them.
+ */
+.rule-lines {
+  display: grid;
+  gap: calc(var(--point-gap) / 4);
+  margin: calc(var(--point-gap) / 4) 0 0;
+  padding: 0;
+  padding-inline-start: var(--point-indent);
+  list-style: none;
+}
+
+:lang(fa) .rule-lines {
+  gap: 0;
+  margin-block-start: 0;
+}
+
+.rule-lines > li {
+  position: relative;
+}
+
+.rule-lines > li::before,
+.rule-lines > li::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(-1 * var(--point-indent));
+  background: var(--track);
+}
+
+/* The tick. */
+.rule-lines > li::before {
+  inset-block-start: var(--line-tick-inset);
+  inline-size: var(--line-tick-size);
+  block-size: 1px;
+}
+
+/* The piece of the vertical line beside a line, down to the next line. */
+.rule-lines > li::after {
+  inset-block: 0 calc(-1 * var(--point-gap) / 4);
+  inline-size: 1px;
+}
+
+:lang(fa) .rule-lines > li::after {
+  inset-block-end: 0;
+}
+
+/* Beside the last line, only down to its tick. */
+.rule-lines > li:last-child::after {
+  inset-block-end: auto;
+  block-size: calc(var(--line-tick-inset) + 1px);
+}
+
+/* A line's label: a little bolder than its text, then an arrow on into it (mirrored in Persian). */
+.rule-line-label {
+  font-weight: 500;
+}
+
+.rule-line-arrow {
+  margin-inline-start: var(--line-arrow-gap);
+  color: var(--text-secondary);
 }
 
 /* The first mention of a term in the rule: a button that reads as the word it is. */
@@ -1529,8 +1627,9 @@ main.wrap {
   margin-block-start: 10px;
 }
 
-/* German quoted inside an explanation stands out a little. */
+/* German quoted inside an explanation stands out a little: in the main point, its points and their lines alike. */
 .rule .de,
+.rule-points .de:not(.term-explanation .de),
 .mistake p .de {
   font-weight: 500;
 }

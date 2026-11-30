@@ -15,28 +15,42 @@ title:
 explanations:
   en:
     rule: |
-      In the [[praesens]], a [[regelmaessig]] verb keeps its first part and changes its end to fit the [[subjekt]]: *ich wohne*, *du wohnst*, *er wohnt*. English does this only with he, she and it ("he lives"); German does it for every subject.
+      In the [[praesens]], a [[regelmaessig]] verb changes its end to fit the [[subjekt]]: *ich wohne*, *du wohnst*, *er wohnt*.
     points:
       - |
-        The part that stays is the [[stamm]]. To find it, take *-en* off the [[infinitiv]]: *wohnen* gives *wohn-*.
+        🔍 The first part stays: it is the [[stamm]]. To find it, take *-en* off the [[infinitiv]]: *wohnen* gives *wohn-*.
+      - text: '🔗 Then add the [[endung]] for the subject. English does this only with he, she and it ("he lives"); German does it with every subject:'
+        lines:
+          - label: "*ich*"
+            text: "*-e*"
+          - label: "*du*"
+            text: "*-st*"
+          - label: "*er/sie/es* and *ihr*"
+            text: "*-t*"
+          - label: "*wir*, *sie* (they) and *Sie* (polite you)"
+            text: "*-en*, so the verb looks just like the [[infinitiv]]: *wir wohnen*."
       - |
-        Then add the [[endung]] for the subject: *-e* for *ich*, *-st* for *du*, *-t* for *er/sie/es* and *ihr*, *-en* for *wir* and *sie/Sie*. With *wir*, *sie* (they) and *Sie* (polite you) the verb looks just like the [[infinitiv]]: *wir wohnen*.
-      - |
-        A name takes the ending of the word that could replace it. Anna is *sie*, so *Anna wohnt.* Anna and Tom together are *sie* (they), so *Anna und Tom wohnen.*
+        🏷️ A name takes the ending of the word that could replace it. Anna is *sie*, so *Anna wohnt.* Anna and Tom together are *sie* (they), so *Anna und Tom wohnen.*
       - |
         German has only one [[praesens]]: *ich wohne* means both "I live" and "I am living".
   fa:
     rule: |
-      در فارسی آخر فعل با [[subjekt]] عوض می‌شود: «می‌خوانم»، «می‌خوانی»، «می‌خواند». فعل [[regelmaessig]] در [[praesens]] هم همین‌طور است: *ich wohne*، *du wohnst*، *er wohnt*. بخش اول فعل ثابت می‌ماند و فقط آخرش عوض می‌شود.
+      در فارسی آخر فعل با [[subjekt]] عوض می‌شود: «می‌خوانم»، «می‌خوانی»، «می‌خواند». فعل [[regelmaessig]] در [[praesens]] هم همین‌طور است: *ich wohne*، *du wohnst*، *er wohnt*.
     points:
       - |
-        اسم بخش ثابت [[stamm]] است، مثل «خوان» در «می‌خوانم». برای پیدا کردنش، *-en* را از آخر [[infinitiv]] بردارید: *wohnen* می‌شود *wohn-*.
+        🔍 بخشی از فعل که ثابت می‌ماند [[stamm]] است، مثل «خوان» در «می‌خوانم». برای پیدا کردنش، *-en* را از آخر [[infinitiv]] بردارید: *wohnen* می‌شود *wohn-*.
+      - text: "🔗 بعد [[endung]] را به آن اضافه کنید. هر فاعل [[endung]] خودش را دارد:"
+        lines:
+          - label: "*ich*"
+            text: "*-e*"
+          - label: "*du*"
+            text: "*-st*"
+          - label: "*er/sie/es* (او) و *ihr* (شما، چند نفر)"
+            text: "*-t*"
+          - label: "*wir* (ما)، *sie* (آن‌ها) و *Sie* (شما، رسمی)"
+            text: "*-en*، درست مثل [[infinitiv]]: *wir wohnen*."
       - |
-        بعد [[endung]] را به آن اضافه کنید. هر فاعل [[endung]] خودش را دارد: *ich wohne*، *du wohnst*، *er wohnt*. همهٔ شکل‌ها در جدول آمده است.
-      - |
-        *-t* هم با *er/sie/es* (او) می‌آید و هم با *ihr* (شما، چند نفر). *-en* هم با *wir* (ما) می‌آید و هم با *sie* (آن‌ها) و *Sie* (شما، رسمی). این شکل درست مثل [[infinitiv]] است: *wir wohnen*.
-      - |
-        فاعل می‌تواند اسم یک آدم هم باشد. آنا مثل *sie* (او) است، پس فعل *-t* می‌گیرد: *Anna wohnt.* آنا و تام با هم مثل *sie* (آن‌ها) هستند، پس فعل *-en* می‌گیرد: *Anna und Tom wohnen.*
+        🏷️ فاعل می‌تواند اسم یک آدم هم باشد. آنا مثل *sie* (او) است، پس فعل *-t* می‌گیرد: *Anna wohnt.* آنا و تام با هم مثل *sie* (آن‌ها) هستند، پس فعل *-en* می‌گیرد: *Anna und Tom wohnen.*
   de:
     rule: >
       Im Präsens bleibt der Stamm von einem regelmäßigen Verb gleich. Jede

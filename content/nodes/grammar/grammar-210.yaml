@@ -19,10 +19,19 @@ explanations:
     points:
       - |
         For a light or a device, the words are *an* (on) and *aus* (off). For a door, a window or a shop, they are *auf* (open) and *zu* (closed).
-      - |
-        *Da sein* means to be here, and *weg sein* to be gone, for a person or a thing. *Dafür sein* and *dagegen sein* mean to be for or against something. *Was ist los?* asks what is wrong.
-      - |
-        With *haben* there are *dabeihaben* (to have with you) and *anhaben* (to be wearing): *Er hat eine Jacke an.*
+      - text: |
+          *Sein* goes with more short words like these:
+        lines:
+          - { label: "*da sein*", text: "to be here" }
+          - { label: "*weg sein*", text: "to be gone, for a person or a thing" }
+          - { label: "*dafür sein*", text: "to be for something" }
+          - { label: "*dagegen sein*", text: "to be against something" }
+          - { label: "*Was ist los?*", text: "What is wrong?" }
+      - text: |
+          With *haben* there are two:
+        lines:
+          - { label: "*dabeihaben*", text: "to have with you" }
+          - { label: "*anhaben*", text: "to be wearing: *Er hat eine Jacke an.*" }
       - |
         The verb stands where a verb always stands, and the short word goes to the very end, like the [[praefix]] of a [[trennbares-verb]]: *Hast du deinen Ausweis dabei?* Words such as *noch* come before it: *Das Licht ist noch an.*
   fa:
@@ -31,10 +40,19 @@ explanations:
     points:
       - |
         *an* (روشن) و *aus* (خاموش) برای چراغ و دستگاه است. *auf* (باز) و *zu* (بسته) برای در، پنجره و مغازه است.
-      - |
-        *da sein* یعنی این‌جا بودن و *weg sein* یعنی رفته بودن یا گم شدن، برای آدم یا چیز. *dafür sein* یعنی موافق بودن و *dagegen sein* یعنی مخالف بودن. با *Was ist los?* می‌پرسید چه شده است.
-      - |
-        با *haben* هم دو فعل ساخته می‌شود: *dabeihaben* (همراه داشتن) و *anhaben* (به تن داشتن). مثال: *Er hat eine Jacke an.* (کاپشن پوشیده است).
+      - text: |
+          *sein* با کلمه‌های کوتاه دیگری هم این‌طور می‌آید:
+        lines:
+          - { label: "*da sein*", text: "این‌جا بودن" }
+          - { label: "*weg sein*", text: "رفته بودن یا گم شدن، برای آدم یا چیز" }
+          - { label: "*dafür sein*", text: "موافق بودن" }
+          - { label: "*dagegen sein*", text: "مخالف بودن" }
+          - { label: "*Was ist los?*", text: "چه شده است؟" }
+      - text: |
+          با *haben* هم دو فعل ساخته می‌شود:
+        lines:
+          - { label: "*dabeihaben*", text: "همراه داشتن" }
+          - { label: "*anhaben*", text: "به تن داشتن: *Er hat eine Jacke an.* (کاپشن پوشیده است)" }
       - |
         فعل جای همیشگی خودش را دارد و کلمهٔ کوتاه به آخر جمله می‌رود، مثل [[praefix]] یک [[trennbares-verb]]: *Hast du deinen Ausweis dabei?* (کارت شناسایی‌ات همراهت است؟) در فارسی «روشن» کنار «است» می‌ماند، ولی در زبان آلمانی کلمه‌هایی مثل *noch* (هنوز) میان فعل و کلمهٔ کوتاه می‌آیند: *Das Licht ist noch an.*
   de:

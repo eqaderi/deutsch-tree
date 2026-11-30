@@ -47,8 +47,11 @@ import {
   officialMockExamsFileSchema,
   type PhrasesContent,
   type PracticeContent,
+  pointFileParts,
   type Question,
   type RichText,
+  type RulePoint,
+  type RulePointFile,
   type TaskText,
   WORD,
 } from '../content-model/index.ts'
@@ -626,7 +629,7 @@ function compileGrammarContent(file: NodeFile): GrammarContent {
   // The schema guarantees the rule in every language; its points are optional.
   const rule = (language: Language) => {
     const { rule, points } = explanations[language]
-    return { rule: markedText(rule ?? ''), ...(points && { points: points.map(markedText) }) }
+    return { rule: markedText(rule ?? ''), ...(points && { points: points.map(compileRulePoint) }) }
   }
   return {
     explanations: inEachLanguage(rule),
@@ -641,6 +644,19 @@ function compileGrammarContent(file: NodeFile): GrammarContent {
     mistakes: mistakes.map((mistake) => ({ ...mistake, why: markedTextIn(mistake.why), audio: spoken(mistake.right) })),
     questions: questions.map(compileQuestion),
     attemptSize: file.attemptSize,
+  }
+}
+
+/** A point as it was written, or its text with its lines, each line with its label if it has one. */
+function compileRulePoint(point: RulePointFile): RulePoint {
+  const { text, lines } = pointFileParts(point)
+  if (lines.length === 0) return markedText(text.text)
+  return {
+    text: markedText(text.text),
+    lines: lines.map(({ label, text }) => ({
+      ...(label && { label: markedText(label.text) }),
+      text: markedText(text.text),
+    })),
   }
 }
 

@@ -1,4 +1,4 @@
-import type { Glossary, RichText, TermPart } from './index.ts'
+import type { Glossary, RichText, RuleLine, RulePoint, TermPart } from './index.ts'
 
 /** What to make of each kind of part of rich text: plain text, German, or a marked term. */
 export interface PartCases<T> {
@@ -52,4 +52,15 @@ export function withTermNames(text: RichText, glossary: Glossary): RichText {
       term: (term) => term.text ?? glossary[term.term]?.name ?? [term.term],
     }),
   )
+}
+
+/** A point of a rule as its text and its lines, which a point without lines has none of. */
+export function pointParts(point: RulePoint): { text: RichText; lines: RuleLine[] } {
+  return Array.isArray(point) ? { text: point, lines: [] } : point
+}
+
+/** The texts of a point of a rule in reading order: its text, then the label and the text of each line. */
+export function textsOfPoint(point: RulePoint): RichText[] {
+  const { text, lines } = pointParts(point)
+  return [text, ...lines.flatMap((line) => (line.label ? [line.label, line.text] : [line.text]))]
 }

@@ -20,20 +20,48 @@ explanations:
     points:
       - |
         *Schon* (already) says that something has happened by now: *Hast du die Hausaufgaben schon gemacht?* The word *noch* (still) says that something goes on and has not stopped: *Die Kinder schlafen noch.*
-      - |
-        Every negative answer to *schon* has *noch*: *schon* becomes *noch nicht*, *schon einmal* or *schon mal* (ever) becomes *noch nie* (never so far), *schon etwas* becomes *noch nichts*, and *schon ein* becomes *noch kein*. It has not happened yet, but it may: *Hat Lena schon einen Job? – Nein, sie hat noch keinen.*
-      - |
-        Every negative answer to *noch* has *mehr*: *noch* becomes *nicht mehr*, *noch* with a noun becomes *kein … mehr*, and *noch etwas* becomes *nichts mehr*. It was so before, and it is over now: *Hast du noch Hunger? – Nein, ich habe keinen Hunger mehr.*
+      - text: "Every negative answer to *schon* has *noch*. It has not happened yet, but it may: *Hat Lena schon einen Job? – Nein, sie hat noch keinen.*"
+        lines:
+          - label: "*schon*"
+            text: "*noch nicht*"
+          - label: "*schon einmal* or *schon mal* (ever)"
+            text: "*noch nie* (never so far)"
+          - label: "*schon etwas*"
+            text: "*noch nichts*"
+          - label: "*schon ein*"
+            text: "*noch kein*"
+      - text: "Every negative answer to *noch* has *mehr*. It was so before, and it is over now: *Hast du noch Hunger? – Nein, ich habe keinen Hunger mehr.*"
+        lines:
+          - label: "*noch*"
+            text: "*nicht mehr*"
+          - label: "*noch* with a noun"
+            text: "*kein … mehr*"
+          - label: "*noch etwas*"
+            text: "*nichts mehr*"
   fa:
     rule: |
       در فارسی برای کاری که هنوز انجام نشده می‌گوییم «هنوز نه» و برای چیزی که تمام شده می‌گوییم «دیگر نه». در زبان آلمانی هم همین‌طور است: *Hast du schon gegessen? – Nein, noch nicht.* و *Arbeitest du noch hier? – Nein, nicht mehr.* در این جواب‌ها *noch* همان «هنوز» است و *mehr* همان «دیگر».
     points:
       - |
         *schon* (تا حالا) می‌گوید کاری تا این لحظه انجام شده است: *Hast du die Hausaufgaben schon gemacht?* (تکلیف‌هایت را انجام داده‌ای؟) کلمهٔ *noch* (هنوز) می‌گوید چیزی ادامه دارد و تمام نشده است: *Die Kinder schlafen noch.* (بچه‌ها هنوز خواب‌اند).
-      - |
-        جواب منفی *schon* همیشه *noch* دارد، مثل «هنوز» در فارسی: *schon* می‌شود *noch nicht*، *schon einmal* یا *schon mal* (تا حالا) می‌شود *noch nie* (تا حالا هیچ‌وقت)، *schon etwas* می‌شود *noch nichts*، و *schon ein* می‌شود *noch kein*. یعنی کار هنوز انجام نشده، ولی ممکن است انجام شود: *Hat Lena schon einen Job? – Nein, sie hat noch keinen.*
-      - |
-        جواب منفی *noch* همیشه *mehr* دارد، مثل «دیگر» در فارسی: *noch* می‌شود *nicht mehr*، *noch* همراه اسم می‌شود *kein … mehr*، و *noch etwas* می‌شود *nichts mehr*. یعنی قبلاً این‌طور بوده و حالا تمام شده است: *Hast du noch Hunger? – Nein, ich habe keinen Hunger mehr.*
+      - text: "جواب منفی *schon* همیشه *noch* دارد، مثل «هنوز» در فارسی. یعنی کار هنوز انجام نشده، ولی ممکن است انجام شود: *Hat Lena schon einen Job? – Nein, sie hat noch keinen.*"
+        lines:
+          - label: "*schon*"
+            text: "*noch nicht*"
+          - label: "*schon einmal* یا *schon mal* (تا حالا)"
+            text: "*noch nie* (تا حالا هیچ‌وقت)"
+          - label: "*schon etwas*"
+            text: "*noch nichts*"
+          - label: "*schon ein*"
+            text: "*noch kein*"
+      - text: "جواب منفی *noch* همیشه *mehr* دارد، مثل «دیگر» در فارسی. یعنی قبلاً این‌طور بوده و حالا تمام شده است: *Hast du noch Hunger? – Nein, ich habe keinen Hunger mehr.*"
+        lines:
+          - label: "*noch*"
+            text: "*nicht mehr*"
+          - label: "*noch* همراه اسم"
+            text: "*kein … mehr*"
+          - label: "*noch etwas*"
+            text: "*nichts mehr*"
   de:
     rule: >
       *Schon* sagt: Etwas ist bis jetzt passiert. *Hast du die Hausaufgaben

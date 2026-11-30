@@ -18,26 +18,46 @@ explanations:
     rule: |
       When you give directions in English, you say "through the park", "around the corner" or "as far as the lights". German has a [[praeposition|preposition]] for each: *durch den Park*, *um die Ecke*, *bis zur Ampel*. What is new is the [[kasus|case]] after it: some take the [[akkusativ]], others the [[dativ]].
     points:
-      - |
-        With the [[akkusativ]]: *durch* (through), *um* (around) and *gegen* (against, into): *durch den Park*, *um die Ecke*, *gegen einen Baum*. For a whole circle, *herum* is often added after the noun: *um den See herum*.
+      - text: "*Durch*, *um* and *gegen* take the [[akkusativ]]:"
+        lines:
+          - label: "*durch*"
+            text: "through: *durch den Park*"
+          - label: "*um*"
+            text: "around: *um die Ecke*; for a whole circle, *herum* is often added after the noun: *um den See herum*"
+          - label: "*gegen*"
+            text: "against, into: *gegen einen Baum*"
       - |
         *Entlang* (along) usually comes after the noun, with the [[akkusativ]]: *die Straße entlang*. English says "along the street", with the word first.
+      - text: "*An … vorbei* and *bis zu* take the [[dativ]]:"
+        lines:
+          - label: "*an … vorbei*"
+            text: "past, with the noun between the two parts: *am Rathaus vorbei*"
+          - label: "*bis zu*"
+            text: "as far as: *bis zur Ampel*"
       - |
-        With the [[dativ]]: *an … vorbei* (past) and *bis zu* (as far as): *am Rathaus vorbei*, *bis zur Ampel*. In *an … vorbei* the noun goes between the two parts.
-      - |
-        *Gegenüber* (opposite) says where something is, also with the [[dativ]]: *gegenüber dem Bahnhof*. After a pronoun it comes last: *mir gegenüber*.
+        📍 *Gegenüber* (opposite) says where something is, also with the [[dativ]]: *gegenüber dem Bahnhof*. After a pronoun it comes last: *mir gegenüber*.
   fa:
     rule: |
       وقتی نشانی می‌دهیم، در فارسی می‌گوییم «از وسط پارک بروید» یا «تا چراغ راهنمایی بروید». در زبان آلمانی هم برای هر کدام یک [[praeposition]] هست: *durch den Park*، *bis zur Ampel*. آنچه تازه است [[kasus]] بعد از آن است: بعضی با [[akkusativ]] می‌آیند و بعضی با [[dativ]].
     points:
-      - |
-        با [[akkusativ]]: *durch* (از وسط)، *um* (دور) و *gegen* (به، وقتی چیزی به چیز دیگری می‌خورد): *durch den Park*، *um die Ecke*، *gegen einen Baum*. برای یک دور کامل، اغلب *herum* هم بعد از اسم می‌آید: *um den See herum* (دور دریاچه).
+      - text: "*durch*، *um* و *gegen* با [[akkusativ]] می‌آیند:"
+        lines:
+          - label: "*durch*"
+            text: "از وسط: *durch den Park*"
+          - label: "*um*"
+            text: "دور: *um die Ecke*؛ برای یک دور کامل، اغلب *herum* هم بعد از اسم می‌آید: *um den See herum* (دور دریاچه)"
+          - label: "*gegen*"
+            text: "به، وقتی چیزی به چیز دیگری می‌خورد: *gegen einen Baum*"
       - |
         *entlang* (در طول) معمولاً بعد از اسم می‌آید و اسم در [[akkusativ]] است: *die Straße entlang* (در طول خیابان). در فارسی «در طول» پیش از اسم می‌آید، ولی *entlang* بعد از آن.
+      - text: "*an … vorbei* و *bis zu* با [[dativ]] می‌آیند:"
+        lines:
+          - label: "*an … vorbei*"
+            text: "از کنار … رد شدن؛ مثل فارسی دو تکه است و اسم وسط آن می‌آید: *am Rathaus vorbei*"
+          - label: "*bis zu*"
+            text: "تا: *bis zur Ampel*"
       - |
-        با [[dativ]]: *an … vorbei* (از کنار … رد شدن) و *bis zu* (تا): *am Rathaus vorbei*، *bis zur Ampel*. *an … vorbei* مثل «از کنار … رد شدن» دو تکه است و اسم وسط آن می‌آید.
-      - |
-        *gegenüber* (روبه‌روی) می‌گوید چیزی کجاست و آن هم با [[dativ]] می‌آید: *gegenüber dem Bahnhof*. با یک ضمیر، *gegenüber* بعد از ضمیر می‌آید: *mir gegenüber* (روبه‌روی من).
+        📍 *gegenüber* (روبه‌روی) می‌گوید چیزی کجاست و آن هم با [[dativ]] می‌آید: *gegenüber dem Bahnhof*. با یک ضمیر، *gegenüber* بعد از ضمیر می‌آید: *mir gegenüber* (روبه‌روی من).
   de:
     rule: >
       Diese Präpositionen beschreiben einen Weg, zum Beispiel bei einer

@@ -78,7 +78,8 @@ test('the points of a Persian rule have more line height than English', async ({
   const rule = page.getByRole('region', { name: 'قاعده' })
   expect(await lineHeightOf(rule.getByText('هر اسم آزمایشی صورت جمع خودش را دارد.'))).toBeGreaterThan(1.55)
   const persianPoints = rule.getByRole('listitem')
-  await expect(persianPoints).toHaveCount(2)
+  // Three points, and the three lines under the last one.
+  await expect(persianPoints).toHaveCount(6)
   for (const point of await persianPoints.all()) {
     expect(await lineHeightOf(point)).toBeGreaterThan(1.55)
   }

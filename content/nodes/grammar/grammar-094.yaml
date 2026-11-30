@@ -17,8 +17,11 @@ explanations:
     rule: |
       English says "one" so as not to repeat a noun, and German says *einer*: *Ich brauche einen Stift. Hast du einen?* (Do you have one?) For "none" German says *keiner*: *Nein, ich habe keinen.*
     points:
-      - |
-        Its ending is the last letter of the [[artikel]] of the noun it stands for. Instead of *ein Stift* (*der*) you say *einer*, instead of *eine Tasche* (*die*) *eine*, and instead of *ein Messer* (*das*) *eins* or *eines*. *Keiner*, *keine* and *keins* work the same way.
+      - text: "*Einer* and *keiner* end in the last letter of the [[artikel]] of the noun they stand for:"
+        lines:
+          - { label: "*ein Stift* (*der*)", text: "*einer*, *keiner*" }
+          - { label: "*eine Tasche* (*die*)", text: "*eine*, *keine*" }
+          - { label: "*ein Messer* (*das*)", text: "*eins* or *eines*, *keins*" }
       - |
         In the [[akkusativ]] only *einer* changes, to *einen*, as *der* becomes *den*: *Hast du einen?*
       - |
@@ -27,8 +30,11 @@ explanations:
     rule: |
       در فارسی برای این‌که اسم تکرار نشود، «یکی» می‌گوییم: «خودکار لازم دارم، تو یکی داری؟» در زبان آلمانی *einer* همین کار را می‌کند: *Ich brauche einen Stift. Hast du einen?* جواب منفی با *keiner* است: *Nein, ich habe keinen.* (نه، ندارم)
     points:
-      - |
-        آخر این کلمه همان حرف آخر [[artikel]] اسمی است که جایش آمده. به‌جای *ein Stift* (با *der*) می‌گویید *einer*، به‌جای *eine Tasche* (با *die*) می‌گویید *eine* و به‌جای *ein Messer* (با *das*) می‌گویید *eins* یا *eines*. با *keiner*، *keine* و *keins* هم همین‌طور است.
+      - text: "آخر *einer* و *keiner* همان حرف آخر [[artikel]] اسمی است که جایش آمده:"
+        lines:
+          - { label: "*ein Stift* (با *der*)", text: "*einer*، *keiner*" }
+          - { label: "*eine Tasche* (با *die*)", text: "*eine*، *keine*" }
+          - { label: "*ein Messer* (با *das*)", text: "*eins* یا *eines*، *keins*" }
       - |
         در [[akkusativ]] فقط *einer* عوض می‌شود و *einen* می‌شود، همان‌طور که *der* می‌شود *den*: *Hast du einen?* (تو یکی داری؟)
       - |

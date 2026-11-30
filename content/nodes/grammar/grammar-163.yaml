@@ -23,8 +23,14 @@ explanations:
         The *ob* clause is a [[nebensatz]]: the [[subjekt]] comes after *ob*, and the [[konjugiertes-verb]] goes last: *Ich weiß nicht, ob der Supermarkt heute offen ist.*
       - |
         *Ob* often follows *Weißt du, …?*, *Ich weiß nicht, …*, *Können Sie mir sagen, …?* and *fragen*.
-      - |
-        Keep *ob*, *dass* and *wenn* apart. *Ob* leaves the answer open, *dass* states a fact (*Ich weiß, dass Ali kommt.*), and *wenn* gives a condition or a time. So the "if" in "I don't know if he's coming" is *ob*, never *wenn*.
+      - text: "Keep *ob*, *dass* and *wenn* apart:"
+        lines:
+          - label: "*ob*"
+            text: 'leaves the answer open, so the "if" in "I don''t know if he''s coming" is *ob*, never *wenn*'
+          - label: "*dass*"
+            text: "states a fact: *Ich weiß, dass Ali kommt.*"
+          - label: "*wenn*"
+            text: "gives a condition or a time"
   fa:
     rule: |
       در فارسی سؤالی را که جوابش بله یا نه است با «… یا نه» داخل جملهٔ دیگری می‌گذاریم: «می‌دانی علی هنوز می‌آید یا نه». در زبان آلمانی برای این کار *ob* (آیا) می‌آید: *Kommt Ali noch?* می‌شود *Weißt du, ob Ali noch kommt?*
@@ -35,8 +41,14 @@ explanations:
         جملهٔ *ob* یک [[nebensatz]] است. پس بعد از *ob* اول [[subjekt]] می‌آید و [[konjugiertes-verb]] آخر از همه: *Ich weiß nicht, ob der Supermarkt heute offen ist.*
       - |
         *ob* بیشتر بعد از *Weißt du, …?*، *Ich weiß nicht, …*، *Können Sie mir sagen, …?* و *fragen* (پرسیدن) می‌آید.
-      - |
-        *ob*، *dass* و *wenn* را از هم جدا کنید. *ob* جواب را باز می‌گذارد (بله یا نه)، *dass* چیزی معلوم را می‌گوید و *wenn* شرط یا زمان را. پس «نمی‌دانم می‌آید یا نه» در زبان آلمانی همیشه با *ob* است: *Ich weiß nicht, ob er heute kommt.*
+      - text: "*ob*، *dass* و *wenn* را از هم جدا کنید:"
+        lines:
+          - label: "*ob*"
+            text: "جواب را باز می‌گذارد (بله یا نه)، پس «نمی‌دانم می‌آید یا نه» در زبان آلمانی همیشه با *ob* است: *Ich weiß nicht, ob er heute kommt.*"
+          - label: "*dass*"
+            text: "چیزی معلوم را می‌گوید"
+          - label: "*wenn*"
+            text: "شرط یا زمان را می‌گوید"
   de:
     rule: >
       Eine Ja/Nein-Frage hat kein Fragewort. In einem anderen Satz steht dann

@@ -15,30 +15,46 @@ title:
 explanations:
   en:
     rule: |
-      English leaves out "you" when it asks someone to do something: "Go home!" German does the same in the [[imperativ]] with *du* and *ihr*. For *du*, take the *du* form and drop *du* and *-st*: *du gehst* becomes *Geh!*
+      English leaves out "you" when it asks someone to do something: "Go home!" German does the same in the [[imperativ]] with *du* and *ihr*.
     points:
-      - |
-        A verb that changes *e* to *i* or *ie* with *du* keeps the change: *du nimmst*, *Nimm!*; *du liest*, *Lies!* A verb that changes *a* to *ä* goes back to *a*: *du fährst*, *Fahr!*
+      - text: "Take the verb's form with *du* or *ihr*:"
+        lines:
+          - label: "🤝 *du*"
+            text: "drop *du* and *-st*: *du gehst* becomes *Geh!*"
+          - label: "👥 *ihr*"
+            text: "drop only *ihr*: *ihr kommt* becomes *Kommt!*"
+      - text: "🔄 If the verb changes a vowel with *du*:"
+        lines:
+          - label: "*e* to *i* or *ie*"
+            text: "the change stays: *du nimmst*, *Nimm!*; *du liest*, *Lies!*"
+          - label: "*a* to *ä*"
+            text: "it goes back to *a*: *du fährst*, *Fahr!*"
       - |
         If the [[stamm]] ends in *-t* or *-d*, add *-e*: *warten*, *Warte!*
       - |
         A [[trennbares-verb]] sends its [[praefix]] to the end, as always: *Mach das Fenster zu!*
       - |
-        For *ihr*, take the *ihr* form and drop only *ihr*: *ihr kommt* becomes *Kommt!*
-      - |
         *Sein* and *haben* have their own forms: *Sei!* and *Seid!*, *Hab!* and *Habt!*
   fa:
     rule: |
-      در فارسی وقتی از کسی چیزی می‌خواهیم، «تو» را نمی‌گوییم: «به خانه برو». در [[imperativ]] آلمانی هم *du* و *ihr* گفته نمی‌شوند. برای *du*، شکل *du* فعل را بردارید و *du* و *-st* را از آن حذف کنید: *du gehst* می‌شود *Geh!*
+      در فارسی وقتی از کسی چیزی می‌خواهیم، «تو» را نمی‌گوییم: «به خانه برو». در [[imperativ]] آلمانی هم *du* و *ihr* گفته نمی‌شوند.
     points:
-      - |
-        در فعل‌هایی که با *du* حرف *e* را به *i* یا *ie* عوض می‌کنند، این تغییر می‌ماند: *du nimmst*، *Nimm!* و *du liest*، *Lies!* در فعل‌هایی که *a* را به *ä* عوض می‌کنند، *a* برمی‌گردد: *du fährst*، *Fahr!*
+      - text: "در فارسی برای یک نفر «برو» می‌گوییم و برای چند نفر «بروید». در زبان آلمانی، شکل *du* یا *ihr* فعل را بردارید:"
+        lines:
+          - label: "🤝 *du*"
+            text: "*du* و *-st* را حذف کنید: *du gehst* می‌شود *Geh!*"
+          - label: "👥 *ihr*"
+            text: "فقط *ihr* را حذف کنید: *ihr kommt* می‌شود *Kommt!*"
+      - text: "🔄 اگر فعل با *du* حرفی را عوض کند:"
+        lines:
+          - label: "*e* به *i* یا *ie*"
+            text: "این تغییر می‌ماند: *du nimmst*، *Nimm!* و *du liest*، *Lies!*"
+          - label: "*a* به *ä*"
+            text: "*a* برمی‌گردد: *du fährst*، *Fahr!*"
       - |
         اگر [[stamm]] به *-t* یا *-d* تمام شود، *-e* اضافه می‌شود: *warten*، *Warte!*
       - |
         در [[trennbares-verb]]، [[praefix]] مثل همیشه به آخر جمله می‌رود: *Mach das Fenster zu!* (پنجره را ببند).
-      - |
-        برای *ihr*، شکل *ihr* فعل را بردارید و فقط *ihr* را حذف کنید: *ihr kommt* می‌شود *Kommt!* در فارسی هم برای چند نفر شکل دیگری داریم: «بروید».
       - |
         *sein* و *haben* شکل خودشان را دارند: *Sei!* و *Seid!*، *Hab!* و *Habt!*
   de:
