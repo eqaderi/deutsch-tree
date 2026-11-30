@@ -11,9 +11,9 @@
 import {
   type Language,
   type NodeFile,
-  type PointFileLine,
   pointFileParts,
   type RulePointFile,
+  textsOfPointFile,
 } from '../content-model/index.ts'
 
 /** One text that explains, and its place: the field, and the question or practice item it belongs to. */
@@ -59,11 +59,12 @@ export function explanationTextsOf(node: NodeFile, language: Language): Explaini
   return Object.entries(node.explanations?.[language] ?? {}).flatMap(([name, value]) =>
     typeof value === 'string'
       ? [{ where: `explanations.${language}.${name}`, text: value }]
-      : value.flatMap((point: RulePointFile, index) => {
-          const where = `explanations.${language}.${name}[${index}]`
-          const { text, lines } = pointFileParts(point)
-          return [{ where: `${where}${text.at}`, text: text.text }, ...lineTextsOf(lines, where)]
-        }),
+      : value.flatMap((point: RulePointFile, index) =>
+          textsOfPointFile(point).map(({ at, text }) => ({
+            where: `explanations.${language}.${name}[${index}]${at}`,
+            text,
+          })),
+        ),
   )
 }
 
@@ -78,12 +79,5 @@ export function linesOf(node: NodeFile, language: Language): ExplainingText[] {
       where: `explanations.${language}.points[${index}]${at}`,
       text: label ? `${label.text} ${text.text}` : text.text,
     })),
-  )
-}
-
-/** The label and the text of each line under a point, apart, as texts that explain. */
-function lineTextsOf(lines: PointFileLine[], where: string): ExplainingText[] {
-  return lines.flatMap(({ label, text }) =>
-    [...(label ? [label] : []), text].map(({ at, text }) => ({ where: `${where}${at}`, text })),
   )
 }

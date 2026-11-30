@@ -1374,6 +1374,12 @@ export function pointFileParts(point: RulePointFile): { text: PointFileText; lin
   }
 }
 
+/** The texts of a point in a node file in reading order: its text, then the label and the text of each line. */
+export function textsOfPointFile(point: RulePointFile): PointFileText[] {
+  const { text, lines } = pointFileParts(point)
+  return [text, ...lines.flatMap(({ label, text }) => (label ? [label, text] : [text]))]
+}
+
 /**
  * The question types in which the learner produces the form: types it, or
  * builds the sentence from its pieces. A recognise-only node must not use
