@@ -25,6 +25,7 @@ machine `pnpm exec playwright install chromium` for the browser tests.
 | `pnpm audio:generate --voices <folder>` | Says every German example and word of the published nodes with Piper, in both voices a learner may choose, and stores it as `content/audio/<key>.mp3`. Says only what is new or changed. Needs Piper and ffmpeg on this computer; nothing else does. See "Audio" below. |
 | `pnpm pack:build` | Builds a book the learner owns into one zip, `private/<id>.zip`; `--folder <pack folder>` zips a pack that is already built. Options and format: [docs/private-packs.md](docs/private-packs.md). |
 | `pnpm share` | Builds the site and writes the folder that runs the app at home, with the packs and the start files (default `share/`, `--out <folder>`). See [Running the app at home](#running-the-app-at-home). |
+| `pnpm icons` | Draws the app's PNG icons in `public/icons/` from its one SVG source, `public/icons/icon.svg`, with the browser tests' Chromium. Run it after changing the SVG and commit the PNGs. See [The installable app](#the-installable-app). |
 | `pnpm dev` | Dev server on the real content. Content files reload on save. |
 | `pnpm build` | Compiles the content and builds the site into `dist/`. Fails on any content error. |
 
@@ -65,6 +66,9 @@ ending, because the pipeline runs directly in Node.
 | `src/pack-builder/` | A learner's own exam book in, a private pack out, as a book zip (`book-zip.ts`, `zip.ts`). `cli.ts` is the command; `vite-plugin.ts` keeps packs out of the site build. The pack format's schema is `src/content-model/pack.ts`. |
 | `tests/pack-builder/` | Seam 4: build a pack from a synthetic book (`fixture.ts`) and assert on the pack. |
 | `src/pack-loader/` | Finds the private packs in the browser (`private/packs.json`, then each `pack.json`) and hands them to the private exam view (`#/packs`, `src/app/PacksPage.tsx` and `PackExamPage.tsx`). How detection works and what a start file must serve: [docs/private-packs.md](docs/private-packs.md), "Finding packs in the app". |
+| `public/` | Files the build copies into the site as they are: the web app manifest (`manifest.webmanifest`) and the icons (`icons/`). See [The installable app](#the-installable-app). |
+| `src/app-install/` | What makes the site an installable app that is not a file of the site: `icons-cli.ts` is `pnpm icons`. |
+| `tests/built-site/` | Seam 5: the site built with the project's Vite config from the fixture content (`buildSite` in `built-site.ts`), and assertions on its files: the manifest, the icons, the tags of the page. |
 | `src/start-files/` | The folder that runs the app at home: `index.ts` copies the built site and the packs and adds the templates in `folder/` (the two start files, their servers in `folder/server/`, the learner's instructions in English, Persian and German). `cli.ts` is `pnpm share`. |
 | `tests/start-files/` | The two servers run on a temporary folder (`server.ts` starts them as the start files do), and the folder that `pnpm share` writes. The browser journey `tests/browser/start-files.spec.ts` runs the app from that folder with the Mac start file. |
 
@@ -645,6 +649,31 @@ each computer the way it will travel (AirDrop, download or USB stick). Then:
 
 If a step fails on one system, the fallback in issue #4 (a build opened from the file system)
 still stands; record what happened on issue #32.
+
+## The installable app
+
+The site installs as **Deutsch Tree**: Share, then Add to Home Screen in Safari on an iPhone or
+iPad; Install in Chrome on Android and on a laptop. It opens full screen on the tree.
+
+- `public/manifest.webmanifest` is the web app manifest, copied into the site as it is. Its start
+  and scope are `./`, so the same file works under `/deutsch-tree/` on GitHub Pages and from any
+  folder. Its colours are the page background token `--bg` of `src/app/styles.css`; a test fails
+  when they differ.
+- `index.html` links it and has the tags iOS reads (capable, title, status bar) and the Apple
+  touch icon. Addresses of files in `public/` are written from the root (`/icons/...`); Vite makes
+  them relative because the site's base is `./`.
+- The icon is one SVG, `public/icons/icon.svg`, also the page's favicon: a tree whose crown is three
+  bands of muted black, red and gold on the page background. The whole tree stays inside the
+  central circle of 80% that a maskable icon keeps. `pnpm icons` draws the PNGs from it: 192 and
+  512 with rounded corners, a maskable 512 and the Apple touch icon at 180, both filling their
+  square. The PNGs are committed; the build does not draw them.
+- `tests/built-site/installable-app.test.ts` checks the built site: the manifest's fields, that
+  every icon it names exists at its size, and the page's tags.
+
+**Manual check.** On the published site: in laptop Chrome, the install icon shows in the address
+bar and DevTools, Application, Manifest lists no errors; installing opens a window with the icon
+and the name. On an iPhone, Safari, Share, Add to Home Screen shows "Deutsch Tree" with the tree,
+and the app opens full screen. On Android, Chrome's Install does the same.
 
 ## Deploying
 
