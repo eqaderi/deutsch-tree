@@ -87,6 +87,17 @@
       ولی در زبان آلمانی جمع شکل‌های مختلفی دارد و باید آن را با هر اسم یاد
       گرفت.
 
+- id: singular
+  name:
+    en: singular
+    fa: مفرد
+  explanation:
+    en: >-
+      The form of a noun for one: *der Tisch* (the table). It is the form the
+      dictionary gives first.
+    fa: >-
+      شکل اسم برای یکی: *der Tisch* (میز). دیکشنری اول همین شکل را می‌آورد.
+
 # --- The cases ---------------------------------------------------------------
 
 - id: kasus
@@ -661,24 +672,6 @@
       از اسم جنس آن را نشان می‌دهد: *der Tisch* (میز)، *die Lampe* (چراغ)،
       *das Buch* (کتاب). اسم‌های فارسی جنس ندارند.
 
-- id: artikel
-  name:
-    en: article
-    fa: "*Artikel*"
-  equivalent:
-    fa: حرف تعریف
-  explanation:
-    en: >-
-      The short word before a noun: *der*, *die* and *das* (the), or *ein*
-      and *eine* (a). In German it also shows whether the noun is masculine,
-      feminine or neuter: *der Tisch*, *die Lampe*, *das Buch*.
-    fa: >-
-      کلمهٔ کوتاهی که پیش از اسم می‌آید: *der*، *die* و *das*، یا *ein* و
-      *eine* (یک). این کلمه نشان می‌دهد اسم *maskulin* (مذکر)، *feminin*
-      (مؤنث) یا *neutral* (خنثی) است: *der Tisch*، *die Lampe*، *das Buch*.
-      فارسی کلمه‌ای مثل *der* ندارد؛ نزدیک‌ترین چیز به *ein* «یک» یا «ـی»
-      است.
-
 - id: bestimmter-artikel
   name:
     en: definite article
@@ -739,33 +732,6 @@
       kein Auto.* (ماشین ندارم). جای *ein* را می‌گیرد، یا جایی می‌آید که اسم
       *Artikel* (حرف تعریف) ندارد. در فارسی به‌جای آن فعل منفی می‌شود:
       «ندارم».
-
-- id: singular
-  name:
-    en: singular
-    fa: مفرد
-  explanation:
-    en: >-
-      The form of a noun for one: *der Tisch* (the table). It is the form the
-      dictionary gives first.
-    fa: >-
-      شکل اسم برای یکی: *der Tisch* (میز). دیکشنری اول همین شکل را می‌آورد.
-
-- id: plural
-  name:
-    en: plural
-    fa: جمع
-  explanation:
-    en: >-
-      The form of a noun for more than one: *die Tische* (the tables). German
-      has several endings for it, not one "-s" as in English, and some nouns
-      also take two dots on a letter: *der Apfel*, *die Äpfel* (the apples).
-      In the plural every noun takes *die*.
-    fa: >-
-      شکل اسم برای بیش از یکی: *die Tische* (میزها). فارسی برای جمع بیشتر
-      «ها» دارد، ولی زبان آلمانی چند پایانهٔ جمع دارد و گاهی دو نقطه هم روی
-      یک حرف می‌آید: *der Apfel*، *die Äpfel* (سیب، سیب‌ها). در جمع همهٔ
-      اسم‌ها *die* می‌گیرند.
 
 # --- Sentences ----------------------------------------------------------------
 
