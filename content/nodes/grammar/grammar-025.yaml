@@ -16,35 +16,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      The *Futur I* is a form of *werden* in position 2 and the infinitive at
-      the end: *Ich werde dich anrufen.* It is used for a prediction (*Morgen
-      wird es regnen.*), for a promise or a firm plan (*Ich werde dich
-      bestimmt besuchen.*) and, with *wohl*, *wahrscheinlich* or *sicher*,
-      for a guess about now (*Er wird wohl noch im Büro sein.*). The forms of
-      *werden* are *ich werde*, *du wirst*, *er* / *sie* / *es wird*, *wir
-      werden*, *ihr werdet*, *sie* / *Sie werden*. In a subordinate clause
-      *werden* goes to the very end, after the infinitive: *…, dass er
-      pünktlich kommen wird.* For plans, speech mostly uses the *Präsens*
-      with a time word (*Morgen fahre ich nach Hamburg.*); the *Futur I* is
-      more formal and the choice for promises, predictions and guesses. Only
-      *werden* with an infinitive is the *Futur I*: with an adjective or a
-      noun it means "become" (*Er wird Arzt.*).
+    rule: |
+      English talks about the future with "will" and a second verb: "I will definitely visit you". The [[futur-1]] works the same way, with a form of *werden* and an [[infinitiv]]: *Ich werde dich bestimmt besuchen.*
+    points:
+      - |
+        *Werden* changes with the subject and stands in [[position-2]]: *ich werde*, *du wirst*, *er wird*. The [[infinitiv]] goes to the end, and the two make a [[satzklammer]]: *Ich werde dich morgen anrufen.* English keeps them together: "I will call you tomorrow".
+      - |
+        In a [[nebensatz]], *werden* goes to the very end, after the [[infinitiv]]: *…, dass er pünktlich kommen wird.*
+      - |
+        The [[futur-1]] is used mostly for promises and predictions: *Morgen wird es regnen.* For an ordinary plan, speech mostly uses the [[praesens]] with a time word such as *morgen*: *Morgen fahre ich nach Hamburg.* English does the same: "I'm going to Hamburg tomorrow".
+      - |
+        With *wohl*, *wahrscheinlich* or *sicher*, the [[futur-1]] is not about the future but a guess about now: *Er wird wohl noch im Büro sein.* English can do this too: "He'll still be at the office".
   fa:
-    rule: >
-      زمان آینده (*Futur I*) از صورت صرف‌شدهٔ *werden* در جایگاه دوم و مصدر
-      در پایان جمله ساخته می‌شود: *Ich werde dich anrufen.* این زمان برای
-      پیش‌بینی (*Morgen wird es regnen.*)، برای قول یا تصمیم قطعی (*Ich werde
-      dich bestimmt besuchen.*) و همراه با *wohl*، *wahrscheinlich* یا
-      *sicher* برای حدس دربارهٔ اکنون به کار می‌رود (*Er wird wohl noch im
-      Büro sein.*). صورت‌های *werden* این‌هاست: *ich werde*، *du wirst*،
-      *er/sie/es wird*، *wir werden*، *ihr werdet*، *sie/Sie werden*. در
-      جملهٔ پیرو، *werden* پس از مصدر به پایان جمله می‌رود: *…, dass er
-      pünktlich kommen wird.* در گفتار، برای برنامه‌ها بیشتر زمان حال
-      (*Präsens*) همراه با قید زمان به کار می‌رود (*Morgen fahre ich nach
-      Hamburg.*)؛ زمان آینده رسمی‌تر است و برای قول، پیش‌بینی و حدس انتخاب
-      می‌شود. فقط *werden* همراه با مصدر زمان آینده است؛ *werden* همراه با
-      صفت یا اسم یعنی «شدن» (*Er wird Arzt.*).
+    rule: |
+      در فارسی برای آینده می‌گوییم «حتماً به دیدنت خواهم آمد». [[futur-1]] هم همین‌طور ساخته می‌شود: با شکلی از *werden*، مثل «خواهم»، و یک [[infinitiv]]: *Ich werde dich bestimmt besuchen.*
+    points:
+      - |
+        شکل *werden* با فاعل جور می‌شود و در [[position-2]] می‌آید: *ich werde*، *du wirst*، *er wird*. [[infinitiv]] به آخر جمله می‌رود و این دو با هم [[satzklammer]] را می‌سازند: *Ich werde dich morgen anrufen.* در فارسی «خواهم» و فعل دوم کنار هم می‌مانند: «فردا به تو زنگ خواهم زد».
+      - |
+        در [[nebensatz]]، *werden* بعد از [[infinitiv]] به آخر جمله می‌رود: *…, dass er pünktlich kommen wird.*
+      - |
+        [[futur-1]] بیشتر برای قول و پیش‌بینی به کار می‌رود: *Morgen wird es regnen.* (فردا باران خواهد بارید). برای برنامه‌های عادی، در حرف زدن بیشتر [[praesens]] با یک کلمهٔ زمان مثل *morgen* (فردا) می‌آید: *Morgen fahre ich nach Hamburg.* فارسی هم همین کار را می‌کند: «فردا به هامبورگ می‌روم».
+      - |
+        با *wohl*، *wahrscheinlich* یا *sicher*، [[futur-1]] دربارهٔ آینده نیست، بلکه حدسی دربارهٔ حالا است: *Er wird wohl noch im Büro sein.* در فارسی این را بدون «خواهد» می‌گوییم: «لابد هنوز در دفتر است».
   de:
     rule: >
       Das Futur I bildet man mit einer Form von *werden* auf Position 2 und
@@ -62,6 +56,30 @@ explanations:
       Mit einem Adjektiv oder Nomen heißt *werden* etwas anderes: *Er wird
       Arzt.*
 
+patterns:
+  - slots:
+      - de: Ich
+        role: subject
+      - de: werde
+        role: verb
+      - de: dich
+        role: object
+      - de: morgen
+        role: other
+      - de: anrufen
+        role: verb-end
+  - slots:
+      - de: dass
+        role: other
+      - de: er
+        role: subject
+      - de: pünktlich
+        role: other
+      - de: kommen
+        role: verb-end
+      - de: wird
+        role: verb-end
+
 diagrams:
   - caption:
       en: >
@@ -71,9 +89,10 @@ diagrams:
         clause both are at the end, *werden* last.
       fa: >
         *Ich werde dich morgen anrufen.* و *…, dass er morgen kommen wird.*
-        در جملهٔ پایه *werden* (رنگی) در جایگاه دوم و مصدر (رنگی) در پایان
-        جمله است: قاب جمله (*Satzklammer*). در جملهٔ پیرو هر دو در پایان
-        می‌آیند و *werden* در آخر.
+        در *Hauptsatz* (جملهٔ پایه)، *werden* در جایگاه دوم است و
+        *Infinitiv* (مصدر) آخر جمله؛ هر دو رنگی‌اند. این دو با هم
+        *Satzklammer* (قاب جمله) را می‌سازند. در *Nebensatz* (جملهٔ پیرو) هر
+        دو آخر جمله می‌آیند و *werden* آخر از همه.
       de: >
         *Ich werde dich morgen anrufen.* und *…, dass er morgen kommen
         wird.* Im Hauptsatz steht *werden* (farbig) auf Position 2 und der
@@ -81,7 +100,7 @@ diagrams:
         am Ende, *werden* ganz zuletzt.
     labels:
       second: { en: position 2, fa: جایگاه دوم, de: Position 2 }
-      end: { en: the end, fa: پایان جمله, de: Ende }
+      end: { en: the end, fa: آخر جمله, de: Ende }
     svg: |
       <svg viewBox="0 0 320 180">
         <!-- Ich werde dich morgen anrufen. -->
@@ -155,26 +174,26 @@ mistakes:
   - wrong: Morgen wird es regnet.
     right: Morgen wird es regnen.
     why:
-      en: "After *werden* the verb stays in the infinitive: *regnen*."
-      fa: "پس از *werden* فعل به صورت مصدر می‌آید: *regnen*."
+      en: "With *werden* the second verb stays an [[infinitiv]]: *Morgen wird es regnen.*"
+      fa: "با *werden*، فعل دوم به شکل [[infinitiv]] می‌آید: *Morgen wird es regnen.*"
       de: "Mit *werden* steht das Verb im Infinitiv: *regnen*."
   - wrong: Ich werde morgen anrufen dich.
     right: Ich werde dich morgen anrufen.
     why:
-      en: "The infinitive goes to the very end, after everything else."
-      fa: "مصدر به پایان جمله می‌رود، پس از همهٔ اجزای دیگر."
+      en: "The [[infinitiv]] goes to the very end, after everything else: *Ich werde dich morgen anrufen.*"
+      fa: "[[infinitiv]] آخر از همه می‌آید، بعد از همهٔ کلمه‌های دیگر: *Ich werde dich morgen anrufen.*"
       de: "Der Infinitiv steht ganz am Ende, nach allen anderen Wörtern."
   - wrong: Du wird das schaffen.
     right: Du wirst das schaffen.
     why:
-      en: "With *du* the form of *werden* is *wirst*."
-      fa: "با *du* صورت *werden* *wirst* است."
+      en: "With *du* the form of *werden* is *wirst*: *Du wirst das schaffen.*"
+      fa: "با *du*، شکل *werden* می‌شود *wirst*: *Du wirst das schaffen.*"
       de: "Bei *du* heißt es *wirst*."
   - wrong: Ich weiß, dass er wird kommen.
     right: Ich weiß, dass er kommen wird.
     why:
-      en: "In a subordinate clause *werden* goes to the very end, after the infinitive."
-      fa: "در جملهٔ پیرو *werden* پس از مصدر به پایان جمله می‌رود."
+      en: "The clause with *dass* is a [[nebensatz]], so *wird* goes to the very end, after the [[infinitiv]]: *Ich weiß, dass er kommen wird.*"
+      fa: "جملهٔ *dass* یک [[nebensatz]] است، پس *wird* بعد از [[infinitiv]] به آخر جمله می‌رود: *Ich weiß, dass er kommen wird.*"
       de: "Im Nebensatz steht *werden* ganz am Ende, nach dem Infinitiv."
 
 attemptSize: 12
@@ -187,7 +206,7 @@ questions:
     answer: wird
     explanation:
       en: "With *es* the form of *werden* is *wird*."
-      fa: "با *es* صورت *werden* *wird* است."
+      fa: "با *es*، شکل *werden* می‌شود *wird*."
       de: "Bei *es* heißt es *wird*."
   - id: gap-2
     type: gap-fill
@@ -196,7 +215,7 @@ questions:
     answer: werde
     explanation:
       en: "With *ich* the form of *werden* is *werde*."
-      fa: "با *ich* صورت *werden* *werde* است."
+      fa: "با *ich*، شکل *werden* می‌شود *werde*."
       de: "Bei *ich* heißt es *werde*."
   - id: gap-3
     type: gap-fill
@@ -204,8 +223,8 @@ questions:
     options: [Wirst, Wird, Werdet]
     answer: Wirst
     explanation:
-      en: "With *du* the form of *werden* is *wirst*. In a yes/no question it stands first."
-      fa: "با *du* صورت *werden* *wirst* است. در پرسش بله یا نه در آغاز جمله می‌آید."
+      en: "With *du* the form of *werden* is *wirst*. In a question that asks for yes or no, it comes first."
+      fa: "با *du*، شکل *werden* می‌شود *wirst*. در سؤالی که جوابش بله یا نه است، این فعل اول جمله می‌آید."
       de: "Bei *du* heißt es *wirst*. In der Ja/Nein-Frage steht es am Anfang."
   - id: gap-4
     type: gap-fill
@@ -214,7 +233,7 @@ questions:
     answer: werdet
     explanation:
       en: "With *ihr* the form of *werden* is *werdet*."
-      fa: "با *ihr* صورت *werden* *werdet* است."
+      fa: "با *ihr* (شما، چند نفر)، شکل *werden* می‌شود *werdet*."
       de: "Bei *ihr* heißt es *werdet*."
   - id: gap-5
     type: gap-fill
@@ -222,8 +241,8 @@ questions:
     options: [gefahren, fahren, fahrt]
     answer: fahren
     explanation:
-      en: "After *werden* the infinitive comes at the end: *fahren*."
-      fa: "پس از *werden* مصدر در پایان جمله می‌آید: *fahren*."
+      en: "With *werden* the second verb is an [[infinitiv]] at the end: *fahren*."
+      fa: "با *werden*، فعل دوم به شکل [[infinitiv]] آخر جمله می‌آید: *fahren*."
       de: "Mit *werden* steht der Infinitiv am Ende: *fahren*."
   - id: choice-1
     type: multiple-choice
@@ -231,8 +250,8 @@ questions:
     options: [Er kommt später ins Büro., Er ist wahrscheinlich noch im Büro., Er war gestern im Büro.]
     answer: Er ist wahrscheinlich noch im Büro.
     explanation:
-      en: "*Werden* with *wohl* is a guess about now: he is probably still at the office."
-      fa: "*werden* همراه با *wohl* حدسی دربارهٔ اکنون است: او احتمالاً هنوز در دفتر است."
+      en: "*Werden* with *wohl* is not about the future but a guess about now: he is probably still at the office."
+      fa: "*werden* با *wohl* دربارهٔ آینده نیست، بلکه حدسی دربارهٔ حالا است: او احتمالاً هنوز در دفتر است."
       de: "*Werden* mit *wohl* ist eine Vermutung über jetzt: Er ist wahrscheinlich noch im Büro."
   - id: choice-2
     type: multiple-choice
@@ -240,8 +259,8 @@ questions:
     options: [wirst bestehen, bestanden wirst, bestehen wirst]
     answer: bestehen wirst
     explanation:
-      en: "After *dass*, *werden* goes to the very end, after the infinitive: *bestehen wirst*."
-      fa: "پس از *dass*، *werden* پس از مصدر به پایان جمله می‌رود: *bestehen wirst*."
+      en: "The clause with *dass* is a [[nebensatz]], so *wirst* goes to the very end, after the [[infinitiv]]: *bestehen wirst*."
+      fa: "جملهٔ *dass* یک [[nebensatz]] است، پس *wirst* بعد از [[infinitiv]] آخر جمله می‌آید: *bestehen wirst*."
       de: "Nach *dass* steht *werden* ganz am Ende, nach dem Infinitiv: *bestehen wirst*."
   - id: choice-3
     type: multiple-choice
@@ -249,8 +268,8 @@ questions:
     options: [werden, wird, wirst]
     answer: wird
     explanation:
-      en: "*Sie* here is one woman (*sagt*), so *wird*, at the end of the subordinate clause."
-      fa: "*sie* این‌جا سوم‌شخص مفرد است (*sagt*)، پس *wird* در پایان جملهٔ پیرو می‌آید."
+      en: '*Sagt* shows that *sie* here is one woman (she), not "they". So the form is *wird*, at the end of the [[nebensatz]].'
+      fa: "*sagt* نشان می‌دهد که *sie* این‌جا «او» است، نه «آن‌ها». پس شکل درست *wird* است و آخر [[nebensatz]] می‌آید."
       de: "*Sie* ist hier eine Frau (*sagt*). Darum *wird*, am Ende vom Nebensatz."
   - id: choice-4
     type: multiple-choice
@@ -258,72 +277,72 @@ questions:
     options: [wird, werdet, werden]
     answer: werden
     explanation:
-      en: "With *wir* the form of *werden* is *werden*."
-      fa: "با *wir* صورت *werden* همان *werden* است."
+      en: "With *wir* the form of *werden* is *werden*, the same as the [[infinitiv]]."
+      fa: "با *wir*، شکل *werden* همان *werden* است."
       de: "Bei *wir* heißt es *werden*."
   - id: true-1
     type: true-false
     prompt: Ich werde dich morgen anrufen.
     answer: true
     explanation:
-      en: "*Werde* stands in position 2 and the infinitive *anrufen* at the end. The sentence is correct."
-      fa: "*werde* در جایگاه دوم و مصدر *anrufen* در پایان جمله است. جمله درست است."
+      en: "*Werde* stands in [[position-2]] and the [[infinitiv]] *anrufen* at the end. The sentence is correct."
+      fa: "*werde* در [[position-2]] است و [[infinitiv]] یعنی *anrufen* آخر جمله. جمله درست است."
       de: "*Werde* steht auf Position 2, der Infinitiv *anrufen* am Ende. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Er wird morgen kommt.
     answer: false
     explanation:
-      en: "After *werden* comes the infinitive: *Er wird morgen kommen.*"
-      fa: "پس از *werden* مصدر می‌آید: *Er wird morgen kommen.*"
+      en: "With *werden* the second verb is an [[infinitiv]]: *Er wird morgen kommen.*"
+      fa: "با *werden*، فعل دوم به شکل [[infinitiv]] می‌آید: *Er wird morgen kommen.*"
       de: "Mit *werden* steht der Infinitiv: *Er wird morgen kommen.*"
   - id: true-3
     type: true-false
     prompt: Ich wird dir am Wochenende helfen.
     answer: false
     explanation:
-      en: "With *ich* the form is *werde*: *Ich werde dir am Wochenende helfen.*"
-      fa: "با *ich* صورت فعل *werde* است: *Ich werde dir am Wochenende helfen.*"
+      en: "With *ich* the form of *werden* is *werde*: *Ich werde dir am Wochenende helfen.*"
+      fa: "با *ich*، شکل درست *werde* است: *Ich werde dir am Wochenende helfen.*"
       de: "Bei *ich* heißt es *werde*: *Ich werde dir am Wochenende helfen.*"
   - id: true-4
     type: true-false
     prompt: Ich glaube, dass es morgen schneien wird.
     answer: true
     explanation:
-      en: "After *dass*, *wird* stands at the very end, after the infinitive. The sentence is correct."
-      fa: "پس از *dass*، *wird* پس از مصدر در پایان جمله است. جمله درست است."
+      en: "The clause with *dass* is a [[nebensatz]], and *wird* stands at its very end, after the [[infinitiv]]. The sentence is correct."
+      fa: "جملهٔ *dass* یک [[nebensatz]] است و *wird* بعد از [[infinitiv]] آخر جمله آمده است. جمله درست است."
       de: "Nach *dass* steht *wird* ganz am Ende, nach dem Infinitiv. Der Satz ist richtig."
   - id: true-5
     type: true-false
     prompt: Wirst du am Samstag zu meiner Party kommen?
     answer: true
     explanation:
-      en: "*Wirst* goes with *du*, and *kommen* is at the end. The sentence is correct."
-      fa: "*wirst* با *du* می‌آید و *kommen* در پایان جمله است. جمله درست است."
+      en: "*Wirst* goes with *du*, and the [[infinitiv]] *kommen* is at the end. The sentence is correct."
+      fa: "*wirst* با *du* جور است و [[infinitiv]] یعنی *kommen* آخر جمله آمده است. جمله درست است."
       de: "*Wirst* passt zu *du*, und *kommen* steht am Ende. Der Satz ist richtig."
   - id: error-1
     type: find-error
     prompt: Morgen wird es bestimmt regnet.
     answer: regnet
     explanation:
-      en: "After *werden* comes the infinitive: *Morgen wird es bestimmt regnen.*"
-      fa: "پس از *werden* مصدر می‌آید: *Morgen wird es bestimmt regnen.*"
+      en: "With *werden* the second verb is an [[infinitiv]]: *Morgen wird es bestimmt regnen.*"
+      fa: "با *werden*، فعل دوم به شکل [[infinitiv]] می‌آید: *Morgen wird es bestimmt regnen.*"
       de: "Mit *werden* steht der Infinitiv: *Morgen wird es bestimmt regnen.*"
   - id: error-2
     type: find-error
     prompt: Ich weiß, dass er nicht kommen werdet.
     answer: werdet
     explanation:
-      en: "With *er* the form is *wird*: *Ich weiß, dass er nicht kommen wird.*"
-      fa: "با *er* صورت فعل *wird* است: *Ich weiß, dass er nicht kommen wird.*"
+      en: "With *er* the form of *werden* is *wird*: *Ich weiß, dass er nicht kommen wird.*"
+      fa: "با *er*، شکل درست *wird* است: *Ich weiß, dass er nicht kommen wird.*"
       de: "Bei *er* heißt es *wird*: *Ich weiß, dass er nicht kommen wird.*"
   - id: error-3
     type: find-error
     prompt: Du wird das bestimmt schaffen.
     answer: wird
     explanation:
-      en: "With *du* the form is *wirst*: *Du wirst das bestimmt schaffen.*"
-      fa: "با *du* صورت فعل *wirst* است: *Du wirst das bestimmt schaffen.*"
+      en: "With *du* the form of *werden* is *wirst*: *Du wirst das bestimmt schaffen.*"
+      fa: "با *du*، شکل درست *wirst* است: *Du wirst das bestimmt schaffen.*"
       de: "Bei *du* heißt es *wirst*: *Du wirst das bestimmt schaffen.*"
   - id: typed-gap-1
     type: typed-gap-fill
@@ -331,7 +350,7 @@ questions:
     answers: [werde]
     explanation:
       en: "With *ich* the form of *werden* is *werde*."
-      fa: "با *ich* صورت *werden* *werde* است."
+      fa: "با *ich*، شکل *werden* می‌شود *werde*."
       de: "Bei *ich* heißt es *werde*."
   - id: typed-gap-2
     type: typed-gap-fill
@@ -339,15 +358,15 @@ questions:
     answers: [wirst]
     explanation:
       en: "With *du* the form of *werden* is *wirst*."
-      fa: "با *du* صورت *werden* *wirst* است."
+      fa: "با *du*، شکل *werden* می‌شود *wirst*."
       de: "Bei *du* heißt es *wirst*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Wir werden euch nächste Woche ___ (besuchen).
     answers: [besuchen]
     explanation:
-      en: "After *werden* the verb stays in the infinitive: *besuchen*."
-      fa: "پس از *werden* فعل به صورت مصدر می‌آید: *besuchen*."
+      en: "With *werden* the second verb stays an [[infinitiv]]: *besuchen*."
+      fa: "با *werden*، فعل دوم به شکل [[infinitiv]] می‌آید: *besuchen*."
       de: "Mit *werden* bleibt das Verb im Infinitiv: *besuchen*."
   - id: typed-gap-4
     type: typed-gap-fill
@@ -355,47 +374,47 @@ questions:
     answers: [werdet]
     explanation:
       en: "With *ihr* the form of *werden* is *werdet*."
-      fa: "با *ihr* صورت *werden* *werdet* است."
+      fa: "با *ihr* (شما، چند نفر)، شکل *werden* می‌شود *werdet*."
       de: "Bei *ihr* heißt es *werdet*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Ich glaube, dass es morgen regnen ___ (werden).
     answers: [wird]
     explanation:
-      en: "With *es* the form is *wird*, at the very end of the clause with *dass*."
-      fa: "با *es* صورت فعل *wird* است، در پایان جملهٔ پیرو با *dass*."
+      en: "With *es* the form of *werden* is *wird*. The clause with *dass* is a [[nebensatz]], so *wird* goes to the very end."
+      fa: "با *es*، شکل *werden* می‌شود *wird*. جملهٔ *dass* یک [[nebensatz]] است، پس *wird* آخر از همه می‌آید."
       de: "Bei *es* heißt es *wird*, ganz am Ende vom Nebensatz mit *dass*."
   - id: typed-gap-6
     type: typed-gap-fill
     prompt: Die Kinder ___ (werden) jetzt wahrscheinlich schon schlafen.
     answers: [werden]
     explanation:
-      en: "*Die Kinder* is *sie* (plural): *werden*. With *wahrscheinlich* it is a guess about now."
-      fa: "*die Kinder* سوم‌شخص جمع است: *werden*. همراه با *wahrscheinlich* حدسی دربارهٔ اکنون است."
+      en: "*Die Kinder* (the children) is like *sie* (they), so the form is *werden*. With *wahrscheinlich* (probably) the sentence is a guess about now."
+      fa: "*die Kinder* (بچه‌ها) مثل *sie* (آن‌ها) است، پس شکل درست *werden* است. با *wahrscheinlich* (احتمالاً)، جمله حدسی دربارهٔ حالا است."
       de: "*Die Kinder* ist *sie* (Plural): *werden*. Mit *wahrscheinlich* ist es eine Vermutung über jetzt."
   - id: typed-1
     type: typed-answer
     prompt: "Futur I: es regnet"
     answers: [es wird regnen]
     explanation:
-      en: "*Wird* in position 2 and the infinitive at the end: *es wird regnen*."
-      fa: "*wird* در جایگاه دوم و مصدر در پایان: *es wird regnen*."
+      en: "*Wird* stands in [[position-2]] and the [[infinitiv]] at the end: *es wird regnen*."
+      fa: "*wird* در [[position-2]] می‌آید و [[infinitiv]] آخر جمله: *es wird regnen*."
       de: "*Wird* auf Position 2, der Infinitiv am Ende: *es wird regnen*."
   - id: typed-2
     type: typed-answer
     prompt: "Futur I: ich rufe dich an"
     answers: [ich werde dich anrufen]
     explanation:
-      en: "The separable verb stays whole in the infinitive at the end: *ich werde dich anrufen*."
-      fa: "فعل جداشدنی به صورت مصدر، یکپارچه، در پایان می‌آید: *ich werde dich anrufen*."
+      en: "*Anrufen* is a [[trennbares-verb]], but as an [[infinitiv]] it stays one word, at the end: *ich werde dich anrufen*."
+      fa: "*anrufen* یک [[trennbares-verb]] است، ولی به شکل [[infinitiv]] یک کلمه می‌ماند و آخر جمله می‌آید: *ich werde dich anrufen*."
       de: "Das trennbare Verb steht ganz als Infinitiv am Ende: *ich werde dich anrufen*."
   - id: typed-3
     type: typed-answer
     prompt: "Futur I: sie kommt"
     answers: [sie wird kommen]
     explanation:
-      en: "*Sie kommt* is one person, so *wird*: *sie wird kommen*."
-      fa: "*sie kommt* سوم‌شخص مفرد است، پس *wird*: *sie wird kommen*."
+      en: "In *sie kommt*, *sie* is one person (she), so the form is *wird*: *sie wird kommen*."
+      fa: "در *sie kommt*، *sie* یعنی «او»، پس شکل درست *wird* است: *sie wird kommen*."
       de: "*Sie kommt* ist eine Person. Darum *wird*: *sie wird kommen*."
   - id: order-1
     type: word-order
@@ -403,8 +422,8 @@ questions:
       - [wann, wirst, du, kommen]
     end: "?"
     explanation:
-      en: "The question word comes first, *wirst* second and the infinitive at the end."
-      fa: "واژهٔ پرسشی در آغاز، *wirst* در جایگاه دوم و مصدر در پایان جمله می‌آید."
+      en: "*Wann* (when) is a [[fragewort]] and comes first. *Wirst* stands in [[position-2]] and the [[infinitiv]] at the end."
+      fa: "اول *wann* (چه وقت) می‌آید، که یک [[fragewort]] است. *wirst* در [[position-2]] است و [[infinitiv]] آخر جمله."
       de: "Das Fragewort steht am Anfang, *wirst* auf Position 2, der Infinitiv am Ende."
   - id: order-2
     type: word-order
@@ -412,8 +431,8 @@ questions:
       - [wo, werdet, ihr, wohnen]
     end: "?"
     explanation:
-      en: "The question word comes first, *werdet* second and the infinitive at the end."
-      fa: "واژهٔ پرسشی در آغاز، *werdet* در جایگاه دوم و مصدر در پایان جمله می‌آید."
+      en: "*Wo* (where) is a [[fragewort]] and comes first. *Werdet* stands in [[position-2]] and the [[infinitiv]] at the end."
+      fa: "اول *wo* (کجا) می‌آید، که یک [[fragewort]] است. *werdet* در [[position-2]] است و [[infinitiv]] آخر جمله."
       de: "Das Fragewort steht am Anfang, *werdet* auf Position 2, der Infinitiv am Ende."
   - id: match-1
     type: matching
@@ -424,7 +443,7 @@ questions:
       - [ihr, werdet]
     explanation:
       en: "The forms of *werden*: *ich werde*, *du wirst*, *er wird*, *ihr werdet*."
-      fa: "صورت‌های *werden*: *ich werde*، *du wirst*، *er wird*، *ihr werdet*."
+      fa: "شکل‌های *werden* این‌هاست: *ich werde*، *du wirst*، *er wird*، *ihr werdet*."
       de: "Die Formen von *werden*: *ich werde*, *du wirst*, *er wird*, *ihr werdet*."
 
 review:
