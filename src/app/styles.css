@@ -1101,6 +1101,46 @@ main.wrap {
   color: var(--point-marker);
 }
 
+/*
+ * The lines under a point, drawn as a small tree in the markers' track
+ * colour: a thin vertical line along their start edge (the right in
+ * Persian), and a short tick from it into each line, halfway down the line's
+ * first row of text. The line grows with a line that wraps.
+ */
+.rule-lines {
+  display: grid;
+  gap: calc(var(--point-gap) / 2);
+  margin: calc(var(--point-gap) / 2) 0 0;
+  padding: 0;
+  padding-inline-start: var(--point-indent);
+  border-inline-start: 1px solid var(--track);
+  list-style: none;
+}
+
+.rule-lines > li {
+  position: relative;
+}
+
+.rule-lines > li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.5lh;
+  inset-inline-start: calc(-1 * var(--point-indent));
+  inline-size: calc(var(--point-indent) * 0.6);
+  block-size: 1px;
+  background: var(--track);
+}
+
+/* A line's label: a little bolder than its text, then an arrow on into it (mirrored in Persian). */
+.rule-line-label {
+  font-weight: 500;
+}
+
+.rule-line-arrow {
+  margin-inline-start: 0.3em;
+  color: var(--text-secondary);
+}
+
 /* The first mention of a term in the rule: a button that reads as the word it is. */
 .term {
   padding: 0;

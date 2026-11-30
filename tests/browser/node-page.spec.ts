@@ -74,7 +74,7 @@ test('a marked term shows as its glossary name, or as the text its mark gives, i
 })
 
 // In the fixture, grammar-102 "Fixture plurals" writes its rule as a main point plus points:
-// three in English, two in Persian.
+// four in English, three in Persian. The last of each has lines (rule-lines.spec.ts).
 test('a rule shows its main point as a lead, then its points as a list, in English and in Persian', async ({
   page,
 }) => {
@@ -83,14 +83,16 @@ test('a rule shows its main point as a lead, then its points as a list, in Engli
 
   const lead = rule.getByText('A fixture noun has its own plural form.')
   await expect(lead).toBeVisible()
-  await expect(rule.getByRole('listitem')).toHaveText([
+  const englishPoints = rule.getByRole('list').first().locator(':scope > li')
+  await expect(englishPoints).toHaveCount(4)
+  await expect(englishPoints.filter({ hasNot: page.getByRole('list') })).toHaveText([
     'Learn each noun together with its plural, as in der Tisch, die Tische.',
     'Some plurals also take an umlaut: Buch becomes Bücher.',
     'Many words from other languages end in -s, as in Autos.',
   ])
   // The lead comes first, and stands out: its letters are larger than those of a point.
   const leadBox = await lead.boundingBox()
-  const listBox = await rule.getByRole('list').boundingBox()
+  const listBox = await rule.getByRole('list').first().boundingBox()
   expect(leadBox?.y).toBeLessThan(listBox?.y ?? 0)
   const fontSize = (text: typeof lead) =>
     text.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize))
@@ -100,15 +102,16 @@ test('a rule shows its main point as a lead, then its points as a list, in Engli
 
   const persianRule = page.getByRole('region', { name: 'قاعده' })
   await expect(persianRule.getByText('هر اسم آزمایشی صورت جمع خودش را دارد.')).toBeVisible()
-  const points = persianRule.getByRole('listitem')
-  await expect(points).toHaveText([
+  const points = persianRule.getByRole('list').first().locator(':scope > li')
+  await expect(points).toHaveCount(3)
+  await expect(points.filter({ hasNot: page.getByRole('list') })).toHaveText([
     'هر اسم را همراه با جمعش یاد بگیرید، مثل der Tisch, die Tische.',
     'بعضی جمع‌ها دو نقطه (Umlaut) هم می‌گیرند: Buch می‌شود Bücher.',
   ])
   // A point reads right to left, and its marker stands on the right, where the point begins.
   // Its German still reads left to right.
   expect(await readsLeftToRight(points.first())).toBe(false)
-  const list = await persianRule.getByRole('list').boundingBox()
+  const list = await persianRule.getByRole('list').first().boundingBox()
   const point = await points.first().boundingBox()
   expect((point?.x ?? 0) + (point?.width ?? 0)).toBeLessThan((list?.x ?? 0) + (list?.width ?? 0))
   expect(await readsLeftToRight(points.first().locator('[lang="de"]'))).toBe(true)

@@ -1,45 +1,62 @@
-import { useId, useRef, useState } from 'react'
-import type { GermanMarkedText, GlossaryTerm, RichText as RichTextParts, TermPart } from '../content-model/index.ts'
-import { matchPart } from '../content-model/rich-text.ts'
+import { type ReactNode, useId, useRef, useState } from 'react'
+import type {
+  GermanMarkedText,
+  GlossaryTerm,
+  RichText as RichTextParts,
+  RulePoint,
+  TermPart,
+} from '../content-model/index.ts'
+import { matchPart, pointParts, textsOfPoint } from '../content-model/rich-text.ts'
 import { useLanguage } from '../language/index.tsx'
 import { plainText, RichText } from './German.tsx'
 import { useGlossaryEntry } from './glossary.ts'
 
-/** Where a term is first marked: the text (0 is the main point, then each point) and the part within it. */
+/**
+ * Where a term is first marked: the block that holds it (0 is the main point,
+ * then each point with its lines), the text in reading order across all
+ * blocks, and the part within that text.
+ */
 interface FirstMark {
   term: string
+  block: number
   text: number
   part: number
 }
 
-/** The first mark of each term across the texts, in reading order. */
-function firstMarks(texts: RichTextParts[]): FirstMark[] {
+/** The first mark of each term across the blocks of the rule, each a list of texts, in reading order. */
+function firstMarks(blocks: RichTextParts[][]): FirstMark[] {
   const seen = new Set<string>()
   const marks: FirstMark[] = []
-  texts.forEach((parts, text) => {
-    parts.forEach((part, index) => {
-      const term = matchPart(part, { text: () => undefined, german: () => undefined, term: ({ term }) => term })
-      if (term === undefined || seen.has(term)) return
-      seen.add(term)
-      marks.push({ term, text, part: index })
-    })
+  let text = 0
+  blocks.forEach((texts, block) => {
+    for (const parts of texts) {
+      parts.forEach((part, index) => {
+        const term = matchPart(part, { text: () => undefined, german: () => undefined, term: ({ term }) => term })
+        if (term === undefined || seen.has(term)) return
+        seen.add(term)
+        marks.push({ term, block, text, part: index })
+      })
+      text += 1
+    }
   })
   return marks
 }
 
 /**
  * The text of a grammar rule: its main point as a lead, then its points as a
- * list. The first mention of each term is a button that opens the term's
+ * list. A point may have lines, drawn as a small tree under it: a nested list,
+ * each line with its label first, then an arrow the page adds, then its text.
+ * The first mention of each term is a button that opens the term's
  * explanation from the glossary right after the paragraph or point that holds
- * it, and closes it again. Each term opens on its own. A later mention of the
- * term is its name only.
+ * it (after a point's last line), and closes it again. Each term opens on its
+ * own. A later mention of the term is its name only.
  */
-export function ExplainedRule({ rule, points }: { rule: RichTextParts; points?: RichTextParts[] }) {
+export function ExplainedRule({ rule, points = [] }: { rule: RichTextParts; points?: RulePoint[] }) {
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set())
   const baseId = useId()
   // Each term's button, so that closing its explanation from inside hands the focus back to it.
   const buttons = useRef(new Map<string, HTMLButtonElement>())
-  const marks = firstMarks([rule, ...(points ?? [])])
+  const marks = firstMarks([[rule], ...points.map(textsOfPoint)])
 
   const toggle = (term: string) =>
     setOpen((before) => {
@@ -53,8 +70,8 @@ export function ExplainedRule({ rule, points }: { rule: RichTextParts; points?: 
     buttons.current.get(term)?.focus()
   }
 
-  /** One text of the rule, with its first mentions as buttons, and their explanations to follow it. */
-  const explained = (parts: RichTextParts, text: number) => {
+  /** One text of the rule, the `text`th in reading order, with its first mentions as buttons. */
+  const shown = (parts: RichTextParts, text: number): ReactNode => {
     const here = marks.filter((mark) => mark.text === text)
     const termAt = (term: TermPart, index: number) =>
       here.some((mark) => mark.part === index) ? (
@@ -70,9 +87,14 @@ export function ExplainedRule({ rule, points }: { rule: RichTextParts; points?: 
           }}
         />
       ) : undefined
-    return {
-      text: <RichText parts={parts} termAt={termAt} prose />,
-      explanations: here.map((mark) => (
+    return <RichText parts={parts} termAt={termAt} prose />
+  }
+
+  /** The explanations of the terms first named in a block, to follow it. */
+  const explanationsAfter = (block: number) =>
+    marks
+      .filter((mark) => mark.block === block)
+      .map((mark) => (
         <TermExplanation
           key={mark.term}
           id={explanationId(mark.term)}
@@ -80,24 +102,42 @@ export function ExplainedRule({ rule, points }: { rule: RichTextParts; points?: 
           open={open.has(mark.term)}
           onClose={() => close(mark.term)}
         />
-      )),
-    }
-  }
+      ))
 
-  const lead = explained(rule, 0)
+  // The texts are numbered in reading order, as `firstMarks` counts them.
+  let next = 0
+  const nextText = (parts: RichTextParts) => shown(parts, next++)
+
   return (
     <>
       {/* The main point, as a lead; then the details, one point each. */}
-      <p className="rule">{lead.text}</p>
-      {lead.explanations}
-      {points && (
+      <p className="rule">{nextText(rule)}</p>
+      {explanationsAfter(0)}
+      {points.length > 0 && (
         <ul className="rule-points">
           {points.map((point, index) => {
-            const { text, explanations } = explained(point, index + 1)
+            const { text, lines } = pointParts(point)
             return (
               <li key={index}>
-                {text}
-                {explanations}
+                {nextText(text)}
+                {lines.length > 0 && (
+                  <ul className="rule-lines">
+                    {lines.map((line, lineIndex) => (
+                      <li key={lineIndex}>
+                        {line.label && (
+                          <>
+                            <span className="rule-line-label">{nextText(line.label)}</span>
+                            <span className="rule-line-arrow flip" aria-hidden="true">
+                              →
+                            </span>{' '}
+                          </>
+                        )}
+                        <span className="rule-line-text">{nextText(line.text)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {explanationsAfter(index + 1)}
               </li>
             )
           })}
