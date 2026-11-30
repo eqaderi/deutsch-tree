@@ -480,8 +480,9 @@ The rules are in the learning engine, like every rule. The tree
   them a second time) and one
   "coming soon", A2 with three published topics (`grammar-101` to
   `grammar-103`; `grammar-101` has a diagram, `grammar-102` writes its rule
-  as a main point plus points, three in English, two in Persian and none in
-  simple German, and one sentence pattern; `grammar-103` has two, which
+  as a main point plus points, four in English, three in Persian and none in
+  simple German, the last of each with lines under it (two with a label, and
+  one that marks the term `plural`), and one sentence pattern; `grammar-103` has two, which
   share roles with it) and B1 with
   no published grammar. B1 also holds the
   published writing and speaking parts `exam-schreiben-1` and

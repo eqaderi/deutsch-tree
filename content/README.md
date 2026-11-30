@@ -354,7 +354,7 @@ instead of the name, and may mark German in asterisks:
 quotes, or YAML misreads the brackets: `fa: "[[plural|جمعِ]] *der Apfel* …"`.
 
 A mark is allowed in the English and Persian texts that explain: the rule of
-a grammar node and its points, the reason of a mistake, the explanation of a
+a grammar node and its points (their lines and labels too), the reason of a mistake, the explanation of a
 question or of a practice item, and the task, scoring and approach of an
 exam-part node. It is not allowed in
 simple German or anywhere else, such as a title or the translation of an
@@ -506,6 +506,36 @@ they may have different numbers of points. The simple German may keep its
 with no points, still passes. Points belong to the rule of a grammar node: an
 exam-part node writes none, and a list of points is never empty.
 
+A point may have **lines**: short sub-lines under it, one level deep, which
+the page draws as a small tree under the point (on the right in Persian).
+Each line is a text, or a short `label` and a `text`; the page sets the
+label a little bolder and adds an arrow after it, so the content never
+writes one. Lines and labels may mark German and terms as a point does.
+
+```yaml
+points:
+  - A plain point, as before.
+  - text: "*Wechselpräpositionen* take two cases:"
+    lines:
+      - { label: "Where (*Wo?*)", text: "*Dativ*: *Der Computer steht unter dem Tisch.*" }
+      - { label: "Where to (*Wohin?*)", text: "*Akkusativ*: *Ich stelle den Computer unter den Tisch.*" }
+```
+
+- **When lines help**: parallel cases side by side (*Wo?* and *Wohin?*, the
+  *-e* and *-en* endings), a German word with its meaning, one per line,
+  instead of a chain joined by commas, and the sub-steps of one point.
+- **When not**: a short list of bare German words without meanings (the
+  nine *Wechselpräpositionen*) stays inline, and a point that reads well as
+  a sentence stays a sentence. Lines never add headings, subtitles or framing
+  text: the point's own text leads into them. A label is made from words the
+  explanation already has.
+- **Limits**: a point has at least two lines (a single line belongs in the
+  point's text); a line, label and text together, is one sentence at most;
+  about six lines at most, as a guideline. Lines count toward no point: the
+  "three or four points" below counts points only. The main point has no
+  lines, and the English and Persian write their lines apart, as their
+  points.
+
 No paragraph or point is longer than three sentences: the main point, each
 point, the reason of a mistake, the explanation of a question or item, and
 an exam part's task, scoring and approach steps, in English and Persian.
@@ -560,6 +590,10 @@ explanations:            # one section per language
     points:              # optional: the details, one idea each, in order
       - With *ich* the ending is *-e*.
       - With *du* the ending is *-st*.
+      - text: …          # a point may have lines under it, at least two; a line may have a label
+        lines:
+          - { label: …, text: … }
+          - …
   fa:
     rule: >
       …
@@ -613,7 +647,7 @@ Nothing extra is written for them; the content pipeline builds both from the
 sections above.
 
 - Search finds a published node by its title, its rule (the main point and
-  its points, as one passage), the German of each sentence pattern (its
+  its points with their lines and labels, as one passage), the German of each sentence pattern (its
   slots, one after the other), the caption of each diagram, the rows of its table,
   its examples with their translations, and the right half and the reason of
   each common mistake. A marked term is found by what the page shows for it,
@@ -1280,6 +1314,9 @@ moment.
   followed by a capital letter still ends its sentence:
   `asks "Do you know where she lives?" German does` is two sentences.
   The simple German is not checked yet.
+- A line under a point of more than one sentence, its label and text
+  counted together, in English or Persian. A point with fewer than two
+  lines, and lines under the main point (`rule`).
 - A diagram whose drawing is not one `<svg>` 320 wide, that uses a shape,
   attribute or class a diagram may not have, gives itself a colour or a size,
   has a word outside `<text>`, or is not well-formed. A label that the
