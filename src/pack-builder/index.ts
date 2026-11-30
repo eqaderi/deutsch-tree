@@ -1,6 +1,6 @@
 /**
  * Pack builder: a learner's own exam book (exam PDF, answer-key PDF, audio
- * folder) in, a pack folder out. It copies and rearranges the learner's
+ * folder) in, a book zip (or a pack folder) out. It copies and rearranges the learner's
  * files; it never retypes, translates or publishes anything.
  *
  * The builder writes a pack only when everything adds up. Anything that does
@@ -25,10 +25,10 @@ import {
 } from '../content-model/pack.ts'
 import { itemsByPart, readAnswerKey } from './answer-key.ts'
 import { checkOutline, type ExamOutline, type ExamPages, outlineOf, pagesOfLayout, pagesOfOutline } from './exam-pdf.ts'
-import { writePackList } from './pack-list.ts'
 import { pdfPageCount, readPdfText, splitPdf } from './pdf.ts'
 import { type BookProfileOverrides, resolveProfile } from './profile.ts'
 import { type MatchedRecording, matchRecordings } from './recordings.ts'
+import { bookZipFile, writeBookZip } from './write-book-zip.ts'
 
 export interface PackBuildOptions {
   /** The book's exams as one PDF, with a text layer unless the profile gives a layout. */
@@ -39,14 +39,19 @@ export interface PackBuildOptions {
   audioDir: string
   /** The pack's name, as the app shows it. */
   name: string
-  /** The folder that holds packs. The pack is written to a subfolder of it. */
+  /** The folder that holds packs. The pack is written to a subfolder of it, or as a zip into it. */
   outDir: string
   /** The pack's folder name. Default: the name in lower case with hyphens. */
   id?: string
   /** What differs in this book from the defaults in profile.ts. */
   profile?: BookProfileOverrides
-  /** Replace a pack that already has this folder name. Default: refuse. */
+  /** Replace a pack that already has this folder name, or a zip that has this file name. Default: refuse. */
   replace?: boolean
+  /**
+   * Write the book as one zip, `<outDir>/<id>.zip` (write-book-zip.ts), instead of a
+   * pack folder `<outDir>/<id>/`.
+   */
+  zip?: boolean
 }
 
 export type ProblemSource = 'profile' | 'exam-pdf' | 'answer-key' | 'recordings' | 'output'
@@ -83,8 +88,8 @@ export interface PackBuildReport {
 
 export interface PackBuildResult {
   report: PackBuildReport
-  /** The finished pack folder, or null when there were errors. */
-  packDir: string | null
+  /** The finished book zip, or pack folder; null when there were errors. */
+  written: string | null
 }
 
 function headingsOf(exams: ExamOutline[]): FoundHeading[] {
@@ -182,7 +187,7 @@ export async function buildPack(options: PackBuildOptions): Promise<PackBuildRes
   let repairs: PackAnswerRepair[] = []
   const failed = (): PackBuildResult => ({
     report: { ok: false, errors, headings, repairs, pack: null },
-    packDir: null,
+    written: null,
   })
   const problem = (source: ProblemSource, message: string) => errors.push({ source, message })
 
@@ -201,9 +206,9 @@ export async function buildPack(options: PackBuildOptions): Promise<PackBuildRes
     )
     return failed()
   }
-  const packDir = path.join(options.outDir, id)
-  if (!options.replace && (await exists(packDir))) {
-    problem('output', `The pack folder ${packDir} already exists. Remove it, or build again with --replace`)
+  const written = options.zip ? bookZipFile(options.outDir, id) : path.join(options.outDir, id)
+  if (!options.replace && (await exists(written))) {
+    problem('output', `${written} already exists. Remove it, or build again with --replace`)
   }
 
   let exams: ExamPages[]
@@ -293,9 +298,12 @@ export async function buildPack(options: PackBuildOptions): Promise<PackBuildRes
     }
     await writeFile(path.join(building, PACK_DESCRIPTION_FILE), `${JSON.stringify(description, null, 2)}\n`)
     await writeFile(path.join(building, PACK_ANSWER_KEY_FILE), `${JSON.stringify(answerKey, null, 2)}\n`)
-    if (options.replace) await rm(packDir, { recursive: true, force: true })
-    await rename(building, packDir)
-    await writePackList(options.outDir)
+    if (options.zip) {
+      await writeBookZip(building, description, written)
+    } else {
+      if (options.replace) await rm(written, { recursive: true, force: true })
+      await rename(building, written)
+    }
   } catch (error) {
     problem('output', `The pack could not be written: ${(error as Error).message}`)
     return failed()
@@ -303,7 +311,7 @@ export async function buildPack(options: PackBuildOptions): Promise<PackBuildRes
     await rm(building, { recursive: true, force: true })
   }
 
-  return { report: { ok: true, errors, headings, repairs, pack: description }, packDir }
+  return { report: { ok: true, errors, headings, repairs, pack: description }, written }
 }
 
 // ---------------------------------------------------------------------------
@@ -333,8 +341,11 @@ function headingLines(headings: FoundHeading[]): string[] {
   return lines
 }
 
-/** The report for a terminal: every problem, or what the pack holds and what to check by hand. */
-export function formatReport(report: PackBuildReport, packDir: string | null): string {
+/**
+ * The report for a terminal: every problem, or what the pack holds and what to check by hand.
+ * `written` is the pack folder or the book zip.
+ */
+export function formatReport(report: PackBuildReport, written: string | null): string {
   const lines: string[] = []
   if (!report.pack) {
     lines.push(`No pack was written. ${plural(report.errors.length, 'problem')}:`)
@@ -352,7 +363,7 @@ export function formatReport(report: PackBuildReport, packDir: string | null): s
 
   const parts = report.pack.exams.flatMap((exam) => exam.modules.flatMap((module) => module.parts))
   lines.push(
-    `Pack "${report.pack.name}" written to ${packDir}`,
+    `Pack "${report.pack.name}" written to ${written}`,
     [
       plural(report.pack.examCount, 'exam'),
       plural(

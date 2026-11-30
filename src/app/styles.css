@@ -2914,12 +2914,62 @@ a.strip-end {
   font-weight: 300;
 }
 
-/* The app's address on the home network: typed by hand on a phone, so large and unbroken. */
-.phone-address {
+/* A book's name, with Remove at the end of the line. */
+.pack-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+/* Why a zip was not added: a message for each problem, the files concerned under it. */
+.book-problems ul {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding-inline-start: 20px;
+}
+
+.book-files {
   font-family: var(--font-latin);
-  font-size: 22px;
-  font-weight: 500;
+  font-size: 14px;
+  color: var(--text-secondary);
   overflow-wrap: anywhere;
+}
+
+.book-problems .book-files {
+  gap: 2px;
+  margin-block-start: 4px;
+}
+
+/* Adding a book: how far the copy has come. */
+.adding-book {
+  display: grid;
+  gap: 8px;
+  margin-block-start: 12px;
+}
+
+.adding-book progress {
+  appearance: none;
+  inline-size: 100%;
+  block-size: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.adding-book progress::-webkit-progress-bar {
+  background: var(--track);
+}
+
+.adding-book progress::-webkit-progress-value {
+  background: var(--text);
+}
+
+.adding-book progress::-moz-progress-bar {
+  background: var(--text);
 }
 
 .pack-exams {
@@ -3205,6 +3255,60 @@ a.strip-end {
   padding-block-end: 0;
 }
 
+/* "A new version is ready · Reload": one line that stays at the bottom of the screen. */
+.update-line {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 4;
+  border-block-start: 1px solid var(--hairline);
+  padding-inline: var(--pad);
+  padding-block-end: env(safe-area-inset-bottom);
+  background: var(--panel);
+  font-size: 14px;
+  text-align: center;
+}
+
+.update-line p {
+  margin: 0;
+}
+
+.update-line .text-button {
+  color: var(--text);
+}
+
+/* A main action that stays at the bottom of the screen stands above the line. */
+body:has(.update-line) .action-bar {
+  inset-block-end: calc(var(--touch) + var(--gap));
+}
+
+/* ---------- the bar at the top of a browser tab that recommends installing the app ---------- */
+
+/* Slim and quiet: a panel-coloured strip above the top bar, never orange (it is not the page's main action). */
+.install-bar {
+  background: var(--panel);
+  border-block-end: 1px solid var(--hairline);
+  font-size: 14px;
+}
+
+.install-bar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding-block: 8px;
+}
+
+.install-bar p {
+  flex: 1 1 18em;
+  margin: 0;
+}
+
+.install-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -3263,7 +3367,7 @@ a.strip-end {
   color: var(--wrong);
 }
 
-/* The question before an import replaces progress. */
+/* The question before an import replaces progress, or before a book is replaced or removed. */
 .replace {
   margin-block-start: 14px;
   border-radius: var(--radius-card);

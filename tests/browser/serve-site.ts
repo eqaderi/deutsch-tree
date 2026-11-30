@@ -4,18 +4,14 @@
  * fallback to index.html, so a link that would break on GitHub Pages breaks
  * here too.
  *
- * Given a packs folder, it also serves the same site under /local/, with
- * that folder as its `private` folder beside index.html: the app as a start
- * file serves it on a learner's computer that has packs.
- *
- *   node tests/browser/serve-site.ts <folder> <port> [<packs folder>]
+ *   node tests/browser/serve-site.ts <folder> <port>
  */
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import path from 'node:path'
 
-const [folder, port, packsFolder] = process.argv.slice(2)
-if (!folder || !port) throw new Error('usage: serve-site.ts <folder> <port> [<packs folder>]')
+const [folder, port] = process.argv.slice(2)
+if (!folder || !port) throw new Error('usage: serve-site.ts <folder> <port>')
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -24,6 +20,8 @@ const TYPES: Record<string, string> = {
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.webmanifest': 'application/manifest+json',
   '.woff2': 'font/woff2',
   '.mp3': 'audio/mpeg',
   '.pdf': 'application/pdf',
@@ -31,23 +29,13 @@ const TYPES: Record<string, string> = {
 }
 
 const site = path.resolve(folder)
-const packs = packsFolder ? path.resolve(packsFolder) : null
 
 /** The file a path stands for, or null when it is outside what is served. */
 function fileFor(pathname: string): string | null {
-  const inside = (root: string, relative: string) => {
-    const file = path.resolve(root, relative)
-    return file.startsWith(root + path.sep) ? file : null
-  }
-  const under = (prefix: string) =>
-    pathname.startsWith(prefix) ? decodeURIComponent(pathname.slice(prefix.length)) || 'index.html' : null
-
-  const published = under('/deutsch-tree/')
-  if (published !== null) return inside(site, published)
-  const local = packs ? under('/local/') : null
-  if (local === null || !packs) return null
-  if (local.startsWith('private/')) return inside(packs, local.slice('private/'.length))
-  return inside(site, local)
+  const prefix = '/deutsch-tree/'
+  if (!pathname.startsWith(prefix)) return null
+  const file = path.resolve(site, decodeURIComponent(pathname.slice(prefix.length)) || 'index.html')
+  return file.startsWith(site + path.sep) ? file : null
 }
 
 createServer(async (request, response) => {

@@ -1,8 +1,8 @@
-import { mkdir, mkdtemp, readdir, readFile } from 'node:fs/promises'
+import { mkdtemp, readdir, readFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { expect, test } from 'vitest'
-import { packAnswerKeySchema, packDescriptionSchema, packListSchema } from '../../src/content-model/pack.ts'
+import { packAnswerKeySchema, packDescriptionSchema } from '../../src/content-model/pack.ts'
 import { buildPack, formatReport, type PackBuildOptions } from '../../src/pack-builder/index.ts'
 import { type BookProfileOverrides, DEFAULT_PROFILE } from '../../src/pack-builder/profile.ts'
 import {
@@ -37,54 +37,44 @@ async function readJson(packDir: string | null, file: string) {
 }
 
 test('a book becomes a pack folder whose description names the pack and counts its exams', async () => {
-  const { report, packDir, outDir } = await build()
+  const { report, written, outDir } = await build()
 
   expect(report.errors).toEqual([])
   expect(report.ok).toBe(true)
-  expect(packDir).toBe(path.join(outDir, 'fixture-book'))
+  expect(written).toBe(path.join(outDir, 'fixture-book'))
 
-  const description = await readJson(packDir, 'pack.json')
+  const description = await readJson(written, 'pack.json')
   expect(description).toMatchObject({ format: 1, id: 'fixture-book', name: 'Fixture book', examCount: 2 })
   expect(description.exams.map((exam: { number: number }) => exam.number)).toEqual([1, 2])
 })
 
-test('the packs folder lists every pack it holds, so the app can find them without listing folders', async () => {
-  const first = await build(fixtureBook(), { id: 'second-book' })
-  // A folder that is not a pack, such as one copied in half-way, is not listed.
-  await mkdir(path.join(first.outDir, 'not-a-pack'))
-  await build(fixtureBook(), { id: 'first-book', outDir: first.outDir })
-
-  const list = JSON.parse(await readFile(path.join(first.outDir, 'packs.json'), 'utf8'))
-  expect(packListSchema.parse(list)).toEqual({ format: 1, packs: ['first-book', 'second-book'] })
-})
-
 test("the pack's folder is named after the pack, or as asked", async () => {
   const named = await build(fixtureBook(), { name: 'Übungsbuch B1 (2. Auflage)' })
-  expect(named.packDir).toBe(path.join(named.outDir, 'ubungsbuch-b1-2-auflage'))
-  expect(await readJson(named.packDir, 'pack.json')).toMatchObject({
+  expect(named.written).toBe(path.join(named.outDir, 'ubungsbuch-b1-2-auflage'))
+  expect(await readJson(named.written, 'pack.json')).toMatchObject({
     id: 'ubungsbuch-b1-2-auflage',
     name: 'Übungsbuch B1 (2. Auflage)',
   })
 
   const asked = await build(fixtureBook(), { id: 'my-book' })
-  expect(asked.packDir).toBe(path.join(asked.outDir, 'my-book'))
+  expect(asked.written).toBe(path.join(asked.outDir, 'my-book'))
 
   const refused = await build(fixtureBook(), { id: '../elsewhere' })
-  expect(refused.packDir).toBeNull()
+  expect(refused.written).toBeNull()
   expect(refused.report.errors).toEqual([{ source: 'output', message: expect.stringContaining('folder name') }])
 })
 
 test('the pack follows the pack format that the app reads', async () => {
-  const { packDir } = await build()
+  const { written } = await build()
 
-  expect(packDescriptionSchema.safeParse(await readJson(packDir, 'pack.json')).error).toBeUndefined()
-  expect(packAnswerKeySchema.safeParse(await readJson(packDir, 'answers.json')).error).toBeUndefined()
-  expect((await readdir(packDir as string)).sort()).toEqual(['answers.json', 'exams', 'pack.json'])
+  expect(packDescriptionSchema.safeParse(await readJson(written, 'pack.json')).error).toBeUndefined()
+  expect(packAnswerKeySchema.safeParse(await readJson(written, 'answers.json')).error).toBeUndefined()
+  expect((await readdir(written as string)).sort()).toEqual(['answers.json', 'exams', 'pack.json'])
 })
 
 test('the description says which pages belong to each exam, module and part', async () => {
-  const { packDir } = await build()
-  const description = await readJson(packDir, 'pack.json')
+  const { written } = await build()
+  const description = await readJson(written, 'pack.json')
 
   // Exam 1 is pages 2 to 13 of the book; its own PDF counts them from 1.
   const [first, second] = description.exams
@@ -138,12 +128,12 @@ test('the description says which pages belong to each exam, module and part', as
 })
 
 test("each exam's pages are copied from the book into the exam's own PDF", async () => {
-  const { packDir } = await build()
+  const { written } = await build()
 
-  expect(await fixturePageNumbers(path.join(packDir as string, 'exams/01/pages.pdf'))).toEqual([
+  expect(await fixturePageNumbers(path.join(written as string, 'exams/01/pages.pdf'))).toEqual([
     2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,
   ])
-  expect(await fixturePageNumbers(path.join(packDir as string, 'exams/02/pages.pdf'))).toEqual([
+  expect(await fixturePageNumbers(path.join(written as string, 'exams/02/pages.pdf'))).toEqual([
     14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
   ])
 })
@@ -159,9 +149,9 @@ async function answersOf(packDir: string | null, exam: number, moduleId: string,
 }
 
 test('the answer key gives every item of every Lesen and Hören part its answer', async () => {
-  const { packDir } = await build()
+  const { written } = await build()
 
-  expect(await answersOf(packDir, 1, 'lesen', 1)).toEqual([
+  expect(await answersOf(written, 1, 'lesen', 1)).toEqual([
     [1, 'richtig'],
     [2, 'falsch'],
     [3, 'falsch'],
@@ -169,7 +159,7 @@ test('the answer key gives every item of every Lesen and Hören part its answer'
     [5, 'richtig'],
     [6, 'falsch'],
   ])
-  expect(await answersOf(packDir, 1, 'lesen', 3)).toEqual([
+  expect(await answersOf(written, 1, 'lesen', 3)).toEqual([
     [13, 'd'],
     [14, '0'],
     [15, 'a'],
@@ -178,13 +168,13 @@ test('the answer key gives every item of every Lesen and Hören part its answer'
     [18, 'j'],
     [19, 'b'],
   ])
-  expect(await answersOf(packDir, 1, 'lesen', 5)).toEqual([
+  expect(await answersOf(written, 1, 'lesen', 5)).toEqual([
     [27, 'c'],
     [28, 'a'],
     [29, 'b'],
     [30, 'a'],
   ])
-  expect(await answersOf(packDir, 1, 'hoeren', 1)).toEqual([
+  expect(await answersOf(written, 1, 'hoeren', 1)).toEqual([
     [1, 'falsch'],
     [2, 'b'],
     [3, 'richtig'],
@@ -196,7 +186,7 @@ test('the answer key gives every item of every Lesen and Hören part its answer'
     [9, 'falsch'],
     [10, 'b'],
   ])
-  expect(await answersOf(packDir, 2, 'lesen', 4)).toEqual([
+  expect(await answersOf(written, 2, 'lesen', 4)).toEqual([
     [20, 'nein'],
     [21, 'ja'],
     [22, 'ja'],
@@ -205,7 +195,7 @@ test('the answer key gives every item of every Lesen and Hören part its answer'
     [25, 'nein'],
     [26, 'nein'],
   ])
-  expect(await answersOf(packDir, 2, 'hoeren', 4)).toEqual([
+  expect(await answersOf(written, 2, 'hoeren', 4)).toEqual([
     [23, 'b'],
     [24, 'a'],
     [25, 'c'],
@@ -217,7 +207,7 @@ test('the answer key gives every item of every Lesen and Hören part its answer'
   ])
 
   // Only Lesen and Hören are scored from the key.
-  const key = await readJson(packDir, 'answers.json')
+  const key = await readJson(written, 'answers.json')
   expect(key.format).toBe(1)
   expect(key.exams.map((exam: { modules: Array<{ id: string }> }) => exam.modules.map((module) => module.id))).toEqual([
     ['lesen', 'hoeren'],
@@ -226,8 +216,8 @@ test('the answer key gives every item of every Lesen and Hören part its answer'
 })
 
 test("the description lists each part's items with the answers an answer sheet offers", async () => {
-  const { packDir } = await build()
-  const description = await readJson(packDir, 'pack.json')
+  const { written } = await build()
+  const description = await readJson(written, 'pack.json')
   const items = (moduleId: string, part: number) =>
     description.exams[0].modules.find((module: { id: string }) => module.id === moduleId).parts[part - 1].items
 
@@ -252,9 +242,9 @@ test("the description lists each part's items with the answers an answer sheet o
 
 test('a numbering misprint in the answer key is repaired, and the repair is recorded', async () => {
   // The fixture key prints exam 2, Lesen Teil 2 as "7 b  8 a  8 c  10 c  11 a  12 b".
-  const { report, packDir } = await build()
+  const { report, written } = await build()
 
-  expect(await answersOf(packDir, 2, 'lesen', 2)).toEqual([
+  expect(await answersOf(written, 2, 'lesen', 2)).toEqual([
     [7, 'b'],
     [8, 'a'],
     [9, 'c'],
@@ -264,12 +254,12 @@ test('a numbering misprint in the answer key is repaired, and the repair is reco
   ])
   const repair = { exam: 2, module: 'lesen', part: 2, item: 9, printed: 8 }
   expect(report.repairs).toEqual([repair])
-  expect((await readJson(packDir, 'answers.json')).repairs).toEqual([repair])
+  expect((await readJson(written, 'answers.json')).repairs).toEqual([repair])
 })
 
 test('recordings are matched to Hören parts by file name and copied into the pack', async () => {
-  const { packDir, files } = await build()
-  const description = await readJson(packDir, 'pack.json')
+  const { written, files } = await build()
+  const description = await readJson(written, 'pack.json')
   const recordings = (exam: number, moduleId: string) =>
     description.exams[exam - 1].modules
       .find((module: { id: string }) => module.id === moduleId)
@@ -290,7 +280,7 @@ test('recordings are matched to Hören parts by file name and copied into the pa
   expect(recordings(1, 'lesen')).toEqual([[], [], [], [], []])
 
   // The copy is the learner's file, byte for byte.
-  const copied = await readFile(path.join(packDir as string, 'exams/02/hoeren-3.mp3'))
+  const copied = await readFile(path.join(written as string, 'exams/02/hoeren-3.mp3'))
   const original = await readFile(path.join(files.audioDir, 'Modelltest-2-Hoeren-Teil-3.mp3'))
   expect(copied.equals(original)).toBe(true)
 })
@@ -303,10 +293,10 @@ test('recordings are matched to Hören parts by file name and copied into the pa
 async function buildBroken(edit: (book: FixtureBook) => void) {
   const book = fixtureBook()
   edit(book)
-  const { report, packDir, outDir } = await build(book)
+  const { report, written, outDir } = await build(book)
 
   expect(report.ok).toBe(false)
-  expect(packDir).toBeNull()
+  expect(written).toBeNull()
   expect(await readdir(outDir)).toEqual([])
   return report
 }
@@ -439,11 +429,11 @@ test('problems in the exam PDF, the answer key and the recordings are all report
 
 test('a file that is not a PDF is an error', async () => {
   const files = await writeFixtureBook(fixtureBook())
-  const { report, packDir } = await build(fixtureBook(), {
+  const { report, written } = await build(fixtureBook(), {
     answerKeyPdf: path.join(files.audioDir, 'Modelltest-1-Hoeren-Teil-1.mp3'),
   })
 
-  expect(packDir).toBeNull()
+  expect(written).toBeNull()
   expect(report.errors).toEqual([{ source: 'answer-key', message: expect.stringContaining('cannot be read as a PDF') }])
 })
 
@@ -455,16 +445,37 @@ test('an existing pack is left alone unless the build is told to replace it', as
   smaller.recordings = smaller.recordings.slice(0, 4)
 
   const refused = await build(smaller, { outDir: first.outDir })
-  expect(refused.packDir).toBeNull()
+  expect(refused.written).toBeNull()
   expect(refused.report.errors).toEqual([{ source: 'output', message: expect.stringContaining('already exists') }])
-  expect((await readJson(first.packDir, 'pack.json')).examCount).toBe(2)
+  expect((await readJson(first.written, 'pack.json')).examCount).toBe(2)
 
   const replaced = await build(smaller, { outDir: first.outDir, replace: true })
   expect(replaced.report.errors).toEqual([])
-  expect((await readJson(replaced.packDir, 'pack.json')).examCount).toBe(1)
+  expect((await readJson(replaced.written, 'pack.json')).examCount).toBe(1)
   // Nothing of the old pack is left behind, and no working folder either.
-  expect((await readdir(first.outDir)).sort()).toEqual(['fixture-book', 'packs.json'])
+  expect(await readdir(first.outDir)).toEqual(['fixture-book'])
   expect(await readdir(path.join(first.outDir, 'fixture-book', 'exams'))).toEqual(['01'])
+})
+
+test('an existing book zip is left alone unless the build is told to replace it', async () => {
+  const first = await build(fixtureBook(), { zip: true })
+  expect(first.written).toBe(path.join(first.outDir, 'fixture-book.zip'))
+  const before = await readFile(first.written as string)
+  const smaller = fixtureBook()
+  smaller.examPages = smaller.examPages.slice(0, 13)
+  smaller.keyPages = smaller.keyPages.slice(0, 1)
+  smaller.recordings = smaller.recordings.slice(0, 4)
+
+  const refused = await build(smaller, { outDir: first.outDir, zip: true })
+  expect(refused.written).toBeNull()
+  expect(refused.report.errors).toEqual([{ source: 'output', message: expect.stringContaining('already exists') }])
+  expect(await readFile(first.written as string)).toEqual(before)
+
+  const replaced = await build(smaller, { outDir: first.outDir, zip: true, replace: true })
+  expect(replaced.report.errors).toEqual([])
+  expect((await readFile(replaced.written as string)).length).toBeLessThan(before.length)
+  // Only the zip: no pack folder, no working files.
+  expect(await readdir(first.outDir)).toEqual(['fixture-book.zip'])
 })
 
 // ---------------------------------------------------------------------------
@@ -472,11 +483,11 @@ test('an existing pack is left alone unless the build is told to replace it', as
 // ---------------------------------------------------------------------------
 
 test("a book with another layout is read with that book's profile", async () => {
-  const { report, packDir } = await build(otherBook(), { profile: otherBookProfile })
+  const { report, written } = await build(otherBook(), { profile: otherBookProfile })
   expect(report.errors).toEqual([])
   expect(report.repairs).toEqual([])
 
-  const description = await readJson(packDir, 'pack.json')
+  const description = await readJson(written, 'pack.json')
   expect(description.examCount).toBe(2)
   // The contents page, the introduction and the transcripts belong to no exam.
   expect(description.exams.map((exam: { sourcePages: unknown }) => exam.sourcePages)).toEqual([
@@ -511,21 +522,21 @@ test("a book with another layout is read with that book's profile", async () => 
   ])
 
   // The key has no part headings: answers are cut into parts by item count.
-  expect(await answersOf(packDir, 1, 'lesen', 1)).toEqual([
+  expect(await answersOf(written, 1, 'lesen', 1)).toEqual([
     [1, 'richtig'],
     [2, 'falsch'],
     [3, 'richtig'],
   ])
-  expect(await answersOf(packDir, 1, 'lesen', 2)).toEqual([
+  expect(await answersOf(written, 1, 'lesen', 2)).toEqual([
     [4, 'b'],
     [5, 'a'],
   ])
-  expect(await answersOf(packDir, 2, 'lesen', 1)).toEqual([
+  expect(await answersOf(written, 2, 'lesen', 1)).toEqual([
     [1, 'falsch'],
     [2, 'falsch'],
     [3, 'richtig'],
   ])
-  expect(await answersOf(packDir, 2, 'hoeren', 2)).toEqual([
+  expect(await answersOf(written, 2, 'hoeren', 2)).toEqual([
     [3, 'c'],
     [4, 'a'],
   ])
@@ -551,9 +562,9 @@ test("a book with another layout is read with that book's profile", async () => 
 test('with track numbers, a missing recording is an error rather than a shifted mapping', async () => {
   const book = otherBook()
   book.recordings = book.recordings.filter((name) => name !== 'CD1/Track 3.mp3')
-  const { report, packDir } = await build(book, { profile: otherBookProfile })
+  const { report, written } = await build(book, { profile: otherBookProfile })
 
-  expect(packDir).toBeNull()
+  expect(written).toBeNull()
   expect(report.errors).toEqual([
     { source: 'recordings', message: expect.stringMatching(/^Found 3 recordings, but .* need 4$/) },
   ])
@@ -566,10 +577,10 @@ test('a part may have several recordings, kept in file-name order', async () => 
       ? ['Modelltest-1-Hoeren-Teil-1b.mp3', 'Modelltest-1-Hoeren-Teil-1a.mp3']
       : [name],
   )
-  const { report, packDir } = await build(book)
+  const { report, written } = await build(book)
 
   expect(report.errors).toEqual([])
-  const description = await readJson(packDir, 'pack.json')
+  const description = await readJson(written, 'pack.json')
   expect(description.exams[0].modules[1].parts[0].recordings).toEqual([
     { file: 'exams/01/hoeren-1-1.mp3', source: 'Modelltest-1-Hoeren-Teil-1a.mp3' },
     { file: 'exams/01/hoeren-1-2.mp3', source: 'Modelltest-1-Hoeren-Teil-1b.mp3' },
@@ -577,9 +588,9 @@ test('a part may have several recordings, kept in file-name order', async () => 
 })
 
 test('a different number of exams than the profile expects is an error', async () => {
-  const { report, packDir } = await build(fixtureBook(), { profile: { exams: 15 } })
+  const { report, written } = await build(fixtureBook(), { profile: { exams: 15 } })
 
-  expect(packDir).toBeNull()
+  expect(written).toBeNull()
   expect(report.errors).toContainEqual({
     source: 'exam-pdf',
     message: 'The profile says the book has 15 exams, but 2 exam headings were found',
@@ -587,7 +598,7 @@ test('a different number of exams than the profile expects is an error', async (
 })
 
 test('a profile with a mistake in it is reported before any file is read', async () => {
-  const { report, packDir } = await build(fixtureBook(), {
+  const { report, written } = await build(fixtureBook(), {
     profile: {
       examPdf: { exam: '^Modelltest (\\d+' },
       recordings: { file: '^Track (\\d+)$' },
@@ -596,7 +607,7 @@ test('a profile with a mistake in it is reported before any file is read', async
     },
   })
 
-  expect(packDir).toBeNull()
+  expect(written).toBeNull()
   expect(report.errors.map((error) => error.source)).toEqual(['profile', 'profile', 'profile'])
   expect(report.errors.map((error) => error.message).join('\n')).toMatch(/examPdf\.exam: is not a valid pattern/)
   expect(report.errors.map((error) => error.message).join('\n')).toMatch(/recordings\.file: needs either/)
@@ -604,14 +615,14 @@ test('a profile with a mistake in it is reported before any file is read', async
 })
 
 test('a pattern without the group that carries the number is a mistake in the profile', async () => {
-  const { report, packDir } = await build(fixtureBook(), {
+  const { report, written } = await build(fixtureBook(), {
     profile: {
       examPdf: { exam: '^Modelltest \\d+$' },
       answerKey: { part: '^Teil \\d+', item: '(\\d+) [a-c]' },
     },
   })
 
-  expect(packDir).toBeNull()
+  expect(written).toBeNull()
   expect(report.errors).toEqual([
     { source: 'profile', message: expect.stringMatching(/^examPdf\.exam: .*group/) },
     { source: 'profile', message: expect.stringMatching(/^answerKey\.part: .*group/) },
@@ -626,9 +637,9 @@ test.each([
   ['answerKey.answers', { answerKey: { ...otherBookProfile?.answerKey, answers: undefined } }, 'answer-key'],
   ['recordings.ignore', { recordings: { ...otherBookProfile?.recordings, ignore: undefined } }, 'recordings'],
 ] as const)('that book does not build without %s in its profile', async (_key, change, source) => {
-  const { report, packDir } = await build(otherBook(), { profile: { ...otherBookProfile, ...change } })
+  const { report, written } = await build(otherBook(), { profile: { ...otherBookProfile, ...change } })
 
-  expect(packDir).toBeNull()
+  expect(written).toBeNull()
   expect(new Set(report.errors.map((error) => error.source))).toEqual(new Set([source]))
 })
 
@@ -643,14 +654,14 @@ test('exam pages set in columns are read column by column, and parts that share 
   })
 
   const asOneColumn = await build(book)
-  expect(asOneColumn.packDir).toBeNull()
+  expect(asOneColumn.written).toBeNull()
   expect(asOneColumn.report.errors).toEqual([
     { source: 'exam-pdf', message: expect.stringMatching(/^Exam 1, Lesen .*Missing: part 3, 4\b/) },
   ])
 
-  const { report, packDir } = await build(book, { profile: { examPdf: { columns: 2 } } })
+  const { report, written } = await build(book, { profile: { examPdf: { columns: 2 } } })
   expect(report.errors).toEqual([])
-  const description = await readJson(packDir, 'pack.json')
+  const description = await readJson(written, 'pack.json')
   expect(description.exams[0].modules[0].parts.map((part: { sourcePages: unknown }) => part.sourcePages)).toEqual([
     { first: 2, last: 2 },
     { first: 3, last: 4 },
@@ -671,10 +682,10 @@ test('choices may be written in capitals; the key is matched to them and keeps t
         : (part.choices as string[][]).map(capitals),
     })),
   }))
-  const { report, packDir } = await build(fixtureBook(), { profile: { modules } })
+  const { report, written } = await build(fixtureBook(), { profile: { modules } })
 
   expect(report.errors).toEqual([])
-  expect(await answersOf(packDir, 1, 'lesen', 1)).toEqual([
+  expect(await answersOf(written, 1, 'lesen', 1)).toEqual([
     [1, 'RICHTIG'],
     [2, 'FALSCH'],
     [3, 'FALSCH'],
@@ -682,7 +693,7 @@ test('choices may be written in capitals; the key is matched to them and keeps t
     [5, 'RICHTIG'],
     [6, 'FALSCH'],
   ])
-  expect((await answersOf(packDir, 1, 'lesen', 3))[0]).toEqual([13, 'D'])
+  expect((await answersOf(written, 1, 'lesen', 3))[0]).toEqual([13, 'D'])
 })
 
 test('a pattern matches however the PDF and the profile spell their umlauts', async () => {
@@ -704,17 +715,17 @@ test('a pattern matches however the PDF and the profile spell their umlauts', as
 
 test('a book whose headings cannot be read is cut into exams by the layout in its profile', async () => {
   const unreadable = await build(scannedBook())
-  expect(unreadable.packDir).toBeNull()
+  expect(unreadable.written).toBeNull()
 
-  const { report, packDir } = await build(scannedBook(), { profile: scannedBookProfile })
+  const { report, written } = await build(scannedBook(), { profile: scannedBookProfile })
   expect(report.errors).toEqual([])
   // No heading is looked for, so none is reported.
   expect(report.headings).toEqual([])
 
   // The scan has its pages where the default book has them, so the pack is the same.
   const fromHeadings = await build()
-  expect(await readJson(packDir, 'pack.json')).toEqual(await readJson(fromHeadings.packDir, 'pack.json'))
-  expect(await fixturePageNumbers(path.join(packDir as string, 'exams/02/pages.pdf'))).toEqual([
+  expect(await readJson(written, 'pack.json')).toEqual(await readJson(fromHeadings.written, 'pack.json'))
+  expect(await fixturePageNumbers(path.join(written as string, 'exams/02/pages.pdf'))).toEqual([
     14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
   ])
 })
@@ -722,10 +733,10 @@ test('a book whose headings cannot be read is cut into exams by the layout in it
 test('with a layout the exam PDF needs no text layer at all', async () => {
   const book = scannedBook()
   book.examPages = book.examPages.map(() => [])
-  const { report, packDir } = await build(book, { profile: scannedBookProfile })
+  const { report, written } = await build(book, { profile: scannedBookProfile })
 
   expect(report.errors).toEqual([])
-  const description = await readJson(packDir, 'pack.json')
+  const description = await readJson(written, 'pack.json')
   expect(description.exams.map((exam: { sourcePages: unknown }) => exam.sourcePages)).toEqual([
     { first: 2, last: 13 },
     { first: 14, last: 25 },
@@ -820,16 +831,16 @@ test.each([
     /^examPdf\.layout\.modules\.hoeren\.parts\.1: starts on page 7, before the one before it ends on page 8$/,
   ],
 ] as const)('a layout %s is a mistake in the profile', async (_case, profile, message) => {
-  const { report, packDir } = await build(scannedBook(), { profile })
+  const { report, written } = await build(scannedBook(), { profile })
 
-  expect(packDir).toBeNull()
+  expect(written).toBeNull()
   expect(report.errors).toEqual([{ source: 'profile', message: expect.stringMatching(message) }])
 })
 
 test('a layout that puts an exam past the end of the exam PDF is an error', async () => {
-  const { report, packDir } = await build(scannedBook(), { profile: { ...scannedBookProfile, exams: 3 } })
+  const { report, written } = await build(scannedBook(), { profile: { ...scannedBookProfile, exams: 3 } })
 
-  expect(packDir).toBeNull()
+  expect(written).toBeNull()
   expect(report.errors).toEqual([
     { source: 'exam-pdf', message: 'The layout puts exam 3 on pages 26 to 37, but the exam PDF has 25 pages' },
   ])
@@ -838,16 +849,16 @@ test('a layout that puts an exam past the end of the exam PDF is an error', asyn
 test('an answer printed without its number is taken by its place, and listed as a repair', async () => {
   // The scanned key prints exam 1, Hören Teil 1 as "1 falsch  2 b  Richtig  4 a ...",
   // and Lesen Teil 5 as "27 c  28 a  29" with "b  30 a" on the next line.
-  const { report, packDir } = await build(scannedBook(), { profile: scannedBookProfile })
+  const { report, written } = await build(scannedBook(), { profile: scannedBookProfile })
 
   expect(report.errors).toEqual([])
-  expect((await answersOf(packDir, 1, 'hoeren', 1)).slice(0, 4)).toEqual([
+  expect((await answersOf(written, 1, 'hoeren', 1)).slice(0, 4)).toEqual([
     [1, 'falsch'],
     [2, 'b'],
     [3, 'richtig'],
     [4, 'a'],
   ])
-  expect(await answersOf(packDir, 1, 'lesen', 5)).toEqual([
+  expect(await answersOf(written, 1, 'lesen', 5)).toEqual([
     [27, 'c'],
     [28, 'a'],
     [29, 'b'],
@@ -858,8 +869,8 @@ test('an answer printed without its number is taken by its place, and listed as 
     { exam: 2, module: 'lesen', part: 2, item: 9, printed: 8 },
   ]
   expect(report.repairs).toEqual(repairs)
-  const key = await readJson(packDir, 'answers.json')
+  const key = await readJson(written, 'answers.json')
   expect(key.repairs).toEqual(repairs)
   expect(packAnswerKeySchema.safeParse(key).error).toBeUndefined()
-  expect(formatReport(report, packDir)).toContain('Exam 1, Hören Teil 1: item 3 is printed without a number')
+  expect(formatReport(report, written)).toContain('Exam 1, Hören Teil 1: item 3 is printed without a number')
 })

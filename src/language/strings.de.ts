@@ -8,6 +8,12 @@ export const de: Strings = {
   appName: 'deutsch-tree',
   appDescription:
     'Deutsch von null bis zur Prüfung Goethe B1: ein Baum aus kleinen Themen, jedes mit einer Erklärung und einem Test.',
+  installBar: 'Deutsch Tree installieren',
+  installWhy:
+    'Am besten installierst du Deutsch Tree. Dann öffnet es sich wie eine App, geht auch ohne Internet und dein Fortschritt ist sicher.',
+  installStepsIos: 'Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“.',
+  installStepsMac: 'Wähle oben in der Menüleiste „Ablage“ und dann „Zum Dock hinzufügen“.',
+  install: 'Installieren',
   language: 'Sprache',
   number: (value) => String(value),
   loading: 'Die Seite lädt …',
@@ -235,6 +241,8 @@ export const de: Strings = {
   savedByNewerVersion:
     'Der Fortschritt in diesem Browser kommt von einer neueren Version von deutsch-tree. Lade die Seite neu, dann hast du diese Version. Bis dann siehst du deinen Fortschritt nicht, und nichts wird gespeichert.',
   reload: 'Seite neu laden',
+  newVersionReady: 'Eine neue Version ist da',
+  newVersionThen: ' · ',
   milestoneLevel: (level) => `Du hast alle ${level}-Themen gemacht, die es bis jetzt gibt.`,
   milestoneTopics: (count) => `Du hast ${count} Themen gemacht.`,
   suggestBackup: 'Dein Fortschritt ist nur in diesem Browser gespeichert. Eine Kopie in einer Datei macht ihn sicher.',
@@ -337,19 +345,53 @@ export const de: Strings = {
   packsTitle: 'Deine Prüfungsbücher',
   packsIntro:
     'Übungsprüfungen aus einem Buch, das du hast: mit den Seiten, den Hörtexten und den Lösungen aus dem Buch.',
-  noPackTitle: 'Kein Prüfungsbuch gefunden',
-  noPackSteps: [
-    'Ein Buch mit Übungsprüfungen kannst du als privates Paket dazunehmen. Du machst das Paket einmal aus den Dateien vom Buch, mit dem Befehl pnpm pack:build.',
-    'Leg den Ordner vom Paket in den Ordner „private“. Im Ordner mit den Startdateien ist er im Ordner „app“. Starte die App mit ihrer Startdatei. Dann öffne diese Seite noch einmal.',
-    'Pakete sind nie auf der öffentlichen Website. Nur die App auf deinem eigenen Computer findet sie. So bleibt das Buch bei dir.',
+  booksHowTo: [
+    'Ein Buch ist eine ZIP-Datei, zum Beispiel auf deinem USB-Stick.',
+    'Drück auf „Buch dazunehmen“ und wähl diese ZIP-Datei. Das Buch wird in diesen Browser auf diesem Laptop kopiert. Nichts wird hochgeladen. Die ZIP-Datei bleibt, wo sie ist. So kannst du sie auch auf einem anderen Laptop dazunehmen.',
   ],
-  phoneTitle: 'Auf dem Handy oder Tablet',
-  phoneIntro:
-    'Verbinde es mit demselben WLAN wie diesen Computer. Öffne dann diese Adresse im Browser. Die App muss hier weiterlaufen.',
-  phoneProgress:
-    'Das Handy hat seinen eigenen Fortschritt. Mit „Fortschritt sichern“ bringst du ihn von einem Gerät zum anderen.',
-  packUnreadable: (folder) =>
-    `Das Paket im Ordner „${folder}“ kann man nicht lesen. Mach es noch einmal mit pnpm pack:build.`,
+  addBook: 'Buch dazunehmen',
+  addingBook: 'Das Buch kommt dazu',
+  addingBookProgress: (percent) => `Das Buch kommt dazu … ${percent} %`,
+  bookAdded: (name) => `„${name}“ ist jetzt da.`,
+  bookNotAdded: 'Diese Datei kann man nicht als Buch dazunehmen. Nichts wurde gespeichert.',
+  bookProblems: {
+    'not-a-zip':
+      'Diese Datei ist keine ZIP-Datei, oder sie wurde nur zum Teil kopiert. Wähl die ZIP-Datei vom Buch oder kopier sie noch einmal.',
+    'unsupported-zip':
+      'Diese ZIP-Datei ist so gepackt, dass die App sie nicht lesen kann, zum Beispiel mit einem Passwort. Nimm die ZIP-Datei vom Buch so, wie sie gemacht wurde.',
+    'no-description': 'In dieser ZIP-Datei ist kein Buch: Die Beschreibung vom Buch (pack.json) fehlt.',
+    'description-unreadable':
+      'Die Beschreibung vom Buch in dieser ZIP-Datei (pack.json) hat nicht die richtige Form. Die App kann sie nicht lesen.',
+    'no-answer-key': 'In dieser ZIP-Datei fehlen die Lösungen (answers.json).',
+    'answer-key-unreadable':
+      'Die Lösungen in dieser ZIP-Datei (answers.json) haben nicht die richtige Form. Die App kann sie nicht lesen.',
+    'file-missing':
+      'In dieser ZIP-Datei fehlen Dateien vom Buch. Kopier die ZIP-Datei noch einmal von dort, wo sie gemacht wurde.',
+    'answer-key-mismatch':
+      'Die Lösungen passen nicht zum Buch: Die Prüfungen, Teile oder Aufgaben sind nicht die aus der Beschreibung.',
+    damaged:
+      'Diese ZIP-Datei ist kaputt: Eine Datei darin ist nicht so, wie die ZIP-Datei sagt. Kopier die ZIP-Datei noch einmal.',
+    'no-room':
+      'Auf diesem Laptop ist nicht genug Platz für das Buch. Mach etwas Platz frei und nimm es dann noch einmal dazu.',
+    'no-storage':
+      'Dieser Browser speichert keine Dateien für diese Seite, zum Beispiel in einem privaten Fenster. Öffne die App in einem normalen Fenster und nimm das Buch dort dazu.',
+    'not-stored': 'Das Buch konnte nicht in diesen Browser kopiert werden. Versuch es noch einmal.',
+  },
+  booksNone:
+    'In diesem Browser ist noch kein Buch. Hast du schon einmal ein Buch dazugenommen? Dann hat der Browser vielleicht seine Daten gelöscht. Nimm die ZIP-Datei einfach noch einmal dazu.',
+  bookAlreadyAdded: (name) => `„${name}“ ist schon da. Ersetzen?`,
+  bookReplaceText: 'Dann ist das Buch in diesem Browser das Buch aus dieser ZIP-Datei.',
+  replaceBook: 'Buch ersetzen',
+  keepBook: 'Mein Buch behalten',
+  bookReplaced: (name) => `„${name}“ ist ersetzt.`,
+  removeBook: 'Entfernen',
+  removeBookQuestion: (name) => `„${name}“ aus diesem Browser entfernen?`,
+  removeBookText: 'Die Seiten, Hörtexte und Lösungen werden hier gelöscht. Die ZIP-Datei bleibt, wo sie ist.',
+  removeBookConfirm: 'Buch entfernen',
+  keepIt: 'Behalten',
+  bookRemoved: (name) => `„${name}“ ist entfernt.`,
+  packUnreadable: (book) =>
+    `Das Buch „${book}“ in diesem Browser kann man nicht lesen. Nimm seine ZIP-Datei noch einmal dazu.`,
   examCount: (count) => (count === 1 ? '1 Prüfung' : `${count} Prüfungen`),
   packExam: (number) => `Prüfung ${number}`,
   moduleNotScored:
@@ -359,7 +401,7 @@ export const de: Strings = {
   bookPagesHeading: 'Seiten aus dem Buch',
   bookPage: (page) => `Seite ${page} im Buch`,
   bookPagesFailed:
-    'Die Seiten lassen sich nicht zeigen. Vielleicht ist das Paket kaputt. Mach es noch einmal mit pnpm pack:build.',
+    'Die Seiten lassen sich nicht zeigen. Vielleicht ist das Buch kaputt. Nimm seine ZIP-Datei noch einmal dazu.',
   recording: 'Hörtext',
   recordingOf: (place, count) => `Hörtext ${place} von ${count}`,
   answerSheet: 'Antwortbogen',
@@ -373,7 +415,7 @@ export const de: Strings = {
   partRight: (correct, total) => `${correct} von ${total}`,
   moduleScoreLater: 'Die Punkte von 100 für den ganzen Teil kommen, wenn du jeden Teil geprüft hast.',
   answerKeyUnreadable:
-    'Die Lösungen von diesem Paket kann man nicht lesen. Darum gibt es für diesen Teil keine Punkte. Mach das Paket noch einmal mit pnpm pack:build.',
+    'Die Lösungen von diesem Buch kann man nicht lesen. Darum gibt es für diesen Teil keine Punkte. Nimm die ZIP-Datei vom Buch noch einmal dazu.',
 
   reference: 'Nachschlagen',
   search: 'Suche',

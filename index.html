@@ -9,10 +9,15 @@
       name="description"
       content="Everything from zero to the Goethe B1 exam as a tree of small topics, each with an explanation and a test."
     />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23201d1a'/%3E%3C/svg%3E"
-    />
+    <!-- The installed app: public/manifest.webmanifest, and the icons drawn from public/icons/icon.svg (`pnpm icons`). -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <!-- iOS: Share, then Add to Home Screen opens the app full screen under this name and icon. -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Deutsch Tree" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <title>deutsch-tree</title>
   </head>
   <body>

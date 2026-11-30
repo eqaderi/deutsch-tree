@@ -12,7 +12,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "pnpm typecheck && pnpm lint && pnpm content:check && pnpm test:unit && pnpm test:browser",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/service-worker",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "content:check": "node src/content-pipeline/cli.ts",
@@ -21,7 +21,7 @@
     "review:migrate": "node src/content-pipeline/review-cli.ts migrate",
     "audio:generate": "node src/audio/cli.ts",
     "pack:build": "node src/pack-builder/cli.ts",
-    "share": "vite build && node src/start-files/cli.ts",
+    "icons": "node src/app-install/icons-cli.ts",
     "vocabulary:scope": "node src/vocabulary-scope/cli.ts",
     "vocabulary:approval": "node src/vocabulary-scope/approval-cli.ts",
     "test:unit": "vitest run",
@@ -35,6 +35,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.3",
+    "workbox-range-requests": "^7.4.1",
     "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },
@@ -45,9 +46,11 @@
     "@types/react": "^19.3.2",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "fflate": "^0.8.3",
     "pdf-lib": "^1.17.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
+    "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
   }
 }

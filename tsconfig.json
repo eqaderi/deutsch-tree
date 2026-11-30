@@ -18,5 +18,7 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "tests", "*.ts"]
+  "include": ["src", "tests", "*.ts"],
+  // The service worker runs in a worker, not a page: src/service-worker/tsconfig.json checks it.
+  "exclude": ["src/service-worker"]
 }

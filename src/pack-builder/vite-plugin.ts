@@ -15,8 +15,7 @@
 import { existsSync, readdirSync, realpathSync } from 'node:fs'
 import path from 'node:path'
 import type { Plugin } from 'vite'
-import { PACK_LIST_FILE, PACKS_FOLDER } from '../content-model/pack.ts'
-import { listPacks } from './pack-list.ts'
+import { PACKS_FOLDER } from '../content-model/pack.ts'
 
 const REASON = 'Private packs are never published.'
 
@@ -115,34 +114,6 @@ export function keepPacksOutOfTheSite(): Plugin {
         const found = path.join(folder.parentPath, folder.name)
         throw new Error(`${found} exists: the built site holds a private folder. ${REASON}`)
       }
-    },
-  }
-}
-
-/**
- * Lets `pnpm dev` find the packs with nothing to set up: it answers
- * private/packs.json from the folder as it is now, so a pack built or copied
- * in appears on the next reload. The packs' own files are served from the
- * folder like every other file of the project. Not part of a build.
- */
-export function packsOnTheDevServer(): Plugin {
-  return {
-    name: 'deutsch-tree:packs-on-the-dev-server',
-    apply: 'serve',
-    configureServer(server) {
-      const listUrl = `/${PACKS_FOLDER}/${PACK_LIST_FILE}`
-      server.middlewares.use(async (request, response, next) => {
-        const { pathname } = new URL(request.url ?? '/', 'http://localhost')
-        if (pathname !== listUrl) return next()
-        try {
-          const list = await listPacks(path.resolve(server.config.root, PACKS_FOLDER))
-          response.setHeader('content-type', 'application/json; charset=utf-8')
-          response.setHeader('cache-control', 'no-store')
-          response.end(JSON.stringify(list))
-        } catch (error) {
-          next(error)
-        }
-      })
     },
   }
 }

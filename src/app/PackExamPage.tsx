@@ -1,6 +1,7 @@
-import { use, useId, useState } from 'react'
+import { use, useEffect, useId, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
-import type { PackAnswerKey, PackDescription, PackExam, PackModule, PackPart } from '../content-model/pack.ts'
+import type { StoredBook } from '../book-store/index.ts'
+import type { PackAnswerKey, PackExam, PackModule, PackPart } from '../content-model/pack.ts'
 import { useLanguage } from '../language/index.tsx'
 import { MAXIMUM_SCORE, type SheetResult, scoreAnswerSheet, scoreModule } from '../learning-engine/index.ts'
 import { answersOf, fileOfPack, findPacks, loadAnswerKey, moduleOf } from '../pack-loader/index.ts'
@@ -22,14 +23,14 @@ import { BackLink, PageTitle } from './PageTitle.tsx'
 export function PackExamPage() {
   const params = useParams()
   const packs = use(findPacks())
-  const pack = packs.find((candidate) => candidate.id === params.pack)
-  const description = pack && 'description' in pack ? pack.description : undefined
-  const place = description && moduleOf(description, Number(params.exam), params.module ?? '')
-  if (!description || !place) return <NotFound />
+  const listed = packs.find((candidate) => candidate.id === params.pack)
+  const book = listed && 'description' in listed ? listed : undefined
+  const place = book && moduleOf(book.description, Number(params.exam), params.module ?? '')
+  if (!book || !place) return <NotFound />
   return (
     <ModuleView
-      key={`${description.id}/${place.exam.number}/${place.module.id}`}
-      pack={description}
+      key={`${book.id}/${place.exam.number}/${place.module.id}`}
+      book={book}
       exam={place.exam}
       module={place.module}
     />
@@ -37,14 +38,15 @@ export function PackExamPage() {
 }
 
 interface ModuleViewProps {
-  pack: PackDescription
+  book: StoredBook
   exam: PackExam
   module: PackModule
 }
 
-function ModuleView({ pack, exam, module }: ModuleViewProps) {
+function ModuleView({ book, exam, module }: ModuleViewProps) {
   const { strings } = useLanguage()
-  const key = use(loadAnswerKey(pack.id))
+  const pack = book.description
+  const key = use(loadAnswerKey(book))
   const [search] = useSearchParams()
   const part = module.parts.find((candidate) => String(candidate.number) === search.get('part')) ?? module.parts[0]
   const [marks, setMarks] = useState<Partial<Record<number, SheetMarks>>>({})
@@ -82,12 +84,12 @@ function ModuleView({ pack, exam, module }: ModuleViewProps) {
       )}
 
       <div className="exam-view">
-        <BookPages file={fileOfPack(pack.id, exam.pagesFile)} pages={shown.pages} bookPages={shown.sourcePages} />
+        <BookPages file={fileOfPack(book, exam.pagesFile)} pages={shown.pages} bookPages={shown.sourcePages} />
         <div className="exam-view-side">
           {part ? (
             <PartSheet
               key={part.number}
-              packId={pack.id}
+              book={book}
               answerKey={key}
               exam={exam}
               module={module}
@@ -110,7 +112,7 @@ function ModuleView({ pack, exam, module }: ModuleViewProps) {
 }
 
 interface PartSheetProps {
-  packId: string
+  book: StoredBook
   answerKey: PackAnswerKey | undefined
   exam: PackExam
   module: PackModule
@@ -123,14 +125,14 @@ interface PartSheetProps {
 }
 
 /** One part: its recordings, then its answer sheet, or its result once it is checked. */
-function PartSheet({ packId, answerKey, exam, module, part, marks, onMarks, result, onResult }: PartSheetProps) {
+function PartSheet({ book, answerKey, exam, module, part, marks, onMarks, result, onResult }: PartSheetProps) {
   const { strings } = useLanguage()
   const answers = answerKey && answersOf(answerKey, exam.number, module.id, part)
   const next = module.parts[module.parts.indexOf(part) + 1]
 
   return (
     <>
-      {part.recordings.length > 0 && <Recordings packId={packId} part={part} />}
+      {part.recordings.length > 0 && <Recordings book={book} part={part} />}
       {!answers ? (
         <section className="panel message" role="alert">
           <p>{strings.answerKeyUnreadable}</p>
@@ -164,7 +166,7 @@ function PartSheet({ packId, answerKey, exam, module, part, marks, onMarks, resu
 }
 
 /** The recordings of a listening part, in playing order. They load when the learner presses play. */
-function Recordings({ packId, part }: { packId: string; part: PackPart }) {
+function Recordings({ book, part }: { book: StoredBook; part: PackPart }) {
   const { strings } = useLanguage()
   const id = useId()
   return (
@@ -177,12 +179,31 @@ function Recordings({ packId, part }: { packId: string; part: PackPart }) {
           {part.recordings.length > 1 && (
             <figcaption className="secondary">{strings.recordingOf(index + 1, part.recordings.length)}</figcaption>
           )}
-          {/* Loaded only when the learner plays it, like every recording of the app. */}
-          {/* biome-ignore lint/a11y/useMediaCaption: a recording from the learner's own book; the book has no captions to give. */}
-          <audio controls preload="none" src={fileOfPack(packId, recording.file)} />
+          <Recording address={fileOfPack(book, recording.file)} />
         </figure>
       ))}
     </section>
+  )
+}
+
+/** One recording's player, once the address of its file is known. */
+function Recording({ address }: { address: Promise<string> }) {
+  const [src, setSrc] = useState<string>()
+  useEffect(() => {
+    let current = true
+    setSrc(undefined)
+    address.then(
+      (url) => current && setSrc(url),
+      () => {},
+    )
+    return () => {
+      current = false
+    }
+  }, [address])
+  return (
+    // Loaded only when the learner plays it, like every recording of the app.
+    // biome-ignore lint/a11y/useMediaCaption: a recording from the learner's own book; the book has no captions to give.
+    <audio controls preload="none" src={src} />
   )
 }
 

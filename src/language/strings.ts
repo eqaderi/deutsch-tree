@@ -1,5 +1,6 @@
 import type { ChoosableVoice } from '../content-model/audio.ts'
 import type { ExamAudience, ExamLinkKind, NodeKind, PatternRole, Question, WordClass } from '../content-model/index.ts'
+import type { BookProblem } from '../content-model/pack.ts'
 import type { AnswerNote, ExamModule } from '../learning-engine/index.ts'
 
 /**
@@ -16,6 +17,14 @@ export const en = {
   /** The page's description, for search engines and link previews. */
   appDescription:
     'Everything from zero to the Goethe B1 exam as a tree of small topics, each with an explanation and a test.',
+  // The bar at the top of a browser tab that recommends installing the app, with the steps for the
+  // browser it is open in. "Not now" is notNow below.
+  installBar: 'Install Deutsch Tree',
+  installWhy:
+    'Installing Deutsch Tree is recommended: it opens like an app, works offline and keeps your progress safe.',
+  installStepsIos: 'Tap Share, then Add to Home Screen.',
+  installStepsMac: 'In the menu bar, choose File, then Add to Dock.',
+  install: 'Install',
   language: 'Language',
   /** A whole number as this language writes it. Use it for every number shown on its own. */
   number: (value: number) => String(value),
@@ -287,6 +296,10 @@ export const en = {
   savedByNewerVersion:
     'The progress in this browser was saved by a newer version of deutsch-tree. Reload the page to get that version. Until then your progress is not shown, and nothing you do here is saved.',
   reload: 'Reload',
+  // The line at the bottom of every page when a newer version of the app has been downloaded; Reload follows it.
+  newVersionReady: 'A new version is ready',
+  // Between the line and its Reload; screen readers skip it.
+  newVersionThen: ' · ',
   // A milestone, said once on the tree, with the suggestion to back up.
   milestoneLevel: (level: string) => `You have done every ${level} topic there is so far.`,
   milestoneTopics: (count: number) => `You have done ${count} topics.`,
@@ -394,23 +407,51 @@ export const en = {
   candidatePagesOnly: (first: number, last: number) =>
     `Use pages ${first} to ${last} only. The pages after them hold the answers, the texts of the recordings and sample answers.`,
 
-  // Private packs: practice exams from a book the learner owns, found in the private folder.
+  // Exam books: practice exams from a book the learner owns, added as a zip and kept in this browser.
   packsLink: 'Your exam books',
   packsTitle: 'Your exam books',
   packsIntro: 'Practice exams from a book you own, with its pages, its recordings and its answer key.',
-  noPackTitle: 'No exam book found',
-  noPackSteps: [
-    'A book of practice exams that you own can be added as a private pack. The pack is made once from the book’s files with the command pnpm pack:build.',
-    'Put the pack folder into the folder named “private”. In the folder with the start files, it is inside the folder “app”. Start the app with its start file, then open this page again.',
-    'Packs never appear on the public website. Only the app on your own computer finds them, so the book stays with you.',
+  booksHowTo: [
+    'A book comes as one zip file, for example on your flash disk.',
+    'Press “Add a book” and choose that zip. The book is copied into this browser on this laptop; nothing is uploaded. The zip can stay where it is, so you can add it again on another laptop.',
   ],
-  phoneTitle: 'On a phone or tablet',
-  phoneIntro:
-    'Connect it to the same Wi-Fi as this computer, and open this address in its browser. The app must keep running here.',
-  phoneProgress:
-    'The phone keeps its own progress. To move progress from one device to the other, use “Back up progress”.',
-  packUnreadable: (folder: string) =>
-    `The pack in the folder “${folder}” cannot be read. Build it again with pnpm pack:build.`,
+  addBook: 'Add a book',
+  addingBook: 'Adding the book',
+  addingBookProgress: (percent: number) => `Adding the book… ${percent}%`,
+  bookAdded: (name: string) => `“${name}” is added.`,
+  bookNotAdded: 'This file could not be added as a book. Nothing was stored.',
+  // Why, one sentence for each problem; a list of the files concerned follows where there are any.
+  bookProblems: {
+    'not-a-zip': 'This file is not a zip, or only part of it was copied. Choose the book’s zip, or copy it again.',
+    'unsupported-zip':
+      'This zip is packed in a way the app cannot read, for example with a password. Use the book’s zip as it was made.',
+    'no-description': 'This zip holds no book: it has no description of a book (pack.json).',
+    'description-unreadable': 'The description of the book in this zip (pack.json) is not in the form the app reads.',
+    'no-answer-key': 'This zip has no answer key (answers.json).',
+    'answer-key-unreadable': 'The answer key in this zip (answers.json) is not in the form the app reads.',
+    'file-missing': 'Files of the book are missing from this zip. Copy the zip again from where it was made.',
+    'answer-key-mismatch':
+      'The answer key does not fit the book: its exams, parts or items are not the ones the description names.',
+    damaged: 'This zip is damaged: a file in it is not what the zip says. Copy the zip again.',
+    'no-room': 'There is not enough room on this laptop for the book. Free some space, then add it again.',
+    'no-storage':
+      'This browser does not keep files for this site, for example in a private window. Open the app in a normal window and add the book there.',
+    'not-stored': 'The book could not be copied into this browser. Try again.',
+  } satisfies Record<Exclude<BookProblem['kind'], 'already-added'>, string>,
+  booksNone:
+    'No book is added in this browser. If you added one before, the browser may have cleared what it kept: add the zip again.',
+  bookAlreadyAdded: (name: string) => `“${name}” is already added. Replace it?`,
+  bookReplaceText: 'The book in this browser is then the one in this zip.',
+  replaceBook: 'Replace the book',
+  keepBook: 'Keep the one I have',
+  bookReplaced: (name: string) => `“${name}” is replaced.`,
+  removeBook: 'Remove',
+  removeBookQuestion: (name: string) => `Remove “${name}” from this browser?`,
+  removeBookText: 'Its pages, recordings and answer key are deleted here. The zip stays where it is.',
+  removeBookConfirm: 'Remove the book',
+  keepIt: 'Keep it',
+  bookRemoved: (name: string) => `“${name}” is removed.`,
+  packUnreadable: (book: string) => `The book “${book}” in this browser cannot be read. Add its zip again.`,
   examCount: (count: number) => (count === 1 ? '1 exam' : `${count} exams`),
   packExam: (number: number) => `Exam ${number}`,
   moduleNotScored:
@@ -419,7 +460,7 @@ export const en = {
   packPart: (number: number) => `Part ${number}`,
   bookPagesHeading: 'Pages of the book',
   bookPage: (page: number) => `Page ${page} of the book`,
-  bookPagesFailed: 'The pages could not be shown. The pack may be damaged; build it again with pnpm pack:build.',
+  bookPagesFailed: 'The pages could not be shown. The book may be damaged; add its zip again.',
   recording: 'Recording',
   recordingOf: (place: number, count: number) => `Recording ${place} of ${count}`,
   answerSheet: 'Answer sheet',
@@ -433,7 +474,7 @@ export const en = {
   partRight: (correct: number, total: number) => `${correct} of ${total}`,
   moduleScoreLater: 'The score of the module out of 100 appears once every part is checked.',
   answerKeyUnreadable:
-    'The answer key of this pack cannot be read, so it cannot score this part. Build the pack again with pnpm pack:build.',
+    'The answer key of this book cannot be read, so it cannot score this part. Add the book’s zip again.',
 
   // The two reference pages, and the links to them on every page.
   reference: 'Look up',

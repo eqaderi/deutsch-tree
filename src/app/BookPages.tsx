@@ -36,8 +36,8 @@ function openPdf(url: string): Promise<PDFDocumentProxy> {
 }
 
 interface BookPagesProps {
-  /** The address of the PDF that holds the pages. */
-  file: string
+  /** The address of the PDF that holds the pages, once it is known. */
+  file: Promise<string>
   /** The pages to show, counted in that PDF. */
   pages: PageRange
   /** The same pages counted in the learner's book, for the page numbers the learner reads. */
@@ -52,7 +52,7 @@ export function BookPages({ file, pages, bookPages }: BookPagesProps) {
   useEffect(() => {
     let current = true
     setPdf('loading')
-    openPdf(file).then(
+    file.then(openPdf).then(
       (opened) => current && setPdf(opened),
       () => current && setPdf('failed'),
     )
@@ -72,7 +72,7 @@ export function BookPages({ file, pages, bookPages }: BookPagesProps) {
       {typeof pdf === 'object' &&
         numbers.map((number) => (
           <BookPage
-            key={`${file}#${number}`}
+            key={number}
             pdf={pdf}
             number={number}
             label={strings.bookPage(bookPages.first + number - pages.first)}
