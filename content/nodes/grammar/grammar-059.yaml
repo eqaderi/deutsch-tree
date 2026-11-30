@@ -15,24 +15,30 @@ title:
 explanations:
   en:
     rule: |
-      Every German [[nomen|noun]] has a [[genus|gender]]: [[maskulin]], [[feminin]] or [[neutral]]. The [[bestimmter-artikel]] shows it: *der*, *die* or *das*. English has one word for all three: "the".
+      Every German [[nomen|noun]] has a [[genus|gender]], and the [[bestimmter-artikel]] shows it: *der*, *die* or *das*. English has one word for all three: "the".
     points:
+      - text: "Each [[genus|gender]] has its own [[artikel]]:"
+        lines:
+          - { label: "*der*", text: "a [[maskulin]] noun: *der Tisch*" }
+          - { label: "*die*", text: "a [[feminin]] noun: *die Lampe*" }
+          - { label: "*das*", text: "a [[neutral]] noun: *das Buch*" }
       - |
-        *Der* goes with a [[maskulin]] noun, *die* with a [[feminin]] one and *das* with a [[neutral]] one: *der Tisch*, *die Lampe*, *das Buch*.
-      - |
-        The [[genus|gender]] belongs to the word, not to the thing: *Tisch* (table) is [[maskulin]], and *Mädchen* (girl) is [[neutral]]. So learn every noun together with its [[artikel]].
+        ⚠️ The [[genus|gender]] belongs to the word, not to the thing: *Tisch* (table) is [[maskulin]], and *Mädchen* (girl) is [[neutral]]. So learn every noun together with its [[artikel]].
       - |
         In the [[plural]] every noun takes *die*, whatever its [[genus|gender]]: *die Kinder*.
       - |
         A German noun always begins with a capital letter: *das Kind*, not *das kind*.
   fa:
     rule: |
-      در زبان آلمانی هر [[nomen]] یک [[genus]] دارد: [[maskulin]]، [[feminin]] یا [[neutral]]. [[bestimmter-artikel]] این [[genus]] را نشان می‌دهد: *der*، *die* یا *das*. اسم‌های فارسی جنس ندارند و کلمه‌ای مثل *der* هم پیش از آن‌ها نمی‌آید.
+      در زبان آلمانی هر [[nomen]] یک [[genus]] دارد و [[bestimmter-artikel]] آن را نشان می‌دهد: *der*، *die* یا *das*. اسم‌های فارسی جنس ندارند و کلمه‌ای مثل *der* هم پیش از آن‌ها نمی‌آید.
     points:
+      - text: "هر [[genus]] یک [[artikel]] دارد:"
+        lines:
+          - { label: "*der*", text: "اسم [[maskulin]]: *der Tisch* (میز)" }
+          - { label: "*die*", text: "اسم [[feminin]]: *die Lampe* (چراغ)" }
+          - { label: "*das*", text: "اسم [[neutral]]: *das Buch* (کتاب)" }
       - |
-        *der* با اسم [[maskulin]] می‌آید، *die* با اسم [[feminin]] و *das* با اسم [[neutral]]. مثال: *der Tisch* (میز)، *die Lampe* (چراغ)، *das Buch* (کتاب).
-      - |
-        [[genus]] به خود کلمه مربوط است، نه به معنای آن: *Tisch* (میز) [[maskulin]] است و *Mädchen* (دختر) [[neutral]]. برای همین هر اسم را همراه [[artikel]] آن یاد بگیرید.
+        ⚠️ [[genus]] به خود کلمه مربوط است، نه به معنای آن: *Tisch* (میز) [[maskulin]] است و *Mädchen* (دختر) [[neutral]]. برای همین هر اسم را همراه [[artikel]] آن یاد بگیرید.
       - |
         در [[plural]] همهٔ اسم‌ها *die* می‌گیرند، هر [[genus]] که داشته باشند: *die Kinder* (بچه‌ها).
       - |

@@ -17,10 +17,12 @@ explanations:
     rule: |
       English says "there is" for one thing and "there are" for several. German says *es gibt* for both: *Es gibt einen Park.* Neither *es* nor *gibt* ever changes, also before a [[plural]]: *Es gibt viele Cafés.*
     points:
-      - |
-        What there is comes after *es gibt*, in the [[akkusativ]]. With a noun that goes with *der*, *ein* becomes *einen* and *kein* becomes *keinen*: *Hier gibt es keinen Aufzug.*
-      - |
-        With *die*, with *das* and in the [[plural]], nothing changes: *eine Apotheke*, *ein Café*, *keine Eier*.
+      - text: "What there is comes after *es gibt*, in the [[akkusativ]]:"
+        lines:
+          - label: "With *der*"
+            text: "*ein* becomes *einen* and *kein* becomes *keinen*: *Hier gibt es keinen Aufzug.*"
+          - label: "With *die*, *das* and in the [[plural]]"
+            text: "nothing changes: *eine Apotheke*, *ein Café*, *keine Eier*."
       - |
         *Gibt* stays in [[position-2]]. When another part such as *hier* comes first, *es* goes right after *gibt*: *Hier gibt es ein Café.*
       - |
@@ -29,10 +31,12 @@ explanations:
     rule: |
       در فارسی می‌گوییم «این‌جا یک پارک هست» یا «مغازه‌های زیادی هست». در زبان آلمانی برای همهٔ این‌ها *es gibt* به کار می‌رود: *Es gibt einen Park.* (یک پارک هست). در این ساخت *es* و *gibt* هیچ‌وقت عوض نمی‌شوند، حتی با اسم [[plural]]: *Es gibt viele Cafés.*
     points:
-      - |
-        چیزی که هست بعد از *es gibt* می‌آید و در [[akkusativ]] است. اگر این اسم با *der* بیاید، *ein* می‌شود *einen* و *kein* می‌شود *keinen*: *Hier gibt es keinen Aufzug.* (این‌جا آسانسور نیست).
-      - |
-        با *die*، با *das* و در [[plural]] چیزی عوض نمی‌شود: *eine Apotheke*، *ein Café*، *keine Eier*.
+      - text: "چیزی که هست بعد از *es gibt* می‌آید و در [[akkusativ]] است:"
+        lines:
+          - label: "با *der*"
+            text: "*ein* می‌شود *einen* و *kein* می‌شود *keinen*: *Hier gibt es keinen Aufzug.* (این‌جا آسانسور نیست)."
+          - label: "با *die*، *das* و در [[plural]]"
+            text: "چیزی عوض نمی‌شود: *eine Apotheke*، *ein Café*، *keine Eier*."
       - |
         *gibt* در [[position-2]] می‌ماند. اگر بخش دیگری مثل *hier* (این‌جا) اول جمله بیاید، *es* درست بعد از *gibt* می‌آید: *Hier gibt es ein Café.*
       - |
