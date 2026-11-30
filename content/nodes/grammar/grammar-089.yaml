@@ -14,25 +14,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      Some verbs and phrases have *es* as their subject, and this *es* stands
-      for nothing: the weather (*es regnet*, *es schneit*, *es ist kalt*), the
-      time (*Wie spät ist es? – Es ist acht Uhr.*), how someone is (*Wie geht
-      es dir? – Es geht mir gut.*) and *es gibt* (there is, there are), which
-      takes the *Akkusativ*: *Es gibt einen Park.* Many languages leave such a
-      subject out, but a German sentence always needs one, so *es* cannot be
-      dropped. When another word comes first, *es* moves behind the verb:
-      *Heute regnet es.*
+    rule: |
+      English says "it is raining" with an "it" that stands for nothing. German does the same with *es*: *Es regnet.* A German sentence always needs a [[subjekt]], so *es* cannot be left out.
+    points:
+      - |
+        This *es* is used for the weather (*es regnet*, *es ist kalt*), the time (*Es ist acht Uhr.*) and how someone is (*Wie geht es dir?*).
+      - |
+        *Es gibt* means "there is" or "there are". What follows is in the [[akkusativ]]: *Es gibt einen Park.*
+      - |
+        When another word comes first, the verb stays in [[position-2]] and *es* goes right behind it: *Heute regnet es.*
   fa:
-    rule: >
-      بعضی فعل‌ها و عبارت‌ها *es* را فاعل خود دارند، بی‌آن‌که این *es* به کسی
-      یا چیزی اشاره کند: برای هوا (*es regnet*: باران می‌بارد، *es schneit*:
-      برف می‌بارد، *es ist kalt*: هوا سرد است)، برای ساعت (*Wie spät ist es? –
-      Es ist acht Uhr.*)، برای حال کسی (*Wie geht es dir? – Es geht mir gut.*)
-      و در *es gibt* (هست، وجود دارد) که حالت *Akkusativ* می‌گیرد: *Es gibt
-      einen Park.* در فارسی این جمله‌ها فاعلی مانند *es* ندارند، ولی جملهٔ
-      آلمانی همیشه فاعل می‌خواهد؛ پس *es* را نمی‌توان حذف کرد. اگر واژهٔ
-      دیگری در آغاز جمله بیاید، *es* پس از فعل می‌نشیند: *Heute regnet es.*
+    rule: |
+      در زبان آلمانی هر جمله [[subjekt]] لازم دارد. در بعضی جمله‌ها کلمهٔ *es* [[subjekt]] است، ولی به کسی یا چیزی اشاره نمی‌کند: *Es regnet.* (باران می‌بارد). در فارسی چنین کلمه‌ای نداریم، پس *es* را جا نیندازید.
+    points:
+      - |
+        این *es* برای هوا می‌آید: *es regnet* (باران می‌بارد) و *es ist kalt* (هوا سرد است). برای ساعت و حال کسی هم می‌آید: *Es ist acht Uhr.* (ساعت هشت است) و *Wie geht es dir?* (حالت چطور است)
+      - |
+        *es gibt* یعنی «هست» یا «وجود دارد». اسم بعد از آن در [[akkusativ]] است: *Es gibt einen Park.* (یک پارک هست)
+      - |
+        اگر کلمهٔ دیگری اول جمله بیاید، فعل در [[position-2]] می‌ماند و *es* بلافاصله بعد از فعل می‌آید: *Heute regnet es.* (امروز باران می‌بارد)
   de:
     rule: >
       Bei manchen Verben ist *es* das Subjekt, aber *es* ist keine Person und
@@ -41,6 +41,32 @@ explanations:
       Akkusativ (*Es gibt einen Park.*). Ein deutscher Satz braucht immer ein
       Subjekt. Darum kann *es* nicht fehlen. Steht ein anderes Wort am Anfang,
       kommt *es* nach dem Verb: *Heute regnet es.*
+
+# es is the subject: first, or right after the verb when another word is first.
+patterns:
+  - slots:
+      - de: Es
+        role: subject
+      - de: regnet
+        role: verb
+      - de: heute
+        role: other
+  - slots:
+      - de: Heute
+        role: other
+      - de: regnet
+        role: verb
+      - de: es
+        role: subject
+  - slots:
+      - de: Hier
+        role: other
+      - de: gibt
+        role: verb
+      - de: es
+        role: subject
+      - de: einen Park
+        role: object
 
 table:
   columns:
@@ -80,26 +106,26 @@ mistakes:
   - wrong: Regnet heute.
     right: Heute regnet es.
     why:
-      en: "A German sentence needs a subject. For the weather it is *es*."
-      fa: "جملهٔ آلمانی فاعل می‌خواهد و برای هوا این فاعل *es* است."
+      en: "A German sentence needs a [[subjekt]]. For the weather it is *es*."
+      fa: "در زبان آلمانی هر جمله [[subjekt]] لازم دارد. برای هوا این [[subjekt]] کلمهٔ *es* است."
       de: "Ein deutscher Satz braucht ein Subjekt. Beim Wetter ist es *es*."
   - wrong: Heute es regnet.
     right: Heute regnet es.
     why:
-      en: "The verb comes second. When *heute* is first, *es* moves behind the verb."
-      fa: "فعل در جایگاه دوم می‌آید. وقتی *heute* در آغاز است، *es* پس از فعل می‌نشیند."
+      en: "The verb is in [[position-2]]. When *heute* comes first, *es* goes behind the verb."
+      fa: "فعل در [[position-2]] است. وقتی *heute* اول جمله است، *es* بعد از فعل می‌آید."
       de: "Das Verb steht an Position 2. Steht *heute* am Anfang, kommt *es* nach dem Verb."
   - wrong: Wie geht es du?
     right: Wie geht es dir?
     why:
-      en: "The person in *Wie geht es …?* is in the *Dativ*: *dir*, *Ihnen*."
-      fa: "شخص در *Wie geht es …?* در حالت *Dativ* می‌آید: *dir*، *Ihnen*."
+      en: "The person in *Wie geht es …?* is in the [[dativ]]: *dir*, *Ihnen*."
+      fa: "در *Wie geht es …?* آدم در [[dativ]] می‌آید: *dir*، *Ihnen*."
       de: "Bei *Wie geht es …?* steht die Person im Dativ: *dir*, *Ihnen*."
   - wrong: Hier gibt es ein Park.
     right: Hier gibt es einen Park.
     why:
-      en: "*Es gibt* takes the *Akkusativ*, so *der Park* becomes *einen Park*."
-      fa: "*es gibt* حالت *Akkusativ* می‌گیرد، پس *der Park* می‌شود *einen Park*."
+      en: "After *es gibt* the noun is in the [[akkusativ]]. *Park* goes with *der*, so *ein Park* becomes *einen Park*."
+      fa: "بعد از *es gibt* اسم در [[akkusativ]] می‌آید. *Park* با *der* می‌آید، پس *ein Park* می‌شود *einen Park*."
       de: "Nach *es gibt* steht der Akkusativ: *einen Park*."
 
 questions:
@@ -109,8 +135,8 @@ questions:
     options: [es, er, sie]
     answer: es
     explanation:
-      en: "For the weather the subject is *es*: *es schneit*."
-      fa: "برای هوا فاعل *es* است: *es schneit*."
+      en: "For the weather the [[subjekt]] is *es*: *es schneit*."
+      fa: "برای هوا [[subjekt]] کلمهٔ *es* است: *es schneit*."
       de: "Beim Wetter ist das Subjekt *es*: *es schneit*."
   - id: gap-2
     type: gap-fill
@@ -118,8 +144,8 @@ questions:
     options: [es, er, sie]
     answer: es
     explanation:
-      en: "For the time the subject is *es*: *Wie spät ist es?*"
-      fa: "برای ساعت فاعل *es* است: *Wie spät ist es?*"
+      en: "For the time the [[subjekt]] is *es*: *Wie spät ist es?*"
+      fa: "برای ساعت [[subjekt]] کلمهٔ *es* است: *Wie spät ist es?*"
       de: "Bei der Uhrzeit ist das Subjekt *es*: *Wie spät ist es?*"
   - id: gap-3
     type: gap-fill
@@ -127,8 +153,8 @@ questions:
     options: [es, er, sie]
     answer: es
     explanation:
-      en: "The phrase is *Wie geht es …?*, always with *es*."
-      fa: "این عبارت همیشه با *es* است: *Wie geht es …?*"
+      en: "The phrase is always *Wie geht es …?*, with *es*."
+      fa: "این جمله همیشه با *es* است: *Wie geht es …?*"
       de: "Man sagt immer *Wie geht es …?*, mit *es*."
   - id: gap-4
     type: gap-fill
@@ -136,8 +162,8 @@ questions:
     options: [gibt, ist, sind]
     answer: gibt
     explanation:
-      en: "“There is” is *es gibt*, with the *Akkusativ*: *einen Park*."
-      fa: "«هست، وجود دارد» می‌شود *es gibt*، با حالت *Akkusativ*: *einen Park*."
+      en: "“There is” is *es gibt*, and the noun after it is in the [[akkusativ]]: *einen Park*."
+      fa: "«… هست» می‌شود *es gibt* و اسم بعد از آن در [[akkusativ]] است: *einen Park*."
       de: "Man sagt *es gibt* mit Akkusativ: *einen Park*."
   - id: choice-1
     type: multiple-choice
@@ -145,8 +171,8 @@ questions:
     options: [ist es, es ist, ist]
     answer: ist es
     explanation:
-      en: "*Heute* is first, so the verb comes second and *es* behind it: *Heute ist es sehr kalt.*"
-      fa: "*heute* در آغاز است، پس فعل در جایگاه دوم و *es* پس از آن می‌آید: *Heute ist es sehr kalt.*"
+      en: "*Heute* comes first, so the verb is in [[position-2]] and *es* comes behind it: *Heute ist es sehr kalt.*"
+      fa: "*heute* اول جمله است، پس فعل در [[position-2]] می‌آید و *es* بعد از آن: *Heute ist es sehr kalt.*"
       de: "*Heute* steht am Anfang. Dann kommt das Verb und danach *es*: *Heute ist es sehr kalt.*"
   - id: choice-2
     type: multiple-choice
@@ -154,8 +180,8 @@ questions:
     options: [Es regnet., Regnet., Er regnet.]
     answer: Es regnet.
     explanation:
-      en: "The sentence needs a subject, and for the weather it is *es*."
-      fa: "جمله فاعل می‌خواهد و برای هوا این فاعل *es* است."
+      en: "The sentence needs a [[subjekt]], and for the weather it is *es*."
+      fa: "جمله [[subjekt]] لازم دارد و برای هوا این [[subjekt]] کلمهٔ *es* است."
       de: "Der Satz braucht ein Subjekt. Beim Wetter ist es *es*."
   - id: choice-3
     type: multiple-choice
@@ -164,79 +190,79 @@ questions:
     answer: es
     explanation:
       en: "“Is there …?” is *Gibt es …?*"
-      fa: "«… هست؟» می‌شود *Gibt es …?*"
+      fa: "«… هست» در سؤال می‌شود *Gibt es …?*"
       de: "Man fragt mit *Gibt es …?*"
   - id: true-1
     type: true-false
     prompt: Heute regnet es.
     answer: true
     explanation:
-      en: "The verb is second and *es* follows it. The sentence is correct."
-      fa: "فعل در جایگاه دوم است و *es* پس از آن آمده. جمله درست است."
+      en: "The verb is in [[position-2]] and *es* follows it. The sentence is correct."
+      fa: "فعل در [[position-2]] است و *es* بعد از آن آمده است. جمله درست است."
       de: "Das Verb steht an Position 2, *es* steht danach. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Ist kalt heute.
     answer: false
     explanation:
-      en: "The sentence has no subject: *Heute ist es kalt.*"
-      fa: "جمله فاعل ندارد: *Heute ist es kalt.*"
+      en: "The sentence has no [[subjekt]]: *Heute ist es kalt.*"
+      fa: "جمله [[subjekt]] ندارد: *Heute ist es kalt.*"
       de: "Das Subjekt fehlt: *Heute ist es kalt.*"
   - id: true-3
     type: true-false
     prompt: Es ist halb neun.
     answer: true
     explanation:
-      en: "For the time the subject is *es*. The sentence is correct."
-      fa: "برای ساعت فاعل *es* است. جمله درست است."
+      en: "For the time the [[subjekt]] is *es*. The sentence is correct."
+      fa: "برای ساعت [[subjekt]] کلمهٔ *es* است. جمله درست است."
       de: "Bei der Uhrzeit ist das Subjekt *es*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Heute es schneit.
     answer: false
     explanation:
-      en: "The verb comes second: *Heute schneit es.*"
-      fa: "فعل در جایگاه دوم می‌آید: *Heute schneit es.*"
+      en: "The verb is in [[position-2]]: *Heute schneit es.*"
+      fa: "فعل در [[position-2]] می‌آید: *Heute schneit es.*"
       de: "Das Verb steht an Position 2: *Heute schneit es.*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Wie spät ist ___? – Zehn Uhr.
     answers: [es]
     explanation:
-      en: "The time is asked with *es*: *Wie spät ist es?*"
-      fa: "ساعت را با *es* می‌پرسند: *Wie spät ist es?*"
+      en: "To ask the time you need *es*: *Wie spät ist es?*"
+      fa: "برای پرسیدن ساعت *es* لازم است: *Wie spät ist es?*"
       de: "Nach der Uhrzeit fragt man mit *es*: *Wie spät ist es?*"
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Wie geht es dir? – Danke, ___ geht mir gut.
     answers: [es]
     explanation:
-      en: "The answer keeps *es* as its subject: *Es geht mir gut.*"
-      fa: "پاسخ هم *es* را فاعل دارد: *Es geht mir gut.*"
+      en: "The answer has *es* as its [[subjekt]] too: *Es geht mir gut.*"
+      fa: "در جواب هم [[subjekt]] کلمهٔ *es* است: *Es geht mir gut.*"
       de: "Auch die Antwort hat *es* als Subjekt: *Es geht mir gut.*"
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Heute regnet ___ nicht. Die Sonne scheint!
     answers: [es]
     explanation:
-      en: "For the weather the subject is *es*, here behind the verb: *Heute regnet es nicht.*"
-      fa: "برای هوا فاعل *es* است که این‌جا پس از فعل آمده: *Heute regnet es nicht.*"
+      en: "For the weather the [[subjekt]] is *es*, here behind the verb: *Heute regnet es nicht.*"
+      fa: "برای هوا [[subjekt]] کلمهٔ *es* است که این‌جا بعد از فعل آمده است: *Heute regnet es nicht.*"
       de: "Beim Wetter ist das Subjekt *es*, hier nach dem Verb: *Heute regnet es nicht.*"
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Hier ___ (geben) es viele Restaurants.
     answers: [gibt]
     explanation:
-      en: "*Es gibt* stays singular, also before a plural: *es gibt viele Restaurants*."
-      fa: "*es gibt* مفرد می‌ماند، پیش از اسم جمع نیز: *es gibt viele Restaurants*."
+      en: "*Es gibt* stays [[singular]], also before a [[plural]]: *es gibt viele Restaurants*."
+      fa: "*es gibt* همیشه [[singular]] است، مثل «هست» در «دو سینما هست»: *es gibt viele Restaurants*."
       de: "*Es gibt* bleibt Singular, auch vor einem Plural: *es gibt viele Restaurants*."
   - id: error-1
     type: find-error
     prompt: Im Winter schneit er oft.
     answer: er
     explanation:
-      en: "For the weather the subject is *es*: *Im Winter schneit es oft.*"
-      fa: "برای هوا فاعل *es* است: *Im Winter schneit es oft.*"
+      en: "For the weather the [[subjekt]] is *es*, not *er*: *Im Winter schneit es oft.*"
+      fa: "برای هوا [[subjekt]] کلمهٔ *es* است، نه *er*: *Im Winter schneit es oft.*"
       de: "Beim Wetter ist das Subjekt *es*: *Im Winter schneit es oft.*"
   - id: error-2
     type: find-error
@@ -244,7 +270,7 @@ questions:
     answer: ist
     explanation:
       en: "“There is” is *es gibt*: *Hier gibt es einen Park.*"
-      fa: "«هست، وجود دارد» می‌شود *es gibt*: *Hier gibt es einen Park.*"
+      fa: "«… هست» می‌شود *es gibt*: *Hier gibt es einen Park.*"
       de: "Man sagt *es gibt*: *Hier gibt es einen Park.*"
   - id: order-1
     type: word-order
@@ -252,8 +278,8 @@ questions:
       - [heute, regnet, es]
       - [es, regnet, heute]
     explanation:
-      en: "The verb comes second. *Es* stands first, or right behind the verb."
-      fa: "فعل در جایگاه دوم می‌آید. *es* یا در آغاز جمله است یا درست پس از فعل."
+      en: "The verb is in [[position-2]]. *Es* comes first, or right behind the verb."
+      fa: "فعل در [[position-2]] است. *es* یا اول جمله می‌آید یا بلافاصله بعد از فعل."
       de: "Das Verb steht an Position 2. *Es* steht am Anfang oder direkt nach dem Verb."
   - id: order-2
     type: word-order
@@ -261,8 +287,8 @@ questions:
       - [wie, geht, es, Ihnen]
     end: "?"
     explanation:
-      en: "The question word comes first, then the verb, *es* and the person in the *Dativ*."
-      fa: "واژهٔ پرسشی در آغاز می‌آید، سپس فعل، *es* و شخص در حالت *Dativ*."
+      en: "The [[fragewort]] comes first, then the verb, *es*, and the person in the [[dativ]]."
+      fa: "اول [[fragewort]] می‌آید، بعد فعل، *es* و آدم در [[dativ]]."
       de: "Das Fragewort steht am Anfang, dann das Verb, *es* und die Person im Dativ."
   - id: match-1
     type: matching
@@ -272,8 +298,8 @@ questions:
       - [Wie ist das Wetter?, Es regnet.]
       - [Gibt es hier eine Bank?, "Ja, am Markt."]
     explanation:
-      en: "Each question and its answer use the same *es*: time, how someone is, weather, *es gibt*."
-      fa: "هر پرسش و پاسخش همان *es* را دارند: ساعت، حال، هوا و *es gibt*."
+      en: "Each question and its answer have the same *es*: the time, how someone is, the weather, and *es gibt*."
+      fa: "هر سؤال و جوابش همان *es* را دارند: ساعت، حال، هوا و *es gibt*."
       de: "Frage und Antwort haben das gleiche *es*: Uhrzeit, Befinden, Wetter, *es gibt*."
 
 review:

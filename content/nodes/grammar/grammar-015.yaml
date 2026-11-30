@@ -14,25 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      Most verbs make the *Perfekt* with *haben*, but some take *sein*: verbs
-      of movement from one place to another (*gehen*, *fahren*, *kommen*,
-      *fliegen*, *laufen*, *reisen*), verbs of a change such as *werden* (to
-      become, *ist geworden*), *passieren* (to happen), and *bleiben* and
-      *sein* themselves. *Sein* stands in position
-      2 and the *Partizip II* at the end, as with *haben*: *Ich bin nach Hause
-      gegangen.* Many of these verbs have an irregular *Partizip II* ending in
-      *-en*; learn it together with *ist*: *ist gegangen*, *ist geblieben*.
+    rule: |
+      English makes this past with "have" for every verb: "I have gone", "I have eaten". In German most verbs make the [[perfekt]] with *haben* too, but some take *sein*: *Ich bin nach Hause gegangen.* *Sein* stands in [[position-2]] and the [[partizip-2]] at the end, just as with *haben*.
+    points:
+      - |
+        Verbs of movement from one place to another take *sein*: *gehen* (to go), *kommen* (to come), *fahren* (to go by car or train), *fliegen* (to fly), *laufen* (to run) and *reisen* (to travel).
+      - |
+        *Werden* (to become) and *passieren* (to happen) take *sein* too, because they tell of a change or an event: *Was ist passiert?*
+      - |
+        *Bleiben* (to stay) and *sein* itself take *sein* as well, though nothing moves: *Ich bin zu Hause geblieben.*
+      - |
+        Most of these verbs are [[unregelmaessig]], and their [[partizip-2]] ends in *-en*. Learn it together with *ist*: *ist gegangen*, *ist geblieben*.
   fa:
-    rule: >
-      بیشتر فعل‌ها گذشتهٔ نقلی (*Perfekt*) را با *haben* می‌سازند، اما برخی
-      با *sein* می‌آیند: فعل‌هایی که حرکت از جایی به جای دیگر را نشان
-      می‌دهند (*gehen*، *fahren*، *kommen*، *fliegen*، *laufen*، *reisen*)،
-      فعل‌هایی که تغییر یا رخدادی را بیان می‌کنند، مانند *werden* (شدن،
-      *ist geworden*) و *passieren* (رخ دادن)، و خود *bleiben* و *sein*. در این‌جا نیز *sein* در جایگاه دوم و
-      صفت مفعولی (*Partizip II*) در پایان جمله می‌آید: *Ich bin nach Hause
-      gegangen.* صفت مفعولی بسیاری از این فعل‌ها بی‌قاعده است و به *-en* ختم
-      می‌شود؛ آن را همراه با *ist* از بر کنید: *ist gegangen*، *ist geblieben*.
+    rule: |
+      در فارسی گذشتهٔ نقلی همهٔ فعل‌ها یک‌جور ساخته می‌شود: «رفته‌ام»، «خورده‌ام». در زبان آلمانی بیشتر فعل‌ها [[perfekt]] را با *haben* می‌سازند، ولی بعضی با *sein*: *Ich bin nach Hause gegangen.* (به خانه رفتم). *sein* هم مثل *haben* در [[position-2]] می‌آید و [[partizip-2]] آخر جمله.
+    points:
+      - |
+        فعل‌هایی که حرکت از جایی به جای دیگر را نشان می‌دهند با *sein* می‌آیند: *gehen* (رفتن)، *kommen* (آمدن)، *fahren* (با ماشین یا قطار رفتن)، *fliegen* (پرواز کردن)، *laufen* (دویدن) و *reisen* (سفر کردن).
+      - |
+        *werden* (شدن) و *passieren* (اتفاق افتادن) هم با *sein* می‌آیند، چون از یک تغییر یا یک اتفاق می‌گویند: *Was ist passiert?* (چه اتفاقی افتاد؟)
+      - |
+        *bleiben* (ماندن) و خود *sein* هم با *sein* می‌آیند، با این‌که حرکتی در آن‌ها نیست: *Ich bin zu Hause geblieben.* (در خانه ماندم)
+      - |
+        بیشتر این فعل‌ها [[unregelmaessig]] هستند و [[partizip-2]] آن‌ها با *-en* تمام می‌شود. آن را همراه *ist* حفظ کنید: *ist gegangen*، *ist geblieben*.
   de:
     rule: >
       Die meisten Verben bilden das Perfekt mit *haben*. Manche Verben haben
@@ -42,6 +46,16 @@ explanations:
       das Partizip II am Ende: *Ich bin nach Hause gegangen.* Viele dieser
       Verben haben ein unregelmäßiges Partizip II auf *-en*. Lernen Sie es mit
       *ist*: *ist gegangen*, *ist geblieben*.
+patterns:
+  - slots:
+      - de: Ich
+        role: subject
+      - de: bin
+        role: verb
+      - de: nach Hause
+        role: other
+      - de: gegangen
+        role: verb-end
 
 table:
   columns:
@@ -89,8 +103,8 @@ mistakes:
   - wrong: Ich habe nach Hause gegangen.
     right: Ich bin nach Hause gegangen.
     why:
-      en: "*Gehen* is a movement from one place to another, so the *Perfekt* takes *sein*."
-      fa: "*gehen* حرکت از جایی به جای دیگر است، پس گذشتهٔ نقلی آن با *sein* ساخته می‌شود."
+      en: "*Gehen* is a movement from one place to another, so its [[perfekt]] takes *sein*: *Ich bin nach Hause gegangen.*"
+      fa: "*gehen* حرکت از جایی به جای دیگر است، پس [[perfekt]] آن با *sein* ساخته می‌شود: *Ich bin nach Hause gegangen.*"
       de: "*Gehen* ist eine Bewegung von einem Ort zu einem anderen. Das Perfekt hat *sein*."
   - wrong: Was hat passiert?
     right: Was ist passiert?
@@ -101,8 +115,8 @@ mistakes:
   - wrong: Wir sind gestern Fußball gespielt.
     right: Wir haben gestern Fußball gespielt.
     why:
-      en: "*Spielen* is no movement from place to place, so it takes *haben*."
-      fa: "*spielen* حرکت از جایی به جای دیگر نیست، پس با *haben* می‌آید."
+      en: "*Spielen* is no movement from one place to another, so it takes *haben*: *Wir haben gestern Fußball gespielt.*"
+      fa: "*spielen* حرکت از جایی به جای دیگر نیست، پس با *haben* می‌آید: *Wir haben gestern Fußball gespielt.*"
       de: "*Spielen* ist keine Bewegung zu einem anderen Ort. Darum steht *haben*."
 
 questions:
@@ -112,8 +126,8 @@ questions:
     options: [bin, habe, ist]
     answer: bin
     explanation:
-      en: "*Gehen* is a movement, so *sein*; with *ich* the form is *bin*."
-      fa: "*gehen* نشان‌دهندهٔ حرکت است، پس *sein* می‌آید؛ با *ich* صورت آن *bin* است."
+      en: "*Gehen* is a movement, so it takes *sein*. With *ich* the form is *bin*."
+      fa: "*gehen* حرکت است، پس با *sein* می‌آید. *sein* با *ich* می‌شود *bin*."
       de: "*Gehen* ist eine Bewegung, also *sein*. Bei *ich*: *bin*."
   - id: gap-2
     type: gap-fill
@@ -121,8 +135,8 @@ questions:
     options: [sind, haben, seid]
     answer: sind
     explanation:
-      en: "*Fliegen* is a movement, so *sein*; with *wir* the form is *sind*."
-      fa: "*fliegen* نشان‌دهندهٔ حرکت است، پس *sein* می‌آید؛ با *wir* صورت آن *sind* است."
+      en: "*Fliegen* is a movement, so it takes *sein*. With *wir* the form is *sind*."
+      fa: "*fliegen* حرکت است، پس با *sein* می‌آید. *sein* با *wir* می‌شود *sind*."
       de: "*Fliegen* ist eine Bewegung, also *sein*. Bei *wir*: *sind*."
   - id: gap-3
     type: gap-fill
@@ -139,8 +153,8 @@ questions:
     options: [Seid, Habt, Sind]
     answer: Seid
     explanation:
-      en: "*Fahren* is a movement, so *sein*; with *ihr* the form is *seid*."
-      fa: "*fahren* نشان‌دهندهٔ حرکت است، پس *sein* می‌آید؛ با *ihr* صورت آن *seid* است."
+      en: "*Fahren* is a movement, so it takes *sein*. With *ihr* the form is *seid*."
+      fa: "*fahren* حرکت است، پس با *sein* می‌آید. *sein* با *ihr* می‌شود *seid*."
       de: "*Fahren* ist eine Bewegung, also *sein*. Bei *ihr*: *seid*."
   - id: choice-1
     type: multiple-choice
@@ -148,7 +162,7 @@ questions:
     options: [hat, ist, sind]
     answer: hat
     explanation:
-      en: "*Spielen* is no movement from place to place, so it takes *haben*: *hat gespielt*."
+      en: "*Spielen* is no movement from one place to another, so it takes *haben*: *hat gespielt*."
       fa: "*spielen* حرکت از جایی به جای دیگر نیست، پس با *haben* می‌آید: *hat gespielt*."
       de: "*Spielen* ist keine Bewegung zu einem anderen Ort. Darum *haben*: *hat gespielt*."
   - id: choice-2
@@ -157,8 +171,8 @@ questions:
     options: [ist, hat, bist]
     answer: ist
     explanation:
-      en: "*Bleiben* takes *sein*; with *er* the form is *ist*."
-      fa: "*bleiben* با *sein* می‌آید؛ با *er* صورت آن *ist* است."
+      en: "*Bleiben* takes *sein*. *Mein Bruder* is like *er* (he), so the form is *ist*."
+      fa: "*bleiben* با *sein* می‌آید. *mein Bruder* (برادرم) مثل *er* (او) است، پس *sein* می‌شود *ist*."
       de: "*Bleiben* hat *sein*. Bei *er*: *ist*."
   - id: choice-3
     type: multiple-choice
@@ -166,8 +180,8 @@ questions:
     options: [bist, hast, ist]
     answer: bist
     explanation:
-      en: "*Kommen* is a movement, so *sein*; with *du* the form is *bist*."
-      fa: "*kommen* نشان‌دهندهٔ حرکت است، پس *sein* می‌آید؛ با *du* صورت آن *bist* است."
+      en: "*Kommen* is a movement, so it takes *sein*. With *du* the form is *bist*."
+      fa: "*kommen* حرکت است، پس با *sein* می‌آید. *sein* با *du* می‌شود *bist*."
       de: "*Kommen* ist eine Bewegung, also *sein*. Bei *du*: *bist*."
   - id: choice-4
     type: multiple-choice
@@ -175,16 +189,16 @@ questions:
     options: [sind, haben, seid]
     answer: sind
     explanation:
-      en: "*Sein* makes its own *Perfekt* with *sein*: *Sie sind … gewesen*."
-      fa: "گذشتهٔ نقلی خود *sein* نیز با *sein* ساخته می‌شود: *Sie sind … gewesen*."
+      en: "*Sein* makes its own [[perfekt]] with *sein*: *Sie sind … gewesen*."
+      fa: "خود *sein* هم [[perfekt]] را با *sein* می‌سازد: *Sie sind … gewesen*."
       de: "*Sein* bildet das Perfekt auch mit *sein*: *Sie sind … gewesen*."
   - id: true-1
     type: true-false
     prompt: Wir sind am Sonntag nach Hamburg gefahren.
     answer: true
     explanation:
-      en: "*Fahren* is a movement, so *sein*: *wir sind … gefahren*. The sentence is correct."
-      fa: "*fahren* نشان‌دهندهٔ حرکت است، پس *sein* می‌آید: *wir sind … gefahren*. جمله درست است."
+      en: "*Fahren* is a movement, so it takes *sein*: *wir sind … gefahren*. The sentence is correct."
+      fa: "*fahren* حرکت است، پس با *sein* می‌آید: *wir sind … gefahren*. جمله درست است."
       de: "*Fahren* ist eine Bewegung, also *sein*: *wir sind … gefahren*. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -200,15 +214,15 @@ questions:
     answer: true
     explanation:
       en: "*Kaufen* is no movement, so it takes *haben*. The sentence is correct."
-      fa: "*kaufen* نشان‌دهندهٔ حرکت نیست، پس با *haben* می‌آید. جمله درست است."
+      fa: "*kaufen* (خریدن) حرکت نیست، پس با *haben* می‌آید. جمله درست است."
       de: "*Kaufen* ist keine Bewegung. Darum *haben*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Die Kinder haben in den Park gelaufen.
     answer: false
     explanation:
-      en: "The children move to the park, so *sein*: *Die Kinder sind in den Park gelaufen.*"
-      fa: "بچه‌ها به سوی پارک حرکت می‌کنند، پس *sein* می‌آید: *Die Kinder sind in den Park gelaufen.*"
+      en: "The children move to the park, so the verb takes *sein*: *Die Kinder sind in den Park gelaufen.*"
+      fa: "بچه‌ها به طرف پارک حرکت می‌کنند، پس *sein* می‌آید: *Die Kinder sind in den Park gelaufen.*"
       de: "Die Kinder bewegen sich zum Park, also *sein*: *Die Kinder sind in den Park gelaufen.*"
   - id: error-1
     type: find-error
@@ -224,39 +238,39 @@ questions:
     answer: Seid
     explanation:
       en: "With *du* the form of *sein* is *bist*: *Bist du schon in Berlin gewesen?*"
-      fa: "با *du* صورت *sein* می‌شود *bist*: *Bist du schon in Berlin gewesen?*"
+      fa: "*sein* با *du* می‌شود *bist*: *Bist du schon in Berlin gewesen?*"
       de: "Bei *du* heißt es *bist*: *Bist du schon in Berlin gewesen?*"
   - id: error-3
     type: find-error
     prompt: Meine Eltern ist nach Italien gereist.
     answer: ist
     explanation:
-      en: "*Meine Eltern* are *sie* (plural): *Meine Eltern sind nach Italien gereist.*"
-      fa: "*meine Eltern* سوم‌شخص جمع است (*sie*): *Meine Eltern sind nach Italien gereist.*"
+      en: "*Meine Eltern* is like *sie* (they), so the form of *sein* is *sind*: *Meine Eltern sind nach Italien gereist.*"
+      fa: "*meine Eltern* (پدر و مادرم) مثل *sie* (آن‌ها) است، پس *sein* می‌شود *sind*: *Meine Eltern sind nach Italien gereist.*"
       de: "*Meine Eltern* sind *sie* (Plural): *Meine Eltern sind nach Italien gereist.*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich bin gestern ins Kino ___ (gehen).
     answers: [gegangen]
     explanation:
-      en: "The *Partizip II* of *gehen* is *gegangen*."
-      fa: "صفت مفعولی *gehen* می‌شود *gegangen*."
+      en: "The [[partizip-2]] of *gehen* is *gegangen*."
+      fa: "[[partizip-2]] فعل *gehen* می‌شود *gegangen*."
       de: "Das Partizip II von *gehen* ist *gegangen*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Was ist hier ___ (passieren)?
     answers: [passiert]
     explanation:
-      en: "The *Partizip II* of *passieren* is *passiert*, with no *ge-*."
-      fa: "صفت مفعولی *passieren* می‌شود *passiert*، بدون *ge-*."
+      en: "The [[partizip-2]] of *passieren* is *passiert*, with no *ge-*."
+      fa: "[[partizip-2]] فعل *passieren* می‌شود *passiert*، بدون *ge-*."
       de: "Das Partizip II von *passieren* ist *passiert*, ohne *ge-*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Wir sind mit dem Zug nach Köln ___ (fahren).
     answers: [gefahren]
     explanation:
-      en: "The *Partizip II* of *fahren* is *gefahren*."
-      fa: "صفت مفعولی *fahren* می‌شود *gefahren*."
+      en: "The [[partizip-2]] of *fahren* is *gefahren*."
+      fa: "[[partizip-2]] فعل *fahren* می‌شود *gefahren*."
       de: "Das Partizip II von *fahren* ist *gefahren*."
   - id: typed-1
     type: typed-answer
@@ -272,8 +286,8 @@ questions:
       - [bist, du, nach Hause, gegangen]
     end: "?"
     explanation:
-      en: "In a yes/no question *sein* comes first, and the *Partizip II* stays at the end."
-      fa: "در پرسش بله یا نه *sein* در آغاز می‌آید و صفت مفعولی در پایان جمله می‌ماند."
+      en: "In a [[ja-nein-frage]] *bist* comes first, and the [[partizip-2]] stays at the end."
+      fa: "در [[ja-nein-frage]]، *bist* اول جمله می‌آید و [[partizip-2]] آخر جمله می‌ماند."
       de: "In der Ja/Nein-Frage steht *sein* am Anfang. Das Partizip II bleibt am Ende."
   - id: order-2
     type: word-order
@@ -281,8 +295,8 @@ questions:
       - [wann, seid, ihr, gekommen]
     end: "?"
     explanation:
-      en: "After the question word comes *seid* in position 2; the *Partizip II* goes to the end."
-      fa: "پس از واژهٔ پرسشی، *seid* در جایگاه دوم می‌آید و صفت مفعولی به پایان جمله می‌رود."
+      en: "The [[fragewort]] *wann* comes first and *seid* in [[position-2]]. The [[partizip-2]] goes to the end."
+      fa: "اول *wann* می‌آید، که یک [[fragewort]] است. *seid* در [[position-2]] می‌آید و [[partizip-2]] به آخر جمله می‌رود."
       de: "Nach dem Fragewort steht *seid* auf Position 2. Das Partizip II steht am Ende."
   - id: match-1
     type: matching
@@ -292,8 +306,8 @@ questions:
       - [fahren, ist gefahren]
       - [kaufen, hat gekauft]
     explanation:
-      en: "Movement takes *sein* (*gehen*, *fahren*); *spielen* and *kaufen* take *haben*."
-      fa: "فعل‌های حرکتی با *sein* می‌آیند (*gehen*، *fahren*)؛ *spielen* و *kaufen* با *haben*."
+      en: "Verbs of movement take *sein* (*gehen*, *fahren*). *Spielen* and *kaufen* take *haben*."
+      fa: "فعل‌های حرکت با *sein* می‌آیند (*gehen*، *fahren*). *spielen* و *kaufen* با *haben* می‌آیند."
       de: "Bewegung hat *sein* (*gehen*, *fahren*). *Spielen* und *kaufen* haben *haben*."
 
 review:
