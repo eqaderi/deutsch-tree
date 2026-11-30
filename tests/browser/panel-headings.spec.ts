@@ -104,7 +104,7 @@ test('the Persian reason after a wrong test answer has more line height than Eng
   await page.goto('./#/node/grammar-001/test')
   await page.getByRole('button', { name: 'فارسی' }).click()
   const met = await takeTest(page, () => 'wrong', { words: PERSIAN })
-  const first = page.getByRole('list', { name: 'پاسخ‌های نادرست' }).getByRole('listitem').first()
+  const first = page.getByRole('list', { name: 'جواب‌های غلط' }).getByRole('listitem').first()
 
   const reason = first.getByText(asShown(met[0]?.explanation.fa ?? ''))
   expect(await lineHeightOf(reason)).toBeGreaterThan(1.55)
@@ -117,9 +117,9 @@ test('the Persian reason after a wrong test answer has more line height than Eng
 test('the Persian reason of a practice item has more line height than English', async ({ page }) => {
   await page.goto('./#/node/exam-lesen-1/test')
   await page.getByRole('button', { name: 'فارسی' }).click()
-  const task = await answerTask(page, () => 'right', 'پرسش‌ها')
-  await page.getByRole('button', { name: 'بررسی پاسخ‌ها' }).click()
-  const first = itemsOnScreen(page, 'پاسخ‌های شما').first()
+  const task = await answerTask(page, () => 'right', 'سؤال‌ها')
+  await page.getByRole('button', { name: 'بررسی جواب‌ها' }).click()
+  const first = itemsOnScreen(page, 'جواب‌های شما').first()
 
   expect(await lineHeightOf(first.getByText(asShown(task.items[0]?.explanation.fa ?? '')))).toBeGreaterThan(1.55)
 

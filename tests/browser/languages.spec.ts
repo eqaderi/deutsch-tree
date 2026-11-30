@@ -153,7 +153,7 @@ test('the description of the page is in the learner’s language', async ({ page
   await page.getByRole('button', { name: 'فارسی' }).click()
   await expect(description).toHaveAttribute(
     'content',
-    'آلمانی از صفر تا امتحان \u2066B1\u2069 گوته، در درختی از موضوع‌های کوچک که هر کدام توضیح و آزمونی دارد.',
+    'آلمانی از صفر تا امتحان \u2066B1\u2069 گوته، در درختی از موضوع‌های کوچک که هر کدام یک توضیح و یک آزمون دارد.',
   )
 
   await page.getByRole('button', { name: 'Deutsch' }).click()

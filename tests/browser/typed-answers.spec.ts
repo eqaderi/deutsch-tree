@@ -267,7 +267,7 @@ test('the notes of a result are in the learner’s language and fit the screen',
   await page.getByRole('button', { name: 'فارسی' }).click()
   const noted = page.getByRole('list', { name: 'پذیرفته شد، با یک نکته' }).getByRole('listitem')
   await expect(noted).toHaveCount(1)
-  await expect(noted.getByRole('term')).toHaveText(['پاسخ شما', 'املای دقیق'])
+  await expect(noted.getByRole('term')).toHaveText(['جواب شما', 'املای دقیق'])
   // The German in the note is German: left to right inside the Persian card.
   const exact = noted.getByRole('definition').getByText('Straße', { exact: true })
   await expect(exact).toHaveAttribute('lang', 'de')

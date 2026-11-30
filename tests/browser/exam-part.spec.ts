@@ -261,18 +261,18 @@ test('in Persian the practice task keeps its German text left to right, and the 
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('تمرین: خواندن آزمایشی، بخش ۱')
   await expect(page.getByRole('article')).toHaveAttribute('dir', 'ltr')
-  expect((await taskOnScreen(page, 'پرسش‌ها')).id).toBe(task.id)
-  await expect(page.getByText('۶ از ۶ پاسخ داده شده')).toBeVisible()
+  expect((await taskOnScreen(page, 'سؤال‌ها')).id).toBe(task.id)
+  await expect(page.getByText('۶ از ۶ جواب داده شده')).toBeVisible()
   expect(await sidewaysScroll(page)).toBe(0)
 
-  await page.getByRole('button', { name: 'بررسی پاسخ‌ها' }).click()
+  await page.getByRole('button', { name: 'بررسی جواب‌ها' }).click()
 
   await expect(page.getByRole('heading', { name: 'هنوز قبول نشده‌اید' })).toBeVisible()
   await expect(page.getByRole('main')).toContainText('۵ از ۶ درست')
-  const results = itemsOnScreen(page, 'پاسخ‌های شما')
-  await expect(results.nth(0)).toContainText('پاسخ شما نادرست است')
+  const results = itemsOnScreen(page, 'جواب‌های شما')
+  await expect(results.nth(0)).toContainText('جواب شما غلط است')
   await expect(results.nth(0)).toContainText(asShown(task.items[0]?.explanation.fa ?? ''))
-  await expect(results.nth(1)).toContainText('پاسخ شما درست است')
+  await expect(results.nth(1)).toContainText('جواب شما درست است')
   expect(await sidewaysScroll(page)).toBe(0)
 
   // The result survives a change of language too, with its reasons in that language.
