@@ -15,25 +15,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      Three very common words have irregular forms for "more" and "most":
-      learn them by heart. *Gern* says you like doing something, *lieber* that
-      you like it more, so prefer it, and *am liebsten* that you like it most:
-      *Ich trinke gern Kaffee, lieber Tee und am liebsten Wasser.* They stand
-      where *gern* stands, right after the verb, and *am liebsten* often
-      starts the sentence (*Am liebsten esse ich Pizza.*). *Gut* becomes
-      *besser* (better) and *viel* becomes *mehr* (more). *Mehr* never takes
-      an ending: *mehr Zeit*, *mehr Freunde*.
+    rule: |
+      English says "good, better" and "much, more". German has the same: *gut* becomes *besser* and *viel* becomes *mehr*. A third word, *gern*, becomes *lieber*: learn all three by heart.
+    points:
+      - |
+        These forms for "more" are the [[komparativ]]. Never build these three with *-er* or with *mehr*: not *gerner*, not *mehr gut*.
+      - |
+        *Gern* says you like doing something, *lieber* that you like it more, and *am liebsten* that you like it most: *Ich trinke gern Kaffee, lieber Tee und am liebsten Wasser.* The form *am liebsten* is the [[superlativ]].
+      - |
+        *Lieber* and *am liebsten* stand where *gern* stands, after the verb. *Am liebsten* often starts the sentence, and the verb then stays in [[position-2]]: *Am liebsten esse ich Pizza.*
+      - |
+        *Mehr* never takes an ending, also before a [[plural]]: *mehr Zeit*, *mehr Freunde*.
   fa:
-    rule: >
-      سه واژهٔ بسیار پرکاربرد برای «بیشتر» و «بیشترین» صورت‌های بی‌قاعده دارند
-      که باید از بر کرد. *gern* می‌گوید کاری را دوست دارید، *lieber* که آن را
-      بیشتر دوست دارید و ترجیح می‌دهید، و *am liebsten* که آن را از همه بیشتر
-      دوست دارید: *Ich trinke gern Kaffee, lieber Tee und am liebsten Wasser.*
-      این واژه‌ها همان جای *gern* می‌آیند، یعنی درست پس از فعل؛ *am liebsten*
-      اغلب در آغاز جمله هم می‌آید (*Am liebsten esse ich Pizza.*). صفت تفضیلی
-      (*Komparativ*) *gut* می‌شود *besser* (بهتر) و صفت تفضیلی *viel* می‌شود
-      *mehr* (بیشتر). *mehr* هرگز پایانه نمی‌گیرد: *mehr Zeit*، *mehr Freunde*.
+    rule: |
+      در فارسی «خوب» می‌شود «بهتر» و «زیاد» می‌شود «بیشتر». در زبان آلمانی هم سه کلمهٔ پرکاربرد شکل خودشان را دارند: *gut* می‌شود *besser*، *viel* می‌شود *mehr* و *gern* می‌شود *lieber*. این سه را حفظ کنید.
+    points:
+      - |
+        این شکل‌ها برای «بیشتر» [[komparativ]] نام دارند. این سه را با *-er* یا با *mehr* نسازید: *gerner* و *mehr gut* غلط‌اند.
+      - |
+        *gern* یعنی کاری را دوست دارید، *lieber* یعنی آن را بیشتر دوست دارید و *am liebsten* یعنی آن را از همه بیشتر دوست دارید: *Ich trinke gern Kaffee, lieber Tee und am liebsten Wasser.* (قهوه دوست دارم، چای را بیشتر و آب را از همه بیشتر). شکل *am liebsten* یک [[superlativ]] است.
+      - |
+        *lieber* و *am liebsten* همان جای *gern* می‌آیند، یعنی بعد از فعل. *am liebsten* اول جمله هم زیاد می‌آید و آن‌وقت فعل باز هم در [[position-2]] است: *Am liebsten esse ich Pizza.* (از همه بیشتر پیتزا دوست دارم).
+      - |
+        *mehr* (بیشتر) هیچ‌وقت عوض نمی‌شود، حتی پیش از اسم [[plural]]: *mehr Zeit* (وقت بیشتر)، *mehr Freunde* (دوستان بیشتر).
   de:
     rule: >
       Drei sehr wichtige Wörter haben besondere Formen. Man lernt sie am
@@ -44,6 +48,28 @@ explanations:
       nach dem Verb. *Am liebsten* steht oft am Anfang: *Am liebsten esse ich
       Pizza.* *Gut* wird zu *besser*, *viel* wird zu *mehr*. *Mehr* hat nie
       eine Endung: *mehr Zeit*, *mehr Freunde*.
+
+# lieber after the verb, like gern; am liebsten first, with the verb still
+# second.
+patterns:
+  - slots:
+      - de: Ich
+        role: subject
+      - de: trinke
+        role: verb
+      - de: lieber
+        role: other
+      - de: Tee
+        role: object
+  - slots:
+      - de: Am liebsten
+        role: other
+      - de: esse
+        role: verb
+      - de: ich
+        role: subject
+      - de: Pizza
+        role: object
 
 table:
   columns:
@@ -87,31 +113,31 @@ mistakes:
     right: Ich trinke lieber Tee.
     why:
       en: '"Like more" is one word: *lieber*. *Mehr gern* is not German.'
-      fa: "«بیشتر دوست دارم» در آلمانی یک واژه است: *lieber*. *mehr gern* نادرست است."
+      fa: "*mehr gern* غلط است. «بیشتر دوست دارم» در زبان آلمانی یک کلمه است: *lieber*."
       de: "Für „mehr gern“ gibt es ein Wort: *lieber*."
   - wrong: Ich esse gerner Reis.
     right: Ich esse lieber Reis.
     why:
-      en: "*Gern* has an irregular form: *lieber*, never *gerner*."
-      fa: "*gern* صورت بی‌قاعده دارد: *lieber*، هرگز *gerner*."
+      en: "The [[komparativ]] of *gern* has its own form: *lieber*, never *gerner*."
+      fa: "*gern* در [[komparativ]] شکل خودش را دارد: *lieber*، هرگز *gerner*."
       de: "*Gern* hat eine besondere Form: *lieber*, nie *gerner*."
   - wrong: Das ist mehr gut.
     right: Das ist besser.
     why:
-      en: '*Gut* becomes *besser*. German does not put *mehr* before an adjective for "more".'
-      fa: "*gut* می‌شود *besser*. در آلمانی برای «بیشتر» پیش از صفت *mehr* نمی‌آید."
+      en: '*Gut* becomes *besser*. German does not put *mehr* before an [[adjektiv]] to say "more".'
+      fa: "*gut* در [[komparativ]] می‌شود *besser*. برای گفتن «بهتر»، *mehr* پیش از [[adjektiv]] نمی‌آید."
       de: "*Gut* wird zu *besser*. Man sagt nicht *mehr gut*."
   - wrong: Am liebsten ich höre Musik.
     right: Am liebsten höre ich Musik.
     why:
-      en: "*Am liebsten* takes position 1, so the verb comes next and then the subject."
-      fa: "*am liebsten* جایگاه اول را می‌گیرد، پس پس از آن فعل می‌آید و بعد فاعل."
+      en: "*Am liebsten* stands first, so the verb comes next, in [[position-2]], and then the [[subjekt]]."
+      fa: "*am liebsten* اول جمله است، پس فعل در [[position-2]] می‌آید و بعد [[subjekt]]: *Am liebsten höre ich Musik.*"
       de: "*Am liebsten* steht auf Position 1. Dann kommt das Verb und danach das Subjekt."
   - wrong: Ich habe jetzt mehre Zeit.
     right: Ich habe jetzt mehr Zeit.
     why:
-      en: "*Mehr* never takes an ending."
-      fa: "*mehr* هرگز پایانه نمی‌گیرد."
+      en: "*Mehr* never takes an ending: *mehr Zeit*."
+      fa: "*mehr* هیچ‌وقت عوض نمی‌شود: *mehr Zeit*."
       de: "*Mehr* hat nie eine Endung."
 
 # 21 questions.
@@ -122,8 +148,8 @@ questions:
     options: [lieber, gerner, liebster]
     answer: lieber
     explanation:
-      en: "To say what you prefer, use *lieber*, the irregular form of *gern*."
-      fa: "برای گفتن آنچه ترجیح می‌دهید *lieber* می‌آید، صورت بی‌قاعدهٔ *gern*."
+      en: "To say what you prefer, use *lieber*, the [[komparativ]] of *gern*."
+      fa: "برای گفتن چیزی که ترجیح می‌دهید *lieber* می‌آید. *gern* در [[komparativ]] می‌شود *lieber*."
       de: "Was man lieber mag, sagt man mit *lieber*. Das ist die Form von *gern*."
   - id: gap-2
     type: gap-fill
@@ -131,8 +157,8 @@ questions:
     options: [am liebsten, am gernsten, am liebste]
     answer: am liebsten
     explanation:
-      en: 'The form for "most" of *gern* is *am liebsten*.'
-      fa: "صورت «از همه بیشتر» برای *gern* می‌شود *am liebsten*."
+      en: "The [[superlativ]] of *gern* is *am liebsten*."
+      fa: "*gern* در [[superlativ]] می‌شود *am liebsten*."
       de: "Die Form von *gern* für „am meisten“ ist *am liebsten*."
   - id: gap-3
     type: gap-fill
@@ -140,8 +166,8 @@ questions:
     options: [besser, mehr gut, guter]
     answer: besser
     explanation:
-      en: "*Gut* becomes *besser*, not *mehr gut*."
-      fa: "*gut* می‌شود *besser*، نه *mehr gut*."
+      en: "In the [[komparativ]] *gut* becomes *besser*, not *mehr gut*."
+      fa: "*gut* در [[komparativ]] می‌شود *besser*، نه *mehr gut*."
       de: "*Gut* wird zu *besser*, nicht zu *mehr gut*."
   - id: gap-4
     type: gap-fill
@@ -150,7 +176,7 @@ questions:
     answer: mehr
     explanation:
       en: "*Mehr* never takes an ending: *mehr Zeit*."
-      fa: "*mehr* هرگز پایانه نمی‌گیرد: *mehr Zeit*."
+      fa: "*mehr* هیچ‌وقت عوض نمی‌شود: *mehr Zeit*."
       de: "*Mehr* hat nie eine Endung: *mehr Zeit*."
   - id: gap-5
     type: gap-fill
@@ -158,8 +184,8 @@ questions:
     options: [mehr, mehre, vieler]
     answer: mehr
     explanation:
-      en: "*Viel* becomes *mehr*, without an ending, also before a plural."
-      fa: "*viel* می‌شود *mehr*، بدون پایانه، پیش از اسم جمع هم."
+      en: "*Viel* becomes *mehr*, with no ending, also before a [[plural]]."
+      fa: "*viel* می‌شود *mehr* و عوض نمی‌شود، پیش از اسم [[plural]] هم."
       de: "*Viel* wird zu *mehr*, ohne Endung, auch vor dem Plural."
   - id: choice-1
     type: multiple-choice
@@ -168,7 +194,7 @@ questions:
     answer: Tennis gefällt mir besser.
     explanation:
       en: "*Lieber* goes with what you like more: tennis."
-      fa: "*lieber* با چیزی می‌آید که بیشتر دوستش دارید: تنیس."
+      fa: "*lieber* کنار چیزی می‌آید که بیشتر دوستش دارید: تنیس."
       de: "*Lieber* steht bei dem, was man mehr mag: Tennis."
   - id: choice-2
     type: multiple-choice
@@ -176,8 +202,8 @@ questions:
     options: [Krimis sind meine Lieblingsbücher., Ich lese nie Krimis., Ich lese nicht gern Krimis.]
     answer: Krimis sind meine Lieblingsbücher.
     explanation:
-      en: "*Am liebsten*: of all books, you like detective stories most."
-      fa: "*am liebsten*: از میان همهٔ کتاب‌ها، رمان جنایی را از همه بیشتر دوست دارید."
+      en: "*Am liebsten*: of all books, you like crime novels most."
+      fa: "*am liebsten* یعنی از میان همهٔ کتاب‌ها، رمان جنایی را از همه بیشتر دوست دارید."
       de: "*Am liebsten*: Von allen Büchern mag man Krimis am meisten."
   - id: true-1
     type: true-false
@@ -185,23 +211,23 @@ questions:
     answer: false
     explanation:
       en: '"Like more" is one word: *Ich trinke lieber Tee.*'
-      fa: "«بیشتر دوست دارم» یک واژه است: *Ich trinke lieber Tee.*"
+      fa: "«بیشتر دوست دارم» یک کلمه است: *Ich trinke lieber Tee.*"
       de: "Dafür gibt es ein Wort: *Ich trinke lieber Tee.*"
   - id: true-2
     type: true-false
     prompt: Am liebsten esse ich Fisch.
     answer: true
     explanation:
-      en: "*Am liebsten* in position 1, then the verb, then the subject. The sentence is correct."
-      fa: "*am liebsten* در جایگاه اول، بعد فعل و بعد فاعل. جمله درست است."
+      en: "*Am liebsten* stands first, then the verb in [[position-2]], then the [[subjekt]]. The sentence is correct."
+      fa: "*am liebsten* اول جمله است، بعد فعل در [[position-2]] و بعد [[subjekt]]. جمله درست است."
       de: "*Am liebsten* auf Position 1, dann das Verb, dann das Subjekt. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Das ist mehr gut.
     answer: false
     explanation:
-      en: "*Gut* becomes *besser*: *Das ist besser.*"
-      fa: "*gut* می‌شود *besser*: *Das ist besser.*"
+      en: "In the [[komparativ]] *gut* becomes *besser*: *Das ist besser.*"
+      fa: "*gut* در [[komparativ]] می‌شود *besser*: *Das ist besser.*"
       de: "*Gut* wird zu *besser*: *Das ist besser.*"
   - id: true-4
     type: true-false
@@ -209,7 +235,7 @@ questions:
     answer: true
     explanation:
       en: "*Mehr* has no ending. The sentence is correct."
-      fa: "*mehr* پایانه ندارد. جمله درست است."
+      fa: "*mehr* عوض نشده است. جمله درست است."
       de: "*Mehr* hat keine Endung. Der Satz ist richtig."
   - id: true-5
     type: true-false
@@ -217,31 +243,31 @@ questions:
     answer: true
     explanation:
       en: "*Lieber* stands right after the verb, like *gern*. The sentence is correct."
-      fa: "*lieber* مانند *gern* درست پس از فعل آمده است. جمله درست است."
+      fa: "*lieber* مثل *gern* بلافاصله بعد از فعل آمده است. جمله درست است."
       de: "*Lieber* steht wie *gern* direkt nach dem Verb. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Nein, danke. Ich trinke ___ (gern, Komparativ) Wasser.
     answers: [lieber]
     explanation:
-      en: "The *Komparativ* of *gern* is *lieber*."
-      fa: "صفت تفضیلی *gern* می‌شود *lieber*."
+      en: "The [[komparativ]] of *gern* is *lieber*."
+      fa: "*gern* در [[komparativ]] می‌شود *lieber*."
       de: "Der Komparativ von *gern* ist *lieber*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Wer kocht ___ (gut, Komparativ), du oder ich?
     answers: [besser]
     explanation:
-      en: "The *Komparativ* of *gut* is *besser*."
-      fa: "صفت تفضیلی *gut* می‌شود *besser*."
+      en: "The [[komparativ]] of *gut* is *besser*."
+      fa: "*gut* در [[komparativ]] می‌شود *besser*."
       de: "Der Komparativ von *gut* ist *besser*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Ich möchte ___ (viel, Komparativ) Freizeit.
     answers: [mehr]
     explanation:
-      en: "The *Komparativ* of *viel* is *mehr*, without an ending."
-      fa: "صفت تفضیلی *viel* می‌شود *mehr*، بدون پایانه."
+      en: "The [[komparativ]] of *viel* is *mehr*, with no ending."
+      fa: "*viel* در [[komparativ]] می‌شود *mehr* و عوض نمی‌شود."
       de: "Der Komparativ von *viel* ist *mehr*, ohne Endung."
   - id: typed-gap-4
     type: typed-gap-fill
@@ -249,7 +275,7 @@ questions:
     answers: [liebsten]
     explanation:
       en: "After *am* the form of *gern* is *liebsten*: *am liebsten*."
-      fa: "پس از *am* صورت *gern* می‌شود *liebsten*: *am liebsten*."
+      fa: "بعد از *am*، *gern* می‌شود *liebsten*: *am liebsten*."
       de: "Nach *am* heißt die Form von *gern* *liebsten*: *am liebsten*."
   - id: error-1
     type: find-error
@@ -257,15 +283,15 @@ questions:
     answer: gerner
     explanation:
       en: '*Gerner* does not exist. "Like more" is *lieber*.'
-      fa: "*gerner* در آلمانی وجود ندارد. «بیشتر دوست داشتن» می‌شود *lieber*."
+      fa: "*gerner* در زبان آلمانی وجود ندارد. «بیشتر دوست داشتن» می‌شود *lieber*."
       de: "*Gerner* gibt es nicht. Man sagt *lieber*."
   - id: error-2
     type: find-error
     prompt: Ich spiele am liebste Fußball.
     answer: liebste
     explanation:
-      en: "After *am* the form ends in *-en*: *am liebsten*."
-      fa: "پس از *am* واژه به *-en* ختم می‌شود: *am liebsten*."
+      en: "After *am* the word ends in *-en*: *am liebsten*."
+      fa: "بعد از *am*، آخر کلمه *-en* است: *am liebsten*."
       de: "Nach *am* endet das Wort auf *-en*: *am liebsten*."
   - id: order-1
     type: word-order
@@ -273,8 +299,8 @@ questions:
       - [was, trinkst, du, am liebsten]
     end: "?"
     explanation:
-      en: "The question word first, then the verb and the subject; *am liebsten* follows them."
-      fa: "اول واژهٔ پرسشی، بعد فعل و فاعل؛ *am liebsten* پس از آن‌ها می‌آید."
+      en: "The [[fragewort]] comes first, then the verb and the [[subjekt]]. *Am liebsten* follows them."
+      fa: "اول *was* می‌آید، که یک [[fragewort]] است. بعد فعل و [[subjekt]] می‌آیند و *am liebsten* بعد از آن‌ها."
       de: "Zuerst das Fragewort, dann das Verb und das Subjekt. *Am liebsten* kommt danach."
   - id: order-2
     type: word-order
@@ -284,8 +310,8 @@ questions:
       - [Pizza, esse, ich, am liebsten]
       - [ich, esse, Pizza, am liebsten]
     explanation:
-      en: "The verb is in position 2. Before it can stand *am liebsten*, the subject or *Pizza*; after it, *Pizza* and *am liebsten* in either order."
-      fa: "فعل در جایگاه دوم است. پیش از آن *am liebsten*، فاعل یا *Pizza* می‌تواند بیاید و پس از آن *Pizza* و *am liebsten* به هر ترتیبی."
+      en: "The verb is in [[position-2]]. Before it can stand *am liebsten*, the [[subjekt]] or *Pizza*; after it, *Pizza* and *am liebsten* in either order."
+      fa: "فعل در [[position-2]] است. پیش از آن *am liebsten*، [[subjekt]] یا *Pizza* می‌تواند بیاید. بعد از آن *Pizza* و *am liebsten* به هر ترتیبی می‌آیند."
       de: "Das Verb steht auf Position 2. Davor kann *am liebsten*, das Subjekt oder *Pizza* stehen."
   - id: match-1
     type: matching
@@ -294,8 +320,8 @@ questions:
       - [gut, besser]
       - [viel, mehr]
     explanation:
-      en: "The three irregular forms: *gern – lieber*, *gut – besser*, *viel – mehr*."
-      fa: "سه صورت بی‌قاعده: *gern – lieber*، *gut – besser*، *viel – mehr*."
+      en: "The three forms to learn by heart: *gern – lieber*, *gut – besser*, *viel – mehr*."
+      fa: "سه شکلی که باید حفظ کرد: *gern – lieber*، *gut – besser*، *viel – mehr*."
       de: "Die drei besonderen Formen: *gern – lieber*, *gut – besser*, *viel – mehr*."
 
 review:
