@@ -320,9 +320,6 @@ A Persian page runs right to left; German must stay left to right.
   keeps it left to right. `pnpm test:unit` rejects Latin letters or digits
   outside it. A string that is Latin only, such as an answer *Richtig*,
   needs nothing.
-- **In the start-folder instructions** (`src/start-files/folder/instructions-fa.html`),
-  a command, a file name or an address goes in `<code>`, and any other Latin
-  word in `<bdi>`.
 - **A German sentence or half sentence is set off on the page.** In an
   explanation (a rule, a point, the reason of a mistake, the explanation of
   an answer or a term, an exam part's texts, a caption), German in asterisks

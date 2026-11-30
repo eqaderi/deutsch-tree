@@ -389,13 +389,8 @@ export const de: Strings = {
   removeBookConfirm: 'Buch entfernen',
   keepIt: 'Behalten',
   bookRemoved: (name) => `„${name}“ ist entfernt.`,
-  phoneTitle: 'Auf dem Handy oder Tablet',
-  phoneIntro:
-    'Verbinde es mit demselben WLAN wie diesen Computer. Öffne dann diese Adresse im Browser. Die App muss hier weiterlaufen.',
-  phoneProgress:
-    'Das Handy hat seinen eigenen Fortschritt. Mit „Fortschritt sichern“ bringst du ihn von einem Gerät zum anderen.',
-  packUnreadable: (folder) =>
-    `Das Paket im Ordner „${folder}“ kann man nicht lesen. Mach es noch einmal mit pnpm pack:build.`,
+  packUnreadable: (book) =>
+    `Das Buch „${book}“ in diesem Browser kann man nicht lesen. Nimm seine ZIP-Datei noch einmal dazu.`,
   examCount: (count) => (count === 1 ? '1 Prüfung' : `${count} Prüfungen`),
   packExam: (number) => `Prüfung ${number}`,
   moduleNotScored:
@@ -405,7 +400,7 @@ export const de: Strings = {
   bookPagesHeading: 'Seiten aus dem Buch',
   bookPage: (page) => `Seite ${page} im Buch`,
   bookPagesFailed:
-    'Die Seiten lassen sich nicht zeigen. Vielleicht ist das Paket kaputt. Mach es noch einmal mit pnpm pack:build.',
+    'Die Seiten lassen sich nicht zeigen. Vielleicht ist das Buch kaputt. Nimm seine ZIP-Datei noch einmal dazu.',
   recording: 'Hörtext',
   recordingOf: (place, count) => `Hörtext ${place} von ${count}`,
   answerSheet: 'Antwortbogen',
@@ -419,7 +414,7 @@ export const de: Strings = {
   partRight: (correct, total) => `${correct} von ${total}`,
   moduleScoreLater: 'Die Punkte von 100 für den ganzen Teil kommen, wenn du jeden Teil geprüft hast.',
   answerKeyUnreadable:
-    'Die Lösungen von diesem Paket kann man nicht lesen. Darum gibt es für diesen Teil keine Punkte. Mach das Paket noch einmal mit pnpm pack:build.',
+    'Die Lösungen von diesem Buch kann man nicht lesen. Darum gibt es für diesen Teil keine Punkte. Nimm die ZIP-Datei vom Buch noch einmal dazu.',
 
   reference: 'Nachschlagen',
   search: 'Suche',

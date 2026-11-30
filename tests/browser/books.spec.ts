@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import type { Page } from '@playwright/test'
 import { unzipSync, zipSync } from 'fflate'
-import { KEY, markSheet } from './exam-book.ts'
+import { addBook, type ChosenFile, KEY, markSheet, openModule } from './exam-book.ts'
 import { FIXTURE_BOOK_ZIP } from './fixture-book-zip.ts'
 import { expect, test } from './test.ts'
 
@@ -11,30 +11,6 @@ import { expect, test } from './test.ts'
  * (tests/browser/fixture-book-zip.ts). Each test starts with a browser that
  * holds no book.
  */
-
-/** A file the test makes, as the file picker hands it to the page. */
-interface ChosenFile {
-  name: string
-  mimeType: string
-  buffer: Buffer
-}
-
-/** Presses "Add a book" and chooses the zip in the file picker, as a learner does. */
-async function addBook(page: Page, zip: string | ChosenFile = FIXTURE_BOOK_ZIP) {
-  const chooser = page.waitForEvent('filechooser')
-  await page.getByRole('button', { name: 'Add a book' }).click()
-  await (await chooser).setFiles(zip)
-}
-
-/** Opens a module of exam 1 of the added fixture book from "Your exam books". */
-async function openModule(page: Page, module: 'Lesen' | 'Hören') {
-  await page
-    .getByRole('region', { name: 'Fixture book' })
-    .getByRole('listitem')
-    .filter({ hasText: 'Exam 1' })
-    .getByRole('link', { name: module })
-    .click()
-}
 
 /** The fixture book's zip with its files changed: `undefined` leaves a file out. */
 async function fixtureZipWith(changes: Record<string, Uint8Array<ArrayBuffer> | undefined>): Promise<ChosenFile> {

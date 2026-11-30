@@ -375,12 +375,8 @@ export const fa: Strings = {
   removeBookConfirm: 'کتاب حذف شود',
   keepIt: 'بماند',
   bookRemoved: (name) => `«${name}» حذف شد.`,
-  phoneTitle: 'روی گوشی یا تبلت',
-  phoneIntro: `گوشی یا تبلت را به همان ${german('Wi-Fi')} این کامپیوتر وصل کنید و این آدرس را در مرورگر آن باز کنید. برنامه باید این‌جا باز بماند.`,
-  phoneProgress:
-    'گوشی پیشرفت جداگانهٔ خودش را نگه می‌دارد. برای بردن پیشرفت از یک دستگاه به دستگاه دیگر، از «پشتیبان‌گیری از پیشرفت» استفاده کنید.',
-  packUnreadable: (folder) =>
-    `بستهٔ داخل پوشهٔ «${folder}» خوانده نمی‌شود. آن را دوباره با ${german('pnpm pack:build')} بسازید.`,
+  packUnreadable: (book) =>
+    `کتاب «${book}» در این مرورگر خوانده نمی‌شود. فایل ${german('zip')} آن را دوباره اضافه کنید.`,
   examCount: (count) => `${digits.format(count)} امتحان`,
   packExam: (number) => `امتحان ${digits.format(number)}`,
   moduleNotScored:
@@ -389,7 +385,7 @@ export const fa: Strings = {
   packPart: (number) => `بخش ${digits.format(number)}`,
   bookPagesHeading: 'صفحه‌های کتاب',
   bookPage: (page) => `صفحهٔ ${digits.format(page)} کتاب`,
-  bookPagesFailed: `صفحه‌ها نشان داده نشدند. شاید بسته آسیب دیده باشد؛ آن را دوباره با ${german('pnpm pack:build')} بسازید.`,
+  bookPagesFailed: `صفحه‌ها نشان داده نشدند. شاید کتاب آسیب دیده باشد؛ فایل ${german('zip')} آن را دوباره اضافه کنید.`,
   recording: 'فایل صوتی',
   recordingOf: (place, count) => `فایل صوتی ${digits.format(place)} از ${digits.format(count)}`,
   answerSheet: 'برگهٔ جواب',
@@ -402,7 +398,7 @@ export const fa: Strings = {
   partNotChecked: 'هنوز بررسی نشده',
   partRight: (correct, total) => `${digits.format(correct)} از ${digits.format(total)}`,
   moduleScoreLater: 'نمرهٔ این مهارت از ۱۰۰ وقتی نشان داده می‌شود که همهٔ بخش‌ها بررسی شده باشند.',
-  answerKeyUnreadable: `کلید جواب این بسته خوانده نمی‌شود، پس این بخش نمره نمی‌گیرد. بسته را دوباره با ${german('pnpm pack:build')} بسازید.`,
+  answerKeyUnreadable: `کلید جواب این کتاب خوانده نمی‌شود، پس این بخش نمره نمی‌گیرد. فایل ${german('zip')} کتاب را دوباره اضافه کنید.`,
 
   reference: 'مرجع',
   search: 'جست‌وجو',

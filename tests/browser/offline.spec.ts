@@ -1,4 +1,5 @@
 import { stat } from 'node:fs/promises'
+import { addBook, openModule } from './exam-book.ts'
 import { listen } from './listening.ts'
 import { keptForOffline } from './service-worker.ts'
 import { expect, test } from './test.ts'
@@ -6,6 +7,7 @@ import { expect, test } from './test.ts'
 /**
  * The app with no connection: after a first visit, the service worker has
  * kept the whole site, so every page, recording and search works offline.
+ * An added book is kept in the browser itself, so it works offline too.
  * The other journeys block the worker (playwright.config.ts); these need it.
  */
 test.use({ serviceWorkers: 'allow' })
@@ -71,4 +73,38 @@ test('with no connection, a recording is given in parts when asked for a part, a
   }, ICH_WOHNE_IN_BERLIN)
 
   expect(answer).toEqual({ status: 206, range: `bytes 0-1/${size}`, bytes: 2 })
+})
+
+test('with no connection, a module of an added book opens with its pages and plays its recordings', async ({
+  page,
+  context,
+}) => {
+  await page.goto('./#/packs')
+  await keptForOffline(page)
+  await addBook(page)
+  await expect(page.getByRole('region', { name: 'Fixture book' })).toBeVisible()
+
+  await context.setOffline(true)
+  await page.reload()
+  await openModule(page, 'Hören')
+
+  const pages = page.getByRole('region', { name: 'Pages of the book' })
+  await expect(
+    pages
+      .getByRole('figure')
+      .first()
+      .getByText(/Fixture page \d+/),
+  ).toBeAttached()
+  const audio = page.getByRole('region', { name: 'Recording' }).locator('audio')
+  await expect(audio).toHaveAttribute('src', /^blob:/)
+  const duration = await audio.evaluate(
+    (element: HTMLAudioElement) =>
+      new Promise<number>((resolve, reject) => {
+        if (element.readyState >= 1) resolve(element.duration)
+        element.addEventListener('loadedmetadata', () => resolve(element.duration))
+        element.addEventListener('error', () => reject(new Error(`audio error ${element.error?.code}`)))
+        element.load()
+      }),
+  )
+  expect(duration).toBeGreaterThan(0)
 })

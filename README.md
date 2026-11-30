@@ -23,8 +23,7 @@ machine `pnpm exec playwright install chromium` for the browser tests.
 | `pnpm test:browser` | Playwright journeys (`tests/browser/*.spec.ts`) against the built site with fixture content. |
 | `pnpm vocabulary:scope --lists <folder>` | Writes the vocabulary scope list from the extracted word lists, which are not in the repository. `pnpm vocabulary:approval` then rewrites the lists in `docs/approvals/vocabulary-themes.md`. See [content/README.md](content/README.md), "The vocabulary scope list". |
 | `pnpm audio:generate --voices <folder>` | Says every German example and word of the published nodes with Piper, in both voices a learner may choose, and stores it as `content/audio/<key>.mp3`. Says only what is new or changed. Needs Piper and ffmpeg on this computer; nothing else does. See "Audio" below. |
-| `pnpm pack:build` | Builds a book the learner owns into one zip, `private/<id>.zip`; `--folder <pack folder>` zips a pack that is already built. Options and format: [docs/private-packs.md](docs/private-packs.md). |
-| `pnpm share` | Builds the site and writes the folder that runs the app at home, with the packs and the start files (default `share/`, `--out <folder>`). See [Running the app at home](#running-the-app-at-home). |
+| `pnpm pack:build` | Builds a book the learner owns into one zip, `private/<id>.zip`, which the learner adds in the app; `--folder <pack folder>` zips a pack that is already built. Options and format: [docs/private-packs.md](docs/private-packs.md). See [Running the app at home](#running-the-app-at-home). |
 | `pnpm icons` | Draws the app's PNG icons in `public/icons/` from its one SVG source, `public/icons/icon.svg`, with the browser tests' Chromium. Run it after changing the SVG and commit the PNGs. See [The installable app](#the-installable-app). |
 | `pnpm dev` | Dev server on the real content. Content files reload on save. |
 | `pnpm build` | Compiles the content and builds the site into `dist/`. Fails on any content error. |
@@ -67,13 +66,11 @@ ending, because the pipeline runs directly in Node.
 | `tests/pack-builder/` | Seam 4: build a pack from a synthetic book (`fixture.ts`) and assert on the pack. |
 | `src/book-store/` | The exam books a learner added from a zip, kept in the browser's own storage (OPFS): add a book from a zip with progress (the stored book, or the problems that kept it out), list them, read a description and an answer key, give an address for a file, remove one. `book-zip.ts` reads and checks a zip without holding it in memory. How it stores: [docs/private-packs.md](docs/private-packs.md), "Adding a book in the app". |
 | `tests/book-store/` | Reading and checking a book zip, on the fixture book made into a zip by the build command. Storing is covered by `tests/browser/books.spec.ts`. |
-| `src/pack-loader/` | Hands the books to the private exam view (`#/packs`, `src/app/PacksPage.tsx` and `PackExamPage.tsx`): the books of the book store, and, until the start files go, the packs in a `private` folder beside the site (`private/packs.json`, then each `pack.json`). How detection works: [docs/private-packs.md](docs/private-packs.md), "Finding packs in the app". |
+| `src/pack-loader/` | Hands the books of the book store to the private exam view (`#/packs`, `src/app/PacksPage.tsx` and `PackExamPage.tsx`): the list, a book's answer key, an address for each of its files. `vite-plugin.ts` copies PDF.js's resources into the site. See [docs/private-packs.md](docs/private-packs.md), "Books in the app". |
 | `public/` | Files the build copies into the site as they are: the web app manifest (`manifest.webmanifest`) and the icons (`icons/`). See [The installable app](#the-installable-app). |
 | `src/app-install/` | What makes the site an installable app that is not a file of the site: `icons-cli.ts` is `pnpm icons`. |
 | `src/service-worker/` | The service worker that keeps the whole site for offline use (`sw.ts`), with its own `tsconfig.json`, since it runs in a worker, not a page. The page's side, registering it and the update line, is `src/app/newVersion.ts` and `UpdateLine.tsx`. See [Offline and updates](#offline-and-updates). |
 | `tests/built-site/` | Seam 5: the site built with the project's Vite config from the fixture content (`buildSite` in `built-site.ts`), and assertions on its files: the manifest, the icons, the tags of the page, the list of files the service worker keeps. |
-| `src/start-files/` | The folder that runs the app at home: `index.ts` copies the built site and the packs and adds the templates in `folder/` (the two start files, their servers in `folder/server/`, the learner's instructions in English, Persian and German). `cli.ts` is `pnpm share`. |
-| `tests/start-files/` | The two servers run on a temporary folder (`server.ts` starts them as the start files do), and the folder that `pnpm share` writes. The browser journey `tests/browser/start-files.spec.ts` runs the app from that folder with the Mac start file. |
 
 The app never reads node files. It fetches files that the pipeline writes at
 build time, each only on the page that shows it:
@@ -208,7 +205,7 @@ GitHub Pages and from a local folder.
   made from its word, so an updated file updates the cards instead of
   copying them. The top of that file says why each header is there.
   Anki costs money on the iPhone, so the panel's text (`ankiText` in the
-  string files) and the start-folder instructions give the free route:
+  string files) gives the free route:
   Anki on a Mac or Windows computer, sync to a free AnkiWeb account, then
   study in the phone's browser at ankiweb.net (on Android, AnkiDroid).
 - Whether a node has a pool or is graded by an assistant: `hasPool` and
@@ -599,59 +596,46 @@ The rules are in the learning engine, like every rule. The tree
 
 ## Running the app at home
 
-The public site has everything except the private packs. To use a pack, the app runs on the
-learner's computer from a folder that `pnpm share` writes (default `share/`, ignored by version
-control because it holds the packs):
+The learner uses the published site, installed as an app, and adds the exam books they own in it.
+Nothing runs on the laptop but the browser, and nothing about a book is uploaded.
 
-| In the folder | What it is |
-|---|---|
-| `Start on Mac.command` | Double-click on a Mac. Runs `server/serve.pl` with `/usr/bin/perl`, which ships with macOS. |
-| `Start on Windows.bat` | Double-click on Windows 10 or 11. Runs `server/serve.ps1` with Windows PowerShell 5.1, which ships with Windows, without administrator rights. |
-| `instructions-en.html`, `instructions-fa.html`, `instructions-de.html` | The learner's instructions: starting, first-time prompts, the phone, Anki on the phone for free, progress, passing the folder on. |
-| `app/` | The built site, with the packs in `app/private/`. A pack copied there by hand is found at the next start. |
-
-The decision for a local server, and the trial of the candidate servers, are on issue #4. Both
-servers use only what the system ships with, call it by its full path, use port 8000 and no other,
-and listen on every network interface. When they start they rewrite
-`app/private/packs.json` and `app/private/address.json` (see [docs/private-packs.md](docs/private-packs.md),
-"Finding packs in the app"), print the address for this computer and for a phone, and open the
-browser. They answer GET and HEAD with single byte ranges, and nothing outside `app/`. Both
-servers are tested on Mac and Linux (`tests/start-files/`); the PowerShell one runs there under
-PowerShell 7 when `pwsh` is installed, as on GitHub's runners, and is skipped otherwise.
+1. **Install the app.** On the laptop, open the site in Chrome and press **Install** (in the bar
+   at the top, or in the address bar). It opens in its own window, works offline, and Chrome keeps
+   its data, the books included. On an iPhone or iPad: Safari, Share, Add to Home Screen; on
+   Android: Chrome's Install. See [The installable app](#the-installable-app). Books are for the
+   laptop only.
+2. **Make the book's zip** (the maintainer, once per book): `pnpm pack:build` with the book's
+   exam PDF, answer key and recordings writes `private/<id>.zip`; `pnpm pack:build --folder
+   private/<id>` turns a book already built as a pack folder into the same zip. The learner keeps
+   the zip, for example on a flash disk. See [docs/private-packs.md](docs/private-packs.md),
+   "Building a pack".
+3. **Add the book.** On "Your exam books" (the link at the foot of every page) press **Add a
+   book** and choose the zip. The page shows the progress. The app checks the zip and copies the
+   book into the browser's own storage on this laptop; the zip stays where it is. A file that is
+   not a book, or a damaged or incomplete zip, is refused with a message, and nothing is stored.
+   More than one book can be added. On another laptop, add the same zip there.
+4. **Practise.** Each exam lists its modules. A module shows the part's pages of the book beside
+   its answer sheet, with the recordings of a listening part, and is scored from the book's key.
+   It works offline: the book is read from the browser's storage, never from the network.
+5. **Remove a book.** Each book has a **Remove** button; the page asks first, then deletes its
+   files from the browser.
 
 Things to know:
 
-- Progress is kept by the browser for each address. `localhost:8000`, the phone's
-  `192.168.x.x:8000` and the public site each have their own; the backup page moves it. So the
-  servers never move to another port, where the progress would seem gone. When 8000 is taken they
-  ask it for `private/address.json`: if it answers, deutsch-tree is already running, and the server
-  says so, opens the browser there and stops; otherwise it says that another program has the port
-  and stops. The tests give the servers a free port of their own.
-- Anyone on the same network can open the app and the packs while it runs. The instructions tell
-  the learner to start it on the home Wi-Fi only. Whether it should listen only on this computer by
-  default is the learner's decision (#4); until then it listens on every interface.
-- A start file that arrives by download or AirDrop is blocked once by macOS ("Open Anyway" in
-  Privacy & Security) or by Windows SmartScreen ("More info", "Run anyway"). A Mac keeps the
-  start file executable only when the folder travels as a zip.
-- The first time, Windows Defender Firewall asks about "Windows PowerShell"; allowing it needs an
-  administrator and is what lets a phone in. The macOS firewall, when it is on, asks the same about
-  Perl.
+- A book is kept by the browser for the site's address, like the progress: Chrome on this laptop,
+  at the published site. Another browser, another laptop or another address has no books until the
+  zip is added there.
+- Clearing the site's data in the browser deletes the books too; "Your exam books" then says how to
+  add one, and the zip is added again. The app asks the browser to keep its storage when a book is
+  added, so the browser does not clear it to save space.
+- Progress is apart from the books; the backup page moves it between devices.
+- How a zip is checked and stored: [docs/private-packs.md](docs/private-packs.md), "Adding a book
+  in the app".
 
-**Manual check (once, on the household computers).** Nobody has double-clicked the start files
-yet; the tests start them from a shell. Run `pnpm share`, zip the `share` folder, and copy it to
-each computer the way it will travel (AirDrop, download or USB stick). Then:
-
-1. Unzip it and double-click the start file. Write down every prompt (Gatekeeper, SmartScreen,
-   firewall, folder access) and whether the browser opened the app.
-2. Open "Your exam books" from the footer: the pack is listed, and the panel "On a phone or tablet"
-   shows an address.
-3. On a phone on the same Wi-Fi, type that address. The tree opens. Open the pack's Hören part:
-   the recording plays, and on an iPhone the slider can be dragged.
-4. Copy a pack folder into `app/private`, close the window, start again: the pack is listed.
-5. Close the window: the app stops (the page no longer reloads).
-
-If a step fails on one system, the fallback in issue #4 (a build opened from the file system)
-still stands; record what happened on issue #32.
+**Manual check (once, on the learner's laptop).** In Chrome, install the app from the published
+site. Add the book's zip from the flash disk and wait until it is listed. Close the app, turn the
+Wi-Fi off, open it again: a Lesen part shows its pages, a Hören part plays its recordings, and
+checking a part gives its score. Record what happened on issue #33.
 
 ## The installable app
 
@@ -709,6 +693,10 @@ mock exam.
   journeys about it (`offline.spec.ts`, `updates.spec.ts`) allow it, with the helpers in
   `tests/browser/service-worker.ts`. `tests/built-site/offline.test.ts` checks that its list is every
   file of the site, and nothing private.
+- An added exam book is not a file of the site: it is in the browser's own storage, and its pages and
+  recordings are `blob:` addresses of the stored files, which never reach the worker. So it works
+  offline without the worker keeping it, and the worker never holds a book
+  (`offline.spec.ts` opens a module of an added book with no connection).
 - The real site is about 20,000 files and 300 MB, nearly all recordings, so the first open is a big
   download.
 
@@ -727,5 +715,6 @@ to "GitHub Actions" once in the repository settings.
 ## Not in version control
 
 `research/`, `private/` and `share/` are ignored on purpose and must never be committed.
-`private/` holds private packs; `pnpm build` fails rather than put anything from
-it into the site. `share/` is the folder `pnpm share` writes, with copies of the packs. See [docs/private-packs.md](docs/private-packs.md).
+`private/` holds the learner's books, as zips and as pack folders; `pnpm build` fails rather than
+put anything from it into the site. `share/` may still hold older copies of them. See
+[docs/private-packs.md](docs/private-packs.md).

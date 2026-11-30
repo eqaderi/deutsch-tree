@@ -1,7 +1,8 @@
 /**
- * Pack format: what a private pack folder contains. The pack builder writes
- * it; the pack loader and the private exam view read it. The prose version,
- * with an example, is docs/private-packs.md.
+ * Pack format: what a book holds, in its zip or in a pack folder the build
+ * command made. The pack builder writes it; the book store checks it when a
+ * zip is added, and the private exam view reads it. The prose version, with
+ * an example, is docs/private-packs.md.
  *
  *   private/<pack id>/
  *     pack.json                 the description (packDescriptionSchema)
@@ -21,13 +22,10 @@ export const PACK_FORMAT = 1
 export const PACKS_FOLDER = 'private'
 export const PACK_DESCRIPTION_FILE = 'pack.json'
 export const PACK_ANSWER_KEY_FILE = 'answers.json'
-/** In the packs folder itself, beside the packs: which packs it holds (packListSchema). */
-export const PACK_LIST_FILE = 'packs.json'
 
 /**
- * A pack's id, which is also its folder's name, and the id of a module of a
- * book: lower-case words joined by hyphens. The start files' servers hold
- * the same rule in their own languages.
+ * A pack's id, which is also its folder's name and its zip's name, and the
+ * id of a module of a book: lower-case words joined by hyphens.
  */
 export const PACK_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/
 
@@ -132,19 +130,6 @@ export const packAnswerKeySchema = z.strictObject({
   repairs: z.array(packAnswerRepair),
 })
 
-/**
- * private/packs.json: the ids of the packs in the folder, in name order.
- * A browser cannot list a folder, so this is how the app finds the packs.
- * The pack builder rewrites it after every build, from the subfolders that
- * hold a pack.json; the dev server answers it from the folder as it is; the
- * start files' servers (src/start-files/) rewrite it the same way when they start.
- */
-export const packListSchema = z.strictObject({
-  format: z.literal(PACK_FORMAT),
-  packs: z.array(id),
-})
-
-export type PackList = z.infer<typeof packListSchema>
 export type PageRange = z.infer<typeof pageRange>
 export type PackItem = z.infer<typeof packItem>
 export type PackRecording = z.infer<typeof packRecording>
@@ -155,23 +140,6 @@ export type PackDescription = z.infer<typeof packDescriptionSchema>
 export type PackAnswer = z.infer<typeof packAnswer>
 export type PackAnswerRepair = z.infer<typeof packAnswerRepair>
 export type PackAnswerKey = z.infer<typeof packAnswerKeySchema>
-
-/** In the packs folder too: the address a phone opens, written by a start file's server when it starts. */
-export const LOCAL_ADDRESS_FILE = 'address.json'
-
-/**
- * private/address.json: the address that a phone or tablet on the same network
- * opens to reach the app on this computer, or null when the computer is on no
- * network. Only a start file writes it (src/start-files/folder/server/), so the
- * dev server and the public site have none.
- */
-export const localAddressSchema = z.strictObject({
-  format: z.literal(PACK_FORMAT),
-  phone: z
-    .string()
-    .regex(/^http:\/\/[^/]+\/$/)
-    .nullable(),
-})
 
 /**
  * Every file a pack's description names, besides the two JSON files: each

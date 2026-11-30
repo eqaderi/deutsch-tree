@@ -1,20 +1,26 @@
 # Private packs
 
-A pack is a folder of practice exams from a book the learner owns. It lives in
-`private/<pack id>/` inside the project and is never published. The learner gets a pack as one
-file, the [book zip](#the-book-zip) `<pack id>.zip`, which holds the same files.
+A pack (the app calls it a book) is the practice exams from a book the learner owns: its pages,
+its recordings and its answer key. The learner gets it as one file, the [book zip](#the-book-zip)
+`<pack id>.zip`, keeps it on a flash disk, and adds it on "Your exam books"; the app keeps the book
+in that browser on that laptop. The build command writes the zip into `private/` inside the
+project, which is never published. A book built before there were zips is a pack folder,
+`private/<pack id>/`, with the same files.
 
 - [Pack format](#pack-format): what the folder contains. Read this to load a pack in the app.
 - [The book zip](#the-book-zip): the pack as one zip file, which the build command writes.
 - [Adding a book in the app](#adding-a-book-in-the-app): how a book zip is checked and kept in the browser.
-- [Finding packs in the app](#finding-packs-in-the-app): how the app detects packs, and what the start files provide.
+- [Books in the app](#books-in-the-app): how the exam view gets the added books.
+- [Removing a book](#removing-a-book)
+- Installing the app, and the steps a learner follows: [README.md](../README.md), "Running the app at home".
 - [Building a pack](#building-a-pack): the command that makes one from a book's files.
 - [Book profile](#book-profile): what to tell the command about a book that is laid out differently.
 - [When a real book does not build](#when-a-real-book-does-not-build)
 
 ## Never published
 
-Three things keep a pack on the learner's computer:
+Three things keep a pack on the learner's computer. A book added in the app is copied into the
+browser's own storage on that laptop; nothing of it is uploaded.
 
 1. `.gitignore` ignores `private/`, so a pack cannot be committed.
 2. The published site is built by GitHub Actions from the repository, which never holds `private/`.
@@ -23,8 +29,8 @@ Three things keep a pack on the learner's computer:
    link into it, or when the output would hold a `private` folder. The dev server is not affected.
 
 Tests for all three are in `tests/pack-builder/private-folder.test.ts`. Tests write packs to a
-temporary folder, never to the repository's `private/`. The browser test
-`tests/browser/private-packs.spec.ts` also checks that the built site answers no pack file.
+temporary folder, never to the repository's `private/`. `tests/built-site/offline.test.ts` also
+checks that the service worker's list holds nothing private.
 
 ## Pack format
 
@@ -33,7 +39,6 @@ The schema and the types are in `src/content-model/pack.ts` (`packDescriptionSch
 
 ```
 private/
-  packs.json                which packs the folder holds (see below)
   my-book/                  the pack id is the folder name
     pack.json               the description
     answers.json            the answer key
@@ -177,28 +182,6 @@ with another profile has other modules, parts and choices.
   number it prints), or prints an answer without its number (`printed` is `null`). The answers
   above are already right. The list is for checking those places against the book by hand.
 
-### packs.json
-
-```json
-{ "format": 1, "packs": ["my-book", "other-book"] }
-```
-
-The ids of the packs in the folder, in name order: every subfolder whose name is a pack id and that
-holds a `pack.json`. A browser cannot list a folder, so this file is how the app finds the packs
-(`packListSchema`). Nobody writes it by hand: the builder rewrites it after every build of a
-pack folder (`writePackList` in `src/pack-builder/pack-list.ts`; not for a zip), the dev server answers it from the folder
-as it is, and a start file's server rewrites it with the same rules when it starts.
-
-### address.json
-
-```json
-{ "format": 1, "phone": "http://192.168.1.23:8000/" }
-```
-
-The address a phone or tablet on the same Wi-Fi opens, or `null` when the computer is on no network
-(`localAddressSchema`). Only a start file's server writes it, when it starts. The page "Your exam
-books" shows the address when the file is there.
-
 ### The book zip
 
 The build command writes a pack as one zip file, named after the pack id: `my-book.zip`. It is
@@ -257,10 +240,9 @@ That pack has two exams of twelve pages each with the full B1 structure, eight s
 recordings, and one repair. Its right answers are the lines of `fixtureBook()`. Pass `zip: true`
 to `buildPack` to get the book zip instead of the folder (`zipFile` in the result).
 
-The browser tests get the same book two ways. `tests/browser/fixture-book-zip.ts` runs the build
-command on it and writes the zip to `FIXTURE_BOOK_ZIP` (`.browser-test/books/fixture-book.zip`),
-for a journey that adds a book. `tests/browser/fixture-pack.ts` builds it as a folder and
-`tests/browser/serve-site.ts` serves that as the `private` folder of the site under `/local/`.
+The browser tests get the same book as a zip: `tests/browser/fixture-book-zip.ts` runs the build
+command on it and writes the zip to `FIXTURE_BOOK_ZIP` (`.browser-test/books/fixture-book.zip`).
+A journey adds it as a learner does, with `addBook(page)` from `tests/browser/exam-book.ts`.
 
 ## Adding a book in the app
 
@@ -306,36 +288,26 @@ the browser answers.
 **On the page.** A refused zip shows "This file could not be added as a book. Nothing was
 stored.", then one message for each kind of problem (`bookProblems` in the strings files), with
 the files concerned listed under it. `already-added` is not a message: the page asks, in the
-page, whether to replace the book, and adds the zip again with `replace` on yes. Each book has
-**Remove**, which asks in the page too; the safe answer has the focus. There are no browser
+page, whether to replace the book, and adds the zip again with `replace` on yes. **Remove**
+(below) asks in the page too; in both, the safe answer has the focus. There are no browser
 dialogs. With no book, the page says so first, and that a browser may have cleared a book added
 before.
 
-## Finding packs in the app
+## Removing a book
 
-The pack loader (`src/pack-loader/index.ts`) runs in the browser. It lists the books of the book
-store first; their files are addresses from `fileAddress`. A book added in the app hides a pack
-with the same id in the private folder. Until the start files are removed, it also requests
-`private/packs.json` beside the page's `index.html`, then each listed pack's `pack.json`, and the
-answer key when a module is opened. There is nothing to configure:
+`removeBook(id)` deletes the book from `books.json`, then its folder. On "Your exam books" each
+book has a **Remove** button, which asks in the page first. Clearing the site's data in the browser
+deletes the books too; the page then says how to add one, and the zip is added again.
 
-| Where the app runs | What answers `private/packs.json` |
-|---|---|
-| `pnpm dev` | `packsOnTheDevServer` (`src/pack-builder/vite-plugin.ts`), from the project's `private/` as it is now. |
-| The folder of the start files | The file itself, which the start file's server rewrote when it started. |
-| The public site | Nothing: a 404. The app lists only the books added in the browser. |
+## Books in the app
 
-Anything that is not a readable list (a 404, an HTML page, another `format`) counts as no pack.
-A listed pack whose `pack.json` cannot be read is shown by its folder name as unreadable.
-
-**What the start files provide.** `pnpm share` writes a folder whose `app/` holds the built site
-(`dist/`: `index.html`, `assets/`, `content/`, `pdfjs/`) and, beside `index.html`, the `private/`
-folder with the packs. A start file serves `app/` over HTTP to this computer and to the home
-network. When it starts, its server rewrites `private/packs.json` from the subfolders that hold a
-`pack.json`, so a pack copied in by hand is found, and writes `private/address.json`. It answers
-partial requests (`Range`), which iPhones need to play and seek recordings. Pages, recordings and
-JSON files are requested with plain GET requests, relative to the page, so a phone uses the app the
-same way. How the folder is made and started: [README.md](../README.md), "Running the app at home".
+The pack loader (`src/pack-loader/index.ts`) runs in the browser and hands the books of the book
+store to the views: `findPacks()` lists them (a book whose `pack.json` can no longer be read is
+shown by its id as unreadable), `loadAnswerKey(book)` reads a key when a module is opened, and
+`fileOfPack(book, file)` gives the `blob:` address of a page file or a recording. After a book is
+added, replaced or removed, `packsChanged()` makes the next calls read the store again. Books come
+from nowhere else: the app requests no pack file from a server, so the same build works on the
+public site, installed, and offline.
 
 The views: `#/packs` (`src/app/PacksPage.tsx`) says how to add a book, adds one, and lists the books;
 `#/packs/<pack>/<exam>/<module>?part=<n>` (`src/app/PackExamPage.tsx`) shows the part's pages
