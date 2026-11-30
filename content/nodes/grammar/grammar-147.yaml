@@ -123,7 +123,7 @@ mistakes:
     right: Ich habe keine Zeit.
     why:
       en: "*Zeit* has no [[artikel]], so it is negated with *kein*: *keine Zeit*."
-      fa: "*Zeit* [[artikel]] ندارد، پس با *kein* منفی می‌شود: *keine Zeit*."
+      fa: "*Zeit* بدون [[artikel]] آمده است، پس با *kein* منفی می‌شود: *keine Zeit*."
       de: "*Zeit* hat keinen Artikel. Darum verneint man mit *kein*: *keine Zeit*."
   - wrong: Das ist nicht ein Problem.
     right: Das ist kein Problem.
@@ -135,7 +135,7 @@ mistakes:
     right: Der Film ist nicht gut.
     why:
       en: "*Gut* is an [[adjektiv]], not a noun, so it is negated with *nicht*."
-      fa: "*gut* [[adjektiv]] است، نه اسم. پس با *nicht* منفی می‌شود."
+      fa: "*gut* یک [[adjektiv]] است، نه اسم. پس با *nicht* منفی می‌شود."
       de: "*Gut* ist ein Adjektiv, kein Nomen. Darum verneint man mit *nicht*."
   - wrong: Ich habe kein Hund.
     right: Ich habe keinen Hund.
@@ -176,7 +176,7 @@ questions:
     answer: nicht
     explanation:
       en: "*Müde* is an [[adjektiv]], so it is negated with *nicht*."
-      fa: "*müde* [[adjektiv]] است، پس با *nicht* منفی می‌شود."
+      fa: "*müde* یک [[adjektiv]] است، پس با *nicht* منفی می‌شود."
       de: "*Müde* ist ein Adjektiv. Darum verneint man mit *nicht*."
   - id: gap-4
     type: gap-fill
@@ -185,7 +185,7 @@ questions:
     answer: nicht
     explanation:
       en: "*Der Bus* has the [[artikel]] *der*, so it is negated with *nicht*."
-      fa: "*der Bus* با [[artikel]] *der* آمده است، پس با *nicht* منفی می‌شود."
+      fa: "*der Bus* یک [[artikel]] دارد، یعنی *der*. پس با *nicht* منفی می‌شود."
       de: "*Der Bus* hat den Artikel *der*. Darum verneint man mit *nicht*."
   - id: gap-5
     type: gap-fill
@@ -211,7 +211,7 @@ questions:
     answer: true
     explanation:
       en: "*Zeit* has no [[artikel]], so *keine Zeit*. The sentence is correct."
-      fa: "*Zeit* [[artikel]] ندارد و با *keine* منفی شده است. جمله درست است."
+      fa: "*Zeit* بدون [[artikel]] آمده و با *keine* منفی شده است. جمله درست است."
       de: "*Zeit* steht ohne Artikel, also *keine Zeit*. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -219,7 +219,7 @@ questions:
     answer: false
     explanation:
       en: "*Geld* has no [[artikel]], so it is negated with *kein*: *Ich habe kein Geld.*"
-      fa: "*Geld* [[artikel]] ندارد، پس با *kein* منفی می‌شود: *Ich habe kein Geld.*"
+      fa: "*Geld* بدون [[artikel]] آمده است، پس با *kein* منفی می‌شود: *Ich habe kein Geld.*"
       de: "*Geld* steht ohne Artikel. Darum: *Ich habe kein Geld.*"
   - id: true-3
     type: true-false
@@ -227,7 +227,7 @@ questions:
     answer: true
     explanation:
       en: "*Krank* is an [[adjektiv]], so *nicht krank*. The sentence is correct."
-      fa: "*krank* [[adjektiv]] است و با *nicht* منفی شده است. جمله درست است."
+      fa: "*krank* یک [[adjektiv]] است و با *nicht* منفی شده است. جمله درست است."
       de: "*Krank* ist ein Adjektiv, also *nicht krank*. Der Satz ist richtig."
   - id: true-4
     type: true-false
@@ -243,7 +243,7 @@ questions:
     answer: true
     explanation:
       en: "*Das Auto* has the [[artikel]] *das*, so it is negated with *nicht*. The sentence is correct."
-      fa: "*das Auto* با [[artikel]] *das* آمده است، پس با *nicht* منفی می‌شود. جمله درست است."
+      fa: "*das Auto* یک [[artikel]] دارد، یعنی *das*. پس با *nicht* منفی می‌شود. جمله درست است."
       de: "*Das Auto* hat den Artikel *das*. Darum *nicht*. Der Satz ist richtig."
   - id: error-1
     type: find-error
@@ -251,7 +251,7 @@ questions:
     answer: nicht
     explanation:
       en: "*Zeit* has no [[artikel]], so *keine Zeit*, not *nicht Zeit*."
-      fa: "*Zeit* [[artikel]] ندارد، پس *keine Zeit* درست است، نه *nicht Zeit*."
+      fa: "*Zeit* بدون [[artikel]] آمده است، پس *keine Zeit* درست است، نه *nicht Zeit*."
       de: "*Zeit* steht ohne Artikel. Richtig ist *keine Zeit*, nicht *nicht Zeit*."
   - id: error-2
     type: find-error
@@ -259,7 +259,7 @@ questions:
     answer: kein
     explanation:
       en: "*Müde* is an [[adjektiv]], so *nicht müde*."
-      fa: "*müde* [[adjektiv]] است، پس *nicht müde*."
+      fa: "*müde* یک [[adjektiv]] است، پس *nicht müde*."
       de: "*Müde* ist ein Adjektiv. Richtig ist *nicht müde*."
   - id: error-3
     type: find-error
@@ -299,7 +299,7 @@ questions:
     answers: [nicht]
     explanation:
       en: "*Gut* is an [[adjektiv]], so it is negated with *nicht*."
-      fa: "*gut* [[adjektiv]] است، پس با *nicht* منفی می‌شود."
+      fa: "*gut* یک [[adjektiv]] است، پس با *nicht* منفی می‌شود."
       de: "*Gut* ist ein Adjektiv. Darum verneint man mit *nicht*."
   - id: order-1
     type: word-order
@@ -319,7 +319,7 @@ questions:
       - [Das ist ___ gut., nicht]
     explanation:
       en: "*Kein Problem* (*das*), *keine Lampe* (*die*), *keinen Hund* after *haben* (*der*), and *nicht* before the [[adjektiv]] *gut*."
-      fa: "*kein Problem* (*das*)، *keine Lampe* (*die*)، *keinen Hund* بعد از *haben* (*der*)، و *nicht* پیش از [[adjektiv]] *gut*."
+      fa: "*kein Problem* (*das*)، *keine Lampe* (*die*)، *keinen Hund* بعد از *haben* (*der*)، و *nicht* پیش از *gut*، که یک [[adjektiv]] است."
       de: "*Kein Problem* (*das*), *keine Lampe* (*die*), *keinen Hund* nach *haben* (*der*) und *nicht* vor dem Adjektiv *gut*."
 
 review:
