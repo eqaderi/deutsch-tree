@@ -8,8 +8,8 @@ status: published
 recogniseOnly: false
 prerequisites: [grammar-001, grammar-002]
 title:
-  en: "*Imperativ*, *Sie*-form"
-  fa: "امر (*Imperativ*) با *Sie*"
+  en: "Imperative, *Sie*-form"
+  fa: "*Imperativ* (فعل امر) با *Sie*"
   de: "Imperativ mit *Sie*"
 
 explanations:
@@ -58,8 +58,8 @@ patterns:
 
 table:
   columns:
-    - { en: Infinitive, fa: مصدر, de: Infinitiv }
-    - { en: "*Imperativ* (*Sie*)", fa: "امر با *Sie*", de: "Imperativ (*Sie*)" }
+    - { en: Infinitive, fa: "*Infinitiv*", de: Infinitiv }
+    - { en: "Imperative (*Sie*)", fa: "*Imperativ* با *Sie*", de: "Imperativ (*Sie*)" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [warten, Warten Sie!, Warten Sie bitte hier!]

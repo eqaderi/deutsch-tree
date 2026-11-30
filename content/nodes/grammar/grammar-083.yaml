@@ -8,8 +8,8 @@ status: published
 recogniseOnly: false
 prerequisites: [grammar-064, grammar-082]
 title:
-  en: "*Personalpronomen*, *Dativ*"
-  fa: "ضمیرهای شخصی در حالت *Dativ*"
+  en: "Personal pronouns, *Dativ*"
+  fa: "*Personalpronomen* (ضمیر شخصی) در *Dativ*"
   de: "Personalpronomen im Dativ"
 
 explanations:
@@ -30,7 +30,7 @@ explanations:
       در فارسی می‌گوییم «به من کمک کن». در زبان آلمانی به‌جای «به من» فقط یک کلمه می‌آید: *mir*. این شکلِ [[dativ]] از [[personalpronomen]] است و بعد از فعل‌هایی می‌آید که [[dativ]] می‌گیرند: *Kannst du mir helfen?* (می‌توانی به من کمک کنی)
     points:
       - |
-        این فعل‌ها مثلاً *helfen* (کمک کردن)، *danken* (تشکر کردن)، *gehören* (مال کسی بودن)، *gefallen* (خوش آمدن)، *schmecken* (مزه دادن) و *passen* (اندازه بودن) هستند. برای پیدا کردن آدمی که در [[dativ]] است، بپرسید *Wem?* (به چه کسی).
+        این فعل‌ها مثلاً *helfen* (کمک کردن)، *danken* (تشکر کردن)، *gehören* (مال کسی بودن)، *gefallen* (خوش آمدن)، *schmecken* (خوشمزه بودن) و *passen* (اندازه بودن) هستند. برای پیدا کردن آدمی که در [[dativ]] است، بپرسید *Wem?* (به چه کسی).
       - |
         پرکاربردترین شکل‌ها *mir*، *dir* و *Ihnen* هستند: *Das gefällt mir.* (از این خوشم می‌آید) و *Wie geht es dir?* (حالت چطور است). آن‌ها را با شکل‌های [[akkusativ]]، یعنی *mich*، *dich* و *Sie*، اشتباه نگیرید.
       - |
@@ -51,9 +51,9 @@ explanations:
 # seen together.
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Akkusativ*", fa: "حالت *Akkusativ*", de: Akkusativ }
-    - { en: "*Dativ*", fa: "حالت *Dativ*", de: Dativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Akkusativ*", fa: "*Akkusativ*", de: Akkusativ }
+    - { en: "*Dativ*", fa: "*Dativ*", de: Dativ }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [ich, mich, mir, Das gefällt mir.]

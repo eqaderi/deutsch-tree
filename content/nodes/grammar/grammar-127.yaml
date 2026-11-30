@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-121]
 title:
   en: "Place adverbs"
-  fa: "قیدهای مکان (*hier*، *dort*، *oben* …)"
+  fa: "*Adverb* (قید) برای جا: *hier*، *dort*، *oben* …"
   de: "Ortsadverbien (*hier*, *dort*, *oben* …)"
 
 explanations:
@@ -50,7 +50,7 @@ explanations:
 
 table:
   columns:
-    - { en: Adverb, fa: قید, de: Adverb }
+    - { en: Adverb, fa: "*Adverb*", de: Adverb }
     - { en: Opposite, fa: متضاد, de: Gegenteil }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
@@ -164,7 +164,7 @@ questions:
     answer: unten
     explanation:
       en: "No noun follows, so the [[adverb]] is needed: *unten*, the opposite of *oben*."
-      fa: "بعد از جای خالی اسمی نیامده است، پس [[adverb]] لازم است: *unten*، برعکس *oben*."
+      fa: "بعد از جای خالی اسمی نیامده است، پس [[adverb]] لازم است: *unten*، متضاد *oben*."
       de: "Danach kommt kein Nomen. Darum das Adverb: *unten*, das Gegenteil von *oben*."
   - id: gap-3
     type: gap-fill
@@ -191,7 +191,7 @@ questions:
     answer: links
     explanation:
       en: "The opposite of *rechts* is *links*. Its form does not change, and it takes no [[praeposition|preposition]]."
-      fa: "برعکس *rechts* می‌شود *links*. شکلش عوض نمی‌شود و [[praeposition]] هم نمی‌گیرد."
+      fa: "متضاد *rechts* کلمهٔ *links* است. شکلش عوض نمی‌شود و [[praeposition]] هم نمی‌گیرد."
       de: "Das Gegenteil von *rechts* ist *links*, ohne Endung und ohne Präposition."
   - id: choice-1
     type: multiple-choice
@@ -209,7 +209,7 @@ questions:
     answer: unten
     explanation:
       en: "*Oben* and *unten* are a pair. *Unter* is a [[praeposition|preposition]]."
-      fa: "*oben* و *unten* برعکس هم‌اند. *unter* یک [[praeposition]] است."
+      fa: "*oben* و *unten* متضاد هم‌اند. *unter* یک [[praeposition]] است."
       de: "*Oben* und *unten* sind ein Paar. *Unter* ist eine Präposition."
   - id: choice-3
     type: multiple-choice
@@ -258,7 +258,7 @@ questions:
     answers: [rechts]
     explanation:
       en: "The opposite of *links* is *rechts*."
-      fa: "برعکس *links* می‌شود *rechts*."
+      fa: "متضاد *links* کلمهٔ *rechts* است."
       de: "Das Gegenteil von *links* ist *rechts*."
   - id: typed-gap-2
     type: typed-gap-fill
@@ -266,7 +266,7 @@ questions:
     answers: [unten]
     explanation:
       en: "The opposite of *oben* is *unten*."
-      fa: "برعکس *oben* می‌شود *unten*."
+      fa: "متضاد *oben* کلمهٔ *unten* است."
       de: "Das Gegenteil von *oben* ist *unten*."
   - id: typed-gap-3
     type: typed-gap-fill
@@ -274,7 +274,7 @@ questions:
     answers: [hier, da]
     explanation:
       en: "The opposite of *dort* is *hier*. In speech *da* can mean here too."
-      fa: "برعکس *dort* می‌شود *hier*. در حرف زدن *da* هم می‌تواند «این‌جا» معنی بدهد."
+      fa: "متضاد *dort* کلمهٔ *hier* است. در حرف زدن *da* هم می‌تواند «این‌جا» معنی بدهد."
       de: "Das Gegenteil von *dort* ist *hier*. Im Gespräch sagt man auch *da*."
   - id: error-1
     type: find-error
@@ -309,7 +309,7 @@ questions:
       - [hier, dort]
     explanation:
       en: "Each [[adverb]] with its opposite: *oben* and *unten*, *links* and *rechts*, *hier* and *dort*."
-      fa: "هر [[adverb]] با کلمهٔ برعکسش: *oben* و *unten*، *links* و *rechts*، *hier* و *dort*."
+      fa: "هر [[adverb]] با متضادش: *oben* و *unten*، *links* و *rechts*، *hier* و *dort*."
       de: "Jedes Adverb mit seinem Gegenteil: *oben* und *unten*, *links* und *rechts*, *hier* und *dort*."
 
 review:

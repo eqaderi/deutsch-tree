@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-002]
 title:
   en: "*Perfekt* with *haben*, regular *Partizip II*"
-  fa: "گذشتهٔ نقلی (*Perfekt*) با *haben* و صفت مفعولی باقاعده"
+  fa: "*Perfekt* (گذشتهٔ نقلی) با *haben*: فعل‌های *regelmäßig*"
   de: "Perfekt mit *haben*, regelmäßiges Partizip II"
 
 explanations:
@@ -57,8 +57,8 @@ patterns:
 
 table:
   columns:
-    - { en: Infinitive, fa: مصدر, de: Infinitiv }
-    - { en: "*Partizip II*", fa: "صفت مفعولی (*Partizip II*)", de: Partizip II }
+    - { en: Infinitive, fa: "*Infinitiv*", de: Infinitiv }
+    - { en: "*Partizip II*", fa: "*Partizip II*", de: Partizip II }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [machen, gemacht, Ich habe Tee gemacht.]
@@ -79,15 +79,14 @@ diagrams:
         sentence: the *Satzklammer*.
       fa: >
         *Ich habe gestern Tee gemacht.* و *Was hast du gestern gemacht?*
-        شکل *haben* در جایگاه دوم است و *Partizip II* (صفت مفعولی) آخر جمله؛
-        هر دو رنگی‌اند. این دو با هم دور بقیهٔ جمله یک قاب می‌سازند:
-        *Satzklammer* (قاب جمله).
+        شکل *haben* در جای دوم است و *Partizip II* (صفت مفعولی) آخر جمله؛
+        هر دو رنگی‌اند. این دو با هم دور بقیهٔ جمله یک قاب می‌سازند: *Satzklammer*.
       de: >
         *Ich habe gestern Tee gemacht.* und *Was hast du gestern gemacht?*
         Die Form von *haben* (farbig) steht auf Position 2, das Partizip II
         (farbig) am Ende. Zusammen sind sie die Satzklammer um den Rest.
     labels:
-      second: { en: position 2, fa: جایگاه دوم, de: Position 2 }
+      second: { en: position 2, fa: جای دوم, de: Position 2 }
       end: { en: the end, fa: آخر جمله, de: Ende }
     svg: |
       <svg viewBox="0 0 320 212">

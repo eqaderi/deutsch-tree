@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-139]
 title:
   en: "*können* + *Satzklammer*"
-  fa: "*können* و قاب جمله (*Satzklammer*)"
+  fa: "*können* و *Satzklammer*"
   de: "*können* + Satzklammer"
 
 explanations:
@@ -69,15 +69,15 @@ diagrams:
       en: |
         *Ich kann heute nicht kommen.* and *Kannst du Gitarre spielen?* In both, the modal verb and the infinitive (shaded) frame the rest of the sentence: the *Satzklammer*. In the question the modal verb comes first; the infinitive is at the end in both.
       fa: |
-        دو جمله: *Ich kann heute nicht kommen.* و *Kannst du Gitarre spielen?* در هر دو، *Modalverb* (فعل وجهی) و *Infinitiv* (مصدر) رنگی‌اند و مثل یک قاب دور بقیهٔ جمله هستند: *Satzklammer* (قاب جمله). در سؤال، *Modalverb* اول جمله است و *Infinitiv* در هر دو جمله آخر می‌آید.
+        دو جمله: *Ich kann heute nicht kommen.* و *Kannst du Gitarre spielen?* در هر دو، *Modalverb* (فعل وجهی) و *Infinitiv* (مصدر) رنگی‌اند و مثل یک قاب دور بقیهٔ جمله هستند: *Satzklammer*. در سؤال، *Modalverb* اول جمله است و *Infinitiv* در هر دو جمله آخر می‌آید.
       de: >
         *Ich kann heute nicht kommen.* und *Kannst du Gitarre spielen?* Das
         Modalverb und der Infinitiv (farbig) sind die Satzklammer um den
         Rest. In der Frage steht das Modalverb auf Position 1. Der Infinitiv
         steht in beiden Sätzen am Ende.
     labels:
-      first: { en: position 1, fa: جایگاه اول, de: Position 1 }
-      second: { en: position 2, fa: جایگاه دوم, de: Position 2 }
+      first: { en: position 1, fa: جای اول, de: Position 1 }
+      second: { en: position 2, fa: جای دوم, de: Position 2 }
       end: { en: the end, fa: آخر جمله, de: Ende }
     svg: |
       <svg viewBox="0 0 320 212">

@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-061]
 title:
   en: "*Genitiv* *-s* on names"
-  fa: "*-s* ملکی (حالت *Genitiv*) در نام‌ها"
+  fa: "*Genitiv* (حالت ملکی): *-s* در نام‌ها"
   de: "Genitiv-*s* bei Namen"
 
 explanations:
@@ -32,7 +32,7 @@ explanations:
       - |
         پیش از نام هیچ [[artikel]] نمی‌آید، چون نام با *-s* جای آن را می‌گیرد: *Peters Jacke*، نه *die Peters Jacke*.
       - |
-        آپاستروف فقط وقتی می‌آید که نام خودش به *-s*، *-x* یا *-z* تمام شود، و آن‌وقت دیگر *-s* نمی‌آید: *Jonas' Fahrrad* و *Max' Auto*. بقیهٔ نام‌ها آپاستروف نمی‌گیرند: *Annas*، نه *Anna's* که شکل انگلیسی است.
+        آپاستروف فقط وقتی می‌آید که نام خودش به *-s*، *-x* یا *-z* تمام شود. آن‌وقت *-s* دیگری به نام اضافه نمی‌شود: *Jonas' Fahrrad* و *Max' Auto*. بقیهٔ نام‌ها آپاستروف نمی‌گیرند: *Annas*، نه *Anna's* که شکل انگلیسی است.
       - |
         *Mama* و *Papa* هم مثل نام *-s* می‌گیرند: *Mamas Auto* (ماشین مامان).
   de:
@@ -75,8 +75,8 @@ diagrams:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Genitiv*", fa: "حالت *Genitiv*", de: Genitiv }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Genitiv*", fa: "*Genitiv*", de: Genitiv }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [Anna, Annas, Annas Buch]

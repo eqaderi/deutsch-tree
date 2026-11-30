@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-120, grammar-123, grammar-125]
 title:
   en: "*Dativ* set and *Akkusativ* set"
-  fa: "حرف‌های اضافه با حالت *Dativ* و حرف‌های اضافه با حالت *Akkusativ*"
+  fa: "*Präposition* با *Dativ* و *Präposition* با *Akkusativ*"
   de: "Präpositionen mit Dativ und Präpositionen mit Akkusativ"
 
 explanations:
@@ -50,12 +50,12 @@ explanations:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
     - en: "*Dativ*: *aus*, *bei*, *mit*, *nach*, *seit*, *von*, *zu*"
-      fa: "حالت *Dativ*: *aus*، *bei*، *mit*، *nach*، *seit*، *von*، *zu*"
+      fa: "*Dativ*: *aus*، *bei*، *mit*، *nach*، *seit*، *von*، *zu*"
       de: "Dativ: *aus*, *bei*, *mit*, *nach*, *seit*, *von*, *zu*"
     - en: "*Akkusativ*: *durch*, *für*, *gegen*, *ohne*, *um*"
-      fa: "حالت *Akkusativ*: *durch*، *für*، *gegen*، *ohne*، *um*"
+      fa: "*Akkusativ*: *durch*، *für*، *gegen*، *ohne*، *um*"
       de: "Akkusativ: *durch*, *für*, *gegen*, *ohne*, *um*"
   rows:
     - [der Park, aus dem Park, durch den Park]

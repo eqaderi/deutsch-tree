@@ -25,7 +25,7 @@ explanations:
         *Man* has one *n* and a small letter. *Der Mann* (the man) has two *n* and a capital letter.
   fa:
     rule: |
-      در فارسی وقتی منظورمان همهٔ مردم یا هر کسی است، می‌گوییم «در اتریش آلمانی حرف می‌زنند» یا «این‌جا می‌شود بلیت خرید». در زبان آلمانی این‌جا کلمهٔ *man* (هر کسی، مردم) می‌آید: *In Österreich spricht man Deutsch.* و *Kann man hier Fahrkarten kaufen?*
+      در فارسی وقتی منظورمان همهٔ مردم یا هر کسی است، می‌گوییم «در اتریش آلمانی حرف می‌زنند» یا «این‌جا می‌شود بلیت خرید». در زبان آلمانی این‌جا کلمهٔ *man* (آدم، هر کسی) می‌آید: *In Österreich spricht man Deutsch.* و *Kann man hier Fahrkarten kaufen?*
     points:
       - |
         *man* [[subjekt]] جمله است. فعل با *man* همان شکلی را دارد که با *er* (او): *man spricht*، *man kann*، *man isst*.
@@ -43,7 +43,7 @@ explanations:
 
 table:
   columns:
-    - { en: Infinitive, fa: مصدر, de: Infinitiv }
+    - { en: Infinitive, fa: "*Infinitiv*", de: Infinitiv }
     - { en: "With *man*", fa: "با *man*", de: "Mit *man*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
@@ -89,13 +89,13 @@ mistakes:
     right: Wie schreibt man das?
     why:
       en: "*Man* means many people, but it is one [[subjekt]], like *er*: *man schreibt*."
-      fa: "*man* یعنی «همهٔ مردم»، ولی فعلش مثل فعل *er* است: *man schreibt*."
+      fa: "*man* یعنی «هر کسی»، ولی فعلش مثل فعل *er* است: *man schreibt*."
       de: "*Man* ist wie *er*: *man schreibt*, nicht *man schreiben*."
   - wrong: Hier spricht Mann Deutsch.
     right: Hier spricht man Deutsch.
     why:
       en: "“People” is *man*, with one *n* and a small letter. *Mann* means “man”."
-      fa: "«هر کسی» یا «مردم» *man* است، با یک *n* و حرف کوچک. *Mann* یعنی «مرد»."
+      fa: "*man* یعنی «آدم، هر کسی» و با یک *n* و حرف کوچک نوشته می‌شود. *Mann* یعنی «مرد»."
       de: "*Man* (alle Leute) schreibt man klein und mit einem *n*. *Mann* ist eine Person."
 
 questions:

@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-139]
 title:
   en: "Yes/no question"
-  fa: "پرسش بله یا نه"
+  fa: "*Ja/Nein-Frage*: سؤال بله یا نه"
   de: "Ja/Nein-Frage"
 
 explanations:
@@ -54,7 +54,7 @@ patterns:
 
 table:
   columns:
-    - { en: "Position 1: verb", fa: "جایگاه اول: فعل", de: "Position 1: Verb" }
+    - { en: "Position 1: verb", fa: "جای اول: فعل", de: "Position 1: Verb" }
     - { en: Subject, fa: فاعل, de: Subjekt }
     - { en: The rest, fa: بقیهٔ جمله, de: Rest }
   rows:

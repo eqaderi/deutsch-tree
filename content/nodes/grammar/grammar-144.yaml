@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-005, grammar-014, grammar-026]
 title:
   en: "*Satzklammer*"
-  fa: "قاب جمله (*Satzklammer*)"
+  fa: "*Satzklammer*"
   de: "Satzklammer"
 
 explanations:
@@ -72,10 +72,10 @@ patterns:
 
 table:
   columns:
-    - { en: Position 1, fa: جایگاه اول, de: Position 1 }
-    - { en: "Position 2: verb, part 1", fa: "جایگاه دوم: بخش اول فعل", de: "Position 2: Verb, Teil 1" }
-    - { en: Middle, fa: میانهٔ جمله, de: Mitte }
-    - { en: "End: verb, part 2", fa: "پایان جمله: بخش دوم فعل", de: "Ende: Verb, Teil 2" }
+    - { en: Position 1, fa: جای اول, de: Position 1 }
+    - { en: "Position 2: verb, part 1", fa: "جای دوم: بخش اول فعل", de: "Position 2: Verb, Teil 1" }
+    - { en: Middle, fa: وسط جمله, de: Mitte }
+    - { en: "End: verb, part 2", fa: "آخر جمله: بخش دوم فعل", de: "Ende: Verb, Teil 2" }
   rows:
     - [Ich, will, meine Tante, besuchen.]
     - [Wir, müssen, heute lange, arbeiten.]
@@ -97,16 +97,14 @@ diagrams:
         the *Satzklammer*.
       fa: >
         *Ich will meine Tante besuchen.*، *Ich habe gestern Tee gemacht.* و
-        *Er ruft dich morgen an.* در هر جمله دو بخش فعل رنگی‌اند: یکی در جایگاه
-        دوم و یکی آخر جمله. این دو مثل یک قاب دور بقیهٔ جمله هستند: *Satzklammer*
-        (قاب جمله).
+        *Er ruft dich morgen an.* در هر جمله دو بخش فعل رنگی‌اند: یکی در جای دوم و یکی آخر جمله. این دو مثل یک قاب دور بقیهٔ جمله هستند: *Satzklammer*.
       de: >
         *Ich will meine Tante besuchen.*, *Ich habe gestern Tee gemacht.* und
         *Er ruft dich morgen an.* In jedem Satz stehen die zwei Teile vom Verb
         (farbig) auf Position 2 und ganz am Ende. Sie sind die Satzklammer um
         den Rest.
     labels:
-      second: { en: position 2, fa: جایگاه دوم, de: Position 2 }
+      second: { en: position 2, fa: جای دوم, de: Position 2 }
       end: { en: the end, fa: آخر جمله, de: Ende }
     svg: |
       <svg viewBox="0 0 320 286">

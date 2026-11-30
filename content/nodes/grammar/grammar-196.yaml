@@ -8,8 +8,8 @@ status: published
 recogniseOnly: false
 prerequisites: [grammar-059]
 title:
-  en: "Noun compounds"
-  fa: "اسم‌های مرکب"
+  en: "Compound nouns"
+  fa: "*Kompositum* (اسم مرکب)"
   de: "Zusammengesetzte Nomen"
 
 explanations:
@@ -83,13 +83,13 @@ diagrams:
 
 table:
   columns:
-    - { en: First part, fa: جزء اول, de: Erstes Wort }
+    - { en: First part, fa: بخش اول, de: Erstes Wort }
     - {
         en: "Last part (gives *der*, *die*, *das*)",
-        fa: "جزء آخر (جنس را تعیین می‌کند)",
+        fa: "بخش آخر (*Artikel* را تعیین می‌کند)",
         de: "Letztes Wort (gibt den Artikel)",
       }
-    - { en: Compound, fa: اسم مرکب, de: Zusammengesetztes Nomen }
+    - { en: Compound, fa: "*Kompositum*", de: Zusammengesetztes Nomen }
     - { en: Plural, fa: جمع, de: Plural }
   rows:
     - [die Post, die Karte, die Postkarte, die Postkarten]
