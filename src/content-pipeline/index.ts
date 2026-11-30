@@ -83,7 +83,7 @@ export interface PipelineReport {
   /** No errors. Warnings fail nothing. */
   ok: boolean
   errors: ContentProblem[]
-  /** Problems to fix that stop nothing, such as a paragraph that is too long. */
+  /** Problems to fix that stop nothing. No check gives one at the moment. */
   warnings: ContentProblem[]
   nodes: { total: number; published: number; comingSoon: number }
   questions: number

@@ -17,7 +17,7 @@ const POINTS = 'nodes/grammar/grammar-102.yaml'
 const FOUR_SENTENCES = 'A fixture verb takes an ending. The ending shows the person. It is short. Learn it.'
 const FOUR_PERSIAN_SENTENCES = 'فعل آزمایشی پایانه می‌گیرد. پایانه شخص را نشان می‌دهد. کوتاه است. آن را یاد بگیرید.'
 
-test('a rule of four sentences is a warning, not an error: the content still compiles', async () => {
+test('a rule of four sentences is an error: nothing is compiled', async () => {
   const content = await fixtureContentWith({
     [PUBLISHED]: changeNode((node) => {
       node.explanations.en.rule = FOUR_SENTENCES
@@ -26,18 +26,18 @@ test('a rule of four sentences is a warning, not an error: the content still com
 
   const { report, bundle } = await compileContent(content)
 
-  expect(report.ok).toBe(true)
-  expect(report.errors).toEqual([])
-  expect(report.warnings).toEqual([
+  expect(report.ok).toBe(false)
+  expect(report.warnings).toEqual([])
+  expect(report.errors).toEqual([
     {
-      severity: 'warning',
+      severity: 'error',
       file: PUBLISHED,
       node: 'grammar-001',
       where: 'explanations.en.rule',
       message: expect.stringContaining('4 sentences'),
     },
   ])
-  expect(bundle).not.toBeNull()
+  expect(bundle).toBeNull()
 })
 
 test('three sentences are fine', async () => {
@@ -47,32 +47,30 @@ test('three sentences are fine', async () => {
     }),
   })
 
-  expect((await compileContent(content)).report.warnings).toEqual([])
+  expect((await compileContent(content)).report.errors).toEqual([])
 })
 
-test('the printed report lists the warnings apart from the errors, with a count of each', async () => {
+test('the printed report lists a long paragraph with the other errors, with a count', async () => {
   const longRule = changeNode((node) => {
     node.explanations.en.rule = FOUR_SENTENCES
   })
-  const passing = await fixtureContentWith({ [PUBLISHED]: longRule })
-  const failing = await fixtureContentWith({
+  const alone = await fixtureContentWith({ [PUBLISHED]: longRule })
+  const withAnother = await fixtureContentWith({
     [PUBLISHED]: longRule,
     [COMING_SOON]: changeNode((node) => {
       node.prerequisites = ['grammar-099']
     }),
   })
 
-  const warning = `WARNING node grammar-001 (${PUBLISHED} at explanations.en.rule): 4 sentences in one paragraph; a paragraph or point has at most 3. Keep the main point short and put the details in points of their own`
-  expect(formatReport((await compileContent(passing)).report).split('\n')).toEqual([
-    warning,
-    'Content has 1 warning. They fail nothing.',
-    'Content OK. Nodes: 15 (11 published, 4 coming soon). Questions: 143.',
-  ])
-  expect(formatReport((await compileContent(failing)).report).split('\n')).toEqual([
-    `ERROR node grammar-002 (${COMING_SOON} at prerequisites[0]): points nowhere: there is no node "grammar-099"`,
-    warning,
-    'Content has 1 warning. They fail nothing.',
+  const longParagraph = `ERROR node grammar-001 (${PUBLISHED} at explanations.en.rule): 4 sentences in one paragraph; a paragraph or point has at most 3. Keep the main point short and put the details in points of their own`
+  expect(formatReport((await compileContent(alone)).report).split('\n')).toEqual([
+    longParagraph,
     'Content has 1 error. Nothing was compiled.',
+  ])
+  expect(formatReport((await compileContent(withAnother)).report).split('\n')).toEqual([
+    `ERROR node grammar-002 (${COMING_SOON} at prerequisites[0]): points nowhere: there is no node "grammar-099"`,
+    longParagraph,
+    'Content has 2 errors. Nothing was compiled.',
   ])
 })
 
@@ -84,7 +82,7 @@ test('German in asterisks is an example, not a sentence of the explanation', asy
     }),
   })
 
-  expect((await compileContent(content)).report.warnings).toEqual([])
+  expect((await compileContent(content)).report.errors).toEqual([])
 })
 
 test('a term mark counts as the text it shows, not as its brackets', async () => {
@@ -97,13 +95,13 @@ test('a term mark counts as the text it shows, not as its brackets', async () =>
 
   // Three sentences: a mark that shows the glossary name is one word.
   const three = await marked('The [[plural]] takes an ending. The [[umlaut|dots]] change the sound. Learn [[plural]]')
-  expect((await compileContent(three)).report.warnings).toEqual([])
+  expect((await compileContent(three)).report.errors).toEqual([])
 
   // Four: the sentence end inside the shown text ends a sentence on the page.
   const four = await marked(
     'The [[plural|plural.]] It takes an ending. The [[umlaut|dots]] change the sound. Learn it.',
   )
-  expect((await compileContent(four)).report.warnings).toEqual([
+  expect((await compileContent(four)).report.errors).toEqual([
     expect.objectContaining({ where: 'explanations.en.rule', message: expect.stringContaining('4 sentences') }),
   ])
 })
@@ -115,7 +113,7 @@ test('a Persian «؟» ends a sentence', async () => {
     }),
   })
 
-  expect((await compileContent(content)).report.warnings).toEqual([
+  expect((await compileContent(content)).report.errors).toEqual([
     expect.objectContaining({ where: 'explanations.fa.rule', message: expect.stringContaining('4 sentences') }),
   ])
 })
@@ -134,14 +132,14 @@ test('an end mark inside Persian quotes or brackets ends no sentence', async () 
     'fa',
     'در فارسی «چه جور ماشینی؟» با «کدام ماشین؟» فرق دارد. با *Was für ein Auto hast du?* (چه جور ماشینی داری؟) نوع ماشین را می‌پرسید. با *Könnten Sie mir bitte kurz antworten?* (ممکن است لطفاً کوتاه جوابم را بدهید؟) مؤدبانه می‌پرسید.',
   )
-  expect((await compileContent(three)).report.warnings).toEqual([])
+  expect((await compileContent(three)).report.errors).toEqual([])
 
-  // A real fourth sentence still warns.
+  // A real fourth sentence is still too many.
   const four = await withRule(
     'fa',
     'در فارسی «چه جور ماشینی؟» با «کدام ماشین؟» فرق دارد. با *Was für ein Auto hast du?* (چه جور ماشینی داری؟) نوع ماشین را می‌پرسید. کوتاه است. آن را یاد بگیرید.',
   )
-  expect((await compileContent(four)).report.warnings).toEqual([
+  expect((await compileContent(four)).report.errors).toEqual([
     expect.objectContaining({ where: 'explanations.fa.rule', message: expect.stringContaining('4 sentences') }),
   ])
 })
@@ -152,14 +150,14 @@ test('an end mark inside English quotes ends no sentence, unless a new sentence 
     'en',
     'English asks “what kind of car?” or "which car?", and German makes the same difference. The German „which one?“ is *welch-*. Learn it.',
   )
-  expect((await compileContent(three)).report.warnings).toEqual([])
+  expect((await compileContent(three)).report.errors).toEqual([])
 
   // Four: a quote that ends its sentence, before a capital letter, still ends it.
   const four = await withRule(
     'en',
     'English can ask "Do you know where she lives?" German does the same. The verb goes to the end. Learn it.',
   )
-  expect((await compileContent(four)).report.warnings).toEqual([
+  expect((await compileContent(four)).report.errors).toEqual([
     expect.objectContaining({ where: 'explanations.en.rule', message: expect.stringContaining('4 sentences') }),
   ])
 })
@@ -209,18 +207,18 @@ const everyText: Array<[string, string, (node: LooseNode) => void, { where: stri
   ],
 ]
 
-test.each(everyText)('%s of four sentences is a warning', async (_, file, change, place) => {
+test.each(everyText)('%s of four sentences is an error', async (_, file, change, place) => {
   const content = await fixtureContentWith({ [file]: changeReviewedNode(change) })
 
   const { report } = await compileContent(content)
 
-  expect(report.errors).toEqual([])
-  expect(report.warnings).toEqual([
-    expect.objectContaining({ severity: 'warning', file, ...place, message: expect.stringContaining('4 sentences') }),
+  expect(report.warnings).toEqual([])
+  expect(report.errors).toEqual([
+    expect.objectContaining({ severity: 'error', file, ...place, message: expect.stringContaining('4 sentences') }),
   ])
 })
 
-test('a glossary explanation of four sentences is a warning, in English and in Persian', async () => {
+test('a glossary explanation of four sentences is an error, in English and in Persian', async () => {
   const content = await fixtureContentWith({
     [GLOSSARY]: (text) =>
       text
@@ -230,16 +228,16 @@ test('a glossary explanation of four sentences is a warning, in English and in P
 
   const { report } = await compileContent(content)
 
-  expect(report.errors).toEqual([])
-  expect(report.warnings).toEqual([
+  expect(report.warnings).toEqual([])
+  expect(report.errors).toEqual([
     {
-      severity: 'warning',
+      severity: 'error',
       file: GLOSSARY,
       where: '[0].explanation.en',
       message: expect.stringContaining('4 sentences'),
     },
     {
-      severity: 'warning',
+      severity: 'error',
       file: GLOSSARY,
       where: '[2].explanation.fa',
       message: expect.stringContaining('4 sentences'),
@@ -254,5 +252,5 @@ test('the simple German is left as it is for now', async () => {
     }),
   })
 
-  expect((await compileContent(content)).report.warnings).toEqual([])
+  expect((await compileContent(content)).report.errors).toEqual([])
 })

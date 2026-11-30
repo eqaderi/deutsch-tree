@@ -512,8 +512,8 @@ an exam part's task, scoring and approach steps, in English and Persian.
 German in asterisks is an example and does not count. An end mark inside
 quotes or brackets ends no sentence (in English, unless a capital letter
 follows), so a quoted Persian question («چه جور ماشینی؟») or the
-translation of a German question keeps its «؟». For now a longer paragraph
-is a warning (see "What the checks reject").
+translation of a German question keeps its «؟». A longer paragraph is an
+error (see "What the checks reject").
 
 The rest of the writing rules for the explanations:
 
@@ -1264,22 +1264,17 @@ A key that the schema does not know is an error, so a misspelt key is caught.
 ## What the checks reject
 
 Each of these is an **error**: it fails `pnpm content:check` and the build,
-and nothing is compiled. A **warning** is listed apart in the report, under
-the errors, with its count, and fails nothing. For now one check is a
-warning:
+and nothing is compiled. A **warning** would be listed apart in the report,
+under the errors, with its count, and fail nothing; no check warns at the
+moment.
 
-- **Warning, for now:** a paragraph or point of more than three sentences in
-  English or Persian: a rule's main point, a point, the reason of a mistake,
-  the explanation of a question or of a practice item, an exam-part node's
-  task, scoring and approach steps, and the explanation of a term in
-  `glossary.yaml`. A sentence ends at `.`, `!`, `?`
-  or `؟` before a space or the end of the text; German in asterisks is not
-  counted, and neither are the dots of "e.g." and "i.e.". The simple German
-  is not checked yet. Texts not yet rewritten in the new style give this
-  warning; once every chapter is rewritten it becomes an error.
-
-The errors:
-
+- A paragraph or point of more than three sentences in English or Persian:
+  a rule's main point, a point, the reason of a mistake, the explanation of a
+  question or of a practice item, an exam-part node's task, scoring and
+  approach steps, and the explanation of a term in `glossary.yaml`. A
+  sentence ends at `.`, `!`, `?` or `؟` before a space or the end of the
+  text; German in asterisks is not counted, and neither are the dots of
+  "e.g." and "i.e.". The simple German is not checked yet.
 - A diagram whose drawing is not one `<svg>` 320 wide, that uses a shape,
   attribute or class a diagram may not have, gives itself a colour or a size,
   has a word outside `<text>`, or is not well-formed. A label that the
@@ -1403,8 +1398,9 @@ A rule about the shape of one field goes in the schema,
    `fixtureContentWith` and `changeNode` from `fixture.ts`, run
    `compileContent`, and compare `report.errors`. Copy `pool-size.test.ts`.
    A check that warns instead gives each problem `severity: 'warning'`; the
-   pipeline lists it in `report.warnings`, apart from the errors
-   (`paragraphs-are-short.ts`, tested in `long-paragraph.test.ts`).
+   pipeline lists it in `report.warnings`, apart from the errors. No check
+   warns at the moment; `paragraphs-are-short.ts` was a warning while the
+   chapters were rewritten, and its `SEVERITY` shows the switch.
 4. Run `pnpm check`. If the real content or the fixture content in
    `tests/fixtures/content` breaks the new rule, repair the content.
 
