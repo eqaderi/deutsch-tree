@@ -14,28 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      Some adjectives go with one fixed preposition. Learn the two together,
-      like one word: *zufrieden mit* (pleased with), *stolz auf* (proud of).
-      The preposition is often not the one English or Persian would use:
-      *stolz auf*, not *von*; *interessiert an*, not *in*. The noun after it
-      takes the case of the preposition: after *mit* always the *Dativ*,
-      after *für* always the *Akkusativ*. With these adjectives *auf* and
-      *über* take the *Akkusativ*, and *an* (*interessiert an*) the *Dativ*.
-      The preposition with its noun usually stands before the adjective, at
-      the end of the sentence: *Ich bin mit meiner Note zufrieden.*
+    rule: |
+      English says "pleased with" and "interested in": each adjective has its own small word after it. German does the same: some [[adjektiv|adjectives]] always go with one fixed [[praeposition]], such as *zufrieden mit* and *interessiert an*. Learn the two together, like one word.
+    points:
+      - |
+        The [[praeposition]] is often not the one English uses: *stolz auf* (proud of), *böse auf* (angry with), *interessiert an* (interested in).
+      - |
+        The [[praeposition]] decides the [[kasus]] of the noun after it. After *mit* it is always the [[dativ]], after *für* always the [[akkusativ]]: *Ich bin mit meiner Note zufrieden.*
+      - |
+        With these [[adjektiv|adjectives]], *auf* and *über* take the [[akkusativ]] (*stolz auf unsere Tochter*), and *an* takes the [[dativ]] (*interessiert an moderner Kunst*).
+      - |
+        The [[praeposition]] and its noun usually come before the [[adjektiv]], and the [[adjektiv]] goes to the end: *Ich bin mit meiner Note zufrieden.*
   fa:
-    rule: >
-      بعضی صفت‌ها با یک حرف اضافهٔ ثابت می‌آیند. این دو را با هم، مانند یک
-      واژه، یاد بگیرید: *zufrieden mit* (راضی از)، *stolz auf* (مفتخر به).
-      این حرف اضافه اغلب همانی نیست که فارسی به کار می‌برد: «راضی از» در
-      آلمانی *zufrieden mit* است، نه *von*؛ «علاقه‌مند به» *interessiert an*
-      است، نه *zu*. اسم پس از حرف اضافه در حالت همان حرف اضافه می‌آید: پس از
-      *mit* همیشه حالت *Dativ* (حالت مفعول باواسطه) و پس از *für* همیشه حالت
-      *Akkusativ* (حالت مفعولی). با این صفت‌ها *auf* و *über* با حالت
-      *Akkusativ* می‌آیند و *an* (در *interessiert an*) با حالت *Dativ*. حرف
-      اضافه و اسمش معمولاً پیش از صفت، در پایان جمله، می‌آیند: *Ich bin mit
-      meiner Note zufrieden.*
+    rule: |
+      در فارسی می‌گوییم «راضی از» و «علاقه‌مند به»: هر کدام «از» یا «به» خودش را دارد. در زبان آلمانی هم این نوع [[adjektiv]] همیشه با یک [[praeposition]] ثابت می‌آید: *zufrieden mit*، *interessiert an*. هر کدام را همراه [[praeposition]] آن، مثل یک کلمه، یاد بگیرید.
+    points:
+      - |
+        این [[praeposition]] اغلب با فارسی فرق دارد: «راضی از» می‌شود *zufrieden mit*، «علاقه‌مند به» می‌شود *interessiert an* و «عصبانی از» می‌شود *böse auf*.
+      - |
+        خود [[praeposition]] تعیین می‌کند که اسم بعد از آن در چه [[kasus]] باشد. بعد از *mit* همیشه [[dativ]] می‌آید و بعد از *für* همیشه [[akkusativ]] می‌آید: *Ich bin mit meiner Note zufrieden.* (از نمره‌ام راضی‌ام).
+      - |
+        با این [[adjektiv]]‌ها، بعد از *auf* و *über* اسم در [[akkusativ]] است (*stolz auf unsere Tochter*) و بعد از *an* در [[dativ]] (*interessiert an moderner Kunst*).
+      - |
+        [[praeposition]] و اسمش معمولاً پیش از [[adjektiv]] می‌آیند و [[adjektiv]] به آخر جمله می‌رود: *Ich bin mit meiner Note zufrieden.* فارسی هم همین ترتیب را دارد: «از نمره‌ام راضی‌ام».
   de:
     rule: >
       Manche Adjektive haben eine feste Präposition. Lernen Sie beide
@@ -101,32 +102,32 @@ mistakes:
   - wrong: Ich bin stolz von meinem Sohn.
     right: Ich bin stolz auf meinen Sohn.
     why:
-      en: "*Stolz* goes with *auf* and the *Akkusativ*: *auf meinen Sohn*."
-      fa: "*stolz* با *auf* و حالت *Akkusativ* می‌آید: *auf meinen Sohn*."
+      en: "*Stolz* goes with *auf*, and the noun after it is in the [[akkusativ]]: *stolz auf meinen Sohn*."
+      fa: "*stolz* با *auf* می‌آید و اسم بعد از آن در [[akkusativ]] است: *stolz auf meinen Sohn*."
       de: "*Stolz* hat *auf* mit Akkusativ: *auf meinen Sohn*."
   - wrong: Ich bin zufrieden von dem Hotel.
     right: Ich bin mit dem Hotel zufrieden.
     why:
-      en: "*Zufrieden* goes with *mit*, not *von*: *mit dem Hotel zufrieden*."
-      fa: "فارسی می‌گوید «راضی از»، ولی *zufrieden* با *mit* می‌آید، نه *von*: *mit dem Hotel zufrieden*."
+      en: "*Zufrieden* goes with *mit*, not *von*, and *mit dem Hotel* comes before it: *mit dem Hotel zufrieden*."
+      fa: "در فارسی می‌گوییم «راضی از»، ولی *zufrieden* با *mit* می‌آید، نه *von*، پس *mit dem Hotel zufrieden*."
       de: "*Zufrieden* hat *mit*, nicht *von*: *mit dem Hotel zufrieden*."
   - wrong: Er ist interessiert in Musik.
     right: Er ist an Musik interessiert.
     why:
-      en: 'English says "interested in", German says *interessiert an*.'
-      fa: "در آلمانی «علاقه‌مند به» *interessiert an* است، نه *in*."
+      en: 'English says "interested in", but German says *interessiert an*: *an Musik interessiert*.'
+      fa: "«علاقه‌مند به» در زبان آلمانی *interessiert an* است، نه *in*، پس *an Musik interessiert*."
       de: "Es heißt *interessiert an*, nicht *in*."
   - wrong: Wir sind stolz auf unserer Tochter.
     right: Wir sind stolz auf unsere Tochter.
     why:
-      en: "With *stolz*, *auf* takes the *Akkusativ*: *unsere Tochter*, not the *Dativ* *unserer*."
-      fa: "با *stolz*، حرف اضافهٔ *auf* حالت *Akkusativ* می‌گیرد: *unsere Tochter*، نه حالت *Dativ* یعنی *unserer*."
+      en: "With *stolz*, *auf* takes the [[akkusativ]]: *unsere Tochter*, not *unserer Tochter*, which is the [[dativ]]."
+      fa: "با *stolz*، بعد از *auf* اسم در [[akkusativ]] می‌آید: *unsere Tochter*، نه *unserer Tochter* که [[dativ]] است."
       de: "Bei *stolz* hat *auf* den Akkusativ: *unsere Tochter*, nicht den Dativ *unserer*."
   - wrong: Ich bin mit die Arbeit fertig.
     right: Ich bin mit der Arbeit fertig.
     why:
-      en: "After *mit* always the *Dativ*: *die Arbeit* becomes *der Arbeit*."
-      fa: "پس از *mit* همیشه حالت *Dativ* می‌آید: *die Arbeit* می‌شود *der Arbeit*."
+      en: "After *mit* always the [[dativ]]: *die Arbeit* becomes *der Arbeit*."
+      fa: "بعد از *mit* همیشه [[dativ]] می‌آید: *die Arbeit* می‌شود *der Arbeit*."
       de: "Nach *mit* steht immer der Dativ: *die Arbeit* wird zu *der Arbeit*."
 
 questions:
@@ -136,8 +137,8 @@ questions:
     options: [auf, von, mit]
     answer: auf
     explanation:
-      en: "*Stolz auf* + *Akkusativ*."
-      fa: "*stolz auf* + حالت *Akkusativ*."
+      en: "*Stolz* goes with *auf*, and the noun after it is in the [[akkusativ]]: *auf unseren Sohn*."
+      fa: "*stolz* با *auf* می‌آید و اسم بعد از آن در [[akkusativ]] است: *auf unseren Sohn*."
       de: "*Stolz auf* + Akkusativ."
   - id: gap-2
     type: gap-fill
@@ -145,8 +146,8 @@ questions:
     options: [zufrieden, stolz, neugierig]
     answer: zufrieden
     explanation:
-      en: "*Zufrieden mit*; *stolz* and *neugierig* go with *auf*."
-      fa: "*zufrieden mit*؛ *stolz* و *neugierig* با *auf* می‌آیند."
+      en: "*Zufrieden* goes with *mit*. *Stolz* and *neugierig* go with *auf*."
+      fa: "*zufrieden* با *mit* می‌آید، ولی *stolz* و *neugierig* با *auf*."
       de: "*Zufrieden mit*. *Stolz* und *neugierig* haben *auf*."
   - id: gap-3
     type: gap-fill
@@ -154,8 +155,8 @@ questions:
     options: [mit, von, an]
     answer: mit
     explanation:
-      en: "*Fertig mit* + *Dativ*: *mit dem Essen*."
-      fa: "*fertig mit* + حالت *Dativ*: *mit dem Essen*."
+      en: "*Fertig* goes with *mit*, and *mit* takes the [[dativ]]: *mit dem Essen*."
+      fa: "*fertig* با *mit* می‌آید و بعد از *mit*، [[dativ]] می‌آید: *mit dem Essen*."
       de: "*Fertig mit* + Dativ: *mit dem Essen*."
   - id: gap-4
     type: gap-fill
@@ -163,8 +164,8 @@ questions:
     options: [an, in, zu]
     answer: an
     explanation:
-      en: "*Interessiert an* + *Dativ*."
-      fa: "*interessiert an* + حالت *Dativ*."
+      en: "*Interessiert* goes with *an*, not *in* as in English: *an Fußball interessiert*."
+      fa: "*interessiert* با *an* می‌آید: *an Fußball interessiert*."
       de: "*Interessiert an* + Dativ."
   - id: gap-5
     type: gap-fill
@@ -172,8 +173,8 @@ questions:
     options: [für, von, an]
     answer: für
     explanation:
-      en: "*Typisch für* + *Akkusativ*: *für meine Mutter*."
-      fa: "*typisch für* + حالت *Akkusativ*: *für meine Mutter*."
+      en: "*Typisch* goes with *für*, and after *für* the noun is in the [[akkusativ]]: *für meine Mutter*."
+      fa: "*typisch* با *für* می‌آید و بعد از *für* اسم در [[akkusativ]] است: *für meine Mutter*."
       de: "*Typisch für* + Akkusativ: *für meine Mutter*."
   - id: choice-1
     type: multiple-choice
@@ -181,8 +182,8 @@ questions:
     options: [einem Lehrer, einen Lehrer, ein Lehrer]
     answer: einem Lehrer
     explanation:
-      en: "*Verheiratet mit*, and *mit* takes the *Dativ*: *einem Lehrer*."
-      fa: "*verheiratet mit* و *mit* با حالت *Dativ* می‌آید: *einem Lehrer*."
+      en: "*Verheiratet* goes with *mit*, and *mit* takes the [[dativ]]: *mit einem Lehrer*."
+      fa: "*verheiratet* با *mit* می‌آید و بعد از *mit*، [[dativ]] می‌آید: *mit einem Lehrer*."
       de: "*Verheiratet mit*, und nach *mit* steht der Dativ: *einem Lehrer*."
   - id: choice-2
     type: multiple-choice
@@ -190,8 +191,8 @@ questions:
     options: [den neuen Film, dem neuen Film, der neue Film]
     answer: den neuen Film
     explanation:
-      en: "With *neugierig*, *auf* takes the *Akkusativ*: *den neuen Film*."
-      fa: "با *neugierig*، حرف اضافهٔ *auf* حالت *Akkusativ* می‌گیرد: *den neuen Film*."
+      en: "With *neugierig*, *auf* takes the [[akkusativ]]. *Film* goes with *der*, so: *den neuen Film*."
+      fa: "با *neugierig*، بعد از *auf* اسم در [[akkusativ]] است. *Film* با *der* می‌آید، پس *den neuen Film*."
       de: "Bei *neugierig* hat *auf* den Akkusativ: *den neuen Film*."
   - id: choice-3
     type: multiple-choice
@@ -199,96 +200,96 @@ questions:
     options: [das gute Wetter, dem guten Wetter, der gute Wetter]
     answer: das gute Wetter
     explanation:
-      en: "With *froh*, *über* takes the *Akkusativ*; neuter *das* stays *das*."
-      fa: "با *froh*، حرف اضافهٔ *über* حالت *Akkusativ* می‌گیرد و *das* خنثی همان *das* می‌ماند."
+      en: "With *froh*, *über* takes the [[akkusativ]]. *Wetter* goes with *das*, which does not change: *das gute Wetter*."
+      fa: "با *froh*، بعد از *über* اسم در [[akkusativ]] است. *Wetter* با *das* می‌آید و *das* عوض نمی‌شود: *das gute Wetter*."
       de: "Bei *froh* hat *über* den Akkusativ. *Das* bleibt *das*."
   - id: true-1
     type: true-false
     prompt: Ich bin mit meiner Arbeit zufrieden.
     answer: true
     explanation:
-      en: "*Zufrieden mit* + *Dativ*: *mit meiner Arbeit*. The sentence is correct."
-      fa: "*zufrieden mit* + حالت *Dativ*: *mit meiner Arbeit*. جمله درست است."
+      en: "*Zufrieden* goes with *mit* and the [[dativ]]: *mit meiner Arbeit*. The sentence is correct."
+      fa: "*zufrieden* با *mit* و [[dativ]] می‌آید: *mit meiner Arbeit*. جمله درست است."
       de: "*Zufrieden mit* + Dativ: *mit meiner Arbeit*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Er ist stolz von seiner Tochter.
     answer: false
     explanation:
-      en: "*Stolz* goes with *auf* and the *Akkusativ*: *stolz auf seine Tochter*."
-      fa: "*stolz* با *auf* و حالت *Akkusativ* می‌آید: *stolz auf seine Tochter*."
+      en: "*Stolz* goes with *auf* and the [[akkusativ]]: *stolz auf seine Tochter*."
+      fa: "*stolz* با *auf* و [[akkusativ]] می‌آید: *stolz auf seine Tochter*."
       de: "*Stolz* hat *auf* mit Akkusativ: *stolz auf seine Tochter*."
   - id: true-3
     type: true-false
     prompt: Bist du noch böse auf mich?
     answer: true
     explanation:
-      en: "*Böse auf* + *Akkusativ*: *auf mich*. The sentence is correct."
-      fa: "*böse auf* + حالت *Akkusativ*: *auf mich*. جمله درست است."
+      en: "*Böse* goes with *auf* and the [[akkusativ]]: *auf mich*. The sentence is correct."
+      fa: "*böse* با *auf* و [[akkusativ]] می‌آید: *auf mich*. جمله درست است."
       de: "*Böse auf* + Akkusativ: *auf mich*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Wir sind neugierig ___ eure Fotos.
     answers: [auf]
     explanation:
-      en: "*Neugierig auf* + *Akkusativ*."
-      fa: "*neugierig auf* + حالت *Akkusativ*."
+      en: "*Neugierig* goes with *auf* and the [[akkusativ]]: *auf eure Fotos*."
+      fa: "*neugierig* با *auf* و [[akkusativ]] می‌آید: *auf eure Fotos*."
       de: "*Neugierig auf* + Akkusativ."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Ich bin ___ meiner Note zufrieden.
     answers: [mit]
     explanation:
-      en: "*Zufrieden mit* + *Dativ*: *mit meiner Note*."
-      fa: "*zufrieden mit* + حالت *Dativ*: *mit meiner Note*."
+      en: "*Zufrieden* goes with *mit* and the [[dativ]]: *mit meiner Note*."
+      fa: "*zufrieden* با *mit* و [[dativ]] می‌آید: *mit meiner Note*."
       de: "*Zufrieden mit* + Dativ: *mit meiner Note*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Sie ist traurig ___ die schlechte Nachricht.
     answers: [über]
     explanation:
-      en: "*Traurig über* + *Akkusativ*."
-      fa: "*traurig über* + حالت *Akkusativ*."
+      en: "*Traurig* goes with *über* and the [[akkusativ]]: *über die schlechte Nachricht*."
+      fa: "*traurig* با *über* و [[akkusativ]] می‌آید: *über die schlechte Nachricht*."
       de: "*Traurig über* + Akkusativ."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Wer ist ___ die Kinder verantwortlich?
     answers: [für]
     explanation:
-      en: "*Verantwortlich für* + *Akkusativ*."
-      fa: "*verantwortlich für* + حالت *Akkusativ*."
+      en: "*Verantwortlich* goes with *für* and the [[akkusativ]]: *für die Kinder*."
+      fa: "*verantwortlich* با *für* و [[akkusativ]] می‌آید: *für die Kinder*."
       de: "*Verantwortlich für* + Akkusativ."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Ich bin mit ___ (das) Ergebnis zufrieden.
     answers: [dem]
     explanation:
-      en: "After *mit* comes the *Dativ*: *das* becomes *dem*."
-      fa: "پس از *mit* حالت *Dativ* می‌آید: *das* می‌شود *dem*."
+      en: "After *mit* comes the [[dativ]]: *das* becomes *dem*."
+      fa: "بعد از *mit*، [[dativ]] می‌آید: *das* می‌شود *dem*."
       de: "Nach *mit* steht der Dativ: *das* wird zu *dem*."
   - id: typed-gap-6
     type: typed-gap-fill
     prompt: Er ist stolz auf ___ (sein) Garten.
     answers: [seinen]
     explanation:
-      en: "With *stolz*, *auf* takes the *Akkusativ*; *Garten* is masculine: *seinen Garten*."
-      fa: "با *stolz*، حرف اضافهٔ *auf* حالت *Akkusativ* می‌گیرد و *Garten* مذکر است: *seinen Garten*."
+      en: "With *stolz*, *auf* takes the [[akkusativ]]. *Garten* goes with *der*, so *sein* becomes *seinen*: *seinen Garten*."
+      fa: "با *stolz*، بعد از *auf* اسم در [[akkusativ]] است. *Garten* با *der* می‌آید، پس *sein Garten* می‌شود *seinen Garten*."
       de: "Bei *stolz* hat *auf* den Akkusativ. *Garten* ist maskulin: *seinen Garten*."
   - id: error-1
     type: find-error
     prompt: Ich bin sehr interessiert in moderner Kunst.
     answer: in
     explanation:
-      en: "The fixed preposition is *an*: *interessiert an moderner Kunst*."
-      fa: "حرف اضافهٔ ثابت *an* است: *interessiert an moderner Kunst*."
+      en: "*Interessiert* goes with *an*, not *in*: *interessiert an moderner Kunst*."
+      fa: "*interessiert* با *an* می‌آید، نه *in*، پس *interessiert an moderner Kunst*."
       de: "Die feste Präposition ist *an*: *interessiert an moderner Kunst*."
   - id: error-2
     type: find-error
     prompt: Sie ist mit den Ergebnis zufrieden.
     answer: den
     explanation:
-      en: "After *mit* comes the *Dativ*: *mit dem Ergebnis*."
-      fa: "پس از *mit* حالت *Dativ* می‌آید: *mit dem Ergebnis*."
+      en: "After *mit* comes the [[dativ]], so *das Ergebnis* becomes *dem Ergebnis*."
+      fa: "بعد از *mit*، [[dativ]] می‌آید، پس *das Ergebnis* می‌شود *dem Ergebnis*."
       de: "Nach *mit* steht der Dativ: *mit dem Ergebnis*."
   - id: match-1
     type: matching
@@ -299,8 +300,8 @@ questions:
       - [verantwortlich, für]
       - [froh, über]
     explanation:
-      en: "Each of these adjectives has its own fixed preposition; learn them together."
-      fa: "هر یک از این صفت‌ها حرف اضافهٔ ثابت خود را دارد؛ آن‌ها را با هم یاد بگیرید."
+      en: "Each of these [[adjektiv|adjectives]] has its own fixed [[praeposition]]. Learn them together."
+      fa: "هر کدام از این [[adjektiv]]‌ها با یک [[praeposition]] ثابت می‌آید. آن‌ها را با هم یاد بگیرید."
       de: "Jedes dieser Adjektive hat eine feste Präposition. Lernen Sie sie zusammen."
 
 review:
