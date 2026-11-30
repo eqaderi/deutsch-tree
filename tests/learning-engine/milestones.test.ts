@@ -96,6 +96,6 @@ test('there is progress to lose from the first finished test on, passed or not',
   expect(hasProgress(emptyProgress())).toBe(false)
   expect(hasProgress(applyAttempt(emptyProgress(), 'a1-1', { passed: false }))).toBe(true)
   // The voice is a setting, not something done: replacing it loses no work.
-  expect(hasProgress(chooseVoice(emptyProgress(), 'kerstin'))).toBe(false)
+  expect(hasProgress(chooseVoice(emptyProgress(), 'thorsten'))).toBe(false)
   expect(hasProgress(done('a1-1'))).toBe(true)
 })

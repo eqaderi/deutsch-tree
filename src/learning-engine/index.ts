@@ -3,7 +3,7 @@
  * storage, no clock. Whatever is random comes in as a `Random`, so a caller
  * (and a test) decides the dice.
  */
-import { type ChoosableVoice, DEFAULT_VOICE } from '../content-model/audio.ts'
+import { type ChoosableVoice, STARTING_VOICE } from '../content-model/audio.ts'
 import {
   asLearned,
   type ItemTask,
@@ -535,7 +535,7 @@ export interface Progress {
 }
 
 export function emptyProgress(): Progress {
-  return { nodes: {}, officialExams: {}, mockExams: [], voice: DEFAULT_VOICE }
+  return { nodes: {}, officialExams: {}, mockExams: [], voice: STARTING_VOICE }
 }
 
 /** The progress with another voice for everything one person says. Nothing else changes. */

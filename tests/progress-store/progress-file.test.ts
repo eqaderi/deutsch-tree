@@ -65,12 +65,12 @@ test('the scores a learner typed in for writing and speaking go into the file an
 })
 
 test('the voice a learner chose goes into the file and comes back from it', () => {
-  const progress = chooseVoice(someProgress(), 'kerstin')
+  const progress = chooseVoice(someProgress(), 'thorsten')
 
   const file = exportProgress(progress, morning, ABOUT)
 
-  expect(file.text).toContain('  "voice": "kerstin"')
-  expect(imported(file.text).progress.voice).toBe('kerstin')
+  expect(file.text).toContain('  "voice": "thorsten"')
+  expect(imported(file.text).progress.voice).toBe('thorsten')
 })
 
 test('the file says in its name and in its first lines what it is, and when it was made', () => {

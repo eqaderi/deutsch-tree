@@ -8,8 +8,8 @@ import { expect, test } from './test.ts'
  * silence each, named by the key of what they say.
  */
 
-/** The audio of "Ich wohne in Berlin.", the first example of the fixture node grammar-001 (see tests/content-pipeline/audio.test.ts). */
-const ICH_WOHNE_IN_BERLIN = '16af11d6bd373d3d'
+/** The audio of "Ich wohne in Berlin.", the first example of the fixture node grammar-001, in the starting voice (Kerstin; see tests/content-pipeline/audio.test.ts). */
+const ICH_WOHNE_IN_BERLIN = '7610892bd4157192'
 
 const examples = (page: Page) => page.getByRole('region', { name: 'Examples' }).getByRole('listitem')
 

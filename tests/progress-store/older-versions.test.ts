@@ -94,25 +94,25 @@ test('progress saved by version 3 loads, with the history of mock exam modules',
   ])
 })
 
-test('progress saved by version 3 loads with the main voice, as the app sounded then', () => {
+test('progress saved by version 3 loads with the starting voice', () => {
   // Version 4 added the voice the learner chose for everything one person says.
   const progress = read(
     '{"version":3,"nodes":{"grammar-001":{"done":true,"attempts":2}},"officialExams":{},"mockExams":[]}',
   )
 
-  expect(progress.voice).toBe('thorsten')
+  expect(progress.voice).toBe('kerstin')
   expect(nodeProgress(progress, 'grammar-001')).toEqual({ done: true, attempts: 2 })
 })
 
 test('progress saved by version 4 loads with the voice the learner chose', () => {
-  const progress = read('{"version":4,"nodes":{},"officialExams":{},"mockExams":[],"voice":"kerstin"}')
+  const progress = read('{"version":4,"nodes":{},"officialExams":{},"mockExams":[],"voice":"thorsten"}')
 
-  expect(progress.voice).toBe('kerstin')
+  expect(progress.voice).toBe('thorsten')
 })
 
-test('a saved voice the app does not offer reads as the main voice', () => {
+test('a saved voice the app does not offer reads as the starting voice', () => {
   for (const voice of ['"eva-k"', '"mls-5424"', '"robot"', '3', 'null']) {
-    expect(read(`{"version":4,"nodes":{},"voice":${voice}}`).voice).toBe('thorsten')
+    expect(read(`{"version":4,"nodes":{},"voice":${voice}}`).voice).toBe('kerstin')
   }
 })
 
