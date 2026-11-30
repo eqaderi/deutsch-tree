@@ -12,10 +12,12 @@ the letters, the digits, the half-spaces of "Spelling" below, and that German
 is marked. Register, wording and terms are for the writer and the reader to
 judge.
 
-Texts written before this version of the guide (nodes not yet rewritten, and
-`strings.fa.ts`) still use the old, more bookish register and the old
-Persian grammar terms. They change chapter by chapter and in one pass over
-the strings; do not fix them piecemeal in an unrelated change.
+The grammar and exam-part nodes, the chapter names, the glossary, the titles
+of every node and `strings.fa.ts` follow this guide. The bodies of the
+phrase and vocabulary nodes and the explanations in the mock exams were
+written before it and still use the old, more bookish register in places.
+They change in a pass of their own; do not fix them piecemeal in an
+unrelated change.
 
 ## 1. Register: plain written Persian
 
