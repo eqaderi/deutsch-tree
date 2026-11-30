@@ -17,26 +17,42 @@ explanations:
     rule: |
       English often leaves the preposition at the end: "the friend I'm going on holiday with". German never does. The [[praeposition]] goes to the front of the [[relativsatz]], right before the [[relativpronomen]]: *Die Freundin, mit der ich in Urlaub fahre, kommt aus Wien.*
     points:
-      - |
-        The noun decides whether the pronoun is built from *der*, *die* or *das*. The [[praeposition]] decides the [[kasus|case]]: *mit*, *bei*, *von* and *zu* take the [[dativ]] (*mit dem*, *mit der*, in the [[plural]] *mit denen*). *Für* takes the [[akkusativ]] (*für den*, *für die*, *für das*).
+      - text: "The noun decides whether the pronoun is built from *der*, *die* or *das*. The [[praeposition]] decides the [[kasus|case]]:"
+        lines:
+          - label: "*mit*, *bei*, *von*, *zu*"
+            text: "[[dativ]]: *mit dem*, *mit der*, in the [[plural]] *mit denen*"
+          - label: "*für*"
+            text: "[[akkusativ]]: *für den*, *für die*, *für das*"
       - |
         With a [[verb-mit-praeposition]] such as *warten auf* or *sprechen über*, the verb decides the [[kasus|case]]: *der Moment, auf den ich gewartet habe*. To check, say the [[relativsatz]] as a sentence of its own: *Ich habe auf den Moment gewartet.*
+      - text: "After a [[wechselpraeposition]], the [[kasus|case]] depends on the question:"
+        lines:
+          - label: "📍 *Wo?* (where)"
+            text: "[[dativ]]: *das Haus, in dem ich wohne*"
+          - label: "🎯 *Wohin?* (where to)"
+            text: "[[akkusativ]]: *die Stadt, in die wir ziehen*"
       - |
-        After a [[wechselpraeposition]], the [[dativ]] answers *Wo?* (where) and the [[akkusativ]] answers *Wohin?* (where to): *das Haus, in dem ich wohne*, but *die Stadt, in die wir ziehen*.
-      - |
-        The [[praeposition]] and the pronoun are never joined into one word: *in dem*, never *im*.
+        ⚠️ The [[praeposition]] and the pronoun are never joined into one word: *in dem*, never *im*.
   fa:
     rule: |
       در فارسی می‌گوییم «دوستی که با او به تعطیلات می‌روم». در زبان آلمانی هم [[praeposition]] و [[relativpronomen]] کنار هم و اول [[relativsatz]] می‌آیند: *Die Freundin, mit der ich in Urlaub fahre, kommt aus Wien.* در این جمله *mit der* یعنی «که با او».
     points:
-      - |
-        اسم تعیین می‌کند که [[relativpronomen]] از *der*، *die* یا *das* ساخته شود. [[kasus]] آن را [[praeposition]] تعیین می‌کند: *mit*، *bei*، *von* و *zu* با [[dativ]] می‌آیند (*mit dem*، *mit der* و در [[plural]] *mit denen*). ولی *für* با [[akkusativ]] می‌آید (*für den*، *für die*، *für das*).
+      - text: "اسم تعیین می‌کند که [[relativpronomen]] از *der*، *die* یا *das* ساخته شود. [[kasus]] آن را [[praeposition]] تعیین می‌کند:"
+        lines:
+          - label: "*mit*، *bei*، *von*، *zu*"
+            text: "[[dativ]]: *mit dem*، *mit der* و در [[plural]] *mit denen*"
+          - label: "*für*"
+            text: "[[akkusativ]]: *für den*، *für die*، *für das*"
       - |
         اگر فعل یک [[verb-mit-praeposition]] باشد، مثل *warten auf* (منتظر بودن) یا *sprechen über* (حرف زدن دربارهٔ)، [[kasus]] را خود فعل تعیین می‌کند: *der Moment, auf den ich gewartet habe* (لحظه‌ای که منتظرش بودم). برای امتحان، [[relativsatz]] را مثل یک جملهٔ جدا بگویید: *Ich habe auf den Moment gewartet.*
+      - text: "بعد از یک [[wechselpraeposition]]، [[kasus]] به سؤال بستگی دارد:"
+        lines:
+          - label: "📍 *Wo?* (کجا)"
+            text: "[[dativ]]: *das Haus, in dem ich wohne* (خانه‌ای که در آن زندگی می‌کنم)"
+          - label: "🎯 *Wohin?* (به کجا)"
+            text: "[[akkusativ]]: *die Stadt, in die wir ziehen* (شهری که به آن نقل مکان می‌کنیم)"
       - |
-        بعد از یک [[wechselpraeposition]]، برای *Wo?* (کجا) [[dativ]] می‌آید و برای *Wohin?* (به کجا) [[akkusativ]]: *das Haus, in dem ich wohne* (خانه‌ای که در آن زندگی می‌کنم)، ولی *die Stadt, in die wir ziehen* (شهری که به آن نقل مکان می‌کنیم).
-      - |
-        [[praeposition]] و [[relativpronomen]] هیچ‌وقت با هم یک کلمه نمی‌شوند: *in dem*، نه *im*.
+        ⚠️ [[praeposition]] و [[relativpronomen]] هیچ‌وقت با هم یک کلمه نمی‌شوند: *in dem*، نه *im*.
   de:
     rule: >
       Gehört eine Präposition zum Relativpronomen, stehen beide zusammen am
