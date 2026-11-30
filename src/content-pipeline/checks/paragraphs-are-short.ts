@@ -1,5 +1,5 @@
 import { withoutTermMarks } from '../../content-model/term-marks.ts'
-import { explainingTextsOf } from '../explaining-texts.ts'
+import { explainingTextsOf, linesOf } from '../explaining-texts.ts'
 import { type ContentCheck, type ContentProblem, GLOSSARY_FILE, problemIn, type Severity } from './check.ts'
 
 /**
@@ -13,6 +13,9 @@ import { type ContentCheck, type ContentProblem, GLOSSARY_FILE, problemIn, type 
  * back. It was a warning while those chapters were rewritten one by
  * one; `SEVERITY` below is the one switch.
  *
+ * A line under a point is shorter still: its label and its text together
+ * are one sentence at most, so that the lines can be scanned.
+ *
  * It looks at the texts that explain (explaining-texts.ts) and the
  * explanation of each glossary term, in English and Persian. The simple German is left as
  * it is until it gets its own pass.
@@ -21,6 +24,9 @@ const SEVERITY: Severity = 'error'
 
 /** The most sentences in one paragraph or point. */
 const MOST_SENTENCES = 3
+
+/** The most sentences in one line under a point, its label included. */
+const MOST_SENTENCES_IN_A_LINE = 1
 
 /** The languages whose explanations are written in the short style so far. */
 const SHORT_STYLE_LANGUAGES = ['en', 'fa'] as const
@@ -35,6 +41,14 @@ export const paragraphsAreShort: ContentCheck = ({ nodes, glossary }) => [
           : []
       },
     ),
+  ),
+  ...nodes.flatMap((checked) =>
+    SHORT_STYLE_LANGUAGES.flatMap((language) => linesOf(checked.node, language)).flatMap(({ where, text }) => {
+      const sentences = sentenceCount(text)
+      if (sentences <= MOST_SENTENCES_IN_A_LINE) return []
+      const message = `${sentences} sentences in one line; a line under a point, with its label, is at most ${MOST_SENTENCES_IN_A_LINE} sentence. Shorten it, or make it a point of its own`
+      return [problemIn(checked, { severity: SEVERITY, where, message })]
+    }),
   ),
   ...(glossary ?? []).flatMap((entry, index) =>
     SHORT_STYLE_LANGUAGES.flatMap((language): ContentProblem[] => {

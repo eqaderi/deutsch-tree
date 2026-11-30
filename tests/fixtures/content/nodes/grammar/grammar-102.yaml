@@ -20,12 +20,27 @@ explanations:
       - "Learn each noun together with its plural, as in *der Tisch, die Tische*."
       - "Some plurals also take an umlaut: *Buch* becomes *Bücher*."
       - "Many words from other languages end in *-s*, as in *Autos*."
+      # A point with lines: a short label from the point's own words, then its text, one sentence a line.
+      - text: "Two forms are common:"
+        lines:
+          - label: Mostly masculine
+            text: "*-e*, as in *der Hund, die Hunde*."
+          - label: Mostly feminine
+            text: "*-en*, as in *die Frau, die Frauen*."
+          - "Each [[plural]] is also in the table below."
   fa:
     rule: "هر اسم آزمایشی صورت جمع خودش را دارد. بسیاری به *-e*، *-en* یا *-er* ختم می‌شوند."
-    # Persian is written apart from English, so it may have another number of points.
+    # Persian is written apart from English, so it may have another number of points, and lines of its own.
     points:
       - "هر اسم را همراه با جمعش یاد بگیرید، مثل *der Tisch, die Tische*."
       - "بعضی جمع‌ها دو نقطه (*Umlaut*) هم می‌گیرند: *Buch* می‌شود *Bücher*."
+      - text: "دو شکل جمع رایج‌تر است:"
+        lines:
+          - label: بیشتر اسم‌های مذکر
+            text: "*-e*، مثل *der Hund, die Hunde*."
+          - label: بیشتر اسم‌های مؤنث
+            text: "*-en*، مثل *die Frau, die Frauen*."
+          - "هر [[plural]] در جدول پایین هم آمده است."
   de:
     # Simple German keeps its rule alone, with no points.
     rule: "Ein Test-Nomen hat eine eigene Pluralform. Viele enden auf *-e*, *-en* oder *-er*."

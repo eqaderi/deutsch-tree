@@ -49,6 +49,8 @@ import {
   type PracticeContent,
   type Question,
   type RichText,
+  type RulePoint,
+  type RulePointFile,
   type TaskText,
   WORD,
 } from '../content-model/index.ts'
@@ -626,7 +628,7 @@ function compileGrammarContent(file: NodeFile): GrammarContent {
   // The schema guarantees the rule in every language; its points are optional.
   const rule = (language: Language) => {
     const { rule, points } = explanations[language]
-    return { rule: markedText(rule ?? ''), ...(points && { points: points.map(markedText) }) }
+    return { rule: markedText(rule ?? ''), ...(points && { points: points.map(compileRulePoint) }) }
   }
   return {
     explanations: inEachLanguage(rule),
@@ -641,6 +643,19 @@ function compileGrammarContent(file: NodeFile): GrammarContent {
     mistakes: mistakes.map((mistake) => ({ ...mistake, why: markedTextIn(mistake.why), audio: spoken(mistake.right) })),
     questions: questions.map(compileQuestion),
     attemptSize: file.attemptSize,
+  }
+}
+
+/** A point as it was written, or its text with its lines, each line with its label if it has one. */
+function compileRulePoint(point: RulePointFile): RulePoint {
+  if (typeof point === 'string') return markedText(point)
+  return {
+    text: markedText(point.text),
+    lines: point.lines.map((line) =>
+      typeof line === 'string'
+        ? { text: markedText(line) }
+        : { ...(line.label === undefined ? {} : { label: markedText(line.label) }), text: markedText(line.text) },
+    ),
   }
 }
 
