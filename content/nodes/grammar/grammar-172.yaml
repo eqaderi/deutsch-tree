@@ -14,31 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Falls* (if, in case) gives a condition: something that may happen or
-      may not. It starts a subordinate clause, so the conjugated verb goes
-      to the end: *Falls es regnet, machen wir kein Picknick.* The *falls*
-      clause can come first, and then the main clause starts with its verb,
-      or second: *Ruf mich an, falls du Hilfe brauchst.* For a condition,
-      *wenn* means the same, but *falls* stresses that you are not sure it
-      will happen. *Wenn* can also say when something happens, or that it
-      happens every time; *falls* never does. So *Wenn ich nach Hause komme,
-      koche ich.* and *Immer wenn ich sie sehe, lacht sie.* take only
-      *wenn*. And "if" in the sense of "whether" after *wissen* or *fragen*
-      is *ob*, never *falls*: *Ich weiß nicht, ob er kommt.*
+    rule: |
+      *Falls* (if, in case) gives a condition: something that may happen or may not. It starts a [[nebensatz]], so the verb goes to the end: *Falls es regnet, machen wir kein Picknick.* English keeps its usual order after "if"; German does not.
+    points:
+      - |
+        The *falls* clause can come first. Then it takes position 1, and the [[hauptsatz]] starts with its verb. It can also come second: *Ruf mich an, falls du Hilfe brauchst.*
+      - |
+        For a condition, *wenn* means the same. *Falls* stresses that you are not sure it will happen, like "in case".
+      - |
+        *Wenn* can also say when something happens, or that it happens every time; *falls* never can. So *Wenn ich nach Hause komme, koche ich.* takes only *wenn*.
+      - |
+        "If" in the sense of "whether", after *wissen* or *fragen*, is *ob*, never *falls*: *Ich weiß nicht, ob er kommt.*
   fa:
-    rule: >
-      *falls* (اگر، در صورتی که) شرط را بیان می‌کند: چیزی که شاید رخ دهد و
-      شاید رخ ندهد. این حرف ربط جملهٔ پیرو را آغاز می‌کند، پس فعل صرف‌شده
-      به پایان جمله می‌رود: *Falls es regnet, machen wir kein Picknick.*
-      جملهٔ پیرو با *falls* می‌تواند اول بیاید که در این صورت جملهٔ پایه با
-      فعلش آغاز می‌شود، یا دوم: *Ruf mich an, falls du Hilfe brauchst.* در
-      بیان شرط، *wenn* همین معنا را دارد، ولی *falls* تأکید می‌کند که از رخ
-      دادن آن مطمئن نیستید. *wenn* زمان رخ دادن کاری یا تکرار آن را هم
-      می‌گوید، اما *falls* هرگز. پس *Wenn ich nach Hause komme, koche ich.* و
-      *Immer wenn ich sie sehe, lacht sie.* فقط با *wenn* می‌آیند. «اگر» به
-      معنای «آیا» پس از *wissen* یا *fragen* هم *ob* است، نه *falls*: *Ich
-      weiß nicht, ob er kommt.*
+    rule: |
+      در فارسی برای شرط می‌گوییم «اگر» یا «در صورتی که»: «در صورتی که باران ببارد، پیک‌نیک نمی‌رویم». *falls* همان «در صورتی که» است و یک [[nebensatz]] را شروع می‌کند. پس فعل بعد از *falls* آخر جمله می‌آید: *Falls es regnet, machen wir kein Picknick.*
+    points:
+      - |
+        جملهٔ *falls* می‌تواند اول بیاید. آن‌وقت جای اول را می‌گیرد و [[hauptsatz]] با فعلش شروع می‌شود. می‌تواند دوم هم بیاید: *Ruf mich an, falls du Hilfe brauchst.*
+      - |
+        برای شرط، *wenn* (اگر) هم همین معنا را دارد. ولی *falls* بیشتر نشان می‌دهد که مطمئن نیستید آن اتفاق بیفتد.
+      - |
+        *wenn* معنای «وقتی» و «هر بار که» را هم دارد، ولی *falls* هیچ‌وقت این معنا را ندارد. پس در *Wenn ich nach Hause komme, koche ich.* فقط *wenn* درست است.
+      - |
+        بعد از *wissen* (دانستن) یا *fragen* (پرسیدن)، برای «… یا نه» *ob* می‌آید، نه *falls*: *Ich weiß nicht, ob er kommt.* (نمی‌دانم می‌آید یا نه)
   de:
     rule: >
       *Falls* nennt eine Bedingung: Etwas passiert vielleicht, vielleicht
@@ -52,6 +50,26 @@ explanations:
       geht in *Wenn ich nach Hause komme, koche ich.* und *Immer wenn ich
       sie sehe, lacht sie.* nur *wenn*. Nach *wissen* oder *fragen* sagt man
       *ob*, nie *falls*: *Ich weiß nicht, ob er kommt.*
+
+patterns:
+  - slots:
+      - de: falls
+        role: other
+      - de: du
+        role: subject
+      - de: Hilfe
+        role: object
+      - de: brauchst
+        role: verb-end
+  - slots:
+      - de: Falls es regnet,
+        role: other
+      - de: machen
+        role: verb
+      - de: wir
+        role: subject
+      - de: kein Picknick
+        role: object
 
 table:
   columns:
@@ -95,26 +113,26 @@ mistakes:
   - wrong: Falls es regnet, wir bleiben zu Hause.
     right: Falls es regnet, bleiben wir zu Hause.
     why:
-      en: "The *falls* clause is position 1, so the main clause goes on with its verb: *bleiben wir*."
-      fa: "جملهٔ پیرو با *falls* جایگاه اول است، پس جملهٔ پایه با فعلش ادامه می‌یابد: *bleiben wir*."
+      en: "The *falls* clause takes position 1, so the [[hauptsatz]] goes on with its verb: *bleiben wir*."
+      fa: "جملهٔ *falls* جای اول را گرفته است، پس [[hauptsatz]] با فعلش ادامه پیدا می‌کند: *bleiben wir*."
       de: "Der *falls*-Satz ist Position 1. Danach kommt das Verb: *bleiben wir*."
   - wrong: Ruf mich an, falls du brauchst Hilfe.
     right: Ruf mich an, falls du Hilfe brauchst.
     why:
-      en: "*Falls* sends the conjugated verb to the end: *falls du Hilfe brauchst*."
-      fa: "*falls* فعل صرف‌شده را به پایان جمله می‌فرستد: *falls du Hilfe brauchst*."
+      en: "*Falls* sends the verb to the end: *falls du Hilfe brauchst*."
+      fa: "*falls* فعل را به آخر جمله می‌فرستد: *falls du Hilfe brauchst*."
       de: "Nach *falls* steht das konjugierte Verb am Ende: *falls du Hilfe brauchst*."
   - wrong: Immer falls ich Oma besuche, backt sie einen Kuchen.
     right: Immer wenn ich Oma besuche, backt sie einen Kuchen.
     why:
-      en: "This says what happens every time, not a condition, so only *wenn* fits."
-      fa: "این جمله از تکرار کاری خبر می‌دهد، نه از شرط، پس فقط *wenn* درست است."
+      en: "*Immer* says it happens every time. That is not a condition, so only *wenn* fits."
+      fa: "*immer* (همیشه) می‌گوید این کار هر بار پیش می‌آید. این شرط نیست، پس فقط *wenn* درست است."
       de: "Hier geht es um jedes Mal, nicht um eine Bedingung. Darum passt nur *wenn*."
   - wrong: Ich weiß nicht, falls er heute kommt.
     right: Ich weiß nicht, ob er heute kommt.
     why:
       en: 'After *wissen*, "if" means "whether": that is *ob*.'
-      fa: "پس از *wissen*، «اگر» به معنای «آیا» است و آلمانی آن *ob* است."
+      fa: "بعد از *wissen*، برای «… یا نه» *ob* می‌آید، نه *falls*: *ob er heute kommt*."
       de: "Nach *wissen* fragt man: ja oder nein? Das ist *ob*."
 
 questions:
@@ -124,8 +142,8 @@ questions:
     options: [Wann, Falls, Obwohl]
     answer: Falls
     explanation:
-      en: "The clause gives a condition with its verb at the end: *falls*. *Wann* asks for a time."
-      fa: "جمله شرط را با فعلی در پایان بیان می‌کند: *falls*. *wann* زمان را می‌پرسد."
+      en: "The clause gives a condition, with its verb at the end, so *falls*. *Wann* asks for a time."
+      fa: "جمله یک شرط را می‌گوید و فعلش آخر جمله است، پس *falls* درست است. کلمهٔ *wann* (کی) زمان را می‌پرسد."
       de: "Der Satz nennt eine Bedingung, das Verb steht am Ende: *falls*. *Wann* fragt nach der Zeit."
   - id: gap-2
     type: gap-fill
@@ -134,7 +152,7 @@ questions:
     answer: wenn
     explanation:
       en: "*Immer* says it happens every time, which only *wenn* can say."
-      fa: "*immer* می‌گوید کار هر بار رخ می‌دهد و این را فقط *wenn* می‌تواند بیان کند."
+      fa: "*immer* می‌گوید این کار هر بار پیش می‌آید. این را فقط *wenn* می‌تواند بگوید."
       de: "*Immer* heißt: jedes Mal. Das kann nur *wenn* sagen."
   - id: gap-3
     type: gap-fill
@@ -143,7 +161,7 @@ questions:
     answer: falls
     explanation:
       en: "Rain may come or not, and the verb *regnet* is at the end: *falls*."
-      fa: "شاید باران ببارد، شاید نبارد، و فعل *regnet* در پایان است: *falls*."
+      fa: "شاید باران ببارد، شاید نبارد. فعل *regnet* هم آخر جمله است، پس *falls* درست است."
       de: "Vielleicht regnet es, vielleicht nicht, und *regnet* steht am Ende: *falls*."
   - id: choice-1
     type: multiple-choice
@@ -151,8 +169,8 @@ questions:
     options: [du rufst mich an., ruf mich an., mich anrufst.]
     answer: ruf mich an.
     explanation:
-      en: "After the *falls* clause the main clause starts with its verb, here the imperative *ruf*."
-      fa: "پس از جملهٔ پیرو با *falls*، جملهٔ پایه با فعلش آغاز می‌شود که این‌جا امر *ruf* است."
+      en: "After the *falls* clause the [[hauptsatz]] starts with its verb, here the [[imperativ]] *ruf*."
+      fa: "بعد از جملهٔ *falls*، [[hauptsatz]] با فعلش شروع می‌شود. این‌جا فعل [[imperativ]] است: *ruf*."
       de: "Nach dem *falls*-Satz beginnt der Hauptsatz mit dem Verb, hier mit dem Imperativ *ruf*."
   - id: choice-2
     type: multiple-choice
@@ -160,8 +178,8 @@ questions:
     options: [es morgen regnet., es regnet morgen., regnet es morgen.]
     answer: es morgen regnet.
     explanation:
-      en: "After *falls* the conjugated verb goes to the end: *es morgen regnet*."
-      fa: "پس از *falls* فعل صرف‌شده به پایان جمله می‌رود: *es morgen regnet*."
+      en: "After *falls* the verb goes to the end: *es morgen regnet*."
+      fa: "بعد از *falls* فعل به آخر جمله می‌رود: *es morgen regnet*."
       de: "Nach *falls* steht das konjugierte Verb am Ende: *es morgen regnet*."
   - id: choice-3
     type: multiple-choice
@@ -169,8 +187,8 @@ questions:
     options: [Ich komme sicher vorbei., Ich komme nicht vorbei., Vielleicht komme ich vorbei.]
     answer: Vielleicht komme ich vorbei.
     explanation:
-      en: "*Falls* gives a condition that may not be met, so the visit is only possible."
-      fa: "*falls* شرطی را می‌گوید که شاید برآورده نشود، پس آمدن فقط ممکن است."
+      en: "*Falls* means: maybe I'll have time, maybe not. So the visit is only possible."
+      fa: "*falls* یعنی شاید وقت داشته باشم، شاید نه. پس فقط ممکن است سر بزنم."
       de: "*Falls* nennt eine Bedingung. Vielleicht hat die Person Zeit, vielleicht nicht."
   - id: choice-4
     type: multiple-choice
@@ -178,8 +196,8 @@ questions:
     options: [wir nehmen ein Taxi., wir ein Taxi nehmen., nehmen wir ein Taxi.]
     answer: nehmen wir ein Taxi.
     explanation:
-      en: "The *falls* clause is position 1, so the main clause starts with its verb: *nehmen wir*."
-      fa: "جملهٔ پیرو با *falls* جایگاه اول است، پس جملهٔ پایه با فعلش آغاز می‌شود: *nehmen wir*."
+      en: "The *falls* clause takes position 1, so the [[hauptsatz]] starts with its verb: *nehmen wir*."
+      fa: "جملهٔ *falls* جای اول را گرفته است، پس [[hauptsatz]] با فعلش شروع می‌شود: *nehmen wir*."
       de: "Der *falls*-Satz ist Position 1. Der Hauptsatz beginnt mit dem Verb: *nehmen wir*."
   - id: true-1
     type: true-false
@@ -187,23 +205,23 @@ questions:
     answer: true
     explanation:
       en: "The verb *kommst* is at the end of the *falls* clause. The sentence is correct."
-      fa: "فعل *kommst* در پایان جملهٔ پیرو با *falls* است. جمله درست است."
+      fa: "فعل *kommst* آخر جملهٔ *falls* آمده است. جمله درست است."
       de: "Das Verb *kommst* steht am Ende vom *falls*-Satz. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Falls es morgen schneit, wir fahren nicht.
     answer: false
     explanation:
-      en: "After the *falls* clause the main clause starts with its verb: *fahren wir nicht*."
-      fa: "پس از جملهٔ پیرو با *falls*، جملهٔ پایه با فعلش آغاز می‌شود: *fahren wir nicht*."
+      en: "After the *falls* clause the [[hauptsatz]] starts with its verb: *fahren wir nicht*."
+      fa: "بعد از جملهٔ *falls*، [[hauptsatz]] با فعلش شروع می‌شود: *fahren wir nicht*."
       de: "Nach dem *falls*-Satz beginnt der Hauptsatz mit dem Verb: *fahren wir nicht*."
   - id: true-3
     type: true-false
     prompt: Falls du das Buch nicht brauchst, kannst du es mir leihen.
     answer: true
     explanation:
-      en: "*Brauchst* ends the *falls* clause, and *kannst* starts the main clause. The sentence is correct."
-      fa: "*brauchst* جملهٔ پیرو را می‌بندد و *kannst* جملهٔ پایه را آغاز می‌کند. جمله درست است."
+      en: "*Brauchst* ends the *falls* clause, and *kannst* starts the [[hauptsatz]]. The sentence is correct."
+      fa: "*brauchst* آخر جملهٔ *falls* آمده است و *kannst* اول [[hauptsatz]] است. جمله درست است."
       de: "*Brauchst* steht am Ende vom *falls*-Satz, *kannst* beginnt den Hauptsatz. Der Satz ist richtig."
   - id: true-4
     type: true-false
@@ -211,7 +229,7 @@ questions:
     answer: false
     explanation:
       en: "After *falls* the verb goes to the end: *falls ich Zeit habe*."
-      fa: "پس از *falls* فعل به پایان جمله می‌رود: *falls ich Zeit habe*."
+      fa: "بعد از *falls* فعل به آخر جمله می‌رود: *falls ich Zeit habe*."
       de: "Nach *falls* steht das Verb am Ende: *falls ich Zeit habe*."
   - id: true-5
     type: true-false
@@ -219,63 +237,63 @@ questions:
     answer: true
     explanation:
       en: "The verb *wird* is at the end of the *falls* clause. The sentence is correct."
-      fa: "فعل *wird* در پایان جملهٔ پیرو با *falls* است. جمله درست است."
+      fa: "فعل *wird* آخر جملهٔ *falls* آمده است. جمله درست است."
       de: "Das Verb *wird* steht am Ende vom *falls*-Satz. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Falls du noch Fragen ___ (haben), schreib mir einfach.
     answers: [hast]
     explanation:
-      en: "The subject is *du*, and the verb stands at the end of the *falls* clause: *hast*."
-      fa: "فاعل *du* است و فعل در پایان جملهٔ پیرو با *falls* می‌آید: *hast*."
+      en: "With *du* the verb *haben* is *hast*, and it stands at the end of the *falls* clause."
+      fa: "با *du* فعل *haben* می‌شود *hast* و آخر جملهٔ *falls* می‌آید."
       de: "Das Subjekt ist *du*, das Verb steht am Ende vom *falls*-Satz: *hast*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Falls der Zug Verspätung ___ (haben), rufe ich dich an.
     answers: [hat]
     explanation:
-      en: "*Der Zug* is third person singular, and the verb stands at the end: *hat*."
-      fa: "*der Zug* سوم‌شخص مفرد است و فعل در پایان جمله می‌آید: *hat*."
+      en: "*Der Zug* is like *er*, so the verb is *hat*, and it stands at the end of the clause."
+      fa: "*der Zug* (قطار) مثل *er* است، پس فعل *hat* است و آخر جمله می‌آید."
       de: "*Der Zug* ist 3. Person Singular, das Verb steht am Ende: *hat*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Falls du morgen nicht kommen ___ (können), sag mir bitte Bescheid.
     answers: [kannst]
     explanation:
-      en: "In the *falls* clause the modal verb comes last, in the form for *du*: *kannst*."
-      fa: "در جملهٔ پیرو با *falls* فعل وجهی در آخر و با شناسهٔ دوم‌شخص مفرد می‌آید: *kannst*."
+      en: "In the *falls* clause the [[modalverb]] comes last, in the form for *du*: *kannst*."
+      fa: "در جملهٔ *falls*، [[modalverb]] آخر از همه می‌آید و با *du* می‌شود *kannst*."
       de: "Im *falls*-Satz steht das Modalverb am Schluss, in der Form für *du*: *kannst*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Falls es morgen stark regnet, ___ (ausfallen) das Fußballspiel aus.
     answers: [fällt]
     explanation:
-      en: "The main clause starts with its verb, and the prefix *aus* goes to the end: *fällt … aus*."
-      fa: "جملهٔ پایه با فعلش آغاز می‌شود و پیشوند *aus* به پایان جمله می‌رود: *fällt … aus*."
+      en: "The [[hauptsatz]] starts with its verb, and the [[praefix]] *aus* goes to the end: *fällt … aus*."
+      fa: "[[hauptsatz]] با فعلش شروع می‌شود و [[praefix]]، یعنی *aus*، به آخر جمله می‌رود: *fällt … aus*."
       de: "Der Hauptsatz beginnt mit dem Verb, die Vorsilbe *aus* steht am Ende: *fällt … aus*."
   - id: order-1
     type: word-order
     answers:
       - ["falls du Hilfe brauchst,", ruf, mich, an]
     explanation:
-      en: "After the *falls* clause the imperative *ruf* comes first, and *an* goes to the end."
-      fa: "پس از جملهٔ پیرو با *falls*، اول امر *ruf* می‌آید و *an* به پایان جمله می‌رود."
+      en: "After the *falls* clause the [[imperativ]] *ruf* comes first, and *an* goes to the end."
+      fa: "بعد از جملهٔ *falls*، اول فعل [[imperativ]] می‌آید، یعنی *ruf*، و *an* به آخر جمله می‌رود."
       de: "Nach dem *falls*-Satz kommt zuerst der Imperativ *ruf*, *an* steht am Ende."
   - id: order-2
     type: word-order
     answers:
       - ["nimm eine Jacke mit,", falls, es, am Abend, kalt, wird]
     explanation:
-      en: "*Falls* starts the clause, then the subject, and the verb *wird* comes last."
-      fa: "*falls* جمله را آغاز می‌کند، سپس فاعل می‌آید و فعل *wird* در آخر."
+      en: "*Falls* starts the clause, then comes the [[subjekt]], and the verb *wird* comes last."
+      fa: "*falls* جمله را شروع می‌کند، بعد [[subjekt]] می‌آید و فعل *wird* آخر از همه."
       de: "*Falls* beginnt den Satz, dann kommt das Subjekt, das Verb *wird* steht am Ende."
   - id: order-3
     type: word-order
     answers:
       - ["falls das Wetter schön ist,", gehen, wir, an den See]
     explanation:
-      en: "The *falls* clause is position 1, so the verb *gehen* follows, then the subject."
-      fa: "جملهٔ پیرو با *falls* جایگاه اول است، پس فعل *gehen* و سپس فاعل می‌آید."
+      en: "The *falls* clause takes position 1, so the verb *gehen* follows, then the [[subjekt]]."
+      fa: "جملهٔ *falls* جای اول را گرفته است، پس اول فعل *gehen* می‌آید و بعد [[subjekt]]."
       de: "Der *falls*-Satz ist Position 1. Dann kommt das Verb *gehen*, danach das Subjekt."
   - id: match-1
     type: matching
@@ -284,8 +302,8 @@ questions:
       - ["Falls du müde bist,", kannst du dich hinlegen.]
       - ["Falls dir kalt ist,", mache ich das Fenster zu.]
     explanation:
-      en: "Each main clause answers its condition: bread for hunger, a rest for tiredness, a closed window for the cold."
-      fa: "هر جملهٔ پایه به شرط خود پاسخ می‌دهد: نان برای گرسنگی، استراحت برای خستگی، بستن پنجره برای سرما."
+      en: "Each [[hauptsatz]] answers its condition: bread for hunger, a rest for tiredness, a closed window for the cold."
+      fa: "هر [[hauptsatz]] جواب شرط خودش است: نان برای گرسنگی، دراز کشیدن برای خستگی، بستن پنجره برای سرما."
       de: "Jeder Hauptsatz passt zu seiner Bedingung: Brot bei Hunger, Hinlegen bei Müdigkeit, das Fenster zu bei Kälte."
 
 review:

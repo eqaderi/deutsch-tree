@@ -14,26 +14,27 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Sowohl … als auch* (both … and) says that two things are both true. It
-      is a stronger *und*, and the two parts weigh the same. *Sowohl* stands
-      right before the first part, *als auch* before the second: *Ich trinke
-      sowohl Kaffee als auch Tee.* It joins words and parts of a sentence, and
-      as before *und*, there is no comma before *als auch*. For two whole
-      clauses, use *nicht nur … sondern auch*. *Sowohl … wie auch* means the
-      same. With two subjects the verb is usually plural: *Sowohl mein Vater
-      als auch meine Mutter arbeiten hier.*
+    rule: |
+      English says "both coffee and tea", and German says *sowohl … als auch*: *Ich trinke sowohl Kaffee als auch Tee.* Here *sowohl* is "both" and *als auch* is "and". It says that both things are true, like a stronger *und*.
+    points:
+      - |
+        *Sowohl* stands right before the first part, and *als auch* right before the second. As before *und*, there is no comma before *als auch*.
+      - |
+        It joins words and parts of a sentence, not two whole clauses. For two clauses, use *nicht nur … sondern auch*. *Sowohl … wie auch* means the same as *sowohl … als auch*.
+      - |
+        When two people or things joined this way are the [[subjekt]], the verb is usually in the [[plural]]: *Sowohl mein Vater als auch meine Mutter arbeiten hier.*
   fa:
-    rule: >
-      *sowohl … als auch* (هم … هم) می‌گوید که هر دو چیز درست است. این حرف
-      ربط دوجزئی همان *und* است با تأکید بیشتر، و دو بخش آن هم‌وزن‌اند.
-      *sowohl* درست پیش از بخش اول می‌آید و *als auch* پیش از بخش دوم: *Ich
-      trinke sowohl Kaffee als auch Tee.* این حرف ربط واژه‌ها و بخش‌های جمله
-      را به هم وصل می‌کند و، مانند پیش از *und*، پیش از *als auch* ویرگول
-      نمی‌آید. برای وصل کردن دو جملهٔ کامل از *nicht nur … sondern auch*
-      استفاده می‌شود. *sowohl … wie auch* نیز همین معنا را دارد. اگر دو فاعل
-      با آن بیایند، فعل معمولاً جمع است: *Sowohl mein Vater als auch meine
-      Mutter arbeiten hier.*
+    rule: |
+      در فارسی می‌گوییم «هم قهوه می‌نوشم، هم چای». در زبان آلمانی *sowohl … als auch* همین را می‌گوید: *Ich trinke sowohl Kaffee als auch Tee.* در این جمله *sowohl* مثل «هم» اول است و *als auch* مثل «هم» دوم.
+    points:
+      - |
+        *sowohl … als auch* یعنی هر دو چیز درست است، مثل یک *und* (و) با تأکید بیشتر. *sowohl* بلافاصله پیش از بخش اول می‌آید و *als auch* پیش از بخش دوم.
+      - |
+        پیش از *als auch* ویرگول نمی‌آید، همان‌طور که پیش از *und* نمی‌آید. در فارسی پیش از «هم» دوم ویرگول می‌گذاریم، ولی در زبان آلمانی نه.
+      - |
+        *sowohl … als auch* کلمه‌ها و بخش‌های جمله را به هم وصل می‌کند، نه دو جملهٔ کامل را. برای دو جملهٔ کامل، *nicht nur … sondern auch* را به کار ببرید. *sowohl … wie auch* هم همان معنا را دارد.
+      - |
+        اگر [[subjekt]] جمله دو نفر یا دو چیز باشد که این‌طور به هم وصل شده‌اند، فعل معمولاً [[plural]] است: *Sowohl mein Vater als auch meine Mutter arbeiten hier.* (هم پدرم و هم مادرم این‌جا کار می‌کنند).
   de:
     rule: >
       Mit *sowohl … als auch* sagt man: Beides stimmt. Es ist wie ein starkes
@@ -92,7 +93,7 @@ mistakes:
   - wrong: Ich trinke sowohl Kaffee, als auch Tee.
     right: Ich trinke sowohl Kaffee als auch Tee.
     why:
-      en: "No comma before *als auch*, just as there is none before *und*."
+      en: "There is no comma before *als auch*, just as there is none before *und*."
       fa: "پیش از *als auch* ویرگول نمی‌آید، همان‌طور که پیش از *und* نمی‌آید."
       de: "Vor *als auch* steht kein Komma, so wie vor *und*."
 
@@ -103,8 +104,8 @@ questions:
     options: [oder, und, als]
     answer: als
     explanation:
-      en: "*Sowohl* goes with *als auch*."
-      fa: "*sowohl* با *als auch* می‌آید."
+      en: "*Sowohl* always goes with *als auch*."
+      fa: "*sowohl* همیشه با *als auch* می‌آید."
       de: "Zu *sowohl* gehört *als auch*."
   - id: gap-2
     type: gap-fill
@@ -112,7 +113,7 @@ questions:
     options: [Entweder, Sowohl, Weder]
     answer: Sowohl
     explanation:
-      en: "*Als auch* is the second half of *sowohl … als auch*. *Entweder* goes with *oder*, *weder* with *noch*."
+      en: "*Als auch* is the second half of *sowohl … als auch*. *Entweder* goes with *oder*, and *weder* with *noch*."
       fa: "*als auch* بخش دوم *sowohl … als auch* است. *entweder* با *oder* می‌آید و *weder* با *noch*."
       de: "*Als auch* ist der zweite Teil von *sowohl … als auch*. *Entweder* steht mit *oder*, *weder* mit *noch*."
   - id: gap-3
@@ -121,7 +122,7 @@ questions:
     options: [noch, auch, oder]
     answer: auch
     explanation:
-      en: "The second half is *als auch*: open at lunchtime and in the evening."
+      en: "The second half is *als auch*: open at lunchtime and in the evening too."
       fa: "بخش دوم *als auch* است: هم ظهر باز است و هم شب."
       de: "Der zweite Teil ist *als auch*: mittags und abends geöffnet."
   - id: choice-1
@@ -130,7 +131,7 @@ questions:
     options: [Ich spiele nur Gitarre., Ich spiele keins von beiden., Ich spiele beides.]
     answer: Ich spiele beides.
     explanation:
-      en: "*Sowohl … als auch*: both, the guitar and the piano."
+      en: "*Sowohl … als auch* means both: the guitar and the piano."
       fa: "*sowohl … als auch* یعنی هر دو: هم گیتار و هم پیانو."
       de: "*Sowohl … als auch* heißt: beides, Gitarre und Klavier."
   - id: choice-2
@@ -153,16 +154,16 @@ questions:
     options: [sowohl, entweder, nicht nur]
     answer: sowohl
     explanation:
-      en: "*Als auch* is answered by *sowohl* in the first half."
-      fa: "جفت *als auch* در بخش اول *sowohl* است."
+      en: "*Als auch* needs *sowohl* in the first half."
+      fa: "*als auch* در بخش اول *sowohl* لازم دارد."
       de: "Zu *als auch* gehört im ersten Teil *sowohl*."
   - id: true-1
     type: true-false
     prompt: Ich esse sowohl Fisch als auch Fleisch.
     answer: true
     explanation:
-      en: "*Sowohl* before the first thing, *als auch* before the second, no comma. The sentence is correct."
-      fa: "*sowohl* پیش از چیز اول و *als auch* پیش از چیز دوم آمده و ویرگولی نیست. جمله درست است."
+      en: "*Sowohl* comes before the first thing and *als auch* before the second, with no comma. The sentence is correct."
+      fa: "*sowohl* پیش از چیز اول آمده و *als auch* پیش از چیز دوم، و ویرگولی نیست. جمله درست است."
       de: "*Sowohl* vor dem ersten Teil, *als auch* vor dem zweiten, kein Komma. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -177,16 +178,16 @@ questions:
     prompt: Wir haben sowohl in Hamburg als auch in München gewohnt.
     answer: true
     explanation:
-      en: "*Sowohl … als auch* joins two places in the middle of the sentence. The sentence is correct."
-      fa: "*sowohl … als auch* دو مکان را در میانهٔ جمله به هم وصل می‌کند. جمله درست است."
+      en: "*Sowohl … als auch* joins two cities in the middle of the sentence. The sentence is correct."
+      fa: "*sowohl … als auch* دو شهر را وسط جمله به هم وصل می‌کند. جمله درست است."
       de: "*Sowohl … als auch* verbindet zwei Orte in der Satzmitte. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Die Wohnung ist sowohl hell und ruhig.
     answer: false
     explanation:
-      en: "*Sowohl* needs *als auch*: *sowohl hell als auch ruhig*."
-      fa: "*sowohl* به *als auch* نیاز دارد: *sowohl hell als auch ruhig*."
+      en: "*Sowohl* needs *als auch*, not *und*: *sowohl hell als auch ruhig*."
+      fa: "*sowohl* با *als auch* می‌آید، نه با *und*: *sowohl hell als auch ruhig*."
       de: "Zu *sowohl* gehört *als auch*: *sowohl hell als auch ruhig*."
   - id: true-5
     type: true-false
@@ -201,8 +202,8 @@ questions:
     prompt: Meine Kinder essen sowohl Obst ___ auch Gemüse.
     answers: [als, wie]
     explanation:
-      en: "*Sowohl … als auch*: *sowohl Obst als auch Gemüse*. *Wie auch* is right too."
-      fa: "*sowohl … als auch*: *sowohl Obst als auch Gemüse*. *wie auch* نیز درست است."
+      en: "*Sowohl* goes with *als auch*: *sowohl Obst als auch Gemüse*. The answer with *wie auch* is right too."
+      fa: "*sowohl* با *als auch* می‌آید: *sowohl Obst als auch Gemüse*. جواب با *wie auch* هم درست است."
       de: "*Sowohl … als auch*: *sowohl Obst als auch Gemüse*. Auch *wie auch* ist richtig."
   - id: typed-gap-2
     type: typed-gap-fill
@@ -217,24 +218,24 @@ questions:
     prompt: ___ Tom als auch Lisa kommen zur Party.
     answers: [Sowohl]
     explanation:
-      en: "*Als auch* is answered by *Sowohl* in the first half."
-      fa: "جفت *als auch* در بخش اول *Sowohl* است."
+      en: "*Als auch* needs *Sowohl* in the first half."
+      fa: "*als auch* در بخش اول *Sowohl* لازم دارد."
       de: "Zu *als auch* gehört im ersten Teil *Sowohl*."
   - id: error-1
     type: find-error
     prompt: Er spricht sowohl Deutsch und auch Englisch.
     answer: und
     explanation:
-      en: "*Sowohl* goes with *als auch*: *sowohl Deutsch als auch Englisch*."
-      fa: "*sowohl* با *als auch* می‌آید: *sowohl Deutsch als auch Englisch*."
+      en: "*Sowohl* goes with *als auch*, not with *und auch*: *sowohl Deutsch als auch Englisch*."
+      fa: "*sowohl* با *als auch* می‌آید، نه با *und auch*: *sowohl Deutsch als auch Englisch*."
       de: "Zu *sowohl* gehört *als auch*: *sowohl Deutsch als auch Englisch*."
   - id: error-2
     type: find-error
     prompt: Wir besuchen sowohl Wien oder auch Graz.
     answer: oder
     explanation:
-      en: "*Sowohl* goes with *als auch*: *sowohl Wien als auch Graz*."
-      fa: "*sowohl* با *als auch* می‌آید: *sowohl Wien als auch Graz*."
+      en: "*Sowohl* goes with *als auch*, not with *oder auch*: *sowohl Wien als auch Graz*."
+      fa: "*sowohl* با *als auch* می‌آید، نه با *oder auch*: *sowohl Wien als auch Graz*."
       de: "Zu *sowohl* gehört *als auch*: *sowohl Wien als auch Graz*."
   - id: order-1
     type: word-order
@@ -242,8 +243,8 @@ questions:
       - [ich, trinke, sowohl Kaffee, als auch Tee]
       - [sowohl Kaffee, als auch Tee, trinke, ich]
     explanation:
-      en: "The verb comes second. *Sowohl Kaffee als auch Tee* stays together, first or after the verb."
-      fa: "فعل در جایگاه دوم می‌آید. *sowohl Kaffee als auch Tee* با هم می‌ماند، در آغاز جمله یا پس از فعل."
+      en: "The verb is in [[position-2]]. *Sowohl Kaffee als auch Tee* stays together, after the verb or at the start."
+      fa: "فعل در [[position-2]] می‌آید. *sowohl Kaffee als auch Tee* با هم می‌ماند، بعد از فعل یا اول جمله."
       de: "Das Verb steht auf Position 2. *Sowohl Kaffee als auch Tee* bleibt zusammen, am Anfang oder nach dem Verb."
 
 review:
