@@ -17,26 +17,42 @@ explanations:
     rule: |
       English says "twenty-one": the tens first. German says the ones first, then *und*, then the tens. So *21* is *einundzwanzig*, "one-and-twenty", and *45* is *fünfundvierzig*.
     points:
-      - |
-        The numbers 0 to 12 have their own words. 13 to 19 add *-zehn*, as English adds "-teen": *dreizehn*, *sechzehn*, *siebzehn*. The tens add *-zig*, as English adds "-ty": *zwanzig*, *vierzig*; only 30 is *dreißig*.
+      - text: "The numbers 0 to 12 have their own words. 13 to 19 and the tens add an ending, as in English:"
+        lines:
+          - label: "13 to 19"
+            text: '*-zehn*, like "-teen": *dreizehn*, *sechzehn*, *siebzehn*'
+          - label: "The tens"
+            text: '*-zig*, like "-ty": *zwanzig*, *vierzig*; only 30 is *dreißig*'
       - |
         Hundreds and thousands are one word with the rest: *dreihundertzwanzig*. But *Million* is a [[nomen]] and stands apart: *eine Million*. From two on it takes its [[plural]]: *zwei Millionen*.
       - |
         German writes a comma before the cents and a point between the thousands, the other way round from English: *3,50 €*, *1.000*. A price is said in euros, then cents, without the comma: *drei Euro fünfzig*.
-      - |
-        After a number, *Euro*, *Cent*, *Kilo*, *Gramm* and *Liter* stay [[singular]]: *zehn Euro*, *zwei Kilo*. English says "two kilos"; German does not. Other nouns, such as *Flasche* (bottle), take their [[plural]]: *zwei Flaschen*.
+      - text: "⚠️ After a number, not every noun takes its [[plural]]:"
+        lines:
+          - label: "Units"
+            text: '*Euro*, *Cent*, *Kilo*, *Gramm* and *Liter* stay [[singular]]: *zehn Euro*, *zwei Kilo*, where English says "two kilos"'
+          - label: "Other nouns"
+            text: "they take their [[plural]], as *Flasche* (bottle): *zwei Flaschen*"
   fa:
     rule: |
       در فارسی می‌گوییم «بیست و یک»: اول بیست، بعد «و»، بعد یک. در زبان آلمانی هم این «و» هست (*und*)، ولی ترتیب برعکس است: اول یکان، بعد *und*، بعد دهگان. پس ۲۱ می‌شود *einundzwanzig*، یعنی «یک و بیست»، و ۴۵ می‌شود *fünfundvierzig*.
     points:
-      - |
-        عددهای ۰ تا ۱۲ هر کدام کلمهٔ خودشان را دارند. ۱۳ تا ۱۹ مثل «سیزده» از یک عدد و «ده» (*-zehn*) ساخته می‌شوند: *dreizehn*، *sechzehn*، *siebzehn*. بیست، چهل و بقیه با *-zig* تمام می‌شوند: *zwanzig*، *vierzig*؛ فقط سی *dreißig* است.
+      - text: "عددهای ۰ تا ۱۲ هر کدام کلمهٔ خودشان را دارند. عددهای بعدی ساخته می‌شوند:"
+        lines:
+          - label: "۱۳ تا ۱۹"
+            text: "مثل «سیزده» از یک عدد و «ده» (*-zehn*): *dreizehn*، *sechzehn*، *siebzehn*"
+          - label: "بیست، چهل و بقیه"
+            text: "با *-zig* تمام می‌شوند: *zwanzig*، *vierzig*؛ فقط سی *dreißig* است"
       - |
         صدها و هزارها با بقیهٔ عدد یک کلمه می‌شوند: *dreihundertzwanzig* (سیصد و بیست). ولی *Million* یک [[nomen]] است و جدا نوشته می‌شود: *eine Million*. از دو میلیون به بالا شکل [[plural]] آن می‌آید: *zwei Millionen*.
       - |
         در آلمان پیش از سنت ویرگول می‌گذارند و هزارها را با نقطه از هم جدا می‌کنند: *3,50 €* و *1.000*. قیمت را اول با یورو و بعد با سنت می‌خوانند: *drei Euro fünfzig*. خود ویرگول خوانده نمی‌شود.
-      - |
-        در فارسی اسم بعد از عدد [[singular]] می‌ماند: «دو کیلو»، «ده یورو». در زبان آلمانی این فقط برای واحدهایی مثل *Euro*، *Cent*، *Kilo*، *Gramm* و *Liter* درست است: *zwei Kilo*، *zehn Euro*. اسم‌های دیگر، مثل *Flasche* (بطری)، [[plural]] می‌شوند: *zwei Flaschen*.
+      - text: "⚠️ در فارسی اسم بعد از عدد [[singular]] می‌ماند: «دو کیلو»، «ده یورو». در زبان آلمانی این فقط برای واحدها درست است:"
+        lines:
+          - label: "واحدها"
+            text: "*Euro*، *Cent*، *Kilo*، *Gramm* و *Liter* [[singular]] می‌مانند: *zwei Kilo*، *zehn Euro*"
+          - label: "اسم‌های دیگر"
+            text: "[[plural]] می‌شوند، مثل *Flasche* (بطری): *zwei Flaschen*"
   de:
     rule: >
       Die Zahlen von 0 bis 12 haben eigene Wörter. Von 13 bis 19 kommt
