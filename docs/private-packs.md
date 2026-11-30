@@ -209,6 +209,8 @@ exams/02/pages.pdf
 - The `format` number in the two JSON files is the pack format's; the zip adds no version of its own.
 
 The zip writer is `src/pack-builder/zip.ts`; `src/pack-builder/write-book-zip.ts` puts a pack into it.
+The writer and the book store's reader share the zip format's signatures, sizes and flags
+(`src/content-model/zip.ts`).
 A reader should accept the same entries inside one folder too (`my-book/pack.json`, ...), in
 case a learner zips a pack folder by hand.
 

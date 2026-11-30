@@ -29,6 +29,19 @@ import {
   type ReadPackJson,
   readPackJson,
 } from '../content-model/pack.ts'
+import {
+  DEFLATED,
+  DIRECTORY_HEADER,
+  DIRECTORY_HEADER_SIZE,
+  ENCRYPTED,
+  END_OF_DIRECTORY,
+  END_OF_DIRECTORY_SIZE,
+  LOCAL_HEADER,
+  LOCAL_HEADER_SIZE,
+  MOST_BYTES,
+  MOST_ENTRIES,
+  STORED,
+} from '../content-model/zip.ts'
 
 /** One file of the book, as the zip holds it. */
 export interface BookFile {
@@ -71,14 +84,8 @@ interface Entry {
   localHeader: number
 }
 
-const END_OF_DIRECTORY = 0x06054b50
-const DIRECTORY_HEADER = 0x02014b50
-const LOCAL_HEADER = 0x04034b50
-/** The end record is 22 bytes, followed by a comment of at most 65535. */
-const MOST_END = 22 + 0xffff
-const STORED = 0
-const DEFLATED = 8
-const ENCRYPTED = 0x0001
+/** The end record, with the longest comment it can have. */
+const MOST_END = END_OF_DIRECTORY_SIZE + 0xffff
 
 async function bytesOf(blob: Blob, start: number, end: number): Promise<DataView> {
   return new DataView(await blob.slice(start, end).arrayBuffer())
@@ -89,7 +96,7 @@ async function readDirectory(zip: Blob): Promise<Entry[] | 'zip64' | undefined> 
   const tailStart = Math.max(0, zip.size - MOST_END)
   const tail = await bytesOf(zip, tailStart, zip.size)
   let end = -1
-  for (let at = tail.byteLength - 22; at >= 0; at--) {
+  for (let at = tail.byteLength - END_OF_DIRECTORY_SIZE; at >= 0; at--) {
     if (tail.getUint32(at, true) === END_OF_DIRECTORY) {
       end = at
       break
@@ -99,7 +106,7 @@ async function readDirectory(zip: Blob): Promise<Entry[] | 'zip64' | undefined> 
   const count = tail.getUint16(end + 10, true)
   const length = tail.getUint32(end + 12, true)
   const start = tail.getUint32(end + 16, true)
-  if (count === 0xffff || length === 0xffff_ffff || start === 0xffff_ffff) return 'zip64'
+  if (count === MOST_ENTRIES || length === MOST_BYTES || start === MOST_BYTES) return 'zip64'
   if (start + length > tailStart + end) return undefined
 
   const directory = await bytesOf(zip, start, start + length)
@@ -107,11 +114,12 @@ async function readDirectory(zip: Blob): Promise<Entry[] | 'zip64' | undefined> 
   const entries: Entry[] = []
   let at = 0
   for (let index = 0; index < count; index++) {
-    if (at + 46 > directory.byteLength || directory.getUint32(at, true) !== DIRECTORY_HEADER) return undefined
+    if (at + DIRECTORY_HEADER_SIZE > directory.byteLength || directory.getUint32(at, true) !== DIRECTORY_HEADER)
+      return undefined
     const nameLength = directory.getUint16(at + 28, true)
     const extraLength = directory.getUint16(at + 30, true)
     const commentLength = directory.getUint16(at + 32, true)
-    const name = new Uint8Array(directory.buffer, at + 46, nameLength)
+    const name = new Uint8Array(directory.buffer, at + DIRECTORY_HEADER_SIZE, nameLength)
     entries.push({
       name: names.decode(name),
       flags: directory.getUint16(at + 8, true),
@@ -121,7 +129,7 @@ async function readDirectory(zip: Blob): Promise<Entry[] | 'zip64' | undefined> 
       size: directory.getUint32(at + 24, true),
       localHeader: directory.getUint32(at + 42, true),
     })
-    at += 46 + nameLength + extraLength + commentLength
+    at += DIRECTORY_HEADER_SIZE + nameLength + extraLength + commentLength
   }
   return entries
 }
@@ -172,9 +180,10 @@ function checked(file: string, size: number, crc: number): TransformStream<Uint8
 
 /** Where an entry's bytes start, from its local header; undefined when the header is not there. */
 async function dataStart(zip: Blob, entry: Entry): Promise<number | undefined> {
-  const header = await bytesOf(zip, entry.localHeader, entry.localHeader + 30)
-  if (header.byteLength < 30 || header.getUint32(0, true) !== LOCAL_HEADER) return undefined
-  return entry.localHeader + 30 + header.getUint16(26, true) + header.getUint16(28, true)
+  const header = await bytesOf(zip, entry.localHeader, entry.localHeader + LOCAL_HEADER_SIZE)
+  if (header.byteLength < LOCAL_HEADER_SIZE || header.getUint32(0, true) !== LOCAL_HEADER) return undefined
+  // Then the name and the extra field, whose lengths are the header's last two fields.
+  return entry.localHeader + LOCAL_HEADER_SIZE + header.getUint16(26, true) + header.getUint16(28, true)
 }
 
 function bookFile(zip: Blob, path: string, entry: Entry, start: number): BookFile {
