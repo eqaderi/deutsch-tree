@@ -15,20 +15,13 @@ import type { KeyedAnswer } from '../learning-engine/index.ts'
 /** A book the loader found: with its description, or listed but unreadable. */
 export type FoundPack = bookStore.ListedBook
 
-const files = new Map<string, Promise<string>>()
-
 /**
  * The address of a file of a book, for example its recordings and pages.
- * The same promise for every call, until `packsChanged`.
+ * The same promise for every call, until the book is replaced or removed
+ * (the book store keeps them).
  */
 export function fileOfPack(pack: Pick<FoundPack, 'id'>, file: string): Promise<string> {
-  const key = `${pack.id}/${file}`
-  let address = files.get(key)
-  if (!address) {
-    address = bookStore.fileAddress(pack.id, file)
-    files.set(key, address)
-  }
-  return address
+  return bookStore.fileAddress(pack.id, file)
 }
 
 let found: Promise<FoundPack[]> | undefined
@@ -46,7 +39,6 @@ export function findPacks(): Promise<FoundPack[]> {
 /** After a book was added, replaced or removed: the next calls read the books again. */
 export function packsChanged(): void {
   found = undefined
-  files.clear()
   keys.clear()
 }
 
