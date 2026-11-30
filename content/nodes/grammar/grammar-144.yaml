@@ -49,8 +49,14 @@ explanations:
       - text: |
           در سؤال هم بخش دوم فعل آخر جمله می‌ماند:
         lines:
-          - { label: "سؤالی که جوابش بله یا نه است", text: "بخش اول فعل به اول جمله می‌رود: *Kannst du mir heute helfen?* (امروز می‌توانی به من کمک کنی؟)" }
-          - { label: "بعد از یک [[fragewort]]", text: "بخش اول در [[position-2]] است: *Wann fängt der Kurs an?* (کلاس کی شروع می‌شود؟)" }
+          - {
+              label: "سؤالی که جوابش بله یا نه است",
+              text: "بخش اول فعل به اول جمله می‌رود: *Kannst du mir heute helfen?* (امروز می‌توانی به من کمک کنی؟)",
+            }
+          - {
+              label: "بعد از یک [[fragewort]]",
+              text: "بخش اول در [[position-2]] است: *Wann fängt der Kurs an?* (کلاس کی شروع می‌شود؟)",
+            }
   de:
     rule: >
       Oft hat das Verb zwei Teile. Der konjugierte Teil steht auf Position 2,
