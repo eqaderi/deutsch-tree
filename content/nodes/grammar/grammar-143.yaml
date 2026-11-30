@@ -19,20 +19,20 @@ explanations:
     points:
       - |
         A question with *nicht* or *kein* is a negative question: *Kommst du nicht?* *Hast du keine Zeit?*
-      - |
-        If the answer is "yes, it is so after all", say *doch*, never *ja*: *Doch, ich komme.* English says "yes" here, which can be unclear; German has its own word.
-      - |
-        If you agree with the negative, say *nein*: *Nein, ich komme nicht.*
+      - text: 'English answers a negative question with "yes" or "no", and "yes" can be unclear. German has two clear answers:'
+        lines:
+          - { label: "*doch*", text: 'yes, it is so after all, never *ja*: *Doch, ich komme.*' }
+          - { label: "*nein*", text: "you agree with the negative: *Nein, ich komme nicht.*" }
   fa:
     rule: |
       در فارسی اگر کسی بپرسد «نمی‌آیی؟» و بخواهید بگویید می‌آیید، جواب می‌دهید «چرا، می‌آیم». *doch* در زبان آلمانی درست همین «چرا» است: *Kommst du nicht? – Doch, ich komme.* به [[ja-nein-frage]] معمولی، مثل فارسی، *ja* (بله) یا *nein* (نه) جواب می‌دهید.
     points:
       - |
         سؤالی که *nicht* (نه) یا *kein* (هیچ) دارد، سؤال منفی است: *Kommst du nicht?* (نمی‌آیی؟)، *Hast du keine Zeit?* (وقت نداری؟)
-      - |
-        اگر به سؤال منفی جواب مثبت می‌دهید، *doch* بگویید، نه *ja*: *Doch, ich komme.* (چرا، می‌آیم).
-      - |
-        اگر جواب شما هم منفی است، *nein* بگویید، مثل «نه» در فارسی: *Nein, ich komme nicht.* (نه، نمی‌آیم).
+      - text: "سؤال منفی دو جواب دارد، مثل «چرا» و «نه» در فارسی:"
+        lines:
+          - { label: "*doch*", text: "اگر جواب مثبت است، نه *ja*: *Doch, ich komme.* (چرا، می‌آیم)" }
+          - { label: "*nein*", text: "اگر جواب شما هم منفی است: *Nein, ich komme nicht.* (نه، نمی‌آیم)" }
   de:
     rule: >
       Auf eine Ja/Nein-Frage antwortet man mit *ja* oder *nein*. Eine negative

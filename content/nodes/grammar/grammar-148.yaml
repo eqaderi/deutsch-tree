@@ -15,26 +15,30 @@ title:
 explanations:
   en:
     rule: |
-      *Mehr* with *kein* or *nicht* works like English "no more" and "not any more": something has stopped or is used up. *Ich habe kein Geld mehr.* *Er wohnt nicht mehr hier.* *Nichts* means "nothing" and *nie* means "never".
+      *Mehr* with *kein* or *nicht* works like English "no more" and "not any more": something has stopped or is used up. *Ich habe kein Geld mehr.* *Er wohnt nicht mehr hier.*
     points:
-      - |
-        With a noun negated by *kein*, *mehr* comes right after the noun: *Wir haben keine Eier mehr.*
-      - |
-        Everywhere else, for example when only the verb is negated, use *nicht mehr*. *Mehr* comes right after *nicht*: *Mein Opa arbeitet nicht mehr.*
-      - |
-        *Nichts* and *nie* are negative on their own and need no *nicht*: *Im Kühlschrank ist nichts.* *Er hat nie Zeit.*
+      - text: "*Mehr* comes right after the noun or right after *nicht*:"
+        lines:
+          - { label: "*kein … mehr*", text: "with a noun negated by *kein*: *Wir haben keine Eier mehr.*" }
+          - { label: "*nicht mehr*", text: "everywhere else, for example when only the verb is negated: *Mein Opa arbeitet nicht mehr.*" }
+      - text: "These two words are negative on their own and need no *nicht*:"
+        lines:
+          - { label: "*nichts*", text: 'nothing: *Im Kühlschrank ist nichts.*' }
+          - { label: "*nie*", text: 'never: *Er hat nie Zeit.*' }
       - |
         As in standard English, a German sentence has only one negation word: *Er sagt nie etwas.* ("He never says anything"), not *nie nichts*.
   fa:
     rule: |
-      در فارسی با «دیگر» می‌گوییم که چیزی تمام شده است: «دیگر پول ندارم»، «دیگر این‌جا زندگی نمی‌کند». در زبان آلمانی کلمهٔ *mehr* همین «دیگر» است و همراه *kein* یا *nicht* می‌آید: *Ich habe kein Geld mehr.* و *Er wohnt nicht mehr hier.* کلمهٔ *nichts* یعنی «هیچ‌چیز» و *nie* یعنی «هیچ‌وقت».
+      در فارسی با «دیگر» می‌گوییم که چیزی تمام شده است: «دیگر پول ندارم»، «دیگر این‌جا زندگی نمی‌کند». در زبان آلمانی کلمهٔ *mehr* همین «دیگر» است و همراه *kein* یا *nicht* می‌آید: *Ich habe kein Geld mehr.* و *Er wohnt nicht mehr hier.*
     points:
-      - |
-        اگر اسم با *kein* منفی شود، *mehr* درست بعد از اسم می‌آید: *Wir haben keine Eier mehr.* (دیگر تخم‌مرغ نداریم).
-      - |
-        در بقیهٔ جمله‌ها، مثلاً وقتی فقط فعل منفی می‌شود، *nicht mehr* می‌آید. *mehr* درست بعد از *nicht* است: *Mein Opa arbeitet nicht mehr.* (پدربزرگم دیگر کار نمی‌کند).
-      - |
-        *nichts* و *nie* خودشان منفی‌اند و *nicht* لازم ندارند: *Im Kühlschrank ist nichts.* (در یخچال هیچ‌چیز نیست)، *Er hat nie Zeit.* (او هیچ‌وقت وقت ندارد).
+      - text: "*mehr* درست بعد از اسم یا درست بعد از *nicht* می‌آید:"
+        lines:
+          - { label: "*kein … mehr*", text: "وقتی اسم با *kein* منفی شود: *Wir haben keine Eier mehr.* (دیگر تخم‌مرغ نداریم)" }
+          - { label: "*nicht mehr*", text: "در بقیهٔ جمله‌ها، مثلاً وقتی فقط فعل منفی می‌شود: *Mein Opa arbeitet nicht mehr.* (پدربزرگم دیگر کار نمی‌کند)" }
+      - text: "این دو کلمه خودشان منفی‌اند و *nicht* لازم ندارند:"
+        lines:
+          - { label: "*nichts*", text: "هیچ‌چیز: *Im Kühlschrank ist nichts.* (در یخچال هیچ‌چیز نیست)" }
+          - { label: "*nie*", text: "هیچ‌وقت: *Er hat nie Zeit.* (او هیچ‌وقت وقت ندارد)" }
       - |
         در فارسی «هیچ» با فعل منفی می‌آید: «هیچ‌وقت چیزی نمی‌گوید». ولی جملهٔ آلمانی فقط یک کلمهٔ منفی دارد: *Er sagt nie etwas.* (هیچ‌وقت چیزی نمی‌گوید). *nie nichts* غلط است.
   de:
