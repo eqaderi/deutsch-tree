@@ -14,26 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      The meaning or the ending of a noun often tells you its gender. Days,
-      months, seasons, weather words, alcoholic drinks and car makes are
-      masculine (*der*). Nouns ending in *-ung*, *-heit*, *-keit*, *-ion* and
-      *-in* are feminine (*die*), and so are most nouns in *-e*. Nouns in
-      *-chen* and *-lein* are always neuter (*das*), and so are most nouns
-      that begin with *Ge-* and many that end in *-o*. These are rules of
-      thumb: learn the common exceptions in the table with them, and still
-      learn every noun with its article.
+    rule: |
+      The meaning of a noun, or its last letters, often shows its [[genus|gender]]. The rules of thumb below help with many nouns, but they have exceptions. So still learn every noun with its [[artikel]].
+    points:
+      - |
+        Days, months, seasons, weather words, alcoholic drinks and car makes are [[maskulin]] and take *der*: *der Montag*, *der Regen*, *der Wein*.
+      - |
+        Nouns ending in *-ung*, *-heit*, *-keit* or *-ion*, and words for women in *-in*, are [[feminin]] and take *die*: *die Zeitung*, *die Lehrerin*. Most nouns in *-e* are [[feminin]] too: *die Lampe*.
+      - |
+        Nouns in *-chen* and *-lein* are always [[neutral]] and take *das*: *das Brötchen*. Most nouns that begin with *Ge-*, and many that end in *-o*, are [[neutral]] too: *das Gemüse*, *das Auto*.
+      - |
+        Learn the common exceptions together with the rules: *das Bier*, *der Käse*, *der Name*, *das Wetter*. The table lists them.
   fa:
-    rule: >
-      معنا یا پایانهٔ اسم اغلب جنس دستوری آن را نشان می‌دهد. نام روزها،
-      ماه‌ها و فصل‌ها، واژه‌های مربوط به هوا، نوشیدنی‌های الکلی و مارک‌های
-      خودرو مذکرند (*der*). اسم‌هایی که به *-ung*، *-heit*، *-keit*، *-ion* و
-      *-in* ختم می‌شوند مؤنث‌اند (*die*)؛ بیشتر اسم‌هایی که به *-e* ختم
-      می‌شوند نیز مؤنث‌اند. اسم‌هایی که به *-chen* و *-lein* ختم می‌شوند
-      همیشه خنثی‌اند (*das*)، و همچنین بیشتر اسم‌هایی که با *Ge-* آغاز
-      می‌شوند و بسیاری از اسم‌هایی که به *-o* ختم می‌شوند. این‌ها قاعده‌های
-      سرانگشتی‌اند: استثناهای رایج جدول را همراه آن‌ها یاد بگیرید و باز هم هر
-      اسم را با حرف تعریفش بیاموزید.
+    rule: |
+      از معنای یک اسم یا از چند حرف آخرش اغلب می‌شود [[genus]] آن را فهمید. قاعده‌های سرانگشتی زیر برای خیلی از اسم‌ها درست‌اند، ولی استثنا هم دارند. پس باز هم هر اسم را با [[artikel]] آن یاد بگیرید.
+    points:
+      - |
+        اسم روزها، ماه‌ها و فصل‌ها، کلمه‌های مربوط به هوا، نوشیدنی‌های الکلی و مارک‌های ماشین [[maskulin]] هستند و *der* می‌گیرند: *der Montag* (دوشنبه)، *der Regen* (باران)، *der Wein* (شراب).
+      - |
+        اسم‌هایی که به *-ung*، *-heit*، *-keit* یا *-ion* تمام می‌شوند، و اسم‌هایی برای زن‌ها که به *-in* تمام می‌شوند، [[feminin]] هستند و *die* می‌گیرند: *die Zeitung* (روزنامه)، *die Lehrerin* (معلم زن). بیشتر اسم‌هایی هم که به *-e* تمام می‌شوند [[feminin]] هستند: *die Lampe* (چراغ).
+      - |
+        اسم‌هایی که به *-chen* یا *-lein* تمام می‌شوند همیشه [[neutral]] هستند و *das* می‌گیرند: *das Brötchen* (نان). بیشتر اسم‌هایی که با *Ge-* شروع می‌شوند و خیلی از اسم‌هایی که به *-o* تمام می‌شوند هم [[neutral]] هستند: *das Gemüse* (سبزی)، *das Auto* (ماشین).
+      - |
+        استثناهای رایج را همراه قاعده‌ها یاد بگیرید: *das Bier*، *der Käse*، *der Name*، *das Wetter*. جدول آن‌ها را نشان می‌دهد.
   de:
     rule: >
       Oft zeigt die Bedeutung oder die Endung das Genus. Wochentage, Monate,
@@ -98,26 +101,26 @@ mistakes:
   - wrong: Das Zeitung liegt hier.
     right: Die Zeitung liegt hier.
     why:
-      en: "Nouns in *-ung* are always feminine: *die Zeitung*."
-      fa: "اسم‌هایی که به *-ung* ختم می‌شوند همیشه مؤنث‌اند: *die Zeitung*."
+      en: "Nouns in *-ung* are always [[feminin]]: *die Zeitung*."
+      fa: "اسم‌هایی که به *-ung* تمام می‌شوند همیشه [[feminin]] هستند: *die Zeitung*."
       de: "Nomen auf *-ung* sind immer feminin: *die Zeitung*."
   - wrong: Die Brötchen ist warm.
     right: Das Brötchen ist warm.
     why:
-      en: "Nouns in *-chen* are always neuter: *das Brötchen*."
-      fa: "اسم‌هایی که به *-chen* ختم می‌شوند همیشه خنثی‌اند: *das Brötchen*."
+      en: "Nouns in *-chen* are always [[neutral]]: *das Brötchen*."
+      fa: "اسم‌هایی که به *-chen* تمام می‌شوند همیشه [[neutral]] هستند: *das Brötchen*."
       de: "Nomen auf *-chen* sind immer neutral: *das Brötchen*."
   - wrong: Die Käse ist gut.
     right: Der Käse ist gut.
     why:
-      en: "Most nouns in *-e* are feminine, but *Käse* is an exception: *der Käse*."
-      fa: "بیشتر اسم‌هایی که به *-e* ختم می‌شوند مؤنث‌اند، ولی *Käse* استثناست: *der Käse*."
+      en: "Most nouns in *-e* are [[feminin]], but *Käse* is an exception: *der Käse*."
+      fa: "بیشتر اسم‌هایی که به *-e* تمام می‌شوند [[feminin]] هستند، ولی *Käse* استثناست: *der Käse*."
       de: "Die meisten Nomen auf *-e* sind feminin. *Käse* ist eine Ausnahme: *der Käse*."
   - wrong: Der Bier ist kalt.
     right: Das Bier ist kalt.
     why:
-      en: "Alcoholic drinks are masculine, but *Bier* is the exception: *das Bier*."
-      fa: "نوشیدنی‌های الکلی مذکرند، ولی *Bier* استثناست: *das Bier*."
+      en: "Alcoholic drinks are [[maskulin]], but *Bier* is the exception: *das Bier*."
+      fa: "نوشیدنی‌های الکلی [[maskulin]] هستند، ولی *Bier* استثناست: *das Bier*."
       de: "Alkoholische Getränke sind maskulin. *Bier* ist die Ausnahme: *das Bier*."
 
 questions:
@@ -127,8 +130,8 @@ questions:
     options: [Der, Die, Das]
     answer: Die
     explanation:
-      en: "Nouns in *-ung* are feminine: *die Wohnung*."
-      fa: "اسم‌هایی که به *-ung* ختم می‌شوند مؤنث‌اند: *die Wohnung*."
+      en: "Nouns in *-ung* are [[feminin]]: *die Wohnung*."
+      fa: "اسم‌هایی که به *-ung* تمام می‌شوند [[feminin]] هستند: *die Wohnung*."
       de: "Nomen auf *-ung* sind feminin: *die Wohnung*."
   - id: gap-2
     type: gap-fill
@@ -136,8 +139,8 @@ questions:
     options: [Der, Die, Das]
     answer: Der
     explanation:
-      en: "Seasons are masculine: *der Sommer*."
-      fa: "نام فصل‌ها مذکر است: *der Sommer*."
+      en: "Seasons are [[maskulin]]: *der Sommer*."
+      fa: "اسم فصل‌ها [[maskulin]] است: *der Sommer*."
       de: "Jahreszeiten sind maskulin: *der Sommer*."
   - id: gap-3
     type: gap-fill
@@ -145,8 +148,8 @@ questions:
     options: [Der, Die, Das]
     answer: Das
     explanation:
-      en: "Most nouns that begin with *Ge-* are neuter: *das Gebäude*."
-      fa: "بیشتر اسم‌هایی که با *Ge-* آغاز می‌شوند خنثی‌اند: *das Gebäude*."
+      en: "Most nouns that begin with *Ge-* are [[neutral]]: *das Gebäude*."
+      fa: "بیشتر اسم‌هایی که با *Ge-* شروع می‌شوند [[neutral]] هستند: *das Gebäude*."
       de: "Die meisten Nomen mit *Ge-* sind neutral: *das Gebäude*."
   - id: gap-4
     type: gap-fill
@@ -154,8 +157,8 @@ questions:
     options: [Der, Die, Das]
     answer: Die
     explanation:
-      en: "Nouns in *-heit* are feminine: *die Freiheit*."
-      fa: "اسم‌هایی که به *-heit* ختم می‌شوند مؤنث‌اند: *die Freiheit*."
+      en: "Nouns in *-heit* are [[feminin]]: *die Freiheit*."
+      fa: "اسم‌هایی که به *-heit* تمام می‌شوند [[feminin]] هستند: *die Freiheit*."
       de: "Nomen auf *-heit* sind feminin: *die Freiheit*."
   - id: gap-5
     type: gap-fill
@@ -163,8 +166,8 @@ questions:
     options: [Der, Die, Das]
     answer: Das
     explanation:
-      en: "Many nouns in *-o* are neuter: *das Büro*."
-      fa: "بسیاری از اسم‌هایی که به *-o* ختم می‌شوند خنثی‌اند: *das Büro*."
+      en: "Many nouns in *-o* are [[neutral]]: *das Büro*."
+      fa: "خیلی از اسم‌هایی که به *-o* تمام می‌شوند [[neutral]] هستند: *das Büro*."
       de: "Viele Nomen auf *-o* sind neutral: *das Büro*."
   - id: gap-6
     type: gap-fill
@@ -172,8 +175,8 @@ questions:
     options: [Der, Die, Das]
     answer: Der
     explanation:
-      en: "Alcoholic drinks are masculine: *der Wein*."
-      fa: "نوشیدنی‌های الکلی مذکرند: *der Wein*."
+      en: "Alcoholic drinks are [[maskulin]]: *der Wein*."
+      fa: "نوشیدنی‌های الکلی [[maskulin]] هستند: *der Wein*."
       de: "Alkoholische Getränke sind maskulin: *der Wein*."
   - id: gap-7
     type: gap-fill
@@ -181,8 +184,8 @@ questions:
     options: [Der, Die, Das]
     answer: Die
     explanation:
-      en: "Nouns in *-ion* are feminine: *die Information*."
-      fa: "اسم‌هایی که به *-ion* ختم می‌شوند مؤنث‌اند: *die Information*."
+      en: "Nouns in *-ion* are [[feminin]]: *die Information*."
+      fa: "اسم‌هایی که به *-ion* تمام می‌شوند [[feminin]] هستند: *die Information*."
       de: "Nomen auf *-ion* sind feminin: *die Information*."
   - id: choice-1
     type: multiple-choice
@@ -190,8 +193,8 @@ questions:
     options: [Zeitung, Tischchen, Dienstag]
     answer: Zeitung
     explanation:
-      en: "*-ung* is feminine: *die Zeitung*. *Das Tischchen* is neuter (*-chen*) and *der Dienstag* masculine (a day)."
-      fa: "*-ung* مؤنث است: *die Zeitung*. *das Tischchen* خنثی است (*-chen*) و *der Dienstag* مذکر (نام روز)."
+      en: "Nouns in *-ung* are [[feminin]]: *die Zeitung*. *das Tischchen* is [[neutral]] (*-chen*) and *der Dienstag* is [[maskulin]] (a day)."
+      fa: "اسم‌هایی که به *-ung* تمام می‌شوند [[feminin]] هستند: *die Zeitung*. *das Tischchen* [[neutral]] است (*-chen*) و *der Dienstag* [[maskulin]] (اسم روز)."
       de: "*-ung* ist feminin: *die Zeitung*. *Das Tischchen* ist neutral (*-chen*), *der Dienstag* ist maskulin (ein Tag)."
   - id: choice-2
     type: multiple-choice
@@ -199,8 +202,8 @@ questions:
     options: [Brötchen, Freundin, Schnee]
     answer: Brötchen
     explanation:
-      en: "*-chen* is always neuter: *das Brötchen*. *Die Freundin* is feminine (*-in*) and *der Schnee* masculine (weather)."
-      fa: "*-chen* همیشه خنثی است: *das Brötchen*. *die Freundin* مؤنث است (*-in*) و *der Schnee* مذکر (هوا)."
+      en: "Nouns in *-chen* are always [[neutral]]: *das Brötchen*. *die Freundin* is [[feminin]] (*-in*) and *der Schnee* is [[maskulin]] (weather)."
+      fa: "اسم‌هایی که به *-chen* تمام می‌شوند همیشه [[neutral]] هستند: *das Brötchen*. *die Freundin* [[feminin]] است (*-in*) و *der Schnee* [[maskulin]] (هوا)."
       de: "*-chen* ist immer neutral: *das Brötchen*. *Die Freundin* ist feminin (*-in*), *der Schnee* ist maskulin (Wetter)."
   - id: choice-3
     type: multiple-choice
@@ -208,72 +211,72 @@ questions:
     options: [Name, Lampe, Straße]
     answer: Name
     explanation:
-      en: "Most nouns in *-e* are feminine (*die Lampe*, *die Straße*), but *Name* is an exception: *der Name*."
-      fa: "بیشتر اسم‌هایی که به *-e* ختم می‌شوند مؤنث‌اند (*die Lampe*، *die Straße*)، ولی *Name* استثناست: *der Name*."
+      en: "Most nouns in *-e* are [[feminin]] (*die Lampe*, *die Straße*), but *Name* is an exception: *der Name*."
+      fa: "بیشتر اسم‌هایی که به *-e* تمام می‌شوند [[feminin]] هستند (*die Lampe*، *die Straße*)، ولی *Name* استثناست: *der Name*."
       de: "Die meisten Nomen auf *-e* sind feminin (*die Lampe*, *die Straße*). *Name* ist eine Ausnahme: *der Name*."
   - id: true-1
     type: true-false
     prompt: Das Bier ist sehr kalt.
     answer: true
     explanation:
-      en: "*Bier* is the exception among alcoholic drinks: *das Bier*. The sentence is correct."
-      fa: "*Bier* در میان نوشیدنی‌های الکلی استثناست: *das Bier*. جمله درست است."
+      en: "Alcoholic drinks are [[maskulin]], but *Bier* is [[neutral]]: *das Bier*. The sentence is correct."
+      fa: "نوشیدنی‌های الکلی [[maskulin]] هستند، ولی *Bier* [[neutral]] است: *das Bier*. جمله درست است."
       de: "*Bier* ist die Ausnahme: *das Bier*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Die Käse ist aus Frankreich.
     answer: false
     explanation:
-      en: "*Käse* is an exception to the *-e* rule: *der Käse*."
-      fa: "*Käse* از قاعدهٔ *-e* پیروی نمی‌کند: *der Käse*."
+      en: "*Käse* ends in *-e*, but it is [[maskulin]]: *der Käse*."
+      fa: "*Käse* به *-e* تمام می‌شود، ولی [[maskulin]] است: *der Käse*."
       de: "*Käse* ist eine Ausnahme: *der Käse*."
   - id: true-3
     type: true-false
     prompt: Der Herbst ist meine Lieblingsjahreszeit.
     answer: true
     explanation:
-      en: "Seasons are masculine: *der Herbst*. The sentence is correct."
-      fa: "نام فصل‌ها مذکر است: *der Herbst*. جمله درست است."
+      en: "Seasons are [[maskulin]]: *der Herbst*. The sentence is correct."
+      fa: "اسم فصل‌ها [[maskulin]] است: *der Herbst*. جمله درست است."
       de: "Jahreszeiten sind maskulin: *der Herbst*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: ___ (der / die / das) Rechnung kommt morgen.
     answers: [Die]
     explanation:
-      en: "Nouns in *-ung* are feminine: *die Rechnung*."
-      fa: "اسم‌هایی که به *-ung* ختم می‌شوند مؤنث‌اند: *die Rechnung*."
+      en: "Nouns in *-ung* are [[feminin]]: *die Rechnung*."
+      fa: "اسم‌هایی که به *-ung* تمام می‌شوند [[feminin]] هستند: *die Rechnung*."
       de: "Nomen auf *-ung* sind feminin: *die Rechnung*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: ___ (der / die / das) Gemüse ist frisch.
     answers: [Das]
     explanation:
-      en: "Most nouns that begin with *Ge-* are neuter: *das Gemüse*."
-      fa: "بیشتر اسم‌هایی که با *Ge-* آغاز می‌شوند خنثی‌اند: *das Gemüse*."
+      en: "Most nouns that begin with *Ge-* are [[neutral]]: *das Gemüse*."
+      fa: "بیشتر اسم‌هایی که با *Ge-* شروع می‌شوند [[neutral]] هستند: *das Gemüse*."
       de: "Die meisten Nomen mit *Ge-* sind neutral: *das Gemüse*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: ___ (der / die / das) Mai ist schön.
     answers: [Der]
     explanation:
-      en: "Months are masculine: *der Mai*."
-      fa: "نام ماه‌ها مذکر است: *der Mai*."
+      en: "Months are [[maskulin]]: *der Mai*."
+      fa: "اسم ماه‌ها [[maskulin]] است: *der Mai*."
       de: "Monate sind maskulin: *der Mai*."
   - id: typed-1
     type: typed-answer
     prompt: "Mit Artikel: Lehrerin"
     answers: [die Lehrerin]
     explanation:
-      en: "Nouns in *-in* for a woman are feminine: *die Lehrerin*."
-      fa: "اسم‌هایی که با *-in* برای زن ساخته می‌شوند مؤنث‌اند: *die Lehrerin*."
+      en: "Nouns in *-in* for a woman are [[feminin]]: *die Lehrerin*."
+      fa: "اسم‌هایی برای زن‌ها که به *-in* تمام می‌شوند [[feminin]] هستند: *die Lehrerin*."
       de: "Nomen auf *-in* für Frauen sind feminin: *die Lehrerin*."
   - id: error-1
     type: find-error
     prompt: Das Möglichkeit ist gut.
     answer: Das
     explanation:
-      en: "Nouns in *-keit* are feminine: *Die Möglichkeit ist gut.*"
-      fa: "اسم‌هایی که به *-keit* ختم می‌شوند مؤنث‌اند: *Die Möglichkeit ist gut.*"
+      en: "Nouns in *-keit* are [[feminin]]: *Die Möglichkeit ist gut.*"
+      fa: "اسم‌هایی که به *-keit* تمام می‌شوند [[feminin]] هستند: *Die Möglichkeit ist gut.*"
       de: "Nomen auf *-keit* sind feminin: *Die Möglichkeit ist gut.*"
   - id: match-1
     type: matching
@@ -282,8 +285,8 @@ questions:
       - [Konto, das]
       - [Regen, der]
     explanation:
-      en: "*-ung* is feminine (*die Wohnung*), many nouns in *-o* are neuter (*das Konto*), and weather words are masculine (*der Regen*)."
-      fa: "*-ung* مؤنث است (*die Wohnung*)، بسیاری از اسم‌های مختوم به *-o* خنثی‌اند (*das Konto*) و واژه‌های مربوط به هوا مذکرند (*der Regen*)."
+      en: "Nouns in *-ung* are [[feminin]] (*die Wohnung*), many nouns in *-o* are [[neutral]] (*das Konto*), and weather words are [[maskulin]] (*der Regen*)."
+      fa: "اسم‌هایی که به *-ung* تمام می‌شوند [[feminin]] هستند (*die Wohnung*)، خیلی از اسم‌هایی که به *-o* تمام می‌شوند [[neutral]] هستند (*das Konto*) و کلمه‌های مربوط به هوا [[maskulin]] هستند (*der Regen*)."
       de: "*-ung* ist feminin (*die Wohnung*), viele Nomen auf *-o* sind neutral (*das Konto*), Wetter ist maskulin (*der Regen*)."
   - id: match-2
     type: matching
@@ -292,8 +295,8 @@ questions:
       - [Station, die]
       - [Januar, der]
     explanation:
-      en: "*-chen* is neuter (*das Brötchen*), *-ion* feminine (*die Station*), and months masculine (*der Januar*)."
-      fa: "*-chen* خنثی است (*das Brötchen*)، *-ion* مؤنث (*die Station*) و نام ماه‌ها مذکر (*der Januar*)."
+      en: "Nouns in *-chen* are [[neutral]] (*das Brötchen*), nouns in *-ion* [[feminin]] (*die Station*), and months [[maskulin]] (*der Januar*)."
+      fa: "اسم‌هایی که به *-chen* تمام می‌شوند [[neutral]] هستند (*das Brötchen*)، اسم‌هایی که به *-ion* تمام می‌شوند [[feminin]] (*die Station*) و اسم ماه‌ها [[maskulin]] (*der Januar*)."
       de: "*-chen* ist neutral (*das Brötchen*), *-ion* ist feminin (*die Station*), Monate sind maskulin (*der Januar*)."
 
 review:

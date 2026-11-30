@@ -14,20 +14,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Kein* negates a noun that would have *ein* or no article: *Das ist ein
-      Tisch. – Das ist kein Tisch.* *Er ist Lehrer. – Er ist kein Lehrer.* It
-      has the endings of *ein*: *kein* for masculine and neuter nouns, *keine*
-      for feminine ones. Unlike *ein*, it has a plural: *keine Äpfel*. The
-      verb stays as it is; *kein* alone makes the sentence negative.
+    rule: |
+      English can make a sentence negative with "no" before a noun, as in "there is no milk". German does this with *kein*: *Im Kühlschrank ist keine Milch.* *Kein* is the [[negativartikel]], and the verb stays as it is.
+    points:
+      - |
+        *Kein* takes the place of *ein*: *Das ist ein Tisch. – Das ist kein Tisch.* A noun with no [[artikel]] gets *kein* in front of it: *Er ist Lehrer. – Er ist kein Lehrer.*
+      - |
+        *Kein* has the forms of *ein*: *kein* for [[maskulin]] and [[neutral]] nouns, and *keine* for [[feminin]] ones: *kein Tisch*, *keine Lampe*.
+      - |
+        Unlike *ein*, *kein* has a [[plural]], and it is always *keine*: *keine Äpfel*.
   fa:
-    rule: >
-      *kein* اسمی را منفی می‌کند که با *ein* یا بدون حرف تعریف می‌آید: *Das
-      ist ein Tisch. – Das ist kein Tisch.* و *Er ist Lehrer. – Er ist kein
-      Lehrer.* پایانه‌های آن مانند *ein* است: *kein* برای اسم‌های مذکر و خنثی
-      و *keine* برای اسم‌های مؤنث. ولی برخلاف *ein*، شکل جمع هم دارد: *keine
-      Äpfel*. در فارسی فعل را منفی می‌کنیم: «او معلم نیست». در آلمانی فعل
-      مثبت می‌ماند و *kein* پیش از اسم، جمله را منفی می‌کند.
+    rule: |
+      *kein* یک [[negativartikel]] است و اسم را منفی می‌کند: *Er ist kein Lehrer.* (او معلم نیست). در فارسی فعل منفی می‌شود: «نیست». در زبان آلمانی فعل *ist* مثبت می‌ماند و فقط *kein* جمله را منفی می‌کند.
+    points:
+      - |
+        *kein* جای *ein* را می‌گیرد: *Das ist ein Tisch. – Das ist kein Tisch.* اسمی هم که [[artikel]] ندارد، *kein* می‌گیرد: *Er ist Lehrer. – Er ist kein Lehrer.*
+      - |
+        *kein* همان شکل‌های *ein* را دارد: *kein* برای اسم [[maskulin]] و [[neutral]]، و *keine* برای اسم [[feminin]]: *kein Tisch*، *keine Lampe*.
+      - |
+        برخلاف *ein*، *kein* شکل [[plural]] هم دارد و آن همیشه *keine* است: *keine Äpfel*.
   de:
     rule: >
       *Kein* verneint ein Nomen mit *ein* oder ohne Artikel: *Das ist ein
@@ -78,20 +83,20 @@ mistakes:
   - wrong: Das ist nicht ein Tisch.
     right: Das ist kein Tisch.
     why:
-      en: "*Nicht* and *ein* together become *kein*."
-      fa: "*nicht* و *ein* با هم *kein* می‌شوند."
+      en: "Before a noun, *nicht* and *ein* together become *kein*: *kein Tisch*."
+      fa: "پیش از اسم، *nicht* و *ein* با هم می‌شوند *kein*: *kein Tisch*."
       de: "*Nicht* und *ein* zusammen sind *kein*."
   - wrong: Das ist kein Lampe.
     right: Das ist keine Lampe.
     why:
-      en: "*Lampe* is feminine, so *keine*, as in *eine Lampe*."
-      fa: "*Lampe* اسم مؤنث است، پس *keine* می‌آید، مانند *eine Lampe*."
+      en: "*Lampe* is [[feminin]], so it takes *keine*, as in *eine Lampe*."
+      fa: "*Lampe* [[feminin]] است، پس *keine* می‌گیرد، مثل *eine Lampe*."
       de: "*Lampe* ist feminin. Darum *keine*, wie bei *eine Lampe*."
   - wrong: Das sind kein Äpfel.
     right: Das sind keine Äpfel.
     why:
-      en: "In the plural it is always *keine*."
-      fa: "در جمع همیشه *keine* می‌آید."
+      en: "In the [[plural]] it is always *keine*."
+      fa: "در [[plural]] همیشه *keine* می‌آید."
       de: "Im Plural heißt es immer *keine*."
 
 questions:
@@ -101,8 +106,8 @@ questions:
     options: [kein, keine]
     answer: keine
     explanation:
-      en: "*Lampe* is feminine: *keine Lampe*."
-      fa: "*Lampe* اسم مؤنث است: *keine Lampe*."
+      en: "*Lampe* is [[feminin]]: *keine Lampe*."
+      fa: "*Lampe* [[feminin]] است: *keine Lampe*."
       de: "*Lampe* ist feminin: *keine Lampe*."
   - id: gap-2
     type: gap-fill
@@ -110,8 +115,8 @@ questions:
     options: [kein, keine]
     answer: kein
     explanation:
-      en: "*Stuhl* is masculine: *kein Stuhl*."
-      fa: "*Stuhl* اسم مذکر است: *kein Stuhl*."
+      en: "*Stuhl* is [[maskulin]]: *kein Stuhl*."
+      fa: "*Stuhl* [[maskulin]] است: *kein Stuhl*."
       de: "*Stuhl* ist maskulin: *kein Stuhl*."
   - id: gap-3
     type: gap-fill
@@ -119,8 +124,8 @@ questions:
     options: [kein, keine]
     answer: kein
     explanation:
-      en: "*Fahrrad* is neuter: *kein Fahrrad*."
-      fa: "*Fahrrad* اسم خنثی است: *kein Fahrrad*."
+      en: "*Fahrrad* is [[neutral]]: *kein Fahrrad*."
+      fa: "*Fahrrad* [[neutral]] است: *kein Fahrrad*."
       de: "*Fahrrad* ist neutral: *kein Fahrrad*."
   - id: gap-4
     type: gap-fill
@@ -128,8 +133,8 @@ questions:
     options: [kein, keine]
     answer: keine
     explanation:
-      en: "*Äpfel* is a plural: *keine Äpfel*."
-      fa: "*Äpfel* جمع است: *keine Äpfel*."
+      en: "*Äpfel* is a [[plural]]: *keine Äpfel*."
+      fa: "*Äpfel* [[plural]] است: *keine Äpfel*."
       de: "*Äpfel* ist Plural: *keine Äpfel*."
   - id: gap-5
     type: gap-fill
@@ -137,8 +142,8 @@ questions:
     options: [kein, keine]
     answer: keine
     explanation:
-      en: "*Milch* is feminine: *keine Milch*."
-      fa: "*Milch* اسم مؤنث است: *keine Milch*."
+      en: "*Milch* is [[feminin]]: *keine Milch*."
+      fa: "*Milch* [[feminin]] است: *keine Milch*."
       de: "*Milch* ist feminin: *keine Milch*."
   - id: gap-6
     type: gap-fill
@@ -146,8 +151,8 @@ questions:
     options: [kein, keine]
     answer: kein
     explanation:
-      en: "*Lehrer* is masculine: *kein Lehrer*."
-      fa: "*Lehrer* اسم مذکر است: *kein Lehrer*."
+      en: "*Lehrer* is [[maskulin]]: *kein Lehrer*."
+      fa: "*Lehrer* [[maskulin]] است: *kein Lehrer*."
       de: "*Lehrer* ist maskulin: *kein Lehrer*."
   - id: choice-1
     type: multiple-choice
@@ -155,8 +160,8 @@ questions:
     options: [Das ist kein Hund., Das ist keine Hund., Das ist keinen Hund.]
     answer: Das ist kein Hund.
     explanation:
-      en: "*Hund* is masculine: *kein Hund*."
-      fa: "*Hund* اسم مذکر است: *kein Hund*."
+      en: "*Hund* is [[maskulin]]: *kein Hund*."
+      fa: "*Hund* [[maskulin]] است: *kein Hund*."
       de: "*Hund* ist maskulin: *kein Hund*."
   - id: choice-2
     type: multiple-choice
@@ -165,87 +170,87 @@ questions:
     answer: Das ist keine Tasse.
     explanation:
       en: "*Eine* becomes *keine*: *Das ist keine Tasse.*"
-      fa: "*eine* به *keine* تبدیل می‌شود: *Das ist keine Tasse.*"
+      fa: "*eine* می‌شود *keine*: *Das ist keine Tasse.*"
       de: "Aus *eine* wird *keine*: *Das ist keine Tasse.*"
   - id: true-1
     type: true-false
     prompt: Das ist kein Problem.
     answer: true
     explanation:
-      en: "*Problem* is neuter: *kein Problem*. The sentence is correct."
-      fa: "*Problem* اسم خنثی است: *kein Problem*. جمله درست است."
+      en: "*Problem* is [[neutral]]: *kein Problem*. The sentence is correct."
+      fa: "*Problem* [[neutral]] است: *kein Problem*. جمله درست است."
       de: "*Problem* ist neutral: *kein Problem*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Das sind kein Bananen.
     answer: false
     explanation:
-      en: "In the plural it is *keine*: *Das sind keine Bananen.*"
-      fa: "در جمع *keine* می‌آید: *Das sind keine Bananen.*"
+      en: "In the [[plural]] it is *keine*: *Das sind keine Bananen.*"
+      fa: "در [[plural]] *keine* می‌آید: *Das sind keine Bananen.*"
       de: "Im Plural heißt es *keine*: *Das sind keine Bananen.*"
   - id: true-3
     type: true-false
     prompt: Heute ist keine Schule.
     answer: true
     explanation:
-      en: "*Schule* is feminine: *keine Schule*. The sentence is correct."
-      fa: "*Schule* اسم مؤنث است: *keine Schule*. جمله درست است."
+      en: "*Schule* is [[feminin]]: *keine Schule*. The sentence is correct."
+      fa: "*Schule* [[feminin]] است: *keine Schule*. جمله درست است."
       de: "*Schule* ist feminin: *keine Schule*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Sie ist kein Ärztin.
     answer: false
     explanation:
-      en: "*Ärztin* is feminine (*-in*): *Sie ist keine Ärztin.*"
-      fa: "*Ärztin* اسم مؤنث است (*-in*): *Sie ist keine Ärztin.*"
+      en: "*Ärztin* is [[feminin]] (*-in*): *Sie ist keine Ärztin.*"
+      fa: "*Ärztin* [[feminin]] است (*-in*): *Sie ist keine Ärztin.*"
       de: "*Ärztin* ist feminin (*-in*): *Sie ist keine Ärztin.*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Das ist ___ (kein) Brille.
     answers: [keine]
     explanation:
-      en: "*Brille* is feminine: *keine Brille*."
-      fa: "*Brille* اسم مؤنث است: *keine Brille*."
+      en: "*Brille* is [[feminin]]: *keine Brille*."
+      fa: "*Brille* [[feminin]] است: *keine Brille*."
       de: "*Brille* ist feminin: *keine Brille*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Hier ist ___ (kein) Supermarkt.
     answers: [kein]
     explanation:
-      en: "*Supermarkt* is masculine: *kein Supermarkt*."
-      fa: "*Supermarkt* اسم مذکر است: *kein Supermarkt*."
+      en: "*Supermarkt* is [[maskulin]]: *kein Supermarkt*."
+      fa: "*Supermarkt* [[maskulin]] است: *kein Supermarkt*."
       de: "*Supermarkt* ist maskulin: *kein Supermarkt*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Das sind ___ (kein) Tomaten.
     answers: [keine]
     explanation:
-      en: "*Tomaten* is a plural: *keine Tomaten*."
-      fa: "*Tomaten* جمع است: *keine Tomaten*."
+      en: "*Tomaten* is a [[plural]]: *keine Tomaten*."
+      fa: "*Tomaten* [[plural]] است: *keine Tomaten*."
       de: "*Tomaten* ist Plural: *keine Tomaten*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Er ist Arzt. – Nein, er ist ___ (kein) Arzt.
     answers: [kein]
     explanation:
-      en: "*Arzt* is masculine: *kein Arzt*. A job without an article is negated with *kein*."
-      fa: "*Arzt* اسم مذکر است: *kein Arzt*. شغلی که بدون حرف تعریف می‌آید با *kein* منفی می‌شود."
+      en: "*Arzt* is [[maskulin]]: *kein Arzt*. A job without an [[artikel]] is negated with *kein*."
+      fa: "*Arzt* [[maskulin]] است: *kein Arzt*. شغلی که بدون [[artikel]] می‌آید هم با *kein* منفی می‌شود."
       de: "*Arzt* ist maskulin: *kein Arzt*. Ein Beruf ohne Artikel wird mit *kein* verneint."
   - id: error-1
     type: find-error
     prompt: Das ist keine Computer.
     answer: keine
     explanation:
-      en: "*Computer* is masculine: *Das ist kein Computer.*"
-      fa: "*Computer* اسم مذکر است: *Das ist kein Computer.*"
+      en: "*Computer* is [[maskulin]]: *Das ist kein Computer.*"
+      fa: "*Computer* [[maskulin]] است: *Das ist kein Computer.*"
       de: "*Computer* ist maskulin: *Das ist kein Computer.*"
   - id: error-2
     type: find-error
     prompt: Hier sind kein Stühle.
     answer: kein
     explanation:
-      en: "*Stühle* is a plural: *Hier sind keine Stühle.*"
-      fa: "*Stühle* جمع است: *Hier sind keine Stühle.*"
+      en: "*Stühle* is a [[plural]]: *Hier sind keine Stühle.*"
+      fa: "*Stühle* [[plural]] است: *Hier sind keine Stühle.*"
       de: "*Stühle* ist Plural: *Hier sind keine Stühle.*"
 
 review:

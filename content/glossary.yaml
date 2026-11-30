@@ -470,6 +470,39 @@
       *der Tisch* (میز). جنس به خود کلمه مربوط است، نه به آن چیز؛ برای همین
       هر اسم را با *der*، *die* یا *das* یاد بگیرید. اسم‌های فارسی جنس ندارند.
 
+- id: feminin
+  name:
+    en: feminine
+    fa: "*feminin*"
+  equivalent:
+    fa: مؤنث
+  explanation:
+    en: >-
+      One of the three genders of German nouns: the nouns that take *die*,
+      such as *die Lampe* (the lamp). The gender belongs to the word, not to
+      the thing. In the plural every noun takes *die*, so there *die* says
+      nothing about the gender.
+    fa: >-
+      یکی از سه جنس اسم در زبان آلمانی: اسم‌هایی که *die* می‌گیرند، مثل
+      *die Lampe* (چراغ). جنس به خود کلمه مربوط است، نه به آن چیز. در جمع
+      همهٔ اسم‌ها *die* می‌گیرند، پس *die* در جمع چیزی دربارهٔ جنس نمی‌گوید.
+
+- id: neutral
+  name:
+    en: neuter
+    fa: "*neutral*"
+  equivalent:
+    fa: خنثی
+  explanation:
+    en: >-
+      One of the three genders of German nouns: the nouns that take *das*,
+      such as *das Buch* (the book). The gender belongs to the word, not to
+      the thing: *das Mädchen* (the girl) is neuter too.
+    fa: >-
+      یکی از سه جنس اسم در زبان آلمانی: اسم‌هایی که *das* می‌گیرند، مثل
+      *das Buch* (کتاب). جنس به خود کلمه مربوط است، نه به آن چیز: *das
+      Mädchen* (دختر) هم *das* می‌گیرد.
+
 - id: fragewort
   name:
     en: question word
@@ -518,6 +551,132 @@
       *Darauf, dass der Bus kommt.* (منتظر این‌که اتوبوس بیاید). برای سؤال
       دربارهٔ آدم، حرف اضافه را با *wen* یا *wem* می‌گویید: *Auf wen wartest
       du?* (منتظر چه کسی هستی؟)
+
+# --- Nouns and articles -------------------------------------------------------
+
+- id: genus
+  name:
+    en: gender
+    fa: "*Genus*"
+  equivalent:
+    fa: جنس دستوری
+  explanation:
+    en: >-
+      Every German noun belongs to one of three groups: masculine, feminine
+      or neuter. The word before the noun shows which: *der Tisch* (the
+      table), *die Lampe* (the lamp), *das Buch* (the book). English shows
+      gender only in "he", "she" and "it".
+    fa: >-
+      در زبان آلمانی هر اسم یکی از سه جنس را دارد: *maskulin* (مذکر)،
+      *feminin* (مؤنث) یا *neutral* (خنثی). کلمهٔ *der*، *die* یا *das* پیش
+      از اسم جنس آن را نشان می‌دهد: *der Tisch* (میز)، *die Lampe* (چراغ)،
+      *das Buch* (کتاب). اسم‌های فارسی جنس ندارند.
+
+- id: artikel
+  name:
+    en: article
+    fa: "*Artikel*"
+  equivalent:
+    fa: حرف تعریف
+  explanation:
+    en: >-
+      The short word before a noun: *der*, *die* and *das* (the), or *ein*
+      and *eine* (a). In German it also shows whether the noun is masculine,
+      feminine or neuter: *der Tisch*, *die Lampe*, *das Buch*.
+    fa: >-
+      کلمهٔ کوتاهی که پیش از اسم می‌آید: *der*، *die* و *das*، یا *ein* و
+      *eine* (یک). این کلمه نشان می‌دهد اسم *maskulin* (مذکر)، *feminin*
+      (مؤنث) یا *neutral* (خنثی) است: *der Tisch*، *die Lampe*، *das Buch*.
+      فارسی کلمه‌ای مثل *der* ندارد؛ نزدیک‌ترین چیز به *ein* «یک» یا «ـی»
+      است.
+
+- id: bestimmter-artikel
+  name:
+    en: definite article
+    fa: "*bestimmter Artikel*"
+  equivalent:
+    fa: حرف تعریف معین
+  explanation:
+    en: >-
+      *Der*, *die* or *das* before a noun, like English "the": *der Tisch*
+      (the table). It names something the listener already knows.
+    fa: >-
+      کلمهٔ *der*، *die* یا *das* پیش از اسم: *der Tisch* (میز). با آن از
+      چیزی حرف می‌زنید که شنونده آن را می‌شناسد. فارسی برای این کلمه‌ای
+      ندارد: «میز» به‌تنهایی همین معنا را می‌دهد.
+
+- id: unbestimmter-artikel
+  name:
+    en: indefinite article
+    fa: "*unbestimmter Artikel*"
+  equivalent:
+    fa: حرف تعریف نامعین
+  explanation:
+    en: >-
+      *Ein* or *eine* before a noun, like English "a": *ein Tisch* (a table).
+      It names something new, or one of many. It has no plural.
+    fa: >-
+      کلمهٔ *ein* یا *eine* پیش از اسم: *ein Tisch* (یک میز). با آن از چیزی
+      تازه یا یکی از چند چیز حرف می‌زنید، مثل «یک» یا «ـی» در فارسی: «یک
+      میز»، «میزی». این کلمه شکل جمع ندارد.
+
+- id: nullartikel
+  name:
+    en: "*Nullartikel*"
+    fa: "*Nullartikel*"
+  explanation:
+    en: >-
+      No article before a noun: *Ich trinke Kaffee.* (I drink coffee).
+      English often does the same, with coffee in general or with a plural
+      such as "apples". But for a job German has no article where English
+      says "a": *Er ist Koch.* (He is a cook)
+    fa: >-
+      یعنی اسم هیچ *Artikel* (حرف تعریف) پیش از خود ندارد: *Ich trinke
+      Kaffee.* (قهوه می‌نوشم). در فارسی هم «قهوه» همین‌طور تنها می‌آید.
+
+- id: negativartikel
+  name:
+    en: "*Negativartikel*"
+    fa: "*Negativartikel*"
+  equivalent:
+    fa: حرف تعریف منفی
+  explanation:
+    en: >-
+      *Kein* or *keine* before a noun, like English "no": *Ich habe kein
+      Auto.* (I have no car). It takes the place of *ein*, or stands where
+      the noun has no article.
+    fa: >-
+      کلمهٔ *kein* یا *keine* پیش از اسم، که اسم را منفی می‌کند: *Ich habe
+      kein Auto.* (ماشین ندارم). جای *ein* را می‌گیرد، یا جایی می‌آید که اسم
+      *Artikel* (حرف تعریف) ندارد. در فارسی به‌جای آن فعل منفی می‌شود:
+      «ندارم».
+
+- id: singular
+  name:
+    en: singular
+    fa: مفرد
+  explanation:
+    en: >-
+      The form of a noun for one: *der Tisch* (the table). It is the form the
+      dictionary gives first.
+    fa: >-
+      شکل اسم برای یکی: *der Tisch* (میز). دیکشنری اول همین شکل را می‌آورد.
+
+- id: plural
+  name:
+    en: plural
+    fa: جمع
+  explanation:
+    en: >-
+      The form of a noun for more than one: *die Tische* (the tables). German
+      has several endings for it, not one "-s" as in English, and some nouns
+      also take two dots on a letter: *der Apfel*, *die Äpfel* (the apples).
+      In the plural every noun takes *die*.
+    fa: >-
+      شکل اسم برای بیش از یکی: *die Tische* (میزها). فارسی برای جمع بیشتر
+      «ها» دارد، ولی زبان آلمانی چند پایانهٔ جمع دارد و گاهی دو نقطه هم روی
+      یک حرف می‌آید: *der Apfel*، *die Äpfel* (سیب، سیب‌ها). در جمع همهٔ
+      اسم‌ها *die* می‌گیرند.
 
 # --- Sentences ----------------------------------------------------------------
 
@@ -605,6 +764,20 @@
     fa: >-
       حرف‌های *a*، *e*، *i*، *o*، *u* و *ä*، *ö*، *ü*، و صداهایی که نشان
       می‌دهند.
+
+- id: umlaut
+  name:
+    en: umlaut
+    fa: "*Umlaut*"
+  explanation:
+    en: >-
+      The two dots on *ä*, *ö* and *ü*, which change the sound of the
+      letter. Many nouns take one in the plural: *der Apfel*, *die Äpfel*
+      (the apples).
+    fa: >-
+      دو نقطه روی *ä*، *ö* و *ü*، که صدای حرف را عوض می‌کند. بسیاری از
+      اسم‌ها در جمع این دو نقطه را می‌گیرند: *der Apfel*، *die Äpfel* (سیب،
+      سیب‌ها).
 
 - id: konsonant
   name:
