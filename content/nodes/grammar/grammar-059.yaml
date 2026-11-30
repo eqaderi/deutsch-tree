@@ -30,7 +30,7 @@ explanations:
       در زبان آلمانی هر [[nomen]] یک [[genus]] دارد: [[maskulin]]، [[feminin]] یا [[neutral]]. [[bestimmter-artikel]] این [[genus]] را نشان می‌دهد: *der*، *die* یا *das*. اسم‌های فارسی جنس ندارند و کلمه‌ای مثل *der* هم پیش از آن‌ها نمی‌آید.
     points:
       - |
-        *der* با اسم [[maskulin]] می‌آید، *die* با اسم [[feminin]] و *das* با اسم [[neutral]]: *der Tisch* (میز)، *die Lampe* (چراغ)، *das Buch* (کتاب).
+        *der* با اسم [[maskulin]] می‌آید، *die* با اسم [[feminin]] و *das* با اسم [[neutral]]. مثال: *der Tisch* (میز)، *die Lampe* (چراغ)، *das Buch* (کتاب).
       - |
         [[genus]] به خود کلمه مربوط است، نه به معنای آن: *Tisch* (میز) [[maskulin]] است و *Mädchen* (دختر) [[neutral]]. برای همین هر اسم را همراه [[artikel]] آن یاد بگیرید.
       - |
@@ -87,13 +87,13 @@ mistakes:
     right: Der Tisch ist groß.
     why:
       en: "*Tisch* is [[maskulin]]: *der Tisch*. The word for a thing has a [[genus|gender]] too."
-      fa: "*Tisch* [[maskulin]] است: *der Tisch*. اسم یک چیز هم [[genus]] دارد."
+      fa: "*Tisch* اسم [[maskulin]] است: *der Tisch*. اسم یک چیز هم [[genus]] دارد."
       de: "*Tisch* ist maskulin: *der Tisch*. Auch Sachen haben ein Genus."
   - wrong: Der Mädchen ist zehn Jahre alt.
     right: Das Mädchen ist zehn Jahre alt.
     why:
       en: "*Mädchen* is [[neutral]]: *das Mädchen*. The [[genus|gender]] of the word does not follow whether the person is male or female."
-      fa: "*Mädchen* [[neutral]] است: *das Mädchen*. [[genus]] کلمه ربطی به زن یا مرد بودن آدم ندارد."
+      fa: "*Mädchen* اسم [[neutral]] است: *das Mädchen*. [[genus]] کلمه ربطی به زن یا مرد بودن آدم ندارد."
       de: "*Mädchen* ist neutral: *das Mädchen*. Das Genus ist nicht immer Mann oder Frau."
   - wrong: Der Lampen sind neu.
     right: Die Lampen sind neu.
@@ -116,7 +116,7 @@ questions:
     answer: Der
     explanation:
       en: "*Apfel* is [[maskulin]]: *der Apfel*."
-      fa: "*Apfel* [[maskulin]] است: *der Apfel*."
+      fa: "*Apfel* اسم [[maskulin]] است: *der Apfel*."
       de: "*Apfel* ist maskulin: *der Apfel*."
   - id: gap-2
     type: gap-fill
@@ -125,7 +125,7 @@ questions:
     answer: Die
     explanation:
       en: "*Sonne* is [[feminin]]: *die Sonne*."
-      fa: "*Sonne* [[feminin]] است: *die Sonne*."
+      fa: "*Sonne* اسم [[feminin]] است: *die Sonne*."
       de: "*Sonne* ist feminin: *die Sonne*."
   - id: gap-3
     type: gap-fill
@@ -134,7 +134,7 @@ questions:
     answer: Das
     explanation:
       en: "*Kind* is [[neutral]]: *das Kind*."
-      fa: "*Kind* [[neutral]] است: *das Kind*."
+      fa: "*Kind* اسم [[neutral]] است: *das Kind*."
       de: "*Kind* ist neutral: *das Kind*."
   - id: gap-4
     type: gap-fill
@@ -143,7 +143,7 @@ questions:
     answer: Das
     explanation:
       en: "*Mädchen* is [[neutral]], although a girl is female: *das Mädchen*."
-      fa: "*Mädchen* [[neutral]] است، با این‌که منظور یک دختر است: *das Mädchen*."
+      fa: "*Mädchen* اسم [[neutral]] است، با این‌که منظور یک دختر است: *das Mädchen*."
       de: "*Mädchen* ist neutral: *das Mädchen*."
   - id: gap-5
     type: gap-fill
@@ -152,7 +152,7 @@ questions:
     answer: die
     explanation:
       en: "*Tasche* is [[feminin]]: *die Tasche*."
-      fa: "*Tasche* [[feminin]] است: *die Tasche*."
+      fa: "*Tasche* اسم [[feminin]] است: *die Tasche*."
       de: "*Tasche* ist feminin: *die Tasche*."
   - id: gap-6
     type: gap-fill
@@ -170,7 +170,7 @@ questions:
     answer: Der
     explanation:
       en: "*Mann* is [[maskulin]]: *der Mann*."
-      fa: "*Mann* [[maskulin]] است: *der Mann*."
+      fa: "*Mann* اسم [[maskulin]] است: *der Mann*."
       de: "*Mann* ist maskulin: *der Mann*."
   - id: choice-1
     type: multiple-choice
@@ -179,7 +179,7 @@ questions:
     answer: Tisch
     explanation:
       en: "*der Tisch* is [[maskulin]], *die Lampe* is [[feminin]] and *das Buch* is [[neutral]]."
-      fa: "*der Tisch* [[maskulin]] است، *die Lampe* [[feminin]] و *das Buch* [[neutral]]."
+      fa: "*der Tisch* اسم [[maskulin]] است، *die Lampe* اسم [[feminin]] و *das Buch* اسم [[neutral]]."
       de: "*Der Tisch* ist maskulin. *Die Lampe* ist feminin, *das Buch* ist neutral."
   - id: choice-2
     type: multiple-choice
@@ -188,7 +188,7 @@ questions:
     answer: Mädchen
     explanation:
       en: "*das Mädchen* is [[neutral]], *die Frau* is [[feminin]] and *der Mann* is [[maskulin]]."
-      fa: "*das Mädchen* [[neutral]] است، *die Frau* [[feminin]] و *der Mann* [[maskulin]]."
+      fa: "*das Mädchen* اسم [[neutral]] است، *die Frau* اسم [[feminin]] و *der Mann* اسم [[maskulin]]."
       de: "*Das Mädchen* ist neutral. *Die Frau* ist feminin, *der Mann* ist maskulin."
   - id: true-1
     type: true-false
@@ -196,7 +196,7 @@ questions:
     answer: true
     explanation:
       en: "*Frau* is [[feminin]]: *die Frau*. The sentence is correct."
-      fa: "*Frau* [[feminin]] است: *die Frau*. جمله درست است."
+      fa: "*Frau* اسم [[feminin]] است: *die Frau*. جمله درست است."
       de: "*Frau* ist feminin: *die Frau*. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -204,7 +204,7 @@ questions:
     answer: false
     explanation:
       en: "*Auto* is [[neutral]]: *das Auto*."
-      fa: "*Auto* [[neutral]] است: *das Auto*."
+      fa: "*Auto* اسم [[neutral]] است: *das Auto*."
       de: "*Auto* ist neutral: *das Auto*."
   - id: true-3
     type: true-false
@@ -220,7 +220,7 @@ questions:
     answers: [Der]
     explanation:
       en: "*Stuhl* is [[maskulin]]: *der Stuhl*."
-      fa: "*Stuhl* [[maskulin]] است: *der Stuhl*."
+      fa: "*Stuhl* اسم [[maskulin]] است: *der Stuhl*."
       de: "*Stuhl* ist maskulin: *der Stuhl*."
   - id: typed-gap-2
     type: typed-gap-fill
@@ -228,7 +228,7 @@ questions:
     answers: [Das]
     explanation:
       en: "*Fenster* is [[neutral]]: *das Fenster*."
-      fa: "*Fenster* [[neutral]] است: *das Fenster*."
+      fa: "*Fenster* اسم [[neutral]] است: *das Fenster*."
       de: "*Fenster* ist neutral: *das Fenster*."
   - id: typed-gap-3
     type: typed-gap-fill
@@ -236,7 +236,7 @@ questions:
     answers: [die]
     explanation:
       en: "*Brille* is [[feminin]]: *die Brille*."
-      fa: "*Brille* [[feminin]] است: *die Brille*."
+      fa: "*Brille* اسم [[feminin]] است: *die Brille*."
       de: "*Brille* ist feminin: *die Brille*."
   - id: typed-1
     type: typed-answer
@@ -244,7 +244,7 @@ questions:
     answers: [das Haus]
     explanation:
       en: "*Haus* is [[neutral]]: *das Haus*."
-      fa: "*Haus* [[neutral]] است: *das Haus*."
+      fa: "*Haus* اسم [[neutral]] است: *das Haus*."
       de: "*Haus* ist neutral: *das Haus*."
   - id: typed-2
     type: typed-answer
@@ -252,7 +252,7 @@ questions:
     answers: [die Zeitung]
     explanation:
       en: "*Zeitung* is [[feminin]]: *die Zeitung*."
-      fa: "*Zeitung* [[feminin]] است: *die Zeitung*."
+      fa: "*Zeitung* اسم [[feminin]] است: *die Zeitung*."
       de: "*Zeitung* ist feminin: *die Zeitung*."
   - id: error-1
     type: find-error
@@ -260,7 +260,7 @@ questions:
     answer: Der
     explanation:
       en: "*Mädchen* is [[neutral]]: *Das Mädchen spielt im Garten.*"
-      fa: "*Mädchen* [[neutral]] است: *Das Mädchen spielt im Garten.*"
+      fa: "*Mädchen* اسم [[neutral]] است: *Das Mädchen spielt im Garten.*"
       de: "*Mädchen* ist neutral: *Das Mädchen spielt im Garten.*"
   - id: error-2
     type: find-error
@@ -268,7 +268,7 @@ questions:
     answer: Die
     explanation:
       en: "*Tisch* is [[maskulin]]: *Der Tisch ist sehr groß.*"
-      fa: "*Tisch* [[maskulin]] است: *Der Tisch ist sehr groß.*"
+      fa: "*Tisch* اسم [[maskulin]] است: *Der Tisch ist sehr groß.*"
       de: "*Tisch* ist maskulin: *Der Tisch ist sehr groß.*"
   - id: match-1
     type: matching
@@ -278,7 +278,7 @@ questions:
       - [Kind, das]
     explanation:
       en: "*der Mann* is [[maskulin]], *die Frau* [[feminin]] and *das Kind* [[neutral]]."
-      fa: "*der Mann* [[maskulin]] است، *die Frau* [[feminin]] و *das Kind* [[neutral]]."
+      fa: "*der Mann* اسم [[maskulin]] است، *die Frau* اسم [[feminin]] و *das Kind* اسم [[neutral]]."
       de: "*Der Mann* ist maskulin, *die Frau* ist feminin, *das Kind* ist neutral."
 
 review:

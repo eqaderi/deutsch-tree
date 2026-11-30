@@ -28,7 +28,7 @@ explanations:
       در فارسی بار اول می‌گوییم «یک سگ» یا «سگی»، و وقتی شنونده آن را شناخت، فقط «سگ». در زبان آلمانی هم همین‌طور است: اول [[unbestimmter-artikel]] می‌آید و بعد [[bestimmter-artikel]]: *Da ist ein Hund. Der Hund ist groß.*
     points:
       - |
-        [[unbestimmter-artikel]] برای اسم [[maskulin]] و [[neutral]] *ein* است و برای اسم [[feminin]] *eine*: *ein Tisch*، *ein Buch*، *eine Lampe*.
+        [[unbestimmter-artikel]] دو شکل دارد. شکل *ein* برای اسم [[maskulin]] و [[neutral]] است: *ein Tisch*، *ein Buch*. شکل *eine* برای اسم [[feminin]] است: *eine Lampe*.
       - |
         *ein* و *eine* را برای چیزی تازه یا یکی از چند چیز به کار ببرید: *Da kommt ein Bus.* (یک اتوبوس دارد می‌آید).
       - |
@@ -127,13 +127,13 @@ mistakes:
     right: Das ist eine Lampe.
     why:
       en: "*Lampe* is [[feminin]], so it takes *eine*: *eine Lampe*."
-      fa: "*Lampe* [[feminin]] است، پس *eine* می‌گیرد: *eine Lampe*."
+      fa: "*Lampe* اسم [[feminin]] است، پس *eine* می‌گیرد: *eine Lampe*."
       de: "*Lampe* ist feminin. Darum *eine*: *eine Lampe*."
   - wrong: Das ist eine Buch.
     right: Das ist ein Buch.
     why:
       en: "*Buch* is [[neutral]], and a [[neutral]] noun takes *ein*, like a [[maskulin]] one."
-      fa: "*Buch* [[neutral]] است. اسم [[neutral]] هم مثل اسم [[maskulin]] *ein* می‌گیرد."
+      fa: "*Buch* اسم [[neutral]] است. اسم [[neutral]] هم، مثل اسم [[maskulin]]، *ein* می‌گیرد."
       de: "*Buch* ist neutral. Neutrale Nomen haben *ein*, wie maskuline Nomen."
   - wrong: Das sind eine Äpfel.
     right: Das sind Äpfel.
@@ -150,7 +150,7 @@ questions:
     answer: ein
     explanation:
       en: "*Tisch* is [[maskulin]]: *ein Tisch*."
-      fa: "*Tisch* [[maskulin]] است: *ein Tisch*."
+      fa: "*Tisch* اسم [[maskulin]] است: *ein Tisch*."
       de: "*Tisch* ist maskulin: *ein Tisch*."
   - id: gap-2
     type: gap-fill
@@ -159,7 +159,7 @@ questions:
     answer: eine
     explanation:
       en: "*Lampe* is [[feminin]]: *eine Lampe*."
-      fa: "*Lampe* [[feminin]] است: *eine Lampe*."
+      fa: "*Lampe* اسم [[feminin]] است: *eine Lampe*."
       de: "*Lampe* ist feminin: *eine Lampe*."
   - id: gap-3
     type: gap-fill
@@ -168,7 +168,7 @@ questions:
     answer: ein
     explanation:
       en: "*Buch* is [[neutral]], and a [[neutral]] noun takes *ein*: *ein Buch*."
-      fa: "*Buch* [[neutral]] است و اسم [[neutral]] *ein* می‌گیرد: *ein Buch*."
+      fa: "*Buch* اسم [[neutral]] است و چنین اسمی *ein* می‌گیرد: *ein Buch*."
       de: "*Buch* ist neutral. Neutral heißt *ein*: *ein Buch*."
   - id: gap-4
     type: gap-fill
@@ -177,7 +177,7 @@ questions:
     answer: Eine
     explanation:
       en: "*Frau* is [[feminin]]: *eine Frau*."
-      fa: "*Frau* [[feminin]] است: *eine Frau*."
+      fa: "*Frau* اسم [[feminin]] است: *eine Frau*."
       de: "*Frau* ist feminin: *eine Frau*."
   - id: gap-5
     type: gap-fill
@@ -186,7 +186,7 @@ questions:
     answer: ein
     explanation:
       en: "*Bus* is [[maskulin]]: *ein Bus*."
-      fa: "*Bus* [[maskulin]] است: *ein Bus*."
+      fa: "*Bus* اسم [[maskulin]] است: *ein Bus*."
       de: "*Bus* ist maskulin: *ein Bus*."
   - id: gap-6
     type: gap-fill
@@ -195,7 +195,7 @@ questions:
     answer: eine
     explanation:
       en: "*Katze* is [[feminin]]: *eine Katze*."
-      fa: "*Katze* [[feminin]] است: *eine Katze*."
+      fa: "*Katze* اسم [[feminin]] است: *eine Katze*."
       de: "*Katze* ist feminin: *eine Katze*."
   - id: choice-1
     type: multiple-choice
@@ -204,7 +204,7 @@ questions:
     answer: Das ist eine Uhr.
     explanation:
       en: "*Uhr* is [[feminin]]: *eine Uhr*. In the [[plural]] there is no *ein*: *Das sind Uhren.*"
-      fa: "*Uhr* [[feminin]] است: *eine Uhr*. در [[plural]] *ein* نمی‌آید: *Das sind Uhren.*"
+      fa: "*Uhr* اسم [[feminin]] است: *eine Uhr*. در [[plural]] *ein* نمی‌آید: *Das sind Uhren.*"
       de: "*Uhr* ist feminin: *eine Uhr*. Im Plural gibt es kein *ein*: *Das sind Uhren.*"
   - id: choice-2
     type: multiple-choice
@@ -221,7 +221,7 @@ questions:
     answer: true
     explanation:
       en: "*Tasche* is [[feminin]]: *eine Tasche*. The sentence is correct."
-      fa: "*Tasche* [[feminin]] است: *eine Tasche*. جمله درست است."
+      fa: "*Tasche* اسم [[feminin]] است: *eine Tasche*. جمله درست است."
       de: "*Tasche* ist feminin: *eine Tasche*. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -229,7 +229,7 @@ questions:
     answer: false
     explanation:
       en: "*Zeitung* is [[feminin]] (*-ung*): *eine Zeitung*."
-      fa: "*Zeitung* [[feminin]] است (*-ung*): *eine Zeitung*."
+      fa: "*Zeitung* اسم [[feminin]] است (*-ung*): *eine Zeitung*."
       de: "*Zeitung* ist feminin (*-ung*): *eine Zeitung*."
   - id: true-3
     type: true-false
@@ -237,7 +237,7 @@ questions:
     answer: true
     explanation:
       en: "*Kind* is [[neutral]]: *ein Kind*. The sentence is correct."
-      fa: "*Kind* [[neutral]] است: *ein Kind*. جمله درست است."
+      fa: "*Kind* اسم [[neutral]] است: *ein Kind*. جمله درست است."
       de: "*Kind* ist neutral: *ein Kind*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
@@ -245,7 +245,7 @@ questions:
     answers: [eine]
     explanation:
       en: "*Brille* is [[feminin]]: *eine Brille*."
-      fa: "*Brille* [[feminin]] است: *eine Brille*."
+      fa: "*Brille* اسم [[feminin]] است: *eine Brille*."
       de: "*Brille* ist feminin: *eine Brille*."
   - id: typed-gap-2
     type: typed-gap-fill
@@ -253,7 +253,7 @@ questions:
     answers: [ein]
     explanation:
       en: "*Fahrrad* is [[neutral]]: *ein Fahrrad*."
-      fa: "*Fahrrad* [[neutral]] است: *ein Fahrrad*."
+      fa: "*Fahrrad* اسم [[neutral]] است: *ein Fahrrad*."
       de: "*Fahrrad* ist neutral: *ein Fahrrad*."
   - id: typed-gap-3
     type: typed-gap-fill
@@ -261,7 +261,7 @@ questions:
     answers: [Ein]
     explanation:
       en: "*Mann* is [[maskulin]]: *ein Mann*."
-      fa: "*Mann* [[maskulin]] است: *ein Mann*."
+      fa: "*Mann* اسم [[maskulin]] است: *ein Mann*."
       de: "*Mann* ist maskulin: *ein Mann*."
   - id: typed-1
     type: typed-answer
@@ -269,7 +269,7 @@ questions:
     answers: [eine Wohnung]
     explanation:
       en: "*Wohnung* is [[feminin]]: *eine Wohnung*."
-      fa: "*Wohnung* [[feminin]] است: *eine Wohnung*."
+      fa: "*Wohnung* اسم [[feminin]] است: *eine Wohnung*."
       de: "*Wohnung* ist feminin: *eine Wohnung*."
   - id: typed-2
     type: typed-answer
@@ -277,7 +277,7 @@ questions:
     answers: [ein Zimmer]
     explanation:
       en: "*Zimmer* is [[neutral]]: *ein Zimmer*."
-      fa: "*Zimmer* [[neutral]] است: *ein Zimmer*."
+      fa: "*Zimmer* اسم [[neutral]] است: *ein Zimmer*."
       de: "*Zimmer* ist neutral: *ein Zimmer*."
   - id: error-1
     type: find-error
@@ -285,7 +285,7 @@ questions:
     answer: eine
     explanation:
       en: "*Computer* is [[maskulin]]: *Das ist ein Computer.*"
-      fa: "*Computer* [[maskulin]] است: *Das ist ein Computer.*"
+      fa: "*Computer* اسم [[maskulin]] است: *Das ist ein Computer.*"
       de: "*Computer* ist maskulin: *Das ist ein Computer.*"
   - id: error-2
     type: find-error
@@ -293,7 +293,7 @@ questions:
     answer: ein
     explanation:
       en: "*Tasse* is [[feminin]]: *Hier ist eine Tasse Tee.*"
-      fa: "*Tasse* [[feminin]] است: *Hier ist eine Tasse Tee.*"
+      fa: "*Tasse* اسم [[feminin]] است: *Hier ist eine Tasse Tee.*"
       de: "*Tasse* ist feminin: *Hier ist eine Tasse Tee.*"
   - id: order-1
     type: word-order
