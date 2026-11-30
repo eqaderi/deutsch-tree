@@ -570,7 +570,9 @@ The rest of the writing rules for the explanations:
   same way, say so in a short sentence (the *Perfekt* is built like
   «رفته‌ام», and like "I have gone"). Where it works differently, say that
   plainly, so the reader does not carry a habit of their own language into
-  German. Leave out a comparison that only half holds.
+  German. Leave out a comparison that only half holds. A comparison that
+  holds is never cut to save space: when the main point is shortened, it
+  moves to a point.
 - **Lead with the bridge.** Where the reader's language really does the
   same thing, the main point starts there: a pair of everyday sentences in
   that language, then the German pair that works the same way. For a
@@ -583,6 +585,20 @@ The rest of the writing rules for the explanations:
 - **A sentence pattern** shows the shape of the sentence where the rule has
   one (see "Sentence patterns"); the points then need not describe the
   shape in words as well.
+- **An emoji where it helps**, by judgment, not as a rule to fill: it makes
+  an explanation easier and softer to read. Use one where it pictures what a
+  point, label or line is about: 📍 a place (*Wo?*), 🎯 a destination
+  (*Wohin?*), ⏰ time, 👥 people, 🙋 a polite form, ⚠️ a trap. Usually one
+  emoji, at the start of the point, label or line.
+  - The emoji adds to the words and never replaces them, so a screen reader
+    still gets the meaning from the words.
+  - Never inside German (inside asterisks), and never in examples,
+    questions, answers or practice texts.
+  - The same emoji for the same idea across nodes, and the same emojis in
+    the English and the Persian of a node. Reuse the emoji another node
+    already has for an idea before choosing a new one.
+  - Leave it out where no emoji really fits. A forced emoji makes the page
+    noisier, not softer.
 
 ```yaml
 status: published
