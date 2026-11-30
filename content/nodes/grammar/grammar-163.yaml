@@ -14,29 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      A yes/no question has no question word. To put it inside another
-      sentence, German uses *ob* (whether, if): *Kommt Ali noch?* becomes
-      *Weißt du, ob Ali noch kommt?* *Ob* starts a subordinate clause, so the
-      conjugated verb goes to the end, as after a question word. It often
-      follows *Weißt du, …?*, *Ich weiß nicht, …*, *Können Sie mir sagen,
-      …?* and *fragen*. Keep three words apart: *ob* leaves the answer open
-      (yes or no?), *dass* states a fact (*Ich weiß, dass Ali kommt.*), and
-      *wenn* is a condition or a time (*Ruf mich an, wenn du Zeit hast.*). So
-      the English "if" in "I don't know if he's coming" is *ob*, never
-      *wenn*.
+    rule: |
+      English puts a yes/no question inside another sentence with "if" or "whether": "Do you know if Ali is still coming?" German uses *ob* for this: *Kommt Ali noch?* becomes *Weißt du, ob Ali noch kommt?*
+    points:
+      - |
+        A [[ja-nein-frage]] has no [[fragewort]]. So in the [[indirekte-frage]], *ob* takes the place of the question word, with a comma before it.
+      - |
+        The *ob* clause is a [[nebensatz]]: the [[subjekt]] comes after *ob*, and the [[konjugiertes-verb]] goes last: *Ich weiß nicht, ob der Supermarkt heute offen ist.*
+      - |
+        *Ob* often follows *Weißt du, …?*, *Ich weiß nicht, …*, *Können Sie mir sagen, …?* and *fragen*.
+      - |
+        Keep *ob*, *dass* and *wenn* apart. *Ob* leaves the answer open, *dass* states a fact (*Ich weiß, dass Ali kommt.*), and *wenn* gives a condition or a time. So the "if" in "I don't know if he's coming" is *ob*, never *wenn*.
   fa:
-    rule: >
-      پرسش بله یا نه واژهٔ پرسشی ندارد. برای آوردن آن درون جملهٔ دیگر،
-      آلمانی *ob* (آیا، که آیا) را به کار می‌برد: *Kommt Ali noch?* می‌شود
-      *Weißt du, ob Ali noch kommt?* *ob* جملهٔ پیرو را آغاز می‌کند، پس فعل
-      صرف‌شده به پایان جمله می‌رود، درست مانند پس از واژهٔ پرسشی. *ob* بیشتر
-      پس از *Weißt du, …?*، *Ich weiß nicht, …*، *Können Sie mir sagen, …?* و
-      *fragen* می‌آید. این سه واژه را از هم جدا کنید: *ob* پاسخ را باز
-      می‌گذارد (بله یا نه؟)، *dass* واقعیتی را بیان می‌کند (*Ich weiß, dass
-      Ali kommt.*) و *wenn* شرط یا زمان را می‌گوید (*Ruf mich an, wenn du
-      Zeit hast.*). پس «… یا نه» در «نمی‌دانم می‌آید یا نه» در آلمانی
-      همیشه *ob* است، نه *wenn*.
+    rule: |
+      در فارسی سؤالی را که جوابش بله یا نه است با «… یا نه» داخل جملهٔ دیگری می‌گذاریم: «می‌دانی علی هنوز می‌آید یا نه». در زبان آلمانی برای این کار *ob* (آیا) می‌آید: *Kommt Ali noch?* می‌شود *Weißt du, ob Ali noch kommt?*
+    points:
+      - |
+        در یک [[ja-nein-frage]] هیچ [[fragewort]] نیست. پس برای ساختن [[indirekte-frage]]، به‌جای [[fragewort]] کلمهٔ *ob* اول جمله می‌آید و قبل از آن ویرگول.
+      - |
+        جملهٔ *ob* یک [[nebensatz]] است. پس بعد از *ob* اول [[subjekt]] می‌آید و [[konjugiertes-verb]] آخر از همه: *Ich weiß nicht, ob der Supermarkt heute offen ist.*
+      - |
+        *ob* بیشتر بعد از *Weißt du, …?*، *Ich weiß nicht, …*، *Können Sie mir sagen, …?* و *fragen* (پرسیدن) می‌آید.
+      - |
+        *ob*، *dass* و *wenn* را از هم جدا کنید. *ob* جواب را باز می‌گذارد (بله یا نه)، *dass* یک واقعیت را می‌گوید و *wenn* شرط یا زمان را. پس «نمی‌دانم می‌آید یا نه» در زبان آلمانی همیشه با *ob* است: *Ich weiß nicht, ob er heute kommt.*
   de:
     rule: >
       Eine Ja/Nein-Frage hat kein Fragewort. In einem anderen Satz steht dann
@@ -47,6 +47,28 @@ explanations:
       *Ob* lässt die Antwort offen (ja oder nein?). *Dass* sagt eine Tatsache
       (*Ich weiß, dass Ali kommt.*). *Wenn* nennt eine Bedingung oder eine Zeit
       (*Ruf mich an, wenn du Zeit hast.*).
+
+patterns:
+  - slots:
+      - de: ob
+        role: other
+      - de: Ali
+        role: subject
+      - de: noch
+        role: other
+      - de: kommt
+        role: verb-end
+  - slots:
+      - de: ob
+        role: other
+      - de: ich
+        role: subject
+      - de: hier
+        role: other
+      - de: parken
+        role: verb-end
+      - de: kann
+        role: verb-end
 
 table:
   columns:
@@ -91,20 +113,20 @@ mistakes:
   - wrong: Ich weiß nicht, wenn er heute kommt.
     right: Ich weiß nicht, ob er heute kommt.
     why:
-      en: 'The answer is open (yes or no?), so *ob*. English says "if" here, but German never uses *wenn* for it.'
-      fa: "پاسخ باز است (بله یا نه؟)، پس *ob* می‌آید. در این معنا هرگز *wenn* به کار نمی‌رود."
+      en: 'The answer is open (yes or no), so *ob*. English says "if" here, but German never uses *wenn* for it.'
+      fa: "جواب باز است (بله یا نه)، پس *ob* می‌آید. *wenn* هیچ‌وقت این معنا را ندارد."
       de: "Die Antwort ist offen (ja oder nein?). Darum *ob*, nicht *wenn*."
   - wrong: Weißt du, ob kommt Ali noch?
     right: Weißt du, ob Ali noch kommt?
     why:
       en: "After *ob* the subject comes first and the verb goes to the end: *ob Ali noch kommt*."
-      fa: "پس از *ob* اول فاعل می‌آید و فعل به پایان جمله می‌رود: *ob Ali noch kommt*."
+      fa: "بعد از *ob* اول فاعل می‌آید و فعل به آخر جمله می‌رود: *ob Ali noch kommt*."
       de: "Nach *ob* kommt zuerst das Subjekt, das Verb steht am Ende: *ob Ali noch kommt*."
   - wrong: Wissen Sie, ob der Zug pünktlich ist.
     right: Wissen Sie, ob der Zug pünktlich ist?
     why:
       en: "*Wissen Sie, …?* is a question, so the whole sentence ends with a question mark."
-      fa: "*Wissen Sie, …?* پرسش است، پس کل جمله با علامت پرسش تمام می‌شود."
+      fa: "*Wissen Sie, …?* سؤال است، پس کل جمله با علامت سؤال تمام می‌شود."
       de: "*Wissen Sie, …?* ist eine Frage. Darum steht am Ende ein Fragezeichen."
 
 questions:
@@ -114,8 +136,8 @@ questions:
     options: [ob, dass, wenn]
     answer: ob
     explanation:
-      en: "You don't know: yes or no? The answer is open, so *ob*."
-      fa: "نمی‌دانید: بله یا نه؟ پاسخ باز است، پس *ob*."
+      en: "You don't know if Ali is coming. The answer is open, so *ob*."
+      fa: "نمی‌دانید علی می‌آید یا نه. جواب باز است، پس *ob* می‌آید."
       de: "Man weiß es nicht: ja oder nein? Die Antwort ist offen: *ob*."
   - id: gap-2
     type: gap-fill
@@ -123,8 +145,8 @@ questions:
     options: [dass, ob, wenn]
     answer: dass
     explanation:
-      en: "Ali called, so it is a fact you know: *dass*."
-      fa: "علی زنگ زده است، پس این واقعیتی است که می‌دانید: *dass*."
+      en: "Ali called, so you know he is coming. For a fact, use *dass*."
+      fa: "علی زنگ زده است، پس می‌دانید که می‌آید. برای چیزی که معلوم است *dass* می‌آید."
       de: "Ali hat angerufen. Das ist eine Tatsache: *dass*."
   - id: gap-3
     type: gap-fill
@@ -132,8 +154,8 @@ questions:
     options: [wenn, ob, dass]
     answer: wenn
     explanation:
-      en: "A condition or a time, not an open question: *wenn*."
-      fa: "شرط یا زمان است، نه پرسشی باز: *wenn*."
+      en: "A condition or a time, not an open question, so *wenn*."
+      fa: "شرط یا زمان است، نه سؤالی که جوابش باز است. پس *wenn* می‌آید."
       de: "Eine Bedingung oder eine Zeit, keine offene Frage: *wenn*."
   - id: gap-4
     type: gap-fill
@@ -141,8 +163,8 @@ questions:
     options: [ob, wenn, dass]
     answer: ob
     explanation:
-      en: "You ask a yes/no question politely: *ob*."
-      fa: "یک پرسش بله یا نه را مؤدبانه می‌پرسید: *ob*."
+      en: "You ask a [[ja-nein-frage]] politely, so *ob*."
+      fa: "یک [[ja-nein-frage]] را مؤدبانه می‌پرسید، پس *ob* می‌آید."
       de: "Man stellt höflich eine Ja/Nein-Frage: *ob*."
   - id: choice-1
     type: multiple-choice
@@ -151,7 +173,7 @@ questions:
     answer: ob der Laden heute offen ist?
     explanation:
       en: "After *ob* comes the subject, and the verb *ist* goes to the very end."
-      fa: "پس از *ob* فاعل می‌آید و فعل *ist* به پایان جمله می‌رود."
+      fa: "بعد از *ob* فاعل می‌آید و فعل *ist* به آخر جمله می‌رود."
       de: "Nach *ob* kommt das Subjekt, das Verb *ist* steht ganz am Ende."
   - id: choice-2
     type: multiple-choice
@@ -159,8 +181,8 @@ questions:
     options: [ob ich morgen Zeit habe., ob ich habe morgen Zeit., wenn ich morgen Zeit habe.]
     answer: ob ich morgen Zeit habe.
     explanation:
-      en: "Lisa's question is a yes/no question, so *ob*, with the verb *habe* at the end."
-      fa: "پرسش لیزا بله یا نه است، پس *ob* می‌آید و فعل *habe* در پایان."
+      en: "Lisa's question is a [[ja-nein-frage]], so *ob*, with the verb *habe* at the end."
+      fa: "سؤال لیزا یک [[ja-nein-frage]] است. پس *ob* می‌آید و فعل *habe* آخر جمله."
       de: "Lisas Frage ist eine Ja/Nein-Frage: *ob*, das Verb *habe* am Ende."
   - id: choice-3
     type: multiple-choice
@@ -168,32 +190,32 @@ questions:
     options: [ob ich hier parken kann?, ob ich kann hier parken?, ob kann ich hier parken?]
     answer: ob ich hier parken kann?
     explanation:
-      en: "The conjugated modal verb *kann* comes last, after the infinitive *parken*."
-      fa: "فعل وجهی صرف‌شدهٔ *kann* در آخر و پس از مصدر *parken* می‌آید."
+      en: "*Kann* is the [[konjugiertes-verb]], so it comes last, after the [[infinitiv]] *parken*."
+      fa: "*kann* همان [[konjugiertes-verb]] است، پس آخر از همه و بعد از *parken* می‌آید."
       de: "Das konjugierte Modalverb *kann* steht ganz am Schluss, nach dem Infinitiv *parken*."
   - id: true-1
     type: true-false
     prompt: Ich weiß nicht, ob ich morgen Zeit habe.
     answer: true
     explanation:
-      en: "An open question with *ob*, and the verb *habe* at the end. The sentence is correct."
-      fa: "پرسشی باز با *ob* است و فعل *habe* در پایان آمده است. جمله درست است."
+      en: "The answer is open, so *ob*, and the verb *habe* is at the end. The sentence is correct."
+      fa: "جواب باز است و *ob* آمده است. فعل *habe* هم آخر جمله است. جمله درست است."
       de: "Eine offene Frage mit *ob*, das Verb *habe* am Ende. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Weißt du, ob der Arzt heute da ist?
     answer: true
     explanation:
-      en: "*Ob* starts the clause, and the verb *ist* closes it. The sentence is correct."
-      fa: "*ob* جمله را آغاز می‌کند و فعل *ist* آن را می‌بندد. جمله درست است."
+      en: "*Ob* starts the clause, and the verb *ist* ends it. The sentence is correct."
+      fa: "*ob* جمله را شروع می‌کند و فعل *ist* آخر آن است. جمله درست است."
       de: "*Ob* beginnt den Satz, das Verb *ist* steht am Ende. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Ich weiß nicht, wenn der Laden heute offen ist.
     answer: false
     explanation:
-      en: "The answer is open (yes or no?), so *ob*: *Ich weiß nicht, ob der Laden heute offen ist.*"
-      fa: "پاسخ باز است (بله یا نه؟)، پس *ob* می‌آید: *Ich weiß nicht, ob der Laden heute offen ist.*"
+      en: "The answer is open (yes or no), so *ob*: *Ich weiß nicht, ob der Laden heute offen ist.*"
+      fa: "جواب باز است (بله یا نه)، پس *ob* لازم است: *Ich weiß nicht, ob der Laden heute offen ist.*"
       de: "Die Antwort ist offen (ja oder nein?). Darum *ob*: *Ich weiß nicht, ob der Laden heute offen ist.*"
   - id: true-4
     type: true-false
@@ -201,63 +223,63 @@ questions:
     answer: false
     explanation:
       en: "After *ob* the verb goes to the end: *ob der Bus bald kommt*."
-      fa: "پس از *ob* فعل به پایان جمله می‌رود: *ob der Bus bald kommt*."
+      fa: "بعد از *ob* فعل به آخر جمله می‌رود: *ob der Bus bald kommt*."
       de: "Nach *ob* steht das Verb am Ende: *ob der Bus bald kommt*."
   - id: true-5
     type: true-false
     prompt: Er fragt, ob wir mitkommen.
     answer: true
     explanation:
-      en: "*Ob* after *fragen*, and the separable verb *mitkommen* is one word at the end. The sentence is correct."
-      fa: "*ob* پس از *fragen* آمده و فعل جداشدنی *mitkommen* یک‌جا در پایان است. جمله درست است."
+      en: "*Ob* follows *fragen*, and the [[trennbares-verb]] *mitkommen* is one word at the end. The sentence is correct."
+      fa: "*ob* بعد از *fragen* آمده است. فعل *mitkommen*، که یک [[trennbares-verb]] است، یک‌جا آخر جمله آمده است. جمله درست است."
       de: "*Ob* nach *fragen*, das trennbare Verb *mitkommen* zusammen am Ende. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ist das Museum heute geöffnet? – Weißt du, ___ das Museum heute geöffnet ist?
     answers: [ob]
     explanation:
-      en: "A yes/no question becomes an indirect question with *ob*."
-      fa: "پرسش بله یا نه با *ob* به پرسش غیرمستقیم تبدیل می‌شود."
+      en: "A [[ja-nein-frage]] becomes an [[indirekte-frage]] with *ob*."
+      fa: "یک [[ja-nein-frage]] با *ob* به [[indirekte-frage]] تبدیل می‌شود."
       de: "Aus einer Ja/Nein-Frage wird eine indirekte Frage mit *ob*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Ich weiß nicht, ob ich morgen kommen ___ (können).
     answers: [kann, könnte]
     explanation:
-      en: "With *ich* it is *kann*, and the modal verb comes last, after *kommen*."
-      fa: "با *ich* می‌شود *kann* و فعل وجهی در آخر و پس از *kommen* می‌آید."
+      en: "With *ich* it is *kann*, and the [[modalverb]] comes last, after *kommen*."
+      fa: "با *ich* می‌شود *kann*. [[modalverb]] آخر از همه و بعد از *kommen* می‌آید."
       de: "Bei *ich* heißt es *kann*. Das Modalverb steht am Schluss, nach *kommen*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Weißt du, ob der Zug pünktlich ___ (ankommen)?
     answers: [ankommt, angekommen ist]
     explanation:
-      en: "The separable verb is one word at the end of the *ob* clause: *ankommt*."
-      fa: "فعل جداشدنی یک‌جا در پایان جملهٔ پیرو با *ob* می‌آید: *ankommt*."
+      en: "The [[trennbares-verb]] is one word at the end of the *ob* clause: *ankommt*."
+      fa: "[[trennbares-verb]] آخر جملهٔ *ob* یک‌جا می‌آید: *ankommt*."
       de: "Das trennbare Verb steht zusammen am Ende vom *ob*-Satz: *ankommt*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Wir fragen den Kellner, ob er noch einen Tisch frei ___ (haben).
     answers: [hat, hätte]
     explanation:
-      en: "*Er* is third person singular: *hat*, at the end of the *ob* clause."
-      fa: "*er* سوم‌شخص مفرد است: *hat*، در پایان جملهٔ پیرو با *ob*."
+      en: "With *er* the verb is *hat*, at the end of the *ob* clause."
+      fa: "با *er* فعل *hat* است و آخر جملهٔ *ob* می‌آید."
       de: "*Er* ist 3. Person Singular: *hat*, am Ende vom *ob*-Satz."
   - id: order-1
     type: word-order
     answers:
       - ["ich weiß nicht,", ob, der Supermarkt, offen, ist]
     explanation:
-      en: "*Ob*, then the subject, and the verb *ist* at the end."
-      fa: "اول *ob*، سپس فاعل و در پایان فعل *ist*."
+      en: "First *ob*, then the subject, and the verb *ist* at the end."
+      fa: "اول *ob*، بعد فاعل و آخر از همه فعل *ist*."
       de: "Zuerst *ob*, dann das Subjekt, am Ende das Verb *ist*."
   - id: order-2
     type: word-order
     answers:
       - ["ich frage meine Chefin,", ob, ich, frei, habe]
     explanation:
-      en: "After *ob* comes the subject *ich*, and the verb *habe* closes the clause."
-      fa: "پس از *ob* فاعل *ich* می‌آید و فعل *habe* جمله را می‌بندد."
+      en: "After *ob* comes the subject *ich*, and the verb *habe* ends the clause."
+      fa: "بعد از *ob* فاعل، یعنی *ich*، می‌آید و فعل *habe* آخر جمله است."
       de: "Nach *ob* kommt das Subjekt *ich*, das Verb *habe* steht am Ende."
   - id: match-1
     type: matching
@@ -266,8 +288,8 @@ questions:
       - ["Tom hat angerufen. Ich weiß, ___ er kommt.", dass]
       - ["Ich koche für Tom, ___ er kommt.", wenn]
     explanation:
-      en: "*Ob* leaves the answer open, *dass* states a fact, *wenn* gives a condition or a time."
-      fa: "*ob* پاسخ را باز می‌گذارد، *dass* واقعیتی را بیان می‌کند و *wenn* شرط یا زمان را می‌گوید."
+      en: "*Ob* leaves the answer open, *dass* states a fact, and *wenn* gives a condition or a time."
+      fa: "*ob* جواب را باز می‌گذارد، *dass* یک واقعیت را می‌گوید و *wenn* شرط یا زمان را."
       de: "*Ob* lässt die Antwort offen, *dass* sagt eine Tatsache, *wenn* nennt eine Bedingung oder eine Zeit."
 
 review:
