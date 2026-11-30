@@ -14,26 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      Every infinitive can be used as a noun. It then has a capital letter,
-      is always neuter (*das*) and has no plural: *das Essen*, *das Lesen*,
-      *das Schwimmen*. It names the activity: *Das Lernen macht mir Spaß.*
-      Two prepositions are very common with it, both joined with *dem*:
-      *beim* (*bei dem*) says that something happens during the activity
-      (*Beim Kochen höre ich Musik.*), and *zum* (*zu dem*) says what
-      something is for (*Zum Lesen brauche ich eine Brille.*). A word that
-      belongs to the verb is joined to it as one noun: *Auto fahren* becomes
-      *das Autofahren*, *beim Autofahren*.
+    rule: |
+      An [[infinitiv]] can be used as a [[nomen]], like English "reading" in "I need glasses for reading": *Zum Lesen brauche ich eine Brille.* It then names the activity.
+    points:
+      - |
+        As a noun it has a capital letter, always goes with *das* and has no [[plural]]: *das Essen*, *das Lesen*, *das Schwimmen*.
+      - |
+        *Beim* (*bei dem*) says that something happens during the activity: *Beim Kochen höre ich gern Musik.*
+      - |
+        *Zum* (*zu dem*) says what something is for: *Das Wasser ist nicht zum Trinken.*
+      - |
+        A word that goes with the verb, such as *Auto* in *Auto fahren*, joins it as one noun: *das Autofahren*, *beim Autofahren*.
   fa:
-    rule: >
-      هر مصدری را می‌توان به‌عنوان اسم به کار برد. آن‌گاه با حرف بزرگ نوشته
-      می‌شود، همیشه خنثی (*das*) است و جمع ندارد: *das Essen*، *das Lesen*،
-      *das Schwimmen*. این اسم خودِ کار را نام می‌برد: *Das Lernen macht mir
-      Spaß.* دو حرف اضافه با آن بسیار رایج‌اند و هر دو با *dem* یکی می‌شوند:
-      *beim* (*bei dem*) می‌گوید چیزی هنگام آن کار رخ می‌دهد (*Beim Kochen höre
-      ich Musik.*) و *zum* (*zu dem*) می‌گوید چیزی برای چه کاری است (*Zum Lesen
-      brauche ich eine Brille.*). واژه‌ای که به فعل وابسته است با آن یک اسم
-      می‌سازد: *Auto fahren* می‌شود *das Autofahren* و *beim Autofahren*.
+    rule: |
+      در فارسی [[infinitiv]] را مثل یک اسم به کار می‌بریم: «برای خواندن عینک لازم دارم». در زبان آلمانی هم همین‌طور است: *Zum Lesen brauche ich eine Brille.* این‌جا *Lesen* همان «خواندن» است و اسم آن کار است.
+    points:
+      - |
+        وقتی [[infinitiv]] اسم می‌شود، با حرف بزرگ نوشته می‌شود، همیشه با *das* می‌آید و [[plural]] ندارد: *das Essen*، *das Lesen*، *das Schwimmen*.
+      - |
+        *beim* یعنی *bei dem* و می‌گوید چیزی موقع آن کار اتفاق می‌افتد: *Beim Kochen höre ich gern Musik.* (موقع آشپزی دوست دارم موسیقی گوش کنم).
+      - |
+        *zum* یعنی *zu dem* و می‌گوید چیزی برای چه کاری است: *Das Wasser ist nicht zum Trinken.* (این آب برای نوشیدن نیست).
+      - |
+        کلمه‌ای که همراه فعل می‌آید، مثل *Auto* در *Auto fahren* (رانندگی کردن)، با آن یکی می‌شود و یک کلمه نوشته می‌شود: *das Autofahren*، *beim Autofahren*.
   de:
     rule: >
       Jeden Infinitiv kann man als Nomen benutzen. Dann schreibt man ihn groß.
@@ -92,26 +95,26 @@ mistakes:
   - wrong: Beim kochen höre ich Musik.
     right: Beim Kochen höre ich Musik.
     why:
-      en: "An infinitive used as a noun has a capital letter: *Kochen*."
-      fa: "مصدری که به‌عنوان اسم به کار رود با حرف بزرگ نوشته می‌شود: *Kochen*."
+      en: "An [[infinitiv]] used as a noun has a capital letter: *Kochen*."
+      fa: "وقتی [[infinitiv]] اسم می‌شود، با حرف بزرگ نوشته می‌شود: *Kochen*."
       de: "Ein Infinitiv als Nomen schreibt man groß: *Kochen*."
   - wrong: Die Schwimmen ist gesund.
     right: Das Schwimmen ist gesund.
     why:
-      en: "An infinitive used as a noun is always neuter: *das Schwimmen*."
-      fa: "مصدری که به‌عنوان اسم به کار رود همیشه خنثی است: *das Schwimmen*."
+      en: "An [[infinitiv]] used as a noun always goes with *das*: *das Schwimmen*."
+      fa: "وقتی [[infinitiv]] اسم می‌شود، همیشه با *das* می‌آید: *das Schwimmen*."
       de: "Ein Infinitiv als Nomen hat immer den Artikel *das*: *das Schwimmen*."
   - wrong: Zu Lesen brauche ich eine Brille.
     right: Zum Lesen brauche ich eine Brille.
     why:
-      en: "Before the noun *das Lesen* the preposition joins with *dem*: *zum Lesen*."
-      fa: "پیش از اسم *das Lesen* حرف اضافه با *dem* یکی می‌شود: *zum Lesen*."
+      en: "After *zu* the noun is in the [[dativ]], so *das Lesen* becomes *dem Lesen*, and *zu dem* is shortened to *zum*: *zum Lesen*."
+      fa: "بعد از *zu* اسم در [[dativ]] می‌آید، پس *das Lesen* می‌شود *dem Lesen* و *zu dem* کوتاه می‌شود: *zum Lesen*."
       de: "Vor dem Nomen *das Lesen* steht *zu* + *dem*, kurz: *zum Lesen*."
   - wrong: Beim Auto fahren telefoniere ich nie.
     right: Beim Autofahren telefoniere ich nie.
     why:
       en: "As a noun, *Auto fahren* is written as one word: *das Autofahren*."
-      fa: "*Auto fahren* وقتی اسم می‌شود، یک واژه نوشته می‌شود: *das Autofahren*."
+      fa: "*Auto fahren* وقتی اسم می‌شود، یک کلمه نوشته می‌شود: *das Autofahren*."
       de: "Als Nomen schreibt man *Auto fahren* zusammen: *das Autofahren*."
 
 questions:
@@ -121,8 +124,8 @@ questions:
     options: [Zum, Das, Beim]
     answer: Beim
     explanation:
-      en: "The radio plays during the cooking: *beim Kochen*."
-      fa: "رادیو هنگام آشپزی روشن است: *beim Kochen*."
+      en: "The radio plays during the cooking, so *beim Kochen*."
+      fa: "رادیو موقع آشپزی روشن است، پس *beim* درست است: *beim Kochen*."
       de: "Das Radio läuft, während ich koche: *beim Kochen*."
   - id: gap-2
     type: gap-fill
@@ -130,8 +133,8 @@ questions:
     options: [beim, zum]
     answer: zum
     explanation:
-      en: "What the water is for: *zum Trinken*."
-      fa: "این‌که آب برای چه کاری است: *zum Trinken*."
+      en: "The sentence says what the water is for, so *zum Trinken*."
+      fa: "جمله می‌گوید آب برای چه کاری است، پس *zum* درست است: *zum Trinken*."
       de: "Wofür das Wasser ist: *zum Trinken*."
   - id: gap-3
     type: gap-fill
@@ -139,8 +142,8 @@ questions:
     options: [Die, Der, Das]
     answer: Das
     explanation:
-      en: "An infinitive used as a noun is always neuter: *das Schwimmen*."
-      fa: "مصدری که به‌عنوان اسم به کار رود همیشه خنثی است: *das Schwimmen*."
+      en: "An [[infinitiv]] used as a noun always goes with *das*: *das Schwimmen*."
+      fa: "وقتی [[infinitiv]] اسم می‌شود، همیشه با *das* می‌آید: *das Schwimmen*."
       de: "Ein Infinitiv als Nomen hat immer *das*: *das Schwimmen*."
   - id: gap-4
     type: gap-fill
@@ -148,8 +151,8 @@ questions:
     options: [Beim, Zum]
     answer: Beim
     explanation:
-      en: "Not during the driving: *beim Autofahren*."
-      fa: "هنگام رانندگی نه: *beim Autofahren*."
+      en: "You should not phone during the driving, so *beim Autofahren*."
+      fa: "موقع رانندگی نباید تلفن زد، پس *beim* درست است: *beim Autofahren*."
       de: "Nicht, während man fährt: *beim Autofahren*."
   - id: gap-5
     type: gap-fill
@@ -157,8 +160,8 @@ questions:
     options: [zum, beim]
     answer: zum
     explanation:
-      en: "Time for an activity: *Zeit zum Fernsehen*."
-      fa: "وقت برای کاری: *Zeit zum Fernsehen*."
+      en: "Time for an activity takes *zum*: *Zeit zum Fernsehen*."
+      fa: "وقت برای یک کار با *zum* می‌آید: *Zeit zum Fernsehen*."
       de: "Zeit für eine Tätigkeit: *Zeit zum Fernsehen*."
   - id: gap-6
     type: gap-fill
@@ -166,8 +169,8 @@ questions:
     options: [Das rauchen, Das Rauchen, Die Rauchen]
     answer: Das Rauchen
     explanation:
-      en: "A noun: capital letter and *das*: *Das Rauchen*."
-      fa: "اسم است: حرف بزرگ و *das*: *Das Rauchen*."
+      en: "Here *Rauchen* is a noun, so it has a capital letter and goes with *das*: *Das Rauchen*."
+      fa: "این‌جا *Rauchen* اسم است، پس با حرف بزرگ و با *das* می‌آید: *Das Rauchen*."
       de: "Ein Nomen: groß und mit *das*: *Das Rauchen*."
   - id: choice-1
     type: multiple-choice
@@ -175,112 +178,112 @@ questions:
     options: [Beim joggen., Bei Joggen., Beim Joggen.]
     answer: Beim Joggen.
     explanation:
-      en: "*Bei* + *dem* is *beim*, and the noun has a capital: *Beim Joggen*."
-      fa: "*bei* و *dem* می‌شود *beim* و اسم با حرف بزرگ نوشته می‌شود: *Beim Joggen*."
+      en: "*Bei* + *dem* is *beim*, and the noun has a capital letter: *Beim Joggen*."
+      fa: "*bei* و *dem* با هم *beim* می‌شوند و اسم با حرف بزرگ نوشته می‌شود: *Beim Joggen*."
       de: "*Bei* + *dem* ist *beim*, das Nomen schreibt man groß: *Beim Joggen*."
   - id: true-1
     type: true-false
     prompt: Beim Essen spricht man nicht mit vollem Mund.
     answer: true
     explanation:
-      en: "*Beim Essen*: during the meal, with a capital *E*. The sentence is correct."
-      fa: "*beim Essen*: هنگام غذا خوردن، با حرف بزرگ *E*. جمله درست است."
+      en: "*Beim Essen* means during the meal, and *Essen* has a capital letter. The sentence is correct."
+      fa: "*beim Essen* یعنی «موقع غذا خوردن» و *Essen* با حرف بزرگ آمده است. جمله درست است."
       de: "*Beim Essen*: während man isst, *Essen* groß. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Zum Einkaufen nehme ich immer eine Tasche mit.
     answer: true
     explanation:
-      en: "*Zum Einkaufen*: what the bag is for. The sentence is correct."
-      fa: "*zum Einkaufen*: کیف برای خرید است. جمله درست است."
+      en: "*Zum Einkaufen* says what the bag is for. The sentence is correct."
+      fa: "*zum Einkaufen* می‌گوید کیف برای چه کاری است. جمله درست است."
       de: "*Zum Einkaufen*: wofür die Tasche ist. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Der Essen ist fertig.
     answer: false
     explanation:
-      en: "An infinitive used as a noun is neuter: *Das Essen ist fertig.*"
-      fa: "مصدری که به‌عنوان اسم به کار رود خنثی است: *Das Essen ist fertig.*"
+      en: "An [[infinitiv]] used as a noun always goes with *das*: *Das Essen ist fertig.*"
+      fa: "وقتی [[infinitiv]] اسم می‌شود، همیشه با *das* می‌آید: *Das Essen ist fertig.*"
       de: "Ein Infinitiv als Nomen hat *das*: *Das Essen ist fertig.*"
   - id: true-4
     type: true-false
     prompt: Beim lesen trinke ich gern Tee.
     answer: false
     explanation:
-      en: "The noun needs a capital letter: *Beim Lesen*."
-      fa: "اسم با حرف بزرگ نوشته می‌شود: *Beim Lesen*."
+      en: "Here *lesen* is a noun, so it needs a capital letter: *Beim Lesen*."
+      fa: "این‌جا *lesen* اسم است و باید با حرف بزرگ نوشته شود: *Beim Lesen*."
       de: "Das Nomen schreibt man groß: *Beim Lesen*."
   - id: true-5
     type: true-false
     prompt: Das Schwimmen im See ist hier verboten.
     answer: true
     explanation:
-      en: "*Das Schwimmen*: neuter, capital letter. The sentence is correct."
-      fa: "*das Schwimmen*: خنثی و با حرف بزرگ. جمله درست است."
+      en: "*Das Schwimmen* goes with *das* and has a capital letter. The sentence is correct."
+      fa: "*das Schwimmen* با *das* و با حرف بزرگ آمده است. جمله درست است."
       de: "*Das Schwimmen*: *das* und groß. Der Satz ist richtig."
   - id: true-6
     type: true-false
     prompt: Zum schlafen ist es noch zu früh.
     answer: false
     explanation:
-      en: "The noun needs a capital letter: *Zum Schlafen*."
-      fa: "اسم با حرف بزرگ نوشته می‌شود: *Zum Schlafen*."
+      en: "Here *schlafen* is a noun, so it needs a capital letter: *Zum Schlafen*."
+      fa: "این‌جا *schlafen* اسم است و باید با حرف بزرگ نوشته شود: *Zum Schlafen*."
       de: "Das Nomen schreibt man groß: *Zum Schlafen*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: ___ (bei / das Kochen) höre ich Musik.
     answers: [Beim Kochen, Bei dem Kochen, Beim, Bei dem]
     explanation:
-      en: "*Bei* + *dem Kochen*, almost always said as *beim Kochen*."
-      fa: "*bei* و *dem Kochen* که تقریباً همیشه کوتاه می‌شود: *beim Kochen*."
+      en: "After *bei*, *das* becomes *dem*, and *bei dem* is nearly always shortened: *beim Kochen*."
+      fa: "بعد از *bei*، *das* می‌شود *dem*، و *bei dem* تقریباً همیشه کوتاه می‌شود: *beim Kochen*."
       de: "*Bei* + *dem Kochen*. Kurz sagt man fast immer *beim Kochen*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Ich brauche eine Brille ___ (zu / das Lesen).
     answers: [zum Lesen, zu dem Lesen, zum, zu dem]
     explanation:
-      en: "*Zu* + *dem Lesen*, almost always said as *zum Lesen*."
-      fa: "*zu* و *dem Lesen* که تقریباً همیشه کوتاه می‌شود: *zum Lesen*."
+      en: "After *zu*, *das* becomes *dem*, and *zu dem* is nearly always shortened: *zum Lesen*."
+      fa: "بعد از *zu*، *das* می‌شود *dem*، و *zu dem* تقریباً همیشه کوتاه می‌شود: *zum Lesen*."
       de: "*Zu* + *dem Lesen*. Kurz sagt man fast immer *zum Lesen*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Wir haben keine Zeit ___ (zu / das Einkaufen).
     answers: [zum Einkaufen, zu dem Einkaufen, zum, zu dem]
     explanation:
-      en: "*Zu* + *dem Einkaufen*, almost always said as *zum Einkaufen*."
-      fa: "*zu* و *dem Einkaufen* که تقریباً همیشه کوتاه می‌شود: *zum Einkaufen*."
+      en: "After *zu*, *das* becomes *dem*, and *zu dem* is nearly always shortened: *zum Einkaufen*."
+      fa: "بعد از *zu*، *das* می‌شود *dem*، و *zu dem* تقریباً همیشه کوتاه می‌شود: *zum Einkaufen*."
       de: "*Zu* + *dem Einkaufen*. Kurz sagt man fast immer *zum Einkaufen*."
   - id: typed-1
     type: typed-answer
     prompt: "Nomen mit Artikel: schwimmen"
     answers: [das Schwimmen]
     explanation:
-      en: "Capital letter and *das*: *das Schwimmen*."
-      fa: "حرف بزرگ و *das*: *das Schwimmen*."
+      en: "An [[infinitiv]] used as a noun has a capital letter and goes with *das*: *das Schwimmen*."
+      fa: "وقتی [[infinitiv]] اسم می‌شود، با حرف بزرگ و با *das* می‌آید: *das Schwimmen*."
       de: "Groß und mit *das*: *das Schwimmen*."
   - id: typed-2
     type: typed-answer
     prompt: "Nomen mit Artikel: Rad fahren"
     answers: [das Radfahren]
     explanation:
-      en: "One word, capital letter and *das*: *das Radfahren*."
-      fa: "یک واژه، با حرف بزرگ و *das*: *das Radfahren*."
+      en: "*Rad* and *fahren* become one word, with a capital letter and *das*: *das Radfahren*."
+      fa: "*Rad* و *fahren* یک کلمه می‌شوند، با حرف بزرگ و با *das*: *das Radfahren*."
       de: "Ein Wort, groß und mit *das*: *das Radfahren*."
   - id: error-1
     type: find-error
     prompt: Beim fahren höre ich immer Musik.
     answer: fahren
     explanation:
-      en: "After *beim* the infinitive is a noun, with a capital letter: *Fahren*."
-      fa: "پس از *beim* مصدر اسم است و با حرف بزرگ نوشته می‌شود: *Fahren*."
+      en: "After *beim*, *fahren* is a noun, so it has a capital letter: *Fahren*."
+      fa: "بعد از *beim*، *fahren* اسم است و با حرف بزرگ نوشته می‌شود: *Fahren*."
       de: "Nach *beim* ist der Infinitiv ein Nomen. Man schreibt ihn groß: *Fahren*."
   - id: error-2
     type: find-error
     prompt: Die Lesen macht mir viel Spaß.
     answer: Die
     explanation:
-      en: "An infinitive used as a noun is neuter: *Das Lesen*."
-      fa: "مصدری که به‌عنوان اسم به کار رود خنثی است: *Das Lesen*."
+      en: "An [[infinitiv]] used as a noun always goes with *das*: *Das Lesen*."
+      fa: "وقتی [[infinitiv]] اسم می‌شود، همیشه با *das* می‌آید: *Das Lesen*."
       de: "Ein Infinitiv als Nomen hat *das*: *Das Lesen*."
   - id: order-1
     type: word-order
@@ -288,8 +291,8 @@ questions:
       - [zum Lesen, brauche ich, eine Brille]
       - [eine Brille, brauche ich, zum Lesen]
     explanation:
-      en: "*Brauche ich* stays in position 2; *zum Lesen* and *eine Brille* can swap places."
-      fa: "*brauche ich* در جایگاه دوم می‌ماند؛ *zum Lesen* و *eine Brille* می‌توانند جایشان را عوض کنند."
+      en: "The verb *brauche* stays in [[position-2]], with *ich* right after it. *Zum Lesen* and *eine Brille* can swap places."
+      fa: "فعل *brauche* در [[position-2]] می‌ماند و *ich* بلافاصله بعد از آن. *zum Lesen* و *eine Brille* می‌توانند جایشان را با هم عوض کنند."
       de: "*Brauche ich* bleibt auf Position 2. *Zum Lesen* und *eine Brille* können den Platz tauschen."
 
 review:

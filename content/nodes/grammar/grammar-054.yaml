@@ -14,28 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      With a separable verb, *zu* goes between the prefix and the stem, and
-      the whole is written as one word: *anrufen* becomes *anzurufen*,
-      *aufstehen* becomes *aufzustehen*, *kennenlernen* becomes
-      *kennenzulernen*: *Ich habe vergessen, dich anzurufen.* A verb with an
-      inseparable prefix (*be-*, *er-*, *ver-*, *ent-*, *emp-*, *ge-*,
-      *zer-*) keeps *zu* in front, as a word of its own: *zu besuchen*, *zu
-      verstehen*. The stress tells them apart: a separable prefix is stressed
-      (*ANrufen*), an inseparable one is not (*beSUchen*). With two verbs,
-      such as *einkaufen gehen*, *zu* goes before the last one: *einkaufen zu
-      gehen*.
+    rule: |
+      With a [[trennbares-verb]] such as *anrufen*, *zu* goes between the two parts, and the whole is written as one word: *Ich habe vergessen, dich anzurufen.* In English "to" always stands in front ("to call up"); in German it can go inside the verb.
+    points:
+      - |
+        The first part of such a verb is a [[praefix]], and *zu* comes right after it: *aufstehen* becomes *aufzustehen*, *kennenlernen* becomes *kennenzulernen*. Write it as one word, never *auf zu stehen*.
+      - |
+        An [[untrennbares-verb]], one that starts with *be-*, *er-*, *ver-*, *ent-*, *emp-*, *ge-* or *zer-*, keeps *zu* in front, as a word of its own: *zu besuchen*, *zu verstehen*.
+      - |
+        The stress tells them apart: in *ANrufen* the [[praefix]] is stressed, in *beSUchen* it is not.
+      - |
+        With two verbs at the end, such as *einkaufen gehen*, *zu* goes before the last one: *einkaufen zu gehen*.
   fa:
-    rule: >
-      در فعل جداشدنی، *zu* میان پیشوند و بن فعل می‌آید و همه با هم یک واژه
-      نوشته می‌شوند: *anrufen* می‌شود *anzurufen*، *aufstehen* می‌شود
-      *aufzustehen* و *kennenlernen* می‌شود *kennenzulernen*: *Ich habe
-      vergessen, dich anzurufen.* فعلی که پیشوند جدانشدنی دارد (*be-*، *er-*،
-      *ver-*، *ent-*، *emp-*، *ge-*، *zer-*) *zu* را جدا و پیش از خود می‌گیرد:
-      *zu besuchen* و *zu verstehen*. تکیه این دو را از هم جدا می‌کند: پیشوند
-      جداشدنی تکیه دارد (*ANrufen*) و پیشوند جدانشدنی تکیه ندارد (*beSUchen*).
-      اگر دو فعل باشد، مانند *einkaufen gehen*، *zu* پیش از فعل آخر می‌آید:
-      *einkaufen zu gehen*.
+    rule: |
+      در فارسی می‌گوییم «زنگ زدن»، ولی «زنگ می‌زنم»: «می» بین دو بخش فعل می‌آید. در زبان آلمانی هم در یک [[trennbares-verb]] مثل *anrufen* (زنگ زدن)، *zu* بین دو بخش فعل می‌آید. فرقش این است که همه با هم یک کلمه نوشته می‌شود: *Ich habe vergessen, dich anzurufen.* (یادم رفت به تو زنگ بزنم).
+    points:
+      - |
+        بخش اول این فعل‌ها یک [[praefix]] است و *zu* بلافاصله بعد از آن می‌آید: *aufstehen* می‌شود *aufzustehen* و *kennenlernen* می‌شود *kennenzulernen*. همه را با هم بنویسید، نه به شکل *auf zu stehen*.
+      - |
+        در یک [[untrennbares-verb]]، یعنی فعلی که با *be-*، *er-*، *ver-*، *ent-*، *emp-*، *ge-* یا *zer-* شروع می‌شود، *zu* جدا و پیش از فعل می‌آید: *zu besuchen*، *zu verstehen*.
+      - |
+        از تأکید هم می‌شود این دو را تشخیص داد: در *ANrufen* تأکید روی [[praefix]] است، ولی در *beSUchen* نه.
+      - |
+        اگر آخر جمله دو فعل باشد، مثل *einkaufen gehen* (به خرید رفتن)، *zu* پیش از فعل آخر می‌آید: *einkaufen zu gehen*.
   de:
     rule: >
       Bei einem trennbaren Verb steht *zu* zwischen dem Präfix und dem Verb.
@@ -61,6 +62,50 @@ table:
     - [einkaufen gehen, einkaufen zu gehen, "Ich habe keine Lust, einkaufen zu gehen."]
     - [besuchen (untrennbar), zu besuchen, "Ich habe vor, meine Oma zu besuchen."]
     - [verstehen (untrennbar), zu verstehen, "Es ist leicht, ihn zu verstehen."]
+
+# anrufen: an | zu | rufen joined as one word (one line under all three);
+# besuchen: zu apart, in front of be | suchen (one line under each word).
+diagrams:
+  - caption:
+      en: >
+        *anzurufen* and *zu besuchen*. In a separable verb, *zu* goes between the prefix and the rest of the verb, and the whole is one word. In an inseparable verb, *zu* stands in front, as a word of its own. *Zu* is shaded.
+      fa: >
+        *anzurufen* و *zu besuchen*. در *trennbares Verb* (فعل جداشدنی)، *zu* بین *Präfix* (پیشوند) و بقیهٔ فعل می‌آید و همه یک کلمه است. در *untrennbares Verb* (فعل جدانشدنی)، *zu* جدا و پیش از فعل می‌آید. *zu* رنگی است.
+      de: >
+        *anzurufen* und *zu besuchen*. Bei einem trennbaren Verb steht *zu* in der Mitte. Alles ist ein Wort. Bei einem untrennbaren Verb steht *zu* davor, als eigenes Wort. *Zu* ist farbig.
+    labels:
+      one:
+        en: one word
+        fa: یک کلمه
+        de: ein Wort
+      two:
+        en: two words
+        fa: دو کلمه
+        de: zwei Wörter
+    svg: |
+      <svg viewBox="0 0 320 208">
+        <!-- anrufen: an zu rufen, one word -->
+        <text class="note" x="160" y="16" text-anchor="middle">anrufen (trennbar)</text>
+        <rect class="surface" x="60" y="28" width="56" height="36"/>
+        <rect class="shade" x="120" y="28" width="48" height="36"/>
+        <rect class="surface" x="172" y="28" width="88" height="36"/>
+        <text class="label" x="88" y="52" text-anchor="middle">an</text>
+        <text class="label" x="144" y="52" text-anchor="middle">zu</text>
+        <text class="label" x="216" y="52" text-anchor="middle">rufen</text>
+        <line class="line" x1="60" y1="72" x2="260" y2="72"/>
+        <text class="note" x="160" y="92" text-anchor="middle">{{one}}</text>
+        <!-- besuchen: zu apart, then be suchen -->
+        <text class="note" x="160" y="124" text-anchor="middle">besuchen (untrennbar)</text>
+        <rect class="shade" x="36" y="136" width="48" height="36"/>
+        <rect class="surface" x="112" y="136" width="48" height="36"/>
+        <rect class="surface" x="164" y="136" width="96" height="36"/>
+        <text class="label" x="60" y="160" text-anchor="middle">zu</text>
+        <text class="label" x="136" y="160" text-anchor="middle">be</text>
+        <text class="label" x="212" y="160" text-anchor="middle">suchen</text>
+        <line class="line" x1="36" y1="180" x2="84" y2="180"/>
+        <line class="line" x1="112" y1="180" x2="260" y2="180"/>
+        <text class="note" x="160" y="200" text-anchor="middle">{{two}}</text>
+      </svg>
 
 examples:
   - de: Ich habe vergessen, dich anzurufen.
@@ -95,26 +140,26 @@ mistakes:
   - wrong: Ich habe vergessen, dich zu anrufen.
     right: Ich habe vergessen, dich anzurufen.
     why:
-      en: "*Anrufen* is separable, so *zu* goes inside it: *anzurufen*."
-      fa: "*anrufen* فعل جداشدنی است، پس *zu* میان آن می‌آید: *anzurufen*."
+      en: "*Anrufen* is a [[trennbares-verb]], so *zu* goes inside it: *anzurufen*."
+      fa: "*anrufen* یک [[trennbares-verb]] است، پس *zu* وسط آن می‌آید: *anzurufen*."
       de: "*Anrufen* ist trennbar. *Zu* steht in der Mitte: *anzurufen*."
   - wrong: Es ist schwer, früh auf zu stehen.
     right: Es ist schwer, früh aufzustehen.
     why:
-      en: "Prefix, *zu* and stem are written as one word: *aufzustehen*."
-      fa: "پیشوند، *zu* و بن فعل یک واژه نوشته می‌شوند: *aufzustehen*."
+      en: "The [[praefix]], *zu* and the rest of the verb are written as one word: *aufzustehen*."
+      fa: "[[praefix]]، *zu* و بقیهٔ فعل با هم یک کلمه نوشته می‌شوند: *aufzustehen*."
       de: "Präfix, *zu* und Verb schreibt man als ein Wort: *aufzustehen*."
   - wrong: Ich habe vor, meine Tante bezusuchen.
     right: Ich habe vor, meine Tante zu besuchen.
     why:
-      en: "*Be-* is an inseparable prefix, so *zu* stays in front as its own word: *zu besuchen*."
-      fa: "*be-* پیشوند جدانشدنی است، پس *zu* جدا و پیش از فعل می‌آید: *zu besuchen*."
+      en: "*Besuchen* is an [[untrennbares-verb]], so *zu* stays in front, as a word of its own: *zu besuchen*."
+      fa: "*besuchen* یک [[untrennbares-verb]] است، پس *zu* جدا و پیش از آن می‌آید: *zu besuchen*."
       de: "*Be-* ist untrennbar. *Zu* steht davor, als eigenes Wort: *zu besuchen*."
   - wrong: Hast du Lust, mit mir einzukaufen gehen?
     right: Hast du Lust, mit mir einkaufen zu gehen?
     why:
-      en: "With two verbs *zu* goes before the last one, *gehen*: *einkaufen zu gehen*."
-      fa: "اگر دو فعل باشد، *zu* پیش از فعل آخر یعنی *gehen* می‌آید: *einkaufen zu gehen*."
+      en: "With two verbs at the end, *zu* goes before the last one, *gehen*: *einkaufen zu gehen*."
+      fa: "اگر آخر جمله دو فعل باشد، *zu* پیش از فعل آخر، یعنی *gehen*، می‌آید: *einkaufen zu gehen*."
       de: "Bei zwei Verben steht *zu* vor dem letzten Verb *gehen*: *einkaufen zu gehen*."
 
 questions:
@@ -124,8 +169,8 @@ questions:
     options: [zu anrufen, anzurufen, anrufen zu]
     answer: anzurufen
     explanation:
-      en: "*Anrufen* is separable: *zu* goes between *an* and *rufen*."
-      fa: "*anrufen* فعل جداشدنی است: *zu* میان *an* و *rufen* می‌آید."
+      en: "*Anrufen* is a [[trennbares-verb]], so *zu* goes between *an* and *rufen*: *anzurufen*."
+      fa: "*anrufen* یک [[trennbares-verb]] است، پس *zu* بین *an* و *rufen* می‌آید: *anzurufen*."
       de: "*Anrufen* ist trennbar: *zu* steht zwischen *an* und *rufen*."
   - id: gap-2
     type: gap-fill
@@ -133,8 +178,8 @@ questions:
     options: [aufstehen, zu aufstehen, aufzustehen]
     answer: aufzustehen
     explanation:
-      en: "*Aufstehen* is separable: *aufzustehen*, one word."
-      fa: "*aufstehen* فعل جداشدنی است: *aufzustehen*، در یک واژه."
+      en: "*Aufstehen* is a [[trennbares-verb]], so *zu* goes inside it: *aufzustehen*. It is one word."
+      fa: "*aufstehen* یک [[trennbares-verb]] است، پس *zu* وسط آن می‌آید: *aufzustehen*. همه یک کلمه است."
       de: "*Aufstehen* ist trennbar: *aufzustehen*, ein Wort."
   - id: gap-3
     type: gap-fill
@@ -142,8 +187,8 @@ questions:
     options: [bezusuchen, zu besuchen, besuchen]
     answer: zu besuchen
     explanation:
-      en: "*Besuchen* is inseparable, so *zu* stands in front: *zu besuchen*."
-      fa: "*besuchen* فعل جدانشدنی است، پس *zu* پیش از آن می‌آید: *zu besuchen*."
+      en: "*Besuchen* is an [[untrennbares-verb]], so *zu* stays in front, as a word of its own: *zu besuchen*."
+      fa: "*besuchen* یک [[untrennbares-verb]] است، پس *zu* جدا و پیش از آن می‌آید: *zu besuchen*."
       de: "*Besuchen* ist untrennbar. *Zu* steht davor: *zu besuchen*."
   - id: gap-4
     type: gap-fill
@@ -152,7 +197,7 @@ questions:
     answer: kennenzulernen
     explanation:
       en: "*Zu* goes inside *kennenlernen*, before *lernen*: *kennenzulernen*."
-      fa: "*zu* در میان *kennenlernen* و پیش از *lernen* می‌آید: *kennenzulernen*."
+      fa: "*zu* وسط *kennenlernen* و پیش از *lernen* می‌آید: *kennenzulernen*."
       de: "*Zu* steht in *kennenlernen* vor *lernen*: *kennenzulernen*."
   - id: gap-5
     type: gap-fill
@@ -160,8 +205,8 @@ questions:
     options: [verzustehen, verstehen, zu verstehen]
     answer: zu verstehen
     explanation:
-      en: "*Ver-* is inseparable, so *zu* stands in front: *zu verstehen*."
-      fa: "*ver-* پیشوند جدانشدنی است، پس *zu* پیش از فعل می‌آید: *zu verstehen*."
+      en: "*Verstehen* is an [[untrennbares-verb]], so *zu* stays in front, as a word of its own: *zu verstehen*."
+      fa: "*verstehen* یک [[untrennbares-verb]] است، پس *zu* جدا و پیش از آن می‌آید: *zu verstehen*."
       de: "*Ver-* ist untrennbar. *Zu* steht davor: *zu verstehen*."
   - id: choice-1
     type: multiple-choice
@@ -169,8 +214,8 @@ questions:
     options: [heute zu mitkommen, heute mitzukommen, heute mitkommen zu]
     answer: heute mitzukommen
     explanation:
-      en: "*Mitkommen* is separable: *mitzukommen*, one word at the end."
-      fa: "*mitkommen* فعل جداشدنی است: *mitzukommen*، یک واژه در پایان جمله."
+      en: "*Mitkommen* is a [[trennbares-verb]], so *zu* goes inside it: *mitzukommen*."
+      fa: "*mitkommen* یک [[trennbares-verb]] است، پس *zu* وسط آن می‌آید: *mitzukommen*."
       de: "*Mitkommen* ist trennbar: *mitzukommen*, ein Wort am Ende."
   - id: choice-2
     type: multiple-choice
@@ -178,8 +223,8 @@ questions:
     options: [mit dir einzukaufen gehen., mit dir zu einkaufen gehen., mit dir einkaufen zu gehen.]
     answer: mit dir einkaufen zu gehen.
     explanation:
-      en: "With two verbs *zu* goes before the last one: *einkaufen zu gehen*."
-      fa: "اگر دو فعل باشد، *zu* پیش از فعل آخر می‌آید: *einkaufen zu gehen*."
+      en: "With two verbs at the end, *zu* goes before the last one: *einkaufen zu gehen*."
+      fa: "اگر آخر جمله دو فعل باشد، *zu* پیش از فعل آخر می‌آید: *einkaufen zu gehen*."
       de: "Bei zwei Verben steht *zu* vor dem letzten Verb: *einkaufen zu gehen*."
   - id: choice-3
     type: multiple-choice
@@ -187,128 +232,128 @@ questions:
     options: [zu ausmachen!, auszumachen!, ausmachen!]
     answer: auszumachen!
     explanation:
-      en: "*Ausmachen* is separable: *auszumachen*."
-      fa: "*ausmachen* فعل جداشدنی است: *auszumachen*."
+      en: "*Ausmachen* is a [[trennbares-verb]], so *zu* goes inside it: *auszumachen*."
+      fa: "*ausmachen* یک [[trennbares-verb]] است، پس *zu* وسط آن می‌آید: *auszumachen*."
       de: "*Ausmachen* ist trennbar: *auszumachen*."
   - id: true-1
     type: true-false
     prompt: Er hat vergessen, die Heizung auszumachen.
     answer: true
     explanation:
-      en: "*Ausmachen* is separable, and *auszumachen* is one word. The sentence is correct."
-      fa: "*ausmachen* فعل جداشدنی است و *auszumachen* یک واژه است. جمله درست است."
+      en: "*Ausmachen* is a [[trennbares-verb]], so *zu* goes inside it: *auszumachen*. The sentence is correct."
+      fa: "*ausmachen* یک [[trennbares-verb]] است، پس *zu* وسط آن می‌آید: *auszumachen*. جمله درست است."
       de: "*Ausmachen* ist trennbar, *auszumachen* ist ein Wort. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Wir haben vor, im Juli umzuziehen.
     answer: true
     explanation:
-      en: "*Umziehen* is separable: *umzuziehen*. The sentence is correct."
-      fa: "*umziehen* فعل جداشدنی است: *umzuziehen*. جمله درست است."
+      en: "*Umziehen* is a [[trennbares-verb]], so *zu* goes inside it: *umzuziehen*. The sentence is correct."
+      fa: "*umziehen* یک [[trennbares-verb]] است، پس *zu* وسط آن می‌آید: *umzuziehen*. جمله درست است."
       de: "*Umziehen* ist trennbar: *umzuziehen*. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Es ist Zeit, zu aufstehen.
     answer: false
     explanation:
-      en: "*Aufstehen* is separable, so *zu* goes inside it: *aufzustehen*."
-      fa: "*aufstehen* فعل جداشدنی است، پس *zu* میان آن می‌آید: *aufzustehen*."
+      en: "*Aufstehen* is a [[trennbares-verb]], so *zu* goes inside it: *aufzustehen*."
+      fa: "*aufstehen* یک [[trennbares-verb]] است، پس *zu* وسط آن می‌آید: *aufzustehen*."
       de: "*Aufstehen* ist trennbar. *Zu* steht in der Mitte: *aufzustehen*."
   - id: true-4
     type: true-false
     prompt: Ich versuche, meine Eltern oft zu besuchen.
     answer: true
     explanation:
-      en: "*Besuchen* is inseparable, so *zu* stands in front: *zu besuchen*. The sentence is correct."
-      fa: "*besuchen* فعل جدانشدنی است، پس *zu* پیش از آن می‌آید: *zu besuchen*. جمله درست است."
+      en: "*Besuchen* is an [[untrennbares-verb]], so *zu* stays in front, as a word of its own: *zu besuchen*. The sentence is correct."
+      fa: "*besuchen* یک [[untrennbares-verb]] است، پس *zu* جدا و پیش از آن می‌آید: *zu besuchen*. جمله درست است."
       de: "*Besuchen* ist untrennbar. *Zu* steht davor: *zu besuchen*. Der Satz ist richtig."
   - id: true-5
     type: true-false
     prompt: Ich habe keine Zeit, die Wohnung aufräumen.
     answer: false
     explanation:
-      en: "After *keine Zeit haben* the infinitive needs *zu*, here inside the separable verb: *aufzuräumen*."
-      fa: "پس از *keine Zeit haben* مصدر *zu* لازم دارد که این‌جا میان فعل جداشدنی می‌آید: *aufzuräumen*."
+      en: "After *keine Zeit haben* the second verb needs *zu*. *Aufräumen* is a [[trennbares-verb]], so *zu* goes inside it: *aufzuräumen*."
+      fa: "بعد از *keine Zeit haben* فعل دوم *zu* لازم دارد. *aufräumen* یک [[trennbares-verb]] است، پس *zu* وسط آن می‌آید: *aufzuräumen*."
       de: "Nach *keine Zeit haben* braucht der Infinitiv *zu*, hier in der Mitte: *aufzuräumen*."
   - id: true-6
     type: true-false
     prompt: Sie hat versucht, mich zu erreichen.
     answer: true
     explanation:
-      en: "*Erreichen* is inseparable, so *zu* stands in front: *zu erreichen*. The sentence is correct."
-      fa: "*erreichen* فعل جدانشدنی است، پس *zu* پیش از آن می‌آید: *zu erreichen*. جمله درست است."
+      en: "*Erreichen* is an [[untrennbares-verb]], so *zu* stays in front, as a word of its own: *zu erreichen*. The sentence is correct."
+      fa: "*erreichen* یک [[untrennbares-verb]] است، پس *zu* جدا و پیش از آن می‌آید: *zu erreichen*. جمله درست است."
       de: "*Erreichen* ist untrennbar. *Zu* steht davor: *zu erreichen*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich habe vergessen, meine Mutter ___ (anrufen).
     answers: [anzurufen]
     explanation:
-      en: "*Anrufen* is separable: *anzurufen*."
-      fa: "*anrufen* فعل جداشدنی است: *anzurufen*."
+      en: "*Anrufen* is a [[trennbares-verb]], so *zu* goes inside it: *anzurufen*."
+      fa: "*anrufen* یک [[trennbares-verb]] است، پس *zu* وسط آن می‌آید: *anzurufen*."
       de: "*Anrufen* ist trennbar: *anzurufen*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Hast du Lust, am Samstag ___ (mitkommen)?
     answers: [mitzukommen]
     explanation:
-      en: "*Mitkommen* is separable: *mitzukommen*."
-      fa: "*mitkommen* فعل جداشدنی است: *mitzukommen*."
+      en: "*Mitkommen* is a [[trennbares-verb]], so *zu* goes inside it: *mitzukommen*."
+      fa: "*mitkommen* یک [[trennbares-verb]] است، پس *zu* وسط آن می‌آید: *mitzukommen*."
       de: "*Mitkommen* ist trennbar: *mitzukommen*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Es ist Zeit, die Küche ___ (aufräumen).
     answers: [aufzuräumen]
     explanation:
-      en: "*Aufräumen* is separable: *aufzuräumen*."
-      fa: "*aufräumen* فعل جداشدنی است: *aufzuräumen*."
+      en: "*Aufräumen* is a [[trennbares-verb]], so *zu* goes inside it: *aufzuräumen*."
+      fa: "*aufräumen* یک [[trennbares-verb]] است، پس *zu* وسط آن می‌آید: *aufzuräumen*."
       de: "*Aufräumen* ist trennbar: *aufzuräumen*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Ich habe vor, nächstes Jahr meine Freunde in Rom ___ (besuchen).
     answers: [zu besuchen]
     explanation:
-      en: "*Besuchen* is inseparable: *zu besuchen*, two words."
-      fa: "*besuchen* فعل جدانشدنی است: *zu besuchen*، در دو واژه."
+      en: "*Besuchen* is an [[untrennbares-verb]], so *zu* stays in front, as a word of its own: *zu besuchen*, two words."
+      fa: "*besuchen* یک [[untrennbares-verb]] است، پس *zu* جدا و پیش از آن می‌آید: *zu besuchen*، یعنی دو کلمه."
       de: "*Besuchen* ist untrennbar: *zu besuchen*, zwei Wörter."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Wir haben beschlossen, um acht Uhr ___ (losfahren).
     answers: [loszufahren]
     explanation:
-      en: "*Losfahren* is separable: *loszufahren*."
-      fa: "*losfahren* فعل جداشدنی است: *loszufahren*."
+      en: "*Losfahren* is a [[trennbares-verb]], so *zu* goes inside it: *loszufahren*."
+      fa: "*losfahren* یک [[trennbares-verb]] است، پس *zu* وسط آن می‌آید: *loszufahren*."
       de: "*Losfahren* ist trennbar: *loszufahren*."
   - id: typed-gap-6
     type: typed-gap-fill
     prompt: Der Arzt hat mir empfohlen, mit dem Rauchen ___ (aufhören).
     answers: [aufzuhören]
     explanation:
-      en: "*Aufhören* is separable: *aufzuhören*."
-      fa: "*aufhören* فعل جداشدنی است: *aufzuhören*."
+      en: "*Aufhören* is a [[trennbares-verb]], so *zu* goes inside it: *aufzuhören*."
+      fa: "*aufhören* یک [[trennbares-verb]] است، پس *zu* وسط آن می‌آید: *aufzuhören*."
       de: "*Aufhören* ist trennbar: *aufzuhören*."
   - id: error-1
     type: find-error
     prompt: Ich habe vergessen, meine Mutter anrufen.
     answer: anrufen
     explanation:
-      en: "After *vergessen* the infinitive needs *zu*, inside the separable verb: *anzurufen*."
-      fa: "پس از *vergessen* مصدر *zu* لازم دارد که میان فعل جداشدنی می‌آید: *anzurufen*."
+      en: "After *vergessen* the second verb needs *zu*. *Anrufen* is a [[trennbares-verb]], so *zu* goes inside it: *anzurufen*."
+      fa: "بعد از *vergessen* فعل دوم *zu* لازم دارد. *anrufen* یک [[trennbares-verb]] است، پس *zu* وسط آن می‌آید: *anzurufen*."
       de: "Nach *vergessen* braucht der Infinitiv *zu*, in der Mitte: *anzurufen*."
   - id: error-2
     type: find-error
     prompt: Es ist leicht, diese Wörter zuverstehen.
     answer: zuverstehen
     explanation:
-      en: "*Verstehen* is inseparable, so *zu* is a word of its own: *zu verstehen*."
-      fa: "*verstehen* فعل جدانشدنی است، پس *zu* واژه‌ای جداست: *zu verstehen*."
+      en: "*Verstehen* is an [[untrennbares-verb]], so *zu* stays in front, as a word of its own: *zu verstehen*."
+      fa: "*verstehen* یک [[untrennbares-verb]] است، پس *zu* جدا و پیش از آن می‌آید: *zu verstehen*."
       de: "*Verstehen* ist untrennbar. *Zu* ist ein eigenes Wort: *zu verstehen*."
   - id: order-1
     type: word-order
     answers:
       - ["ich habe vergessen,", dich, anzurufen]
     explanation:
-      en: "The main clause first, then *dich*, and *anzurufen* closes the sentence."
-      fa: "اول جملهٔ پایه، سپس *dich*، و در پایان *anzurufen*."
+      en: "The [[hauptsatz]] comes first, then *dich*, and *anzurufen* closes the sentence."
+      fa: "اول [[hauptsatz]] می‌آید، بعد *dich* و آخر از همه *anzurufen*."
       de: "Zuerst der Hauptsatz, dann *dich*, am Ende *anzurufen*."
   - id: match-1
     type: matching
@@ -318,8 +363,8 @@ questions:
       - [aufstehen, aufzustehen]
       - [verstehen, zu verstehen]
     explanation:
-      en: "Separable verbs take *zu* inside (*anzurufen*, *aufzustehen*); inseparable ones take it in front (*zu besuchen*, *zu verstehen*)."
-      fa: "فعل‌های جداشدنی *zu* را در میان می‌گیرند (*anzurufen*، *aufzustehen*) و فعل‌های جدانشدنی پیش از خود (*zu besuchen*، *zu verstehen*)."
+      en: "In a [[trennbares-verb]], *zu* goes inside (*anzurufen*, *aufzustehen*). In an [[untrennbares-verb]], *zu* stands in front, as a word of its own (*zu besuchen*, *zu verstehen*)."
+      fa: "در [[trennbares-verb]]، *zu* وسط فعل می‌آید (*anzurufen*، *aufzustehen*). در [[untrennbares-verb]]، *zu* جدا و پیش از فعل می‌آید (*zu besuchen*، *zu verstehen*)."
       de: "Trennbare Verben haben *zu* in der Mitte (*anzurufen*, *aufzustehen*), untrennbare davor (*zu besuchen*, *zu verstehen*)."
 
 review:
