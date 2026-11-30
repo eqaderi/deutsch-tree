@@ -56,7 +56,8 @@ export function RichText({
 }) {
   return parts.map((part, index) =>
     matchPart<ReactNode>(part, {
-      text: (text) => text,
+      text: (text) =>
+        index > 0 && text.startsWith(HALF_SPACE) ? <HalfSpaceAfterGerman key={index} text={text} /> : text,
       german: (de) => (
         <German key={index} className={prose && isGermanSentence(de) ? 'de-sentence' : undefined}>
           {de}
@@ -64,6 +65,24 @@ export function RichText({
       ),
       term: (term) => termAt?.(term, index) ?? <TermName key={index} term={term} />,
     }),
+  )
+}
+
+const HALF_SPACE = '‌'
+
+/**
+ * Persian text that a half-space joins to the German before it: a German name
+ * with a Persian ending, «*Modalverb*‌ها» (content/persian-style.md, §3).
+ * Between Persian letters the half-space shows as a little room; next to
+ * Latin letters it has no width, and the ending would touch the name. The
+ * half-space keeps that room here.
+ */
+function HalfSpaceAfterGerman({ text }: { text: string }) {
+  return (
+    <>
+      <span className="half-space">{HALF_SPACE}</span>
+      {text.slice(HALF_SPACE.length)}
+    </>
   )
 }
 

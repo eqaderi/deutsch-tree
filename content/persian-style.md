@@ -164,8 +164,8 @@ also holds the term's plain explanation in English and Persian (format:
   مشترک», which names only «خود». A translation of the German name, or a
   name only German textbooks use, is not an equivalent: *Satzklammer*,
   *Wechselpräposition*, *Negativartikel*, *Nullartikel*, *n-Deklination*,
-  *Modalpartikel*, *gemischtes Verb* and *Konjunktiv I* have none, and the
-  text says in words what they are.
+  *Modalpartikel*, *gemischtes Verb*, *Konjunktiv I* and *Position 2* have
+  none, and the text says in words what they are («جای دوم»).
 - **The everyday terms stay Persian only**: فعل، اسم، فاعل، مفعول، مفرد،
   جمع. Everyone knows them, so they need neither a German name nor an
   equivalent.
@@ -181,19 +181,25 @@ also holds the term's plain explanation in English and Persian (format:
   write the name as plain text. In a caption, which is a sentence, give the
   equivalent at its first mention: «*Dativ* (حالت مفعول باواسطه)».
 - **A title or a chapter name names a term the same way**: the German name
-  first, the equivalent in brackets after it, never the Persian name alone
+  first, the equivalent in brackets after it, never the Persian name first
   and never «حالت *Dativ*». Only the term the node or chapter is about gets
-  the brackets; a term it just mentions goes by its name. A term with no
-  equivalent may take a short plain description after a colon.
+  the brackets; a term it just mentions goes by its name, or by its plain
+  Persian name where that is shorter and clearer, mostly a word that
+  describes another: «فعل‌های باقاعده»، «فعل‌های جداشدنی». A term with no
+  equivalent may take a short plain description after a colon. A title fits
+  in about two lines on a phone, so a long list of words ends early with «…».
 
   | Not | But |
   |---|---|
   | گذشتهٔ نقلی (*Perfekt*) با *sein* | *Perfekt* (گذشتهٔ نقلی) با *sein* |
   | ضمیرهای شخصی در حالت *Dativ* | *Personalpronomen* (ضمیر شخصی) در *Dativ* |
   | پرسش با واژهٔ پرسشی (*W-Frage*) | *W-Frage*: سؤال با کلمهٔ پرسشی |
+  | *Präsens* (زمان حال): فعل‌های *regelmäßig* | *Präsens* (زمان حال): فعل‌های باقاعده |
 
-  A table heading or a label names the term alone, «*Dativ*», since the
-  title and the rule above it have named it. English titles use the
+  A table heading names the term alone, «*Dativ*», since the title and the
+  rule above it have named it. A diagram's label holds no German, so it
+  names a term by its equivalent alone («جملهٔ پیرو») or, where there is
+  none, in plain words («جای دوم»). English titles use the
   glossary's English name (separable verb, *Perfekt*) without an
   equivalent. The other words of a title, a heading or a label are the
   everyday words of §1 and the app's words below: «کلمه»، «سؤال»، «جواب»،

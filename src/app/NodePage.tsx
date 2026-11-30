@@ -186,7 +186,10 @@ function BuildsOn({ node }: { node: NodeSummary }) {
         {earlier.map((other) => (
           <li key={other.id}>
             <Link to={`/node/${other.id}`}>
-              <RichText parts={other.title[language]} />
+              {/* One box for the title: in the link's flex box, each loose piece of text would lose its spaces. */}
+              <span>
+                <RichText parts={other.title[language]} />
+              </span>
             </Link>
             {other.status === 'coming-soon' ? (
               <span className="tag">{strings.comingSoon}</span>

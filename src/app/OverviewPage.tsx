@@ -78,7 +78,10 @@ export function OverviewPage() {
                   <article key={node.id} className="panel">
                     <h4>
                       <Link to={`/node/${node.id}`}>
-                        <RichText parts={node.title[language]} />
+                        {/* One box for the title: in the link's flex box, each loose piece of text would lose its spaces. */}
+                        <span>
+                          <RichText parts={node.title[language]} />
+                        </span>
                       </Link>
                     </h4>
                     <GrammarTableView table={table} />
