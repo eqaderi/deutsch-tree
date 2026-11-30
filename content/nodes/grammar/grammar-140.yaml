@@ -14,23 +14,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      Position 1 does not have to be the subject. A time (*morgen*, *am
-      Montag*), a place (*in Berlin*) or another part of the sentence can
-      stand there. The verb still stays in position 2, so the subject moves
-      behind the verb: *Morgen fahre ich nach Stuttgart.* This is called
-      inversion, and it is very common, above all with a time at the start.
-      English keeps the subject before the verb ("Tomorrow I go"); German
-      does not.
+    rule: |
+      Position 1 does not have to be the [[subjekt]]: a time such as *morgen* or a place such as *in Berlin* can stand there. The verb still stays in [[position-2]], so the subject moves behind it: *Morgen fahre ich nach Stuttgart.* This is called [[inversion]].
+    points:
+      - |
+        English keeps the subject before the verb: "Tomorrow I am going". German does not: after *morgen* comes the verb, then *ich*.
+      - |
+        Position 1 is one part of the sentence, however many words it has: *am Montag*, *in Hamburg*, *um acht Uhr*. The verb comes right after the whole part: *Am Montag beginnt der Kurs.*
+      - |
+        The subject still decides the [[endung]] of the verb, even after it: *Heute kocht mein Vater.* *Mein Vater* is like *er*, so the verb ends in *-t*.
   fa:
-    rule: >
-      جایگاه اول همیشه از آنِ فاعل نیست. یک قید زمان (*morgen*، *am Montag*)،
-      یک قید مکان (*in Berlin*) یا جزء دیگری از جمله هم می‌تواند در آغاز
-      بیاید. فعل باز هم در جایگاه دوم می‌ماند، پس فاعل به پس از فعل می‌رود:
-      *Morgen fahre ich nach Stuttgart.* به این جابه‌جایی *Inversion* می‌گویند
-      و بسیار رایج است، به‌ویژه وقتی جمله با قید زمان آغاز شود. در فارسی
-      می‌توان گفت «فردا من می‌روم»، ولی در آلمانی، وقتی جزء دیگری در آغاز آمده
-      باشد، فاعل نمی‌تواند پیش از فعل بماند.
+    rule: |
+      در فارسی می‌توانیم جمله را با زمان شروع کنیم: «فردا من به اشتوتگارت می‌روم». در زبان آلمانی هم می‌شود، ولی فعل در [[position-2]] می‌ماند و [[subjekt]] به بعد از فعل می‌رود: *Morgen fahre ich nach Stuttgart.* به این جابه‌جایی [[inversion]] می‌گویند.
+    points:
+      - |
+        اول جمله می‌تواند یک زمان باشد، مثل *morgen* (فردا) و *am Montag* (دوشنبه)، یا یک جا، مثل *in Hamburg* (در هامبورگ). فعل درست بعد از آن می‌آید و بعد فاعل.
+      - |
+        اول جمله یک بخش است، هر چند کلمه که داشته باشد. *am Montag* یا *um acht Uhr* (ساعت هشت) با هم اول جمله‌اند و فعل بعد از کل آن می‌آید: *Am Montag beginnt der Kurs.* (کلاس دوشنبه شروع می‌شود).
+      - |
+        فعل باز هم با فاعل جور می‌شود، حتی وقتی فاعل بعد از آن است: *Heute kocht mein Vater.* (امروز پدرم آشپزی می‌کند). *mein Vater* مثل *er* است، پس فعل *-t* می‌گیرد.
   de:
     rule: >
       Auf Position 1 muss nicht das Subjekt stehen. Dort kann auch eine Zeit
@@ -38,6 +40,17 @@ explanations:
       stehen. Das Verb bleibt auf Position 2. Das Subjekt steht dann nach dem
       Verb: *Morgen fahre ich nach Stuttgart.* Das heißt Inversion. Man macht
       das sehr oft, vor allem mit einer Zeit am Anfang.
+
+patterns:
+  - slots:
+      - de: Morgen
+        role: other
+      - de: fahre
+        role: verb
+      - de: ich
+        role: subject
+      - de: nach Stuttgart
+        role: other
 
 table:
   columns:
@@ -126,20 +139,20 @@ mistakes:
   - wrong: Morgen ich fahre nach Stuttgart.
     right: Morgen fahre ich nach Stuttgart.
     why:
-      en: "*Morgen* is position 1, so the verb comes next and the subject *ich* after it."
-      fa: "*morgen* جایگاه اول است، پس فعل بلافاصله پس از آن می‌آید و فاعل *ich* پس از فعل."
+      en: "*Morgen* is position 1, so the verb comes next and the [[subjekt]] *ich* after it."
+      fa: "*morgen* اول جمله است، پس فعل درست بعد از آن می‌آید و فاعل، یعنی *ich*، بعد از فعل. در فارسی «فردا من می‌روم» درست است، ولی در زبان آلمانی فعل باید در [[position-2]] بماند."
       de: "*Morgen* ist Position 1. Dann kommt das Verb und danach das Subjekt *ich*."
   - wrong: Heute ich bin müde.
     right: Heute bin ich müde.
     why:
-      en: "The verb stays in position 2, also when *heute* comes first."
-      fa: "فعل در جایگاه دوم می‌ماند، حتی وقتی *heute* در آغاز جمله است."
+      en: "The verb stays in [[position-2]], also when *heute* comes first."
+      fa: "فعل در [[position-2]] می‌ماند، حتی وقتی *heute* (امروز) اول جمله است: *Heute bin ich müde.*"
       de: "Das Verb bleibt auf Position 2, auch wenn *heute* am Anfang steht."
   - wrong: Am Montag der Kurs beginnt.
     right: Am Montag beginnt der Kurs.
     why:
-      en: "*Am Montag* is one position. The verb comes right after it, then the subject."
-      fa: "*am Montag* یک جایگاه است. فعل بلافاصله پس از آن می‌آید و سپس فاعل."
+      en: "*Am Montag* is one part, so it fills position 1. The verb comes right after it, then the [[subjekt]]."
+      fa: "*am Montag* یک بخش است و اول جمله را پر می‌کند. فعل درست بعد از آن می‌آید و بعد [[subjekt]]."
       de: "*Am Montag* ist eine Position. Danach kommt das Verb, dann das Subjekt."
 
 questions:
@@ -150,7 +163,7 @@ questions:
     answer: fahre ich
     explanation:
       en: "After *morgen* in position 1 the verb comes next, then *ich*."
-      fa: "پس از *morgen* در جایگاه اول، فعل می‌آید و سپس *ich*."
+      fa: "*morgen* اول جمله است، پس اول فعل می‌آید و بعد *ich*."
       de: "Nach *morgen* auf Position 1 kommt das Verb, dann *ich*."
   - id: gap-2
     type: gap-fill
@@ -158,8 +171,8 @@ questions:
     options: [bin ich, ich bin, ist ich]
     answer: bin ich
     explanation:
-      en: "The verb stays in position 2: *Heute bin ich müde.*"
-      fa: "فعل در جایگاه دوم می‌ماند: *Heute bin ich müde.*"
+      en: "The verb stays in [[position-2]]: *Heute bin ich müde.*"
+      fa: "فعل در [[position-2]] می‌ماند: *Heute bin ich müde.*"
       de: "Das Verb bleibt auf Position 2: *Heute bin ich müde.*"
   - id: gap-3
     type: gap-fill
@@ -168,7 +181,7 @@ questions:
     answer: spielen wir
     explanation:
       en: "*Am Samstag* is position 1, then the verb, then *wir*."
-      fa: "*am Samstag* جایگاه اول است، سپس فعل و بعد *wir* می‌آید."
+      fa: "*am Samstag* (شنبه) اول جمله است، بعد فعل می‌آید و بعد *wir*."
       de: "*Am Samstag* ist Position 1, dann das Verb, dann *wir*."
   - id: gap-4
     type: gap-fill
@@ -176,8 +189,8 @@ questions:
     options: [wohnt, wohnen, wohnst]
     answer: wohnt
     explanation:
-      en: "The subject is *meine Tante* (*sie*), after the verb. So the verb ends in *-t*."
-      fa: "فاعل *meine Tante* (*sie*) است که پس از فعل آمده، پس شناسهٔ فعل *-t* است."
+      en: "The [[subjekt]] is *meine Tante*, after the verb. It is like *sie*, so the verb ends in *-t*."
+      fa: "[[subjekt]] جمله *meine Tante* است که بعد از فعل آمده است. مثل *sie* است، پس فعل *-t* می‌گیرد."
       de: "Das Subjekt ist *meine Tante* (*sie*). Es steht nach dem Verb. Das Verb hat *-t*."
   - id: choice-1
     type: multiple-choice
@@ -185,8 +198,8 @@ questions:
     options: [Am Abend kocht mein Mann., Am Abend mein Mann kocht., Am Abend kochen mein Mann.]
     answer: Am Abend kocht mein Mann.
     explanation:
-      en: "The verb in position 2, the subject *mein Mann* after it, with *-t*."
-      fa: "فعل در جایگاه دوم می‌آید و فاعل *mein Mann* پس از آن؛ شناسهٔ فعل *-t* است."
+      en: "The verb is in [[position-2]], and the [[subjekt]] *mein Mann* comes after it. *Mein Mann* is like *er*, so *kocht*."
+      fa: "فعل در [[position-2]] است و [[subjekt]]، یعنی *mein Mann* (شوهرم)، بعد از آن می‌آید. *mein Mann* مثل *er* است، پس *kocht*."
       de: "Das Verb auf Position 2, danach das Subjekt *mein Mann*. Das Verb hat *-t*."
   - id: choice-2
     type: multiple-choice
@@ -195,7 +208,7 @@ questions:
     answer: Jetzt haben wir Zeit.
     explanation:
       en: "*Jetzt* is position 1, so the verb comes next and *wir* after it."
-      fa: "*jetzt* جایگاه اول است، پس فعل پس از آن می‌آید و *wir* پس از فعل."
+      fa: "*jetzt* (الان) اول جمله است، پس فعل بعد از آن می‌آید و *wir* بعد از فعل."
       de: "*Jetzt* ist Position 1. Dann kommt das Verb und danach *wir*."
   - id: choice-3
     type: multiple-choice
@@ -208,8 +221,8 @@ questions:
       ]
     answer: Im Sommer fahren meine Eltern nach Italien.
     explanation:
-      en: "The verb in position 2, the subject right after it, then the rest."
-      fa: "فعل در جایگاه دوم می‌آید، فاعل بلافاصله پس از آن و سپس بقیهٔ جمله."
+      en: "The verb is in [[position-2]], the [[subjekt]] right after it, then the rest."
+      fa: "فعل در [[position-2]] است، [[subjekt]] درست بعد از آن و بعد بقیهٔ جمله."
       de: "Das Verb auf Position 2, das Subjekt direkt danach, dann der Rest."
   - id: true-1
     type: true-false
@@ -217,55 +230,55 @@ questions:
     answer: false
     explanation:
       en: "After *heute* the verb comes next: *Heute arbeite ich zu Hause.*"
-      fa: "پس از *heute* فعل می‌آید: *Heute arbeite ich zu Hause.*"
+      fa: "بعد از *heute* اول فعل می‌آید: *Heute arbeite ich zu Hause.*"
       de: "Nach *heute* kommt das Verb: *Heute arbeite ich zu Hause.*"
   - id: true-2
     type: true-false
     prompt: Am Sonntag schlafen wir lange.
     answer: true
     explanation:
-      en: "*Am Sonntag* is position 1, *schlafen* position 2, *wir* after it. The sentence is correct."
-      fa: "*am Sonntag* جایگاه اول است، *schlafen* جایگاه دوم و *wir* پس از آن. جمله درست است."
+      en: "*Am Sonntag* is position 1, *schlafen* is in [[position-2]], and *wir* comes after it. The sentence is correct."
+      fa: "*am Sonntag* (یکشنبه) اول جمله است، *schlafen* در [[position-2]] و *wir* بعد از آن. جمله درست است."
       de: "*Am Sonntag* ist Position 1, *schlafen* Position 2, dann *wir*. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Um neun Uhr beginnt der Film.
     answer: true
     explanation:
-      en: "The time is position 1, the verb position 2, then the subject. The sentence is correct."
-      fa: "زمان در جایگاه اول است، فعل در جایگاه دوم و سپس فاعل. جمله درست است."
+      en: "The time is position 1, the verb is in [[position-2]], then the [[subjekt]]. The sentence is correct."
+      fa: "زمان اول جمله است، فعل در [[position-2]] و بعد [[subjekt]]. جمله درست است."
       de: "Die Zeit ist Position 1, das Verb Position 2, dann das Subjekt. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Morgen Lisa kommt aus Paris.
     answer: false
     explanation:
-      en: "The verb must come second: *Morgen kommt Lisa aus Paris.*"
-      fa: "فعل باید در جایگاه دوم باشد: *Morgen kommt Lisa aus Paris.*"
+      en: "The verb must be in [[position-2]]: *Morgen kommt Lisa aus Paris.*"
+      fa: "فعل باید در [[position-2]] باشد: *Morgen kommt Lisa aus Paris.*"
       de: "Das Verb steht auf Position 2: *Morgen kommt Lisa aus Paris.*"
   - id: true-5
     type: true-false
     prompt: In Berlin wohnen meine Eltern.
     answer: true
     explanation:
-      en: "*In Berlin* is position 1, the verb position 2, the subject after it. The sentence is correct."
-      fa: "*in Berlin* جایگاه اول است، فعل جایگاه دوم و فاعل پس از آن. جمله درست است."
+      en: "*In Berlin* is position 1, the verb is in [[position-2]], and the [[subjekt]] comes after it. The sentence is correct."
+      fa: "*in Berlin* اول جمله است، فعل در [[position-2]] و [[subjekt]] بعد از آن. جمله درست است."
       de: "*In Berlin* ist Position 1, das Verb Position 2, dann das Subjekt. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Heute ___ (kochen) mein Bruder.
     answers: [kocht]
     explanation:
-      en: "The verb is in position 2; its subject *mein Bruder* (*er*) comes after it, so *-t*."
-      fa: "فعل در جایگاه دوم است و فاعلش *mein Bruder* (*er*) پس از آن می‌آید، پس شناسهٔ *-t* می‌گیرد."
+      en: "The verb is in [[position-2]], and its [[subjekt]] *mein Bruder* comes after it. *Mein Bruder* is like *er*, so *-t*."
+      fa: "فعل در [[position-2]] است و [[subjekt]] آن، یعنی *mein Bruder* (برادرم)، بعد از آن می‌آید. *mein Bruder* مثل *er* است، پس فعل *-t* می‌گیرد."
       de: "Das Verb steht auf Position 2. Das Subjekt *mein Bruder* (*er*) kommt danach: *-t*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Morgen ___ (fahren) wir nach Hamburg.
     answers: [fahren]
     explanation:
-      en: "The subject *wir* comes after the verb, and with *wir* the ending is *-en*."
-      fa: "فاعل *wir* پس از فعل آمده و با *wir* شناسهٔ فعل *-en* است."
+      en: "The [[subjekt]] *wir* comes after the verb, and with *wir* the verb ends in *-en*."
+      fa: "[[subjekt]]، یعنی *wir*، بعد از فعل آمده است و با *wir* فعل *-en* می‌گیرد."
       de: "Das Subjekt *wir* steht nach dem Verb. Bei *wir* ist die Endung *-en*."
   - id: order-1
     type: word-order
@@ -273,8 +286,8 @@ questions:
       - [heute, kocht, mein Vater]
       - [mein Vater, kocht, heute]
     explanation:
-      en: "The verb stays in position 2. If *heute* comes first, the subject goes after the verb."
-      fa: "فعل در جایگاه دوم می‌ماند. اگر *heute* در آغاز بیاید، فاعل پس از فعل می‌رود."
+      en: "The verb stays in [[position-2]]. If *heute* comes first, the [[subjekt]] goes after the verb."
+      fa: "فعل در [[position-2]] می‌ماند. اگر *heute* اول بیاید، [[subjekt]] به بعد از فعل می‌رود."
       de: "Das Verb bleibt auf Position 2. Steht *heute* am Anfang, kommt das Subjekt nach dem Verb."
   - id: order-2
     type: word-order
@@ -282,8 +295,8 @@ questions:
       - [am Montag, beginnt, der Kurs]
       - [der Kurs, beginnt, am Montag]
     explanation:
-      en: "The verb stays in position 2. If *am Montag* comes first, the subject goes after the verb."
-      fa: "فعل در جایگاه دوم می‌ماند. اگر *am Montag* در آغاز بیاید، فاعل پس از فعل می‌رود."
+      en: "The verb stays in [[position-2]]. If *am Montag* comes first, the [[subjekt]] goes after the verb."
+      fa: "فعل در [[position-2]] می‌ماند. اگر *am Montag* اول بیاید، [[subjekt]] به بعد از فعل می‌رود."
       de: "Das Verb bleibt auf Position 2. Steht *am Montag* am Anfang, kommt das Subjekt nach dem Verb."
   - id: order-3
     type: word-order
@@ -291,8 +304,8 @@ questions:
       - [in Hamburg, wohnt, meine Schwester]
       - [meine Schwester, wohnt, in Hamburg]
     explanation:
-      en: "The verb stays in position 2. If *in Hamburg* comes first, the subject goes after the verb."
-      fa: "فعل در جایگاه دوم می‌ماند. اگر *in Hamburg* در آغاز بیاید، فاعل پس از فعل می‌رود."
+      en: "The verb stays in [[position-2]]. If *in Hamburg* comes first, the [[subjekt]] goes after the verb."
+      fa: "فعل در [[position-2]] می‌ماند. اگر *in Hamburg* اول بیاید، [[subjekt]] به بعد از فعل می‌رود."
       de: "Das Verb bleibt auf Position 2. Steht *in Hamburg* am Anfang, kommt das Subjekt nach dem Verb."
 
 review:
