@@ -15,24 +15,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Lassen* + infinitive says that you do not do something yourself: you
-      have someone else do it for you, often a firm or an expert. *Ich lasse
-      mein Auto reparieren.* (I'm having my car repaired.) Compare *Ich
-      repariere mein Auto*: I do it myself. *Lassen* is conjugated and stands
-      in position 2; the infinitive goes to the end, without *zu*, and closes
-      the *Satzklammer*. With *du* and *er* / *sie* / *es* the vowel takes an
-      umlaut: *du lässt*, *er lässt*; but *ihr lasst*.
+    rule: |
+      English says "I'm having my car repaired": someone else does the work, often a firm or an expert. German says this with *lassen* and an [[infinitiv]]: *Ich lasse mein Auto reparieren.*
+    points:
+      - |
+        Without *lassen*, you do the work yourself: *Ich repariere mein Auto.* (I repair my car myself)
+      - |
+        *Lassen* stands in [[position-2]] and fits the [[subjekt]]. The second verb goes to the very end as an [[infinitiv]]. The two make the [[satzklammer]], as with a [[modalverb]].
+      - |
+        The second verb takes no *zu*, and it is not a [[partizip-2]], although English says "have it cleaned": *Ich lasse meine Jacke reinigen.*
+      - |
+        With *du* and *er/sie/es*, the *a* takes an [[umlaut]]: *du lässt*, *er lässt*. With *ihr* it does not: *ihr lasst*.
   fa:
-    rule: >
-      *lassen* + مصدر یعنی کاری را خودتان انجام نمی‌دهید، بلکه کس دیگری،
-      اغلب یک شرکت یا متخصص، آن را برایتان انجام می‌دهد: *Ich lasse mein
-      Auto reparieren.* (ماشینم را می‌دهم تعمیر کنند.) مقایسه کنید: *Ich
-      repariere mein Auto.* یعنی خودم آن را تعمیر می‌کنم. *lassen* صرف
-      می‌شود و در جایگاه دوم می‌آید؛ مصدر بدون *zu* به پایان جمله می‌رود و
-      قاب جمله (*Satzklammer*) را می‌بندد. واکهٔ *lassen* با *du* و
-      *er/sie/es* دو نقطه (*Umlaut*) می‌گیرد: *du lässt*، *er lässt*؛ اما
-      *ihr lasst*.
+    rule: |
+      در فارسی می‌گوییم «ماشینم را می‌دهم تعمیر کنند»، یعنی کس دیگری، مثلاً تعمیرگاه، کار را انجام می‌دهد. در زبان آلمانی همین را با *lassen* و یک [[infinitiv]] می‌گوییم: *Ich lasse mein Auto reparieren.*
+    points:
+      - |
+        بدون *lassen*، کار را خودتان انجام می‌دهید: *Ich repariere mein Auto.* (ماشینم را خودم تعمیر می‌کنم)
+      - |
+        *lassen* در [[position-2]] می‌آید و با فاعل جور می‌شود. فعل دوم به شکل [[infinitiv]] به آخر جمله می‌رود. این دو فعل، مثل یک [[modalverb]] و فعل دومش، [[satzklammer]] را می‌سازند.
+      - |
+        فعل دوم *zu* نمی‌گیرد و [[partizip-2]] هم نیست: *Ich lasse meine Jacke reinigen.* (کاپشنم را به خشک‌شویی می‌دهم)
+      - |
+        با *du* و *er/sie/es*، روی *a* دو نقطه ([[umlaut]]) می‌آید: *du lässt*، *er lässt*. ولی با *ihr* دو نقطه نمی‌آید: *ihr lasst*.
   de:
     rule: >
       Mit *lassen* + Infinitiv sagt man: Ich mache das nicht selbst. Eine
@@ -43,6 +48,17 @@ explanations:
       *er/sie/es* hat *lassen* einen Umlaut: *du lässt*, *er lässt*. Aber:
       *ihr lasst*.
 
+patterns:
+  - slots:
+      - de: Ich
+        role: subject
+      - de: lasse
+        role: verb
+      - de: mein Auto
+        role: object
+      - de: reparieren
+        role: verb-end
+
 diagrams:
   - caption:
       en: >
@@ -52,16 +68,16 @@ diagrams:
         the *Satzklammer*.
       fa: >
         *Ich lasse mein Auto reparieren.* و *Du lässt die Jacke reinigen.* در
-        هر جمله *lassen* (رنگی) در جایگاه دوم و مصدر (رنگی) در پایان جمله
-        می‌آید. این دو بقیهٔ جمله را در میان می‌گیرند: قاب جمله
-        (*Satzklammer*).
+        هر دو جمله *lassen* در جایگاه دوم است و *Infinitiv* (مصدر) آخر جمله.
+        این دو رنگی‌اند و بقیهٔ جمله را بین خودشان می‌گیرند: *Satzklammer*
+        (قاب جمله).
       de: >
         *Ich lasse mein Auto reparieren.* und *Du lässt die Jacke reinigen.*
         In jedem Satz steht *lassen* (farbig) auf Position 2 und der Infinitiv
         (farbig) ganz am Ende. Sie sind die Satzklammer um den Rest.
     labels:
       second: { en: position 2, fa: جایگاه دوم, de: Position 2 }
-      end: { en: the end, fa: پایان جمله, de: Ende }
+      end: { en: the end, fa: آخر جمله, de: Ende }
     svg: |
       <svg viewBox="0 0 320 196">
         <text class="note" x="82" y="18" text-anchor="middle">{{second}}</text>
@@ -133,26 +149,26 @@ mistakes:
   - wrong: Ich lasse reparieren mein Auto.
     right: Ich lasse mein Auto reparieren.
     why:
-      en: "The infinitive goes to the very end of the sentence."
-      fa: "مصدر به پایان جمله می‌رود."
+      en: "The [[infinitiv]] goes to the very end: *Ich lasse mein Auto reparieren.*"
+      fa: "[[infinitiv]] به آخر جمله می‌رود: *Ich lasse mein Auto reparieren.*"
       de: "Der Infinitiv steht ganz am Ende."
   - wrong: Er lasst sein Auto reparieren.
     right: Er lässt sein Auto reparieren.
     why:
-      en: "With *er*, *sie* and *es* the form is *lässt*, with an umlaut."
-      fa: "با *er*، *sie* و *es* صورت فعل *lässt* است، با دو نقطه (*Umlaut*)."
+      en: "With *er*, *sie* and *es* the form is *lässt*, with an [[umlaut]]."
+      fa: "با *er*، *sie* و *es* شکل فعل *lässt* است، با دو نقطه ([[umlaut]])."
       de: "Bei *er*, *sie* und *es* heißt es *lässt*, mit Umlaut."
   - wrong: Ich lasse meine Jacke gereinigt.
     right: Ich lasse meine Jacke reinigen.
     why:
-      en: 'After *lassen* comes the infinitive, not the *Partizip II*, although English says "have it cleaned".'
-      fa: "پس از *lassen* مصدر می‌آید، نه صفت مفعولی (*Partizip II*)."
+      en: 'After *lassen* the second verb is an [[infinitiv]], not a [[partizip-2]], although English says "have it cleaned": *Ich lasse meine Jacke reinigen.*'
+      fa: "بعد از *lassen*، فعل دوم به شکل [[infinitiv]] می‌آید و [[partizip-2]] نیست: *Ich lasse meine Jacke reinigen.*"
       de: "Nach *lassen* steht der Infinitiv, nicht das Partizip II."
   - wrong: Wir lassen das Bad zu renovieren.
     right: Wir lassen das Bad renovieren.
     why:
-      en: "*Lassen* takes the infinitive without *zu*, as a modal verb does."
-      fa: "*lassen* مانند فعل وجهی، مصدر را بدون *zu* می‌گیرد."
+      en: "Like a [[modalverb]], *lassen* takes the second verb without *zu*: *Wir lassen das Bad renovieren.*"
+      fa: "*lassen* هم مثل یک [[modalverb]]، فعل دوم را بدون *zu* می‌گیرد: *Wir lassen das Bad renovieren.*"
       de: "Nach *lassen* steht der Infinitiv ohne *zu*, wie bei einem Modalverb."
 
 questions:
@@ -163,7 +179,7 @@ questions:
     answer: lasse
     explanation:
       en: "With *ich* the form is *lasse*."
-      fa: "با *ich* صورت فعل *lasse* است."
+      fa: "با *ich* شکل فعل *lasse* است."
       de: "Bei *ich* heißt es *lasse*."
   - id: gap-2
     type: gap-fill
@@ -171,8 +187,8 @@ questions:
     options: [Lasse, Lasst, Lässt]
     answer: Lässt
     explanation:
-      en: "With *du* the form is *lässt*, with an umlaut."
-      fa: "با *du* صورت فعل *lässt* است، با دو نقطه (*Umlaut*)."
+      en: "With *du* the form is *lässt*, with an [[umlaut]]."
+      fa: "با *du* شکل فعل *lässt* است، با دو نقطه ([[umlaut]])."
       de: "Bei *du* heißt es *lässt*, mit Umlaut."
   - id: gap-3
     type: gap-fill
@@ -180,8 +196,8 @@ questions:
     options: [lässt, lasst, lassen]
     answer: lasst
     explanation:
-      en: "With *ihr* the form is *lasst*, without an umlaut."
-      fa: "با *ihr* صورت فعل *lasst* است، بدون دو نقطه (*Umlaut*)."
+      en: "With *ihr* the form is *lasst*, without an [[umlaut]]."
+      fa: "با *ihr* شکل فعل *lasst* است، بدون دو نقطه ([[umlaut]])."
       de: "Bei *ihr* heißt es *lasst*, ohne Umlaut."
   - id: gap-4
     type: gap-fill
@@ -189,8 +205,8 @@ questions:
     options: [gestrichen, streichen, zu streichen]
     answer: streichen
     explanation:
-      en: "After *lassen* comes the infinitive, without *zu*: *streichen*."
-      fa: "پس از *lassen* مصدر بدون *zu* می‌آید: *streichen*."
+      en: "After *lassen* the second verb is an [[infinitiv]], without *zu*: *streichen*."
+      fa: "بعد از *lassen*، فعل دوم به شکل [[infinitiv]] و بدون *zu* می‌آید: *streichen*."
       de: "Nach *lassen* steht der Infinitiv ohne *zu*: *streichen*."
   - id: gap-5
     type: gap-fill
@@ -198,8 +214,8 @@ questions:
     options: [lassen, lässt, lasst]
     answer: lassen
     explanation:
-      en: "*Unsere Nachbarn* is plural (*sie*), so the form is *lassen*."
-      fa: "*unsere Nachbarn* سوم‌شخص جمع است (*sie*)، پس صورت فعل *lassen* است."
+      en: "*Unsere Nachbarn* (our neighbours) is like *sie* (they), so the form is *lassen*."
+      fa: "*unsere Nachbarn* (همسایه‌هایمان) مثل *sie* (آن‌ها) است، پس شکل فعل *lassen* است."
       de: "*Unsere Nachbarn* ist Plural (*sie*). Darum heißt es *lassen*."
   - id: choice-1
     type: multiple-choice
@@ -210,8 +226,8 @@ questions:
       - Eine andere Person repariert meine Uhr.
     answer: Eine andere Person repariert meine Uhr.
     explanation:
-      en: "*Lassen* + infinitive: someone else does the work for me."
-      fa: "*lassen* + مصدر یعنی کس دیگری کار را برایم انجام می‌دهد."
+      en: "*Lassen* with an [[infinitiv]] means someone else does the work for me."
+      fa: "*lassen* با یک [[infinitiv]] یعنی کس دیگری کار را برایم انجام می‌دهد."
       de: "*Lassen* + Infinitiv: Eine andere Person macht die Arbeit für mich."
   - id: choice-2
     type: multiple-choice
@@ -222,8 +238,8 @@ questions:
       - Tom lässt sein Fahrrad reparieren.
     answer: Tom macht die Arbeit allein.
     explanation:
-      en: "Without *lassen*, Tom does it himself. *Er lässt es reparieren* would mean someone else does it."
-      fa: "بدون *lassen*، تام کار را خودش انجام می‌دهد. *er lässt es reparieren* یعنی کس دیگری آن را تعمیر می‌کند."
+      en: "Without *lassen*, Tom does it himself. *Er lässt es reparieren.* would mean someone else does it."
+      fa: "بدون *lassen*، تام کار را خودش انجام می‌دهد. *Er lässt es reparieren.* یعنی کس دیگری آن را تعمیر می‌کند."
       de: "Ohne *lassen* macht Tom es selbst. *Er lässt es reparieren* heißt: Eine andere Person macht es."
   - id: choice-3
     type: multiple-choice
@@ -231,56 +247,56 @@ questions:
     options: [hat, lässt, ist]
     answer: lässt
     explanation:
-      en: "The garage does the work for him: *er lässt es reparieren*."
-      fa: "تعمیرگاه کار را برایش انجام می‌دهد: *er lässt es reparieren*."
+      en: "The garage does the work for Tom: *Er lässt es reparieren.*"
+      fa: "تعمیرگاه کار را برای تام انجام می‌دهد: *Er lässt es reparieren.*"
       de: "Die Werkstatt macht die Arbeit für ihn: *Er lässt es reparieren.*"
   - id: true-1
     type: true-false
     prompt: Er lässt sein Handy reparieren.
     answer: true
     explanation:
-      en: "*Er lässt* with an umlaut, and the infinitive at the end. The sentence is correct."
-      fa: "*er lässt* با دو نقطه (*Umlaut*)، و مصدر در پایان جمله. جمله درست است."
+      en: "*Er lässt* has the [[umlaut]], and the [[infinitiv]] is at the end. The sentence is correct."
+      fa: "*er lässt* با دو نقطه ([[umlaut]]) آمده و [[infinitiv]] آخر جمله است. جمله درست است."
       de: "*Er lässt* mit Umlaut, der Infinitiv am Ende. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Ich lasse meinen Mantel gereinigt.
     answer: false
     explanation:
-      en: "After *lassen* comes the infinitive: *Ich lasse meinen Mantel reinigen.*"
-      fa: "پس از *lassen* مصدر می‌آید: *Ich lasse meinen Mantel reinigen.*"
+      en: "After *lassen* the second verb is an [[infinitiv]]: *Ich lasse meinen Mantel reinigen.*"
+      fa: "بعد از *lassen*، فعل دوم به شکل [[infinitiv]] می‌آید: *Ich lasse meinen Mantel reinigen.*"
       de: "Nach *lassen* steht der Infinitiv: *Ich lasse meinen Mantel reinigen.*"
   - id: true-3
     type: true-false
     prompt: Du lasst die Fenster putzen.
     answer: false
     explanation:
-      en: "With *du* the form is *lässt*, with an umlaut: *Du lässt die Fenster putzen.*"
-      fa: "با *du* صورت فعل *lässt* است، با دو نقطه (*Umlaut*): *Du lässt die Fenster putzen.*"
+      en: "With *du* the form is *lässt*, with an [[umlaut]]: *Du lässt die Fenster putzen.*"
+      fa: "با *du* شکل فعل *lässt* است، با دو نقطه ([[umlaut]]): *Du lässt die Fenster putzen.*"
       de: "Bei *du* heißt es *lässt*, mit Umlaut: *Du lässt die Fenster putzen.*"
   - id: true-4
     type: true-false
     prompt: Wir lassen am Samstag eine Pizza liefern.
     answer: true
     explanation:
-      en: "*Wir lassen* in position 2, *liefern* at the end. The sentence is correct."
-      fa: "*wir lassen* در جایگاه دوم و *liefern* در پایان جمله. جمله درست است."
+      en: "*Lassen* is in [[position-2]], *liefern* at the end. The sentence is correct."
+      fa: "*lassen* در [[position-2]] است و *liefern* آخر جمله. جمله درست است."
       de: "*Wir lassen* auf Position 2, *liefern* am Ende. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Maria ___ (lassen) morgen ihr Fahrrad reparieren.
     answers: [lässt]
     explanation:
-      en: "*Maria* is *sie* (singular), so the form is *lässt*, with an umlaut."
-      fa: "ماریا سوم‌شخص مفرد است (*sie*)، پس صورت فعل *lässt* است، با دو نقطه (*Umlaut*)."
+      en: "*Maria* is like *sie* (she), so the form is *lässt*, with an [[umlaut]]."
+      fa: "ماریا مثل *sie* (او) است، پس شکل فعل *lässt* است، با دو نقطه ([[umlaut]])."
       de: "*Maria* ist *sie* (Singular). Darum heißt es *lässt*, mit Umlaut."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Du ___ (lassen) morgen dein Auto waschen, oder?
     answers: [lässt]
     explanation:
-      en: "With *du* the form is *lässt*, with an umlaut."
-      fa: "با *du* صورت فعل *lässt* است، با دو نقطه (*Umlaut*)."
+      en: "With *du* the form is *lässt*, with an [[umlaut]]."
+      fa: "با *du* شکل فعل *lässt* است، با دو نقطه ([[umlaut]])."
       de: "Bei *du* heißt es *lässt*, mit Umlaut."
   - id: typed-gap-3
     type: typed-gap-fill
@@ -288,39 +304,39 @@ questions:
     answers: [lassen]
     explanation:
       en: "With *wir* the form is *lassen*."
-      fa: "با *wir* صورت فعل *lassen* است."
+      fa: "با *wir* شکل فعل *lassen* است."
       de: "Bei *wir* heißt es *lassen*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Ich lasse meinen Computer ___ (reparieren).
     answers: [reparieren]
     explanation:
-      en: "After *lassen* the infinitive stays as it is: *reparieren*."
-      fa: "پس از *lassen* مصدر بی‌تغییر می‌آید: *reparieren*."
+      en: "After *lassen* the [[infinitiv]] stays as it is: *reparieren*."
+      fa: "بعد از *lassen*، [[infinitiv]] بی‌تغییر می‌آید: *reparieren*."
       de: "Nach *lassen* bleibt der Infinitiv: *reparieren*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Ihr ___ (lassen) morgen die Küche streichen, oder?
     answers: [lasst]
     explanation:
-      en: "With *ihr* the form is *lasst*, without an umlaut."
-      fa: "با *ihr* صورت فعل *lasst* است، بدون دو نقطه (*Umlaut*)."
+      en: "With *ihr* the form is *lasst*, without an [[umlaut]]."
+      fa: "با *ihr* شکل فعل *lasst* است، بدون دو نقطه ([[umlaut]])."
       de: "Bei *ihr* heißt es *lasst*, ohne Umlaut."
   - id: error-1
     type: find-error
     prompt: Ich lasse mein Fahrrad repariert.
     answer: repariert
     explanation:
-      en: "After *lassen* comes the infinitive: *Ich lasse mein Fahrrad reparieren.*"
-      fa: "پس از *lassen* مصدر می‌آید: *Ich lasse mein Fahrrad reparieren.*"
+      en: "After *lassen* the second verb is an [[infinitiv]]: *Ich lasse mein Fahrrad reparieren.*"
+      fa: "بعد از *lassen*، فعل دوم به شکل [[infinitiv]] می‌آید: *Ich lasse mein Fahrrad reparieren.*"
       de: "Nach *lassen* steht der Infinitiv: *Ich lasse mein Fahrrad reparieren.*"
   - id: error-2
     type: find-error
     prompt: Er lasst seine Wohnung streichen.
     answer: lasst
     explanation:
-      en: "With *er* the form is *lässt*, with an umlaut."
-      fa: "با *er* صورت فعل *lässt* است، با دو نقطه (*Umlaut*)."
+      en: "With *er* the form is *lässt*, with an [[umlaut]]."
+      fa: "با *er* شکل فعل *lässt* است، با دو نقطه ([[umlaut]])."
       de: "Bei *er* heißt es *lässt*, mit Umlaut."
   - id: error-3
     type: find-error
@@ -328,7 +344,7 @@ questions:
     answer: Lasst
     explanation:
       en: "With *du* the form is *lässt*: *Lässt du dein Auto waschen?*"
-      fa: "با *du* صورت فعل *lässt* است: *Lässt du dein Auto waschen?*"
+      fa: "با *du* شکل فعل *lässt* است: *Lässt du dein Auto waschen?*"
       de: "Bei *du* heißt es *lässt*: *Lässt du dein Auto waschen?*"
   - id: order-1
     type: word-order
@@ -336,8 +352,8 @@ questions:
       - [wann, lässt, du, dein Auto, reparieren]
     end: "?"
     explanation:
-      en: "*Lässt* comes after the question word, the infinitive *reparieren* at the end."
-      fa: "*lässt* پس از واژهٔ پرسشی می‌آید و مصدر *reparieren* در پایان جمله."
+      en: "The [[fragewort]] *wann* comes first, then *lässt*. The [[infinitiv]] *reparieren* goes to the end."
+      fa: "اول *wann* می‌آید، که یک [[fragewort]] است، و بعد *lässt*. *reparieren* به شکل [[infinitiv]] آخر جمله است."
       de: "*Lässt* steht nach dem Fragewort, der Infinitiv *reparieren* am Ende."
   - id: order-2
     type: word-order
@@ -345,8 +361,8 @@ questions:
       - [wo, lassen, Sie, Ihren Mantel, reinigen]
     end: "?"
     explanation:
-      en: "*Lassen* comes after the question word, the infinitive *reinigen* at the end."
-      fa: "*lassen* پس از واژهٔ پرسشی می‌آید و مصدر *reinigen* در پایان جمله."
+      en: "The [[fragewort]] *wo* comes first, then *lassen*. The [[infinitiv]] *reinigen* goes to the end."
+      fa: "اول *wo* می‌آید، که یک [[fragewort]] است، و بعد *lassen*. *reinigen* به شکل [[infinitiv]] آخر جمله است."
       de: "*Lassen* steht nach dem Fragewort, der Infinitiv *reinigen* am Ende."
   - id: match-1
     type: matching
@@ -356,8 +372,8 @@ questions:
       - [ihr, lasst]
       - [wir, lassen]
     explanation:
-      en: "*Ich lasse*, *du lässt*, *ihr lasst*, *wir lassen*: only *du* and *er* / *sie* / *es* take the umlaut."
-      fa: "*ich lasse*، *du lässt*، *ihr lasst*، *wir lassen*: فقط *du* و *er/sie/es* دو نقطه (*Umlaut*) می‌گیرند."
+      en: "*Ich lasse*, *du lässt*, *ihr lasst*, *wir lassen*: only with *du* and *er/sie/es* does the *a* take an [[umlaut]]."
+      fa: "*ich lasse*، *du lässt*، *ihr lasst*، *wir lassen*: فقط با *du* و *er/sie/es* روی *a* دو نقطه ([[umlaut]]) می‌آید."
       de: "*Ich lasse*, *du lässt*, *ihr lasst*, *wir lassen*: Nur *du* und *er/sie/es* haben einen Umlaut."
 
 review:
