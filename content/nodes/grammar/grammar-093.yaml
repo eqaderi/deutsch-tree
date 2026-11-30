@@ -14,28 +14,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Jemand* means "someone", and in a question "anyone": *Hat jemand meine
-      Schlüssel gesehen?* *Niemand* means "nobody": *Niemand ist zu Hause.*
-      Both stand for a person and take a singular verb, like *er*: *Jemand
-      hat angerufen.* Like *nichts*, *niemand* is already negative, so no
-      *nicht* goes with it, and the verb stays positive. In written German
-      they have case endings: *jemanden*, *niemanden* in the *Akkusativ* and
-      *jemandem*, *niemandem* in the *Dativ*: *Ich kenne hier niemanden.*
-      *Ich habe es niemandem erzählt.* In speech the ending is often left out.
+    rule: |
+      *Jemand* means "someone" and *niemand* "nobody": *Niemand ist zu Hause.* In a question *jemand* means "anyone": *Hat jemand meine Schlüssel gesehen?* Both stand for a person.
+    points:
+      - |
+        The verb takes the same form as with *er*: *Jemand hat angerufen.*
+      - |
+        As in standard English, one negative word is enough. *Niemand* is already negative, like *nichts*, so no *nicht* goes with it: *Niemand ist gekommen.*
+      - |
+        In the [[akkusativ]] they add *-en*: *Ich kenne hier niemanden.* In the [[dativ]] they add *-em*: *Ich habe es niemandem erzählt.* In speech these endings are often left out.
   fa:
-    rule: >
-      *jemand* یعنی «کسی» و *niemand* یعنی «هیچ‌کس»: *Hat jemand meine
-      Schlüssel gesehen?* (کسی کلیدهایم را دیده است؟) و *Niemand ist zu
-      Hause.* (هیچ‌کس خانه نیست.) این دو ضمیر مبهم برای آدم به کار می‌روند
-      و مانند *er* فعل سوم‌شخص مفرد می‌گیرند: *Jemand hat angerufen.*
-      *niemand* مانند *nichts* خودش منفی است، پس *nicht* کنارش نمی‌آید. در
-      فارسی می‌گوییم «هیچ‌کس نیامد» و فعل هم منفی است، ولی در آلمانی فعل
-      مثبت می‌ماند: *Niemand ist gekommen.* در نوشتار، این دو ضمیر پایانهٔ
-      حالت می‌گیرند: در حالت *Akkusativ* (حالت مفعولی) *jemanden* و
-      *niemanden*، و در حالت *Dativ* (حالت مفعول باواسطه) *jemandem* و
-      *niemandem*: *Ich kenne hier niemanden.* و *Ich habe es niemandem
-      erzählt.* در گفتار این پایانه اغلب حذف می‌شود.
+    rule: |
+      *jemand* یعنی «کسی» و *niemand* یعنی «هیچ‌کس»: *Hat jemand meine Schlüssel gesehen?* (کسی کلیدهایم را دیده است؟) و *Niemand ist zu Hause.* (هیچ‌کس خانه نیست). هر دو برای آدم به کار می‌روند.
+    points:
+      - |
+        فعل بعد از آن‌ها همان شکلی را دارد که با *er* دارد: *Jemand hat angerufen.* (کسی زنگ زده است)
+      - |
+        *niemand* خودش منفی است، مثل *nichts*، پس *nicht* کنارش نمی‌آید. در فارسی فعل هم منفی می‌شود («هیچ‌کس نیامد»)، ولی در زبان آلمانی فعل مثبت می‌ماند: *Niemand ist gekommen.*
+      - |
+        در [[akkusativ]] یک *-en* به آخرشان اضافه می‌شود: *Ich kenne hier niemanden.* (این‌جا هیچ‌کس را نمی‌شناسم). در [[dativ]] یک *-em* اضافه می‌شود: *Ich habe es niemandem erzählt.* (به هیچ‌کس نگفته‌ام). در حرف زدن این آخر اغلب نمی‌آید.
   de:
     rule: >
       *Jemand* ist eine Person, man weiß nicht, wer: *Hat jemand meine
@@ -89,20 +86,20 @@ mistakes:
   - wrong: Niemand ist nicht zu Hause.
     right: Niemand ist zu Hause.
     why:
-      en: "*Niemand* is already negative, so no *nicht*: *Niemand ist zu Hause.*"
-      fa: "*niemand* خودش منفی است، پس *nicht* نمی‌آید: *Niemand ist zu Hause.*"
+      en: "*Niemand* is already negative, so no *nicht* goes with it: *Niemand ist zu Hause.*"
+      fa: "*niemand* خودش منفی است، پس *nicht* کنارش نمی‌آید: *Niemand ist zu Hause.*"
       de: "*Niemand* ist schon negativ. Darum kein *nicht*: *Niemand ist zu Hause.*"
   - wrong: Niemand haben angerufen.
     right: Niemand hat angerufen.
     why:
-      en: "*Niemand* takes a singular verb, like *er*: *hat*."
-      fa: "*niemand* مانند *er* فعل سوم‌شخص مفرد می‌گیرد: *hat*."
+      en: "With *niemand* the verb has the same form as with *er*: *hat*."
+      fa: "با *niemand* فعل همان شکلی را دارد که با *er* دارد: *hat*."
       de: "Bei *niemand* steht das Verb im Singular, wie bei *er*: *hat*."
   - wrong: Ich habe nicht jemanden gesehen.
     right: Ich habe niemanden gesehen.
     why:
-      en: "German says *niemanden* (nobody), not *nicht jemanden*."
-      fa: "در آلمانی می‌گوییم *niemanden* (هیچ‌کس را)، نه *nicht jemanden*."
+      en: '"Not anyone" is one word in German: *niemanden*.'
+      fa: "در زبان آلمانی *nicht* و *jemanden* با هم یک کلمه می‌شوند: *niemanden*."
       de: "Man sagt *niemanden*, nicht *nicht jemanden*."
 
 questions:
@@ -112,8 +109,8 @@ questions:
     options: [jemand, niemand, nichts]
     answer: jemand
     explanation:
-      en: "The bell rings, so there is someone: *jemand*."
-      fa: "زنگ در به صدا درمی‌آید، پس کسی پشت در است: *jemand*."
+      en: "The bell rings, so someone is at the door: *jemand*."
+      fa: "زنگ در را می‌زنند، پس کسی دم در است: *jemand*."
       de: "Es klingelt. Also ist eine Person an der Tür: *jemand*."
   - id: gap-2
     type: gap-fill
@@ -121,8 +118,8 @@ questions:
     options: [Niemand, Jemand, Nichts]
     answer: Niemand
     explanation:
-      en: "The house is dark, so nobody is there: *niemand*."
-      fa: "خانه تاریک است، پس کسی خانه نیست: *niemand*."
+      en: "The house is dark, so nobody is at home: *niemand*."
+      fa: "خانه تاریک است، پس هیچ‌کس خانه نیست: *niemand*."
       de: "Das Haus ist dunkel. Also ist keine Person da: *niemand*."
   - id: gap-3
     type: gap-fill
@@ -130,8 +127,8 @@ questions:
     options: [jemand, niemand, etwas]
     answer: jemand
     explanation:
-      en: 'In a question "anyone" is *jemand*: *Hat ihn jemand gefunden?*'
-      fa: "در پرسش، «کسی» *jemand* است: *Hat ihn jemand gefunden?*"
+      en: 'In a question, "anyone" is *jemand*: *Hat ihn jemand gefunden?*'
+      fa: "در سؤال، «کسی» *jemand* است: *Hat ihn jemand gefunden?*"
       de: "In der Frage sagt man *jemand*: *Hat ihn jemand gefunden?*"
   - id: gap-4
     type: gap-fill
@@ -139,8 +136,8 @@ questions:
     options: [niemanden, niemandem, jemandem]
     answer: niemanden
     explanation:
-      en: "*Kennen* takes an *Akkusativ* object: *niemanden*."
-      fa: "فعل *kennen* مفعول در حالت *Akkusativ* می‌گیرد: *niemanden*."
+      en: "*Kennen* takes an [[objekt]] in the [[akkusativ]]: *niemanden*."
+      fa: "*kennen* یک مفعول در [[akkusativ]] لازم دارد: *niemanden*."
       de: "*Kennen* hat ein Objekt im Akkusativ: *niemanden*."
   - id: gap-5
     type: gap-fill
@@ -148,8 +145,8 @@ questions:
     options: [niemandem, niemanden, jemanden]
     answer: niemandem
     explanation:
-      en: "The person you tell something to is in the *Dativ*: *niemandem*."
-      fa: "کسی که چیزی به او گفته می‌شود در حالت *Dativ* می‌آید: *niemandem*."
+      en: "The person you tell something to is in the [[dativ]]: *niemandem*."
+      fa: "کسی که چیزی را به او می‌گویید در [[dativ]] است: *niemandem*."
       de: "Die Person, der man etwas sagt, steht im Dativ: *niemandem*."
   - id: choice-1
     type: multiple-choice
@@ -157,8 +154,8 @@ questions:
     options: [Niemand hat angerufen., Niemand haben angerufen., Niemand hat nicht angerufen.]
     answer: Niemand hat angerufen.
     explanation:
-      en: "*Niemand* takes a singular verb and no *nicht*."
-      fa: "*niemand* فعل مفرد می‌گیرد و *nicht* کنارش نمی‌آید."
+      en: "With *niemand* the verb has the same form as with *er*, and no *nicht* goes with it."
+      fa: "با *niemand* فعل همان شکلی را دارد که با *er* دارد، و *nicht* کنارش نمی‌آید."
       de: "Bei *niemand* steht das Verb im Singular, und es gibt kein *nicht*."
   - id: choice-2
     type: multiple-choice
@@ -166,7 +163,7 @@ questions:
     options: [Das Büro war leer., Eine Person war im Büro., Alle waren im Büro.]
     answer: Das Büro war leer.
     explanation:
-      en: "*Niemand* means nobody, so the office was empty."
+      en: '*Niemand* means "nobody", so the office was empty.'
       fa: "*niemand* یعنی «هیچ‌کس»، پس دفتر خالی بود."
       de: "*Niemand* heißt: keine Person. Das Büro war also leer."
   - id: choice-3
@@ -175,48 +172,48 @@ questions:
     options: [jemanden, jemandem, jemandes]
     answer: jemanden
     explanation:
-      en: "*Fragen* takes an *Akkusativ* object: *jemanden*."
-      fa: "فعل *fragen* مفعول در حالت *Akkusativ* می‌گیرد: *jemanden*."
+      en: "*Fragen* takes an [[objekt]] in the [[akkusativ]]: *jemanden*."
+      fa: "*fragen* یک مفعول در [[akkusativ]] لازم دارد: *jemanden*."
       de: "*Fragen* hat ein Objekt im Akkusativ: *jemanden*."
   - id: true-1
     type: true-false
     prompt: Kann mir jemand helfen?
     answer: true
     explanation:
-      en: "*Jemand* is the subject, so the *Nominativ*. The sentence is correct."
-      fa: "*jemand* فاعل جمله است و در حالت *Nominativ* می‌آید. جمله درست است."
+      en: "*Jemand* is the [[subjekt]], so it is in the [[nominativ]] and adds nothing. The sentence is correct."
+      fa: "*jemand* [[subjekt]] جمله است، پس در [[nominativ]] است و چیزی به آن اضافه نمی‌شود. جمله درست است."
       de: "*Jemand* ist das Subjekt, darum Nominativ. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Heute kommt niemand nicht.
     answer: false
     explanation:
-      en: "*Niemand* is already negative: *Heute kommt niemand.*"
-      fa: "*niemand* خودش منفی است: *Heute kommt niemand.*"
+      en: "*Niemand* is already negative, so the *nicht* must go: *Heute kommt niemand.*"
+      fa: "*niemand* خودش منفی است، پس *nicht* باید حذف شود: *Heute kommt niemand.*"
       de: "*Niemand* ist schon negativ: *Heute kommt niemand.*"
   - id: true-3
     type: true-false
     prompt: Ich habe es niemandem erzählt.
     answer: true
     explanation:
-      en: "The person you tell is in the *Dativ*: *niemandem*. The sentence is correct."
-      fa: "کسی که چیزی برایش تعریف می‌شود در حالت *Dativ* می‌آید: *niemandem*. جمله درست است."
+      en: "The person you tell something to is in the [[dativ]]: *niemandem*. The sentence is correct."
+      fa: "کسی که چیزی را برایش تعریف می‌کنید در [[dativ]] است: *niemandem*. جمله درست است."
       de: "Die Person, der man etwas erzählt, steht im Dativ: *niemandem*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich rufe bei Anna an, aber ___ (jemand / niemand) geht ans Telefon.
     answers: [niemand]
     explanation:
-      en: "No person answers: *niemand*, with a positive verb."
-      fa: "هیچ‌کس گوشی را برنمی‌دارد: *niemand*، با فعل مثبت."
+      en: "Nobody answers the phone: *niemand*. The verb stays positive."
+      fa: "هیچ‌کس گوشی را برنمی‌دارد: *niemand*. فعل مثبت می‌ماند."
       de: "Keine Person geht ans Telefon: *niemand*. Das Verb bleibt positiv."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Ich höre eine Stimme. Ist ___ (jemand / niemand) hier?
     answers: [jemand]
     explanation:
-      en: 'In a question "anyone" is *jemand*.'
-      fa: "در پرسش، «کسی» *jemand* است."
+      en: 'In a question, "anyone" is *jemand*.'
+      fa: "در سؤال، «کسی» *jemand* است."
       de: "In der Frage sagt man *jemand*."
   - id: typed-answer-1
     type: typed-answer
@@ -231,8 +228,8 @@ questions:
     prompt: Niemand haben meine Nachricht gelesen.
     answer: haben
     explanation:
-      en: "*Niemand* takes a singular verb: *Niemand hat …*"
-      fa: "*niemand* فعل سوم‌شخص مفرد می‌گیرد: *Niemand hat …*"
+      en: "With *niemand* the verb has the same form as with *er*: *Niemand hat …*"
+      fa: "با *niemand* فعل همان شکلی را دارد که با *er* دارد: *Niemand hat …*"
       de: "Bei *niemand* steht das Verb im Singular: *Niemand hat …*"
   - id: error-2
     type: find-error
@@ -248,8 +245,8 @@ questions:
       - [niemand, ist, zu Hause]
       - [zu Hause, ist, niemand]
     explanation:
-      en: "The verb comes second. *Niemand* or *zu Hause* can stand first."
-      fa: "فعل در جایگاه دوم می‌آید. *niemand* یا *zu Hause* می‌تواند در آغاز جمله بیاید."
+      en: "The verb comes in [[position-2]]. *Niemand* or *zu Hause* can stand first."
+      fa: "فعل در [[position-2]] می‌آید. اول جمله می‌تواند *niemand* باشد یا *zu Hause*."
       de: "Das Verb steht an Position 2. *Niemand* oder *zu Hause* kann am Anfang stehen."
   - id: match-1
     type: matching
@@ -258,8 +255,8 @@ questions:
       - [Ich habe ___ gefragt., jemanden]
       - [Ich gebe ___ das Buch., jemandem]
     explanation:
-      en: "Subject *jemand* (*Nominativ*), object *jemanden* (*Akkusativ*), the person who gets something *jemandem* (*Dativ*)."
-      fa: "فاعل *jemand* (حالت *Nominativ*)، مفعول *jemanden* (حالت *Akkusativ*) و کسی که چیزی دریافت می‌کند *jemandem* (حالت *Dativ*)."
+      en: "The [[subjekt]] is in the [[nominativ]]: *jemand*. The [[objekt]] is in the [[akkusativ]]: *jemanden*. The person who gets something is in the [[dativ]]: *jemandem*."
+      fa: "[[subjekt]] در [[nominativ]] است: *jemand*. [[objekt]] در [[akkusativ]] است: *jemanden*. کسی که چیزی می‌گیرد در [[dativ]] است: *jemandem*."
       de: "Subjekt: *jemand* (Nominativ). Objekt: *jemanden* (Akkusativ). Die Person, die etwas bekommt: *jemandem* (Dativ)."
 
 review:
