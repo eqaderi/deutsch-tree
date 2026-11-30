@@ -208,7 +208,7 @@ exams/02/pages.pdf
   byte; the split exam PDFs carry no creation date either.
 - The `format` number in the two JSON files is the pack format's; the zip adds no version of its own.
 
-The zip writer is `src/pack-builder/zip.ts`; `src/pack-builder/book-zip.ts` puts a pack into it.
+The zip writer is `src/pack-builder/zip.ts`; `src/pack-builder/write-book-zip.ts` puts a pack into it.
 A reader should accept the same entries inside one folder too (`my-book/pack.json`, ...), in
 case a learner zips a pack folder by hand.
 
@@ -254,13 +254,13 @@ The book store (`src/book-store/index.ts`) is the only module that keeps books:
 
 | Function | What it does |
 |---|---|
-| `addBook(zip, { onProgress, replace })` | Checks the zip, then copies the book's files into the browser. Gives `{ book }` or `{ problems }` (`BookProblem` in `book-zip.ts`); with problems nothing is stored. A book whose id is already added is the problem `already-added` unless `replace` is set. |
+| `addBook(zip, { onProgress, replace })` | Checks the zip, then copies the book's files into the browser. Gives `{ book }` or `{ problems }` (`BookProblem` in `src/content-model/pack.ts`); with problems nothing is stored. A book whose id is already added is the problem `already-added` unless `replace` is set. |
 | `listBooks()` | The added books with their descriptions, by name. |
 | `readDescription(id)`, `readAnswerKey(id)` | A book's two JSON files, checked against the schemas. |
 | `fileAddress(id, file)` | A `blob:` address of a stored file, for PDF.js and the audio element. The file stays on disk. |
 | `removeBook(id)` | Removes a book and its files. |
 
-**Checks** (`openBookZip` in `src/book-store/book-zip.ts`, on a `Blob`, so they run in the tests
+**Checks** (`openBookZip` in `src/book-store/read-book-zip.ts`, on a `Blob`, so they run in the tests
 too): the file is a zip whose central directory can be read; `pack.json` is at the top level or
 inside one folder; both JSON files pass the schemas; every file `packFiles` names is in the zip;
 the answer key fits the description (`answerKeyMismatches` in `src/content-model/pack.ts`: one

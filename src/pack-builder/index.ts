@@ -24,11 +24,11 @@ import {
   type PageRange,
 } from '../content-model/pack.ts'
 import { itemsByPart, readAnswerKey } from './answer-key.ts'
-import { bookZipFile, writeBookZip } from './book-zip.ts'
 import { checkOutline, type ExamOutline, type ExamPages, outlineOf, pagesOfLayout, pagesOfOutline } from './exam-pdf.ts'
 import { pdfPageCount, readPdfText, splitPdf } from './pdf.ts'
 import { type BookProfileOverrides, resolveProfile } from './profile.ts'
 import { type MatchedRecording, matchRecordings } from './recordings.ts'
+import { bookZipFile, writeBookZip } from './write-book-zip.ts'
 
 export interface PackBuildOptions {
   /** The book's exams as one PDF, with a text layer unless the profile gives a layout. */
@@ -48,7 +48,7 @@ export interface PackBuildOptions {
   /** Replace a pack that already has this folder name, or a zip that has this file name. Default: refuse. */
   replace?: boolean
   /**
-   * Write the book as one zip, `<outDir>/<id>.zip` (book-zip.ts), instead of a
+   * Write the book as one zip, `<outDir>/<id>.zip` (write-book-zip.ts), instead of a
    * pack folder `<outDir>/<id>/`.
    */
   zip?: boolean

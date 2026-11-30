@@ -1,6 +1,6 @@
-import type { BookProblem } from '../book-store/index.ts'
 import type { ChoosableVoice } from '../content-model/audio.ts'
 import type { ExamAudience, ExamLinkKind, NodeKind, PatternRole, Question, WordClass } from '../content-model/index.ts'
+import type { BookProblem } from '../content-model/pack.ts'
 import type { AnswerNote, ExamModule } from '../learning-engine/index.ts'
 
 /**

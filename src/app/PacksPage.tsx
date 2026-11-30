@@ -11,8 +11,8 @@ import {
   useState,
 } from 'react'
 import { Link } from 'react-router'
-import { addBook, type BookProblem, removeBook } from '../book-store/index.ts'
-import type { PackDescription } from '../content-model/pack.ts'
+import { addBook, removeBook } from '../book-store/index.ts'
+import type { BookProblem, PackDescription } from '../content-model/pack.ts'
 import { useLanguage } from '../language/index.tsx'
 import { findPacks, packsChanged } from '../pack-loader/index.ts'
 import { German } from './German.tsx'

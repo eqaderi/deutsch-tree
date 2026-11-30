@@ -18,6 +18,7 @@
 import type { z } from 'zod'
 import {
   answerKeyMismatches,
+  type BookProblem,
   PACK_ANSWER_KEY_FILE,
   PACK_DESCRIPTION_FILE,
   type PackAnswerKey,
@@ -25,37 +26,9 @@ import {
   packAnswerKeySchema,
   packDescriptionSchema,
   packFiles,
+  type ReadPackJson,
+  readPackJson,
 } from '../content-model/pack.ts'
-
-/**
- * Why a zip is not added as a book. Several can come at once. The page turns
- * each into a message in the learner's language.
- */
-export type BookProblem =
-  /** The file is not a zip, or its end is cut off. */
-  | { kind: 'not-a-zip' }
-  /** A zip, but one this reader cannot read: encrypted, ZIP64, or compressed in a way other than deflate. */
-  | { kind: 'unsupported-zip'; file?: string }
-  /** No pack.json at the top level or inside one folder. */
-  | { kind: 'no-description' }
-  /** pack.json is there but is not a description of a book. */
-  | { kind: 'description-unreadable'; details: string[] }
-  | { kind: 'no-answer-key' }
-  | { kind: 'answer-key-unreadable'; details: string[] }
-  /** A file that pack.json names is not in the zip. */
-  | { kind: 'file-missing'; file: string }
-  /** The answer key does not fit the description's exams, parts and items. */
-  | { kind: 'answer-key-mismatch'; details: string[] }
-  /** A file in the zip is not what its zip entry says it is: the zip is damaged. */
-  | { kind: 'damaged'; file: string }
-  /** A book with the same id is already added; adding again with `replace` replaces it. */
-  | { kind: 'already-added'; id: string; name: string }
-  /** The browser's storage has no room for the book. */
-  | { kind: 'no-room' }
-  /** This browser cannot keep files for a site. */
-  | { kind: 'no-storage' }
-  /** Anything else that went wrong while the book was stored. */
-  | { kind: 'not-stored'; details: string[] }
 
 /** One file of the book, as the zip holds it. */
 export interface BookFile {
@@ -228,22 +201,10 @@ async function textOf(file: BookFile): Promise<string | undefined> {
   }
 }
 
-/** The JSON of a file, checked against a schema: the value, or what is wrong with it. */
-async function parsed<T>(
-  file: BookFile,
-  schema: z.ZodType<T>,
-): Promise<{ value: T } | { details: string[] } | 'damaged'> {
+/** The JSON of a file, checked against a schema; `damaged` when the file cannot be read from the zip. */
+async function readJsonFile<T>(file: BookFile, schema: z.ZodType<T>): Promise<ReadPackJson<T> | 'damaged'> {
   const text = await textOf(file)
-  if (text === undefined) return 'damaged'
-  let json: unknown
-  try {
-    json = JSON.parse(text)
-  } catch {
-    return { details: ['it is not JSON'] }
-  }
-  const result = schema.safeParse(json)
-  if (result.success) return { value: result.data }
-  return { details: result.error.issues.map((issue) => `${issue.path.join('.') || '(top)'}: ${issue.message}`) }
+  return text === undefined ? 'damaged' : readPackJson(text, schema)
 }
 
 /**
@@ -289,9 +250,9 @@ export async function openBookZip(zip: Blob): Promise<OpenedBookZip> {
 
   let description: PackDescription | undefined
   if (descriptionFile) {
-    const read = await parsed(descriptionFile, packDescriptionSchema)
+    const read = await readJsonFile(descriptionFile, packDescriptionSchema)
     if (read === 'damaged') problems.push({ kind: 'damaged', file: PACK_DESCRIPTION_FILE })
-    else if ('details' in read) problems.push({ kind: 'description-unreadable', details: read.details })
+    else if ('problems' in read) problems.push({ kind: 'description-unreadable', details: read.problems })
     else {
       const unsafe = packFiles(read.value).filter((path) => !isSafePath(path))
       if (unsafe.length > 0)
@@ -304,9 +265,9 @@ export async function openBookZip(zip: Blob): Promise<OpenedBookZip> {
   }
   let answerKey: PackAnswerKey | undefined
   if (answerKeyFile) {
-    const read = await parsed(answerKeyFile, packAnswerKeySchema)
+    const read = await readJsonFile(answerKeyFile, packAnswerKeySchema)
     if (read === 'damaged') problems.push({ kind: 'damaged', file: PACK_ANSWER_KEY_FILE })
-    else if ('details' in read) problems.push({ kind: 'answer-key-unreadable', details: read.details })
+    else if ('problems' in read) problems.push({ kind: 'answer-key-unreadable', details: read.problems })
     else answerKey = read.value
   }
 

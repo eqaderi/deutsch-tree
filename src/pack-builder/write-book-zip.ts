@@ -15,6 +15,7 @@ import {
   packAnswerKeySchema,
   packDescriptionSchema,
   packFiles,
+  readPackJson,
 } from '../content-model/pack.ts'
 import { writeStoredZip } from './zip.ts'
 
@@ -25,8 +26,8 @@ export interface PackFolderZipResult {
   zipFile: string | null
 }
 
-/** A file of the pack folder, read with a schema; or the problems with it. */
-async function readPackJson<T>(
+/** A JSON file of the pack folder, read with a schema; or the problems with it, each starting with its name. */
+async function readPackFile<T>(
   packDir: string,
   name: string,
   schema: z.ZodType<T>,
@@ -37,19 +38,10 @@ async function readPackJson<T>(
   } catch {
     return { problems: [`${name} is missing, so ${packDir} is not a pack folder`] }
   }
-  let data: unknown
-  try {
-    data = JSON.parse(text)
-  } catch (error) {
-    return { problems: [`${name} is not readable JSON: ${(error as Error).message}`] }
-  }
-  const parsed = schema.safeParse(data)
-  if (parsed.success) return { value: parsed.data, problems: [] }
-  return {
-    problems: parsed.error.issues.map(
-      (issue) => `${name}: ${issue.path.length > 0 ? `${issue.path.join('.')}: ` : ''}${issue.message}`,
-    ),
-  }
+  const read = readPackJson(text, schema)
+  return 'value' in read
+    ? { value: read.value, problems: [] }
+    : { problems: read.problems.map((problem) => `${name}: ${problem}`) }
 }
 
 /**
@@ -63,8 +55,8 @@ export async function zipPackFolder(
   packDir: string,
   options: { outDir: string; replace?: boolean },
 ): Promise<PackFolderZipResult> {
-  const description = await readPackJson(packDir, PACK_DESCRIPTION_FILE, packDescriptionSchema)
-  const answerKey = await readPackJson(packDir, PACK_ANSWER_KEY_FILE, packAnswerKeySchema)
+  const description = await readPackFile(packDir, PACK_DESCRIPTION_FILE, packDescriptionSchema)
+  const answerKey = await readPackFile(packDir, PACK_ANSWER_KEY_FILE, packAnswerKeySchema)
   const problems = [...description.problems, ...answerKey.problems]
   if (!description.value) return { problems, zipFile: null }
 

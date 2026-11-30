@@ -11,9 +11,9 @@
  */
 import { parseArgs } from 'node:util'
 import { PACKS_FOLDER } from '../content-model/pack.ts'
-import { zipPackFolder } from './book-zip.ts'
 import { buildPack, formatReport } from './index.ts'
 import { readProfileFile } from './profile.ts'
+import { zipPackFolder } from './write-book-zip.ts'
 
 const USAGE = `Builds a book zip from your own exam book.
 

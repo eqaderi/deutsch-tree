@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { type Unzipped, unzipSync, type Zippable, zipSync } from 'fflate'
 import { beforeAll, expect, test } from 'vitest'
-import { type BookFile, DamagedFile, openBookZip } from '../../src/book-store/book-zip.ts'
+import { type BookFile, DamagedFile, openBookZip } from '../../src/book-store/read-book-zip.ts'
 import { buildPack } from '../../src/pack-builder/index.ts'
 import { fixtureBook, writeFixtureBook } from '../pack-builder/fixture.ts'
 

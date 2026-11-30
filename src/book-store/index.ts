@@ -24,10 +24,11 @@
  *
  * Pages and recordings are handed out as addresses of the stored files
  * (`blob:` addresses of files on disk), so a recording is never held in
- * memory whole. Reading a zip and its checks: ./book-zip.ts.
+ * memory whole. Reading a zip and its checks: ./read-book-zip.ts.
  */
 import { z } from 'zod'
 import {
+  type BookProblem,
   PACK_ANSWER_KEY_FILE,
   PACK_DESCRIPTION_FILE,
   PACK_FORMAT,
@@ -36,10 +37,9 @@ import {
   type PackDescription,
   packAnswerKeySchema,
   packDescriptionSchema,
+  readPackJson,
 } from '../content-model/pack.ts'
-import { type BookProblem, DamagedFile, openBookZip } from './book-zip.ts'
-
-export type { BookProblem } from './book-zip.ts'
+import { DamagedFile, openBookZip } from './read-book-zip.ts'
 
 const BOOKS_FOLDER = 'books'
 const INDEX_FILE = 'books.json'
@@ -92,13 +92,7 @@ function withLock<T>(work: () => Promise<T>): Promise<T> {
 }
 
 async function readIndex(books: FileSystemDirectoryHandle): Promise<Index> {
-  try {
-    const file = await (await books.getFileHandle(INDEX_FILE)).getFile()
-    const parsed = indexSchema.safeParse(JSON.parse(await file.text()))
-    return parsed.success ? parsed.data.books : []
-  } catch {
-    return []
-  }
+  return (await readJson(books, INDEX_FILE, indexSchema))?.books ?? []
 }
 
 /** Writes the list in one step: the browser swaps the new file in when it is closed. */
@@ -127,14 +121,15 @@ async function folderOf(id: string): Promise<FileSystemDirectoryHandle | undefin
   return entry && books ? books.getDirectoryHandle(entry.folder).catch(() => undefined) : undefined
 }
 
+/** A JSON file in a folder, checked against a schema; undefined when it is not there or does not pass. */
 async function readJson<T>(
   folder: FileSystemDirectoryHandle,
   file: string,
   schema: z.ZodType<T>,
 ): Promise<T | undefined> {
   try {
-    const parsed = schema.safeParse(JSON.parse(await (await fileHandle(folder, file)).getFile().then((f) => f.text())))
-    return parsed.success ? parsed.data : undefined
+    const read = readPackJson(await (await (await fileHandle(folder, file)).getFile()).text(), schema)
+    return 'value' in read ? read.value : undefined
   } catch {
     return undefined
   }
