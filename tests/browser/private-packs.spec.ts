@@ -1,8 +1,10 @@
 import type { Page } from '@playwright/test'
+import { KEY, markSheet } from './exam-book.ts'
 import { expect, test } from './test.ts'
 
 /**
- * Private packs. The site under /deutsch-tree/ is the built site as it is
+ * Private packs found the old way, until the start files are removed: books
+ * added as a zip are tests/browser/books.spec.ts. The site under /deutsch-tree/ is the built site as it is
  * published. Under /local/ the same files are served from a folder that also
  * holds a `private` folder with the fixture pack, as the start file serves
  * them on a learner's computer (see playwright.config.ts). The pack is built
@@ -10,19 +12,6 @@ import { expect, test } from './test.ts'
  * the lines of that book's key.
  */
 const LOCAL = '/local/'
-
-/** The answers of exam 1 in the fixture book's key, by module and part. */
-const KEY = {
-  lesen: {
-    2: ['a', 'c', 'b', 'b', 'a', 'c'],
-  },
-  hoeren: {
-    1: ['falsch', 'b', 'richtig', 'a', 'richtig', 'c', 'falsch', 'a', 'falsch', 'b'],
-    2: ['c', 'a', 'b', 'b', 'a'],
-    3: ['richtig', 'falsch', 'falsch', 'richtig', 'falsch', 'richtig', 'richtig'],
-    4: ['a', 'c', 'b', 'b', 'a', 'c', 'a', 'b'],
-  },
-} as const
 
 async function openModule(page: Page, module: 'Lesen' | 'Hören') {
   await page.goto(`${LOCAL}#/packs`)
@@ -33,27 +22,6 @@ async function openModule(page: Page, module: 'Lesen' | 'Hören') {
     .getByRole('link', { name: module })
     .click()
 }
-
-/** Marks the answer sheet on screen: one choice for each item, from the given number on. */
-async function markSheet(page: Page, firstItem: number, choices: readonly string[]) {
-  const sheet = page.getByRole('region', { name: 'Answer sheet' })
-  for (const [index, choice] of choices.entries()) {
-    await sheet
-      .getByRole('radiogroup', { name: `Item ${firstItem + index}` })
-      .getByRole('radio', { name: choice, exact: true })
-      .check()
-  }
-}
-
-test('without a pack, the app explains where to put one', async ({ page }) => {
-  await page.goto('./')
-  await page.getByRole('contentinfo').getByRole('link', { name: 'Your exam books' }).click()
-
-  await expect(page.getByRole('heading', { level: 1, name: 'Your exam books' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'No exam book found' })).toBeVisible()
-  await expect(page.getByText(/into the folder named “private”/)).toBeVisible()
-  await expect(page.getByText(/never appear on the public website/)).toBeVisible()
-})
 
 test('the published site holds no pack material', async ({ request }) => {
   for (const file of ['private/packs.json', 'private/fixture-book/pack.json', 'private/fixture-book/answers.json']) {
@@ -69,7 +37,6 @@ test('a pack in the private folder appears with no configuration', async ({ page
   const pack = page.getByRole('region', { name: 'Fixture book' })
   await expect(pack).toBeVisible()
   await expect(pack.getByText('2 exams')).toBeVisible()
-  await expect(page.getByText('No exam book found')).toHaveCount(0)
   for (const exam of ['Exam 1', 'Exam 2']) {
     const row = pack.getByRole('listitem').filter({ hasText: exam })
     await expect(row.getByRole('link')).toHaveText(['Lesen', 'Hören', 'Schreiben', 'Sprechen'])

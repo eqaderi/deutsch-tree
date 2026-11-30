@@ -2914,6 +2914,35 @@ a.strip-end {
   font-weight: 300;
 }
 
+/* Adding a book: how far the copy has come. */
+.adding-book {
+  display: grid;
+  gap: 8px;
+  margin-block-start: 12px;
+}
+
+.adding-book progress {
+  appearance: none;
+  inline-size: 100%;
+  block-size: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.adding-book progress::-webkit-progress-bar {
+  background: var(--track);
+}
+
+.adding-book progress::-webkit-progress-value {
+  background: var(--text);
+}
+
+.adding-book progress::-moz-progress-bar {
+  background: var(--text);
+}
+
 /* The app's address on the home network: typed by hand on a phone, so large and unbroken. */
 .phone-address {
   font-family: var(--font-latin);

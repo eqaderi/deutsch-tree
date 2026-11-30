@@ -6,6 +6,7 @@ file, the [book zip](#the-book-zip) `<pack id>.zip`, which holds the same files.
 
 - [Pack format](#pack-format): what the folder contains. Read this to load a pack in the app.
 - [The book zip](#the-book-zip): the pack as one zip file, which the build command writes.
+- [Adding a book in the app](#adding-a-book-in-the-app): how a book zip is checked and kept in the browser.
 - [Finding packs in the app](#finding-packs-in-the-app): how the app detects packs, and what the start files provide.
 - [Building a pack](#building-a-pack): the command that makes one from a book's files.
 - [Book profile](#book-profile): what to tell the command about a book that is laid out differently.
@@ -261,9 +262,49 @@ command on it and writes the zip to `FIXTURE_BOOK_ZIP` (`.browser-test/books/fix
 for a journey that adds a book. `tests/browser/fixture-pack.ts` builds it as a folder and
 `tests/browser/serve-site.ts` serves that as the `private` folder of the site under `/local/`.
 
+## Adding a book in the app
+
+On "Your exam books" (`#/packs`) the learner presses **Add a book** and chooses a book zip. The
+page says, above the list (and alone when no book is added), that a book comes as one zip, that
+the book is copied into this browser on this laptop, and that the zip stays where it is.
+
+The book store (`src/book-store/index.ts`) is the only module that keeps books:
+
+| Function | What it does |
+|---|---|
+| `addBook(zip, { onProgress, replace })` | Checks the zip, then copies the book's files into the browser. Gives `{ book }` or `{ problems }` (`BookProblem` in `book-zip.ts`); with problems nothing is stored. A book whose id is already added is the problem `already-added` unless `replace` is set. |
+| `listBooks()` | The added books with their descriptions, by name. |
+| `readDescription(id)`, `readAnswerKey(id)` | A book's two JSON files, checked against the schemas. |
+| `fileAddress(id, file)` | A `blob:` address of a stored file, for PDF.js and the audio element. The file stays on disk. |
+| `removeBook(id)` | Removes a book and its files. |
+
+**Checks** (`openBookZip` in `src/book-store/book-zip.ts`, on a `Blob`, so they run in the tests
+too): the file is a zip whose central directory can be read; `pack.json` is at the top level or
+inside one folder; both JSON files pass the schemas; every file `packFiles` names is in the zip;
+the answer key fits the description (`answerKeyMismatches` in `src/content-model/pack.ts`: one
+answer for every item of every scored part, each one of the item's choices, and nothing else).
+Zips made by hand are read too: entries may be deflated, and `__MACOSX/`, `.DS_Store` and folder
+entries are left out. Encrypted entries and ZIP64 are refused.
+
+**Storing.** Books live in the origin private file system, under `books/`:
+
+```
+books/books.json              {"format": 1, "books": [{"id": "my-book", "folder": "my-book.1a2b3c4d"}]}
+books/my-book.1a2b3c4d/       the book's files, as in a pack folder
+```
+
+Each file is streamed from the zip into the folder, its size and CRC-32 checked as it goes; the
+zip and the recordings are never held in memory whole. A browser cannot rename a folder there, so
+the new folder counts only once `books.json`, written in one step, names it. A failure (a damaged
+file, a full disk: `no-room`) deletes the folder. Replacing writes the new folder, points the list
+at it, then deletes the old one. Folders the list does not name are deleted when a book is next
+added or removed. Adding and removing take a Web Lock, so two tabs never do both at once.
+
 ## Finding packs in the app
 
-The pack loader (`src/pack-loader/index.ts`) runs in the browser. It requests
+The pack loader (`src/pack-loader/index.ts`) runs in the browser. It lists the books of the book
+store first; their files are addresses from `fileAddress`. A book added in the app hides a pack
+with the same id in the private folder. Until the start files are removed, it also requests
 `private/packs.json` beside the page's `index.html`, then each listed pack's `pack.json`, and the
 answer key when a module is opened. There is nothing to configure:
 
@@ -271,7 +312,7 @@ answer key when a module is opened. There is nothing to configure:
 |---|---|
 | `pnpm dev` | `packsOnTheDevServer` (`src/pack-builder/vite-plugin.ts`), from the project's `private/` as it is now. |
 | The folder of the start files | The file itself, which the start file's server rewrote when it started. |
-| The public site | Nothing: a 404. The app finds no pack and explains where to put one. |
+| The public site | Nothing: a 404. The app lists only the books added in the browser. |
 
 Anything that is not a readable list (a 404, an HTML page, another `format`) counts as no pack.
 A listed pack whose `pack.json` cannot be read is shown by its folder name as unreadable.
@@ -285,7 +326,7 @@ partial requests (`Range`), which iPhones need to play and seek recordings. Page
 JSON files are requested with plain GET requests, relative to the page, so a phone uses the app the
 same way. How the folder is made and started: [README.md](../README.md), "Running the app at home".
 
-The views: `#/packs` (`src/app/PacksPage.tsx`) lists the packs, or explains where to put one;
+The views: `#/packs` (`src/app/PacksPage.tsx`) says how to add a book, adds one, and lists the books;
 `#/packs/<pack>/<exam>/<module>?part=<n>` (`src/app/PackExamPage.tsx`) shows the part's pages
 beside its answer sheet (`src/app/AnswerSheet.tsx`) and its recordings. Each part is scored on its
 own (`scoreAnswerSheet` in the learning engine), and the module out of 100 once every part is

@@ -186,3 +186,50 @@ export function packFiles(description: PackDescription): string[] {
     ),
   ])
 }
+
+/**
+ * Where an answer key does not fit a description, for example
+ * `exam 2, lesen, part 3, item 14: no answer`. Empty when every scored part
+ * of the description has exactly one answer for each of its items, each
+ * answer one of its item's choices, and the key holds nothing else. The pack
+ * builder makes keys that fit; this is for a pack that comes from elsewhere,
+ * such as a book zip a learner adds.
+ */
+export function answerKeyMismatches(description: PackDescription, key: PackAnswerKey): string[] {
+  const mismatches: string[] = []
+  const keyExams = new Map(key.exams.map((exam) => [exam.number, exam]))
+  for (const exam of description.exams) {
+    const keyModules = new Map(keyExams.get(exam.number)?.modules.map((module) => [module.id, module]))
+    for (const module of exam.modules) {
+      const keyParts = new Map(keyModules.get(module.id)?.parts.map((part) => [part.number, part]))
+      for (const part of module.parts) {
+        const place = `exam ${exam.number}, ${module.id}, part ${part.number}`
+        const answers = keyParts.get(part.number)?.answers
+        if (!answers) {
+          mismatches.push(`${place}: no answers`)
+          continue
+        }
+        const byItem = new Map(answers.map((answer) => [answer.item, answer.answer]))
+        for (const item of part.items) {
+          const answer = byItem.get(item.number)
+          if (answer === undefined) mismatches.push(`${place}, item ${item.number}: no answer`)
+          else if (!item.choices.includes(answer))
+            mismatches.push(`${place}, item ${item.number}: the answer "${answer}" is not one of its choices`)
+        }
+        const items = new Set(part.items.map((item) => item.number))
+        for (const answer of answers)
+          if (!items.has(answer.item))
+            mismatches.push(`${place}: an answer for item ${answer.item}, which it does not have`)
+        keyParts.delete(part.number)
+      }
+      for (const extra of keyParts.keys())
+        mismatches.push(`exam ${exam.number}, ${module.id}: answers for part ${extra}, which it does not have`)
+      keyModules.delete(module.id)
+    }
+    for (const extra of keyModules.keys())
+      mismatches.push(`exam ${exam.number}: answers for ${extra}, which it does not have`)
+    keyExams.delete(exam.number)
+  }
+  for (const extra of keyExams.keys()) mismatches.push(`answers for exam ${extra}, which the book does not have`)
+  return mismatches
+}

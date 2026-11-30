@@ -398,12 +398,15 @@ export const en = {
   packsLink: 'Your exam books',
   packsTitle: 'Your exam books',
   packsIntro: 'Practice exams from a book you own, with its pages, its recordings and its answer key.',
-  noPackTitle: 'No exam book found',
-  noPackSteps: [
-    'A book of practice exams that you own can be added as a private pack. The pack is made once from the book’s files with the command pnpm pack:build.',
-    'Put the pack folder into the folder named “private”. In the folder with the start files, it is inside the folder “app”. Start the app with its start file, then open this page again.',
-    'Packs never appear on the public website. Only the app on your own computer finds them, so the book stays with you.',
+  booksHowTo: [
+    'A book comes as one zip file, for example on your flash disk.',
+    'Press “Add a book” and choose that zip. The book is copied into this browser on this laptop; nothing is uploaded. The zip can stay where it is, so you can add it again on another laptop.',
   ],
+  addBook: 'Add a book',
+  addingBook: 'Adding the book',
+  addingBookProgress: (percent: number) => `Adding the book… ${percent}%`,
+  bookAdded: (name: string) => `“${name}” is added.`,
+  bookNotAdded: 'This file could not be added as a book. Nothing was stored.',
   phoneTitle: 'On a phone or tablet',
   phoneIntro:
     'Connect it to the same Wi-Fi as this computer, and open this address in its browser. The app must keep running here.',

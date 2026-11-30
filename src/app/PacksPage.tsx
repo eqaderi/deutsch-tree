@@ -1,8 +1,9 @@
-import { use, useId } from 'react'
+import { type ChangeEvent, startTransition, use, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
+import { addBook, type BookProblem } from '../book-store/index.ts'
 import type { PackDescription } from '../content-model/pack.ts'
 import { useLanguage } from '../language/index.tsx'
-import { findPacks, findPhoneAddress } from '../pack-loader/index.ts'
+import { findPacks, findPhoneAddress, packsChanged } from '../pack-loader/index.ts'
 import { German } from './German.tsx'
 import { BackToTree } from './NotFound.tsx'
 import { PageTitle } from './PageTitle.tsx'
@@ -13,15 +14,23 @@ export function packModuleAddress(packId: string, exam: number, module: string):
 }
 
 /**
- * The learner's own exam books: the packs the pack loader found in the
- * private folder, each exam with its modules. With none, as on the public
- * site, the page explains where to put one. When a start file runs the app,
- * the page also gives the address a phone on the same Wi-Fi opens.
+ * The learner's own exam books: the books added in this browser (and the
+ * packs found in the private folder), each exam with its modules. Above
+ * them, the page says how a book is added, and adds one from a zip; with
+ * no book, that is all it says. When a start file runs the app, the page
+ * also gives the address a phone on the same Wi-Fi opens.
  */
 export function PacksPage() {
   const { strings } = useLanguage()
+  const [, setRead] = useState(0)
   const packs = use(findPacks())
   const phone = use(findPhoneAddress())
+
+  function bookAdded() {
+    packsChanged()
+    // The list stays on screen while the books are read again.
+    startTransition(() => setRead((times) => times + 1))
+  }
 
   return (
     <main className="wrap">
@@ -32,7 +41,7 @@ export function PacksPage() {
         <p>{strings.packsIntro}</p>
       </header>
 
-      {packs.length === 0 && <NoPack />}
+      <AddBook onAdded={bookAdded} />
       {packs.map((pack) =>
         'description' in pack ? (
           <PackCard key={pack.id} pack={pack.description} />
@@ -65,18 +74,65 @@ function PhoneAddress({ address }: { address: string }) {
   )
 }
 
-/** Where to put a pack, said when the loader found none. */
-function NoPack() {
+type Adding =
+  | { step: 'adding'; percent: number }
+  | { step: 'added'; name: string }
+  | { step: 'refused'; problems: BookProblem[] }
+  | undefined
+
+/** How a book is added, and the button that adds one from a zip, with its progress and outcome. */
+function AddBook({ onAdded }: { onAdded: () => void }) {
   const { strings } = useLanguage()
-  const id = useId()
+  const fileInput = useRef<HTMLInputElement>(null)
+  const [adding, setAdding] = useState<Adding>()
+
+  async function fileChosen(event: ChangeEvent<HTMLInputElement>) {
+    const input = event.currentTarget
+    const file = input.files?.[0]
+    // Empty again, so that choosing the same file a second time is noticed.
+    input.value = ''
+    if (!file) return
+    setAdding({ step: 'adding', percent: 0 })
+    const result = await addBook(file, {
+      onProgress: ({ copied, total }) => {
+        const percent = total > 0 ? Math.floor((copied / total) * 100) : 100
+        setAdding((before) =>
+          before?.step === 'adding' && before.percent === percent ? before : { step: 'adding', percent },
+        )
+      },
+    })
+    if ('book' in result) {
+      onAdded()
+      setAdding({ step: 'added', name: result.book.description.name })
+    } else {
+      setAdding({ step: 'refused', problems: result.problems })
+    }
+  }
+
   return (
-    <section className="panel message" aria-labelledby={id}>
-      <h2 id={id} className="cap">
-        {strings.noPackTitle}
-      </h2>
-      {strings.noPackSteps.map((step) => (
-        <p key={step}>{step}</p>
+    <section className="panel message">
+      {strings.booksHowTo.map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
       ))}
+      <button
+        type="button"
+        className="btn btn-main"
+        disabled={adding?.step === 'adding'}
+        onClick={() => fileInput.current?.click()}
+      >
+        {strings.addBook}
+      </button>
+      <input ref={fileInput} type="file" accept=".zip,application/zip" hidden tabIndex={-1} onChange={fileChosen} />
+      {adding?.step === 'adding' && (
+        <div className="adding-book">
+          <progress max={100} value={adding.percent} aria-label={strings.addingBook} />
+          <p role="status" className="secondary">
+            {strings.addingBookProgress(adding.percent)}
+          </p>
+        </div>
+      )}
+      {adding?.step === 'added' && <p role="status">{strings.bookAdded(adding.name)}</p>}
+      {adding?.step === 'refused' && <p role="alert">{strings.bookNotAdded}</p>}
     </section>
   )
 }
