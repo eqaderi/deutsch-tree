@@ -14,29 +14,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      Three endings make new nouns, and each one fixes the gender and the
-      plural. *-er* on a verb stem gives a masculine noun: the person who does
-      it (*fahren* → *der Fahrer*) or a device that does it (*drucken* → *der
-      Drucker*); after the name of a city or country it gives the people who
-      live there (*Berlin* → *der Berliner*). These nouns add nothing in the
-      plural: *die Fahrer*. *-in* makes the noun for a woman (*der Lehrer* →
-      *die Lehrerin*), sometimes with an umlaut (*der Arzt* → *die Ärztin*);
-      its plural is *-innen*: *die Lehrerinnen*. *-ung* on a verb stem gives a
-      feminine noun, usually the action or its result (*wohnen* → *die
-      Wohnung*); its plural is *-en*: *die Wohnungen*.
+    rule: |
+      English makes "driver" from "drive" by adding "-er". German does the same: a [[suffix]] on a word makes a new noun, and *fahren* gives *der Fahrer*. The [[suffix]] also decides the new noun's [[artikel]] and its [[plural]].
+    points:
+      - |
+        *-er* on a verb [[stamm]] gives the person who does it or a device that does it: *fahren* → *der Fahrer*, *drucken* → *der Drucker* (printer). After a city or a country it gives a person from there: *Berlin* → *der Berliner*. These nouns go with *der* and add nothing in the [[plural]]: *die Fahrer*.
+      - |
+        English uses one word, "teacher", for a man and a woman. German adds *-in* for a woman: *der Lehrer* → *die Lehrerin*. Sometimes the vowel also takes an [[umlaut]] (*der Arzt* → *die Ärztin*), and the [[plural]] ends in *-innen*: *die Lehrerinnen*.
+      - |
+        *-ung* on a verb [[stamm]] gives a noun for the action or its result, a bit like "-ing" in "a meeting": *wohnen* → *die Wohnung* (flat). These nouns always go with *die*, and their [[plural]] adds *-en*: *die Wohnungen*.
   fa:
-    rule: >
-      سه پسوند از واژه‌های دیگر اسم می‌سازند، و هر کدام جنس دستوری و جمع اسم
-      تازه را هم تعیین می‌کند. *-er* پس از بن فعل اسم مذکر می‌سازد: کسی که
-      آن کار را می‌کند (*fahren* – *der Fahrer*، راننده) یا دستگاهی که آن
-      کار را انجام می‌دهد (*drucken* – *der Drucker*، چاپگر). پس از نام شهر
-      یا کشور، *-er* اهل آن‌جا را نشان می‌دهد (*Berlin* – *der Berliner*).
-      این اسم‌ها در جمع پایانه‌ای نمی‌گیرند: *die Fahrer*. *-in* اسم زن را
-      می‌سازد (*der Lehrer* – *die Lehrerin*)، گاهی با دو نقطه (*Umlaut*):
-      *der Arzt* – *die Ärztin*. جمع آن *-innen* است: *die Lehrerinnen*.
-      *-ung* پس از بن فعل اسم مؤنث می‌سازد که معمولاً خودِ کار یا نتیجهٔ آن
-      است (*wohnen* – *die Wohnung*)؛ جمع آن *-en* است: *die Wohnungen*.
+    rule: |
+      در فارسی از «راندن» کلمهٔ «راننده» را می‌سازیم. در زبان آلمانی هم با یک [[suffix]] از یک کلمه اسم تازه ساخته می‌شود: از *fahren* (راندن) می‌شود *der Fahrer* (راننده). [[artikel]] و [[plural]] اسم تازه را هم همین [[suffix]] تعیین می‌کند.
+    points:
+      - |
+        *-er* بعد از [[stamm]] کسی را می‌سازد که آن کار را می‌کند، یا دستگاهی که آن کار را انجام می‌دهد: از *drucken* (چاپ کردن) می‌شود *der Drucker* (چاپگر). بعد از اسم شهر یا کشور، *-er* آدمی را می‌سازد که اهل آن‌جاست، مثل «ـی» در «تهرانی»: *der Berliner*. این اسم‌ها با *der* می‌آیند و در [[plural]] چیزی نمی‌گیرند: *die Fahrer*.
+      - |
+        در فارسی «معلم» برای زن و مرد یکی است، ولی در زبان آلمانی برای زن *-in* به اسم اضافه می‌شود: *der Lehrer* و *die Lehrerin*. گاهی روی *a*، *o* یا *u* دو نقطه ([[umlaut]]) هم می‌آید: *der Arzt* و *die Ärztin*. [[plural]] این اسم‌ها با *-innen* ساخته می‌شود: *die Lehrerinnen*.
+      - |
+        *-ung* بعد از [[stamm]] اسمی می‌سازد که معمولاً خود کار یا نتیجهٔ آن است، مثل «ـش» در «آموزش» که از «آموختن» ساخته شده: از *wohnen* (زندگی کردن) می‌شود *die Wohnung* (آپارتمان). این اسم‌ها همیشه با *die* می‌آیند و در [[plural]] *-en* می‌گیرند: *die Wohnungen*.
   de:
     rule: >
       Mit drei Endungen macht man neue Nomen. Die Endung gibt auch den Artikel
@@ -103,26 +99,26 @@ mistakes:
   - wrong: Die Lehrerinen sind sehr nett.
     right: Die Lehrerinnen sind sehr nett.
     why:
-      en: "The plural of *-in* is *-innen*, with two *n*."
-      fa: "جمع *-in* با دو *n* است: *-innen*."
+      en: "The [[plural]] of *-in* is *-innen*, with two *n*: *die Lehrerinnen*."
+      fa: "[[plural]] *-in* با دو *n* است: *-innen*، پس *die Lehrerinnen*."
       de: "Der Plural von *-in* ist *-innen*, mit zwei *n*."
   - wrong: Das Wohnung ist groß.
     right: Die Wohnung ist groß.
     why:
-      en: "Nouns in *-ung* are always feminine: *die Wohnung*."
-      fa: "اسم‌هایی که به *-ung* ختم می‌شوند همیشه مؤنث‌اند: *die Wohnung*."
+      en: "Nouns that end in *-ung* always go with *die*: *die Wohnung*."
+      fa: "اسم‌هایی که به *-ung* تمام می‌شوند همیشه با *die* می‌آیند: *die Wohnung*."
       de: "Nomen auf *-ung* sind immer feminin: *die Wohnung*."
   - wrong: Die Fahrers warten schon.
     right: Die Fahrer warten schon.
     why:
-      en: "Masculine nouns in *-er* add nothing in the plural: *die Fahrer*."
-      fa: "اسم‌های مذکری که به *-er* ختم می‌شوند در جمع پایانه‌ای نمی‌گیرند: *die Fahrer*."
+      en: "Nouns in *-er* that go with *der* add nothing in the [[plural]]: *die Fahrer*."
+      fa: "اسم‌هایی که با *der* می‌آیند و به *-er* تمام می‌شوند، در [[plural]] چیزی نمی‌گیرند: *die Fahrer*."
       de: "Maskuline Nomen auf *-er* haben im Plural keine Endung: *die Fahrer*."
   - wrong: Sie ist Arztin.
     right: Sie ist Ärztin.
     why:
-      en: "*Arzt* takes an umlaut when *-in* is added: *die Ärztin*."
-      fa: "*Arzt* با پسوند *-in* دو نقطه می‌گیرد: *die Ärztin*."
+      en: "*Arzt* takes an [[umlaut]] when *-in* is added: *die Ärztin*."
+      fa: "*Arzt* با *-in* دو نقطه ([[umlaut]]) هم می‌گیرد: *die Ärztin*."
       de: "Bei *Arzt* kommt mit *-in* ein Umlaut: *die Ärztin*."
 
 questions:
@@ -132,8 +128,8 @@ questions:
     options: [Der, Die, Das]
     answer: Die
     explanation:
-      en: "Nouns in *-ung* are feminine: *die Übung*."
-      fa: "اسم‌هایی که به *-ung* ختم می‌شوند مؤنث‌اند: *die Übung*."
+      en: "Nouns that end in *-ung* go with *die*: *die Übung*."
+      fa: "اسم‌هایی که به *-ung* تمام می‌شوند با *die* می‌آیند: *die Übung*."
       de: "Nomen auf *-ung* sind feminin: *die Übung*."
   - id: q2
     type: gap-fill
@@ -141,8 +137,8 @@ questions:
     options: [Der, Die, Das]
     answer: Der
     explanation:
-      en: "A device in *-er* made from a verb is masculine: *der Drucker*."
-      fa: "دستگاهی که با *-er* از فعل ساخته می‌شود مذکر است: *der Drucker*."
+      en: "A device made from a verb with *-er* goes with *der*: *der Drucker*."
+      fa: "دستگاهی که با *-er* از فعل ساخته می‌شود با *der* می‌آید: *der Drucker*."
       de: "Ein Gerät auf *-er* ist maskulin: *der Drucker*."
   - id: q3
     type: gap-fill
@@ -150,8 +146,8 @@ questions:
     options: [Lehrer, Lehrerin, Lehrerinnen]
     answer: Lehrerin
     explanation:
-      en: "One woman: *-in*, so *Lehrerin*."
-      fa: "یک زن است، پس با *-in*: *Lehrerin*."
+      en: "Frau Weber is one woman, so the word takes *-in*: *Lehrerin*."
+      fa: "خانم وبر یک زن است، پس کلمه *-in* می‌گیرد: *Lehrerin*."
       de: "Eine Frau: *-in*, also *Lehrerin*."
   - id: q4
     type: gap-fill
@@ -159,8 +155,8 @@ questions:
     options: [Fahrer, Fahrers, Fahrerin]
     answer: Fahrer
     explanation:
-      en: "Plural of *der Fahrer*: no ending, *die Fahrer*."
-      fa: "جمع *der Fahrer* پایانه‌ای ندارد: *die Fahrer*."
+      en: "*der Fahrer* adds nothing in the [[plural]]: *die Fahrer*."
+      fa: "*der Fahrer* در [[plural]] چیزی نمی‌گیرد: *die Fahrer*."
       de: "Der Plural von *der Fahrer* hat keine Endung: *die Fahrer*."
   - id: q5
     type: gap-fill
@@ -168,8 +164,8 @@ questions:
     options: [Ärztin, Ärztinen, Ärztinnen]
     answer: Ärztinnen
     explanation:
-      en: "The plural of *-in* is *-innen*: *die Ärztinnen*."
-      fa: "جمع *-in* می‌شود *-innen*: *die Ärztinnen*."
+      en: "The [[plural]] of *-in* is *-innen*: *die Ärztinnen*."
+      fa: "[[plural]] *-in* می‌شود *-innen*: *die Ärztinnen*."
       de: "Der Plural von *-in* ist *-innen*: *die Ärztinnen*."
   - id: q6
     type: gap-fill
@@ -177,8 +173,8 @@ questions:
     options: [Wohnen, Wohnung, Wohner]
     answer: Wohnung
     explanation:
-      en: "*wohnen* + *-ung* = *die Wohnung*, a flat; it fits *eine neue*."
-      fa: "*wohnen* + *-ung* = *die Wohnung* (آپارتمان)، که با *eine neue* جور است."
+      en: "*wohnen* + *-ung* = *die Wohnung*, a flat. It goes with *die*, so it fits *eine neue*."
+      fa: "از *wohnen* با *-ung* می‌شود *die Wohnung* (آپارتمان). با *die* می‌آید، پس با *eine neue* جور است."
       de: "*wohnen* + *-ung* = *die Wohnung*. Das passt zu *eine neue*."
   - id: q7
     type: gap-fill
@@ -186,8 +182,8 @@ questions:
     options: [Wiener, Wienerin, Wienung]
     answer: Wiener
     explanation:
-      en: "A man from Vienna is a *Wiener*; *Wienerin* is a woman."
-      fa: "مردی اهل وین *Wiener* است؛ *Wienerin* برای زن است."
+      en: "A man from Vienna is a *Wiener*. *Wienerin* is for a woman."
+      fa: "مردی که اهل وین است، *Wiener* است. *Wienerin* برای زن است."
       de: "Ein Mann aus Wien ist *Wiener*. *Wienerin* ist eine Frau."
   - id: q8
     type: gap-fill
@@ -195,8 +191,8 @@ questions:
     options: [Fernseher, Fernsehung, Fernseherin]
     answer: Fernseher
     explanation:
-      en: "The device for *fernsehen* ends in *-er*: *der Fernseher*."
-      fa: "دستگاهِ *fernsehen* با *-er* ساخته می‌شود: *der Fernseher*."
+      en: "The device for *fernsehen* (to watch TV) is made with *-er*: *der Fernseher*."
+      fa: "اسم دستگاه تلویزیون از *fernsehen* (تلویزیون تماشا کردن) با *-er* ساخته می‌شود: *der Fernseher*."
       de: "Das Gerät zum Fernsehen hat *-er*: *der Fernseher*."
   - id: q9
     type: multiple-choice
@@ -204,8 +200,8 @@ questions:
     options: ["eine Person, die spielt", ein Platz zum Spielen, ein Spiel für Kinder]
     answer: "eine Person, die spielt"
     explanation:
-      en: "*-er* on a verb stem gives the person who does it: *spielen* → *der Spieler*."
-      fa: "*-er* پس از بن فعل کسی را می‌سازد که آن کار را می‌کند: *spielen* – *der Spieler*."
+      en: "*-er* on a verb [[stamm]] gives the person who does it: *spielen* → *der Spieler*."
+      fa: "*-er* بعد از [[stamm]] کسی را می‌سازد که آن کار را می‌کند: از *spielen* (بازی کردن) می‌شود *der Spieler* (بازیکن)."
       de: "*-er* nach einem Verb ist die Person: *spielen* – *der Spieler*."
   - id: q10
     type: multiple-choice
@@ -213,8 +209,8 @@ questions:
     options: [Wohnung, Drucker, Fahrer]
     answer: Wohnung
     explanation:
-      en: "*-ung* is feminine (*die Wohnung*); *Drucker* and *Fahrer* are masculine."
-      fa: "*-ung* مؤنث است (*die Wohnung*)؛ *Drucker* و *Fahrer* مذکرند."
+      en: "Nouns in *-ung* go with *die*: *die Wohnung*. *Drucker* and *Fahrer* go with *der*."
+      fa: "اسم‌هایی که به *-ung* تمام می‌شوند با *die* می‌آیند: *die Wohnung*. *Drucker* و *Fahrer* با *der* می‌آیند."
       de: "*-ung* ist feminin: *die Wohnung*. *Drucker* und *Fahrer* sind maskulin."
   - id: q11
     type: multiple-choice
@@ -222,7 +218,7 @@ questions:
     options: [Sie hat uns eingeladen., Sie hat uns angerufen., Sie hat uns besucht.]
     answer: Sie hat uns eingeladen.
     explanation:
-      en: "*die Einladung* comes from *einladen* (to invite)."
+      en: "*die Einladung* is made from *einladen* (to invite)."
       fa: "*die Einladung* از *einladen* (دعوت کردن) ساخته شده است."
       de: "*Die Einladung* kommt von *einladen*."
   - id: q12
@@ -230,48 +226,48 @@ questions:
     prompt: Die Studentinnen lernen zusammen.
     answer: true
     explanation:
-      en: "*die Studentin*, plural *die Studentinnen*: right."
-      fa: "*die Studentin*، جمع: *die Studentinnen*؛ درست است."
+      en: "The [[plural]] of *die Studentin* is *die Studentinnen*. The sentence is correct."
+      fa: "[[plural]] *die Studentin* می‌شود *die Studentinnen*. جمله درست است."
       de: "*Die Studentin*, Plural *die Studentinnen*: richtig."
   - id: q13
     type: true-false
     prompt: Das Rechnung ist falsch.
     answer: false
     explanation:
-      en: "Nouns in *-ung* are feminine: *Die Rechnung ist falsch.*"
-      fa: "اسم‌هایی که به *-ung* ختم می‌شوند مؤنث‌اند: *Die Rechnung ist falsch.*"
+      en: "Nouns that end in *-ung* go with *die*: *Die Rechnung ist falsch.*"
+      fa: "اسم‌هایی که به *-ung* تمام می‌شوند با *die* می‌آیند: *Die Rechnung ist falsch.*"
       de: "Nomen auf *-ung* sind feminin: *Die Rechnung ist falsch.*"
   - id: q14
     type: true-false
     prompt: Die Fahrers sind müde.
     answer: false
     explanation:
-      en: "The plural of *der Fahrer* has no ending: *Die Fahrer sind müde.*"
-      fa: "جمع *der Fahrer* پایانه‌ای ندارد: *Die Fahrer sind müde.*"
+      en: "*der Fahrer* adds nothing in the [[plural]]: *Die Fahrer sind müde.*"
+      fa: "*der Fahrer* در [[plural]] چیزی نمی‌گیرد: *Die Fahrer sind müde.*"
       de: "Der Plural von *der Fahrer* hat keine Endung: *Die Fahrer sind müde.*"
   - id: q15
     type: true-false
     prompt: Meine Ärztin heißt Frau Novak.
     answer: true
     explanation:
-      en: "A woman doctor is *die Ärztin*, with an umlaut: right."
-      fa: "پزشک زن *die Ärztin* است، با دو نقطه؛ درست است."
+      en: "A woman doctor is *die Ärztin*, with an [[umlaut]]. The sentence is correct."
+      fa: "پزشک زن *die Ärztin* است، با دو نقطه ([[umlaut]]). جمله درست است."
       de: "Eine Frau ist *die Ärztin*, mit Umlaut: richtig."
   - id: q16
     type: find-error
     prompt: Der Zeitung liegt auf dem Tisch.
     answer: Der
     explanation:
-      en: "Nouns in *-ung* are feminine: *die Zeitung*."
-      fa: "اسم‌هایی که به *-ung* ختم می‌شوند مؤنث‌اند: *die Zeitung*."
+      en: "Nouns that end in *-ung* go with *die*: *die Zeitung*."
+      fa: "اسم‌هایی که به *-ung* تمام می‌شوند با *die* می‌آیند: *die Zeitung*."
       de: "Nomen auf *-ung* sind feminin: *die Zeitung*."
   - id: q17
     type: find-error
     prompt: Die Freundinen von Lisa kommen heute.
     answer: Freundinen
     explanation:
-      en: "The plural of *-in* is *-innen*: *die Freundinnen*."
-      fa: "جمع *-in* می‌شود *-innen*: *die Freundinnen*."
+      en: "The [[plural]] of *-in* is *-innen*: *die Freundinnen*."
+      fa: "[[plural]] *-in* می‌شود *-innen*: *die Freundinnen*."
       de: "Der Plural von *-in* ist *-innen*: *die Freundinnen*."
   - id: q18
     type: matching
@@ -281,8 +277,8 @@ questions:
       - [drucken, der Drucker]
       - [einladen, die Einladung]
     explanation:
-      en: "Each noun is the verb stem with *-er* or *-ung*."
-      fa: "هر اسم از بن فعل با *-er* یا *-ung* ساخته شده است."
+      en: "Each noun is a verb [[stamm]] with *-er* or *-ung*."
+      fa: "هر اسم از [[stamm]] با *-er* یا *-ung* ساخته شده است."
       de: "Jedes Nomen ist der Stamm vom Verb mit *-er* oder *-ung*."
   - id: q19
     type: matching
@@ -292,48 +288,48 @@ questions:
       - [der Koch, die Köchin]
       - [der Freund, die Freundin]
     explanation:
-      en: "*-in* makes the noun for a woman; *Arzt* and *Koch* take an umlaut."
-      fa: "*-in* اسم زن را می‌سازد؛ *Arzt* و *Koch* دو نقطه می‌گیرند."
+      en: "*-in* makes the word for a woman. *Arzt* and *Koch* also take an [[umlaut]]."
+      fa: "*-in* کلمهٔ مخصوص زن را می‌سازد. *Arzt* و *Koch* دو نقطه ([[umlaut]]) هم می‌گیرند."
       de: "Mit *-in* ist es eine Frau. *Arzt* und *Koch* bekommen einen Umlaut."
   - id: q20
     type: typed-gap-fill
     prompt: eine Lehrerin, zwei ___
     answers: [Lehrerinnen]
     explanation:
-      en: "The plural of *-in* is *-innen*: *Lehrerinnen*."
-      fa: "جمع *-in* می‌شود *-innen*: *Lehrerinnen*."
+      en: "The [[plural]] of *-in* is *-innen*: *Lehrerinnen*."
+      fa: "[[plural]] *-in* می‌شود *-innen*: *Lehrerinnen*."
       de: "Der Plural von *-in* ist *-innen*: *Lehrerinnen*."
   - id: q21
     type: typed-gap-fill
     prompt: ein Fahrer, zwei ___
     answers: [Fahrer]
     explanation:
-      en: "Masculine nouns in *-er* add nothing in the plural: *Fahrer*."
-      fa: "اسم‌های مذکری که به *-er* ختم می‌شوند در جمع پایانه‌ای نمی‌گیرند: *Fahrer*."
+      en: "Nouns in *-er* that go with *der* add nothing in the [[plural]]: *Fahrer*."
+      fa: "اسم‌هایی که با *der* می‌آیند و به *-er* تمام می‌شوند، در [[plural]] چیزی نمی‌گیرند: *Fahrer*."
       de: "Maskuline Nomen auf *-er* haben im Plural keine Endung: *Fahrer*."
   - id: q22
     type: typed-gap-fill
     prompt: bestellen – die ___
     answers: [Bestellung]
     explanation:
-      en: "The verb stem *bestell-* + *-ung*: *die Bestellung*."
-      fa: "بن فعل *bestell-* + *-ung*: *die Bestellung*."
+      en: "The verb [[stamm]] *bestell-* + *-ung*: *die Bestellung*."
+      fa: "[[stamm]] این فعل *bestell-* است و با *-ung* می‌شود *die Bestellung*."
       de: "Der Stamm *bestell-* + *-ung*: *die Bestellung*."
   - id: q23
     type: typed-answer
     prompt: "Plural: die Wohnung"
     answers: [die Wohnungen, Wohnungen]
     explanation:
-      en: "Nouns in *-ung* take *-en* in the plural: *die Wohnungen*."
-      fa: "اسم‌هایی که به *-ung* ختم می‌شوند در جمع *-en* می‌گیرند: *die Wohnungen*."
+      en: "Nouns that end in *-ung* add *-en* in the [[plural]]: *die Wohnungen*."
+      fa: "اسم‌هایی که به *-ung* تمام می‌شوند در [[plural]] *-en* می‌گیرند: *die Wohnungen*."
       de: "Nomen auf *-ung* haben im Plural *-en*: *die Wohnungen*."
   - id: q24
     type: typed-gap-fill
     prompt: Herr Roth ist Koch. Frau Roth ist auch ___.
     answers: [Köchin]
     explanation:
-      en: "A woman cook is *die Köchin*: *-in* and an umlaut."
-      fa: "آشپز زن *die Köchin* است: با *-in* و دو نقطه."
+      en: "A woman cook is *die Köchin*: *-in* and an [[umlaut]]."
+      fa: "آشپز زن *die Köchin* است: با *-in* و دو نقطه ([[umlaut]])."
       de: "Eine Frau ist *Köchin*: mit *-in* und Umlaut."
 
 review:
