@@ -5,10 +5,10 @@
 import { type ChildProcess, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
-import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import type { Page } from '@playwright/test'
+import { freePort } from './free-port.ts'
 
 /**
  * Waits until the service worker controls the page. It takes control only
@@ -65,19 +65,6 @@ export async function serveOwnSite(): Promise<OwnSite> {
 }
 
 const md5 = (text: string) => createHash('md5').update(text).digest('hex')
-
-function freePort(): Promise<number> {
-  return new Promise((resolve, reject) => {
-    const server = createServer()
-    server.once('error', reject)
-    server.listen(0, '127.0.0.1', () => {
-      const address = server.address()
-      server.close(() =>
-        address && typeof address === 'object' ? resolve(address.port) : reject(new Error('no port')),
-      )
-    })
-  })
-}
 
 async function until(ready: () => Promise<boolean>): Promise<void> {
   for (let tries = 0; tries < 100; tries++) {

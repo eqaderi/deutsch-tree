@@ -1,5 +1,5 @@
-import { createServer } from 'node:net'
 import { defineConfig, devices } from '@playwright/test'
+import { freePort } from './tests/browser/free-port.ts'
 
 /**
  * Browser tests run against the built site, compiled from the fixture content
@@ -9,19 +9,6 @@ import { defineConfig, devices } from '@playwright/test'
  * Every run takes a free port, so runs in parallel worktrees never collide.
  * Set BROWSER_TEST_PORT to force one.
  */
-function freePort(): Promise<number> {
-  return new Promise((resolve, reject) => {
-    const server = createServer()
-    server.once('error', reject)
-    server.listen(0, '127.0.0.1', () => {
-      const address = server.address()
-      server.close(() =>
-        address && typeof address === 'object' ? resolve(address.port) : reject(new Error('no port')),
-      )
-    })
-  })
-}
-
 // Worker processes load this file again; the variable keeps them on the same port.
 process.env.BROWSER_TEST_PORT ??= String(await freePort())
 const port = process.env.BROWSER_TEST_PORT

@@ -11,34 +11,26 @@
  */
 import { useSyncExternalStore } from 'react'
 import { TAKE_OVER } from '../service-worker/messages.ts'
+import { externalStore } from './externalStore.ts'
 
-let waiting: ServiceWorker | null = null
-const listeners = new Set<() => void>()
-
-function subscribe(listener: () => void): () => void {
-  listeners.add(listener)
-  return () => listeners.delete(listener)
-}
+/** The new version's worker, once it waits for Reload. */
+const waiting = externalStore<ServiceWorker | null>(null)
 
 /** Whether a new version of the app has been downloaded and waits for Reload. */
 export function useNewVersion(): boolean {
   return useSyncExternalStore(
-    subscribe,
-    () => waiting !== null,
+    waiting.subscribe,
+    () => waiting.get() !== null,
     () => false,
   )
 }
 
 /** Lets the waiting version take over, and reloads the page once it has. */
 export function switchToNewVersion(): void {
-  if (!waiting) return
+  const worker = waiting.get()
+  if (!worker) return
   navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload(), { once: true })
-  waiting.postMessage(TAKE_OVER)
-}
-
-function offer(worker: ServiceWorker): void {
-  waiting = worker
-  for (const listener of listeners) listener()
+  worker.postMessage(TAKE_OVER)
 }
 
 async function register(): Promise<void> {
@@ -46,7 +38,7 @@ async function register(): Promise<void> {
   // A worker that waits while an older one controls the page is a new version. The first one
   // takes control as soon as it has downloaded the site, and is no news.
   const offerWaiting = () => {
-    if (registration.waiting && navigator.serviceWorker.controller) offer(registration.waiting)
+    if (registration.waiting && navigator.serviceWorker.controller) waiting.set(registration.waiting)
   }
   const watch = (worker: ServiceWorker | null) => {
     worker?.addEventListener('statechange', () => {

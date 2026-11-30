@@ -13,6 +13,7 @@
  * device, like the language: its own storage key, never part of the progress.
  */
 import { useSyncExternalStore } from 'react'
+import { externalStore } from './externalStore.ts'
 
 export type InstallSteps = 'prompt' | 'ios' | 'mac'
 
@@ -33,12 +34,10 @@ interface State {
   notNowAt: number | null
 }
 
-let state: State = { prompt: null, installed: false, notNowAt: readNotNow() }
-const listeners = new Set<() => void>()
+const state = externalStore<State>({ prompt: null, installed: false, notNowAt: readNotNow() })
 
 function change(next: Partial<State>): void {
-  state = { ...state, ...next }
-  for (const listener of listeners) listener()
+  state.set({ ...state.get(), ...next })
 }
 
 // Listened to as soon as the app loads: Chrome may fire it before the page has rendered.
@@ -90,17 +89,11 @@ export function useInstallRecommendation(): {
   install: () => void
   notNow: () => void
 } {
-  const current = useSyncExternalStore(
-    (listener) => {
-      listeners.add(listener)
-      return () => listeners.delete(listener)
-    },
-    () => state,
-  )
+  const current = useSyncExternalStore(state.subscribe, state.get)
   return {
     steps: stepsFor(current),
     install: () => {
-      const { prompt } = state
+      const { prompt } = state.get()
       if (!prompt) return
       // The browser lets its prompt be used once.
       change({ prompt: null })

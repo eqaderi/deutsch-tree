@@ -458,7 +458,8 @@ The rules are in the learning engine, like every rule. The tree
   Playwright. That adds the rule that the site talks to no other server (no
   font service, no analytics). Each run builds the site from the fixture
   content and serves it under `/deutsch-tree/` on a free port, so runs in
-  several worktrees do not collide. Tests run at phone and at computer size.
+  several worktrees do not collide; a test that starts a server of its own
+  takes one with `freePort` (`tests/browser/free-port.ts`). Tests run at phone and at computer size.
   A journey that takes a test uses `tests/browser/taking-a-test.ts`: it
   answers right or wrong from the fixture node's own answer key, whatever
   questions the attempt drew. `takeCheckpoint` does the same for a checkpoint,
