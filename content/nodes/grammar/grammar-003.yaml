@@ -17,8 +17,14 @@ explanations:
     rule: |
       Some verbs change a [[vokal|vowel]] in their [[stamm]] in the [[praesens]], but only with *du* and *er/sie/es*: *ich spreche*, but *du sprichst* and *er spricht*.
     points:
-      - |
-        There are three changes: *e* becomes *i* (*sprechen*, *er spricht*), *e* becomes *ie* (*sehen*, *er sieht*), and *a* becomes *ä* (*fahren*, *er fährt*).
+      - text: "There are three changes:"
+        lines:
+          - label: "*e* becomes *i*"
+            text: "*sprechen*, *er spricht*"
+          - label: "*e* becomes *ie*"
+            text: "*sehen*, *er sieht*"
+          - label: "*a* becomes *ä*"
+            text: "*fahren*, *er fährt*"
       - |
         With *ich*, *wir*, *ihr* and *sie/Sie* the verb keeps the vowel of the [[infinitiv]]: *ich fahre*, *ihr fahrt*.
       - |
@@ -29,8 +35,14 @@ explanations:
     rule: |
       بعضی فعل‌ها در [[praesens]] با *du* و *er/sie/es* شکل دیگری می‌گیرند: *ich spreche*، ولی *du sprichst* و *er spricht*. در این فعل‌ها یک [[vokal]] در [[stamm]] عوض می‌شود: *e* در *sprech-* می‌شود *i*. در فارسی بن فعل با فاعل عوض نمی‌شود («می‌خوانم»، «می‌خوانی»)، ولی در این فعل‌های آلمانی عوض می‌شود.
     points:
-      - |
-        سه نوع تغییر هست: *e* می‌شود *i* (*sprechen*، *er spricht*)، *e* می‌شود *ie* (*sehen*، *er sieht*)، و *a* می‌شود *ä* (*fahren*، *er fährt*).
+      - text: "سه نوع تغییر هست:"
+        lines:
+          - label: "*e* می‌شود *i*"
+            text: "*sprechen*، *er spricht*"
+          - label: "*e* می‌شود *ie*"
+            text: "*sehen*، *er sieht*"
+          - label: "*a* می‌شود *ä*"
+            text: "*fahren*، *er fährt*"
       - |
         با *ich*، *wir*، *ihr* و *sie/Sie* فعل عوض نمی‌شود و مثل [[infinitiv]] می‌ماند: *ich fahre*، *ihr fahrt*.
       - |
