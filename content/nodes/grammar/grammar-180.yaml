@@ -17,10 +17,14 @@ explanations:
     rule: |
       English often marks the person who gets something with "to" at the end: "the colleague I gave the book to". German has no such "to". Instead the [[relativpronomen]] itself takes the [[dativ]]: *Das ist der Kollege, dem ich geholfen habe.*
     points:
-      - |
-        The noun decides the form. A noun that goes with *der* or *das* gives *dem*, and a noun that goes with *die* gives *der*. These are the forms of the [[artikel]] in the [[dativ]].
-      - |
-        Only in the [[plural]] is the [[relativpronomen]] different from the [[artikel]]: it is *denen*, not *den*. For example: *die Nachbarn, denen wir geholfen haben*.
+      - text: "The noun decides the form. It is the [[artikel]] in the [[dativ]], except in the [[plural]]:"
+        lines:
+          - label: "A noun with *der* or *das*"
+            text: "*dem*"
+          - label: "A noun with *die*"
+            text: "*der*"
+          - label: "⚠️ [[plural]]"
+            text: "*denen*, not *den*: *die Nachbarn, denen wir geholfen haben*"
       - |
         To find the [[kasus|case]], say the [[relativsatz]] as a sentence of its own. *Dem ich geholfen habe* becomes *Ich habe dem Kollegen geholfen.* *Dem Kollegen* is in the [[dativ]], so the pronoun is *dem*.
       - |
@@ -29,10 +33,14 @@ explanations:
     rule: |
       در فارسی می‌گوییم «همکاری که به او کمک کردم». در زبان آلمانی به‌جای «که … به او» فقط یک کلمه می‌آید: *Das ist der Kollege, dem ich geholfen habe.* این کلمه، یعنی *dem*، همان [[relativpronomen]] است که این بار در [[dativ]] آمده است.
     points:
-      - |
-        اسم تعیین می‌کند که کدام شکل بیاید. برای اسمی که با *der* یا *das* می‌آید، *dem* می‌آید و برای اسمی که با *die* می‌آید، *der*. این‌ها همان شکل‌های [[artikel]] در [[dativ]] هستند.
-      - |
-        فقط در [[plural]] شکل [[relativpronomen]] با [[artikel]] فرق دارد: [[relativpronomen]] می‌شود *denen*، نه *den*. مثال: *die Nachbarn, denen wir geholfen haben* (همسایه‌هایی که به آن‌ها کمک کردیم).
+      - text: "اسم تعیین می‌کند که کدام شکل بیاید. این شکل همان [[artikel]] در [[dativ]] است، جز در [[plural]]:"
+        lines:
+          - label: "اسم با *der* یا *das*"
+            text: "*dem*"
+          - label: "اسم با *die*"
+            text: "*der*"
+          - label: "⚠️ [[plural]]"
+            text: "*denen*، نه *den*: *die Nachbarn, denen wir geholfen haben* (همسایه‌هایی که به آن‌ها کمک کردیم)"
       - |
         برای پیدا کردن [[kasus]]، [[relativsatz]] را مثل یک جملهٔ جدا بگویید. مثلاً *dem ich geholfen habe* می‌شود *Ich habe dem Kollegen geholfen.* در این جمله *dem Kollegen* در [[dativ]] است، پس [[relativpronomen]] می‌شود *dem*.
       - |

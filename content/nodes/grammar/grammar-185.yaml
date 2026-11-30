@@ -15,22 +15,32 @@ title:
 explanations:
   en:
     rule: |
-      English says "not only German but also English", and German says it the same way: *Pedro lernt nicht nur Deutsch, sondern auch Englisch.* Here *nicht nur* is "not only", *sondern* is "but" and *auch* is "also". The second thing is added to the first, and it often matters more or comes as a surprise.
+      English says "not only German but also English", and German says it the same way: *Pedro lernt nicht nur Deutsch, sondern auch Englisch.* The second thing is added to the first, and it often matters more or comes as a surprise.
     points:
+      - text: "Each word has its English match:"
+        lines:
+          - { label: "*nicht nur*", text: "not only" }
+          - { label: "*sondern*", text: "but" }
+          - { label: "*auch*", text: "also" }
       - |
         *Nicht nur* stands right before the first part, and *sondern auch* right before the second. A comma always comes before *sondern*.
       - |
-        After *nicht nur* the second half is always *sondern auch*, never *aber auch*, although English says "but".
+        ⚠️ After *nicht nur* the second half is always *sondern auch*, never *aber auch*, although English says "but".
       - |
         *Nicht nur … sondern auch* can also join two [[hauptsatz|main clauses]]. *Sondern* does not take position 1, so the second clause has the order of a [[aussagesatz]]: first the [[subjekt]], then the verb in [[position-2]]. The word *auch* then comes after the verb: *Sie singt nicht nur, sondern sie tanzt auch.*
   fa:
     rule: |
-      در فارسی می‌گوییم «پدرو نه‌تنها آلمانی، بلکه انگلیسی هم یاد می‌گیرد». در زبان آلمانی هم همین‌طور است: *Pedro lernt nicht nur Deutsch, sondern auch Englisch.* در این جمله *nicht nur* همان «نه‌تنها» است، *sondern* همان «بلکه» و *auch* همان «هم».
+      در فارسی می‌گوییم «پدرو نه‌تنها آلمانی، بلکه انگلیسی هم یاد می‌گیرد». در زبان آلمانی هم همین‌طور است: *Pedro lernt nicht nur Deutsch, sondern auch Englisch.*
     points:
+      - text: "در این جمله هر کلمه معادل یک کلمهٔ فارسی است:"
+        lines:
+          - { label: "*nicht nur*", text: "نه‌تنها" }
+          - { label: "*sondern*", text: "بلکه" }
+          - { label: "*auch*", text: "هم" }
       - |
         *nicht nur* بلافاصله پیش از بخش اول می‌آید و *sondern auch* پیش از بخش دوم. در فارسی «هم» بعد از بخش دوم می‌آید («انگلیسی هم»)، ولی *auch* پیش از آن: *sondern auch Englisch*. پیش از *sondern* همیشه ویرگول می‌آید.
       - |
-        بعد از *nicht nur* همیشه *sondern auch* می‌آید، هیچ‌وقت *aber auch*.
+        ⚠️ بعد از *nicht nur* همیشه *sondern auch* می‌آید، هیچ‌وقت *aber auch*.
       - |
         *nicht nur … sondern auch* دو [[hauptsatz]] را هم به هم وصل می‌کند. *sondern* جای اول جمله را نمی‌گیرد، پس جملهٔ دوم مثل یک [[aussagesatz]] معمولی است: اول [[subjekt]]، بعد فعل در [[position-2]]. کلمهٔ *auch* این‌جا بعد از فعل می‌آید: *Sie singt nicht nur, sondern sie tanzt auch.* (نه‌تنها آواز می‌خواند، بلکه می‌رقصد هم).
   de:
