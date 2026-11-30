@@ -20,11 +20,14 @@ explanations:
       - text: "*Mehr* comes right after the noun or right after *nicht*:"
         lines:
           - { label: "*kein … mehr*", text: "with a noun negated by *kein*: *Wir haben keine Eier mehr.*" }
-          - { label: "*nicht mehr*", text: "everywhere else, for example when only the verb is negated: *Mein Opa arbeitet nicht mehr.*" }
+          - {
+              label: "*nicht mehr*",
+              text: "everywhere else, for example when only the verb is negated: *Mein Opa arbeitet nicht mehr.*",
+            }
       - text: "These two words are negative on their own and need no *nicht*:"
         lines:
-          - { label: "*nichts*", text: 'nothing: *Im Kühlschrank ist nichts.*' }
-          - { label: "*nie*", text: 'never: *Er hat nie Zeit.*' }
+          - { label: "*nichts*", text: "nothing: *Im Kühlschrank ist nichts.*" }
+          - { label: "*nie*", text: "never: *Er hat nie Zeit.*" }
       - |
         As in standard English, a German sentence has only one negation word: *Er sagt nie etwas.* ("He never says anything"), not *nie nichts*.
   fa:
@@ -33,8 +36,14 @@ explanations:
     points:
       - text: "*mehr* درست بعد از اسم یا درست بعد از *nicht* می‌آید:"
         lines:
-          - { label: "*kein … mehr*", text: "وقتی اسم با *kein* منفی شود: *Wir haben keine Eier mehr.* (دیگر تخم‌مرغ نداریم)" }
-          - { label: "*nicht mehr*", text: "در بقیهٔ جمله‌ها، مثلاً وقتی فقط فعل منفی می‌شود: *Mein Opa arbeitet nicht mehr.* (پدربزرگم دیگر کار نمی‌کند)" }
+          - {
+              label: "*kein … mehr*",
+              text: "وقتی اسم با *kein* منفی شود: *Wir haben keine Eier mehr.* (دیگر تخم‌مرغ نداریم)",
+            }
+          - {
+              label: "*nicht mehr*",
+              text: "در بقیهٔ جمله‌ها، مثلاً وقتی فقط فعل منفی می‌شود: *Mein Opa arbeitet nicht mehr.* (پدربزرگم دیگر کار نمی‌کند)",
+            }
       - text: "این دو کلمه خودشان منفی‌اند و *nicht* لازم ندارند:"
         lines:
           - { label: "*nichts*", text: "هیچ‌چیز: *Im Kühlschrank ist nichts.* (در یخچال هیچ‌چیز نیست)" }
