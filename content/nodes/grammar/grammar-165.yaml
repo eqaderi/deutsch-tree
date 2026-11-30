@@ -14,31 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Obwohl* (although) gives a contrast: something happens, though you
-      would expect the opposite. *Ich besuche sie, obwohl ich wenig Zeit
-      habe.* It starts a subordinate clause, so the conjugated verb goes to
-      the end, as after *weil*. A comma always comes before *obwohl*. The
-      *obwohl* clause can also come first; then the main clause starts with
-      its verb: *Obwohl es regnet, gehen wir spazieren.* The adverb
-      *trotzdem* (all the same) says the same from the other side. It stands
-      in the main clause that tells what happens anyway, and the verb comes
-      right after it, in position 2: *Es regnet, trotzdem gehen wir
-      spazieren.* So *weil* gives a reason for something, and *obwohl* gives
-      a reason that does not stop it.
+    rule: |
+      *Obwohl* (although) gives a contrast: something happens, though you would expect the opposite. It starts a [[nebensatz]], so the verb goes to the end: *Ich besuche sie, obwohl ich wenig Zeit habe.* English keeps its usual order after "although"; German does not.
+    points:
+      - |
+        A comma always comes before *obwohl*. After *obwohl* comes the [[subjekt]], and the [[konjugiertes-verb]] comes last: *…, obwohl sie erst seit einem Jahr in Wien wohnt.*
+      - |
+        The *obwohl* clause can also come first. Then it takes position 1, and the [[hauptsatz]] starts with its verb: *Obwohl es regnet, gehen wir spazieren.*
+      - |
+        *Trotzdem* (all the same) says the same from the other side: first comes what should stop you, then what you do anyway. It is an [[adverb]], not a [[konjunktion]], so it takes position 1 and the verb follows in [[position-2]]: *Es regnet, trotzdem gehen wir spazieren.*
+      - |
+        Do not mix up *obwohl* and *weil*. *Weil* gives the reason why something happens; *obwohl* gives something that should have stopped it, but did not.
   fa:
-    rule: >
-      *obwohl* (با این‌که، اگرچه) تضاد را بیان می‌کند: کاری انجام می‌شود،
-      هرچند انتظار عکس آن می‌رود. *Ich besuche sie, obwohl ich wenig Zeit
-      habe.* این حرف ربط جملهٔ پیرو را آغاز می‌کند، پس فعل صرف‌شده، مانند
-      پس از *weil*، به پایان جمله می‌رود. پیش از *obwohl* همیشه ویرگول
-      می‌آید. جملهٔ پیرو با *obwohl* می‌تواند اول هم بیاید؛ در این صورت
-      جملهٔ پایه با فعلش آغاز می‌شود: *Obwohl es regnet, gehen wir
-      spazieren.* قید *trotzdem* (با این حال) همین معنا را از سوی دیگر
-      می‌گوید. این قید در جملهٔ پایه‌ای می‌آید که از رخ دادن کار با وجود
-      مانع خبر می‌دهد، و فعل بلافاصله پس از آن در جایگاه دوم قرار می‌گیرد:
-      *Es regnet, trotzdem gehen wir spazieren.* پس *weil* علت کاری را
-      می‌گوید و *obwohl* علتی را که جلوی آن کار را نمی‌گیرد.
+    rule: |
+      در فارسی می‌گوییم «با این‌که وقت کمی دارم، به دیدنش می‌روم». *obwohl* همان «با این‌که» است و یک [[nebensatz]] را شروع می‌کند. پس فعل بعد از *obwohl* آخر جمله می‌آید: *Ich besuche sie, obwohl ich wenig Zeit habe.*
+    points:
+      - |
+        قبل از *obwohl* همیشه ویرگول می‌آید. بعد از *obwohl* اول [[subjekt]] می‌آید و [[konjugiertes-verb]] آخر از همه: *…, obwohl sie erst seit einem Jahr in Wien wohnt.*
+      - |
+        جملهٔ *obwohl* می‌تواند اول هم بیاید. آن‌وقت جای اول را می‌گیرد و [[hauptsatz]] با فعلش شروع می‌شود: *Obwohl es regnet, gehen wir spazieren.*
+      - |
+        *trotzdem* همان «با این حال» است: اول چیزی را می‌گویید که باید جلوی کار را می‌گرفت، بعد کاری را که با این حال انجام می‌شود. *trotzdem* یک [[adverb]] است، نه یک [[konjunktion]]. پس جای اول را می‌گیرد و فعل بلافاصله بعد از آن در [[position-2]] می‌آید: *Es regnet, trotzdem gehen wir spazieren.*
+      - |
+        *obwohl* را با *weil* (چون) اشتباه نکنید. *weil* دلیل کاری را می‌گوید. *obwohl* چیزی را می‌گوید که باید جلوی آن کار را می‌گرفت، ولی نگرفت.
   de:
     rule: >
       *Obwohl* nennt einen Gegensatz: Etwas passiert, aber man erwartet das
@@ -51,6 +49,35 @@ explanations:
       kommt direkt danach, auf Position 2: *Es regnet, trotzdem gehen wir
       spazieren.* *Weil* nennt also einen Grund. *Obwohl* nennt einen Grund,
       der nichts ändert.
+
+patterns:
+  - slots:
+      - de: obwohl
+        role: other
+      - de: ich
+        role: subject
+      - de: wenig Zeit
+        role: object
+      - de: habe
+        role: verb-end
+  - slots:
+      - de: Obwohl es regnet,
+        role: other
+      - de: gehen
+        role: verb
+      - de: wir
+        role: subject
+      - de: spazieren
+        role: verb-end
+  - slots:
+      - de: trotzdem
+        role: other
+      - de: gehen
+        role: verb
+      - de: wir
+        role: subject
+      - de: spazieren
+        role: verb-end
 
 table:
   columns:
@@ -101,26 +128,26 @@ mistakes:
   - wrong: Ich besuche sie, obwohl ich habe wenig Zeit.
     right: Ich besuche sie, obwohl ich wenig Zeit habe.
     why:
-      en: "*Obwohl* sends the conjugated verb to the end: *obwohl ich wenig Zeit habe*."
-      fa: "*obwohl* فعل صرف‌شده را به پایان جمله می‌فرستد: *obwohl ich wenig Zeit habe*."
+      en: "*Obwohl* sends the verb to the end: *obwohl ich wenig Zeit habe*."
+      fa: "*obwohl* فعل را به آخر جمله می‌فرستد: *obwohl ich wenig Zeit habe*."
       de: "Nach *obwohl* steht das konjugierte Verb am Ende: *obwohl ich wenig Zeit habe*."
   - wrong: Obwohl es regnet, wir gehen spazieren.
     right: Obwohl es regnet, gehen wir spazieren.
     why:
-      en: "The *obwohl* clause is position 1, so the main clause goes on with its verb: *gehen wir*."
-      fa: "جملهٔ پیرو با *obwohl* جایگاه اول است، پس جملهٔ پایه با فعلش ادامه می‌یابد: *gehen wir*."
+      en: "The *obwohl* clause takes position 1, so the [[hauptsatz]] goes on with its verb: *gehen wir*."
+      fa: "جملهٔ *obwohl* جای اول را گرفته است، پس [[hauptsatz]] با فعلش ادامه پیدا می‌کند: *gehen wir*."
       de: "Der *obwohl*-Satz ist Position 1. Danach kommt das Verb: *gehen wir*."
   - wrong: Es regnet, trotzdem wir gehen spazieren.
     right: Es regnet, trotzdem gehen wir spazieren.
     why:
-      en: "*Trotzdem* takes position 1 of its clause, so the verb follows it at once: *trotzdem gehen wir*."
-      fa: "*trotzdem* جایگاه اول جمله‌اش را می‌گیرد، پس فعل بلافاصله پس از آن می‌آید: *trotzdem gehen wir*."
+      en: "*Trotzdem* is an [[adverb]] and takes position 1, so the verb comes right after it: *trotzdem gehen wir*."
+      fa: "*trotzdem* یک [[adverb]] است و جای اول را می‌گیرد، پس فعل بلافاصله بعد از آن می‌آید: *trotzdem gehen wir*."
       de: "*Trotzdem* steht auf Position 1. Darum kommt das Verb direkt danach: *trotzdem gehen wir*."
   - wrong: Er kommt mit, weil er keine Lust hat.
     right: Er kommt mit, obwohl er keine Lust hat.
     why:
-      en: "Having no wish to go is no reason for going along; it is a contrast, so *obwohl*."
-      fa: "بی‌میلی دلیل همراه شدن نیست، بلکه با آن در تضاد است؛ پس *obwohl* درست است."
+      en: "Having no wish to go is no reason for going along. He goes although he doesn't want to, so *obwohl*."
+      fa: "حوصله نداشتن دلیل همراه شدن نیست. او با این‌که حوصله ندارد می‌آید، پس *obwohl* درست است."
       de: "Keine Lust ist kein Grund zum Mitkommen. Es ist ein Gegensatz, also *obwohl*."
 
 questions:
@@ -130,8 +157,8 @@ questions:
     options: [weil, obwohl, dass]
     answer: obwohl
     explanation:
-      en: "Three rolls should end your hunger, so this is a contrast: *obwohl*."
-      fa: "سه نان باید گرسنگی را برطرف کند، پس این‌جا تضاد است: *obwohl*."
+      en: "After three rolls you would not expect to be hungry, but you still are. That is a contrast, so *obwohl*."
+      fa: "بعد از سه نان، آدم انتظار ندارد هنوز گرسنه باشد. پس این‌جا *obwohl* (با این‌که) درست است."
       de: "Nach drei Brötchen erwartet man keinen Hunger. Das ist ein Gegensatz: *obwohl*."
   - id: gap-2
     type: gap-fill
@@ -139,8 +166,8 @@ questions:
     options: [obwohl, weil, trotzdem]
     answer: weil
     explanation:
-      en: "A cold is a reason for staying at home, so *weil*; *obwohl* would say it is not."
-      fa: "سرماخوردگی دلیل در خانه ماندن است، پس *weil*؛ *obwohl* خلاف این را می‌گفت."
+      en: "A cold is a reason for staying at home, so *weil*. *Obwohl* would say the opposite."
+      fa: "سرماخوردگی دلیل در خانه ماندن است، پس *weil* (چون) درست است. *obwohl* معنای برعکس می‌داد."
       de: "Eine Erkältung ist ein Grund, zu Hause zu bleiben. Darum *weil*. *Obwohl* würde das Gegenteil sagen."
   - id: gap-3
     type: gap-fill
@@ -148,8 +175,8 @@ questions:
     options: [obwohl, weil, trotzdem]
     answer: trotzdem
     explanation:
-      en: "The verb *arbeitet* comes right after the gap, in position 2, so only the adverb *trotzdem* fits."
-      fa: "فعل *arbeitet* بلافاصله پس از جای خالی و در جایگاه دوم است، پس فقط قید *trotzdem* درست است."
+      en: "The verb *arbeitet* comes right after the gap, in [[position-2]]. So only *trotzdem* fits, which is an [[adverb]]."
+      fa: "فعل *arbeitet* بلافاصله بعد از جای خالی آمده است، یعنی در [[position-2]]. پس فقط *trotzdem* درست است، که یک [[adverb]] است."
       de: "Das Verb *arbeitet* steht direkt danach, auf Position 2. Darum passt nur das Adverb *trotzdem*."
   - id: gap-4
     type: gap-fill
@@ -157,8 +184,8 @@ questions:
     options: [Weil, Trotzdem, Obwohl]
     answer: Obwohl
     explanation:
-      en: "Bad weather and a lovely holiday are a contrast, and the verb *war* is at the end: *obwohl*."
-      fa: "هوای بد و سفری خوش با هم در تضادند و فعل *war* در پایان است: *obwohl*."
+      en: "With bad weather you would not expect a lovely holiday, and the verb *war* is at the end: *obwohl*."
+      fa: "با هوای بد، آدم انتظار تعطیلات خوب ندارد. فعل *war* هم آخر جمله است، پس *obwohl* درست است."
       de: "Schlechtes Wetter und ein schöner Urlaub sind ein Gegensatz, und *war* steht am Ende: *obwohl*."
   - id: choice-1
     type: multiple-choice
@@ -166,8 +193,8 @@ questions:
     options: [das Wasser ist kalt., das Wasser kalt ist., ist das Wasser kalt.]
     answer: das Wasser kalt ist.
     explanation:
-      en: "After *obwohl* the conjugated verb goes to the end: *das Wasser kalt ist*."
-      fa: "پس از *obwohl* فعل صرف‌شده به پایان جمله می‌رود: *das Wasser kalt ist*."
+      en: "After *obwohl* the verb goes to the end: *das Wasser kalt ist*."
+      fa: "بعد از *obwohl* فعل به آخر جمله می‌رود: *das Wasser kalt ist*."
       de: "Nach *obwohl* steht das konjugierte Verb am Ende: *das Wasser kalt ist*."
   - id: choice-2
     type: multiple-choice
@@ -175,8 +202,8 @@ questions:
     options: [ich helfe dir., helfe ich dir., ich dir helfe.]
     answer: helfe ich dir.
     explanation:
-      en: "The *obwohl* clause is position 1, so the main clause starts with its verb: *helfe ich*."
-      fa: "جملهٔ پیرو با *obwohl* جایگاه اول است، پس جملهٔ پایه با فعلش آغاز می‌شود: *helfe ich*."
+      en: "The *obwohl* clause takes position 1, so the [[hauptsatz]] starts with its verb: *helfe ich*."
+      fa: "جملهٔ *obwohl* جای اول را گرفته است، پس [[hauptsatz]] با فعلش شروع می‌شود: *helfe ich*."
       de: "Der *obwohl*-Satz ist Position 1. Der Hauptsatz beginnt mit dem Verb: *helfe ich*."
   - id: choice-3
     type: multiple-choice
@@ -184,8 +211,8 @@ questions:
     options: [sie geht schwimmen., sie schwimmen geht., geht sie schwimmen.]
     answer: geht sie schwimmen.
     explanation:
-      en: "*Trotzdem* is position 1, so the verb *geht* comes next, then the subject."
-      fa: "*trotzdem* جایگاه اول است، پس فعل *geht* و سپس فاعل می‌آید."
+      en: "*Trotzdem* takes position 1, so the verb *geht* comes next, then the [[subjekt]]."
+      fa: "*trotzdem* جای اول را می‌گیرد، پس اول فعل *geht* می‌آید و بعد [[subjekt]]."
       de: "*Trotzdem* ist Position 1. Dann kommt das Verb *geht*, danach das Subjekt."
   - id: choice-4
     type: multiple-choice
@@ -194,7 +221,7 @@ questions:
     answer: "Tim ist krank, aber er arbeitet."
     explanation:
       en: "*Obwohl* says the illness does not stop him: he is ill and still works."
-      fa: "*obwohl* می‌گوید بیماری جلوی او را نمی‌گیرد: بیمار است و باز هم کار می‌کند."
+      fa: "*obwohl* می‌گوید بیماری جلوی او را نمی‌گیرد: مریض است و باز هم کار می‌کند."
       de: "*Obwohl* sagt: Die Krankheit ändert nichts. Tim ist krank und arbeitet trotzdem."
   - id: choice-5
     type: multiple-choice
@@ -202,8 +229,8 @@ questions:
     options: [er ist früh losgegangen., er früh ist losgegangen., er früh losgegangen ist.]
     answer: er früh losgegangen ist.
     explanation:
-      en: "In the *Perfekt* the conjugated *ist* comes last, after the *Partizip II* *losgegangen*."
-      fa: "در گذشتهٔ نقلی (*Perfekt*) فعل صرف‌شدهٔ *ist* پس از صفت مفعولی *losgegangen* و در آخر می‌آید."
+      en: "The verb *ist* comes last, after *losgegangen*, which is the [[partizip-2]]. In an *obwohl* clause the [[konjugiertes-verb]] always ends the clause."
+      fa: "فعل *ist* آخر از همه می‌آید، بعد از *losgegangen* که [[partizip-2]] است. در جملهٔ *obwohl* همیشه [[konjugiertes-verb]] آخر جمله است."
       de: "Im Perfekt steht das konjugierte *ist* am Schluss, nach dem Partizip II *losgegangen*."
   - id: true-1
     type: true-false
@@ -211,23 +238,23 @@ questions:
     answer: true
     explanation:
       en: "The verb *bin* is at the end of the *obwohl* clause. The sentence is correct."
-      fa: "فعل *bin* در پایان جملهٔ پیرو با *obwohl* است. جمله درست است."
+      fa: "فعل *bin* آخر جملهٔ *obwohl* آمده است. جمله درست است."
       de: "Das Verb *bin* steht am Ende vom *obwohl*-Satz. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Obwohl es schneit, wir fahren in die Berge.
     answer: false
     explanation:
-      en: "After the *obwohl* clause the main clause starts with its verb: *fahren wir in die Berge*."
-      fa: "پس از جملهٔ پیرو با *obwohl*، جملهٔ پایه با فعلش آغاز می‌شود: *fahren wir in die Berge*."
+      en: "After the *obwohl* clause the [[hauptsatz]] starts with its verb: *fahren wir in die Berge*."
+      fa: "بعد از جملهٔ *obwohl*، [[hauptsatz]] با فعلش شروع می‌شود: *fahren wir in die Berge*."
       de: "Nach dem *obwohl*-Satz beginnt der Hauptsatz mit dem Verb: *fahren wir in die Berge*."
   - id: true-3
     type: true-false
     prompt: Sie lernt weiter, obwohl sie die Prüfung schon bestanden hat.
     answer: true
     explanation:
-      en: "*Hat* closes the *obwohl* clause, after the *Partizip II*. The sentence is correct."
-      fa: "*hat* پس از صفت مفعولی جملهٔ پیرو با *obwohl* را می‌بندد. جمله درست است."
+      en: "*Hat* ends the *obwohl* clause, after the [[partizip-2]] *bestanden*. The sentence is correct."
+      fa: "*hat* آخر جملهٔ *obwohl* آمده است، بعد از [[partizip-2]] یعنی *bestanden*. جمله درست است."
       de: "*Hat* steht am Ende vom *obwohl*-Satz, nach dem Partizip II. Der Satz ist richtig."
   - id: true-4
     type: true-false
@@ -235,71 +262,71 @@ questions:
     answer: false
     explanation:
       en: "After *obwohl* the verb goes to the end: *obwohl es sehr teuer ist*."
-      fa: "پس از *obwohl* فعل به پایان جمله می‌رود: *obwohl es sehr teuer ist*."
+      fa: "بعد از *obwohl* فعل به آخر جمله می‌رود: *obwohl es sehr teuer ist*."
       de: "Nach *obwohl* steht das Verb am Ende: *obwohl es sehr teuer ist*."
   - id: true-5
     type: true-false
     prompt: Das Essen war kalt, trotzdem haben wir alles gegessen.
     answer: true
     explanation:
-      en: "After *trotzdem* the verb *haben* is in position 2. The sentence is correct."
-      fa: "پس از *trotzdem* فعل *haben* در جایگاه دوم است. جمله درست است."
+      en: "After *trotzdem* the verb *haben* comes in [[position-2]]. The sentence is correct."
+      fa: "بعد از *trotzdem* فعل *haben* در [[position-2]] آمده است. جمله درست است."
       de: "Nach *trotzdem* steht das Verb *haben* auf Position 2. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich fahre mit dem Fahrrad, obwohl es draußen sehr kalt ___ (sein).
     answers: [ist]
     explanation:
-      en: "*Es* is third person singular, and in the *obwohl* clause the verb stands at the end: *ist*."
-      fa: "*es* سوم‌شخص مفرد است و در جملهٔ پیرو با *obwohl* فعل در پایان می‌آید: *ist*."
+      en: "With *es* the verb *sein* is *ist*, and in the *obwohl* clause it stands at the end."
+      fa: "با *es* فعل *sein* می‌شود *ist*، و در جملهٔ *obwohl* آخر جمله می‌آید."
       de: "*Es* ist 3. Person Singular, und im *obwohl*-Satz steht das Verb am Ende: *ist*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Er ist immer noch müde, obwohl er zehn Stunden ___ (schlafen) hat.
     answers: [geschlafen]
     explanation:
-      en: "*Hat* is already at the end, so the gap takes the *Partizip II* of *schlafen*: *geschlafen*."
-      fa: "*hat* در پایان جمله آمده است، پس جای خالی صفت مفعولی *schlafen* را می‌خواهد: *geschlafen*."
+      en: "*Hat* is already at the end, so the gap takes the [[partizip-2]] of *schlafen*: *geschlafen*."
+      fa: "*hat* آخر جمله آمده است، پس جای خالی [[partizip-2]] فعل *schlafen* است: *geschlafen*."
       de: "*Hat* steht schon am Ende. In die Lücke kommt das Partizip II von *schlafen*: *geschlafen*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Obwohl es stark ___ (regnen), gehen die Kinder nach draußen.
     answers: [regnet]
     explanation:
-      en: "The verb of the *obwohl* clause stands at its end, in the present like the main clause: *regnet*."
-      fa: "فعل جملهٔ پیرو با *obwohl* در پایان آن می‌آید و مانند جملهٔ پایه در زمان حال است: *regnet*."
+      en: "The verb of the *obwohl* clause stands at its end, in the [[praesens]] like the [[hauptsatz]]: *regnet*."
+      fa: "فعل جملهٔ *obwohl* آخر آن می‌آید و مثل [[hauptsatz]] در [[praesens]] است: *regnet*."
       de: "Das Verb vom *obwohl*-Satz steht am Ende, im Präsens wie der Hauptsatz: *regnet*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Ich bin satt, trotzdem ___ (essen) ich noch ein Stück Kuchen.
     answers: [esse]
     explanation:
-      en: "After *trotzdem* the verb comes in position 2, in the form for *ich*: *esse*."
-      fa: "پس از *trotzdem* فعل در جایگاه دوم و با شناسهٔ اول‌شخص مفرد می‌آید: *esse*."
+      en: "After *trotzdem* the verb comes in [[position-2]], in the form for *ich*: *esse*."
+      fa: "بعد از *trotzdem* فعل در [[position-2]] می‌آید و با *ich* می‌شود *esse*."
       de: "Nach *trotzdem* steht das Verb auf Position 2, in der Form für *ich*: *esse*."
   - id: order-1
     type: word-order
     answers:
       - ["sie geht zur Arbeit,", obwohl, sie, krank, ist]
     explanation:
-      en: "*Obwohl* starts the clause, then the subject, and the verb *ist* comes last."
-      fa: "*obwohl* جمله را آغاز می‌کند، سپس فاعل می‌آید و فعل *ist* در آخر."
+      en: "*Obwohl* starts the clause, then comes the [[subjekt]], and the verb *ist* comes last."
+      fa: "*obwohl* جمله را شروع می‌کند، بعد [[subjekt]] می‌آید و فعل *ist* آخر از همه."
       de: "*Obwohl* beginnt den Satz, dann kommt das Subjekt, das Verb *ist* steht am Ende."
   - id: order-2
     type: word-order
     answers:
       - ["obwohl er wenig Geld hat,", kauft, er, ein neues Auto]
     explanation:
-      en: "The *obwohl* clause is position 1, so the verb *kauft* follows, then the subject."
-      fa: "جملهٔ پیرو با *obwohl* جایگاه اول است، پس فعل *kauft* و سپس فاعل می‌آید."
+      en: "The *obwohl* clause takes position 1, so the verb *kauft* follows, then the [[subjekt]]."
+      fa: "جملهٔ *obwohl* جای اول را گرفته است، پس اول فعل *kauft* می‌آید و بعد [[subjekt]]."
       de: "Der *obwohl*-Satz ist Position 1. Dann kommt das Verb *kauft*, danach das Subjekt."
   - id: order-3
     type: word-order
     answers:
       - ["ich komme mit,", obwohl, ich, morgen früh, aufstehen, muss]
     explanation:
-      en: "After *obwohl* the modal verb *muss* goes to the very end, after the infinitive *aufstehen*."
-      fa: "پس از *obwohl* فعل وجهی *muss* پس از مصدر *aufstehen* و در پایان جمله می‌آید."
+      en: "In the *obwohl* clause the [[modalverb]] comes last, after the [[infinitiv]]: first *aufstehen*, then *muss*."
+      fa: "در جملهٔ *obwohl*، [[modalverb]] آخر از همه می‌آید، بعد از [[infinitiv]]: اول *aufstehen* و بعد *muss*."
       de: "Nach *obwohl* steht das Modalverb *muss* ganz am Ende, nach dem Infinitiv *aufstehen*."
   - id: match-1
     type: matching
@@ -308,8 +335,8 @@ questions:
       - ["Er hat noch Hunger,", obwohl er schon viel gegessen hat.]
       - ["Ich bin müde,", obwohl ich lange geschlafen habe.]
     explanation:
-      en: "Each *obwohl* clause names what should have prevented it: a warm jacket, a big meal, a long sleep."
-      fa: "هر جملهٔ پیرو با *obwohl* چیزی را می‌گوید که باید مانع می‌شد: کاپشن گرم، غذای زیاد، خواب طولانی."
+      en: "Each *obwohl* clause names what should have stopped it: a warm jacket, a big meal, a long sleep."
+      fa: "هر جملهٔ *obwohl* چیزی را می‌گوید که باید جلوی آن را می‌گرفت: کاپشن گرم، غذای زیاد، خواب طولانی."
       de: "Jeder *obwohl*-Satz nennt, was es eigentlich verhindern sollte: eine dicke Jacke, viel Essen, langer Schlaf."
 
 review:
