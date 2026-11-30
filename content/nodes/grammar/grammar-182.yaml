@@ -14,35 +14,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      Two relative words never change for gender or case. *Was* does not
-      refer to a noun but to a word for "everything" or "nothing": *alles*,
-      *nichts*, *vieles*, *etwas*, and *das* in *das, was …*: *Das ist alles,
-      was ich weiß.* It also follows a superlative used as a noun (*das
-      Beste*, *das Schönste*): *Das ist das Beste, was ich je gegessen habe.*
-      *Was* stays *was* as subject and as object: *alles, was mir gefällt*,
-      *alles, was ich kenne*. After *alles* it is never *das*; after *etwas*
-      you will also read *das*. *Wo* refers to a place. After the name of a
-      city or a country it is the only choice: *In Ankara, wo ich geboren
-      bin, …* After a noun for a place it can stand instead of a preposition
-      and a pronoun: *die Stadt, wo ich wohne* means *die Stadt, in der ich
-      wohne*. Both open a subordinate clause: a comma comes before it, and
-      the conjugated verb goes to the end.
+    rule: |
+      English says "the town where I studied" and "all (that) I know". German uses two words here that never change, unlike the [[relativpronomen]]: *wo* and *was*. For example: *Die Stadt, wo ich studiert habe, ist sehr klein.* and *Das ist alles, was ich weiß.*
+    points:
+      - |
+        *Was* comes after a word that is not a noun and means something like "everything" or "nothing": *alles*, *nichts*, *vieles*, *etwas*, and *das* in *das, was …* (what). It stays *was* whether it is the [[subjekt]] or the [[objekt]]: *alles, was mir gefällt*, *alles, was ich kenne*. After *alles* it is never *das*.
+      - |
+        *Was* also comes after a [[superlativ]] used as a noun, such as *das Beste* (the best thing): *Das ist das Beste, was mir heute passiert ist.*
+      - |
+        *Wo* refers to a place. After the name of a city or a country, *wo* is the only choice: *Ich besuche Freunde in Hamburg, wo es fast jeden Tag regnet.* After a noun for a place, *wo* can stand for a [[praeposition]] and a pronoun: *die Stadt, wo ich wohne* means *die Stadt, in der ich wohne*.
   fa:
-    rule: >
-      دو واژهٔ موصولی هرگز با جنس و حالت تغییر نمی‌کنند. *was* به اسم
-      برنمی‌گردد، بلکه به واژه‌هایی مانند «همه‌چیز» و «هیچ‌چیز»: *alles*،
-      *nichts*، *vieles*، *etwas* و *das* در *das, was …*: *Das ist alles,
-      was ich weiß.* پس از صفت عالی‌ای که در نقش اسم آمده (*das Beste*،
-      *das Schönste*) نیز *was* می‌آید: *Das ist das Beste, was ich je
-      gegessen habe.* *was* چه فاعل باشد و چه مفعول، همان *was* می‌ماند:
-      *alles, was mir gefällt* و *alles, was ich kenne*. پس از *alles* هرگز
-      *das* نمی‌آید؛ پس از *etwas* گاهی *das* هم دیده می‌شود. *wo* به مکان
-      برمی‌گردد. پس از نام شهر یا کشور تنها همین واژه درست است: *In Ankara,
-      wo ich geboren bin, …* پس از اسمی که بر مکان دلالت می‌کند، *wo* می‌تواند
-      جای حرف اضافه و ضمیر را بگیرد: *die Stadt, wo ich wohne* همان *die
-      Stadt, in der ich wohne* است. هر دو جملهٔ پیرو را آغاز می‌کنند: پیش از
-      آن ویرگول می‌آید و فعل صرف‌شده به پایان جمله می‌رود.
+    rule: |
+      در فارسی می‌گوییم «همه‌چیزی که می‌دانم» و «شهری که در آن درس خوانده‌ام». در زبان آلمانی این‌جاها به‌جای [[relativpronomen]] دو کلمه می‌آید که مثل «که» هیچ‌وقت عوض نمی‌شوند: *was* و *wo*. مثال: *Das ist alles, was ich weiß.* و *Die Stadt, wo ich studiert habe, ist sehr klein.*
+    points:
+      - |
+        کلمهٔ *was* بعد از *alles* (همه‌چیز)، *nichts* (هیچ‌چیز)، *vieles* (خیلی چیزها)، *etwas* (چیزی) و *das* (آن) می‌آید: *Das, was du gesagt hast, stimmt nicht.* (آنچه گفتی درست نیست). این کلمه‌ها اسم نیستند، پس [[relativpronomen]] نمی‌گیرند. شکل *was* هم همیشه یکی است، چه [[subjekt]] باشد چه [[objekt]].
+      - |
+        بعد از یک [[superlativ]] که جای اسم نشسته هم *was* می‌آید، مثل *das Beste* (بهترین چیز): *Das ist das Beste, was mir heute passiert ist.* (این بهترین اتفاقی است که امروز برایم افتاده است).
+      - |
+        کلمهٔ *wo* برای مکان است. بعد از اسم شهر یا کشور فقط *wo* درست است: *Ich besuche Freunde in Hamburg, wo es fast jeden Tag regnet.* بعد از اسمی که یک مکان است، مثل *die Stadt* (شهر)، *wo* می‌تواند جای [[praeposition]] و [[relativpronomen]] را بگیرد: *die Stadt, wo ich wohne* یعنی *die Stadt, in der ich wohne*.
   de:
     rule: >
       Zwei Relativwörter ändern sich nie, nicht nach Genus und nicht nach
@@ -58,6 +48,26 @@ explanations:
       für Präposition und Pronomen stehen: *die Stadt, wo ich wohne*, also
       *die Stadt, in der ich wohne*. Beide beginnen einen Nebensatz: Vor ihm
       steht ein Komma, und das konjugierte Verb steht am Ende.
+
+patterns:
+  - slots:
+      - de: "Das ist alles,"
+        role: other
+      - de: was
+        role: object
+      - de: ich
+        role: subject
+      - de: weiß
+        role: verb-end
+  - slots:
+      - de: "in Berlin,"
+        role: other
+      - de: wo
+        role: other
+      - de: ich
+        role: subject
+      - de: wohne
+        role: verb-end
 
 table:
   columns:
@@ -108,26 +118,26 @@ mistakes:
   - wrong: Das ist alles, das ich weiß.
     right: Das ist alles, was ich weiß.
     why:
-      en: "*Alles* is not a noun, so the relative word is *was*, never *das*."
-      fa: "*alles* اسم نیست، پس واژهٔ موصولی *was* است، هرگز *das*."
+      en: "*Alles* is not a noun, so the [[relativsatz]] starts with *was*, never *das*."
+      fa: "*alles* اسم نیست، پس [[relativsatz]] با *was* شروع می‌شود، هیچ‌وقت با *das*."
       de: "*Alles* ist kein Nomen. Darum steht *was*, nie *das*."
   - wrong: Ich wohne in Berlin, in dem es viele Parks gibt.
     right: Ich wohne in Berlin, wo es viele Parks gibt.
     why:
-      en: "After the name of a city the relative word is *wo*."
-      fa: "پس از نام شهر واژهٔ موصولی *wo* است."
+      en: "After the name of a city the [[relativsatz]] starts with *wo*."
+      fa: "بعد از اسم شهر، [[relativsatz]] با *wo* شروع می‌شود."
       de: "Nach dem Namen einer Stadt steht *wo*."
   - wrong: Die Stadt, was ich wohne, ist klein.
     right: Die Stadt, wo ich wohne, ist klein.
     why:
-      en: "For a place the relative word is *wo* (or *in der*). *Was* is for *alles*, *nichts* and the like."
-      fa: "برای مکان واژهٔ موصولی *wo* است (یا *in der*). *was* برای *alles*، *nichts* و مانند آن‌هاست."
+      en: "For a place it is *wo* (or *in der*). *Was* comes after *alles*, *nichts* and similar words."
+      fa: "برای مکان *wo* می‌آید (یا *in der*). کلمهٔ *was* بعد از *alles*، *nichts* و کلمه‌هایی مثل آن‌ها می‌آید."
       de: "Für einen Ort steht *wo* (oder *in der*). *Was* steht nach *alles*, *nichts* und so weiter."
   - wrong: Das ist alles, was ich habe gesehen.
     right: Das ist alles, was ich gesehen habe.
     why:
-      en: "A relative clause with *was* is a subordinate clause: the conjugated verb goes to the very end."
-      fa: "جملهٔ موصولی با *was* جملهٔ پیرو است و فعل صرف‌شده در آخر جمله می‌آید."
+      en: "A [[relativsatz]] with *was* is a [[nebensatz]], so the [[konjugiertes-verb]] goes to the very end: *gesehen habe*."
+      fa: "[[relativsatz]] با *was* یک [[nebensatz]] است، پس [[konjugiertes-verb]] آخر از همه می‌آید: *gesehen habe*."
       de: "Der Relativsatz mit *was* ist ein Nebensatz. Das konjugierte Verb steht ganz am Ende."
 
 questions:
@@ -137,8 +147,8 @@ questions:
     options: [das, wo, was]
     answer: was
     explanation:
-      en: "After *alles* the relative word is *was*."
-      fa: "پس از *alles* واژهٔ موصولی *was* است."
+      en: "After *alles* comes *was*."
+      fa: "بعد از *alles*، کلمهٔ *was* می‌آید."
       de: "Nach *alles* steht *was*."
   - id: gap-2
     type: gap-fill
@@ -146,8 +156,8 @@ questions:
     options: [wo, was, die]
     answer: wo
     explanation:
-      en: "After the name of a city the relative word is *wo*."
-      fa: "پس از نام شهر واژهٔ موصولی *wo* است."
+      en: "After the name of a city comes *wo*."
+      fa: "بعد از اسم شهر، *wo* می‌آید."
       de: "Nach dem Namen einer Stadt steht *wo*."
   - id: gap-3
     type: gap-fill
@@ -155,8 +165,8 @@ questions:
     options: [wo, den, was]
     answer: was
     explanation:
-      en: "After a superlative used as a noun (*das Beste*) the relative word is *was*."
-      fa: "پس از صفت عالی در نقش اسم (*das Beste*) واژهٔ موصولی *was* است."
+      en: "After a [[superlativ]] used as a noun, such as *das Beste*, comes *was*."
+      fa: "بعد از یک [[superlativ]] که جای اسم نشسته، مثل *das Beste*، کلمهٔ *was* می‌آید."
       de: "Nach einem Superlativ als Nomen (*das Beste*) steht *was*."
   - id: gap-4
     type: gap-fill
@@ -164,8 +174,8 @@ questions:
     options: [was, wo, den]
     answer: was
     explanation:
-      en: "After *nichts* the relative word is *was*."
-      fa: "پس از *nichts* واژهٔ موصولی *was* است."
+      en: "After *nichts* comes *was*."
+      fa: "بعد از *nichts*، کلمهٔ *was* می‌آید."
       de: "Nach *nichts* steht *was*."
   - id: gap-5
     type: gap-fill
@@ -173,8 +183,8 @@ questions:
     options: [was, wo, das]
     answer: wo
     explanation:
-      en: "After the name of a country the relative word is *wo*."
-      fa: "پس از نام کشور واژهٔ موصولی *wo* است."
+      en: "After the name of a country comes *wo*."
+      fa: "بعد از اسم کشور، *wo* می‌آید."
       de: "Nach dem Namen eines Landes steht *wo*."
   - id: choice-1
     type: multiple-choice
@@ -182,8 +192,8 @@ questions:
     options: [das du für die Reise brauchst?, was du für die Reise brauchst?, wo du für die Reise brauchst?]
     answer: was du für die Reise brauchst?
     explanation:
-      en: "After *alles* the relative word is *was*, never *das*."
-      fa: "پس از *alles* واژهٔ موصولی *was* است، هرگز *das*."
+      en: "After *alles* comes *was*, never *das*."
+      fa: "بعد از *alles*، کلمهٔ *was* می‌آید، هیچ‌وقت *das*."
       de: "Nach *alles* steht *was*, nie *das*."
   - id: choice-2
     type: multiple-choice
@@ -196,8 +206,8 @@ questions:
       ]
     answer: wo ich studiert habe, ist sehr klein.
     explanation:
-      en: "For a place the relative word is *wo* (or *in der*, for *Wo?*). *In die* would be for *Wohin?*."
-      fa: "برای مکان واژهٔ موصولی *wo* است (یا *in der* برای *Wo?*). *in die* برای *Wohin?* است."
+      en: "For a place it is *wo*, or *in der* for *Wo?*. *In die* would answer *Wohin?*."
+      fa: "برای مکان *wo* می‌آید، یا *in der* برای *Wo?*. شکل *in die* جواب *Wohin?* است."
       de: "Für einen Ort steht *wo* (oder *in der*, Frage *Wo?*). *In die* passt zur Frage *Wohin?*."
   - id: choice-3
     type: multiple-choice
@@ -205,112 +215,112 @@ questions:
     options: [Ich weiß alles., Mehr weiß ich nicht., "Ich weiß, wo alles ist."]
     answer: Mehr weiß ich nicht.
     explanation:
-      en: "*Alles, was ich weiß*: everything I know, and there is no more."
-      fa: "*alles, was ich weiß* یعنی همهٔ آنچه می‌دانم؛ بیش از این نمی‌دانم."
+      en: "*Alles, was ich weiß* means everything I know, and nothing more."
+      fa: "*alles, was ich weiß* یعنی همهٔ آنچه می‌دانم، و بیشتر از این نمی‌دانم."
       de: "*Alles, was ich weiß*: Das ist alles. Mehr weiß ich nicht."
   - id: true-1
     type: true-false
     prompt: Gibt es hier ein Café, wo man gut frühstücken kann?
     answer: true
     explanation:
-      en: "A café is a place, so *wo* fits, and *kann* stands at the end. The sentence is correct."
-      fa: "کافه مکان است، پس *wo* درست است و *kann* در پایان جمله آمده. جمله درست است."
+      en: "A café is a place, so *wo* fits, and *kann* goes to the end. The sentence is correct."
+      fa: "کافه یک مکان است، پس *wo* درست است و *kann* آخر جمله آمده است. جمله درست است."
       de: "Ein Café ist ein Ort, also passt *wo*. *Kann* steht am Ende. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Das ist alles, das ich gesehen habe.
     answer: false
     explanation:
-      en: "After *alles* the relative word is *was*: *alles, was ich gesehen habe*."
-      fa: "پس از *alles* واژهٔ موصولی *was* است: *alles, was ich gesehen habe*."
+      en: "After *alles* comes *was*: *alles, was ich gesehen habe*."
+      fa: "بعد از *alles*، کلمهٔ *was* می‌آید: *alles, was ich gesehen habe*."
       de: "Nach *alles* steht *was*: *alles, was ich gesehen habe*."
   - id: true-3
     type: true-false
     prompt: Das, was du gesagt hast, stimmt nicht.
     answer: true
     explanation:
-      en: "*Das, was …*: after *das* standing alone, the relative word is *was*. The sentence is correct."
-      fa: "در *das, was …* پس از *das* که تنها آمده، واژهٔ موصولی *was* است. جمله درست است."
+      en: "In *das, was …* the *das* stands alone, without a noun, so *was* follows. The sentence is correct."
+      fa: "در *das, was …* کلمهٔ *das* تنها و بدون اسم آمده است، پس بعد از آن *was* می‌آید. جمله درست است."
       de: "*Das, was …*: Nach *das* allein steht *was*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Ich wohne jetzt in Köln, in dem es viele Brücken gibt.
     answer: false
     explanation:
-      en: "After the name of a city the relative word is *wo*: *in Köln, wo es viele Brücken gibt*."
-      fa: "پس از نام شهر واژهٔ موصولی *wo* است: *in Köln, wo es viele Brücken gibt*."
+      en: "After the name of a city comes *wo*: *in Köln, wo es viele Brücken gibt*."
+      fa: "بعد از اسم شهر، *wo* می‌آید: *in Köln, wo es viele Brücken gibt*."
       de: "Nach dem Namen einer Stadt steht *wo*: *in Köln, wo es viele Brücken gibt*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich mache alles, ___ du willst.
     answers: [was]
     explanation:
-      en: "After *alles* the relative word is *was*."
-      fa: "پس از *alles* واژهٔ موصولی *was* است."
+      en: "After *alles* comes *was*."
+      fa: "بعد از *alles*، کلمهٔ *was* می‌آید."
       de: "Nach *alles* steht *was*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: In Hamburg, ___ mein Bruder wohnt, regnet es oft.
     answers: [wo]
     explanation:
-      en: "After the name of a city the relative word is *wo*."
-      fa: "پس از نام شهر واژهٔ موصولی *wo* است."
+      en: "After the name of a city comes *wo*."
+      fa: "بعد از اسم شهر، *wo* می‌آید."
       de: "Nach dem Namen einer Stadt steht *wo*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Es gibt hier nichts, ___ mir nicht gefällt.
     answers: [was]
     explanation:
-      en: "After *nichts* the relative word is *was*, here as the subject of *gefällt*."
-      fa: "پس از *nichts* واژهٔ موصولی *was* است؛ این‌جا فاعل *gefällt*."
+      en: "After *nichts* comes *was*. Here *was* is the [[subjekt]] of *gefällt*."
+      fa: "بعد از *nichts*، کلمهٔ *was* می‌آید. این‌جا *was* [[subjekt]] فعل *gefällt* است."
       de: "Nach *nichts* steht *was*. Hier ist *was* das Subjekt von *gefällt*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Wir fahren nach Salzburg, ___ wir letztes Jahr schon einmal waren.
     answers: [wo]
     explanation:
-      en: "After the name of a city the relative word is *wo*."
-      fa: "پس از نام شهر واژهٔ موصولی *wo* است."
+      en: "After the name of a city comes *wo*."
+      fa: "بعد از اسم شهر، *wo* می‌آید."
       de: "Nach dem Namen einer Stadt steht *wo*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Vieles, ___ in der Zeitung steht, ist nicht wahr.
     answers: [was]
     explanation:
-      en: "After *vieles* the relative word is *was*."
-      fa: "پس از *vieles* واژهٔ موصولی *was* است."
+      en: "After *vieles* comes *was*."
+      fa: "بعد از *vieles*، کلمهٔ *was* می‌آید."
       de: "Nach *vieles* steht *was*."
   - id: error-1
     type: find-error
     prompt: Ich habe alles gemacht, das du mir gesagt hast.
     answer: das
     explanation:
-      en: "After *alles* the relative word is *was*: *alles, was du mir gesagt hast*."
-      fa: "پس از *alles* واژهٔ موصولی *was* است: *alles, was du mir gesagt hast*."
+      en: "After *alles* comes *was*: *alles, was du mir gesagt hast*."
+      fa: "بعد از *alles*، کلمهٔ *was* می‌آید: *alles, was du mir gesagt hast*."
       de: "Nach *alles* steht *was*: *alles, was du mir gesagt hast*."
   - id: error-2
     type: find-error
     prompt: Die Stadt, was ich geboren bin, liegt am Meer.
     answer: was
     explanation:
-      en: "For a place the relative word is *wo* (or *in der*), not *was*."
-      fa: "برای مکان واژهٔ موصولی *wo* است (یا *in der*)، نه *was*."
+      en: "For a place it is *wo* (or *in der*), not *was*."
+      fa: "برای مکان *wo* می‌آید (یا *in der*)، نه *was*."
       de: "Für einen Ort steht *wo* (oder *in der*), nicht *was*."
   - id: error-3
     type: find-error
     prompt: In Wien, was mein Onkel wohnt, gibt es viele Cafés.
     answer: was
     explanation:
-      en: "After the name of a city the relative word is *wo*."
-      fa: "پس از نام شهر واژهٔ موصولی *wo* است."
+      en: "After the name of a city comes *wo*."
+      fa: "بعد از اسم شهر، *wo* می‌آید."
       de: "Nach dem Namen einer Stadt steht *wo*."
   - id: order-1
     type: word-order
     answers:
       - ["das ist alles,", was, ich, gehört, habe]
     explanation:
-      en: "*Was* opens the relative clause, then the subject *ich*; the conjugated *habe* goes last."
-      fa: "*was* جملهٔ موصولی را آغاز می‌کند، سپس فاعل *ich* می‌آید و فعل صرف‌شدهٔ *habe* در آخر."
+      en: "*Was* opens the [[relativsatz]], then comes the [[subjekt]], *ich*. The [[konjugiertes-verb]] *habe* goes last."
+      fa: "[[relativsatz]] با *was* شروع می‌شود و بعد [[subjekt]] یعنی *ich* می‌آید. فعل *habe* آخر از همه می‌آید."
       de: "*Was* steht am Anfang vom Relativsatz, dann das Subjekt *ich*. Das konjugierte Verb *habe* steht am Ende."
   - id: order-2
     type: word-order
@@ -318,8 +328,8 @@ questions:
       - ["ich wohne in Graz,", wo, meine Eltern, auch, wohnen]
       - ["ich wohne in Graz,", wo, auch, meine Eltern, wohnen]
     explanation:
-      en: "*Wo* opens the relative clause, and the conjugated *wohnen* goes last. *Auch* may stand before or after *meine Eltern*."
-      fa: "*wo* جملهٔ موصولی را آغاز می‌کند و فعل صرف‌شدهٔ *wohnen* در آخر می‌آید. *auch* می‌تواند پیش یا پس از *meine Eltern* بیاید."
+      en: "*Wo* opens the [[relativsatz]], and the [[konjugiertes-verb]] *wohnen* goes last. *Auch* may stand before or after *meine Eltern*."
+      fa: "[[relativsatz]] با *wo* شروع می‌شود و فعل *wohnen* آخر از همه می‌آید. کلمهٔ *auch* می‌تواند قبل یا بعد از *meine Eltern* بیاید."
       de: "*Wo* steht am Anfang vom Relativsatz, das konjugierte Verb *wohnen* am Ende. *Auch* kann vor oder nach *meine Eltern* stehen."
   - id: match-1
     type: matching
@@ -328,8 +338,8 @@ questions:
       - ["in Berlin, ___ ich wohne", wo]
       - ["der Mann, ___ ich kenne", den]
     explanation:
-      en: "*Was* after *alles*, *wo* after the name of a city, and after a noun a relative pronoun: *den* (*Ich kenne den Mann*)."
-      fa: "*was* پس از *alles*، *wo* پس از نام شهر و پس از اسم، ضمیر موصولی: *den* (*Ich kenne den Mann*)."
+      en: "*Was* after *alles*, *wo* after the name of a city, and after a noun a [[relativpronomen]]: *den*, since *Ich kenne den Mann.*"
+      fa: "بعد از *alles*، *was* می‌آید و بعد از اسم شهر، *wo*. بعد از اسمی مثل *der Mann*، [[relativpronomen]] می‌آید: *Ich kenne den Mann.*، پس *den*."
       de: "*Was* nach *alles*, *wo* nach dem Namen einer Stadt, und nach einem Nomen ein Relativpronomen: *den* (*Ich kenne den Mann*)."
 
 review:
