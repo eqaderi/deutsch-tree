@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-005, grammar-006, grammar-016]
 title:
   en: "*Perfekt* of separable, inseparable and *-ieren* verbs"
-  fa: "گذشتهٔ نقلی (*Perfekt*) فعل‌های جداشدنی، جدانشدنی و فعل‌های *-ieren*"
+  fa: "*Perfekt* (گذشتهٔ نقلی) در *trennbares Verb*، *untrennbares Verb* و فعل‌های *-ieren*"
   de: "Perfekt von trennbaren Verben, untrennbaren Verben und Verben auf *-ieren*"
 
 explanations:
@@ -112,8 +112,8 @@ diagrams:
 table:
   columns:
     - { en: Kind of verb, fa: نوع فعل, de: Verbtyp }
-    - { en: Infinitive, fa: مصدر, de: Infinitiv }
-    - { en: "*Partizip II*", fa: "صفت مفعولی (*Partizip II*)", de: Partizip II }
+    - { en: Infinitive, fa: "*Infinitiv*", de: Infinitiv }
+    - { en: "*Partizip II*", fa: "*Partizip II*", de: Partizip II }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [trennbar, anrufen, angerufen, Ich habe dich angerufen.]
@@ -183,7 +183,7 @@ mistakes:
     right: Ich bin heute früh aufgestanden.
     why:
       en: "*Aufstehen* (to get up) is a change, from lying to standing, so its [[perfekt]] takes *sein*: *Ich bin heute früh aufgestanden.*"
-      fa: "*aufstehen* (بلند شدن) یک تغییر حالت است: از حالت خوابیده به حالت ایستاده. پس [[perfekt]] آن با *sein* ساخته می‌شود: *Ich bin heute früh aufgestanden.*"
+      fa: "*aufstehen* (بلند شدن) یک تغییر است: از خوابیده به ایستاده. پس [[perfekt]] آن با *sein* ساخته می‌شود: *Ich bin heute früh aufgestanden.*"
       de: "*Aufstehen* ist eine Veränderung, deshalb mit *sein*: *ich bin aufgestanden*."
 
 questions:
@@ -239,7 +239,7 @@ questions:
     answer: bist
     explanation:
       en: "*Aufstehen* is a change, so its [[perfekt]] takes *sein*. With *du*, *sein* is *bist*."
-      fa: "*aufstehen* یک تغییر حالت است، پس [[perfekt]] آن با *sein* ساخته می‌شود. *sein* با *du* می‌شود *bist*."
+      fa: "*aufstehen* یک تغییر است، از خوابیده به ایستاده، پس [[perfekt]] آن با *sein* ساخته می‌شود. *sein* با *du* می‌شود *bist*."
       de: "*Aufstehen* hat *sein*, und bei *du* heißt es *bist*."
   - id: choice-3
     type: multiple-choice

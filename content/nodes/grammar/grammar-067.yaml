@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-062, grammar-066]
 title:
   en: "Verbs with *Dativ* + *Akkusativ*"
-  fa: "فعل‌هایی با حالت *Dativ* و حالت *Akkusativ*"
+  fa: "فعل‌هایی با *Dativ* و *Akkusativ*"
   de: "Verben mit Dativ + Akkusativ"
 
 explanations:
@@ -64,9 +64,9 @@ patterns:
 # Akkusativ. Each example has one of each.
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Dativ* (*Wem?*)", fa: "حالت *Dativ* (*Wem?*)", de: "Dativ (*Wem?*)" }
-    - { en: "*Akkusativ* (*Was?*)", fa: "حالت *Akkusativ* (*Was?*)", de: "Akkusativ (*Was?*)" }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Dativ* (*Wem?*)", fa: "*Dativ* (*Wem?*)", de: "Dativ (*Wem?*)" }
+    - { en: "*Akkusativ* (*Was?*)", fa: "*Akkusativ* (*Was?*)", de: "Akkusativ (*Was?*)" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Vater, dem Vater, den Vater, Ich gebe dem Vater den Schlüssel.]

@@ -9,8 +9,8 @@ status: published
 recogniseOnly: false
 prerequisites: [grammar-003, grammar-144]
 title:
-  en: "*lassen* + *Infinitiv*"
-  fa: "*lassen* + مصدر"
+  en: "*lassen* + infinitive"
+  fa: "*lassen* + *Infinitiv*"
   de: "*lassen* + Infinitiv"
 
 explanations:
@@ -68,15 +68,15 @@ diagrams:
         the *Satzklammer*.
       fa: >
         *Ich lasse mein Auto reparieren.* و *Du lässt die Jacke reinigen.* در
-        هر دو جمله *lassen* در جایگاه دوم است و *Infinitiv* (مصدر) آخر جمله.
-        این دو رنگی‌اند و بقیهٔ جمله را بین خودشان می‌گیرند: *Satzklammer*
-        (قاب جمله).
+        هر دو جمله *lassen* در جای دوم است و *Infinitiv* (مصدر) آخر جمله.
+        این دو رنگی‌اند و بقیهٔ جمله را بین خودشان می‌گیرند:
+        *Satzklammer*.
       de: >
         *Ich lasse mein Auto reparieren.* und *Du lässt die Jacke reinigen.*
         In jedem Satz steht *lassen* (farbig) auf Position 2 und der Infinitiv
         (farbig) ganz am Ende. Sie sind die Satzklammer um den Rest.
     labels:
-      second: { en: position 2, fa: جایگاه دوم, de: Position 2 }
+      second: { en: position 2, fa: جای دوم, de: Position 2 }
       end: { en: the end, fa: آخر جمله, de: Ende }
     svg: |
       <svg viewBox="0 0 320 196">

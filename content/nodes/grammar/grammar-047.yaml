@@ -8,8 +8,8 @@ status: published
 recogniseOnly: false
 prerequisites: [grammar-017, grammar-021]
 title:
-  en: "*Passiv Präsens*"
-  fa: "مجهول در زمان حال (*Passiv Präsens*)"
+  en: "The passive in the *Präsens*"
+  fa: "*Passiv* (مجهول) در *Präsens*"
   de: "Passiv Präsens"
 
 explanations:
@@ -63,8 +63,8 @@ patterns:
 
 table:
   columns:
-    - { en: "Active (*Aktiv*)", fa: "معلوم (*Aktiv*)", de: Aktiv }
-    - { en: "Passive (*Passiv*)", fa: "مجهول (*Passiv*)", de: Passiv }
+    - { en: Active, fa: "*Aktiv*", de: Aktiv }
+    - { en: Passive, fa: "*Passiv*", de: Passiv }
   rows:
     - [Man repariert den Fernseher., Der Fernseher wird repariert.]
     - [Man putzt die Küche., Die Küche wird geputzt.]
@@ -81,16 +81,16 @@ diagrams:
         they frame the rest: the *Satzklammer*.
       fa: >
         *Das Auto wird heute repariert.* و *Die Briefe werden jetzt
-        gebracht.* در هر دو جمله، *werden* در جایگاه دوم است و با فاعل جور
+        gebracht.* در هر دو جمله، *werden* در جای دوم است و با فاعل جور
         می‌شود. *Partizip II* (صفت مفعولی) آخر جمله است. این دو رنگی‌اند و
-        بقیهٔ جمله را بین خودشان می‌گیرند: *Satzklammer* (قاب جمله).
+        بقیهٔ جمله را بین خودشان می‌گیرند: *Satzklammer*.
       de: >
         *Das Auto wird heute repariert.* und *Die Briefe werden jetzt
         gebracht.* *Werden* (farbig) steht auf Position 2 und passt zum
         Subjekt. Das Partizip II (farbig) steht ganz am Ende. Sie sind die
         Satzklammer um den Rest.
     labels:
-      second: { en: position 2, fa: جایگاه دوم, de: Position 2 }
+      second: { en: position 2, fa: جای دوم, de: Position 2 }
       end: { en: the end, fa: آخر جمله, de: Ende }
     svg: |
       <svg viewBox="0 0 320 196">

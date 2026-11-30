@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-079, grammar-157]
 title:
   en: "Relative clause, *Nominativ*"
-  fa: "جملهٔ موصولی در حالت *Nominativ*"
+  fa: "*Relativsatz* (جملهٔ موصولی) در *Nominativ*"
   de: "Relativsatz im Nominativ"
 
 explanations:
@@ -61,8 +61,8 @@ patterns:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: Relative pronoun, fa: ضمیر موصولی, de: Relativpronomen }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: Relative pronoun, fa: "*Relativpronomen*", de: Relativpronomen }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Mann, der, "der Mann, der dort steht"]

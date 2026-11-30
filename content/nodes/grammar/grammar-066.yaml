@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-063, grammar-064]
 title:
   en: "*Dativ* as indirect object, all nouns, plural *-n*"
-  fa: "حالت *Dativ* برای مفعول باواسطه، با همهٔ اسم‌ها؛ *-n* در جمع"
+  fa: "*Dativ* (حالت مفعول باواسطه) با همهٔ اسم‌ها؛ *-n* در جمع"
   de: "Dativ als indirektes Objekt, alle Nomen, Plural mit *-n*"
 
 explanations:
@@ -51,8 +51,8 @@ explanations:
 # the plural -n is the topic, and so are the plurals that do not take it.
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Dativ*", fa: "حالت *Dativ*", de: Dativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Dativ*", fa: "*Dativ*", de: Dativ }
     - { en: "With *ein*", fa: "با *ein*", de: "Mit *ein*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:

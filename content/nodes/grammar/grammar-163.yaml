@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-142, grammar-162]
 title:
   en: "Indirect question with *ob*"
-  fa: "پرسش غیرمستقیم با *ob*"
+  fa: "*indirekte Frage* (سؤال غیرمستقیم) با *ob*"
   de: "Indirekte Frage mit *ob*"
 
 explanations:
@@ -36,7 +36,7 @@ explanations:
       - |
         *ob* بیشتر بعد از *Weißt du, …?*، *Ich weiß nicht, …*، *Können Sie mir sagen, …?* و *fragen* (پرسیدن) می‌آید.
       - |
-        *ob*، *dass* و *wenn* را از هم جدا کنید. *ob* جواب را باز می‌گذارد (بله یا نه)، *dass* یک واقعیت را می‌گوید و *wenn* شرط یا زمان را. پس «نمی‌دانم می‌آید یا نه» در زبان آلمانی همیشه با *ob* است: *Ich weiß nicht, ob er heute kommt.*
+        *ob*، *dass* و *wenn* را از هم جدا کنید. *ob* جواب را باز می‌گذارد (بله یا نه)، *dass* چیزی معلوم را می‌گوید و *wenn* شرط یا زمان را. پس «نمی‌دانم می‌آید یا نه» در زبان آلمانی همیشه با *ob* است: *Ich weiß nicht, ob er heute kommt.*
   de:
     rule: >
       Eine Ja/Nein-Frage hat kein Fragewort. In einem anderen Satz steht dann
@@ -72,10 +72,10 @@ patterns:
 
 table:
   columns:
-    - { en: Yes/no question, fa: پرسش بله یا نه, de: Ja/Nein-Frage }
+    - { en: Yes/no question, fa: "*Ja/Nein-Frage*", de: Ja/Nein-Frage }
     - {
         en: "Indirect question with *ob*: verb at the end",
-        fa: "پرسش غیرمستقیم با *ob*: فعل در پایان",
+        fa: "*indirekte Frage* با *ob*: فعل آخر جمله",
         de: "Indirekte Frage mit *ob*: Verb am Ende",
       }
   rows:
@@ -289,7 +289,7 @@ questions:
       - ["Ich koche für Tom, ___ er kommt.", wenn]
     explanation:
       en: "*Ob* leaves the answer open, *dass* states a fact, and *wenn* gives a condition or a time."
-      fa: "*ob* جواب را باز می‌گذارد، *dass* یک واقعیت را می‌گوید و *wenn* شرط یا زمان را."
+      fa: "*ob* جواب را باز می‌گذارد، *dass* چیزی معلوم را می‌گوید و *wenn* شرط یا زمان را."
       de: "*Ob* lässt die Antwort offen, *dass* sagt eine Tatsache, *wenn* nennt eine Bedingung oder eine Zeit."
 
 review:

@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-062, grammar-192]
 title:
   en: "Time expressions in the *Akkusativ*"
-  fa: "عبارت‌های زمانی در حالت *Akkusativ*"
+  fa: "عبارت‌های زمانی در *Akkusativ*"
   de: "Zeitangaben im Akkusativ"
 
 explanations:
@@ -52,8 +52,8 @@ explanations:
 # Nominativ form to the Akkusativ; the column with ein says how long.
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Akkusativ*", fa: "حالت *Akkusativ*", de: Akkusativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Akkusativ*", fa: "*Akkusativ*", de: Akkusativ }
     - { en: "With *ein*", fa: "با *ein*", de: "Mit *ein*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
