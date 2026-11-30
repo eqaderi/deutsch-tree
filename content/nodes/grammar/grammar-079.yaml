@@ -14,22 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      In speech, *der*, *die* and *das* often stand alone, without a noun, in
-      place of *er*, *sie* and *es*. They point back to a person or thing just
-      named and stress it, so they usually come first in the sentence: *Die
-      Jacke? Die ist gut!* They have the forms of the definite article: *der*,
-      *die*, *das*, and *die* for the plural. In the *Akkusativ* only the
-      masculine changes: *Der Rock? Den nehme ich.*
+    rule: |
+      English often says "that one" instead of saying a noun again: "The jacket? That one's good!" German uses *der*, *die* or *das* alone, without a noun: *Die Jacke? Die ist gut!* Used like this, the word is a [[demonstrativpronomen]].
+    points:
+      - |
+        It stands for a person or a thing just named. A [[personalpronomen]] such as *er* or *sie* can do the same, but in speech *der*, *die* and *das* are more common and put more weight on the word.
+      - |
+        It is the [[artikel]] of the noun it stands for: *der Rock*, so *der*; *die Jacke*, so *die*; *das Hemd*, so *das*. In the [[plural]] it is always *die*.
+      - |
+        It usually comes first in the sentence, and the verb comes right after it: *Wo ist das Buch? – Das liegt auf dem Tisch.*
+      - |
+        In the [[akkusativ]] only *der* changes: it becomes *den*. *Der Rock? Den nehme ich.*
   fa:
-    rule: >
-      در گفتار، *der*، *die* و *das* اغلب بی‌آن‌که اسمی پس از آن‌ها بیاید، به
-      جای *er*، *sie* و *es* به کار می‌روند. این ضمیر اشاره به کس یا چیزی
-      برمی‌گردد که همین حالا نامش آمده است و بر آن تأکید می‌کند؛ از این رو
-      معمولاً در آغاز جمله می‌آید: *Die Jacke? Die ist gut!* شکل‌های آن همان
-      شکل‌های حرف تعریف معین است: *der*، *die*، *das* و برای جمع *die*. در
-      حالت *Akkusativ* (حالت مفعولی) فقط مذکر تغییر می‌کند: *Der Rock? Den
-      nehme ich.* معنای آن نزدیک به «همین» یا «این یکی» در فارسی است.
+    rule: |
+      در فارسی، به‌جای تکرار اسم، می‌گوییم «این یکی خوب است». در زبان آلمانی به‌جای «این یکی» کلمهٔ *der*، *die* یا *das* بدون اسم می‌آید: *Die Jacke? Die ist gut!* این کلمه یک [[demonstrativpronomen]] است.
+    points:
+      - |
+        این کلمه جای اسمی را می‌گیرد که همین الان گفته شد. یک [[personalpronomen]] مثل *er* یا *sie* هم همین کار را می‌کند، ولی در حرف زدن *der*، *die* و *das* رایج‌ترند و تأکید بیشتری دارند.
+      - |
+        این کلمه همان [[artikel]] اسمی است که جایش را می‌گیرد: *der Rock*، پس *der*؛ *die Jacke*، پس *die*؛ *das Hemd*، پس *das*. در [[plural]] همیشه *die* است.
+      - |
+        معمولاً اول جمله می‌آید و فعل بلافاصله بعد از آن: *Wo ist das Buch? – Das liegt auf dem Tisch.* (کتاب کجاست؟ – روی میز است).
+      - |
+        در [[akkusativ]] فقط *der* عوض می‌شود و *den* می‌شود: *Der Rock? Den nehme ich.* (دامن؟ همین را برمی‌دارم).
   de:
     rule: >
       Beim Sprechen stehen *der*, *die* und *das* oft allein, ohne Nomen, statt
@@ -38,6 +45,54 @@ explanations:
       Die ist gut!* Die Formen sind wie beim Artikel: *der*, *die*, *das* und
       im Plural *die*. Im Akkusativ ändert sich nur das Maskulinum: *Der Rock?
       Den nehme ich.*
+
+# The pronoun in the second sentence points back to the noun in the first,
+# and has its article. German only, so no labels.
+diagrams:
+  - caption:
+      en: >
+        *Der Rock? Den nehme ich.* *Den* stands for *der Rock*. In each pair
+        the word in the second sentence is the article of the noun. Beside it
+        stands its case: *den* is in the *Akkusativ*, because it is the object.
+      fa: >
+        *Der Rock? Den nehme ich.* (دامن؟ همین را برمی‌دارم). *den* جای
+        *der Rock* را می‌گیرد. در هر جفت، کلمهٔ جملهٔ دوم همان *Artikel* (حرف
+        تعریف) اسم است. کنار آن حالتش آمده است: *den* در *Akkusativ* (حالت
+        مفعولی) است، چون مفعول جمله است.
+      de: >
+        *Der Rock? Den nehme ich.* *Den* steht für *der Rock*. Das Wort im
+        zweiten Satz ist der Artikel vom Nomen. Daneben steht der Kasus: *den*
+        ist Akkusativ, denn es ist das Objekt.
+    svg: |
+      <svg viewBox="0 0 320 304">
+        <!-- Der Rock? Den nehme ich. -->
+        <rect class="shade" x="40" y="8" width="112" height="36"/>
+        <text class="label" x="96" y="32" text-anchor="middle">Der Rock?</text>
+        <rect class="shade" x="40" y="60" width="56" height="36"/>
+        <text class="label" x="68" y="84" text-anchor="middle">Den</text>
+        <text class="label" x="104" y="84">nehme ich.</text>
+        <polyline class="line" points="36,78 18,78 18,26 34,26"/>
+        <polyline class="line" points="28,20 36,26 28,32"/>
+        <text class="note" x="270" y="84" text-anchor="middle">Akkusativ</text>
+        <!-- Die Jacke? Die ist gut! -->
+        <rect class="shade" x="40" y="108" width="112" height="36"/>
+        <text class="label" x="96" y="132" text-anchor="middle">Die Jacke?</text>
+        <rect class="shade" x="40" y="160" width="56" height="36"/>
+        <text class="label" x="68" y="184" text-anchor="middle">Die</text>
+        <text class="label" x="104" y="184">ist gut!</text>
+        <polyline class="line" points="36,178 18,178 18,126 34,126"/>
+        <polyline class="line" points="28,120 36,126 28,132"/>
+        <text class="note" x="270" y="184" text-anchor="middle">Nominativ</text>
+        <!-- Das Hemd? Das ist zu teuer. -->
+        <rect class="shade" x="40" y="208" width="112" height="36"/>
+        <text class="label" x="96" y="232" text-anchor="middle">Das Hemd?</text>
+        <rect class="shade" x="40" y="260" width="56" height="36"/>
+        <text class="label" x="68" y="284" text-anchor="middle">Das</text>
+        <text class="label" x="104" y="284">ist zu teuer.</text>
+        <polyline class="line" points="36,278 18,278 18,226 34,226"/>
+        <polyline class="line" points="28,220 36,226 28,232"/>
+        <text class="note" x="270" y="284" text-anchor="middle">Nominativ</text>
+      </svg>
 
 table:
   columns:
@@ -81,20 +136,20 @@ mistakes:
   - wrong: Der Rock? Der nehme ich.
     right: Der Rock? Den nehme ich.
     why:
-      en: "The skirt is the object of *nehmen*, so the *Akkusativ*: *den*, as in *den Rock*."
-      fa: "دامن مفعول *nehmen* است، پس در حالت *Akkusativ* می‌آید: *den*، مانند *den Rock*."
+      en: "The skirt is the [[objekt]] of *nehmen*, so it is in the [[akkusativ]]: *den*, as in *den Rock*."
+      fa: "دامن [[objekt]] *nehmen* است، پس در [[akkusativ]] است: *den*، مثل *den Rock*."
       de: "Der Rock ist das Objekt von *nehmen*. Darum Akkusativ: *den*, wie bei *den Rock*."
   - wrong: Die Jacke? Der ist schön.
     right: Die Jacke? Die ist schön.
     why:
-      en: "The pronoun has the gender of the noun it stands for. *Jacke* is feminine: *die*."
-      fa: "ضمیر جنس همان اسمی را دارد که به جای آن آمده است. *Jacke* اسم مؤنث است: *die*."
+      en: "The word is the [[artikel]] of the noun it stands for. *Jacke* goes with *die*, so it is *die*."
+      fa: "این کلمه همان [[artikel]] اسمی است که جایش را می‌گیرد. *Jacke* با *die* می‌آید، پس *die*."
       de: "Das Pronomen hat das Genus vom Nomen. *Jacke* ist feminin: *die*."
   - wrong: Die Äpfel? Der sind gut.
     right: Die Äpfel? Die sind gut.
     why:
-      en: "For a plural the pronoun is *die*, as the article is."
-      fa: "برای اسم جمع، ضمیر مانند حرف تعریف *die* است."
+      en: "In the [[plural]] it is always *die*, as the [[artikel]] is: *die Äpfel*."
+      fa: "در [[plural]] همیشه *die* است، مثل [[artikel]] جمع: *die Äpfel*."
       de: "Im Plural ist das Pronomen *die*, wie der Artikel."
 
 questions:
@@ -104,8 +159,8 @@ questions:
     options: [Der, Die, Das]
     answer: Der
     explanation:
-      en: "*Rock* is masculine and the subject here: *der*."
-      fa: "*Rock* اسم مذکر و این‌جا فاعل جمله است: *der*."
+      en: "*Rock* goes with *der*, and here it is the [[subjekt]]: *der*."
+      fa: "*Rock* با *der* می‌آید و این‌جا [[subjekt]] جمله است: *der*."
       de: "*Rock* ist maskulin und hier das Subjekt: *der*."
   - id: gap-2
     type: gap-fill
@@ -113,8 +168,8 @@ questions:
     options: [Die, Der, Den]
     answer: Die
     explanation:
-      en: "*Jacke* is feminine: *die*."
-      fa: "*Jacke* اسم مؤنث است: *die*."
+      en: "*Jacke* goes with *die*, so it is *die* too."
+      fa: "*Jacke* با *die* می‌آید، پس این‌جا هم *die*."
       de: "*Jacke* ist feminin: *die*."
   - id: gap-3
     type: gap-fill
@@ -122,8 +177,8 @@ questions:
     options: [Das, Der, Die]
     answer: Das
     explanation:
-      en: "*Hemd* is neuter: *das*."
-      fa: "*Hemd* اسم خنثی است: *das*."
+      en: "*Hemd* goes with *das*, so it is *das* too."
+      fa: "*Hemd* با *das* می‌آید، پس این‌جا هم *das*."
       de: "*Hemd* ist neutral: *das*."
   - id: gap-4
     type: gap-fill
@@ -131,8 +186,8 @@ questions:
     options: [Den, Der, Die]
     answer: Den
     explanation:
-      en: "The jumper is the object of *nehmen* (*Akkusativ*): *den*."
-      fa: "پلیور مفعول *nehmen* است (حالت *Akkusativ*): *den*."
+      en: "The jumper is the [[objekt]] of *nehmen*, so it is in the [[akkusativ]]: *den*."
+      fa: "پلیور [[objekt]] *nehmen* است، پس در [[akkusativ]] است: *den*."
       de: "Der Pullover ist das Objekt von *nehmen* (Akkusativ): *den*."
   - id: gap-5
     type: gap-fill
@@ -140,8 +195,8 @@ questions:
     options: [Die, Der, Das]
     answer: Die
     explanation:
-      en: "*Schlüssel* is plural here (*die Schlüssel*, *sind*): *die*."
-      fa: "*Schlüssel* این‌جا جمع است (*die Schlüssel*، *sind*): *die*."
+      en: "*Schlüssel* is a [[plural]] here: *die Schlüssel* and *sind* show it. So it is *die*."
+      fa: "*Schlüssel* این‌جا [[plural]] است: *die Schlüssel* و *sind* این را نشان می‌دهند. پس *die*."
       de: "*Schlüssel* ist hier Plural (*die Schlüssel*, *sind*): *die*."
   - id: gap-6
     type: gap-fill
@@ -149,8 +204,8 @@ questions:
     options: [die, der, den]
     answer: die
     explanation:
-      en: "Frau Schmidt is a woman; feminine stays *die* in the *Akkusativ*."
-      fa: "خانم اشمیت زن است و مؤنث در حالت *Akkusativ* هم *die* می‌ماند."
+      en: "Frau Schmidt is a woman, so *die*. In the [[akkusativ]] *die* stays *die*."
+      fa: "خانم اشمیت زن است، پس *die* می‌آید. *die* در [[akkusativ]] هم *die* می‌ماند."
       de: "Frau Schmidt ist eine Frau. Feminin bleibt im Akkusativ *die*."
   - id: choice-1
     type: multiple-choice
@@ -158,8 +213,8 @@ questions:
     options: [Den, Der, Das]
     answer: Den
     explanation:
-      en: "The film is the object of *finden* (*Akkusativ*): *den*."
-      fa: "فیلم مفعول *finden* است (حالت *Akkusativ*): *den*."
+      en: "The film is the [[objekt]] of *finden*, so it is in the [[akkusativ]]: *den*."
+      fa: "فیلم [[objekt]] *finden* است، پس در [[akkusativ]] است: *den*."
       de: "Der Film ist das Objekt von *finden* (Akkusativ): *den*."
   - id: choice-2
     type: multiple-choice
@@ -167,88 +222,88 @@ questions:
     options: [das, der, die]
     answer: das
     explanation:
-      en: "*Zimmer* is neuter: *das*."
-      fa: "*Zimmer* اسم خنثی است: *das*."
+      en: "*Zimmer* goes with *das*, so it is *das* too."
+      fa: "*Zimmer* با *das* می‌آید، پس این‌جا هم *das*."
       de: "*Zimmer* ist neutral: *das*."
   - id: true-1
     type: true-false
     prompt: Die Schuhe? Die sind bequem.
     answer: true
     explanation:
-      en: "*Schuhe* is a plural: *die*. The sentence is correct."
-      fa: "*Schuhe* جمع است: *die*. جمله درست است."
+      en: "*Schuhe* is a [[plural]]: *die*. The sentence is correct."
+      fa: "*Schuhe* [[plural]] است: *die*. جمله درست است."
       de: "*Schuhe* ist Plural: *die*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Der Salat? Den esse ich nicht.
     answer: true
     explanation:
-      en: "The salad is the object of *essen* (*Akkusativ*): *den*. The sentence is correct."
-      fa: "سالاد مفعول *essen* است (حالت *Akkusativ*): *den*. جمله درست است."
+      en: "The salad is the [[objekt]] of *essen*, so it is in the [[akkusativ]]: *den*. The sentence is correct."
+      fa: "سالاد [[objekt]] *essen* است، پس در [[akkusativ]] است: *den*. جمله درست است."
       de: "Der Salat ist das Objekt von *essen* (Akkusativ): *den*. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Das Auto? Der ist neu.
     answer: false
     explanation:
-      en: "*Auto* is neuter: *Das Auto? Das ist neu.*"
-      fa: "*Auto* اسم خنثی است: *Das Auto? Das ist neu.*"
+      en: "*Auto* goes with *das*: *Das Auto? Das ist neu.*"
+      fa: "*Auto* با *das* می‌آید: *Das Auto? Das ist neu.*"
       de: "*Auto* ist neutral: *Das Auto? Das ist neu.*"
   - id: true-4
     type: true-false
     prompt: Der Computer? Der nehme ich.
     answer: false
     explanation:
-      en: "The computer is the object of *nehmen* (*Akkusativ*): *Den nehme ich.*"
-      fa: "کامپیوتر مفعول *nehmen* است (حالت *Akkusativ*): *Den nehme ich.*"
+      en: "The computer is the [[objekt]] of *nehmen*, so it is in the [[akkusativ]]: *Den nehme ich.*"
+      fa: "کامپیوتر [[objekt]] *nehmen* است، پس در [[akkusativ]] است: *Den nehme ich.*"
       de: "Der Computer ist das Objekt von *nehmen* (Akkusativ): *Den nehme ich.*"
   - id: true-5
     type: true-false
     prompt: Kennst du Paul? – Ja, den kenne ich.
     answer: true
     explanation:
-      en: "Paul is a man and the object of *kennen* (*Akkusativ*): *den*. The sentence is correct."
-      fa: "پاول مرد و مفعول *kennen* است (حالت *Akkusativ*): *den*. جمله درست است."
+      en: "Paul is a man and the [[objekt]] of *kennen*, so the word for him is in the [[akkusativ]]: *den*. The sentence is correct."
+      fa: "پاول مرد است و [[objekt]] *kennen* است. پس در [[akkusativ]] است: *den*. جمله درست است."
       de: "Paul ist ein Mann und das Objekt von *kennen* (Akkusativ): *den*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Der Tisch? ___ (der) kaufe ich.
     answers: [Den]
     explanation:
-      en: "The table is the object of *kaufen* (*Akkusativ*): *Den kaufe ich.*"
-      fa: "میز مفعول *kaufen* است (حالت *Akkusativ*): *Den kaufe ich.*"
+      en: "The table is the [[objekt]] of *kaufen*, so it is in the [[akkusativ]]: *Den kaufe ich.*"
+      fa: "میز [[objekt]] *kaufen* است، پس در [[akkusativ]] است: *Den kaufe ich.*"
       de: "Der Tisch ist das Objekt von *kaufen* (Akkusativ): *Den kaufe ich.*"
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Die Lampe? ___ (die) ist schön.
     answers: [Die]
     explanation:
-      en: "*Lampe* is feminine and the subject: *Die ist schön.*"
-      fa: "*Lampe* اسم مؤنث و فاعل جمله است: *Die ist schön.*"
+      en: "*Lampe* goes with *die* and is the [[subjekt]]: *Die ist schön.*"
+      fa: "*Lampe* با *die* می‌آید و [[subjekt]] جمله است: *Die ist schön.*"
       de: "*Lampe* ist feminin und das Subjekt: *Die ist schön.*"
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Wie findest du den Mantel? – ___ (der) finde ich zu lang.
     answers: [Den]
     explanation:
-      en: "The coat is the object of *finden* (*Akkusativ*): *Den finde ich zu lang.*"
-      fa: "پالتو مفعول *finden* است (حالت *Akkusativ*): *Den finde ich zu lang.*"
+      en: "The coat is the [[objekt]] of *finden*, so it is in the [[akkusativ]]: *Den finde ich zu lang.*"
+      fa: "پالتو [[objekt]] *finden* است، پس در [[akkusativ]] است: *Den finde ich zu lang.*"
       de: "Der Mantel ist das Objekt von *finden* (Akkusativ): *Den finde ich zu lang.*"
   - id: error-1
     type: find-error
     prompt: Die Jacke? Der ist schön.
     answer: Der
     explanation:
-      en: "*Jacke* is feminine: *Die Jacke? Die ist schön.*"
-      fa: "*Jacke* اسم مؤنث است: *Die Jacke? Die ist schön.*"
+      en: "*Jacke* goes with *die*: *Die Jacke? Die ist schön.*"
+      fa: "*Jacke* با *die* می‌آید: *Die Jacke? Die ist schön.*"
       de: "*Jacke* ist feminin: *Die Jacke? Die ist schön.*"
   - id: error-2
     type: find-error
     prompt: Mein Rucksack? Der finde ich nicht.
     answer: Der
     explanation:
-      en: "The rucksack is the object of *finden* (*Akkusativ*): *Den finde ich nicht.*"
-      fa: "کوله‌پشتی مفعول *finden* است (حالت *Akkusativ*): *Den finde ich nicht.*"
+      en: "The rucksack is the [[objekt]] of *finden*, so it is in the [[akkusativ]]: *Den finde ich nicht.*"
+      fa: "کوله‌پشتی [[objekt]] *finden* است، پس در [[akkusativ]] است: *Den finde ich nicht.*"
       de: "Der Rucksack ist das Objekt von *finden* (Akkusativ): *Den finde ich nicht.*"
   - id: match-1
     type: matching
@@ -257,8 +312,8 @@ questions:
       - [Die Bluse? ___ nehme ich., Die]
       - [Das Kleid? ___ nehme ich., Das]
     explanation:
-      en: "Each is the object of *nehmen* (*Akkusativ*): masculine *den*, feminine *die*, neuter *das*."
-      fa: "هر سه مفعول *nehmen* هستند (حالت *Akkusativ*): مذکر *den*، مؤنث *die* و خنثی *das*."
+      en: "Each noun is the [[objekt]] of *nehmen*, so it is in the [[akkusativ]]: *der Rock* becomes *den*, but *die* and *das* stay as they are."
+      fa: "هر سه اسم [[objekt]] *nehmen* هستند، پس در [[akkusativ]] هستند: *der Rock* می‌شود *den*، ولی *die* و *das* عوض نمی‌شوند."
       de: "Alle sind das Objekt von *nehmen* (Akkusativ): maskulin *den*, feminin *die*, neutral *das*."
 
 review:
