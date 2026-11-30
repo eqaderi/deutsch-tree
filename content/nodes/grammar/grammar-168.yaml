@@ -14,32 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Nachdem* (after) starts a subordinate clause, so the conjugated verb
-      goes to the end. What the *nachdem* clause says happened first and was
-      finished before the main clause. That is why the *nachdem* clause goes
-      one tense back. Main clause in the *Präteritum* or *Perfekt*:
-      *nachdem* clause in the *Plusquamperfekt* (*hatte* or *war* + *Partizip
-      II*): *Nachdem wir gegessen hatten, gingen wir spazieren.* Main clause
-      in the *Präsens*: *nachdem* clause in the *Perfekt*: *Nachdem ich
-      gegessen habe, gehe ich spazieren.* *Haben* or *sein* is chosen as in
-      the *Perfekt*: *Nachdem er angekommen war, …* Before a noun, "after" is
-      the preposition *nach* with the *Dativ* (*nach dem Essen*), and "after
-      that" on its own is *danach*.
+    rule: |
+      English says "after the meal" and "after we had eaten" with the same word. German does not: before a noun it is the [[praeposition]] *nach* (*nach dem Essen*), before a whole clause it is *nachdem* (*nachdem wir gegessen hatten*).
+    points:
+      - |
+        *Nachdem* starts a [[nebensatz]], so the [[konjugiertes-verb]] comes last, even after the [[partizip-2]]: *nachdem wir gegessen hatten*.
+      - |
+        What the *nachdem* clause says was finished before the [[hauptsatz]], so its verb goes one tense back. With the [[hauptsatz]] in the [[praeteritum]] or [[perfekt]], the *nachdem* clause is in the [[plusquamperfekt]] (*hatte* or *war* + [[partizip-2]]): *Nachdem wir gegessen hatten, gingen wir spazieren.* English can say "after we ate" here; German cannot.
+      - |
+        With the [[hauptsatz]] in the [[praesens]], the *nachdem* clause is in the [[perfekt]]: *Nachdem ich gegessen habe, gehe ich spazieren.* A verb that forms its [[perfekt]] with *sein* takes *sein* here too: *Nachdem er angekommen war, …*
+      - |
+        After *nach* the noun is in the [[dativ]]: *nach dem Essen*. "After that" on its own is the [[adverb]] *danach*, and the verb comes right after it: *Danach haben wir zusammen gekocht.*
   fa:
-    rule: >
-      *nachdem* (پس از آن‌که) جملهٔ پیرو را آغاز می‌کند، پس فعل صرف‌شده به
-      پایان جمله می‌رود. کاری که جملهٔ پیرو با *nachdem* می‌گوید اول رخ داده
-      و پیش از کار جملهٔ پایه تمام شده است. برای همین زمان فعل در جملهٔ
-      پیرو یک پله عقب‌تر می‌رود. اگر جملهٔ پایه در گذشتهٔ ساده
-      (*Präteritum*) یا گذشتهٔ نقلی (*Perfekt*) باشد، جملهٔ پیرو در گذشتهٔ
-      بعید (*Plusquamperfekt*) می‌آید، یعنی *hatte* یا *war* با صفت مفعولی:
-      *Nachdem wir gegessen hatten, gingen wir spazieren.* اگر جملهٔ پایه در
-      زمان حال (*Präsens*) باشد، جملهٔ پیرو در گذشتهٔ نقلی می‌آید: *Nachdem
-      ich gegessen habe, gehe ich spazieren.* انتخاب *haben* یا *sein* مانند
-      گذشتهٔ نقلی است: *Nachdem er angekommen war, …* پیش از اسم، «پس از»
-      حرف اضافهٔ *nach* با حالت *Dativ* است (*nach dem Essen*) و «پس از آن»
-      به‌تنهایی *danach* است.
+    rule: |
+      در فارسی پیش از اسم می‌گوییم «بعد از غذا» و پیش از یک جملهٔ کامل «بعد از این‌که غذا خوردیم». در زبان آلمانی هم کلمه عوض می‌شود: *nach dem Essen* و *nachdem wir gegessen hatten*. پس *nachdem* همان «بعد از این‌که» است.
+    points:
+      - |
+        *nachdem* یک [[nebensatz]] را شروع می‌کند، پس [[konjugiertes-verb]] آخر از همه می‌آید، حتی بعد از [[partizip-2]]: *nachdem wir gegessen hatten*.
+      - |
+        کار جملهٔ *nachdem* قبل از کار [[hauptsatz]] تمام شده است، پس فعل آن یک زمان عقب‌تر می‌آید. اگر [[hauptsatz]] در [[praeteritum]] یا [[perfekt]] باشد، جملهٔ *nachdem* در [[plusquamperfekt]] می‌آید، یعنی *hatte* یا *war* با [[partizip-2]]: *Nachdem wir gegessen hatten, gingen wir spazieren.* (بعد از این‌که غذا خوردیم، به پیاده‌روی رفتیم)
+      - |
+        اگر [[hauptsatz]] در [[praesens]] باشد، جملهٔ *nachdem* در [[perfekt]] می‌آید: *Nachdem ich gegessen habe, gehe ich spazieren.* فعلی که [[perfekt]] را با *sein* می‌سازد، این‌جا هم *sein* می‌گیرد: *Nachdem er angekommen war, …*
+      - |
+        *nach* یک [[praeposition]] است و اسم بعد از آن در [[dativ]] می‌آید: *nach dem Essen*. «بعد از آن»، تنها و بدون جمله یا اسم، *danach* است و فعل بلافاصله پشت سرش می‌آید: *Danach haben wir zusammen gekocht.*
   de:
     rule: >
       Mit *nachdem* beginnt ein Nebensatz. Das konjugierte Verb steht am
@@ -52,6 +49,26 @@ explanations:
       ich spazieren.* *Haben* oder *sein* wählt man wie im Perfekt: *Nachdem
       er angekommen war, …* Vor einem Nomen sagt man *nach* mit Dativ (*nach
       dem Essen*), und allein sagt man *danach*.
+
+patterns:
+  - slots:
+      - de: nachdem
+        role: other
+      - de: wir
+        role: subject
+      - de: gegessen
+        role: verb-end
+      - de: hatten
+        role: verb-end
+  - slots:
+      - de: Nachdem wir gegessen hatten,
+        role: other
+      - de: gingen
+        role: verb
+      - de: wir
+        role: subject
+      - de: spazieren
+        role: verb-end
 
 table:
   columns:
@@ -75,10 +92,10 @@ diagrams:
         the *Präteritum*. In the present the *nachdem* clause is in the
         *Perfekt* and the main clause in the *Präsens*.
       fa: >
-        اول جملهٔ پیرو با *nachdem* و سپس جملهٔ پایه. در گذشته جملهٔ پیرو در
-        گذشتهٔ بعید (*Plusquamperfekt*) است و جملهٔ پایه در گذشتهٔ ساده
-        (*Präteritum*). در زمان حال جملهٔ پیرو در گذشتهٔ نقلی (*Perfekt*) است
-        و جملهٔ پایه در زمان حال (*Präsens*).
+        اول جملهٔ *nachdem*، بعد *Hauptsatz* (جملهٔ پایه). در گذشته، جملهٔ
+        *nachdem* در *Plusquamperfekt* (گذشتهٔ بعید) است و *Hauptsatz* در
+        *Präteritum* (گذشتهٔ ساده). در زمان حال، جملهٔ *nachdem* در *Perfekt*
+        (گذشتهٔ نقلی) است و *Hauptsatz* در *Präsens* (زمان حال).
       de: >
         Zuerst der *nachdem*-Satz, dann der Hauptsatz. In der Vergangenheit
         steht der *nachdem*-Satz im Plusquamperfekt und der Hauptsatz im
@@ -86,7 +103,7 @@ diagrams:
         der Hauptsatz im Präsens.
     labels:
       first: { en: first, fa: اول, de: zuerst }
-      then: { en: then, fa: سپس, de: danach }
+      then: { en: then, fa: بعد, de: danach }
     svg: |
       <svg viewBox="0 0 320 200">
         <text class="note" x="78" y="20" text-anchor="middle">{{first}}</text>
@@ -141,32 +158,32 @@ mistakes:
   - wrong: Nachdem ich aß, ging ich spazieren.
     right: Nachdem ich gegessen hatte, ging ich spazieren.
     why:
-      en: "The main clause is in the *Präteritum*, so the *nachdem* clause goes one step back, to the *Plusquamperfekt*: *gegessen hatte*."
-      fa: "جملهٔ پایه در گذشتهٔ ساده است، پس جملهٔ پیرو با *nachdem* یک پله عقب‌تر، در گذشتهٔ بعید، می‌آید: *gegessen hatte*."
+      en: "The [[hauptsatz]] is in the [[praeteritum]], so the *nachdem* clause goes one tense back, to the [[plusquamperfekt]]: *gegessen hatte*."
+      fa: "[[hauptsatz]] در [[praeteritum]] است، پس جملهٔ *nachdem* یک زمان عقب‌تر، در [[plusquamperfekt]]، می‌آید: *gegessen hatte*. در فارسی «بعد از این‌که غذا خوردم» درست است، ولی در زبان آلمانی نه."
       de: "Der Hauptsatz steht im Präteritum. Darum geht der *nachdem*-Satz eine Zeitform zurück, ins Plusquamperfekt: *gegessen hatte*."
   - wrong: Nachdem ich gegessen hatte, gehe ich spazieren.
     right: Nachdem ich gegessen habe, gehe ich spazieren.
     why:
-      en: "The main clause is in the *Präsens*, so the *nachdem* clause is in the *Perfekt*: *gegessen habe*."
-      fa: "جملهٔ پایه در زمان حال است، پس جملهٔ پیرو با *nachdem* در گذشتهٔ نقلی می‌آید: *gegessen habe*."
+      en: "The [[hauptsatz]] is in the [[praesens]], so the *nachdem* clause is in the [[perfekt]]: *gegessen habe*."
+      fa: "[[hauptsatz]] در [[praesens]] است، پس جملهٔ *nachdem* در [[perfekt]] می‌آید: *gegessen habe*."
       de: "Der Hauptsatz steht im Präsens. Darum steht der *nachdem*-Satz im Perfekt: *gegessen habe*."
   - wrong: Nachdem sie angekommen hatte, rief sie an.
     right: Nachdem sie angekommen war, rief sie an.
     why:
-      en: "*Ankommen* forms its *Perfekt* with *sein*, so its *Plusquamperfekt* is with *war*."
-      fa: "گذشتهٔ نقلی *ankommen* با *sein* ساخته می‌شود، پس گذشتهٔ بعید آن با *war* است."
+      en: "*Ankommen* forms its [[perfekt]] with *sein*, so its [[plusquamperfekt]] has *war*."
+      fa: "*ankommen* در [[perfekt]] با *sein* می‌آید، پس در [[plusquamperfekt]] هم *war* می‌گیرد."
       de: "*Ankommen* bildet das Perfekt mit *sein*. Darum steht im Plusquamperfekt *war*."
   - wrong: Nachdem wir hatten gegessen, gingen wir spazieren.
     right: Nachdem wir gegessen hatten, gingen wir spazieren.
     why:
-      en: "In the *nachdem* clause the conjugated verb *hatten* goes to the very end, after the *Partizip II*."
-      fa: "در جملهٔ پیرو با *nachdem* فعل صرف‌شدهٔ *hatten* پس از صفت مفعولی و در آخر جمله می‌آید."
+      en: "The *nachdem* clause is a [[nebensatz]], so *hatten* goes to the very end, after the [[partizip-2]]."
+      fa: "جملهٔ *nachdem* یک [[nebensatz]] است، پس *hatten* آخر از همه می‌آید، بعد از [[partizip-2]]."
       de: "Im *nachdem*-Satz steht das konjugierte Verb *hatten* ganz am Ende, nach dem Partizip II."
   - wrong: Nachdem dem Kurs gehen wir essen.
     right: Nach dem Kurs gehen wir essen.
     why:
-      en: "Before a noun it is the preposition *nach*: *nach dem Kurs*. *Nachdem* starts a clause."
-      fa: "پیش از اسم حرف اضافهٔ *nach* می‌آید: *nach dem Kurs*. *nachdem* جملهٔ پیرو را آغاز می‌کند."
+      en: "Before a noun it is the [[praeposition]] *nach*: *nach dem Kurs*. *Nachdem* starts a clause."
+      fa: "پیش از اسم *nach* می‌آید: *nach dem Kurs*. *nachdem* فقط یک جملهٔ کامل را شروع می‌کند."
       de: "Vor einem Nomen steht die Präposition *nach*: *nach dem Kurs*. Mit *nachdem* beginnt ein Nebensatz."
 
 questions:
@@ -176,8 +193,8 @@ questions:
     options: [haben, sind, hatten]
     answer: hatten
     explanation:
-      en: "Main clause in the *Präteritum* (*gingen*), so the *Plusquamperfekt*: *gegessen hatten*."
-      fa: "جملهٔ پایه در گذشتهٔ ساده است (*gingen*)، پس گذشتهٔ بعید می‌آید: *gegessen hatten*."
+      en: "The [[hauptsatz]] is in the [[praeteritum]] (*gingen*), so the [[plusquamperfekt]]: *gegessen hatten*."
+      fa: "[[hauptsatz]] در [[praeteritum]] است (*gingen*)، پس جملهٔ *nachdem* در [[plusquamperfekt]] می‌آید: *gegessen hatten*."
       de: "Der Hauptsatz steht im Präteritum (*gingen*). Darum Plusquamperfekt: *gegessen hatten*."
   - id: gap-2
     type: gap-fill
@@ -185,8 +202,8 @@ questions:
     options: [habe, hatte, bin]
     answer: habe
     explanation:
-      en: "Main clause in the *Präsens* (*gehe*), so the *Perfekt*: *gefrühstückt habe*."
-      fa: "جملهٔ پایه در زمان حال است (*gehe*)، پس گذشتهٔ نقلی می‌آید: *gefrühstückt habe*."
+      en: "The [[hauptsatz]] is in the [[praesens]] (*gehe*), so the [[perfekt]]: *gefrühstückt habe*."
+      fa: "[[hauptsatz]] در [[praesens]] است (*gehe*)، پس جملهٔ *nachdem* در [[perfekt]] می‌آید: *gefrühstückt habe*."
       de: "Der Hauptsatz steht im Präsens (*gehe*). Darum Perfekt: *gefrühstückt habe*."
   - id: gap-3
     type: gap-fill
@@ -194,8 +211,8 @@ questions:
     options: [hatte, war, ist]
     answer: war
     explanation:
-      en: "*Abfahren* takes *sein*, and the main clause is in the *Präteritum*: *abgefahren war*."
-      fa: "*abfahren* با *sein* می‌آید و جملهٔ پایه در گذشتهٔ ساده است: *abgefahren war*."
+      en: "*Abfahren* forms its [[perfekt]] with *sein*, and the [[hauptsatz]] is in the [[praeteritum]]: *abgefahren war*."
+      fa: "*abfahren* در [[perfekt]] با *sein* می‌آید و [[hauptsatz]] در [[praeteritum]] است. پس می‌شود *abgefahren war*."
       de: "*Abfahren* bildet das Perfekt mit *sein*, der Hauptsatz steht im Präteritum: *abgefahren war*."
   - id: gap-4
     type: gap-fill
@@ -203,8 +220,8 @@ questions:
     options: [Nachdem, Danach, Nach]
     answer: Nach
     explanation:
-      en: "A noun follows, *dem Kurs*, so the preposition *nach*."
-      fa: "پس از جای خالی اسم می‌آید (*dem Kurs*)، پس حرف اضافهٔ *nach*."
+      en: "A noun follows, *dem Kurs*, so the [[praeposition]] *nach*."
+      fa: "بعد از جای خالی اسم می‌آید (*dem Kurs*)، پس [[praeposition]] لازم است: *nach*."
       de: "Danach kommt ein Nomen, *dem Kurs*. Darum die Präposition *nach*."
   - id: gap-5
     type: gap-fill
@@ -212,8 +229,8 @@ questions:
     options: [Nachdem, Danach, Nach]
     answer: Danach
     explanation:
-      en: 'No clause and no noun follows; the verb *haben* comes right after the gap. So *danach*, "after that".'
-      fa: "پس از جای خالی نه جملهٔ پیرو می‌آید و نه اسم، بلکه بی‌درنگ فعل *haben*. پس *danach* یعنی «پس از آن»."
+      en: 'Neither a clause nor a noun follows: the verb *haben* comes right after the gap. So the [[adverb]] *danach*, "after that".'
+      fa: "بعد از جای خالی نه جمله می‌آید و نه اسم، بلکه بلافاصله فعل *haben*. پس *danach* می‌آید، یعنی «بعد از آن»."
       de: "Danach kommt kein Nebensatz und kein Nomen, sondern sofort das Verb *haben*. Darum *danach*."
   - id: choice-1
     type: multiple-choice
@@ -221,8 +238,8 @@ questions:
     options: [sie feierte mit Freunden., feiert sie mit Freunden., feierte sie mit Freunden.]
     answer: feierte sie mit Freunden.
     explanation:
-      en: "*Plusquamperfekt* in the *nachdem* clause goes with the *Präteritum*, and the main clause starts with its verb: *feierte sie*."
-      fa: "گذشتهٔ بعید در جملهٔ پیرو با گذشتهٔ ساده در جملهٔ پایه می‌آید و جملهٔ پایه با فعلش آغاز می‌شود: *feierte sie*."
+      en: "A [[plusquamperfekt]] in the *nachdem* clause goes with the [[praeteritum]], and the [[hauptsatz]] starts with its verb: *feierte sie*."
+      fa: "با [[plusquamperfekt]] در جملهٔ *nachdem*، [[hauptsatz]] در [[praeteritum]] می‌آید و با فعلش شروع می‌شود: *feierte sie*."
       de: "Zum Plusquamperfekt im *nachdem*-Satz passt das Präteritum. Der Hauptsatz beginnt mit dem Verb: *feierte sie*."
   - id: choice-2
     type: multiple-choice
@@ -231,7 +248,7 @@ questions:
     answer: Ich las die E-Mail.
     explanation:
       en: "What the *nachdem* clause says happened first: first the e-mail, then the call."
-      fa: "کار جملهٔ پیرو با *nachdem* اول رخ داده است: اول ایمیل، سپس تماس."
+      fa: "کار جملهٔ *nachdem* اول انجام شده است: اول ایمیل، بعد تماس."
       de: "Was im *nachdem*-Satz steht, war zuerst: erst die E-Mail, dann der Anruf."
   - id: choice-3
     type: multiple-choice
@@ -239,16 +256,16 @@ questions:
     options: [nachdem ich angekommen war., nachdem ich bin angekommen., nachdem ich angekommen bin.]
     answer: nachdem ich angekommen bin.
     explanation:
-      en: "Main clause in the *Präsens*, so the *Perfekt*, with *bin* at the very end."
-      fa: "جملهٔ پایه در زمان حال است، پس گذشتهٔ نقلی می‌آید و *bin* در آخر جمله."
+      en: "The [[hauptsatz]] is in the [[praesens]], so the [[perfekt]], with *bin* at the very end."
+      fa: "[[hauptsatz]] در [[praesens]] است، پس جملهٔ *nachdem* در [[perfekt]] می‌آید و *bin* آخر از همه."
       de: "Der Hauptsatz steht im Präsens. Darum Perfekt, und *bin* steht ganz am Ende."
   - id: true-1
     type: true-false
     prompt: Nachdem er die Tür abgeschlossen hatte, ging er zur Arbeit.
     answer: true
     explanation:
-      en: "*Plusquamperfekt* in the *nachdem* clause, *Präteritum* in the main clause. The sentence is correct."
-      fa: "گذشتهٔ بعید در جملهٔ پیرو و گذشتهٔ ساده در جملهٔ پایه. جمله درست است."
+      en: "The *nachdem* clause is in the [[plusquamperfekt]], the [[hauptsatz]] in the [[praeteritum]]. The sentence is correct."
+      fa: "جملهٔ *nachdem* در [[plusquamperfekt]] است و [[hauptsatz]] در [[praeteritum]]. جمله درست است."
       de: "Plusquamperfekt im *nachdem*-Satz, Präteritum im Hauptsatz. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -256,23 +273,23 @@ questions:
     answer: false
     explanation:
       en: "The *nachdem* clause goes one tense back: *Nachdem ich gegessen hatte, …*"
-      fa: "زمان جملهٔ پیرو با *nachdem* یک پله عقب‌تر می‌رود: *Nachdem ich gegessen hatte, …*"
+      fa: "فعل جملهٔ *nachdem* یک زمان عقب‌تر می‌آید: *Nachdem ich gegessen hatte, …*"
       de: "Der *nachdem*-Satz geht eine Zeitform zurück: *Nachdem ich gegessen hatte, …*"
   - id: true-3
     type: true-false
     prompt: Nachdem du die Prüfung bestanden hast, kannst du dich ausruhen.
     answer: true
     explanation:
-      en: "*Perfekt* in the *nachdem* clause, *Präsens* in the main clause. The sentence is correct."
-      fa: "گذشتهٔ نقلی در جملهٔ پیرو و زمان حال در جملهٔ پایه. جمله درست است."
+      en: "The *nachdem* clause is in the [[perfekt]], the [[hauptsatz]] in the [[praesens]]. The sentence is correct."
+      fa: "جملهٔ *nachdem* در [[perfekt]] است و [[hauptsatz]] در [[praesens]]. جمله درست است."
       de: "Perfekt im *nachdem*-Satz, Präsens im Hauptsatz. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Nachdem sie nach Hause gekommen hatte, kochte sie.
     answer: false
     explanation:
-      en: "*Kommen* takes *sein*: *Nachdem sie nach Hause gekommen war, …*"
-      fa: "*kommen* با *sein* می‌آید: *Nachdem sie nach Hause gekommen war, …*"
+      en: "*Kommen* forms its [[perfekt]] with *sein*: *Nachdem sie nach Hause gekommen war, …*"
+      fa: "*kommen* در [[perfekt]] با *sein* می‌آید: *Nachdem sie nach Hause gekommen war, …*"
       de: "*Kommen* bildet das Perfekt mit *sein*: *Nachdem sie nach Hause gekommen war, …*"
   - id: true-5
     type: true-false
@@ -280,79 +297,79 @@ questions:
     answer: false
     explanation:
       en: "After the *nachdem* clause the verb comes first: *…, gingen wir spazieren.*"
-      fa: "پس از جملهٔ پیرو با *nachdem* فعل اول می‌آید: *…, gingen wir spazieren.*"
+      fa: "بعد از جملهٔ *nachdem* اول فعل می‌آید: *…, gingen wir spazieren.*"
       de: "Nach dem *nachdem*-Satz kommt zuerst das Verb: *…, gingen wir spazieren.*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Nachdem wir den Film gesehen ___ (haben), gingen wir essen.
     answers: [hatten]
     explanation:
-      en: "Main clause in the *Präteritum*, so the *Plusquamperfekt*: *gesehen hatten*."
-      fa: "جملهٔ پایه در گذشتهٔ ساده است، پس گذشتهٔ بعید می‌آید: *gesehen hatten*."
+      en: "The [[hauptsatz]] is in the [[praeteritum]], so the [[plusquamperfekt]]: *gesehen hatten*."
+      fa: "[[hauptsatz]] در [[praeteritum]] است، پس [[plusquamperfekt]] می‌آید: *gesehen hatten*."
       de: "Der Hauptsatz steht im Präteritum. Darum Plusquamperfekt: *gesehen hatten*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Nachdem er in Berlin angekommen ___ (sein), rief er seine Mutter an.
     answers: [war]
     explanation:
-      en: "Main clause in the *Präteritum*, so the *Plusquamperfekt* with *sein*: *angekommen war*."
-      fa: "جملهٔ پایه در گذشتهٔ ساده است، پس گذشتهٔ بعید با *sein* می‌آید: *angekommen war*."
+      en: "The [[hauptsatz]] is in the [[praeteritum]], so the [[plusquamperfekt]], here with *sein*: *angekommen war*."
+      fa: "[[hauptsatz]] در [[praeteritum]] است، پس [[plusquamperfekt]] می‌آید، این‌جا با *sein*: *angekommen war*."
       de: "Der Hauptsatz steht im Präteritum. Darum Plusquamperfekt mit *sein*: *angekommen war*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Nachdem ich die Hausaufgaben gemacht ___ (haben), gehe ich zum Training.
     answers: [habe]
     explanation:
-      en: "Main clause in the *Präsens*, so the *Perfekt*: *gemacht habe*."
-      fa: "جملهٔ پایه در زمان حال است، پس گذشتهٔ نقلی می‌آید: *gemacht habe*."
+      en: "The [[hauptsatz]] is in the [[praesens]], so the [[perfekt]]: *gemacht habe*."
+      fa: "[[hauptsatz]] در [[praesens]] است، پس [[perfekt]] می‌آید: *gemacht habe*."
       de: "Der Hauptsatz steht im Präsens. Darum Perfekt: *gemacht habe*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Nachdem sie lange ___ (arbeiten) hatte, war sie müde.
     answers: [gearbeitet]
     explanation:
-      en: "The *Plusquamperfekt* is *hatte* + *Partizip II*: *gearbeitet hatte*."
-      fa: "گذشتهٔ بعید با *hatte* و صفت مفعولی ساخته می‌شود: *gearbeitet hatte*."
+      en: "The [[plusquamperfekt]] is *hatte* + [[partizip-2]]: *gearbeitet hatte*."
+      fa: "[[plusquamperfekt]] با *hatte* و [[partizip-2]] ساخته می‌شود: *gearbeitet hatte*."
       de: "Das Plusquamperfekt ist *hatte* + Partizip II: *gearbeitet hatte*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: ___ (nach / nachdem) der Arbeit gehe ich einkaufen.
     answers: [Nach]
     explanation:
-      en: "A noun follows, *der Arbeit*: the preposition *nach*."
-      fa: "پس از جای خالی اسم می‌آید (*der Arbeit*): حرف اضافهٔ *nach*."
+      en: "A noun follows, *der Arbeit*, so the [[praeposition]] *nach*."
+      fa: "بعد از جای خالی اسم می‌آید (*der Arbeit*)، پس [[praeposition]] لازم است: *nach*."
       de: "Danach kommt ein Nomen, *der Arbeit*: die Präposition *nach*."
   - id: error-1
     type: find-error
     prompt: Nachdem sie angekommen hatte, rief sie mich an.
     answer: hatte
     explanation:
-      en: "*Ankommen* takes *sein*: *Nachdem sie angekommen war, …*"
-      fa: "*ankommen* با *sein* می‌آید: *Nachdem sie angekommen war, …*"
+      en: "*Ankommen* forms its [[perfekt]] with *sein*: *Nachdem sie angekommen war, …*"
+      fa: "*ankommen* در [[perfekt]] با *sein* می‌آید: *Nachdem sie angekommen war, …*"
       de: "*Ankommen* bildet das Perfekt mit *sein*: *Nachdem sie angekommen war, …*"
   - id: error-2
     type: find-error
     prompt: Nachdem dem Essen gingen wir spazieren.
     answer: Nachdem
     explanation:
-      en: "A noun follows, so the preposition *nach*: *Nach dem Essen gingen wir spazieren.*"
-      fa: "پس از آن اسم می‌آید، پس حرف اضافهٔ *nach*: *Nach dem Essen gingen wir spazieren.*"
+      en: "A noun follows, so the [[praeposition]] *nach*: *Nach dem Essen gingen wir spazieren.*"
+      fa: "بعد از آن اسم می‌آید، پس [[praeposition]] لازم است: *Nach dem Essen gingen wir spazieren.*"
       de: "Danach kommt ein Nomen. Darum die Präposition *nach*: *Nach dem Essen gingen wir spazieren.*"
   - id: order-1
     type: word-order
     answers:
       - ["nachdem wir gegessen hatten,", gingen, wir, spazieren]
     explanation:
-      en: "The *nachdem* clause is position 1, so the verb *gingen* comes next, then the subject, and *spazieren* last."
-      fa: "جملهٔ پیرو با *nachdem* جایگاه اول است، پس فعل *gingen*، سپس فاعل و در آخر *spazieren* می‌آید."
+      en: "The *nachdem* clause takes position 1, so the verb *gingen* comes next, then the subject, and *spazieren* last."
+      fa: "جملهٔ *nachdem* جای اول را گرفته است، پس اول فعل *gingen* می‌آید، بعد فاعل و آخر از همه *spazieren*."
       de: "Der *nachdem*-Satz ist Position 1. Dann kommt das Verb *gingen*, danach das Subjekt, *spazieren* steht am Ende."
   - id: order-2
     type: word-order
     answers:
       - ["ich gehe ins Bett,", nachdem, ich, die Zähne, geputzt, habe]
     explanation:
-      en: "*Nachdem* starts the clause, then the subject and the object; *geputzt habe* comes last, with *habe* at the very end."
-      fa: "*nachdem* جمله را آغاز می‌کند، سپس فاعل و مفعول می‌آیند و در آخر *geputzt habe*، با *habe* در پایان."
+      en: "*Nachdem* starts the clause, then the subject and the object. *Geputzt habe* comes last, with *habe* at the very end."
+      fa: "*nachdem* جمله را شروع می‌کند، بعد فاعل و مفعول می‌آیند. آخر جمله *geputzt habe* است و *habe* آخر از همه."
       de: "*Nachdem* beginnt den Satz, dann kommen Subjekt und Objekt. Am Ende steht *geputzt habe*, *habe* ganz zuletzt."
   - id: match-1
     type: matching
@@ -361,8 +378,8 @@ questions:
       - [nachdem, ich gearbeitet habe]
       - [danach, gehe ich einkaufen]
     explanation:
-      en: "*Nach* comes before a noun, *nachdem* before a clause with the verb at the end, and *danach* stands alone, so the verb follows it."
-      fa: "*nach* پیش از اسم می‌آید، *nachdem* پیش از جمله‌ای که فعلش در پایان است، و *danach* تنها می‌آید و فعل پس از آن."
+      en: "*Nach* comes before a noun, *nachdem* before a clause with its verb at the end, and *danach* stands alone, with the verb right after it."
+      fa: "*nach* پیش از اسم می‌آید و *nachdem* پیش از جمله‌ای که فعلش آخر است. *danach* تنها می‌آید و فعل بلافاصله پشت سرش."
       de: "*Nach* steht vor einem Nomen, *nachdem* vor einem Satz mit dem Verb am Ende. *Danach* steht allein, danach kommt das Verb."
 
 review:
