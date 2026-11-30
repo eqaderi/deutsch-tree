@@ -7,15 +7,15 @@ import { type ContentCheck, type ContentProblem, GLOSSARY_FILE, problemIn, type 
  * (content/README.md, "A published grammar node"), so that a page never shows
  * a wall of text.
  *
- * A **warning** for now: the real content is rewritten chapter by chapter,
- * and the chapters not yet rewritten give it. Once every chapter is done, it
- * becomes an error by changing `SEVERITY` below.
+ * An **error**: every chapter is rewritten in the short style, so a wall of
+ * text cannot come back. It was a warning while the chapters were rewritten
+ * one by one; `SEVERITY` below is the one switch.
  *
  * It looks at the texts that explain (explaining-texts.ts) and the
  * explanation of each glossary term, in English and Persian. The simple German is left as
  * it is until it gets its own pass.
  */
-const SEVERITY: Severity = 'warning'
+const SEVERITY: Severity = 'error'
 
 /** The most sentences in one paragraph or point. */
 const MOST_SENTENCES = 3

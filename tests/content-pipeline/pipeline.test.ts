@@ -85,3 +85,29 @@ test('the printed report names the node of every error and, inside a question, t
     'Content has 2 errors. Nothing was compiled.',
   ])
 })
+
+test('the printed report lists the warnings apart from the errors, with a count of each', () => {
+  // No check warns at the moment, so the report is made by hand.
+  const warning = {
+    severity: 'warning' as const,
+    file: PUBLISHED,
+    node: 'grammar-001',
+    where: 'explanations.en.rule',
+    message: 'something to fix later',
+  }
+  const error = { file: COMING_SOON, node: 'grammar-002', where: 'prerequisites[0]', message: 'something wrong' }
+  const counts = { nodes: { total: 15, published: 11, comingSoon: 4 }, questions: 143 }
+
+  const printedWarning = `WARNING node grammar-001 (${PUBLISHED} at explanations.en.rule): something to fix later`
+  expect(formatReport({ ok: true, errors: [], warnings: [warning], ...counts }).split('\n')).toEqual([
+    printedWarning,
+    'Content has 1 warning. They fail nothing.',
+    'Content OK. Nodes: 15 (11 published, 4 coming soon). Questions: 143.',
+  ])
+  expect(formatReport({ ok: false, errors: [error], warnings: [warning], ...counts }).split('\n')).toEqual([
+    `ERROR node grammar-002 (${COMING_SOON} at prerequisites[0]): something wrong`,
+    printedWarning,
+    'Content has 1 warning. They fail nothing.',
+    'Content has 1 error. Nothing was compiled.',
+  ])
+})
