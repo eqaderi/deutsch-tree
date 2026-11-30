@@ -16,30 +16,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      The *Plusquamperfekt* tells what had already happened before another
-      moment in the past. It is the *Präteritum* of *haben* or *sein* with
-      the *Partizip II* at the end: *ich hatte gegessen*, *wir waren
-      gegangen*. A verb that takes *haben* in the *Perfekt* takes *hatte*
-      here, and one that takes *sein* takes *war*: *ich habe gegessen*, so
-      *ich hatte gegessen*; *ich bin gegangen*, so *ich war gegangen*. The
-      later action is usually in the *Präteritum* or the *Perfekt*: *Als ich
-      ankam, war der Zug schon abgefahren.* You meet it most often after
-      *nachdem*: *Nachdem wir gegessen hatten, gingen wir nach Hause.* In a
-      subordinate clause the form of *hatte* or *war* goes to the very end.
+    rule: |
+      For something that happened before another moment in the past, English says "I had eaten". The [[plusquamperfekt]] does the same: *Ich hatte gegessen.* It is built like the English too, from a past form of *haben* or *sein* and the [[partizip-2]].
+    points:
+      - |
+        Put the [[praeteritum]] of *haben* or *sein* in [[position-2]], in the form for the subject: *ich hatte*, *wir waren*. The [[partizip-2]] goes to the end: *Sie hatte den Film schon zweimal gesehen.*
+      - |
+        A verb that takes *haben* in the [[perfekt]] takes *hatte* here, and one that takes *sein* takes *war*: *ich habe gegessen* becomes *ich hatte gegessen*, and *ich bin gegangen* becomes *ich war gegangen*. English always says "had"; German keeps the choice it makes in the [[perfekt]].
+      - |
+        What happened later is usually in the [[praeteritum]] or the [[perfekt]]: *Als ich am Bahnhof ankam, war der Zug schon abgefahren.* You meet the [[plusquamperfekt]] most often after *nachdem* (after).
+      - |
+        The clause with *nachdem* is a [[nebensatz]], so *hatte* or *war* goes to its very end: *Nachdem wir gegessen hatten, gingen wir nach Hause.*
   fa:
-    rule: >
-      گذشتهٔ بعید (*Plusquamperfekt*) کاری را نشان می‌دهد که پیش از لحظه‌ای
-      دیگر در گذشته انجام شده بود. این زمان از گذشتهٔ ساده (*Präteritum*)
-      *haben* یا *sein* و صفت مفعولی (*Partizip II*) در پایان جمله ساخته
-      می‌شود: *ich hatte gegessen*، *wir waren gegangen*. فعلی که در گذشتهٔ
-      نقلی (*Perfekt*) با *haben* می‌آید، در این زمان با *hatte* می‌آید و فعلی
-      که با *sein* می‌آید، با *war*: *ich habe gegessen*، پس *ich hatte
-      gegessen*؛ *ich bin gegangen*، پس *ich war gegangen*. کار بعدی معمولاً
-      در گذشتهٔ ساده یا گذشتهٔ نقلی است: *Als ich ankam, war der Zug schon
-      abgefahren.* این زمان را بیش از همه پس از *nachdem* می‌بینید: *Nachdem
-      wir gegessen hatten, gingen wir nach Hause.* در جملهٔ پیرو، *hatte* یا
-      *war* به پایان جمله می‌رود.
+    rule: |
+      در فارسی برای کاری که پیش از یک کار دیگر در گذشته تمام شده بود، می‌گوییم «غذا خورده بودم». [[plusquamperfekt]] همین کار را می‌کند: *Ich hatte gegessen.* ساختش هم شبیه فارسی است: *gegessen* مثل «خورده» است و *hatte* مثل «بودم».
+    points:
+      - |
+        شکل [[praeteritum]] فعل *haben* یا *sein* با فاعل جور می‌شود و در [[position-2]] می‌آید: *ich hatte*، *wir waren*. [[partizip-2]] به آخر جمله می‌رود: *Sie hatte den Film schon zweimal gesehen.* (او فیلم را قبلاً دو بار دیده بود)
+      - |
+        فعلی که در [[perfekt]] با *haben* می‌آید، این‌جا با *hatte* می‌آید، و فعلی که با *sein* می‌آید، با *war*. مثلاً *ich habe gegessen* می‌شود *ich hatte gegessen* و *ich bin gegangen* می‌شود *ich war gegangen*. در فارسی همیشه «بودم» می‌آید، ولی در زبان آلمانی باید یکی از این دو را انتخاب کنید.
+      - |
+        کاری که بعد اتفاق افتاد معمولاً در [[praeteritum]] یا [[perfekt]] است: *Als ich am Bahnhof ankam, war der Zug schon abgefahren.* (وقتی به ایستگاه رسیدم، قطار رفته بود). [[plusquamperfekt]] بیشتر از همه بعد از *nachdem* (بعد از این‌که) می‌آید.
+      - |
+        جملهٔ *nachdem* یک [[nebensatz]] است، پس *hatte* یا *war* به آخر آن می‌رود: *Nachdem wir gegessen hatten, gingen wir nach Hause.*
   de:
     rule: >
       Das Plusquamperfekt sagt, was vor einem anderen Moment in der
@@ -53,6 +52,26 @@ explanations:
       Plusquamperfekt nach *nachdem*: *Nachdem wir gegessen hatten, gingen
       wir nach Hause.* Im Nebensatz steht *hatte* oder *war* ganz am Ende.
 
+patterns:
+  - slots:
+      - de: Ich
+        role: subject
+      - de: hatte
+        role: verb
+      - de: meinen Schlüssel
+        role: object
+      - de: vergessen
+        role: verb-end
+  - slots:
+      - de: nachdem
+        role: other
+      - de: wir
+        role: subject
+      - de: gegessen
+        role: verb-end
+      - de: hatten
+        role: verb-end
+
 # Two time lines, one for each sentence of the caption. The earlier action
 # (Plusquamperfekt) and the later one (Präteritum) both lie before now.
 diagrams:
@@ -64,9 +83,10 @@ diagrams:
         *Präteritum* the later one. Both lie before now.
       fa: >
         *Nachdem wir gegessen hatten, gingen wir nach Hause.* و *Als ich
-        ankam, war der Zug schon abgefahren.* روی خط زمان، گذشتهٔ بعید
-        (*Plusquamperfekt*) کار زودتر از دو کار گذشته است و گذشتهٔ ساده
-        (*Präteritum*) کار بعدی. هر دو پیش از اکنون‌اند.
+        ankam, war der Zug schon abgefahren.* روی خط زمان،
+        *Plusquamperfekt* (گذشتهٔ بعید) کاری است که اول اتفاق افتاد و
+        *Präteritum* (گذشتهٔ ساده) کاری که بعد اتفاق افتاد. هر دو پیش از
+        حالا هستند.
       de: >
         *Nachdem wir gegessen hatten, gingen wir nach Hause.* und *Als ich
         ankam, war der Zug schon abgefahren.* Auf der Zeitlinie ist das
@@ -74,8 +94,8 @@ diagrams:
         spätere. Beide sind vor jetzt.
     labels:
       first: { en: first, fa: اول, de: zuerst }
-      then: { en: then, fa: سپس, de: danach }
-      now: { en: now, fa: اکنون, de: jetzt }
+      then: { en: then, fa: بعد, de: danach }
+      now: { en: now, fa: حالا, de: jetzt }
     svg: |
       <svg viewBox="0 0 320 236">
         <!-- Nachdem wir gegessen hatten, gingen wir nach Hause. -->
@@ -154,26 +174,26 @@ mistakes:
   - wrong: Als ich ankam, hatte der Zug schon abgefahren.
     right: Als ich ankam, war der Zug schon abgefahren.
     why:
-      en: "*Abfahren* takes *sein* in the *Perfekt* (*ist abgefahren*), so *war* in the *Plusquamperfekt*."
-      fa: "*abfahren* در گذشتهٔ نقلی با *sein* می‌آید (*ist abgefahren*)، پس در گذشتهٔ بعید با *war*."
+      en: "*Abfahren* takes *sein* in the [[perfekt]] (*ist abgefahren*), so it takes *war* in the [[plusquamperfekt]]: *Als ich ankam, war der Zug schon abgefahren.*"
+      fa: "*abfahren* در [[perfekt]] با *sein* می‌آید (*ist abgefahren*)، پس در [[plusquamperfekt]] با *war* می‌آید: *Als ich ankam, war der Zug schon abgefahren.*"
       de: "*Abfahren* hat im Perfekt *sein* (*ist abgefahren*). Darum im Plusquamperfekt *war*."
   - wrong: Nachdem sie hatte gefrühstückt, ging sie zur Arbeit.
     right: Nachdem sie gefrühstückt hatte, ging sie zur Arbeit.
     why:
-      en: "After *nachdem* the clause is a subordinate clause, so *hatte* goes to the very end."
-      fa: "جمله‌ای که با *nachdem* آغاز می‌شود جملهٔ پیرو است، پس *hatte* به پایان آن می‌رود."
+      en: "The clause with *nachdem* is a [[nebensatz]], so *hatte* goes to its very end: *Nachdem sie gefrühstückt hatte, ging sie zur Arbeit.*"
+      fa: "جملهٔ *nachdem* یک [[nebensatz]] است، پس *hatte* به آخر آن می‌رود: *Nachdem sie gefrühstückt hatte, ging sie zur Arbeit.*"
       de: "Nach *nachdem* kommt ein Nebensatz. Darum steht *hatte* ganz am Ende."
   - wrong: Nachdem wir gegessen haben, gingen wir nach Hause.
     right: Nachdem wir gegessen hatten, gingen wir nach Hause.
     why:
-      en: "The later action is in the *Präteritum* (*gingen*), so the earlier one after *nachdem* takes the *Plusquamperfekt*: *hatten*."
-      fa: "کار بعدی در گذشتهٔ ساده است (*gingen*)، پس کار زودتر پس از *nachdem* در گذشتهٔ بعید می‌آید: *hatten*."
+      en: "First we ate, then we went home, and *gingen* is in the [[praeteritum]]. So the earlier action takes the [[plusquamperfekt]]: *Nachdem wir gegessen hatten, gingen wir nach Hause.*"
+      fa: "اول غذا خوردیم و بعد به خانه رفتیم، و *gingen* در [[praeteritum]] است. پس کار اول در [[plusquamperfekt]] می‌آید: *Nachdem wir gegessen hatten, gingen wir nach Hause.*"
       de: "Die spätere Handlung steht im Präteritum (*gingen*). Darum steht die frühere nach *nachdem* im Plusquamperfekt: *hatten*."
   - wrong: Ich war meinen Schlüssel vergessen.
     right: Ich hatte meinen Schlüssel vergessen.
     why:
-      en: "*Vergessen* takes *haben* in the *Perfekt* (*habe vergessen*), so *hatte* in the *Plusquamperfekt*."
-      fa: "*vergessen* در گذشتهٔ نقلی با *haben* می‌آید (*habe vergessen*)، پس در گذشتهٔ بعید با *hatte*."
+      en: "*Vergessen* takes *haben* in the [[perfekt]] (*habe vergessen*), so it takes *hatte* in the [[plusquamperfekt]]: *Ich hatte meinen Schlüssel vergessen.*"
+      fa: "*vergessen* در [[perfekt]] با *haben* می‌آید (*habe vergessen*)، پس در [[plusquamperfekt]] با *hatte* می‌آید: *Ich hatte meinen Schlüssel vergessen.*"
       de: "*Vergessen* hat im Perfekt *haben* (*habe vergessen*). Darum im Plusquamperfekt *hatte*."
 
 attemptSize: 12
@@ -185,8 +205,8 @@ questions:
     options: [haben, waren, hatten]
     answer: hatten
     explanation:
-      en: "*Essen* takes *haben*, and before the *Präteritum* *gingen* the *Plusquamperfekt* is needed: *hatten*."
-      fa: "*essen* با *haben* می‌آید و پیش از گذشتهٔ سادهٔ *gingen* گذشتهٔ بعید لازم است: *hatten*."
+      en: "First we ate, then we went for a walk, and *gingen* is in the [[praeteritum]]. *Essen* takes *haben*, so in the [[plusquamperfekt]] it takes *hatten*."
+      fa: "اول غذا خوردیم و بعد به پیاده‌روی رفتیم، و *gingen* در [[praeteritum]] است. *essen* با *haben* می‌آید، پس در [[plusquamperfekt]] با *hatten* می‌آید."
       de: "*Essen* hat *haben*, und vor dem Präteritum *gingen* braucht man das Plusquamperfekt: *hatten*."
   - id: gap-2
     type: gap-fill
@@ -194,8 +214,8 @@ questions:
     options: [war, hatte, ist]
     answer: war
     explanation:
-      en: "*Abfahren* takes *sein*, and the train left before I arrived: *war abgefahren*."
-      fa: "*abfahren* با *sein* می‌آید و قطار پیش از رسیدن من رفته بود: *war abgefahren*."
+      en: "The train left before I arrived, and *abfahren* takes *sein*: *war abgefahren*."
+      fa: "قطار پیش از رسیدن من رفته بود، و *abfahren* با *sein* می‌آید: *war abgefahren*."
       de: "*Abfahren* hat *sein*, und der Zug fuhr vor meiner Ankunft: *war abgefahren*."
   - id: gap-3
     type: gap-fill
@@ -203,8 +223,8 @@ questions:
     options: [wurde, hatte, war]
     answer: hatte
     explanation:
-      en: "*Schlafen* takes *haben*: *hatte geschlafen*. The sleepless night came before she was tired."
-      fa: "*schlafen* با *haben* می‌آید: *hatte geschlafen*. بی‌خوابی شب پیش از خستگی او بود."
+      en: "The night without sleep came before she was tired. *Schlafen* takes *haben*: *hatte geschlafen*."
+      fa: "او تمام شب را نخوابیده بود و برای همین خسته بود. *schlafen* با *haben* می‌آید: *hatte geschlafen*."
       de: "*Schlafen* hat *haben*: *hatte geschlafen*. Die Nacht ohne Schlaf war vor der Müdigkeit."
   - id: gap-4
     type: gap-fill
@@ -212,8 +232,8 @@ questions:
     options: [hattet, wurdet, wart]
     answer: wart
     explanation:
-      en: "*Gehen* takes *sein*, and with *ihr* its *Präteritum* is *wart*."
-      fa: "*gehen* با *sein* می‌آید و گذشتهٔ سادهٔ آن با *ihr* *wart* است."
+      en: "*Gehen* takes *sein*. With *ihr* the [[praeteritum]] of *sein* is *wart*."
+      fa: "*gehen* با *sein* می‌آید. با *ihr* (شما، چند نفر) شکل [[praeteritum]] فعل *sein* می‌شود *wart*."
       de: "*Gehen* hat *sein*. Bei *ihr* ist das Präteritum *wart*."
   - id: gap-5
     type: gap-fill
@@ -221,8 +241,8 @@ questions:
     options: [war, hatte, ist]
     answer: hatte
     explanation:
-      en: "*Wohnen* takes *haben*: *hatte gewohnt*, before the move."
-      fa: "*wohnen* با *haben* می‌آید: *hatte gewohnt*، پیش از اسباب‌کشی."
+      en: "First he lived in Hamburg, then he moved. *Wohnen* takes *haben*: *hatte gewohnt*."
+      fa: "اول در هامبورگ زندگی می‌کرد و بعد اسباب‌کشی کرد. *wohnen* با *haben* می‌آید: *hatte gewohnt*."
       de: "*Wohnen* hat *haben*: *hatte gewohnt*, vor dem Umzug."
   - id: choice-1
     type: multiple-choice
@@ -230,8 +250,8 @@ questions:
     options: [Wir kamen ins Kino., Der Film fing an., Beides passierte gleichzeitig.]
     answer: Der Film fing an.
     explanation:
-      en: "*Hatte angefangen* is the *Plusquamperfekt*: the film started first, then we came."
-      fa: "*hatte angefangen* گذشتهٔ بعید است: اول فیلم شروع شد، سپس ما رسیدیم."
+      en: "*Hatte angefangen* is the [[plusquamperfekt]], so it happened first: the film started, then we came."
+      fa: "*hatte angefangen* شکل [[plusquamperfekt]] است، پس اول اتفاق افتاده است: اول فیلم شروع شد و بعد ما رسیدیم."
       de: "*Hatte angefangen* ist Plusquamperfekt: Zuerst fing der Film an, dann kamen wir."
   - id: choice-2
     type: multiple-choice
@@ -239,8 +259,8 @@ questions:
     options: [bestehen, bestanden, bestand]
     answer: bestanden
     explanation:
-      en: "After *hatte* comes the *Partizip II*: *bestanden*."
-      fa: "پس از *hatte* صفت مفعولی می‌آید: *bestanden*."
+      en: "*Hatte* goes with the [[partizip-2]]: *bestehen* gives *bestanden*."
+      fa: "با *hatte*، [[partizip-2]] می‌آید: *bestehen* می‌شود *bestanden*."
       de: "Mit *hatte* steht das Partizip II: *bestanden*."
   - id: choice-3
     type: multiple-choice
@@ -248,8 +268,8 @@ questions:
     options: [hatte vergessen, vergessen war, vergessen hatte]
     answer: vergessen hatte
     explanation:
-      en: "*Weil* starts a subordinate clause, so *hatte* goes to the end; *vergessen* takes *haben*."
-      fa: "*weil* جملهٔ پیرو می‌سازد، پس *hatte* به پایان می‌رود؛ *vergessen* با *haben* می‌آید."
+      en: "The clause with *weil* is a [[nebensatz]], so *hatte* goes to the end. *Vergessen* takes *haben*: *vergessen hatte*."
+      fa: "جملهٔ *weil* یک [[nebensatz]] است، پس *hatte* به آخر می‌رود. *vergessen* با *haben* می‌آید: *vergessen hatte*."
       de: "Nach *weil* kommt ein Nebensatz, *hatte* steht am Ende. *Vergessen* hat *haben*."
   - id: choice-4
     type: multiple-choice
@@ -257,136 +277,136 @@ questions:
     options: [Das Telefon klingelte., Wir standen auf., Wir schliefen ein.]
     answer: Wir schliefen ein.
     explanation:
-      en: "*Waren eingeschlafen* is the *Plusquamperfekt*: we fell asleep first, then the phone rang."
-      fa: "*waren eingeschlafen* گذشتهٔ بعید است: اول خوابمان برد، سپس تلفن زنگ زد."
+      en: "*Waren eingeschlafen* is the [[plusquamperfekt]], so it happened first: we fell asleep, then the phone rang."
+      fa: "*waren eingeschlafen* شکل [[plusquamperfekt]] است، پس اول اتفاق افتاده است: اول خوابمان برد و بعد تلفن زنگ زد."
       de: "*Waren eingeschlafen* ist Plusquamperfekt: Zuerst schliefen wir ein, dann klingelte das Telefon."
   - id: true-1
     type: true-false
     prompt: Er war noch nie in Wien gewesen.
     answer: true
     explanation:
-      en: "*Sein* takes *sein* in the *Perfekt* too: *war gewesen*. The sentence is correct."
-      fa: "*sein* در گذشتهٔ نقلی نیز با *sein* می‌آید: *war gewesen*. جمله درست است."
+      en: "*Sein* takes *sein* in the [[perfekt]] too (*ist gewesen*), so here it is *war gewesen*. The sentence is correct."
+      fa: "*sein* در [[perfekt]] با خود *sein* می‌آید (*ist gewesen*)، پس این‌جا *war gewesen* است. جمله درست است."
       de: "*Sein* hat im Perfekt auch *sein*: *war gewesen*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Nachdem sie gefrühstückt hatte, ging sie zur Arbeit.
     answer: true
     explanation:
-      en: "*Hatte* stands at the end of the clause with *nachdem*. The sentence is correct."
-      fa: "*hatte* در پایان جملهٔ پیرو با *nachdem* آمده است. جمله درست است."
+      en: "The clause with *nachdem* is a [[nebensatz]], and *hatte* stands at its end. The sentence is correct."
+      fa: "جملهٔ *nachdem* یک [[nebensatz]] است و *hatte* آخر آن آمده است. جمله درست است."
       de: "*Hatte* steht am Ende vom Nebensatz mit *nachdem*. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Als ich ankam, hatte der Bus schon abgefahren.
     answer: false
     explanation:
-      en: "*Abfahren* takes *sein*: *Als ich ankam, war der Bus schon abgefahren.*"
-      fa: "*abfahren* با *sein* می‌آید: *Als ich ankam, war der Bus schon abgefahren.*"
+      en: "*Abfahren* takes *sein* in the [[perfekt]], so *war* here: *Als ich ankam, war der Bus schon abgefahren.*"
+      fa: "*abfahren* در [[perfekt]] با *sein* می‌آید، پس این‌جا *war* لازم است: *Als ich ankam, war der Bus schon abgefahren.*"
       de: "*Abfahren* hat *sein*: *Als ich ankam, war der Bus schon abgefahren.*"
   - id: true-4
     type: true-false
     prompt: Nachdem er hatte geduscht, zog er sich an.
     answer: false
     explanation:
-      en: "In the clause with *nachdem*, *hatte* goes to the end: *Nachdem er geduscht hatte, zog er sich an.*"
-      fa: "در جملهٔ پیرو با *nachdem*، *hatte* به پایان می‌رود: *Nachdem er geduscht hatte, zog er sich an.*"
+      en: "The clause with *nachdem* is a [[nebensatz]], so *hatte* goes to the end: *Nachdem er geduscht hatte, zog er sich an.*"
+      fa: "جملهٔ *nachdem* یک [[nebensatz]] است، پس *hatte* به آخر آن می‌رود: *Nachdem er geduscht hatte, zog er sich an.*"
       de: "Im Nebensatz mit *nachdem* steht *hatte* am Ende: *Nachdem er geduscht hatte, zog er sich an.*"
   - id: true-5
     type: true-false
     prompt: In der Nacht hatte es geschneit.
     answer: true
     explanation:
-      en: "*Schneien* takes *haben*: *hatte geschneit*. The sentence is correct."
-      fa: "*schneien* با *haben* می‌آید: *hatte geschneit*. جمله درست است."
+      en: "*Schneien* (to snow) takes *haben*: *hatte geschneit*. The sentence is correct."
+      fa: "*schneien* (برف باریدن) با *haben* می‌آید: *hatte geschneit*. جمله درست است."
       de: "*Schneien* hat *haben*: *hatte geschneit*. Der Satz ist richtig."
   - id: error-1
     type: find-error
     prompt: Nachdem wir gegessen hattet, gingen wir nach Hause.
     answer: hattet
     explanation:
-      en: "*Hattet* goes with *ihr*; with *wir* it is *hatten*: *Nachdem wir gegessen hatten, gingen wir nach Hause.*"
-      fa: "*hattet* با *ihr* می‌آید؛ با *wir* *hatten* است: *Nachdem wir gegessen hatten, gingen wir nach Hause.*"
+      en: "*Hattet* goes with *ihr*. With *wir* the form is *hatten*: *Nachdem wir gegessen hatten, gingen wir nach Hause.*"
+      fa: "شکل *hattet* مال *ihr* است. با *wir* شکل درست *hatten* است و جمله این می‌شود: *Nachdem wir gegessen hatten, gingen wir nach Hause.*"
       de: "*Hattet* sagt man bei *ihr*, bei *wir* heißt es *hatten*: *Nachdem wir gegessen hatten, gingen wir nach Hause.*"
   - id: error-2
     type: find-error
     prompt: Nachdem die Kinder ins Bett gegangen war, sahen wir einen Film.
     answer: war
     explanation:
-      en: "*Die Kinder* is *sie* (plural): *Nachdem die Kinder ins Bett gegangen waren, sahen wir einen Film.*"
-      fa: "*die Kinder* سوم‌شخص جمع است (*sie*): *Nachdem die Kinder ins Bett gegangen waren, sahen wir einen Film.*"
+      en: "*Die Kinder* (the children) is like *sie* (they), so the verb is *waren*: *Nachdem die Kinder ins Bett gegangen waren, sahen wir einen Film.*"
+      fa: "*die Kinder* (بچه‌ها) مثل *sie* (آن‌ها) است، پس فعل *waren* است: *Nachdem die Kinder ins Bett gegangen waren, sahen wir einen Film.*"
       de: "*Die Kinder* ist *sie* (Plural): *Nachdem die Kinder ins Bett gegangen waren, sahen wir einen Film.*"
   - id: error-3
     type: find-error
     prompt: Nachdem er die E-Mail geschreibt hatte, ging er nach Hause.
     answer: geschreibt
     explanation:
-      en: "*Schreiben* is irregular: *Nachdem er die E-Mail geschrieben hatte, ging er nach Hause.*"
-      fa: "*schreiben* بی‌قاعده است: *Nachdem er die E-Mail geschrieben hatte, ging er nach Hause.*"
+      en: "*Schreiben* is an [[unregelmaessig]] verb, and its [[partizip-2]] is *geschrieben*: *Nachdem er die E-Mail geschrieben hatte, ging er nach Hause.*"
+      fa: "*schreiben* یک فعل [[unregelmaessig]] است و [[partizip-2]] آن *geschrieben* است: *Nachdem er die E-Mail geschrieben hatte, ging er nach Hause.*"
       de: "*Schreiben* ist unregelmäßig: *Nachdem er die E-Mail geschrieben hatte, ging er nach Hause.*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Nachdem ich die E-Mail ___ (schreiben) hatte, machte ich den Computer aus.
     answers: [geschrieben]
     explanation:
-      en: "After *hatte* comes the *Partizip II*: *schreiben*, *geschrieben*."
-      fa: "پس از *hatte* صفت مفعولی می‌آید: *schreiben*، *geschrieben*."
+      en: "*Hatte* goes with the [[partizip-2]]: *schreiben* gives *geschrieben*."
+      fa: "با *hatte*، [[partizip-2]] می‌آید: *schreiben* می‌شود *geschrieben*."
       de: "Mit *hatte* steht das Partizip II: *schreiben*, *geschrieben*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Nachdem wir lange gewartet ___ (haben), kam endlich der Bus.
     answers: [hatten]
     explanation:
-      en: "Before the *Präteritum* *kam* the *Plusquamperfekt*: *hatten*, at the end of the clause with *nachdem*."
-      fa: "پیش از گذشتهٔ سادهٔ *kam* گذشتهٔ بعید می‌آید: *hatten*، در پایان جملهٔ پیرو با *nachdem*."
+      en: "First we waited, then the bus came, and *kam* is in the [[praeteritum]]. So the waiting takes the [[plusquamperfekt]], with *hatten* at the end of the clause with *nachdem*."
+      fa: "اول منتظر ماندیم و بعد اتوبوس آمد، و *kam* در [[praeteritum]] است. پس این‌جا [[plusquamperfekt]] لازم است و *hatten* آخر جملهٔ *nachdem* می‌آید."
       de: "Vor dem Präteritum *kam* steht das Plusquamperfekt: *hatten*, am Ende vom Nebensatz mit *nachdem*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Nachdem er nach Hause ___ (kommen) war, aß er etwas.
     answers: [gekommen]
     explanation:
-      en: "After *war* comes the *Partizip II*: *kommen*, *gekommen*."
-      fa: "پس از *war* صفت مفعولی می‌آید: *kommen*، *gekommen*."
+      en: "*War* goes with the [[partizip-2]]: *kommen* gives *gekommen*."
+      fa: "با *war*، [[partizip-2]] می‌آید: *kommen* می‌شود *gekommen*."
       de: "Mit *war* steht das Partizip II: *kommen*, *gekommen*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Nachdem die Gäste gegangen ___ (sein), räumten wir die Küche auf.
     answers: [waren]
     explanation:
-      en: "*Gehen* takes *sein*; with *die Gäste* (*sie*, plural) it is *waren*."
-      fa: "*gehen* با *sein* می‌آید؛ با *die Gäste* (سوم‌شخص جمع) *waren* است."
+      en: "*Gehen* takes *sein*. *Die Gäste* (the guests) is like *sie* (they), so the form is *waren*."
+      fa: "*gehen* با *sein* می‌آید. *die Gäste* (مهمان‌ها) مثل *sie* (آن‌ها) است، پس شکل درست *waren* است."
       de: "*Gehen* hat *sein*. Bei *die Gäste* (*sie*, Plural) heißt es *waren*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Als ich anrief, ___ (sein) meine Schwester schon weggefahren.
     answers: [war]
     explanation:
-      en: "My sister left before I called: *war weggefahren*."
-      fa: "خواهرم پیش از تماس من رفته بود: *war weggefahren*."
+      en: "My sister left before I called, and *wegfahren* takes *sein*: *war weggefahren*."
+      fa: "خواهرم پیش از تماس من رفته بود، و *wegfahren* با *sein* می‌آید: *war weggefahren*."
       de: "Meine Schwester fuhr vor meinem Anruf weg: *war weggefahren*."
   - id: typed-1
     type: typed-answer
     prompt: "Plusquamperfekt: ich gehe"
     answers: [ich war gegangen]
     explanation:
-      en: "*Gehen* takes *sein*: *ich war gegangen*."
-      fa: "*gehen* با *sein* می‌آید: *ich war gegangen*."
+      en: "*Gehen* takes *sein* in the [[perfekt]], so *war*: *ich war gegangen*."
+      fa: "*gehen* در [[perfekt]] با *sein* می‌آید، پس این‌جا *war*: *ich war gegangen*."
       de: "*Gehen* hat *sein*: *ich war gegangen*."
   - id: typed-2
     type: typed-answer
     prompt: "Plusquamperfekt: er isst"
     answers: [er hatte gegessen]
     explanation:
-      en: "*Essen* takes *haben*: *er hatte gegessen*."
-      fa: "*essen* با *haben* می‌آید: *er hatte gegessen*."
+      en: "*Essen* takes *haben* in the [[perfekt]], so *hatte*: *er hatte gegessen*."
+      fa: "*essen* در [[perfekt]] با *haben* می‌آید، پس این‌جا *hatte*: *er hatte gegessen*."
       de: "*Essen* hat *haben*: *er hatte gegessen*."
   - id: typed-3
     type: typed-answer
     prompt: "Plusquamperfekt: wir fahren ab"
     answers: [wir waren abgefahren]
     explanation:
-      en: "*Abfahren* takes *sein*: *wir waren abgefahren*."
-      fa: "*abfahren* با *sein* می‌آید: *wir waren abgefahren*."
+      en: "*Abfahren* takes *sein* in the [[perfekt]], so *waren* with *wir*: *wir waren abgefahren*."
+      fa: "*abfahren* در [[perfekt]] با *sein* می‌آید، پس با *wir* می‌شود *waren*: *wir waren abgefahren*."
       de: "*Abfahren* hat *sein*: *wir waren abgefahren*."
   - id: order-1
     type: word-order
@@ -394,8 +414,8 @@ questions:
       - [wohin, war, er, gefahren]
     end: "?"
     explanation:
-      en: "The question word comes first, *war* second and the *Partizip II* at the end."
-      fa: "واژهٔ پرسشی در آغاز، *war* در جایگاه دوم و صفت مفعولی در پایان جمله می‌آید."
+      en: "*Wohin* (where to) is a [[fragewort]] and comes first. *War* stands in [[position-2]] and the [[partizip-2]] at the end."
+      fa: "اول *wohin* (به کجا) می‌آید، که یک [[fragewort]] است. *war* در [[position-2]] است و [[partizip-2]] آخر جمله."
       de: "Das Fragewort steht am Anfang, *war* auf Position 2, das Partizip II am Ende."
   - id: order-2
     type: word-order
@@ -403,8 +423,8 @@ questions:
       - [warum, hattest, du, nichts, gesagt]
     end: "?"
     explanation:
-      en: "The question word comes first, *hattest* second and the *Partizip II* at the end."
-      fa: "واژهٔ پرسشی در آغاز، *hattest* در جایگاه دوم و صفت مفعولی در پایان جمله می‌آید."
+      en: "*Warum* (why) is a [[fragewort]] and comes first. *Hattest* stands in [[position-2]] and the [[partizip-2]] at the end."
+      fa: "اول *warum* (چرا) می‌آید، که یک [[fragewort]] است. *hattest* در [[position-2]] است و [[partizip-2]] آخر جمله."
       de: "Das Fragewort steht am Anfang, *hattest* auf Position 2, das Partizip II am Ende."
   - id: match-1
     type: matching
@@ -414,8 +434,8 @@ questions:
       - [ich bleibe, ich war geblieben]
       - [ich schlafe, ich hatte geschlafen]
     explanation:
-      en: "*Gehen* and *bleiben* take *sein* (*war*); *essen* and *schlafen* take *haben* (*hatte*)."
-      fa: "*gehen* و *bleiben* با *sein* می‌آیند (*war*)؛ *essen* و *schlafen* با *haben* (*hatte*)."
+      en: "*Gehen* and *bleiben* take *sein* in the [[perfekt]], so *war*. *Essen* and *schlafen* take *haben*, so *hatte*."
+      fa: "*gehen* و *bleiben* در [[perfekt]] با *sein* می‌آیند، پس *war* می‌گیرند. *essen* و *schlafen* با *haben* می‌آیند، پس *hatte* می‌گیرند."
       de: "*Gehen* und *bleiben* haben *sein* (*war*); *essen* und *schlafen* haben *haben* (*hatte*)."
 
 review:
