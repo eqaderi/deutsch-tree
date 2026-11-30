@@ -74,20 +74,20 @@ diagrams:
     svg: |
       <svg viewBox="0 0 320 180">
         <!-- Da ist ein Hund. -->
-        <rect class="surface" x="2" y="28" width="96" height="36"/>
-        <rect class="shade" x="102" y="28" width="120" height="36"/>
-        <text class="label" x="50" y="52" text-anchor="middle">Da ist</text>
-        <text class="label" x="162" y="52" text-anchor="middle">ein Hund.</text>
-        <text class="note" x="162" y="18" text-anchor="middle">{{new}}</text>
+        <rect class="surface" x="42" y="28" width="96" height="36"/>
+        <rect class="shade" x="142" y="28" width="120" height="36"/>
+        <text class="label" x="90" y="52" text-anchor="middle">Da ist</text>
+        <text class="label" x="202" y="52" text-anchor="middle">ein Hund.</text>
+        <text class="note" x="202" y="18" text-anchor="middle">{{new}}</text>
         <!-- the arrow: der Hund points back to ein Hund -->
-        <polyline class="line" points="62,108 62,88 162,88 162,78"/>
-        <polygon class="line" points="156,78 168,78 162,68"/>
+        <polyline class="line" points="102,108 102,88 202,88 202,78"/>
+        <polygon class="line" points="196,78 208,78 202,68"/>
         <!-- Der Hund ist groß. -->
-        <rect class="shade" x="2" y="110" width="120" height="36"/>
-        <rect class="surface" x="126" y="110" width="108" height="36"/>
-        <text class="label" x="62" y="134" text-anchor="middle">Der Hund</text>
-        <text class="label" x="180" y="134" text-anchor="middle">ist groß.</text>
-        <text class="note" x="62" y="166" text-anchor="middle">{{known}}</text>
+        <rect class="shade" x="42" y="110" width="120" height="36"/>
+        <rect class="surface" x="166" y="110" width="108" height="36"/>
+        <text class="label" x="102" y="134" text-anchor="middle">Der Hund</text>
+        <text class="label" x="220" y="134" text-anchor="middle">ist groß.</text>
+        <text class="note" x="102" y="166" text-anchor="middle">{{known}}</text>
       </svg>
 
 examples:
