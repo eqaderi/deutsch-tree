@@ -14,28 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      After a verb that takes the *Dativ*, such as *helfen*, *danken*,
-      *gehören*, *gefallen*, *schmecken* and *passen*, a personal pronoun takes
-      its *Dativ* form: *mir*, *dir*, *ihm*, *ihr*, *ihm*, *uns*, *euch*,
-      *ihnen* and *Ihnen*. It answers *Wem?* (to whom?). The forms you need
-      most are *mir*, *dir* and *Ihnen*: *Kann ich Ihnen helfen?*, *Das gefällt
-      mir.*, *Wie geht es dir?* In the third person the pronoun follows the
-      article in the *Dativ*: *dem* becomes *ihm*, *der* becomes *ihr*, and
-      plural *den* becomes *ihnen*. *Uns* and *euch* are the same as in the
-      *Akkusativ*.
+    rule: |
+      After a verb that takes the [[dativ]], a [[personalpronomen]] takes its [[dativ]] form: *Kann ich Ihnen helfen?* English often says "to" here ("it belongs to me"); German changes the pronoun instead: *Es gehört mir.*
+    points:
+      - |
+        Such verbs are *helfen*, *danken*, *gehören*, *gefallen*, *schmecken* and *passen*. To find the person, ask *Wem?* (to whom).
+      - |
+        The forms you need most are *mir*, *dir* and *Ihnen*: *Das gefällt mir.* and *Wie geht es dir?* Do not mix them up with the [[akkusativ]] forms *mich*, *dich* and *Sie*.
+      - |
+        For *er*, *sie* and *es*, the pronoun ends like the [[artikel]] in the [[dativ]]: *dem Vater* becomes *ihm*, *der Mutter* becomes *ihr*, and [[plural]] *den Eltern* becomes *ihnen*.
+      - |
+        *Uns* and *euch* are the same as in the [[akkusativ]]: *Hilfst du uns?*
   fa:
-    rule: >
-      پس از فعلی که حالت *Dativ* (حالت مفعول باواسطه) می‌گیرد، مانند *helfen*،
-      *danken*، *gehören*، *gefallen*، *schmecken* و *passen*، ضمیر شخصی شکل
-      *Dativ* خود را دارد: *mir*، *dir*، *ihm*، *ihr*، *ihm*، *uns*، *euch*،
-      *ihnen* و *Ihnen*. پرسش این حالت *Wem?* (به چه کسی؟) است. پرکاربردترین
-      شکل‌ها *mir*، *dir* و *Ihnen* هستند: *Kann ich Ihnen helfen?*، *Das
-      gefällt mir.* و *Wie geht es dir?* در سوم‌شخص، ضمیر از حرف تعریفِ حالت
-      *Dativ* پیروی می‌کند: به جای *dem* می‌آید *ihm*، به جای *der* می‌آید
-      *ihr* و به جای *den* جمع می‌آید *ihnen*. *uns* و *euch* همان شکل حالت
-      *Akkusativ* را دارند. در فارسی «به من» و «به او» می‌گوییم؛ در آلمانی یک
-      واژه بس است.
+    rule: |
+      در فارسی می‌گوییم «به من کمک کن». در زبان آلمانی به‌جای «به من» فقط یک کلمه می‌آید: *mir*. این شکلِ [[dativ]] از [[personalpronomen]] است و بعد از فعل‌هایی می‌آید که [[dativ]] می‌گیرند: *Kannst du mir helfen?* (می‌توانی به من کمک کنی)
+    points:
+      - |
+        این فعل‌ها مثلاً *helfen* (کمک کردن)، *danken* (تشکر کردن)، *gehören* (مال کسی بودن)، *gefallen* (خوش آمدن)، *schmecken* (مزه دادن) و *passen* (اندازه بودن) هستند. برای پیدا کردن آدمی که در [[dativ]] است، بپرسید *Wem?* (به چه کسی).
+      - |
+        پرکاربردترین شکل‌ها *mir*، *dir* و *Ihnen* هستند: *Das gefällt mir.* (از این خوشم می‌آید) و *Wie geht es dir?* (حالت چطور است). آن‌ها را با شکل‌های [[akkusativ]]، یعنی *mich*، *dich* و *Sie*، اشتباه نگیرید.
+      - |
+        *ihm*، *ihr* و *ihnen* جای اسمی را می‌گیرند که در [[dativ]] است: *dem Vater* می‌شود *ihm*، *der Mutter* می‌شود *ihr* و *den Eltern* ([[plural]]) می‌شود *ihnen*. حرف آخر هر کدام همان حرف آخر [[artikel]] است: *dem* و *ihm*، *der* و *ihr*، *den* و *ihnen*.
+      - |
+        *uns* و *euch* همان شکل‌های [[akkusativ]] را دارند: *Hilfst du uns?* (به ما کمک می‌کنی)
   de:
     rule: >
       Nach Verben mit Dativ wie *helfen*, *danken*, *gehören*, *gefallen*,
@@ -95,26 +96,26 @@ mistakes:
   - wrong: Kannst du mich helfen?
     right: Kannst du mir helfen?
     why:
-      en: "*Helfen* takes the *Dativ*, so *mir*, not *mich*."
-      fa: "*helfen* حالت *Dativ* می‌گیرد، پس *mir* می‌آید، نه *mich*."
+      en: "*Helfen* takes the [[dativ]], so *mir*, not *mich*."
+      fa: "*helfen* با [[dativ]] می‌آید، پس *mir* درست است، نه *mich*."
       de: "*Helfen* hat den Dativ: *mir*, nicht *mich*."
   - wrong: Das gefällt ich.
     right: Das gefällt mir.
     why:
-      en: "With *gefallen* the thing is the subject and the person is in the *Dativ*: *mir*."
-      fa: "با *gefallen* آن چیز فاعل است و شخص در حالت *Dativ* می‌آید: *mir*."
+      en: "With *gefallen* the thing is the [[subjekt]] and the person is in the [[dativ]]: *mir*."
+      fa: "با *gefallen*، آن چیز [[subjekt]] جمله است و آدم در [[dativ]] می‌آید: *mir*."
       de: "Bei *gefallen* ist die Sache das Subjekt. Die Person steht im Dativ: *mir*."
   - wrong: Herr Braun, wie geht es Sie?
     right: Herr Braun, wie geht es Ihnen?
     why:
-      en: "*Wie geht es …?* takes the *Dativ*. Polite *Sie* in the *Dativ* is *Ihnen*."
-      fa: "*Wie geht es …?* با حالت *Dativ* می‌آید و *Sie* رسمی در این حالت *Ihnen* است."
+      en: "*Wie geht es …?* takes the [[dativ]], and polite *Sie* in the [[dativ]] is *Ihnen*."
+      fa: "*Wie geht es …?* با [[dativ]] می‌آید و *Sie* رسمی در [[dativ]] می‌شود *Ihnen*."
       de: "Bei *Wie geht es …?* steht der Dativ. *Sie* im Dativ ist *Ihnen*."
   - wrong: Meine Oma ist krank. Ich helfe ihm.
     right: Meine Oma ist krank. Ich helfe ihr.
     why:
-      en: "*Oma* is a woman (*die Oma*), and *der Oma* in the *Dativ* becomes *ihr*."
-      fa: "*Oma* زن است (*die Oma*) و به جای *der Oma* در حالت *Dativ* ضمیر *ihr* می‌آید."
+      en: "*Oma* goes with *die*. In the [[dativ]] that is *der Oma*, and the pronoun is *ihr*."
+      fa: "*Oma* (مادربزرگ) با *die* می‌آید. در [[dativ]] می‌شود *der Oma* و به‌جایش *ihr* می‌آید."
       de: "*Oma* ist eine Frau (*die Oma*). Im Dativ: *der Oma*, das Pronomen ist *ihr*."
 
 questions:
@@ -124,8 +125,8 @@ questions:
     options: [mir, mich, ich]
     answer: mir
     explanation:
-      en: "*Helfen* takes the *Dativ*: *mir*."
-      fa: "*helfen* حالت *Dativ* می‌گیرد: *mir*."
+      en: "*Helfen* takes the [[dativ]]: *mir*."
+      fa: "*helfen* با [[dativ]] می‌آید: *mir*."
       de: "*Helfen* hat den Dativ: *mir*."
   - id: gap-2
     type: gap-fill
@@ -133,8 +134,8 @@ questions:
     options: [mir, mich, ich]
     answer: mir
     explanation:
-      en: "With *schmecken* the person is in the *Dativ*: *mir*."
-      fa: "با *schmecken* شخص در حالت *Dativ* می‌آید: *mir*."
+      en: "With *schmecken* the person is in the [[dativ]]: *mir*."
+      fa: "با *schmecken*، آدم در [[dativ]] می‌آید: *mir*."
       de: "Bei *schmecken* steht die Person im Dativ: *mir*."
   - id: gap-3
     type: gap-fill
@@ -142,8 +143,8 @@ questions:
     options: [Ihnen, Sie, Ihr]
     answer: Ihnen
     explanation:
-      en: "Polite *Sie* in the *Dativ* is *Ihnen*."
-      fa: "*Sie* رسمی در حالت *Dativ* می‌شود *Ihnen*."
+      en: "Polite *Sie* in the [[dativ]] is *Ihnen*."
+      fa: "*Sie* رسمی در [[dativ]] می‌شود *Ihnen*."
       de: "*Sie* im Dativ: *Ihnen*."
   - id: gap-4
     type: gap-fill
@@ -151,8 +152,8 @@ questions:
     options: [ihm, ihr, ihn]
     answer: ihm
     explanation:
-      en: "*Der Opa* in the *Dativ* is *dem Opa*, and the pronoun is *ihm*."
-      fa: "*der Opa* در حالت *Dativ* می‌شود *dem Opa* و ضمیرش *ihm* است."
+      en: "*Opa* goes with *der*. In the [[dativ]] that is *dem Opa*, and the pronoun is *ihm*."
+      fa: "*Opa* (پدربزرگ) با *der* می‌آید. در [[dativ]] می‌شود *dem Opa* و به‌جایش *ihm* می‌آید."
       de: "*Der Opa* im Dativ: *dem Opa*. Das Pronomen ist *ihm*."
   - id: gap-5
     type: gap-fill
@@ -160,8 +161,8 @@ questions:
     options: [ihr, ihm, sie]
     answer: ihr
     explanation:
-      en: "*Die Mutter* in the *Dativ* is *der Mutter*, and the pronoun is *ihr*."
-      fa: "*die Mutter* در حالت *Dativ* می‌شود *der Mutter* و ضمیرش *ihr* است."
+      en: "*Mutter* goes with *die*. In the [[dativ]] that is *der Mutter*, and the pronoun is *ihr*."
+      fa: "*Mutter* با *die* می‌آید. در [[dativ]] می‌شود *der Mutter* و به‌جایش *ihr* می‌آید."
       de: "*Die Mutter* im Dativ: *der Mutter*. Das Pronomen ist *ihr*."
   - id: choice-1
     type: multiple-choice
@@ -169,8 +170,8 @@ questions:
     options: [euch, dir, Ihnen]
     answer: euch
     explanation:
-      en: "You speak to two friends (*ihr*), and *ihr* in the *Dativ* is *euch*."
-      fa: "با دو دوست حرف می‌زنید (*ihr*) و *ihr* در حالت *Dativ* می‌شود *euch*."
+      en: "You speak to two friends, so *ihr*, and *ihr* in the [[dativ]] is *euch*."
+      fa: "با دو دوست حرف می‌زنید، پس *ihr* (شما، چند نفر). *ihr* در [[dativ]] می‌شود *euch*."
       de: "Man spricht mit zwei Freunden (*ihr*). Im Dativ: *euch*."
   - id: choice-2
     type: multiple-choice
@@ -178,8 +179,8 @@ questions:
     options: [ihnen, sie, ihm]
     answer: ihnen
     explanation:
-      en: "*Die Kinder* is plural, and plural *den Kindern* in the *Dativ* becomes *ihnen*."
-      fa: "*die Kinder* جمع است و به جای *den Kindern* در حالت *Dativ* ضمیر *ihnen* می‌آید."
+      en: "*Die Kinder* is [[plural]]. In the [[dativ]] that is *den Kindern*, and the pronoun is *ihnen*."
+      fa: "*die Kinder* [[plural]] است. در [[dativ]] می‌شود *den Kindern* و به‌جایش *ihnen* می‌آید."
       de: "*Die Kinder* ist Plural. Im Dativ: *den Kindern*, das Pronomen ist *ihnen*."
   - id: choice-3
     type: multiple-choice
@@ -187,104 +188,104 @@ questions:
     options: [mir, dir, mich]
     answer: mir
     explanation:
-      en: "The phone is mine, and *gehören* takes the *Dativ*: *mir*."
-      fa: "گوشی مال من است و *gehören* حالت *Dativ* می‌گیرد: *mir*."
+      en: "The phone belongs to me, and *gehören* takes the [[dativ]]: *mir*."
+      fa: "گوشی مال من است و *gehören* با [[dativ]] می‌آید: *mir*."
       de: "Das Handy ist von mir. *Gehören* hat den Dativ: *mir*."
   - id: true-1
     type: true-false
     prompt: Kann ich dir helfen?
     answer: true
     explanation:
-      en: "*Helfen* takes the *Dativ*, and *du* in the *Dativ* is *dir*. The sentence is correct."
-      fa: "*helfen* حالت *Dativ* می‌گیرد و *du* در این حالت *dir* است. جمله درست است."
+      en: "*Helfen* takes the [[dativ]], and *du* in the [[dativ]] is *dir*. The sentence is correct."
+      fa: "*helfen* با [[dativ]] می‌آید و *du* در [[dativ]] می‌شود *dir*. جمله درست است."
       de: "*Helfen* hat den Dativ. *Du* im Dativ ist *dir*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Das Kleid gefällt mich.
     answer: false
     explanation:
-      en: "With *gefallen* the person is in the *Dativ*: *Das Kleid gefällt mir.*"
-      fa: "با *gefallen* شخص در حالت *Dativ* می‌آید: *Das Kleid gefällt mir.*"
+      en: "With *gefallen* the person is in the [[dativ]]: *Das Kleid gefällt mir.*"
+      fa: "با *gefallen*، آدم در [[dativ]] می‌آید: *Das Kleid gefällt mir.*"
       de: "Bei *gefallen* steht die Person im Dativ: *Das Kleid gefällt mir.*"
   - id: true-3
     type: true-false
     prompt: Frau Lang, ich danke Ihnen.
     answer: true
     explanation:
-      en: "*Danken* takes the *Dativ*, and polite *Sie* in the *Dativ* is *Ihnen*. The sentence is correct."
-      fa: "*danken* حالت *Dativ* می‌گیرد و *Sie* رسمی در این حالت *Ihnen* است. جمله درست است."
+      en: "*Danken* takes the [[dativ]], and polite *Sie* in the [[dativ]] is *Ihnen*. The sentence is correct."
+      fa: "*danken* با [[dativ]] می‌آید و *Sie* رسمی در [[dativ]] می‌شود *Ihnen*. جمله درست است."
       de: "*Danken* hat den Dativ. *Sie* im Dativ ist *Ihnen*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Wie geht es du?
     answer: false
     explanation:
-      en: "*Wie geht es …?* takes the *Dativ*: *Wie geht es dir?*"
-      fa: "*Wie geht es …?* با حالت *Dativ* می‌آید: *Wie geht es dir?*"
+      en: "*Wie geht es …?* takes the [[dativ]]: *Wie geht es dir?*"
+      fa: "*Wie geht es …?* با [[dativ]] می‌آید: *Wie geht es dir?*"
       de: "Bei *Wie geht es …?* steht der Dativ: *Wie geht es dir?*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Die Schuhe passen ___ (ich) nicht.
     answers: [mir]
     explanation:
-      en: "With *passen* the person is in the *Dativ*: *ich* becomes *mir*."
-      fa: "با *passen* شخص در حالت *Dativ* می‌آید: *ich* به *mir* تبدیل می‌شود."
+      en: "With *passen* the person is in the [[dativ]]: *ich* becomes *mir*."
+      fa: "با *passen*، آدم در [[dativ]] می‌آید: *ich* می‌شود *mir*."
       de: "Bei *passen* steht die Person im Dativ: *ich* wird zu *mir*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Herr Kurz, gefällt ___ (Sie) das Hotel?
     answers: [Ihnen]
     explanation:
-      en: "With *gefallen* the person is in the *Dativ*: *Sie* becomes *Ihnen*."
-      fa: "با *gefallen* شخص در حالت *Dativ* می‌آید: *Sie* به *Ihnen* تبدیل می‌شود."
+      en: "With *gefallen* the person is in the [[dativ]]: *Sie* becomes *Ihnen*."
+      fa: "با *gefallen*، آدم در [[dativ]] می‌آید: *Sie* می‌شود *Ihnen*."
       de: "Bei *gefallen* steht die Person im Dativ: *Sie* wird zu *Ihnen*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Papa, ich danke ___ (du)!
     answers: [dir]
     explanation:
-      en: "*Danken* takes the *Dativ*: *du* becomes *dir*."
-      fa: "*danken* حالت *Dativ* می‌گیرد: *du* به *dir* تبدیل می‌شود."
+      en: "*Danken* takes the [[dativ]]: *du* becomes *dir*."
+      fa: "*danken* با [[dativ]] می‌آید: *du* می‌شود *dir*."
       de: "*Danken* hat den Dativ: *du* wird zu *dir*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Unsere Nachbarn sind alt. Wir helfen ___ (sie) oft.
     answers: [ihnen]
     explanation:
-      en: "The neighbours are plural, so plural *sie* in the *Dativ*: *ihnen*."
-      fa: "همسایه‌ها جمع‌اند، پس *sie* جمع در حالت *Dativ* می‌آید: *ihnen*."
+      en: "The neighbours are [[plural]], so *sie* (they) in the [[dativ]]: *ihnen*."
+      fa: "همسایه‌ها [[plural]] هستند، پس *sie* (آن‌ها) در [[dativ]] می‌آید: *ihnen*."
       de: "Die Nachbarn sind Plural. *Sie* (Plural) im Dativ: *ihnen*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Das ist Marias Buch. Es gehört ___ (sie).
     answers: [ihr]
     explanation:
-      en: "Maria is a woman, so *sie* in the *Dativ*: *ihr*."
-      fa: "ماریا زن است، پس *sie* در حالت *Dativ* می‌آید: *ihr*."
+      en: "Maria is a woman, so *sie* (she) in the [[dativ]]: *ihr*."
+      fa: "ماریا زن است، پس *sie* (او، زن) در [[dativ]] می‌آید: *ihr*."
       de: "Maria ist eine Frau. *Sie* im Dativ: *ihr*."
   - id: typed-1
     type: typed-answer
     prompt: "Dativ: wir"
     answers: [uns]
     explanation:
-      en: "The *Dativ* of *wir* is *uns*, the same as the *Akkusativ*."
-      fa: "شکل *Dativ* ضمیر *wir* می‌شود *uns*، همانند حالت *Akkusativ*."
+      en: "*Wir* in the [[dativ]] is *uns*, the same as in the [[akkusativ]]."
+      fa: "*wir* در [[dativ]] می‌شود *uns*، مثل [[akkusativ]]."
       de: "*Wir* im Dativ: *uns*, wie im Akkusativ."
   - id: error-1
     type: find-error
     prompt: Kannst du mich bitte helfen?
     answer: mich
     explanation:
-      en: "*Helfen* takes the *Dativ*: *Kannst du mir bitte helfen?*"
-      fa: "*helfen* حالت *Dativ* می‌گیرد: *Kannst du mir bitte helfen?*"
+      en: "*Helfen* takes the [[dativ]], so *mir*: *Kannst du mir bitte helfen?*"
+      fa: "*helfen* با [[dativ]] می‌آید، پس *mir*: *Kannst du mir bitte helfen?*"
       de: "*Helfen* hat den Dativ: *Kannst du mir bitte helfen?*"
   - id: error-2
     type: find-error
     prompt: Herr Wolf, wie geht es Sie?
     answer: Sie
     explanation:
-      en: "Polite *Sie* in the *Dativ* is *Ihnen*: *Wie geht es Ihnen?*"
-      fa: "*Sie* رسمی در حالت *Dativ* می‌شود *Ihnen*: *Wie geht es Ihnen?*"
+      en: "Polite *Sie* in the [[dativ]] is *Ihnen*: *Wie geht es Ihnen?*"
+      fa: "*Sie* رسمی در [[dativ]] می‌شود *Ihnen*: *Wie geht es Ihnen?*"
       de: "*Sie* im Dativ ist *Ihnen*: *Wie geht es Ihnen?*"
   - id: match-1
     type: matching
@@ -295,8 +296,8 @@ questions:
       - [sie (Plural), ihnen]
       - [Sie, Ihnen]
     explanation:
-      en: "The *Dativ* forms: *mir*, *dir*, *ihm*, plural *ihnen* and polite *Ihnen*."
-      fa: "شکل‌های حالت *Dativ*: *mir*، *dir*، *ihm*، *ihnen* برای جمع و *Ihnen* رسمی."
+      en: "The [[dativ]] forms: *mir*, *dir*, *ihm*, *ihnen* for the [[plural]] and *Ihnen* for polite *Sie*."
+      fa: "شکل‌های [[dativ]]: *mir*، *dir*، *ihm*، *ihnen* برای [[plural]] و *Ihnen* برای *Sie* رسمی."
       de: "Die Formen im Dativ: *mir*, *dir*, *ihm*, *ihnen* (Plural) und *Ihnen*."
 
 review:
