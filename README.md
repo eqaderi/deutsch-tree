@@ -23,7 +23,7 @@ machine `pnpm exec playwright install chromium` for the browser tests.
 | `pnpm test:browser` | Playwright journeys (`tests/browser/*.spec.ts`) against the built site with fixture content. |
 | `pnpm vocabulary:scope --lists <folder>` | Writes the vocabulary scope list from the extracted word lists, which are not in the repository. `pnpm vocabulary:approval` then rewrites the lists in `docs/approvals/vocabulary-themes.md`. See [content/README.md](content/README.md), "The vocabulary scope list". |
 | `pnpm audio:generate --voices <folder>` | Says every German example and word of the published nodes with Piper, in both voices a learner may choose, and stores it as `content/audio/<key>.mp3`. Says only what is new or changed. Needs Piper and ffmpeg on this computer; nothing else does. See "Audio" below. |
-| `pnpm pack:build` | Builds a private pack from a book the learner owns. Options and format: [docs/private-packs.md](docs/private-packs.md). |
+| `pnpm pack:build` | Builds a book the learner owns into one zip, `private/<id>.zip`; `--folder <pack folder>` zips a pack that is already built. Options and format: [docs/private-packs.md](docs/private-packs.md). |
 | `pnpm share` | Builds the site and writes the folder that runs the app at home, with the packs and the start files (default `share/`, `--out <folder>`). See [Running the app at home](#running-the-app-at-home). |
 | `pnpm dev` | Dev server on the real content. Content files reload on save. |
 | `pnpm build` | Compiles the content and builds the site into `dist/`. Fails on any content error. |
@@ -62,7 +62,7 @@ ending, because the pipeline runs directly in Node.
 | `tests/progress-store/` | The progress store on a stand-in for browser storage, and the progress file. `older-versions.test.ts` holds text saved by each earlier version. |
 | `tests/language/` | The interface strings of the three languages, compared key by key. |
 | `tests/browser/` | Seam 3: whole journeys in a browser. |
-| `src/pack-builder/` | A learner's own exam book in, a private pack out. `cli.ts` is the command; `vite-plugin.ts` keeps packs out of the site build. The pack format's schema is `src/content-model/pack.ts`. |
+| `src/pack-builder/` | A learner's own exam book in, a private pack out, as a book zip (`book-zip.ts`, `zip.ts`). `cli.ts` is the command; `vite-plugin.ts` keeps packs out of the site build. The pack format's schema is `src/content-model/pack.ts`. |
 | `tests/pack-builder/` | Seam 4: build a pack from a synthetic book (`fixture.ts`) and assert on the pack. |
 | `src/pack-loader/` | Finds the private packs in the browser (`private/packs.json`, then each `pack.json`) and hands them to the private exam view (`#/packs`, `src/app/PacksPage.tsx` and `PackExamPage.tsx`). How detection works and what a start file must serve: [docs/private-packs.md](docs/private-packs.md), "Finding packs in the app". |
 | `src/start-files/` | The folder that runs the app at home: `index.ts` copies the built site and the packs and adds the templates in `folder/` (the two start files, their servers in `folder/server/`, the learner's instructions in English, Persian and German). `cli.ts` is `pnpm share`. |

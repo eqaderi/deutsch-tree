@@ -467,6 +467,27 @@ test('an existing pack is left alone unless the build is told to replace it', as
   expect(await readdir(path.join(first.outDir, 'fixture-book', 'exams'))).toEqual(['01'])
 })
 
+test('an existing book zip is left alone unless the build is told to replace it', async () => {
+  const first = await build(fixtureBook(), { zip: true })
+  expect(first.zipFile).toBe(path.join(first.outDir, 'fixture-book.zip'))
+  const before = await readFile(first.zipFile as string)
+  const smaller = fixtureBook()
+  smaller.examPages = smaller.examPages.slice(0, 13)
+  smaller.keyPages = smaller.keyPages.slice(0, 1)
+  smaller.recordings = smaller.recordings.slice(0, 4)
+
+  const refused = await build(smaller, { outDir: first.outDir, zip: true })
+  expect(refused.zipFile).toBeNull()
+  expect(refused.report.errors).toEqual([{ source: 'output', message: expect.stringContaining('already exists') }])
+  expect(await readFile(first.zipFile as string)).toEqual(before)
+
+  const replaced = await build(smaller, { outDir: first.outDir, zip: true, replace: true })
+  expect(replaced.report.errors).toEqual([])
+  expect((await readFile(replaced.zipFile as string)).length).toBeLessThan(before.length)
+  // Only the zip: no pack folder, no packs.json, no working files.
+  expect(await readdir(first.outDir)).toEqual(['fixture-book.zip'])
+})
+
 // ---------------------------------------------------------------------------
 // A book laid out differently: everything book-specific comes from the profile
 // ---------------------------------------------------------------------------

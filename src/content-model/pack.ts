@@ -172,3 +172,17 @@ export const localAddressSchema = z.strictObject({
     .regex(/^http:\/\/[^/]+\/$/)
     .nullable(),
 })
+
+/**
+ * Every file a pack's description names, besides the two JSON files: each
+ * exam's pages, then its recordings in playing order. A pack holds these
+ * and nothing else.
+ */
+export function packFiles(description: PackDescription): string[] {
+  return description.exams.flatMap((exam) => [
+    exam.pagesFile,
+    ...exam.modules.flatMap((module) =>
+      module.parts.flatMap((part) => part.recordings.map((recording) => recording.file)),
+    ),
+  ])
+}
