@@ -14,21 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      A W-question starts with a question word in position 1. The conjugated
-      verb follows in position 2, and the subject comes after the verb: *Wo
-      wohnst du?* German needs no helper verb like English "do". A question
-      word with its noun or adjective, such as *wie viele Kinder* or *wie
-      alt*, fills position 1 together. At the end of a W-question the voice
-      usually goes down.
+    rule: |
+      A [[w-frage]] starts with a [[fragewort]]. The [[konjugiertes-verb]] comes right after it, in [[position-2]], and the [[subjekt]] follows the verb: *Wo wohnst du?*
+    points:
+      - |
+        English adds "do" or "does": "Where do you live?" German needs no such helper; the verb itself comes second.
+      - |
+        A question word with its noun or [[adjektiv]] fills position 1 together: *Wie viele Kinder haben Sie?* The verb comes after the whole part.
+      - |
+        After the subject comes the rest of the sentence: *Wohin fahrt ihr im Sommer?*
+      - |
+        At the end of a [[w-frage]] the voice usually goes down.
   fa:
-    rule: >
-      پرسش با واژهٔ پرسشی (*W-Frage*) با واژهٔ پرسشی در جایگاه اول آغاز
-      می‌شود. فعل صرف‌شده در جایگاه دوم می‌آید و فاعل پس از فعل: *Wo wohnst
-      du?* در فارسی ترتیب جمله در پرسش عوض نمی‌شود («تو کجا زندگی می‌کنی؟»)،
-      ولی در آلمانی فعل بلافاصله پس از واژهٔ پرسشی می‌آید. واژهٔ پرسشی همراه
-      اسم یا صفتش، مانند *wie viele Kinder* یا *wie alt*، با هم جایگاه اول را
-      پر می‌کند. در پایان این پرسش‌ها لحن صدا معمولاً پایین می‌آید.
+    rule: |
+      در فارسی ترتیب جمله در سؤال عوض نمی‌شود: «تو کجا زندگی می‌کنی؟» در زبان آلمانی، [[w-frage]] با یک [[fragewort]] شروع می‌شود. فعل درست بعد از آن در [[position-2]] می‌آید و [[subjekt]] بعد از فعل: *Wo wohnst du?*
+    points:
+      - |
+        [[fragewort]] با اسم یا [[adjektiv]] بعدش با هم اول جمله‌اند: *Wie viele Kinder haben Sie?* (چند فرزند دارید؟) فعل بعد از کل این بخش می‌آید.
+      - |
+        بعد از فاعل، بقیهٔ جمله می‌آید: *Wohin fahrt ihr im Sommer?* (تابستان کجا می‌روید؟)
+      - |
+        فعل با فاعل جور می‌شود، حتی وقتی فاعل بعد از آن است: *Wo arbeitet dein Vater?* (پدرت کجا کار می‌کند؟)
+      - |
+        در آخر [[w-frage]] صدا معمولاً پایین می‌آید.
   de:
     rule: >
       Eine W-Frage beginnt mit einem Fragewort auf Position 1. Das konjugierte
@@ -36,6 +44,15 @@ explanations:
       wohnst du?* Ein Fragewort mit Nomen oder Adjektiv, zum Beispiel *wie
       viele Kinder* oder *wie alt*, ist zusammen Position 1. Am Ende von einer
       W-Frage geht die Stimme meistens nach unten.
+
+patterns:
+  - slots:
+      - de: Wo
+        role: other
+      - de: wohnst
+        role: verb
+      - de: du
+        role: subject
 
 table:
   columns:
@@ -78,20 +95,20 @@ mistakes:
   - wrong: Wo du wohnst?
     right: Wo wohnst du?
     why:
-      en: "The verb comes right after the question word, and the subject after the verb."
-      fa: "فعل بلافاصله پس از واژهٔ پرسشی می‌آید و فاعل پس از فعل."
+      en: "The verb comes right after the [[fragewort]], and the [[subjekt]] after the verb."
+      fa: "فعل درست بعد از [[fragewort]] می‌آید و [[subjekt]] بعد از فعل. در فارسی «تو» پیش از فعل می‌ماند، ولی در زبان آلمانی نه."
       de: "Das Verb kommt direkt nach dem Fragewort, das Subjekt danach."
   - wrong: Wann der Zug kommt?
     right: Wann kommt der Zug?
     why:
-      en: "*Der Zug* is the subject, so it comes after the verb *kommt*."
-      fa: "*der Zug* فاعل است، پس پس از فعل *kommt* می‌آید."
+      en: "*Der Zug* is the [[subjekt]], so it comes after the verb *kommt*."
+      fa: "*der Zug* (قطار) [[subjekt]] است، پس بعد از فعل *kommt* می‌آید."
       de: "*Der Zug* ist das Subjekt. Es steht nach dem Verb *kommt*."
   - wrong: Wie viele haben Sie Kinder?
     right: Wie viele Kinder haben Sie?
     why:
       en: "*Wie viele Kinder* stays together in position 1."
-      fa: "*wie viele Kinder* با هم در جایگاه اول می‌ماند."
+      fa: "*wie viele Kinder* (چند بچه) با هم اول جمله می‌ماند."
       de: "*Wie viele Kinder* bleibt zusammen auf Position 1."
 
 questions:
@@ -101,8 +118,8 @@ questions:
       - [wo, wohnst, du]
     end: "?"
     explanation:
-      en: "Question word, then the verb, then the subject."
-      fa: "واژهٔ پرسشی، سپس فعل و بعد فاعل."
+      en: "The [[fragewort]] first, then the verb, then the [[subjekt]]."
+      fa: "اول [[fragewort]]، بعد فعل و بعد [[subjekt]]."
       de: "Fragewort, dann Verb, dann Subjekt."
   - id: order-2
     type: word-order
@@ -110,8 +127,8 @@ questions:
       - [woher, kommt, Ihr Mann]
     end: "?"
     explanation:
-      en: "Question word, then the verb, then the subject *Ihr Mann*."
-      fa: "واژهٔ پرسشی، سپس فعل و بعد فاعل *Ihr Mann*."
+      en: "The [[fragewort]] first, then the verb, then the [[subjekt]] *Ihr Mann*."
+      fa: "اول [[fragewort]]، بعد فعل و بعد [[subjekt]]، یعنی *Ihr Mann* (شوهرتان)."
       de: "Fragewort, dann Verb, dann das Subjekt *Ihr Mann*."
   - id: order-3
     type: word-order
@@ -119,8 +136,8 @@ questions:
       - [wann, beginnt, der Film]
     end: "?"
     explanation:
-      en: "Question word, then the verb, then the subject *der Film*."
-      fa: "واژهٔ پرسشی، سپس فعل و بعد فاعل *der Film*."
+      en: "The [[fragewort]] first, then the verb, then the [[subjekt]] *der Film*."
+      fa: "اول [[fragewort]]، بعد فعل و بعد [[subjekt]]، یعنی *der Film* (فیلم)."
       de: "Fragewort, dann Verb, dann das Subjekt *der Film*."
   - id: order-4
     type: word-order
@@ -128,8 +145,8 @@ questions:
       - [wie viele Kinder, haben, Sie]
     end: "?"
     explanation:
-      en: "*Wie viele Kinder* fills position 1, then the verb, then *Sie*."
-      fa: "*wie viele Kinder* جایگاه اول را پر می‌کند، سپس فعل و بعد *Sie* می‌آید."
+      en: "*Wie viele Kinder* fills position 1 together, then the verb, then *Sie*."
+      fa: "*wie viele Kinder* (چند بچه) با هم اول جمله است، بعد فعل و بعد *Sie*."
       de: "*Wie viele Kinder* ist Position 1, dann das Verb, dann *Sie*."
   - id: order-5
     type: word-order
@@ -137,8 +154,8 @@ questions:
       - [wohin, fahrt, ihr, im Sommer]
     end: "?"
     explanation:
-      en: "Question word, verb, subject, then the rest."
-      fa: "واژهٔ پرسشی، فعل، فاعل و سپس بقیهٔ جمله."
+      en: "The [[fragewort]], the verb, the [[subjekt]], then the rest."
+      fa: "اول [[fragewort]]، بعد فعل، بعد [[subjekt]] و بعد بقیهٔ جمله."
       de: "Fragewort, Verb, Subjekt, dann der Rest."
   - id: order-6
     type: word-order
@@ -146,48 +163,48 @@ questions:
       - [warum, lernt, Karim, Deutsch]
     end: "?"
     explanation:
-      en: "Question word, verb, subject, then the rest."
-      fa: "واژهٔ پرسشی، فعل، فاعل و سپس بقیهٔ جمله."
+      en: "The [[fragewort]], the verb, the [[subjekt]], then the rest."
+      fa: "اول [[fragewort]]، بعد فعل، بعد [[subjekt]] و بعد بقیهٔ جمله."
       de: "Fragewort, Verb, Subjekt, dann der Rest."
   - id: true-1
     type: true-false
     prompt: Wo du wohnst?
     answer: false
     explanation:
-      en: "The verb comes right after the question word: *Wo wohnst du?*"
-      fa: "فعل بلافاصله پس از واژهٔ پرسشی می‌آید: *Wo wohnst du?*"
+      en: "The verb comes right after the [[fragewort]]: *Wo wohnst du?*"
+      fa: "فعل درست بعد از [[fragewort]] می‌آید: *Wo wohnst du?*"
       de: "Das Verb kommt direkt nach dem Fragewort: *Wo wohnst du?*"
   - id: true-2
     type: true-false
     prompt: Wann kommt der Bus?
     answer: true
     explanation:
-      en: "Question word, verb, subject. The sentence is correct."
-      fa: "واژهٔ پرسشی، فعل، فاعل. جمله درست است."
+      en: "The [[fragewort]], the verb, then the [[subjekt]]. The sentence is correct."
+      fa: "اول [[fragewort]]، بعد فعل و بعد [[subjekt]]. جمله درست است."
       de: "Fragewort, Verb, Subjekt. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Woher Sie kommen?
     answer: false
     explanation:
-      en: "The verb comes right after the question word: *Woher kommen Sie?*"
-      fa: "فعل بلافاصله پس از واژهٔ پرسشی می‌آید: *Woher kommen Sie?*"
+      en: "The verb comes right after the [[fragewort]]: *Woher kommen Sie?*"
+      fa: "فعل درست بعد از [[fragewort]] می‌آید: *Woher kommen Sie?*"
       de: "Das Verb kommt direkt nach dem Fragewort: *Woher kommen Sie?*"
   - id: true-4
     type: true-false
     prompt: Wie alt ist dein Sohn?
     answer: true
     explanation:
-      en: "*Wie alt* is position 1, then the verb, then the subject. The sentence is correct."
-      fa: "*wie alt* جایگاه اول است، سپس فعل و بعد فاعل. جمله درست است."
+      en: "*Wie alt* is position 1, then the verb, then the [[subjekt]]. The sentence is correct."
+      fa: "*wie alt* (چند سال) اول جمله است، بعد فعل و بعد [[subjekt]]. جمله درست است."
       de: "*Wie alt* ist Position 1, dann Verb, dann Subjekt. Der Satz ist richtig."
   - id: true-5
     type: true-false
     prompt: Wie viel kostet das Brot?
     answer: true
     explanation:
-      en: "*Wie viel* is position 1, *kostet* position 2. The sentence is correct."
-      fa: "*wie viel* جایگاه اول است و *kostet* جایگاه دوم. جمله درست است."
+      en: "*Wie viel* is position 1 and *kostet* is in [[position-2]]. The sentence is correct."
+      fa: "*wie viel* اول جمله است و *kostet* در [[position-2]]. جمله درست است."
       de: "*Wie viel* ist Position 1, *kostet* Position 2. Der Satz ist richtig."
   - id: true-6
     type: true-false
@@ -195,7 +212,7 @@ questions:
     answer: false
     explanation:
       en: "The verb comes right after *warum*: *Warum ist Lisa müde?*"
-      fa: "فعل بلافاصله پس از *warum* می‌آید: *Warum ist Lisa müde?*"
+      fa: "فعل درست بعد از *warum* می‌آید: *Warum ist Lisa müde?*"
       de: "Das Verb kommt direkt nach *warum*: *Warum ist Lisa müde?*"
   - id: choice-1
     type: multiple-choice
@@ -203,8 +220,8 @@ questions:
     options: [Wo arbeitet Ihre Frau?, Wo Ihre Frau arbeitet?, Ihre Frau wo arbeitet?]
     answer: Wo arbeitet Ihre Frau?
     explanation:
-      en: "Question word, then the verb, then the subject *Ihre Frau*."
-      fa: "واژهٔ پرسشی، سپس فعل و بعد فاعل *Ihre Frau*."
+      en: "The [[fragewort]], then the verb, then the [[subjekt]] *Ihre Frau*."
+      fa: "اول [[fragewort]]، بعد فعل و بعد [[subjekt]]، یعنی *Ihre Frau* (همسرتان)."
       de: "Fragewort, dann Verb, dann das Subjekt *Ihre Frau*."
   - id: gap-1
     type: gap-fill
@@ -212,8 +229,8 @@ questions:
     options: [fahrt ihr, ihr fahrt, fahren ihr]
     answer: fahrt ihr
     explanation:
-      en: "The verb comes right after *wohin*, then *ihr*; with *ihr* the ending is *-t*."
-      fa: "فعل بلافاصله پس از *wohin* می‌آید و سپس *ihr*؛ با *ihr* شناسهٔ فعل *-t* است."
+      en: "The verb comes right after *wohin*, then *ihr*. With *ihr* the verb ends in *-t*."
+      fa: "فعل درست بعد از *wohin* می‌آید و بعد *ihr*. با *ihr* فعل *-t* می‌گیرد."
       de: "Das Verb kommt direkt nach *wohin*, dann *ihr*. Bei *ihr* ist die Endung *-t*."
   - id: gap-2
     type: gap-fill
@@ -222,23 +239,23 @@ questions:
     answer: kommst du
     explanation:
       en: "The verb comes right after *woher*, then *du*."
-      fa: "فعل بلافاصله پس از *woher* می‌آید و سپس *du*."
+      fa: "فعل درست بعد از *woher* می‌آید و بعد *du*."
       de: "Das Verb kommt direkt nach *woher*, dann *du*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Wo ___ (arbeiten) dein Vater?
     answers: [arbeitet]
     explanation:
-      en: "The subject *dein Vater* (*er*) comes after the verb, so *arbeitet*, with *-et* after *t*."
-      fa: "فاعل *dein Vater* (*er*) پس از فعل آمده است، پس *arbeitet*؛ پس از *t* شناسه *-et* است."
+      en: "The [[subjekt]] *dein Vater* comes after the verb. It is like *er*, so the verb is *arbeitet*: after *t* the ending is *-et*."
+      fa: "[[subjekt]]، یعنی *dein Vater* (پدرت)، بعد از فعل آمده است و مثل *er* است. پس فعل *arbeitet* است: بعد از *t* آخر فعل *-et* می‌شود."
       de: "Das Subjekt *dein Vater* (*er*) steht nach dem Verb: *arbeitet*, nach *t* mit *-et*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Wie ___ (heißen) Sie?
     answers: [heißen]
     explanation:
-      en: "With the polite *Sie* the ending is *-en*: *Wie heißen Sie?*"
-      fa: "با *Sie* رسمی شناسهٔ فعل *-en* است: *Wie heißen Sie?*"
+      en: "With polite *Sie* the verb ends in *-en*: *Wie heißen Sie?*"
+      fa: "با *Sie* رسمی فعل *-en* می‌گیرد: *Wie heißen Sie?*"
       de: "Bei *Sie* ist die Endung *-en*: *Wie heißen Sie?*"
 
 review:
