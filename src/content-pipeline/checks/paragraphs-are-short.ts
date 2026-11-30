@@ -7,9 +7,11 @@ import { type ContentCheck, type ContentProblem, GLOSSARY_FILE, problemIn, type 
  * (content/README.md, "A published grammar node"), so that a page never shows
  * a wall of text.
  *
- * An **error**: every chapter is rewritten in the short style, so a wall of
- * text cannot come back. It was a warning while the chapters were rewritten
- * one by one; `SEVERITY` below is the one switch.
+ * An **error**: the grammar and exam-part nodes are rewritten in the short
+ * style, and the explanations of the phrase and vocabulary nodes, not yet
+ * rewritten, already keep to three sentences, so a wall of text cannot come
+ * back. It was a warning while those chapters were rewritten one by
+ * one; `SEVERITY` below is the one switch.
  *
  * It looks at the texts that explain (explaining-texts.ts) and the
  * explanation of each glossary term, in English and Persian. The simple German is left as
@@ -56,7 +58,7 @@ function tooLong(text: string): string | undefined {
  * text after the bar, or one word for the glossary name (term-marks.ts).
  * German in asterisks is an example, not a sentence of the explanation, so it
  * stands for one word. A quote («…», "…", “…”, „…“) or a bracket stands for
- * one word too (`withoutQuotes`). A sentence ends at `.`, `!`, `?` or the
+ * one word too (`withoutQuotesAndBrackets`). A sentence ends at `.`, `!`, `?` or the
  * Persian `؟` before a space or the end; a run such as `?!` or `...` is one
  * end, and the dots of "e.g." and "i.e." end nothing. Text after the last end
  * is one sentence more.
@@ -64,13 +66,13 @@ function tooLong(text: string): string | undefined {
 function sentenceCount(text: string): number {
   const visible = withoutTermMarks(text, 'X')
   const outsideGerman = visible.replace(/\*[^*]+\*/g, 'X').replace(/\b(e\.g|i\.e)\./gi, '$1')
-  const parts = withoutQuotes(outsideGerman).split(/[.!?؟]+(?=[\s)"'»”’]|$)/u)
+  const parts = withoutQuotesAndBrackets(outsideGerman).split(/[.!?؟]+(?=[\s)"'»”’]|$)/u)
   const last = parts.pop() ?? ''
   return parts.length + (/[\p{L}\p{N}]/u.test(last) ? 1 : 0)
 }
 
 /** A quote or a bracket, with nothing of its own kind inside it. */
-const QUOTED = /«[^«»]*»|“[^“”]*”|„[^„“”]*[“”]|"[^"]*"|\([^()]*\)/gu
+const QUOTE_OR_BRACKET = /«[^«»]*»|“[^“”]*”|„[^„“”]*[“”]|"[^"]*"|\([^()]*\)/gu
 
 /**
  * The text with each quote and bracket as one word, so that a «؟» in a
@@ -80,11 +82,11 @@ const QUOTED = /«[^«»]*»|“[^“”]*”|„[^„“”]*[“”]|"[^"]*"|\
  * still; Persian has no capitals, so there the sentence goes on (its own
  * mark stands after the quote). Quotes inside quotes go first.
  */
-function withoutQuotes(text: string): string {
+function withoutQuotesAndBrackets(text: string): string {
   let rest = text
   for (let before = ''; before !== rest; ) {
     before = rest
-    rest = rest.replace(QUOTED, (quote: string, at: number, whole: string) =>
+    rest = rest.replace(QUOTE_OR_BRACKET, (quote: string, at: number, whole: string) =>
       /[.!?؟][»”“"')]*$/u.test(quote) && /^\s+\p{Lu}/u.test(whole.slice(at + quote.length)) ? 'X.' : 'X',
     )
   }
