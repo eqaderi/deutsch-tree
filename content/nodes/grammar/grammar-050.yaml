@@ -15,24 +15,30 @@ title:
 explanations:
   en:
     rule: |
-      English says "The flat still has to be cleaned". The [[passiv]] with a [[modalverb]] has the same parts: *Die Wohnung muss noch geputzt werden.* *Muss* matches "has to", *geputzt* "cleaned" and *werden* "be", but *werden* goes to the very end.
+      English says "The flat still has to be cleaned". The [[passiv]] with a [[modalverb]] has the same parts: *Die Wohnung muss noch geputzt werden.*
     points:
+      - text: "Each part matches English, but the [[partizip-2]] and then *werden* go to the very end:"
+        lines:
+          - { label: "*muss*", text: '"has to"' }
+          - { label: "*geputzt*", text: '"cleaned"' }
+          - { label: "*werden*", text: '"be", and like "be" it always stays in the [[infinitiv]]' }
       - |
-        The [[modalverb]] stands in [[position-2]] and fits the [[subjekt]]: *die Wohnung muss*, but *die Fenster müssen*.
-      - |
-        At the end come the [[partizip-2]] and then *werden*. *Werden* always stays in the [[infinitiv]], like "be" in English.
+        🔗 The [[modalverb]] stands in [[position-2]] and fits the [[subjekt]]: *die Wohnung muss*, but *die Fenster müssen*.
       - |
         For the past, only the [[modalverb]] changes, to the [[praeteritum]]: *Das Auto musste repariert werden.*
       - |
         In a [[nebensatz]] all three verbs go to the end, the [[modalverb]] last: *…, weil die Rechnung bezahlt werden muss.*
   fa:
     rule: |
-      در فارسی می‌گوییم «آپارتمان هنوز باید تمیز شود». [[passiv]] با یک [[modalverb]] هم همین بخش‌ها را دارد: *Die Wohnung muss noch geputzt werden.* این‌جا *muss* همان «باید» است، *geputzt* همان «تمیز» و *werden* همان «شود».
+      در فارسی می‌گوییم «آپارتمان هنوز باید تمیز شود». [[passiv]] با یک [[modalverb]] هم همین بخش‌ها را دارد: *Die Wohnung muss noch geputzt werden.*
     points:
+      - text: "بخش‌ها همان بخش‌های فارسی‌اند، ولی آخر جمله اول [[partizip-2]] و بعد *werden* می‌آید:"
+        lines:
+          - { label: "*muss*", text: "«باید»" }
+          - { label: "*geputzt*", text: "«تمیز»" }
+          - { label: "*werden*", text: "«شود»، ولی همیشه [[infinitiv]] می‌ماند و عوض نمی‌شود" }
       - |
-        [[modalverb]] در [[position-2]] می‌آید و با [[subjekt]] جور می‌شود: *die Wohnung muss*، ولی *die Fenster müssen*.
-      - |
-        آخر جمله اول [[partizip-2]] و بعد *werden* می‌آید. *werden* همیشه [[infinitiv]] می‌ماند و عوض نمی‌شود. در فارسی «شود» با فاعل جور می‌شود («پنجره‌ها باید بسته شوند»)، ولی در زبان آلمانی فقط [[modalverb]] جور می‌شود.
+        🔗 [[modalverb]] در [[position-2]] می‌آید و با [[subjekt]] جور می‌شود: *die Wohnung muss*، ولی *die Fenster müssen*. در فارسی «شود» با فاعل جور می‌شود («پنجره‌ها باید بسته شوند»)، ولی در زبان آلمانی فقط [[modalverb]] جور می‌شود.
       - |
         برای گذشته فقط [[modalverb]] به [[praeteritum]] می‌رود: *Das Auto musste repariert werden.* (ماشین باید تعمیر می‌شد).
       - |
