@@ -71,7 +71,11 @@ patterns:
 
 table:
   columns:
-    - { en: "Main clause: this comes first", fa: "*Hauptsatz*: این اول اتفاق می‌افتد", de: "Hauptsatz: das passiert zuerst" }
+    - {
+        en: "Main clause: this comes first",
+        fa: "*Hauptsatz*: این اول اتفاق می‌افتد",
+        de: "Hauptsatz: das passiert zuerst",
+      }
     - {
         en: "*Bevor* clause: this comes later",
         fa: "جملهٔ *bevor*: این بعد اتفاق می‌افتد",
