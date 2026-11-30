@@ -1,16 +1,12 @@
 import { expect, test } from 'vitest'
-import type { CompiledNode, GrammarContent } from '../../src/content-model/index.ts'
 import { compileContent } from '../../src/content-pipeline/index.ts'
 import { prepareSearch } from '../../src/search/index.ts'
-import { changeNode, EXAM_PART, fixtureContent, fixtureContentWith } from './fixture.ts'
+import { changeNode, EXAM_PART, explanationsOf, fixtureContent, fixtureContentWith } from './fixture.ts'
 
 // In the fixture, grammar-102 "Fixture plurals" writes its rule as a main point plus points:
 // four in English, three in Persian, none in simple German; the last point of each has lines under it
 // (rule-lines.test.ts). grammar-001 is written the old way.
 const POINTS = 'nodes/grammar/grammar-102.yaml'
-
-const explanationsOf = (nodes: CompiledNode[] | undefined, id: string) =>
-  (nodes?.find((node) => node.id === id)?.content as GrammarContent | undefined)?.explanations
 
 test('a rule written as a main point plus points compiles, with the points in order, and each language has its own number of points', async () => {
   const { report, bundle } = await compileContent(fixtureContent)

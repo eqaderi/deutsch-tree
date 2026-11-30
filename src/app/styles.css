@@ -65,6 +65,11 @@
   --point-gap: 16px;
   --point-indent: 22px;
   --point-marker: var(--track);
+  /* The small tree of lines under a point: each line's tick sits level with the middle of its
+     first row (half a line down, in the line's own line height), and an arrow follows a label. */
+  --line-tick-inset: 0.5lh;
+  --line-tick-size: calc(var(--point-indent) * 0.6);
+  --line-arrow-gap: 0.3em;
 
   /*
    * The slots of a sentence pattern, one soft colour for each role. Never the
@@ -1163,8 +1168,8 @@ main.wrap {
 
 /* The tick. */
 .rule-lines > li::before {
-  inset-block-start: 0.5lh;
-  inline-size: calc(var(--point-indent) * 0.6);
+  inset-block-start: var(--line-tick-inset);
+  inline-size: var(--line-tick-size);
   block-size: 1px;
 }
 
@@ -1181,7 +1186,7 @@ main.wrap {
 /* Beside the last line, only down to its tick. */
 .rule-lines > li:last-child::after {
   inset-block-end: auto;
-  block-size: calc(0.5lh + 1px);
+  block-size: calc(var(--line-tick-inset) + 1px);
 }
 
 /* A line's label: a little bolder than its text, then an arrow on into it (mirrored in Persian). */
@@ -1190,7 +1195,7 @@ main.wrap {
 }
 
 .rule-line-arrow {
-  margin-inline-start: 0.3em;
+  margin-inline-start: var(--line-arrow-gap);
   color: var(--text-secondary);
 }
 

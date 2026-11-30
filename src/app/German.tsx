@@ -60,7 +60,7 @@ export function RichText({
 }) {
   const sentenceAt = (index: number) => {
     const part = parts[index]
-    return prose && part !== undefined && matchPart(part, { ...NOT_GERMAN, german: isGermanSentence })
+    return prose && part !== undefined && matchPart(part, { ...FALSE_FOR_TEXT_AND_TERM, german: isGermanSentence })
   }
   /** The marks that open the text after the part at `index`, where that part is a German sentence. */
   const marksAfter = (index: number) => {
@@ -100,7 +100,8 @@ export function RichText({
   )
 }
 
-const NOT_GERMAN = { text: () => false, term: () => false } as const
+/** The cases of `matchPart` for a part that is not German: text and a term are never a German sentence. */
+const FALSE_FOR_TEXT_AND_TERM = { text: () => false, term: () => false } as const
 
 /** Punctuation that closes or follows a sentence, which no row may start with. */
 const MARKS_AFTER_A_SENTENCE = /^[.,;:!?)\]»،؛؟]+/

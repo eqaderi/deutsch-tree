@@ -47,6 +47,7 @@ import {
   officialMockExamsFileSchema,
   type PhrasesContent,
   type PracticeContent,
+  pointFileParts,
   type Question,
   type RichText,
   type RulePoint,
@@ -648,14 +649,14 @@ function compileGrammarContent(file: NodeFile): GrammarContent {
 
 /** A point as it was written, or its text with its lines, each line with its label if it has one. */
 function compileRulePoint(point: RulePointFile): RulePoint {
-  if (typeof point === 'string') return markedText(point)
+  const { text, lines } = pointFileParts(point)
+  if (lines.length === 0) return markedText(text.text)
   return {
-    text: markedText(point.text),
-    lines: point.lines.map((line) =>
-      typeof line === 'string'
-        ? { text: markedText(line) }
-        : { ...(line.label === undefined ? {} : { label: markedText(line.label) }), text: markedText(line.text) },
-    ),
+    text: markedText(text.text),
+    lines: lines.map(({ label, text }) => ({
+      ...(label && { label: markedText(label.text) }),
+      text: markedText(text.text),
+    })),
   }
 }
 

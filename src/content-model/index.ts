@@ -1339,6 +1339,47 @@ export type NodeFile = z.infer<typeof nodeFileSchema>
 /** A point of a rule as a node file writes it: a text, or a text with its lines. */
 export type RulePointFile = z.infer<typeof rulePoint>
 
+/** A text of a point in a node file, and where it stands in the point: `.text`, `.lines[0].label` …, or nothing for a point written as a text. */
+export interface PointFileText {
+  at: string
+  text: string
+}
+
+/** A line under a point in a node file, at `at` in the point: its text, after its label if it has one. */
+export interface PointFileLine {
+  at: string
+  label?: PointFileText
+  text: PointFileText
+}
+
+/**
+ * A point of a rule as a node file writes it, in one shape: its text and its
+ * lines, which a point written as a text has none of, each line with its
+ * label if it has one. Each text keeps where it stands in the point, so that a
+ * problem with it can name its place in the file.
+ */
+export function pointFileParts(point: RulePointFile): { text: PointFileText; lines: PointFileLine[] } {
+  if (typeof point === 'string') return { text: { at: '', text: point }, lines: [] }
+  return {
+    text: { at: '.text', text: point.text },
+    lines: point.lines.map((line, index) => {
+      const at = `.lines[${index}]`
+      if (typeof line === 'string') return { at, text: { at, text: line } }
+      return {
+        at,
+        ...(line.label === undefined ? {} : { label: { at: `${at}.label`, text: line.label } }),
+        text: { at: `${at}.text`, text: line.text },
+      }
+    }),
+  }
+}
+
+/** The texts of a point in a node file in reading order: its text, then the label and the text of each line. */
+export function textsOfPointFile(point: RulePointFile): PointFileText[] {
+  const { text, lines } = pointFileParts(point)
+  return [text, ...lines.flatMap(({ label, text }) => (label ? [label, text] : [text]))]
+}
+
 /**
  * The question types in which the learner produces the form: types it, or
  * builds the sentence from its pieces. A recognise-only node must not use
