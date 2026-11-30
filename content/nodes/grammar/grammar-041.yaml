@@ -15,33 +15,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      An unreal condition imagines something that is not true now, and says
-      what would follow: *Wenn ich Zeit hätte, würde ich mitkommen.* (I have
-      no time, so I am not coming.) Both clauses take the *Konjunktiv II*.
-      With *sein*, *haben* and the modal verbs, use their own forms: *wäre*,
-      *hätte*, *könnte*, *müsste*. With other verbs, use *würde* + infinitive,
-      in the *wenn* clause too: *Wenn du mehr schlafen würdest, wärst du
-      nicht so müde.* The *wenn* clause has its verb at the end. When it comes
-      first, the main clause starts with its verb: *Wenn ich reich wäre,
-      würde ich ein Haus kaufen.* It can also come second: *Ich würde ein
-      Haus kaufen, wenn ich reich wäre.* Compare a real condition, which may
-      come true: *Wenn ich Zeit habe, komme ich mit.* The two kinds are not
-      mixed in one sentence.
+    rule: |
+      English uses past forms for what is not true now: "if I had time, I would come along". German does the same with the [[konjunktiv-2]] in both clauses: *Wenn ich Zeit hätte, würde ich mitkommen.* It means: I have no time, so I'm not coming.
+    points:
+      - |
+        *Sein*, *haben* and every [[modalverb|modal verb]] have their own forms: *wäre*, *hätte*, *könnte*, *müsste*. Other verbs take *würde* + [[infinitiv]], in the *wenn* clause too: *Wenn du mehr schlafen würdest, wärst du nicht so müde.*
+      - |
+        In the *wenn* clause the verb goes to the end: *wenn ich reich wäre*. When the *wenn* clause comes first, it takes position 1, so the verb of the [[hauptsatz|main clause]] comes right after the comma: *Wenn ich reich wäre, würde ich ein Haus kaufen.* The *wenn* clause can also come second: *Ich würde ein Haus kaufen, wenn ich reich wäre.*
+      - |
+        A real condition, about something that may happen, takes no [[konjunktiv-2]]: *Wenn ich Zeit habe, komme ich mit.* English too says "if I have time" there. The two kinds are not mixed in one sentence.
   fa:
-    rule: >
-      شرط غیرواقعی چیزی را تصور می‌کند که اکنون درست نیست و می‌گوید در آن
-      صورت چه پیش می‌آمد: *Wenn ich Zeit hätte, würde ich mitkommen.* (وقت
-      ندارم، پس نمی‌آیم.) هر دو جمله *Konjunktiv II* (وجه شرطی) می‌گیرند. با
-      *sein*، *haben* و فعل‌های وجهی صورت خودشان را به کار ببرید: *wäre*،
-      *hätte*، *könnte*، *müsste*. با فعل‌های دیگر *würde* و مصدر را به کار
-      ببرید، در جملهٔ *wenn* نیز: *Wenn du mehr schlafen würdest, wärst du
-      nicht so müde.* در جملهٔ *wenn* فعل در پایان می‌آید. اگر این جمله اول
-      بیاید، جملهٔ پایه با فعلش آغاز می‌شود: *Wenn ich reich wäre, würde ich
-      ein Haus kaufen.* جملهٔ *wenn* می‌تواند دوم هم بیاید: *Ich würde ein Haus
-      kaufen, wenn ich reich wäre.* شرط واقعی را مقایسه کنید که ممکن است
-      انجام شود: *Wenn ich Zeit habe, komme ich mit.* این دو نوع شرط در یک
-      جمله با هم نمی‌آیند.
+    rule: |
+      در فارسی برای چیزی که الان واقعی نیست، فعل گذشته می‌آوریم: «اگر وقت داشتم، با شما می‌آمدم». یعنی وقت ندارم و نمی‌آیم. در زبان آلمانی هم هر دو جمله [[konjunktiv-2]] می‌گیرند، که از شکل گذشته ساخته می‌شود: *Wenn ich Zeit hätte, würde ich mitkommen.*
+    points:
+      - |
+        *sein*، *haben* و هر [[modalverb]] شکل خودش را دارد: *wäre*، *hätte*، *könnte*، *müsste*. فعل‌های دیگر *würde* و [[infinitiv]] می‌گیرند، در جملهٔ *wenn* هم: *Wenn du mehr schlafen würdest, wärst du nicht so müde.* (اگر بیشتر می‌خوابیدی، این‌قدر خسته نبودی)
+      - |
+        در جملهٔ *wenn* فعل به آخر جمله می‌رود، مثل فارسی: *wenn ich reich wäre*. اگر جملهٔ *wenn* اول بیاید، جای اول را گرفته است، پس فعل [[hauptsatz]] بلافاصله بعد از ویرگول می‌آید: *Wenn ich reich wäre, würde ich ein Haus kaufen.* جملهٔ *wenn* می‌تواند بعد از [[hauptsatz]] هم بیاید: *Ich würde ein Haus kaufen, wenn ich reich wäre.*
+      - |
+        شرط واقعی، یعنی چیزی که ممکن است پیش بیاید، [[konjunktiv-2]] نمی‌گیرد: *Wenn ich Zeit habe, komme ich mit.* (اگر وقت داشته باشم، می‌آیم). این دو نوع شرط در یک جمله با هم نمی‌آیند.
   de:
     rule: >
       Eine irreale Bedingung stellt sich etwas vor, das jetzt nicht wahr ist,
@@ -57,6 +49,26 @@ explanations:
       reich wäre.* Vergleichen Sie eine reale Bedingung. Sie kann wahr
       werden: *Wenn ich Zeit habe, komme ich mit.* Man mischt die beiden
       Arten nicht in einem Satz.
+
+patterns:
+  - slots:
+      - de: wenn
+        role: other
+      - de: ich
+        role: subject
+      - de: Zeit
+        role: object
+      - de: hätte
+        role: verb-end
+  - slots:
+      - de: Wenn ich Zeit hätte,
+        role: other
+      - de: würde
+        role: verb
+      - de: ich
+        role: subject
+      - de: mitkommen
+        role: verb-end
 
 table:
   columns:
@@ -103,32 +115,32 @@ mistakes:
   - wrong: Wenn ich Zeit hätte, ich würde mitkommen.
     right: Wenn ich Zeit hätte, würde ich mitkommen.
     why:
-      en: "After the *wenn* clause the main clause starts with its verb: *würde ich*."
-      fa: "پس از جملهٔ *wenn*، جملهٔ پایه با فعلش آغاز می‌شود: *würde ich*."
+      en: "The *wenn* clause takes position 1, so the verb comes right after the comma: *würde ich mitkommen*."
+      fa: "جملهٔ *wenn* جای اول را گرفته است، پس فعل بلافاصله بعد از ویرگول می‌آید: *würde ich mitkommen*."
       de: "Nach dem *wenn*-Satz beginnt der Hauptsatz mit dem Verb: *würde ich*."
   - wrong: Wenn ich Zeit habe, würde ich mitkommen.
     right: Wenn ich Zeit hätte, würde ich mitkommen.
     why:
-      en: "An unreal condition takes the *Konjunktiv II* in both clauses: *hätte*, not *habe*."
-      fa: "شرط غیرواقعی در هر دو جمله *Konjunktiv II* می‌گیرد: *hätte*، نه *habe*."
+      en: "*Habe* is for a real condition, and *würde* for an unreal one: they don't mix. Both clauses need the [[konjunktiv-2]]: *hätte*, not *habe*."
+      fa: "*habe* برای شرط واقعی است و *würde* برای شرط غیرواقعی، و این دو با هم نمی‌آیند. هر دو جمله [[konjunktiv-2]] لازم دارند: *hätte*، نه *habe*."
       de: "Eine irreale Bedingung hat in beiden Sätzen Konjunktiv II: *hätte*, nicht *habe*."
   - wrong: Wenn ich reich sein würde, würde ich viel reisen.
     right: Wenn ich reich wäre, würde ich viel reisen.
     why:
-      en: "With *sein* use its own form, *wäre*, not *würde sein*."
-      fa: "با *sein* صورت خودش را به کار ببرید، یعنی *wäre*، نه *würde sein*."
+      en: "*Sein* has its own form, *wäre*, so it needs no *würde*: *wenn ich reich wäre*."
+      fa: "*sein* شکل خودش را دارد، یعنی *wäre*، پس *würde* لازم ندارد: *wenn ich reich wäre*."
       de: "Bei *sein* nimmt man die eigene Form *wäre*, nicht *würde sein*."
   - wrong: Wenn ich hätte mehr Geld, würde ich ein Auto kaufen.
     right: Wenn ich mehr Geld hätte, würde ich ein Auto kaufen.
     why:
       en: "In the *wenn* clause the verb goes to the end: *wenn ich mehr Geld hätte*."
-      fa: "در جملهٔ *wenn* فعل به پایان می‌رود: *wenn ich mehr Geld hätte*."
+      fa: "در جملهٔ *wenn* فعل به آخر جمله می‌رود، مثل فارسی: *wenn ich mehr Geld hätte*."
       de: "Im *wenn*-Satz steht das Verb am Ende: *wenn ich mehr Geld hätte*."
   - wrong: Wenn wir ein Auto hätten, werden wir ans Meer fahren.
     right: Wenn wir ein Auto hätten, würden wir ans Meer fahren.
     why:
-      en: "*Werden* is the future. The unreal result needs *würden*, with *ü*."
-      fa: "*werden* زمان آینده است. نتیجهٔ غیرواقعی *würden* با *ü* لازم دارد."
+      en: "*Werden* here is the [[futur-1]], for what will happen. The unreal result needs *würden*, with *ü*."
+      fa: "*werden* این‌جا [[futur-1]] است، برای چیزی که بعداً پیش می‌آید. نتیجهٔ شرط غیرواقعی *würden* با *ü* لازم دارد."
       de: "*Werden* ist Futur. Die irreale Folge braucht *würden* mit *ü*."
 
 questions:
@@ -138,8 +150,8 @@ questions:
     options: [habe, hatte, hätte]
     answer: hätte
     explanation:
-      en: "Unreal: *Konjunktiv II* in both clauses, so *hätte*."
-      fa: "شرط غیرواقعی: *Konjunktiv II* در هر دو جمله، پس *hätte*."
+      en: "The result has *würde*, so the condition is unreal and needs the [[konjunktiv-2]] too: *hätte*."
+      fa: "جملهٔ دوم *würde* دارد، پس شرط غیرواقعی است و جملهٔ *wenn* هم [[konjunktiv-2]] لازم دارد: *hätte*."
       de: "Irreal: Konjunktiv II in beiden Sätzen, also *hätte*."
   - id: q2
     type: gap-fill
@@ -147,8 +159,8 @@ questions:
     options: [wären, würden, werden]
     answer: würden
     explanation:
-      en: "The unreal result: *würden* + infinitive, *würden … fahren*."
-      fa: "نتیجهٔ غیرواقعی: *würden* با مصدر، یعنی *würden … fahren*."
+      en: "The unreal result is *würden* + [[infinitiv]]: *würden … fahren*."
+      fa: "نتیجهٔ شرط غیرواقعی *würden* با [[infinitiv]] است: *würden … fahren*."
       de: "Die irreale Folge: *würden* + Infinitiv, *würden … fahren*."
   - id: q3
     type: gap-fill
@@ -156,8 +168,8 @@ questions:
     options: [wäre, bin, hätte]
     answer: wäre
     explanation:
-      en: "*Wenn ich du wäre*: *sein* in the *Konjunktiv II*."
-      fa: "*wenn ich du wäre*: *sein* در *Konjunktiv II*."
+      en: "*Wenn ich du wäre* (if I were you): *sein* in the [[konjunktiv-2]]."
+      fa: "*wenn ich du wäre* یعنی «اگر جای تو بودم»، با *sein* در [[konjunktiv-2]]."
       de: "*Wenn ich du wäre*: *sein* im Konjunktiv II."
   - id: q4
     type: gap-fill
@@ -165,8 +177,8 @@ questions:
     options: [kann, konnte, könnte]
     answer: könnte
     explanation:
-      en: "A modal verb uses its own *Konjunktiv II* form: *könnte*."
-      fa: "فعل وجهی صورت *Konjunktiv II* خودش را دارد: *könnte*."
+      en: "*Können* is a [[modalverb]], so it uses its own [[konjunktiv-2]] form: *könnte*."
+      fa: "*können* یک [[modalverb]] است و در [[konjunktiv-2]] شکل خودش را دارد: *könnte*."
       de: "Ein Modalverb hat eine eigene Form im Konjunktiv II: *könnte*."
   - id: q5
     type: multiple-choice
@@ -174,8 +186,8 @@ questions:
     options: [Ich kaufe bald ein Auto., Ich habe nicht genug Geld., Ich habe ein Auto gekauft.]
     answer: Ich habe nicht genug Geld.
     explanation:
-      en: "The *Konjunktiv II* says it is not so: I have no money, so I am not buying a car."
-      fa: "*Konjunktiv II* می‌گوید چنین نیست: پول ندارم، پس ماشین نمی‌خرم."
+      en: "The [[konjunktiv-2]] says it is not so: I have no money, so I'm not buying a car."
+      fa: "[[konjunktiv-2]] می‌گوید چنین نیست: پول ندارم، پس ماشین نمی‌خرم."
       de: "Der Konjunktiv II sagt: Es ist nicht so. Ich habe kein Geld, also kaufe ich kein Auto."
   - id: q6
     type: multiple-choice
@@ -183,8 +195,8 @@ questions:
     options: [Du schläfst sehr viel., Du bist nicht müde., Du schläfst zu wenig.]
     answer: Du schläfst zu wenig.
     explanation:
-      en: "The condition is not true: you do not sleep enough, and you are tired."
-      fa: "شرط درست نیست: به اندازهٔ کافی نمی‌خوابی و خسته‌ای."
+      en: "The condition is not true: you don't sleep enough, and so you are tired."
+      fa: "شرط واقعی نیست: به اندازهٔ کافی نمی‌خوابی و برای همین خسته‌ای."
       de: "Die Bedingung ist nicht wahr: Du schläfst zu wenig und bist müde."
   - id: q7
     type: multiple-choice
@@ -197,8 +209,8 @@ questions:
       ]
     answer: Wenn ich reich wäre, würde ich viel reisen.
     explanation:
-      en: "Only this one has the *Konjunktiv II* (*wäre*, *würde*): I am not rich."
-      fa: "فقط این جمله *Konjunktiv II* دارد (*wäre*، *würde*): ثروتمند نیستم."
+      en: "Only this sentence has the [[konjunktiv-2]] (*wäre*, *würde*): I am not rich. The other two may come true."
+      fa: "فقط این جمله [[konjunktiv-2]] دارد (*wäre*، *würde*): ثروتمند نیستم. دو جملهٔ دیگر ممکن است پیش بیایند."
       de: "Nur dieser Satz hat Konjunktiv II (*wäre*, *würde*): Ich bin nicht reich."
   - id: q8
     type: multiple-choice
@@ -206,112 +218,112 @@ questions:
     options: [ich würde öfter Sport machen., würde ich öfter Sport machen., mache ich öfter Sport.]
     answer: würde ich öfter Sport machen.
     explanation:
-      en: "After the *wenn* clause comes the verb, and the unreal result takes *würde*."
-      fa: "پس از جملهٔ *wenn* فعل می‌آید و نتیجهٔ غیرواقعی *würde* می‌گیرد."
+      en: "After the *wenn* clause the verb comes right after the comma, and the unreal result takes *würde*."
+      fa: "بعد از جملهٔ *wenn*، فعل بلافاصله بعد از ویرگول می‌آید، و نتیجهٔ شرط غیرواقعی *würde* می‌گیرد."
       de: "Nach dem *wenn*-Satz kommt das Verb, und die irreale Folge hat *würde*."
   - id: q9
     type: true-false
     prompt: Wenn ich Flügel hätte, würde ich zu dir fliegen.
     answer: true
     explanation:
-      en: "*Hätte* in the *wenn* clause, *würde* + infinitive in the main clause. The sentence is correct."
-      fa: "*hätte* در جملهٔ *wenn* و *würde* با مصدر در جملهٔ پایه. جمله درست است."
+      en: "*Hätte* in the *wenn* clause, *würde* + [[infinitiv]] in the [[hauptsatz|main clause]]. The sentence is correct."
+      fa: "*hätte* در جملهٔ *wenn* است و *würde* با [[infinitiv]] در [[hauptsatz]]. جمله درست است."
       de: "*Hätte* im *wenn*-Satz, *würde* + Infinitiv im Hauptsatz. Der Satz ist richtig."
   - id: q10
     type: true-false
     prompt: Wenn ich mehr Geld hätte, ich würde eine Weltreise machen.
     answer: false
     explanation:
-      en: "After the *wenn* clause the main clause starts with its verb: *würde ich*."
-      fa: "پس از جملهٔ *wenn*، جملهٔ پایه با فعلش آغاز می‌شود: *würde ich*."
+      en: "After the *wenn* clause the verb comes right after the comma: *würde ich*."
+      fa: "بعد از جملهٔ *wenn*، فعل بلافاصله بعد از ویرگول می‌آید: *würde ich*."
       de: "Nach dem *wenn*-Satz beginnt der Hauptsatz mit dem Verb: *würde ich*."
   - id: q11
     type: true-false
     prompt: Ich würde mitkommen, wenn ich nicht arbeiten müsste.
     answer: true
     explanation:
-      en: "*Würde* in the main clause, *müsste* at the end of the *wenn* clause. The sentence is correct."
-      fa: "*würde* در جملهٔ پایه و *müsste* در پایان جملهٔ *wenn*. جمله درست است."
+      en: "*Würde* in the [[hauptsatz|main clause]], and *müsste* at the end of the *wenn* clause. The sentence is correct."
+      fa: "*würde* در [[hauptsatz]] است و *müsste* آخر جملهٔ *wenn*. جمله درست است."
       de: "*Würde* im Hauptsatz, *müsste* am Ende vom *wenn*-Satz. Der Satz ist richtig."
   - id: q12
     type: true-false
     prompt: Wenn ich Zeit habe, würde ich kommen.
     answer: false
     explanation:
-      en: "A real and an unreal clause are mixed. Unreal: *Wenn ich Zeit hätte, würde ich kommen.*"
-      fa: "شرط واقعی و غیرواقعی با هم آمده‌اند. شرط غیرواقعی: *Wenn ich Zeit hätte, würde ich kommen.*"
+      en: "A real and an unreal clause are mixed. Unreal in both: *Wenn ich Zeit hätte, würde ich kommen.*"
+      fa: "شرط واقعی و غیرواقعی با هم آمده‌اند. درستش [[konjunktiv-2]] در هر دو جمله است: *Wenn ich Zeit hätte, würde ich kommen.*"
       de: "Real und irreal sind gemischt. Irreal: *Wenn ich Zeit hätte, würde ich kommen.*"
   - id: q13
     type: find-error
     prompt: Wenn wir ein Auto hätten, werden wir ans Meer fahren.
     answer: werden
     explanation:
-      en: "The unreal result needs *würden*, not the future *werden*."
-      fa: "نتیجهٔ غیرواقعی *würden* لازم دارد، نه *werden* که زمان آینده است."
+      en: "The unreal result needs *würden*. *Werden* is the [[futur-1]]."
+      fa: "نتیجهٔ شرط غیرواقعی *würden* لازم دارد. *werden* شکل [[futur-1]] است."
       de: "Die irreale Folge braucht *würden*, nicht das Futur *werden*."
   - id: q14
     type: find-error
     prompt: Wenn ich du war, würde ich zum Arzt gehen.
     answer: war
     explanation:
-      en: "*War* is the past. The unreal condition needs *wäre*."
-      fa: "*war* گذشته است. شرط غیرواقعی *wäre* لازم دارد."
+      en: "*War* is the [[praeteritum]]. The unreal condition needs *wäre*."
+      fa: "*war* شکل [[praeteritum]] است. شرط غیرواقعی *wäre* لازم دارد."
       de: "*War* ist Präteritum. Die irreale Bedingung braucht *wäre*."
   - id: q15
     type: word-order
     answers:
       - ["wenn ich Zeit hätte,", würde, ich, dich, besuchen]
     explanation:
-      en: "After the *wenn* clause: *würde*, the subject, and the infinitive at the end."
-      fa: "پس از جملهٔ *wenn*: *würde*، فاعل و مصدر در پایان."
+      en: "After the *wenn* clause comes *würde*, then the subject, and the [[infinitiv]] at the end."
+      fa: "بعد از جملهٔ *wenn*، اول *würde* می‌آید، بعد فاعل و آخر از همه [[infinitiv]]."
       de: "Nach dem *wenn*-Satz: *würde*, Subjekt, und der Infinitiv am Ende."
   - id: q16
     type: word-order
     answers:
       - ["ich würde mitkommen,", wenn, ich, nicht, arbeiten, müsste]
     explanation:
-      en: "In the *wenn* clause the conjugated verb *müsste* goes to the very end, after the infinitive."
-      fa: "در جملهٔ *wenn* فعل صرف‌شدهٔ *müsste* به پایان جمله می‌رود، پس از مصدر."
+      en: "In the *wenn* clause the [[konjugiertes-verb]] *müsste* goes to the very end, after the [[infinitiv]]."
+      fa: "در جملهٔ *wenn*، [[konjugiertes-verb]] آخر از همه می‌آید، بعد از [[infinitiv]]: *arbeiten müsste*."
       de: "Im *wenn*-Satz steht das konjugierte Verb *müsste* ganz am Ende, nach dem Infinitiv."
   - id: q17
     type: typed-gap-fill
     prompt: Wenn ich reich ___ (sein), würde ich ein Haus am Meer kaufen.
     answers: [wäre]
     explanation:
-      en: "*Sein* in the *Konjunktiv II* with *ich*: *wäre*."
-      fa: "*sein* در *Konjunktiv II* با *ich*: *wäre*."
+      en: "*Sein* in the [[konjunktiv-2]], with *ich*: *wäre*."
+      fa: "*sein* در [[konjunktiv-2]] با *ich* می‌شود *wäre*."
       de: "*Sein* im Konjunktiv II bei *ich*: *wäre*."
   - id: q18
     type: typed-gap-fill
     prompt: Wenn wir mehr Zeit ___ (haben), würden wir öfter kochen.
     answers: [hätten]
     explanation:
-      en: "*Haben* in the *Konjunktiv II* with *wir*: *hätten*."
-      fa: "*haben* در *Konjunktiv II* با *wir*: *hätten*."
+      en: "*Haben* in the [[konjunktiv-2]], with *wir*: *hätten*."
+      fa: "*haben* در [[konjunktiv-2]] با *wir* می‌شود *hätten*."
       de: "*Haben* im Konjunktiv II bei *wir*: *hätten*."
   - id: q19
     type: typed-gap-fill
     prompt: Ich würde dich abholen, wenn ich ein Auto ___ (haben).
     answers: [hätte]
     explanation:
-      en: "*Haben* in the *Konjunktiv II* with *ich*, at the end of the *wenn* clause: *hätte*."
-      fa: "*haben* در *Konjunktiv II* با *ich*، در پایان جملهٔ *wenn*: *hätte*."
+      en: "*Haben* in the [[konjunktiv-2]], with *ich*, at the end of the *wenn* clause: *hätte*."
+      fa: "*haben* در [[konjunktiv-2]] با *ich* می‌شود *hätte* و آخر جملهٔ *wenn* می‌آید."
       de: "*Haben* im Konjunktiv II bei *ich*, am Ende vom *wenn*-Satz: *hätte*."
   - id: q20
     type: typed-gap-fill
     prompt: Wenn du mich fragen würdest, ___ (werden) ich dir alles erzählen.
     answers: [würde]
     explanation:
-      en: "The unreal result: *würde* + infinitive, *würde … erzählen*."
-      fa: "نتیجهٔ غیرواقعی: *würde* با مصدر، یعنی *würde … erzählen*."
+      en: "The unreal result: *würde* + [[infinitiv]], *würde … erzählen*."
+      fa: "نتیجهٔ شرط غیرواقعی: *würde* با [[infinitiv]]، یعنی *würde … erzählen*."
       de: "Die irreale Folge: *würde* + Infinitiv, *würde … erzählen*."
   - id: q21
     type: typed-gap-fill
     prompt: Sie würde die Stelle bekommen, wenn sie besser Deutsch ___ (sprechen).
     answers: [sprechen würde, spräche]
     explanation:
-      en: "*Sprechen* is not *sein*, *haben* or a modal verb, so *würde* + infinitive, in this order at the end: *sprechen würde*."
-      fa: "*sprechen* از فعل‌های *sein*، *haben* یا وجهی نیست، پس *würde* با مصدر، به این ترتیب در پایان جمله: *sprechen würde*."
+      en: "*Sprechen* is not *sein*, *haben* or a [[modalverb]], so it takes *würde* + [[infinitiv]]. In the *wenn* clause both go to the end, *würde* last: *sprechen würde*."
+      fa: "*sprechen* نه *sein* است، نه *haben* و نه یک [[modalverb]]، پس *würde* و [[infinitiv]] می‌گیرد. در جملهٔ *wenn* هر دو به آخر جمله می‌روند و *würde* آخر از همه می‌آید: *sprechen würde*."
       de: "*Sprechen* ist nicht *sein*, *haben* oder ein Modalverb. Also *würde* + Infinitiv, am Ende in dieser Reihenfolge: *sprechen würde*."
   - id: q22
     type: typed-answer
@@ -334,8 +346,8 @@ questions:
       - ["Wenn ich Durst hätte,", würde ich Wasser trinken.]
       - ["Wenn mir kalt wäre,", würde ich eine Jacke anziehen.]
     explanation:
-      en: "Each condition has the result that fits it."
-      fa: "هر شرط با نتیجهٔ مناسب خودش جفت می‌شود."
+      en: "Each condition goes with the result that fits it: tired with sleep, thirsty with water, cold with a jacket."
+      fa: "هر شرط با نتیجهٔ مناسب خودش جفت می‌شود: خستگی با خواب، تشنگی با آب و سرما با ژاکت."
       de: "Jede Bedingung hat die passende Folge."
 
 review:

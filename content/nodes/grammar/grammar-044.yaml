@@ -15,29 +15,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Als ob* ("as if") compares with something that is not true, or that
-      the speaker doubts: *Er tut so, als ob er krank wäre.* (He is not ill.)
-      It starts a subordinate clause, so the verb goes to the end, and the
-      verb is in the *Konjunktiv II*: *wäre*, *hätte*, a modal verb, or
-      *würde* + infinitive for other verbs. For something earlier, use
-      *hätte* or *wäre* + past participle: *Du siehst aus, als ob du nicht
-      geschlafen hättest.* *Als ob* often follows *so tun* (to pretend),
-      *aussehen*, *klingen*, *sich fühlen* and *Es ist, als ob …*. You will
-      also read *als* alone with the verb straight after it, which means the
-      same: *als wäre er krank*.
+    rule: |
+      English "as if" compares with something that is not true: "He acts as if he were ill." German *als ob* does the same, with the verb in the [[konjunktiv-2]]: *Er tut so, als ob er krank wäre.* (But he is not ill)
+    points:
+      - |
+        The *als ob* clause is a [[nebensatz|subordinate clause]], so its verb goes to the end: *als ob er krank wäre*.
+      - |
+        *Sein*, *haben* and the [[modalverb|modal verbs]] use their own forms: *wäre*, *hätte*, *könnte*. Other verbs take *würde* + [[infinitiv]]: *als ob es gleich regnen würde*.
+      - |
+        For something earlier, use *hätte* or *wäre* + [[partizip-2]], like English "as if you hadn't slept": *Du siehst aus, als ob du nicht geschlafen hättest.*
+      - |
+        *Als ob* often follows *so tun* (to pretend), *aussehen* (to look) and *sich fühlen* (to feel). You will also read *als* alone with the verb straight after it, which means the same: *als wäre er krank*.
   fa:
-    rule: >
-      *als ob* (طوری که انگار) با چیزی مقایسه می‌کند که درست نیست یا گوینده
-      در آن شک دارد: *Er tut so, als ob er krank wäre.* (ولی بیمار نیست.)
-      *als ob* جملهٔ پیرو را آغاز می‌کند، پس فعل به پایان جمله می‌رود و در
-      *Konjunktiv II* (وجه شرطی) است: *wäre*، *hätte*، یک فعل وجهی، یا برای
-      فعل‌های دیگر *würde* با مصدر. برای چیزی که پیش‌تر رخ داده است، *hätte* یا
-      *wäre* با صفت مفعولی (*Partizip II*) می‌آید: *Du siehst aus, als ob du
-      nicht geschlafen hättest.* *als ob* اغلب پس از *so tun* (وانمود کردن)،
-      *aussehen*، *klingen*، *sich fühlen* و *Es ist, als ob …* می‌آید. گاهی
-      *als* را تنها می‌بینید که فعل بلافاصله پس از آن می‌آید و همین معنا را
-      دارد: *als wäre er krank*.
+    rule: |
+      در فارسی با «انگار» چیزی را با حالتی مقایسه می‌کنیم که واقعی نیست: «طوری وانمود می‌کند که انگار بیمار است». در زبان آلمانی *als ob* همان «انگار» است: *Er tut so, als ob er krank wäre.* فرقش این است که در زبان آلمانی فعل بعد از *als ob* در [[konjunktiv-2]] می‌آید، ولی در فارسی بعد از «انگار» فعل معمولی می‌آید.
+    points:
+      - |
+        جملهٔ *als ob* یک [[nebensatz]] است، پس فعل به آخر جمله می‌رود: *als ob er krank wäre*.
+      - |
+        *sein*، *haben* و هر [[modalverb]] شکل خودش را دارد: *wäre*، *hätte*، *könnte*. فعل‌های دیگر *würde* و [[infinitiv]] می‌گیرند: *als ob es gleich regnen würde*.
+      - |
+        برای چیزی که قبلاً اتفاق افتاده است، *hätte* یا *wäre* و یک [[partizip-2]] می‌آید: *Du siehst aus, als ob du nicht geschlafen hättest.* (طوری به نظر می‌رسی که انگار نخوابیده‌ای)
+      - |
+        *als ob* اغلب بعد از *so tun* (وانمود کردن)، *aussehen* (به نظر رسیدن) و *sich fühlen* (حس کردن) می‌آید. گاهی *als* تنها می‌آید و فعل بلافاصله بعد از آن: *als wäre er krank*. معنایش همان است.
   de:
     rule: >
       Mit *als ob* vergleicht man mit etwas, das nicht wahr ist oder an dem
@@ -49,6 +49,28 @@ explanations:
       hättest.* *Als ob* steht oft nach *so tun*, *aussehen*, *klingen*,
       *sich fühlen* und *Es ist, als ob …*. Man liest auch *als* allein mit
       dem Verb direkt danach. Das bedeutet dasselbe: *als wäre er krank*.
+
+patterns:
+  - slots:
+      - de: als ob
+        role: other
+      - de: er
+        role: subject
+      - de: krank
+        role: other
+      - de: wäre
+        role: verb-end
+  - slots:
+      - de: als ob
+        role: other
+      - de: du
+        role: subject
+      - de: nicht
+        role: other
+      - de: geschlafen
+        role: verb-end
+      - de: hättest
+        role: verb-end
 
 table:
   columns:
@@ -95,26 +117,26 @@ mistakes:
   - wrong: Er tut so, als ob er wäre krank.
     right: Er tut so, als ob er krank wäre.
     why:
-      en: "*Als ob* starts a subordinate clause: the verb goes to the end."
-      fa: "*als ob* جملهٔ پیرو را آغاز می‌کند: فعل به پایان جمله می‌رود."
+      en: "The *als ob* clause is a [[nebensatz|subordinate clause]], so its verb goes to the end: *als ob er krank wäre*."
+      fa: "جملهٔ *als ob* یک [[nebensatz]] است، پس فعل به آخر جمله می‌رود: *als ob er krank wäre*."
       de: "*Als ob* beginnt einen Nebensatz: Das Verb steht am Ende."
   - wrong: Er tut so, als ob er den Film nie gesehen wäre.
     right: Er tut so, als ob er den Film nie gesehen hätte.
     why:
-      en: "*Sehen* takes *haben* in the *Perfekt*, so *gesehen hätte*."
-      fa: "*sehen* در *Perfekt* با *haben* می‌آید، پس *gesehen hätte*."
+      en: "*Sehen* takes *haben* in the [[perfekt]], so it is *gesehen hätte*."
+      fa: "*sehen* در [[perfekt]] با *haben* می‌آید، پس *gesehen hätte* درست است."
       de: "*Sehen* hat *haben* im Perfekt, also *gesehen hätte*."
   - wrong: Er lacht, als ob nichts passiert hätte.
     right: Er lacht, als ob nichts passiert wäre.
     why:
-      en: "*Passieren* takes *sein* in the *Perfekt*, so *passiert wäre*."
-      fa: "*passieren* در *Perfekt* با *sein* می‌آید، پس *passiert wäre*."
+      en: "*Passieren* takes *sein* in the [[perfekt]], so it is *passiert wäre*."
+      fa: "*passieren* در [[perfekt]] با *sein* می‌آید، پس *passiert wäre* درست است."
       de: "*Passieren* hat *sein* im Perfekt, also *passiert wäre*."
   - wrong: Du siehst aus, wie ob du müde wärst.
     right: Du siehst aus, als ob du müde wärst.
     why:
-      en: '"As if" is *als ob*, never *wie ob*.'
-      fa: "«انگار» در آلمانی *als ob* است، نه *wie ob*."
+      en: '"As if" is always *als ob*, never *wie ob*.'
+      fa: "«انگار» در زبان آلمانی همیشه *als ob* است، نه *wie ob*."
       de: "Es heißt immer *als ob*, nie *wie ob*."
 
 questions:
@@ -124,8 +146,8 @@ questions:
     options: [hätte, wäre, würde]
     answer: wäre
     explanation:
-      en: "*Krank sein*: *sein* in the *Konjunktiv II*, *wäre*."
-      fa: "*krank sein*: *sein* در *Konjunktiv II*، یعنی *wäre*."
+      en: "*Krank sein* (to be ill) needs *sein*, and *sein* in the [[konjunktiv-2]] is *wäre*."
+      fa: "*krank sein* یعنی «بیمار بودن»، و *sein* در [[konjunktiv-2]] می‌شود *wäre*."
       de: "*Krank sein*: *sein* im Konjunktiv II, *wäre*."
   - id: q2
     type: gap-fill
@@ -133,8 +155,8 @@ questions:
     options: [wärst, würdest, hättest]
     answer: hättest
     explanation:
-      en: "*Schlafen* takes *haben* in the *Perfekt*: *geschlafen hättest*."
-      fa: "*schlafen* در *Perfekt* با *haben* می‌آید: *geschlafen hättest*."
+      en: "*Schlafen* takes *haben* in the [[perfekt]], so it is *geschlafen hättest*."
+      fa: "*schlafen* در [[perfekt]] با *haben* می‌آید، پس *geschlafen hättest* درست است."
       de: "*Schlafen* hat *haben* im Perfekt: *geschlafen hättest*."
   - id: q3
     type: gap-fill
@@ -142,8 +164,8 @@ questions:
     options: [wäre, hätte, würde]
     answer: wäre
     explanation:
-      en: "*Aufwachsen* takes *sein* in the *Perfekt*: *aufgewachsen wäre*."
-      fa: "*aufwachsen* در *Perfekt* با *sein* می‌آید: *aufgewachsen wäre*."
+      en: "*Aufwachsen* takes *sein* in the [[perfekt]], so it is *aufgewachsen wäre*."
+      fa: "*aufwachsen* در [[perfekt]] با *sein* می‌آید، پس *aufgewachsen wäre* درست است."
       de: "*Aufwachsen* hat *sein* im Perfekt: *aufgewachsen wäre*."
   - id: q4
     type: gap-fill
@@ -151,8 +173,8 @@ questions:
     options: [wenn, als ob, dass]
     answer: als ob
     explanation:
-      en: "A comparison with something not sure: *als ob*."
-      fa: "مقایسه با چیزی که قطعی نیست: *als ob*."
+      en: "The sentence compares with something that is not sure: *als ob*."
+      fa: "جمله با چیزی مقایسه می‌کند که قطعی نیست، پس *als ob* لازم است."
       de: "Ein Vergleich mit etwas, das nicht sicher ist: *als ob*."
   - id: q5
     type: multiple-choice
@@ -160,8 +182,8 @@ questions:
     options: [Er möchte nicht reich sein., Er ist sehr reich., Er ist nicht reich.]
     answer: Er ist nicht reich.
     explanation:
-      en: "*So tun, als ob*: he pretends; the speaker thinks he is not rich."
-      fa: "*so tun, als ob*: وانمود می‌کند؛ گوینده فکر می‌کند او ثروتمند نیست."
+      en: "*So tun, als ob* means to pretend: the speaker thinks he is not rich."
+      fa: "*so tun, als ob* یعنی وانمود کردن: گوینده فکر می‌کند او ثروتمند نیست."
       de: "*So tun, als ob*: Er spielt es nur. Der Sprecher meint, er ist nicht reich."
   - id: q6
     type: multiple-choice
@@ -170,7 +192,7 @@ questions:
     answer: Du siehst sehr erschrocken aus.
     explanation:
       en: "*Als ob* compares with something not true: you only look frightened."
-      fa: "*als ob* با چیزی مقایسه می‌کند که درست نیست: فقط ترسیده به نظر می‌رسی."
+      fa: "*als ob* با چیزی مقایسه می‌کند که واقعی نیست: فقط ترسیده به نظر می‌رسی."
       de: "*Als ob* vergleicht mit etwas, das nicht wahr ist: Du siehst nur erschrocken aus."
   - id: q7
     type: multiple-choice
@@ -178,8 +200,8 @@ questions:
     options: [sie hätte nichts gehört., sie nichts gehört hätte., sie nichts gehört.]
     answer: sie nichts gehört hätte.
     explanation:
-      en: "After *als ob*: participle, then *hätte* at the very end."
-      fa: "پس از *als ob*: صفت مفعولی و سپس *hätte* در پایان جمله."
+      en: "After *als ob* comes the subject, then the [[partizip-2]], and *hätte* at the very end."
+      fa: "بعد از *als ob* اول فاعل می‌آید، بعد [[partizip-2]] و آخر از همه *hätte*."
       de: "Nach *als ob*: das Partizip, dann *hätte* ganz am Ende."
   - id: q8
     type: multiple-choice
@@ -187,24 +209,24 @@ questions:
     options: [würde, hätte, wäre]
     answer: wäre
     explanation:
-      en: "*Winter sein*: *sein* in the *Konjunktiv II*, *wäre*."
-      fa: "*Winter sein*: *sein* در *Konjunktiv II*، یعنی *wäre*."
+      en: "*Winter sein* needs *sein*, and *sein* in the [[konjunktiv-2]] is *wäre*."
+      fa: "*Winter sein* فعل *sein* را دارد، و *sein* در [[konjunktiv-2]] می‌شود *wäre*."
       de: "*Winter sein*: *sein* im Konjunktiv II, *wäre*."
   - id: q9
     type: true-false
     prompt: Er tut so, als ob er nichts gewusst hätte.
     answer: true
     explanation:
-      en: "*Wissen* takes *haben*: *gewusst hätte* at the end. The sentence is correct."
-      fa: "*wissen* با *haben* می‌آید: *gewusst hätte* در پایان. جمله درست است."
+      en: "*Wissen* takes *haben* in the [[perfekt]]: *gewusst hätte* at the end. The sentence is correct."
+      fa: "*wissen* در [[perfekt]] با *haben* می‌آید: *gewusst hätte* آخر جمله است. جمله درست است."
       de: "*Wissen* hat *haben*: *gewusst hätte* am Ende. Der Satz ist richtig."
   - id: q10
     type: true-false
     prompt: Sie sieht aus, als ob sie müde wäre.
     answer: true
     explanation:
-      en: "*Wäre* at the end of the *als ob* clause. The sentence is correct."
-      fa: "*wäre* در پایان جملهٔ *als ob*. جمله درست است."
+      en: "*Wäre* stands at the end of the *als ob* clause. The sentence is correct."
+      fa: "*wäre* آخر جملهٔ *als ob* آمده است. جمله درست است."
       de: "*Wäre* am Ende vom *als ob*-Satz. Der Satz ist richtig."
   - id: q11
     type: true-false
@@ -212,31 +234,31 @@ questions:
     answer: false
     explanation:
       en: "In the *als ob* clause the verb goes to the end: *als ob er müde wäre*."
-      fa: "در جملهٔ *als ob* فعل به پایان می‌رود: *als ob er müde wäre*."
+      fa: "در جملهٔ *als ob* فعل به آخر جمله می‌رود: *als ob er müde wäre*."
       de: "Im *als ob*-Satz steht das Verb am Ende: *als ob er müde wäre*."
   - id: q12
     type: true-false
     prompt: Du redest, als ob du schon alles gemacht wärst.
     answer: false
     explanation:
-      en: "*Machen* takes *haben*: *gemacht hättest*."
-      fa: "*machen* با *haben* می‌آید: *gemacht hättest*."
+      en: "*Machen* takes *haben* in the [[perfekt]], so it is *gemacht hättest*."
+      fa: "*machen* در [[perfekt]] با *haben* می‌آید، پس *gemacht hättest* درست است."
       de: "*Machen* hat *haben*: *gemacht hättest*."
   - id: q13
     type: find-error
     prompt: Er tut so, als ob er den Film nie gesehen wäre.
     answer: wäre
     explanation:
-      en: "*Sehen* takes *haben*: *gesehen hätte*."
-      fa: "*sehen* با *haben* می‌آید: *gesehen hätte*."
+      en: "*Sehen* takes *haben* in the [[perfekt]]: *gesehen hätte*."
+      fa: "*sehen* در [[perfekt]] با *haben* می‌آید: *gesehen hätte*."
       de: "*Sehen* hat *haben*: *gesehen hätte*."
   - id: q14
     type: find-error
     prompt: Sie lacht, als ob nichts passiert hätte.
     answer: hätte
     explanation:
-      en: "*Passieren* takes *sein*: *passiert wäre*."
-      fa: "*passieren* با *sein* می‌آید: *passiert wäre*."
+      en: "*Passieren* takes *sein* in the [[perfekt]]: *passiert wäre*."
+      fa: "*passieren* در [[perfekt]] با *sein* می‌آید: *passiert wäre*."
       de: "*Passieren* hat *sein*: *passiert wäre*."
   - id: q15
     type: word-order
@@ -244,55 +266,55 @@ questions:
       - ["er tut so,", als ob, er, müde, wäre]
     explanation:
       en: "*Als ob*, the subject, and the verb *wäre* at the very end."
-      fa: "*als ob*، فاعل و فعل *wäre* در پایان جمله."
+      fa: "*als ob*، فاعل، و فعل *wäre* آخر از همه."
       de: "*Als ob*, Subjekt, und das Verb *wäre* ganz am Ende."
   - id: q16
     type: typed-gap-fill
     prompt: Er tut so, als ob er krank ___ (sein).
     answers: [wäre, sei]
     explanation:
-      en: "*Sein* in the *Konjunktiv II* with *er*: *wäre*. In formal writing *sei* (*Konjunktiv I*) is also right."
-      fa: "*sein* در *Konjunktiv II* با *er*: *wäre*. در نوشتار رسمی *sei* (*Konjunktiv I*، وجه نقل‌قول) نیز درست است."
+      en: "*Sein* in the [[konjunktiv-2]], with *er*: *wäre*. In formal writing *sei*, the [[konjunktiv-1]], is right too."
+      fa: "*sein* در [[konjunktiv-2]] با *er* می‌شود *wäre*. در متن رسمی *sei* هم درست است، که [[konjunktiv-1]] است."
       de: "*Sein* im Konjunktiv II bei *er*: *wäre*. In formellen Texten ist auch *sei* (Konjunktiv I) richtig."
   - id: q17
     type: typed-gap-fill
     prompt: Du siehst aus, als ob du die ganze Nacht nicht geschlafen ___ (haben).
     answers: [hättest, habest]
     explanation:
-      en: "*Haben* in the *Konjunktiv II* with *du*: *hättest*. In formal writing *habest* (*Konjunktiv I*) is also right."
-      fa: "*haben* در *Konjunktiv II* با *du*: *hättest*. در نوشتار رسمی *habest* (*Konjunktiv I*، وجه نقل‌قول) نیز درست است."
+      en: "*Haben* in the [[konjunktiv-2]], with *du*: *hättest*. In formal writing *habest*, the [[konjunktiv-1]], is right too."
+      fa: "*haben* در [[konjunktiv-2]] با *du* می‌شود *hättest*. در متن رسمی *habest* هم درست است، که [[konjunktiv-1]] است."
       de: "*Haben* im Konjunktiv II bei *du*: *hättest*. In formellen Texten ist auch *habest* (Konjunktiv I) richtig."
   - id: q18
     type: typed-gap-fill
     prompt: Sie tut so, als ob sie mich nicht ___ (sehen) hätte.
     answers: [gesehen]
     explanation:
-      en: "*Hätte* + past participle: *gesehen*."
-      fa: "*hätte* با صفت مفعولی: *gesehen*."
+      en: "*Hätte* goes with a [[partizip-2]]: *gesehen*."
+      fa: "*hätte* با [[partizip-2]] می‌آید: *gesehen*."
       de: "*Hätte* + Partizip II: *gesehen*."
   - id: q19
     type: typed-gap-fill
     prompt: Ich fühle mich, als ob ich Fieber ___ (haben).
     answers: [hätte]
     explanation:
-      en: "*Haben* in the *Konjunktiv II* with *ich*: *hätte*."
-      fa: "*haben* در *Konjunktiv II* با *ich*: *hätte*."
+      en: "*Haben* in the [[konjunktiv-2]], with *ich*: *hätte*."
+      fa: "*haben* در [[konjunktiv-2]] با *ich* می‌شود *hätte*."
       de: "*Haben* im Konjunktiv II bei *ich*: *hätte*."
   - id: q20
     type: typed-gap-fill
     prompt: Er sieht aus, als ob er gerade aus dem Urlaub gekommen ___ (sein).
     answers: [wäre, sei]
     explanation:
-      en: "*Kommen* takes *sein* in the *Perfekt*: *gekommen wäre*. In formal writing *gekommen sei* (*Konjunktiv I*) is also right."
-      fa: "*kommen* در *Perfekt* با *sein* می‌آید: *gekommen wäre*. در نوشتار رسمی *gekommen sei* (*Konjunktiv I*، وجه نقل‌قول) نیز درست است."
+      en: "*Kommen* takes *sein* in the [[perfekt]]: *gekommen wäre*. In formal writing *gekommen sei*, the [[konjunktiv-1]], is right too."
+      fa: "*kommen* در [[perfekt]] با *sein* می‌آید: *gekommen wäre*. در متن رسمی *gekommen sei* هم درست است، که [[konjunktiv-1]] است."
       de: "*Kommen* hat *sein* im Perfekt: *gekommen wäre*. In formellen Texten ist auch *gekommen sei* (Konjunktiv I) richtig."
   - id: q21
     type: typed-gap-fill
     prompt: Die Kinder tun so, als ob sie nichts gehört ___ (haben).
     answers: [hätten]
     explanation:
-      en: "*Hören* takes *haben*; with *sie* (plural): *hätten*."
-      fa: "*hören* با *haben* می‌آید و با *sie* جمع: *hätten*."
+      en: "*Hören* takes *haben*, and *die Kinder* is like *sie* (they): *hätten*."
+      fa: "*hören* با *haben* می‌آید و *die Kinder* (بچه‌ها) مثل *sie* (آن‌ها) است: *hätten*."
       de: "*Hören* hat *haben*, bei *sie* (Plural): *hätten*."
   - id: q22
     type: matching
@@ -301,8 +323,8 @@ questions:
       - [als ob er nichts gesehen ___, hätte]
       - [als ob er mich nicht verstehen ___, würde]
     explanation:
-      en: "*Krank sein*: *wäre*. *Gesehen*: *haben*, so *hätte*. *Verstehen* + infinitive: *würde*."
-      fa: "*krank sein*: *wäre*. *gesehen*: با *haben*، پس *hätte*. *verstehen* با مصدر: *würde*."
+      en: "*Krank sein*: *wäre*. *Gesehen* goes with *haben*, so *hätte*. *Verstehen* is an [[infinitiv]], so *würde*."
+      fa: "*krank sein*: *wäre*. *gesehen* با *haben* می‌آید، پس *hätte*. *verstehen* یک [[infinitiv]] است، پس *würde*."
       de: "*Krank sein*: *wäre*. *Gesehen*: mit *haben*, also *hätte*. *Verstehen* als Infinitiv: *würde*."
 
 review:
