@@ -82,14 +82,14 @@ export const ENGLISH: TestWords = {
 
 export const PERSIAN: TestWords = {
   language: 'fa',
-  questionOf: (place, total) => `پرسش ${persianDigits(place)} از ${persianDigits(total)}`,
+  questionOf: (place, total) => `سؤال ${persianDigits(place)} از ${persianDigits(total)}`,
   next: 'بعدی',
-  checkAnswers: 'بررسی پاسخ‌ها',
+  checkAnswers: 'بررسی جواب‌ها',
   tryAgain: 'تلاش دوباره',
   correct: 'درست',
-  notCorrect: 'نادرست',
+  notCorrect: 'غلط',
   yourSentence: 'جملهٔ شما',
-  wordsToPlace: 'واژه‌ها',
+  wordsToPlace: 'کلمه‌ها',
 }
 
 function persianDigits(value: number): string {
