@@ -3278,7 +3278,7 @@ a.strip-end {
 
 /* A main action that stays at the bottom of the screen stands above the line. */
 body:has(.update-line) .action-bar {
-  inset-block-end: calc(var(--touch) + 14px);
+  inset-block-end: calc(var(--touch) + var(--gap));
 }
 
 /* ---------- the bar at the top of a browser tab that recommends installing the app ---------- */

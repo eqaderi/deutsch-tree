@@ -14,7 +14,7 @@ export function UpdateLine() {
     <div className="update-line" role="status">
       <p>
         {strings.newVersionReady}
-        <span aria-hidden="true"> · </span>
+        <span aria-hidden="true">{strings.newVersionThen}</span>
         <button type="button" className="text-button" onClick={switchToNewVersion}>
           {strings.reload}
         </button>

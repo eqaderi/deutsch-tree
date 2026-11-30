@@ -23,7 +23,7 @@ export const en = {
   installWhy:
     'Installing Deutsch Tree is recommended: it opens like an app, works offline and keeps your progress safe.',
   installStepsIos: 'Tap Share, then Add to Home Screen.',
-  installStepsMac: 'In the menu bar, choose File → Add to Dock.',
+  installStepsMac: 'In the menu bar, choose File, then Add to Dock.',
   install: 'Install',
   language: 'Language',
   /** A whole number as this language writes it. Use it for every number shown on its own. */
@@ -298,6 +298,8 @@ export const en = {
   reload: 'Reload',
   // The line at the bottom of every page when a newer version of the app has been downloaded; Reload follows it.
   newVersionReady: 'A new version is ready',
+  // Between the line and its Reload; screen readers skip it.
+  newVersionThen: ' · ',
   // A milestone, said once on the tree, with the suggestion to back up.
   milestoneLevel: (level: string) => `You have done every ${level} topic there is so far.`,
   milestoneTopics: (count: number) => `You have done ${count} topics.`,

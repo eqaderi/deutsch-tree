@@ -112,7 +112,7 @@ test.describe('Safari on a Mac', () => {
   test('the bar gives the steps to add it to the Dock', async ({ page }) => {
     await page.goto('./')
     await expect(installBar(page)).toContainText('Installing Deutsch Tree is recommended')
-    await expect(installBar(page)).toContainText('In the menu bar, choose File → Add to Dock.')
+    await expect(installBar(page)).toContainText('In the menu bar, choose File, then Add to Dock.')
     await expect(installBar(page)).not.toContainText('Add to Home Screen')
   })
 })
