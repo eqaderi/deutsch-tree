@@ -14,27 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Und* (and), *oder* (or), *aber* (but) and *denn* (because) join two
-      main clauses. They stand in position 0, outside the clause, before
-      position 1. So the word order after them does not change: the verb stays
-      in position 2. *Ich gehe nicht spazieren, denn es ist zu kalt.* Before
-      *aber* and *denn* there is a comma. After *und*, *oder* and *aber* a part
-      that is the same in both clauses can be left out: *Ich koche und räume
-      danach auf.* *Denn* gives the reason, and it comes in the second clause.
-      (*Weil* also means "because", but it sends the verb to the end; that is a
-      later topic.)
+    rule: |
+      English joins two sentences with "and", "or", "but" or "because", and the second sentence keeps its usual order. German does the same with *und*, *oder*, *aber* and *denn*: *Ich trinke Kaffee und mein Mann trinkt Tee.* Each of these words is a [[konjunktion]] that joins two [[hauptsatz|main clauses]].
+    points:
+      - |
+        The [[konjunktion]] stands before the second clause and does not take its position 1; the table calls its place position 0. So the second clause has the order of a [[aussagesatz]]: first the [[subjekt]], then the verb in [[position-2]]: *…, denn es ist zu kalt.*
+      - |
+        When another part, such as *morgen*, starts the second clause, the verb still comes second and the subject follows it: *Ich arbeite heute und morgen habe ich frei.*
+      - |
+        After *und*, *oder* and *aber*, a part that is the same in both clauses can be left out: *Ich koche und räume danach auf.* Here *ich* is said only once.
+      - |
+        A comma comes before *aber* (but) and *denn* (because). *Denn* gives a reason, and it always comes in the second clause. English "because" can also start a sentence; *denn* cannot.
   fa:
-    rule: >
-      *und* (و)، *oder* (یا)، *aber* (اما) و *denn* (زیرا) دو جملهٔ پایه را
-      به هم وصل می‌کنند. این حرف‌های ربط در جایگاه صفر می‌آیند، یعنی بیرون از
-      جمله و پیش از جایگاه اول. پس ترتیب واژه‌ها پس از آن‌ها تغییر نمی‌کند و
-      فعل در جایگاه دوم می‌ماند: *Ich gehe nicht spazieren, denn es ist zu
-      kalt.* پیش از *aber* و *denn* ویرگول می‌آید. پس از *und*، *oder* و
-      *aber* می‌توان بخشی را که در هر دو جمله یکسان است انداخت: *Ich koche und
-      räume danach auf.* *denn* علت را بیان می‌کند و در جملهٔ دوم می‌آید.
-      *weil* نیز به معنای «زیرا» است، ولی فعل را به پایان جمله می‌فرستد؛ این
-      موضوع درسی دیگر است.
+    rule: |
+      در فارسی دو جمله را با «و»، «یا»، «اما» و «چون» به هم وصل می‌کنیم و ترتیب کلمه‌های جملهٔ دوم عوض نمی‌شود. در زبان آلمانی *und* (و)، *oder* (یا)، *aber* (اما) و *denn* (چون) همین کار را می‌کنند: *Ich trinke Kaffee und mein Mann trinkt Tee.* هر کدام از این کلمه‌ها یک [[konjunktion]] است که دو [[hauptsatz]] را به هم وصل می‌کند.
+    points:
+      - |
+        این کلمه‌ها پیش از جملهٔ دوم می‌آیند و جای اول آن را نمی‌گیرند. در جدول، جای آن‌ها «جایگاه صفر» است. پس جملهٔ دوم مثل یک [[aussagesatz]] معمولی است: اول [[subjekt]]، بعد فعل در [[position-2]]: *…, denn es ist zu kalt.*
+      - |
+        اگر جملهٔ دوم با بخش دیگری مثل *morgen* (فردا) شروع شود، فعل باز هم دوم است و فاعل بعد از آن می‌آید: *Ich arbeite heute und morgen habe ich frei.* (امروز کار می‌کنم و فردا تعطیلم).
+      - |
+        بعد از *und*، *oder* و *aber* می‌توانید بخشی را که در هر دو جمله یکی است تکرار نکنید: *Ich koche und räume danach auf.* (آشپزی می‌کنم و بعد همه‌جا را مرتب می‌کنم). این‌جا *ich* فقط یک بار آمده است.
+      - |
+        قبل از *aber* و *denn* ویرگول می‌آید. *denn* دلیل را می‌گوید و همیشه در جملهٔ دوم است. در فارسی می‌شود جمله را با «چون» شروع کرد، ولی با *denn* نه.
   de:
     rule: >
       *Und*, *oder*, *aber* und *denn* verbinden zwei Hauptsätze. Sie stehen
@@ -45,6 +47,17 @@ explanations:
       in beiden Sätzen gleich ist: *Ich koche und räume danach auf.* *Denn*
       nennt den Grund. Es steht im zweiten Satz. (Auch *weil* nennt einen
       Grund, aber dann steht das Verb am Ende. Das kommt später.)
+
+patterns:
+  - slots:
+      - de: denn
+        role: other
+      - de: es
+        role: subject
+      - de: ist
+        role: verb
+      - de: zu kalt
+        role: other
 
 table:
   columns:
@@ -93,20 +106,20 @@ mistakes:
   - wrong: Ich bleibe zu Hause, denn bin ich krank.
     right: Ich bleibe zu Hause, denn ich bin krank.
     why:
-      en: "*Denn* is position 0, not position 1. The subject comes first, then the verb."
-      fa: "*denn* در جایگاه صفر است، نه جایگاه اول. پس از آن نخست فاعل می‌آید و سپس فعل."
+      en: "*Denn* does not take position 1; it stands before it, in position 0. So the subject comes first, then the verb: *denn ich bin krank*."
+      fa: "*denn* جای اول جمله را نمی‌گیرد. پس بعد از آن اول فاعل می‌آید و بعد فعل: *denn ich bin krank*."
       de: "*Denn* steht auf Position 0, nicht auf Position 1. Zuerst kommt das Subjekt, dann das Verb."
   - wrong: Ich bleibe zu Hause, denn ich krank bin.
     right: Ich bleibe zu Hause, denn ich bin krank.
     why:
-      en: "After *denn* the verb stays in position 2. Only after *weil* does it go to the end."
-      fa: "پس از *denn* فعل در جایگاه دوم می‌ماند. فقط پس از *weil* فعل به پایان جمله می‌رود."
+      en: "Only after *weil* does the verb go to the end. After *denn* it stays in [[position-2]]: *denn ich bin krank*."
+      fa: "فقط بعد از *weil* (چون) فعل به آخر جمله می‌رود. بعد از *denn* فعل در [[position-2]] می‌ماند: *denn ich bin krank*."
       de: "Nach *denn* bleibt das Verb auf Position 2. Nur nach *weil* steht es am Ende."
   - wrong: Ich arbeite heute und morgen ich habe frei.
     right: Ich arbeite heute und morgen habe ich frei.
     why:
-      en: "*Und* is position 0, so *morgen* is position 1. The verb comes next, then the subject."
-      fa: "*und* در جایگاه صفر است، پس *morgen* جایگاه اول است. فعل پس از آن می‌آید و سپس فاعل."
+      en: "*Und* does not take position 1, so *morgen* is position 1. The verb comes next, then the subject: *morgen habe ich frei*."
+      fa: "*und* جای اول را نمی‌گیرد، پس *morgen* اول جملهٔ دوم است. فعل بلافاصله بعد از آن می‌آید و بعد فاعل: *morgen habe ich frei*."
       de: "*Und* ist Position 0, *morgen* ist Position 1. Dann kommt das Verb und danach das Subjekt."
 
 questions:
@@ -117,7 +130,7 @@ questions:
     answer: denn
     explanation:
       en: "Being ill is the reason for staying at home, and *denn* gives a reason."
-      fa: "بیماری علتِ در خانه ماندن است و *denn* علت را بیان می‌کند."
+      fa: "مریض بودن دلیل در خانه ماندن است و *denn* دلیل را می‌گوید."
       de: "Krank sein ist der Grund. *Denn* nennt den Grund."
   - id: gap-2
     type: gap-fill
@@ -125,8 +138,8 @@ questions:
     options: [aber, denn, oder]
     answer: aber
     explanation:
-      en: "A good point and a bad point: *aber* sets them against each other."
-      fa: "یک ویژگی خوب و یک ویژگی بد: *aber* آن دو را در برابر هم می‌گذارد."
+      en: "A good point and a bad point: *aber* (but) sets them against each other."
+      fa: "یک چیز خوب و یک چیز بد: *aber* (اما) این دو را در مقابل هم می‌گذارد."
       de: "Etwas Gutes und etwas Schlechtes: *aber* zeigt den Gegensatz."
   - id: gap-3
     type: gap-fill
@@ -134,8 +147,8 @@ questions:
     options: [oder, aber, denn]
     answer: oder
     explanation:
-      en: "The question offers a choice between two things, so *oder*."
-      fa: "پرسش میان دو چیز انتخاب می‌خواهد، پس *oder* می‌آید."
+      en: "The question offers a choice between two things, so *oder* (or)."
+      fa: "سؤال بین دو چیز حق انتخاب می‌دهد، پس *oder* (یا) می‌آید."
       de: "Die Frage fragt nach einer Wahl. Darum *oder*."
   - id: gap-4
     type: gap-fill
@@ -143,8 +156,8 @@ questions:
     options: [ich möchte, möchte ich, möchten ich]
     answer: ich möchte
     explanation:
-      en: "*Denn* is position 0, so the subject *ich* comes first and the verb *möchte* second."
-      fa: "*denn* در جایگاه صفر است، پس نخست فاعل *ich* می‌آید و سپس فعل *möchte*."
+      en: "*Denn* does not take position 1, so the subject *ich* comes first and the verb *möchte* second."
+      fa: "*denn* جای اول را نمی‌گیرد، پس اول فاعل، یعنی *ich*، می‌آید و بعد فعل *möchte*."
       de: "*Denn* ist Position 0. Dann kommt das Subjekt *ich* und danach das Verb *möchte*."
   - id: gap-5
     type: gap-fill
@@ -153,7 +166,7 @@ questions:
     answer: habe ich
     explanation:
       en: "After *und*, *morgen* is position 1. So the verb *habe* comes next, then *ich*."
-      fa: "پس از *und*، *morgen* جایگاه اول است. پس فعل *habe* پس از آن می‌آید و سپس *ich*."
+      fa: "بعد از *und*، کلمهٔ *morgen* اول جمله است. پس فعل *habe* بلافاصله بعد از آن می‌آید و بعد *ich*."
       de: "Nach *und* ist *morgen* Position 1. Dann kommt das Verb *habe* und danach *ich*."
   - id: choice-1
     type: multiple-choice
@@ -166,8 +179,8 @@ questions:
       ]
     answer: Es regnet, aber wir gehen spazieren.
     explanation:
-      en: "*Aber* is position 0: subject *wir*, then the verb *gehen*, as in any statement."
-      fa: "*aber* در جایگاه صفر است: نخست فاعل *wir* و سپس فعل *gehen*، مانند هر جملهٔ خبری."
+      en: "*Aber* does not take position 1, so the clause is a normal [[aussagesatz]]: the subject *wir*, then the verb *gehen*."
+      fa: "*aber* جای اول را نمی‌گیرد، پس جملهٔ دوم یک [[aussagesatz]] معمولی است: اول فاعل، یعنی *wir*، و بعد فعل *gehen*."
       de: "*Aber* ist Position 0: zuerst das Subjekt *wir*, dann das Verb *gehen*, wie im Aussagesatz."
   - id: choice-2
     type: multiple-choice
@@ -180,8 +193,8 @@ questions:
       ]
     answer: Ich gehe nicht schwimmen, denn das Wasser ist kalt.
     explanation:
-      en: "After *denn* the order is that of a statement: *das Wasser ist kalt*."
-      fa: "پس از *denn* ترتیب واژه‌ها همان ترتیب جملهٔ خبری است: *das Wasser ist kalt*."
+      en: "After *denn* the order is that of a [[aussagesatz]]: *das Wasser ist kalt*."
+      fa: "بعد از *denn* ترتیب کلمه‌ها مثل یک [[aussagesatz]] است: *das Wasser ist kalt*."
       de: "Nach *denn* ist die Wortstellung wie im Aussagesatz: *das Wasser ist kalt*."
   - id: choice-3
     type: multiple-choice
@@ -190,79 +203,79 @@ questions:
     answer: räume danach auf
     explanation:
       en: "The subject *ich* is the same in both clauses, so it can be left out after *und*: *und räume danach auf*."
-      fa: "فاعل *ich* در هر دو جمله یکسان است، پس پس از *und* می‌توان آن را انداخت: *und räume danach auf*."
+      fa: "فاعل در هر دو جمله *ich* است، پس بعد از *und* لازم نیست دوباره بیاید: *und räume danach auf*."
       de: "Das Subjekt *ich* ist in beiden Sätzen gleich. Nach *und* kann es fehlen: *und räume danach auf*."
   - id: true-1
     type: true-false
     prompt: Ich bin müde, aber ich kann nicht schlafen.
     answer: true
     explanation:
-      en: "After *aber* comes a normal statement: *ich kann nicht schlafen*. The sentence is correct."
-      fa: "پس از *aber* یک جملهٔ خبری معمولی می‌آید: *ich kann nicht schlafen*. جمله درست است."
+      en: "After *aber* comes a normal [[aussagesatz]]: *ich kann nicht schlafen*. The sentence is correct."
+      fa: "بعد از *aber* یک [[aussagesatz]] معمولی می‌آید: *ich kann nicht schlafen*. جمله درست است."
       de: "Nach *aber* kommt ein normaler Aussagesatz: *ich kann nicht schlafen*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Wir bleiben zu Hause, denn es regnet.
     answer: true
     explanation:
-      en: "*Denn* gives the reason, and *es regnet* has the verb in position 2. The sentence is correct."
-      fa: "*denn* علت را بیان می‌کند و در *es regnet* فعل در جایگاه دوم است. جمله درست است."
+      en: "*Denn* gives the reason, and in *es regnet* the verb is in [[position-2]]. The sentence is correct."
+      fa: "*denn* دلیل را می‌گوید و در *es regnet* فعل در [[position-2]] است. جمله درست است."
       de: "*Denn* nennt den Grund. In *es regnet* steht das Verb auf Position 2. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Er kommt heute nicht, denn er krank ist.
     answer: false
     explanation:
-      en: "After *denn* the verb stays in position 2: *denn er ist krank*."
-      fa: "پس از *denn* فعل در جایگاه دوم می‌ماند: *denn er ist krank*."
+      en: "After *denn* the verb stays in [[position-2]]: *denn er ist krank*."
+      fa: "بعد از *denn* فعل در [[position-2]] می‌ماند: *denn er ist krank*."
       de: "Nach *denn* bleibt das Verb auf Position 2: *denn er ist krank*."
   - id: true-4
     type: true-false
     prompt: Ich lese ein Buch und mein Mann sieht fern.
     answer: true
     explanation:
-      en: "After *und* comes a normal statement: *mein Mann sieht fern*. The sentence is correct."
-      fa: "پس از *und* یک جملهٔ خبری معمولی می‌آید: *mein Mann sieht fern*. جمله درست است."
+      en: "After *und* comes a normal [[aussagesatz]]: *mein Mann sieht fern*. The sentence is correct."
+      fa: "بعد از *und* یک [[aussagesatz]] معمولی می‌آید: *mein Mann sieht fern*. جمله درست است."
       de: "Nach *und* kommt ein normaler Aussagesatz: *mein Mann sieht fern*. Der Satz ist richtig."
   - id: true-5
     type: true-false
     prompt: Das Essen ist gut, aber ist es teuer.
     answer: false
     explanation:
-      en: "*Aber* is position 0, so the subject comes first: *aber es ist teuer*."
-      fa: "*aber* در جایگاه صفر است، پس نخست فاعل می‌آید: *aber es ist teuer*."
+      en: "*Aber* does not take position 1, so the subject comes first: *aber es ist teuer*."
+      fa: "*aber* جای اول را نمی‌گیرد، پس اول فاعل می‌آید: *aber es ist teuer*."
       de: "*Aber* ist Position 0. Zuerst kommt das Subjekt: *aber es ist teuer*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich lerne Deutsch, denn ich ___ (wollen) in Berlin studieren.
     answers: [will]
     explanation:
-      en: "After *denn ich* the verb comes in position 2: *ich will*."
-      fa: "پس از *denn ich*، فعل در جایگاه دوم می‌آید: *ich will*."
+      en: "After *denn ich* the verb comes in [[position-2]]: *ich will*."
+      fa: "بعد از *denn ich*، فعل در [[position-2]] می‌آید: *ich will*."
       de: "Nach *denn ich* steht das Verb auf Position 2: *ich will*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Es ist kalt, aber wir ___ (gehen) spazieren.
     answers: [gehen]
     explanation:
-      en: "After *aber wir* the verb comes in position 2, with the ending for *wir*: *gehen*."
-      fa: "پس از *aber wir*، فعل با شناسهٔ *wir* در جایگاه دوم می‌آید: *gehen*."
+      en: "After *aber wir* the verb comes in [[position-2]], with the [[endung]] for *wir*: *gehen*."
+      fa: "بعد از *aber wir*، فعل در [[position-2]] می‌آید. با *wir*، [[endung]] فعل *-en* است: *gehen*."
       de: "Nach *aber wir* steht das Verb auf Position 2, mit der Endung für *wir*: *gehen*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Ich habe Hunger und mein Bruder ___ (haben) Durst.
     answers: [hat]
     explanation:
-      en: "After *und* the clause *mein Bruder hat Durst* has its own subject, *mein Bruder* (*er*): *hat*."
-      fa: "پس از *und*، جملهٔ *mein Bruder hat Durst* فاعل خودش را دارد: *mein Bruder* (*er*)، پس *hat*."
+      en: "The clause after *und* has its own subject, *mein Bruder*, which is like *er*: *hat*."
+      fa: "جملهٔ بعد از *und* فاعل خودش را دارد: *mein Bruder*، که مثل *er* است. پس فعل *hat* است."
       de: "Nach *und* hat der Satz sein eigenes Subjekt *mein Bruder* (*er*): *hat*."
   - id: order-1
     type: word-order
     answers:
       - ["wir bleiben zu Hause,", denn, es, regnet]
     explanation:
-      en: "*Denn* starts the second clause, and the reason follows in statement order: *es regnet*."
-      fa: "*denn* جملهٔ دوم را آغاز می‌کند و علت با ترتیب جملهٔ خبری می‌آید: *es regnet*."
+      en: "*Denn* starts the second clause, and the reason follows in the order of a [[aussagesatz]]: *es regnet*."
+      fa: "*denn* جملهٔ دوم را شروع می‌کند و دلیل با ترتیب یک [[aussagesatz]] می‌آید: *es regnet*."
       de: "*Denn* beginnt den zweiten Satz. Der Grund folgt wie ein Aussagesatz: *es regnet*."
   - id: match-1
     type: matching
@@ -272,7 +285,7 @@ questions:
       - ["Das Auto ist alt,", aber es fährt noch gut.]
     explanation:
       en: "*Denn* gives the reason, *oder* offers a choice, and *aber* sets two things against each other."
-      fa: "*denn* علت را بیان می‌کند، *oder* انتخاب می‌دهد و *aber* دو چیز را در برابر هم می‌گذارد."
+      fa: "*denn* دلیل را می‌گوید، *oder* حق انتخاب می‌دهد و *aber* دو چیز را در مقابل هم می‌گذارد."
       de: "*Denn* nennt den Grund, *oder* gibt eine Wahl, und *aber* zeigt einen Gegensatz."
 
 review:
