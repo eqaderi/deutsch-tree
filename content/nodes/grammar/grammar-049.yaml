@@ -14,28 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      The *Passiv Perfekt* tells what has been done: *Mein Fahrrad ist
-      gestohlen worden.* (My bike has been stolen.) It is formed with *sein*
-      in position 2 and, at the end, the *Partizip II* of the verb followed by
-      *worden*. *Sein* agrees with the subject: *Die Briefe sind verschickt
-      worden.* *Worden* is the form of *werden* in the passive, without
-      *ge-*; *geworden* is only for *werden* meaning "become" (*Sie ist
-      Ärztin geworden.*). In a subordinate clause all three verbs go to the
-      end, *sein* last: *…, dass das Haus verkauft worden ist.* It says the
-      same as the *Passiv Präteritum* and is often heard in conversation.
+    rule: |
+      English says "My bike has been stolen", with three verb parts. The [[passiv]] in the [[perfekt]] has three as well: *Mein Fahrrad ist gestohlen worden.* It means the same as *wurde gestohlen* and is common in speech.
+    points:
+      - |
+        It always takes *sein*, never *haben*. *Sein* stands in [[position-2]] and fits the [[subjekt]]: *mein Fahrrad ist*, but *die Briefe sind*.
+      - |
+        At the very end come the [[partizip-2]] of the verb and then *worden*, and with *sein* they make the [[satzklammer]]. *Ist* matches "has", *gestohlen* "stolen" and *worden* "been"; only the order differs.
+      - |
+        *Worden* is the form of *werden* in the [[passiv]], with no *ge-*. When *werden* means "become", the form is *geworden*: *Sie ist Ärztin geworden.*
+      - |
+        In a [[nebensatz]] all three verbs go to the end, *sein* last: *…, dass das Haus verkauft worden ist.*
   fa:
-    rule: >
-      مجهول در گذشتهٔ نقلی (*Passiv Perfekt*) می‌گوید چه کاری انجام شده
-      است: *Mein Fahrrad ist gestohlen worden.* (دوچرخه‌ام دزدیده شده است.)
-      این صورت با *sein* در جایگاه دوم ساخته می‌شود و در پایان جمله صفت
-      مفعولی (*Partizip II*) فعل و پس از آن *worden* می‌آید. *sein* با فاعل
-      مطابقت می‌کند: *Die Briefe sind verschickt worden.* *worden* صورت
-      *werden* در مجهول است و *ge-* ندارد. *geworden* فقط برای *werden* به
-      معنای «شدن» است (*Sie ist Ärztin geworden.*). در جملهٔ پیرو هر سه فعل
-      به پایان جمله می‌روند و *sein* در آخر می‌آید: *…, dass das Haus
-      verkauft worden ist.* معنای آن با مجهول در گذشتهٔ ساده یکی است و در
-      گفت‌وگو زیاد شنیده می‌شود.
+    rule: |
+      در فارسی می‌گوییم «دوچرخه‌ام دزدیده شده است». [[passiv]] در [[perfekt]] هم همین سه بخش را دارد، یعنی *gestohlen* همان «دزدیده» است، *worden* همان «شده» و *ist* همان «است»: *Mein Fahrrad ist gestohlen worden.* معنای این شکل با [[passiv]] در [[praeteritum]] یکی است، ولی در حرف زدن بیشتر به کار می‌رود.
+    points:
+      - |
+        این‌جا همیشه *sein* می‌آید، هیچ‌وقت *haben*، همان‌طور که در فارسی «است» می‌آید. *sein* در [[position-2]] است و با [[subjekt]] جور می‌شود: *mein Fahrrad ist*، ولی *die Briefe sind*.
+      - |
+        [[partizip-2]] فعل و بعد *worden* به آخر جمله می‌روند و همراه *sein*، [[satzklammer]] را می‌سازند. در فارسی «دزدیده شده است» کنار هم می‌آید، ولی در زبان آلمانی *ist* جدا می‌شود و در جای دوم می‌ماند.
+      - |
+        *worden* شکل *werden* در [[passiv]] است و *ge-* ندارد. وقتی *werden* یعنی «شدن»، شکلش *geworden* است: *Sie ist Ärztin geworden.* (او پزشک شده است). در فارسی هر دو «شده» است.
+      - |
+        در [[nebensatz]] هر سه فعل به آخر جمله می‌روند و *sein* آخر از همه می‌آید: *…, dass das Haus verkauft worden ist.* این ترتیب درست مثل فارسی است: «… که خانه فروخته شده است».
   de:
     rule: >
       Das Passiv Perfekt sagt, was gemacht worden ist: *Mein Fahrrad ist
@@ -47,6 +48,17 @@ explanations:
       stehen alle drei Verben am Ende, *sein* ganz am Schluss: *…, dass das
       Haus verkauft worden ist.* Es bedeutet dasselbe wie das Passiv
       Präteritum und man hört es oft im Gespräch.
+
+patterns:
+  - slots:
+      - de: Mein Fahrrad
+        role: subject
+      - de: ist
+        role: verb
+      - de: gestohlen
+        role: verb-end
+      - de: worden
+        role: verb-end
 
 # The forms of sein, each with a whole passive sentence, so the agreement of
 # sein with the subject and the fixed "Partizip II + worden" show in every row.
@@ -71,9 +83,11 @@ diagrams:
         *Partizip II* with *worden* (shaded) at the end: the *Satzklammer*. In
         a subordinate clause all three verbs stand at the end, *sein* last.
       fa: >
-        در جملهٔ پایه *sein* (رنگی) در جایگاه دوم است و صفت مفعولی همراه با
-        *worden* (رنگی) در پایان جمله؛ این دو قاب جمله (*Satzklammer*) را
-        می‌سازند. در جملهٔ پیرو هر سه فعل در پایان می‌آیند و *sein* در آخر.
+        *Das Haus ist 1975 gebaut worden.* و *…, dass es verkauft worden
+        ist.* در *Hauptsatz* (جملهٔ پایه)، *sein* در جایگاه دوم است و
+        *Partizip II* (صفت مفعولی) با *worden* آخر جمله. این فعل‌ها رنگی‌اند و
+        با هم *Satzklammer* (قاب جمله) را می‌سازند. در *Nebensatz* (جملهٔ پیرو) هر
+        سه فعل آخر جمله می‌آیند و *sein* آخر از همه.
       de: >
         *Das Haus ist 1975 gebaut worden.* und *…, dass es verkauft worden
         ist.* Im Hauptsatz steht *sein* (farbig) auf Position 2. Das Partizip
@@ -81,9 +95,9 @@ diagrams:
         stehen alle drei Verben am Ende, *sein* ganz am Schluss.
     labels:
       second: { en: position 2, fa: جایگاه دوم, de: Position 2 }
-      end: { en: the end, fa: پایان جمله, de: Ende }
+      end: { en: the end, fa: آخر جمله, de: Ende }
       sub: { en: subordinate clause, fa: جملهٔ پیرو, de: Nebensatz }
-      verbs: { en: all verbs at the end, fa: همهٔ فعل‌ها در پایان, de: alle Verben am Ende }
+      verbs: { en: all verbs at the end, fa: همهٔ فعل‌ها آخر جمله, de: alle Verben am Ende }
     svg: |
       <svg viewBox="0 0 320 214">
         <text class="note" x="100" y="18" text-anchor="middle">{{second}}</text>
@@ -147,26 +161,26 @@ mistakes:
   - wrong: Das Haus ist 1975 gebaut geworden.
     right: Das Haus ist 1975 gebaut worden.
     why:
-      en: "In the passive the form of *werden* is *worden*, without *ge-*."
-      fa: "در مجهول صورت *werden* می‌شود *worden*، بدون *ge-*."
+      en: 'In the [[passiv]] the form of *werden* is *worden*, with no *ge-*. The form *geworden* is only for *werden* meaning "become".'
+      fa: "در [[passiv]]، شکل *werden* می‌شود *worden*، بدون *ge-*. شکل *geworden* فقط برای *werden* به معنای «شدن» است."
       de: "Im Passiv heißt die Form von *werden* *worden*, ohne *ge-*."
   - wrong: Das Haus hat 1975 gebaut worden.
     right: Das Haus ist 1975 gebaut worden.
     why:
-      en: "The *Perfekt* of the passive is always formed with *sein*."
-      fa: "گذشتهٔ نقلیِ مجهول همیشه با *sein* ساخته می‌شود."
+      en: "The [[passiv]] in the [[perfekt]] always takes *sein*, never *haben*: *Das Haus ist 1975 gebaut worden.*"
+      fa: "[[passiv]] در [[perfekt]] همیشه با *sein* می‌آید، نه با *haben*. در فارسی هم «ساخته شده است» با «است» می‌آید."
       de: "Das Perfekt vom Passiv bildet man immer mit *sein*."
   - wrong: Die Briefe ist verschickt worden.
     right: Die Briefe sind verschickt worden.
     why:
-      en: "*Die Briefe* is plural, so *sein* is plural too: *sind*."
-      fa: "*die Briefe* جمع است، پس *sein* نیز جمع می‌آید: *sind*."
+      en: "*Die Briefe* (the letters) is [[plural]], so *sein* is *sind*."
+      fa: "*die Briefe* (نامه‌ها) [[plural]] است، پس *sein* می‌شود *sind*."
       de: "*Die Briefe* ist Plural. Darum steht *sind*."
   - wrong: Ich glaube, dass das Auto repariert ist worden.
     right: Ich glaube, dass das Auto repariert worden ist.
     why:
-      en: "In a subordinate clause *sein* goes last: *repariert worden ist*."
-      fa: "در جملهٔ پیرو *sein* در آخر می‌آید: *repariert worden ist*."
+      en: "In a [[nebensatz]] *sein* goes last: *repariert worden ist*."
+      fa: "در [[nebensatz]]، *sein* آخر از همه می‌آید: *repariert worden ist*. ترتیبش مثل «تعمیر شده است» در فارسی است."
       de: "Im Nebensatz steht *sein* ganz am Ende: *repariert worden ist*."
 
 questions:
@@ -176,8 +190,8 @@ questions:
     options: [geworden, worden, werden]
     answer: worden
     explanation:
-      en: "In the passive the form of *werden* is *worden*, without *ge-*."
-      fa: "در مجهول صورت *werden* می‌شود *worden*، بدون *ge-*."
+      en: "In the [[passiv]] the form of *werden* is *worden*, with no *ge-*."
+      fa: "در [[passiv]]، شکل *werden* می‌شود *worden*، بدون *ge-*."
       de: "Im Passiv heißt es *worden*, ohne *ge-*."
   - id: gap-2
     type: gap-fill
@@ -185,8 +199,8 @@ questions:
     options: [hat, wird, ist]
     answer: ist
     explanation:
-      en: "The *Passiv Perfekt* is formed with *sein*: *ist … worden*."
-      fa: "مجهول در گذشتهٔ نقلی با *sein* ساخته می‌شود: *ist … worden*."
+      en: "The [[passiv]] in the [[perfekt]] takes *sein*, and *mein Fahrrad* (my bike) is like *es*: *ist*."
+      fa: "[[passiv]] در [[perfekt]] با *sein* می‌آید، و *mein Fahrrad* (دوچرخه‌ام) مثل *es* است: *ist*."
       de: "Das Passiv Perfekt bildet man mit *sein*: *ist … worden*."
   - id: gap-3
     type: gap-fill
@@ -194,8 +208,8 @@ questions:
     options: [sind, ist, haben]
     answer: sind
     explanation:
-      en: "*Die Briefe* is plural, so *sein* is *sind*."
-      fa: "*die Briefe* جمع است، پس *sein* به صورت *sind* می‌آید."
+      en: "*Die Briefe* (the letters) is [[plural]], so *sein* is *sind*."
+      fa: "*die Briefe* (نامه‌ها) [[plural]] است، پس *sein* می‌شود *sind*."
       de: "*Die Briefe* ist Plural. Darum heißt es *sind*."
   - id: gap-4
     type: gap-fill
@@ -203,8 +217,8 @@ questions:
     options: [habe, bin, ist]
     answer: bin
     explanation:
-      en: "With *ich* the form of *sein* is *bin*."
-      fa: "با *ich* صورت *sein* می‌شود *bin*."
+      en: "The [[passiv]] in the [[perfekt]] takes *sein*, and with *ich* it is *bin*."
+      fa: "[[passiv]] در [[perfekt]] با *sein* می‌آید و با *ich* شکلش *bin* است."
       de: "Mit *ich* heißt es *bin*."
   - id: gap-5
     type: gap-fill
@@ -212,8 +226,8 @@ questions:
     options: [hat, wird, ist]
     answer: ist
     explanation:
-      en: "In a subordinate clause *sein* stands last: *abgeholt worden ist*."
-      fa: "در جملهٔ پیرو *sein* در آخر می‌آید: *abgeholt worden ist*."
+      en: "In a [[nebensatz]] *sein* goes last: *abgeholt worden ist*."
+      fa: "در [[nebensatz]]، *sein* آخر از همه می‌آید: *abgeholt worden ist*."
       de: "Im Nebensatz steht *sein* am Ende: *abgeholt worden ist*."
   - id: choice-1
     type: multiple-choice
@@ -224,8 +238,8 @@ questions:
       - Das Fenster ist geöffnet geworden.
     answer: Das Fenster ist geöffnet worden.
     explanation:
-      en: "The *Passiv Perfekt* is *sein* + *Partizip II* + *worden*."
-      fa: "مجهول در گذشتهٔ نقلی یعنی *sein* + صفت مفعولی + *worden*."
+      en: "The [[passiv]] in the [[perfekt]] is *sein*, the [[partizip-2]] and *worden*: *Das Fenster ist geöffnet worden.*"
+      fa: "[[passiv]] در [[perfekt]] با *sein*، [[partizip-2]] و *worden* ساخته می‌شود: *Das Fenster ist geöffnet worden.*"
       de: "Das Passiv Perfekt ist *sein* + Partizip II + *worden*."
   - id: choice-2
     type: multiple-choice
@@ -236,8 +250,8 @@ questions:
       - Mein Bruder hat das Auto repariert.
     answer: Mein Bruder hat das Auto repariert.
     explanation:
-      en: "*Von meinem Bruder* names the person who did it: my brother repaired the car."
-      fa: "*von meinem Bruder* کسی را نام می‌برد که کار را انجام داده است: برادرم ماشین را تعمیر کرده است."
+      en: "*Von meinem Bruder* says who did it: my brother repaired the car."
+      fa: "*von meinem Bruder* می‌گوید چه کسی کار را انجام داده است: برادرم ماشین را تعمیر کرده است."
       de: "*Von meinem Bruder* nennt die Person: Mein Bruder hat das Auto repariert."
   - id: choice-3
     type: multiple-choice
@@ -248,104 +262,104 @@ questions:
       - Die Tür wurde geschlossen worden.
     answer: Die Tür ist geschlossen worden.
     explanation:
-      en: "*Wird* becomes *ist*, and *worden* goes after the *Partizip II*."
-      fa: "*wird* به *ist* تبدیل می‌شود و *worden* پس از صفت مفعولی می‌آید."
+      en: "*Wird* becomes *ist*, and *worden* goes after the [[partizip-2]]: *Die Tür ist geschlossen worden.*"
+      fa: "*wird* می‌شود *ist* و *worden* بعد از [[partizip-2]] می‌آید: *Die Tür ist geschlossen worden.*"
       de: "Aus *wird* wird *ist*, und *worden* steht nach dem Partizip II."
   - id: true-1
     type: true-false
     prompt: Mein Handy ist gestohlen geworden.
     answer: false
     explanation:
-      en: "In the passive it is *worden*: *Mein Handy ist gestohlen worden.*"
-      fa: "در مجهول *worden* درست است: *Mein Handy ist gestohlen worden.*"
+      en: "In the [[passiv]] it is *worden*, with no *ge-*: *Mein Handy ist gestohlen worden.*"
+      fa: "در [[passiv]]، *worden* درست است، بدون *ge-*: *Mein Handy ist gestohlen worden.*"
       de: "Im Passiv heißt es *worden*: *Mein Handy ist gestohlen worden.*"
   - id: true-2
     type: true-false
     prompt: Die Straße ist wegen eines Unfalls gesperrt worden.
     answer: true
     explanation:
-      en: "*Ist*, *Partizip II*, *worden* at the end. The sentence is correct."
-      fa: "*ist*، و در پایان جمله صفت مفعولی و *worden*. جمله درست است."
+      en: "*Ist* is in [[position-2]], and the [[partizip-2]] and *worden* are at the end. The sentence is correct."
+      fa: "*ist* در [[position-2]] است و [[partizip-2]] و *worden* آخر جمله‌اند. جمله درست است."
       de: "*Ist*, dann am Ende Partizip II und *worden*. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Die Kinder ist schon abgeholt worden.
     answer: false
     explanation:
-      en: "*Die Kinder* is plural: *Die Kinder sind schon abgeholt worden.*"
-      fa: "*die Kinder* جمع است: *Die Kinder sind schon abgeholt worden.*"
+      en: "*Die Kinder* (the children) is [[plural]]: *Die Kinder sind schon abgeholt worden.*"
+      fa: "*die Kinder* (بچه‌ها) [[plural]] است: *Die Kinder sind schon abgeholt worden.*"
       de: "*Die Kinder* ist Plural: *Die Kinder sind schon abgeholt worden.*"
   - id: true-4
     type: true-false
     prompt: Ich glaube, dass der Brief schon geschickt worden ist.
     answer: true
     explanation:
-      en: "In the subordinate clause *ist* stands last. The sentence is correct."
-      fa: "در جملهٔ پیرو *ist* در آخر آمده است. جمله درست است."
+      en: "In the [[nebensatz]] *ist* comes last. The sentence is correct."
+      fa: "در [[nebensatz]]، *ist* آخر از همه آمده است. جمله درست است."
       de: "Im Nebensatz steht *ist* am Ende. Der Satz ist richtig."
   - id: true-5
     type: true-false
     prompt: Das Paket hat gestern geliefert worden.
     answer: false
     explanation:
-      en: "The *Passiv Perfekt* takes *sein*: *Das Paket ist gestern geliefert worden.*"
-      fa: "مجهول در گذشتهٔ نقلی با *sein* می‌آید: *Das Paket ist gestern geliefert worden.*"
+      en: "The [[passiv]] in the [[perfekt]] takes *sein*, not *haben*: *Das Paket ist gestern geliefert worden.*"
+      fa: "[[passiv]] در [[perfekt]] با *sein* می‌آید، نه با *haben*: *Das Paket ist gestern geliefert worden.*"
       de: "Das Passiv Perfekt hat *sein*: *Das Paket ist gestern geliefert worden.*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Der Termin ist leider verschoben ___ (werden).
     answers: [worden]
     explanation:
-      en: "In the passive the form of *werden* is *worden*."
-      fa: "در مجهول صورت *werden* می‌شود *worden*."
+      en: "In the [[passiv]] the form of *werden* is *worden*."
+      fa: "در [[passiv]]، شکل *werden* می‌شود *worden*."
       de: "Im Passiv heißt die Form von *werden* *worden*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Die Fenster ___ (sein) gestern geputzt worden.
     answers: [sind, waren]
     explanation:
-      en: "*Die Fenster* is plural, so *sein* is *sind* (*waren* makes the *Plusquamperfekt*)."
-      fa: "*die Fenster* جمع است، پس *sein* به صورت *sind* می‌آید (*waren* گذشتهٔ بعید می‌سازد)."
+      en: "*Die Fenster* (the windows) is [[plural]], so *sein* is *sind*. *Waren* also fits, but then the sentence is in the [[plusquamperfekt]]."
+      fa: "*die Fenster* (پنجره‌ها) [[plural]] است، پس *sein* می‌شود *sind*. با *waren* هم جمله درست است، ولی [[plusquamperfekt]] می‌شود."
       de: "*Die Fenster* ist Plural. Darum heißt es *sind* (mit *waren*: Plusquamperfekt)."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Das Auto ist noch nicht ___ (reparieren) worden.
     answers: [repariert]
     explanation:
-      en: "The *Partizip II* of *reparieren* is *repariert*, without *ge-*."
-      fa: "صفت مفعولی *reparieren* می‌شود *repariert*، بدون *ge-*."
+      en: "A verb that ends in *-ieren* takes no *ge-* in the [[partizip-2]]: *repariert*."
+      fa: "فعلی که با *-ieren* تمام می‌شود، در [[partizip-2]] هیچ *ge-* نمی‌گیرد: *repariert*."
       de: "Das Partizip II von *reparieren* ist *repariert*, ohne *ge-*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Wir ___ (sein) leider nicht gefragt worden.
     answers: [sind, waren]
     explanation:
-      en: "With *wir* the form of *sein* is *sind* (*waren* makes the *Plusquamperfekt*)."
-      fa: "با *wir* صورت *sein* می‌شود *sind* (*waren* گذشتهٔ بعید می‌سازد)."
+      en: "With *wir*, *sein* is *sind*. *Waren* also fits, but then the sentence is in the [[plusquamperfekt]]."
+      fa: "با *wir*، *sein* می‌شود *sind*. با *waren* هم جمله درست است، ولی [[plusquamperfekt]] می‌شود."
       de: "Mit *wir* heißt es *sind* (mit *waren*: Plusquamperfekt)."
   - id: typed-1
     type: typed-answer
     prompt: "Passiv Perfekt: Das Paket wurde abgeholt."
     answers: [Das Paket ist abgeholt worden.]
     explanation:
-      en: "*Wurde* becomes *ist*, and *worden* goes after the *Partizip II*: *Das Paket ist abgeholt worden.*"
-      fa: "*wurde* به *ist* تبدیل می‌شود و *worden* پس از صفت مفعولی می‌آید: *Das Paket ist abgeholt worden.*"
+      en: "*Wurde* becomes *ist*, and *worden* goes after the [[partizip-2]]: *Das Paket ist abgeholt worden.*"
+      fa: "*wurde* می‌شود *ist* و *worden* بعد از [[partizip-2]] می‌آید: *Das Paket ist abgeholt worden.*"
       de: "Aus *wurde* wird *ist*, und *worden* steht nach dem Partizip II: *Das Paket ist abgeholt worden.*"
   - id: error-1
     type: find-error
     prompt: Das Haus ist letztes Jahr verkauft geworden.
     answer: geworden
     explanation:
-      en: "In the passive it is *worden*: *Das Haus ist letztes Jahr verkauft worden.*"
-      fa: "در مجهول *worden* درست است: *Das Haus ist letztes Jahr verkauft worden.*"
+      en: "In the [[passiv]] it is *worden*: *Das Haus ist letztes Jahr verkauft worden.*"
+      fa: "در [[passiv]]، *worden* درست است: *Das Haus ist letztes Jahr verkauft worden.*"
       de: "Im Passiv heißt es *worden*: *Das Haus ist letztes Jahr verkauft worden.*"
   - id: error-2
     type: find-error
     prompt: Die Rechnungen ist noch nicht bezahlt worden.
     answer: ist
     explanation:
-      en: "*Die Rechnungen* is plural: *Die Rechnungen sind noch nicht bezahlt worden.*"
-      fa: "*die Rechnungen* جمع است: *Die Rechnungen sind noch nicht bezahlt worden.*"
+      en: "*Die Rechnungen* (the bills) is [[plural]]: *Die Rechnungen sind noch nicht bezahlt worden.*"
+      fa: "*die Rechnungen* (صورت‌حساب‌ها) [[plural]] است: *Die Rechnungen sind noch nicht bezahlt worden.*"
       de: "*Die Rechnungen* ist Plural: *Die Rechnungen sind noch nicht bezahlt worden.*"
   - id: order-1
     type: word-order
@@ -353,16 +367,16 @@ questions:
       - [wann, ist, das Paket, abgeholt, worden]
     end: "?"
     explanation:
-      en: "*Ist* comes after the question word; *abgeholt worden* stands at the end."
-      fa: "*ist* پس از واژهٔ پرسشی می‌آید و *abgeholt worden* در پایان جمله."
+      en: "The [[fragewort]] *wann* comes first, then *ist*. *Abgeholt worden* goes to the end."
+      fa: "اول *wann* می‌آید، که یک [[fragewort]] است، و بعد *ist*. آخر جمله *abgeholt worden* می‌آید."
       de: "*Ist* steht nach dem Fragewort, *abgeholt worden* am Ende."
   - id: order-2
     type: word-order
     answers:
       - ["ich glaube,", dass, das Auto, repariert, worden, ist]
     explanation:
-      en: "In the subordinate clause the verbs stand at the end: *repariert worden ist*."
-      fa: "در جملهٔ پیرو فعل‌ها در پایان جمله می‌آیند: *repariert worden ist*."
+      en: "In the [[nebensatz]] all the verbs go to the end, *ist* last: *repariert worden ist*."
+      fa: "در [[nebensatz]]، همهٔ فعل‌ها آخر جمله می‌آیند و *ist* آخر از همه: *repariert worden ist*."
       de: "Im Nebensatz stehen die Verben am Ende: *repariert worden ist*."
 
 review:
