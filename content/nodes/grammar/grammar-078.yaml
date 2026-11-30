@@ -17,8 +17,14 @@ explanations:
     rule: |
       English says "I like this shirt" and "I'll take this jumper". German says *Dieses Hemd gefällt mir.* and *Ich nehme diesen Pullover.* *Dieser* is a [[demonstrativartikel]]: it takes the place of *der*, *die* or *das* and points to one particular thing.
     points:
-      - |
-        *Dieser* ends in the same letter as the [[artikel]] it replaces: *der* → *dieser*, *die* → *diese*, *das* → *dieses*. English "this" never changes; *dieser* changes with every noun.
+      - text: '*Dieser* ends in the same letter as the [[artikel]] it replaces, so unlike English "this" it changes with every noun:'
+        lines:
+          - label: "*der*"
+            text: "*dieser*"
+          - label: "*die*"
+            text: "*diese*"
+          - label: "*das*"
+            text: "*dieses*"
       - |
         In the [[plural]] the article is always *die*, so it is always *diese*: *Diese Schuhe sind sehr bequem.* English says "these" here.
       - |
@@ -27,8 +33,14 @@ explanations:
     rule: |
       در فارسی می‌گوییم «از این پیراهن خوشم می‌آید» و «این پلیور را برمی‌دارم». در زبان آلمانی به‌جای «این» کلمهٔ *dieser* می‌آید: *Dieses Hemd gefällt mir.* و *Ich nehme diesen Pullover.* کلمهٔ *dieser* یک [[demonstrativartikel]] است: جای *der*، *die* یا *das* را می‌گیرد و به یک چیز مشخص اشاره می‌کند.
     points:
-      - |
-        آخر *dieser* همان حرف آخر [[artikel]] اسم است: *der* می‌شود *dieser*، *die* می‌شود *diese* و *das* می‌شود *dieses*. «این» در فارسی همیشه یکی است، ولی *dieser* با هر اسم عوض می‌شود.
+      - text: "آخر *dieser* همان حرف آخر [[artikel]] اسم است. «این» در فارسی همیشه یکی است، ولی *dieser* با هر اسم عوض می‌شود:"
+        lines:
+          - label: "*der*"
+            text: "*dieser*"
+          - label: "*die*"
+            text: "*diese*"
+          - label: "*das*"
+            text: "*dieses*"
       - |
         در [[plural]] همیشه *die* می‌آید، پس همیشه *diese*: *Diese Schuhe sind sehr bequem.* (این کفش‌ها خیلی راحت‌اند).
       - |
