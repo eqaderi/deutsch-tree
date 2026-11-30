@@ -21,26 +21,26 @@ explanations:
     task: >
       You hear an everyday conversation between a woman and a man who know each other, for example on a train, in a café or in the street. You have 60 seconds to read seven statements, and then you hear the conversation once, with no solved example. For each statement you decide whether it is right (*Richtig*) or wrong (*Falsch*) according to the conversation.
     scoring: >
-      Each right answer is one point, and a wrong or empty answer costs nothing. This part gives 7 of the 30 points of *Hören*, and the 30 points become a score out of 100, with 60 to pass. In this app the part is done when all seven answers in one practice task are right.
+      Each right answer is one point, and a wrong or empty answer costs nothing. This part has 7 of the 30 points of *Hören*; the 30 points become a score out of 100, and you pass with 60. In this app the part is done when all seven answers of one practice task are right.
     approach:
       - "Use the 60 seconds to read all seven statements. Note for each one who it is about and what it says."
       - "The statements follow the order of the conversation. Wait for the first one; once the talk has moved past it, go on to the next."
       - "Tell the two speakers apart by their voices. Many statements are about which of the two does or thinks something."
       - "Listen for the meaning, not for one word. The speakers usually say it in other words, and a statement can be wrong even if it repeats a word you heard."
       - "Listen to the end of what a speaker says. People often correct themselves or add *aber*, *nicht mehr* or *erst*."
-      - "Mark each answer at once and keep listening, because the recording does not stop. The exam plays the conversation only once, so play it here only once too before you check your answers."
+      - "Mark each answer at once and keep listening. The recording sets the pace: all four parts of *Hören* take about 40 minutes. The exam plays the conversation only once, so play it here only once too before you check your answers."
   fa:
     task: >
       گفت‌وگویی روزمره بین یک زن و یک مرد را می‌شنوید که همدیگر را می‌شناسند، مثلاً در قطار، در کافه یا در خیابان. ۶۰ ثانیه وقت دارید هفت جمله را بخوانید و بعد گفت‌وگو بدون نمونهٔ حل‌شده و فقط یک بار پخش می‌شود. برای هر جمله تصمیم می‌گیرید که طبق گفت‌وگو درست (*Richtig*) است یا غلط (*Falsch*).
     scoring: >
-      هر جواب درست یک امتیاز دارد و جواب غلط یا خالی امتیازی کم نمی‌کند. این بخش ۷ امتیاز از ۳۰ امتیاز *Hören* را دارد و این ۳۰ امتیاز به نمره‌ای از ۱۰۰ تبدیل می‌شود که با ۶۰ قبول می‌شوید. در این برنامه، این بخش وقتی تمام‌شده است که در یک تمرین هر هفت جواب درست باشد.
+      هر جواب درست یک امتیاز دارد و جواب غلط یا خالی امتیازی کم نمی‌کند. این بخش ۷ امتیاز از ۳۰ امتیاز مهارت *Hören* را دارد؛ این ۳۰ امتیاز به نمره‌ای از ۱۰۰ تبدیل می‌شود و با ۶۰ قبول می‌شوید. در این برنامه، این بخش وقتی تمام‌شده است که در یک تمرین هر هفت جواب درست باشد.
     approach:
       - "از این ۶۰ ثانیه برای خواندن هر هفت جمله استفاده کنید. برای هر جمله ببینید دربارهٔ چه کسی است و چه می‌گوید."
       - "جمله‌ها به ترتیب گفت‌وگو می‌آیند. منتظر جملهٔ اول بمانید و وقتی گفت‌وگو از آن گذشت، سراغ جملهٔ بعدی بروید."
       - "دو گوینده را از صدایشان از هم تشخیص بدهید. خیلی از جمله‌ها دربارهٔ این است که کدام‌یک از آن دو کاری را می‌کند یا چه فکری دارد."
       - "به معنا گوش کنید، نه به یک کلمه. گوینده‌ها معمولاً همان حرف را با کلمه‌های دیگری می‌زنند، و جمله‌ای که کلمه‌ای از گفت‌وگو را تکرار می‌کند، باز هم ممکن است غلط باشد."
       - "حرف هر گوینده را تا آخر بشنوید. آدم‌ها اغلب حرفشان را اصلاح می‌کنند یا کلمه‌ای مثل *aber*، *nicht mehr* یا *erst* به آن اضافه می‌کنند."
-      - "هر جواب را فوراً علامت بزنید و به گوش دادن ادامه دهید، چون فایل صوتی متوقف نمی‌شود. در امتحان گفت‌وگو فقط یک بار پخش می‌شود، پس این‌جا هم پیش از بررسی جواب‌ها آن را فقط یک بار پخش کنید."
+      - "هر جواب را فوراً علامت بزنید و به گوش دادن ادامه دهید. فایل صوتی سرعت را تعیین می‌کند و هر چهار بخش *Hören* روی هم حدود ۴۰ دقیقه طول می‌کشد. در امتحان گفت‌وگو فقط یک بار پخش می‌شود، پس این‌جا هم پیش از بررسی جواب‌ها آن را فقط یک بار پخش کنید."
   de:
     task: >
       Du hörst ein Gespräch aus dem Alltag. Zwei Personen sprechen
@@ -128,40 +128,40 @@ practice:
         prompt: Michael arbeitet jeden Tag im Büro.
         answer: false
         explanation:
-          en: "He works *zwei Tage in der Woche von zu Hause*: two days a week from home, so not every day at the office."
-          fa: "او *zwei Tage in der Woche von zu Hause* کار می‌کند، یعنی دو روز در هفته از خانه. پس هر روز در دفتر نیست."
+          en: "Michael works two days a week from home (*zwei Tage in der Woche von zu Hause*), so not every day at the office."
+          fa: "*Michael* دو روز در هفته از خانه کار می‌کند (*zwei Tage in der Woche von zu Hause*)، پس هر روز در دفتر نیست."
           de: "Er arbeitet *zwei Tage in der Woche von zu Hause*, also nicht jeden Tag im Büro."
       - id: i3
         type: richtig-falsch
         prompt: Michael fährt normalerweise mit dem Zug zur Arbeit.
         answer: false
         explanation:
-          en: "He usually drives. Only today he takes the train, *weil mein Auto in der Werkstatt ist.*"
-          fa: "او معمولاً با ماشین می‌رود. فقط امروز با قطار آمده است، *weil mein Auto in der Werkstatt ist.* (چون ماشینم در تعمیرگاه است)."
+          en: "Michael usually drives. Only today he takes the train, *weil mein Auto in der Werkstatt ist.*"
+          fa: "*Michael* معمولاً با ماشین می‌رود. فقط امروز با قطار آمده است، *weil mein Auto in der Werkstatt ist.* (چون ماشینم در تعمیرگاه است)."
           de: "Er fährt sonst mit dem Auto. Nur heute fährt er mit dem Zug, *weil mein Auto in der Werkstatt ist*."
       - id: i4
         type: richtig-falsch
         prompt: Sandra besucht ihre Eltern regelmäßig.
         answer: true
         explanation:
-          en: "She visits her parents in Hannover and says: *Das mache ich einmal im Monat.*"
-          fa: "او به دیدن پدر و مادرش در هانوفر می‌رود و می‌گوید: *Das mache ich einmal im Monat.* (این کار را ماهی یک بار می‌کنم)."
+          en: "Sandra visits her parents in Hannover and says: *Das mache ich einmal im Monat.*"
+          fa: "*Sandra* به دیدن پدر و مادرش در هانوفر می‌رود و می‌گوید: *Das mache ich einmal im Monat.* (این کار را ماهی یک بار می‌کنم)."
           de: "Sie besucht ihre Eltern *einmal im Monat*."
       - id: i5
         type: richtig-falsch
         prompt: Sandras Vater kann nach einer Operation noch nicht gut laufen.
         answer: false
         explanation:
-          en: "Her father is well: *Meinem Vater geht es gut.* It was her mother who had the knee operation."
-          fa: "حال پدرش خوب است: *Meinem Vater geht es gut.* مادرش است که زانویش را عمل کرده است."
+          en: "Sandra's father is well: *Meinem Vater geht es gut.* It was her mother who had the knee operation."
+          fa: "حال پدر *Sandra* خوب است: *Meinem Vater geht es gut.* مادرش است که زانویش را عمل کرده است."
           de: "*Meinem Vater geht es gut.* Die Mutter hatte die Operation am Knie."
       - id: i6
         type: richtig-falsch
         prompt: In Leipzig hat Sandra im Chor neue Freunde gefunden.
         answer: true
         explanation:
-          en: "She began to sing in a choir, *und da habe ich schnell Freunde gefunden.*"
-          fa: "او در یک گروه کُر شروع به آواز خواندن کرد، *und da habe ich schnell Freunde gefunden.* (و آن‌جا زود دوست پیدا کردم)."
+          en: "Sandra began to sing in a choir, *und da habe ich schnell Freunde gefunden.*"
+          fa: "*Sandra* در یک گروه کُر شروع به آواز خواندن کرد، *und da habe ich schnell Freunde gefunden.* (و آن‌جا زود دوست پیدا کردم)."
           de: "Sie singt in einem Chor, *und da habe ich schnell Freunde gefunden*."
       - id: i7
         type: richtig-falsch
@@ -222,16 +222,16 @@ practice:
         prompt: Tobias sucht eine neue Wohnung, weil seine Wohnung zu teuer ist.
         answer: false
         explanation:
-          en: "His flat is *zu klein*: his girlfriend is moving in, and two rooms are not enough for two people."
-          fa: "خانه‌اش *zu klein* است، یعنی زیادی کوچک. دوست‌دخترش پیش او می‌آید و دو اتاق برای دو نفر کافی نیست."
+          en: "Tobias's flat is too small (*zu klein*): his girlfriend is moving in, and two rooms are not enough for two people."
+          fa: "خانهٔ *Tobias* زیادی کوچک است (*zu klein*). دوست‌دخترش پیش او می‌آید و دو اتاق برای دو نفر کافی نیست."
           de: "Seine Wohnung ist *zu klein*, denn seine Freundin zieht zu ihm."
       - id: i2
         type: richtig-falsch
         prompt: Die Freundin von Tobias braucht in der neuen Wohnung ein Zimmer zum Arbeiten.
         answer: true
         explanation:
-          en: "She often works at home *und braucht ein eigenes Arbeitszimmer.*"
-          fa: "او اغلب در خانه کار می‌کند *und braucht ein eigenes Arbeitszimmer.* (و یک اتاق کار برای خودش لازم دارد)."
+          en: "Tobias's girlfriend often works at home *und braucht ein eigenes Arbeitszimmer.*"
+          fa: "دوست‌دختر *Tobias* اغلب در خانه کار می‌کند *und braucht ein eigenes Arbeitszimmer.* (و یک اتاق کار برای خودش لازم دارد)."
           de: "Sie arbeitet oft zu Hause *und braucht ein eigenes Arbeitszimmer*."
       - id: i3
         type: richtig-falsch
@@ -270,8 +270,8 @@ practice:
         prompt: Julia geht meistens abends nach der Arbeit laufen.
         answer: false
         explanation:
-          en: "She runs *meistens morgens vor der Arbeit*: mostly in the morning, before work."
-          fa: "او *meistens morgens vor der Arbeit* می‌دود، یعنی بیشتر صبح‌ها پیش از کار، نه عصرها."
+          en: "Julia runs mostly in the morning, before work (*meistens morgens vor der Arbeit*), not in the evening."
+          fa: "*Julia* بیشتر صبح‌ها پیش از کار می‌دود (*meistens morgens vor der Arbeit*)، نه عصرها."
           de: "Sie läuft *meistens morgens vor der Arbeit*."
 
 review:
