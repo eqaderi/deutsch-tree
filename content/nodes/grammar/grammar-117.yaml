@@ -19,20 +19,26 @@ explanations:
     points:
       - |
         Build the [[partizip-2]] as for the [[perfekt]]: *mieten* gives *gemietet*, *stehlen* gives *gestohlen*. A [[trennbares-verb]] has *ge-* in the middle (*eingeladen*), and a verb in *-ieren* takes no *ge-* (*repariert*).
-      - |
-        Before a noun, the [[partizip-2]] takes an ending like any [[adjektiv]]. The ending goes after the whole word: *gemietet* + *-es* gives *ein gemietetes Fahrrad*.
-      - |
-        After *sein* it takes no ending, like any [[adjektiv]]: *Die Tür ist geschlossen.*
+      - text: |
+          The [[partizip-2]] takes an ending like any [[adjektiv]]:
+        lines:
+          - label: "Before a noun"
+            text: "the ending goes after the whole word: *gemietet* + *-es* gives *ein gemietetes Fahrrad*"
+          - label: "After *sein*"
+            text: "no ending: *Die Tür ist geschlossen.*"
   fa:
     rule: |
       در فارسی «شکسته» از «شکستن» می‌آید و می‌گوییم «شیشهٔ شکسته». در زبان آلمانی هم [[partizip-2]] مثل یک [[adjektiv]] همراه اسم می‌آید، فقط پیش از آن: *die geschlossene Tür* (در بسته)، *ein gemietetes Fahrrad* (دوچرخهٔ اجاره‌ای). این کلمه می‌گوید چه کاری روی آن چیز انجام شده است: *ein repariertes Auto* ماشینی است که کسی آن را تعمیر کرده است.
     points:
       - |
         [[partizip-2]] را همان‌طور بسازید که برای [[perfekt]] می‌سازید: *mieten* می‌شود *gemietet* و *stehlen* می‌شود *gestohlen*. در [[trennbares-verb]]، *ge-* وسط می‌آید (*eingeladen*) و فعل‌هایی که به *-ieren* تمام می‌شوند *ge-* نمی‌گیرند (*repariert*).
-      - |
-        پیش از اسم، آخر [[partizip-2]] مثل هر [[adjektiv]] دیگری عوض می‌شود. حرف‌های آخر بعد از کل کلمه می‌آیند: *gemietet* با *-es* می‌شود *gemietetes*، مثل *ein gemietetes Fahrrad*.
-      - |
-        بعد از *sein*، [[partizip-2]] مثل هر [[adjektiv]] دیگری عوض نمی‌شود: *Die Tür ist geschlossen.* (در بسته است)
+      - text: |
+          آخر [[partizip-2]] مثل هر [[adjektiv]] دیگری است:
+        lines:
+          - label: "پیش از اسم"
+            text: "عوض می‌شود و حرف‌های آخر بعد از کل کلمه می‌آیند: *gemietet* با *-es* می‌شود *gemietetes*، مثل *ein gemietetes Fahrrad*"
+          - label: "بعد از *sein*"
+            text: "عوض نمی‌شود: *Die Tür ist geschlossen.* (در بسته است)"
   de:
     rule: >
       Das Partizip II kann wie ein Adjektiv vor einem Nomen stehen. Dann hat

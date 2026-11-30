@@ -17,8 +17,15 @@ explanations:
     rule: |
       English says "everyone except my sister", and German says *alle außer meiner Schwester*: *Alle außer meiner Schwester waren auf der Party.* After *außer* the noun is in the [[dativ]].
     points:
-      - |
-        In the [[dativ]], *der* and *das* become *dem*, and *die* becomes *der*: *außer dem Lehrer*, *außer meiner Schwester*. In the [[plural]] it is *den*, and the noun adds *-n*: *außer den Kindern*.
+      - text: |
+          In the [[dativ]]:
+        lines:
+          - label: "*der* and *das*"
+            text: "become *dem*: *außer dem Lehrer*"
+          - label: "*die*"
+            text: "becomes *der*: *außer meiner Schwester*"
+          - label: "the [[plural]]"
+            text: "takes *den*, and the noun adds *-n*: *außer den Kindern*"
       - |
         A [[personalpronomen]] is in the [[dativ]] too: *mir*, *dir*, *ihm*, *ihr*, *uns*, *euch*, *ihnen*. For example: *Niemand außer dir weiß das.*
       - |
@@ -29,8 +36,15 @@ explanations:
     rule: |
       در فارسی می‌گوییم «همه جز خواهرم». در زبان آلمانی *außer* همان «جز» است: *Alle außer meiner Schwester waren auf der Party.* (همه جز خواهرم در مهمانی بودند). بعد از *außer* اسم در [[dativ]] می‌آید.
     points:
-      - |
-        در [[dativ]]، *der* و *das* می‌شوند *dem*، و *die* می‌شود *der*: *außer dem Lehrer* (جز معلم)، *außer meiner Schwester*. در [[plural]]، *den* می‌آید و خود اسم هم *-n* می‌گیرد: *außer den Kindern* (جز بچه‌ها).
+      - text: |
+          در [[dativ]]:
+        lines:
+          - label: "*der* و *das*"
+            text: "می‌شوند *dem*: *außer dem Lehrer* (جز معلم)"
+          - label: "*die*"
+            text: "می‌شود *der*: *außer meiner Schwester*"
+          - label: "[[plural]]"
+            text: "*den* می‌آید و خود اسم هم *-n* می‌گیرد: *außer den Kindern* (جز بچه‌ها)"
       - |
         هر [[personalpronomen]] هم بعد از *außer* در [[dativ]] می‌آید: *mir*، *dir*، *ihm*، *ihr*، *uns*، *euch* و *ihnen*. مثلاً: *Niemand außer dir weiß das.* (هیچ‌کس جز تو این را نمی‌داند).
       - |
