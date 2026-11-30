@@ -21,20 +21,32 @@ explanations:
         Such verbs are *helfen*, *danken*, *gehören*, *gefallen*, *schmecken* and *passen*. To find the person, ask *Wem?* (to whom).
       - |
         The forms you need most are *mir*, *dir* and *Ihnen*: *Das gefällt mir.* and *Wie geht es dir?* Do not mix them up with the [[akkusativ]] forms *mich*, *dich* and *Sie*.
-      - |
-        For *er*, *sie* and *es*, the pronoun ends like the [[artikel]] in the [[dativ]]: *dem Vater* becomes *ihm*, *der Mutter* becomes *ihr*, and [[plural]] *den Eltern* becomes *ihnen*.
+      - text: "For *er*, *sie* and *es*, the pronoun ends like the [[artikel]] in the [[dativ]]:"
+        lines:
+          - { label: "*dem Vater*", text: "*ihm*" }
+          - { label: "*der Mutter*", text: "*ihr*" }
+          - { label: "*den Eltern* ([[plural]])", text: "*ihnen*" }
       - |
         *Uns* and *euch* are the same as in the [[akkusativ]]: *Hilfst du uns?*
   fa:
     rule: |
       در فارسی می‌گوییم «به من کمک کن». در زبان آلمانی به‌جای «به من» فقط یک کلمه می‌آید: *mir*. این شکلِ [[dativ]] از [[personalpronomen]] است و بعد از فعل‌هایی می‌آید که [[dativ]] می‌گیرند: *Kannst du mir helfen?* (می‌توانی به من کمک کنی)
     points:
-      - |
-        این فعل‌ها مثلاً *helfen* (کمک کردن)، *danken* (تشکر کردن)، *gehören* (مال کسی بودن)، *gefallen* (خوش آمدن)، *schmecken* (خوشمزه بودن) و *passen* (اندازه بودن) هستند. برای پیدا کردن آدمی که در [[dativ]] است، بپرسید *Wem?* (به چه کسی).
+      - text: "برای پیدا کردن آدمی که در [[dativ]] است، بپرسید *Wem?* (به چه کسی). این فعل‌های رایج [[dativ]] می‌گیرند:"
+        lines:
+          - { label: "*helfen*", text: "کمک کردن" }
+          - { label: "*danken*", text: "تشکر کردن" }
+          - { label: "*gehören*", text: "مال کسی بودن" }
+          - { label: "*gefallen*", text: "خوش آمدن" }
+          - { label: "*schmecken*", text: "خوشمزه بودن" }
+          - { label: "*passen*", text: "اندازه بودن" }
       - |
         پرکاربردترین شکل‌ها *mir*، *dir* و *Ihnen* هستند: *Das gefällt mir.* (از این خوشم می‌آید) و *Wie geht es dir?* (حالت چطور است). آن‌ها را با شکل‌های [[akkusativ]]، یعنی *mich*، *dich* و *Sie*، اشتباه نگیرید.
-      - |
-        *ihm*، *ihr* و *ihnen* جای اسمی را می‌گیرند که در [[dativ]] است: *dem Vater* می‌شود *ihm*، *der Mutter* می‌شود *ihr* و *den Eltern* ([[plural]]) می‌شود *ihnen*. حرف آخر هر کدام همان حرف آخر [[artikel]] است: *dem* و *ihm*، *der* و *ihr*، *den* و *ihnen*.
+      - text: "*ihm*، *ihr* و *ihnen* جای اسمی را می‌گیرند که در [[dativ]] است. حرف آخر هر کدام همان حرف آخر [[artikel]] است:"
+        lines:
+          - { label: "*dem Vater*", text: "*ihm*" }
+          - { label: "*der Mutter*", text: "*ihr*" }
+          - { label: "*den Eltern* ([[plural]])", text: "*ihnen*" }
       - |
         *uns* و *euch* همان شکل‌های [[akkusativ]] را دارند: *Hilfst du uns?* (به ما کمک می‌کنی)
   de:

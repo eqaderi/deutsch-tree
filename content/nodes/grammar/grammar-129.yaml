@@ -15,10 +15,14 @@ title:
 explanations:
   en:
     rule: |
-      English says "in the box" for a place and "into the box" for a movement. German asks *Wo?* (where) for a place and *Wohin?* (where to) for a movement to a new place. After a [[wechselpraeposition]], the answer to *Wo?* is in the [[dativ]], and the answer to *Wohin?* in the [[akkusativ]].
+      English says "in the box" for a place and "into the box" for a movement. After a [[wechselpraeposition]], German shows this difference with the [[kasus|case]].
     points:
-      - |
-        There are nine of them: *an*, *auf*, *hinter*, *in*, *neben*, *über*, *unter*, *vor*, *zwischen*. A place (*Wo?*): *Der Computer steht unter dem Tisch.* A movement to a new place (*Wohin?*): *Ich stelle den Computer unter den Tisch.*
+      - text: "There are nine of them: *an*, *auf*, *hinter*, *in*, *neben*, *über*, *unter*, *vor*, *zwischen*. Which [[kasus|case]] follows depends on the question:"
+        lines:
+          - label: "📍 *Wo?* (where)"
+            text: "a place, with the [[dativ]]: *Der Computer steht unter dem Tisch.*"
+          - label: "🎯 *Wohin?* (where to)"
+            text: "a movement to a new place, with the [[akkusativ]]: *Ich stelle den Computer unter den Tisch.*"
       - |
         In English "under the table" is the same in both sentences. In German *unter* stays the same too, but the [[artikel|article]] after it changes: *dem Tisch* for the place, *den Tisch* for the movement.
       - |
@@ -27,10 +31,14 @@ explanations:
         A movement that stays inside one place is still *Wo?*: *Die Kinder laufen im Park.* The children run, but they don't go to a new place, so the [[dativ]] follows.
   fa:
     rule: |
-      در فارسی می‌گوییم «در سینما هستیم» ولی «به سینما می‌رویم»: اولی جا را می‌گوید و دومی مقصد را. در زبان آلمانی سؤالِ جا *Wo?* (کجا) است و سؤالِ مقصد *Wohin?* (به کجا). بعد از هر [[wechselpraeposition]]، جواب *Wo?* در [[dativ]] می‌آید و جواب *Wohin?* در [[akkusativ]].
+      در فارسی می‌گوییم «در سینما هستیم» ولی «به سینما می‌رویم»: اولی جا را می‌گوید و دومی مقصد را. در زبان آلمانی، بعد از هر [[wechselpraeposition]] این فرق را [[kasus]] نشان می‌دهد.
     points:
-      - |
-        این کلمه‌ها ۹ تا هستند: *an*، *auf*، *hinter*، *in*، *neben*، *über*، *unter*، *vor*، *zwischen*. جا (*Wo?*): *Der Computer steht unter dem Tisch.* (کامپیوتر زیر میز است). مقصد (*Wohin?*): *Ich stelle den Computer unter den Tisch.* (کامپیوتر را زیر میز می‌گذارم).
+      - text: "این کلمه‌ها ۹ تا هستند: *an*، *auf*، *hinter*، *in*، *neben*، *über*، *unter*، *vor*، *zwischen*. این‌که کدام [[kasus]] بیاید، به سؤال بستگی دارد:"
+        lines:
+          - label: "📍 *Wo?* (کجا)"
+            text: "برای جا، با [[dativ]]: *Der Computer steht unter dem Tisch.* (کامپیوتر زیر میز است)"
+          - label: "🎯 *Wohin?* (به کجا)"
+            text: "برای مقصد، با [[akkusativ]]: *Ich stelle den Computer unter den Tisch.* (کامپیوتر را زیر میز می‌گذارم)"
       - |
         در فارسی «زیر میز» در هر دو جمله یکی است. در زبان آلمانی هم *unter* همان می‌ماند، ولی [[artikel]] بعد از آن عوض می‌شود: *dem Tisch* برای جا و *den Tisch* برای مقصد.
       - |

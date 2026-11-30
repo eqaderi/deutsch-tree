@@ -17,8 +17,12 @@ explanations:
     rule: |
       English says "The water is cold, but she goes swimming all the same." German says this with *trotzdem* (all the same, still): *Das Wasser ist kalt, trotzdem geht sie schwimmen.* The difference is that after *trotzdem* the verb comes before the subject.
     points:
-      - |
-        The first clause states a fact, and *trotzdem* starts a result you would not expect from it. *Deshalb* is the opposite and starts the result you do expect: *Es regnet, deshalb bleibe ich zu Hause.*
+      - text: "The first clause states a fact, and the second a result of it:"
+        lines:
+          - label: "*trotzdem*"
+            text: "a result you would not expect"
+          - label: "*deshalb*"
+            text: "the opposite, the result you do expect: *Es regnet, deshalb bleibe ich zu Hause.*"
       - |
         *Trotzdem* is an [[adverb]], not a [[konjunktion]]. At the start of a clause it takes position 1 itself, so the verb follows in [[position-2]] and the [[subjekt]] after the verb: *trotzdem geht sie*.
       - |
@@ -29,8 +33,12 @@ explanations:
     rule: |
       در فارسی می‌گوییم «آب سرد است، با این حال به شنا می‌رود». در زبان آلمانی *trotzdem* (با این حال) همین کار را می‌کند: *Das Wasser ist kalt, trotzdem geht sie schwimmen.* فرقش این است که در زبان آلمانی، بعد از *trotzdem* فعل قبل از فاعل می‌آید.
     points:
-      - |
-        جملهٔ اول یک واقعیت را می‌گوید. *trotzdem* نتیجه‌ای را شروع می‌کند که از این واقعیت انتظارش را نداریم. *deshalb* (برای همین) برعکس است و نتیجهٔ طبیعی را می‌گوید: *Es regnet, deshalb bleibe ich zu Hause.* (باران می‌بارد، برای همین در خانه می‌مانم).
+      - text: "جملهٔ اول یک واقعیت را می‌گوید و جملهٔ دوم نتیجه‌ای از آن را:"
+        lines:
+          - label: "*trotzdem*"
+            text: "نتیجه‌ای که از این واقعیت انتظارش را نداریم"
+          - label: "*deshalb* (برای همین)"
+            text: "برعکس، نتیجهٔ طبیعی: *Es regnet, deshalb bleibe ich zu Hause.* (باران می‌بارد، برای همین در خانه می‌مانم)"
       - |
         *trotzdem* یک [[adverb]] است، نه یک [[konjunktion]]. وقتی اول جمله بیاید، خودش جای اول را می‌گیرد. پس فعل در [[position-2]] می‌آید و [[subjekt]] بعد از فعل: *trotzdem geht sie*.
       - |
