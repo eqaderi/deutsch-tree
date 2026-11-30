@@ -6,7 +6,9 @@
 #
 # `equivalent` is the term's name in the grammar of the reader's language,
 # where it has one: Persian grammar's name in `fa`, an everyday English name
-# in `en`. The page shows it beside the name at the first mention.
+# in `en`. The page shows it beside the name at the first mention. A
+# translation of the German name is not an equivalent: a term that only
+# German has (*Satzklammer*, *Nullartikel*) has none (persian-style.md, §3).
 
 # --- Words everyone knows: Persian keeps its own name -----------------------
 
@@ -131,11 +133,11 @@
     en: >-
       The form of the subject. It is the form the dictionary gives: *der
       Mann*. After *sein* (to be) a noun has this form too: *Das ist mein
-      Bruder.* (This is my brother)
+      Bruder.* (This is my brother).
     fa: >-
       شکلی که فاعل جمله دارد. همان شکلی است که در دیکشنری می‌بینید: *der
       Mann*. بعد از *sein* (بودن) هم اسم همین شکل را دارد: *Das ist mein
-      Bruder.* (این برادر من است)
+      Bruder.* (این برادر من است).
 
 - id: akkusativ
   name:
@@ -204,7 +206,7 @@
     en: >-
       The tense for what happens now or usually: *Ich arbeite.* (I work). It
       is also used for the future: *Morgen fahre ich nach Berlin.* (Tomorrow
-      I'm going to Berlin)
+      I'm going to Berlin).
     fa: >-
       زمانی از فعل برای کاری که الان یا همیشه انجام می‌شود: *Ich arbeite.*
       (کار می‌کنم). برای آینده هم به کار می‌رود: *Morgen fahre ich nach
@@ -242,13 +244,13 @@
       Hause.* (She went home). It is used a lot in written stories and
       reports. In speech German speakers use it mainly for a few common verbs,
       such as *sein* (to be) and *haben* (to have): *Ich war müde.* (I was
-      tired)
+      tired).
     fa: >-
       زمان گذشته‌ای که فقط یک کلمه است، مثل «رفت» در فارسی: *Sie ging nach
       Hause.* (به خانه رفت). در داستان و گزارش نوشته‌شده زیاد به کار می‌رود.
       در حرف زدن، آلمانی‌زبان‌ها آن را بیشتر برای چند فعل پرکاربرد به کار
       می‌برند، مثل *sein* (بودن) و *haben* (داشتن): *Ich war müde.* (خسته
-      بودم)
+      بودم).
 
 - id: plusquamperfekt
   name:
@@ -403,7 +405,7 @@
       wanted: *können* (can), *müssen* (must), *dürfen* (may), *wollen*
       (want) and a few more. It always goes with a second verb, which stands
       at the end in its dictionary form: *Ich kann heute nicht kommen.* (I
-      can't come today)
+      can't come today).
     fa: >-
       فعلی که می‌گوید کاری ممکن، لازم، مجاز یا خواستنی است: *können*
       (توانستن)، *müssen* (باید)، *dürfen* (اجازه داشتن)، *wollen* (خواستن) و
@@ -415,8 +417,6 @@
   name:
     en: "*Satzklammer*"
     fa: "*Satzklammer*"
-  equivalent:
-    fa: قاب جمله
   explanation:
     en: >-
       The frame that two parts of the verb make around the rest of a
@@ -461,12 +461,12 @@
       A verb whose first part never splits off: *verstehen* (to understand),
       *bekommen* (to get). Most of them start with *be-*, *ver-*, *er-* or
       *ent-*. Such a verb stays one word in every sentence: *Ich verstehe
-      dich.* (I understand you)
+      dich.* (I understand you).
     fa: >-
       فعلی که بخش اولش هیچ‌وقت جدا نمی‌شود، مثل *verstehen* (فهمیدن) و
       *bekommen* (گرفتن). بیشتر این فعل‌ها با *be-*، *ver-*، *er-* یا *ent-*
       شروع می‌شوند. چنین فعلی در هر جمله‌ای یک کلمه می‌ماند: *Ich verstehe
-      dich.* (حرفت را می‌فهمم)
+      dich.* (حرفت را می‌فهمم).
 
 - id: praefix
   name:
@@ -527,17 +527,18 @@
     fa: وجه شرطی
   explanation:
     en: >-
-      The form of a verb for what is wished, imagined or polite, not for what
-      is real: *Ich hätte gern einen Kaffee.* (I'd like a coffee). Its common
-      forms are the simple past with two dots on the vowel: *hatte* becomes
-      *hätte*, *konnte* becomes *könnte*. It works much like English "would"
-      and "could".
+      The form of a verb for what is not real, such as a wish or an imagined
+      condition, and for politeness: *Ich hätte gern einen Kaffee.* (I'd like
+      a coffee). Its common forms are the simple past with two dots on the
+      vowel: *hatte* becomes *hätte*, *konnte* becomes *könnte*. It works much
+      like English "would" and "could", as in "if I had time, I would come".
     fa: >-
-      شکلی از فعل برای آرزو، خیال یا ادب، نه برای چیزی که واقعاً هست: *Ich
-      hätte gern einen Kaffee.* (یک قهوه می‌خواستم). شکل‌های پرکاربردش همان
-      گذشتهٔ ساده‌اند با دو نقطه روی حرف صدادار: *hatte* می‌شود *hätte* و
-      *konnte* می‌شود *könnte*. در فارسی هم برای ادب و آرزو اغلب فعل گذشته
-      می‌آید: «یک قهوه می‌خواستم»، «کاش خانه بودم».
+      شکلی از فعل برای چیزی که واقعی نیست، مثل آرزو یا شرطی که فقط در خیال
+      است، و برای ادب: *Ich hätte gern einen Kaffee.* (یک قهوه می‌خواستم).
+      شکل‌های پرکاربردش همان گذشتهٔ ساده‌اند با دو نقطه روی حرف صدادار:
+      *hatte* می‌شود *hätte* و *konnte* می‌شود *könnte*. در فارسی هم برای
+      این‌ها اغلب فعل گذشته می‌آید: «یک قهوه می‌خواستم»، «کاش خانه بودم»،
+      «اگر وقت داشتم، می‌آمدم».
 
 - id: indikativ
   name:
@@ -706,7 +707,7 @@
       A part of the sentence that the verb needs to make the sentence
       complete, such as an object or a place. *Suchen* (to look for) is not
       complete without the thing you look for: *Ich suche meinen Schlüssel.*
-      (I'm looking for my key)
+      (I'm looking for my key).
     fa: >-
       بخشی از جمله که فعل به آن نیاز دارد تا جمله کامل شود، مثل مفعول یا یک
       جا. *suchen* (دنبال چیزی گشتن) بدون آن چیز کامل نیست: *Ich suche meinen
@@ -805,8 +806,8 @@
     en: "*Possessivartikel*"
     fa: "*Possessivartikel*"
   equivalent:
-    en: possessive
-    fa: حرف تعریف ملکی
+    en: possessive adjective
+    fa: صفت ملکی
   explanation:
     en: >-
       A word before a noun that says whose it is, like English "my" and
@@ -841,8 +842,8 @@
     en: "*Demonstrativartikel*"
     fa: "*Demonstrativartikel*"
   equivalent:
-    en: demonstrative
-    fa: حرف تعریف اشاره
+    en: demonstrative adjective
+    fa: صفت اشاره
   explanation:
     en: >-
       A word before a noun that points to one particular thing, like English
@@ -875,7 +876,7 @@
     en: "*Frageartikel*"
     fa: "*Frageartikel*"
   equivalent:
-    fa: حرف تعریف پرسشی
+    fa: صفت پرسشی
   explanation:
     en: >-
       *Welcher* before a noun, like English "which": *Welcher Bus fährt zum
@@ -907,24 +908,21 @@
 
 - id: wechselpraeposition
   name:
-    en: "*Wechselpräposition*"
-    fa: "*Wechselpräposition*"
-  equivalent:
     en: two-way preposition
-    fa: حرف اضافهٔ دوحالته
+    fa: "*Wechselpräposition*"
   explanation:
     en: >-
       A preposition such as *in*, *an* or *auf*, after which the noun can
       have two forms. When it says where something is, the noun is in the
       *Dativ* (dative): *Ich bin in der Küche.* (I'm in the kitchen). When it
       says where someone goes, the noun is in the *Akkusativ* (accusative):
-      *Ich gehe in die Küche.* (I'm going into the kitchen)
+      *Ich gehe in die Küche.* (I'm going into the kitchen).
     fa: >-
       نوعی *Präposition* (حرف اضافه)، مثل *in*، *an* یا *auf*، که اسم بعد از
       آن دو شکل می‌تواند داشته باشد. وقتی بگوید چیزی کجاست، اسم در *Dativ*
       (حالت مفعول باواسطه) است: *Ich bin in der Küche.* (در آشپزخانه هستم).
       وقتی بگوید کسی به کجا می‌رود، اسم در *Akkusativ* (حالت مفعولی) است:
-      *Ich gehe in die Küche.* (به آشپزخانه می‌روم)
+      *Ich gehe in die Küche.* (به آشپزخانه می‌روم).
 
 - id: personalpronomen
   name:
@@ -971,12 +969,12 @@
       A word that says what someone or something is like: *groß* (big),
       *neu* (new), *müde* (tired). Before a noun its end changes: *ein neues
       Auto* (a new car). After *sein* (to be) it does not: *Das Auto ist
-      neu.* (The car is new)
+      neu.* (The car is new).
     fa: >-
       کلمه‌ای که می‌گوید کسی یا چیزی چطور است: *groß* (بزرگ)، *neu* (نو)،
       *müde* (خسته). پیش از اسم، آخرش عوض می‌شود: *ein neues Auto* (یک ماشین
       نو). بعد از *sein* (بودن) عوض نمی‌شود: *Das Auto ist neu.* (ماشین نو
-      است)
+      است).
 
 - id: adverb
   name:
@@ -1064,7 +1062,7 @@
     en: degree word
     fa: "*Gradwort*"
   equivalent:
-    fa: قید شدت
+    fa: قید مقدار
   explanation:
     en: >-
       A word such as *sehr* (very) or *ziemlich* (quite) that says how strong
@@ -1251,7 +1249,7 @@
       No article before a noun: *Ich trinke Kaffee.* (I drink coffee).
       English often does the same, with coffee in general or with a plural
       such as "apples". But for a job German has no article where English
-      says "a": *Er ist Koch.* (He is a cook)
+      says "a": *Er ist Koch.* (He is a cook).
     fa: >-
       یعنی اسم هیچ *Artikel* (حرف تعریف) پیش از خود ندارد: *Ich trinke
       Kaffee.* (قهوه می‌نوشم). در فارسی هم «قهوه» همین‌طور تنها می‌آید.
@@ -1260,8 +1258,6 @@
   name:
     en: "*Negativartikel*"
     fa: "*Negativartikel*"
-  equivalent:
-    fa: حرف تعریف منفی
   explanation:
     en: >-
       *Kein* or *keine* before a noun, like English "no": *Ich habe kein
@@ -1400,7 +1396,7 @@
       جمله‌ای که به‌تنهایی کامل است: *Ich bleibe zu Hause.* (در خانه
       می‌مانم). در این جمله، فعلی که با فاعل جور شده در جای دوم است. یک جملهٔ
       دیگر می‌تواند به آن وصل شود: *Ich bleibe zu Hause, weil ich krank bin.*
-      (در خانه می‌مانم، چون مریض هستم)
+      (در خانه می‌مانم، چون مریض هستم).
 
 - id: nebensatz
   name:

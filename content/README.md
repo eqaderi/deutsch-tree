@@ -19,9 +19,9 @@ section below names a complete example of it; for grammar it is
 
    ```yaml
    title:
-     en: Present tense
-     fa: زمان حال
-     de: Präsens
+     en: Verbs in the present
+     fa: فعل در *Präsens* (زمان حال)
+     de: Verben im Präsens
    ```
 
 2. **German inside learner-language text goes in asterisks**: `With *ich* the
@@ -329,7 +329,9 @@ grammar names *Perfekt* «گذشتهٔ نقلی» and *Infinitiv* «مصدر»; 
 *Perfekt* "present perfect". It is plain text in the learner's language and
 may hold German in asterisks. Each language is optional, and so is the whole
 field: a term whose name is already the everyday word (فعل, جمع, verb) has
-none, and English gets one only where an everyday English term exists. On
+none, English gets one only where an everyday English term exists, and a
+term only German has (*Satzklammer*) has none: a translation of the German
+name is not an equivalent (`content/persian-style.md`, §3). On
 the page, the first mention of the term in the rule, the one that opens its
 explanation, shows the name with the equivalent after it in parentheses,
 «*Perfekt* (گذشتهٔ نقلی)», and the explanation starts with both; every
