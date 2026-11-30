@@ -14,27 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Dürfen* says that something is allowed: *Darf ich das Fenster
-      aufmachen?* With *nicht* it says that something is forbidden: *Sie
-      dürfen hier nicht rauchen.* *Nicht* stands before the infinitive at the
-      end. Rules and signs often use *man* (with the form of *er*): *Hier darf
-      man nicht parken.* Like every modal verb, *dürfen* is conjugated in
-      position 2 and the second verb goes to the end as an infinitive. *Ich*
-      and *er* / *sie* / *es* have the same form, *darf*, with no ending, and
-      the vowel changes to *a* in the singular. When the meaning is clear, the
-      infinitive can be dropped: *Darf ich heute ins Kino?*
+    rule: |
+      *Dürfen* is a [[modalverb]] that says something is allowed, like English "may": *Darf ich das Fenster aufmachen?* (May I open the window?) With *nicht* it says that something is forbidden: *Sie dürfen hier nicht rauchen.*
+    points:
+      - |
+        *Darf* stands in [[position-2]], and the second verb goes to the end as an [[infinitiv]]. The two verbs make the [[satzklammer]]: *Die Kinder dürfen heute im Garten spielen.*
+      - |
+        *Nicht* goes right before the [[infinitiv]]: *Hier darf man nicht parken.* Rules and signs often use *man* (one, people), and with *man* the verb has the form of *er*: *darf*.
+      - |
+        With *ich* and with *er/sie/es* the form is *darf*, with no [[endung]]. With *ich*, *du* and *er/sie/es* the *ü* becomes *a*: *du darfst*, but *wir dürfen*.
+      - |
+        When the meaning is clear, the second verb can be left out: *Darf ich heute ins Kino?* (May I go to the cinema today?)
   fa:
-    rule: >
-      *dürfen* می‌گوید کاری مجاز است و اجازهٔ آن هست: *Darf ich das Fenster
-      aufmachen?* همراه با *nicht* می‌گوید کاری ممنوع است: *Sie dürfen hier
-      nicht rauchen.* در این حالت *nicht* پیش از مصدرِ پایان جمله می‌آید.
-      قاعده‌ها و تابلوها اغلب با *man* بیان می‌شوند که صورت سوم‌شخص مفرد
-      می‌گیرد: *Hier darf man nicht parken.* مانند همهٔ فعل‌های وجهی، *dürfen*
-      صرف می‌شود و در جایگاه دوم می‌آید و فعل دوم به شکل مصدر به پایان جمله
-      می‌رود. *ich* و *er* / *sie* / *es* صورت یکسان *darf* را دارند، بدون
-      شناسه، و در مفرد واکهٔ *ü* به *a* تبدیل می‌شود. اگر معنا روشن باشد،
-      مصدر را می‌توان انداخت: *Darf ich heute ins Kino?*
+    rule: |
+      در فارسی می‌پرسیم «اجازه هست پنجره را باز کنم؟» و در زبان آلمانی می‌پرسیم *Darf ich das Fenster aufmachen?* فعل *dürfen* (اجازه داشتن) یک [[modalverb]] است و می‌گوید کاری مجاز است. با *nicht* می‌گوید کاری ممنوع است: *Sie dürfen hier nicht rauchen.*
+    points:
+      - |
+        *darf* در [[position-2]] می‌آید و فعل دوم به شکل [[infinitiv]] به آخر جمله می‌رود. این دو فعل [[satzklammer]] را می‌سازند: *Die Kinder dürfen heute im Garten spielen.*
+      - |
+        *nicht* درست پیش از [[infinitiv]] می‌آید: *Hier darf man nicht parken.* (این‌جا پارک کردن ممنوع است). در قانون‌ها و تابلوها اغلب *man* (آدم، هر کسی) می‌آید و با *man* فعل همان شکل *er* را دارد: *darf*.
+      - |
+        با *ich* و با *er/sie/es* شکل فعل *darf* است و [[endung]] نمی‌گیرد. با *ich*، *du* و *er/sie/es* حرف *ü* به *a* تبدیل می‌شود: *du darfst*، ولی *wir dürfen*.
+      - |
+        اگر معنا روشن باشد، لازم نیست فعل دوم بیاید: *Darf ich heute ins Kino?* (امروز اجازه دارم به سینما بروم؟)
   de:
     rule: >
       Mit *dürfen* sagt man: Etwas ist erlaubt. *Darf ich das Fenster
@@ -45,6 +47,18 @@ explanations:
       Verb steht im Infinitiv am Ende. *Ich* und *er* / *sie* / *es* haben die
       gleiche Form *darf*, ohne Endung. Ist die Bedeutung klar, kann der
       Infinitiv fehlen: *Darf ich heute ins Kino?*
+patterns:
+  - slots:
+      - de: Hier
+        role: other
+      - de: darf
+        role: verb
+      - de: man
+        role: subject
+      - de: nicht
+        role: other
+      - de: parken
+        role: verb-end
 
 table:
   columns:
@@ -89,26 +103,26 @@ mistakes:
   - wrong: Hier darf man rauchen nicht.
     right: Hier darf man nicht rauchen.
     why:
-      en: "*Nicht* stands before the infinitive, and the infinitive is last."
-      fa: "*nicht* پیش از مصدر می‌آید و مصدر در پایان جمله است."
+      en: "*Nicht* goes right before the [[infinitiv]], and the [[infinitiv]] is last: *Hier darf man nicht rauchen.*"
+      fa: "*nicht* درست پیش از [[infinitiv]] می‌آید و [[infinitiv]] آخر جمله است: *Hier darf man nicht rauchen.*"
       de: "*Nicht* steht vor dem Infinitiv. Der Infinitiv steht am Ende."
   - wrong: Darfe ich hier sitzen?
     right: Darf ich hier sitzen?
     why:
-      en: With *ich* the form is *darf*, with no ending.
-      fa: با *ich* صورت فعل *darf* است، بدون شناسه.
+      en: "With *ich* the form is *darf*, with no [[endung]]."
+      fa: "با *ich* شکل فعل *darf* است، بدون [[endung]]."
       de: Bei *ich* heißt es *darf*, ohne Endung.
   - wrong: Du darf hier nicht spielen.
     right: Du darfst hier nicht spielen.
     why:
-      en: With *du* the form is *darfst*.
-      fa: با *du* صورت فعل *darfst* است.
+      en: "With *du* the form is *darfst*."
+      fa: "با *du* شکل فعل *darfst* است."
       de: Bei *du* heißt es *darfst*.
   - wrong: Man dürfen hier nicht schwimmen.
     right: Man darf hier nicht schwimmen.
     why:
-      en: "*Man* takes the form of *er*: *darf*."
-      fa: "*man* صورت سوم‌شخص مفرد می‌گیرد: *darf*."
+      en: "With *man* the verb has the form of *er*: *darf*."
+      fa: "با *man* فعل همان شکل *er* را دارد: *darf*."
       de: "*Man* hat die Form von *er*: *darf*."
 
 questions:
@@ -118,8 +132,8 @@ questions:
     options: [Darf, Darfst, Dürfen]
     answer: Darf
     explanation:
-      en: With *ich* the form is *darf*, with no ending.
-      fa: با *ich* صورت فعل *darf* است، بدون شناسه.
+      en: "With *ich* the form is *darf*, with no [[endung]]."
+      fa: "با *ich* شکل فعل *darf* است، بدون [[endung]]."
       de: Bei *ich* heißt es *darf*, ohne Endung.
   - id: q2
     type: multiple-choice
@@ -127,8 +141,8 @@ questions:
     options: [darf, darfst, dürft]
     answer: darfst
     explanation:
-      en: With *du* the form is *darfst*.
-      fa: با *du* صورت فعل *darfst* است.
+      en: "With *du* the form is *darfst*."
+      fa: "با *du* شکل فعل *darfst* است."
       de: Bei *du* heißt es *darfst*.
   - id: q3
     type: gap-fill
@@ -136,8 +150,8 @@ questions:
     options: [darf, darfst, dürfen]
     answer: darf
     explanation:
-      en: "*Man* takes the form of *er*: *darf*."
-      fa: "*man* صورت سوم‌شخص مفرد می‌گیرد: *darf*."
+      en: "With *man* the verb has the form of *er*: *darf*."
+      fa: "با *man* فعل همان شکل *er* را دارد: *darf*."
       de: "*Man* hat die Form von *er*: *darf*."
   - id: q4
     type: gap-fill
@@ -145,8 +159,8 @@ questions:
     options: [dürft, darfst, dürfen]
     answer: dürft
     explanation:
-      en: With *ihr* the form is *dürft*.
-      fa: با *ihr* صورت فعل *dürft* است.
+      en: "With *ihr* the form is *dürft*."
+      fa: "با *ihr* شکل فعل *dürft* است."
       de: Bei *ihr* heißt es *dürft*.
   - id: q5
     type: gap-fill
@@ -154,8 +168,8 @@ questions:
     options: [darf, dürft, dürfen]
     answer: dürfen
     explanation:
-      en: "*Die Kinder* is *sie* (plural): the form is *dürfen*."
-      fa: "*die Kinder* سوم‌شخص جمع است (*sie*): صورت فعل *dürfen* است."
+      en: "*Die Kinder* is *sie* (they), so the form is *dürfen*."
+      fa: "*die Kinder* (بچه‌ها) مثل *sie* (آن‌ها) است، پس شکل فعل *dürfen* است."
       de: "*Die Kinder* ist *sie* (Plural). Die Form ist *dürfen*."
   - id: q6
     type: multiple-choice
@@ -163,8 +177,8 @@ questions:
     options: [Sie dürfen hier nicht rauchen., Sie dürfen hier rauchen nicht., Sie nicht dürfen hier rauchen.]
     answer: Sie dürfen hier nicht rauchen.
     explanation:
-      en: "*Dürfen* is in position 2; *nicht* stands before the infinitive at the end."
-      fa: "*dürfen* در جایگاه دوم است و *nicht* پیش از مصدرِ پایان جمله می‌آید."
+      en: "*Dürfen* is in [[position-2]]. *Nicht* goes right before *rauchen*, at the end."
+      fa: "*dürfen* در [[position-2]] است. *nicht* درست پیش از *rauchen* می‌آید، که آخر جمله است."
       de: "*Dürfen* steht auf Position 2, *nicht* vor dem Infinitiv am Ende."
   - id: q7
     type: multiple-choice
@@ -173,24 +187,24 @@ questions:
       [Im Kino darf man nicht telefonieren., Im Kino man darf nicht telefonieren., Im Kino darf man telefonieren nicht.]
     answer: Im Kino darf man nicht telefonieren.
     explanation:
-      en: "*Im Kino* is position 1, so *darf* comes second and *man* after it; *nicht telefonieren* closes the sentence."
-      fa: "*im Kino* جایگاه اول است، پس *darf* در جایگاه دوم و *man* پس از آن می‌آید؛ *nicht telefonieren* جمله را به پایان می‌برد."
+      en: "*Im Kino* comes first, so *darf* is in [[position-2]] and *man* follows it. *Nicht telefonieren* ends the sentence."
+      fa: "*im Kino* اول جمله است، پس *darf* در [[position-2]] و *man* بعد از آن می‌آید. *nicht telefonieren* آخر جمله است."
       de: "*Im Kino* ist Position 1. *Darf* steht auf Position 2, dann *man*. *Nicht telefonieren* steht am Ende."
   - id: q8
     type: true-false
     prompt: Dürfen wir hier fotografieren?
     answer: true
     explanation:
-      en: "The question starts with *dürfen*, and the infinitive is at the end. The sentence is correct."
-      fa: "پرسش با *dürfen* آغاز می‌شود و مصدر در پایان است. جمله درست است."
+      en: "The question starts with *dürfen*, and the [[infinitiv]] is at the end. The sentence is correct."
+      fa: "سؤال با *dürfen* شروع می‌شود و [[infinitiv]] آخر جمله است. جمله درست است."
       de: "Die Frage beginnt mit *dürfen*, der Infinitiv steht am Ende. Der Satz ist richtig."
   - id: q9
     type: true-false
     prompt: Hier darf man schwimmen nicht.
     answer: false
     explanation:
-      en: "*Nicht* stands before the infinitive: *Hier darf man nicht schwimmen.*"
-      fa: "*nicht* پیش از مصدر می‌آید: *Hier darf man nicht schwimmen.*"
+      en: "*Nicht* goes right before the [[infinitiv]]: *Hier darf man nicht schwimmen.*"
+      fa: "*nicht* درست پیش از [[infinitiv]] می‌آید: *Hier darf man nicht schwimmen.*"
       de: "*Nicht* steht vor dem Infinitiv: *Hier darf man nicht schwimmen.*"
   - id: q10
     type: true-false
@@ -198,15 +212,15 @@ questions:
     answer: false
     explanation:
       en: "With *er* the form is *darf*, with no *-t*: *Er darf heute nicht kommen.*"
-      fa: "با *er* صورت فعل *darf* است، بدون *-t*: *Er darf heute nicht kommen.*"
+      fa: "با *er* شکل فعل *darf* است، بدون *-t*: *Er darf heute nicht kommen.*"
       de: "Bei *er* heißt es *darf*, ohne *-t*: *Er darf heute nicht kommen.*"
   - id: q11
     type: find-error
     prompt: Man dürfen hier nicht laut sprechen.
     answer: dürfen
     explanation:
-      en: "*Man* takes the form of *er*: *Man darf hier nicht laut sprechen.*"
-      fa: "*man* صورت سوم‌شخص مفرد می‌گیرد: *Man darf hier nicht laut sprechen.*"
+      en: "With *man* the verb has the form of *er*: *Man darf hier nicht laut sprechen.*"
+      fa: "با *man* فعل همان شکل *er* را دارد: *Man darf hier nicht laut sprechen.*"
       de: "*Man* hat die Form von *er*: *Man darf hier nicht laut sprechen.*"
   - id: q12
     type: find-error
@@ -214,7 +228,7 @@ questions:
     answer: darf
     explanation:
       en: "With *du* the form is *darfst*: *Du darfst das Auto nehmen.*"
-      fa: "با *du* صورت فعل *darfst* است: *Du darfst das Auto nehmen.*"
+      fa: "با *du* شکل فعل *darfst* است: *Du darfst das Auto nehmen.*"
       de: "Bei *du* heißt es *darfst*: *Du darfst das Auto nehmen.*"
   - id: q13
     type: word-order
@@ -222,8 +236,8 @@ questions:
       - [darf, ich, hier, sitzen]
     end: "?"
     explanation:
-      en: "In a yes/no question the modal verb comes first, and the infinitive stays at the end."
-      fa: "در پرسش بله یا نه فعل وجهی در آغاز می‌آید و مصدر در پایان جمله می‌ماند."
+      en: "In a yes/no question the [[modalverb]] comes first, and the [[infinitiv]] stays at the end."
+      fa: "در سؤالی که جوابش بله یا نه است، [[modalverb]] اول جمله می‌آید و [[infinitiv]] آخر جمله می‌ماند."
       de: "In der Ja/Nein-Frage steht das Modalverb am Anfang. Der Infinitiv bleibt am Ende."
   - id: q14
     type: word-order
@@ -231,24 +245,24 @@ questions:
       - [wo, darf, man, hier, rauchen]
     end: "?"
     explanation:
-      en: "After the question word comes the modal verb in position 2; the infinitive goes to the end."
-      fa: "پس از واژهٔ پرسشی، فعل وجهی در جایگاه دوم می‌آید و مصدر به پایان جمله می‌رود."
+      en: "After the [[fragewort]] *wo* comes *darf*, in [[position-2]]. The [[infinitiv]] goes to the end."
+      fa: "اول *wo* می‌آید، که یک [[fragewort]] است. بعد *darf* در [[position-2]] می‌آید و [[infinitiv]] آخر جمله."
       de: "Nach dem Fragewort steht das Modalverb auf Position 2. Der Infinitiv steht am Ende."
   - id: q15
     type: typed-gap-fill
     prompt: Mein Sohn ___ (dürfen) heute bei seinem Freund schlafen.
     answers: [darf]
     explanation:
-      en: "*Mein Sohn* is *er*: the form is *darf*."
-      fa: "*mein Sohn* سوم‌شخص مفرد است (*er*): صورت فعل *darf* است."
+      en: "*Mein Sohn* is *er* (he), so the form is *darf*."
+      fa: "*mein Sohn* (پسرم) مثل *er* (او) است، پس شکل فعل *darf* است."
       de: "*Mein Sohn* ist *er*. Die Form ist *darf*."
   - id: q16
     type: typed-gap-fill
     prompt: Entschuldigung, ___ (dürfen) wir hier parken?
     answers: [dürfen]
     explanation:
-      en: With *wir* the form is *dürfen*, like the infinitive.
-      fa: با *wir* صورت فعل *dürfen* است، همانند مصدر.
+      en: "With *wir* the form is *dürfen*, the same as the [[infinitiv]]."
+      fa: "با *wir* شکل فعل *dürfen* است، مثل [[infinitiv]]."
       de: Bei *wir* ist die Form *dürfen*, wie der Infinitiv.
   - id: q17
     type: matching
@@ -259,7 +273,7 @@ questions:
       - [ihr, dürft]
     explanation:
       en: "The forms of *dürfen*: *ich darf*, *du darfst*, *wir dürfen*, *ihr dürft*."
-      fa: "صورت‌های *dürfen*: *ich darf*، *du darfst*، *wir dürfen*، *ihr dürft*."
+      fa: "شکل‌های *dürfen*: *ich darf*، *du darfst*، *wir dürfen*، *ihr dürft*."
       de: "Die Formen von *dürfen*: *ich darf*, *du darfst*, *wir dürfen*, *ihr dürft*."
 
 review:

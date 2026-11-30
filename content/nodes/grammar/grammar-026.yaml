@@ -14,29 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Können* is a modal verb: it says that someone is able to do something
-      (*Ich kann schwimmen.*), that something is possible (*Wir können morgen
-      kommen.*) or that it is allowed (*Kann man hier mit Karte zahlen?*). The
-      modal verb is conjugated and stands in position 2; the second verb goes
-      to the very end as an infinitive. Together they frame the rest of the
-      sentence: this is the *Satzklammer*. In a yes/no question the modal verb
-      moves to position 1, and the infinitive still stays at the end. *Ich*
-      and *er* / *sie* / *es* have the same form, *kann*, with no ending, and
-      the vowel changes to *a* in the singular. When the meaning is clear, the
-      infinitive can be dropped: *Sie kann gut Spanisch.*
+    rule: |
+      In English the second verb follows "can" straight away: "I can't come today". German puts it at the very end: *Ich kann heute nicht kommen.* *Können* (can) is a [[modalverb]]: it says that someone is able to do something, that something is possible or that it is allowed.
+    points:
+      - |
+        *Kann* is the [[konjugiertes-verb]] and stands in [[position-2]]. The second verb goes to the end as an [[infinitiv]], like "come" in "I can come". The two verbs frame the rest of the sentence, and this frame is called the [[satzklammer]].
+      - |
+        In a yes/no question the [[modalverb]] comes first, and the [[infinitiv]] still stays at the end: *Kannst du Gitarre spielen?* After a [[fragewort]] the [[modalverb]] is second: *Wo kann ich hier Brot kaufen?*
+      - |
+        With *ich* and with *er/sie/es* the form is *kann*, with no [[endung]]. With *ich*, *du* and *er/sie/es* the *ö* becomes *a*: *du kannst*, but *wir können*.
+      - |
+        When the meaning is clear, the second verb can be left out: *Sie kann gut Spanisch.* (She speaks Spanish well)
   fa:
-    rule: >
-      *können* یک فعل وجهی است و نشان می‌دهد کسی توانایی کاری را دارد
-      (*Ich kann schwimmen.*)، کاری شدنی است (*Wir können morgen kommen.*) یا
-      اجازهٔ آن هست (*Kann man hier mit Karte zahlen?*). فعل وجهی صرف می‌شود و
-      در جایگاه دوم می‌آید، ولی فعل دوم صرف نمی‌شود و به شکل مصدر به پایان
-      جمله می‌رود. این دو فعل بقیهٔ جمله را در میان می‌گیرند؛ به این قاب
-      جمله (*Satzklammer*) می‌گویند. در پرسش بله یا نه فعل وجهی به جایگاه اول
-      می‌آید و مصدر باز هم در پایان می‌ماند. *ich* و *er* / *sie* / *es*
-      صورت یکسان *kann* را دارند، بدون شناسه، و در مفرد واکهٔ *ö* به *a*
-      تبدیل می‌شود. اگر معنا روشن باشد، مصدر را می‌توان انداخت: *Sie kann gut
-      Spanisch.*
+    rule: |
+      در فارسی می‌گوییم «امروز نمی‌توانم بیایم» و فعل دوم، «بیایم»، آخر جمله است. در زبان آلمانی هم فعل دوم آخر جمله می‌آید، ولی شکلش با فاعل عوض نمی‌شود: *Ich kann heute nicht kommen.* فعل *können* (توانستن) یک [[modalverb]] است و می‌گوید کسی کاری را بلد است، کاری شدنی است یا اجازهٔ آن هست.
+    points:
+      - |
+        *kann* شکلش با فاعل جور می‌شود، یعنی [[konjugiertes-verb]] است، و در [[position-2]] می‌آید. فعل دوم به شکل [[infinitiv]] به آخر جمله می‌رود. این دو فعل مثل یک قاب دور بقیهٔ جمله هستند و اسم این قاب [[satzklammer]] است.
+      - |
+        در سؤالی که جوابش بله یا نه است، [[modalverb]] اول جمله می‌آید و [[infinitiv]] باز هم آخر جمله است: *Kannst du Gitarre spielen?* (گیتار زدن بلدی؟) بعد از یک [[fragewort]]، [[modalverb]] در [[position-2]] است: *Wo kann ich hier Brot kaufen?*
+      - |
+        با *ich* و با *er/sie/es* شکل فعل *kann* است و [[endung]] نمی‌گیرد. با *ich*، *du* و *er/sie/es* حرف *ö* به *a* تبدیل می‌شود: *du kannst*، ولی *wir können*.
+      - |
+        اگر معنا روشن باشد، لازم نیست فعل دوم بیاید: *Sie kann gut Spanisch.* (او اسپانیایی را خوب بلد است). این‌جا معلوم است که منظور *sprechen* (حرف زدن) است.
   de:
     rule: >
       *Können* ist ein Modalverb. Es sagt: Jemand hat eine Fähigkeit (*Ich kann
@@ -66,16 +66,10 @@ table:
 # a bracket under each row joins them, the frame of the sentence.
 diagrams:
   - caption:
-      en: >
-        *Ich kann heute nicht kommen.* and *Kannst du Gitarre spielen?* The
-        modal verb and the infinitive (shaded) frame the rest of the sentence:
-        the *Satzklammer*. In the question the modal verb is in position 1;
-        the infinitive is at the end in both.
-      fa: >
-        *Ich kann heute nicht kommen.* و *Kannst du Gitarre spielen?* فعل وجهی
-        و مصدر (رنگی) بقیهٔ جمله را در میان می‌گیرند: قاب جمله
-        (*Satzklammer*). در پرسش فعل وجهی در جایگاه اول است؛ مصدر در هر دو
-        جمله در پایان می‌آید.
+      en: |
+        *Ich kann heute nicht kommen.* and *Kannst du Gitarre spielen?* In both, the modal verb and the infinitive (shaded) frame the rest of the sentence: the *Satzklammer*. In the question the modal verb comes first; the infinitive is at the end in both.
+      fa: |
+        دو جمله: *Ich kann heute nicht kommen.* و *Kannst du Gitarre spielen?* در هر دو، *Modalverb* (فعل وجهی) و *Infinitiv* (مصدر) رنگی‌اند و مثل یک قاب دور بقیهٔ جمله هستند: *Satzklammer* (قاب جمله). در سؤال، *Modalverb* اول جمله است و *Infinitiv* در هر دو جمله آخر می‌آید.
       de: >
         *Ich kann heute nicht kommen.* und *Kannst du Gitarre spielen?* Das
         Modalverb und der Infinitiv (farbig) sind die Satzklammer um den
@@ -84,7 +78,7 @@ diagrams:
     labels:
       first: { en: position 1, fa: جایگاه اول, de: Position 1 }
       second: { en: position 2, fa: جایگاه دوم, de: Position 2 }
-      end: { en: the end, fa: پایان جمله, de: Ende }
+      end: { en: the end, fa: آخر جمله, de: Ende }
     svg: |
       <svg viewBox="0 0 320 212">
         <!-- Ich kann heute nicht kommen. -->
@@ -145,26 +139,26 @@ mistakes:
   - wrong: Ich kann spielen Gitarre.
     right: Ich kann Gitarre spielen.
     why:
-      en: The infinitive goes to the very end, after everything else.
-      fa: مصدر به پایان جمله می‌رود، پس از همهٔ اجزای دیگر.
+      en: "The [[infinitiv]] goes to the very end, after everything else: *Ich kann Gitarre spielen.*"
+      fa: "[[infinitiv]] به آخر جمله می‌رود، بعد از همهٔ بخش‌های دیگر: *Ich kann Gitarre spielen.*"
       de: Der Infinitiv steht ganz am Ende, nach allen anderen Wörtern.
   - wrong: Er kannt gut kochen.
     right: Er kann gut kochen.
     why:
-      en: With *er*, *sie* and *es* the form is *kann*, with no *-t*.
-      fa: با *er*، *sie* و *es* صورت فعل *kann* است، بدون *-t*.
+      en: "With *er/sie/es* the form is *kann*, with no *-t*."
+      fa: "با *er/sie/es* شکل فعل *kann* است، بدون *-t*."
       de: Bei *er*, *sie* und *es* heißt es *kann*, ohne *-t*.
   - wrong: Du kannst spielst Tennis.
     right: Du kannst Tennis spielen.
     why:
-      en: Only the modal verb is conjugated. The second verb stays an infinitive at the end.
-      fa: فقط فعل وجهی صرف می‌شود؛ فعل دوم به شکل مصدر در پایان جمله می‌ماند.
+      en: "Only *kannst* fits the [[subjekt]]. The second verb stays an [[infinitiv]] at the end: *Du kannst Tennis spielen.*"
+      fa: "فقط *kannst* با فاعل جور می‌شود. فعل دوم به شکل [[infinitiv]] آخر جمله می‌ماند: *Du kannst Tennis spielen.*"
       de: Nur das Modalverb ist konjugiert. Das zweite Verb bleibt im Infinitiv am Ende.
   - wrong: Ich kann zu schwimmen.
     right: Ich kann schwimmen.
     why:
-      en: After a modal verb the infinitive has no *zu*.
-      fa: پس از فعل وجهی، مصدر بدون *zu* می‌آید.
+      en: "After a [[modalverb]] the [[infinitiv]] has no *zu*: *Ich kann schwimmen.*"
+      fa: "بعد از یک [[modalverb]]، [[infinitiv]] بدون *zu* می‌آید: *Ich kann schwimmen.*"
       de: Nach einem Modalverb steht der Infinitiv ohne *zu*.
 
 questions:
@@ -174,8 +168,8 @@ questions:
     options: [kann, kannst, können]
     answer: kann
     explanation:
-      en: With *ich* the form is *kann*, with no ending.
-      fa: با *ich* صورت فعل *kann* است، بدون شناسه.
+      en: "With *ich* the form is *kann*, with no [[endung]]."
+      fa: "با *ich* شکل فعل *kann* است، بدون [[endung]]."
       de: Bei *ich* heißt es *kann*, ohne Endung.
   - id: q2
     type: multiple-choice
@@ -183,8 +177,8 @@ questions:
     options: [Kann, Kannst, Könnt]
     answer: Kannst
     explanation:
-      en: With *du* the form is *kannst*.
-      fa: با *du* صورت فعل *kannst* است.
+      en: "With *du* the form is *kannst*."
+      fa: "با *du* شکل فعل *kannst* است."
       de: Bei *du* heißt es *kannst*.
   - id: q3
     type: gap-fill
@@ -192,8 +186,8 @@ questions:
     options: [kann, kannt, können]
     answer: kann
     explanation:
-      en: "*Meine Schwester* is *sie* (singular): the form is *kann*, the same as with *ich*."
-      fa: "*meine Schwester* سوم‌شخص مفرد است (*sie*): صورت فعل *kann* است، همانند *ich*."
+      en: "*Meine Schwester* is *sie* (she), so the form is *kann*, the same as with *ich*."
+      fa: "*meine Schwester* (خواهرم) مثل *sie* (او) است، پس شکل فعل *kann* است، مثل *ich*."
       de: "*Meine Schwester* ist *sie* (Singular). Die Form ist *kann*, wie bei *ich*."
   - id: q4
     type: gap-fill
@@ -201,8 +195,8 @@ questions:
     options: [kann, könnt, können]
     answer: können
     explanation:
-      en: With *wir* the form is *können*, like the infinitive.
-      fa: با *wir* صورت فعل *können* است، همانند مصدر.
+      en: "With *wir* the form is *können*, the same as the [[infinitiv]]."
+      fa: "با *wir* شکل فعل *können* است، مثل [[infinitiv]]."
       de: Bei *wir* ist die Form *können*, wie der Infinitiv.
   - id: q5
     type: gap-fill
@@ -210,8 +204,8 @@ questions:
     options: [könnt, kannst, können]
     answer: könnt
     explanation:
-      en: With *ihr* the form is *könnt*.
-      fa: با *ihr* صورت فعل *könnt* است.
+      en: "With *ihr* the form is *könnt*."
+      fa: "با *ihr* شکل فعل *könnt* است."
       de: Bei *ihr* heißt es *könnt*.
   - id: q6
     type: multiple-choice
@@ -219,8 +213,8 @@ questions:
     options: [Ich kann heute nicht kommen., Ich kann kommen heute nicht., Ich heute kann nicht kommen.]
     answer: Ich kann heute nicht kommen.
     explanation:
-      en: "*Kann* stands in position 2, the infinitive *kommen* at the very end."
-      fa: "*kann* در جایگاه دوم می‌آید و مصدر *kommen* در پایان جمله."
+      en: "*Kann* stands in [[position-2]], and the second verb, *kommen*, goes to the very end."
+      fa: "*kann* در [[position-2]] می‌آید و فعل دوم، *kommen*، آخر جمله."
       de: "*Kann* steht auf Position 2, der Infinitiv *kommen* ganz am Ende."
   - id: q7
     type: multiple-choice
@@ -228,48 +222,48 @@ questions:
     options: [Herr Lang kann sehr gut tanzen., Herr Lang kann tanzen sehr gut., Herr Lang tanzen kann sehr gut.]
     answer: Herr Lang kann sehr gut tanzen.
     explanation:
-      en: "The modal verb is in position 2 and the infinitive closes the sentence."
-      fa: "فعل وجهی در جایگاه دوم است و مصدر جمله را به پایان می‌برد."
+      en: "The [[modalverb]] *kann* is in [[position-2]], and *tanzen* ends the sentence."
+      fa: "*kann* در [[position-2]] است و *tanzen* آخر جمله می‌آید."
       de: "Das Modalverb steht auf Position 2. Der Infinitiv steht am Ende."
   - id: q8
     type: true-false
     prompt: Ich kann Deutsch sprechen.
     answer: true
     explanation:
-      en: "*Kann* is in position 2 and the infinitive *sprechen* at the end. The sentence is correct."
-      fa: "*kann* در جایگاه دوم و مصدر *sprechen* در پایان است. جمله درست است."
+      en: "*Kann* is in [[position-2]] and *sprechen* at the end. The sentence is correct."
+      fa: "*kann* در [[position-2]] است و *sprechen* آخر جمله. جمله درست است."
       de: "*Kann* steht auf Position 2, *sprechen* am Ende. Der Satz ist richtig."
   - id: q9
     type: true-false
     prompt: Kannst du mir hilfst?
     answer: false
     explanation:
-      en: "Only the modal verb is conjugated: *Kannst du mir helfen?*"
-      fa: "فقط فعل وجهی صرف می‌شود: *Kannst du mir helfen?*"
+      en: "Only *kannst* fits the [[subjekt]]; the second verb stays an [[infinitiv]]: *Kannst du mir helfen?*"
+      fa: "فقط *kannst* با فاعل جور می‌شود و فعل دوم به شکل [[infinitiv]] می‌ماند: *Kannst du mir helfen?*"
       de: "Nur das Modalverb ist konjugiert: *Kannst du mir helfen?*"
   - id: q10
     type: true-false
     prompt: Sie kann sehr gut Englisch.
     answer: true
     explanation:
-      en: "The meaning is clear, so the infinitive (*sprechen*) can be left out. The sentence is correct."
-      fa: "معنا روشن است، پس مصدر (*sprechen*) را می‌توان انداخت. جمله درست است."
+      en: "The meaning is clear, so the second verb (*sprechen*) can be left out. The sentence is correct."
+      fa: "معنا روشن است، پس لازم نیست فعل دوم (*sprechen*) بیاید. جمله درست است."
       de: "Die Bedeutung ist klar. Der Infinitiv (*sprechen*) kann fehlen. Der Satz ist richtig."
   - id: q11
     type: find-error
     prompt: Wir können nicht zu kommen.
     answer: zu
     explanation:
-      en: "After a modal verb the infinitive has no *zu*: *Wir können nicht kommen.*"
-      fa: "پس از فعل وجهی، مصدر بدون *zu* می‌آید: *Wir können nicht kommen.*"
+      en: "After a [[modalverb]] the [[infinitiv]] has no *zu*: *Wir können nicht kommen.*"
+      fa: "بعد از یک [[modalverb]]، [[infinitiv]] بدون *zu* می‌آید: *Wir können nicht kommen.*"
       de: "Nach einem Modalverb steht der Infinitiv ohne *zu*: *Wir können nicht kommen.*"
   - id: q12
     type: find-error
     prompt: Tom kannt sehr gut singen.
     answer: kannt
     explanation:
-      en: "With *er* (Tom) the form is *kann*, with no *-t*: *Tom kann sehr gut singen.*"
-      fa: "با *er* (تام) صورت فعل *kann* است، بدون *-t*: *Tom kann sehr gut singen.*"
+      en: "Tom is *er* (he), so the form is *kann*, with no *-t*: *Tom kann sehr gut singen.*"
+      fa: "تام مثل *er* (او) است، پس شکل فعل *kann* است، بدون *-t*: *Tom kann sehr gut singen.*"
       de: "Bei *er* (Tom) heißt es *kann*, ohne *-t*: *Tom kann sehr gut singen.*"
   - id: q13
     type: word-order
@@ -277,8 +271,8 @@ questions:
       - [kannst, du, Gitarre, spielen]
     end: "?"
     explanation:
-      en: "In a yes/no question the modal verb comes first, and the infinitive stays at the end."
-      fa: "در پرسش بله یا نه فعل وجهی در آغاز می‌آید و مصدر در پایان جمله می‌ماند."
+      en: "In a yes/no question the [[modalverb]] comes first, and the [[infinitiv]] stays at the end."
+      fa: "در سؤالی که جوابش بله یا نه است، [[modalverb]] اول جمله می‌آید و [[infinitiv]] آخر جمله می‌ماند."
       de: "In der Ja/Nein-Frage steht das Modalverb am Anfang. Der Infinitiv bleibt am Ende."
   - id: q14
     type: word-order
@@ -286,24 +280,24 @@ questions:
       - [wo, kann, ich, Brot, kaufen]
     end: "?"
     explanation:
-      en: "After the question word comes the modal verb in position 2; the infinitive goes to the end."
-      fa: "پس از واژهٔ پرسشی، فعل وجهی در جایگاه دوم می‌آید و مصدر به پایان جمله می‌رود."
+      en: "After the [[fragewort]] *wo* comes *kann*, in [[position-2]]. The [[infinitiv]] goes to the end."
+      fa: "اول *wo* می‌آید، که یک [[fragewort]] است. بعد *kann* در [[position-2]] می‌آید و [[infinitiv]] آخر جمله."
       de: "Nach dem Fragewort steht das Modalverb auf Position 2. Der Infinitiv steht am Ende."
   - id: q15
     type: typed-gap-fill
     prompt: ___ (können) man hier mit Karte zahlen?
     answers: [Kann]
     explanation:
-      en: "*Man* takes the form of *er*: *kann*. As a question, it stands first."
-      fa: "*man* با صورت سوم‌شخص مفرد می‌آید: *kann*. در پرسش در آغاز جمله است."
+      en: "With *man* (one, people) the verb has the form of *er*: *kann*. In a yes/no question it comes first."
+      fa: "با *man* (آدم، هر کسی) فعل همان شکل *er* را دارد: *kann*. در سؤالی که جوابش بله یا نه است، این فعل اول جمله می‌آید."
       de: "*Man* hat die Form von *er*: *kann*. In der Frage steht es am Anfang."
   - id: q16
     type: typed-gap-fill
     prompt: Du ___ (können) sehr gut zeichnen.
     answers: [kannst]
     explanation:
-      en: With *du* the form is *kannst*.
-      fa: با *du* صورت فعل *kannst* است.
+      en: "With *du* the form is *kannst*."
+      fa: "با *du* شکل فعل *kannst* است."
       de: Bei *du* heißt es *kannst*.
   - id: q17
     type: matching
@@ -314,7 +308,7 @@ questions:
       - [ihr, könnt]
     explanation:
       en: "The forms of *können*: *ich kann*, *du kannst*, *wir können*, *ihr könnt*."
-      fa: "صورت‌های *können*: *ich kann*، *du kannst*، *wir können*، *ihr könnt*."
+      fa: "شکل‌های *können*: *ich kann*، *du kannst*، *wir können*، *ihr könnt*."
       de: "Die Formen von *können*: *ich kann*, *du kannst*, *wir können*, *ihr könnt*."
 
 review:
