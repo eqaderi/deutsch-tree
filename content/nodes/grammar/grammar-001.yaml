@@ -19,8 +19,16 @@ explanations:
     points:
       - |
         The part that stays is the [[stamm]]. To find it, take *-en* off the [[infinitiv]]: *wohnen* gives *wohn-*.
-      - |
-        Then add the [[endung]] for the subject: *-e* for *ich*, *-st* for *du*, *-t* for *er/sie/es* and *ihr*, *-en* for *wir* and *sie/Sie*. With *wir*, *sie* (they) and *Sie* (polite you) the verb looks just like the [[infinitiv]]: *wir wohnen*.
+      - text: "Then add the [[endung]] for the subject:"
+        lines:
+          - label: "*ich*"
+            text: "*-e*"
+          - label: "*du*"
+            text: "*-st*"
+          - label: "*er/sie/es* and *ihr*"
+            text: "*-t*"
+          - label: "*wir*, *sie* (they) and *Sie* (polite you)"
+            text: "*-en*, so the verb looks just like the [[infinitiv]]: *wir wohnen*."
       - |
         A name takes the ending of the word that could replace it. Anna is *sie*, so *Anna wohnt.* Anna and Tom together are *sie* (they), so *Anna und Tom wohnen.*
       - |
@@ -31,10 +39,16 @@ explanations:
     points:
       - |
         اسم بخش ثابت [[stamm]] است، مثل «خوان» در «می‌خوانم». برای پیدا کردنش، *-en* را از آخر [[infinitiv]] بردارید: *wohnen* می‌شود *wohn-*.
-      - |
-        بعد [[endung]] را به آن اضافه کنید. هر فاعل [[endung]] خودش را دارد: *ich wohne*، *du wohnst*، *er wohnt*. همهٔ شکل‌ها در جدول آمده است.
-      - |
-        *-t* هم با *er/sie/es* (او) می‌آید و هم با *ihr* (شما، چند نفر). *-en* هم با *wir* (ما) می‌آید و هم با *sie* (آن‌ها) و *Sie* (شما، رسمی). این شکل درست مثل [[infinitiv]] است: *wir wohnen*.
+      - text: "بعد [[endung]] را به آن اضافه کنید. هر فاعل [[endung]] خودش را دارد:"
+        lines:
+          - label: "*ich*"
+            text: "*-e*"
+          - label: "*du*"
+            text: "*-st*"
+          - label: "*er/sie/es* (او) و *ihr* (شما، چند نفر)"
+            text: "*-t*"
+          - label: "*wir* (ما)، *sie* (آن‌ها) و *Sie* (شما، رسمی)"
+            text: "*-en*، درست مثل [[infinitiv]]: *wir wohnen*."
       - |
         فاعل می‌تواند اسم یک آدم هم باشد. آنا مثل *sie* (او) است، پس فعل *-t* می‌گیرد: *Anna wohnt.* آنا و تام با هم مثل *sie* (آن‌ها) هستند، پس فعل *-en* می‌گیرد: *Anna und Tom wohnen.*
   de:
