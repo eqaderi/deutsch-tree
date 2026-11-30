@@ -1,9 +1,10 @@
 import { use, useEffect, useId, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
-import type { PackAnswerKey, PackDescription, PackExam, PackModule, PackPart } from '../content-model/pack.ts'
+import type { StoredBook } from '../book-store/index.ts'
+import type { PackAnswerKey, PackExam, PackModule, PackPart } from '../content-model/pack.ts'
 import { useLanguage } from '../language/index.tsx'
 import { MAXIMUM_SCORE, type SheetResult, scoreAnswerSheet, scoreModule } from '../learning-engine/index.ts'
-import { answersOf, type FoundPack, fileOfPack, findPacks, loadAnswerKey, moduleOf } from '../pack-loader/index.ts'
+import { answersOf, fileOfPack, findPacks, loadAnswerKey, moduleOf } from '../pack-loader/index.ts'
 import { AnswerSheet, type SheetMarks, SheetResultView } from './AnswerSheet.tsx'
 import { BookPages } from './BookPages.tsx'
 import { NotFound } from './NotFound.tsx'
@@ -22,33 +23,30 @@ import { BackLink, PageTitle } from './PageTitle.tsx'
 export function PackExamPage() {
   const params = useParams()
   const packs = use(findPacks())
-  const pack = packs.find((candidate) => candidate.id === params.pack)
-  const found = pack && 'description' in pack ? pack : undefined
-  const place = found && moduleOf(found.description, Number(params.exam), params.module ?? '')
-  if (!found || !place) return <NotFound />
+  const listed = packs.find((candidate) => candidate.id === params.pack)
+  const book = listed && 'description' in listed ? listed : undefined
+  const place = book && moduleOf(book.description, Number(params.exam), params.module ?? '')
+  if (!book || !place) return <NotFound />
   return (
     <ModuleView
-      key={`${found.id}/${place.exam.number}/${place.module.id}`}
-      found={found}
+      key={`${book.id}/${place.exam.number}/${place.module.id}`}
+      book={book}
       exam={place.exam}
       module={place.module}
     />
   )
 }
 
-/** A book with its description. */
-type Book = Extract<FoundPack, { description: PackDescription }>
-
 interface ModuleViewProps {
-  found: Book
+  book: StoredBook
   exam: PackExam
   module: PackModule
 }
 
-function ModuleView({ found, exam, module }: ModuleViewProps) {
+function ModuleView({ book, exam, module }: ModuleViewProps) {
   const { strings } = useLanguage()
-  const pack = found.description
-  const key = use(loadAnswerKey(found))
+  const pack = book.description
+  const key = use(loadAnswerKey(book))
   const [search] = useSearchParams()
   const part = module.parts.find((candidate) => String(candidate.number) === search.get('part')) ?? module.parts[0]
   const [marks, setMarks] = useState<Partial<Record<number, SheetMarks>>>({})
@@ -86,12 +84,12 @@ function ModuleView({ found, exam, module }: ModuleViewProps) {
       )}
 
       <div className="exam-view">
-        <BookPages file={fileOfPack(found, exam.pagesFile)} pages={shown.pages} bookPages={shown.sourcePages} />
+        <BookPages file={fileOfPack(book, exam.pagesFile)} pages={shown.pages} bookPages={shown.sourcePages} />
         <div className="exam-view-side">
           {part ? (
             <PartSheet
               key={part.number}
-              book={found}
+              book={book}
               answerKey={key}
               exam={exam}
               module={module}
@@ -114,7 +112,7 @@ function ModuleView({ found, exam, module }: ModuleViewProps) {
 }
 
 interface PartSheetProps {
-  book: Book
+  book: StoredBook
   answerKey: PackAnswerKey | undefined
   exam: PackExam
   module: PackModule
@@ -168,7 +166,7 @@ function PartSheet({ book, answerKey, exam, module, part, marks, onMarks, result
 }
 
 /** The recordings of a listening part, in playing order. They load when the learner presses play. */
-function Recordings({ book, part }: { book: Book; part: PackPart }) {
+function Recordings({ book, part }: { book: StoredBook; part: PackPart }) {
   const { strings } = useLanguage()
   const id = useId()
   return (
