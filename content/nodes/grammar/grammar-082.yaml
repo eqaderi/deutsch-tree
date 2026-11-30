@@ -14,28 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      When a personal pronoun is the object of the verb, it takes its
-      *Akkusativ* form: *mich*, *dich*, *ihn*, *sie*, *es*, *uns*, *euch*,
-      *sie* and *Sie*. It answers *Wen?* (whom?) or *Was?* (what?), after verbs
-      such as *sehen*, *besuchen*, *lieben*, *kennen*, *fragen* and *brauchen*.
-      In the third person only the masculine changes, as with the article:
-      *er* becomes *ihn*, just as *der* becomes *den*. *Sie*, *es* and polite
-      *Sie* stay the same; *ich*, *du*, *wir* and *ihr* have forms of their
-      own. For a thing, the pronoun follows the gender of the noun: *Der Kuchen
-      ist gut. Ich esse ihn.*
+    rule: |
+      English says "he" for the subject and "him" for the object. German does the same: when a [[personalpronomen]] is the [[objekt]] of the verb, it takes its [[akkusativ]] form: *er* becomes *ihn*. *Kennst du ihn?* (Do you know him?)
+    points:
+      - |
+        To find the [[objekt]], ask *Wen?* (whom) or *Was?* (what). Verbs such as *sehen*, *besuchen*, *lieben*, *kennen*, *fragen* and *brauchen* take one.
+      - |
+        *Ich*, *du*, *wir* and *ihr* have forms of their own in the [[akkusativ]]: *mich*, *dich*, *uns*, *euch*. For example: *Ich liebe dich.*
+      - |
+        Of *er*, *sie* and *es*, only *er* changes: *er* becomes *ihn*, just as *der* becomes *den*. *Sie*, *es*, plural *sie* and polite *Sie* stay the same.
+      - |
+        For a thing, the pronoun follows the [[artikel]] of the noun, not English "it". *Kuchen* goes with *der*, so it is *ihn*: *Der Kuchen ist gut. Ich esse ihn.*
   fa:
-    rule: >
-      وقتی ضمیر شخصی مفعول فعل است، در حالت *Akkusativ* (حالت مفعولی) می‌آید:
-      *mich*، *dich*، *ihn*، *sie*، *es*، *uns*، *euch*، *sie* و *Sie*. این
-      ضمیرها به پرسش *Wen?* (چه کسی را؟) یا *Was?* (چه چیزی را؟) پاسخ می‌دهند و
-      پس از فعل‌هایی مانند *sehen*، *besuchen*، *lieben*، *kennen*، *fragen* و
-      *brauchen* می‌آیند. در سوم‌شخص، همانند حرف تعریف، فقط مذکر تغییر می‌کند:
-      *er* به *ihn* تبدیل می‌شود، همان‌طور که *der* به *den*. *sie*، *es* و
-      *Sie* رسمی تغییر نمی‌کنند، ولی *ich*، *du*، *wir* و *ihr* شکل ویژهٔ خود
-      را دارند. در فارسی «مرا» و «او را» می‌گوییم؛ در آلمانی خود ضمیر شکلش را
-      عوض می‌کند. ضمیرِ یک چیز از جنس اسم پیروی می‌کند: *Der Kuchen ist gut.
-      Ich esse ihn.*
+    rule: |
+      در فارسی وقتی «او» [[objekt]] جمله است، بعدش «را» می‌آید: «او را می‌بینم». در زبان آلمانی «را» وجود ندارد و خود [[personalpronomen]] شکلش را عوض می‌کند: *er* می‌شود *ihn*. این شکلِ [[akkusativ]] است: *Ich sehe ihn.* (او را می‌بینم)
+    points:
+      - |
+        برای پیدا کردن [[objekt]] بپرسید *Wen?* (چه کسی را) یا *Was?* (چه چیزی را). فعل‌هایی مثل *sehen* (دیدن)، *kennen* (شناختن) و *brauchen* (لازم داشتن) [[objekt]] می‌گیرند.
+      - |
+        *ich*، *du*، *wir* و *ihr* در [[akkusativ]] شکل خودشان را دارند: *mich*، *dich*، *uns* و *euch*. مثلاً: *Ich liebe dich.* (دوستت دارم)
+      - |
+        از *er*، *sie* و *es* فقط *er* عوض می‌شود: *er* می‌شود *ihn*، همان‌طور که *der* می‌شود *den*. *sie*، *es*، *sie* (آن‌ها) و *Sie* رسمی عوض نمی‌شوند.
+      - |
+        برای یک چیز هم [[personalpronomen]] به [[artikel]] اسم بستگی دارد. *Kuchen* (کیک) با *der* می‌آید، پس *ihn* می‌شود: *Der Kuchen ist gut. Ich esse ihn.* در فارسی برای هر چیزی «آن» یا «ـش» می‌گوییم، ولی در زبان آلمانی نه.
   de:
     rule: >
       Wenn ein Personalpronomen das Objekt ist, steht es im Akkusativ: *mich*,
@@ -43,6 +44,61 @@ explanations:
       oder *Was?*. Bei *er* ist es wie beim Artikel: *er* wird zu *ihn*, so wie
       *der* zu *den* wird. *Sie*, *es* und *Sie* bleiben gleich. Bei Sachen
       kommt das Pronomen vom Artikel: *Der Kuchen ist gut. Ich esse ihn.*
+
+# The pronoun in the second sentence stands for the noun in the first: it is
+# the object, so it takes its Akkusativ form. German only, so no labels.
+diagrams:
+  - caption:
+      en: >
+        *Der Kuchen ist gut. Ich esse ihn.* The pronoun in the second sentence
+        stands for the noun in the first. It is the object, so it takes its
+        *Akkusativ* (accusative) form, and it follows the noun's article: *der*
+        → *ihn*, *die* → *sie*, *das* → *es*.
+      fa: >
+        در *Der Kuchen ist gut. Ich esse ihn.*، کلمهٔ *ihn* در جملهٔ دوم جای
+        *der Kuchen* در جملهٔ اول را می‌گیرد. این ضمیر مفعول است، پس در
+        *Akkusativ* (حالت مفعولی) می‌آید و به *Artikel* (حرف تعریف) اسم بستگی
+        دارد: *der* → *ihn*، *die* → *sie*، *das* → *es*.
+      de: >
+        *Der Kuchen ist gut. Ich esse ihn.* Das Pronomen im zweiten Satz steht
+        für das Nomen im ersten Satz. Es ist das Objekt und steht im Akkusativ:
+        *der* → *ihn*, *die* → *sie*, *das* → *es*.
+    svg: |
+      <svg viewBox="0 0 320 332">
+        <!-- Der Kuchen ist gut. Ich esse ihn. -->
+        <rect class="shade" x="8" y="8" width="120" height="36"/>
+        <text class="label" x="68" y="32" text-anchor="middle">Der Kuchen</text>
+        <text class="label" x="136" y="32">ist gut.</text>
+        <text class="label" x="8" y="92">Ich esse</text>
+        <rect class="shade" x="84" y="68" width="44" height="36"/>
+        <text class="label" x="106" y="92" text-anchor="middle">ihn</text>
+        <text class="label" x="132" y="92">.</text>
+        <line class="line" x1="106" y1="66" x2="106" y2="50"/>
+        <polyline class="line" points="100,54 106,46 112,54"/>
+        <text class="note" x="256" y="92" text-anchor="middle">der → ihn</text>
+        <!-- Die Jacke ist schön. Ich kaufe sie. -->
+        <rect class="shade" x="8" y="120" width="120" height="36"/>
+        <text class="label" x="68" y="144" text-anchor="middle">Die Jacke</text>
+        <text class="label" x="136" y="144">ist schön.</text>
+        <text class="label" x="8" y="204">Ich kaufe</text>
+        <rect class="shade" x="84" y="180" width="44" height="36"/>
+        <text class="label" x="106" y="204" text-anchor="middle">sie</text>
+        <text class="label" x="132" y="204">.</text>
+        <line class="line" x1="106" y1="178" x2="106" y2="162"/>
+        <polyline class="line" points="100,166 106,158 112,166"/>
+        <text class="note" x="256" y="204" text-anchor="middle">die → sie</text>
+        <!-- Das Brot ist frisch. Ich esse es. -->
+        <rect class="shade" x="8" y="232" width="120" height="36"/>
+        <text class="label" x="68" y="256" text-anchor="middle">Das Brot</text>
+        <text class="label" x="136" y="256">ist frisch.</text>
+        <text class="label" x="8" y="316">Ich esse</text>
+        <rect class="shade" x="84" y="292" width="44" height="36"/>
+        <text class="label" x="106" y="316" text-anchor="middle">es</text>
+        <text class="label" x="132" y="316">.</text>
+        <line class="line" x1="106" y1="290" x2="106" y2="274"/>
+        <polyline class="line" points="100,278 106,270 112,278"/>
+        <text class="note" x="256" y="316" text-anchor="middle">das → es</text>
+      </svg>
 
 # The article-change table of content/README.md: each pronoun from its
 # Nominativ form, with the noun it stands for in the third person.
@@ -92,26 +148,26 @@ mistakes:
   - wrong: Ich liebe du.
     right: Ich liebe dich.
     why:
-      en: "*Du* is the subject form. As the object of *lieben* it is *dich*."
-      fa: "*du* شکل فاعلی است. ضمیر در نقش مفعولِ *lieben* می‌شود *dich*."
+      en: "*Du* is for the [[subjekt]]. As the [[objekt]] of *lieben*, it takes its [[akkusativ]] form: *dich*."
+      fa: "*du* برای [[subjekt]] است. وقتی [[objekt]] فعل *lieben* است، شکل [[akkusativ]] آن می‌آید: *dich*."
       de: "*Du* ist das Subjekt. Als Objekt von *lieben* sagt man *dich*."
   - wrong: Der Film ist gut. Ich sehe er heute.
     right: Der Film ist gut. Ich sehe ihn heute.
     why:
-      en: "The film is the object of *sehen*, so *er* becomes *ihn*."
-      fa: "فیلم مفعولِ *sehen* است، پس *er* به *ihn* تبدیل می‌شود."
+      en: "The film is the [[objekt]] of *sehen*, so *er* becomes *ihn*."
+      fa: "فیلم [[objekt]] فعل *sehen* است، پس *er* می‌شود *ihn*."
       de: "Der Film ist das Objekt von *sehen*. Darum wird *er* zu *ihn*."
   - wrong: Der Rock ist schön. Ich kaufe es.
     right: Der Rock ist schön. Ich kaufe ihn.
     why:
-      en: "*Rock* is a *der* noun, so the object pronoun is *ihn*, also for a thing. Do not copy the English “it”."
-      fa: "*Rock* اسم مذکر (*der*) است، پس ضمیر مفعولی‌اش *ihn* است، حتی برای یک چیز. «آن» فارسی را به *es* برنگردانید."
+      en: "*Rock* goes with *der*, so the pronoun is *er*, and in the [[akkusativ]] *ihn*. Do not copy English “it”: a thing can be *ihn* too."
+      fa: "*Rock* (دامن) با *der* می‌آید، پس [[personalpronomen]] آن *er* است و در [[akkusativ]] *ihn*. «آن» فارسی را *es* ترجمه نکنید: برای یک چیز هم *ihn* می‌آید."
       de: "*Rock* hat den Artikel *der*. Das Pronomen im Akkusativ ist *ihn*, auch bei einer Sache."
   - wrong: Besuchst du wir morgen?
     right: Besuchst du uns morgen?
     why:
-      en: "*Wir* is the subject form. As an object it is *uns*."
-      fa: "*wir* شکل فاعلی است. ضمیر در نقش مفعول می‌شود *uns*."
+      en: "*Wir* is for the [[subjekt]]. As the [[objekt]] it is *uns*."
+      fa: "*wir* برای [[subjekt]] است. وقتی [[objekt]] است، می‌شود *uns*."
       de: "*Wir* ist das Subjekt. Als Objekt sagt man *uns*."
 
 questions:
@@ -121,8 +177,8 @@ questions:
     options: [ihn, er, es]
     answer: ihn
     explanation:
-      en: "*Der Film* is the object, so *er* becomes *ihn*."
-      fa: "*der Film* مفعول است، پس *er* به *ihn* تبدیل می‌شود."
+      en: "*Der Film* is the [[objekt]], so *er* becomes *ihn*."
+      fa: "*der Film* [[objekt]] جمله است، پس *er* می‌شود *ihn*."
       de: "*Der Film* ist das Objekt. *Er* wird zu *ihn*."
   - id: gap-2
     type: gap-fill
@@ -130,8 +186,8 @@ questions:
     options: [sie, ihn, es]
     answer: sie
     explanation:
-      en: "*Die Jacke* becomes *sie*, and *sie* stays the same in the *Akkusativ*."
-      fa: "به جای *die Jacke* ضمیر *sie* می‌آید و *sie* در حالت *Akkusativ* تغییر نمی‌کند."
+      en: "*Die Jacke* becomes *sie*, and *sie* stays the same in the [[akkusativ]]."
+      fa: "به‌جای *die Jacke*، *sie* می‌آید. *sie* در [[akkusativ]] عوض نمی‌شود."
       de: "*Die Jacke* wird zu *sie*. *Sie* bleibt im Akkusativ gleich."
   - id: gap-3
     type: gap-fill
@@ -139,8 +195,8 @@ questions:
     options: [es, ihn, sie]
     answer: es
     explanation:
-      en: "*Das Brot* becomes *es*, and *es* stays the same in the *Akkusativ*."
-      fa: "به جای *das Brot* ضمیر *es* می‌آید و *es* در حالت *Akkusativ* تغییر نمی‌کند."
+      en: "*Das Brot* becomes *es*, and *es* stays the same in the [[akkusativ]]."
+      fa: "به‌جای *das Brot*، *es* می‌آید. *es* در [[akkusativ]] عوض نمی‌شود."
       de: "*Das Brot* wird zu *es*. *Es* bleibt im Akkusativ gleich."
   - id: gap-4
     type: gap-fill
@@ -148,8 +204,8 @@ questions:
     options: [sie, ihn, es]
     answer: sie
     explanation:
-      en: "*Die Äpfel* is plural, so the pronoun is *sie*, the same in the *Akkusativ*."
-      fa: "*die Äpfel* جمع است، پس ضمیرش *sie* است که در حالت *Akkusativ* هم همین است."
+      en: "*Die Äpfel* is [[plural]], so the pronoun is *sie*, the same in the [[akkusativ]]."
+      fa: "*die Äpfel* [[plural]] است، پس *sie* می‌آید. *sie* در [[akkusativ]] عوض نمی‌شود."
       de: "*Die Äpfel* ist Plural. Das Pronomen ist *sie*, auch im Akkusativ."
   - id: gap-5
     type: gap-fill
@@ -157,8 +213,8 @@ questions:
     options: [dich, du, dir]
     answer: dich
     explanation:
-      en: "*Du* is the object of *sehen*, so its *Akkusativ* form *dich*."
-      fa: "*du* مفعولِ *sehen* است، پس شکل *Akkusativ* آن می‌آید: *dich*."
+      en: "*Du* is the [[objekt]] of *sehen*, so it takes its [[akkusativ]] form: *dich*."
+      fa: "*du* [[objekt]] فعل *sehen* است، پس شکل [[akkusativ]] آن می‌آید: *dich*."
       de: "*Du* ist das Objekt von *sehen*. Im Akkusativ: *dich*."
   - id: choice-1
     type: multiple-choice
@@ -166,8 +222,8 @@ questions:
     options: [uns, wir, euch]
     answer: uns
     explanation:
-      en: "The object is *wir*, and the *Akkusativ* of *wir* is *uns*."
-      fa: "مفعول *wir* است و شکل *Akkusativ* آن *uns* است."
+      en: "The [[objekt]] is *wir*, and *wir* in the [[akkusativ]] is *uns*."
+      fa: "[[objekt]] جمله *wir* است و *wir* در [[akkusativ]] می‌شود *uns*."
       de: "Das Objekt ist *wir*. Im Akkusativ: *uns*."
   - id: choice-2
     type: multiple-choice
@@ -175,8 +231,8 @@ questions:
     options: [euch, ihr, dich]
     answer: euch
     explanation:
-      en: "You speak to several children (*ihr*), and the *Akkusativ* of *ihr* is *euch*."
-      fa: "با چند کودک حرف می‌زنید (*ihr*) و شکل *Akkusativ* آن *euch* است."
+      en: "You speak to several children, so *ihr*, and *ihr* in the [[akkusativ]] is *euch*."
+      fa: "با چند بچه حرف می‌زنید، پس *ihr* (شما، چند نفر). *ihr* در [[akkusativ]] می‌شود *euch*."
       de: "Man spricht mit mehreren Kindern (*ihr*). Im Akkusativ: *euch*."
   - id: choice-3
     type: multiple-choice
@@ -184,96 +240,96 @@ questions:
     options: [Sie, Ihnen, du]
     answer: Sie
     explanation:
-      en: "Ms Lang is addressed with polite *Sie*, which stays *Sie* in the *Akkusativ*."
-      fa: "خانم لانگ با *Sie* رسمی خطاب می‌شود و *Sie* در حالت *Akkusativ* هم *Sie* است."
+      en: "Ms Lang is addressed with polite *Sie*, and *Sie* stays *Sie* in the [[akkusativ]]."
+      fa: "به خانم لانگ *Sie* رسمی می‌گویید. *Sie* در [[akkusativ]] عوض نمی‌شود."
       de: "Zu *Frau Lang* sagt man *Sie*. Im Akkusativ bleibt es *Sie*."
   - id: true-1
     type: true-false
     prompt: Mein Bruder ist nett. Ich besuche er oft.
     answer: false
     explanation:
-      en: "The brother is the object of *besuchen*: *Ich besuche ihn oft.*"
-      fa: "برادر مفعولِ *besuchen* است: *Ich besuche ihn oft.*"
+      en: "The brother is the [[objekt]] of *besuchen*, so *er* becomes *ihn*: *Ich besuche ihn oft.*"
+      fa: "برادر [[objekt]] فعل *besuchen* است، پس *er* می‌شود *ihn*: *Ich besuche ihn oft.*"
       de: "Der Bruder ist das Objekt von *besuchen*: *Ich besuche ihn oft.*"
   - id: true-2
     type: true-false
     prompt: Wo ist mein Handy? Ich brauche es.
     answer: true
     explanation:
-      en: "*Das Handy* becomes *es*, also in the *Akkusativ*. The sentence is correct."
-      fa: "به جای *das Handy* ضمیر *es* می‌آید، در حالت *Akkusativ* هم. جمله درست است."
+      en: "*Das Handy* becomes *es*, and *es* stays the same in the [[akkusativ]]. The sentence is correct."
+      fa: "به‌جای *das Handy*، *es* می‌آید و *es* در [[akkusativ]] عوض نمی‌شود. جمله درست است."
       de: "*Das Handy* wird zu *es*, auch im Akkusativ. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Der Tee ist kalt. Ich trinke es nicht.
     answer: false
     explanation:
-      en: "*Tee* is a *der* noun, so the object pronoun is *ihn*: *Ich trinke ihn nicht.*"
-      fa: "*Tee* اسم مذکر (*der*) است، پس ضمیر مفعولی‌اش *ihn* است: *Ich trinke ihn nicht.*"
+      en: "*Tee* goes with *der*, so the pronoun is *er*, and in the [[akkusativ]] *ihn*: *Ich trinke ihn nicht.*"
+      fa: "*Tee* (چای) با *der* می‌آید، پس [[personalpronomen]] آن *er* است و در [[akkusativ]] *ihn*: *Ich trinke ihn nicht.*"
       de: "*Tee* hat den Artikel *der*. Im Akkusativ: *Ich trinke ihn nicht.*"
   - id: true-4
     type: true-false
     prompt: Tom, ich frage dich morgen.
     answer: true
     explanation:
-      en: "Tom is the object of *fragen*, so *dich*. The sentence is correct."
-      fa: "تام مفعولِ *fragen* است، پس *dich* می‌آید. جمله درست است."
+      en: "Tom is the [[objekt]] of *fragen*, and *du* in the [[akkusativ]] is *dich*. The sentence is correct."
+      fa: "تام [[objekt]] فعل *fragen* است و *du* در [[akkusativ]] می‌شود *dich*. جمله درست است."
       de: "Tom ist das Objekt von *fragen*: *dich*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Der Salat ist gut. Ich esse ___ (er).
     answers: [ihn]
     explanation:
-      en: "In the *Akkusativ*, *er* becomes *ihn*."
-      fa: "در حالت *Akkusativ*، *er* به *ihn* تبدیل می‌شود."
+      en: "*Der Salat* is the [[objekt]], so *er* becomes *ihn*."
+      fa: "*der Salat* [[objekt]] جمله است، پس *er* می‌شود *ihn*."
       de: "Im Akkusativ wird *er* zu *ihn*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Kennst du ___ (ich)? – Ja, du bist Anna!
     answers: [mich]
     explanation:
-      en: "In the *Akkusativ*, *ich* becomes *mich*."
-      fa: "در حالت *Akkusativ*، *ich* به *mich* تبدیل می‌شود."
+      en: "Here *ich* is the [[objekt]] of *kennen*, so it becomes *mich*."
+      fa: "این‌جا *ich* [[objekt]] فعل *kennen* است، پس می‌شود *mich*."
       de: "Im Akkusativ wird *ich* zu *mich*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Hast du morgen Zeit? Wir besuchen ___ (du).
     answers: [dich]
     explanation:
-      en: "In the *Akkusativ*, *du* becomes *dich*."
-      fa: "در حالت *Akkusativ*، *du* به *dich* تبدیل می‌شود."
+      en: "Here *du* is the [[objekt]] of *besuchen*, so it becomes *dich*."
+      fa: "این‌جا *du* [[objekt]] فعل *besuchen* است، پس می‌شود *dich*."
       de: "Im Akkusativ wird *du* zu *dich*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Das ist Frau Weber. Kennst du ___ (sie)?
     answers: [sie]
     explanation:
-      en: "*Sie* (she) stays *sie* in the *Akkusativ*."
-      fa: "*sie* (او، زن) در حالت *Akkusativ* هم *sie* است."
+      en: "*Sie* (she) stays *sie* in the [[akkusativ]]."
+      fa: "*sie* (او، زن) در [[akkusativ]] عوض نمی‌شود و همان *sie* می‌ماند."
       de: "*Sie* (eine Frau) bleibt im Akkusativ *sie*."
   - id: typed-1
     type: typed-answer
     prompt: "Akkusativ: wir"
     answers: [uns]
     explanation:
-      en: "The *Akkusativ* of *wir* is *uns*."
-      fa: "شکل *Akkusativ* ضمیر *wir* می‌شود *uns*."
+      en: "*Wir* in the [[akkusativ]] is *uns*."
+      fa: "*wir* در [[akkusativ]] می‌شود *uns*."
       de: "*Wir* im Akkusativ: *uns*."
   - id: error-1
     type: find-error
     prompt: Die Uhr ist schön. Ich kaufe ihn.
     answer: ihn
     explanation:
-      en: "*Uhr* is a *die* noun, so the pronoun is *sie*: *Ich kaufe sie.*"
-      fa: "*Uhr* اسم مؤنث (*die*) است، پس ضمیرش *sie* است: *Ich kaufe sie.*"
+      en: "*Uhr* goes with *die*, so the pronoun is *sie*, also in the [[akkusativ]]: *Ich kaufe sie.*"
+      fa: "*Uhr* (ساعت) با *die* می‌آید، پس [[personalpronomen]] آن *sie* است، در [[akkusativ]] هم: *Ich kaufe sie.*"
       de: "*Uhr* hat den Artikel *die*. Das Pronomen ist *sie*: *Ich kaufe sie.*"
   - id: error-2
     type: find-error
     prompt: Mama, ich liebe du.
     answer: du
     explanation:
-      en: "As the object of *lieben*, *du* becomes *dich*."
-      fa: "*du* در نقش مفعولِ *lieben* به *dich* تبدیل می‌شود."
+      en: "*Du* is the [[objekt]] of *lieben*, so it becomes *dich*: *Mama, ich liebe dich.*"
+      fa: "*du* [[objekt]] فعل *lieben* است، پس می‌شود *dich*: *Mama, ich liebe dich.*"
       de: "Als Objekt von *lieben* wird *du* zu *dich*."
   - id: match-1
     type: matching
@@ -284,8 +340,8 @@ questions:
       - [wir, uns]
       - [ihr, euch]
     explanation:
-      en: "The *Akkusativ* forms: *mich*, *dich*, *ihn*, *uns*, *euch*."
-      fa: "شکل‌های حالت *Akkusativ*: *mich*، *dich*، *ihn*، *uns*، *euch*."
+      en: "The [[akkusativ]] forms: *mich*, *dich*, *ihn*, *uns*, *euch*."
+      fa: "شکل‌های [[akkusativ]]: *mich*، *dich*، *ihn*، *uns* و *euch*."
       de: "Die Formen im Akkusativ: *mich*, *dich*, *ihn*, *uns*, *euch*."
 
 review:
