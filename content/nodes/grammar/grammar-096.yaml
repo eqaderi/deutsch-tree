@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-082, grammar-088]
 title:
   en: "Reflexive verbs and pronouns, *Akkusativ*"
-  fa: "فعل‌ها و ضمیرهای انعکاسی در حالت *Akkusativ*"
+  fa: "*reflexives Verb* (فعل انعکاسی) و *Reflexivpronomen* (ضمیر انعکاسی) در *Akkusativ*"
   de: "Reflexive Verben und Reflexivpronomen im Akkusativ"
 
 explanations:
@@ -79,12 +79,12 @@ patterns:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
     - en: "*Akkusativ*: another person"
-      fa: "حالت *Akkusativ*: شخص دیگر"
+      fa: "*Akkusativ*: آدم دیگر"
       de: "Akkusativ: eine andere Person"
     - en: "Reflexive: the subject itself"
-      fa: "ضمیر انعکاسی: خود فاعل"
+      fa: "*Reflexivpronomen*: خود فاعل"
       de: "Reflexivpronomen: das Subjekt selbst"
     - { en: Example, fa: مثال, de: Beispiel }
   rows:

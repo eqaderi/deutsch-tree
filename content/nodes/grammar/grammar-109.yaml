@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-075, grammar-108]
 title:
   en: "Adjective endings without article"
-  fa: "پایانهٔ صفت بدون حرف تعریف"
+  fa: "آخر *Adjektiv* (صفت) بدون *Artikel*"
   de: "Adjektivendungen ohne Artikel"
 
 explanations:
@@ -129,9 +129,9 @@ diagrams:
 # ending is the ending of the article that is missing (der -> -er, dem -> -em).
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Akkusativ*", fa: "حالت *Akkusativ*", de: Akkusativ }
-    - { en: "*Dativ*", fa: "حالت *Dativ*", de: Dativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Akkusativ*", fa: "*Akkusativ*", de: Akkusativ }
+    - { en: "*Dativ*", fa: "*Dativ*", de: Dativ }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [frischer Fisch, frischen Fisch, frischem Fisch, Ich esse gern frischen Fisch.]

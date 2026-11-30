@@ -441,7 +441,7 @@ montags · dienstags · mittwochs · donnerstags · freitags · samstags · sonn
 **A2-W6.2 First, then, suddenly: the order of events** · اول، بعد، ناگهان: ترتیب رویدادها · Zuerst, dann, plötzlich: die Reihenfolge · 23 words  
 damals · endlich · plötzlich · zuerst · zuletzt · vorher · vorbei · wieder · erst · erstens · zweitens · drittens · viertens · beenden · verschieben · passieren · klappen · versuchen · planen · (sich) vorbereiten · organisieren · sich beeilen · lassen
 
-**A2-W6.3 Because, that, if: connecting words** · چون، که، اگر: واژه‌های ربط · Weil, dass, wenn: Verbindungswörter · 25 words  
+**A2-W6.3 Because, that, if: connecting words** · چون، که، اگر: کلمه‌های ربط · Weil, dass, wenn: Verbindungswörter · 25 words  
 als · dass · weil · wenn · deshalb · außerdem · sonst · doch · mal · sogar · eigentlich · außer · wegen · anders · selbst · eigen · einzeln · verschieden · her · hin · heraus · herein · dabei · genau · fast
 
 **A2-W6.4 Countries, numbers and amounts** · کشورها، عددها و مقدارها · Länder, Zahlen und Mengen · 26 words  

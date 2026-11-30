@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-177]
 title:
   en: "Embedded relative clause"
-  fa: "جملهٔ موصولی در میان جملهٔ پایه"
+  fa: "*Relativsatz* (جملهٔ موصولی) وسط *Hauptsatz*"
   de: "Relativsatz in der Mitte vom Hauptsatz"
 
 explanations:
@@ -60,10 +60,10 @@ patterns:
 
 table:
   columns:
-    - { en: "Position 1: noun", fa: "جایگاه اول: اسم", de: "Position 1: Nomen" }
-    - { en: Relative clause, fa: جملهٔ موصولی, de: Relativsatz }
-    - { en: "Position 2: verb", fa: "جایگاه دوم: فعل", de: "Position 2: Verb" }
-    - { en: Rest of the main clause, fa: بقیهٔ جملهٔ پایه, de: Rest vom Hauptsatz }
+    - { en: "Position 1: noun", fa: "جای اول: اسم", de: "Position 1: Nomen" }
+    - { en: Relative clause, fa: "*Relativsatz*", de: Relativsatz }
+    - { en: "Position 2: verb", fa: "جای دوم: فعل", de: "Position 2: Verb" }
+    - { en: Rest of the main clause, fa: "بقیهٔ *Hauptsatz*", de: Rest vom Hauptsatz }
   rows:
     - ["Der Mann,", "der dort steht,", ist, mein Chef.]
     - ["Die Frau,", "die neben uns wohnt,", arbeitet, im Krankenhaus.]
@@ -86,7 +86,7 @@ diagrams:
       fa: >
         در *Der Mann ist mein Chef.* کلمهٔ *ist* در *Position 2* (جایگاه دوم)
         است. در *Der Mann, der dort steht, ist mein Chef.* بلافاصله بعد از *Der
-        Mann* یک *Relativsatz* (جملهٔ موصولی) آمده است. این دو با هم جایگاه
+        Mann* یک *Relativsatz* (جملهٔ موصولی) آمده است. این دو با هم جای
         اول را می‌گیرند، پس *ist* باز هم دوم است و بعد از ویرگول دوم می‌آید.
       de: >
         In *Der Mann ist mein Chef.* ist *Der Mann* Position 1 und *ist*
@@ -96,8 +96,8 @@ diagrams:
     labels:
       main: { en: main clause, fa: جملهٔ پایه, de: Hauptsatz }
       inside: { en: with a relative clause, fa: با جملهٔ موصولی, de: mit Relativsatz }
-      pos1: { en: position 1, fa: جایگاه اول, de: Position 1 }
-      pos2: { en: position 2, fa: جایگاه دوم, de: Position 2 }
+      pos1: { en: position 1, fa: جای اول, de: Position 1 }
+      pos2: { en: position 2, fa: جای دوم, de: Position 2 }
     svg: |
       <svg viewBox="0 0 320 254">
         <text class="note" x="160" y="16" text-anchor="middle">{{main}}</text>

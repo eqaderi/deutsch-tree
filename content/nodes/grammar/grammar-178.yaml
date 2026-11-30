@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-062, grammar-177]
 title:
   en: "Relative clause, *Akkusativ*"
-  fa: "جملهٔ موصولی در حالت *Akkusativ*"
+  fa: "*Relativsatz* (جملهٔ موصولی) در *Akkusativ*"
   de: "Relativsatz im Akkusativ"
 
 explanations:
@@ -36,7 +36,7 @@ explanations:
       - |
         اسم تعیین می‌کند که [[relativpronomen]] از *der*، *die* یا *das* ساخته شود. [[kasus]] آن را کارش در [[relativsatz]] تعیین می‌کند، نه [[hauptsatz]]. در *Kennst du den Mann, der neben Anna sitzt?* کلمهٔ *der* [[subjekt]] *sitzt* است، هرچند پیش از آن *den Mann* آمده است.
       - |
-        در این حالت [[relativsatz]] [[subjekt]] خودش را دارد، مثل *wir*. این فاعل معمولاً بلافاصله بعد از [[relativpronomen]] می‌آید. [[konjugiertes-verb]] با همین فاعل جور می‌شود و به آخر می‌رود: *der Schlüssel, den ich verloren habe*.
+        وقتی [[relativpronomen]] [[objekt]] است، [[relativsatz]] [[subjekt]] خودش را دارد، مثل *wir*. این فاعل معمولاً بلافاصله بعد از [[relativpronomen]] می‌آید. [[konjugiertes-verb]] با همین فاعل جور می‌شود و به آخر می‌رود: *der Schlüssel, den ich verloren habe*.
   de:
     rule: >
       Ist das Relativpronomen im Relativsatz das Objekt, steht es im
@@ -72,9 +72,9 @@ patterns:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "Pronoun in the *Nominativ*", fa: "ضمیر موصولی در حالت *Nominativ*", de: Relativpronomen im Nominativ }
-    - { en: "Pronoun in the *Akkusativ*", fa: "ضمیر موصولی در حالت *Akkusativ*", de: Relativpronomen im Akkusativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "Pronoun in the *Nominativ*", fa: "*Relativpronomen* در *Nominativ*", de: Relativpronomen im Nominativ }
+    - { en: "Pronoun in the *Akkusativ*", fa: "*Relativpronomen* در *Akkusativ*", de: Relativpronomen im Akkusativ }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Tisch, der, den, "der Tisch, den wir kaufen"]

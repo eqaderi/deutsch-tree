@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-096, grammar-126]
 title:
   en: "Verbs with fixed prepositions"
-  fa: "فعل‌هایی با حرف اضافهٔ ثابت"
+  fa: "*Verb mit Präposition* (فعل با حرف اضافهٔ ثابت)"
   de: "Verben mit festen Präpositionen"
 
 explanations:
@@ -56,9 +56,9 @@ explanations:
 
 table:
   columns:
-    - { en: Verb with preposition, fa: فعل و حرف اضافه, de: Verb mit Präposition }
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: After the preposition, fa: پس از حرف اضافه, de: Nach der Präposition }
+    - { en: Verb with preposition, fa: "فعل و *Präposition*", de: Verb mit Präposition }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: After the preposition, fa: "بعد از *Präposition*", de: Nach der Präposition }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [warten auf + Akkusativ, der Bus, auf den Bus, Ich warte auf den Bus.]

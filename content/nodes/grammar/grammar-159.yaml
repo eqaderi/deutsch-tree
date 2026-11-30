@@ -72,10 +72,10 @@ patterns:
 
 table:
   columns:
-    - { en: Main clause, fa: جملهٔ پایه, de: Hauptsatz }
-    - { en: Conjunction, fa: حرف ربط, de: Konjunktion }
+    - { en: Main clause, fa: "*Hauptsatz*", de: Hauptsatz }
+    - { en: Conjunction, fa: "*Konjunktion*", de: Konjunktion }
     - { en: The rest, fa: بقیهٔ جمله, de: Rest }
-    - { en: "End: verb", fa: "پایان جمله: فعل", de: "Ende: Verb" }
+    - { en: "End: verb", fa: "آخر جمله: فعل", de: "Ende: Verb" }
   rows:
     - ["Es tut mir leid,", dass, ich zu spät, komme.]
     - ["Ich glaube,", dass, Anna heute nicht, kommt.]

@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-139, grammar-144]
 title:
   en: "Subordinate clause word order"
-  fa: "ترتیب واژه‌ها در جملهٔ پیرو"
+  fa: "ترتیب کلمه‌ها در *Nebensatz* (جملهٔ پیرو)"
   de: "Wortstellung im Nebensatz"
 
 explanations:
@@ -105,15 +105,11 @@ diagrams:
         Verb *bleibe* direkt danach. Die Verben sind farbig.
     labels:
       main:
-        {
-          en: "main clause: verb in position 2",
-          fa: "جملهٔ پایه: فعل در جایگاه دوم",
-          de: "Hauptsatz: Verb auf Position 2",
-        }
+        { en: "main clause: verb in position 2", fa: "جملهٔ پایه: فعل در جای دوم", de: "Hauptsatz: Verb auf Position 2" }
       sub: { en: "subordinate clause: verb at the end", fa: "جملهٔ پیرو: فعل آخر جمله", de: "Nebensatz: Verb am Ende" }
       first: { en: "subordinate clause first", fa: "جملهٔ پیرو اول می‌آید", de: "Nebensatz zuerst" }
-      pos1: { en: position 1, fa: جایگاه اول, de: Position 1 }
-      pos2: { en: position 2, fa: جایگاه دوم, de: Position 2 }
+      pos1: { en: position 1, fa: جای اول, de: Position 1 }
+      pos2: { en: position 2, fa: جای دوم, de: Position 2 }
     svg: |
       <svg viewBox="0 0 320 292">
         <text class="note" x="160" y="18" text-anchor="middle">{{main}}</text>
@@ -151,11 +147,11 @@ diagrams:
 
 table:
   columns:
-    - { en: Main clause, fa: جملهٔ پایه, de: Hauptsatz }
-    - { en: Conjunction, fa: حرف ربط, de: Konjunktion }
+    - { en: Main clause, fa: "*Hauptsatz*", de: Hauptsatz }
+    - { en: Conjunction, fa: "*Konjunktion*", de: Konjunktion }
     - { en: Subject, fa: فاعل, de: Subjekt }
-    - { en: Middle, fa: میانهٔ جمله, de: Mitte }
-    - { en: "End: verb", fa: "پایان جمله: فعل", de: "Ende: Verb" }
+    - { en: Middle, fa: وسط جمله, de: Mitte }
+    - { en: "End: verb", fa: "آخر جمله: فعل", de: "Ende: Verb" }
   rows:
     - ["Ich bleibe zu Hause,", weil, ich, krank, bin.]
     - ["Ich weiß,", dass, du, morgen, arbeiten musst.]

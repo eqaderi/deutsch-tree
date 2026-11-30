@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-141, grammar-157]
 title:
   en: "Indirect question with question word"
-  fa: "پرسش غیرمستقیم با واژهٔ پرسشی"
+  fa: "*indirekte Frage* (سؤال غیرمستقیم) با *Fragewort*"
   de: "Indirekte Frage mit Fragewort"
 
 explanations:
@@ -105,10 +105,10 @@ diagrams:
 
 table:
   columns:
-    - { en: "W-question", fa: پرسش با واژهٔ پرسشی, de: W-Frage }
+    - { en: "W-question", fa: "*W-Frage*", de: W-Frage }
     - {
         en: "Indirect question: verb at the end",
-        fa: "پرسش غیرمستقیم: فعل در پایان",
+        fa: "*indirekte Frage*: فعل آخر جمله",
         de: "Indirekte Frage: Verb am Ende",
       }
   rows:
