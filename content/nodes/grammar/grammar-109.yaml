@@ -14,27 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      When no article stands before the noun, the adjective takes the ending
-      the article would have had, so it shows the gender and the case by
-      itself: *der* gives *-er*, *die* gives *-e*, *das* gives *-es*, *den*
-      gives *-en*, and *dem* gives *-em*. So *frischer Fisch*, *frische
-      Milch*, *frisches Brot*; *Ich esse gern frischen Fisch*; *Tee mit
-      frischer Milch*; *bei schlechtem Wetter*. This happens with food,
-      drinks and materials, with plurals (*kleine Kinder*), and in many
-      greetings and wishes: *Guten Morgen!*, *Schönes Wochenende!*, *Mit
-      freundlichen Grüßen*.
+    rule: |
+      English says "fresh fish" and "warm milk" with no article, and German often does the same. But then the [[adjektiv]] has to do the work of the missing [[artikel]]. It takes the end of that [[artikel]]: *frischer Fisch* (*der*), *frische Milch* (*die*), *frisches Brot* (*das*).
+    points:
+      - |
+        First find the [[artikel]] the noun would have here. *Fisch* goes with *der*, and as the [[objekt]] it is in the [[akkusativ]], so *den*. The [[adjektiv]] takes the end of *den*: *Ich esse gern frischen Fisch.*
+      - |
+        In the [[dativ]] the [[adjektiv]] ends in *-em* where the [[artikel]] would be *dem*, and in *-er* where it would be *der*: *bei schlechtem Wetter*, *Tee mit frischer Milch*.
+      - |
+        In the [[plural]] the [[adjektiv]] ends in *-e*, as *die* does: *kleine Kinder*. In the [[dativ]] [[plural]] it ends in *-en*, as *den* does: *mit freundlichen Grüßen*.
+      - |
+        You meet this with food, drinks and materials such as wood (*aus altem Holz*), with [[plural|plurals]], and in many greetings and wishes: *Guten Morgen!*, *Schönes Wochenende!*
   fa:
-    rule: >
-      وقتی پیش از اسم حرف تعریفی نیاید، صفت همان پایانه‌ای را می‌گیرد که
-      حرف تعریف می‌داشت و خودش جنس و حالت اسم را نشان می‌دهد: از *der*
-      پایانهٔ *-er*، از *die* پایانهٔ *-e*، از *das* پایانهٔ *-es*، از *den*
-      پایانهٔ *-en* و از *dem* پایانهٔ *-em*. بنابراین *frischer Fisch*،
-      *frische Milch*، *frisches Brot*؛ *Ich esse gern frischen Fisch*؛ *Tee
-      mit frischer Milch*؛ *bei schlechtem Wetter*. این حالت با خوراکی‌ها،
-      نوشیدنی‌ها و جنس چیزها پیش می‌آید، با اسم جمع (*kleine Kinder*)، و در
-      بسیاری از سلام‌ها و آرزوها: *Guten Morgen!*، *Schönes Wochenende!*،
-      *Mit freundlichen Grüßen*.
+    rule: |
+      در فارسی می‌گوییم «ماهی تازه» و «شیر گرم»، بدون هیچ کلمه‌ای پیش از اسم. در زبان آلمانی هم این اسم‌ها اغلب بدون [[artikel]] می‌آیند، ولی آن‌وقت [[adjektiv]] کار [[artikel]] را انجام می‌دهد. یعنی آخر همان [[artikel]] را می‌گیرد: *frischer Fisch* (*der*)، *frische Milch* (*die*)، *frisches Brot* (*das*).
+    points:
+      - |
+        اول ببینید اسم این‌جا چه [[artikel]] می‌گرفت. *Fisch* با *der* می‌آید و این‌جا [[objekt]] است، پس در [[akkusativ]]، *den* می‌گرفت. [[adjektiv]] آخر *den* را می‌گیرد: *Ich esse gern frischen Fisch.* (ماهی تازه را دوست دارم).
+      - |
+        در [[dativ]]، [[adjektiv]] به‌جای *dem* با *-em* تمام می‌شود (*bei schlechtem Wetter*، در هوای بد) و به‌جای *der* با *-er* (*Tee mit frischer Milch*، چای با شیر تازه).
+      - |
+        در [[plural]]، [[adjektiv]] مثل *die* با *-e* تمام می‌شود: *kleine Kinder* (بچه‌های کوچک). در [[dativ]] [[plural]] مثل *den* با *-en* تمام می‌شود: *mit freundlichen Grüßen* (با احترام).
+      - |
+        این را بیشتر با خوراکی‌ها، نوشیدنی‌ها و موادی مثل چوب می‌بینید (*aus altem Holz*، از چوب کهنه)، با اسم‌های [[plural]]، و در خیلی از سلام‌ها و آرزوها: *Guten Morgen!*، *Schönes Wochenende!*
   de:
     rule: >
       Steht kein Artikel vor dem Nomen, bekommt das Adjektiv die Endung von
@@ -46,6 +48,82 @@ explanations:
       Material, im Plural (*kleine Kinder*) und in vielen Grüßen und
       Wünschen: *Guten Morgen!*, *Schönes Wochenende!*, *Mit freundlichen
       Grüßen*.
+
+# Each article (shaded, left) gives its end to the adjective when it is
+# missing (shaded, right): der -> frischer, die -> frische, das -> frisches,
+# dem -> frischem. German only, so no labels.
+diagrams:
+  - caption:
+      en: >
+        With no article, the adjective takes the end of the article that is
+        missing: *der Fisch* gives *frischer Fisch*, *die Milch* gives
+        *frische Milch*, *das Brot* gives *frisches Brot*, and *dem Fisch*
+        gives *frischem Fisch*.
+      fa: >
+        وقتی *Artikel* (حرف تعریف) نیست، *Adjektiv* (صفت) آخر آن را می‌گیرد:
+        از *der Fisch* می‌شود *frischer Fisch*، از *die Milch* می‌شود *frische
+        Milch*، از *das Brot* می‌شود *frisches Brot* و از *dem Fisch* می‌شود
+        *frischem Fisch*.
+      de: >
+        Ohne Artikel bekommt das Adjektiv die Endung vom Artikel: aus *der
+        Fisch* wird *frischer Fisch*, aus *die Milch* wird *frische Milch*, aus
+        *das Brot* wird *frisches Brot* und aus *dem Fisch* wird *frischem
+        Fisch*.
+    svg: |
+      <svg viewBox="0 0 320 260">
+        <!-- der Fisch -> frischer Fisch -->
+        <polyline class="line" points="25,24 25,10 229,10 229,17"/>
+        <polygon class="line" points="224,17 234,17 229,23"/>
+        <rect class="shade" x="2" y="24" width="46" height="36"/>
+        <rect class="surface" x="52" y="24" width="64" height="36"/>
+        <rect class="surface" x="150" y="24" width="62" height="36"/>
+        <rect class="shade" x="214" y="24" width="30" height="36"/>
+        <rect class="surface" x="248" y="24" width="70" height="36"/>
+        <text class="label" x="25" y="48" text-anchor="middle">der</text>
+        <text class="label" x="84" y="48" text-anchor="middle">Fisch</text>
+        <text class="label" x="181" y="48" text-anchor="middle">frisch</text>
+        <text class="label" x="229" y="48" text-anchor="middle">er</text>
+        <text class="label" x="283" y="48" text-anchor="middle">Fisch</text>
+        <!-- die Milch -> frische Milch -->
+        <polyline class="line" points="25,88 25,74 229,74 229,81"/>
+        <polygon class="line" points="224,81 234,81 229,87"/>
+        <rect class="shade" x="2" y="88" width="46" height="36"/>
+        <rect class="surface" x="52" y="88" width="64" height="36"/>
+        <rect class="surface" x="150" y="88" width="62" height="36"/>
+        <rect class="shade" x="214" y="88" width="30" height="36"/>
+        <rect class="surface" x="248" y="88" width="70" height="36"/>
+        <text class="label" x="25" y="112" text-anchor="middle">die</text>
+        <text class="label" x="84" y="112" text-anchor="middle">Milch</text>
+        <text class="label" x="181" y="112" text-anchor="middle">frisch</text>
+        <text class="label" x="229" y="112" text-anchor="middle">e</text>
+        <text class="label" x="283" y="112" text-anchor="middle">Milch</text>
+        <!-- das Brot -> frisches Brot -->
+        <polyline class="line" points="25,152 25,138 229,138 229,145"/>
+        <polygon class="line" points="224,145 234,145 229,151"/>
+        <rect class="shade" x="2" y="152" width="46" height="36"/>
+        <rect class="surface" x="52" y="152" width="64" height="36"/>
+        <rect class="surface" x="150" y="152" width="62" height="36"/>
+        <rect class="shade" x="214" y="152" width="30" height="36"/>
+        <rect class="surface" x="248" y="152" width="70" height="36"/>
+        <text class="label" x="25" y="176" text-anchor="middle">das</text>
+        <text class="label" x="84" y="176" text-anchor="middle">Brot</text>
+        <text class="label" x="181" y="176" text-anchor="middle">frisch</text>
+        <text class="label" x="229" y="176" text-anchor="middle">es</text>
+        <text class="label" x="283" y="176" text-anchor="middle">Brot</text>
+        <!-- dem Fisch -> frischem Fisch -->
+        <polyline class="line" points="25,216 25,202 229,202 229,209"/>
+        <polygon class="line" points="224,209 234,209 229,215"/>
+        <rect class="shade" x="2" y="216" width="46" height="36"/>
+        <rect class="surface" x="52" y="216" width="64" height="36"/>
+        <rect class="surface" x="150" y="216" width="62" height="36"/>
+        <rect class="shade" x="214" y="216" width="30" height="36"/>
+        <rect class="surface" x="248" y="216" width="70" height="36"/>
+        <text class="label" x="25" y="240" text-anchor="middle">dem</text>
+        <text class="label" x="84" y="240" text-anchor="middle">Fisch</text>
+        <text class="label" x="181" y="240" text-anchor="middle">frisch</text>
+        <text class="label" x="229" y="240" text-anchor="middle">em</text>
+        <text class="label" x="283" y="240" text-anchor="middle">Fisch</text>
+      </svg>
 
 # The article-change table of content/README.md without an article: each
 # ending is the ending of the article that is missing (der -> -er, dem -> -em).
@@ -97,32 +175,32 @@ mistakes:
   - wrong: Ich trinke gern kalte Wasser.
     right: Ich trinke gern kaltes Wasser.
     why:
-      en: "*Wasser* is a *das* noun. Without an article the adjective takes the *-es* of *das*."
-      fa: "*Wasser* اسم خنثی (*das*) است. بدون حرف تعریف، صفت *-es* حرف تعریف *das* را می‌گیرد."
+      en: "*Wasser* goes with *das*. With no [[artikel]], the [[adjektiv]] takes the end of *das*: *kaltes Wasser*."
+      fa: "*Wasser* با *das* می‌آید. بدون [[artikel]]، [[adjektiv]] آخر *das* را می‌گیرد: *kaltes Wasser*."
       de: "*Wasser* hat den Artikel *das*. Ohne Artikel hat das Adjektiv *-es*."
   - wrong: Ich esse gern frische Fisch.
     right: Ich esse gern frischen Fisch.
     why:
-      en: "*Fisch* is masculine and the object (*Akkusativ*): *den* gives *-en*."
-      fa: "*Fisch* مذکر و مفعول است (حالت *Akkusativ*): از *den* پایانهٔ *-en* می‌آید."
+      en: "*Fisch* goes with *der* and is the [[objekt]], so in the [[akkusativ]] it would have *den*. The [[adjektiv]] takes the end of *den*: *frischen Fisch*."
+      fa: "*Fisch* با *der* می‌آید و [[objekt]] جمله است، پس در [[akkusativ]]، *den* می‌گرفت. [[adjektiv]] آخر *den* را می‌گیرد: *frischen Fisch*."
       de: "*Fisch* ist maskulin und steht im Akkusativ: aus *den* wird *-en*."
   - wrong: Wir trinken Tee mit warme Milch.
     right: Wir trinken Tee mit warmer Milch.
     why:
-      en: "After *mit* comes the *Dativ*. *Milch* is feminine, and the *Dativ* article *der* gives *-er*."
-      fa: "پس از *mit* حالت *Dativ* می‌آید. *Milch* مؤنث است و حرف تعریف *der* در این حالت پایانهٔ *-er* را می‌دهد."
+      en: "*Mit* takes the [[dativ]], and there *die Milch* becomes *der Milch*. With no [[artikel]], the [[adjektiv]] takes the end of *der*: *mit warmer Milch*."
+      fa: "*mit* با [[dativ]] می‌آید و در [[dativ]]، *die Milch* می‌شود *der Milch*. بدون [[artikel]]، [[adjektiv]] آخر *der* را می‌گیرد: *mit warmer Milch*."
       de: "Nach *mit* steht der Dativ. *Milch* ist feminin, und aus *der* wird *-er*."
   - wrong: Bei schlechten Wetter bleiben wir zu Hause.
     right: Bei schlechtem Wetter bleiben wir zu Hause.
     why:
-      en: "Without an article the *Dativ* ending of *der* and *das* nouns is *-em*, like *dem*."
-      fa: "بدون حرف تعریف، پایانهٔ حالت *Dativ* اسم مذکر و خنثی *-em* است، مانند *dem*."
+      en: "*Bei* takes the [[dativ]], and there *das Wetter* becomes *dem Wetter*. With no [[artikel]], the [[adjektiv]] takes the end of *dem*: *bei schlechtem Wetter*."
+      fa: "*bei* با [[dativ]] می‌آید و در [[dativ]]، *das Wetter* می‌شود *dem Wetter*. بدون [[artikel]]، [[adjektiv]] آخر *dem* را می‌گیرد: *bei schlechtem Wetter*."
       de: "Ohne Artikel ist die Dativ-Endung bei *der* und *das* *-em*, wie bei *dem*."
   - wrong: Gute Morgen!
     right: Guten Morgen!
     why:
-      en: "A greeting is a wish (*Ich wünsche dir einen guten Morgen*), so *Morgen* is masculine *Akkusativ*: *-en*."
-      fa: "سلام در واقع یک آرزوست (*Ich wünsche dir einen guten Morgen*)، پس *Morgen* در حالت *Akkusativ* مذکر است: *-en*."
+      en: "A greeting is a short wish: *Ich wünsche dir einen guten Morgen.* So *Morgen* is in the [[akkusativ]], like *den Morgen*, and the [[adjektiv]] ends in *-en*: *Guten Morgen!*"
+      fa: "سلام در اصل یک آرزوی کوتاه است: *Ich wünsche dir einen guten Morgen.* (صبح خوبی برایت آرزو می‌کنم). پس *Morgen* در [[akkusativ]] است، مثل *den Morgen*، و [[adjektiv]] با *-en* تمام می‌شود: *Guten Morgen!*"
       de: "Ein Gruß ist ein Wunsch (*Ich wünsche dir einen guten Morgen*). *Morgen* steht im Akkusativ: *-en*."
 
 questions:
@@ -132,8 +210,8 @@ questions:
     options: [kaltes, kalte, kalten]
     answer: kaltes
     explanation:
-      en: "*Wasser* is a *das* noun, so without an article the adjective takes *-es*."
-      fa: "*Wasser* اسم خنثی (*das*) است، پس بدون حرف تعریف صفت *-es* می‌گیرد."
+      en: "*Wasser* goes with *das*. With no [[artikel]], the [[adjektiv]] takes the end of *das*: *kaltes Wasser*."
+      fa: "*Wasser* با *das* می‌آید. بدون [[artikel]]، [[adjektiv]] آخر *das* را می‌گیرد: *kaltes Wasser*."
       de: "*Wasser* hat den Artikel *das*. Ohne Artikel: *-es*."
   - id: gap-2
     type: gap-fill
@@ -141,8 +219,8 @@ questions:
     options: [frischen, frischer, frisches]
     answer: frischen
     explanation:
-      en: "*Fisch* is masculine and the object (*Akkusativ*), so *-en*, as in *den*."
-      fa: "*Fisch* مذکر و مفعول است (حالت *Akkusativ*)، پس *-en*، مانند *den*."
+      en: "*Fisch* goes with *der* and is the [[objekt]], so in the [[akkusativ]] it would have *den*. The [[adjektiv]] takes the end of *den*: *frischen Fisch*."
+      fa: "*Fisch* با *der* می‌آید و [[objekt]] جمله است، پس در [[akkusativ]]، *den* می‌گرفت. [[adjektiv]] آخر *den* را می‌گیرد: *frischen Fisch*."
       de: "*Fisch* ist maskulin und im Akkusativ, also *-en* wie bei *den*."
   - id: gap-3
     type: gap-fill
@@ -150,8 +228,8 @@ questions:
     options: [warmer, warme, warmem]
     answer: warmer
     explanation:
-      en: "*Mit* takes the *Dativ*; *Milch* is feminine, so *-er*, as in *der*."
-      fa: "*mit* با حالت *Dativ* می‌آید و *Milch* مؤنث است، پس *-er*، مانند *der*."
+      en: "*Mit* takes the [[dativ]], where *die Milch* becomes *der Milch*. The [[adjektiv]] takes the end of *der*: *mit warmer Milch*."
+      fa: "*mit* با [[dativ]] می‌آید و در [[dativ]]، *die Milch* می‌شود *der Milch*، پس [[adjektiv]] آخر *der* را می‌گیرد: *mit warmer Milch*."
       de: "Nach *mit* steht der Dativ. *Milch* ist feminin, also *-er* wie bei *der*."
   - id: gap-4
     type: gap-fill
@@ -159,8 +237,8 @@ questions:
     options: [Kleine, Kleinen, Kleiner]
     answer: Kleine
     explanation:
-      en: "*Kinder* is plural and the subject, without an article: *-e*, as in *die*."
-      fa: "*Kinder* جمع و فاعل است و حرف تعریف ندارد: *-e*، مانند *die*."
+      en: "*Kinder* is [[plural]] and the [[subjekt]], with no [[artikel]]. Its [[artikel]] would be *die*, so the [[adjektiv]] ends in *-e*: *Kleine Kinder*."
+      fa: "*Kinder* [[plural]] و [[subjekt]] جمله است و [[artikel]] ندارد. [[artikel]] آن *die* می‌شد، پس [[adjektiv]] با *-e* تمام می‌شود: *Kleine Kinder*."
       de: "*Kinder* ist Plural und Subjekt, ohne Artikel: *-e* wie bei *die*."
   - id: gap-5
     type: gap-fill
@@ -168,8 +246,8 @@ questions:
     options: [schlechtem, schlechten, schlechtes]
     answer: schlechtem
     explanation:
-      en: "*Bei* takes the *Dativ*; *Wetter* is a *das* noun, so *-em*, as in *dem*."
-      fa: "*bei* با حالت *Dativ* می‌آید و *Wetter* خنثی است، پس *-em*، مانند *dem*."
+      en: "*Bei* takes the [[dativ]], where *das Wetter* becomes *dem Wetter*. The [[adjektiv]] takes the end of *dem*: *bei schlechtem Wetter*."
+      fa: "*bei* با [[dativ]] می‌آید و در [[dativ]]، *das Wetter* می‌شود *dem Wetter*، پس [[adjektiv]] آخر *dem* را می‌گیرد: *bei schlechtem Wetter*."
       de: "Nach *bei* steht der Dativ. *Wetter* hat *das*, also *-em* wie bei *dem*."
   - id: choice-1
     type: multiple-choice
@@ -177,8 +255,8 @@ questions:
     options: [Schönes, Schöne, Schönen]
     answer: Schönes
     explanation:
-      en: "*Wochenende* is a *das* noun, so the wish without an article is *Schönes Wochenende!*"
-      fa: "*Wochenende* اسم خنثی (*das*) است، پس این آرزو بدون حرف تعریف *Schönes Wochenende!* است."
+      en: "*Wochenende* goes with *das*, and in this wish *das* does not change. So the [[adjektiv]] takes the end of *das*: *Schönes Wochenende!*"
+      fa: "*Wochenende* با *das* می‌آید و در این آرزو *das* عوض نمی‌شود. پس [[adjektiv]] آخر *das* را می‌گیرد: *Schönes Wochenende!*"
       de: "*Wochenende* hat den Artikel *das*. Ohne Artikel: *Schönes Wochenende!*"
   - id: choice-2
     type: multiple-choice
@@ -186,8 +264,8 @@ questions:
     options: [freundlichen, freundliche, freundlicher]
     answer: freundlichen
     explanation:
-      en: "*Mit* takes the *Dativ*, and in the *Dativ* plural the ending is *-en*, as in *den*."
-      fa: "*mit* با حالت *Dativ* می‌آید و در حالت *Dativ* جمع پایانه *-en* است، مانند *den*."
+      en: "*Mit* takes the [[dativ]], and *Grüßen* is [[plural]]. Its [[artikel]] would be *den*, so the [[adjektiv]] ends in *-en*: *Mit freundlichen Grüßen*."
+      fa: "*mit* با [[dativ]] می‌آید و *Grüßen* [[plural]] است. [[artikel]] آن *den* می‌شد، پس [[adjektiv]] با *-en* تمام می‌شود: *Mit freundlichen Grüßen*."
       de: "Nach *mit* steht der Dativ. Im Dativ Plural ist die Endung *-en* wie bei *den*."
   - id: choice-3
     type: multiple-choice
@@ -195,88 +273,88 @@ questions:
     options: [frisches, frische, frischen]
     answer: frisches
     explanation:
-      en: "*Brot* is a *das* noun (*es gibt* takes the *Akkusativ*, which is the same for *das*): *-es*."
-      fa: "*Brot* اسم خنثی (*das*) است (*es gibt* با حالت *Akkusativ* می‌آید که برای *das* تغییری ندارد): *-es*."
+      en: "*Brot* goes with *das*. After *es gibt* the noun is in the [[akkusativ]], where *das* stays *das*, so: *frisches Brot*."
+      fa: "*Brot* با *das* می‌آید. بعد از *es gibt* اسم در [[akkusativ]] است و *das* در آن عوض نمی‌شود، پس: *frisches Brot*."
       de: "*Brot* hat den Artikel *das* (*es gibt* + Akkusativ, bei *das* gleich): *-es*."
   - id: true-1
     type: true-false
     prompt: Herzlichen Glückwunsch zum Geburtstag!
     answer: true
     explanation:
-      en: "A wish is in the *Akkusativ*: masculine *Glückwunsch* takes *-en*. The sentence is correct."
-      fa: "آرزو در حالت *Akkusativ* است و *Glückwunsch* مذکر است، پس *-en*. جمله درست است."
+      en: "A wish is in the [[akkusativ]]. *Glückwunsch* goes with *der*, which becomes *den*, so the [[adjektiv]] ends in *-en*: *Herzlichen Glückwunsch*. The sentence is correct."
+      fa: "آرزو در [[akkusativ]] است. *Glückwunsch* با *der* می‌آید که در [[akkusativ]] می‌شود *den*، پس [[adjektiv]] با *-en* تمام می‌شود: *Herzlichen Glückwunsch*. جمله درست است."
       de: "Ein Wunsch steht im Akkusativ. *Glückwunsch* ist maskulin: *-en*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Ich trinke gern heiße Tee.
     answer: false
     explanation:
-      en: "*Tee* is masculine and the object (*Akkusativ*), so *-en*: *heißen Tee*."
-      fa: "*Tee* مذکر و مفعول است (حالت *Akkusativ*)، پس *-en*: *heißen Tee*."
+      en: "*Tee* goes with *der* and is the [[objekt]], so in the [[akkusativ]] it would have *den*. The [[adjektiv]] ends in *-en*: *heißen Tee*."
+      fa: "*Tee* با *der* می‌آید و [[objekt]] جمله است، پس در [[akkusativ]]، *den* می‌گرفت. [[adjektiv]] با *-en* تمام می‌شود: *heißen Tee*."
       de: "*Tee* ist maskulin und im Akkusativ, also *-en*: *heißen Tee*."
   - id: true-3
     type: true-false
     prompt: Das Zimmer hat große Fenster.
     answer: true
     explanation:
-      en: "*Fenster* here is plural and has no article, so *-e*, as in *die*. The sentence is correct."
-      fa: "*Fenster* در اینجا جمع است و حرف تعریف ندارد، پس *-e*، مانند *die*. جمله درست است."
+      en: "Here *Fenster* is [[plural]], with no [[artikel]]. Its [[artikel]] would be *die*, so the [[adjektiv]] ends in *-e*: *große Fenster*. The sentence is correct."
+      fa: "*Fenster* این‌جا [[plural]] است و [[artikel]] ندارد. [[artikel]] آن *die* می‌شد، پس [[adjektiv]] با *-e* تمام می‌شود: *große Fenster*. جمله درست است."
       de: "*Fenster* ist hier Plural ohne Artikel, also *-e* wie bei *die*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich trinke morgens ___ (schwarz) Tee.
     answers: [schwarzen]
     explanation:
-      en: "*Tee* is masculine *Akkusativ*: *-en*, as in *den*."
-      fa: "*Tee* در حالت *Akkusativ* مذکر است: *-en*، مانند *den*."
+      en: "*Tee* goes with *der* and is the [[objekt]], so in the [[akkusativ]] it would have *den*: *schwarzen Tee*."
+      fa: "*Tee* با *der* می‌آید و [[objekt]] جمله است، پس در [[akkusativ]]، *den* می‌گرفت: *schwarzen Tee*."
       de: "*Tee* ist Akkusativ maskulin: *-en* wie bei *den*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Er isst gern ___ (frisch) Obst.
     answers: [frisches]
     explanation:
-      en: "*Obst* is a *das* noun: *-es*, as in *das*."
-      fa: "*Obst* اسم خنثی (*das*) است: *-es*، مانند *das*."
+      en: "*Obst* goes with *das*, which does not change in the [[akkusativ]]. So the [[adjektiv]] takes the end of *das*: *frisches Obst*."
+      fa: "*Obst* با *das* می‌آید و *das* در [[akkusativ]] عوض نمی‌شود. پس [[adjektiv]] آخر *das* را می‌گیرد: *frisches Obst*."
       de: "*Obst* hat den Artikel *das*: *-es*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Wir suchen eine Wohnung mit ___ (groß) Balkon.
     answers: [großem]
     explanation:
-      en: "*Mit* takes the *Dativ*; *Balkon* is masculine, so *-em*, as in *dem*."
-      fa: "*mit* با حالت *Dativ* می‌آید و *Balkon* مذکر است، پس *-em*، مانند *dem*."
+      en: "*Mit* takes the [[dativ]], and *Balkon* goes with *der*, which becomes *dem*. The [[adjektiv]] takes the end of *dem*: *mit großem Balkon*."
+      fa: "*mit* با [[dativ]] می‌آید و *Balkon* با *der* می‌آید که در [[dativ]] می‌شود *dem*، پس [[adjektiv]] آخر *dem* را می‌گیرد: *mit großem Balkon*."
       de: "Nach *mit* steht der Dativ. *Balkon* ist maskulin, also *-em* wie bei *dem*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: ___ (gut) Morgen, Frau Weber!
     answers: [Guten]
     explanation:
-      en: "A greeting is a wish in the *Akkusativ*; *Morgen* is masculine: *Guten Morgen*."
-      fa: "سلام آرزویی در حالت *Akkusativ* است و *Morgen* مذکر است: *Guten Morgen*."
+      en: "A greeting is a short wish, in the [[akkusativ]]. *Morgen* goes with *der*, which becomes *den*: *Guten Morgen*."
+      fa: "سلام یک آرزوی کوتاه است و در [[akkusativ]] می‌آید. *Morgen* با *der* می‌آید که در [[akkusativ]] می‌شود *den*، پس *Guten Morgen*."
       de: "Ein Gruß ist ein Wunsch im Akkusativ. *Morgen* ist maskulin: *Guten Morgen*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Ich mag ___ (rot) Äpfel.
     answers: [rote]
     explanation:
-      en: "*Äpfel* is plural without an article: *-e*, as in *die*."
-      fa: "*Äpfel* جمع است و حرف تعریف ندارد: *-e*، مانند *die*."
+      en: "*Äpfel* is [[plural]], with no [[artikel]]. Its [[artikel]] would be *die*, so the [[adjektiv]] ends in *-e*: *rote Äpfel*."
+      fa: "*Äpfel* [[plural]] است و [[artikel]] ندارد. [[artikel]] آن *die* می‌شد، پس [[adjektiv]] با *-e* تمام می‌شود: *rote Äpfel*."
       de: "*Äpfel* ist Plural ohne Artikel: *-e* wie bei *die*."
   - id: error-1
     type: find-error
     prompt: Ich trinke Tee mit kalte Milch.
     answer: kalte
     explanation:
-      en: "After *mit* comes the *Dativ*; feminine *Milch* takes *-er*: *mit kalter Milch*."
-      fa: "پس از *mit* حالت *Dativ* می‌آید و *Milch* مؤنث است، پس *-er*: *mit kalter Milch*."
+      en: "*Mit* takes the [[dativ]], where *die Milch* becomes *der Milch*. The [[adjektiv]] takes the end of *der*: *mit kalter Milch*."
+      fa: "*mit* با [[dativ]] می‌آید و در [[dativ]]، *die Milch* می‌شود *der Milch*، پس [[adjektiv]] آخر *der* را می‌گیرد: *mit kalter Milch*."
       de: "Nach *mit* steht der Dativ. *Milch* ist feminin: *mit kalter Milch*."
   - id: error-2
     type: find-error
     prompt: Ich wasche die Hände mit warmen Wasser.
     answer: warmen
     explanation:
-      en: "*Wasser* is a *das* noun in the *Dativ*, and without an article that is *-em*: *mit warmem Wasser*."
-      fa: "*Wasser* اسم خنثی در حالت *Dativ* است و بدون حرف تعریف پایانه‌اش *-em* است: *mit warmem Wasser*."
+      en: "*Mit* takes the [[dativ]], where *das Wasser* becomes *dem Wasser*. The [[adjektiv]] takes the end of *dem*: *mit warmem Wasser*."
+      fa: "*mit* با [[dativ]] می‌آید و در [[dativ]]، *das Wasser* می‌شود *dem Wasser*، پس [[adjektiv]] آخر *dem* را می‌گیرد: *mit warmem Wasser*."
       de: "*Wasser* hat *das* und steht im Dativ. Ohne Artikel: *-em*, also *mit warmem Wasser*."
   - id: match-1
     type: matching
@@ -286,8 +364,8 @@ questions:
       - [___ Wasser (Nominativ), heißes]
       - [mit ___ Wasser (Dativ), heißem]
     explanation:
-      en: "Without an article the adjective takes the article's ending: *der* gives *-er*, *die* gives *-e*, *das* gives *-es*, *dem* gives *-em*."
-      fa: "بدون حرف تعریف، صفت پایانهٔ حرف تعریف را می‌گیرد: از *der* پایانهٔ *-er*، از *die* پایانهٔ *-e*، از *das* پایانهٔ *-es* و از *dem* پایانهٔ *-em*."
+      en: "With no [[artikel]], the [[adjektiv]] takes the end of the missing one: *der* gives *-er*, *die* gives *-e*, *das* gives *-es*, and *dem* gives *-em*."
+      fa: "بدون [[artikel]]، [[adjektiv]] آخر همان [[artikel]] را می‌گیرد که نیامده است: *-er* از *der*، *-e* از *die*، *-es* از *das* و *-em* از *dem*."
       de: "Ohne Artikel hat das Adjektiv die Endung vom Artikel: *der* → *-er*, *die* → *-e*, *das* → *-es*, *dem* → *-em*."
 
 review:

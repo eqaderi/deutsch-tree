@@ -14,28 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      Before a noun an adjective always takes an ending. After *der*, *die*
-      and *das* the ending is short, because the article already shows the
-      gender and the case. It is *-e* in the *Nominativ* singular, and in the
-      *Akkusativ* of feminine and neuter nouns, where the article stays as in
-      the *Nominativ*: *der neue Tisch*, *die neue Lampe*, *das neue Sofa*.
-      Everywhere else it is *-en*: in the masculine *Akkusativ* (*den neuen
-      Tisch*), in the whole *Dativ* (*mit dem neuen Auto*) and in the plural
-      (*die neuen Stühle*). After *dieser* and *welcher* the endings are the
-      same.
+    rule: |
+      English says "the new table" and "with the new car": the adjective stands before the noun, as in German, but it never changes. In German an [[adjektiv]] before a noun always takes an ending: *der neue Tisch*, *mit dem neuen Auto*. After *der*, *die* and *das* that ending is only ever *-e* or *-en*.
+    points:
+      - |
+        If the noun is singular and its *der*, *die* or *das* has not changed, the [[adjektiv]] ends in *-e*: *der neue Tisch*, *die neue Lampe*, *das neue Sofa*. That is the [[nominativ]], and the [[akkusativ]] of a noun with *die* or *das*.
+      - |
+        Once the [[artikel]] has changed, the [[adjektiv]] ends in *-en*. In the [[akkusativ]] *der* becomes *den*: *den neuen Tisch*. In the [[dativ]] the [[artikel]] always changes, so it is always *-en*: *dem neuen Sofa*, *der neuen Lampe*.
+      - |
+        In the [[plural]] the [[adjektiv]] always ends in *-en*: *die neuen Stühle*, *mit den neuen Stühlen*.
+      - |
+        After *dieser* (this) and *welcher* (which) the endings are the same: *Dieses kleine Café ist sehr gemütlich.*
   fa:
-    rule: >
-      صفتی که پیش از اسم بیاید همیشه پایانه می‌گیرد. پس از *der*، *die* و
-      *das* این پایانه کوتاه است، چون خود حرف تعریف جنس و حالت اسم را نشان
-      می‌دهد. در حالت *Nominativ* (حالت فاعلی) مفرد، و در حالت *Akkusativ*
-      (حالت مفعولی) اسم مؤنث و خنثی که حرف تعریفشان تغییر نمی‌کند، پایانه
-      *-e* است: *der neue Tisch*، *die neue Lampe*، *das neue Sofa*. در همهٔ
-      جاهای دیگر پایانه *-en* است: در حالت *Akkusativ* مذکر (*den neuen
-      Tisch*)، در حالت *Dativ* (حالت مفعول باواسطه) با هر جنسی (*mit dem
-      neuen Auto*) و در جمع (*die neuen Stühle*). پس از *dieser* و *welcher*
-      نیز همین پایانه‌ها می‌آیند. در فارسی صفت پس از اسم می‌آید و تغییر
-      نمی‌کند؛ در آلمانی پیش از اسم می‌آید و پایانه می‌گیرد.
+    rule: |
+      در فارسی «نو» بعد از اسم می‌آید و هیچ‌وقت عوض نمی‌شود: «میز نو»، «با ماشین نو». در زبان آلمانی [[adjektiv]] پیش از اسم می‌آید و آخرش عوض می‌شود: *der neue Tisch*، *mit dem neuen Auto*. بعد از *der*، *die* و *das* فقط دو شکل دارد: آخرش یا *-e* است یا *-en*.
+    points:
+      - |
+        اگر اسم مفرد باشد و *der*، *die* یا *das* آن عوض نشده باشد، [[adjektiv]] با *-e* تمام می‌شود: *der neue Tisch*، *die neue Lampe*، *das neue Sofa*. این در [[nominativ]] پیش می‌آید، و در [[akkusativ]] پیش از اسمی که با *die* یا *das* می‌آید.
+      - |
+        وقتی [[artikel]] عوض شود، [[adjektiv]] با *-en* تمام می‌شود. در [[akkusativ]]، *der* می‌شود *den*، پس *den neuen Tisch*. در [[dativ]]، [[artikel]] همیشه عوض می‌شود، پس [[adjektiv]] همیشه با *-en* تمام می‌شود: *dem neuen Sofa*، *der neuen Lampe*.
+      - |
+        در [[plural]] هم [[adjektiv]] همیشه با *-en* تمام می‌شود: *die neuen Stühle*، *mit den neuen Stühlen*.
+      - |
+        بعد از *dieser* (این) و *welcher* (کدام) هم [[adjektiv]] همین‌طور عوض می‌شود: *Dieses kleine Café ist sehr gemütlich.* (این کافهٔ کوچک خیلی دنج است).
   de:
     rule: >
       Vor einem Nomen hat ein Adjektiv immer eine Endung. Nach *der*, *die*
@@ -95,32 +96,32 @@ mistakes:
   - wrong: Der neu Tisch ist schön.
     right: Der neue Tisch ist schön.
     why:
-      en: "Before a noun an adjective always takes an ending. Only after *sein* does it have none: *Der Tisch ist neu.*"
-      fa: "صفتی که پیش از اسم بیاید همیشه پایانه می‌گیرد. فقط پس از *sein* بدون پایانه است: *Der Tisch ist neu.*"
+      en: "Before a noun the end of an [[adjektiv]] always changes: *der neue Tisch*. Only after *sein* does it stay as it is: *Der Tisch ist neu.*"
+      fa: "پیش از اسم، آخر [[adjektiv]] همیشه عوض می‌شود: *der neue Tisch*. فقط بعد از *sein* بدون تغییر می‌ماند: *Der Tisch ist neu.*"
       de: "Vor einem Nomen hat ein Adjektiv immer eine Endung. Nur nach *sein* hat es keine: *Der Tisch ist neu.*"
   - wrong: Ich kaufe den neue Tisch.
     right: Ich kaufe den neuen Tisch.
     why:
-      en: "In the masculine *Akkusativ* the article is *den*, and the adjective takes *-en*."
-      fa: "در حالت *Akkusativ* مذکر حرف تعریف *den* است و صفت پایانهٔ *-en* می‌گیرد."
+      en: "*Tisch* goes with *der*, and in the [[akkusativ]] *der* becomes *den*. The [[artikel]] has changed, so the [[adjektiv]] ends in *-en*: *den neuen Tisch*."
+      fa: "*Tisch* با *der* می‌آید و در [[akkusativ]]، *der* می‌شود *den*. چون [[artikel]] عوض شده، [[adjektiv]] با *-en* تمام می‌شود: *den neuen Tisch*."
       de: "Im Akkusativ maskulin steht *den*, und das Adjektiv bekommt *-en*."
   - wrong: Wir sitzen auf dem neue Sofa.
     right: Wir sitzen auf dem neuen Sofa.
     why:
-      en: "In the *Dativ* the adjective always takes *-en*: *dem neuen Sofa*, *der neuen Lampe*."
-      fa: "در حالت *Dativ* صفت همیشه پایانهٔ *-en* می‌گیرد: *dem neuen Sofa*، *der neuen Lampe*."
+      en: "In the [[dativ]] the [[artikel]] always changes, so the [[adjektiv]] always ends in *-en*: *dem neuen Sofa*, *der neuen Lampe*."
+      fa: "در [[dativ]]، [[artikel]] همیشه عوض می‌شود، پس [[adjektiv]] همیشه با *-en* تمام می‌شود: *dem neuen Sofa*، *der neuen Lampe*."
       de: "Im Dativ bekommt das Adjektiv immer *-en*: *dem neuen Sofa*, *der neuen Lampe*."
   - wrong: Die neue Stühle sind bequem.
     right: Die neuen Stühle sind bequem.
     why:
-      en: "In the plural the adjective after *die* takes *-en*, not *-e*."
-      fa: "در جمع، صفت پس از *die* پایانهٔ *-en* می‌گیرد، نه *-e*."
+      en: "*Stühle* is [[plural]], and in the [[plural]] the [[adjektiv]] always ends in *-en*, also after *die*: *die neuen Stühle*."
+      fa: "*Stühle* [[plural]] است و در [[plural]]، [[adjektiv]] همیشه با *-en* تمام می‌شود، حتی بعد از *die*، پس *die neuen Stühle*."
       de: "Im Plural bekommt das Adjektiv nach *die* die Endung *-en*, nicht *-e*."
   - wrong: Das neuen Sofa ist bequem.
     right: Das neue Sofa ist bequem.
     why:
-      en: "Not every ending is *-en*: in the *Nominativ* singular it is *-e*, also with *das*."
-      fa: "همهٔ پایانه‌ها *-en* نیستند: در حالت *Nominativ* مفرد پایانه *-e* است، با *das* نیز."
+      en: "The [[adjektiv]] does not always end in *-en*. *Sofa* is singular and *das* has not changed, so here it is *-e*: *das neue Sofa*."
+      fa: "آخر [[adjektiv]] همیشه *-en* نیست. *Sofa* مفرد است و *das* عوض نشده، پس این‌جا *-e* می‌آید: *das neue Sofa*."
       de: "Nicht jede Endung ist *-en*: Im Nominativ Singular ist sie *-e*, auch bei *das*."
 
 questions:
@@ -130,8 +131,8 @@ questions:
     options: [neue, neuen, neuer]
     answer: neue
     explanation:
-      en: "*Der Kollege* is the subject (*Nominativ*). After *der* the adjective takes *-e*."
-      fa: "*der Kollege* فاعل است (حالت *Nominativ*). پس از *der* صفت پایانهٔ *-e* می‌گیرد."
+      en: "*Der Kollege* is the [[subjekt]], so it is in the [[nominativ]] and *der* has not changed. The [[adjektiv]] ends in *-e*: *der neue Kollege*."
+      fa: "*der Kollege* [[subjekt]] جمله است و در [[nominativ]] می‌آید، پس *der* عوض نشده است. [[adjektiv]] با *-e* تمام می‌شود: *der neue Kollege*."
       de: "*Der Kollege* ist das Subjekt (Nominativ). Nach *der* hat das Adjektiv *-e*."
   - id: gap-2
     type: gap-fill
@@ -139,8 +140,8 @@ questions:
     options: [grünen, grüne, grüner]
     answer: grünen
     explanation:
-      en: "*Den Pullover* is masculine *Akkusativ*, so the adjective takes *-en*."
-      fa: "*den Pullover* در حالت *Akkusativ* مذکر است، پس صفت پایانهٔ *-en* می‌گیرد."
+      en: "*Den* is *der* in the [[akkusativ]]. The [[artikel]] has changed, so the [[adjektiv]] ends in *-en*: *den grünen Pullover*."
+      fa: "*den* همان *der* در [[akkusativ]] است. چون [[artikel]] عوض شده، [[adjektiv]] با *-en* تمام می‌شود: *den grünen Pullover*."
       de: "*Den Pullover* ist Akkusativ maskulin. Das Adjektiv hat *-en*."
   - id: gap-3
     type: gap-fill
@@ -148,8 +149,8 @@ questions:
     options: [schnellen, schnelle, schneller]
     answer: schnellen
     explanation:
-      en: "After *mit* comes the *Dativ*, and in the *Dativ* the adjective takes *-en*."
-      fa: "پس از *mit* حالت *Dativ* می‌آید و در این حالت صفت پایانهٔ *-en* می‌گیرد."
+      en: "*Mit* takes the [[dativ]], and in the [[dativ]] the [[adjektiv]] always ends in *-en*: *mit dem schnellen Zug*."
+      fa: "*mit* با [[dativ]] می‌آید و در [[dativ]]، [[adjektiv]] همیشه با *-en* تمام می‌شود: *mit dem schnellen Zug*."
       de: "Nach *mit* steht der Dativ. Im Dativ hat das Adjektiv *-en*."
   - id: gap-4
     type: gap-fill
@@ -157,8 +158,8 @@ questions:
     options: [nette, netten, netter]
     answer: nette
     explanation:
-      en: "*Die Frau* is feminine *Akkusativ*: the article stays *die*, and the adjective takes *-e*."
-      fa: "*die Frau* در حالت *Akkusativ* مؤنث است: حرف تعریف همان *die* می‌ماند و صفت پایانهٔ *-e* می‌گیرد."
+      en: "*Frau* goes with *die*, and *die* does not change in the [[akkusativ]]. The noun is singular and the [[artikel]] is still *die*, so the [[adjektiv]] ends in *-e*: *die nette Frau*."
+      fa: "*Frau* با *die* می‌آید و *die* در [[akkusativ]] عوض نمی‌شود. اسم مفرد است و [[artikel]] همان *die* مانده، پس [[adjektiv]] با *-e* تمام می‌شود: *die nette Frau*."
       de: "*Die Frau* ist Akkusativ feminin. Der Artikel bleibt *die*, das Adjektiv hat *-e*."
   - id: gap-5
     type: gap-fill
@@ -166,8 +167,8 @@ questions:
     options: [roten, rote, roter]
     answer: roten
     explanation:
-      en: "*Die Schuhe* is plural, and in the plural the adjective after *die* takes *-en*."
-      fa: "*die Schuhe* جمع است و در جمع صفت پس از *die* پایانهٔ *-en* می‌گیرد."
+      en: "*Schuhe* is [[plural]], and in the [[plural]] the [[adjektiv]] always ends in *-en*: *die roten Schuhe*."
+      fa: "*Schuhe* [[plural]] است و در [[plural]]، [[adjektiv]] همیشه با *-en* تمام می‌شود: *die roten Schuhe*."
       de: "*Die Schuhe* ist Plural. Im Plural hat das Adjektiv nach *die* die Endung *-en*."
   - id: choice-1
     type: multiple-choice
@@ -175,8 +176,8 @@ questions:
     options: [kleinen, kleine, kleiner]
     answer: kleinen
     explanation:
-      en: "*In der Wohnung* says where (*Wo?*), so it is the *Dativ*: the adjective takes *-en*."
-      fa: "*in der Wohnung* جا را نشان می‌دهد (*Wo?*)، پس حالت *Dativ* است و صفت پایانهٔ *-en* می‌گیرد."
+      en: "*In der Wohnung* says where (*Wo?*), so it is the [[dativ]]: *die Wohnung* has become *der Wohnung*. In the [[dativ]] the [[adjektiv]] ends in *-en*: *in der kleinen Wohnung*."
+      fa: "*in der Wohnung* جا را نشان می‌دهد (*Wo?*)، پس در [[dativ]] است: *die Wohnung* شده است *der Wohnung*. در [[dativ]]، [[adjektiv]] با *-en* تمام می‌شود: *in der kleinen Wohnung*."
       de: "*In der Wohnung* sagt, wo (*Wo?*). Das ist Dativ, also *-en*."
   - id: choice-2
     type: multiple-choice
@@ -184,8 +185,8 @@ questions:
     options: [alte, alten, altes]
     answer: alte
     explanation:
-      en: "*Das Hotel* is the subject (*Nominativ*). After *das* the adjective takes *-e*."
-      fa: "*das Hotel* فاعل است (حالت *Nominativ*). پس از *das* صفت پایانهٔ *-e* می‌گیرد."
+      en: "*Das Hotel* is the [[subjekt]], so it is in the [[nominativ]] and *das* has not changed. The [[adjektiv]] ends in *-e*: *das alte Hotel*."
+      fa: "*das Hotel* [[subjekt]] جمله است و در [[nominativ]] می‌آید، پس *das* عوض نشده است. [[adjektiv]] با *-e* تمام می‌شود: *das alte Hotel*."
       de: "*Das Hotel* ist das Subjekt (Nominativ). Nach *das* hat das Adjektiv *-e*."
   - id: choice-3
     type: multiple-choice
@@ -193,88 +194,88 @@ questions:
     options: [dem neuen Chef, dem neue Chef, den neuen Chef]
     answer: dem neuen Chef
     explanation:
-      en: "*Mit* takes the *Dativ*: *dem*, and the adjective takes *-en*."
-      fa: "*mit* با حالت *Dativ* می‌آید: *dem*، و صفت پایانهٔ *-en* می‌گیرد."
+      en: "*Mit* takes the [[dativ]], so *der Chef* becomes *dem Chef*, and the [[adjektiv]] ends in *-en*: *mit dem neuen Chef*."
+      fa: "*mit* با [[dativ]] می‌آید، پس *der Chef* می‌شود *dem Chef* و [[adjektiv]] با *-en* تمام می‌شود: *mit dem neuen Chef*."
       de: "Nach *mit* steht der Dativ: *dem*, und das Adjektiv hat *-en*."
   - id: true-1
     type: true-false
     prompt: Ich nehme das blaue Hemd.
     answer: true
     explanation:
-      en: "*Das Hemd* is neuter *Akkusativ*: the article stays *das*, and the adjective takes *-e*. The sentence is correct."
-      fa: "*das Hemd* در حالت *Akkusativ* خنثی است: حرف تعریف *das* می‌ماند و صفت پایانهٔ *-e* می‌گیرد. جمله درست است."
+      en: "*Hemd* goes with *das*, and *das* does not change in the [[akkusativ]]. So the [[adjektiv]] ends in *-e*: *das blaue Hemd*. The sentence is correct."
+      fa: "*Hemd* با *das* می‌آید و *das* در [[akkusativ]] عوض نمی‌شود. پس [[adjektiv]] با *-e* تمام می‌شود: *das blaue Hemd*. جمله درست است."
       de: "*Das Hemd* ist Akkusativ neutral. *Das* bleibt, das Adjektiv hat *-e*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Wir gehen in den neue Park.
     answer: false
     explanation:
-      en: "*Den Park* is masculine *Akkusativ*, so the adjective takes *-en*: *in den neuen Park*."
-      fa: "*den Park* در حالت *Akkusativ* مذکر است، پس صفت پایانهٔ *-en* می‌گیرد: *in den neuen Park*."
+      en: "*Den* is *der* in the [[akkusativ]]. The [[artikel]] has changed, so the [[adjektiv]] ends in *-en*: *in den neuen Park*."
+      fa: "*den* همان *der* در [[akkusativ]] است. چون [[artikel]] عوض شده، [[adjektiv]] با *-en* تمام می‌شود: *in den neuen Park*."
       de: "*Den Park* ist Akkusativ maskulin. Richtig ist *in den neuen Park*."
   - id: true-3
     type: true-false
     prompt: Die Kinder spielen mit den kleinen Hunden.
     answer: true
     explanation:
-      en: "*Mit* takes the *Dativ*; in the plural that is *den kleinen Hunden*. The sentence is correct."
-      fa: "*mit* با حالت *Dativ* می‌آید و جمع آن *den kleinen Hunden* است. جمله درست است."
+      en: "*Mit* takes the [[dativ]], and *Hunden* is [[plural]] as well, so the [[adjektiv]] ends in *-en*. The sentence is correct."
+      fa: "*mit* با [[dativ]] می‌آید و *Hunden* هم [[plural]] است، پس [[adjektiv]] با *-en* تمام می‌شود. جمله درست است."
       de: "Nach *mit* steht der Dativ, im Plural *den kleinen Hunden*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Wie findest du den ___ (neu) Film?
     answers: [neuen]
     explanation:
-      en: "*Den Film* is masculine *Akkusativ*, so *-en*: *den neuen Film*."
-      fa: "*den Film* در حالت *Akkusativ* مذکر است، پس *-en*: *den neuen Film*."
+      en: "*Den* is *der* in the [[akkusativ]]. The [[artikel]] has changed, so the [[adjektiv]] ends in *-en*: *den neuen Film*."
+      fa: "*den* همان *der* در [[akkusativ]] است. چون [[artikel]] عوض شده، [[adjektiv]] با *-en* تمام می‌شود: *den neuen Film*."
       de: "*Den Film* ist Akkusativ maskulin, also *-en*: *den neuen Film*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Das ___ (alt) Fahrrad ist kaputt.
     answers: [alte]
     explanation:
-      en: "*Das Fahrrad* is the subject (*Nominativ*), so *-e*: *das alte Fahrrad*."
-      fa: "*das Fahrrad* فاعل است (حالت *Nominativ*)، پس *-e*: *das alte Fahrrad*."
+      en: "*Das Fahrrad* is the [[subjekt]], so it is in the [[nominativ]] and *das* has not changed: *das alte Fahrrad*."
+      fa: "*das Fahrrad* [[subjekt]] جمله است و در [[nominativ]] می‌آید، پس *das* عوض نشده است: *das alte Fahrrad*."
       de: "*Das Fahrrad* ist das Subjekt (Nominativ), also *-e*: *das alte Fahrrad*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Ich helfe der ___ (alt) Dame.
     answers: [alten]
     explanation:
-      en: "*Helfen* takes the *Dativ*: *der alten Dame*, with *-en*."
-      fa: "*helfen* با حالت *Dativ* می‌آید: *der alten Dame*، با *-en*."
+      en: "*Helfen* takes the [[dativ]], so *die Dame* becomes *der Dame*. In the [[dativ]] the [[adjektiv]] ends in *-en*: *der alten Dame*."
+      fa: "*helfen* با [[dativ]] می‌آید، پس *die Dame* می‌شود *der Dame*. در [[dativ]]، [[adjektiv]] با *-en* تمام می‌شود: *der alten Dame*."
       de: "*Helfen* hat den Dativ: *der alten Dame*, mit *-en*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Die ___ (neu) Nachbarn sind sehr nett.
     answers: [neuen]
     explanation:
-      en: "*Die Nachbarn* is plural, so *-en*: *die neuen Nachbarn*."
-      fa: "*die Nachbarn* جمع است، پس *-en*: *die neuen Nachbarn*."
+      en: "*Nachbarn* is [[plural]], and in the [[plural]] the [[adjektiv]] always ends in *-en*: *die neuen Nachbarn*."
+      fa: "*Nachbarn* [[plural]] است و در [[plural]]، [[adjektiv]] همیشه با *-en* تمام می‌شود: *die neuen Nachbarn*."
       de: "*Die Nachbarn* ist Plural, also *-en*: *die neuen Nachbarn*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Er wohnt in dem ___ (groß) Haus dort.
     answers: [großen]
     explanation:
-      en: "*In dem Haus* says where (*Wo?*): *Dativ*, so *-en*."
-      fa: "*in dem Haus* جا را نشان می‌دهد (*Wo?*): حالت *Dativ*، پس *-en*."
+      en: "*In dem Haus* says where (*Wo?*), so it is the [[dativ]]. In the [[dativ]] the [[adjektiv]] ends in *-en*: *in dem großen Haus*."
+      fa: "*in dem Haus* جا را نشان می‌دهد (*Wo?*)، پس در [[dativ]] است. در [[dativ]]، [[adjektiv]] با *-en* تمام می‌شود: *in dem großen Haus*."
       de: "*In dem Haus* sagt, wo (*Wo?*): Dativ, also *-en*."
   - id: error-1
     type: find-error
     prompt: Ich spreche mit der nette Lehrerin.
     answer: nette
     explanation:
-      en: "After *mit* comes the *Dativ*, and there the adjective takes *-en*: *mit der netten Lehrerin*."
-      fa: "پس از *mit* حالت *Dativ* می‌آید و در این حالت صفت *-en* می‌گیرد: *mit der netten Lehrerin*."
+      en: "*Mit* takes the [[dativ]], and in the [[dativ]] the [[adjektiv]] ends in *-en*: *mit der netten Lehrerin*."
+      fa: "*mit* با [[dativ]] می‌آید و در [[dativ]]، [[adjektiv]] با *-en* تمام می‌شود: *mit der netten Lehrerin*."
       de: "Nach *mit* steht der Dativ, das Adjektiv hat *-en*: *mit der netten Lehrerin*."
   - id: error-2
     type: find-error
     prompt: Der kleinen Hund schläft.
     answer: kleinen
     explanation:
-      en: "*Der Hund* is the subject (*Nominativ*), so *-e*: *der kleine Hund*."
-      fa: "*der Hund* فاعل است (حالت *Nominativ*)، پس *-e*: *der kleine Hund*."
+      en: "*Der Hund* is the [[subjekt]], so it is in the [[nominativ]] and *der* has not changed. The [[adjektiv]] ends in *-e*: *der kleine Hund*."
+      fa: "*der Hund* [[subjekt]] جمله است و در [[nominativ]] می‌آید، پس *der* عوض نشده است. [[adjektiv]] با *-e* تمام می‌شود: *der kleine Hund*."
       de: "*Der Hund* ist das Subjekt (Nominativ), also *-e*: *der kleine Hund*."
   - id: match-1
     type: matching
@@ -284,8 +285,8 @@ questions:
       - [das neue Sofa (Dativ), dem neuen Sofa]
       - [die neuen Stühle (Dativ), den neuen Stühlen]
     explanation:
-      en: "The article changes with the case, and in all four the adjective takes *-en*."
-      fa: "حرف تعریف با حالت تغییر می‌کند و صفت در هر چهار مورد پایانهٔ *-en* می‌گیرد."
+      en: "In all four the [[artikel]] has changed with the [[kasus]] (*den*, *der*, *dem*, *den*), so the [[adjektiv]] ends in *-en* every time."
+      fa: "در هر چهار مورد، [[artikel]] با [[kasus]] عوض شده است (*den*، *der*، *dem*، *den*)، پس [[adjektiv]] هر بار با *-en* تمام می‌شود."
       de: "Der Artikel ändert sich mit dem Kasus. Das Adjektiv hat in allen vier Fällen *-en*."
 
 review:
