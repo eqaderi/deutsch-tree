@@ -14,22 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Kein … mehr* and *nicht mehr* say that something has stopped or is used
-      up: *Ich habe kein Geld mehr.* (no more money), *Er wohnt nicht mehr
-      hier.* (not any more). *Mehr* comes right after the noun with *kein*, and
-      right after *nicht*. *Nichts* means "not anything" (*Ich sehe nichts.*)
-      and *nie* means "not ever" (*Sie ist nie krank.*). A German sentence has
-      only one negation word: *Er sagt nie etwas*, not *nie nichts*.
+    rule: |
+      *Mehr* with *kein* or *nicht* works like English "no more" and "not any more": something has stopped or is used up. *Ich habe kein Geld mehr.* *Er wohnt nicht mehr hier.* *Nichts* means "nothing" and *nie* means "never".
+    points:
+      - |
+        With a noun negated by *kein*, *mehr* comes right after the noun: *Wir haben keine Eier mehr.*
+      - |
+        Everywhere else, for example when only the verb is negated, use *nicht mehr*. *Mehr* comes right after *nicht*: *Mein Opa arbeitet nicht mehr.*
+      - |
+        *Nichts* and *nie* are negative on their own and need no *nicht*: *Im Kühlschrank ist nichts.* *Er hat nie Zeit.*
+      - |
+        As in standard English, a German sentence has only one negation word: *Er sagt nie etwas.* ("He never says anything"), not *nie nichts*.
   fa:
-    rule: >
-      *kein … mehr* و *nicht mehr* نشان می‌دهند که کاری دیگر انجام نمی‌شود یا
-      چیزی تمام شده است: *Ich habe kein Geld mehr.* (دیگر پول ندارم)، *Er wohnt
-      nicht mehr hier.* (دیگر این‌جا زندگی نمی‌کند). *mehr* با *kein* درست پس
-      از اسم می‌آید و با *nicht* درست پس از *nicht*. *nichts* یعنی «هیچ‌چیز»
-      (*Ich sehe nichts.*) و *nie* یعنی «هیچ‌وقت» (*Sie ist nie krank.*). در
-      فارسی «هیچ» با فعل منفی می‌آید («هیچ‌وقت چیزی نمی‌گوید»)، ولی جملهٔ
-      آلمانی فقط یک واژهٔ نفی دارد: *Er sagt nie etwas*، نه *nie nichts*.
+    rule: |
+      در فارسی با «دیگر» می‌گوییم که چیزی تمام شده است: «دیگر پول ندارم»، «دیگر این‌جا زندگی نمی‌کند». در زبان آلمانی کلمهٔ *mehr* همین «دیگر» است و همراه *kein* یا *nicht* می‌آید: *Ich habe kein Geld mehr.* *Er wohnt nicht mehr hier.* *nichts* یعنی «هیچ‌چیز» و *nie* یعنی «هیچ‌وقت».
+    points:
+      - |
+        اگر اسم با *kein* منفی شود، *mehr* درست بعد از اسم می‌آید: *Wir haben keine Eier mehr.* (دیگر تخم‌مرغ نداریم).
+      - |
+        در بقیهٔ جمله‌ها، مثلاً وقتی فقط فعل منفی می‌شود، *nicht mehr* می‌آید. *mehr* درست بعد از *nicht* است: *Mein Opa arbeitet nicht mehr.* (پدربزرگم دیگر کار نمی‌کند).
+      - |
+        *nichts* و *nie* خودشان منفی‌اند و *nicht* لازم ندارند: *Im Kühlschrank ist nichts.* (در یخچال هیچ‌چیز نیست)، *Er hat nie Zeit.* (او هیچ‌وقت وقت ندارد).
+      - |
+        در فارسی «هیچ» با فعل منفی می‌آید: «هیچ‌وقت چیزی نمی‌گوید». ولی جملهٔ آلمانی فقط یک کلمهٔ منفی دارد: *Er sagt nie etwas.* (هیچ‌وقت چیزی نمی‌گوید). *nie nichts* غلط است.
   de:
     rule: >
       *Kein … mehr* und *nicht mehr* sagen: Etwas ist zu Ende oder alle. *Ich
@@ -80,32 +87,32 @@ mistakes:
   - wrong: Ich habe nicht Geld mehr.
     right: Ich habe kein Geld mehr.
     why:
-      en: "*Geld* has no article, so it takes *kein*, also with *mehr*."
-      fa: "*Geld* حرف تعریف ندارد، پس با *mehr* هم *kein* می‌گیرد."
+      en: "*Geld* has no [[artikel]], so it takes *kein*. With *mehr* this stays the same: *kein Geld mehr*."
+      fa: "*Geld* [[artikel]] ندارد، پس *kein* می‌گیرد. با *mehr* هم همین‌طور است: *kein Geld mehr*."
       de: "*Geld* steht ohne Artikel. Darum *kein*, auch mit *mehr*."
   - wrong: Ich habe kein mehr Geld.
     right: Ich habe kein Geld mehr.
     why:
       en: "*Mehr* comes after the noun: *kein Geld mehr*."
-      fa: "*mehr* پس از اسم می‌آید: *kein Geld mehr*."
+      fa: "*mehr* بعد از اسم می‌آید: *kein Geld mehr*."
       de: "*Mehr* steht nach dem Nomen: *kein Geld mehr*."
   - wrong: Mein Vater raucht kein mehr.
     right: Mein Vater raucht nicht mehr.
     why:
-      en: "There is no noun to negate, only the verb, so it is *nicht mehr*."
-      fa: "این‌جا اسمی نیست که منفی شود، فقط فعل؛ پس *nicht mehr* درست است."
+      en: "There is no noun to negate here, only the verb *raucht*. So it is *nicht mehr*."
+      fa: "این‌جا اسمی نیست که منفی شود، فقط فعل *raucht*. پس *nicht mehr* درست است."
       de: "Hier gibt es kein Nomen, nur das Verb. Darum *nicht mehr*."
   - wrong: Er sagt nie nichts.
     right: Er sagt nie etwas.
     why:
-      en: "Only one negation word: with *nie*, *nichts* becomes *etwas*."
-      fa: "جمله فقط یک واژهٔ نفی دارد: با *nie*، به جای *nichts* واژهٔ *etwas* می‌آید."
+      en: "A German sentence has only one negation word. With *nie*, say *etwas* (something) instead of *nichts*."
+      fa: "جملهٔ آلمانی فقط یک کلمهٔ منفی دارد. با *nie*، به‌جای *nichts* کلمهٔ *etwas* (چیزی) می‌آید."
       de: "Nur ein Wort für die Verneinung: Mit *nie* sagt man *etwas*, nicht *nichts*."
   - wrong: Ich verstehe nicht etwas.
     right: Ich verstehe nichts.
     why:
-      en: "*Nicht* and *etwas* together become *nichts*."
-      fa: "*nicht* و *etwas* با هم می‌شوند *nichts*."
+      en: "*Nicht* and *etwas* together become one word: *nichts*."
+      fa: "*nicht* و *etwas* با هم یک کلمه می‌شوند: *nichts*."
       de: "*Nicht* und *etwas* zusammen werden zu *nichts*."
 
 questions:
@@ -115,8 +122,8 @@ questions:
     options: [kein, nicht, nichts]
     answer: kein
     explanation:
-      en: "*Geld* has no article, so *kein Geld mehr*."
-      fa: "*Geld* حرف تعریف ندارد، پس *kein Geld mehr*."
+      en: "*Geld* has no [[artikel]], so *kein Geld mehr*."
+      fa: "*Geld* [[artikel]] ندارد، پس *kein Geld mehr*."
       de: "*Geld* steht ohne Artikel. Darum: *kein Geld mehr*."
   - id: gap-2
     type: gap-fill
@@ -124,8 +131,8 @@ questions:
     options: [nicht, kein, keine]
     answer: nicht
     explanation:
-      en: "Only the verb is negated, so *nicht mehr*."
-      fa: "فقط فعل منفی می‌شود، پس *nicht mehr*."
+      en: "There is no noun, only the verb, so *nicht mehr*."
+      fa: "اسمی در کار نیست و فقط فعل منفی می‌شود، پس *nicht mehr*."
       de: "Man verneint nur das Verb. Darum: *nicht mehr*."
   - id: gap-3
     type: gap-fill
@@ -133,7 +140,7 @@ questions:
     options: [nichts, nicht, kein]
     answer: nichts
     explanation:
-      en: '*Nichts* means "not anything": the fridge is empty.'
+      en: '*Nichts* means "nothing": the fridge is empty.'
       fa: "*nichts* یعنی «هیچ‌چیز»: یخچال خالی است."
       de: "*Nichts* ist das Gegenteil von *etwas*: Der Kühlschrank ist leer."
   - id: gap-4
@@ -151,8 +158,8 @@ questions:
     options: [kein, nicht, nie]
     answer: kein
     explanation:
-      en: "*Brot* has no article, so *kein Brot mehr*."
-      fa: "*Brot* حرف تعریف ندارد، پس *kein Brot mehr*."
+      en: "*Brot* has no [[artikel]], so *kein Brot mehr*."
+      fa: "*Brot* [[artikel]] ندارد، پس *kein Brot mehr*."
       de: "*Brot* steht ohne Artikel. Darum: *kein Brot mehr*."
   - id: choice-1
     type: multiple-choice
@@ -160,8 +167,8 @@ questions:
     options: [nicht mehr, kein mehr, nichts mehr]
     answer: nicht mehr
     explanation:
-      en: "He lived in Berlin before and has stopped: *nicht mehr* before the place."
-      fa: "او پیش‌تر در برلین زندگی می‌کرد و حالا نه: *nicht mehr* پیش از مکان می‌آید."
+      en: "He lived in Berlin before and does not now, so *nicht mehr*. It comes before the place."
+      fa: "او قبلاً در برلین زندگی می‌کرد و حالا نه، پس *nicht mehr* می‌آید. *nicht mehr* پیش از مکان است."
       de: "Früher war er in Berlin, jetzt nicht: *nicht mehr* vor dem Ort."
   - id: choice-2
     type: multiple-choice
@@ -169,31 +176,31 @@ questions:
     options: [Wir haben kein Wasser mehr., Wir haben nicht Wasser mehr., Wir haben kein mehr Wasser.]
     answer: Wir haben kein Wasser mehr.
     explanation:
-      en: "*Wasser* has no article, so *kein*, and *mehr* comes after the noun."
-      fa: "*Wasser* حرف تعریف ندارد، پس *kein* می‌گیرد و *mehr* پس از اسم می‌آید."
+      en: "*Wasser* has no [[artikel]], so *kein*. *Mehr* comes after the noun."
+      fa: "*Wasser* [[artikel]] ندارد، پس *kein* می‌گیرد. *mehr* بعد از اسم می‌آید."
       de: "*Wasser* steht ohne Artikel. Darum *kein*, und *mehr* steht nach dem Nomen."
   - id: true-1
     type: true-false
     prompt: Wir haben keine Eier mehr.
     answer: true
     explanation:
-      en: "*Keine Eier* (plural), and *mehr* after the noun. The sentence is correct."
-      fa: "*keine Eier* (جمع) و *mehr* پس از اسم. جمله درست است."
+      en: "*Eier* is [[plural]], so *keine*, and *mehr* comes after the noun. The sentence is correct."
+      fa: "*Eier* [[plural]] است، پس *keine* می‌گیرد، و *mehr* بعد از اسم آمده است. جمله درست است."
       de: "*Keine Eier* (Plural) und *mehr* nach dem Nomen. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Ich habe nicht Geld mehr.
     answer: false
     explanation:
-      en: "*Geld* has no article, so *kein*: *Ich habe kein Geld mehr.*"
-      fa: "*Geld* حرف تعریف ندارد، پس *kein*: *Ich habe kein Geld mehr.*"
+      en: "*Geld* has no [[artikel]], so *kein*: *Ich habe kein Geld mehr.*"
+      fa: "*Geld* [[artikel]] ندارد، پس *kein* می‌گیرد: *Ich habe kein Geld mehr.*"
       de: "*Geld* steht ohne Artikel. Darum: *Ich habe kein Geld mehr.*"
   - id: true-3
     type: true-false
     prompt: Anna wohnt nicht mehr in Hamburg.
     answer: true
     explanation:
-      en: "*Nicht mehr* stands before the place. The sentence is correct."
+      en: "*Nicht mehr* comes before the place. The sentence is correct."
       fa: "*nicht mehr* پیش از مکان آمده است. جمله درست است."
       de: "*Nicht mehr* steht vor dem Ort. Der Satz ist richtig."
   - id: true-4
@@ -201,7 +208,7 @@ questions:
     prompt: Das Kind isst heute nichts.
     answer: true
     explanation:
-      en: '*Nichts* means "not anything". The sentence is correct.'
+      en: '*Nichts* means "nothing". The sentence is correct.'
       fa: "*nichts* یعنی «هیچ‌چیز». جمله درست است."
       de: "*Nichts* ist das Gegenteil von *etwas*. Der Satz ist richtig."
   - id: true-5
@@ -210,15 +217,15 @@ questions:
     answer: false
     explanation:
       en: "*Mehr* comes after the noun: *kein Brot mehr*."
-      fa: "*mehr* پس از اسم می‌آید: *kein Brot mehr*."
+      fa: "*mehr* بعد از اسم می‌آید: *kein Brot mehr*."
       de: "*Mehr* steht nach dem Nomen: *kein Brot mehr*."
   - id: error-1
     type: find-error
     prompt: Ich habe nicht Milch mehr.
     answer: nicht
     explanation:
-      en: "*Milch* has no article, so *keine Milch mehr*."
-      fa: "*Milch* حرف تعریف ندارد، پس *keine Milch mehr*."
+      en: "*Milch* has no [[artikel]], so *keine Milch mehr*."
+      fa: "*Milch* [[artikel]] ندارد، پس *keine Milch mehr*."
       de: "*Milch* steht ohne Artikel. Richtig ist *keine Milch mehr*."
   - id: error-2
     type: find-error
@@ -226,15 +233,15 @@ questions:
     answer: kein
     explanation:
       en: "There is no noun, only the verb, so *nicht mehr*."
-      fa: "اسمی در کار نیست، فقط فعل؛ پس *nicht mehr*."
+      fa: "اسمی در کار نیست و فقط فعل منفی می‌شود، پس *nicht mehr*."
       de: "Hier gibt es kein Nomen, nur das Verb. Richtig ist *nicht mehr*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich habe ___ (kein) Zeit mehr.
     answers: [keine]
     explanation:
-      en: "*Zeit* is feminine (*die*): *keine Zeit mehr*."
-      fa: "*Zeit* اسم مؤنث (*die*) است: *keine Zeit mehr*."
+      en: "*Zeit* goes with *die*: *keine Zeit mehr*."
+      fa: "*Zeit* با *die* می‌آید: *keine Zeit mehr*."
       de: "*Zeit* hat den Artikel *die*: *keine Zeit mehr*."
   - id: typed-gap-2
     type: typed-gap-fill
@@ -242,14 +249,14 @@ questions:
     answers: [nicht mehr]
     explanation:
       en: "*Mehr* comes right after *nicht*: *nicht mehr in Bonn*."
-      fa: "*mehr* درست پس از *nicht* می‌آید: *nicht mehr in Bonn*."
+      fa: "*mehr* درست بعد از *nicht* می‌آید: *nicht mehr in Bonn*."
       de: "*Mehr* steht direkt nach *nicht*: *nicht mehr in Bonn*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Er hat Hunger, aber im Kühlschrank ist ___ (nichts / nie).
     answers: [nichts]
     explanation:
-      en: '*Nichts* means "not anything": there is no food in the fridge.'
+      en: '*Nichts* means "nothing": there is no food in the fridge.'
       fa: "*nichts* یعنی «هیچ‌چیز»: در یخچال غذایی نیست."
       de: "*Nichts* ist das Gegenteil von *etwas*: Im Kühlschrank gibt es kein Essen."
   - id: order-1
@@ -259,7 +266,7 @@ questions:
       - [hast, du, kein Geld, mehr]
     explanation:
       en: "In a yes/no question the verb comes first. *Mehr* comes after the noun."
-      fa: "در پرسش بله و خیر، فعل در آغاز می‌آید. *mehr* پس از اسم است."
+      fa: "در سؤالی که جوابش بله یا نه است، فعل اول جمله می‌آید. *mehr* بعد از اسم است."
       de: "In einer Ja/Nein-Frage steht das Verb am Anfang. *Mehr* steht nach dem Nomen."
   - id: order-2
     type: word-order
@@ -268,8 +275,8 @@ questions:
       - [nie, ist, sie, krank]
       - [krank, ist, sie, nie]
     explanation:
-      en: "The verb comes second. Like *nicht*, *nie* stands before the adjective."
-      fa: "فعل در جایگاه دوم می‌آید. *nie* هم مانند *nicht* پیش از صفت می‌آید."
+      en: "The verb is in [[position-2]]. Like *nicht*, *nie* comes before the [[adjektiv]]."
+      fa: "فعل در [[position-2]] است. *nie* هم مثل *nicht* پیش از [[adjektiv]] می‌آید."
       de: "Das Verb steht auf Position 2. *Nie* steht wie *nicht* vor dem Adjektiv."
   - id: match-1
     type: matching
@@ -278,8 +285,8 @@ questions:
       - [Er wohnt ___ mehr hier., nicht]
       - [Hier ist ___., nichts]
     explanation:
-      en: "*Kein Geld mehr* (a noun without an article), *nicht mehr* (no noun), and *nichts* (not anything)."
-      fa: "*kein Geld mehr* (اسم بدون حرف تعریف)، *nicht mehr* (بدون اسم) و *nichts* (هیچ‌چیز)."
+      en: "*Kein Geld mehr* (a noun with no [[artikel]]), *nicht mehr* (no noun), and *nichts* (nothing)."
+      fa: "*kein Geld mehr* (اسم بدون [[artikel]])، *nicht mehr* (بدون اسم) و *nichts* (هیچ‌چیز)."
       de: "*Kein Geld mehr* (Nomen ohne Artikel), *nicht mehr* (kein Nomen) und *nichts* (Gegenteil von *etwas*)."
 
 review:

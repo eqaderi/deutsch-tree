@@ -14,24 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Nicht* makes a sentence negative. It never stands before the verb in
-      position 2: it comes after the verb, the object and a time such as
-      *heute*, usually at the end (*Ich verstehe das nicht.*). It stands before
-      the part that completes the sentence: an adjective or a noun after *sein*
-      (*Das ist nicht gut.*), a place (*Er wohnt nicht in Berlin.*) and *gern*
-      (*Ich tanze nicht gern.*). A noun with *ein* or with no article is
-      negated with *kein*, the next topic.
+    rule: |
+      *Nicht* makes a sentence negative, like English "not". English needs "do" for it ("I don't understand that"); German just adds *nicht*: *Ich verstehe das nicht.* Where *nicht* goes depends on the other parts of the sentence.
+    points:
+      - |
+        The verb stays in [[position-2]], and *nicht* never comes before it: *Er arbeitet nicht.*
+      - |
+        *Nicht* comes after the [[objekt]] and after a time word such as *heute*, so it often ends the sentence: *Ich kenne Tom nicht.* *Anna kommt heute nicht.*
+      - |
+        But *nicht* comes before an [[adjektiv]] or a noun after *sein*, before a place, and before *gern*: *Das ist nicht gut.* *Er wohnt nicht in Berlin.* *Ich tanze nicht gern.*
+      - |
+        A noun with *ein*, or with no [[artikel]], is negated with *kein*, not with *nicht*: *ein Problem* becomes *kein Problem*. That is the next topic.
   fa:
-    rule: >
-      *nicht* جمله را منفی می‌کند. در فارسی نفی به خود فعل می‌چسبد
-      («نمی‌فهمم»)، ولی *nicht* هرگز پیش از فعلِ جایگاه دوم نمی‌آید. جای آن
-      پس از فعل، مفعول و قید زمانی مانند *heute* است و بیشتر در پایان جمله
-      می‌نشیند: *Ich verstehe das nicht.* اما *nicht* پیش از بخشی می‌آید که
-      جمله را کامل می‌کند: صفت یا اسمِ پس از *sein* (*Das ist nicht gut.*)،
-      مکان (*Er wohnt nicht in Berlin.*) و *gern* (*Ich tanze nicht gern.*).
-      اسمی که با *ein* یا بدون حرف تعریف می‌آید با *kein* منفی می‌شود که
-      موضوع درس بعدی است.
+    rule: |
+      در فارسی برای منفی کردن، به اول فعل «ن» اضافه می‌کنیم: «می‌فهمم» می‌شود «نمی‌فهمم». در زبان آلمانی فعل عوض نمی‌شود و کلمهٔ *nicht* جدا در جمله می‌آید: *Ich verstehe das nicht.* (این را نمی‌فهمم). جای *nicht* به بخش‌های دیگر جمله بستگی دارد.
+    points:
+      - |
+        فعل در [[position-2]] می‌ماند و *nicht* هرگز پیش از آن نمی‌آید: *Er arbeitet nicht.* (او کار نمی‌کند).
+      - |
+        *nicht* بعد از [[objekt]] و بعد از کلمه‌ای برای زمان، مثل *heute* (امروز)، می‌آید. برای همین اغلب آخر جمله است: *Ich kenne Tom nicht.* (من تام را نمی‌شناسم)، *Anna kommt heute nicht.* (آنا امروز نمی‌آید).
+      - |
+        ولی *nicht* پیش از این بخش‌ها می‌آید: یک [[adjektiv]] یا اسم بعد از *sein* (بودن)، یک مکان، و *gern* (با کمال میل): *Das ist nicht gut.* (این خوب نیست)، *Er wohnt nicht in Berlin.* (او در برلین زندگی نمی‌کند)، *Ich tanze nicht gern.* (رقصیدن را دوست ندارم).
+      - |
+        اسمی که با *ein* یا بدون [[artikel]] می‌آید، با *nicht* منفی نمی‌شود، بلکه با *kein*: *ein Problem* می‌شود *kein Problem*. این موضوع بعدی است.
   de:
     rule: >
       Mit *nicht* verneint man einen Satz. *Nicht* steht nie vor dem Verb auf
@@ -47,17 +52,18 @@ explanations:
 diagrams:
   - caption:
       en: >
-        Where *nicht* stands. At the end of the sentence, after the verb and
-        the object (*heute* also stays before it); before an adjective; before
-        a place.
+        Where *nicht* stands: at the end, after the verb and the object
+        (*heute* also comes before it); before an adjective; before a place.
+        *Nicht* is shaded.
       fa: >
-        جای *nicht* در جمله: در پایان جمله، پس از فعل و مفعول (*heute* هم
-        پیش از آن می‌ماند)؛ پیش از صفت؛ پیش از مکان.
+        جای *nicht* در سه جمله: آخر جمله، بعد از فعل و مفعول (*heute* هم
+        پیش از آن می‌آید)؛ پیش از *Adjektiv* (صفت)؛ پیش از مکان. *nicht*
+        رنگی است.
       de: >
         Wo *nicht* steht: am Ende vom Satz, nach dem Verb und dem Objekt
         (auch *heute* steht davor); vor einem Adjektiv; vor einem Ort.
     labels:
-      end: { en: at the end, fa: در پایان جمله, de: am Ende }
+      end: { en: at the end, fa: آخر جمله, de: am Ende }
       adjective: { en: before the adjective, fa: پیش از صفت, de: vor dem Adjektiv }
       place: { en: before the place, fa: پیش از مکان, de: vor dem Ort }
     svg: |
@@ -136,32 +142,32 @@ mistakes:
   - wrong: Ich nicht verstehe das.
     right: Ich verstehe das nicht.
     why:
-      en: "*Nicht* never stands before the verb in position 2. Here it goes to the end, after the object *das*."
-      fa: "*nicht* هرگز پیش از فعلِ جایگاه دوم نمی‌آید. این‌جا به پایان جمله می‌رود، پس از مفعول *das*."
+      en: "The verb stays in [[position-2]], and *nicht* never comes before it. Here *nicht* goes to the end, after the [[objekt]] *das*."
+      fa: "فعل در [[position-2]] می‌ماند و *nicht* هرگز پیش از آن نمی‌آید. این‌جا *nicht* به آخر جمله می‌رود، بعد از [[objekt]] *das*."
       de: "*Nicht* steht nie vor dem Verb auf Position 2. Hier steht es am Ende, nach dem Objekt *das*."
   - wrong: Das ist nein gut.
     right: Das ist nicht gut.
     why:
-      en: '*Nein* is only an answer ("no"). Inside a sentence the negation is *nicht*.'
-      fa: "*nein* فقط پاسخ است («نه»). برای منفی کردن جمله *nicht* به کار می‌رود."
+      en: "*Nein* (no) is only an answer. To make a sentence negative, use *nicht*."
+      fa: "*nein* (نه) فقط جواب است. برای منفی کردن جمله، *nicht* را به کار ببرید."
       de: "*Nein* ist nur eine Antwort. Im Satz verneint man mit *nicht*."
   - wrong: Er wohnt in Berlin nicht.
     right: Er wohnt nicht in Berlin.
     why:
-      en: "A place completes the sentence, so *nicht* stands before it. Only a strong contrast on the verb puts it after the place."
-      fa: "مکان جمله را کامل می‌کند، پس *nicht* پیش از آن می‌آید. فقط وقتی تأکید ویژه‌ای روی فعل باشد، *nicht* پس از مکان می‌نشیند."
+      en: "*Wohnen* needs a place, and *nicht* comes before the place: *nicht in Berlin*."
+      fa: "*wohnen* (زندگی کردن) یک مکان لازم دارد و *nicht* پیش از این مکان می‌آید: *nicht in Berlin*."
       de: "Ein Ort macht den Satz komplett. Darum steht *nicht* davor. Nur bei einem starken Gegensatz zum Verb steht es nach dem Ort."
   - wrong: Ich tanze gern nicht.
     right: Ich tanze nicht gern.
     why:
-      en: '*Nicht* stands before *gern*: *nicht gern* means "don''t like to".'
-      fa: "*nicht* پیش از *gern* می‌آید: *nicht gern* یعنی «دوست ندارم که …»."
+      en: '*Nicht* comes before *gern*. *Nicht gern* means "not like to": *Ich tanze nicht gern.*'
+      fa: "*nicht* پیش از *gern* می‌آید. *nicht gern* یعنی «دوست نداشتن»: *Ich tanze nicht gern.* (رقصیدن را دوست ندارم)."
       de: "*Nicht* steht vor *gern*: *nicht gern*."
   - wrong: Ich arbeite nicht heute.
     right: Ich arbeite heute nicht.
     why:
-      en: "A time such as *heute* stays before *nicht*. *Nicht heute* is only for a contrast: *nicht heute, sondern morgen*."
-      fa: "قید زمانی مانند *heute* پیش از *nicht* می‌ماند. *nicht heute* فقط برای مقایسه است: *nicht heute, sondern morgen* (نه امروز، بلکه فردا)."
+      en: "A time word such as *heute* comes before *nicht*: *heute nicht*. *Nicht heute* is only for a contrast with another time: *nicht heute, sondern morgen*."
+      fa: "کلمه‌ای برای زمان، مثل *heute* (امروز)، پیش از *nicht* می‌آید: *heute nicht*. *nicht heute* فقط وقتی می‌آید که زمان دیگری را در مقابلش بگویید: *nicht heute, sondern morgen* (نه امروز، بلکه فردا)."
       de: "Eine Zeit wie *heute* steht vor *nicht*. *Nicht heute* sagt man nur bei einem Gegensatz: *nicht heute, sondern morgen*."
 
 questions:
@@ -171,8 +177,8 @@ questions:
     options: [Ich verstehe das nicht., Ich verstehe nicht das., Ich nicht verstehe das.]
     answer: Ich verstehe das nicht.
     explanation:
-      en: "*Nicht* goes to the end, after the verb and the object *das*."
-      fa: "*nicht* به پایان جمله می‌رود، پس از فعل و مفعول *das*."
+      en: "*Nicht* goes to the end, after the verb and the [[objekt]] *das*."
+      fa: "*nicht* بعد از فعل و [[objekt]] *das* می‌آید، یعنی آخر جمله."
       de: "*Nicht* steht am Ende, nach dem Verb und dem Objekt *das*."
   - id: choice-2
     type: multiple-choice
@@ -180,8 +186,8 @@ questions:
     options: [Das Wetter ist nicht schön., Das Wetter ist schön nicht., Das Wetter nicht ist schön.]
     answer: Das Wetter ist nicht schön.
     explanation:
-      en: "*Nicht* stands before the adjective after *sein*: *nicht schön*."
-      fa: "*nicht* پیش از صفتِ پس از *sein* می‌آید: *nicht schön*."
+      en: "After *sein*, *nicht* comes before the [[adjektiv]]: *nicht schön*."
+      fa: "بعد از *sein*، *nicht* پیش از [[adjektiv]] می‌آید: *nicht schön*."
       de: "*Nicht* steht vor dem Adjektiv nach *sein*: *nicht schön*."
   - id: choice-3
     type: multiple-choice
@@ -189,7 +195,7 @@ questions:
     options: [Er wohnt nicht in Hamburg., Er nicht wohnt in Hamburg., Er wohnt in nicht Hamburg.]
     answer: Er wohnt nicht in Hamburg.
     explanation:
-      en: "*Nicht* stands before the place: *nicht in Hamburg*."
+      en: "*Nicht* comes before the place: *nicht in Hamburg*."
       fa: "*nicht* پیش از مکان می‌آید: *nicht in Hamburg*."
       de: "*Nicht* steht vor dem Ort: *nicht in Hamburg*."
   - id: choice-4
@@ -198,7 +204,7 @@ questions:
     options: [Ich koche nicht gern., Ich koche gern nicht., Ich nicht koche gern.]
     answer: Ich koche nicht gern.
     explanation:
-      en: "*Nicht* stands before *gern*: *nicht gern*."
+      en: "*Nicht* comes before *gern*: *nicht gern*."
       fa: "*nicht* پیش از *gern* می‌آید: *nicht gern*."
       de: "*Nicht* steht vor *gern*: *nicht gern*."
   - id: gap-1
@@ -207,8 +213,8 @@ questions:
     options: [nicht, nein, kein]
     answer: nicht
     explanation:
-      en: "*Nein* is the answer; inside the sentence the adjective *richtig* is negated with *nicht*."
-      fa: "*nein* پاسخ است؛ درون جمله صفت *richtig* با *nicht* منفی می‌شود."
+      en: "*Nein* is the answer at the start. Inside the sentence, the [[adjektiv]] *richtig* is negated with *nicht*."
+      fa: "*nein* جواب اول جمله است. داخل جمله، [[adjektiv]] *richtig* با *nicht* منفی می‌شود."
       de: "*Nein* ist die Antwort. Im Satz verneint man das Adjektiv *richtig* mit *nicht*."
   - id: gap-2
     type: gap-fill
@@ -216,63 +222,63 @@ questions:
     options: [nicht, nein, kein]
     answer: nicht
     explanation:
-      en: "The verb is negated with *nicht*, at the end after *heute*. *Nein* is only the answer at the start."
-      fa: "فعل با *nicht* منفی می‌شود و *nicht* پس از *heute* در پایان جمله می‌آید. *nein* فقط پاسخِ آغاز جمله است."
+      en: "Inside the sentence the negation is *nicht*, at the end after *heute*. *Nein* is only the answer at the start."
+      fa: "داخل جمله *nicht* می‌آید، آخر جمله و بعد از *heute*. *nein* فقط جواب اول جمله است."
       de: "Das Verb verneint man mit *nicht*, am Ende nach *heute*. *Nein* ist nur die Antwort am Anfang."
   - id: true-1
     type: true-false
     prompt: Das Essen ist nicht teuer.
     answer: true
     explanation:
-      en: "*Nicht* stands before the adjective *teuer*. The sentence is correct."
-      fa: "*nicht* پیش از صفت *teuer* آمده است. جمله درست است."
+      en: "*Nicht* comes before the [[adjektiv]] *teuer*. The sentence is correct."
+      fa: "*nicht* پیش از [[adjektiv]] *teuer* آمده است. جمله درست است."
       de: "*Nicht* steht vor dem Adjektiv *teuer*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Ich verstehe nicht das.
     answer: false
     explanation:
-      en: "*Nicht* comes after the object: *Ich verstehe das nicht.*"
-      fa: "*nicht* پس از مفعول می‌آید: *Ich verstehe das nicht.*"
+      en: "*Nicht* comes after the [[objekt]] *das*: *Ich verstehe das nicht.*"
+      fa: "*nicht* بعد از [[objekt]] *das* می‌آید: *Ich verstehe das nicht.*"
       de: "*Nicht* steht nach dem Objekt: *Ich verstehe das nicht.*"
   - id: true-3
     type: true-false
     prompt: Anna kommt heute nicht.
     answer: true
     explanation:
-      en: "*Heute* stays before *nicht*, and *nicht* is at the end. The sentence is correct."
-      fa: "*heute* پیش از *nicht* می‌ماند و *nicht* در پایان جمله است. جمله درست است."
+      en: "*Heute* comes before *nicht*, and *nicht* ends the sentence. The sentence is correct."
+      fa: "*heute* پیش از *nicht* آمده و *nicht* آخر جمله است. جمله درست است."
       de: "*Heute* steht vor *nicht*, und *nicht* steht am Ende. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Wir wohnen nicht in Berlin.
     answer: true
     explanation:
-      en: "*Nicht* stands before the place *in Berlin*. The sentence is correct."
-      fa: "*nicht* پیش از مکان *in Berlin* آمده است. جمله درست است."
+      en: "*Nicht* comes before the place *in Berlin*. The sentence is correct."
+      fa: "*nicht* پیش از مکان، یعنی *in Berlin*، آمده است. جمله درست است."
       de: "*Nicht* steht vor dem Ort *in Berlin*. Der Satz ist richtig."
   - id: true-5
     type: true-false
     prompt: Er nicht arbeitet.
     answer: false
     explanation:
-      en: "The verb stays in position 2 and *nicht* comes after it: *Er arbeitet nicht.*"
-      fa: "فعل در جایگاه دوم می‌ماند و *nicht* پس از آن می‌آید: *Er arbeitet nicht.*"
+      en: "The verb stays in [[position-2]], and *nicht* comes after it: *Er arbeitet nicht.*"
+      fa: "فعل در [[position-2]] می‌ماند و *nicht* بعد از آن می‌آید: *Er arbeitet nicht.*"
       de: "Das Verb bleibt auf Position 2, *nicht* steht danach: *Er arbeitet nicht.*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Das Zimmer ist ___ (groß / nicht).
     answers: [nicht groß]
     explanation:
-      en: "*Nicht* stands before the adjective: *nicht groß*."
-      fa: "*nicht* پیش از صفت می‌آید: *nicht groß*."
+      en: "*Nicht* comes before the [[adjektiv]]: *nicht groß*."
+      fa: "*nicht* پیش از [[adjektiv]] می‌آید: *nicht groß*."
       de: "*Nicht* steht vor dem Adjektiv: *nicht groß*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Meine Eltern wohnen ___ (in Köln / nicht).
     answers: [nicht in Köln]
     explanation:
-      en: "*Nicht* stands before the place: *nicht in Köln*."
+      en: "*Nicht* comes before the place: *nicht in Köln*."
       fa: "*nicht* پیش از مکان می‌آید: *nicht in Köln*."
       de: "*Nicht* steht vor dem Ort: *nicht in Köln*."
   - id: typed-gap-3
@@ -280,15 +286,15 @@ questions:
     prompt: Tom arbeitet ___ (nicht / heute).
     answers: [heute nicht]
     explanation:
-      en: "A time such as *heute* stays before *nicht*: *heute nicht*."
-      fa: "قید زمانی مانند *heute* پیش از *nicht* می‌ماند: *heute nicht*."
+      en: "A time word such as *heute* comes before *nicht*: *heute nicht*."
+      fa: "کلمه‌ای برای زمان، مثل *heute*، پیش از *nicht* می‌آید: *heute nicht*."
       de: "Eine Zeit wie *heute* steht vor *nicht*: *heute nicht*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Ich schwimme ___ (gern / nicht).
     answers: [nicht gern]
     explanation:
-      en: "*Nicht* stands before *gern*: *nicht gern*."
+      en: "*Nicht* comes before *gern*: *nicht gern*."
       fa: "*nicht* پیش از *gern* می‌آید: *nicht gern*."
       de: "*Nicht* steht vor *gern*: *nicht gern*."
   - id: order-1
@@ -297,8 +303,8 @@ questions:
       - [ich, verstehe, das, nicht]
       - [das, verstehe, ich, nicht]
     explanation:
-      en: "The verb comes second and *nicht* goes to the end."
-      fa: "فعل در جایگاه دوم می‌آید و *nicht* در پایان جمله."
+      en: "The verb is in [[position-2]], and *nicht* goes to the end."
+      fa: "فعل در [[position-2]] است و *nicht* به آخر جمله می‌رود."
       de: "Das Verb steht auf Position 2, *nicht* steht am Ende."
   - id: order-2
     type: word-order
@@ -306,8 +312,8 @@ questions:
       - [der Bus, kommt, heute, nicht]
       - [heute, kommt, der Bus, nicht]
     explanation:
-      en: "The verb comes second. *Heute* stays before *nicht*, and *nicht* goes to the end."
-      fa: "فعل در جایگاه دوم می‌آید. *heute* پیش از *nicht* می‌ماند و *nicht* در پایان جمله است."
+      en: "The verb is in [[position-2]]. *Heute* comes before *nicht*, and *nicht* goes to the end."
+      fa: "فعل در [[position-2]] است. *heute* پیش از *nicht* می‌آید و *nicht* به آخر جمله می‌رود."
       de: "Das Verb steht auf Position 2. *Heute* steht vor *nicht*, *nicht* steht am Ende."
   - id: order-3
     type: word-order
@@ -315,8 +321,8 @@ questions:
       - [er, wohnt, nicht, in Berlin]
       - [in Berlin, wohnt, er, nicht]
     explanation:
-      en: "*Nicht* stands before the place. If the place comes first, *nicht* goes to the end."
-      fa: "*nicht* پیش از مکان می‌آید. اگر مکان در آغاز جمله باشد، *nicht* به پایان جمله می‌رود."
+      en: "*Nicht* comes before the place. When the place comes first, *nicht* goes to the end."
+      fa: "*nicht* پیش از مکان می‌آید. اگر مکان اول جمله بیاید، *nicht* به آخر جمله می‌رود."
       de: "*Nicht* steht vor dem Ort. Steht der Ort am Anfang, steht *nicht* am Ende."
   - id: order-4
     type: word-order
@@ -324,8 +330,8 @@ questions:
     answers:
       - [ist, das Zimmer, nicht, groß]
     explanation:
-      en: "In a yes/no question the verb comes first. *Nicht* stands before the adjective."
-      fa: "در پرسش بله و خیر، فعل در آغاز می‌آید. *nicht* پیش از صفت است."
+      en: "In a yes/no question the verb comes first. *Nicht* comes before the [[adjektiv]]."
+      fa: "در سؤالی که جوابش بله یا نه است، فعل اول جمله می‌آید. *nicht* پیش از [[adjektiv]] است."
       de: "In einer Ja/Nein-Frage steht das Verb am Anfang. *Nicht* steht vor dem Adjektiv."
 
 review:

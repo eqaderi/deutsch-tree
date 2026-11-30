@@ -14,21 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      A noun with *ein* or with no article is negated with *kein*, never with
-      *nicht*: *ein Problem* becomes *kein Problem*, *Zeit* becomes *keine
-      Zeit*. *Kein* has the endings of *ein*, and in the plural it is *keine*.
-      After *haben* a masculine noun takes *keinen*: *Ich habe keinen Hund.*
-      Everything else is negated with *nicht*: a verb, an adjective, and a
-      noun with *der*, *die* or *das*.
+    rule: |
+      English can put "no" before a noun: "My brother has no car". German does the same with *kein*, and the verb stays as it is: *Mein Bruder hat kein Auto.* *Kein* is *nicht* and *ein* in one word.
+    points:
+      - |
+        *Kein* goes before a noun with *ein* or with no [[artikel]]: *ein Problem* becomes *kein Problem*, *Zeit* becomes *keine Zeit*.
+      - |
+        The end of *kein* changes just as the end of *ein* does: *eine Katze*, *keine Katze*. In the [[plural]] it is always *keine*: *keine Kinder*.
+      - |
+        After *haben* the noun is in the [[akkusativ]]. With a noun that goes with *der*, *kein* becomes *keinen*, as *ein* becomes *einen*: *Ich habe keinen Hund.*
+      - |
+        Everything else is negated with *nicht*: a verb, an [[adjektiv]], and a noun with *der*, *die* or *das*: *Das ist nicht die Post.*
   fa:
-    rule: >
-      اسمی که با *ein* یا بدون حرف تعریف می‌آید با *kein* منفی می‌شود، نه با
-      *nicht*: *ein Problem* می‌شود *kein Problem* و *Zeit* می‌شود *keine
-      Zeit*. *kein* همان پایانه‌های *ein* را می‌گیرد و در جمع *keine* است.
-      پس از *haben*، اسم مذکر *keinen* می‌گیرد: *Ich habe keinen Hund.* بقیهٔ
-      بخش‌های جمله با *nicht* منفی می‌شوند: فعل، صفت، و اسمی که با *der*،
-      *die* یا *das* می‌آید.
+    rule: |
+      در فارسی فعل را منفی می‌کنیم: «برادرم ماشین ندارد». در زبان آلمانی، وقتی اسم با *ein* بیاید، به‌جای *ein* کلمهٔ *kein* می‌آید و فعل منفی نمی‌شود: *Mein Bruder hat kein Auto.* (برادرم ماشین ندارد). *kein* در واقع *nicht* و *ein* در یک کلمه است.
+    points:
+      - |
+        *kein* پیش از اسمی می‌آید که با *ein* است یا اصلاً [[artikel]] ندارد: *ein Problem* می‌شود *kein Problem* و *Zeit* می‌شود *keine Zeit*.
+      - |
+        آخر *kein* مثل آخر *ein* عوض می‌شود: *eine Katze* می‌شود *keine Katze*. در [[plural]] همیشه *keine* است: *keine Kinder*.
+      - |
+        بعد از *haben* اسم در [[akkusativ]] می‌آید. اگر این اسم با *der* بیاید، *kein* می‌شود *keinen*، همان‌طور که *ein* می‌شود *einen*: *Ich habe keinen Hund.* (سگ ندارم).
+      - |
+        هر چیز دیگری با *nicht* منفی می‌شود: فعل، [[adjektiv]]، و اسمی که با *der*، *die* یا *das* می‌آید: *Das ist nicht die Post.* (این ادارهٔ پست نیست).
   de:
     rule: >
       Ein Nomen mit *ein* oder ohne Artikel verneint man mit *kein*, nicht mit
@@ -37,6 +45,40 @@ explanations:
       Nach *haben* bekommt ein maskulines Nomen *keinen*: *Ich habe keinen
       Hund.* Alles andere verneint man mit *nicht*: ein Verb, ein Adjektiv und
       ein Nomen mit *der*, *die* oder *das*.
+
+# nicht + ein, joined by a bracket, point down to the one word kein in a
+# sentence. German only, so no labels.
+diagrams:
+  - caption:
+      en: >
+        *Nicht* and *ein* together become one word, *kein*: *Das ist kein
+        Problem.* *Kein* is shaded.
+      fa: >
+        *nicht* و *ein* با هم یک کلمه می‌شوند، *kein*: *Das ist kein
+        Problem.* (مشکلی نیست). *kein* رنگی است.
+      de: >
+        *Nicht* und *ein* werden zusammen ein Wort: *kein*. *Das ist kein
+        Problem.* *Kein* ist farbig.
+    svg: |
+      <svg viewBox="0 0 320 132">
+        <!-- nicht + ein -->
+        <rect class="surface" x="78" y="8" width="72" height="36"/>
+        <rect class="surface" x="172" y="8" width="60" height="36"/>
+        <text class="label" x="114" y="32" text-anchor="middle">nicht</text>
+        <text class="label" x="161" y="32" text-anchor="middle">+</text>
+        <text class="label" x="202" y="32" text-anchor="middle">ein</text>
+        <!-- the bracket and the arrow down to kein -->
+        <polyline class="line" points="114,44 114,56 202,56 202,44"/>
+        <line class="line" x1="158" y1="56" x2="158" y2="74"/>
+        <polygon class="line" points="152,72 164,72 158,82"/>
+        <!-- Das ist kein Problem. -->
+        <rect class="surface" x="2" y="88" width="96" height="36"/>
+        <rect class="shade" x="106" y="88" width="104" height="36"/>
+        <rect class="surface" x="214" y="88" width="104" height="36"/>
+        <text class="label" x="50" y="112" text-anchor="middle">Das ist</text>
+        <text class="label" x="158" y="112" text-anchor="middle">kein</text>
+        <text class="label" x="266" y="112" text-anchor="middle">Problem.</text>
+      </svg>
 
 table:
   columns:
@@ -80,32 +122,32 @@ mistakes:
   - wrong: Ich habe nicht Zeit.
     right: Ich habe keine Zeit.
     why:
-      en: "*Zeit* has no article, so it is negated with *kein*: *keine Zeit*."
-      fa: "*Zeit* حرف تعریف ندارد، پس با *kein* منفی می‌شود: *keine Zeit*."
+      en: "*Zeit* has no [[artikel]], so it is negated with *kein*: *keine Zeit*."
+      fa: "*Zeit* [[artikel]] ندارد، پس با *kein* منفی می‌شود: *keine Zeit*."
       de: "*Zeit* hat keinen Artikel. Darum verneint man mit *kein*: *keine Zeit*."
   - wrong: Das ist nicht ein Problem.
     right: Das ist kein Problem.
     why:
-      en: "*Nicht* and *ein* together become *kein*."
-      fa: "*nicht* و *ein* با هم می‌شوند *kein*."
+      en: "*Nicht* and *ein* together become one word: *kein*."
+      fa: "*nicht* و *ein* با هم یک کلمه می‌شوند: *kein*."
       de: "*Nicht* und *ein* zusammen werden zu *kein*."
   - wrong: Der Film ist kein gut.
     right: Der Film ist nicht gut.
     why:
-      en: "*Gut* is an adjective, not a noun, so it is negated with *nicht*."
-      fa: "*gut* صفت است، نه اسم؛ پس با *nicht* منفی می‌شود."
+      en: "*Gut* is an [[adjektiv]], not a noun, so it is negated with *nicht*."
+      fa: "*gut* [[adjektiv]] است، نه اسم. پس با *nicht* منفی می‌شود."
       de: "*Gut* ist ein Adjektiv, kein Nomen. Darum verneint man mit *nicht*."
   - wrong: Ich habe kein Hund.
     right: Ich habe keinen Hund.
     why:
-      en: "*Hund* is masculine (*der*). After *haben* it takes *keinen*, as *ein* becomes *einen*."
-      fa: "*Hund* اسم مذکر (*der*) است. پس از *haben*، *keinen* می‌گیرد، همان‌طور که *ein* می‌شود *einen*."
+      en: "*Hund* goes with *der*. After *haben* it is in the [[akkusativ]], so *kein* becomes *keinen*, as *ein* becomes *einen*."
+      fa: "*Hund* با *der* می‌آید. بعد از *haben* در [[akkusativ]] است، پس *kein* می‌شود *keinen*، همان‌طور که *ein* می‌شود *einen*."
       de: "*Hund* hat den Artikel *der*. Nach *haben* heißt es *keinen*, so wie *einen*."
   - wrong: Er hat keine Auto.
     right: Er hat kein Auto.
     why:
-      en: "*Auto* is neuter (*das*), so *kein* has no ending, like *ein Auto*."
-      fa: "*Auto* اسم خنثی (*das*) است، پس *kein* پایانه نمی‌گیرد، مانند *ein Auto*."
+      en: "*Auto* goes with *das*, so *kein* has no *-e*, as in *ein Auto*."
+      fa: "*Auto* با *das* می‌آید، پس *kein* بدون *-e* است، مثل *ein Auto*."
       de: "*Auto* hat den Artikel *das*. Darum *kein* ohne Endung, wie bei *ein Auto*."
 
 questions:
@@ -115,8 +157,8 @@ questions:
     options: [kein, keine, nicht]
     answer: kein
     explanation:
-      en: "*Problem* is neuter (*das*), and *ein Problem* becomes *kein Problem*."
-      fa: "*Problem* اسم خنثی (*das*) است و *ein Problem* می‌شود *kein Problem*."
+      en: "*Problem* goes with *das*, and *ein Problem* becomes *kein Problem*."
+      fa: "*Problem* با *das* می‌آید و *ein Problem* می‌شود *kein Problem*."
       de: "*Problem* hat den Artikel *das*. *Ein Problem* wird zu *kein Problem*."
   - id: gap-2
     type: gap-fill
@@ -124,8 +166,8 @@ questions:
     options: [keine, kein, nicht]
     answer: keine
     explanation:
-      en: "*Zeit* is feminine (*die*) and has no article, so it is negated with *keine*."
-      fa: "*Zeit* اسم مؤنث (*die*) است و حرف تعریف ندارد، پس با *keine* منفی می‌شود."
+      en: "*Zeit* has no [[artikel]] here, so it is negated with *kein*. *Zeit* goes with *die*, so *keine*."
+      fa: "*Zeit* این‌جا [[artikel]] ندارد، پس با *kein* منفی می‌شود. *Zeit* با *die* می‌آید، پس *keine*."
       de: "*Zeit* hat den Artikel *die* und steht ohne Artikel. Darum: *keine Zeit*."
   - id: gap-3
     type: gap-fill
@@ -133,8 +175,8 @@ questions:
     options: [nicht, kein, keine]
     answer: nicht
     explanation:
-      en: "*Müde* is an adjective, so it is negated with *nicht*."
-      fa: "*müde* صفت است، پس با *nicht* منفی می‌شود."
+      en: "*Müde* is an [[adjektiv]], so it is negated with *nicht*."
+      fa: "*müde* [[adjektiv]] است، پس با *nicht* منفی می‌شود."
       de: "*Müde* ist ein Adjektiv. Darum verneint man mit *nicht*."
   - id: gap-4
     type: gap-fill
@@ -142,8 +184,8 @@ questions:
     options: [nicht, kein, keinen]
     answer: nicht
     explanation:
-      en: "*Der Bus* has the article *der*, so it is negated with *nicht*."
-      fa: "*der Bus* با حرف تعریف معین *der* آمده است، پس با *nicht* منفی می‌شود."
+      en: "*Der Bus* has the [[artikel]] *der*, so it is negated with *nicht*."
+      fa: "*der Bus* با [[artikel]] *der* آمده است، پس با *nicht* منفی می‌شود."
       de: "*Der Bus* hat den Artikel *der*. Darum verneint man mit *nicht*."
   - id: gap-5
     type: gap-fill
@@ -151,8 +193,8 @@ questions:
     options: [keinen, kein, nicht]
     answer: keinen
     explanation:
-      en: "*Hund* is masculine (*der*). After *haben* it is *keinen Hund*."
-      fa: "*Hund* اسم مذکر (*der*) است. پس از *haben* می‌شود *keinen Hund*."
+      en: "*Hund* goes with *der*. After *haben* it is in the [[akkusativ]]: *keinen Hund*."
+      fa: "*Hund* با *der* می‌آید. بعد از *haben* در [[akkusativ]] است: *keinen Hund*."
       de: "*Hund* hat den Artikel *der*. Nach *haben* heißt es *keinen Hund*."
   - id: gap-6
     type: gap-fill
@@ -160,104 +202,104 @@ questions:
     options: [kein, keine, keinen]
     answer: kein
     explanation:
-      en: "*Lehrer* is masculine (*der*). After *sein* it is *kein Lehrer*, without an ending."
-      fa: "*Lehrer* اسم مذکر (*der*) است. پس از *sein* می‌شود *kein Lehrer*، بدون پایانه."
+      en: "*Lehrer* goes with *der*. After *sein* the noun is in the [[nominativ]], so *kein Lehrer*, with no ending."
+      fa: "*Lehrer* با *der* می‌آید. بعد از *sein* اسم در [[nominativ]] است، پس *kein Lehrer*، بدون تغییر."
       de: "*Lehrer* hat den Artikel *der*. Nach *sein* heißt es *kein Lehrer*, ohne Endung."
   - id: true-1
     type: true-false
     prompt: Ich habe keine Zeit.
     answer: true
     explanation:
-      en: "*Zeit* has no article, so *keine Zeit*. The sentence is correct."
-      fa: "*Zeit* حرف تعریف ندارد، پس *keine Zeit*. جمله درست است."
+      en: "*Zeit* has no [[artikel]], so *keine Zeit*. The sentence is correct."
+      fa: "*Zeit* [[artikel]] ندارد و با *keine* منفی شده است. جمله درست است."
       de: "*Zeit* steht ohne Artikel, also *keine Zeit*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Ich habe nicht Geld.
     answer: false
     explanation:
-      en: "*Geld* has no article, so it is negated with *kein*: *Ich habe kein Geld.*"
-      fa: "*Geld* حرف تعریف ندارد، پس با *kein* منفی می‌شود: *Ich habe kein Geld.*"
+      en: "*Geld* has no [[artikel]], so it is negated with *kein*: *Ich habe kein Geld.*"
+      fa: "*Geld* [[artikel]] ندارد، پس با *kein* منفی می‌شود: *Ich habe kein Geld.*"
       de: "*Geld* steht ohne Artikel. Darum: *Ich habe kein Geld.*"
   - id: true-3
     type: true-false
     prompt: Anna ist nicht krank.
     answer: true
     explanation:
-      en: "*Krank* is an adjective, so *nicht krank*. The sentence is correct."
-      fa: "*krank* صفت است، پس *nicht krank*. جمله درست است."
+      en: "*Krank* is an [[adjektiv]], so *nicht krank*. The sentence is correct."
+      fa: "*krank* [[adjektiv]] است و با *nicht* منفی شده است. جمله درست است."
       de: "*Krank* ist ein Adjektiv, also *nicht krank*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Wir haben kein Kinder.
     answer: false
     explanation:
-      en: "In the plural *kein* is *keine*: *keine Kinder*."
-      fa: "*kein* در جمع *keine* است: *keine Kinder*."
+      en: "In the [[plural]] *kein* is always *keine*: *keine Kinder*."
+      fa: "در [[plural]]، *kein* همیشه *keine* است: *keine Kinder*."
       de: "Im Plural heißt es *keine*: *keine Kinder*."
   - id: true-5
     type: true-false
     prompt: Das ist nicht das Auto von Tom.
     answer: true
     explanation:
-      en: "*Das Auto* has the article *das*, so it is negated with *nicht*. The sentence is correct."
-      fa: "*das Auto* با حرف تعریف معین *das* آمده است، پس با *nicht* منفی می‌شود. جمله درست است."
+      en: "*Das Auto* has the [[artikel]] *das*, so it is negated with *nicht*. The sentence is correct."
+      fa: "*das Auto* با [[artikel]] *das* آمده است، پس با *nicht* منفی می‌شود. جمله درست است."
       de: "*Das Auto* hat den Artikel *das*. Darum *nicht*. Der Satz ist richtig."
   - id: error-1
     type: find-error
     prompt: Wir haben heute nicht Zeit.
     answer: nicht
     explanation:
-      en: "*Zeit* has no article, so *keine Zeit*, not *nicht Zeit*."
-      fa: "*Zeit* حرف تعریف ندارد، پس *keine Zeit* درست است، نه *nicht Zeit*."
+      en: "*Zeit* has no [[artikel]], so *keine Zeit*, not *nicht Zeit*."
+      fa: "*Zeit* [[artikel]] ندارد، پس *keine Zeit* درست است، نه *nicht Zeit*."
       de: "*Zeit* steht ohne Artikel. Richtig ist *keine Zeit*, nicht *nicht Zeit*."
   - id: error-2
     type: find-error
     prompt: Das Kind ist kein müde.
     answer: kein
     explanation:
-      en: "*Müde* is an adjective, so *nicht müde*."
-      fa: "*müde* صفت است، پس *nicht müde*."
+      en: "*Müde* is an [[adjektiv]], so *nicht müde*."
+      fa: "*müde* [[adjektiv]] است، پس *nicht müde*."
       de: "*Müde* ist ein Adjektiv. Richtig ist *nicht müde*."
   - id: error-3
     type: find-error
     prompt: Das ist keine Problem.
     answer: keine
     explanation:
-      en: "*Problem* is neuter (*das*), so *kein Problem*, without *-e*."
-      fa: "*Problem* اسم خنثی (*das*) است، پس *kein Problem*، بدون *-e*."
+      en: "*Problem* goes with *das*, so *kein Problem*, without *-e*."
+      fa: "*Problem* با *das* می‌آید، پس *kein Problem*، بدون *-e*."
       de: "*Problem* hat den Artikel *das*. Richtig ist *kein Problem*, ohne *-e*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Wir haben ___ (kein) Milch.
     answers: [keine]
     explanation:
-      en: "*Milch* is feminine (*die*): *keine Milch*."
-      fa: "*Milch* اسم مؤنث (*die*) است: *keine Milch*."
+      en: "*Milch* goes with *die*: *keine Milch*."
+      fa: "*Milch* با *die* می‌آید: *keine Milch*."
       de: "*Milch* hat den Artikel *die*: *keine Milch*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Sie hat ___ (kein) Fahrrad.
     answers: [kein]
     explanation:
-      en: "*Fahrrad* is neuter (*das*): *kein Fahrrad*, without an ending."
-      fa: "*Fahrrad* اسم خنثی (*das*) است: *kein Fahrrad*، بدون پایانه."
+      en: "*Fahrrad* goes with *das*: *kein Fahrrad*, without *-e*."
+      fa: "*Fahrrad* با *das* می‌آید: *kein Fahrrad*، بدون *-e*."
       de: "*Fahrrad* hat den Artikel *das*: *kein Fahrrad*, ohne Endung."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Ich habe ___ (kein) Bruder.
     answers: [keinen]
     explanation:
-      en: "*Bruder* is masculine (*der*). After *haben* it is *keinen Bruder*."
-      fa: "*Bruder* اسم مذکر (*der*) است. پس از *haben* می‌شود *keinen Bruder*."
+      en: "*Bruder* goes with *der*. After *haben* it is in the [[akkusativ]]: *keinen Bruder*."
+      fa: "*Bruder* با *der* می‌آید. بعد از *haben* در [[akkusativ]] است: *keinen Bruder*."
       de: "*Bruder* hat den Artikel *der*. Nach *haben* heißt es *keinen Bruder*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Der Film ist ___ (nicht / kein) gut.
     answers: [nicht]
     explanation:
-      en: "*Gut* is an adjective, so it is negated with *nicht*."
-      fa: "*gut* صفت است، پس با *nicht* منفی می‌شود."
+      en: "*Gut* is an [[adjektiv]], so it is negated with *nicht*."
+      fa: "*gut* [[adjektiv]] است، پس با *nicht* منفی می‌شود."
       de: "*Gut* ist ein Adjektiv. Darum verneint man mit *nicht*."
   - id: order-1
     type: word-order
@@ -265,8 +307,8 @@ questions:
       - [ich, habe, keinen Hund]
       - [keinen Hund, habe, ich]
     explanation:
-      en: "The verb comes second; *keinen Hund* stands where *einen Hund* would stand."
-      fa: "فعل در جایگاه دوم می‌آید؛ *keinen Hund* همان جایی می‌نشیند که *einen Hund* می‌نشست."
+      en: "The verb is in [[position-2]]. *Keinen Hund* stands where *einen Hund* would stand."
+      fa: "فعل در [[position-2]] است. *keinen Hund* همان جایی می‌آید که *einen Hund* می‌آمد."
       de: "Das Verb steht auf Position 2. *Keinen Hund* steht da, wo sonst *einen Hund* steht."
   - id: match-1
     type: matching
@@ -276,8 +318,8 @@ questions:
       - [Ich habe ___ Hund., keinen]
       - [Das ist ___ gut., nicht]
     explanation:
-      en: "*Kein Problem* (*das*), *keine Lampe* (*die*), *keinen Hund* after *haben* (*der*), and *nicht* before the adjective *gut*."
-      fa: "*kein Problem* (*das*)، *keine Lampe* (*die*)، *keinen Hund* پس از *haben* (*der*)، و *nicht* پیش از صفت *gut*."
+      en: "*Kein Problem* (*das*), *keine Lampe* (*die*), *keinen Hund* after *haben* (*der*), and *nicht* before the [[adjektiv]] *gut*."
+      fa: "*kein Problem* (*das*)، *keine Lampe* (*die*)، *keinen Hund* بعد از *haben* (*der*)، و *nicht* پیش از [[adjektiv]] *gut*."
       de: "*Kein Problem* (*das*), *keine Lampe* (*die*), *keinen Hund* nach *haben* (*der*) und *nicht* vor dem Adjektiv *gut*."
 
 review:
