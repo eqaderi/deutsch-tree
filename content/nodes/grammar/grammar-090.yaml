@@ -15,26 +15,37 @@ title:
 explanations:
   en:
     rule: |
-      After *mit*, *bei*, *zu* and *von* the noun is in the [[dativ]], and the [[possessivartikel]] before it changes too: *mit meinem Freund* (with my friend). It takes the same endings as *ein* does there: *mit einem Freund*. English "my" never changes.
+      After *mit*, *bei*, *zu* and *von* the noun is in the [[dativ]], and the [[possessivartikel]] before it changes too: *mit meinem Freund* (with my friend). English "my" never changes.
     points:
+      - text: "It takes the same endings as *ein* does in *mit einem Freund*:"
+        lines:
+          - { label: "*-em*", text: "before a noun with *der* or *das*: *mit meinem Freund*, *mit meinem Kind*" }
+          - { label: "*-er*", text: "before a noun with *die*: *mit meiner Schwester*" }
+          - { label: "*-en*", text: "in the [[plural]], and the noun adds *-n* too: *mit meinen Kindern*" }
       - |
-        Before a noun with *der* or *das* it ends in *-em*: *mit meinem Freund*, *mit meinem Kind*. Before a noun with *die* it ends in *-er*: *mit meiner Schwester*.
-      - |
-        In the [[plural]] it ends in *-en*, and the noun adds *-n* too: *mit meinen Kindern*. A plural that already ends in *-n* adds nothing: *bei meinen Eltern*.
-      - |
-        English "your" is three words in German: *dein* for *du*, *euer* for *ihr* (you, several people you say *du* to) and *Ihr* for *Sie*: *Ist das euer Auto?*
+        A plural that already ends in *-n* adds nothing: *bei meinen Eltern*.
+      - text: 'English "your" is three words in German:'
+        lines:
+          - { label: "🤝 *dein*", text: "for *du*" }
+          - { label: "👥 *euer*", text: "for *ihr*, several people you say *du* to: *Ist das euer Auto?*" }
+          - { label: "🙋 *Ihr*", text: "for *Sie*" }
       - |
         When *euer* takes an ending, the *e* before the *r* drops: *euer Sohn*, but *eure Tochter* and *mit eurem Sohn*.
   fa:
     rule: |
-      در فارسی «دوستم» بعد از «با» یا «به» عوض نمی‌شود: «با دوستم»، «به دوستم». در زبان آلمانی بعد از *mit*، *bei*، *zu* و *von* اسم در [[dativ]] است و [[possessivartikel]] پیش از آن هم عوض می‌شود: *mit meinem Freund* (با دوستم). این کلمه همان آخری را می‌گیرد که *ein* در این‌جا می‌گیرد: *mit einem Freund* (با یک دوست).
+      در فارسی «دوستم» بعد از «با» یا «به» عوض نمی‌شود: «با دوستم»، «به دوستم». در زبان آلمانی بعد از *mit*، *bei*، *zu* و *von* اسم در [[dativ]] است و [[possessivartikel]] پیش از آن هم عوض می‌شود: *mit meinem Freund* (با دوستم).
     points:
+      - text: "این کلمه همان آخری را می‌گیرد که *ein* در *mit einem Freund* (با یک دوست) می‌گیرد:"
+        lines:
+          - { label: "*-em*", text: "پیش از اسمی که با *der* یا *das* می‌آید: *mit meinem Freund* (با دوستم)، *mit meinem Kind* (با بچه‌ام)" }
+          - { label: "*-er*", text: "پیش از اسمی که با *die* می‌آید: *mit meiner Schwester* (با خواهرم)" }
+          - { label: "*-en*", text: "در [[plural]]، و خود اسم هم یک *-n* می‌گیرد: *mit meinen Kindern* (با بچه‌هایم)" }
       - |
-        پیش از اسمی که با *der* یا *das* می‌آید، آخرش *-em* است: *mit meinem Freund* (با دوستم)، *mit meinem Kind* (با بچه‌ام). پیش از اسمی که با *die* می‌آید، آخرش *-er* است: *mit meiner Schwester* (با خواهرم).
-      - |
-        در [[plural]] آخرش *-en* است و خود اسم هم یک *-n* می‌گیرد: *mit meinen Kindern* (با بچه‌هایم). اگر اسم جمع از قبل به *-n* تمام شود، چیزی اضافه نمی‌شود: *bei meinen Eltern* (پیش پدر و مادرم).
-      - |
-        در فارسی «ـتان» هم برای چند نفر است و هم برای احترام: «ماشینتان». در زبان آلمانی برای *ihr* (شما، چند نفر) کلمهٔ *euer* می‌آید و برای *Sie* (شما، رسمی) کلمهٔ *Ihr*: *Ist das euer Auto?* (این ماشینتان است؟)
+        اگر اسم جمع از قبل به *-n* تمام شود، چیزی اضافه نمی‌شود: *bei meinen Eltern* (پیش پدر و مادرم).
+      - text: "در فارسی «ـتان» هم برای چند نفر است و هم برای احترام: «ماشینتان». در زبان آلمانی این دو جدا هستند:"
+        lines:
+          - { label: "👥 *euer*", text: "برای *ihr* (شما، چند نفر): *Ist das euer Auto?* (این ماشینتان است؟)" }
+          - { label: "🙋 *Ihr*", text: "برای *Sie* رسمی (شما)" }
       - |
         وقتی به آخر *euer* چیزی اضافه می‌شود، حرف *e* قبل از *r* حذف می‌شود: *euer Sohn*، ولی *eure Tochter* و *mit eurem Sohn*.
   de:
