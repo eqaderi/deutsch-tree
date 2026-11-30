@@ -14,23 +14,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      Many frequent verbs are irregular: their *Partizip II* is *ge-* + stem
-      + *-en*, and the vowel of the stem often changes. *Essen* becomes
-      *gegessen*, *trinken* becomes *getrunken*, *schreiben* becomes
-      *geschrieben*. A few verbs are mixed: they end in *-t* like a regular
-      verb but change their vowel too, as in *bringen*, *gebracht* and
-      *wissen*, *gewusst*. No rule tells you which verbs are irregular, so
-      learn each *Partizip II* together with its verb.
+    rule: |
+      English has verbs like this too: "eat, eaten", "drink, drunk". In German many common verbs are [[unregelmaessig]], and their [[partizip-2]] does not follow *ge-* + [[stamm]] + *-t*: *essen* gives *gegessen*, *trinken* gives *getrunken*. No rule tells you which verbs these are, so learn each [[partizip-2]] together with its verb.
+    points:
+      - |
+        Most of them begin with *ge-* and end in *-en*, like English "eaten": *sehen* gives *gesehen*.
+      - |
+        In many of them a [[vokal]] in the middle changes too: in *trinken* the *i* becomes *u* (*getrunken*), and in *sprechen* the *e* becomes *o* (*gesprochen*).
+      - |
+        A few verbs mix the two kinds. They end in *-t* like a [[regelmaessig]] verb, but their [[vokal]] changes: *bringen* gives *gebracht*, *wissen* gives *gewusst*. Each of them is a [[gemischtes-verb]].
   fa:
-    rule: >
-      بسیاری از فعل‌های پرکاربرد بی‌قاعده‌اند: صفت مفعولی (*Partizip II*)
-      آن‌ها از *ge-* + بن + *-en* ساخته می‌شود و واکهٔ بن نیز اغلب تغییر
-      می‌کند. *essen* می‌شود *gegessen*، *trinken* می‌شود *getrunken* و
-      *schreiben* می‌شود *geschrieben*. چند فعل آمیخته‌اند: مانند فعل باقاعده
-      به *-t* ختم می‌شوند، اما واکهٔ آن‌ها هم تغییر می‌کند؛ مانند *bringen*،
-      *gebracht* و *wissen*، *gewusst*. هیچ قاعده‌ای نمی‌گوید کدام فعل
-      بی‌قاعده است؛ از این رو صفت مفعولی هر فعل را همراه با خود فعل از بر کنید.
+    rule: |
+      بسیاری از فعل‌های پرکاربرد [[unregelmaessig]] هستند و [[partizip-2]] آن‌ها از قاعدهٔ *ge-* + [[stamm]] + *-t* پیروی نمی‌کند: *essen* می‌شود *gegessen* و *trinken* می‌شود *getrunken*. هیچ قاعده‌ای نمی‌گوید کدام فعل این‌طور است. پس [[partizip-2]] هر فعل را همراه خود فعل حفظ کنید.
+    points:
+      - |
+        [[partizip-2]] بیشتر این فعل‌ها با *ge-* شروع می‌شود و با *-en* تمام می‌شود: *sehen* می‌شود *gesehen*.
+      - |
+        در خیلی از این فعل‌ها یک [[vokal]] وسط فعل هم عوض می‌شود. در *trinken* حرف *i* به *u* تبدیل می‌شود: *getrunken*. در *sprechen* حرف *e* به *o* تبدیل می‌شود: *gesprochen*.
+      - |
+        چند فعل هر دو قاعده را با هم دارند. مثل فعل [[regelmaessig]] با *-t* تمام می‌شوند، ولی [[vokal]] آن‌ها عوض می‌شود: *bringen* می‌شود *gebracht* و *wissen* می‌شود *gewusst*. هر کدام از این فعل‌ها یک [[gemischtes-verb]] است.
   de:
     rule: >
       Viele wichtige Verben sind unregelmäßig. Das Partizip II ist *ge-* +
@@ -39,6 +41,53 @@ explanations:
       gemischt: Sie enden auf *-t*, aber der Vokal ändert sich: *bringen*,
       *gebracht*; *wissen*, *gewusst*. Lernen Sie das Partizip II immer mit
       dem Verb.
+
+# Three verbs and their Partizip II in parts: ge- | stem | end. What differs
+# from a regular verb (the changed stem, the -en) is shaded. German only.
+diagrams:
+  - caption:
+      en: >
+        *machen*, *trinken* and *bringen* with their *Partizip II* (past participle), in parts. *Machen* is regular: *ge-* + stem + *-t*. *Trinken* is irregular: in *getrunken* the vowel changes and the end is *-en*. *Bringen* is mixed: in *gebracht* only the vowel changes. What differs from a regular verb is shaded.
+      fa: >
+        *machen*، *trinken* و *bringen* با *Partizip II* (صفت مفعولی) هر کدام، تکه‌تکه. *machen* باقاعده است: *ge-* + بن فعل + *-t*. *trinken* بی‌قاعده است: در *getrunken* حرف صدادار عوض می‌شود و آخرش *-en* است. *bringen* یک *gemischtes Verb* است: در *gebracht* فقط حرف صدادار عوض می‌شود. هر بخشی که با فعل باقاعده فرق دارد رنگی است.
+      de: >
+        *machen*, *trinken* und *bringen* mit ihrem Partizip II, in Teilen. Was anders ist als bei einem regelmäßigen Verb, ist farbig.
+    svg: |
+      <svg viewBox="0 0 320 216">
+        <!-- machen: ge | mach | t -->
+        <text class="label" x="46" y="32" text-anchor="middle">machen</text>
+        <line class="line" x1="90" y1="26" x2="106" y2="26"/>
+        <polygon class="line" points="106,20 116,26 106,32"/>
+        <rect class="surface" x="120" y="8" width="44" height="36"/>
+        <rect class="surface" x="168" y="8" width="84" height="36"/>
+        <rect class="surface" x="256" y="8" width="48" height="36"/>
+        <text class="label" x="142" y="32" text-anchor="middle">ge</text>
+        <text class="label" x="210" y="32" text-anchor="middle">mach</text>
+        <text class="label" x="280" y="32" text-anchor="middle">t</text>
+        <text class="note" x="212" y="62" text-anchor="middle">regelmäßig</text>
+        <!-- trinken: ge | trunk | en -->
+        <text class="label" x="46" y="104" text-anchor="middle">trinken</text>
+        <line class="line" x1="90" y1="98" x2="106" y2="98"/>
+        <polygon class="line" points="106,92 116,98 106,104"/>
+        <rect class="surface" x="120" y="80" width="44" height="36"/>
+        <rect class="shade" x="168" y="80" width="84" height="36"/>
+        <rect class="shade" x="256" y="80" width="48" height="36"/>
+        <text class="label" x="142" y="104" text-anchor="middle">ge</text>
+        <text class="label" x="210" y="104" text-anchor="middle">trunk</text>
+        <text class="label" x="280" y="104" text-anchor="middle">en</text>
+        <text class="note" x="212" y="134" text-anchor="middle">unregelmäßig</text>
+        <!-- bringen: ge | brach | t -->
+        <text class="label" x="46" y="176" text-anchor="middle">bringen</text>
+        <line class="line" x1="90" y1="170" x2="106" y2="170"/>
+        <polygon class="line" points="106,164 116,170 106,176"/>
+        <rect class="surface" x="120" y="152" width="44" height="36"/>
+        <rect class="shade" x="168" y="152" width="84" height="36"/>
+        <rect class="surface" x="256" y="152" width="48" height="36"/>
+        <text class="label" x="142" y="176" text-anchor="middle">ge</text>
+        <text class="label" x="210" y="176" text-anchor="middle">brach</text>
+        <text class="label" x="280" y="176" text-anchor="middle">t</text>
+        <text class="note" x="212" y="206" text-anchor="middle">gemischt</text>
+      </svg>
 
 table:
   columns:
@@ -91,20 +140,20 @@ mistakes:
   - wrong: Ich habe Pizza geesst.
     right: Ich habe Pizza gegessen.
     why:
-      en: "*Essen* is irregular: its *Partizip II* is *gegessen*."
-      fa: "*essen* بی‌قاعده است: صفت مفعولی آن *gegessen* است."
+      en: "*Essen* is [[unregelmaessig]]: its [[partizip-2]] is *gegessen*."
+      fa: "*essen* یک فعل [[unregelmaessig]] است و [[partizip-2]] آن *gegessen* است."
       de: "*Essen* ist unregelmäßig. Das Partizip II ist *gegessen*."
   - wrong: Er hat mir Blumen gebringt.
     right: Er hat mir Blumen gebracht.
     why:
-      en: "*Bringen* is mixed: it ends in *-t*, but the vowel changes: *gebracht*."
-      fa: "*bringen* آمیخته است: به *-t* ختم می‌شود، اما واکه‌اش تغییر می‌کند: *gebracht*."
+      en: "*Bringen* is a [[gemischtes-verb]]. It ends in *-t* like a [[regelmaessig]] verb, but its [[vokal]] changes: *gebracht*."
+      fa: "*bringen* یک [[gemischtes-verb]] است. مثل فعل [[regelmaessig]] با *-t* تمام می‌شود، ولی [[vokal]] آن عوض می‌شود: *gebracht*."
       de: "*Bringen* ist gemischt: Es endet auf *-t*, aber der Vokal ändert sich: *gebracht*."
   - wrong: Wir haben den Bus genehmt.
     right: Wir haben den Bus genommen.
     why:
-      en: "*Nehmen* is irregular: *genommen*, with *-en* and a new vowel."
-      fa: "*nehmen* بی‌قاعده است: *genommen*، با *-en* و واکه‌ای دیگر."
+      en: "*Nehmen* is [[unregelmaessig]]. Its [[partizip-2]] ends in *-en*, and the *e* becomes *o*: *genommen*."
+      fa: "*nehmen* یک فعل [[unregelmaessig]] است. [[partizip-2]] آن با *-en* تمام می‌شود و حرف *e* به *o* تبدیل می‌شود: *genommen*."
       de: "*Nehmen* ist unregelmäßig: *genommen*, mit *-en* und einem anderen Vokal."
 
 questions:
@@ -114,8 +163,8 @@ questions:
     options: [gegessen, geesst, gessen]
     answer: gegessen
     explanation:
-      en: "*Essen* is irregular: *gegessen*."
-      fa: "*essen* بی‌قاعده است: *gegessen*."
+      en: "*Essen* is [[unregelmaessig]]: *gegessen*."
+      fa: "*essen* یک فعل [[unregelmaessig]] است: *gegessen*."
       de: "*Essen* ist unregelmäßig: *gegessen*."
   - id: gap-2
     type: gap-fill
@@ -123,8 +172,8 @@ questions:
     options: [gesehen, gesieht, gesehet]
     answer: gesehen
     explanation:
-      en: "*Sehen* is irregular: *gesehen*."
-      fa: "*sehen* بی‌قاعده است: *gesehen*."
+      en: "*Sehen* is [[unregelmaessig]]: *gesehen*."
+      fa: "*sehen* یک فعل [[unregelmaessig]] است: *gesehen*."
       de: "*Sehen* ist unregelmäßig: *gesehen*."
   - id: gap-3
     type: gap-fill
@@ -132,8 +181,8 @@ questions:
     options: [getrunken, getrinkt, getrinken]
     answer: getrunken
     explanation:
-      en: "*Trinken* is irregular, and its vowel changes: *getrunken*."
-      fa: "*trinken* بی‌قاعده است و واکه‌اش تغییر می‌کند: *getrunken*."
+      en: "*Trinken* is [[unregelmaessig]], and the *i* becomes *u*: *getrunken*."
+      fa: "*trinken* یک فعل [[unregelmaessig]] است و حرف *i* به *u* تبدیل می‌شود: *getrunken*."
       de: "*Trinken* ist unregelmäßig, der Vokal ändert sich: *getrunken*."
   - id: choice-1
     type: multiple-choice
@@ -141,8 +190,8 @@ questions:
     options: [geschrieben, geschreibt, geschriebt]
     answer: geschrieben
     explanation:
-      en: "*Schreiben* is irregular: *geschrieben*."
-      fa: "*schreiben* بی‌قاعده است: *geschrieben*."
+      en: "*Schreiben* is [[unregelmaessig]]: *geschrieben*."
+      fa: "*schreiben* یک فعل [[unregelmaessig]] است: *geschrieben*."
       de: "*Schreiben* ist unregelmäßig: *geschrieben*."
   - id: choice-2
     type: multiple-choice
@@ -150,8 +199,8 @@ questions:
     options: [gewusst, geweißt, gewisst]
     answer: gewusst
     explanation:
-      en: "*Wissen* is mixed: it ends in *-t* and changes its vowel: *gewusst*."
-      fa: "*wissen* آمیخته است: به *-t* ختم می‌شود و واکه‌اش تغییر می‌کند: *gewusst*."
+      en: "*Wissen* is a [[gemischtes-verb]]. It ends in *-t*, and the *i* becomes *u*: *gewusst*."
+      fa: "*wissen* یک [[gemischtes-verb]] است. با *-t* تمام می‌شود و حرف *i* به *u* تبدیل می‌شود: *gewusst*."
       de: "*Wissen* ist gemischt: Es endet auf *-t*, und der Vokal ändert sich: *gewusst*."
   - id: choice-3
     type: multiple-choice
@@ -159,8 +208,8 @@ questions:
     options: [gedacht, gedenkt, gedachen]
     answer: gedacht
     explanation:
-      en: "*Denken* is mixed: *gedacht*."
-      fa: "*denken* آمیخته است: *gedacht*."
+      en: "*Denken* is a [[gemischtes-verb]]: *gedacht*."
+      fa: "*denken* یک [[gemischtes-verb]] است: *gedacht*."
       de: "*Denken* ist gemischt: *gedacht*."
   - id: choice-4
     type: multiple-choice
@@ -168,112 +217,112 @@ questions:
     options: [gesprochen, gesprecht, gesprachen]
     answer: gesprochen
     explanation:
-      en: "*Sprechen* is irregular, and its vowel changes: *gesprochen*."
-      fa: "*sprechen* بی‌قاعده است و واکه‌اش تغییر می‌کند: *gesprochen*."
+      en: "*Sprechen* is [[unregelmaessig]], and the *e* becomes *o*: *gesprochen*."
+      fa: "*sprechen* یک فعل [[unregelmaessig]] است و حرف *e* به *o* تبدیل می‌شود: *gesprochen*."
       de: "*Sprechen* ist unregelmäßig, der Vokal ändert sich: *gesprochen*."
   - id: true-1
     type: true-false
     prompt: Wir haben das Buch gelesen.
     answer: true
     explanation:
-      en: "*Lesen* is irregular: *gelesen*. The sentence is correct."
-      fa: "*lesen* بی‌قاعده است: *gelesen*. جمله درست است."
+      en: "*Lesen* is [[unregelmaessig]]: *gelesen*. The sentence is correct."
+      fa: "*lesen* یک فعل [[unregelmaessig]] است: *gelesen*. جمله درست است."
       de: "*Lesen* ist unregelmäßig: *gelesen*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Ich habe den Zug genehmt.
     answer: false
     explanation:
-      en: "*Nehmen* is irregular: *Ich habe den Zug genommen.*"
-      fa: "*nehmen* بی‌قاعده است: *Ich habe den Zug genommen.*"
+      en: "*Nehmen* is [[unregelmaessig]]: *Ich habe den Zug genommen.*"
+      fa: "*nehmen* یک فعل [[unregelmaessig]] است: *Ich habe den Zug genommen.*"
       de: "*Nehmen* ist unregelmäßig: *Ich habe den Zug genommen.*"
   - id: true-3
     type: true-false
     prompt: Habt ihr gut geschlafen?
     answer: true
     explanation:
-      en: "*Schlafen* is irregular: *geschlafen*. The sentence is correct."
-      fa: "*schlafen* بی‌قاعده است: *geschlafen*. جمله درست است."
+      en: "*Schlafen* is [[unregelmaessig]]: *geschlafen*. The sentence is correct."
+      fa: "*schlafen* یک فعل [[unregelmaessig]] است: *geschlafen*. جمله درست است."
       de: "*Schlafen* ist unregelmäßig: *geschlafen*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Sie hat uns Kuchen gebringt.
     answer: false
     explanation:
-      en: "*Bringen* is mixed: *Sie hat uns Kuchen gebracht.*"
-      fa: "*bringen* آمیخته است: *Sie hat uns Kuchen gebracht.*"
+      en: "*Bringen* is a [[gemischtes-verb]]: *Sie hat uns Kuchen gebracht.*"
+      fa: "*bringen* یک [[gemischtes-verb]] است: *Sie hat uns Kuchen gebracht.*"
       de: "*Bringen* ist gemischt: *Sie hat uns Kuchen gebracht.*"
   - id: error-1
     type: find-error
     prompt: Hast du deinen Schlüssel gefindet?
     answer: gefindet
     explanation:
-      en: "*Finden* is irregular: *Hast du deinen Schlüssel gefunden?*"
-      fa: "*finden* بی‌قاعده است: *Hast du deinen Schlüssel gefunden?*"
+      en: "*Finden* is [[unregelmaessig]]: *Hast du deinen Schlüssel gefunden?*"
+      fa: "*finden* یک فعل [[unregelmaessig]] است: *Hast du deinen Schlüssel gefunden?*"
       de: "*Finden* ist unregelmäßig: *Hast du deinen Schlüssel gefunden?*"
   - id: error-2
     type: find-error
     prompt: Ich habe seine Schwester nicht gekennt.
     answer: gekennt
     explanation:
-      en: "*Kennen* is mixed: the vowel changes to *a*: *gekannt*."
-      fa: "*kennen* آمیخته است و واکه‌اش به *a* تغییر می‌کند: *gekannt*."
+      en: "*Kennen* is a [[gemischtes-verb]], and the *e* becomes *a*: *gekannt*."
+      fa: "*kennen* یک [[gemischtes-verb]] است و حرف *e* به *a* تبدیل می‌شود: *gekannt*."
       de: "*Kennen* ist gemischt, der Vokal wird zu *a*: *gekannt*."
   - id: error-3
     type: find-error
     prompt: Wir haben gestern Pizza geesst.
     answer: geesst
     explanation:
-      en: "*Essen* is irregular: *Wir haben gestern Pizza gegessen.*"
-      fa: "*essen* بی‌قاعده است: *Wir haben gestern Pizza gegessen.*"
+      en: "*Essen* is [[unregelmaessig]]: *Wir haben gestern Pizza gegessen.*"
+      fa: "*essen* یک فعل [[unregelmaessig]] است: *Wir haben gestern Pizza gegessen.*"
       de: "*Essen* ist unregelmäßig: *Wir haben gestern Pizza gegessen.*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich habe heute einen Apfel ___ (essen).
     answers: [gegessen]
     explanation:
-      en: "The *Partizip II* of *essen* is *gegessen*."
-      fa: "صفت مفعولی *essen* می‌شود *gegessen*."
+      en: "The [[partizip-2]] of *essen* is *gegessen*."
+      fa: "[[partizip-2]] فعل *essen* می‌شود *gegessen*."
       de: "Das Partizip II von *essen* ist *gegessen*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Hast du das Buch schon ___ (lesen)?
     answers: [gelesen]
     explanation:
-      en: "The *Partizip II* of *lesen* is *gelesen*."
-      fa: "صفت مفعولی *lesen* می‌شود *gelesen*."
+      en: "The [[partizip-2]] of *lesen* is *gelesen*."
+      fa: "[[partizip-2]] فعل *lesen* می‌شود *gelesen*."
       de: "Das Partizip II von *lesen* ist *gelesen*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Mein Bruder hat mir beim Umzug ___ (helfen).
     answers: [geholfen]
     explanation:
-      en: "*Helfen* is irregular, and its vowel changes: *geholfen*."
-      fa: "*helfen* بی‌قاعده است و واکه‌اش تغییر می‌کند: *geholfen*."
+      en: "*Helfen* is [[unregelmaessig]], and the *e* becomes *o*: *geholfen*."
+      fa: "*helfen* یک فعل [[unregelmaessig]] است و حرف *e* به *o* تبدیل می‌شود: *geholfen*."
       de: "*Helfen* ist unregelmäßig, der Vokal ändert sich: *geholfen*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Wir haben im Urlaub viel ___ (schlafen).
     answers: [geschlafen]
     explanation:
-      en: "The *Partizip II* of *schlafen* is *geschlafen*."
-      fa: "صفت مفعولی *schlafen* می‌شود *geschlafen*."
+      en: "The [[partizip-2]] of *schlafen* is *geschlafen*."
+      fa: "[[partizip-2]] فعل *schlafen* می‌شود *geschlafen*."
       de: "Das Partizip II von *schlafen* ist *geschlafen*."
   - id: typed-1
     type: typed-answer
     prompt: "Partizip II: trinken"
     answers: [getrunken]
     explanation:
-      en: "*Trinken* is irregular: *getrunken*."
-      fa: "*trinken* بی‌قاعده است: *getrunken*."
+      en: "*Trinken* is [[unregelmaessig]]: *getrunken*."
+      fa: "*trinken* یک فعل [[unregelmaessig]] است: *getrunken*."
       de: "*Trinken* ist unregelmäßig: *getrunken*."
   - id: typed-2
     type: typed-answer
     prompt: "Partizip II: bringen"
     answers: [gebracht]
     explanation:
-      en: "*Bringen* is mixed: *gebracht*."
-      fa: "*bringen* آمیخته است: *gebracht*."
+      en: "*Bringen* is a [[gemischtes-verb]]: *gebracht*."
+      fa: "*bringen* یک [[gemischtes-verb]] است: *gebracht*."
       de: "*Bringen* ist gemischt: *gebracht*."
   - id: order-1
     type: word-order
@@ -281,8 +330,8 @@ questions:
       - [hast, du, schon, gegessen]
     end: "?"
     explanation:
-      en: "In a yes/no question *haben* comes first, and the *Partizip II* stays at the end."
-      fa: "در پرسش بله یا نه *haben* در آغاز می‌آید و صفت مفعولی در پایان جمله می‌ماند."
+      en: "In a [[ja-nein-frage]] *hast* comes first, and the [[partizip-2]] stays at the end."
+      fa: "در [[ja-nein-frage]]، *hast* اول جمله می‌آید و [[partizip-2]] آخر جمله می‌ماند."
       de: "In der Ja/Nein-Frage steht *haben* am Anfang. Das Partizip II bleibt am Ende."
   - id: match-1
     type: matching
@@ -292,8 +341,8 @@ questions:
       - [nehmen, genommen]
       - [denken, gedacht]
     explanation:
-      en: "Learn each *Partizip II* with its verb: *gegessen*, *geschrieben*, *genommen*, and the mixed *gedacht*."
-      fa: "صفت مفعولی هر فعل را با خود فعل از بر کنید: *gegessen*، *geschrieben*، *genommen* و *gedacht* که آمیخته است."
+      en: "Learn each [[partizip-2]] with its verb: *gegessen*, *geschrieben*, *genommen*. *Denken* is a [[gemischtes-verb]]: *gedacht*."
+      fa: "[[partizip-2]] هر فعل را همراه خود فعل حفظ کنید: *gegessen*، *geschrieben* و *genommen*. فعل *denken* یک [[gemischtes-verb]] است: *gedacht*."
       de: "Lernen Sie das Partizip II mit dem Verb: *gegessen*, *geschrieben*, *genommen* und gemischt *gedacht*."
 
 review:
