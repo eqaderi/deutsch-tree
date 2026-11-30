@@ -14,28 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      Some prepositions always take the same case, whatever the sentence
-      says. Always *Dativ*: *aus*, *bei*, *mit*, *nach*, *seit*, *von*, *zu*.
-      Always *Akkusativ*: *durch*, *für*, *gegen*, *ohne*, *um*. Learn the two
-      sets by heart. Three of them are new: *durch* means through (*durch den
-      Park*), *gegen* against (*gegen die Wand*, *gegen Bayern*), and *um*
-      around (*um den See*); you already know *um* with a clock time. In the
-      *Dativ*, *der* and *das* become *dem*, *die* becomes *der*, and plural
-      *die* becomes *den*, with *-n* on the noun. In the *Akkusativ* only
-      *der* changes, to *den*.
+    rule: |
+      In English the form after a [[praeposition|preposition]] is always the same: "with him", "for him". In German some prepositions always take the [[dativ]] and others always take the [[akkusativ]], whatever the sentence says. Learn the two groups by heart.
+    points:
+      - |
+        Always [[dativ]]: *aus*, *bei*, *mit*, *nach*, *seit*, *von*, *zu*. Here *der* and *das* become *dem*, and *die* becomes *der*. In the [[plural]], *die* becomes *den* and the noun adds *-n*.
+      - |
+        Always [[akkusativ]]: *durch*, *für*, *gegen*, *ohne*, *um*. Here only *der* changes, to *den*.
+      - |
+        Three of these are new. *Durch* means "through" (*durch den Park*) and *um* "around" (*um den See*). *Gegen* means "into" when one thing hits another (*gegen die Wand*), and "against" in sport (*gegen Bayern*).
+      - |
+        You already know *um* with a clock time: *um 8 Uhr*. It takes the [[akkusativ]] in both meanings.
   fa:
-    rule: >
-      بعضی از حرف‌های اضافه همیشه با یک حالت می‌آیند، معنای جمله هر چه باشد.
-      همیشه با حالت *Dativ* (حالت مفعول باواسطه): *aus*، *bei*، *mit*،
-      *nach*، *seit*، *von* و *zu*. همیشه با حالت *Akkusativ* (حالت مفعولی):
-      *durch*، *für*، *gegen*، *ohne* و *um*. این دو گروه را از بر کنید. سه
-      حرف اضافه تازه است: *durch* یعنی «از میان» (*durch den Park*)، *gegen*
-      یعنی «به» یا «علیه» (*gegen die Wand* و *gegen Bayern*) و *um* یعنی «دور»
-      (*um den See*)؛ *um* را با ساعت پیش‌تر دیده‌اید. در حالت *Dativ*، *der*
-      و *das* به *dem* تبدیل می‌شوند، *die* به *der*، و *die* جمع به *den*؛
-      اسم جمع نیز *-n* می‌گیرد. در حالت *Akkusativ* فقط *der* تغییر می‌کند و
-      *den* می‌شود.
+    rule: |
+      در فارسی بعد از «با» یا «برای» شکل اسم عوض نمی‌شود. در زبان آلمانی هر [[praeposition]] شکل اسم بعد از خودش را تعیین می‌کند: بعضی همیشه با [[dativ]] می‌آیند و بعضی همیشه با [[akkusativ]]. این دو گروه را حفظ کنید.
+    points:
+      - |
+        همیشه با [[dativ]]: *aus*، *bei*، *mit*، *nach*، *seit*، *von*، *zu*. این‌جا *der* و *das* می‌شوند *dem*، و *die* می‌شود *der*. در [[plural]]، *die* می‌شود *den* و خود اسم هم *-n* می‌گیرد.
+      - |
+        همیشه با [[akkusativ]]: *durch*، *für*، *gegen*، *ohne*، *um*. این‌جا فقط *der* عوض می‌شود و *den* می‌شود.
+      - |
+        سه تا از این‌ها تازه‌اند. *durch* یعنی «از وسط» (*durch den Park*، از وسط پارک) و *um* یعنی «دور» (*um den See*، دور دریاچه). *gegen* وقتی چیزی به چیز دیگری می‌خورد یعنی «به» (*gegen die Wand*، به دیوار)، و در ورزش یعنی «مقابل» (*gegen Bayern*، مقابل بایرن).
+      - |
+        *um* را با ساعت دیده‌اید: *um 8 Uhr*. در هر دو معنی بعد از *um* اسم در [[akkusativ]] می‌آید.
   de:
     rule: >
       Nach manchen Präpositionen steht immer derselbe Kasus. Immer Dativ:
@@ -71,8 +72,9 @@ diagrams:
         Three *Akkusativ* prepositions as pictures: *durch* goes through
         something, *um* goes around it, and *gegen* runs into it.
       fa: >
-        سه حرف اضافه با حالت *Akkusativ* در تصویر: *durch* از میان چیزی
-        می‌گذرد، *um* دور آن می‌چرخد و *gegen* به آن می‌خورد.
+        سه *Präposition* (حرف اضافه) که با *Akkusativ* (حالت مفعولی) می‌آیند،
+        در تصویر: *durch* از وسط چیزی می‌گذرد، *um* دور آن می‌چرخد و *gegen*
+        به آن می‌خورد.
       de: >
         Drei Präpositionen mit Akkusativ als Bild: *durch* geht durch etwas
         hindurch, *um* geht im Kreis darum herum, *gegen* stößt daran.
@@ -131,32 +133,32 @@ mistakes:
   - wrong: Wir gehen durch dem Park.
     right: Wir gehen durch den Park.
     why:
-      en: "*Durch* always takes the *Akkusativ*: *der Park* becomes *den Park*."
-      fa: "*durch* همیشه با حالت *Akkusativ* می‌آید: *der Park* به *den Park* تبدیل می‌شود."
+      en: "*Durch* always takes the [[akkusativ]]: *der Park* becomes *den Park*."
+      fa: "*durch* همیشه با [[akkusativ]] می‌آید: *der Park* می‌شود *den Park*."
       de: "Nach *durch* steht immer der Akkusativ: *der Park* wird zu *den Park*."
   - wrong: Ich wohne bei meine Eltern.
     right: Ich wohne bei meinen Eltern.
     why:
-      en: "*Bei* always takes the *Dativ*: plural *meine* becomes *meinen*."
-      fa: "*bei* همیشه با حالت *Dativ* می‌آید: *meine* جمع به *meinen* تبدیل می‌شود."
+      en: "*Bei* always takes the [[dativ]]: in the [[plural]], *meine* becomes *meinen*."
+      fa: "*bei* همیشه با [[dativ]] می‌آید: در [[plural]]، *meine* می‌شود *meinen*."
       de: "Nach *bei* steht immer der Dativ: Im Plural wird *meine* zu *meinen*."
   - wrong: Das Buch ist für dem Kind.
     right: Das Buch ist für das Kind.
     why:
-      en: "*Für* takes the *Akkusativ*, and neuter *das* stays *das*."
-      fa: "*für* با حالت *Akkusativ* می‌آید و *das* خنثی تغییر نمی‌کند."
+      en: "*Für* takes the [[akkusativ]], and *das* stays *das*."
+      fa: "*für* با [[akkusativ]] می‌آید و *das* عوض نمی‌شود."
       de: "Nach *für* steht der Akkusativ. Neutral bleibt *das*."
   - wrong: Sie spielt mit den Hund.
     right: Sie spielt mit dem Hund.
     why:
-      en: "*Mit* takes the *Dativ*: *der Hund* becomes *dem Hund*. *Den* is *Akkusativ*."
-      fa: "*mit* با حالت *Dativ* می‌آید: *der Hund* به *dem Hund* تبدیل می‌شود. *den* حالت *Akkusativ* است."
+      en: "*Mit* takes the [[dativ]]: *der Hund* becomes *dem Hund*. *Den* is the [[akkusativ]]."
+      fa: "*mit* با [[dativ]] می‌آید: *der Hund* می‌شود *dem Hund*. *den* شکل [[akkusativ]] است."
       de: "Nach *mit* steht der Dativ: *der Hund* wird zu *dem Hund*. *Den* ist Akkusativ."
   - wrong: Er läuft gegen der Tür.
     right: Er läuft gegen die Tür.
     why:
-      en: "*Gegen* takes the *Akkusativ*, and feminine *die* stays *die*."
-      fa: "*gegen* با حالت *Akkusativ* می‌آید و *die* مؤنث تغییر نمی‌کند."
+      en: "*Gegen* takes the [[akkusativ]], and *die* stays *die*."
+      fa: "*gegen* با [[akkusativ]] می‌آید و *die* عوض نمی‌شود."
       de: "Nach *gegen* steht der Akkusativ. Feminin bleibt *die*."
 
 questions:
@@ -166,8 +168,8 @@ questions:
     options: [den, dem, der]
     answer: den
     explanation:
-      en: "*Durch* takes the *Akkusativ*: *der* becomes *den*."
-      fa: "*durch* با حالت *Akkusativ* می‌آید: *der* به *den* تبدیل می‌شود."
+      en: "*Durch* takes the [[akkusativ]]: *der* becomes *den*."
+      fa: "*durch* با [[akkusativ]] می‌آید: *der* می‌شود *den*."
       de: "Nach *durch* steht der Akkusativ: *der* wird zu *den*."
   - id: gap-2
     type: gap-fill
@@ -175,8 +177,8 @@ questions:
     options: [meiner, meine, meinen]
     answer: meiner
     explanation:
-      en: "*Bei* takes the *Dativ*. *Tante* is feminine: *meine* becomes *meiner*."
-      fa: "*bei* با حالت *Dativ* می‌آید. *Tante* اسم مؤنث است: *meine* به *meiner* تبدیل می‌شود."
+      en: "*Bei* takes the [[dativ]]. *Tante* goes with *die*, so *meine* becomes *meiner*."
+      fa: "*bei* با [[dativ]] می‌آید. *Tante* با *die* می‌آید، پس *meine* می‌شود *meiner*."
       de: "Nach *bei* steht der Dativ. *Tante* ist feminin: *meine* wird zu *meiner*."
   - id: gap-3
     type: gap-fill
@@ -184,8 +186,8 @@ questions:
     options: [das, dem, den]
     answer: das
     explanation:
-      en: "*Um* takes the *Akkusativ*, and neuter *das* stays *das*."
-      fa: "*um* با حالت *Akkusativ* می‌آید و *das* خنثی تغییر نمی‌کند."
+      en: "*Um* takes the [[akkusativ]], and *das* stays *das*."
+      fa: "*um* با [[akkusativ]] می‌آید و *das* عوض نمی‌شود."
       de: "Nach *um* steht der Akkusativ. Neutral bleibt *das*."
   - id: gap-4
     type: gap-fill
@@ -193,8 +195,8 @@ questions:
     options: [dem, den, der]
     answer: dem
     explanation:
-      en: "*Mit* takes the *Dativ*: *der Lehrer* becomes *dem Lehrer*."
-      fa: "*mit* با حالت *Dativ* می‌آید: *der Lehrer* به *dem Lehrer* تبدیل می‌شود."
+      en: "*Mit* takes the [[dativ]]: *der Lehrer* becomes *dem Lehrer*."
+      fa: "*mit* با [[dativ]] می‌آید: *der Lehrer* می‌شود *dem Lehrer*."
       de: "Nach *mit* steht der Dativ: *der Lehrer* wird zu *dem Lehrer*."
   - id: gap-5
     type: gap-fill
@@ -202,8 +204,8 @@ questions:
     options: [das, dem, der]
     answer: das
     explanation:
-      en: "*Gegen* takes the *Akkusativ*, and neuter *das* stays *das*."
-      fa: "*gegen* با حالت *Akkusativ* می‌آید و *das* خنثی تغییر نمی‌کند."
+      en: "*Gegen* takes the [[akkusativ]], and *das* stays *das*."
+      fa: "*gegen* با [[akkusativ]] می‌آید و *das* عوض نمی‌شود."
       de: "Nach *gegen* steht der Akkusativ. Neutral bleibt *das*."
   - id: choice-1
     type: multiple-choice
@@ -211,8 +213,8 @@ questions:
     options: [ohne, mit, seit]
     answer: ohne
     explanation:
-      en: "*Ohne* is in the *Akkusativ* set; *mit* and *seit* are in the *Dativ* set."
-      fa: "*ohne* در گروه حالت *Akkusativ* است؛ *mit* و *seit* در گروه حالت *Dativ*."
+      en: "*Ohne* is in the [[akkusativ]] group. *Mit* and *seit* are in the [[dativ]] group."
+      fa: "*ohne* در گروه [[akkusativ]] است. *mit* و *seit* در گروه [[dativ]] هستند."
       de: "*Ohne* hat den Akkusativ, *mit* und *seit* haben den Dativ."
   - id: choice-2
     type: multiple-choice
@@ -220,8 +222,8 @@ questions:
     options: [zu, für, durch]
     answer: zu
     explanation:
-      en: "*Zu* is in the *Dativ* set; *für* and *durch* are in the *Akkusativ* set."
-      fa: "*zu* در گروه حالت *Dativ* است؛ *für* و *durch* در گروه حالت *Akkusativ*."
+      en: "*Zu* is in the [[dativ]] group. *Für* and *durch* are in the [[akkusativ]] group."
+      fa: "*zu* در گروه [[dativ]] است. *für* و *durch* در گروه [[akkusativ]] هستند."
       de: "*Zu* hat den Dativ, *für* und *durch* haben den Akkusativ."
   - id: choice-3
     type: multiple-choice
@@ -229,104 +231,104 @@ questions:
     options: [durch, mit, aus]
     answer: durch
     explanation:
-      en: "*Einen Tunnel* is *Akkusativ*, and of these three only *durch* takes it."
-      fa: "*einen Tunnel* در حالت *Akkusativ* است و از این سه، فقط *durch* با این حالت می‌آید."
+      en: "*Einen Tunnel* is in the [[akkusativ]], and of these three only *durch* takes it."
+      fa: "*einen Tunnel* در [[akkusativ]] است و از این سه، فقط *durch* با [[akkusativ]] می‌آید."
       de: "*Einen Tunnel* ist Akkusativ. Von den drei steht nur *durch* mit Akkusativ."
   - id: true-1
     type: true-false
     prompt: Seit einem Monat lerne ich Deutsch.
     answer: true
     explanation:
-      en: "*Seit* takes the *Dativ*: *einem Monat*. The sentence is correct."
-      fa: "*seit* با حالت *Dativ* می‌آید: *einem Monat*. جمله درست است."
+      en: "*Seit* takes the [[dativ]]: *einem Monat*. The sentence is correct."
+      fa: "*seit* با [[dativ]] می‌آید: *einem Monat*. جمله درست است."
       de: "Nach *seit* steht der Dativ: *einem Monat*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Das Geschenk ist für dem Kind.
     answer: false
     explanation:
-      en: "*Für* takes the *Akkusativ*: *für das Kind*."
-      fa: "*für* با حالت *Akkusativ* می‌آید: *für das Kind*."
+      en: "*Für* takes the [[akkusativ]]: *für das Kind*."
+      fa: "*für* با [[akkusativ]] می‌آید: *für das Kind*."
       de: "Nach *für* steht der Akkusativ: *für das Kind*."
   - id: true-3
     type: true-false
     prompt: Wir laufen durch die Stadt.
     answer: true
     explanation:
-      en: "*Durch* takes the *Akkusativ*, and *die* stays *die*. The sentence is correct."
-      fa: "*durch* با حالت *Akkusativ* می‌آید و *die* تغییر نمی‌کند. جمله درست است."
+      en: "*Durch* takes the [[akkusativ]], and *die* stays *die*. The sentence is correct."
+      fa: "*durch* با [[akkusativ]] می‌آید و *die* عوض نمی‌شود. جمله درست است."
       de: "Nach *durch* steht der Akkusativ, *die* bleibt *die*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Ich fahre mit meinen Auto.
     answer: false
     explanation:
-      en: "*Mit* takes the *Dativ*. *Auto* is neuter: *mit meinem Auto*."
-      fa: "*mit* با حالت *Dativ* می‌آید. *Auto* اسم خنثی است: *mit meinem Auto*."
+      en: "*Mit* takes the [[dativ]]. *Auto* goes with *das*: *mit meinem Auto*."
+      fa: "*mit* با [[dativ]] می‌آید. *Auto* با *das* می‌آید: *mit meinem Auto*."
       de: "Nach *mit* steht der Dativ. *Auto* ist neutral: *mit meinem Auto*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Er läuft gegen ___ (die) Tür.
     answers: [die]
     explanation:
-      en: "*Gegen* takes the *Akkusativ*, and feminine *die* stays *die*."
-      fa: "*gegen* با حالت *Akkusativ* می‌آید و *die* مؤنث تغییر نمی‌کند."
+      en: "*Gegen* takes the [[akkusativ]], and *die* stays *die*."
+      fa: "*gegen* با [[akkusativ]] می‌آید و *die* عوض نمی‌شود."
       de: "Nach *gegen* steht der Akkusativ. Feminin bleibt *die*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Ich komme gerade aus ___ (das) Haus.
     answers: [dem]
     explanation:
-      en: "*Aus* takes the *Dativ*: *das* becomes *dem*."
-      fa: "*aus* با حالت *Dativ* می‌آید: *das* به *dem* تبدیل می‌شود."
+      en: "*Aus* takes the [[dativ]]: *das* becomes *dem*."
+      fa: "*aus* با [[dativ]] می‌آید: *das* می‌شود *dem*."
       de: "Nach *aus* steht der Dativ: *das* wird zu *dem*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Wir sitzen um ___ (der) Tisch.
     answers: [den]
     explanation:
-      en: "*Um* takes the *Akkusativ*: *der* becomes *den*."
-      fa: "*um* با حالت *Akkusativ* می‌آید: *der* به *den* تبدیل می‌شود."
+      en: "*Um* takes the [[akkusativ]]: *der* becomes *den*."
+      fa: "*um* با [[akkusativ]] می‌آید: *der* می‌شود *den*."
       de: "Nach *um* steht der Akkusativ: *der* wird zu *den*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Sie wohnt seit ___ (ein) Jahr in Bonn.
     answers: [einem]
     explanation:
-      en: "*Seit* takes the *Dativ*: neuter *ein* becomes *einem*."
-      fa: "*seit* با حالت *Dativ* می‌آید: *ein* خنثی به *einem* تبدیل می‌شود."
+      en: "*Seit* takes the [[dativ]]. *Jahr* goes with *das*, so *ein* becomes *einem*."
+      fa: "*seit* با [[dativ]] می‌آید. *Jahr* با *das* می‌آید، پس *ein* می‌شود *einem*."
       de: "Nach *seit* steht der Dativ: Neutral wird *ein* zu *einem*."
   - id: typed-1
     type: typed-answer
     prompt: "durch + der Wald"
     answers: [durch den Wald]
     explanation:
-      en: "*Durch* takes the *Akkusativ*: *durch den Wald*."
-      fa: "*durch* با حالت *Akkusativ* می‌آید: *durch den Wald*."
+      en: "*Durch* takes the [[akkusativ]]: *durch den Wald*."
+      fa: "*durch* با [[akkusativ]] می‌آید: *durch den Wald*."
       de: "Nach *durch* steht der Akkusativ: *durch den Wald*."
   - id: typed-2
     type: typed-answer
     prompt: "zu + die Kinder"
     answers: [zu den Kindern]
     explanation:
-      en: "*Zu* takes the *Dativ*: plural *den*, and the noun gets *-n*: *zu den Kindern*."
-      fa: "*zu* با حالت *Dativ* می‌آید: جمع *den* و اسم نیز *-n* می‌گیرد: *zu den Kindern*."
+      en: "*Zu* takes the [[dativ]]. In the [[plural]] that is *den*, and the noun adds *-n*: *zu den Kindern*."
+      fa: "*zu* با [[dativ]] می‌آید. در [[plural]]، *die* می‌شود *den* و خود اسم هم *-n* می‌گیرد: *zu den Kindern*."
       de: "Nach *zu* steht der Dativ: im Plural *den*, das Nomen bekommt *-n*: *zu den Kindern*."
   - id: error-1
     type: find-error
     prompt: Wir fahren durch dem Tunnel.
     answer: dem
     explanation:
-      en: "*Durch* takes the *Akkusativ*: *durch den Tunnel*."
-      fa: "*durch* با حالت *Akkusativ* می‌آید: *durch den Tunnel*."
+      en: "*Durch* takes the [[akkusativ]]: *durch den Tunnel*."
+      fa: "*durch* با [[akkusativ]] می‌آید: *durch den Tunnel*."
       de: "Nach *durch* steht der Akkusativ: *durch den Tunnel*."
   - id: error-2
     type: find-error
     prompt: Ich fahre morgen zu meine Mutter.
     answer: meine
     explanation:
-      en: "*Zu* takes the *Dativ*: *zu meiner Mutter*."
-      fa: "*zu* با حالت *Dativ* می‌آید: *zu meiner Mutter*."
+      en: "*Zu* takes the [[dativ]]: *zu meiner Mutter*."
+      fa: "*zu* با [[dativ]] می‌آید: *zu meiner Mutter*."
       de: "Nach *zu* steht der Dativ: *zu meiner Mutter*."
   - id: order-1
     type: word-order
@@ -334,8 +336,8 @@ questions:
       - [der Hund, läuft, durch den Garten]
       - [durch den Garten, läuft, der Hund]
     explanation:
-      en: "The verb comes second. *Durch den Garten* can stand first or last."
-      fa: "فعل در جایگاه دوم می‌آید. *durch den Garten* می‌تواند در آغاز یا پایان جمله باشد."
+      en: "The verb stands in [[position-2]]. *Durch den Garten* can come first or last."
+      fa: "فعل در [[position-2]] می‌آید. *durch den Garten* می‌تواند اول یا آخر جمله بیاید."
       de: "Das Verb steht an Position 2. *Durch den Garten* kann am Anfang oder am Ende stehen."
   - id: match-1
     type: matching
@@ -345,8 +347,8 @@ questions:
       - [für ___ Kinder, die]
       - [aus ___ Stadt, der]
     explanation:
-      en: "*Durch* and *für* take the *Akkusativ* (*den Wald*, *die Kinder*); *mit* and *aus* take the *Dativ* (*dem Bus*, *der Stadt*)."
-      fa: "*durch* و *für* با حالت *Akkusativ* می‌آیند (*den Wald* و *die Kinder*)؛ *mit* و *aus* با حالت *Dativ* (*dem Bus* و *der Stadt*)."
+      en: "*Durch* and *für* take the [[akkusativ]] (*den Wald*, *die Kinder*). *Mit* and *aus* take the [[dativ]] (*dem Bus*, *der Stadt*)."
+      fa: "*durch* و *für* با [[akkusativ]] می‌آیند (*den Wald*، *die Kinder*). *mit* و *aus* با [[dativ]] می‌آیند (*dem Bus*، *der Stadt*)."
       de: "Nach *durch* und *für* steht der Akkusativ (*den Wald*, *die Kinder*), nach *mit* und *aus* der Dativ (*dem Bus*, *der Stadt*)."
 
 review:
