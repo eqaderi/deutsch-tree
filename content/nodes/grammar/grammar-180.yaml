@@ -14,32 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      When the relative pronoun is the *Dativ* object of the relative clause,
-      it is in the *Dativ*: *Das ist der Kollege, dem ich geholfen habe.* The
-      forms are almost those of the article: *dem* for masculine and neuter,
-      *der* for feminine, but *denen* for the plural, not *den*: *die
-      Nachbarn, denen wir geholfen haben*. As always, the gender and number
-      come from the noun, and the case comes from the relative clause. The
-      *Dativ* follows verbs such as *helfen*, *danken*, *gehören*,
-      *gefallen*, *schmecken* and *antworten*, and it marks the person who
-      is given, shown or told something (*geben*, *schenken*, *zeigen*,
-      *erklären*, *erzählen*). To find the case, say the relative clause as
-      a sentence of its own: *Ich habe dem Kollegen geholfen.* The conjugated
-      verb goes to the end.
+    rule: |
+      English often marks the person who gets something with "to" at the end: "the colleague I gave the book to". German has no such "to". Instead the [[relativpronomen]] itself takes the [[dativ]]: *Das ist der Kollege, dem ich geholfen habe.*
+    points:
+      - |
+        The noun decides the form. A noun that goes with *der* or *das* gives *dem*, and a noun that goes with *die* gives *der*. These are the forms of the [[artikel]] in the [[dativ]].
+      - |
+        Only in the [[plural]] is the [[relativpronomen]] different from the [[artikel]]: it is *denen*, not *den*. For example: *die Nachbarn, denen wir geholfen haben*.
+      - |
+        To find the [[kasus|case]], say the [[relativsatz]] as a sentence of its own. *Dem ich geholfen habe* becomes *Ich habe dem Kollegen geholfen.* *Dem Kollegen* is in the [[dativ]], so the pronoun is *dem*.
+      - |
+        The [[dativ]] comes after verbs such as *helfen* (help), *danken* (thank), *gehören* (belong to), *gefallen* (please), *schmecken* (taste good) and *antworten* (answer). The person you give, show or tell something is in the [[dativ]] too: *geben*, *schenken*, *zeigen*, *erklären*, *erzählen*.
   fa:
-    rule: >
-      اگر ضمیر موصولی در جملهٔ موصولی مفعول باواسطه باشد، در حالت *Dativ*
-      (حالت مفعول باواسطه) می‌آید: *Das ist der Kollege, dem ich geholfen
-      habe.* شکل‌های آن تقریباً همان شکل‌های حرف تعریف است: *dem* برای مذکر
-      و خنثی و *der* برای مؤنث. ولی ضمیر موصولی جمع *denen* است، نه *den*:
-      *die Nachbarn, denen wir geholfen haben*. مانند همیشه، جنس و شمار ضمیر
-      از اسم می‌آید و حالت آن از جملهٔ موصولی. حالت *Dativ* پس از فعل‌هایی
-      مانند *helfen*، *danken*، *gehören*، *gefallen*، *schmecken* و
-      *antworten* می‌آید و نیز برای کسی که چیزی به او داده، نشان داده یا
-      گفته می‌شود (*geben*، *schenken*، *zeigen*، *erklären*، *erzählen*).
-      برای یافتن حالت، جملهٔ موصولی را جمله‌ای مستقل فرض کنید: *Ich habe dem
-      Kollegen geholfen.* فعل صرف‌شده به پایان جمله می‌رود.
+    rule: |
+      در فارسی می‌گوییم «همکاری که به او کمک کردم». در زبان آلمانی به‌جای «که … به او» فقط یک کلمه می‌آید: *Das ist der Kollege, dem ich geholfen habe.* این کلمه، یعنی *dem*، همان [[relativpronomen]] است که این بار در [[dativ]] آمده است.
+    points:
+      - |
+        اسم تعیین می‌کند که کدام شکل بیاید. برای اسمی که با *der* یا *das* می‌آید، *dem* می‌آید و برای اسمی که با *die* می‌آید، *der*. این‌ها همان شکل‌های [[artikel]] در [[dativ]] هستند.
+      - |
+        فقط در [[plural]] شکل [[relativpronomen]] با [[artikel]] فرق دارد: [[relativpronomen]] می‌شود *denen*، نه *den*. مثال: *die Nachbarn, denen wir geholfen haben* (همسایه‌هایی که به آن‌ها کمک کردیم).
+      - |
+        برای پیدا کردن [[kasus]]، [[relativsatz]] را مثل یک جملهٔ جدا بگویید. مثلاً *dem ich geholfen habe* می‌شود *Ich habe dem Kollegen geholfen.* در این جمله *dem Kollegen* در [[dativ]] است، پس [[relativpronomen]] می‌شود *dem*.
+      - |
+        [[dativ]] بعد از فعل‌هایی مثل *helfen* (کمک کردن)، *danken* (تشکر کردن)، *gehören* (مال کسی بودن)، *gefallen* (خوش آمدن)، *schmecken* (خوشمزه بودن) و *antworten* (جواب دادن) می‌آید. کسی هم که چیزی به او می‌دهیم، نشان می‌دهیم یا می‌گوییم در [[dativ]] است: *geben*، *schenken*، *zeigen*، *erklären*، *erzählen*. در فارسی این آدم معمولاً با «به» می‌آید.
   de:
     rule: >
       Ist das Relativpronomen im Relativsatz das Dativobjekt, steht es im
@@ -53,6 +50,19 @@ explanations:
       *erklären*, *erzählen*). So finden Sie den Kasus: Sagen Sie den
       Relativsatz als eigenen Satz: *Ich habe dem Kollegen geholfen.* Das
       konjugierte Verb steht am Ende.
+
+patterns:
+  - slots:
+      - de: "der Kollege,"
+        role: other
+      - de: dem
+        role: object
+      - de: ich
+        role: subject
+      - de: geholfen
+        role: verb-end
+      - de: habe
+        role: verb-end
 
 table:
   columns:
@@ -72,13 +82,13 @@ table:
 diagrams:
   - caption:
       en: >
-        *Das ist der Mann, dem ich helfe.* The pronoun *dem* has the gender of
-        *Mann*. It is in the *Dativ* because, as a sentence of its own, the
-        relative clause is *Ich helfe dem Mann.*
+        *Das ist der Mann, dem ich helfe.* *Mann* goes with *der*, so the
+        pronoun is built from *der*. It is in the *Dativ* (dative), *dem*,
+        because on its own the relative clause is *Ich helfe dem Mann.*
       fa: >
-        ضمیر *dem* با *Mann* هم‌جنس است. حالت آن *Dativ* است، زیرا فعل
-        *helfen* با حالت *Dativ* می‌آید، همان‌طور که جملهٔ موصولی به‌تنهایی
-        نشان می‌دهد.
+        در *Das ist der Mann, dem ich helfe.*، کلمهٔ *Mann* با *der* می‌آید.
+        کلمهٔ *dem* شکل *Dativ* (حالت مفعول باواسطه) آن است، چون *Relativsatz*
+        (جملهٔ موصولی) به‌تنهایی می‌شود *Ich helfe dem Mann.*
       de: >
         *Das ist der Mann, dem ich helfe.* Das Pronomen *dem* passt zu
         *Mann*. Es steht im Dativ, denn der Relativsatz allein heißt: *Ich
@@ -86,7 +96,7 @@ diagrams:
     labels:
       main: { en: main clause, fa: جملهٔ پایه, de: Hauptsatz }
       relative: { en: relative clause, fa: جملهٔ موصولی, de: Relativsatz }
-      same: { en: same gender, fa: هم‌جنس, de: gleiches Genus }
+      same: { en: same gender, fa: جنس دستوری یکسان, de: gleiches Genus }
       alone: { en: "the relative clause on its own:", fa: جملهٔ موصولی به‌تنهایی, de: "der Relativsatz allein:" }
     svg: |
       <svg viewBox="0 0 320 236">
@@ -152,32 +162,32 @@ mistakes:
   - wrong: Die Kinder, den ich helfe, sind sehr nett.
     right: Die Kinder, denen ich helfe, sind sehr nett.
     why:
-      en: "In the plural the *Dativ* relative pronoun is *denen*. *Den* is only the article: *den Kindern*."
-      fa: "ضمیر موصولی جمع در حالت *Dativ* *denen* است. *den* فقط حرف تعریف است: *den Kindern*."
+      en: "In the [[plural]] the [[relativpronomen]] in the [[dativ]] is *denen*. *Den* is only the [[artikel]]: *den Kindern*."
+      fa: "در [[plural]]، [[relativpronomen]] در [[dativ]] می‌شود *denen*. کلمهٔ *den* فقط [[artikel]] است: *den Kindern*."
       de: "Im Plural heißt das Relativpronomen im Dativ *denen*. *Den* ist nur der Artikel: *den Kindern*."
   - wrong: Das ist die Kollegin, die ich geholfen habe.
     right: Das ist die Kollegin, der ich geholfen habe.
     why:
-      en: "*Helfen* takes the *Dativ* (*Ich habe der Kollegin geholfen*), so the pronoun is *der*."
-      fa: "*helfen* با حالت *Dativ* می‌آید (*Ich habe der Kollegin geholfen*)، پس ضمیر موصولی *der* است."
+      en: "*Helfen* takes the [[dativ]]: *Ich habe der Kollegin geholfen.* So the pronoun is *der*."
+      fa: "*helfen* (کمک کردن) با [[dativ]] می‌آید: *Ich habe der Kollegin geholfen.* پس [[relativpronomen]] می‌شود *der*."
       de: "*Helfen* hat den Dativ: *Ich habe der Kollegin geholfen.* Darum: *der*."
   - wrong: Der Mann, den das Auto gehört, ist nicht da.
     right: Der Mann, dem das Auto gehört, ist nicht da.
     why:
-      en: "*Das Auto gehört dem Mann*: the car is the subject, and the owner is in the *Dativ*, so *dem*."
-      fa: "*Das Auto gehört dem Mann*: ماشین فاعل است و صاحب آن در حالت *Dativ* می‌آید، پس *dem*."
+      en: "On its own, the [[relativsatz]] is *Das Auto gehört dem Mann.* The car is the [[subjekt]] and the owner is in the [[dativ]], so *dem*."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Das Auto gehört dem Mann.* ماشین [[subjekt]] است و صاحبش در [[dativ]] می‌آید، پس *dem*."
       de: "*Das Auto gehört dem Mann.* Das Auto ist das Subjekt, der Mann steht im Dativ: *dem*."
   - wrong: Die Nachbarin, dem ich die Blumen gebe, hat heute Geburtstag.
     right: Die Nachbarin, der ich die Blumen gebe, hat heute Geburtstag.
     why:
-      en: "*Nachbarin* is a *die* noun. In the *Dativ* *die* becomes *der*, not *dem*."
-      fa: "*Nachbarin* اسم مؤنث (*die*) است و *die* در حالت *Dativ* به *der* تبدیل می‌شود، نه *dem*."
+      en: "*Nachbarin* goes with *die*, and in the [[dativ]] *die* becomes *der*, not *dem*."
+      fa: "*Nachbarin* با *die* می‌آید و *die* در [[dativ]] می‌شود *der*، نه *dem*."
       de: "*Nachbarin* hat den Artikel *die*. Im Dativ wird *die* zu *der*, nicht zu *dem*."
   - wrong: Das ist der Freund, dem ich habe das Buch geschenkt.
     right: Das ist der Freund, dem ich das Buch geschenkt habe.
     why:
-      en: "In a relative clause the conjugated verb goes to the very end, after the *Partizip II*."
-      fa: "در جملهٔ موصولی فعل صرف‌شده در آخر جمله می‌آید، پس از صفت مفعولی (*Partizip II*)."
+      en: "The [[relativsatz]] is a [[nebensatz]], so its [[konjugiertes-verb]] goes to the very end, after the [[partizip-2]]: *geschenkt habe*."
+      fa: "[[relativsatz]] یک [[nebensatz]] است، پس [[konjugiertes-verb]] آن آخر از همه می‌آید، بعد از [[partizip-2]]: *geschenkt habe*."
       de: "Im Relativsatz steht das konjugierte Verb ganz am Ende, nach dem Partizip II."
 
 questions:
@@ -187,8 +197,8 @@ questions:
     options: [den, der, dem]
     answer: dem
     explanation:
-      en: "*Ich habe dem Kollegen geholfen*: *helfen* takes the *Dativ*, so *dem*."
-      fa: "*Ich habe dem Kollegen geholfen*: *helfen* با حالت *Dativ* می‌آید، پس *dem*."
+      en: "On its own, the [[relativsatz]] is *Ich habe dem Kollegen geholfen.* *Helfen* takes the [[dativ]], so *dem*."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Ich habe dem Kollegen geholfen.* فعل *helfen* با [[dativ]] می‌آید، پس *dem*."
       de: "*Ich habe dem Kollegen geholfen.* *Helfen* hat den Dativ: *dem*."
   - id: gap-2
     type: gap-fill
@@ -196,8 +206,8 @@ questions:
     options: [denen, den, die]
     answer: denen
     explanation:
-      en: "Plural and *Dativ* (*Wir haben den Nachbarn geholfen*): the pronoun is *denen*, not *den*."
-      fa: "جمع و حالت *Dativ* (*Wir haben den Nachbarn geholfen*): ضمیر موصولی *denen* است، نه *den*."
+      en: "On its own, the [[relativsatz]] is *Wir haben den Nachbarn geholfen.* In the [[plural]] the pronoun in the [[dativ]] is *denen*, not *den*."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Wir haben den Nachbarn geholfen.* در [[plural]]، [[relativpronomen]] در [[dativ]] می‌شود *denen*، نه *den*."
       de: "Plural und Dativ: *Wir haben den Nachbarn geholfen.* Das Pronomen heißt *denen*, nicht *den*."
   - id: gap-3
     type: gap-fill
@@ -205,8 +215,8 @@ questions:
     options: [die, dem, der]
     answer: der
     explanation:
-      en: "*Das Auto gehört der Frau*: the owner is in the *Dativ*, and *die* becomes *der*."
-      fa: "*Das Auto gehört der Frau*: صاحب ماشین در حالت *Dativ* است و *die* به *der* تبدیل می‌شود."
+      en: "On its own, the [[relativsatz]] is *Das Auto gehört der Frau.* The owner is in the [[dativ]], and *die* becomes *der*."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Das Auto gehört der Frau.* صاحب ماشین در [[dativ]] است و *die* می‌شود *der*."
       de: "*Das Auto gehört der Frau.* Die Besitzerin steht im Dativ: *die* wird zu *der*."
   - id: gap-4
     type: gap-fill
@@ -214,8 +224,8 @@ questions:
     options: [dem, das, den]
     answer: dem
     explanation:
-      en: "*Ich habe dem Kind das Fahrrad geschenkt*: the child gets the present, so the *Dativ*, *dem*."
-      fa: "*Ich habe dem Kind das Fahrrad geschenkt*: بچه هدیه را می‌گیرد، پس حالت *Dativ* و *dem*."
+      en: "On its own, the [[relativsatz]] is *Ich habe dem Kind das Fahrrad geschenkt.* The child gets the present, so it is in the [[dativ]]: *dem*."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Ich habe dem Kind das Fahrrad geschenkt.* بچه هدیه را می‌گیرد، پس در [[dativ]] است: *dem*."
       de: "*Ich habe dem Kind das Fahrrad geschenkt.* Das Kind bekommt das Geschenk: Dativ, *dem*."
   - id: gap-5
     type: gap-fill
@@ -223,8 +233,8 @@ questions:
     options: [dem, den, der]
     answer: der
     explanation:
-      en: "Here the man is the subject (*Der Mann hat mir geholfen*); *mir* is the *Dativ*. So the pronoun is *der*."
-      fa: "این‌جا مرد فاعل است (*Der Mann hat mir geholfen*) و *mir* در حالت *Dativ* است. پس ضمیر موصولی *der* است."
+      en: "Here the man is the [[subjekt]]: *Der Mann hat mir geholfen.* The [[dativ]] is *mir*. So the pronoun stays in the [[nominativ]]: *der*."
+      fa: "این‌جا مرد [[subjekt]] است: *Der Mann hat mir geholfen.* کلمهٔ *mir* در [[dativ]] است. پس [[relativpronomen]] در [[nominativ]] می‌ماند و *der* است."
       de: "Hier ist der Mann das Subjekt: *Der Mann hat mir geholfen.* *Mir* ist der Dativ. Also *der*."
   - id: choice-1
     type: multiple-choice
@@ -232,8 +242,8 @@ questions:
     options: [die ich alles erzählen kann., der ich kann alles erzählen., der ich alles erzählen kann.]
     answer: der ich alles erzählen kann.
     explanation:
-      en: "*Ich kann der Freundin alles erzählen*: the friend is in the *Dativ*, *der*. The conjugated *kann* goes to the end."
-      fa: "*Ich kann der Freundin alles erzählen*: دوست در حالت *Dativ* است، پس *der*. فعل صرف‌شدهٔ *kann* به پایان جمله می‌رود."
+      en: "On its own, the [[relativsatz]] is *Ich kann der Freundin alles erzählen.* The friend is in the [[dativ]], so *der*. The [[konjugiertes-verb]] *kann* goes to the end."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Ich kann der Freundin alles erzählen.* دوست در [[dativ]] است، پس *der*. فعل *kann* هم به آخر می‌رود."
       de: "*Ich kann der Freundin alles erzählen.* Dativ: *der*. Das konjugierte Verb *kann* steht am Ende."
   - id: choice-2
     type: multiple-choice
@@ -241,8 +251,8 @@ questions:
     options: [den das Haus gehört?, denen das Haus gehört?, die das Haus gehört?]
     answer: denen das Haus gehört?
     explanation:
-      en: "*Das Haus gehört den Leuten*: plural *Dativ*, so the pronoun is *denen*."
-      fa: "*Das Haus gehört den Leuten*: جمع در حالت *Dativ*، پس ضمیر موصولی *denen* است."
+      en: "On its own, the [[relativsatz]] is *Das Haus gehört den Leuten.* In the [[plural]] the pronoun in the [[dativ]] is *denen*."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Das Haus gehört den Leuten.* در [[plural]]، [[relativpronomen]] در [[dativ]] می‌شود *denen*."
       de: "*Das Haus gehört den Leuten.* Plural im Dativ: *denen*."
   - id: choice-3
     type: multiple-choice
@@ -250,104 +260,104 @@ questions:
     options: [dem ich vertraue., den ich vertraue., der ich vertraue.]
     answer: dem ich vertraue.
     explanation:
-      en: "*Vertrauen* takes the *Dativ* (*Ich vertraue dem Arzt*), so *dem*."
-      fa: "*vertrauen* با حالت *Dativ* می‌آید (*Ich vertraue dem Arzt*)، پس *dem*."
+      en: "*Vertrauen* (to trust) takes the [[dativ]]: *Ich vertraue dem Arzt.* So *dem*."
+      fa: "*vertrauen* (اعتماد کردن) با [[dativ]] می‌آید: *Ich vertraue dem Arzt.* پس *dem*."
       de: "*Vertrauen* hat den Dativ: *Ich vertraue dem Arzt.* Also *dem*."
   - id: true-1
     type: true-false
     prompt: Die Kinder, denen der Kuchen geschmeckt hat, wollen noch ein Stück.
     answer: true
     explanation:
-      en: "*Der Kuchen hat den Kindern geschmeckt*: plural *Dativ*, *denen*. The sentence is correct."
-      fa: "*Der Kuchen hat den Kindern geschmeckt*: جمع در حالت *Dativ*، پس *denen*. جمله درست است."
+      en: "On its own, the [[relativsatz]] is *Der Kuchen hat den Kindern geschmeckt.* In the [[plural]] the pronoun in the [[dativ]] is *denen*. The sentence is correct."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Der Kuchen hat den Kindern geschmeckt.* در [[plural]]، [[relativpronomen]] در [[dativ]] می‌شود *denen*. جمله درست است."
       de: "*Der Kuchen hat den Kindern geschmeckt.* Plural im Dativ: *denen*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Das ist die Kollegin, die ich die Stadt gezeigt habe.
     answer: false
     explanation:
-      en: "*Ich habe der Kollegin die Stadt gezeigt*: the person shown something is in the *Dativ*, so *der ich die Stadt gezeigt habe*."
-      fa: "*Ich habe der Kollegin die Stadt gezeigt*: کسی که چیزی به او نشان داده می‌شود در حالت *Dativ* است، پس *der ich die Stadt gezeigt habe*."
+      en: "On its own, the [[relativsatz]] is *Ich habe der Kollegin die Stadt gezeigt.* The person you show something is in the [[dativ]], so it is *der ich die Stadt gezeigt habe*."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Ich habe der Kollegin die Stadt gezeigt.* کسی که چیزی به او نشان می‌دهیم در [[dativ]] است. پس درستش این است: *der ich die Stadt gezeigt habe*."
       de: "*Ich habe der Kollegin die Stadt gezeigt.* Die Person steht im Dativ. Richtig ist: *der ich die Stadt gezeigt habe*."
   - id: true-3
     type: true-false
     prompt: Wie heißt der Junge, dem du das Buch gegeben hast?
     answer: true
     explanation:
-      en: "*Du hast dem Jungen das Buch gegeben*: *Dativ*, *dem*. The sentence is correct."
-      fa: "*Du hast dem Jungen das Buch gegeben*: حالت *Dativ*، پس *dem*. جمله درست است."
+      en: "On its own, the [[relativsatz]] is *Du hast dem Jungen das Buch gegeben.* The boy is in the [[dativ]], so *dem*. The sentence is correct."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Du hast dem Jungen das Buch gegeben.* پسر در [[dativ]] است، پس *dem*. جمله درست است."
       de: "*Du hast dem Jungen das Buch gegeben.* Dativ: *dem*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Meine Eltern, den ich jede Woche schreibe, wohnen in Graz.
     answer: false
     explanation:
-      en: "*Ich schreibe meinen Eltern*: plural *Dativ*, so the pronoun is *denen*, not *den*."
-      fa: "*Ich schreibe meinen Eltern*: جمع در حالت *Dativ*، پس ضمیر موصولی *denen* است، نه *den*."
+      en: "On its own, the [[relativsatz]] is *Ich schreibe meinen Eltern.* In the [[plural]] the pronoun in the [[dativ]] is *denen*, not *den*."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Ich schreibe meinen Eltern.* در [[plural]]، [[relativpronomen]] در [[dativ]] می‌شود *denen*، نه *den*."
       de: "*Ich schreibe meinen Eltern.* Plural im Dativ: *denen*, nicht *den*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Das ist mein Onkel, ___ das Restaurant gehört.
     answers: [dem, welchem]
     explanation:
-      en: "*Das Restaurant gehört dem Onkel*: masculine *Dativ*, *dem*."
-      fa: "*Das Restaurant gehört dem Onkel*: مذکر در حالت *Dativ*، پس *dem*."
+      en: "On its own, the [[relativsatz]] is *Das Restaurant gehört dem Onkel.* *Onkel* goes with *der*, so in the [[dativ]] the pronoun is *dem*."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Das Restaurant gehört dem Onkel.* کلمهٔ *Onkel* با *der* می‌آید، پس [[relativpronomen]] در [[dativ]] می‌شود *dem*."
       de: "*Das Restaurant gehört dem Onkel.* Maskulin im Dativ: *dem*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Die Gäste, ___ wir das Essen gebracht haben, waren sehr zufrieden.
     answers: [denen, welchen]
     explanation:
-      en: "*Wir haben den Gästen das Essen gebracht*: plural *Dativ*, *denen*."
-      fa: "*Wir haben den Gästen das Essen gebracht*: جمع در حالت *Dativ*، پس *denen*."
+      en: "On its own, the [[relativsatz]] is *Wir haben den Gästen das Essen gebracht.* In the [[plural]] the pronoun in the [[dativ]] is *denen*."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Wir haben den Gästen das Essen gebracht.* در [[plural]]، [[relativpronomen]] در [[dativ]] می‌شود *denen*."
       de: "*Wir haben den Gästen das Essen gebracht.* Plural im Dativ: *denen*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Meine Schwester, ___ ich zum Geburtstag gratuliert habe, hat sich sehr gefreut.
     answers: [der, welcher]
     explanation:
-      en: "*Gratulieren* takes the *Dativ* (*Ich habe meiner Schwester gratuliert*), and feminine *die* becomes *der*."
-      fa: "*gratulieren* با حالت *Dativ* می‌آید (*Ich habe meiner Schwester gratuliert*) و *die* مؤنث به *der* تبدیل می‌شود."
+      en: "*Gratulieren* (to congratulate) takes the [[dativ]]: *Ich habe meiner Schwester gratuliert.* *Schwester* goes with *die*, and *die* becomes *der*."
+      fa: "*gratulieren* (تبریک گفتن) با [[dativ]] می‌آید: *Ich habe meiner Schwester gratuliert.* کلمهٔ *Schwester* با *die* می‌آید و *die* می‌شود *der*."
       de: "*Gratulieren* hat den Dativ: *Ich habe meiner Schwester gratuliert.* *Die* wird zu *der*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Das Mädchen, ___ ich den Weg erklärt habe, war aus Spanien.
     answers: [dem, welchem]
     explanation:
-      en: "*Ich habe dem Mädchen den Weg erklärt*: neuter *Dativ*, *dem*."
-      fa: "*Ich habe dem Mädchen den Weg erklärt*: خنثی در حالت *Dativ*، پس *dem*."
+      en: "On its own, the [[relativsatz]] is *Ich habe dem Mädchen den Weg erklärt.* *Mädchen* goes with *das*, so in the [[dativ]] the pronoun is *dem*."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Ich habe dem Mädchen den Weg erklärt.* کلمهٔ *Mädchen* با *das* می‌آید، پس [[relativpronomen]] در [[dativ]] می‌شود *dem*."
       de: "*Ich habe dem Mädchen den Weg erklärt.* Neutral im Dativ: *dem*."
   - id: error-1
     type: find-error
     prompt: Die Schüler, den ich manchmal helfe, sind sehr fleißig.
     answer: den
     explanation:
-      en: "*Ich helfe den Schülern*: plural *Dativ*, so the pronoun is *denen*."
-      fa: "*Ich helfe den Schülern*: جمع در حالت *Dativ*، پس ضمیر موصولی *denen* است."
+      en: "On its own, the [[relativsatz]] is *Ich helfe den Schülern.* In the [[plural]] the pronoun in the [[dativ]] is *denen*."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Ich helfe den Schülern.* در [[plural]]، [[relativpronomen]] در [[dativ]] می‌شود *denen*."
       de: "*Ich helfe den Schülern.* Plural im Dativ: Richtig ist *denen*."
   - id: error-2
     type: find-error
     prompt: Das ist der Nachbar, den ich immer die Post bringe.
     answer: den
     explanation:
-      en: "*Ich bringe dem Nachbarn die Post*: the person who gets the post is in the *Dativ*, *dem*."
-      fa: "*Ich bringe dem Nachbarn die Post*: کسی که نامه‌ها را می‌گیرد در حالت *Dativ* است، پس *dem*."
+      en: "On its own, the [[relativsatz]] is *Ich bringe dem Nachbarn die Post.* The neighbour gets the post, so he is in the [[dativ]]: *dem*."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Ich bringe dem Nachbarn die Post.* همسایه نامه‌ها را می‌گیرد، پس در [[dativ]] است: *dem*."
       de: "*Ich bringe dem Nachbarn die Post.* Er bekommt die Post: Dativ, *dem*."
   - id: error-3
     type: find-error
     prompt: Die Firma, dem ich geschrieben habe, hat noch nicht geantwortet.
     answer: dem
     explanation:
-      en: "*Firma* is a *die* noun, and *die* becomes *der* in the *Dativ*: *der ich geschrieben habe*."
-      fa: "*Firma* اسم مؤنث (*die*) است و *die* در حالت *Dativ* به *der* تبدیل می‌شود: *der ich geschrieben habe*."
+      en: "*Firma* goes with *die*, and in the [[dativ]] *die* becomes *der*: *der ich geschrieben habe*."
+      fa: "*Firma* با *die* می‌آید و *die* در [[dativ]] می‌شود *der*: *der ich geschrieben habe*."
       de: "*Firma* hat den Artikel *die*. Im Dativ wird *die* zu *der*: *der ich geschrieben habe*."
   - id: order-1
     type: word-order
     answers:
       - ["das ist die Kollegin,", der, ich, gestern, geholfen, habe]
     explanation:
-      en: "After the pronoun *der* comes the subject *ich*; the conjugated *habe* goes last, after *geholfen*."
-      fa: "پس از ضمیر *der* فاعل *ich* می‌آید و فعل صرف‌شدهٔ *habe* در آخر، پس از *geholfen*."
+      en: "After the pronoun *der* comes the [[subjekt]], *ich*. The [[konjugiertes-verb]] *habe* goes last, after *geholfen*."
+      fa: "بعد از *der*، [[subjekt]] یعنی *ich* می‌آید. فعل *habe* آخر از همه می‌آید، بعد از *geholfen*."
       de: "Nach *der* kommt das Subjekt *ich*. Das konjugierte Verb *habe* steht ganz am Ende, nach *geholfen*."
   - id: order-2
     type: word-order
@@ -355,8 +365,8 @@ questions:
     answers:
       - ["wo sind die Kinder,", denen, du, das Eis, gegeben, hast]
     explanation:
-      en: "After the pronoun *denen* comes the subject *du*, then the object; the conjugated *hast* goes last."
-      fa: "پس از ضمیر *denen* فاعل *du* می‌آید، سپس مفعول، و فعل صرف‌شدهٔ *hast* در آخر."
+      en: "After the pronoun *denen* comes the [[subjekt]], *du*, then the [[objekt]], *das Eis*. The [[konjugiertes-verb]] *hast* goes last."
+      fa: "بعد از *denen*، [[subjekt]] یعنی *du* می‌آید و بعد [[objekt]] یعنی *das Eis*. فعل *hast* آخر از همه می‌آید."
       de: "Nach *denen* kommt das Subjekt *du*, dann das Objekt. Das konjugierte Verb *hast* steht am Ende."
   - id: match-1
     type: matching
@@ -365,8 +375,8 @@ questions:
       - ["die Frau, ___ ich helfe", der]
       - ["die Kinder, ___ ich helfe", denen]
     explanation:
-      en: "*Helfen* takes the *Dativ*: *dem* for masculine, *der* for feminine, and *denen* for the plural."
-      fa: "*helfen* با حالت *Dativ* می‌آید: *dem* برای مذکر، *der* برای مؤنث و *denen* برای جمع."
+      en: "*Helfen* takes the [[dativ]]: *dem* for a noun with *der*, *der* for a noun with *die*, and *denen* in the [[plural]]."
+      fa: "*helfen* با [[dativ]] می‌آید: برای *der Mann* می‌شود *dem*، برای *die Frau* می‌شود *der* و در [[plural]] می‌شود *denen*."
       de: "*Helfen* hat den Dativ: *dem* (maskulin), *der* (feminin) und *denen* (Plural)."
 
 review:
