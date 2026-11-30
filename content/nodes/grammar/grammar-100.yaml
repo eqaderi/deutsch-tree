@@ -15,10 +15,16 @@ title:
 explanations:
   en:
     rule: |
-      When you don't know where or when, or it doesn't matter, English says "somewhere" or "some time". German puts *irgend-* before *wo* (where) or *wann* (when): *irgendwo*, *irgendwann*. For example: *Ich habe meine Brille irgendwo vergessen.*
+      When you don't know where or when, or it doesn't matter, English says "somewhere" or "some time". German puts *irgend-* before *wo* (where) or *wann* (when): *Ich habe meine Brille irgendwo vergessen.*
     points:
-      - |
-        *Irgend-* goes before other [[fragewort|question words]] too, such as *wie* and *wer*: *irgendwie* (somehow), *irgendwer* (someone). It also goes before *jemand* and *etwas*: *irgendjemand* (someone), *irgendetwas* or *irgendwas* (something). It is always written as one word.
+      - text: "*Irgend-* also goes before other [[fragewort|question words]], such as *wie* and *wer*, and before *jemand* and *etwas*, always written as one word:"
+        lines:
+          - label: "*irgendwie*"
+            text: "somehow"
+          - label: "*irgendwer*, *irgendjemand*"
+            text: "someone"
+          - label: "*irgendetwas*, *irgendwas*"
+            text: "something"
       - |
         *Irgendein* (some … or other) goes before a noun, and its end changes like the end of *ein*: *irgendeinen Film*, *in irgendeinem Hotel*, *irgendeine Idee*.
       - |
@@ -27,10 +33,16 @@ explanations:
         In a question, *irgend-* often means "any": *Hast du irgendeine Idee?* (Do you have any idea?)
   fa:
     rule: |
-      در فارسی وقتی نمی‌دانیم کجا یا کی، یا برایمان مهم نیست، می‌گوییم «یک جایی» یا «یک وقتی». در زبان آلمانی *irgend-* به اول *wo* (کجا) یا *wann* (کی) می‌چسبد: *irgendwo* (یک جایی)، *irgendwann* (یک وقتی). مثلاً *Ich habe meine Brille irgendwo vergessen.* (عینکم را یک جایی جا گذاشته‌ام)
+      در فارسی وقتی نمی‌دانیم کجا یا کی، یا برایمان مهم نیست، می‌گوییم «یک جایی» یا «یک وقتی». در زبان آلمانی *irgend-* به اول *wo* (کجا) یا *wann* (کی) می‌چسبد: *Ich habe meine Brille irgendwo vergessen.* (عینکم را یک جایی جا گذاشته‌ام)
     points:
-      - |
-        *irgend-* به [[fragewort]] دیگری مثل *wie* و *wer* هم می‌چسبد: *irgendwie* (یک جوری)، *irgendwer* (یک نفر). به *jemand* و *etwas* هم می‌چسبد: *irgendjemand* (یک نفر، کسی) و *irgendetwas* یا *irgendwas* (یک چیزی). این کلمه‌ها همیشه سرهم نوشته می‌شوند.
+      - text: "*irgend-* به [[fragewort]] دیگری مثل *wie* و *wer*، و به *jemand* و *etwas* هم می‌چسبد و همیشه سرهم نوشته می‌شود:"
+        lines:
+          - label: "*irgendwie*"
+            text: "یک جوری"
+          - label: "*irgendwer*، *irgendjemand*"
+            text: "یک نفر، کسی"
+          - label: "*irgendetwas*، *irgendwas*"
+            text: "یک چیزی"
       - |
         *irgendein* (یک … ای) پیش از اسم می‌آید، مثل «یک هتلی». آخرش مثل آخر *ein* عوض می‌شود: *irgendeinen Film*، *in irgendeinem Hotel*، *irgendeine Idee*.
       - |
