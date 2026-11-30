@@ -10,28 +10,80 @@ import { expect, test } from './test.ts'
 const pointsOf = (rule: Locator) => rule.getByRole('list').first().locator(':scope > li')
 
 /**
- * How the tree of a list of lines is drawn: the side of its vertical line,
- * that line's colour, and whether each line has a tick of the same colour
- * reaching into it.
+ * How the tree of a list of lines is drawn, measured from the strokes on the
+ * page (a border of the list, or a filled box drawn by a line or its
+ * `::before` or `::after`): the side of its vertical line, the colours of all
+ * its strokes, whether each line has a tick reaching from the vertical line
+ * into its first row, whether the vertical line runs unbroken, and where it
+ * ends against the tick of the last line.
  */
 async function treeOf(lines: Locator) {
   return lines.evaluate((list) => {
-    const style = getComputedStyle(list)
-    const left = Number.parseFloat(style.borderLeftWidth)
-    const right = Number.parseFloat(style.borderRightWidth)
     const probe = document.body.appendChild(document.createElement('div'))
     probe.style.color = 'var(--track)'
     const track = getComputedStyle(probe).color
     probe.remove()
+
+    type Stroke = { left: number; top: number; right: number; bottom: number; colour: string }
+    const strokes: Stroke[] = []
+    const box = list.getBoundingClientRect()
+    const style = getComputedStyle(list)
+    for (const [side, width, colour] of [
+      ['left', style.borderLeftWidth, style.borderLeftColor],
+      ['right', style.borderRightWidth, style.borderRightColor],
+    ] as const) {
+      const thick = Number.parseFloat(width)
+      if (thick === 0) continue
+      const left = side === 'left' ? box.left : box.right - thick
+      strokes.push({ left, top: box.top, right: left + thick, bottom: box.bottom, colour })
+    }
+    for (const line of list.children) {
+      const origin = line.getBoundingClientRect()
+      for (const pseudo of ['::before', '::after']) {
+        const drawn = getComputedStyle(line, pseudo)
+        if (drawn.content === 'none' || drawn.position !== 'absolute') continue
+        if (drawn.backgroundColor === 'rgba(0, 0, 0, 0)') continue
+        const left = origin.left + Number.parseFloat(drawn.left)
+        const top = origin.top + Number.parseFloat(drawn.top)
+        const right = left + Number.parseFloat(drawn.width)
+        const bottom = top + Number.parseFloat(drawn.height)
+        strokes.push({ left, top, right, bottom, colour: drawn.backgroundColor })
+      }
+    }
+
+    const verticals = strokes
+      .filter((stroke) => stroke.bottom - stroke.top > stroke.right - stroke.left)
+      .sort((a, b) => a.top - b.top)
+    const horizontals = strokes.filter((stroke) => !verticals.includes(stroke))
+    const [first] = verticals
+    const x = first ? (first.left + first.right) / 2 : Number.NaN
+    const top = first?.top ?? Number.NaN
+    let bottom = top
+    let unbroken = true
+    for (const vertical of verticals) {
+      if (Math.abs((vertical.left + vertical.right) / 2 - x) > 0.5 || vertical.top > bottom + 0.5) unbroken = false
+      bottom = Math.max(bottom, vertical.bottom)
+    }
+    const near = (a: number, b: number) => Math.abs(a - b) <= 1.5
     const ticks = [...list.children].map((line) => {
-      const tick = getComputedStyle(line, '::before')
-      return tick.content !== 'none' && Number.parseFloat(tick.width) > 0 && tick.backgroundColor === track
+      const firstRow = line.getClientRects()[0]
+      return horizontals.find(
+        (tick) =>
+          (near(tick.left, x) || near(tick.right, x)) &&
+          firstRow !== undefined &&
+          tick.top >= firstRow.top &&
+          tick.bottom <= firstRow.top + Number.parseFloat(getComputedStyle(line).lineHeight),
+      )
     })
+    const lastTick = ticks.at(-1)
     return {
-      side: left > 0 && right === 0 ? 'left' : right > 0 && left === 0 ? 'right' : 'none',
-      colour: left > 0 ? style.borderLeftColor : style.borderRightColor,
+      side: x < box.left + box.width / 2 ? 'left' : x > box.left + box.width / 2 ? 'right' : 'none',
+      colours: [...new Set(strokes.map(({ colour }) => colour))],
       track,
-      ticks,
+      ticks: ticks.map((tick) => tick !== undefined),
+      unbroken,
+      /** How far, in pixels, the vertical line runs on past the tick of the last line. */
+      pastLastTick: lastTick ? bottom - lastTick.bottom : Number.NaN,
     }
   })
 }
@@ -104,8 +156,12 @@ test('in English, a point shows its lines nested under it, each label before its
   expect(labelBox.x).toBeGreaterThan(pointBox.x)
   const tree = await treeOf(lines)
   expect(tree.side).toBe('left')
-  expect(tree.colour).toBe(tree.track)
+  expect(tree.colours).toEqual([tree.track])
   expect(tree.ticks).toEqual([true, true, true])
+  // The vertical line runs unbroken and stops at the tick of the last line, so the last line reads as └.
+  expect(tree.unbroken).toBe(true)
+  expect(tree.pastLastTick).toBeGreaterThanOrEqual(-1)
+  expect(tree.pastLastTick).toBeLessThanOrEqual(0.5)
 })
 
 test('in Persian, the tree stands on the right, each label before its text, and the German keeps reading left to right', async ({
@@ -141,8 +197,12 @@ test('in Persian, the tree stands on the right, each label before its text, and 
   expect(labelBox.x + labelBox.width).toBeLessThan(pointBox.x + pointBox.width)
   const tree = await treeOf(lines)
   expect(tree.side).toBe('right')
-  expect(tree.colour).toBe(tree.track)
+  expect(tree.colours).toEqual([tree.track])
   expect(tree.ticks).toEqual([true, true, true])
+  // The vertical line runs unbroken and stops at the tick of the last line, so the last line reads as └.
+  expect(tree.unbroken).toBe(true)
+  expect(tree.pastLastTick).toBeGreaterThanOrEqual(-1)
+  expect(tree.pastLastTick).toBeLessThanOrEqual(0.5)
 })
 
 test('a term first named in a line opens its explanation after the whole point, and closes it again', async ({
