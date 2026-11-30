@@ -367,7 +367,7 @@ test('an opened explanation stands on its own background, not orange, with reada
   }
 })
 
-/** How a German part is drawn: its background, padding, corners, how it breaks across lines, and its direction. */
+/** How a German part is drawn: its background, padding, corners, and its direction. */
 async function lookOfGerman(german: Locator) {
   return german.evaluate((element) => {
     const style = getComputedStyle(element)
@@ -380,7 +380,6 @@ async function lookOfGerman(german: Locator) {
       color: style.color,
       padding: Number.parseFloat(style.paddingInlineStart),
       radius: Number.parseFloat(style.borderTopLeftRadius),
-      breaks: style.boxDecorationBreak,
       direction: style.direction,
       isolated: style.unicodeBidi,
     }
@@ -429,8 +428,7 @@ test('in Persian, a German sentence inside an explanation is set off from the Pe
   expect(contrast(setOff.color, shown)).toBeGreaterThanOrEqual(4.5)
   expect(setOff.padding).toBeGreaterThan(0)
   expect(setOff.radius).toBeGreaterThan(0)
-  // Broken across two lines, each piece keeps its own padding and corners; it stays one left-to-right whole.
-  expect(setOff.breaks).toBe('clone')
+  // It reads left to right; on a phone it stays in one piece (tests/browser/rule-at-phone-width.spec.ts).
   expect(setOff).toMatchObject({ direction: 'ltr', isolated: 'isolate' })
 
   const plain = await lookOfGerman(word)

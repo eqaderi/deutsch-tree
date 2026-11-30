@@ -29,7 +29,8 @@ explanations:
             text: "*-en*, as in *die Frau, die Frauen*."
           - "Each [[plural]] is also in the table below."
   fa:
-    rule: "هر اسم آزمایشی صورت جمع خودش را دارد. بسیاری به *-e*، *-en* یا *-er* ختم می‌شوند."
+    # The long German sentence is longer than a row on a phone: tests/browser/rule-at-phone-width.spec.ts.
+    rule: "هر اسم آزمایشی صورت جمع خودش را دارد. بسیاری به *-e*، *-en* یا *-er* ختم می‌شوند: *Die neuen Tische und die alten Lampen stehen jetzt zusammen im großen Wohnzimmer.*"
     # Persian is written apart from English, so it may have another number of points, and lines of its own.
     points:
       - "هر اسم را همراه با جمعش یاد بگیرید، مثل *der Tisch, die Tische*."

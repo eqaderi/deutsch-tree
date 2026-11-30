@@ -72,3 +72,73 @@ for (const language of ['en', 'fa'] as const) {
     expect(await atEveryPhoneWidth(page, () => germanWordsBrokenAcrossRows(rule))).toEqual([])
   })
 }
+
+/**
+ * Each German sentence set off in `rule`, as it is drawn: in how many boxes, on how many rows, whether its
+ * letters read left to right and then top to bottom, whether it stays inside the rule's column, and whether
+ * the mark right after it («.», «،») stays on its last row.
+ */
+const germanSentencesOf = (rule: Locator) =>
+  rule.evaluate((element) => {
+    const column = element.getBoundingClientRect()
+    return [...element.querySelectorAll('.de-sentence')].map((sentence) => {
+      const letters: DOMRect[] = []
+      const walker = document.createTreeWalker(sentence, NodeFilter.SHOW_TEXT)
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node.textContent ?? ''
+        for (let index = 0; index < text.length; index++) {
+          if (/\s/.test(text.charAt(index))) continue
+          const range = document.createRange()
+          range.setStart(node, index)
+          range.setEnd(node, index + 1)
+          letters.push(range.getBoundingClientRect())
+        }
+      }
+      let rows = 1
+      let inOrder = true
+      for (let index = 1; index < letters.length; index++) {
+        const [before, letter] = [letters[index - 1], letters[index]] as [DOMRect, DOMRect]
+        if (letter.top > before.top + before.height / 2) rows += 1
+        else if (Math.abs(letter.top - before.top) > before.height / 2 || letter.left < before.left) inOrder = false
+      }
+      const box = sentence.getBoundingClientRect()
+      const after = sentence.nextSibling
+      let markOnItsRow = true
+      if (after?.nodeType === Node.TEXT_NODE && /^\S/.test(after.textContent ?? '')) {
+        const range = document.createRange()
+        range.setStart(after, 0)
+        range.setEnd(after, 1)
+        markOnItsRow = range.getBoundingClientRect().top < box.bottom - 2
+      }
+      return {
+        text: sentence.textContent ?? '',
+        boxes: sentence.getClientRects().length,
+        rows,
+        inOrder,
+        inColumn: box.left >= column.left - 0.5 && box.right <= column.right + 0.5,
+        markOnItsRow,
+      }
+    })
+  })
+
+test('in Persian, a German sentence in the rule stays in one piece on a phone, and a long one wraps inside its own box', async ({
+  page,
+}) => {
+  const rule = await openRule(page, 'fa')
+  const long = 'Die neuen Tische und die alten Lampen stehen jetzt zusammen im großen Wohnzimmer.'
+
+  const found = await atEveryPhoneWidth(page, async () =>
+    (await germanSentencesOf(rule)).filter(
+      (sentence) =>
+        sentence.boxes !== 1 ||
+        !sentence.inOrder ||
+        !sentence.inColumn ||
+        !sentence.markOnItsRow ||
+        // A sentence shorter than a row stays on one row; the long one is longer than a row on every phone.
+        (sentence.text === long ? sentence.rows < 2 : sentence.rows !== 1),
+    ),
+  )
+
+  expect(found).toEqual([])
+  expect((await germanSentencesOf(rule)).map(({ text }) => text)).toContain(long)
+})

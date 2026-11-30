@@ -165,16 +165,24 @@ body {
 
 /*
  * In a Persian explanation, a German sentence or half sentence (src/language/german-sentence.ts)
- * is set off, so that one can see where it begins and ends. Broken across lines, each piece keeps
- * its tint, room and corners; it stays one left-to-right whole. A single word stays as it is.
+ * is set off, so that one can see where it begins and ends. It stays in one piece: on the rest of
+ * the row if it fits there, else whole on the next row, and a sentence longer than a row wraps
+ * inside its own box, left to right and top to bottom. A single word stays as it is.
  */
 :lang(fa) .de-sentence {
+  display: inline-block;
+  max-inline-size: 100%;
   border-radius: var(--german-sentence-radius);
   padding: var(--german-sentence-pad-block) var(--german-sentence-pad-inline);
   background: var(--german-sentence-bg);
   color: var(--text);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  line-height: normal;
+  white-space: normal;
+}
+
+/* The marks right after a German sentence («.», «،») stay on its row: a row never starts with them. */
+:lang(fa) .de-sentence-and-marks {
+  white-space: nowrap;
 }
 
 h1 {

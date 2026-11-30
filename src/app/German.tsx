@@ -43,7 +43,9 @@ export function plainText(parts: RichTextParts): string {
  * point, the reason of a mistake, the explanation of an answer or a term, an
  * exam part's texts, a caption), not a label such as a title. Its German
  * sentences and half sentences (`isGermanSentence`) are then marked
- * `de-sentence`, which a Persian page sets off from the Persian around them.
+ * `de-sentence`, which a Persian page sets off from the Persian around them
+ * as one piece. The marks right after such a sentence («.», «،») are kept
+ * with it, so that a Persian row never starts with them.
  */
 export function RichText({
   parts,
@@ -54,19 +56,52 @@ export function RichText({
   termAt?: (term: TermPart, index: number) => ReactNode
   prose?: boolean
 }) {
+  const sentenceAt = (index: number) => {
+    const part = parts[index]
+    return prose && part !== undefined && matchPart(part, { ...NOT_GERMAN, german: isGermanSentence })
+  }
+  /** The marks that open the text after the part at `index`, where that part is a German sentence. */
+  const marksAfter = (index: number) => {
+    const next = parts[index + 1]
+    if (!sentenceAt(index) || next === undefined) return ''
+    return matchPart(next, {
+      text: (text) => MARKS_AFTER_A_SENTENCE.exec(text)?.[0] ?? '',
+      german: () => '',
+      term: () => '',
+    })
+  }
+
   return parts.map((part, index) =>
     matchPart<ReactNode>(part, {
-      text: (text) =>
-        index > 0 && text.startsWith(HALF_SPACE) ? <HalfSpaceAfterGerman key={index} text={text} /> : text,
-      german: (de) => (
-        <German key={index} className={prose && isGermanSentence(de) ? 'de-sentence' : undefined}>
-          {wholeWords(de)}
-        </German>
-      ),
+      text: (whole) => {
+        const text = whole.slice(marksAfter(index - 1).length)
+        return index > 0 && text.startsWith(HALF_SPACE) ? <HalfSpaceAfterGerman key={index} text={text} /> : text
+      },
+      german: (de) => {
+        const german = (
+          <German key={index} className={sentenceAt(index) ? 'de-sentence' : undefined}>
+            {wholeWords(de)}
+          </German>
+        )
+        const marks = marksAfter(index)
+        return marks ? (
+          <span key={index} className="de-sentence-and-marks">
+            {german}
+            {marks}
+          </span>
+        ) : (
+          german
+        )
+      },
       term: (term) => termAt?.(term, index) ?? <TermName key={index} term={term} />,
     }),
   )
 }
+
+const NOT_GERMAN = { text: () => false, term: () => false } as const
+
+/** Punctuation that closes or follows a sentence, which no row may start with. */
+const MARKS_AFTER_A_SENTENCE = /^[.,;:!?)\]»،؛؟]+/
 
 const HALF_SPACE = '\u200C'
 
