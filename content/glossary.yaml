@@ -348,6 +348,57 @@
       که با *dass* (که) یا *weil* (چون) شروع شود، فعل یک‌جا در آخر جمله
       می‌ماند: *…, dass ich dich anrufe.*
 
+- id: stamm
+  name:
+    en: stem
+    fa: "*Stamm*"
+  equivalent:
+    fa: بن فعل
+  explanation:
+    en: >-
+      The part of a verb that the endings are added to. To find it, take
+      *-en* off the dictionary form: *wohnen* (to live) gives *wohn-*, and
+      *ich wohne* (I live) is *wohn-* with *-e*. In English, "work" in
+      "works" is a stem too.
+    fa: >-
+      بخشی از فعل که *Endung* (شناسه) به آن اضافه می‌شود. برای پیدا کردنش،
+      *-en* را از آخر شکل دیکشنری فعل بردارید: *wohnen* (زندگی کردن) می‌شود
+      *wohn-*. در فارسی هم «خوان» در «می‌خوانم» و «می‌خوانی» بن فعل است.
+
+- id: endung
+  name:
+    en: ending
+    fa: "*Endung*"
+  equivalent:
+    fa: شناسه
+  explanation:
+    en: >-
+      The end of a verb that changes to fit the subject: *-e* in *ich wohne*
+      (I live), *-st* in *du wohnst* (you live). English has only one such
+      ending, the -s in "he lives"; German has one for every subject.
+    fa: >-
+      آخر فعل، که با فاعل عوض می‌شود: *-e* در *ich wohne* (زندگی می‌کنم) و
+      *-st* در *du wohnst* (زندگی می‌کنی). در فارسی هم همین‌طور است: «ـم» در
+      «می‌روم» و «ـی» در «می‌روی».
+
+- id: regelmaessig
+  name:
+    en: regular
+    fa: "*regelmäßig*"
+  equivalent:
+    fa: باقاعده
+  explanation:
+    en: >-
+      A verb that follows the usual rule in all its forms. In the present
+      its stem stays the same and only the ending changes: *ich wohne*, *du
+      wohnst* (I live, you live). Its past forms follow one rule too:
+      *machen*, *machte*, *gemacht* (make, made, made).
+    fa: >-
+      فعلی که همهٔ شکل‌هایش از قاعدهٔ معمول پیروی می‌کند. در زمان حال،
+      *Stamm* (بن فعل) آن ثابت می‌ماند و فقط *Endung* (شناسه) عوض می‌شود:
+      *ich wohne*، *du wohnst* (زندگی می‌کنم، زندگی می‌کنی). شکل‌های گذشته‌اش
+      هم با یک قاعده ساخته می‌شوند: *machen*، *machte*، *gemacht* (درست کردن).
+
 - id: unregelmaessig
   name:
     en: irregular
@@ -356,13 +407,17 @@
     fa: بی‌قاعده
   explanation:
     en: >-
-      A verb whose past forms follow no rule and must be learnt: *gehen*,
-      *ging*, *gegangen* (go, went, gone). A regular verb builds them by one
-      fixed rule: *machen*, *machte*, *gemacht* (make, made, made).
+      A verb that does not follow the usual rule, so its forms must be
+      learnt. Some change already in the present: *sein* (to be) gives *ich
+      bin*, *du bist*, and *sprechen* (to speak) gives *du sprichst*. Their
+      past forms must be learnt too: *gehen*, *ging*, *gegangen* (go, went,
+      gone).
     fa: >-
-      فعلی که شکل‌های گذشته‌اش از قاعده پیروی نمی‌کند و باید آن‌ها را حفظ کرد:
-      *gehen*، *ging*، *gegangen* (رفتن). فعل باقاعده شکل‌هایش را با یک قاعدهٔ
-      ثابت می‌سازد: *machen*، *machte*، *gemacht* (درست کردن).
+      فعلی که از قاعدهٔ معمول پیروی نمی‌کند و شکل‌هایش را باید حفظ کرد.
+      بعضی از این فعل‌ها در زمان حال هم شکل خاص خودشان را دارند: *sein*
+      (بودن) می‌شود *ich bin* و *du bist*، و *sprechen* (حرف زدن) می‌شود *du
+      sprichst*. شکل‌های گذشته‌شان را هم باید حفظ کرد: *gehen*، *ging*،
+      *gegangen* (رفتن).
 
 # --- What a verb needs --------------------------------------------------------
 

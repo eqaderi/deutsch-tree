@@ -181,7 +181,7 @@ test('a test fits the screen it is taken on, in English and in Persian', async (
   expect(await sidewaysScroll()).toBe(0)
 
   const met = await takeTest(page, () => 'wrong', { words: PERSIAN })
-  const wrong = page.getByRole('list', { name: 'پاسخ‌های نادرست' }).getByRole('listitem')
+  const wrong = page.getByRole('list', { name: 'جواب‌های غلط' }).getByRole('listitem')
   await expect(wrong).toHaveCount(ATTEMPT_SIZE)
   expect(await sidewaysScroll()).toBe(0)
 

@@ -67,6 +67,40 @@ describe('interface strings', () => {
     expect(problems).toEqual([])
   })
 
+  it('uses the everyday words of content/persian-style.md, not the bookish ones it replaces', () => {
+    // The "Not" column of the app table (§3) and the bookish column of the register table (§1).
+    const avoided = [
+      'پرسش',
+      'پاسخ',
+      'واژه',
+      'واژگان',
+      'نادرست',
+      'فرهنگ لغت',
+      'آزمون آزمایشی',
+      'فایل شنیداری',
+      'هم‌گروهی',
+      'سخن گفتن',
+      'یافتن',
+      'آغاز',
+      'پایان',
+      'هنگامی که',
+      'زیرا',
+      'نیز',
+      'سپس',
+      'مانند',
+      'همان‌گونه',
+      'بی‌درنگ',
+      'تازه‌تر',
+    ]
+    // A word counts where it starts a word, so «واژه‌ها» and «تازه‌ترین» are caught too, and «می‌مانند» is not «مانند».
+    const found = persianStrings().flatMap(({ path, text }) =>
+      avoided
+        .filter((word) => new RegExp(`(?<![\\p{L}\\p{M}\\u200C])${word}`, 'u').test(text))
+        .map((word) => `${path}: ${word}`),
+    )
+    expect(found).toEqual([])
+  })
+
   it('writes numbers in Persian digits in Persian, and in Latin digits otherwise', () => {
     expect(allStrings.fa.number(1234)).toBe('۱۲۳۴')
     expect(allStrings.fa.topicCount(12)).toBe('۱۲ موضوع')
