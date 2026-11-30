@@ -8,8 +8,8 @@ status: published
 recogniseOnly: false
 prerequisites: [grammar-001, grammar-139]
 title:
-  en: "*Trennbare Verben* in *Präsens*"
-  fa: "فعل‌های جداشدنی در زمان حال"
+  en: "Separable verbs in the *Präsens*"
+  fa: "*trennbares Verb* (فعل جداشدنی) در *Präsens*"
   de: "Trennbare Verben im Präsens"
 
 explanations:
@@ -68,7 +68,7 @@ diagrams:
         *anfangen* teilt sich: *fängt* steht auf Position 2, das Präfix *an*
         steht am Satzende.
     labels:
-      second: { en: position 2, fa: جایگاه دوم, de: Position 2 }
+      second: { en: position 2, fa: جای دوم, de: Position 2 }
       end: { en: end, fa: آخر جمله, de: Satzende }
     svg: |
       <svg viewBox="0 0 320 184">
@@ -97,11 +97,11 @@ diagrams:
 
 table:
   columns:
-    - { en: Infinitive, fa: مصدر, de: Infinitiv }
-    - { en: Position 1, fa: جایگاه اول, de: Position 1 }
-    - { en: "Position 2: verb", fa: "جایگاه دوم: فعل", de: "Position 2: Verb" }
-    - { en: Middle, fa: میانهٔ جمله, de: Mitte }
-    - { en: "End: prefix", fa: "پایان جمله: پیشوند", de: "Ende: Präfix" }
+    - { en: Infinitive, fa: "*Infinitiv*", de: Infinitiv }
+    - { en: Position 1, fa: جای اول, de: Position 1 }
+    - { en: "Position 2: verb", fa: "جای دوم: فعل", de: "Position 2: Verb" }
+    - { en: Middle, fa: وسط جمله, de: Mitte }
+    - { en: "End: prefix", fa: "آخر جمله: *Präfix*", de: "Ende: Präfix" }
   rows:
     - [anfangen, Der Kurs, fängt, um 9 Uhr, an.]
     - [aufstehen, Ich, stehe, um 7 Uhr, auf.]

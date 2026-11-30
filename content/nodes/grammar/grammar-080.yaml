@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-062, grammar-141]
 title:
   en: "*Frageartikel* *welch-*"
-  fa: "حرف تعریف پرسشی *welch-*"
+  fa: "*Frageartikel* (صفت پرسشی): *welch-*"
   de: "Frageartikel *welch-*"
 
 explanations:
@@ -64,9 +64,9 @@ patterns:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
     - { en: "With *welch-*", fa: "با *welch-*", de: "Mit *welch-*" }
-    - { en: "*Akkusativ* with *welch-*", fa: "حالت *Akkusativ* با *welch-*", de: "Akkusativ mit *welch-*" }
+    - { en: "*Akkusativ* with *welch-*", fa: "*Akkusativ* با *welch-*", de: "Akkusativ mit *welch-*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Film, welcher Film, welchen Film, Welchen Film meinst du?]

@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-191, grammar-192]
 title:
   en: "Temporal: *am*, *um*, *im*, *von … bis*, *ab*"
-  fa: "حرف‌های اضافهٔ زمان: *am*، *um*، *im*، *von … bis*، *ab*"
+  fa: "*Präposition* (حرف اضافه) برای زمان: *am*، *um*، *im*، *von … bis*، *ab*"
   de: "Zeit: *am*, *um*, *im*, *von … bis*, *ab*"
 
 explanations:
@@ -30,7 +30,7 @@ explanations:
       در فارسی برای زمان اغلب [[praeposition]] نمی‌گذاریم: «دوشنبه می‌آیم»، «ساعت هشت می‌آیم». در زبان آلمانی پیش از زمان یک [[praeposition]] می‌آید و هر نوع زمان [[praeposition]] خودش را دارد: *am Montag*، *um acht*، *im Juli*. این‌ها را با هم یاد بگیرید.
     points:
       - |
-        *am* با روزهای هفته، تاریخ و بخش‌های روز می‌آید: *am Montag* (دوشنبه)، *am 3. Mai* (سوم مه)، *am Abend* (عصر)، *am Wochenende* (آخر هفته). فقط *Nacht* (شب) فرق دارد: *in der Nacht*.
+        *am* با روزهای هفته، تاریخ و بخش‌های روز می‌آید: *am Montag* (دوشنبه)، *am 3. Mai* (سوم مه)، *am Abend* (سر شب)، *am Wochenende* (آخر هفته). فقط *Nacht* (شب) فرق دارد: *in der Nacht*.
       - |
         *um* با ساعت می‌آید: *um 8 Uhr* (ساعت هشت)، *um halb sieben* (ساعت شش و نیم).
       - |
@@ -51,8 +51,8 @@ explanations:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Dativ*", fa: "حالت *Dativ*", de: Dativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Dativ*", fa: "*Dativ*", de: Dativ }
     - { en: With the preposition, fa: با حرف اضافه, de: Mit Präposition }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:

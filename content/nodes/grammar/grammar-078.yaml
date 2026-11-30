@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-062]
 title:
   en: "*Demonstrativartikel* *dieser*"
-  fa: "حرف تعریف اشاره *dieser*"
+  fa: "*Demonstrativartikel* (صفت اشاره): *dieser*"
   de: "Demonstrativartikel *dieser*"
 
 explanations:
@@ -43,9 +43,9 @@ explanations:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
     - { en: "With *dieser*", fa: "با *dieser*", de: "Mit *dieser*" }
-    - { en: "*Akkusativ* with *dieser*", fa: "حالت *Akkusativ* با *dieser*", de: "Akkusativ mit *dieser*" }
+    - { en: "*Akkusativ* with *dieser*", fa: "*Akkusativ* با *dieser*", de: "Akkusativ mit *dieser*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Rock, dieser Rock, diesen Rock, Ich nehme diesen Rock.]

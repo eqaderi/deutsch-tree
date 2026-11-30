@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-102]
 title:
   en: "Adjectives with *un-*, *-los*, *-bar*; colour compounds"
-  fa: "صفت‌هایی با *un-*، *-los*، *-bar*؛ رنگ‌های مرکب"
+  fa: "*Adjektiv* با *un-*، *-los*، *-bar*؛ رنگ‌های مرکب"
   de: "Adjektive mit *un-*, *-los*, *-bar*; zusammengesetzte Farben"
 
 explanations:
@@ -30,7 +30,7 @@ explanations:
       در فارسی با «نا» و «بی» صفت تازه می‌سازیم: «ناشناخته»، «بیکار». در زبان آلمانی هم چند بخش کوتاه همین کار را می‌کنند: *unbekannt* (ناشناخته)، *arbeitslos* (بیکار). کلمه‌هایی که این‌طور ساخته می‌شوند [[adjektiv]] هستند و مثل هر [[adjektiv]] دیگری بعد از *sein* (بودن) شکلشان عوض نمی‌شود: *Das Museum ist kostenlos.* (موزه رایگان است).
     points:
       - |
-        *un-* یک [[praefix]] است و معنای [[adjektiv]] را برعکس می‌کند، مثل «نا» در «ناشناخته»: *bekannt* (شناخته) و *unbekannt* (ناشناخته). ولی با هر [[adjektiv]] نمی‌آید: برعکس *groß* (بزرگ) می‌شود *klein* (کوچک)، نه *ungroß*.
+        *un-* یک [[praefix]] است و متضاد یک [[adjektiv]] را می‌سازد، مثل «نا» در «ناشناخته»: *bekannt* (شناخته) و *unbekannt* (ناشناخته). ولی با هر [[adjektiv]] نمی‌آید: متضاد *groß* (بزرگ) کلمهٔ *klein* (کوچک) است، نه *ungroß*.
       - |
         *-los* یک [[suffix]] است که بعد از اسم می‌آید و یعنی «بدون»، مثل «بی» در «بیکار»: *die Kosten* (هزینه) و *kostenlos* (رایگان). گاهی یک *-s-* هم وسط می‌آید: *die Arbeit* (کار) و *arbeitslos* (بیکار). «بی» در فارسی اول کلمه است، ولی *-los* آخر کلمه.
       - |
@@ -51,10 +51,10 @@ explanations:
 
 table:
   columns:
-    - { en: Part, fa: جزء, de: Wortteil }
+    - { en: Part, fa: بخش, de: Wortteil }
     - { en: Meaning, fa: معنا, de: Bedeutung }
-    - { en: From, fa: واژهٔ پایه, de: Aus }
-    - { en: New adjective, fa: صفت تازه, de: Neues Adjektiv }
+    - { en: From, fa: کلمهٔ پایه, de: Aus }
+    - { en: New adjective, fa: "*Adjektiv* جدید", de: Neues Adjektiv }
   rows:
     - ["un-", "nicht …", bekannt, unbekannt]
     - ["un-", "nicht …", freundlich, unfreundlich]
@@ -109,7 +109,7 @@ mistakes:
     right: Das Zimmer ist klein.
     why:
       en: "The [[praefix]] *un-* does not go with every [[adjektiv]]: the opposite of *groß* is *klein*."
-      fa: "*un-* با هر [[adjektiv]] نمی‌آید: برعکس *groß* می‌شود *klein*."
+      fa: "*un-* با هر [[adjektiv]] نمی‌آید: متضاد *groß* کلمهٔ *klein* است."
       de: "*un-* geht nicht bei jedem Adjektiv. Das Gegenteil von *groß* ist *klein*."
   - wrong: Die Jacke ist hell blau.
     right: Die Jacke ist hellblau.
@@ -132,7 +132,7 @@ questions:
     answer: unfreundlich
     explanation:
       en: "*un-* gives the opposite: *unfreundlich*."
-      fa: "*un-* معنا را برعکس می‌کند: *unfreundlich*."
+      fa: "*un-* متضاد کلمه را می‌سازد: *unfreundlich*."
       de: "*un-* macht das Gegenteil: *unfreundlich*."
   - id: q2
     type: gap-fill
@@ -177,7 +177,7 @@ questions:
     answer: unwichtig
     explanation:
       en: "*un-* gives the opposite: *unwichtig*."
-      fa: "*un-* معنا را برعکس می‌کند: *unwichtig*."
+      fa: "*un-* متضاد کلمه را می‌سازد: *unwichtig*."
       de: "*un-* macht das Gegenteil: *unwichtig*."
   - id: q7
     type: gap-fill
@@ -204,7 +204,7 @@ questions:
     answer: Man kennt den Film nicht.
     explanation:
       en: "*unbekannt* is the opposite of *bekannt*: people do not know it."
-      fa: "*unbekannt* برعکس *bekannt* است: کسی آن را نمی‌شناسد."
+      fa: "*unbekannt* متضاد *bekannt* است: کسی آن را نمی‌شناسد."
       de: "*unbekannt* ist das Gegenteil von *bekannt*: Man kennt ihn nicht."
   - id: q10
     type: multiple-choice

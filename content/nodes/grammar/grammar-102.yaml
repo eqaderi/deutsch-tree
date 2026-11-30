@@ -10,7 +10,7 @@ recogniseOnly: false
 prerequisites: [grammar-002]
 title:
   en: "Predicative adjective"
-  fa: "صفت در نقش مسند (بدون پایانه)"
+  fa: "*Adjektiv* (صفت) بعد از *sein*"
   de: "Adjektiv nach *sein* (ohne Endung)"
 
 explanations:
@@ -57,8 +57,8 @@ patterns:
 # for der, die, das and the plural, and the adjective the same in all four.
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "Adjective after *sein*", fa: "صفت پس از *sein*", de: "Adjektiv nach *sein*" }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "Adjective after *sein*", fa: "*Adjektiv* بعد از *sein*", de: "Adjektiv nach *sein*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Tisch, neu, Der Tisch ist neu.]

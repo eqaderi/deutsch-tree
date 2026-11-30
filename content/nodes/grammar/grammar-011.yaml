@@ -8,8 +8,8 @@ status: published
 recogniseOnly: false
 prerequisites: [grammar-139]
 title:
-  en: "Verb + *Infinitiv* without *zu* (*gehen*, *bleiben*)"
-  fa: "فعل + مصدر بدون *zu* (*gehen*، *bleiben*)"
+  en: "Verb + infinitive without *zu* (*gehen*, *bleiben*)"
+  fa: "فعل + *Infinitiv* بدون *zu* (*gehen*، *bleiben*)"
   de: "Verb + Infinitiv ohne *zu* (*gehen*, *bleiben*)"
 
 explanations:
@@ -55,14 +55,14 @@ patterns:
 
 table:
   columns:
-    - { en: Position 1, fa: جایگاه اول, de: Position 1 }
+    - { en: Position 1, fa: جای اول, de: Position 1 }
     - {
         en: "Position 2: *gehen* / *bleiben*",
-        fa: "جایگاه دوم: *gehen* / *bleiben*",
+        fa: "جای دوم: *gehen* / *bleiben*",
         de: "Position 2: *gehen* / *bleiben*",
       }
-    - { en: Middle, fa: میانهٔ جمله, de: Mitte }
-    - { en: "End: infinitive", fa: "پایان جمله: مصدر", de: "Ende: Infinitiv" }
+    - { en: Middle, fa: وسط جمله, de: Mitte }
+    - { en: "End: infinitive", fa: "آخر جمله: *Infinitiv*", de: "Ende: Infinitiv" }
   rows:
     - [Wir, gehen, heute, einkaufen.]
     - [Ich, gehe, am Samstag, schwimmen.]

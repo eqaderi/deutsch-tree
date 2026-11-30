@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-001]
 title:
   en: "Statement, verb second"
-  fa: "جملهٔ خبری: فعل در جایگاه دوم"
+  fa: "*Aussagesatz* (جملهٔ خبری): فعل در جای دوم"
   de: "Aussagesatz: Verb auf Position 2"
 
 explanations:
@@ -30,11 +30,11 @@ explanations:
       - |
         فعل در [[position-2]] همان [[konjugiertes-verb]] است. شکلش با فاعل جور می‌شود: *ich lerne*، *er lernt*.
       - |
-        هر جایگاه یک بخش از جمله است، نه یک کلمه. *mein Bruder* (برادرم) یا *Anna und Tom* (آنا و تام) با هم اول جمله‌اند: *Mein Bruder wohnt in Wien.* (برادرم در وین زندگی می‌کند).
+        هر جای جمله یک بخش از جمله است، نه یک کلمه. *mein Bruder* (برادرم) یا *Anna und Tom* (آنا و تام) با هم اول جمله‌اند: *Mein Bruder wohnt in Wien.* (برادرم در وین زندگی می‌کند).
       - |
-        زمان، جا و [[objekt]] بعد از فعل می‌آیند: *Ich fahre morgen nach Paris.* (فردا به پاریس می‌روم).
+        زمان، مکان و [[objekt]] بعد از فعل می‌آیند: *Ich fahre morgen nach Paris.* (فردا به پاریس می‌روم).
       - |
-        کلمه‌هایی مثل *morgen* (فردا)، *gern* (با کمال میل) و *oft* (اغلب) هیچ‌وقت بین فاعل و فعل نمی‌آیند. در فارسی می‌گوییم «من اغلب آشپزی می‌کنم»، ولی در زبان آلمانی: *Ich koche oft.*
+        کلمه‌هایی مثل *morgen* (فردا)، *gern* (با علاقه) و *oft* (اغلب) هیچ‌وقت بین فاعل و فعل نمی‌آیند. در فارسی می‌گوییم «من اغلب آشپزی می‌کنم»، ولی در زبان آلمانی: *Ich koche oft.*
   de:
     rule: >
       Im Aussagesatz steht das konjugierte Verb immer auf Position 2. Auf
@@ -54,8 +54,8 @@ patterns:
 
 table:
   columns:
-    - { en: Position 1, fa: جایگاه اول, de: Position 1 }
-    - { en: "Position 2: verb", fa: "جایگاه دوم: فعل", de: "Position 2: Verb" }
+    - { en: Position 1, fa: جای اول, de: Position 1 }
+    - { en: "Position 2: verb", fa: "جای دوم: فعل", de: "Position 2: Verb" }
     - { en: The rest, fa: بقیهٔ جمله, de: Rest }
   rows:
     - [Ich, fahre, morgen nach Paris.]
@@ -71,15 +71,14 @@ diagrams:
         Three statements. Position 1 can be one word or several; position 2,
         shaded, is always the verb; the rest follows.
       fa: >
-        سه *Aussagesatz* (جملهٔ خبری). جایگاه اول یک کلمه یا چند کلمه است.
-        جایگاه دوم، که رنگی است، همیشه جای فعل است و بقیهٔ جمله بعد از آن
+        سه *Aussagesatz* (جملهٔ خبری). جای اول یک کلمه یا چند کلمه است. جای دوم، که رنگی است، همیشه جای فعل است و بقیهٔ جمله بعد از آن
         می‌آید.
       de: >
         Drei Aussagesätze. Position 1 ist ein Wort oder mehrere Wörter.
         Position 2 (farbig) ist immer das Verb. Dann kommt der Rest.
     labels:
-      first: { en: position 1, fa: جایگاه اول, de: Position 1 }
-      second: { en: "position 2", fa: جایگاه دوم, de: Position 2 }
+      first: { en: position 1, fa: جای اول, de: Position 1 }
+      second: { en: "position 2", fa: جای دوم, de: Position 2 }
       rest: { en: the rest, fa: بقیهٔ جمله, de: Rest }
     svg: |
       <svg viewBox="0 0 320 176">
@@ -193,7 +192,7 @@ questions:
     answer: Herr Koch ist Arzt.
     explanation:
       en: "*Herr Koch* is one position. The verb *ist* comes second."
-      fa: "*Herr Koch* (آقای کخ) یک جایگاه است و فعل *ist* در [[position-2]] می‌آید."
+      fa: "*Herr Koch* (آقای کخ) یک بخش است و فعل *ist* در [[position-2]] می‌آید."
       de: "*Herr Koch* ist eine Position. Das Verb *ist* steht auf Position 2."
   - id: choice-5
     type: multiple-choice

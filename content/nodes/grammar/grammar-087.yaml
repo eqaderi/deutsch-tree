@@ -8,8 +8,8 @@ status: published
 recogniseOnly: false
 prerequisites: [grammar-001]
 title:
-  en: "W-question words"
-  fa: "واژه‌های پرسشی (*wo*، *woher*، *wann*، *wie* …)"
+  en: "Question words"
+  fa: "*Fragewort* (کلمهٔ پرسشی): *wo*، *woher*، *wann*، *wie* …"
   de: "W-Fragewörter (*wo*, *woher*, *wann*, *wie* …)"
 
 explanations:
@@ -48,9 +48,9 @@ explanations:
 
 table:
   columns:
-    - { en: Question word, fa: واژهٔ پرسشی, de: Fragewort }
-    - { en: Question, fa: پرسش, de: Frage }
-    - { en: Answer, fa: پاسخ, de: Antwort }
+    - { en: Question word, fa: "*Fragewort*", de: Fragewort }
+    - { en: Question, fa: سؤال, de: Frage }
+    - { en: Answer, fa: جواب, de: Antwort }
   rows:
     - [wo, Wo wohnst du?, In Berlin.]
     - [woher, Woher kommst du?, Aus Polen.]

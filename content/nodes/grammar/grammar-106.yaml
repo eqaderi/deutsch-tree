@@ -12,7 +12,7 @@ recogniseOnly: false
 prerequisites: [grammar-190, grammar-192]
 title:
   en: "Ordinal numbers"
-  fa: "عددهای ترتیبی"
+  fa: "*Ordinalzahl* (عدد ترتیبی)"
   de: "Ordinalzahlen"
 
 explanations:
@@ -57,8 +57,8 @@ explanations:
 # go with ein at A1, so there is no column for it.
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Dativ*", fa: "حالت *Dativ*", de: Dativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Dativ*", fa: "*Dativ*", de: Dativ }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der erste Tag (1.), am ersten Tag, Am ersten Tag ist alles neu.]

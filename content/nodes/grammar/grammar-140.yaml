@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-139]
 title:
   en: "Inversion"
-  fa: "جابه‌جایی فاعل و فعل (*Inversion*)"
+  fa: "*Inversion*: جابه‌جایی فاعل و فعل"
   de: "Inversion: Das Subjekt steht nach dem Verb"
 
 explanations:
@@ -28,7 +28,7 @@ explanations:
       در فارسی می‌توانیم جمله را با زمان شروع کنیم: «فردا من به اشتوتگارت می‌روم». در زبان آلمانی هم می‌شود، ولی فعل در [[position-2]] می‌ماند و [[subjekt]] به بعد از فعل می‌رود: *Morgen fahre ich nach Stuttgart.* به این جابه‌جایی [[inversion]] می‌گویند.
     points:
       - |
-        اول جمله می‌تواند یک زمان باشد، مثل *morgen* (فردا) و *am Montag* (دوشنبه)، یا یک جا، مثل *in Hamburg* (در هامبورگ). فعل درست بعد از آن می‌آید و بعد فاعل.
+        اول جمله می‌تواند یک زمان باشد، مثل *morgen* (فردا) و *am Montag* (دوشنبه)، یا یک مکان، مثل *in Hamburg* (در هامبورگ). فعل درست بعد از آن می‌آید و بعد فاعل.
       - |
         اول جمله یک بخش است، هر چند کلمه که داشته باشد. *am Montag* یا *um acht Uhr* (ساعت هشت) با هم اول جمله‌اند و فعل بعد از کل آن می‌آید: *Am Montag beginnt der Kurs.* (کلاس دوشنبه شروع می‌شود).
       - |
@@ -54,8 +54,8 @@ patterns:
 
 table:
   columns:
-    - { en: Position 1, fa: جایگاه اول, de: Position 1 }
-    - { en: "Position 2: verb", fa: "جایگاه دوم: فعل", de: "Position 2: Verb" }
+    - { en: Position 1, fa: جای اول, de: Position 1 }
+    - { en: "Position 2: verb", fa: "جای دوم: فعل", de: "Position 2: Verb" }
     - { en: Subject, fa: فاعل, de: Subjekt }
     - { en: The rest, fa: بقیهٔ جمله, de: Rest }
   rows:
@@ -74,14 +74,14 @@ diagrams:
         change places. The verb, shaded, stays in position 2.
       fa: >
         *Ich trinke heute Tee.* و *Heute trinke ich Tee.*: جای *ich* و *heute*
-        عوض می‌شود. فعل، که رنگی است، در جایگاه دوم می‌ماند.
+        عوض می‌شود. فعل، که رنگی است، در جای دوم می‌ماند.
       de: >
         *Ich trinke heute Tee.* und *Heute trinke ich Tee.*: *Ich* und *heute*
         tauschen den Platz. Das Verb (farbig) bleibt auf Position 2.
     labels:
-      first: { en: position 1, fa: جایگاه اول, de: Position 1 }
-      second: { en: position 2, fa: جایگاه دوم, de: Position 2 }
-      third: { en: position 3, fa: جایگاه سوم, de: Position 3 }
+      first: { en: position 1, fa: جای اول, de: Position 1 }
+      second: { en: position 2, fa: جای دوم, de: Position 2 }
+      third: { en: position 3, fa: جای سوم, de: Position 3 }
     svg: |
       <svg viewBox="0 0 320 196">
         <text class="note" x="44" y="20" text-anchor="middle">{{first}}</text>

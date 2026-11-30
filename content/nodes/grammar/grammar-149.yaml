@@ -30,7 +30,7 @@ explanations:
       در فارسی دو جمله را با «و»، «یا»، «اما» و «چون» به هم وصل می‌کنیم و ترتیب کلمه‌های جملهٔ دوم عوض نمی‌شود. در زبان آلمانی *und* (و)، *oder* (یا)، *aber* (اما) و *denn* (چون) همین کار را می‌کنند: *Ich trinke Kaffee und mein Mann trinkt Tee.* هر کدام از این کلمه‌ها یک [[konjunktion]] است که دو [[hauptsatz]] را به هم وصل می‌کند.
     points:
       - |
-        این کلمه‌ها پیش از جملهٔ دوم می‌آیند و جای اول آن را نمی‌گیرند. در جدول، جای آن‌ها «جایگاه صفر» است. پس جملهٔ دوم مثل یک [[aussagesatz]] معمولی است: اول [[subjekt]]، بعد فعل در [[position-2]]: *…, denn es ist zu kalt.*
+        این کلمه‌ها پیش از جملهٔ دوم می‌آیند و جای اول آن را نمی‌گیرند. در جدول، جای آن‌ها «جای صفر» است. پس جملهٔ دوم مثل یک [[aussagesatz]] معمولی است: اول [[subjekt]]، بعد فعل در [[position-2]]: *…, denn es ist zu kalt.*
       - |
         اگر جملهٔ دوم با بخش دیگری مثل *morgen* (فردا) شروع شود، فعل باز هم دوم است و فاعل بعد از آن می‌آید: *Ich arbeite heute und morgen habe ich frei.* (امروز کار می‌کنم و فردا تعطیلم).
       - |
@@ -62,9 +62,9 @@ patterns:
 table:
   columns:
     - { en: Clause 1, fa: جملهٔ اول, de: Satz 1 }
-    - { en: Position 0, fa: جایگاه صفر, de: Position 0 }
-    - { en: Position 1, fa: جایگاه اول, de: Position 1 }
-    - { en: "Position 2: verb", fa: "جایگاه دوم: فعل", de: "Position 2: Verb" }
+    - { en: Position 0, fa: جای صفر, de: Position 0 }
+    - { en: Position 1, fa: جای اول, de: Position 1 }
+    - { en: "Position 2: verb", fa: "جای دوم: فعل", de: "Position 2: Verb" }
     - { en: The rest, fa: بقیهٔ جمله, de: Rest }
   rows:
     - [Ich trinke Kaffee, und, mein Mann, trinkt, Tee.]
