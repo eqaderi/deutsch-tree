@@ -508,6 +508,75 @@
       را همراه اسم یاد گرفت: *der Tisch* (میز). فارسی چنین کلمه‌ای ندارد و
       فقط «یک» در «یک میز» شبیه *ein* است.
 
+- id: possessivartikel
+  name:
+    en: "*Possessivartikel*"
+    fa: "*Possessivartikel*"
+  equivalent:
+    en: possessive
+    fa: حرف تعریف ملکی
+  explanation:
+    en: >-
+      A word before a noun that says whose it is, like English "my" and
+      "your": *mein Bruder* (my brother), *dein Auto* (your car). Its end
+      changes just as the end of *ein* does: *meine Mutter* (my mother).
+    fa: >-
+      کلمه‌ای پیش از اسم که می‌گوید آن چیز مال کیست: *mein Bruder* (برادرم)،
+      *dein Auto* (ماشینت). در فارسی «ـم» و «ـت» در آخر اسم همین کار را
+      می‌کنند. آخر این کلمه مثل آخر *ein* عوض می‌شود: *meine Mutter* (مادرم).
+
+- id: demonstrativartikel
+  name:
+    en: "*Demonstrativartikel*"
+    fa: "*Demonstrativartikel*"
+  equivalent:
+    en: demonstrative
+    fa: حرف تعریف اشاره
+  explanation:
+    en: >-
+      A word before a noun that points to one particular thing, like English
+      "this": *dieser Zug* (this train). It takes the place of *der*, *die* or
+      *das*, and its end follows theirs: *diese Jacke* (this jacket).
+    fa: >-
+      کلمه‌ای پیش از اسم که به یک چیز مشخص اشاره می‌کند، مثل «این» در «این
+      قطار»: *dieser Zug* (این قطار). جای *der*، *die* یا *das* را می‌گیرد و
+      آخرش مثل آخر آن‌ها عوض می‌شود: *diese Jacke* (این کاپشن).
+
+- id: demonstrativpronomen
+  name:
+    en: "*Demonstrativpronomen*"
+    fa: "*Demonstrativpronomen*"
+  equivalent:
+    en: demonstrative pronoun
+    fa: ضمیر اشاره
+  explanation:
+    en: >-
+      *Der*, *die* or *das* standing alone, without a noun, for a person or a
+      thing just named, like English "that one": *Die Jacke? Die ist gut!*
+      (The jacket? That one's good!) It is very common in speech.
+    fa: >-
+      *der*، *die* یا *das* که بدون اسم می‌آید و جای اسمی را می‌گیرد که همین
+      الان گفته شد، مثل «این یکی» در فارسی: *Die Jacke? Die ist gut!* (کاپشن؟
+      این یکی خوب است!) در حرف زدن خیلی به کار می‌رود.
+
+- id: frageartikel
+  name:
+    en: "*Frageartikel*"
+    fa: "*Frageartikel*"
+  equivalent:
+    fa: حرف تعریف پرسشی
+  explanation:
+    en: >-
+      *Welcher* before a noun, like English "which": *Welcher Bus fährt zum
+      Bahnhof?* (Which bus goes to the station?) It asks for one out of
+      several, and its end changes with the noun after it: *welche Farbe*
+      (which colour).
+    fa: >-
+      کلمهٔ *welcher* پیش از اسم، مثل «کدام» در فارسی: *Welcher Bus fährt zum
+      Bahnhof?* (کدام اتوبوس به ایستگاه قطار می‌رود؟) با آن یکی را از میان
+      چند چیز می‌پرسید. آخرش با اسم بعد از آن عوض می‌شود: *welche Farbe*
+      (کدام رنگ).
+
 - id: praeposition
   name:
     en: preposition
@@ -524,6 +593,24 @@
       زبان آلمانی این کلمه تعیین می‌کند که *der*، *die* یا *das* بعد از آن چه
       شکلی بگیرد: *mit dem Bus* (با اتوبوس)، *für den Mann* (برای مرد). در
       فارسی حرف اضافه شکل اسم را عوض نمی‌کند.
+
+- id: personalpronomen
+  name:
+    en: personal pronoun
+    fa: "*Personalpronomen*"
+  equivalent:
+    fa: ضمیر شخصی
+  explanation:
+    en: >-
+      A short word that stands for a person or a thing, like English "I",
+      "you" and "she": *ich*, *du*, *er*, *sie* … In *Wo ist der Schlüssel?
+      – Er liegt hier.* (Where is the key? – It's here), *er* stands for *der
+      Schlüssel*.
+    fa: >-
+      کلمهٔ کوتاهی که جای اسم یک آدم یا یک چیز را می‌گیرد، مثل «من»، «تو» و
+      «او» در فارسی: *ich*، *du*، *er*، *sie* و چند کلمهٔ دیگر. در *Wo ist der
+      Schlüssel? – Er liegt hier.* (کلید کجاست؟ – این‌جاست)، *er* جای *der
+      Schlüssel* را گرفته است.
 
 - id: adjektiv
   name:
