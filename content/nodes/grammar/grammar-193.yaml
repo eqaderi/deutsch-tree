@@ -14,27 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      Time adverbs say when: *gestern*, *heute*, *morgen*, *jetzt*, *bald*,
-      *später*. Frequency adverbs say how often: *immer*, *oft*, *manchmal*,
-      *nie*. Such an adverb often stands right after the verb: *Ich gehe oft
-      ins Kino.* It can also stand first; then the verb stays in position 2
-      and the subject comes after it: *Heute habe ich frei.* With *morgen* the
-      present tense is enough for the future: *Morgen fahre ich nach Köln.* A
-      time of day after *heute*, *morgen* or *gestern* is a noun and has a
-      capital: *heute Abend*, *morgen Vormittag*.
+    rule: |
+      As in English, words such as *heute* (today) and *immer* (always) say when something happens and how often. They are [[adverb|adverbs]]. Where they stand follows the German rule for the verb, not the English one.
+    points:
+      - |
+        [[adverb|Adverbs]] of time say when: *gestern*, *heute*, *morgen*, *jetzt*, *bald*, *später*. [[adverb|Adverbs]] of frequency say how often, from always to never: *immer*, *oft*, *manchmal*, *nie*.
+      - |
+        The [[adverb]] often stands right after the verb: *Ich gehe oft ins Kino.* English puts "often" before the verb ("I often go"); German does not.
+      - |
+        The [[adverb]] can also stand first. The verb then stays in [[position-2]], and the [[subjekt]] comes after it: *Heute habe ich keine Zeit.* English says "Today I have no time"; German turns it round to *habe ich*.
+      - |
+        After *heute*, *morgen* and *gestern*, a time of day is a [[nomen]] and has a capital: *heute Abend* (this evening), *morgen Vormittag* (tomorrow morning).
   fa:
-    rule: >
-      قیدهای زمان می‌گویند کاری کی انجام می‌شود: *gestern* (دیروز)، *heute*
-      (امروز)، *morgen* (فردا)، *jetzt* (حالا)، *bald* (به‌زودی)، *später*
-      (بعداً). قیدهای تکرار می‌گویند کاری هر چند وقت یک بار انجام می‌شود:
-      *immer* (همیشه)، *oft* (اغلب)، *manchmal* (گاهی)، *nie* (هرگز). این قیدها
-      بیشتر درست پس از فعل می‌آیند: *Ich gehe oft ins Kino.* در آغاز جمله هم
-      می‌توانند بیایند؛ در این صورت فعل همچنان در جایگاه دوم می‌ماند و فاعل پس
-      از آن می‌آید: *Heute habe ich frei.* با *morgen* زمان حال برای آینده
-      کافی است: *Morgen fahre ich nach Köln.* بخش روز پس از *heute*، *morgen*
-      و *gestern* اسم است و با حرف بزرگ نوشته می‌شود: *heute Abend* (امشب)،
-      *morgen Vormittag* (فردا پیش از ظهر).
+    rule: |
+      در فارسی «امروز» می‌گوید کاری کی انجام می‌شود و «همیشه» می‌گوید هر چند وقت یک بار. در زبان آلمانی *heute* (امروز) و *immer* (همیشه) همین کار را می‌کنند. به این کلمه‌ها [[adverb]] می‌گویند.
+    points:
+      - |
+        [[adverb]]‌های زمان می‌گویند کاری کی انجام می‌شود: *gestern* (دیروز)، *heute* (امروز)، *morgen* (فردا)، *jetzt* (حالا)، *bald* (به‌زودی)، *später* (بعداً). [[adverb]]‌های تکرار می‌گویند هر چند وقت یک بار، از همیشه تا هرگز: *immer* (همیشه)، *oft* (اغلب)، *manchmal* (گاهی)، *nie* (هرگز).
+      - |
+        [[adverb]] بیشتر وقت‌ها درست بعد از فعل می‌آید: *Ich gehe oft ins Kino.* (اغلب به سینما می‌روم). در فارسی «اغلب» پیش از فعل می‌آید، ولی در زبان آلمانی *oft* بعد از فعل می‌آید.
+      - |
+        [[adverb]] می‌تواند اول جمله هم بیاید، مثل «امروز» در «امروز وقت ندارم». ولی در زبان آلمانی فعل باز هم در [[position-2]] می‌ماند و [[subjekt]] بعد از فعل می‌آید: *Heute habe ich keine Zeit.*
+      - |
+        بعد از *heute*، *morgen* و *gestern*، بخش روز یک [[nomen]] است و با حرف بزرگ نوشته می‌شود: *heute Abend* (امشب)، *morgen Vormittag* (فردا پیش از ظهر).
   de:
     rule: >
       Adverbien für die Zeit sagen, wann etwas passiert: *gestern*, *heute*,
@@ -46,6 +48,27 @@ explanations:
       Zukunft: *Morgen fahre ich nach Köln.* Nach *heute*, *morgen* und
       *gestern* schreibt man die Tageszeit groß: *heute Abend*, *morgen
       Vormittag*.
+
+# The adverb after the verb, and the adverb first: the verb stays second.
+patterns:
+  - slots:
+      - de: Ich
+        role: subject
+      - de: gehe
+        role: verb
+      - de: oft
+        role: other
+      - de: ins Kino
+        role: other
+  - slots:
+      - de: Heute
+        role: other
+      - de: habe
+        role: verb
+      - de: ich
+        role: subject
+      - de: keine Zeit
+        role: other
 
 table:
   columns:
@@ -137,26 +160,26 @@ mistakes:
   - wrong: Heute ich habe frei.
     right: Heute habe ich frei.
     why:
-      en: "When the adverb stands first, the verb is still second and the subject comes after it."
-      fa: "وقتی قید در آغاز جمله می‌آید، فعل همچنان در جایگاه دوم است و فاعل پس از آن می‌آید."
+      en: "When an [[adverb]] stands first, the verb stays in [[position-2]] and the [[subjekt]] comes after it: *Heute habe ich frei.*"
+      fa: "وقتی [[adverb]] اول جمله می‌آید، فعل باز هم در [[position-2]] است و [[subjekt]] بعد از آن می‌آید: *Heute habe ich frei.*"
       de: "Steht das Adverb am Anfang, bleibt das Verb auf Position 2. Das Subjekt kommt danach."
   - wrong: Ich trinke nie keinen Kaffee.
     right: Ich trinke nie Kaffee.
     why:
-      en: "*Nie* already says no. Do not add *kein* or *nicht*."
-      fa: "در فارسی می‌گوییم «هرگز قهوه نمی‌نوشم»، ولی در آلمانی *nie* خودش منفی است؛ *kein* یا *nicht* را نیفزایید."
+      en: "*Nie* already says no. Do not add *kein* or *nicht*: *Ich trinke nie Kaffee.*"
+      fa: "در فارسی می‌گوییم «هرگز قهوه نمی‌نوشم»، با فعل منفی. ولی *nie* خودش منفی است و *kein* یا *nicht* لازم ندارد: *Ich trinke nie Kaffee.*"
       de: "*Nie* ist schon eine Verneinung. Man braucht kein *kein* und kein *nicht*."
   - wrong: Gestern bin ich zu Hause.
     right: Gestern war ich zu Hause.
     why:
-      en: "*Gestern* is in the past, so *sein* is in the past too: *war*."
-      fa: "*gestern* به گذشته اشاره دارد، پس *sein* هم باید گذشته باشد: *war*."
+      en: "*Gestern* is in the past, so *sein* is in the past too: *Gestern war ich zu Hause.*"
+      fa: "*gestern* (دیروز) به گذشته اشاره دارد، پس *sein* هم گذشته می‌شود: *Gestern war ich zu Hause.*"
       de: "*Gestern* ist Vergangenheit. Darum steht *sein* in der Vergangenheit: *war*."
   - wrong: Ich habe heute morgen einen Termin.
     right: Ich habe heute Morgen einen Termin.
     why:
-      en: "After *heute* a time of day is a noun with a capital: *heute Morgen* (this morning). Small *morgen* means tomorrow."
-      fa: "پس از *heute* بخش روز اسم است و با حرف بزرگ نوشته می‌شود: *heute Morgen* (امروز صبح). *morgen* با حرف کوچک یعنی فردا."
+      en: "After *heute* a time of day is a [[nomen]] with a capital: *heute Morgen* (this morning). Small *morgen* means tomorrow."
+      fa: "بعد از *heute*، بخش روز یک [[nomen]] است و با حرف بزرگ نوشته می‌شود: *heute Morgen* (امروز صبح). *morgen* با حرف کوچک یعنی فردا."
       de: "Nach *heute* ist die Tageszeit ein Nomen und groß: *heute Morgen*. Klein heißt *morgen*: am nächsten Tag."
 
 # 20 questions.
@@ -167,8 +190,8 @@ questions:
     options: [Heute, Gestern, Nie]
     answer: Heute
     explanation:
-      en: "*Habe* is present and *morgen* comes next, so it is *heute*."
-      fa: "*habe* زمان حال است و فردا روز بعد است، پس *heute* (امروز) درست است."
+      en: "*Habe* is in the [[praesens]], and *morgen* comes next, so it is *heute*."
+      fa: "*habe* در [[praesens]] است و جملهٔ بعد دربارهٔ فرداست، پس *heute* (امروز) درست است."
       de: "*Habe* ist Präsens, und *morgen* kommt danach. Darum: *heute*."
   - id: gap-2
     type: gap-fill
@@ -194,8 +217,8 @@ questions:
     options: [Gestern, Morgen, Bald]
     answer: Gestern
     explanation:
-      en: "*War* is in the past, so the adverb is *gestern*."
-      fa: "*war* زمان گذشته است، پس قید *gestern* (دیروز) درست است."
+      en: "*War* is the past of *sein*, so the [[adverb]] is *gestern*."
+      fa: "*war* شکل گذشتهٔ *sein* است، پس *gestern* (دیروز) درست است."
       de: "*War* ist Vergangenheit. Darum: *gestern*."
   - id: gap-5
     type: gap-fill
@@ -203,8 +226,8 @@ questions:
     options: [Morgen, Gestern, Nie]
     answer: Morgen
     explanation:
-      en: "They pack today and travel the next day: *morgen*. The present tense is enough for the future."
-      fa: "امروز چمدان می‌بندند و روز بعد سفر می‌کنند: *morgen*. زمان حال برای آینده کافی است."
+      en: "They pack today and travel the next day: *morgen*. The [[praesens]] is enough for the future."
+      fa: "امروز چمدان می‌بندند و روز بعد سفر می‌کنند: *morgen*. [[praesens]] برای آینده کافی است، مثل «فردا می‌رویم» در فارسی."
       de: "Heute packen sie, am nächsten Tag fahren sie: *morgen*. Das Präsens reicht für die Zukunft."
   - id: gap-6
     type: gap-fill
@@ -212,8 +235,8 @@ questions:
     options: [Morgen, morgen]
     answer: Morgen
     explanation:
-      en: "After *heute* the time of day is a noun with a capital: *heute Morgen*."
-      fa: "پس از *heute* بخش روز اسم است و با حرف بزرگ نوشته می‌شود: *heute Morgen*."
+      en: "After *heute* the time of day is a [[nomen]] with a capital: *heute Morgen*."
+      fa: "بعد از *heute*، بخش روز یک [[nomen]] است و با حرف بزرگ نوشته می‌شود: *heute Morgen*."
       de: "Nach *heute* ist die Tageszeit ein Nomen und groß: *heute Morgen*."
   - id: choice-1
     type: multiple-choice
@@ -230,8 +253,8 @@ questions:
     options: [Heute habe ich frei., Heute ich habe frei., Heute frei habe ich.]
     answer: Heute habe ich frei.
     explanation:
-      en: "*Heute* is first, the verb second, then the subject."
-      fa: "*heute* در آغاز جمله است، فعل در جایگاه دوم و سپس فاعل."
+      en: "*Heute* is first, so the verb stays in [[position-2]] and the [[subjekt]] comes after it: *Heute habe ich frei.*"
+      fa: "*heute* اول جمله است، پس فعل در [[position-2]] می‌ماند و [[subjekt]] بعد از آن می‌آید: *Heute habe ich frei.*"
       de: "*Heute* steht am Anfang, das Verb auf Position 2, dann das Subjekt."
   - id: choice-3
     type: multiple-choice
@@ -247,8 +270,8 @@ questions:
     prompt: Morgen ich fahre nach Köln.
     answer: false
     explanation:
-      en: "After *morgen* at the start, the verb comes second: *Morgen fahre ich nach Köln.*"
-      fa: "وقتی *morgen* در آغاز جمله است، فعل در جایگاه دوم می‌آید: *Morgen fahre ich nach Köln.*"
+      en: "With *morgen* first, the verb stays in [[position-2]]: *Morgen fahre ich nach Köln.*"
+      fa: "وقتی *morgen* اول جمله است، فعل در [[position-2]] می‌آید: *Morgen fahre ich nach Köln.*"
       de: "*Morgen* steht am Anfang, dann kommt das Verb: *Morgen fahre ich nach Köln.*"
   - id: true-2
     type: true-false
@@ -256,15 +279,15 @@ questions:
     answer: true
     explanation:
       en: "*Oft* stands right after the verb. The sentence is correct."
-      fa: "*oft* درست پس از فعل آمده است. جمله درست است."
+      fa: "*oft* درست بعد از فعل آمده است. جمله درست است."
       de: "*Oft* steht direkt nach dem Verb. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Am Wochenende schlafe ich immer lange.
     answer: true
     explanation:
-      en: "The time is first, the verb second, and *immer* after the subject. The sentence is correct."
-      fa: "زمان در آغاز، فعل در جایگاه دوم و *immer* پس از فاعل آمده است. جمله درست است."
+      en: "The time is first, the verb in [[position-2]], and *immer* after the [[subjekt]]. The sentence is correct."
+      fa: "زمان اول جمله آمده است، فعل در [[position-2]] و *immer* بعد از [[subjekt]]. جمله درست است."
       de: "Die Zeit steht am Anfang, das Verb auf Position 2, *immer* nach dem Subjekt. Der Satz ist richtig."
   - id: true-4
     type: true-false
@@ -279,8 +302,8 @@ questions:
     prompt: Heute abend koche ich Pasta.
     answer: abend
     explanation:
-      en: "After *heute* the time of day is a noun with a capital: *heute Abend*."
-      fa: "پس از *heute* بخش روز اسم است و با حرف بزرگ نوشته می‌شود: *heute Abend*."
+      en: "After *heute* the time of day is a [[nomen]] with a capital: *heute Abend*."
+      fa: "بعد از *heute*، بخش روز یک [[nomen]] است و با حرف بزرگ نوشته می‌شود: *heute Abend*."
       de: "Nach *heute* ist die Tageszeit ein Nomen und groß: *heute Abend*."
   - id: order-1
     type: word-order
@@ -289,8 +312,8 @@ questions:
       - [wir, fahren, morgen, nach Köln]
       - [nach Köln, fahren, wir, morgen]
     explanation:
-      en: "The verb comes second. *Morgen* can stand first or right after the subject."
-      fa: "فعل در جایگاه دوم می‌آید. *morgen* می‌تواند در آغاز جمله یا پس از فاعل بیاید."
+      en: "The verb stands in [[position-2]]. *Morgen* can come first, right after the verb or at the end."
+      fa: "فعل در [[position-2]] می‌آید. *morgen* می‌تواند اول جمله، درست بعد از فعل یا آخر جمله بیاید."
       de: "Das Verb steht an Position 2. *Morgen* kann am Anfang oder nach dem Subjekt stehen."
   - id: order-2
     type: word-order
@@ -298,8 +321,8 @@ questions:
       - [wir, kochen, manchmal]
       - [manchmal, kochen, wir]
     explanation:
-      en: "The verb comes second. *Manchmal* can stand first or after the verb and subject."
-      fa: "فعل در جایگاه دوم می‌آید. *manchmal* می‌تواند در آغاز یا پایان جمله بیاید."
+      en: "The verb stands in [[position-2]]. *Manchmal* can come first or at the end."
+      fa: "فعل در [[position-2]] می‌آید. *manchmal* می‌تواند اول یا آخر جمله بیاید."
       de: "Das Verb steht an Position 2. *Manchmal* kann am Anfang oder am Ende stehen."
   - id: typed-gap-1
     type: typed-gap-fill
@@ -315,7 +338,7 @@ questions:
     answers: [Morgen]
     explanation:
       en: "The day after today is *morgen*."
-      fa: "روز پس از امروز *morgen* (فردا) است."
+      fa: "روز بعد از امروز *morgen* (فردا) است."
       de: "Der Tag nach heute ist *morgen*."
   - id: typed-1
     type: typed-answer

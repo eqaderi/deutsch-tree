@@ -71,6 +71,33 @@
       کلمهٔ پیش از مفعول ممکن است شکلش عوض شود: *ein Apfel* می‌شود *einen
       Apfel*.
 
+- id: singular
+  name:
+    en: singular
+    fa: مفرد
+  explanation:
+    en: >-
+      The form of a noun for one person or thing: *ein Buch* (a book). It is
+      the form the dictionary gives.
+    fa: >-
+      شکل اسم برای یک آدم یا یک چیز: *ein Buch* (یک کتاب). در فارسی اسم بعد
+      از عدد هم مفرد می‌ماند («سه کتاب»). در زبان آلمانی بیشتر اسم‌ها بعد از
+      عدد جمع می‌شوند.
+
+- id: plural
+  name:
+    en: plural
+    fa: جمع
+  explanation:
+    en: >-
+      The form of a noun for more than one person or thing: *ein Buch*, *zwei
+      Bücher* (one book, two books). English mostly adds -s; German has
+      several plural forms, so learn each noun with its plural.
+    fa: >-
+      شکل اسم برای بیشتر از یک آدم یا یک چیز: *ein Buch*، *zwei Bücher* (یک
+      کتاب، دو کتاب). در فارسی جمع بیشتر با «ها» ساخته می‌شود، ولی در زبان
+      آلمانی چند شکل مختلف دارد. برای همین هر اسم را با شکل جمعش یاد بگیرید.
+
 # --- The cases ---------------------------------------------------------------
 
 - id: kasus
@@ -453,6 +480,38 @@
       *müde* (خسته). پیش از اسم، آخرش عوض می‌شود: *ein neues Auto* (یک ماشین
       نو). بعد از *sein* (بودن) عوض نمی‌شود: *Das Auto ist neu.* (ماشین نو
       است)
+
+- id: adverb
+  name:
+    en: adverb
+    fa: "*Adverb*"
+  equivalent:
+    fa: قید
+  explanation:
+    en: >-
+      A word that says when, how often, where or how something happens:
+      *Ich komme morgen.* (I'm coming tomorrow). Its form does not change
+      with the rest of the sentence.
+    fa: >-
+      کلمه‌ای که می‌گوید کاری کی، هر چند وقت یک بار، کجا یا چطور انجام
+      می‌شود: *Ich komme morgen.* (فردا می‌آیم). شکلش با بقیهٔ جمله عوض
+      نمی‌شود. در فارسی هم «فردا» و «همیشه» قید هستند.
+
+- id: ordinalzahl
+  name:
+    en: ordinal number
+    fa: "*Ordinalzahl*"
+  equivalent:
+    fa: عدد ترتیبی
+  explanation:
+    en: >-
+      A number that gives a place in a row, like "first" or "third" in
+      English: *der dritte Mai* (the third of May). Written in figures, it
+      has a point after it: *der 3. Mai*.
+    fa: >-
+      عددی که جای چیزی را در یک ردیف نشان می‌دهد، مثل «اول» و «سوم» در
+      فارسی: *der dritte Mai* (سوم مه). وقتی با رقم نوشته شود، بعد از آن نقطه
+      می‌آید: *der 3. Mai*.
 
 - id: maskulin
   name:
