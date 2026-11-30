@@ -14,32 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Innerhalb* (inside, within) and *außerhalb* (outside) take the
-      *Genitiv*: *des* with *-s* or *-es* on a masculine or neuter noun
-      (*innerhalb des Hauses*), *der* for a feminine noun and the plural
-      (*außerhalb der Stadt*), *eines* and *einer* with *ein*. For a place
-      they say inside or outside an area: *Unser Hotel liegt außerhalb der
-      Stadt.* For time, *innerhalb* gives a span inside which something
-      happens, at the latest at its end: *Sie bekommen die Antwort innerhalb
-      einer Woche.* *Außerhalb* gives a time outside a span: *außerhalb der
-      Öffnungszeiten*. Before a number without an article, or before a name,
-      you usually say *von* + *Dativ*: *innerhalb von drei Tagen*,
-      *außerhalb von München*.
+    rule: |
+      English says "inside the town" and "outside the town", and German says *innerhalb der Stadt* and *außerhalb der Stadt*. Both take the [[genitiv]].
+    points:
+      - |
+        The forms are the same as after *während*. *Der* and *das* become *des*, and the noun adds *-s* or *-es*: *innerhalb des Hauses*. *Die* becomes *der*, in the [[plural]] too: *außerhalb der Stadt*.
+      - |
+        For a place, they say inside or outside an area: *Unser Hotel liegt außerhalb der Stadt.*
+      - |
+        For time, *innerhalb* is "within": it happens at some point in that time, at the latest at its end. *Sie bekommen die Antwort innerhalb einer Woche.* *Außerhalb* is a time outside it: *außerhalb der Öffnungszeiten*.
+      - |
+        Before a number without an [[artikel]], or before the name of a town, you usually say *von* with the [[dativ]]: *innerhalb von drei Tagen*, *außerhalb von München*.
   fa:
-    rule: >
-      *innerhalb* (درون، در مدت) و *außerhalb* (بیرون از) با حالت *Genitiv*
-      (حالت ملکی) می‌آیند: *des* برای اسم مذکر یا خنثی که *-s* یا *-es*
-      می‌گیرد (*innerhalb des Hauses*)، *der* برای اسم مؤنث و جمع
-      (*außerhalb der Stadt*)، و با *ein* صورت‌های *eines* و *einer*. برای
-      مکان، این دو حرف اضافه می‌گویند چیزی درون یا بیرون یک محدوده است:
-      *Unser Hotel liegt außerhalb der Stadt.* (هتل ما بیرون از شهر است).
-      برای زمان، *innerhalb* مدتی را نشان می‌دهد که کاری در آن، و حداکثر تا
-      پایانش، انجام می‌شود: *Sie bekommen die Antwort innerhalb einer Woche.*
-      (ظرف یک هفته پاسخ را دریافت می‌کنید). *außerhalb* زمانی بیرون از یک
-      بازه را می‌گوید: *außerhalb der Öffnungszeiten* (خارج از ساعات کاری).
-      پیش از عددی که حرف تعریف ندارد، یا پیش از نام، معمولاً *von* با حالت
-      *Dativ* می‌آید: *innerhalb von drei Tagen* و *außerhalb von München*.
+    rule: |
+      در فارسی می‌گوییم «داخل شهر» و «بیرون از شهر». در زبان آلمانی «داخل» *innerhalb* است و «بیرون از» *außerhalb*: *innerhalb der Stadt*، *außerhalb der Stadt*. هر دو با [[genitiv]] می‌آیند.
+    points:
+      - |
+        شکل‌ها همان شکل‌های بعد از *während* است. *der* و *das* می‌شوند *des*، و خود اسم *-s* یا *-es* می‌گیرد: *innerhalb des Hauses* (داخل ساختمان). *die* می‌شود *der*، در [[plural]] هم: *außerhalb der Stadt*.
+      - |
+        برای جا، *innerhalb* یعنی «داخل» و *außerhalb* یعنی «بیرون از»: *Unser Hotel liegt außerhalb der Stadt.* (هتل ما بیرون از شهر است).
+      - |
+        برای زمان، *innerhalb* همان «ظرف» است: کار در این مدت انجام می‌شود، حداکثر تا آخر آن. *Sie bekommen die Antwort innerhalb einer Woche.* (ظرف یک هفته جواب را می‌گیرید). *außerhalb* زمانی بیرون از این مدت است: *außerhalb der Öffnungszeiten* (خارج از ساعت کاری).
+      - |
+        پیش از عددی که [[artikel]] ندارد، یا پیش از نام یک شهر، معمولاً *von* با [[dativ]] می‌آید: *innerhalb von drei Tagen* (ظرف سه روز)، *außerhalb von München* (بیرون از مونیخ).
   de:
     rule: >
       Nach *innerhalb* und *außerhalb* steht der Genitiv: *des* und am
@@ -77,17 +74,17 @@ diagrams:
         runs from now to a week later, and the answer comes at some point
         inside it (*innerhalb einer Woche*).
       fa: >
-        بالا مکان را نشان می‌دهد: یک نقطه درون شهر است (*innerhalb der
+        بالا یک جا را نشان می‌دهد: یک نقطه داخل شهر است (*innerhalb der
         Stadt*) و دیگری بیرون از آن (*außerhalb der Stadt*). پایین زمان را
-        نشان می‌دهد: نوار از اکنون تا یک هفته بعد است و پاسخ در لحظه‌ای درون
-        همین نوار می‌رسد (*innerhalb einer Woche*).
+        نشان می‌دهد: نوار از حالا تا یک هفته بعد است و جواب در یکی از روزهای
+        همین مدت می‌رسد (*innerhalb einer Woche*).
       de: >
         Oben ein Ort: Ein Punkt ist in der Stadt (*innerhalb der Stadt*), der
         andere draußen (*außerhalb der Stadt*). Unten die Zeit: Der Balken
         geht von jetzt bis eine Woche später. Die Antwort kommt irgendwann in
         dieser Zeit (*innerhalb einer Woche*).
     labels:
-      answer: { en: the answer, fa: پاسخ, de: die Antwort }
+      answer: { en: the answer, fa: جواب, de: die Antwort }
     svg: |
       <svg viewBox="0 0 320 300">
         <!-- place: the town, a dot inside and a dot outside -->
@@ -149,26 +146,26 @@ mistakes:
   - wrong: Der Bahnhof liegt außerhalb die Stadt.
     right: Der Bahnhof liegt außerhalb der Stadt.
     why:
-      en: "*Außerhalb* takes the *Genitiv*: feminine *die Stadt* becomes *der Stadt*."
-      fa: "*außerhalb* با حالت *Genitiv* می‌آید: *die Stadt* مؤنث به *der Stadt* تبدیل می‌شود."
+      en: "*Außerhalb* takes the [[genitiv]]. *Stadt* goes with *die*, and *die* becomes *der*: *außerhalb der Stadt*."
+      fa: "*außerhalb* با [[genitiv]] می‌آید. *Stadt* با *die* می‌آید و *die* می‌شود *der*: *außerhalb der Stadt*."
       de: "Nach *außerhalb* steht der Genitiv: *die Stadt* (feminin) wird zu *der Stadt*."
   - wrong: Sie bekommen die Antwort innerhalb eine Woche.
     right: Sie bekommen die Antwort innerhalb einer Woche.
     why:
-      en: "*Innerhalb* takes the *Genitiv*: *eine Woche* becomes *einer Woche*."
-      fa: "*innerhalb* با حالت *Genitiv* می‌آید: *eine Woche* به *einer Woche* تبدیل می‌شود."
+      en: "*Innerhalb* takes the [[genitiv]]: *eine Woche* becomes *einer Woche*."
+      fa: "*innerhalb* با [[genitiv]] می‌آید: *eine Woche* می‌شود *einer Woche*."
       de: "Nach *innerhalb* steht der Genitiv: *eine Woche* wird zu *einer Woche*."
   - wrong: Innerhalb des Haus ist Rauchen verboten.
     right: Innerhalb des Hauses ist Rauchen verboten.
     why:
-      en: "After *des* the neuter noun gets *-es* here, because *Haus* ends in *-s*: *des Hauses*."
-      fa: "پس از *des* اسم خنثی این‌جا *-es* می‌گیرد، چون *Haus* به *-s* ختم می‌شود: *des Hauses*."
+      en: "*Haus* goes with *das*, so after *des* the noun adds *-s* or *-es*. *Haus* already ends in *-s*, so it takes *-es*: *des Hauses*."
+      fa: "*Haus* با *das* می‌آید، پس بعد از *des* خود اسم هم *-s* یا *-es* می‌گیرد. چون *Haus* خودش به *-s* تمام می‌شود، *-es* می‌گیرد: *des Hauses*."
       de: "Nach *des* bekommt das neutrale Nomen hier *-es*, weil *Haus* auf *-s* endet: *des Hauses*."
   - wrong: Innerhalb einer Woche Sie bekommen Bescheid.
     right: Innerhalb einer Woche bekommen Sie Bescheid.
     why:
-      en: "*Innerhalb einer Woche* is position 1, so the verb comes next and the subject after it."
-      fa: "*innerhalb einer Woche* جایگاه اول است، پس فعل بلافاصله پس از آن می‌آید و فاعل پس از فعل."
+      en: "*Innerhalb einer Woche* takes position 1, so the verb comes next, in [[position-2]], and the [[subjekt]] after it: *bekommen Sie*."
+      fa: "*innerhalb einer Woche* جای اول جمله را گرفته است. پس فعل در [[position-2]] می‌آید و [[subjekt]] بعد از فعل: *bekommen Sie*."
       de: "*Innerhalb einer Woche* ist Position 1. Danach kommt das Verb, dann das Subjekt."
 
 questions:
@@ -178,8 +175,8 @@ questions:
     options: [die, dem, der]
     answer: der
     explanation:
-      en: "*Stadt* is feminine: in the *Genitiv*, *die* becomes *der*."
-      fa: "*Stadt* اسم مؤنث است: در حالت *Genitiv*، *die* به *der* تبدیل می‌شود."
+      en: "*Stadt* goes with *die*, and in the [[genitiv]] *die* becomes *der*."
+      fa: "*Stadt* با *die* می‌آید و در [[genitiv]]، *die* می‌شود *der*."
       de: "*Stadt* ist feminin. Im Genitiv wird *die* zu *der*."
   - id: gap-2
     type: gap-fill
@@ -187,8 +184,8 @@ questions:
     options: [eine, einer, einem]
     answer: einer
     explanation:
-      en: "*Eine Woche* in the *Genitiv* is *einer Woche*."
-      fa: "*eine Woche* در حالت *Genitiv* می‌شود *einer Woche*."
+      en: "*Eine Woche* in the [[genitiv]] is *einer Woche*."
+      fa: "*eine Woche* در [[genitiv]] می‌شود *einer Woche*."
       de: "*Eine Woche* im Genitiv: *einer Woche*."
   - id: gap-3
     type: gap-fill
@@ -196,8 +193,8 @@ questions:
     options: [seit, der, von]
     answer: von
     explanation:
-      en: "Before a number without an article you say *innerhalb von* with the *Dativ*: *von drei Tagen*."
-      fa: "پیش از عدد بدون حرف تعریف *innerhalb von* با حالت *Dativ* می‌آید: *von drei Tagen*."
+      en: "Before a number without an [[artikel]] you say *innerhalb von*, with the [[dativ]]: *von drei Tagen*."
+      fa: "پیش از عددی که [[artikel]] ندارد، *innerhalb von* با [[dativ]] می‌آید: *von drei Tagen*."
       de: "Vor einer Zahl ohne Artikel sagt man *innerhalb von* mit Dativ: *von drei Tagen*."
   - id: gap-4
     type: gap-fill
@@ -205,8 +202,8 @@ questions:
     options: [innerhalb, außerhalb, außerdem]
     answer: außerhalb
     explanation:
-      en: "Not in the town but in a village: outside the town, *außerhalb der Stadt*."
-      fa: "در شهر نیستند بلکه در روستا: یعنی بیرون از شهر، *außerhalb der Stadt*."
+      en: "Not in the town but in a village, so outside the town: *außerhalb der Stadt*."
+      fa: "نه در شهر، بلکه در روستا؛ پس بیرون از شهر: *außerhalb der Stadt*."
       de: "Nicht in der Stadt, sondern in einem Dorf: *außerhalb der Stadt*."
   - id: gap-5
     type: gap-fill
@@ -214,8 +211,8 @@ questions:
     options: [Häuser, Hauses, Haus]
     answer: Hauses
     explanation:
-      en: "After *des* the neuter noun *Haus* gets *-es*: *des Hauses*."
-      fa: "پس از *des* اسم خنثی *Haus* پایانهٔ *-es* می‌گیرد: *des Hauses*."
+      en: "*Haus* goes with *das*, and after *des* it adds *-es*: *des Hauses*."
+      fa: "*Haus* با *das* می‌آید و بعد از *des* یک *-es* می‌گیرد: *des Hauses*."
       de: "Nach *des* bekommt das neutrale Nomen *Haus* ein *-es*: *des Hauses*."
   - id: choice-1
     type: multiple-choice
@@ -223,8 +220,8 @@ questions:
     options: [Innerhalb von zehn Tage., Außerhalb von zehn Tagen., Innerhalb von zehn Tagen.]
     answer: Innerhalb von zehn Tagen.
     explanation:
-      en: "A span with a deadline is *innerhalb*; *von* takes the *Dativ*, so the plural gets *-n*: *zehn Tagen*."
-      fa: "مدتی که مهلت دارد با *innerhalb* بیان می‌شود؛ *von* با حالت *Dativ* می‌آید و اسم جمع *-n* می‌گیرد: *zehn Tagen*."
+      en: "A deadline is *innerhalb*. *Von* takes the [[dativ]], and in the [[plural]] the noun adds *-n*: *zehn Tagen*."
+      fa: "مهلت را با *innerhalb* می‌گویند. *von* با [[dativ]] می‌آید و در [[plural]]، خود اسم هم *-n* می‌گیرد: *zehn Tagen*."
       de: "Eine Frist sagt man mit *innerhalb*. Nach *von* steht der Dativ, der Plural bekommt *-n*: *zehn Tagen*."
   - id: choice-2
     type: multiple-choice
@@ -232,8 +229,8 @@ questions:
     options: [innerhalb, außer, außerhalb]
     answer: außerhalb
     explanation:
-      en: "Not at the times when the practice is open: *außerhalb der Sprechzeiten*."
-      fa: "در زمانی که مطب باز نیست: *außerhalb der Sprechzeiten*."
+      en: "The practice is closed then, so these times are outside its hours: *außerhalb der Sprechzeiten*."
+      fa: "در آن زمان مطب بسته است، پس این زمان بیرون از ساعت کاری مطب است: *außerhalb der Sprechzeiten*."
       de: "Nicht in der Zeit, in der die Praxis offen ist: *außerhalb der Sprechzeiten*."
   - id: choice-3
     type: multiple-choice
@@ -244,96 +241,96 @@ questions:
       - Sie bekommen eine Woche lang jeden Tag Bescheid.
     answer: Sie bekommen spätestens in einer Woche Bescheid.
     explanation:
-      en: "*Innerhalb einer Woche*: at some point in the next week, at the latest at its end."
-      fa: "*innerhalb einer Woche* یعنی در لحظه‌ای از هفتهٔ آینده، حداکثر تا پایان آن."
+      en: "*Innerhalb einer Woche* means at some point in the next week, at the latest at its end."
+      fa: "*innerhalb einer Woche* یعنی ظرف یک هفته: یک روز در این هفته، حداکثر تا آخر آن."
       de: "*Innerhalb einer Woche* heißt: irgendwann in dieser Woche, spätestens an ihrem Ende."
   - id: true-1
     type: true-false
     prompt: Die Apotheke liegt außerhalb des Zentrums.
     answer: true
     explanation:
-      en: "*Das Zentrum* in the *Genitiv* is *des Zentrums*. The sentence is correct."
-      fa: "*das Zentrum* در حالت *Genitiv* می‌شود *des Zentrums*. جمله درست است."
+      en: "*Das Zentrum* in the [[genitiv]] is *des Zentrums*. The sentence is correct."
+      fa: "*das Zentrum* (مرکز شهر) در [[genitiv]] می‌شود *des Zentrums*. جمله درست است."
       de: "*Das Zentrum* im Genitiv: *des Zentrums*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Wir wohnen außerhalb von Hamburg.
     answer: true
     explanation:
-      en: "Before a name you say *außerhalb von*. The sentence is correct."
-      fa: "پیش از نام *außerhalb von* به کار می‌رود. جمله درست است."
+      en: "Before the name of a town you say *außerhalb von*. The sentence is correct."
+      fa: "پیش از نام یک شهر *außerhalb von* می‌آید. جمله درست است."
       de: "Vor einem Namen sagt man *außerhalb von*. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Die Mensa ist innerhalb die Universität.
     answer: false
     explanation:
-      en: "*Innerhalb* takes the *Genitiv*: *innerhalb der Universität*."
-      fa: "*innerhalb* با حالت *Genitiv* می‌آید: *innerhalb der Universität*."
+      en: "*Innerhalb* takes the [[genitiv]]: *innerhalb der Universität*."
+      fa: "*innerhalb* با [[genitiv]] می‌آید: *innerhalb der Universität*."
       de: "Nach *innerhalb* steht der Genitiv: *innerhalb der Universität*."
   - id: true-4
     type: true-false
     prompt: Das Geld kommt innerhalb von zwei Tagen auf Ihr Konto.
     answer: true
     explanation:
-      en: "Before a number without an article: *innerhalb von* with the *Dativ* *zwei Tagen*. The sentence is correct."
-      fa: "پیش از عدد بدون حرف تعریف: *innerhalb von* با حالت *Dativ* (*zwei Tagen*). جمله درست است."
+      en: "Before a number without an [[artikel]] it is *innerhalb von*, with the [[dativ]]: *zwei Tagen*. The sentence is correct."
+      fa: "پیش از عددی که [[artikel]] ندارد، *innerhalb von* با [[dativ]] می‌آید: *zwei Tagen*. جمله درست است."
       de: "Vor einer Zahl ohne Artikel: *innerhalb von* mit Dativ (*zwei Tagen*). Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Bitte antworten Sie innerhalb ___ (ein) Monats.
     answers: [eines]
     explanation:
-      en: "*Ein Monat* in the *Genitiv* is *eines Monats*."
-      fa: "*ein Monat* در حالت *Genitiv* می‌شود *eines Monats*."
+      en: "*Ein Monat* in the [[genitiv]] is *eines Monats*."
+      fa: "*ein Monat* در [[genitiv]] می‌شود *eines Monats*."
       de: "*Ein Monat* im Genitiv: *eines Monats*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Außerhalb ___ (die) Saison ist das Hotel viel billiger.
     answers: [der]
     explanation:
-      en: "*Die* becomes *der* in the *Genitiv*: *außerhalb der Saison*."
-      fa: "*die* در حالت *Genitiv* می‌شود *der*: *außerhalb der Saison*."
+      en: "In the [[genitiv]], *die* becomes *der*: *außerhalb der Saison*."
+      fa: "در [[genitiv]]، *die* می‌شود *der*: *außerhalb der Saison*."
       de: "*Die* wird im Genitiv zu *der*: *außerhalb der Saison*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Der Bauernhof liegt etwas außerhalb des ___ (Ort).
     answers: [Ortes, Orts]
     explanation:
-      en: "After *des* the masculine noun gets *-es* or *-s*: *des Ortes*."
-      fa: "پس از *des* اسم مذکر *-es* یا *-s* می‌گیرد: *des Ortes*."
+      en: "*Ort* goes with *der*, so after *des* it adds *-es* or *-s*: *des Ortes*."
+      fa: "*Ort* (محل) با *der* می‌آید، پس بعد از *des* یک *-es* یا *-s* می‌گیرد: *des Ortes*."
       de: "Nach *des* bekommt das maskuline Nomen *-es* oder *-s*: *des Ortes*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Das Paket kommt ___ (innerhalb / zwei Tage).
     answers: [innerhalb von zwei Tagen, innerhalb zweier Tage, innerhalb zwei Tagen]
     explanation:
-      en: "Before a number without an article: *innerhalb von* with the *Dativ*, so the plural gets *-n*: *innerhalb von zwei Tagen*."
-      fa: "پیش از عدد بدون حرف تعریف: *innerhalb von* با حالت *Dativ*، پس اسم جمع *-n* می‌گیرد: *innerhalb von zwei Tagen*."
+      en: "Before a number without an [[artikel]] it is *innerhalb von*, with the [[dativ]]. In the [[plural]] the noun adds *-n*: *innerhalb von zwei Tagen*."
+      fa: "پیش از عددی که [[artikel]] ندارد، *innerhalb von* با [[dativ]] می‌آید. در [[plural]]، خود اسم هم *-n* می‌گیرد: *innerhalb von zwei Tagen*."
       de: "Vor einer Zahl ohne Artikel: *innerhalb von* mit Dativ, der Plural bekommt *-n*: *innerhalb von zwei Tagen*."
   - id: typed-1
     type: typed-answer
     prompt: "außerhalb + die Stadt"
     answers: [außerhalb der Stadt]
     explanation:
-      en: "*Außerhalb* takes the *Genitiv*: *die Stadt* becomes *der Stadt*."
-      fa: "*außerhalb* با حالت *Genitiv* می‌آید: *die Stadt* به *der Stadt* تبدیل می‌شود."
+      en: "*Außerhalb* takes the [[genitiv]]: *die Stadt* becomes *der Stadt*."
+      fa: "*außerhalb* با [[genitiv]] می‌آید: *die Stadt* می‌شود *der Stadt*."
       de: "Nach *außerhalb* steht der Genitiv: *die Stadt* wird zu *der Stadt*."
   - id: error-1
     type: find-error
     prompt: Die Antwort kommt innerhalb eine Woche.
     answer: eine
     explanation:
-      en: "*Innerhalb* takes the *Genitiv*: *innerhalb einer Woche*."
-      fa: "*innerhalb* با حالت *Genitiv* می‌آید: *innerhalb einer Woche*."
+      en: "*Innerhalb* takes the [[genitiv]]: *innerhalb einer Woche*."
+      fa: "*innerhalb* با [[genitiv]] می‌آید: *innerhalb einer Woche*."
       de: "Nach *innerhalb* steht der Genitiv: *innerhalb einer Woche*."
   - id: error-2
     type: find-error
     prompt: Der Campingplatz liegt außerhalb das Dorfes.
     answer: das
     explanation:
-      en: "In the *Genitiv*, *das* becomes *des*: *außerhalb des Dorfes*."
-      fa: "در حالت *Genitiv*، *das* به *des* تبدیل می‌شود: *außerhalb des Dorfes*."
+      en: "In the [[genitiv]], *das* becomes *des*: *außerhalb des Dorfes*."
+      fa: "در [[genitiv]]، *das* می‌شود *des*: *außerhalb des Dorfes*."
       de: "Im Genitiv wird *das* zu *des*: *außerhalb des Dorfes*."
   - id: match-1
     type: matching
@@ -342,8 +339,8 @@ questions:
       - [außerhalb der Stadt, nicht in der Stadt]
       - [innerhalb einer Woche, spätestens nach sieben Tagen]
     explanation:
-      en: "*Innerhalb* is inside a place or a time span, *außerhalb* outside it."
-      fa: "*innerhalb* یعنی درون یک مکان یا یک بازهٔ زمانی و *außerhalb* یعنی بیرون از آن."
+      en: "*Innerhalb* is inside a place or a span of time, *außerhalb* outside it."
+      fa: "*innerhalb* یعنی داخل یک جا یا یک مدت زمان، و *außerhalb* یعنی بیرون از آن."
       de: "*Innerhalb* heißt: in einem Ort oder in einer Zeit. *Außerhalb* heißt: nicht darin."
 
 review:
