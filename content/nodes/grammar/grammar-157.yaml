@@ -19,8 +19,12 @@ explanations:
     points:
       - |
         A [[nebensatz]] starts with a word such as *weil* (because), *dass* (that) or *wenn* (if, when), and a comma comes before it. The [[subjekt]] usually comes right after that word, and the verb comes last: *…, weil ich heute krank bin.*
-      - |
-        If the verb has two parts, the [[konjugiertes-verb]] comes last, after the [[infinitiv]] or the [[partizip-2]]: *…, weil ich arbeiten muss.* and *…, weil ich den Bus verpasst habe.*
+      - text: "If the verb has two parts, the [[konjugiertes-verb]] comes last:"
+        lines:
+          - label: "After the [[infinitiv]]"
+            text: "*…, weil ich arbeiten muss.*"
+          - label: "After the [[partizip-2]]"
+            text: "*…, weil ich den Bus verpasst habe.*"
       - |
         A [[trennbares-verb]] does not split: it is one word at the end, *…, weil der Zug gleich abfährt.* A [[reflexivpronomen]] does not go to the end; it stays next to the subject: *…, weil ich mich nicht wohlfühle.*
       - |
@@ -31,8 +35,12 @@ explanations:
     points:
       - |
         [[nebensatz]] با کلمه‌ای مثل *weil* (چون)، *dass* (که) یا *wenn* (اگر، وقتی) شروع می‌شود و قبل از آن ویرگول می‌آید. [[subjekt]] معمولاً بلافاصله بعد از این کلمه می‌آید و فعل آخر از همه: *…, weil ich heute krank bin.*
-      - |
-        اگر فعل دو بخش داشته باشد، [[konjugiertes-verb]] آخر از همه می‌آید، یعنی بعد از [[infinitiv]] یا بعد از [[partizip-2]]. مثال: *…, weil ich arbeiten muss.* و *…, weil ich den Bus verpasst habe.*
+      - text: "اگر فعل دو بخش داشته باشد، [[konjugiertes-verb]] آخر از همه می‌آید:"
+        lines:
+          - label: "بعد از [[infinitiv]]"
+            text: "*…, weil ich arbeiten muss.*"
+          - label: "بعد از [[partizip-2]]"
+            text: "*…, weil ich den Bus verpasst habe.*"
       - |
         [[trennbares-verb]] در [[nebensatz]] جدا نمی‌شود و یک‌جا آخر جمله می‌آید: *…, weil der Zug gleich abfährt.* ولی [[reflexivpronomen]] به آخر نمی‌رود و کنار فاعل می‌ماند: *…, weil ich mich nicht wohlfühle.*
       - |
