@@ -90,13 +90,15 @@
     fa: جمع
   explanation:
     en: >-
-      The form of a noun for more than one person or thing: *ein Buch*, *zwei
-      Bücher* (one book, two books). English mostly adds -s; German has
-      several plural forms, so learn each noun with its plural.
+      The form of a noun for more than one: *das Kind*, *die Kinder* (the
+      child, the children). In the plural every noun goes with *die*. English
+      mostly adds "-s", but German has several plural forms, so learn the
+      plural with each noun.
     fa: >-
-      شکل اسم برای بیشتر از یک آدم یا یک چیز: *ein Buch*، *zwei Bücher* (یک
-      کتاب، دو کتاب). در فارسی جمع بیشتر با «ها» ساخته می‌شود، ولی در زبان
-      آلمانی چند شکل مختلف دارد. برای همین هر اسم را با شکل جمعش یاد بگیرید.
+      شکل اسم برای بیش از یکی: *das Kind*، *die Kinder* (بچه، بچه‌ها). در جمع
+      همهٔ اسم‌ها با *die* می‌آیند. در فارسی معمولاً «ها» به اسم اضافه می‌شود،
+      ولی در زبان آلمانی جمع شکل‌های مختلفی دارد و باید آن را با هر اسم یاد
+      گرفت.
 
 # --- The cases ---------------------------------------------------------------
 
@@ -359,6 +361,57 @@
       که با *dass* (که) یا *weil* (چون) شروع شود، فعل یک‌جا در آخر جمله
       می‌ماند: *…, dass ich dich anrufe.*
 
+- id: stamm
+  name:
+    en: stem
+    fa: "*Stamm*"
+  equivalent:
+    fa: بن فعل
+  explanation:
+    en: >-
+      The part of a verb that the endings are added to. To find it, take
+      *-en* off the dictionary form: *wohnen* (to live) gives *wohn-*, and
+      *ich wohne* (I live) is *wohn-* with *-e*. In English, "work" in
+      "works" is a stem too.
+    fa: >-
+      بخشی از فعل که *Endung* (شناسه) به آن اضافه می‌شود. برای پیدا کردنش،
+      *-en* را از آخر شکل دیکشنری فعل بردارید: *wohnen* (زندگی کردن) می‌شود
+      *wohn-*. در فارسی هم «خوان» در «می‌خوانم» و «می‌خوانی» بن فعل است.
+
+- id: endung
+  name:
+    en: ending
+    fa: "*Endung*"
+  equivalent:
+    fa: شناسه
+  explanation:
+    en: >-
+      The end of a verb that changes to fit the subject: *-e* in *ich wohne*
+      (I live), *-st* in *du wohnst* (you live). English has only one such
+      ending, the -s in "he lives"; German has one for every subject.
+    fa: >-
+      آخر فعل، که با فاعل عوض می‌شود: *-e* در *ich wohne* (زندگی می‌کنم) و
+      *-st* در *du wohnst* (زندگی می‌کنی). در فارسی هم همین‌طور است: «ـم» در
+      «می‌روم» و «ـی» در «می‌روی».
+
+- id: regelmaessig
+  name:
+    en: regular
+    fa: "*regelmäßig*"
+  equivalent:
+    fa: باقاعده
+  explanation:
+    en: >-
+      A verb that follows the usual rule in all its forms. In the present
+      its stem stays the same and only the ending changes: *ich wohne*, *du
+      wohnst* (I live, you live). Its past forms follow one rule too:
+      *machen*, *machte*, *gemacht* (make, made, made).
+    fa: >-
+      فعلی که همهٔ شکل‌هایش از قاعدهٔ معمول پیروی می‌کند. در زمان حال،
+      *Stamm* (بن فعل) آن ثابت می‌ماند و فقط *Endung* (شناسه) عوض می‌شود:
+      *ich wohne*، *du wohnst* (زندگی می‌کنم، زندگی می‌کنی). شکل‌های گذشته‌اش
+      هم با یک قاعده ساخته می‌شوند: *machen*، *machte*، *gemacht* (درست کردن).
+
 - id: unregelmaessig
   name:
     en: irregular
@@ -367,13 +420,17 @@
     fa: بی‌قاعده
   explanation:
     en: >-
-      A verb whose past forms follow no rule and must be learnt: *gehen*,
-      *ging*, *gegangen* (go, went, gone). A regular verb builds them by one
-      fixed rule: *machen*, *machte*, *gemacht* (make, made, made).
+      A verb that does not follow the usual rule, so its forms must be
+      learnt. Some change already in the present: *sein* (to be) gives *ich
+      bin*, *du bist*, and *sprechen* (to speak) gives *du sprichst*. Their
+      past forms must be learnt too: *gehen*, *ging*, *gegangen* (go, went,
+      gone).
     fa: >-
-      فعلی که شکل‌های گذشته‌اش از قاعده پیروی نمی‌کند و باید آن‌ها را حفظ کرد:
-      *gehen*، *ging*، *gegangen* (رفتن). فعل باقاعده شکل‌هایش را با یک قاعدهٔ
-      ثابت می‌سازد: *machen*، *machte*، *gemacht* (درست کردن).
+      فعلی که از قاعدهٔ معمول پیروی نمی‌کند و شکل‌هایش را باید حفظ کرد.
+      بعضی از این فعل‌ها در زمان حال هم شکل خاص خودشان را دارند: *sein*
+      (بودن) می‌شود *ich bin* و *du bist*، و *sprechen* (حرف زدن) می‌شود *du
+      sprichst*. شکل‌های گذشته‌شان را هم باید حفظ کرد: *gehen*، *ging*،
+      *gegangen* (رفتن).
 
 # --- What a verb needs --------------------------------------------------------
 
@@ -445,6 +502,24 @@
       «روی»، ولی *warten auf* یعنی «منتظر کسی یا چیزی بودن».
 
 # --- Other kinds of words -----------------------------------------------------
+
+- id: artikel
+  name:
+    en: article
+    fa: "*Artikel*"
+  equivalent:
+    fa: حرف تعریف
+  explanation:
+    en: >-
+      The short word before a noun: *der*, *die* or *das* (the), or *ein* or
+      *eine* (a). Each German noun goes with its own *der*, *die* or *das*, so
+      learn it with the noun: *der Tisch* (the table). English has one word
+      for "the"; German has three.
+    fa: >-
+      کلمهٔ کوتاهی پیش از اسم: *der*، *die* و *das*، یا *ein* و *eine* (یک).
+      هر اسم در زبان آلمانی با یکی از *der*، *die* یا *das* می‌آید و باید آن
+      را همراه اسم یاد گرفت: *der Tisch* (میز). فارسی چنین کلمه‌ای ندارد و
+      فقط «یک» در «یک میز» شبیه *ein* است.
 
 - id: praeposition
   name:
