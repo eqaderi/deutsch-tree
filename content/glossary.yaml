@@ -570,6 +570,40 @@
       می‌شود، ولی حرف صدادارش مثل فعل بی‌قاعده عوض می‌شود: *bringen*،
       *gebracht* (آوردن، آورده). تعداد این فعل‌ها کم است و باید حفظشان کرد.
 
+- id: aktiv
+  name:
+    en: active
+    fa: "*Aktiv*"
+  equivalent:
+    fa: معلوم
+  explanation:
+    en: >-
+      A sentence in which the subject does the action: *Mein Vater kocht das
+      Essen.* (My father cooks the food). Most sentences are active. In the
+      passive it is the other way round: the action is done to the subject.
+    fa: >-
+      جمله‌ای که در آن فاعل کار را انجام می‌دهد: *Mein Vater kocht das
+      Essen.* (پدرم غذا را می‌پزد). بیشتر جمله‌ها این‌طورند. در *Passiv*
+      (مجهول) برعکس است و کار روی فاعل انجام می‌شود.
+
+- id: passiv
+  name:
+    en: passive
+    fa: "*Passiv*"
+  equivalent:
+    fa: مجهول
+  explanation:
+    en: >-
+      A sentence that says what is done, not who does it: *Das Auto wird
+      repariert.* (The car is being repaired). The thing the action is done
+      to is the subject. English builds it with "be", German with *werden*
+      (to become).
+    fa: >-
+      جمله‌ای که می‌گوید چه کاری انجام می‌شود، نه این‌که چه کسی آن را انجام
+      می‌دهد: *Das Auto wird repariert.* (ماشین تعمیر می‌شود). چیزی که کار
+      روی آن انجام می‌شود فاعل جمله است. این جمله مثل فارسی با «شدن» ساخته
+      می‌شود: *wird* همان «می‌شود» است.
+
 # --- What a verb needs --------------------------------------------------------
 
 - id: ergaenzung
@@ -955,6 +989,22 @@
       *Adjektiv* می‌آید و هیچ‌وقت عوض نمی‌شود: *ein sehr großes Haus* (یک
       خانهٔ خیلی بزرگ). در فارسی «خیلی» و «کمی» همین کار را می‌کنند.
 
+- id: modalpartikel
+  name:
+    en: modal particle
+    fa: "*Modalpartikel*"
+  explanation:
+    en: >-
+      A short, unstressed word such as *doch*, *mal* or *denn* that changes
+      the tone of a sentence, not its facts: *Warte mal!* (wait a moment). It
+      never stands first in the sentence. English "just" in "just a moment"
+      works in a similar way.
+    fa: >-
+      کلمه‌ای کوتاه و بدون تأکید، مثل *doch*، *mal* یا *denn*، که لحن جمله
+      را عوض می‌کند، نه خبر آن را: *Warte mal!* (یک لحظه صبر کن). این کلمه
+      هیچ‌وقت اول جمله نمی‌آید. در فارسی هم «که» در «من که گفته بودم» همین
+      کار را می‌کند.
+
 - id: maskulin
   name:
     en: masculine
@@ -1151,6 +1201,24 @@
       Haustür* (در خانه)، از *das Haus* (خانه) و *die Tür* (در). در فارسی هم
       «کتاب‌خانه» از «کتاب» و «خانه» ساخته شده است.
 
+- id: diminutiv
+  name:
+    en: diminutive
+    fa: "*Diminutiv*"
+  equivalent:
+    fa: اسم مصغّر
+  explanation:
+    en: >-
+      A noun for a small or dear version of a thing, made with *-chen* or
+      *-lein*: *das Häuschen* (the little house), from *das Haus* (the
+      house). It always goes with *das*. English does something similar with
+      "-let" in "booklet".
+    fa: >-
+      اسمی برای شکل کوچک یا دوست‌داشتنی یک چیز، که با *-chen* یا *-lein*
+      ساخته می‌شود: *das Häuschen* (خانهٔ کوچک)، از *das Haus* (خانه). این
+      اسم همیشه با *das* می‌آید. در فارسی هم «ـچه» در «کتابچه» همین کار را
+      می‌کند.
+
 # --- Sentences ----------------------------------------------------------------
 
 - id: aussagesatz
@@ -1262,6 +1330,44 @@
       سؤالی که داخل یک جملهٔ دیگر آمده است: *Ich weiß nicht, wo er wohnt.*
       (نمی‌دانم کجا زندگی می‌کند). با کلمه‌ای مثل *wo* (کجا) یا با *ob* (آیا)
       شروع می‌شود. فعلش به آخر می‌رود: *wo er wohnt*، نه *wo wohnt er*.
+
+- id: relativsatz
+  name:
+    en: relative clause
+    fa: "*Relativsatz*"
+  equivalent:
+    fa: جملهٔ موصولی
+  explanation:
+    en: >-
+      A clause that says more about a noun and comes right after it: *die
+      Frau, die dort steht* (the woman who is standing there). It is like an
+      English clause with "who", "which" or "that". Its conjugated verb goes
+      to the very end, unlike in English.
+    fa: >-
+      جمله‌ای که دربارهٔ یک اسم توضیح می‌دهد و بلافاصله بعد از آن می‌آید:
+      *die Frau, die dort steht* (خانمی که آن‌جا ایستاده). در فارسی چنین
+      جمله‌ای با «که» شروع می‌شود. فعلی که با فاعل جور شده به آخر این جمله
+      می‌رود، همان‌طور که در فارسی فعل آخر جمله است.
+
+- id: relativpronomen
+  name:
+    en: relative pronoun
+    fa: "*Relativpronomen*"
+  equivalent:
+    fa: ضمیر موصولی
+  explanation:
+    en: >-
+      The word that starts a relative clause and stands for the noun before
+      it, like English "who" or "which": in *der Mann, der dort steht* (the
+      man who is standing there), the *der* after the comma stands for *der
+      Mann*. It looks like *der*, *die* or *das*, and it changes with the
+      noun.
+    fa: >-
+      کلمه‌ای که *Relativsatz* (جملهٔ موصولی) را شروع می‌کند و جای اسم پیش
+      از آن را می‌گیرد: در *der Mann, der dort steht* (مردی که آن‌جا
+      ایستاده)، *der* بعد از ویرگول جای *der Mann* را گرفته است. کارش مثل
+      «که» در فارسی است، ولی «که» همیشه یکی است و این کلمه با اسم عوض
+      می‌شود: *der*، *die* یا *das*.
 
 - id: position-2
   name:
