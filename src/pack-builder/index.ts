@@ -26,7 +26,6 @@ import {
 import { itemsByPart, readAnswerKey } from './answer-key.ts'
 import { bookZipFile, writeBookZip } from './book-zip.ts'
 import { checkOutline, type ExamOutline, type ExamPages, outlineOf, pagesOfLayout, pagesOfOutline } from './exam-pdf.ts'
-import { writePackList } from './pack-list.ts'
 import { pdfPageCount, readPdfText, splitPdf } from './pdf.ts'
 import { type BookProfileOverrides, resolveProfile } from './profile.ts'
 import { type MatchedRecording, matchRecordings } from './recordings.ts'
@@ -50,7 +49,7 @@ export interface PackBuildOptions {
   replace?: boolean
   /**
    * Write the book as one zip, `<outDir>/<id>.zip` (book-zip.ts), instead of a
-   * pack folder `<outDir>/<id>/` listed in the folder's packs.json.
+   * pack folder `<outDir>/<id>/`.
    */
   zip?: boolean
 }
@@ -313,7 +312,6 @@ export async function buildPack(options: PackBuildOptions): Promise<PackBuildRes
     } else {
       if (options.replace) await rm(packDir, { recursive: true, force: true })
       await rename(building, packDir)
-      await writePackList(options.outDir)
     }
   } catch (error) {
     problem('output', `The pack could not be written: ${(error as Error).message}`)

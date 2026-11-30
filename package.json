@@ -22,7 +22,6 @@
     "audio:generate": "node src/audio/cli.ts",
     "pack:build": "node src/pack-builder/cli.ts",
     "icons": "node src/app-install/icons-cli.ts",
-    "share": "vite build && node src/start-files/cli.ts",
     "vocabulary:scope": "node src/vocabulary-scope/cli.ts",
     "vocabulary:approval": "node src/vocabulary-scope/approval-cli.ts",
     "test:unit": "vitest run",

@@ -35,7 +35,7 @@ The tree covers grammar (212 topics), vocabulary (the roughly 2,400 words in sco
 
 Readiness is measured by mock exams, not by ticked topics. Reading and listening are scored automatically. Writing and speaking are scored by pasting a ready-made prompt into an AI assistant and typing the score back in. I count as ready when I reach 90% in every module on two official mock exams that I have kept unseen until the end.
 
-The site is public and free to visit, and works on phones. Progress is saved in the browser, with no account. Practice exams from a book I own can be added as a private pack that stays on my computer and can be shared as a folder with another learner in my household.
+The site is public and free to visit, and works on phones. Progress is saved in the browser, with no account. Practice exams from a book I own can be added as a private pack that stays on my computer. *(Replaced by spec #193: a pack is one zip, added in the app and kept in the browser of each laptop it is added on.)*
 
 ## User Stories
 
@@ -134,13 +134,13 @@ The site is public and free to visit, and works on phones. Progress is saved in 
 ### Private exam packs
 
 66. As a learner who owns a book of practice exams, I want to add it as a private pack, so that I can take those exams inside the app with scoring.
-67. As a learner, I want the app to find a pack automatically in a fixed place, so that I do not have to configure anything.
+67. As a learner, I want the app to find a pack automatically in a fixed place, so that I do not have to configure anything. *(Replaced by spec #193: the learner adds the book's zip on "Your exam books".)*
 68. As a learner, I want to see the book's original pages next to an answer sheet and an audio player, so that I work from the real material.
 69. As a learner, I want reading and listening in a pack scored automatically from the book's answer key, so that I do not have to mark my own work.
 70. As a learner, I want a one-time setup command that builds the pack from my PDF and audio files, so that I do not have to sort pages and recordings by hand.
-71. As a learner, I want to share the finished pack as a folder with another learner in my household, so that they can use it on their computer with no setup.
-72. As a learner, I want a start file I can double-click on Mac or Windows, so that I can run the app locally without technical steps.
-73. As a learner, I want to open the locally running app from a phone or tablet on my home Wi-Fi, so that I can use the pack away from the computer.
+71. As a learner, I want to share the finished pack as a folder with another learner in my household, so that they can use it on their computer with no setup. *(Replaced by spec #193: the same zip is added on each laptop.)*
+72. As a learner, I want a start file I can double-click on Mac or Windows, so that I can run the app locally without technical steps. *(Replaced by spec #193: the published site is installed as an app; there are no start files.)*
+73. As a learner, I want to open the locally running app from a phone or tablet on my home Wi-Fi, so that I can use the pack away from the computer. *(Replaced by spec #193: books live on the laptop only.)*
 74. As a learner, I want the app to explain where to put a pack when none is found, so that I know what to do.
 75. As a book owner, I want private pack material never to be uploaded or published, so that I respect the publisher's copyright.
 
@@ -174,7 +174,7 @@ The site is public and free to visit, and works on phones. Progress is saved in 
 - A static website with no backend, no accounts and no analytics. It is hosted on GitHub Pages from a public repository, and the same built site can run from a local computer.
 - TypeScript throughout. A single-page app built with Vite and React. pnpm as the package manager.
 - Content is compiled at build time into data the app loads; the app never parses raw content files in the browser.
-- Online only in this version. No offline mode.
+- Online only in this version. No offline mode. *(Replaced by spec #193: the app works offline.)*
 - Commits use GitHub's private "noreply" address, because the repository is public.
 
 ### Modules
@@ -242,9 +242,9 @@ The site is public and free to visit, and works on phones. Progress is saved in 
 - A pack contains: a description of the pack (name, number of exams, which pages and recordings belong to which exam part), the answer key, the book's pages split by exam, and the recordings.
 - The pack builder takes the learner's exam book PDF, answer-key PDF and audio folder. It finds exam and part boundaries from the PDF's text layer, reads the answer key in question order (which also repairs numbering misprints), and matches recordings by file name.
 - The pack builder copies and rearranges the learner's own files. It does not retype, translate or publish any of the book's content.
-- The pack loader checks for packs when the app runs locally. On the public site it finds none and shows the explanation of where to put one.
+- The pack loader checks for packs when the app runs locally. On the public site it finds none and shows the explanation of where to put one. *(Replaced by spec #193: the pack loader reads the books added in the browser, on the public site too.)*
 - The private exam view shows original pages beside an answer sheet and an audio player, and scores Lesen and Hören from the answer key.
-- Start files for Mac and Windows launch a local web server and open the app. They rely only on software that ships with the operating system. The server is reachable from other devices on the same network.
+- Start files for Mac and Windows launch a local web server and open the app. They rely only on software that ships with the operating system. The server is reachable from other devices on the same network. *(Replaced by spec #193: removed; the app is installed from the published site.)*
 - The first supported pack is the learner's copy of a 15-exam practice book with 60 recordings.
 
 ### Build order
@@ -275,7 +275,7 @@ Content quality (whether an explanation is correct and clear, whether a question
 - B2 and higher content. The content model allows it; none is written.
 - Other exam formats (telc, DTZ, ÖSD-specific tasks).
 - Accounts, profiles, cloud sync, and more than one learner per device.
-- Offline use and installing the app on a phone.
+- Offline use and installing the app on a phone. *(Replaced by spec #193: both are now in scope.)*
 - Streaks, points, reminders and any other habit mechanics.
 - A built-in spaced-repetition system. Anki export covers this.
 - Calling an AI service from the app, and automatic grading of writing or speaking.
@@ -290,7 +290,7 @@ Content quality (whether an explanation is correct and clear, whether a question
 - **Lists still to be drawn up for approval.** The vocabulary theme nodes (about 100) and the phrase nodes have not been enumerated. They should be listed and shown to the learner in the same way as the grammar list, before content is written.
 - **Voice.** The voice is undecided. The learner chooses from samples of two or three candidates in the first build stage. A free local voice and paid cloud voices are both candidates.
 - **Audio size.** Audio for all examples, about 2,400 words and five mock exams is large. The first stage should measure the size per sentence and confirm that the total fits GitHub Pages' limits, or decide on separate hosting for audio.
-- **Start files.** Running a local server with nothing installed is unverified, especially on Windows. It must be tested on a clean machine. If it cannot be made reliable, the fallback is a build that opens directly from the file system.
+- **Start files.** Running a local server with nothing installed is unverified, especially on Windows. It must be tested on a clean machine. If it cannot be made reliable, the fallback is a build that opens directly from the file system. *(Replaced by spec #193: there are no start files.)*
 - **Recorded scores are trusted.** Writing, speaking and official mock exam scores are typed in by the learner. The app does not verify them.
 - **Browser storage can be cleared.** Progress lives only in the browser, so the app should encourage a progress export after milestones.
 - **Scale.** Roughly 330 nodes, each in three languages with a reviewed pool, plus five mock exams. This is why the build order stops for approval after the samples.

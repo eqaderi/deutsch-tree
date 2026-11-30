@@ -1,6 +1,5 @@
 import { readFile } from 'node:fs/promises'
-import type { Page } from '@playwright/test'
-import { KEY, markSheet } from './exam-book.ts'
+import { addBook, KEY, markSheet, openModule } from './exam-book.ts'
 import { FIXTURE_BOOK_ZIP } from './fixture-book-zip.ts'
 import { expect, test } from './test.ts'
 
@@ -10,23 +9,6 @@ import { expect, test } from './test.ts'
  * (tests/browser/fixture-book-zip.ts). Each test starts with a browser that
  * holds no book.
  */
-
-/** Presses "Add a book" and chooses the zip in the file picker, as a learner does. */
-async function addBook(page: Page, zip: string = FIXTURE_BOOK_ZIP) {
-  const chooser = page.waitForEvent('filechooser')
-  await page.getByRole('button', { name: 'Add a book' }).click()
-  await (await chooser).setFiles(zip)
-}
-
-/** Opens a module of exam 1 of the added fixture book from "Your exam books". */
-async function openModule(page: Page, module: 'Lesen' | 'Hören') {
-  await page
-    .getByRole('region', { name: 'Fixture book' })
-    .getByRole('listitem')
-    .filter({ hasText: 'Exam 1' })
-    .getByRole('link', { name: module })
-    .click()
-}
 
 const HOW_TO = [
   'A book comes as one zip file, for example on your flash disk.',

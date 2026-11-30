@@ -36,7 +36,7 @@ export function PackExamPage() {
   )
 }
 
-/** A book with its description, and where its files are. */
+/** A book with its description. */
 type Book = Extract<FoundPack, { description: PackDescription }>
 
 interface ModuleViewProps {

@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { addBook, type BookProblem } from '../book-store/index.ts'
 import type { PackDescription } from '../content-model/pack.ts'
 import { useLanguage } from '../language/index.tsx'
-import { findPacks, findPhoneAddress, packsChanged } from '../pack-loader/index.ts'
+import { findPacks, packsChanged } from '../pack-loader/index.ts'
 import { German } from './German.tsx'
 import { BackToTree } from './NotFound.tsx'
 import { PageTitle } from './PageTitle.tsx'
@@ -14,17 +14,14 @@ export function packModuleAddress(packId: string, exam: number, module: string):
 }
 
 /**
- * The learner's own exam books: the books added in this browser (and the
- * packs found in the private folder), each exam with its modules. Above
- * them, the page says how a book is added, and adds one from a zip; with
- * no book, that is all it says. When a start file runs the app, the page
- * also gives the address a phone on the same Wi-Fi opens.
+ * The learner's own exam books: the books added in this browser, each exam
+ * with its modules. Above them, the page says how a book is added, and adds
+ * one from a zip; with no book, that is all it says.
  */
 export function PacksPage() {
   const { strings } = useLanguage()
   const [, setRead] = useState(0)
   const packs = use(findPacks())
-  const phone = use(findPhoneAddress())
 
   function bookAdded() {
     packsChanged()
@@ -51,26 +48,7 @@ export function PacksPage() {
           </section>
         ),
       )}
-      {phone && <PhoneAddress address={phone} />}
     </main>
-  )
-}
-
-/** The address of the app on the home network, for a phone or tablet. */
-function PhoneAddress({ address }: { address: string }) {
-  const { strings } = useLanguage()
-  const id = useId()
-  return (
-    <section className="panel message" aria-labelledby={id}>
-      <h2 id={id} className="cap">
-        {strings.phoneTitle}
-      </h2>
-      <p>{strings.phoneIntro}</p>
-      <p className="phone-address">
-        <bdi dir="ltr">{address}</bdi>
-      </p>
-      <p className="secondary">{strings.phoneProgress}</p>
-    </section>
   )
 }
 

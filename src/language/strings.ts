@@ -404,7 +404,7 @@ export const en = {
   candidatePagesOnly: (first: number, last: number) =>
     `Use pages ${first} to ${last} only. The pages after them hold the answers, the texts of the recordings and sample answers.`,
 
-  // Private packs: practice exams from a book the learner owns, found in the private folder.
+  // Exam books: practice exams from a book the learner owns, added as a zip and kept in this browser.
   packsLink: 'Your exam books',
   packsTitle: 'Your exam books',
   packsIntro: 'Practice exams from a book you own, with its pages, its recordings and its answer key.',
@@ -417,13 +417,7 @@ export const en = {
   addingBookProgress: (percent: number) => `Adding the book… ${percent}%`,
   bookAdded: (name: string) => `“${name}” is added.`,
   bookNotAdded: 'This file could not be added as a book. Nothing was stored.',
-  phoneTitle: 'On a phone or tablet',
-  phoneIntro:
-    'Connect it to the same Wi-Fi as this computer, and open this address in its browser. The app must keep running here.',
-  phoneProgress:
-    'The phone keeps its own progress. To move progress from one device to the other, use “Back up progress”.',
-  packUnreadable: (folder: string) =>
-    `The pack in the folder “${folder}” cannot be read. Build it again with pnpm pack:build.`,
+  packUnreadable: (book: string) => `The book “${book}” in this browser cannot be read. Add its zip again.`,
   examCount: (count: number) => (count === 1 ? '1 exam' : `${count} exams`),
   packExam: (number: number) => `Exam ${number}`,
   moduleNotScored:
@@ -432,7 +426,7 @@ export const en = {
   packPart: (number: number) => `Part ${number}`,
   bookPagesHeading: 'Pages of the book',
   bookPage: (page: number) => `Page ${page} of the book`,
-  bookPagesFailed: 'The pages could not be shown. The pack may be damaged; build it again with pnpm pack:build.',
+  bookPagesFailed: 'The pages could not be shown. The book may be damaged; add its zip again.',
   recording: 'Recording',
   recordingOf: (place: number, count: number) => `Recording ${place} of ${count}`,
   answerSheet: 'Answer sheet',
@@ -446,7 +440,7 @@ export const en = {
   partRight: (correct: number, total: number) => `${correct} of ${total}`,
   moduleScoreLater: 'The score of the module out of 100 appears once every part is checked.',
   answerKeyUnreadable:
-    'The answer key of this pack cannot be read, so it cannot score this part. Build the pack again with pnpm pack:build.',
+    'The answer key of this book cannot be read, so it cannot score this part. Add the book’s zip again.',
 
   // The two reference pages, and the links to them on every page.
   reference: 'Look up',
