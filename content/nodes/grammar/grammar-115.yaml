@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-108, grammar-111]
 title:
   en: "Declined comparative and superlative"
-  fa: "صفت تفضیلی و عالی با پایانه"
+  fa: "*Komparativ* (صفت تفضیلی) و *Superlativ* (صفت عالی) پیش از اسم"
   de: "Komparativ und Superlativ mit Endung"
 
 explanations:
@@ -105,9 +105,9 @@ diagrams:
 # after "der". The endings are the ones of grammar-107 and grammar-108.
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Akkusativ*", fa: "حالت *Akkusativ*", de: Akkusativ }
-    - { en: "*Dativ*", fa: "حالت *Dativ*", de: Dativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Akkusativ*", fa: "*Akkusativ*", de: Akkusativ }
+    - { en: "*Dativ*", fa: "*Dativ*", de: Dativ }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [ein größerer Tisch, einen größeren Tisch, einem größeren Tisch, Wir brauchen einen größeren Tisch.]

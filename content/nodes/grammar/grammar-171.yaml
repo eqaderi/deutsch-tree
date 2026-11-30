@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-120, grammar-157]
 title:
   en: "*bis* as conjunction"
-  fa: "*bis* به‌عنوان حرف ربط"
+  fa: "*bis* به‌عنوان *Konjunktion*"
   de: "*bis* als Konjunktion"
 
 explanations:
@@ -68,8 +68,8 @@ patterns:
 
 table:
   columns:
-    - { en: "Main clause: what goes on", fa: "جملهٔ پایه: کاری که ادامه دارد", de: "Hauptsatz: was dauert" }
-    - { en: "*Bis* clause: when it stops", fa: "جملهٔ پیرو با *bis*: کی تمام می‌شود", de: "*Bis*-Satz: wann es aufhört" }
+    - { en: "Main clause: what goes on", fa: "*Hauptsatz*: کاری که ادامه دارد", de: "Hauptsatz: was dauert" }
+    - { en: "*Bis* clause: when it stops", fa: "جملهٔ *bis*: کی تمام می‌شود", de: "*Bis*-Satz: wann es aufhört" }
   rows:
     - ["Ich warte hier,", bis du zurückkommst.]
     - ["Wir bleiben im Café,", bis der Regen aufhört.]

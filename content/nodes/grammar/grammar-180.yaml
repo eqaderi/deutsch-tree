@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-066, grammar-178]
 title:
   en: "Relative clause, *Dativ*"
-  fa: "جملهٔ موصولی در حالت *Dativ*"
+  fa: "*Relativsatz* (جملهٔ موصولی) در *Dativ*"
   de: "Relativsatz im Dativ"
 
 explanations:
@@ -66,9 +66,9 @@ patterns:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "Article in the *Dativ*", fa: "حرف تعریف در حالت *Dativ*", de: Artikel im Dativ }
-    - { en: "Pronoun in the *Dativ*", fa: "ضمیر موصولی در حالت *Dativ*", de: Relativpronomen im Dativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "Article in the *Dativ*", fa: "*Artikel* در *Dativ*", de: Artikel im Dativ }
+    - { en: "Pronoun in the *Dativ*", fa: "*Relativpronomen* در *Dativ*", de: Relativpronomen im Dativ }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Kollege, dem Kollegen, dem, "der Kollege, dem ich helfe"]

@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-065, grammar-069]
 title:
   en: "*Genitiv* with articles"
-  fa: "*Genitiv* با حرف تعریف"
+  fa: "*Genitiv* (حالت ملکی) با *Artikel*"
   de: "Genitiv mit Artikel"
 
 explanations:
@@ -55,8 +55,8 @@ explanations:
 # The article-change table of content/README.md, for the Genitiv.
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Genitiv*", fa: "حالت *Genitiv*", de: Genitiv }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Genitiv*", fa: "*Genitiv*", de: Genitiv }
     - { en: "With *ein*", fa: "با *ein*", de: "Mit *ein*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:

@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-062, grammar-071]
 title:
   en: "*n-Deklination*"
-  fa: "صرف اسم با *-n* (*n-Deklination*)"
+  fa: "*n-Deklination*: اسم‌هایی که *-n* می‌گیرند"
   de: "n-Deklination"
 
 explanations:
@@ -57,10 +57,10 @@ explanations:
 # would show no change and is left out.
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Akkusativ*", fa: "حالت *Akkusativ*", de: Akkusativ }
-    - { en: "*Dativ*", fa: "حالت *Dativ*", de: Dativ }
-    - { en: "*Genitiv*", fa: "حالت *Genitiv*", de: Genitiv }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Akkusativ*", fa: "*Akkusativ*", de: Akkusativ }
+    - { en: "*Dativ*", fa: "*Dativ*", de: Dativ }
+    - { en: "*Genitiv*", fa: "*Genitiv*", de: Genitiv }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Kollege, den Kollegen, dem Kollegen, des Kollegen, Ich frage den Kollegen.]

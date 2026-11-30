@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-178]
 title:
   en: "Relative clause with *wo* and *was*"
-  fa: "جملهٔ موصولی با *wo* و *was*"
+  fa: "*Relativsatz* (جملهٔ موصولی) با *wo* و *was*"
   de: "Relativsatz mit *wo* und *was*"
 
 explanations:
@@ -32,7 +32,7 @@ explanations:
       - |
         بعد از یک [[superlativ]] که جای اسم نشسته هم *was* می‌آید، مثل *das Beste* (بهترین چیز): *Das ist das Beste, was mir heute passiert ist.* (این بهترین اتفاقی است که امروز برایم افتاده است).
       - |
-        کلمهٔ *wo* برای مکان است. بعد از اسم شهر یا کشور فقط *wo* درست است: *Ich besuche Freunde in Hamburg, wo es fast jeden Tag regnet.* بعد از اسمی که یک مکان است، مثل *die Stadt* (شهر)، *wo* می‌تواند جای [[praeposition]] و [[relativpronomen]] را بگیرد: *die Stadt, wo ich wohne* یعنی *die Stadt, in der ich wohne*.
+        کلمهٔ *wo* برای مکان است. بعد از اسم شهر یا کشور فقط *wo* درست است: *Ich besuche Freunde in Hamburg, wo es fast jeden Tag regnet.* بعد از اسم یک جا، مثل *die Stadt* (شهر)، *wo* می‌تواند جای [[praeposition]] و [[relativpronomen]] را بگیرد: *die Stadt, wo ich wohne* یعنی *die Stadt, in der ich wohne*.
   de:
     rule: >
       Zwei Relativwörter ändern sich nie, nicht nach Genus und nicht nach
@@ -72,7 +72,7 @@ patterns:
 table:
   columns:
     - { en: Refers to, fa: برمی‌گردد به, de: Bezugswort }
-    - { en: Relative word, fa: واژهٔ موصولی, de: Relativwort }
+    - { en: Relative word, fa: "کلمهٔ موصولی", de: Relativwort }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [alles, was, "Das ist alles, was ich weiß."]
@@ -224,7 +224,7 @@ questions:
     answer: true
     explanation:
       en: "A café is a place, so *wo* fits, and *kann* goes to the end. The sentence is correct."
-      fa: "کافه یک مکان است، پس *wo* درست است و *kann* آخر جمله آمده است. جمله درست است."
+      fa: "کافه یک جاست، پس *wo* درست است و *kann* آخر جمله آمده است. جمله درست است."
       de: "Ein Café ist ein Ort, also passt *wo*. *Kann* steht am Ende. Der Satz ist richtig."
   - id: true-2
     type: true-false

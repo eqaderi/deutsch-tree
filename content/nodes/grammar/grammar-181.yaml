@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-126, grammar-180]
 title:
   en: "Relative clause with preposition"
-  fa: "جملهٔ موصولی با حرف اضافه"
+  fa: "*Relativsatz* (جملهٔ موصولی) با *Präposition*"
   de: "Relativsatz mit Präposition"
 
 explanations:
@@ -68,9 +68,9 @@ patterns:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*mit* + *Dativ*", fa: "*mit* و حالت *Dativ*", de: "*mit* + Dativ" }
-    - { en: "*für* + *Akkusativ*", fa: "*für* و حالت *Akkusativ*", de: "*für* + Akkusativ" }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*mit* + *Dativ*", fa: "*mit* و *Dativ*", de: "*mit* + Dativ" }
+    - { en: "*für* + *Akkusativ*", fa: "*für* و *Akkusativ*", de: "*für* + Akkusativ" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Freund, mit dem, für den, "der Freund, mit dem ich reise"]

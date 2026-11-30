@@ -10,7 +10,7 @@ recogniseOnly: true
 prerequisites: [grammar-022, grammar-053, grammar-084]
 title:
   en: "Passive substitutes"
-  fa: "جایگزین‌های مجهول (*man*، *sein* + *zu*، *sich lassen*)"
+  fa: "جایگزین‌های *Passiv* (*man*، *sein* + *zu*، *sich lassen*)"
   de: "Ersatzformen für das Passiv (*man*, *sein* + *zu*, *sich lassen*)"
 
 explanations:
@@ -55,9 +55,9 @@ explanations:
 # kann or muss) shows in every row.
 table:
   columns:
-    - { en: Form, fa: صورت, de: Form }
+    - { en: Form, fa: "شکل", de: Form }
     - { en: Substitute, fa: جایگزین, de: Ersatzform }
-    - { en: "Passive (*Passiv*)", fa: "مجهول (*Passiv*)", de: Passiv }
+    - { en: "Passive", fa: "*Passiv*", de: Passiv }
   rows:
     - [man, Hier spricht man Deutsch., Hier wird Deutsch gesprochen.]
     - [man, Wie schreibt man das?, Wie wird das geschrieben?]

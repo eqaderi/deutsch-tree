@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-026, grammar-047]
 title:
   en: "Passive with modal verbs"
-  fa: "مجهول با فعل‌های وجهی"
+  fa: "*Passiv* (مجهول) با *Modalverb*‌ها"
   de: "Passiv mit Modalverben"
 
 explanations:
@@ -66,8 +66,8 @@ patterns:
 # into the subject and the end "Partizip II + werden" show in every row.
 table:
   columns:
-    - { en: "Active with *man*", fa: "معلوم با *man*", de: "Aktiv mit *man*" }
-    - { en: "Passive (*Passiv*)", fa: "مجهول (*Passiv*)", de: Passiv }
+    - { en: "Active with *man*", fa: "*Aktiv* با *man*", de: "Aktiv mit *man*" }
+    - { en: "Passive", fa: "*Passiv*", de: Passiv }
   rows:
     - [Man muss die Wohnung putzen., Die Wohnung muss geputzt werden.]
     - [Man kann den Termin verschieben., Der Termin kann verschoben werden.]
@@ -85,9 +85,9 @@ diagrams:
         end, the modal verb last.
       fa: >
         *Die Wohnung muss geputzt werden.* و *…, weil sie geputzt werden
-        muss.* در *Hauptsatz* (جملهٔ پایه)، *Modalverb* (فعل وجهی) در جایگاه
+        muss.* در *Hauptsatz* (جملهٔ پایه)، *Modalverb* (فعل وجهی) در جای
         دوم است و *Partizip II* (صفت مفعولی) با *werden* آخر جمله. این فعل‌ها
-        رنگی‌اند و با هم *Satzklammer* (قاب جمله) را می‌سازند. در *Nebensatz*
+        رنگی‌اند و با هم *Satzklammer* را می‌سازند. در *Nebensatz*
         (جملهٔ پیرو) هر سه فعل آخر جمله می‌آیند و *Modalverb* آخر از همه.
       de: >
         *Die Wohnung muss geputzt werden.* und *…, weil sie geputzt werden
@@ -96,7 +96,7 @@ diagrams:
         Nebensatz stehen alle drei Verben am Ende, das Modalverb ganz am
         Schluss.
     labels:
-      second: { en: position 2, fa: جایگاه دوم, de: Position 2 }
+      second: { en: position 2, fa: "جای دوم", de: Position 2 }
       end: { en: the end, fa: آخر جمله, de: Ende }
       sub: { en: subordinate clause, fa: جملهٔ پیرو, de: Nebensatz }
       verbs: { en: all verbs at the end, fa: همهٔ فعل‌ها آخر جمله, de: alle Verben am Ende }
