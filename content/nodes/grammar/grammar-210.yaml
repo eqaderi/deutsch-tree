@@ -9,32 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-002, grammar-005]
 title:
   en: "State expressions with *sein*/*haben* + particle"
-  fa: "بیان وضعیت با *sein* / *haben* + جزء (*an sein*، *dabeihaben* …)"
+  fa: "وضعیت با *sein* / *haben*: *an sein*، *dabeihaben* …"
   de: "Zustände mit *sein* / *haben* + Partikel (*an sein*, *dabeihaben* …)"
 
 explanations:
   en:
-    rule: >
-      In everyday spoken German, *sein* with a short word says what state
-      something is in: *an sein* (on) and *aus sein* (off) for a light or a
-      device, *auf sein* (open) and *zu sein* (closed) for a door, a window or
-      a shop, *da sein* (here) and *weg sein* (gone) for a person or a thing,
-      and *dafür sein* (be for it) and *dagegen sein* (be against it). *Was
-      ist los?* asks what is wrong or what is happening. With *haben* there
-      are *dabeihaben* (have with you) and *anhaben* (be wearing). The verb
-      stands in position 2 and the short word goes to the end, like the
-      prefix of a separable verb: *Hast du deinen Ausweis dabei?*
+    rule: |
+      English says "the light is on" and "the door is open". German does the same with *sein* and a short word: *Das Licht ist an.* and *Die Tür ist auf.* Such sentences are very common in everyday speech.
+    points:
+      - |
+        For a light or a device, the words are *an* (on) and *aus* (off). For a door, a window or a shop, they are *auf* (open) and *zu* (closed).
+      - |
+        *Da sein* means to be here, and *weg sein* to be gone, for a person or a thing. *Dafür sein* and *dagegen sein* mean to be for or against something. *Was ist los?* asks what is wrong.
+      - |
+        With *haben* there are *dabeihaben* (to have with you) and *anhaben* (to be wearing): *Er hat eine Jacke an.*
+      - |
+        The verb stands where a verb always stands, and the short word goes to the very end, like the [[praefix]] of a [[trennbares-verb]]: *Hast du deinen Ausweis dabei?* Words such as *noch* come before it: *Das Licht ist noch an.*
   fa:
-    rule: >
-      در گفتار روزمرهٔ آلمانی، *sein* همراه با یک واژهٔ کوتاه وضعیت چیزی را
-      بیان می‌کند: *an sein* (روشن بودن) و *aus sein* (خاموش بودن) برای چراغ
-      یا دستگاه، *auf sein* (باز بودن) و *zu sein* (بسته بودن) برای در،
-      پنجره یا مغازه، *da sein* (حاضر بودن، این‌جا بودن) و *weg sein* (رفته
-      بودن، نبودن) برای آدم یا چیز، و *dafür sein* (موافق بودن) و *dagegen
-      sein* (مخالف بودن). *Was ist los?* یعنی «چه شده؟» یا «چه خبر است؟». با
-      *haben* نیز *dabeihaben* (همراه داشتن) و *anhaben* (به تن داشتن) را
-      داریم. فعل در جایگاه دوم می‌آید و واژهٔ کوتاه به آخر جمله می‌رود، درست
-      مانند پیشوند فعل جداشدنی: *Hast du deinen Ausweis dabei?*
+    rule: |
+      در فارسی می‌گوییم «چراغ روشن است» و «در باز است». در زبان آلمانی هم *sein* با یک کلمهٔ کوتاه همین را می‌گوید: *Das Licht ist an.* (چراغ روشن است) و *Die Tür ist auf.* (در باز است). این جمله‌ها در حرف زدن روزمره خیلی رایج‌اند.
+    points:
+      - |
+        *an* (روشن) و *aus* (خاموش) برای چراغ و دستگاه است. *auf* (باز) و *zu* (بسته) برای در، پنجره و مغازه است.
+      - |
+        *da sein* یعنی این‌جا بودن و *weg sein* یعنی رفته بودن یا گم شدن، برای آدم یا چیز. *dafür sein* یعنی موافق بودن و *dagegen sein* یعنی مخالف بودن. با *Was ist los?* می‌پرسید چه شده است.
+      - |
+        با *haben* هم دو فعل ساخته می‌شود: *dabeihaben* (همراه داشتن) و *anhaben* (به تن داشتن). مثال: *Er hat eine Jacke an.* (کاپشن پوشیده است).
+      - |
+        فعل جای همیشگی خودش را دارد و کلمهٔ کوتاه به آخر جمله می‌رود، مثل [[praefix]] یک [[trennbares-verb]]: *Hast du deinen Ausweis dabei?* (کارت شناسایی‌ات همراهت است؟) در فارسی «روشن» کنار «است» می‌ماند، ولی در زبان آلمانی کلمه‌هایی مثل *noch* (هنوز) میان فعل و کلمهٔ کوتاه می‌آیند: *Das Licht ist noch an.*
   de:
     rule: >
       Beim Sprechen sagt man oft mit *sein* und einem kurzen Wort, wie etwas
@@ -44,6 +46,26 @@ explanations:
       sich haben) und *anhaben* (tragen). Das Verb steht auf Position 2, das
       kurze Wort steht am Ende, wie bei einem trennbaren Verb: *Hast du deinen
       Ausweis dabei?*
+
+patterns:
+  - slots:
+      - de: Er
+        role: subject
+      - de: hat
+        role: verb
+      - de: eine Jacke
+        role: object
+      - de: an
+        role: verb-end
+  - slots:
+      - de: Hast
+        role: verb
+      - de: du
+        role: subject
+      - de: deinen Ausweis
+        role: object
+      - de: dabei
+        role: verb-end
 
 table:
   columns:
@@ -99,26 +121,26 @@ mistakes:
   - wrong: Das Licht ist an noch.
     right: Das Licht ist noch an.
     why:
-      en: "The short word goes to the very end: *Das Licht ist noch an.*"
-      fa: "واژهٔ کوتاه به آخرِ آخر جمله می‌رود: *Das Licht ist noch an.*"
+      en: "The short word goes to the very end, after *noch*: *Das Licht ist noch an.*"
+      fa: "کلمهٔ کوتاه به آخر جمله می‌رود، بعد از *noch*: *Das Licht ist noch an.*"
       de: "Das kurze Wort steht ganz am Ende: *Das Licht ist noch an.*"
   - wrong: Hast du dabei deinen Schlüssel?
     right: Hast du deinen Schlüssel dabei?
     why:
-      en: "*dabei* goes to the end, like the prefix of a separable verb."
-      fa: "*dabei* مانند پیشوند فعل جداشدنی به آخر جمله می‌رود."
+      en: "*dabei* goes to the end, like the [[praefix]] of a [[trennbares-verb]]: *Hast du deinen Schlüssel dabei?*"
+      fa: "*dabei* مثل [[praefix]] یک [[trennbares-verb]] به آخر جمله می‌رود: *Hast du deinen Schlüssel dabei?*"
       de: "*dabei* steht am Ende, wie bei einem trennbaren Verb."
   - wrong: Die Lampe ist auf.
     right: Die Lampe ist an.
     why:
-      en: "A lamp or a device is *an* or *aus*; *auf* and *zu* are for doors, windows and shops."
-      fa: "چراغ و دستگاه *an* یا *aus* است؛ *auf* و *zu* برای در، پنجره و مغازه است."
+      en: "A lamp or a device is *an* or *aus*. *Auf* and *zu* are for doors, windows and shops."
+      fa: "چراغ و دستگاه *an* یا *aus* است. *auf* و *zu* برای در، پنجره و مغازه است."
       de: "Eine Lampe oder ein Gerät ist *an* oder *aus*. *Auf* und *zu* sagt man bei Türen, Fenstern und Geschäften."
   - wrong: Ich bin für.
     right: Ich bin dafür.
     why:
-      en: "Without a noun after it, say *dafür*; *für* needs a noun: *Ich bin für den Plan.*"
-      fa: "وقتی اسمی پس از آن نمی‌آید، *dafür* بگویید؛ *für* اسم لازم دارد: *Ich bin für den Plan.*"
+      en: "With no noun after it, say *dafür*. *Für* needs a noun: *Ich bin für den Plan.*"
+      fa: "وقتی اسمی بعد از آن نمی‌آید، *dafür* بگویید. *für* یک اسم لازم دارد: *Ich bin für den Plan.*"
       de: "Ohne Nomen sagt man *dafür*. *Für* braucht ein Nomen: *Ich bin für den Plan.*"
 
 questions:
@@ -146,8 +168,8 @@ questions:
     options: [auf, an, aus]
     answer: auf
     explanation:
-      en: "An open window is *auf*; *an* and *aus* are for lights and devices."
-      fa: "پنجرهٔ باز *auf* است؛ *an* و *aus* برای چراغ و دستگاه است."
+      en: "An open window is *auf*. *An* and *aus* are for lights and devices."
+      fa: "پنجرهٔ باز *auf* است. *an* و *aus* برای چراغ و دستگاه است."
       de: "Ein offenes Fenster ist *auf*. *An* und *aus* sagt man bei Licht und Geräten."
   - id: q4
     type: gap-fill
@@ -174,7 +196,7 @@ questions:
     answer: da
     explanation:
       en: "A person who is here is *da*."
-      fa: "کسی که حاضر است *da* است."
+      fa: "کسی که این‌جاست *da* است."
       de: "Eine Person, die hier ist, ist *da*."
   - id: q7
     type: gap-fill
@@ -183,7 +205,7 @@ questions:
     answer: dagegen
     explanation:
       en: "The opposite of *dafür* (for it) is *dagegen* (against it)."
-      fa: "مخالف *dafür* (موافق)، *dagegen* (مخالف) است."
+      fa: "متضاد *dafür* (موافق) کلمهٔ *dagegen* (مخالف) است."
       de: "Das Gegenteil von *dafür* ist *dagegen*."
   - id: q8
     type: gap-fill
@@ -253,23 +275,23 @@ questions:
     prompt: Ist der Supermarkt am Sonntag zu?
     answer: true
     explanation:
-      en: "A shop is *zu* (closed); the verb comes first in a yes/no question. Right."
-      fa: "مغازه *zu* (بسته) است و در پرسش بله/نه فعل اول می‌آید. درست است."
+      en: "A shop is *zu* (closed), and in a yes/no question the verb comes first. The sentence is correct."
+      fa: "مغازه *zu* (بسته) است، و در سؤالی که جوابش بله یا نه است فعل اول می‌آید. جمله درست است."
       de: "Ein Geschäft ist *zu*. In der Ja/Nein-Frage steht das Verb vorne. Richtig."
   - id: q16
     type: true-false
     prompt: Der Fernseher ist an noch.
     answer: false
     explanation:
-      en: "*an* goes to the very end: *Der Fernseher ist noch an.*"
-      fa: "*an* به آخرِ آخر جمله می‌رود: *Der Fernseher ist noch an.*"
+      en: "*an* goes to the very end, after *noch*: *Der Fernseher ist noch an.*"
+      fa: "*an* به آخر جمله می‌رود، بعد از *noch*: *Der Fernseher ist noch an.*"
       de: "*an* steht ganz am Ende: *Der Fernseher ist noch an.*"
   - id: q17
     type: true-false
     prompt: Hast du dabei deinen Pass?
     answer: false
     explanation:
-      en: "*dabei* goes to the end: *Hast du deinen Pass dabei?*"
+      en: "*dabei* goes to the very end: *Hast du deinen Pass dabei?*"
       fa: "*dabei* به آخر جمله می‌رود: *Hast du deinen Pass dabei?*"
       de: "*dabei* steht am Ende: *Hast du deinen Pass dabei?*"
   - id: q18
@@ -277,8 +299,8 @@ questions:
     prompt: Die Lampe im Flur ist aus.
     answer: true
     explanation:
-      en: "A lamp is *an* or *aus*. Right."
-      fa: "چراغ *an* یا *aus* است. درست است."
+      en: "A lamp is *an* or *aus*. The sentence is correct."
+      fa: "چراغ *an* یا *aus* است. جمله درست است."
       de: "Eine Lampe ist *an* oder *aus*. Richtig."
   - id: q19
     type: find-error
@@ -286,7 +308,7 @@ questions:
     answer: für
     explanation:
       en: "Without a noun after it, say *dafür*: *Bist du dafür oder dagegen?*"
-      fa: "وقتی اسمی پس از آن نمی‌آید، *dafür* درست است: *Bist du dafür oder dagegen?*"
+      fa: "وقتی اسمی بعد از آن نمی‌آید، *dafür* درست است: *Bist du dafür oder dagegen?*"
       de: "Ohne Nomen sagt man *dafür*: *Bist du dafür oder dagegen?*"
   - id: q20
     type: word-order
@@ -295,8 +317,8 @@ questions:
       - [weg, ist, mein Fahrrad]
     end: "!"
     explanation:
-      en: "The verb *ist* stands in position 2; *weg* usually goes to the end."
-      fa: "فعل *ist* در جایگاه دوم است و *weg* معمولاً به آخر جمله می‌رود."
+      en: "The verb *ist* stands in [[position-2]], and *weg* usually goes to the end."
+      fa: "فعل *ist* در [[position-2]] است و *weg* معمولاً به آخر جمله می‌رود."
       de: "Das Verb *ist* steht auf Position 2. *weg* steht meistens am Ende."
   - id: q21
     type: typed-gap-fill
@@ -320,7 +342,7 @@ questions:
     answers: [auf, offen]
     explanation:
       en: "The opposite of *zu* is *auf* (or *offen*)."
-      fa: "مخالف *zu*، *auf* (یا *offen*) است."
+      fa: "متضاد *zu* کلمهٔ *auf* (یا *offen*) است."
       de: "Das Gegenteil von *zu* ist *auf* (oder *offen*)."
   - id: q24
     type: typed-gap-fill
@@ -328,7 +350,7 @@ questions:
     answers: [aus, ausgeschaltet, ausgemacht]
     explanation:
       en: "The opposite of *an* is *aus*."
-      fa: "مخالف *an*، *aus* است."
+      fa: "متضاد *an* کلمهٔ *aus* است."
       de: "Das Gegenteil von *an* ist *aus*."
 
 review:

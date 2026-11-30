@@ -9,37 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-062, grammar-177]
 title:
   en: "Relative clause, *Akkusativ*"
-  fa: "جملهٔ موصولی در حالت *Akkusativ*"
+  fa: "*Relativsatz* (جملهٔ موصولی) در *Akkusativ*"
   de: "Relativsatz im Akkusativ"
 
 explanations:
   en:
-    rule: >
-      When the relative pronoun is the direct object of the relative clause,
-      it is in the *Akkusativ*: *Der Tisch, den wir gekauft haben, war
-      kaputt.* As with the article, only the masculine changes: *der* becomes
-      *den*. *Die*, *das* and plural *die* stay the same. The gender and
-      number come from the noun; the case comes from the pronoun's job in the
-      relative clause, never from the main clause. To find the case, say the
-      relative clause as a sentence of its own: *Wir haben den Tisch
-      gekauft.* *Den Tisch* is the object, so the pronoun is *den*. The
-      relative clause then has a subject of its own (*wir*), which usually
-      comes right after the pronoun, and its verb fits that subject and goes
-      to the end: *der Mann, den ich kenne*, but *der Mann, der mich kennt*.
+    rule: |
+      Careful English uses "who" for the subject and "whom" for the object: "the man who knows me", "the man whom I know". German makes the same difference with the [[relativpronomen]]: *der Mann, der mich kennt*, but *der Mann, den ich kenne*. When the pronoun is the [[objekt]] of its own clause, it is in the [[akkusativ]].
+    points:
+      - |
+        To find the [[kasus|case]], say the [[relativsatz]] as a sentence of its own. *Der Tisch, den wir gekauft haben* becomes *Wir haben den Tisch gekauft.* *Den Tisch* is the [[objekt]], so the pronoun is *den*.
+      - |
+        As with the [[artikel]], only *der* changes: *der* becomes *den*. *Die*, *das* and *die* in the [[plural]] stay the same: *die Jacke, die ich gekauft habe*.
+      - |
+        The noun decides whether the pronoun is *der*, *die* or *das*. Its job in the [[relativsatz]] decides the [[kasus|case]], not the [[hauptsatz]]: in *Kennst du den Mann, der neben Anna sitzt?* the pronoun *der* is the [[subjekt]] of *sitzt*.
+      - |
+        The [[relativsatz]] now has a [[subjekt]] of its own, such as *wir*, which usually comes right after the pronoun. Its [[konjugiertes-verb]] fits that subject and goes to the end: *der Schlüssel, den ich verloren habe*.
   fa:
-    rule: >
-      اگر ضمیر موصولی مفعول مستقیم جملهٔ موصولی باشد، در حالت *Akkusativ*
-      (حالت مفعولی) می‌آید: *Der Tisch, den wir gekauft haben, war kaputt.*
-      مانند حرف تعریف، فقط مذکر تغییر می‌کند و *der* به *den* تبدیل
-      می‌شود؛ *die*، *das* و *die* جمع همان می‌مانند. جنس و شمار ضمیر از
-      اسم می‌آید، ولی حالت آن را نقشش در جملهٔ موصولی تعیین می‌کند، نه
-      جملهٔ پایه. برای یافتن حالت، جملهٔ موصولی را جمله‌ای مستقل فرض کنید:
-      *Wir haben den Tisch gekauft.* در این جمله *den Tisch* مفعول است، پس
-      ضمیر موصولی *den* است. در چنین جمله‌ای فاعل دیگری هم هست (*wir*) که
-      معمولاً درست پس از ضمیر موصولی می‌آید. فعل با همین فاعل صرف می‌شود و
-      به پایان جمله می‌رود. این دو را با هم مقایسه کنید: *der Mann, den ich
-      kenne* (مردی که من می‌شناسم) و *der Mann, der mich kennt* (مردی که مرا
-      می‌شناسد).
+    rule: |
+      در فارسی «مردی که مرا می‌شناسد» و «مردی که می‌شناسمش» هر دو با «که» شروع می‌شوند. در زبان آلمانی [[relativpronomen]] فرق این دو را نشان می‌دهد: *der Mann, der mich kennt* و *der Mann, den ich kenne*. اگر [[relativpronomen]] [[objekt]] جملهٔ خودش باشد، در [[akkusativ]] می‌آید.
+    points:
+      - |
+        برای پیدا کردن [[kasus]]، [[relativsatz]] را مثل یک جملهٔ جدا بگویید. مثلاً *der Tisch, den wir gekauft haben* می‌شود *Wir haben den Tisch gekauft.* در این جمله *den Tisch* [[objekt]] است، پس [[relativpronomen]] می‌شود *den*.
+      - |
+        مثل [[artikel]]، فقط *der* عوض می‌شود: *der* می‌شود *den*. *die*، *das* و *die* در [[plural]] عوض نمی‌شوند: *die Jacke, die ich gekauft habe*.
+      - |
+        اسم تعیین می‌کند که [[relativpronomen]] از *der*، *die* یا *das* ساخته شود. [[kasus]] آن را کارش در [[relativsatz]] تعیین می‌کند، نه [[hauptsatz]]. در *Kennst du den Mann, der neben Anna sitzt?* کلمهٔ *der* [[subjekt]] *sitzt* است، هرچند پیش از آن *den Mann* آمده است.
+      - |
+        وقتی [[relativpronomen]] [[objekt]] است، [[relativsatz]] [[subjekt]] خودش را دارد، مثل *wir*. این فاعل معمولاً بلافاصله بعد از [[relativpronomen]] می‌آید. [[konjugiertes-verb]] با همین فاعل جور می‌شود و به آخر می‌رود: *der Schlüssel, den ich verloren habe*.
   de:
     rule: >
       Ist das Relativpronomen im Relativsatz das Objekt, steht es im
@@ -53,11 +50,31 @@ explanations:
       Relativpronomen. Das Verb passt zu diesem Subjekt und steht am Ende:
       *der Mann, den ich kenne*, aber *der Mann, der mich kennt*.
 
+patterns:
+  - slots:
+      - de: "der Mann,"
+        role: other
+      - de: der
+        role: subject
+      - de: mich
+        role: object
+      - de: kennt
+        role: verb-end
+  - slots:
+      - de: "der Mann,"
+        role: other
+      - de: den
+        role: object
+      - de: ich
+        role: subject
+      - de: kenne
+        role: verb-end
+
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "Pronoun in the *Nominativ*", fa: "ضمیر موصولی در حالت *Nominativ*", de: Relativpronomen im Nominativ }
-    - { en: "Pronoun in the *Akkusativ*", fa: "ضمیر موصولی در حالت *Akkusativ*", de: Relativpronomen im Akkusativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "Pronoun in the *Nominativ*", fa: "*Relativpronomen* در *Nominativ*", de: Relativpronomen im Nominativ }
+    - { en: "Pronoun in the *Akkusativ*", fa: "*Relativpronomen* در *Akkusativ*", de: Relativpronomen im Akkusativ }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Tisch, der, den, "der Tisch, den wir kaufen"]
@@ -71,13 +88,14 @@ table:
 diagrams:
   - caption:
       en: >
-        *Das ist der Tisch, den ich kaufe.* The pronoun *den* has the gender
-        of *Tisch*. It is in the *Akkusativ* because, as a sentence of its
-        own, the relative clause is *Ich kaufe den Tisch.*
+        *Das ist der Tisch, den ich kaufe.* *Tisch* goes with *der*, so the
+        pronoun is built from *der*. It is in the *Akkusativ* (accusative),
+        *den*, because on its own the relative clause is *Ich kaufe den
+        Tisch.*
       fa: >
-        *Das ist der Tisch, den ich kaufe.* ضمیر *den* با *Tisch* هم‌جنس
-        است. حالت آن *Akkusativ* است، زیرا جملهٔ موصولی به‌تنهایی چنین
-        می‌شود: *Ich kaufe den Tisch.*
+        در *Das ist der Tisch, den ich kaufe.*، کلمهٔ *Tisch* با *der* می‌آید.
+        کلمهٔ *den* شکل *Akkusativ* (حالت مفعولی) آن است، چون *Relativsatz*
+        (جملهٔ موصولی) به‌تنهایی می‌شود *Ich kaufe den Tisch.*
       de: >
         *Das ist der Tisch, den ich kaufe.* Das Pronomen *den* passt zu
         *Tisch*. Es steht im Akkusativ, denn der Relativsatz allein heißt:
@@ -85,7 +103,7 @@ diagrams:
     labels:
       main: { en: main clause, fa: جملهٔ پایه, de: Hauptsatz }
       relative: { en: relative clause, fa: جملهٔ موصولی, de: Relativsatz }
-      same: { en: same gender, fa: هم‌جنس, de: gleiches Genus }
+      same: { en: same gender, fa: جنس دستوری یکسان, de: gleiches Genus }
       alone: { en: "the relative clause on its own:", fa: جملهٔ موصولی به‌تنهایی, de: "der Relativsatz allein:" }
     svg: |
       <svg viewBox="0 0 320 236">
@@ -148,32 +166,32 @@ mistakes:
   - wrong: Das ist der Film, der ich gestern gesehen habe.
     right: Das ist der Film, den ich gestern gesehen habe.
     why:
-      en: "*Ich* is the subject; the film is the object (*Ich habe den Film gesehen*), so the pronoun is *den*."
-      fa: "فاعل *ich* است و فیلم مفعول است (*Ich habe den Film gesehen*)، پس ضمیر موصولی *den* است."
+      en: "*Ich* is the [[subjekt]]. The film is the [[objekt]] (*Ich habe den Film gesehen.*), so the [[relativpronomen]] is *den*."
+      fa: "[[subjekt]] جمله *ich* است و فیلم [[objekt]] است (*Ich habe den Film gesehen.*)، پس [[relativpronomen]] می‌شود *den*."
       de: "*Ich* ist das Subjekt. Der Film ist das Objekt: *Ich habe den Film gesehen*. Darum: *den*."
   - wrong: Wo ist die Zeitung, den ich gekauft habe?
     right: Wo ist die Zeitung, die ich gekauft habe?
     why:
-      en: "Only the masculine changes in the *Akkusativ*. *Zeitung* is a *die* noun, so the pronoun stays *die*."
-      fa: "در حالت *Akkusativ* فقط مذکر تغییر می‌کند. *Zeitung* اسم مؤنث (*die*) است، پس ضمیر موصولی همان *die* می‌ماند."
+      en: "In the [[akkusativ]] only *der* changes. *Zeitung* goes with *die*, so the pronoun stays *die*."
+      fa: "در [[akkusativ]] فقط *der* عوض می‌شود. *Zeitung* با *die* می‌آید، پس [[relativpronomen]] همان *die* می‌ماند."
       de: "Im Akkusativ ändert sich nur das Maskulinum. *Zeitung* hat den Artikel *die*. Das Pronomen bleibt *die*."
   - wrong: Ich suche den Schlüssel, den ich verloren hat.
     right: Ich suche den Schlüssel, den ich verloren habe.
     why:
-      en: "The subject of the relative clause is *ich*, so the verb is *habe*, not the third person *hat*."
-      fa: "فاعل جملهٔ موصولی *ich* است، پس فعل *habe* است، نه سوم‌شخص مفرد *hat*."
+      en: "The [[subjekt]] of the [[relativsatz]] is *ich*, so the verb is *habe*, not *hat*."
+      fa: "در [[relativsatz]]، [[subjekt]] *ich* است، پس فعل *habe* است، نه *hat*."
       de: "Das Subjekt im Relativsatz ist *ich*. Darum: *habe*, nicht *hat*."
   - wrong: Kennst du den Mann, den neben Anna sitzt?
     right: Kennst du den Mann, der neben Anna sitzt?
     why:
-      en: "Here the pronoun is the subject of *sitzt*, so it is *der*. *Den Mann* in the main clause does not count."
-      fa: "این‌جا ضمیر موصولی فاعل *sitzt* است، پس *der* می‌آید. *den Mann* در جملهٔ پایه اثری ندارد."
+      en: "Here the [[relativpronomen]] is the [[subjekt]] of *sitzt*, so it is *der*. *Den Mann* in the [[hauptsatz]] does not count."
+      fa: "این‌جا [[relativpronomen]] [[subjekt]] *sitzt* است، پس *der* می‌آید. کلمهٔ *den Mann* در [[hauptsatz]] اثری ندارد."
       de: "Hier ist das Pronomen das Subjekt von *sitzt*, also *der*. *Den Mann* im Hauptsatz ist egal."
   - wrong: Das ist der Pullover, den ich habe gekauft.
     right: Das ist der Pullover, den ich gekauft habe.
     why:
-      en: "In a relative clause the conjugated verb goes to the very end, after the *Partizip II*."
-      fa: "در جملهٔ موصولی فعل صرف‌شده در آخر جمله می‌آید، پس از صفت مفعولی (*Partizip II*)."
+      en: "In a [[relativsatz]] the [[konjugiertes-verb]] goes to the very end, after the [[partizip-2]]: *gekauft habe*."
+      fa: "در [[relativsatz]]، [[konjugiertes-verb]] آخر از همه می‌آید، بعد از [[partizip-2]]: *gekauft habe*."
       de: "Im Relativsatz steht das konjugierte Verb ganz am Ende, nach dem Partizip II."
 
 questions:
@@ -183,8 +201,8 @@ questions:
     options: [der, den, dem]
     answer: den
     explanation:
-      en: "*Wir haben den Tisch gekauft*: the table is the object, so the pronoun is *den*."
-      fa: "*Wir haben den Tisch gekauft*: میز مفعول است، پس ضمیر موصولی *den* است."
+      en: "On its own, the [[relativsatz]] is *Wir haben den Tisch gekauft.* The table is the [[objekt]], so the pronoun is *den*."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Wir haben den Tisch gekauft.* میز [[objekt]] است، پس [[relativpronomen]] می‌شود *den*."
       de: "*Wir haben den Tisch gekauft.* Der Tisch ist das Objekt: *den*."
   - id: gap-2
     type: gap-fill
@@ -192,8 +210,8 @@ questions:
     options: [dem, der, den]
     answer: den
     explanation:
-      en: "*Ich* is the subject and the man is the object (*Ich habe den Mann gesehen*): *den*."
-      fa: "فاعل *ich* است و مرد مفعول است (*Ich habe den Mann gesehen*): *den*."
+      en: "On its own: *Ich habe den Mann gesehen.* *Ich* is the [[subjekt]] and the man the [[objekt]], so *den*."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Ich habe den Mann gesehen.* فاعل *ich* است و مرد [[objekt]] است، پس *den*."
       de: "*Ich* ist das Subjekt, der Mann das Objekt: *Ich habe den Mann gesehen.* Also *den*."
   - id: gap-3
     type: gap-fill
@@ -201,8 +219,8 @@ questions:
     options: [der, den, dem]
     answer: der
     explanation:
-      en: "Here the man is the subject (*Der Mann hat mir geholfen*), so the pronoun stays in the *Nominativ*: *der*."
-      fa: "این‌جا مرد فاعل است (*Der Mann hat mir geholfen*)، پس ضمیر موصولی در حالت *Nominativ* می‌ماند: *der*."
+      en: "Here the man is the [[subjekt]]: *Der Mann hat mir geholfen.* So the pronoun stays in the [[nominativ]]: *der*."
+      fa: "این‌جا مرد [[subjekt]] است: *Der Mann hat mir geholfen.* پس [[relativpronomen]] در [[nominativ]] می‌ماند و *der* است."
       de: "Hier ist der Mann das Subjekt: *Der Mann hat mir geholfen.* Also Nominativ: *der*."
   - id: gap-4
     type: gap-fill
@@ -210,8 +228,8 @@ questions:
     options: [den, der, die]
     answer: die
     explanation:
-      en: "*Jacke* is a *die* noun. In the *Akkusativ* *die* stays *die*."
-      fa: "*Jacke* اسم مؤنث (*die*) است و *die* در حالت *Akkusativ* تغییر نمی‌کند."
+      en: "*Jacke* goes with *die*, and *die* does not change in the [[akkusativ]]."
+      fa: "*Jacke* با *die* می‌آید و *die* در [[akkusativ]] عوض نمی‌شود."
       de: "*Jacke* hat den Artikel *die*. Im Akkusativ bleibt *die*."
   - id: gap-5
     type: gap-fill
@@ -219,8 +237,8 @@ questions:
     options: [den, das, dem]
     answer: das
     explanation:
-      en: "*Fahrrad* is a *das* noun. In the *Akkusativ* *das* stays *das*."
-      fa: "*Fahrrad* اسم خنثی (*das*) است و *das* در حالت *Akkusativ* تغییر نمی‌کند."
+      en: "*Fahrrad* goes with *das*, and *das* does not change in the [[akkusativ]]."
+      fa: "*Fahrrad* با *das* می‌آید و *das* در [[akkusativ]] عوض نمی‌شود."
       de: "*Fahrrad* hat den Artikel *das*. Im Akkusativ bleibt *das*."
   - id: choice-1
     type: multiple-choice
@@ -228,8 +246,8 @@ questions:
     options: [der du gesucht hast., den du gesucht hast., den du hast gesucht.]
     answer: den du gesucht hast.
     explanation:
-      en: "*Du hast den Schlüssel gesucht*: the key is the object, so *den*. The conjugated *hast* goes to the end."
-      fa: "*Du hast den Schlüssel gesucht*: کلید مفعول است، پس *den*. فعل صرف‌شدهٔ *hast* به پایان جمله می‌رود."
+      en: "On its own: *Du hast den Schlüssel gesucht.* The key is the [[objekt]], so *den*. The [[konjugiertes-verb]] *hast* goes to the end."
+      fa: "[[relativsatz]] به‌تنهایی می‌شود *Du hast den Schlüssel gesucht.* کلید [[objekt]] است، پس *den*. فعل *hast* هم به آخر می‌رود."
       de: "*Du hast den Schlüssel gesucht.* Also *den*. Das konjugierte Verb *hast* steht am Ende."
   - id: choice-2
     type: multiple-choice
@@ -237,8 +255,8 @@ questions:
     options: [der ich sehr mag., den mir sehr gefällt., den ich sehr mag.]
     answer: den ich sehr mag.
     explanation:
-      en: "*Ich mag den Film*: the film is the object of *mögen*, so *den*. With *gefallen* the film would be the subject: *der mir gefällt*."
-      fa: "*Ich mag den Film*: فیلم مفعول *mögen* است، پس *den*. با *gefallen* فیلم فاعل می‌شود: *der mir gefällt*."
+      en: "In *Ich mag den Film.* the film is the [[objekt]] of *mögen*, so *den*. With *gefallen* the film would be the [[subjekt]]: *der mir gefällt*."
+      fa: "در *Ich mag den Film.* فیلم [[objekt]] *mögen* است، پس *den*. با *gefallen* فیلم [[subjekt]] می‌شود: *der mir gefällt*."
       de: "*Ich mag den Film.* Der Film ist das Objekt: *den*. Mit *gefallen* ist der Film das Subjekt: *der mir gefällt*."
   - id: choice-3
     type: multiple-choice
@@ -246,104 +264,104 @@ questions:
     options: [den ich sehr spannend finde., das ich sehr spannend finde., der ich sehr spannend finde.]
     answer: das ich sehr spannend finde.
     explanation:
-      en: "*Buch* is a *das* noun, and *das* stays *das* in the *Akkusativ*."
-      fa: "*Buch* اسم خنثی (*das*) است و *das* در حالت *Akkusativ* تغییر نمی‌کند."
+      en: "*Buch* goes with *das*, and *das* does not change in the [[akkusativ]]."
+      fa: "*Buch* با *das* می‌آید و *das* در [[akkusativ]] عوض نمی‌شود."
       de: "*Buch* hat den Artikel *das*. Im Akkusativ bleibt *das*."
   - id: true-1
     type: true-false
     prompt: Wo ist der Kuchen, den du gebacken hast?
     answer: true
     explanation:
-      en: "*Du hast den Kuchen gebacken*: the cake is the object, so *den*. The sentence is correct."
-      fa: "*Du hast den Kuchen gebacken*: کیک مفعول است، پس *den*. جمله درست است."
+      en: "In *Du hast den Kuchen gebacken.* the cake is the [[objekt]], so *den*. The sentence is correct."
+      fa: "در *Du hast den Kuchen gebacken.* کیک [[objekt]] است، پس *den*. جمله درست است."
       de: "*Du hast den Kuchen gebacken.* Also *den*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Das ist der Kollege, der ich gestern getroffen habe.
     answer: false
     explanation:
-      en: "*Ich* is the subject and the colleague the object (*Ich habe den Kollegen getroffen*): *den ich gestern getroffen habe*."
-      fa: "فاعل *ich* است و همکار مفعول است (*Ich habe den Kollegen getroffen*): *den ich gestern getroffen habe*."
+      en: "In *Ich habe den Kollegen getroffen.* the colleague is the [[objekt]], so it is *den ich gestern getroffen habe*."
+      fa: "در *Ich habe den Kollegen getroffen.* همکار [[objekt]] است. پس درستش این است: *den ich gestern getroffen habe*."
       de: "*Ich* ist das Subjekt, der Kollege das Objekt: *den ich gestern getroffen habe*."
   - id: true-3
     type: true-false
     prompt: Ich trage heute das Kleid, das du mir geschenkt hast.
     answer: true
     explanation:
-      en: "*Kleid* is a *das* noun, and *das* stays *das* in the *Akkusativ*. The sentence is correct."
-      fa: "*Kleid* اسم خنثی (*das*) است و *das* در حالت *Akkusativ* تغییر نمی‌کند. جمله درست است."
+      en: "*Kleid* goes with *das*, and *das* does not change in the [[akkusativ]]. The sentence is correct."
+      fa: "*Kleid* با *das* می‌آید و *das* در [[akkusativ]] عوض نمی‌شود. جمله درست است."
       de: "*Kleid* hat den Artikel *das*. Im Akkusativ bleibt *das*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Kennst du den Mann, den neben Anna sitzt?
     answer: false
     explanation:
-      en: "The man is the subject of *sitzt*, so the pronoun is *der*: *der neben Anna sitzt*."
-      fa: "مرد فاعل *sitzt* است، پس ضمیر موصولی *der* است: *der neben Anna sitzt*."
+      en: "The man is the [[subjekt]] of *sitzt*, so the pronoun is *der*: *der neben Anna sitzt*."
+      fa: "مرد [[subjekt]] *sitzt* است. پس درستش *der neben Anna sitzt* است."
       de: "Der Mann ist das Subjekt von *sitzt*. Richtig ist: *der neben Anna sitzt*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Das ist der Pullover, ___ ich mir gekauft habe.
     answers: [den, welchen]
     explanation:
-      en: "*Ich habe mir den Pullover gekauft*: the pullover is the object, so *den*."
-      fa: "*Ich habe mir den Pullover gekauft*: پلیور مفعول است، پس *den*."
+      en: "In *Ich habe mir den Pullover gekauft.* the pullover is the [[objekt]], so *den*."
+      fa: "در *Ich habe mir den Pullover gekauft.* پلیور [[objekt]] است، پس *den*."
       de: "*Ich habe mir den Pullover gekauft.* Der Pullover ist das Objekt: *den*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Wo ist der Brief, ___ du heute bekommen hast?
     answers: [den, welchen]
     explanation:
-      en: "*Du hast den Brief bekommen*: the letter is the object, so *den*."
-      fa: "*Du hast den Brief bekommen*: نامه مفعول است، پس *den*."
+      en: "In *Du hast den Brief bekommen.* the letter is the [[objekt]], so *den*."
+      fa: "در *Du hast den Brief bekommen.* نامه [[objekt]] است، پس *den*."
       de: "*Du hast den Brief bekommen.* Der Brief ist das Objekt: *den*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Wien ist eine Stadt, ___ ich sehr liebe.
     answers: [die, welche]
     explanation:
-      en: "*Stadt* is a *die* noun, and *die* stays *die* in the *Akkusativ*."
-      fa: "*Stadt* اسم مؤنث (*die*) است و *die* در حالت *Akkusativ* تغییر نمی‌کند."
+      en: "*Stadt* goes with *die*, and *die* does not change in the [[akkusativ]]."
+      fa: "*Stadt* با *die* می‌آید و *die* در [[akkusativ]] عوض نمی‌شود."
       de: "*Stadt* hat den Artikel *die*. Im Akkusativ bleibt *die*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Das ist ein Wort, ___ ich nicht verstehe.
     answers: [das, welches]
     explanation:
-      en: "*Wort* is a *das* noun, and *das* stays *das* in the *Akkusativ*."
-      fa: "*Wort* اسم خنثی (*das*) است و *das* در حالت *Akkusativ* تغییر نمی‌کند."
+      en: "*Wort* goes with *das*, and *das* does not change in the [[akkusativ]]."
+      fa: "*Wort* با *das* می‌آید و *das* در [[akkusativ]] عوض نمی‌شود."
       de: "*Wort* hat den Artikel *das*. Im Akkusativ bleibt *das*."
   - id: error-1
     type: find-error
     prompt: Das ist ein Film, der ich schon zweimal gesehen habe.
     answer: der
     explanation:
-      en: "*Ich habe den Film gesehen*: the film is the object, so the pronoun is *den*."
-      fa: "*Ich habe den Film gesehen*: فیلم مفعول است، پس ضمیر موصولی *den* است."
+      en: "In *Ich habe den Film gesehen.* the film is the [[objekt]], so the [[relativpronomen]] is *den*."
+      fa: "در *Ich habe den Film gesehen.* فیلم [[objekt]] است، پس [[relativpronomen]] می‌شود *den*."
       de: "*Ich habe den Film gesehen.* Der Film ist das Objekt. Richtig ist *den*."
   - id: error-2
     type: find-error
     prompt: Ich suche meinen Schlüssel, den ich gestern verloren hat.
     answer: hat
     explanation:
-      en: "The subject of the relative clause is *ich*, so the verb is *habe*."
-      fa: "فاعل جملهٔ موصولی *ich* است، پس فعل *habe* است."
+      en: "The [[subjekt]] of the [[relativsatz]] is *ich*, so the verb is *habe*."
+      fa: "در [[relativsatz]]، [[subjekt]] *ich* است، پس فعل *habe* است."
       de: "Das Subjekt im Relativsatz ist *ich*. Richtig ist *habe*."
   - id: error-3
     type: find-error
     prompt: Wo ist die Zeitung, den ich heute gekauft habe?
     answer: den
     explanation:
-      en: "*Zeitung* is a *die* noun, and *die* stays *die* in the *Akkusativ*."
-      fa: "*Zeitung* اسم مؤنث (*die*) است و *die* در حالت *Akkusativ* تغییر نمی‌کند."
+      en: "*Zeitung* goes with *die*, and *die* does not change in the [[akkusativ]]."
+      fa: "*Zeitung* با *die* می‌آید و *die* در [[akkusativ]] عوض نمی‌شود."
       de: "*Zeitung* hat den Artikel *die*. Im Akkusativ bleibt *die*."
   - id: order-1
     type: word-order
     answers:
       - ["das ist der Mann,", den, ich, gestern, getroffen, habe]
     explanation:
-      en: "After the pronoun *den* comes the subject *ich*; the conjugated *habe* goes last, after *getroffen*."
-      fa: "پس از ضمیر *den* فاعل *ich* می‌آید و فعل صرف‌شدهٔ *habe* در آخر، پس از *getroffen*."
+      en: "After the pronoun *den* comes the [[subjekt]], *ich*. The [[konjugiertes-verb]] *habe* goes last, after *getroffen*."
+      fa: "بعد از *den*، [[subjekt]] جمله می‌آید، یعنی *ich*. فعل *habe* آخر از همه می‌آید، بعد از *getroffen*."
       de: "Nach *den* kommt das Subjekt *ich*. Das konjugierte Verb *habe* steht ganz am Ende, nach *getroffen*."
   - id: order-2
     type: word-order
@@ -351,8 +369,8 @@ questions:
     answers:
       - ["wo ist der Kuchen,", den, du, heute, gebacken, hast]
     explanation:
-      en: "After the pronoun *den* comes the subject *du*; the conjugated *hast* goes last."
-      fa: "پس از ضمیر *den* فاعل *du* می‌آید و فعل صرف‌شدهٔ *hast* در آخر."
+      en: "After the pronoun *den* comes the [[subjekt]], *du*. The [[konjugiertes-verb]] *hast* goes last."
+      fa: "بعد از *den*، [[subjekt]] جمله می‌آید، یعنی *du*. فعل *hast* آخر از همه می‌آید."
       de: "Nach *den* kommt das Subjekt *du*. Das konjugierte Verb *hast* steht am Ende."
   - id: match-1
     type: matching
@@ -361,8 +379,8 @@ questions:
       - ["die Bluse, ___ ich kaufe", die]
       - ["das Hemd, ___ ich kaufe", das]
     explanation:
-      en: "Each pronoun is the object of *kaufe*, so the *Akkusativ*: only the masculine changes, *der Rock* to *den*."
-      fa: "در هر سه، ضمیر موصولی مفعول *kaufe* است و در حالت *Akkusativ* می‌آید؛ فقط مذکر تغییر می‌کند: *den* برای *der Rock*."
+      en: "Each pronoun is the [[objekt]] of *kaufe*, so it is in the [[akkusativ]]. Only *der* changes: *der Rock*, so *den*."
+      fa: "در هر سه، [[relativpronomen]] [[objekt]] *kaufe* است و در [[akkusativ]] می‌آید. فقط *der* عوض می‌شود: *der Rock*، پس *den*."
       de: "Das Pronomen ist immer das Objekt von *kaufe*, also Akkusativ. Nur das Maskulinum ändert sich: *der Rock*, *den*."
 
 review:

@@ -9,30 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-062, grammar-066]
 title:
   en: "Verbs with *Dativ* + *Akkusativ*"
-  fa: "فعل‌هایی با حالت *Dativ* و حالت *Akkusativ*"
+  fa: "فعل‌هایی با *Dativ* و *Akkusativ*"
   de: "Verben mit Dativ + Akkusativ"
 
 explanations:
   en:
-    rule: >
-      Many verbs take two objects: a person in the *Dativ* (*Wem?*) and a
-      thing in the *Akkusativ* (*Was?*). The person gets the thing, or the
-      action is done for them: *Er hat seiner Frau Blumen geschenkt.* Such
-      verbs are *geben*, *schenken*, *zeigen*, *bringen*, *schicken*,
-      *erklären*, *kaufen*, *leihen*, *empfehlen*, *sagen* and *erzählen*.
-      German needs no preposition for "to" or "for": *Ich gebe dem Kind den
-      Ball*, never *zu dem Kind*. The person is often a pronoun in the
-      *Dativ*: *Kannst du mir das Salz geben?*
+    rule: |
+      English says "I give the child the ball", with the person first and no "to". German does the same: *Ich gebe dem Kind den Ball.* The person is in the [[dativ]], and the thing is in the [[akkusativ]].
+    points:
+      - |
+        The person gets the thing, or the action is done for them: *Er hat seiner Frau Blumen geschenkt.* Ask *Wem?* (to whom?) for the person and *Was?* (what?) for the thing.
+      - |
+        Verbs that work like this: *geben*, *schenken*, *zeigen*, *bringen*, *schicken*, *erklären*, *kaufen*, *leihen*, *empfehlen*, *sagen* and *erzählen*.
+      - |
+        English can also say "to the child", but German puts no [[praeposition]] before this person: *Ich gebe dem Kind den Ball*, never *zu dem Kind*. The [[dativ]] alone shows who gets the thing.
+      - |
+        The person is often a [[personalpronomen]] in the [[dativ]], such as *mir* (to me): *Kannst du mir das Salz geben?*
   fa:
-    rule: >
-      بسیاری از فعل‌ها دو مفعول می‌گیرند: شخص در حالت *Dativ* (*Wem?*، به چه
-      کسی؟) و چیز در حالت *Akkusativ* (*Was?*، چه چیزی را؟). آن چیز به شخص
-      می‌رسد یا کار برای او انجام می‌شود: *Er hat seiner Frau Blumen
-      geschenkt.* از این فعل‌ها *geben*، *schenken*، *zeigen*، *bringen*،
-      *schicken*، *erklären*، *kaufen*، *leihen*، *empfehlen*، *sagen* و
-      *erzählen* هستند. فارسی برای شخص «به» یا «برای» می‌آورد، ولی آلمانی
-      حرف اضافه لازم ندارد: *Ich gebe dem Kind den Ball*، هرگز *zu dem Kind*.
-      شخص اغلب ضمیری در حالت *Dativ* است: *Kannst du mir das Salz geben?*
+    rule: |
+      در فارسی می‌گوییم «توپ را به بچه می‌دهم»: آدم با «به» می‌آید و چیز با «را». در زبان آلمانی آدم در [[dativ]] است و چیز در [[akkusativ]]: *Ich gebe dem Kind den Ball.*
+    points:
+      - |
+        آدم آن چیز را می‌گیرد، یا کار برای او انجام می‌شود: *Er hat seiner Frau Blumen geschenkt.* (او به همسرش گل هدیه داد). برای آدم بپرسید *Wem?* (به چه کسی) و برای چیز *Was?* (چه چیزی را).
+      - |
+        فعل‌هایی که این‌طورند: *geben* (دادن)، *schenken* (هدیه دادن)، *zeigen* (نشان دادن)، *bringen* (آوردن)، *schicken* (فرستادن)، *erklären* (توضیح دادن)، *kaufen* (خریدن)، *leihen* (قرض دادن)، *empfehlen* (پیشنهاد کردن)، *sagen* (گفتن) و *erzählen* (تعریف کردن).
+      - |
+        در فارسی پیش از آدم «به» یا «برای» می‌آید، ولی در زبان آلمانی هیچ [[praeposition]] نمی‌آید: *Ich gebe dem Kind den Ball*، نه *zu dem Kind*. خود [[dativ]] نشان می‌دهد که چه کسی آن چیز را می‌گیرد.
+      - |
+        آدم اغلب یک [[personalpronomen]] در [[dativ]] است، مثل *mir* (به من): *Kannst du mir das Salz geben?* (می‌توانی نمک را به من بدهی؟)
   de:
     rule: >
       Viele Verben haben zwei Objekte: eine Person im Dativ (*Wem?*) und eine
@@ -43,14 +47,26 @@ explanations:
       *Ich gebe dem Kind den Ball*, nicht *zu dem Kind*. Oft ist die Person
       ein Pronomen: *Kannst du mir das Salz geben?*
 
+# Two objects after the verb: the person (Dativ), then the thing (Akkusativ).
+patterns:
+  - slots:
+      - de: Ich
+        role: subject
+      - de: zeige
+        role: verb
+      - de: dem Gast
+        role: object
+      - de: das Zimmer
+        role: object
+
 # The article-change table of content/README.md with both cases of the
 # topic beside the Nominativ: the person in the Dativ, the thing in the
 # Akkusativ. Each example has one of each.
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Dativ* (*Wem?*)", fa: "حالت *Dativ* (*Wem?*)", de: "Dativ (*Wem?*)" }
-    - { en: "*Akkusativ* (*Was?*)", fa: "حالت *Akkusativ* (*Was?*)", de: "Akkusativ (*Was?*)" }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Dativ* (*Wem?*)", fa: "*Dativ* (*Wem?*)", de: "Dativ (*Wem?*)" }
+    - { en: "*Akkusativ* (*Was?*)", fa: "*Akkusativ* (*Was?*)", de: "Akkusativ (*Was?*)" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Vater, dem Vater, den Vater, Ich gebe dem Vater den Schlüssel.]
@@ -94,26 +110,26 @@ mistakes:
   - wrong: Ich gebe das Buch zu meinem Bruder.
     right: Ich gebe meinem Bruder das Buch.
     why:
-      en: 'English says "to my brother", but German needs no preposition: the *Dativ* alone says who gets it.'
-      fa: "در فارسی می‌گوییم «به برادرم»، ولی در آلمانی حرف اضافه لازم نیست: حالت *Dativ* به‌تنهایی گیرنده را نشان می‌دهد."
+      en: 'English says "to my brother", but German needs no [[praeposition]] here. The [[dativ]] alone says who gets the book: *meinem Bruder*.'
+      fa: "در فارسی می‌گوییم «به برادرم»، ولی در زبان آلمانی این‌جا [[praeposition]] لازم نیست. خود [[dativ]] نشان می‌دهد چه کسی کتاب را می‌گیرد: *meinem Bruder*."
       de: "Hier braucht man keine Präposition. Der Dativ zeigt allein, wer das Buch bekommt."
   - wrong: Er schenkt seine Frau Blumen.
     right: Er schenkt seiner Frau Blumen.
     why:
-      en: "The person who gets the present is in the *Dativ*: *seiner Frau*. The present is the *Akkusativ*."
-      fa: "کسی که هدیه به او داده می‌شود در حالت *Dativ* می‌آید: *seiner Frau*. خود هدیه در حالت *Akkusativ* است."
+      en: "The person who gets the present is in the [[dativ]]: *seiner Frau*. The present itself is in the [[akkusativ]]."
+      fa: "کسی که هدیه را می‌گیرد در [[dativ]] می‌آید: *seiner Frau*. خود هدیه در [[akkusativ]] است."
       de: "Die Person, die das Geschenk bekommt, steht im Dativ: *seiner Frau*. Das Geschenk steht im Akkusativ."
   - wrong: Ich zeige dem Gast der Weg.
     right: Ich zeige dem Gast den Weg.
     why:
-      en: "The thing that is shown is in the *Akkusativ*: *der Weg* becomes *den Weg*."
-      fa: "چیزی که نشان داده می‌شود در حالت *Akkusativ* می‌آید: *der Weg* به *den Weg* تبدیل می‌شود."
+      en: "The thing that is shown is in the [[akkusativ]]: *der Weg* becomes *den Weg*."
+      fa: "چیزی که نشان می‌دهید در [[akkusativ]] می‌آید: *der Weg* می‌شود *den Weg*."
       de: "Die Sache steht im Akkusativ: *der Weg* wird zu *den Weg*."
   - wrong: Kannst du mich das erklären?
     right: Kannst du mir das erklären?
     why:
-      en: "*Das* is what is explained (*Akkusativ*); the person it is explained to takes the *Dativ*: *mir*, not *mich*."
-      fa: "*das* چیزی است که توضیح داده می‌شود (حالت *Akkusativ*)؛ شخص در حالت *Dativ* می‌آید: *mir*، نه *mich*."
+      en: "*Das* is the thing that is explained, in the [[akkusativ]]. The person it is explained to is in the [[dativ]]: *mir*, not *mich*."
+      fa: "*das* چیزی است که توضیح داده می‌شود و در [[akkusativ]] است. آدمی که برایش توضیح می‌دهند در [[dativ]] می‌آید: *mir*، نه *mich*."
       de: "*Das* ist die Sache (Akkusativ). Die Person steht im Dativ: *mir*, nicht *mich*."
 
 questions:
@@ -123,8 +139,8 @@ questions:
     options: [seiner, seine, seinen]
     answer: seiner
     explanation:
-      en: "His wife gets the flowers (*Wem?*), so the *Dativ*: *seiner Frau*."
-      fa: "گل به همسرش داده می‌شود (*Wem?*)، پس حالت *Dativ* می‌آید: *seiner Frau*."
+      en: "His wife gets the flowers (*Wem?*), so she is in the [[dativ]]: *seiner Frau*."
+      fa: "همسرش گل‌ها را می‌گیرد (*Wem?*)، پس در [[dativ]] می‌آید: *seiner Frau*."
       de: "Seine Frau bekommt die Blumen (*Wem?*). Darum Dativ: *seiner Frau*."
   - id: gap-2
     type: gap-fill
@@ -132,8 +148,8 @@ questions:
     options: [das, dem, den]
     answer: das
     explanation:
-      en: "The room is what is shown (*Was?*), so the *Akkusativ*: *das Zimmer* does not change."
-      fa: "اتاق چیزی است که نشان داده می‌شود (*Was?*)، پس در حالت *Akkusativ* می‌آید و *das Zimmer* تغییر نمی‌کند."
+      en: "The room is the thing that is shown (*Was?*), so it is in the [[akkusativ]]. *Das Zimmer* stays the same."
+      fa: "اتاق چیزی است که نشان داده می‌شود (*Was?*)، پس در [[akkusativ]] است. *das Zimmer* عوض نمی‌شود."
       de: "Das Zimmer ist die Sache (*Was?*). Akkusativ: *das Zimmer* bleibt gleich."
   - id: gap-3
     type: gap-fill
@@ -141,8 +157,8 @@ questions:
     options: [den, die, der]
     answer: den
     explanation:
-      en: "The guests get the bill: *Dativ* plural *den Gästen*."
-      fa: "صورت‌حساب به مهمان‌ها داده می‌شود: حالت *Dativ* جمع، *den Gästen*."
+      en: "The guests get the bill, so they are in the [[dativ]]. In the [[plural]] that is *den Gästen*."
+      fa: "مهمان‌ها صورت‌حساب را می‌گیرند، پس در [[dativ]] می‌آیند. در [[plural]]، *die* می‌شود *den*: *den Gästen*."
       de: "Die Gäste bekommen die Rechnung: Dativ Plural *den Gästen*."
   - id: gap-4
     type: gap-fill
@@ -150,8 +166,8 @@ questions:
     options: [mir, mich, ich]
     answer: mir
     explanation:
-      en: "The word is explained to me: the person is in the *Dativ*, *mir*."
-      fa: "واژه برای من توضیح داده می‌شود: شخص در حالت *Dativ* می‌آید، *mir*."
+      en: "The word is explained to me, so the person is in the [[dativ]]: *mir*."
+      fa: "کلمه برای من توضیح داده می‌شود، پس آدم در [[dativ]] است: *mir*."
       de: "Die Person steht im Dativ: *mir*. *Das Wort* ist der Akkusativ."
   - id: choice-1
     type: multiple-choice
@@ -159,8 +175,8 @@ questions:
     options: [meiner Freundin, meine Freundin, zu meiner Freundin]
     answer: meiner Freundin
     explanation:
-      en: "The person who gets the key is in the *Dativ*, without a preposition: *meiner Freundin*."
-      fa: "کسی که کلید به او داده می‌شود در حالت *Dativ* و بدون حرف اضافه می‌آید: *meiner Freundin*."
+      en: "The person who gets the key is in the [[dativ]], with no [[praeposition]]: *meiner Freundin*."
+      fa: "کسی که کلید را می‌گیرد در [[dativ]] می‌آید، بدون [[praeposition]]: *meiner Freundin*."
       de: "Die Person, die den Schlüssel bekommt, steht im Dativ, ohne Präposition: *meiner Freundin*."
   - id: choice-2
     type: multiple-choice
@@ -168,8 +184,8 @@ questions:
     options: [einen, einem, ein]
     answer: einen
     explanation:
-      en: "The letter is what is sent (*Was?*): *der Brief* in the *Akkusativ* is *einen Brief*."
-      fa: "نامه چیزی است که فرستاده می‌شود (*Was?*): *der Brief* در حالت *Akkusativ* می‌شود *einen Brief*."
+      en: "The letter is the thing that is sent (*Was?*). *Brief* goes with *der*, so in the [[akkusativ]] it is *einen Brief*."
+      fa: "نامه چیزی است که فرستاده می‌شود (*Was?*). *Brief* با *der* می‌آید، پس در [[akkusativ]] می‌شود *einen Brief*."
       de: "Der Brief ist die Sache (*Was?*). Akkusativ: *einen Brief*."
   - id: choice-3
     type: multiple-choice
@@ -177,8 +193,8 @@ questions:
     options: [mein Bruder, ich, mein Vater]
     answer: mein Bruder
     explanation:
-      en: "*Meinem Bruder* is the *Dativ*: the brother gets the bike."
-      fa: "*meinem Bruder* در حالت *Dativ* است: دوچرخه به برادر داده می‌شود."
+      en: "*Meinem Bruder* is in the [[dativ]]: the brother gets the bike."
+      fa: "*meinem Bruder* در [[dativ]] است، یعنی برادر دوچرخه را می‌گیرد."
       de: "*Meinem Bruder* ist der Dativ: Der Bruder bekommt das Fahrrad."
   - id: choice-4
     type: multiple-choice
@@ -186,88 +202,88 @@ questions:
     options: [Ihrer, Ihre, Ihren]
     answer: Ihrer
     explanation:
-      en: "*Wem?* asks for the *Dativ*: *ihrer Mutter*."
-      fa: "*Wem?* حالت *Dativ* را می‌پرسد: *ihrer Mutter*."
+      en: "*Wem?* asks for the [[dativ]]: *ihrer Mutter*."
+      fa: "*Wem?* سؤالِ [[dativ]] است: *ihrer Mutter*."
       de: "*Wem?* fragt nach dem Dativ: *ihrer Mutter*."
   - id: true-1
     type: true-false
     prompt: Ich bringe dir einen Kaffee.
     answer: true
     explanation:
-      en: "*Dir* is the person (*Dativ*), *einen Kaffee* the thing (*Akkusativ*). The sentence is correct."
-      fa: "*dir* شخص است (حالت *Dativ*) و *einen Kaffee* چیز (حالت *Akkusativ*). جمله درست است."
+      en: "*Dir* is the person, in the [[dativ]]. *Einen Kaffee* is the thing, in the [[akkusativ]]. The sentence is correct."
+      fa: "*dir* آدم است و در [[dativ]] می‌آید. *einen Kaffee* چیز است و در [[akkusativ]] می‌آید. جمله درست است."
       de: "*Dir* ist die Person (Dativ), *einen Kaffee* die Sache (Akkusativ). Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Wir erklären die Gäste den Weg.
     answer: false
     explanation:
-      en: "The guests are the people it is explained to, so the *Dativ*: *den Gästen*."
-      fa: "راه برای مهمان‌ها توضیح داده می‌شود، پس حالت *Dativ* می‌آید: *den Gästen*."
+      en: "The guests are the people it is explained to, so they are in the [[dativ]]: *den Gästen*."
+      fa: "راه را برای مهمان‌ها توضیح می‌دهیم، پس مهمان‌ها در [[dativ]] می‌آیند: *den Gästen*."
       de: "Die Gäste sind die Personen. Darum Dativ: *den Gästen*."
   - id: true-3
     type: true-false
     prompt: Kannst du mir deine Telefonnummer sagen?
     answer: true
     explanation:
-      en: "*Mir* is the person (*Dativ*), *deine Telefonnummer* the thing (*Akkusativ*). The sentence is correct."
-      fa: "*mir* شخص است (حالت *Dativ*) و *deine Telefonnummer* چیز (حالت *Akkusativ*). جمله درست است."
+      en: "*Mir* is the person, in the [[dativ]]. *Deine Telefonnummer* is the thing, in the [[akkusativ]]. The sentence is correct."
+      fa: "*mir* آدم است و در [[dativ]] می‌آید. *deine Telefonnummer* چیز است و در [[akkusativ]] می‌آید. جمله درست است."
       de: "*Mir* ist die Person (Dativ), *deine Telefonnummer* die Sache (Akkusativ). Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Ich gebe den Ball zu dem Kind.
     answer: false
     explanation:
-      en: "*Geben* needs no preposition: *Ich gebe dem Kind den Ball.*"
-      fa: "*geben* حرف اضافه نمی‌خواهد: *Ich gebe dem Kind den Ball.*"
+      en: "*Geben* needs no [[praeposition]] before the person: *Ich gebe dem Kind den Ball.*"
+      fa: "*geben* پیش از آدم هیچ [[praeposition]] نمی‌خواهد: *Ich gebe dem Kind den Ball.*"
       de: "Bei *geben* steht keine Präposition: *Ich gebe dem Kind den Ball.*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich schenke ___ (mein Vater) eine Uhr.
     answers: [meinem Vater, meinem]
     explanation:
-      en: "My father gets the watch: *Dativ*, *meinem Vater*."
-      fa: "ساعت به پدرم داده می‌شود: حالت *Dativ*، *meinem Vater*."
+      en: "My father gets the watch, so he is in the [[dativ]]: *meinem Vater*."
+      fa: "پدرم ساعت را می‌گیرد، پس در [[dativ]] می‌آید: *meinem Vater*."
       de: "Mein Vater bekommt die Uhr: Dativ, *meinem Vater*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Die Lehrerin erklärt ___ (die Schüler) die Grammatik.
     answers: [den Schülern, den]
     explanation:
-      en: "The pupils are the people it is explained to: *Dativ* plural, *den Schülern*, with *-n*."
-      fa: "دستور زبان برای دانش‌آموزان توضیح داده می‌شود: حالت *Dativ* جمع، *den Schülern*، با *-n*."
+      en: "The pupils are the people it is explained to, so they are in the [[dativ]]. In the [[plural]] the noun adds *-n*: *den Schülern*."
+      fa: "معلم دستور زبان را برای دانش‌آموزان توضیح می‌دهد، پس آن‌ها در [[dativ]] می‌آیند. در [[plural]]، خود اسم هم یک *-n* می‌گیرد: *den Schülern*."
       de: "Die Schüler sind die Personen: Dativ Plural, *den Schülern*, mit *-n*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Kannst du mir ___ (der Weg) zeigen?
     answers: [den Weg, den]
     explanation:
-      en: "The way is what is shown (*Was?*): *Akkusativ*, *den Weg*."
-      fa: "راه چیزی است که نشان داده می‌شود (*Was?*): حالت *Akkusativ*، *den Weg*."
+      en: "The way is the thing that is shown (*Was?*), so it is in the [[akkusativ]]: *den Weg*."
+      fa: "راه چیزی است که نشان داده می‌شود (*Was?*)، پس در [[akkusativ]] می‌آید: *den Weg*."
       de: "Der Weg ist die Sache (*Was?*): Akkusativ, *den Weg*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Wir schicken ___ (unsere Oma) ein Paket.
     answers: [unserer Oma, unserer]
     explanation:
-      en: "Grandma gets the parcel: *Dativ*, *unserer Oma*."
-      fa: "بسته برای مادربزرگ فرستاده می‌شود: حالت *Dativ*، *unserer Oma*."
+      en: "Grandma gets the parcel, so she is in the [[dativ]]: *unserer Oma*."
+      fa: "مادربزرگ بسته را می‌گیرد، پس در [[dativ]] می‌آید: *unserer Oma*."
       de: "Die Oma bekommt das Paket: Dativ, *unserer Oma*."
   - id: error-1
     type: find-error
     prompt: Ich gebe meinem Bruder der Ball.
     answer: der
     explanation:
-      en: "The ball is the thing (*Akkusativ*): *der Ball* becomes *den Ball*."
-      fa: "توپ چیزی است که داده می‌شود (حالت *Akkusativ*): *der Ball* به *den Ball* تبدیل می‌شود."
+      en: "The ball is the thing, so it is in the [[akkusativ]]: *der Ball* becomes *den Ball*."
+      fa: "توپ چیزی است که داده می‌شود، پس در [[akkusativ]] می‌آید: *der Ball* می‌شود *den Ball*."
       de: "Der Ball ist die Sache (Akkusativ): *der Ball* wird zu *den Ball*."
   - id: error-2
     type: find-error
     prompt: Er zeigt seine Freundin die Stadt.
     answer: seine
     explanation:
-      en: "His girlfriend is the person who is shown the town: *Dativ*, *seiner Freundin*."
-      fa: "شهر به دوست او نشان داده می‌شود: حالت *Dativ*، *seiner Freundin*."
+      en: "His girlfriend is the person who is shown the town, so she is in the [[dativ]]: *seiner Freundin*."
+      fa: "او شهر را به دوستش نشان می‌دهد، پس دوستش در [[dativ]] می‌آید: *seiner Freundin*."
       de: "Die Freundin ist die Person: Dativ, *seiner Freundin*."
   - id: match-1
     type: matching
@@ -276,8 +292,8 @@ questions:
       - [zeigt ___ Vater den Weg, dem]
       - [bringt ___ Kindern das Essen, den]
     explanation:
-      en: "Each person is in the *Dativ*: *der Mutter*, *dem Vater* and plural *den Kindern*."
-      fa: "هر سه شخص در حالت *Dativ* هستند: *der Mutter*، *dem Vater* و برای جمع *den Kindern*."
+      en: "Each person is in the [[dativ]]: *der Mutter*, *dem Vater*, and in the [[plural]] *den Kindern*."
+      fa: "هر سه آدم در [[dativ]] هستند: *der Mutter*، *dem Vater* و در [[plural]] *den Kindern*."
       de: "Alle Personen stehen im Dativ: *der Mutter*, *dem Vater* und im Plural *den Kindern*."
   - id: order-1
     type: word-order
@@ -285,8 +301,8 @@ questions:
       - [was, schenkst, du, deiner Mutter]
     end: "?"
     explanation:
-      en: "The question word comes first and the verb second; *deiner Mutter* is the person (*Dativ*)."
-      fa: "واژهٔ پرسشی در آغاز و فعل در جایگاه دوم می‌آید؛ *deiner Mutter* شخص است (حالت *Dativ*)."
+      en: "The [[fragewort]] *was* comes first and the verb is in [[position-2]]. *Deiner Mutter* is the person, in the [[dativ]]."
+      fa: "اول *was* می‌آید، که یک [[fragewort]] است، و فعل در [[position-2]] است. *deiner Mutter* آدم است و در [[dativ]] می‌آید."
       de: "Das Fragewort steht am Anfang, das Verb auf Position 2. *Deiner Mutter* ist die Person (Dativ)."
 
 review:

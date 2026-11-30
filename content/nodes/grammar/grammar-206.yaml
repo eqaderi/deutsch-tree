@@ -9,33 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-073, grammar-085]
 title:
   en: "Adjectives as neuter nouns"
-  fa: "صفت به‌عنوان اسم خنثی (*etwas Neues*، *nichts Besonderes*)"
+  fa: "*Adjektiv* (صفت) به‌عنوان اسم با *das*: *etwas Neues*"
   de: "Adjektive als neutrale Nomen (*etwas Neues*, *nichts Besonderes*)"
 
 explanations:
   en:
-    rule: >
-      An adjective can also name a thing or an idea: *etwas Neues*
-      (something new), *nichts Besonderes* (nothing special), *das Gute*
-      (the good thing). It is then a neuter noun and is written with a
-      capital letter. After *etwas*, *nichts*, *viel* and *wenig* it takes
-      *-es*: *etwas Neues*, *nichts Gutes*, *viel Interessantes*, *wenig
-      Neues*. After *alles* and *das* it takes *-e*: *alles Gute*, *das
-      Schöne*, also with a superlative (*das Beste*, *das Wichtigste*). The
-      *Akkusativ* has the same form: *Ich habe etwas Schönes gekauft.*
-      *Alles Gute!* and *Alles Liebe!* are fixed wishes for a birthday or at
-      the end of a letter.
+    rule: |
+      English says "something new" and "nothing special", and German does the same: *etwas Neues*, *nichts Besonderes*. But in German the [[adjektiv]] has become a noun here. It is written with a capital letter, and its end changes.
+    points:
+      - |
+        After *etwas*, *nichts*, *viel* (much) and *wenig* (little), the [[adjektiv]] ends in *-es*: *etwas Neues*, *nichts Gutes*, *viel Interessantes*. No [[artikel]] comes before it, so it takes the end of *das* itself.
+      - |
+        After *alles* (everything) and *das*, it ends in *-e*: *alles Gute*, *das Gute* (the good thing). The [[superlativ]] does the same: *das Beste* (the best thing), *das Wichtigste* (the most important thing).
+      - |
+        In the [[akkusativ]] the forms stay the same: *Ich habe etwas Schönes gekauft.*
+      - |
+        *Alles Gute!* and *Alles Liebe!* are fixed wishes, for a birthday or at the end of a letter.
   fa:
-    rule: >
-      صفت می‌تواند نام یک چیز یا یک مفهوم هم باشد: *etwas Neues* (چیزی تازه)،
-      *nichts Besonderes* (هیچ چیز خاصی) و *das Gute* (نکتهٔ خوب).
-      در این حالت اسم خنثی است و با حرف بزرگ نوشته می‌شود. پس از *etwas*،
-      *nichts*، *viel* و *wenig* پایانهٔ *-es* می‌گیرد: *etwas Neues*، *nichts
-      Gutes*، *viel Interessantes* و *wenig Neues*. پس از *alles* و *das*
-      پایانهٔ *-e* می‌گیرد: *alles Gute* و *das Schöne*، و نیز با صفت عالی
-      (*das Beste*، *das Wichtigste*). در حالت *Akkusativ* (حالت مفعولی) هم
-      همین شکل می‌آید: *Ich habe etwas Schönes gekauft.* عبارت‌های *Alles
-      Gute!* و *Alles Liebe!* آرزوهای ثابتی‌اند برای تولد یا پایان نامه.
+    rule: |
+      در فارسی می‌گوییم «چیز تازه‌ای» یا «هیچ‌چیز خاصی». در زبان آلمانی هم *etwas* (چیزی) و *nichts* (هیچ‌چیز) همین‌طور پیش از یک [[adjektiv]] می‌آیند: *etwas Neues*، *nichts Besonderes*. ولی این‌جا [[adjektiv]] اسم شده است، پس با حرف بزرگ نوشته می‌شود و آخرش عوض می‌شود.
+    points:
+      - |
+        بعد از *etwas*، *nichts*، *viel* (زیاد) و *wenig* (کم)، [[adjektiv]] با *-es* تمام می‌شود: *etwas Neues*، *nichts Gutes*، *viel Interessantes*. چون هیچ [[artikel]] پیش از آن نیامده، [[adjektiv]] خودش آخر *das* را می‌گیرد.
+      - |
+        بعد از *alles* (همه) و *das*، [[adjektiv]] با *-e* تمام می‌شود: *alles Gute*، *das Gute* (نکتهٔ خوب). [[superlativ]] هم همین‌طور است: *das Beste* (بهترین چیز)، *das Wichtigste* (مهم‌ترین چیز).
+      - |
+        در [[akkusativ]] هم همین شکل‌ها می‌آیند: *Ich habe etwas Schönes gekauft.* (چیز قشنگی خریدم)
+      - |
+        *Alles Gute!* و *Alles Liebe!* دو آرزوی ثابت‌اند که آلمانی‌زبان‌ها برای تولد می‌گویند یا آخر نامه می‌نویسند.
   de:
     rule: >
       Ein Adjektiv kann auch eine Sache sein: *etwas Neues*, *nichts
@@ -54,13 +55,13 @@ explanations:
 # groups of words.
 table:
   columns:
-    - { en: Adjective, fa: صفت, de: Adjektiv }
+    - { en: Adjective, fa: "*Adjektiv*", de: Adjektiv }
     - {
         en: "After *etwas*, *nichts*, *viel*, *wenig*",
-        fa: "پس از *etwas*، *nichts*، *viel*، *wenig*",
+        fa: "بعد از *etwas*، *nichts*، *viel*، *wenig*",
         de: "Nach *etwas*, *nichts*, *viel*, *wenig*",
       }
-    - { en: "After *alles*, *das*", fa: "پس از *alles*، *das*", de: "Nach *alles*, *das*" }
+    - { en: "After *alles*, *das*", fa: "بعد از *alles*، *das*", de: "Nach *alles*, *das*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [neu, etwas Neues, alles Neue, Gibt es etwas Neues?]
@@ -104,26 +105,26 @@ mistakes:
   - wrong: Gibt es etwas neues?
     right: Gibt es etwas Neues?
     why:
-      en: "Used as a noun, the adjective is written with a capital letter: *etwas Neues*."
-      fa: "صفتی که به‌عنوان اسم به کار رود با حرف بزرگ نوشته می‌شود: *etwas Neues*."
+      en: "An [[adjektiv]] that stands for a thing is a noun, so it has a capital letter: *etwas Neues*."
+      fa: "وقتی [[adjektiv]] جای اسم می‌نشیند، خودش اسم است و با حرف بزرگ نوشته می‌شود: *etwas Neues*."
       de: "Als Nomen schreibt man das Adjektiv groß: *etwas Neues*."
   - wrong: Alles Gutes zum Geburtstag!
     right: Alles Gute zum Geburtstag!
     why:
-      en: "After *alles* the ending is *-e*: *alles Gute*."
-      fa: "پس از *alles* پایانه *-e* است: *alles Gute*."
+      en: "After *alles* the [[adjektiv]] ends in *-e*: *alles Gute*."
+      fa: "بعد از *alles*، [[adjektiv]] با *-e* تمام می‌شود: *alles Gute*."
       de: "Nach *alles* ist die Endung *-e*: *alles Gute*."
   - wrong: Wir haben nichts Gefährliche erlebt.
     right: Wir haben nichts Gefährliches erlebt.
     why:
-      en: "After *nichts* the ending is *-es*: *nichts Gefährliches*."
-      fa: "پس از *nichts* پایانه *-es* است: *nichts Gefährliches*."
+      en: "After *nichts* the [[adjektiv]] ends in *-es*: *nichts Gefährliches*."
+      fa: "بعد از *nichts*، [[adjektiv]] با *-es* تمام می‌شود: *nichts Gefährliches*."
       de: "Nach *nichts* ist die Endung *-es*: *nichts Gefährliches*."
   - wrong: Das Gutes an der Wohnung ist der Balkon.
     right: Das Gute an der Wohnung ist der Balkon.
     why:
-      en: "After *das* the ending is *-e*: *das Gute*."
-      fa: "پس از *das* پایانه *-e* است: *das Gute*."
+      en: "After *das* the [[adjektiv]] ends in *-e*: *das Gute*."
+      fa: "بعد از *das*، [[adjektiv]] با *-e* تمام می‌شود: *das Gute*."
       de: "Nach *das* ist die Endung *-e*: *das Gute*."
 
 questions:
@@ -133,8 +134,8 @@ questions:
     options: [Neue, Neues, Neuen]
     answer: Neues
     explanation:
-      en: "After *etwas* the ending is *-es*: *etwas Neues*."
-      fa: "پس از *etwas* پایانه *-es* است: *etwas Neues*."
+      en: "After *etwas* the [[adjektiv]] ends in *-es*: *etwas Neues*."
+      fa: "بعد از *etwas*، [[adjektiv]] با *-es* تمام می‌شود: *etwas Neues*."
       de: "Nach *etwas* ist die Endung *-es*: *etwas Neues*."
   - id: gap-2
     type: gap-fill
@@ -142,8 +143,8 @@ questions:
     options: [Gute, Gutes, Guten]
     answer: Gute
     explanation:
-      en: "After *alles* the ending is *-e*: *Alles Gute!*"
-      fa: "پس از *alles* پایانه *-e* است: *Alles Gute!*"
+      en: "After *alles* the [[adjektiv]] ends in *-e*: *Alles Gute!*"
+      fa: "بعد از *alles*، [[adjektiv]] با *-e* تمام می‌شود: *Alles Gute!*"
       de: "Nach *alles* ist die Endung *-e*: *Alles Gute!*"
   - id: gap-3
     type: gap-fill
@@ -151,8 +152,8 @@ questions:
     options: [Interessante, Interessanten, Interessantes]
     answer: Interessantes
     explanation:
-      en: "After *viel* the ending is *-es*: *viel Interessantes*."
-      fa: "پس از *viel* پایانه *-es* است: *viel Interessantes*."
+      en: "After *viel* the [[adjektiv]] ends in *-es*: *viel Interessantes*."
+      fa: "بعد از *viel*، [[adjektiv]] با *-es* تمام می‌شود: *viel Interessantes*."
       de: "Nach *viel* ist die Endung *-es*: *viel Interessantes*."
   - id: gap-4
     type: gap-fill
@@ -160,8 +161,8 @@ questions:
     options: [Schöne, Schönes, Schönen]
     answer: Schöne
     explanation:
-      en: "After *das* the ending is *-e*: *das Schöne*."
-      fa: "پس از *das* پایانه *-e* است: *das Schöne*."
+      en: "After *das* the [[adjektiv]] ends in *-e*: *das Schöne*."
+      fa: "بعد از *das*، [[adjektiv]] با *-e* تمام می‌شود: *das Schöne*."
       de: "Nach *das* ist die Endung *-e*: *das Schöne*."
   - id: choice-1
     type: multiple-choice
@@ -169,8 +170,8 @@ questions:
     options: [gefährlich, Gefährliche, Gefährliches]
     answer: Gefährliches
     explanation:
-      en: "After *nichts* the adjective is a noun with *-es* and a capital letter: *nichts Gefährliches*."
-      fa: "پس از *nichts* صفت به اسم تبدیل می‌شود، با پایانهٔ *-es* و حرف بزرگ: *nichts Gefährliches*."
+      en: "After *nichts* the [[adjektiv]] becomes a noun. So it has a capital letter and ends in *-es*: *nichts Gefährliches*."
+      fa: "بعد از *nichts*، [[adjektiv]] اسم می‌شود. پس با حرف بزرگ نوشته می‌شود و با *-es* تمام می‌شود: *nichts Gefährliches*."
       de: "Nach *nichts* ist das Adjektiv ein Nomen, mit *-es* und groß: *nichts Gefährliches*."
   - id: choice-2
     type: multiple-choice
@@ -178,8 +179,8 @@ questions:
     options: [Lieben, Liebe, Liebes]
     answer: Liebe
     explanation:
-      en: "After *alles* the ending is *-e*: *alles Liebe*."
-      fa: "پس از *alles* پایانه *-e* است: *alles Liebe*."
+      en: "After *alles* the [[adjektiv]] ends in *-e*: *alles Liebe*."
+      fa: "بعد از *alles*، [[adjektiv]] با *-e* تمام می‌شود: *alles Liebe*."
       de: "Nach *alles* ist die Endung *-e*: *alles Liebe*."
   - id: choice-3
     type: multiple-choice
@@ -187,96 +188,96 @@ questions:
     options: [Neues, Neue, neu]
     answer: Neues
     explanation:
-      en: "After *wenig* the ending is *-es*: *wenig Neues*."
-      fa: "پس از *wenig* پایانه *-es* است: *wenig Neues*."
+      en: "After *wenig* the [[adjektiv]] ends in *-es*: *wenig Neues*."
+      fa: "بعد از *wenig*، [[adjektiv]] با *-es* تمام می‌شود: *wenig Neues*."
       de: "Nach *wenig* ist die Endung *-es*: *wenig Neues*."
   - id: true-1
     type: true-false
     prompt: Hast du etwas Schönes gekauft?
     answer: true
     explanation:
-      en: "After *etwas* the ending is *-es*, with a capital letter: *etwas Schönes*. The sentence is correct."
-      fa: "پس از *etwas* پایانه *-es* است و واژه با حرف بزرگ نوشته می‌شود: *etwas Schönes*. جمله درست است."
+      en: "After *etwas* the [[adjektiv]] has a capital letter and ends in *-es*: *etwas Schönes*. The sentence is correct."
+      fa: "بعد از *etwas*، [[adjektiv]] با حرف بزرگ نوشته می‌شود و با *-es* تمام می‌شود: *etwas Schönes*. جمله درست است."
       de: "Nach *etwas* ist die Endung *-es*, und man schreibt groß: *etwas Schönes*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Ich habe heute nichts neues gehört.
     answer: false
     explanation:
-      en: "Used as a noun, the adjective is written with a capital letter: *nichts Neues*."
-      fa: "صفتی که به‌عنوان اسم به کار رود با حرف بزرگ نوشته می‌شود: *nichts Neues*."
+      en: "An [[adjektiv]] that stands for a thing is a noun, so it has a capital letter: *nichts Neues*."
+      fa: "وقتی [[adjektiv]] جای اسم می‌نشیند، خودش اسم است و با حرف بزرگ نوشته می‌شود: *nichts Neues*."
       de: "Als Nomen schreibt man das Adjektiv groß: *nichts Neues*."
   - id: true-3
     type: true-false
     prompt: Alles Gutes zum Geburtstag!
     answer: false
     explanation:
-      en: "After *alles* the ending is *-e*: *Alles Gute!*"
-      fa: "پس از *alles* پایانه *-e* است: *Alles Gute!*"
+      en: "After *alles* the [[adjektiv]] ends in *-e*: *Alles Gute!*"
+      fa: "بعد از *alles*، [[adjektiv]] با *-e* تمام می‌شود: *Alles Gute!*"
       de: "Nach *alles* ist die Endung *-e*: *Alles Gute!*"
   - id: true-4
     type: true-false
     prompt: Das Wichtigste ist die Gesundheit.
     answer: true
     explanation:
-      en: "After *das* the superlative takes *-e*: *das Wichtigste*. The sentence is correct."
-      fa: "پس از *das* صفت عالی پایانهٔ *-e* می‌گیرد: *das Wichtigste*. جمله درست است."
+      en: "After *das* the [[superlativ]] ends in *-e* too: *das Wichtigste*. The sentence is correct."
+      fa: "بعد از *das*، [[superlativ]] هم با *-e* تمام می‌شود: *das Wichtigste*. جمله درست است."
       de: "Nach *das* hat der Superlativ *-e*: *das Wichtigste*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Gibt es bei dir etwas ___ (neu)?
     answers: [Neues]
     explanation:
-      en: "After *etwas*: *-es* and a capital letter, *etwas Neues*."
-      fa: "پس از *etwas*: پایانهٔ *-es* و حرف بزرگ، *etwas Neues*."
+      en: "After *etwas* the [[adjektiv]] has a capital letter and ends in *-es*: *etwas Neues*."
+      fa: "بعد از *etwas*، [[adjektiv]] با حرف بزرگ نوشته می‌شود و با *-es* تمام می‌شود: *etwas Neues*."
       de: "Nach *etwas*: *-es* und groß, *etwas Neues*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Ich wünsche dir alles ___ (gut) für die Prüfung.
     answers: [Gute]
     explanation:
-      en: "After *alles* the ending is *-e*: *alles Gute*."
-      fa: "پس از *alles* پایانه *-e* است: *alles Gute*."
+      en: "After *alles* the [[adjektiv]] ends in *-e*: *alles Gute*."
+      fa: "بعد از *alles*، [[adjektiv]] با *-e* تمام می‌شود: *alles Gute*."
       de: "Nach *alles* ist die Endung *-e*: *alles Gute*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: In Rom haben wir viel ___ (interessant) gesehen.
     answers: [Interessantes]
     explanation:
-      en: "After *viel* the ending is *-es*: *viel Interessantes*."
-      fa: "پس از *viel* پایانه *-es* است: *viel Interessantes*."
+      en: "After *viel* the [[adjektiv]] ends in *-es*: *viel Interessantes*."
+      fa: "بعد از *viel*، [[adjektiv]] با *-es* تمام می‌شود: *viel Interessantes*."
       de: "Nach *viel* ist die Endung *-es*: *viel Interessantes*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Im Fernsehen kommt heute nichts ___ (gut).
     answers: [Gutes]
     explanation:
-      en: "After *nichts* the ending is *-es*: *nichts Gutes*."
-      fa: "پس از *nichts* پایانه *-es* است: *nichts Gutes*."
+      en: "After *nichts* the [[adjektiv]] ends in *-es*: *nichts Gutes*."
+      fa: "بعد از *nichts*، [[adjektiv]] با *-es* تمام می‌شود: *nichts Gutes*."
       de: "Nach *nichts* ist die Endung *-es*: *nichts Gutes*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Das ___ (gut) an dem Job ist das Team.
     answers: [Gute, Beste]
     explanation:
-      en: "After *das* the ending is *-e*: *das Gute*; the superlative *das Beste* is right too."
-      fa: "پس از *das* پایانه *-e* است: *das Gute*؛ صفت عالی *das Beste* هم درست است."
+      en: "After *das* the [[adjektiv]] ends in *-e*: *das Gute*. The [[superlativ]] *das Beste* is right too."
+      fa: "بعد از *das*، [[adjektiv]] با *-e* تمام می‌شود: *das Gute*. شکل [[superlativ]]، یعنی *das Beste*، هم درست است."
       de: "Nach *das* ist die Endung *-e*: *das Gute*. Der Superlativ *das Beste* ist auch richtig."
   - id: error-1
     type: find-error
     prompt: Hast du etwas süßes für die Kinder?
     answer: süßes
     explanation:
-      en: "Used as a noun, the adjective is written with a capital letter: *etwas Süßes*."
-      fa: "صفتی که به‌عنوان اسم به کار رود با حرف بزرگ نوشته می‌شود: *etwas Süßes*."
+      en: "An [[adjektiv]] that stands for a thing is a noun, so it has a capital letter: *etwas Süßes*."
+      fa: "وقتی [[adjektiv]] جای اسم می‌نشیند، خودش اسم است و با حرف بزرگ نوشته می‌شود: *etwas Süßes*."
       de: "Als Nomen schreibt man das Adjektiv groß: *etwas Süßes*."
   - id: error-2
     type: find-error
     prompt: Ich wünsche dir alles Liebes zum Geburtstag.
     answer: Liebes
     explanation:
-      en: "After *alles* the ending is *-e*: *alles Liebe*."
-      fa: "پس از *alles* پایانه *-e* است: *alles Liebe*."
+      en: "After *alles* the [[adjektiv]] ends in *-e*: *alles Liebe*."
+      fa: "بعد از *alles*، [[adjektiv]] با *-e* تمام می‌شود: *alles Liebe*."
       de: "Nach *alles* ist die Endung *-e*: *alles Liebe*."
   - id: match-1
     type: matching
@@ -286,8 +287,8 @@ questions:
       - [das ___ (schön), Schöne]
       - [viel ___ (interessant), Interessantes]
     explanation:
-      en: "*-es* after *etwas*, *nichts*, *viel* and *wenig*; *-e* after *alles* and *das*."
-      fa: "پس از *etwas*، *nichts*، *viel* و *wenig* پایانهٔ *-es*؛ پس از *alles* و *das* پایانهٔ *-e*."
+      en: "After *etwas*, *nichts*, *viel* and *wenig* the [[adjektiv]] ends in *-es*; after *alles* and *das* it ends in *-e*."
+      fa: "بعد از *etwas*، *nichts*، *viel* و *wenig*، [[adjektiv]] با *-es* تمام می‌شود و بعد از *alles* و *das* با *-e*."
       de: "*-es* nach *etwas*, *nichts*, *viel* und *wenig*. *-e* nach *alles* und *das*."
 
 review:

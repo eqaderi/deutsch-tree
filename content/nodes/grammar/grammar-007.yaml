@@ -8,28 +8,35 @@ status: published
 recogniseOnly: false
 prerequisites: [grammar-001, grammar-002]
 title:
-  en: "*Imperativ*, *Sie*-form"
-  fa: "امر (*Imperativ*) با *Sie*"
+  en: "Imperative, *Sie*-form"
+  fa: "*Imperativ* (فعل امر) با *Sie*"
   de: "Imperativ mit *Sie*"
 
 explanations:
   en:
-    rule: >
-      The polite imperative (*Imperativ*) asks or tells one or more people you
-      call *Sie* to do something. Take the *Sie* form of the present tense and
-      put the verb first, with *Sie* right after it: *Sie kommen mit* becomes
-      *Kommen Sie bitte mit!* There is never a vowel change, and a separable
-      prefix still goes to the end. The one special form is *sein*: *Seien Sie
-      pünktlich!* *Bitte* makes the request polite.
+    rule: |
+      English starts a request with the verb: "Please wait here." German does the same in the [[imperativ]]: *Warten Sie bitte hier.* With people you call *Sie*, the verb keeps *Sie* right after it.
+    points:
+      - |
+        Start from the sentence with *Sie*: *Sie kommen mit.* Put the verb first and *Sie* right after it: *Kommen Sie mit!*
+      - |
+        The verb looks like the [[infinitiv]], so no letter changes: *Sprechen Sie!*, *Fahren Sie!*
+      - |
+        A [[trennbares-verb]] still sends its [[praefix]] to the end: *Machen Sie bitte das Fenster zu!*
+      - |
+        Only *sein* has its own form: *Seien Sie pünktlich!* *Bitte* (please) makes the request polite.
   fa:
-    rule: >
-      امر (*Imperativ*) مؤدبانه از یک یا چند نفر که آن‌ها را *Sie* خطاب
-      می‌کنیم، می‌خواهد کاری انجام دهند. صرف *Sie* در زمان حال را بردارید و
-      فعل را به آغاز جمله ببرید؛ *Sie* بلافاصله پس از آن می‌آید: *Sie kommen
-      mit* می‌شود *Kommen Sie bitte mit!* در این امر هیچ‌گاه واکه تغییر
-      نمی‌کند و پیشوند فعل جداشدنی همچنان به پایان جمله می‌رود. تنها شکل
-      ویژه از آنِ *sein* است: *Seien Sie pünktlich!* واژهٔ *bitte* درخواست را
-      مؤدبانه می‌کند.
+    rule: |
+      در فارسی برای خواستن کاری از کسی، فعل امر به کار می‌بریم: «لطفاً این‌جا منتظر بمانید». در زبان آلمانی به این شکل فعل [[imperativ]] می‌گویند. وقتی کسی را *Sie* (شما، رسمی) خطاب می‌کنید، فعل اول جمله می‌آید و *Sie* درست بعد از آن: *Warten Sie bitte hier.*
+    points:
+      - |
+        از جمله‌ای با *Sie* شروع کنید: *Sie kommen mit.* (شما هم می‌آیید). فعل را اول جمله بگذارید و *Sie* را درست بعد از آن: *Kommen Sie mit!*
+      - |
+        فعل با *Sie* همان شکل [[infinitiv]] را دارد و هیچ حرفی از آن عوض نمی‌شود: *Sprechen Sie!*، *Fahren Sie!*
+      - |
+        در [[trennbares-verb]]، [[praefix]] باز هم به آخر جمله می‌رود: *Machen Sie bitte das Fenster zu!* (لطفاً پنجره را ببندید).
+      - |
+        فقط *sein* شکل خودش را دارد: *Seien Sie pünktlich!* (سر وقت باشید). کلمهٔ *bitte* (لطفاً) درخواست را مؤدبانه می‌کند.
   de:
     rule: >
       Mit dem Imperativ mit *Sie* bittet man eine Person oder mehrere
@@ -38,10 +45,21 @@ explanations:
       Der Vokal ändert sich nie, und das Präfix steht am Ende. Bei *sein*
       heißt es: *Seien Sie pünktlich!*
 
+patterns:
+  - slots:
+      - de: Kommen
+        role: verb
+      - de: Sie
+        role: subject
+      - de: bitte
+        role: other
+      - de: mit
+        role: verb-end
+
 table:
   columns:
-    - { en: Infinitive, fa: مصدر, de: Infinitiv }
-    - { en: "*Imperativ* (*Sie*)", fa: "امر با *Sie*", de: "Imperativ (*Sie*)" }
+    - { en: Infinitive, fa: "*Infinitiv*", de: Infinitiv }
+    - { en: "Imperative (*Sie*)", fa: "*Imperativ* با *Sie*", de: "Imperativ (*Sie*)" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [warten, Warten Sie!, Warten Sie bitte hier!]
@@ -83,26 +101,26 @@ mistakes:
   - wrong: Kommen bitte mit!
     right: Kommen Sie bitte mit!
     why:
-      en: "The polite imperative keeps *Sie*, right after the verb."
-      fa: "امر مؤدبانه *Sie* را نگه می‌دارد، بلافاصله پس از فعل."
+      en: 'English leaves out "you", but German keeps *Sie*, right after the verb: *Kommen Sie bitte mit!*'
+      fa: "در فارسی «بیایید» بدون «شما» کامل است، ولی در زبان آلمانی *Sie* درست بعد از فعل لازم است: *Kommen Sie bitte mit!*"
       de: "Der Imperativ mit *Sie* braucht *Sie*, direkt nach dem Verb."
   - wrong: Sind Sie bitte pünktlich!
     right: Seien Sie bitte pünktlich!
     why:
-      en: "*Sein* has its own imperative form: *Seien Sie!*"
-      fa: "*sein* شکل امری ویژهٔ خود را دارد: *Seien Sie!*"
+      en: "*Sein* has its own form in the [[imperativ]]: *Seien Sie!*"
+      fa: "*sein* در [[imperativ]] شکل خودش را دارد: *Seien Sie!*"
       de: "*Sein* hat eine eigene Form: *Seien Sie!*"
   - wrong: Sprich Sie bitte langsam!
     right: Sprechen Sie bitte langsam!
     why:
-      en: "The *Sie* form never changes the vowel: *sprechen*, *Sprechen Sie!*"
-      fa: "در امر با *Sie* واکه هرگز تغییر نمی‌کند: *sprechen*، *Sprechen Sie!*"
+      en: "With *Sie* no letter of the verb changes: *sprechen*, *Sprechen Sie!*"
+      fa: "با *Sie* هیچ حرفی از فعل عوض نمی‌شود: *sprechen*، *Sprechen Sie!*"
       de: "Mit *Sie* ändert sich der Vokal nie: *sprechen*, *Sprechen Sie!*"
   - wrong: Machen Sie zu das Fenster!
     right: Machen Sie das Fenster zu!
     why:
-      en: "The prefix *zu* goes to the end, also in the imperative."
-      fa: "پیشوند *zu* در جملهٔ امری هم به پایان جمله می‌رود."
+      en: "The [[praefix]] *zu* goes to the end, in the [[imperativ]] too: *Machen Sie das Fenster zu!*"
+      fa: "*zu* یک [[praefix]] است و در [[imperativ]] هم به آخر جمله می‌رود: *Machen Sie das Fenster zu!*"
       de: "Das Präfix *zu* steht auch im Imperativ am Ende."
 
 # 20 questions, every question type.
@@ -113,8 +131,8 @@ questions:
     options: [Warten, Wartet, Warte]
     answer: Warten
     explanation:
-      en: "The polite imperative is the *Sie* form: *Warten Sie!*"
-      fa: "امر مؤدبانه همان صرف *Sie* است: *Warten Sie!*"
+      en: "With *Sie* the [[imperativ]] is the *Sie* form, *warten*, at the start: *Warten Sie!*"
+      fa: "در [[imperativ]] با *Sie*، فعل همان شکل *Sie* است، یعنی *warten*، و اول جمله می‌آید: *Warten Sie!*"
       de: "Der Imperativ mit *Sie* ist die *Sie*-Form: *Warten Sie!*"
   - id: gap-2
     type: gap-fill
@@ -122,8 +140,8 @@ questions:
     options: [Seien, Sind, Sein]
     answer: Seien
     explanation:
-      en: "*Sein* has a special form: *Seien Sie!*"
-      fa: "*sein* شکل ویژه‌ای دارد: *Seien Sie!*"
+      en: "*Sein* has its own form: *Seien Sie!*"
+      fa: "*sein* شکل خودش را دارد: *Seien Sie!*"
       de: "*Sein* hat eine eigene Form: *Seien Sie!*"
   - id: gap-3
     type: gap-fill
@@ -131,8 +149,8 @@ questions:
     options: [zu, zumachen, machen]
     answer: zu
     explanation:
-      en: "*Machen* is first; the prefix *zu* goes to the end."
-      fa: "*machen* در آغاز آمده است و پیشوند *zu* به پایان جمله می‌رود."
+      en: "*Machen* is at the start, so the [[praefix]] *zu* goes to the end."
+      fa: "*machen* اول جمله آمده است، پس *zu* به آخر جمله می‌رود."
       de: "*Machen* steht am Anfang, das Präfix *zu* am Ende."
   - id: gap-4
     type: gap-fill
@@ -140,8 +158,8 @@ questions:
     options: [Sie, du, ihr]
     answer: Sie
     explanation:
-      en: "*Nehmen* without a vowel change is the *Sie* form, so *Sie* follows it."
-      fa: "*nehmen* بدون تغییر واکه صرف *Sie* است، پس پس از آن *Sie* می‌آید."
+      en: "*Nehmen* with no change is the *Sie* form, so *Sie* comes after it."
+      fa: "*nehmen* بدون هیچ تغییری شکل *Sie* است، پس بعد از آن *Sie* می‌آید."
       de: "*Nehmen* ohne Vokalwechsel ist die *Sie*-Form. Danach steht *Sie*."
   - id: choice-1
     type: multiple-choice
@@ -149,8 +167,8 @@ questions:
     options: [Sprechen Sie bitte langsam!, Sprecht Sie bitte langsam!, Sprich Sie bitte langsam!]
     answer: Sprechen Sie bitte langsam!
     explanation:
-      en: "The *Sie* form keeps the infinitive's vowel and ending: *Sprechen Sie!*"
-      fa: "صرف *Sie* واکه و شناسهٔ مصدر را نگه می‌دارد: *Sprechen Sie!*"
+      en: "The *Sie* form looks like the [[infinitiv]]: *Sprechen Sie!*"
+      fa: "شکل *Sie* مثل [[infinitiv]] است: *Sprechen Sie!*"
       de: "Die *Sie*-Form ist wie der Infinitiv: *Sprechen Sie!*"
   - id: choice-2
     type: multiple-choice
@@ -158,8 +176,8 @@ questions:
     options: [Rufen Sie mich morgen an!, Anrufen Sie mich morgen!, Rufen Sie an mich morgen!]
     answer: Rufen Sie mich morgen an!
     explanation:
-      en: "The verb part comes first, *Sie* after it, and *an* at the end."
-      fa: "بخش فعلی در آغاز می‌آید، *Sie* پس از آن و *an* در پایان جمله."
+      en: "The rest of the verb comes first, *Sie* after it, and the [[praefix]] *an* at the end."
+      fa: "بقیهٔ فعل اول جمله می‌آید، بعد *Sie*، و *an* آخر جمله."
       de: "Der Verbteil steht am Anfang, dann *Sie*, und *an* am Ende."
   - id: choice-3
     type: multiple-choice
@@ -168,7 +186,7 @@ questions:
     answer: Seien Sie leise!
     explanation:
       en: "*Sein* has its own form: *Seien Sie!*"
-      fa: "*sein* شکل ویژهٔ خود را دارد: *Seien Sie!*"
+      fa: "*sein* شکل خودش را دارد: *Seien Sie!*"
       de: "*Sein* hat eine eigene Form: *Seien Sie!*"
   - id: choice-4
     type: multiple-choice
@@ -176,88 +194,88 @@ questions:
     options: [Fahren Sie bitte langsam!, Fährst Sie bitte langsam!, Fahrt Sie bitte langsam!]
     answer: Fahren Sie bitte langsam!
     explanation:
-      en: "No vowel change with *Sie*: *Fahren Sie!*"
-      fa: "با *Sie* واکه تغییر نمی‌کند: *Fahren Sie!*"
+      en: "With *Sie* the *a* does not change: *Fahren Sie!*"
+      fa: "با *Sie* حرف *a* عوض نمی‌شود: *Fahren Sie!*"
       de: "Mit *Sie* gibt es keinen Vokalwechsel: *Fahren Sie!*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: ___ (kommen) Sie bitte herein!
     answers: [Kommen]
     explanation:
-      en: "The *Sie* form of *kommen* is *kommen*; at the start it has a capital: *Kommen Sie …!*"
-      fa: "صرف *Sie* فعل *kommen* همان *kommen* است و در آغاز جمله با حرف بزرگ نوشته می‌شود: *Kommen Sie …!*"
+      en: "The *Sie* form of *kommen* is *kommen*. At the start of the sentence it has a capital: *Kommen Sie …!*"
+      fa: "شکل *Sie* فعل *kommen* همان *kommen* است. اول جمله با حرف بزرگ نوشته می‌شود: *Kommen Sie …!*"
       de: "Die *Sie*-Form von *kommen* ist *kommen*. Am Anfang schreibt man groß: *Kommen Sie …!*"
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: ___ (sein) Sie bitte vorsichtig!
     answers: [Seien]
     explanation:
-      en: "*Sein* has a special form: *Seien Sie!*"
-      fa: "*sein* شکل ویژه‌ای دارد: *Seien Sie!*"
+      en: "*Sein* has its own form: *Seien Sie!*"
+      fa: "*sein* شکل خودش را دارد: *Seien Sie!*"
       de: "*Sein* hat eine eigene Form: *Seien Sie!*"
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Rufen Sie mich bitte ___ (anrufen)!
     answers: [an]
     explanation:
-      en: "*Rufen* is first, so the prefix *an* goes to the end."
-      fa: "*rufen* در آغاز آمده است، پس پیشوند *an* به پایان جمله می‌رود."
+      en: "*Rufen* is at the start, so the [[praefix]] *an* goes to the end."
+      fa: "*rufen* اول جمله آمده است، پس *an* به آخر جمله می‌رود."
       de: "*Rufen* steht am Anfang. Das Präfix *an* steht am Ende."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: ___ (lesen) Sie bitte den Text!
     answers: [Lesen]
     explanation:
-      en: "No vowel change with *Sie*: *Lesen Sie!*, not *Liest*."
-      fa: "با *Sie* واکه تغییر نمی‌کند: *Lesen Sie!*، نه *Liest*."
+      en: "With *Sie* the *e* does not change: *Lesen Sie!*, not *Liest*."
+      fa: "با *Sie* حرف *e* عوض نمی‌شود: *Lesen Sie!*، نه *Liest*."
       de: "Mit *Sie* gibt es keinen Vokalwechsel: *Lesen Sie!*, nicht *Liest*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Frau Klein, ___ (nehmen) Sie bitte Platz!
     answers: [nehmen]
     explanation:
-      en: "The *Sie* form is *nehmen*, without a vowel change; after the comma it is lower case."
-      fa: "صرف *Sie* همان *nehmen* است، بدون تغییر واکه؛ پس از ویرگول با حرف کوچک نوشته می‌شود."
+      en: "The *Sie* form is *nehmen*, with no change. After the comma it starts with a small letter."
+      fa: "شکل *Sie* همان *nehmen* است، بدون تغییر. بعد از ویرگول با حرف کوچک نوشته می‌شود."
       de: "Die *Sie*-Form ist *nehmen*, ohne Vokalwechsel. Nach dem Komma schreibt man klein."
   - id: true-1
     type: true-false
     prompt: Warten Sie bitte hier!
     answer: true
     explanation:
-      en: "Verb first, *Sie* after it. The sentence is correct."
-      fa: "فعل در آغاز و *Sie* پس از آن. جمله درست است."
+      en: "The verb comes first and *Sie* right after it. The sentence is correct."
+      fa: "فعل اول جمله است و *Sie* درست بعد از آن. جمله درست است."
       de: "Das Verb steht am Anfang, dann *Sie*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Sind Sie bitte ruhig!
     answer: false
     explanation:
-      en: "The imperative of *sein* is *seien*: *Seien Sie bitte ruhig!*"
-      fa: "امر *sein* با *Sie* می‌شود *seien*: *Seien Sie bitte ruhig!*"
+      en: "The [[imperativ]] of *sein* is *seien*: *Seien Sie bitte ruhig!*"
+      fa: "[[imperativ]] فعل *sein* با *Sie* می‌شود *seien*: *Seien Sie bitte ruhig!*"
       de: "Der Imperativ von *sein* ist *seien*: *Seien Sie bitte ruhig!*"
   - id: true-3
     type: true-false
     prompt: Machen Sie bitte die Tür zu!
     answer: true
     explanation:
-      en: "*Machen Sie* first, the prefix *zu* at the end. The sentence is correct."
-      fa: "*Machen Sie* در آغاز و پیشوند *zu* در پایان جمله. جمله درست است."
+      en: "*Machen Sie* comes first and the [[praefix]] *zu* at the end. The sentence is correct."
+      fa: "*Machen Sie* اول جمله است و *zu* آخر آن. جمله درست است."
       de: "*Machen Sie* am Anfang, das Präfix *zu* am Ende. Der Satz ist richtig."
   - id: error-1
     type: find-error
     prompt: Gehst Sie bitte geradeaus!
     answer: Gehst
     explanation:
-      en: "With *Sie* the verb is the *Sie* form: *Gehen Sie bitte geradeaus!*"
-      fa: "با *Sie* فعل به صرف *Sie* می‌آید: *Gehen Sie bitte geradeaus!*"
+      en: "With *Sie* the verb has the *Sie* form, like the [[infinitiv]]: *Gehen Sie bitte geradeaus!*"
+      fa: "با *Sie* فعل شکل *Sie* را دارد، مثل [[infinitiv]]: *Gehen Sie bitte geradeaus!*"
       de: "Mit *Sie* steht die *Sie*-Form: *Gehen Sie bitte geradeaus!*"
   - id: error-2
     type: find-error
     prompt: Sein Sie bitte pünktlich!
     answer: Sein
     explanation:
-      en: "The imperative of *sein* is *seien*, not the infinitive: *Seien Sie bitte pünktlich!*"
-      fa: "امر *sein* با *Sie* می‌شود *seien*، نه خودِ مصدر: *Seien Sie bitte pünktlich!*"
+      en: "The [[imperativ]] of *sein* is *seien*, not the [[infinitiv]]: *Seien Sie bitte pünktlich!*"
+      fa: "[[imperativ]] فعل *sein* می‌شود *seien*، نه خود [[infinitiv]]: *Seien Sie bitte pünktlich!*"
       de: "Der Imperativ von *sein* ist *seien*, nicht der Infinitiv: *Seien Sie bitte pünktlich!*"
   - id: match-1
     type: matching
@@ -267,8 +285,8 @@ questions:
       - [anfangen, Fangen Sie an!]
       - [lesen, Lesen Sie!]
     explanation:
-      en: "The *Sie* form, verb first; only *sein* is special, and a prefix goes to the end."
-      fa: "صرف *Sie* با فعل در آغاز؛ فقط *sein* شکل ویژه دارد و پیشوند به پایان می‌رود."
+      en: "The *Sie* form comes first. Only *sein* has its own form, and a [[praefix]] goes to the end: *Fangen Sie an!*"
+      fa: "شکل *Sie* اول جمله می‌آید. فقط *sein* شکل خودش را دارد و [[praefix]] به آخر جمله می‌رود: *Fangen Sie an!*"
       de: "Die *Sie*-Form, das Verb am Anfang. Nur *sein* ist besonders, das Präfix steht am Ende."
   - id: order-1
     type: word-order
@@ -277,8 +295,8 @@ questions:
       - [bitte, kommen, Sie, mit]
     end: "!"
     explanation:
-      en: "*Kommen Sie* stays together, *mit* goes to the end, and *bitte* can stand after *Sie* or first."
-      fa: "*Kommen Sie* با هم می‌مانند، *mit* به پایان جمله می‌رود و *bitte* می‌تواند پس از *Sie* یا در آغاز بیاید."
+      en: "*Kommen Sie* stays together and *mit* goes to the end. *Bitte* can stand after *Sie* or first."
+      fa: "*Kommen Sie* با هم می‌مانند و *mit* به آخر جمله می‌رود. *bitte* می‌تواند بعد از *Sie* یا اول جمله بیاید."
       de: "*Kommen Sie* bleibt zusammen, *mit* steht am Ende. *Bitte* steht nach *Sie* oder am Anfang."
 
 review:

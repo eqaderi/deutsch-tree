@@ -14,25 +14,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      When a sentence says when and where, the time comes before the place:
-      *Wir fahren am Wochenende an die Ostsee.* The place, above all a place
-      you go to (*nach Berlin*, *ins Kino*), stands near the end. English
-      does it the other way round ("to the Baltic at the weekend"). A time
-      is also very often put in position 1, and then the subject follows the
-      verb: *Gestern war ich beim Zahnarzt.* If you also say how (*mit dem
-      Zug*), it usually stands between the two: *Ich fahre morgen mit dem Zug
-      nach Berlin.*
+    rule: |
+      When a sentence says when and where, the time comes before the place: *Wir fahren am Wochenende an die Ostsee.* English usually does it the other way round: "to the Baltic at the weekend".
+    points:
+      - |
+        The place stands near the end, above all a place you go to: *nach Berlin*, *ins Kino*.
+      - |
+        A time often comes first in the sentence. The verb still stays in [[position-2]], and the [[subjekt]] comes after it: *Gestern war ich beim Zahnarzt.*
+      - |
+        If you also say how (*mit dem Zug*), that usually stands between the time and the place: *Ich fahre morgen mit dem Zug nach Berlin.*
   fa:
-    rule: >
-      وقتی جمله هم زمان و هم مکان را می‌گوید، زمان پیش از مکان می‌آید: *Wir
-      fahren am Wochenende an die Ostsee.* مکان، به‌ویژه جایی که به سوی آن
-      می‌رویم (*nach Berlin*، *ins Kino*)، نزدیک پایان جمله می‌ایستد. در
-      انگلیسی ترتیب برعکس است، ولی فارسی هم زمان را پیش از مکان می‌آورد:
-      «آخر هفته به دریای بالتیک می‌رویم». زمان اغلب در جایگاه اول هم می‌آید و
-      آن‌گاه فاعل پس از فعل قرار می‌گیرد: *Gestern war ich beim Zahnarzt.*
-      اگر چگونگی کار را هم بگوییم (*mit dem Zug*)، معمولاً میان این دو
-      می‌آید: *Ich fahre morgen mit dem Zug nach Berlin.*
+    rule: |
+      در فارسی می‌گوییم «آخر هفته به دریای بالتیک می‌رویم»: اول زمان، بعد مکان. در زبان آلمانی هم زمان پیش از مکان می‌آید: *Wir fahren am Wochenende an die Ostsee.*
+    points:
+      - |
+        مکان نزدیک آخر جمله می‌آید، مخصوصاً جایی که به آن می‌رویم: *nach Berlin* (به برلین)، *ins Kino* (به سینما).
+      - |
+        زمان اغلب اول جمله هم می‌آید، مثل «دیروز» در «دیروز پیش دندان‌پزشک بودم». ولی در زبان آلمانی فعل باز هم در [[position-2]] می‌ماند و [[subjekt]] بعد از فعل می‌آید: *Gestern war ich beim Zahnarzt.*
+      - |
+        اگر بگویید کار را چطور انجام می‌دهید (*mit dem Zug*)، این بخش معمولاً بین زمان و مکان می‌آید: *Ich fahre morgen mit dem Zug nach Berlin.* در فارسی هم همین‌طور است: «فردا با قطار به برلین می‌روم».
   de:
     rule: >
       Sagt ein Satz, wann und wo, dann steht die Zeit vor dem Ort: *Wir
@@ -46,7 +46,7 @@ explanations:
 # left of the place column.
 table:
   columns:
-    - { en: Position 1, fa: جایگاه اول, de: Position 1 }
+    - { en: Position 1, fa: جای اول, de: Position 1 }
     - { en: Verb, fa: فعل, de: Verb }
     - { en: "Time (*Wann?*)", fa: "زمان (*Wann?*)", de: "Zeit (*Wann?*)" }
     - { en: "Place (*Wo?* / *Wohin?*)", fa: "مکان (*Wo?* / *Wohin?*)", de: "Ort (*Wo?* / *Wohin?*)" }
@@ -104,14 +104,14 @@ mistakes:
   - wrong: Gestern ich war beim Zahnarzt.
     right: Gestern war ich beim Zahnarzt.
     why:
-      en: "With the time in position 1, the verb still comes second and the subject follows it."
-      fa: "وقتی زمان در جایگاه اول است، فعل باز هم در جایگاه دوم می‌آید و فاعل پس از آن."
+      en: "When the time comes first, the verb still stays in [[position-2]]. The [[subjekt]] comes after the verb: *Gestern war ich beim Zahnarzt.*"
+      fa: "وقتی زمان اول جمله است، فعل باز هم در [[position-2]] می‌ماند. [[subjekt]] بعد از فعل می‌آید: *Gestern war ich beim Zahnarzt.*"
       de: "Steht die Zeit auf Position 1, bleibt das Verb auf Position 2. Das Subjekt steht danach."
   - wrong: Ich fahre nach Berlin morgen mit dem Zug.
     right: Ich fahre morgen mit dem Zug nach Berlin.
     why:
       en: "First when, then how, and the place you go to at the end."
-      fa: "اول زمان، سپس چگونگی، و جایی که به سوی آن می‌رویم در پایان."
+      fa: "اول زمان، بعد این‌که چطور، و جایی که به آن می‌روید در آخر: *morgen mit dem Zug nach Berlin*."
       de: "Zuerst wann, dann wie, und das Ziel am Ende."
 
 questions:
@@ -121,8 +121,8 @@ questions:
     options: [am Wochenende an die Ostsee, an die Ostsee am Wochenende]
     answer: am Wochenende an die Ostsee
     explanation:
-      en: "The time comes before the place."
-      fa: "زمان پیش از مکان می‌آید."
+      en: "The time comes before the place: *am Wochenende an die Ostsee*."
+      fa: "زمان پیش از مکان می‌آید: *am Wochenende an die Ostsee*."
       de: "Die Zeit steht vor dem Ort."
   - id: gap-2
     type: gap-fill
@@ -131,7 +131,7 @@ questions:
     answer: gestern beim Zahnarzt
     explanation:
       en: "The time *gestern* comes before the place *beim Zahnarzt*."
-      fa: "قید زمان *gestern* پیش از مکان *beim Zahnarzt* می‌آید."
+      fa: "زمان *gestern* پیش از مکان *beim Zahnarzt* می‌آید."
       de: "Die Zeit *gestern* steht vor dem Ort *beim Zahnarzt*."
   - id: gap-3
     type: gap-fill
@@ -148,8 +148,8 @@ questions:
     options: [Gestern, Ich, Er]
     answer: Gestern
     explanation:
-      en: "A time can stand in position 1; the subject *ich* then follows the verb."
-      fa: "زمان می‌تواند در جایگاه اول بیاید؛ آن‌گاه فاعل *ich* پس از فعل می‌آید."
+      en: "A time can come first. The [[subjekt]] *ich* then comes after the verb."
+      fa: "زمان می‌تواند اول جمله بیاید. آن‌وقت [[subjekt]] جمله، یعنی *ich*، بعد از فعل می‌آید."
       de: "Die Zeit kann auf Position 1 stehen. Das Subjekt *ich* steht dann nach dem Verb."
   - id: gap-5
     type: gap-fill
@@ -167,7 +167,7 @@ questions:
     answer: heute Abend ins Kino
     explanation:
       en: "First the time, *heute Abend*, then the place you go to, *ins Kino*."
-      fa: "اول زمان، *heute Abend*، سپس جایی که به آن می‌رویم، *ins Kino*."
+      fa: "اول زمان، یعنی *heute Abend*، و بعد جایی که به آن می‌روی، یعنی *ins Kino*."
       de: "Zuerst die Zeit, *heute Abend*, dann das Ziel, *ins Kino*."
   - id: true-1
     type: true-false
@@ -182,8 +182,8 @@ questions:
     prompt: Am Samstag wir gehen ins Kino.
     answer: false
     explanation:
-      en: "With the time in position 1 the verb comes second: *Am Samstag gehen wir ins Kino.*"
-      fa: "وقتی زمان در جایگاه اول است، فعل در جایگاه دوم می‌آید: *Am Samstag gehen wir ins Kino.*"
+      en: "When the time comes first, the verb is in [[position-2]]: *Am Samstag gehen wir ins Kino.*"
+      fa: "وقتی زمان اول جمله است، فعل در [[position-2]] می‌آید: *Am Samstag gehen wir ins Kino.*"
       de: "Steht die Zeit auf Position 1, kommt das Verb auf Position 2: *Am Samstag gehen wir ins Kino.*"
   - id: true-3
     type: true-false
@@ -206,8 +206,8 @@ questions:
     prompt: Gestern war ich beim Zahnarzt.
     answer: true
     explanation:
-      en: "The time is in position 1, the verb second, the subject after it. The sentence is correct."
-      fa: "زمان در جایگاه اول، فعل در جایگاه دوم و فاعل پس از آن است. جمله درست است."
+      en: "The time comes first, the verb is in [[position-2]], and the [[subjekt]] comes after it. The sentence is correct."
+      fa: "زمان اول جمله است، فعل در [[position-2]] است و [[subjekt]] بعد از فعل می‌آید. جمله درست است."
       de: "Die Zeit steht auf Position 1, das Verb auf Position 2, das Subjekt danach. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
@@ -215,7 +215,7 @@ questions:
     answers: [heute Abend ins Kino]
     explanation:
       en: "The time *heute Abend* before the place *ins Kino*."
-      fa: "زمان *heute Abend* پیش از مکان *ins Kino*."
+      fa: "زمان *heute Abend* پیش از مکان *ins Kino* می‌آید."
       de: "Die Zeit *heute Abend* vor dem Ort *ins Kino*."
   - id: typed-gap-2
     type: typed-gap-fill
@@ -223,7 +223,7 @@ questions:
     answers: [um acht im Büro]
     explanation:
       en: "The time *um acht* before the place *im Büro*."
-      fa: "زمان *um acht* پیش از مکان *im Büro*."
+      fa: "زمان *um acht* پیش از مکان *im Büro* می‌آید."
       de: "Die Zeit *um acht* vor dem Ort *im Büro*."
   - id: typed-gap-3
     type: typed-gap-fill
@@ -231,7 +231,7 @@ questions:
     answers: [morgen nach Berlin]
     explanation:
       en: "The time *morgen* before the place you go to, *nach Berlin*."
-      fa: "زمان *morgen* پیش از جایی که به آن می‌روی، *nach Berlin*."
+      fa: "زمان *morgen* پیش از جایی می‌آید که به آن می‌روی، یعنی *nach Berlin*."
       de: "Die Zeit *morgen* vor dem Ziel *nach Berlin*."
   - id: match-1
     type: matching
@@ -250,8 +250,8 @@ questions:
       - [am Wochenende, fahren, meine Eltern, an die Ostsee]
       - [an die Ostsee, fahren, meine Eltern, am Wochenende]
     explanation:
-      en: "The verb comes second. Behind it, the time comes before the place."
-      fa: "فعل در جایگاه دوم می‌آید. پس از فعل، زمان پیش از مکان می‌آید."
+      en: "The verb is in [[position-2]]. After it, the time comes before the place."
+      fa: "فعل در [[position-2]] می‌آید. بعد از فعل، زمان پیش از مکان می‌آید."
       de: "Das Verb steht auf Position 2. Danach steht die Zeit vor dem Ort."
   - id: order-2
     type: word-order
@@ -260,8 +260,8 @@ questions:
       - [gestern, war, ich, beim Zahnarzt]
       - [beim Zahnarzt, war, ich, gestern]
     explanation:
-      en: "The verb comes second. Behind it, the time comes before the place."
-      fa: "فعل در جایگاه دوم می‌آید. پس از فعل، زمان پیش از مکان می‌آید."
+      en: "The verb is in [[position-2]]. After it, the time comes before the place."
+      fa: "فعل در [[position-2]] می‌آید. بعد از فعل، زمان پیش از مکان می‌آید."
       de: "Das Verb steht auf Position 2. Danach steht die Zeit vor dem Ort."
   - id: order-3
     type: word-order
@@ -269,8 +269,8 @@ questions:
       - [warum, warst, du, gestern, beim Arzt]
     end: "?"
     explanation:
-      en: "The question word comes first, the verb second, and the time before the place."
-      fa: "واژهٔ پرسشی در آغاز، فعل در جایگاه دوم و زمان پیش از مکان می‌آید."
+      en: "The [[fragewort]] comes first, the verb is in [[position-2]], and the time comes before the place."
+      fa: "اول [[fragewort]] می‌آید، بعد فعل در [[position-2]]، و زمان پیش از مکان."
       de: "Das Fragewort steht am Anfang, das Verb auf Position 2, die Zeit vor dem Ort."
   - id: order-4
     type: word-order
@@ -278,8 +278,8 @@ questions:
       - [mit wem, fährst, du, morgen, nach Berlin]
     end: "?"
     explanation:
-      en: "The question word comes first, the verb second, and the time before the place."
-      fa: "واژهٔ پرسشی در آغاز، فعل در جایگاه دوم و زمان پیش از مکان می‌آید."
+      en: "The [[fragewort]] comes first, the verb is in [[position-2]], and the time comes before the place."
+      fa: "اول [[fragewort]] می‌آید، بعد فعل در [[position-2]]، و زمان پیش از مکان."
       de: "Das Fragewort steht am Anfang, das Verb auf Position 2, die Zeit vor dem Ort."
 
 review:

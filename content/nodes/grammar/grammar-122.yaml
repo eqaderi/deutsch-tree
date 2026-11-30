@@ -10,33 +10,34 @@ recogniseOnly: false
 prerequisites: [grammar-062, grammar-121]
 title:
   en: "Local, *Wohin?*: *nach*, *zu*, *in* + *Akkusativ*"
-  fa: "مقصد، *Wohin?*: *nach*، *zu*، *in* + حالت *Akkusativ*"
+  fa: "مقصد، *Wohin?*: *nach*، *zu*، *in* + *Akkusativ*"
   de: "Richtung, *Wohin?*: *nach*, *zu*, *in* + Akkusativ"
 
 explanations:
   en:
-    rule: >
-      To say where someone goes (*Wohin?*), A1 uses three prepositions.
-      *Nach* goes with cities and with countries that have no article: *nach
-      Paris*, *nach Deutschland*. *Zu* goes with people and with places you go
-      to, such as a shop or a doctor: *zu meiner Freundin*, *zum Arzt*, *zur
-      Post*. *Zu* always takes the *Dativ* and is usually shortened: *zum*
-      (*zu dem*), *zur* (*zu der*). *In* goes into a place: *in die Stadt*,
-      *ins Kino*, and into a country with an article: *in die Schweiz*. For a
-      direction, *in* takes the *Akkusativ*: only *der* changes, to *den* (*in
-      den Park*), and *in das* is shortened to *ins*.
+    rule: |
+      English says "to" for almost every direction: "to Paris", "to the doctor", "to the cinema". German has three [[praeposition|prepositions]] for it at A1: *nach*, *zu* and *in*. Which one you need depends on where you are going (*Wohin?*).
+    points:
+      - |
+        *Nach* goes with cities and with countries that have no [[artikel|article]]: *nach Paris*, *nach Deutschland*.
+      - |
+        *Zu* goes with people and with places you go to, such as a shop or a doctor: *zu meiner Freundin*, *zum Arzt*, *zur Post*. *Zu* always takes the [[dativ]], and *zu dem* and *zu der* are shortened to *zum* and *zur*.
+      - |
+        *In* goes into a place: *in die Stadt*, *ins Kino*. It also goes with a country that has an [[artikel|article]]: *in die Schweiz*.
+      - |
+        For a direction, *in* takes the [[akkusativ]]. Only *der* changes, to *den*: *in den Park*. *In das* is shortened to *ins*.
   fa:
-    rule: >
-      برای گفتن این‌که کسی به کجا می‌رود (*Wohin?*)، در سطح *A1* سه حرف اضافه
-      به کار می‌رود. *nach* با شهرها و با کشورهای بی‌حرف تعریف می‌آید: *nach
-      Paris* و *nach Deutschland*. *zu* با اشخاص و با جاهایی می‌آید که به آن‌ها
-      سر می‌زنیم، مانند یک مغازه یا پزشک: *zu meiner Freundin*، *zum Arzt* و
-      *zur Post*. *zu* همیشه با حالت *Dativ* (حالت مفعول باواسطه) می‌آید و
-      معمولاً کوتاه می‌شود: *zum* (*zu dem*) و *zur* (*zu der*). *in* یعنی
-      رفتن به درون یک مکان: *in die Stadt* و *ins Kino*؛ و نیز رفتن به کشوری
-      که حرف تعریف دارد: *in die Schweiz*. *in* برای جهت با حالت *Akkusativ*
-      (حالت مفعولی) می‌آید: فقط *der* تغییر می‌کند و *den* می‌شود (*in den
-      Park*)، و *in das* کوتاه می‌شود: *ins*.
+    rule: |
+      در فارسی برای مقصد تقریباً همیشه «به» می‌گوییم: «به پاریس»، «به سینما». در زبان آلمانی برای این «به» سه [[praeposition]] هست: *nach*، *zu* و *in*. کدام بیاید، بستگی دارد به این‌که به کجا می‌روید (*Wohin?*).
+    points:
+      - |
+        *nach* با شهرها و با کشورهایی می‌آید که [[artikel]] ندارند: *nach Paris* (به پاریس)، *nach Deutschland* (به آلمان).
+      - |
+        *zu* مثل «پیش» در فارسی است و با آدم‌ها و جاهایی مثل مغازه یا دکتر می‌آید: *zu meiner Freundin* (پیش دوستم)، *zum Arzt* (پیش دکتر)، *zur Post* (به ادارهٔ پست). بعد از *zu* همیشه [[dativ]] می‌آید. *zu dem* و *zu der* کوتاه می‌شوند: *zum* و *zur*.
+      - |
+        *in* یعنی رفتن به داخل یک جا: *in die Stadt* (به شهر)، *ins Kino* (به سینما). برای کشوری که [[artikel]] دارد هم *in* می‌آید: *in die Schweiz* (به سوئیس).
+      - |
+        وقتی *in* مقصد را می‌گوید، بعد از آن [[akkusativ]] می‌آید. فقط *der* عوض می‌شود و *den* می‌شود: *in den Park*. *in das* کوتاه می‌شود: *ins*.
   de:
     rule: >
       Auf die Frage *Wohin?* stehen auf A1 drei Präpositionen. *Nach* steht
@@ -51,9 +52,9 @@ explanations:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*in* + *Akkusativ*", fa: "*in* + حالت *Akkusativ*", de: "*in* + Akkusativ" }
-    - { en: "*zu* + *Dativ*", fa: "*zu* + حالت *Dativ*", de: "*zu* + Dativ" }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*in* + *Akkusativ*", fa: "*in* + *Akkusativ*", de: "*in* + Akkusativ" }
+    - { en: "*zu* + *Dativ*", fa: "*zu* + *Dativ*", de: "*zu* + Dativ" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Park, in den Park, zum Park, Wir gehen in den Park.]
@@ -68,8 +69,8 @@ diagrams:
         *Wohin?* With *nach* you go to a city. With *zu* you go up to a person
         or a place. With *in* you go inside: the arrow ends in the room.
       fa: >
-        *Wohin?* با *nach* به یک شهر می‌روید. با *zu* تا کنار یک شخص یا یک
-        مکان می‌روید. با *in* به درون می‌روید: پیکان درون اتاق تمام می‌شود.
+        *Wohin?* با *nach* به یک شهر می‌روید. با *zu* تا کنار یک آدم یا یک
+        جا می‌روید. با *in* به داخل می‌روید: فلش داخل اتاق تمام می‌شود.
       de: >
         *Wohin?* Mit *nach* fährt man in eine Stadt. Mit *zu* geht man bis zu
         einer Person oder einem Ort. Mit *in* geht man hinein: Der Pfeil endet
@@ -140,26 +141,26 @@ mistakes:
   - wrong: Wir fahren nach die Schweiz.
     right: Wir fahren in die Schweiz.
     why:
-      en: "A country with an article takes *in* with the *Akkusativ*: *in die Schweiz*, *in die Türkei*."
-      fa: "کشوری که حرف تعریف دارد با *in* و حالت *Akkusativ* می‌آید: *in die Schweiz* و *in die Türkei*."
+      en: "A country with an [[artikel|article]] takes *in*, with the [[akkusativ]]: *in die Schweiz*, *in die Türkei*."
+      fa: "کشوری که [[artikel]] دارد با *in* می‌آید و بعد از آن [[akkusativ]]: *in die Schweiz*، *in die Türkei*."
       de: "Bei Ländern mit Artikel steht *in* mit Akkusativ: *in die Schweiz*, *in die Türkei*."
   - wrong: Ich gehe in den Arzt.
     right: Ich gehe zum Arzt.
     why:
-      en: "You go to a person, not into one: *zu*, with the *Dativ*, *zum Arzt*."
-      fa: "پیش یک شخص می‌رویم، نه به درون او: *zu* با حالت *Dativ*، یعنی *zum Arzt*."
+      en: "You go to a person, not into one. That is *zu*, with the [[dativ]]: *zum Arzt*."
+      fa: "پیش یک آدم می‌روید، نه داخل او. پس *zu* می‌آید و بعد از آن [[dativ]]: *zum Arzt*."
       de: "Zu einer Person geht man mit *zu* und Dativ: *zum Arzt*."
   - wrong: Ich gehe in der Supermarkt.
     right: Ich gehe in den Supermarkt.
     why:
-      en: "A direction (*Wohin?*) takes the *Akkusativ* after *in*: *der* becomes *den*."
-      fa: "برای جهت (*Wohin?*) پس از *in* حالت *Akkusativ* می‌آید: *der* به *den* تبدیل می‌شود."
+      en: "A direction (*Wohin?*) takes the [[akkusativ]] after *in*: *der* becomes *den*."
+      fa: "برای مقصد (*Wohin?*)، بعد از *in* اسم در [[akkusativ]] می‌آید: *der* می‌شود *den*."
       de: "Bei *Wohin?* steht nach *in* der Akkusativ: *der* wird zu *den*."
   - wrong: Ich gehe zu die Post.
     right: Ich gehe zur Post.
     why:
-      en: "*Zu* takes the *Dativ*: *zu der Post*, shortened to *zur Post*."
-      fa: "*zu* با حالت *Dativ* می‌آید: *zu der Post* که کوتاه می‌شود: *zur Post*."
+      en: "*Zu* takes the [[dativ]]: *zu der Post*, shortened to *zur Post*."
+      fa: "*zu* با [[dativ]] می‌آید: *zu der Post*، که کوتاه می‌شود *zur Post*."
       de: "Nach *zu* steht der Dativ: *zu der Post*, kurz *zur Post*."
 
 questions:
@@ -169,8 +170,8 @@ questions:
     options: [nach, zu, zur]
     answer: nach
     explanation:
-      en: "A country without an article takes *nach*: *nach Spanien*."
-      fa: "کشور بی‌حرف تعریف با *nach* می‌آید: *nach Spanien*."
+      en: "A country without an [[artikel|article]] takes *nach*: *nach Spanien*."
+      fa: "کشوری که [[artikel]] ندارد با *nach* می‌آید: *nach Spanien*."
       de: "Bei Ländern ohne Artikel steht *nach*: *nach Spanien*."
   - id: gap-2
     type: gap-fill
@@ -178,8 +179,8 @@ questions:
     options: [zum, zur, nach]
     answer: zum
     explanation:
-      en: "To a person: *zu*. *Arzt* is masculine: *zu dem*, shortened to *zum*."
-      fa: "برای رفتن پیش یک شخص *zu* می‌آید. *Arzt* اسم مذکر است: *zu dem* که کوتاه می‌شود: *zum*."
+      en: "To a person is *zu*. *Arzt* goes with *der*: *zu dem*, shortened to *zum*."
+      fa: "برای رفتن پیش یک آدم *zu* می‌آید. *Arzt* با *der* می‌آید: *zu dem*، که کوتاه می‌شود *zum*."
       de: "Zu einer Person: *zu*. *Arzt* ist maskulin: *zu dem*, kurz *zum*."
   - id: gap-3
     type: gap-fill
@@ -187,8 +188,8 @@ questions:
     options: [ins, im, in]
     answer: ins
     explanation:
-      en: "*Wohin?*: *in* + *das Kino* in the *Akkusativ*, shortened to *ins Kino*. *Im* says where you are."
-      fa: "*Wohin?*: *in* + *das Kino* در حالت *Akkusativ* که کوتاه می‌شود: *ins Kino*. *im* می‌گوید کجا هستید."
+      en: "*Wohin?*: *in* + *das Kino* in the [[akkusativ]], shortened to *ins Kino*. *Im* says where you are."
+      fa: "*Wohin?*: *in* + *das Kino* در [[akkusativ]]، که کوتاه می‌شود *ins Kino*. *im* می‌گوید کجا هستید."
       de: "*Wohin?*: *in* + *das Kino* im Akkusativ, kurz *ins Kino*. *Im* sagt, wo man ist."
   - id: gap-4
     type: gap-fill
@@ -196,8 +197,8 @@ questions:
     options: [den, dem, der]
     answer: den
     explanation:
-      en: "*Wohin?*: *in* takes the *Akkusativ*, and *der* becomes *den*."
-      fa: "*Wohin?*: *in* با حالت *Akkusativ* می‌آید و *der* به *den* تبدیل می‌شود."
+      en: "*Wohin?*: *in* takes the [[akkusativ]], and *der* becomes *den*."
+      fa: "*Wohin?*: *in* با [[akkusativ]] می‌آید و *der* می‌شود *den*."
       de: "*Wohin?*: Nach *in* steht der Akkusativ, *der* wird zu *den*."
   - id: gap-5
     type: gap-fill
@@ -205,8 +206,8 @@ questions:
     options: [zur, zum, nach]
     answer: zur
     explanation:
-      en: "*Schule* is feminine: *zu der Schule*, shortened to *zur Schule*."
-      fa: "*Schule* اسم مؤنث است: *zu der Schule* که کوتاه می‌شود: *zur Schule*."
+      en: "*Schule* goes with *die*: *zu der Schule*, shortened to *zur Schule*."
+      fa: "*Schule* با *die* می‌آید: *zu der Schule*، که کوتاه می‌شود *zur Schule*."
       de: "*Schule* ist feminin: *zu der Schule*, kurz *zur Schule*."
   - id: choice-1
     type: multiple-choice
@@ -214,8 +215,8 @@ questions:
     options: [In die Schweiz., Nach die Schweiz., In der Schweiz.]
     answer: In die Schweiz.
     explanation:
-      en: "*Die Schweiz* has an article, so *in* with the *Akkusativ*: *in die Schweiz*."
-      fa: "*die Schweiz* حرف تعریف دارد، پس *in* با حالت *Akkusativ* می‌آید: *in die Schweiz*."
+      en: "*Die Schweiz* has an [[artikel|article]], so it takes *in*, with the [[akkusativ]]: *in die Schweiz*."
+      fa: "*die Schweiz* یک [[artikel]] دارد، پس *in* می‌آید و بعد از آن [[akkusativ]]: *in die Schweiz*."
       de: "*Die Schweiz* hat einen Artikel. Darum *in* mit Akkusativ: *in die Schweiz*."
   - id: choice-2
     type: multiple-choice
@@ -223,8 +224,8 @@ questions:
     options: [Zu, Nach, In]
     answer: Zu
     explanation:
-      en: "To a person: *zu meiner Oma*."
-      fa: "برای رفتن پیش یک شخص *zu* می‌آید: *zu meiner Oma*."
+      en: "To a person is *zu*: *zu meiner Oma*."
+      fa: "برای رفتن پیش یک آدم *zu* می‌آید: *zu meiner Oma*."
       de: "Zu einer Person: *zu meiner Oma*."
   - id: choice-3
     type: multiple-choice
@@ -232,8 +233,8 @@ questions:
     options: [In die Stadt., In der Stadt., Nach der Stadt.]
     answer: In die Stadt.
     explanation:
-      en: "*Wohin?* asks for a direction, so *in* takes the *Akkusativ*: *in die Stadt*."
-      fa: "*Wohin?* جهت را می‌پرسد، پس *in* با حالت *Akkusativ* می‌آید: *in die Stadt*."
+      en: "*Wohin?* asks for a direction, so *in* takes the [[akkusativ]]: *in die Stadt*."
+      fa: "*Wohin?* مقصد را می‌پرسد، پس *in* با [[akkusativ]] می‌آید: *in die Stadt*."
       de: "*Wohin?* fragt nach der Richtung. Darum *in* mit Akkusativ: *in die Stadt*."
   - id: true-1
     type: true-false
@@ -256,8 +257,8 @@ questions:
     prompt: Kommst du mit ins Kino?
     answer: true
     explanation:
-      en: "*Ins* is *in das*, a direction with the *Akkusativ*. The sentence is correct."
-      fa: "*ins* یعنی *in das*، جهت با حالت *Akkusativ*. جمله درست است."
+      en: "*Ins* is *in das*, a direction with the [[akkusativ]]. The sentence is correct."
+      fa: "*ins* همان *in das* است، برای مقصد و با [[akkusativ]]. جمله درست است."
       de: "*Ins* ist *in das*, eine Richtung mit Akkusativ. Der Satz ist richtig."
   - id: true-4
     type: true-false
@@ -272,56 +273,56 @@ questions:
     prompt: Ich gehe in ___ (der) Park.
     answers: [den]
     explanation:
-      en: "A direction: *in* with the *Akkusativ*, *der* becomes *den*."
-      fa: "جهت: *in* با حالت *Akkusativ*؛ *der* به *den* تبدیل می‌شود."
+      en: "A direction: *in* takes the [[akkusativ]], and *der* becomes *den*."
+      fa: "این‌جا *in* مقصد را می‌گوید و با [[akkusativ]] می‌آید: *der* می‌شود *den*."
       de: "Richtung: *in* mit Akkusativ, *der* wird zu *den*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Sie fliegt im Mai ___ Italien.
     answers: [nach]
     explanation:
-      en: "A country without an article takes *nach*: *nach Italien*."
-      fa: "کشور بی‌حرف تعریف با *nach* می‌آید: *nach Italien*."
+      en: "A country without an [[artikel|article]] takes *nach*: *nach Italien*."
+      fa: "کشوری که [[artikel]] ندارد با *nach* می‌آید: *nach Italien*."
       de: "Bei Ländern ohne Artikel steht *nach*: *nach Italien*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Wir gehen ___ (zu / der Bahnhof).
     answers: [zum Bahnhof, zu dem Bahnhof, zum, zu dem]
     explanation:
-      en: "*Zu* takes the *Dativ*: *zu dem Bahnhof*, almost always said as *zum Bahnhof*."
-      fa: "*zu* با حالت *Dativ* می‌آید: *zu dem Bahnhof* که تقریباً همیشه کوتاه می‌شود: *zum Bahnhof*."
+      en: "*Zu* takes the [[dativ]]: *zu dem Bahnhof*, almost always said as *zum Bahnhof*."
+      fa: "*zu* با [[dativ]] می‌آید: *zu dem Bahnhof*، که تقریباً همیشه کوتاه می‌شود *zum Bahnhof*."
       de: "Nach *zu* steht der Dativ: *zu dem Bahnhof*, fast immer kurz *zum Bahnhof*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Ich bringe das Kind ___ (zu / die Schule).
     answers: [zur Schule, zu der Schule, zur, zu der]
     explanation:
-      en: "*Zu* takes the *Dativ*: *zu der Schule*, almost always said as *zur Schule*."
-      fa: "*zu* با حالت *Dativ* می‌آید: *zu der Schule* که تقریباً همیشه کوتاه می‌شود: *zur Schule*."
+      en: "*Zu* takes the [[dativ]]: *zu der Schule*, almost always said as *zur Schule*."
+      fa: "*zu* با [[dativ]] می‌آید: *zu der Schule*، که تقریباً همیشه کوتاه می‌شود *zur Schule*."
       de: "Nach *zu* steht der Dativ: *zu der Schule*, fast immer kurz *zur Schule*."
   - id: typed-1
     type: typed-answer
     prompt: "Wohin? in + das Kino"
     answers: [ins Kino, in das Kino]
     explanation:
-      en: "*In das Kino*, almost always said as *ins Kino*."
-      fa: "*in das Kino* که تقریباً همیشه کوتاه می‌شود: *ins Kino*."
+      en: "*In das Kino* is almost always said as *ins Kino*."
+      fa: "*in das Kino* تقریباً همیشه کوتاه می‌شود: *ins Kino*."
       de: "*In das Kino*, fast immer kurz *ins Kino*."
   - id: error-1
     type: find-error
     prompt: Wir fahren nach die Türkei.
     answer: nach
     explanation:
-      en: "A country with an article takes *in*: *in die Türkei*."
-      fa: "کشوری که حرف تعریف دارد با *in* می‌آید: *in die Türkei*."
+      en: "A country with an [[artikel|article]] takes *in*: *in die Türkei*."
+      fa: "کشوری که [[artikel]] دارد با *in* می‌آید: *in die Türkei*."
       de: "Bei Ländern mit Artikel steht *in*: *in die Türkei*."
   - id: error-2
     type: find-error
     prompt: Ich gehe in der Supermarkt.
     answer: der
     explanation:
-      en: "A direction takes the *Akkusativ*: *in den Supermarkt*."
-      fa: "جهت حالت *Akkusativ* می‌گیرد: *in den Supermarkt*."
+      en: "A direction takes the [[akkusativ]]: *in den Supermarkt*."
+      fa: "برای مقصد، اسم در [[akkusativ]] می‌آید: *in den Supermarkt*."
       de: "Bei einer Richtung steht der Akkusativ: *in den Supermarkt*."
   - id: order-1
     type: word-order
@@ -329,8 +330,8 @@ questions:
       - [meine Eltern, fahren, in die Berge]
       - [in die Berge, fahren, meine Eltern]
     explanation:
-      en: "The verb comes second. The direction can stand first or last."
-      fa: "فعل در جایگاه دوم می‌آید. مقصد می‌تواند در آغاز یا پایان جمله باشد."
+      en: "The verb stands in [[position-2]]. Where they are going can come first or last."
+      fa: "فعل در [[position-2]] می‌آید. مقصد می‌تواند اول یا آخر جمله بیاید."
       de: "Das Verb steht an Position 2. Die Richtung kann am Anfang oder am Ende stehen."
   - id: match-1
     type: matching
@@ -340,8 +341,8 @@ questions:
       - [in die ___, Türkei]
       - [ins ___, Kino]
     explanation:
-      en: "A city takes *nach*, a person *zu*, a country with an article *in die*, and *das Kino* *ins*."
-      fa: "شهر با *nach*، شخص با *zu*، کشور دارای حرف تعریف با *in die* و *das Kino* با *ins* می‌آید."
+      en: "A city takes *nach*, a person *zu*, a country with an [[artikel|article]] *in die*, and *das Kino* *ins*."
+      fa: "شهر با *nach* می‌آید و آدم با *zu*. کشوری که [[artikel]] دارد با *in die* می‌آید و *das Kino* با *ins*."
       de: "Stadt: *nach*. Person: *zu*. Land mit Artikel: *in die*. *Das Kino*: *ins*."
 
 review:

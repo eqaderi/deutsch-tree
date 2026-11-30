@@ -14,30 +14,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Damit* (so that) gives a purpose: what an action is for. It starts a
-      subordinate clause, so the conjugated verb goes to the end: *Ich rufe
-      sie an, damit sie auch mitkommt.* It is used mostly when the two clauses
-      have different subjects (*ich* … *sie*). The purpose is already in
-      *damit*, so *wollen*, *möchten* and *sollen* are left out of the clause:
-      *…, damit sie mitkommt*, not *…, damit sie mitkommen soll*. *Können*
-      may stay: *…, damit du mich anrufen kannst.* Keep *damit* and *weil*
-      apart: *weil* gives a reason, what is already true (*Ich nehme einen
-      Schirm mit, weil es regnet.*); *damit* gives a goal, what should
-      happen (*Ich spreche langsam, damit du mich verstehst.*).
+    rule: |
+      *Damit* means "so that": it gives a purpose, what an action is for. It starts a [[nebensatz]], so the verb goes to the end: *Ich spreche langsam, damit du mich verstehst.* English keeps its usual order after "so that"; German does not.
+    points:
+      - |
+        *Damit* is used mostly when the two clauses have different [[subjekt|subjects]]: in *Ich rufe sie an, damit sie auch mitkommt.* the first subject is *ich*, the second *sie*.
+      - |
+        The purpose is already in *damit*, so *wollen*, *möchten* and *sollen* are left out: *…, damit sie mitkommt*, not *…, damit sie mitkommen soll*. *Können* may stay: *…, damit du mich anrufen kannst.*
+      - |
+        Keep *damit* and *weil* (because) apart. *Weil* gives a reason, something already true: *Ich nehme einen Schirm mit, weil es regnet.* *Damit* gives a goal, something that should happen: *Ich spreche langsam, damit du mich verstehst.*
   fa:
-    rule: >
-      *damit* (تا، برای این‌که) هدف را بیان می‌کند، یعنی این‌که کاری برای
-      چیست. این حرف ربط جملهٔ پیرو را آغاز می‌کند، پس فعل صرف‌شده به پایان
-      جمله می‌رود: *Ich rufe sie an, damit sie auch mitkommt.* *damit* بیشتر
-      وقتی به کار می‌رود که فاعل دو جمله یکی نیست (*ich* و *sie*). معنای
-      هدف در خود *damit* هست، پس *wollen*، *möchten* و *sollen* در این جمله
-      نمی‌آیند: *…, damit sie mitkommt*، نه *…, damit sie mitkommen soll*.
-      *können* می‌تواند بماند: *…, damit du mich anrufen kannst.* *damit* و
-      *weil* را از هم جدا کنید: *weil* علت را می‌گوید، یعنی چیزی که اکنون
-      درست است (*Ich nehme einen Schirm mit, weil es regnet.*)؛ *damit* هدف
-      را می‌گوید، یعنی چیزی که باید رخ دهد (*Ich spreche langsam, damit du
-      mich verstehst.*).
+    rule: |
+      در فارسی هدف را با «تا» می‌گوییم: «آهسته حرف می‌زنم تا حرفم را بفهمی». *damit* همان «تا» است و یک [[nebensatz]] را شروع می‌کند. فعل جملهٔ *damit* هم، مثل فارسی، آخر جمله است: *Ich spreche langsam, damit du mich verstehst.*
+    points:
+      - |
+        *damit* بیشتر وقتی می‌آید که [[subjekt]] دو جمله یکی نیست. در *Ich rufe sie an, damit sie auch mitkommt.* فاعل اول *ich* است و فاعل دوم *sie*.
+      - |
+        معنای هدف در خود *damit* هست. پس *wollen*، *möchten* و *sollen* در جملهٔ *damit* نمی‌آیند: *…, damit sie mitkommt*، نه *…, damit sie mitkommen soll*. ولی *können* می‌تواند بماند: *…, damit du mich anrufen kannst.*
+      - |
+        *damit* را با *weil* (چون) اشتباه نکنید. *weil* علت را می‌گوید، یعنی چیزی که همین حالا درست است: *Ich nehme einen Schirm mit, weil es regnet.* ولی *damit* هدف را می‌گوید، یعنی چیزی که قرار است اتفاق بیفتد: *Ich spreche langsam, damit du mich verstehst.*
   de:
     rule: >
       *Damit* nennt ein Ziel: wozu man etwas macht. Mit *damit* beginnt ein
@@ -51,12 +46,34 @@ explanations:
       Schirm mit, weil es regnet.*). *Damit* nennt ein Ziel, also etwas, das
       passieren soll (*Ich spreche langsam, damit du mich verstehst.*).
 
+patterns:
+  - slots:
+      - de: damit
+        role: other
+      - de: du
+        role: subject
+      - de: mich
+        role: object
+      - de: verstehst
+        role: verb-end
+  - slots:
+      - de: damit
+        role: other
+      - de: du
+        role: subject
+      - de: mich
+        role: object
+      - de: anrufen
+        role: verb-end
+      - de: kannst
+        role: verb-end
+
 table:
   columns:
-    - { en: Main clause, fa: جملهٔ پایه, de: Hauptsatz }
-    - { en: Conjunction, fa: حرف ربط, de: Konjunktion }
+    - { en: Main clause, fa: "*Hauptsatz*", de: Hauptsatz }
+    - { en: Conjunction, fa: "*Konjunktion*", de: Konjunktion }
     - { en: The rest, fa: بقیهٔ جمله, de: Rest }
-    - { en: "End: verb", fa: "پایان جمله: فعل", de: "Ende: Verb" }
+    - { en: "End: verb", fa: "آخر جمله: فعل", de: "Ende: Verb" }
   rows:
     - ["Ich rufe Lisa an,", damit, sie auch, mitkommt.]
     - ["Ich spreche langsam,", damit, du mich, verstehst.]
@@ -91,26 +108,26 @@ mistakes:
   - wrong: Ich rufe sie an, damit sie mitkommen soll.
     right: Ich rufe sie an, damit sie mitkommt.
     why:
-      en: '*Damit* already says "so that", so *sollen* is left out: *damit sie mitkommt*.'
+      en: '*Damit* already means "so that", so *sollen* is left out: *damit sie mitkommt*.'
       fa: "*damit* خودش معنای «تا» را دارد، پس *sollen* نمی‌آید: *damit sie mitkommt*."
       de: "*Damit* sagt schon das Ziel. *Sollen* fällt weg: *damit sie mitkommt*."
   - wrong: Ich spreche langsam, damit du verstehst mich.
     right: Ich spreche langsam, damit du mich verstehst.
     why:
       en: "After *damit* the verb goes to the very end: *damit du mich verstehst*."
-      fa: "پس از *damit* فعل به پایان جمله می‌رود: *damit du mich verstehst*."
+      fa: "بعد از *damit* فعل به آخر جمله می‌رود: *damit du mich verstehst*."
       de: "Nach *damit* steht das Verb ganz am Ende: *damit du mich verstehst*."
   - wrong: Ich nehme einen Schirm mit, damit es regnet.
     right: Ich nehme einen Schirm mit, weil es regnet.
     why:
-      en: "The rain is the reason, not the goal: *weil*. *Damit* would mean you want it to rain."
-      fa: "باران علت است، نه هدف: *weil*. *damit* یعنی می‌خواهید باران ببارد."
+      en: "The rain is the reason, not the goal, so *weil*. With *damit* you would take the umbrella so that it rains."
+      fa: "باران علت است، نه هدف، پس *weil* می‌آید. با *damit* یعنی چتر را می‌برید تا باران ببارد."
       de: "Der Regen ist der Grund, nicht das Ziel: *weil*. Mit *damit* möchte man, dass es regnet."
   - wrong: Ich gebe dir das Geld, damit du Brot kaufen möchtest.
     right: Ich gebe dir das Geld, damit du Brot kaufst.
     why:
       en: "*Möchten* is left out in a *damit* clause: *damit du Brot kaufst*."
-      fa: "در جملهٔ پیرو با *damit*، *möchten* نمی‌آید: *damit du Brot kaufst*."
+      fa: "*möchten* در جملهٔ *damit* نمی‌آید: *damit du Brot kaufst*."
       de: "Im *damit*-Satz fällt *möchten* weg: *damit du Brot kaufst*."
 
 questions:
@@ -120,8 +137,8 @@ questions:
     options: [weil, damit]
     answer: weil
     explanation:
-      en: "The rain is the reason, already true: *weil*."
-      fa: "باران علت است و اکنون درست است: *weil*."
+      en: "The rain is the reason, and it is already true, so *weil*."
+      fa: "باران علت است و همین حالا می‌بارد، پس *weil* می‌آید."
       de: "Der Regen ist der Grund. Er ist schon da: *weil*."
   - id: gap-2
     type: gap-fill
@@ -129,8 +146,8 @@ questions:
     options: [damit, weil]
     answer: damit
     explanation:
-      en: "Understanding is the goal of speaking slowly: *damit*."
-      fa: "فهمیدن هدف آهسته حرف زدن است: *damit*."
+      en: "Understanding is the goal of speaking slowly, so *damit*."
+      fa: "فهمیدن هدفِ آهسته حرف زدن است، پس *damit* می‌آید."
       de: "Verstehen ist das Ziel: *damit*."
   - id: gap-3
     type: gap-fill
@@ -138,8 +155,8 @@ questions:
     options: [damit, weil]
     answer: damit
     explanation:
-      en: "Fresh air is what opening the window is for: *damit*."
-      fa: "هوای تازه هدف باز کردن پنجره است: *damit*."
+      en: "Fresh air is what opening the window is for, so *damit*."
+      fa: "هوای تازه هدفِ باز کردن پنجره است، پس *damit* می‌آید."
       de: "Frische Luft ist das Ziel: *damit*."
   - id: gap-4
     type: gap-fill
@@ -147,8 +164,8 @@ questions:
     options: [weil, damit]
     answer: weil
     explanation:
-      en: "Being tired is the reason, already true: *weil*."
-      fa: "خستگی علت است و اکنون درست است: *weil*."
+      en: "Being tired is the reason, and it is already true, so *weil*."
+      fa: "خسته بودن علت است و همین حالا درست است، پس *weil* می‌آید."
       de: "Müde sein ist der Grund. Das ist schon so: *weil*."
   - id: gap-5
     type: gap-fill
@@ -156,8 +173,8 @@ questions:
     options: [damit, weil]
     answer: damit
     explanation:
-      en: "His children's studies are the goal of his work: *damit*."
-      fa: "تحصیل فرزندانش هدف کار اوست: *damit*."
+      en: "His children's studies are the goal of his work, so *damit*."
+      fa: "تحصیل بچه‌هایش هدفِ کار اوست، پس *damit* می‌آید."
       de: "Das Studium der Kinder ist das Ziel: *damit*."
   - id: choice-1
     type: multiple-choice
@@ -165,8 +182,8 @@ questions:
     options: [sie auch mitkommt., sie kommt auch mit., sie auch mitkommen soll.]
     answer: sie auch mitkommt.
     explanation:
-      en: "The verb goes to the end as one word, and *sollen* is left out: *sie auch mitkommt*."
-      fa: "فعل یک‌جا به پایان جمله می‌رود و *sollen* نمی‌آید: *sie auch mitkommt*."
+      en: "The [[trennbares-verb]] goes to the end as one word, and *sollen* is left out: *sie auch mitkommt*."
+      fa: "[[trennbares-verb]] یک‌جا به آخر جمله می‌رود و *sollen* نمی‌آید: *sie auch mitkommt*."
       de: "Das Verb steht zusammen am Ende, *sollen* fällt weg: *sie auch mitkommt*."
   - id: choice-2
     type: multiple-choice
@@ -174,8 +191,8 @@ questions:
     options: [du mich anrufen kannst., du kannst mich anrufen., du mich kannst anrufen.]
     answer: du mich anrufen kannst.
     explanation:
-      en: "The conjugated *kannst* comes last, after the infinitive *anrufen*."
-      fa: "فعل صرف‌شدهٔ *kannst* در آخر و پس از مصدر *anrufen* می‌آید."
+      en: "*Kannst* is the [[konjugiertes-verb]], so it comes last, after the [[infinitiv]] *anrufen*."
+      fa: "*kannst* همان [[konjugiertes-verb]] است، پس آخر از همه و بعد از *anrufen* می‌آید."
       de: "Das konjugierte *kannst* steht ganz am Schluss, nach dem Infinitiv *anrufen*."
   - id: choice-3
     type: multiple-choice
@@ -184,7 +201,7 @@ questions:
     answer: Damit ich die Prüfung bestehe.
     explanation:
       en: "After *damit* the subject comes first and the verb *bestehe* last."
-      fa: "پس از *damit* اول فاعل و در آخر فعل *bestehe* می‌آید."
+      fa: "بعد از *damit* اول فاعل می‌آید و فعل *bestehe* آخر از همه."
       de: "Nach *damit* kommt zuerst das Subjekt, das Verb *bestehe* steht am Ende."
   - id: true-1
     type: true-false
@@ -192,7 +209,7 @@ questions:
     answer: true
     explanation:
       en: "Not forgetting is the goal, and the verb *vergesse* is at the end. The sentence is correct."
-      fa: "فراموش نکردن هدف است و فعل *vergesse* در پایان جمله است. جمله درست است."
+      fa: "فراموش نکردن هدف است و فعل *vergesse* آخر جمله است. جمله درست است."
       de: "Nicht vergessen ist das Ziel, das Verb *vergesse* steht am Ende. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -200,7 +217,7 @@ questions:
     answer: true
     explanation:
       en: "Being on time is the goal, and *sind* is at the end. The sentence is correct."
-      fa: "به‌موقع رسیدن هدف است و *sind* در پایان جمله است. جمله درست است."
+      fa: "به‌موقع رسیدن هدف است و *sind* آخر جمله است. جمله درست است."
       de: "Pünktlich sein ist das Ziel, *sind* steht am Ende. Der Satz ist richtig."
   - id: true-3
     type: true-false
@@ -208,7 +225,7 @@ questions:
     answer: false
     explanation:
       en: "After *damit* the verb goes to the end: *damit ich die Prüfung bestehe*."
-      fa: "پس از *damit* فعل به پایان جمله می‌رود: *damit ich die Prüfung bestehe*."
+      fa: "بعد از *damit* فعل به آخر جمله می‌رود: *damit ich die Prüfung bestehe*."
       de: "Nach *damit* steht das Verb am Ende: *damit ich die Prüfung bestehe*."
   - id: true-4
     type: true-false
@@ -216,31 +233,31 @@ questions:
     answer: true
     explanation:
       en: "Understanding is the goal, and *verstehen* is at the end. The sentence is correct."
-      fa: "فهمیدن هدف است و *verstehen* در پایان جمله است. جمله درست است."
+      fa: "فهمیدن هدف است و *verstehen* آخر جمله است. جمله درست است."
       de: "Verstehen ist das Ziel, *verstehen* steht am Ende. Der Satz ist richtig."
   - id: true-5
     type: true-false
     prompt: Ich rufe dich an, damit du kommst mit.
     answer: false
     explanation:
-      en: "In the *damit* clause the separable verb is one word at the end: *damit du mitkommst*."
-      fa: "در جملهٔ پیرو با *damit* فعل جداشدنی یک‌جا در پایان می‌آید: *damit du mitkommst*."
+      en: "In the *damit* clause the [[trennbares-verb]] is one word at the end: *damit du mitkommst*."
+      fa: "در جملهٔ *damit*، [[trennbares-verb]] یک‌جا آخر جمله می‌آید: *damit du mitkommst*."
       de: "Im *damit*-Satz steht das trennbare Verb zusammen am Ende: *damit du mitkommst*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich spreche laut, damit alle mich ___ (hören).
     answers: [hören, hören können]
     explanation:
-      en: "With *alle* (plural) the verb is *hören*, at the end of the *damit* clause."
-      fa: "با *alle* (جمع) فعل *hören* است و در پایان جملهٔ پیرو با *damit* می‌آید."
+      en: "*Alle* is like *sie* (they), so the verb is *hören*, at the end of the *damit* clause."
+      fa: "*alle* (همه) مثل *sie* (آن‌ها) است، پس فعل *hören* است و آخر جملهٔ *damit* می‌آید."
       de: "Bei *alle* (Plural) heißt das Verb *hören*. Es steht am Ende vom *damit*-Satz."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Ich rufe Tom an, damit er auch ___ (mitkommen).
     answers: [mitkommt, mitkommen kann]
     explanation:
-      en: "In the *damit* clause the separable verb is one word at the end: *mitkommt*."
-      fa: "در جملهٔ پیرو با *damit* فعل جداشدنی یک‌جا در پایان می‌آید: *mitkommt*."
+      en: "In the *damit* clause the [[trennbares-verb]] is one word at the end: *mitkommt*."
+      fa: "در جملهٔ *damit*، [[trennbares-verb]] یک‌جا آخر جمله می‌آید: *mitkommt*."
       de: "Im *damit*-Satz steht das trennbare Verb zusammen am Ende: *mitkommt*."
   - id: typed-gap-3
     type: typed-gap-fill
@@ -248,7 +265,7 @@ questions:
     answers: [kannst]
     explanation:
       en: "*Können* may stay in a *damit* clause. With *du* it is *kannst*, at the very end."
-      fa: "*können* در جملهٔ پیرو با *damit* می‌تواند بماند. با *du* می‌شود *kannst* و در آخر می‌آید."
+      fa: "*können* در جملهٔ *damit* می‌تواند بماند. با *du* می‌شود *kannst* و آخر از همه می‌آید."
       de: "*Können* kann im *damit*-Satz bleiben. Bei *du* heißt es *kannst*, ganz am Ende."
   - id: order-1
     type: word-order
@@ -256,15 +273,15 @@ questions:
       - ["ich spreche langsam,", damit, du, mich, verstehst]
     explanation:
       en: "After *damit* comes the subject *du*, then *mich*, and the verb *verstehst* last."
-      fa: "پس از *damit* اول فاعل *du*، سپس *mich* و در آخر فعل *verstehst* می‌آید."
+      fa: "بعد از *damit* اول فاعل، یعنی *du*، می‌آید. بعد *mich* می‌آید و آخر از همه فعل *verstehst*."
       de: "Nach *damit* kommt das Subjekt *du*, dann *mich*, am Ende das Verb *verstehst*."
   - id: order-2
     type: word-order
     answers:
       - ["ich schreibe es auf,", damit, ich, es, nicht, vergesse]
     explanation:
-      en: "The subject *ich* and *es* come first, *nicht* before the verb, and *vergesse* last."
-      fa: "اول فاعل *ich* و *es* می‌آیند، *nicht* پیش از فعل و *vergesse* در آخر."
+      en: "First the subject *ich* and *es*, then *nicht* before the verb, and *vergesse* last."
+      fa: "اول فاعل، یعنی *ich*، و بعد *es* می‌آید. *nicht* قبل از فعل است و *vergesse* آخر از همه."
       de: "Zuerst das Subjekt *ich* und *es*, dann *nicht*, am Ende das Verb *vergesse*."
 
 review:

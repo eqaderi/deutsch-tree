@@ -9,43 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-126, grammar-180]
 title:
   en: "Relative clause with preposition"
-  fa: "جملهٔ موصولی با حرف اضافه"
+  fa: "*Relativsatz* (جملهٔ موصولی) با *Präposition*"
   de: "Relativsatz mit Präposition"
 
 explanations:
   en:
-    rule: >
-      When a preposition belongs to the relative pronoun, the two go
-      together to the front of the relative clause, right after the comma:
-      *Das ist der Moment, auf den ich gewartet habe.* The preposition never
-      stays at the end, as it does in English ("the moment I waited for").
-      The gender and number of the pronoun come from the noun; its case comes
-      from the preposition: *mit*, *bei*, *von* and *zu* take the *Dativ*
-      (*mit dem*, *mit der*, *mit denen* in the plural), *für* takes the
-      *Akkusativ* (*für den*, *für die*, *für das*). With a verb that has its
-      own preposition (*warten auf*, *sich freuen auf*, *sprechen über*), the
-      verb decides: *auf den*, *über das*. A two-way preposition takes the
-      *Dativ* for *Wo?* and the *Akkusativ* for *Wohin?*: *das Haus, in dem
-      ich wohne*, *die Stadt, in die wir ziehen*. Preposition and pronoun are
-      never shortened: *in dem*, never *im*. To find the form, say the
-      relative clause as a sentence of its own: *Ich habe auf den Moment
-      gewartet.*
+    rule: |
+      English often leaves the preposition at the end: "the friend I'm going on holiday with". German never does. The [[praeposition]] goes to the front of the [[relativsatz]], right before the [[relativpronomen]]: *Die Freundin, mit der ich in Urlaub fahre, kommt aus Wien.*
+    points:
+      - |
+        The noun decides whether the pronoun is built from *der*, *die* or *das*. The [[praeposition]] decides the [[kasus|case]]: *mit*, *bei*, *von* and *zu* take the [[dativ]] (*mit dem*, *mit der*, in the [[plural]] *mit denen*). *Für* takes the [[akkusativ]] (*für den*, *für die*, *für das*).
+      - |
+        With a [[verb-mit-praeposition]] such as *warten auf* or *sprechen über*, the verb decides the [[kasus|case]]: *der Moment, auf den ich gewartet habe*. To check, say the [[relativsatz]] as a sentence of its own: *Ich habe auf den Moment gewartet.*
+      - |
+        After a [[wechselpraeposition]], the [[dativ]] answers *Wo?* (where) and the [[akkusativ]] answers *Wohin?* (where to): *das Haus, in dem ich wohne*, but *die Stadt, in die wir ziehen*.
+      - |
+        The [[praeposition]] and the pronoun are never joined into one word: *in dem*, never *im*.
   fa:
-    rule: >
-      اگر ضمیر موصولی با حرف اضافه بیاید، حرف اضافه و ضمیر با هم به آغاز
-      جملهٔ موصولی می‌روند، درست پس از ویرگول: *Das ist der Moment, auf den
-      ich gewartet habe.* حرف اضافه هرگز مانند انگلیسی در پایان جمله
-      نمی‌ماند. جنس و شمار ضمیر از اسم می‌آید، ولی حالت آن را حرف اضافه
-      تعیین می‌کند: *mit*، *bei*، *von* و *zu* با حالت *Dativ* (حالت مفعول
-      باواسطه) می‌آیند (*mit dem*، *mit der* و برای جمع *mit denen*) و *für*
-      با حالت *Akkusativ* (حالت مفعولی) (*für den*، *für die*، *für das*).
-      اگر فعل حرف اضافهٔ خاص خود را داشته باشد (*warten auf*، *sich freuen
-      auf*، *sprechen über*)، فعل تعیین می‌کند: *auf den*، *über das*. حرف
-      اضافهٔ دوحالته برای *Wo?* با حالت *Dativ* و برای *Wohin?* با حالت
-      *Akkusativ* می‌آید: *das Haus, in dem ich wohne* و *die Stadt, in die
-      wir ziehen*. حرف اضافه و ضمیر هرگز کوتاه نمی‌شوند: *in dem*، نه *im*.
-      برای یافتن شکل درست، جملهٔ موصولی را جمله‌ای مستقل فرض کنید: *Ich habe
-      auf den Moment gewartet.*
+    rule: |
+      در فارسی می‌گوییم «دوستی که با او به تعطیلات می‌روم». در زبان آلمانی هم [[praeposition]] و [[relativpronomen]] کنار هم و اول [[relativsatz]] می‌آیند: *Die Freundin, mit der ich in Urlaub fahre, kommt aus Wien.* در این جمله *mit der* یعنی «که با او».
+    points:
+      - |
+        اسم تعیین می‌کند که [[relativpronomen]] از *der*، *die* یا *das* ساخته شود. [[kasus]] آن را [[praeposition]] تعیین می‌کند: *mit*، *bei*، *von* و *zu* با [[dativ]] می‌آیند (*mit dem*، *mit der* و در [[plural]] *mit denen*). ولی *für* با [[akkusativ]] می‌آید (*für den*، *für die*، *für das*).
+      - |
+        اگر فعل یک [[verb-mit-praeposition]] باشد، مثل *warten auf* (منتظر بودن) یا *sprechen über* (حرف زدن دربارهٔ)، [[kasus]] را خود فعل تعیین می‌کند: *der Moment, auf den ich gewartet habe* (لحظه‌ای که منتظرش بودم). برای امتحان، [[relativsatz]] را مثل یک جملهٔ جدا بگویید: *Ich habe auf den Moment gewartet.*
+      - |
+        بعد از یک [[wechselpraeposition]]، برای *Wo?* (کجا) [[dativ]] می‌آید و برای *Wohin?* (به کجا) [[akkusativ]]: *das Haus, in dem ich wohne* (خانه‌ای که در آن زندگی می‌کنم)، ولی *die Stadt, in die wir ziehen* (شهری که به آن نقل مکان می‌کنیم).
+      - |
+        [[praeposition]] و [[relativpronomen]] هیچ‌وقت با هم یک کلمه نمی‌شوند: *in dem*، نه *im*.
   de:
     rule: >
       Gehört eine Präposition zum Relativpronomen, stehen beide zusammen am
@@ -62,11 +53,24 @@ explanations:
       So finden Sie die Form: Sagen Sie den Relativsatz als eigenen Satz:
       *Ich habe auf den Moment gewartet.*
 
+patterns:
+  - slots:
+      - de: "die Freundin,"
+        role: other
+      - de: mit der
+        role: other
+      - de: ich
+        role: subject
+      - de: in Urlaub
+        role: other
+      - de: fahre
+        role: verb-end
+
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*mit* + *Dativ*", fa: "*mit* و حالت *Dativ*", de: "*mit* + Dativ" }
-    - { en: "*für* + *Akkusativ*", fa: "*für* و حالت *Akkusativ*", de: "*für* + Akkusativ" }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*mit* + *Dativ*", fa: "*mit* و *Dativ*", de: "*mit* + Dativ" }
+    - { en: "*für* + *Akkusativ*", fa: "*für* و *Akkusativ*", de: "*für* + Akkusativ" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Freund, mit dem, für den, "der Freund, mit dem ich reise"]
@@ -82,14 +86,15 @@ diagrams:
   - caption:
       en: >
         *Das ist die Freundin, mit der ich reise.* *Mit der* goes to the front
-        together. *Der* has the gender of *Freundin*, and *mit* gives the
-        *Dativ*, as in the relative clause on its own: *Ich reise mit der
-        Freundin.*
+        together. *Freundin* goes with *die*, and *mit* takes the *Dativ*
+        (dative), so *der*, as in the relative clause on its own: *Ich reise
+        mit der Freundin.*
       fa: >
-        حرف اضافه و ضمیر، یعنی *mit der*، با هم به آغاز جملهٔ موصولی
-        می‌روند. *der* با *Freundin* هم‌جنس است و *mit* حالت *Dativ* را
-        می‌خواهد، درست مانند جملهٔ موصولی به‌تنهایی که در آن *mit* پیش از
-        اسم می‌آید.
+        در *Das ist die Freundin, mit der ich reise.*، کلمه‌های *mit der* با
+        هم اول *Relativsatz* (جملهٔ موصولی) می‌آیند. *Freundin* با *die*
+        می‌آید و *mit* با *Dativ* (حالت مفعول باواسطه) می‌آید، پس *der*.
+        *Relativsatz* به‌تنهایی هم همین را نشان می‌دهد: *Ich reise mit der
+        Freundin.*
       de: >
         *Das ist die Freundin, mit der ich reise.* *Mit der* steht zusammen
         am Anfang. *Der* passt zu *Freundin*, und nach *mit* steht der Dativ,
@@ -97,7 +102,7 @@ diagrams:
     labels:
       main: { en: main clause, fa: جملهٔ پایه, de: Hauptsatz }
       relative: { en: relative clause, fa: جملهٔ موصولی, de: Relativsatz }
-      same: { en: same gender, fa: هم‌جنس, de: gleiches Genus }
+      same: { en: same gender, fa: جنس دستوری یکسان, de: gleiches Genus }
       alone: { en: "the relative clause on its own:", fa: جملهٔ موصولی به‌تنهایی, de: "der Relativsatz allein:" }
     svg: |
       <svg viewBox="0 0 320 236">
@@ -163,32 +168,32 @@ mistakes:
   - wrong: Das ist die Frau, die ich gestern mit gesprochen habe.
     right: Das ist die Frau, mit der ich gestern gesprochen habe.
     why:
-      en: 'German never leaves the preposition at the end, as English does ("the woman I spoke with"). *Mit der* goes to the front together.'
-      fa: "در آلمانی حرف اضافه، برخلاف انگلیسی، هرگز در پایان جمله نمی‌ماند. *mit der* با هم به آغاز جملهٔ موصولی می‌رود."
+      en: 'German never leaves the [[praeposition]] at the end, as English does ("the woman I spoke with"). *Mit der* goes to the front of the [[relativsatz]], together.'
+      fa: "در [[relativsatz]]، [[praeposition]] هیچ‌وقت آخر جمله نمی‌ماند. پس *mit der* با هم اول [[relativsatz]] می‌آید."
       de: "Die Präposition steht nie am Ende. *Mit der* steht zusammen am Anfang vom Relativsatz."
   - wrong: Das ist das Haus, im ich wohne.
     right: Das ist das Haus, in dem ich wohne.
     why:
-      en: "A preposition and a relative pronoun are never shortened: *in dem*, not *im*."
-      fa: "حرف اضافه و ضمیر موصولی هرگز کوتاه نمی‌شوند: *in dem*، نه *im*."
+      en: "A [[praeposition]] and a [[relativpronomen]] are never joined into one word: *in dem*, not *im*."
+      fa: "[[praeposition]] و [[relativpronomen]] هیچ‌وقت با هم یک کلمه نمی‌شوند: *in dem*، نه *im*."
       de: "Präposition und Relativpronomen werden nie kurz: *in dem*, nicht *im*."
   - wrong: Die Kollegen, mit den ich arbeite, sind sehr nett.
     right: Die Kollegen, mit denen ich arbeite, sind sehr nett.
     why:
-      en: "*Mit* takes the *Dativ*, and the plural *Dativ* relative pronoun is *denen*, not *den*."
-      fa: "*mit* با حالت *Dativ* می‌آید و ضمیر موصولی جمع در این حالت *denen* است، نه *den*."
+      en: "*Mit* takes the [[dativ]], and in the [[plural]] the pronoun in the [[dativ]] is *denen*, not *den*."
+      fa: "*mit* با [[dativ]] می‌آید و در [[plural]]، [[relativpronomen]] در [[dativ]] می‌شود *denen*، نه *den*."
       de: "Nach *mit* steht der Dativ. Im Plural heißt das Relativpronomen *denen*, nicht *den*."
   - wrong: Der Termin, auf dem ich warte, ist um zehn Uhr.
     right: Der Termin, auf den ich warte, ist um zehn Uhr.
     why:
-      en: "*Warten auf* takes the *Akkusativ* (*Ich warte auf den Termin*), so *auf den*."
-      fa: "*warten auf* با حالت *Akkusativ* می‌آید (*Ich warte auf den Termin*)، پس *auf den*."
+      en: "*Warten auf* takes the [[akkusativ]]: *Ich warte auf den Termin.* So *auf den*."
+      fa: "*warten auf* (منتظر بودن) با [[akkusativ]] می‌آید: *Ich warte auf den Termin.* پس *auf den*."
       de: "*Warten auf* hat den Akkusativ: *Ich warte auf den Termin.* Also *auf den*."
   - wrong: Das ist meine Nachbarin, mit die ich oft spazieren gehe.
     right: Das ist meine Nachbarin, mit der ich oft spazieren gehe.
     why:
-      en: "*Mit* always takes the *Dativ*, and feminine *die* becomes *der*."
-      fa: "*mit* همیشه با حالت *Dativ* می‌آید و *die* مؤنث به *der* تبدیل می‌شود."
+      en: "*Mit* always takes the [[dativ]]. *Nachbarin* goes with *die*, and in the [[dativ]] *die* becomes *der*."
+      fa: "*mit* همیشه با [[dativ]] می‌آید. کلمهٔ *Nachbarin* با *die* می‌آید و *die* در [[dativ]] می‌شود *der*."
       de: "Nach *mit* steht immer der Dativ: *die* wird zu *der*."
 
 questions:
@@ -198,8 +203,8 @@ questions:
     options: [dem, der, den]
     answer: den
     explanation:
-      en: "*Warten auf* takes the *Akkusativ* (*Ich habe auf den Moment gewartet*), so *auf den*."
-      fa: "*warten auf* با حالت *Akkusativ* می‌آید (*Ich habe auf den Moment gewartet*)، پس *auf den*."
+      en: "*Warten auf* takes the [[akkusativ]]: *Ich habe auf den Moment gewartet.* So *auf den*."
+      fa: "*warten auf* با [[akkusativ]] می‌آید: *Ich habe auf den Moment gewartet.* پس *auf den*."
       de: "*Warten auf* hat den Akkusativ: *Ich habe auf den Moment gewartet.* Also *auf den*."
   - id: gap-2
     type: gap-fill
@@ -207,8 +212,8 @@ questions:
     options: [den, denen, die]
     answer: denen
     explanation:
-      en: "*Mit* takes the *Dativ*; in the plural the relative pronoun is *denen*."
-      fa: "*mit* با حالت *Dativ* می‌آید و ضمیر موصولی جمع در این حالت *denen* است."
+      en: "*Mit* takes the [[dativ]], and in the [[plural]] the pronoun in the [[dativ]] is *denen*."
+      fa: "*mit* با [[dativ]] می‌آید و در [[plural]]، [[relativpronomen]] در [[dativ]] می‌شود *denen*."
       de: "Nach *mit* steht der Dativ. Im Plural heißt das Relativpronomen *denen*."
   - id: gap-3
     type: gap-fill
@@ -216,8 +221,8 @@ questions:
     options: [im, in das, in dem]
     answer: in dem
     explanation:
-      en: "*Wo?*, so *in* takes the *Dativ*: *in dem*. With a relative pronoun it is never shortened to *im*."
-      fa: "پرسش *Wo?* است، پس *in* با حالت *Dativ* می‌آید: *in dem*. با ضمیر موصولی هرگز به *im* کوتاه نمی‌شود."
+      en: "Living somewhere answers *Wo?*, so *in* takes the [[dativ]]: *in dem*. With a [[relativpronomen]] it is never shortened to *im*."
+      fa: "زندگی کردن در یک جا جواب *Wo?* است، پس *in* با [[dativ]] می‌آید: *in dem*. این‌جا *in* و *dem* هیچ‌وقت با هم *im* نمی‌شوند."
       de: "Frage *Wo?*, also Dativ: *in dem*. Mit Relativpronomen sagt man nie *im*."
   - id: gap-4
     type: gap-fill
@@ -225,8 +230,8 @@ questions:
     options: [die mit, mit der, mit die]
     answer: mit der
     explanation:
-      en: "The preposition comes first, and *mit* takes the *Dativ*: *mit der*."
-      fa: "حرف اضافه اول می‌آید و *mit* با حالت *Dativ* می‌آید: *mit der*."
+      en: "The [[praeposition]] comes first, and *mit* takes the [[dativ]]: *mit der*."
+      fa: "[[praeposition]] اول می‌آید و *mit* با [[dativ]] می‌آید: *mit der*."
       de: "Die Präposition steht zuerst, nach *mit* steht der Dativ: *mit der*."
   - id: gap-5
     type: gap-fill
@@ -234,8 +239,8 @@ questions:
     options: [den, das, dem]
     answer: den
     explanation:
-      en: "*Für* takes the *Akkusativ*, and *Kurs* is a *der* noun: *für den*."
-      fa: "*für* با حالت *Akkusativ* می‌آید و *Kurs* اسم مذکر (*der*) است: *für den*."
+      en: "*Für* takes the [[akkusativ]], and *Kurs* goes with *der*: *für den*."
+      fa: "*für* با [[akkusativ]] می‌آید و *Kurs* با *der* می‌آید: *für den*."
       de: "Nach *für* steht der Akkusativ. *Kurs* hat den Artikel *der*: *für den*."
   - id: choice-1
     type: multiple-choice
@@ -243,8 +248,8 @@ questions:
     options: [von den du mir erzählt hast?, dem du mir von erzählt hast?, von dem du mir erzählt hast?]
     answer: von dem du mir erzählt hast?
     explanation:
-      en: "The preposition comes first, and *von* takes the *Dativ*: *von dem*."
-      fa: "حرف اضافه اول می‌آید و *von* با حالت *Dativ* می‌آید: *von dem*."
+      en: "The [[praeposition]] comes first, and *von* takes the [[dativ]]: *von dem*."
+      fa: "[[praeposition]] اول می‌آید و *von* با [[dativ]] می‌آید: *von dem*."
       de: "Die Präposition steht zuerst, nach *von* steht der Dativ: *von dem*."
   - id: choice-2
     type: multiple-choice
@@ -252,8 +257,8 @@ questions:
     options: [über das du nicht gern sprichst?, über dem du nicht gern sprichst?, das du nicht gern über sprichst?]
     answer: über das du nicht gern sprichst?
     explanation:
-      en: "*Sprechen über* takes the *Akkusativ*, and *Thema* is a *das* noun: *über das*, at the front."
-      fa: "*sprechen über* با حالت *Akkusativ* می‌آید و *Thema* اسم خنثی (*das*) است: *über das*، در آغاز جملهٔ موصولی."
+      en: "*Sprechen über* takes the [[akkusativ]], and *Thema* goes with *das*: *über das*, at the front."
+      fa: "*sprechen über* با [[akkusativ]] می‌آید و *Thema* با *das* می‌آید: *über das*، اول [[relativsatz]]."
       de: "*Sprechen über* hat den Akkusativ. *Thema* hat den Artikel *das*: *über das*, am Anfang."
   - id: choice-3
     type: multiple-choice
@@ -261,104 +266,104 @@ questions:
     options: [in der wir nächstes Jahr ziehen., in dem wir nächstes Jahr ziehen., in die wir nächstes Jahr ziehen.]
     answer: in die wir nächstes Jahr ziehen.
     explanation:
-      en: "Moving to a place answers *Wohin?*, so *in* takes the *Akkusativ*: *in die*."
-      fa: "نقل مکان به جایی پاسخ *Wohin?* است، پس *in* با حالت *Akkusativ* می‌آید: *in die*."
+      en: "Moving to a place answers *Wohin?*, so *in* takes the [[akkusativ]]: *in die*."
+      fa: "نقل مکان به یک جا جواب *Wohin?* است، پس *in* با [[akkusativ]] می‌آید: *in die*."
       de: "Umziehen beantwortet die Frage *Wohin?*. Also Akkusativ: *in die*."
   - id: true-1
     type: true-false
     prompt: Die Firma, bei der meine Schwester arbeitet, sucht neue Leute.
     answer: true
     explanation:
-      en: "*Bei* takes the *Dativ*, and *Firma* is a *die* noun: *bei der*. The sentence is correct."
-      fa: "*bei* با حالت *Dativ* می‌آید و *Firma* اسم مؤنث (*die*) است: *bei der*. جمله درست است."
+      en: "*Bei* takes the [[dativ]], and *Firma* goes with *die*: *bei der*. The sentence is correct."
+      fa: "*bei* با [[dativ]] می‌آید و *Firma* با *die* می‌آید: *bei der*. جمله درست است."
       de: "Nach *bei* steht der Dativ. *Firma* hat den Artikel *die*: *bei der*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Das ist der Lehrer, den ich gestern mit gesprochen habe.
     answer: false
     explanation:
-      en: "The preposition goes to the front with the pronoun, and *mit* takes the *Dativ*: *mit dem ich gestern gesprochen habe*."
-      fa: "حرف اضافه با ضمیر به آغاز جمله می‌رود و *mit* با حالت *Dativ* می‌آید: *mit dem ich gestern gesprochen habe*."
+      en: "The [[praeposition]] goes to the front with the pronoun, and *mit* takes the [[dativ]]: *mit dem ich gestern gesprochen habe*."
+      fa: "[[praeposition]] همراه [[relativpronomen]] اول جمله می‌آید و *mit* با [[dativ]] می‌آید: *mit dem ich gestern gesprochen habe*."
       de: "Die Präposition steht mit dem Pronomen am Anfang, nach *mit* steht der Dativ: *mit dem ich gestern gesprochen habe*."
   - id: true-3
     type: true-false
     prompt: Der Urlaub, auf den wir uns so gefreut haben, war zu kurz.
     answer: true
     explanation:
-      en: "*Sich freuen auf* takes the *Akkusativ*: *auf den*. The sentence is correct."
-      fa: "*sich freuen auf* با حالت *Akkusativ* می‌آید: *auf den*. جمله درست است."
+      en: "*Sich freuen auf* takes the [[akkusativ]], and *Urlaub* goes with *der*: *auf den*. The sentence is correct."
+      fa: "*sich freuen auf* با [[akkusativ]] می‌آید و *Urlaub* با *der* می‌آید: *auf den*. جمله درست است."
       de: "*Sich freuen auf* hat den Akkusativ: *auf den*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Das ist das Restaurant, im wir uns kennengelernt haben.
     answer: false
     explanation:
-      en: "Preposition and relative pronoun are never shortened: *in dem wir uns kennengelernt haben*."
-      fa: "حرف اضافه و ضمیر موصولی هرگز کوتاه نمی‌شوند: *in dem wir uns kennengelernt haben*."
+      en: "A [[praeposition]] and a [[relativpronomen]] are never joined into one word: *in dem wir uns kennengelernt haben*."
+      fa: "[[praeposition]] و [[relativpronomen]] هیچ‌وقت با هم یک کلمه نمی‌شوند: *in dem wir uns kennengelernt haben*."
       de: "Präposition und Relativpronomen werden nie kurz: *in dem wir uns kennengelernt haben*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Die Kinder, mit ___ ich am Nachmittag spiele, sind meine Neffen.
     answers: [denen, welchen]
     explanation:
-      en: "*Mit* takes the *Dativ*; in the plural the relative pronoun is *denen*."
-      fa: "*mit* با حالت *Dativ* می‌آید و ضمیر موصولی جمع در این حالت *denen* است."
+      en: "*Mit* takes the [[dativ]], and in the [[plural]] the pronoun in the [[dativ]] is *denen*."
+      fa: "*mit* با [[dativ]] می‌آید و در [[plural]]، [[relativpronomen]] در [[dativ]] می‌شود *denen*."
       de: "Nach *mit* steht der Dativ. Im Plural: *denen*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Das ist der Stuhl, auf ___ ich immer sitze.
     answers: [dem, welchem]
     explanation:
-      en: "Sitting somewhere answers *Wo?*, so *auf* takes the *Dativ*: *auf dem*."
-      fa: "نشستن در جایی پاسخ *Wo?* است، پس *auf* با حالت *Dativ* می‌آید: *auf dem*."
+      en: "Sitting somewhere answers *Wo?*, so *auf* takes the [[dativ]]: *auf dem*."
+      fa: "نشستن در یک جا جواب *Wo?* است، پس *auf* با [[dativ]] می‌آید: *auf dem*."
       de: "Sitzen beantwortet die Frage *Wo?*. Also Dativ: *auf dem*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Die Frau, von ___ ich das Fahrrad gekauft habe, wohnt in Bonn.
     answers: [der, welcher]
     explanation:
-      en: "*Von* takes the *Dativ*, and *die* becomes *der*: *von der*."
-      fa: "*von* با حالت *Dativ* می‌آید و *die* به *der* تبدیل می‌شود: *von der*."
+      en: "*Von* takes the [[dativ]], and *die* becomes *der*: *von der*."
+      fa: "*von* با [[dativ]] می‌آید و *die* می‌شود *der*: *von der*."
       de: "Nach *von* steht der Dativ: *die* wird zu *der*, also *von der*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Das ist ein Problem, über ___ wir morgen sprechen müssen.
     answers: [das, welches]
     explanation:
-      en: "*Sprechen über* takes the *Akkusativ*, and *Problem* is a *das* noun: *über das*."
-      fa: "*sprechen über* با حالت *Akkusativ* می‌آید و *Problem* اسم خنثی (*das*) است: *über das*."
+      en: "*Sprechen über* takes the [[akkusativ]], and *Problem* goes with *das*: *über das*."
+      fa: "*sprechen über* با [[akkusativ]] می‌آید و *Problem* با *das* می‌آید: *über das*."
       de: "*Sprechen über* hat den Akkusativ. *Problem* hat den Artikel *das*: *über das*."
   - id: error-1
     type: find-error
     prompt: Die Freunde, mit den ich nach Italien fahre, kommen aus Köln.
     answer: den
     explanation:
-      en: "*Mit* takes the *Dativ*; in the plural the relative pronoun is *denen*: *mit denen*."
-      fa: "*mit* با حالت *Dativ* می‌آید و ضمیر موصولی جمع در این حالت *denen* است: *mit denen*."
+      en: "*Mit* takes the [[dativ]], and in the [[plural]] the pronoun in the [[dativ]] is *denen*: *mit denen*."
+      fa: "*mit* با [[dativ]] می‌آید و در [[plural]]، [[relativpronomen]] در [[dativ]] می‌شود *denen*: *mit denen*."
       de: "Nach *mit* steht der Dativ. Im Plural: *mit denen*."
   - id: error-2
     type: find-error
     prompt: Der Brief, auf dem ich warte, ist noch nicht gekommen.
     answer: dem
     explanation:
-      en: "*Warten auf* takes the *Akkusativ* (*Ich warte auf den Brief*): *auf den*."
-      fa: "*warten auf* با حالت *Akkusativ* می‌آید (*Ich warte auf den Brief*): *auf den*."
+      en: "*Warten auf* takes the [[akkusativ]]: *Ich warte auf den Brief.* So *auf den*."
+      fa: "*warten auf* با [[akkusativ]] می‌آید: *Ich warte auf den Brief.* پس *auf den*."
       de: "*Warten auf* hat den Akkusativ: *Ich warte auf den Brief.* Richtig ist *auf den*."
   - id: error-3
     type: find-error
     prompt: Das ist meine Nachbarin, mit die ich oft spazieren gehe.
     answer: die
     explanation:
-      en: "*Mit* always takes the *Dativ*, and feminine *die* becomes *der*: *mit der*."
-      fa: "*mit* همیشه با حالت *Dativ* می‌آید و *die* مؤنث به *der* تبدیل می‌شود: *mit der*."
+      en: "*Mit* always takes the [[dativ]], and *die* becomes *der*: *mit der*."
+      fa: "*mit* همیشه با [[dativ]] می‌آید و *die* می‌شود *der*: *mit der*."
       de: "Nach *mit* steht immer der Dativ: *mit der*."
   - id: order-1
     type: word-order
     answers:
       - ["das ist die Freundin,", mit der, ich, in Urlaub, fahre]
     explanation:
-      en: "*Mit der* opens the relative clause, then the subject *ich*; the conjugated *fahre* goes last."
-      fa: "*mit der* جملهٔ موصولی را آغاز می‌کند، سپس فاعل *ich* می‌آید و فعل صرف‌شدهٔ *fahre* در آخر."
+      en: "*Mit der* opens the [[relativsatz]], then comes the [[subjekt]], *ich*. The [[konjugiertes-verb]] *fahre* goes last."
+      fa: "[[relativsatz]] با *mit der* شروع می‌شود و بعد [[subjekt]] یعنی *ich* می‌آید. فعل *fahre* آخر از همه می‌آید."
       de: "*Mit der* steht am Anfang vom Relativsatz, dann das Subjekt *ich*. Das konjugierte Verb *fahre* steht am Ende."
   - id: order-2
     type: word-order
@@ -366,8 +371,8 @@ questions:
     answers:
       - ["wie heißt der Film,", über den, ihr, gesprochen, habt]
     explanation:
-      en: "*Über den* opens the relative clause, then the subject *ihr*; the conjugated *habt* goes last."
-      fa: "*über den* جملهٔ موصولی را آغاز می‌کند، سپس فاعل *ihr* می‌آید و فعل صرف‌شدهٔ *habt* در آخر."
+      en: "*Über den* opens the [[relativsatz]], then comes the [[subjekt]], *ihr*. The [[konjugiertes-verb]] *habt* goes last."
+      fa: "[[relativsatz]] با *über den* شروع می‌شود و بعد [[subjekt]] یعنی *ihr* می‌آید. فعل *habt* آخر از همه می‌آید."
       de: "*Über den* steht am Anfang vom Relativsatz, dann das Subjekt *ihr*. Das konjugierte Verb *habt* steht am Ende."
   - id: match-1
     type: matching
@@ -376,8 +381,8 @@ questions:
       - ["der Freund, für ___ ich koche", den]
       - ["die Freunde, mit ___ ich reise", denen]
     explanation:
-      en: "*Mit* takes the *Dativ* (*dem*, plural *denen*), *für* the *Akkusativ* (*den*)."
-      fa: "*mit* با حالت *Dativ* می‌آید (*dem* و برای جمع *denen*) و *für* با حالت *Akkusativ* (*den*)."
+      en: "*Mit* takes the [[dativ]] (*dem*, in the [[plural]] *denen*), *für* the [[akkusativ]] (*den*)."
+      fa: "*mit* با [[dativ]] می‌آید (*dem* و در [[plural]] *denen*) و *für* با [[akkusativ]] (*den*)."
       de: "Nach *mit* steht der Dativ (*dem*, im Plural *denen*), nach *für* der Akkusativ (*den*)."
 
 review:

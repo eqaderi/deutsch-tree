@@ -14,33 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Außer* (except, apart from) names who or what is left out: *Alle außer
-      meiner Schwester waren auf der Party.* It takes the *Dativ*: *der* and
-      *das* become *dem*, *die* becomes *der*, and the plural *den*, with
-      *-n* on the noun; the pronouns are *mir*, *dir*, *ihm*, *ihr*, *uns*,
-      *euch*, *ihnen*. It often goes with *alle*, *niemand*, *nichts*,
-      *alles* or *jeden Tag*: *Niemand außer dir weiß das.* Before a time or
-      a place with its own preposition, that preposition keeps its case:
-      *jeden Tag außer am Sonntag*. *Außer* can also mean besides, in
-      addition to: *Außer Deutsch spricht sie auch Englisch.* Do not mix it up
-      with *außerdem* (also, moreover), an adverb that stands alone, or with
-      *außerhalb* (outside).
+    rule: |
+      English says "everyone except my sister", and German says *alle außer meiner Schwester*: *Alle außer meiner Schwester waren auf der Party.* After *außer* the noun is in the [[dativ]].
+    points:
+      - |
+        In the [[dativ]], *der* and *das* become *dem*, and *die* becomes *der*: *außer dem Lehrer*, *außer meiner Schwester*. In the [[plural]] it is *den*, and the noun adds *-n*: *außer den Kindern*.
+      - |
+        A [[personalpronomen]] is in the [[dativ]] too: *mir*, *dir*, *ihm*, *ihr*, *uns*, *euch*, *ihnen*. For example: *Niemand außer dir weiß das.*
+      - |
+        When a time with its own [[praeposition]] follows, that preposition decides the form: *jeden Tag außer am Sonntag*.
+      - |
+        *Außer* can also mean "besides": *Außer Deutsch spricht sie auch Englisch.* Don't mix it up with the [[adverb]] *außerdem* (also, moreover), which stands alone, or with *außerhalb* (outside).
   fa:
-    rule: >
-      *außer* (جز، به‌جز) کسی یا چیزی را نام می‌برد که بیرون گذاشته می‌شود:
-      *Alle außer meiner Schwester waren auf der Party.* (همه جز خواهرم در
-      مهمانی بودند). *außer* با حالت *Dativ* (حالت مفعول باواسطه) می‌آید:
-      *der* و *das* به *dem* تبدیل می‌شوند، *die* به *der*، و در جمع *den*
-      می‌آید و اسم *-n* می‌گیرد. ضمیرها *mir*، *dir*، *ihm*، *ihr*، *uns*،
-      *euch* و *ihnen* هستند. *außer* اغلب با *alle*، *niemand*، *nichts*،
-      *alles* یا *jeden Tag* می‌آید: *Niemand außer dir weiß das.* (هیچ‌کس جز
-      تو این را نمی‌داند). اگر پس از آن زمان یا مکانی با حرف اضافهٔ خودش
-      بیاید، همان حرف اضافه حالت را تعیین می‌کند: *jeden Tag außer am
-      Sonntag* (هر روز جز یکشنبه). *außer* به معنای «علاوه بر» هم می‌آید:
-      *Außer Deutsch spricht sie auch Englisch.* (علاوه بر آلمانی، انگلیسی هم
-      حرف می‌زند). آن را با *außerdem* (افزون بر این) که قید است و تنها
-      می‌آید، یا با *außerhalb* (بیرون از) اشتباه نگیرید.
+    rule: |
+      در فارسی می‌گوییم «همه جز خواهرم». در زبان آلمانی *außer* همان «جز» است: *Alle außer meiner Schwester waren auf der Party.* (همه جز خواهرم در مهمانی بودند). بعد از *außer* اسم در [[dativ]] می‌آید.
+    points:
+      - |
+        در [[dativ]]، *der* و *das* می‌شوند *dem*، و *die* می‌شود *der*: *außer dem Lehrer* (جز معلم)، *außer meiner Schwester*. در [[plural]]، *den* می‌آید و خود اسم هم *-n* می‌گیرد: *außer den Kindern* (جز بچه‌ها).
+      - |
+        هر [[personalpronomen]] هم بعد از *außer* در [[dativ]] می‌آید: *mir*، *dir*، *ihm*، *ihr*، *uns*، *euch* و *ihnen*. مثلاً: *Niemand außer dir weiß das.* (هیچ‌کس جز تو این را نمی‌داند).
+      - |
+        اگر بعد از *außer* یک زمان با [[praeposition]] خودش بیاید، همان [[praeposition]] شکل اسم را تعیین می‌کند: *jeden Tag außer am Sonntag* (هر روز جز یکشنبه).
+      - |
+        *außer* معنای «علاوه بر» هم دارد: *Außer Deutsch spricht sie auch Englisch.* (علاوه بر آلمانی، انگلیسی هم حرف می‌زند). آن را با *außerdem* (علاوه بر این)، که یک [[adverb]] است و تنها می‌آید، یا با *außerhalb* (بیرون از) اشتباه نگیرید.
   de:
     rule: >
       *Außer* sagt, wer oder was nicht dazugehört: *Alle außer meiner
@@ -57,8 +53,8 @@ explanations:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Dativ*", fa: "حالت *Dativ*", de: Dativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Dativ*", fa: "*Dativ*", de: Dativ }
     - { en: "With *ein*", fa: "با *ein*", de: "Mit *ein*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
@@ -105,32 +101,32 @@ mistakes:
   - wrong: Alle außer meinen Bruder sind gekommen.
     right: Alle außer meinem Bruder sind gekommen.
     why:
-      en: "*Außer* takes the *Dativ*: *mein Bruder* becomes *meinem Bruder*, not the *Akkusativ* *meinen*."
-      fa: "*außer* با حالت *Dativ* می‌آید: *mein Bruder* به *meinem Bruder* تبدیل می‌شود، نه به *meinen* (حالت *Akkusativ*)."
+      en: "*Außer* takes the [[dativ]]: *mein Bruder* becomes *meinem Bruder*. *Meinen* is the [[akkusativ]]."
+      fa: "*außer* با [[dativ]] می‌آید: *mein Bruder* می‌شود *meinem Bruder*. *meinen* شکل [[akkusativ]] است."
       de: "Nach *außer* steht der Dativ: *mein Bruder* wird zu *meinem Bruder*, nicht zum Akkusativ *meinen*."
   - wrong: Außer den Kinder waren alle müde.
     right: Außer den Kindern waren alle müde.
     why:
-      en: "In the *Dativ* plural the noun gets *-n*: *den Kindern*."
-      fa: "در حالت *Dativ* جمع اسم *-n* می‌گیرد: *den Kindern*."
+      en: "In the [[dativ]] [[plural]], the noun adds *-n*: *den Kindern*."
+      fa: "در [[dativ]]، اسمی که در [[plural]] است *-n* می‌گیرد: *den Kindern*."
       de: "Im Dativ Plural bekommt das Nomen *-n*: *den Kindern*."
   - wrong: Ich habe keine Zeit, außerdem am Wochenende.
     right: Ich habe keine Zeit, außer am Wochenende.
     why:
-      en: "*Außer* means except. *Außerdem* means also, moreover, and adds a new point."
-      fa: "*außer* یعنی «جز». *außerdem* یعنی «افزون بر این» و نکتهٔ تازه‌ای می‌افزاید."
+      en: '*Außer* means "except". *Außerdem* means "also, moreover" and adds a new point.'
+      fa: "*außer* یعنی «جز». *außerdem* یعنی «علاوه بر این» و چیز تازه‌ای اضافه می‌کند."
       de: "*Außer* heißt: nicht das. *Außerdem* heißt: auch noch, und bringt einen neuen Punkt."
   - wrong: Wir wohnen außer der Stadt.
     right: Wir wohnen außerhalb der Stadt.
     why:
-      en: "Outside a place is *außerhalb* with the *Genitiv*. *Außer* means except."
-      fa: "برای «بیرون از» یک مکان *außerhalb* با حالت *Genitiv* می‌آید. *außer* یعنی «جز»."
+      en: 'Outside a place is *außerhalb*, with the [[genitiv]]. *Außer* means "except".'
+      fa: "برای «بیرون از» یک جا، *außerhalb* با [[genitiv]] می‌آید. *außer* یعنی «جز»."
       de: "Für einen Ort draußen sagt man *außerhalb* mit Genitiv. *Außer* heißt: nicht das."
   - wrong: Alle außer ihn waren pünktlich.
     right: Alle außer ihm waren pünktlich.
     why:
-      en: "The pronoun after *außer* is in the *Dativ*: *ihm*, not *ihn*."
-      fa: "ضمیر پس از *außer* در حالت *Dativ* می‌آید: *ihm*، نه *ihn*."
+      en: "The pronoun after *außer* is in the [[dativ]]: *ihm*, not *ihn*."
+      fa: "ضمیر بعد از *außer* در [[dativ]] می‌آید: *ihm*، نه *ihn*."
       de: "Das Pronomen nach *außer* steht im Dativ: *ihm*, nicht *ihn*."
 
 questions:
@@ -140,8 +136,8 @@ questions:
     options: [den, des, dem]
     answer: dem
     explanation:
-      en: "*Außer* takes the *Dativ*: *der Lehrer* becomes *dem Lehrer*."
-      fa: "*außer* با حالت *Dativ* می‌آید: *der Lehrer* به *dem Lehrer* تبدیل می‌شود."
+      en: "*Außer* takes the [[dativ]]: *der Lehrer* becomes *dem Lehrer*."
+      fa: "*außer* با [[dativ]] می‌آید: *der Lehrer* می‌شود *dem Lehrer*."
       de: "Nach *außer* steht der Dativ: *der Lehrer* wird zu *dem Lehrer*."
   - id: gap-2
     type: gap-fill
@@ -149,8 +145,8 @@ questions:
     options: [dich, dir, deiner]
     answer: dir
     explanation:
-      en: "The pronoun after *außer* is in the *Dativ*: *du* becomes *dir*."
-      fa: "ضمیر پس از *außer* در حالت *Dativ* می‌آید: *du* به *dir* تبدیل می‌شود."
+      en: "The pronoun after *außer* is in the [[dativ]]: *du* becomes *dir*."
+      fa: "ضمیر بعد از *außer* در [[dativ]] می‌آید: *du* می‌شود *dir*."
       de: "Das Pronomen nach *außer* steht im Dativ: *du* wird zu *dir*."
   - id: gap-3
     type: gap-fill
@@ -167,8 +163,8 @@ questions:
     options: [Außer, Außerdem, Außerhalb]
     answer: Außerdem
     explanation:
-      en: "A new point is added and the verb follows directly: the adverb *außerdem*."
-      fa: "نکتهٔ تازه‌ای افزوده می‌شود و فعل بلافاصله می‌آید: قید *außerdem*."
+      en: "A new point is added, and the verb comes right after the gap: the [[adverb]] *außerdem*."
+      fa: "این‌جا چیز تازه‌ای اضافه می‌شود و فعل بلافاصله بعد از جای خالی می‌آید. پس *außerdem* درست است، که یک [[adverb]] است."
       de: "Ein neuer Punkt kommt dazu, und direkt danach steht das Verb: das Adverb *außerdem*."
   - id: gap-5
     type: gap-fill
@@ -176,8 +172,8 @@ questions:
     options: [der, den, die]
     answer: den
     explanation:
-      en: "*Dativ* plural: *den Kindern*, with *-n* on the noun."
-      fa: "حالت *Dativ* جمع: *den Kindern* و اسم *-n* می‌گیرد."
+      en: "In the [[dativ]] [[plural]] it is *den*, and the noun adds *-n*: *den Kindern*."
+      fa: "در [[dativ]]، *den* می‌آید، چون *Kinder* [[plural]] است. خود اسم هم *-n* می‌گیرد: *den Kindern*."
       de: "Dativ Plural: *den Kindern*, mit *-n* am Nomen."
   - id: choice-1
     type: multiple-choice
@@ -185,8 +181,8 @@ questions:
     options: [außer meinen Bruder., außer meinem Bruder., außer meines Bruders.]
     answer: außer meinem Bruder.
     explanation:
-      en: "*Außer* takes the *Dativ*: *meinem Bruder*."
-      fa: "*außer* با حالت *Dativ* می‌آید: *meinem Bruder*."
+      en: "*Außer* takes the [[dativ]]: *meinem Bruder*."
+      fa: "*außer* با [[dativ]] می‌آید: *meinem Bruder*."
       de: "Nach *außer* steht der Dativ: *meinem Bruder*."
   - id: choice-2
     type: multiple-choice
@@ -194,8 +190,8 @@ questions:
     options: [Sie spricht nur Englisch., Sie spricht Deutsch und Englisch., Sie spricht kein Deutsch.]
     answer: Sie spricht Deutsch und Englisch.
     explanation:
-      en: "Here *außer* with *auch* means besides: German, and English too."
-      fa: "این‌جا *außer* همراه *auch* یعنی «علاوه بر»: آلمانی و انگلیسی هم."
+      en: 'Here *außer* with *auch* means "besides": German, and English too.'
+      fa: "این‌جا *außer* همراه *auch* یعنی «علاوه بر»: آلمانی، و انگلیسی هم."
       de: "Hier heißt *außer* mit *auch*: nicht nur Deutsch, auch Englisch."
   - id: choice-3
     type: multiple-choice
@@ -203,96 +199,96 @@ questions:
     options: [außer, außerhalb, außerdem]
     answer: außerhalb
     explanation:
-      en: "Outside a place is *außerhalb* with the *Genitiv*: *außerhalb der Stadt*."
-      fa: "«بیرون از» یک مکان *außerhalb* با حالت *Genitiv* است: *außerhalb der Stadt*."
+      en: "Outside a place is *außerhalb*, with the [[genitiv]]: *außerhalb der Stadt*."
+      fa: "«بیرون از» یک جا *außerhalb* است و با [[genitiv]] می‌آید: *außerhalb der Stadt*."
       de: "Für einen Ort draußen: *außerhalb* mit Genitiv, *außerhalb der Stadt*."
   - id: true-1
     type: true-false
     prompt: Niemand außer meiner Mutter kennt das Rezept.
     answer: true
     explanation:
-      en: "*Außer* with the *Dativ*: *meine Mutter* becomes *meiner Mutter*. The sentence is correct."
-      fa: "*außer* با حالت *Dativ*: *meine Mutter* به *meiner Mutter* تبدیل می‌شود. جمله درست است."
+      en: "*Außer* takes the [[dativ]]: *meine Mutter* becomes *meiner Mutter*. The sentence is correct."
+      fa: "*außer* با [[dativ]] می‌آید: *meine Mutter* می‌شود *meiner Mutter*. جمله درست است."
       de: "*Außer* mit Dativ: *meine Mutter* wird zu *meiner Mutter*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Außer ihn sind alle mitgekommen.
     answer: false
     explanation:
-      en: "The pronoun after *außer* is in the *Dativ*: *außer ihm*."
-      fa: "ضمیر پس از *außer* در حالت *Dativ* می‌آید: *außer ihm*."
+      en: "The pronoun after *außer* is in the [[dativ]]: *außer ihm*."
+      fa: "ضمیر بعد از *außer* در [[dativ]] می‌آید: *außer ihm*."
       de: "Das Pronomen nach *außer* steht im Dativ: *außer ihm*."
   - id: true-3
     type: true-false
     prompt: Wir haben außer am Freitag jeden Tag Unterricht.
     answer: true
     explanation:
-      en: "*Außer* before a time with its own preposition: *außer am Freitag*. The sentence is correct."
-      fa: "*außer* پیش از قید زمانی که حرف اضافهٔ خودش را دارد: *außer am Freitag*. جمله درست است."
+      en: "After *außer* comes a time with its own [[praeposition]]: *außer am Freitag*. The sentence is correct."
+      fa: "بعد از *außer* یک زمان با [[praeposition]] خودش آمده است: *außer am Freitag*. جمله درست است."
       de: "*Außer* vor einer Zeit mit eigener Präposition: *außer am Freitag*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Außer den Kinder sind alle schwimmen gegangen.
     answer: false
     explanation:
-      en: "In the *Dativ* plural the noun gets *-n*: *außer den Kindern*."
-      fa: "در حالت *Dativ* جمع اسم *-n* می‌گیرد: *außer den Kindern*."
+      en: "In the [[dativ]] [[plural]], the noun adds *-n*: *außer den Kindern*."
+      fa: "در [[dativ]]، اسمی که در [[plural]] است *-n* می‌گیرد: *außer den Kindern*."
       de: "Im Dativ Plural bekommt das Nomen *-n*: *außer den Kindern*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Das Essen hat allen außer ___ (ich) geschmeckt.
     answers: [mir]
     explanation:
-      en: "The pronoun after *außer* is in the *Dativ*: *ich* becomes *mir*."
-      fa: "ضمیر پس از *außer* در حالت *Dativ* می‌آید: *ich* به *mir* تبدیل می‌شود."
+      en: "The pronoun after *außer* is in the [[dativ]]: *ich* becomes *mir*."
+      fa: "ضمیر بعد از *außer* در [[dativ]] می‌آید: *ich* می‌شود *mir*."
       de: "Das Pronomen nach *außer* steht im Dativ: *ich* wird zu *mir*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: In allen Zimmern außer ___ (die) Küche gibt es ein Fenster.
     answers: [der]
     explanation:
-      en: "*Die Küche* in the *Dativ* is *der Küche*."
-      fa: "*die Küche* در حالت *Dativ* می‌شود *der Küche*."
+      en: "*Die Küche* in the [[dativ]] is *der Küche*."
+      fa: "*die Küche* در [[dativ]] می‌شود *der Küche*."
       de: "*Die Küche* im Dativ: *der Küche*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Wir haben mit allen außer ___ (der) Chef gesprochen.
     answers: [dem]
     explanation:
-      en: "*Der Chef* in the *Dativ* is *dem Chef*."
-      fa: "*der Chef* در حالت *Dativ* می‌شود *dem Chef*."
+      en: "*Der Chef* in the [[dativ]] is *dem Chef*."
+      fa: "*der Chef* در [[dativ]] می‌شود *dem Chef*."
       de: "*Der Chef* im Dativ: *dem Chef*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Ich habe allen in der Familie geschrieben, ___ (außer / mein Bruder).
     answers: [außer meinem Bruder, außer meinem]
     explanation:
-      en: "*Außer* takes the *Dativ*: *mein Bruder* becomes *meinem Bruder*."
-      fa: "*außer* با حالت *Dativ* می‌آید: *mein Bruder* به *meinem Bruder* تبدیل می‌شود."
+      en: "*Außer* takes the [[dativ]]: *mein Bruder* becomes *meinem Bruder*."
+      fa: "*außer* با [[dativ]] می‌آید: *mein Bruder* می‌شود *meinem Bruder*."
       de: "Nach *außer* steht der Dativ: *mein Bruder* wird zu *meinem Bruder*."
   - id: typed-1
     type: typed-answer
     prompt: "außer + die Kinder"
     answers: [außer den Kindern]
     explanation:
-      en: "*Außer* takes the *Dativ*: plural *den Kindern*, with *-n* on the noun."
-      fa: "*außer* با حالت *Dativ* می‌آید: در جمع *den Kindern* و اسم *-n* می‌گیرد."
+      en: "*Außer* takes the [[dativ]]. In the [[plural]] it is *den Kindern*, with *-n* on the noun."
+      fa: "*außer* با [[dativ]] می‌آید. در [[plural]] می‌شود *den Kindern* و خود اسم هم *-n* می‌گیرد."
       de: "Nach *außer* steht der Dativ: im Plural *den Kindern*, mit *-n* am Nomen."
   - id: error-1
     type: find-error
     prompt: Niemand außer meinen Opa kennt den Weg.
     answer: meinen
     explanation:
-      en: "*Außer* takes the *Dativ*: *außer meinem Opa*."
-      fa: "*außer* با حالت *Dativ* می‌آید: *außer meinem Opa*."
+      en: "*Außer* takes the [[dativ]]: *außer meinem Opa*."
+      fa: "*außer* با [[dativ]] می‌آید: *außer meinem Opa*."
       de: "Nach *außer* steht der Dativ: *außer meinem Opa*."
   - id: error-2
     type: find-error
     prompt: Das Café ist täglich geöffnet, außerdem am Montag.
     answer: außerdem
     explanation:
-      en: "Every day but not on Monday: *außer am Montag*. *Außerdem* adds a new point."
-      fa: "هر روز، ولی نه دوشنبه: *außer am Montag*. *außerdem* نکتهٔ تازه‌ای می‌افزاید."
+      en: "Every day, but not on Monday: *außer am Montag*. *Außerdem* adds a new point."
+      fa: "هر روز، ولی نه دوشنبه: *außer am Montag*. *außerdem* چیز تازه‌ای اضافه می‌کند."
       de: "Jeden Tag, aber nicht am Montag: *außer am Montag*. *Außerdem* bringt einen neuen Punkt."
   - id: match-1
     type: matching
@@ -302,7 +298,7 @@ questions:
       - [außerhalb, nicht in]
     explanation:
       en: "*Außer* leaves something out, *außerdem* adds something, and *außerhalb* is outside a place or a time."
-      fa: "*außer* چیزی را بیرون می‌گذارد، *außerdem* چیزی می‌افزاید و *außerhalb* یعنی بیرون از یک مکان یا یک زمان."
+      fa: "*außer* چیزی را کنار می‌گذارد و *außerdem* چیزی اضافه می‌کند. *außerhalb* یعنی بیرون از یک جا یا یک زمان."
       de: "*Außer* lässt etwas weg, *außerdem* bringt etwas dazu, *außerhalb* heißt: nicht in einem Ort oder einer Zeit."
 
 review:

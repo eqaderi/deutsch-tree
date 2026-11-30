@@ -9,31 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-028, grammar-029, grammar-030]
 title:
   en: "*müssen* vs *sollen*; *nicht müssen* vs *nicht dürfen*"
-  fa: "*müssen* در برابر *sollen*؛ *nicht müssen* در برابر *nicht dürfen*"
+  fa: "*müssen* یا *sollen*؛ *nicht müssen* یا *nicht dürfen*"
   de: "*müssen* oder *sollen*; *nicht müssen* oder *nicht dürfen*"
 
 explanations:
   en:
-    rule: >
-      *Müssen* says that something is necessary: there is no choice (*Ich
-      muss heute arbeiten.*). *Sollen* says that another person wants it: it
-      passes on what someone asks or advises (*Mein Chef sagt, ich soll heute
-      arbeiten.*). With *nicht* the two modal verbs that look alike part
-      completely. *Nicht müssen* means "it is not necessary": you may, but you
-      don't have to (*Du musst nicht kommen.*). *Nicht dürfen* means "it is
-      forbidden" (*Du darfst nicht kommen.*). Careful: English "you must not"
-      is *du darfst nicht*, and "you don't have to" is *du musst nicht*.
+    rule: |
+      English "don't have to" is *nicht müssen*, and "must not" is *nicht dürfen*: *Du musst nicht kommen.* (You don't have to come) and *Du darfst nicht kommen.* (You mustn't come). The first says that something is not necessary, the second that it is forbidden.
+    points:
+      - |
+        Careful: *muss* looks like "must", but *du musst nicht* never means "you must not". For "must not", use *nicht dürfen*.
+      - |
+        *Nicht müssen* means you may do it, but you don't have to: *Der Eintritt ist frei, Sie müssen nicht bezahlen.* (Entry is free, you don't have to pay)
+      - |
+        *Müssen* and *sollen* are two [[modalverb|modal verbs]] for a duty. *Müssen* says that something is necessary and there is no choice: *Ich muss heute arbeiten.* (I have to work today)
+      - |
+        *Sollen* says that another person wants it: it passes on what someone asks or advises. *Mein Chef sagt, ich soll heute arbeiten.* (My boss says I'm supposed to work today)
   fa:
-    rule: >
-      *müssen* می‌گوید کاری لازم است و چاره‌ای جز آن نیست (*Ich muss heute
-      arbeiten.*). *sollen* می‌گوید کس دیگری آن را می‌خواهد و درخواست یا
-      توصیهٔ او را نقل می‌کند (*Mein Chef sagt, ich soll heute arbeiten.*).
-      همراه با *nicht* معنای *müssen* و *dürfen* کاملاً از هم جدا می‌شود.
-      *nicht müssen* یعنی «لازم نیست»: می‌توانید این کار را بکنید، ولی مجبور
-      نیستید (*Du musst nicht kommen.*). *nicht dürfen* یعنی «ممنوع است» یا
-      «نباید» (*Du darfst nicht kommen.*). «باید» فارسی به *müssen* نزدیک
-      است، اما «نباید» به *nicht dürfen*؛ پس «لازم نیست بیایی» را با *du musst
-      nicht* بگویید و «نباید بیایی» را با *du darfst nicht*.
+    rule: |
+      در فارسی «لازم نیست بیایی» با «نباید بیایی» فرق دارد. در زبان آلمانی هم همین‌طور است: «لازم نیست بیایی» می‌شود *Du musst nicht kommen.* و «نباید بیایی» می‌شود *Du darfst nicht kommen.* پس *nicht müssen* یعنی کاری لازم نیست و *nicht dürfen* یعنی کاری ممنوع است.
+    points:
+      - |
+        «باید» در فارسی معمولاً همان *müssen* است، ولی «نباید» *nicht müssen* نیست. «نباید» یعنی کاری ممنوع است، پس در زبان آلمانی *nicht dürfen* است.
+      - |
+        *nicht müssen* یعنی می‌توانید این کار را بکنید، ولی مجبور نیستید: *Der Eintritt ist frei, Sie müssen nicht bezahlen.* (ورود رایگان است و لازم نیست پولی بپردازید)
+      - |
+        *müssen* و *sollen* دو [[modalverb]] برای کاری هستند که باید انجام شود، و در فارسی هر دو را اغلب «باید» ترجمه می‌کنیم. *müssen* یعنی کاری لازم است و چاره‌ای جز آن نیست: *Ich muss heute arbeiten.* (امروز باید کار کنم)
+      - |
+        *sollen* یعنی کس دیگری آن را می‌خواهد. با آن خواسته یا توصیهٔ کسی را نقل می‌کنید: *Mein Chef sagt, ich soll heute arbeiten.* (رئیسم می‌گوید امروز کار کنم)
   de:
     rule: >
       *Müssen* heißt: Etwas ist nötig. Es gibt keine andere Möglichkeit
@@ -46,7 +49,7 @@ explanations:
 
 table:
   columns:
-    - { en: Modal verb, fa: فعل وجهی, de: Modalverb }
+    - { en: Modal verb, fa: "*Modalverb*", de: Modalverb }
     - { en: Meaning, fa: معنا, de: Bedeutung }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
@@ -85,20 +88,20 @@ mistakes:
   - wrong: Der Eintritt ist frei, Sie dürfen nicht bezahlen.
     right: Der Eintritt ist frei, Sie müssen nicht bezahlen.
     why:
-      en: Paying is not forbidden, only not necessary, so it is *nicht müssen*.
-      fa: پرداختن ممنوع نیست، فقط لازم نیست؛ پس *nicht müssen* درست است.
+      en: "Paying is not forbidden, only not necessary, so it is *nicht müssen*: *Sie müssen nicht bezahlen.*"
+      fa: "پول دادن ممنوع نیست، فقط لازم نیست. پس *nicht müssen* درست است: *Sie müssen nicht bezahlen.*"
       de: Bezahlen ist nicht verboten, nur nicht nötig. Also *nicht müssen*.
   - wrong: Im Krankenhaus muss man nicht rauchen.
     right: Im Krankenhaus darf man nicht rauchen.
     why:
-      en: 'Smoking there is forbidden: "must not" is *nicht dürfen*.'
-      fa: سیگار کشیدن در آن‌جا ممنوع است و برای ممنوع بودن *nicht dürfen* به کار می‌رود.
+      en: 'Smoking in a hospital is forbidden, and "must not" is *nicht dürfen*: *Im Krankenhaus darf man nicht rauchen.*'
+      fa: "سیگار کشیدن در بیمارستان ممنوع است. برای ممنوع بودن *nicht dürfen* به کار می‌رود: *Im Krankenhaus darf man nicht rauchen.*"
       de: Rauchen ist dort verboten. Das sagt man mit *nicht dürfen*.
   - wrong: Ich kann das allein machen, du darfst mir nicht helfen.
     right: Ich kann das allein machen, du musst mir nicht helfen.
     why:
-      en: Help is not forbidden, only not needed, so it is *nicht müssen*.
-      fa: کمک ممنوع نیست، فقط لازم نیست؛ پس *nicht müssen* درست است.
+      en: "Help is not forbidden, only not needed, so it is *nicht müssen*: *du musst mir nicht helfen.*"
+      fa: "کمک کردن ممنوع نیست، فقط لازم نیست. پس *nicht müssen* درست است: *du musst mir nicht helfen.*"
       de: Hilfe ist nicht verboten, nur nicht nötig. Also *nicht müssen*.
 
 questions:
@@ -108,8 +111,8 @@ questions:
     options: [musst, darfst]
     answer: musst
     explanation:
-      en: "On Sunday getting up early is not necessary, but not forbidden: *nicht müssen*."
-      fa: "روز یکشنبه زود بیدار شدن لازم نیست، ولی ممنوع هم نیست: *nicht müssen*."
+      en: "On Sunday getting up early is not necessary, but not forbidden either: *nicht müssen*."
+      fa: "یکشنبه زود بیدار شدن لازم نیست، ولی ممنوع هم نیست: *nicht müssen*."
       de: Am Sonntag ist früh aufstehen nicht nötig, aber nicht verboten. Also *nicht müssen*.
   - id: q2
     type: gap-fill
@@ -127,7 +130,7 @@ questions:
     answer: müssen
     explanation:
       en: "Entry is free, so paying is not necessary: *nicht müssen*."
-      fa: "ورود رایگان است، پس پرداخت لازم نیست: *nicht müssen*."
+      fa: "ورود رایگان است، پس پول دادن لازم نیست: *nicht müssen*."
       de: Der Eintritt ist frei. Bezahlen ist nicht nötig, also *nicht müssen*.
   - id: q4
     type: gap-fill
@@ -135,8 +138,8 @@ questions:
     options: [musst, darfst]
     answer: darfst
     explanation:
-      en: "Something dangerous is forbidden: *nicht dürfen*."
-      fa: "دست زدن به چیز خطرناک ممنوع است: *nicht dürfen*."
+      en: "The knife is dangerous, so touching it is forbidden: *nicht dürfen*."
+      fa: "چاقو خطرناک است، پس دست زدن به آن ممنوع است: *nicht dürfen*."
       de: Etwas Gefährliches ist verboten. Also *nicht dürfen*.
   - id: q5
     type: gap-fill
@@ -145,7 +148,7 @@ questions:
     answer: darf
     explanation:
       en: "Driving fast near a school is forbidden: *nicht dürfen*."
-      fa: "تند رانندگی کردن کنار مدرسه ممنوع است: *nicht dürfen*."
+      fa: "کنار مدرسه تند رانندگی کردن ممنوع است: *nicht dürfen*."
       de: Schnell fahren ist an einer Schule verboten. Also *nicht dürfen*.
   - id: q6
     type: gap-fill
@@ -153,7 +156,7 @@ questions:
     options: [musst, darfst]
     answer: musst
     explanation:
-      en: "Help is not needed, but not forbidden: *nicht müssen*."
+      en: "Help is not needed, but not forbidden either: *nicht müssen*."
       fa: "کمک لازم نیست، ولی ممنوع هم نیست: *nicht müssen*."
       de: Hilfe ist nicht nötig, aber nicht verboten. Also *nicht müssen*.
   - id: q7
@@ -181,7 +184,7 @@ questions:
     answer: der Arzt
     explanation:
       en: "*Sollen* passes on what another person wants: here, the doctor."
-      fa: "*sollen* خواستهٔ کس دیگری را نقل می‌کند؛ این‌جا خواستهٔ دکتر را."
+      fa: "*sollen* خواستهٔ کس دیگری را نقل می‌کند، و این‌جا آن کس دکتر است."
       de: "*Sollen* sagt, was eine andere Person will: hier der Arzt."
   - id: q10
     type: multiple-choice
@@ -189,8 +192,8 @@ questions:
     options: [Hier darf man nicht rauchen., Hier muss man nicht rauchen., Hier will man nicht rauchen.]
     answer: Hier darf man nicht rauchen.
     explanation:
-      en: Forbidden is *nicht dürfen*.
-      fa: ممنوع بودن با *nicht dürfen* بیان می‌شود.
+      en: "Forbidden is *nicht dürfen*."
+      fa: "ممنوع بودن را با *nicht dürfen* می‌گوییم."
       de: Verboten heißt *nicht dürfen*.
   - id: q11
     type: multiple-choice
@@ -198,8 +201,8 @@ questions:
     options: [Sie müssen hier nicht bezahlen., Sie dürfen hier nicht bezahlen., Sie wollen hier nicht bezahlen.]
     answer: Sie müssen hier nicht bezahlen.
     explanation:
-      en: Not necessary is *nicht müssen*.
-      fa: لازم نبودن با *nicht müssen* بیان می‌شود.
+      en: "Not necessary is *nicht müssen*."
+      fa: "لازم نبودن را با *nicht müssen* می‌گوییم."
       de: Nicht nötig heißt *nicht müssen*.
   - id: q12
     type: multiple-choice
@@ -215,16 +218,16 @@ questions:
     prompt: Es ist Samstag. Die Kinder ___ (müssen / dürfen) nicht in die Schule gehen.
     answers: [müssen]
     explanation:
-      en: "School on Saturday is not necessary, not forbidden: *nicht müssen*, with *sie* (plural) *müssen*."
-      fa: "مدرسه رفتن روز شنبه لازم نیست، نه ممنوع: *nicht müssen*، و با *sie* جمع صورت *müssen*."
+      en: "School on Saturday is not necessary, but not forbidden either: *nicht müssen*. With *sie* (they) the form is *müssen*."
+      fa: "شنبه مدرسه رفتن لازم نیست، ولی ممنوع هم نیست: *nicht müssen*. با *sie* (آن‌ها) شکل فعل *müssen* است."
       de: Am Samstag ist Schule nicht nötig, nicht verboten. Also *nicht müssen*, bei *sie* (Plural) *müssen*.
   - id: q14
     type: typed-gap-fill
     prompt: "Achtung, Prüfung! Ihr ___ (müssen / dürfen) jetzt nicht sprechen."
     answers: [dürft]
     explanation:
-      en: "Talking in an exam is forbidden: *nicht dürfen*, with *ihr* *dürft*."
-      fa: "حرف زدن سر امتحان ممنوع است: *nicht dürfen*، و با *ihr* صورت *dürft*."
+      en: "Talking in an exam is forbidden: *nicht dürfen*. With *ihr* the form is *dürft*."
+      fa: "سر امتحان حرف زدن ممنوع است: *nicht dürfen*. با *ihr* شکل فعل *dürft* است."
       de: Sprechen in der Prüfung ist verboten. Also *nicht dürfen*, bei *ihr* *dürft*.
   - id: q15
     type: matching
@@ -236,7 +239,7 @@ questions:
       - [Du sollst kommen., Eine andere Person will es.]
     explanation:
       en: "*Müssen*: necessary; *nicht müssen*: not necessary; *dürfen*: allowed; *nicht dürfen*: forbidden; *sollen*: another person wants it."
-      fa: "*müssen*: لازم است؛ *nicht müssen*: لازم نیست؛ *dürfen*: مجاز است؛ *nicht dürfen*: ممنوع است؛ *sollen*: کس دیگری آن را می‌خواهد."
+      fa: "*müssen*: لازم است؛ *nicht müssen*: لازم نیست؛ *dürfen*: اجازه هست؛ *nicht dürfen*: ممنوع است؛ *sollen*: کس دیگری آن را می‌خواهد."
       de: "*Müssen*: nötig; *nicht müssen*: nicht nötig; *dürfen*: erlaubt; *nicht dürfen*: verboten; *sollen*: eine andere Person will es."
   - id: q16
     type: multiple-choice
@@ -245,7 +248,7 @@ questions:
     answer: Mein Chef will das.
     explanation:
       en: "*Sollen* passes on what another person wants: here, the boss."
-      fa: "*sollen* خواستهٔ کس دیگری را نقل می‌کند؛ این‌جا خواستهٔ رئیس را."
+      fa: "*sollen* خواستهٔ کس دیگری را نقل می‌کند، و این‌جا آن کس رئیس است."
       de: "*Sollen* sagt, was eine andere Person will: hier der Chef."
 
 review:

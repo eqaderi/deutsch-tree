@@ -14,30 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Derselbe*, *dieselbe*, *dasselbe* mean "the same", one and the same
-      person or thing: *Hast du denselben Lehrer wie letztes Jahr?* It is one
-      word made of two parts, and both change. The first part is the article
-      *der*, *die*, *das* in its case; *-selb-* then takes *-e* or *-en*, as
-      an adjective does after *der*: *derselbe Lehrer*, *denselben Lehrer*,
-      *demselben Lehrer*, *in derselben Straße*, plural *dieselben Leute*.
-      After a preposition that is joined to the article, *selb-* is written
-      as a word of its own: *im selben Haus*, *am selben Tag*, *zur selben
-      Zeit*. It can stand alone too: *Das ist dasselbe.* What it is compared
-      with follows *wie*: *dasselbe Problem wie gestern*.
+    rule: |
+      *Derselbe*, *dieselbe* and *dasselbe* mean "the same": one and the same person or thing. *Hast du denselben Lehrer wie letztes Jahr?* It is one word made of two parts, and both parts change.
+    points:
+      - |
+        The first part is the [[artikel]] of the noun, as it is in this sentence. *Lehrer* goes with *der*, and *der* becomes *den* in the [[akkusativ]], so *denselben Lehrer*.
+      - |
+        The second part, *selb-*, ends like an [[adjektiv]] after *der*. It takes *-e* where the [[artikel]] has not changed (*derselbe Lehrer*, *dieselbe Straße*), and *-en* where it has (*demselben Lehrer*, *in derselben Straße*). In the [[plural]] it always takes *-en*: *dieselben Leute*.
+      - |
+        When the [[praeposition]] and the [[artikel]] are joined in one word, *selben* follows it as a word of its own: *im selben Haus*, *am selben Tag*, *zur selben Zeit*.
+      - |
+        It can also stand alone: *Das ist dasselbe.* What it is compared with follows *wie*, as "as" does in English: *dasselbe Problem wie gestern*.
   fa:
-    rule: >
-      *derselbe*، *dieselbe* و *dasselbe* یعنی «همان» یا «همین»، یعنی دقیقاً
-      همان شخص یا چیز: *Hast du denselben Lehrer wie letztes Jahr?* (همان
-      معلم پارسال را داری؟) این واژه یک واژه است که از دو بخش ساخته شده و
-      هر دو بخش تغییر می‌کنند. بخش اول همان حرف تعریف *der*، *die* یا *das*
-      در حالت خودش است؛ پس از آن *-selb-* مانند صفتی که پس از *der* می‌آید
-      پایانهٔ *-e* یا *-en* می‌گیرد: *derselbe Lehrer*، *denselben Lehrer*،
-      *demselben Lehrer*، *in derselben Straße* و در جمع *dieselben Leute*.
-      اگر حرف تعریف با حرف اضافه یکی شده باشد، *selb-* جدا نوشته می‌شود: *im
-      selben Haus*، *am selben Tag*، *zur selben Zeit*. این واژه بی‌اسم هم
-      به کار می‌رود: *Das ist dasselbe.* (این همان است.) چیزی که با آن مقایسه
-      می‌شود پس از *wie* می‌آید: *dasselbe Problem wie gestern*.
+    rule: |
+      در فارسی می‌گوییم «همان معلم» یا «همان خیابان»، و «همان» هیچ‌وقت عوض نمی‌شود. در زبان آلمانی «همان» می‌شود *derselbe*، *dieselbe* یا *dasselbe*: *Hast du denselben Lehrer wie letztes Jahr?* (همان معلم پارسال را داری؟) این کلمه از دو بخش ساخته شده که سرهم نوشته می‌شوند، و هر دو بخش عوض می‌شوند.
+    points:
+      - |
+        بخش اول همان [[artikel]] اسم است، همان‌طور که در این جمله می‌آید. *Lehrer* با *der* می‌آید و *der* در [[akkusativ]] می‌شود *den*، پس *denselben Lehrer*.
+      - |
+        آخر بخش دوم، یعنی *selb-*، مثل آخر [[adjektiv]] بعد از *der* عوض می‌شود. اگر [[artikel]] عوض نشده باشد *-e* می‌گیرد (*derselbe Lehrer*، *dieselbe Straße*)، وگرنه *-en* (*demselben Lehrer*، *in derselben Straße*). در [[plural]] همیشه *-en* می‌گیرد: *dieselben Leute*.
+      - |
+        اگر [[praeposition]] و [[artikel]] با هم یک کلمه شده باشند، مثل *im* که همان *in dem* است، کلمهٔ *selben* جدا بعد از آن می‌آید: *im selben Haus*، *am selben Tag*، *zur selben Zeit*.
+      - |
+        این کلمه بدون اسم هم می‌آید: *Das ist dasselbe.* (این همان است). چیزی که با آن مقایسه می‌کنید بعد از *wie* می‌آید: *dasselbe Problem wie gestern* (همان مشکل دیروز).
   de:
     rule: >
       *Derselbe*, *dieselbe*, *dasselbe* heißt: genau diese Person oder
@@ -53,9 +52,9 @@ explanations:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Akkusativ*", fa: "حالت *Akkusativ*", de: Akkusativ }
-    - { en: "*Dativ*", fa: "حالت *Dativ*", de: Dativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Akkusativ*", fa: "*Akkusativ*", de: Akkusativ }
+    - { en: "*Dativ*", fa: "*Dativ*", de: Dativ }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [derselbe Lehrer, denselben Lehrer, demselben Lehrer, Wir haben denselben Lehrer.]
@@ -99,32 +98,32 @@ mistakes:
   - wrong: Wir haben derselbe Lehrer.
     right: Wir haben denselben Lehrer.
     why:
-      en: "*Lehrer* is the object, so the *Akkusativ*: *der* becomes *den*, and *-selbe* becomes *-selben*."
-      fa: "*Lehrer* مفعول است و در حالت *Akkusativ* می‌آید: *der* به *den* و *-selbe* به *-selben* تبدیل می‌شود."
+      en: "*Lehrer* is the [[objekt]], so it is in the [[akkusativ]]: *der* becomes *den*, and *-selbe* becomes *-selben*."
+      fa: "*Lehrer* مفعول است و در [[akkusativ]] می‌آید، پس *der* می‌شود *den* و *-selbe* می‌شود *-selben*."
       de: "*Lehrer* ist das Objekt, also Akkusativ: aus *der* wird *den*, aus *-selbe* wird *-selben*."
   - wrong: Sie wohnt in dieselbe Straße.
     right: Sie wohnt in derselben Straße.
     why:
-      en: "*Wohnen in* says where (*Wo?*), so the *Dativ*: *derselben Straße*."
-      fa: "*wohnen in* جای چیزی را نشان می‌دهد (*Wo?*)، پس حالت *Dativ* می‌آید: *derselben Straße*."
+      en: "*Wohnen in* says where (*Wo?*), so the noun is in the [[dativ]]: *derselben Straße*."
+      fa: "*wohnen in* جا را می‌گوید (*Wo?*)، پس اسم در [[dativ]] است: *derselben Straße*."
       de: "*Wohnen in* sagt, wo (*Wo?*). Darum Dativ: *derselben Straße*."
   - wrong: Das ist die selbe Frage.
     right: Das ist dieselbe Frage.
     why:
-      en: "*Dieselbe* is one word: the article and *selbe* are written together."
-      fa: "*dieselbe* یک واژه است: حرف تعریف و *selbe* سرهم نوشته می‌شوند."
+      en: "*Dieselbe* is one word: the [[artikel]] and *selbe* are written together."
+      fa: "*dieselbe* یک کلمه است: [[artikel]] و *selbe* سرهم نوشته می‌شوند."
       de: "*Dieselbe* ist ein Wort. Man schreibt den Artikel und *selbe* zusammen."
   - wrong: Ich wohne im demselben Haus.
     right: Ich wohne im selben Haus.
     why:
-      en: "*Im* already holds *dem*, so only *selben* follows. Or say *in demselben Haus*."
-      fa: "*im* خودش *dem* را دارد، پس پس از آن فقط *selben* می‌آید. یا بگویید *in demselben Haus*."
+      en: "*Im* is *in dem*, so only *selben* follows. Or say *in demselben Haus*."
+      fa: "*im* همان *in dem* است، پس بعد از آن فقط *selben* می‌آید. یا بگویید *in demselben Haus*."
       de: "In *im* steckt schon *dem*. Darum steht danach nur *selben*. Oder man sagt *in demselben Haus*."
   - wrong: Ich habe dasselbe Handy als du.
     right: Ich habe dasselbe Handy wie du.
     why:
       en: "After *derselbe* the comparison takes *wie*, not *als*."
-      fa: "پس از *derselbe* مقایسه با *wie* می‌آید، نه با *als*."
+      fa: "بعد از *derselbe* مقایسه با *wie* می‌آید، نه با *als*."
       de: "Nach *derselbe* steht beim Vergleich *wie*, nicht *als*."
 
 questions:
@@ -134,8 +133,8 @@ questions:
     options: [derselbe, denselben, demselben]
     answer: denselben
     explanation:
-      en: "*Lehrer* is the object of *haben*, so the *Akkusativ*: *denselben Lehrer*."
-      fa: "*Lehrer* مفعول *haben* است و در حالت *Akkusativ* می‌آید: *denselben Lehrer*."
+      en: "*Lehrer* is the [[objekt]] of *haben*, so it is in the [[akkusativ]]: *denselben Lehrer*."
+      fa: "*Lehrer* مفعول *haben* است و در [[akkusativ]] می‌آید: *denselben Lehrer*."
       de: "*Lehrer* ist das Objekt von *haben*, also Akkusativ: *denselben Lehrer*."
   - id: gap-2
     type: gap-fill
@@ -143,8 +142,8 @@ questions:
     options: [derselben, dieselbe, demselben]
     answer: derselben
     explanation:
-      en: "*Wohnen in* says where, so the *Dativ*; *Straße* is feminine: *derselben Straße*."
-      fa: "*wohnen in* جا را نشان می‌دهد، پس حالت *Dativ* می‌آید؛ *Straße* اسم مؤنث است: *derselben Straße*."
+      en: "*Wohnen in* says where, so the noun is in the [[dativ]]. *Straße* goes with *die*, which becomes *der* in the [[dativ]]: *derselben Straße*."
+      fa: "*wohnen in* جا را می‌گوید، پس اسم در [[dativ]] است. *Straße* با *die* می‌آید و *die* در [[dativ]] می‌شود *der*: *derselben Straße*."
       de: "*Wohnen in* sagt, wo. Darum Dativ. *Straße* ist feminin: *derselben Straße*."
   - id: gap-3
     type: gap-fill
@@ -152,8 +151,8 @@ questions:
     options: [denselben, dieselbe, dasselbe]
     answer: dasselbe
     explanation:
-      en: "*Kleid* is neuter, and in the *Akkusativ* *das* stays *das*: *dasselbe Kleid*."
-      fa: "*Kleid* اسم خنثی است و *das* در حالت *Akkusativ* همان *das* می‌ماند: *dasselbe Kleid*."
+      en: "*Kleid* goes with *das*, and *das* stays *das* in the [[akkusativ]]: *dasselbe Kleid*."
+      fa: "*Kleid* با *das* می‌آید و *das* در [[akkusativ]] عوض نمی‌شود: *dasselbe Kleid*."
       de: "*Kleid* ist neutral. Im Akkusativ bleibt *das*: *dasselbe Kleid*."
   - id: gap-4
     type: gap-fill
@@ -162,7 +161,7 @@ questions:
     answer: selben
     explanation:
       en: "*Am* is *an dem*, so *selb-* takes *-en*: *am selben Tag*."
-      fa: "*am* همان *an dem* است، پس *selb-* پایانهٔ *-en* می‌گیرد: *am selben Tag*."
+      fa: "*am* همان *an dem* است، پس *selb-* یک *-en* می‌گیرد: *am selben Tag*."
       de: "*Am* ist *an dem*. Darum bekommt *selb-* die Endung *-en*: *am selben Tag*."
   - id: gap-5
     type: gap-fill
@@ -170,8 +169,8 @@ questions:
     options: [derselbe, dasselbe, dieselbe]
     answer: dasselbe
     explanation:
-      en: "*Problem* is neuter: *dasselbe Problem*."
-      fa: "*Problem* اسم خنثی است: *dasselbe Problem*."
+      en: "*Problem* goes with *das*: *dasselbe Problem*."
+      fa: "*Problem* با *das* می‌آید: *dasselbe Problem*."
       de: "*Problem* ist neutral: *dasselbe Problem*."
   - id: choice-1
     type: multiple-choice
@@ -182,8 +181,8 @@ questions:
       - Er arbeitet in derselbe Firma wie ich.
     answer: Er arbeitet in derselben Firma wie ich.
     explanation:
-      en: "*Arbeiten in* says where, so the *Dativ*: *in derselben Firma*."
-      fa: "*arbeiten in* جا را نشان می‌دهد، پس حالت *Dativ* می‌آید: *in derselben Firma*."
+      en: "*Arbeiten in* says where, so the noun is in the [[dativ]]. *Firma* goes with *die*: *in derselben Firma*."
+      fa: "*arbeiten in* جا را می‌گوید، پس اسم در [[dativ]] است. *Firma* با *die* می‌آید، پس *in derselben Firma*."
       de: "*Arbeiten in* sagt, wo. Darum Dativ: *in derselben Firma*."
   - id: choice-2
     type: multiple-choice
@@ -191,8 +190,8 @@ questions:
     options: [denselben, dieselben, demselben]
     answer: denselben
     explanation:
-      en: "*Mit* takes the *Dativ*; in the plural that is *denselben Leuten*."
-      fa: "*mit* با حالت *Dativ* می‌آید و در جمع می‌شود *denselben Leuten*."
+      en: "*Mit* takes the [[dativ]]; in the [[plural]] that is *denselben Leuten*."
+      fa: "بعد از *mit* اسم در [[dativ]] است، و در [[plural]] این می‌شود *denselben Leuten*."
       de: "Nach *mit* steht der Dativ. Im Plural: *denselben Leuten*."
   - id: choice-3
     type: multiple-choice
@@ -212,79 +211,79 @@ questions:
     answer: true
     explanation:
       en: "*Im* holds *dem*, so *selben* follows. The sentence is correct."
-      fa: "*im* خودش *dem* را دارد، پس *selben* می‌آید. جمله درست است."
+      fa: "*im* همان *in dem* است، پس *selben* می‌آید. جمله درست است."
       de: "In *im* steckt *dem*, darum *selben*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Sie hat denselbe Fehler noch einmal gemacht.
     answer: false
     explanation:
-      en: "In the *Akkusativ* both parts change: *denselben Fehler*."
-      fa: "در حالت *Akkusativ* هر دو بخش تغییر می‌کنند: *denselben Fehler*."
+      en: "In the [[akkusativ]] both parts change: *denselben Fehler*."
+      fa: "در [[akkusativ]] هر دو بخش عوض می‌شوند: *denselben Fehler*."
       de: "Im Akkusativ ändern sich beide Teile: *denselben Fehler*."
   - id: true-3
     type: true-false
     prompt: Ich wohne seit zehn Jahren in derselben Wohnung.
     answer: true
     explanation:
-      en: "*Wohnung* is feminine, and *in* for where takes the *Dativ*: *in derselben Wohnung*. The sentence is correct."
-      fa: "*Wohnung* اسم مؤنث است و *in* برای جا با حالت *Dativ* می‌آید: *in derselben Wohnung*. جمله درست است."
+      en: "*In* for a place takes the [[dativ]], and *Wohnung* goes with *die*: *in derselben Wohnung*. The sentence is correct."
+      fa: "وقتی *in* جا را می‌گوید، اسم در [[dativ]] است. *Wohnung* با *die* می‌آید، پس *in derselben Wohnung*. جمله درست است."
       de: "*Wohnung* ist feminin, *in* für den Ort hat den Dativ: *in derselben Wohnung*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Mein Bruder und ich haben ___ (derselbe) Arzt.
     answers: [denselben]
     explanation:
-      en: "*Arzt* is masculine and the object, so the *Akkusativ*: *denselben Arzt*."
-      fa: "*Arzt* اسم مذکر و مفعول است، پس در حالت *Akkusativ* می‌آید: *denselben Arzt*."
+      en: "*Arzt* goes with *der* and is the [[objekt]], so it is in the [[akkusativ]]: *denselben Arzt*."
+      fa: "*Arzt* با *der* می‌آید و مفعول جمله است، پس در [[akkusativ]] است: *denselben Arzt*."
       de: "*Arzt* ist maskulin und das Objekt, also Akkusativ: *denselben Arzt*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Er sitzt im Bus immer auf ___ (derselbe) Platz.
     answers: [demselben]
     explanation:
-      en: "*Sitzen auf* says where, so the *Dativ*: *auf demselben Platz*."
-      fa: "*sitzen auf* جا را نشان می‌دهد، پس حالت *Dativ* می‌آید: *auf demselben Platz*."
+      en: "*Sitzen auf* says where, so the noun is in the [[dativ]]: *auf demselben Platz*."
+      fa: "*sitzen auf* جا را می‌گوید، پس اسم در [[dativ]] است: *auf demselben Platz*."
       de: "*Sitzen auf* sagt, wo. Darum Dativ: *auf demselben Platz*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Wir arbeiten in ___ (dieselbe) Abteilung.
     answers: [derselben]
     explanation:
-      en: "*Abteilung* is feminine, and *in* for where takes the *Dativ*: *in derselben Abteilung*."
-      fa: "*Abteilung* اسم مؤنث است و *in* برای جا با حالت *Dativ* می‌آید: *in derselben Abteilung*."
+      en: "*In* for a place takes the [[dativ]], and *Abteilung* goes with *die*: *in derselben Abteilung*."
+      fa: "وقتی *in* جا را می‌گوید، اسم در [[dativ]] است. *Abteilung* با *die* می‌آید، پس *in derselben Abteilung*."
       de: "*Abteilung* ist feminin, *in* für den Ort hat den Dativ: *in derselben Abteilung*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Meine Freundin und ich haben ___ (dieselbe) Hobbys.
     answers: [dieselben]
     explanation:
-      en: "*Hobbys* is plural: *dieselben Hobbys*."
-      fa: "*Hobbys* جمع است: *dieselben Hobbys*."
+      en: "*Hobbys* is [[plural]]: *dieselben Hobbys*."
+      fa: "*Hobbys* [[plural]] است: *dieselben Hobbys*."
       de: "*Hobbys* ist Plural: *dieselben Hobbys*."
   - id: typed-1
     type: typed-answer
     prompt: "Dativ: dasselbe Haus"
     answers: [demselben Haus]
     explanation:
-      en: "In the *Dativ* *das* becomes *dem* and *-selbe* becomes *-selben*: *demselben Haus*."
-      fa: "در حالت *Dativ* *das* به *dem* و *-selbe* به *-selben* تبدیل می‌شود: *demselben Haus*."
+      en: "In the [[dativ]], *das* becomes *dem*, and *-selbe* becomes *-selben*: *demselben Haus*."
+      fa: "در [[dativ]]، *das* می‌شود *dem* و *-selbe* می‌شود *-selben*: *demselben Haus*."
       de: "Im Dativ wird *das* zu *dem* und *-selbe* zu *-selben*: *demselben Haus*."
   - id: error-1
     type: find-error
     prompt: Meine Eltern wohnen noch in demselben Straße.
     answer: demselben
     explanation:
-      en: "*Straße* is feminine; in the *Dativ* that is *derselben Straße*."
-      fa: "*Straße* اسم مؤنث است و در حالت *Dativ* می‌شود *derselben Straße*."
+      en: "*Straße* goes with *die*; in the [[dativ]] that is *derselben Straße*."
+      fa: "*Straße* با *die* می‌آید و در [[dativ]] می‌شود *derselben Straße*."
       de: "*Straße* ist feminin. Im Dativ heißt es *derselben Straße*."
   - id: error-2
     type: find-error
     prompt: Er trägt jeden Tag denselbe Hose.
     answer: denselbe
     explanation:
-      en: "*Hose* is feminine, and in the *Akkusativ* *die* stays *die*: *dieselbe Hose*."
-      fa: "*Hose* اسم مؤنث است و *die* در حالت *Akkusativ* همان *die* می‌ماند: *dieselbe Hose*."
+      en: "*Hose* goes with *die*, and *die* stays *die* in the [[akkusativ]]: *dieselbe Hose*."
+      fa: "*Hose* با *die* می‌آید و *die* در [[akkusativ]] عوض نمی‌شود: *dieselbe Hose*."
       de: "*Hose* ist feminin. Im Akkusativ bleibt *die*: *dieselbe Hose*."
   - id: order-1
     type: word-order
@@ -292,8 +291,8 @@ questions:
       - [wir, sind, im selben Jahr, geboren]
       - [im selben Jahr, sind, wir, geboren]
     explanation:
-      en: "The verb *sind* comes second and *geboren* last. *Im selben Jahr* can stand first or after *wir sind*."
-      fa: "فعل *sind* در جایگاه دوم و *geboren* در پایان جمله می‌آید. *im selben Jahr* می‌تواند در آغاز یا پس از *wir sind* باشد."
+      en: "The verb *sind* is in [[position-2]] and *geboren* comes last. *Im selben Jahr* can stand first or after *wir sind*."
+      fa: "فعل *sind* در [[position-2]] است و *geboren* آخر جمله. *im selben Jahr* می‌تواند اول جمله بیاید یا بعد از *wir sind*."
       de: "*Sind* steht an Position 2, *geboren* am Ende. *Im selben Jahr* kann am Anfang oder nach *wir sind* stehen."
   - id: match-1
     type: matching
@@ -302,8 +301,8 @@ questions:
       - [Ich helfe ___ Frau., derselben]
       - [Das ist ___ Kind., dasselbe]
     explanation:
-      en: "*Kennen* takes the *Akkusativ* (*denselben Mann*), *helfen* the *Dativ* (*derselben Frau*), and the subject is in the *Nominativ* (*dasselbe Kind*)."
-      fa: "*kennen* با حالت *Akkusativ* می‌آید (*denselben Mann*)، *helfen* با حالت *Dativ* (*derselben Frau*) و فاعل در حالت *Nominativ* است (*dasselbe Kind*)."
+      en: "*Kennen* takes the [[akkusativ]] (*denselben Mann*), *helfen* the [[dativ]] (*derselben Frau*), and after *ist* the noun is in the [[nominativ]] (*dasselbe Kind*)."
+      fa: "*kennen* با [[akkusativ]] می‌آید (*denselben Mann*)، *helfen* با [[dativ]] (*derselben Frau*)، و بعد از *ist* اسم در [[nominativ]] است (*dasselbe Kind*)."
       de: "*Kennen* hat den Akkusativ (*denselben Mann*), *helfen* den Dativ (*derselben Frau*), das Subjekt steht im Nominativ (*dasselbe Kind*)."
 
 review:

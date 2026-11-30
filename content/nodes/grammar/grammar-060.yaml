@@ -14,28 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      German has several plural endings: *-e*, *-er*, *-(e)n*, *-s* or none,
-      and *a*, *o* and *u* often take an umlaut (*der Apfel – die Äpfel*). A
-      few rules of thumb help. Most feminine nouns take *-(e)n*, and *-in*
-      becomes *-innen*. Masculine and neuter nouns in *-er*, *-el*, *-en*,
-      *-chen* and *-lein* take no ending. Nouns in *-a*, *-i* or *-o* and many
-      words from English take *-s*. Foreign nouns in *-um* change it to *-en*:
-      *das Zentrum – die Zentren*. The article in the plural is always *die*.
-      Some nouns have no plural (*das Obst*) and some have only a plural (*die
-      Eltern*), so learn each noun with its plural.
+    rule: |
+      English makes almost every [[plural]] with "-s": "table, tables". German has several [[plural]] forms, so learn each noun together with its [[plural]]. A few rules of thumb help.
+    points:
+      - |
+        In the [[plural]], a noun adds *-e*, *-er*, *-(e)n* or *-s*, or nothing: *der Tisch – die Tische*, *das Kind – die Kinder*. Often *a*, *o* or *u* also takes two dots, an [[umlaut]]: *das Buch – die Bücher*.
+      - |
+        Most nouns that are [[feminin]] add *-n* or *-en*: *die Lampe – die Lampen*, *die Frau – die Frauen*. *-in* becomes *-innen*: *die Lehrerin – die Lehrerinnen*.
+      - |
+        Nouns that are [[maskulin]] or [[neutral]] and end in *-er*, *-el*, *-en*, *-chen* or *-lein* add nothing: *das Zimmer – die Zimmer*. Some of them take only an [[umlaut]]: *der Apfel – die Äpfel*.
+      - |
+        Nouns in *-a*, *-i* or *-o*, and many words from English, add *-s*: *das Auto – die Autos*. Foreign nouns in *-um* change it to *-en*: *das Zentrum – die Zentren*.
   fa:
-    rule: >
-      آلمانی چند پایانهٔ جمع دارد: *-e*، *-er*، *-(e)n*، *-s* یا بدون پایانه؛
-      و *a*، *o* و *u* اغلب دو نقطه (*Umlaut*) می‌گیرند: *der Apfel – die
-      Äpfel*. چند قاعدهٔ سرانگشتی کمک می‌کند. بیشتر اسم‌های مؤنث *-(e)n*
-      می‌گیرند و *-in* به *-innen* تبدیل می‌شود. اسم‌های مذکر و خنثی که به
-      *-er*، *-el*، *-en*، *-chen* و *-lein* ختم می‌شوند پایانه‌ای نمی‌گیرند.
-      اسم‌هایی که به *-a*، *-i* یا *-o* ختم می‌شوند و بسیاری از واژه‌های
-      انگلیسی *-s* می‌گیرند. در اسم‌های بیگانه‌ای که به *-um* ختم می‌شوند،
-      *-um* به *-en* تبدیل می‌شود: *das Zentrum – die Zentren*. حرف تعریف جمع
-      همیشه *die* است. برخی اسم‌ها جمع ندارند (*das Obst*) و برخی فقط جمع
-      دارند (*die Eltern*)؛ پس هر اسم را همراه شکل جمعش یاد بگیرید.
+    rule: |
+      در فارسی تقریباً هر اسم با «ها» [[plural]] می‌شود: «میز، میزها». در زبان آلمانی [[plural]] چند شکل دارد، پس هر اسم را همراه شکل [[plural]] آن یاد بگیرید. چند قاعدهٔ سرانگشتی کمک می‌کند.
+    points:
+      - |
+        در [[plural]]، به آخر اسم *-e*، *-er*، *-(e)n* یا *-s* اضافه می‌شود، یا هیچ چیز: *der Tisch – die Tische*، *das Kind – die Kinder*. اغلب روی *a*، *o* یا *u* هم دو نقطه می‌آید که اسمش [[umlaut]] است: *das Buch – die Bücher*.
+      - |
+        اسم‌های [[feminin]] بیشتر *-n* یا *-en* می‌گیرند: *die Lampe – die Lampen*، *die Frau – die Frauen*. *-in* می‌شود *-innen*: *die Lehrerin – die Lehrerinnen*.
+      - |
+        اسم‌های [[maskulin]] و [[neutral]] که به *-er*، *-el*، *-en*، *-chen* یا *-lein* تمام می‌شوند، چیزی نمی‌گیرند: *das Zimmer – die Zimmer*. بعضی از آن‌ها فقط [[umlaut]] می‌گیرند: *der Apfel – die Äpfel*.
+      - |
+        اسم‌هایی که به *-a*، *-i* یا *-o* تمام می‌شوند و خیلی از کلمه‌های انگلیسی *-s* می‌گیرند: *das Auto – die Autos*. در اسم‌های خارجی که به *-um* تمام می‌شوند، *-um* می‌شود *-en*: *das Zentrum – die Zentren*.
   de:
     rule: >
       Es gibt verschiedene Endungen im Plural: *-e*, *-er*, *-(e)n*, *-s* oder
@@ -50,7 +51,7 @@ explanations:
 
 table:
   columns:
-    - { en: Ending, fa: پایانهٔ جمع, de: Endung }
+    - { en: Ending, fa: شکل جمع, de: Endung }
     - { en: Singular, fa: مفرد, de: Singular }
     - { en: Plural, fa: جمع, de: Plural }
     - { en: Often for, fa: بیشتر در, de: Oft bei }
@@ -102,26 +103,26 @@ mistakes:
   - wrong: Die Kinds spielen.
     right: Die Kinder spielen.
     why:
-      en: "*Kind* takes *-er*: *die Kinder*. *-s* is mostly for nouns in *-a*, *-i*, *-o* and English words."
-      fa: "*Kind* پایانهٔ *-er* می‌گیرد: *die Kinder*. *-s* بیشتر برای اسم‌های مختوم به *-a*، *-i*، *-o* و واژه‌های انگلیسی است."
+      en: "*Kind* adds *-er* in the [[plural]]: *die Kinder*. *-s* is mostly for nouns in *-a*, *-i* or *-o* and for words from English."
+      fa: "*Kind* در [[plural]] *-er* می‌گیرد: *die Kinder*. *-s* بیشتر مال اسم‌هایی است که به *-a*، *-i* یا *-o* تمام می‌شوند، و مال کلمه‌های انگلیسی."
       de: "*Kind* hat *-er*: *die Kinder*. *-s* haben vor allem Nomen auf *-a*, *-i*, *-o* und Wörter aus dem Englischen."
   - wrong: Ich habe zwei Bruder.
     right: Ich habe zwei Brüder.
     why:
-      en: "*Bruder* adds no ending, but *u* takes an umlaut: *die Brüder*."
-      fa: "*Bruder* پایانه‌ای نمی‌گیرد، ولی *u* دو نقطه می‌گیرد: *die Brüder*."
+      en: "*Bruder* adds nothing in the [[plural]], but the *u* takes an [[umlaut]]: *die Brüder*."
+      fa: "*Bruder* در [[plural]] چیزی نمی‌گیرد، ولی روی *u* دو نقطه ([[umlaut]]) می‌آید: *die Brüder*."
       de: "*Bruder* hat keine Endung, aber einen Umlaut: *die Brüder*."
   - wrong: Die Lehrerins sind nett.
     right: Die Lehrerinnen sind nett.
     why:
-      en: "*-in* becomes *-innen* in the plural, with a double *n*."
-      fa: "*-in* در جمع به *-innen* تبدیل می‌شود، با دو *n*."
+      en: "In the [[plural]] *-in* becomes *-innen*, with a double *n*."
+      fa: "در [[plural]]، *-in* می‌شود *-innen*، با دو *n*."
       de: "Aus *-in* wird im Plural *-innen*, mit zwei *n*."
   - wrong: Ich kaufe Obste.
     right: Ich kaufe Obst.
     why:
-      en: "*Obst* has no plural. It already means fruit in general."
-      fa: "*Obst* جمع ندارد؛ خودش به معنای میوه به‌طور کلی است."
+      en: "*Obst* has no [[plural]]. It already means fruit in general."
+      fa: "*Obst* [[plural]] ندارد، چون خودش یعنی میوه به‌طور کلی."
       de: "*Obst* hat keinen Plural."
 
 questions:
@@ -130,48 +131,48 @@ questions:
     prompt: "Plural: der Tisch"
     answers: [die Tische, Tische]
     explanation:
-      en: "*Tisch* takes *-e*: *die Tische*."
-      fa: "*Tisch* پایانهٔ *-e* می‌گیرد: *die Tische*."
+      en: "*Tisch* adds *-e* in the [[plural]]: *die Tische*."
+      fa: "*Tisch* در [[plural]] *-e* می‌گیرد: *die Tische*."
       de: "*Tisch* hat *-e*: *die Tische*."
   - id: typed-2
     type: typed-answer
     prompt: "Plural: die Lampe"
     answers: [die Lampen, Lampen]
     explanation:
-      en: "A feminine noun in *-e* takes *-n*: *die Lampen*."
-      fa: "اسم مؤنثی که به *-e* ختم می‌شود *-n* می‌گیرد: *die Lampen*."
+      en: "A [[feminin]] noun in *-e* adds *-n*: *die Lampen*."
+      fa: "اسم [[feminin]] که به *-e* تمام می‌شود، *-n* می‌گیرد: *die Lampen*."
       de: "Feminine Nomen auf *-e* haben *-n*: *die Lampen*."
   - id: typed-3
     type: typed-answer
     prompt: "Plural: das Kind"
     answers: [die Kinder, Kinder]
     explanation:
-      en: "*Kind* takes *-er*: *die Kinder*."
-      fa: "*Kind* پایانهٔ *-er* می‌گیرد: *die Kinder*."
+      en: "*Kind* adds *-er* in the [[plural]]: *die Kinder*."
+      fa: "*Kind* در [[plural]] *-er* می‌گیرد: *die Kinder*."
       de: "*Kind* hat *-er*: *die Kinder*."
   - id: typed-4
     type: typed-answer
     prompt: "Plural: die Lehrerin"
     answers: [die Lehrerinnen, Lehrerinnen]
     explanation:
-      en: "*-in* becomes *-innen*: *die Lehrerinnen*."
-      fa: "*-in* به *-innen* تبدیل می‌شود: *die Lehrerinnen*."
+      en: "In the [[plural]] *-in* becomes *-innen*: *die Lehrerinnen*."
+      fa: "در [[plural]]، *-in* می‌شود *-innen*: *die Lehrerinnen*."
       de: "Aus *-in* wird *-innen*: *die Lehrerinnen*."
   - id: typed-5
     type: typed-answer
     prompt: "Plural: das Auto"
     answers: [die Autos, Autos]
     explanation:
-      en: "Nouns in *-o* take *-s*: *die Autos*."
-      fa: "اسم‌هایی که به *-o* ختم می‌شوند *-s* می‌گیرند: *die Autos*."
+      en: "Nouns in *-o* add *-s* in the [[plural]]: *die Autos*."
+      fa: "اسم‌هایی که به *-o* تمام می‌شوند، در [[plural]] *-s* می‌گیرند: *die Autos*."
       de: "Nomen auf *-o* haben *-s*: *die Autos*."
   - id: typed-6
     type: typed-answer
     prompt: "Plural: der Apfel"
     answers: [die Äpfel, Äpfel]
     explanation:
-      en: "A masculine noun in *-el* takes no ending, but here *a* takes an umlaut: *die Äpfel*."
-      fa: "اسم مذکری که به *-el* ختم می‌شود پایانه‌ای نمی‌گیرد، ولی این‌جا *a* دو نقطه می‌گیرد: *die Äpfel*."
+      en: "A [[maskulin]] noun in *-el* adds nothing, but here the *a* takes an [[umlaut]]: *die Äpfel*."
+      fa: "اسم [[maskulin]] که به *-el* تمام می‌شود چیزی نمی‌گیرد، ولی این‌جا روی *a* دو نقطه ([[umlaut]]) می‌آید: *die Äpfel*."
       de: "Maskuline Nomen auf *-el* haben keine Endung. Hier bekommt *a* einen Umlaut: *die Äpfel*."
   - id: choice-1
     type: multiple-choice
@@ -179,8 +180,8 @@ questions:
     options: [die Bücher, die Buchs, die Bucher]
     answer: die Bücher
     explanation:
-      en: "*Buch* takes *-er* and an umlaut: *die Bücher*."
-      fa: "*Buch* پایانهٔ *-er* و دو نقطه می‌گیرد: *die Bücher*."
+      en: "*Buch* adds *-er* and takes an [[umlaut]]: *die Bücher*."
+      fa: "*Buch* در [[plural]] *-er* می‌گیرد و روی *u* دو نقطه ([[umlaut]]) می‌آید: *die Bücher*."
       de: "*Buch* hat *-er* und einen Umlaut: *die Bücher*."
   - id: choice-2
     type: multiple-choice
@@ -188,8 +189,8 @@ questions:
     options: [die Stühle, die Stuhle, die Stuhls]
     answer: die Stühle
     explanation:
-      en: "*Stuhl* takes *-e* and an umlaut: *die Stühle*."
-      fa: "*Stuhl* پایانهٔ *-e* و دو نقطه می‌گیرد: *die Stühle*."
+      en: "*Stuhl* adds *-e* and takes an [[umlaut]]: *die Stühle*."
+      fa: "*Stuhl* در [[plural]] *-e* می‌گیرد و روی *u* دو نقطه ([[umlaut]]) می‌آید: *die Stühle*."
       de: "*Stuhl* hat *-e* und einen Umlaut: *die Stühle*."
   - id: choice-3
     type: multiple-choice
@@ -197,8 +198,8 @@ questions:
     options: [die Zimmer, die Zimmern, die Zimmers]
     answer: die Zimmer
     explanation:
-      en: "A neuter noun in *-er* takes no ending: *die Zimmer*."
-      fa: "اسم خنثایی که به *-er* ختم می‌شود پایانه‌ای نمی‌گیرد: *die Zimmer*."
+      en: "A [[neutral]] noun in *-er* adds nothing: *die Zimmer*."
+      fa: "اسم [[neutral]] که به *-er* تمام می‌شود، در [[plural]] چیزی نمی‌گیرد: *die Zimmer*."
       de: "Neutrale Nomen auf *-er* haben keine Endung: *die Zimmer*."
   - id: choice-4
     type: multiple-choice
@@ -207,7 +208,7 @@ questions:
     answer: die Zentren
     explanation:
       en: "A foreign noun in *-um* changes it to *-en*: *die Zentren*."
-      fa: "در اسم بیگانه‌ای که به *-um* ختم می‌شود، *-um* به *-en* تبدیل می‌شود: *die Zentren*."
+      fa: "در اسم خارجی که به *-um* تمام می‌شود، *-um* می‌شود *-en*: *die Zentren*."
       de: "Bei Fremdwörtern auf *-um* wird *-um* zu *-en*: *die Zentren*."
   - id: choice-5
     type: multiple-choice
@@ -215,8 +216,8 @@ questions:
     options: [Obst, Apfel, Banane]
     answer: Obst
     explanation:
-      en: "*Obst* has no plural; *die Äpfel* and *die Bananen* do."
-      fa: "*Obst* جمع ندارد؛ *die Äpfel* و *die Bananen* جمع‌اند."
+      en: "*Obst* has no [[plural]]. *Apfel* and *Banane* have one: *die Äpfel*, *die Bananen*."
+      fa: "*Obst* [[plural]] ندارد. *Apfel* و *Banane* [[plural]] دارند: *die Äpfel*، *die Bananen*."
       de: "*Obst* hat keinen Plural. *Apfel* und *Banane* haben einen: *die Äpfel*, *die Bananen*."
   - id: choice-6
     type: multiple-choice
@@ -224,8 +225,8 @@ questions:
     options: [Eltern, Kinder, Brüder]
     answer: Eltern
     explanation:
-      en: "*Eltern* has no singular. *Kinder* and *Brüder* are plurals of *das Kind* and *der Bruder*."
-      fa: "*Eltern* مفرد ندارد. *Kinder* و *Brüder* جمع *das Kind* و *der Bruder* هستند."
+      en: "*Eltern* has no [[singular]]. *Kinder* and *Brüder* are the [[plural|plurals]] of *das Kind* and *der Bruder*."
+      fa: "*Eltern* [[singular]] ندارد. *Kinder* و *Brüder* [[plural]] *das Kind* و *der Bruder* هستند."
       de: "*Eltern* gibt es nur im Plural. *Kinder* und *Brüder* sind der Plural von *das Kind* und *der Bruder*."
   - id: gap-1
     type: gap-fill
@@ -233,8 +234,8 @@ questions:
     options: [Fahrkarten, Fahrkarte, Fahrkartes]
     answer: Fahrkarten
     explanation:
-      en: "Three is more than one, so the plural: *die Fahrkarte* takes *-n*, *Fahrkarten*."
-      fa: "سه یعنی بیش از یکی، پس شکل جمع لازم است: *die Fahrkarte* پایانهٔ *-n* می‌گیرد: *Fahrkarten*."
+      en: "Three is more than one, so the noun is in the [[plural]]. *Die Fahrkarte* adds *-n*: *Fahrkarten*."
+      fa: "سه یعنی بیش از یکی، پس شکل [[plural]] لازم است. *die Fahrkarte* در [[plural]] *-n* می‌گیرد: *Fahrkarten*."
       de: "Drei ist Plural: *die Fahrkarte* hat *-n*, also *Fahrkarten*."
   - id: gap-2
     type: gap-fill
@@ -242,48 +243,48 @@ questions:
     options: [Brüder, Bruder, Bruders]
     answer: Brüder
     explanation:
-      en: "*Bruder* adds no ending, but takes an umlaut: *Brüder*."
-      fa: "*Bruder* پایانه‌ای نمی‌گیرد، ولی دو نقطه می‌گیرد: *Brüder*."
+      en: "*Bruder* adds nothing, but the *u* takes an [[umlaut]]: *Brüder*."
+      fa: "*Bruder* در [[plural]] چیزی نمی‌گیرد، ولی روی *u* دو نقطه ([[umlaut]]) می‌آید: *Brüder*."
       de: "*Bruder* hat keine Endung, aber einen Umlaut: *Brüder*."
   - id: true-1
     type: true-false
     prompt: Meine Eltern wohnen in Köln.
     answer: true
     explanation:
-      en: "*Eltern* is plural only, with a plural verb. The sentence is correct."
-      fa: "*Eltern* فقط جمع دارد و فعلش جمع است. جمله درست است."
+      en: "*Eltern* is always [[plural]], so the verb is [[plural]] too: *wohnen*. The sentence is correct."
+      fa: "*Eltern* همیشه [[plural]] است و فعلش هم [[plural]] است: *wohnen*. جمله درست است."
       de: "*Eltern* ist immer Plural. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Wir kaufen zwei Handys.
     answer: true
     explanation:
-      en: "*Handy* ends in *-y* like an English word and takes *-s*: *Handys*. The sentence is correct."
-      fa: "*Handy* مانند واژه‌ای انگلیسی است و *-s* می‌گیرد: *Handys*. جمله درست است."
+      en: "*Handy* looks like a word from English, so it adds *-s* in the [[plural]]: *Handys*. The sentence is correct."
+      fa: "*Handy* شبیه یک کلمهٔ انگلیسی است، پس در [[plural]] *-s* می‌گیرد: *Handys*. جمله درست است."
       de: "*Handy* hat *-s* wie ein Wort aus dem Englischen: *Handys*. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Im Kühlschrank liegen drei Apfel.
     answer: false
     explanation:
-      en: "The plural of *der Apfel* is *die Äpfel*, with an umlaut: *drei Äpfel*."
-      fa: "جمع *der Apfel* با دو نقطه است: *drei Äpfel*."
+      en: "The [[plural]] of *der Apfel* is *die Äpfel*, with an [[umlaut]]: *drei Äpfel*."
+      fa: "[[plural]] *der Apfel* با [[umlaut]] است: *drei Äpfel*."
       de: "Der Plural von *der Apfel* ist *die Äpfel*, mit Umlaut: *drei Äpfel*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Die ___ (Freundin) von Anna kommen morgen.
     answers: [Freundinnen]
     explanation:
-      en: "*Kommen* shows a plural, and *-in* becomes *-innen*: *Freundinnen*."
-      fa: "فعل *kommen* جمع است و *-in* به *-innen* تبدیل می‌شود: *Freundinnen*."
+      en: "The verb *kommen* shows a [[plural]], and *-in* becomes *-innen*: *Freundinnen*."
+      fa: "فعل *kommen* نشان می‌دهد که اسم [[plural]] است. *-in* هم می‌شود *-innen*: *Freundinnen*."
       de: "*Kommen* zeigt: Plural. Aus *-in* wird *-innen*: *Freundinnen*."
   - id: error-1
     type: find-error
     prompt: Ich kaufe drei Brötchens.
     answer: Brötchens
     explanation:
-      en: "Nouns in *-chen* take no ending: *drei Brötchen*."
-      fa: "اسم‌هایی که به *-chen* ختم می‌شوند پایانه‌ای نمی‌گیرند: *drei Brötchen*."
+      en: "Nouns in *-chen* add nothing in the [[plural]]: *drei Brötchen*."
+      fa: "اسم‌هایی که به *-chen* تمام می‌شوند، در [[plural]] چیزی نمی‌گیرند: *drei Brötchen*."
       de: "Nomen auf *-chen* haben keine Endung: *drei Brötchen*."
   - id: match-1
     type: matching
@@ -293,8 +294,8 @@ questions:
       - [die Blume, die Blumen]
       - [das Hotel, die Hotels]
     explanation:
-      en: "*Tag* takes *-e*, *Haus* *-er* with an umlaut, *Blume* *-n*, and *Hotel* (a foreign word) *-s*."
-      fa: "*Tag* پایانهٔ *-e* می‌گیرد، *Haus* پایانهٔ *-er* با دو نقطه، *Blume* پایانهٔ *-n* و *Hotel* (واژهٔ بیگانه) *-s*."
+      en: "In the [[plural]], *Tag* adds *-e*, *Haus* *-er* with an [[umlaut]], *Blume* *-n*, and *Hotel* (a foreign word) *-s*."
+      fa: "در [[plural]]، *Tag* با *-e* می‌آید، *Haus* با *-er* و [[umlaut]]، *Blume* با *-n* و *Hotel* (کلمهٔ خارجی) با *-s*."
       de: "*Tag* hat *-e*, *Haus* hat *-er* mit Umlaut, *Blume* hat *-n*, *Hotel* hat *-s*."
 
 review:

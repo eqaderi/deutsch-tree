@@ -9,34 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-205]
 title:
   en: "Diminutive *-chen*"
-  fa: "اسم مصغّر با *-chen*"
+  fa: "*Diminutiv* (اسم مصغّر) با *-chen*"
   de: "Verkleinerung mit *-chen*"
 
 explanations:
   en:
-    rule: >
-      *-chen* after a noun makes a diminutive: a small or a dear version of
-      the thing (*das Haus* → *das Häuschen*, a little house). A diminutive is
-      always neuter, whatever the gender of the noun it comes from: *der
-      Tisch* → *das Tischchen*, *die Katze* → *das Kätzchen*. *a*, *o*, *u*
-      and *au* usually take an umlaut, and a final *-e* drops: *die Katze* →
-      *das Kätzchen*, *die Maus* → *das Mäuschen*. The plural adds no ending:
-      *die Kätzchen*. *-lein* works the same way but is rarer; you meet it in
-      fairy tales and after *-ch*: *das Buch* → *das Büchlein*. Some
-      diminutives are words of their own: *das Brötchen* (bread roll), *das
-      Mädchen* (girl), *das Märchen* (fairy tale).
+    rule: |
+      English can make a word for a small thing with an ending: "book" gives "booklet". German adds *-chen* to a noun and makes a [[diminutiv]], a small or dear version of the thing: *das Haus* gives *das Häuschen* (little house). The new noun always goes with *das*, whatever article the first noun had.
+    points:
+      - |
+        *-chen* is a [[suffix]], and it decides the [[artikel]] of the new noun: *der Tisch* gives *das Tischchen*, and *die Katze* gives *das Kätzchen*. So *Mädchen* (girl) goes with *das* too.
+      - |
+        *a*, *o*, *u* and *au* usually take an [[umlaut]]: *die Maus* gives *das Mäuschen*. A final *e* drops: *die Katze* gives *das Kätzchen*.
+      - |
+        The [[plural]] adds nothing: *das Kätzchen*, *die Kätzchen*.
+      - |
+        *-lein* does the same, but it is rarer. You meet it in fairy tales and after *-ch*: *das Buch* gives *das Büchlein*.
   fa:
-    rule: >
-      پسوند *-chen* پس از اسم، اسم مصغّر می‌سازد: نسخهٔ کوچک یا دوست‌داشتنی
-      همان چیز (*das Haus* و *das Häuschen*، خانهٔ کوچک). اسم مصغّر همیشه
-      خنثی (*das*) است، جنس اسم اصلی هرچه باشد: *der Tisch* و *das
-      Tischchen*، *die Katze* و *das Kätzchen*. *a*، *o*، *u* و *au* معمولاً دو
-      نقطه (*Umlaut*) می‌گیرند و *-e* پایانی می‌افتد: *die Katze* و *das
-      Kätzchen*، *die Maus* و *das Mäuschen*. جمع آن پایانه‌ای نمی‌گیرد: *die
-      Kätzchen*. پسوند *-lein* هم همین کار را می‌کند، ولی کمتر به کار
-      می‌رود؛ آن را در قصه‌ها و پس از *-ch* می‌بینید: *das Buch* و *das
-      Büchlein*. برخی از اسم‌های مصغّر واژه‌ای مستقل شده‌اند: *das Brötchen*
-      (نان کوچک صبحانه)، *das Mädchen* (دختر)، *das Märchen* (قصه).
+    rule: |
+      در فارسی «ـچه» از «کتاب» کلمهٔ «کتابچه» را می‌سازد، یعنی کتاب کوچک. در زبان آلمانی *-chen* همین کار را می‌کند و یک [[diminutiv]] می‌سازد، یعنی شکل کوچک یا دوست‌داشتنی همان چیز: *das Haus* (خانه) می‌شود *das Häuschen* (خانهٔ کوچک). این اسم تازه همیشه با *das* می‌آید، حتی اگر اسم اول با *der* یا *die* بیاید.
+    points:
+      - |
+        *-chen* یک [[suffix]] است و [[artikel]] اسم تازه را تعیین می‌کند: *der Tisch* می‌شود *das Tischchen* و *die Katze* می‌شود *das Kätzchen*. برای همین *Mädchen* (دختر) هم با *das* می‌آید.
+      - |
+        اگر در اسم *a*، *o*، *u* یا *au* باشد، معمولاً روی آن دو نقطه ([[umlaut]]) می‌آید: *die Maus* می‌شود *das Mäuschen*. حرف *e* در آخر اسم هم حذف می‌شود: *die Katze* می‌شود *das Kätzchen*.
+      - |
+        در [[plural]]، چیزی به این اسم‌ها اضافه نمی‌شود: *das Kätzchen* و *die Kätzchen*.
+      - |
+        *-lein* هم همین کار را می‌کند، ولی کمتر به کار می‌رود. آن را در قصه‌ها و بعد از *-ch* می‌بینید: *das Buch* می‌شود *das Büchlein*.
   de:
     rule: >
       Mit *-chen* nach einem Nomen macht man etwas klein oder lieb: *das Haus*
@@ -48,6 +48,38 @@ explanations:
       genauso, aber seltener. Man findet es in Märchen und nach *-ch*: *das
       Buch* – *das Büchlein*. Manche Wörter mit *-chen* sind heute eigene
       Wörter: *das Brötchen*, *das Mädchen*, *das Märchen*.
+
+# die Katze -> das Kätzchen: -chen gives the article das; the die of Katze
+# does not count. German only, so no labels.
+diagrams:
+  - caption:
+      en: >
+        *die Katze* becomes *das Kätzchen*. The article comes from *-chen*, and it is always *das*. The *die* of *Katze* does not count.
+      fa: >
+        *die Katze* می‌شود *das Kätzchen*. *Artikel* (حرف تعریف) را *-chen* تعیین می‌کند و همیشه *das* است. *die* که با *Katze* می‌آید این‌جا حساب نمی‌شود.
+      de: >
+        *die Katze* – *das Kätzchen*. Der Artikel kommt von *-chen*: Er ist immer *das*.
+    svg: |
+      <svg viewBox="0 0 320 176">
+        <!-- die Katze -->
+        <rect class="guide" x="40" y="8" width="48" height="36"/>
+        <rect class="surface" x="92" y="8" width="112" height="36"/>
+        <text class="label" x="64" y="32" text-anchor="middle">die</text>
+        <text class="label" x="148" y="32" text-anchor="middle">Katze</text>
+        <!-- the arrow down -->
+        <line class="line" x1="148" y1="48" x2="148" y2="90"/>
+        <polygon class="object" points="142,88 154,88 148,98"/>
+        <!-- das Kätz chen -->
+        <rect class="shade" x="40" y="104" width="48" height="36"/>
+        <rect class="surface" x="92" y="104" width="80" height="36"/>
+        <rect class="shade" x="176" y="104" width="72" height="36"/>
+        <text class="label" x="64" y="128" text-anchor="middle">das</text>
+        <text class="label" x="132" y="128" text-anchor="middle">Kätz</text>
+        <text class="label" x="212" y="128" text-anchor="middle">chen</text>
+        <!-- the arrow: -chen gives das -->
+        <polyline class="line" points="212,144 212,164 64,164 64,154"/>
+        <polygon class="object" points="58,156 70,156 64,145"/>
+      </svg>
 
 table:
   columns:
@@ -94,32 +126,32 @@ mistakes:
   - wrong: Der Hündchen schläft.
     right: Das Hündchen schläft.
     why:
-      en: "A noun in *-chen* is always neuter, even if *Hund* is masculine: *das Hündchen*."
-      fa: "اسمی که به *-chen* ختم می‌شود همیشه خنثی است، حتی اگر *Hund* مذکر باشد: *das Hündchen*."
+      en: "A noun in *-chen* always goes with *das*, even though *Hund* goes with *der*: *Das Hündchen schläft.*"
+      fa: "اسمی که به *-chen* تمام می‌شود همیشه با *das* می‌آید، با این‌که *Hund* با *der* می‌آید: *Das Hündchen schläft.*"
       de: "Nomen auf *-chen* haben immer *das*, auch wenn es *der Hund* heißt: *das Hündchen*."
   - wrong: Die Kätzchens spielen.
     right: Die Kätzchen spielen.
     why:
-      en: "Nouns in *-chen* add no ending in the plural: *die Kätzchen*."
-      fa: "اسم‌هایی که به *-chen* ختم می‌شوند در جمع پایانه‌ای نمی‌گیرند: *die Kätzchen*."
+      en: "Nouns in *-chen* add nothing in the [[plural]]: *Die Kätzchen spielen.*"
+      fa: "اسم‌هایی که به *-chen* تمام می‌شوند در [[plural]] چیزی نمی‌گیرند: *Die Kätzchen spielen.*"
       de: "Nomen auf *-chen* haben im Plural keine Endung: *die Kätzchen*."
   - wrong: Ich kaufe zwei Brotchen.
     right: Ich kaufe zwei Brötchen.
     why:
-      en: "*Brot* takes an umlaut before *-chen*: *Brötchen*."
-      fa: "*Brot* پیش از *-chen* دو نقطه می‌گیرد: *Brötchen*."
+      en: "*Brot* also takes an [[umlaut]] with *-chen*: *Brötchen*."
+      fa: "*Brot* با *-chen* دو نقطه ([[umlaut]]) هم می‌گیرد: *Brötchen*."
       de: "*Brot* bekommt vor *-chen* einen Umlaut: *Brötchen*."
   - wrong: Die Mädchen heißt Lena.
     right: Das Mädchen heißt Lena.
     why:
-      en: "*Mädchen* means a girl, but it ends in *-chen*, so it is neuter: *das Mädchen*."
-      fa: "*Mädchen* به معنای دختر است، ولی به *-chen* ختم می‌شود، پس خنثی است: *das Mädchen*."
+      en: "*Mädchen* means a girl, but it ends in *-chen*, so it goes with *das*, not *die*: *Das Mädchen heißt Lena.*"
+      fa: "*Mädchen* یعنی دختر، ولی چون به *-chen* تمام می‌شود، با *das* می‌آید، نه *die*: *Das Mädchen heißt Lena.*"
       de: "*Mädchen* ist ein Mädchen, aber es endet auf *-chen*. Darum: *das Mädchen*."
   - wrong: Wir haben ein Katzechen.
     right: Wir haben ein Kätzchen.
     why:
-      en: "The final *-e* of *Katze* drops, and *a* takes an umlaut: *Kätzchen*."
-      fa: "*-e* پایانی *Katze* می‌افتد و *a* دو نقطه می‌گیرد: *Kätzchen*."
+      en: "The final *e* of *Katze* drops, and the *a* takes an [[umlaut]]: *Wir haben ein Kätzchen.*"
+      fa: "حرف *e* در آخر *Katze* حذف می‌شود و روی *a* دو نقطه ([[umlaut]]) می‌آید: *Wir haben ein Kätzchen.*"
       de: "Das *-e* von *Katze* fällt weg, und *a* bekommt einen Umlaut: *Kätzchen*."
 
 questions:
@@ -129,8 +161,8 @@ questions:
     options: [Die, Das, Der]
     answer: Das
     explanation:
-      en: "Nouns in *-chen* are always neuter: *das Kätzchen*, even though it is *die Katze*."
-      fa: "اسم‌هایی که به *-chen* ختم می‌شوند همیشه خنثی‌اند: *das Kätzchen*، با این‌که *die Katze* است."
+      en: "Nouns in *-chen* always go with *das*: *das Kätzchen*, even though *Katze* goes with *die*."
+      fa: "اسم‌هایی که به *-chen* تمام می‌شوند همیشه با *das* می‌آیند: *das Kätzchen*، با این‌که *Katze* با *die* می‌آید."
       de: "Nomen auf *-chen* haben immer *das*: *das Kätzchen*, auch wenn es *die Katze* heißt."
   - id: q2
     type: gap-fill
@@ -138,8 +170,8 @@ questions:
     options: [Der, Die, Das]
     answer: Das
     explanation:
-      en: "*Der Tisch*, but *das Tischchen*: a diminutive is always neuter."
-      fa: "*der Tisch*، ولی *das Tischchen*: اسم مصغّر همیشه خنثی است."
+      en: "*der Tisch*, but *das Tischchen*: every [[diminutiv]] goes with *das*."
+      fa: "*der Tisch*، ولی *das Tischchen*: هر [[diminutiv]] با *das* می‌آید."
       de: "*Der Tisch*, aber *das Tischchen*: Mit *-chen* ist der Artikel immer *das*."
   - id: q3
     type: gap-fill
@@ -147,8 +179,8 @@ questions:
     options: [Brötchen, Brötchens, Brotchen]
     answer: Brötchen
     explanation:
-      en: "*Brötchen* has an umlaut and no plural ending: *drei Brötchen*."
-      fa: "*Brötchen* دو نقطه دارد و در جمع پایانه‌ای نمی‌گیرد: *drei Brötchen*."
+      en: "*Brötchen* has an [[umlaut]] and adds nothing in the [[plural]]: *drei Brötchen*."
+      fa: "*Brötchen* دو نقطه ([[umlaut]]) دارد و در [[plural]] چیزی نمی‌گیرد: *drei Brötchen*."
       de: "*Brötchen* hat einen Umlaut und im Plural keine Endung: *drei Brötchen*."
   - id: q4
     type: gap-fill
@@ -156,8 +188,8 @@ questions:
     options: [Der, Das, Die]
     answer: Das
     explanation:
-      en: "*Mädchen* ends in *-chen*, so it is neuter: *das Mädchen*."
-      fa: "*Mädchen* به *-chen* ختم می‌شود، پس خنثی است: *das Mädchen*."
+      en: "*Mädchen* ends in *-chen*, so it goes with *das*: *das Mädchen*."
+      fa: "*Mädchen* به *-chen* تمام می‌شود، پس با *das* می‌آید: *das Mädchen*."
       de: "*Mädchen* endet auf *-chen*. Darum: *das Mädchen*."
   - id: q5
     type: gap-fill
@@ -165,8 +197,8 @@ questions:
     options: [Katzchen, Kätzchens, Kätzchen]
     answer: Kätzchen
     explanation:
-      en: "*Kätzchen* has an umlaut and adds nothing in the plural."
-      fa: "*Kätzchen* دو نقطه دارد و در جمع چیزی به آن اضافه نمی‌شود."
+      en: "*Kätzchen* has an [[umlaut]] and adds nothing in the [[plural]]: *vier Kätzchen*."
+      fa: "*Kätzchen* دو نقطه ([[umlaut]]) دارد و در [[plural]] چیزی نمی‌گیرد: *vier Kätzchen*."
       de: "*Kätzchen* hat einen Umlaut und im Plural keine Endung."
   - id: q6
     type: gap-fill
@@ -174,8 +206,8 @@ questions:
     options: [Mausechen, Mäuschen, Mauschen]
     answer: Mäuschen
     explanation:
-      en: "*au* takes an umlaut before *-chen*: *das Mäuschen*."
-      fa: "*au* پیش از *-chen* دو نقطه می‌گیرد: *das Mäuschen*."
+      en: "With *-chen*, *au* becomes *äu*: *das Mäuschen*."
+      fa: "با *-chen*، *au* می‌شود *äu*: *das Mäuschen*."
       de: "*au* bekommt vor *-chen* einen Umlaut: *das Mäuschen*."
   - id: q7
     type: multiple-choice
@@ -192,8 +224,8 @@ questions:
     options: [Garten, Blume, Blümchen]
     answer: Blümchen
     explanation:
-      en: "*Blümchen* ends in *-chen*, so *das*; it is *der Garten* and *die Blume*."
-      fa: "*Blümchen* به *-chen* ختم می‌شود، پس *das* است؛ ولی *der Garten* و *die Blume*."
+      en: "*Blümchen* ends in *-chen*, so it goes with *das*. *Garten* goes with *der*, and *Blume* with *die*."
+      fa: "*Blümchen* به *-chen* تمام می‌شود، پس با *das* می‌آید. ولی *Garten* با *der* و *Blume* با *die* می‌آید."
       de: "*Blümchen* endet auf *-chen*, also *das*. Es heißt *der Garten* und *die Blume*."
   - id: q9
     type: multiple-choice
@@ -201,96 +233,96 @@ questions:
     options: [die Bäumchens, die Bäumchen, die Bäumchenen]
     answer: die Bäumchen
     explanation:
-      en: "Nouns in *-chen* add nothing in the plural: *die Bäumchen*."
-      fa: "اسم‌هایی که به *-chen* ختم می‌شوند در جمع پایانه‌ای نمی‌گیرند: *die Bäumchen*."
+      en: "Nouns in *-chen* add nothing in the [[plural]]: *die Bäumchen*."
+      fa: "اسم‌هایی که به *-chen* تمام می‌شوند در [[plural]] چیزی نمی‌گیرند: *die Bäumchen*."
       de: "Nomen auf *-chen* haben im Plural keine Endung: *die Bäumchen*."
   - id: q10
     type: true-false
     prompt: Das Kätzchen trinkt Milch.
     answer: true
     explanation:
-      en: "*Das Kätzchen*: neuter, with an umlaut. The sentence is correct."
-      fa: "*das Kätzchen*: خنثی و با دو نقطه. جمله درست است."
+      en: "*Kätzchen* goes with *das* and has an [[umlaut]]. The sentence is correct."
+      fa: "*Kätzchen* با *das* می‌آید و دو نقطه ([[umlaut]]) دارد. جمله درست است."
       de: "*Das Kätzchen*: mit *das* und Umlaut. Der Satz ist richtig."
   - id: q11
     type: true-false
     prompt: Der Hündchen bellt laut.
     answer: false
     explanation:
-      en: "A noun in *-chen* is neuter: *Das Hündchen bellt laut.*"
-      fa: "اسمی که به *-chen* ختم می‌شود خنثی است: *Das Hündchen bellt laut.*"
+      en: "A noun in *-chen* goes with *das*: *Das Hündchen bellt laut.*"
+      fa: "اسمی که به *-chen* تمام می‌شود با *das* می‌آید: *Das Hündchen bellt laut.*"
       de: "Nomen auf *-chen* haben *das*: *Das Hündchen bellt laut.*"
   - id: q12
     type: true-false
     prompt: Im Garten stehen zwei kleine Bäumchen.
     answer: true
     explanation:
-      en: "The plural of *das Bäumchen* is *die Bäumchen*, with no ending. The sentence is correct."
-      fa: "جمع *das Bäumchen* می‌شود *die Bäumchen*، بی‌پایانه. جمله درست است."
+      en: "The [[plural]] of *das Bäumchen* is *die Bäumchen*, with nothing added. The sentence is correct."
+      fa: "[[plural]] *das Bäumchen* می‌شود *die Bäumchen*، بدون هیچ چیز اضافه. جمله درست است."
       de: "Der Plural von *das Bäumchen* ist *die Bäumchen*, ohne Endung. Der Satz ist richtig."
   - id: q13
     type: true-false
     prompt: Ich esse jeden Morgen zwei Brötchens.
     answer: false
     explanation:
-      en: "No plural ending after *-chen*: *zwei Brötchen*."
-      fa: "پس از *-chen* پایانهٔ جمع نمی‌آید: *zwei Brötchen*."
+      en: "Nothing is added after *-chen* in the [[plural]]: *zwei Brötchen*."
+      fa: "بعد از *-chen* در [[plural]] چیزی اضافه نمی‌شود: *zwei Brötchen*."
       de: "Nach *-chen* gibt es keine Plural-Endung: *zwei Brötchen*."
   - id: q14
     type: find-error
     prompt: Der Brötchen ist noch warm.
     answer: Der
     explanation:
-      en: "*Brötchen* ends in *-chen*, so it is neuter: *Das Brötchen ist noch warm.*"
-      fa: "*Brötchen* به *-chen* ختم می‌شود، پس خنثی است: *Das Brötchen ist noch warm.*"
+      en: "*Brötchen* ends in *-chen*, so it goes with *das*: *Das Brötchen ist noch warm.*"
+      fa: "*Brötchen* به *-chen* تمام می‌شود، پس با *das* می‌آید: *Das Brötchen ist noch warm.*"
       de: "*Brötchen* endet auf *-chen*. Darum: *Das Brötchen ist noch warm.*"
   - id: q15
     type: find-error
     prompt: Wir haben zwei kleine Hündchens.
     answer: Hündchens
     explanation:
-      en: "No plural ending after *-chen*: *zwei kleine Hündchen*."
-      fa: "پس از *-chen* پایانهٔ جمع نمی‌آید: *zwei kleine Hündchen*."
+      en: "Nothing is added after *-chen* in the [[plural]]: *zwei kleine Hündchen*."
+      fa: "بعد از *-chen* در [[plural]] چیزی اضافه نمی‌شود: *zwei kleine Hündchen*."
       de: "Nach *-chen* gibt es keine Plural-Endung: *zwei kleine Hündchen*."
   - id: q16
     type: typed-gap-fill
     prompt: "der Tisch – das ___ (-chen)"
     answers: [Tischchen]
     explanation:
-      en: "*Tisch* + *-chen*: *das Tischchen*. *i* takes no umlaut."
-      fa: "*Tisch* + *-chen*: *das Tischchen*. *i* دو نقطه نمی‌گیرد."
+      en: "*Tisch* with *-chen* gives *das Tischchen*. An *i* takes no [[umlaut]]."
+      fa: "از *Tisch* با *-chen* می‌شود *das Tischchen*. روی *i* دو نقطه ([[umlaut]]) نمی‌آید."
       de: "*Tisch* + *-chen*: *das Tischchen*. *i* bekommt keinen Umlaut."
   - id: q17
     type: typed-gap-fill
     prompt: "das Haus – das ___ (-chen)"
     answers: [Häuschen]
     explanation:
-      en: "*au* takes an umlaut: *das Häuschen*."
-      fa: "*au* دو نقطه می‌گیرد: *das Häuschen*."
+      en: "*au* takes an [[umlaut]] and becomes *äu*: *das Häuschen*."
+      fa: "روی *au* دو نقطه ([[umlaut]]) می‌آید و می‌شود *äu*: *das Häuschen*."
       de: "*au* bekommt einen Umlaut: *das Häuschen*."
   - id: q18
     type: typed-gap-fill
     prompt: "die Katze – das ___ (-chen)"
     answers: [Kätzchen]
     explanation:
-      en: "The final *-e* drops and *a* takes an umlaut: *das Kätzchen*."
-      fa: "*-e* پایانی می‌افتد و *a* دو نقطه می‌گیرد: *das Kätzchen*."
+      en: "The final *e* drops, and the *a* takes an [[umlaut]]: *das Kätzchen*."
+      fa: "حرف *e* در آخر *Katze* حذف می‌شود و روی *a* دو نقطه ([[umlaut]]) می‌آید: *das Kätzchen*."
       de: "Das *-e* fällt weg, und *a* bekommt einen Umlaut: *das Kätzchen*."
   - id: q19
     type: typed-gap-fill
     prompt: "das Buch – das ___ (-lein)"
     answers: [Büchlein]
     explanation:
-      en: "*Buch* + *-lein*, with an umlaut: *das Büchlein*."
-      fa: "*Buch* + *-lein*، با دو نقطه: *das Büchlein*."
+      en: "*Buch* with *-lein* gives *das Büchlein*, with an [[umlaut]] on the *u*."
+      fa: "از *Buch* با *-lein* می‌شود *das Büchlein*، با دو نقطه ([[umlaut]]) روی *u*."
       de: "*Buch* + *-lein*, mit Umlaut: *das Büchlein*."
   - id: q20
     type: typed-answer
     prompt: "Plural: das Brötchen"
     answers: [die Brötchen, Brötchen]
     explanation:
-      en: "Nouns in *-chen* add nothing in the plural: *die Brötchen*."
-      fa: "اسم‌هایی که به *-chen* ختم می‌شوند در جمع چیزی نمی‌گیرند: *die Brötchen*."
+      en: "Nouns in *-chen* add nothing in the [[plural]]: *die Brötchen*."
+      fa: "اسم‌هایی که به *-chen* تمام می‌شوند در [[plural]] چیزی نمی‌گیرند: *die Brötchen*."
       de: "Nomen auf *-chen* haben im Plural keine Endung: *die Brötchen*."
   - id: q21
     type: matching
@@ -300,8 +332,8 @@ questions:
       - [das Brot, das Brötchen]
       - [der Baum, das Bäumchen]
     explanation:
-      en: "Each diminutive is neuter and takes an umlaut: *u* → *ü*, *o* → *ö*, *au* → *äu*."
-      fa: "هر اسم مصغّر خنثی است و دو نقطه می‌گیرد: *ü* از *u*، *ö* از *o* و *äu* از *au*."
+      en: "Every [[diminutiv]] goes with *das*, and these also take an [[umlaut]]: *u* becomes *ü*, *o* becomes *ö*, *au* becomes *äu*."
+      fa: "هر [[diminutiv]] با *das* می‌آید و این‌ها دو نقطه ([[umlaut]]) هم می‌گیرند: *u* می‌شود *ü*، *o* می‌شود *ö* و *au* می‌شود *äu*."
       de: "Alle Wörter mit *-chen* haben *das* und einen Umlaut: *u* – *ü*, *o* – *ö*, *au* – *äu*."
 
 review:

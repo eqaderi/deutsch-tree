@@ -9,43 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-067, grammar-096]
 title:
   en: "Reflexive pronoun in the *Dativ*"
-  fa: "ضمیر انعکاسی در حالت *Dativ*"
+  fa: "*Reflexivpronomen* (ضمیر انعکاسی) در *Dativ*"
   de: "Reflexivpronomen im Dativ"
 
 explanations:
   en:
-    rule: >
-      A reflexive pronoun is in the *Dativ* when the verb also has an object
-      in the *Akkusativ*: *Ich wasche mich*, but *Ich wasche mir die Hände.*
-      You see the difference only with *ich* and *du*: *mir* and *dir*
-      instead of *mich* and *dich*; *uns*, *euch* and *sich* stay the same.
-      Some verbs always take a *Dativ* pronoun and a thing: *sich etwas
-      wünschen*, *sich etwas vornehmen* (to plan), *sich etwas merken* (to
-      remember), *sich etwas ansehen* (to look at). *Sich vorstellen* means
-      "to introduce yourself" (*Darf ich mich vorstellen?*), but *sich etwas
-      vorstellen* means "to imagine" (*Ich kann mir das gut vorstellen.*).
-      For parts of the body German usually says the *Dativ* pronoun and
-      *der*, *die*, *das* where English says "my": *Ich putze mir die
-      Zähne.* The pronoun comes before a noun object: *Ich kaufe mir ein
-      Fahrrad.*
+    rule: |
+      English says "myself" both in "I wash myself" and in "I buy myself a bike". German changes the [[reflexivpronomen]]: *Ich wasche mich.* but *Ich kaufe mir ein Fahrrad.* When the verb has another [[objekt]] in the [[akkusativ]], here *ein Fahrrad*, the pronoun is in the [[dativ]].
+    points:
+      - |
+        You see the difference only with *ich* and *du*: *mir* and *dir* instead of *mich* and *dich*. With the others, the [[dativ]] form is the same as the [[akkusativ]] one: *uns*, *euch*, *sich*.
+      - |
+        Some verbs always have a thing as their object, shown as *etwas* in the dictionary, so their pronoun is always in the [[dativ]]: *sich etwas wünschen* (to wish for), *sich etwas vornehmen* (to plan), *sich etwas merken* (to remember), *sich etwas ansehen* (to look at).
+      - |
+        *Sich vorstellen* with *mich* means "to introduce yourself": *Darf ich mich vorstellen?* With *mir* and a thing it means "to imagine": *Ich kann mir das gut vorstellen.*
+      - |
+        For parts of the body, English says "my": "I brush my teeth". German says *mir* and *der*, *die* or *das*: *Ich putze mir die Zähne.*
   fa:
-    rule: >
-      اگر فعل جز ضمیر انعکاسی مفعولی در حالت *Akkusativ* (حالت مفعولی) هم
-      داشته باشد، ضمیر انعکاسی در حالت *Dativ* (حالت مفعول باواسطه) می‌آید:
-      *Ich wasche mich* (خودم را می‌شویم)، ولی *Ich wasche mir die Hände.*
-      (دست‌هایم را می‌شویم.) این تفاوت فقط در *ich* و *du* دیده می‌شود:
-      *mir* و *dir* به‌جای *mich* و *dich*؛ *uns*، *euch* و *sich* تغییر
-      نمی‌کنند. برخی فعل‌ها همیشه ضمیر انعکاسی در حالت *Dativ* و یک مفعول
-      می‌گیرند: *sich etwas wünschen* (آرزو کردن، خواستن)، *sich etwas
-      vornehmen* (تصمیم گرفتن، برنامه ریختن)، *sich etwas merken* (به خاطر
-      سپردن) و *sich etwas ansehen* (تماشا کردن). *sich vorstellen* یعنی
-      «خود را معرفی کردن» (*Darf ich mich vorstellen?*)، ولی *sich etwas
-      vorstellen* یعنی «چیزی را تصور کردن» (*Ich kann mir das gut
-      vorstellen.*). برای اعضای بدن، آلمانی معمولاً ضمیر انعکاسی در حالت
-      *Dativ* و حرف تعریف *der*، *die* یا *das* را به کار می‌برد، جایی که
-      فارسی ضمیر ملکی می‌آورد: *Ich putze mir die Zähne.* (دندان‌هایم را
-      مسواک می‌زنم.) ضمیر انعکاسی پیش از مفعولی می‌آید که اسم است: *Ich
-      kaufe mir ein Fahrrad.*
+    rule: |
+      در فارسی می‌گوییم «خودم را می‌شویم»، ولی «برای خودم یک دوچرخه می‌خرم». در زبان آلمانی هم [[reflexivpronomen]] دو شکل دارد: *Ich wasche mich.* و *Ich kaufe mir ein Fahrrad.* وقتی جمله یک مفعول دیگر در [[akkusativ]] دارد، مثل *ein Fahrrad*، [[reflexivpronomen]] در [[dativ]] می‌آید.
+    points:
+      - |
+        این تفاوت فقط با *ich* و *du* دیده می‌شود: *mir* و *dir* به‌جای *mich* و *dich*. با بقیه، شکل [[dativ]] همان شکل [[akkusativ]] است: *uns*، *euch* و *sich*.
+      - |
+        بعضی فعل‌ها همیشه یک چیز را به‌عنوان مفعول می‌گیرند، که در دیکشنری با *etwas* (چیزی) نوشته می‌شود. پس [[reflexivpronomen]] این فعل‌ها همیشه در [[dativ]] است: *sich etwas wünschen* (آرزو کردن، خواستن)، *sich etwas vornehmen* (برنامه ریختن)، *sich etwas merken* (به خاطر سپردن) و *sich etwas ansehen* (تماشا کردن).
+      - |
+        *sich vorstellen* با *mich* یعنی «خود را معرفی کردن»: *Darf ich mich vorstellen?* (اجازه می‌دهید خودم را معرفی کنم؟) با *mir* و یک چیز یعنی «تصور کردن»: *Ich kann mir das gut vorstellen.* (این را خوب می‌توانم تصور کنم)
+      - |
+        در فارسی برای اعضای بدن «ـم» به آخر اسم اضافه می‌شود: «دندان‌هایم را مسواک می‌زنم». در زبان آلمانی به‌جای آن *mir* می‌آید و اسم با *der*، *die* یا *das* می‌آید: *Ich putze mir die Zähne.*
   de:
     rule: >
       Hat das Verb noch ein Objekt im Akkusativ, steht das Reflexivpronomen
@@ -61,14 +52,62 @@ explanations:
       Das Pronomen steht vor einem Nomen als Objekt: *Ich kaufe mir ein
       Fahrrad.*
 
+patterns:
+  - slots:
+      - de: Ich
+        role: subject
+      - de: kaufe
+        role: verb
+      - de: mir
+        role: object
+      - de: ein Fahrrad
+        role: object
+
+diagrams:
+  - caption:
+      en: >
+        *Ich wasche mich.* and *Ich wasche mir die Hände.* In the first
+        sentence *mich* is the *Akkusativ*. In the second, *die Hände* is the
+        *Akkusativ*, so the pronoun is in the *Dativ*: *mir*.
+      fa: >
+        *Ich wasche mich.* و *Ich wasche mir die Hände.* در جملهٔ اول *mich*
+        در *Akkusativ* (حالت مفعولی) است. در جملهٔ دوم *die Hände* در
+        *Akkusativ* است، پس ضمیر در *Dativ* (حالت مفعول باواسطه) می‌آید:
+        *mir*.
+      de: >
+        *Ich wasche mich.* und *Ich wasche mir die Hände.* Im ersten Satz ist
+        *mich* der Akkusativ. Im zweiten Satz ist *die Hände* der Akkusativ.
+        Darum steht das Pronomen im Dativ: *mir*.
+    svg: |
+      <svg viewBox="0 0 320 168">
+        <!-- Ich wasche mich. -->
+        <rect class="surface" x="2" y="8" width="112" height="36"/>
+        <rect class="shade" x="118" y="8" width="72" height="36"/>
+        <text class="label" x="58" y="32" text-anchor="middle">Ich wasche</text>
+        <text class="label" x="154" y="32" text-anchor="middle">mich.</text>
+        <text class="note" x="154" y="64" text-anchor="middle">Akkusativ</text>
+        <!-- the Akkusativ moves to die Hände -->
+        <polyline class="line" points="196,60 244,60 244,92"/>
+        <polygon class="line" points="239,91 249,91 244,98"/>
+        <!-- Ich wasche mir die Hände. -->
+        <rect class="surface" x="2" y="102" width="112" height="36"/>
+        <rect class="shade" x="118" y="102" width="48" height="36"/>
+        <rect class="surface" x="170" y="102" width="148" height="36"/>
+        <text class="label" x="58" y="126" text-anchor="middle">Ich wasche</text>
+        <text class="label" x="142" y="126" text-anchor="middle">mir</text>
+        <text class="label" x="244" y="126" text-anchor="middle">die Hände.</text>
+        <text class="note" x="142" y="158" text-anchor="middle">Dativ</text>
+        <text class="note" x="244" y="158" text-anchor="middle">Akkusativ</text>
+      </svg>
+
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
     - en: "Reflexive, *Akkusativ*"
-      fa: "ضمیر انعکاسی، حالت *Akkusativ*"
+      fa: "*Reflexivpronomen*، *Akkusativ*"
       de: "Reflexivpronomen, Akkusativ"
     - en: "Reflexive, *Dativ*"
-      fa: "ضمیر انعکاسی، حالت *Dativ*"
+      fa: "*Reflexivpronomen*، *Dativ*"
       de: "Reflexivpronomen, Dativ"
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
@@ -115,32 +154,32 @@ mistakes:
   - wrong: Ich wasche mich die Hände.
     right: Ich wasche mir die Hände.
     why:
-      en: "*Die Hände* is the *Akkusativ* object, so the reflexive pronoun is in the *Dativ*: *mir*."
-      fa: "*die Hände* مفعول در حالت *Akkusativ* است، پس ضمیر انعکاسی در حالت *Dativ* می‌آید: *mir*."
+      en: "*Die Hände* is the [[objekt]] in the [[akkusativ]], so the [[reflexivpronomen]] is in the [[dativ]]: *mir*."
+      fa: "*die Hände* مفعول در [[akkusativ]] است، پس [[reflexivpronomen]] در [[dativ]] می‌آید: *mir*."
       de: "*Die Hände* ist das Objekt im Akkusativ. Darum steht das Reflexivpronomen im Dativ: *mir*."
   - wrong: Stell dich vor, ich habe gewonnen!
     right: Stell dir vor, ich habe gewonnen!
     why:
-      en: "To imagine is *sich etwas vorstellen*, with the *Dativ*: *dir*. *Stell dich vor* means introduce yourself."
-      fa: "«تصور کردن» *sich etwas vorstellen* است و با حالت *Dativ* می‌آید: *dir*. *Stell dich vor* یعنی «خودت را معرفی کن»."
+      en: 'To imagine is *sich etwas vorstellen*, with the pronoun in the [[dativ]]: *dir*. *Stell dich vor* means "introduce yourself".'
+      fa: "«تصور کردن» *sich etwas vorstellen* است و ضمیر آن در [[dativ]] است: *dir*. *Stell dich vor* یعنی «خودت را معرفی کن»."
       de: "*Sich etwas vorstellen* (ein Bild im Kopf haben) hat den Dativ: *dir*. *Stell dich vor* heißt: Sag deinen Namen."
   - wrong: Ich muss mich die Adresse merken.
     right: Ich muss mir die Adresse merken.
     why:
-      en: "*Sich etwas merken* always takes the *Dativ* pronoun: *mir*."
-      fa: "*sich etwas merken* همیشه ضمیر انعکاسی در حالت *Dativ* می‌گیرد: *mir*."
+      en: "*Sich etwas merken* always takes the pronoun in the [[dativ]]: *mir*."
+      fa: "*sich etwas merken* همیشه [[reflexivpronomen]] را در [[dativ]] می‌گیرد: *mir*."
       de: "*Sich etwas merken* hat immer das Pronomen im Dativ: *mir*."
   - wrong: Ich habe mir sehr gefreut.
     right: Ich habe mich sehr gefreut.
     why:
-      en: "*Sich freuen* has no other object, so the *Akkusativ*: *mich*."
-      fa: "*sich freuen* مفعول دیگری ندارد، پس ضمیر در حالت *Akkusativ* می‌آید: *mich*."
+      en: "*Sich freuen* has no other [[objekt]], so the pronoun is in the [[akkusativ]]: *mich*."
+      fa: "*sich freuen* مفعول دیگری ندارد، پس [[reflexivpronomen]] در [[akkusativ]] است: *mich*."
       de: "*Sich freuen* hat kein anderes Objekt. Darum Akkusativ: *mich*."
   - wrong: Ich kaufe ein neues Handy mir.
     right: Ich kaufe mir ein neues Handy.
     why:
-      en: "The reflexive pronoun comes before a noun object: *mir ein neues Handy*."
-      fa: "ضمیر انعکاسی پیش از مفعولی می‌آید که اسم است: *mir ein neues Handy*."
+      en: "The [[reflexivpronomen]] comes before an [[objekt]] that is a noun: *mir ein neues Handy*."
+      fa: "[[reflexivpronomen]] پیش از مفعولی می‌آید که اسم است: *mir ein neues Handy*."
       de: "Das Reflexivpronomen steht vor dem Nomen: *mir ein neues Handy*."
 
 questions:
@@ -150,8 +189,8 @@ questions:
     options: [mich, mir, mein]
     answer: mir
     explanation:
-      en: "*Die Hände* is the *Akkusativ* object, so the reflexive pronoun is in the *Dativ*: *mir*."
-      fa: "*die Hände* مفعول در حالت *Akkusativ* است، پس ضمیر انعکاسی در حالت *Dativ* می‌آید: *mir*."
+      en: "*Die Hände* is the [[objekt]] in the [[akkusativ]], so the [[reflexivpronomen]] is in the [[dativ]]: *mir*."
+      fa: "*die Hände* مفعول در [[akkusativ]] است، پس [[reflexivpronomen]] در [[dativ]] می‌آید: *mir*."
       de: "*Die Hände* ist das Objekt im Akkusativ. Darum Dativ: *mir*."
   - id: gap-2
     type: gap-fill
@@ -159,8 +198,8 @@ questions:
     options: [mich, mir, mein]
     answer: mich
     explanation:
-      en: "There is no other object, so the *Akkusativ*: *mich*."
-      fa: "مفعول دیگری در جمله نیست، پس ضمیر در حالت *Akkusativ* می‌آید: *mich*."
+      en: "There is no other [[objekt]], so the pronoun is in the [[akkusativ]]: *mich*."
+      fa: "مفعول دیگری در جمله نیست، پس ضمیر در [[akkusativ]] است: *mich*."
       de: "Es gibt kein anderes Objekt. Darum Akkusativ: *mich*."
   - id: gap-3
     type: gap-fill
@@ -168,8 +207,8 @@ questions:
     options: [dich, du, dir]
     answer: dir
     explanation:
-      en: "*Sich etwas wünschen*: *was* is the thing, so the pronoun is in the *Dativ*: *dir*."
-      fa: "*sich etwas wünschen*: *was* همان چیز خواسته‌شده است، پس ضمیر در حالت *Dativ* می‌آید: *dir*."
+      en: "In *sich etwas wünschen*, *was* takes the place of *etwas*, so the pronoun is in the [[dativ]]: *dir*."
+      fa: "در *sich etwas wünschen*، کلمهٔ *was* جای *etwas* را گرفته است، پس ضمیر در [[dativ]] است: *dir*."
       de: "*Sich etwas wünschen*: *was* ist die Sache. Darum Dativ: *dir*."
   - id: gap-4
     type: gap-fill
@@ -177,8 +216,8 @@ questions:
     options: [dir, dich, du]
     answer: dir
     explanation:
-      en: "To imagine is *sich etwas vorstellen*, with the *Dativ*: *dir*."
-      fa: "«تصور کردن» *sich etwas vorstellen* است و با حالت *Dativ* می‌آید: *dir*."
+      en: "To imagine is *sich etwas vorstellen*, with the pronoun in the [[dativ]]: *dir*."
+      fa: "«تصور کردن» *sich etwas vorstellen* است و ضمیر آن در [[dativ]] است: *dir*."
       de: "*Sich etwas vorstellen* (ein Bild im Kopf haben) hat den Dativ: *dir*."
   - id: gap-5
     type: gap-fill
@@ -186,8 +225,8 @@ questions:
     options: [mir, mich, mein]
     answer: mich
     explanation:
-      en: "Here *sich vorstellen* means introduce yourself, with no other object: *mich*."
-      fa: "این‌جا *sich vorstellen* یعنی «خود را معرفی کردن» و مفعول دیگری ندارد: *mich*."
+      en: 'Here *sich vorstellen* means "introduce yourself", and there is no other [[objekt]]: *mich*.'
+      fa: "این‌جا *sich vorstellen* یعنی «خود را معرفی کردن» و مفعول دیگری ندارد، پس *mich*."
       de: "Hier heißt *sich vorstellen*: seinen Namen sagen. Es gibt kein anderes Objekt: *mich*."
   - id: choice-1
     type: multiple-choice
@@ -198,8 +237,8 @@ questions:
       - Ich putze mir die Zähne.
     answer: Ich putze mir die Zähne.
     explanation:
-      en: "*Die Zähne* is the *Akkusativ* object, so *mir*, and it comes before the noun."
-      fa: "*die Zähne* مفعول در حالت *Akkusativ* است، پس *mir* می‌آید و پیش از اسم قرار می‌گیرد."
+      en: "*Die Zähne* is the [[objekt]] in the [[akkusativ]], so the pronoun is *mir*, and it comes before *die Zähne*."
+      fa: "*die Zähne* مفعول در [[akkusativ]] است، پس ضمیر *mir* است و پیش از *die Zähne* می‌آید."
       de: "*Die Zähne* ist das Objekt im Akkusativ. Darum *mir*, und es steht vor dem Nomen."
   - id: choice-2
     type: multiple-choice
@@ -210,8 +249,8 @@ questions:
       - Ich kann das sehr gut machen.
     answer: Ich habe ein Bild davon im Kopf, das ist gut möglich.
     explanation:
-      en: "*Sich etwas vorstellen* with the *Dativ* means to imagine."
-      fa: "*sich etwas vorstellen* با حالت *Dativ* یعنی «تصور کردن»."
+      en: "*Sich etwas vorstellen*, with the pronoun in the [[dativ]], means to imagine."
+      fa: "*sich etwas vorstellen* با ضمیر در [[dativ]] یعنی «تصور کردن»."
       de: "*Sich etwas vorstellen* mit Dativ heißt: ein Bild im Kopf haben."
   - id: choice-3
     type: multiple-choice
@@ -219,96 +258,96 @@ questions:
     options: [mich, mir, mein]
     answer: mir
     explanation:
-      en: "*Sich etwas vornehmen* always takes the *Dativ* pronoun: *mir*."
-      fa: "*sich etwas vornehmen* همیشه ضمیر انعکاسی در حالت *Dativ* می‌گیرد: *mir*."
+      en: "*Sich etwas vornehmen* always takes the pronoun in the [[dativ]]: *mir*."
+      fa: "*sich etwas vornehmen* همیشه [[reflexivpronomen]] را در [[dativ]] می‌گیرد: *mir*."
       de: "*Sich etwas vornehmen* hat immer das Pronomen im Dativ: *mir*."
   - id: true-1
     type: true-false
     prompt: Du musst dir die Adresse gut merken.
     answer: true
     explanation:
-      en: "*Sich etwas merken* takes the *Dativ*: *dir*. The sentence is correct."
-      fa: "*sich etwas merken* با حالت *Dativ* می‌آید: *dir*. جمله درست است."
+      en: "*Sich etwas merken* takes the pronoun in the [[dativ]]: *dir*. The sentence is correct."
+      fa: "*sich etwas merken* ضمیر را در [[dativ]] می‌گیرد: *dir*. جمله درست است."
       de: "*Sich etwas merken* hat den Dativ: *dir*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Ich habe mich ein neues Fahrrad gekauft.
     answer: false
     explanation:
-      en: "*Ein neues Fahrrad* is the *Akkusativ* object, so the *Dativ*: *Ich habe mir ein neues Fahrrad gekauft.*"
-      fa: "*ein neues Fahrrad* مفعول در حالت *Akkusativ* است، پس ضمیر در حالت *Dativ* می‌آید: *Ich habe mir ein neues Fahrrad gekauft.*"
+      en: "*Ein neues Fahrrad* is the [[objekt]] in the [[akkusativ]], so the pronoun is in the [[dativ]]: *Ich habe mir ein neues Fahrrad gekauft.*"
+      fa: "*ein neues Fahrrad* مفعول در [[akkusativ]] است، پس ضمیر در [[dativ]] می‌آید: *Ich habe mir ein neues Fahrrad gekauft.*"
       de: "*Ein neues Fahrrad* ist das Objekt im Akkusativ. Darum Dativ: *Ich habe mir ein neues Fahrrad gekauft.*"
   - id: true-3
     type: true-false
     prompt: Stell dich vor, ich habe im Lotto gewonnen!
     answer: false
     explanation:
-      en: "To imagine is *sich etwas vorstellen*, with the *Dativ*: *Stell dir vor*."
-      fa: "«تصور کردن» *sich etwas vorstellen* است و با حالت *Dativ* می‌آید: *Stell dir vor*."
+      en: "To imagine is *sich etwas vorstellen*, with the pronoun in the [[dativ]]: *Stell dir vor*."
+      fa: "«تصور کردن» *sich etwas vorstellen* است و ضمیر آن در [[dativ]] است: *Stell dir vor*."
       de: "*Sich etwas vorstellen* (ein Bild im Kopf haben) hat den Dativ: *Stell dir vor*."
   - id: true-4
     type: true-false
     prompt: Wir sehen uns heute Abend einen Film an.
     answer: true
     explanation:
-      en: "With *wir* the pronoun is *uns* in both cases. The sentence is correct."
-      fa: "با *wir* ضمیر در هر دو حالت *uns* است. جمله درست است."
+      en: "With *wir* the pronoun is *uns* in both the [[akkusativ]] and the [[dativ]]. The sentence is correct."
+      fa: "با *wir*، ضمیر هم در [[akkusativ]] و هم در [[dativ]] همان *uns* است. جمله درست است."
       de: "Bei *wir* heißt das Pronomen in beiden Fällen *uns*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich kaufe ___ (sich) eine neue Jacke.
     answers: [mir]
     explanation:
-      en: "*Eine neue Jacke* is the *Akkusativ* object, so the pronoun for *ich* is *mir*."
-      fa: "*eine neue Jacke* مفعول در حالت *Akkusativ* است، پس ضمیر برای *ich* می‌شود *mir*."
+      en: "*Eine neue Jacke* is the [[objekt]] in the [[akkusativ]], so with *ich* the pronoun is *mir*."
+      fa: "*eine neue Jacke* مفعول در [[akkusativ]] است، پس با *ich* ضمیر می‌شود *mir*."
       de: "*Eine neue Jacke* ist das Objekt im Akkusativ. Darum heißt das Pronomen bei *ich* *mir*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Du sollst ___ (sich) vor dem Essen die Hände waschen.
     answers: [dir]
     explanation:
-      en: "*Die Hände* is the *Akkusativ* object, so the pronoun for *du* is *dir*."
-      fa: "*die Hände* مفعول در حالت *Akkusativ* است، پس ضمیر برای *du* می‌شود *dir*."
+      en: "*Die Hände* is the [[objekt]] in the [[akkusativ]], so with *du* the pronoun is *dir*."
+      fa: "*die Hände* مفعول در [[akkusativ]] است، پس با *du* ضمیر می‌شود *dir*."
       de: "*Die Hände* ist das Objekt im Akkusativ. Darum heißt das Pronomen bei *du* *dir*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Beim Fußball habe ich ___ (sich) den Arm gebrochen.
     answers: [mir]
     explanation:
-      en: "*Den Arm* is the *Akkusativ* object, so the pronoun for *ich* is *mir*."
-      fa: "*den Arm* مفعول در حالت *Akkusativ* است، پس ضمیر برای *ich* می‌شود *mir*."
+      en: "*Den Arm* is the [[objekt]] in the [[akkusativ]], so with *ich* the pronoun is *mir*."
+      fa: "*den Arm* مفعول در [[akkusativ]] است، پس با *ich* ضمیر می‌شود *mir*."
       de: "*Den Arm* ist das Objekt im Akkusativ. Darum heißt das Pronomen bei *ich* *mir*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Merk ___ (sich) bitte die Nummer!
     answers: [dir]
     explanation:
-      en: "*Sich etwas merken* takes the *Dativ*; the imperative speaks to *du*: *dir*."
-      fa: "*sich etwas merken* با حالت *Dativ* می‌آید و فعل امر خطاب به *du* است: *dir*."
+      en: "*Sich etwas merken* takes the pronoun in the [[dativ]]. This is an [[imperativ]] to *du*, so *dir*."
+      fa: "*sich etwas merken* ضمیر را در [[dativ]] می‌گیرد. این جمله یک [[imperativ]] برای *du* است، پس *dir*."
       de: "*Sich etwas merken* hat den Dativ. Der Imperativ spricht zu *du*: *dir*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Ich freue ___ (sich) schon auf das Wochenende.
     answers: [mich]
     explanation:
-      en: "*Sich freuen auf* has no *Akkusativ* object besides the pronoun, so *mich*."
-      fa: "*sich freuen auf* جز ضمیر مفعولی در حالت *Akkusativ* ندارد، پس *mich* می‌آید."
+      en: "*Sich freuen auf* has no [[objekt]] in the [[akkusativ]] other than the pronoun, so *mich*."
+      fa: "*sich freuen auf* به‌جز خود ضمیر هیچ مفعولی در [[akkusativ]] ندارد، پس *mich*."
       de: "*Sich freuen auf* hat kein anderes Objekt im Akkusativ. Darum *mich*."
   - id: error-1
     type: find-error
     prompt: Ich habe mich gestern die Haare geschnitten.
     answer: mich
     explanation:
-      en: "*Die Haare* is the *Akkusativ* object, so the *Dativ*: *mir*."
-      fa: "*die Haare* مفعول در حالت *Akkusativ* است، پس ضمیر در حالت *Dativ* می‌آید: *mir*."
+      en: "*Die Haare* is the [[objekt]] in the [[akkusativ]], so the pronoun is in the [[dativ]]: *mir*."
+      fa: "*die Haare* مفعول در [[akkusativ]] است، پس ضمیر در [[dativ]] می‌آید: *mir*."
       de: "*Die Haare* ist das Objekt im Akkusativ. Darum Dativ: *mir*."
   - id: error-2
     type: find-error
     prompt: Kannst du dich meinen Namen merken?
     answer: dich
     explanation:
-      en: "*Sich etwas merken* takes the *Dativ*: *dir*."
-      fa: "*sich etwas merken* با حالت *Dativ* می‌آید: *dir*."
+      en: "*Sich etwas merken* takes the pronoun in the [[dativ]]: *dir*."
+      fa: "*sich etwas merken* ضمیر را در [[dativ]] می‌گیرد: *dir*."
       de: "*Sich etwas merken* hat den Dativ: *dir*."
   - id: order-1
     type: word-order
@@ -316,8 +355,8 @@ questions:
       - [was, wünschst, du, dir]
     end: "?"
     explanation:
-      en: "The question word comes first, then the verb, the subject *du* and the pronoun *dir*."
-      fa: "واژهٔ پرسشی در آغاز می‌آید، سپس فعل، فاعل *du* و ضمیر *dir*."
+      en: "The [[fragewort]] *was* comes first, then the verb *wünschst*. Then come the [[subjekt]] *du* and the pronoun *dir*."
+      fa: "اول [[fragewort]]، یعنی *was*، و بعد فعل می‌آید. بعد فاعل، یعنی *du*، و ضمیر *dir* می‌آیند."
       de: "Das Fragewort steht am Anfang, dann das Verb, das Subjekt *du* und das Pronomen *dir*."
   - id: order-2
     type: word-order
@@ -325,8 +364,8 @@ questions:
       - [wann, hast, du, dir, das Auto, gekauft]
     end: "?"
     explanation:
-      en: "The pronoun *dir* comes right after *du* and before the noun object *das Auto*; *gekauft* goes last."
-      fa: "ضمیر *dir* درست پس از *du* و پیش از مفعول *das Auto* می‌آید و *gekauft* در پایان جمله است."
+      en: "The pronoun *dir* comes right after *du* and before the noun [[objekt]] *das Auto*. *Gekauft*, the [[partizip-2]], goes last."
+      fa: "ضمیر *dir* بلافاصله بعد از *du* و پیش از مفعول *das Auto* می‌آید. [[partizip-2]]، یعنی *gekauft*، آخر جمله است."
       de: "Das Pronomen *dir* steht direkt nach *du* und vor dem Nomen *das Auto*. *Gekauft* steht am Ende."
   - id: match-1
     type: matching
@@ -336,8 +375,8 @@ questions:
       - [Ich merke ___ die Nummer., mir]
       - [Du merkst ___ den Namen., dir]
     explanation:
-      en: "*Sich beeilen* has no other object (*mich*, *dich*); *sich etwas merken* has one, so the *Dativ* (*mir*, *dir*)."
-      fa: "*sich beeilen* مفعول دیگری ندارد (*mich*، *dich*)؛ *sich etwas merken* مفعول دارد، پس حالت *Dativ* می‌آید (*mir*، *dir*)."
+      en: "*Sich beeilen* has no other [[objekt]] (*mich*, *dich*). *Sich etwas merken* has one, so the pronoun is in the [[dativ]] (*mir*, *dir*)."
+      fa: "*sich beeilen* مفعول دیگری ندارد (*mich*، *dich*). *sich etwas merken* یک مفعول دارد، پس ضمیر در [[dativ]] است (*mir*، *dir*)."
       de: "*Sich beeilen* hat kein anderes Objekt (*mich*, *dich*). *Sich etwas merken* hat eins, darum Dativ (*mir*, *dir*)."
 
 review:

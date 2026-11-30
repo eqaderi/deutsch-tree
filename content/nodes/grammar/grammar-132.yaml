@@ -10,33 +10,34 @@ recogniseOnly: false
 prerequisites: [grammar-126]
 title:
   en: "Route prepositions"
-  fa: "حرف‌های اضافهٔ مسیر (*durch*، *um*، *entlang* …)"
+  fa: "*Präposition*‌های مسیر: *durch*، *um*، *entlang* …"
   de: "Präpositionen für den Weg (*durch*, *um*, *entlang* …)"
 
 explanations:
   en:
-    rule: >
-      These prepositions describe a way, as when you give directions. *Durch*
-      (through), *um* (around) and *gegen* (against, into) take the
-      *Akkusativ*: *durch den Park*, *um die Ecke*, *gegen einen Baum*. For a
-      whole circle *herum* is often added at the end: *um den See herum*.
-      *Entlang* (along) usually stands after the noun, with the *Akkusativ*:
-      *die Straße entlang*. *An … vorbei* (past) and *bis zu* (up to, as far
-      as) take the *Dativ*: *am Rathaus vorbei*, *bis zur Ampel*. *Gegenüber*
-      (opposite) says where something is, also with the *Dativ*: *gegenüber
-      dem Bahnhof*; after a pronoun it comes last: *mir gegenüber*.
+    rule: |
+      When you give directions in English, you say "through the park", "around the corner" or "as far as the lights". German has a [[praeposition|preposition]] for each: *durch den Park*, *um die Ecke*, *bis zur Ampel*. What is new is the [[kasus|case]] after it: some take the [[akkusativ]], others the [[dativ]].
+    points:
+      - |
+        With the [[akkusativ]]: *durch* (through), *um* (around) and *gegen* (against, into): *durch den Park*, *um die Ecke*, *gegen einen Baum*. For a whole circle, *herum* is often added after the noun: *um den See herum*.
+      - |
+        *Entlang* (along) usually comes after the noun, with the [[akkusativ]]: *die Straße entlang*. English says "along the street", with the word first.
+      - |
+        With the [[dativ]]: *an … vorbei* (past) and *bis zu* (as far as): *am Rathaus vorbei*, *bis zur Ampel*. In *an … vorbei* the noun goes between the two parts.
+      - |
+        *Gegenüber* (opposite) says where something is, also with the [[dativ]]: *gegenüber dem Bahnhof*. After a pronoun it comes last: *mir gegenüber*.
   fa:
-    rule: >
-      این حرف‌های اضافه مسیر را نشان می‌دهند، مثلاً وقتی نشانی می‌دهیم.
-      *durch* (از میان)، *um* (دور) و *gegen* (به، برخورد با) با حالت
-      *Akkusativ* (حالت مفعولی) می‌آیند: *durch den Park*، *um die Ecke* و
-      *gegen einen Baum*. برای یک دور کامل اغلب *herum* هم در پایان می‌آید:
-      *um den See herum*. *entlang* (در امتداد) معمولاً پس از اسم و با حالت
-      *Akkusativ* می‌آید: *die Straße entlang*. *an … vorbei* (از کنار چیزی
-      گذشتن) و *bis zu* (تا) با حالت *Dativ* (حالت مفعول باواسطه) می‌آیند: *am
-      Rathaus vorbei* و *bis zur Ampel*. *gegenüber* (روبه‌روی) جای چیزی را
-      نشان می‌دهد و آن هم با حالت *Dativ* می‌آید: *gegenüber dem Bahnhof*؛ با
-      ضمیر، *gegenüber* پس از ضمیر می‌آید: *mir gegenüber*.
+    rule: |
+      وقتی نشانی می‌دهیم، در فارسی می‌گوییم «از وسط پارک بروید» یا «تا چراغ راهنمایی بروید». در زبان آلمانی هم برای هر کدام یک [[praeposition]] هست: *durch den Park*، *bis zur Ampel*. آنچه تازه است [[kasus]] بعد از آن است: بعضی با [[akkusativ]] می‌آیند و بعضی با [[dativ]].
+    points:
+      - |
+        با [[akkusativ]]: *durch* (از وسط)، *um* (دور) و *gegen* (به، وقتی چیزی به چیز دیگری می‌خورد): *durch den Park*، *um die Ecke*، *gegen einen Baum*. برای یک دور کامل، اغلب *herum* هم بعد از اسم می‌آید: *um den See herum* (دور دریاچه).
+      - |
+        *entlang* (در طول) معمولاً بعد از اسم می‌آید و اسم در [[akkusativ]] است: *die Straße entlang* (در طول خیابان). در فارسی «در طول» پیش از اسم می‌آید، ولی *entlang* بعد از آن.
+      - |
+        با [[dativ]]: *an … vorbei* (از کنار … رد شدن) و *bis zu* (تا): *am Rathaus vorbei*، *bis zur Ampel*. *an … vorbei* مثل «از کنار … رد شدن» دو تکه است و اسم وسط آن می‌آید.
+      - |
+        *gegenüber* (روبه‌روی) می‌گوید چیزی کجاست و آن هم با [[dativ]] می‌آید: *gegenüber dem Bahnhof*. با یک ضمیر، *gegenüber* بعد از ضمیر می‌آید: *mir gegenüber* (روبه‌روی من).
   de:
     rule: >
       Diese Präpositionen beschreiben einen Weg, zum Beispiel bei einer
@@ -57,10 +58,10 @@ diagrams:
         house. *Bis zu*: up to a line, and no further. *Gegen*: into a wall.
         *Gegenüber*: two houses on opposite sides of the street.
       fa: >
-        برای هر حرف اضافه یک تصویر. *durch*: از میان پارک. *um … herum*: دور
-        آن. *entlang*: در امتداد رودخانه. *an … vorbei*: از کنار یک خانه. *bis
-        zu*: تا یک خط و نه دورتر. *gegen*: برخورد با دیوار. *gegenüber*: دو خانه
-        در دو سوی خیابان، روبه‌روی هم.
+        برای هر حرف اضافه یک تصویر. *durch*: از وسط پارک. *um … herum*: دور
+        آن. *entlang*: در طول رودخانه. *an … vorbei*: از کنار یک خانه. *bis
+        zu*: تا یک خط، نه جلوتر. *gegen*: خوردن به دیوار. *gegenüber*: دو خانه
+        در دو طرف خیابان، روبه‌روی هم.
       de: >
         Ein Bild für jede Präposition. *Durch*: durch den Park. *Um … herum*:
         rund um etwas. *Entlang*: am Fluss entlang. *An … vorbei*: an einem
@@ -109,12 +110,12 @@ diagrams:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
     - en: "*Akkusativ*: *durch*, *um*, *gegen*, *entlang*"
-      fa: "حالت *Akkusativ*: *durch*، *um*، *gegen*، *entlang*"
+      fa: "*Akkusativ*: *durch*، *um*، *gegen*، *entlang*"
       de: "Akkusativ: *durch*, *um*, *gegen*, *entlang*"
     - en: "*Dativ*: *an … vorbei*, *bis zu*, *gegenüber*"
-      fa: "حالت *Dativ*: *an … vorbei*، *bis zu*، *gegenüber*"
+      fa: "*Dativ*: *an … vorbei*، *bis zu*، *gegenüber*"
       de: "Dativ: *an … vorbei*, *bis zu*, *gegenüber*"
   rows:
     - [der Park, durch den Park, am Park vorbei]
@@ -160,32 +161,32 @@ mistakes:
   - wrong: Gehen Sie durch dem Park.
     right: Gehen Sie durch den Park.
     why:
-      en: "*Durch* always takes the *Akkusativ*: *der Park* becomes *den Park*."
-      fa: "*durch* همیشه با حالت *Akkusativ* می‌آید: *der Park* می‌شود *den Park*."
+      en: "*Durch* always takes the [[akkusativ]]: *der Park* becomes *den Park*."
+      fa: "*durch* همیشه با [[akkusativ]] می‌آید: *der Park* می‌شود *den Park*."
       de: "Nach *durch* steht immer der Akkusativ: *der Park* wird zu *den Park*."
   - wrong: Fahren Sie bis die Ampel.
     right: Fahren Sie bis zur Ampel.
     why:
-      en: "Before a place with an article, *bis* needs *zu*, with the *Dativ*: *bis zur Ampel*."
-      fa: "پیش از مکانی که حرف تعریف دارد، *bis* به *zu* و حالت *Dativ* نیاز دارد: *bis zur Ampel*."
+      en: "Before a place with an [[artikel|article]], *bis* needs *zu*, which takes the [[dativ]]: *bis zur Ampel*."
+      fa: "پیش از جایی که [[artikel]] دارد، بعد از *bis* یک *zu* هم لازم است و بعد از آن [[dativ]] می‌آید: *bis zur Ampel*."
       de: "Vor einem Ort mit Artikel braucht *bis* noch *zu*, mit Dativ: *bis zur Ampel*."
   - wrong: Gehen Sie entlang die Straße.
     right: Gehen Sie die Straße entlang.
     why:
-      en: "With the *Akkusativ*, *entlang* comes after the noun: *die Straße entlang*."
-      fa: "با حالت *Akkusativ*، *entlang* پس از اسم می‌آید: *die Straße entlang*."
+      en: "With the [[akkusativ]], *entlang* comes after the noun: *die Straße entlang*."
+      fa: "با [[akkusativ]]، *entlang* بعد از اسم می‌آید: *die Straße entlang*."
       de: "Mit Akkusativ steht *entlang* nach dem Nomen: *die Straße entlang*."
   - wrong: Die Bank ist gegenüber die Post.
     right: Die Bank ist gegenüber der Post.
     why:
-      en: "*Gegenüber* takes the *Dativ*: *die Post* becomes *der Post*."
-      fa: "*gegenüber* با حالت *Dativ* می‌آید: *die Post* می‌شود *der Post*."
+      en: "*Gegenüber* takes the [[dativ]]: *die Post* becomes *der Post*."
+      fa: "*gegenüber* با [[dativ]] می‌آید: *die Post* می‌شود *der Post*."
       de: "Nach *gegenüber* steht der Dativ: *die Post* wird zu *der Post*."
   - wrong: Gehen Sie an den Bahnhof vorbei.
     right: Gehen Sie am Bahnhof vorbei.
     why:
-      en: "*An … vorbei* takes the *Dativ*: *an dem Bahnhof*, shortened to *am Bahnhof*."
-      fa: "*an … vorbei* با حالت *Dativ* می‌آید: *an dem Bahnhof* که کوتاه می‌شود: *am Bahnhof*."
+      en: "*An … vorbei* takes the [[dativ]]: *an dem Bahnhof*, shortened to *am Bahnhof*."
+      fa: "*an … vorbei* با [[dativ]] می‌آید: *an dem Bahnhof*، که کوتاه می‌شود *am Bahnhof*."
       de: "Bei *an … vorbei* steht der Dativ: *an dem Bahnhof*, kurz *am Bahnhof*."
 
 questions:
@@ -195,8 +196,8 @@ questions:
     options: [durch den, durch dem, durch der]
     answer: durch den
     explanation:
-      en: "*Durch* takes the *Akkusativ*: *der Park* becomes *den Park*."
-      fa: "*durch* با حالت *Akkusativ* می‌آید: *der Park* می‌شود *den Park*."
+      en: "*Durch* takes the [[akkusativ]]: *der Park* becomes *den Park*."
+      fa: "*durch* با [[akkusativ]] می‌آید: *der Park* می‌شود *den Park*."
       de: "Nach *durch* steht der Akkusativ: *der Park* wird zu *den Park*."
   - id: gap-2
     type: gap-fill
@@ -204,8 +205,8 @@ questions:
     options: [zur, zum, die]
     answer: zur
     explanation:
-      en: "*Bis zu* takes the *Dativ*: *die Ampel*, *zu der*, shortened to *zur*."
-      fa: "*bis zu* با حالت *Dativ* می‌آید: *die Ampel*، *zu der* که کوتاه می‌شود: *zur*."
+      en: "*Bis zu* takes the [[dativ]]: *die Ampel*, so *zu der*, shortened to *zur*."
+      fa: "*bis zu* با [[dativ]] می‌آید: *die Ampel*، پس *zu der*، که کوتاه می‌شود *zur*."
       de: "*Bis zu* hat den Dativ: *die Ampel*, *zu der*, kurz *zur*."
   - id: gap-3
     type: gap-fill
@@ -213,8 +214,8 @@ questions:
     options: [dem, den, der]
     answer: dem
     explanation:
-      en: "*Gegenüber* takes the *Dativ*: *der Bahnhof* becomes *dem Bahnhof*."
-      fa: "*gegenüber* با حالت *Dativ* می‌آید: *der Bahnhof* می‌شود *dem Bahnhof*."
+      en: "*Gegenüber* takes the [[dativ]]: *der Bahnhof* becomes *dem Bahnhof*."
+      fa: "*gegenüber* با [[dativ]] می‌آید: *der Bahnhof* می‌شود *dem Bahnhof*."
       de: "Nach *gegenüber* steht der Dativ: *der Bahnhof* wird zu *dem Bahnhof*."
   - id: gap-4
     type: gap-fill
@@ -223,7 +224,7 @@ questions:
     answer: entlang
     explanation:
       en: "*Entlang* comes after the noun: *die Straße entlang*, along the street."
-      fa: "*entlang* پس از اسم می‌آید: *die Straße entlang*، یعنی در امتداد خیابان."
+      fa: "*entlang* بعد از اسم می‌آید: *die Straße entlang*، یعنی در طول خیابان."
       de: "*Entlang* steht nach dem Nomen: *die Straße entlang*."
   - id: gap-5
     type: gap-fill
@@ -231,8 +232,8 @@ questions:
     options: [vorbei, herum, durch]
     answer: vorbei
     explanation:
-      en: "*Am Rathaus* with *vorbei*: the bus goes past the town hall."
-      fa: "*am Rathaus* با *vorbei*: اتوبوس از کنار شهرداری می‌گذرد."
+      en: "*Am Rathaus* goes with *vorbei*: the bus goes past the town hall."
+      fa: "*am Rathaus* با *vorbei* می‌آید: اتوبوس از کنار شهرداری رد می‌شود."
       de: "*Am Rathaus* mit *vorbei*: Der Bus fährt am Rathaus vorbei."
   - id: gap-6
     type: gap-fill
@@ -240,8 +241,8 @@ questions:
     options: [den, dem, der]
     answer: den
     explanation:
-      en: "*Um* takes the *Akkusativ*: *der See* becomes *den See*."
-      fa: "*um* با حالت *Akkusativ* می‌آید: *der See* می‌شود *den See*."
+      en: "*Um* takes the [[akkusativ]]: *der See* becomes *den See*."
+      fa: "*um* با [[akkusativ]] می‌آید: *der See* می‌شود *den See*."
       de: "Nach *um* steht der Akkusativ: *der See* wird zu *den See*."
   - id: choice-1
     type: multiple-choice
@@ -250,7 +251,7 @@ questions:
     answer: gegen
     explanation:
       en: "Hitting something is *gegen*: *gegen einen Baum*."
-      fa: "برای برخورد با چیزی *gegen* می‌آید: *gegen einen Baum*."
+      fa: "برای خوردن به چیزی *gegen* می‌آید: *gegen einen Baum*."
       de: "Wenn man etwas trifft, sagt man *gegen*: *gegen einen Baum*."
   - id: choice-2
     type: multiple-choice
@@ -258,8 +259,8 @@ questions:
     options: [Gegenüber, Durch, Um]
     answer: Gegenüber
     explanation:
-      en: "*Wo?* asks for a place, and *gegenüber* takes the *Dativ*: *gegenüber dem Kino*. *Durch* and *um* take the *Akkusativ*."
-      fa: "*Wo?* جای چیزی را می‌پرسد و *gegenüber* با حالت *Dativ* می‌آید: *gegenüber dem Kino*. *durch* و *um* با حالت *Akkusativ* می‌آیند."
+      en: "*Wo?* asks for a place, and *gegenüber* takes the [[dativ]]: *gegenüber dem Kino*. *Durch* and *um* take the [[akkusativ]]."
+      fa: "*Wo?* جای چیزی را می‌پرسد و *gegenüber* با [[dativ]] می‌آید: *gegenüber dem Kino*. *durch* و *um* با [[akkusativ]] می‌آیند."
       de: "*Wo?* fragt nach einem Ort. *Gegenüber* hat den Dativ: *gegenüber dem Kino*. *Durch* und *um* haben den Akkusativ."
   - id: choice-3
     type: multiple-choice
@@ -267,96 +268,96 @@ questions:
     options: [um die, um der, durch die]
     answer: um die
     explanation:
-      en: "Around the corner is *um die Ecke*: *um* takes the *Akkusativ*, and *die* stays *die*."
-      fa: "«از سر نبش پیچیدن» می‌شود *um die Ecke*: *um* با حالت *Akkusativ* می‌آید و *die* همان می‌ماند."
+      en: "Around the corner is *um die Ecke*: *um* takes the [[akkusativ]], and *die* stays *die*."
+      fa: "«از سر نبش پیچیدن» می‌شود *um die Ecke*: *um* با [[akkusativ]] می‌آید و *die* عوض نمی‌شود."
       de: "Es heißt *um die Ecke*: Nach *um* steht der Akkusativ, *die* bleibt *die*."
   - id: true-1
     type: true-false
     prompt: Wir gehen durch den Wald nach Hause.
     answer: true
     explanation:
-      en: "*Durch* with the *Akkusativ*: *durch den Wald*. The sentence is correct."
-      fa: "*durch* با حالت *Akkusativ*: *durch den Wald*. جمله درست است."
+      en: "*Durch* with the [[akkusativ]]: *durch den Wald*. The sentence is correct."
+      fa: "*durch* با [[akkusativ]] آمده است: *durch den Wald*. جمله درست است."
       de: "*Durch* mit Akkusativ: *durch den Wald*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Fahren Sie bis zum Bahnhof.
     answer: true
     explanation:
-      en: "*Bis zu* with the *Dativ*: *zu dem Bahnhof*, shortened to *zum*. The sentence is correct."
-      fa: "*bis zu* با حالت *Dativ*: *zu dem Bahnhof* که کوتاه می‌شود: *zum*. جمله درست است."
+      en: "*Bis zu* with the [[dativ]]: *zu dem Bahnhof*, shortened to *zum*. The sentence is correct."
+      fa: "*bis zu* با [[dativ]] آمده است: *zu dem Bahnhof*، که کوتاه می‌شود *zum*. جمله درست است."
       de: "*Bis zu* mit Dativ: *zu dem Bahnhof*, kurz *zum*. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Gehen Sie entlang den Fluss.
     answer: false
     explanation:
-      en: "With the *Akkusativ*, *entlang* comes after the noun: *den Fluss entlang*."
-      fa: "با حالت *Akkusativ*، *entlang* پس از اسم می‌آید: *den Fluss entlang*."
+      en: "With the [[akkusativ]], *entlang* comes after the noun: *den Fluss entlang*."
+      fa: "با [[akkusativ]]، *entlang* بعد از اسم می‌آید: *den Fluss entlang*."
       de: "Mit Akkusativ steht *entlang* nach dem Nomen: *den Fluss entlang*."
   - id: true-4
     type: true-false
     prompt: Die Bank ist gegenüber der Post.
     answer: true
     explanation:
-      en: "*Gegenüber* with the *Dativ*: *die Post* becomes *der Post*. The sentence is correct."
-      fa: "*gegenüber* با حالت *Dativ*: *die Post* می‌شود *der Post*. جمله درست است."
+      en: "*Gegenüber* with the [[dativ]]: *die Post* becomes *der Post*. The sentence is correct."
+      fa: "*gegenüber* با [[dativ]] آمده است: *die Post* می‌شود *der Post*. جمله درست است."
       de: "*Gegenüber* mit Dativ: *die Post* wird zu *der Post*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Gehen Sie ___ (durch / der Eingang) und dann links.
     answers: [durch den Eingang, durch den]
     explanation:
-      en: "*Durch* takes the *Akkusativ*: *der Eingang* becomes *den Eingang*."
-      fa: "*durch* با حالت *Akkusativ* می‌آید: *der Eingang* می‌شود *den Eingang*."
+      en: "*Durch* takes the [[akkusativ]]: *der Eingang* becomes *den Eingang*."
+      fa: "*durch* با [[akkusativ]] می‌آید: *der Eingang* می‌شود *den Eingang*."
       de: "Nach *durch* steht der Akkusativ: *der Eingang* wird zu *den Eingang*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Fahren Sie ___ (bis zu / die Kreuzung).
     answers: [bis zur Kreuzung, bis zu der Kreuzung, bis zur, bis zu der]
     explanation:
-      en: "*Bis zu* takes the *Dativ*: *zu der Kreuzung*, almost always said as *zur Kreuzung*."
-      fa: "*bis zu* با حالت *Dativ* می‌آید: *zu der Kreuzung* که تقریباً همیشه کوتاه می‌شود: *zur Kreuzung*."
+      en: "*Bis zu* takes the [[dativ]]: *zu der Kreuzung*, almost always said as *zur Kreuzung*."
+      fa: "*bis zu* با [[dativ]] می‌آید: *zu der Kreuzung*، که تقریباً همیشه کوتاه می‌شود *zur Kreuzung*."
       de: "*Bis zu* hat den Dativ: *zu der Kreuzung*, fast immer kurz *zur Kreuzung*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Gehen Sie ___ (an / das Rathaus) vorbei.
     answers: [am Rathaus, an dem Rathaus, am, an dem]
     explanation:
-      en: "*An … vorbei* takes the *Dativ*: *an dem Rathaus*, almost always said as *am Rathaus*."
-      fa: "*an … vorbei* با حالت *Dativ* می‌آید: *an dem Rathaus* که تقریباً همیشه کوتاه می‌شود: *am Rathaus*."
+      en: "*An … vorbei* takes the [[dativ]]: *an dem Rathaus*, almost always said as *am Rathaus*."
+      fa: "*an … vorbei* با [[dativ]] می‌آید: *an dem Rathaus*، که تقریباً همیشه کوتاه می‌شود *am Rathaus*."
       de: "Bei *an … vorbei* steht der Dativ: *an dem Rathaus*, fast immer kurz *am Rathaus*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Die Haltestelle ist ___ (gegenüber / die Schule).
     answers: [gegenüber der Schule, der Schule gegenüber, gegenüber von der Schule, gegenüber der]
     explanation:
-      en: "*Gegenüber* takes the *Dativ*: *die Schule* becomes *der Schule*."
-      fa: "*gegenüber* با حالت *Dativ* می‌آید: *die Schule* می‌شود *der Schule*."
+      en: "*Gegenüber* takes the [[dativ]]: *die Schule* becomes *der Schule*."
+      fa: "*gegenüber* با [[dativ]] می‌آید: *die Schule* می‌شود *der Schule*."
       de: "Nach *gegenüber* steht der Dativ: *die Schule* wird zu *der Schule*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Wir fahren mit dem Rad ___ (der Fluss / entlang).
     answers: [den Fluss entlang, am Fluss entlang, an dem Fluss entlang, entlang dem Fluss, entlang des Flusses]
     explanation:
-      en: "*Entlang* after the noun takes the *Akkusativ*: *den Fluss entlang*."
-      fa: "*entlang* پس از اسم با حالت *Akkusativ* می‌آید: *den Fluss entlang*."
+      en: "*Entlang* after the noun takes the [[akkusativ]]: *den Fluss entlang*."
+      fa: "*entlang* بعد از اسم با [[akkusativ]] می‌آید: *den Fluss entlang*."
       de: "*Entlang* nach dem Nomen hat den Akkusativ: *den Fluss entlang*."
   - id: error-1
     type: find-error
     prompt: Gehen Sie durch dem Park bis zur Kirche.
     answer: dem
     explanation:
-      en: "*Durch* always takes the *Akkusativ*: *durch den Park*."
-      fa: "*durch* همیشه با حالت *Akkusativ* می‌آید: *durch den Park*."
+      en: "*Durch* always takes the [[akkusativ]]: *durch den Park*."
+      fa: "*durch* همیشه با [[akkusativ]] می‌آید: *durch den Park*."
       de: "Nach *durch* steht immer der Akkusativ: *durch den Park*."
   - id: error-2
     type: find-error
     prompt: Der Bus fährt an der Bahnhof vorbei.
     answer: der
     explanation:
-      en: "*Bahnhof* is a *der* noun, and *an … vorbei* takes the *Dativ*: *am Bahnhof vorbei*."
-      fa: "*Bahnhof* اسم مذکر (*der*) است و *an … vorbei* با حالت *Dativ* می‌آید: *am Bahnhof vorbei*."
+      en: "*Bahnhof* goes with *der*, and *an … vorbei* takes the [[dativ]]: *am Bahnhof vorbei*."
+      fa: "*Bahnhof* با *der* می‌آید و *an … vorbei* با [[dativ]] می‌آید: *am Bahnhof vorbei*."
       de: "*Bahnhof* hat den Artikel *der*, und *an … vorbei* hat den Dativ: *am Bahnhof vorbei*."
   - id: order-1
     type: word-order
@@ -364,8 +365,8 @@ questions:
       - [der Weg, führt, durch den Wald]
       - [durch den Wald, führt, der Weg]
     explanation:
-      en: "The verb comes second. The way can stand first or last."
-      fa: "فعل در جایگاه دوم می‌آید. مسیر می‌تواند در آغاز یا پایان جمله باشد."
+      en: "The verb stands in [[position-2]]. The way can come first or last."
+      fa: "فعل در [[position-2]] می‌آید. مسیر می‌تواند اول یا آخر جمله بیاید."
       de: "Das Verb steht an Position 2. Der Weg kann am Anfang oder am Ende stehen."
   - id: match-1
     type: matching
@@ -375,8 +376,8 @@ questions:
       - [an ___ Kino vorbei, dem]
       - [die Straße ___, entlang]
     explanation:
-      en: "*Durch* with the *Akkusativ*: *den Park*. *Bis zu* and *an … vorbei* with the *Dativ*: *zur Ampel*, *dem Kino*. *Entlang* after the noun."
-      fa: "*durch* با حالت *Akkusativ*: *den Park*. *bis zu* و *an … vorbei* با حالت *Dativ*: *zur Ampel* و *dem Kino*. *entlang* پس از اسم."
+      en: "*Durch* takes the [[akkusativ]]: *den Park*. *Bis zu* and *an … vorbei* take the [[dativ]]: *zur Ampel*, *dem Kino*. *Entlang* comes after the noun."
+      fa: "*durch* با [[akkusativ]] می‌آید: *den Park*. *bis zu* و *an … vorbei* با [[dativ]] می‌آیند: *zur Ampel* و *dem Kino*. *entlang* بعد از اسم می‌آید."
       de: "*Durch* mit Akkusativ: *den Park*. *Bis zu* und *an … vorbei* mit Dativ: *zur Ampel*, *dem Kino*. *Entlang* nach dem Nomen."
 
 review:

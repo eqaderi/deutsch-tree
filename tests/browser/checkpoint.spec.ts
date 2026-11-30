@@ -257,7 +257,7 @@ test('a checkpoint and its result fit the screen, in English and in Persian', as
   await expect(page.getByRole('main')).toContainText('۰ از ۱۵ درست')
   const toRevisit = page.getByRole('list', { name: 'موضوع‌هایی برای مرور' }).getByRole('listitem')
   await expect(toRevisit).toHaveCount(3)
-  await expect(toRevisit.first()).toContainText('۵ نادرست از ۵')
+  await expect(toRevisit.first()).toContainText('۵ غلط از ۵')
   expect(await sidewaysScroll()).toBe(0)
 
   // The result follows the language, like every other page.

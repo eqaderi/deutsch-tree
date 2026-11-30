@@ -9,25 +9,32 @@ recogniseOnly: false
 prerequisites: [grammar-139]
 title:
   en: "Yes/no question"
-  fa: "پرسش بله یا نه"
+  fa: "*Ja/Nein-Frage*: سؤال بله یا نه"
   de: "Ja/Nein-Frage"
 
 explanations:
   en:
-    rule: >
-      A question that is answered with *ja* or *nein* starts with the
-      conjugated verb. The verb stands in position 1, the subject comes right
-      after it, and then the rest: *Kommst du morgen?* There is no question
-      word, and no helper verb like English "do" or "are". The verb keeps the
-      same ending as in a statement. At the end the voice goes up.
+    rule: |
+      A [[ja-nein-frage]] starts with the [[konjugiertes-verb]]. The [[subjekt]] comes right after it, then the rest: *Kommst du morgen?* (Are you coming tomorrow?)
+    points:
+      - |
+        There is no question word, and no helper verb like English "do" or "are". The verb itself moves to the front: *Wohnen Sie in Köln?* (Do you live in Cologne?)
+      - |
+        The verb keeps the [[endung]] it has in an [[aussagesatz]]: *du kommst* becomes *Kommst du?*
+      - |
+        At the end of the question the voice goes up.
   fa:
-    rule: >
-      پرسشی که پاسخش *ja* (بله) یا *nein* (نه) است، با فعل صرف‌شده آغاز
-      می‌شود. فعل در جایگاه اول می‌آید، فاعل بلافاصله پس از آن و سپس بقیهٔ
-      جمله: *Kommst du morgen?* در فارسی چنین پرسشی را با لحن صدا یا با «آیا»
-      می‌سازیم؛ آلمانی برای آن واژهٔ جداگانه‌ای ندارد و فعل را به آغاز جمله
-      می‌برد. شناسهٔ فعل همان شناسهٔ جملهٔ خبری است. در پایان پرسش لحن صدا بالا
-      می‌رود.
+    rule: |
+      در فارسی سؤالی که جوابش بله یا نه است، همان جملهٔ معمولی است و فقط صدا در آخرش بالا می‌رود: «فردا می‌آیی؟» در زبان آلمانی، [[ja-nein-frage]] با فعل شروع می‌شود و [[subjekt]] درست بعد از آن می‌آید: *Kommst du morgen?*
+    points:
+      - |
+        زبان آلمانی برای این سؤال کلمهٔ جدایی ندارد. خود فعل به اول جمله می‌رود: *du kommst* (می‌آیی) می‌شود *Kommst du?* (می‌آیی؟)
+      - |
+        فعل همان شکلی را دارد که در [[aussagesatz]] دارد: *Sie sprechen* می‌شود *Sprechen Sie?*
+      - |
+        بعد از فاعل، بقیهٔ جمله می‌آید: *Hast du heute Zeit?* (امروز وقت داری؟)
+      - |
+        در زبان آلمانی هم صدا در آخر این سؤال بالا می‌رود، مثل فارسی.
   de:
     rule: >
       Auf eine Ja/Nein-Frage antwortet man mit *ja* oder *nein*. Die Frage
@@ -36,9 +43,18 @@ explanations:
       Fragewort. Das Verb hat die gleiche Endung wie im Aussagesatz. Am Ende
       geht die Stimme nach oben.
 
+patterns:
+  - slots:
+      - de: Kommst
+        role: verb
+      - de: du
+        role: subject
+      - de: morgen
+        role: other
+
 table:
   columns:
-    - { en: "Position 1: verb", fa: "جایگاه اول: فعل", de: "Position 1: Verb" }
+    - { en: "Position 1: verb", fa: "جای اول: فعل", de: "Position 1: Verb" }
     - { en: Subject, fa: فاعل, de: Subjekt }
     - { en: The rest, fa: بقیهٔ جمله, de: Rest }
   rows:
@@ -56,14 +72,14 @@ diagrams:
         *Du kommst morgen.* becomes *Kommst du morgen?*: the verb, shaded,
         moves to position 1 and the subject comes after it.
       fa: >
-        *Du kommst morgen.* به *Kommst du morgen?* تبدیل می‌شود: فعل، که رنگی
-        است، به جایگاه اول می‌رود و فاعل پس از آن می‌آید.
+        *Du kommst morgen.* می‌شود *Kommst du morgen?*: فعل، که رنگی است، به
+        اول جمله می‌رود و فاعل بعد از آن می‌آید.
       de: >
         Aus *Du kommst morgen.* wird *Kommst du morgen?*: Das Verb (farbig)
         geht auf Position 1, das Subjekt kommt danach.
     labels:
       statement: { en: statement, fa: جملهٔ خبری, de: Aussagesatz }
-      question: { en: yes/no question, fa: پرسش بله یا نه, de: Ja/Nein-Frage }
+      question: { en: yes/no question, fa: سؤال بله یا نه, de: Ja/Nein-Frage }
     svg: |
       <svg viewBox="0 0 320 180">
         <text class="note" x="160" y="18" text-anchor="middle">{{statement}}</text>
@@ -114,20 +130,20 @@ mistakes:
   - wrong: Ist Anna kommt heute?
     right: Kommt Anna heute?
     why:
-      en: 'German has no helper verb like English "is" or "does". The verb itself moves to the front.'
-      fa: "آلمانی فعل کمکی جداگانه‌ای برای پرسش ندارد؛ خودِ فعل به آغاز جمله می‌رود."
+      en: 'German has no helper verb like English "is" or "does". The verb itself moves to the front: *Kommt Anna heute?*'
+      fa: "برای سؤال فعل دیگری لازم نیست. خود فعل به اول جمله می‌رود: *Kommt Anna heute?*"
       de: "Man braucht kein zweites Verb. Das Verb selbst steht am Anfang."
   - wrong: Lernst Deutsch du?
     right: Lernst du Deutsch?
     why:
-      en: "The subject comes right after the verb, before the rest."
-      fa: "فاعل بلافاصله پس از فعل می‌آید، پیش از بقیهٔ جمله."
+      en: "The [[subjekt]] comes right after the verb, before the rest."
+      fa: "[[subjekt]] درست بعد از فعل می‌آید، پیش از بقیهٔ جمله."
       de: "Das Subjekt kommt direkt nach dem Verb, vor dem Rest."
   - wrong: Sprichst Sie Englisch?
     right: Sprechen Sie Englisch?
     why:
-      en: "At the front the verb keeps its ending: with the polite *Sie* it is *sprechen*."
-      fa: "فعل در آغاز جمله هم شناسهٔ خود را نگه می‌دارد: با *Sie* رسمی *sprechen* می‌آید."
+      en: "At the front the verb keeps its [[endung]]. With polite *Sie* it is *sprechen*."
+      fa: "فعل در اول جمله هم همان شکل را دارد. با *Sie* رسمی شکلش *sprechen* است."
       de: "Am Anfang hat das Verb die gleiche Endung: bei *Sie* heißt es *sprechen*."
 
 questions:
@@ -137,8 +153,8 @@ questions:
     options: [Kommst du morgen?, Kommt du morgen?, Kommst morgen du?]
     answer: Kommst du morgen?
     explanation:
-      en: "The verb with its *du* ending first, then *du*, then the rest."
-      fa: "اول فعل با شناسهٔ *du*، سپس *du* و بعد بقیهٔ جمله."
+      en: "The verb with the [[endung]] for *du* first, then *du*, then the rest."
+      fa: "اول فعل با شکلی که با *du* جور است، بعد *du* و بعد بقیهٔ جمله."
       de: "Zuerst das Verb mit der Endung für *du*, dann *du*, dann der Rest."
   - id: choice-2
     type: multiple-choice
@@ -146,8 +162,8 @@ questions:
     options: [Sprechen Sie Englisch?, Spricht Sie Englisch?, Sprechen Englisch Sie?]
     answer: Sprechen Sie Englisch?
     explanation:
-      en: "The verb first, with *-en* for the polite *Sie*, then *Sie*."
-      fa: "اول فعل با شناسهٔ *-en* برای *Sie* رسمی، سپس *Sie*."
+      en: "The verb first, with *-en* for polite *Sie*, then *Sie*."
+      fa: "اول فعل، که با *Sie* رسمی *-en* می‌گیرد، بعد *Sie*."
       de: "Zuerst das Verb, bei *Sie* mit *-en*, dann *Sie*."
   - id: choice-3
     type: multiple-choice
@@ -155,8 +171,8 @@ questions:
     options: [Arbeitet Anna heute?, Ist Anna arbeitet heute?, Arbeiten Anna heute?]
     answer: Arbeitet Anna heute?
     explanation:
-      en: "The verb itself comes first, with no extra *ist*; with Anna (*sie*) it is *arbeitet*."
-      fa: "خودِ فعل در آغاز می‌آید، بی *ist* اضافه؛ با آنا (*sie*) فعل *arbeitet* است."
+      en: "The verb itself comes first, with no extra *ist*. Anna is like *sie*, so the verb is *arbeitet*."
+      fa: "خود فعل اول می‌آید، بدون *ist* اضافه. آنا مثل *sie* است، پس فعل *arbeitet* است."
       de: "Das Verb selbst steht am Anfang, ohne *ist*. Bei Anna (*sie*): *arbeitet*."
   - id: choice-4
     type: multiple-choice
@@ -165,7 +181,7 @@ questions:
     answer: Habt ihr Zeit?
     explanation:
       en: "With *ihr* the verb is *habt*, also at the front."
-      fa: "با *ihr* فعل *habt* است، در آغاز پرسش هم."
+      fa: "با *ihr* فعل *habt* است، در اول سؤال هم."
       de: "Bei *ihr* heißt das Verb *habt*, auch am Anfang."
   - id: gap-1
     type: gap-fill
@@ -173,8 +189,8 @@ questions:
     options: [Kommen, Kommt, Kommst]
     answer: Kommen
     explanation:
-      en: "With the polite *Sie* the verb ends in *-en*: *Kommen Sie …?*"
-      fa: "با *Sie* رسمی شناسهٔ فعل *-en* است: *Kommen Sie …?*"
+      en: "With polite *Sie* the verb ends in *-en*: *Kommen Sie …?*"
+      fa: "با *Sie* رسمی فعل *-en* می‌گیرد: *Kommen Sie …?*"
       de: "Bei *Sie* hat das Verb *-en*: *Kommen Sie …?*"
   - id: gap-2
     type: gap-fill
@@ -182,15 +198,15 @@ questions:
     options: [Fahrt, Fahren, Fährt]
     answer: Fahrt
     explanation:
-      en: "With *ihr* the verb is *fahrt*, without an umlaut."
-      fa: "با *ihr* فعل *fahrt* است، بدون دو نقطه (*Umlaut*)."
+      en: "With *ihr* the verb is *fahrt*, without the two dots on the *a*."
+      fa: "با *ihr* فعل *fahrt* است، بدون دو نقطه روی *a*."
       de: "Bei *ihr* heißt das Verb *fahrt*, ohne Umlaut."
   - id: true-1
     type: true-false
     prompt: Ist Anna kommt heute?
     answer: false
     explanation:
-      en: "No extra verb: *Kommt Anna heute?*"
+      en: "No extra verb is needed: *Kommt Anna heute?*"
       fa: "فعل اضافه لازم نیست: *Kommt Anna heute?*"
       de: "Kein zweites Verb: *Kommt Anna heute?*"
   - id: true-2
@@ -198,24 +214,24 @@ questions:
     prompt: Wohnst du in Hamburg?
     answer: true
     explanation:
-      en: "Verb first, then the subject. The sentence is correct."
-      fa: "اول فعل، سپس فاعل. جمله درست است."
+      en: "The verb first, then the [[subjekt]]. The sentence is correct."
+      fa: "اول فعل، بعد [[subjekt]]. جمله درست است."
       de: "Zuerst das Verb, dann das Subjekt. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Lernt Deutsch Karim?
     answer: false
     explanation:
-      en: "The subject comes right after the verb: *Lernt Karim Deutsch?*"
-      fa: "فاعل بلافاصله پس از فعل می‌آید: *Lernt Karim Deutsch?*"
+      en: "The [[subjekt]] comes right after the verb: *Lernt Karim Deutsch?*"
+      fa: "[[subjekt]] درست بعد از فعل می‌آید: *Lernt Karim Deutsch?*"
       de: "Das Subjekt kommt direkt nach dem Verb: *Lernt Karim Deutsch?*"
   - id: true-4
     type: true-false
     prompt: Habt ihr am Montag Zeit?
     answer: true
     explanation:
-      en: "Verb first, then *ihr*, then the rest. The sentence is correct."
-      fa: "اول فعل، سپس *ihr* و بعد بقیهٔ جمله. جمله درست است."
+      en: "The verb first, then *ihr*, then the rest. The sentence is correct."
+      fa: "اول فعل، بعد *ihr* و بعد بقیهٔ جمله. جمله درست است."
       de: "Zuerst das Verb, dann *ihr*, dann der Rest. Der Satz ist richtig."
   - id: true-5
     type: true-false
@@ -223,15 +239,15 @@ questions:
     answer: true
     explanation:
       en: "*Bist* first, then *du*. The sentence is correct."
-      fa: "اول *bist*، سپس *du*. جمله درست است."
+      fa: "اول *bist*، بعد *du*. جمله درست است."
       de: "Zuerst *bist*, dann *du*. Der Satz ist richtig."
   - id: true-6
     type: true-false
     prompt: Kommst morgen du?
     answer: false
     explanation:
-      en: "The subject comes right after the verb: *Kommst du morgen?*"
-      fa: "فاعل بلافاصله پس از فعل می‌آید: *Kommst du morgen?*"
+      en: "The [[subjekt]] comes right after the verb: *Kommst du morgen?*"
+      fa: "[[subjekt]] درست بعد از فعل می‌آید: *Kommst du morgen?*"
       de: "Das Subjekt kommt direkt nach dem Verb: *Kommst du morgen?*"
   - id: typed-gap-1
     type: typed-gap-fill
@@ -239,14 +255,14 @@ questions:
     answers: [Bist]
     explanation:
       en: "*Sein* with *du* is *bist*: *Bist du müde?*"
-      fa: "*sein* با *du* می‌شود *bist*: *Bist du müde?*"
+      fa: "*sein* (بودن) با *du* می‌شود *bist*: *Bist du müde?*"
       de: "*Sein* bei *du*: *bist*. *Bist du müde?*"
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: ___ (haben) Sie heute Zeit?
     answers: [Haben]
     explanation:
-      en: "With the polite *Sie* it is *haben*: *Haben Sie heute Zeit?*"
+      en: "With polite *Sie* it is *haben*: *Haben Sie heute Zeit?*"
       fa: "با *Sie* رسمی فعل *haben* است: *Haben Sie heute Zeit?*"
       de: "Bei *Sie*: *haben*. *Haben Sie heute Zeit?*"
   - id: typed-gap-3
@@ -254,16 +270,16 @@ questions:
     prompt: ___ (wohnen) ihr in Köln?
     answers: [Wohnt]
     explanation:
-      en: "With *ihr* the ending is *-t*: *Wohnt ihr in Köln?*"
-      fa: "با *ihr* شناسهٔ فعل *-t* است: *Wohnt ihr in Köln?*"
+      en: "With *ihr* the verb ends in *-t*: *Wohnt ihr in Köln?*"
+      fa: "با *ihr* فعل *-t* می‌گیرد: *Wohnt ihr in Köln?*"
       de: "Bei *ihr* ist die Endung *-t*: *Wohnt ihr in Köln?*"
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: ___ (spielen) Tom gern Fußball?
     answers: [Spielt]
     explanation:
-      en: "Tom is *er*, so the ending is *-t*: *Spielt Tom gern Fußball?*"
-      fa: "تام سوم‌شخص مفرد است (*er*)، پس شناسهٔ فعل *-t* است: *Spielt Tom gern Fußball?*"
+      en: "Tom is like *er*, so the verb ends in *-t*: *Spielt Tom gern Fußball?*"
+      fa: "تام مثل *er* است، پس فعل *-t* می‌گیرد: *Spielt Tom gern Fußball?*"
       de: "Tom ist *er*. Die Endung ist *-t*: *Spielt Tom gern Fußball?*"
 
 review:

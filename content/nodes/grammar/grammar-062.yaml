@@ -9,30 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-061, grammar-076]
 title:
   en: "*Akkusativ*"
-  fa: "حالت مفعولی (*Akkusativ*)"
+  fa: "*Akkusativ* (حالت مفعولی)"
   de: "Akkusativ"
 
 explanations:
   en:
-    rule: >
-      The *Akkusativ* is the case of the direct object: the person or thing
-      that the action is done to, after verbs such as *haben*, *brauchen*,
-      *kaufen*, *nehmen* and *sehen*. Ask *Was?* (what?) or *Wen?* (whom?).
-      Only masculine nouns change: *der* becomes *den*, *ein* becomes *einen*
-      and *kein* becomes *keinen*. Feminine, neuter and plural nouns keep their
-      *Nominativ* form. *Es gibt* (there is) takes the *Akkusativ* too: *Es
-      gibt einen Park.*
+    rule: |
+      The [[objekt]], the person or thing the action is done to, is mostly in the [[akkusativ]]: *Ich sehe den Bus.* English shows this only in a few words, such as "he" and "him". German shows it in the [[artikel|article]]: *der Bus* becomes *den Bus*.
+    points:
+      - |
+        Verbs such as *haben*, *brauchen*, *kaufen* and *sehen* take an [[objekt]] in the [[akkusativ]]. To find it, ask *Wen?* (whom) or *Was?* (what). *Es gibt* (there is) takes the [[akkusativ]] too: *Es gibt einen Park.*
+      - |
+        Only nouns that go with *der* change: *der* becomes *den*, *ein* becomes *einen* and *kein* becomes *keinen*, as in *Ich nehme einen Tee.*
+      - |
+        Nouns with *die* or *das*, and every [[plural]], keep their [[nominativ]] form: *eine Suppe*, *ein Brot*, *keine Äpfel*.
+      - |
+        The [[artikel|article]] shows who does what, not the place in the sentence. So the [[objekt]] can come first: *Den Film kenne ich schon.*
   fa:
-    rule: >
-      حالت *Akkusativ* (حالت مفعولی) حالت مفعول مستقیم است: کسی یا چیزی که
-      کار بر آن انجام می‌شود، پس از فعل‌هایی مانند *haben*، *brauchen*،
-      *kaufen*، *nehmen* و *sehen*. برای پیدا کردن آن می‌پرسیم *Was?* (چه
-      چیزی را؟) یا *Wen?* (چه کسی را؟). در این حالت فقط اسم مذکر تغییر
-      می‌کند: *der* به *den*، *ein* به *einen* و *kein* به *keinen* تبدیل
-      می‌شود. اسم‌های مؤنث، خنثی و جمع همان شکل حالت *Nominativ* را دارند.
-      در فارسی مفعول را اغلب با «را» می‌شناسیم؛ در آلمانی حرف تعریف این نقش
-      را نشان می‌دهد. پس از *es gibt* (هست، وجود دارد) نیز حالت *Akkusativ*
-      می‌آید: *Es gibt einen Park.*
+    rule: |
+      در فارسی [[objekt]] جمله معمولاً «را» می‌گیرد: «اتوبوس را می‌بینم». در زبان آلمانی به‌جای «را»، [[artikel]] پیش از اسم عوض می‌شود: *der Bus* می‌شود *den Bus*. به این شکل [[akkusativ]] می‌گویند: *Ich sehe den Bus.*
+    points:
+      - |
+        فعل‌هایی مثل *haben*، *brauchen*، *kaufen* و *sehen* یک [[objekt]] در [[akkusativ]] لازم دارند. برای پیدا کردنش بپرسید *Wen?* (چه کسی را) یا *Was?* (چه چیزی را). بعد از *es gibt* (هست، وجود دارد) هم [[akkusativ]] می‌آید: *Es gibt einen Park.*
+      - |
+        فقط در اسم‌هایی که با *der* می‌آیند [[artikel]] عوض می‌شود: *der* می‌شود *den*، *ein* می‌شود *einen* و *kein* می‌شود *keinen*، مثل *Ich nehme einen Tee.* (یک چای می‌گیرم).
+      - |
+        اسم‌هایی که با *die* یا *das* می‌آیند، و همهٔ اسم‌های [[plural]]، همان شکل [[nominativ]] را نگه می‌دارند: *eine Suppe*، *ein Brot*، *keine Äpfel*.
+      - |
+        [[artikel]] نشان می‌دهد چه کسی کار را می‌کند، نه جای کلمه در جمله. برای همین [[objekt]] می‌تواند اول جمله بیاید: *Den Film kenne ich schon.* (این فیلم را از قبل می‌شناسم).
   de:
     rule: >
       Der Akkusativ ist der Fall für das Objekt nach Verben wie *haben*,
@@ -51,9 +55,10 @@ diagrams:
         (*Akkusativ*), in either order. The article shows who does what, not
         the place in the sentence.
       fa: >
-        *der Mann* فاعل است (حالت *Nominativ*) و *den Tisch* مفعول (حالت
-        *Akkusativ*)، به هر ترتیبی که بیایند. نقش هر اسم را حرف تعریفش نشان
-        می‌دهد، نه جایش در جمله.
+        *der Mann* فاعل است و در *Nominativ* (حالت فاعلی) می‌آید، و *den
+        Tisch* مفعول است و در *Akkusativ* (حالت مفعولی)، به هر ترتیبی که
+        بیایند. *der* و *den* نشان می‌دهند چه کسی چه کاری می‌کند، نه جای کلمه
+        در جمله.
       de: >
         *Der Mann* ist das Subjekt (Nominativ), *den Tisch* ist das Objekt
         (Akkusativ), in beiden Sätzen. Der Artikel zeigt, wer was macht, nicht
@@ -82,8 +87,8 @@ diagrams:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Akkusativ*", fa: "حالت *Akkusativ*", de: Akkusativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Akkusativ*", fa: "*Akkusativ*", de: Akkusativ }
     - { en: "With *ein* / *kein*", fa: "با *ein* / *kein*", de: "Mit *ein* / *kein*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
@@ -125,32 +130,32 @@ mistakes:
   - wrong: Ich nehme ein Tee.
     right: Ich nehme einen Tee.
     why:
-      en: "*Tee* is masculine and the object, so *ein* becomes *einen*."
-      fa: "*Tee* اسم مذکر و مفعول جمله است، پس *ein* به *einen* تبدیل می‌شود."
+      en: "*Tee* goes with *der* and is the [[objekt]], so *ein* becomes *einen*."
+      fa: "*Tee* با *der* می‌آید و [[objekt]] جمله است، پس *ein* می‌شود *einen*."
       de: "*Tee* ist maskulin und das Objekt. Darum wird *ein* zu *einen*."
   - wrong: Ich habe einen Tasche.
     right: Ich habe eine Tasche.
     why:
-      en: "Only masculine nouns change in the *Akkusativ*. *Tasche* is feminine, so it stays *eine Tasche*."
-      fa: "در حالت *Akkusativ* فقط اسم مذکر تغییر می‌کند. *Tasche* اسم مؤنث است، پس همان *eine Tasche* می‌ماند."
+      en: "In the [[akkusativ]] only nouns with *der* change. *Tasche* goes with *die*, so it stays *eine Tasche*."
+      fa: "در [[akkusativ]] فقط اسم‌هایی که با *der* می‌آیند عوض می‌شوند. *Tasche* با *die* می‌آید، پس همان *eine Tasche* می‌ماند."
       de: "Im Akkusativ ändern sich nur maskuline Nomen. *Tasche* ist feminin: *eine Tasche*."
   - wrong: Ich habe kein Hunger.
     right: Ich habe keinen Hunger.
     why:
-      en: "*Hunger* is masculine and the object: *keinen Hunger*."
-      fa: "*Hunger* اسم مذکر و مفعول جمله است: *keinen Hunger*."
+      en: "*Hunger* goes with *der* and is the [[objekt]]: *keinen Hunger*."
+      fa: "*Hunger* با *der* می‌آید و [[objekt]] جمله است: *keinen Hunger*."
       de: "*Hunger* ist maskulin und das Objekt: *keinen Hunger*."
   - wrong: Hier gibt es ein Supermarkt.
     right: Hier gibt es einen Supermarkt.
     why:
-      en: "*Es gibt* takes the *Akkusativ*. *Supermarkt* is masculine: *einen Supermarkt*."
-      fa: "پس از *es gibt* حالت *Akkusativ* می‌آید. *Supermarkt* اسم مذکر است: *einen Supermarkt*."
+      en: "*Es gibt* takes the [[akkusativ]]. *Supermarkt* goes with *der*: *einen Supermarkt*."
+      fa: "بعد از *es gibt* اسم در [[akkusativ]] می‌آید. *Supermarkt* با *der* می‌آید: *einen Supermarkt*."
       de: "Nach *es gibt* steht der Akkusativ. *Supermarkt* ist maskulin: *einen Supermarkt*."
   - wrong: Der Film kenne ich schon.
     right: Den Film kenne ich schon.
     why:
-      en: "*Ich* is the subject. The film is the object, so it is *den Film*, also at the start of the sentence."
-      fa: "فاعل جمله *ich* است. فیلم مفعول است، پس *den Film* می‌آید، حتی در آغاز جمله."
+      en: "*Ich* is the [[subjekt]]. The film is the [[objekt]], so it is *den Film*, also at the start of the sentence."
+      fa: "[[subjekt]] جمله *ich* است. فیلم [[objekt]] است، پس *den Film* می‌آید، حتی اول جمله."
       de: "*Ich* ist das Subjekt. Der Film ist das Objekt: *den Film*, auch am Anfang vom Satz."
 
 questions:
@@ -160,8 +165,8 @@ questions:
     options: [einen, ein, eine]
     answer: einen
     explanation:
-      en: "*Tee* is masculine and the object: *einen Tee*."
-      fa: "*Tee* اسم مذکر و مفعول جمله است: *einen Tee*."
+      en: "*Tee* goes with *der* and is the [[objekt]]: *einen Tee*."
+      fa: "*Tee* با *der* می‌آید و [[objekt]] جمله است: *einen Tee*."
       de: "*Tee* ist maskulin und das Objekt: *einen Tee*."
   - id: gap-2
     type: gap-fill
@@ -169,8 +174,8 @@ questions:
     options: [ein, einen, eine]
     answer: ein
     explanation:
-      en: "*Brot* is neuter. Neuter nouns do not change in the *Akkusativ*: *ein Brot*."
-      fa: "*Brot* اسم خنثی است و اسم خنثی در حالت *Akkusativ* تغییر نمی‌کند: *ein Brot*."
+      en: "*Brot* goes with *das*, and these nouns do not change in the [[akkusativ]]: *ein Brot*."
+      fa: "*Brot* با *das* می‌آید و این اسم‌ها در [[akkusativ]] عوض نمی‌شوند: *ein Brot*."
       de: "*Brot* ist neutral. Neutrale Nomen ändern sich im Akkusativ nicht: *ein Brot*."
   - id: gap-3
     type: gap-fill
@@ -178,8 +183,8 @@ questions:
     options: [den, der, dem]
     answer: den
     explanation:
-      en: "*Bus* is masculine and the object: *der* becomes *den*."
-      fa: "*Bus* اسم مذکر و مفعول جمله است: *der* به *den* تبدیل می‌شود."
+      en: "*Bus* goes with *der* and is the [[objekt]]: *der* becomes *den*."
+      fa: "*Bus* با *der* می‌آید و [[objekt]] جمله است: *der* می‌شود *den*."
       de: "*Bus* ist maskulin und das Objekt: *der* wird zu *den*."
   - id: gap-4
     type: gap-fill
@@ -187,8 +192,8 @@ questions:
     options: [keinen, kein, keine]
     answer: keinen
     explanation:
-      en: "*Hunger* is masculine and the object: *keinen Hunger*."
-      fa: "*Hunger* اسم مذکر و مفعول جمله است: *keinen Hunger*."
+      en: "*Hunger* goes with *der* and is the [[objekt]]: *keinen Hunger*."
+      fa: "*Hunger* با *der* می‌آید و [[objekt]] جمله است: *keinen Hunger*."
       de: "*Hunger* ist maskulin und das Objekt: *keinen Hunger*."
   - id: gap-5
     type: gap-fill
@@ -196,8 +201,8 @@ questions:
     options: [die, den, der]
     answer: die
     explanation:
-      en: "*Milch* is feminine. Feminine nouns do not change in the *Akkusativ*: *die Milch*."
-      fa: "*Milch* اسم مؤنث است و اسم مؤنث در حالت *Akkusativ* تغییر نمی‌کند: *die Milch*."
+      en: "*Milch* goes with *die*, and these nouns do not change in the [[akkusativ]]: *die Milch*."
+      fa: "*Milch* با *die* می‌آید و این اسم‌ها در [[akkusativ]] عوض نمی‌شوند: *die Milch*."
       de: "*Milch* ist feminin. Feminine Nomen ändern sich im Akkusativ nicht: *die Milch*."
   - id: choice-1
     type: multiple-choice
@@ -205,8 +210,8 @@ questions:
     options: [einen Bahnhof, ein Bahnhof, einem Bahnhof]
     answer: einen Bahnhof
     explanation:
-      en: "*Es gibt* takes the *Akkusativ*. *Bahnhof* is masculine: *einen Bahnhof*."
-      fa: "پس از *es gibt* حالت *Akkusativ* می‌آید. *Bahnhof* اسم مذکر است: *einen Bahnhof*."
+      en: "*Es gibt* takes the [[akkusativ]]. *Bahnhof* goes with *der*: *einen Bahnhof*."
+      fa: "بعد از *es gibt* اسم در [[akkusativ]] می‌آید. *Bahnhof* با *der* می‌آید: *einen Bahnhof*."
       de: "Nach *es gibt* steht der Akkusativ. *Bahnhof* ist maskulin: *einen Bahnhof*."
   - id: choice-2
     type: multiple-choice
@@ -214,8 +219,8 @@ questions:
     options: [das Kind, der Kuchen, den Kuchen]
     answer: das Kind
     explanation:
-      en: "*Den Kuchen* is the *Akkusativ*, so the cake is the object. The child is the subject, though it comes second."
-      fa: "*den Kuchen* در حالت *Akkusativ* است، پس کیک مفعول است. فاعل جمله بچه است، هرچند دیرتر آمده است."
+      en: "*Den Kuchen* is in the [[akkusativ]], so the cake is the [[objekt]]. The child is the [[subjekt]], though it comes later."
+      fa: "*den Kuchen* در [[akkusativ]] است، پس کیک [[objekt]] جمله است. [[subjekt]] جمله بچه است، هرچند بعد آمده است."
       de: "*Den Kuchen* ist Akkusativ, also das Objekt. Das Kind ist das Subjekt, auch wenn es später kommt."
   - id: choice-3
     type: multiple-choice
@@ -223,104 +228,104 @@ questions:
     options: [einen Computer, ein Computer, eine Computer]
     answer: einen Computer
     explanation:
-      en: "*Computer* is masculine and the object: *einen Computer*."
-      fa: "*Computer* اسم مذکر و مفعول جمله است: *einen Computer*."
+      en: "*Computer* goes with *der* and is the [[objekt]]: *einen Computer*."
+      fa: "*Computer* با *der* می‌آید و [[objekt]] جمله است: *einen Computer*."
       de: "*Computer* ist maskulin und das Objekt: *einen Computer*."
   - id: true-1
     type: true-false
     prompt: Ich habe einen Bruder.
     answer: true
     explanation:
-      en: "*Bruder* is masculine and the object: *einen Bruder*. The sentence is correct."
-      fa: "*Bruder* اسم مذکر و مفعول جمله است: *einen Bruder*. جمله درست است."
+      en: "*Bruder* goes with *der* and is the [[objekt]]: *einen Bruder*. The sentence is correct."
+      fa: "*Bruder* با *der* می‌آید و [[objekt]] جمله است: *einen Bruder*. جمله درست است."
       de: "*Bruder* ist maskulin und das Objekt: *einen Bruder*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Wir haben einen Auto.
     answer: false
     explanation:
-      en: "*Auto* is neuter, and neuter nouns do not change: *Wir haben ein Auto.*"
-      fa: "*Auto* اسم خنثی است و اسم خنثی تغییر نمی‌کند: *Wir haben ein Auto.*"
+      en: "*Auto* goes with *das*, and these nouns do not change: *Wir haben ein Auto.*"
+      fa: "*Auto* با *das* می‌آید و این اسم‌ها عوض نمی‌شوند: *Wir haben ein Auto.*"
       de: "*Auto* ist neutral. Neutrale Nomen ändern sich nicht: *Wir haben ein Auto.*"
   - id: true-3
     type: true-false
     prompt: Sie kauft eine Jacke.
     answer: true
     explanation:
-      en: "*Jacke* is feminine and stays *eine Jacke* in the *Akkusativ*. The sentence is correct."
-      fa: "*Jacke* اسم مؤنث است و در حالت *Akkusativ* همان *eine Jacke* می‌ماند. جمله درست است."
+      en: "*Jacke* goes with *die* and stays *eine Jacke* in the [[akkusativ]]. The sentence is correct."
+      fa: "*Jacke* با *die* می‌آید و در [[akkusativ]] همان *eine Jacke* می‌ماند. جمله درست است."
       de: "*Jacke* ist feminin und bleibt im Akkusativ *eine Jacke*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Ich trinke der Kaffee.
     answer: false
     explanation:
-      en: "*Kaffee* is masculine and the object: *Ich trinke den Kaffee.*"
-      fa: "*Kaffee* اسم مذکر و مفعول جمله است: *Ich trinke den Kaffee.*"
+      en: "*Kaffee* goes with *der* and is the [[objekt]]: *Ich trinke den Kaffee.*"
+      fa: "*Kaffee* با *der* می‌آید و [[objekt]] جمله است: *Ich trinke den Kaffee.*"
       de: "*Kaffee* ist maskulin und das Objekt: *Ich trinke den Kaffee.*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich nehme ___ (der) Salat.
     answers: [den]
     explanation:
-      en: "*Salat* is masculine: *der* becomes *den*."
-      fa: "*Salat* اسم مذکر است: *der* به *den* تبدیل می‌شود."
+      en: "*Salat* goes with *der*, so in the [[akkusativ]] *der* becomes *den*."
+      fa: "*Salat* با *der* می‌آید، پس در [[akkusativ]]، *der* می‌شود *den*."
       de: "*Salat* ist maskulin: *der* wird zu *den*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Wir suchen ___ (ein) Hotel.
     answers: [ein]
     explanation:
-      en: "*Hotel* is neuter, so *ein* does not change."
-      fa: "*Hotel* اسم خنثی است، پس *ein* تغییر نمی‌کند."
+      en: "*Hotel* goes with *das*, so *ein* does not change."
+      fa: "*Hotel* با *das* می‌آید، پس *ein* عوض نمی‌شود."
       de: "*Hotel* ist neutral. *Ein* bleibt gleich."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Er hat ___ (kein) Bruder.
     answers: [keinen]
     explanation:
-      en: "*Bruder* is masculine: *kein* becomes *keinen*."
-      fa: "*Bruder* اسم مذکر است: *kein* به *keinen* تبدیل می‌شود."
+      en: "*Bruder* goes with *der*: *kein* becomes *keinen*."
+      fa: "*Bruder* با *der* می‌آید: *kein* می‌شود *keinen*."
       de: "*Bruder* ist maskulin: *kein* wird zu *keinen*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Siehst du ___ (die) Katze?
     answers: [die]
     explanation:
-      en: "*Katze* is feminine, so *die* does not change."
-      fa: "*Katze* اسم مؤنث است، پس *die* تغییر نمی‌کند."
+      en: "*Katze* goes with *die*, so *die* does not change."
+      fa: "*Katze* با *die* می‌آید، پس *die* عوض نمی‌شود."
       de: "*Katze* ist feminin. *Die* bleibt gleich."
   - id: typed-1
     type: typed-answer
     prompt: "Akkusativ: der Hund"
     answers: [den Hund]
     explanation:
-      en: "*Hund* is masculine: *der Hund* becomes *den Hund*."
-      fa: "*Hund* اسم مذکر است: *der Hund* به *den Hund* تبدیل می‌شود."
+      en: "*Hund* goes with *der*: *der Hund* becomes *den Hund*."
+      fa: "*Hund* با *der* می‌آید: *der Hund* می‌شود *den Hund*."
       de: "*Hund* ist maskulin: *der Hund* wird zu *den Hund*."
   - id: typed-2
     type: typed-answer
     prompt: "Akkusativ: ein Apfel"
     answers: [einen Apfel]
     explanation:
-      en: "*Apfel* is masculine: *ein Apfel* becomes *einen Apfel*."
-      fa: "*Apfel* اسم مذکر است: *ein Apfel* به *einen Apfel* تبدیل می‌شود."
+      en: "*Apfel* goes with *der*: *ein Apfel* becomes *einen Apfel*."
+      fa: "*Apfel* با *der* می‌آید: *ein Apfel* می‌شود *einen Apfel*."
       de: "*Apfel* ist maskulin: *ein Apfel* wird zu *einen Apfel*."
   - id: error-1
     type: find-error
     prompt: Ich kaufe einen Tasche.
     answer: einen
     explanation:
-      en: "*Tasche* is feminine and does not change: *eine Tasche*."
-      fa: "*Tasche* اسم مؤنث است و تغییر نمی‌کند: *eine Tasche*."
+      en: "*Tasche* goes with *die* and does not change: *eine Tasche*."
+      fa: "*Tasche* با *die* می‌آید و عوض نمی‌شود: *eine Tasche*."
       de: "*Tasche* ist feminin und ändert sich nicht: *eine Tasche*."
   - id: error-2
     type: find-error
     prompt: Hier gibt es kein Supermarkt.
     answer: kein
     explanation:
-      en: "After *es gibt* comes the *Akkusativ*. *Supermarkt* is masculine: *keinen Supermarkt*."
-      fa: "پس از *es gibt* حالت *Akkusativ* می‌آید. *Supermarkt* اسم مذکر است: *keinen Supermarkt*."
+      en: "After *es gibt* comes the [[akkusativ]]. *Supermarkt* goes with *der*: *keinen Supermarkt*."
+      fa: "بعد از *es gibt* اسم در [[akkusativ]] می‌آید. *Supermarkt* با *der* می‌آید: *keinen Supermarkt*."
       de: "Nach *es gibt* steht der Akkusativ. *Supermarkt* ist maskulin: *keinen Supermarkt*."
   - id: order-1
     type: word-order
@@ -328,8 +333,8 @@ questions:
       - [ich, kaufe, einen Apfel]
       - [einen Apfel, kaufe, ich]
     explanation:
-      en: "The verb comes second. The object can also come first; *einen* still shows it is the object."
-      fa: "فعل در جایگاه دوم می‌آید. مفعول می‌تواند در آغاز جمله هم بیاید و *einen* باز هم نشان می‌دهد که مفعول است."
+      en: "The verb is in [[position-2]]. The [[objekt]] can also come first, and *einen* still shows that it is the object."
+      fa: "فعل در [[position-2]] است. [[objekt]] می‌تواند اول جمله هم بیاید، و *einen* باز هم نشان می‌دهد که مفعول است."
       de: "Das Verb steht an Position 2. Das Objekt kann auch am Anfang stehen. *Einen* zeigt: Das ist das Objekt."
   - id: order-2
     type: word-order
@@ -337,8 +342,8 @@ questions:
       - [hast, du, einen Stift]
     end: "?"
     explanation:
-      en: "In a yes/no question the verb comes first, then the subject, then the object."
-      fa: "در پرسشی که پاسخش «بله» یا «نه» است، اول فعل می‌آید، بعد فاعل و بعد مفعول."
+      en: "In a [[ja-nein-frage]] the verb comes first, then the [[subjekt]], then the [[objekt]]: *Hast du einen Stift?*"
+      fa: "در [[ja-nein-frage]]، اول فعل می‌آید، بعد [[subjekt]] و بعد [[objekt]]: *Hast du einen Stift?*"
       de: "In einer Ja/Nein-Frage steht das Verb am Anfang, dann das Subjekt, dann das Objekt."
   - id: match-1
     type: matching
@@ -347,8 +352,8 @@ questions:
       - [Ich nehme ___ Suppe., eine]
       - [Ich nehme ___ Brot., ein]
     explanation:
-      en: "Only the masculine *Tee* changes: *einen Tee*. *Eine Suppe* and *ein Brot* stay as they are."
-      fa: "فقط *Tee* که مذکر است تغییر می‌کند: *einen Tee*. *eine Suppe* و *ein Brot* تغییر نمی‌کنند."
+      en: "Only *Tee* goes with *der*, so only it changes: *einen Tee*. *Eine Suppe* and *ein Brot* stay as they are."
+      fa: "فقط *Tee* با *der* می‌آید، پس فقط آن عوض می‌شود: *einen Tee*. ولی *eine Suppe* و *ein Brot* عوض نمی‌شوند."
       de: "Nur das maskuline *Tee* ändert sich: *einen Tee*. *Eine Suppe* und *ein Brot* bleiben gleich."
 
 review:

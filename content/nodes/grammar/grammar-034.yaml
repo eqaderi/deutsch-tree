@@ -9,32 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-009, grammar-026]
 title:
   en: "*möchte* as a fixed polite form"
-  fa: "*möchte* به‌عنوان صورت مؤدبانهٔ ثابت"
+  fa: "*möchte* به‌عنوان شکل مؤدبانهٔ ثابت"
   de: "*möchte* als feste höfliche Form"
 
 explanations:
   en:
-    rule: >
-      *Möchte* is the polite way to say what you want: *Ich möchte mehr
-      Deutsch lernen.* It sounds softer than *will*, so it is the usual form
-      in a shop, at a counter and with people you don't know. Use it like a
-      modal verb: *möchte* is conjugated in position 2 and the second verb goes
-      to the end as an infinitive. Learn it as a fixed set of forms. Unlike the
-      other modal verbs, *ich möchte* and *er* / *sie* / *es möchte* end in
-      *-e*, and the endings are those of a regular verb: *du möchtest*, *ihr
-      möchtet*. When the meaning is clear, the infinitive can be dropped: *Ich
-      möchte nach Hause.*
+    rule: |
+      English says "I would like to" instead of "I want to" to sound polite. *Möchte* does the same: *Ich möchte mehr Deutsch lernen.* (I would like to learn more German). It sounds softer than *will*, so use it in a shop, at a counter and with people you don't know.
+    points:
+      - |
+        *Möchte* works like a [[modalverb]]: it stands in [[position-2]], and the second verb goes to the end as an [[infinitiv]]. Together they make the [[satzklammer]]: *Ich möchte einen Termin machen.*
+      - |
+        Learn its forms as they are. With *ich* and with *er/sie/es* the form is *möchte*, ending in *-e*, unlike the other modal verbs.
+      - |
+        The other forms take the [[endung|endings]] of a [[regelmaessig]] verb: *du möchtest*, *ihr möchtet*, *wir möchten*.
+      - |
+        When the meaning is clear, the second verb can be left out: *Ich möchte jetzt nach Hause.* (I would like to go home now)
   fa:
-    rule: >
-      *möchte* شیوهٔ مؤدبانهٔ گفتن خواسته است: *Ich möchte mehr Deutsch
-      lernen.* این صورت از *will* نرم‌تر است، از این رو در فروشگاه، پشت باجه
-      و با کسی که او را نمی‌شناسید همین را به کار ببرید. *möchte* مانند فعل
-      وجهی رفتار می‌کند: صرف می‌شود و در جایگاه دوم می‌آید و فعل دوم به شکل
-      مصدر به پایان جمله می‌رود.
-      صورت‌های آن را همچون مجموعه‌ای ثابت یاد بگیرید. برخلاف فعل‌های وجهی
-      دیگر، *ich möchte* و *er* / *sie* / *es möchte* به *-e* ختم می‌شوند و
-      شناسه‌ها همان شناسه‌های فعل باقاعده‌اند: *du möchtest*، *ihr möchtet*.
-      اگر معنا روشن باشد، مصدر را می‌توان انداخت: *Ich möchte nach Hause.*
+    rule: |
+      در فارسی به‌جای «می‌خواهم» اغلب مؤدبانه‌تر می‌گوییم «دوست دارم»، مثلاً «دوست دارم بیشتر آلمانی یاد بگیرم». در زبان آلمانی هم *möchte* مؤدبانه‌تر از *will* است: *Ich möchte mehr Deutsch lernen.* برای همین در مغازه، پشت باجه و با کسی که او را نمی‌شناسید *möchte* را به کار ببرید.
+    points:
+      - |
+        *möchte* مثل یک [[modalverb]] به کار می‌رود: در [[position-2]] می‌آید و فعل دوم به شکل [[infinitiv]] به آخر جمله می‌رود. این دو فعل [[satzklammer]] را می‌سازند: *Ich möchte einen Termin machen.*
+      - |
+        شکل‌های *möchte* را همین‌طور که هستند یاد بگیرید. با *ich* و با *er/sie/es* شکل فعل *möchte* است و به *-e* تمام می‌شود، برخلاف [[modalverb]]‌های دیگر.
+      - |
+        بقیهٔ شکل‌ها [[endung]] فعل‌های [[regelmaessig]] را دارند: *du möchtest*، *ihr möchtet*، *wir möchten*.
+      - |
+        اگر معنا روشن باشد، لازم نیست فعل دوم بیاید: *Ich möchte jetzt nach Hause.* (دلم می‌خواهد الان به خانه بروم)
   de:
     rule: >
       Mit *möchte* sagt man höflich, was man will: *Ich möchte mehr Deutsch
@@ -45,6 +47,16 @@ explanations:
       *er* / *sie* / *es möchte* enden auf *-e*. Die anderen Endungen sind wie
       bei einem regelmäßigen Verb: *du möchtest*, *ihr möchtet*. Ist die
       Bedeutung klar, kann der Infinitiv fehlen: *Ich möchte nach Hause.*
+patterns:
+  - slots:
+      - de: Ich
+        role: subject
+      - de: möchte
+        role: verb
+      - de: einen Termin
+        role: object
+      - de: machen
+        role: verb-end
 
 table:
   columns:
@@ -89,26 +101,26 @@ mistakes:
   - wrong: Er möcht ins Kino gehen.
     right: Er möchte ins Kino gehen.
     why:
-      en: With *er*, *sie* and *es* the form is *möchte*, ending in *-e*, like *ich*.
-      fa: با *er*، *sie* و *es* صورت فعل *möchte* است، با *-e* در پایان، همانند *ich*.
+      en: "With *er/sie/es* the form is *möchte*, ending in *-e*, the same as with *ich*."
+      fa: "با *er/sie/es* شکل فعل *möchte* است و به *-e* تمام می‌شود، مثل *ich*."
       de: Bei *er*, *sie* und *es* heißt es *möchte*, mit *-e*, wie bei *ich*.
   - wrong: Ich möchte bestelle einen Kaffee.
     right: Ich möchte einen Kaffee bestellen.
     why:
-      en: Only *möchte* is conjugated. The second verb is an infinitive at the end.
-      fa: فقط *möchte* صرف می‌شود؛ فعل دوم به شکل مصدر در پایان جمله می‌آید.
+      en: "Only *möchte* fits the [[subjekt]]. The second verb goes to the end as an [[infinitiv]]: *Ich möchte einen Kaffee bestellen.*"
+      fa: "فقط *möchte* با فاعل جور می‌شود. فعل دوم به شکل [[infinitiv]] آخر جمله می‌آید: *Ich möchte einen Kaffee bestellen.*"
       de: Nur *möchte* ist konjugiert. Das zweite Verb steht im Infinitiv am Ende.
   - wrong: Möchtest du gehen ins Kino?
     right: Möchtest du ins Kino gehen?
     why:
-      en: In a question too, the infinitive goes to the very end.
-      fa: در پرسش هم مصدر به پایان جمله می‌رود.
+      en: "In a question too, the [[infinitiv]] goes to the very end: *Möchtest du ins Kino gehen?*"
+      fa: "در سؤال هم [[infinitiv]] به آخر جمله می‌رود: *Möchtest du ins Kino gehen?*"
       de: Auch in der Frage steht der Infinitiv ganz am Ende.
   - wrong: Ihr möchten etwas essen.
     right: Ihr möchtet etwas essen.
     why:
-      en: With *ihr* the form is *möchtet*.
-      fa: با *ihr* صورت فعل *möchtet* است.
+      en: "With *ihr* the form is *möchtet*."
+      fa: "با *ihr* شکل فعل *möchtet* است."
       de: Bei *ihr* heißt es *möchtet*.
 
 questions:
@@ -118,8 +130,8 @@ questions:
     options: [möchte, möchtest, möchten]
     answer: möchte
     explanation:
-      en: With *ich* the form is *möchte*.
-      fa: با *ich* صورت فعل *möchte* است.
+      en: "With *ich* the form is *möchte*."
+      fa: "با *ich* شکل فعل *möchte* است."
       de: Bei *ich* heißt es *möchte*.
   - id: q2
     type: multiple-choice
@@ -127,8 +139,8 @@ questions:
     options: [Möchte, Möchtet, Möchten]
     answer: Möchten
     explanation:
-      en: With the polite *Sie* the form is *möchten*.
-      fa: با *Sie* رسمی صورت فعل *möchten* است.
+      en: "With *Sie* (formal you) the form is *möchten*."
+      fa: "با *Sie* رسمی شکل فعل *möchten* است."
       de: Bei *Sie* (höflich) heißt es *möchten*.
   - id: q3
     type: gap-fill
@@ -136,8 +148,8 @@ questions:
     options: [möchte, möcht, möchtet]
     answer: möchte
     explanation:
-      en: "*Meine Tochter* is *sie* (singular): *möchte*, with *-e*, like *ich*."
-      fa: "*meine Tochter* سوم‌شخص مفرد است (*sie*): *möchte*، با *-e*، همانند *ich*."
+      en: "*Meine Tochter* is *sie* (she), so the form is *möchte*, with *-e*, the same as with *ich*."
+      fa: "*meine Tochter* (دخترم) مثل *sie* (او) است، پس شکل فعل *möchte* است، با *-e*، مثل *ich*."
       de: "*Meine Tochter* ist *sie* (Singular): *möchte*, mit *-e*, wie bei *ich*."
   - id: q4
     type: gap-fill
@@ -145,8 +157,8 @@ questions:
     options: [möchtet, möchtest, möchten]
     answer: möchtet
     explanation:
-      en: With *ihr* the form is *möchtet*.
-      fa: با *ihr* صورت فعل *möchtet* است.
+      en: "With *ihr* the form is *möchtet*."
+      fa: "با *ihr* شکل فعل *möchtet* است."
       de: Bei *ihr* heißt es *möchtet*.
   - id: q5
     type: gap-fill
@@ -154,8 +166,8 @@ questions:
     options: [Möchte, Möchtest, Möchtet]
     answer: Möchtest
     explanation:
-      en: With *du* the form is *möchtest*.
-      fa: با *du* صورت فعل *möchtest* است.
+      en: "With *du* the form is *möchtest*."
+      fa: "با *du* شکل فعل *möchtest* است."
       de: Bei *du* heißt es *möchtest*.
   - id: q6
     type: multiple-choice
@@ -164,8 +176,8 @@ questions:
       [Wir möchten heute im Garten essen., Wir möchten essen heute im Garten., Wir heute möchten im Garten essen.]
     answer: Wir möchten heute im Garten essen.
     explanation:
-      en: "*Möchten* is in position 2 and the infinitive *essen* at the end."
-      fa: "*möchten* در جایگاه دوم و مصدر *essen* در پایان جمله است."
+      en: "*Möchten* is in [[position-2]] and *essen* at the end."
+      fa: "*möchten* در [[position-2]] است و *essen* آخر جمله."
       de: "*Möchten* steht auf Position 2, der Infinitiv *essen* am Ende."
   - id: q7
     type: multiple-choice
@@ -173,32 +185,32 @@ questions:
     options: [Ich möchte einen Termin machen., Ich möchte machen einen Termin., Ich einen Termin möchte machen.]
     answer: Ich möchte einen Termin machen.
     explanation:
-      en: "With *ich* the form is *möchte*, in position 2; the infinitive closes the sentence."
-      fa: "با *ich* صورت *möchte* در جایگاه دوم می‌آید و مصدر جمله را به پایان می‌برد."
+      en: "With *ich* the form is *möchte*, in [[position-2]]. *Machen* ends the sentence."
+      fa: "با *ich* شکل فعل *möchte* است و در [[position-2]] می‌آید. *machen* آخر جمله است."
       de: "Bei *ich* heißt es *möchte*, auf Position 2. Der Infinitiv steht am Ende."
   - id: q8
     type: true-false
     prompt: Herr Klein möchte ein Zimmer reservieren.
     answer: true
     explanation:
-      en: "With *er* the form is *möchte*, and the infinitive is at the end. The sentence is correct."
-      fa: "با *er* صورت فعل *möchte* است و مصدر در پایان آمده است. جمله درست است."
+      en: "Herr Klein is *er* (he), so the form is *möchte*, and the [[infinitiv]] is at the end. The sentence is correct."
+      fa: "آقای کلاین مثل *er* (او) است، پس شکل فعل *möchte* است و [[infinitiv]] آخر جمله آمده است. جمله درست است."
       de: "Bei *er* heißt es *möchte*, der Infinitiv steht am Ende. Der Satz ist richtig."
   - id: q9
     type: true-false
     prompt: Sie möcht ein Eis essen.
     answer: false
     explanation:
-      en: "With *sie* (singular) the form is *möchte*, and with *sie* (plural) *möchten*; *möcht* is never right."
-      fa: "با *sie* مفرد صورت فعل *möchte* است و با *sie* جمع *möchten*؛ *möcht* هیچ‌گاه درست نیست."
+      en: "With *sie* (she) the form is *möchte*, and with *sie* (they) *möchten*. *Möcht* is never right."
+      fa: "با *sie* (او) شکل فعل *möchte* است و با *sie* (آن‌ها) *möchten*. *möcht* هیچ‌وقت درست نیست."
       de: "Bei *sie* (Singular) heißt es *möchte*, bei *sie* (Plural) *möchten*. *Möcht* ist nie richtig."
   - id: q10
     type: true-false
     prompt: Wir möchten jetzt nach Hause.
     answer: true
     explanation:
-      en: "The meaning is clear, so the infinitive (*gehen*) can be left out. The sentence is correct."
-      fa: "معنا روشن است، پس مصدر (*gehen*) را می‌توان انداخت. جمله درست است."
+      en: "The meaning is clear, so the second verb (*gehen*) can be left out. The sentence is correct."
+      fa: "معنا روشن است، پس لازم نیست فعل دوم (*gehen*) بیاید. جمله درست است."
       de: "Die Bedeutung ist klar. Der Infinitiv (*gehen*) kann fehlen. Der Satz ist richtig."
   - id: q11
     type: find-error
@@ -206,15 +218,15 @@ questions:
     answer: möchten
     explanation:
       en: "With *ihr* the form is *möchtet*: *Ihr möchtet heute Pizza essen.*"
-      fa: "با *ihr* صورت فعل *möchtet* است: *Ihr möchtet heute Pizza essen.*"
+      fa: "با *ihr* شکل فعل *möchtet* است: *Ihr möchtet heute Pizza essen.*"
       de: "Bei *ihr* heißt es *möchtet*: *Ihr möchtet heute Pizza essen.*"
   - id: q12
     type: find-error
     prompt: Ich möchte morgen nach Berlin fahre.
     answer: fahre
     explanation:
-      en: "The second verb is an infinitive: *Ich möchte morgen nach Berlin fahren.*"
-      fa: "فعل دوم مصدر است: *Ich möchte morgen nach Berlin fahren.*"
+      en: "The second verb is an [[infinitiv]]: *Ich möchte morgen nach Berlin fahren.*"
+      fa: "فعل دوم به شکل [[infinitiv]] می‌آید: *Ich möchte morgen nach Berlin fahren.*"
       de: "Das zweite Verb steht im Infinitiv: *Ich möchte morgen nach Berlin fahren.*"
   - id: q13
     type: word-order
@@ -222,8 +234,8 @@ questions:
       - [möchten, Sie, etwas, essen]
     end: "?"
     explanation:
-      en: "In a yes/no question *möchten* comes first, and the infinitive stays at the end."
-      fa: "در پرسش بله یا نه *möchten* در آغاز می‌آید و مصدر در پایان جمله می‌ماند."
+      en: "In a yes/no question *möchten* comes first, and the [[infinitiv]] stays at the end."
+      fa: "در سؤالی که جوابش بله یا نه است، *möchten* اول جمله می‌آید و [[infinitiv]] آخر جمله می‌ماند."
       de: "In der Ja/Nein-Frage steht *möchten* am Anfang. Der Infinitiv bleibt am Ende."
   - id: q14
     type: word-order
@@ -231,24 +243,24 @@ questions:
       - [wohin, möchtest, du, fahren]
     end: "?"
     explanation:
-      en: "After the question word comes *möchtest* in position 2; the infinitive goes to the end."
-      fa: "پس از واژهٔ پرسشی، *möchtest* در جایگاه دوم می‌آید و مصدر به پایان جمله می‌رود."
+      en: "After the [[fragewort]] *wohin* comes *möchtest*, in [[position-2]]. The [[infinitiv]] goes to the end."
+      fa: "اول *wohin* می‌آید، که یک [[fragewort]] است. بعد *möchtest* در [[position-2]] می‌آید و [[infinitiv]] آخر جمله."
       de: "Nach dem Fragewort steht *möchtest* auf Position 2. Der Infinitiv steht am Ende."
   - id: q15
     type: typed-gap-fill
     prompt: Guten Tag, ich ___ (möchte) ein Ticket nach Hamburg kaufen.
     answers: [möchte]
     explanation:
-      en: With *ich* the form is *möchte*.
-      fa: با *ich* صورت فعل *möchte* است.
+      en: "With *ich* the form is *möchte*."
+      fa: "با *ich* شکل فعل *möchte* است."
       de: Bei *ich* heißt es *möchte*.
   - id: q16
     type: typed-gap-fill
     prompt: Lena und Max ___ (möchte) im Sommer ans Meer fahren.
     answers: [möchten]
     explanation:
-      en: "*Lena und Max* is *sie* (plural): the form is *möchten*."
-      fa: "*Lena und Max* سوم‌شخص جمع است (*sie*): صورت فعل *möchten* است."
+      en: "*Lena und Max* is *sie* (they), so the form is *möchten*."
+      fa: "لنا و ماکس مثل *sie* (آن‌ها) هستند، پس شکل فعل *möchten* است."
       de: "*Lena und Max* ist *sie* (Plural). Die Form ist *möchten*."
   - id: q17
     type: matching
@@ -259,7 +271,7 @@ questions:
       - [ihr, möchtet]
     explanation:
       en: "The forms of *möchte*: *ich möchte*, *du möchtest*, *wir möchten*, *ihr möchtet*."
-      fa: "صورت‌های *möchte*: *ich möchte*، *du möchtest*، *wir möchten*، *ihr möchtet*."
+      fa: "شکل‌های *möchte*: *ich möchte*، *du möchtest*، *wir möchten*، *ihr möchtet*."
       de: "Die Formen von *möchte*: *ich möchte*, *du möchtest*, *wir möchten*, *ihr möchtet*."
 
 review:

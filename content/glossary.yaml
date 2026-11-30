@@ -6,7 +6,9 @@
 #
 # `equivalent` is the term's name in the grammar of the reader's language,
 # where it has one: Persian grammar's name in `fa`, an everyday English name
-# in `en`. The page shows it beside the name at the first mention.
+# in `en`. The page shows it beside the name at the first mention. A
+# translation of the German name is not an equivalent: a term that only
+# German has (*Satzklammer*, *Nullartikel*) has none (persian-style.md, §3).
 
 # --- Words everyone knows: Persian keeps its own name -----------------------
 
@@ -71,6 +73,33 @@
       کلمهٔ پیش از مفعول ممکن است شکلش عوض شود: *ein Apfel* می‌شود *einen
       Apfel*.
 
+- id: plural
+  name:
+    en: plural
+    fa: جمع
+  explanation:
+    en: >-
+      The form of a noun for more than one: *das Kind*, *die Kinder* (the
+      child, the children). In the plural every noun goes with *die*. English
+      mostly adds "-s", but German has several plural forms, so learn the
+      plural with each noun.
+    fa: >-
+      شکل اسم برای بیش از یکی: *das Kind*، *die Kinder* (بچه، بچه‌ها). در جمع
+      همهٔ اسم‌ها با *die* می‌آیند. در فارسی معمولاً «ها» به اسم اضافه می‌شود،
+      ولی در زبان آلمانی جمع شکل‌های مختلفی دارد و باید آن را با هر اسم یاد
+      گرفت.
+
+- id: singular
+  name:
+    en: singular
+    fa: مفرد
+  explanation:
+    en: >-
+      The form of a noun for one: *der Tisch* (the table). It is the form the
+      dictionary gives first.
+    fa: >-
+      شکل اسم برای یکی: *der Tisch* (میز). دیکشنری اول همین شکل را می‌آورد.
+
 # --- The cases ---------------------------------------------------------------
 
 - id: kasus
@@ -104,11 +133,11 @@
     en: >-
       The form of the subject. It is the form the dictionary gives: *der
       Mann*. After *sein* (to be) a noun has this form too: *Das ist mein
-      Bruder.* (This is my brother)
+      Bruder.* (This is my brother).
     fa: >-
       شکلی که فاعل جمله دارد. همان شکلی است که در دیکشنری می‌بینید: *der
       Mann*. بعد از *sein* (بودن) هم اسم همین شکل را دارد: *Das ist mein
-      Bruder.* (این برادر من است)
+      Bruder.* (این برادر من است).
 
 - id: akkusativ
   name:
@@ -147,6 +176,23 @@
       می‌دهم). بعد از *mit* (با)، *bei* (پیش) و *zu* (به) هم همین شکل می‌آید.
       در این شکل *der* و *das* می‌شوند *dem*، و *die* می‌شود *der*.
 
+- id: genitiv
+  name:
+    en: "*Genitiv*"
+    fa: "*Genitiv*"
+  equivalent:
+    en: genitive
+    fa: حالت ملکی
+  explanation:
+    en: >-
+      The form that shows whose something is. With a name it is just an
+      *-s*: *Annas Buch* (Anna's book). English does the same with "'s", but
+      German writes no apostrophe.
+    fa: >-
+      شکلی که نشان می‌دهد چیزی مال کیست. با یک نام، فقط یک *-s* به نام
+      اضافه می‌شود: *Annas Buch* (کتاب آنا). در فارسی صاحب بعد از آن چیز
+      می‌آید، ولی در زبان آلمانی پیش از آن.
+
 # --- Tenses and verb forms ----------------------------------------------------
 
 - id: praesens
@@ -160,7 +206,7 @@
     en: >-
       The tense for what happens now or usually: *Ich arbeite.* (I work). It
       is also used for the future: *Morgen fahre ich nach Berlin.* (Tomorrow
-      I'm going to Berlin)
+      I'm going to Berlin).
     fa: >-
       زمانی از فعل برای کاری که الان یا همیشه انجام می‌شود: *Ich arbeite.*
       (کار می‌کنم). برای آینده هم به کار می‌رود: *Morgen fahre ich nach
@@ -198,13 +244,13 @@
       Hause.* (She went home). It is used a lot in written stories and
       reports. In speech German speakers use it mainly for a few common verbs,
       such as *sein* (to be) and *haben* (to have): *Ich war müde.* (I was
-      tired)
+      tired).
     fa: >-
       زمان گذشته‌ای که فقط یک کلمه است، مثل «رفت» در فارسی: *Sie ging nach
       Hause.* (به خانه رفت). در داستان و گزارش نوشته‌شده زیاد به کار می‌رود.
       در حرف زدن، آلمانی‌زبان‌ها آن را بیشتر برای چند فعل پرکاربرد به کار
       می‌برند، مثل *sein* (بودن) و *haben* (داشتن): *Ich war müde.* (خسته
-      بودم)
+      بودم).
 
 - id: plusquamperfekt
   name:
@@ -225,6 +271,24 @@
       با *hatte* یا *war* و شکلی از فعل اصلی مثل *gegessen* ساخته می‌شود.
       درست مثل «خورده بودم» در فارسی است.
 
+- id: futur-1
+  name:
+    en: "*Futur I*"
+    fa: "*Futur I*"
+  equivalent:
+    en: future tense
+    fa: زمان آینده
+  explanation:
+    en: >-
+      The tense for what will happen: *Ich werde dich anrufen.* (I will call
+      you). It is made of a form of *werden* and the dictionary form of the
+      main verb, like English "will call". Unlike in English, the main verb
+      goes to the end of the sentence.
+    fa: >-
+      زمانی برای کاری که بعداً انجام می‌شود: *Ich werde dich anrufen.* (به تو
+      زنگ خواهم زد). با شکلی از *werden* و مصدر فعل اصلی ساخته می‌شود، مثل
+      «خواهم زد» در فارسی. ولی در زبان آلمانی فعل اصلی به آخر جمله می‌رود.
+
 - id: partizip-2
   name:
     en: "*Partizip II*"
@@ -242,6 +306,23 @@
       شکلی از فعل که در *Perfekt* (گذشتهٔ نقلی) آخر جمله می‌آید: *gearbeitet*
       از *arbeiten* و *gegangen* از *gehen*. بیشتر این شکل‌ها با *ge-* شروع
       می‌شوند و با *-t* یا *-en* تمام می‌شوند. مثل «رفته» در «رفته‌ام» است.
+
+- id: partizip-1
+  name:
+    en: "*Partizip I*"
+    fa: "*Partizip I*"
+  equivalent:
+    en: present participle
+    fa: صفت فاعلی
+  explanation:
+    en: >-
+      The form of a verb that ends in *-d*: *lachend* from *lachen* (to
+      laugh). It says that someone is doing something at that moment, like
+      English "laughing" in "the laughing child": *das lachende Kind*.
+    fa: >-
+      شکلی از فعل که با *-d* تمام می‌شود: *lachend* از *lachen* (خندیدن). این
+      شکل می‌گوید کسی همان لحظه کاری را انجام می‌دهد: *das lachende Kind*
+      (بچهٔ خندان). مثل «خندان» از «خندیدن» در فارسی است.
 
 - id: infinitiv
   name:
@@ -292,6 +373,26 @@
       کنم) فقط *kann* با *ich* جور شده است و *schwimmen* همان شکل دیکشنری
       است.
 
+- id: vollverb
+  name:
+    en: "*Vollverb*"
+    fa: "*Vollverb*"
+  equivalent:
+    en: main verb
+    fa: فعل اصلی
+  explanation:
+    en: >-
+      A verb used with its own meaning: in *Es wird dunkel.* (It's getting
+      dark), *werden* means "become". The same *werden* can also lose its own
+      meaning and only build the passive or the future with another verb.
+      English "have" works the same way: "I have a car", but "I have worked".
+    fa: >-
+      فعلی که معنای خودش را دارد: در *Es wird dunkel.* (هوا تاریک می‌شود)،
+      *werden* یعنی «شدن». همین *werden* گاهی معنای خودش را ندارد و فقط با
+      یک فعل دیگر *Passiv* (مجهول) یا *Futur I* (زمان آینده) را می‌سازد. در
+      فارسی هم «شدن» در «تاریک شد» معنای خودش را دارد، ولی در «نوشته شد» فقط
+      مجهول را می‌سازد.
+
 - id: modalverb
   name:
     en: modal verb
@@ -304,13 +405,30 @@
       wanted: *können* (can), *müssen* (must), *dürfen* (may), *wollen*
       (want) and a few more. It always goes with a second verb, which stands
       at the end in its dictionary form: *Ich kann heute nicht kommen.* (I
-      can't come today)
+      can't come today).
     fa: >-
       فعلی که می‌گوید کاری ممکن، لازم، مجاز یا خواستنی است: *können*
       (توانستن)، *müssen* (باید)، *dürfen* (اجازه داشتن)، *wollen* (خواستن) و
       چند فعل دیگر. همیشه با یک فعل دوم می‌آید که به شکل مصدر در آخر جمله
       است: *Ich kann heute nicht kommen.* (امروز نمی‌توانم بیایم). در فارسی
       فعل دوم هم با فاعل جور می‌شود («بیایم»)، ولی در زبان آلمانی نه.
+
+- id: satzklammer
+  name:
+    en: "*Satzklammer*"
+    fa: "*Satzklammer*"
+  explanation:
+    en: >-
+      The frame that two parts of the verb make around the rest of a
+      sentence: one part stands in second place, the other at the very end.
+      In *Ich kann heute nicht kommen.* (I can't come today), *kann* and
+      *kommen* make the frame. English keeps the two parts together: "can
+      come".
+    fa: >-
+      قابی که دو بخش فعل دور بقیهٔ جمله می‌سازند: یک بخش در جای دوم جمله است
+      و بخش دیگر در آخر جمله. در *Ich kann heute nicht kommen.* (امروز
+      نمی‌توانم بیایم)، *kann* و *kommen* این قاب را می‌سازند. *Perfekt*
+      (گذشتهٔ نقلی) و *trennbares Verb* (فعل جداشدنی) هم همین قاب را می‌سازند.
 
 - id: trennbares-verb
   name:
@@ -332,6 +450,181 @@
       که با *dass* (که) یا *weil* (چون) شروع شود، فعل یک‌جا در آخر جمله
       می‌ماند: *…, dass ich dich anrufe.*
 
+- id: untrennbares-verb
+  name:
+    en: inseparable verb
+    fa: "*untrennbares Verb*"
+  equivalent:
+    fa: فعل جدانشدنی
+  explanation:
+    en: >-
+      A verb whose first part never splits off: *verstehen* (to understand),
+      *bekommen* (to get). Most of them start with *be-*, *ver-*, *er-* or
+      *ent-*. Such a verb stays one word in every sentence: *Ich verstehe
+      dich.* (I understand you).
+    fa: >-
+      فعلی که بخش اولش هیچ‌وقت جدا نمی‌شود، مثل *verstehen* (فهمیدن) و
+      *bekommen* (گرفتن). بیشتر این فعل‌ها با *be-*، *ver-*، *er-* یا *ent-*
+      شروع می‌شوند. چنین فعلی در هر جمله‌ای یک کلمه می‌ماند: *Ich verstehe
+      dich.* (حرفت را می‌فهمم).
+
+- id: praefix
+  name:
+    en: prefix
+    fa: "*Präfix*"
+  equivalent:
+    fa: پیشوند
+  explanation:
+    en: >-
+      A short part at the start of a word that changes its meaning: *an-* in
+      *ankommen* (to arrive), made from *kommen* (to come). English has
+      prefixes too, such as "un-" in "unhappy".
+    fa: >-
+      بخش کوتاهی در اول کلمه که معنای آن را عوض می‌کند: *an-* در *ankommen*
+      (رسیدن)، که از *kommen* (آمدن) ساخته شده است. در فارسی هم «بر» در
+      «برگشتن» همین کار را می‌کند.
+
+- id: suffix
+  name:
+    en: suffix
+    fa: "*Suffix*"
+  equivalent:
+    fa: پسوند
+  explanation:
+    en: >-
+      A short part at the end of a word that makes a new word from it:
+      *-er* in *der Fahrer* (the driver), made from *fahren* (to drive).
+      English has suffixes too, such as "-er" in "driver".
+    fa: >-
+      بخش کوتاهی در آخر کلمه که از آن کلمهٔ تازه‌ای می‌سازد: *-er* در *der
+      Fahrer* (راننده)، که از *fahren* (راندن) ساخته شده است. در فارسی هم
+      «ـنده» در «راننده» همین کار را می‌کند.
+
+- id: imperativ
+  name:
+    en: imperative
+    fa: "*Imperativ*"
+  equivalent:
+    fa: فعل امر
+  explanation:
+    en: >-
+      The form of a verb for asking or telling someone to do something:
+      *Komm!* (come). As in English, the verb comes first. German has one
+      form for *du*, one for *ihr* and one for *Sie*: *Komm!*, *Kommt!*,
+      *Kommen Sie!*
+    fa: >-
+      شکلی از فعل برای این‌که از کسی بخواهید کاری بکند: *Komm!* (بیا). در
+      فارسی دو شکل داریم، برای یک نفر «بیا» و برای چند نفر «بیایید». در زبان
+      آلمانی سه شکل هست، برای *du*، *ihr* و *Sie*: *Komm!*، *Kommt!*،
+      *Kommen Sie!*
+
+- id: konjunktiv-2
+  name:
+    en: "*Konjunktiv II*"
+    fa: "*Konjunktiv II*"
+  equivalent:
+    en: conditional
+    fa: وجه شرطی
+  explanation:
+    en: >-
+      The form of a verb for what is not real, such as a wish or an imagined
+      condition, and for politeness: *Ich hätte gern einen Kaffee.* (I'd like
+      a coffee). Its common forms are the simple past with two dots on the
+      vowel: *hatte* becomes *hätte*, *konnte* becomes *könnte*. It works much
+      like English "would" and "could", as in "if I had time, I would come".
+    fa: >-
+      شکلی از فعل برای چیزی که واقعی نیست، مثل آرزو یا شرطی که فقط در خیال
+      است، و برای ادب: *Ich hätte gern einen Kaffee.* (یک قهوه می‌خواستم).
+      شکل‌های پرکاربردش همان گذشتهٔ ساده‌اند با دو نقطه روی حرف صدادار:
+      *hatte* می‌شود *hätte* و *konnte* می‌شود *könnte*. در فارسی هم برای
+      این‌ها اغلب فعل گذشته می‌آید: «یک قهوه می‌خواستم»، «کاش خانه بودم»،
+      «اگر وقت داشتم، می‌آمدم».
+
+- id: indikativ
+  name:
+    en: "*Indikativ*"
+    fa: "*Indikativ*"
+  equivalent:
+    en: indicative
+    fa: وجه اخباری
+  explanation:
+    en: >-
+      The ordinary form of a verb, for what is real: *Ich habe Zeit.* (I have
+      time). Most sentences, in German as in English, are in this form. For
+      wishes and what is only imagined, German has another form, the
+      *Konjunktiv II*.
+    fa: >-
+      شکل معمولی فعل، برای چیزی که واقعی است: *Ich habe Zeit.* (وقت دارم).
+      بیشتر جمله‌ها، در زبان آلمانی و در فارسی، همین شکل را دارند. برای آرزو
+      و خیال، زبان آلمانی شکل دیگری دارد: *Konjunktiv II* (وجه شرطی).
+
+- id: konjunktiv-1
+  name:
+    en: "*Konjunktiv I*"
+    fa: "*Konjunktiv I*"
+  explanation:
+    en: >-
+      A form of the verb that the news and formal texts use to pass on what
+      someone said: *Er sagt, er sei krank.* (He says he is ill). *Sei* is
+      this form of *sein*, and *habe* of *haben*. In everyday speech, German
+      speakers say *dass er krank ist* instead.
+    fa: >-
+      شکلی از فعل که خبرها و متن‌های رسمی برای نقل حرف کسی به کار می‌برند:
+      *Er sagt, er sei krank.* (می‌گوید بیمار است). *sei* این شکل از *sein*
+      است و *habe* این شکل از *haben*. آلمانی‌زبان‌ها در حرف زدن روزمره
+      به‌جایش می‌گویند *dass er krank ist*.
+
+- id: stamm
+  name:
+    en: stem
+    fa: "*Stamm*"
+  equivalent:
+    fa: بن فعل
+  explanation:
+    en: >-
+      The part of a verb that the endings are added to. To find it, take
+      *-en* off the dictionary form: *wohnen* (to live) gives *wohn-*, and
+      *ich wohne* (I live) is *wohn-* with *-e*. In English, "work" in
+      "works" is a stem too.
+    fa: >-
+      بخشی از فعل که *Endung* (شناسه) به آن اضافه می‌شود. برای پیدا کردنش،
+      *-en* را از آخر شکل دیکشنری فعل بردارید: *wohnen* (زندگی کردن) می‌شود
+      *wohn-*. در فارسی هم «خوان» در «می‌خوانم» و «می‌خوانی» بن فعل است.
+
+- id: endung
+  name:
+    en: ending
+    fa: "*Endung*"
+  equivalent:
+    fa: شناسه
+  explanation:
+    en: >-
+      The end of a verb that changes to fit the subject: *-e* in *ich wohne*
+      (I live), *-st* in *du wohnst* (you live). English has only one such
+      ending, the -s in "he lives"; German has one for every subject.
+    fa: >-
+      آخر فعل، که با فاعل عوض می‌شود: *-e* در *ich wohne* (زندگی می‌کنم) و
+      *-st* در *du wohnst* (زندگی می‌کنی). در فارسی هم همین‌طور است: «ـم» در
+      «می‌روم» و «ـی» در «می‌روی».
+
+- id: regelmaessig
+  name:
+    en: regular
+    fa: "*regelmäßig*"
+  equivalent:
+    fa: باقاعده
+  explanation:
+    en: >-
+      A verb that follows the usual rule in all its forms. In the present
+      its stem stays the same and only the ending changes: *ich wohne*, *du
+      wohnst* (I live, you live). Its past forms follow one rule too:
+      *machen*, *machte*, *gemacht* (make, made, made).
+    fa: >-
+      فعلی که همهٔ شکل‌هایش از قاعدهٔ معمول پیروی می‌کند. در زمان حال،
+      *Stamm* (بن فعل) آن ثابت می‌ماند و فقط *Endung* (شناسه) عوض می‌شود:
+      *ich wohne*، *du wohnst* (زندگی می‌کنم، زندگی می‌کنی). شکل‌های گذشته‌اش
+      هم با یک قاعده ساخته می‌شوند: *machen*، *machte*، *gemacht* (درست کردن).
+
 - id: unregelmaessig
   name:
     en: irregular
@@ -340,13 +633,66 @@
     fa: بی‌قاعده
   explanation:
     en: >-
-      A verb whose past forms follow no rule and must be learnt: *gehen*,
-      *ging*, *gegangen* (go, went, gone). A regular verb builds them by one
-      fixed rule: *machen*, *machte*, *gemacht* (make, made, made).
+      A verb that does not follow the usual rule, so its forms must be
+      learnt. Some change already in the present: *sein* (to be) gives *ich
+      bin*, *du bist*, and *sprechen* (to speak) gives *du sprichst*. Their
+      past forms must be learnt too: *gehen*, *ging*, *gegangen* (go, went,
+      gone).
     fa: >-
-      فعلی که شکل‌های گذشته‌اش از قاعده پیروی نمی‌کند و باید آن‌ها را حفظ کرد:
-      *gehen*، *ging*، *gegangen* (رفتن). فعل باقاعده شکل‌هایش را با یک قاعدهٔ
-      ثابت می‌سازد: *machen*، *machte*، *gemacht* (درست کردن).
+      فعلی که از قاعدهٔ معمول پیروی نمی‌کند و شکل‌هایش را باید حفظ کرد.
+      بعضی از این فعل‌ها در زمان حال هم شکل خاص خودشان را دارند: *sein*
+      (بودن) می‌شود *ich bin* و *du bist*، و *sprechen* (حرف زدن) می‌شود *du
+      sprichst*. شکل‌های گذشته‌شان را هم باید حفظ کرد: *gehen*، *ging*،
+      *gegangen* (رفتن).
+
+- id: gemischtes-verb
+  name:
+    en: mixed verb
+    fa: "*gemischtes Verb*"
+  explanation:
+    en: >-
+      A verb whose *Partizip II* (past participle) ends in *-t*, like a
+      regular verb, but whose vowel changes, like an irregular one: *bringen*,
+      *gebracht* (bring, brought). There are only a few, so learn them by
+      heart.
+    fa: >-
+      فعلی که *Partizip II* (صفت مفعولی) آن مثل فعل باقاعده با *-t* تمام
+      می‌شود، ولی حرف صدادارش مثل فعل بی‌قاعده عوض می‌شود: *bringen*،
+      *gebracht* (آوردن، آورده). تعداد این فعل‌ها کم است و باید حفظشان کرد.
+
+- id: aktiv
+  name:
+    en: active
+    fa: "*Aktiv*"
+  equivalent:
+    fa: معلوم
+  explanation:
+    en: >-
+      A sentence in which the subject does the action: *Mein Vater kocht das
+      Essen.* (My father cooks the food). Most sentences are active. In the
+      passive it is the other way round: the action is done to the subject.
+    fa: >-
+      جمله‌ای که در آن فاعل کار را انجام می‌دهد: *Mein Vater kocht das
+      Essen.* (پدرم غذا را می‌پزد). بیشتر جمله‌ها این‌طورند. در *Passiv*
+      (مجهول) برعکس است و کار روی فاعل انجام می‌شود.
+
+- id: passiv
+  name:
+    en: passive
+    fa: "*Passiv*"
+  equivalent:
+    fa: مجهول
+  explanation:
+    en: >-
+      A sentence that says what is done, not who does it: *Das Auto wird
+      repariert.* (The car is being repaired). The thing the action is done
+      to is the subject. English builds it with "be", German with *werden*
+      (to become).
+    fa: >-
+      جمله‌ای که می‌گوید چه کاری انجام می‌شود، نه این‌که چه کسی آن را انجام
+      می‌دهد: *Das Auto wird repariert.* (ماشین تعمیر می‌شود). چیزی که کار
+      روی آن انجام می‌شود فاعل جمله است. این جمله مثل فارسی با «شدن» ساخته
+      می‌شود: *wird* همان «می‌شود» است.
 
 # --- What a verb needs --------------------------------------------------------
 
@@ -361,7 +707,7 @@
       A part of the sentence that the verb needs to make the sentence
       complete, such as an object or a place. *Suchen* (to look for) is not
       complete without the thing you look for: *Ich suche meinen Schlüssel.*
-      (I'm looking for my key)
+      (I'm looking for my key).
     fa: >-
       بخشی از جمله که فعل به آن نیاز دارد تا جمله کامل شود، مثل مفعول یا یک
       جا. *suchen* (دنبال چیزی گشتن) بدون آن چیز کامل نیست: *Ich suche meinen
@@ -417,7 +763,131 @@
       بگیرید. این حرف اضافه اغلب با فارسی فرق دارد: *auf* معمولاً یعنی
       «روی»، ولی *warten auf* یعنی «منتظر کسی یا چیزی بودن».
 
+- id: reflexives-verb
+  name:
+    en: reflexive verb
+    fa: "*reflexives Verb*"
+  equivalent:
+    fa: فعل انعکاسی
+  explanation:
+    en: >-
+      A verb that is learned with *sich*, such as *sich freuen* (to be glad).
+      In a sentence, a pronoun that points back to the subject stands in
+      place of *sich*: *Ich freue mich.* (I'm glad) English often has no
+      "myself" there, but German needs the pronoun.
+    fa: >-
+      فعلی که همراه *sich* یاد گرفته می‌شود، مثل *sich freuen* (خوشحال
+      شدن). در جمله به‌جای *sich* ضمیری می‌آید که به خود فاعل برمی‌گردد:
+      *Ich freue mich.* (خوشحالم). در فارسی خیلی از این فعل‌ها «خود» ندارند،
+      ولی در زبان آلمانی این ضمیر لازم است.
+
 # --- Other kinds of words -----------------------------------------------------
+
+- id: artikel
+  name:
+    en: article
+    fa: "*Artikel*"
+  equivalent:
+    fa: حرف تعریف
+  explanation:
+    en: >-
+      The short word before a noun: *der*, *die* or *das* (the), or *ein* or
+      *eine* (a). Each German noun goes with its own *der*, *die* or *das*, so
+      learn it with the noun: *der Tisch* (the table). English has one word
+      for "the"; German has three.
+    fa: >-
+      کلمهٔ کوتاهی پیش از اسم: *der*، *die* و *das*، یا *ein* و *eine* (یک).
+      هر اسم در زبان آلمانی با یکی از *der*، *die* یا *das* می‌آید و باید آن
+      را همراه اسم یاد گرفت: *der Tisch* (میز). فارسی چنین کلمه‌ای ندارد و
+      فقط «یک» در «یک میز» شبیه *ein* است.
+
+- id: possessivartikel
+  name:
+    en: "*Possessivartikel*"
+    fa: "*Possessivartikel*"
+  equivalent:
+    en: possessive adjective
+    fa: صفت ملکی
+  explanation:
+    en: >-
+      A word before a noun that says whose it is, like English "my" and
+      "your": *mein Bruder* (my brother), *dein Auto* (your car). Its end
+      changes just as the end of *ein* does: *meine Mutter* (my mother).
+    fa: >-
+      کلمه‌ای پیش از اسم که می‌گوید آن چیز مال کیست: *mein Bruder* (برادرم)،
+      *dein Auto* (ماشینت). در فارسی «ـم» و «ـت» در آخر اسم همین کار را
+      می‌کنند. آخر این کلمه مثل آخر *ein* عوض می‌شود: *meine Mutter* (مادرم).
+
+- id: possessivpronomen
+  name:
+    en: "*Possessivpronomen*"
+    fa: "*Possessivpronomen*"
+  equivalent:
+    en: possessive pronoun
+    fa: ضمیر ملکی
+  explanation:
+    en: >-
+      A word that stands alone, without its noun, and says whose something
+      is, like English "mine" and "yours": *Das ist meiner.* (That's mine).
+      Unlike "mine", its end changes with the noun it stands for: *meiner*,
+      *meine*, *meins*.
+    fa: >-
+      کلمه‌ای که بدون اسم می‌آید و می‌گوید چیزی مال کیست، مثل «مال من» و
+      «مال تو»: *Das ist meiner.* (مال من است). «مال من» هیچ‌وقت عوض
+      نمی‌شود، ولی آخر این کلمه با اسمی که جایش آمده عوض می‌شود: *meiner*،
+      *meine*، *meins*.
+
+- id: demonstrativartikel
+  name:
+    en: "*Demonstrativartikel*"
+    fa: "*Demonstrativartikel*"
+  equivalent:
+    en: demonstrative adjective
+    fa: صفت اشاره
+  explanation:
+    en: >-
+      A word before a noun that points to one particular thing, like English
+      "this": *dieser Zug* (this train). It takes the place of *der*, *die* or
+      *das*, and its end follows theirs: *diese Jacke* (this jacket).
+    fa: >-
+      کلمه‌ای پیش از اسم که به یک چیز مشخص اشاره می‌کند، مثل «این» در «این
+      قطار»: *dieser Zug* (این قطار). جای *der*، *die* یا *das* را می‌گیرد و
+      آخرش مثل آخر آن‌ها عوض می‌شود: *diese Jacke* (این کاپشن).
+
+- id: demonstrativpronomen
+  name:
+    en: "*Demonstrativpronomen*"
+    fa: "*Demonstrativpronomen*"
+  equivalent:
+    en: demonstrative pronoun
+    fa: ضمیر اشاره
+  explanation:
+    en: >-
+      *Der*, *die* or *das* standing alone, without a noun, for a person or a
+      thing just named, like English "that one": *Die Jacke? Die ist gut!*
+      (The jacket? That one's good!) It is very common in speech.
+    fa: >-
+      *der*، *die* یا *das* که بدون اسم می‌آید و جای اسمی را می‌گیرد که همین
+      الان گفته شد، مثل «این یکی» در فارسی: *Die Jacke? Die ist gut!* (کاپشن؟
+      این یکی خوب است!) در حرف زدن خیلی به کار می‌رود.
+
+- id: frageartikel
+  name:
+    en: "*Frageartikel*"
+    fa: "*Frageartikel*"
+  equivalent:
+    fa: صفت پرسشی
+  explanation:
+    en: >-
+      *Welcher* before a noun, like English "which": *Welcher Bus fährt zum
+      Bahnhof?* (Which bus goes to the station?) It asks for one out of
+      several, and its end changes with the noun after it: *welche Farbe*
+      (which colour).
+    fa: >-
+      کلمهٔ *welcher* پیش از اسم، مثل «کدام» در فارسی: *Welcher Bus fährt zum
+      Bahnhof?* (کدام اتوبوس به ایستگاه قطار می‌رود؟) با آن یکی را از میان
+      چند چیز می‌پرسید. آخرش با اسم بعد از آن عوض می‌شود: *welche Farbe*
+      (کدام رنگ).
 
 - id: praeposition
   name:
@@ -436,6 +906,58 @@
       شکلی بگیرد: *mit dem Bus* (با اتوبوس)، *für den Mann* (برای مرد). در
       فارسی حرف اضافه شکل اسم را عوض نمی‌کند.
 
+- id: wechselpraeposition
+  name:
+    en: two-way preposition
+    fa: "*Wechselpräposition*"
+  explanation:
+    en: >-
+      A preposition such as *in*, *an* or *auf*, after which the noun can
+      have two forms. When it says where something is, the noun is in the
+      *Dativ* (dative): *Ich bin in der Küche.* (I'm in the kitchen). When it
+      says where someone goes, the noun is in the *Akkusativ* (accusative):
+      *Ich gehe in die Küche.* (I'm going into the kitchen).
+    fa: >-
+      نوعی *Präposition* (حرف اضافه)، مثل *in*، *an* یا *auf*، که اسم بعد از
+      آن دو شکل می‌تواند داشته باشد. وقتی بگوید چیزی کجاست، اسم در *Dativ*
+      (حالت مفعول باواسطه) است: *Ich bin in der Küche.* (در آشپزخانه هستم).
+      وقتی بگوید کسی به کجا می‌رود، اسم در *Akkusativ* (حالت مفعولی) است:
+      *Ich gehe in die Küche.* (به آشپزخانه می‌روم).
+
+- id: personalpronomen
+  name:
+    en: personal pronoun
+    fa: "*Personalpronomen*"
+  equivalent:
+    fa: ضمیر شخصی
+  explanation:
+    en: >-
+      A short word that stands for a person or a thing, like English "I",
+      "you" and "she": *ich*, *du*, *er*, *sie* … In *Wo ist der Schlüssel?
+      – Er liegt hier.* (Where is the key? – It's here), *er* stands for *der
+      Schlüssel*.
+    fa: >-
+      کلمهٔ کوتاهی که جای اسم یک آدم یا یک چیز را می‌گیرد، مثل «من»، «تو» و
+      «او» در فارسی: *ich*، *du*، *er*، *sie* و چند کلمهٔ دیگر. در *Wo ist der
+      Schlüssel? – Er liegt hier.* (کلید کجاست؟ – این‌جاست)، *er* جای *der
+      Schlüssel* را گرفته است.
+
+- id: reflexivpronomen
+  name:
+    en: reflexive pronoun
+    fa: "*Reflexivpronomen*"
+  equivalent:
+    fa: ضمیر انعکاسی
+  explanation:
+    en: >-
+      A pronoun that points back to the subject, the one who does the action:
+      *Ich wasche mich.* (I wash myself) Like "myself" and "himself", it
+      changes with the subject. With *er*, *sie* and *Sie* it is *sich*.
+    fa: >-
+      ضمیری که به خود فاعل جمله برمی‌گردد: *Ich wasche mich.* (خودم را
+      می‌شویم). مثل «خودم» و «خودش» در فارسی، با فاعل عوض می‌شود. با *er*،
+      *sie* و *Sie* شکلش *sich* است.
+
 - id: adjektiv
   name:
     en: adjective
@@ -447,12 +969,128 @@
       A word that says what someone or something is like: *groß* (big),
       *neu* (new), *müde* (tired). Before a noun its end changes: *ein neues
       Auto* (a new car). After *sein* (to be) it does not: *Das Auto ist
-      neu.* (The car is new)
+      neu.* (The car is new).
     fa: >-
       کلمه‌ای که می‌گوید کسی یا چیزی چطور است: *groß* (بزرگ)، *neu* (نو)،
       *müde* (خسته). پیش از اسم، آخرش عوض می‌شود: *ein neues Auto* (یک ماشین
       نو). بعد از *sein* (بودن) عوض نمی‌شود: *Das Auto ist neu.* (ماشین نو
-      است)
+      است).
+
+- id: adverb
+  name:
+    en: adverb
+    fa: "*Adverb*"
+  equivalent:
+    fa: قید
+  explanation:
+    en: >-
+      A word that says when, how often, where or how something happens:
+      *Ich komme morgen.* (I'm coming tomorrow). Its form does not change
+      with the rest of the sentence.
+    fa: >-
+      کلمه‌ای که می‌گوید کاری کی، هر چند وقت یک بار، کجا یا چطور انجام
+      می‌شود: *Ich komme morgen.* (فردا می‌آیم). شکلش با بقیهٔ جمله عوض
+      نمی‌شود. در فارسی هم «فردا» و «همیشه» قید هستند.
+
+- id: konjunktion
+  name:
+    en: conjunction
+    fa: "*Konjunktion*"
+  equivalent:
+    fa: حرف ربط
+  explanation:
+    en: >-
+      A word that joins two sentences, or two words: *und* (and), *oder*
+      (or), *aber* (but). *Ich bin müde, aber ich kann nicht schlafen.* (I'm
+      tired, but I can't sleep). English "and", "or" and "but" do the same.
+    fa: >-
+      کلمه‌ای که دو جمله یا دو کلمه را به هم وصل می‌کند: *und* (و)، *oder*
+      (یا)، *aber* (اما). *Ich bin müde, aber ich kann nicht schlafen.* (خسته‌ام،
+      اما نمی‌توانم بخوابم). در فارسی هم «و»، «یا» و «اما» همین کار را می‌کنند.
+
+- id: ordinalzahl
+  name:
+    en: ordinal number
+    fa: "*Ordinalzahl*"
+  equivalent:
+    fa: عدد ترتیبی
+  explanation:
+    en: >-
+      A number that gives a place in a row, like "first" or "third" in
+      English: *der dritte Mai* (the third of May). Written in figures, it
+      has a point after it: *der 3. Mai*.
+    fa: >-
+      عددی که جای چیزی را در یک ردیف نشان می‌دهد، مثل «اول» و «سوم» در
+      فارسی: *der dritte Mai* (سوم مه). وقتی با رقم نوشته شود، بعد از آن نقطه
+      می‌آید: *der 3. Mai*.
+
+- id: komparativ
+  name:
+    en: comparative
+    fa: "*Komparativ*"
+  equivalent:
+    fa: صفت تفضیلی
+  explanation:
+    en: >-
+      The form that says "more": *schneller* (faster), *besser* (better).
+      Most words add *-er*, as in English, but a few have their own form:
+      *gut* becomes *besser*. In German books it is the *Komparativ*.
+    fa: >-
+      شکلی که «بیشتر» را می‌گوید: *schneller* (تندتر)، *besser* (بهتر). در
+      فارسی «تر» به آخر صفت اضافه می‌شود و در زبان آلمانی معمولاً *-er*. چند
+      کلمه شکل خودشان را دارند، مثل *gut* که می‌شود *besser*.
+
+- id: superlativ
+  name:
+    en: superlative
+    fa: "*Superlativ*"
+  equivalent:
+    fa: صفت عالی
+  explanation:
+    en: >-
+      The form that says "most": *am schnellsten* (fastest), *am besten*
+      (best). It starts with *am* and ends in *-sten*. In German books it is
+      the *Superlativ*.
+    fa: >-
+      شکلی که «از همه بیشتر» را می‌گوید: *am schnellsten* (از همه تندتر)،
+      *am besten* (از همه بهتر). در فارسی «ترین» به آخر صفت اضافه می‌شود
+      («تندترین»). در زبان آلمانی *am* پیش از کلمه می‌آید و *-sten* به آخر
+      آن.
+
+- id: gradwort
+  name:
+    en: degree word
+    fa: "*Gradwort*"
+  equivalent:
+    fa: قید مقدار
+  explanation:
+    en: >-
+      A word such as *sehr* (very) or *ziemlich* (quite) that says how strong
+      an adjective is: *sehr müde* (very tired). It stands right before the
+      adjective and never changes, also when the adjective does: *ein sehr
+      großes Haus* (a very big house). English uses "very" and "quite" the
+      same way.
+    fa: >-
+      کلمه‌ای مثل *sehr* (خیلی) یا *ziemlich* (نسبتاً) که می‌گوید یک
+      *Adjektiv* (صفت) چقدر قوی است: *sehr müde* (خیلی خسته). بلافاصله پیش از
+      *Adjektiv* می‌آید و هیچ‌وقت عوض نمی‌شود: *ein sehr großes Haus* (یک
+      خانهٔ خیلی بزرگ). در فارسی «خیلی» و «کمی» همین کار را می‌کنند.
+
+- id: modalpartikel
+  name:
+    en: modal particle
+    fa: "*Modalpartikel*"
+  explanation:
+    en: >-
+      A short, unstressed word such as *doch*, *mal* or *denn* that changes
+      the tone of a sentence, not its facts: *Warte mal!* (wait a moment). It
+      never stands first in the sentence. English "just" in "just a moment"
+      works in a similar way.
+    fa: >-
+      کلمه‌ای کوتاه و بدون تأکید، مثل *doch*، *mal* یا *denn*، که لحن جمله
+      را عوض می‌کند، نه خبر آن را: *Warte mal!* (یک لحظه صبر کن). این کلمه
+      هیچ‌وقت اول جمله نمی‌آید. در فارسی هم «که» در «من که گفته بودم» همین
+      کار را می‌کند.
 
 - id: maskulin
   name:
@@ -469,6 +1107,39 @@
       یکی از سه جنس اسم در زبان آلمانی: اسم‌هایی که *der* می‌گیرند، مثل
       *der Tisch* (میز). جنس به خود کلمه مربوط است، نه به آن چیز؛ برای همین
       هر اسم را با *der*، *die* یا *das* یاد بگیرید. اسم‌های فارسی جنس ندارند.
+
+- id: feminin
+  name:
+    en: feminine
+    fa: "*feminin*"
+  equivalent:
+    fa: مؤنث
+  explanation:
+    en: >-
+      One of the three genders of German nouns: the nouns that take *die*,
+      such as *die Lampe* (the lamp). The gender belongs to the word, not to
+      the thing. In the plural every noun takes *die*, so there *die* says
+      nothing about the gender.
+    fa: >-
+      یکی از سه جنس اسم در زبان آلمانی: اسم‌هایی که *die* می‌گیرند، مثل
+      *die Lampe* (چراغ). جنس به خود کلمه مربوط است، نه به آن چیز. در جمع
+      همهٔ اسم‌ها *die* می‌گیرند، پس *die* در جمع چیزی دربارهٔ جنس نمی‌گوید.
+
+- id: neutral
+  name:
+    en: neuter
+    fa: "*neutral*"
+  equivalent:
+    fa: خنثی
+  explanation:
+    en: >-
+      One of the three genders of German nouns: the nouns that take *das*,
+      such as *das Buch* (the book). The gender belongs to the word, not to
+      the thing: *das Mädchen* (the girl) is neuter too.
+    fa: >-
+      یکی از سه جنس اسم در زبان آلمانی: اسم‌هایی که *das* می‌گیرند، مثل
+      *das Buch* (کتاب). جنس به خود کلمه مربوط است، نه به آن چیز: *das
+      Mädchen* (دختر) هم *das* می‌گیرد.
 
 - id: fragewort
   name:
@@ -519,7 +1190,196 @@
       دربارهٔ آدم، حرف اضافه را با *wen* یا *wem* می‌گویید: *Auf wen wartest
       du?* (منتظر چه کسی هستی؟)
 
+# --- Nouns and articles -------------------------------------------------------
+
+- id: genus
+  name:
+    en: gender
+    fa: "*Genus*"
+  equivalent:
+    fa: جنس دستوری
+  explanation:
+    en: >-
+      Every German noun belongs to one of three groups: masculine, feminine
+      or neuter. The word before the noun shows which: *der Tisch* (the
+      table), *die Lampe* (the lamp), *das Buch* (the book). English shows
+      gender only in "he", "she" and "it".
+    fa: >-
+      در زبان آلمانی هر اسم یکی از سه جنس را دارد: *maskulin* (مذکر)،
+      *feminin* (مؤنث) یا *neutral* (خنثی). کلمهٔ *der*، *die* یا *das* پیش
+      از اسم جنس آن را نشان می‌دهد: *der Tisch* (میز)، *die Lampe* (چراغ)،
+      *das Buch* (کتاب). اسم‌های فارسی جنس ندارند.
+
+- id: bestimmter-artikel
+  name:
+    en: definite article
+    fa: "*bestimmter Artikel*"
+  equivalent:
+    fa: حرف تعریف معین
+  explanation:
+    en: >-
+      *Der*, *die* or *das* before a noun, like English "the": *der Tisch*
+      (the table). It names something the listener already knows.
+    fa: >-
+      کلمهٔ *der*، *die* یا *das* پیش از اسم: *der Tisch* (میز). با آن از
+      چیزی حرف می‌زنید که شنونده آن را می‌شناسد. فارسی برای این کلمه‌ای
+      ندارد: «میز» به‌تنهایی همین معنا را می‌دهد.
+
+- id: unbestimmter-artikel
+  name:
+    en: indefinite article
+    fa: "*unbestimmter Artikel*"
+  equivalent:
+    fa: حرف تعریف نامعین
+  explanation:
+    en: >-
+      *Ein* or *eine* before a noun, like English "a": *ein Tisch* (a table).
+      It names something new, or one of many. It has no plural.
+    fa: >-
+      کلمهٔ *ein* یا *eine* پیش از اسم: *ein Tisch* (یک میز). با آن از چیزی
+      تازه یا یکی از چند چیز حرف می‌زنید، مثل «یک» یا «ـی» در فارسی: «یک
+      میز»، «میزی». این کلمه شکل جمع ندارد.
+
+- id: nullartikel
+  name:
+    en: "*Nullartikel*"
+    fa: "*Nullartikel*"
+  explanation:
+    en: >-
+      No article before a noun: *Ich trinke Kaffee.* (I drink coffee).
+      English often does the same, with coffee in general or with a plural
+      such as "apples". But for a job German has no article where English
+      says "a": *Er ist Koch.* (He is a cook).
+    fa: >-
+      یعنی اسم هیچ *Artikel* (حرف تعریف) پیش از خود ندارد: *Ich trinke
+      Kaffee.* (قهوه می‌نوشم). در فارسی هم «قهوه» همین‌طور تنها می‌آید.
+
+- id: negativartikel
+  name:
+    en: "*Negativartikel*"
+    fa: "*Negativartikel*"
+  explanation:
+    en: >-
+      *Kein* or *keine* before a noun, like English "no": *Ich habe kein
+      Auto.* (I have no car). It takes the place of *ein*, or stands where
+      the noun has no article.
+    fa: >-
+      کلمهٔ *kein* یا *keine* پیش از اسم، که اسم را منفی می‌کند: *Ich habe
+      kein Auto.* (ماشین ندارم). جای *ein* را می‌گیرد، یا جایی می‌آید که اسم
+      *Artikel* (حرف تعریف) ندارد. در فارسی به‌جای آن فعل منفی می‌شود:
+      «ندارم».
+
+- id: kompositum
+  name:
+    en: compound noun
+    fa: "*Kompositum*"
+  equivalent:
+    fa: اسم مرکب
+  explanation:
+    en: >-
+      A noun made of two or more words: *die Haustür* (the front door), from
+      *das Haus* (the house) and *die Tür* (the door). As in English, the
+      last word is the main one. German writes it as one word, where English
+      often writes two.
+    fa: >-
+      اسمی که از دو یا چند کلمه ساخته شده و یک‌جا نوشته می‌شود: *die
+      Haustür* (در خانه)، از *das Haus* (خانه) و *die Tür* (در). در فارسی هم
+      «کتاب‌خانه» از «کتاب» و «خانه» ساخته شده است.
+
+- id: diminutiv
+  name:
+    en: diminutive
+    fa: "*Diminutiv*"
+  equivalent:
+    fa: اسم مصغّر
+  explanation:
+    en: >-
+      A noun for a small or dear version of a thing, made with *-chen* or
+      *-lein*: *das Häuschen* (the little house), from *das Haus* (the
+      house). It always goes with *das*. English does something similar with
+      "-let" in "booklet".
+    fa: >-
+      اسمی برای شکل کوچک یا دوست‌داشتنی یک چیز، که با *-chen* یا *-lein*
+      ساخته می‌شود: *das Häuschen* (خانهٔ کوچک)، از *das Haus* (خانه). این
+      اسم همیشه با *das* می‌آید. در فارسی هم «ـچه» در «کتابچه» همین کار را
+      می‌کند.
+
+- id: n-deklination
+  name:
+    en: "*n-Deklination*"
+    fa: "*n-Deklination*"
+  explanation:
+    en: >-
+      The rule for a group of nouns with *der* that add *-n* or *-en* in
+      every form except the one in the dictionary: *der Kollege*, but *den
+      Kollegen* (the colleague). Most of them name people or animals. English
+      nouns never change like this.
+    fa: >-
+      قاعدهٔ گروهی از اسم‌هایی که با *der* می‌آیند و در همهٔ شکل‌ها، جز شکلی
+      که در دیکشنری می‌بینید، یک *-n* یا *-en* می‌گیرند: *der Kollege*، ولی
+      *den Kollegen* (همکار). بیشتر این اسم‌ها اسم آدم یا حیوان‌اند. در فارسی
+      شکل اسم هیچ‌وقت این‌طور عوض نمی‌شود.
+
 # --- Sentences ----------------------------------------------------------------
+
+- id: aussagesatz
+  name:
+    en: statement
+    fa: "*Aussagesatz*"
+  equivalent:
+    fa: جملهٔ خبری
+  explanation:
+    en: >-
+      A sentence that tells something, not a question or a request: *Ich
+      wohne in Berlin.* (I live in Berlin). Its conjugated verb is in second
+      place.
+    fa: >-
+      جمله‌ای که چیزی را خبر می‌دهد و سؤال یا درخواست نیست: *Ich wohne in
+      Berlin.* (در برلین زندگی می‌کنم). فعلی که با فاعل جور شده در جای دوم این
+      جمله است.
+
+- id: w-frage
+  name:
+    en: W-question
+    fa: "*W-Frage*"
+  explanation:
+    en: >-
+      A question that starts with a question word such as *wo* (where) or
+      *wann* (when), so it cannot be answered with yes or no: *Wo wohnst
+      du?* (Where do you live?) Its name comes from the *w* that most German
+      question words start with.
+    fa: >-
+      سؤالی که با کلمهٔ پرسشی مثل *wo* (کجا) یا *wann* (چه وقت) شروع می‌شود و
+      جوابش بله یا نه نیست: *Wo wohnst du?* (کجا زندگی می‌کنی؟) اسمش از حرف
+      *w* است، چون بیشتر کلمه‌های پرسشی آلمانی با این حرف شروع می‌شوند.
+
+- id: ja-nein-frage
+  name:
+    en: yes/no question
+    fa: "*Ja/Nein-Frage*"
+  explanation:
+    en: >-
+      A question that is answered with *ja* (yes) or *nein* (no). It starts
+      with the verb: *Kommst du morgen?* (Are you coming tomorrow?)
+    fa: >-
+      سؤالی که جوابش *ja* (بله) یا *nein* (نه) است. با فعل شروع می‌شود:
+      *Kommst du morgen?* (فردا می‌آیی؟) در فارسی چنین سؤالی را با بالا رفتن
+      صدا در آخر جمله می‌سازیم.
+
+- id: inversion
+  name:
+    en: inversion
+    fa: "*Inversion*"
+  explanation:
+    en: >-
+      The subject comes after the verb, because another part of the
+      sentence, such as a time, stands first: *Heute trinke ich Tee.* (Today
+      I'm drinking tea). The conjugated verb stays in second place. English
+      keeps the subject first: "Today I …".
+    fa: >-
+      وقتی بخش دیگری از جمله، مثلاً یک زمان، اول جمله بیاید، فاعل به بعد از
+      فعل می‌رود: *Heute trinke ich Tee.* (امروز چای می‌خورم). فعل در جای دوم
+      جمله می‌ماند. در فارسی فاعل جایش را عوض نمی‌کند: «امروز من چای می‌خورم».
 
 - id: hauptsatz
   name:
@@ -536,7 +1396,7 @@
       جمله‌ای که به‌تنهایی کامل است: *Ich bleibe zu Hause.* (در خانه
       می‌مانم). در این جمله، فعلی که با فاعل جور شده در جای دوم است. یک جملهٔ
       دیگر می‌تواند به آن وصل شود: *Ich bleibe zu Hause, weil ich krank bin.*
-      (در خانه می‌مانم، چون مریض هستم)
+      (در خانه می‌مانم، چون مریض هستم).
 
 - id: nebensatz
   name:
@@ -572,12 +1432,64 @@
       (نمی‌دانم کجا زندگی می‌کند). با کلمه‌ای مثل *wo* (کجا) یا با *ob* (آیا)
       شروع می‌شود. فعلش به آخر می‌رود: *wo er wohnt*، نه *wo wohnt er*.
 
+- id: indirekte-rede
+  name:
+    en: reported speech
+    fa: "*indirekte Rede*"
+  equivalent:
+    fa: نقل‌قول غیرمستقیم
+  explanation:
+    en: >-
+      Passing on what someone said in your own words: *„Ich bin müde.“*
+      becomes *Anna sagt, dass sie müde ist.* (Anna says that she is tired).
+      As in English, *ich* becomes *sie* when you pass it on.
+    fa: >-
+      نقل حرف کسی با کلمه‌های خودتان: *„Ich bin müde.“* می‌شود *Anna sagt,
+      dass sie müde ist.* (آنا می‌گوید که خسته است). مثل فارسی، «خسته‌ام» در
+      نقل می‌شود «خسته است».
+
+- id: relativsatz
+  name:
+    en: relative clause
+    fa: "*Relativsatz*"
+  equivalent:
+    fa: جملهٔ موصولی
+  explanation:
+    en: >-
+      A clause that says more about a noun and comes right after it: *die
+      Frau, die dort steht* (the woman who is standing there). It is like an
+      English clause with "who", "which" or "that". Its conjugated verb goes
+      to the very end, unlike in English.
+    fa: >-
+      جمله‌ای که دربارهٔ یک اسم توضیح می‌دهد و بلافاصله بعد از آن می‌آید:
+      *die Frau, die dort steht* (خانمی که آن‌جا ایستاده). در فارسی چنین
+      جمله‌ای با «که» شروع می‌شود. فعلی که با فاعل جور شده به آخر این جمله
+      می‌رود، همان‌طور که در فارسی فعل آخر جمله است.
+
+- id: relativpronomen
+  name:
+    en: relative pronoun
+    fa: "*Relativpronomen*"
+  equivalent:
+    fa: ضمیر موصولی
+  explanation:
+    en: >-
+      The word that starts a relative clause and stands for the noun before
+      it, like English "who" or "which": in *der Mann, der dort steht* (the
+      man who is standing there), the *der* after the comma stands for *der
+      Mann*. It looks like *der*, *die* or *das*, and it changes with the
+      noun.
+    fa: >-
+      کلمه‌ای که *Relativsatz* (جملهٔ موصولی) را شروع می‌کند و جای اسم پیش
+      از آن را می‌گیرد: در *der Mann, der dort steht* (مردی که آن‌جا
+      ایستاده)، *der* بعد از ویرگول جای *der Mann* را گرفته است. کارش مثل
+      «که» در فارسی است، ولی «که» همیشه یکی است و این کلمه با اسم عوض
+      می‌شود: *der*، *die* یا *das*.
+
 - id: position-2
   name:
     en: position 2
     fa: "*Position 2*"
-  equivalent:
-    fa: جایگاه دوم
   explanation:
     en: >-
       The second place in a simple sentence, where the conjugated verb always
@@ -605,6 +1517,20 @@
     fa: >-
       حرف‌های *a*، *e*، *i*، *o*، *u* و *ä*، *ö*، *ü*، و صداهایی که نشان
       می‌دهند.
+
+- id: umlaut
+  name:
+    en: umlaut
+    fa: "*Umlaut*"
+  explanation:
+    en: >-
+      The two dots on *ä*, *ö* and *ü*, which change the sound of the
+      letter. Many nouns take one in the plural: *der Apfel*, *die Äpfel*
+      (the apples).
+    fa: >-
+      دو نقطه روی *ä*، *ö* و *ü*، که صدای حرف را عوض می‌کند. بسیاری از
+      اسم‌ها در جمع این دو نقطه را می‌گیرند: *der Apfel*، *die Äpfel* (سیب،
+      سیب‌ها).
 
 - id: konsonant
   name:

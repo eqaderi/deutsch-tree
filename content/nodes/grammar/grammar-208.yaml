@@ -9,34 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-011, grammar-022, grammar-053]
 title:
   en: "Infinitive without *zu*: *sehen*, *hören*; overview"
-  fa: "مصدر بدون *zu*: *sehen*، *hören*؛ مرور کلی"
+  fa: "*Infinitiv* (مصدر) بدون *zu*: *sehen*، *hören*؛ مرور کلی"
   de: "Infinitiv ohne *zu*: *sehen*, *hören*; Überblick"
 
 explanations:
   en:
-    rule: >
-      *Sehen* and *hören* can take a person or thing and an infinitive
-      without *zu*, which goes to the end: *Ich höre jemanden an die Tür
-      klopfen.* *Siehst du das Flugzeug landen?* The person or thing is in the
-      *Akkusativ* (*jemanden*, *den Hund*). A few verbs always take the
-      infinitive without *zu*: the modal verbs (*können*, *müssen*, *wollen*,
-      *dürfen*, *sollen*, *möchten*), *werden*, *lassen*, *gehen* and
-      *bleiben*, and *sehen* and *hören*. *Lernen* takes a short infinitive
-      without *zu* (*Er lernt gerade schwimmen.*) and a longer group with
-      *zu* (*Ich habe gelernt, mit wenig Geld zu leben.*). All other verbs
-      take *zu*: *Ich versuche, ruhig zu bleiben.*
+    rule: |
+      A few verbs take the second verb as an [[infinitiv]] without *zu*, at the end of the sentence: *Wir sehen die Kinder im Garten spielen.* English does the same after "can" or "must", and after "see" or "hear": "we see the children play".
+    points:
+      - |
+        Every [[modalverb]], such as *können* or *müssen*, takes the second verb without *zu*. So do *werden*, *lassen*, *gehen*, *bleiben*, *sehen* and *hören*: *Ich gehe jetzt einkaufen.*
+      - |
+        After *sehen* and *hören*, the person or thing you see or hear is in the [[akkusativ]]. It is also the one that does the second verb: in *Ich höre jemanden an die Tür klopfen.* the one who knocks is *jemanden*.
+      - |
+        *Lernen* takes a short [[infinitiv]] without *zu*: *Mein Sohn lernt gerade schwimmen.* With a longer group it takes *zu*: *Ich habe gelernt, mit wenig Geld zu leben.*
+      - |
+        Every other verb takes *zu*: *Ich versuche, ruhig zu bleiben.*
   fa:
-    rule: >
-      *sehen* و *hören* می‌توانند یک شخص یا چیز و مصدری بدون *zu* با خود
-      بیاورند و این مصدر به پایان جمله می‌رود: *Ich höre jemanden an die Tür
-      klopfen.* و *Siehst du das Flugzeug landen?* آن شخص یا چیز در حالت
-      *Akkusativ* (حالت مفعولی) است (*jemanden*، *den Hund*). چند فعل همیشه
-      مصدر را بدون *zu* می‌گیرند: فعل‌های وجهی (*können*، *müssen*، *wollen*،
-      *dürfen*، *sollen*، *möchten*)، *werden*، *lassen*، *gehen* و *bleiben*،
-      و نیز *sehen* و *hören*. *lernen* مصدر کوتاه را بدون *zu* می‌گیرد (*Er
-      lernt gerade schwimmen.*) و گروه بلندتر را با *zu* (*Ich habe gelernt,
-      mit wenig Geld zu leben.*). همهٔ فعل‌های دیگر *zu* می‌خواهند: *Ich
-      versuche, ruhig zu bleiben.*
+    rule: |
+      در فارسی می‌گوییم «بچه‌ها را می‌بینیم که در باغ بازی می‌کنند». در زبان آلمانی «که» نمی‌آید و فعل دوم به شکل [[infinitiv]] و بدون *zu* آخر جمله می‌آید: *Wir sehen die Kinder im Garten spielen.* چند فعل همیشه فعل دوم را همین‌طور، بدون *zu*، می‌گیرند.
+    points:
+      - |
+        هر [[modalverb]]، مثل *können* و *müssen*، فعل دوم را بدون *zu* می‌گیرد. *werden*، *lassen*، *gehen* (رفتن)، *bleiben* (ماندن)، *sehen* (دیدن) و *hören* (شنیدن) هم همین‌طورند: *Ich gehe jetzt einkaufen.* (الان برای خرید می‌روم).
+      - |
+        بعد از *sehen* و *hören*، کسی یا چیزی که دیده یا شنیده می‌شود در [[akkusativ]] می‌آید. همان هم کار دوم را انجام می‌دهد: در *Ich höre jemanden an die Tür klopfen.* (می‌شنوم کسی در می‌زند)، همان *jemanden* است که در می‌زند.
+      - |
+        *lernen* (یاد گرفتن) یک فعل کوتاه را بدون *zu* می‌گیرد: *Mein Sohn lernt gerade schwimmen.* (پسرم این روزها شنا یاد می‌گیرد). اگر بخش بلندتری بیاید، *zu* لازم است: *Ich habe gelernt, mit wenig Geld zu leben.*
+      - |
+        همهٔ فعل‌های دیگر *zu* می‌گیرند: *Ich versuche, ruhig zu bleiben.* (سعی می‌کنم آرام بمانم).
   de:
     rule: >
       Nach *sehen* und *hören* können eine Person oder eine Sache und ein
@@ -49,6 +49,19 @@ explanations:
       ein kurzer Infinitiv ohne *zu* (*Er lernt gerade schwimmen.*), eine
       längere Gruppe mit *zu* (*Ich habe gelernt, mit wenig Geld zu leben.*).
       Alle anderen Verben brauchen *zu*: *Ich versuche, ruhig zu bleiben.*
+
+patterns:
+  - slots:
+      - de: Ich
+        role: subject
+      - de: höre
+        role: verb
+      - de: jemanden
+        role: object
+      - de: an die Tür
+        role: other
+      - de: klopfen
+        role: verb-end
 
 table:
   columns:
@@ -63,6 +76,37 @@ table:
     - ["gehen, bleiben", ohne zu, Wir gehen heute schwimmen.]
     - [lernen, "ohne zu (kurz), mit zu (lang)", Er lernt schwimmen.]
     - ["andere Verben (versuchen, vergessen …)", mit zu, "Ich versuche, ruhig zu bleiben."]
+
+# Ich höre die Kinder lachen: die Kinder (shaded, Akkusativ) is what I hear,
+# and an arrow joins it to lachen (shaded, no zu): the children are the ones who laugh.
+diagrams:
+  - caption:
+      en: >
+        *Ich höre die Kinder lachen.* *Die Kinder* is what I hear, in the *Akkusativ*, and also who does the laughing. *Lachen* is an infinitive at the end, without *zu*.
+      fa: >
+        *Ich höre die Kinder lachen.* در این جمله *die Kinder* (بچه‌ها) چیزی است که شنیده می‌شود و در *Akkusativ* (حالت مفعولی) است. همین بچه‌ها هستند که می‌خندند. فعل *lachen* (خندیدن) به شکل *Infinitiv* (مصدر) و بدون *zu* آخر جمله می‌آید.
+      de: >
+        *Ich höre die Kinder lachen.* Ich höre die Kinder: Akkusativ. Die Kinder lachen. *Lachen* steht am Ende, ohne *zu*.
+    labels:
+      who:
+        en: the children laugh
+        fa: بچه‌ها می‌خندند
+        de: die Kinder lachen
+    svg: |
+      <svg viewBox="0 0 320 136">
+        <text class="note" x="140" y="20" text-anchor="middle">Akkusativ</text>
+        <text class="note" x="246" y="20" text-anchor="middle">ohne zu</text>
+        <rect class="surface" x="2" y="32" width="84" height="36"/>
+        <rect class="shade" x="90" y="32" width="100" height="36"/>
+        <rect class="shade" x="204" y="32" width="84" height="36"/>
+        <text class="label" x="44" y="56" text-anchor="middle">Ich höre</text>
+        <text class="label" x="140" y="56" text-anchor="middle">die Kinder</text>
+        <text class="label" x="246" y="56" text-anchor="middle">lachen.</text>
+        <!-- the arrow: die Kinder are the ones who laugh -->
+        <polyline class="line" points="140,72 140,96 246,96 246,82"/>
+        <polygon class="line" points="240,84 252,84 246,74"/>
+        <text class="note" x="193" y="124" text-anchor="middle">{{who}}</text>
+      </svg>
 
 examples:
   - de: Ich höre jemanden an die Tür klopfen.
@@ -100,26 +144,26 @@ mistakes:
   - wrong: Ich höre die Kinder zu lachen.
     right: Ich höre die Kinder lachen.
     why:
-      en: "After *hören* and *sehen* the infinitive has no *zu*: *die Kinder lachen*."
-      fa: "پس از *hören* و *sehen* مصدر *zu* نمی‌گیرد: *die Kinder lachen*."
+      en: "After *hören* and *sehen* the second verb has no *zu*: *die Kinder lachen*."
+      fa: "بعد از *hören* و *sehen* فعل دوم *zu* نمی‌گیرد: *die Kinder lachen*."
       de: "Nach *hören* und *sehen* steht der Infinitiv ohne *zu*: *die Kinder lachen*."
   - wrong: Siehst du den Bus kommt?
     right: Siehst du den Bus kommen?
     why:
-      en: "After *sehen* the second verb is an infinitive at the end: *kommen*, not *kommt*."
-      fa: "پس از *sehen* فعل دوم به شکل مصدر در پایان جمله می‌آید: *kommen*، نه *kommt*."
+      en: "After *sehen* the second verb is an [[infinitiv]] at the end: *kommen*, not *kommt*."
+      fa: "بعد از *sehen* فعل دوم به شکل [[infinitiv]] آخر جمله می‌آید: *kommen*، نه *kommt*."
       de: "Nach *sehen* steht das zweite Verb im Infinitiv am Ende: *kommen*, nicht *kommt*."
   - wrong: Ich muss heute zu arbeiten.
     right: Ich muss heute arbeiten.
     why:
-      en: "A modal verb never takes *zu*: *muss … arbeiten*."
-      fa: "فعل وجهی هرگز با *zu* نمی‌آید: *muss … arbeiten*."
+      en: "After a [[modalverb]] the second verb never takes *zu*: *Ich muss heute arbeiten.*"
+      fa: "بعد از [[modalverb]] فعل دوم هیچ‌وقت *zu* نمی‌گیرد: *Ich muss heute arbeiten.*"
       de: "Nach einem Modalverb steht nie *zu*: *muss … arbeiten*."
   - wrong: Ich versuche, morgen kommen.
     right: Ich versuche, morgen zu kommen.
     why:
-      en: "*Versuchen* is not one of the verbs without *zu*, so it needs it: *zu kommen*."
-      fa: "*versuchen* از فعل‌های بدون *zu* نیست، پس *zu* لازم دارد: *zu kommen*."
+      en: "*Versuchen* is not one of the few verbs without *zu*, so it needs *zu*: *morgen zu kommen*."
+      fa: "*versuchen* جزو آن چند فعل بدون *zu* نیست، پس *zu* لازم دارد: *morgen zu kommen*."
       de: "*Versuchen* gehört nicht zu den Verben ohne *zu*. Es braucht *zu*: *zu kommen*."
 
 questions:
@@ -129,8 +173,8 @@ questions:
     options: [zu bellen, bellt, bellen]
     answer: bellen
     explanation:
-      en: "After *hören* comes the infinitive without *zu*: *bellen*."
-      fa: "پس از *hören* مصدر بدون *zu* می‌آید: *bellen*."
+      en: "After *hören* the second verb has no *zu*: *bellen*."
+      fa: "بعد از *hören* فعل دوم *zu* نمی‌گیرد: *bellen*."
       de: "Nach *hören* steht der Infinitiv ohne *zu*: *bellen*."
   - id: gap-2
     type: gap-fill
@@ -138,8 +182,8 @@ questions:
     options: [untergehen, unterzugehen, geht unter]
     answer: untergehen
     explanation:
-      en: "After *sehen* comes the infinitive without *zu*, as one word at the end: *untergehen*."
-      fa: "پس از *sehen* مصدر بدون *zu* و یک‌جا در پایان جمله می‌آید: *untergehen*."
+      en: "After *sehen* the second verb has no *zu*, and it stays one word at the end: *untergehen*."
+      fa: "بعد از *sehen* فعل دوم بدون *zu* و یک‌جا آخر جمله می‌آید: *untergehen*."
       de: "Nach *sehen* steht der Infinitiv ohne *zu*, als ein Wort am Ende: *untergehen*."
   - id: gap-3
     type: gap-fill
@@ -147,8 +191,8 @@ questions:
     options: [zu gehen, gehen]
     answer: gehen
     explanation:
-      en: "After a modal verb the infinitive has no *zu*: *müssen … gehen*."
-      fa: "پس از فعل وجهی مصدر *zu* نمی‌گیرد: *müssen … gehen*."
+      en: "*Müssen* is a [[modalverb]], so the second verb has no *zu*: *gehen*."
+      fa: "*müssen* یک [[modalverb]] است، پس فعل دوم *zu* نمی‌گیرد: *gehen*."
       de: "Nach einem Modalverb steht der Infinitiv ohne *zu*: *müssen … gehen*."
   - id: gap-4
     type: gap-fill
@@ -156,8 +200,8 @@ questions:
     options: [gießen, zu gießen]
     answer: zu gießen
     explanation:
-      en: "*Vergessen* is not one of the verbs without *zu*: *zu gießen*."
-      fa: "*vergessen* از فعل‌های بدون *zu* نیست: *zu gießen*."
+      en: "*Vergessen* is not one of the verbs without *zu*, so it needs *zu*: *zu gießen*."
+      fa: "*vergessen* جزو فعل‌های بدون *zu* نیست، پس *zu* لازم دارد: *zu gießen*."
       de: "*Vergessen* gehört nicht zu den Verben ohne *zu*: *zu gießen*."
   - id: gap-5
     type: gap-fill
@@ -165,8 +209,8 @@ questions:
     options: [essen, zu essen]
     answer: essen
     explanation:
-      en: "After *gehen* the infinitive has no *zu*: *essen gehen*."
-      fa: "پس از *gehen* مصدر *zu* نمی‌گیرد: *essen gehen*."
+      en: "After *gehen* the second verb has no *zu*: *essen gehen*."
+      fa: "بعد از *gehen* فعل دوم *zu* نمی‌گیرد: *essen gehen*."
       de: "Nach *gehen* steht der Infinitiv ohne *zu*: *essen gehen*."
   - id: gap-6
     type: gap-fill
@@ -174,8 +218,8 @@ questions:
     options: [zu schneiden, schneiden]
     answer: schneiden
     explanation:
-      en: "After *lassen* the infinitive has no *zu*: *schneiden*."
-      fa: "پس از *lassen* مصدر *zu* نمی‌گیرد: *schneiden*."
+      en: "After *lassen* the second verb has no *zu*: *schneiden*."
+      fa: "بعد از *lassen* فعل دوم *zu* نمی‌گیرد: *schneiden*."
       de: "Nach *lassen* steht der Infinitiv ohne *zu*: *schneiden*."
   - id: gap-7
     type: gap-fill
@@ -183,8 +227,8 @@ questions:
     options: [liegen, zu liegen]
     answer: liegen
     explanation:
-      en: "After *bleiben* the infinitive has no *zu*: *liegen bleiben*."
-      fa: "پس از *bleiben* مصدر *zu* نمی‌گیرد: *liegen bleiben*."
+      en: "After *bleiben* the second verb has no *zu*: *liegen bleiben*."
+      fa: "بعد از *bleiben* فعل دوم *zu* نمی‌گیرد: *liegen bleiben*."
       de: "Nach *bleiben* steht der Infinitiv ohne *zu*: *liegen bleiben*."
   - id: choice-1
     type: multiple-choice
@@ -192,120 +236,120 @@ questions:
     options: [meinen Bruder Fußball zu spielen., meinen Bruder Fußball spielt., meinen Bruder Fußball spielen.]
     answer: meinen Bruder Fußball spielen.
     explanation:
-      en: "After *sehen*: the person in the *Akkusativ*, then the infinitive without *zu* at the end."
-      fa: "پس از *sehen*: اول شخص در حالت *Akkusativ*، سپس مصدر بدون *zu* در پایان جمله."
+      en: "After *sehen* comes the person in the [[akkusativ]], *meinen Bruder*, and the second verb ends the sentence without *zu*: *spielen*."
+      fa: "بعد از *sehen* اول کسی که دیده می‌شود در [[akkusativ]] می‌آید، یعنی *meinen Bruder*. فعل دوم بدون *zu* آخر جمله است: *spielen*."
       de: "Nach *sehen*: die Person im Akkusativ, dann der Infinitiv ohne *zu* am Ende."
   - id: true-1
     type: true-false
     prompt: Ich höre jemanden an die Tür klopfen.
     answer: true
     explanation:
-      en: "After *hören*: *jemanden*, then the infinitive *klopfen* without *zu*. The sentence is correct."
-      fa: "پس از *hören*: *jemanden* و سپس مصدر *klopfen* بدون *zu*. جمله درست است."
+      en: "After *hören* comes *jemanden*, then *klopfen* without *zu*. The sentence is correct."
+      fa: "بعد از *hören* اول *jemanden* می‌آید و بعد *klopfen* بدون *zu*. جمله درست است."
       de: "Nach *hören*: *jemanden*, dann der Infinitiv *klopfen* ohne *zu*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Siehst du den Zug zu kommen?
     answer: false
     explanation:
-      en: "After *sehen* the infinitive has no *zu*: *Siehst du den Zug kommen?*"
-      fa: "پس از *sehen* مصدر *zu* نمی‌گیرد: *Siehst du den Zug kommen?*"
+      en: "After *sehen* the second verb has no *zu*: *Siehst du den Zug kommen?*"
+      fa: "بعد از *sehen* فعل دوم *zu* نمی‌گیرد: *Siehst du den Zug kommen?*"
       de: "Nach *sehen* steht der Infinitiv ohne *zu*: *Siehst du den Zug kommen?*"
   - id: true-3
     type: true-false
     prompt: Meine Tochter lernt gerade schwimmen.
     answer: true
     explanation:
-      en: "*Lernen* takes a short infinitive without *zu*. The sentence is correct."
-      fa: "*lernen* مصدر کوتاه را بدون *zu* می‌گیرد. جمله درست است."
+      en: "*Lernen* takes a short [[infinitiv]] without *zu*: *schwimmen*. The sentence is correct."
+      fa: "*lernen* یک فعل کوتاه را بدون *zu* می‌گیرد: *schwimmen*. جمله درست است."
       de: "Bei *lernen* steht ein kurzer Infinitiv ohne *zu*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Ich kann morgen leider nicht zu kommen.
     answer: false
     explanation:
-      en: "After a modal verb the infinitive has no *zu*: *Ich kann morgen leider nicht kommen.*"
-      fa: "پس از فعل وجهی مصدر *zu* نمی‌گیرد: *Ich kann morgen leider nicht kommen.*"
+      en: "*Können* is a [[modalverb]], so the second verb has no *zu*: *Ich kann morgen leider nicht kommen.*"
+      fa: "*können* یک [[modalverb]] است، پس فعل دوم *zu* نمی‌گیرد: *Ich kann morgen leider nicht kommen.*"
       de: "Nach einem Modalverb steht der Infinitiv ohne *zu*: *Ich kann morgen leider nicht kommen.*"
   - id: true-5
     type: true-false
     prompt: Wir sehen die Kinder im Park spielen.
     answer: true
     explanation:
-      en: "After *sehen*: *die Kinder*, then *spielen* without *zu*. The sentence is correct."
-      fa: "پس از *sehen*: *die Kinder* و سپس *spielen* بدون *zu*. جمله درست است."
+      en: "After *sehen* comes *die Kinder*, then *spielen* without *zu*. The sentence is correct."
+      fa: "بعد از *sehen* اول *die Kinder* می‌آید و بعد *spielen* بدون *zu*. جمله درست است."
       de: "Nach *sehen*: *die Kinder*, dann *spielen* ohne *zu*. Der Satz ist richtig."
   - id: true-6
     type: true-false
     prompt: Er versucht, pünktlich sein.
     answer: false
     explanation:
-      en: "*Versuchen* needs *zu*: *Er versucht, pünktlich zu sein.*"
-      fa: "*versuchen* *zu* لازم دارد: *Er versucht, pünktlich zu sein.*"
+      en: "After *versuchen* the second verb needs *zu*: *Er versucht, pünktlich zu sein.*"
+      fa: "بعد از *versuchen* فعل دوم *zu* لازم دارد: *Er versucht, pünktlich zu sein.*"
       de: "*Versuchen* braucht *zu*: *Er versucht, pünktlich zu sein.*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich sehe dich jeden Morgen zur Arbeit ___ (gehen).
     answers: [gehen]
     explanation:
-      en: "After *sehen* the infinitive has no *zu*: *gehen*."
-      fa: "پس از *sehen* مصدر *zu* نمی‌گیرد: *gehen*."
+      en: "After *sehen* the second verb has no *zu*: *gehen*."
+      fa: "بعد از *sehen* فعل دوم *zu* نمی‌گیرد: *gehen*."
       de: "Nach *sehen* steht der Infinitiv ohne *zu*: *gehen*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Hörst du das Baby ___ (weinen)?
     answers: [weinen]
     explanation:
-      en: "After *hören* the infinitive has no *zu*: *weinen*."
-      fa: "پس از *hören* مصدر *zu* نمی‌گیرد: *weinen*."
+      en: "After *hören* the second verb has no *zu*: *weinen*."
+      fa: "بعد از *hören* فعل دوم *zu* نمی‌گیرد: *weinen*."
       de: "Nach *hören* steht der Infinitiv ohne *zu*: *weinen*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Ich habe heute keine Lust, ___ (kochen).
     answers: [zu kochen]
     explanation:
-      en: "After *Lust haben* comes *zu* + infinitive: *zu kochen*."
-      fa: "پس از *Lust haben*، *zu* و مصدر می‌آید: *zu kochen*."
+      en: "After *Lust haben* the second verb takes *zu*: *zu kochen*."
+      fa: "بعد از *Lust haben* فعل دوم با *zu* می‌آید: *zu kochen*."
       de: "Nach *Lust haben* steht *zu* + Infinitiv: *zu kochen*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Ihr dürft hier nicht ___ (rauchen).
     answers: [rauchen]
     explanation:
-      en: "After the modal verb *dürfen* the infinitive has no *zu*: *rauchen*."
-      fa: "پس از فعل وجهی *dürfen* مصدر *zu* نمی‌گیرد: *rauchen*."
+      en: "*Dürfen* is a [[modalverb]], so the second verb has no *zu*: *rauchen*."
+      fa: "*dürfen* یک [[modalverb]] است، پس فعل دوم *zu* نمی‌گیرد: *rauchen*."
       de: "Nach dem Modalverb *dürfen* steht der Infinitiv ohne *zu*: *rauchen*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Es ist wichtig, genug ___ (schlafen).
     answers: [zu schlafen]
     explanation:
-      en: "After *es ist wichtig* comes *zu* + infinitive: *zu schlafen*."
-      fa: "پس از *es ist wichtig*، *zu* و مصدر می‌آید: *zu schlafen*."
+      en: "After *es ist wichtig* the second verb takes *zu*: *zu schlafen*."
+      fa: "بعد از *es ist wichtig* فعل دوم با *zu* می‌آید: *zu schlafen*."
       de: "Nach *es ist wichtig* steht *zu* + Infinitiv: *zu schlafen*."
   - id: error-1
     type: find-error
     prompt: Ich sehe den Bus an der Haltestelle hält.
     answer: hält
     explanation:
-      en: "After *sehen* the second verb is an infinitive: *halten*."
-      fa: "پس از *sehen* فعل دوم به شکل مصدر می‌آید: *halten*."
+      en: "After *sehen* the second verb is an [[infinitiv]]: *halten*."
+      fa: "بعد از *sehen* فعل دوم به شکل [[infinitiv]] می‌آید: *halten*."
       de: "Nach *sehen* steht das zweite Verb im Infinitiv: *halten*."
   - id: error-2
     type: find-error
     prompt: Siehst du die Katze auf dem Dach sitzt?
     answer: sitzt
     explanation:
-      en: "After *sehen* the second verb is an infinitive: *sitzen*."
-      fa: "پس از *sehen* فعل دوم به شکل مصدر می‌آید: *sitzen*."
+      en: "After *sehen* the second verb is an [[infinitiv]]: *sitzen*."
+      fa: "بعد از *sehen* فعل دوم به شکل [[infinitiv]] می‌آید: *sitzen*."
       de: "Nach *sehen* steht das zweite Verb im Infinitiv: *sitzen*."
   - id: order-1
     type: word-order
     answers:
       - [ich sehe, den Zug, kommen]
     explanation:
-      en: "After *ich sehe* comes what you see, *den Zug*, and the infinitive *kommen* closes the sentence."
-      fa: "پس از *ich sehe* چیزی که دیده می‌شود، *den Zug*، می‌آید و مصدر *kommen* جمله را می‌بندد."
+      en: "After *ich sehe* comes what you see, *den Zug*. The [[infinitiv]] *kommen* ends the sentence."
+      fa: "بعد از *ich sehe* چیزی می‌آید که دیده می‌شود، یعنی *den Zug*. فعل *kommen* به شکل [[infinitiv]] آخر جمله است."
       de: "Nach *ich sehe* kommt, was man sieht: *den Zug*. Am Ende steht der Infinitiv *kommen*."
 
 review:

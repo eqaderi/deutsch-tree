@@ -9,34 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-063, grammar-064]
 title:
   en: "*Dativ* as indirect object, all nouns, plural *-n*"
-  fa: "حالت *Dativ* برای مفعول باواسطه، با همهٔ اسم‌ها؛ *-n* در جمع"
+  fa: "*Dativ* (حالت مفعول باواسطه) با همهٔ اسم‌ها؛ *-n* در جمع"
   de: "Dativ als indirektes Objekt, alle Nomen, Plural mit *-n*"
 
 explanations:
   en:
-    rule: >
-      The *Dativ* is also the case of the indirect object: the person who
-      gets something, or for whom something is done. Ask *Wem?* (to whom?):
-      *Ich gebe meiner Nachbarin den Schlüssel.* Every article word changes
-      as *der* does: *dem*, *einem*, *meinem*, *keinem* for masculine and
-      neuter nouns, *der*, *einer*, *meiner*, *keiner* for feminine nouns,
-      and *den*, *meinen*, *keinen* in the plural. In the *Dativ* plural the
-      noun itself adds *-n*: *den Kindern*, *meinen Freunden*. A plural that
-      already ends in *-n*, or ends in *-s*, adds nothing: *den Frauen*, *den
-      Babys*.
+    rule: |
+      English says "I give the key to my neighbour" or "I give my neighbour the key". In German the person who gets something is in the [[dativ]], and the word before the noun changes instead: *Ich gebe meiner Nachbarin den Schlüssel.* To find this person, ask *Wem?* (to whom?).
+    points:
+      - |
+        The person for whom something is done is in the [[dativ]] too, where English says "for": *Ich schreibe meinen Freunden eine Postkarte.*
+      - |
+        In the [[dativ]], nouns with *der* or *das* take *dem*, and nouns with *die* take *der*: *dem Lehrer*, *dem Kind*, *der Nachbarin*.
+      - |
+        *Ein*, *mein* and *kein* change too: they end like *dem* or *der*. So *einem Lehrer*, *meinem Kind*, *meiner Nachbarin*.
+      - |
+        In the [[plural]], *die* becomes *den*, and the noun itself adds *-n*: *den Kindern*, *meinen Freunden*. A plural that already ends in *-n* or *-s* adds nothing: *den Frauen*, *den Babys*.
   fa:
-    rule: >
-      مفعول باواسطه در آلمانی در حالت *Dativ* (حالت مفعول باواسطه) می‌آید:
-      کسی که چیزی به او داده می‌شود یا کاری برایش انجام می‌شود. پرسش این
-      حالت *Wem?* (به چه کسی؟) است: *Ich gebe meiner Nachbarin den
-      Schlüssel.* همهٔ حرف‌های تعریف مانند *der* تغییر می‌کنند: برای اسم
-      مذکر و خنثی *dem*، *einem*، *meinem* و *keinem*، برای اسم مؤنث *der*،
-      *einer*، *meiner* و *keiner*، و در جمع *den*، *meinen* و *keinen*. در
-      حالت *Dativ* جمع، خود اسم نیز *-n* می‌گیرد: *den Kindern*، *meinen
-      Freunden*. اسم جمعی که از پیش به *-n* یا *-s* ختم می‌شود چیزی
-      نمی‌گیرد: *den Frauen*، *den Babys*. در فارسی «به» یا «برای» این مفعول
-      را نشان می‌دهد؛ در آلمانی حرف تعریف این کار را می‌کند و حرف اضافه لازم
-      نیست.
+    rule: |
+      در فارسی می‌گوییم «کلید را به همسایه‌ام می‌دهم». در زبان آلمانی به‌جای «به»، کلمهٔ پیش از اسم عوض می‌شود: *Ich gebe meiner Nachbarin den Schlüssel.* کسی که کلید را می‌گیرد در [[dativ]] است.
+    points:
+      - |
+        برای پیدا کردن این آدم بپرسید *Wem?* (به چه کسی؟). کسی که کاری برایش انجام می‌شود هم در [[dativ]] است، یعنی جایی که در فارسی «برای» می‌گوییم: *Ich schreibe meinen Freunden eine Postkarte.* (برای دوستانم کارت‌پستال می‌نویسم)
+      - |
+        در [[dativ]]، اسم‌هایی که با *der* یا *das* می‌آیند *dem* می‌گیرند و اسم‌هایی که با *die* می‌آیند *der* می‌گیرند: *dem Lehrer*، *dem Kind*، *der Nachbarin*.
+      - |
+        *ein*، *mein* و *kein* هم عوض می‌شوند و آخرشان مثل آخر *dem* یا *der* می‌شود: *einem Lehrer*، *meinem Kind*، *meiner Nachbarin*.
+      - |
+        در [[plural]]، *die* می‌شود *den* و خود اسم هم یک *-n* می‌گیرد: *den Kindern*، *meinen Freunden*. اگر اسم در [[plural]] از قبل به *-n* یا *-s* تمام شود، چیزی نمی‌گیرد: *den Frauen*، *den Babys*.
   de:
     rule: >
       Der Dativ ist auch der Fall für das indirekte Objekt: die Person, die
@@ -51,8 +51,8 @@ explanations:
 # the plural -n is the topic, and so are the plurals that do not take it.
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Dativ*", fa: "حالت *Dativ*", de: Dativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Dativ*", fa: "*Dativ*", de: Dativ }
     - { en: "With *ein*", fa: "با *ein*", de: "Mit *ein*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
@@ -99,32 +99,32 @@ mistakes:
   - wrong: Ich gebe meine Nachbarin den Schlüssel.
     right: Ich gebe meiner Nachbarin den Schlüssel.
     why:
-      en: "The person who gets something is in the *Dativ*: *meine Nachbarin* becomes *meiner Nachbarin*."
-      fa: "کسی که چیزی به او داده می‌شود در حالت *Dativ* می‌آید: *meine Nachbarin* به *meiner Nachbarin* تبدیل می‌شود."
+      en: "The person who gets something is in the [[dativ]]: *meine Nachbarin* becomes *meiner Nachbarin*."
+      fa: "کسی که چیزی می‌گیرد در [[dativ]] می‌آید: *meine Nachbarin* می‌شود *meiner Nachbarin*."
       de: "Die Person, die etwas bekommt, steht im Dativ: *meine Nachbarin* wird zu *meiner Nachbarin*."
   - wrong: Die Lehrerin erklärt den Kinder die Aufgabe.
     right: Die Lehrerin erklärt den Kindern die Aufgabe.
     why:
-      en: "In the *Dativ* plural the noun adds *-n*: *den Kindern*."
-      fa: "در حالت *Dativ* جمع، اسم نیز *-n* می‌گیرد: *den Kindern*."
+      en: "In the [[plural]], the noun itself adds *-n* in the [[dativ]]: *den Kindern*."
+      fa: "در [[plural]]، خود اسم هم در [[dativ]] یک *-n* می‌گیرد: *den Kindern*."
       de: "Im Dativ Plural bekommt das Nomen *-n*: *den Kindern*."
   - wrong: Wir kaufen unser Sohn ein Fahrrad.
     right: Wir kaufen unserem Sohn ein Fahrrad.
     why:
-      en: "*Sohn* is masculine, and *unser* takes the ending of *dem*: *unserem Sohn*."
-      fa: "*Sohn* اسم مذکر است و *unser* همان پایانهٔ *dem* را می‌گیرد: *unserem Sohn*."
+      en: "*Sohn* goes with *der*, so *unser* ends like *dem*: *unserem Sohn*."
+      fa: "*Sohn* با *der* می‌آید، پس آخر *unser* مثل آخر *dem* می‌شود: *unserem Sohn*."
       de: "*Sohn* ist maskulin. *Unser* bekommt die Endung wie *dem*: *unserem Sohn*."
   - wrong: Ich schreibe meinen Freunde eine Karte.
     right: Ich schreibe meinen Freunden eine Karte.
     why:
-      en: "*Meinen* alone is not enough: in the *Dativ* plural the noun adds *-n* too."
-      fa: "*meinen* به‌تنهایی بس نیست: در حالت *Dativ* جمع، اسم هم *-n* می‌گیرد."
+      en: "*Meinen* alone is not enough. In the [[plural]], the noun itself adds *-n* too: *meinen Freunden*."
+      fa: "*meinen* به‌تنهایی کافی نیست. در [[plural]]، خود اسم هم یک *-n* می‌گیرد: *meinen Freunden*."
       de: "*Meinen* allein ist nicht genug: Im Dativ Plural bekommt auch das Nomen *-n*."
   - wrong: Er bringt der Gast einen Kaffee.
     right: Er bringt dem Gast einen Kaffee.
     why:
-      en: "*Gast* is a *der* noun, so in the *Dativ* it is *dem Gast*. *Der* in the *Dativ* is for feminine nouns."
-      fa: "*Gast* اسم مذکر (*der*) است، پس در حالت *Dativ* می‌شود *dem Gast*. *der* در حالت *Dativ* برای اسم مؤنث است."
+      en: "*Gast* goes with *der*, so in the [[dativ]] it is *dem Gast*. *Der* in the [[dativ]] is only for nouns with *die*."
+      fa: "*Gast* با *der* می‌آید، پس در [[dativ]] می‌شود *dem Gast*. *der* در [[dativ]] فقط برای اسم‌هایی است که با *die* می‌آیند."
       de: "*Gast* hat den Artikel *der*. Im Dativ heißt es *dem Gast*. *Der* im Dativ ist für feminine Nomen."
 
 questions:
@@ -134,8 +134,8 @@ questions:
     options: [meiner, meine, meinem]
     answer: meiner
     explanation:
-      en: "*Nachbarin* is feminine and gets the key (*Wem?*): *meiner Nachbarin*."
-      fa: "*Nachbarin* اسم مؤنث است و کلید به او داده می‌شود (*Wem?*): *meiner Nachbarin*."
+      en: "*Nachbarin* goes with *die*, and she gets the key (*Wem?*): *meiner Nachbarin*."
+      fa: "*Nachbarin* با *die* می‌آید و کلید را می‌گیرد (*Wem?*): *meiner Nachbarin*."
       de: "*Nachbarin* ist feminin und bekommt den Schlüssel (*Wem?*): *meiner Nachbarin*."
   - id: gap-2
     type: gap-fill
@@ -143,8 +143,8 @@ questions:
     options: [unserem, unseren, unser]
     answer: unserem
     explanation:
-      en: "*Lehrer* is masculine and gets the book: *unserem Lehrer*."
-      fa: "*Lehrer* اسم مذکر است و کتاب به او داده می‌شود: *unserem Lehrer*."
+      en: "*Lehrer* goes with *der*, and he gets the book: *unserem Lehrer*."
+      fa: "*Lehrer* با *der* می‌آید و کتاب را می‌گیرد: *unserem Lehrer*."
       de: "*Lehrer* ist maskulin und bekommt das Buch: *unserem Lehrer*."
   - id: gap-3
     type: gap-fill
@@ -152,8 +152,8 @@ questions:
     options: [Kindern, Kinder, Kind]
     answer: Kindern
     explanation:
-      en: "*Den* before the noun is the *Dativ* plural, and the noun adds *-n*: *den Kindern*."
-      fa: "*den* پیش از اسم نشانهٔ حالت *Dativ* جمع است و اسم *-n* می‌گیرد: *den Kindern*."
+      en: "*Den* before a [[plural]] noun shows the [[dativ]], so the noun adds *-n*: *den Kindern*."
+      fa: "*Kinder* [[plural]] است و *den* پیش از آن نشان می‌دهد که در [[dativ]] است. پس خود اسم هم یک *-n* می‌گیرد: *den Kindern*."
       de: "*Den* vor dem Nomen ist Dativ Plural. Das Nomen bekommt *-n*: *den Kindern*."
   - id: gap-4
     type: gap-fill
@@ -161,8 +161,8 @@ questions:
     options: [dem, den, der]
     answer: dem
     explanation:
-      en: "*Der Gast* gets the coffee, so the *Dativ*: *dem Gast*."
-      fa: "قهوه برای *der Gast* آورده می‌شود، پس حالت *Dativ* می‌آید: *dem Gast*."
+      en: "*Der Gast* gets the coffee, so he is in the [[dativ]]: *dem Gast*."
+      fa: "*der Gast* (مهمان) قهوه را می‌گیرد، پس در [[dativ]] می‌آید: *dem Gast*."
       de: "*Der Gast* bekommt den Kaffee. Darum Dativ: *dem Gast*."
   - id: choice-1
     type: multiple-choice
@@ -170,8 +170,8 @@ questions:
     options: [meinen Eltern, meine Eltern, meiner Eltern]
     answer: meinen Eltern
     explanation:
-      en: "The plural in the *Dativ* takes *meinen*. *Eltern* already ends in *-n*, so it adds nothing."
-      fa: "جمع در حالت *Dativ* با *meinen* می‌آید. *Eltern* از پیش به *-n* ختم می‌شود و چیزی نمی‌گیرد."
+      en: "In the [[dativ]] [[plural]], *meine* becomes *meinen*. *Eltern* already ends in *-n*, so it adds nothing."
+      fa: "در [[dativ]]، *meine* برای [[plural]] می‌شود *meinen*. *Eltern* از قبل به *-n* تمام می‌شود و چیزی نمی‌گیرد."
       de: "Im Dativ Plural steht *meinen*. *Eltern* endet schon auf *-n*, also kommt nichts dazu."
   - id: choice-2
     type: multiple-choice
@@ -179,8 +179,8 @@ questions:
     options: [den Gästen, die Gäste, den Gäste]
     answer: den Gästen
     explanation:
-      en: "The guests are shown the flat (*Wem?*): *den Gästen*, with *-n* on the noun."
-      fa: "آپارتمان به مهمان‌ها نشان داده می‌شود (*Wem?*): *den Gästen*، با *-n* در پایان اسم."
+      en: "The guests are shown the flat (*Wem?*), so they are in the [[dativ]]: *den Gästen*, with *-n* on the noun."
+      fa: "او آپارتمان را به مهمان‌ها نشان می‌دهد (*Wem?*)، پس مهمان‌ها در [[dativ]] می‌آیند: *den Gästen*، با *-n* در آخر اسم."
       de: "Die Gäste sehen die Wohnung (*Wem?*): *den Gästen*, mit *-n* am Nomen."
   - id: choice-3
     type: multiple-choice
@@ -188,104 +188,104 @@ questions:
     options: [den Großeltern, die Großeltern, dem Großeltern]
     answer: den Großeltern
     explanation:
-      en: "*Großeltern* is a plural that already ends in *-n*: *den Großeltern*."
-      fa: "*Großeltern* اسم جمعی است که از پیش به *-n* ختم می‌شود: *den Großeltern*."
+      en: "*Großeltern* is a [[plural]] that already ends in *-n*: *den Großeltern*."
+      fa: "*Großeltern* [[plural]] است و از قبل به *-n* تمام می‌شود: *den Großeltern*."
       de: "*Großeltern* ist Plural und endet schon auf *-n*: *den Großeltern*."
   - id: true-1
     type: true-false
     prompt: Wir geben den Babys die Flasche.
     answer: true
     explanation:
-      en: "A plural in *-s* adds no *-n* in the *Dativ*: *den Babys*. The sentence is correct."
-      fa: "اسم جمعی که به *-s* ختم می‌شود در حالت *Dativ* *-n* نمی‌گیرد: *den Babys*. جمله درست است."
+      en: "A [[plural]] in *-s* adds no *-n* in the [[dativ]]: *den Babys*. The sentence is correct."
+      fa: "اسمی که در [[plural]] به *-s* تمام می‌شود، در [[dativ]] هم *-n* نمی‌گیرد: *den Babys*. جمله درست است."
       de: "Ein Plural auf *-s* bekommt im Dativ kein *-n*: *den Babys*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Er schenkt seiner Frau Blumen.
     answer: true
     explanation:
-      en: "*Frau* is feminine and gets the flowers: *seiner Frau*. The sentence is correct."
-      fa: "*Frau* اسم مؤنث است و گل به او داده می‌شود: *seiner Frau*. جمله درست است."
+      en: "*Frau* goes with *die*, and she gets the flowers: *seiner Frau*. The sentence is correct."
+      fa: "*Frau* با *die* می‌آید و گل‌ها را می‌گیرد: *seiner Frau*. جمله درست است."
       de: "*Frau* ist feminin und bekommt die Blumen: *seiner Frau*. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Ich erzähle meinen Freunde eine Geschichte.
     answer: false
     explanation:
-      en: "In the *Dativ* plural the noun adds *-n*: *meinen Freunden*."
-      fa: "در حالت *Dativ* جمع، اسم *-n* می‌گیرد: *meinen Freunden*."
+      en: "In the [[plural]], the noun itself adds *-n* in the [[dativ]]: *meinen Freunden*."
+      fa: "در [[plural]]، خود اسم هم در [[dativ]] یک *-n* می‌گیرد: *meinen Freunden*."
       de: "Im Dativ Plural bekommt das Nomen *-n*: *meinen Freunden*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich gebe ___ (der Mann) die Zeitung.
     answers: [dem Mann, dem]
     explanation:
-      en: "The man gets the newspaper, so the *Dativ*: *dem Mann*."
-      fa: "روزنامه به مرد داده می‌شود، پس حالت *Dativ* می‌آید: *dem Mann*."
+      en: "The man gets the newspaper, so he is in the [[dativ]]: *dem Mann*."
+      fa: "مرد روزنامه را می‌گیرد، پس در [[dativ]] می‌آید: *dem Mann*."
       de: "Der Mann bekommt die Zeitung. Darum Dativ: *dem Mann*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Wir schreiben ___ (unsere Lehrerin) eine Karte.
     answers: [unserer Lehrerin, unserer]
     explanation:
-      en: "*Lehrerin* is feminine: in the *Dativ* *unsere* becomes *unserer*."
-      fa: "*Lehrerin* اسم مؤنث است: در حالت *Dativ*، *unsere* به *unserer* تبدیل می‌شود."
+      en: "*Lehrerin* goes with *die*, so in the [[dativ]], *unsere* becomes *unserer*."
+      fa: "*Lehrerin* با *die* می‌آید. در [[dativ]]، *unsere* می‌شود *unserer*."
       de: "*Lehrerin* ist feminin. Im Dativ wird *unsere* zu *unserer*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Die Oma erzählt den ___ (die Enkel) eine Geschichte.
     answers: [Enkeln]
     explanation:
-      en: "The plural *die Enkel* adds *-n* in the *Dativ*: *den Enkeln*."
-      fa: "جمع *die Enkel* در حالت *Dativ* *-n* می‌گیرد: *den Enkeln*."
+      en: "The [[plural]] *die Enkel* adds *-n* in the [[dativ]]: *den Enkeln*."
+      fa: "*die Enkel* (نوه‌ها) در [[dativ]] یک *-n* می‌گیرد: *den Enkeln*."
       de: "Der Plural *die Enkel* bekommt im Dativ *-n*: *den Enkeln*."
   - id: typed-1
     type: typed-answer
     prompt: "Dativ: die Kinder"
     answers: [den Kindern]
     explanation:
-      en: "Plural *die* becomes *den*, and the noun adds *-n*: *den Kindern*."
-      fa: "*die* جمع به *den* تبدیل می‌شود و اسم *-n* می‌گیرد: *den Kindern*."
+      en: "In the [[dativ]], *die* becomes *den* in the [[plural]], and the noun adds *-n*: *den Kindern*."
+      fa: "در [[dativ]]، *die* برای [[plural]] می‌شود *den* و اسم هم یک *-n* می‌گیرد: *den Kindern*."
       de: "*Die* im Plural wird zu *den*, und das Nomen bekommt *-n*: *den Kindern*."
   - id: typed-2
     type: typed-answer
     prompt: "Dativ: die Autos"
     answers: [den Autos]
     explanation:
-      en: "A plural in *-s* adds nothing: *den Autos*."
-      fa: "اسم جمعی که به *-s* ختم می‌شود چیزی نمی‌گیرد: *den Autos*."
+      en: "A [[plural]] in *-s* adds nothing: *den Autos*."
+      fa: "اسمی که در [[plural]] به *-s* تمام می‌شود چیزی نمی‌گیرد: *den Autos*."
       de: "Ein Plural auf *-s* bekommt nichts dazu: *den Autos*."
   - id: typed-3
     type: typed-answer
     prompt: "Dativ: meine Schwester"
     answers: [meiner Schwester]
     explanation:
-      en: "*Schwester* is feminine: *meine* becomes *meiner*."
-      fa: "*Schwester* اسم مؤنث است: *meine* به *meiner* تبدیل می‌شود."
+      en: "*Schwester* goes with *die*, so *meine* becomes *meiner*."
+      fa: "*Schwester* با *die* می‌آید، پس *meine* می‌شود *meiner*."
       de: "*Schwester* ist feminin: *meine* wird zu *meiner*."
   - id: error-1
     type: find-error
     prompt: Die Lehrerin erklärt den Kinder die Regel.
     answer: Kinder
     explanation:
-      en: "In the *Dativ* plural the noun adds *-n*: *den Kindern*."
-      fa: "در حالت *Dativ* جمع، اسم *-n* می‌گیرد: *den Kindern*."
+      en: "In the [[plural]], the noun itself adds *-n* in the [[dativ]]: *den Kindern*."
+      fa: "در [[plural]]، خود اسم هم در [[dativ]] یک *-n* می‌گیرد: *den Kindern*."
       de: "Im Dativ Plural bekommt das Nomen *-n*: *den Kindern*."
   - id: error-2
     type: find-error
     prompt: Ich gebe meine Mutter einen Kuss.
     answer: meine
     explanation:
-      en: "The mother gets the kiss, so the *Dativ*: *meiner Mutter*."
-      fa: "بوسه به مادر داده می‌شود، پس حالت *Dativ* می‌آید: *meiner Mutter*."
+      en: "The mother gets the kiss, so she is in the [[dativ]]: *meiner Mutter*."
+      fa: "مادر بوسه را می‌گیرد، پس در [[dativ]] می‌آید: *meiner Mutter*."
       de: "Die Mutter bekommt den Kuss. Darum Dativ: *meiner Mutter*."
   - id: error-3
     type: find-error
     prompt: Wir bringen der Gast ein Glas Wasser.
     answer: der
     explanation:
-      en: "*Gast* is masculine: in the *Dativ* it is *dem Gast*."
-      fa: "*Gast* اسم مذکر است: در حالت *Dativ* می‌شود *dem Gast*."
+      en: "*Gast* goes with *der*, so in the [[dativ]] it is *dem Gast*."
+      fa: "*Gast* با *der* می‌آید، پس در [[dativ]] می‌شود *dem Gast*."
       de: "*Gast* ist maskulin. Im Dativ heißt es *dem Gast*."
   - id: match-1
     type: matching
@@ -294,8 +294,8 @@ questions:
       - [gibt ___ Vater das Geld, seinem]
       - [kauft ___ Kindern ein Eis, seinen]
     explanation:
-      en: "In the *Dativ* the ending is *-er* for feminine, *-em* for masculine, and *-en* in the plural."
-      fa: "در حالت *Dativ* پایانه برای مؤنث *-er*، برای مذکر *-em* و در جمع *-en* است."
+      en: "In the [[dativ]], *sein* ends in *-er* before a noun with *die*, in *-em* before a noun with *der*, and in *-en* in the [[plural]]."
+      fa: "در [[dativ]]، آخر *sein* پیش از اسمی که با *die* می‌آید *-er* است، پیش از اسمی که با *der* می‌آید *-em*، و در [[plural]] *-en*: *seiner Mutter*، *seinem Vater*، *seinen Kindern*."
       de: "Im Dativ ist die Endung feminin *-er*, maskulin *-em* und im Plural *-en*."
 
 review:

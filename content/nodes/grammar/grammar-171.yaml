@@ -9,35 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-120, grammar-157]
 title:
   en: "*bis* as conjunction"
-  fa: "*bis* به‌عنوان حرف ربط"
+  fa: "*bis* به‌عنوان *Konjunktion*"
   de: "*bis* als Konjunktion"
 
 explanations:
   en:
-    rule: >
-      *Bis* (until) can start a subordinate clause, so the conjugated verb
-      goes to the end: *Ich warte hier, bis du zurückkommst.* The main clause
-      says what goes on; the *bis* clause names the moment when it stops.
-      For something still to come, both clauses are usually in the
-      *Präsens*. The *bis* clause can also come first, often with the
-      meaning "by the time"; then the main clause starts with its verb: *Bis
-      du kommst, bin ich fertig.* Before a time or a noun, *bis* is the
-      preposition you know: *bis Freitag*, *bis zum Abend*. Do not use
-      *bevor* for "until": *bevor* only says that one thing comes earlier,
-      *bis* says that it lasts up to the other.
+    rule: |
+      English "until" works like *bis*: it goes before a time and before a whole clause. *Bis 20 Uhr* is "until 8 p.m.", and *Ich warte hier, bis du zurückkommst.* is "I will wait here until you come back".
+    points:
+      - |
+        The *bis* clause names the moment when something stops. The [[hauptsatz]] says what goes on up to that moment: *Wir bleiben im Café, bis der Regen aufhört.*
+      - |
+        Before a clause, *bis* is a [[konjunktion]] that starts a [[nebensatz]]. So the [[konjugiertes-verb]] goes to the end of the clause, and a [[trennbares-verb]] stays one word: *bis der Regen aufhört*.
+      - |
+        The *bis* clause can also come first, often meaning "by the time". Then it takes position 1, and the [[hauptsatz]] starts with its verb: *Bis du kommst, bin ich fertig.*
+      - |
+        Do not use *bevor* for "until". *Bevor* only says that one thing comes earlier; *bis* says that something lasts up to the other thing.
   fa:
-    rule: >
-      *bis* (تا، تا وقتی که) می‌تواند جملهٔ پیرو را آغاز کند، پس فعل
-      صرف‌شده به پایان جمله می‌رود: *Ich warte hier, bis du zurückkommst.*
-      جملهٔ پایه می‌گوید چه کاری ادامه دارد و جملهٔ پیرو با *bis* لحظه‌ای را
-      می‌گوید که آن کار تمام می‌شود. برای کاری که هنوز در پیش است، هر دو
-      جمله معمولاً در زمان حال (*Präsens*) می‌آیند. جملهٔ پیرو با *bis*
-      می‌تواند اول هم بیاید، اغلب به معنای «تا وقتی که … برسد»؛ آن‌گاه جملهٔ
-      پایه با فعلش آغاز می‌شود: *Bis du kommst, bin ich fertig.* پیش از
-      زمان یا اسم، *bis* همان حرف اضافه‌ای است که می‌شناسید: *bis Freitag*،
-      *bis zum Abend*. برای «تا» از *bevor* استفاده نکنید: *bevor* فقط
-      می‌گوید کاری زودتر است، ولی *bis* می‌گوید کار تا رسیدن کار دیگر ادامه
-      دارد.
+    rule: |
+      در فارسی «تا» هم پیش از زمان می‌آید و هم پیش از یک جملهٔ کامل: «تا ساعت ۸» و «منتظر می‌مانم تا برگردی». *bis* در زبان آلمانی هم همین‌طور است: *bis 20 Uhr* و *Ich warte hier, bis du zurückkommst.*
+    points:
+      - |
+        جملهٔ *bis* لحظه‌ای را می‌گوید که کاری تمام می‌شود. [[hauptsatz]] می‌گوید چه کاری تا آن لحظه ادامه دارد: *Wir bleiben im Café, bis der Regen aufhört.* (در کافه می‌مانیم تا باران بند بیاید)
+      - |
+        پیش از جمله، *bis* یک [[konjunktion]] است و یک [[nebensatz]] را شروع می‌کند. پس [[konjugiertes-verb]] به آخر آن می‌رود و [[trennbares-verb]] یک‌جا می‌آید: *bis der Regen aufhört*.
+      - |
+        جملهٔ *bis* می‌تواند اول هم بیاید. آن‌وقت جای اول را می‌گیرد و [[hauptsatz]] با فعلش شروع می‌شود: *Bis du kommst, bin ich fertig.* (تا تو برسی، کارم تمام شده است)
+      - |
+        برای «تا» از *bevor* استفاده نکنید. *bevor* فقط می‌گوید کاری زودتر انجام می‌شود، ولی *bis* می‌گوید کاری تا لحظهٔ کار دیگر ادامه دارد.
   de:
     rule: >
       Mit *bis* kann ein Nebensatz beginnen. Das konjugierte Verb steht am
@@ -49,10 +48,28 @@ explanations:
       *bis Freitag*, *bis zum Abend*. Sagen Sie hier nicht *bevor*: *Bevor*
       sagt nur, was früher passiert. *Bis* sagt, dass etwas so lange dauert.
 
+patterns:
+  - slots:
+      - de: bis
+        role: other
+      - de: der Regen
+        role: subject
+      - de: aufhört
+        role: verb-end
+  - slots:
+      - de: Bis du kommst,
+        role: other
+      - de: bin
+        role: verb
+      - de: ich
+        role: subject
+      - de: fertig
+        role: other
+
 table:
   columns:
-    - { en: "Main clause: what goes on", fa: "جملهٔ پایه: کاری که ادامه دارد", de: "Hauptsatz: was dauert" }
-    - { en: "*Bis* clause: when it stops", fa: "جملهٔ پیرو با *bis*: کی تمام می‌شود", de: "*Bis*-Satz: wann es aufhört" }
+    - { en: "Main clause: what goes on", fa: "*Hauptsatz*: کاری که ادامه دارد", de: "Hauptsatz: was dauert" }
+    - { en: "*Bis* clause: when it stops", fa: "جملهٔ *bis*: کی تمام می‌شود", de: "*Bis*-Satz: wann es aufhört" }
   rows:
     - ["Ich warte hier,", bis du zurückkommst.]
     - ["Wir bleiben im Café,", bis der Regen aufhört.]
@@ -68,8 +85,8 @@ diagrams:
         *Ich warte hier, bis du zurückkommst.* The waiting goes on up to one
         moment: the *bis* clause names that moment.
       fa: >
-        در جملهٔ *Ich warte hier, bis du zurückkommst.* منتظر ماندن تا یک لحظه ادامه
-        دارد و جملهٔ پیرو با *bis* همان لحظه را می‌گوید.
+        در جملهٔ *Ich warte hier, bis du zurückkommst.* منتظر ماندن تا یک لحظه
+        ادامه دارد. جملهٔ *bis* همان لحظه را می‌گوید.
       de: >
         *Ich warte hier, bis du zurückkommst.* Das Warten dauert bis zu einem
         Moment. Der *bis*-Satz nennt diesen Moment.
@@ -117,26 +134,26 @@ mistakes:
   - wrong: Ich warte hier, bis du kommst zurück.
     right: Ich warte hier, bis du zurückkommst.
     why:
-      en: "In the *bis* clause a separable verb is one word at the end: *zurückkommst*."
-      fa: "در جملهٔ پیرو با *bis* فعل جداشدنی یک‌جا در پایان جمله می‌آید: *zurückkommst*."
+      en: "In the *bis* clause a [[trennbares-verb]] stays one word, at the end: *zurückkommst*."
+      fa: "در جملهٔ *bis*، [[trennbares-verb]] یک‌جا آخر جمله می‌آید: *zurückkommst*."
       de: "Im *bis*-Satz steht ein trennbares Verb zusammen am Ende: *zurückkommst*."
   - wrong: Warte bitte, bevor ich fertig bin.
     right: Warte bitte, bis ich fertig bin.
     why:
       en: 'The waiting lasts up to the moment I am finished: *bis*, "until". *Bevor* only says what comes earlier.'
-      fa: "منتظر ماندن تا لحظه‌ای ادامه دارد که کار من تمام شود: *bis*. *bevor* فقط می‌گوید چه چیزی زودتر است."
+      fa: "منتظر ماندن تا لحظه‌ای ادامه دارد که کار من تمام شود، پس *bis* لازم است. *bevor* فقط می‌گوید چه چیزی زودتر است."
       de: "Das Warten dauert bis zu dem Moment, in dem ich fertig bin: *bis*. *Bevor* sagt nur, was früher passiert."
   - wrong: Bis der Film anfängt, wir trinken noch etwas.
     right: Bis der Film anfängt, trinken wir noch etwas.
     why:
-      en: "The *bis* clause is position 1, so the main clause starts with its verb: *trinken wir*."
-      fa: "جملهٔ پیرو با *bis* جایگاه اول است، پس جملهٔ پایه با فعلش آغاز می‌شود: *trinken wir*."
+      en: "The *bis* clause takes position 1, so the [[hauptsatz]] starts with its verb: *trinken wir*."
+      fa: "جملهٔ *bis* جای اول را گرفته است، پس [[hauptsatz]] با فعلش شروع می‌شود: *trinken wir*."
       de: "Der *bis*-Satz ist Position 1. Danach kommt sofort das Verb: *trinken wir*."
   - wrong: Wir bleiben hier, bis der Regen hört auf.
     right: Wir bleiben hier, bis der Regen aufhört.
     why:
-      en: "In the *bis* clause the conjugated verb goes to the end, a separable verb as one word: *aufhört*."
-      fa: "در جملهٔ پیرو با *bis* فعل صرف‌شده به پایان جمله می‌رود و فعل جداشدنی یک‌جا نوشته می‌شود: *aufhört*."
+      en: "The *bis* clause is a [[nebensatz]], so its verb goes to the end, and a [[trennbares-verb]] stays one word: *aufhört*."
+      fa: "جملهٔ *bis* یک [[nebensatz]] است، پس فعل به آخر آن می‌رود و [[trennbares-verb]] یک‌جا می‌آید: *aufhört*."
       de: "Im *bis*-Satz steht das konjugierte Verb am Ende, ein trennbares Verb zusammen: *aufhört*."
 
 questions:
@@ -155,8 +172,8 @@ questions:
     options: [hört auf, aufhört, aufhören]
     answer: aufhört
     explanation:
-      en: "In the *bis* clause the separable verb is one word at the end: *aufhört*."
-      fa: "در جملهٔ پیرو با *bis* فعل جداشدنی یک‌جا در پایان جمله می‌آید: *aufhört*."
+      en: "In the *bis* clause the [[trennbares-verb]] stays one word, at the end: *aufhört*."
+      fa: "در جملهٔ *bis*، [[trennbares-verb]] یک‌جا آخر جمله می‌آید: *aufhört*."
       de: "Im *bis*-Satz steht das trennbare Verb zusammen am Ende: *aufhört*."
   - id: gap-3
     type: gap-fill
@@ -164,8 +181,8 @@ questions:
     options: [bevor, bis, als]
     answer: bis
     explanation:
-      en: 'Before a time, "until" is the preposition *bis*: *bis 20 Uhr*.'
-      fa: "پیش از زمان، «تا» حرف اضافهٔ *bis* است: *bis 20 Uhr*."
+      en: 'Before a time, "until" is the [[praeposition]] *bis*: *bis 20 Uhr*.'
+      fa: "پیش از یک زمان، «تا» همان *bis* است، که این‌جا یک [[praeposition]] است: *bis 20 Uhr*."
       de: "Vor einer Uhrzeit steht die Präposition *bis*: *bis 20 Uhr*."
   - id: gap-4
     type: gap-fill
@@ -182,8 +199,8 @@ questions:
     options: [wir trinken noch etwas., trinken wir noch etwas., noch etwas wir trinken.]
     answer: trinken wir noch etwas.
     explanation:
-      en: "The *bis* clause is position 1, so the main clause starts with its verb: *trinken wir*."
-      fa: "جملهٔ پیرو با *bis* جایگاه اول است، پس جملهٔ پایه با فعلش آغاز می‌شود: *trinken wir*."
+      en: "The *bis* clause takes position 1, so the [[hauptsatz]] starts with its verb: *trinken wir*."
+      fa: "جملهٔ *bis* جای اول را گرفته است، پس [[hauptsatz]] با فعلش شروع می‌شود: *trinken wir*."
       de: "Der *bis*-Satz ist Position 1. Der Hauptsatz beginnt mit dem Verb: *trinken wir*."
   - id: choice-2
     type: multiple-choice
@@ -191,8 +208,8 @@ questions:
     options: [Bevor mein Chef kommt., Wenn mein Chef da ist., Ich gehe gar nicht.]
     answer: Wenn mein Chef da ist.
     explanation:
-      en: "I stay up to the moment the boss comes, so I can leave once he is there, not earlier."
-      fa: "تا لحظهٔ آمدن رئیس می‌مانم، پس زودتر از آمدن او نمی‌روم و وقتی آمد می‌توانم بروم."
+      en: "I stay up to the moment the boss comes. So I leave once he is there, not earlier."
+      fa: "تا لحظهٔ آمدن رئیس می‌مانم. پس زودتر از آمدن او نمی‌روم و وقتی آمد می‌توانم بروم."
       de: "Ich bleibe bis zu dem Moment, in dem der Chef kommt. Also gehe ich erst, wenn er da ist."
   - id: choice-3
     type: multiple-choice
@@ -201,31 +218,31 @@ questions:
     answer: bis ich dich rufe.
     explanation:
       en: "After *bis* come the subject and the object, and the verb *rufe* goes to the end."
-      fa: "پس از *bis* فاعل و مفعول می‌آیند و فعل *rufe* به پایان جمله می‌رود."
+      fa: "بعد از *bis* فاعل و مفعول می‌آیند و فعل *rufe* آخر جمله است."
       de: "Nach *bis* kommen Subjekt und Objekt, das Verb *rufe* steht am Ende."
   - id: true-1
     type: true-false
     prompt: Wir müssen warten, bis die Ampel grün ist.
     answer: true
     explanation:
-      en: "*Bis* with *ist* at the end. The sentence is correct."
-      fa: "*bis* با *ist* در پایان جمله. جمله درست است."
+      en: "*Bis*, with *ist* at the end. The sentence is correct."
+      fa: "*bis* آمده و *ist* آخر جمله است. جمله درست است."
       de: "*Bis* mit *ist* am Ende. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Ich warte hier, bis du kommst zurück.
     answer: false
     explanation:
-      en: "The separable verb is one word at the end: *…, bis du zurückkommst.*"
-      fa: "فعل جداشدنی یک‌جا در پایان جمله می‌آید: *…, bis du zurückkommst.*"
+      en: "The [[trennbares-verb]] stays one word, at the end: *…, bis du zurückkommst.*"
+      fa: "[[trennbares-verb]] یک‌جا آخر جمله می‌آید: *…, bis du zurückkommst.*"
       de: "Das trennbare Verb steht zusammen am Ende: *…, bis du zurückkommst.*"
   - id: true-3
     type: true-false
     prompt: Bis du kommst, bin ich fertig.
     answer: true
     explanation:
-      en: 'The *bis* clause is position 1, *bin* comes next. "By the time you come, I''ll be finished." The sentence is correct.'
-      fa: "جملهٔ پیرو با *bis* جایگاه اول است و *bin* پس از آن می‌آید: «تا تو برسی، کارم تمام شده است». جمله درست است."
+      en: "The *bis* clause takes position 1, so *bin* comes next. It means: by the time you come, I will be finished. The sentence is correct."
+      fa: "جملهٔ *bis* جای اول را گرفته است و *bin* بلافاصله بعد از آن می‌آید. یعنی «تا تو برسی، کارم تمام شده است». جمله درست است."
       de: "Der *bis*-Satz ist Position 1, danach kommt *bin*. Der Satz ist richtig."
   - id: true-4
     type: true-false
@@ -233,31 +250,31 @@ questions:
     answer: false
     explanation:
       en: "After the *bis* clause the verb comes first: *…, warten wir hier.*"
-      fa: "پس از جملهٔ پیرو با *bis* فعل اول می‌آید: *…, warten wir hier.*"
+      fa: "بعد از جملهٔ *bis* اول فعل می‌آید: *…, warten wir hier.*"
       de: "Nach dem *bis*-Satz kommt zuerst das Verb: *…, warten wir hier.*"
   - id: true-5
     type: true-false
     prompt: Er hat in der Firma gearbeitet, bis er in Rente gegangen ist.
     answer: true
     explanation:
-      en: "*Bis* with *gegangen ist* at the end, both clauses in the *Perfekt*. The sentence is correct."
-      fa: "*bis* با *gegangen ist* در پایان جمله و هر دو جمله در گذشتهٔ نقلی. جمله درست است."
+      en: "*Bis*, with *gegangen ist* at the end, and both clauses in the [[perfekt]]. The sentence is correct."
+      fa: "*gegangen ist* آخر جملهٔ *bis* آمده و هر دو جمله در [[perfekt]] هستند. جمله درست است."
       de: "*Bis* mit *gegangen ist* am Ende, beide Sätze im Perfekt. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich warte hier, bis du ___ (zurückkommen).
     answers: [zurückkommst]
     explanation:
-      en: "With *du*: *kommst*, and the separable verb is one word at the end: *zurückkommst*."
-      fa: "با *du* می‌شود *kommst* و فعل جداشدنی یک‌جا در پایان جمله می‌آید: *zurückkommst*."
+      en: "With *du*, *kommen* becomes *kommst*. The [[trennbares-verb]] stays one word, at the end: *zurückkommst*."
+      fa: "با *du*، فعل *kommen* می‌شود *kommst*. [[trennbares-verb]] یک‌جا آخر جمله می‌آید: *zurückkommst*."
       de: "Bei *du*: *kommst*. Das trennbare Verb steht zusammen am Ende: *zurückkommst*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Bis der Bus kommt, ___ (lesen) ich noch ein bisschen.
     answers: [lese]
     explanation:
-      en: "The *bis* clause is position 1, so the verb *lese* comes next, before *ich*."
-      fa: "جملهٔ پیرو با *bis* جایگاه اول است، پس فعل *lese* پیش از *ich* می‌آید."
+      en: "The *bis* clause takes position 1, so the verb *lese* comes next, before *ich*."
+      fa: "جملهٔ *bis* جای اول را گرفته است، پس فعل *lese* قبل از *ich* می‌آید."
       de: "Der *bis*-Satz ist Position 1. Danach kommt das Verb *lese*, vor *ich*."
   - id: typed-gap-3
     type: typed-gap-fill
@@ -272,16 +289,16 @@ questions:
     prompt: Es dauert noch zehn Minuten, bis das Essen fertig ___ (sein).
     answers: [ist]
     explanation:
-      en: "The *bis* clause is about something still to come, in the *Präsens*, with *ist* at the end."
-      fa: "جملهٔ پیرو با *bis* دربارهٔ کاری است که هنوز در پیش است، پس زمان حال می‌آید و *ist* در پایان جمله."
+      en: "The *bis* clause is about something still to come, so the [[praesens]], with *ist* at the end."
+      fa: "جملهٔ *bis* دربارهٔ چیزی است که هنوز پیش نیامده، پس [[praesens]] می‌آید و *ist* آخر جمله است."
       de: "Der *bis*-Satz spricht über später, im Präsens. *Ist* steht am Ende."
   - id: error-1
     type: find-error
     prompt: Ich bleibe zu Hause, seit der Regen aufhört.
     answer: seit
     explanation:
-      en: "Staying at home lasts up to the moment the rain stops: *…, bis der Regen aufhört.*"
-      fa: "در خانه ماندن تا لحظهٔ بند آمدن باران ادامه دارد: *…, bis der Regen aufhört.*"
+      en: "Staying at home lasts up to the moment the rain stops: *…, bis der Regen aufhört.* *Seit* says when something began."
+      fa: "در خانه ماندن تا لحظهٔ بند آمدن باران ادامه دارد: *…, bis der Regen aufhört.* *seit* می‌گوید کاری از کی شروع شده است."
       de: "Ich bleibe bis zu dem Moment, in dem der Regen aufhört: *…, bis der Regen aufhört.*"
   - id: error-2
     type: find-error
@@ -296,16 +313,16 @@ questions:
     answers:
       - ["bis der Bus kommt,", warten, wir, hier]
     explanation:
-      en: "The *bis* clause is position 1, so the verb *warten* comes next, then the subject."
-      fa: "جملهٔ پیرو با *bis* جایگاه اول است، پس فعل *warten* و سپس فاعل می‌آید."
+      en: "The *bis* clause takes position 1, so the verb *warten* comes next, then the subject."
+      fa: "جملهٔ *bis* جای اول را گرفته است، پس اول فعل *warten* می‌آید و بعد فاعل."
       de: "Der *bis*-Satz ist Position 1. Dann kommt das Verb *warten*, danach das Subjekt."
   - id: order-2
     type: word-order
     answers:
       - ["ich warte hier,", bis, du, zurückkommst]
     explanation:
-      en: "*Bis* starts the clause, then the subject, and the separable verb *zurückkommst* comes last as one word."
-      fa: "*bis* جمله را آغاز می‌کند، سپس فاعل می‌آید و فعل جداشدنی *zurückkommst* یک‌جا در آخر."
+      en: "*Bis* starts the clause, then the subject, and *zurückkommst* comes last, as one word."
+      fa: "*bis* جمله را شروع می‌کند، بعد فاعل می‌آید و آخر از همه *zurückkommst*، یک‌جا."
       de: "*Bis* beginnt den Satz, dann kommt das Subjekt, das trennbare Verb *zurückkommst* steht zusammen am Ende."
   - id: match-1
     type: matching
@@ -314,8 +331,8 @@ questions:
       - ["Ruf mich an, ___ du losfährst.", bevor]
       - ["___ ich gegessen hatte, ging ich ins Bett.", nachdem]
     explanation:
-      en: "The waiting lasts up to the return: *bis*. The call comes earlier than leaving: *bevor*. The meal was finished first, in the *Plusquamperfekt*: *nachdem*."
-      fa: "منتظر ماندن تا برگشتن ادامه دارد: *bis*. تماس پیش از راه افتادن است: *bevor*. غذا خوردن اول تمام شده و در گذشتهٔ بعید است: *nachdem*."
+      en: "The waiting lasts up to the return: *bis*. The call comes before leaving: *bevor*. The meal was finished first, in the [[plusquamperfekt]]: *nachdem*."
+      fa: "منتظر ماندن تا برگشتن ادامه دارد: *bis*. تماس قبل از راه افتادن است: *bevor*. غذا خوردن اول تمام شده و فعلش در [[plusquamperfekt]] است: *nachdem*."
       de: "Das Warten dauert bis zur Rückkehr: *bis*. Der Anruf kommt vor der Abfahrt: *bevor*. Das Essen war zuerst fertig, im Plusquamperfekt: *nachdem*."
 
 review:

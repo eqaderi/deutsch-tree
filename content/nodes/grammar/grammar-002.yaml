@@ -8,27 +8,35 @@ status: published
 recogniseOnly: false
 prerequisites: [grammar-001]
 title:
-  en: "*sein* and *haben* in *Präsens*"
-  fa: "*sein* و *haben* در زمان حال"
+  en: "*sein* and *haben* in the *Präsens*"
+  fa: "*sein* و *haben* در *Präsens*"
   de: "*sein* und *haben* im Präsens"
 
 explanations:
   en:
-    rule: >
-      *Sein* (to be) and *haben* (to have) are the most frequent German verbs,
-      and they are irregular: learn their forms by heart. *Wissen* (to know a
-      fact) changes its vowel in the singular and has no ending with *ich* and
-      *er/sie/es*: *ich weiß*, *du weißt*, *er weiß*. *Tun* (to do) keeps the
-      usual endings, but its infinitive ends in *-n* only, so *wir tun* and
-      *sie tun* also have just *-n*.
+    rule: |
+      *Sein* (to be) and *haben* (to have) are the most common German verbs. Both are [[unregelmaessig]], like English "to be" (I am, you are, he is), so learn their forms by heart.
+    points:
+      - |
+        German gives your age with *sein*, as English does: *Ich bin dreißig Jahre alt.* Your job and where you come from take *sein* too: *Ich bin Lehrerin.*
+      - |
+        *Hunger* (hunger), *Durst* (thirst) and *Zeit* (time) go with *haben*: *Ich habe Hunger.* English says "I am hungry", but German says "I have hunger".
+      - |
+        *Wissen* (to know a fact) becomes *weiß* with *ich*, *du* and *er/sie/es*. With *ich* and *er/sie/es* it has no [[endung]]: *ich weiß*, *er weiß*. Only with *du* does the verb add *-t*: *du weißt*.
+      - |
+        *Tun* (to do) takes the usual [[endung|endings]], but its [[infinitiv]] ends in *-n*, not *-en*. So *wir* and *sie/Sie* have only *-n* too: *wir tun*.
   fa:
-    rule: >
-      *sein* (بودن) و *haben* (داشتن) پرکاربرد‌ترین فعل‌های آلمانی‌اند و هر دو
-      بی‌قاعده‌اند؛ صرف آن‌ها را باید از بر کرد. *wissen* (دانستن، آگاه بودن از
-      چیزی) در مفرد واکهٔ دیگری می‌گیرد و در اول‌شخص و سوم‌شخص مفرد شناسه
-      ندارد: *ich weiß*، *du weißt*، *er weiß*. *tun* (انجام دادن) شناسه‌های
-      معمول را می‌گیرد، اما مصدرش فقط به *-n* ختم می‌شود؛ از این رو *wir tun* و
-      *sie tun* نیز فقط *-n* دارند.
+    rule: |
+      در فارسی «بودن» شکل‌های خاص خودش را دارد: «هستم»، «هستی»، «است». در زبان آلمانی هم *sein* (بودن) و *haben* (داشتن) [[unregelmaessig]] هستند. شکل‌هایشان را حفظ کنید: *ich bin*، *du bist*، *er ist*.
+    points:
+      - |
+        در فارسی می‌گوییم «سی سال دارم»، ولی در زبان آلمانی سن با *sein* گفته می‌شود: *Ich bin dreißig Jahre alt.* شغل و این‌که اهل کجا هستید هم با *sein* گفته می‌شود: *Ich bin Lehrerin.*
+      - |
+        *Hunger* (گرسنگی)، *Durst* (تشنگی) و *Zeit* (وقت) با *haben* می‌آیند: *Ich habe Hunger.* در فارسی می‌گوییم «گرسنه‌ام»، ولی جملهٔ آلمانی می‌گوید «گرسنگی دارم».
+      - |
+        *wissen* (دانستن) با *ich*، *du* و *er/sie/es* می‌شود *weiß*. با *ich* و *er/sie/es* هیچ [[endung]] نمی‌گیرد: *ich weiß*، *er weiß*. فقط با *du* فعل یک *-t* می‌گیرد: *du weißt*.
+      - |
+        *tun* (انجام دادن) همان [[endung]]‌های معمول را می‌گیرد. ولی [[infinitiv]] آن فقط به *-n* تمام می‌شود، نه *-en*. برای همین با *wir* و *sie/Sie* هم فقط *-n* دارد: *wir tun*.
   de:
     rule: >
       *Sein* und *haben* sind sehr wichtige Verben. Sie sind unregelmäßig. Man
@@ -85,26 +93,26 @@ mistakes:
   - wrong: Ich habe dreißig Jahre alt.
     right: Ich bin dreißig Jahre alt.
     why:
-      en: German gives your age with *sein*, not with *haben*.
-      fa: در فارسی می‌گوییم «سی سال دارم»، اما آلمانی سن را با *sein* می‌گوید، نه با *haben*.
+      en: "German gives your age with *sein*, not with *haben*: *Ich bin dreißig Jahre alt.*"
+      fa: "در فارسی می‌گوییم «سی سال دارم»، ولی در زبان آلمانی سن با *sein* گفته می‌شود، نه با *haben*."
       de: Das Alter sagt man mit *sein*, nicht mit *haben*.
   - wrong: Ich bin Hunger.
     right: Ich habe Hunger.
     why:
-      en: "*Hunger* is a noun, and German says *Hunger haben*, like *Zeit haben* and *Durst haben*."
-      fa: "*Hunger* اسم است و آلمانی می‌گوید *Hunger haben*، مانند *Zeit haben* و *Durst haben*."
+      en: "*Hunger* is a [[nomen]], and German says *Hunger haben*, like *Durst haben* and *Zeit haben*."
+      fa: "*Hunger* (گرسنگی) یک [[nomen]] است و با *haben* می‌آید: *Hunger haben*، مثل *Durst haben* و *Zeit haben*."
       de: "*Hunger* ist ein Nomen. Man sagt *Hunger haben*, wie *Zeit haben* und *Durst haben*."
   - wrong: Ihr sind sehr nett.
     right: Ihr seid sehr nett.
     why:
-      en: With *ihr* the form of *sein* is *seid*. *Sind* is for *wir*, *sie* and *Sie*.
-      fa: صرف *sein* با *ihr* می‌شود *seid*. *sind* برای *wir*، *sie* و *Sie* است.
+      en: "With *ihr* the form of *sein* is *seid*. *Sind* goes with *wir*, *sie* and *Sie*."
+      fa: "*sein* با *ihr* می‌شود *seid*. *sind* مال *wir*، *sie* و *Sie* است."
       de: Bei *ihr* heißt es *seid*. *Sind* ist für *wir*, *sie* und *Sie*.
   - wrong: Er weißt das nicht.
     right: Er weiß das nicht.
     why:
-      en: "*Wissen* has no ending with *er/sie/es*: *er weiß*. Only *du* adds *-t*: *du weißt*."
-      fa: "*wissen* در سوم‌شخص مفرد شناسه ندارد: *er weiß*. فقط *du* شناسهٔ *-t* می‌گیرد: *du weißt*."
+      en: "*Wissen* has no [[endung]] with *er/sie/es*: *er weiß*. Only with *du* does the verb add *-t*: *du weißt*."
+      fa: "*wissen* با *er/sie/es* هیچ [[endung]] نمی‌گیرد: *er weiß*. فقط با *du* فعل یک *-t* می‌گیرد: *du weißt*."
       de: "*Wissen* hat bei *er/sie/es* keine Endung: *er weiß*. Nur bei *du* kommt *-t*: *du weißt*."
 
 # 20 questions, every question type.
@@ -115,8 +123,8 @@ questions:
     options: [bin, habe, ist]
     answer: bin
     explanation:
-      en: "A job is said with *sein*, and with *ich* the form is *bin*."
-      fa: "شغل با *sein* گفته می‌شود و صرف آن با *ich* می‌شود *bin*."
+      en: "A job is said with *sein*, and with *ich* its form is *bin*: *Ich bin Lehrerin.*"
+      fa: "شغل با *sein* گفته می‌شود، و *sein* با *ich* می‌شود *bin*: *Ich bin Lehrerin.*"
       de: "Den Beruf sagt man mit *sein*. Bei *ich* heißt es *bin*."
   - id: gap-2
     type: gap-fill
@@ -124,8 +132,8 @@ questions:
     options: [Hast, Bist, Hat]
     answer: Hast
     explanation:
-      en: "German says *Zeit haben*, and with *du* the form is *hast*."
-      fa: "آلمانی می‌گوید *Zeit haben* و صرف *haben* با *du* می‌شود *hast*."
+      en: 'German says *Zeit haben*, as English says "have time", and with *du* the form is *hast*.'
+      fa: "*Zeit haben* مثل «وقت داشتن» در فارسی است، و *haben* با *du* می‌شود *hast*."
       de: "Man sagt *Zeit haben*. Bei *du* heißt es *hast*."
   - id: gap-3
     type: gap-fill
@@ -133,8 +141,8 @@ questions:
     options: [weiß, weißt, wisse]
     answer: weiß
     explanation:
-      en: "*Wissen* has no ending with *ich*: *ich weiß*."
-      fa: "*wissen* در اول‌شخص مفرد شناسه ندارد: *ich weiß*."
+      en: "*Wissen* has no [[endung]] with *ich*: *ich weiß*."
+      fa: "*wissen* با *ich* هیچ [[endung]] نمی‌گیرد: *ich weiß*."
       de: "*Wissen* hat bei *ich* keine Endung: *ich weiß*."
   - id: gap-4
     type: gap-fill
@@ -142,8 +150,8 @@ questions:
     options: [tust, tut, tue]
     answer: tust
     explanation:
-      en: "With *du* the ending is *-st*: *du tust*."
-      fa: "با *du* شناسهٔ فعل *-st* است: *du tust*."
+      en: "With *du* the [[endung]] is *-st*: *du tust*."
+      fa: "با *du*، [[endung]] فعل *-st* است: *du tust*."
       de: "Bei *du* ist die Endung *-st*: *du tust*."
   - id: choice-1
     type: multiple-choice
@@ -152,7 +160,7 @@ questions:
     answer: sind
     explanation:
       en: "With *wir* the form of *sein* is *sind*."
-      fa: "صرف *sein* با *wir* می‌شود *sind*."
+      fa: "*sein* با *wir* می‌شود *sind*."
       de: "Bei *wir* heißt *sein*: *sind*."
   - id: choice-2
     type: multiple-choice
@@ -161,7 +169,7 @@ questions:
     answer: seid
     explanation:
       en: "With *ihr* the form of *sein* is *seid*."
-      fa: "صرف *sein* با *ihr* می‌شود *seid*."
+      fa: "*sein* با *ihr* می‌شود *seid*."
       de: "Bei *ihr* heißt *sein*: *seid*."
   - id: choice-3
     type: multiple-choice
@@ -169,8 +177,8 @@ questions:
     options: [hat, habt, ist]
     answer: hat
     explanation:
-      en: "*Mein Bruder* is *er*, and with *er* the form of *haben* is *hat*."
-      fa: "*mein Bruder* سوم‌شخص مفرد است (*er*) و صرف *haben* با آن می‌شود *hat*."
+      en: "*Mein Bruder* (my brother) is *er*, and with *er* the form of *haben* is *hat*."
+      fa: "*mein Bruder* (برادرم) مثل *er* است، و *haben* با *er* می‌شود *hat*."
       de: "*Mein Bruder* ist *er*. Bei *er* heißt *haben*: *hat*."
   - id: choice-4
     type: multiple-choice
@@ -178,8 +186,8 @@ questions:
     options: [Wisst, Weißt, Wissen]
     answer: Wisst
     explanation:
-      en: "In the plural *wissen* keeps its vowel *i*, and *ihr* adds *-t*: *ihr wisst*."
-      fa: "*wissen* در جمع واکهٔ *i* را نگه می‌دارد و با *ihr* شناسهٔ *-t* می‌گیرد: *ihr wisst*."
+      en: "With *ihr*, *wissen* keeps its *i* and adds *-t*: *ihr wisst*. Only *ich*, *du* and *er/sie/es* have *weiß*."
+      fa: "با *ihr*، *wissen* همان *i* را نگه می‌دارد و *-t* می‌گیرد: *ihr wisst*. فقط *ich*، *du* و *er/sie/es* شکل *weiß* را دارند."
       de: "Im Plural bleibt bei *wissen* das *i*. Bei *ihr* kommt *-t*: *ihr wisst*."
   - id: typed-gap-1
     type: typed-gap-fill
@@ -187,23 +195,23 @@ questions:
     answers: [bist]
     explanation:
       en: "With *du* the form of *sein* is *bist*."
-      fa: "صرف *sein* با *du* می‌شود *bist*."
+      fa: "*sein* با *du* می‌شود *bist*."
       de: "Bei *du* heißt *sein*: *bist*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Maria ___ (haben) einen Bruder.
     answers: [hat]
     explanation:
-      en: "Maria is *sie* (singular), and with *sie* the form of *haben* is *hat*."
-      fa: "ماریا سوم‌شخص مفرد است (*sie*)، پس صرف *haben* می‌شود *hat*."
+      en: "Maria is *sie* (she), and with *sie* the form of *haben* is *hat*."
+      fa: "ماریا مثل *sie* (او) است، و *haben* با *sie* می‌شود *hat*."
       de: "Maria ist *sie* (Singular). Dann heißt *haben*: *hat*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Wir ___ (haben) keine Zeit.
     answers: [haben]
     explanation:
-      en: "With *wir* the form of *haben* is the same as the infinitive: *haben*."
-      fa: "صرف *haben* با *wir* همان مصدر است: *haben*."
+      en: "With *wir*, *haben* looks just like the [[infinitiv]]: *wir haben*."
+      fa: "*haben* با *wir* درست مثل [[infinitiv]] است: *wir haben*."
       de: "Bei *wir* ist *haben* wie der Infinitiv: *haben*."
   - id: typed-gap-4
     type: typed-gap-fill
@@ -211,15 +219,15 @@ questions:
     answers: [sind]
     explanation:
       en: "With the polite *Sie* the form of *sein* is *sind*."
-      fa: "صرف *sein* با *Sie* رسمی می‌شود *sind*."
+      fa: "*sein* با *Sie* (شما، رسمی) می‌شود *sind*."
       de: "Bei *Sie* (höflich) heißt *sein*: *sind*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Tom ___ (wissen) die Adresse.
     answers: [weiß]
     explanation:
-      en: "*Wissen* has no ending with *er*: *Tom weiß*."
-      fa: "*wissen* در سوم‌شخص مفرد شناسه ندارد: *Tom weiß*."
+      en: "Tom is *er* (he), and *wissen* has no [[endung]] with *er*: *Tom weiß*."
+      fa: "تام مثل *er* (او) است، و *wissen* با *er* هیچ [[endung]] نمی‌گیرد: *Tom weiß*."
       de: "*Wissen* hat bei *er* keine Endung: *Tom weiß*."
   - id: true-1
     type: true-false
@@ -227,39 +235,39 @@ questions:
     answer: true
     explanation:
       en: "German says *Hunger haben*, and with *du* the form is *hast*. The sentence is correct."
-      fa: "آلمانی می‌گوید *Hunger haben* و صرف آن با *du* می‌شود *hast*. جمله درست است."
+      fa: "گرسنگی با *haben* گفته می‌شود (*Hunger haben*)، و *haben* با *du* می‌شود *hast*. جمله درست است."
       de: "Man sagt *Hunger haben*. Bei *du* heißt es *hast*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Er weißt die Antwort.
     answer: false
     explanation:
-      en: "*Wissen* has no ending with *er*: *er weiß*."
-      fa: "*wissen* در سوم‌شخص مفرد شناسه ندارد: *er weiß*."
+      en: "*Wissen* has no [[endung]] with *er*: *Er weiß die Antwort.*"
+      fa: "*wissen* با *er* هیچ [[endung]] نمی‌گیرد: *Er weiß die Antwort.*"
       de: "*Wissen* hat bei *er* keine Endung: *er weiß*."
   - id: true-3
     type: true-false
     prompt: Ihr sind aus Berlin.
     answer: false
     explanation:
-      en: "With *ihr* the form of *sein* is *seid*: *Ihr seid aus Berlin*."
-      fa: "صرف *sein* با *ihr* می‌شود *seid*: *Ihr seid aus Berlin.*"
+      en: "With *ihr* the form of *sein* is *seid*: *Ihr seid aus Berlin.*"
+      fa: "*sein* با *ihr* می‌شود *seid*: *Ihr seid aus Berlin.*"
       de: "Bei *ihr* heißt *sein*: *seid*. Richtig ist: *Ihr seid aus Berlin.*"
   - id: error-1
     type: find-error
     prompt: Die Kinder ist im Garten.
     answer: ist
     explanation:
-      en: "*Die Kinder* are *sie* (plural), so the form of *sein* is *sind*."
-      fa: "*die Kinder* سوم‌شخص جمع است (*sie*)، پس صرف *sein* می‌شود *sind*."
+      en: "*Die Kinder* (the children) are *sie* (they), so the form of *sein* is *sind*: *Die Kinder sind im Garten.*"
+      fa: "*die Kinder* (بچه‌ها) مثل *sie* (آن‌ها) است، پس *sein* می‌شود *sind*: *Die Kinder sind im Garten.*"
       de: "*Die Kinder* sind *sie* (Plural). Darum heißt es *sind*."
   - id: error-2
     type: find-error
     prompt: Du hat ein schönes Auto.
     answer: hat
     explanation:
-      en: "With *du* the form of *haben* is *hast*."
-      fa: "صرف *haben* با *du* می‌شود *hast*."
+      en: "With *du* the form of *haben* is *hast*: *Du hast ein schönes Auto.*"
+      fa: "*haben* با *du* می‌شود *hast*: *Du hast ein schönes Auto.*"
       de: "Bei *du* heißt *haben*: *hast*."
   - id: match-1
     type: matching
@@ -271,7 +279,7 @@ questions:
       - [ihr, seid]
     explanation:
       en: "The forms of *sein*: *ich bin*, *du bist*, *er ist*, *wir sind*, *ihr seid*."
-      fa: "صرف *sein*: *ich bin*، *du bist*، *er ist*، *wir sind*، *ihr seid*."
+      fa: "شکل‌های *sein*: *ich bin*، *du bist*، *er ist*، *wir sind*، *ihr seid*."
       de: "Die Formen von *sein*: *ich bin*, *du bist*, *er ist*, *wir sind*, *ihr seid*."
   - id: order-1
     type: word-order
@@ -279,8 +287,8 @@ questions:
       - [ich, weiß, das, nicht]
       - [das, weiß, ich, nicht]
     explanation:
-      en: "The verb comes second. *Ich* or *das* can stand first, and *nicht* comes at the end."
-      fa: "فعل در جایگاه دوم می‌آید. *ich* یا *das* می‌تواند در آغاز جمله باشد و *nicht* در پایان می‌آید."
+      en: "The verb stands in [[position-2]]. *Ich* or *das* can come first, and *nicht* goes at the end: *Ich weiß das nicht.*"
+      fa: "فعل در [[position-2]] می‌آید. *ich* یا *das* می‌تواند اول جمله باشد، و *nicht* آخر جمله می‌آید: *Ich weiß das nicht.*"
       de: "Das Verb steht an Position 2. *Ich* oder *das* kann am Anfang stehen, *nicht* steht am Ende."
 
 review:

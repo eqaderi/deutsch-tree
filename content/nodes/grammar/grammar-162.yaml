@@ -9,33 +9,30 @@ recogniseOnly: false
 prerequisites: [grammar-141, grammar-157]
 title:
   en: "Indirect question with question word"
-  fa: "پرسش غیرمستقیم با واژهٔ پرسشی"
+  fa: "*indirekte Frage* (سؤال غیرمستقیم) با *Fragewort*"
   de: "Indirekte Frage mit Fragewort"
 
 explanations:
   en:
-    rule: >
-      A W-question can sit inside another sentence: *Wo wohnt Michaela?*
-      becomes *Weißt du, wo Michaela wohnt?* This is an indirect question.
-      The question word (*wo*, *wann*, *was*, *wer*, *wie*, *warum*, *wie
-      viel* …) starts a subordinate clause, so the conjugated verb goes to
-      the end, and a comma comes before it. Indirect questions often follow
-      *Weißt du, …?*, *Wissen Sie, …?*, *Können Sie mir sagen, …?*, *Ich weiß
-      nicht, …* and *Ich möchte wissen, …*. They sound more polite than a
-      direct question. The sign at the end belongs to the main clause: a
-      question mark after *Weißt du, …?*, a full stop after *Ich weiß nicht,
-      …*.
+    rule: |
+      English can put a question inside another sentence and change its order: "Do you know where Michaela lives?" German does the same, and the verb goes to the very end: *Wo wohnt Michaela?* becomes *Weißt du, wo Michaela wohnt?* This is an [[indirekte-frage]].
+    points:
+      - |
+        An [[indirekte-frage]] starts with a [[fragewort]] such as *wo*, *wann*, *was*, *wer*, *wie*, *warum* or *wie viel*, with a comma before it. It is a [[nebensatz]], so the [[konjugiertes-verb]] goes to the end: *Ich weiß nicht, wann der Bus kommt.*
+      - |
+        [[indirekte-frage|Indirect questions]] often follow *Weißt du, …?*, *Wissen Sie, …?*, *Können Sie mir sagen, …?*, *Ich weiß nicht, …* and *Ich möchte wissen, …*. They sound more polite than a direct question.
+      - |
+        The [[hauptsatz]] decides the mark at the end: a question mark after *Weißt du, …?*, a full stop after *Ich weiß nicht, …*.
   fa:
-    rule: >
-      پرسش با واژهٔ پرسشی می‌تواند درون جملهٔ دیگری بیاید: *Wo wohnt
-      Michaela?* می‌شود *Weißt du, wo Michaela wohnt?* به این پرسش غیرمستقیم
-      می‌گویند. واژهٔ پرسشی (*wo*، *wann*، *was*، *wer*، *wie*، *warum*،
-      *wie viel* و …) جملهٔ پیرو را آغاز می‌کند، پس فعل صرف‌شده به پایان جمله
-      می‌رود و پیش از واژهٔ پرسشی ویرگول می‌آید. پرسش غیرمستقیم بیشتر پس از
-      *Weißt du, …?*، *Wissen Sie, …?*، *Können Sie mir sagen, …?*، *Ich weiß
-      nicht, …* و *Ich möchte wissen, …* می‌آید و مؤدبانه‌تر از پرسش مستقیم
-      است. نشانهٔ پایان جمله را جملهٔ پایه تعیین می‌کند: پس از *Weißt du,
-      …?* علامت پرسش، و پس از *Ich weiß nicht, …* نقطه.
+    rule: |
+      در فارسی می‌شود یک سؤال را داخل جملهٔ دیگری گذاشت: «میکائلا کجا زندگی می‌کند؟» در «می‌دانی میکائلا کجا زندگی می‌کند؟». در زبان آلمانی هم همین‌طور است، ولی فعل سؤال به آخر جمله می‌رود: *Wo wohnt Michaela?* می‌شود *Weißt du, wo Michaela wohnt?* به این سؤال [[indirekte-frage]] می‌گویند.
+    points:
+      - |
+        [[indirekte-frage]] با یک [[fragewort]] مثل *wo*، *wann*، *was*، *wer*، *wie*، *warum* یا *wie viel* شروع می‌شود و قبل از آن ویرگول می‌آید. این جمله یک [[nebensatz]] است، پس [[konjugiertes-verb]] آخر از همه می‌آید: *Ich weiß nicht, wann der Bus kommt.*
+      - |
+        [[indirekte-frage]] بیشتر بعد از این جمله‌ها می‌آید: *Weißt du, …?*، *Wissen Sie, …?*، *Können Sie mir sagen, …?*، *Ich weiß nicht, …* و *Ich möchte wissen, …*. این سؤال‌ها مؤدبانه‌تر از سؤال مستقیم‌اند.
+      - |
+        علامت آخر جمله را [[hauptsatz]] تعیین می‌کند. بعد از *Weißt du, …?* علامت سؤال می‌آید و بعد از *Ich weiß nicht, …* نقطه.
   de:
     rule: >
       Eine W-Frage kann in einem anderen Satz stehen: Aus *Wo wohnt
@@ -48,12 +45,70 @@ explanations:
       Frage. Das Zeichen am Ende kommt vom Hauptsatz: ein Fragezeichen nach
       *Weißt du, …?*, ein Punkt nach *Ich weiß nicht, …*.
 
+patterns:
+  - slots:
+      - de: wann
+        role: other
+      - de: der Bus
+        role: subject
+      - de: kommt
+        role: verb-end
+  - slots:
+      - de: wer
+        role: subject
+      - de: heute Abend
+        role: other
+      - de: kocht
+        role: verb-end
+
+# Two rows: the W-question above, the same question inside a sentence below.
+# The verb (shaded) moves from second place to the very end (the arrow).
+# German only, so no labels.
+diagrams:
+  - caption:
+      en: >
+        *Wo wohnt Michaela?* and *Weißt du, wo Michaela wohnt?* In the
+        indirect question the verb *wohnt* moves to the very end, after the
+        subject. The verb is shaded.
+      fa: >
+        *Wo wohnt Michaela?* و *Weißt du, wo Michaela wohnt?* در *indirekte
+        Frage* (سؤال غیرمستقیم) فعل *wohnt* به آخر جمله می‌رود، بعد از فاعل.
+        فعل رنگی است.
+      de: >
+        *Wo wohnt Michaela?* und *Weißt du, wo Michaela wohnt?* In der
+        indirekten Frage steht das Verb *wohnt* ganz am Ende, nach dem
+        Subjekt. Das Verb ist farbig.
+    svg: |
+      <svg viewBox="0 0 320 172">
+        <!-- Wo wohnt Michaela? -->
+        <rect class="surface" x="2" y="8" width="52" height="36"/>
+        <rect class="shade" x="58" y="8" width="72" height="36"/>
+        <rect class="surface" x="134" y="8" width="100" height="36"/>
+        <text class="label" x="28" y="32" text-anchor="middle">Wo</text>
+        <text class="label" x="94" y="32" text-anchor="middle">wohnt</text>
+        <text class="label" x="184" y="32" text-anchor="middle">Michaela?</text>
+        <text class="note" x="278" y="32" text-anchor="middle">W-Frage</text>
+        <!-- the verb moves to the end -->
+        <path class="line" d="M94,48 C94,80 284,70 284,94"/>
+        <polygon class="line" points="278,92 290,92 284,100"/>
+        <!-- Weißt du, wo Michaela wohnt? -->
+        <rect class="surface" x="2" y="104" width="92" height="36"/>
+        <rect class="surface" x="98" y="104" width="44" height="36"/>
+        <rect class="surface" x="146" y="104" width="100" height="36"/>
+        <rect class="shade" x="250" y="104" width="68" height="36"/>
+        <text class="label" x="48" y="128" text-anchor="middle">Weißt du,</text>
+        <text class="label" x="120" y="128" text-anchor="middle">wo</text>
+        <text class="label" x="196" y="128" text-anchor="middle">Michaela</text>
+        <text class="label" x="284" y="128" text-anchor="middle">wohnt?</text>
+        <text class="note" x="160" y="162" text-anchor="middle">indirekte Frage</text>
+      </svg>
+
 table:
   columns:
-    - { en: "W-question", fa: پرسش با واژهٔ پرسشی, de: W-Frage }
+    - { en: "W-question", fa: "*W-Frage*", de: W-Frage }
     - {
         en: "Indirect question: verb at the end",
-        fa: "پرسش غیرمستقیم: فعل در پایان",
+        fa: "*indirekte Frage*: فعل آخر جمله",
         de: "Indirekte Frage: Verb am Ende",
       }
   rows:
@@ -94,26 +149,26 @@ mistakes:
   - wrong: Weißt du, wo wohnt Michaela?
     right: Weißt du, wo Michaela wohnt?
     why:
-      en: "In an indirect question the verb goes to the end: *wo Michaela wohnt*."
-      fa: "در پرسش غیرمستقیم فعل به پایان جمله می‌رود: *wo Michaela wohnt*."
+      en: "In an [[indirekte-frage]] the verb goes to the end: *wo Michaela wohnt*."
+      fa: "در [[indirekte-frage]] فعل به آخر جمله می‌رود: *wo Michaela wohnt*."
       de: "In der indirekten Frage steht das Verb am Ende: *wo Michaela wohnt*."
   - wrong: Ich weiß nicht, wann kommt der Bus.
     right: Ich weiß nicht, wann der Bus kommt.
     why:
-      en: "After the question word comes the subject; the verb *kommt* closes the clause."
-      fa: "پس از واژهٔ پرسشی فاعل می‌آید و فعل *kommt* جمله را می‌بندد."
+      en: "After the [[fragewort]] comes the subject, and the verb *kommt* ends the clause."
+      fa: "بعد از [[fragewort]] فاعل می‌آید و فعل *kommt* آخر جمله است."
       de: "Nach dem Fragewort kommt das Subjekt. Das Verb *kommt* steht am Ende."
   - wrong: Können Sie mir sagen, wie viel kostet das?
     right: Können Sie mir sagen, wie viel das kostet?
     why:
-      en: "*Wie viel* starts the clause like any question word, and the verb goes to the end: *wie viel das kostet*."
-      fa: "*wie viel* هم مانند هر واژهٔ پرسشی جمله را آغاز می‌کند و فعل به پایان می‌رود: *wie viel das kostet*."
+      en: "*Wie viel* starts the clause like any [[fragewort]], and the verb goes to the end: *wie viel das kostet*."
+      fa: "*wie viel* هم مثل هر [[fragewort]] جمله را شروع می‌کند و فعل به آخر می‌رود: *wie viel das kostet*."
       de: "*Wie viel* beginnt den Satz wie jedes Fragewort. Das Verb steht am Ende: *wie viel das kostet*."
   - wrong: Ich weiß nicht, wann der Kurs anfängt?
     right: Ich weiß nicht, wann der Kurs anfängt.
     why:
-      en: "*Ich weiß nicht* is a statement, not a question, so the sentence ends with a full stop."
-      fa: "*ich weiß nicht* جملهٔ خبری است، نه پرسش؛ پس جمله با نقطه تمام می‌شود."
+      en: "*Ich weiß nicht* is a [[aussagesatz]], not a question, so the sentence ends with a full stop."
+      fa: "*ich weiß nicht* یک [[aussagesatz]] است، نه سؤال. پس جمله با نقطه تمام می‌شود."
       de: "*Ich weiß nicht* ist eine Aussage, keine Frage. Darum steht am Ende ein Punkt."
 
 questions:
@@ -123,8 +178,8 @@ questions:
     options: [wo Michaela wohnt?, wo wohnt Michaela?, Michaela wo wohnt?]
     answer: wo Michaela wohnt?
     explanation:
-      en: "The question word starts the clause, then the subject, and the verb *wohnt* comes last."
-      fa: "واژهٔ پرسشی جمله را آغاز می‌کند، سپس فاعل می‌آید و فعل *wohnt* در آخر."
+      en: "The [[fragewort]] starts the clause, then the subject, and the verb *wohnt* comes last."
+      fa: "[[fragewort]] جمله را شروع می‌کند، بعد فاعل می‌آید و فعل *wohnt* آخر از همه."
       de: "Das Fragewort beginnt den Satz, dann kommt das Subjekt, das Verb *wohnt* steht am Ende."
   - id: choice-2
     type: multiple-choice
@@ -132,8 +187,8 @@ questions:
     options: [wann der Zug abfährt?, wann fährt der Zug ab?, wann der Zug fährt ab?]
     answer: wann der Zug abfährt?
     explanation:
-      en: "The verb goes to the end, and the separable verb is one word there: *abfährt*."
-      fa: "فعل به پایان جمله می‌رود و فعل جداشدنی آن‌جا یک‌جا می‌آید: *abfährt*."
+      en: "The verb goes to the end, and the [[trennbares-verb]] is one word there: *abfährt*."
+      fa: "فعل به آخر جمله می‌رود و [[trennbares-verb]] آن‌جا یک‌جا می‌آید: *abfährt*."
       de: "Das Verb steht am Ende, das trennbare Verb zusammen: *abfährt*."
   - id: choice-3
     type: multiple-choice
@@ -141,8 +196,8 @@ questions:
     options: [warum er so müde ist., warum ist er so müde., warum er ist so müde.]
     answer: warum er so müde ist.
     explanation:
-      en: "After *warum* comes the subject, and the verb *ist* closes the clause."
-      fa: "پس از *warum* فاعل می‌آید و فعل *ist* جمله را می‌بندد."
+      en: "After *warum* comes the subject, and the verb *ist* ends the clause."
+      fa: "بعد از *warum* فاعل می‌آید و فعل *ist* آخر جمله است."
       de: "Nach *warum* kommt das Subjekt, das Verb *ist* steht am Ende."
   - id: gap-1
     type: gap-fill
@@ -150,8 +205,8 @@ questions:
     options: [wann, wo, wer]
     answer: wann
     explanation:
-      en: "Eight or nine are times, so the question word for a time: *wann*."
-      fa: "هشت یا نه ساعت است، پس واژهٔ پرسشیِ زمان می‌آید: *wann*."
+      en: "Eight or nine are times, so the [[fragewort]] for a time: *wann*."
+      fa: "هشت یا نه ساعت است، پس [[fragewort]] زمان لازم است: *wann*."
       de: "Acht oder neun ist eine Uhrzeit. Darum das Fragewort für die Zeit: *wann*."
   - id: gap-2
     type: gap-fill
@@ -159,8 +214,8 @@ questions:
     options: [wo, wann, wie viel]
     answer: wo
     explanation:
-      en: "Cologne or Bonn are places, so the question word for a place: *wo*."
-      fa: "کلن یا بن مکان است، پس واژهٔ پرسشیِ مکان می‌آید: *wo*."
+      en: "Cologne or Bonn are places, so the [[fragewort]] for a place: *wo*."
+      fa: "کلن و بن شهرند، پس [[fragewort]] مکان لازم است: *wo*."
       de: "Köln oder Bonn sind Orte. Darum das Fragewort für den Ort: *wo*."
   - id: gap-3
     type: gap-fill
@@ -169,111 +224,111 @@ questions:
     answer: wie viel
     explanation:
       en: "You ask for a price: *wie viel*."
-      fa: "قیمت پرسیده می‌شود: *wie viel*."
+      fa: "قیمت را می‌پرسید: *wie viel*."
       de: "Man fragt nach dem Preis: *wie viel*."
   - id: true-1
     type: true-false
     prompt: Ich weiß nicht, wo meine Schlüssel sind.
     answer: true
     explanation:
-      en: "The verb *sind* is at the end, and the sentence is a statement with a full stop. It is correct."
-      fa: "فعل *sind* در پایان است و جمله خبری است و با نقطه تمام می‌شود. جمله درست است."
+      en: "The verb *sind* is at the end, and the sentence is a [[aussagesatz]], so it ends with a full stop. It is correct."
+      fa: "فعل *sind* آخر جمله است. جمله یک [[aussagesatz]] است و با نقطه تمام می‌شود. جمله درست است."
       de: "Das Verb *sind* steht am Ende, der Satz ist eine Aussage mit Punkt. Er ist richtig."
   - id: true-2
     type: true-false
     prompt: Kannst du mir sagen, wie spät ist es?
     answer: false
     explanation:
-      en: "In the indirect question the verb goes to the end: *wie spät es ist*."
-      fa: "در پرسش غیرمستقیم فعل به پایان جمله می‌رود: *wie spät es ist*."
+      en: "In an [[indirekte-frage]] the verb goes to the end: *wie spät es ist*."
+      fa: "در [[indirekte-frage]] فعل به آخر جمله می‌رود: *wie spät es ist*."
       de: "In der indirekten Frage steht das Verb am Ende: *wie spät es ist*."
   - id: true-3
     type: true-false
     prompt: Weißt du, wann der Film anfängt?
     answer: true
     explanation:
-      en: "The separable verb *anfängt* is one word at the end. The sentence is correct."
-      fa: "فعل جداشدنی *anfängt* یک‌جا در پایان آمده است. جمله درست است."
+      en: "The [[trennbares-verb]] *anfängt* is one word at the end. The sentence is correct."
+      fa: "*anfängt* یک [[trennbares-verb]] است و یک‌جا آخر جمله آمده است. جمله درست است."
       de: "Das trennbare Verb *anfängt* steht zusammen am Ende. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Ich möchte wissen, warum du nicht gekommen bist.
     answer: true
     explanation:
-      en: "In the *Perfekt* the conjugated *bist* comes last, after *gekommen*. The sentence is correct."
-      fa: "در گذشتهٔ نقلی (*Perfekt*) فعل صرف‌شدهٔ *bist* پس از *gekommen* و در آخر آمده است. جمله درست است."
+      en: "In the [[perfekt]], *bist* comes last, after *gekommen*. The sentence is correct."
+      fa: "در [[perfekt]]، *bist* آخر از همه و بعد از *gekommen* آمده است. جمله درست است."
       de: "Im Perfekt steht das konjugierte *bist* am Schluss, nach *gekommen*. Der Satz ist richtig."
   - id: true-5
     type: true-false
     prompt: Er fragt, wann kommt der Zug.
     answer: false
     explanation:
-      en: "In the indirect question the subject comes before the verb, and the verb goes to the end: *wann der Zug kommt*."
-      fa: "در پرسش غیرمستقیم فاعل پیش از فعل می‌آید و فعل به پایان جمله می‌رود: *wann der Zug kommt*."
+      en: "In an [[indirekte-frage]] the subject comes before the verb, and the verb goes to the end: *wann der Zug kommt*."
+      fa: "در [[indirekte-frage]] فاعل قبل از فعل می‌آید و فعل به آخر جمله می‌رود: *wann der Zug kommt*."
       de: "In der indirekten Frage steht das Subjekt vor dem Verb, das Verb am Ende: *wann der Zug kommt*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Weißt du, wo Tom ___ (wohnen)?
     answers: [wohnt, gewohnt hat, wohnte]
     explanation:
-      en: "*Tom* is third person singular: *wohnt*, at the end of the indirect question."
-      fa: "*Tom* سوم‌شخص مفرد است: *wohnt*، در پایان پرسش غیرمستقیم."
+      en: "*Tom* is like *er*, so the verb is *wohnt*, at the end of the [[indirekte-frage]]."
+      fa: "تام مثل *er* است، پس فعل *wohnt* است و آخر [[indirekte-frage]] می‌آید."
       de: "*Tom* ist 3. Person Singular: *wohnt*, am Ende der indirekten Frage."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Ich weiß nicht, wann der Kurs ___ (anfangen).
     answers: [anfängt, angefangen hat, anfing]
     explanation:
-      en: "The separable verb is one word at the end: *anfängt*."
-      fa: "فعل جداشدنی یک‌جا در پایان می‌آید: *anfängt*."
+      en: "The [[trennbares-verb]] is one word at the end: *anfängt*."
+      fa: "[[trennbares-verb]] یک‌جا آخر جمله می‌آید: *anfängt*."
       de: "Das trennbare Verb steht zusammen am Ende: *anfängt*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Können Sie mir sagen, wie viel das Ticket ___ (kosten)?
     answers: [kostet, gekostet hat, kostete]
     explanation:
-      en: "*Das Ticket* is third person singular: *kostet*, at the end of the indirect question."
-      fa: "*das Ticket* سوم‌شخص مفرد است: *kostet*، در پایان پرسش غیرمستقیم."
+      en: "*Das Ticket* is like *es*, so the verb is *kostet*, at the end of the [[indirekte-frage]]."
+      fa: "*das Ticket* مثل *es* است، پس فعل *kostet* است و آخر [[indirekte-frage]] می‌آید."
       de: "*Das Ticket* ist 3. Person Singular: *kostet*, am Ende der indirekten Frage."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Wann kommt der Bus? – Ich weiß nicht, ___ der Bus kommt.
     answers: [wann, ob]
     explanation:
-      en: "The direct question asks *wann*, so the indirect one keeps the same question word."
-      fa: "پرسش مستقیم با *wann* است، پس پرسش غیرمستقیم همان واژهٔ پرسشی را نگه می‌دارد."
+      en: "The direct question asks with *wann*, so the [[indirekte-frage]] keeps the same [[fragewort]]."
+      fa: "سؤال مستقیم با *wann* است، پس [[indirekte-frage]] هم همین [[fragewort]] را نگه می‌دارد."
       de: "Die direkte Frage hat *wann*. Die indirekte Frage behält das Fragewort."
   - id: error-1
     type: find-error
     prompt: Weißt du, wenn der Bus kommt?
     answer: wenn
     explanation:
-      en: "You ask for a time, so the question word *wann*: *Weißt du, wann der Bus kommt?*"
-      fa: "زمان پرسیده می‌شود، پس واژهٔ پرسشی *wann* می‌آید: *Weißt du, wann der Bus kommt?*"
+      en: "You ask for a time, so the [[fragewort]] *wann*: *Weißt du, wann der Bus kommt?*"
+      fa: "زمان را می‌پرسید، پس *wann* لازم است: *Weißt du, wann der Bus kommt?*"
       de: "Man fragt nach der Zeit. Darum das Fragewort *wann*: *Weißt du, wann der Bus kommt?*"
   - id: order-1
     type: word-order
     answers:
       - ["ich weiß nicht,", wann, der Film, anfängt]
     explanation:
-      en: "The question word, then the subject, and the separable verb *anfängt* at the end."
-      fa: "اول واژهٔ پرسشی، سپس فاعل و در پایان فعل جداشدنی *anfängt*."
+      en: "First the [[fragewort]], then the subject, and the [[trennbares-verb]] *anfängt* at the end."
+      fa: "اول [[fragewort]] می‌آید، بعد فاعل و آخر از همه فعل *anfängt*."
       de: "Zuerst das Fragewort, dann das Subjekt, am Ende das trennbare Verb *anfängt*."
   - id: order-2
     type: word-order
     answers:
       - ["ich möchte wissen,", warum, du, so traurig, bist]
     explanation:
-      en: "After *warum* comes the subject *du*, and the verb *bist* closes the clause."
-      fa: "پس از *warum* فاعل *du* می‌آید و فعل *bist* جمله را می‌بندد."
+      en: "After *warum* comes the subject *du*, and the verb *bist* ends the clause."
+      fa: "بعد از *warum* فاعل، یعنی *du*، می‌آید و فعل *bist* آخر جمله است."
       de: "Nach *warum* kommt das Subjekt *du*, das Verb *bist* steht am Ende."
   - id: order-3
     type: word-order
     answers:
       - ["er fragt,", wer, heute Abend, kocht]
     explanation:
-      en: "Here *wer* is the subject itself, so the rest follows it and the verb *kocht* comes last."
-      fa: "این‌جا *wer* خودش فاعل است، پس بقیهٔ جمله پس از آن می‌آید و فعل *kocht* در آخر."
+      en: "Here *wer* is itself the [[subjekt]], so the rest follows it and the verb *kocht* comes last."
+      fa: "این‌جا *wer* خودش [[subjekt]] است. پس بقیهٔ جمله بعد از آن می‌آید و فعل *kocht* آخر از همه."
       de: "Hier ist *wer* selbst das Subjekt. Der Rest kommt danach, das Verb *kocht* am Ende."
 
 review:

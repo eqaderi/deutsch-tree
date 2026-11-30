@@ -10,37 +10,34 @@ recogniseOnly: false
 prerequisites: [grammar-017, grammar-041]
 title:
   en: "*Konjunktiv II* in the past"
-  fa: "*Konjunktiv II* در گذشته"
+  fa: "*Konjunktiv II* (وجه شرطی) در گذشته"
   de: "Konjunktiv II in der Vergangenheit"
 
 explanations:
   en:
-    rule: >
-      For something in the past that did not happen, the *Konjunktiv II* is
-      *hätte* or *wäre* + past participle (*Partizip II*): *Wenn ich das
-      gewusst hätte, wäre ich früher gekommen.* (I did not know, so I did not
-      come earlier.) It is built like the *Perfekt*, with *habe* and *bin*
-      turned into *hätte* and *wäre*: a verb that takes *sein* in the
-      *Perfekt* (*kommen*, *fahren*, *bleiben*, *aufstehen*, *passieren*,
-      *sein*) takes *wäre*, every other verb *hätte*. The participle goes to
-      the end; in the *wenn* clause, *hätte* or *wäre* comes after it. There
-      is no *würde* in the past: not *würde gekommen*, but *wäre gekommen*.
-      The same form says what you regret: *Hätte ich doch mehr gelernt!*
-      And it works without *wenn*: *Ohne deine Hilfe hätte ich es nicht
-      geschafft.*
+    rule: |
+      English uses "had" and a past participle for a regret about the past: "If only I had stayed at home!" German builds it the same way, with *wäre* or *hätte* and a [[partizip-2]]: *Wäre ich bloß zu Hause geblieben!*
+    points:
+      - |
+        It is built like the [[perfekt]], with *habe* turned into *hätte* and *bin* into *wäre*. A verb that takes *sein* in the [[perfekt]], such as *kommen*, *fahren* and *bleiben*, takes *wäre*; every other verb takes *hätte*.
+      - |
+        The [[partizip-2]] goes to the end. In the *wenn* clause, *hätte* or *wäre* comes after it, at the very end: *Wenn ich das gewusst hätte, wäre ich früher gekommen.*
+      - |
+        There is no *würde* in the past: *wäre gekommen*, not *würde gekommen*. Both clauses take this form, the *wenn* clause and the other one.
+      - |
+        It works without *wenn* too: *Ohne deine Hilfe hätte ich das nicht geschafft.* (Without your help I wouldn't have managed it)
   fa:
-    rule: >
-      برای کاری در گذشته که انجام نشد، *Konjunktiv II* (وجه شرطی) از *hätte*
-      یا *wäre* و صفت مفعولی (*Partizip II*) ساخته می‌شود: *Wenn ich das
-      gewusst hätte, wäre ich früher gekommen.* (نمی‌دانستم، پس زودتر نیامدم.)
-      ساختش مانند گذشتهٔ نقلی (*Perfekt*) است، فقط *habe* و *bin* به *hätte*
-      و *wäre* تبدیل می‌شوند: فعلی که در *Perfekt* با *sein* می‌آید (*kommen*،
-      *fahren*، *bleiben*، *aufstehen*، *passieren*، *sein*) *wäre* می‌گیرد و
-      فعل‌های دیگر *hätte*. صفت مفعولی به پایان جمله می‌رود؛ در جملهٔ *wenn*،
-      *hätte* یا *wäre* پس از آن می‌آید. در گذشته *würde* به کار نمی‌رود:
-      نه *würde gekommen*، بلکه *wäre gekommen*. همین ساخت حسرت را هم بیان
-      می‌کند: *Hätte ich doch mehr gelernt!* و بدون *wenn* نیز به کار می‌رود:
-      *Ohne deine Hilfe hätte ich es nicht geschafft.*
+    rule: |
+      در فارسی برای حسرت دربارهٔ گذشته می‌گوییم «کاش خانه مانده بودم». در زبان آلمانی هم [[konjunktiv-2]] برای گذشته از دو بخش ساخته می‌شود: *wäre* یا *hätte*، و یک [[partizip-2]]. *geblieben* همان «مانده» است و *wäre* همان «بودم»: *Wäre ich bloß zu Hause geblieben!*
+    points:
+      - |
+        این ساخت مثل [[perfekt]] است، فقط *habe* می‌شود *hätte* و *bin* می‌شود *wäre*. فعلی که در [[perfekt]] با *sein* می‌آید، مثل *kommen*، *fahren* و *bleiben*، *wäre* می‌گیرد. فعل‌های دیگر *hätte* می‌گیرند.
+      - |
+        [[partizip-2]] به آخر جمله می‌رود. در جملهٔ *wenn*، *hätte* یا *wäre* بعد از آن و آخر از همه می‌آید: *Wenn ich das gewusst hätte, wäre ich früher gekommen.* (اگر این را می‌دانستم، زودتر می‌آمدم)
+      - |
+        در گذشته *würde* به کار نمی‌رود: *wäre gekommen*، نه *würde gekommen*. هر دو جمله، هم جملهٔ *wenn* و هم جملهٔ دوم، همین شکل را می‌گیرند.
+      - |
+        این شکل بدون *wenn* هم به کار می‌رود: *Ohne deine Hilfe hätte ich das nicht geschafft.* (بدون کمک تو از پسش برنمی‌آمدم)
   de:
     rule: >
       Für etwas in der Vergangenheit, das nicht passiert ist, bildet man den
@@ -55,6 +52,30 @@ explanations:
       *wäre gekommen*. Mit derselben Form sagt man, was man bedauert: *Hätte
       ich doch mehr gelernt!* Es geht auch ohne *wenn*: *Ohne deine Hilfe
       hätte ich es nicht geschafft.*
+
+patterns:
+  - slots:
+      - de: wenn
+        role: other
+      - de: ich
+        role: subject
+      - de: das
+        role: object
+      - de: gewusst
+        role: verb-end
+      - de: hätte
+        role: verb-end
+  - slots:
+      - de: Wenn ich das gewusst hätte,
+        role: other
+      - de: wäre
+        role: verb
+      - de: ich
+        role: subject
+      - de: früher
+        role: other
+      - de: gekommen
+        role: verb-end
 
 table:
   columns:
@@ -99,26 +120,26 @@ mistakes:
   - wrong: Wenn ich das gewusst hätte, würde ich gekommen.
     right: Wenn ich das gewusst hätte, wäre ich gekommen.
     why:
-      en: "The past has no *würde*: *kommen* takes *sein* in the *Perfekt*, so *wäre … gekommen*."
-      fa: "در گذشته *würde* به کار نمی‌رود: *kommen* در *Perfekt* با *sein* می‌آید، پس *wäre … gekommen*."
+      en: "The past has no *würde*. *Kommen* takes *sein* in the [[perfekt]], so it is *wäre … gekommen*."
+      fa: "در گذشته *würde* به کار نمی‌رود. *kommen* در [[perfekt]] با *sein* می‌آید، پس *wäre … gekommen* درست است."
       de: "In der Vergangenheit gibt es kein *würde*. *Kommen* hat *sein* im Perfekt, also *wäre … gekommen*."
   - wrong: Wenn ich früher aufgestanden hätte, wäre ich pünktlich gewesen.
     right: Wenn ich früher aufgestanden wäre, wäre ich pünktlich gewesen.
     why:
-      en: "*Aufstehen* takes *sein* in the *Perfekt* (*ich bin aufgestanden*), so *wäre*."
-      fa: "*aufstehen* در *Perfekt* با *sein* می‌آید (*ich bin aufgestanden*)، پس *wäre*."
+      en: "*Aufstehen* takes *sein* in the [[perfekt]] (*ich bin aufgestanden*), so it is *aufgestanden wäre*."
+      fa: "*aufstehen* در [[perfekt]] با *sein* می‌آید (*ich bin aufgestanden*)، پس *aufgestanden wäre* درست است."
       de: "*Aufstehen* hat *sein* im Perfekt (*ich bin aufgestanden*), also *wäre*."
   - wrong: Gestern hatte ich keine Zeit. Wenn ich Zeit hätte, wäre ich gekommen.
     right: Gestern hatte ich keine Zeit. Wenn ich Zeit gehabt hätte, wäre ich gekommen.
     why:
-      en: "The condition is in the past too, so it needs the participle: *gehabt hätte*."
-      fa: "شرط هم دربارهٔ گذشته است، پس صفت مفعولی لازم دارد: *gehabt hätte*."
+      en: "The condition is about yesterday too, so it needs the [[partizip-2]] as well: *gehabt hätte*."
+      fa: "شرط هم دربارهٔ دیروز است، پس آن هم [[partizip-2]] لازم دارد: *gehabt hätte*."
       de: "Auch die Bedingung ist Vergangenheit. Sie braucht das Partizip: *gehabt hätte*."
   - wrong: Ich hätte gestern gern ins Kino gegangen.
     right: Ich wäre gestern gern ins Kino gegangen.
     why:
-      en: "*Gehen* takes *sein* in the *Perfekt*, so *wäre … gegangen*."
-      fa: "*gehen* در *Perfekt* با *sein* می‌آید، پس *wäre … gegangen*."
+      en: "*Gehen* takes *sein* in the [[perfekt]], so it is *wäre … gegangen*."
+      fa: "*gehen* در [[perfekt]] با *sein* می‌آید، پس *wäre … gegangen* درست است."
       de: "*Gehen* hat *sein* im Perfekt, also *wäre … gegangen*."
 
 questions:
@@ -128,8 +149,8 @@ questions:
     options: [wäre, habe, hätte]
     answer: hätte
     explanation:
-      en: "*Wissen* takes *haben* in the *Perfekt*, so *gewusst hätte*."
-      fa: "*wissen* در *Perfekt* با *haben* می‌آید، پس *gewusst hätte*."
+      en: "*Wissen* takes *haben* in the [[perfekt]], so it is *gewusst hätte*."
+      fa: "*wissen* در [[perfekt]] با *haben* می‌آید، پس *gewusst hätte* درست است."
       de: "*Wissen* hat *haben* im Perfekt, also *gewusst hätte*."
   - id: q2
     type: gap-fill
@@ -137,8 +158,8 @@ questions:
     options: [hätten, wären, sind]
     answer: wären
     explanation:
-      en: "*Losfahren* takes *sein* in the *Perfekt*, so *losgefahren wären*."
-      fa: "*losfahren* در *Perfekt* با *sein* می‌آید، پس *losgefahren wären*."
+      en: "*Losfahren* takes *sein* in the [[perfekt]], so it is *losgefahren wären*."
+      fa: "*losfahren* در [[perfekt]] با *sein* می‌آید، پس *losgefahren wären* درست است."
       de: "*Losfahren* hat *sein* im Perfekt, also *losgefahren wären*."
   - id: q3
     type: gap-fill
@@ -146,8 +167,8 @@ questions:
     options: [hätte, würde, wäre]
     answer: wäre
     explanation:
-      en: "*Kommen* takes *sein* in the *Perfekt*, and the past has no *würde*: *wäre … gekommen*."
-      fa: "*kommen* در *Perfekt* با *sein* می‌آید و در گذشته *würde* به کار نمی‌رود: *wäre … gekommen*."
+      en: "*Kommen* takes *sein* in the [[perfekt]], and the past has no *würde*: *wäre … gekommen*."
+      fa: "*kommen* در [[perfekt]] با *sein* می‌آید و در گذشته *würde* به کار نمی‌رود: *wäre … gekommen*."
       de: "*Kommen* hat *sein* im Perfekt, und in der Vergangenheit gibt es kein *würde*: *wäre … gekommen*."
   - id: q4
     type: gap-fill
@@ -155,8 +176,8 @@ questions:
     options: [lernen, gelernt, lerne]
     answer: gelernt
     explanation:
-      en: "*Hätte* + past participle: *gelernt*."
-      fa: "*hätte* با صفت مفعولی: *gelernt*."
+      en: "*Hätte* goes with a [[partizip-2]]: *gelernt*."
+      fa: "*hätte* با [[partizip-2]] می‌آید: *gelernt*."
       de: "*Hätte* + Partizip II: *gelernt*."
   - id: q5
     type: multiple-choice
@@ -169,8 +190,8 @@ questions:
       ]
     answer: Ich habe es nicht gewusst und bin nicht gekommen.
     explanation:
-      en: "The *Konjunktiv II* in the past says what did not happen: I did not know, and I did not come."
-      fa: "*Konjunktiv II* در گذشته می‌گوید چه چیزی رخ نداد: نمی‌دانستم و نیامدم."
+      en: "The [[konjunktiv-2]] of the past says what did not happen: I didn't know it, and I didn't come."
+      fa: "[[konjunktiv-2]] در گذشته می‌گوید چه چیزی اتفاق نیفتاد: نمی‌دانستم و نیامدم."
       de: "Der Konjunktiv II der Vergangenheit sagt, was nicht passiert ist: Ich wusste es nicht und kam nicht."
   - id: q6
     type: multiple-choice
@@ -183,8 +204,8 @@ questions:
       ]
     answer: Ich bin nicht zu Hause geblieben, und das war ein Fehler.
     explanation:
-      en: "A wish about the past: I went out, and now I regret it."
-      fa: "آرزویی دربارهٔ گذشته: بیرون رفتم و حالا پشیمانم."
+      en: "A regret about the past: I didn't stay at home, and now I'm sorry."
+      fa: "حسرتی دربارهٔ گذشته است: خانه نماندم و حالا پشیمانم."
       de: "Ein Wunsch über die Vergangenheit: Ich bin weggegangen und bedauere es jetzt."
   - id: q7
     type: multiple-choice
@@ -192,8 +213,8 @@ questions:
     options: [gehabt hätte, hätte, gehabt habe]
     answer: gehabt hätte
     explanation:
-      en: "The condition is about yesterday too: *gehabt hätte*."
-      fa: "شرط هم دربارهٔ دیروز است: *gehabt hätte*."
+      en: "The condition is about yesterday too, so it is *gehabt hätte*."
+      fa: "شرط هم دربارهٔ دیروز است، پس *gehabt hätte* درست است."
       de: "Auch die Bedingung ist von gestern: *gehabt hätte*."
   - id: q8
     type: multiple-choice
@@ -206,64 +227,64 @@ questions:
       ]
     answer: Wenn ich Zeit gehabt hätte, hätte ich dich besucht.
     explanation:
-      en: "*Hätte* + past participle (*gehabt*, *besucht*) is the past."
-      fa: "*hätte* با صفت مفعولی (*gehabt*، *besucht*) گذشته است."
+      en: "*Hätte* with a [[partizip-2]] (*gehabt*, *besucht*) talks about the past. The other two talk about now."
+      fa: "*hätte* با [[partizip-2]] (*gehabt*، *besucht*) دربارهٔ گذشته است. دو جملهٔ دیگر دربارهٔ حالا هستند."
       de: "*Hätte* + Partizip II (*gehabt*, *besucht*) ist Vergangenheit."
   - id: q9
     type: true-false
     prompt: Ohne deine Hilfe hätte ich das nicht geschafft.
     answer: true
     explanation:
-      en: "*Schaffen* takes *haben*: *hätte … geschafft*. The sentence is correct."
-      fa: "*schaffen* با *haben* می‌آید: *hätte … geschafft*. جمله درست است."
+      en: "*Schaffen* takes *haben* in the [[perfekt]]: *hätte … geschafft*. The sentence is correct."
+      fa: "*schaffen* در [[perfekt]] با *haben* می‌آید: *hätte … geschafft*. جمله درست است."
       de: "*Schaffen* hat *haben*: *hätte … geschafft*. Der Satz ist richtig."
   - id: q10
     type: true-false
     prompt: Wenn wir den Bus genommen hätten, hätten wir pünktlich angekommen.
     answer: false
     explanation:
-      en: "*Ankommen* takes *sein*: *wären wir pünktlich angekommen*."
-      fa: "*ankommen* با *sein* می‌آید: *wären wir pünktlich angekommen*."
+      en: "*Ankommen* takes *sein* in the [[perfekt]]: *wären wir pünktlich angekommen*."
+      fa: "*ankommen* در [[perfekt]] با *sein* می‌آید: *wären wir pünktlich angekommen*."
       de: "*Ankommen* hat *sein*: *wären wir pünktlich angekommen*."
   - id: q11
     type: true-false
     prompt: Wenn du gestern gekommen wärst, hättest du Anna getroffen.
     answer: true
     explanation:
-      en: "*Gekommen wärst* in the *wenn* clause, *hättest … getroffen* in the main clause. The sentence is correct."
-      fa: "*gekommen wärst* در جملهٔ *wenn* و *hättest … getroffen* در جملهٔ پایه. جمله درست است."
+      en: "*Gekommen wärst* in the *wenn* clause, *hättest … getroffen* in the [[hauptsatz|main clause]]. The sentence is correct."
+      fa: "*gekommen wärst* در جملهٔ *wenn* است و *hättest … getroffen* در [[hauptsatz]]. جمله درست است."
       de: "*Gekommen wärst* im *wenn*-Satz, *hättest … getroffen* im Hauptsatz. Der Satz ist richtig."
   - id: q12
     type: true-false
     prompt: Wenn ich das gewusst hätte, ich hätte dich angerufen.
     answer: false
     explanation:
-      en: "After the *wenn* clause the main clause starts with its verb: *hätte ich dich angerufen*."
-      fa: "پس از جملهٔ *wenn*، جملهٔ پایه با فعلش آغاز می‌شود: *hätte ich dich angerufen*."
+      en: "The *wenn* clause takes position 1, so the verb comes right after the comma: *hätte ich dich angerufen*."
+      fa: "جملهٔ *wenn* جای اول را گرفته است، پس فعل بلافاصله بعد از ویرگول می‌آید: *hätte ich dich angerufen*."
       de: "Nach dem *wenn*-Satz beginnt der Hauptsatz mit dem Verb: *hätte ich dich angerufen*."
   - id: q13
     type: find-error
     prompt: Wenn sie früher aufgestanden hätte, wäre sie pünktlich gewesen.
     answer: hätte
     explanation:
-      en: "*Aufstehen* takes *sein*: *aufgestanden wäre*."
-      fa: "*aufstehen* با *sein* می‌آید: *aufgestanden wäre*."
+      en: "*Aufstehen* takes *sein* in the [[perfekt]]: *aufgestanden wäre*."
+      fa: "*aufstehen* در [[perfekt]] با *sein* می‌آید: *aufgestanden wäre*."
       de: "*Aufstehen* hat *sein*: *aufgestanden wäre*."
   - id: q14
     type: find-error
     prompt: Ich hätte gestern gern mit euch ins Kino gegangen.
     answer: hätte
     explanation:
-      en: "*Gehen* takes *sein*: *wäre … gegangen*."
-      fa: "*gehen* با *sein* می‌آید: *wäre … gegangen*."
+      en: "*Gehen* takes *sein* in the [[perfekt]]: *wäre … gegangen*."
+      fa: "*gehen* در [[perfekt]] با *sein* می‌آید: *wäre … gegangen*."
       de: "*Gehen* hat *sein*: *wäre … gegangen*."
   - id: q15
     type: find-error
     prompt: Wenn wir mehr Geld gehabt hätten, wären wir ein größeres Auto gekauft.
     answer: wären
     explanation:
-      en: "*Kaufen* takes *haben* in the *Perfekt*: *hätten wir … gekauft*."
-      fa: "*kaufen* در *Perfekt* با *haben* می‌آید: *hätten wir … gekauft*."
+      en: "*Kaufen* takes *haben* in the [[perfekt]]: *hätten wir … gekauft*."
+      fa: "*kaufen* در [[perfekt]] با *haben* می‌آید: *hätten wir … gekauft*."
       de: "*Kaufen* hat *haben* im Perfekt: *hätten wir … gekauft*."
   - id: q16
     type: word-order
@@ -271,48 +292,48 @@ questions:
       - [wenn, ich, doch, zu Hause, geblieben, wäre]
     end: "!"
     explanation:
-      en: "A wish with *wenn*: the participle, then *wäre* at the very end."
-      fa: "آرزو با *wenn*: صفت مفعولی و سپس *wäre* در پایان جمله."
+      en: "A wish with *wenn*: the [[partizip-2]] *geblieben*, then *wäre* at the very end."
+      fa: "آرزو با *wenn*: اول [[partizip-2]] می‌آید، یعنی *geblieben*، و *wäre* آخر از همه."
       de: "Ein Wunsch mit *wenn*: das Partizip, dann *wäre* ganz am Ende."
   - id: q17
     type: typed-gap-fill
     prompt: Wenn ich das gewusst hätte, ___ (haben) ich dich angerufen.
     answers: [hätte]
     explanation:
-      en: "*Anrufen* takes *haben*: *hätte ich dich angerufen*."
-      fa: "*anrufen* با *haben* می‌آید: *hätte ich dich angerufen*."
+      en: "*Anrufen* takes *haben* in the [[perfekt]]: *hätte ich dich angerufen*."
+      fa: "*anrufen* در [[perfekt]] با *haben* می‌آید: *hätte ich dich angerufen*."
       de: "*Anrufen* hat *haben*: *hätte ich dich angerufen*."
   - id: q18
     type: typed-gap-fill
     prompt: Wenn wir den Zug genommen hätten, ___ (sein) wir pünktlich angekommen.
     answers: [wären]
     explanation:
-      en: "*Ankommen* takes *sein*; with *wir*: *wären*."
-      fa: "*ankommen* با *sein* می‌آید و با *wir*: *wären*."
+      en: "*Ankommen* takes *sein* in the [[perfekt]], and with *wir* the form is *wären*."
+      fa: "*ankommen* در [[perfekt]] با *sein* می‌آید و با *wir* شکل فعل *wären* است."
       de: "*Ankommen* hat *sein*, bei *wir*: *wären*."
   - id: q19
     type: typed-gap-fill
     prompt: Hätte ich doch nur nichts ___ (sagen)!
     answers: [gesagt]
     explanation:
-      en: "*Hätte* + past participle: *gesagt*."
-      fa: "*hätte* با صفت مفعولی: *gesagt*."
+      en: "*Hätte* goes with a [[partizip-2]]: *gesagt*."
+      fa: "*hätte* با [[partizip-2]] می‌آید: *gesagt*."
       de: "*Hätte* + Partizip II: *gesagt*."
   - id: q20
     type: typed-gap-fill
     prompt: Wenn du früher ___ (kommen) wärst, hättest du Tom getroffen.
     answers: [gekommen]
     explanation:
-      en: "*Wärst* + past participle: *gekommen*."
-      fa: "*wärst* با صفت مفعولی: *gekommen*."
+      en: "*Wärst* goes with a [[partizip-2]]: *gekommen*."
+      fa: "*wärst* با [[partizip-2]] می‌آید: *gekommen*."
       de: "*Wärst* + Partizip II: *gekommen*."
   - id: q21
     type: typed-gap-fill
     prompt: Wenn es nicht so kalt gewesen ___ (sein), wären wir schwimmen gegangen.
     answers: [wäre]
     explanation:
-      en: "*Sein* takes *sein* in the *Perfekt*: *gewesen wäre*."
-      fa: "*sein* در *Perfekt* با *sein* می‌آید: *gewesen wäre*."
+      en: "*Sein* itself takes *sein* in the [[perfekt]] (*ich bin gewesen*), so it is *gewesen wäre*."
+      fa: "خود *sein* هم در [[perfekt]] با *sein* می‌آید (*ich bin gewesen*)، پس *gewesen wäre* درست است."
       de: "*Sein* hat *sein* im Perfekt: *gewesen wäre*."
   - id: q22
     type: typed-answer
@@ -329,8 +350,8 @@ questions:
       - [Ich habe zu viel gegessen., Hätte ich doch weniger gegessen!]
       - [Ich habe die Prüfung nicht bestanden., Hätte ich doch mehr gelernt!]
     explanation:
-      en: "Each regret looks back at what went wrong."
-      fa: "هر حسرت به چیزی برمی‌گردد که درست پیش نرفت."
+      en: "Each regret looks back at what went wrong: the bus, the food, the exam."
+      fa: "هر حسرت به چیزی برمی‌گردد که درست پیش نرفت: اتوبوس، غذا و امتحان."
       de: "Jeder Satz bedauert, was schiefgegangen ist."
 
 review:

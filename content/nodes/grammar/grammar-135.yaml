@@ -14,32 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Wegen* (because of) gives a reason as a noun: *Wegen des Regens
-      bleiben wir zu Hause.* In written German it takes the *Genitiv*, like
-      *während*: *des* with *-s* or *-es* on a masculine or neuter noun
-      (*wegen des Unfalls*), *der* for a feminine noun and the plural
-      (*wegen der Arbeit*, *wegen der Kinder*), and *eines*, *einer* with
-      *ein*. In speech you will often hear the *Dativ* (*wegen dem Regen*);
-      write the *Genitiv*. A noun without an article stays as it is, as on
-      signs and in announcements: *wegen Krankheit geschlossen*, *wegen
-      Bauarbeiten*. *Weil* gives the same reason as a clause, with the verb
-      at the end: *Weil es regnet, bleiben wir zu Hause.* An adjective after
-      *des* or *der* ends in *-en*: *wegen des schlechten Wetters*.
+    rule: |
+      English says "because of the rain", and German says *wegen des Regens*: *Wegen des Regens bleiben wir zu Hause.* Like *während*, *wegen* takes the [[genitiv]].
+    points:
+      - |
+        The forms are the same as after *während*. *Der* and *das* become *des*, and the noun adds *-s* or *-es*: *wegen des Unfalls*. *Die* becomes *der*, in the [[plural]] too: *wegen der Arbeit*, *wegen der Kinder*.
+      - |
+        In speech you will often hear the [[dativ]]: *wegen dem Regen*. In writing, use the [[genitiv]].
+      - |
+        A noun without an [[artikel]] stays as it is. You see this a lot on signs and in announcements: *wegen Krankheit geschlossen*, *wegen Bauarbeiten*.
+      - |
+        English says "because of the rain" but "because it is raining". In the same way, German uses *weil* before a whole clause: *Weil es regnet, bleiben wir zu Hause.* The *weil* clause is a [[nebensatz]], so its verb goes to the end.
   fa:
-    rule: >
-      *wegen* (به دلیل، به خاطر) دلیل را با یک اسم بیان می‌کند: *Wegen des
-      Regens bleiben wir zu Hause.* (به دلیل باران در خانه می‌مانیم). در زبان
-      نوشتاری، *wegen* هم مانند *während* با حالت *Genitiv* (حالت ملکی)
-      می‌آید: *des* برای اسم مذکر یا خنثی که *-s* یا *-es* می‌گیرد (*wegen
-      des Unfalls*)، *der* برای اسم مؤنث و جمع (*wegen der Arbeit*، *wegen
-      der Kinder*)، و با *ein* صورت‌های *eines* و *einer*. در گفتار حالت
-      *Dativ* را هم زیاد می‌شنوید (*wegen dem Regen*)، ولی در نوشتار حالت
-      *Genitiv* را به کار ببرید. اسمی که حرف تعریف ندارد تغییر نمی‌کند، مانند
-      تابلوها و اطلاعیه‌ها: *wegen Krankheit geschlossen* و *wegen
-      Bauarbeiten*. همین دلیل را *weil* با یک جملهٔ پیرو بیان می‌کند که فعلش
-      در پایان می‌آید: *Weil es regnet, bleiben wir zu Hause.* صفت پس از
-      *des* یا *der* پایانهٔ *-en* می‌گیرد: *wegen des schlechten Wetters*.
+    rule: |
+      در فارسی می‌گوییم «به خاطر باران» یا «به دلیل باران». در زبان آلمانی *wegen* همان «به خاطر» است: *Wegen des Regens bleiben wir zu Hause.* (به خاطر باران در خانه می‌مانیم). *wegen* هم مثل *während* با [[genitiv]] می‌آید.
+    points:
+      - |
+        شکل‌ها همان شکل‌های بعد از *während* است. *der* و *das* می‌شوند *des*، و خود اسم *-s* یا *-es* می‌گیرد: *wegen des Unfalls* (به خاطر تصادف). *die* می‌شود *der*، در [[plural]] هم: *wegen der Arbeit* (به خاطر کار)، *wegen der Kinder* (به خاطر بچه‌ها).
+      - |
+        در حرف زدن [[dativ]] را هم زیاد می‌شنوید: *wegen dem Regen*. ولی در نوشته [[genitiv]] بنویسید.
+      - |
+        اسمی که [[artikel]] ندارد عوض نمی‌شود. این را روی تابلوها و در اطلاعیه‌ها زیاد می‌بینید: *wegen Krankheit geschlossen* (به دلیل بیماری تعطیل است)، *wegen Bauarbeiten* (به دلیل کارهای ساختمانی).
+      - |
+        در فارسی پیش از اسم «به خاطر» می‌آید و پیش از جمله «چون». در زبان آلمانی هم پیش از یک جملهٔ کامل *weil* می‌آید: *Weil es regnet, bleiben wir zu Hause.* جملهٔ *weil* یک [[nebensatz]] است و فعلش به آخر جمله می‌رود.
   de:
     rule: >
       *Wegen* nennt einen Grund mit einem Nomen: *Wegen des Regens bleiben
@@ -57,8 +54,8 @@ explanations:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Genitiv*", fa: "حالت *Genitiv*", de: Genitiv }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Genitiv*", fa: "*Genitiv*", de: Genitiv }
     - { en: "With *ein*", fa: "با *ein*", de: "Mit *ein*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
@@ -103,32 +100,32 @@ mistakes:
   - wrong: Wegen das Wetter bleiben wir zu Hause.
     right: Wegen des Wetters bleiben wir zu Hause.
     why:
-      en: "*Wegen* takes the *Genitiv*: *das Wetter* becomes *des Wetters*, with *-s* on the noun."
-      fa: "*wegen* با حالت *Genitiv* می‌آید: *das Wetter* به *des Wetters* تبدیل می‌شود و اسم *-s* می‌گیرد."
+      en: "*Wegen* takes the [[genitiv]]: *das Wetter* becomes *des Wetters*, with *-s* on the noun."
+      fa: "*wegen* با [[genitiv]] می‌آید: *das Wetter* می‌شود *des Wetters*، و خود اسم هم *-s* می‌گیرد."
       de: "Nach *wegen* steht der Genitiv: *das Wetter* wird zu *des Wetters*, mit *-s* am Nomen."
   - wrong: Wegen des Regen fällt das Spiel aus.
     right: Wegen des Regens fällt das Spiel aus.
     why:
-      en: "After *des* the masculine noun needs its *-s*: *des Regens*."
-      fa: "پس از *des* اسم مذکر باید *-s* بگیرد: *des Regens*."
+      en: "*Regen* goes with *der*, so after *des* it needs its *-s*: *des Regens*."
+      fa: "*Regen* با *der* می‌آید، پس بعد از *des* باید *-s* بگیرد: *des Regens*."
       de: "Nach *des* braucht das maskuline Nomen ein *-s*: *des Regens*."
   - wrong: Wegen die Arbeit habe ich keine Zeit.
     right: Wegen der Arbeit habe ich keine Zeit.
     why:
-      en: "*Arbeit* is feminine: in the *Genitiv*, *die* becomes *der*."
-      fa: "*Arbeit* اسم مؤنث است: در حالت *Genitiv*، *die* به *der* تبدیل می‌شود."
+      en: "*Arbeit* goes with *die*, and in the [[genitiv]] *die* becomes *der*."
+      fa: "*Arbeit* با *die* می‌آید و در [[genitiv]]، *die* می‌شود *der*."
       de: "*Arbeit* ist feminin. Im Genitiv wird *die* zu *der*."
   - wrong: Wegen ich krank bin, komme ich nicht.
     right: Weil ich krank bin, komme ich nicht.
     why:
-      en: "*Wegen* comes before a noun. Before a clause with a verb it is *weil*."
-      fa: "*wegen* پیش از اسم می‌آید. پیش از جمله‌ای که فعل دارد *weil* به کار می‌رود."
+      en: "*Wegen* comes before a noun. Before a whole clause with a verb it is *weil*."
+      fa: "*wegen* پیش از اسم می‌آید. پیش از جمله‌ای که فعل دارد *weil* می‌آید."
       de: "*Wegen* steht vor einem Nomen. Vor einem Satz mit Verb steht *weil*."
   - wrong: Wegen dem Stau sind wir zu spät gekommen.
     right: Wegen des Staus sind wir zu spät gekommen.
     why:
-      en: "In speech you hear the *Dativ*, but in writing *wegen* takes the *Genitiv*: *des Staus*."
-      fa: "در گفتار حالت *Dativ* را می‌شنوید، ولی در نوشتار *wegen* با حالت *Genitiv* می‌آید: *des Staus*."
+      en: "In speech you hear the [[dativ]], but in writing *wegen* takes the [[genitiv]]: *des Staus*."
+      fa: "در حرف زدن [[dativ]] را هم می‌شنوید، ولی در نوشته *wegen* با [[genitiv]] می‌آید: *des Staus*."
       de: "Beim Sprechen hört man oft den Dativ. Geschrieben steht nach *wegen* der Genitiv: *des Staus*."
 
 questions:
@@ -138,8 +135,8 @@ questions:
     options: [einem, einen, eines]
     answer: eines
     explanation:
-      en: "*Ein Unfall* in the *Genitiv* is *eines Unfalls*."
-      fa: "*ein Unfall* در حالت *Genitiv* می‌شود *eines Unfalls*."
+      en: "*Ein Unfall* in the [[genitiv]] is *eines Unfalls*."
+      fa: "*ein Unfall* در [[genitiv]] می‌شود *eines Unfalls*."
       de: "*Ein Unfall* im Genitiv: *eines Unfalls*."
   - id: gap-2
     type: gap-fill
@@ -147,8 +144,8 @@ questions:
     options: [des, dem, der]
     answer: des
     explanation:
-      en: "*Der Regen* in the *Genitiv* is *des Regens*; the *-s* on *Regens* fits only *des*."
-      fa: "*der Regen* در حالت *Genitiv* می‌شود *des Regens*؛ *-s* در *Regens* فقط با *des* جور است."
+      en: "*Der Regen* in the [[genitiv]] is *des Regens*. The *-s* on *Regens* fits only *des*."
+      fa: "*der Regen* در [[genitiv]] می‌شود *des Regens*. *-s* آخر *Regens* فقط با *des* جور است."
       de: "*Der Regen* im Genitiv: *des Regens*. Das *-s* an *Regens* passt nur zu *des*."
   - id: gap-3
     type: gap-fill
@@ -156,8 +153,8 @@ questions:
     options: [die, der, des]
     answer: der
     explanation:
-      en: "*Hitze* is feminine: in the *Genitiv*, *die* becomes *der*."
-      fa: "*Hitze* اسم مؤنث است: در حالت *Genitiv*، *die* به *der* تبدیل می‌شود."
+      en: "*Hitze* goes with *die*, and in the [[genitiv]] *die* becomes *der*."
+      fa: "*Hitze* (گرما) با *die* می‌آید و در [[genitiv]]، *die* می‌شود *der*."
       de: "*Hitze* ist feminin. Im Genitiv wird *die* zu *der*."
   - id: gap-4
     type: gap-fill
@@ -165,8 +162,8 @@ questions:
     options: [Wegen, Weil, Trotz]
     answer: Weil
     explanation:
-      en: "A clause with the verb at the end (*es regnet*) follows *weil*, not *wegen*."
-      fa: "جمله‌ای که فعلش در پایان است (*es regnet*) پس از *weil* می‌آید، نه پس از *wegen*."
+      en: "A whole clause follows (*es regnet*), so the word is *weil*, not *wegen*. *Weil* sends the verb to the end."
+      fa: "بعد از جای خالی یک جملهٔ کامل آمده است (*es regnet*)، پس *weil* درست است، نه *wegen*. *weil* فعل را به آخر جمله می‌فرستد."
       de: "Ein Satz mit dem Verb am Ende (*es regnet*) kommt nach *weil*, nicht nach *wegen*."
   - id: gap-5
     type: gap-fill
@@ -174,8 +171,8 @@ questions:
     options: [Weil, Deshalb, Wegen]
     answer: Wegen
     explanation:
-      en: "Before a noun in the *Genitiv* (*des Regens*) the preposition is *wegen*."
-      fa: "پیش از اسمی در حالت *Genitiv* (*des Regens*) حرف اضافهٔ *wegen* می‌آید."
+      en: "Before a noun in the [[genitiv]] (*des Regens*) the [[praeposition]] is *wegen*."
+      fa: "پیش از اسمی که در [[genitiv]] است (*des Regens*)، *wegen* می‌آید، که یک [[praeposition]] است."
       de: "Vor einem Nomen im Genitiv (*des Regens*) steht die Präposition *wegen*."
   - id: choice-1
     type: multiple-choice
@@ -183,8 +180,8 @@ questions:
     options: [Wegen krank., Wegen Krankheit., Weil Krankheit.]
     answer: Wegen Krankheit.
     explanation:
-      en: "*Wegen* needs a noun; without an article it stays as it is: *wegen Krankheit*."
-      fa: "*wegen* اسم لازم دارد و اسم بدون حرف تعریف تغییر نمی‌کند: *wegen Krankheit*."
+      en: "*Wegen* needs a noun. Without an [[artikel]] the noun stays as it is: *wegen Krankheit*."
+      fa: "بعد از *wegen* اسم می‌آید. اسمی که [[artikel]] ندارد عوض نمی‌شود: *wegen Krankheit*."
       de: "Nach *wegen* steht ein Nomen. Ohne Artikel bleibt es gleich: *wegen Krankheit*."
   - id: choice-2
     type: multiple-choice
@@ -192,8 +189,8 @@ questions:
     options: [wegen die Rechnung, wegen der Rechnung, wegen den Rechnung]
     answer: wegen der Rechnung
     explanation:
-      en: "*Rechnung* is feminine: *wegen der Rechnung*."
-      fa: "*Rechnung* اسم مؤنث است: *wegen der Rechnung*."
+      en: "*Rechnung* goes with *die*, so it is *wegen der Rechnung*."
+      fa: "*Rechnung* (صورت‌حساب) با *die* می‌آید، پس می‌شود *wegen der Rechnung*."
       de: "*Rechnung* ist feminin: *wegen der Rechnung*."
   - id: choice-3
     type: multiple-choice
@@ -204,39 +201,39 @@ questions:
       - Während des schlechten Wetters fahren wir nicht.
     answer: Wegen des schlechten Wetters fahren wir nicht.
     explanation:
-      en: "*Weil* and *wegen* both give the reason: *weil* with a clause, *wegen* with a noun."
-      fa: "*weil* و *wegen* هر دو دلیل را بیان می‌کنند: *weil* با جملهٔ پیرو و *wegen* با اسم."
+      en: "*Weil* and *wegen* both give the reason: *weil* with a whole clause, *wegen* with a noun."
+      fa: "*weil* و *wegen* هر دو دلیل را می‌گویند: *weil* با یک جملهٔ کامل و *wegen* با یک اسم."
       de: "*Weil* und *wegen* nennen beide den Grund: *weil* mit einem Satz, *wegen* mit einem Nomen."
   - id: true-1
     type: true-false
     prompt: Wegen der Kinder sind wir aufs Land gezogen.
     answer: true
     explanation:
-      en: "Plural *die Kinder* in the *Genitiv* is *der Kinder*. The sentence is correct."
-      fa: "*die Kinder* جمع در حالت *Genitiv* می‌شود *der Kinder*. جمله درست است."
+      en: "*Die Kinder* is [[plural]], and in the [[genitiv]] it is *der Kinder*. The sentence is correct."
+      fa: "*die Kinder* [[plural]] است و در [[genitiv]] می‌شود *der Kinder*. جمله درست است."
       de: "*Die Kinder* (Plural) im Genitiv: *der Kinder*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Wegen das Problem kann ich morgen nicht kommen.
     answer: false
     explanation:
-      en: "*Wegen* takes the *Genitiv*: *wegen des Problems*."
-      fa: "*wegen* با حالت *Genitiv* می‌آید: *wegen des Problems*."
+      en: "*Wegen* takes the [[genitiv]]: *wegen des Problems*."
+      fa: "*wegen* با [[genitiv]] می‌آید: *wegen des Problems*."
       de: "Nach *wegen* steht der Genitiv: *wegen des Problems*."
   - id: true-3
     type: true-false
     prompt: Das Museum ist wegen Bauarbeiten geschlossen.
     answer: true
     explanation:
-      en: "A noun without an article stays as it is after *wegen*. The sentence is correct."
-      fa: "اسم بدون حرف تعریف پس از *wegen* تغییر نمی‌کند. جمله درست است."
+      en: "A noun without an [[artikel]] stays as it is after *wegen*. The sentence is correct."
+      fa: "اسمی که [[artikel]] ندارد بعد از *wegen* عوض نمی‌شود. جمله درست است."
       de: "Ein Nomen ohne Artikel bleibt nach *wegen* gleich. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Wegen ich keine Zeit habe, komme ich nicht.
     answer: false
     explanation:
-      en: "Before a clause with a verb it is *weil*: *Weil ich keine Zeit habe, …*"
+      en: "Before a whole clause with a verb it is *weil*: *Weil ich keine Zeit habe, …*"
       fa: "پیش از جمله‌ای که فعل دارد *weil* می‌آید: *Weil ich keine Zeit habe, …*"
       de: "Vor einem Satz mit Verb steht *weil*: *Weil ich keine Zeit habe, …*"
   - id: typed-gap-1
@@ -244,56 +241,56 @@ questions:
     prompt: Der Zug hat wegen ___ (eine) Störung Verspätung.
     answers: [einer]
     explanation:
-      en: "*Eine Störung* in the *Genitiv* is *einer Störung*."
-      fa: "*eine Störung* در حالت *Genitiv* می‌شود *einer Störung*."
+      en: "*Eine Störung* in the [[genitiv]] is *einer Störung*."
+      fa: "*eine Störung* در [[genitiv]] می‌شود *einer Störung*."
       de: "*Eine Störung* im Genitiv: *einer Störung*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Wegen ___ (der) Staus sind wir zu spät gekommen.
     answers: [des]
     explanation:
-      en: "*Der Stau* is masculine; in the *Genitiv* *der* becomes *des*: *des Staus*."
-      fa: "*der Stau* مذکر است و در حالت *Genitiv*، *der* به *des* تبدیل می‌شود: *des Staus*."
+      en: "*Stau* goes with *der*, and in the [[genitiv]] *der* becomes *des*: *des Staus*."
+      fa: "*Stau* (ترافیک) با *der* می‌آید و در [[genitiv]]، *der* می‌شود *des*: *des Staus*."
       de: "*Der Stau* ist maskulin. Im Genitiv wird *der* zu *des*: *des Staus*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Wegen des ___ (Gewitter) ist unser Flug ausgefallen.
     answers: [Gewitters]
     explanation:
-      en: "After *des* the neuter noun gets *-s*: *des Gewitters*."
-      fa: "پس از *des* اسم خنثی *-s* می‌گیرد: *des Gewitters*."
+      en: "*Gewitter* goes with *das*, so after *des* it adds *-s*: *des Gewitters*."
+      fa: "*Gewitter* (رعد و برق) با *das* می‌آید، پس بعد از *des* یک *-s* می‌گیرد: *des Gewitters*."
       de: "Nach *des* bekommt das neutrale Nomen *-s*: *des Gewitters*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Ich habe ___ (wegen / die Arbeit) keine Zeit.
     answers: [wegen der Arbeit, wegen der]
     explanation:
-      en: "*Die Arbeit* in the *Genitiv* is *der Arbeit*: *wegen der Arbeit*."
-      fa: "*die Arbeit* در حالت *Genitiv* می‌شود *der Arbeit*: *wegen der Arbeit*."
+      en: "*Die Arbeit* in the [[genitiv]] is *der Arbeit*: *wegen der Arbeit*."
+      fa: "*die Arbeit* در [[genitiv]] می‌شود *der Arbeit*: *wegen der Arbeit*."
       de: "*Die Arbeit* im Genitiv: *der Arbeit*. Also: *wegen der Arbeit*."
   - id: typed-1
     type: typed-answer
     prompt: "Genitiv: wegen + das Wetter"
     answers: [wegen des Wetters, des Wetters wegen]
     explanation:
-      en: "*Wegen* takes the *Genitiv*: *das Wetter* becomes *des Wetters*."
-      fa: "*wegen* با حالت *Genitiv* می‌آید: *das Wetter* به *des Wetters* تبدیل می‌شود."
+      en: "*Wegen* takes the [[genitiv]]: *das Wetter* becomes *des Wetters*."
+      fa: "*wegen* با [[genitiv]] می‌آید: *das Wetter* می‌شود *des Wetters*."
       de: "Nach *wegen* steht der Genitiv: *das Wetter* wird zu *des Wetters*."
   - id: error-1
     type: find-error
     prompt: Wegen des Nebel konnte das Flugzeug nicht landen.
     answer: Nebel
     explanation:
-      en: "After *des* the masculine noun needs *-s*: *des Nebels*."
-      fa: "پس از *des* اسم مذکر باید *-s* بگیرد: *des Nebels*."
+      en: "*Nebel* goes with *der*, so after *des* it needs *-s*: *des Nebels*."
+      fa: "*Nebel* (مه) با *der* می‌آید، پس بعد از *des* باید *-s* بگیرد: *des Nebels*."
       de: "Nach *des* braucht das maskuline Nomen ein *-s*: *des Nebels*."
   - id: error-2
     type: find-error
     prompt: Wegen die Krankheit bleibt er im Bett.
     answer: die
     explanation:
-      en: "In the *Genitiv*, feminine *die* becomes *der*: *wegen der Krankheit*."
-      fa: "در حالت *Genitiv*، *die* مؤنث به *der* تبدیل می‌شود: *wegen der Krankheit*."
+      en: "*Krankheit* goes with *die*, and in the [[genitiv]] *die* becomes *der*: *wegen der Krankheit*."
+      fa: "*Krankheit* با *die* می‌آید و در [[genitiv]]، *die* می‌شود *der*: *wegen der Krankheit*."
       de: "Im Genitiv wird *die* (feminin) zu *der*: *wegen der Krankheit*."
   - id: match-1
     type: matching
@@ -302,8 +299,8 @@ questions:
       - [weil, es regnet]
       - [deshalb, bleiben wir zu Hause]
     explanation:
-      en: "*Wegen* comes before a noun, *weil* before a clause with the verb at the end, and *deshalb* is followed by the verb."
-      fa: "*wegen* پیش از اسم می‌آید، *weil* پیش از جمله‌ای که فعلش در پایان است، و پس از *deshalb* فعل می‌آید."
+      en: "*Wegen* comes before a noun, *weil* before a whole clause with the verb at the end, and *deshalb* is followed by the verb."
+      fa: "*wegen* پیش از اسم می‌آید و *weil* پیش از جمله‌ای که فعلش آخر است. بعد از *deshalb* بلافاصله فعل می‌آید."
       de: "*Wegen* steht vor einem Nomen, *weil* vor einem Satz mit dem Verb am Ende, und nach *deshalb* kommt das Verb."
 
 review:

@@ -9,39 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-146, grammar-154]
 title:
   en: "Position of *nicht* in detail"
-  fa: "جایگاه *nicht* با جزئیات"
+  fa: "جای *nicht* در جمله، با جزئیات"
   de: "Die Position von *nicht* im Detail"
 
 explanations:
   en:
-    rule: >
-      *Nicht* can negate the whole sentence or only one part of it. To negate
-      the whole sentence, *nicht* stands as late as it can: after the verb in
-      position 2, after pronouns and objects with *der*, *die*, *das* or
-      *mein* (*Ich kenne ihn nicht.*), and after a time such as *heute* or
-      *morgen*. But it comes before the parts that belong closely to the
-      verb: the second part of the verb at the end (*Ich habe den Film nicht
-      gesehen.* *Der Zug fährt heute nicht ab.*), a place or a direction
-      (*nicht nach Hause*), an adjective or a noun after *sein*, an object
-      with a preposition (*Ich warte nicht auf dich.*) and a word that says
-      how (*nicht schnell*). To negate only one part, *nicht* stands directly
-      before that part, and *sondern* often gives the right one: *Das sind
-      nicht die Äpfel von Klara, sondern von Paul.* *Nicht ich habe das
-      gesagt, sondern Tom.*
+    rule: |
+      English keeps "not" next to the verb: "I haven't seen the film." German moves *nicht* through the sentence, and its place shows what is negated: the whole sentence or only one part. To negate the whole sentence, *nicht* stands as late as it can, but before the parts that belong closely to the verb.
+    points:
+      - |
+        *Nicht* comes after the verb in [[position-2]], after pronouns, after an [[objekt]] with *der*, *die*, *das* or *mein*, and after a time such as *heute*: *Ich kenne ihn nicht.* *Wir kommen morgen nicht.*
+      - |
+        When the verb has two parts, *nicht* comes before the second part, at the end: *Ich habe den Film nicht gesehen.* *Der Zug fährt heute nicht ab.*
+      - |
+        *Nicht* also comes before a place or a direction (*nicht nach Hause*), an [[adjektiv]] or a noun after *sein* (*nicht gut*), an object with a [[praeposition]] (*Ich warte nicht auf dich.*) and a word that says how (*nicht schnell*).
+      - |
+        To negate only one part, *nicht* stands right before that part, and *sondern* often gives the right one: *Nicht ich habe das gesagt, sondern Tom.* English does the same: "not me, but Tom".
   fa:
-    rule: >
-      *nicht* می‌تواند کل جمله را منفی کند یا فقط یک بخش آن را. برای نفی کل
-      جمله، *nicht* تا جای ممکن دیرتر می‌آید: پس از فعلِ جایگاه دوم، پس از
-      ضمیرها و پس از مفعولی که با *der*، *die*، *das* یا *mein* می‌آید
-      (*Ich kenne ihn nicht.*)، و پس از قید زمانی مانند *heute* یا *morgen*.
-      اما *nicht* پیش از بخش‌هایی می‌آید که پیوند نزدیکی با فعل دارند: بخش
-      دوم فعل در پایان جمله (*Ich habe den Film nicht gesehen.* و *Der Zug
-      fährt heute nicht ab.*)، مکان یا مقصد (*nicht nach Hause*)، صفت یا
-      اسمِ پس از *sein*، مفعولی که با حرف اضافه می‌آید (*Ich warte nicht auf
-      dich.*) و قیدی که چگونگی را می‌گوید (*nicht schnell*). برای نفی فقط یک
-      بخش، *nicht* درست پیش از همان بخش می‌آید و اغلب *sondern* بخش درست را
-      می‌آورد: *Das sind nicht die Äpfel von Klara, sondern von Paul.* و
-      *Nicht ich habe das gesagt, sondern Tom.*
+    rule: |
+      در فارسی «ن» همیشه به فعل می‌چسبد: «نمی‌شناسم». در زبان آلمانی *nicht* جدا می‌آید و جایش نشان می‌دهد چه چیزی منفی است: کل جمله یا فقط یک بخش آن. برای منفی کردن کل جمله، *nicht* تا جایی که بشود دیرتر می‌آید، ولی پیش از بخش‌هایی که به فعل نزدیک‌اند.
+    points:
+      - |
+        *nicht* بعد از این‌ها می‌آید: فعل در [[position-2]]، ضمیرها، [[objekt|مفعولی]] که با *der*، *die*، *das* یا *mein* می‌آید، و کلمه‌ای برای زمان مثل *heute* (امروز): *Ich kenne ihn nicht.* (او را نمی‌شناسم) و *Wir kommen morgen nicht.* (ما فردا نمی‌آییم).
+      - |
+        اگر فعل دو بخش داشته باشد، *nicht* پیش از بخش دوم می‌آید که آخر جمله است: *Ich habe den Film nicht gesehen.* (آن فیلم را ندیده‌ام) و *Der Zug fährt heute nicht ab.* (قطار امروز حرکت نمی‌کند).
+      - |
+        *nicht* پیش از این بخش‌ها هم می‌آید: مکان یا مقصد (*nicht nach Hause*)، [[adjektiv]] یا اسم بعد از *sein* (*nicht gut*)، مفعولی که با [[praeposition]] می‌آید (*Ich warte nicht auf dich.*)، و کلمه‌ای که می‌گوید کاری چطور انجام می‌شود (*nicht schnell*).
+      - |
+        برای منفی کردن فقط یک بخش، *nicht* بلافاصله پیش از همان بخش می‌آید و اغلب *sondern* (بلکه) بخش درست را می‌گوید: *Nicht ich habe das gesagt, sondern Tom.* (آن حرف را من نزدم، بلکه تام زد). در فارسی هم «نه» پیش از همان بخش می‌آید: «نه من، بلکه تام».
   de:
     rule: >
       Mit *nicht* verneint man den ganzen Satz oder nur einen Teil. Für den
@@ -60,11 +55,11 @@ explanations:
 
 table:
   columns:
-    - { en: Position 1, fa: جایگاه اول, de: Position 1 }
-    - { en: "Position 2: verb", fa: "جایگاه دوم: فعل", de: "Position 2: Verb" }
+    - { en: Position 1, fa: "جای اول", de: Position 1 }
+    - { en: "Position 2: verb", fa: "جای دوم: فعل", de: "Position 2: Verb" }
     - { en: Before *nicht*, fa: "پیش از *nicht*", de: "Vor *nicht*" }
     - { en: "*nicht*", fa: "*nicht*", de: "*nicht*" }
-    - { en: After *nicht*, fa: "پس از *nicht*", de: "Nach *nicht*" }
+    - { en: After *nicht*, fa: "بعد از *nicht*", de: "Nach *nicht*" }
   rows:
     - [Ich, kenne, ihn, nicht, –]
     - [Er, findet, den Schlüssel, nicht, –]
@@ -86,9 +81,9 @@ diagrams:
         whole sentence: I did not buy the book. Directly before *das Buch*, it
         negates only that part: I bought something, but something else.
       fa: >
-        واژهٔ *nicht* چه اندازه از جمله را منفی می‌کند؟ در پایان جمله، پیش از
-        *gekauft*، کل جمله را منفی می‌کند: کتاب را نخریده‌ام. درست پیش از
-        *das Buch* فقط همان بخش را منفی می‌کند: چیزی خریده‌ام، اما چیز دیگری.
+        کلمهٔ *nicht* چه مقدار از جمله را منفی می‌کند؟ آخر جمله، پیش از
+        *gekauft*، کل جمله را منفی می‌کند: کتاب را نخریده‌ام. بلافاصله پیش از
+        *das Buch* فقط همان بخش را منفی می‌کند: چیزی خریده‌ام، ولی چیز دیگری.
       de: >
         Was *nicht* verneint. Am Ende, vor *gekauft*, verneint es den ganzen
         Satz: Ich habe das Buch nicht gekauft. Direkt vor *das Buch* verneint
@@ -163,26 +158,26 @@ mistakes:
   - wrong: Ich habe den Film gesehen nicht.
     right: Ich habe den Film nicht gesehen.
     why:
-      en: "*Nicht* comes before the second part of the verb at the end: *nicht gesehen*."
-      fa: "*nicht* پیش از بخش دوم فعل در پایان جمله می‌آید: *nicht gesehen*."
+      en: "The verb has two parts here, and *gesehen* is the second. *Nicht* comes before the second part: *nicht gesehen*."
+      fa: "فعل این‌جا دو بخش دارد و *gesehen* بخش دوم آن است. *nicht* پیش از بخش دوم می‌آید: *nicht gesehen*."
       de: "*Nicht* steht vor dem zweiten Teil vom Verb am Ende: *nicht gesehen*."
   - wrong: Ich kenne nicht ihn.
     right: Ich kenne ihn nicht.
     why:
-      en: "To negate the whole sentence, *nicht* comes after a pronoun such as *ihn*."
-      fa: "برای نفی کل جمله، *nicht* پس از ضمیری مانند *ihn* می‌آید."
+      en: "To negate the whole sentence, *nicht* comes after a pronoun such as *ihn*: *Ich kenne ihn nicht.*"
+      fa: "برای منفی کردن کل جمله، *nicht* بعد از ضمیری مثل *ihn* می‌آید: *Ich kenne ihn nicht.*"
       de: "Für den ganzen Satz steht *nicht* nach einem Pronomen wie *ihn*."
   - wrong: Der Bus fährt heute ab nicht.
     right: Der Bus fährt heute nicht ab.
     why:
-      en: "The prefix *ab* is the second part of the verb, so *nicht* stands before it."
-      fa: "پیشوند *ab* بخش دوم فعل است، پس *nicht* پیش از آن می‌آید."
+      en: "*Abfahren* is a [[trennbares-verb]], and its *ab* goes to the end. *Nicht* stands before *ab*: *nicht ab*."
+      fa: "*abfahren* یک [[trennbares-verb]] است و *ab* آن آخر جمله می‌آید. *nicht* پیش از *ab* می‌آید: *nicht ab*."
       de: "*Ab* ist der zweite Teil vom Verb. Darum steht *nicht* davor."
   - wrong: Ich warte auf dich nicht.
     right: Ich warte nicht auf dich.
     why:
-      en: "An object with a preposition (*auf dich*) belongs closely to the verb, so *nicht* stands before it."
-      fa: "مفعولی که با حرف اضافه می‌آید (*auf dich*) پیوند نزدیکی با فعل دارد، پس *nicht* پیش از آن می‌آید."
+      en: "*Auf dich* is an object with a [[praeposition]], and it belongs closely to the verb *warten*. So *nicht* stands before it: *nicht auf dich*."
+      fa: "*auf dich* مفعولی با [[praeposition]] است و به فعل *warten* نزدیک است. پس *nicht* پیش از آن می‌آید: *nicht auf dich*."
       de: "Ein Objekt mit Präposition (*auf dich*) gehört eng zum Verb. Darum steht *nicht* davor."
 
 questions:
@@ -192,8 +187,8 @@ questions:
     options: [kommen nicht, nicht kommen, nicht kommt]
     answer: nicht kommen
     explanation:
-      en: "The infinitive *kommen* is the second part of the verb, at the end, and *nicht* stands before it."
-      fa: "مصدر *kommen* بخش دوم فعل است و در پایان جمله می‌آید؛ *nicht* پیش از آن می‌نشیند."
+      en: "*Kommen* is an [[infinitiv]] after *können*, the second part of the verb at the end. *Nicht* stands before it."
+      fa: "*kommen* یک [[infinitiv]] است و بعد از *können* آمده است، یعنی بخش دوم فعل که آخر جمله است. *nicht* پیش از آن می‌آید."
       de: "Der Infinitiv *kommen* ist der zweite Teil vom Verb am Ende. *Nicht* steht davor."
   - id: gap-2
     type: gap-fill
@@ -201,8 +196,8 @@ questions:
     options: [ab nicht, nicht abfährt, nicht ab]
     answer: nicht ab
     explanation:
-      en: "The prefix *ab* goes to the end, and *nicht* stands before it: *nicht ab*."
-      fa: "پیشوند *ab* به پایان جمله می‌رود و *nicht* پیش از آن می‌آید: *nicht ab*."
+      en: "*Abfahren* is a [[trennbares-verb]], so *ab* goes to the end, and *nicht* stands before it: *nicht ab*."
+      fa: "*abfahren* یک [[trennbares-verb]] است، پس *ab* آخر جمله می‌آید و *nicht* پیش از آن: *nicht ab*."
       de: "*Ab* steht am Ende, *nicht* davor: *nicht ab*."
   - id: gap-3
     type: gap-fill
@@ -210,8 +205,8 @@ questions:
     options: [nicht für Fußball, für Fußball nicht, für nicht Fußball]
     answer: nicht für Fußball
     explanation:
-      en: "*Für Fußball* is an object with a preposition, so *nicht* stands before it."
-      fa: "*für Fußball* مفعولی با حرف اضافه است، پس *nicht* پیش از آن می‌آید."
+      en: "*Für Fußball* is an object with a [[praeposition]], so *nicht* stands before it."
+      fa: "*für Fußball* مفعولی با [[praeposition]] است، پس *nicht* پیش از آن می‌آید."
       de: "*Für Fußball* ist ein Objekt mit Präposition. Darum steht *nicht* davor."
   - id: gap-4
     type: gap-fill
@@ -220,7 +215,7 @@ questions:
     answer: sondern die Hose
     explanation:
       en: "*Nicht den Rock* negates only the skirt, so *sondern* gives what was bought instead."
-      fa: "*nicht den Rock* فقط دامن را منفی می‌کند، پس *sondern* چیزی را می‌آورد که به جای آن خریده شده است."
+      fa: "*nicht den Rock* فقط دامن را منفی می‌کند، پس *sondern* چیزی را می‌گوید که به‌جای آن خریده شده است."
       de: "*Nicht den Rock* verneint nur den Rock. *Sondern* nennt, was man stattdessen gekauft hat."
   - id: choice-1
     type: multiple-choice
@@ -231,8 +226,8 @@ questions:
       - Ich habe meine Mutter gestern nicht angerufen.
     answer: Ich habe meine Mutter gestern nicht angerufen.
     explanation:
-      en: "*Nicht* comes after the object and the time, and before the participle *angerufen* at the end."
-      fa: "*nicht* پس از مفعول و قید زمان و پیش از صفت مفعولی *angerufen* در پایان جمله می‌آید."
+      en: "*Nicht* comes after the object and the time, and before *angerufen*, the [[partizip-2]] at the end."
+      fa: "*nicht* بعد از مفعول و زمان می‌آید و پیش از *angerufen*، که [[partizip-2]] است و آخر جمله می‌آید."
       de: "*Nicht* steht nach dem Objekt und der Zeit und vor dem Partizip *angerufen* am Ende."
   - id: choice-2
     type: multiple-choice
@@ -256,15 +251,15 @@ questions:
     answer: Ich komme nicht am Montag, sondern am Dienstag.
     explanation:
       en: "*Nicht* directly before *am Montag*, with *sondern*: I am coming, only on another day. The other two say I am not coming on Monday at all."
-      fa: "*nicht* درست پیش از *am Montag* آمده و *sondern* پس از آن: می‌آیم، فقط روزی دیگر. دو جملهٔ دیگر می‌گویند دوشنبه اصلاً نمی‌آیم."
+      fa: "*nicht* بلافاصله پیش از *am Montag* آمده و *sondern* بعد از آن: می‌آیم، فقط یک روز دیگر. دو جملهٔ دیگر می‌گویند دوشنبه اصلاً نمی‌آیم."
       de: "*Nicht* steht direkt vor *am Montag*, dann kommt *sondern*: Ich komme, nur an einem anderen Tag. Die anderen zwei Sätze sagen: Am Montag komme ich gar nicht."
   - id: true-1
     type: true-false
     prompt: Ich habe ihn gestern nicht gesehen.
     answer: true
     explanation:
-      en: "*Nicht* after the pronoun and the time, before the participle at the end. The sentence is correct."
-      fa: "*nicht* پس از ضمیر و قید زمان و پیش از صفت مفعولی در پایان جمله آمده است. جمله درست است."
+      en: "*Nicht* comes after the pronoun and the time, and before the [[partizip-2]] at the end. The sentence is correct."
+      fa: "*nicht* بعد از ضمیر و زمان آمده است و پیش از [[partizip-2]] که آخر جمله است. جمله درست است."
       de: "*Nicht* steht nach dem Pronomen und der Zeit, vor dem Partizip am Ende. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -280,7 +275,7 @@ questions:
     answer: true
     explanation:
       en: "*Nicht* directly before *meine Schuhe* negates only that part, and *sondern* gives the right one. The sentence is correct."
-      fa: "*nicht* درست پیش از *meine Schuhe* فقط همان بخش را منفی می‌کند و *sondern* بخش درست را می‌آورد. جمله درست است."
+      fa: "*nicht* بلافاصله پیش از *meine Schuhe* آمده و فقط همان بخش را منفی می‌کند. *sondern* بخش درست را می‌گوید. جمله درست است."
       de: "*Nicht* direkt vor *meine Schuhe* verneint nur diesen Teil, *sondern* nennt das Richtige. Der Satz ist richtig."
   - id: true-4
     type: true-false
@@ -288,7 +283,7 @@ questions:
     answer: true
     explanation:
       en: "An object with *die* stands before *nicht*, and nothing follows. The sentence is correct."
-      fa: "مفعولی که با *die* آمده پیش از *nicht* می‌ایستد و چیزی پس از آن نمی‌آید. جمله درست است."
+      fa: "مفعولی که با *die* آمده پیش از *nicht* است و بعد از *nicht* چیزی نمی‌آید. جمله درست است."
       de: "Ein Objekt mit *die* steht vor *nicht*, danach kommt nichts mehr. Der Satz ist richtig."
   - id: true-5
     type: true-false
@@ -296,15 +291,15 @@ questions:
     answer: false
     explanation:
       en: "A word that says how, such as *schnell*, comes after *nicht*: *Mein Opa fährt nicht schnell.*"
-      fa: "قیدی که چگونگی را می‌گوید، مانند *schnell*، پس از *nicht* می‌آید: *Mein Opa fährt nicht schnell.*"
+      fa: "کلمه‌ای که می‌گوید کاری چطور انجام می‌شود، مثل *schnell*، بعد از *nicht* می‌آید: *Mein Opa fährt nicht schnell.*"
       de: "Ein Wort, das sagt, wie, steht nach *nicht*: *Mein Opa fährt nicht schnell.*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich habe die E-Mail ___ (geschrieben / nicht).
     answers: [nicht geschrieben]
     explanation:
-      en: "*Nicht* stands before the participle at the end: *nicht geschrieben*."
-      fa: "*nicht* پیش از صفت مفعولی در پایان جمله می‌آید: *nicht geschrieben*."
+      en: "*Nicht* stands before the [[partizip-2]] at the end: *nicht geschrieben*."
+      fa: "*nicht* پیش از [[partizip-2]] می‌آید که آخر جمله است: *nicht geschrieben*."
       de: "*Nicht* steht vor dem Partizip am Ende: *nicht geschrieben*."
   - id: typed-gap-2
     type: typed-gap-fill
@@ -320,15 +315,15 @@ questions:
     answers: [sie nicht]
     explanation:
       en: "A pronoun stands before *nicht* when the whole sentence is negated: *sie nicht*."
-      fa: "در نفی کل جمله، ضمیر پیش از *nicht* می‌آید: *sie nicht*."
+      fa: "وقتی کل جمله منفی است، ضمیر پیش از *nicht* می‌آید: *sie nicht*."
       de: "Für den ganzen Satz steht das Pronomen vor *nicht*: *sie nicht*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Der Kurs fängt heute ___ (an / nicht).
     answers: [nicht an]
     explanation:
-      en: "The prefix *an* is the second part of the verb at the end, so *nicht* stands before it."
-      fa: "پیشوند *an* بخش دوم فعل است و در پایان جمله می‌آید، پس *nicht* پیش از آن می‌نشیند."
+      en: "*Anfangen* is a [[trennbares-verb]]: *an* is the second part of the verb, at the end, so *nicht* stands before it."
+      fa: "*anfangen* یک [[trennbares-verb]] است. *an* بخش دوم فعل است و آخر جمله می‌آید، پس *nicht* پیش از آن می‌آید."
       de: "*An* ist der zweite Teil vom Verb am Ende. Darum steht *nicht* davor."
   - id: error-1
     type: find-error
@@ -336,7 +331,7 @@ questions:
     answer: aber
     explanation:
       en: "*Nicht morgen* negates only the day, and the right day replaces it: that needs *sondern*, not *aber*."
-      fa: "*nicht morgen* فقط روز را منفی می‌کند و روز درست جای آن را می‌گیرد؛ پس *sondern* لازم است، نه *aber*."
+      fa: "*nicht morgen* فقط روز را منفی می‌کند و روز درست جای آن را می‌گیرد. پس *sondern* لازم است، نه *aber*."
       de: "*Nicht morgen* verneint nur den Tag, und der richtige Tag kommt an seine Stelle. Dafür braucht man *sondern*, nicht *aber*."
   - id: order-1
     type: word-order
@@ -344,8 +339,8 @@ questions:
     answers:
       - [warum, hast, du, ihn, nicht angerufen]
     explanation:
-      en: "The verb *hast* is position 2. The pronoun *ihn* stands before *nicht*, and *nicht* before the participle at the end."
-      fa: "فعل *hast* در جایگاه دوم است. ضمیر *ihn* پیش از *nicht* می‌آید و *nicht* پیش از صفت مفعولی در پایان جمله."
+      en: "The verb *hast* is in [[position-2]]. The pronoun *ihn* stands before *nicht*, and *nicht* before the [[partizip-2]] at the end."
+      fa: "فعل *hast* در [[position-2]] است. ضمیر *ihn* پیش از *nicht* می‌آید و *nicht* پیش از [[partizip-2]] که آخر جمله است."
       de: "Das Verb *hast* steht auf Position 2. Das Pronomen *ihn* steht vor *nicht*, *nicht* vor dem Partizip am Ende."
   - id: order-2
     type: word-order
@@ -354,7 +349,7 @@ questions:
       - [das, habe, nicht ich, "gesagt,", sondern Tom]
     explanation:
       en: "Only *ich* is negated, so *nicht* stands directly before *ich*, and *sondern Tom* gives the right person."
-      fa: "فقط *ich* منفی می‌شود، پس *nicht* درست پیش از *ich* می‌آید و *sondern Tom* کس درست را می‌گوید."
+      fa: "فقط *ich* منفی می‌شود، پس *nicht* بلافاصله پیش از *ich* می‌آید و *sondern Tom* آدم درست را می‌گوید."
       de: "Nur *ich* ist verneint. Darum steht *nicht* direkt vor *ich*, und *sondern Tom* nennt die richtige Person."
   - id: match-1
     type: matching
@@ -363,8 +358,8 @@ questions:
       - ["Ich warte ___.", nicht auf den Bus]
       - ["Ich kenne ___.", den Mann nicht]
     explanation:
-      en: "*Nicht* stands before the participle (*nicht gelesen*) and before an object with a preposition (*nicht auf den Bus*), but after an object with *der*, *die* or *das* (*den Mann nicht*)."
-      fa: "*nicht* پیش از صفت مفعولی (*nicht gelesen*) و پیش از مفعولِ با حرف اضافه (*nicht auf den Bus*) می‌آید، اما پس از مفعولی که با *der*، *die* یا *das* آمده است (*den Mann nicht*)."
+      en: "*Nicht* stands before the [[partizip-2]]: *nicht gelesen*. It also stands before an object with a [[praeposition]]: *nicht auf den Bus*. But it comes after an object with *der*, *die* or *das*: *den Mann nicht*."
+      fa: "*nicht* پیش از [[partizip-2]] می‌آید: *nicht gelesen*. پیش از مفعولی با [[praeposition]] هم می‌آید: *nicht auf den Bus*. ولی بعد از مفعولی می‌آید که با *der*، *die* یا *das* آمده است: *den Mann nicht*."
       de: "*Nicht* steht vor dem Partizip (*nicht gelesen*) und vor einem Objekt mit Präposition (*nicht auf den Bus*), aber nach einem Objekt mit *der*, *die* oder *das* (*den Mann nicht*)."
 
 review:

@@ -14,31 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Deshalb* (that's why, so) joins a result to its reason: the reason comes
-      first, *deshalb* starts the result. *Sonst* (otherwise, or else) says what
-      happens if something is not done: *Schreib es dir auf, sonst vergisst du
-      es.* Both are adverbs, not conjunctions like *und* or *denn*: at the start
-      of a clause they take position 1, so the verb comes next and the subject
-      after it: *Peter muss lernen, deshalb kommt er nicht mit.* After *und*
-      (position 0) they are position 1 too: *und deshalb bleibe ich zu Hause*.
-      *Deshalb* can also stand after the verb: *Ich bleibe deshalb zu Hause.*
-      *Denn* goes the other way: it gives the reason after the result, and the
-      subject stays before the verb: *Peter kommt nicht mit, denn er muss
-      lernen.* *Darum* and *deswegen* mean the same as *deshalb*.
+    rule: |
+      English says "It's raining, so I'm taking the bus" and "Hurry up, or else we'll miss the train." German says the same with *deshalb* (so, that's why) and *sonst* (or else, otherwise): *Es regnet, deshalb nehme ich den Bus.* and *Beeil dich, sonst verpassen wir den Zug.* The difference is that after these two words the verb comes before the subject.
+    points:
+      - |
+        *Deshalb* gives the result: the reason comes first, then the result starts with *deshalb*. *Darum* and *deswegen* mean the same. *Sonst* says what happens if you don't do something: *Schreib es dir auf, sonst vergisst du es.* (Write it down, or else you'll forget it.)
+      - |
+        Each of these words is an [[adverb]], not a [[konjunktion]] like *und* or *denn*. At the start of a clause it takes position 1 itself, so the verb follows in [[position-2]] and the [[subjekt]] after the verb: *Peter muss lernen, deshalb kommt er nicht mit.*
+      - |
+        *Und* does not take position 1. So after *und*, *deshalb* and *sonst* are still in position 1, and the verb comes right after them: *…, und deshalb fahre ich mit dem Rad.* The word *deshalb* can also stand after the verb: *Ich bleibe deshalb zu Hause.*
+      - |
+        *Denn* (because) works the other way round: it gives the reason after the result. After *denn* the subject stays before the verb: *Peter kommt nicht mit, denn er muss lernen.*
   fa:
-    rule: >
-      *deshalb* (به همین دلیل، برای همین) نتیجه را به دلیلش وصل می‌کند: نخست
-      دلیل می‌آید و جملهٔ نتیجه با *deshalb* آغاز می‌شود. *sonst* (وگرنه)
-      می‌گوید اگر کاری انجام نشود، چه پیش می‌آید: *Schreib es dir auf, sonst
-      vergisst du es.* هر دو قیدند، نه حرف ربط مانند *und* یا *denn*. وقتی در
-      آغاز جمله بیایند، خودشان جایگاه اول را می‌گیرند؛ پس فعل پس از آن‌ها می‌آید
-      و فاعل پس از فعل: *Peter muss lernen, deshalb kommt er nicht mit.* پس از
-      *und* (جایگاه صفر) هم جایگاه اول‌اند: *und deshalb bleibe ich zu Hause*.
-      *deshalb* می‌تواند پس از فعل هم بیاید: *Ich bleibe deshalb zu Hause.*
-      *denn* راه وارونه را می‌رود: دلیل را پس از نتیجه می‌آورد و فاعل پیش از
-      فعل می‌ماند: *Peter kommt nicht mit, denn er muss lernen.* *darum* و
-      *deswegen* همان معنای *deshalb* را دارند.
+    rule: |
+      در فارسی می‌گوییم «باران می‌بارد، برای همین با اتوبوس می‌روم» و «عجله کن، وگرنه به قطار نمی‌رسیم». در زبان آلمانی *deshalb* (برای همین) و *sonst* (وگرنه) همین کار را می‌کنند: *Es regnet, deshalb nehme ich den Bus.* و *Beeil dich, sonst verpassen wir den Zug.* فرقش این است که در زبان آلمانی، بعد از این دو کلمه فعل قبل از فاعل می‌آید.
+    points:
+      - |
+        *deshalb* نتیجه را می‌گوید: اول دلیل می‌آید، بعد جملهٔ نتیجه با *deshalb* شروع می‌شود. کلمه‌های *darum* و *deswegen* هم همین معنا را دارند. *sonst* می‌گوید اگر کاری را نکنید چه پیش می‌آید: *Schreib es dir auf, sonst vergisst du es.* (یادداشتش کن، وگرنه فراموشش می‌کنی).
+      - |
+        هر کدام از این دو کلمه یک [[adverb]] است، نه یک [[konjunktion]] مثل *und* یا *denn*. وقتی اول جمله بیاید، خودش جای اول را می‌گیرد. پس فعل در [[position-2]] می‌آید و [[subjekt]] بعد از فعل: *Peter muss lernen, deshalb kommt er nicht mit.* (پیتر باید درس بخواند، برای همین با ما نمی‌آید).
+      - |
+        *und* جای اول جمله را نمی‌گیرد. پس بعد از *und* هم *deshalb* و *sonst* در جای اول‌اند و فعل بلافاصله بعد از آن‌ها می‌آید: *…, und deshalb fahre ich mit dem Rad.* کلمهٔ *deshalb* می‌تواند بعد از فعل هم بیاید: *Ich bleibe deshalb zu Hause.* (به همین دلیل در خانه می‌مانم).
+      - |
+        *denn* (چون) برعکس کار می‌کند: دلیل را بعد از نتیجه می‌آورد. بعد از *denn*، فاعل قبل از فعل می‌ماند: *Peter kommt nicht mit, denn er muss lernen.* (پیتر با ما نمی‌آید، چون باید درس بخواند).
   de:
     rule: >
       *Deshalb* verbindet einen Grund mit seiner Folge: Zuerst kommt der Grund,
@@ -53,11 +51,31 @@ explanations:
       dem Verb: *Peter kommt nicht mit, denn er muss lernen.* *Darum* und
       *deswegen* bedeuten das Gleiche wie *deshalb*.
 
+patterns:
+  - slots:
+      - de: deshalb
+        role: other
+      - de: nehme
+        role: verb
+      - de: ich
+        role: subject
+      - de: den Bus
+        role: other
+  - slots:
+      - de: Ich
+        role: subject
+      - de: bleibe
+        role: verb
+      - de: deshalb
+        role: other
+      - de: zu Hause
+        role: other
+
 table:
   columns:
-    - { en: First clause, fa: جملهٔ نخست, de: Erster Satz }
-    - { en: Position 1, fa: جایگاه اول, de: Position 1 }
-    - { en: "Position 2: verb", fa: "جایگاه دوم: فعل", de: "Position 2: Verb" }
+    - { en: First clause, fa: جملهٔ اول, de: Erster Satz }
+    - { en: Position 1, fa: جای اول, de: Position 1 }
+    - { en: "Position 2: verb", fa: "جای دوم: فعل", de: "Position 2: Verb" }
     - { en: Subject, fa: فاعل, de: Subjekt }
     - { en: The rest, fa: بقیهٔ جمله, de: Rest }
   rows:
@@ -78,10 +96,10 @@ diagrams:
         *Beeil dich, sonst kommst du zu spät.* *Sonst* says what happens if you
         don't.
       fa: >
-        *Ich bin müde, deshalb schlafe ich.* نخست دلیل می‌آید و جملهٔ نتیجه با
-        *deshalb* آغاز می‌شود. *Ich schlafe, denn ich bin müde.* همان دو واقعیت
-        به ترتیب وارونه: *denn* دلیل را پس از نتیجه می‌آورد. *Beeil dich, sonst
-        kommst du zu spät.* *sonst* می‌گوید اگر آن کار انجام نشود، چه پیش
+        *Ich bin müde, deshalb schlafe ich.* اول دلیل می‌آید و جملهٔ نتیجه با
+        *deshalb* شروع می‌شود. *Ich schlafe, denn ich bin müde.* همان دو جمله،
+        به ترتیب برعکس: *denn* دلیل را بعد از نتیجه می‌آورد. *Beeil dich, sonst
+        kommst du zu spät.* کلمهٔ *sonst* می‌گوید اگر آن کار را نکنید چه پیش
         می‌آید.
       de: >
         *Ich bin müde, deshalb schlafe ich.* Zuerst kommt der Grund, dann die
@@ -160,26 +178,26 @@ mistakes:
   - wrong: Es regnet, deshalb ich nehme den Bus.
     right: Es regnet, deshalb nehme ich den Bus.
     why:
-      en: "*Deshalb* is position 1, so the verb comes next and the subject after it: *deshalb nehme ich*."
-      fa: "*deshalb* جایگاه اول است، پس فعل پس از آن می‌آید و فاعل پس از فعل: *deshalb nehme ich*."
+      en: "*Deshalb* takes position 1, so the verb comes right after it and the subject after the verb: *deshalb nehme ich*."
+      fa: "*deshalb* جای اول را می‌گیرد، پس فعل بلافاصله بعد از آن می‌آید و فاعل بعد از فعل: *deshalb nehme ich*."
       de: "*Deshalb* ist Position 1. Danach kommt das Verb, dann das Subjekt: *deshalb nehme ich*."
   - wrong: Beeil dich, sonst wir verpassen den Zug.
     right: Beeil dich, sonst verpassen wir den Zug.
     why:
-      en: "*Sonst* is an adverb, not a conjunction: it takes position 1, and the verb follows it."
-      fa: "*sonst* قید است، نه حرف ربط: جایگاه اول را می‌گیرد و فعل پس از آن می‌آید."
+      en: "*Sonst* is an [[adverb]], not a [[konjunktion]]. It takes position 1, and the verb follows it: *sonst verpassen wir*."
+      fa: "*sonst* یک [[adverb]] است، نه یک [[konjunktion]]. جای اول را می‌گیرد و فعل بلافاصله بعد از آن می‌آید: *sonst verpassen wir*."
       de: "*Sonst* ist ein Adverb, keine Konjunktion. Es ist Position 1, danach kommt das Verb."
   - wrong: Ich nehme den Bus, deshalb regnet es.
     right: Ich nehme den Bus, denn es regnet.
     why:
-      en: "The rain is the reason, not the result. *Deshalb* starts the result; to give the reason after the result, use *denn*."
-      fa: "باران دلیل است، نه نتیجه. جملهٔ نتیجه با *deshalb* آغاز می‌شود؛ برای آوردن دلیل پس از نتیجه، *denn* به کار می‌رود."
+      en: "The rain is the reason, not the result. *Deshalb* starts a result. To give the reason after the result, use *denn*: *denn es regnet*."
+      fa: "باران دلیل است، نه نتیجه. جمله‌ای که با *deshalb* شروع می‌شود نتیجه را می‌گوید. برای گفتن دلیل بعد از نتیجه، *denn* بیاورید: *denn es regnet*."
       de: "Der Regen ist der Grund, nicht die Folge. Mit *deshalb* beginnt die Folge. Den Grund nach der Folge sagt man mit *denn*."
   - wrong: Peter muss lernen, denn kommt er nicht mit.
     right: Peter muss lernen, deshalb kommt er nicht mit.
     why:
-      en: "Not coming along is the result of having to study, so *deshalb*, with the verb right after it. *Denn* would give a reason, with the subject first."
-      fa: "نیامدن نتیجهٔ درس خواندن است، پس *deshalb* می‌آید و فعل درست پس از آن. *denn* دلیل را می‌آورد و پس از آن نخست فاعل می‌آید."
+      en: "Not coming along is the result of having to study, so *deshalb*, with the verb right after it. *Denn* would give a reason, and the subject would come first after it."
+      fa: "نیامدن پیتر نتیجهٔ درس خواندن است، پس *deshalb* می‌آید و فعل بلافاصله بعد از آن. *denn* دلیل را می‌آورد و بعد از آن اول فاعل می‌آید."
       de: "Er kommt nicht mit, weil er lernen muss: Das ist die Folge, also *deshalb*, direkt danach das Verb. *Denn* sagt einen Grund, danach kommt zuerst das Subjekt."
 
 questions:
@@ -189,8 +207,8 @@ questions:
     options: [gehe ich, ich gehe, gehen ich]
     answer: gehe ich
     explanation:
-      en: "*Deshalb* is position 1, so the verb *gehe* comes next and *ich* after it."
-      fa: "*deshalb* جایگاه اول است، پس فعل *gehe* پس از آن می‌آید و *ich* پس از فعل."
+      en: "*Deshalb* takes position 1, so the verb *gehe* comes right after it and *ich* after the verb."
+      fa: "*deshalb* جای اول را می‌گیرد، پس فعل *gehe* بلافاصله بعد از آن می‌آید و *ich* بعد از فعل."
       de: "*Deshalb* ist Position 1. Dann kommt das Verb *gehe* und danach *ich*."
   - id: gap-2
     type: gap-fill
@@ -198,8 +216,8 @@ questions:
     options: [deshalb, denn, sonst]
     answer: deshalb
     explanation:
-      en: "Going to bed early is the result of being tired, and the verb follows the gap: *deshalb*."
-      fa: "زود خوابیدن نتیجهٔ خستگی است و فعل درست پس از جای خالی آمده است: *deshalb*."
+      en: "Going to bed early is the result of being tired, and the verb comes right after the gap: *deshalb*."
+      fa: "زود خوابیدن نتیجهٔ خستگی است و فعل بلافاصله بعد از جای خالی آمده است: *deshalb*."
       de: "Früh ins Bett gehen ist die Folge von müde sein, und das Verb steht direkt danach: *deshalb*."
   - id: gap-3
     type: gap-fill
@@ -207,8 +225,8 @@ questions:
     options: [denn, deshalb, sonst]
     answer: denn
     explanation:
-      en: "Being tired is the reason, given after the result, and the subject *ich* comes before the verb: *denn*."
-      fa: "خستگی دلیل است که پس از نتیجه آمده و فاعل *ich* پیش از فعل است: *denn*."
+      en: "Being tired is the reason, and it comes after the result. The subject *ich* also stands before the verb: *denn*."
+      fa: "خستگی دلیل است و بعد از نتیجه آمده است. فاعل، یعنی *ich*، هم قبل از فعل است: *denn*."
       de: "Müde sein ist der Grund. Er kommt nach der Folge, und *ich* steht vor dem Verb: *denn*."
   - id: gap-4
     type: gap-fill
@@ -217,7 +235,7 @@ questions:
     answer: sonst
     explanation:
       en: "Getting ill is what happens if you don't put a jacket on: *sonst*."
-      fa: "بیمار شدن چیزی است که اگر کاپشن نپوشی پیش می‌آید: *sonst*."
+      fa: "مریض شدن چیزی است که بدون کاپشن پیش می‌آید: *sonst*."
       de: "Krank werden passiert, wenn du keine Jacke anziehst: *sonst*."
   - id: gap-5
     type: gap-fill
@@ -225,8 +243,8 @@ questions:
     options: [kommen wir, wir kommen, kommt wir]
     answer: kommen wir
     explanation:
-      en: "*Sonst* is position 1: the verb *kommen* comes next, then *wir*."
-      fa: "*sonst* جایگاه اول است: نخست فعل *kommen* و سپس *wir*."
+      en: "*Sonst* takes position 1: the verb *kommen* comes next, then *wir*."
+      fa: "*sonst* جای اول را می‌گیرد: اول فعل *kommen* می‌آید، بعد *wir*."
       de: "*Sonst* ist Position 1: zuerst das Verb *kommen*, dann *wir*."
   - id: choice-1
     type: multiple-choice
@@ -238,7 +256,7 @@ questions:
     answer: Der Laden ist zu, deshalb kaufe ich das Brot morgen.
     explanation:
       en: "Buying the bread tomorrow is the result of the shop being shut: *deshalb*, with the verb *kaufe* right after it."
-      fa: "خریدن نان در روز بعد نتیجهٔ بسته بودن مغازه است: *deshalb* و فعل *kaufe* درست پس از آن."
+      fa: "فردا نان خریدن نتیجهٔ بسته بودن مغازه است: *deshalb*، و فعل *kaufe* بلافاصله بعد از آن."
       de: "Morgen Brot kaufen ist die Folge: *deshalb*, direkt danach das Verb *kaufe*."
   - id: choice-2
     type: multiple-choice
@@ -247,7 +265,7 @@ questions:
     answer: sonst
     explanation:
       en: "Getting wet is what happens if you don't take an umbrella: *sonst*."
-      fa: "خیس شدن چیزی است که اگر چتر نبری پیش می‌آید: *sonst*."
+      fa: "خیس شدن چیزی است که بدون چتر پیش می‌آید: *sonst*."
       de: "Nass werden passiert, wenn du keinen Schirm mitnimmst: *sonst*."
   - id: choice-3
     type: multiple-choice
@@ -255,40 +273,40 @@ questions:
     options: [deshalb, sonst, denn]
     answer: deshalb
     explanation:
-      en: "Not being able to call is the result of the flat phone, and the verb follows the gap: *deshalb*."
-      fa: "نتوانستن از زنگ زدن نتیجهٔ خالی بودن باتری گوشی است و فعل درست پس از جای خالی آمده است: *deshalb*."
+      en: "Not being able to call is the result of the flat phone, and the verb comes right after the gap: *deshalb*."
+      fa: "شارژ گوشی تمام شده است، پس نمی‌شود زنگ زد. این نتیجه است و فعل بلافاصله بعد از جای خالی آمده است: *deshalb*."
       de: "Nicht anrufen können ist die Folge vom leeren Handy, und das Verb steht direkt danach: *deshalb*."
   - id: true-1
     type: true-false
     prompt: Es regnet, deshalb bleiben wir zu Hause.
     answer: true
     explanation:
-      en: "*Deshalb* in position 1, the verb *bleiben* next, then *wir*. The sentence is correct."
-      fa: "*deshalb* در جایگاه اول، فعل *bleiben* پس از آن و سپس *wir*. جمله درست است."
+      en: "*Deshalb* in position 1, the verb *bleiben* in [[position-2]], then *wir*. The sentence is correct."
+      fa: "*deshalb* اول جمله است، فعل *bleiben* در [[position-2]] و بعد *wir*. جمله درست است."
       de: "*Deshalb* auf Position 1, dann das Verb *bleiben*, dann *wir*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Ich habe keine Zeit, deshalb ich komme nicht.
     answer: false
     explanation:
-      en: "*Deshalb* is position 1, so the verb comes before the subject: *deshalb komme ich nicht*."
-      fa: "*deshalb* جایگاه اول است، پس فعل پیش از فاعل می‌آید: *deshalb komme ich nicht*."
+      en: "*Deshalb* takes position 1, so the verb comes before the subject: *deshalb komme ich nicht*."
+      fa: "*deshalb* جای اول را می‌گیرد، پس فعل قبل از فاعل می‌آید: *deshalb komme ich nicht*."
       de: "*Deshalb* ist Position 1. Das Verb steht vor dem Subjekt: *deshalb komme ich nicht*."
   - id: true-3
     type: true-false
     prompt: Mach das Fenster zu, sonst wird es kalt.
     answer: true
     explanation:
-      en: "*Sonst* in position 1, the verb *wird* next, then *es*. The sentence is correct."
-      fa: "*sonst* در جایگاه اول، فعل *wird* پس از آن و سپس *es*. جمله درست است."
+      en: "*Sonst* in position 1, the verb *wird* in [[position-2]], then *es*. The sentence is correct."
+      fa: "*sonst* اول جمله است، فعل *wird* در [[position-2]] و بعد *es*. جمله درست است."
       de: "*Sonst* auf Position 1, dann das Verb *wird*, dann *es*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Beeil dich, sonst du verpasst den Bus.
     answer: false
     explanation:
-      en: "*Sonst* is position 1, so the verb comes next: *sonst verpasst du den Bus*."
-      fa: "*sonst* جایگاه اول است، پس فعل پس از آن می‌آید: *sonst verpasst du den Bus*."
+      en: "*Sonst* takes position 1, so the verb comes right after it: *sonst verpasst du den Bus*."
+      fa: "*sonst* جای اول را می‌گیرد، پس فعل بلافاصله بعد از آن می‌آید: *sonst verpasst du den Bus*."
       de: "*Sonst* ist Position 1, dann kommt das Verb: *sonst verpasst du den Bus*."
   - id: true-5
     type: true-false
@@ -296,31 +314,31 @@ questions:
     answer: true
     explanation:
       en: "*Deshalb* can also stand after the verb, in the middle of the sentence. The sentence is correct."
-      fa: "*deshalb* می‌تواند پس از فعل، در میانهٔ جمله هم بیاید. جمله درست است."
+      fa: "*deshalb* می‌تواند بعد از فعل، وسط جمله هم بیاید. جمله درست است."
       de: "*Deshalb* kann auch nach dem Verb in der Mitte stehen. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich habe kein Geld mehr, deshalb ___ (kaufen) ich nichts.
     answers: [kaufe]
     explanation:
-      en: "After *deshalb* the verb comes in position 2, with the ending for *ich*: *kaufe*."
-      fa: "پس از *deshalb*، فعل با شناسهٔ *ich* در جایگاه دوم می‌آید: *kaufe*."
+      en: "After *deshalb* the verb comes in [[position-2]]. With *ich* its [[endung]] is *-e*: *kaufe*."
+      fa: "بعد از *deshalb* فعل در [[position-2]] می‌آید. با *ich*، [[endung]] فعل *-e* است: *kaufe*."
       de: "Nach *deshalb* steht das Verb auf Position 2, mit der Endung für *ich*: *kaufe*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Iss etwas, sonst ___ (haben) du später Hunger.
     answers: [hast]
     explanation:
-      en: "After *sonst* the verb comes next, with the form for *du*: *hast*."
-      fa: "پس از *sonst*، فعل با صرف *du* می‌آید: *hast*."
+      en: "After *sonst* the verb comes next. With *du*, *haben* becomes *hast*."
+      fa: "بعد از *sonst* فعل می‌آید. *haben* با *du* می‌شود *hast*."
       de: "Nach *sonst* kommt das Verb, in der Form für *du*: *hast*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Anna ist krank, deshalb ___ (kommen) sie heute nicht.
     answers: [kommt]
     explanation:
-      en: "The subject *sie* (Anna) comes after the verb, which takes *-t*: *kommt*."
-      fa: "فاعل *sie* (آنا) پس از فعل آمده است و فعل شناسهٔ *-t* می‌گیرد: *kommt*."
+      en: "The subject *sie* (Anna) comes after the verb. With *sie* the verb adds *-t*: *kommt*."
+      fa: "فاعل، یعنی *sie* (آنا)، بعد از فعل آمده است. با *sie* فعل *-t* می‌گیرد: *kommt*."
       de: "Das Subjekt *sie* (Anna) steht nach dem Verb: *kommt*."
   - id: typed-gap-4
     type: typed-gap-fill
@@ -328,15 +346,15 @@ questions:
     answers: [sonst]
     explanation:
       en: "Forgetting the words is what happens if you don't learn them: *sonst*."
-      fa: "فراموش کردن واژه‌ها چیزی است که اگر آن‌ها را یاد نگیری پیش می‌آید: *sonst*."
+      fa: "فراموش کردن کلمه‌ها چیزی است که بدون تمرین هر روزه پیش می‌آید: *sonst*."
       de: "Die Wörter vergessen passiert, wenn du sie nicht lernst: *sonst*."
   - id: error-1
     type: find-error
     prompt: Ich bin müde, denn gehe ich ins Bett.
     answer: denn
     explanation:
-      en: "Going to bed is the result of being tired, and the verb comes right after the connecting word: *deshalb gehe ich ins Bett*."
-      fa: "به رختخواب رفتن نتیجهٔ خستگی است و فعل درست پس از واژهٔ پیونددهنده آمده است: *deshalb gehe ich ins Bett*."
+      en: "Going to bed is the result of being tired, and the verb comes right after *denn*. So the word must be *deshalb*:*deshalb gehe ich ins Bett*."
+      fa: "خوابیدن نتیجهٔ خستگی است و فعل بلافاصله بعد از *denn* آمده است. پس به‌جای *denn* باید *deshalb* بیاید: *deshalb gehe ich ins Bett*."
       de: "Ins Bett gehen ist die Folge von müde sein, und das Verb steht direkt danach: *deshalb gehe ich ins Bett*."
   - id: error-2
     type: find-error
@@ -344,7 +362,7 @@ questions:
     answer: deshalb
     explanation:
       en: "The bus leaving without us is what happens if we are not quick: *sonst fährt der Bus ohne uns*."
-      fa: "رفتن اتوبوس بدون ما چیزی است که اگر عجله نکنیم پیش می‌آید: *sonst fährt der Bus ohne uns*."
+      fa: "رفتن اتوبوس بدون ما چیزی است که اگر عجله نکنیم پیش می‌آید. پس باید *sonst* بیاید: *sonst fährt der Bus ohne uns*."
       de: "Der Bus fährt ohne uns, wenn wir nicht schnell sind: *sonst fährt der Bus ohne uns*."
   - id: order-1
     type: word-order
@@ -352,8 +370,8 @@ questions:
       - [deshalb, kommt, er, nicht mit]
       - [er, kommt, deshalb, nicht mit]
     explanation:
-      en: "The verb stays in position 2. If *deshalb* comes first, the subject goes after the verb."
-      fa: "فعل در جایگاه دوم می‌ماند. اگر *deshalb* در آغاز بیاید، فاعل پس از فعل می‌رود."
+      en: "The verb stays in [[position-2]]. If *deshalb* comes first, the [[subjekt]] goes after the verb."
+      fa: "فعل در [[position-2]] می‌ماند. اگر *deshalb* اول جمله بیاید، [[subjekt]] بعد از فعل می‌رود."
       de: "Das Verb bleibt auf Position 2. Steht *deshalb* am Anfang, kommt das Subjekt nach dem Verb."
   - id: order-2
     type: word-order
@@ -362,8 +380,8 @@ questions:
       - [wir, verpassen, sonst, den Zug]
       - [den Zug, verpassen, wir, sonst]
     explanation:
-      en: "The verb stays in position 2. If *sonst* comes first, the subject goes after the verb."
-      fa: "فعل در جایگاه دوم می‌ماند. اگر *sonst* در آغاز بیاید، فاعل پس از فعل می‌رود."
+      en: "The verb stays in [[position-2]]. If *sonst* comes first, the [[subjekt]] goes after the verb."
+      fa: "فعل در [[position-2]] می‌ماند. اگر *sonst* اول جمله بیاید، [[subjekt]] بعد از فعل می‌رود."
       de: "Das Verb bleibt auf Position 2. Steht *sonst* am Anfang, kommt das Subjekt nach dem Verb."
   - id: match-1
     type: matching
@@ -373,7 +391,7 @@ questions:
       - ["Nimm eine Jacke mit, …", sonst wird dir kalt.]
     explanation:
       en: "Hunger is the reason for cooking (*deshalb*), stamps are the reason for the post office (*denn*), and the cold is what happens without a jacket (*sonst*)."
-      fa: "گرسنگی دلیل آشپزی است (*deshalb*)، تمبر دلیل رفتن به ادارهٔ پست است (*denn*) و سرما چیزی است که بی‌کاپشن پیش می‌آید (*sonst*)."
+      fa: "گرسنگی دلیل آشپزی است (*deshalb*)، تمبر دلیل رفتن به ادارهٔ پست است (*denn*)، و سرما چیزی است که بدون کاپشن پیش می‌آید (*sonst*)."
       de: "Hunger ist der Grund fürs Kochen (*deshalb*), die Briefmarken sind der Grund für die Post (*denn*), und ohne Jacke wird dir kalt (*sonst*)."
 
 review:

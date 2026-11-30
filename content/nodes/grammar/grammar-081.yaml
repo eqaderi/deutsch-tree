@@ -8,33 +8,33 @@ status: published
 recogniseOnly: false
 prerequisites: [grammar-001]
 title:
-  en: "*Personalpronomen*, *Nominativ*"
-  fa: "ضمیرهای شخصی در حالت *Nominativ*"
+  en: "Personal pronouns, *Nominativ*"
+  fa: "*Personalpronomen* (ضمیر شخصی) در *Nominativ*"
   de: "Personalpronomen im Nominativ"
 
 explanations:
   en:
-    rule: >
-      A personal pronoun stands for a person or a thing and is the subject of
-      the sentence: *ich*, *du*, *er*, *sie*, *es*, *wir*, *ihr*, *sie* and
-      *Sie*. Say *du* (and *ihr* to several people) to family, friends and
-      children, and *Sie* to adults you do not know well; *Sie* always has a
-      capital letter. For a thing the pronoun follows the article of the noun:
-      *der* becomes *er*, *die* becomes *sie*, *das* becomes *es*, and plural
-      *die* becomes *sie*. So *sie* can mean "she", "it" or "they", and *Sie*
-      means polite "you": the ending of the verb and the context tell you which.
+    rule: |
+      Like English "I", "you" and "she", a [[personalpronomen]] stands for a person or a thing. In this topic it is the [[subjekt]] of the sentence, so it is in the [[nominativ]]: *Wir lernen Deutsch.* German has nine: *ich*, *du*, *er*, *sie*, *es*, *wir*, *ihr*, *sie* and *Sie*.
+    points:
+      - |
+        English has one "you"; German has three. Say *du* to family, friends and children, *ihr* to several of them, and *Sie* to adults you do not know well. *Sie* is the same for one person or several, and always has a capital letter.
+      - |
+        For a thing, the pronoun follows the [[artikel]] of the noun: *der* becomes *er*, *die* becomes *sie*, *das* becomes *es*. A table is *der Tisch*, so it is *er*: *Der Tisch ist neu. Er ist schön.* English says "it" for every thing; German does not.
+      - |
+        In the [[plural]] the pronoun is always *sie*, for people and things alike. So *sie* can mean "she", "it" or "they", and the verb shows which: *sie wohnt* (she lives), *sie wohnen* (they live).
   fa:
-    rule: >
-      ضمیر شخصی جای اسمِ یک شخص یا یک چیز می‌نشیند و فاعل جمله است: *ich*،
-      *du*، *er*، *sie*، *es*، *wir*، *ihr*، *sie* و *Sie*. با خانواده، دوستان
-      و کودکان *du* به کار می‌رود (و برای چند نفر *ihr*)، و با بزرگسالی که او
-      را خوب نمی‌شناسید *Sie*؛ *Sie* رسمی همیشه با حرف بزرگ نوشته می‌شود. ضمیرِ
-      یک چیز از حرف تعریف اسم پیروی می‌کند: به جای *der* می‌آید *er*، به جای
-      *die* می‌آید *sie*، به جای *das* می‌آید *es* و به جای *die* جمع می‌آید
-      *sie*. در فارسی برای همهٔ این‌ها «آن» یا «آن‌ها» می‌گوییم، ولی در آلمانی
-      جنس اسم تعیین‌کننده است. از این رو *sie* می‌تواند «او» (زن)، «آن» یا
-      «آن‌ها» باشد و *Sie* همان «شما»ی رسمی است؛ شناسهٔ فعل و بافت جمله معنا را
-      روشن می‌کنند.
+    rule: |
+      [[personalpronomen]] مثل «من»، «تو» و «او» در فارسی، جای اسم یک آدم یا یک چیز را می‌گیرد. در این موضوع این کلمه [[subjekt]] جمله است، پس در [[nominativ]] می‌آید: *Wir lernen Deutsch.* (ما آلمانی یاد می‌گیریم). زبان آلمانی نُه کلمه از این نوع دارد: *ich*، *du*، *er*، *sie*، *es*، *wir*، *ihr*، *sie* و *Sie*.
+    points:
+      - |
+        با خانواده، دوستان و بچه‌ها *du* می‌گویید، مثل «تو» در فارسی. با بزرگسالی که او را خوب نمی‌شناسید *Sie* رسمی می‌گویید، مثل «شما». *Sie* رسمی همیشه با حرف بزرگ نوشته می‌شود.
+      - |
+        در فارسی «شما» هم برای چند نفر است و هم رسمی. در زبان آلمانی این دو جدا هستند: به چند دوست *ihr* می‌گویید، ولی *Sie* رسمی برای یک نفر و چند نفر یکی است.
+      - |
+        برای یک چیز، [[personalpronomen]] به [[artikel]] اسم بستگی دارد: *der* می‌شود *er*، *die* می‌شود *sie* و *das* می‌شود *es*. پس برای *der Tisch* (میز) *er* می‌گویید: *Der Tisch ist neu. Er ist schön.* (میز نو است؛ قشنگ است). در فارسی برای هر چیزی «آن» می‌گوییم، ولی در زبان آلمانی نه.
+      - |
+        در [[plural]] همیشه *sie* می‌آید، چه برای آدم چه برای چیز. پس *sie* ممکن است «او» (زن)، «آن» یا «آن‌ها» باشد. فعل نشان می‌دهد کدام است: *sie wohnt* (او زندگی می‌کند)، *sie wohnen* (آن‌ها زندگی می‌کنند).
   de:
     rule: >
       Ein Personalpronomen steht für eine Person oder eine Sache. Es ist das
@@ -54,9 +54,9 @@ diagrams:
         *sie*, *es* and plural *sie* are spoken about. Polite *Sie* is for one
         person or for several.
       fa: >
-        شخص‌ها: *ich* و *wir* گوینده‌اند، *du* و *ihr* شنونده، و *er*، *sie*،
-        *es* و *sie* جمع کسی یا چیزی که درباره‌اش حرف می‌زنیم. *Sie* رسمی هم
-        برای یک نفر به کار می‌رود و هم برای چند نفر.
+        *ich* و *wir* برای کسی است که حرف می‌زند، *du* و *ihr* برای کسی که با
+        او حرف می‌زنیم، و *er*، *sie*، *es* و *sie* (جمع) برای کسی یا چیزی که
+        درباره‌اش حرف می‌زنیم. *Sie* رسمی برای یک نفر و چند نفر یکی است.
       de: >
         Die Personen: *ich* und *wir* sprechen, mit *du* und *ihr* spricht man,
         über *er*, *sie*, *es* und *sie* (Plural) spricht man. Das höfliche
@@ -98,10 +98,58 @@ diagrams:
         <rect class="shade" x="92" y="184" width="226" height="40"/>
         <text class="label" x="205" y="210" text-anchor="middle">Sie</text>
       </svg>
+  # The pronoun in the second sentence points back to the noun in the first,
+  # and follows its article. German only, so no labels.
+  - caption:
+      en: >
+        *Der Tisch ist neu. Er ist schön.* The personal pronoun in the second
+        sentence stands for the noun in the first, and it follows the noun's
+        article: *der* → *er*, *die* → *sie*, *das* → *es*.
+      fa: >
+        *Der Tisch ist neu. Er ist schön.* *Personalpronomen* (ضمیر شخصی) در
+        جملهٔ دوم جای اسم جملهٔ اول را می‌گیرد و به *Artikel* (حرف تعریف) آن
+        اسم بستگی دارد: *der* → *er*، *die* → *sie*، *das* → *es*.
+      de: >
+        *Der Tisch ist neu. Er ist schön.* Das Pronomen im zweiten Satz steht
+        für das Nomen im ersten Satz. Es kommt vom Artikel: *der* → *er*, *die*
+        → *sie*, *das* → *es*.
+    svg: |
+      <svg viewBox="0 0 320 304">
+        <!-- Der Tisch ist neu. Er ist schön. -->
+        <rect class="shade" x="40" y="8" width="112" height="36"/>
+        <text class="label" x="96" y="32" text-anchor="middle">Der Tisch</text>
+        <text class="label" x="160" y="32">ist neu.</text>
+        <rect class="shade" x="40" y="60" width="48" height="36"/>
+        <text class="label" x="64" y="84" text-anchor="middle">Er</text>
+        <text class="label" x="96" y="84">ist schön.</text>
+        <polyline class="line" points="36,78 18,78 18,26 34,26"/>
+        <polyline class="line" points="28,20 36,26 28,32"/>
+        <text class="note" x="270" y="60" text-anchor="middle">der → er</text>
+        <!-- Die Lampe ist alt. Sie ist schön. -->
+        <rect class="shade" x="40" y="108" width="112" height="36"/>
+        <text class="label" x="96" y="132" text-anchor="middle">Die Lampe</text>
+        <text class="label" x="160" y="132">ist alt.</text>
+        <rect class="shade" x="40" y="160" width="48" height="36"/>
+        <text class="label" x="64" y="184" text-anchor="middle">Sie</text>
+        <text class="label" x="96" y="184">ist schön.</text>
+        <polyline class="line" points="36,178 18,178 18,126 34,126"/>
+        <polyline class="line" points="28,120 36,126 28,132"/>
+        <text class="note" x="270" y="160" text-anchor="middle">die → sie</text>
+        <!-- Das Handy ist neu. Es ist teuer. -->
+        <rect class="shade" x="40" y="208" width="112" height="36"/>
+        <text class="label" x="96" y="232" text-anchor="middle">Das Handy</text>
+        <text class="label" x="160" y="232">ist neu.</text>
+        <rect class="shade" x="40" y="260" width="48" height="36"/>
+        <text class="label" x="64" y="284" text-anchor="middle">Es</text>
+        <text class="label" x="96" y="284">ist teuer.</text>
+        <polyline class="line" points="36,278 18,278 18,226 34,226"/>
+        <polyline class="line" points="28,220 36,226 28,232"/>
+        <text class="note" x="270" y="260" text-anchor="middle">das → es</text>
+      </svg>
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
     - { en: Pronoun, fa: ضمیر, de: Pronomen }
     - { en: "With *ein*", fa: "با *ein*", de: "Mit *ein*" }
     - { en: Example, fa: مثال, de: Beispiel }
@@ -141,25 +189,25 @@ mistakes:
   - wrong: Der Tisch ist neu. Es ist schön.
     right: Der Tisch ist neu. Er ist schön.
     why:
-      en: '*Tisch* is a *der* noun, so the pronoun is *er*, also for a thing. Do not copy the English "it".'
-      fa: "*Tisch* اسم مذکر (*der*) است، پس ضمیرش *er* است، حتی برای یک چیز. «آن» فارسی را به *es* برنگردانید."
+      en: '*Tisch* goes with *der*, so its pronoun is *er*, also for a thing. Do not copy the English "it".'
+      fa: "*Tisch* با *der* می‌آید، پس [[personalpronomen]] آن *er* است، حتی برای یک چیز. هر «آن» در فارسی *es* نمی‌شود."
       de: "*Tisch* hat den Artikel *der*. Das Pronomen ist *er*, auch bei einer Sache."
   - wrong: Die Kinder sind im Garten. Sie spielt.
     right: Die Kinder sind im Garten. Sie spielen.
     why:
-      en: '*Die Kinder* are plural, so *sie* means "they" and the verb ends in *-en*. *Sie spielt* means "she plays".'
-      fa: "*die Kinder* جمع است، پس *sie* یعنی «آن‌ها» و شناسهٔ فعل *-en* است. *sie spielt* یعنی «او (زن) بازی می‌کند»."
+      en: '*Die Kinder* is [[plural]], so *sie* means "they" and the verb ends in *-en*. *Sie spielt* means "she plays".'
+      fa: "*die Kinder* (بچه‌ها) [[plural]] است، پس *sie* یعنی «آن‌ها» و فعل *-en* می‌گیرد. *sie spielt* یعنی «او (زن) بازی می‌کند»."
       de: "*Die Kinder* ist Plural. Dann ist *sie* Plural, und das Verb hat *-en*. *Sie spielt* ist eine Frau."
   - wrong: Frau Weber, kommst du morgen?
     right: Frau Weber, kommen Sie morgen?
     why:
-      en: "You call Ms Weber by her surname, so you say *Sie*, and the verb takes *-en*."
-      fa: "خانم وبر را با نام خانوادگی صدا می‌زنید، پس *Sie* رسمی به کار می‌رود و شناسهٔ فعل *-en* است."
+      en: "You call Ms Weber by her surname, so you say *Sie*, and the verb ends in *-en*."
+      fa: "خانم وبر را با نام خانوادگی صدا می‌زنید، پس *Sie* رسمی می‌گویید و فعل *-en* می‌گیرد. در فارسی هم به او «شما» می‌گویید."
       de: "Man sagt *Frau Weber*. Dann sagt man *Sie*, und das Verb hat *-en*."
   - wrong: Wo wohnen sie, Herr Braun?
     right: Wo wohnen Sie, Herr Braun?
     why:
-      en: 'Polite *Sie* always has a capital letter. Small *sie* means "they".'
+      en: 'Polite *Sie* always has a capital letter. *sie* with a small letter means "they".'
       fa: "*Sie* رسمی همیشه با حرف بزرگ نوشته می‌شود. *sie* با حرف کوچک یعنی «آن‌ها»."
       de: "Das höfliche *Sie* schreibt man immer groß. Klein geschrieben ist *sie* eine Frau oder mehrere Personen."
 
@@ -171,7 +219,7 @@ questions:
     answer: Er
     explanation:
       en: "*Der Tisch* becomes *er*, also for a thing."
-      fa: "به جای *der Tisch* ضمیر *er* می‌آید، حتی برای یک چیز."
+      fa: "*der Tisch* می‌شود *er*، حتی برای یک چیز."
       de: "*Der Tisch* wird zu *er*, auch bei einer Sache."
   - id: gap-2
     type: gap-fill
@@ -179,8 +227,8 @@ questions:
     options: [Er, Sie, Es]
     answer: Sie
     explanation:
-      en: "*Die Lampe* becomes *sie*."
-      fa: "به جای *die Lampe* ضمیر *sie* می‌آید."
+      en: "*Die Lampe* goes with *die*, so it becomes *sie*."
+      fa: "*die Lampe* با *die* می‌آید، پس می‌شود *sie*."
       de: "*Die Lampe* wird zu *sie*."
   - id: gap-3
     type: gap-fill
@@ -188,8 +236,8 @@ questions:
     options: [Er, Sie, Es]
     answer: Es
     explanation:
-      en: "*Das Auto* becomes *es*."
-      fa: "به جای *das Auto* ضمیر *es* می‌آید."
+      en: "*Das Auto* goes with *das*, so it becomes *es*."
+      fa: "*das Auto* با *das* می‌آید، پس می‌شود *es*."
       de: "*Das Auto* wird zu *es*."
   - id: gap-4
     type: gap-fill
@@ -197,8 +245,8 @@ questions:
     options: [Sie, Er, Es]
     answer: Sie
     explanation:
-      en: "*Die Bücher* is plural, and plural *die* becomes *sie*, with the verb *sind*."
-      fa: "*die Bücher* جمع است و به جای *die* جمع ضمیر *sie* می‌آید، با فعل *sind*."
+      en: "*Die Bücher* is [[plural]], and in the plural the pronoun is *sie*, with the verb *sind*."
+      fa: "*die Bücher* (کتاب‌ها) [[plural]] است و در [[plural]] *sie* می‌آید، با فعل *sind*."
       de: "*Die Bücher* ist Plural. *Die* im Plural wird zu *sie*, das Verb ist *sind*."
   - id: gap-5
     type: gap-fill
@@ -206,8 +254,8 @@ questions:
     options: [du, Sie, er]
     answer: du
     explanation:
-      en: "You speak to Paul by his first name, and *bist* goes only with *du*."
-      fa: "پاول را با نام کوچک صدا می‌زنید و *bist* فقط با *du* می‌آید."
+      en: "You speak to Paul by his first name, so you say *du*. *Bist* goes only with *du*."
+      fa: "پاول را با اسم کوچک صدا می‌زنید، پس *du* می‌گویید. *bist* فقط با *du* می‌آید."
       de: "Man spricht mit Paul und sagt seinen Vornamen. *Bist* passt nur zu *du*."
   - id: gap-6
     type: gap-fill
@@ -215,8 +263,8 @@ questions:
     options: [Sie, du, ihr]
     answer: Sie
     explanation:
-      en: "Mr Müller is addressed by his surname, so the polite *Sie*, with *kommen*."
-      fa: "آقای مولر با نام خانوادگی خطاب می‌شود، پس *Sie* رسمی می‌آید، با فعل *kommen*."
+      en: "You call Mr Müller by his surname, so you say polite *Sie*, with *kommen*."
+      fa: "آقای مولر را با نام خانوادگی صدا می‌زنید، پس *Sie* رسمی می‌گویید، با فعل *kommen*."
       de: "Man sagt *Herr Müller*. Dann sagt man *Sie*: *kommen Sie*."
   - id: gap-7
     type: gap-fill
@@ -224,8 +272,8 @@ questions:
     options: [ihr, du, Sie]
     answer: ihr
     explanation:
-      en: "You speak to two friends, so *ihr*, and *wohnt* fits *ihr*."
-      fa: "با دو دوست حرف می‌زنید، پس *ihr* می‌آید و *wohnt* با *ihr* جور است."
+      en: "You speak to two friends, so you say *ihr*. *Wohnt* fits *ihr*."
+      fa: "با دو دوست حرف می‌زنید، پس *ihr* می‌گویید. *wohnt* با *ihr* جور است."
       de: "Man spricht mit zwei Freunden. Dann sagt man *ihr*: *wohnt ihr*."
   - id: choice-1
     type: multiple-choice
@@ -234,7 +282,7 @@ questions:
     answer: Wir
     explanation:
       en: "*Anna und ich* is *wir*, and *lernen* fits *wir*."
-      fa: "*Anna und ich* یعنی *wir* (ما)، و *lernen* با *wir* جور است."
+      fa: "*Anna und ich* (آنا و من) یعنی *wir* (ما)، و *lernen* با *wir* جور است."
       de: "*Anna und ich*, das ist *wir*. *Lernen* passt zu *wir*."
   - id: choice-2
     type: multiple-choice
@@ -243,7 +291,7 @@ questions:
     answer: Sie
     explanation:
       en: "Maria is a woman, so *sie*, with *wohnt*."
-      fa: "ماریا زن است، پس ضمیرش *sie* است، با فعل *wohnt*."
+      fa: "ماریا زن است، پس *sie* می‌آید، با فعل *wohnt*."
       de: "Maria ist eine Frau. Das Pronomen ist *sie*."
   - id: true-1
     type: true-false
@@ -251,15 +299,15 @@ questions:
     answer: false
     explanation:
       en: "*Die Tasche* becomes *sie*: *Sie ist hier.*"
-      fa: "به جای *die Tasche* ضمیر *sie* می‌آید: *Sie ist hier.*"
+      fa: "*die Tasche* می‌شود *sie*: *Sie ist hier.*"
       de: "*Die Tasche* wird zu *sie*: *Sie ist hier.*"
   - id: true-2
     type: true-false
     prompt: Frau Schmidt, haben Sie heute Zeit?
     answer: true
     explanation:
-      en: "Ms Schmidt is addressed with the polite *Sie*, with a capital and *haben*. The sentence is correct."
-      fa: "خانم اشمیت با *Sie* رسمی خطاب شده است، با حرف بزرگ و فعل *haben*. جمله درست است."
+      en: "The sentence speaks to Ms Schmidt with polite *Sie*, with a capital letter and *haben*. The sentence is correct."
+      fa: "این جمله به خانم اشمیت *Sie* رسمی می‌گوید، با حرف بزرگ و فعل *haben*. جمله درست است."
       de: "Bei *Frau Schmidt* sagt man *Sie*, groß geschrieben, mit *haben*. Der Satz ist richtig."
   - id: true-3
     type: true-false
@@ -267,15 +315,15 @@ questions:
     answer: false
     explanation:
       en: "*Das Fahrrad* becomes *es*: *Es ist blau.*"
-      fa: "به جای *das Fahrrad* ضمیر *es* می‌آید: *Es ist blau.*"
+      fa: "*das Fahrrad* می‌شود *es*: *Es ist blau.*"
       de: "*Das Fahrrad* wird zu *es*: *Es ist blau.*"
   - id: true-4
     type: true-false
     prompt: Die Kinder sind müde. Sie schlafen.
     answer: true
     explanation:
-      en: "*Die Kinder* is plural, so *sie* with *schlafen*. The sentence is correct."
-      fa: "*die Kinder* جمع است، پس *sie* با فعل *schlafen* می‌آید. جمله درست است."
+      en: "*Die Kinder* is [[plural]], so *sie*, with *schlafen*. The sentence is correct."
+      fa: "*die Kinder* [[plural]] است، پس *sie* با فعل *schlafen* می‌آید. جمله درست است."
       de: "*Die Kinder* ist Plural: *sie schlafen*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
@@ -283,7 +331,7 @@ questions:
     answers: [Er]
     explanation:
       en: "*Der Schlüssel* becomes *er*."
-      fa: "به جای *der Schlüssel* ضمیر *er* می‌آید."
+      fa: "*der Schlüssel* می‌شود *er*."
       de: "*Der Schlüssel* wird zu *er*."
   - id: typed-gap-2
     type: typed-gap-fill
@@ -291,15 +339,15 @@ questions:
     answers: [Es]
     explanation:
       en: "*Das Handy* becomes *es*."
-      fa: "به جای *das Handy* ضمیر *es* می‌آید."
+      fa: "*das Handy* می‌شود *es*."
       de: "*Das Handy* wird zu *es*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Maria und Tom kommen aus Wien. ___ (Personalpronomen) wohnen jetzt in Berlin.
     answers: [Sie]
     explanation:
-      en: "Two people you talk about are *sie* (plural), with *wohnen*."
-      fa: "برای دو نفری که درباره‌شان حرف می‌زنیم *sie* جمع می‌آید، با فعل *wohnen*."
+      en: "Two people you talk about are *sie* ([[plural]]), with *wohnen*."
+      fa: "برای دو نفری که درباره‌شان حرف می‌زنید *sie* می‌آید، با فعل *wohnen*."
       de: "Zwei Personen, über die man spricht: *sie* (Plural), mit *wohnen*."
   - id: error-1
     type: find-error
@@ -307,7 +355,7 @@ questions:
     answer: Er
     explanation:
       en: "*Die Suppe* becomes *sie*: *Sie ist sehr gut.*"
-      fa: "به جای *die Suppe* ضمیر *sie* می‌آید: *Sie ist sehr gut.*"
+      fa: "*die Suppe* می‌شود *sie*: *Sie ist sehr gut.*"
       de: "*Die Suppe* wird zu *sie*: *Sie ist sehr gut.*"
   - id: error-2
     type: find-error
@@ -315,7 +363,7 @@ questions:
     answer: Ihr
     explanation:
       en: "*Tim und ich* is *wir*: *Wir spielen zusammen Fußball.*"
-      fa: "*Tim und ich* یعنی *wir* (ما): *Wir spielen zusammen Fußball.*"
+      fa: "*Tim und ich* (تیم و من) یعنی *wir* (ما): *Wir spielen zusammen Fußball.*"
       de: "*Tim und ich*, das ist *wir*: *Wir spielen zusammen Fußball.*"
   - id: match-1
     type: matching
@@ -324,8 +372,8 @@ questions:
       - [die Uhr, sie]
       - [das Bett, es]
     explanation:
-      en: "The pronoun follows the article: *der* → *er*, *die* → *sie*, *das* → *es*."
-      fa: "ضمیر از حرف تعریف پیروی می‌کند: *der* → *er*، *die* → *sie*، *das* → *es*."
+      en: "The pronoun follows the [[artikel]]: *der* → *er*, *die* → *sie*, *das* → *es*."
+      fa: "[[personalpronomen]] به [[artikel]] بستگی دارد: *der* → *er*، *die* → *sie*، *das* → *es*."
       de: "Das Pronomen kommt vom Artikel: *der* → *er*, *die* → *sie*, *das* → *es*."
   - id: order-1
     type: word-order
@@ -333,8 +381,8 @@ questions:
       - [sie, wohnt, in Wien]
       - [in Wien, wohnt, sie]
     explanation:
-      en: 'The verb comes second. *Sie* with *wohnt* is "she".'
-      fa: "فعل در جایگاه دوم می‌آید. *sie* با *wohnt* یعنی «او» (زن)."
+      en: 'The verb comes in [[position-2]]. *Sie* with *wohnt* is "she".'
+      fa: "فعل در [[position-2]] می‌آید. *sie* با *wohnt* یعنی «او» (زن)."
       de: "Das Verb steht an Position 2. *Sie* mit *wohnt* ist eine Frau."
 
 review:

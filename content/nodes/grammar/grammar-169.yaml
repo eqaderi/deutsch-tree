@@ -9,32 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-160]
 title:
   en: "*während* as conjunction"
-  fa: "*während* به‌عنوان حرف ربط"
+  fa: "*während* به‌عنوان *Konjunktion*"
   de: "*während* als Konjunktion"
 
 explanations:
   en:
-    rule: >
-      *Während* starts a subordinate clause, so the conjugated verb goes to
-      the end. It has two meanings. Two things happen at the same time,
-      "while": *Ich koche, während du den Tisch deckst.* Or two things are
-      set side by side as a contrast, "whereas": *Mein Bruder ist sehr
-      ordentlich, während ich eher chaotisch bin.* Both clauses usually have
-      the same tense. The *während* clause can also come first; then the main
-      clause starts with its verb: *Während das Baby schläft, räume ich die
-      Wohnung auf.* Before a noun, *während* is a preposition (*während des
-      Essens*); that is a topic of its own.
+    rule: |
+      English "while" has the same two meanings as *während*: two things at the same time, and a contrast. *Ich koche, während du den Tisch deckst.* (I cook while you set the table.) *Mein Bruder ist sehr ordentlich, während ich eher chaotisch bin.* (My brother is very tidy, while I am rather messy.)
+    points:
+      - |
+        In the first meaning, two things happen at the same time: *Während das Baby schläft, räume ich die Wohnung auf.*
+      - |
+        In the second, two things are set side by side to show how they differ: *Während es im Norden regnet, scheint im Süden die Sonne.*
+      - |
+        *Während* starts a [[nebensatz]], so the [[konjugiertes-verb]] goes to the end of the clause. When the *während* clause comes first, it takes position 1, and the [[hauptsatz]] starts with its verb, as *räume ich* above.
+      - |
+        Before a noun, *während* is a [[praeposition]], and the noun is in the [[genitiv]]: *während des Essens*. You meet it in another topic.
   fa:
-    rule: >
-      *während* جملهٔ پیرو را آغاز می‌کند، پس فعل صرف‌شده به پایان جمله
-      می‌رود. *während* دو معنا دارد. دو کار هم‌زمان رخ می‌دهند، یعنی «در
-      همان حال که، هنگامی که»: *Ich koche, während du den Tisch deckst.* یا
-      دو چیز در برابر هم گذاشته می‌شوند، یعنی «در حالی که»: *Mein Bruder ist
-      sehr ordentlich, während ich eher chaotisch bin.* زمان فعل در هر دو
-      جمله معمولاً یکی است. جملهٔ پیرو با *während* می‌تواند اول هم بیاید؛
-      آن‌گاه جملهٔ پایه با فعلش آغاز می‌شود: *Während das Baby schläft, räume
-      ich die Wohnung auf.* *während* پیش از اسم حرف اضافه است (*während des
-      Essens*) که موضوع درسی دیگری است.
+    rule: |
+      در فارسی «در حالی که» دو معنا دارد: «در حالی که آشپزی می‌کردم، تلفن زنگ زد» و «برادرم منظم است، در حالی که من بی‌نظمم». *während* در زبان آلمانی همین دو معنا را دارد: *Ich koche, während du den Tisch deckst.* و *Mein Bruder ist sehr ordentlich, während ich eher chaotisch bin.*
+    points:
+      - |
+        در معنای اول، دو کار با هم، در یک زمان، انجام می‌شوند: *Während das Baby schläft, räume ich die Wohnung auf.* (وقتی بچه خواب است، خانه را مرتب می‌کنم)
+      - |
+        در معنای دوم، دو چیز را کنار هم می‌گذارید تا فرقشان را نشان دهید: *Während es im Norden regnet, scheint im Süden die Sonne.* (در شمال باران می‌بارد، در حالی که در جنوب آفتاب است)
+      - |
+        *während* یک [[nebensatz]] را شروع می‌کند، پس [[konjugiertes-verb]] به آخر آن می‌رود. اگر جملهٔ *während* اول بیاید، جای اول را می‌گیرد و [[hauptsatz]] با فعلش شروع می‌شود، مثل *räume ich* در مثال بالا.
+      - |
+        پیش از اسم، *während* یک [[praeposition]] است و اسم بعد از آن در [[genitiv]] می‌آید: *während des Essens*. این را در موضوع دیگری یاد می‌گیرید.
   de:
     rule: >
       Mit *während* beginnt ein Nebensatz. Das konjugierte Verb steht am
@@ -47,10 +49,32 @@ explanations:
       Vor einem Nomen ist *während* eine Präposition (*während des Essens*).
       Das ist ein anderes Thema.
 
+patterns:
+  - slots:
+      - de: während
+        role: other
+      - de: du
+        role: subject
+      - de: den Tisch
+        role: object
+      - de: deckst
+        role: verb-end
+  - slots:
+      - de: Während das Baby schläft,
+        role: other
+      - de: räume
+        role: verb
+      - de: ich
+        role: subject
+      - de: die Wohnung
+        role: object
+      - de: auf
+        role: verb-end
+
 table:
   columns:
     - { en: "At the same time: *während*", fa: "هم‌زمان: *während*", de: "Zur gleichen Zeit: *während*" }
-    - { en: "Contrast: *während*", fa: "در برابر هم: *während*", de: "Gegensatz: *während*" }
+    - { en: "Contrast: *während*", fa: "فرق: *während*", de: "Gegensatz: *während*" }
   rows:
     - ["Ich koche, während du den Tisch deckst.", "Ich trinke viel Kaffee, während mein Mann nur Tee trinkt."]
     - ["Während das Baby schläft, lese ich.", "Während Berlin sehr groß ist, ist Weimar eher klein."]
@@ -63,8 +87,8 @@ diagrams:
         *Ich koche, während du den Tisch deckst.* The two actions take the
         same stretch of time.
       fa: >
-        در جملهٔ *Ich koche, während du den Tisch deckst.* دو کار در یک بازهٔ زمانی
-        رخ می‌دهند.
+        در جملهٔ *Ich koche, während du den Tisch deckst.* دو کار با هم، در یک
+        زمان، انجام می‌شوند.
       de: >
         *Ich koche, während du den Tisch deckst.* Beide Handlungen dauern
         gleich lang, zur gleichen Zeit.
@@ -114,26 +138,26 @@ mistakes:
   - wrong: Während ich koche, du deckst den Tisch.
     right: Während ich koche, deckst du den Tisch.
     why:
-      en: "The *während* clause is position 1, so the main clause starts with its verb: *deckst du*."
-      fa: "جملهٔ پیرو با *während* جایگاه اول است، پس جملهٔ پایه با فعلش آغاز می‌شود: *deckst du*."
+      en: "The *während* clause takes position 1, so the [[hauptsatz]] starts with its verb: *deckst du*."
+      fa: "جملهٔ *während* جای اول را گرفته است، پس [[hauptsatz]] با فعلش شروع می‌شود: *deckst du*."
       de: "Der *während*-Satz ist Position 1. Danach kommt sofort das Verb: *deckst du*."
   - wrong: Ich höre Musik, während ich mache Hausaufgaben.
     right: Ich höre Musik, während ich Hausaufgaben mache.
     why:
-      en: "In the *während* clause the conjugated verb *mache* goes to the end."
-      fa: "در جملهٔ پیرو با *während* فعل صرف‌شدهٔ *mache* به پایان جمله می‌رود."
+      en: "The *während* clause is a [[nebensatz]], so its verb *mache* goes to the end."
+      fa: "جملهٔ *während* یک [[nebensatz]] است، پس فعل *mache* به آخر آن می‌رود."
       de: "Im *während*-Satz steht das konjugierte Verb *mache* am Ende."
   - wrong: Während ich räume die Küche auf, saugst du Staub.
     right: Während ich die Küche aufräume, saugst du Staub.
     why:
-      en: "In the *während* clause a separable verb is one word at the end: *aufräume*."
-      fa: "در جملهٔ پیرو با *während* فعل جداشدنی یک‌جا در پایان جمله می‌آید: *aufräume*."
+      en: "In the *während* clause a [[trennbares-verb]] stays one word, at the end: *aufräume*."
+      fa: "در جملهٔ *während*، [[trennbares-verb]] یک‌جا آخر جمله می‌آید: *aufräume*."
       de: "Im *während*-Satz steht ein trennbares Verb zusammen am Ende: *aufräume*."
   - wrong: Er hört Musik, wann er arbeitet.
     right: Er hört Musik, während er arbeitet.
     why:
-      en: "*Wann* only asks for a time. For two things at the same time it is *während*."
-      fa: "*wann* فقط زمان را می‌پرسد. برای دو کار هم‌زمان *während* می‌آید."
+      en: "*Wann* is a [[fragewort]] and only asks for a time. For two things at the same time, use *während*."
+      fa: "*wann* یک [[fragewort]] است و فقط زمان را می‌پرسد. برای دو کار هم‌زمان *während* می‌آید."
       de: "*Wann* fragt nur nach der Zeit. Für zwei Dinge zur gleichen Zeit sagt man *während*."
 
 questions:
@@ -144,7 +168,7 @@ questions:
     answer: während
     explanation:
       en: "Two things at the same time, now: *während*. *Als* is only for the past, and *wann* asks a question."
-      fa: "دو کار هم‌زمان، در زمان حال: *während*. *als* فقط برای گذشته است و *wann* پرسش است."
+      fa: "دو کار هم‌زمان، در زمان حال: *während*. *als* فقط برای گذشته است و *wann* سؤال می‌پرسد."
       de: "Zwei Dinge zur gleichen Zeit, jetzt: *während*. *Als* gibt es nur für die Vergangenheit, *wann* ist eine Frage."
   - id: gap-2
     type: gap-fill
@@ -152,8 +176,8 @@ questions:
     options: [während, bevor, nachdem]
     answer: während
     explanation:
-      en: 'Two people are set side by side as a contrast: *während*, "whereas".'
-      fa: "دو نفر در برابر هم گذاشته شده‌اند: *während*، یعنی «در حالی که»."
+      en: 'Two people are set side by side to show how they differ: *während*, "whereas".'
+      fa: "دو نفر کنار هم آمده‌اند تا فرقشان معلوم شود: *während*، یعنی «در حالی که»."
       de: "Man vergleicht zwei Personen, die verschieden sind: *während*."
   - id: gap-3
     type: gap-fill
@@ -162,7 +186,7 @@ questions:
     answer: waren
     explanation:
       en: "Both things happened at the same time in the past, so the *während* clause is in the past too: *waren*."
-      fa: "هر دو کار هم‌زمان در گذشته رخ داده‌اند، پس جملهٔ پیرو با *während* هم در گذشته است: *waren*."
+      fa: "هر دو کار هم‌زمان در گذشته انجام شده‌اند، پس جملهٔ *während* هم در گذشته است: *waren*."
       de: "Beides war zur gleichen Zeit in der Vergangenheit. Darum steht auch der *während*-Satz in der Vergangenheit: *waren*."
   - id: gap-4
     type: gap-fill
@@ -170,8 +194,8 @@ questions:
     options: [räume auf, aufräume, aufräumen]
     answer: aufräume
     explanation:
-      en: "In the *während* clause the separable verb is one word at the end, with *ich*: *aufräume*."
-      fa: "در جملهٔ پیرو با *während* فعل جداشدنی یک‌جا در پایان جمله می‌آید و با *ich* می‌شود *aufräume*."
+      en: "In the *während* clause the [[trennbares-verb]] stays one word, at the end, here with *ich*: *aufräume*."
+      fa: "در جملهٔ *während*، [[trennbares-verb]] یک‌جا آخر جمله می‌آید. با *ich* می‌شود *aufräume*."
       de: "Im *während*-Satz steht das trennbare Verb zusammen am Ende, bei *ich*: *aufräume*."
   - id: choice-1
     type: multiple-choice
@@ -179,8 +203,8 @@ questions:
     options: [du deckst den Tisch., den Tisch du deckst., deckst du den Tisch.]
     answer: deckst du den Tisch.
     explanation:
-      en: "The *während* clause is position 1, so the main clause starts with its verb: *deckst du*."
-      fa: "جملهٔ پیرو با *während* جایگاه اول است، پس جملهٔ پایه با فعلش آغاز می‌شود: *deckst du*."
+      en: "The *während* clause takes position 1, so the [[hauptsatz]] starts with its verb: *deckst du*."
+      fa: "جملهٔ *während* جای اول را گرفته است، پس [[hauptsatz]] با فعلش شروع می‌شود: *deckst du*."
       de: "Der *während*-Satz ist Position 1. Der Hauptsatz beginnt mit dem Verb: *deckst du*."
   - id: choice-2
     type: multiple-choice
@@ -189,8 +213,8 @@ questions:
       ["Anna liest, bevor ihr Mann fernsieht.", Anna und ihr Mann mögen verschiedene Dinge., Anna liest nur am Abend.]
     answer: Anna und ihr Mann mögen verschiedene Dinge.
     explanation:
-      en: "Here *während* sets two people side by side as a contrast: she likes reading, he likes television."
-      fa: "این‌جا *während* دو نفر را در برابر هم می‌گذارد: او کتاب خواندن را دوست دارد و شوهرش تلویزیون را."
+      en: "Here *während* sets two people side by side: she likes reading, he likes television."
+      fa: "این‌جا *während* دو نفر را کنار هم می‌گذارد: آنا کتاب خواندن را دوست دارد و شوهرش تلویزیون را."
       de: "Hier vergleicht *während* zwei Personen: Sie liest gern, er sieht lieber fern."
   - id: choice-3
     type: multiple-choice
@@ -200,15 +224,15 @@ questions:
     answer: Er hört Musik und arbeitet zur gleichen Zeit.
     explanation:
       en: 'Here *während* means "while": the music and the work happen at the same time.'
-      fa: "این‌جا *während* یعنی «هنگامی که»: موسیقی و کار هم‌زمان‌اند."
+      fa: "این‌جا *während* یعنی «وقتی که»: موسیقی و کار هم‌زمان‌اند."
       de: "Hier heißt *während*: zur gleichen Zeit. Musik und Arbeit passieren gleichzeitig."
   - id: true-1
     type: true-false
     prompt: Während das Baby schläft, räume ich die Wohnung auf.
     answer: true
     explanation:
-      en: "*Schläft* is at the end of the *während* clause, and the main clause starts with *räume*. The sentence is correct."
-      fa: "*schläft* در پایان جملهٔ پیرو با *während* است و جملهٔ پایه با *räume* آغاز می‌شود. جمله درست است."
+      en: "*Schläft* is at the end of the *während* clause, and the [[hauptsatz]] starts with *räume*. The sentence is correct."
+      fa: "*schläft* آخر جملهٔ *während* است و [[hauptsatz]] با *räume* شروع می‌شود. جمله درست است."
       de: "*Schläft* steht am Ende vom *während*-Satz, der Hauptsatz beginnt mit *räume*. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -216,7 +240,7 @@ questions:
     answer: false
     explanation:
       en: "After the *während* clause the verb comes first: *…, deckst du den Tisch.*"
-      fa: "پس از جملهٔ پیرو با *während* فعل اول می‌آید: *…, deckst du den Tisch.*"
+      fa: "بعد از جملهٔ *während* اول فعل می‌آید: *…, deckst du den Tisch.*"
       de: "Nach dem *während*-Satz kommt zuerst das Verb: *…, deckst du den Tisch.*"
   - id: true-3
     type: true-false
@@ -224,23 +248,23 @@ questions:
     answer: true
     explanation:
       en: "*Während* as a contrast, with *bin* at the end. The sentence is correct."
-      fa: "*während* در معنای «در حالی که»، با *bin* در پایان جمله. جمله درست است."
+      fa: "*während* این‌جا یعنی «در حالی که» و *bin* آخر جمله است. جمله درست است."
       de: "*Während* als Gegensatz, *bin* steht am Ende. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Er hört Musik, während er macht Hausaufgaben.
     answer: false
     explanation:
-      en: "In the *während* clause the verb goes to the end: *…, während er Hausaufgaben macht.*"
-      fa: "در جملهٔ پیرو با *während* فعل به پایان جمله می‌رود: *…, während er Hausaufgaben macht.*"
+      en: "The *während* clause is a [[nebensatz]], so the verb goes to the end: *…, während er Hausaufgaben macht.*"
+      fa: "جملهٔ *während* یک [[nebensatz]] است، پس فعل به آخر آن می‌رود: *…, während er Hausaufgaben macht.*"
       de: "Im *während*-Satz steht das Verb am Ende: *…, während er Hausaufgaben macht.*"
   - id: true-5
     type: true-false
     prompt: Während wir im Urlaub waren, hat der Nachbar die Blumen gegossen.
     answer: true
     explanation:
-      en: "Two things at the same time in the past, *waren* at the end, the main clause verb first. The sentence is correct."
-      fa: "دو کار هم‌زمان در گذشته، *waren* در پایان جملهٔ پیرو و فعل در آغاز جملهٔ پایه. جمله درست است."
+      en: "Two things at the same time in the past. *Waren* is at the end, and the [[hauptsatz]] starts with its verb. The sentence is correct."
+      fa: "دو کار هم‌زمان در گذشته. *waren* آخر جملهٔ *während* است و [[hauptsatz]] با فعلش شروع می‌شود. جمله درست است."
       de: "Zwei Dinge zur gleichen Zeit in der Vergangenheit, *waren* am Ende, der Hauptsatz beginnt mit dem Verb. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
@@ -248,38 +272,38 @@ questions:
     answers: [duschst]
     explanation:
       en: "With *du* the verb is *duschst*, at the end of the *während* clause."
-      fa: "با *du* فعل *duschst* است و در پایان جملهٔ پیرو با *während* می‌آید."
+      fa: "با *du* فعل *duschst* است و آخر جملهٔ *während* می‌آید."
       de: "Bei *du* heißt das Verb *duschst*. Es steht am Ende vom *während*-Satz."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Während das Wasser kocht, ___ (schneiden) ich das Gemüse.
     answers: [schneide]
     explanation:
-      en: "The *während* clause is position 1, so the verb *schneide* comes next, before *ich*."
-      fa: "جملهٔ پیرو با *während* جایگاه اول است، پس فعل *schneide* پیش از *ich* می‌آید."
+      en: "The *während* clause takes position 1, so the verb *schneide* comes next, before *ich*."
+      fa: "جملهٔ *während* جای اول را گرفته است، پس فعل *schneide* قبل از *ich* می‌آید."
       de: "Der *während*-Satz ist Position 1. Danach kommt das Verb *schneide*, vor *ich*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Während Tom ___ (einkaufen), räume ich die Wohnung auf.
     answers: [einkauft]
     explanation:
-      en: "In the *während* clause the separable verb is one word at the end: *einkauft*."
-      fa: "در جملهٔ پیرو با *während* فعل جداشدنی یک‌جا در پایان جمله می‌آید: *einkauft*."
+      en: "In the *während* clause the [[trennbares-verb]] stays one word, at the end: *einkauft*."
+      fa: "در جملهٔ *während*، [[trennbares-verb]] یک‌جا آخر جمله می‌آید: *einkauft*."
       de: "Im *während*-Satz steht das trennbare Verb zusammen am Ende: *einkauft*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Meine Schwester trinkt nur Tee, ___ (während / bevor) ich viel Kaffee trinke.
     answers: [während]
     explanation:
-      en: 'Two habits are set side by side as a contrast: *während*, "whereas".'
-      fa: "دو عادت در برابر هم گذاشته شده‌اند: *während*، یعنی «در حالی که»."
+      en: 'Two habits are set side by side to show how they differ: *während*, "whereas".'
+      fa: "دو عادت کنار هم آمده‌اند تا فرقشان معلوم شود: *während*، یعنی «در حالی که»."
       de: "Man vergleicht zwei Gewohnheiten, die verschieden sind: *während*."
   - id: error-1
     type: find-error
     prompt: Er hört Musik, wann er arbeitet.
     answer: wann
     explanation:
-      en: "*Wann* only asks for a time. Two things at the same time: *…, während er arbeitet.*"
+      en: "*Wann* only asks for a time. For two things at the same time: *…, während er arbeitet.*"
       fa: "*wann* فقط زمان را می‌پرسد. برای دو کار هم‌زمان: *…, während er arbeitet.*"
       de: "*Wann* fragt nur nach der Zeit. Zwei Dinge zur gleichen Zeit: *…, während er arbeitet.*"
   - id: order-1
@@ -287,8 +311,8 @@ questions:
     answers:
       - ["während das Baby schläft,", räume, ich, die Wohnung, auf]
     explanation:
-      en: "The *während* clause is position 1, so the verb *räume* comes next, then the subject, and *auf* last."
-      fa: "جملهٔ پیرو با *während* جایگاه اول است، پس فعل *räume*، سپس فاعل و در آخر *auf* می‌آید."
+      en: "The *während* clause takes position 1, so the verb *räume* comes next, then the subject, and *auf* last."
+      fa: "جملهٔ *während* جای اول را گرفته است، پس اول فعل *räume* می‌آید، بعد فاعل و آخر از همه *auf*."
       de: "Der *während*-Satz ist Position 1. Dann kommt das Verb *räume*, danach das Subjekt, *auf* steht am Ende."
   - id: order-2
     type: word-order
@@ -296,7 +320,7 @@ questions:
       - ["ich höre Musik,", während, ich, die Hausaufgaben, mache]
     explanation:
       en: "*Während* starts the clause, then the subject and the object, and the verb *mache* comes last."
-      fa: "*während* جمله را آغاز می‌کند، سپس فاعل و مفعول می‌آیند و فعل *mache* در آخر."
+      fa: "*während* جمله را شروع می‌کند، بعد فاعل و مفعول می‌آیند و فعل *mache* آخر از همه."
       de: "*Während* beginnt den Satz, dann kommen Subjekt und Objekt, das Verb *mache* steht am Ende."
   - id: match-1
     type: matching
@@ -305,8 +329,8 @@ questions:
       - ["Mein Bruder ist groß,", während ich klein bin.]
       - ["Im Norden regnet es,", während im Süden die Sonne scheint.]
     explanation:
-      en: "Music and jogging happen at the same time; tall and small, rain and sun are contrasts."
-      fa: "موسیقی و دویدن هم‌زمان‌اند؛ بلند و کوتاه، و باران و آفتاب در برابر هم‌اند."
+      en: "Music and jogging happen at the same time. Tall and small, rain and sun are set side by side as contrasts."
+      fa: "موسیقی و دویدن هم‌زمان‌اند. بلند و کوتاه، و باران و آفتاب، کنار هم آمده‌اند تا فرقشان معلوم شود."
       de: "Musik und Joggen passieren gleichzeitig. Groß und klein, Regen und Sonne sind Gegensätze."
 
 review:

@@ -9,34 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-023, grammar-160]
 title:
   en: "*als* for a single past event, vs *wenn*"
-  fa: "*als* برای یک رویداد در گذشته، در برابر *wenn*"
+  fa: "*als* برای یک اتفاق در گذشته و فرقش با *wenn*"
   de: "*als* für ein einzelnes Ereignis in der Vergangenheit, im Vergleich mit *wenn*"
 
 explanations:
   en:
-    rule: >
-      *Als* starts a subordinate clause about one event or one period in the
-      past: *Als ich Kind war, lebten wir auf dem Land.* *Als ich in Wien
-      ankam, regnete es.* As after *wenn*, the conjugated verb goes to the
-      end, and it is mostly in the *Präteritum*. For something that happened
-      again and again in the past, German uses *wenn*, often with *immer* or
-      *jedes Mal*: *Immer wenn wir Oma besuchten, backte sie einen Kuchen.*
-      For the present and the future it is always *wenn*: *Wenn ich in Wien
-      ankomme, rufe ich dich an.* So: once in the past, *als*; in every other
-      case, *wenn*. English says "when" for both, and the question word
-      *wann* (when?) only asks for a time.
+    rule: |
+      English says "when" for the past and for the future alike. German has two words: *als* for one event or one period in the past, and *wenn* for everything else. *Als ich Kind war, lebten wir auf dem Land.* *Wenn ich in Wien ankomme, rufe ich dich an.*
+    points:
+      - |
+        *Als* is only for the past, for something that happened once or for one period: *Als ich in Wien ankam, regnete es.* Its verb is mostly in the [[praeteritum]].
+      - |
+        For something that happened again and again in the past, German uses *wenn*, often with *immer* (always) or *jedes Mal* (every time): *Immer wenn wir Oma besuchten, backte sie einen Kuchen.*
+      - |
+        For now and for later it is always *wenn*, never *als*: *Wenn ich in Wien ankomme, rufe ich dich an.*
+      - |
+        *Als* and *wenn* both start a [[nebensatz]], so the [[konjugiertes-verb]] goes to the end of the clause. When the clause comes first, it takes position 1, and the [[hauptsatz]] starts with its verb: *Als das Telefon klingelte, stand ich unter der Dusche.*
   fa:
-    rule: >
-      *als* جملهٔ پیرو را برای یک رویداد یا یک دوره در گذشته آغاز می‌کند:
-      *Als ich Kind war, lebten wir auf dem Land.* و *Als ich in Wien ankam,
-      regnete es.* مانند جملهٔ پیرو با *wenn*، فعل صرف‌شده به پایان جمله
-      می‌رود و بیشتر در گذشتهٔ ساده (*Präteritum*) است. برای کاری که در
-      گذشته بارها تکرار شده است، آلمانی *wenn* را به کار می‌برد، اغلب همراه
-      *immer* یا *jedes Mal*: *Immer wenn wir Oma besuchten, backte sie einen
-      Kuchen.* برای زمان حال و آینده همیشه *wenn* می‌آید: *Wenn ich in Wien
-      ankomme, rufe ich dich an.* پس برای یک بار در گذشته *als* و در همهٔ
-      موارد دیگر *wenn*. در فارسی هر دو را «وقتی» ترجمه می‌کنیم؛ واژهٔ
-      پرسشی *wann* (کی؟) فقط زمان را می‌پرسد.
+    rule: |
+      در فارسی «وقتی» را هم برای گذشته می‌گوییم و هم برای آینده: «وقتی بچه بودم» و «وقتی به وین برسم». در زبان آلمانی برای «وقتی» دو کلمه هست: *als* برای یک اتفاق یا یک دوره در گذشته، و *wenn* برای همهٔ حالت‌های دیگر. *Als ich Kind war, lebten wir auf dem Land.* (وقتی بچه بودم، در روستا زندگی می‌کردیم)
+    points:
+      - |
+        *als* فقط برای گذشته است: برای اتفاقی که یک بار افتاده، یا برای یک دوره. *Als ich in Wien ankam, regnete es.* (وقتی به وین رسیدم، باران می‌بارید). فعل جملهٔ *als* بیشتر در [[praeteritum]] است.
+      - |
+        برای کاری که در گذشته بارها تکرار شده، *wenn* می‌آید، اغلب با *immer* (همیشه) یا *jedes Mal* (هر بار): *Immer wenn wir Oma besuchten, backte sie einen Kuchen.* (هر بار که به دیدن مادربزرگ می‌رفتیم، کیک می‌پخت)
+      - |
+        برای حال و آینده همیشه *wenn* می‌آید، هیچ‌وقت *als*: *Wenn ich in Wien ankomme, rufe ich dich an.* (وقتی به وین برسم، به تو زنگ می‌زنم)
+      - |
+        *als* و *wenn* هر دو یک [[nebensatz]] را شروع می‌کنند، پس [[konjugiertes-verb]] به آخر آن می‌رود. اگر این جمله اول بیاید، جای اول را می‌گیرد و [[hauptsatz]] با فعلش شروع می‌شود: *Als das Telefon klingelte, stand ich unter der Dusche.*
   de:
     rule: >
       Mit *als* beginnt ein Nebensatz über ein Ereignis oder eine Zeit in der
@@ -48,6 +48,26 @@ explanations:
       In der Gegenwart und in der Zukunft sagt man immer *wenn*: *Wenn ich in
       Wien ankomme, rufe ich dich an.* Also: einmal in der Vergangenheit
       *als*, sonst *wenn*. Das Fragewort *wann* fragt nur nach der Zeit.
+
+patterns:
+  - slots:
+      - de: als
+        role: other
+      - de: ich
+        role: subject
+      - de: in Wien
+        role: other
+      - de: ankam
+        role: verb-end
+  - slots:
+      - de: Als ich Kind war,
+        role: other
+      - de: lebten
+        role: verb
+      - de: wir
+        role: subject
+      - de: auf dem Land
+        role: other
 
 table:
   columns:
@@ -72,9 +92,9 @@ diagrams:
         that happened again and again in the past takes *immer wenn*. After
         *jetzt*, in the future, it is *wenn* too.
       fa: >
-        زمان به سمت راست پیش می‌رود. برای یک رویداد در گذشته *als* می‌آید.
-        برای کاری که در گذشته بارها رخ داده است *immer wenn* می‌آید. پس از
-        *jetzt*، یعنی در آینده، هم *wenn* می‌آید.
+        زمان به طرف راست جلو می‌رود. برای یک اتفاق در گذشته *als* می‌آید.
+        برای کاری که در گذشته بارها تکرار شده، *immer wenn* می‌آید. بعد از
+        *jetzt* (حالا)، یعنی در آینده، هم *wenn* می‌آید.
       de: >
         Die Zeit läuft nach rechts. Für ein Ereignis in der Vergangenheit sagt
         man *als*. Ist etwas in der Vergangenheit oft passiert, sagt man
@@ -139,32 +159,32 @@ mistakes:
   - wrong: Wenn ich gestern nach Hause kam, war niemand da.
     right: Als ich gestern nach Hause kam, war niemand da.
     why:
-      en: '*Gestern* is one event in the past, so *als*. *Wenn* in the past means "every time".'
-      fa: "*gestern* یک رویداد در گذشته است، پس *als* می‌آید. *wenn* در گذشته یعنی «هر بار»."
+      en: '*Gestern* (yesterday) points to one event in the past, so *als*. In the past, *wenn* means "every time".'
+      fa: "با *gestern* (دیروز) حرف از یک اتفاق در گذشته است، پس *als* می‌آید. در گذشته، *wenn* یعنی «هر بار که»."
       de: "*Gestern* ist ein Ereignis in der Vergangenheit. Darum *als*. *Wenn* heißt in der Vergangenheit: jedes Mal."
   - wrong: Als ich morgen Zeit habe, rufe ich dich an.
     right: Wenn ich morgen Zeit habe, rufe ich dich an.
     why:
-      en: "*Als* is only for the past. For the present and the future it is always *wenn*."
+      en: "*Als* is only for the past. For now and for later it is always *wenn*."
       fa: "*als* فقط برای گذشته است. برای حال و آینده همیشه *wenn* می‌آید."
       de: "*Als* gibt es nur für die Vergangenheit. Für jetzt und später sagt man immer *wenn*."
   - wrong: Als ich klein war, ich spielte viel draußen.
     right: Als ich klein war, spielte ich viel draußen.
     why:
-      en: "The *als* clause is position 1, so the main clause starts with its verb: *spielte ich*."
-      fa: "جملهٔ پیرو با *als* جایگاه اول است، پس جملهٔ پایه با فعلش آغاز می‌شود: *spielte ich*."
+      en: "The *als* clause takes position 1, so the [[hauptsatz]] starts with its verb: *spielte ich*."
+      fa: "جملهٔ *als* جای اول را گرفته است، پس [[hauptsatz]] با فعلش شروع می‌شود: *spielte ich*."
       de: "Der *als*-Satz ist Position 1. Danach kommt sofort das Verb: *spielte ich*."
   - wrong: Als ich war jung, wohnte ich in Bonn.
     right: Als ich jung war, wohnte ich in Bonn.
     why:
-      en: "In the *als* clause the conjugated verb *war* goes to the end."
-      fa: "در جملهٔ پیرو با *als* فعل صرف‌شدهٔ *war* به پایان جمله می‌رود."
+      en: "The *als* clause is a [[nebensatz]], so its verb *war* goes to the end."
+      fa: "جملهٔ *als* یک [[nebensatz]] است، پس فعل *war* به آخر آن می‌رود."
       de: "Im *als*-Satz steht das konjugierte Verb *war* am Ende."
   - wrong: Wann ich jung war, wohnte ich in Bonn.
     right: Als ich jung war, wohnte ich in Bonn.
     why:
-      en: "*Wann* only asks for a time. A time in the past that is not a question is *als*."
-      fa: "*wann* فقط زمان را می‌پرسد. برای زمانی در گذشته که پرسش نیست *als* می‌آید."
+      en: "*Wann* is a [[fragewort]] and only asks for a time. For a time in the past that is not a question, use *als*."
+      fa: "*wann* یک [[fragewort]] است و فقط زمان را می‌پرسد. برای زمانی در گذشته که سؤال نیست، *als* می‌آید."
       de: "*Wann* fragt nur nach der Zeit. Eine Zeit in der Vergangenheit ohne Frage: *als*."
 
 questions:
@@ -174,8 +194,8 @@ questions:
     options: [Wenn, Als]
     answer: Als
     explanation:
-      en: "Childhood is one period in the past: *als*."
-      fa: "کودکی یک دوره در گذشته است: *als*."
+      en: "Childhood is one period in the past, so *als*."
+      fa: "بچگی یک دوره در گذشته است، پس *als* می‌آید."
       de: "Die Kindheit ist eine Zeit in der Vergangenheit, die es einmal gab: *als*."
   - id: gap-2
     type: gap-fill
@@ -192,8 +212,8 @@ questions:
     options: [als, wenn]
     answer: wenn
     explanation:
-      en: "*Immer*: it happened again and again in the past, so *wenn*."
-      fa: "*immer* نشان می‌دهد که این کار در گذشته بارها رخ داده است، پس *wenn* می‌آید."
+      en: "*Immer* shows that it happened again and again in the past, so *wenn*."
+      fa: "*immer* نشان می‌دهد که این کار در گذشته بارها تکرار شده است، پس *wenn* می‌آید."
       de: "*Immer*: Es ist in der Vergangenheit oft passiert. Darum *wenn*."
   - id: gap-4
     type: gap-fill
@@ -202,7 +222,7 @@ questions:
     answer: Als
     explanation:
       en: "One arrival, last summer: one event in the past, so *als*."
-      fa: "یک بار رسیدن در تابستان گذشته، یعنی یک رویداد در گذشته: *als*."
+      fa: "یک بار رسیدن، در تابستان گذشته: یک اتفاق در گذشته است، پس *als* می‌آید."
       de: "Letzten Sommer, eine Ankunft: ein Ereignis in der Vergangenheit. Darum *als*."
   - id: gap-5
     type: gap-fill
@@ -210,8 +230,8 @@ questions:
     options: [als, wann, wenn]
     answer: wann
     explanation:
-      en: "You ask for a time, so the question word *wann*, also inside the sentence."
-      fa: "زمان پرسیده می‌شود، پس واژهٔ پرسشی *wann* می‌آید، درون جمله هم."
+      en: "You ask for a time, so the [[fragewort]] *wann*, also inside a sentence."
+      fa: "این‌جا زمان را می‌پرسید، پس *wann* می‌آید، حتی وسط جمله. *wann* یک [[fragewort]] است."
       de: "Man fragt nach der Zeit. Darum das Fragewort *wann*, auch im Satz."
   - id: choice-1
     type: multiple-choice
@@ -219,8 +239,8 @@ questions:
     options: [niemand war da., war niemand da., niemand da war.]
     answer: war niemand da.
     explanation:
-      en: "The *als* clause is position 1, so the main clause starts with its verb: *war niemand da*."
-      fa: "جملهٔ پیرو با *als* جایگاه اول است، پس جملهٔ پایه با فعلش آغاز می‌شود: *war niemand da*."
+      en: "The *als* clause takes position 1, so the [[hauptsatz]] starts with its verb: *war niemand da*."
+      fa: "جملهٔ *als* جای اول را گرفته است، پس [[hauptsatz]] با فعلش شروع می‌شود: *war niemand da*."
       de: "Der *als*-Satz ist Position 1. Der Hauptsatz beginnt mit dem Verb: *war niemand da*."
   - id: choice-2
     type: multiple-choice
@@ -229,7 +249,7 @@ questions:
     answer: als ich im Bus saß.
     explanation:
       en: "One call, yesterday: *als*, with the verb *saß* at the end."
-      fa: "یک تماس در دیروز: *als* می‌آید و فعل *saß* در پایان جمله است."
+      fa: "یک تماس، دیروز: پس *als* می‌آید و فعل *saß* آخر جمله است."
       de: "Ein Anruf, gestern: *als*. Das Verb *saß* steht am Ende."
   - id: choice-3
     type: multiple-choice
@@ -237,8 +257,8 @@ questions:
     options: [Das ist einmal passiert., Das ist oft passiert., Das passiert bald.]
     answer: Das ist oft passiert.
     explanation:
-      en: "*Immer wenn* in the past means every time: it happened often."
-      fa: "*immer wenn* در گذشته یعنی هر بار؛ پس این کار بارها رخ داده است."
+      en: "*Immer wenn* in the past means every time, so it happened often."
+      fa: "*immer wenn* در گذشته یعنی «هر بار که»، پس این کار بارها اتفاق افتاده است."
       de: "*Immer wenn* in der Vergangenheit heißt: jedes Mal. Es ist also oft passiert."
   - id: true-1
     type: true-false
@@ -246,7 +266,7 @@ questions:
     answer: true
     explanation:
       en: "Youth is one period in the past, so *als*, even though the football was often. The sentence is correct."
-      fa: "جوانی یک دوره در گذشته است، پس *als* می‌آید، هرچند فوتبال بازی کردن بارها بوده است. جمله درست است."
+      fa: "جوانی یک دوره در گذشته است، پس *als* می‌آید، هرچند فوتبال بازی کردن بارها تکرار شده است. جمله درست است."
       de: "Die Jugend ist eine Zeit in der Vergangenheit: *als*, auch wenn das Fußballspielen oft war. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -254,7 +274,7 @@ questions:
     answer: false
     explanation:
       en: "*Gestern*: one event in the past, so *als*: *Als ich gestern im Kino war, …*"
-      fa: "*gestern* یک رویداد در گذشته است، پس *als* می‌آید: *Als ich gestern im Kino war, …*"
+      fa: "با *gestern* حرف از یک اتفاق در گذشته است، پس *als* لازم است: *Als ich gestern im Kino war, …*"
       de: "*Gestern*: ein Ereignis in der Vergangenheit. Darum *als*: *Als ich gestern im Kino war, …*"
   - id: true-3
     type: true-false
@@ -262,63 +282,63 @@ questions:
     answer: true
     explanation:
       en: "*Immer wenn*: again and again in the past, so *wenn*. The sentence is correct."
-      fa: "*immer wenn* یعنی بارها در گذشته، پس *wenn* درست است. جمله درست است."
+      fa: "*immer wenn* یعنی بارها در گذشته، پس *wenn* می‌آید. جمله درست است."
       de: "*Immer wenn*: oft in der Vergangenheit. Darum *wenn*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Als ich morgen Zeit habe, komme ich vorbei.
     answer: false
     explanation:
-      en: "*Morgen* is in the future, so *wenn*: *Wenn ich morgen Zeit habe, …*"
-      fa: "*morgen* در آینده است، پس *wenn* می‌آید: *Wenn ich morgen Zeit habe, …*"
+      en: "*Morgen* (tomorrow) is in the future, so *wenn*: *Wenn ich morgen Zeit habe, …*"
+      fa: "*morgen* (فردا) آینده است، پس *wenn* لازم است: *Wenn ich morgen Zeit habe, …*"
       de: "*Morgen* ist in der Zukunft. Darum *wenn*: *Wenn ich morgen Zeit habe, …*"
   - id: true-5
     type: true-false
     prompt: Als das Telefon klingelte, stand ich unter der Dusche.
     answer: true
     explanation:
-      en: "One call in the past: *als*, with *klingelte* at the end and the main clause verb first. The sentence is correct."
-      fa: "یک زنگ در گذشته: *als*، با *klingelte* در پایان جملهٔ پیرو و فعل در آغاز جملهٔ پایه. جمله درست است."
+      en: "One ring in the past: *als*. *Klingelte* is at the end, and the [[hauptsatz]] starts with its verb. The sentence is correct."
+      fa: "یک بار زنگ زدن در گذشته: *als*. فعل *klingelte* آخر جملهٔ *als* است و [[hauptsatz]] با فعلش شروع می‌شود. جمله درست است."
       de: "Ein Anruf in der Vergangenheit: *als*. *Klingelte* steht am Ende, der Hauptsatz beginnt mit dem Verb. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Als ich nach Hause ___ (kommen), war das Essen schon fertig.
     answers: [kam, gekommen bin]
     explanation:
-      en: "In the *als* clause the verb goes to the end, mostly in the *Präteritum*: *kam*."
-      fa: "در جملهٔ پیرو با *als* فعل به پایان جمله می‌رود و بیشتر در گذشتهٔ ساده است: *kam*."
+      en: "In the *als* clause the verb goes to the end, mostly in the [[praeteritum]]: *kam*."
+      fa: "در جملهٔ *als*، فعل به آخر جمله می‌رود و بیشتر در [[praeteritum]] است: *kam*."
       de: "Im *als*-Satz steht das Verb am Ende, meistens im Präteritum: *kam*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: ___ (als / wenn) ich klein war, hatte ich einen Hund.
     answers: [Als]
     explanation:
-      en: "Being small is one period in the past: *als*."
-      fa: "کودکی یک دوره در گذشته است: *als*."
+      en: "Being small is one period in the past, so *als*."
+      fa: "کوچک بودن، یعنی بچگی، یک دوره در گذشته است، پس *als* می‌آید."
       de: "Klein sein ist eine Zeit in der Vergangenheit, die es einmal gab: *als*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Jedes Mal, ___ (als / wenn) ich sie anrief, war sie nicht zu Hause.
     answers: [wenn]
     explanation:
-      en: "*Jedes Mal*: again and again in the past, so *wenn*."
-      fa: "*jedes Mal* یعنی بارها در گذشته، پس *wenn* می‌آید."
+      en: "*Jedes Mal* (every time): again and again in the past, so *wenn*."
+      fa: "*jedes Mal* یعنی «هر بار»، پس کار در گذشته بارها تکرار شده است و *wenn* می‌آید."
       de: "*Jedes Mal*: oft in der Vergangenheit. Darum *wenn*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Als wir in Berlin ___ (ankommen), regnete es.
     answers: [ankamen, angekommen sind]
     explanation:
-      en: "In the *als* clause the separable verb is one word at the end: *ankamen*."
-      fa: "در جملهٔ پیرو با *als* فعل جداشدنی یک‌جا در پایان جمله می‌آید: *ankamen*."
+      en: "In the *als* clause the [[trennbares-verb]] stays one word, at the end: *ankamen*."
+      fa: "در جملهٔ *als*، [[trennbares-verb]] یک‌جا آخر جمله می‌آید: *ankamen*."
       de: "Im *als*-Satz steht das trennbare Verb zusammen am Ende: *ankamen*."
   - id: error-1
     type: find-error
     prompt: Wenn ich letztes Jahr in Spanien war, habe ich viel Spanisch gelernt.
     answer: Wenn
     explanation:
-      en: "*Letztes Jahr* is one period in the past: *Als ich letztes Jahr in Spanien war, …*"
-      fa: "*letztes Jahr* یک دوره در گذشته است: *Als ich letztes Jahr in Spanien war, …*"
+      en: "*Letztes Jahr* (last year) is one period in the past: *Als ich letztes Jahr in Spanien war, …*"
+      fa: "*letztes Jahr* (پارسال) یک دوره در گذشته است، پس *als* لازم است: *Als ich letztes Jahr in Spanien war, …*"
       de: "*Letztes Jahr* ist eine Zeit in der Vergangenheit: *Als ich letztes Jahr in Spanien war, …*"
   - id: error-2
     type: find-error
@@ -326,23 +346,23 @@ questions:
     answer: bin
     explanation:
       en: "*Als* is about the past, so the verb is in the past too: *Als ich Kind war, …*"
-      fa: "*als* دربارهٔ گذشته است، پس فعل هم در گذشته می‌آید: *Als ich Kind war, …*"
+      fa: "*als* دربارهٔ گذشته است، پس فعل هم گذشته است: *Als ich Kind war, …*"
       de: "*Als* spricht über die Vergangenheit. Das Verb steht auch in der Vergangenheit: *Als ich Kind war, …*"
   - id: error-3
     type: find-error
     prompt: Ich weiß nicht, als der Zug ankommt.
     answer: als
     explanation:
-      en: "You ask for a time, so the question word *wann*: *Ich weiß nicht, wann der Zug ankommt.*"
-      fa: "زمان پرسیده می‌شود، پس واژهٔ پرسشی *wann* می‌آید: *Ich weiß nicht, wann der Zug ankommt.*"
+      en: "You ask for a time, so the [[fragewort]] *wann*: *Ich weiß nicht, wann der Zug ankommt.*"
+      fa: "این‌جا زمان پرسیده می‌شود، پس *wann* لازم است، که یک [[fragewort]] است: *Ich weiß nicht, wann der Zug ankommt.*"
       de: "Man fragt nach der Zeit. Darum das Fragewort *wann*: *Ich weiß nicht, wann der Zug ankommt.*"
   - id: order-1
     type: word-order
     answers:
       - ["als ich jung war,", wohnte, ich, in Köln]
     explanation:
-      en: "The *als* clause is position 1, so the verb *wohnte* comes next, then the subject."
-      fa: "جملهٔ پیرو با *als* جایگاه اول است، پس فعل *wohnte* و سپس فاعل می‌آید."
+      en: "The *als* clause takes position 1, so the verb *wohnte* comes next, then the subject."
+      fa: "جملهٔ *als* جای اول را گرفته است، پس اول فعل *wohnte* می‌آید و بعد فاعل."
       de: "Der *als*-Satz ist Position 1. Dann kommt das Verb *wohnte*, danach das Subjekt."
   - id: order-2
     type: word-order
@@ -350,7 +370,7 @@ questions:
       - ["es regnete,", als, wir, im Park, waren]
     explanation:
       en: "*Als* starts the clause, then the subject, and the verb *waren* comes last."
-      fa: "*als* جمله را آغاز می‌کند، سپس فاعل می‌آید و فعل *waren* در آخر."
+      fa: "*als* جمله را شروع می‌کند، بعد فاعل می‌آید و فعل *waren* آخر از همه."
       de: "*Als* beginnt den Satz, dann kommt das Subjekt, das Verb *waren* steht am Ende."
   - id: match-1
     type: matching
@@ -359,8 +379,8 @@ questions:
       - ["___ kommst du nach Hause?", wann]
       - ["Ruf mich an, ___ du in Bonn bist.", wenn]
     explanation:
-      en: "Once in the past: *als*. A question for a time: *wann*. Now or later: *wenn*."
-      fa: "یک بار در گذشته: *als*. پرسش دربارهٔ زمان: *wann*. حال یا آینده: *wenn*."
+      en: "Once in the past: *als*. A question about a time: *wann*. Now or later: *wenn*."
+      fa: "یک بار در گذشته: *als*. سؤال دربارهٔ زمان: *wann*. حال یا آینده: *wenn*."
       de: "Einmal in der Vergangenheit: *als*. Eine Frage nach der Zeit: *wann*. Jetzt oder später: *wenn*."
 
 review:

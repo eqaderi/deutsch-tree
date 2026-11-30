@@ -14,32 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Da* (as, since) gives a reason, like *weil*, and it also starts a
-      subordinate clause with the conjugated verb at the end. A *da* clause
-      usually comes first and gives a reason the listener already knows or
-      can see; the main clause then starts with its verb: *Da es kalt war,
-      bin ich nach Hause gegangen.* *Da* is more usual in writing than in
-      speech. Unlike a *weil* clause, a *da* clause does not answer *Warum?*
-      on its own: *Warum kommst du nicht? – Weil ich krank bin.* Keep the
-      conjunction apart from the adverb *da* (there, then). After the adverb
-      the verb comes next, in position 2: *Da ist der Bahnhof.* *Am Freitag
-      kann ich nicht, da habe ich Dienst.* So look at the verb: at the end
-      of the clause, *da* means "because"; right after *da*, it means "there"
-      or "then".
+    rule: |
+      *Da* (as, since) gives a reason, like *weil*. It also starts a [[nebensatz]], so the verb goes to the end: *Da ich kein Auto habe, fahre ich mit dem Bus.* It is more usual in writing than in speech.
+    points:
+      - |
+        A *da* clause usually comes first and gives a reason the listener already knows or can see. It takes position 1, so the [[hauptsatz]] starts with its verb: *Da es kalt war, bin ich nach Hause gegangen.*
+      - |
+        A *da* clause does not answer *Warum?* (why) on its own. Use *weil* for that: *Warum kommst du nicht mit? – Weil ich krank bin.*
+      - |
+        *Da* is also an [[adverb]] meaning "there" or "then". After this *da* the verb comes at once, in [[position-2]]: *Am Freitag kann ich nicht, da habe ich Dienst.*
+      - |
+        So look at the verb. If it is at the end of the clause, *da* means "because"; if it comes right after *da*, it means "there" or "then".
   fa:
-    rule: >
-      *da* (چون، از آن‌جا که) مانند *weil* علت را بیان می‌کند و آن هم جملهٔ
-      پیرو را آغاز می‌کند، پس فعل صرف‌شده به پایان جمله می‌رود. جملهٔ پیرو
-      با *da* بیشتر اول می‌آید و علتی را می‌گوید که شنونده از پیش می‌داند
-      یا می‌بیند؛ آن‌گاه جملهٔ پایه با فعلش آغاز می‌شود: *Da es kalt war,
-      bin ich nach Hause gegangen.* *da* در نوشتار رایج‌تر از گفتار است.
-      جملهٔ پیرو با *da*، برخلاف جملهٔ *weil*، به‌تنهایی پاسخ پرسش *Warum?*
-      نیست: *Warum kommst du nicht? – Weil ich krank bin.* این حرف ربط را با
-      قید *da* (آن‌جا، آن وقت) اشتباه نگیرید. پس از قید، فعل بلافاصله در
-      جایگاه دوم می‌آید: *Da ist der Bahnhof.* *Am Freitag kann ich nicht, da
-      habe ich Dienst.* پس به فعل نگاه کنید: اگر در پایان جمله باشد، *da*
-      یعنی «چون»؛ اگر بلافاصله پس از *da* بیاید، یعنی «آن‌جا» یا «آن وقت».
+    rule: |
+      در فارسی، به‌خصوص در نوشته، گاهی به‌جای «چون» می‌گوییم «از آن‌جا که»: «از آن‌جا که ماشین ندارم، با اتوبوس می‌روم». *da* همان «از آن‌جا که» است و مثل آن بیشتر در نوشته می‌آید. مثل *weil* یک [[nebensatz]] را شروع می‌کند، پس فعل آخر جمله می‌آید: *Da ich kein Auto habe, fahre ich mit dem Bus.*
+    points:
+      - |
+        جملهٔ *da* بیشتر اول می‌آید و دلیلی را می‌گوید که شنونده از قبل می‌داند یا می‌بیند. این جمله جای اول را می‌گیرد، پس [[hauptsatz]] با فعلش شروع می‌شود: *Da es kalt war, bin ich nach Hause gegangen.*
+      - |
+        جملهٔ *da* به‌تنهایی جواب سؤال *Warum?* (چرا) نمی‌شود. برای این جواب *weil* بیاورید: *Warum kommst du nicht mit? – Weil ich krank bin.*
+      - |
+        کلمهٔ *da* یک [[adverb]] هم هست، به معنای «آن‌جا» یا «آن وقت». بعد از این *da* فعل بلافاصله در [[position-2]] می‌آید: *Am Freitag kann ich nicht, da habe ich Dienst.* (جمعه نمی‌توانم، آن روز سر کارم)
+      - |
+        پس به فعل نگاه کنید. اگر فعل آخر جمله باشد، *da* یعنی «چون». اگر فعل بلافاصله بعد از *da* بیاید، *da* یعنی «آن‌جا» یا «آن وقت».
   de:
     rule: >
       *Da* nennt einen Grund, wie *weil*. Mit *da* beginnt auch ein
@@ -55,10 +52,39 @@ explanations:
       Ende, ist *da* ein Grund. Steht es direkt nach *da*, heißt *da* dort
       oder dann.
 
+patterns:
+  - slots:
+      - de: da
+        role: other
+      - de: es
+        role: subject
+      - de: stark
+        role: other
+      - de: regnet
+        role: verb-end
+  - slots:
+      - de: Da ich kein Auto habe,
+        role: other
+      - de: fahre
+        role: verb
+      - de: ich
+        role: subject
+      - de: mit dem Bus
+        role: other
+  - slots:
+      - de: da
+        role: other
+      - de: habe
+        role: verb
+      - de: ich
+        role: subject
+      - de: Dienst
+        role: object
+
 table:
   columns:
-    - { en: "*Da* clause (position 1)", fa: "جملهٔ پیرو با *da* (جایگاه اول)", de: "*Da*-Satz (Position 1)" }
-    - { en: "Main clause: verb first", fa: "جملهٔ پایه: اول فعل", de: "Hauptsatz: zuerst das Verb" }
+    - { en: "*Da* clause (position 1)", fa: "جملهٔ *da* (جای اول)", de: "*Da*-Satz (Position 1)" }
+    - { en: "Main clause: verb first", fa: "*Hauptsatz*: اول فعل", de: "Hauptsatz: zuerst das Verb" }
   rows:
     - ["Da es kalt war,", bin ich nach Hause gegangen.]
     - ["Da ich kein Auto habe,", fahre ich mit dem Bus.]
@@ -97,26 +123,26 @@ mistakes:
   - wrong: Da es kalt war, ich bin nach Hause gegangen.
     right: Da es kalt war, bin ich nach Hause gegangen.
     why:
-      en: "The *da* clause is position 1, so the main clause goes on with its verb: *bin ich*."
-      fa: "جملهٔ پیرو با *da* جایگاه اول است، پس جملهٔ پایه با فعلش ادامه می‌یابد: *bin ich*."
+      en: "The *da* clause takes position 1, so the [[hauptsatz]] goes on with its verb: *bin ich*."
+      fa: "جملهٔ *da* جای اول را گرفته است، پس [[hauptsatz]] با فعلش ادامه پیدا می‌کند: *bin ich*."
       de: "Der *da*-Satz ist Position 1. Danach kommt das Verb: *bin ich*."
   - wrong: Da ich habe keine Zeit, komme ich nicht.
     right: Da ich keine Zeit habe, komme ich nicht.
     why:
-      en: '*Da* meaning "because" sends the conjugated verb to the end: *da ich keine Zeit habe*.'
-      fa: "*da* به معنای «چون» فعل صرف‌شده را به پایان جمله می‌فرستد: *da ich keine Zeit habe*."
+      en: '*Da* meaning "because" starts a [[nebensatz]], so the verb goes to the end: *da ich keine Zeit habe*.'
+      fa: "*da* به معنای «چون» یک [[nebensatz]] را شروع می‌کند، پس فعل به آخر جمله می‌رود: *da ich keine Zeit habe*."
       de: "Wenn *da* einen Grund nennt, steht das konjugierte Verb am Ende: *da ich keine Zeit habe*."
   - wrong: Warum kommst du nicht? – Da ich krank bin.
     right: Warum kommst du nicht? – Weil ich krank bin.
     why:
-      en: "A clause alone that answers *Warum?* takes *weil*, not *da*."
-      fa: "جمله‌ای که به‌تنهایی پاسخ *Warum?* است با *weil* می‌آید، نه با *da*."
+      en: "A clause that answers *Warum?* on its own starts with *weil*, not with *da*."
+      fa: "جمله‌ای که به‌تنهایی جواب *Warum?* است با *weil* شروع می‌شود، نه با *da*."
       de: "Auf *Warum?* antwortet ein Satz allein mit *weil*, nicht mit *da*."
   - wrong: Siehst du die Post? Da die Bank ist.
     right: Siehst du die Post? Da ist die Bank.
     why:
-      en: 'Here *da* means "there": it is an adverb, so the verb follows it at once: *Da ist die Bank.*'
-      fa: "این‌جا *da* یعنی «آن‌جا» و قید است، پس فعل بلافاصله پس از آن می‌آید: *Da ist die Bank.*"
+      en: 'Here *da* means "there". It is an [[adverb]], so the verb comes right after it: *Da ist die Bank.*'
+      fa: "این‌جا *da* یعنی «آن‌جا» و یک [[adverb]] است. پس فعل بلافاصله بعد از آن می‌آید: *Da ist die Bank.*"
       de: "Hier heißt *da* dort. Es ist ein Adverb, darum kommt das Verb direkt danach: *Da ist die Bank.*"
 
 questions:
@@ -126,8 +152,8 @@ questions:
     options: [Denn, Da, Trotzdem]
     answer: Da
     explanation:
-      en: "The verb *hatte* is at the end and the clause gives the reason, so the conjunction *da*."
-      fa: "فعل *hatte* در پایان جمله است و جمله علت را می‌گوید، پس حرف ربط *da* می‌آید."
+      en: 'The verb *hatte* is at the end, and the clause gives the reason. So it is *da* meaning "because".'
+      fa: "فعل *hatte* آخر جمله است و جمله دلیل را می‌گوید. پس *da* به معنای «چون» درست است."
       de: "Das Verb *hatte* steht am Ende, und der Satz nennt den Grund. Darum die Konjunktion *da*."
   - id: gap-2
     type: gap-fill
@@ -135,8 +161,8 @@ questions:
     options: [Weil, Da, Denn]
     answer: Weil
     explanation:
-      en: "A clause alone that answers *Warum?* takes *weil*; *da* cannot stand alone as the answer."
-      fa: "جمله‌ای که به‌تنهایی پاسخ *Warum?* است با *weil* می‌آید؛ جملهٔ *da* نمی‌تواند تنها پاسخ باشد."
+      en: "A clause that answers *Warum?* on its own starts with *weil*. A *da* clause cannot be the answer alone."
+      fa: "جمله‌ای که به‌تنهایی جواب *Warum?* است با *weil* شروع می‌شود. جملهٔ *da* به‌تنهایی جواب نمی‌شود."
       de: "Ein Satz allein als Antwort auf *Warum?* beginnt mit *weil*. Ein *da*-Satz kann nicht allein antworten."
   - id: gap-3
     type: gap-fill
@@ -144,8 +170,8 @@ questions:
     options: [Weil, Obwohl, Da]
     answer: Da
     explanation:
-      en: 'The verb *habe* comes right after the gap, so it is the adverb *da*, "then".'
-      fa: "فعل *habe* بلافاصله پس از جای خالی آمده است، پس این قید *da* به معنای «آن وقت» است."
+      en: 'The verb *habe* comes right after the gap. So this *da* is the [[adverb]], meaning "then".'
+      fa: "فعل *habe* بلافاصله بعد از جای خالی آمده است. پس این‌جا *da* یک [[adverb]] است، به معنای «آن وقت»."
       de: "Das Verb *habe* steht direkt danach. Das ist das Adverb *da*: dann."
   - id: choice-1
     type: multiple-choice
@@ -153,8 +179,8 @@ questions:
     options: [ich musste warten., musste ich warten., ich warten musste.]
     answer: musste ich warten.
     explanation:
-      en: "The *da* clause is position 1, so the main clause starts with its verb: *musste ich*."
-      fa: "جملهٔ پیرو با *da* جایگاه اول است، پس جملهٔ پایه با فعلش آغاز می‌شود: *musste ich*."
+      en: "The *da* clause takes position 1, so the [[hauptsatz]] starts with its verb: *musste ich*."
+      fa: "جملهٔ *da* جای اول را گرفته است، پس [[hauptsatz]] با فعلش شروع می‌شود: *musste ich*."
       de: "Der *da*-Satz ist Position 1. Der Hauptsatz beginnt mit dem Verb: *musste ich*."
   - id: choice-2
     type: multiple-choice
@@ -163,7 +189,7 @@ questions:
     answer: es stark regnet.
     explanation:
       en: "Here *da* gives the reason, so the verb *regnet* goes to the end."
-      fa: "این‌جا *da* علت را می‌گوید، پس فعل *regnet* به پایان جمله می‌رود."
+      fa: "این‌جا *da* دلیل را می‌گوید، پس فعل *regnet* به آخر جمله می‌رود."
       de: "Hier nennt *da* den Grund. Darum steht das Verb *regnet* am Ende."
   - id: choice-3
     type: multiple-choice
@@ -171,8 +197,8 @@ questions:
     options: [Da steht mein Auto., "Am Montag? Da habe ich keine Zeit.", "Da es spät ist, fahre ich nach Hause."]
     answer: "Da es spät ist, fahre ich nach Hause."
     explanation:
-      en: 'Only there is the verb *ist* at the end of the *da* clause. In the others *da* means "there" or "then".'
-      fa: "فقط در این جمله فعل *ist* در پایان جملهٔ *da* است. در دو جملهٔ دیگر *da* یعنی «آن‌جا» یا «آن وقت»."
+      en: 'Only here is the verb *ist* at the end of the *da* clause. In the other two, *da* means "there" or "then".'
+      fa: "فقط در این جمله فعل *ist* آخر جملهٔ *da* است. در دو جملهٔ دیگر *da* یعنی «آن‌جا» یا «آن وقت»."
       de: "Nur hier steht das Verb *ist* am Ende vom *da*-Satz. In den anderen Sätzen heißt *da* dort oder dann."
   - id: choice-4
     type: multiple-choice
@@ -180,40 +206,40 @@ questions:
     options: [sie kann nicht kommen., kann sie nicht kommen., sie nicht kommen kann.]
     answer: kann sie nicht kommen.
     explanation:
-      en: "After the *da* clause comes the verb of the main clause: *kann sie*."
-      fa: "پس از جملهٔ پیرو با *da*، فعل جملهٔ پایه می‌آید: *kann sie*."
+      en: "After the *da* clause comes the verb of the [[hauptsatz]]: *kann sie*."
+      fa: "بعد از جملهٔ *da*، فعل [[hauptsatz]] می‌آید: *kann sie*."
       de: "Nach dem *da*-Satz kommt das Verb vom Hauptsatz: *kann sie*."
   - id: true-1
     type: true-false
     prompt: Da ich wenig Geld habe, kaufe ich kein neues Auto.
     answer: true
     explanation:
-      en: "*Habe* ends the *da* clause, and the main clause starts with its verb *kaufe*. The sentence is correct."
-      fa: "*habe* جملهٔ پیرو را می‌بندد و جملهٔ پایه با فعل *kaufe* آغاز می‌شود. جمله درست است."
+      en: "*Habe* ends the *da* clause, and the [[hauptsatz]] starts with its verb *kaufe*. The sentence is correct."
+      fa: "*habe* آخر جملهٔ *da* آمده است و [[hauptsatz]] با فعلش، یعنی *kaufe*، شروع می‌شود. جمله درست است."
       de: "*Habe* steht am Ende vom *da*-Satz, der Hauptsatz beginnt mit dem Verb *kaufe*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Da der Laden geschlossen ist, wir gehen zum Supermarkt.
     answer: false
     explanation:
-      en: "After the *da* clause the main clause starts with its verb: *gehen wir zum Supermarkt*."
-      fa: "پس از جملهٔ پیرو با *da*، جملهٔ پایه با فعلش آغاز می‌شود: *gehen wir zum Supermarkt*."
+      en: "After the *da* clause the [[hauptsatz]] starts with its verb: *gehen wir zum Supermarkt*."
+      fa: "بعد از جملهٔ *da*، [[hauptsatz]] با فعلش شروع می‌شود: *gehen wir zum Supermarkt*."
       de: "Nach dem *da*-Satz beginnt der Hauptsatz mit dem Verb: *gehen wir zum Supermarkt*."
   - id: true-3
     type: true-false
     prompt: Da hat sie recht.
     answer: true
     explanation:
-      en: 'Here *da* is the adverb ("there, in that"), so the verb *hat* follows it in position 2. The sentence is correct.'
-      fa: "این‌جا *da* قید است (یعنی «در این مورد»)، پس فعل *hat* در جایگاه دوم پس از آن می‌آید. جمله درست است."
+      en: 'Here *da* is the [[adverb]], meaning "in that", so the verb *hat* comes right after it, in [[position-2]]. The sentence is correct.'
+      fa: "این‌جا *da* یک [[adverb]] است، به معنای «در این مورد». پس فعل *hat* بلافاصله بعد از آن در [[position-2]] می‌آید. جمله درست است."
       de: "Hier ist *da* ein Adverb. Darum steht das Verb *hat* direkt danach, auf Position 2. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Da er keine Zeit hat, kommt er nicht mit.
     answer: true
     explanation:
-      en: "The verb *hat* is at the end of the *da* clause, and *kommt* starts the main clause. The sentence is correct."
-      fa: "فعل *hat* در پایان جملهٔ پیرو با *da* است و *kommt* جملهٔ پایه را آغاز می‌کند. جمله درست است."
+      en: "The verb *hat* is at the end of the *da* clause, and *kommt* starts the [[hauptsatz]]. The sentence is correct."
+      fa: "فعل *hat* آخر جملهٔ *da* آمده است و *kommt* اول [[hauptsatz]] است. جمله درست است."
       de: "Das Verb *hat* steht am Ende vom *da*-Satz, *kommt* beginnt den Hauptsatz. Der Satz ist richtig."
   - id: true-5
     type: true-false
@@ -221,63 +247,63 @@ questions:
     answer: false
     explanation:
       en: "*Da* gives the reason here, so its verb goes to the end: *da er keine Zeit hat*."
-      fa: "این‌جا *da* علت را می‌گوید، پس فعلش به پایان جمله می‌رود: *da er keine Zeit hat*."
+      fa: "این‌جا *da* دلیل را می‌گوید، پس فعلش به آخر جمله می‌رود: *da er keine Zeit hat*."
       de: "Hier nennt *da* den Grund. Darum steht das Verb am Ende: *da er keine Zeit hat*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Da ich morgen früh arbeiten ___ (müssen), gehe ich jetzt ins Bett.
     answers: [muss]
     explanation:
-      en: "In the *da* clause the modal verb comes last, in the form for *ich*: *muss*."
-      fa: "در جملهٔ پیرو با *da* فعل وجهی در آخر و با شناسهٔ اول‌شخص مفرد می‌آید: *muss*."
+      en: "In the *da* clause the [[modalverb]] comes last, in the form for *ich*: *muss*."
+      fa: "در جملهٔ *da*، [[modalverb]] آخر از همه می‌آید و با *ich* می‌شود *muss*."
       de: "Im *da*-Satz steht das Modalverb am Schluss, in der Form für *ich*: *muss*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Da der Kurs um acht Uhr ___ (anfangen), stehe ich um sieben auf.
     answers: [anfängt]
     explanation:
-      en: "In the *da* clause the separable verb is one word at the end: *anfängt*."
-      fa: "در جملهٔ پیرو با *da* فعل جداشدنی یک‌جا در پایان می‌آید: *anfängt*."
+      en: "In the *da* clause the [[trennbares-verb]] stays one word, at the end: *anfängt*."
+      fa: "در جملهٔ *da*، [[trennbares-verb]] جدا نمی‌شود و یک‌جا آخر جمله می‌آید: *anfängt*."
       de: "Im *da*-Satz steht das trennbare Verb zusammen am Ende: *anfängt*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Da das Wetter so schön ___ (sein), essen wir heute im Garten.
     answers: [ist]
     explanation:
-      en: "*Das Wetter* is third person singular, and the verb stands at the end of the *da* clause: *ist*."
-      fa: "*das Wetter* سوم‌شخص مفرد است و فعل در پایان جملهٔ پیرو با *da* می‌آید: *ist*."
+      en: "*Das Wetter* is like *es*, so the verb is *ist*, and it stands at the end of the *da* clause."
+      fa: "*das Wetter* (هوا) مثل *es* است، پس فعل *ist* است و آخر جملهٔ *da* می‌آید."
       de: "*Das Wetter* ist 3. Person Singular, das Verb steht am Ende vom *da*-Satz: *ist*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Da es schon spät war, ___ (nehmen) wir ein Taxi.
     answers: [nahmen]
     explanation:
-      en: "The main clause starts with its verb, in the *Präteritum* like *war*: *nahmen*."
-      fa: "جملهٔ پایه با فعلش آغاز می‌شود و مانند *war* در گذشتهٔ ساده (*Präteritum*) است: *nahmen*."
+      en: "The [[hauptsatz]] starts with its verb, in the [[praeteritum]] like *war*: *nahmen*."
+      fa: "[[hauptsatz]] با فعلش شروع می‌شود و فعل مثل *war* در [[praeteritum]] است: *nahmen*."
       de: "Der Hauptsatz beginnt mit dem Verb, im Präteritum wie *war*: *nahmen*."
   - id: order-1
     type: word-order
     answers:
       - ["da es kalt war,", bin, ich, nach Hause, gegangen]
     explanation:
-      en: "The *da* clause is position 1, so *bin* comes next, then the subject, and *gegangen* goes last."
-      fa: "جملهٔ پیرو با *da* جایگاه اول است، پس *bin*، سپس فاعل و در آخر *gegangen* می‌آید."
+      en: "The *da* clause takes position 1, so *bin* comes next, then the [[subjekt]], and *gegangen* goes last."
+      fa: "جملهٔ *da* جای اول را گرفته است، پس اول *bin* می‌آید، بعد [[subjekt]] و آخر از همه *gegangen*."
       de: "Der *da*-Satz ist Position 1. Dann kommt *bin*, danach das Subjekt, und *gegangen* steht am Ende."
   - id: order-2
     type: word-order
     answers:
       - ["wir bleiben heute zu Hause,", da, es, stark, regnet]
     explanation:
-      en: "*Da* starts the clause, then the subject, and the verb *regnet* comes last."
-      fa: "*da* جمله را آغاز می‌کند، سپس فاعل می‌آید و فعل *regnet* در آخر."
+      en: "*Da* starts the clause, then comes the [[subjekt]], and the verb *regnet* comes last."
+      fa: "*da* جمله را شروع می‌کند، بعد [[subjekt]] می‌آید و فعل *regnet* آخر از همه."
       de: "*Da* beginnt den Satz, dann kommt das Subjekt, das Verb *regnet* steht am Ende."
   - id: order-3
     type: word-order
     answers:
       - ["da ich kein Auto habe,", fahre, ich, mit dem Bus]
     explanation:
-      en: "After the *da* clause the main clause starts with its verb *fahre*, then the subject."
-      fa: "پس از جملهٔ پیرو با *da*، جملهٔ پایه با فعل *fahre* و سپس فاعل می‌آید."
+      en: "After the *da* clause the [[hauptsatz]] starts with its verb *fahre*, then comes the [[subjekt]]."
+      fa: "بعد از جملهٔ *da*، [[hauptsatz]] با فعلش، یعنی *fahre*، شروع می‌شود و بعد [[subjekt]] می‌آید."
       de: "Nach dem *da*-Satz kommt zuerst das Verb *fahre*, dann das Subjekt."
   - id: match-1
     type: matching
@@ -286,8 +312,8 @@ questions:
       - ["Da ich Durst habe,", trinke ich ein Glas Wasser.]
       - ["Da es dunkel wird,", mache ich das Licht an.]
     explanation:
-      en: "Each *da* clause gives the reason for its main clause: the broken lift, thirst, the dark."
-      fa: "هر جملهٔ پیرو با *da* علت جملهٔ پایهٔ خود را می‌گوید: آسانسور خراب، تشنگی، تاریکی."
+      en: "Each *da* clause gives the reason for its [[hauptsatz]]: the broken lift, thirst, the dark."
+      fa: "هر جملهٔ *da* دلیل [[hauptsatz]] خودش را می‌گوید: آسانسور خراب، تشنگی، تاریکی."
       de: "Jeder *da*-Satz nennt den Grund für seinen Hauptsatz: der kaputte Aufzug, der Durst, die Dunkelheit."
 
 review:

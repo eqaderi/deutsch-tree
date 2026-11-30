@@ -9,26 +9,30 @@ recogniseOnly: false
 prerequisites: [grammar-059]
 title:
   en: "Indefinite article"
-  fa: "حرف تعریف نامعین"
+  fa: "*unbestimmter Artikel* (حرف تعریف نامعین)"
   de: "Unbestimmter Artikel"
 
 explanations:
   en:
-    rule: >
-      The indefinite article is *ein* for masculine and neuter nouns and
-      *eine* for feminine ones: *ein Tisch*, *ein Buch*, *eine Lampe*. It is
-      used like English "a": for something new, or one of many. *Der*, *die*
-      and *das* name something already known: *Da ist ein Hund. Der Hund ist
-      groß.* *Ein* has no plural, so the plural stands without an article:
-      *ein Tisch – Tische*.
+    rule: |
+      English says "a dog" the first time, and "the dog" once the listener knows it. German does the same: first the [[unbestimmter-artikel]], then the [[bestimmter-artikel]]: *Da ist ein Hund. Der Hund ist groß.*
+    points:
+      - |
+        The [[unbestimmter-artikel]] is *ein* for [[maskulin]] and [[neutral]] nouns, and *eine* for [[feminin]] ones: *ein Tisch*, *ein Buch*, *eine Lampe*.
+      - |
+        Use it for something new, or for one of many: *Da kommt ein Bus.*
+      - |
+        *Ein* has no [[plural]], so a [[plural]] stands without an [[artikel]]: *ein Tisch – Tische*. English does the same: "a table", but "tables".
   fa:
-    rule: >
-      حرف تعریف نامعین برای اسم‌های مذکر و خنثی *ein* و برای اسم‌های مؤنث
-      *eine* است: *ein Tisch*، *ein Buch*، *eine Lampe*. کاربردش مانند «یک» یا
-      «ـی» در فارسی است: برای چیزی که تازه از آن سخن می‌گوییم یا یکی از چند
-      چیز است. *der*، *die* و *das* چیزی را نام می‌برند که شناخته است: *Da
-      ist ein Hund. Der Hund ist groß.* حرف تعریف *ein* جمع ندارد، پس اسم جمع
-      بدون حرف تعریف می‌آید: *ein Tisch – Tische*.
+    rule: |
+      در فارسی بار اول می‌گوییم «یک سگ» یا «سگی»، و وقتی شنونده آن را شناخت، فقط «سگ». در زبان آلمانی هم همین‌طور است: اول [[unbestimmter-artikel]] می‌آید و بعد [[bestimmter-artikel]]: *Da ist ein Hund. Der Hund ist groß.*
+    points:
+      - |
+        [[unbestimmter-artikel]] دو شکل دارد. شکل *ein* برای اسم [[maskulin]] و [[neutral]] است: *ein Tisch*، *ein Buch*. شکل *eine* برای اسم [[feminin]] است: *eine Lampe*.
+      - |
+        *ein* و *eine* را برای چیزی تازه یا یکی از چند چیز به کار ببرید: *Da kommt ein Bus.* (یک اتوبوس دارد می‌آید).
+      - |
+        *ein* شکل [[plural]] ندارد، پس اسم [[plural]] بدون [[artikel]] می‌آید: *ein Tisch – Tische*.
   de:
     rule: >
       Der unbestimmte Artikel ist *ein* bei maskulinen und neutralen Nomen und
@@ -39,7 +43,7 @@ explanations:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
     - { en: "With *ein*", fa: "با *ein*", de: "Mit *ein*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
@@ -47,6 +51,44 @@ table:
     - [die Lampe, eine Lampe, Das ist eine Lampe.]
     - [das Buch, ein Buch, Hier ist ein Buch.]
     - [die Tische (Plural), –, Das sind Tische.]
+
+# Two sentences about the same dog: the first brings it in with ein, the
+# second points back to it with der. The arrow runs from der Hund to ein Hund.
+diagrams:
+  - caption:
+      en: >
+        *Da ist ein Hund. Der Hund ist groß.* The first time, the dog is new: *ein Hund*. After that the listener knows it: *der Hund*. The arrow shows that both are the same dog.
+      fa: >
+        *Da ist ein Hund. Der Hund ist groß.* بار اول سگ تازه است: *ein Hund*. بعد شنونده آن را می‌شناسد: *der Hund*. فلش نشان می‌دهد که هر دو همان یک سگ‌اند.
+      de: >
+        *Da ist ein Hund. Der Hund ist groß.* Zuerst ist der Hund neu: *ein Hund*. Dann kennt man ihn: *der Hund*. Der Pfeil zeigt: Es ist derselbe Hund.
+    labels:
+      new:
+        en: new
+        fa: تازه
+        de: neu
+      known:
+        en: known
+        fa: شناخته‌شده
+        de: bekannt
+    svg: |
+      <svg viewBox="0 0 320 180">
+        <!-- Da ist ein Hund. -->
+        <rect class="surface" x="42" y="28" width="96" height="36"/>
+        <rect class="shade" x="142" y="28" width="120" height="36"/>
+        <text class="label" x="90" y="52" text-anchor="middle">Da ist</text>
+        <text class="label" x="202" y="52" text-anchor="middle">ein Hund.</text>
+        <text class="note" x="202" y="18" text-anchor="middle">{{new}}</text>
+        <!-- the arrow: der Hund points back to ein Hund -->
+        <polyline class="line" points="102,108 102,88 202,88 202,78"/>
+        <polygon class="line" points="196,78 208,78 202,68"/>
+        <!-- Der Hund ist groß. -->
+        <rect class="shade" x="42" y="110" width="120" height="36"/>
+        <rect class="surface" x="166" y="110" width="108" height="36"/>
+        <text class="label" x="102" y="134" text-anchor="middle">Der Hund</text>
+        <text class="label" x="220" y="134" text-anchor="middle">ist groß.</text>
+        <text class="note" x="102" y="166" text-anchor="middle">{{known}}</text>
+      </svg>
 
 examples:
   - de: Das ist ein Tisch.
@@ -84,20 +126,20 @@ mistakes:
   - wrong: Das ist ein Lampe.
     right: Das ist eine Lampe.
     why:
-      en: "*Lampe* is feminine, so *eine*: *eine Lampe*."
-      fa: "*Lampe* اسم مؤنث است، پس *eine* می‌آید: *eine Lampe*."
+      en: "*Lampe* is [[feminin]], so it takes *eine*: *eine Lampe*."
+      fa: "*Lampe* اسم [[feminin]] است، پس *eine* می‌گیرد: *eine Lampe*."
       de: "*Lampe* ist feminin. Darum *eine*: *eine Lampe*."
   - wrong: Das ist eine Buch.
     right: Das ist ein Buch.
     why:
-      en: "*Buch* is neuter, and neuter nouns take *ein*, like masculine ones."
-      fa: "*Buch* اسم خنثی است و اسم خنثی، مانند اسم مذکر، *ein* می‌گیرد."
+      en: "*Buch* is [[neutral]], and a [[neutral]] noun takes *ein*, like a [[maskulin]] one."
+      fa: "*Buch* اسم [[neutral]] است. اسم [[neutral]] هم، مثل اسم [[maskulin]]، *ein* می‌گیرد."
       de: "*Buch* ist neutral. Neutrale Nomen haben *ein*, wie maskuline Nomen."
   - wrong: Das sind eine Äpfel.
     right: Das sind Äpfel.
     why:
-      en: "*Ein* has no plural. A plural noun stands without an article here."
-      fa: "*ein* جمع ندارد. این‌جا اسم جمع بدون حرف تعریف می‌آید."
+      en: "*Ein* has no [[plural]], so *Äpfel* stands without an [[artikel]] here."
+      fa: "*ein* شکل [[plural]] ندارد، پس *Äpfel* این‌جا بدون [[artikel]] می‌آید."
       de: "*Ein* hat keinen Plural. Hier steht das Nomen ohne Artikel."
 
 questions:
@@ -107,8 +149,8 @@ questions:
     options: [ein, eine]
     answer: ein
     explanation:
-      en: "*Tisch* is masculine: *ein Tisch*."
-      fa: "*Tisch* اسم مذکر است: *ein Tisch*."
+      en: "*Tisch* is [[maskulin]]: *ein Tisch*."
+      fa: "*Tisch* اسم [[maskulin]] است: *ein Tisch*."
       de: "*Tisch* ist maskulin: *ein Tisch*."
   - id: gap-2
     type: gap-fill
@@ -116,8 +158,8 @@ questions:
     options: [ein, eine]
     answer: eine
     explanation:
-      en: "*Lampe* is feminine: *eine Lampe*."
-      fa: "*Lampe* اسم مؤنث است: *eine Lampe*."
+      en: "*Lampe* is [[feminin]]: *eine Lampe*."
+      fa: "*Lampe* اسم [[feminin]] است: *eine Lampe*."
       de: "*Lampe* ist feminin: *eine Lampe*."
   - id: gap-3
     type: gap-fill
@@ -125,8 +167,8 @@ questions:
     options: [ein, eine]
     answer: ein
     explanation:
-      en: "*Buch* is neuter, and neuter nouns take *ein*: *ein Buch*."
-      fa: "*Buch* اسم خنثی است و اسم خنثی *ein* می‌گیرد: *ein Buch*."
+      en: "*Buch* is [[neutral]], and a [[neutral]] noun takes *ein*: *ein Buch*."
+      fa: "*Buch* اسم [[neutral]] است و چنین اسمی *ein* می‌گیرد: *ein Buch*."
       de: "*Buch* ist neutral. Neutral heißt *ein*: *ein Buch*."
   - id: gap-4
     type: gap-fill
@@ -134,8 +176,8 @@ questions:
     options: [Ein, Eine]
     answer: Eine
     explanation:
-      en: "*Frau* is feminine: *eine Frau*."
-      fa: "*Frau* اسم مؤنث است: *eine Frau*."
+      en: "*Frau* is [[feminin]]: *eine Frau*."
+      fa: "*Frau* اسم [[feminin]] است: *eine Frau*."
       de: "*Frau* ist feminin: *eine Frau*."
   - id: gap-5
     type: gap-fill
@@ -143,8 +185,8 @@ questions:
     options: [ein, eine]
     answer: ein
     explanation:
-      en: "*Bus* is masculine: *ein Bus*."
-      fa: "*Bus* اسم مذکر است: *ein Bus*."
+      en: "*Bus* is [[maskulin]]: *ein Bus*."
+      fa: "*Bus* اسم [[maskulin]] است: *ein Bus*."
       de: "*Bus* ist maskulin: *ein Bus*."
   - id: gap-6
     type: gap-fill
@@ -152,8 +194,8 @@ questions:
     options: [ein, eine]
     answer: eine
     explanation:
-      en: "*Katze* is feminine: *eine Katze*."
-      fa: "*Katze* اسم مؤنث است: *eine Katze*."
+      en: "*Katze* is [[feminin]]: *eine Katze*."
+      fa: "*Katze* اسم [[feminin]] است: *eine Katze*."
       de: "*Katze* ist feminin: *eine Katze*."
   - id: choice-1
     type: multiple-choice
@@ -161,8 +203,8 @@ questions:
     options: [Das ist eine Uhr., Das ist ein Uhr., Das sind eine Uhren.]
     answer: Das ist eine Uhr.
     explanation:
-      en: "*Uhr* is feminine: *eine Uhr*. In the plural there is no *ein*: *Das sind Uhren.*"
-      fa: "*Uhr* اسم مؤنث است: *eine Uhr*. در جمع *ein* نمی‌آید: *Das sind Uhren.*"
+      en: "*Uhr* is [[feminin]]: *eine Uhr*. In the [[plural]] there is no *ein*: *Das sind Uhren.*"
+      fa: "*Uhr* اسم [[feminin]] است: *eine Uhr*. در [[plural]] *ein* نمی‌آید: *Das sind Uhren.*"
       de: "*Uhr* ist feminin: *eine Uhr*. Im Plural gibt es kein *ein*: *Das sind Uhren.*"
   - id: choice-2
     type: multiple-choice
@@ -170,88 +212,88 @@ questions:
     options: [Das sind Stühle., Das sind eine Stühle., Das sind ein Stühle.]
     answer: Das sind Stühle.
     explanation:
-      en: "*Ein* has no plural, so *Stühle* stands without an article."
-      fa: "*ein* جمع ندارد، پس *Stühle* بدون حرف تعریف می‌آید."
+      en: "*Ein* has no [[plural]], so *Stühle* stands without an [[artikel]]."
+      fa: "*ein* شکل [[plural]] ندارد، پس *Stühle* بدون [[artikel]] می‌آید."
       de: "*Ein* hat keinen Plural. *Stühle* steht ohne Artikel."
   - id: true-1
     type: true-false
     prompt: Das ist eine Tasche.
     answer: true
     explanation:
-      en: "*Tasche* is feminine: *eine Tasche*. The sentence is correct."
-      fa: "*Tasche* اسم مؤنث است: *eine Tasche*. جمله درست است."
+      en: "*Tasche* is [[feminin]]: *eine Tasche*. The sentence is correct."
+      fa: "*Tasche* اسم [[feminin]] است: *eine Tasche*. جمله درست است."
       de: "*Tasche* ist feminin: *eine Tasche*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Das ist ein Zeitung.
     answer: false
     explanation:
-      en: "*Zeitung* is feminine (*-ung*): *eine Zeitung*."
-      fa: "*Zeitung* اسم مؤنث است (*-ung*): *eine Zeitung*."
+      en: "*Zeitung* is [[feminin]] (*-ung*): *eine Zeitung*."
+      fa: "*Zeitung* اسم [[feminin]] است (*-ung*): *eine Zeitung*."
       de: "*Zeitung* ist feminin (*-ung*): *eine Zeitung*."
   - id: true-3
     type: true-false
     prompt: Ein Kind spielt im Garten.
     answer: true
     explanation:
-      en: "*Kind* is neuter: *ein Kind*. The sentence is correct."
-      fa: "*Kind* اسم خنثی است: *ein Kind*. جمله درست است."
+      en: "*Kind* is [[neutral]]: *ein Kind*. The sentence is correct."
+      fa: "*Kind* اسم [[neutral]] است: *ein Kind*. جمله درست است."
       de: "*Kind* ist neutral: *ein Kind*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Das ist ___ (ein) Brille.
     answers: [eine]
     explanation:
-      en: "*Brille* is feminine: *eine Brille*."
-      fa: "*Brille* اسم مؤنث است: *eine Brille*."
+      en: "*Brille* is [[feminin]]: *eine Brille*."
+      fa: "*Brille* اسم [[feminin]] است: *eine Brille*."
       de: "*Brille* ist feminin: *eine Brille*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Das ist ___ (ein) Fahrrad.
     answers: [ein]
     explanation:
-      en: "*Fahrrad* is neuter: *ein Fahrrad*."
-      fa: "*Fahrrad* اسم خنثی است: *ein Fahrrad*."
+      en: "*Fahrrad* is [[neutral]]: *ein Fahrrad*."
+      fa: "*Fahrrad* اسم [[neutral]] است: *ein Fahrrad*."
       de: "*Fahrrad* ist neutral: *ein Fahrrad*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: ___ (ein) Mann wartet vor der Tür.
     answers: [Ein]
     explanation:
-      en: "*Mann* is masculine: *ein Mann*."
-      fa: "*Mann* اسم مذکر است: *ein Mann*."
+      en: "*Mann* is [[maskulin]]: *ein Mann*."
+      fa: "*Mann* اسم [[maskulin]] است: *ein Mann*."
       de: "*Mann* ist maskulin: *ein Mann*."
   - id: typed-1
     type: typed-answer
     prompt: "Mit unbestimmtem Artikel: die Wohnung"
     answers: [eine Wohnung]
     explanation:
-      en: "*Wohnung* is feminine: *eine Wohnung*."
-      fa: "*Wohnung* اسم مؤنث است: *eine Wohnung*."
+      en: "*Wohnung* is [[feminin]]: *eine Wohnung*."
+      fa: "*Wohnung* اسم [[feminin]] است: *eine Wohnung*."
       de: "*Wohnung* ist feminin: *eine Wohnung*."
   - id: typed-2
     type: typed-answer
     prompt: "Mit unbestimmtem Artikel: das Zimmer"
     answers: [ein Zimmer]
     explanation:
-      en: "*Zimmer* is neuter: *ein Zimmer*."
-      fa: "*Zimmer* اسم خنثی است: *ein Zimmer*."
+      en: "*Zimmer* is [[neutral]]: *ein Zimmer*."
+      fa: "*Zimmer* اسم [[neutral]] است: *ein Zimmer*."
       de: "*Zimmer* ist neutral: *ein Zimmer*."
   - id: error-1
     type: find-error
     prompt: Das ist eine Computer.
     answer: eine
     explanation:
-      en: "*Computer* is masculine: *Das ist ein Computer.*"
-      fa: "*Computer* اسم مذکر است: *Das ist ein Computer.*"
+      en: "*Computer* is [[maskulin]]: *Das ist ein Computer.*"
+      fa: "*Computer* اسم [[maskulin]] است: *Das ist ein Computer.*"
       de: "*Computer* ist maskulin: *Das ist ein Computer.*"
   - id: error-2
     type: find-error
     prompt: Hier ist ein Tasse Tee.
     answer: ein
     explanation:
-      en: "*Tasse* is feminine: *Hier ist eine Tasse Tee.*"
-      fa: "*Tasse* اسم مؤنث است: *Hier ist eine Tasse Tee.*"
+      en: "*Tasse* is [[feminin]]: *Hier ist eine Tasse Tee.*"
+      fa: "*Tasse* اسم [[feminin]] است: *Hier ist eine Tasse Tee.*"
       de: "*Tasse* ist feminin: *Hier ist eine Tasse Tee.*"
   - id: order-1
     type: word-order
@@ -259,8 +301,8 @@ questions:
       - [ein Mann, wartet, vor der Tür]
       - [vor der Tür, wartet, ein Mann]
     explanation:
-      en: "The verb comes second. *Ein Mann* or the place can stand first."
-      fa: "فعل در جایگاه دوم می‌آید. *ein Mann* یا قید مکان می‌تواند در آغاز جمله باشد."
+      en: "The verb *wartet* stays in second place, [[position-2]]. *Ein Mann* or the place *vor der Tür* can come first."
+      fa: "فعل *wartet* جای دوم جمله است ([[position-2]]). اول جمله می‌تواند *ein Mann* بیاید یا *vor der Tür*."
       de: "Das Verb steht an Position 2. *Ein Mann* oder der Ort kann am Anfang stehen."
 
 review:

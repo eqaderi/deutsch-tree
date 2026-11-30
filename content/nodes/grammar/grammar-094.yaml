@@ -14,28 +14,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      So as not to repeat a noun with *ein* or *kein*, German uses *einer*
-      (one) and *keiner* (none) alone: *Ich brauche einen Stift. Hast du
-      einen?* – *Nein, ich habe keinen.* Without its noun the word shows the
-      gender itself: *einer* (masculine), *eine* (feminine), *eins*
-      (neuter, also *eines*); in the *Akkusativ* only the masculine changes:
-      *einen*. *Keiner*, *keine*, *keins* work the same way. *Ein* has no
-      plural, so for a plural, or for something you cannot count such as
-      *Milch*, the pronoun is *welche* (some): *Ich habe keine Milch mehr.
-      Hast du welche?* The answer "none" is then *keine*.
+    rule: |
+      English says "one" so as not to repeat a noun, and German says *einer*: *Ich brauche einen Stift. Hast du einen?* (Do you have one?) For "none" German says *keiner*: *Nein, ich habe keinen.*
+    points:
+      - |
+        Its ending is the last letter of the [[artikel]] of the noun it stands for. Instead of *ein Stift* (*der*) you say *einer*, instead of *eine Tasche* (*die*) *eine*, and instead of *ein Messer* (*das*) *eins* or *eines*. *Keiner*, *keine* and *keins* work the same way.
+      - |
+        In the [[akkusativ]] only *einer* changes, to *einen*, as *der* becomes *den*: *Hast du einen?*
+      - |
+        *Ein* has no [[plural]]. So for a plural, and for something you cannot count such as *Milch*, German uses *welche* (some): *Im Kühlschrank sind noch welche.* The answer "none" is then *keine*: *Nein, ich habe keine.*
   fa:
-    rule: >
-      در آلمانی برای این‌که اسمی که با *ein* یا *kein* آمده تکرار نشود،
-      *einer* (یکی) و *keiner* (هیچ‌کدام) را بی‌اسم به کار می‌بریم: *Ich
-      brauche einen Stift. Hast du einen?* (خودکار لازم دارم. یکی داری؟) –
-      *Nein, ich habe keinen.* (نه، ندارم.) این ضمیر مبهم چون اسمی پس از
-      خود ندارد، جنس را خودش نشان می‌دهد: *einer* برای مذکر، *eine* برای
-      مؤنث و *eins* (یا *eines*) برای خنثی. در حالت *Akkusativ* (حالت مفعولی)
-      فقط مذکر تغییر می‌کند: *einen*. *keiner*، *keine* و *keins* نیز همین
-      شکل‌ها را دارند. *ein* جمع ندارد؛ پس برای اسم جمع و برای چیزهای
-      ناشمردنی مانند *Milch* ضمیر *welche* (مقداری، چندتایی) به کار می‌رود:
-      *Ich habe keine Milch mehr. Hast du welche?* و پاسخ منفی آن *keine* است.
+    rule: |
+      در فارسی برای این‌که اسم تکرار نشود، «یکی» می‌گوییم: «خودکار لازم دارم، تو یکی داری؟» در زبان آلمانی *einer* همین کار را می‌کند: *Ich brauche einen Stift. Hast du einen?* جواب منفی با *keiner* است: *Nein, ich habe keinen.* (نه، ندارم)
+    points:
+      - |
+        آخر این کلمه همان حرف آخر [[artikel]] اسمی است که جایش آمده. به‌جای *ein Stift* (با *der*) می‌گویید *einer*، به‌جای *eine Tasche* (با *die*) می‌گویید *eine* و به‌جای *ein Messer* (با *das*) می‌گویید *eins* یا *eines*. با *keiner*، *keine* و *keins* هم همین‌طور است.
+      - |
+        در [[akkusativ]] فقط *einer* عوض می‌شود و *einen* می‌شود، همان‌طور که *der* می‌شود *den*: *Hast du einen?* (تو یکی داری؟)
+      - |
+        کلمهٔ *ein* شکل [[plural]] ندارد. پس برای اسم جمع، و برای چیزی که شمرده نمی‌شود مثل *Milch*، کلمهٔ *welche* (چندتایی، کمی) می‌آید: *Im Kühlschrank sind noch welche.* (هنوز چندتایی در یخچال هست). جواب منفی آن *keine* است: *Nein, ich habe keine.* (نه، ندارم)
   de:
     rule: >
       Man möchte ein Nomen mit *ein* oder *kein* nicht wiederholen. Dann sagt
@@ -46,13 +43,58 @@ explanations:
       *keine*, *keins* ist es genauso. *Ein* hat keinen Plural. Darum sagt man
       im Plural und bei Sachen wie *Milch* *welche*: *Ich habe keine Milch
       mehr. Hast du welche?* Die Antwort „nein“ heißt dann *keine*.
+# Two short exchanges: the pronoun in the answer (shaded) points back to the
+# noun it stands for. German only, so no labels.
+diagrams:
+  - caption:
+      en: >
+        *Ich brauche einen Stift. Hast du einen?* and *Wir brauchen Eier. Da
+        sind noch welche.* The word in the second sentence stands for the
+        noun in the first, so the noun is not said twice. *Einen* ends like
+        *den*, from *der Stift*; for a plural the word is *welche*.
+      fa: >
+        *Ich brauche einen Stift. Hast du einen?* و *Wir brauchen Eier. Da
+        sind noch welche.* کلمهٔ جملهٔ دوم جای اسمِ جملهٔ اول را می‌گیرد تا
+        اسم دوباره گفته نشود. آخر *einen* مثل *den* است، چون *Stift* با
+        *der* می‌آید؛ برای اسم جمع *welche* می‌آید.
+      de: >
+        *Ich brauche einen Stift. Hast du einen?* und *Wir brauchen Eier. Da
+        sind noch welche.* Das Wort im zweiten Satz steht für das Nomen im
+        ersten Satz. So sagt man das Nomen nicht zweimal.
+    svg: |
+      <svg viewBox="0 0 320 240">
+        <!-- Ich brauche einen Stift. Hast du einen? -->
+        <rect class="surface" x="2" y="8" width="112" height="36"/>
+        <rect class="shade" x="118" y="8" width="124" height="36"/>
+        <text class="label" x="58" y="32" text-anchor="middle">Ich brauche</text>
+        <text class="label" x="180" y="32" text-anchor="middle">einen Stift.</text>
+        <rect class="surface" x="2" y="76" width="80" height="36"/>
+        <rect class="shade" x="86" y="76" width="72" height="36"/>
+        <text class="label" x="42" y="100" text-anchor="middle">Hast du</text>
+        <text class="label" x="122" y="100" text-anchor="middle">einen?</text>
+        <polyline class="line" points="122,76 122,60 180,60 180,52"/>
+        <polygon class="line" points="175,53 185,53 180,46"/>
+        <text class="note" x="240" y="100" text-anchor="middle">der → einen</text>
+        <!-- Wir brauchen Eier. Da sind noch welche. -->
+        <rect class="surface" x="2" y="128" width="120" height="36"/>
+        <rect class="shade" x="126" y="128" width="64" height="36"/>
+        <text class="label" x="62" y="152" text-anchor="middle">Wir brauchen</text>
+        <text class="label" x="158" y="152" text-anchor="middle">Eier.</text>
+        <rect class="surface" x="2" y="196" width="114" height="36"/>
+        <rect class="shade" x="120" y="196" width="76" height="36"/>
+        <text class="label" x="59" y="220" text-anchor="middle">Da sind noch</text>
+        <text class="label" x="158" y="220" text-anchor="middle">welche.</text>
+        <line class="line" x1="158" y1="196" x2="158" y2="172"/>
+        <polygon class="line" points="153,173 163,173 158,166"/>
+        <text class="note" x="258" y="220" text-anchor="middle">Plural → welche</text>
+      </svg>
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
     - { en: "With *ein*", fa: "با *ein*", de: "Mit *ein*" }
-    - { en: "Pronoun (*Nominativ*)", fa: "ضمیر (حالت *Nominativ*)", de: Pronomen (Nominativ) }
-    - { en: "Pronoun (*Akkusativ*)", fa: "ضمیر (حالت *Akkusativ*)", de: Pronomen (Akkusativ) }
+    - { en: "Pronoun (*Nominativ*)", fa: "ضمیر (*Nominativ*)", de: Pronomen (Nominativ) }
+    - { en: "Pronoun (*Akkusativ*)", fa: "ضمیر (*Akkusativ*)", de: Pronomen (Akkusativ) }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Stift, ein Stift, einer / keiner, einen / keinen, "Hast du einen? – Nein, ich habe keinen."]
@@ -90,26 +132,26 @@ mistakes:
   - wrong: Ich brauche einen Stift. Hast du ein?
     right: Ich brauche einen Stift. Hast du einen?
     why:
-      en: "*Stift* is masculine and the object, so the pronoun is *einen*. Without a noun, *ein* alone is not used."
-      fa: "*Stift* اسم مذکر و مفعول است، پس ضمیر *einen* است. *ein* به‌تنهایی و بی‌اسم به کار نمی‌رود."
+      en: "*Stift* goes with *der* and is the [[objekt]], so it is in the [[akkusativ]]: *einen*. Without a noun, *ein* alone is not used."
+      fa: "*Stift* با *der* می‌آید و [[objekt]] جمله است، پس در [[akkusativ]] است: *einen*. کلمهٔ *ein* بدون اسم به کار نمی‌رود."
       de: "*Stift* ist maskulin und das Objekt. Darum *einen*. *Ein* allein ohne Nomen sagt man nicht."
   - wrong: Wir brauchen Tomaten. Hast du eine?
     right: Wir brauchen Tomaten. Hast du welche?
     why:
-      en: "*Tomaten* is a plural, and *ein* has no plural: *welche*."
-      fa: "*Tomaten* جمع است و *ein* جمع ندارد: *welche*."
+      en: "*Tomaten* is a [[plural]], and *ein* has no plural form: *welche*."
+      fa: "*Tomaten* [[plural]] است و *ein* شکل جمع ندارد: *welche*."
       de: "*Tomaten* ist Plural, und *ein* hat keinen Plural: *welche*."
   - wrong: Das Messer? Hier ist keiner.
     right: Das Messer? Hier ist keins.
     why:
-      en: "*Messer* is neuter, so the pronoun is *keins* (or *keines*)."
-      fa: "*Messer* اسم خنثی است، پس ضمیر *keins* (یا *keines*) است."
+      en: "*Messer* goes with *das*, so the word ends in *-s* like *das*: *keins* (or *keines*)."
+      fa: "*Messer* با *das* می‌آید، پس کلمه مثل *das* به *-s* تمام می‌شود: *keins* (یا *keines*)."
       de: "*Messer* ist neutral. Darum *keins* (oder *keines*)."
   - wrong: Hast du Geld? – Nein, ich habe nicht welche.
     right: Hast du Geld? – Nein, ich habe keins.
     why:
-      en: 'The answer "none" is a form of *kein*; *Geld* is neuter: *keins*.'
-      fa: "برای پاسخ منفی، شکلی از *kein* می‌آید؛ *Geld* اسم خنثی است: *keins*."
+      en: 'The answer "none" is a form of *kein*. *Geld* goes with *das*: *keins*.'
+      fa: "جواب منفی یکی از شکل‌های *kein* است. *Geld* با *das* می‌آید: *keins*."
       de: "Die negative Antwort ist eine Form von *kein*. *Geld* ist neutral: *keins*."
 
 questions:
@@ -119,8 +161,8 @@ questions:
     options: [einen, eine, eins]
     answer: einen
     explanation:
-      en: "*Regenschirm* is masculine and the object: *einen*."
-      fa: "*Regenschirm* اسم مذکر و مفعول است: *einen*."
+      en: "*Regenschirm* goes with *der* and is the [[objekt]], so it is in the [[akkusativ]]: *einen*."
+      fa: "*Regenschirm* با *der* می‌آید و [[objekt]] جمله است، پس در [[akkusativ]] است: *einen*."
       de: "*Regenschirm* ist maskulin und das Objekt: *einen*."
   - id: gap-2
     type: gap-fill
@@ -128,8 +170,8 @@ questions:
     options: [eine, einer, eins]
     answer: eine
     explanation:
-      en: "*Bank* is feminine: *eine*."
-      fa: "*Bank* اسم مؤنث است: *eine*."
+      en: "*Bank* goes with *die*, so the word ends in *-e* like *die*: *eine*."
+      fa: "*Bank* با *die* می‌آید، پس کلمه مثل *die* به *-e* تمام می‌شود: *eine*."
       de: "*Bank* ist feminin: *eine*."
   - id: gap-3
     type: gap-fill
@@ -137,8 +179,8 @@ questions:
     options: [welche, eine, keine]
     answer: welche
     explanation:
-      en: "You cannot count *Butter*, so the pronoun is *welche*."
-      fa: "*Butter* ناشمردنی است، پس ضمیر *welche* می‌آید."
+      en: "You cannot count *Butter*, so the word is *welche*."
+      fa: "*Butter* شمرده نمی‌شود، پس *welche* می‌آید."
       de: "*Butter* kann man nicht zählen. Darum *welche*."
   - id: gap-4
     type: gap-fill
@@ -146,8 +188,8 @@ questions:
     options: [keinen, keiner, keins]
     answer: keinen
     explanation:
-      en: "*Hund* is masculine and the object: *keinen*."
-      fa: "*Hund* اسم مذکر و مفعول است: *keinen*."
+      en: "*Hund* goes with *der* and is the [[objekt]], so it is in the [[akkusativ]]: *keinen*."
+      fa: "*Hund* با *der* می‌آید و [[objekt]] جمله است، پس در [[akkusativ]] است: *keinen*."
       de: "*Hund* ist maskulin und das Objekt: *keinen*."
   - id: gap-5
     type: gap-fill
@@ -155,8 +197,8 @@ questions:
     options: [einer, einen, eins]
     answer: einer
     explanation:
-      en: "*Stuhl* is masculine and the subject of *ist*: *einer*."
-      fa: "*Stuhl* اسم مذکر و فاعل *ist* است: *einer*."
+      en: "*Stuhl* goes with *der* and is the [[subjekt]] of *ist*, so it is in the [[nominativ]]: *einer*."
+      fa: "*Stuhl* با *der* می‌آید و [[subjekt]] فعل *ist* است، پس در [[nominativ]] است: *einer*."
       de: "*Stuhl* ist maskulin und das Subjekt von *ist*: *einer*."
   - id: choice-1
     type: multiple-choice
@@ -164,8 +206,8 @@ questions:
     options: [welche, eine, einer]
     answer: welche
     explanation:
-      en: "*Äpfel* is a plural, and *ein* has no plural: *welche*."
-      fa: "*Äpfel* جمع است و *ein* جمع ندارد: *welche*."
+      en: "*Äpfel* is a [[plural]], and *ein* has no plural form: *welche*."
+      fa: "*Äpfel* [[plural]] است و *ein* شکل جمع ندارد: *welche*."
       de: "*Äpfel* ist Plural, und *ein* hat keinen Plural: *welche*."
   - id: choice-2
     type: multiple-choice
@@ -173,8 +215,8 @@ questions:
     options: [keins, keinen, keiner]
     answer: keins
     explanation:
-      en: "*Auto* is neuter: *keins* (or *keines*)."
-      fa: "*Auto* اسم خنثی است: *keins* (یا *keines*)."
+      en: "*Auto* goes with *das*, so the word ends in *-s* like *das*: *keins* (or *keines*)."
+      fa: "*Auto* با *das* می‌آید، پس کلمه مثل *das* به *-s* تمام می‌شود: *keins* (یا *keines*)."
       de: "*Auto* ist neutral: *keins* (oder *keines*)."
   - id: choice-3
     type: multiple-choice
@@ -182,80 +224,80 @@ questions:
     options: [Die Person hat Brötchen., Die Person hat keine Brötchen., Die Person möchte Brötchen kaufen.]
     answer: Die Person hat Brötchen.
     explanation:
-      en: "*Welche* stands for *Brötchen*: she has some."
-      fa: "*welche* به جای *Brötchen* آمده است: آن شخص چند تا نان دارد."
+      en: "*Welche* stands for *Brötchen*: the person has some."
+      fa: "*welche* جای *Brötchen* آمده است: آن آدم چندتا نان دارد."
       de: "*Welche* steht für *Brötchen*: Die Person hat Brötchen."
   - id: true-1
     type: true-false
     prompt: Hast du Kinder? – Nein, ich habe keine.
     answer: true
     explanation:
-      en: '*Kinder* is a plural; the answer "none" is *keine*. The sentence is correct.'
-      fa: "*Kinder* جمع است و پاسخ منفی *keine* است. جمله درست است."
+      en: '*Kinder* is a [[plural]], and the answer "none" is then *keine*. The sentence is correct.'
+      fa: "*Kinder* [[plural]] است و جواب منفی *keine* است. جمله درست است."
       de: "*Kinder* ist Plural, die negative Antwort ist *keine*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Ich brauche einen Stift. Hast du ein?
     answer: false
     explanation:
-      en: "*Stift* is masculine and the object: *Hast du einen?*"
-      fa: "*Stift* اسم مذکر و مفعول است: *Hast du einen?*"
+      en: "*Stift* goes with *der* and is the [[objekt]], so it is in the [[akkusativ]]: *Hast du einen?*"
+      fa: "*Stift* با *der* می‌آید و [[objekt]] جمله است، پس در [[akkusativ]] است: *Hast du einen?*"
       de: "*Stift* ist maskulin und das Objekt: *Hast du einen?*"
   - id: true-3
     type: true-false
     prompt: Möchtest du eine Banane? – Danke, ich habe schon eine.
     answer: true
     explanation:
-      en: "*Banane* is feminine: *eine*. The sentence is correct."
-      fa: "*Banane* اسم مؤنث است: *eine*. جمله درست است."
+      en: "*Banane* goes with *die*: *eine*. The sentence is correct."
+      fa: "*Banane* با *die* می‌آید: *eine*. جمله درست است."
       de: "*Banane* ist feminin: *eine*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich suche einen Parkplatz, aber hier ist ___ (kein) frei.
     answers: [keiner]
     explanation:
-      en: "*Parkplatz* is masculine and the subject of *ist*: *keiner*."
-      fa: "*Parkplatz* اسم مذکر و فاعل *ist* است: *keiner*."
+      en: "*Parkplatz* goes with *der* and is the [[subjekt]] of *ist*, so it is in the [[nominativ]]: *keiner*."
+      fa: "*Parkplatz* با *der* می‌آید و [[subjekt]] فعل *ist* است، پس در [[nominativ]] است: *keiner*."
       de: "*Parkplatz* ist maskulin und das Subjekt von *ist*: *keiner*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Wir haben keine Eier mehr. Kannst du ___ (welch-) kaufen?
     answers: [welche]
     explanation:
-      en: "*Eier* is a plural: *welche*."
-      fa: "*Eier* جمع است: *welche*."
+      en: "*Eier* is a [[plural]]: *welche*."
+      fa: "*Eier* [[plural]] است: *welche*."
       de: "*Eier* ist Plural: *welche*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Hast du ein Handy? – Ja, natürlich habe ich ___ (ein).
     answers: [eins, eines]
     explanation:
-      en: "*Handy* is neuter: *eins* (or *eines*)."
-      fa: "*Handy* اسم خنثی است: *eins* (یا *eines*)."
+      en: "*Handy* goes with *das*: *eins* (or *eines*)."
+      fa: "*Handy* با *das* می‌آید: *eins* (یا *eines*)."
       de: "*Handy* ist neutral: *eins* (oder *eines*)."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Ich möchte eine Zeitung kaufen, aber am Kiosk gibt es ___ (kein) mehr.
     answers: [keine]
     explanation:
-      en: "*Zeitung* is feminine: *keine*."
-      fa: "*Zeitung* اسم مؤنث است: *keine*."
+      en: "*Zeitung* goes with *die*: *keine*."
+      fa: "*Zeitung* با *die* می‌آید: *keine*."
       de: "*Zeitung* ist feminin: *keine*."
   - id: error-1
     type: find-error
     prompt: Wir brauchen Tomaten. Hast du eine?
     answer: eine
     explanation:
-      en: "*Tomaten* is a plural: *Hast du welche?*"
-      fa: "*Tomaten* جمع است: *Hast du welche?*"
+      en: "*Tomaten* is a [[plural]]: *Hast du welche?*"
+      fa: "*Tomaten* [[plural]] است: *Hast du welche?*"
       de: "*Tomaten* ist Plural: *Hast du welche?*"
   - id: error-2
     type: find-error
     prompt: Das Messer ist kaputt. Hast du noch einen?
     answer: einen
     explanation:
-      en: "*Messer* is neuter: *Hast du noch eins?*"
-      fa: "*Messer* اسم خنثی است: *Hast du noch eins?*"
+      en: "*Messer* goes with *das*: *Hast du noch eins?*"
+      fa: "*Messer* با *das* می‌آید: *Hast du noch eins?*"
       de: "*Messer* ist neutral: *Hast du noch eins?*"
   - id: match-1
     type: matching
@@ -265,8 +307,8 @@ questions:
       - [das Heft – Hast du ___?, eins]
       - [die Kekse – Hast du ___?, welche]
     explanation:
-      en: "The pronoun in the *Akkusativ* shows the gender: *einen*, *eine*, *eins*, and *welche* for a plural."
-      fa: "ضمیر در حالت *Akkusativ* جنس را نشان می‌دهد: *einen*، *eine*، *eins* و برای جمع *welche*."
+      en: "Each word is the [[objekt]], so it is in the [[akkusativ]]. *Der Stift* gives *einen*, *die Tasche* gives *eine*, *das Heft* gives *eins*, and a [[plural]] gives *welche*."
+      fa: "هر کدام [[objekt]] جمله است، پس در [[akkusativ]] است. برای *der Stift* کلمهٔ *einen* می‌آید، برای *die Tasche* کلمهٔ *eine*، برای *das Heft* کلمهٔ *eins* و برای اسم جمع کلمهٔ *welche*."
       de: "Das Pronomen im Akkusativ zeigt das Genus: *einen*, *eine*, *eins*, im Plural *welche*."
 
 review:

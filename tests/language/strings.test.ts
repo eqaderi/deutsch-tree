@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { describe, expect, it } from 'vitest'
 import { persianProblem } from '../../src/content-pipeline/persian-texts.ts'
 import { allStrings } from '../../src/language/index.tsx'
@@ -45,6 +46,24 @@ function markedAsInContent(text: string): string {
   return text.replace(/⁦([^⁩]*)⁩/g, '*$1*')
 }
 
+/**
+ * The bookish words of the register table in content/persian-style.md, §1:
+ * its first column, each cell split at «،» and without an English note in
+ * brackets («صورت (of a word or a verb)» is «صورت»).
+ */
+async function bookishWordsInTheStyleGuide(): Promise<string[]> {
+  const guide = await readFile(new URL('../../content/persian-style.md', import.meta.url), 'utf8')
+  const lines = guide.split('\n').map((line) => line.trim())
+  const header = lines.indexOf('| Bookish (avoid) | Everyday |')
+  const end = lines.findIndex((line, index) => index > header && !line.startsWith('|'))
+  // After the header comes the |---|---| line, then one row per word.
+  return lines
+    .slice(header + 2, end)
+    .flatMap((row) => (row.split('|')[1] ?? '').replace(/\(.*?\)/g, '').split('،'))
+    .map((word) => word.trim())
+    .filter((word) => word !== '')
+}
+
 describe('interface strings', () => {
   it('offers English, Persian and simple German', () => {
     expect(Object.keys(allStrings).sort()).toEqual(['de', 'en', 'fa'])
@@ -65,6 +84,47 @@ describe('interface strings', () => {
       .map(({ path, text }) => [path, persianProblem(markedAsInContent(text))])
       .filter(([, problem]) => problem !== undefined)
     expect(problems).toEqual([])
+  })
+
+  it('reads the bookish words from the register table of content/persian-style.md', async () => {
+    // A known sample, so that a change to the table's form fails here rather than emptying the list.
+    expect(await bookishWordsInTheStyleGuide()).toEqual(
+      expect.arrayContaining([
+        'پاسخ',
+        'آغاز کردن',
+        'آغاز',
+        'نخست',
+        'پس از',
+        'اکنون',
+        'صورت',
+        'رویداد',
+        'دشوار',
+        'برگزیدن',
+        'فرهنگ لغت',
+      ]),
+    )
+  })
+
+  it('uses the everyday words of content/persian-style.md, not the bookish ones it replaces', async () => {
+    // The bookish column of the register table (§1), and the words of the "Not" column of the app
+    // table (§3) that are wrong in every sense; that column also holds words, such as «امتحان»,
+    // that are right in another sense.
+    const avoided = [
+      ...(await bookishWordsInTheStyleGuide()),
+      'واژگان',
+      'نادرست',
+      'آزمون آزمایشی',
+      'فایل شنیداری',
+      'هم‌گروهی',
+      'خطا',
+    ]
+    // A word counts where it starts a word, so «واژه‌ها» and «تازه‌ترین» are caught too, and «می‌مانند» is not «مانند».
+    const found = persianStrings().flatMap(({ path, text }) =>
+      avoided
+        .filter((word) => new RegExp(`(?<![\\p{L}\\p{M}\\u200C])${word}`, 'u').test(text))
+        .map((word) => `${path}: ${word}`),
+    )
+    expect(found).toEqual([])
   })
 
   it('writes numbers in Persian digits in Persian, and in Latin digits otherwise', () => {

@@ -14,28 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Bevor* (before) starts a subordinate clause, so the conjugated verb
-      goes to the end: *Ruf bitte an, bevor du kommst.* What the main clause
-      says happens first; what the *bevor* clause says comes later. Both
-      clauses usually have the same tense. The *bevor* clause can also come
-      first; then the main clause starts with its verb: *Bevor ich ins Bett
-      gehe, lese ich noch ein bisschen.* Do not mix up *bevor* with the
-      preposition *vor*, which goes with a noun in the *Dativ*: *vor dem
-      Essen*, but *bevor wir essen*. And "before that", without a clause or
-      a noun, is the adverb *vorher*: *Ich gehe ins Kino, aber vorher esse
-      ich etwas.*
+    rule: |
+      English says "before the meal" and "before we eat" with the same word. German does not: before a noun it is the [[praeposition]] *vor* (*vor dem Essen*), before a whole clause it is *bevor* (*bevor wir essen*).
+    points:
+      - |
+        *Bevor* starts a [[nebensatz]], so the [[konjugiertes-verb]] goes to the end of the clause: *Ruf bitte an, bevor du kommst.* A [[trennbares-verb]] stays one word at the end: *bevor ich losfahre*.
+      - |
+        What the [[hauptsatz]] says happens first; what the *bevor* clause says comes later. In *Ich wasche mir die Hände, bevor ich esse.* the washing comes first.
+      - |
+        The *bevor* clause can also come first. Then it takes position 1, and the [[hauptsatz]] starts with its verb: *Bevor ich ins Bett gehe, lese ich noch ein bisschen.*
+      - |
+        After *vor* the noun is in the [[dativ]]: *vor dem Essen*. "Before that" on its own is the [[adverb]] *vorher*, and the verb comes right after it: *Ich gehe ins Kino, aber vorher esse ich etwas.*
   fa:
-    rule: >
-      *bevor* (پیش از آن‌که) جملهٔ پیرو را آغاز می‌کند، پس فعل صرف‌شده به
-      پایان جمله می‌رود: *Ruf bitte an, bevor du kommst.* کاری که جملهٔ پایه
-      می‌گوید اول رخ می‌دهد و کاری که جملهٔ پیرو با *bevor* می‌گوید پس از
-      آن. زمان فعل در هر دو جمله معمولاً یکی است. جملهٔ پیرو با *bevor*
-      می‌تواند اول هم بیاید؛ آن‌گاه جملهٔ پایه با فعلش آغاز می‌شود: *Bevor
-      ich ins Bett gehe, lese ich noch ein bisschen.* *bevor* را با حرف اضافهٔ
-      *vor* اشتباه نگیرید. *vor* پیش از اسم می‌آید و حالت *Dativ* می‌خواهد:
-      *vor dem Essen*، ولی *bevor wir essen*. «پیش از آن» بدون جمله و بدون
-      اسم، قید *vorher* است: *Ich gehe ins Kino, aber vorher esse ich etwas.*
+    rule: |
+      در فارسی پیش از اسم می‌گوییم «قبل از غذا» و پیش از یک جملهٔ کامل «قبل از این‌که غذا بخوریم». در زبان آلمانی هم کلمه عوض می‌شود: *vor dem Essen* و *bevor wir essen*. پس *bevor* همان «قبل از این‌که» است.
+    points:
+      - |
+        *bevor* یک [[nebensatz]] را شروع می‌کند، پس [[konjugiertes-verb]] به آخر آن می‌رود: *Ruf bitte an, bevor du kommst.* (قبل از این‌که بیایی، لطفاً زنگ بزن). یک [[trennbares-verb]] هم یک‌جا آخر جمله می‌آید: *bevor ich losfahre*.
+      - |
+        کار [[hauptsatz]] اول انجام می‌شود و کار جملهٔ *bevor* بعد از آن. در *Ich wasche mir die Hände, bevor ich esse.* اول دستم را می‌شویم و بعد غذا می‌خورم.
+      - |
+        جملهٔ *bevor* می‌تواند اول هم بیاید. آن‌وقت جای اول را می‌گیرد و [[hauptsatz]] با فعلش شروع می‌شود: *Bevor ich ins Bett gehe, lese ich noch ein bisschen.* (قبل از این‌که بخوابم، کمی کتاب می‌خوانم)
+      - |
+        *vor* یک [[praeposition]] است و اسم بعد از آن در [[dativ]] می‌آید: *vor dem Essen*. «قبل از آن»، تنها و بدون جمله یا اسم، *vorher* است و فعل بلافاصله پشت سرش می‌آید: *Ich gehe ins Kino, aber vorher esse ich etwas.*
   de:
     rule: >
       Mit *bevor* beginnt ein Nebensatz. Das konjugierte Verb steht am Ende:
@@ -48,12 +49,36 @@ explanations:
       Essen*, aber *bevor wir essen*. Ohne Satz und ohne Nomen sagt man
       *vorher*: *Ich gehe ins Kino, aber vorher esse ich etwas.*
 
+patterns:
+  - slots:
+      - de: bevor
+        role: other
+      - de: ich
+        role: subject
+      - de: ins Bett
+        role: other
+      - de: gehe
+        role: verb-end
+  - slots:
+      - de: Bevor ich ins Bett gehe,
+        role: other
+      - de: lese
+        role: verb
+      - de: ich
+        role: subject
+      - de: noch ein bisschen
+        role: other
+
 table:
   columns:
-    - { en: "Main clause: this comes first", fa: "جملهٔ پایه: این اول رخ می‌دهد", de: "Hauptsatz: das passiert zuerst" }
+    - {
+        en: "Main clause: this comes first",
+        fa: "*Hauptsatz*: این اول اتفاق می‌افتد",
+        de: "Hauptsatz: das passiert zuerst",
+      }
     - {
         en: "*Bevor* clause: this comes later",
-        fa: "جملهٔ پیرو با *bevor*: این بعد رخ می‌دهد",
+        fa: "جملهٔ *bevor*: این بعد اتفاق می‌افتد",
         de: "*Bevor*-Satz: das passiert danach",
       }
   rows:
@@ -62,6 +87,41 @@ table:
     - ["Wir kaufen noch Brot,", bevor der Laden zumacht.]
     - ["Lies den Vertrag genau,", bevor du ihn unterschreibst.]
     - ["Sie hat in Wien gewohnt,", bevor sie nach Berlin gezogen ist.]
+
+# Two rows: the same two clauses in both orders. The bevor clause is shaded,
+# and under each clause it says whether it happens first or then: the bevor
+# clause always happens later, also when it stands first.
+diagrams:
+  - caption:
+      en: >
+        *Ruf bitte an, bevor du kommst.* The *bevor* clause, shaded, always
+        happens later, also when it comes first in the sentence.
+      fa: >
+        *Ruf bitte an, bevor du kommst.* جملهٔ *bevor*، که رنگی است، همیشه
+        بعد اتفاق می‌افتد، حتی وقتی اول جمله می‌آید.
+      de: >
+        *Ruf bitte an, bevor du kommst.* Der *bevor*-Satz passiert immer
+        danach, auch wenn er zuerst steht.
+    labels:
+      first: { en: first, fa: اول, de: zuerst }
+      then: { en: then, fa: بعد, de: danach }
+    svg: |
+      <svg viewBox="0 0 320 190">
+        <!-- the main clause first -->
+        <rect class="surface" x="8" y="28" width="148" height="36"/>
+        <rect class="shade" x="160" y="28" width="152" height="36"/>
+        <text class="label" x="82" y="52" text-anchor="middle">Ruf bitte an,</text>
+        <text class="label" x="236" y="52" text-anchor="middle">bevor du kommst.</text>
+        <text class="note" x="82" y="86" text-anchor="middle">{{first}}</text>
+        <text class="note" x="236" y="86" text-anchor="middle">{{then}}</text>
+        <!-- the bevor clause first -->
+        <rect class="shade" x="8" y="116" width="148" height="36"/>
+        <rect class="surface" x="160" y="116" width="152" height="36"/>
+        <text class="label" x="82" y="140" text-anchor="middle">Bevor du kommst,</text>
+        <text class="label" x="236" y="140" text-anchor="middle">ruf bitte an.</text>
+        <text class="note" x="82" y="174" text-anchor="middle">{{then}}</text>
+        <text class="note" x="236" y="174" text-anchor="middle">{{first}}</text>
+      </svg>
 
 examples:
   - de: Ruf bitte an, bevor du kommst.
@@ -93,32 +153,32 @@ mistakes:
   - wrong: Vor ich esse, wasche ich mir die Hände.
     right: Bevor ich esse, wasche ich mir die Hände.
     why:
-      en: "Before a clause with a subject and a verb it is *bevor*. *Vor* goes only before a noun: *vor dem Essen*."
-      fa: "پیش از جمله‌ای با فاعل و فعل *bevor* می‌آید. *vor* فقط پیش از اسم می‌آید: *vor dem Essen*."
+      en: "Before a clause with a subject and a verb it is *bevor*. *Vor* is a [[praeposition]] and goes only before a noun: *vor dem Essen*."
+      fa: "پیش از جمله‌ای با فاعل و فعل *bevor* می‌آید. *vor* یک [[praeposition]] است و فقط پیش از اسم می‌آید: *vor dem Essen*."
       de: "Vor einem Satz mit Subjekt und Verb steht *bevor*. *Vor* steht nur vor einem Nomen: *vor dem Essen*."
   - wrong: Ich trinke einen Kaffee bevor dem Unterricht.
     right: Ich trinke einen Kaffee vor dem Unterricht.
     why:
-      en: "Before a noun it is the preposition *vor*, with the *Dativ*: *vor dem Unterricht*."
-      fa: "پیش از اسم حرف اضافهٔ *vor* می‌آید، با حالت *Dativ*: *vor dem Unterricht*."
+      en: "Before a noun it is the [[praeposition]] *vor*, and the noun is in the [[dativ]]: *vor dem Unterricht*."
+      fa: "پیش از اسم *vor* می‌آید و اسم در [[dativ]] است: *vor dem Unterricht*."
       de: "Vor einem Nomen steht die Präposition *vor*, mit Dativ: *vor dem Unterricht*."
   - wrong: Bevor du gehst ins Bett, putz dir die Zähne.
     right: Bevor du ins Bett gehst, putz dir die Zähne.
     why:
-      en: "In the *bevor* clause the conjugated verb *gehst* goes to the end."
-      fa: "در جملهٔ پیرو با *bevor* فعل صرف‌شدهٔ *gehst* به پایان جمله می‌رود."
+      en: "The *bevor* clause is a [[nebensatz]], so its verb *gehst* goes to the end."
+      fa: "جملهٔ *bevor* یک [[nebensatz]] است، پس فعل *gehst* به آخر آن می‌رود."
       de: "Im *bevor*-Satz steht das konjugierte Verb *gehst* am Ende."
   - wrong: Bevor ich frühstücke, ich dusche.
     right: Bevor ich frühstücke, dusche ich.
     why:
-      en: "The *bevor* clause is position 1, so the main clause starts with its verb: *dusche ich*."
-      fa: "جملهٔ پیرو با *bevor* جایگاه اول است، پس جملهٔ پایه با فعلش آغاز می‌شود: *dusche ich*."
+      en: "The *bevor* clause takes position 1, so the [[hauptsatz]] starts with its verb: *dusche ich*."
+      fa: "جملهٔ *bevor* جای اول را گرفته است، پس [[hauptsatz]] با فعلش شروع می‌شود: *dusche ich*."
       de: "Der *bevor*-Satz ist Position 1. Danach kommt sofort das Verb: *dusche ich*."
   - wrong: Bevor ich fahre los, rufe ich dich an.
     right: Bevor ich losfahre, rufe ich dich an.
     why:
-      en: "In the *bevor* clause a separable verb is one word at the end: *losfahre*."
-      fa: "در جملهٔ پیرو با *bevor* فعل جداشدنی یک‌جا در پایان جمله می‌آید: *losfahre*."
+      en: "In the *bevor* clause a [[trennbares-verb]] stays one word, at the end: *losfahre*."
+      fa: "در جملهٔ *bevor*، [[trennbares-verb]] یک‌جا آخر جمله می‌آید: *losfahre*."
       de: "Im *bevor*-Satz steht ein trennbares Verb zusammen am Ende: *losfahre*."
 
 questions:
@@ -129,7 +189,7 @@ questions:
     answer: bevor
     explanation:
       en: "A clause with a subject and a verb follows, so *bevor*."
-      fa: "پس از جای خالی جمله‌ای با فاعل و فعل می‌آید، پس *bevor*."
+      fa: "بعد از جای خالی جمله‌ای با فاعل و فعل می‌آید، پس *bevor* لازم است."
       de: "Danach kommt ein Satz mit Subjekt und Verb. Darum *bevor*."
   - id: gap-2
     type: gap-fill
@@ -137,8 +197,8 @@ questions:
     options: [Bevor, Vor, Vorher]
     answer: Vor
     explanation:
-      en: "A noun follows, *dem Frühstück*, so the preposition *vor*."
-      fa: "پس از جای خالی اسم می‌آید (*dem Frühstück*)، پس حرف اضافهٔ *vor*."
+      en: "A noun follows, *dem Frühstück*, so the [[praeposition]] *vor*."
+      fa: "بعد از جای خالی اسم می‌آید (*dem Frühstück*)، پس [[praeposition]] لازم است: *vor*."
       de: "Danach kommt ein Nomen, *dem Frühstück*. Darum die Präposition *vor*."
   - id: gap-3
     type: gap-fill
@@ -146,8 +206,8 @@ questions:
     options: [vorher, bevor, vor]
     answer: vorher
     explanation:
-      en: 'No clause and no noun follows; the verb *esse* comes right after the gap. So the adverb *vorher*, "before that".'
-      fa: "پس از جای خالی نه جملهٔ پیرو می‌آید و نه اسم، بلکه بی‌درنگ فعل *esse*. پس قید *vorher* یعنی «پیش از آن»."
+      en: 'Neither a clause nor a noun follows: the verb *esse* comes right after the gap. So the [[adverb]] *vorher*, "before that".'
+      fa: "بعد از جای خالی نه جمله می‌آید و نه اسم، بلکه بلافاصله فعل *esse*. پس *vorher* می‌آید، یعنی «قبل از آن»."
       de: "Danach kommt kein Nebensatz und kein Nomen, sondern sofort das Verb *esse*. Darum *vorher*."
   - id: gap-4
     type: gap-fill
@@ -155,8 +215,8 @@ questions:
     options: [fahren los, los fahren, losfahren]
     answer: losfahren
     explanation:
-      en: "In the *bevor* clause the separable verb is one word at the end: *losfahren*."
-      fa: "در جملهٔ پیرو با *bevor* فعل جداشدنی یک‌جا در پایان جمله می‌آید: *losfahren*."
+      en: "In the *bevor* clause the [[trennbares-verb]] stays one word, at the end: *losfahren*."
+      fa: "در جملهٔ *bevor*، [[trennbares-verb]] یک‌جا آخر جمله می‌آید: *losfahren*."
       de: "Im *bevor*-Satz steht das trennbare Verb zusammen am Ende: *losfahren*."
   - id: choice-1
     type: multiple-choice
@@ -164,8 +224,8 @@ questions:
     options: [ich trinke einen Kaffee., trinke ich einen Kaffee., einen Kaffee ich trinke.]
     answer: trinke ich einen Kaffee.
     explanation:
-      en: "The *bevor* clause is position 1, so the main clause starts with its verb: *trinke ich*."
-      fa: "جملهٔ پیرو با *bevor* جایگاه اول است، پس جملهٔ پایه با فعلش آغاز می‌شود: *trinke ich*."
+      en: "The *bevor* clause takes position 1, so the [[hauptsatz]] starts with its verb: *trinke ich*."
+      fa: "جملهٔ *bevor* جای اول را گرفته است، پس [[hauptsatz]] با فعلش شروع می‌شود: *trinke ich*."
       de: "Der *bevor*-Satz ist Position 1. Der Hauptsatz beginnt mit dem Verb: *trinke ich*."
   - id: choice-2
     type: multiple-choice
@@ -174,7 +234,7 @@ questions:
     answer: bevor du isst.
     explanation:
       en: "Before a clause it is *bevor*, and its verb *isst* goes to the end."
-      fa: "پیش از جمله *bevor* می‌آید و فعل آن، *isst*، به پایان جمله می‌رود."
+      fa: "پیش از جمله *bevor* می‌آید و فعل آن، *isst*، آخر جمله است."
       de: "Vor einem Satz steht *bevor*. Das Verb *isst* steht am Ende."
   - id: choice-3
     type: multiple-choice
@@ -182,16 +242,16 @@ questions:
     options: [Ich frühstücke., Ich lese die Zeitung., Ich mache beides zur gleichen Zeit.]
     answer: Ich lese die Zeitung.
     explanation:
-      en: "The main clause happens first, the *bevor* clause later: first the paper, then breakfast."
-      fa: "کار جملهٔ پایه اول رخ می‌دهد و کار جملهٔ پیرو با *bevor* پس از آن: اول روزنامه، سپس صبحانه."
+      en: "The [[hauptsatz]] happens first, the *bevor* clause later: first the paper, then breakfast."
+      fa: "کار [[hauptsatz]] اول انجام می‌شود و کار جملهٔ *bevor* بعد از آن. پس اول روزنامه، بعد صبحانه."
       de: "Der Hauptsatz passiert zuerst, der *bevor*-Satz danach: erst die Zeitung, dann das Frühstück."
   - id: true-1
     type: true-false
     prompt: Bevor du gehst, mach bitte das Licht aus.
     answer: true
     explanation:
-      en: "*Gehst* is at the end of the *bevor* clause, and the main clause starts with its verb. The sentence is correct."
-      fa: "*gehst* در پایان جملهٔ پیرو با *bevor* است و جملهٔ پایه با فعلش آغاز می‌شود. جمله درست است."
+      en: "*Gehst* is at the end of the *bevor* clause, and the [[hauptsatz]] starts with its verb. The sentence is correct."
+      fa: "*gehst* آخر جملهٔ *bevor* است و [[hauptsatz]] با فعلش شروع می‌شود. جمله درست است."
       de: "*Gehst* steht am Ende vom *bevor*-Satz, der Hauptsatz beginnt mit dem Verb. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -207,63 +267,63 @@ questions:
     answer: false
     explanation:
       en: "After the *bevor* clause the verb comes first: *…, decke ich den Tisch.*"
-      fa: "پس از جملهٔ پیرو با *bevor* فعل اول می‌آید: *…, decke ich den Tisch.*"
+      fa: "بعد از جملهٔ *bevor* اول فعل می‌آید: *…, decke ich den Tisch.*"
       de: "Nach dem *bevor*-Satz kommt zuerst das Verb: *…, decke ich den Tisch.*"
   - id: true-4
     type: true-false
     prompt: Ich lerne die Wörter, bevor ich den Test schreibe.
     answer: true
     explanation:
-      en: "*Bevor* with *schreibe* at the end. The sentence is correct."
-      fa: "*bevor* با *schreibe* در پایان جمله. جمله درست است."
+      en: "*Bevor*, with *schreibe* at the end. The sentence is correct."
+      fa: "*bevor* آمده و *schreibe* آخر جمله است. جمله درست است."
       de: "*Bevor* mit *schreibe* am Ende. Der Satz ist richtig."
   - id: true-5
     type: true-false
     prompt: Bevor der Film anfängt, kaufen wir Popcorn.
     answer: true
     explanation:
-      en: "The separable verb *anfängt* is one word at the end, and the main clause starts with *kaufen*. The sentence is correct."
-      fa: "فعل جداشدنی *anfängt* یک‌جا در پایان آمده و جملهٔ پایه با *kaufen* آغاز می‌شود. جمله درست است."
+      en: "The [[trennbares-verb]] *anfängt* is one word at the end, and the [[hauptsatz]] starts with *kaufen*. The sentence is correct."
+      fa: "*anfängt* یک‌جا آخر جملهٔ *bevor* آمده است، چون این‌جا [[trennbares-verb]] جدا نمی‌شود. [[hauptsatz]] هم با *kaufen* شروع می‌شود. جمله درست است."
       de: "Das trennbare Verb *anfängt* steht zusammen am Ende, der Hauptsatz beginnt mit *kaufen*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Bevor du ___ (losfahren), ruf mich bitte an.
     answers: [losfährst]
     explanation:
-      en: "With *du*: *fährst*, and the separable verb is one word at the end: *losfährst*."
-      fa: "با *du* می‌شود *fährst* و فعل جداشدنی یک‌جا در پایان جمله می‌آید: *losfährst*."
+      en: "With *du*, *fahren* becomes *fährst*. The [[trennbares-verb]] stays one word, at the end: *losfährst*."
+      fa: "با *du*، فعل *fahren* می‌شود *fährst*. [[trennbares-verb]] یک‌جا آخر جمله می‌آید: *losfährst*."
       de: "Bei *du*: *fährst*. Das trennbare Verb steht zusammen am Ende: *losfährst*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: ___ (vor / bevor) wir essen, waschen wir uns die Hände.
     answers: [Bevor]
     explanation:
-      en: "A clause with a subject and a verb follows: *bevor*."
-      fa: "پس از جای خالی جمله‌ای با فاعل و فعل می‌آید: *bevor*."
+      en: "A clause with a subject and a verb follows, so *bevor*."
+      fa: "بعد از جای خالی جمله‌ای با فاعل و فعل می‌آید، پس *bevor* لازم است."
       de: "Danach kommt ein Satz mit Subjekt und Verb: *bevor*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: ___ (vor / bevor) dem Essen waschen wir uns die Hände.
     answers: [Vor]
     explanation:
-      en: "A noun follows, *dem Essen*: the preposition *vor*."
-      fa: "پس از جای خالی اسم می‌آید (*dem Essen*): حرف اضافهٔ *vor*."
+      en: "A noun follows, *dem Essen*, so the [[praeposition]] *vor*."
+      fa: "بعد از جای خالی اسم می‌آید (*dem Essen*)، پس [[praeposition]] لازم است: *vor*."
       de: "Danach kommt ein Nomen, *dem Essen*: die Präposition *vor*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Bevor ich ins Bett gehe, ___ (putzen) ich mir die Zähne.
     answers: [putze]
     explanation:
-      en: "The *bevor* clause is position 1, so the verb *putze* comes next, before *ich*."
-      fa: "جملهٔ پیرو با *bevor* جایگاه اول است، پس فعل *putze* پیش از *ich* می‌آید."
+      en: "The *bevor* clause takes position 1, so the verb *putze* comes next, before *ich*."
+      fa: "جملهٔ *bevor* جای اول را گرفته است، پس فعل *putze* قبل از *ich* می‌آید."
       de: "Der *bevor*-Satz ist Position 1. Danach kommt das Verb *putze*, vor *ich*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Lies den Vertrag genau, bevor du ihn ___ (unterschreiben).
     answers: [unterschreibst]
     explanation:
-      en: "With *du* the verb is *unterschreibst*, at the end of the *bevor* clause. *Unter-* is not separated here."
-      fa: "با *du* فعل *unterschreibst* است و در پایان جملهٔ پیرو با *bevor* می‌آید. *unter-* در این فعل جدا نمی‌شود."
+      en: "With *du* the verb is *unterschreibst*, at the end of the *bevor* clause. *Unterschreiben* is an [[untrennbares-verb]], so *unter-* stays on."
+      fa: "با *du* فعل *unterschreibst* است و آخر جملهٔ *bevor* می‌آید. *unterschreiben* یک [[untrennbares-verb]] است، پس *unter-* جدا نمی‌شود."
       de: "Bei *du* heißt das Verb *unterschreibst*. Es steht am Ende vom *bevor*-Satz. *Unter-* trennt man hier nicht."
   - id: error-1
     type: find-error
@@ -271,31 +331,31 @@ questions:
     answer: vor
     explanation:
       en: "A clause follows, so *bevor*: *…, bevor der Supermarkt zumacht.*"
-      fa: "پس از آن جمله می‌آید، پس *bevor*: *…, bevor der Supermarkt zumacht.*"
+      fa: "بعد از آن یک جمله می‌آید، پس *bevor* لازم است: *…, bevor der Supermarkt zumacht.*"
       de: "Danach kommt ein Satz. Darum *bevor*: *…, bevor der Supermarkt zumacht.*"
   - id: error-2
     type: find-error
     prompt: Bevor dem Konzert essen wir etwas.
     answer: Bevor
     explanation:
-      en: "A noun follows, so the preposition *vor*: *Vor dem Konzert essen wir etwas.*"
-      fa: "پس از آن اسم می‌آید، پس حرف اضافهٔ *vor*: *Vor dem Konzert essen wir etwas.*"
+      en: "A noun follows, so the [[praeposition]] *vor*: *Vor dem Konzert essen wir etwas.*"
+      fa: "بعد از آن اسم می‌آید، پس [[praeposition]] لازم است: *Vor dem Konzert essen wir etwas.*"
       de: "Danach kommt ein Nomen. Darum die Präposition *vor*: *Vor dem Konzert essen wir etwas.*"
   - id: order-1
     type: word-order
     answers:
       - ["bevor ich ins Bett gehe,", lese, ich, ein bisschen]
     explanation:
-      en: "The *bevor* clause is position 1, so the verb *lese* comes next, then the subject."
-      fa: "جملهٔ پیرو با *bevor* جایگاه اول است، پس فعل *lese* و سپس فاعل می‌آید."
+      en: "The *bevor* clause takes position 1, so the verb *lese* comes next, then the subject."
+      fa: "جملهٔ *bevor* جای اول را گرفته است، پس اول فعل *lese* می‌آید و بعد فاعل."
       de: "Der *bevor*-Satz ist Position 1. Dann kommt das Verb *lese*, danach das Subjekt."
   - id: order-2
     type: word-order
     answers:
       - ["ruf mich bitte an,", bevor, du, losfährst]
     explanation:
-      en: "*Bevor* starts the clause, then the subject, and the separable verb *losfährst* comes last as one word."
-      fa: "*bevor* جمله را آغاز می‌کند، سپس فاعل می‌آید و فعل جداشدنی *losfährst* یک‌جا در آخر."
+      en: "*Bevor* starts the clause, then the subject, and the [[trennbares-verb]] *losfährst* comes last, as one word."
+      fa: "*bevor* جمله را شروع می‌کند، بعد فاعل می‌آید و آخر از همه *losfährst*، یک‌جا."
       de: "*Bevor* beginnt den Satz, dann kommt das Subjekt, das trennbare Verb *losfährst* steht zusammen am Ende."
   - id: match-1
     type: matching
@@ -304,8 +364,8 @@ questions:
       - [bevor, wir essen]
       - [vorher, esse ich etwas]
     explanation:
-      en: "*Vor* comes before a noun, *bevor* before a clause with the verb at the end, and *vorher* stands alone, so the verb follows it."
-      fa: "*vor* پیش از اسم می‌آید، *bevor* پیش از جمله‌ای که فعلش در پایان است، و *vorher* تنها می‌آید و فعل پس از آن."
+      en: "*Vor* comes before a noun, *bevor* before a clause with its verb at the end, and *vorher* stands alone, with the verb right after it."
+      fa: "*vor* پیش از اسم می‌آید و *bevor* پیش از جمله‌ای که فعلش آخر است. *vorher* تنها می‌آید و فعل بلافاصله پشت سرش."
       de: "*Vor* steht vor einem Nomen, *bevor* vor einem Satz mit dem Verb am Ende. *Vorher* steht allein, danach kommt das Verb."
 
 review:

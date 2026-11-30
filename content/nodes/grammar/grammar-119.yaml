@@ -9,32 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-191, grammar-192]
 title:
   en: "Temporal: *am*, *um*, *im*, *von … bis*, *ab*"
-  fa: "حرف‌های اضافهٔ زمان: *am*، *um*، *im*، *von … bis*، *ab*"
+  fa: "*Präposition* (حرف اضافه) برای زمان: *am*، *um*، *im* …"
   de: "Zeit: *am*, *um*, *im*, *von … bis*, *ab*"
 
 explanations:
   en:
-    rule: >
-      To say when, German uses a few fixed prepositions. *Am* goes with days,
-      dates and times of day: *am Montag*, *am 3. Mai*, *am Abend*, *am
-      Wochenende*. The one exception is *in der Nacht*. *Um* goes with clock
-      times: *um 8 Uhr*, *um halb sieben*. *Im* goes with months and seasons:
-      *im Februar*, *im Sommer*. *Am* is short for *an dem* and *im* for *in
-      dem*: the article is in the *Dativ*. *Von … bis* gives a start and an
-      end: *von Montag bis Freitag*. *Ab* gives only the start: *ab Montag*,
-      from Monday on. A year takes no preposition: *Ich bin 1998 geboren*, or
-      *im Jahr 1998*.
+    rule: |
+      English says "on Monday", "at eight" and "in July", and German works much the same: *am Montag*, *um acht*, *im Juli*. Each kind of time has its own [[praeposition|preposition]], so learn them together.
+    points:
+      - |
+        *Am* goes with days, dates and times of day: *am Montag*, *am 3. Mai*, *am Abend*, *am Wochenende*. The one exception is the night: *in der Nacht*.
+      - |
+        *Um* goes with clock times: *um 8 Uhr*, *um halb sieben*.
+      - |
+        *Im* goes with months and seasons: *im Februar*, *im Sommer*. *Am* is short for *an dem* and *im* for *in dem*, so the [[artikel|article]] in them is in the [[dativ]].
+      - |
+        *Von … bis* gives a start and an end: *von Montag bis Freitag*. *Ab* gives only the start: *ab Montag* (from Monday on).
   fa:
-    rule: >
-      آلمانی برای بیان زمان چند حرف اضافهٔ ثابت دارد. *am* با روزهای هفته،
-      تاریخ و بخش‌های روز می‌آید: *am Montag*، *am 3. Mai*، *am Abend* و *am
-      Wochenende*. تنها استثنا *in der Nacht* است. *um* با ساعت می‌آید: *um
-      8 Uhr* و *um halb sieben*. *im* با ماه‌ها و فصل‌ها می‌آید: *im Februar*
-      و *im Sommer*. *am* کوتاه‌شدهٔ *an dem* است و *im* کوتاه‌شدهٔ *in dem*؛
-      یعنی حرف تعریف در حالت *Dativ* (حالت مفعول باواسطه) است. *von … bis*
-      آغاز و پایان یک بازه را نشان می‌دهد: *von Montag bis Freitag*. *ab* فقط
-      آغاز را می‌گوید: *ab Montag*، یعنی از دوشنبه به بعد. سال حرف اضافه
-      نمی‌گیرد: *Ich bin 1998 geboren* یا *im Jahr 1998*.
+    rule: |
+      در فارسی برای زمان اغلب [[praeposition]] نمی‌گذاریم: «دوشنبه می‌آیم»، «ساعت هشت می‌آیم». در زبان آلمانی پیش از زمان یک [[praeposition]] می‌آید و هر نوع زمان [[praeposition]] خودش را دارد: *am Montag*، *um acht*، *im Juli*. این‌ها را با هم یاد بگیرید.
+    points:
+      - |
+        *am* با روزهای هفته، تاریخ و بخش‌های روز می‌آید: *am Montag* (دوشنبه)، *am 3. Mai* (سوم مه)، *am Abend* (سر شب)، *am Wochenende* (آخر هفته). فقط *Nacht* (شب) فرق دارد: *in der Nacht*.
+      - |
+        *um* با ساعت می‌آید: *um 8 Uhr* (ساعت هشت)، *um halb sieben* (ساعت شش و نیم).
+      - |
+        *im* با ماه‌ها و فصل‌ها می‌آید: *im Februar* (در فوریه)، *im Sommer* (در تابستان). *am* کوتاه‌شدهٔ *an dem* است و *im* کوتاه‌شدهٔ *in dem*، پس [[artikel]] داخل آن‌ها در [[dativ]] است.
+      - |
+        *von … bis* شروع و آخر را می‌گوید: *von Montag bis Freitag* (از دوشنبه تا جمعه). *ab* فقط شروع را می‌گوید: *ab Montag* (از دوشنبه به بعد).
   de:
     rule: >
       Für die Zeit gibt es feste Präpositionen. *Am* steht bei Tagen, beim
@@ -49,9 +51,9 @@ explanations:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Dativ*", fa: "حالت *Dativ*", de: Dativ }
-    - { en: With the preposition, fa: با حرف اضافه, de: Mit Präposition }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Dativ*", fa: "*Dativ*", de: Dativ }
+    - { en: With the preposition, fa: "با *Präposition*", de: Mit Präposition }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Montag, dem Montag, am Montag (an dem), Am Montag arbeite ich.]
@@ -69,7 +71,7 @@ diagrams:
         on.
       fa: >
         یک هفته از دوشنبه (*Mo*) تا یکشنبه (*So*). *von Montag bis Freitag*
-        آغاز و پایان دارد. *ab Samstag* فقط آغاز دارد و پیکان ادامه پیدا
+        شروع و آخر دارد. *ab Samstag* فقط شروع دارد و فلش ادامه پیدا
         می‌کند.
       de: >
         Eine Woche von Montag (*Mo*) bis Sonntag (*So*). *Von Montag bis
@@ -153,20 +155,20 @@ mistakes:
   - wrong: Wir fahren in Juli nach Spanien.
     right: Wir fahren im Juli nach Spanien.
     why:
-      en: "A month needs the article too: *in dem Juli*, always shortened to *im Juli*."
-      fa: "ماه هم حرف تعریف می‌خواهد: *in dem Juli* که همیشه کوتاه می‌شود: *im Juli*."
+      en: "A month needs the [[artikel|article]] too: *in dem Juli*, always shortened to *im Juli*."
+      fa: "ماه هم [[artikel]] لازم دارد: *in dem Juli*، که همیشه کوتاه می‌شود *im Juli*."
       de: "Beim Monat braucht man auch den Artikel: *in dem Juli*, immer kurz *im Juli*."
   - wrong: Ich bin in 1998 geboren.
     right: Ich bin 1998 geboren.
     why:
-      en: 'English says "in 1998"; German puts no preposition before a year, or says *im Jahr 1998*.'
-      fa: "در انگلیسی می‌گویند *in 1998*، ولی آلمانی پیش از سال حرف اضافه نمی‌گذارد؛ یا می‌گوید *im Jahr 1998*."
+      en: 'English says "in 1998", but German puts no [[praeposition|preposition]] before a year. You can also say *im Jahr 1998*.'
+      fa: "پیش از سال [[praeposition]] نمی‌آید، مثل «سال ۱۹۹۸» در فارسی: *Ich bin 1998 geboren.* می‌شود *im Jahr 1998* هم گفت."
       de: "Vor einer Jahreszahl steht keine Präposition. Man kann auch sagen: *im Jahr 1998*."
   - wrong: Ich arbeite am Nacht.
     right: Ich arbeite in der Nacht.
     why:
       en: "*Nacht* is the exception among the times of day: *am Morgen*, *am Abend*, but *in der Nacht*."
-      fa: "*Nacht* در میان بخش‌های روز استثناست: *am Morgen* و *am Abend*، ولی *in der Nacht*."
+      fa: "شب در میان بخش‌های روز فرق دارد: *am Morgen* و *am Abend*، ولی *in der Nacht*."
       de: "*Nacht* ist die Ausnahme: *am Morgen*, *am Abend*, aber *in der Nacht*."
   - wrong: Im Montag habe ich frei.
     right: Am Montag habe ich frei.
@@ -210,7 +212,7 @@ questions:
     answer: in der
     explanation:
       en: "*Nacht* is the exception: *in der Nacht*, not *am*."
-      fa: "*Nacht* استثناست: *in der Nacht*، نه *am*."
+      fa: "شب فرق دارد: *in der Nacht*، نه *am*."
       de: "*Nacht* ist die Ausnahme: *in der Nacht*, nicht *am*."
   - id: gap-5
     type: gap-fill
@@ -219,7 +221,7 @@ questions:
     answer: bis
     explanation:
       en: "*Von … bis* gives the start and the end: *von Montag bis Freitag*."
-      fa: "*von … bis* آغاز و پایان را نشان می‌دهد: *von Montag bis Freitag*."
+      fa: "*von … bis* شروع و آخر را می‌گوید: *von Montag bis Freitag*."
       de: "*Von … bis* sagt Anfang und Ende: *von Montag bis Freitag*."
   - id: choice-1
     type: multiple-choice
@@ -236,8 +238,8 @@ questions:
     options: ["1990", im 1990, in 1990]
     answer: "1990"
     explanation:
-      en: "A year stands alone, with no preposition: *Er ist 1990 geboren*."
-      fa: "سال تنها و بدون حرف اضافه می‌آید: *Er ist 1990 geboren*."
+      en: "A year stands alone, with no [[praeposition|preposition]]: *Er ist 1990 geboren.*"
+      fa: "سال بدون [[praeposition]] می‌آید: *Er ist 1990 geboren.*"
       de: "Vor der Jahreszahl steht keine Präposition: *Er ist 1990 geboren*."
   - id: choice-3
     type: multiple-choice
@@ -245,8 +247,8 @@ questions:
     options: [ab, um, im]
     answer: ab
     explanation:
-      en: "*Ab* gives a start with no end: *ab heute*, from today on."
-      fa: "*ab* آغازی را می‌گوید که پایان ندارد: *ab heute*، یعنی از امروز به بعد."
+      en: "*Ab* gives a start with no end: *ab heute* (from today on)."
+      fa: "*ab* شروعی را می‌گوید که آخر ندارد: *ab heute* (از امروز به بعد)."
       de: "*Ab* sagt einen Anfang ohne Ende: *ab heute*."
   - id: true-1
     type: true-false
@@ -270,15 +272,15 @@ questions:
     answer: true
     explanation:
       en: "*Nacht* takes *in der*, not *am*. The sentence is correct."
-      fa: "*Nacht* با *in der* می‌آید، نه با *am*. جمله درست است."
+      fa: "شب با *in der* می‌آید، نه با *am*. جمله درست است."
       de: "Bei *Nacht* steht *in der*, nicht *am*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Sie ist in 2001 geboren.
     answer: false
     explanation:
-      en: "No preposition before a year: *Sie ist 2001 geboren*."
-      fa: "پیش از سال حرف اضافه نمی‌آید: *Sie ist 2001 geboren*."
+      en: "No [[praeposition|preposition]] before a year: *Sie ist 2001 geboren.*"
+      fa: "پیش از سال [[praeposition]] نمی‌آید: *Sie ist 2001 geboren.*"
       de: "Vor der Jahreszahl steht keine Präposition: *Sie ist 2001 geboren*."
   - id: typed-gap-1
     type: typed-gap-fill
@@ -294,23 +296,23 @@ questions:
     answers: [im]
     explanation:
       en: "A month takes *im*, short for *in dem*: *im August*."
-      fa: "ماه با *im* می‌آید که کوتاه‌شدهٔ *in dem* است: *im August*."
+      fa: "ماه با *im* می‌آید، که کوتاه‌شدهٔ *in dem* است: *im August*."
       de: "Beim Monat steht *im*, kurz für *in dem*: *im August*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Ich habe ___ (an) Wochenende Zeit.
     answers: [am]
     explanation:
-      en: "*Das Wochenende* takes *am*, short for *an dem*: *am Wochenende*."
-      fa: "*das Wochenende* با *am* می‌آید که کوتاه‌شدهٔ *an dem* است: *am Wochenende*."
+      en: "*Wochenende* takes *am*, short for *an dem*: *am Wochenende*."
+      fa: "آخر هفته با *am* می‌آید، که کوتاه‌شدهٔ *an dem* است: *am Wochenende*."
       de: "Bei *das Wochenende* steht *am*, kurz für *an dem*: *am Wochenende*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Das Café ist ___ 8 bis 18 Uhr geöffnet.
     answers: [von]
     explanation:
-      en: "*Bis* gives the end; the start goes with *von*: *von 8 bis 18 Uhr*."
-      fa: "*bis* پایان را می‌گوید و آغاز با *von* می‌آید: *von 8 bis 18 Uhr*."
+      en: "*Bis* gives the end, and the start goes with *von*: *von 8 bis 18 Uhr*."
+      fa: "*bis* آخر را می‌گوید و شروع با *von* می‌آید: *von 8 bis 18 Uhr*."
       de: "*Bis* sagt das Ende, den Anfang sagt *von*: *von 8 bis 18 Uhr*."
   - id: typed-1
     type: typed-answer
@@ -334,7 +336,7 @@ questions:
     answer: ab
     explanation:
       en: "*Von* goes with *bis*: *von Montag bis Freitag*."
-      fa: "*von* با *bis* همراه می‌شود: *von Montag bis Freitag*."
+      fa: "*von* با *bis* جفت می‌شود: *von Montag bis Freitag*."
       de: "Zu *von* gehört *bis*: *von Montag bis Freitag*."
   - id: order-1
     type: word-order
@@ -342,8 +344,8 @@ questions:
       - [der Unterricht, beginnt, um acht Uhr]
       - [um acht Uhr, beginnt, der Unterricht]
     explanation:
-      en: "The verb comes second. The time can stand first or last."
-      fa: "فعل در جایگاه دوم می‌آید. قید زمان می‌تواند در آغاز یا پایان جمله باشد."
+      en: "The verb stands in [[position-2]]. The time can come first or last."
+      fa: "فعل در [[position-2]] می‌آید. زمان می‌تواند اول یا آخر جمله بیاید."
       de: "Das Verb steht an Position 2. Die Zeit kann am Anfang oder am Ende stehen."
   - id: match-1
     type: matching
@@ -354,7 +356,7 @@ questions:
       - [___ Nacht, in der]
     explanation:
       en: "A day takes *am*, a clock time *um*, a season *im*, and *Nacht* takes *in der*."
-      fa: "روز با *am*، ساعت با *um* و فصل با *im* می‌آید؛ *Nacht* با *in der*."
+      fa: "روز با *am* می‌آید، ساعت با *um* و فصل با *im*. شب با *in der* می‌آید."
       de: "Beim Tag steht *am*, bei der Uhrzeit *um*, bei der Jahreszeit *im*, bei *Nacht* *in der*."
 
 review:

@@ -14,27 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Zwar … aber* (it is true that … but) first grants one point and then
-      sets a stronger one against it: *Es war zwar schön, aber zu kalt.*
-      *Zwar* stands in the first clause, usually after the conjugated verb.
-      It can also take position 1; then the verb follows it straight away:
-      *Zwar ist die Wohnung klein, aber sie ist billig.* *Aber* starts the
-      second part after a comma. It is in position 0, so the clause after it
-      keeps statement order (*aber sie ist billig*), or it stands inside the
-      second clause, after the verb (*sie ist aber billig*). *Doch* or
-      *jedoch* can stand in place of *aber*, but never *sondern*.
+    rule: |
+      English often grants a point first and then says what matters more: "The flat may be small, but it's very cheap." German does this with *zwar … aber*: *Die Wohnung ist zwar klein, aber sie ist sehr günstig.* *Zwar* grants the first point, and *aber* brings the stronger one.
+    points:
+      - |
+        *Zwar* stands in the first clause, usually right after the [[konjugiertes-verb]]: *Die Wohnung ist zwar klein, …*
+      - |
+        *Zwar* can also take position 1 itself. Then the verb comes right after it: *Zwar ist die Wohnung klein, …*
+      - |
+        *Aber* starts the second part, after a comma. It does not take position 1, so the [[subjekt]] comes before the verb: *aber sie ist billig*. *Aber* can also stand inside the second clause, after the verb: *sie ist aber billig*.
+      - |
+        *Doch* or *jedoch* can take the place of *aber*, but *sondern* never can.
   fa:
-    rule: >
-      با *zwar … aber* (درست است که … اما) نخست نکته‌ای پذیرفته می‌شود و سپس
-      نکتهٔ مهم‌تری در برابر آن می‌آید: *Es war zwar schön, aber zu kalt.*
-      *zwar* در جملهٔ اول می‌آید، معمولاً پس از فعل صرف‌شده. می‌تواند
-      جایگاه اول را نیز بگیرد که در این صورت فعل بی‌درنگ پس از آن می‌آید:
-      *Zwar ist die Wohnung klein, aber sie ist billig.* *aber* پس از ویرگول
-      بخش دوم را آغاز می‌کند. یا در جایگاه صفر است و جملهٔ پس از آن ترتیب
-      جملهٔ خبری را نگه می‌دارد (*aber sie ist billig*)، یا درون جملهٔ دوم و
-      پس از فعل می‌آید (*sie ist aber billig*). به جای *aber* می‌توان *doch*
-      یا *jedoch* آورد، ولی هرگز *sondern*.
+    rule: |
+      در فارسی می‌گوییم «درست است که آپارتمان کوچک است، اما خیلی ارزان است». اول چیزی را قبول می‌کنیم و بعد نکتهٔ مهم‌تری را در برابرش می‌گوییم. در زبان آلمانی *zwar … aber* همین کار را می‌کند: *Die Wohnung ist zwar klein, aber sie ist sehr günstig.*
+    points:
+      - |
+        *zwar* همان «درست است که» است. معمولاً در جملهٔ اول، بلافاصله بعد از [[konjugiertes-verb]] می‌آید: *Die Wohnung ist zwar klein, …*
+      - |
+        *zwar* می‌تواند خودش جای اول جمله را هم بگیرد. آن‌وقت فعل بلافاصله بعد از آن می‌آید: *Zwar ist die Wohnung klein, …*
+      - |
+        *aber* (اما) بعد از ویرگول بخش دوم را شروع می‌کند. *aber* جای اول جمله را نمی‌گیرد، پس [[subjekt]] قبل از فعل می‌آید: *aber sie ist billig*. گاهی هم *aber* وسط جملهٔ دوم، بعد از فعل، می‌آید: *sie ist aber billig*.
+      - |
+        به‌جای *aber* می‌شود *doch* یا *jedoch* هم گذاشت، ولی هیچ‌وقت *sondern*.
   de:
     rule: >
       Mit *zwar … aber* sagt man zuerst: Das stimmt. Dann kommt ein
@@ -46,6 +48,26 @@ explanations:
       normaler Aussagesatz (*aber sie ist billig*). Oder es steht im zweiten
       Satz nach dem Verb (*sie ist aber billig*). Statt *aber* kann auch
       *doch* oder *jedoch* stehen, aber nie *sondern*.
+
+patterns:
+  - slots:
+      - de: Zwar
+        role: other
+      - de: ist
+        role: verb
+      - de: die Wohnung
+        role: subject
+      - de: klein
+        role: other
+  - slots:
+      - de: aber
+        role: other
+      - de: sie
+        role: subject
+      - de: ist
+        role: verb
+      - de: billig
+        role: other
 
 table:
   columns:
@@ -87,8 +109,8 @@ mistakes:
   - wrong: Zwar die Wohnung ist klein, aber sie ist billig.
     right: Zwar ist die Wohnung klein, aber sie ist billig.
     why:
-      en: "*Zwar* at the start is position 1, so the verb *ist* comes right after it."
-      fa: "*zwar* در آغاز جمله جایگاه اول است، پس فعل *ist* بی‌درنگ پس از آن می‌آید."
+      en: "*Zwar* at the start takes position 1, so the verb *ist* comes right after it."
+      fa: "*zwar* اول جمله جای اول را می‌گیرد، پس فعل *ist* بلافاصله بعد از آن می‌آید."
       de: "*Zwar* am Anfang ist Position 1. Darum kommt das Verb *ist* direkt danach."
   - wrong: Das Hotel ist zwar teuer, sondern es ist sehr schön.
     right: Das Hotel ist zwar teuer, aber es ist sehr schön.
@@ -99,8 +121,8 @@ mistakes:
   - wrong: Es war zwar schön, aber war es zu kalt.
     right: Es war zwar schön, aber es war zu kalt.
     why:
-      en: "*Aber* is position 0, so the subject *es* comes before the verb."
-      fa: "*aber* در جایگاه صفر است، پس فاعل *es* پیش از فعل می‌آید."
+      en: "*Aber* does not take position 1, so the [[subjekt]] *es* comes before the verb."
+      fa: "*aber* جای اول جمله را نمی‌گیرد، پس [[subjekt]] *es* قبل از فعل می‌آید."
       de: "*Aber* steht auf Position 0. Das Subjekt *es* kommt vor dem Verb."
 
 questions:
@@ -119,8 +141,8 @@ questions:
     options: [weder, zwar, sowohl]
     answer: zwar
     explanation:
-      en: "A point granted, then a stronger one with *aber*: *zwar … aber*. *Weder* goes with *noch*, *sowohl* with *als auch*."
-      fa: "نخست نکته‌ای پذیرفته می‌شود و سپس با *aber* نکتهٔ مهم‌تری می‌آید: *zwar … aber*. *weder* با *noch* می‌آید و *sowohl* با *als auch*."
+      en: "First you grant a point, then *aber* brings the stronger one: *zwar … aber*. *Weder* goes with *noch*, and *sowohl* with *als auch*."
+      fa: "اول چیزی را قبول می‌کنید و بعد با *aber* نکتهٔ مهم‌تر را می‌گویید: *zwar … aber*. *weder* با *noch* می‌آید و *sowohl* با *als auch*."
       de: "Erst gibt man etwas zu, dann kommt mit *aber* das Wichtigere: *zwar … aber*. *Weder* steht mit *noch*, *sowohl* mit *als auch*."
   - id: gap-3
     type: gap-fill
@@ -128,8 +150,8 @@ questions:
     options: [das Hotel ist, ist das Hotel, das Hotel sein]
     answer: ist das Hotel
     explanation:
-      en: "*Zwar* is position 1 here, so the verb *ist* comes next, then the subject."
-      fa: "این‌جا *zwar* در جایگاه اول است، پس فعل *ist* پس از آن می‌آید و سپس فاعل."
+      en: "Here *zwar* takes position 1, so the verb *ist* comes right after it, then the [[subjekt]]."
+      fa: "این‌جا *zwar* جای اول را گرفته است، پس فعل *ist* بلافاصله بعد از آن می‌آید و بعد [[subjekt]]."
       de: "Hier ist *zwar* Position 1. Dann kommt das Verb *ist* und danach das Subjekt."
   - id: gap-4
     type: gap-fill
@@ -137,8 +159,8 @@ questions:
     options: [ich helfe, helfe ich, ich helfen]
     answer: ich helfe
     explanation:
-      en: "*Aber* is position 0, so the subject *ich* comes first, then the verb *helfe*."
-      fa: "*aber* در جایگاه صفر است، پس نخست فاعل *ich* می‌آید و سپس فعل *helfe*."
+      en: "*Aber* does not take position 1, so the [[subjekt]] *ich* comes first, then the verb *helfe*."
+      fa: "*aber* جای اول جمله را نمی‌گیرد، پس اول [[subjekt]] *ich* می‌آید و بعد فعل *helfe*."
       de: "*Aber* steht auf Position 0. Zuerst das Subjekt *ich*, dann das Verb *helfe*."
   - id: choice-1
     type: multiple-choice
@@ -151,8 +173,8 @@ questions:
       ]
     answer: Das Auto ist alt. Trotzdem fährt es gut.
     explanation:
-      en: "*Zwar* grants that the car is old; *aber* says what matters more: it still runs well."
-      fa: "*zwar* می‌پذیرد که ماشین قدیمی است و *aber* نکتهٔ مهم‌تر را می‌گوید: هنوز خوب کار می‌کند."
+      en: "*Zwar* grants that the car is old, and *aber* says what matters more: it still runs well."
+      fa: "با *zwar* قبول می‌کنید که ماشین قدیمی است. بعد *aber* نکتهٔ مهم‌تر را می‌گوید: هنوز خوب کار می‌کند."
       de: "Mit *zwar* gibt man zu: Das Auto ist alt. Mit *aber* kommt das Wichtigere: Es fährt noch gut."
   - id: choice-2
     type: multiple-choice
@@ -165,8 +187,8 @@ questions:
       ]
     answer: Zwar ist das Zimmer klein, aber es ist hell.
     explanation:
-      en: "*Zwar* in position 1 is followed by the verb; after *aber* in position 0 comes statement order."
-      fa: "پس از *zwar* در جایگاه اول فعل می‌آید؛ پس از *aber* در جایگاه صفر ترتیب جملهٔ خبری می‌آید."
+      en: "*Zwar* takes position 1, so the verb follows it. *Aber* does not take position 1, so the [[subjekt]] comes before the verb: *aber es ist hell*."
+      fa: "*zwar* جای اول را گرفته است، پس فعل بعد از آن می‌آید. *aber* جای اول را نمی‌گیرد، پس [[subjekt]] قبل از فعل می‌آید: *aber es ist hell*."
       de: "Nach *zwar* auf Position 1 kommt das Verb. Nach *aber* auf Position 0 kommt ein normaler Aussagesatz."
   - id: choice-3
     type: multiple-choice
@@ -174,24 +196,24 @@ questions:
     options: [sondern er war spannend, aber er war spannend, aber war er spannend]
     answer: aber er war spannend
     explanation:
-      en: "*Zwar* goes with *aber*, and after *aber* the subject *er* comes before the verb."
-      fa: "*zwar* با *aber* می‌آید و پس از *aber* فاعل *er* پیش از فعل می‌آید."
+      en: "*Zwar* goes with *aber*, and after *aber* the [[subjekt]] *er* comes before the verb."
+      fa: "*zwar* با *aber* می‌آید و بعد از *aber*، [[subjekt]] *er* قبل از فعل می‌آید."
       de: "Zu *zwar* gehört *aber*. Nach *aber* kommt das Subjekt *er* vor dem Verb."
   - id: true-1
     type: true-false
     prompt: Er spricht zwar gut Deutsch, aber er schreibt nicht gern.
     answer: true
     explanation:
-      en: "*Zwar* after the verb in the first clause, *aber* in position 0 before the second. The sentence is correct."
-      fa: "*zwar* پس از فعل در جملهٔ اول آمده و *aber* در جایگاه صفر پیش از جملهٔ دوم. جمله درست است."
+      en: "*Zwar* stands after the verb of the first clause, and after *aber* the [[subjekt]] comes before the verb. The sentence is correct."
+      fa: "*zwar* در جملهٔ اول بعد از فعل آمده و بعد از *aber*، [[subjekt]] قبل از فعل آمده است. جمله درست است."
       de: "*Zwar* steht im ersten Satz nach dem Verb, *aber* auf Position 0 vor dem zweiten. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Zwar die Prüfung war schwer, aber ich habe sie bestanden.
     answer: false
     explanation:
-      en: "*Zwar* at the start is position 1, so the verb comes next: *Zwar war die Prüfung schwer*."
-      fa: "*zwar* در آغاز جمله جایگاه اول است، پس فعل پس از آن می‌آید: *Zwar war die Prüfung schwer*."
+      en: "*Zwar* at the start takes position 1, so the verb comes right after it: *Zwar war die Prüfung schwer*."
+      fa: "*zwar* اول جمله جای اول را می‌گیرد، پس فعل بلافاصله بعد از آن می‌آید: *Zwar war die Prüfung schwer*."
       de: "*Zwar* am Anfang ist Position 1. Dann kommt das Verb: *Zwar war die Prüfung schwer*."
   - id: true-3
     type: true-false
@@ -199,63 +221,63 @@ questions:
     answer: true
     explanation:
       en: "*Aber* may also stand inside the second clause, after the verb. The sentence is correct."
-      fa: "*aber* می‌تواند درون جملهٔ دوم و پس از فعل نیز بیاید. جمله درست است."
+      fa: "*aber* می‌تواند وسط جملهٔ دوم و بعد از فعل هم بیاید. جمله درست است."
       de: "*Aber* kann auch im zweiten Satz nach dem Verb stehen. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Das Essen ist zwar gut, sondern es ist teuer.
     answer: false
     explanation:
-      en: "*Zwar* goes with *aber*: *aber es ist teuer*."
-      fa: "*zwar* با *aber* می‌آید: *aber es ist teuer*."
+      en: "*Zwar* goes with *aber*, not with *sondern*: *aber es ist teuer*."
+      fa: "*zwar* با *aber* می‌آید، نه با *sondern*: *aber es ist teuer*."
       de: "Zu *zwar* gehört *aber*: *aber es ist teuer*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Das Wetter war zwar kalt, ___ es war sonnig.
     answers: [aber, doch, jedoch]
     explanation:
-      en: "*Zwar* is answered by *aber* (or *doch*, *jedoch*)."
-      fa: "جفت *zwar*، *aber* است (یا *doch* و *jedoch*)."
+      en: "*Zwar* goes with *aber* (or with *doch* or *jedoch*)."
+      fa: "*zwar* با *aber* می‌آید (یا با *doch* و *jedoch*)."
       de: "Zu *zwar* gehört *aber* (oder *doch*, *jedoch*)."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Zwar ___ (sein) die Wohnung klein, aber sie ist hell.
     answers: [ist]
     explanation:
-      en: "*Zwar* is position 1, so the verb comes next: *ist die Wohnung*."
-      fa: "*zwar* در جایگاه اول است، پس فعل پس از آن می‌آید: *ist die Wohnung*."
+      en: "Here *zwar* takes position 1, so the verb comes right after it: *ist die Wohnung*."
+      fa: "این‌جا *zwar* جای اول را گرفته است، پس فعل بلافاصله بعد از آن می‌آید: *ist die Wohnung*."
       de: "*Zwar* ist Position 1. Dann kommt das Verb: *ist die Wohnung*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Ich bin zwar müde, aber ich ___ (gehen) noch ins Kino.
     answers: [gehe]
     explanation:
-      en: "After *aber ich* the verb comes in position 2, with the ending for *ich*: *gehe*."
-      fa: "پس از *aber ich*، فعل با شناسهٔ *ich* در جایگاه دوم می‌آید: *gehe*."
+      en: "After *aber ich* the verb comes in [[position-2]]. With *ich*, *gehen* becomes *gehe*."
+      fa: "بعد از *aber ich* فعل در [[position-2]] می‌آید. با *ich*، *gehen* می‌شود *gehe*."
       de: "Nach *aber ich* steht das Verb auf Position 2, mit der Endung für *ich*: *gehe*."
   - id: error-1
     type: find-error
     prompt: Das Hotel ist zwar teuer, sondern es ist sehr schön.
     answer: sondern
     explanation:
-      en: "*Zwar* goes with *aber*: *aber es ist sehr schön*."
-      fa: "*zwar* با *aber* می‌آید: *aber es ist sehr schön*."
+      en: "*Zwar* goes with *aber*, not with *sondern*: *aber es ist sehr schön*."
+      fa: "*zwar* با *aber* می‌آید، نه با *sondern*: *aber es ist sehr schön*."
       de: "Zu *zwar* gehört *aber*: *aber es ist sehr schön*."
   - id: error-2
     type: find-error
     prompt: Es war zwar sonnig, oder es war sehr kalt.
     answer: oder
     explanation:
-      en: "A point granted with *zwar*, then the stronger one with *aber*: *aber es war sehr kalt*."
-      fa: "نکته‌ای با *zwar* پذیرفته شده و نکتهٔ مهم‌تر با *aber* می‌آید: *aber es war sehr kalt*."
+      en: "With *zwar* you grant a point, and the stronger one comes with *aber*, not *oder*: *aber es war sehr kalt*."
+      fa: "با *zwar* چیزی را قبول می‌کنید و نکتهٔ مهم‌تر با *aber* می‌آید، نه با *oder*: *aber es war sehr kalt*."
       de: "Mit *zwar* gibt man etwas zu, dann kommt *aber*: *aber es war sehr kalt*."
   - id: order-1
     type: word-order
     answers:
       - ["zwar ist das Zimmer klein,", aber, es, ist sehr hell]
     explanation:
-      en: "*Aber* is position 0, then statement order: *es ist sehr hell*."
-      fa: "*aber* در جایگاه صفر است و سپس ترتیب جملهٔ خبری می‌آید: *es ist sehr hell*."
+      en: "*Aber* does not take position 1, so a [[aussagesatz]] follows: *es ist sehr hell*."
+      fa: "*aber* جای اول را نمی‌گیرد، پس بعد از آن یک [[aussagesatz]] معمولی می‌آید: *es ist sehr hell*."
       de: "*Aber* steht auf Position 0. Dann kommt ein Aussagesatz: *es ist sehr hell*."
   - id: order-2
     type: word-order
@@ -263,8 +285,8 @@ questions:
       - [das Auto, ist, zwar, "alt,", aber es fährt noch gut]
       - [zwar, ist, das Auto, "alt,", aber es fährt noch gut]
     explanation:
-      en: "*Zwar* stands after the verb (*das Auto ist zwar alt*) or in position 1, with the verb right after it (*Zwar ist das Auto alt*)."
-      fa: "*zwar* یا پس از فعل می‌آید (*das Auto ist zwar alt*) یا در جایگاه اول و فعل بی‌درنگ پس از آن (*Zwar ist das Auto alt*)."
+      en: "*Zwar* stands after the verb (*das Auto ist zwar alt*), or it takes position 1 with the verb right after it (*Zwar ist das Auto alt*)."
+      fa: "*zwar* یا بعد از فعل می‌آید (*das Auto ist zwar alt*)، یا جای اول را می‌گیرد و فعل بلافاصله بعد از آن می‌آید (*Zwar ist das Auto alt*)."
       de: "*Zwar* steht nach dem Verb (*das Auto ist zwar alt*) oder auf Position 1, dann direkt mit dem Verb (*Zwar ist das Auto alt*)."
 
 review:

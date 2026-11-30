@@ -9,33 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-122, grammar-128]
 title:
   en: "Two-way prepositions, *Wohin?* + *Akkusativ*, and the contrast"
-  fa: "حرف‌های اضافهٔ دوحالته، *Wohin?* + حالت *Akkusativ*، و تفاوت آن با *Wo?*"
+  fa: "*Wechselpräposition*: *Wohin?* و *Akkusativ*، و فرقش با *Wo?*"
   de: "Wechselpräpositionen, *Wohin?* + Akkusativ, und der Unterschied zu *Wo?*"
 
 explanations:
   en:
-    rule: >
-      The nine two-way prepositions *an*, *auf*, *hinter*, *in*, *neben*,
-      *über*, *unter*, *vor* and *zwischen* take two cases. For a place, in
-      answer to *Wo?* (where?), they take the *Dativ*: *Der Computer steht
-      unter dem Tisch.* For a movement to a new place, in answer to *Wohin?*
-      (where to?), they take the *Akkusativ*: *Ich stelle den Computer unter
-      den Tisch.* In the *Akkusativ* only *der* changes, to *den* (*ein* to
-      *einen*); *die*, *das* and plural *die* stay as they are. *In das* and
-      *an das* are usually shortened to *ins* and *ans*. A movement that stays
-      inside one place is still *Wo?*: *Die Kinder laufen im Park.*
+    rule: |
+      English says "in the box" for a place and "into the box" for a movement. German asks *Wo?* (where) for a place and *Wohin?* (where to) for a movement to a new place. After a [[wechselpraeposition]], the answer to *Wo?* is in the [[dativ]], and the answer to *Wohin?* in the [[akkusativ]].
+    points:
+      - |
+        There are nine of them: *an*, *auf*, *hinter*, *in*, *neben*, *über*, *unter*, *vor*, *zwischen*. A place (*Wo?*): *Der Computer steht unter dem Tisch.* A movement to a new place (*Wohin?*): *Ich stelle den Computer unter den Tisch.*
+      - |
+        In English "under the table" is the same in both sentences. In German *unter* stays the same too, but the [[artikel|article]] after it changes: *dem Tisch* for the place, *den Tisch* for the movement.
+      - |
+        In the [[akkusativ]] only *der* changes, to *den*, and *ein* becomes *einen*. *Die*, *das* and the [[plural]] *die* stay as they are. *In das* and *an das* are usually shortened to *ins* and *ans*: *ins Kino*, *ans Meer*.
+      - |
+        A movement that stays inside one place is still *Wo?*: *Die Kinder laufen im Park.* The children run, but they don't go to a new place, so the [[dativ]] follows.
   fa:
-    rule: >
-      نُه حرف اضافهٔ دوحالته، یعنی *an*، *auf*، *hinter*، *in*، *neben*،
-      *über*، *unter*، *vor* و *zwischen*، با دو حالت می‌آیند. وقتی جای چیزی
-      را نشان می‌دهند، یعنی در پاسخ به پرسش *Wo?* (کجا؟)، با حالت *Dativ*
-      (حالت مفعول باواسطه) می‌آیند: *Der Computer steht unter dem Tisch.* وقتی
-      حرکت به جایی تازه را نشان می‌دهند، یعنی در پاسخ به پرسش *Wohin?* (به
-      کجا؟)، با حالت *Akkusativ* (حالت مفعولی) می‌آیند: *Ich stelle den
-      Computer unter den Tisch.* در حالت *Akkusativ* فقط *der* تغییر می‌کند و
-      *den* می‌شود (*ein* نیز *einen*)؛ *die*، *das* و *die* جمع همان می‌مانند.
-      *in das* و *an das* معمولاً کوتاه می‌شوند: *ins* و *ans*. حرکتی که درون
-      یک مکان می‌ماند همچنان پاسخ *Wo?* است: *Die Kinder laufen im Park.*
+    rule: |
+      در فارسی می‌گوییم «در سینما هستیم» ولی «به سینما می‌رویم»: اولی جا را می‌گوید و دومی مقصد را. در زبان آلمانی سؤالِ جا *Wo?* (کجا) است و سؤالِ مقصد *Wohin?* (به کجا). بعد از هر [[wechselpraeposition]]، جواب *Wo?* در [[dativ]] می‌آید و جواب *Wohin?* در [[akkusativ]].
+    points:
+      - |
+        این کلمه‌ها ۹ تا هستند: *an*، *auf*، *hinter*، *in*، *neben*، *über*، *unter*، *vor*، *zwischen*. جا (*Wo?*): *Der Computer steht unter dem Tisch.* (کامپیوتر زیر میز است). مقصد (*Wohin?*): *Ich stelle den Computer unter den Tisch.* (کامپیوتر را زیر میز می‌گذارم).
+      - |
+        در فارسی «زیر میز» در هر دو جمله یکی است. در زبان آلمانی هم *unter* همان می‌ماند، ولی [[artikel]] بعد از آن عوض می‌شود: *dem Tisch* برای جا و *den Tisch* برای مقصد.
+      - |
+        در [[akkusativ]] فقط *der* عوض می‌شود و *den* می‌شود؛ *ein* هم می‌شود *einen*. *die*، *das* و *die* برای [[plural]] همان می‌مانند. *in das* و *an das* معمولاً کوتاه می‌شوند: *ins Kino* (به سینما)، *ans Meer* (به کنار دریا).
+      - |
+        اگر حرکت داخل همان جا بماند، سؤال باز هم *Wo?* است: *Die Kinder laufen im Park.* (بچه‌ها در پارک می‌دوند). بچه‌ها می‌دوند، ولی به جای تازه‌ای نمی‌روند، پس [[dativ]] می‌آید.
   de:
     rule: >
       Die Wechselpräpositionen *an*, *auf*, *hinter*, *in*, *neben*, *über*,
@@ -57,9 +58,9 @@ diagrams:
         moves there: *Wohin?* + *Akkusativ*. The dashed ball shows where the
         movement ends.
       fa: >
-        در سمت چپ توپ جایی قرار دارد: *Wo?* + حالت *Dativ*. در سمت راست توپ
-        به آن‌جا می‌رود: *Wohin?* + حالت *Akkusativ*. توپ خط‌چین جایی را نشان
-        می‌دهد که حرکت در آن تمام می‌شود.
+        سمت چپ، توپ جایی است: *Wo?* و *Dativ* (حالت مفعول باواسطه). سمت
+        راست، توپ به آن‌جا می‌رود: *Wohin?* و *Akkusativ* (حالت مفعولی). توپ
+        خط‌چین جایی است که حرکت آن‌جا تمام می‌شود.
       de: >
         Links ist der Ball an einem Ort: *Wo?* + Dativ. Rechts bewegt er sich
         dorthin: *Wohin?* + Akkusativ. Der Ball mit Strichen zeigt, wo die
@@ -105,10 +106,10 @@ diagrams:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Wohin?*: *Akkusativ*", fa: "*Wohin?*: حالت *Akkusativ*", de: "*Wohin?*: Akkusativ" }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Wohin?*: *Akkusativ*", fa: "*Wohin?*: *Akkusativ*", de: "*Wohin?*: Akkusativ" }
     - { en: "With *ein*", fa: "با *ein*", de: "Mit *ein*" }
-    - { en: "*Wo?*: *Dativ*", fa: "*Wo?*: حالت *Dativ*", de: "*Wo?*: Dativ" }
+    - { en: "*Wo?*: *Dativ*", fa: "*Wo?*: *Dativ*", de: "*Wo?*: Dativ" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Tisch, den Tisch, einen Tisch, dem Tisch, Ich lege das Heft auf den Tisch.]
@@ -152,32 +153,32 @@ mistakes:
   - wrong: Ich lege das Buch auf dem Tisch.
     right: Ich lege das Buch auf den Tisch.
     why:
-      en: "*Legen* is a movement to a new place (*Wohin?*), so the *Akkusativ* follows: *den Tisch*."
-      fa: "*legen* حرکت به جایی تازه است (*Wohin?*)، پس حالت *Akkusativ* می‌آید: *den Tisch*."
+      en: "*Legen* puts something in a new place (*Wohin?*), so the [[akkusativ]] follows: *auf den Tisch*."
+      fa: "با *legen* چیزی را جایی می‌گذارید (*Wohin?*)، پس [[akkusativ]] می‌آید: *auf den Tisch*."
       de: "*Legen* ist eine Bewegung zu einem neuen Ort (*Wohin?*). Darum Akkusativ: *den Tisch*."
   - wrong: Wir gehen in dem Park.
     right: Wir gehen in den Park.
     why:
-      en: "You go from outside into the park (*Wohin?*): *in den Park*. *Im Park* says where you already are."
-      fa: "از بیرون به درون پارک می‌روید (*Wohin?*): *in den Park*. *im Park* می‌گوید که از پیش کجا هستید."
+      en: "You go from outside into the park (*Wohin?*), so the [[akkusativ]] follows: *in den Park*. *Im Park* says where you already are."
+      fa: "از بیرون به داخل پارک می‌روید (*Wohin?*)، پس [[akkusativ]] می‌آید: *in den Park*. *im Park* می‌گوید الان کجا هستید."
       de: "Man geht von draußen in den Park (*Wohin?*): *in den Park*. *Im Park* sagt, wo man schon ist."
   - wrong: Er geht in die Kino.
     right: Er geht ins Kino.
     why:
-      en: "*Kino* is a *das* noun. *Das* stays *das* in the *Akkusativ*: *in das Kino*, shortened to *ins Kino*."
-      fa: "*Kino* اسم خنثی (*das*) است. *das* در حالت *Akkusativ* همان *das* می‌ماند: *in das Kino* که کوتاه می‌شود: *ins Kino*."
+      en: "*Kino* goes with *das*, and *das* stays *das* in the [[akkusativ]]: *in das Kino*, shortened to *ins Kino*."
+      fa: "*Kino* با *das* می‌آید و *das* در [[akkusativ]] عوض نمی‌شود: *in das Kino*، که کوتاه می‌شود *ins Kino*."
       de: "*Kino* hat den Artikel *das*. Im Akkusativ bleibt *das*: *in das Kino*, kurz *ins Kino*."
   - wrong: Sie hängt die Lampe über dem Tisch.
     right: Sie hängt die Lampe über den Tisch.
     why:
-      en: "She moves the lamp to a new place (*Wohin?*), so *über* takes the *Akkusativ*: *über den Tisch*."
-      fa: "او چراغ را به جایی تازه می‌برد (*Wohin?*)، پس *über* با حالت *Akkusativ* می‌آید: *über den Tisch*."
+      en: "She moves the lamp to a new place (*Wohin?*), so after *über* comes the [[akkusativ]]: *über den Tisch*."
+      fa: "او چراغ را به جای تازه‌ای می‌برد (*Wohin?*)، پس بعد از *über*، [[akkusativ]] می‌آید: *über den Tisch*."
       de: "Sie bringt die Lampe an einen neuen Ort (*Wohin?*). Darum *über* mit Akkusativ: *über den Tisch*."
   - wrong: Ich stelle die Tasche neben der Stuhl.
     right: Ich stelle die Tasche neben den Stuhl.
     why:
-      en: "*Stuhl* is a *der* noun. In the *Akkusativ* *der* becomes *den*: *neben den Stuhl*."
-      fa: "*Stuhl* اسم مذکر (*der*) است. در حالت *Akkusativ*، *der* به *den* تبدیل می‌شود: *neben den Stuhl*."
+      en: "*Stellen* puts something in a new place (*Wohin?*), so the [[akkusativ]] follows. *Stuhl* goes with *der*, and *der* becomes *den*: *neben den Stuhl*."
+      fa: "با *stellen* چیزی را جایی می‌گذارید (*Wohin?*)، پس [[akkusativ]] می‌آید. *Stuhl* با *der* می‌آید و *der* می‌شود *den*: *neben den Stuhl*."
       de: "*Stuhl* hat den Artikel *der*. Im Akkusativ wird *der* zu *den*: *neben den Stuhl*."
 
 questions:
@@ -187,8 +188,8 @@ questions:
     options: [den, dem, der]
     answer: den
     explanation:
-      en: "*Legen* is a movement (*Wohin?*): *der Tisch* in the *Akkusativ* is *den Tisch*."
-      fa: "*legen* حرکت است (*Wohin?*)؛ *der Tisch* در حالت *Akkusativ* می‌شود *den Tisch*."
+      en: "*Legen* puts something in a new place (*Wohin?*), so *der Tisch* is in the [[akkusativ]]: *den Tisch*."
+      fa: "با *legen* چیزی را جایی می‌گذارید (*Wohin?*)، پس *der Tisch* در [[akkusativ]] می‌آید: *den Tisch*."
       de: "*Legen* ist eine Bewegung (*Wohin?*). *Der Tisch* im Akkusativ: *den Tisch*."
   - id: gap-2
     type: gap-fill
@@ -196,8 +197,8 @@ questions:
     options: [dem, den, das]
     answer: dem
     explanation:
-      en: "*Liegen* says where something is (*Wo?*): *der Tisch* in the *Dativ* is *dem Tisch*."
-      fa: "*liegen* جای چیزی را نشان می‌دهد (*Wo?*)؛ *der Tisch* در حالت *Dativ* می‌شود *dem Tisch*."
+      en: "*Liegen* says where something is (*Wo?*), so *der Tisch* is in the [[dativ]]: *dem Tisch*."
+      fa: "*liegen* می‌گوید چیزی کجاست (*Wo?*)، پس *der Tisch* در [[dativ]] می‌آید: *dem Tisch*."
       de: "*Liegen* sagt, wo etwas ist (*Wo?*). *Der Tisch* im Dativ: *dem Tisch*."
   - id: gap-3
     type: gap-fill
@@ -205,8 +206,8 @@ questions:
     options: [die, der, den]
     answer: die
     explanation:
-      en: "She moves the photo to the wall (*Wohin?*). *Die* stays *die* in the *Akkusativ*."
-      fa: "او عکس را به دیوار می‌برد (*Wohin?*). *die* در حالت *Akkusativ* همان *die* می‌ماند."
+      en: "She hangs the photo on the wall, a new place (*Wohin?*). *Die* stays *die* in the [[akkusativ]]: *an die Wand*."
+      fa: "او عکس را به دیوار آویزان می‌کند و این مقصد است (*Wohin?*). *die* در [[akkusativ]] عوض نمی‌شود: *an die Wand*."
       de: "Sie bringt das Foto an die Wand (*Wohin?*). *Die* bleibt im Akkusativ *die*."
   - id: gap-4
     type: gap-fill
@@ -214,8 +215,8 @@ questions:
     options: [ins, im, in den]
     answer: ins
     explanation:
-      en: "A movement into the cinema (*Wohin?*): *in das Kino*, shortened to *ins*. *Im* says where you are."
-      fa: "حرکت به درون سینما (*Wohin?*): *in das Kino* که کوتاه می‌شود: *ins*. *im* می‌گوید کجا هستید."
+      en: "Going into the cinema is a movement (*Wohin?*): *in das Kino*, shortened to *ins*. *Im* says where you are."
+      fa: "رفتن به سینما مقصد را می‌گوید (*Wohin?*): *in das Kino*، که کوتاه می‌شود *ins*. *im* می‌گوید کجا هستید."
       de: "Bewegung ins Kino (*Wohin?*): *in das Kino*, kurz *ins*. *Im* sagt, wo man ist."
   - id: gap-5
     type: gap-fill
@@ -223,8 +224,8 @@ questions:
     options: [im, ins, in die]
     answer: im
     explanation:
-      en: "*Sein* says where you are (*Wo?*): *in dem Kino*, shortened to *im Kino*."
-      fa: "*sein* جای کسی را نشان می‌دهد (*Wo?*): *in dem Kino* که کوتاه می‌شود: *im Kino*."
+      en: "*Sein* says where you are (*Wo?*), so the [[dativ]] follows: *in dem Kino*, shortened to *im Kino*."
+      fa: "*sein* می‌گوید کجا هستید (*Wo?*)، پس [[dativ]] می‌آید: *in dem Kino*، که کوتاه می‌شود *im Kino*."
       de: "*Sein* sagt, wo man ist (*Wo?*): *in dem Kino*, kurz *im Kino*."
   - id: choice-1
     type: multiple-choice
@@ -232,8 +233,8 @@ questions:
     options: [Ans, Am, Im]
     answer: Ans
     explanation:
-      en: "*Wohin?* asks for the *Akkusativ*: *an das Fenster*, shortened to *ans Fenster*."
-      fa: "*Wohin?* حالت *Akkusativ* می‌خواهد: *an das Fenster* که کوتاه می‌شود: *ans Fenster*."
+      en: "The answer to *Wohin?* is in the [[akkusativ]]: *an das Fenster*, shortened to *ans Fenster*."
+      fa: "جواب *Wohin?* در [[akkusativ]] می‌آید: *an das Fenster*، که کوتاه می‌شود *ans Fenster*."
       de: "*Wohin?* braucht den Akkusativ: *an das Fenster*, kurz *ans Fenster*."
   - id: choice-2
     type: multiple-choice
@@ -241,8 +242,8 @@ questions:
     options: [das, dem, den]
     answer: das
     explanation:
-      en: "*Stellen* is a movement (*Wohin?*). *Das Sofa* stays *das Sofa* in the *Akkusativ*."
-      fa: "*stellen* حرکت است (*Wohin?*). *das Sofa* در حالت *Akkusativ* همان *das Sofa* می‌ماند."
+      en: "*Stellen* puts something in a new place (*Wohin?*). *Das Sofa* stays *das Sofa* in the [[akkusativ]]."
+      fa: "با *stellen* چیزی را جایی می‌گذارید (*Wohin?*). *das Sofa* در [[akkusativ]] عوض نمی‌شود."
       de: "*Stellen* ist eine Bewegung (*Wohin?*). *Das Sofa* bleibt im Akkusativ *das Sofa*."
   - id: choice-3
     type: multiple-choice
@@ -250,8 +251,8 @@ questions:
     options: [auf den, auf dem, auf der]
     answer: auf den
     explanation:
-      en: "*Setzen* moves the child to a new place (*Wohin?*): *der Stuhl* in the *Akkusativ* is *den Stuhl*."
-      fa: "*setzen* بچه را به جایی تازه می‌برد (*Wohin?*)؛ *der Stuhl* در حالت *Akkusativ* می‌شود *den Stuhl*."
+      en: "The father moves the child to a new place (*Wohin?*), so *der Stuhl* is in the [[akkusativ]]: *auf den Stuhl*."
+      fa: "پدر بچه را به جای تازه‌ای می‌برد (*Wohin?*)، پس *der Stuhl* در [[akkusativ]] می‌آید: *auf den Stuhl*."
       de: "*Setzen* bringt das Kind an einen neuen Ort (*Wohin?*). *Der Stuhl* im Akkusativ: *den Stuhl*."
   - id: true-1
     type: true-false
@@ -259,95 +260,95 @@ questions:
     answer: true
     explanation:
       en: "The jacket moves into the wardrobe (*Wohin?*): *in den Schrank*. The sentence is correct."
-      fa: "کت به درون کمد می‌رود (*Wohin?*): *in den Schrank*. جمله درست است."
+      fa: "کت به داخل کمد می‌رود (*Wohin?*): *in den Schrank*. جمله درست است."
       de: "Die Jacke kommt in den Schrank (*Wohin?*): *in den Schrank*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Sie legt das Handy in der Tasche.
     answer: false
     explanation:
-      en: "*Legen* is a movement (*Wohin?*), so the *Akkusativ*: *in die Tasche*."
-      fa: "*legen* حرکت است (*Wohin?*)، پس حالت *Akkusativ* می‌آید: *in die Tasche*."
+      en: "*Legen* puts something in a new place (*Wohin?*), so the [[akkusativ]] follows: *in die Tasche*."
+      fa: "با *legen* چیزی را جایی می‌گذارید (*Wohin?*)، پس [[akkusativ]] می‌آید: *in die Tasche*."
       de: "*Legen* ist eine Bewegung (*Wohin?*). Darum Akkusativ: *in die Tasche*."
   - id: true-3
     type: true-false
     prompt: Die Kinder spielen im Garten.
     answer: true
     explanation:
-      en: "Playing stays inside the garden (*Wo?*), so the *Dativ*: *im Garten*. The sentence is correct."
-      fa: "بازی درون باغ می‌ماند (*Wo?*)، پس حالت *Dativ* می‌آید: *im Garten*. جمله درست است."
+      en: "Playing stays inside the garden (*Wo?*), so the [[dativ]] follows: *im Garten*. The sentence is correct."
+      fa: "بازی داخل باغ می‌ماند (*Wo?*)، پس [[dativ]] می‌آید: *im Garten*. جمله درست است."
       de: "Das Spielen bleibt im Garten (*Wo?*). Darum Dativ: *im Garten*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Er fährt das Auto in die Garage.
     answer: true
     explanation:
-      en: "The car moves into the garage (*Wohin?*). *Die* stays *die* in the *Akkusativ*. The sentence is correct."
-      fa: "ماشین به درون پارکینگ می‌رود (*Wohin?*). *die* در حالت *Akkusativ* همان می‌ماند. جمله درست است."
+      en: "The car moves into the garage (*Wohin?*), and *die* stays *die* in the [[akkusativ]]. The sentence is correct."
+      fa: "ماشین به داخل پارکینگ می‌رود (*Wohin?*) و *die* در [[akkusativ]] عوض نمی‌شود. جمله درست است."
       de: "Das Auto kommt in die Garage (*Wohin?*). *Die* bleibt im Akkusativ gleich. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich stelle die Milch in ___ (der) Kühlschrank.
     answers: [den]
     explanation:
-      en: "*Stellen* is a movement (*Wohin?*): *der* becomes *den* in the *Akkusativ*."
-      fa: "*stellen* حرکت است (*Wohin?*): *der* در حالت *Akkusativ* به *den* تبدیل می‌شود."
+      en: "*Stellen* puts something in a new place (*Wohin?*). In the [[akkusativ]], *der* becomes *den*."
+      fa: "با *stellen* چیزی را جایی می‌گذارید (*Wohin?*). در [[akkusativ]]، *der* می‌شود *den*."
       de: "*Stellen* ist eine Bewegung (*Wohin?*): *der* wird im Akkusativ zu *den*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Die Milch steht in ___ (der) Kühlschrank.
     answers: [dem]
     explanation:
-      en: "*Stehen* says where something is (*Wo?*): *der* becomes *dem* in the *Dativ*."
-      fa: "*stehen* جای چیزی را نشان می‌دهد (*Wo?*): *der* در حالت *Dativ* به *dem* تبدیل می‌شود."
+      en: "*Stehen* says where something is (*Wo?*). In the [[dativ]], *der* becomes *dem*."
+      fa: "*stehen* می‌گوید چیزی کجاست (*Wo?*). در [[dativ]]، *der* می‌شود *dem*."
       de: "*Stehen* sagt, wo etwas ist (*Wo?*): *der* wird im Dativ zu *dem*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Am Nachmittag gehe ich ___ (in / der Garten).
     answers: [in den Garten, in den]
     explanation:
-      en: "A movement into the garden (*Wohin?*): *in* with the *Akkusativ*, *in den Garten*."
-      fa: "حرکت به درون باغ (*Wohin?*): *in* با حالت *Akkusativ*، یعنی *in den Garten*."
+      en: "Going into the garden is a movement (*Wohin?*), so *in* takes the [[akkusativ]]: *in den Garten*."
+      fa: "رفتن به داخل باغ مقصد را می‌گوید (*Wohin?*)، پس بعد از *in*، [[akkusativ]] می‌آید: *in den Garten*."
       de: "Bewegung in den Garten (*Wohin?*): *in* mit Akkusativ, *in den Garten*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Er geht ___ (an / das Fenster) und macht es auf.
     answers: [ans Fenster, an das Fenster, ans, an das]
     explanation:
-      en: "He moves to a new place (*Wohin?*): *an das Fenster*, shortened to *ans Fenster*."
-      fa: "او به جایی تازه می‌رود (*Wohin?*): *an das Fenster* که کوتاه می‌شود: *ans Fenster*."
+      en: "He goes to a new place (*Wohin?*): *an das Fenster*, shortened to *ans Fenster*."
+      fa: "او به جای تازه‌ای می‌رود (*Wohin?*): *an das Fenster*، که کوتاه می‌شود *ans Fenster*."
       de: "Er geht an einen neuen Ort (*Wohin?*): *an das Fenster*, kurz *ans Fenster*."
   - id: typed-1
     type: typed-answer
     prompt: "Wohin? (auf / der Balkon)"
     answers: [auf den Balkon]
     explanation:
-      en: "*Wohin?* takes the *Akkusativ*: *der* becomes *den*, *auf den Balkon*."
-      fa: "*Wohin?* حالت *Akkusativ* می‌گیرد: *der* به *den* تبدیل می‌شود، یعنی *auf den Balkon*."
+      en: "The answer to *Wohin?* is in the [[akkusativ]]. *Der* becomes *den*: *auf den Balkon*."
+      fa: "جواب *Wohin?* در [[akkusativ]] می‌آید. *der* می‌شود *den*: *auf den Balkon*."
       de: "*Wohin?* braucht den Akkusativ: *der* wird zu *den*, *auf den Balkon*."
   - id: typed-2
     type: typed-answer
     prompt: "Wo? (auf / der Balkon)"
     answers: [auf dem Balkon]
     explanation:
-      en: "*Wo?* takes the *Dativ*: *der* becomes *dem*, *auf dem Balkon*."
-      fa: "*Wo?* حالت *Dativ* می‌گیرد: *der* به *dem* تبدیل می‌شود، یعنی *auf dem Balkon*."
+      en: "The answer to *Wo?* is in the [[dativ]]. *Der* becomes *dem*: *auf dem Balkon*."
+      fa: "جواب *Wo?* در [[dativ]] می‌آید. *der* می‌شود *dem*: *auf dem Balkon*."
       de: "*Wo?* braucht den Dativ: *der* wird zu *dem*, *auf dem Balkon*."
   - id: error-1
     type: find-error
     prompt: Wohin legst du den Schlüssel? – Auf dem Tisch.
     answer: dem
     explanation:
-      en: "The question is *Wohin?*, so the answer takes the *Akkusativ*: *auf den Tisch*."
-      fa: "پرسش *Wohin?* است، پس پاسخ با حالت *Akkusativ* می‌آید: *auf den Tisch*."
+      en: "The question is *Wohin?*, so the answer is in the [[akkusativ]]: *auf den Tisch*."
+      fa: "سؤال *Wohin?* است، پس جواب در [[akkusativ]] می‌آید: *auf den Tisch*."
       de: "Die Frage ist *Wohin?*. Darum steht in der Antwort der Akkusativ: *auf den Tisch*."
   - id: error-2
     type: find-error
     prompt: Wo wartest du? – Vor das Kino.
     answer: das
     explanation:
-      en: "The question is *Wo?*, so the answer takes the *Dativ*: *vor dem Kino*."
-      fa: "پرسش *Wo?* است، پس پاسخ با حالت *Dativ* می‌آید: *vor dem Kino*."
+      en: "The question is *Wo?*, so the answer is in the [[dativ]]: *vor dem Kino*."
+      fa: "سؤال *Wo?* است، پس جواب در [[dativ]] می‌آید: *vor dem Kino*."
       de: "Die Frage ist *Wo?*. Darum steht in der Antwort der Dativ: *vor dem Kino*."
   - id: order-1
     type: word-order
@@ -355,8 +356,8 @@ questions:
       - [die Kinder, gehen, ins Kino]
       - [ins Kino, gehen, die Kinder]
     explanation:
-      en: "The verb comes second. The direction can stand first or last."
-      fa: "فعل در جایگاه دوم می‌آید. مقصد می‌تواند در آغاز یا پایان جمله باشد."
+      en: "The verb stands in [[position-2]]. Where they are going can come first or last."
+      fa: "فعل در [[position-2]] می‌آید. مقصد می‌تواند اول یا آخر جمله بیاید."
       de: "Das Verb steht an Position 2. Die Richtung kann am Anfang oder am Ende stehen."
   - id: match-1
     type: matching
@@ -366,8 +367,8 @@ questions:
       - [Ich lege es auf ___ Bank., die]
       - [Es liegt auf ___ Bank., der]
     explanation:
-      en: "*Legen* is *Wohin?* (*Akkusativ*: *den Tisch*, *die Bank*); *liegen* is *Wo?* (*Dativ*: *dem Tisch*, *der Bank*)."
-      fa: "*legen* پاسخ *Wohin?* است (حالت *Akkusativ*: *den Tisch* و *die Bank*) و *liegen* پاسخ *Wo?* (حالت *Dativ*: *dem Tisch* و *der Bank*)."
+      en: "*Legen* puts something in a new place (*Wohin?*), so the [[akkusativ]]: *den Tisch*, *die Bank*. *Liegen* says where it is (*Wo?*), so the [[dativ]]: *dem Tisch*, *der Bank*."
+      fa: "*legen* مقصد را می‌گوید (*Wohin?*)، پس [[akkusativ]] می‌آید: *den Tisch* و *die Bank*. *liegen* جا را می‌گوید (*Wo?*)، پس [[dativ]] می‌آید: *dem Tisch* و *der Bank*."
       de: "*Legen*: *Wohin?*, Akkusativ (*den Tisch*, *die Bank*). *Liegen*: *Wo?*, Dativ (*dem Tisch*, *der Bank*)."
 
 review:

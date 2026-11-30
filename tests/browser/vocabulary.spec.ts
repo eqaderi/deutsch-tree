@@ -63,7 +63,7 @@ test('in Persian the meaning is Persian, right to left, and the German still rea
   await page.getByRole('button', { name: 'فارسی' }).click()
 
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
-  const tisch = page.getByRole('list', { name: 'واژه‌ها' }).getByRole('listitem').first()
+  const tisch = page.getByRole('list', { name: 'کلمه‌ها' }).getByRole('listitem').first()
   await expect(tisch).toContainText('میز')
   await expect(tisch).toContainText('غذا روی میز است.')
   await expect(tisch.locator('[lang="de"]').first()).toHaveAttribute('dir', 'ltr')

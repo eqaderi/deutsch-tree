@@ -8,34 +8,35 @@ status: published
 recogniseOnly: false
 prerequisites: [grammar-059]
 title:
-  en: "Noun compounds"
-  fa: "اسم‌های مرکب"
+  en: "Compound nouns"
+  fa: "*Kompositum* (اسم مرکب)"
   de: "Zusammengesetzte Nomen"
 
 explanations:
   en:
-    rule: >
-      German joins two or more words into one noun, a compound, written as one
-      word with a capital letter only at the start: *die Post* + *die Karte* =
-      *die Postkarte*. The last part is the main word. It gives the compound
-      its gender and its plural (*das Haus* + *die Tür* = *die Haustür*,
-      plural *die Haustüren*), and the parts before it say what kind: a
-      *Haustür* is a kind of door. The first part can also be a verb stem or
-      an adjective (*der Schreibtisch*, *der Kühlschrank*). Sometimes a
-      linking *-s-* or *-n-* stands between the parts (*der
-      Geburtstagskuchen*, *die Sonnenbrille*). The stress is on the first
-      part: *KÜHLschrank*.
+    rule: |
+      English makes new nouns from two words: a "toothbrush" is a kind of brush. German does the same, and always writes the result as one word, a [[kompositum]]: *die Post* + *die Karte* = *die Postkarte* (postcard). Only its first letter is a capital.
+    points:
+      - |
+        The last word is the main word, and the words before it say what kind: a *Haustür* is a kind of door (*Tür*), the front door of a house.
+      - |
+        The last word also gives the [[kompositum]] its [[artikel]] and its [[plural]]: *die Tür*, so *die Haustür* and *die Haustüren*. The first word does not count: *die Hand* + *der Schuh* = *der Handschuh*.
+      - |
+        The first part can also be a verb [[stamm]] or an [[adjektiv]]: *schreiben* gives *der Schreibtisch* (desk), *kühl* gives *der Kühlschrank* (fridge). The stress is always on the first part: *KÜHLschrank*.
+      - |
+        Sometimes an *-s-* or an *-n-* comes between the words: *der Geburtstagskuchen* (birthday cake), *die Sonnenbrille* (sunglasses). Learn these letters with the word.
   fa:
-    rule: >
-      در آلمانی دو یا چند واژه به هم می‌پیوندند و یک اسم مرکب می‌سازند. اسم
-      مرکب یک‌جا نوشته می‌شود و فقط حرف اولش بزرگ است: *die Post* + *die
-      Karte* = *die Postkarte*. جزء آخر واژهٔ اصلی است و جنس دستوری و جمع
-      اسم مرکب را تعیین می‌کند (*das Haus* + *die Tür* = *die Haustür*، جمع:
-      *die Haustüren*). اجزای پیش از آن نوعش را نشان می‌دهند: *Haustür* نوعی
-      در است، یعنی در ورودی خانه. جزء اول می‌تواند بن فعل یا صفت هم باشد
-      (*der Schreibtisch*، *der Kühlschrank*). گاهی میان دو جزء حرف میانجی
-      *-s-* یا *-n-* می‌آید (*der Geburtstagskuchen*، *die Sonnenbrille*).
-      تکیهٔ واژه روی جزء اول است: *KÜHLschrank*.
+    rule: |
+      در فارسی از دو کلمه یک اسم تازه می‌سازیم: «کتاب‌خانه» از «کتاب» و «خانه». در زبان آلمانی هم دو یا چند کلمه به هم می‌چسبند و یک [[kompositum]] می‌سازند: *die Post* و *die Karte* می‌شوند *die Postkarte* (کارت پستال). این اسم یک‌جا نوشته می‌شود و فقط حرف اولش بزرگ است.
+    points:
+      - |
+        کلمهٔ آخر کلمهٔ اصلی است و کلمه‌های پیش از آن می‌گویند چه جور: *die Haustür* یک جور در (*Tür*) است، یعنی در ورودی خانه. در فارسی گاهی کلمهٔ اصلی اول می‌آید («درِ خانه»)، ولی در زبان آلمانی همیشه آخر است.
+      - |
+        [[artikel]] و [[plural]] هم از کلمهٔ آخر می‌آیند: *die Tür*، پس *die Haustür* و *die Haustüren*. کلمهٔ اول حساب نمی‌شود: *die Hand* و *der Schuh* می‌شوند *der Handschuh* (دستکش).
+      - |
+        کلمهٔ اول می‌تواند [[stamm]] باشد یا یک [[adjektiv]]: از *schreiben* (نوشتن) می‌شود *der Schreibtisch* (میز تحریر) و از *kühl* (خنک) می‌شود *der Kühlschrank* (یخچال). تأکید همیشه روی کلمهٔ اول است: *KÜHLschrank*.
+      - |
+        گاهی میان دو کلمه یک *-s-* یا *-n-* می‌آید: *der Geburtstagskuchen* (کیک تولد)، *die Sonnenbrille* (عینک آفتابی). این حرف‌ها را همراه خود کلمه یاد بگیرید.
   de:
     rule: >
       Man kann zwei oder mehr Wörter zu einem Nomen verbinden: *die Post* +
@@ -48,15 +49,47 @@ explanations:
       *-n-* zwischen den Wörtern: *der Geburtstagskuchen*, *die
       Sonnenbrille*. Man betont das erste Wort: *KÜHLschrank*.
 
+# das Haus + die Tür: the article of the compound comes from the last word.
+# German only, so no labels.
+diagrams:
+  - caption:
+      en: >
+        *das Haus* + *die Tür* = *die Haustür*. The article comes from the last word: *die Tür*, so *die Haustür*. The *das* of *Haus* does not count.
+      fa: >
+        *das Haus* و *die Tür* می‌شوند *die Haustür*. *Artikel* (حرف تعریف) از کلمهٔ آخر می‌آید: *die Tür*، پس *die Haustür*. *das* که با *Haus* می‌آید این‌جا حساب نمی‌شود.
+      de: >
+        *das Haus* + *die Tür* = *die Haustür*. Der Artikel kommt vom letzten Wort: *die Tür*, also *die Haustür*.
+    svg: |
+      <svg viewBox="0 0 320 156">
+        <!-- das Haus + die Tür -->
+        <rect class="guide" x="2" y="8" width="48" height="36"/>
+        <rect class="surface" x="54" y="8" width="72" height="36"/>
+        <rect class="shade" x="166" y="8" width="48" height="36"/>
+        <rect class="surface" x="218" y="8" width="100" height="36"/>
+        <text class="label" x="26" y="32" text-anchor="middle">das</text>
+        <text class="label" x="90" y="32" text-anchor="middle">Haus</text>
+        <text class="label" x="146" y="32" text-anchor="middle">+</text>
+        <text class="label" x="190" y="32" text-anchor="middle">die</text>
+        <text class="label" x="268" y="32" text-anchor="middle">Tür</text>
+        <!-- the arrow: die of Tür gives die of Haustür -->
+        <line class="line" x1="190" y1="48" x2="98" y2="101"/>
+        <polygon class="object" points="90,106 101,105 96,97"/>
+        <!-- die Haustür -->
+        <rect class="shade" x="60" y="110" width="48" height="36"/>
+        <rect class="surface" x="112" y="110" width="148" height="36"/>
+        <text class="label" x="84" y="134" text-anchor="middle">die</text>
+        <text class="label" x="186" y="134" text-anchor="middle">Haustür</text>
+      </svg>
+
 table:
   columns:
-    - { en: First part, fa: جزء اول, de: Erstes Wort }
+    - { en: First part, fa: بخش اول, de: Erstes Wort }
     - {
         en: "Last part (gives *der*, *die*, *das*)",
-        fa: "جزء آخر (جنس را تعیین می‌کند)",
+        fa: "بخش آخر (*Artikel* را تعیین می‌کند)",
         de: "Letztes Wort (gibt den Artikel)",
       }
-    - { en: Compound, fa: اسم مرکب, de: Zusammengesetztes Nomen }
+    - { en: Compound, fa: "*Kompositum*", de: Zusammengesetztes Nomen }
     - { en: Plural, fa: جمع, de: Plural }
   rows:
     - [die Post, die Karte, die Postkarte, die Postkarten]
@@ -107,26 +140,26 @@ mistakes:
   - wrong: Das Haustür ist offen.
     right: Die Haustür ist offen.
     why:
-      en: "The last part gives the gender: *die Tür*, so *die Haustür*."
-      fa: "جنس را جزء آخر تعیین می‌کند: *die Tür*، پس *die Haustür*."
+      en: "The last word gives the [[artikel]]: *die Tür*, so *die Haustür*."
+      fa: "[[artikel]] را کلمهٔ آخر تعیین می‌کند: *die Tür*، پس *die Haustür*."
       de: "Das letzte Wort gibt den Artikel: *die Tür*, also *die Haustür*."
   - wrong: Ich suche meine Sonnebrille.
     right: Ich suche meine Sonnenbrille.
     why:
-      en: "*Sonnenbrille* has a linking *-n-*: *Sonne* + *n* + *Brille*."
-      fa: "*Sonnenbrille* حرف میانجی *-n-* دارد: *Sonne* + *n* + *Brille*."
+      en: "*Sonnenbrille* has an *-n-* between its two words: *Sonne* + *n* + *Brille*."
+      fa: "در *Sonnenbrille* یک *-n-* میان دو کلمه می‌آید: *Sonne* + *n* + *Brille*."
       de: "In *Sonnenbrille* steht ein *-n-* zwischen den Wörtern: *Sonne* + *n* + *Brille*."
   - wrong: Wo ist die Post Karte?
     right: Wo ist die Postkarte?
     why:
-      en: A compound is one word, with a capital letter only at the start.
-      fa: اسم مرکب یک واژه است و فقط حرف اولش بزرگ نوشته می‌شود.
+      en: "A [[kompositum]] is one word, with a capital letter only at the start: *die Postkarte*."
+      fa: "[[kompositum]] یک کلمه است و فقط حرف اولش بزرگ نوشته می‌شود: *die Postkarte*."
       de: Ein zusammengesetztes Nomen ist ein Wort. Nur der erste Buchstabe ist groß.
   - wrong: Die Handschuhen sind warm.
     right: Die Handschuhe sind warm.
     why:
-      en: "The plural is the plural of the last part: *die Schuhe*, so *die Handschuhe*."
-      fa: "جمع اسم مرکب همان جمع جزء آخر است: *die Schuhe*، پس *die Handschuhe*."
+      en: "A [[kompositum]] takes the [[plural]] of its last word: *die Schuhe*, so *die Handschuhe*."
+      fa: "[[plural]] یک [[kompositum]] همان [[plural]] کلمهٔ آخر است: *die Schuhe*، پس *die Handschuhe*."
       de: "Der Plural ist der Plural vom letzten Wort: *die Schuhe*, also *die Handschuhe*."
 
 questions:
@@ -136,8 +169,8 @@ questions:
     options: [Der, Die, Das]
     answer: Die
     explanation:
-      en: "The last part is *die Karte*, so *die Postkarte*."
-      fa: "جزء آخر *die Karte* است، پس *die Postkarte*."
+      en: "The last word is *die Karte*, so *die Postkarte*."
+      fa: "کلمهٔ آخر *die Karte* است، پس *die Postkarte*."
       de: "Das letzte Wort ist *die Karte*, also *die Postkarte*."
   - id: q2
     type: gap-fill
@@ -145,8 +178,8 @@ questions:
     options: [Der, Die, Das]
     answer: Der
     explanation:
-      en: "The last part is *der Schuh*, so *der Handschuh*, although *Hand* is feminine."
-      fa: "جزء آخر *der Schuh* است، پس *der Handschuh*؛ با اینکه *Hand* مؤنث است."
+      en: "The last word is *der Schuh*, so *der Handschuh*. That *Hand* goes with *die* does not count."
+      fa: "کلمهٔ آخر *der Schuh* است، پس *der Handschuh*. *Hand* با *die* می‌آید، ولی این‌جا حساب نمی‌شود."
       de: "Das letzte Wort ist *der Schuh*, also *der Handschuh*. *Die Hand* ist egal."
   - id: q3
     type: gap-fill
@@ -154,8 +187,8 @@ questions:
     options: [Der, Die, Das]
     answer: Das
     explanation:
-      en: "The last part is *das Zimmer*, so *das Kinderzimmer*."
-      fa: "جزء آخر *das Zimmer* است، پس *das Kinderzimmer*."
+      en: "The last word is *das Zimmer*, so *das Kinderzimmer*."
+      fa: "کلمهٔ آخر *das Zimmer* است، پس *das Kinderzimmer*."
       de: "Das letzte Wort ist *das Zimmer*, also *das Kinderzimmer*."
   - id: q4
     type: gap-fill
@@ -163,8 +196,8 @@ questions:
     options: [Der, Die, Das]
     answer: Die
     explanation:
-      en: "The last part is *die Nummer*, so *die Hausnummer*, although *Haus* is neuter."
-      fa: "جزء آخر *die Nummer* است، پس *die Hausnummer*؛ با اینکه *Haus* خنثی است."
+      en: "The last word is *die Nummer*, so *die Hausnummer*. That *Haus* goes with *das* does not count."
+      fa: "کلمهٔ آخر *die Nummer* است، پس *die Hausnummer*. *Haus* با *das* می‌آید، ولی این‌جا حساب نمی‌شود."
       de: "Das letzte Wort ist *die Nummer*, also *die Hausnummer*. *Das Haus* ist egal."
   - id: q5
     type: gap-fill
@@ -172,8 +205,8 @@ questions:
     options: [Der, Die, Das]
     answer: Das
     explanation:
-      en: "The last part is *das Ende*, so *das Wochenende*, although *Woche* is feminine."
-      fa: "جزء آخر *das Ende* است، پس *das Wochenende*؛ با اینکه *Woche* مؤنث است."
+      en: "The last word is *das Ende*, so *das Wochenende*. That *Woche* goes with *die* does not count."
+      fa: "کلمهٔ آخر *das Ende* است، پس *das Wochenende*. *Woche* با *die* می‌آید، ولی این‌جا حساب نمی‌شود."
       de: "Das letzte Wort ist *das Ende*, also *das Wochenende*. *Die Woche* ist egal."
   - id: q6
     type: gap-fill
@@ -181,8 +214,8 @@ questions:
     options: [Der, Die, Das]
     answer: Der
     explanation:
-      en: "The last part is *der Plan*, so *der Stadtplan*, although *Stadt* is feminine."
-      fa: "جزء آخر *der Plan* است، پس *der Stadtplan*؛ با اینکه *Stadt* مؤنث است."
+      en: "The last word is *der Plan*, so *der Stadtplan*. That *Stadt* goes with *die* does not count."
+      fa: "کلمهٔ آخر *der Plan* است، پس *der Stadtplan*. *Stadt* با *die* می‌آید، ولی این‌جا حساب نمی‌شود."
       de: "Das letzte Wort ist *der Plan*, also *der Stadtplan*. *Die Stadt* ist egal."
   - id: q7
     type: gap-fill
@@ -190,8 +223,8 @@ questions:
     options: [Der, Die, Das]
     answer: Die
     explanation:
-      en: "The last part is *die Flasche*, so *die Wasserflasche*, although *Wasser* is neuter."
-      fa: "جزء آخر *die Flasche* است، پس *die Wasserflasche*؛ با اینکه *Wasser* خنثی است."
+      en: "The last word is *die Flasche*, so *die Wasserflasche*. That *Wasser* goes with *das* does not count."
+      fa: "کلمهٔ آخر *die Flasche* است، پس *die Wasserflasche*. *Wasser* با *das* می‌آید، ولی این‌جا حساب نمی‌شود."
       de: "Das letzte Wort ist *die Flasche*, also *die Wasserflasche*. *Das Wasser* ist egal."
   - id: q8
     type: gap-fill
@@ -199,8 +232,8 @@ questions:
     options: [Straßebahn, Straßenbahn, Straßesbahn]
     answer: Straßenbahn
     explanation:
-      en: "*Straße* and *Bahn* are joined with a linking *-n-*: *die Straßenbahn*."
-      fa: "*Straße* و *Bahn* با حرف میانجی *-n-* به هم می‌پیوندند: *die Straßenbahn*."
+      en: "An *-n-* comes between *Straße* and *Bahn*: *die Straßenbahn*."
+      fa: "میان *Straße* و *Bahn* یک *-n-* می‌آید: *die Straßenbahn*."
       de: "Zwischen *Straße* und *Bahn* steht ein *-n-*: *die Straßenbahn*."
   - id: q9
     type: gap-fill
@@ -208,8 +241,8 @@ questions:
     options: [Arbeitplatz, Arbeitsplatz, Arbeitenplatz]
     answer: Arbeitsplatz
     explanation:
-      en: "*Arbeit* and *Platz* are joined with a linking *-s-*: *der Arbeitsplatz*."
-      fa: "*Arbeit* و *Platz* با حرف میانجی *-s-* به هم می‌پیوندند: *der Arbeitsplatz*."
+      en: "An *-s-* comes between *Arbeit* and *Platz*: *der Arbeitsplatz*."
+      fa: "میان *Arbeit* و *Platz* یک *-s-* می‌آید: *der Arbeitsplatz*."
       de: "Zwischen *Arbeit* und *Platz* steht ein *-s-*: *der Arbeitsplatz*."
   - id: q10
     type: gap-fill
@@ -218,7 +251,7 @@ questions:
     answer: Schuhgeschäft
     explanation:
       en: "The main word comes last: a shop for shoes is a *Schuhgeschäft*."
-      fa: "واژهٔ اصلی در آخر می‌آید: مغازه‌ای برای کفش *Schuhgeschäft* است."
+      fa: "کلمهٔ اصلی آخر می‌آید: مغازه‌ای که کفش می‌فروشد *Schuhgeschäft* است."
       de: "Das wichtigste Wort steht am Ende: Ein Geschäft für Schuhe ist ein *Schuhgeschäft*."
   - id: q11
     type: multiple-choice
@@ -226,8 +259,8 @@ questions:
     options: [ein Zimmer für Kinder, ein Kind in einem Zimmer, ein Haus mit Kindern]
     answer: ein Zimmer für Kinder
     explanation:
-      en: "The last part is the main word: a *Kinderzimmer* is a room (*Zimmer*)."
-      fa: "جزء آخر واژهٔ اصلی است: *Kinderzimmer* یک اتاق (*Zimmer*) است."
+      en: "The last word is the main word: a *Kinderzimmer* is a room (*Zimmer*)."
+      fa: "کلمهٔ آخر کلمهٔ اصلی است: *Kinderzimmer* یک اتاق (*Zimmer*) است."
       de: "Das letzte Wort ist das wichtigste: Ein *Kinderzimmer* ist ein Zimmer."
   - id: q12
     type: multiple-choice
@@ -235,8 +268,8 @@ questions:
     options: [eine Tasse für Kaffee, Kaffee ohne Tasse, ein Café mit Tassen]
     answer: eine Tasse für Kaffee
     explanation:
-      en: "The last part is the main word: a *Kaffeetasse* is a cup (*Tasse*)."
-      fa: "جزء آخر واژهٔ اصلی است: *Kaffeetasse* یک فنجان (*Tasse*) است."
+      en: "The last word is the main word: a *Kaffeetasse* is a cup (*Tasse*)."
+      fa: "کلمهٔ آخر کلمهٔ اصلی است: *Kaffeetasse* یک فنجان (*Tasse*) است."
       de: "Das letzte Wort ist das wichtigste: Eine *Kaffeetasse* ist eine Tasse."
   - id: q13
     type: multiple-choice
@@ -244,88 +277,88 @@ questions:
     options: [KÜHLschrank, kühlSCHRANK]
     answer: KÜHLschrank
     explanation:
-      en: "In a compound the stress is on the first part: *KÜHLschrank*."
-      fa: "در اسم مرکب تکیه روی جزء اول است: *KÜHLschrank*."
+      en: "In a [[kompositum]] the stress is on the first part: *KÜHLschrank*."
+      fa: "در [[kompositum]] تأکید روی کلمهٔ اول است: *KÜHLschrank*."
       de: "Man betont das erste Wort: *KÜHLschrank*."
   - id: q14
     type: typed-gap-fill
     prompt: das Haus + die Tür = ___ Haustür
     answers: [die]
     explanation:
-      en: "The last part *die Tür* gives the article: *die Haustür*."
-      fa: "حرف تعریف را جزء آخر، *die Tür*، تعیین می‌کند: *die Haustür*."
+      en: "The last word, *die Tür*, gives the [[artikel]]: *die Haustür*."
+      fa: "[[artikel]] را کلمهٔ آخر تعیین می‌کند، یعنی *die Tür*: *die Haustür*."
       de: "Das letzte Wort *die Tür* gibt den Artikel: *die Haustür*."
   - id: q15
     type: typed-gap-fill
     prompt: die Stadt + der Plan = ___ Stadtplan
     answers: [der]
     explanation:
-      en: "The last part *der Plan* gives the article: *der Stadtplan*."
-      fa: "حرف تعریف را جزء آخر، *der Plan*، تعیین می‌کند: *der Stadtplan*."
+      en: "The last word, *der Plan*, gives the [[artikel]]: *der Stadtplan*."
+      fa: "[[artikel]] را کلمهٔ آخر تعیین می‌کند، یعنی *der Plan*: *der Stadtplan*."
       de: "Das letzte Wort *der Plan* gibt den Artikel: *der Stadtplan*."
   - id: q16
     type: typed-gap-fill
     prompt: die Sonne + die Brille = die ___
     answers: [Sonnenbrille]
     explanation:
-      en: "One word, with a linking *-n-*: *die Sonnenbrille*."
-      fa: "یک واژه، با حرف میانجی *-n-*: *die Sonnenbrille*."
+      en: "One word, with an *-n-* between the two words: *die Sonnenbrille*."
+      fa: "یک کلمه، با یک *-n-* میان دو کلمه: *die Sonnenbrille*."
       de: "Ein Wort, mit *-n-* in der Mitte: *die Sonnenbrille*."
   - id: q17
     type: typed-gap-fill
     prompt: der Geburtstag + der Kuchen = der ___
     answers: [Geburtstagskuchen]
     explanation:
-      en: "One word, with a linking *-s-*: *der Geburtstagskuchen*."
-      fa: "یک واژه، با حرف میانجی *-s-*: *der Geburtstagskuchen*."
+      en: "One word, with an *-s-* between the two words: *der Geburtstagskuchen*."
+      fa: "یک کلمه، با یک *-s-* میان دو کلمه: *der Geburtstagskuchen*."
       de: "Ein Wort, mit *-s-* in der Mitte: *der Geburtstagskuchen*."
   - id: q18
     type: typed-answer
     prompt: "Plural: die Postkarte"
     answers: [die Postkarten, Postkarten]
     explanation:
-      en: "The plural of the last part: *die Karten*, so *die Postkarten*."
-      fa: "جمع جزء آخر: *die Karten*، پس *die Postkarten*."
+      en: "Take the [[plural]] of the last word: *die Karten*, so *die Postkarten*."
+      fa: "[[plural]] کلمهٔ آخر *die Karten* است، پس *die Postkarten*."
       de: "Der Plural vom letzten Wort: *die Karten*, also *die Postkarten*."
   - id: q19
     type: true-false
     prompt: Das Kühlschrank ist leer.
     answer: false
     explanation:
-      en: "The last part is *der Schrank*, so it is *der Kühlschrank*."
-      fa: "جزء آخر *der Schrank* است، پس درستش *der Kühlschrank* است."
+      en: "The last word is *der Schrank*, so it is *der Kühlschrank*."
+      fa: "کلمهٔ آخر *der Schrank* است، پس درستش *der Kühlschrank* است."
       de: "Das letzte Wort ist *der Schrank*, also *der Kühlschrank*."
   - id: q20
     type: true-false
     prompt: Die Telefonnummer ist richtig.
     answer: true
     explanation:
-      en: "The last part is *die Nummer*, so *die Telefonnummer* is right."
-      fa: "جزء آخر *die Nummer* است، پس *die Telefonnummer* درست است."
+      en: "The last word is *die Nummer*, so *die Telefonnummer* is right."
+      fa: "کلمهٔ آخر *die Nummer* است، پس *die Telefonnummer* درست است."
       de: "Das letzte Wort ist *die Nummer*, also ist *die Telefonnummer* richtig."
   - id: q21
     type: true-false
     prompt: Ich habe eine neue Wasser Flasche.
     answer: false
     explanation:
-      en: "A compound is written as one word: *eine neue Wasserflasche*."
-      fa: "اسم مرکب یک‌جا نوشته می‌شود: *eine neue Wasserflasche*."
+      en: "A [[kompositum]] is written as one word: *eine neue Wasserflasche*."
+      fa: "[[kompositum]] یک‌جا نوشته می‌شود: *eine neue Wasserflasche*."
       de: "Ein zusammengesetztes Nomen schreibt man als ein Wort: *eine neue Wasserflasche*."
   - id: q22
     type: find-error
     prompt: Das Briefmarke ist sehr schön.
     answer: Das
     explanation:
-      en: "The last part is *die Marke*, so *die Briefmarke*."
-      fa: "جزء آخر *die Marke* است، پس *die Briefmarke*."
+      en: "The last word is *die Marke*, so *die Briefmarke*."
+      fa: "کلمهٔ آخر *die Marke* است، پس *die Briefmarke*."
       de: "Das letzte Wort ist *die Marke*, also *die Briefmarke*."
   - id: q23
     type: find-error
     prompt: Der Bushaltestelle ist dort drüben.
     answer: Der
     explanation:
-      en: "The last part is *die Haltestelle*, so *die Bushaltestelle*."
-      fa: "جزء آخر *die Haltestelle* است، پس *die Bushaltestelle*."
+      en: "The last word is *die Haltestelle*, so *die Bushaltestelle*."
+      fa: "کلمهٔ آخر *die Haltestelle* است، پس *die Bushaltestelle*."
       de: "Das letzte Wort ist *die Haltestelle*, also *die Bushaltestelle*."
   - id: q24
     type: matching
@@ -335,8 +368,8 @@ questions:
       - [das Kinderzimmer, die Kinderzimmer]
       - [der Stadtplan, die Stadtpläne]
     explanation:
-      en: "A compound takes the plural of its last part: *Karten*, *Schuhe*, *Zimmer*, *Pläne*."
-      fa: "اسم مرکب جمع جزء آخرش را می‌گیرد: *Karten*، *Schuhe*، *Zimmer*، *Pläne*."
+      en: "A [[kompositum]] takes the [[plural]] of its last word: *Karten*, *Schuhe*, *Zimmer*, *Pläne*."
+      fa: "هر [[kompositum]] [[plural]] کلمهٔ آخرش را می‌گیرد: *Karten*، *Schuhe*، *Zimmer*، *Pläne*."
       de: "Das Nomen hat den Plural vom letzten Wort: *Karten*, *Schuhe*, *Zimmer*, *Pläne*."
 
 review:

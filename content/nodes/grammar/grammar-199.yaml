@@ -9,38 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-005, grammar-210]
 title:
   en: "Verb prefixes with meaning"
-  fa: "پیشوندهای فعلی معنادار (*an-*، *aus-*، *auf-*، *zu-* …)"
+  fa: "*Präfix* (پیشوند) فعل و معنایش: *an-*، *aus-* …"
   de: "Verbvorsilben mit Bedeutung (*an-*, *aus-*, *auf-*, *zu-* …)"
 
 explanations:
   en:
-    rule: >
-      Many separable prefixes have a meaning of their own, so one verb with
-      different prefixes gives a family of verbs. *an-* and *aus-* switch a
-      light or a device on and off: *anmachen*, *ausmachen*. *auf-* and *zu-*
-      open and close a door, a window or a shop: *aufmachen*, *zumachen*.
-      *mit-* means "along, with others" (*mitkommen*, *mitnehmen*), *weg-*
-      "away from here" (*weggehen*, *wegwerfen*), *zurück-* "back"
-      (*zurückkommen*, *zurückrufen*) and *weiter-* "go on, not stop"
-      (*weitermachen*, *weiterlesen*). The prefix carries the meaning, so it
-      is never left out, and it goes to the end of the sentence like any
-      separable prefix: *Mach bitte das Licht aus.* In the *Perfekt*, *ge-*
-      goes between the prefix and the verb: *ausgemacht*, *mitgekommen*.
+    rule: |
+      English changes the meaning of a verb with a small word: "turn on", "turn off", "come back". German does the same with a [[praefix]]: *machen* (to make, to do) gives *anmachen* (to switch on), *ausmachen* (to switch off), *aufmachen* (to open) and *zumachen* (to close). Each of these verbs is a [[trennbares-verb]], and its [[praefix]] carries the meaning.
+    points:
+      - |
+        *an-* and *aus-* switch a light or a device on and off. *auf-* and *zu-* open and close a door, a window or a shop: *Mach bitte die Tür zu.*
+      - |
+        *mit-* means "along, with others" (*mitkommen*, to come along), and *weg-* means "away from here" (*wegwerfen*, to throw away). *zurück-* means "back" (*zurückrufen*, to call back), and *weiter-* means "go on, don't stop" (*weiterlesen*, to go on reading).
+      - |
+        The [[praefix]] goes to the very end of the sentence, as with every [[trennbares-verb]]: *Mach bitte das Licht aus.* Never leave it out: without *aus*, *machen* only means "make" or "do".
+      - |
+        In the [[perfekt]], *ge-* goes between the [[praefix]] and the rest of the verb: *Ich habe das Licht ausgemacht.*
   fa:
-    rule: >
-      بسیاری از پیشوندهای جداشدنی معنای خودشان را دارند؛ به همین دلیل یک فعل
-      با پیشوندهای گوناگون خانواده‌ای از فعل‌ها می‌سازد. *an-* و *aus-*
-      چراغ یا دستگاهی را روشن و خاموش می‌کنند: *anmachen* (روشن کردن) و
-      *ausmachen* (خاموش کردن). *auf-* و *zu-* برای باز و بسته کردن در،
-      پنجره یا مغازه‌اند: *aufmachen* (باز کردن) و *zumachen* (بستن). *mit-*
-      یعنی «همراه دیگران» (*mitkommen*، همراه آمدن؛ *mitnehmen*، با خود
-      بردن)، *weg-* یعنی «از این‌جا دور» (*weggehen*، رفتن؛ *wegwerfen*، دور
-      انداختن)، *zurück-* یعنی «برگشت» (*zurückkommen*، برگشتن؛
-      *zurückrufen*، دوباره تماس گرفتن) و *weiter-* یعنی «ادامه دادن»
-      (*weitermachen*، ادامه دادن؛ *weiterlesen*، به خواندن ادامه دادن). معنا
-      در پیشوند است، پس هرگز حذف نمی‌شود و مانند هر پیشوند جداشدنی به پایان
-      جمله می‌رود: *Mach bitte das Licht aus.* در گذشتهٔ نقلی (*Perfekt*)،
-      *ge-* میان پیشوند و فعل می‌آید: *ausgemacht*، *mitgekommen*.
+    rule: |
+      در فارسی «کردن» با کلمه‌های مختلف فعل‌های مختلفی می‌سازد: «روشن کردن»، «خاموش کردن»، «باز کردن». در زبان آلمانی هم یک [[praefix]] به *machen* (کردن، درست کردن) می‌چسبد و فعل تازه‌ای می‌سازد: *anmachen* (روشن کردن)، *ausmachen* (خاموش کردن)، *aufmachen* (باز کردن) و *zumachen* (بستن). هر کدام از این فعل‌ها یک [[trennbares-verb]] است و معنای آن در [[praefix]] است.
+    points:
+      - |
+        *an-* و *aus-* برای روشن و خاموش کردن چراغ یا دستگاه است. *auf-* و *zu-* برای باز کردن و بستن در، پنجره یا مغازه است: *Mach bitte die Tür zu.* (لطفاً در را ببند)
+      - |
+        *mit-* یعنی «همراه دیگران» (*mitkommen*، همراه آمدن) و *weg-* یعنی «دور از این‌جا» (*wegwerfen*، دور انداختن). *zurück-* یعنی «برگشت»، پس *zurückkommen* همان «برگشتن» است. *weiter-* یعنی «ادامه» (*weiterlesen*، به خواندن ادامه دادن).
+      - |
+        [[praefix]] به آخر جمله می‌رود، مثل هر [[trennbares-verb]]: *Mach bitte das Licht aus.* [[praefix]] را جا نیندازید، چون *machen* بدون *aus* فقط یعنی «درست کردن» یا «انجام دادن».
+      - |
+        در [[perfekt]]، *ge-* بین [[praefix]] و بقیهٔ فعل می‌آید: *Ich habe das Licht ausgemacht.*
   de:
     rule: >
       Viele trennbare Präfixe haben eine eigene Bedeutung. Mit einem Verb und
@@ -55,9 +51,20 @@ explanations:
       Satzende: *Mach bitte das Licht aus.* Im Perfekt steht *ge-* zwischen
       Präfix und Verb: *ausgemacht*, *mitgekommen*.
 
+patterns:
+  - slots:
+      - de: Ich
+        role: subject
+      - de: mache
+        role: verb
+      - de: das Fenster
+        role: object
+      - de: auf
+        role: verb-end
+
 table:
   columns:
-    - { en: Prefix, fa: پیشوند, de: Präfix }
+    - { en: Prefix, fa: "*Präfix*", de: Präfix }
     - { en: Meaning, fa: معنا, de: Bedeutung }
     - { en: Verbs, fa: فعل‌ها, de: Verben }
     - { en: Example, fa: مثال, de: Beispiel }
@@ -113,26 +120,26 @@ mistakes:
   - wrong: Es ist dunkel. Ich mache das Licht.
     right: Es ist dunkel. Ich mache das Licht an.
     why:
-      en: 'The prefix carries the meaning: *machen* alone does not say "switch on". Never leave *an* out.'
-      fa: "معنا در پیشوند است: *machen* به‌تنهایی معنای «روشن کردن» ندارد. *an* را هرگز حذف نکنید."
+      en: 'The [[praefix]] carries the meaning: *machen* alone does not mean "switch on". Never leave *an* out: *Ich mache das Licht an.*'
+      fa: "معنا در [[praefix]] است: *machen* به‌تنهایی معنای «روشن کردن» را ندارد. *an* را جا نیندازید: *Ich mache das Licht an.*"
       de: "Das Präfix gibt die Bedeutung. *Machen* allein heißt nicht „einschalten“. *An* muss am Ende stehen."
   - wrong: Ich mache aus das Licht.
     right: Ich mache das Licht aus.
     why:
-      en: "The prefix goes to the end of the sentence, after *das Licht*."
-      fa: "پیشوند به پایان جمله می‌رود، پس از *das Licht*."
+      en: "The [[praefix]] goes to the very end of the sentence, after *das Licht*: *Ich mache das Licht aus.*"
+      fa: "[[praefix]] بعد از *das Licht* و در آخر جمله می‌آید: *Ich mache das Licht aus.*"
       de: "Das Präfix steht am Satzende, nach *das Licht*."
   - wrong: Mach bitte den Fernseher zu.
     right: Mach bitte den Fernseher aus.
     why:
-      en: "A device or a light is switched *an* and *aus*; *auf* and *zu* are for doors, windows and shops."
-      fa: "دستگاه و چراغ با *an* و *aus* روشن و خاموش می‌شوند؛ *auf* و *zu* برای در، پنجره و مغازه‌اند."
+      en: "*auf* and *zu* are for doors, windows and shops. A TV is a device, and a device is switched off with *aus*: *Mach bitte den Fernseher aus.*"
+      fa: "*auf* و *zu* برای در، پنجره و مغازه است. تلویزیون دستگاه است و دستگاه با *aus* خاموش می‌شود: *Mach bitte den Fernseher aus.*"
       de: "Ein Gerät oder Licht ist *an* oder *aus*. *Auf* und *zu* sagt man bei Tür, Fenster und Geschäft."
   - wrong: Ich habe das Fenster geaufmacht.
     right: Ich habe das Fenster aufgemacht.
     why:
-      en: "In the *Perfekt*, *ge-* goes between the prefix and the verb: *auf-ge-macht*."
-      fa: "در گذشتهٔ نقلی (*Perfekt*)، *ge-* میان پیشوند و فعل می‌آید: *auf-ge-macht*."
+      en: "In the [[perfekt]], *ge-* goes between the [[praefix]] and the rest of the verb: *aufgemacht*."
+      fa: "در [[perfekt]]، *ge-* بین [[praefix]] و بقیهٔ فعل می‌آید: *aufgemacht*."
       de: "Im Perfekt steht *ge-* zwischen Präfix und Verb: *auf-ge-macht*."
 
 questions:
@@ -143,7 +150,7 @@ questions:
     answer: an
     explanation:
       en: "It is dark, so the light should go on: *anmachen*."
-      fa: "هوا تاریک است، پس چراغ باید روشن شود: *anmachen*."
+      fa: "این‌جا تاریک است، پس چراغ باید روشن شود: *anmachen*."
       de: "Es ist dunkel. Das Licht soll an sein: *anmachen*."
   - id: q2
     type: gap-fill
@@ -151,8 +158,8 @@ questions:
     options: [auf, an, aus]
     answer: aus
     explanation:
-      en: "Before sleeping you switch the TV off: *ausmachen*. *Auf* is for doors and windows."
-      fa: "پیش از خواب تلویزیون را خاموش می‌کنیم: *ausmachen*. *auf* برای در و پنجره است."
+      en: "Before going to sleep you switch the TV off: *ausmachen*. *auf* is for doors and windows."
+      fa: "پیش از خواب تلویزیون را خاموش می‌کنیم: *ausmachen*. ولی *auf* برای در و پنجره است."
       de: "Vor dem Schlafen macht man den Fernseher aus: *ausmachen*. *Auf* sagt man bei Tür und Fenster."
   - id: q3
     type: gap-fill
@@ -160,8 +167,8 @@ questions:
     options: [zu, aus, auf]
     answer: zu
     explanation:
-      en: "When it is cold you close the window: *zumachen*."
-      fa: "وقتی هوا سرد است پنجره را می‌بندیم: *zumachen*."
+      en: "When it is cold, you close the window: *zumachen*."
+      fa: "وقتی هوا سرد است، پنجره را می‌بندیم: *zumachen*."
       de: "Es ist kalt. Man schließt das Fenster: *zumachen*."
   - id: q4
     type: gap-fill
@@ -169,7 +176,7 @@ questions:
     options: [weg, mit, weiter]
     answer: mit
     explanation:
-      en: "*Mitkommen*: to come along with others."
+      en: "*mitkommen* means to come along with others."
       fa: "*mitkommen* یعنی همراه دیگران آمدن."
       de: "*Mitkommen* heißt: zusammen mit anderen kommen."
   - id: q5
@@ -178,8 +185,8 @@ questions:
     options: [mit, zurück, weg]
     answer: zurück
     explanation:
-      en: "You called and he was out, so he calls back: *zurückrufen*."
-      fa: "شما تماس گرفته‌اید و او نبوده، پس بعداً دوباره تماس می‌گیرد: *zurückrufen*."
+      en: "You called and he was out, so he calls back later: *zurückrufen*."
+      fa: "شما زنگ زده‌اید و او نبوده است، پس بعداً دوباره زنگ می‌زند: *zurückrufen*."
       de: "Sie haben angerufen, er war nicht da. Er ruft später zurück: *zurückrufen*."
   - id: q6
     type: gap-fill
@@ -188,7 +195,7 @@ questions:
     answer: weiter
     explanation:
       en: "After the break you go on working: *weitermachen*."
-      fa: "پس از استراحت کار را ادامه می‌دهیم: *weitermachen*."
+      fa: "بعد از استراحت، کار را ادامه می‌دهیم: *weitermachen*."
       de: "Nach der Pause arbeitet man weiter: *weitermachen*."
   - id: q7
     type: multiple-choice
@@ -196,8 +203,8 @@ questions:
     options: [Man macht es auf., Man macht es aus., Man macht es zu.]
     answer: Man macht es aus.
     explanation:
-      en: "A light is switched off with *ausmachen*; *auf* and *zu* are for doors and windows."
-      fa: "چراغ با *ausmachen* خاموش می‌شود؛ *auf* و *zu* برای در و پنجره‌اند."
+      en: "A light is switched off with *ausmachen*. *auf* and *zu* are for doors and windows."
+      fa: "چراغ با *ausmachen* خاموش می‌شود. *auf* و *zu* برای در و پنجره است."
       de: "Licht macht man aus: *ausmachen*. *Auf* und *zu* sagt man bei Tür und Fenster."
   - id: q8
     type: multiple-choice
@@ -210,7 +217,7 @@ questions:
       ]
     answer: Familie Schulz ist im August nicht zu Hause.
     explanation:
-      en: "*Wegfahren* means to go away, on a trip: the family is not at home."
+      en: "*wegfahren* means to go away on a trip, so the family is not at home."
       fa: "*wegfahren* یعنی به سفر رفتن، پس خانواده در خانه نیست."
       de: "*Wegfahren* heißt: eine Reise machen. Die Familie ist nicht zu Hause."
   - id: q9
@@ -224,40 +231,40 @@ questions:
       ]
     answer: Ich habe schon einen Teil gelesen und lese jetzt mehr.
     explanation:
-      en: "*Weiterlesen*: you do not stop, you go on reading from where you were."
-      fa: "*weiterlesen* یعنی دست از خواندن نمی‌کشید و از همان جا ادامه می‌دهید."
+      en: "*weiterlesen* means you do not stop: you go on reading from where you were."
+      fa: "*weiterlesen* یعنی دست از خواندن نمی‌کشید و از همان جایی که بودید ادامه می‌دهید."
       de: "*Weiterlesen* heißt: nicht aufhören, sondern weiter lesen."
   - id: q10
     type: true-false
     prompt: Mach bitte die Tür zu.
     answer: true
     explanation:
-      en: "*Zumachen* closes a door, and *zu* stands at the end. The sentence is correct."
-      fa: "*zumachen* برای بستن در است و *zu* در پایان جمله آمده است. جمله درست است."
+      en: "*zumachen* closes a door, and *zu* stands at the end. The sentence is correct."
+      fa: "*zumachen* برای بستن در است و *zu* آخر جمله آمده است. جمله درست است."
       de: "Eine Tür macht man zu, und *zu* steht am Ende. Der Satz ist richtig."
   - id: q11
     type: true-false
     prompt: Kannst du bitte den Fernseher zumachen?
     answer: false
     explanation:
-      en: "A TV is switched off: *ausmachen*. *Zumachen* is for doors and windows."
-      fa: "تلویزیون خاموش می‌شود: *ausmachen*. *zumachen* برای در و پنجره است."
+      en: "*zumachen* is for doors and windows. A TV is switched off with *ausmachen*."
+      fa: "*zumachen* برای در و پنجره است. تلویزیون با *ausmachen* خاموش می‌شود."
       de: "Einen Fernseher macht man aus: *ausmachen*. *Zumachen* sagt man bei Tür und Fenster."
   - id: q12
     type: true-false
     prompt: Ich nehme mit meinen Regenschirm.
     answer: false
     explanation:
-      en: "The prefix goes to the end: *Ich nehme meinen Regenschirm mit.*"
-      fa: "پیشوند به پایان جمله می‌رود: *Ich nehme meinen Regenschirm mit.*"
+      en: "The [[praefix]] goes to the end of the sentence: *Ich nehme meinen Regenschirm mit.*"
+      fa: "[[praefix]] به آخر جمله می‌رود: *Ich nehme meinen Regenschirm mit.*"
       de: "Das Präfix steht am Ende: *Ich nehme meinen Regenschirm mit.*"
   - id: q13
     type: true-false
     prompt: Wir kommen um zehn Uhr zurück.
     answer: true
     explanation:
-      en: "*Zurückkommen*: the verb in position 2, *zurück* at the end. The sentence is correct."
-      fa: "*zurückkommen*: فعل در جایگاه دوم و *zurück* در پایان جمله. جمله درست است."
+      en: "*kommen* is in [[position-2]], and *zurück* is at the end. The sentence is correct."
+      fa: "*kommen* در [[position-2]] است و *zurück* آخر جمله. جمله درست است."
       de: "*Zurückkommen*: Das Verb steht auf Position 2, *zurück* am Ende. Der Satz ist richtig."
   - id: q14
     type: find-error
@@ -272,40 +279,40 @@ questions:
     prompt: Ich habe das Licht angemacht und den Computer zugemacht.
     answer: zugemacht
     explanation:
-      en: "A computer is switched off: *ausgemacht*."
-      fa: "رایانه خاموش می‌شود: *ausgemacht*."
+      en: "A computer is a device, so it is switched off with *aus*: *ausgemacht*."
+      fa: "کامپیوتر دستگاه است و با *aus* خاموش می‌شود: *ausgemacht*."
       de: "Einen Computer macht man aus: *ausgemacht*."
   - id: q16
     type: typed-gap-fill
     prompt: Ich habe das Fenster ___ (aufmachen).
     answers: [aufgemacht]
     explanation:
-      en: "In the *Perfekt*, *ge-* goes between the prefix and the verb: *aufgemacht*."
-      fa: "در گذشتهٔ نقلی (*Perfekt*)، *ge-* میان پیشوند و فعل می‌آید: *aufgemacht*."
+      en: "In the [[perfekt]], *ge-* goes between the [[praefix]] and the rest of the verb: *aufgemacht*."
+      fa: "در [[perfekt]]، *ge-* بین [[praefix]] و بقیهٔ فعل می‌آید: *aufgemacht*."
       de: "Im Perfekt steht *ge-* zwischen Präfix und Verb: *aufgemacht*."
   - id: q17
     type: typed-gap-fill
     prompt: Gestern sind wir nicht ___ (weggehen).
     answers: [weggegangen]
     explanation:
-      en: "*Gehen* gives *gegangen*, so *weggehen* gives *weggegangen*."
-      fa: "صفت مفعولی *gehen* می‌شود *gegangen*، پس *weggehen* می‌شود *weggegangen*."
+      en: "*gehen* gives *gegangen*, so *weggehen* gives *weggegangen*."
+      fa: "*gehen* می‌شود *gegangen*، پس *weggehen* هم می‌شود *weggegangen*."
       de: "*Gehen* – *gegangen*, also *weggehen* – *weggegangen*."
   - id: q18
     type: typed-gap-fill
     prompt: Ich rufe dich später ___ (zurückrufen).
     answers: [zurück]
     explanation:
-      en: "The verb part *rufe* stands in position 2; the prefix *zurück* goes to the end."
-      fa: "بخش فعلی *rufe* در جایگاه دوم می‌آید و پیشوند *zurück* به پایان جمله می‌رود."
+      en: "*rufe* stands in [[position-2]], and the [[praefix]] *zurück* goes to the end."
+      fa: "*rufe* در [[position-2]] می‌آید و *zurück* به آخر جمله می‌رود."
       de: "*Rufe* steht auf Position 2, das Präfix *zurück* steht am Ende."
   - id: q19
     type: typed-gap-fill
     prompt: Wir fahren ans Meer. Nimm bitte deine Sonnenbrille ___ (mitnehmen)!
     answers: [mit]
     explanation:
-      en: "*Mitnehmen*: the prefix *mit* goes to the end of the request."
-      fa: "در *mitnehmen* پیشوند *mit* به پایان جملهٔ امری می‌رود."
+      en: "In an [[imperativ]] too, the [[praefix]] *mit* goes to the end: *Nimm bitte deine Sonnenbrille mit!*"
+      fa: "در یک [[imperativ]] هم *mit* به آخر جمله می‌رود: *Nimm bitte deine Sonnenbrille mit!*"
       de: "*Mitnehmen*: Das Präfix *mit* steht am Ende."
   - id: q20
     type: word-order
@@ -313,8 +320,8 @@ questions:
       - [wann, kommst, du, zurück]
     end: "?"
     explanation:
-      en: "The question word first, then the verb part, the subject, and the prefix at the end."
-      fa: "نخست واژهٔ پرسشی، سپس بخش فعلی و فاعل، و پیشوند در پایان جمله."
+      en: "The [[fragewort]] comes first, then the verb and the subject, and the [[praefix]] at the end."
+      fa: "اول [[fragewort]] می‌آید، بعد فعل و فاعل، و [[praefix]] آخر جمله."
       de: "Zuerst das Fragewort, dann das Verb und das Subjekt. Das Präfix steht am Ende."
   - id: q21
     type: word-order
@@ -322,8 +329,8 @@ questions:
       - [wir, fahren, am Samstag, weg]
       - [am Samstag, fahren, wir, weg]
     explanation:
-      en: "The verb part is in position 2 and *weg* at the end; *wir* or *am Samstag* can stand first."
-      fa: "بخش فعلی در جایگاه دوم و *weg* در پایان جمله است؛ *wir* یا *am Samstag* می‌تواند در آغاز بیاید."
+      en: "The verb is in [[position-2]] and *weg* at the end. *wir* or *am Samstag* can come first."
+      fa: "فعل در [[position-2]] است و *weg* آخر جمله. اول جمله *wir* یا *am Samstag* می‌تواند بیاید."
       de: "Das Verb steht auf Position 2, *weg* am Ende. *Wir* oder *am Samstag* kann am Anfang stehen."
   - id: q22
     type: matching
@@ -333,7 +340,7 @@ questions:
       - [weggehen, zurückkommen]
     explanation:
       en: "Opposites: on and off, open and closed, away and back."
-      fa: "این‌ها متضادند: روشن و خاموش، باز و بسته، رفتن و برگشتن."
+      fa: "این‌ها متضاد هم‌اند: روشن و خاموش، باز و بسته، رفتن و برگشتن."
       de: "Das Gegenteil: an und aus, auf und zu, weg und zurück."
 
 review:

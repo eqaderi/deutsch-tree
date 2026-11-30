@@ -14,28 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Während* (during) before a noun says that something happens in the
-      time of an event: *während des Essens*, *während der Pause*. In written
-      German it takes the *Genitiv*: *der* and *das* become *des*, and the
-      masculine or neuter noun gets *-s* or *-es* (*des Urlaubs*, *des
-      Fluges*); *die* becomes *der*, in the plural too (*während der
-      Ferien*). With *ein* it is *eines* and *einer*. In everyday speech many
-      people use the *Dativ* (*während dem Essen*); in a letter, an e-mail to
-      an office and in the exam, write the *Genitiv*. Before a clause with
-      the verb at the end, *während* is a conjunction, a topic of its own.
+    rule: |
+      English says "during the trip" or "during the meal", and German says *während der Fahrt*, *während des Essens*. After *während* the noun is in the [[genitiv]], so its [[artikel|article]] changes.
+    points:
+      - |
+        In the [[genitiv]], *der* and *das* become *des*. The noun itself adds *-s* or *-es*: *während des Urlaubs*, *während des Fluges*.
+      - |
+        *Die* becomes *der*, and the [[plural]] takes *der* too: *während der Pause*, *während der Ferien*. *Ein* becomes *eines*, and *eine* becomes *einer*: *während eines Gewitters*.
+      - |
+        In everyday speech many people put the noun after *während* in the [[dativ]]: *während dem Essen*. In a letter, an e-mail to an office and in the exam, write the [[genitiv]].
+      - |
+        When a whole clause follows, *während* is a [[konjunktion]] and the verb goes to the end: *während ich koche*. That is a topic of its own.
   fa:
-    rule: >
-      *während* (در طول، هنگام) پیش از اسم می‌گوید کاری در زمان یک رویداد رخ
-      می‌دهد: *während des Essens* (سر غذا) و *während der Pause* (در وقت
-      استراحت). در زبان نوشتاری، *während* با حالت *Genitiv* (حالت ملکی)
-      می‌آید: *der* و *das* به *des* تبدیل می‌شوند و اسم مذکر یا خنثی پایانهٔ
-      *-s* یا *-es* می‌گیرد (*des Urlaubs*، *des Fluges*). *die* به *der*
-      تبدیل می‌شود، در جمع نیز (*während der Ferien*). با *ein* صورت‌ها
-      *eines* و *einer* است. در گفتار روزمره بسیاری از آلمانی‌زبان‌ها حالت
-      *Dativ* را به کار می‌برند (*während dem Essen*)، ولی در نامه، ایمیل
-      اداری و امتحان حالت *Genitiv* را بنویسید. *während* پیش از جمله‌ای که
-      فعلش در پایان می‌آید حرف ربط است و موضوع درسی دیگری است.
+    rule: |
+      در فارسی می‌گوییم «در طول سفر» یا «سر غذا». در زبان آلمانی *während* همان «در طول» است: *während der Fahrt*، *während des Essens*. بعد از *während* اسم در [[genitiv]] می‌آید و [[artikel]] آن عوض می‌شود.
+    points:
+      - |
+        در [[genitiv]]، *der* و *das* می‌شوند *des*. خود اسم هم آخرش *-s* یا *-es* می‌گیرد: *während des Urlaubs* (در طول تعطیلات)، *während des Fluges* (در طول پرواز).
+      - |
+        *die* می‌شود *der*، و در [[plural]] هم *der* می‌آید: *während der Pause* (در وقت استراحت)، *während der Ferien* (در تعطیلات). *ein* می‌شود *eines* و *eine* می‌شود *einer*: *während eines Gewitters* (هنگام رعد و برق).
+      - |
+        در حرف زدن، خیلی از آلمانی‌زبان‌ها بعد از *während* اسم را در [[dativ]] می‌آورند: *während dem Essen*. ولی در نامه، در ایمیل به یک اداره و در امتحان، [[genitiv]] بنویسید.
+      - |
+        اگر بعد از *während* یک جملهٔ کامل بیاید، *während* یک [[konjunktion]] است و فعل به آخر جمله می‌رود: *während ich koche* (در حالی که آشپزی می‌کنم). این موضوع درس دیگری است.
   de:
     rule: >
       *Während* vor einem Nomen sagt: Etwas passiert in der Zeit von etwas
@@ -51,8 +52,8 @@ explanations:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Genitiv*", fa: "حالت *Genitiv*", de: Genitiv }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Genitiv*", fa: "*Genitiv*", de: Genitiv }
     - { en: "With *ein*", fa: "با *ein*", de: "Mit *ein*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
@@ -69,9 +70,9 @@ diagrams:
         *Während des Essens liest er Zeitung.* The box is the meal, and the
         dark bar is his reading: it happens inside the time of the meal.
       fa: >
+        *Während des Essens liest er Zeitung.* (سر غذا روزنامه می‌خواند).
         جعبه زمان غذا خوردن است و نوار تیره روزنامه خواندن او: این کار در
-        زمان غذا رخ می‌دهد. جملهٔ آلمانی: *Während des Essens liest er
-        Zeitung.*
+        همان زمان غذا اتفاق می‌افتد.
       de: >
         *Während des Essens liest er Zeitung.* Der Kasten ist das Essen, der
         dunkle Balken ist das Lesen. Das Lesen passiert in der Zeit vom Essen.
@@ -127,32 +128,32 @@ mistakes:
   - wrong: Während das Essen sehen wir nicht fern.
     right: Während des Essens sehen wir nicht fern.
     why:
-      en: "*Während* takes the *Genitiv*: *das Essen* becomes *des Essens*, with *-s* on the noun."
-      fa: "*während* با حالت *Genitiv* می‌آید: *das Essen* به *des Essens* تبدیل می‌شود و اسم *-s* می‌گیرد."
+      en: "*Während* takes the [[genitiv]]: *das Essen* becomes *des Essens*, with *-s* on the noun."
+      fa: "*während* با [[genitiv]] می‌آید: *das Essen* می‌شود *des Essens*، و خود اسم هم *-s* می‌گیرد."
       de: "Nach *während* steht der Genitiv: *das Essen* wird zu *des Essens*, mit *-s* am Nomen."
   - wrong: Während der Film habe ich geschlafen.
     right: Während des Films habe ich geschlafen.
     why:
-      en: "*Film* is masculine, so its *Genitiv* is *des Films*. *Der* stays only before a feminine or plural noun."
-      fa: "*Film* اسم مذکر است و حالت *Genitiv* آن *des Films* است. *der* فقط پیش از اسم مؤنث یا جمع می‌ماند."
+      en: "*Film* goes with *der*, so its [[genitiv]] is *des Films*. In the [[genitiv]], *der* is only for a noun with *die* or a noun in the [[plural]]."
+      fa: "*Film* با *der* می‌آید، پس در [[genitiv]] می‌شود *des Films*. در [[genitiv]]، *der* فقط برای اسمی است که با *die* می‌آید یا در [[plural]] است."
       de: "*Film* ist maskulin. Der Genitiv ist *des Films*. *Der* bleibt nur bei femininen Nomen und im Plural."
   - wrong: Während des Urlaub war ich in Spanien.
     right: Während des Urlaubs war ich in Spanien.
     why:
-      en: "In the *Genitiv* a masculine or neuter noun gets *-s* or *-es*: *des Urlaubs*."
-      fa: "در حالت *Genitiv* اسم مذکر یا خنثی پایانهٔ *-s* یا *-es* می‌گیرد: *des Urlaubs*."
+      en: "In the [[genitiv]], a noun with *der* or *das* adds *-s* or *-es*: *des Urlaubs*."
+      fa: "در [[genitiv]]، اسمی که با *der* یا *das* می‌آید آخرش *-s* یا *-es* می‌گیرد: *des Urlaubs*."
       de: "Im Genitiv bekommt ein maskulines oder neutrales Nomen *-s* oder *-es*: *des Urlaubs*."
   - wrong: Während dem Unterricht darf man nicht essen.
     right: Während des Unterrichts darf man nicht essen.
     why:
-      en: "You will hear the *Dativ* in speech, but in writing *während* takes the *Genitiv*: *des Unterrichts*."
-      fa: "حالت *Dativ* را در گفتار می‌شنوید، ولی در نوشتار *während* با حالت *Genitiv* می‌آید: *des Unterrichts*."
+      en: "You will hear the [[dativ]] in speech, but in writing *während* takes the [[genitiv]]: *des Unterrichts*."
+      fa: "در حرف زدن [[dativ]] را هم می‌شنوید، ولی در نوشته *während* با [[genitiv]] می‌آید: *des Unterrichts*."
       de: "Beim Sprechen hört man oft den Dativ. Geschrieben steht nach *während* der Genitiv: *des Unterrichts*."
   - wrong: Während der Pause ich trinke einen Kaffee.
     right: Während der Pause trinke ich einen Kaffee.
     why:
-      en: "*Während der Pause* is position 1, so the verb comes next and the subject after it."
-      fa: "*während der Pause* جایگاه اول است، پس فعل بلافاصله پس از آن می‌آید و فاعل پس از فعل."
+      en: "*Während der Pause* takes position 1, so the verb comes next, in [[position-2]], and the [[subjekt]] after it: *trinke ich*."
+      fa: "*während der Pause* جای اول جمله را گرفته است. پس فعل در [[position-2]] می‌آید و [[subjekt]] بعد از فعل: *trinke ich*."
       de: "*Während der Pause* ist Position 1. Danach kommt das Verb, dann das Subjekt."
 
 questions:
@@ -162,8 +163,8 @@ questions:
     options: [dem, des, der]
     answer: des
     explanation:
-      en: "*Der Film* in the *Genitiv* is *des Films*; the *-s* on *Films* fits only *des*."
-      fa: "*der Film* در حالت *Genitiv* می‌شود *des Films*؛ *-s* در *Films* فقط با *des* جور است."
+      en: "*Der Film* in the [[genitiv]] is *des Films*. The *-s* on *Films* fits only *des*."
+      fa: "*der Film* در [[genitiv]] می‌شود *des Films*. *-s* آخر *Films* فقط با *des* جور است."
       de: "*Der Film* im Genitiv: *des Films*. Das *-s* an *Films* passt nur zu *des*."
   - id: gap-2
     type: gap-fill
@@ -171,8 +172,8 @@ questions:
     options: [die, des, der]
     answer: der
     explanation:
-      en: "*Pause* is feminine: in the *Genitiv*, *die* becomes *der*."
-      fa: "*Pause* اسم مؤنث است: در حالت *Genitiv*، *die* به *der* تبدیل می‌شود."
+      en: "*Pause* goes with *die*, and in the [[genitiv]] *die* becomes *der*."
+      fa: "*Pause* با *die* می‌آید و در [[genitiv]]، *die* می‌شود *der*."
       de: "*Pause* ist feminin. Im Genitiv wird *die* zu *der*."
   - id: gap-3
     type: gap-fill
@@ -180,8 +181,8 @@ questions:
     options: [Urlaub, Urlauben, Urlaubs]
     answer: Urlaubs
     explanation:
-      en: "After *des* the masculine noun gets *-s*: *des Urlaubs*."
-      fa: "پس از *des* اسم مذکر *-s* می‌گیرد: *des Urlaubs*."
+      en: "After *des*, a noun with *der* adds *-s*: *des Urlaubs*."
+      fa: "بعد از *des*، اسمی که با *der* می‌آید *-s* می‌گیرد: *des Urlaubs*."
       de: "Nach *des* bekommt das maskuline Nomen *-s*: *des Urlaubs*."
   - id: gap-4
     type: gap-fill
@@ -189,8 +190,8 @@ questions:
     options: [des, der, die]
     answer: der
     explanation:
-      en: "*Die Ferien* is plural. In the *Genitiv* plural, *die* becomes *der*."
-      fa: "*die Ferien* جمع است. در حالت *Genitiv* جمع، *die* به *der* تبدیل می‌شود."
+      en: "*Die Ferien* is [[plural]]. In the [[plural]] too, *die* becomes *der* in the [[genitiv]]."
+      fa: "*die Ferien* (تعطیلات) [[plural]] است. در [[plural]] هم *die* در [[genitiv]] می‌شود *der*."
       de: "*Die Ferien* ist Plural. Im Genitiv Plural wird *die* zu *der*."
   - id: gap-5
     type: gap-fill
@@ -198,8 +199,8 @@ questions:
     options: [einen, eines, einem]
     answer: eines
     explanation:
-      en: "*Ein Konzert* in the *Genitiv* is *eines Konzerts*."
-      fa: "*ein Konzert* در حالت *Genitiv* می‌شود *eines Konzerts*."
+      en: "*Ein Konzert* in the [[genitiv]] is *eines Konzerts*."
+      fa: "*ein Konzert* در [[genitiv]] می‌شود *eines Konzerts*."
       de: "*Ein Konzert* im Genitiv: *eines Konzerts*."
   - id: choice-1
     type: multiple-choice
@@ -207,8 +208,8 @@ questions:
     options: [während die Besprechung, während der Besprechung, während den Besprechung]
     answer: während der Besprechung
     explanation:
-      en: "*Besprechung* is feminine: *während der Besprechung*."
-      fa: "*Besprechung* اسم مؤنث است: *während der Besprechung*."
+      en: "*Besprechung* goes with *die*, so after *während* it is *der Besprechung*."
+      fa: "*Besprechung* (جلسه) با *die* می‌آید، پس بعد از *während* می‌شود *der Besprechung*."
       de: "*Besprechung* ist feminin: *während der Besprechung*."
   - id: choice-2
     type: multiple-choice
@@ -216,8 +217,8 @@ questions:
     options: [Während die Fahrt., Während dem Fahrt., Während der Fahrt.]
     answer: Während der Fahrt.
     explanation:
-      en: "*Fahrt* is feminine, so after *während* it is *der Fahrt*."
-      fa: "*Fahrt* اسم مؤنث است، پس پس از *während* می‌شود *der Fahrt*."
+      en: "*Fahrt* goes with *die*, so after *während* it is *der Fahrt*."
+      fa: "*Fahrt* (سفر) با *die* می‌آید، پس بعد از *während* می‌شود *der Fahrt*."
       de: "*Fahrt* ist feminin. Nach *während*: *der Fahrt*."
   - id: choice-3
     type: multiple-choice
@@ -225,96 +226,96 @@ questions:
     options: [des, den, dem]
     answer: des
     explanation:
-      en: "*Unterrichts* has the *Genitiv* *-s*, so the article is *des*."
-      fa: "*Unterrichts* پایانهٔ *-s* حالت *Genitiv* را دارد، پس حرف تعریف *des* است."
+      en: "*Unterrichts* ends in the *-s* of the [[genitiv]], so the [[artikel|article]] is *des*."
+      fa: "آخر *Unterrichts* یک *-s* هست که نشانهٔ [[genitiv]] است. پس [[artikel]] آن *des* است."
       de: "*Unterrichts* hat das *-s* vom Genitiv. Darum ist der Artikel *des*."
   - id: true-1
     type: true-false
     prompt: Während des Fluges hat er die ganze Zeit geschlafen.
     answer: true
     explanation:
-      en: "*Der Flug* in the *Genitiv* is *des Fluges* (or *des Flugs*). The sentence is correct."
-      fa: "*der Flug* در حالت *Genitiv* می‌شود *des Fluges* (یا *des Flugs*). جمله درست است."
+      en: "*Der Flug* in the [[genitiv]] is *des Fluges* or *des Flugs*. The sentence is correct."
+      fa: "*der Flug* در [[genitiv]] می‌شود *des Fluges* یا *des Flugs*. جمله درست است."
       de: "*Der Flug* im Genitiv: *des Fluges* oder *des Flugs*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Während der Urlaub war ich in Italien.
     answer: false
     explanation:
-      en: "*Urlaub* is masculine: *während des Urlaubs*."
-      fa: "*Urlaub* اسم مذکر است: *während des Urlaubs*."
+      en: "*Urlaub* goes with *der*, so it must be *während des Urlaubs*."
+      fa: "*Urlaub* با *der* می‌آید، پس باید *während des Urlaubs* باشد."
       de: "*Urlaub* ist maskulin: *während des Urlaubs*."
   - id: true-3
     type: true-false
     prompt: Während der Ferien besuchen wir unsere Großeltern.
     answer: true
     explanation:
-      en: "Plural *die Ferien* in the *Genitiv* is *der Ferien*. The sentence is correct."
-      fa: "*die Ferien* جمع در حالت *Genitiv* می‌شود *der Ferien*. جمله درست است."
+      en: "*Die Ferien* is [[plural]], and in the [[genitiv]] it is *der Ferien*. The sentence is correct."
+      fa: "*die Ferien* [[plural]] است و در [[genitiv]] می‌شود *der Ferien*. جمله درست است."
       de: "*Die Ferien* (Plural) im Genitiv: *der Ferien*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Während des Essen liest er die Zeitung.
     answer: false
     explanation:
-      en: "After *des* the noun needs its *-s*: *während des Essens*."
-      fa: "پس از *des* اسم باید *-s* بگیرد: *während des Essens*."
+      en: "After *des*, the noun needs its *-s*: *während des Essens*."
+      fa: "بعد از *des*، خود اسم هم باید *-s* بگیرد: *während des Essens*."
       de: "Nach *des* braucht das Nomen ein *-s*: *während des Essens*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Während ___ (das) Spiels haben die Fans laut gesungen.
     answers: [des]
     explanation:
-      en: "*Das* becomes *des* in the *Genitiv*: *während des Spiels*."
-      fa: "*das* در حالت *Genitiv* می‌شود *des*: *während des Spiels*."
+      en: "In the [[genitiv]], *das* becomes *des*: *während des Spiels*."
+      fa: "در [[genitiv]]، *das* می‌شود *des*: *während des Spiels*."
       de: "*Das* wird im Genitiv zu *des*: *während des Spiels*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Während ___ (die) Prüfung muss das Handy aus sein.
     answers: [der]
     explanation:
-      en: "*Die* becomes *der* in the *Genitiv*: *während der Prüfung*."
-      fa: "*die* در حالت *Genitiv* می‌شود *der*: *während der Prüfung*."
+      en: "In the [[genitiv]], *die* becomes *der*: *während der Prüfung*."
+      fa: "در [[genitiv]]، *die* می‌شود *der*: *während der Prüfung*."
       de: "*Die* wird im Genitiv zu *der*: *während der Prüfung*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Während ___ (ein) Gewitters soll man nicht schwimmen.
     answers: [eines]
     explanation:
-      en: "*Ein Gewitter* is neuter; in the *Genitiv* it is *eines Gewitters*."
-      fa: "*ein Gewitter* خنثی است و در حالت *Genitiv* می‌شود *eines Gewitters*."
+      en: "*Gewitter* goes with *das*, and *ein Gewitter* in the [[genitiv]] is *eines Gewitters*."
+      fa: "*Gewitter* (رعد و برق) با *das* می‌آید و *ein Gewitter* در [[genitiv]] می‌شود *eines Gewitters*."
       de: "*Ein Gewitter* ist neutral. Im Genitiv: *eines Gewitters*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Während des ___ (Unterricht) dürfen die Schüler nicht essen.
     answers: [Unterrichts, Unterrichtes]
     explanation:
-      en: "After *des* the masculine noun gets *-s*: *des Unterrichts*."
-      fa: "پس از *des* اسم مذکر *-s* می‌گیرد: *des Unterrichts*."
+      en: "After *des*, a noun with *der* adds *-s*: *des Unterrichts*."
+      fa: "بعد از *des*، اسمی که با *der* می‌آید *-s* می‌گیرد: *des Unterrichts*."
       de: "Nach *des* bekommt das maskuline Nomen *-s*: *des Unterrichts*."
   - id: typed-1
     type: typed-answer
     prompt: "Genitiv: während + der Urlaub"
     answers: [während des Urlaubs, während des Urlaubes]
     explanation:
-      en: "*Während* takes the *Genitiv*: *der Urlaub* becomes *des Urlaubs*."
-      fa: "*während* با حالت *Genitiv* می‌آید: *der Urlaub* به *des Urlaubs* تبدیل می‌شود."
+      en: "*Während* takes the [[genitiv]]: *der Urlaub* becomes *des Urlaubs*."
+      fa: "*während* با [[genitiv]] می‌آید: *der Urlaub* می‌شود *des Urlaubs*."
       de: "Nach *während* steht der Genitiv: *der Urlaub* wird zu *des Urlaubs*."
   - id: error-1
     type: find-error
     prompt: Während das Abendessens hat mein Telefon geklingelt.
     answer: das
     explanation:
-      en: "In the *Genitiv*, *das* becomes *des*: *während des Abendessens*."
-      fa: "در حالت *Genitiv*، *das* به *des* تبدیل می‌شود: *während des Abendessens*."
+      en: "In the [[genitiv]], *das* becomes *des*: *während des Abendessens*."
+      fa: "در [[genitiv]]، *das* می‌شود *des*: *während des Abendessens*."
       de: "Im Genitiv wird *das* zu *des*: *während des Abendessens*."
   - id: error-2
     type: find-error
     prompt: Während des Spaziergang hat es angefangen zu regnen.
     answer: Spaziergang
     explanation:
-      en: "After *des* the masculine noun needs *-s*: *des Spaziergangs*."
-      fa: "پس از *des* اسم مذکر باید *-s* بگیرد: *des Spaziergangs*."
+      en: "After *des*, a noun with *der* needs *-s*: *des Spaziergangs*."
+      fa: "بعد از *des*، اسمی که با *der* می‌آید باید *-s* بگیرد: *des Spaziergangs*."
       de: "Nach *des* braucht das maskuline Nomen ein *-s*: *des Spaziergangs*."
   - id: order-1
     type: word-order
@@ -322,8 +323,8 @@ questions:
       - [was, macht, ihr, während der Ferien]
     end: "?"
     explanation:
-      en: "The question word first, the verb second, then the subject and the time."
-      fa: "واژهٔ پرسشی در آغاز، فعل در جایگاه دوم، سپس فاعل و قید زمان."
+      en: "First the [[fragewort]], then the verb in [[position-2]], then the [[subjekt]] and the time."
+      fa: "اول [[fragewort]] می‌آید، بعد فعل در [[position-2]]، بعد [[subjekt]] و در آخر زمان."
       de: "Zuerst das Fragewort, dann das Verb an Position 2, dann das Subjekt und die Zeit."
   - id: match-1
     type: matching
@@ -333,8 +334,8 @@ questions:
       - [ein Gewitter, eines Gewitters]
       - [die Ferien, der Ferien]
     explanation:
-      en: "In the *Genitiv*: *der*/*das* become *des* with *-s* on the noun, *ein* becomes *eines*, and *die* becomes *der*, also in the plural."
-      fa: "در حالت *Genitiv*: *der* و *das* به *des* تبدیل می‌شوند و اسم *-s* می‌گیرد، *ein* به *eines*، و *die* به *der*، در جمع نیز."
+      en: "In the [[genitiv]], *der* and *das* become *des*, with *-s* on the noun. *Ein* becomes *eines*, and *die* becomes *der*, in the [[plural]] too."
+      fa: "در [[genitiv]]، *der* و *das* می‌شوند *des*، و اسم *-s* می‌گیرد. *ein* می‌شود *eines*، و *die* می‌شود *der*، در [[plural]] هم."
       de: "Im Genitiv: *der* und *das* werden zu *des*, das Nomen bekommt *-s*; *ein* wird zu *eines*; *die* wird zu *der*, auch im Plural."
 
 review:

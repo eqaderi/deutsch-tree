@@ -14,28 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      To say where someone or something comes from (*Woher?*), German uses
-      *aus* and *von*. Both always take the *Dativ*. *Aus* is out of a place
-      you were in: a room, a building, a city or a country. So it also says
-      where a person is from: *aus der Küche*, *aus dem Kino*, *aus Berlin*,
-      *aus dem Iran*. *Von* is away from a person, an activity or a place you
-      were at: *von meiner Freundin*, *vom Arzt*, *von der Arbeit*. *Von dem*
-      is shortened to *vom*. So *aus* answers *in*, and *von* answers *zu* and
-      *bei*: *im Kino* – *aus dem Kino*, *beim Arzt* – *vom Arzt*. *Von zu
-      Hause* means from home.
+    rule: |
+      English says "from" for every starting point: "from Iran", "from the doctor's", "from work". German has two [[praeposition|prepositions]] for it, *aus* and *von*, and both always take the [[dativ]]. Which one you need depends on where you were before (*Woher?*).
+    points:
+      - |
+        *Aus* is out of a place you were inside: a room, a building, a city or a country. So it also says where a person is from: *aus der Küche*, *aus Berlin*, *aus dem Iran*.
+      - |
+        *Von* is away from a person, an activity or a place you were at: *von meiner Freundin*, *vom Arzt*, *von der Arbeit*. A present or a letter is *von* the person who sends it.
+      - |
+        *Aus* is the way back from *in*, and *von* the way back from *zu* and *bei*: *im Kino* – *aus dem Kino*, *beim Arzt* – *vom Arzt*.
+      - |
+        *Von dem* is shortened to *vom*: *vom Arzt*.
   fa:
-    rule: >
-      برای گفتن این‌که کسی یا چیزی از کجا می‌آید (*Woher?*)، آلمانی *aus* و
-      *von* را به کار می‌برد. هر دو همیشه با حالت *Dativ* (حالت مفعول
-      باواسطه) می‌آیند. *aus* یعنی بیرون آمدن از جایی که درونش بوده‌اید: یک
-      اتاق، یک ساختمان، یک شهر یا یک کشور. به همین دلیل *aus* اهل جایی بودن
-      را هم نشان می‌دهد: *aus der Küche*، *aus dem Kino*، *aus Berlin* و *aus
-      dem Iran*. *von* یعنی دور شدن از یک شخص، یک کار یا جایی که کنارش
-      بوده‌اید: *von meiner Freundin*، *vom Arzt* و *von der Arbeit*. *von
-      dem* کوتاه می‌شود: *vom*. پس *aus* در برابر *in* است و *von* در برابر
-      *zu* و *bei*: *im Kino* و *aus dem Kino*، *beim Arzt* و *vom Arzt*.
-      *von zu Hause* یعنی «از خانه».
+    rule: |
+      در فارسی برای جایی که از آن می‌آییم «از» می‌گوییم: «از ایران»، «از پیش دکتر»، «از سر کار». در زبان آلمانی برای این «از» دو [[praeposition]] هست: *aus* و *von*. بعد از هر دو، اسم همیشه در [[dativ]] می‌آید.
+    points:
+      - |
+        *aus* یعنی بیرون آمدن از جایی که داخلش بوده‌اید: یک اتاق، یک ساختمان، یک شهر یا یک کشور. برای همین *aus* می‌گوید کسی اهل کجاست: *aus der Küche* (از آشپزخانه)، *aus Berlin* (از برلین)، *aus dem Iran* (از ایران).
+      - |
+        *von* یعنی دور شدن از یک آدم، از سر یک کار، یا از جایی که کنارش بوده‌اید: *von meiner Freundin* (از پیش دوستم)، *vom Arzt* (از پیش دکتر)، *von der Arbeit* (از سر کار). هدیه یا نامه هم *von* کسی است که آن را فرستاده است.
+      - |
+        از جایی که با *in* داخلش بوده‌اید، با *aus* بیرون می‌آیید. از جایی که با *zu* به آن رفته‌اید یا با *bei* آن‌جا بوده‌اید، با *von* برمی‌گردید: *im Kino* و *aus dem Kino*، *beim Arzt* و *vom Arzt*.
+      - |
+        *von dem* کوتاه می‌شود: *vom*.
   de:
     rule: >
       Auf die Frage *Woher?* stehen *aus* und *von*, beide immer mit Dativ.
@@ -49,8 +50,8 @@ explanations:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Dativ*", fa: "حالت *Dativ*", de: Dativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Dativ*", fa: "*Dativ*", de: Dativ }
     - { en: "With *ein*", fa: "با *ein*", de: "Mit *ein*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
@@ -66,8 +67,8 @@ diagrams:
         *Woher?* With *aus* you come out of a place you were in. With *von*
         you come away from a person or a place you were at, not in.
       fa: >
-        *Woher?* با *aus* از جایی بیرون می‌آیید که درونش بوده‌اید. با *von* از
-        کنار یک شخص یا یک مکان دور می‌شوید، نه از درون آن.
+        *Woher?* با *aus* از جایی بیرون می‌آیید که داخلش بوده‌اید. با *von* از
+        کنار یک آدم یا یک جا دور می‌شوید، نه از داخل آن.
       de: >
         *Woher?* Mit *aus* kommt man aus einem Raum heraus. Mit *von* kommt
         man von einer Person oder einem Ort weg, an dem man war.
@@ -124,31 +125,31 @@ mistakes:
     right: Mein Mann kommt aus Spanien.
     why:
       en: "Where a person is from is *aus*: *aus Spanien*, *aus Berlin*."
-      fa: "اهل جایی بودن با *aus* گفته می‌شود: *aus Spanien* و *aus Berlin*."
+      fa: "این‌که کسی اهل کجاست با *aus* گفته می‌شود: *aus Spanien*، *aus Berlin*."
       de: "Die Herkunft sagt man mit *aus*: *aus Spanien*, *aus Berlin*."
   - wrong: Ich komme gerade aus dem Arzt.
     right: Ich komme gerade vom Arzt.
     why:
-      en: "You were with a person, not inside one: *von*, shortened *vom Arzt*."
-      fa: "پیش یک شخص بوده‌اید، نه درون او: *von* که کوتاه می‌شود: *vom Arzt*."
+      en: "You were with a person, not inside one. That is *von*: *von dem Arzt*, shortened to *vom Arzt*."
+      fa: "پیش یک آدم بوده‌اید، نه داخل او. پس *von* می‌آید: *von dem Arzt*، که کوتاه می‌شود *vom Arzt*."
       de: "Man war bei einer Person: *von*, kurz *vom Arzt*."
   - wrong: Er kommt von der Küche.
     right: Er kommt aus der Küche.
     why:
       en: "He was inside the kitchen and comes out: *aus der Küche*."
-      fa: "او درون آشپزخانه بوده و بیرون می‌آید: *aus der Küche*."
+      fa: "او داخل آشپزخانه بوده و بیرون می‌آید: *aus der Küche*."
       de: "Er war in der Küche und kommt heraus: *aus der Küche*."
   - wrong: Ich komme von die Arbeit.
     right: Ich komme von der Arbeit.
     why:
-      en: "*Von* takes the *Dativ*: *die* becomes *der*."
-      fa: "*von* با حالت *Dativ* می‌آید: *die* به *der* تبدیل می‌شود."
+      en: "*Von* takes the [[dativ]]: *die* becomes *der*."
+      fa: "*von* با [[dativ]] می‌آید: *die* می‌شود *der*."
       de: "Nach *von* steht der Dativ: *die* wird zu *der*."
   - wrong: Das Paket ist aus meiner Mutter.
     right: Das Paket ist von meiner Mutter.
     why:
       en: "A thing that a person sends or gives is *von* that person."
-      fa: "چیزی که کسی می‌فرستد یا می‌دهد، *von* آن شخص است."
+      fa: "چیزی که کسی می‌فرستد یا هدیه می‌دهد، *von* آن آدم است: *von meiner Mutter*."
       de: "Was eine Person schickt oder schenkt, ist *von* dieser Person."
 
 questions:
@@ -158,8 +159,8 @@ questions:
     options: [aus, von, nach]
     answer: aus
     explanation:
-      en: "Where you are from: *aus Brasilien*."
-      fa: "اهل جایی بودن: *aus Brasilien*."
+      en: "Where you are from is *aus*: *aus Brasilien*."
+      fa: "این‌که اهل کجا هستید با *aus* گفته می‌شود: *aus Brasilien*."
       de: "Herkunft: *aus Brasilien*."
   - id: gap-2
     type: gap-fill
@@ -167,8 +168,8 @@ questions:
     options: [vom, aus dem, aus]
     answer: vom
     explanation:
-      en: "From a person: *von dem Arzt*, shortened to *vom Arzt*."
-      fa: "از پیش یک شخص: *von dem Arzt* که کوتاه می‌شود: *vom Arzt*."
+      en: "From a person is *von*: *von dem Arzt*, shortened to *vom Arzt*."
+      fa: "از پیش یک آدم با *von* می‌آید: *von dem Arzt*، که کوتاه می‌شود *vom Arzt*."
       de: "Von einer Person: *von dem Arzt*, kurz *vom Arzt*."
   - id: gap-3
     type: gap-fill
@@ -176,8 +177,8 @@ questions:
     options: [aus der, aus die, aus dem]
     answer: aus der
     explanation:
-      en: "*Aus* takes the *Dativ*. *Küche* is feminine: *die* becomes *der*."
-      fa: "*aus* با حالت *Dativ* می‌آید. *Küche* اسم مؤنث است: *die* به *der* تبدیل می‌شود."
+      en: "*Aus* takes the [[dativ]]. *Küche* goes with *die*, and *die* becomes *der*."
+      fa: "*aus* با [[dativ]] می‌آید. *Küche* با *die* می‌آید و *die* می‌شود *der*."
       de: "Nach *aus* steht der Dativ. *Küche* ist feminin: *die* wird zu *der*."
   - id: gap-4
     type: gap-fill
@@ -185,8 +186,8 @@ questions:
     options: [der, die, dem]
     answer: der
     explanation:
-      en: "*Von* takes the *Dativ*. *Arbeit* is feminine: *von der Arbeit*."
-      fa: "*von* با حالت *Dativ* می‌آید. *Arbeit* اسم مؤنث است: *von der Arbeit*."
+      en: "*Von* takes the [[dativ]]. *Arbeit* goes with *die*, and *die* becomes *der*: *von der Arbeit*."
+      fa: "*von* با [[dativ]] می‌آید. *Arbeit* با *die* می‌آید و *die* می‌شود *der*: *von der Arbeit*."
       de: "Nach *von* steht der Dativ. *Arbeit* ist feminin: *von der Arbeit*."
   - id: gap-5
     type: gap-fill
@@ -194,8 +195,8 @@ questions:
     options: [von, aus, zu]
     answer: von
     explanation:
-      en: "A present that a person gives is *von* that person."
-      fa: "هدیه‌ای که کسی می‌دهد، *von* آن شخص است."
+      en: "A present is *von* the person who gives it: *von meinem Bruder*."
+      fa: "هدیه *von* کسی است که آن را می‌دهد: *von meinem Bruder*."
       de: "Ein Geschenk von einer Person: *von meinem Bruder*."
   - id: choice-1
     type: multiple-choice
@@ -203,8 +204,8 @@ questions:
     options: [aus der Schweiz, von der Schweiz, aus die Schweiz]
     answer: aus der Schweiz
     explanation:
-      en: "Where you are from is *aus*, with the *Dativ*: *aus der Schweiz*."
-      fa: "اهل جایی بودن با *aus* و حالت *Dativ* می‌آید: *aus der Schweiz*."
+      en: "Where you are from is *aus*, with the [[dativ]]: *aus der Schweiz*."
+      fa: "این‌که اهل کجا هستید با *aus* گفته می‌شود و بعد از آن [[dativ]] می‌آید: *aus der Schweiz*."
       de: "Herkunft: *aus* mit Dativ, *aus der Schweiz*."
   - id: choice-2
     type: multiple-choice
@@ -212,8 +213,8 @@ questions:
     options: [Vom Supermarkt., Aus den Supermarkt., Von den Supermarkt.]
     answer: Vom Supermarkt.
     explanation:
-      en: "*Von* and *aus* take the *Dativ*: *von dem Supermarkt*, shortened to *vom*."
-      fa: "*von* و *aus* با حالت *Dativ* می‌آیند: *von dem Supermarkt* که کوتاه می‌شود: *vom*."
+      en: "*Von* takes the [[dativ]]: *von dem Supermarkt*, shortened to *vom Supermarkt*."
+      fa: "*von* با [[dativ]] می‌آید: *von dem Supermarkt*، که کوتاه می‌شود *vom Supermarkt*."
       de: "Nach *von* und *aus* steht der Dativ: *von dem Supermarkt*, kurz *vom*."
   - id: choice-3
     type: multiple-choice
@@ -221,8 +222,8 @@ questions:
     options: [Woher, Wohin, Wo]
     answer: Woher
     explanation:
-      en: "*Aus Hamburg* says where the train comes from: *Woher?*"
-      fa: "*aus Hamburg* می‌گوید قطار از کجا می‌آید: *Woher?*"
+      en: "*Aus Hamburg* says where the train comes from, so the question is *Woher?*"
+      fa: "*aus Hamburg* می‌گوید قطار از کجا می‌آید، پس سؤال *Woher?* است."
       de: "*Aus Hamburg* sagt die Herkunft: *Woher?*"
   - id: true-1
     type: true-false
@@ -230,7 +231,7 @@ questions:
     answer: true
     explanation:
       en: "Where a person is from is *aus*. The sentence is correct."
-      fa: "اهل جایی بودن با *aus* می‌آید. جمله درست است."
+      fa: "این‌که کسی اهل کجاست با *aus* گفته می‌شود. جمله درست است."
       de: "Herkunft mit *aus*. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -238,47 +239,47 @@ questions:
     answer: false
     explanation:
       en: "Where a person is from is *aus*: *aus Spanien*."
-      fa: "اهل جایی بودن با *aus* می‌آید: *aus Spanien*."
+      fa: "این‌که کسی اهل کجاست با *aus* گفته می‌شود: *aus Spanien*."
       de: "Herkunft mit *aus*: *aus Spanien*."
   - id: true-3
     type: true-false
     prompt: Die Kinder kommen aus dem Garten.
     answer: true
     explanation:
-      en: "Out of the garden: *aus* with the *Dativ* *dem Garten*. The sentence is correct."
-      fa: "بیرون آمدن از باغ: *aus* با حالت *Dativ* (*dem Garten*). جمله درست است."
+      en: "Out of the garden is *aus*, and *der Garten* in the [[dativ]] is *dem Garten*. The sentence is correct."
+      fa: "بیرون آمدن از باغ با *aus* است و بعد از آن [[dativ]] می‌آید: *dem Garten*. جمله درست است."
       de: "Aus dem Garten heraus: *aus* mit Dativ. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Ich komme von die Schule.
     answer: false
     explanation:
-      en: "*Von* takes the *Dativ*: *von der Schule*."
-      fa: "*von* با حالت *Dativ* می‌آید: *von der Schule*."
+      en: "*Von* takes the [[dativ]]: *von der Schule*."
+      fa: "*von* با [[dativ]] می‌آید: *von der Schule*."
       de: "Nach *von* steht der Dativ: *von der Schule*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Sie kommt aus ___ (der) Iran.
     answers: [dem]
     explanation:
-      en: "*Der Iran* has an article. After *aus* it is in the *Dativ*: *aus dem Iran*."
-      fa: "*der Iran* حرف تعریف دارد و پس از *aus* در حالت *Dativ* می‌آید: *aus dem Iran*."
+      en: "*Iran* has an [[artikel|article]], *der Iran*. After *aus* it is in the [[dativ]]: *aus dem Iran*."
+      fa: "کلمهٔ *Iran* با [[artikel]] می‌آید: *der Iran*. بعد از *aus* این [[artikel]] در [[dativ]] است: *aus dem Iran*."
       de: "*Der Iran* hat einen Artikel. Nach *aus* steht der Dativ: *aus dem Iran*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Ich komme gerade ___ (von / der Bahnhof).
     answers: [vom Bahnhof, von dem Bahnhof, vom, von dem]
     explanation:
-      en: "*Von dem Bahnhof*, almost always said as *vom Bahnhof*."
-      fa: "*von dem Bahnhof* که تقریباً همیشه کوتاه می‌شود: *vom Bahnhof*."
+      en: "*Von dem Bahnhof* is almost always said as *vom Bahnhof*."
+      fa: "*von dem Bahnhof* تقریباً همیشه کوتاه می‌شود: *vom Bahnhof*."
       de: "*Von dem Bahnhof*, fast immer kurz *vom Bahnhof*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Der Brief ist von ___ (die) Bank.
     answers: [der]
     explanation:
-      en: "*Von* takes the *Dativ*: *die* becomes *der*."
-      fa: "*von* با حالت *Dativ* می‌آید: *die* به *der* تبدیل می‌شود."
+      en: "*Von* takes the [[dativ]]: *die* becomes *der*."
+      fa: "*von* با [[dativ]] می‌آید: *die* می‌شود *der*."
       de: "Nach *von* steht der Dativ: *die* wird zu *der*."
   - id: typed-gap-4
     type: typed-gap-fill
@@ -286,23 +287,23 @@ questions:
     answers: [aus]
     explanation:
       en: "Where you are from is *aus*: *aus Wien*."
-      fa: "اهل جایی بودن با *aus* می‌آید: *aus Wien*."
+      fa: "این‌که اهل کجا هستید با *aus* گفته می‌شود: *aus Wien*."
       de: "Herkunft mit *aus*: *aus Wien*."
   - id: typed-1
     type: typed-answer
     prompt: "Woher? von + die Arbeit"
     answers: [von der Arbeit]
     explanation:
-      en: "*Von* takes the *Dativ*: *von der Arbeit*."
-      fa: "*von* با حالت *Dativ* می‌آید: *von der Arbeit*."
+      en: "*Von* takes the [[dativ]]: *von der Arbeit*."
+      fa: "*von* با [[dativ]] می‌آید: *von der Arbeit*."
       de: "Nach *von* steht der Dativ: *von der Arbeit*."
   - id: error-1
     type: find-error
     prompt: Er kommt gerade aus die Küche.
     answer: die
     explanation:
-      en: "*Aus* takes the *Dativ*: *aus der Küche*."
-      fa: "*aus* با حالت *Dativ* می‌آید: *aus der Küche*."
+      en: "*Aus* takes the [[dativ]]: *aus der Küche*."
+      fa: "*aus* با [[dativ]] می‌آید: *aus der Küche*."
       de: "Nach *aus* steht der Dativ: *aus der Küche*."
   - id: error-2
     type: find-error
@@ -310,7 +311,7 @@ questions:
     answer: aus
     explanation:
       en: "A thing that a person sends is *von* that person: *von meiner Mutter*."
-      fa: "چیزی که کسی می‌فرستد، *von* آن شخص است: *von meiner Mutter*."
+      fa: "چیزی که کسی می‌فرستد، *von* آن آدم است: *von meiner Mutter*."
       de: "Was eine Person schickt, ist *von* ihr: *von meiner Mutter*."
   - id: order-1
     type: word-order
@@ -318,8 +319,8 @@ questions:
       - [wann, kommst, du, von der Arbeit]
     end: "?"
     explanation:
-      en: "A question with a question word: the question word first, then the verb, then the subject."
-      fa: "در پرسش با واژهٔ پرسشی، اول واژهٔ پرسشی، سپس فعل و بعد فاعل می‌آید."
+      en: "In a [[w-frage]], the [[fragewort|question word]] comes first, then the verb, then the [[subjekt|subject]]."
+      fa: "در یک [[w-frage]]، اول [[fragewort]] می‌آید، بعد فعل و بعد [[subjekt]]."
       de: "Bei einer W-Frage steht das Fragewort am Anfang, dann das Verb, dann das Subjekt."
   - id: match-1
     type: matching
@@ -329,7 +330,7 @@ questions:
       - [Er kommt ___ Arbeit., von der]
     explanation:
       en: "From a person: *vom Arzt*. From a country: *aus der Türkei*. From an activity: *von der Arbeit*."
-      fa: "از پیش یک شخص: *vom Arzt*؛ از یک کشور: *aus der Türkei*؛ از سر یک کار: *von der Arbeit*."
+      fa: "از پیش یک آدم: *vom Arzt*. از یک کشور: *aus der Türkei*. از سر یک کار: *von der Arbeit*."
       de: "Von einer Person: *vom Arzt*. Aus einem Land: *aus der Türkei*. Von einer Tätigkeit: *von der Arbeit*."
 
 review:

@@ -7,15 +7,17 @@ import { type ContentCheck, type ContentProblem, GLOSSARY_FILE, problemIn, type 
  * (content/README.md, "A published grammar node"), so that a page never shows
  * a wall of text.
  *
- * A **warning** for now: the real content is rewritten chapter by chapter,
- * and the chapters not yet rewritten give it. Once every chapter is done, it
- * becomes an error by changing `SEVERITY` below.
+ * An **error**: the grammar and exam-part nodes are rewritten in the short
+ * style, and the explanations of the phrase and vocabulary nodes, not yet
+ * rewritten, already keep to three sentences, so a wall of text cannot come
+ * back. It was a warning while those chapters were rewritten one by
+ * one; `SEVERITY` below is the one switch.
  *
  * It looks at the texts that explain (explaining-texts.ts) and the
  * explanation of each glossary term, in English and Persian. The simple German is left as
  * it is until it gets its own pass.
  */
-const SEVERITY: Severity = 'warning'
+const SEVERITY: Severity = 'error'
 
 /** The most sentences in one paragraph or point. */
 const MOST_SENTENCES = 3
@@ -55,15 +57,38 @@ function tooLong(text: string): string | undefined {
  * The sentences of a text. A term mark counts as what the page shows: its
  * text after the bar, or one word for the glossary name (term-marks.ts).
  * German in asterisks is an example, not a sentence of the explanation, so it
- * stands for one word. A sentence ends at `.`, `!`, `?` or the Persian `؟`
- * before a space or the end; a run such as `?!` or `...` is one end, and the
- * dots of "e.g." and "i.e." end nothing. Text after the last end is one
- * sentence more.
+ * stands for one word. A quote («…», "…", “…”, „…“) or a bracket stands for
+ * one word too (`withoutQuotesAndBrackets`). A sentence ends at `.`, `!`, `?` or the
+ * Persian `؟` before a space or the end; a run such as `?!` or `...` is one
+ * end, and the dots of "e.g." and "i.e." end nothing. Text after the last end
+ * is one sentence more.
  */
 function sentenceCount(text: string): number {
   const visible = withoutTermMarks(text, 'X')
   const outsideGerman = visible.replace(/\*[^*]+\*/g, 'X').replace(/\b(e\.g|i\.e)\./gi, '$1')
-  const parts = outsideGerman.split(/[.!?؟]+(?=[\s)"'»”’]|$)/u)
+  const parts = withoutQuotesAndBrackets(outsideGerman).split(/[.!?؟]+(?=[\s)"'»”’]|$)/u)
   const last = parts.pop() ?? ''
   return parts.length + (/[\p{L}\p{N}]/u.test(last) ? 1 : 0)
+}
+
+/** A quote or a bracket, with nothing of its own kind inside it. */
+const QUOTE_OR_BRACKET = /«[^«»]*»|“[^“”]*”|„[^„“”]*[“”]|"[^"]*"|\([^()]*\)/gu
+
+/**
+ * The text with each quote and bracket as one word, so that a «؟» in a
+ * quoted Persian phrase or in the translation of an example ends no
+ * sentence. A quote that ends with an end mark before a capital letter, as
+ * in `asks "Do you know where she lives?" German does`, ends its sentence
+ * still; Persian has no capitals, so there the sentence goes on (its own
+ * mark stands after the quote). Quotes inside quotes go first.
+ */
+function withoutQuotesAndBrackets(text: string): string {
+  let rest = text
+  for (let before = ''; before !== rest; ) {
+    before = rest
+    rest = rest.replace(QUOTE_OR_BRACKET, (quote: string, at: number, whole: string) =>
+      /[.!?؟][»”“"')]*$/u.test(quote) && /^\s+\p{Lu}/u.test(whole.slice(at + quote.length)) ? 'X.' : 'X',
+    )
+  }
+  return rest
 }

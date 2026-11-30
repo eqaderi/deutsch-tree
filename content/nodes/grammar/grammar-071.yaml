@@ -9,40 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-065, grammar-069]
 title:
   en: "*Genitiv* with articles"
-  fa: "*Genitiv* با حرف تعریف"
+  fa: "*Genitiv* (حالت ملکی) با *Artikel*"
   de: "Genitiv mit Artikel"
 
 explanations:
   en:
-    rule: >
-      The *Genitiv* says whose something is, or what it belongs to. It comes
-      after the noun it describes: *das Auto des Lehrers* (the teacher's
-      car), *die Farbe des Hauses* (the colour of the house). *Der* and *das*
-      become *des*, and the noun takes *-s*: *des Vaters*, *des Büros*. A noun
-      ending in *-s*, *-ß*, *-x* or *-z* takes *-es*: *des Hauses*,
-      *des Kurses*; many short nouns may take it too (*des Tages*, *des Tisches*). *Die*
-      becomes *der*, in the feminine and in the plural, and the noun stays as
-      it is: *der Mutter*, *der Kinder*. *Ein* becomes *eines* or *einer*,
-      and *mein*, *dein* or *kein* take the same endings: *meines Vaters*,
-      *meiner Eltern*. A plural without an article has no *Genitiv*: use
-      *von* + *Dativ* (*die Preise von Wohnungen*). The *Genitiv* is common in
-      writing; in speech *von* + *Dativ* is often used instead.
+    rule: |
+      English says "the colour of the house": the thing first, then the owner. German uses the same order, with the owner in the [[genitiv]]: *die Farbe des Hauses*. The owner's [[artikel]] changes, and the noun itself often adds *-s* or *-es*: *das Haus* becomes *des Hauses*.
+    points:
+      - |
+        If the owner goes with *der* or *das*, the [[artikel]] becomes *des*, and the noun adds *-s*: *des Vaters*, *des Büros*. A noun that ends in *-s*, *-ß*, *-x* or *-z* adds *-es*: *des Hauses*. Some short nouns may add *-es* too: *des Tages*.
+      - |
+        If the owner goes with *die*, *die* becomes *der*, and the noun stays as it is: *der Mutter*. The [[plural]] works the same way: *der Kinder*.
+      - |
+        *Ein* becomes *eines* before a noun with *der* or *das*, and *einer* before a noun with *die*: *eines Freundes*, *einer Kollegin*. *Mein*, *dein* and *kein* take the same endings: *meines Vaters*, *meiner Eltern*.
+      - |
+        A noun in the [[plural]] with no [[artikel]] cannot show the [[genitiv]], so *von* + [[dativ]] takes its place: *die Preise von Wohnungen* (flat prices). In speech, too, Germans mostly say *von* + [[dativ]]; the [[genitiv]] is more common in writing.
   fa:
-    rule: >
-      حالت *Genitiv* (حالت ملکی) نشان می‌دهد چیزی مال کیست یا به چه تعلق
-      دارد. این حالت پس از اسمی می‌آید که توصیفش می‌کند: *das Auto des
-      Lehrers* (ماشین معلم) و *die Farbe des Hauses* (رنگ خانه). ترتیب مانند
-      اضافهٔ فارسی است: اول خود چیز، سپس صاحب آن. *der* و *das* به *des*
-      تبدیل می‌شوند و اسم *-s* می‌گیرد: *des Vaters* و *des Büros*. اسمی که
-      به *-s*، *-ß*، *-x* یا *-z* ختم شود *-es* می‌گیرد: *des Hauses*
-      و *des Kurses*؛ بسیاری از اسم‌های کوتاه هم می‌توانند *-es* بگیرند
-      (*des Tages*، *des Tisches*). *die*، چه در مؤنث و چه در جمع، به *der* تبدیل می‌شود و
-      خود اسم تغییری نمی‌کند: *der Mutter* و *der Kinder*. *ein* به *eines*
-      یا *einer* تبدیل می‌شود و *mein*، *dein* و *kein* هم همین پایانه‌ها را
-      می‌گیرند: *meines Vaters* و *meiner Eltern*. اسم جمعِ بدون حرف تعریف
-      حالت *Genitiv* ندارد؛ به‌جای آن *von* با حالت *Dativ* می‌آید: *die
-      Preise von Wohnungen*. حالت *Genitiv* در نوشتار رایج است و در گفتار
-      بیشتر *von* با حالت *Dativ* به کار می‌رود.
+    rule: |
+      در فارسی می‌گوییم «رنگ خانه»: اول چیز می‌آید و بعد صاحبش. در زبان آلمانی هم همین ترتیب است و صاحب در [[genitiv]] می‌آید: *die Farbe des Hauses*. [[artikel]] صاحب عوض می‌شود و خود اسم هم اغلب یک *-s* یا *-es* می‌گیرد: *das Haus* می‌شود *des Hauses*.
+    points:
+      - |
+        اگر صاحب با *der* یا *das* بیاید، *der* و *das* می‌شوند *des* و خود اسم یک *-s* می‌گیرد: *des Vaters*، *des Büros*. اسمی که به *-s*، *-ß*، *-x* یا *-z* تمام شود یک *-es* می‌گیرد: *des Hauses*. بعضی اسم‌های کوتاه هم می‌توانند *-es* بگیرند: *des Tages*.
+      - |
+        اگر صاحب با *die* بیاید، *die* می‌شود *der* و خود اسم عوض نمی‌شود: *der Mutter*. در [[plural]] هم همین‌طور است: *der Kinder*.
+      - |
+        پیش از اسمی که با *der* یا *das* می‌آید، *ein* می‌شود *eines* و پیش از اسمی که با *die* می‌آید، *einer*: *eines Freundes*، *einer Kollegin*. همین آخرها را *mein*، *dein* و *kein* هم می‌گیرند: *meines Vaters*، *meiner Eltern*.
+      - |
+        اگر اسم در [[plural]] باشد و هیچ [[artikel]] نداشته باشد، نمی‌تواند در [[genitiv]] بیاید و به‌جای آن *von* با [[dativ]] می‌آید: *die Preise von Wohnungen* (قیمت آپارتمان‌ها). در حرف زدن هم آلمانی‌زبان‌ها بیشتر *von* را به کار می‌برند و [[genitiv]] بیشتر در نوشتن است.
   de:
     rule: >
       Der Genitiv sagt, wem etwas gehört oder wozu etwas gehört. Er steht
@@ -61,8 +55,8 @@ explanations:
 # The article-change table of content/README.md, for the Genitiv.
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Genitiv*", fa: "حالت *Genitiv*", de: Genitiv }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Genitiv*", fa: "*Genitiv*", de: Genitiv }
     - { en: "With *ein*", fa: "با *ein*", de: "Mit *ein*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
@@ -107,32 +101,32 @@ mistakes:
   - wrong: Das ist das Auto des Vater.
     right: Das ist das Auto des Vaters.
     why:
-      en: "A masculine or neuter noun takes *-s* in the *Genitiv*: *des Vaters*."
-      fa: "اسم مذکر و خنثی در حالت *Genitiv* پایانهٔ *-s* می‌گیرد: *des Vaters*."
+      en: "*Vater* goes with *der*, so in the [[genitiv]] it is *des*, and the noun adds *-s*: *des Vaters*."
+      fa: "*Vater* با *der* می‌آید، پس در [[genitiv]] می‌شود *des* و اسم هم یک *-s* می‌گیرد: *des Vaters*."
       de: "Ein Nomen mit *der* oder *das* bekommt im Genitiv *-s*: *des Vaters*."
   - wrong: Der Name des Straße ist sehr lang.
     right: Der Name der Straße ist sehr lang.
     why:
-      en: "*Straße* is feminine. In the *Genitiv* *die* becomes *der*, not *des*, and the noun takes no ending."
-      fa: "*Straße* اسم مؤنث (*die*) است. در حالت *Genitiv*، *die* به *der* تبدیل می‌شود، نه به *des*، و اسم پایانه‌ای نمی‌گیرد."
+      en: "*Straße* goes with *die*. In the [[genitiv]], *die* becomes *der*, not *des*, and the noun adds nothing: *der Straße*."
+      fa: "*Straße* با *die* می‌آید. در [[genitiv]]، *die* می‌شود *der*، نه *des*، و به اسم چیزی اضافه نمی‌شود: *der Straße*."
       de: "*Straße* hat den Artikel *die*. Im Genitiv wird *die* zu *der*, nicht zu *des*. Das Nomen bekommt keine Endung."
   - wrong: Die Zimmer die Kinder sind oben.
     right: Die Zimmer der Kinder sind oben.
     why:
-      en: "In the plural the *Genitiv* article is *der*: *der Kinder*."
-      fa: "در جمع، حرف تعریف حالت *Genitiv* همان *der* است: *der Kinder*."
+      en: "*Kinder* is [[plural]], and in the [[plural]] *die* becomes *der* in the [[genitiv]]: *der Kinder*."
+      fa: "*Kinder* [[plural]] است و در [[plural]]، *die* در [[genitiv]] می‌شود *der*: *der Kinder*."
       de: "Im Plural ist der Artikel im Genitiv *der*: *der Kinder*."
   - wrong: Die Farbe des Haus gefällt mir nicht.
     right: Die Farbe des Hauses gefällt mir nicht.
     why:
-      en: "*Haus* ends in *-s*, so it takes *-es* in the *Genitiv*: *des Hauses*."
-      fa: "*Haus* به *-s* ختم می‌شود، پس در حالت *Genitiv* پایانهٔ *-es* می‌گیرد: *des Hauses*."
+      en: "*Haus* ends in *-s*, so in the [[genitiv]] it adds *-es*: *des Hauses*."
+      fa: "*Haus* به *-s* تمام می‌شود، پس در [[genitiv]] یک *-es* می‌گیرد: *des Hauses*."
       de: "*Haus* endet auf *-s*. Darum bekommt es im Genitiv *-es*: *des Hauses*."
   - wrong: Das ist die Wohnung meines Eltern.
     right: Das ist die Wohnung meiner Eltern.
     why:
-      en: "*Eltern* is plural. In the plural *meine* becomes *meiner* in the *Genitiv*."
-      fa: "*Eltern* جمع است. در جمع، *meine* در حالت *Genitiv* به *meiner* تبدیل می‌شود."
+      en: "*Eltern* is [[plural]], and in the [[plural]] *meine* becomes *meiner* in the [[genitiv]]: *meiner Eltern*."
+      fa: "*Eltern* [[plural]] است و در [[plural]]، *meine* در [[genitiv]] می‌شود *meiner*: *meiner Eltern*."
       de: "*Eltern* ist Plural. Im Plural wird *meine* im Genitiv zu *meiner*."
 
 questions:
@@ -142,8 +136,8 @@ questions:
     options: [dem, des, der]
     answer: des
     explanation:
-      en: "*Der Lehrer* in the *Genitiv* is *des Lehrers*."
-      fa: "*der Lehrer* در حالت *Genitiv* می‌شود *des Lehrers*."
+      en: "*Lehrer* goes with *der*, and in the [[genitiv]] *der* becomes *des*: *des Lehrers*."
+      fa: "*Lehrer* با *der* می‌آید و در [[genitiv]]، *der* می‌شود *des*: *des Lehrers*."
       de: "*Der Lehrer* im Genitiv: *des Lehrers*."
   - id: gap-2
     type: gap-fill
@@ -151,8 +145,8 @@ questions:
     options: [des, die, der]
     answer: der
     explanation:
-      en: "*Die Lehrerin* in the *Genitiv* is *der Lehrerin*."
-      fa: "*die Lehrerin* در حالت *Genitiv* می‌شود *der Lehrerin*."
+      en: "*Lehrerin* goes with *die*, and in the [[genitiv]] *die* becomes *der*: *der Lehrerin*."
+      fa: "*Lehrerin* با *die* می‌آید و در [[genitiv]]، *die* می‌شود *der*: *der Lehrerin*."
       de: "*Die Lehrerin* im Genitiv: *der Lehrerin*."
   - id: gap-3
     type: gap-fill
@@ -160,8 +154,8 @@ questions:
     options: [der, die, den]
     answer: der
     explanation:
-      en: "In the plural the *Genitiv* article is *der*: *der Kinder*."
-      fa: "در جمع، حرف تعریف حالت *Genitiv* همان *der* است: *der Kinder*."
+      en: "In the [[plural]], *die* becomes *der* in the [[genitiv]]: *der Kinder*."
+      fa: "در [[plural]]، *die* در [[genitiv]] می‌شود *der*: *der Kinder*."
       de: "Im Plural ist der Artikel im Genitiv *der*: *der Kinder*."
   - id: gap-4
     type: gap-fill
@@ -169,8 +163,8 @@ questions:
     options: [Haus, Häuser, Hauses]
     answer: Hauses
     explanation:
-      en: "*Haus* ends in *-s*, so the *Genitiv* is *des Hauses*."
-      fa: "*Haus* به *-s* ختم می‌شود، پس حالت *Genitiv* آن *des Hauses* است."
+      en: "*Haus* ends in *-s*, so in the [[genitiv]] it adds *-es*: *des Hauses*."
+      fa: "*Haus* به *-s* تمام می‌شود، پس در [[genitiv]] یک *-es* می‌گیرد: *des Hauses*."
       de: "*Haus* endet auf *-s*. Der Genitiv ist *des Hauses*."
   - id: gap-5
     type: gap-fill
@@ -178,8 +172,8 @@ questions:
     options: [Computers, Computer, Computern]
     answer: Computers
     explanation:
-      en: "After *des* the masculine noun takes *-s*: *des Computers*."
-      fa: "پس از *des* اسم مذکر پایانهٔ *-s* می‌گیرد: *des Computers*."
+      en: "*Computer* goes with *der*, so after *des* the noun adds *-s*: *des Computers*."
+      fa: "*Computer* با *der* می‌آید، پس بعد از *des* اسم یک *-s* می‌گیرد: *des Computers*."
       de: "Nach *des* bekommt das Nomen *-s*: *des Computers*."
   - id: choice-1
     type: multiple-choice
@@ -187,8 +181,8 @@ questions:
     options: [einem, eines, einen]
     answer: eines
     explanation:
-      en: "*Ein Freund* in the *Genitiv* is *eines Freundes*."
-      fa: "*ein Freund* در حالت *Genitiv* می‌شود *eines Freundes*."
+      en: "*Freund* goes with *der*, and in the [[genitiv]] *ein* becomes *eines*: *eines Freundes*."
+      fa: "*Freund* با *der* می‌آید و در [[genitiv]]، *ein* می‌شود *eines*: *eines Freundes*."
       de: "*Ein Freund* im Genitiv: *eines Freundes*."
   - id: choice-2
     type: multiple-choice
@@ -196,8 +190,8 @@ questions:
     options: [eine, eines, einer]
     answer: einer
     explanation:
-      en: "*Eine Ärztin* in the *Genitiv* is *einer Ärztin*."
-      fa: "*eine Ärztin* در حالت *Genitiv* می‌شود *einer Ärztin*."
+      en: "*Ärztin* goes with *die*, and in the [[genitiv]] *eine* becomes *einer*: *einer Ärztin*."
+      fa: "*Ärztin* با *die* می‌آید و در [[genitiv]]، *eine* می‌شود *einer*: *einer Ärztin*."
       de: "*Eine Ärztin* im Genitiv: *einer Ärztin*."
   - id: choice-3
     type: multiple-choice
@@ -205,8 +199,8 @@ questions:
     options: [der, von, eines]
     answer: von
     explanation:
-      en: "*Freunden* is the plural *Dativ*, without an article. A plural without an article has no *Genitiv*, so German uses *von* + *Dativ*: *von Freunden*."
-      fa: "*Freunden* شکل جمع در حالت *Dativ* است، بدون حرف تعریف. اسم جمعِ بدون حرف تعریف حالت *Genitiv* ندارد، پس *von* با حالت *Dativ* می‌آید: *von Freunden*."
+      en: "*Freunden* is [[plural]] and has no [[artikel]]. Such a noun cannot show the [[genitiv]], so *von* + [[dativ]] takes its place: *von Freunden*."
+      fa: "*Freunden* [[plural]] است و هیچ [[artikel]] ندارد. چنین اسمی نمی‌تواند در [[genitiv]] بیاید، پس *von* با [[dativ]] می‌آید: *von Freunden*."
       de: "*Freunden* ist Dativ Plural, ohne Artikel. Im Plural ohne Artikel gibt es keinen Genitiv. Man sagt *von* + Dativ: *von Freunden*."
   - id: choice-4
     type: multiple-choice
@@ -214,104 +208,104 @@ questions:
     options: [des, der, dem]
     answer: der
     explanation:
-      en: "*Die Woche* in the *Genitiv* is *der Woche*."
-      fa: "*die Woche* در حالت *Genitiv* می‌شود *der Woche*."
+      en: "*Woche* goes with *die*, and in the [[genitiv]] *die* becomes *der*: *der Woche*."
+      fa: "*Woche* با *die* می‌آید و در [[genitiv]]، *die* می‌شود *der*: *der Woche*."
       de: "*Die Woche* im Genitiv: *der Woche*."
   - id: true-1
     type: true-false
     prompt: Das ist das Auto meines Vaters.
     answer: true
     explanation:
-      en: "*Mein Vater* in the *Genitiv* is *meines Vaters*. The sentence is correct."
-      fa: "*mein Vater* در حالت *Genitiv* می‌شود *meines Vaters*. جمله درست است."
+      en: "*Vater* goes with *der*, and in the [[genitiv]] *mein* becomes *meines*: *meines Vaters*. The sentence is correct."
+      fa: "*Vater* با *der* می‌آید و در [[genitiv]]، *mein* می‌شود *meines*: *meines Vaters*. جمله درست است."
       de: "*Mein Vater* im Genitiv: *meines Vaters*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Der Name des Straße ist lang.
     answer: false
     explanation:
-      en: "*Straße* is feminine, so the *Genitiv* is *der Straße*."
-      fa: "*Straße* اسم مؤنث است، پس حالت *Genitiv* آن *der Straße* است."
+      en: "*Straße* goes with *die*, so in the [[genitiv]] it is *der Straße*, not *des Straße*."
+      fa: "*Straße* با *die* می‌آید، پس در [[genitiv]] می‌شود *der Straße*، نه *des Straße*."
       de: "*Straße* hat den Artikel *die*. Im Genitiv: *der Straße*."
   - id: true-3
     type: true-false
     prompt: Morgen ist der Hochzeitstag meiner Eltern.
     answer: true
     explanation:
-      en: "In the plural *meine* becomes *meiner* in the *Genitiv*: *meiner Eltern*. The sentence is correct."
-      fa: "در جمع، *meine* در حالت *Genitiv* به *meiner* تبدیل می‌شود: *meiner Eltern*. جمله درست است."
+      en: "*Eltern* is [[plural]], and in the [[plural]] *meine* becomes *meiner* in the [[genitiv]]: *meiner Eltern*. The sentence is correct."
+      fa: "*Eltern* [[plural]] است و در [[plural]]، *meine* در [[genitiv]] می‌شود *meiner*: *meiner Eltern*. جمله درست است."
       de: "Im Plural wird *meine* im Genitiv zu *meiner*: *meiner Eltern*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Die Tür des Büro ist zu.
     answer: false
     explanation:
-      en: "A neuter noun takes *-s* after *des*: *des Büros*."
-      fa: "اسم خنثی پس از *des* پایانهٔ *-s* می‌گیرد: *des Büros*."
+      en: "*Büro* goes with *das*, so after *des* the noun adds *-s*: *des Büros*."
+      fa: "*Büro* با *das* می‌آید، پس بعد از *des* اسم یک *-s* می‌گیرد: *des Büros*."
       de: "Nach *des* bekommt das Nomen *-s*: *des Büros*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Das ist das Büro ___ (der) Chefs.
     answers: [des]
     explanation:
-      en: "*Der* becomes *des* in the *Genitiv*: *des Chefs*."
-      fa: "*der* در حالت *Genitiv* به *des* تبدیل می‌شود: *des Chefs*."
+      en: "In the [[genitiv]], *der* becomes *des*: *des Chefs*."
+      fa: "در [[genitiv]]، *der* می‌شود *des*: *des Chefs*."
       de: "*Der* wird im Genitiv zu *des*: *des Chefs*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Die Mutter ___ (meine) Freundin ist Ärztin.
     answers: [meiner]
     explanation:
-      en: "*Meine Freundin* in the *Genitiv* is *meiner Freundin*."
-      fa: "*meine Freundin* در حالت *Genitiv* می‌شود *meiner Freundin*."
+      en: "*Freundin* goes with *die*, and in the [[genitiv]] *meine* becomes *meiner*: *meiner Freundin*."
+      fa: "*Freundin* با *die* می‌آید و در [[genitiv]]، *meine* می‌شود *meiner*: *meiner Freundin*."
       de: "*Meine Freundin* im Genitiv: *meiner Freundin*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: "Genitiv: Der Preis ___ (der Kurs) ist zu hoch."
     answers: [des Kurses]
     explanation:
-      en: "*Kurs* ends in *-s*, so it takes *-es*: *des Kurses*."
-      fa: "*Kurs* به *-s* ختم می‌شود، پس پایانهٔ *-es* می‌گیرد: *des Kurses*."
+      en: "*Kurs* ends in *-s*, so it adds *-es*: *des Kurses*."
+      fa: "*Kurs* به *-s* تمام می‌شود، پس یک *-es* می‌گیرد: *des Kurses*."
       de: "*Kurs* endet auf *-s*. Darum: *des Kurses*."
   - id: typed-1
     type: typed-answer
     prompt: "Genitiv: die Eltern (Plural)"
     answers: [der Eltern]
     explanation:
-      en: "In the plural the *Genitiv* article is *der*, and the noun stays as it is."
-      fa: "در جمع، حرف تعریف حالت *Genitiv* همان *der* است و اسم تغییری نمی‌کند."
+      en: "In the [[plural]], *die* becomes *der* in the [[genitiv]], and the noun stays as it is: *der Eltern*."
+      fa: "در [[plural]]، *die* در [[genitiv]] می‌شود *der* و خود اسم عوض نمی‌شود: *der Eltern*."
       de: "Im Plural ist der Artikel im Genitiv *der*. Das Nomen bleibt gleich."
   - id: typed-2
     type: typed-answer
     prompt: "Genitiv: ein Zimmer"
     answers: [eines Zimmers]
     explanation:
-      en: "*Ein* becomes *eines*, and the neuter noun takes *-s*: *eines Zimmers*."
-      fa: "*ein* به *eines* تبدیل می‌شود و اسم خنثی *-s* می‌گیرد: *eines Zimmers*."
+      en: "*Zimmer* goes with *das*. In the [[genitiv]] *ein* becomes *eines*, and the noun adds *-s*: *eines Zimmers*."
+      fa: "*Zimmer* با *das* می‌آید. در [[genitiv]]، *ein* می‌شود *eines* و اسم یک *-s* می‌گیرد: *eines Zimmers*."
       de: "*Ein* wird zu *eines*, und das Nomen bekommt *-s*: *eines Zimmers*."
   - id: error-1
     type: find-error
     prompt: Wie ist der Name des Hotel?
     answer: Hotel
     explanation:
-      en: "After *des* the noun takes *-s*: *des Hotels*."
-      fa: "پس از *des* اسم پایانهٔ *-s* می‌گیرد: *des Hotels*."
+      en: "*Hotel* goes with *das*, so after *des* the noun adds *-s*: *des Hotels*."
+      fa: "*Hotel* با *das* می‌آید، پس بعد از *des* اسم یک *-s* می‌گیرد: *des Hotels*."
       de: "Nach *des* bekommt das Nomen *-s*: *des Hotels*."
   - id: error-2
     type: find-error
     prompt: Die Freundin meines Schwester wohnt in Wien.
     answer: meines
     explanation:
-      en: "*Schwester* is feminine, so the *Genitiv* is *meiner Schwester*."
-      fa: "*Schwester* اسم مؤنث است، پس حالت *Genitiv* آن *meiner Schwester* است."
+      en: "*Schwester* goes with *die*, so in the [[genitiv]] it is *meiner Schwester*, not *meines*."
+      fa: "*Schwester* با *die* می‌آید، پس در [[genitiv]] می‌شود *meiner Schwester*، نه *meines*."
       de: "*Schwester* hat den Artikel *die*. Im Genitiv: *meiner Schwester*."
   - id: error-3
     type: find-error
     prompt: Die Farbe des Tasche gefällt mir.
     answer: des
     explanation:
-      en: "*Tasche* is feminine, so the *Genitiv* article is *der*: *der Tasche*."
-      fa: "*Tasche* اسم مؤنث است، پس حرف تعریف حالت *Genitiv* آن *der* است: *der Tasche*."
+      en: "*Tasche* goes with *die*, so in the [[genitiv]] *die* becomes *der*: *der Tasche*."
+      fa: "*Tasche* با *die* می‌آید، پس در [[genitiv]]، *die* می‌شود *der*: *der Tasche*."
       de: "*Tasche* hat den Artikel *die*. Im Genitiv: *der Tasche*."
   - id: match-1
     type: matching
@@ -321,8 +315,8 @@ questions:
       - [das Büro, des Büros]
       - [die Kinder, der Kinder]
     explanation:
-      en: "*Der* and *das* become *des*, with *-s* on the noun; *die* becomes *der*, in the singular and in the plural."
-      fa: "*der* و *das* به *des* تبدیل می‌شوند و اسم *-s* می‌گیرد؛ *die* هم در مفرد و هم در جمع به *der* تبدیل می‌شود."
+      en: "*Der* and *das* become *des*, and the noun adds *-s*. *Die* becomes *der*, in the singular and in the [[plural]]."
+      fa: "*der* و *das* می‌شوند *des* و اسم یک *-s* می‌گیرد. *die* هم در مفرد و هم در [[plural]] می‌شود *der*."
       de: "*Der* und *das* werden zu *des*, das Nomen bekommt *-s*. *Die* wird zu *der*, im Singular und im Plural."
 
 review:

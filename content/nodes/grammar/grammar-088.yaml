@@ -14,26 +14,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      With a plural subject, *uns*, *euch* and *sich* can mean "each other":
-      *Wir sehen uns morgen.* (We'll see each other tomorrow.) The pronoun goes
-      with the subject: *wir … uns*, *ihr … euch*, and *sie* or polite *Sie …
-      sich*. *Uns* and *euch* are the *Akkusativ* forms you know; *sich* is new
-      and always has a small letter, also with *Sie*. Common verbs are
-      *sehen*, *treffen*, *kennen*, *lieben*, *besuchen* and *verstehen*.
-      English often leaves "each other" out (*We meet at eight*), but German
-      needs the pronoun: *Wir treffen uns um acht.*
+    rule: |
+      With a [[plural]] [[subjekt]], *uns*, *euch* and *sich* can mean "each other": *Wir sehen uns morgen.* (We will see each other tomorrow.)
+    points:
+      - |
+        The pronoun goes with the [[subjekt]]: *wir … uns*, *ihr … euch*, and *sich* for *sie* (they) and polite *Sie*.
+      - |
+        *Uns* and *euch* are the [[akkusativ]] forms you know. *Sich* is new, and it always has a small letter, also with polite *Sie*.
+      - |
+        Common verbs are *sehen*, *treffen*, *kennen*, *lieben*, *besuchen* and *verstehen*. English often leaves "each other" out ("we meet at eight"), but German needs the pronoun: *Wir treffen uns um acht.*
   fa:
-    rule: >
-      وقتی فاعل جمع است، *uns*، *euch* و *sich* می‌توانند به معنای «همدیگر»
-      باشند: *Wir sehen uns morgen.* (فردا همدیگر را می‌بینیم.) این ضمیر با
-      فاعل جور می‌شود: *wir … uns*، *ihr … euch*، و برای *sie* جمع و *Sie*
-      رسمی *sich*. *uns* و *euch* همان شکل‌های حالت *Akkusativ* هستند؛ *sich* تازه
-      است و همیشه با حرف کوچک نوشته می‌شود، حتی با *Sie*. فعل‌های رایج در این
-      کاربرد *sehen*، *treffen*، *kennen*، *lieben*، *besuchen* و *verstehen*
-      هستند. در فارسی «همدیگر» برای همهٔ شخص‌ها یکی است، ولی در آلمانی ضمیر
-      با فاعل عوض می‌شود. *treffen* هم بی‌مفعول نمی‌آید: «ساعت هشت همدیگر را
-      می‌بینیم» می‌شود *Wir treffen uns um acht.*
+    rule: |
+      در فارسی می‌گوییم «همدیگر را می‌بینیم». در زبان آلمانی به‌جای «همدیگر»، *uns*، *euch* یا *sich* می‌آید: *Wir sehen uns morgen.* (فردا همدیگر را می‌بینیم)
+    points:
+      - |
+        این کلمه با [[subjekt]] [[plural]] می‌آید و با آن جور می‌شود: *wir … uns*، *ihr … euch* و برای *sie* (آن‌ها) و *Sie* رسمی، *sich*. در فارسی «همدیگر» برای همه یکی است.
+      - |
+        *uns* و *euch* همان شکل‌های [[akkusativ]] هستند که می‌شناسید. *sich* تازه است و همیشه با حرف کوچک نوشته می‌شود، حتی با *Sie*.
+      - |
+        فعل‌های رایج این‌جا *sehen*، *treffen*، *kennen*، *lieben*، *besuchen* و *verstehen* هستند. همان‌طور که در فارسی «همدیگر را» لازم است، *treffen* (دیدن، ملاقات کردن) هم بدون این کلمه نمی‌آید: *Wir treffen uns um acht.* (ساعت هشت همدیگر را می‌بینیم)
   de:
     rule: >
       Bei einem Subjekt im Plural können *uns*, *euch* und *sich* „einander“
@@ -52,9 +51,9 @@ diagrams:
         Tom sehen sich*: two arrows, each sees the other. That is the meaning
         of *sich* here.
       fa: >
-        بالا، *Anna sieht Tom*: یک پیکان، از آنا به تام. پایین، *Anna und Tom
-        sehen sich*: دو پیکان، هر کدام دیگری را می‌بیند. معنای *sich* در این‌جا
-        همین است.
+        بالا، *Anna sieht Tom*: یک فلش، از آنا به تام. پایین، *Anna und Tom
+        sehen sich*: دو فلش، هر کدام دیگری را می‌بیند. *sich* این‌جا همین
+        معنا را دارد.
       de: >
         Oben, *Anna sieht Tom*: ein Pfeil, von Anna zu Tom. Unten, *Anna und
         Tom sehen sich*: zwei Pfeile, jeder sieht den anderen. Das bedeutet
@@ -87,7 +86,7 @@ diagrams:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
     - { en: Each other, fa: همدیگر, de: einander }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
@@ -123,20 +122,20 @@ mistakes:
   - wrong: Wir sehen sich morgen.
     right: Wir sehen uns morgen.
     why:
-      en: "With *wir* the pronoun is *uns*. *Sich* is only for *sie* and *Sie*."
-      fa: "با *wir* ضمیر *uns* می‌آید. *sich* فقط برای *sie* و *Sie* است."
+      en: "With *wir* the pronoun is *uns*. *Sich* is only for *sie* (they) and polite *Sie*."
+      fa: "با *wir* کلمهٔ *uns* می‌آید. *sich* فقط برای *sie* (آن‌ها) و *Sie* رسمی است."
       de: "Bei *wir* sagt man *uns*. *Sich* gibt es nur bei *sie* und *Sie*."
   - wrong: Wir treffen um acht.
     right: Wir treffen uns um acht.
     why:
       en: "English says “we meet”, but German needs the pronoun: *wir treffen uns*."
-      fa: "*treffen* بی‌مفعول نمی‌آید؛ «همدیگر را می‌بینیم» می‌شود *wir treffen uns*."
+      fa: "همان‌طور که در فارسی «همدیگر را» لازم است، *treffen* هم بدون *uns* نمی‌آید: *wir treffen uns*."
       de: "*Treffen* braucht ein Objekt: *wir treffen uns*."
   - wrong: Kennt ihr sich?
     right: Kennt ihr euch?
     why:
       en: "With *ihr* the pronoun is *euch*."
-      fa: "با *ihr* ضمیر *euch* می‌آید."
+      fa: "با *ihr* کلمهٔ *euch* می‌آید."
       de: "Bei *ihr* sagt man *euch*."
   - wrong: Kennen Sie Sich?
     right: Kennen Sie sich?
@@ -152,8 +151,8 @@ questions:
     options: [uns, sich, wir]
     answer: uns
     explanation:
-      en: "With *wir* the pronoun for “each other” is *uns*."
-      fa: "با *wir* ضمیرِ «همدیگر» *uns* است."
+      en: "With *wir*, “each other” is *uns*."
+      fa: "با *wir*، «همدیگر» می‌شود *uns*."
       de: "Bei *wir* heißt „einander“ *uns*."
   - id: gap-2
     type: gap-fill
@@ -161,8 +160,8 @@ questions:
     options: [euch, sich, ihr]
     answer: euch
     explanation:
-      en: "With *ihr* the pronoun for “each other” is *euch*."
-      fa: "با *ihr* ضمیرِ «همدیگر» *euch* است."
+      en: "With *ihr*, “each other” is *euch*."
+      fa: "با *ihr*، «همدیگر» می‌شود *euch*."
       de: "Bei *ihr* heißt „einander“ *euch*."
   - id: gap-3
     type: gap-fill
@@ -170,8 +169,8 @@ questions:
     options: [sich, ihnen, ihr]
     answer: sich
     explanation:
-      en: "*Anna und Tom* is plural *sie*, and the pronoun for “each other” is *sich*."
-      fa: "*Anna und Tom* سوم‌شخص جمع است (*sie*) و ضمیرِ «همدیگر» *sich* است."
+      en: "*Anna und Tom* is *sie* (they), so “each other” is *sich*."
+      fa: "آنا و تام مثل *sie* (آن‌ها) هستند، پس «همدیگر» می‌شود *sich*."
       de: "*Anna und Tom* ist *sie* (Plural). „Einander“ heißt *sich*."
   - id: gap-4
     type: gap-fill
@@ -179,8 +178,8 @@ questions:
     options: [sich, Sich, Ihnen]
     answer: sich
     explanation:
-      en: "With polite *Sie* the pronoun is *sich*, with a small letter."
-      fa: "با *Sie* رسمی ضمیر *sich* می‌آید، با حرف کوچک."
+      en: "With polite *Sie*, “each other” is *sich*, with a small letter."
+      fa: "با *Sie* رسمی، «همدیگر» می‌شود *sich*، با حرف کوچک."
       de: "Bei *Sie* heißt es *sich*, klein geschrieben."
   - id: choice-1
     type: multiple-choice
@@ -192,7 +191,7 @@ questions:
     answer: Lisa sieht Paul, und Paul sieht Lisa.
     explanation:
       en: "*Sich* here means “each other”: each one sees the other."
-      fa: "*sich* در این‌جا یعنی «همدیگر»: هر کدام دیگری را می‌بیند."
+      fa: "*sich* این‌جا یعنی «همدیگر»: هر کدام دیگری را می‌بیند."
       de: "*Sich* heißt hier „einander“: jeder sieht den anderen."
   - id: choice-2
     type: multiple-choice
@@ -201,7 +200,7 @@ questions:
     answer: uns
     explanation:
       en: "*Meine Freundin und ich* is *wir*, so the pronoun is *uns*."
-      fa: "*Meine Freundin und ich* یعنی *wir* (ما)، پس ضمیر *uns* است."
+      fa: "*meine Freundin und ich* (دوستم و من) مثل *wir* (ما) است، پس *uns* می‌آید."
       de: "*Meine Freundin und ich*, das ist *wir*. Darum: *uns*."
   - id: true-1
     type: true-false
@@ -209,7 +208,7 @@ questions:
     answer: true
     explanation:
       en: "With *wir* the pronoun is *uns*. The sentence is correct."
-      fa: "با *wir* ضمیر *uns* می‌آید. جمله درست است."
+      fa: "با *wir* کلمهٔ *uns* می‌آید. جمله درست است."
       de: "Bei *wir* sagt man *uns*. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -217,7 +216,7 @@ questions:
     answer: false
     explanation:
       en: "With *wir* the pronoun is *uns*: *Wir kennen uns schon lange.*"
-      fa: "با *wir* ضمیر *uns* می‌آید: *Wir kennen uns schon lange.*"
+      fa: "با *wir* کلمهٔ *uns* می‌آید: *Wir kennen uns schon lange.*"
       de: "Bei *wir* sagt man *uns*: *Wir kennen uns schon lange.*"
   - id: true-3
     type: true-false
@@ -225,7 +224,7 @@ questions:
     answer: true
     explanation:
       en: "With *ihr* the pronoun is *euch*. The sentence is correct."
-      fa: "با *ihr* ضمیر *euch* می‌آید. جمله درست است."
+      fa: "با *ihr* کلمهٔ *euch* می‌آید. جمله درست است."
       de: "Bei *ihr* sagt man *euch*. Der Satz ist richtig."
   - id: true-4
     type: true-false
@@ -233,7 +232,7 @@ questions:
     answer: false
     explanation:
       en: "With *ihr* the pronoun is *euch*: *Ihr seht euch morgen.*"
-      fa: "با *ihr* ضمیر *euch* می‌آید: *Ihr seht euch morgen.*"
+      fa: "با *ihr* کلمهٔ *euch* می‌آید: *Ihr seht euch morgen.*"
       de: "Bei *ihr* sagt man *euch*: *Ihr seht euch morgen.*"
   - id: typed-gap-1
     type: typed-gap-fill
@@ -241,15 +240,15 @@ questions:
     answers: [uns, einander, uns gegenseitig]
     explanation:
       en: "Each sees the other, and with *wir* that is *uns*."
-      fa: "هر کدام دیگری را می‌بیند و با *wir* این ضمیر *uns* است."
+      fa: "هر کدام دیگری را می‌بیند و با *wir* «همدیگر» می‌شود *uns*."
       de: "Jeder sieht den anderen. Bei *wir* sagt man *uns*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Lena besucht Mia, und Mia besucht Lena. Sie besuchen ___ oft.
     answers: [sich, einander, sich gegenseitig]
     explanation:
-      en: "Each visits the other, and with plural *sie* that is *sich*."
-      fa: "هر کدام به دیدن دیگری می‌رود و با *sie* جمع این ضمیر *sich* است."
+      en: "Each visits the other, and with *sie* (they) that is *sich*."
+      fa: "هر کدام به دیدن دیگری می‌رود و با *sie* (آن‌ها) «همدیگر» می‌شود *sich*."
       de: "Jede besucht die andere. Bei *sie* (Plural) sagt man *sich*."
   - id: typed-gap-3
     type: typed-gap-fill
@@ -257,15 +256,15 @@ questions:
     answers: [euch, einander, euch gegenseitig]
     explanation:
       en: "Each knows the other, and with *ihr* that is *euch*."
-      fa: "هر کدام دیگری را می‌شناسد و با *ihr* این ضمیر *euch* است."
+      fa: "هر کدام دیگری را می‌شناسد و با *ihr* «همدیگر» می‌شود *euch*."
       de: "Jeder kennt den anderen. Bei *ihr* sagt man *euch*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Sara liebt Ali, und Ali liebt Sara. Sie lieben ___.
     answers: [sich, einander, sich gegenseitig]
     explanation:
-      en: "Each loves the other, and with plural *sie* that is *sich*."
-      fa: "هر کدام دیگری را دوست دارد و با *sie* جمع این ضمیر *sich* است."
+      en: "Each loves the other, and with *sie* (they) that is *sich*."
+      fa: "هر کدام دیگری را دوست دارد و با *sie* (آن‌ها) «همدیگر» می‌شود *sich*."
       de: "Jeder liebt den anderen. Bei *sie* (Plural) sagt man *sich*."
   - id: error-1
     type: find-error
@@ -273,7 +272,7 @@ questions:
     answer: sich
     explanation:
       en: "With *wir* the pronoun is *uns*: *Wir sehen uns morgen im Büro.*"
-      fa: "با *wir* ضمیر *uns* می‌آید: *Wir sehen uns morgen im Büro.*"
+      fa: "با *wir* کلمهٔ *uns* می‌آید: *Wir sehen uns morgen im Büro.*"
       de: "Bei *wir* sagt man *uns*: *Wir sehen uns morgen im Büro.*"
   - id: error-2
     type: find-error
@@ -281,7 +280,7 @@ questions:
     answer: sich
     explanation:
       en: "With *ihr* the pronoun is *euch*: *Kennt ihr euch schon?*"
-      fa: "با *ihr* ضمیر *euch* می‌آید: *Kennt ihr euch schon?*"
+      fa: "با *ihr* کلمهٔ *euch* می‌آید: *Kennt ihr euch schon?*"
       de: "Bei *ihr* sagt man *euch*: *Kennt ihr euch schon?*"
   - id: error-3
     type: find-error
@@ -297,8 +296,8 @@ questions:
       - [wir, sehen, uns, morgen]
       - [morgen, sehen, wir, uns]
     explanation:
-      en: "The verb comes second, and *uns* follows the verb and the subject."
-      fa: "فعل در جایگاه دوم می‌آید و *uns* پس از فعل و فاعل."
+      en: "The verb is in [[position-2]]. *Uns* comes after the verb and the [[subjekt]]."
+      fa: "فعل در [[position-2]] است. *uns* بعد از فعل و [[subjekt]] می‌آید."
       de: "Das Verb steht an Position 2. *Uns* steht nach dem Verb und dem Subjekt."
   - id: match-1
     type: matching
@@ -307,8 +306,8 @@ questions:
       - [ihr, euch]
       - [Anna und Tom, sich]
     explanation:
-      en: "“Each other” follows the subject: *wir … uns*, *ihr … euch*, *sie … sich*."
-      fa: "ضمیرِ «همدیگر» با فاعل جور می‌شود: *wir … uns*، *ihr … euch*، *sie … sich*."
+      en: "“Each other” goes with the [[subjekt]]: *wir … uns*, *ihr … euch*, *sie … sich*."
+      fa: "«همدیگر» با [[subjekt]] جور می‌شود: *wir … uns*، *ihr … euch* و *sie … sich*."
       de: "„Einander“ passt zum Subjekt: *wir … uns*, *ihr … euch*, *sie … sich*."
 
 review:

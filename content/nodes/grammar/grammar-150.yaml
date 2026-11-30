@@ -14,27 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Zuerst* (first), *dann* (then), *danach* (after that) and *später*
-      (later) put actions in order. They are adverbs, not conjunctions like
-      *und* or *aber*: at the start of a clause they take position 1 for
-      themselves. So the verb comes next and the subject after it: *Zuerst
-      frühstücke ich, dann gehe ich zur Arbeit.* After *und* (position 0) the
-      adverb is position 1: *und danach gehen wir ins Kino*. These words can
-      also stand after the verb: *Ich komme später.* *Da* can point back to a
-      time just named, as "then" does: *Am Freitag kann ich nicht, da habe ich
-      Dienst.*
+    rule: |
+      English puts actions in order with "first", "then" and "later": "First I have breakfast, then I go to work." German does the same with *zuerst*, *dann*, *danach* (after that) and *später*: *Zuerst frühstücke ich, dann gehe ich zur Arbeit.* The difference is that after these words the verb comes before the subject.
+    points:
+      - |
+        Each of these words is an [[adverb]], not a [[konjunktion]] like *und*. At the start of a clause it takes position 1 itself, so the verb follows in [[position-2]] and the [[subjekt]] after the verb. This is called [[inversion]].
+      - |
+        After *und* the adverb is position 1 of the second clause, because *und* does not take a place: *Wir essen zusammen und danach gehen wir ins Kino.*
+      - |
+        These words can also stand after the verb, like any word for a time: *Ich komme später.*
+      - |
+        *Da* can point back to a time just named, like "then": *Am Freitag kann ich nicht, da habe ich Dienst.* It takes position 1 too, so the verb comes right after it.
   fa:
-    rule: >
-      *zuerst* (اول)، *dann* (بعد)، *danach* (پس از آن) و *später* (بعداً)
-      ترتیب کارها را نشان می‌دهند. این واژه‌ها قیدند، نه حرف ربط مانند *und*
-      یا *aber*: وقتی در آغاز جمله بیایند، خودشان جایگاه اول را می‌گیرند. پس
-      فعل پس از آن‌ها می‌آید و فاعل پس از فعل: *Zuerst frühstücke ich, dann
-      gehe ich zur Arbeit.* پس از *und* (جایگاه صفر) قید جایگاه اول است: *und
-      danach gehen wir ins Kino*. این واژه‌ها می‌توانند پس از فعل هم بیایند:
-      *Ich komme später.* *da* می‌تواند به زمانی که همین حالا گفته شد اشاره
-      کند، به معنای «آن وقت»: *Am Freitag kann ich nicht, da habe ich
-      Dienst.*
+    rule: |
+      در فارسی ترتیب کارها را با «اول»، «بعد» و «بعداً» می‌گوییم: «اول صبحانه می‌خورم، بعد سر کار می‌روم». در زبان آلمانی *zuerst* (اول)، *dann* (بعد)، *danach* (بعد از آن) و *später* (بعداً) همین کار را می‌کنند: *Zuerst frühstücke ich, dann gehe ich zur Arbeit.* فرقش این است که در زبان آلمانی، بعد از این کلمه‌ها فعل قبل از فاعل می‌آید.
+    points:
+      - |
+        هر کدام از این کلمه‌ها یک [[adverb]] است، نه یک [[konjunktion]] مثل *und*. وقتی اول جمله بیاید، خودش جای اول را می‌گیرد. پس فعل در [[position-2]] می‌آید و [[subjekt]] بعد از فعل؛ به این [[inversion]] می‌گویند.
+      - |
+        بعد از *und*، این کلمه‌ها اول جملهٔ دوم‌اند، چون *und* جای اول را نمی‌گیرد: *Wir essen zusammen und danach gehen wir ins Kino.* (با هم غذا می‌خوریم و بعد از آن به سینما می‌رویم).
+      - |
+        این کلمه‌ها می‌توانند بعد از فعل هم بیایند، مثل هر کلمهٔ دیگری که زمان را می‌گوید: *Ich komme später.* (بعداً می‌آیم).
+      - |
+        *da* می‌تواند به زمانی برگردد که همین الان گفته شد، مثل «آن روز» در فارسی: *Am Freitag kann ich nicht, da habe ich Dienst.* (جمعه نمی‌توانم، آن روز سر کارم). این‌جا *da* هم جای اول را می‌گیرد، پس فعل بلافاصله بعد از آن می‌آید.
   de:
     rule: >
       *Zuerst*, *dann*, *danach* und *später* sagen, in welcher Reihenfolge
@@ -46,10 +48,76 @@ explanations:
       später.* *Da* kann eine Zeit meinen, die man gerade genannt hat: *Am
       Freitag kann ich nicht, da habe ich Dienst.*
 
+patterns:
+  - slots:
+      - de: Zuerst
+        role: other
+      - de: frühstücke
+        role: verb
+      - de: ich
+        role: subject
+      - de: in Ruhe
+        role: other
+  - slots:
+      - de: Ich
+        role: subject
+      - de: komme
+        role: verb
+      - de: später
+        role: other
+
+# Two sentences, each split in two lines: *da* (shaded) starts the second line,
+# and an arrow takes it back to the time it stands for (shaded). German only,
+# so no labels.
+diagrams:
+  - caption:
+      en: >
+        *Am Freitag kann ich nicht, da habe ich Dienst.* and *Am Montag habe ich
+        Zeit, da können wir zusammen kochen.* The arrow shows what *da* stands
+        for: first *am Freitag*, then *am Montag*. Both are shaded.
+      fa: >
+        *Am Freitag kann ich nicht, da habe ich Dienst.* و *Am Montag habe ich
+        Zeit, da können wir zusammen kochen.* فلش نشان می‌دهد که *da* به کدام
+        زمان برمی‌گردد: بار اول به *am Freitag* (جمعه) و بار دوم به *am Montag*
+        (دوشنبه). هر دو رنگی‌اند.
+      de: >
+        *Am Freitag kann ich nicht, da habe ich Dienst.* und *Am Montag habe ich
+        Zeit, da können wir zusammen kochen.* Der Pfeil zeigt: *da* heißt zuerst
+        *am Freitag*, dann *am Montag*. Beide sind farbig.
+    svg: |
+      <svg viewBox="0 0 320 300">
+        <!-- Am Freitag kann ich nicht, -->
+        <rect class="shade" x="2" y="8" width="108" height="36"/>
+        <rect class="surface" x="114" y="8" width="150" height="36"/>
+        <text class="label" x="56" y="32" text-anchor="middle">Am Freitag</text>
+        <text class="label" x="189" y="32" text-anchor="middle">kann ich nicht,</text>
+        <!-- the arrow: da points back to am Freitag -->
+        <polyline class="line" points="26,98 26,56"/>
+        <polygon class="line" points="20,58 32,58 26,48"/>
+        <!-- da habe ich Dienst. -->
+        <rect class="shade" x="2" y="100" width="48" height="36"/>
+        <rect class="surface" x="54" y="100" width="150" height="36"/>
+        <text class="label" x="26" y="124" text-anchor="middle">da</text>
+        <text class="label" x="129" y="124" text-anchor="middle">habe ich Dienst.</text>
+        <!-- Am Montag habe ich Zeit, -->
+        <rect class="shade" x="2" y="164" width="108" height="36"/>
+        <rect class="surface" x="114" y="164" width="150" height="36"/>
+        <text class="label" x="56" y="188" text-anchor="middle">Am Montag</text>
+        <text class="label" x="189" y="188" text-anchor="middle">habe ich Zeit,</text>
+        <!-- the arrow: da points back to am Montag -->
+        <polyline class="line" points="26,254 26,212"/>
+        <polygon class="line" points="20,214 32,214 26,204"/>
+        <!-- da können wir zusammen kochen. -->
+        <rect class="shade" x="2" y="256" width="48" height="36"/>
+        <rect class="surface" x="54" y="256" width="264" height="36"/>
+        <text class="label" x="26" y="280" text-anchor="middle">da</text>
+        <text class="label" x="186" y="280" text-anchor="middle">können wir zusammen kochen.</text>
+      </svg>
+
 table:
   columns:
-    - { en: Position 1, fa: جایگاه اول, de: Position 1 }
-    - { en: "Position 2: verb", fa: "جایگاه دوم: فعل", de: "Position 2: Verb" }
+    - { en: Position 1, fa: جای اول, de: Position 1 }
+    - { en: "Position 2: verb", fa: "جای دوم: فعل", de: "Position 2: Verb" }
     - { en: Subject, fa: فاعل, de: Subjekt }
     - { en: The rest, fa: بقیهٔ جمله, de: Rest }
   rows:
@@ -89,20 +157,20 @@ mistakes:
   - wrong: Dann ich gehe nach Hause.
     right: Dann gehe ich nach Hause.
     why:
-      en: "*Dann* is position 1, so the verb comes next and the subject after it."
-      fa: "*dann* جایگاه اول است، پس فعل پس از آن می‌آید و فاعل پس از فعل."
+      en: "*Dann* is position 1, so the verb comes next and the subject after it: *Dann gehe ich nach Hause.*"
+      fa: "*dann* جای اول را می‌گیرد، پس فعل بلافاصله بعد از آن می‌آید و فاعل بعد از فعل: *Dann gehe ich nach Hause.*"
       de: "*Dann* ist Position 1. Danach kommt das Verb, dann das Subjekt."
   - wrong: Zuerst ich frühstücke.
     right: Zuerst frühstücke ich.
     why:
-      en: "*Zuerst* is an adverb, not a conjunction: it takes position 1, and the verb follows it."
-      fa: "*zuerst* قید است، نه حرف ربط: جایگاه اول را می‌گیرد و فعل پس از آن می‌آید."
+      en: "*Zuerst* is an [[adverb]], not a [[konjunktion]]. It takes position 1, and the verb follows it: *Zuerst frühstücke ich.*"
+      fa: "*zuerst* یک [[adverb]] است، نه یک [[konjunktion]]. جای اول را می‌گیرد و فعل بعد از آن می‌آید: *Zuerst frühstücke ich.*"
       de: "*Zuerst* ist ein Adverb, keine Konjunktion. Es ist Position 1, danach kommt das Verb."
   - wrong: Wir essen und danach wir gehen ins Kino.
     right: Wir essen und danach gehen wir ins Kino.
     why:
-      en: "*Und* is position 0 and *danach* position 1, so the verb comes next: *danach gehen wir*."
-      fa: "*und* در جایگاه صفر است و *danach* در جایگاه اول، پس فعل پس از آن می‌آید: *danach gehen wir*."
+      en: "*Und* does not take position 1, so *danach* is position 1. The verb comes next: *danach gehen wir*."
+      fa: "*und* جای اول را نمی‌گیرد، پس *danach* اول جملهٔ دوم است. فعل بلافاصله بعد از آن می‌آید: *danach gehen wir*."
       de: "*Und* ist Position 0, *danach* ist Position 1. Dann kommt das Verb: *danach gehen wir*."
 
 questions:
@@ -113,7 +181,7 @@ questions:
     answer: mache ich
     explanation:
       en: "*Zuerst* is position 1, so the verb *mache* comes next and *ich* after it."
-      fa: "*zuerst* جایگاه اول است، پس فعل *mache* پس از آن می‌آید و *ich* پس از فعل."
+      fa: "*zuerst* جای اول را می‌گیرد، پس فعل *mache* بلافاصله بعد از آن می‌آید و *ich* بعد از فعل."
       de: "*Zuerst* ist Position 1. Dann kommt das Verb *mache* und danach *ich*."
   - id: gap-2
     type: gap-fill
@@ -121,8 +189,8 @@ questions:
     options: [gehen wir, wir gehen, geht wir]
     answer: gehen wir
     explanation:
-      en: "*Dann* is position 1 of the second clause: the verb *gehen*, then *wir*."
-      fa: "*dann* جایگاه اول جملهٔ دوم است: نخست فعل *gehen* و سپس *wir*."
+      en: "*Dann* is position 1 of the second clause, so the verb *gehen* comes before *wir*."
+      fa: "*dann* جای اول جملهٔ دوم را می‌گیرد، پس فعل *gehen* قبل از *wir* می‌آید."
       de: "*Dann* ist Position 1 im zweiten Satz: zuerst das Verb *gehen*, dann *wir*."
   - id: gap-3
     type: gap-fill
@@ -130,8 +198,8 @@ questions:
     options: [gehen wir, wir gehen, geht wir]
     answer: gehen wir
     explanation:
-      en: "*Und* is position 0 and *danach* position 1, so the verb comes before *wir*."
-      fa: "*und* در جایگاه صفر است و *danach* در جایگاه اول، پس فعل پیش از *wir* می‌آید."
+      en: "*Und* does not take position 1 and *danach* does, so the verb comes before *wir*."
+      fa: "*und* جای اول را نمی‌گیرد و *danach* اول جملهٔ دوم است. پس فعل قبل از *wir* می‌آید."
       de: "*Und* ist Position 0, *danach* Position 1. Darum steht das Verb vor *wir*."
   - id: gap-4
     type: gap-fill
@@ -139,8 +207,8 @@ questions:
     options: [da, denn, und]
     answer: da
     explanation:
-      en: '*Da* means "then, on Friday" here. It is position 1, so the verb *habe* comes next. After *denn* or *und* the subject would come first.'
-      fa: "*da* در این‌جا یعنی «آن وقت، جمعه». جایگاه اول است، پس فعل *habe* پس از آن می‌آید. پس از *denn* یا *und* باید نخست فاعل بیاید."
+      en: '*Da* means "then, on Friday" here. It takes position 1, so the verb *habe* comes next. After *denn* or *und* the subject would come first.'
+      fa: "*da* این‌جا یعنی «آن روز»، یعنی جمعه. *da* جای اول را می‌گیرد، پس فعل *habe* بلافاصله بعد از آن می‌آید. بعد از *denn* یا *und* اول فاعل می‌آمد."
       de: "*Da* heißt hier: am Freitag. Es ist Position 1, darum kommt das Verb *habe* danach. Nach *denn* oder *und* käme zuerst das Subjekt."
   - id: choice-1
     type: multiple-choice
@@ -148,8 +216,8 @@ questions:
     options: [Dann gehe ich nach Hause., Dann ich gehe nach Hause., Dann ich nach Hause gehe.]
     answer: Dann gehe ich nach Hause.
     explanation:
-      en: "*Dann* in position 1, the verb *gehe* in position 2, then *ich*."
-      fa: "*dann* در جایگاه اول، فعل *gehe* در جایگاه دوم و سپس *ich*."
+      en: "*Dann* in position 1, the verb *gehe* in [[position-2]], then *ich*."
+      fa: "*dann* اول جمله است، فعل *gehe* در [[position-2]] و بعد *ich*."
       de: "*Dann* auf Position 1, das Verb *gehe* auf Position 2, dann *ich*."
   - id: choice-2
     type: multiple-choice
@@ -157,8 +225,8 @@ questions:
     options: [Später ruft Anna mich an., Später Anna ruft mich an., Später ruft an Anna mich.]
     answer: Später ruft Anna mich an.
     explanation:
-      en: "*Später* in position 1, *ruft* in position 2, the subject *Anna* after it, and the prefix *an* at the end."
-      fa: "*später* در جایگاه اول، *ruft* در جایگاه دوم، فاعل *Anna* پس از آن و پیشوند *an* در پایان جمله."
+      en: "*Später* in position 1, *ruft* in [[position-2]], the subject *Anna* after it, and the [[praefix]] *an* at the end."
+      fa: "*später* اول جمله است و *ruft* در [[position-2]]. بعد فاعل، یعنی *Anna*، می‌آید و *an*، که [[praefix]] است، آخر جمله."
       de: "*Später* auf Position 1, *ruft* auf Position 2, dann das Subjekt *Anna*, das Präfix *an* am Ende."
   - id: choice-3
     type: multiple-choice
@@ -166,8 +234,8 @@ questions:
     options: [da besuche ich meine Oma, da ich besuche meine Oma, da meine Oma ich besuche]
     answer: da besuche ich meine Oma
     explanation:
-      en: "*Da* (on Saturday) is position 1: the verb *besuche* comes next, then *ich*."
-      fa: "*da* (آن روز، شنبه) جایگاه اول است: فعل *besuche* پس از آن می‌آید و سپس *ich*."
+      en: "*Da* (on Saturday) takes position 1: the verb *besuche* comes next, then *ich*."
+      fa: "*da* (آن روز، یعنی شنبه) جای اول را می‌گیرد: فعل *besuche* بلافاصله بعد از آن می‌آید و بعد *ich*."
       de: "*Da* (am Samstag) ist Position 1: Dann kommt das Verb *besuche* und danach *ich*."
   - id: choice-4
     type: multiple-choice
@@ -176,7 +244,7 @@ questions:
     answer: Danach
     explanation:
       en: "The eating comes after the cooking: *danach* (after that)."
-      fa: "غذا خوردن پس از آشپزی است: *danach* (پس از آن)."
+      fa: "غذا خوردن بعد از آشپزی است: *danach* (بعد از آن)."
       de: "Das Essen kommt nach dem Kochen: *danach*."
   - id: true-1
     type: true-false
@@ -184,7 +252,7 @@ questions:
     answer: true
     explanation:
       en: "*Zuerst* in position 1, the verb next, then *ich*. The sentence is correct."
-      fa: "*zuerst* در جایگاه اول، فعل پس از آن و سپس *ich*. جمله درست است."
+      fa: "*zuerst* اول جمله است، فعل بعد از آن و بعد *ich*. جمله درست است."
       de: "*Zuerst* auf Position 1, dann das Verb, dann *ich*. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -192,7 +260,7 @@ questions:
     answer: false
     explanation:
       en: "*Danach* is position 1, so the verb comes next: *Danach trinken wir einen Kaffee.*"
-      fa: "*danach* جایگاه اول است، پس فعل پس از آن می‌آید: *Danach trinken wir einen Kaffee.*"
+      fa: "*danach* جای اول را می‌گیرد، پس فعل بلافاصله بعد از آن می‌آید: *Danach trinken wir einen Kaffee.*"
       de: "*Danach* ist Position 1, dann kommt das Verb: *Danach trinken wir einen Kaffee.*"
   - id: true-3
     type: true-false
@@ -200,7 +268,7 @@ questions:
     answer: true
     explanation:
       en: "*Später* can stand after the verb, in the middle of the sentence. The sentence is correct."
-      fa: "*später* می‌تواند پس از فعل، در میانهٔ جمله بیاید. جمله درست است."
+      fa: "*später* می‌تواند بعد از فعل، وسط جمله بیاید. جمله درست است."
       de: "*Später* kann nach dem Verb in der Mitte stehen. Der Satz ist richtig."
   - id: true-4
     type: true-false
@@ -208,39 +276,39 @@ questions:
     answer: false
     explanation:
       en: "*Dann* is position 1, so the verb comes before the subject: *dann komme ich*."
-      fa: "*dann* جایگاه اول است، پس فعل پیش از فاعل می‌آید: *dann komme ich*."
+      fa: "*dann* جای اول را می‌گیرد، پس فعل قبل از فاعل می‌آید: *dann komme ich*."
       de: "*Dann* ist Position 1. Das Verb steht vor dem Subjekt: *dann komme ich*."
   - id: true-5
     type: true-false
     prompt: Am Montag habe ich Zeit, da können wir zusammen kochen.
     answer: true
     explanation:
-      en: "*Da* points back to Monday and is position 1; *können* follows it. The sentence is correct."
-      fa: "*da* به دوشنبه اشاره می‌کند و جایگاه اول است؛ *können* پس از آن می‌آید. جمله درست است."
+      en: "*Da* points back to Monday and takes position 1, so *können* comes right after it. The sentence is correct."
+      fa: "*da* به دوشنبه برمی‌گردد و جای اول را می‌گیرد، پس *können* بلافاصله بعد از آن می‌آید. جمله درست است."
       de: "*Da* meint den Montag und ist Position 1. *Können* kommt danach. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Zuerst ___ (duschen) ich, dann frühstücke ich.
     answers: [dusche]
     explanation:
-      en: "After *zuerst* the verb comes in position 2, with the ending for *ich*: *dusche*."
-      fa: "پس از *zuerst*، فعل با شناسهٔ *ich* در جایگاه دوم می‌آید: *dusche*."
+      en: "After *zuerst* the verb comes in [[position-2]], with the [[endung]] for *ich*: *dusche*."
+      fa: "بعد از *zuerst*، فعل در [[position-2]] می‌آید. با *ich*، [[endung]] فعل *-e* است: *dusche*."
       de: "Nach *zuerst* steht das Verb auf Position 2, mit der Endung für *ich*: *dusche*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Danach ___ (gehen) wir nach Hause.
     answers: [gehen]
     explanation:
-      en: "*Danach* is position 1, the verb comes next, and its subject *wir* takes *-en*."
-      fa: "*danach* جایگاه اول است، فعل پس از آن می‌آید و با فاعل *wir* شناسهٔ *-en* می‌گیرد."
+      en: "*Danach* is position 1, so the verb comes next. With *wir* its [[endung]] is *-en*: *gehen*."
+      fa: "*danach* جای اول را می‌گیرد، پس فعل بعد از آن می‌آید. با *wir*، [[endung]] فعل *-en* است: *gehen*."
       de: "*Danach* ist Position 1, dann kommt das Verb. Bei *wir* ist die Endung *-en*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Später ___ (kommen) mein Bruder.
     answers: [kommt]
     explanation:
-      en: "The subject *mein Bruder* (*er*) comes after the verb, so *-t*: *kommt*."
-      fa: "فاعل *mein Bruder* (*er*) پس از فعل آمده است، پس شناسهٔ *-t*: *kommt*."
+      en: "The subject *mein Bruder* comes after the verb. It is like *er*, so the verb takes *-t*: *kommt*."
+      fa: "فاعل این‌جا *mein Bruder* است و بعد از فعل آمده است. این فاعل مثل *er* است، پس فعل *-t* می‌گیرد: *kommt*."
       de: "Das Subjekt *mein Bruder* (*er*) steht nach dem Verb: *kommt*."
   - id: order-1
     type: word-order
@@ -248,8 +316,8 @@ questions:
       - [später, komme, ich]
       - [ich, komme, später]
     explanation:
-      en: "The verb stays in position 2. If *später* comes first, the subject goes after the verb."
-      fa: "فعل در جایگاه دوم می‌ماند. اگر *später* در آغاز بیاید، فاعل پس از فعل می‌رود."
+      en: "The verb stays in [[position-2]]. If *später* comes first, the subject goes after the verb."
+      fa: "فعل در [[position-2]] می‌ماند. اگر *später* اول جمله بیاید، فاعل بعد از فعل می‌رود."
       de: "Das Verb bleibt auf Position 2. Steht *später* am Anfang, kommt das Subjekt nach dem Verb."
   - id: order-2
     type: word-order
@@ -257,8 +325,8 @@ questions:
       - [zuerst, frühstücke, ich]
       - [ich, frühstücke, zuerst]
     explanation:
-      en: "The verb stays in position 2. If *zuerst* comes first, the subject goes after the verb."
-      fa: "فعل در جایگاه دوم می‌ماند. اگر *zuerst* در آغاز بیاید، فاعل پس از فعل می‌رود."
+      en: "The verb stays in [[position-2]]. If *zuerst* comes first, the subject goes after the verb."
+      fa: "فعل در [[position-2]] می‌ماند. اگر *zuerst* اول جمله بیاید، فاعل بعد از فعل می‌رود."
       de: "Das Verb bleibt auf Position 2. Steht *zuerst* am Anfang, kommt das Subjekt nach dem Verb."
 
 review:

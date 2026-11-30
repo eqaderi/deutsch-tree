@@ -9,32 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-066, grammar-077]
 title:
   en: "*Possessivartikel* in the *Dativ*; *euer*"
-  fa: "حرف تعریف ملکی در حالت *Dativ*؛ *euer*"
+  fa: "*Possessivartikel* (صفت ملکی) در *Dativ*؛ *euer*"
   de: "Possessivartikel im Dativ; *euer*"
 
 explanations:
   en:
-    rule: >
-      In the *Dativ* (after *mit*, *bei*, *zu*, *von*, after verbs such as
-      *helfen* and for the person you give something to) a possessive article
-      has the endings of *ein*: *meinem* for masculine and neuter nouns,
-      *meiner* for feminine nouns, and *meinen* for the plural, with *-n* on
-      the noun as well: *mit meinem Freund*, *mit meiner Schwester*, *mit
-      meinen Kindern*. *Euer* is the possessive for *ihr* (you, more than one
-      person you say *du* to). When it takes an ending, the *e* before the
-      *r* drops: *euer Sohn*, but *eure Tochter*, *euren Sohn*, *eurem Sohn*.
+    rule: |
+      After *mit*, *bei*, *zu* and *von* the noun is in the [[dativ]], and the [[possessivartikel]] before it changes too: *mit meinem Freund* (with my friend). It takes the same endings as *ein* does there: *mit einem Freund*. English "my" never changes.
+    points:
+      - |
+        Before a noun with *der* or *das* it ends in *-em*: *mit meinem Freund*, *mit meinem Kind*. Before a noun with *die* it ends in *-er*: *mit meiner Schwester*.
+      - |
+        In the [[plural]] it ends in *-en*, and the noun adds *-n* too: *mit meinen Kindern*. A plural that already ends in *-n* adds nothing: *bei meinen Eltern*.
+      - |
+        English "your" is three words in German: *dein* for *du*, *euer* for *ihr* (you, several people you say *du* to) and *Ihr* for *Sie*: *Ist das euer Auto?*
+      - |
+        When *euer* takes an ending, the *e* before the *r* drops: *euer Sohn*, but *eure Tochter* and *mit eurem Sohn*.
   fa:
-    rule: >
-      در حالت *Dativ* (حالت مفعول باواسطه)، یعنی پس از حرف‌های اضافه‌ای مانند
-      *mit*، *bei*، *zu* و *von*، پس از فعل‌هایی مانند *helfen* و برای کسی که
-      چیزی به او می‌دهیم، حرف تعریف ملکی همان پایانه‌های *ein* را می‌گیرد:
-      *meinem* برای اسم مذکر و خنثی، *meiner* برای اسم مؤنث و *meinen* برای
-      جمع. در جمع، خود اسم نیز *-n* می‌گیرد: *mit meinem Freund*، *mit meiner
-      Schwester*، *mit meinen Kindern*. *euer* حرف تعریف ملکی دوم‌شخص جمع
-      است، یعنی برای *ihr*، وقتی چند نفر را که با آن‌ها *du* می‌گوییم مخاطب
-      قرار می‌دهیم: *euer Auto* یعنی «ماشینتان». هرگاه *euer* پایانه بگیرد،
-      حرف *e* پیش از *r* می‌افتد: *euer Sohn*، ولی *eure Tochter*، *euren Sohn* و
-      *eurem Sohn*.
+    rule: |
+      در فارسی «دوستم» بعد از «با» یا «به» عوض نمی‌شود: «با دوستم»، «به دوستم». در زبان آلمانی بعد از *mit*، *bei*، *zu* و *von* اسم در [[dativ]] است و [[possessivartikel]] پیش از آن هم عوض می‌شود: *mit meinem Freund* (با دوستم). این کلمه همان آخری را می‌گیرد که *ein* در این‌جا می‌گیرد: *mit einem Freund* (با یک دوست).
+    points:
+      - |
+        پیش از اسمی که با *der* یا *das* می‌آید، آخرش *-em* است: *mit meinem Freund* (با دوستم)، *mit meinem Kind* (با بچه‌ام). پیش از اسمی که با *die* می‌آید، آخرش *-er* است: *mit meiner Schwester* (با خواهرم).
+      - |
+        در [[plural]] آخرش *-en* است و خود اسم هم یک *-n* می‌گیرد: *mit meinen Kindern* (با بچه‌هایم). اگر اسم جمع از قبل به *-n* تمام شود، چیزی اضافه نمی‌شود: *bei meinen Eltern* (پیش پدر و مادرم).
+      - |
+        در فارسی «ـتان» هم برای چند نفر است و هم برای احترام: «ماشینتان». در زبان آلمانی برای *ihr* (شما، چند نفر) کلمهٔ *euer* می‌آید و برای *Sie* (شما، رسمی) کلمهٔ *Ihr*: *Ist das euer Auto?* (این ماشینتان است؟)
+      - |
+        وقتی به آخر *euer* چیزی اضافه می‌شود، حرف *e* قبل از *r* حذف می‌شود: *euer Sohn*، ولی *eure Tochter* و *mit eurem Sohn*.
   de:
     rule: >
       Im Dativ (nach *mit*, *bei*, *zu*, *von*, nach Verben wie *helfen* und
@@ -47,8 +49,8 @@ explanations:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Dativ*", fa: "حالت *Dativ*", de: Dativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Dativ*", fa: "*Dativ*", de: Dativ }
     - { en: "With *mein*", fa: "با *mein*", de: "Mit *mein*" }
     - { en: "With *euer*", fa: "با *euer*", de: "Mit *euer*" }
     - { en: Example, fa: مثال, de: Beispiel }
@@ -94,32 +96,32 @@ mistakes:
   - wrong: Ich fahre mit mein Freund.
     right: Ich fahre mit meinem Freund.
     why:
-      en: "*Mit* takes the *Dativ*, and *Freund* is masculine: *meinem*, like *einem*."
-      fa: "*mit* با حالت *Dativ* می‌آید و *Freund* اسم مذکر است: *meinem*، مانند *einem*."
+      en: "*Mit* takes the [[dativ]], and *Freund* goes with *der*: *meinem*, like *einem*."
+      fa: "بعد از *mit* اسم در [[dativ]] است و *Freund* با *der* می‌آید: *meinem*، مثل *einem*."
       de: "Nach *mit* steht der Dativ, und *Freund* ist maskulin: *meinem*, wie *einem*."
   - wrong: Ich telefoniere mit meinem Schwester.
     right: Ich telefoniere mit meiner Schwester.
     why:
-      en: "*Schwester* is feminine. In the *Dativ* a feminine noun takes *meiner*, like *einer*."
-      fa: "*Schwester* اسم مؤنث است. اسم مؤنث در حالت *Dativ* با *meiner* می‌آید، مانند *einer*."
+      en: "*Schwester* goes with *die*, so in the [[dativ]] it takes *meiner*, like *einer*."
+      fa: "*Schwester* با *die* می‌آید، پس در [[dativ]] شکل درست *meiner* است، مثل *einer*."
       de: "*Schwester* ist feminin. Im Dativ heißt es *meiner*, wie *einer*."
   - wrong: Wir wohnen bei unseren Freunde.
     right: Wir wohnen bei unseren Freunden.
     why:
-      en: "In the *Dativ* plural the noun takes *-n* too: *unseren Freunden*."
-      fa: "در حالت *Dativ* جمع، خود اسم نیز *-n* می‌گیرد: *unseren Freunden*."
+      en: "In the [[dativ]] [[plural]] the noun adds *-n* too: *unseren Freunden*."
+      fa: "در [[plural]] و در [[dativ]]، خود اسم هم *-n* می‌گیرد: *unseren Freunden*."
       de: "Im Dativ Plural bekommt auch das Nomen *-n*: *unseren Freunden*."
   - wrong: Kinder, wo ist euer Lehrerin?
     right: Kinder, wo ist eure Lehrerin?
     why:
-      en: "*Lehrerin* is feminine, so *euer* takes *-e*, and the *e* before the *r* drops: *eure*."
-      fa: "*Lehrerin* اسم مؤنث است، پس *euer* پایانهٔ *-e* می‌گیرد و حرف *e* پیش از *r* می‌افتد: *eure*."
+      en: "*Lehrerin* goes with *die*, so *euer* adds *-e*. Then the *e* before the *r* drops: *eure*."
+      fa: "*Lehrerin* با *die* می‌آید، پس *euer* یک *-e* می‌گیرد. آن‌وقت حرف *e* قبل از *r* حذف می‌شود: *eure*."
       de: "*Lehrerin* ist feminin. Darum bekommt *euer* ein *-e*, und das *e* vor dem *r* fällt weg: *eure*."
   - wrong: Herr Berg, wie geht es eurem Sohn?
     right: Herr Berg, wie geht es Ihrem Sohn?
     why:
-      en: "*Euer* is for *ihr*, several people you say *du* to. To Herr Berg you say *Sie*: *Ihrem Sohn*."
-      fa: "*euer* برای *ihr* است، یعنی چند نفر که با آن‌ها *du* می‌گوییم. با آقای برگ با *Sie* سخن می‌گوییم: *Ihrem Sohn*."
+      en: "*Euer* is for *ihr*, several people you say *du* to. To Herr Berg you say *Sie*, so *Ihr*: *Ihrem Sohn*."
+      fa: "*euer* برای *ihr* است، یعنی چند نفر که به آن‌ها *du* می‌گویید. به آقای برگ *Sie* می‌گویید، پس *Ihr* می‌آید: *Ihrem Sohn*."
       de: "*Euer* gehört zu *ihr*. Zu Herrn Berg sagt man *Sie*: *Ihrem Sohn*."
 
 questions:
@@ -129,8 +131,8 @@ questions:
     options: [meinem, meinen, meiner]
     answer: meinem
     explanation:
-      en: "*Mit* takes the *Dativ*; *Bruder* is masculine: *meinem Bruder*."
-      fa: "*mit* با حالت *Dativ* می‌آید و *Bruder* اسم مذکر است: *meinem Bruder*."
+      en: "*Mit* takes the [[dativ]], and *Bruder* goes with *der*: *meinem Bruder*."
+      fa: "بعد از *mit* اسم در [[dativ]] است و *Bruder* با *der* می‌آید: *meinem Bruder*."
       de: "Nach *mit* steht der Dativ. *Bruder* ist maskulin: *meinem Bruder*."
   - id: gap-2
     type: gap-fill
@@ -138,8 +140,8 @@ questions:
     options: [unserer, unserem, unsere]
     answer: unserer
     explanation:
-      en: "*Bei* takes the *Dativ*; *Oma* is feminine: *unserer Oma*."
-      fa: "*bei* با حالت *Dativ* می‌آید و *Oma* اسم مؤنث است: *unserer Oma*."
+      en: "*Bei* takes the [[dativ]], and *Oma* goes with *die*: *unserer Oma*."
+      fa: "بعد از *bei* اسم در [[dativ]] است و *Oma* با *die* می‌آید: *unserer Oma*."
       de: "Nach *bei* steht der Dativ. *Oma* ist feminin: *unserer Oma*."
   - id: gap-3
     type: gap-fill
@@ -147,8 +149,8 @@ questions:
     options: [ihren, ihrem, ihre]
     answer: ihren
     explanation:
-      en: "*Kindern* is a plural in the *Dativ*: *ihren Kindern*."
-      fa: "*Kindern* جمع و در حالت *Dativ* است: *ihren Kindern*."
+      en: "*Mit* takes the [[dativ]], and *Kindern* is a [[plural]]: *ihren Kindern*."
+      fa: "بعد از *mit* اسم در [[dativ]] است و *Kindern* [[plural]] است: *ihren Kindern*."
       de: "*Kindern* ist Plural im Dativ: *ihren Kindern*."
   - id: gap-4
     type: gap-fill
@@ -156,8 +158,8 @@ questions:
     options: [deinem, deinen, deiner]
     answer: deinem
     explanation:
-      en: "*Helfen* takes the *Dativ*; *Vater* is masculine: *deinem Vater*."
-      fa: "فعل *helfen* با حالت *Dativ* می‌آید و *Vater* اسم مذکر است: *deinem Vater*."
+      en: "*Helfen* takes the person in the [[dativ]], and *Vater* goes with *der*: *deinem Vater*."
+      fa: "*helfen* آدم را در [[dativ]] لازم دارد و *Vater* با *der* می‌آید: *deinem Vater*."
       de: "*Helfen* hat den Dativ. *Vater* ist maskulin: *deinem Vater*."
   - id: gap-5
     type: gap-fill
@@ -165,8 +167,8 @@ questions:
     options: [eure, euer, euren]
     answer: eure
     explanation:
-      en: "*Ihr* → *euer*. *Fahrkarten* is a plural object (*Akkusativ*): *eure*, without the *e* before the *r*."
-      fa: "برای *ihr* حرف تعریف ملکی *euer* است. *Fahrkarten* جمع و مفعول جمله است (حالت *Akkusativ*): *eure*؛ حرف *e* پیش از *r* می‌افتد."
+      en: "For *ihr* the word is *euer*. *Fahrkarten* is a [[plural]] and the [[objekt]], so *euer* adds *-e* and drops the *e* before the *r*: *eure*."
+      fa: "برای *ihr* کلمهٔ *euer* می‌آید. *Fahrkarten* [[plural]] و [[objekt]] جمله است، پس *euer* یک *-e* می‌گیرد و حرف *e* قبل از *r* حذف می‌شود: *eure*."
       de: "Zu *ihr* gehört *euer*. *Fahrkarten* ist Plural und Objekt (Akkusativ): *eure*."
   - id: choice-1
     type: multiple-choice
@@ -174,8 +176,8 @@ questions:
     options: [Ihrem, Ihren, eurem]
     answer: Ihrem
     explanation:
-      en: "You say *Sie* to Herr and Frau Berg, so *Ihr*; *es geht* + *Dativ*, and *Sohn* is masculine: *Ihrem Sohn*."
-      fa: "با آقا و خانم برگ با *Sie* سخن می‌گوییم، پس *Ihr* می‌آید؛ پس از *es geht* حالت *Dativ* می‌آید و *Sohn* اسم مذکر است: *Ihrem Sohn*."
+      en: "You say *Sie* to Herr and Frau Berg, so *Ihr*. After *es geht* the person is in the [[dativ]], and *Sohn* goes with *der*: *Ihrem Sohn*."
+      fa: "به آقا و خانم برگ *Sie* می‌گویید، پس *Ihr* می‌آید. بعد از *es geht* آدم در [[dativ]] است و *Sohn* با *der* می‌آید: *Ihrem Sohn*."
       de: "Zu Herrn und Frau Berg sagt man *Sie*. Darum *Ihr*. Nach *es geht* steht der Dativ, *Sohn* ist maskulin: *Ihrem Sohn*."
   - id: choice-2
     type: multiple-choice
@@ -183,8 +185,8 @@ questions:
     options: [Wir kommen gern zu eurer Party., Wir kommen gern zu eurem Party., Wir kommen gern zu euren Party.]
     answer: Wir kommen gern zu eurer Party.
     explanation:
-      en: "*Zu* takes the *Dativ*; *Party* is feminine and singular: *eurer Party*."
-      fa: "*zu* با حالت *Dativ* می‌آید و *Party* اسم مؤنث و مفرد است: *eurer Party*."
+      en: "*Zu* takes the [[dativ]], and *Party* goes with *die*: *eurer Party*."
+      fa: "بعد از *zu* اسم در [[dativ]] است و *Party* با *die* می‌آید: *eurer Party*."
       de: "Nach *zu* steht der Dativ. *Party* ist feminin und Singular: *eurer Party*."
   - id: choice-3
     type: multiple-choice
@@ -192,88 +194,88 @@ questions:
     options: [euer, eurer, euren]
     answer: euer
     explanation:
-      en: "*Ihr* → *euer*. *Hund* is masculine and the subject (*Nominativ*): *euer*, with no ending."
-      fa: "برای *ihr* حرف تعریف ملکی *euer* است. *Hund* اسم مذکر و فاعل جمله است (حالت *Nominativ*): *euer*، بی‌پایانه."
+      en: "For *ihr* the word is *euer*. After *ist* the noun is in the [[nominativ]], and *Hund* goes with *der*, so nothing is added: *euer Hund*."
+      fa: "برای *ihr* کلمهٔ *euer* می‌آید. بعد از *ist* اسم در [[nominativ]] است و *Hund* با *der* می‌آید، پس چیزی اضافه نمی‌شود: *euer Hund*."
       de: "Zu *ihr* gehört *euer*. *Hund* ist maskulin und das Subjekt (Nominativ): *euer*, ohne Endung."
   - id: true-1
     type: true-false
     prompt: Ich wohne bei meinen Eltern.
     answer: true
     explanation:
-      en: "*Bei* takes the *Dativ*; *Eltern* is a plural: *meinen Eltern*. The sentence is correct."
-      fa: "*bei* با حالت *Dativ* می‌آید و *Eltern* جمع است: *meinen Eltern*. جمله درست است."
+      en: "*Bei* takes the [[dativ]], and *Eltern* is a [[plural]]: *meinen Eltern*. The sentence is correct."
+      fa: "بعد از *bei* اسم در [[dativ]] است و *Eltern* [[plural]] است: *meinen Eltern*. جمله درست است."
       de: "Nach *bei* steht der Dativ. *Eltern* ist Plural: *meinen Eltern*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Der Brief ist von meinem Tante.
     answer: false
     explanation:
-      en: "*Tante* is feminine, so in the *Dativ*: *von meiner Tante*."
-      fa: "*Tante* اسم مؤنث است، پس در حالت *Dativ* می‌شود: *von meiner Tante*."
+      en: "*Von* takes the [[dativ]], and *Tante* goes with *die*: *von meiner Tante*."
+      fa: "بعد از *von* اسم در [[dativ]] است و *Tante* با *die* می‌آید: *von meiner Tante*."
       de: "*Tante* ist feminin. Im Dativ: *von meiner Tante*."
   - id: true-3
     type: true-false
     prompt: Was macht ihr mit eurem Geld?
     answer: true
     explanation:
-      en: "*Mit* takes the *Dativ*; *Geld* is neuter: *eurem Geld*. The sentence is correct."
-      fa: "*mit* با حالت *Dativ* می‌آید و *Geld* اسم خنثی است: *eurem Geld*. جمله درست است."
+      en: "*Mit* takes the [[dativ]], and *Geld* goes with *das*: *eurem Geld*. The sentence is correct."
+      fa: "بعد از *mit* اسم در [[dativ]] است و *Geld* با *das* می‌آید: *eurem Geld*. جمله درست است."
       de: "Nach *mit* steht der Dativ. *Geld* ist neutral: *eurem Geld*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich telefoniere jeden Abend mit ___ (mein) Freundin.
     answers: [meiner]
     explanation:
-      en: "*Mit* takes the *Dativ*; *Freundin* is feminine: *meiner Freundin*."
-      fa: "*mit* با حالت *Dativ* می‌آید و *Freundin* اسم مؤنث است: *meiner Freundin*."
+      en: "*Mit* takes the [[dativ]], and *Freundin* goes with *die*: *meiner Freundin*."
+      fa: "بعد از *mit* اسم در [[dativ]] است و *Freundin* با *die* می‌آید: *meiner Freundin*."
       de: "Nach *mit* steht der Dativ. *Freundin* ist feminin: *meiner Freundin*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Peter fährt mit ___ (sein) Fahrrad zur Arbeit.
     answers: [seinem]
     explanation:
-      en: "*Mit* takes the *Dativ*; *Fahrrad* is neuter: *seinem Fahrrad*."
-      fa: "*mit* با حالت *Dativ* می‌آید و *Fahrrad* اسم خنثی است: *seinem Fahrrad*."
+      en: "*Mit* takes the [[dativ]], and *Fahrrad* goes with *das*: *seinem Fahrrad*."
+      fa: "بعد از *mit* اسم در [[dativ]] است و *Fahrrad* با *das* می‌آید: *seinem Fahrrad*."
       de: "Nach *mit* steht der Dativ. *Fahrrad* ist neutral: *seinem Fahrrad*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Wir danken ___ (unser) Freunden für die Hilfe.
     answers: [unseren, unsren, unsern]
     explanation:
-      en: "*Danken* takes the *Dativ*, and *Freunden* is a plural: *unseren Freunden*."
-      fa: "فعل *danken* با حالت *Dativ* می‌آید و *Freunden* جمع است: *unseren Freunden*."
+      en: "*Danken* takes the person in the [[dativ]], and *Freunden* is a [[plural]]: *unseren Freunden*."
+      fa: "*danken* آدم را در [[dativ]] لازم دارد و *Freunden* [[plural]] است: *unseren Freunden*."
       de: "*Danken* hat den Dativ, und *Freunden* ist Plural: *unseren Freunden*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Kinder, ist das ___ (euer) Ball?
     answers: [euer]
     explanation:
-      en: "*Ball* is masculine and the subject (*Nominativ*): *euer Ball*, with no ending."
-      fa: "*Ball* اسم مذکر و فاعل جمله است (حالت *Nominativ*): *euer Ball*، بی‌پایانه."
+      en: "After *ist* the noun is in the [[nominativ]], and *Ball* goes with *der*, so nothing is added: *euer Ball*."
+      fa: "بعد از *ist* اسم در [[nominativ]] است و *Ball* با *der* می‌آید، پس چیزی اضافه نمی‌شود: *euer Ball*."
       de: "*Ball* ist maskulin und das Subjekt (Nominativ): *euer Ball*, ohne Endung."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Wie heißt die Freundin von ___ (euer) Sohn?
     answers: [eurem, euerem]
     explanation:
-      en: "*Von* takes the *Dativ*; *Sohn* is masculine: *eurem Sohn*."
-      fa: "*von* با حالت *Dativ* می‌آید و *Sohn* اسم مذکر است: *eurem Sohn*."
+      en: "*Von* takes the [[dativ]], and *Sohn* goes with *der*: *eurem Sohn*."
+      fa: "بعد از *von* اسم در [[dativ]] است و *Sohn* با *der* می‌آید: *eurem Sohn*."
       de: "Nach *von* steht der Dativ. *Sohn* ist maskulin: *eurem Sohn*."
   - id: error-1
     type: find-error
     prompt: Am Abend gehe ich zu meine Großmutter.
     answer: meine
     explanation:
-      en: "*Zu* takes the *Dativ*; *Großmutter* is feminine: *zu meiner Großmutter*."
-      fa: "*zu* با حالت *Dativ* می‌آید و *Großmutter* اسم مؤنث است: *zu meiner Großmutter*."
+      en: "*Zu* takes the [[dativ]], and *Großmutter* goes with *die*: *zu meiner Großmutter*."
+      fa: "بعد از *zu* اسم در [[dativ]] است و *Großmutter* با *die* می‌آید: *zu meiner Großmutter*."
       de: "Nach *zu* steht der Dativ. *Großmutter* ist feminin: *zu meiner Großmutter*."
   - id: error-2
     type: find-error
     prompt: Maria geht mit ihrer Hund spazieren.
     answer: ihrer
     explanation:
-      en: "*Mit* takes the *Dativ*, and *Hund* is masculine: *mit ihrem Hund*."
-      fa: "*mit* با حالت *Dativ* می‌آید و *Hund* اسم مذکر است: *mit ihrem Hund*."
+      en: "*Mit* takes the [[dativ]], and *Hund* goes with *der*: *mit ihrem Hund*."
+      fa: "بعد از *mit* اسم در [[dativ]] است و *Hund* با *der* می‌آید: *mit ihrem Hund*."
       de: "Nach *mit* steht der Dativ, und *Hund* ist maskulin: *mit ihrem Hund*."
   - id: order-1
     type: word-order
@@ -281,8 +283,8 @@ questions:
       - [ich, wohne, bei meinen Eltern]
       - [bei meinen Eltern, wohne, ich]
     explanation:
-      en: "The verb comes second. *Bei meinen Eltern* can stand first or last."
-      fa: "فعل در جایگاه دوم می‌آید. *bei meinen Eltern* می‌تواند در آغاز یا پایان جمله باشد."
+      en: "The verb comes in [[position-2]]. *Bei meinen Eltern* can stand first or last."
+      fa: "فعل در [[position-2]] می‌آید. عبارت *bei meinen Eltern* می‌تواند اول یا آخر جمله باشد."
       de: "Das Verb steht an Position 2. *Bei meinen Eltern* kann am Anfang oder am Ende stehen."
   - id: match-1
     type: matching
@@ -291,8 +293,8 @@ questions:
       - [mit ___ Schwester, meiner]
       - [mit ___ Freunden, meinen]
     explanation:
-      en: "*Mit* takes the *Dativ*: *meinem* for masculine, *meiner* for feminine, *meinen* for the plural."
-      fa: "*mit* با حالت *Dativ* می‌آید: *meinem* برای مذکر، *meiner* برای مؤنث و *meinen* برای جمع."
+      en: "*Mit* takes the [[dativ]]. *Bruder* goes with *der*, so *meinem*; *Schwester* goes with *die*, so *meiner*; *Freunden* is a [[plural]], so *meinen*."
+      fa: "بعد از *mit* اسم در [[dativ]] است. *Bruder* با *der* می‌آید، پس *meinem*؛ *Schwester* با *die* می‌آید، پس *meiner*؛ و *Freunden* [[plural]] است، پس *meinen*."
       de: "Nach *mit* steht der Dativ: *meinem* (maskulin), *meiner* (feminin), *meinen* (Plural)."
 
 review:

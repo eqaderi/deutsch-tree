@@ -16,30 +16,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      Days, months, seasons and times of day are *der* nouns, except *die
-      Nacht*. To say when, use *am* (*an dem*) with a day, a date or a time of
-      day: *am Montag*, *am 25. Juli*, *am Abend*, but *in der Nacht*. Use
-      *im* (*in dem*) with a month or a season: *im Juli*, *im Sommer*. The
-      day of a date is an ordinal number, written with a point: *der 3. Mai*
-      is *der dritte Mai*, and after *am* it ends in *-en*: *am dritten Mai*.
-      Up to 19 the number adds *-te* (*zweite*, *vierte*, but *erste*,
-      *dritte*, *siebte*), from 20 on *-ste* (*zwanzigste*). A year stands
-      alone or after *im Jahr*: *1990* is *neunzehnhundertneunzig*, *2025* is
-      *zweitausendfünfundzwanzig*.
+    rule: |
+      English says "on Monday" but "in July", and German also uses two words: *am Montag*, *im Juli*. *Am* goes with a day, a date or a time of day; *im* goes with a month or a season. Unlike English, a time of day takes *am* too: *am Abend* (in the evening).
+    points:
+      - |
+        Days, months, seasons and times of day are all [[maskulin]]: they take *der*. *Am* is short for *an dem*, and *im* for *in dem*. Only *Nacht* takes *die*, so it is *in der Nacht* (at night).
+      - |
+        The day of a date is an [[ordinalzahl]] with a point after it: *der 3. Mai* is *der dritte Mai*, as English says "the third of May". After *am* it ends in *-en*: *am dritten Mai*.
+      - |
+        To build the [[ordinalzahl]], add *-te* to the number up to 19 (*zweite*, *vierte*) and *-ste* from 20 on (*zwanzigste*). Three have their own form: *erste*, *dritte*, *siebte*.
+      - |
+        A year stands alone or after *im Jahr*, never after *in* alone: *1990* or *im Jahr 1990*. Before 2000 it is said in hundreds: *neunzehnhundertneunzig*, "nineteen hundred ninety". From 2000 on it is said like any number: *zweitausendfünfundzwanzig*.
   fa:
-    rule: >
-      روزهای هفته، ماه‌ها، فصل‌ها و بخش‌های روز همه اسم مذکر (*der*) هستند،
-      به جز *die Nacht*. برای گفتن زمان یک کار، با روز، تاریخ و بخش‌های روز
-      *am* (کوتاه‌شدهٔ *an dem*) می‌آید: *am Montag*، *am 25. Juli*، *am
-      Abend*؛ ولی *in der Nacht*. با ماه و فصل *im* (کوتاه‌شدهٔ *in dem*)
-      می‌آید: *im Juli*، *im Sommer*. روز ماه در تاریخ، عدد ترتیبی است و با
-      نقطه نوشته می‌شود: *der 3. Mai* را *der dritte Mai* می‌خوانند و پس از
-      *am* پایانهٔ *-en* می‌گیرد: *am dritten Mai*. تا ۱۹ به عدد *-te* افزوده
-      می‌شود (*zweite*، *vierte*؛ ولی *erste*، *dritte*، *siebte*) و از ۲۰ به
-      بعد *-ste* (*zwanzigste*). سال یا تنها می‌آید یا پس از *im Jahr*:
-      *1990* را *neunzehnhundertneunzig* و *2025* را
-      *zweitausendfünfundzwanzig* می‌خوانند.
+    rule: |
+      در زبان آلمانی برای گفتن زمان یک کار، پیش از روز و ماه یک کلمهٔ کوتاه می‌آید. *am* با روزهای هفته، تاریخ و بخش‌های روز می‌آید و *im* با ماه و فصل: *am Montag*، *am Abend*، *im Juli*، *im Sommer*. در فارسی پیش از روزهای هفته معمولاً چیزی نمی‌آید («دوشنبه می‌آیم»)، ولی در زبان آلمانی *am* لازم است.
+    points:
+      - |
+        روزهای هفته، ماه‌ها، فصل‌ها و بخش‌های روز همه [[maskulin]] هستند و *der* می‌گیرند. *am* کوتاه‌شدهٔ *an dem* است و *im* کوتاه‌شدهٔ *in dem*. فقط *Nacht* (شب) با *die* می‌آید، برای همین می‌گویند *in der Nacht*.
+      - |
+        روز ماه در تاریخ یک [[ordinalzahl]] است و بعد از عدد نقطه می‌آید: *der 3. Mai* را *der dritte Mai* می‌خوانند (سوم مه). بعد از *am* آخرش *-en* می‌گیرد: *am dritten Mai*.
+      - |
+        برای ساختن [[ordinalzahl]]، تا ۱۹ به عدد *-te* اضافه می‌شود: *zweite*، *vierte*. از ۲۰ به بعد *-ste* اضافه می‌شود: *zwanzigste*. سه عدد شکل خودشان را دارند: *erste*، *dritte*، *siebte*.
+      - |
+        پیش از سال *in* نمی‌آید: سال یا تنها می‌آید یا بعد از *im Jahr*، مثل *1990* یا *im Jahr 1990*. سال‌های پیش از ۲۰۰۰ را با «صد» می‌خوانند: *neunzehnhundertneunzig*، یعنی «نوزده صد و نود». از ۲۰۰۰ به بعد سال مثل یک عدد معمولی خوانده می‌شود: *zweitausendfünfundzwanzig*.
   de:
     rule: >
       Tage, Monate, Jahreszeiten und Tageszeiten haben den Artikel *der*, nur
@@ -55,8 +54,8 @@ explanations:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Wann?* (*Dativ*)", fa: "*Wann?* (حالت *Dativ*)", de: "*Wann?* (Dativ)" }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Wann?* (*Dativ*)", fa: "*Wann?* (*Dativ*)", de: "*Wann?* (Dativ)" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Montag, am Montag, Am Montag habe ich frei.]
@@ -110,7 +109,7 @@ mistakes:
     right: Ich habe am Montag frei.
     why:
       en: "A day takes *am*: *am Montag*. *Im* is for months and seasons."
-      fa: "با روزهای هفته *am* می‌آید: *am Montag*. *im* برای ماه‌ها و فصل‌هاست."
+      fa: "با روزهای هفته *am* می‌آید: *am Montag*. *im* برای ماه و فصل است."
       de: "Bei Tagen sagt man *am*: *am Montag*. *Im* ist für Monate und Jahreszeiten."
   - wrong: Wir fahren am Juli nach Spanien.
     right: Wir fahren im Juli nach Spanien.
@@ -121,20 +120,20 @@ mistakes:
   - wrong: Ich arbeite am Nacht.
     right: Ich arbeite in der Nacht.
     why:
-      en: "*Nacht* is a *die* noun and the exception: *am Abend*, but *in der Nacht*."
-      fa: "*Nacht* اسم مؤنث (*die*) و استثناست: *am Abend*، ولی *in der Nacht*."
+      en: "*Nacht* takes *die*, so it is the exception: *am Abend*, but *in der Nacht*."
+      fa: "*Nacht* با *die* می‌آید و استثناست: *am Abend*، ولی *in der Nacht*."
       de: "*Nacht* hat den Artikel *die* und ist die Ausnahme: *am Abend*, aber *in der Nacht*."
   - wrong: Ich bin in 1995 geboren.
     right: Ich bin 1995 geboren.
     why:
       en: 'English says "in 1995". German says the year alone, or *im Jahr 1995*.'
-      fa: "پیش از سال *in* نمی‌آید: سال یا تنها می‌آید یا پس از *im Jahr*: *im Jahr 1995*."
+      fa: "پیش از سال *in* نمی‌آید. سال یا تنها می‌آید یا بعد از *im Jahr*: *1995* یا *im Jahr 1995*."
       de: "Vor einem Jahr steht kein *in*. Man sagt nur *1995* oder *im Jahr 1995*."
   - wrong: Ich habe am drei Mai Geburtstag.
     right: Ich habe am dritten Mai Geburtstag.
     why:
-      en: "The day of a date is an ordinal number, and after *am* it ends in *-en*: *am dritten Mai*."
-      fa: "روز ماه در تاریخ عدد ترتیبی است و پس از *am* پایانهٔ *-en* می‌گیرد: *am dritten Mai*."
+      en: "The day of a date is an [[ordinalzahl]], and after *am* it ends in *-en*: *am dritten Mai*."
+      fa: "روز ماه در تاریخ یک [[ordinalzahl]] است و بعد از *am* آخرش *-en* می‌گیرد: *am dritten Mai*."
       de: "Beim Datum steht eine Ordinalzahl, nach *am* mit *-en*: *am dritten Mai*."
 
 # 20 questions.
@@ -181,8 +180,8 @@ questions:
     options: [dritte, dritten, drei]
     answer: dritte
     explanation:
-      en: "After *der* the ordinal ends in *-e*: *der dritte Mai*. *-en* comes after *am*."
-      fa: "پس از *der* عدد ترتیبی با *-e* می‌آید: *der dritte Mai*. *-en* پس از *am* می‌آید."
+      en: "After *der* the [[ordinalzahl]] ends in *-e*: *der dritte Mai*. *-en* comes after *am*."
+      fa: "بعد از *der*، [[ordinalzahl]] به *-e* تمام می‌شود: *der dritte Mai*. *-en* بعد از *am* می‌آید."
       de: "Nach *der* hat die Ordinalzahl *-e*: *der dritte Mai*. *-en* steht nach *am*."
   - id: choice-2
     type: multiple-choice
@@ -191,7 +190,7 @@ questions:
     answer: ersten
     explanation:
       en: "*1.* is *erste*, and after *am* it ends in *-en*: *am ersten März*."
-      fa: "*1.* می‌شود *erste* و پس از *am* پایانهٔ *-en* می‌گیرد: *am ersten März*."
+      fa: "*1.* می‌شود *erste* و بعد از *am* آخرش *-en* می‌گیرد: *am ersten März*."
       de: "*1.* ist *erste*, nach *am* mit *-en*: *am ersten März*."
   - id: choice-3
     type: multiple-choice
@@ -200,7 +199,7 @@ questions:
     answer: Am 12. Mai
     explanation:
       en: "A date takes *am*: *am 12. Mai*. *Im* is only for the month alone: *im Mai*."
-      fa: "با تاریخ *am* می‌آید: *am 12. Mai*. *im* فقط برای ماه به تنهایی است: *im Mai*."
+      fa: "با تاریخ *am* می‌آید: *am 12. Mai*. *im* فقط برای ماه تنها است: *im Mai*."
       de: "Beim Datum sagt man *am*: *am 12. Mai*. *Im* nur beim Monat allein: *im Mai*."
   - id: typed-gap-1
     type: typed-gap-fill
@@ -208,15 +207,15 @@ questions:
     answers: [siebten, siebenten]
     explanation:
       en: "*7.* is *siebte*, and after *am* it ends in *-en*: *am siebten Juni*."
-      fa: "*7.* می‌شود *siebte* و پس از *am* پایانهٔ *-en* می‌گیرد: *am siebten Juni*."
+      fa: "*7.* می‌شود *siebte* و بعد از *am* آخرش *-en* می‌گیرد: *am siebten Juni*."
       de: "*7.* ist *siebte*, nach *am* mit *-en*: *am siebten Juni*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Heute ist der ___ (20.) Oktober.
     answers: [zwanzigste]
     explanation:
-      en: "From 20 on the ordinal adds *-ste*, and after *der* it ends in *-e*: *der zwanzigste Oktober*."
-      fa: "از ۲۰ به بعد *-ste* به عدد افزوده می‌شود و پس از *der* با *-e* می‌آید: *der zwanzigste Oktober*."
+      en: "From 20 on the [[ordinalzahl]] adds *-ste*, and after *der* it ends in *-e*: *der zwanzigste Oktober*."
+      fa: "از ۲۰ به بعد، *-ste* به عدد اضافه می‌شود و بعد از *der* آخرش *-e* است: *der zwanzigste Oktober*."
       de: "Ab 20 kommt *-ste* dazu, nach *der* mit *-e*: *der zwanzigste Oktober*."
   - id: typed-gap-3
     type: typed-gap-fill
@@ -224,7 +223,7 @@ questions:
     answers: [zweiten]
     explanation:
       en: "*2.* is *zweite*, and after *am* it ends in *-en*: *am zweiten April*."
-      fa: "*2.* می‌شود *zweite* و پس از *am* پایانهٔ *-en* می‌گیرد: *am zweiten April*."
+      fa: "*2.* می‌شود *zweite* و بعد از *am* آخرش *-en* می‌گیرد: *am zweiten April*."
       de: "*2.* ist *zweite*, nach *am* mit *-en*: *am zweiten April*."
   - id: typed-1
     type: typed-answer
@@ -298,8 +297,8 @@ questions:
       - ["7.", siebte]
       - ["20.", zwanzigste]
     explanation:
-      en: "Up to 19 the ordinal adds *-te*, from 20 on *-ste*; *erste*, *dritte* and *siebte* are special."
-      fa: "تا ۱۹ به عدد *-te* افزوده می‌شود و از ۲۰ به بعد *-ste*؛ *erste*، *dritte* و *siebte* استثنا هستند."
+      en: "Up to 19 the [[ordinalzahl]] adds *-te*, from 20 on *-ste*. *Erste*, *dritte* and *siebte* have their own form."
+      fa: "تا ۱۹ به عدد *-te* اضافه می‌شود و از ۲۰ به بعد *-ste*. *erste*، *dritte* و *siebte* شکل خودشان را دارند."
       de: "Bis 19 kommt *-te* dazu, ab 20 *-ste*. *Erste*, *dritte* und *siebte* sind besonders."
   - id: order-1
     type: word-order
@@ -307,8 +306,8 @@ questions:
       - [der Kurs, beginnt, am Montag]
       - [am Montag, beginnt, der Kurs]
     explanation:
-      en: "The verb comes second. The time can stand first or last."
-      fa: "فعل در جایگاه دوم می‌آید. زمان می‌تواند در آغاز یا پایان جمله باشد."
+      en: "The verb stands in [[position-2]]. The time can come first or last."
+      fa: "فعل در [[position-2]] می‌آید. زمان می‌تواند اول یا آخر جمله بیاید."
       de: "Das Verb steht an Position 2. Die Zeit kann am Anfang oder am Ende stehen."
 
 review:

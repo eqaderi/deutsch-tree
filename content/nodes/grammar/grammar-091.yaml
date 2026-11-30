@@ -14,26 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Was für ein …?* asks what kind of thing: *Was für ein Auto hast du? –
-      Einen Kombi.* *Welch-* asks which one out of a known group: *Welches
-      Auto ist deins, das rote oder das blaue?* Here *für* does not decide
-      the case. *Ein* takes the case of the noun in the sentence: *ein* for
-      the subject, *einen* for a masculine object: *Was für ein Film läuft
-      heute?* but *Was für einen Film siehst du?* In the plural, and with
-      nouns such as *Musik* or *Wetter*, there is no *ein*: *Was für Bücher
-      liest du?* The answer usually has *ein* or no article.
+    rule: |
+      English asks "what kind of car" or "which car", and German makes the same difference. With *Was für ein Auto hast du?* you ask what kind of car it is. With *Welches Auto ist deins?* you ask for one car out of a group you know.
+    points:
+      - |
+        Here *für* does not mean "for" and does not change the noun. The form of *ein* depends on the noun's job in the sentence, just as without *was für*.
+      - |
+        If the noun is the [[subjekt]], it is in the [[nominativ]]: *Was für ein Film läuft heute?* If it is the [[objekt]], it is in the [[akkusativ]], so before a noun with *der*, *ein* becomes *einen*: *Was für einen Film siehst du?*
+      - |
+        In the [[plural]], and with nouns you cannot count such as *Musik* and *Wetter*, there is no *ein*: *Was für Bücher liest du?*
+      - |
+        The answer usually has *ein* or no [[artikel]], and it describes the thing: *Einen Kombi.* *Ein altes Haus mit Garten.*
   fa:
-    rule: >
-      با *Was für ein …?* نوع چیزی را می‌پرسیم: *Was für ein Auto hast du? –
-      Einen Kombi.* (چه جور ماشینی داری؟ – یک استیشن.) ولی با *welch-* یکی
-      را از میان چند چیز معلوم می‌پرسیم: *Welches Auto ist deins, das rote
-      oder das blaue?* در این پرسش، *für* حالت اسم را تعیین نمی‌کند و *ein*
-      همان حالتی را می‌گیرد که اسم در جمله دارد: برای فاعل *ein* و برای
-      مفعول مذکر *einen*. پس می‌گوییم *Was für ein Film läuft heute?* ولی
-      *Was für einen Film siehst du?* در جمع و با اسم‌هایی مانند *Musik* و
-      *Wetter*، *ein* نمی‌آید: *Was für Bücher liest du?* در پاسخ معمولاً
-      *ein* می‌آید یا اسمی بی‌حرف تعریف.
+    rule: |
+      در فارسی «چه جور ماشینی؟» با «کدام ماشین؟» فرق دارد. در زبان آلمانی هم همین‌طور است: با *Was für ein Auto hast du?* (چه جور ماشینی داری؟) نوع ماشین را می‌پرسید. با *Welches Auto ist deins?* (کدام ماشین مال توست؟) یکی را از میان چند ماشین معلوم می‌پرسید.
+    points:
+      - |
+        این‌جا *für* به معنای «برای» نیست و شکل اسم را عوض نمی‌کند. شکل *ein* به کاری بستگی دارد که اسم در جمله دارد، درست مثل وقتی که *was für* نباشد.
+      - |
+        اگر اسم [[subjekt]] جمله باشد، در [[nominativ]] است: *Was für ein Film läuft heute?* (امروز چه جور فیلمی نشان می‌دهند؟) اگر [[objekt]] باشد، در [[akkusativ]] است و پیش از اسمی که با *der* می‌آید، *ein* می‌شود *einen*: *Was für einen Film siehst du?* (چه جور فیلمی می‌بینی؟)
+      - |
+        در [[plural]]، و با اسم‌هایی که شمرده نمی‌شوند مثل *Musik* و *Wetter*، کلمهٔ *ein* نمی‌آید: *Was für Bücher liest du?* (چه جور کتاب‌هایی می‌خوانی؟)
+      - |
+        جواب معمولاً با *ein* یا بدون [[artikel]] می‌آید و آن چیز را توصیف می‌کند: *Einen Kombi.* (یک استیشن) یا *Ein altes Haus mit Garten.* (یک خانهٔ قدیمی با باغ)
   de:
     rule: >
       Mit *Was für ein …?* fragt man nach der Art: *Was für ein Auto hast du?
@@ -44,16 +47,27 @@ explanations:
       ein Film läuft heute?*, aber *Was für einen Film siehst du?* Im Plural
       und bei Nomen wie *Musik* oder *Wetter* steht kein *ein*: *Was für
       Bücher liest du?*
+patterns:
+  - slots:
+      - de: Was für einen Film
+        role: object
+      - de: siehst
+        role: verb
+      - de: du
+        role: subject
+  - slots:
+      - de: Was für ein Film
+        role: subject
+      - de: läuft
+        role: verb
+      - de: heute
+        role: other
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
     - { en: "With *was für ein*", fa: "با *was für ein*", de: "Mit *was für ein*" }
-    - {
-        en: "*Akkusativ* with *was für ein*",
-        fa: "حالت *Akkusativ* با *was für ein*",
-        de: "Akkusativ mit *was für ein*",
-      }
+    - { en: "*Akkusativ* with *was für ein*", fa: "*Akkusativ* با *was für ein*", de: "Akkusativ mit *was für ein*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Film, was für ein Film, was für einen Film, Was für einen Film siehst du?]
@@ -94,26 +108,26 @@ mistakes:
   - wrong: Was für einen Film läuft heute im Kino?
     right: Was für ein Film läuft heute im Kino?
     why:
-      en: "The film is the subject of *läuft*, so the *Nominativ*: *ein Film*. *Für* does not make it *Akkusativ* here."
-      fa: "فیلم فاعل فعل *läuft* است، پس در حالت *Nominativ* می‌آید: *ein Film*. این‌جا *für* حالت *Akkusativ* نمی‌سازد."
+      en: "The film is the [[subjekt]] of *läuft*, so it is in the [[nominativ]]: *ein Film*. *Für* does not change that."
+      fa: "فیلم [[subjekt]] فعل *läuft* است، پس در [[nominativ]] است: *ein Film*. کلمهٔ *für* این را عوض نمی‌کند."
       de: "Der Film ist das Subjekt von *läuft*. Darum Nominativ: *ein Film*. *Für* macht hier keinen Akkusativ."
   - wrong: Was für ein Kuchen möchtest du?
     right: Was für einen Kuchen möchtest du?
     why:
-      en: "The cake is the object of *möchten* and masculine, so the *Akkusativ*: *einen Kuchen*."
-      fa: "کیک مفعول *möchten* و اسم مذکر است، پس در حالت *Akkusativ* می‌آید: *einen Kuchen*."
+      en: "The cake is the [[objekt]] of *möchten*, and *Kuchen* goes with *der*. So it is in the [[akkusativ]]: *einen Kuchen*."
+      fa: "کیک [[objekt]] فعل *möchten* است و *Kuchen* با *der* می‌آید. پس در [[akkusativ]] است: *einen Kuchen*."
       de: "Der Kuchen ist das Objekt von *möchten* und maskulin. Darum Akkusativ: *einen Kuchen*."
   - wrong: Was für eine Schuhe suchen Sie?
     right: Was für Schuhe suchen Sie?
     why:
-      en: "*Schuhe* is a plural, and *ein* has no plural: *Was für Schuhe …?*"
-      fa: "*Schuhe* جمع است و *ein* شکل جمع ندارد: *Was für Schuhe …?*"
+      en: "*Schuhe* is a [[plural]], and *ein* has no plural form: *Was für Schuhe …?*"
+      fa: "*Schuhe* [[plural]] است و *ein* شکل جمع ندارد: *Was für Schuhe …?*"
       de: "*Schuhe* ist Plural, und *ein* hat keinen Plural: *Was für Schuhe …?*"
   - wrong: Was für ein Pullover ist deiner, der blaue oder der grüne?
     right: Welcher Pullover ist deiner, der blaue oder der grüne?
     why:
-      en: "Here you choose one of two pullovers you can see, so *welch-*. *Was für ein* asks for a kind."
-      fa: "این‌جا یکی از دو پلیوری را می‌پرسیم که پیش چشم‌اند، پس *welch-* می‌آید. *was für ein* نوع چیزی را می‌پرسد."
+      en: "Here you choose one of two pullovers you can see, so it is *welch-*. *Was für ein* asks what kind."
+      fa: "این‌جا یکی از دو پلیوری را می‌پرسید که جلوی چشمتان است، پس *welch-* می‌آید. با *was für ein* نوع چیزی را می‌پرسید."
       de: "Hier wählt man aus zwei Pullovern, die man sieht. Darum *welch-*. *Was für ein* fragt nach der Art."
 
 questions:
@@ -123,8 +137,8 @@ questions:
     options: [ein, einen, eine]
     answer: ein
     explanation:
-      en: "*Auto* is neuter; in the *Akkusativ* neuter *ein* stays *ein*."
-      fa: "*Auto* اسم خنثی است و *ein* خنثی در حالت *Akkusativ* تغییر نمی‌کند."
+      en: "*Auto* goes with *das*, and before such a noun *ein* does not change in the [[akkusativ]]: *ein Auto*."
+      fa: "*Auto* با *das* می‌آید و پیش از چنین اسمی *ein* در [[akkusativ]] عوض نمی‌شود: *ein Auto*."
       de: "*Auto* ist neutral. Im Akkusativ bleibt *ein*."
   - id: gap-2
     type: gap-fill
@@ -132,8 +146,8 @@ questions:
     options: [einen, ein, einem]
     answer: einen
     explanation:
-      en: "*Film* is masculine and the object of *sehen*: *einen Film*."
-      fa: "*Film* اسم مذکر و مفعول *sehen* است: *einen Film*."
+      en: "*Film* goes with *der* and is the [[objekt]] of *sehen*, so it is in the [[akkusativ]]: *einen Film*."
+      fa: "*Film* با *der* می‌آید و [[objekt]] فعل *sehen* است، پس در [[akkusativ]] است: *einen Film*."
       de: "*Film* ist maskulin und das Objekt von *sehen*: *einen Film*."
   - id: gap-3
     type: gap-fill
@@ -141,8 +155,8 @@ questions:
     options: [ein, einen, eine]
     answer: ein
     explanation:
-      en: "The film is the subject of *läuft*: *Nominativ*, *ein Film*. *Für* does not change the case."
-      fa: "فیلم فاعل *läuft* است: حالت *Nominativ*، *ein Film*. *für* حالت را تغییر نمی‌دهد."
+      en: "The film is the [[subjekt]] of *läuft*, so it is in the [[nominativ]]: *ein Film*. *Für* does not change the form."
+      fa: "فیلم [[subjekt]] فعل *läuft* است، پس در [[nominativ]] است: *ein Film*. کلمهٔ *für* شکل را عوض نمی‌کند."
       de: "Der Film ist das Subjekt von *läuft*: Nominativ, *ein Film*. *Für* ändert den Kasus nicht."
   - id: gap-4
     type: gap-fill
@@ -150,8 +164,8 @@ questions:
     options: [eine, einen, ein]
     answer: eine
     explanation:
-      en: "*Tasche* is feminine: *eine Tasche*, also in the *Akkusativ*."
-      fa: "*Tasche* اسم مؤنث است: *eine Tasche*، در حالت *Akkusativ* هم."
+      en: "*Tasche* goes with *die*, so it is *eine Tasche*, also in the [[akkusativ]]."
+      fa: "*Tasche* با *die* می‌آید، پس *eine Tasche* درست است، در [[akkusativ]] هم."
       de: "*Tasche* ist feminin: *eine Tasche*, auch im Akkusativ."
   - id: choice-1
     type: multiple-choice
@@ -159,8 +173,8 @@ questions:
     options: [Was für einen, Welchen, Was für ein]
     answer: Was für einen
     explanation:
-      en: "The answer names a kind of pullover, not one from a group, so *was für*; masculine object: *einen*."
-      fa: "پاسخ نوع پلیور را می‌گوید، نه یکی از میان چند پلیور معلوم، پس *was für* می‌آید؛ مفعول مذکر است: *einen*."
+      en: "The answer names a kind of pullover, not one out of a group, so *was für*. *Pullover* goes with *der* and is the [[objekt]], so *einen*."
+      fa: "جواب نوع پلیور را می‌گوید، نه یکی از میان چند پلیور، پس *was für* می‌آید. *Pullover* با *der* می‌آید و [[objekt]] جمله است، پس *einen*."
       de: "Die Antwort nennt eine Art von Pullover, keinen aus einer Gruppe. Darum *was für*. Objekt, maskulin: *einen*."
   - id: choice-2
     type: multiple-choice
@@ -177,8 +191,8 @@ questions:
     options: [Musik, eine Musik, einen Musik]
     answer: Musik
     explanation:
-      en: "*Musik* takes no *ein* here: *Was für Musik …?*"
-      fa: "*Musik* در این پرسش *ein* نمی‌گیرد: *Was für Musik …?*"
+      en: "You cannot count *Musik*, so there is no *ein*: *Was für Musik …?*"
+      fa: "*Musik* شمرده نمی‌شود، پس *ein* نمی‌آید: *Was für Musik …?*"
       de: "Bei *Musik* steht hier kein *ein*: *Was für Musik …?*"
   - id: choice-4
     type: multiple-choice
@@ -186,80 +200,80 @@ questions:
     options: [Ein altes Haus mit Garten., Das Haus links., "Ja, wir haben ein Haus."]
     answer: Ein altes Haus mit Garten.
     explanation:
-      en: "*Was für ein* asks for a kind, so the answer describes the house. *Das Haus links* answers *Welches Haus?*"
-      fa: "*was für ein* نوع چیزی را می‌پرسد، پس پاسخ خانه را توصیف می‌کند. *Das Haus links* پاسخ *Welches Haus?* است."
+      en: "*Was für ein* asks what kind, so the answer describes the house. *Das Haus links* answers *Welches Haus?*"
+      fa: "با *was für ein* نوع چیزی را می‌پرسید، پس جواب خانه را توصیف می‌کند. جملهٔ *Das Haus links* جواب *Welches Haus?* است."
       de: "*Was für ein* fragt nach der Art. Darum beschreibt die Antwort das Haus. *Das Haus links* passt zu *Welches Haus?*"
   - id: true-1
     type: true-false
     prompt: Was für Bücher liest du gern?
     answer: true
     explanation:
-      en: "*Bücher* is a plural, so there is no *ein*. The sentence is correct."
-      fa: "*Bücher* جمع است، پس *ein* نمی‌آید. جمله درست است."
+      en: "*Bücher* is a [[plural]], so there is no *ein*. The sentence is correct."
+      fa: "*Bücher* [[plural]] است، پس *ein* نمی‌آید. جمله درست است."
       de: "*Bücher* ist Plural, darum kein *ein*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Was für einen Mann ist Herr Keller?
     answer: false
     explanation:
-      en: "*Herr Keller* is the subject and *ist* takes no object, so the *Nominativ*: *Was für ein Mann …?*"
-      fa: "*Herr Keller* فاعل است و پس از *ist* مفعول نمی‌آید، پس حالت *Nominativ* درست است: *Was für ein Mann …?*"
+      en: "After *ist* comes no [[objekt]], so the noun is in the [[nominativ]]: *Was für ein Mann …?*"
+      fa: "بعد از *ist* هیچ [[objekt]] نمی‌آید، پس اسم در [[nominativ]] است: *Was für ein Mann …?*"
       de: "Bei *sein* gibt es kein Objekt. Darum Nominativ: *Was für ein Mann …?*"
   - id: true-3
     type: true-false
     prompt: Was für eine Wohnung sucht ihr?
     answer: true
     explanation:
-      en: "*Wohnung* is feminine: *eine Wohnung*. The sentence is correct."
-      fa: "*Wohnung* اسم مؤنث است: *eine Wohnung*. جمله درست است."
+      en: "*Wohnung* goes with *die*: *eine Wohnung*. The sentence is correct."
+      fa: "*Wohnung* با *die* می‌آید: *eine Wohnung*. جمله درست است."
       de: "*Wohnung* ist feminin: *eine Wohnung*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Was für ___ (ein) Baum ist das? – Ein Apfelbaum.
     answers: [ein]
     explanation:
-      en: "*Das ist* takes the *Nominativ*: *ein Baum*."
-      fa: "پس از *das ist* حالت *Nominativ* می‌آید: *ein Baum*."
+      en: "After *das ist* the noun is in the [[nominativ]]: *ein Baum*."
+      fa: "بعد از *das ist* اسم در [[nominativ]] است: *ein Baum*."
       de: "Nach *das ist* steht der Nominativ: *ein Baum*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Was für ___ (ein) Computer brauchst du? – Einen Laptop.
     answers: [einen]
     explanation:
-      en: "*Computer* is masculine and the object of *brauchen*: *einen Computer*."
-      fa: "*Computer* اسم مذکر و مفعول *brauchen* است: *einen Computer*."
+      en: "*Computer* goes with *der* and is the [[objekt]] of *brauchen*, so it is in the [[akkusativ]]: *einen Computer*."
+      fa: "*Computer* با *der* می‌آید و [[objekt]] فعل *brauchen* است، پس در [[akkusativ]] است: *einen Computer*."
       de: "*Computer* ist maskulin und das Objekt von *brauchen*: *einen Computer*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: In was für ___ (ein) Hotel habt ihr gewohnt?
     answers: [einem]
     explanation:
-      en: "Here *in* says where, so the *Dativ*; *Hotel* is neuter: *einem Hotel*."
-      fa: "این‌جا *in* جا را نشان می‌دهد، پس حالت *Dativ* می‌آید؛ *Hotel* اسم خنثی است: *einem Hotel*."
+      en: "Here *in* says where, so the noun is in the [[dativ]]. *Hotel* goes with *das*: *einem Hotel*."
+      fa: "این‌جا *in* می‌گوید کجا، پس اسم در [[dativ]] است. *Hotel* با *das* می‌آید: *einem Hotel*."
       de: "Hier sagt *in*, wo. Darum Dativ. *Hotel* ist neutral: *einem Hotel*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Was für ___ (ein) Jacke trägst du im Winter? – Eine dicke.
     answers: [eine]
     explanation:
-      en: "*Jacke* is feminine: *eine Jacke*, also in the *Akkusativ*."
-      fa: "*Jacke* اسم مؤنث است: *eine Jacke*، در حالت *Akkusativ* هم."
+      en: "*Jacke* goes with *die*, so it is *eine Jacke*, also in the [[akkusativ]]."
+      fa: "*Jacke* با *die* می‌آید، پس *eine Jacke* درست است، در [[akkusativ]] هم."
       de: "*Jacke* ist feminin: *eine Jacke*, auch im Akkusativ."
   - id: error-1
     type: find-error
     prompt: Was für eine Schuhe kaufst du?
     answer: eine
     explanation:
-      en: "*Schuhe* is a plural, and *ein* has no plural: *Was für Schuhe …?*"
-      fa: "*Schuhe* جمع است و *ein* شکل جمع ندارد: *Was für Schuhe …?*"
+      en: "*Schuhe* is a [[plural]], and *ein* has no plural form: *Was für Schuhe …?*"
+      fa: "*Schuhe* [[plural]] است و *ein* شکل جمع ندارد: *Was für Schuhe …?*"
       de: "*Schuhe* ist Plural, und *ein* hat keinen Plural: *Was für Schuhe …?*"
   - id: error-2
     type: find-error
     prompt: Was für einen Kuchen ist das?
     answer: einen
     explanation:
-      en: "After *das ist* comes the *Nominativ*: *Was für ein Kuchen ist das?*"
-      fa: "پس از *das ist* حالت *Nominativ* می‌آید: *Was für ein Kuchen ist das?*"
+      en: "After *das ist* the noun is in the [[nominativ]]: *Was für ein Kuchen ist das?*"
+      fa: "بعد از *das ist* اسم در [[nominativ]] است: *Was für ein Kuchen ist das?*"
       de: "Nach *das ist* steht der Nominativ: *Was für ein Kuchen ist das?*"
   - id: match-1
     type: matching
@@ -268,8 +282,8 @@ questions:
       - [Was für ___ Jacke kaufst du?, eine]
       - [Was für ___ Buch liest du?, ein]
     explanation:
-      en: "Each noun is an object (*Akkusativ*): masculine *einen*, feminine *eine*, neuter *ein*."
-      fa: "در هر سه جمله اسم مفعول است (حالت *Akkusativ*): مذکر *einen*، مؤنث *eine* و خنثی *ein*."
+      en: "Each noun is the [[objekt]], so it is in the [[akkusativ]]. *Film* goes with *der*, so *einen*; *Jacke* with *die*, so *eine*; *Buch* with *das*, so *ein*."
+      fa: "هر سه اسم [[objekt]] جمله‌اند، پس در [[akkusativ]] هستند. *Film* با *der* می‌آید، پس *einen*؛ *Jacke* با *die*، پس *eine*؛ و *Buch* با *das*، پس *ein*."
       de: "Jedes Nomen ist Objekt (Akkusativ): maskulin *einen*, feminin *eine*, neutral *ein*."
 
 review:

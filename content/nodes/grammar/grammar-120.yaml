@@ -9,34 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-063, grammar-119]
 title:
   en: "Temporal: *vor*, *nach*, *in*, *für*, *seit*, *bis*"
-  fa: "حرف‌های اضافهٔ زمان: *vor*، *nach*، *in*، *für*، *seit*، *bis*"
+  fa: "*Präposition* (حرف اضافه) برای زمان: *vor*، *nach*، *seit* …"
   de: "Zeit: *vor*, *nach*, *in*, *für*, *seit*, *bis*"
 
 explanations:
   en:
-    rule: >
-      *Vor* (before) and *nach* (after) place one thing before or after
-      another: *vor dem Konzert*, *nach der Arbeit*. With a length of time,
-      *vor* means ago: *vor einer Woche*, and *in* means from now: *in einer
-      Stunde*. *Seit* says that something began in the past and is still
-      going on, so the verb stays in the present: *Ich wohne seit einem Jahr
-      hier*. *Für* gives a planned length of time: *für zwei Wochen*. *Bis*
-      gives the end: *bis Freitag*, *bis 18 Uhr*. *Vor*, *nach*, *in* and
-      *seit* take the *Dativ* (*einer Woche*, *dem Konzert*, plural *drei
-      Tagen* with *-n*); *für* takes the *Akkusativ* (*eine Woche*).
+    rule: |
+      English says "a week ago" and "in an hour". German *vor* is "ago" and *in* is "in", but both stand before the time: *vor einer Woche*, *in einer Stunde*. These [[praeposition|prepositions]] place a time in relation to now or to another event.
+    points:
+      - |
+        *Vor* (before) and *nach* (after) place one thing before or after an event: *vor dem Konzert*, *nach der Arbeit*.
+      - |
+        *Seit* says that something began in the past and is still going on. English says "I have been learning", but German keeps the verb in the [[praesens]]: *Ich lerne seit drei Monaten Deutsch.*
+      - |
+        *Für* gives a planned length of time: *für zwei Wochen*. *Bis* gives the end: *bis Freitag*, *bis 18 Uhr*.
+      - |
+        *Vor*, *nach*, *in* and *seit* take the [[dativ]]: *vor einer Woche*, *nach dem Konzert*. In the [[plural]] the noun adds *-n*: *vor drei Tagen*. *Für* takes the [[akkusativ]]: *für eine Woche*.
   fa:
-    rule: >
-      *vor* (پیش از) و *nach* (پس از) نشان می‌دهند که کاری پیش یا پس از کاری
-      دیگر است: *vor dem Konzert* و *nach der Arbeit*. با یک مدت زمان، *vor*
-      یعنی «پیش»: *vor einer Woche* (یک هفته پیش) و *in* یعنی «دیگر»: *in
-      einer Stunde* (یک ساعت دیگر). *seit* می‌گوید کاری در گذشته شروع شده و
-      هنوز ادامه دارد؛ به همین دلیل فعل در زمان حال (*Präsens*) می‌ماند: *Ich
-      wohne seit einem Jahr hier* (یک سال است که این‌جا زندگی می‌کنم). *für*
-      مدتی از پیش تعیین‌شده را می‌گوید: *für zwei Wochen*. *bis* پایان را
-      نشان می‌دهد: *bis Freitag* و *bis 18 Uhr*. *vor*، *nach*، *in* و *seit*
-      با حالت *Dativ* (حالت مفعول باواسطه) می‌آیند (*einer Woche*، *dem
-      Konzert* و در جمع *drei Tagen* با *-n*)؛ *für* با حالت *Akkusativ*
-      (حالت مفعولی) می‌آید (*eine Woche*).
+    rule: |
+      در فارسی می‌گوییم «یک هفته پیش» و «یک ساعت دیگر». در زبان آلمانی *vor* همان «پیش» است و *in* همان «دیگر»، ولی این دو قبل از زمان می‌آیند: *vor einer Woche*، *in einer Stunde*. هر [[praeposition]] در این درس زمان را نسبت به حالا یا نسبت به یک اتفاق دیگر می‌گوید.
+    points:
+      - |
+        *vor* (قبل از) و *nach* (بعد از) می‌گویند چیزی قبل یا بعد از یک اتفاق است: *vor dem Konzert* (قبل از کنسرت)، *nach der Arbeit* (بعد از کار).
+      - |
+        *seit* می‌گوید کاری در گذشته شروع شده و هنوز ادامه دارد. فعل در [[praesens]] است، مثل «سه ماه است که آلمانی یاد می‌گیرم» در فارسی: *Ich lerne seit drei Monaten Deutsch.*
+      - |
+        *für* (برای) مدتی را می‌گوید که از قبل معلوم است: *für zwei Wochen* (برای دو هفته). *bis* (تا) آخر را می‌گوید: *bis Freitag* (تا جمعه)، *bis 18 Uhr* (تا ساعت ۱۸).
+      - |
+        بعد از *vor*، *nach*، *in* و *seit* اسم در [[dativ]] می‌آید: *vor einer Woche*، *nach dem Konzert*. در [[plural]] خود اسم هم *-n* می‌گیرد: *vor drei Tagen*. بعد از *für* اسم در [[akkusativ]] می‌آید: *für eine Woche*.
   de:
     rule: >
       *Vor* und *nach* sagen, was vorher und was nachher ist: *vor dem
@@ -51,8 +51,8 @@ explanations:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Dativ*", fa: "حالت *Dativ*", de: Dativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Dativ*", fa: "*Dativ*", de: Dativ }
     - { en: "With *ein*", fa: "با *ein*", de: "Mit *ein*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
@@ -70,10 +70,10 @@ diagrams:
         week back, *in einer Woche* a week ahead. *Seit einer Woche* began a
         week ago and goes on until now. *Bis Freitag* goes from now to an end.
       fa: >
-        زمان به سمت راست پیش می‌رود و *jetzt* یعنی اکنون. *vor einer Woche*
+        زمان به سمت راست پیش می‌رود و *jetzt* یعنی حالا. *vor einer Woche*
         یک هفته به عقب است و *in einer Woche* یک هفته به جلو. *seit einer
-        Woche* یک هفته پیش شروع شده و تا اکنون ادامه دارد. *bis Freitag* از
-        اکنون تا یک پایان می‌رود.
+        Woche* یک هفته پیش شروع شده و تا حالا ادامه دارد. *bis Freitag* از
+        حالا تا یک نقطهٔ آخر می‌رود.
       de: >
         Die Zeit läuft nach rechts, *jetzt* ist in der Mitte. *Vor einer
         Woche* ist eine Woche zurück, *in einer Woche* eine Woche nach vorn.
@@ -140,32 +140,32 @@ mistakes:
   - wrong: Ich lerne Deutsch für drei Monate.
     right: Ich lerne seit drei Monaten Deutsch.
     why:
-      en: 'English says "for three months", but the learning began in the past and goes on: German says *seit*, with the *Dativ* *drei Monaten*.'
-      fa: "یادگیری در گذشته شروع شده و هنوز ادامه دارد، پس آلمانی *seit* می‌گوید و حالت *Dativ* می‌آید: *seit drei Monaten*."
+      en: 'English says "for three months", but the learning began in the past and goes on. German says *seit*, with the [[dativ]]: *seit drei Monaten*.'
+      fa: "یادگیری در گذشته شروع شده و هنوز ادامه دارد، پس *seit* می‌آید. بعد از *seit* اسم در [[dativ]] است: *seit drei Monaten*."
       de: "Das Lernen hat früher begonnen und geht weiter. Darum *seit* mit Dativ: *seit drei Monaten*."
   - wrong: Ich war zwei Wochen vor in Berlin.
     right: Ich war vor zwei Wochen in Berlin.
     why:
-      en: 'English puts "ago" after the time. German *vor* stands before it: *vor zwei Wochen*.'
-      fa: "*vor* همیشه پیش از مدت زمان می‌آید: *vor zwei Wochen*."
+      en: 'English puts "ago" after the time, but German *vor* stands before it: *vor zwei Wochen*.'
+      fa: "*vor* همیشه قبل از زمان می‌آید، برعکس «پیش» در فارسی: *vor zwei Wochen* (دو هفته پیش)."
       de: "*Vor* steht immer vor der Zeit: *vor zwei Wochen*."
   - wrong: Der Bus kommt nach zehn Minuten.
     right: Der Bus kommt in zehn Minuten.
     why:
       en: "Counted from now, German says *in*: *in zehn Minuten*. *Nach* goes with an event: *nach dem Essen*."
-      fa: "وقتی از اکنون حساب می‌کنیم، آلمانی *in* می‌گوید: *in zehn Minuten*. *nach* با یک رویداد می‌آید: *nach dem Essen*."
+      fa: "وقتی از حالا حساب می‌کنید، *in* می‌آید: *in zehn Minuten* (ده دقیقهٔ دیگر). *nach* با یک اتفاق می‌آید: *nach dem Essen* (بعد از غذا)."
       de: "Von jetzt an gerechnet sagt man *in*: *in zehn Minuten*. *Nach* steht bei einem Ereignis: *nach dem Essen*."
   - wrong: Ich wohne seit ein Jahr hier.
     right: Ich wohne seit einem Jahr hier.
     why:
-      en: "*Seit* takes the *Dativ*: *ein Jahr* becomes *einem Jahr*."
-      fa: "*seit* با حالت *Dativ* می‌آید: *ein Jahr* به *einem Jahr* تبدیل می‌شود."
+      en: "*Seit* takes the [[dativ]]: *ein Jahr* becomes *einem Jahr*."
+      fa: "*seit* با [[dativ]] می‌آید: *ein Jahr* می‌شود *einem Jahr*."
       de: "Nach *seit* steht der Dativ: *ein Jahr* wird zu *einem Jahr*."
   - wrong: Nach dem Essen ich trinke Kaffee.
     right: Nach dem Essen trinke ich Kaffee.
     why:
-      en: "When the time comes first, the verb still comes second, and the subject goes after it."
-      fa: "وقتی قید زمان در آغاز جمله می‌آید، فعل باز هم در جایگاه دوم است و فاعل پس از آن می‌آید."
+      en: "When the time comes first, the verb still stands in [[position-2]], and the [[subjekt|subject]] goes after it."
+      fa: "وقتی زمان اول جمله می‌آید، فعل باز هم در [[position-2]] است و [[subjekt]] بعد از آن می‌آید."
       de: "Steht die Zeit am Anfang, steht das Verb trotzdem an Position 2. Das Subjekt kommt danach."
 
 questions:
@@ -176,7 +176,7 @@ questions:
     answer: seit
     explanation:
       en: "The learning began in the past and goes on: *seit drei Monaten*."
-      fa: "یادگیری در گذشته شروع شده و ادامه دارد: *seit drei Monaten*."
+      fa: "یادگیری در گذشته شروع شده و هنوز ادامه دارد: *seit drei Monaten*."
       de: "Das Lernen hat früher begonnen und geht weiter: *seit drei Monaten*."
   - id: gap-2
     type: gap-fill
@@ -185,7 +185,7 @@ questions:
     answer: in
     explanation:
       en: "Five minutes from now: *in fünf Minuten*."
-      fa: "پنج دقیقه از اکنون: *in fünf Minuten*."
+      fa: "پنج دقیقه از حالا: *in fünf Minuten* (پنج دقیقهٔ دیگر)."
       de: "Fünf Minuten von jetzt an: *in fünf Minuten*."
   - id: gap-3
     type: gap-fill
@@ -193,8 +193,8 @@ questions:
     options: [der, dem, die]
     answer: der
     explanation:
-      en: "*Nach* takes the *Dativ*. *Arbeit* is feminine: *die* becomes *der*."
-      fa: "*nach* با حالت *Dativ* می‌آید. *Arbeit* اسم مؤنث است: *die* به *der* تبدیل می‌شود."
+      en: "*Nach* takes the [[dativ]]. *Arbeit* goes with *die*, and *die* becomes *der*."
+      fa: "*nach* با [[dativ]] می‌آید. *Arbeit* با *die* می‌آید و *die* می‌شود *der*."
       de: "Nach *nach* steht der Dativ. *Arbeit* ist feminin: *die* wird zu *der*."
   - id: gap-4
     type: gap-fill
@@ -202,8 +202,8 @@ questions:
     options: [für, seit, vor]
     answer: für
     explanation:
-      en: "A planned length of time takes *für* with the *Akkusativ*: *für eine Woche*."
-      fa: "مدت از پیش تعیین‌شده با *für* و حالت *Akkusativ* می‌آید: *für eine Woche*."
+      en: "A planned length of time takes *für*, with the [[akkusativ]]: *für eine Woche*."
+      fa: "مدتی که از قبل معلوم است با *für* می‌آید و بعد از آن [[akkusativ]]: *für eine Woche*."
       de: "Wie lange es dauern soll, sagt *für* mit Akkusativ: *für eine Woche*."
   - id: gap-5
     type: gap-fill
@@ -211,8 +211,8 @@ questions:
     options: [vor, in, seit]
     answer: vor
     explanation:
-      en: "It is over (*war*): two days ago is *vor zwei Tagen*."
-      fa: "کار تمام شده است (*war*)؛ دو روز پیش می‌شود *vor zwei Tagen*."
+      en: "It is over (*war*), and two days ago is *vor zwei Tagen*."
+      fa: "کار تمام شده است (*war*). دو روز پیش می‌شود *vor zwei Tagen*."
       de: "Es ist vorbei (*war*): *vor zwei Tagen*."
   - id: choice-1
     type: multiple-choice
@@ -221,7 +221,7 @@ questions:
     answer: Seit einem Jahr.
     explanation:
       en: "*Wie lange … schon?* asks about something still going on: *seit einem Jahr*."
-      fa: "*Wie lange … schon?* دربارهٔ کاری می‌پرسد که هنوز ادامه دارد: *seit einem Jahr*."
+      fa: "*Wie lange … schon?* (از کی تا حالا؟) دربارهٔ کاری می‌پرسد که هنوز ادامه دارد: *seit einem Jahr*."
       de: "*Wie lange … schon?* fragt nach etwas, das noch weitergeht: *seit einem Jahr*."
   - id: choice-2
     type: multiple-choice
@@ -229,8 +229,8 @@ questions:
     options: [In zehn Minuten., Seit zehn Minuten., Für zehn Minuten.]
     answer: In zehn Minuten.
     explanation:
-      en: "*Wann?* asks for a point in time; from now, that is *in zehn Minuten*."
-      fa: "*Wann?* زمان را می‌پرسد؛ از اکنون می‌شود *in zehn Minuten*."
+      en: "*Wann?* asks for a point in time. Counted from now, that is *in zehn Minuten*."
+      fa: "*Wann?* (کی؟) زمان را می‌پرسد. از حالا حساب می‌شود، پس *in zehn Minuten* (ده دقیقهٔ دیگر)."
       de: "*Wann?* fragt nach dem Zeitpunkt. Von jetzt an: *in zehn Minuten*."
   - id: choice-3
     type: multiple-choice
@@ -239,95 +239,95 @@ questions:
     answer: bis
     explanation:
       en: "*Bis* gives the end: *bis 17 Uhr*."
-      fa: "*bis* پایان را نشان می‌دهد: *bis 17 Uhr*."
+      fa: "*bis* آخر را می‌گوید: *bis 17 Uhr* (تا ساعت ۱۷)."
       de: "*Bis* sagt das Ende: *bis 17 Uhr*."
   - id: true-1
     type: true-false
     prompt: Ich wohne seit zwei Jahren in München.
     answer: true
     explanation:
-      en: "*Seit* with the *Dativ* plural *zwei Jahren*, and the verb in the present. The sentence is correct."
-      fa: "*seit* با حالت *Dativ* جمع (*zwei Jahren*) و فعل در زمان حال. جمله درست است."
+      en: "*Seit* takes the [[dativ]], so the [[plural]] is *zwei Jahren*, and the verb is in the [[praesens]]. The sentence is correct."
+      fa: "*seit* با [[dativ]] می‌آید، پس [[plural]] می‌شود *zwei Jahren*. فعل هم در [[praesens]] است و جمله درست است."
       de: "*Seit* mit Dativ Plural (*zwei Jahren*), das Verb im Präsens. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Wir wohnen seit ein Jahr hier.
     answer: false
     explanation:
-      en: "*Seit* takes the *Dativ*: *seit einem Jahr*."
-      fa: "*seit* با حالت *Dativ* می‌آید: *seit einem Jahr*."
+      en: "*Seit* takes the [[dativ]]: *seit einem Jahr*."
+      fa: "*seit* با [[dativ]] می‌آید: *seit einem Jahr*."
       de: "Nach *seit* steht der Dativ: *seit einem Jahr*."
   - id: true-3
     type: true-false
     prompt: Nach dem Kurs gehen wir in ein Café.
     answer: true
     explanation:
-      en: "*Nach* with the *Dativ* *dem Kurs*, and the verb second. The sentence is correct."
-      fa: "*nach* با حالت *Dativ* (*dem Kurs*) و فعل در جایگاه دوم. جمله درست است."
+      en: "*Nach* takes the [[dativ]] (*dem Kurs*), and the verb stands in [[position-2]]. The sentence is correct."
+      fa: "*nach* با [[dativ]] آمده است (*dem Kurs*) و فعل در [[position-2]] است. جمله درست است."
       de: "*Nach* mit Dativ (*dem Kurs*), das Verb an Position 2. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Der Zug kommt in eine Stunde.
     answer: false
     explanation:
-      en: "*In* with a length of time takes the *Dativ*: *in einer Stunde*."
-      fa: "*in* با مدت زمان، حالت *Dativ* می‌گیرد: *in einer Stunde*."
+      en: "*In* with a length of time takes the [[dativ]]: *in einer Stunde*."
+      fa: "*in* با یک مدت زمان، [[dativ]] می‌گیرد: *in einer Stunde*."
       de: "*In* mit einer Zeitdauer hat den Dativ: *in einer Stunde*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Der Kurs beginnt in ___ (eine) Woche.
     answers: [einer]
     explanation:
-      en: "*In* with a length of time takes the *Dativ*: *eine* becomes *einer*."
-      fa: "*in* با مدت زمان، حالت *Dativ* می‌گیرد: *eine* به *einer* تبدیل می‌شود."
+      en: "*In* with a length of time takes the [[dativ]]: *eine* becomes *einer*."
+      fa: "*in* با یک مدت زمان، [[dativ]] می‌گیرد: *eine* می‌شود *einer*."
       de: "*In* mit einer Zeitdauer hat den Dativ: *eine* wird zu *einer*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Ich wohne seit ___ (ein) Monat hier.
     answers: [einem]
     explanation:
-      en: "*Seit* takes the *Dativ*. *Monat* is masculine: *ein* becomes *einem*."
-      fa: "*seit* با حالت *Dativ* می‌آید. *Monat* اسم مذکر است: *ein* به *einem* تبدیل می‌شود."
+      en: "*Seit* takes the [[dativ]]. *Monat* goes with *der*, so *ein* becomes *einem*."
+      fa: "*seit* با [[dativ]] می‌آید. *Monat* با *der* می‌آید، پس *ein* می‌شود *einem*."
       de: "Nach *seit* steht der Dativ. *Monat* ist maskulin: *ein* wird zu *einem*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Wir fahren für ___ (eine) Woche nach Italien.
     answers: [eine]
     explanation:
-      en: "*Für* takes the *Akkusativ*, and feminine *eine* stays *eine*."
-      fa: "*für* با حالت *Akkusativ* می‌آید و *eine* مؤنث تغییر نمی‌کند."
+      en: "*Für* takes the [[akkusativ]]. *Woche* goes with *die*, so *eine* stays *eine*."
+      fa: "*für* با [[akkusativ]] می‌آید. *Woche* با *die* می‌آید، پس *eine* عوض نمی‌شود."
       de: "Nach *für* steht der Akkusativ. Feminin bleibt *eine*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Ich war vor zwei ___ (Woche) in Paris.
     answers: [Wochen]
     explanation:
-      en: "Two weeks is plural: *Wochen*. After *vor* it is in the *Dativ*, which for *Wochen* looks the same."
-      fa: "دو هفته جمع است: *Wochen*. پس از *vor* حالت *Dativ* می‌آید که برای *Wochen* همان شکل را دارد."
+      en: "Two weeks is [[plural]]: *Wochen*. After *vor* it is in the [[dativ]], which for *Wochen* looks the same."
+      fa: "دو هفته [[plural]] است: *Wochen*. بعد از *vor* اسم در [[dativ]] می‌آید، و *Wochen* در [[dativ]] همین شکل را دارد."
       de: "Zwei Wochen ist Plural: *Wochen*. Nach *vor* steht der Dativ; *Wochen* bleibt gleich."
   - id: typed-1
     type: typed-answer
     prompt: "seit + drei Jahre"
     answers: [seit drei Jahren]
     explanation:
-      en: "*Seit* takes the *Dativ*, and a plural noun gets *-n*: *seit drei Jahren*."
-      fa: "*seit* با حالت *Dativ* می‌آید و اسم جمع *-n* می‌گیرد: *seit drei Jahren*."
+      en: "*Seit* takes the [[dativ]], and a [[plural]] noun adds *-n*: *seit drei Jahren*."
+      fa: "*seit* با [[dativ]] می‌آید و اسم [[plural]] یک *-n* می‌گیرد: *seit drei Jahren*."
       de: "Nach *seit* steht der Dativ, das Nomen im Plural bekommt *-n*: *seit drei Jahren*."
   - id: error-1
     type: find-error
     prompt: Ich lerne seit drei Monate Deutsch.
     answer: Monate
     explanation:
-      en: "*Seit* takes the *Dativ*, so the plural gets *-n*: *seit drei Monaten*."
-      fa: "*seit* با حالت *Dativ* می‌آید، پس اسم جمع *-n* می‌گیرد: *seit drei Monaten*."
+      en: "*Seit* takes the [[dativ]], so the [[plural]] adds *-n*: *seit drei Monaten*."
+      fa: "*seit* با [[dativ]] می‌آید، پس اسم [[plural]] یک *-n* می‌گیرد: *seit drei Monaten*."
       de: "Nach *seit* steht der Dativ, der Plural bekommt *-n*: *seit drei Monaten*."
   - id: error-2
     type: find-error
     prompt: Wir warten seit eine Stunde.
     answer: eine
     explanation:
-      en: "*Seit* takes the *Dativ*: *eine* becomes *einer*."
-      fa: "*seit* با حالت *Dativ* می‌آید: *eine* به *einer* تبدیل می‌شود."
+      en: "*Seit* takes the [[dativ]]: *eine* becomes *einer*."
+      fa: "*seit* با [[dativ]] می‌آید: *eine* می‌شود *einer*."
       de: "Nach *seit* steht der Dativ: *eine* wird zu *einer*."
   - id: order-1
     type: word-order
@@ -335,8 +335,8 @@ questions:
       - [nach der Arbeit, gehe, ich, einkaufen]
       - [ich, gehe, nach der Arbeit, einkaufen]
     explanation:
-      en: "The verb comes second and *einkaufen* last. The time can stand first or after the verb and the subject."
-      fa: "فعل در جایگاه دوم و *einkaufen* در پایان جمله می‌آید. قید زمان می‌تواند در آغاز یا پس از فعل و فاعل باشد."
+      en: "The verb stands in [[position-2]] and *einkaufen* goes last. The time can come first or after the verb and the [[subjekt|subject]]."
+      fa: "فعل در [[position-2]] می‌آید و *einkaufen* آخر جمله. زمان می‌تواند اول جمله بیاید یا بعد از فعل و [[subjekt]]."
       de: "Das Verb steht an Position 2, *einkaufen* am Ende. Die Zeit steht am Anfang oder nach Verb und Subjekt."
   - id: match-1
     type: matching
@@ -346,7 +346,7 @@ questions:
       - [seit einer Woche, schon eine Woche lang]
     explanation:
       en: "*Vor* looks back, *in* looks ahead, and *seit* runs from the past up to now."
-      fa: "*vor* به گذشته نگاه می‌کند، *in* به آینده، و *seit* از گذشته تا اکنون ادامه دارد."
+      fa: "*vor* به گذشته نگاه می‌کند و *in* به آینده. *seit* از گذشته تا حالا ادامه دارد."
       de: "*Vor* geht zurück, *in* geht nach vorn, *seit* geht von früher bis jetzt."
 
 review:

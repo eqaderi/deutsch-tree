@@ -9,33 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-104]
 title:
   en: "Degree words"
-  fa: "قیدهای شدت (*sehr*، *ziemlich*، *total* …)"
+  fa: "*Gradwort* (قید مقدار): *sehr*، *ziemlich*، *total* …"
   de: "Gradwörter (*sehr*, *ziemlich*, *total* …)"
 
 explanations:
   en:
-    rule: >
-      Degree words say how strong an adjective is: *ein bisschen* (a
-      little), *ziemlich* (quite, fairly), *sehr* (very), *besonders*
-      (especially, particularly), and *total* and *echt* (totally, really).
-      They stand directly before the adjective and never take an ending,
-      also when the adjective does: *ein ziemlich großes Haus*. *Total* and
-      *echt* are spoken words: say them to friends, but write *sehr* or
-      *besonders* in a formal letter. *Nicht besonders* means "not very":
-      *Der Film war nicht besonders gut.* With a verb alone, *sehr* goes
-      after the object, never before it: *Ich mag Pizza sehr.*
+    rule: |
+      English says "a little tired" and "very good", and German does the same: *ein bisschen* (a little) and *sehr* (very) stand right before the [[adjektiv]]: *Ich bin ein bisschen müde.* Each of these words is a [[gradwort]]: it says how strong the [[adjektiv]] is.
+    points:
+      - |
+        The common ones are *ein bisschen* (a little), *ziemlich* (quite, fairly), *sehr* (very), *besonders* (especially), and *total* and *echt* (totally, really). *Total* and *echt* are spoken words: say them to friends, but write *sehr* or *besonders* in a formal letter.
+      - |
+        A [[gradwort]] never takes an ending, even when the [[adjektiv]] after it does: *ein ziemlich großes Haus*.
+      - |
+        *Nicht besonders* means "not very": *Der Film war nicht besonders gut.* *Nicht* comes first.
+      - |
+        With a verb and no [[adjektiv]], *sehr* goes after the [[objekt]], never before it: *Ich mag Pizza sehr.*
   fa:
-    rule: >
-      قیدهای شدت می‌گویند صفت چقدر قوی است: *ein bisschen* (کمی)، *ziemlich*
-      (نسبتاً)، *sehr* (خیلی)، *besonders* (به‌خصوص، به‌ویژه)، و *total* و
-      *echt* (واقعاً، کاملاً). این قیدها درست پیش از صفت می‌آیند و هرگز
-      پایانه نمی‌گیرند، حتی وقتی خود صفت پایانه می‌گیرد: *ein ziemlich
-      großes Haus*. *total* و *echt* گفتاری‌اند: با دوستان آن‌ها را به کار
-      ببرید، ولی در نامهٔ رسمی *sehr* یا *besonders* بنویسید. *nicht
-      besonders* یعنی «چندان … نه»: *Der Film war nicht besonders gut.* (فیلم
-      چندان خوب نبود). وقتی *sehr* فقط با فعل می‌آید، پس از مفعول قرار
-      می‌گیرد، نه پیش از آن: *Ich mag Pizza sehr.* در فارسی می‌گوییم «خیلی
-      پیتزا دوست دارم»، ولی در آلمانی *sehr* پیش از *Pizza* نمی‌آید.
+    rule: |
+      در فارسی می‌گوییم «کمی خسته» و «خیلی خوب». در زبان آلمانی هم کلمه‌هایی مثل *ein bisschen* (کمی) و *sehr* (خیلی) بلافاصله پیش از [[adjektiv]] می‌آیند: *Ich bin ein bisschen müde.* هر کدام از این کلمه‌ها یک [[gradwort]] است و می‌گوید [[adjektiv]] چقدر قوی است.
+    points:
+      - |
+        پرکاربردترین‌ها این‌ها هستند: *ein bisschen* (کمی)، *ziemlich* (نسبتاً)، *sehr* (خیلی)، *besonders* (به‌خصوص)، و *total* و *echt* (واقعاً). *total* و *echt* بیشتر در حرف زدن به کار می‌روند: با دوستان آن‌ها را بگویید، ولی در نامهٔ رسمی *sehr* یا *besonders* بنویسید.
+      - |
+        [[gradwort]] هیچ‌وقت عوض نمی‌شود، حتی وقتی آخر [[adjektiv]] بعد از آن عوض می‌شود: *ein ziemlich großes Haus* (یک خانهٔ نسبتاً بزرگ).
+      - |
+        *nicht besonders* یعنی «نه چندان»: *Der Film war nicht besonders gut.* (فیلم چندان خوب نبود). کلمهٔ *nicht* اول می‌آید.
+      - |
+        در فارسی «خیلی» می‌تواند پیش از مفعول بیاید: «خیلی پیتزا دوست دارم». در زبان آلمانی وقتی *sehr* با فعل می‌آید، نه با [[adjektiv]]، جایش بعد از [[objekt]] است: *Ich mag Pizza sehr.* پس *Ich mag sehr Pizza.* غلط است.
   de:
     rule: >
       Gradwörter sagen, wie stark ein Adjektiv ist: *ein bisschen*,
@@ -47,9 +48,21 @@ explanations:
       besonders gut.* Steht *sehr* nur mit einem Verb, kommt es nach dem
       Objekt: *Ich mag Pizza sehr.*
 
+# sehr with a verb alone: after the object, never before it.
+patterns:
+  - slots:
+      - de: Ich
+        role: subject
+      - de: mag
+        role: verb
+      - de: Pizza
+        role: object
+      - de: sehr
+        role: other
+
 table:
   columns:
-    - { en: Degree word, fa: قید شدت, de: Gradwort }
+    - { en: Degree word, fa: "*Gradwort*", de: Gradwort }
     - { en: Where it is used, fa: کاربرد, de: Wo man es benutzt }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
@@ -94,32 +107,32 @@ mistakes:
   - wrong: Das ist ein ziemlicher großes Haus.
     right: Das ist ein ziemlich großes Haus.
     why:
-      en: "A degree word never takes an ending; only the adjective does: *ziemlich großes*."
-      fa: "قید شدت هرگز پایانه نمی‌گیرد؛ فقط صفت پایانه می‌گیرد: *ziemlich großes*."
+      en: "A [[gradwort]] never takes an ending; only the [[adjektiv]] does: *ein ziemlich großes Haus*."
+      fa: "[[gradwort]] هیچ‌وقت عوض نمی‌شود و فقط آخر [[adjektiv]] عوض می‌شود: *ein ziemlich großes Haus*."
       de: "Ein Gradwort hat nie eine Endung, nur das Adjektiv: *ziemlich großes*."
   - wrong: Ich mag sehr Pizza.
     right: Ich mag Pizza sehr.
     why:
-      en: "With a verb alone, *sehr* goes after the object, not before it."
-      fa: "وقتی *sehr* فقط با فعل می‌آید، پس از مفعول قرار می‌گیرد، نه پیش از آن."
+      en: "With a verb alone, *sehr* goes after the [[objekt]], not before it: *Ich mag Pizza sehr.*"
+      fa: "وقتی *sehr* فقط با فعل می‌آید، بعد از [[objekt]] می‌آید، نه پیش از آن: *Ich mag Pizza sehr.*"
       de: "Steht *sehr* nur mit einem Verb, kommt es nach dem Objekt."
   - wrong: Die Wohnung ist klein ziemlich.
     right: Die Wohnung ist ziemlich klein.
     why:
-      en: "A degree word stands directly before its adjective."
-      fa: "قید شدت درست پیش از صفت خود می‌آید."
+      en: "A [[gradwort]] stands right before its [[adjektiv]]: *ziemlich klein*."
+      fa: "[[gradwort]] بلافاصله پیش از [[adjektiv]] می‌آید: *ziemlich klein*."
       de: "Ein Gradwort steht direkt vor dem Adjektiv."
   - wrong: Der Film war besonders nicht gut.
     right: Der Film war nicht besonders gut.
     why:
       en: '"Not very" is *nicht besonders*: *nicht* comes first.'
-      fa: "«چندان … نه» در آلمانی *nicht besonders* است: *nicht* اول می‌آید."
+      fa: "«نه چندان» در زبان آلمانی *nicht besonders* است: اول *nicht* می‌آید."
       de: "Es heißt *nicht besonders*: *nicht* steht zuerst."
   - wrong: "Sehr geehrte Frau Weber, das Zimmer war total schmutzig."
     right: "Sehr geehrte Frau Weber, das Zimmer war sehr schmutzig."
     why:
       en: "*Total* and *echt* are spoken words. In a formal letter write *sehr*."
-      fa: "*total* و *echt* گفتاری‌اند. در نامهٔ رسمی *sehr* بنویسید."
+      fa: "*total* و *echt* بیشتر در حرف زدن به کار می‌روند. در نامهٔ رسمی *sehr* بنویسید."
       de: "*Total* und *echt* sagt man beim Sprechen. In einem formellen Brief schreibt man *sehr*."
 
 questions:
@@ -129,8 +142,8 @@ questions:
     options: [ziemlich, ziemliches, ziemlicher]
     answer: ziemlich
     explanation:
-      en: "A degree word never takes an ending: *ein ziemlich großes Haus*."
-      fa: "قید شدت هرگز پایانه نمی‌گیرد: *ein ziemlich großes Haus*."
+      en: "A [[gradwort]] never takes an ending: *ein ziemlich großes Haus*."
+      fa: "[[gradwort]] هیچ‌وقت عوض نمی‌شود: *ein ziemlich großes Haus*."
       de: "Ein Gradwort hat nie eine Endung: *ein ziemlich großes Haus*."
   - id: gap-2
     type: gap-fill
@@ -138,8 +151,8 @@ questions:
     options: [besonders, besonderer, besondere]
     answer: besonders
     explanation:
-      en: "*Nicht besonders gut*: not very good. The degree word has no ending."
-      fa: "*nicht besonders gut* یعنی چندان خوب نه. قید شدت پایانه ندارد."
+      en: '*Nicht besonders gut* means "not very good", and the [[gradwort]] takes no ending.'
+      fa: "*nicht besonders gut* یعنی «نه چندان خوب»، و [[gradwort]] عوض نمی‌شود."
       de: "*Nicht besonders gut* heißt: nicht sehr gut. Das Gradwort hat keine Endung."
   - id: gap-3
     type: gap-fill
@@ -147,8 +160,8 @@ questions:
     options: [total, totales, totalen]
     answer: total
     explanation:
-      en: "Only the adjective takes the ending: *ein total schönes Wochenende*."
-      fa: "فقط صفت پایانه می‌گیرد: *ein total schönes Wochenende*."
+      en: "Only the [[adjektiv]] takes an ending: *ein total schönes Wochenende*."
+      fa: "فقط آخر [[adjektiv]] عوض می‌شود: *ein total schönes Wochenende*."
       de: "Nur das Adjektiv hat eine Endung: *ein total schönes Wochenende*."
   - id: choice-1
     type: multiple-choice
@@ -156,8 +169,8 @@ questions:
     options: [echt, sehr, besonders]
     answer: echt
     explanation:
-      en: "*Echt* is a spoken word; *sehr* and *besonders* fit everywhere."
-      fa: "*echt* گفتاری است؛ *sehr* و *besonders* همه‌جا به کار می‌روند."
+      en: "*Echt* is a spoken word. *Sehr* and *besonders* fit everywhere."
+      fa: "*echt* بیشتر در حرف زدن به کار می‌رود، ولی *sehr* و *besonders* همه‌جا درست‌اند."
       de: "*Echt* sagt man beim Sprechen. *Sehr* und *besonders* passen überall."
   - id: choice-2
     type: multiple-choice
@@ -166,7 +179,7 @@ questions:
     answer: Der Film war nicht sehr gut.
     explanation:
       en: '*Nicht besonders* means "not very".'
-      fa: "*nicht besonders* یعنی «چندان … نه»."
+      fa: "*nicht besonders* یعنی «نه چندان»."
       de: "*Nicht besonders* heißt: nicht sehr."
   - id: choice-3
     type: multiple-choice
@@ -174,8 +187,8 @@ questions:
     options: [Ich mag Pizza sehr., Ich mag sehr Pizza., Ich sehr mag Pizza.]
     answer: Ich mag Pizza sehr.
     explanation:
-      en: "With a verb alone, *sehr* goes after the object: *Ich mag Pizza sehr.*"
-      fa: "وقتی *sehr* فقط با فعل می‌آید، پس از مفعول قرار می‌گیرد: *Ich mag Pizza sehr.*"
+      en: "With a verb alone, *sehr* goes after the [[objekt]]: *Ich mag Pizza sehr.*"
+      fa: "وقتی *sehr* فقط با فعل می‌آید، بعد از [[objekt]] می‌آید: *Ich mag Pizza sehr.*"
       de: "Steht *sehr* nur mit einem Verb, kommt es nach dem Objekt: *Ich mag Pizza sehr.*"
   - id: choice-4
     type: multiple-choice
@@ -183,88 +196,88 @@ questions:
     options: [besonders, nicht besonders, gar nicht]
     answer: besonders
     explanation:
-      en: "*Aber* sets today against the usual mild weather: today it is *besonders kalt*, colder than usual."
-      fa: "*aber* امروز را در برابر هوای معمولاً ملایم قرار می‌دهد: امروز هوا *besonders kalt* است، سردتر از معمول."
+      en: "*Aber* sets today against the usual mild weather, so today it is colder than usual: *besonders kalt*."
+      fa: "*aber* امروز را با هوای همیشگی مقایسه می‌کند که ملایم است. پس امروز هوا سردتر از معمول است: *besonders kalt*."
       de: "*Aber* zeigt: Heute ist es anders als sonst, also *besonders kalt*."
   - id: true-1
     type: true-false
     prompt: Das ist echt toll!
     answer: true
     explanation:
-      en: "*Echt* stands before the adjective, with no ending. The sentence is correct, and spoken."
-      fa: "*echt* بدون پایانه پیش از صفت آمده است. جمله درست و گفتاری است."
+      en: "*Echt* stands right before the [[adjektiv]], with no ending. The sentence is correct, and it is spoken German."
+      fa: "*echt* بدون تغییر، بلافاصله پیش از [[adjektiv]] آمده است. جمله درست است و بیشتر در حرف زدن به کار می‌رود."
       de: "*Echt* steht ohne Endung vor dem Adjektiv. Der Satz ist richtig, man sagt ihn beim Sprechen."
   - id: true-2
     type: true-false
     prompt: Die Wohnung ist klein ziemlich.
     answer: false
     explanation:
-      en: "A degree word stands before its adjective: *ziemlich klein*."
-      fa: "قید شدت پیش از صفت خود می‌آید: *ziemlich klein*."
+      en: "A [[gradwort]] stands before its [[adjektiv]]: *ziemlich klein*."
+      fa: "[[gradwort]] پیش از [[adjektiv]] می‌آید: *ziemlich klein*."
       de: "Ein Gradwort steht vor dem Adjektiv: *ziemlich klein*."
   - id: true-3
     type: true-false
     prompt: Er hat ein sehr schnelles Auto.
     answer: true
     explanation:
-      en: "*Sehr* has no ending; the adjective takes *-es* after *ein*. The sentence is correct."
-      fa: "*sehr* پایانه ندارد و صفت پس از *ein* پایانهٔ *-es* می‌گیرد. جمله درست است."
+      en: "*Sehr* takes no ending, and *Auto* goes with *das*, so after *ein* the [[adjektiv]] ends in *-es*. The sentence is correct."
+      fa: "*sehr* عوض نمی‌شود و چون *Auto* با *das* می‌آید، [[adjektiv]] بعد از *ein* با *-es* تمام می‌شود. جمله درست است."
       de: "*Sehr* hat keine Endung, das Adjektiv nach *ein* hat *-es*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Sie hat eine ziemliche große Wohnung.
     answer: false
     explanation:
-      en: "The degree word takes no ending: *eine ziemlich große Wohnung*."
-      fa: "قید شدت پایانه نمی‌گیرد: *eine ziemlich große Wohnung*."
+      en: "The [[gradwort]] takes no ending: *eine ziemlich große Wohnung*."
+      fa: "[[gradwort]] عوض نمی‌شود: *eine ziemlich große Wohnung*."
       de: "Das Gradwort hat keine Endung: *eine ziemlich große Wohnung*."
   - id: true-5
     type: true-false
     prompt: Mein Bruder ist echt nett, aber ein bisschen faul.
     answer: true
     explanation:
-      en: "Both degree words stand before their adjectives. The sentence is correct."
-      fa: "هر دو قید شدت پیش از صفت خود آمده‌اند. جمله درست است."
+      en: "Both [[gradwort|degree words]] stand right before their [[adjektiv|adjectives]]. The sentence is correct."
+      fa: "هر دو [[gradwort]] بلافاصله پیش از [[adjektiv]] خودشان آمده‌اند. جمله درست است."
       de: "Beide Gradwörter stehen vor dem Adjektiv. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Das ist ein ___ (ziemlich) teures Auto.
     answers: [ziemlich]
     explanation:
-      en: "Only the adjective takes the ending: *ein ziemlich teures Auto*."
-      fa: "فقط صفت پایانه می‌گیرد: *ein ziemlich teures Auto*."
+      en: "Only the [[adjektiv]] takes an ending: *ein ziemlich teures Auto*."
+      fa: "فقط آخر [[adjektiv]] عوض می‌شود: *ein ziemlich teures Auto*."
       de: "Nur das Adjektiv hat eine Endung: *ein ziemlich teures Auto*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Das ist ein sehr ___ (schön) Lied.
     answers: [schönes]
     explanation:
-      en: "*Lied* is a *das* noun: after *ein* the adjective takes *-es*, even after *sehr*."
-      fa: "*Lied* اسم خنثی (*das*) است: پس از *ein* صفت *-es* می‌گیرد، پس از *sehr* نیز."
+      en: "*Lied* goes with *das*, so after *ein* the [[adjektiv]] ends in *-es*, even after *sehr*."
+      fa: "*Lied* با *das* می‌آید، پس بعد از *ein*، [[adjektiv]] با *-es* تمام می‌شود، حتی بعد از *sehr*."
       de: "*Lied* hat den Artikel *das*. Nach *ein* hat das Adjektiv *-es*, auch nach *sehr*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Wir haben eine ziemlich ___ (groß) Wohnung.
     answers: [große]
     explanation:
-      en: "*Eine Wohnung* is feminine *Akkusativ*: *-e*. *Ziemlich* changes nothing."
-      fa: "*eine Wohnung* در حالت *Akkusativ* مؤنث است: *-e*. *ziemlich* چیزی را تغییر نمی‌دهد."
+      en: "*Wohnung* goes with *die*, and *eine* does not change in the [[akkusativ]], so the [[adjektiv]] ends in *-e*. *Ziemlich* changes nothing."
+      fa: "*Wohnung* با *die* می‌آید و *eine* در [[akkusativ]] عوض نمی‌شود، پس [[adjektiv]] با *-e* تمام می‌شود. کلمهٔ *ziemlich* تأثیری ندارد."
       de: "*Eine Wohnung* ist Akkusativ feminin: *-e*. *Ziemlich* ändert nichts."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Er hat einen total ___ (nett) Chef.
     answers: [netten]
     explanation:
-      en: "*Einen Chef* is masculine *Akkusativ*: *-en*. *Total* has no ending."
-      fa: "*einen Chef* در حالت *Akkusativ* مذکر است: *-en*. *total* پایانه ندارد."
+      en: "*Einen* shows the [[akkusativ]], so the [[adjektiv]] ends in *-en*: *einen total netten Chef*. *Total* takes no ending."
+      fa: "*einen* نشان می‌دهد که اسم در [[akkusativ]] است، پس [[adjektiv]] با *-en* تمام می‌شود: *einen total netten Chef*. کلمهٔ *total* عوض نمی‌شود."
       de: "*Einen Chef* ist Akkusativ maskulin: *-en*. *Total* hat keine Endung."
   - id: error-1
     type: find-error
     prompt: Er hat einen ziemlichen großen Hund.
     answer: ziemlichen
     explanation:
-      en: "The degree word takes no ending: *einen ziemlich großen Hund*."
-      fa: "قید شدت پایانه نمی‌گیرد: *einen ziemlich großen Hund*."
+      en: "The [[gradwort]] takes no ending: *einen ziemlich großen Hund*."
+      fa: "[[gradwort]] عوض نمی‌شود: *einen ziemlich großen Hund*."
       de: "Das Gradwort hat keine Endung: *einen ziemlich großen Hund*."
 
 review:

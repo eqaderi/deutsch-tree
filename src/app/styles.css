@@ -117,6 +117,8 @@
   --german-sentence-pad-block: 1px;
   --german-sentence-pad-inline: 5px;
   --german-sentence-radius: 6px;
+  /* The room a half-space keeps between a German name and its Persian ending: «Modalverb‌ها». */
+  --half-space: 0.2em;
 }
 
 *,
@@ -149,6 +151,11 @@ body {
   direction: ltr;
   unicode-bidi: isolate;
   font-family: var(--font-latin);
+}
+
+/* A half-space after German (src/app/German.tsx): the room between the German and the Persian after it. */
+.half-space {
+  margin-inline-start: var(--half-space);
 }
 
 /*

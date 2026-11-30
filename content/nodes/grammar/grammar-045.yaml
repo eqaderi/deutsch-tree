@@ -10,38 +10,34 @@ recogniseOnly: false
 prerequisites: [grammar-159]
 title:
   en: "Reported speech with *dass* + *Indikativ*"
-  fa: "نقل‌قول غیرمستقیم با *dass* و وجه اخباری (*Indikativ*)"
+  fa: "*indirekte Rede* (نقل‌قول غیرمستقیم) با *dass* و *Indikativ*"
   de: "Indirekte Rede mit *dass* + Indikativ"
 
 explanations:
   en:
-    rule: >
-      To pass on what someone said, use *sagen*, *erzählen*, *schreiben*,
-      *meinen* or *antworten* with a *dass* clause: Anna: *„Ich bin müde.“* →
-      *Anna sagt, dass sie müde ist.* The verb goes to the end of the *dass*
-      clause, a separable verb as one word (*dass er mich anruft*). The verb
-      stays in the ordinary form (*Indikativ*) and in the tense the speaker
-      used: *„Ich war krank.“* → *…, dass sie krank war.* What changes is the
-      point of view: *ich*, *mein* and *wir* of the speaker become *er* /
-      *sie*, *sein* / *ihr* and *sie*, and a *du* or *dich* meant for you
-      becomes *ich* or *mich*. Tom to you: *„Ich rufe dich an.“* → *Tom sagt,
-      dass er mich anruft.* A comma stands before *dass*. News on radio and
-      television often uses another form, the *Konjunktiv I* (*er sei*, *er
-      habe*); you only need to recognise it.
+    rule: |
+      English passes on what someone said with "that": Anna's "I'm tired" becomes "Anna says that she is tired". German does the same with *dass*: *„Ich bin müde.“* becomes *Anna sagt, dass sie müde ist.* This is [[indirekte-rede]].
+    points:
+      - |
+        *Sagen*, *erzählen* (to tell), *schreiben* and *antworten* take a comma and a *dass* clause. The *dass* clause is a [[nebensatz|subordinate clause]], so its verb goes to the end, and a [[trennbares-verb|separable verb]] is one word there: *dass er mich anruft*.
+      - |
+        The verb stays in its ordinary form, the [[indikativ]], and in the tense the speaker used: *„Ich war krank.“* becomes *…, dass sie krank war.*
+      - |
+        Only the [[personalpronomen|pronouns]] and the [[possessivartikel|possessives]] change, as in English: Anna's *ich* becomes *sie*, and her *mein* becomes *ihr*. A *du* or *dich* said to you becomes *ich* or *mich*: *Tom sagt, dass er mich anruft.*
+      - |
+        News on radio and television often uses another form, the [[konjunktiv-1]]: *Er sagt, er sei krank.* You only need to recognise it.
   fa:
-    rule: >
-      برای نقل حرف کسی، *sagen*، *erzählen*، *schreiben*، *meinen* یا
-      *antworten* را با جمله‌ای که با *dass* آغاز می‌شود به کار ببرید: آنا
-      می‌گوید: *„Ich bin müde.“* و نقل آن *Anna sagt, dass sie müde ist.* است.
-      فعل به پایان جملهٔ *dass* می‌رود و فعل جداشدنی یک واژه می‌شود (*dass er
-      mich anruft*). فعل به صورت معمولی، یعنی وجه اخباری (*Indikativ*)، و در
-      همان زمانی می‌ماند که گوینده به کار برد: *„Ich war krank.“* می‌شود *…, dass
-      sie krank war.* آنچه تغییر می‌کند دیدگاه است: *ich*، *mein* و *wir*
-      گوینده به *er* / *sie*، *sein* / *ihr* و *sie* تبدیل می‌شوند و *du* یا
-      *dich* که خطاب به شماست به *ich* یا *mich*. تام به شما می‌گوید: *„Ich rufe
-      dich an.“* و نقل آن *Tom sagt, dass er mich anruft.* است. پیش از *dass*
-      ویرگول می‌آید. اخبار رادیو و تلویزیون اغلب صورت دیگری به کار می‌برد،
-      یعنی *Konjunktiv I* (وجه نقل‌قول: *er sei*، *er habe*)؛ کافی است آن را بشناسید.
+    rule: |
+      در فارسی وقتی حرف کسی را نقل می‌کنیم، «خسته‌ام» می‌شود «آنا می‌گوید که خسته است». در زبان آلمانی هم همین‌طور است و *dass* همان «که» است: *„Ich bin müde.“* می‌شود *Anna sagt, dass sie müde ist.* به این ساخت [[indirekte-rede]] می‌گویند.
+    points:
+      - |
+        بعد از فعل‌هایی مثل *sagen* (گفتن)، *erzählen* (تعریف کردن)، *schreiben* (نوشتن) و *antworten* (جواب دادن)، یک ویرگول و جملهٔ *dass* می‌آید. جملهٔ *dass* یک [[nebensatz]] است، پس فعل به آخر آن می‌رود، مثل فارسی. [[trennbares-verb]] آن‌جا یک کلمه است: *dass er mich anruft*.
+      - |
+        فعل به شکل معمولی، یعنی [[indikativ]]، می‌آید و زمانش همان زمانی است که گوینده به کار برد: *„Ich war krank.“* می‌شود *…, dass sie krank war.*
+      - |
+        فقط [[personalpronomen]] و [[possessivartikel]] عوض می‌شوند، چون حالا کس دیگری حرف می‌زند. در حرف آنا، *ich* می‌شود *sie* و *mein* می‌شود *ihr*. *du* یا *dich* که کسی به شما گفته است، می‌شود *ich* یا *mich*: *Tom sagt, dass er mich anruft.*
+      - |
+        در خبرهای رادیو و تلویزیون اغلب شکل دیگری می‌شنوید، یعنی [[konjunktiv-1]]: *Er sagt, er sei krank.* (می‌گوید بیمار است). کافی است این شکل را بشناسید.
   de:
     rule: >
       Wenn man weitergibt, was jemand gesagt hat, nimmt man *sagen*,
@@ -58,10 +54,70 @@ explanations:
       Nachrichten hört man oft eine andere Form, den Konjunktiv I (*er sei*,
       *er habe*). Sie müssen ihn nur erkennen.
 
+patterns:
+  - slots:
+      - de: Anna sagt,
+        role: other
+      - de: dass
+        role: other
+      - de: sie
+        role: subject
+      - de: müde
+        role: other
+      - de: ist
+        role: verb-end
+  - slots:
+      - de: dass
+        role: other
+      - de: er
+        role: subject
+      - de: mich
+        role: object
+      - de: anruft
+        role: verb-end
+
+diagrams:
+  - caption:
+      en: |
+        Tom says to you: *„Ich rufe dich an.“* You pass it on: *Tom sagt, dass er mich anruft.* Tom's *ich* becomes *er*, and the *dich* he said to you becomes *mich*.
+      fa: |
+        تام به شما می‌گوید *„Ich rufe dich an.“* و شما نقل می‌کنید: *Tom sagt, dass er mich anruft.* در حرف تام، *ich* می‌شود *er* و *dich* می‌شود *mich*.
+      de: |
+        Tom sagt zu Ihnen: *„Ich rufe dich an.“* Sie geben es weiter: *Tom sagt, dass er mich anruft.* Aus *ich* wird *er*, aus *dich* wird *mich*.
+    svg: |
+      <svg viewBox="0 0 320 186">
+        <!-- Tom: „Ich rufe dich an.“ -->
+        <text class="note" x="4" y="32">Tom:</text>
+        <rect class="shade" x="44" y="8" width="52" height="36"/>
+        <rect class="surface" x="100" y="8" width="60" height="36"/>
+        <rect class="shade" x="164" y="8" width="56" height="36"/>
+        <rect class="surface" x="224" y="8" width="56" height="36"/>
+        <text class="label" x="70" y="32" text-anchor="middle">„Ich</text>
+        <text class="label" x="130" y="32" text-anchor="middle">rufe</text>
+        <text class="label" x="192" y="32" text-anchor="middle">dich</text>
+        <text class="label" x="252" y="32" text-anchor="middle">an.“</text>
+        <!-- the arrows: ich becomes er, dich becomes mich -->
+        <polyline class="line" points="70,48 70,76 156,76 156,104"/>
+        <polygon class="line" points="150,102 162,102 156,112"/>
+        <polyline class="line" points="192,48 192,64 208,64 208,104"/>
+        <polygon class="line" points="202,102 214,102 208,112"/>
+        <!-- Tom sagt, dass er mich anruft. -->
+        <rect class="surface" x="2" y="116" width="132" height="36"/>
+        <rect class="shade" x="138" y="116" width="36" height="36"/>
+        <rect class="shade" x="178" y="116" width="60" height="36"/>
+        <rect class="surface" x="242" y="116" width="76" height="36"/>
+        <text class="label" x="68" y="140" text-anchor="middle">Tom sagt, dass</text>
+        <text class="label" x="156" y="140" text-anchor="middle">er</text>
+        <text class="label" x="208" y="140" text-anchor="middle">mich</text>
+        <text class="label" x="280" y="140" text-anchor="middle">anruft.</text>
+        <text class="note" x="156" y="174" text-anchor="middle">= Tom</text>
+        <text class="note" x="208" y="174" text-anchor="middle">= ich</text>
+      </svg>
+
 table:
   columns:
     - { en: What was said, fa: "نقل‌قول مستقیم", de: Was gesagt wurde }
-    - { en: "Reported with *dass*", fa: "نقل غیرمستقیم با *dass*", de: "Indirekt mit *dass*" }
+    - { en: "Reported with *dass*", fa: "*indirekte Rede* با *dass*", de: "Indirekt mit *dass*" }
   rows:
     - ["Anna: „Ich bin müde.“", "Anna sagt, dass sie müde ist."]
     - ["Tom zu mir: „Ich rufe dich morgen an.“", "Tom sagt, dass er mich morgen anruft."]
@@ -99,26 +155,26 @@ mistakes:
   - wrong: Er hat gesagt, dass er kommt später.
     right: Er hat gesagt, dass er später kommt.
     why:
-      en: "*Dass* starts a subordinate clause: the verb goes to the end."
-      fa: "*dass* جملهٔ پیرو را آغاز می‌کند: فعل به پایان جمله می‌رود."
+      en: "The *dass* clause is a [[nebensatz|subordinate clause]], so its verb goes to the end: *dass er später kommt*."
+      fa: "جملهٔ *dass* یک [[nebensatz]] است، پس فعل به آخر جمله می‌رود: *dass er später kommt*."
       de: "Mit *dass* beginnt ein Nebensatz: Das Verb steht am Ende."
   - wrong: "Anna: „Ich bin müde.“ – Anna sagt, dass ich müde bin."
     right: "Anna: „Ich bin müde.“ – Anna sagt, dass sie müde ist."
     why:
-      en: "Anna's *ich* is *sie* when you pass it on: *dass sie müde ist*."
-      fa: "*ich* آنا در نقل‌قول *sie* می‌شود: *dass sie müde ist*."
+      en: "Anna's *ich* becomes *sie* when you pass it on: *dass sie müde ist*."
+      fa: "وقتی حرف آنا را نقل می‌کنید، *ich* می‌شود *sie*: *dass sie müde ist*. در فارسی هم «خسته‌ام» می‌شود «خسته است»."
       de: "Annas *ich* wird beim Weitergeben zu *sie*: *dass sie müde ist*."
   - wrong: Er sagt, dass er mich an ruft.
     right: Er sagt, dass er mich anruft.
     why:
-      en: "At the end of a *dass* clause a separable verb is one word: *anruft*."
-      fa: "در پایان جملهٔ *dass* فعل جداشدنی یک واژه است: *anruft*."
+      en: "At the end of a *dass* clause a [[trennbares-verb|separable verb]] is one word: *anruft*."
+      fa: "آخر جملهٔ *dass*، [[trennbares-verb]] یک کلمه است: *anruft*."
       de: "Am Ende vom *dass*-Satz ist ein trennbares Verb ein Wort: *anruft*."
   - wrong: "Lisa: „Mein Bruder ist Arzt.“ – Lisa erzählt, dass sein Bruder Arzt ist."
     right: "Lisa: „Mein Bruder ist Arzt.“ – Lisa erzählt, dass ihr Bruder Arzt ist."
     why:
-      en: "Lisa is a woman, so her *mein* becomes *ihr*; *sein* is for a man."
-      fa: "لیزا زن است، پس *mein* او *ihr* می‌شود؛ *sein* برای مرد است."
+      en: "Lisa is a woman, so her *mein* becomes *ihr*. *Sein* is for a man."
+      fa: "لیزا زن است، پس *mein* در حرف او می‌شود *ihr*. *sein* برای مرد است."
       de: "Lisa ist eine Frau. Ihr *mein* wird zu *ihr*. *Sein* sagt man bei einem Mann."
   - wrong: Sie hat gesagt dass sie krank ist.
     right: Sie hat gesagt, dass sie krank ist.
@@ -135,7 +191,7 @@ questions:
     answer: sie
     explanation:
       en: "Anna's *ich* becomes *sie* when you pass it on."
-      fa: "*ich* آنا در نقل‌قول *sie* می‌شود."
+      fa: "وقتی حرف آنا را نقل می‌کنید، *ich* می‌شود *sie*."
       de: "Annas *ich* wird beim Weitergeben zu *sie*."
   - id: q2
     type: gap-fill
@@ -143,8 +199,8 @@ questions:
     options: [ihr, mein, sein]
     answer: sein
     explanation:
-      en: "Tom's *mein* becomes *sein*: Tom is a man."
-      fa: "*mein* تام *sein* می‌شود، چون تام مرد است."
+      en: "Tom is a man, so his *mein* becomes *sein*."
+      fa: "تام مرد است، پس *mein* در حرف او می‌شود *sein*."
       de: "Toms *mein* wird zu *sein*: Tom ist ein Mann."
   - id: q3
     type: gap-fill
@@ -153,7 +209,7 @@ questions:
     answer: er morgen kommt
     explanation:
       en: "In the *dass* clause the verb goes to the end: *dass er morgen kommt*."
-      fa: "در جملهٔ *dass* فعل به پایان می‌رود: *dass er morgen kommt*."
+      fa: "در جملهٔ *dass* فعل به آخر جمله می‌رود: *dass er morgen kommt*."
       de: "Im *dass*-Satz steht das Verb am Ende: *dass er morgen kommt*."
   - id: q4
     type: gap-fill
@@ -161,8 +217,8 @@ questions:
     options: [dich, sie, mich]
     answer: mich
     explanation:
-      en: "Lisa said *dich* to me, so I pass it on as *mich*."
-      fa: "لیزا به من گفت *dich*، پس من آن را *mich* نقل می‌کنم."
+      en: "Lisa said *dich* to me, so I pass it on with *mich*."
+      fa: "لیزا به من گفت *dich*، پس من آن را با *mich* نقل می‌کنم."
       de: "Lisa hat *dich* zu mir gesagt. Ich gebe es mit *mich* weiter."
   - id: q5
     type: multiple-choice
@@ -176,7 +232,7 @@ questions:
     answer: Herr Kahn sagt, dass er gestern krank war.
     explanation:
       en: "*Ich* becomes *er*, the verb goes to the end, and the tense stays: *dass er gestern krank war*."
-      fa: "*ich* می‌شود *er*، فعل به پایان می‌رود و زمان همان می‌ماند: *dass er gestern krank war*."
+      fa: "*ich* می‌شود *er*، فعل به آخر جمله می‌رود و زمانش عوض نمی‌شود: *dass er gestern krank war*."
       de: "*Ich* wird zu *er*, das Verb steht am Ende, die Zeit bleibt: *dass er gestern krank war*."
   - id: q6
     type: multiple-choice
@@ -189,8 +245,8 @@ questions:
       ]
     answer: Die Kinder sagen, dass sie Hunger haben.
     explanation:
-      en: "The children's *wir* becomes *sie* (plural), with *haben*."
-      fa: "*wir* بچه‌ها *sie* جمع می‌شود، با *haben*."
+      en: "The children's *wir* becomes *sie* (they), so the verb is *haben*."
+      fa: "*wir* در حرف بچه‌ها می‌شود *sie* (آن‌ها)، پس فعل *haben* است."
       de: "Das *wir* der Kinder wird zu *sie* (Plural), mit *haben*."
   - id: q7
     type: multiple-choice
@@ -203,8 +259,8 @@ questions:
       ]
     answer: Sara erzählt, dass sie nach Hamburg umzieht.
     explanation:
-      en: "At the end of the *dass* clause the separable verb is one word: *umzieht*."
-      fa: "در پایان جملهٔ *dass* فعل جداشدنی یک واژه است: *umzieht*."
+      en: "At the end of the *dass* clause the [[trennbares-verb|separable verb]] is one word: *umzieht*."
+      fa: "آخر جملهٔ *dass*، [[trennbares-verb]] یک کلمه است: *umzieht*."
       de: "Am Ende vom *dass*-Satz ist das trennbare Verb ein Wort: *umzieht*."
   - id: q8
     type: multiple-choice
@@ -218,7 +274,7 @@ questions:
     answer: Paul hat gesagt, dass ich müde aussehe.
     explanation:
       en: "Paul's *du* meant Maria, so Maria passes it on with *ich*."
-      fa: "*du* پاول خطاب به ماریا بود، پس ماریا آن را با *ich* نقل می‌کند."
+      fa: "منظور پاول از *du* خود ماریا بود، پس ماریا آن را با *ich* نقل می‌کند."
       de: "Pauls *du* war Maria. Darum sagt Maria *ich*."
   - id: q9
     type: true-false
@@ -226,7 +282,7 @@ questions:
     answer: true
     explanation:
       en: "Comma, *dass*, and the verb at the end. The sentence is correct."
-      fa: "ویرگول، *dass* و فعل در پایان. جمله درست است."
+      fa: "ویرگول، *dass* و فعل در آخر جمله. جمله درست است."
       de: "Komma, *dass* und das Verb am Ende. Der Satz ist richtig."
   - id: q10
     type: true-false
@@ -234,15 +290,15 @@ questions:
     answer: false
     explanation:
       en: "In the *dass* clause the verb goes to the end: *dass er einen neuen Job hat*."
-      fa: "در جملهٔ *dass* فعل به پایان می‌رود: *dass er einen neuen Job hat*."
+      fa: "در جملهٔ *dass* فعل به آخر جمله می‌رود: *dass er einen neuen Job hat*."
       de: "Im *dass*-Satz steht das Verb am Ende: *dass er einen neuen Job hat*."
   - id: q11
     type: true-false
     prompt: Paul schreibt, dass sein Zug Verspätung hat.
     answer: true
     explanation:
-      en: "*Sein* for Paul, *hat* at the end. The sentence is correct."
-      fa: "*sein* برای پاول و *hat* در پایان. جمله درست است."
+      en: "*Sein* fits Paul, and *hat* is at the end. The sentence is correct."
+      fa: "*sein* برای پاول درست است و *hat* آخر جمله آمده است. جمله درست است."
       de: "*Sein* für Paul, *hat* am Ende. Der Satz ist richtig."
   - id: q12
     type: true-false
@@ -250,15 +306,15 @@ questions:
     answer: true
     explanation:
       en: "Comma, *dass*, and *besucht* at the end. The sentence is correct."
-      fa: "ویرگول، *dass* و *besucht* در پایان. جمله درست است."
+      fa: "ویرگول، *dass* و *besucht* در آخر جمله. جمله درست است."
       de: "Komma, *dass* und *besucht* am Ende. Der Satz ist richtig."
   - id: q13
     type: find-error
     prompt: "Anna: „Meine Tochter ist krank.“ – Anna sagt, dass meine Tochter krank ist."
     answer: meine
     explanation:
-      en: "Anna's *meine* becomes *ihre* in reported speech: *dass ihre Tochter krank ist*."
-      fa: "*meine* آنا در نقل‌قول *ihre* می‌شود: *dass ihre Tochter krank ist*."
+      en: "In [[indirekte-rede]], Anna's *meine* becomes *ihre*: *dass ihre Tochter krank ist*."
+      fa: "در [[indirekte-rede]]، *meine* در حرف آنا می‌شود *ihre*: *dass ihre Tochter krank ist*."
       de: "Annas *meine* wird in der indirekten Rede zu *ihre*: *dass ihre Tochter krank ist*."
   - id: q14
     type: find-error
@@ -266,7 +322,7 @@ questions:
     answer: wir
     explanation:
       en: "The neighbours' *wir* becomes *sie*: *dass sie am Samstag feiern*."
-      fa: "*wir* همسایه‌ها *sie* می‌شود: *dass sie am Samstag feiern*."
+      fa: "*wir* در حرف همسایه‌ها می‌شود *sie*: *dass sie am Samstag feiern*."
       de: "Das *wir* der Nachbarn wird zu *sie*: *dass sie am Samstag feiern*."
   - id: q15
     type: word-order
@@ -274,23 +330,23 @@ questions:
       - ["sie sagt,", dass, sie, heute, keine Zeit, hat]
     explanation:
       en: "*Dass*, the subject, the rest, and the verb *hat* at the end."
-      fa: "*dass*، فاعل، بقیهٔ جمله و فعل *hat* در پایان."
+      fa: "*dass*، فاعل، بقیهٔ جمله و فعل *hat* در آخر."
       de: "*Dass*, Subjekt, der Rest, und das Verb *hat* am Ende."
   - id: q16
     type: typed-gap-fill
     prompt: "Anna: „Ich wohne in Köln.“ – Anna sagt, dass sie in Köln ___ (wohnen)."
     answers: [wohnt]
     explanation:
-      en: "*Sie* (Anna) with the verb at the end: *wohnt*."
-      fa: "*sie* (آنا) با فعل در پایان: *wohnt*."
+      en: "Anna is like *sie* (she), so the verb is *wohnt*, at the end."
+      fa: "آنا مثل *sie* (او) است، پس فعل *wohnt* است و آخر جمله می‌آید."
       de: "*Sie* (Anna) mit dem Verb am Ende: *wohnt*."
   - id: q17
     type: typed-gap-fill
     prompt: "Ben zu mir: „Ich hole dich ab.“ – Ben sagt, dass er mich ___ (abholen)."
     answers: [abholt]
     explanation:
-      en: "At the end of the *dass* clause the separable verb is one word: *abholt*."
-      fa: "در پایان جملهٔ *dass* فعل جداشدنی یک واژه است: *abholt*."
+      en: "At the end of the *dass* clause the [[trennbares-verb|separable verb]] is one word: *abholt*."
+      fa: "آخر جملهٔ *dass*، [[trennbares-verb]] یک کلمه است: *abholt*."
       de: "Am Ende vom *dass*-Satz ist das trennbare Verb ein Wort: *abholt*."
   - id: q18
     type: typed-gap-fill
@@ -298,7 +354,7 @@ questions:
     answers: [ihr]
     explanation:
       en: "Lea is a woman, so her *mein* becomes *ihr*."
-      fa: "لئا زن است، پس *mein* او *ihr* می‌شود."
+      fa: "لئا زن است، پس *mein* در حرف او می‌شود *ihr*."
       de: "Lea ist eine Frau. Ihr *mein* wird zu *ihr*."
   - id: q19
     type: typed-gap-fill
@@ -306,15 +362,15 @@ questions:
     answers: [er]
     explanation:
       en: "Mr Roth's *ich* becomes *er*."
-      fa: "*ich* آقای روت *er* می‌شود."
+      fa: "*ich* در حرف آقای روت می‌شود *er*."
       de: "Herrn Roths *ich* wird zu *er*."
   - id: q20
     type: typed-gap-fill
     prompt: "Tim und Ida: „Unser Hund ist krank.“ – Tim und Ida sagen, dass ___ Hund krank ist."
     answers: [ihr]
     explanation:
-      en: "Their *unser* becomes *ihr* (their)."
-      fa: "*unser* آن‌ها *ihr* (مال آن‌ها) می‌شود."
+      en: "Tim and Ida's *unser* (our) becomes *ihr* (their)."
+      fa: "*unser* (مال ما) در حرف تیم و آیدا می‌شود *ihr* (مال آن‌ها)."
       de: "Ihr *unser* wird zu *ihr*."
   - id: q21
     type: typed-answer
@@ -322,7 +378,7 @@ questions:
     answers: ["Mia sagt, dass sie krank ist"]
     explanation:
       en: "Comma, *dass*, *ich* becomes *sie*, and the verb goes to the end: *Mia sagt, dass sie krank ist.*"
-      fa: "ویرگول، *dass*، *ich* می‌شود *sie* و فعل به پایان می‌رود: *Mia sagt, dass sie krank ist.*"
+      fa: "ویرگول، *dass*، *ich* می‌شود *sie* و فعل به آخر جمله می‌رود: *Mia sagt, dass sie krank ist.*"
       de: "Komma, *dass*, *ich* wird zu *sie*, und das Verb steht am Ende: *Mia sagt, dass sie krank ist.*"
   - id: q22
     type: matching
@@ -331,8 +387,8 @@ questions:
       - ["Tom zu mir: „Ich bin müde.“", "Tom sagt, dass er müde ist."]
       - ["Tom zu mir: „Meine Kinder sind müde.“", "Tom sagt, dass seine Kinder müde sind."]
     explanation:
-      en: "Tom's *du* is *ich*, his *ich* is *er*, and his *meine* is *seine*."
-      fa: "*du* تام *ich* می‌شود، *ich* او *er* و *meine* او *seine*."
+      en: "Tom's *du* becomes *ich*, his *ich* becomes *er*, and his *meine* becomes *seine*."
+      fa: "*du* در حرف تام می‌شود *ich*، *ich* او می‌شود *er* و *meine* او می‌شود *seine*."
       de: "Toms *du* wird zu *ich*, sein *ich* zu *er* und sein *meine* zu *seine*."
 
 review:

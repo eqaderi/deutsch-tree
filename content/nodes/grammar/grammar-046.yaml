@@ -9,29 +9,30 @@ recogniseOnly: false
 prerequisites: [grammar-014, grammar-016]
 title:
   en: "*sein* + *Partizip II* as vocabulary"
-  fa: "*sein* + صفت مفعولی (*Partizip II*) در نقش واژه (*geöffnet*، *geschlossen*)"
+  fa: "*Partizip II* (صفت مفعولی) بعد از *sein*: *geöffnet*، *geschlossen*"
   de: "*sein* + Partizip II als Wortschatz (*geöffnet*, *geschlossen*)"
 
 explanations:
   en:
-    rule: >
-      Some forms of the *Partizip II* work like adjectives and say what state
-      something is in, not what someone did. You meet them on signs and
-      notices, often with *sein*: *Die Apotheke ist geöffnet* (the pharmacy is
-      open), *Das Café ist geschlossen* (the café is closed). On a sign *sein*
-      is often left out: *Heute geöffnet*, *Rauchen verboten*. Learn these
-      forms as words: *geöffnet* (*öffnen*), *geschlossen* (*schließen*),
-      *besetzt* (taken, engaged), *verboten* (*verbieten*, not allowed).
+    rule: |
+      English does the same: "closed" comes from "to close", and you say "the café is closed". In German *geschlossen* is the [[partizip-2]] of *schließen* (to close): *Das Café ist geschlossen.* Here the [[partizip-2]] works like an [[adjektiv]]: it says what state something is in, not what someone did.
+    points:
+      - |
+        You meet these words on signs and notices, often with *sein*: *Die Apotheke ist geöffnet.* (The pharmacy is open)
+      - |
+        On a sign *sein* is usually left out: *Heute geöffnet.* (open today) and *Rauchen verboten.* (no smoking)
+      - |
+        Learn these forms as words: *geöffnet* (open, from *öffnen*), *geschlossen* (closed, from *schließen*), *besetzt* (taken, engaged), *verboten* (not allowed, from *verbieten*) and *reserviert* (reserved).
   fa:
-    rule: >
-      برخی از صفت‌های مفعولی (*Partizip II*) مانند صفت به کار می‌روند و حالت
-      چیزی را نشان می‌دهند، نه کاری را که کسی کرده است. این صورت‌ها را بیشتر
-      روی تابلوها و اطلاعیه‌ها می‌بینید، اغلب همراه با *sein*: *Die Apotheke
-      ist geöffnet* (داروخانه باز است)، *Das Café ist geschlossen* (کافه بسته
-      است). روی تابلو *sein* اغلب حذف می‌شود: *Heute geöffnet*، *Rauchen
-      verboten*. این صورت‌ها را مانند واژه از بر کنید: *geöffnet* (از
-      *öffnen*)، *geschlossen* (از *schließen*)، *besetzt* (اشغال)، *verboten*
-      (از *verbieten*، ممنوع).
+    rule: |
+      در فارسی «بسته» از «بستن» می‌آید و می‌گوییم «کافه بسته است». در زبان آلمانی هم همین‌طور است: *geschlossen* از *schließen* (بستن) می‌آید و یک [[partizip-2]] است: *Das Café ist geschlossen.* این‌جا [[partizip-2]] مثل یک [[adjektiv]] حالت چیزی را می‌گوید، نه کاری را که کسی کرده است.
+    points:
+      - |
+        این کلمه‌ها را روی تابلو و اطلاعیه زیاد می‌بینید، بیشتر همراه *sein*: *Die Apotheke ist geöffnet.* (داروخانه باز است)
+      - |
+        روی تابلو معمولاً *sein* نمی‌آید: *Heute geöffnet.* (امروز باز است) و *Rauchen verboten.* (سیگار کشیدن ممنوع)
+      - |
+        این شکل‌ها را مثل کلمه حفظ کنید: *geöffnet* (باز، از *öffnen*)، *geschlossen* (بسته، تعطیل، از *schließen*)، *besetzt* (اشغال)، *verboten* (ممنوع، از *verbieten*) و *reserviert* (رزرو شده).
   de:
     rule: >
       Manche Partizipien II sind wie Adjektive. Sie sagen, wie etwas ist,
@@ -44,7 +45,7 @@ explanations:
 table:
   columns:
     - { en: Verb, fa: فعل, de: Verb }
-    - { en: "*Partizip II*", fa: "صفت مفعولی (*Partizip II*)", de: Partizip II }
+    - { en: "*Partizip II*", fa: "*Partizip II*", de: Partizip II }
     - { en: On a sign, fa: روی تابلو, de: Auf einem Schild }
     - { en: In a sentence, fa: در جمله, de: Im Satz }
   rows:
@@ -84,20 +85,20 @@ mistakes:
   - wrong: Das Geschäft ist heute geschließt.
     right: Das Geschäft ist heute geschlossen.
     why:
-      en: "*Schließen* is irregular: the form is *geschlossen*."
-      fa: "*schließen* بی‌قاعده است: صورت درست *geschlossen* است."
+      en: "*Schließen* is [[unregelmaessig]]: its [[partizip-2]] is *geschlossen*."
+      fa: "*schließen* یک فعل [[unregelmaessig]] است و [[partizip-2]] آن *geschlossen* است."
       de: "*Schließen* ist unregelmäßig. Die Form ist *geschlossen*."
   - wrong: Die Bibliothek ist heute öffnen.
     right: Die Bibliothek ist heute geöffnet.
     why:
-      en: "To say what state something is in, use the *Partizip II*, not the infinitive: *geöffnet*."
-      fa: "برای بیان حالت چیزی، صفت مفعولی به کار می‌رود، نه مصدر: *geöffnet*."
+      en: "To say what state something is in, use the [[partizip-2]], not the [[infinitiv]]: *geöffnet*."
+      fa: "برای گفتن این‌که چیزی در چه حالی است، [[partizip-2]] می‌آید، نه [[infinitiv]]: *geöffnet*."
       de: "Für den Zustand sagt man das Partizip II, nicht den Infinitiv: *geöffnet*."
   - wrong: Hier ist Rauchen verbietet.
     right: Hier ist Rauchen verboten.
     why:
-      en: "*Verbieten* is irregular: the form is *verboten*."
-      fa: "*verbieten* بی‌قاعده است: صورت درست *verboten* است."
+      en: "*Verbieten* is [[unregelmaessig]]: its [[partizip-2]] is *verboten*."
+      fa: "*verbieten* یک فعل [[unregelmaessig]] است و [[partizip-2]] آن *verboten* است."
       de: "*Verbieten* ist unregelmäßig. Die Form ist *verboten*."
 
 questions:
@@ -108,7 +109,7 @@ questions:
     answer: geöffnet
     explanation:
       en: "You can shop now, so the shop is open: *geöffnet*."
-      fa: "اکنون می‌توانید خرید کنید، پس فروشگاه باز است: *geöffnet*."
+      fa: "الان می‌شود خرید کرد، پس فروشگاه باز است: *geöffnet*."
       de: "Man kann jetzt einkaufen. Das Geschäft ist offen: *geöffnet*."
   - id: gap-2
     type: gap-fill
@@ -116,8 +117,8 @@ questions:
     options: [geschlossen, geöffnet, reserviert]
     answer: geschlossen
     explanation:
-      en: "The door is shut and nobody is there: the museum is closed, *geschlossen*."
-      fa: "در بسته است و کسی آن‌جا نیست: موزه تعطیل است، *geschlossen*."
+      en: "The door is shut and nobody is there, so the museum is closed: *geschlossen*."
+      fa: "در بسته است و کسی آن‌جا نیست، پس موزه تعطیل است: *geschlossen*."
       de: "Die Tür ist zu, niemand ist da. Das Museum ist *geschlossen*."
   - id: gap-3
     type: gap-fill
@@ -125,8 +126,8 @@ questions:
     options: [verboten, besetzt, geöffnet]
     answer: verboten
     explanation:
-      en: "Something you may not do is *verboten*."
-      fa: "کاری که اجازهٔ انجامش را ندارید *verboten* است."
+      en: "Something you may not do is *verboten* (not allowed)."
+      fa: "کاری که اجازه‌اش را ندارید *verboten* (ممنوع) است."
       de: "Was man nicht darf, ist *verboten*."
   - id: gap-4
     type: gap-fill
@@ -143,8 +144,8 @@ questions:
     options: [Man kann heute nicht hineingehen., Man kann heute hineingehen., Man muss heute bezahlen.]
     answer: Man kann heute nicht hineingehen.
     explanation:
-      en: "*Geschlossen* means closed: you cannot go in today."
-      fa: "*geschlossen* یعنی بسته؛ امروز نمی‌توان وارد شد."
+      en: "*Geschlossen* means closed, so you cannot go in today."
+      fa: "*geschlossen* یعنی بسته. پس امروز نمی‌شود وارد شد."
       de: "*Geschlossen* heißt: Heute kann man nicht hineingehen."
   - id: choice-2
     type: multiple-choice
@@ -153,7 +154,7 @@ questions:
     answer: am Dienstag um 10 Uhr
     explanation:
       en: "*Geöffnet* means open: Monday to Friday, from 9 to 6. Tuesday at 10 fits."
-      fa: "*geöffnet* یعنی باز؛ از دوشنبه تا جمعه، از ساعت ۹ تا ۱۸. سه‌شنبه ساعت ۱۰ در این بازه است."
+      fa: "*geöffnet* یعنی باز: از دوشنبه تا جمعه، از ساعت ۹ تا ۱۸. سه‌شنبه ساعت ۱۰ در این زمان است."
       de: "*Geöffnet* heißt offen: Montag bis Freitag von 9 bis 18 Uhr. Dienstag um 10 Uhr passt."
   - id: choice-3
     type: multiple-choice
@@ -161,8 +162,8 @@ questions:
     options: [Andere Gäste haben den Tisch bestellt., Der Tisch ist kaputt., Hier darf man nicht essen.]
     answer: Andere Gäste haben den Tisch bestellt.
     explanation:
-      en: "A *reserviert* table has been booked by other guests."
-      fa: "میزی که *reserviert* است، از پیش برای مهمانان دیگری رزرو شده است."
+      en: "A table that is *reserviert* has been booked by other guests."
+      fa: "میزی که *reserviert* است، از قبل برای مهمان‌های دیگری رزرو شده است."
       de: "Ein Tisch ist *reserviert*: Andere Gäste haben ihn bestellt."
   - id: true-1
     type: true-false
@@ -177,56 +178,56 @@ questions:
     prompt: Das Restaurant ist am Montag geschließt.
     answer: false
     explanation:
-      en: "*Schließen* is irregular: *Das Restaurant ist am Montag geschlossen.*"
-      fa: "*schließen* بی‌قاعده است: *Das Restaurant ist am Montag geschlossen.*"
+      en: "*Schließen* is [[unregelmaessig]]: *Das Restaurant ist am Montag geschlossen.*"
+      fa: "*schließen* یک فعل [[unregelmaessig]] است: *Das Restaurant ist am Montag geschlossen.*"
       de: "*Schließen* ist unregelmäßig: *Das Restaurant ist am Montag geschlossen.*"
   - id: true-3
     type: true-false
     prompt: Wir haben am Sonntag geschlossen.
     answer: true
     explanation:
-      en: "A shop or café often says *Wir haben geschlossen* (we are closed). The sentence is correct."
-      fa: "فروشگاه یا کافه اغلب می‌گوید *Wir haben geschlossen* (تعطیل هستیم). جمله درست است."
+      en: "Shops and cafés often say *Wir haben geschlossen.* (we are closed). The sentence is correct."
+      fa: "فروشگاه‌ها و کافه‌ها زیاد می‌گویند *Wir haben geschlossen.* (تعطیل هستیم). جمله درست است."
       de: "Ein Geschäft oder Café sagt oft: *Wir haben geschlossen.* Der Satz ist richtig."
   - id: error-1
     type: find-error
     prompt: Die Bibliothek ist am Sonntag geschließt.
     answer: geschließt
     explanation:
-      en: "*Schließen* is irregular: *geschlossen*."
-      fa: "*schließen* بی‌قاعده است: *geschlossen*."
+      en: "*Schließen* is [[unregelmaessig]]: *geschlossen*."
+      fa: "*schließen* یک فعل [[unregelmaessig]] است: *geschlossen*."
       de: "*Schließen* ist unregelmäßig: *geschlossen*."
   - id: error-2
     type: find-error
     prompt: Der Tisch am Fenster ist schon reservieren.
     answer: reservieren
     explanation:
-      en: "For the state, use the *Partizip II*: *Der Tisch ist schon reserviert.*"
-      fa: "برای بیان حالت، صفت مفعولی به کار می‌رود: *Der Tisch ist schon reserviert.*"
+      en: "To say what state something is in, use the [[partizip-2]]: *Der Tisch ist schon reserviert.*"
+      fa: "برای گفتن این‌که چیزی در چه حالی است، [[partizip-2]] می‌آید: *Der Tisch ist schon reserviert.*"
       de: "Für den Zustand sagt man das Partizip II: *Der Tisch ist schon reserviert.*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Die Post ist heute ___ (schließen).
     answers: [geschlossen]
     explanation:
-      en: "The *Partizip II* of *schließen* is *geschlossen*."
-      fa: "صفت مفعولی *schließen* می‌شود *geschlossen*."
+      en: "The [[partizip-2]] of *schließen* is *geschlossen*."
+      fa: "[[partizip-2]] فعل *schließen* می‌شود *geschlossen*."
       de: "Das Partizip II von *schließen* ist *geschlossen*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Das Schwimmbad ist im Sommer jeden Tag ___ (öffnen).
     answers: [geöffnet]
     explanation:
-      en: "The *Partizip II* of *öffnen* is *geöffnet*."
-      fa: "صفت مفعولی *öffnen* می‌شود *geöffnet*."
+      en: "The [[partizip-2]] of *öffnen* is *geöffnet*."
+      fa: "[[partizip-2]] فعل *öffnen* می‌شود *geöffnet*."
       de: "Das Partizip II von *öffnen* ist *geöffnet*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Parken ___ (verbieten)!
     answers: [verboten]
     explanation:
-      en: "The *Partizip II* of *verbieten* is *verboten*."
-      fa: "صفت مفعولی *verbieten* می‌شود *verboten*."
+      en: "The [[partizip-2]] of *verbieten* is *verboten*."
+      fa: "[[partizip-2]] فعل *verbieten* می‌شود *verboten*."
       de: "Das Partizip II von *verbieten* ist *verboten*."
   - id: order-1
     type: word-order
@@ -235,8 +236,8 @@ questions:
       - [ist, heute, die Apotheke, geöffnet]
     end: "?"
     explanation:
-      en: "In a yes/no question *ist* comes first, and *geöffnet* stays at the end."
-      fa: "در پرسش بله یا نه *ist* در آغاز می‌آید و *geöffnet* در پایان جمله می‌ماند."
+      en: "In a [[ja-nein-frage]] *ist* comes first, and *geöffnet* stays at the end."
+      fa: "در [[ja-nein-frage]]، *ist* اول جمله می‌آید و *geöffnet* آخر جمله می‌ماند."
       de: "In der Ja/Nein-Frage steht *ist* am Anfang. *Geöffnet* bleibt am Ende."
   - id: match-1
     type: matching
@@ -247,7 +248,7 @@ questions:
       - [reservieren, reserviert]
     explanation:
       en: "The words on the signs come from these verbs: *geöffnet*, *geschlossen*, *verboten*, *reserviert*."
-      fa: "واژه‌های روی تابلوها از این فعل‌ها می‌آیند: *geöffnet*، *geschlossen*، *verboten*، *reserviert*."
+      fa: "کلمه‌های روی تابلوها از این فعل‌ها می‌آیند: *geöffnet*، *geschlossen*، *verboten*، *reserviert*."
       de: "Die Wörter auf den Schildern kommen von diesen Verben: *geöffnet*, *geschlossen*, *verboten*, *reserviert*."
 
 review:

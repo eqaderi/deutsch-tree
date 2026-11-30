@@ -10,26 +10,34 @@ recogniseOnly: false
 prerequisites: [grammar-121]
 title:
   en: "Two-way prepositions, *Wo?* + *Dativ*"
-  fa: "حرف‌های اضافهٔ دوحالته: *Wo?* و حالت *Dativ*"
+  fa: "*Wechselpräposition*: *Wo?* و *Dativ*"
   de: "Wechselpräpositionen, *Wo?* + Dativ"
 
 explanations:
   en:
-    rule: >
-      The prepositions *an*, *auf*, *hinter*, *in*, *neben*, *über*, *unter*,
-      *vor* and *zwischen* take the *Dativ* when they say where something is,
-      in answer to *Wo?* (where?). In the *Dativ*, *der* and *das* become
-      *dem*, *die* becomes *der*, and plural *die* becomes *den*, with *-n* on
-      the noun. *In dem* and *an dem* are almost always shortened to *im* and
-      *am*.
+    rule: |
+      English says "under the table", "on the sofa" and "behind the house". German has *unter*, *auf*, *hinter* and six more words for this. When they say where something is (*Wo?*), the noun after them is in the [[dativ]].
+    points:
+      - |
+        Each of these nine is a [[wechselpraeposition]]: *an*, *auf*, *hinter*, *in*, *neben*, *über*, *unter*, *vor*, *zwischen*. After them the noun can take two [[kasus|cases]]. Here you meet only *Wo?*; a movement towards a place (*Wohin?*) is a later topic.
+      - |
+        Most work like English: *unter* (under), *hinter* (behind), *vor* (in front of), *neben* (next to), *zwischen* (between). Take care with three: *auf* is on top and touching, *über* is above and not touching, and *an* is touching the side, like a picture *an der Wand* (on the wall).
+      - |
+        In the [[dativ]], *der* and *das* become *dem*, and *die* becomes *der*. In the [[plural]], *die* becomes *den* and the noun adds *-n*: *zwischen den Büchern*.
+      - |
+        *In dem* and *an dem* are almost always shortened to *im* and *am*: *im Kühlschrank*, *am Fenster*.
   fa:
-    rule: >
-      حرف‌های اضافهٔ *an*، *auf*، *hinter*، *in*، *neben*، *über*، *unter*،
-      *vor* و *zwischen* وقتی جای چیزی را نشان می‌دهند، یعنی در پاسخ به پرسش
-      *Wo?* (کجا؟)، با حالت *Dativ* (حالت مفعول باواسطه) می‌آیند. در این حالت
-      *der* و *das* به *dem* تبدیل می‌شوند، *die* به *der*، و *die* جمع به
-      *den*؛ اسم جمع نیز *-n* می‌گیرد. *in dem* و *an dem* تقریباً همیشه
-      کوتاه می‌شوند: *im* و *am*.
+    rule: |
+      در فارسی می‌گوییم «زیر میز»، «روی مبل»، «پشت خانه». در زبان آلمانی برای این‌ها *unter*، *auf*، *hinter* و شش کلمهٔ دیگر هست. وقتی این کلمه‌ها بگویند چیزی کجاست (*Wo?*)، اسم بعد از آن‌ها در [[dativ]] می‌آید.
+    points:
+      - |
+        هر کدام از این ۹ کلمه یک [[wechselpraeposition]] است: *an*، *auf*، *hinter*، *in*، *neben*، *über*، *unter*، *vor*، *zwischen*. بعد از آن‌ها اسم می‌تواند در دو [[kasus]] بیاید. این‌جا فقط سؤال *Wo?* را می‌بینید و حرکت به سمت یک جا (*Wohin?*) موضوع دیگری است.
+      - |
+        بیشترشان مثل فارسی‌اند: *unter* (زیر)، *hinter* (پشت)، *vor* (جلوی)، *neben* (کنار)، *zwischen* (بین). به سه تا دقت کنید: با *auf* چیزی روی چیز دیگر است و به آن چسبیده، با *über* بالای آن است و نچسبیده، و با *an* به کنارهٔ آن چسبیده است، مثل تابلو *an der Wand* (به دیوار).
+      - |
+        در [[dativ]]، *der* و *das* می‌شوند *dem*، و *die* می‌شود *der*. در [[plural]]، *die* می‌شود *den* و خود اسم هم *-n* می‌گیرد: *zwischen den Büchern* (بین کتاب‌ها).
+      - |
+        *in dem* و *an dem* تقریباً همیشه کوتاه می‌شوند: *im* و *am*. مثلاً *im Kühlschrank* (در یخچال)، *am Fenster* (کنار پنجره).
   de:
     rule: >
       Die Präpositionen *an*, *auf*, *hinter*, *in*, *neben*, *über*, *unter*,
@@ -47,9 +55,9 @@ diagrams:
         *an* the ball touches the box; with *über* and *neben* it does not. A
         dashed line shows what you cannot see.
       fa: >
-        هر تصویر یک حرف اضافه را نشان می‌دهد و به پرسش *Wo ist der Ball?*
-        پاسخ می‌دهد. با *auf* و *an* توپ به جعبه چسبیده است و با *über* و *neben* نه. خط‌چین بخشی را
-        نشان می‌دهد که دیده نمی‌شود.
+        هر تصویر یک *Präposition* (حرف اضافه) را نشان می‌دهد و به سؤال *Wo
+        ist der Ball?* جواب می‌دهد. با *auf* و *an* توپ به جعبه چسبیده است و
+        با *über* و *neben* نه. خط‌چین بخشی را نشان می‌دهد که دیده نمی‌شود.
       de: >
         *Wo ist der Ball?* Ein Bild für jede Präposition. Bei *auf* und *an*
         berührt der Ball die Kiste, bei *über* und *neben* nicht. Was man nicht
@@ -118,8 +126,8 @@ diagrams:
 
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Dativ*", fa: "حالت *Dativ*", de: Dativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Dativ*", fa: "*Dativ*", de: Dativ }
     - { en: "With *ein*", fa: "با *ein*", de: "Mit *ein*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
@@ -164,32 +172,32 @@ mistakes:
   - wrong: Das Buch liegt auf den Tisch.
     right: Das Buch liegt auf dem Tisch.
     why:
-      en: "*Liegen* says where something is (*Wo?*), so the *Dativ* follows: *dem Tisch*. *Den Tisch* is for a movement (*Wohin?*), a later topic."
-      fa: "*liegen* جای چیزی را نشان می‌دهد (*Wo?*)، پس حالت *Dativ* می‌آید: *dem Tisch*. *den Tisch* برای حرکت به سوی جایی است (*Wohin?*) که موضوع درسی دیگر است."
+      en: "*Liegen* says where something is (*Wo?*), so the noun is in the [[dativ]]: *dem Tisch*. *Den Tisch* is for a movement (*Wohin?*), a later topic."
+      fa: "*liegen* می‌گوید چیزی کجاست (*Wo?*)، پس اسم در [[dativ]] می‌آید: *dem Tisch*. *den Tisch* برای حرکت به سمت یک جاست (*Wohin?*)، که موضوع دیگری است."
       de: "*Liegen* sagt, wo etwas ist (*Wo?*). Darum steht der Dativ: *dem Tisch*. *Den Tisch* sagt man bei einer Bewegung (*Wohin?*). Das kommt später."
   - wrong: Das Bild hängt auf der Wand.
     right: Das Bild hängt an der Wand.
     why:
-      en: 'English says "on the wall", German says *an der Wand*: *an* is for the side of something, *auf* for its top, like a table or the floor.'
-      fa: "در فارسی می‌گوییم «روی دیوار»، ولی در آلمانی *an der Wand*؛ زیرا *an* برای سطح ایستاده و کنارهٔ چیزهاست و *auf* برای سطح بالایی آن‌ها، مانند میز یا زمین."
+      en: 'English says "on the wall", but German says *an der Wand*. *An* is for the side of a thing, *auf* for its top, like a table or the floor.'
+      fa: "در فارسی می‌گوییم «روی دیوار»، ولی در زبان آلمانی *an der Wand*. *an* برای کنارهٔ چیزهاست و *auf* برای رویشان، مثل میز یا زمین."
       de: "Bei einer Wand sagt man *an*: Das Bild ist an der Seite, nicht oben. *Auf* sagt man für oben, zum Beispiel *auf dem Tisch*."
   - wrong: Mein Bruder ist im Küche.
     right: Mein Bruder ist in der Küche.
     why:
-      en: "*Im* is short for *in dem*, so it fits only *der* and *das* nouns. *Küche* is a *die* noun: *in der Küche*."
-      fa: "*im* کوتاه‌شدهٔ *in dem* است و فقط با اسم مذکر (*der*) و خنثی (*das*) می‌آید. *Küche* اسم مؤنث (*die*) است: *in der Küche*."
+      en: "*Im* is short for *in dem*, so it fits only nouns with *der* or *das*. *Küche* goes with *die*: *in der Küche*."
+      fa: "*im* کوتاه‌شدهٔ *in dem* است، پس فقط با اسم‌هایی می‌آید که *der* یا *das* دارند. *Küche* با *die* می‌آید: *in der Küche*."
       de: "*Im* ist kurz für *in dem*. Das passt nur bei *der* und *das*. *Küche* hat den Artikel *die*: *in der Küche*."
   - wrong: Die Apotheke ist neben dem Bank.
     right: Die Apotheke ist neben der Bank.
     why:
-      en: "*Bank* is a *die* noun. In the *Dativ*, *die* becomes *der*, not *dem*."
-      fa: "*Bank* اسم مؤنث (*die*) است. در حالت *Dativ*، *die* به *der* تبدیل می‌شود، نه به *dem*."
+      en: "*Bank* goes with *die*. In the [[dativ]], *die* becomes *der*, not *dem*."
+      fa: "*Bank* با *die* می‌آید. در [[dativ]]، *die* می‌شود *der*، نه *dem*."
       de: "*Bank* hat den Artikel *die*. Im Dativ wird *die* zu *der*, nicht zu *dem*."
   - wrong: Die Bank ist zwischen dem Kino und das Café.
     right: Die Bank ist zwischen dem Kino und dem Café.
     why:
-      en: "After *zwischen* both nouns are in the *Dativ*, the second one too."
-      fa: "پس از *zwischen* هر دو اسم در حالت *Dativ* می‌آیند، اسم دوم نیز."
+      en: "After *zwischen* both nouns are in the [[dativ]], the second one too."
+      fa: "بعد از *zwischen* هر دو اسم در [[dativ]] می‌آیند، اسم دوم هم."
       de: "Nach *zwischen* stehen beide Nomen im Dativ, auch das zweite."
 
 # 20 questions, every question type. A small topic: the spec asks for 15 to 20.
@@ -200,8 +208,8 @@ questions:
     options: [dem, den, der]
     answer: dem
     explanation:
-      en: "*Der Tisch* in the *Dativ* is *dem Tisch*: the cat is somewhere (*Wo?*)."
-      fa: "جای گربه پرسیده می‌شود (*Wo?*)، پس *der Tisch* در حالت *Dativ* می‌آید: *dem Tisch*."
+      en: "The cat is somewhere (*Wo?*), so *der Tisch* is in the [[dativ]]: *dem Tisch*."
+      fa: "سؤال این است که گربه کجاست (*Wo?*)، پس *der Tisch* در [[dativ]] می‌آید: *dem Tisch*."
       de: "Die Katze ist an einem Ort (*Wo?*). *Der Tisch* im Dativ: *dem Tisch*."
   - id: gap-2
     type: gap-fill
@@ -209,8 +217,8 @@ questions:
     options: [der, die, dem]
     answer: der
     explanation:
-      en: "*Die Tür* in the *Dativ* is *der Tür*."
-      fa: "*die Tür* در حالت *Dativ* می‌شود *der Tür*."
+      en: "*Die Tür* in the [[dativ]] is *der Tür*."
+      fa: "*die Tür* در [[dativ]] می‌شود *der Tür*."
       de: "*Die Tür* im Dativ: *der Tür*."
   - id: gap-3
     type: gap-fill
@@ -218,8 +226,8 @@ questions:
     options: [dem, das, den]
     answer: dem
     explanation:
-      en: "*Das Haus* in the *Dativ* is *dem Haus*."
-      fa: "*das Haus* در حالت *Dativ* می‌شود *dem Haus*."
+      en: "*Das Haus* in the [[dativ]] is *dem Haus*."
+      fa: "*das Haus* در [[dativ]] می‌شود *dem Haus*."
       de: "*Das Haus* im Dativ: *dem Haus*."
   - id: gap-4
     type: gap-fill
@@ -227,8 +235,8 @@ questions:
     options: [vor dem, vor das, vor den]
     answer: vor dem
     explanation:
-      en: "We are somewhere (*Wo?*), so *das Kino* is in the *Dativ*: *vor dem Kino*."
-      fa: "جای ما پرسیده می‌شود (*Wo?*)، پس *das Kino* در حالت *Dativ* می‌آید: *vor dem Kino*."
+      en: "We are somewhere (*Wo?*), so *das Kino* is in the [[dativ]]: *vor dem Kino*."
+      fa: "سؤال این است که ما کجا هستیم (*Wo?*)، پس *das Kino* در [[dativ]] می‌آید: *vor dem Kino*."
       de: "Wir sind an einem Ort (*Wo?*). *Das Kino* im Dativ: *vor dem Kino*."
   - id: choice-1
     type: multiple-choice
@@ -236,8 +244,8 @@ questions:
     options: [über, auf, unter]
     answer: über
     explanation:
-      en: "*Über*: higher up, without touching. *Auf* would sit on the table."
-      fa: "*über* یعنی بالای چیزی، بی‌آن‌که به آن بچسبد. *auf* یعنی روی خود میز."
+      en: "*Über* is higher up, without touching. *Auf* would sit on the table itself."
+      fa: "*über* یعنی بالای چیزی، بدون این‌که به آن بچسبد. *auf* یعنی روی خود میز."
       de: "*Über*: oben, ohne Kontakt. *Auf* heißt: direkt auf dem Tisch."
   - id: choice-2
     type: multiple-choice
@@ -245,8 +253,8 @@ questions:
     options: [Im, In, Ins]
     answer: Im
     explanation:
-      en: "*Der Kühlschrank* in the *Dativ* is *dem Kühlschrank*, and *in dem* is shortened to *im*."
-      fa: "*der Kühlschrank* در حالت *Dativ* می‌شود *dem Kühlschrank* و *in dem* کوتاه می‌شود: *im*."
+      en: "*Der Kühlschrank* in the [[dativ]] is *dem Kühlschrank*, and *in dem* is shortened to *im*."
+      fa: "*der Kühlschrank* در [[dativ]] می‌شود *dem Kühlschrank* و *in dem* کوتاه می‌شود: *im*."
       de: "*Der Kühlschrank* im Dativ: *dem Kühlschrank*. *In dem* sagt man kurz: *im*."
   - id: choice-3
     type: multiple-choice
@@ -254,88 +262,88 @@ questions:
     options: [an, auf, in]
     answer: an
     explanation:
-      en: "Something on a wall is *an der Wand*: *an* is for the side of a thing."
-      fa: "برای چیزی که روی دیوار است می‌گوییم *an der Wand*، زیرا *an* برای سطح ایستاده و کنارهٔ چیزهاست."
+      en: "Something on a wall is *an der Wand*, because *an* is for the side of a thing."
+      fa: "برای چیزی که به دیوار است می‌گوییم *an der Wand*، چون *an* برای کنارهٔ چیزهاست."
       de: "Bei einer Wand sagt man *an*: *an der Wand*."
   - id: true-1
     type: true-false
     prompt: Das Handy liegt auf dem Sofa.
     answer: true
     explanation:
-      en: "*Das Sofa* in the *Dativ* is *dem Sofa*. The sentence is correct."
-      fa: "*das Sofa* در حالت *Dativ* می‌شود *dem Sofa*. جمله درست است."
+      en: "*Das Sofa* in the [[dativ]] is *dem Sofa*. The sentence is correct."
+      fa: "*das Sofa* در [[dativ]] می‌شود *dem Sofa*. جمله درست است."
       de: "*Das Sofa* im Dativ: *dem Sofa*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Die Tasse steht auf den Tisch.
     answer: false
     explanation:
-      en: "The cup is somewhere (*Wo?*), so the *Dativ*: *auf dem Tisch*."
-      fa: "جای فنجان پرسیده می‌شود (*Wo?*)، پس حالت *Dativ* می‌آید: *auf dem Tisch*."
+      en: "The cup is somewhere (*Wo?*), so the noun is in the [[dativ]]: *auf dem Tisch*."
+      fa: "سؤال این است که فنجان کجاست (*Wo?*)، پس اسم در [[dativ]] می‌آید: *auf dem Tisch*."
       de: "Die Tasse ist an einem Ort (*Wo?*). Darum Dativ: *auf dem Tisch*."
   - id: true-3
     type: true-false
     prompt: Die Kinder spielen zwischen den Bäumen.
     answer: true
     explanation:
-      en: "*Die Bäume* in the *Dativ* is *den Bäumen*, with *-n* on the noun. The sentence is correct."
-      fa: "*die Bäume* در حالت *Dativ* می‌شود *den Bäumen* و اسم نیز *-n* می‌گیرد. جمله درست است."
+      en: "*Die Bäume* in the [[dativ]] is *den Bäumen*, with *-n* on the noun. The sentence is correct."
+      fa: "*die Bäume* در [[dativ]] می‌شود *den Bäumen* و خود اسم هم *-n* می‌گیرد. جمله درست است."
       de: "*Die Bäume* im Dativ: *den Bäumen*, mit *-n*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Die Schuhe stehen unter ___ (das) Bett.
     answers: [dem]
     explanation:
-      en: "*Das* becomes *dem* in the *Dativ*: *unter dem Bett*."
-      fa: "*das* در حالت *Dativ* می‌شود *dem*: *unter dem Bett*."
+      en: "In the [[dativ]], *das* becomes *dem*: *unter dem Bett*."
+      fa: "در [[dativ]]، *das* می‌شود *dem*: *unter dem Bett*."
       de: "*Das* wird im Dativ zu *dem*: *unter dem Bett*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Wir warten vor ___ (die) Post.
     answers: [der]
     explanation:
-      en: "*Die* becomes *der* in the *Dativ*: *vor der Post*."
-      fa: "*die* در حالت *Dativ* می‌شود *der*: *vor der Post*."
+      en: "In the [[dativ]], *die* becomes *der*: *vor der Post*."
+      fa: "در [[dativ]]، *die* می‌شود *der*: *vor der Post*."
       de: "*Die* wird im Dativ zu *der*: *vor der Post*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Die Bücher stehen ___ (in / das Regal).
     answers: [im Regal, in dem Regal, im, in dem]
     explanation:
-      en: "*In* + *das Regal* in the *Dativ* is *in dem Regal*, almost always said as *im Regal*."
-      fa: "*in* + *das Regal* در حالت *Dativ* می‌شود *in dem Regal* که تقریباً همیشه کوتاه می‌شود: *im Regal*."
+      en: "*In* + *das Regal* in the [[dativ]] is *in dem Regal*, almost always said as *im Regal*."
+      fa: "*in* + *das Regal* در [[dativ]] می‌شود *in dem Regal*، که تقریباً همیشه کوتاه می‌شود *im Regal*."
       de: "*In* + *das Regal* im Dativ: *in dem Regal*. Kurz sagt man fast immer *im Regal*."
   - id: typed-1
     type: typed-answer
     prompt: "Wo? in + die Küche"
     answers: [in der Küche]
     explanation:
-      en: "*Die Küche* in the *Dativ* is *der Küche*. *Im* is only for *der* and *das* nouns."
-      fa: "*die Küche* در حالت *Dativ* می‌شود *der Küche*. *im* فقط با اسم مذکر (*der*) و خنثی (*das*) می‌آید."
+      en: "*Die Küche* in the [[dativ]] is *der Küche*. *Im* is only for nouns with *der* or *das*."
+      fa: "*die Küche* در [[dativ]] می‌شود *der Küche*. *im* فقط با اسم‌هایی می‌آید که *der* یا *das* دارند."
       de: "*Die Küche* im Dativ: *der Küche*. *Im* gibt es nur bei *der* und *das*."
   - id: typed-2
     type: typed-answer
     prompt: "Wo? an + das Fenster"
     answers: [am Fenster, an dem Fenster]
     explanation:
-      en: "*An* + *dem Fenster*, almost always said as *am Fenster*."
-      fa: "*an* + *dem Fenster* که تقریباً همیشه کوتاه می‌شود: *am Fenster*."
+      en: "*An* + *dem Fenster* is almost always said as *am Fenster*."
+      fa: "*an* + *dem Fenster* تقریباً همیشه کوتاه می‌شود: *am Fenster*."
       de: "*An* + *dem Fenster*. Kurz sagt man fast immer *am Fenster*."
   - id: error-1
     type: find-error
     prompt: Der Spiegel hängt an die Wand.
     answer: die
     explanation:
-      en: "The mirror is somewhere (*Wo?*), so *die Wand* is in the *Dativ*: *an der Wand*."
-      fa: "جای آینه پرسیده می‌شود (*Wo?*)، پس *die Wand* در حالت *Dativ* می‌آید: *an der Wand*."
+      en: "The mirror is somewhere (*Wo?*), so *die Wand* is in the [[dativ]]: *an der Wand*."
+      fa: "سؤال این است که آینه کجاست (*Wo?*)، پس *die Wand* در [[dativ]] می‌آید: *an der Wand*."
       de: "Der Spiegel ist an einem Ort (*Wo?*). Darum Dativ: *an der Wand*."
   - id: error-2
     type: find-error
     prompt: Der Supermarkt ist zwischen der Bank und die Post.
     answer: die
     explanation:
-      en: "After *zwischen* both nouns are in the *Dativ*: *und der Post*."
-      fa: "پس از *zwischen* هر دو اسم در حالت *Dativ* می‌آیند: *und der Post*."
+      en: "After *zwischen* both nouns are in the [[dativ]]: *und der Post*."
+      fa: "بعد از *zwischen* هر دو اسم در [[dativ]] می‌آیند: *und der Post*."
       de: "Nach *zwischen* stehen beide Nomen im Dativ: *und der Post*."
   - id: order-1
     type: word-order
@@ -343,8 +351,8 @@ questions:
       - [die Katze, schläft, unter dem Sofa]
       - [unter dem Sofa, schläft, die Katze]
     explanation:
-      en: "The verb comes second. The place can stand first or last."
-      fa: "فعل در جایگاه دوم می‌آید. قید مکان می‌تواند در آغاز یا پایان جمله باشد."
+      en: "The verb stands in [[position-2]]. The place can come first or last."
+      fa: "فعل در [[position-2]] می‌آید. جا می‌تواند اول یا آخر جمله بیاید."
       de: "Das Verb steht an Position 2. Der Ort kann am Anfang oder am Ende stehen."
   - id: order-2
     type: word-order
@@ -352,8 +360,8 @@ questions:
       - [meine Freunde, warten, vor dem Kino]
       - [vor dem Kino, warten, meine Freunde]
     explanation:
-      en: "The verb comes second. The place can stand first or last."
-      fa: "فعل در جایگاه دوم می‌آید. قید مکان می‌تواند در آغاز یا پایان جمله باشد."
+      en: "The verb stands in [[position-2]]. The place can come first or last."
+      fa: "فعل در [[position-2]] می‌آید. جا می‌تواند اول یا آخر جمله بیاید."
       de: "Das Verb steht an Position 2. Der Ort kann am Anfang oder am Ende stehen."
   - id: match-1
     type: matching
@@ -362,8 +370,8 @@ questions:
       - [steht neben ___ Tür, der]
       - [steht zwischen ___ Autos, den]
     explanation:
-      en: "Each thing is somewhere (*Wo?*), so the *Dativ*: *dem Tisch*, *der Tür*, and plural *den Autos*."
-      fa: "در هر سه، جای چیزی پرسیده می‌شود (*Wo?*)، پس حالت *Dativ* می‌آید: *dem Tisch*، *der Tür* و برای جمع *den Autos*."
+      en: "Each thing is somewhere (*Wo?*), so the noun is in the [[dativ]]: *dem Tisch*, *der Tür*, and in the [[plural]] *den Autos*."
+      fa: "در هر سه، سؤال این است که چیزی کجاست (*Wo?*)، پس اسم در [[dativ]] می‌آید: *dem Tisch*، *der Tür* و در [[plural]] *den Autos*."
       de: "Alles ist an einem Ort (*Wo?*). Darum Dativ: *dem Tisch*, *der Tür* und im Plural *den Autos*."
 
 review:

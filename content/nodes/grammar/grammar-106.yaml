@@ -12,33 +12,34 @@ recogniseOnly: false
 prerequisites: [grammar-190, grammar-192]
 title:
   en: "Ordinal numbers"
-  fa: "عددهای ترتیبی"
+  fa: "*Ordinalzahl* (عدد ترتیبی)"
   de: "Ordinalzahlen"
 
 explanations:
   en:
-    rule: >
-      An ordinal number gives the place in a row: *der erste Tag* (the first
-      day). Up to 19 add *-te* to the number: *zweite*, *vierte*, *zehnte*.
-      Four are irregular: *erste* (1st), *dritte* (3rd), *siebte* (7th) and
-      *achte* (8th, with one *t*). From 20 on add *-ste*: *zwanzigste*,
-      *einundzwanzigste*. In writing it is the number with a point: *der 3.
-      Mai*. Like an adjective before a noun it has an ending: *-e* after
-      *der*, *die* and *das* in the *Nominativ* (*die zweite Straße*), and
-      *-en* after *am*, *im*, *zum* and the other *Dativ* forms, after *den*
-      and in the plural (*im dritten Stock*, *die ersten Tage*).
+    rule: |
+      English adds "-th" to a number to give its place in a row: "fourth", "tenth". German adds *-te*: *vierte*, *zehnte*. These are [[ordinalzahl|ordinal numbers]]: *der erste Tag* (the first day).
+    points:
+      - |
+        Up to 19, add *-te* to the number: *zweite*, *vierte*. From 20 on, add *-ste*: *zwanzigste*, *einundzwanzigste*.
+      - |
+        Four have their own form, as "first" and "third" do in English: *erste* (1st), *dritte* (3rd), *siebte* (7th) and *achte* (8th, with one *t*).
+      - |
+        Before a noun the end changes, as with an [[adjektiv]]. After *der*, *die* and *das* in the [[nominativ]] it is *-e*: *die zweite Straße*. After *am*, *im*, *zum* and the other [[dativ]] forms, after *den* and in the [[plural]] it is *-en*: *im dritten Stock*, *die ersten Tage*.
+      - |
+        In figures, a point follows the number: *der 3. Mai* is read *der dritte Mai*.
   fa:
-    rule: >
-      عدد ترتیبی جای چیزی را در یک ردیف نشان می‌دهد: *der erste Tag* (روز
-      اول). همان‌طور که در فارسی به عدد «ـم» افزوده می‌شود («دوم»، «چهارم»)،
-      در آلمانی تا ۱۹ به عدد *-te* افزوده می‌شود: *zweite*، *vierte*،
-      *zehnte*. چهار عدد بی‌قاعده‌اند: *erste* (اول)، *dritte* (سوم)، *siebte*
-      (هفتم) و *achte* (هشتم، با یک *t*). از ۲۰ به بعد *-ste* افزوده می‌شود:
-      *zwanzigste*، *einundzwanzigste*. در نوشتن، عدد با یک نقطه می‌آید: *der
-      3. Mai*. عدد ترتیبی مانند صفتِ پیش از اسم پایانه می‌گیرد: پس از *der*،
-      *die* و *das* در حالت *Nominativ* (حالت فاعلی) *-e* (*die zweite
-      Straße*)، و پس از *am*، *im*، *zum* و دیگر صورت‌های حالت *Dativ*، پس از
-      *den* و در جمع *-en* (*im dritten Stock*، *die ersten Tage*).
+    rule: |
+      در فارسی به عدد «ـم» اضافه می‌کنیم: «چهار» می‌شود «چهارم» و «ده» می‌شود «دهم». در زبان آلمانی به عدد *-te* اضافه می‌شود: *vier* می‌شود *vierte* و *zehn* می‌شود *zehnte*. به این عددها [[ordinalzahl]] می‌گویند: *der erste Tag* (روز اول).
+    points:
+      - |
+        تا ۱۹، *-te* به عدد اضافه می‌شود: *zweite*، *vierte*. از ۲۰ به بعد *-ste* اضافه می‌شود: *zwanzigste*، *einundzwanzigste*.
+      - |
+        چهار عدد شکل خودشان را دارند: *erste* (اول)، *dritte* (سوم)، *siebte* (هفتم) و *achte* (هشتم، با یک *t*). در فارسی هم «اول» از «یک» ساخته نشده است.
+      - |
+        پیش از اسم، آخر [[ordinalzahl]] مثل یک [[adjektiv]] عوض می‌شود. بعد از *der*، *die* و *das* در [[nominativ]]، آخرش *-e* است: *die zweite Straße* (خیابان دوم). بعد از *am*، *im*، *zum* و بقیهٔ شکل‌های [[dativ]]، بعد از *den* و در [[plural]]، آخرش *-en* است: *im dritten Stock* (در طبقهٔ سوم)، *die ersten Tage* (روزهای اول).
+      - |
+        با رقم، بعد از عدد یک نقطه می‌آید: *der 3. Mai* را *der dritte Mai* می‌خوانند (سوم مه).
   de:
     rule: >
       Eine Ordinalzahl sagt, an welcher Stelle etwas steht: *der erste Tag*.
@@ -56,8 +57,8 @@ explanations:
 # go with ein at A1, so there is no column for it.
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Dativ*", fa: "حالت *Dativ*", de: Dativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Dativ*", fa: "*Dativ*", de: Dativ }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der erste Tag (1.), am ersten Tag, Am ersten Tag ist alles neu.]
@@ -104,32 +105,32 @@ mistakes:
   - wrong: Heute ist der dreite Mai.
     right: Heute ist der dritte Mai.
     why:
-      en: "*Drei* gives the irregular *dritte*."
-      fa: "عدد ترتیبیِ *drei* بی‌قاعده است: *dritte*."
+      en: "*Drei* has its own [[ordinalzahl]]: *dritte*."
+      fa: "[[ordinalzahl]] برای *drei* شکل خودش را دارد: *dritte*."
       de: "Von *drei* heißt die Ordinalzahl *dritte*."
   - wrong: Heute ist der einste Juni.
     right: Heute ist der erste Juni.
     why:
-      en: "*Eins* gives the irregular *erste*."
-      fa: "عدد ترتیبیِ *eins* بی‌قاعده است: *erste*."
+      en: "*Eins* has its own [[ordinalzahl]]: *erste*."
+      fa: "[[ordinalzahl]] برای *eins* شکل خودش را دارد: *erste*."
       de: "Von *eins* heißt die Ordinalzahl *erste*."
   - wrong: Der August ist der achtte Monat.
     right: Der August ist der achte Monat.
     why:
       en: "*Acht* already ends in *t*, so only *-e* is added: *achte*."
-      fa: "*acht* خودش به *t* ختم می‌شود، پس فقط *-e* افزوده می‌شود: *achte*."
+      fa: "*acht* خودش به *t* تمام می‌شود، پس فقط *-e* اضافه می‌شود: *achte*."
       de: "*Acht* endet schon auf *t*. Darum kommt nur *-e* dazu: *achte*."
   - wrong: Heute ist der zwanzigte Mai.
     right: Heute ist der zwanzigste Mai.
     why:
-      en: "From 20 on the ending is *-ste*: *zwanzigste*."
-      fa: "از ۲۰ به بعد *-ste* افزوده می‌شود: *zwanzigste*."
+      en: "From 20 on, add *-ste*: *zwanzigste*."
+      fa: "از ۲۰ به بعد *-ste* اضافه می‌شود: *zwanzigste*."
       de: "Ab 20 kommt *-ste* dazu: *zwanzigste*."
   - wrong: Ich bin zum erste Mal hier.
     right: Ich bin zum ersten Mal hier.
     why:
-      en: "After *zum* (*zu dem*, a *Dativ*) the ending is *-en*: *zum ersten Mal*."
-      fa: "پس از *zum* (کوتاه‌شدهٔ *zu dem*، حالت *Dativ*) پایانه *-en* است: *zum ersten Mal*."
+      en: "*Zum* is short for *zu dem*, a [[dativ]], so the ending is *-en*: *zum ersten Mal*."
+      fa: "*zum* کوتاه‌شدهٔ *zu dem* است، یعنی یک [[dativ]]. پس آخر عدد *-en* می‌شود: *zum ersten Mal*."
       de: "Nach *zum* (*zu dem*, Dativ) ist die Endung *-en*: *zum ersten Mal*."
 
 # 21 questions.
@@ -140,8 +141,8 @@ questions:
     options: [dritte, dreite, dreiste]
     answer: dritte
     explanation:
-      en: "*Drei* gives the irregular *dritte*."
-      fa: "عدد ترتیبیِ *drei* بی‌قاعده است: *dritte*."
+      en: "*Drei* has its own [[ordinalzahl]]: *dritte*."
+      fa: "[[ordinalzahl]] برای *drei* شکل خودش را دارد: *dritte*."
       de: "Von *drei* heißt die Ordinalzahl *dritte*."
   - id: gap-2
     type: gap-fill
@@ -149,8 +150,8 @@ questions:
     options: [zweiten, zweite, zweiter]
     answer: zweiten
     explanation:
-      en: "After *im* (*in dem*, a *Dativ*) the ending is *-en*."
-      fa: "پس از *im* (کوتاه‌شدهٔ *in dem*، حالت *Dativ*) پایانه *-en* است."
+      en: "*Im* is short for *in dem*, a [[dativ]], so the ending is *-en*: *zweiten*."
+      fa: "*im* کوتاه‌شدهٔ *in dem* است، یعنی یک [[dativ]]. پس آخر عدد *-en* است: *zweiten*."
       de: "Nach *im* (*in dem*, Dativ) ist die Endung *-en*."
   - id: gap-3
     type: gap-fill
@@ -159,7 +160,7 @@ questions:
     answer: ersten
     explanation:
       en: "*Eins* gives *erste*, and after *zum* it ends in *-en*: *zum ersten Mal*."
-      fa: "عدد ترتیبیِ *eins* می‌شود *erste* و پس از *zum* پایانهٔ *-en* می‌گیرد: *zum ersten Mal*."
+      fa: "[[ordinalzahl]] برای *eins* می‌شود *erste*. بعد از *zum* آخرش *-en* می‌گیرد: *zum ersten Mal*."
       de: "Von *eins* heißt es *erste*, nach *zum* mit *-en*: *zum ersten Mal*."
   - id: gap-4
     type: gap-fill
@@ -168,7 +169,7 @@ questions:
     answer: achte
     explanation:
       en: "*Acht* already ends in *t*, so only *-e* is added: *achte*."
-      fa: "*acht* خودش به *t* ختم می‌شود، پس فقط *-e* افزوده می‌شود: *achte*."
+      fa: "*acht* خودش به *t* تمام می‌شود، پس فقط *-e* اضافه می‌شود: *achte*."
       de: "*Acht* endet schon auf *t*. Darum nur *-e*: *achte*."
   - id: gap-5
     type: gap-fill
@@ -176,8 +177,8 @@ questions:
     options: [zwanzigste, zwanzigte, zwanzigen]
     answer: zwanzigste
     explanation:
-      en: "From 20 on the ending is *-ste*: *zwanzigste*."
-      fa: "از ۲۰ به بعد *-ste* افزوده می‌شود: *zwanzigste*."
+      en: "From 20 on, add *-ste*: *zwanzigste*."
+      fa: "از ۲۰ به بعد *-ste* اضافه می‌شود: *zwanzigste*."
       de: "Ab 20 kommt *-ste* dazu: *zwanzigste*."
   - id: choice-1
     type: multiple-choice
@@ -185,8 +186,8 @@ questions:
     options: [der erste Mai, der eins Mai, der einste Mai]
     answer: der erste Mai
     explanation:
-      en: "*1.* is read as the ordinal *erste*."
-      fa: "*1.* را با عدد ترتیبی می‌خوانند: *erste*."
+      en: "*1.* is read as the [[ordinalzahl]] *erste*."
+      fa: "*1.* را به شکل [[ordinalzahl]] می‌خوانند: *erste*."
       de: "*1.* liest man als Ordinalzahl: *erste*."
   - id: choice-2
     type: multiple-choice
@@ -195,7 +196,7 @@ questions:
     answer: am dritten Oktober
     explanation:
       en: "*3.* is *dritte*, and after *am* it ends in *-en*: *am dritten*."
-      fa: "*3.* می‌شود *dritte* و پس از *am* پایانهٔ *-en* می‌گیرد: *am dritten*."
+      fa: "*3.* می‌شود *dritte* و بعد از *am* آخرش *-en* می‌گیرد: *am dritten*."
       de: "*3.* ist *dritte*, nach *am* mit *-en*: *am dritten*."
   - id: true-1
     type: true-false
@@ -203,7 +204,7 @@ questions:
     answer: true
     explanation:
       en: "*Fünf* + *-te*, and *-en* after *im*. The sentence is correct."
-      fa: "*fünf* + *-te* و پس از *im* پایانهٔ *-en*. جمله درست است."
+      fa: "*fünf* + *-te*، و بعد از *im* آخرش *-en* می‌گیرد. جمله درست است."
       de: "*Fünf* + *-te*, nach *im* mit *-en*. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -211,7 +212,7 @@ questions:
     answer: true
     explanation:
       en: "*Sieben* gives *siebte*, with *-e* after *der*. The sentence is correct."
-      fa: "عدد ترتیبیِ *sieben* می‌شود *siebte* و پس از *der* پایانهٔ *-e* دارد. جمله درست است."
+      fa: "[[ordinalzahl]] برای *sieben* می‌شود *siebte* و بعد از *der* آخرش *-e* است. جمله درست است."
       de: "Von *sieben* heißt es *siebte*, nach *der* mit *-e*. Der Satz ist richtig."
   - id: true-3
     type: true-false
@@ -219,23 +220,23 @@ questions:
     answer: false
     explanation:
       en: "After *am* the ending is *-en*: *am zweiten Mai*."
-      fa: "پس از *am* پایانه *-en* است: *am zweiten Mai*."
+      fa: "بعد از *am* آخر عدد *-en* است: *am zweiten Mai*."
       de: "Nach *am* ist die Endung *-en*: *am zweiten Mai*."
   - id: true-4
     type: true-false
     prompt: Die ersten Tage sind schwer.
     answer: true
     explanation:
-      en: "In the plural the ending is *-en*: *die ersten Tage*. The sentence is correct."
-      fa: "در جمع پایانه *-en* است: *die ersten Tage*. جمله درست است."
+      en: "In the [[plural]] the ending is *-en*: *die ersten Tage*. The sentence is correct."
+      fa: "در [[plural]] آخر عدد *-en* است: *die ersten Tage*. جمله درست است."
       de: "Im Plural ist die Endung *-en*: *die ersten Tage*. Der Satz ist richtig."
   - id: true-5
     type: true-false
     prompt: Heute ist der neunzehnste Juli.
     answer: false
     explanation:
-      en: "Up to 19 the ending is *-te*: *neunzehnte*."
-      fa: "تا ۱۹ به عدد *-te* افزوده می‌شود: *neunzehnte*."
+      en: "Up to 19, add *-te*: *neunzehnte*."
+      fa: "تا ۱۹، *-te* به عدد اضافه می‌شود: *neunzehnte*."
       de: "Bis 19 kommt *-te* dazu: *neunzehnte*."
   - id: typed-gap-1
     type: typed-gap-fill
@@ -243,7 +244,7 @@ questions:
     answers: [erste]
     explanation:
       en: "*1.* is *erste*, with *-e* after *der*."
-      fa: "*1.* می‌شود *erste* و پس از *der* پایانهٔ *-e* دارد."
+      fa: "*1.* می‌شود *erste* و بعد از *der* آخرش *-e* است."
       de: "*1.* ist *erste*, nach *der* mit *-e*."
   - id: typed-gap-2
     type: typed-gap-fill
@@ -251,7 +252,7 @@ questions:
     answers: [siebten, siebenten]
     explanation:
       en: "*7.* is *siebte*, and after *am* it ends in *-en*: *siebten*."
-      fa: "*7.* می‌شود *siebte* و پس از *am* پایانهٔ *-en* می‌گیرد: *siebten*."
+      fa: "*7.* می‌شود *siebte* و بعد از *am* آخرش *-en* می‌گیرد: *siebten*."
       de: "*7.* ist *siebte*, nach *am* mit *-en*: *siebten*."
   - id: typed-gap-3
     type: typed-gap-fill
@@ -259,15 +260,15 @@ questions:
     answers: [dritten]
     explanation:
       en: "*3.* is *dritte*, and after *im* it ends in *-en*: *dritten*."
-      fa: "*3.* می‌شود *dritte* و پس از *im* پایانهٔ *-en* می‌گیرد: *dritten*."
+      fa: "*3.* می‌شود *dritte* و بعد از *im* آخرش *-en* می‌گیرد: *dritten*."
       de: "*3.* ist *dritte*, nach *im* mit *-en*: *dritten*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Der Kurs beginnt am ___ (21.) September.
     answers: [einundzwanzigsten]
     explanation:
-      en: "From 20 on add *-ste*; after *am* it ends in *-en*: *einundzwanzigsten*."
-      fa: "از ۲۰ به بعد *-ste* افزوده می‌شود و پس از *am* پایانه *-en* است: *einundzwanzigsten*."
+      en: "From 20 on, add *-ste*, and after *am* it ends in *-en*: *einundzwanzigsten*."
+      fa: "از ۲۰ به بعد *-ste* اضافه می‌شود و بعد از *am* آخرش *-en* می‌گیرد: *einundzwanzigsten*."
       de: "Ab 20 kommt *-ste* dazu, nach *am* mit *-en*: *einundzwanzigsten*."
   - id: error-1
     type: find-error
@@ -275,15 +276,15 @@ questions:
     answer: vierte
     explanation:
       en: "After *am* the ending is *-en*: *am vierten Juli*."
-      fa: "پس از *am* پایانه *-en* است: *am vierten Juli*."
+      fa: "بعد از *am* آخر عدد *-en* است: *am vierten Juli*."
       de: "Nach *am* ist die Endung *-en*: *am vierten Juli*."
   - id: error-2
     type: find-error
     prompt: Der Dezember ist der zwölfste Monat.
     answer: zwölfste
     explanation:
-      en: "Up to 19 the ending is *-te*: *zwölfte*."
-      fa: "تا ۱۹ به عدد *-te* افزوده می‌شود: *zwölfte*."
+      en: "Up to 19, add *-te*: *zwölfte*."
+      fa: "تا ۱۹، *-te* به عدد اضافه می‌شود: *zwölfte*."
       de: "Bis 19 kommt *-te* dazu: *zwölfte*."
   - id: order-1
     type: word-order
@@ -291,8 +292,8 @@ questions:
       - [wohnst, du, im dritten Stock]
     end: "?"
     explanation:
-      en: "A yes/no question starts with the verb, then the subject."
-      fa: "پرسش بله/نه با فعل شروع می‌شود و پس از آن فاعل می‌آید."
+      en: "A [[ja-nein-frage]] starts with the verb, then the [[subjekt]]."
+      fa: "[[ja-nein-frage]] با فعل شروع می‌شود و بعد از آن [[subjekt]] می‌آید."
       de: "Eine Ja/Nein-Frage beginnt mit dem Verb, dann kommt das Subjekt."
   - id: order-2
     type: word-order
@@ -300,8 +301,8 @@ questions:
       - [der Kurs, beginnt, am ersten Montag]
       - [am ersten Montag, beginnt, der Kurs]
     explanation:
-      en: "The verb is in position 2. The time can stand first or last."
-      fa: "فعل در جایگاه دوم است. قید زمان می‌تواند در آغاز یا پایان جمله بیاید."
+      en: "The verb is in [[position-2]]. The time, *am ersten Montag*, can stand first or last."
+      fa: "فعل در [[position-2]] است. زمان، یعنی *am ersten Montag*، می‌تواند اول یا آخر جمله بیاید."
       de: "Das Verb steht auf Position 2. Die Zeit kann am Anfang oder am Ende stehen."
   - id: match-1
     type: matching
@@ -311,8 +312,8 @@ questions:
       - ["7.", siebte]
       - ["20.", zwanzigste]
     explanation:
-      en: "*Erste*, *dritte* and *siebte* are irregular; from 20 on the ending is *-ste*."
-      fa: "*erste*، *dritte* و *siebte* بی‌قاعده‌اند؛ از ۲۰ به بعد *-ste* افزوده می‌شود."
+      en: "*Erste*, *dritte* and *siebte* have their own forms. From 20 on, add *-ste*."
+      fa: "*erste*، *dritte* و *siebte* شکل خودشان را دارند. از ۲۰ به بعد *-ste* اضافه می‌شود."
       de: "*Erste*, *dritte* und *siebte* sind besonders. Ab 20 kommt *-ste* dazu."
 
 review:

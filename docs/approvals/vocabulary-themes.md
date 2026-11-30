@@ -174,7 +174,7 @@ Bold lines are the vocabulary chapters. "A1-W3" means: the third vocabulary chap
 
 #### A1-W1 Words: people and first contacts
 
-Persian: واژه‌ها: آدم‌ها و نخستین آشنایی  
+Persian: کلمه‌ها: آدم‌ها و اولین آشنایی  
 Simple German: Wörter: Menschen und erste Kontakte  
 Comes after the grammar chapter: "First sentences and questions"  
 5 nodes, 117 words:
@@ -196,7 +196,7 @@ das Land · Deutschland · Europa · das Ausland · die Welt · die Heimat · de
 
 #### A1-W2 Words: numbers and time
 
-Persian: واژه‌ها: عدد و زمان  
+Persian: کلمه‌ها: عدد و زمان  
 Simple German: Wörter: Zahlen und Zeit  
 Comes after the grammar chapter: "Numbers, dates and time"  
 5 nodes, 115 words:
@@ -213,12 +213,12 @@ der Tag · der Morgen · der Vormittag · der Mittag · der Nachmittag · der Ab
 **A1-W2.4 Months, seasons and the year** · ماه‌ها، فصل‌ها و سال · Monate, Jahreszeiten und das Jahr · 22 words  
 der Januar · der Februar · der März · der April · der Mai · der Juni · der Juli · der August · der September · der Oktober · der November · der Dezember · das Jahr · der Frühling · das Frühjahr · der Sommer · der Herbst · der Winter · das Datum · die Zeit · der Anfang · das Ende
 
-**A1-W2.5 Now, soon, always: words for time** · حالا، زود، همیشه: واژه‌های زمان · Jetzt, bald, immer: Wörter für die Zeit · 26 words  
+**A1-W2.5 Now, soon, always: words for time** · حالا، زود، همیشه: کلمه‌های زمان · Jetzt, bald, immer: Wörter für die Zeit · 26 words  
 jetzt · bald · sofort · gleich · später · früher · spät · immer · oft · nie · einmal · schon · noch · lange · zurzeit · gerade · dann · pünktlich · dauern · anfangen · beginnen · aufhören · enden · der Schluss · letzte · nächste
 
 #### A1-W3 Words: food, home and shopping
 
-Persian: واژه‌ها: خوراک، خانه و خرید  
+Persian: کلمه‌ها: خوراک، خانه و خرید  
 Simple German: Wörter: Essen, Wohnen und Einkaufen  
 Comes after the grammar chapter: "More articles: mein, dieser, welcher"  
 6 nodes, 145 words:
@@ -243,7 +243,7 @@ das Gramm · das Kilogramm · das Pfund · der Liter · der Meter · der Zentime
 
 #### A1-W4 Words: everyday life
 
-Persian: واژه‌ها: زندگی روزمره  
+Persian: کلمه‌ها: زندگی روزمره  
 Simple German: Wörter: Alltag  
 Comes after the grammar chapter: "Modal verbs and polite wishes"  
 7 nodes, 162 words:
@@ -271,7 +271,7 @@ das Wetter · die Sonne · der Regen · regnen · der Wind · scheinen · der Gr
 
 #### A1-W5 Words: town and travel
 
-Persian: واژه‌ها: شهر و سفر  
+Persian: کلمه‌ها: شهر و سفر  
 Simple German: Wörter: Stadt und Reisen  
 Comes after the grammar chapter: "Prepositions"  
 5 nodes, 120 words:
@@ -279,7 +279,7 @@ Comes after the grammar chapter: "Prepositions"
 **A1-W5.1 In town** · در شهر · In der Stadt · 23 words  
 die Stadt · das Dorf · die Straße · der Platz · die Bank · die Post · die Polizei · das Kino · das Schwimmbad · die Bäckerei · der Kiosk · der Kindergarten · die Halle · die Disco · das Schild · der Automat · die Sehenswürdigkeit · besichtigen · die Führung · der Eintritt · die Information · die Auskunft · der Schalter
 
-**A1-W5.2 Left, right, here, there** · چپ، راست، اینجا، آنجا · Links, rechts, hier, dort · 22 words  
+**A1-W5.2 Left, right, here, there** · چپ، راست، این‌جا، آن‌جا · Links, rechts, hier, dort · 22 words  
 links · rechts · geradeaus · hier · dort · da · oben · unten · hinten · daneben · draußen · weit · zurück · weiter · weg · die Ecke · die Mitte · suchen · finden · gehen · laufen · bleiben
 
 **A1-W5.3 Bus and train** · اتوبوس و قطار · Bus und Bahn · 25 words  
@@ -293,7 +293,7 @@ der Brief · die Karte · die Briefmarke · der Absender · der Empfänger · sc
 
 #### A1-W6 Words: small words and useful verbs
 
-Persian: واژه‌ها: واژه‌های کوچک و فعل‌های پرکاربرد  
+Persian: کلمه‌ها: کلمه‌های کوچک و فعل‌های پرکاربرد  
 Simple German: Wörter: kleine Wörter und wichtige Verben  
 Comes after the grammar chapter: "Pronouns"  
 6 nodes, 129 words:
@@ -307,7 +307,7 @@ dürfen · können · müssen · sollen · wollen · möchten · mögen · brauc
 **A1-W6.3 I, you, my, this: pronouns and articles** · من، تو، مالِ من، این: ضمیرها و حرف‌های تعریف · Ich, du, mein, dieser: Pronomen und Artikel · 24 words  
 ich · er · es · sie · Sie · wir · ihr · man · dich · dir · sich · mein · dein · unser · euer · der · ein · kein · dieser · jeder · alle · andere · beide · nichts
 
-**A1-W6.4 Question words and connecting words** · واژه‌های پرسشی و واژه‌های ربط · Fragewörter und Verbindungswörter · 20 words  
+**A1-W6.4 Question words and connecting words** · کلمه‌های پرسشی و کلمه‌های ربط · Fragewörter und Verbindungswörter · 20 words  
 wer · was · wann · warum · wie · wo · woher · wohin · welcher · was für ein · und · oder · aber · denn · also · auch · nicht · nur · sehr · so
 
 **A1-W6.5 Prepositions** · حرف‌های اضافه · Präpositionen · 21 words  
@@ -320,7 +320,7 @@ gut · schlecht · besser · beste · einfach · normal · klar · wunderbar · 
 
 #### A2-W1 Words: people, feelings and opinions
 
-Persian: واژه‌ها: آدم‌ها، احساس‌ها و نظرها  
+Persian: کلمه‌ها: آدم‌ها، احساس‌ها و نظرها  
 Simple German: Wörter: Menschen, Gefühle und Meinungen  
 Comes after the grammar chapter: "The past: all verbs"  
 6 nodes, 153 words:
@@ -328,13 +328,13 @@ Comes after the grammar chapter: "The past: all verbs"
 **A2-W1.1 Relatives and relationships** · خویشاوندان و رابطه‌ها · Verwandte und Beziehungen · 26 words  
 der Onkel · die Tante · der Cousin · die Cousine · der Enkel · die Mama · der Papa · der Ehepartner · das Paar · der Nachbar · die Person · der Besuch · der Kontakt · der Rentner · geschieden · getrennt · schwanger · sich verlieben · (sich) streiten · sterben · der Babysitter · das Taschengeld · jemand · niemand · (sich) unterhalten · verabredet
 
-**A2-W1.2 What people are like** · آدم‌ها چه‌جور هستند · Wie Menschen sind · 27 words  
+**A2-W1.2 What people are like** · آدم‌ها چطورند · Wie Menschen sind · 27 words  
 nett · sympathisch · freundlich · klug · intelligent · dumm · blöd · faul · fleißig · streng · komisch · witzig · sportlich · aktiv · romantisch · nervös · vorsichtig · berühmt · beliebt · reich · arm · blond · dick · dünn · hässlich · stark · schwach
 
 **A2-W1.3 Feelings** · احساس‌ها · Gefühle · 25 words  
 die Angst · die Lust · der Spaß · der Stress · die Ruhe · der Traum · der Wunsch · froh · traurig · (sich) ärgern · (sich) fühlen · hoffen · hoffentlich · weinen · träumen · (sich) wünschen · schimpfen · sich beschweren · sich bedanken · leidtun · schade · egal · die Lüge · lügen · stören
 
-**A2-W1.4 Great or terrible? Saying how something is** · عالی یا افتضاح؟ گفتنِ اینکه چیزی چطور است · Toll oder schrecklich? Sagen, wie etwas ist · 26 words  
+**A2-W1.4 Great or terrible? Saying how something is** · عالی یا افتضاح؟ گفتنِ این‌که چیزی چطور است · Toll oder schrecklich? Sagen, wie etwas ist · 26 words  
 furchtbar · schrecklich · schlimm · toll · super · fantastisch · langweilig · interessant · spannend · aufregend · stressig · echt · wirklich · total · ganz · besonders · typisch · modern · praktisch · nützlich · notwendig · schwierig · gefährlich · wahr · schädlich · bequem
 
 **A2-W1.5 Opinions and advice** · نظر و توصیه · Meinungen und Ratschläge · 26 words  
@@ -345,7 +345,7 @@ reden · berichten · beschreiben · (sich) erinnern · vergessen · merken · n
 
 #### A2-W2 Words: home, food and clothes
 
-Persian: واژه‌ها: خانه، خوراک و لباس  
+Persian: کلمه‌ها: خانه، خوراک و لباس  
 Simple German: Wörter: Wohnen, Essen und Kleidung  
 Comes after the grammar chapter: "Dativ, objects and their order"  
 6 nodes, 147 words:
@@ -370,7 +370,7 @@ der Supermarkt · das Kaufhaus · das Einkaufszentrum · der Markt · der Flohma
 
 #### A2-W3 Words: free time and media
 
-Persian: واژه‌ها: اوقات فراغت و رسانه‌ها  
+Persian: کلمه‌ها: اوقات فراغت و رسانه‌ها  
 Simple German: Wörter: Freizeit und Medien  
 Comes after the grammar chapter: "Reflexive verbs and verbs with prepositions"  
 5 nodes, 107 words:
@@ -392,7 +392,7 @@ das Fest · die Feier · der Feiertag · Weihnachten · Ostern · Silvester · N
 
 #### A2-W4 Words: health, town and nature
 
-Persian: واژه‌ها: سلامت، شهر و طبیعت  
+Persian: کلمه‌ها: سلامت، شهر و طبیعت  
 Simple German: Wörter: Gesundheit, Stadt und Natur  
 Comes after the grammar chapter: "Prepositions and directions"  
 5 nodes, 111 words:
@@ -414,7 +414,7 @@ die Natur · die Landschaft · der Berg · der Fluss · die Insel · der Strand 
 
 #### A2-W5 Words: school and work
 
-Persian: واژه‌ها: مدرسه و کار  
+Persian: کلمه‌ها: مدرسه و کار  
 Simple German: Wörter: Schule und Arbeit  
 Comes after the grammar chapter: "Polite requests and advice (Konjunktiv II)"  
 3 nodes, 74 words:
@@ -430,7 +430,7 @@ das Büro · der/die Angestellte · der Mitarbeiter · der Handwerker · der Mec
 
 #### A2-W6 Words: time, connecting words and amounts
 
-Persian: واژه‌ها: زمان، واژه‌های ربط و مقدار  
+Persian: کلمه‌ها: زمان، کلمه‌های ربط و مقدار  
 Simple German: Wörter: Zeit, Verbindungswörter und Mengen  
 Comes after the grammar chapter: "Subordinate clauses"  
 4 nodes, 96 words:
@@ -438,10 +438,10 @@ Comes after the grammar chapter: "Subordinate clauses"
 **A2-W6.1 When and how often** · کِی و چند وقت یک‌بار · Wann und wie oft · 22 words  
 montags · dienstags · mittwochs · donnerstags · freitags · samstags · sonntags · morgens · vormittags · mittags · nachmittags · abends · nachts · übermorgen · vorgestern · früh · zweimal · dreimal · viermal · manchmal · meistens · das Mal
 
-**A2-W6.2 First, then, suddenly: the order of events** · اول، بعد، ناگهان: ترتیب رویدادها · Zuerst, dann, plötzlich: die Reihenfolge · 23 words  
+**A2-W6.2 First, then, suddenly: the order of events** · اول، بعد، ناگهان: ترتیب اتفاق‌ها · Zuerst, dann, plötzlich: die Reihenfolge · 23 words  
 damals · endlich · plötzlich · zuerst · zuletzt · vorher · vorbei · wieder · erst · erstens · zweitens · drittens · viertens · beenden · verschieben · passieren · klappen · versuchen · planen · (sich) vorbereiten · organisieren · sich beeilen · lassen
 
-**A2-W6.3 Because, that, if: connecting words** · چون، که، اگر: واژه‌های ربط · Weil, dass, wenn: Verbindungswörter · 25 words  
+**A2-W6.3 Because, that, if: connecting words** · چون، که، اگر: کلمه‌های ربط · Weil, dass, wenn: Verbindungswörter · 25 words  
 als · dass · weil · wenn · deshalb · außerdem · sonst · doch · mal · sogar · eigentlich · außer · wegen · anders · selbst · eigen · einzeln · verschieden · her · hin · heraus · herein · dabei · genau · fast
 
 **A2-W6.4 Countries, numbers and amounts** · کشورها، عددها و مقدارها · Länder, Zahlen und Mengen · 26 words  
@@ -451,7 +451,7 @@ als · dass · weil · wenn · deshalb · außerdem · sonst · doch · mal · s
 
 #### B1-W1 Words: people and feelings
 
-Persian: واژه‌ها: آدم‌ها و احساس‌ها  
+Persian: کلمه‌ها: آدم‌ها و احساس‌ها  
 Simple German: Wörter: Menschen und Gefühle  
 Comes after the grammar chapter: "Past and future tenses"  
 7 nodes, 173 words:
@@ -479,7 +479,7 @@ das Verhalten · sich verhalten · die Gewohnheit · gewöhnen · gewohnt · die
 
 #### B1-W2 Words: body and health
 
-Persian: واژه‌ها: بدن و سلامت  
+Persian: کلمه‌ها: بدن و سلامت  
 Simple German: Wörter: Körper und Gesundheit  
 Comes after the grammar chapter: "Time clauses"  
 5 nodes, 130 words:
@@ -501,7 +501,7 @@ die Senioren (Pl.) · die Rente · in Rente gehen · in Pension gehen · pension
 
 #### B1-W3 Words: home, food and shopping
 
-Persian: واژه‌ها: خانه، خوراک و خرید  
+Persian: کلمه‌ها: خانه، خوراک و خرید  
 Simple German: Wörter: Wohnen, Essen und Einkaufen  
 Comes after the grammar chapter: "Clauses of reason, contrast, condition and result"  
 9 nodes, 214 words:
@@ -509,7 +509,7 @@ Comes after the grammar chapter: "Clauses of reason, contrast, condition and res
 **B1-W3.1 The building** · ساختمان · Das Gebäude · 26 words  
 das Gebäude · das Dach · die Wand · die Mauer · der Boden · die Decke · der Flur · der Gang · der Korridor · das Treppenhaus · der Lift · die Etage · das EG · das OG · das UG · die Terrasse · der Hof · das Grundstück · die Klingel · klingeln · klopfen · der Briefkasten · die Steckdose · der Stecker · heizen · die Klimaanlage
 
-**B1-W3.2 Where and how you live** · کجا و چطور زندگی می‌کنی · Wo und wie man wohnt · 20 words  
+**B1-W3.2 Where and how you live** · کجا و چطور زندگی می‌کنید · Wo und wie man wohnt · 20 words  
 der Mieter · die Vermietung · der Hausmeister · der Bewohner · die WG · der Wohnort · der Wohnsitz · das Zuhause · die Einrichtung · einrichten · möbliert · der Vorort · die Umgebung · die Gegend · die Lage · zentral · städtisch · der Bau · die Hütte · der Zugang
 
 **B1-W3.3 Furniture, pots and boxes** · مبلمان، ظرف‌ها و جعبه‌ها · Möbel, Töpfe und Kisten · 23 words  
@@ -535,7 +535,7 @@ der Einkauf · der Kauf · der Käufer · die Ware · die Marke · die Auswahl �
 
 #### B1-W4 Words: school, learning and science
 
-Persian: واژه‌ها: مدرسه، یادگیری و علم  
+Persian: کلمه‌ها: مدرسه، یادگیری و علم  
 Simple German: Wörter: Schule, Lernen und Wissenschaft  
 Comes after the grammar chapter: "Connectors and negation"  
 5 nodes, 119 words:
@@ -557,7 +557,7 @@ die Wissenschaft · der Wissenschaftler · die Forschung · die Studie · die Th
 
 #### B1-W5 Words: time, connecting words and amounts
 
-Persian: واژه‌ها: زمان، واژه‌های ربط و مقدار  
+Persian: کلمه‌ها: زمان، کلمه‌های ربط و مقدار  
 Simple German: Wörter: Zeit, Verbindungswörter und Mengen  
 Comes after the grammar chapter: "Two-part connectors"  
 8 nodes, 195 words:
@@ -568,13 +568,13 @@ der Monat · der Augenblick · der Zeitpunkt · die Dauer · der Beginn · anfan
 **B1-W5.2 How often and how long** · چند وقت یک‌بار و چه مدت · Wie oft und wie lange · 26 words  
 jedes Mal · jederzeit · endgültig · vorläufig · rechtzeitig · spätestens · gleichzeitig · dauernd · ständig · häufig · selten · regelmäßig · gewöhnlich · normalerweise · stündlich · wöchentlich · monatlich · jährlich · wochentags · werktags · sonnabends · ewig · fortsetzen · die Fortsetzung · noch mal · nochmals
 
-**B1-W5.3 Although, as soon as, in order to: conjunctions** · اگرچه، همین‌که، برای اینکه: حرف‌های ربط · Obwohl, sobald, um … zu: Konjunktionen · 21 words  
+**B1-W5.3 Although, as soon as, in order to: conjunctions** · اگرچه، همین‌که، برای این‌که: حرف‌های ربط · Obwohl, sobald, um … zu: Konjunktionen · 21 words  
 sobald · solange · bevor · nachdem · während · falls · indem · ob · obwohl · sodass · damit · als ob · sondern · entweder … oder · weder … noch · sowohl … als auch · je … desto · um … zu · soviel · statt · trotz
 
 **B1-W5.4 However, therefore, by the way: linking a text** · با این حال، بنابراین، راستی: پیوند دادن متن · Jedoch, deshalb, übrigens: Texte verbinden · 21 words  
 jedoch · trotzdem · deswegen · daher · nämlich · zwar · allerdings · einerseits · andererseits · übrigens · weshalb · wieso · worüber · worum · ebenfalls · ebenso · genauso · gleichfalls · vor allem · schließlich · nebenbei
 
-**B1-W5.5 Quite, hardly, absolutely: words of degree** · نسبتاً، به‌سختی، کاملاً: واژه‌های شدت · Ziemlich, kaum, absolut: Gradwörter · 25 words  
+**B1-W5.5 Quite, hardly, absolutely: words of degree** · نسبتاً، به‌سختی، کاملاً: کلمه‌های شدت · Ziemlich, kaum, absolut: Gradwörter · 25 words  
 absolut · völlig · komplett · ziemlich · relativ · extrem · wahnsinnig · unglaublich · kaum · beinahe · möglichst · eher · halt · wohl · bloß · gar · umso · je · jeweils · meinetwegen · sowieso · überhaupt · selbstverständlich · eindeutig · offenbar
 
 **B1-W5.6 How much? About, at most, in total** · چقدر؟ حدوداً، حداکثر، در مجموع · Wie viel? Ungefähr, höchstens, insgesamt · 26 words  
@@ -588,7 +588,7 @@ die Form · der Kreis · das Kreuz · die Fläche · der Rand · das Loch · eck
 
 #### B1-W6 Words: work, money and offices
 
-Persian: واژه‌ها: کار، پول و اداره‌ها  
+Persian: کلمه‌ها: کار، پول و اداره‌ها  
 Simple German: Wörter: Arbeit, Geld und Ämter  
 Comes after the grammar chapter: "Genitiv and special nouns"  
 9 nodes, 220 words:
@@ -622,7 +622,7 @@ die Versicherung · versichern · der Anspruch · die Bedingung · gelten · die
 
 #### B1-W7 Words: traffic, travel and nature
 
-Persian: واژه‌ها: ترافیک، سفر و طبیعت  
+Persian: کلمه‌ها: ترافیک، سفر و طبیعت  
 Simple German: Wörter: Verkehr, Reisen und Natur  
 Comes after the grammar chapter: "Prepositions"  
 8 nodes, 180 words:
@@ -653,7 +653,7 @@ der Bauernhof · der Bauer · die Ernte · die Landwirtschaft · pflanzen · wac
 
 #### B1-W8 Words: media, arts and free time
 
-Persian: واژه‌ها: رسانه‌ها، هنر و اوقات فراغت  
+Persian: کلمه‌ها: رسانه‌ها، هنر و اوقات فراغت  
 Simple German: Wörter: Medien, Kunst und Freizeit  
 Comes after the grammar chapter: "Adjectives and participles"  
 8 nodes, 181 words:
@@ -684,7 +684,7 @@ die Aktivität · der Spielplatz · das Spielzeug · die Puppe · das Puzzle · 
 
 #### B1-W9 Words: thinking and discussing
 
-Persian: واژه‌ها: فکر کردن و بحث کردن  
+Persian: کلمه‌ها: فکر کردن و بحث کردن  
 Simple German: Wörter: Denken und Diskutieren  
 Comes after the grammar chapter: "Relative clauses"  
 6 nodes, 149 words:
@@ -709,7 +709,7 @@ mitteilen · melden · ankündigen · bekannt geben · Bescheid geben · Beschei
 
 #### B1-W10 Words: state and society
 
-Persian: واژه‌ها: دولت و جامعه  
+Persian: کلمه‌ها: دولت و جامعه  
 Simple German: Wörter: Staat und Gesellschaft  
 Comes after the grammar chapter: "Modal verbs and Konjunktiv II"  
 5 nodes, 117 words:
@@ -731,7 +731,7 @@ Griechenland · der Grieche · das Griechisch · griechisch · die Türkei · de
 
 #### B1-W11 Words: general verbs and describing
 
-Persian: واژه‌ها: فعل‌های عمومی و توصیف  
+Persian: کلمه‌ها: فعل‌های عمومی و توصیف  
 Simple German: Wörter: allgemeine Verben und Beschreiben  
 Comes after the grammar chapter: "The passive"  
 5 nodes, 117 words:
@@ -742,7 +742,7 @@ drehen · (sich) umdrehen · heben · schieben · (sich) stoßen · schlagen · 
 **B1-W11.2 Using, keeping and changing** · به کار بردن، نگه داشتن و تغییر دادن · Benutzen, Behalten und Verändern · 24 words  
 (sich) verändern · die Änderung · ersetzen · der Ersatz · erhalten · behalten · besitzen · gebrauchen · verwenden · anwenden · einsetzen · einführen · die Einführung · auflösen · verbinden · verteilen · vergrößern · enthalten · der Inhalt · sich eignen · geeignet · stimmen · besetzen · erstellen
 
-**B1-W11.3 Events, kinds and details** · رویدادها، گونه‌ها و جزئیات · Ereignisse, Arten und Einzelheiten · 19 words  
+**B1-W11.3 Events, kinds and details** · اتفاق‌ها، نوع‌ها و جزئیات · Ereignisse, Arten und Einzelheiten · 19 words  
 geschehen · sich ereignen · das Ereignis · vorkommen · ausfallen · eröffnen · die Eröffnung · der Fall · der Zustand · die Stufe · die Art · der Bereich · die Struktur · das System · das Detail · die Einzelheit · das Modell · die Liste · der Typ
 
 **B1-W11.4 Same or different? Usual or strange?** · یکسان یا متفاوت؟ معمولی یا عجیب؟ · Gleich oder anders? Normal oder seltsam? · 22 words  

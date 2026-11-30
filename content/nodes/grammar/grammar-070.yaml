@@ -9,34 +9,34 @@ recogniseOnly: false
 prerequisites: [grammar-062, grammar-192]
 title:
   en: "Time expressions in the *Akkusativ*"
-  fa: "عبارت‌های زمانی در حالت *Akkusativ*"
+  fa: "عبارت‌های زمانی در *Akkusativ*"
   de: "Zeitangaben im Akkusativ"
 
 explanations:
   en:
-    rule: >
-      A time said without a preposition is in the *Akkusativ*. It answers
-      *Wann?*, *Wie oft?* or *Wie lange?*: *jeden Morgen*, *nächsten
-      Montag*, *letzte Woche*, *diesen Sommer*, *den ganzen Tag*, *einen
-      Monat*. As in every *Akkusativ*, only masculine nouns show it: *jeder*
-      becomes *jeden*, *nächster* becomes *nächsten*, *ein* becomes *einen*.
-      Feminine, neuter and plural times keep their form: *jede Woche*,
-      *jedes Jahr*, *die nächsten Tage*. After *bis* the time is in the
-      *Akkusativ* too: *Bis nächsten Montag!* With a preposition the time
-      follows it instead: *am Montag*, but *nächsten Montag*.
+    rule: |
+      As in English "every evening" or "next Monday", a German time can stand without a [[praeposition]]: *Jeden Abend sehe ich fern.* Such a time is in the [[akkusativ]].
+    points:
+      - |
+        These times say when, how often or how long: *jeden Morgen*, *nächsten Montag*, *letzte Woche*, *den ganzen Tag*, *einen Monat*.
+      - |
+        As everywhere in the [[akkusativ]], only nouns with *der* change: *jeder* becomes *jeden*, *nächster* becomes *nächsten*, and *ein* becomes *einen*.
+      - |
+        Nouns with *die* or *das*, and the [[plural]], keep their form: *jede Woche*, *jedes Jahr*, *die nächsten Tage*.
+      - |
+        After *bis*, the time is in the [[akkusativ]] too: *Bis nächsten Montag!*
   fa:
-    rule: >
-      زمانی که بدون حرف اضافه گفته می‌شود در حالت *Akkusativ* (حالت مفعولی)
-      می‌آید. این عبارت‌ها به پرسش‌های *Wann?* (کی؟)، *Wie oft?* (چند وقت
-      یک بار؟) یا *Wie lange?* (چه مدت؟) پاسخ می‌دهند: *jeden Morgen*،
-      *nächsten Montag*، *letzte Woche*، *diesen Sommer*، *den ganzen Tag*،
-      *einen Monat*. مانند هر جای دیگر حالت *Akkusativ*، فقط اسم مذکر تغییر
-      را نشان می‌دهد: *jeder* به *jeden*، *nächster* به *nächsten* و *ein*
-      به *einen* تبدیل می‌شود. زمان‌های مؤنث، خنثی و جمع شکل خود را نگه
-      می‌دارند: *jede Woche*، *jedes Jahr*، *die nächsten Tage*. پس از *bis*
-      نیز زمان در حالت *Akkusativ* می‌آید: *Bis nächsten Montag!* اگر حرف
-      اضافه بیاید، زمان از آن پیروی می‌کند: *am Montag*، ولی *nächsten
-      Montag*.
+    rule: |
+      در فارسی می‌گوییم «هر شب تلویزیون تماشا می‌کنم» و پیش از «هر شب» هیچ حرف اضافه‌ای نمی‌آید. در زبان آلمانی هم چنین زمانی بدون [[praeposition]] می‌آید و در [[akkusativ]] است: *Jeden Abend sehe ich fern.*
+    points:
+      - |
+        این زمان‌ها می‌گویند کاری کی، هر چند وقت یک بار یا چه مدت انجام می‌شود: *jeden Morgen* (هر روز صبح)، *nächsten Montag* (دوشنبهٔ آینده)، *letzte Woche* (هفتهٔ پیش)، *den ganzen Tag* (تمام روز)، *einen Monat* (یک ماه).
+      - |
+        مثل هر جای دیگر [[akkusativ]]، فقط اسم‌هایی که با *der* می‌آیند عوض می‌شوند: *jeder* می‌شود *jeden*، *nächster* می‌شود *nächsten* و *ein* می‌شود *einen*.
+      - |
+        اسم‌هایی که با *die* یا *das* می‌آیند، و اسم‌های [[plural]]، شکلشان عوض نمی‌شود: *jede Woche*، *jedes Jahr*، *die nächsten Tage*.
+      - |
+        بعد از *bis* (تا) هم زمان در [[akkusativ]] می‌آید: *Bis nächsten Montag!*
   de:
     rule: >
       Eine Zeit ohne Präposition steht im Akkusativ. Sie sagt, wann, wie oft
@@ -52,8 +52,8 @@ explanations:
 # Nominativ form to the Akkusativ; the column with ein says how long.
 table:
   columns:
-    - { en: "*Nominativ*", fa: "حالت *Nominativ*", de: Nominativ }
-    - { en: "*Akkusativ*", fa: "حالت *Akkusativ*", de: Akkusativ }
+    - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
+    - { en: "*Akkusativ*", fa: "*Akkusativ*", de: Akkusativ }
     - { en: "With *ein*", fa: "با *ein*", de: "Mit *ein*" }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
@@ -98,32 +98,32 @@ mistakes:
   - wrong: Ich lerne jeder Tag Deutsch.
     right: Ich lerne jeden Tag Deutsch.
     why:
-      en: "A time without a preposition is in the *Akkusativ*: *jeder Tag* becomes *jeden Tag*."
-      fa: "زمانِ بدون حرف اضافه در حالت *Akkusativ* می‌آید: *jeder Tag* به *jeden Tag* تبدیل می‌شود."
+      en: "A time without a [[praeposition]] is in the [[akkusativ]]: *jeder Tag* becomes *jeden Tag*."
+      fa: "زمانی که بدون [[praeposition]] می‌آید در [[akkusativ]] است: *jeder Tag* می‌شود *jeden Tag*."
       de: "Eine Zeit ohne Präposition steht im Akkusativ: *jeder Tag* wird zu *jeden Tag*."
   - wrong: Bis nächster Montag!
     right: Bis nächsten Montag!
     why:
-      en: "After *bis* the time is in the *Akkusativ*: *nächsten Montag*."
-      fa: "پس از *bis* زمان در حالت *Akkusativ* می‌آید: *nächsten Montag*."
+      en: "After *bis*, the time is in the [[akkusativ]]: *nächsten Montag*."
+      fa: "بعد از *bis*، زمان در [[akkusativ]] می‌آید: *nächsten Montag*."
       de: "Nach *bis* steht die Zeit im Akkusativ: *nächsten Montag*."
   - wrong: Wir fahren in nächstes Jahr nach Kanada.
     right: Wir fahren nächstes Jahr nach Kanada.
     why:
-      en: "*Nächstes Jahr* needs no preposition; it is a time in the *Akkusativ*. With a preposition it would be *im nächsten Jahr*."
-      fa: "*nächstes Jahr* حرف اضافه نمی‌خواهد؛ زمانی در حالت *Akkusativ* است. با حرف اضافه می‌شود *im nächsten Jahr*."
+      en: "*Nächstes Jahr* is a time in the [[akkusativ]] and needs no [[praeposition]]. With a [[praeposition]] it would be *im nächsten Jahr*."
+      fa: "*nächstes Jahr* زمانی در [[akkusativ]] است و [[praeposition]] نمی‌خواهد. با [[praeposition]] می‌شود *im nächsten Jahr*."
       de: "*Nächstes Jahr* braucht keine Präposition. Es ist eine Zeit im Akkusativ. Mit Präposition heißt es *im nächsten Jahr*."
   - wrong: Ich habe der ganze Tag gearbeitet.
     right: Ich habe den ganzen Tag gearbeitet.
     why:
-      en: "*Der ganze Tag* says how long, so it is in the *Akkusativ*: *den ganzen Tag*."
-      fa: "*der ganze Tag* مدت را می‌گوید، پس در حالت *Akkusativ* می‌آید: *den ganzen Tag*."
+      en: "*Der ganze Tag* says how long, so it is in the [[akkusativ]]: *den ganzen Tag*."
+      fa: "*der ganze Tag* می‌گوید چه مدت، پس در [[akkusativ]] می‌آید: *den ganzen Tag*."
       de: "*Der ganze Tag* sagt, wie lange. Darum Akkusativ: *den ganzen Tag*."
   - wrong: Er bleibt ein Monat in Berlin.
     right: Er bleibt einen Monat in Berlin.
     why:
-      en: "*Monat* is masculine, so in the *Akkusativ* *ein* becomes *einen*: *einen Monat*."
-      fa: "*Monat* اسم مذکر است، پس در حالت *Akkusativ*، *ein* به *einen* تبدیل می‌شود: *einen Monat*."
+      en: "*Monat* goes with *der*, so in the [[akkusativ]], *ein* becomes *einen*: *einen Monat*."
+      fa: "*Monat* با *der* می‌آید، پس در [[akkusativ]]، *ein* می‌شود *einen*: *einen Monat*."
       de: "*Monat* ist maskulin. Im Akkusativ wird *ein* zu *einen*: *einen Monat*."
 
 questions:
@@ -133,8 +133,8 @@ questions:
     options: [jeden, jeder, jedem]
     answer: jeden
     explanation:
-      en: "A time without a preposition is in the *Akkusativ*: *jeden Tag*."
-      fa: "زمانِ بدون حرف اضافه در حالت *Akkusativ* می‌آید: *jeden Tag*."
+      en: "A time without a [[praeposition]] is in the [[akkusativ]]: *jeden Tag*."
+      fa: "زمانی که بدون [[praeposition]] می‌آید در [[akkusativ]] است: *jeden Tag*."
       de: "Eine Zeit ohne Präposition steht im Akkusativ: *jeden Tag*."
   - id: gap-2
     type: gap-fill
@@ -142,8 +142,8 @@ questions:
     options: [nächsten, nächster, nächstem]
     answer: nächsten
     explanation:
-      en: "After *bis* the time is in the *Akkusativ*; *Montag* is masculine: *nächsten Montag*."
-      fa: "پس از *bis* زمان در حالت *Akkusativ* می‌آید و *Montag* اسم مذکر است: *nächsten Montag*."
+      en: "After *bis*, the time is in the [[akkusativ]], and *Montag* goes with *der*: *nächsten Montag*."
+      fa: "بعد از *bis*، زمان در [[akkusativ]] می‌آید. *Montag* با *der* می‌آید، پس می‌شود *nächsten Montag*."
       de: "Nach *bis* steht der Akkusativ. *Montag* ist maskulin: *nächsten Montag*."
   - id: gap-3
     type: gap-fill
@@ -151,8 +151,8 @@ questions:
     options: [Letzte, Letzten, Letzter]
     answer: Letzte
     explanation:
-      en: "*Woche* is feminine, so the *Akkusativ* keeps its form: *letzte Woche*."
-      fa: "*Woche* اسم مؤنث است، پس در حالت *Akkusativ* شکلش تغییر نمی‌کند: *letzte Woche*."
+      en: "*Woche* goes with *die*, so it keeps its form in the [[akkusativ]]: *letzte Woche*."
+      fa: "*Woche* با *die* می‌آید، پس در [[akkusativ]] شکلش عوض نمی‌شود: *letzte Woche*."
       de: "*Woche* ist feminin. Im Akkusativ bleibt es gleich: *letzte Woche*."
   - id: gap-4
     type: gap-fill
@@ -160,8 +160,8 @@ questions:
     options: [nächstes, nächsten, nächster]
     answer: nächstes
     explanation:
-      en: "*Jahr* is neuter, so the *Akkusativ* keeps its form: *nächstes Jahr*."
-      fa: "*Jahr* اسم خنثی است، پس در حالت *Akkusativ* شکلش تغییر نمی‌کند: *nächstes Jahr*."
+      en: "*Jahr* goes with *das*, so it keeps its form in the [[akkusativ]]: *nächstes Jahr*."
+      fa: "*Jahr* با *das* می‌آید، پس در [[akkusativ]] شکلش عوض نمی‌شود: *nächstes Jahr*."
       de: "*Jahr* ist neutral. Im Akkusativ bleibt es gleich: *nächstes Jahr*."
   - id: gap-5
     type: gap-fill
@@ -169,8 +169,8 @@ questions:
     options: [den, der, dem]
     answer: den
     explanation:
-      en: "How long? *Den ganzen Tag*, in the *Akkusativ*."
-      fa: "چه مدت؟ *den ganzen Tag*، در حالت *Akkusativ*."
+      en: "It says how long, so it is in the [[akkusativ]]: *den ganzen Tag*."
+      fa: "این زمان می‌گوید چه مدت، پس در [[akkusativ]] است: *den ganzen Tag*."
       de: "Wie lange? *Den ganzen Tag*, im Akkusativ."
   - id: choice-1
     type: multiple-choice
@@ -178,8 +178,8 @@ questions:
     options: [einen Monat, ein Monat, einem Monat]
     answer: einen Monat
     explanation:
-      en: "How long? A time without a preposition is in the *Akkusativ*: *einen Monat*."
-      fa: "چه مدت؟ زمانِ بدون حرف اضافه در حالت *Akkusativ* می‌آید: *einen Monat*."
+      en: "It says how long. A time without a [[praeposition]] is in the [[akkusativ]]: *einen Monat*."
+      fa: "این زمان می‌گوید چه مدت. زمانی که بدون [[praeposition]] می‌آید در [[akkusativ]] است: *einen Monat*."
       de: "Wie lange? Eine Zeit ohne Präposition steht im Akkusativ: *einen Monat*."
   - id: choice-2
     type: multiple-choice
@@ -188,7 +188,7 @@ questions:
     answer: Eine Stunde.
     explanation:
       en: "*Wie lange?* asks how long: *eine Stunde*. *Um eins* says when, *jede Stunde* how often."
-      fa: "*Wie lange?* مدت را می‌پرسد: *eine Stunde*. *um eins* زمان را می‌گوید و *jede Stunde* تکرار را."
+      fa: "*Wie lange?* می‌پرسد چه مدت: *eine Stunde*. *um eins* می‌گوید کی، و *jede Stunde* هر چند وقت یک بار."
       de: "*Wie lange?* fragt nach der Dauer: *eine Stunde*. *Um eins* sagt, wann, *jede Stunde*, wie oft."
   - id: choice-3
     type: multiple-choice
@@ -197,95 +197,95 @@ questions:
     answer: Jeden Samstag.
     explanation:
       en: "*Wie oft?* asks how often: *jeden Samstag*. *Letzten* and *diesen Samstag* name one day."
-      fa: "*Wie oft?* تکرار را می‌پرسد: *jeden Samstag*. *letzten Samstag* و *diesen Samstag* یک روز را می‌گویند."
+      fa: "*Wie oft?* می‌پرسد هر چند وقت یک بار: *jeden Samstag*. *letzten Samstag* و *diesen Samstag* فقط یک روز را می‌گویند."
       de: "*Wie oft?* fragt, wie oft: *jeden Samstag*. *Letzten* und *diesen Samstag* sind nur ein Tag."
   - id: true-1
     type: true-false
     prompt: Ich gehe jeden Morgen joggen.
     answer: true
     explanation:
-      en: "*Jeden Morgen* is a time in the *Akkusativ*. The sentence is correct."
-      fa: "*jeden Morgen* زمانی در حالت *Akkusativ* است. جمله درست است."
+      en: "*Jeden Morgen* is a time in the [[akkusativ]]. The sentence is correct."
+      fa: "*jeden Morgen* زمانی در [[akkusativ]] است. جمله درست است."
       de: "*Jeden Morgen* ist eine Zeit im Akkusativ. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Wir treffen uns nächste Woche.
     answer: true
     explanation:
-      en: "*Woche* is feminine: *nächste Woche* does not change. The sentence is correct."
-      fa: "*Woche* اسم مؤنث است: *nächste Woche* تغییر نمی‌کند. جمله درست است."
+      en: "*Woche* goes with *die*, so *nächste Woche* does not change. The sentence is correct."
+      fa: "*Woche* با *die* می‌آید، پس *nächste Woche* عوض نمی‌شود. جمله درست است."
       de: "*Woche* ist feminin: *nächste Woche* bleibt gleich. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Ich habe dich der ganze Abend gesucht.
     answer: false
     explanation:
-      en: "How long? *Den ganzen Abend*, in the *Akkusativ*."
-      fa: "چه مدت؟ *den ganzen Abend*، در حالت *Akkusativ*."
+      en: "It says how long, so it is in the [[akkusativ]]: *den ganzen Abend*."
+      fa: "این زمان می‌گوید چه مدت، پس در [[akkusativ]] است: *den ganzen Abend*."
       de: "Wie lange? *Den ganzen Abend*, im Akkusativ."
   - id: true-4
     type: true-false
     prompt: Bis nächsten Freitag!
     answer: true
     explanation:
-      en: "After *bis*, the *Akkusativ*: *nächsten Freitag*. The sentence is correct."
-      fa: "پس از *bis* حالت *Akkusativ* می‌آید: *nächsten Freitag*. جمله درست است."
+      en: "After *bis*, the time is in the [[akkusativ]]: *nächsten Freitag*. The sentence is correct."
+      fa: "بعد از *bis*، زمان در [[akkusativ]] می‌آید: *nächsten Freitag*. جمله درست است."
       de: "Nach *bis* steht der Akkusativ: *nächsten Freitag*. Der Satz ist richtig."
   - id: true-5
     type: true-false
     prompt: Jeder Sonntag besuchen wir die Oma.
     answer: false
     explanation:
-      en: "How often? *Jeden Sonntag*, in the *Akkusativ*."
-      fa: "چند وقت یک بار؟ *jeden Sonntag*، در حالت *Akkusativ*."
+      en: "It says how often, so it is in the [[akkusativ]]: *jeden Sonntag*."
+      fa: "این زمان می‌گوید هر چند وقت یک بار، پس در [[akkusativ]] است: *jeden Sonntag*."
       de: "Wie oft? *Jeden Sonntag*, im Akkusativ."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Sie steht ___ (jeder Morgen) um sieben auf.
     answers: [jeden Morgen, jeden]
     explanation:
-      en: "*Morgen* is masculine: in the *Akkusativ* *jeder* becomes *jeden*."
-      fa: "*Morgen* اسم مذکر است: در حالت *Akkusativ*، *jeder* به *jeden* تبدیل می‌شود."
+      en: "*Morgen* goes with *der*, so in the [[akkusativ]], *jeder* becomes *jeden*."
+      fa: "*Morgen* با *der* می‌آید. در [[akkusativ]]، *jeder* می‌شود *jeden*."
       de: "*Morgen* ist maskulin. Im Akkusativ wird *jeder* zu *jeden*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Bis ___ (nächster Mittwoch)!
     answers: [nächsten Mittwoch, nächsten]
     explanation:
-      en: "After *bis*, the *Akkusativ*: *nächster* becomes *nächsten*."
-      fa: "پس از *bis* حالت *Akkusativ* می‌آید: *nächster* به *nächsten* تبدیل می‌شود."
+      en: "After *bis*, the time is in the [[akkusativ]]: *nächster* becomes *nächsten*."
+      fa: "بعد از *bis*، زمان در [[akkusativ]] می‌آید: *nächster* می‌شود *nächsten*."
       de: "Nach *bis* steht der Akkusativ: *nächster* wird zu *nächsten*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Wir bleiben ___ (ein Tag) in Hamburg.
     answers: [einen Tag, einen]
     explanation:
-      en: "How long? *Tag* is masculine: *einen Tag*."
-      fa: "چه مدت؟ *Tag* اسم مذکر است: *einen Tag*."
+      en: "It says how long, and *Tag* goes with *der*: *einen Tag*."
+      fa: "این زمان می‌گوید چه مدت. *Tag* با *der* می‌آید، پس می‌شود *einen Tag*."
       de: "Wie lange? *Tag* ist maskulin: *einen Tag*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: ___ (dieser Sommer) fahren wir ans Meer.
     answers: [Diesen Sommer, Diesen]
     explanation:
-      en: "*Sommer* is masculine: in the *Akkusativ* *dieser* becomes *diesen*."
-      fa: "*Sommer* اسم مذکر است: در حالت *Akkusativ*، *dieser* به *diesen* تبدیل می‌شود."
+      en: "*Sommer* goes with *der*, so in the [[akkusativ]], *dieser* becomes *diesen*."
+      fa: "*Sommer* با *der* می‌آید. در [[akkusativ]]، *dieser* می‌شود *diesen*."
       de: "*Sommer* ist maskulin. Im Akkusativ wird *dieser* zu *diesen*."
   - id: error-1
     type: find-error
     prompt: Er hat letzter Monat viel gearbeitet.
     answer: letzter
     explanation:
-      en: "A time without a preposition is in the *Akkusativ*: *letzten Monat*."
-      fa: "زمانِ بدون حرف اضافه در حالت *Akkusativ* می‌آید: *letzten Monat*."
+      en: "A time without a [[praeposition]] is in the [[akkusativ]]: *letzten Monat*."
+      fa: "زمانی که بدون [[praeposition]] می‌آید در [[akkusativ]] است: *letzten Monat*."
       de: "Eine Zeit ohne Präposition steht im Akkusativ: *letzten Monat*."
   - id: error-2
     type: find-error
     prompt: Wir sind ein ganzen Monat geblieben.
     answer: ein
     explanation:
-      en: "*Monat* is masculine: in the *Akkusativ* it is *einen ganzen Monat*."
-      fa: "*Monat* اسم مذکر است: در حالت *Akkusativ* می‌شود *einen ganzen Monat*."
+      en: "*Monat* goes with *der*, so in the [[akkusativ]] it is *einen ganzen Monat*."
+      fa: "*Monat* با *der* می‌آید، پس در [[akkusativ]] می‌شود *einen ganzen Monat*."
       de: "*Monat* ist maskulin. Im Akkusativ heißt es *einen ganzen Monat*."
   - id: match-1
     type: matching
@@ -294,8 +294,8 @@ questions:
       - [___ Woche, jede]
       - [___ Jahr, jedes]
     explanation:
-      en: "In the *Akkusativ* only the masculine changes: *jeden Tag*, but *jede Woche* and *jedes Jahr*."
-      fa: "در حالت *Akkusativ* فقط مذکر تغییر می‌کند: *jeden Tag*، ولی *jede Woche* و *jedes Jahr*."
+      en: "In the [[akkusativ]] only nouns with *der* change: *jeden Tag*, but *jede Woche* and *jedes Jahr*."
+      fa: "در [[akkusativ]] فقط اسم‌هایی که با *der* می‌آیند عوض می‌شوند: *jeden Tag*، ولی *jede Woche* و *jedes Jahr*."
       de: "Im Akkusativ ändert sich nur maskulin: *jeden Tag*, aber *jede Woche* und *jedes Jahr*."
 
 review:

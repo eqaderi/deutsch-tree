@@ -14,26 +14,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Entweder … oder* (either … or) names two possibilities, and only one of
-      them happens. It joins two words or parts of a sentence, with no comma:
-      *Meine Eltern kommen entweder am Samstag oder am Sonntag.* It can also
-      join two main clauses; then a comma usually stands before *oder*.
-      *Oder* is in position 0, so its clause keeps statement order: *oder ich
-      mache es allein*. *Entweder* can stand in position 0 too (*Entweder du
-      hilfst mir, …*), or it takes position 1, and then the verb follows it
-      straight away (*Entweder hilfst du mir, …*). Both are correct.
+    rule: |
+      English says "either on Saturday or on Sunday": there are two possibilities, and only one of them happens. German says it the same way with *entweder … oder*: *Meine Eltern kommen entweder am Samstag oder am Sonntag.* Here *entweder* is "either" and *oder* is "or".
+    points:
+      - |
+        *Oder* is the [[konjunktion]] you know, and *entweder* is added before the first possibility. Between two words or two parts of a sentence there is no comma: *Ich trinke morgens entweder Tee oder Kaffee.*
+      - |
+        *Entweder … oder* can also join two [[hauptsatz|main clauses]]. Then a comma usually comes before *oder*. *Oder* does not take position 1, so the second clause has the order of a [[aussagesatz]]: first the [[subjekt]], then the verb in [[position-2]]: *…, oder ich mache es allein.*
+      - |
+        *Entweder* at the start of the first clause has two forms. It can leave position 1 free, like *oder*, so the [[subjekt]] comes next: *Entweder du hilfst mir, …* Or it takes position 1 itself, and the verb comes right after it: *Entweder hilfst du mir, …* Both are correct.
   fa:
-    rule: >
-      *entweder … oder* (یا … یا) دو امکان را پیش می‌گذارد که فقط یکی از
-      آن‌ها رخ می‌دهد. این حرف ربط دوجزئی دو واژه یا دو بخش از جمله را
-      بی‌ویرگول به هم وصل می‌کند: *Meine Eltern kommen entweder am Samstag
-      oder am Sonntag.* دو جملهٔ پایه را نیز می‌تواند به هم وصل کند؛ در این
-      صورت معمولاً پیش از *oder* ویرگول می‌آید. *oder* در جایگاه صفر است،
-      پس جملهٔ آن ترتیب جملهٔ خبری را نگه می‌دارد: *oder ich mache es
-      allein*. *entweder* نیز می‌تواند در جایگاه صفر بیاید (*Entweder du
-      hilfst mir, …*) یا جایگاه اول را بگیرد که در این صورت فعل بی‌درنگ پس
-      از آن می‌آید (*Entweder hilfst du mir, …*). هر دو درست است.
+    rule: |
+      در فارسی می‌گوییم «یا شنبه می‌آیند یا یکشنبه»: دو امکان هست و فقط یکی از آن‌ها پیش می‌آید. در زبان آلمانی *entweder … oder* همین را می‌گوید: *Meine Eltern kommen entweder am Samstag oder am Sonntag.* در فارسی دو بار «یا» می‌آید، ولی در زبان آلمانی اول *entweder* می‌آید و بعد *oder*.
+    points:
+      - |
+        *oder* (یا) یک [[konjunktion]] است و *entweder* پیش از امکان اول اضافه می‌شود. اگر *entweder … oder* دو کلمه یا دو بخش از جمله را به هم وصل کند، ویرگول نمی‌آید: *Ich trinke morgens entweder Tee oder Kaffee.* (صبح‌ها یا چای می‌نوشم یا قهوه).
+      - |
+        *entweder … oder* دو [[hauptsatz]] را هم به هم وصل می‌کند و آن‌وقت معمولاً پیش از *oder* ویرگول می‌آید. *oder* جای اول جمله را نمی‌گیرد. پس جملهٔ دوم مثل یک [[aussagesatz]] معمولی است: اول [[subjekt]]، بعد فعل در [[position-2]]: *…, oder ich mache es allein.*
+      - |
+        *entweder* اول جملهٔ اول می‌آید و دو شکل دارد. در شکل اول، مثل *oder* جای اول را نمی‌گیرد و بعد از آن اول [[subjekt]] می‌آید: *Entweder du hilfst mir, …* در شکل دوم، خودش جای اول را می‌گیرد و فعل بلافاصله بعد از آن می‌آید: *Entweder hilfst du mir, …* هر دو درست است.
   de:
     rule: >
       Mit *entweder … oder* nennt man zwei Möglichkeiten. Nur eine davon
@@ -45,6 +44,26 @@ explanations:
       Position 0 stehen (*Entweder du hilfst mir, …*). Es kann aber auch auf
       Position 1 stehen. Dann kommt sofort das Verb (*Entweder hilfst du mir,
       …*). Beides ist richtig.
+
+patterns:
+  - slots:
+      - de: Entweder
+        role: other
+      - de: hilfst
+        role: verb
+      - de: du
+        role: subject
+      - de: mir
+        role: object
+  - slots:
+      - de: oder
+        role: other
+      - de: ich
+        role: subject
+      - de: mache
+        role: verb
+      - de: es allein
+        role: other
 
 table:
   columns:
@@ -87,20 +106,20 @@ mistakes:
   - wrong: Wir fahren entweder nach Rom und nach Mailand.
     right: Wir fahren entweder nach Rom oder nach Mailand.
     why:
-      en: "*Entweder* always goes with *oder*, never with *und*."
-      fa: "*entweder* همیشه با *oder* می‌آید، هرگز با *und*."
+      en: "*Entweder* always goes with *oder*, never with *und*: *entweder nach Rom oder nach Mailand*."
+      fa: "*entweder* همیشه با *oder* می‌آید، نه با *und*: *entweder nach Rom oder nach Mailand*."
       de: "*Entweder* steht immer mit *oder*, nie mit *und*."
   - wrong: Entweder du kommst mit, oder bleibst du hier.
     right: Entweder du kommst mit, oder du bleibst hier.
     why:
-      en: "*Oder* is position 0, not position 1: the subject comes first, then the verb."
-      fa: "*oder* در جایگاه صفر است، نه جایگاه اول: نخست فاعل می‌آید و سپس فعل."
+      en: "*Oder* does not take position 1, so the [[subjekt]] comes first and then the verb: *oder du bleibst hier*."
+      fa: "*oder* جای اول جمله را نمی‌گیرد، پس اول [[subjekt]] می‌آید و بعد فعل: *oder du bleibst hier*."
       de: "*Oder* steht auf Position 0, nicht auf Position 1: zuerst das Subjekt, dann das Verb."
   - wrong: Entweder wir gehen ins Kino, oder wir ins Theater gehen.
     right: Entweder wir gehen ins Kino, oder wir gehen ins Theater.
     why:
-      en: "*Oder* does not start a subordinate clause, so the verb stays in position 2."
-      fa: "*oder* جملهٔ پیرو نمی‌سازد، پس فعل در جایگاه دوم می‌ماند."
+      en: "*Oder* does not start a [[nebensatz]], so the verb stays in [[position-2]]: *oder wir gehen ins Theater*."
+      fa: "جملهٔ بعد از *oder* یک [[nebensatz]] نیست، پس فعل در [[position-2]] می‌ماند: *oder wir gehen ins Theater*."
       de: "*Oder* beginnt keinen Nebensatz. Das Verb bleibt auf Position 2."
 
 questions:
@@ -119,8 +138,8 @@ questions:
     options: [sowohl, entweder, weder]
     answer: entweder
     explanation:
-      en: "The partner of *oder* is *entweder*. *Sowohl* goes with *als auch*, *weder* with *noch*."
-      fa: "جفت *oder*، *entweder* است. *sowohl* با *als auch* می‌آید و *weder* با *noch*."
+      en: "*Oder* goes with *entweder*. *Sowohl* goes with *als auch*, and *weder* with *noch*."
+      fa: "*oder* با *entweder* جفت می‌شود. *sowohl* با *als auch* می‌آید و *weder* با *noch*."
       de: "Zu *oder* gehört *entweder*. *Sowohl* steht mit *als auch*, *weder* mit *noch*."
   - id: gap-3
     type: gap-fill
@@ -128,8 +147,8 @@ questions:
     options: [aber, oder, denn]
     answer: oder
     explanation:
-      en: "The second half of *entweder … oder* is *oder*, also between two clauses."
-      fa: "بخش دوم *entweder … oder*، *oder* است؛ میان دو جمله نیز."
+      en: "Between two clauses too, the second half of *entweder … oder* is *oder*."
+      fa: "بین دو جمله هم بخش دوم *entweder … oder* همان *oder* است."
       de: "Der zweite Teil von *entweder … oder* ist *oder*, auch zwischen zwei Sätzen."
   - id: gap-4
     type: gap-fill
@@ -137,8 +156,8 @@ questions:
     options: [sehen wir, wir sehe, wir sehen]
     answer: wir sehen
     explanation:
-      en: "*Oder* is position 0, so the subject *wir* comes first and the verb *sehen* second."
-      fa: "*oder* در جایگاه صفر است، پس نخست فاعل *wir* می‌آید و سپس فعل *sehen*."
+      en: "*Oder* does not take position 1, so the [[subjekt]] *wir* comes first and the verb *sehen* second."
+      fa: "*oder* جای اول جمله را نمی‌گیرد، پس اول [[subjekt]] *wir* می‌آید و بعد فعل *sehen*."
       de: "*Oder* steht auf Position 0. Zuerst kommt das Subjekt *wir*, dann das Verb *sehen*."
   - id: choice-1
     type: multiple-choice
@@ -146,7 +165,7 @@ questions:
     options: [Ich nehme beides., Ich nehme eins von beiden., Ich nehme keins von beiden.]
     answer: Ich nehme eins von beiden.
     explanation:
-      en: "*Entweder … oder*: one of the two possibilities, not both."
+      en: "*Entweder … oder* means one of the two possibilities, not both."
       fa: "*entweder … oder* یعنی یکی از دو امکان، نه هر دو."
       de: "*Entweder … oder* heißt: eine von zwei Möglichkeiten, nicht beide."
   - id: choice-2
@@ -160,8 +179,8 @@ questions:
       ]
     answer: Entweder du kommst mit, oder du bleibst hier.
     explanation:
-      en: "After *oder* comes statement order: subject *du*, then the verb *bleibst*."
-      fa: "پس از *oder* ترتیب جملهٔ خبری می‌آید: فاعل *du* و سپس فعل *bleibst*."
+      en: "*Oder* does not take position 1, so the [[subjekt]] *du* comes first, then the verb *bleibst*."
+      fa: "*oder* جای اول جمله را نمی‌گیرد، پس اول [[subjekt]] *du* می‌آید و بعد فعل *bleibst*."
       de: "Nach *oder* kommt die Wortstellung vom Aussagesatz: Subjekt *du*, dann das Verb *bleibst*."
   - id: choice-3
     type: multiple-choice
@@ -169,104 +188,104 @@ questions:
     options: [du gehen, gehst du, gehen du]
     answer: gehst du
     explanation:
-      en: "Here *entweder* is position 1, so the verb *gehst* comes next, then the subject *du*."
-      fa: "این‌جا *entweder* در جایگاه اول است، پس فعل *gehst* پس از آن می‌آید و سپس فاعل *du*."
+      en: "Here *entweder* takes position 1, so the verb *gehst* comes right after it, then the [[subjekt]] *du*."
+      fa: "این‌جا *entweder* جای اول را گرفته است، پس فعل *gehst* بلافاصله بعد از آن می‌آید و بعد [[subjekt]] *du*."
       de: "Hier steht *entweder* auf Position 1. Dann kommt das Verb *gehst* und danach das Subjekt *du*."
   - id: true-1
     type: true-false
     prompt: Wir fahren im Sommer entweder nach Italien oder nach Spanien.
     answer: true
     explanation:
-      en: "*Entweder … oder* joins two places; no comma is needed. The sentence is correct."
-      fa: "*entweder … oder* دو مکان را به هم وصل می‌کند و ویرگول لازم نیست. جمله درست است."
+      en: "*Entweder … oder* joins two countries here, so no comma is needed. The sentence is correct."
+      fa: "*entweder … oder* این‌جا دو کشور را به هم وصل می‌کند، پس ویرگول لازم نیست. جمله درست است."
       de: "*Entweder … oder* verbindet zwei Orte, ohne Komma. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Entweder ich komme heute, oder ich komme morgen.
     answer: true
     explanation:
-      en: "*Entweder* in position 0, then statement order: *ich komme*. The sentence is correct."
-      fa: "*entweder* در جایگاه صفر است و پس از آن ترتیب جملهٔ خبری می‌آید: *ich komme*. جمله درست است."
+      en: "Here *entweder* leaves position 1 free, so the [[subjekt]] comes first: *ich komme*. The sentence is correct."
+      fa: "این‌جا *entweder* جای اول را نگرفته است، پس اول [[subjekt]] می‌آید: *ich komme*. جمله درست است."
       de: "*Entweder* steht auf Position 0, danach normale Wortstellung: *ich komme*. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Entweder komme ich heute, oder ich komme morgen.
     answer: true
     explanation:
-      en: "*Entweder* in position 1, so the verb *komme* follows it. This is correct too."
-      fa: "*entweder* در جایگاه اول است، پس فعل *komme* پس از آن می‌آید. این جمله نیز درست است."
+      en: "Here *entweder* takes position 1, so the verb *komme* comes right after it. This is correct too."
+      fa: "این‌جا *entweder* جای اول را گرفته است، پس فعل *komme* بلافاصله بعد از آن می‌آید. این جمله هم درست است."
       de: "*Entweder* steht auf Position 1, dann kommt das Verb *komme*. Auch das ist richtig."
   - id: true-4
     type: true-false
     prompt: Zum Abendessen gibt es entweder Pizza und Nudeln.
     answer: false
     explanation:
-      en: "*Entweder* needs *oder*: *entweder Pizza oder Nudeln*."
-      fa: "*entweder* با *oder* می‌آید: *entweder Pizza oder Nudeln*."
+      en: "*Entweder* goes with *oder*, not with *und*: *entweder Pizza oder Nudeln*."
+      fa: "*entweder* با *oder* می‌آید، نه با *und*: *entweder Pizza oder Nudeln*."
       de: "Zu *entweder* gehört *oder*: *entweder Pizza oder Nudeln*."
   - id: true-5
     type: true-false
     prompt: Entweder du rufst ihn an, oder schreibst du ihm eine E-Mail.
     answer: false
     explanation:
-      en: "*Oder* is position 0, so the subject comes before the verb: *oder du schreibst ihm*."
-      fa: "*oder* در جایگاه صفر است، پس فاعل پیش از فعل می‌آید: *oder du schreibst ihm*."
+      en: "*Oder* does not take position 1, so the [[subjekt]] comes before the verb: *oder du schreibst ihm*."
+      fa: "*oder* جای اول جمله را نمی‌گیرد، پس [[subjekt]] قبل از فعل می‌آید: *oder du schreibst ihm*."
       de: "*Oder* steht auf Position 0. Das Subjekt kommt vor dem Verb: *oder du schreibst ihm*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Wir fahren entweder mit dem Bus ___ mit der U-Bahn.
     answers: [oder]
     explanation:
-      en: "*Entweder* is answered by *oder*."
-      fa: "جفت *entweder*، *oder* است."
+      en: "*Entweder* always goes with *oder*."
+      fa: "*entweder* همیشه با *oder* می‌آید."
       de: "Zu *entweder* gehört *oder*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Entweder du ___ (helfen) mir, oder ich frage Anna.
     answers: [hilfst]
     explanation:
-      en: "*Entweder du* is followed by the verb with the ending for *du*: *hilfst*."
-      fa: "پس از *Entweder du* فعل با شناسهٔ *du* می‌آید: *hilfst*."
+      en: "Here *entweder* leaves position 1 free, so the verb comes after *du*. With *du*, *helfen* becomes *hilfst*."
+      fa: "این‌جا *entweder* جای اول را نگرفته است، پس فعل بعد از *du* می‌آید. با *du*، *helfen* می‌شود *hilfst*."
       de: "Nach *Entweder du* kommt das Verb mit der Endung für *du*: *hilfst*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Entweder ___ (kommen) Tom heute, oder er kommt am Montag.
     answers: [kommt]
     explanation:
-      en: "*Entweder* is position 1 here, so the verb comes next: *kommt Tom*."
-      fa: "این‌جا *entweder* در جایگاه اول است، پس فعل پس از آن می‌آید: *kommt Tom*."
+      en: "Here *entweder* takes position 1, so the verb comes right after it: *kommt Tom*."
+      fa: "این‌جا *entweder* جای اول را گرفته است، پس فعل بلافاصله بعد از آن می‌آید: *kommt Tom*."
       de: "Hier ist *entweder* Position 1. Dann kommt das Verb: *kommt Tom*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: ___ du lernst jetzt, oder du gehst heute Abend nicht zur Party.
     answers: [Entweder]
     explanation:
-      en: "Two possibilities, one with *oder*: the first half is *Entweder*."
-      fa: "دو امکان که یکی با *oder* آمده است: بخش اول *Entweder* است."
+      en: "There are two possibilities, and the second starts with *oder*. So the first half is *Entweder*."
+      fa: "دو امکان هست و دومی با *oder* شروع می‌شود. پس بخش اول *Entweder* است."
       de: "Zwei Möglichkeiten, die zweite mit *oder*: Der erste Teil ist *Entweder*."
   - id: error-1
     type: find-error
     prompt: Wir kommen entweder am Freitag und am Samstag.
     answer: und
     explanation:
-      en: "*Entweder* goes with *oder*: *entweder am Freitag oder am Samstag*."
-      fa: "*entweder* با *oder* می‌آید: *entweder am Freitag oder am Samstag*."
+      en: "*Entweder* goes with *oder*, not with *und*: *entweder am Freitag oder am Samstag*."
+      fa: "*entweder* با *oder* می‌آید، نه با *und*: *entweder am Freitag oder am Samstag*."
       de: "Zu *entweder* gehört *oder*: *entweder am Freitag oder am Samstag*."
   - id: error-2
     type: find-error
     prompt: Entweder du rufst mich an, und du schreibst mir.
     answer: und
     explanation:
-      en: "The second clause of *entweder … oder* starts with *oder*: *oder du schreibst mir*."
-      fa: "جملهٔ دوم *entweder … oder* با *oder* آغاز می‌شود: *oder du schreibst mir*."
+      en: "The second clause of *entweder … oder* starts with *oder*, not with *und*: *oder du schreibst mir*."
+      fa: "جملهٔ دوم *entweder … oder* با *oder* شروع می‌شود، نه با *und*: *oder du schreibst mir*."
       de: "Der zweite Satz von *entweder … oder* beginnt mit *oder*: *oder du schreibst mir*."
   - id: order-1
     type: word-order
     answers:
       - ["entweder du hilfst mir,", oder, ich, mache, es allein]
     explanation:
-      en: "*Oder* starts the second clause, and statement order follows: *ich mache es allein*."
-      fa: "*oder* جملهٔ دوم را آغاز می‌کند و پس از آن ترتیب جملهٔ خبری می‌آید: *ich mache es allein*."
+      en: "*Oder* starts the second clause and does not take position 1. So the [[subjekt]] comes next: *ich mache es allein*."
+      fa: "*oder* جملهٔ دوم را شروع می‌کند و جای اول را نمی‌گیرد. پس بعد از آن اول [[subjekt]] می‌آید: *ich mache es allein*."
       de: "*Oder* beginnt den zweiten Satz. Danach kommt ein normaler Aussagesatz: *ich mache es allein*."
 
 review:
