@@ -41,6 +41,13 @@ academic and not the voice of an old textbook.
   | یافتن | پیدا کردن |
   | آغاز کردن، آغاز | شروع کردن، شروع |
   | پایان | آخر |
+  | نخست | اول |
+  | پس از | بعد از |
+  | اکنون | حالا |
+  | صورت (of a word or a verb) | شکل |
+  | رویداد | اتفاق |
+  | دشوار | سخت |
+  | برگزیدن | انتخاب کردن |
   | هنگامی که | وقتی |
   | زیرا | چون |
   | نیز | هم |
@@ -110,8 +117,8 @@ sense.
   language or a person: write «در زبان آلمانی» or «آلمانی‌زبان‌ها», never
   «آلمانی … به کار می‌برد».
 - **A term is named before it is used**, with its Persian grammar name the
-  first time (the mark does this on the page; in a title, a heading or a
-  label, write it yourself: «*Perfekt* (گذشتهٔ نقلی)»).
+  first time (the mark does this on the page; in a title or a caption,
+  write it yourself: «*Perfekt* (گذشتهٔ نقلی)»).
 - **No knowledge the reader has not been given.** A sentence may build only
   on what the page has already said, a term the reader can open, or what
   everyone knows. "The second part of the verb" needs the page to have said
@@ -148,6 +155,17 @@ also holds the term's plain explanation in English and Persian (format:
   both at the first mention, «*Perfekt* (گذشتهٔ نقلی)», and the name alone
   after that. A term that Persian grammar has no name for (the *da(r)-*
   words) has no equivalent.
+- **"Persian grammar" means what the reader met at school**: Persian
+  grammar itself, and the Persian names that English and Arabic lessons use
+  for the same thing («حرف تعریف»، «ضمیر انعکاسی»، «صفت ملکی»،
+  «جملهٔ موصولی»). Where two names exist, take the one that fits the German
+  term and that the reader recognises: «قید مقدار» for *Gradwort*, «صفت
+  اشاره» for *Demonstrativartikel*, «ضمیر انعکاسی» rather than «ضمیر
+  مشترک», which names only «خود». A translation of the German name, or a
+  name only German textbooks use, is not an equivalent: *Satzklammer*,
+  *Wechselpräposition*, *Negativartikel*, *Nullartikel*, *n-Deklination*,
+  *Modalpartikel*, *gemischtes Verb* and *Konjunktiv I* have none, and the
+  text says in words what they are.
 - **The everyday terms stay Persian only**: فعل، اسم، فاعل، مفعول، مفرد،
   جمع. Everyone knows them, so they need neither a German name nor an
   equivalent.
@@ -160,8 +178,26 @@ also holds the term's plain explanation in English and Persian (format:
   the reason of a mistake, the explanation of a question, an exam part's
   explanations): «*helfen* با [[dativ]] می‌آید». Where a mark is not allowed
   (a title, a chapter name, a table heading, a caption, the label of a slot),
-  write the name as plain text, with the equivalent at its first mention:
-  «*Dativ* (حالت مفعول باواسطه)».
+  write the name as plain text. In a caption, which is a sentence, give the
+  equivalent at its first mention: «*Dativ* (حالت مفعول باواسطه)».
+- **A title or a chapter name names a term the same way**: the German name
+  first, the equivalent in brackets after it, never the Persian name alone
+  and never «حالت *Dativ*». Only the term the node or chapter is about gets
+  the brackets; a term it just mentions goes by its name. A term with no
+  equivalent may take a short plain description after a colon.
+
+  | Not | But |
+  |---|---|
+  | گذشتهٔ نقلی (*Perfekt*) با *sein* | *Perfekt* (گذشتهٔ نقلی) با *sein* |
+  | ضمیرهای شخصی در حالت *Dativ* | *Personalpronomen* (ضمیر شخصی) در *Dativ* |
+  | پرسش با واژهٔ پرسشی (*W-Frage*) | *W-Frage*: سؤال با کلمهٔ پرسشی |
+
+  A table heading or a label names the term alone, «*Dativ*», since the
+  title and the rule above it have named it. English titles use the
+  glossary's English name (separable verb, *Perfekt*) without an
+  equivalent. The other words of a title, a heading or a label are the
+  everyday words of §1 and the app's words below: «کلمه»، «سؤال»، «جواب»،
+  «آخر جمله».
 - **A German name inside a Persian sentence** is used like a Persian noun:
   «با *Dativ* می‌آید». The plural takes «ها», joined with a half-space:
   «*Modalverb*‌ها», or in a mark `[[modalverb]]‌ها`. Not at the first mention,
@@ -197,6 +233,8 @@ A noun is named by its article when the article is the point: «*Küche* با
 | right / wrong (an answer, a statement) | درست / غلط | نادرست |
 | word | کلمه | واژه |
 | example; the solved example (*Beispiel*) of an exam part | مثال؛ نمونهٔ حل‌شده | |
+| answer key; answer sheet | کلید جواب؛ برگهٔ جواب | پاسخ‌نامه، پاسخ‌برگ |
+| multiple choice (a kind of question) | چندگزینه‌ای | |
 | mistake | اشتباه | خطا |
 | practice task (a part of a node) | تمرین | |
 | task (*Aufgabe* of Schreiben or Sprechen) | تکلیف | |
@@ -212,6 +250,27 @@ A noun is named by its article when the article is the point: «*Küche* با
 | progress; backup | پیشرفت؛ پشتیبان | |
 | export; import | خروجی گرفتن؛ وارد کردن | |
 | level | سطح | |
+
+### Words for what explanations say again and again
+
+| What | Write | Not |
+|---|---|---|
+| a place (where something is or goes) | جا: «یک جا لازم دارد»، «جایی»، «کجا» | مکان |
+| place as a part of the sentence, beside time | مکان: «زمان پیش از مکان»، «*nicht* پیش از مکان» | جا |
+| a place in the order of the sentence | جای اول، [[position-2]] (on its own «جای دوم»)، آخر جمله | جایگاه اول، پایان جمله |
+| the ending of a verb | [[endung]] | پایانه |
+| the ending of another word (an adjective, an article) | آخر: «آخرش عوض می‌شود»، «با *-en* تمام می‌شود» | پایانه، شناسه |
+| a human being | آدم، کسی | شخص |
+| grammatical person (*ich*, *du*, *er*) | شخص: «سوم‌شخص مفرد» | |
+| formal *Sie* | *Sie* رسمی | *Sie* مؤدبانه |
+| *Abend*, *abends* | شب: «امشب»، «هر شب»، «شب‌ها»; beside *Nacht*, «سر شب» | عصر |
+| the other way round | برعکس | |
+| the opposite of a word | متضاد: «متضاد *an* کلمهٔ *aus* است» | برعکس |
+
+A German word glossed in brackets in an explanation gets the same gloss on
+every page, so look at how other nodes gloss it first. The gloss may differ
+from the translation of an example, which does not change, where another
+word reads better.
 
 ## 4. Spelling
 
