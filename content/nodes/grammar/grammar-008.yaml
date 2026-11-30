@@ -14,24 +14,33 @@ title:
 
 explanations:
   en:
-    rule: >
-      The *du* imperative is the *du* form of the present without *du* and
-      without *-st*: *du gehst*, *Geh!* Verbs that change *e* to *i* or *ie*
-      keep the change (*Nimm!*, *Lies!*), but verbs with *a* to *ä* lose the
-      umlaut (*du fährst*, *Fahr!*). A stem ending in *-t* or *-d* adds *-e*:
-      *Warte!* The *ihr* imperative is the *ihr* form without *ihr*: *Kommt
-      mit!* A separable prefix goes to the end (*Mach das Fenster zu!*).
-      *Sein* and *haben* give *Sei!*, *Seid!* and *Hab!*, *Habt!*
+    rule: |
+      English leaves out "you" when it asks someone to do something: "Go home!" German does the same in the [[imperativ]] with *du* and *ihr*. For *du*, take the *du* form and drop *du* and *-st*: *du gehst* becomes *Geh!*
+    points:
+      - |
+        A verb that changes *e* to *i* or *ie* with *du* keeps the change: *du nimmst*, *Nimm!*; *du liest*, *Lies!* A verb that changes *a* to *ä* goes back to *a*: *du fährst*, *Fahr!*
+      - |
+        If the [[stamm]] ends in *-t* or *-d*, add *-e*: *warten*, *Warte!*
+      - |
+        A [[trennbares-verb]] sends its [[praefix]] to the end, as always: *Mach das Fenster zu!*
+      - |
+        For *ihr*, take the *ihr* form and drop only *ihr*: *ihr kommt* becomes *Kommt!*
+      - |
+        *Sein* and *haben* have their own forms: *Sei!* and *Seid!*, *Hab!* and *Habt!*
   fa:
-    rule: >
-      امر با *du* همان صرف *du* در زمان حال است، بدون *du* و بدون *-st*: *du
-      gehst*، *Geh!* فعل‌هایی که واکهٔ *e* را به *i* یا *ie* تغییر می‌دهند،
-      این تغییر را نگه می‌دارند (*Nimm!*، *Lies!*)، اما فعل‌هایی که *a* را به
-      *ä* تغییر می‌دهند، در امر *a* را نگه می‌دارند (*du fährst*، *Fahr!*).
-      اگر بن فعل به *-t* یا *-d* ختم شود، *-e* می‌گیرد: *Warte!* امر با *ihr*
-      همان صرف *ihr* است، بدون *ihr*: *Kommt mit!* پیشوند فعل جداشدنی به
-      پایان جمله می‌رود (*Mach das Fenster zu!*). امر *sein* و *haben* چنین
-      است: *Sei!*، *Seid!* و *Hab!*، *Habt!*
+    rule: |
+      در فارسی وقتی از کسی چیزی می‌خواهیم، «تو» را نمی‌گوییم: «به خانه برو». در [[imperativ]] آلمانی هم *du* و *ihr* گفته نمی‌شوند. برای *du*، شکل *du* فعل را بردارید و *du* و *-st* را از آن حذف کنید: *du gehst* می‌شود *Geh!*
+    points:
+      - |
+        در فعل‌هایی که با *du* حرف *e* را به *i* یا *ie* عوض می‌کنند، این تغییر می‌ماند: *du nimmst*، *Nimm!* و *du liest*، *Lies!* در فعل‌هایی که *a* را به *ä* عوض می‌کنند، *a* برمی‌گردد: *du fährst*، *Fahr!*
+      - |
+        اگر [[stamm]] به *-t* یا *-d* تمام شود، *-e* اضافه می‌شود: *warten*، *Warte!*
+      - |
+        در [[trennbares-verb]]، [[praefix]] مثل همیشه به آخر جمله می‌رود: *Mach das Fenster zu!* (پنجره را ببند).
+      - |
+        برای *ihr*، شکل *ihr* فعل را بردارید و فقط *ihr* را حذف کنید: *ihr kommt* می‌شود *Kommt!* در فارسی هم برای چند نفر شکل دیگری داریم: «بروید».
+      - |
+        *sein* و *haben* شکل خودشان را دارند: *Sei!* و *Seid!*، *Hab!* و *Habt!*
   de:
     rule: >
       Der Imperativ mit *du* ist die *du*-Form ohne *du* und ohne *-st*: *du
@@ -40,6 +49,59 @@ explanations:
       *-d*, kommt *-e* dazu: *Warte!* Der Imperativ mit *ihr* ist die
       *ihr*-Form ohne *ihr*: *Kommt mit!* Das Präfix steht am Ende. *Sein*
       und *haben*: *Sei!*, *Seid!*, *Hab!*, *Habt!*
+
+patterns:
+  - slots:
+      - de: Mach
+        role: verb
+      - de: das Fenster
+        role: object
+      - de: zu
+        role: verb-end
+
+# du gehst, du nimmst, ihr kommt: the dashed parts drop away, the rest is the imperative.
+diagrams:
+  - caption:
+      en: >
+        *du gehst* becomes *Geh!*, *du nimmst* becomes *Nimm!*, and *ihr kommt* becomes *Kommt!* The dashed parts drop away.
+      fa: >
+        *du gehst* می‌شود *Geh!*، *du nimmst* می‌شود *Nimm!* و *ihr kommt* می‌شود *Kommt!* بخش‌های خط‌چین حذف می‌شوند.
+      de: >
+        Aus *du gehst* wird *Geh!*, aus *du nimmst* wird *Nimm!*, und aus *ihr kommt* wird *Kommt!* Die gestrichelten Teile fallen weg.
+    svg: |
+      <svg viewBox="0 0 320 152">
+        <!-- du geh st -> Geh! -->
+        <rect class="guide" x="2" y="8" width="40" height="36"/>
+        <rect class="surface" x="46" y="8" width="64" height="36"/>
+        <rect class="guide" x="114" y="8" width="40" height="36"/>
+        <text class="note" x="22" y="31" text-anchor="middle">du</text>
+        <text class="label" x="78" y="32" text-anchor="middle">geh</text>
+        <text class="note" x="134" y="31" text-anchor="middle">st</text>
+        <line class="line" x1="162" y1="26" x2="190" y2="26"/>
+        <polygon class="object" points="200,26 190,20 190,32"/>
+        <rect class="shade" x="208" y="8" width="110" height="36"/>
+        <text class="label" x="263" y="32" text-anchor="middle">Geh!</text>
+        <!-- du nimm st -> Nimm! -->
+        <rect class="guide" x="2" y="58" width="40" height="36"/>
+        <rect class="surface" x="46" y="58" width="64" height="36"/>
+        <rect class="guide" x="114" y="58" width="40" height="36"/>
+        <text class="note" x="22" y="81" text-anchor="middle">du</text>
+        <text class="label" x="78" y="82" text-anchor="middle">nimm</text>
+        <text class="note" x="134" y="81" text-anchor="middle">st</text>
+        <line class="line" x1="162" y1="76" x2="190" y2="76"/>
+        <polygon class="object" points="200,76 190,70 190,82"/>
+        <rect class="shade" x="208" y="58" width="110" height="36"/>
+        <text class="label" x="263" y="82" text-anchor="middle">Nimm!</text>
+        <!-- ihr kommt -> Kommt! -->
+        <rect class="guide" x="2" y="108" width="40" height="36"/>
+        <rect class="surface" x="46" y="108" width="108" height="36"/>
+        <text class="note" x="22" y="131" text-anchor="middle">ihr</text>
+        <text class="label" x="100" y="132" text-anchor="middle">kommt</text>
+        <line class="line" x1="162" y1="126" x2="190" y2="126"/>
+        <polygon class="object" points="200,126 190,120 190,132"/>
+        <rect class="shade" x="208" y="108" width="110" height="36"/>
+        <text class="label" x="263" y="132" text-anchor="middle">Kommt!</text>
+      </svg>
 
 table:
   columns:
@@ -91,26 +153,26 @@ mistakes:
   - wrong: Gehst nach Hause!
     right: Geh nach Hause!
     why:
-      en: "The *du* imperative drops *du* and the ending *-st*: *Geh!*"
-      fa: "امر با *du*، هم *du* و هم شناسهٔ *-st* را حذف می‌کند: *Geh!*"
+      en: "The [[imperativ]] with *du* drops *du* and the [[endung]] *-st*: *Geh nach Hause!*"
+      fa: "در [[imperativ]] با *du*، هم *du* حذف می‌شود و هم *-st*: *Geh nach Hause!*"
       de: "Im Imperativ fallen *du* und *-st* weg: *Geh!*"
   - wrong: Fähr langsam!
     right: Fahr langsam!
     why:
-      en: "Verbs with *a* to *ä* keep the plain *a* in the imperative: *Fahr!*"
-      fa: "فعل‌هایی که *a* را به *ä* تغییر می‌دهند، در امر همان *a* را دارند: *Fahr!*"
+      en: "*Fahren* changes *a* to *ä* with *du*, but the [[imperativ]] goes back to *a*: *Fahr!*"
+      fa: "*fahren* با *du* می‌شود *fährst*، ولی در [[imperativ]]، *a* برمی‌گردد: *Fahr!*"
       de: "Bei *a* zu *ä* steht im Imperativ wieder *a*: *Fahr!*"
   - wrong: Nehm den Bus!
     right: Nimm den Bus!
     why:
-      en: "Verbs with *e* to *i* keep the change: *du nimmst*, *Nimm!*"
-      fa: "فعل‌هایی که *e* را به *i* تغییر می‌دهند، این تغییر را در امر نگه می‌دارند: *du nimmst*، *Nimm!*"
+      en: "*Nehmen* changes *e* to *i* with *du*, and the [[imperativ]] keeps it: *du nimmst*, *Nimm!*"
+      fa: "در *nehmen* با *du* حرف *e* می‌شود *i* و [[imperativ]] هم آن را نگه می‌دارد: *du nimmst*، *Nimm!*"
       de: "Bei *e* zu *i* bleibt das *i*: *du nimmst*, *Nimm!*"
   - wrong: Bist ruhig!
     right: Sei ruhig!
     why:
-      en: "The imperative of *sein* is *Sei!*, and with *ihr* *Seid!*"
-      fa: "امر *sein* با *du* می‌شود *Sei!* و با *ihr* می‌شود *Seid!*"
+      en: "*Sein* has its own forms: *Sei!* for *du* and *Seid!* for *ihr*."
+      fa: "*sein* شکل خودش را دارد: برای *du* می‌شود *Sei!* و برای *ihr* می‌شود *Seid!*"
       de: "Der Imperativ von *sein* ist *Sei!*, bei *ihr* *Seid!*"
 
 # 20 questions, every question type.
@@ -121,8 +183,8 @@ questions:
     options: [Geh, Gehst, Geht]
     answer: Geh
     explanation:
-      en: "Tom is one person you call *du*: *du gehst* without *du* and *-st* is *Geh!*"
-      fa: "تام یک نفر است که او را *du* خطاب می‌کنیم: *du gehst* بدون *du* و *-st* می‌شود *Geh!*"
+      en: "Tom is one person you call *du*. *Du gehst* without *du* and *-st* is *Geh!*"
+      fa: "تام یک نفر است و او را *du* خطاب می‌کنیم. *du gehst* بدون *du* و *-st* می‌شود *Geh!*"
       de: "Tom ist eine Person (*du*): *du gehst* ohne *du* und *-st* ist *Geh!*"
   - id: gap-2
     type: gap-fill
@@ -130,8 +192,8 @@ questions:
     options: [seid, sei, sind]
     answer: seid
     explanation:
-      en: "*Kinder* are several people you call *ihr*, so *sein* gives *Seid!*"
-      fa: "بچه‌ها چند نفرند که آن‌ها را *ihr* خطاب می‌کنیم، پس امر *sein* می‌شود *Seid!*"
+      en: "*Kinder* are several people you call *ihr*. For *ihr*, *sein* gives *Seid!*"
+      fa: "*Kinder* (بچه‌ها) چند نفرند و آن‌ها را *ihr* خطاب می‌کنیم. [[imperativ]] فعل *sein* برای *ihr* می‌شود *Seid!*"
       de: "*Kinder* sind mehrere Personen (*ihr*). Der Imperativ von *sein* ist *Seid!*"
   - id: gap-3
     type: gap-fill
@@ -139,8 +201,8 @@ questions:
     options: [Fahr, Fähr, Fährst]
     answer: Fahr
     explanation:
-      en: "Verbs with *a* to *ä* keep the plain *a* in the imperative: *Fahr!*"
-      fa: "فعل‌هایی که *a* را به *ä* تغییر می‌دهند، در امر همان *a* را دارند: *Fahr!*"
+      en: "*Fahren* changes *a* to *ä* with *du*, but the [[imperativ]] goes back to *a*: *Fahr!*"
+      fa: "*fahren* با *du* می‌شود *fährst*، ولی در [[imperativ]]، *a* برمی‌گردد: *Fahr!*"
       de: "Bei *a* zu *ä* steht im Imperativ wieder *a*: *Fahr!*"
   - id: gap-4
     type: gap-fill
@@ -148,8 +210,8 @@ questions:
     options: [lies, les, liest]
     answer: lies
     explanation:
-      en: "*Lesen* keeps *ie* in the imperative: *du liest*, *Lies!*"
-      fa: "*lesen* در امر *ie* را نگه می‌دارد: *du liest*، *Lies!*"
+      en: "*Lesen* keeps its *ie*: *du liest*, *Lies!*"
+      fa: "*lesen* حرف *ie* را نگه می‌دارد: *du liest*، *Lies!*"
       de: "Bei *lesen* bleibt *ie*: *du liest*, *Lies!*"
   - id: choice-1
     type: multiple-choice
@@ -157,8 +219,8 @@ questions:
     options: [Mach das Fenster zu!, Zumach das Fenster!, Machst das Fenster zu!]
     answer: Mach das Fenster zu!
     explanation:
-      en: "*Mach* comes first without *-st*, and the prefix *zu* goes to the end."
-      fa: "*Mach* بدون *-st* در آغاز می‌آید و پیشوند *zu* به پایان جمله می‌رود."
+      en: "*Mach* comes first, without *-st*, and the [[praefix]] *zu* goes to the end."
+      fa: "*mach* بدون *-st* اول جمله می‌آید و *zu* به آخر جمله می‌رود."
       de: "*Mach* steht ohne *-st* am Anfang, das Präfix *zu* am Ende."
   - id: choice-2
     type: multiple-choice
@@ -166,8 +228,8 @@ questions:
     options: [Sei pünktlich!, Bist pünktlich!, Seid pünktlich!]
     answer: Sei pünktlich!
     explanation:
-      en: "The *du* imperative of *sein* is *Sei!*; *Seid!* is for *ihr*."
-      fa: "امر *sein* با *du* می‌شود *Sei!*؛ *Seid!* برای *ihr* است."
+      en: "For *du*, *sein* gives *Sei!* *Seid!* is for *ihr*."
+      fa: "برای *du*، [[imperativ]] فعل *sein* می‌شود *Sei!* و *Seid!* برای *ihr* است."
       de: "Der Imperativ von *sein* mit *du* ist *Sei!*. *Seid!* ist für *ihr*."
   - id: choice-3
     type: multiple-choice
@@ -175,8 +237,8 @@ questions:
     options: [Nimm den Bus!, Nehm den Bus!, Nimmst den Bus!]
     answer: Nimm den Bus!
     explanation:
-      en: "*Nehmen* keeps the change to *i*: *du nimmst*, *Nimm!*"
-      fa: "*nehmen* تغییر واکه به *i* را نگه می‌دارد: *du nimmst*، *Nimm!*"
+      en: "*Nehmen* keeps its change to *i*: *du nimmst*, *Nimm!*"
+      fa: "*nehmen* تغییرش به *i* را نگه می‌دارد: *du nimmst*، *Nimm!*"
       de: "Bei *nehmen* bleibt das *i*: *du nimmst*, *Nimm!*"
   - id: choice-4
     type: multiple-choice
@@ -184,88 +246,88 @@ questions:
     options: [Kommt mit!, Kommen mit!, Komm mit!]
     answer: Kommt mit!
     explanation:
-      en: "The *ihr* imperative is the *ihr* form without *ihr*: *Kommt mit!*"
-      fa: "امر با *ihr* همان صرف *ihr* است، بدون *ihr*: *Kommt mit!*"
+      en: "For *ihr*, take the *ihr* form and drop *ihr*: *ihr kommt mit* becomes *Kommt mit!*"
+      fa: "برای *ihr*، شکل *ihr* فعل را بدون خود *ihr* بیاورید: *ihr kommt mit* می‌شود *Kommt mit!*"
       de: "Der Imperativ mit *ihr* ist die *ihr*-Form ohne *ihr*: *Kommt mit!*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Tom, ___ (nehmen) bitte dein Buch!
     answers: [nimm]
     explanation:
-      en: "*Du nimmst* without *du* and *-st*: *Nimm!*"
-      fa: "*du nimmst* بدون *du* و *-st*: *Nimm!*"
+      en: "*Du nimmst* without *du* and *-st* is *nimm*."
+      fa: "*du nimmst* بدون *du* و *-st* می‌شود *nimm*."
       de: "*Du nimmst* ohne *du* und *-st*: *Nimm!*"
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Kinder, ___ (sein) bitte pünktlich!
     answers: [seid]
     explanation:
-      en: "Several people you call *ihr*: the imperative of *sein* is *Seid!*"
-      fa: "چند نفر که آن‌ها را *ihr* خطاب می‌کنیم: امر *sein* می‌شود *Seid!*"
+      en: "*Kinder* are several people you call *ihr*, so *sein* gives *seid*."
+      fa: "*Kinder* چند نفرند و آن‌ها را *ihr* خطاب می‌کنیم، پس *sein* می‌شود *seid*."
       de: "Mehrere Personen (*ihr*): Der Imperativ von *sein* ist *Seid!*"
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Lena, ___ (sprechen) bitte lauter!
     answers: [sprich]
     explanation:
-      en: "*Du sprichst* without *du* and *-st*: *Sprich!*, with the *i*."
-      fa: "*du sprichst* بدون *du* و *-st*: *Sprich!*، با همان *i*."
+      en: "*Du sprichst* without *du* and *-st* is *sprich*, with the *i*."
+      fa: "*du sprichst* بدون *du* و *-st* می‌شود *sprich*، با همان *i*."
       de: "*Du sprichst* ohne *du* und *-st*: *Sprich!*, mit *i*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Paul und Mia, ___ (kommen) bitte mit!
     answers: [kommt]
     explanation:
-      en: "Two people you call *ihr*: *ihr kommt* without *ihr* is *Kommt!*"
-      fa: "دو نفر که آن‌ها را *ihr* خطاب می‌کنیم: *ihr kommt* بدون *ihr* می‌شود *Kommt!*"
+      en: "Paul and Mia are two people you call *ihr*. *Ihr kommt* without *ihr* is *kommt*."
+      fa: "پل و میا دو نفرند و آن‌ها را *ihr* خطاب می‌کنیم. *ihr kommt* بدون *ihr* می‌شود *kommt*."
       de: "Zwei Personen (*ihr*): *ihr kommt* ohne *ihr* ist *Kommt!*"
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Max, ___ (geben) mir bitte das Salz!
     answers: [gib]
     explanation:
-      en: "*Du gibst* without *du* and *-st*: *Gib!*, with the *i*."
-      fa: "*du gibst* بدون *du* و *-st*: *Gib!*، با همان *i*."
+      en: "*Du gibst* without *du* and *-st* is *gib*, with the *i*."
+      fa: "*du gibst* بدون *du* و *-st* می‌شود *gib*، با همان *i*."
       de: "*Du gibst* ohne *du* und *-st*: *Gib!*, mit *i*."
   - id: true-1
     type: true-false
     prompt: Fahr bitte langsam!
     answer: true
     explanation:
-      en: "Verbs with *a* to *ä* use the plain *a* in the imperative. The sentence is correct."
-      fa: "فعل‌هایی که *a* را به *ä* تغییر می‌دهند، در امر همان *a* را دارند. جمله درست است."
+      en: "The [[imperativ]] of *fahren* goes back to *a*: *Fahr!* The sentence is correct."
+      fa: "[[imperativ]] فعل *fahren* با *a* است: *Fahr!* جمله درست است."
       de: "Bei *a* zu *ä* steht im Imperativ *a*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Nehm bitte den Bus!
     answer: false
     explanation:
-      en: "*Nehmen* keeps the change to *i*: *Nimm bitte den Bus!*"
-      fa: "*nehmen* تغییر واکه به *i* را نگه می‌دارد: *Nimm bitte den Bus!*"
+      en: "*Nehmen* keeps its change to *i*: *Nimm bitte den Bus!*"
+      fa: "*nehmen* تغییرش به *i* را نگه می‌دارد: *Nimm bitte den Bus!*"
       de: "Bei *nehmen* bleibt das *i*: *Nimm bitte den Bus!*"
   - id: true-3
     type: true-false
     prompt: Seid bitte leise, Kinder!
     answer: true
     explanation:
-      en: "*Kinder* are *ihr*, and *sein* gives *Seid!* The sentence is correct."
-      fa: "*Kinder* با *ihr* خطاب می‌شوند و امر *sein* می‌شود *Seid!* جمله درست است."
+      en: "*Kinder* are people you call *ihr*, and *sein* gives *Seid!* The sentence is correct."
+      fa: "*Kinder* را *ihr* خطاب می‌کنیم و [[imperativ]] فعل *sein* برای *ihr* می‌شود *Seid!* جمله درست است."
       de: "*Kinder* sind *ihr*, und *sein* wird *Seid!* Der Satz ist richtig."
   - id: error-1
     type: find-error
     prompt: Mia, lest bitte den Text!
     answer: lest
     explanation:
-      en: "Mia is one person you call *du*, so the imperative is *Lies!*; *Lest!* is for *ihr*."
-      fa: "میا یک نفر است که او را *du* خطاب می‌کنیم، پس امر می‌شود *Lies!*؛ *Lest!* برای *ihr* است."
+      en: "Mia is one person you call *du*, so the [[imperativ]] is *lies*. *Lest!* is for *ihr*."
+      fa: "میا یک نفر است و او را *du* خطاب می‌کنیم، پس [[imperativ]] می‌شود *lies*. *Lest!* برای *ihr* است."
       de: "Mia ist eine Person (*du*). Der Imperativ ist *Lies!*, *Lest!* ist für *ihr*."
   - id: error-2
     type: find-error
     prompt: Hab keine Angst und bist ruhig!
     answer: bist
     explanation:
-      en: "The *du* imperative of *sein* is *sei*: *Hab keine Angst und sei ruhig!*"
-      fa: "امر *sein* با *du* می‌شود *sei*: *Hab keine Angst und sei ruhig!*"
+      en: "For *du*, *sein* gives *sei*: *Hab keine Angst und sei ruhig!*"
+      fa: "برای *du*، [[imperativ]] فعل *sein* می‌شود *sei*: *Hab keine Angst und sei ruhig!*"
       de: "Der Imperativ von *sein* mit *du* ist *sei*: *Hab keine Angst und sei ruhig!*"
   - id: match-1
     type: matching
@@ -275,8 +337,8 @@ questions:
       - [du + sein, Sei!]
       - [ihr + sein, Seid!]
     explanation:
-      en: "*Du*: *Nimm!*, *Sei!*; *ihr*: the *ihr* form, *Nehmt!*, *Seid!*"
-      fa: "با *du*: *Nimm!*، *Sei!*؛ با *ihr* همان صرف *ihr*: *Nehmt!*، *Seid!*"
+      en: "For *du*: *Nimm!* and *Sei!* For *ihr*, the *ihr* form without *ihr*: *Nehmt!* and *Seid!*"
+      fa: "برای *du*: *Nimm!* و *Sei!* برای *ihr*، شکل *ihr* فعل بدون خود *ihr*: *Nehmt!* و *Seid!*"
       de: "*Du*: *Nimm!*, *Sei!*; *ihr*: die *ihr*-Form, *Nehmt!*, *Seid!*"
   - id: order-1
     type: word-order
@@ -286,8 +348,8 @@ questions:
       - [bitte, mach, die Tür, zu]
     end: "!"
     explanation:
-      en: "*Mach* comes first (or after *bitte*), and *zu* goes to the end."
-      fa: "*mach* در آغاز می‌آید (یا پس از *bitte*) و *zu* به پایان جمله می‌رود."
+      en: "*Mach* comes first, or right after *bitte*, and *zu* goes to the end."
+      fa: "*mach* اول جمله می‌آید، یا درست بعد از *bitte*، و *zu* به آخر جمله می‌رود."
       de: "*Mach* steht am Anfang (oder nach *bitte*), *zu* steht am Ende."
 
 review:

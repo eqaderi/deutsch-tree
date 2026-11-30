@@ -14,23 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      On signs, in recipes, in instructions and in exam tasks, German often
-      gives an instruction with the infinitive alone, at the end: *Bitte hier
-      klicken.* *Nicht rauchen!* *Zwiebeln klein schneiden.* It speaks to
-      nobody in particular and means the same as the imperative with *Sie*:
-      *Bitte hier klicken* is *Klicken Sie bitte hier.* A separable verb
-      stays one word: *Bitte einsteigen!* You need to understand this form
-      when you read or hear it.
+    rule: |
+      On signs, in recipes and in instructions, German often asks for something with an [[infinitiv]] alone, at the end: *Bitte hier klicken.* It speaks to nobody in particular, like English "Shake before use". You only need to understand this form when you read or hear it.
+    points:
+      - |
+        It means the same as the [[imperativ]] with *Sie*: *Bitte hier klicken.* is *Klicken Sie bitte hier.*
+      - |
+        *Nicht* comes before the [[infinitiv]]: *Nicht rauchen!*
+      - |
+        A [[trennbares-verb]] stays one word here: *Bitte einsteigen!*
+      - |
+        Exam instructions use it too: *Den Text lesen und die richtige Antwort ankreuzen.*
   fa:
-    rule: >
-      روی تابلوها، در دستور پخت غذا، در راهنماها و در تکلیف‌های امتحان،
-      آلمانی اغلب دستور را فقط با مصدر می‌دهد که در پایان جمله می‌آید: *Bitte
-      hier klicken.* *Nicht rauchen!* *Zwiebeln klein schneiden.* این شکل
-      کسی را به‌طور خاص خطاب نمی‌کند و همان معنای امر با *Sie* را دارد: *Bitte
-      hier klicken* یعنی *Klicken Sie bitte hier.* فعل جداشدنی در این شکل یک
-      واژه می‌ماند: *Bitte einsteigen!* کافی است این شکل را هنگام خواندن یا
-      شنیدن بفهمید.
+    rule: |
+      روی تابلوهای فارسی گاهی مصدر می‌آید: «سیگار کشیدن ممنوع». در زبان آلمانی این کار خیلی رایج است: روی تابلو، در دستور پخت غذا و در راهنما، خواسته فقط با یک [[infinitiv]] در آخر جمله می‌آید: *Bitte hier klicken.* (لطفاً این‌جا کلیک کنید). کافی است این شکل را موقع خواندن یا شنیدن بفهمید.
+    points:
+      - |
+        معنایش همان [[imperativ]] با *Sie* است: *Bitte hier klicken.* یعنی *Klicken Sie bitte hier.*
+      - |
+        *nicht* پیش از [[infinitiv]] می‌آید: *Nicht rauchen!* (سیگار نکشید)
+      - |
+        [[trennbares-verb]] این‌جا یک کلمه می‌ماند: *Bitte einsteigen!* (لطفاً سوار شوید)
+      - |
+        در امتحان هم دستورها همین شکل را دارند: *Den Text lesen und die richtige Antwort ankreuzen.* (متن را بخوانید و جواب درست را علامت بزنید)
   de:
     rule: >
       Auf Schildern, in Rezepten, in Anleitungen und in Prüfungen steht oft
@@ -38,6 +44,15 @@ explanations:
       *Zwiebeln klein schneiden.* Das ist eine Aufforderung an alle. Es
       bedeutet dasselbe wie der Imperativ mit *Sie*: *Klicken Sie bitte
       hier.* Ein trennbares Verb bleibt ein Wort: *Bitte einsteigen!*
+
+patterns:
+  - slots:
+      - de: Bitte
+        role: other
+      - de: die Tür
+        role: object
+      - de: schließen
+        role: verb-end
 
 table:
   columns:
@@ -82,20 +97,20 @@ mistakes:
   - wrong: Bitte hier klickt.
     right: Bitte hier klicken.
     why:
-      en: "The instruction uses the infinitive, with no personal ending."
-      fa: "این دستور با مصدر می‌آید، بدون شناسه."
+      en: "The instruction uses the [[infinitiv]], with no [[endung]]: *Bitte hier klicken.*"
+      fa: "این خواسته با [[infinitiv]] می‌آید، بدون [[endung]]: *Bitte hier klicken.*"
       de: "Die Aufforderung hat den Infinitiv, ohne Personalendung."
   - wrong: Rauchen nicht!
     right: Nicht rauchen!
     why:
-      en: "The infinitive stands at the end; *nicht* comes before it."
-      fa: "مصدر در پایان جمله می‌آید و *nicht* پیش از آن."
+      en: "The [[infinitiv]] stands at the end, and *nicht* comes before it: *Nicht rauchen!*"
+      fa: "[[infinitiv]] آخر جمله می‌آید و *nicht* پیش از آن: *Nicht rauchen!*"
       de: "Der Infinitiv steht am Ende, *nicht* steht davor."
   - wrong: Bitte steigen ein!
     right: Bitte einsteigen!
     why:
-      en: "In the infinitive a separable verb stays one word: *einsteigen*."
-      fa: "فعل جداشدنی در شکل مصدر یک واژه می‌ماند: *einsteigen*."
+      en: "As an [[infinitiv]], a [[trennbares-verb]] stays one word: *einsteigen*."
+      fa: "[[trennbares-verb]] به شکل [[infinitiv]] یک کلمه می‌ماند: *einsteigen*."
       de: "Im Infinitiv bleibt ein trennbares Verb ein Wort: *einsteigen*."
 
 # 20 questions, recognise only: no typed answers and no word ordering.
@@ -107,7 +122,7 @@ questions:
     answer: Rauchen ist hier verboten.
     explanation:
       en: "*Nicht rauchen* is an instruction to everyone: do not smoke here."
-      fa: "*nicht rauchen* دستوری به همه است: این‌جا سیگار نکشید."
+      fa: "*nicht rauchen* خواسته‌ای از همه است: این‌جا سیگار نکشید."
       de: "*Nicht rauchen* ist eine Aufforderung an alle: Hier raucht man nicht."
   - id: choice-2
     type: multiple-choice
@@ -115,8 +130,8 @@ questions:
     options: [Klicken Sie bitte hier., Ich klicke hier., Hier klickt niemand.]
     answer: Klicken Sie bitte hier.
     explanation:
-      en: "The infinitive instruction means the same as the imperative with *Sie*."
-      fa: "دستور با مصدر همان معنای امر با *Sie* را دارد."
+      en: "An [[infinitiv]] as an instruction means the same as the [[imperativ]] with *Sie*."
+      fa: "[[infinitiv]] در این خواسته همان معنای [[imperativ]] با *Sie* را دارد."
       de: "Der Infinitiv als Aufforderung bedeutet dasselbe wie der Imperativ mit *Sie*."
   - id: choice-3
     type: multiple-choice
@@ -124,8 +139,8 @@ questions:
     options: [in einem Rezept, auf einem Fahrplan, auf einem Stadtplan]
     answer: in einem Rezept
     explanation:
-      en: "Recipes give their steps as infinitives: cut the onions small."
-      fa: "دستور پخت غذا مرحله‌ها را با مصدر می‌گوید: پیازها را ریز خرد کنید."
+      en: "A recipe gives its steps as [[infinitiv|infinitives]]: cut the onions small."
+      fa: "دستور پخت غذا مرحله‌ها را با [[infinitiv]] می‌گوید: پیازها را ریز خرد کنید."
       de: "Rezepte sagen die Schritte im Infinitiv: Zwiebeln klein schneiden."
   - id: choice-4
     type: multiple-choice
@@ -133,8 +148,8 @@ questions:
     options: [an einer Hoteltür, an einer Bushaltestelle, an einem Kühlschrank]
     answer: an einer Hoteltür
     explanation:
-      en: "*Bitte nicht stören* asks people not to disturb, as on a hotel room door."
-      fa: "*Bitte nicht stören* از دیگران می‌خواهد مزاحم نشوند، مانند تابلوی در اتاق هتل."
+      en: "*Bitte nicht stören* asks people not to disturb, as on the door of a hotel room."
+      fa: "*bitte nicht stören* از دیگران می‌خواهد مزاحم نشوند، مثل تابلوی در اتاق هتل."
       de: "*Bitte nicht stören* heißt: Niemand soll stören, zum Beispiel im Hotel."
   - id: choice-5
     type: multiple-choice
@@ -142,8 +157,8 @@ questions:
     options: [Bitte die Tür schließen., Ich schließe die Tür., Die Tür ist zu.]
     answer: Bitte die Tür schließen.
     explanation:
-      en: "Only this one asks for something, with the infinitive *schließen* at the end."
-      fa: "فقط این جمله چیزی را می‌خواهد، با مصدر *schließen* در پایان."
+      en: "Only this sentence asks for something, with the [[infinitiv]] *schließen* at the end."
+      fa: "فقط این جمله چیزی را می‌خواهد، با *schließen* که [[infinitiv]] است و آخر جمله آمده است."
       de: "Nur dieser Satz ist eine Bitte, mit dem Infinitiv *schließen* am Ende."
   - id: choice-6
     type: multiple-choice
@@ -151,8 +166,8 @@ questions:
     options: [Man liest den Text., Man kreuzt eine Antwort an., Man schreibt einen Text.]
     answer: Man liest den Text.
     explanation:
-      en: "The first infinitive is *lesen*: first read the text, then tick."
-      fa: "نخستین مصدر *lesen* است: اول متن را بخوانید، بعد علامت بزنید."
+      en: "The first [[infinitiv]] is *lesen*: first read the text, then tick an answer."
+      fa: "اولین [[infinitiv]]، *lesen* است: اول متن را بخوانید، بعد جواب را علامت بزنید."
       de: "Der erste Infinitiv ist *lesen*: zuerst den Text lesen, dann ankreuzen."
   - id: gap-1
     type: gap-fill
@@ -160,8 +175,8 @@ questions:
     options: [klicken, klickt, klickst]
     answer: klicken
     explanation:
-      en: "The instruction uses the infinitive: *klicken*."
-      fa: "این دستور با مصدر می‌آید: *klicken*."
+      en: "The instruction uses the [[infinitiv]]: *klicken*."
+      fa: "این خواسته با [[infinitiv]] می‌آید: *klicken*."
       de: "Die Aufforderung hat den Infinitiv: *klicken*."
   - id: gap-2
     type: gap-fill
@@ -169,8 +184,8 @@ questions:
     options: [rauchen, raucht, rauche]
     answer: rauchen
     explanation:
-      en: "A sign with *nicht* and the infinitive: *Nicht rauchen!*"
-      fa: "تابلویی با *nicht* و مصدر: *Nicht rauchen!*"
+      en: "A sign with *nicht* and the [[infinitiv]]: *Nicht rauchen!*"
+      fa: "تابلویی با *nicht* و [[infinitiv]]: *Nicht rauchen!*"
       de: "Ein Schild mit *nicht* und dem Infinitiv: *Nicht rauchen!*"
   - id: gap-3
     type: gap-fill
@@ -178,8 +193,8 @@ questions:
     options: [einsteigen, steigen ein, einsteigt]
     answer: einsteigen
     explanation:
-      en: "The infinitive of a separable verb is one word: *einsteigen*."
-      fa: "مصدر فعل جداشدنی یک واژه است: *einsteigen*."
+      en: "The [[infinitiv]] of a [[trennbares-verb]] is one word: *einsteigen*."
+      fa: "[[infinitiv]] هر [[trennbares-verb]] یک کلمه است: *einsteigen*."
       de: "Der Infinitiv von einem trennbaren Verb ist ein Wort: *einsteigen*."
   - id: gap-4
     type: gap-fill
@@ -187,8 +202,8 @@ questions:
     options: [schütteln, schüttelt, schüttelst]
     answer: schütteln
     explanation:
-      en: "A label gives the instruction as an infinitive: *schütteln*."
-      fa: "برچسب کالا دستور را با مصدر می‌دهد: *schütteln*."
+      en: "A label on a pack gives the instruction as an [[infinitiv]]: *schütteln*."
+      fa: "روی بستهٔ کالا خواسته با [[infinitiv]] می‌آید: *schütteln*."
       de: "Auf der Packung steht der Infinitiv: *schütteln*."
   - id: gap-5
     type: gap-fill
@@ -196,64 +211,64 @@ questions:
     options: [stören, stört, störst]
     answer: stören
     explanation:
-      en: "*Bitte nicht* and the infinitive: *Bitte nicht stören!*"
-      fa: "*bitte nicht* همراه با مصدر: *Bitte nicht stören!*"
+      en: "*Bitte nicht* and the [[infinitiv]]: *Bitte nicht stören!*"
+      fa: "*bitte nicht* و بعد [[infinitiv]]: *Bitte nicht stören!*"
       de: "*Bitte nicht* und der Infinitiv: *Bitte nicht stören!*"
   - id: true-1
     type: true-false
     prompt: Bitte hier klicken.
     answer: true
     explanation:
-      en: "An instruction with the infinitive at the end. The sentence is correct."
-      fa: "دستوری با مصدر در پایان جمله. جمله درست است."
+      en: "An instruction with the [[infinitiv]] at the end. The sentence is correct."
+      fa: "خواسته‌ای با [[infinitiv]] در آخر جمله. جمله درست است."
       de: "Eine Aufforderung mit dem Infinitiv am Ende. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Bitte die Tür schließen.
     answer: true
     explanation:
-      en: "*Schließen* is the infinitive, at the end. The sentence is correct."
-      fa: "*schließen* مصدر است و در پایان جمله آمده است. جمله درست است."
+      en: "*Schließen* is the [[infinitiv]], at the end. The sentence is correct."
+      fa: "*schließen* یک [[infinitiv]] است و آخر جمله آمده است. جمله درست است."
       de: "*Schließen* ist der Infinitiv am Ende. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Bitte hier unterschreibt.
     answer: false
     explanation:
-      en: "The instruction needs the infinitive: *Bitte hier unterschreiben.*"
-      fa: "این دستور مصدر لازم دارد: *Bitte hier unterschreiben.*"
+      en: "The instruction needs the [[infinitiv]]: *Bitte hier unterschreiben.*"
+      fa: "این خواسته [[infinitiv]] لازم دارد: *Bitte hier unterschreiben.*"
       de: "Die Aufforderung braucht den Infinitiv: *Bitte hier unterschreiben.*"
   - id: true-4
     type: true-false
     prompt: Bitte steigen aus.
     answer: false
     explanation:
-      en: "The infinitive of a separable verb is one word: *Bitte aussteigen.*"
-      fa: "مصدر فعل جداشدنی یک واژه است: *Bitte aussteigen.*"
+      en: "The [[infinitiv]] of a [[trennbares-verb]] is one word: *Bitte aussteigen.*"
+      fa: "[[infinitiv]] هر [[trennbares-verb]] یک کلمه است: *Bitte aussteigen.*"
       de: "Der Infinitiv von einem trennbaren Verb ist ein Wort: *Bitte aussteigen.*"
   - id: true-5
     type: true-false
     prompt: Nach dem Essen die Zähne putzen.
     answer: true
     explanation:
-      en: "An instruction with the infinitive *putzen* at the end. The sentence is correct."
-      fa: "دستوری با مصدر *putzen* در پایان جمله. جمله درست است."
+      en: "An instruction with the [[infinitiv]] *putzen* at the end. The sentence is correct."
+      fa: "خواسته‌ای با *putzen* که [[infinitiv]] است و آخر جمله آمده است. جمله درست است."
       de: "Eine Aufforderung mit dem Infinitiv *putzen* am Ende. Der Satz ist richtig."
   - id: error-1
     type: find-error
     prompt: Bitte das Formular ausfüllt.
     answer: ausfüllt
     explanation:
-      en: "The instruction needs the infinitive: *Bitte das Formular ausfüllen.*"
-      fa: "این دستور مصدر لازم دارد: *Bitte das Formular ausfüllen.*"
+      en: "The instruction needs the [[infinitiv]]: *Bitte das Formular ausfüllen.*"
+      fa: "این خواسته [[infinitiv]] لازم دارد: *Bitte das Formular ausfüllen.*"
       de: "Die Aufforderung braucht den Infinitiv: *Bitte das Formular ausfüllen.*"
   - id: error-2
     type: find-error
     prompt: Den Text lesen und die richtige Antwort ankreuzt.
     answer: ankreuzt
     explanation:
-      en: "Both steps are infinitives: *lesen* and *ankreuzen*."
-      fa: "هر دو مرحله با مصدر می‌آیند: *lesen* و *ankreuzen*."
+      en: "Both steps are [[infinitiv|infinitives]]: *lesen* and *ankreuzen*."
+      fa: "هر دو مرحله [[infinitiv]] هستند: *lesen* و *ankreuzen*."
       de: "Beide Schritte stehen im Infinitiv: *lesen* und *ankreuzen*."
   - id: match-1
     type: matching
@@ -263,8 +278,8 @@ questions:
       - [Bitte einsteigen!, Steigen Sie bitte ein!]
       - [Bitte nicht stören!, Stören Sie bitte nicht!]
     explanation:
-      en: "Each infinitive instruction means the same as the imperative with *Sie*."
-      fa: "هر دستور با مصدر همان معنای امر با *Sie* را دارد."
+      en: "Each instruction with the [[infinitiv]] means the same as the [[imperativ]] with *Sie*."
+      fa: "هر خواسته با [[infinitiv]] همان معنای [[imperativ]] با *Sie* را دارد."
       de: "Jede Aufforderung im Infinitiv bedeutet dasselbe wie der Imperativ mit *Sie*."
   - id: match-2
     type: matching
@@ -274,8 +289,8 @@ questions:
       - [Bitte nicht stören!, Hotelzimmer]
       - [Hier klicken., Internetseite]
     explanation:
-      en: "Recipes, stations, hotels and websites all give instructions as infinitives."
-      fa: "دستور پخت غذا، ایستگاه قطار، هتل و وب‌سایت همه دستور را با مصدر می‌دهند."
+      en: "Recipes, stations, hotels and websites all give instructions with the [[infinitiv]]."
+      fa: "دستور پخت غذا، ایستگاه قطار، هتل و وب‌سایت همه خواسته‌شان را با [[infinitiv]] می‌گویند."
       de: "Rezepte, Bahnhöfe, Hotels und Internetseiten geben Aufforderungen im Infinitiv."
 
 review:
