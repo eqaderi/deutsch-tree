@@ -509,7 +509,10 @@ exam-part node writes none, and a list of points is never empty.
 No paragraph or point is longer than three sentences: the main point, each
 point, the reason of a mistake, the explanation of a question or item, and
 an exam part's task, scoring and approach steps, in English and Persian.
-German in asterisks is an example and does not count. For now a longer one
+German in asterisks is an example and does not count. An end mark inside
+quotes or brackets ends no sentence (in English, unless a capital letter
+follows), so a quoted Persian question («چه جور ماشینی؟») or the
+translation of a German question keeps its «؟». For now a longer paragraph
 is a warning (see "What the checks reject").
 
 The rest of the writing rules for the explanations:

@@ -120,6 +120,50 @@ test('a Persian «؟» ends a sentence', async () => {
   ])
 })
 
+const withRule = (language: 'en' | 'fa', rule: string) =>
+  fixtureContentWith({
+    [PUBLISHED]: changeNode((node) => {
+      node.explanations[language].rule = rule
+    }),
+  })
+
+test('an end mark inside Persian quotes or brackets ends no sentence', async () => {
+  // Three sentences: the «؟» of the quoted phrases and of the translations
+  // in brackets belong to the quote, not to the sentence around it.
+  const three = await withRule(
+    'fa',
+    'در فارسی «چه جور ماشینی؟» با «کدام ماشین؟» فرق دارد. با *Was für ein Auto hast du?* (چه جور ماشینی داری؟) نوع ماشین را می‌پرسید. با *Könnten Sie mir bitte kurz antworten?* (ممکن است لطفاً کوتاه جوابم را بدهید؟) مؤدبانه می‌پرسید.',
+  )
+  expect((await compileContent(three)).report.warnings).toEqual([])
+
+  // A real fourth sentence still warns.
+  const four = await withRule(
+    'fa',
+    'در فارسی «چه جور ماشینی؟» با «کدام ماشین؟» فرق دارد. با *Was für ein Auto hast du?* (چه جور ماشینی داری؟) نوع ماشین را می‌پرسید. کوتاه است. آن را یاد بگیرید.',
+  )
+  expect((await compileContent(four)).report.warnings).toEqual([
+    expect.objectContaining({ where: 'explanations.fa.rule', message: expect.stringContaining('4 sentences') }),
+  ])
+})
+
+test('an end mark inside English quotes ends no sentence, unless a new sentence follows', async () => {
+  // Three sentences: the quoted questions stand inside them.
+  const three = await withRule(
+    'en',
+    'English asks “what kind of car?” or "which car?", and German makes the same difference. The German „which one?“ is *welch-*. Learn it.',
+  )
+  expect((await compileContent(three)).report.warnings).toEqual([])
+
+  // Four: a quote that ends its sentence, before a capital letter, still ends it.
+  const four = await withRule(
+    'en',
+    'English can ask "Do you know where she lives?" German does the same. The verb goes to the end. Learn it.',
+  )
+  expect((await compileContent(four)).report.warnings).toEqual([
+    expect.objectContaining({ where: 'explanations.en.rule', message: expect.stringContaining('4 sentences') }),
+  ])
+})
+
 const everyText: Array<[string, string, (node: LooseNode) => void, { where: string; question?: string }]> = [
   [
     'a point',
