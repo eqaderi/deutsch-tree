@@ -1,0 +1,10 @@
+{
+  // The service worker runs in a worker, with no page: worker types instead of the DOM's.
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "WebWorker"],
+    "types": []
+  },
+  "include": ["."],
+  "exclude": []
+}

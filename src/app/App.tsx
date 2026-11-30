@@ -3,6 +3,7 @@ import { createHashRouter, Link, Outlet, RouterProvider, ScrollRestoration } fro
 import { LanguageProvider, useLanguage } from '../language/index.tsx'
 import { BackupPage } from './BackupPage.tsx'
 import { CheckpointPage } from './CheckpointPage.tsx'
+import { InstallBar } from './InstallBar.tsx'
 import { LanguageSwitch } from './LanguageSwitch.tsx'
 import { MockExamPage } from './MockExamPage.tsx'
 import { MockExamsPage } from './MockExamsPage.tsx'
@@ -15,6 +16,7 @@ import { ReferenceLinks } from './ReferenceLinks.tsx'
 import { SearchPage } from './SearchPage.tsx'
 import { TestPage } from './TestPage.tsx'
 import { TreePage } from './TreePage.tsx'
+import { UpdateLine } from './UpdateLine.tsx'
 import { VoiceSwitch } from './VoiceSwitch.tsx'
 
 // The private exam view loads only when it is opened: it brings PDF.js and the pack format's checks.
@@ -66,6 +68,7 @@ function Frame() {
   const { strings } = useLanguage()
   return (
     <>
+      <InstallBar />
       <header className="wrap topbar">
         <Link to="/" className="logo">
           {strings.appName}
@@ -90,6 +93,7 @@ function Frame() {
         {/* The licences of the Kerstin voice (ticket #5) and the Eva K voice (spec #39) ask for this credit. */}
         <p className="voice-credit">{strings.voiceCredit}</p>
       </footer>
+      <UpdateLine />
       <ScrollRestoration />
     </>
   )

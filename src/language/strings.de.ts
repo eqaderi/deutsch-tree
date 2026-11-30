@@ -8,6 +8,12 @@ export const de: Strings = {
   appName: 'deutsch-tree',
   appDescription:
     'Deutsch von null bis zur Prüfung Goethe B1: ein Baum aus kleinen Themen, jedes mit einer Erklärung und einem Test.',
+  installBar: 'Deutsch Tree installieren',
+  installWhy:
+    'Am besten installierst du Deutsch Tree. Dann öffnet es sich wie eine App, geht auch ohne Internet und dein Fortschritt ist sicher.',
+  installStepsIos: 'Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“.',
+  installStepsMac: 'Wähle oben in der Menüleiste „Ablage“ → „Zum Dock hinzufügen“.',
+  install: 'Installieren',
   language: 'Sprache',
   number: (value) => String(value),
   loading: 'Die Seite lädt …',
@@ -235,6 +241,7 @@ export const de: Strings = {
   savedByNewerVersion:
     'Der Fortschritt in diesem Browser kommt von einer neueren Version von deutsch-tree. Lade die Seite neu, dann hast du diese Version. Bis dann siehst du deinen Fortschritt nicht, und nichts wird gespeichert.',
   reload: 'Seite neu laden',
+  newVersionReady: 'Eine neue Version ist da',
   milestoneLevel: (level) => `Du hast alle ${level}-Themen gemacht, die es bis jetzt gibt.`,
   milestoneTopics: (count) => `Du hast ${count} Themen gemacht.`,
   suggestBackup: 'Dein Fortschritt ist nur in diesem Browser gespeichert. Eine Kopie in einer Datei macht ihn sicher.',

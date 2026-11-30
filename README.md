@@ -70,7 +70,8 @@ ending, because the pipeline runs directly in Node.
 | `src/pack-loader/` | Hands the books to the private exam view (`#/packs`, `src/app/PacksPage.tsx` and `PackExamPage.tsx`): the books of the book store, and, until the start files go, the packs in a `private` folder beside the site (`private/packs.json`, then each `pack.json`). How detection works: [docs/private-packs.md](docs/private-packs.md), "Finding packs in the app". |
 | `public/` | Files the build copies into the site as they are: the web app manifest (`manifest.webmanifest`) and the icons (`icons/`). See [The installable app](#the-installable-app). |
 | `src/app-install/` | What makes the site an installable app that is not a file of the site: `icons-cli.ts` is `pnpm icons`. |
-| `tests/built-site/` | Seam 5: the site built with the project's Vite config from the fixture content (`buildSite` in `built-site.ts`), and assertions on its files: the manifest, the icons, the tags of the page. |
+| `src/service-worker/` | The service worker that keeps the whole site for offline use (`sw.ts`), with its own `tsconfig.json`, since it runs in a worker, not a page. The page's side, registering it and the update line, is `src/app/newVersion.ts` and `UpdateLine.tsx`. See [Offline and updates](#offline-and-updates). |
+| `tests/built-site/` | Seam 5: the site built with the project's Vite config from the fixture content (`buildSite` in `built-site.ts`), and assertions on its files: the manifest, the icons, the tags of the page, the list of files the service worker keeps. |
 | `src/start-files/` | The folder that runs the app at home: `index.ts` copies the built site and the packs and adds the templates in `folder/` (the two start files, their servers in `folder/server/`, the learner's instructions in English, Persian and German). `cli.ts` is `pnpm share`. |
 | `tests/start-files/` | The two servers run on a temporary folder (`server.ts` starts them as the start files do), and the folder that `pnpm share` writes. The browser journey `tests/browser/start-files.spec.ts` runs the app from that folder with the Mac start file. |
 
@@ -671,11 +672,51 @@ iPad; Install in Chrome on Android and on a laptop. It opens full screen on the 
   square. The PNGs are committed; the build does not draw them.
 - `tests/built-site/installable-app.test.ts` checks the built site: the manifest's fields, that
   every icon it names exists at its size, and the page's tags.
+- In a browser tab, a slim bar at the top recommends installing, with the steps for that browser
+  (`src/app/install.ts`, `InstallBar.tsx`): an Install button when Chrome or Edge offers its own
+  install (`beforeinstallprompt`), else Share, Add to Home Screen in Safari on an iPhone or iPad,
+  else File, Add to Dock in Safari on a Mac. Other browsers get no bar, and neither does the
+  installed app (`display-mode: standalone`, or `navigator.standalone` on iOS). "Not now" hides it
+  for 7 days: its date is the device setting `deutsch-tree.install-not-now`, never progress.
+  `tests/browser/install-bar.spec.ts` plays each device by its user agent.
 
 **Manual check.** On the published site: in laptop Chrome, the install icon shows in the address
 bar and DevTools, Application, Manifest lists no errors; installing opens a window with the icon
 and the name. On an iPhone, Safari, Share, Add to Home Screen shows "Deutsch Tree" with the tree,
 and the app opens full screen. On Android, Chrome's Install does the same.
+
+## Offline and updates
+
+After its first open, the app works with no connection: every page, exercise, recording, search and
+mock exam.
+
+- `src/service-worker/sw.ts` is the service worker. The build (`vite-plugin-pwa`, `injectManifest`,
+  in `vite.config.ts`) writes it as `sw.js` at the top of the site, with the list of every file of
+  the site and its revision. Installing it downloads them all, eight at a time. A file already kept
+  at its revision is not downloaded again, so an update fetches only what changed, and a first
+  download that was cut short goes on where it stopped the next time the app opens. It takes control
+  only once it has everything, and from then on answers every file of the site from what it keeps.
+- A request for part of a file is answered with that part (`createPartialResponse` of
+  `workbox-range-requests`): Safari on iOS asks for a recording in parts. The worker uses only what
+  iOS Safari has: the Cache API, `fetch`, `skipWaiting`, `clients.claim` and `postMessage`.
+- A new version waits. `src/app/newVersion.ts` sees it, and the line at the bottom of every page says
+  "A new version is ready · Reload" (`UpdateLine.tsx`). Only Reload lets it take over, then reloads
+  the page; nothing switches on its own, and nothing touches the progress in local storage. The
+  browser looks for a new version when the app opens, and the page asks again whenever it comes back
+  into view, for an installed app that stays open for days.
+- `pnpm dev` registers no worker. The browser journeys block it (`serviceWorkers: 'block'` in
+  `playwright.config.ts`), because it would answer the requests that journeys route or count. The
+  journeys about it (`offline.spec.ts`, `updates.spec.ts`) allow it, with the helpers in
+  `tests/browser/service-worker.ts`. `tests/built-site/offline.test.ts` checks that its list is every
+  file of the site, and nothing private.
+- The real site is about 20,000 files and 300 MB, nearly all recordings, so the first open is a big
+  download.
+
+**Manual check.** On the published site, open the app once and wait until it has everything (laptop
+Chrome: DevTools, Application, Service workers shows it activated). Then, in flight mode, in the
+installed app on an iPhone and on Android: open another topic, play an example, search, and open a
+mock exam. After a new version is published, open the app: the line appears at the bottom; Reload
+shows the new version, and progress is as it was.
 
 ## Deploying
 
