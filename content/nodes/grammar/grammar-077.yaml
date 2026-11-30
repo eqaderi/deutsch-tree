@@ -14,26 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      A possessive article (*mein*, *dein* …) stands before a noun and says
-      whose it is. The word depends on the owner: *ich* → *mein*, *du* →
-      *dein*, *er* and *es* → *sein*, *sie* → *ihr*, *wir* → *unser*, *sie*
-      (plural) → *ihr*, *Sie* → *Ihr* (*euer*, for *ihr*, comes later). The
-      ending depends on the noun after it, exactly as with *ein*: no ending
-      for masculine and neuter nouns, *-e* for feminine nouns and the plural.
-      In the *Akkusativ* only the masculine changes: *meinen*, like *einen*.
+    rule: |
+      English says "my mother" and "your brother". German does the same with a word before the noun: *Das ist meine Mutter.* *Wo ist dein Bruder?* This word is a [[possessivartikel]]: it says whose something is.
+    points:
+      - |
+        The word depends on who it belongs to: *ich* → *mein*, *du* → *dein*, *er* and *es* → *sein*, *sie* (she) → *ihr*, *wir* → *unser*, *sie* (they) → *ihr*, and *Sie* → *Ihr*. *Euer*, for *ihr* (you, several people), comes later.
+      - |
+        As with English "his" and "her", it is *sein* when the owner is *er* or *es*, and *ihr* when the owner is *sie*: *Peter sucht seinen Schlüssel.* *Anna besucht ihre Eltern.*
+      - |
+        The ending depends on the noun after it, just as with *ein*. Before a noun with *der* or *das* nothing is added: *mein Vater*, *mein Handy*. Before a noun with *die*, and in the [[plural]], it adds *-e*: *meine Mutter*, *meine Eltern*.
+      - |
+        In the [[akkusativ]] only the form before a noun with *der* changes: *mein* becomes *meinen*, as *ein* becomes *einen*. This happens, for example, when the noun is the [[objekt]]: *Heute besuche ich meinen Opa.*
   fa:
-    rule: >
-      حرف تعریف ملکی (*Possessivartikel*) پیش از اسم می‌آید و نشان می‌دهد آن
-      چیز به چه کسی تعلق دارد. خود واژه را دارنده تعیین می‌کند: *mein* برای *ich*،
-      *dein* برای *du*، *sein* برای *er* و *es*، *ihr* برای *sie*، *unser*
-      برای *wir*، *ihr* برای *sie* جمع و *Ihr* برای *Sie* رسمی (*euer* برای
-      *ihr* در درس‌های بعدی می‌آید). پایانهٔ آن را اسمی تعیین می‌کند که پس از آن می‌آید،
-      درست مانند *ein*: با اسم مذکر و خنثی پایانه‌ای ندارد و با اسم مؤنث و
-      جمع *-e* می‌گیرد. در حالت *Akkusativ* (حالت مفعولی) فقط مذکر تغییر
-      می‌کند: *meinen*، مانند *einen*. در فارسی «مادرش» برای دارندهٔ مرد و زن
-      یکی است، ولی در آلمانی دارندهٔ مذکر یا خنثی *sein* می‌گیرد و دارندهٔ
-      مؤنث *ihr*: *seine Mutter* و *ihre Mutter*.
+    rule: |
+      در فارسی «ـم» و «ـت» به آخر اسم می‌چسبند: «مادرم»، «برادرت». در زبان آلمانی به‌جای آن‌ها یک کلمه پیش از اسم می‌آید: *meine Mutter*، *dein Bruder*. این کلمه یک [[possessivartikel]] است و نشان می‌دهد آن چیز مال کیست.
+    points:
+      - |
+        کلمه به این بستگی دارد که آن چیز مال کیست: *mein* برای *ich*، *dein* برای *du*، *sein* برای *er* و *es*، *ihr* برای *sie* (او، زن)، *unser* برای *wir*، *ihr* برای *sie* (آن‌ها) و *Ihr* برای *Sie* (شما، رسمی). *euer* برای *ihr* (شما، چند نفر) در درس‌های بعد می‌آید.
+      - |
+        در فارسی «مادرش» هم برای مرد است و هم برای زن. در زبان آلمانی، اگر صاحب مثل *er* یا *es* باشد *sein* می‌آید، و اگر مثل *sie* باشد *ihr*: *Peter sucht seinen Schlüssel.* (پیتر دنبال کلیدش می‌گردد) و *Anna besucht ihre Eltern.* (آنا به دیدن پدر و مادرش می‌رود).
+      - |
+        آخر کلمه به اسم بعد از آن بستگی دارد و مثل *ein* عوض می‌شود. پیش از اسمی که با *der* یا *das* می‌آید، چیزی اضافه نمی‌شود: *mein Vater*، *mein Handy*. پیش از اسمی که با *die* می‌آید، و در [[plural]]، حرف *-e* اضافه می‌شود: *meine Mutter*، *meine Eltern*.
+      - |
+        در [[akkusativ]] فقط پیش از اسمی که با *der* می‌آید چیزی عوض می‌شود. همان‌طور که *ein* می‌شود *einen*، *mein* هم می‌شود *meinen*. این مثلاً وقتی است که اسم [[objekt]] جمله باشد: *Heute besuche ich meinen Opa.* (امروز به دیدن پدربزرگم می‌روم).
   de:
     rule: >
       Der Possessivartikel steht vor einem Nomen und sagt, wem etwas gehört:
@@ -42,6 +45,66 @@ explanations:
       bei *ein*: keine Endung bei maskulinen und neutralen Nomen, *-e* bei
       femininen Nomen und im Plural. Im Akkusativ ändert sich nur das
       Maskulinum: *meinen*, wie *einen*.
+
+# The first part of the word comes from the owner (arrow back to the owner),
+# the ending from the noun after it (arrow on to the noun). German in the
+# drawing; the two arrows carry learner-language labels.
+diagrams:
+  - caption:
+      en: >
+        *Peter sucht seinen Schlüssel.* and *Anna besucht ihre Eltern.* The
+        first part of the word comes from the owner: Peter is *er*, so *sein*;
+        Anna is *sie*, so *ihr*. The ending comes from the noun after it, as
+        with *ein*.
+      fa: >
+        *Peter sucht seinen Schlüssel.* و *Anna besucht ihre Eltern.* اول کلمه
+        را صاحب تعیین می‌کند: پیتر مثل *er* است، پس *sein*؛ آنا مثل *sie*
+        است، پس *ihr*. آخر کلمه را اسم بعد از آن تعیین می‌کند، مثل *ein*.
+      de: >
+        *Peter sucht seinen Schlüssel.* und *Anna besucht ihre Eltern.* Der
+        Anfang vom Wort kommt von der Person: Peter ist *er*, also *sein*. Anna
+        ist *sie*, also *ihr*. Die Endung kommt vom Nomen danach, wie bei
+        *ein*.
+    labels:
+      owner: { en: whose?, fa: مال کیست؟, de: wem gehört es? }
+      noun: { en: the noun after it, fa: اسم بعد از آن, de: das Nomen danach }
+    svg: |
+      <svg viewBox="0 0 320 224">
+        <!-- Peter sucht sein|en Schlüssel. -->
+        <text class="note" x="93" y="16" text-anchor="middle">{{owner}}</text>
+        <polyline class="line" points="154,32 154,24 32,24 32,26"/>
+        <polygon class="line" points="27,25 37,25 32,31"/>
+        <rect class="surface" x="2" y="32" width="60" height="36"/>
+        <rect class="surface" x="66" y="32" width="60" height="36"/>
+        <rect class="shade" x="130" y="32" width="48" height="36"/>
+        <rect class="shade" x="180" y="32" width="30" height="36"/>
+        <rect class="surface" x="214" y="32" width="104" height="36"/>
+        <text class="label" x="32" y="56" text-anchor="middle">Peter</text>
+        <text class="label" x="96" y="56" text-anchor="middle">sucht</text>
+        <text class="label" x="154" y="56" text-anchor="middle">sein</text>
+        <text class="label" x="195" y="56" text-anchor="middle">en</text>
+        <text class="label" x="266" y="56" text-anchor="middle">Schlüssel.</text>
+        <polyline class="line" points="195,68 195,84 266,84 266,75"/>
+        <polygon class="line" points="261,76 271,76 266,69"/>
+        <text class="note" x="230" y="102" text-anchor="middle">{{noun}}</text>
+        <!-- Anna besucht ihr|e Eltern. -->
+        <text class="note" x="98" y="128" text-anchor="middle">{{owner}}</text>
+        <polyline class="line" points="164,144 164,136 32,136 32,138"/>
+        <polygon class="line" points="27,137 37,137 32,143"/>
+        <rect class="surface" x="2" y="144" width="60" height="36"/>
+        <rect class="surface" x="66" y="144" width="76" height="36"/>
+        <rect class="shade" x="146" y="144" width="36" height="36"/>
+        <rect class="shade" x="184" y="144" width="22" height="36"/>
+        <rect class="surface" x="210" y="144" width="108" height="36"/>
+        <text class="label" x="32" y="168" text-anchor="middle">Anna</text>
+        <text class="label" x="104" y="168" text-anchor="middle">besucht</text>
+        <text class="label" x="164" y="168" text-anchor="middle">ihr</text>
+        <text class="label" x="195" y="168" text-anchor="middle">e</text>
+        <text class="label" x="264" y="168" text-anchor="middle">Eltern.</text>
+        <polyline class="line" points="195,180 195,196 264,196 264,187"/>
+        <polygon class="line" points="259,188 269,188 264,181"/>
+        <text class="note" x="230" y="214" text-anchor="middle">{{noun}}</text>
+      </svg>
 
 table:
   columns:
@@ -88,26 +151,26 @@ mistakes:
   - wrong: Ich besuche mein Vater.
     right: Ich besuche meinen Vater.
     why:
-      en: "*Vater* is masculine and the object, so the *Akkusativ*: *meinen*, like *einen*."
-      fa: "*Vater* اسم مذکر و مفعول جمله است، پس در حالت *Akkusativ* می‌آید: *meinen*، مانند *einen*."
+      en: "*Vater* goes with *der* and is the [[objekt]], so it is in the [[akkusativ]]: *meinen*, like *einen*."
+      fa: "*Vater* با *der* می‌آید و [[objekt]] جمله است، پس در [[akkusativ]] است: *meinen*، مثل *einen*."
       de: "*Vater* ist maskulin und das Objekt. Darum Akkusativ: *meinen*, wie *einen*."
   - wrong: Das ist mein Schwester.
     right: Das ist meine Schwester.
     why:
-      en: "*Schwester* is feminine, so *meine*, as in *eine Schwester*."
-      fa: "*Schwester* اسم مؤنث است، پس *meine* می‌آید، مانند *eine Schwester*."
+      en: "*Schwester* goes with *die*, so it takes *meine*, as in *eine Schwester*."
+      fa: "*Schwester* با *die* می‌آید، پس *meine* درست است، مثل *eine Schwester*."
       de: "*Schwester* ist feminin. Darum *meine*, wie bei *eine Schwester*."
   - wrong: Das ist Lisa und seine Mutter.
     right: Das ist Lisa und ihre Mutter.
     why:
-      en: "The owner is Lisa, a woman, so *ihr*. *Sein* is for an owner that is *er* or *es*."
-      fa: "دارنده لیزا است که زن است، پس *ihr* می‌آید. *sein* برای دارنده‌ای است که *er* یا *es* باشد."
+      en: "It is Lisa's mother, and Lisa is *sie*, so *ihr*: *ihre Mutter*. *Sein* is for an owner that is *er* or *es*."
+      fa: "این مادر لیزا است و لیزا مثل *sie* است، پس *ihr* می‌آید: *ihre Mutter*. *sein* برای کسی است که مثل *er* یا *es* باشد."
       de: "Lisa ist eine Frau. Darum *ihr*. *Sein* steht bei *er* und *es*."
   - wrong: Wir besuchen unser Großeltern.
     right: Wir besuchen unsere Großeltern.
     why:
-      en: "*Großeltern* is a plural, and the plural takes *-e*: *unsere*."
-      fa: "*Großeltern* جمع است و جمع *-e* می‌گیرد: *unsere*."
+      en: "*Großeltern* is a [[plural]], and in the [[plural]] *-e* is added: *unsere*."
+      fa: "*Großeltern* [[plural]] است و در [[plural]] حرف *-e* اضافه می‌شود: *unsere*."
       de: "*Großeltern* ist Plural. Im Plural steht *-e*: *unsere*."
 
 questions:
@@ -117,8 +180,8 @@ questions:
     options: [meine, mein, meinen]
     answer: meine
     explanation:
-      en: "*Mutter* is feminine: *meine Mutter*."
-      fa: "*Mutter* اسم مؤنث است: *meine Mutter*."
+      en: "*Mutter* goes with *die*: *meine Mutter*."
+      fa: "*Mutter* با *die* می‌آید: *meine Mutter*."
       de: "*Mutter* ist feminin: *meine Mutter*."
   - id: gap-2
     type: gap-fill
@@ -126,8 +189,8 @@ questions:
     options: [meinen, mein, meine]
     answer: meinen
     explanation:
-      en: "*Pass* is masculine and the object (*Akkusativ*): *meinen Pass*."
-      fa: "*Pass* اسم مذکر و مفعول جمله است (حالت *Akkusativ*): *meinen Pass*."
+      en: "*Pass* goes with *der* and is the [[objekt]], so it is in the [[akkusativ]]: *meinen Pass*."
+      fa: "*Pass* با *der* می‌آید و [[objekt]] جمله است، پس در [[akkusativ]] است: *meinen Pass*."
       de: "*Pass* ist maskulin und das Objekt (Akkusativ): *meinen Pass*."
   - id: gap-3
     type: gap-fill
@@ -135,8 +198,8 @@ questions:
     options: [dein, deine, deinen]
     answer: dein
     explanation:
-      en: "*Handy* is neuter and the subject: *dein Handy*, no ending."
-      fa: "*Handy* اسم خنثی و فاعل جمله است: *dein Handy*، بی‌پایانه."
+      en: "*Handy* goes with *das* and is the [[subjekt]], so *dein* stays as it is: *dein Handy*."
+      fa: "*Handy* با *das* می‌آید و [[subjekt]] جمله است، پس *dein* بدون تغییر می‌آید: *dein Handy*."
       de: "*Handy* ist neutral und das Subjekt: *dein Handy*, ohne Endung."
   - id: gap-4
     type: gap-fill
@@ -144,8 +207,8 @@ questions:
     options: [seine, ihre, sein]
     answer: seine
     explanation:
-      en: "The owner is Herr Braun (*er*), so *sein*; *Frau* is feminine: *seine Frau*."
-      fa: "دارنده آقای براون (*er*) است، پس *sein* می‌آید؛ *Frau* اسم مؤنث است: *seine Frau*."
+      en: "Maria is Herr Braun's wife, and he is *er*, so *sein*. *Frau* goes with *die*: *seine Frau*."
+      fa: "ماریا همسر آقای براون است و آقای براون مثل *er* است، پس *sein* می‌آید. *Frau* با *die* می‌آید: *seine Frau*."
       de: "Herr Braun ist *er*. Darum *sein*. *Frau* ist feminin: *seine Frau*."
   - id: gap-5
     type: gap-fill
@@ -153,8 +216,8 @@ questions:
     options: [Ihr, Sein, Ihre]
     answer: Ihr
     explanation:
-      en: "The owner is Lisa (*sie*), so *ihr*; *Bruder* is masculine and the subject: *Ihr Bruder*."
-      fa: "دارنده لیزا (*sie*) است، پس *ihr* می‌آید؛ *Bruder* اسم مذکر و فاعل جمله است: *Ihr Bruder*."
+      en: "It is Lisa's brother, and Lisa is *sie*, so *ihr*. *Bruder* goes with *der* and is the [[subjekt]], so nothing is added: *Ihr Bruder*."
+      fa: "این برادر لیزا است و لیزا مثل *sie* است، پس *ihr* می‌آید. *Bruder* با *der* می‌آید و [[subjekt]] جمله است، پس چیزی اضافه نمی‌شود: *Ihr Bruder*."
       de: "Lisa ist *sie*. Darum *ihr*. *Bruder* ist maskulin und das Subjekt: *Ihr Bruder*."
   - id: gap-6
     type: gap-fill
@@ -162,8 +225,8 @@ questions:
     options: [unsere, unser, unseren]
     answer: unsere
     explanation:
-      en: "*Großeltern* is a plural: *unsere Großeltern*."
-      fa: "*Großeltern* جمع است: *unsere Großeltern*."
+      en: "*Großeltern* is a [[plural]]: *unsere Großeltern*."
+      fa: "*Großeltern* [[plural]] است: *unsere Großeltern*."
       de: "*Großeltern* ist Plural: *unsere Großeltern*."
   - id: choice-1
     type: multiple-choice
@@ -171,8 +234,8 @@ questions:
     options: [Ihr, Ihre, Ihren]
     answer: Ihr
     explanation:
-      en: "Herr Klein is *Sie*, so *Ihr*; *Koffer* is masculine and the subject: *Ihr Koffer*."
-      fa: "با آقای کلاین با *Sie* سخن می‌گوییم، پس *Ihr* می‌آید؛ *Koffer* اسم مذکر و فاعل جمله است: *Ihr Koffer*."
+      en: "You say *Sie* to Herr Klein, so *Ihr*. *Koffer* goes with *der* and is the [[subjekt]]: *Ihr Koffer*."
+      fa: "به آقای کلاین *Sie* می‌گویید، پس *Ihr* می‌آید. *Koffer* با *der* می‌آید و [[subjekt]] جمله است: *Ihr Koffer*."
       de: "Zu Herrn Klein sagt man *Sie*. Darum *Ihr*. *Koffer* ist maskulin und das Subjekt: *Ihr Koffer*."
   - id: choice-2
     type: multiple-choice
@@ -180,96 +243,96 @@ questions:
     options: [Ich liebe meinen Hund., Ich liebe mein Hund., Ich liebe meine Hund.]
     answer: Ich liebe meinen Hund.
     explanation:
-      en: "*Hund* is masculine and the object (*Akkusativ*): *meinen Hund*."
-      fa: "*Hund* اسم مذکر و مفعول جمله است (حالت *Akkusativ*): *meinen Hund*."
+      en: "*Hund* goes with *der* and is the [[objekt]], so it is in the [[akkusativ]]: *meinen Hund*."
+      fa: "*Hund* با *der* می‌آید و [[objekt]] جمله است، پس در [[akkusativ]] است: *meinen Hund*."
       de: "*Hund* ist maskulin und das Objekt (Akkusativ): *meinen Hund*."
   - id: true-1
     type: true-false
     prompt: Ich frage meine Schwester.
     answer: true
     explanation:
-      en: "*Schwester* is feminine: *meine Schwester*, also in the *Akkusativ*. The sentence is correct."
-      fa: "*Schwester* اسم مؤنث است: *meine Schwester*، در حالت *Akkusativ* هم. جمله درست است."
+      en: "*Schwester* goes with *die*, and in the [[akkusativ]] it stays *meine Schwester*. The sentence is correct."
+      fa: "*Schwester* با *die* می‌آید و در [[akkusativ]] هم *meine Schwester* می‌ماند. جمله درست است."
       de: "*Schwester* ist feminin: *meine Schwester*, auch im Akkusativ. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Peter besucht seine Oma.
     answer: true
     explanation:
-      en: "The owner is Peter (*er*), so *sein*; *Oma* is feminine: *seine Oma*. The sentence is correct."
-      fa: "دارنده پیتر (*er*) است، پس *sein* می‌آید؛ *Oma* اسم مؤنث است: *seine Oma*. جمله درست است."
+      en: "Peter is *er*, so *sein*. *Oma* goes with *die*: *seine Oma*. The sentence is correct."
+      fa: "پیتر مثل *er* است، پس *sein* می‌آید. *Oma* با *die* می‌آید: *seine Oma*. جمله درست است."
       de: "Peter ist *er*. Darum *sein*. *Oma* ist feminin: *seine Oma*. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Ich besuche mein Bruder.
     answer: false
     explanation:
-      en: "*Bruder* is masculine and the object (*Akkusativ*): *Ich besuche meinen Bruder.*"
-      fa: "*Bruder* اسم مذکر و مفعول جمله است (حالت *Akkusativ*): *Ich besuche meinen Bruder.*"
+      en: "*Bruder* goes with *der* and is the [[objekt]], so it is in the [[akkusativ]]: *Ich besuche meinen Bruder.*"
+      fa: "*Bruder* با *der* می‌آید و [[objekt]] جمله است، پس در [[akkusativ]] است: *Ich besuche meinen Bruder.*"
       de: "*Bruder* ist maskulin und das Objekt (Akkusativ): *Ich besuche meinen Bruder.*"
   - id: true-4
     type: true-false
     prompt: Wo ist deine Vater?
     answer: false
     explanation:
-      en: "*Vater* is masculine, so no ending: *Wo ist dein Vater?*"
-      fa: "*Vater* اسم مذکر است و پایانه نمی‌گیرد: *Wo ist dein Vater?*"
+      en: "*Vater* goes with *der*, so *dein* takes no *-e*: *Wo ist dein Vater?*"
+      fa: "*Vater* با *der* می‌آید، پس *dein* بدون *-e* است: *Wo ist dein Vater?*"
       de: "*Vater* ist maskulin, also keine Endung: *Wo ist dein Vater?*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich suche ___ (mein) Brille.
     answers: [meine]
     explanation:
-      en: "*Brille* is feminine: *meine Brille*."
-      fa: "*Brille* اسم مؤنث است: *meine Brille*."
+      en: "*Brille* goes with *die*: *meine Brille*."
+      fa: "*Brille* با *die* می‌آید: *meine Brille*."
       de: "*Brille* ist feminin: *meine Brille*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Kennst du ___ (mein) Freund Paul?
     answers: [meinen]
     explanation:
-      en: "*Freund* is masculine and the object (*Akkusativ*): *meinen Freund*."
-      fa: "*Freund* اسم مذکر و مفعول جمله است (حالت *Akkusativ*): *meinen Freund*."
+      en: "*Freund* goes with *der* and is the [[objekt]], so it is in the [[akkusativ]]: *meinen Freund*."
+      fa: "*Freund* با *der* می‌آید و [[objekt]] جمله است، پس در [[akkusativ]] است: *meinen Freund*."
       de: "*Freund* ist maskulin und das Objekt (Akkusativ): *meinen Freund*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Frau Lang, ist das ___ (Ihr) Tasche?
     answers: [Ihre]
     explanation:
-      en: "*Tasche* is feminine: *Ihre Tasche*, with a capital *I* for *Sie*."
-      fa: "*Tasche* اسم مؤنث است: *Ihre Tasche*، با *I* بزرگ برای *Sie*."
+      en: "*Tasche* goes with *die*: *Ihre Tasche*. It has a capital *I* because it goes with *Sie*."
+      fa: "*Tasche* با *die* می‌آید: *Ihre Tasche*. *Ihre* با *I* بزرگ نوشته می‌شود، چون برای *Sie* رسمی است."
       de: "*Tasche* ist feminin: *Ihre Tasche*, groß geschrieben für *Sie*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Max liebt ___ (sein) Katze.
     answers: [seine]
     explanation:
-      en: "*Katze* is feminine: *seine Katze*."
-      fa: "*Katze* اسم مؤنث است: *seine Katze*."
+      en: "*Katze* goes with *die*: *seine Katze*."
+      fa: "*Katze* با *die* می‌آید: *seine Katze*."
       de: "*Katze* ist feminin: *seine Katze*."
   - id: typed-1
     type: typed-answer
     prompt: "Akkusativ: der Vater (mein)"
     answers: [meinen Vater]
     explanation:
-      en: "*Vater* is masculine, so in the *Akkusativ* *mein* becomes *meinen*: *meinen Vater*."
-      fa: "*Vater* اسم مذکر است، پس *mein* در حالت *Akkusativ* می‌شود *meinen*: *meinen Vater*."
+      en: "*Vater* goes with *der*, so in the [[akkusativ]] *mein* becomes *meinen*: *meinen Vater*."
+      fa: "*Vater* با *der* می‌آید، پس *mein* در [[akkusativ]] می‌شود *meinen*: *meinen Vater*."
       de: "*Vater* ist maskulin. Im Akkusativ wird *mein* zu *meinen*: *meinen Vater*."
   - id: error-1
     type: find-error
     prompt: Heute besuche ich mein Onkel.
     answer: mein
     explanation:
-      en: "*Onkel* is masculine and the object (*Akkusativ*): *meinen Onkel*."
-      fa: "*Onkel* اسم مذکر و مفعول جمله است (حالت *Akkusativ*): *meinen Onkel*."
+      en: "*Onkel* goes with *der* and is the [[objekt]], so it is in the [[akkusativ]]: *meinen Onkel*."
+      fa: "*Onkel* با *der* می‌آید و [[objekt]] جمله است، پس در [[akkusativ]] است: *meinen Onkel*."
       de: "*Onkel* ist maskulin und das Objekt (Akkusativ): *meinen Onkel*."
   - id: error-2
     type: find-error
     prompt: Das ist meine Bruder.
     answer: meine
     explanation:
-      en: "*Bruder* is masculine, so no ending: *Das ist mein Bruder.*"
-      fa: "*Bruder* اسم مذکر است و پایانه نمی‌گیرد: *Das ist mein Bruder.*"
+      en: "*Bruder* goes with *der*, so *mein* takes no *-e*: *Das ist mein Bruder.*"
+      fa: "*Bruder* با *der* می‌آید، پس *mein* بدون *-e* است: *Das ist mein Bruder.*"
       de: "*Bruder* ist maskulin, also keine Endung: *Das ist mein Bruder.*"
   - id: match-1
     type: matching
@@ -279,8 +342,8 @@ questions:
       - [er, sein]
       - [wir, unser]
     explanation:
-      en: "Each person has its own possessive article: *ich* → *mein*, *du* → *dein*, *er* → *sein*, *wir* → *unser*."
-      fa: "هر شخص حرف تعریف ملکی خود را دارد: *mein* برای *ich*، *dein* برای *du*، *sein* برای *er* و *unser* برای *wir*."
+      en: "Each of *ich*, *du*, *er* and *wir* has its own [[possessivartikel]]: *ich* → *mein*, *du* → *dein*, *er* → *sein*, *wir* → *unser*."
+      fa: "*ich*، *du*، *er* و *wir* هر کدام [[possessivartikel]] خودشان را دارند: *mein* برای *ich*، *dein* برای *du*، *sein* برای *er* و *unser* برای *wir*."
       de: "Jede Person hat ihren Possessivartikel: *ich* → *mein*, *du* → *dein*, *er* → *sein*, *wir* → *unser*."
 
 review:
