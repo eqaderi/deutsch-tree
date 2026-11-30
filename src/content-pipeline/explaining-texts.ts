@@ -8,7 +8,13 @@
  * (index.ts), and the texts that are kept short
  * (checks/paragraphs-are-short.ts).
  */
-import type { Language, NodeFile, RulePointFile } from '../content-model/index.ts'
+import {
+  type Language,
+  type NodeFile,
+  type PointFileLine,
+  pointFileParts,
+  type RulePointFile,
+} from '../content-model/index.ts'
 
 /** One text that explains, and its place: the field, and the question or practice item it belongs to. */
 export interface ExplainingText {
@@ -55,8 +61,8 @@ export function explanationTextsOf(node: NodeFile, language: Language): Explaini
       ? [{ where: `explanations.${language}.${name}`, text: value }]
       : value.flatMap((point: RulePointFile, index) => {
           const where = `explanations.${language}.${name}[${index}]`
-          if (typeof point === 'string') return [{ where, text: point }]
-          return [{ where: `${where}.text`, text: point.text }, ...lineTextsOf(point, where)]
+          const { text, lines } = pointFileParts(point)
+          return [{ where: `${where}${text.at}`, text: text.text }, ...lineTextsOf(lines, where)]
         }),
   )
 }
@@ -68,23 +74,16 @@ export function explanationTextsOf(node: NodeFile, language: Language): Explaini
  */
 export function linesOf(node: NodeFile, language: Language): ExplainingText[] {
   return (node.explanations?.[language]?.points ?? []).flatMap((point, index) =>
-    typeof point === 'string'
-      ? []
-      : point.lines.map((line, lineIndex) => ({
-          where: `explanations.${language}.points[${index}].lines[${lineIndex}]`,
-          text: typeof line === 'string' ? line : [line.label ?? '', line.text].join(' '),
-        })),
+    pointFileParts(point).lines.map(({ at, label, text }) => ({
+      where: `explanations.${language}.points[${index}]${at}`,
+      text: label ? `${label.text} ${text.text}` : text.text,
+    })),
   )
 }
 
 /** The label and the text of each line under a point, apart, as texts that explain. */
-function lineTextsOf(point: Exclude<RulePointFile, string>, where: string): ExplainingText[] {
-  return point.lines.flatMap((line, index) => {
-    const at = `${where}.lines[${index}]`
-    if (typeof line === 'string') return [{ where: at, text: line }]
-    return [
-      ...(line.label === undefined ? [] : [{ where: `${at}.label`, text: line.label }]),
-      { where: `${at}.text`, text: line.text },
-    ]
-  })
+function lineTextsOf(lines: PointFileLine[], where: string): ExplainingText[] {
+  return lines.flatMap(({ label, text }) =>
+    [...(label ? [label] : []), text].map(({ at, text }) => ({ where: `${where}${at}`, text })),
+  )
 }
