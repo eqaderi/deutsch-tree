@@ -519,6 +519,40 @@
       *konnte* می‌شود *könnte*. در فارسی هم برای ادب و آرزو اغلب فعل گذشته
       می‌آید: «یک قهوه می‌خواستم»، «کاش خانه بودم».
 
+- id: indikativ
+  name:
+    en: "*Indikativ*"
+    fa: "*Indikativ*"
+  equivalent:
+    en: indicative
+    fa: وجه اخباری
+  explanation:
+    en: >-
+      The ordinary form of a verb, for what is real: *Ich habe Zeit.* (I have
+      time). Most sentences, in German as in English, are in this form. For
+      wishes and what is only imagined, German has another form, the
+      *Konjunktiv II*.
+    fa: >-
+      شکل معمولی فعل، برای چیزی که واقعی است: *Ich habe Zeit.* (وقت دارم).
+      بیشتر جمله‌ها، در زبان آلمانی و در فارسی، همین شکل را دارند. برای آرزو
+      و خیال، زبان آلمانی شکل دیگری دارد: *Konjunktiv II* (وجه شرطی).
+
+- id: konjunktiv-1
+  name:
+    en: "*Konjunktiv I*"
+    fa: "*Konjunktiv I*"
+  explanation:
+    en: >-
+      A form of the verb that the news and formal texts use to pass on what
+      someone said: *Er sagt, er sei krank.* (He says he is ill). *Sei* is
+      this form of *sein*, and *habe* of *haben*. In everyday speech, German
+      speakers say *dass er krank ist* instead.
+    fa: >-
+      شکلی از فعل که خبرها و متن‌های رسمی برای نقل حرف کسی به کار می‌برند:
+      *Er sagt, er sei krank.* (می‌گوید بیمار است). *sei* این شکل از *sein*
+      است و *habe* این شکل از *haben*. آلمانی‌زبان‌ها در حرف زدن روزمره
+      به‌جایش می‌گویند *dass er krank ist*.
+
 - id: stamm
   name:
     en: stem
@@ -1381,6 +1415,22 @@
       سؤالی که داخل یک جملهٔ دیگر آمده است: *Ich weiß nicht, wo er wohnt.*
       (نمی‌دانم کجا زندگی می‌کند). با کلمه‌ای مثل *wo* (کجا) یا با *ob* (آیا)
       شروع می‌شود. فعلش به آخر می‌رود: *wo er wohnt*، نه *wo wohnt er*.
+
+- id: indirekte-rede
+  name:
+    en: reported speech
+    fa: "*indirekte Rede*"
+  equivalent:
+    fa: نقل‌قول غیرمستقیم
+  explanation:
+    en: >-
+      Passing on what someone said in your own words: *„Ich bin müde.“*
+      becomes *Anna sagt, dass sie müde ist.* (Anna says that she is tired).
+      As in English, *ich* becomes *sie* when you pass it on.
+    fa: >-
+      نقل حرف کسی با کلمه‌های خودتان: *„Ich bin müde.“* می‌شود *Anna sagt,
+      dass sie müde ist.* (آنا می‌گوید که خسته است). مثل فارسی، «خسته‌ام» در
+      نقل می‌شود «خسته است».
 
 - id: relativsatz
   name:
