@@ -15,14 +15,19 @@ title:
 explanations:
   en:
     rule: |
-      *Nicht* makes a sentence negative, like English "not". English needs "do" for it ("I don't understand that"); German just adds *nicht*: *Ich verstehe das nicht.* Where *nicht* goes depends on the other parts of the sentence.
+      *Nicht* makes a sentence negative, like English "not", but without "do": *Ich verstehe das nicht.* (I don't understand that.) Where *nicht* goes depends on the other parts of the sentence.
     points:
       - |
         The verb stays in [[position-2]], and *nicht* never comes before it: *Er arbeitet nicht.*
-      - |
-        *Nicht* comes after the [[objekt]] and after a time word such as *heute*, so it often ends the sentence: *Ich kenne Tom nicht.* *Anna kommt heute nicht.*
-      - |
-        But *nicht* comes before an [[adjektiv]] or a noun after *sein*, before a place, and before *gern*: *Das ist nicht gut.* *Er wohnt nicht in Berlin.* *Ich tanze nicht gern.*
+      - text: "*Nicht* comes after these parts, so it often ends the sentence:"
+        lines:
+          - { label: "the [[objekt]]", text: "*Ich kenne Tom nicht.*" }
+          - { label: "⏰ a time word such as *heute*", text: "*Anna kommt heute nicht.*" }
+      - text: "But *nicht* comes before these parts:"
+        lines:
+          - { label: "an [[adjektiv]] or a noun after *sein*", text: "*Das ist nicht gut.*" }
+          - { label: "📍 a place", text: "*Er wohnt nicht in Berlin.*" }
+          - { label: "*gern*", text: "*Ich tanze nicht gern.*" }
       - |
         A noun with *ein*, or with no [[artikel]], is negated with *kein*, not with *nicht*: *ein Problem* becomes *kein Problem*. That is the next topic.
   fa:
@@ -31,10 +36,15 @@ explanations:
     points:
       - |
         فعل در [[position-2]] می‌ماند و *nicht* هرگز پیش از آن نمی‌آید: *Er arbeitet nicht.* (او کار نمی‌کند).
-      - |
-        *nicht* بعد از [[objekt]] و بعد از کلمه‌ای برای زمان، مثل *heute* (امروز)، می‌آید. برای همین اغلب آخر جمله است: *Ich kenne Tom nicht.* (من تام را نمی‌شناسم)، *Anna kommt heute nicht.* (آنا امروز نمی‌آید).
-      - |
-        ولی *nicht* پیش از این بخش‌ها می‌آید: یک [[adjektiv]] یا اسم بعد از *sein* (بودن)، یک مکان، و *gern* (با علاقه): *Das ist nicht gut.* (این خوب نیست)، *Er wohnt nicht in Berlin.* (او در برلین زندگی نمی‌کند)، *Ich tanze nicht gern.* (رقصیدن را دوست ندارم).
+      - text: "*nicht* بعد از این بخش‌ها می‌آید. برای همین اغلب آخر جمله است:"
+        lines:
+          - { label: "[[objekt]]", text: "*Ich kenne Tom nicht.* (من تام را نمی‌شناسم)" }
+          - { label: "⏰ کلمه‌ای برای زمان، مثل *heute* (امروز)", text: "*Anna kommt heute nicht.* (آنا امروز نمی‌آید)" }
+      - text: "ولی *nicht* پیش از این بخش‌ها می‌آید:"
+        lines:
+          - { label: "یک [[adjektiv]] یا اسم بعد از *sein* (بودن)", text: "*Das ist nicht gut.* (این خوب نیست)" }
+          - { label: "📍 یک مکان", text: "*Er wohnt nicht in Berlin.* (او در برلین زندگی نمی‌کند)" }
+          - { label: "*gern* (با علاقه)", text: "*Ich tanze nicht gern.* (رقصیدن را دوست ندارم)" }
       - |
         اسمی که با *ein* یا بدون [[artikel]] می‌آید، با *nicht* منفی نمی‌شود، بلکه با *kein*: *ein Problem* می‌شود *kein Problem*. این موضوع بعدی است.
   de:

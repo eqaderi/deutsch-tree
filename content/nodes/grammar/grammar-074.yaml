@@ -17,8 +17,10 @@ explanations:
     rule: |
       English says "a dog" the first time, and "the dog" once the listener knows it. German does the same: first the [[unbestimmter-artikel]], then the [[bestimmter-artikel]]: *Da ist ein Hund. Der Hund ist groß.*
     points:
-      - |
-        The [[unbestimmter-artikel]] is *ein* for [[maskulin]] and [[neutral]] nouns, and *eine* for [[feminin]] ones: *ein Tisch*, *ein Buch*, *eine Lampe*.
+      - text: "The [[unbestimmter-artikel]] has two forms:"
+        lines:
+          - { label: "*ein*", text: "[[maskulin]] and [[neutral]] nouns: *ein Tisch*, *ein Buch*" }
+          - { label: "*eine*", text: "[[feminin]] nouns: *eine Lampe*" }
       - |
         Use it for something new, or for one of many: *Da kommt ein Bus.*
       - |
@@ -27,8 +29,10 @@ explanations:
     rule: |
       در فارسی بار اول می‌گوییم «یک سگ» یا «سگی»، و وقتی شنونده آن را شناخت، فقط «سگ». در زبان آلمانی هم همین‌طور است: اول [[unbestimmter-artikel]] می‌آید و بعد [[bestimmter-artikel]]: *Da ist ein Hund. Der Hund ist groß.*
     points:
-      - |
-        [[unbestimmter-artikel]] دو شکل دارد. شکل *ein* برای اسم [[maskulin]] و [[neutral]] است: *ein Tisch*، *ein Buch*. شکل *eine* برای اسم [[feminin]] است: *eine Lampe*.
+      - text: "[[unbestimmter-artikel]] دو شکل دارد:"
+        lines:
+          - { label: "*ein*", text: "برای اسم [[maskulin]] و [[neutral]]: *ein Tisch*، *ein Buch*" }
+          - { label: "*eine*", text: "برای اسم [[feminin]]: *eine Lampe*" }
       - |
         *ein* و *eine* را برای چیزی تازه یا یکی از چند چیز به کار ببرید: *Da kommt ein Bus.* (یک اتوبوس دارد می‌آید).
       - |
