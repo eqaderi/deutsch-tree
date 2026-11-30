@@ -14,29 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      For the past of a modal verb German uses the *Präteritum*, in speech as
-      well as in writing: *Ich konnte gestern nicht kommen.* The form is the
-      stem without its umlaut + *-te*: *können*, *konnte*; *müssen*,
-      *musste*; *dürfen*, *durfte*; *wollen*, *wollte*; *sollen*, *sollte*.
-      *Ich* and *er* / *sie* / *es* have the same form with no further ending,
-      as with *war*; the other persons add the endings you know (*du
-      konntest*, *wir konnten*, *ihr konntet*). As in the present, the modal
-      verb stands in position 2 and the infinitive at the end. *Möchten* has
-      no *Präteritum* of its own: for a wish in the past, say *wollte*: *Ich
-      wollte einen Kaffee.*
+    rule: |
+      English puts "can" into the past as one word: "I couldn't come". The past of a German [[modalverb]] is one word too, the [[praeteritum]]: *Ich konnte gestern nicht kommen.* It is the usual past of these verbs, in speech as well as in writing.
+    points:
+      - |
+        To build it, take the [[stamm]], drop its [[umlaut]] and add *-te*: *können* gives *konnte*, *müssen* gives *musste*, *dürfen* gives *durfte*. *Wollen* and *sollen* have no [[umlaut]] and only add *-te*: *wollte*, *sollte*.
+      - |
+        With *ich* and with *er/sie/es* the form is the same and takes no further [[endung]], as with *war*: *ich konnte*, *er konnte*. With the other persons the verb adds the [[endung|endings]] you know: *du konntest*, *wir konnten*, *ihr konntet*.
+      - |
+        As in the present, the [[modalverb]] stands in [[position-2]] and the second verb goes to the end as an [[infinitiv]]: *Früher musste ich jeden Tag mit dem Bus fahren.*
+      - |
+        *Möchten* has no past form. For a wish in the past, use *wollte*: *Ich wollte einen Kaffee.*
   fa:
-    rule: >
-      در آلمانی برای گذشتهٔ فعل‌های وجهی، هم در گفتار و هم در نوشتار، گذشتهٔ
-      ساده (*Präteritum*) به کار می‌رود: *Ich konnte gestern nicht kommen.*
-      این صورت از بن فعل بدون دو نقطه (*Umlaut*) + *-te* ساخته می‌شود: *können*،
-      *konnte*؛ *müssen*، *musste*؛ *dürfen*، *durfte*؛ *wollen*، *wollte*؛
-      *sollen*، *sollte*. صورت اول‌شخص مفرد (*ich*) و سوم‌شخص مفرد (*er/sie/es*)
-      یکی است و مانند *war* شناسهٔ دیگری نمی‌گیرد. شخص‌های دیگر شناسه‌های
-      آشنا را می‌گیرند (*du konntest*، *wir konnten*، *ihr konntet*). مانند
-      زمان حال، فعل وجهی در جایگاه دوم و مصدر در پایان جمله می‌آید. *möchten*
-      گذشتهٔ سادهٔ جداگانه ندارد؛ برای خواستن در گذشته *wollte* به کار
-      می‌رود: *Ich wollte einen Kaffee.*
+    rule: |
+      در فارسی گذشتهٔ «توانستن» یک کلمه است: «دیروز نتوانستم بیایم». در زبان آلمانی هم هر [[modalverb]] در گذشته یک کلمه است، به شکل [[praeteritum]]: *Ich konnte gestern nicht kommen.* (دیروز نتوانستم بیایم). این شکل گذشته هم در حرف زدن به کار می‌رود و هم در نوشتن.
+    points:
+      - |
+        برای ساختن این شکل، دو نقطه ([[umlaut]]) را از [[stamm]] بردارید و به آخرش *-te* اضافه کنید: *können* می‌شود *konnte*، *müssen* می‌شود *musste* و *dürfen* می‌شود *durfte*. *wollen* و *sollen* دو نقطه ندارند و فقط *-te* می‌گیرند: *wollte*، *sollte*.
+      - |
+        با *ich* و با *er/sie/es* شکل فعل یکی است و مثل *war* هیچ [[endung]] دیگری نمی‌گیرد: *ich konnte*، *er konnte*. با بقیهٔ فاعل‌ها، فعل همان [[endung]]‌هایی را می‌گیرد که می‌شناسید: *du konntest*، *wir konnten*، *ihr konntet*.
+      - |
+        مثل زمان حال، [[modalverb]] در [[position-2]] می‌آید و فعل دوم به شکل [[infinitiv]] آخر جمله: *Früher musste ich jeden Tag mit dem Bus fahren.* (قبلاً مجبور بودم هر روز با اتوبوس بروم)
+      - |
+        *möchten* شکل گذشته ندارد. برای خواستن در گذشته *wollte* را به کار ببرید: *Ich wollte einen Kaffee.* (یک قهوه می‌خواستم)
   de:
     rule: >
       Für die Vergangenheit der Modalverben benutzt man das Präteritum, beim
@@ -48,6 +48,28 @@ explanations:
       konntest*, *wir konnten*, *ihr konntet*. Das Modalverb steht auf
       Position 2, der Infinitiv am Ende. *Möchten* hat kein Präteritum. Man
       sagt *wollte*: *Ich wollte einen Kaffee.*
+
+patterns:
+  - slots:
+      - de: Ich
+        role: subject
+      - de: konnte
+        role: verb
+      - de: gestern nicht
+        role: other
+      - de: kommen
+        role: verb-end
+  - slots:
+      - de: Gestern
+        role: other
+      - de: musste
+        role: verb
+      - de: ich
+        role: subject
+      - de: lange
+        role: other
+      - de: arbeiten
+        role: verb-end
 
 table:
   columns:
@@ -93,26 +115,26 @@ mistakes:
   - wrong: Ich könnte gestern nicht kommen.
     right: Ich konnte gestern nicht kommen.
     why:
-      en: "The *Präteritum* of a modal verb has no umlaut: *konnte*."
-      fa: "گذشتهٔ سادهٔ فعل وجهی دو نقطه ندارد: *konnte*."
+      en: "In the [[praeteritum]] a [[modalverb]] has no [[umlaut]]: *Ich konnte gestern nicht kommen.* *Könnte*, with the dots, is a different form, used for polite requests."
+      fa: "هر [[modalverb]] در [[praeteritum]] بدون دو نقطه ([[umlaut]]) است: *Ich konnte gestern nicht kommen.* شکل *könnte*، با دو نقطه، شکل دیگری است که برای درخواست مؤدبانه به کار می‌رود."
       de: "Das Präteritum der Modalverben hat keinen Umlaut: *konnte*."
   - wrong: Gestern ich musste lange arbeiten.
     right: Gestern musste ich lange arbeiten.
     why:
-      en: "The modal verb stays in position 2: after *gestern* comes *musste*, then the subject."
-      fa: "فعل وجهی در جایگاه دوم می‌ماند: پس از *gestern*، *musste* و سپس فاعل می‌آید."
+      en: "The [[modalverb]] stays in [[position-2]]. *Gestern* is first, so *musste* comes right after it, then the [[subjekt]]: *Gestern musste ich lange arbeiten.*"
+      fa: "[[modalverb]] در [[position-2]] می‌ماند. *gestern* اول جمله است، پس *musste* بلافاصله بعد از آن می‌آید و بعد فاعل: *Gestern musste ich lange arbeiten.*"
       de: "Das Modalverb steht auf Position 2: nach *gestern* kommt *musste*, dann das Subjekt."
   - wrong: Ich möchtete ein Eis.
     right: Ich wollte ein Eis.
     why:
-      en: "*Möchten* has no *Präteritum*. For a wish in the past, say *wollte*."
-      fa: "*möchten* گذشتهٔ ساده ندارد. برای خواستن در گذشته *wollte* به کار می‌رود."
+      en: "*Möchten* has no past form. For a wish in the past, use *wollte*: *Ich wollte ein Eis.*"
+      fa: "*möchten* شکل گذشته ندارد. برای خواستن در گذشته *wollte* را به کار ببرید: *Ich wollte ein Eis.*"
       de: "*Möchten* hat kein Präteritum. Man sagt *wollte*."
   - wrong: Wir mussten gestern lange gewartet.
     right: Wir mussten gestern lange warten.
     why:
-      en: "After a modal verb the second verb is an infinitive: *warten*, not a *Partizip II*."
-      fa: "پس از فعل وجهی، فعل دوم مصدر است: *warten*، نه صفت مفعولی."
+      en: "After a [[modalverb]] the second verb is an [[infinitiv]], not a [[partizip-2]]: *Wir mussten gestern lange warten.*"
+      fa: "بعد از [[modalverb]]، فعل دوم به شکل [[infinitiv]] می‌آید، نه [[partizip-2]]: *Wir mussten gestern lange warten.*"
       de: "Nach dem Modalverb steht der Infinitiv: *warten*, nicht das Partizip II."
 
 questions:
@@ -122,8 +144,8 @@ questions:
     options: [konnte, konntest, konnten]
     answer: konnte
     explanation:
-      en: "With *ich* the form is *konnte*, with no further ending."
-      fa: "با *ich* صورت فعل *konnte* است، بدون شناسهٔ دیگر."
+      en: "With *ich* the form takes no further [[endung]]: *ich konnte*."
+      fa: "با *ich* شکل فعل هیچ [[endung]] دیگری نمی‌گیرد: *ich konnte*."
       de: "Bei *ich* heißt es *konnte*, ohne weitere Endung."
   - id: gap-2
     type: gap-fill
@@ -131,8 +153,8 @@ questions:
     options: [mussten, musstet, musste]
     answer: mussten
     explanation:
-      en: "With *wir* the form is *mussten*, with *-n*."
-      fa: "با *wir* صورت فعل *mussten* است، با *-n*."
+      en: "With *wir* the verb adds *-n*: *wir mussten*."
+      fa: "با *wir* فعل *-n* می‌گیرد: *wir mussten*."
       de: "Bei *wir* heißt es *mussten*, mit *-n*."
   - id: gap-3
     type: gap-fill
@@ -140,8 +162,8 @@ questions:
     options: [Durftest, Durfte, Durften]
     answer: Durftest
     explanation:
-      en: "With *du* the ending is *-st*: *durftest*."
-      fa: "با *du* شناسهٔ فعل *-st* است: *durftest*."
+      en: "With *du* the [[endung]] is *-st*: *du durftest*."
+      fa: "با *du*، [[endung]] فعل *-st* است: *du durftest*."
       de: "Bei *du* ist die Endung *-st*: *durftest*."
   - id: gap-4
     type: gap-fill
@@ -149,8 +171,8 @@ questions:
     options: [wollte, wolltest, wollten]
     answer: wollte
     explanation:
-      en: "*Meine Schwester* is *sie* (singular), which has the same form as *ich*: *wollte*."
-      fa: "*meine Schwester* سوم‌شخص مفرد است (*sie*) و صورت فعلش مانند *ich* است: *wollte*."
+      en: "*Meine Schwester* (my sister) is like *sie* (she). With *sie* the form is the same as with *ich*: *wollte*."
+      fa: "*meine Schwester* (خواهرم) مثل *sie* (او) است. با *sie* شکل فعل همان شکل *ich* است: *wollte*."
       de: "*Meine Schwester* ist *sie* (Singular). Die Form ist wie bei *ich*: *wollte*."
   - id: choice-1
     type: multiple-choice
@@ -158,8 +180,8 @@ questions:
     options: [solltet, solltest, sollten]
     answer: solltet
     explanation:
-      en: "With *ihr* the ending is *-t*: *solltet*."
-      fa: "با *ihr* شناسهٔ فعل *-t* است: *solltet*."
+      en: "With *ihr* the [[endung]] is *-t*: *ihr solltet*."
+      fa: "با *ihr* (شما، چند نفر)، [[endung]] فعل *-t* است: *ihr solltet*."
       de: "Bei *ihr* ist die Endung *-t*: *solltet*."
   - id: choice-2
     type: multiple-choice
@@ -167,8 +189,8 @@ questions:
     options: [konnte, kann, können]
     answer: konnte
     explanation:
-      en: "*Gestern* asks for the past: *konnte*."
-      fa: "*gestern* گذشته را می‌خواهد: *konnte*."
+      en: "*Gestern* (yesterday) points to the past, so the verb is in the [[praeteritum]]: *ich konnte*."
+      fa: "*gestern* (دیروز) یعنی گذشته، پس فعل به شکل [[praeteritum]] می‌آید: *ich konnte*."
       de: "*Gestern* ist Vergangenheit: *konnte*."
   - id: choice-3
     type: multiple-choice
@@ -176,8 +198,8 @@ questions:
     options: [wollte, möchtete, mochtete]
     answer: wollte
     explanation:
-      en: "*Möchten* has no *Präteritum*; for a wish in the past, say *wollte*."
-      fa: "*möchten* گذشتهٔ ساده ندارد؛ برای خواستن در گذشته *wollte* به کار می‌رود."
+      en: "*Möchten* has no past form. For a wish in the past, use *wollte*."
+      fa: "*möchten* شکل گذشته ندارد. برای خواستن در گذشته *wollte* را به کار ببرید."
       de: "*Möchten* hat kein Präteritum. Man sagt *wollte*."
   - id: choice-4
     type: multiple-choice
@@ -185,128 +207,128 @@ questions:
     options: [musste, muss, müssen]
     answer: musste
     explanation:
-      en: "*Gestern* asks for the past, and *er* has the form *musste*, without umlaut."
-      fa: "*gestern* گذشته را می‌خواهد و صورت فعل با *er* *musste* است، بدون دو نقطه."
+      en: "*Gestern* points to the past. With *er* the form is *musste*, without the [[umlaut]]."
+      fa: "*gestern* یعنی گذشته. با *er* شکل فعل *musste* است، بدون دو نقطه ([[umlaut]])."
       de: "*Gestern* ist Vergangenheit, und bei *er* heißt es *musste*, ohne Umlaut."
   - id: true-1
     type: true-false
     prompt: Wir konnten das Spiel nicht gewinnen.
     answer: true
     explanation:
-      en: "*Wir konnten* in position 2, the infinitive *gewinnen* at the end. The sentence is correct."
-      fa: "*wir konnten* در جایگاه دوم و مصدر *gewinnen* در پایان جمله. جمله درست است."
+      en: "*Konnten* stands in [[position-2]] and the [[infinitiv]] *gewinnen* at the end. The sentence is correct."
+      fa: "*konnten* در [[position-2]] است و [[infinitiv]] یعنی *gewinnen* آخر جمله. جمله درست است."
       de: "*Konnten* auf Position 2, der Infinitiv *gewinnen* am Ende. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Ich wollte dich gestern anrufen.
     answer: true
     explanation:
-      en: "*Ich wollte* with the infinitive *anrufen* at the end. The sentence is correct."
-      fa: "*ich wollte* با مصدر *anrufen* در پایان جمله. جمله درست است."
+      en: "*Wollte* fits *ich*, and the [[infinitiv]] *anrufen* stands at the end. The sentence is correct."
+      fa: "*wollte* با *ich* جور است و [[infinitiv]] یعنی *anrufen* آخر جمله آمده است. جمله درست است."
       de: "*Ich wollte* und der Infinitiv *anrufen* am Ende. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Ich möchtete gestern ins Kino gehen.
     answer: false
     explanation:
-      en: "*Möchten* has no *Präteritum*: *Ich wollte gestern ins Kino gehen.*"
-      fa: "*möchten* گذشتهٔ ساده ندارد: *Ich wollte gestern ins Kino gehen.*"
+      en: "*Möchten* has no past form: *Ich wollte gestern ins Kino gehen.*"
+      fa: "*möchten* شکل گذشته ندارد: *Ich wollte gestern ins Kino gehen.*"
       de: "*Möchten* hat kein Präteritum: *Ich wollte gestern ins Kino gehen.*"
   - id: true-4
     type: true-false
     prompt: Gestern ich konnte nicht schlafen.
     answer: false
     explanation:
-      en: "The modal verb stays in position 2: *Gestern konnte ich nicht schlafen.*"
-      fa: "فعل وجهی در جایگاه دوم می‌ماند: *Gestern konnte ich nicht schlafen.*"
+      en: "The [[modalverb]] stays in [[position-2]], right after *gestern*: *Gestern konnte ich nicht schlafen.*"
+      fa: "[[modalverb]] در [[position-2]] می‌ماند، بلافاصله بعد از *gestern*: *Gestern konnte ich nicht schlafen.*"
       de: "Das Modalverb steht auf Position 2: *Gestern konnte ich nicht schlafen.*"
   - id: error-1
     type: find-error
     prompt: Ihr musstet gestern lange gewartet.
     answer: gewartet
     explanation:
-      en: "After a modal verb comes the infinitive: *Ihr musstet gestern lange warten.*"
-      fa: "پس از فعل وجهی مصدر می‌آید: *Ihr musstet gestern lange warten.*"
+      en: "After a [[modalverb]] the second verb is an [[infinitiv]]: *Ihr musstet gestern lange warten.*"
+      fa: "بعد از [[modalverb]]، فعل دوم به شکل [[infinitiv]] می‌آید: *Ihr musstet gestern lange warten.*"
       de: "Nach dem Modalverb steht der Infinitiv: *Ihr musstet gestern lange warten.*"
   - id: error-2
     type: find-error
     prompt: Wir konntet den Bus nicht finden.
     answer: konntet
     explanation:
-      en: "With *wir* the form is *konnten*: *Wir konnten den Bus nicht finden.*"
-      fa: "با *wir* صورت فعل *konnten* است: *Wir konnten den Bus nicht finden.*"
+      en: "With *wir* the verb adds *-n*: *Wir konnten den Bus nicht finden.*"
+      fa: "با *wir* فعل *-n* می‌گیرد: *Wir konnten den Bus nicht finden.*"
       de: "Bei *wir* heißt es *konnten*: *Wir konnten den Bus nicht finden.*"
   - id: error-3
     type: find-error
     prompt: Er wollt gestern nicht mitkommen.
     answer: wollt
     explanation:
-      en: "The *Präteritum* has *-te*: *Er wollte gestern nicht mitkommen.*"
-      fa: "گذشتهٔ ساده *-te* دارد: *Er wollte gestern nicht mitkommen.*"
+      en: "In the [[praeteritum]], *-te* comes after the [[stamm]]: *Er wollte gestern nicht mitkommen.*"
+      fa: "در [[praeteritum]]، بعد از [[stamm]] یک *-te* می‌آید: *Er wollte gestern nicht mitkommen.*"
       de: "Das Präteritum hat *-te*: *Er wollte gestern nicht mitkommen.*"
   - id: error-4
     type: find-error
     prompt: Du solltet mich gestern anrufen.
     answer: solltet
     explanation:
-      en: "With *du* the ending is *-st*: *Du solltest mich gestern anrufen.*"
-      fa: "با *du* شناسهٔ فعل *-st* است: *Du solltest mich gestern anrufen.*"
+      en: "With *du* the [[endung]] is *-st*: *Du solltest mich gestern anrufen.*"
+      fa: "با *du*، [[endung]] فعل *-st* است: *Du solltest mich gestern anrufen.*"
       de: "Bei *du* ist die Endung *-st*: *Du solltest mich gestern anrufen.*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich ___ gestern lange arbeiten (müssen).
     answers: [musste]
     explanation:
-      en: "*Müssen* loses its umlaut in the *Präteritum*: *ich musste*."
-      fa: "*müssen* در گذشتهٔ ساده دو نقطهٔ خود را از دست می‌دهد: *ich musste*."
+      en: "*Müssen* loses its [[umlaut]] in the [[praeteritum]]: *ich musste*."
+      fa: "*müssen* در [[praeteritum]] دو نقطه‌اش ([[umlaut]]) را از دست می‌دهد: *ich musste*."
       de: "*Müssen* hat im Präteritum keinen Umlaut: *ich musste*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Gestern ___ wir den Film nicht sehen (dürfen).
     answers: [durften]
     explanation:
-      en: "*Dürfen* loses its umlaut, and *wir* adds *-n*: *durften*."
-      fa: "*dürfen* دو نقطهٔ خود را از دست می‌دهد و *wir* *-n* می‌گیرد: *durften*."
+      en: "*Dürfen* loses its [[umlaut]], and with *wir* the verb adds *-n*: *wir durften*."
+      fa: "*dürfen* دو نقطه‌اش ([[umlaut]]) را از دست می‌دهد و با *wir* فعل *-n* می‌گیرد: *wir durften*."
       de: "*Dürfen* hat keinen Umlaut, und bei *wir* kommt *-n* dazu: *durften*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: ___ du gestern nicht kommen (können)?
     answers: [Konntest]
     explanation:
-      en: "With *du*: *konntest*, without umlaut."
-      fa: "با *du*: *konntest*، بدون دو نقطه."
+      en: "*Können* loses its [[umlaut]], and with *du* the verb adds *-st*: *du konntest*."
+      fa: "*können* دو نقطه‌اش ([[umlaut]]) را از دست می‌دهد و با *du* فعل *-st* می‌گیرد: *du konntest*."
       de: "Bei *du*: *konntest*, ohne Umlaut."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Letztes Jahr ___ ihr nach Spanien fahren (wollen).
     answers: [wolltet]
     explanation:
-      en: "With *ihr* the ending is *-t*: *wolltet*."
-      fa: "با *ihr* شناسهٔ فعل *-t* است: *wolltet*."
+      en: "With *ihr* the [[endung]] is *-t*: *ihr wolltet*."
+      fa: "با *ihr*، [[endung]] فعل *-t* است: *ihr wolltet*."
       de: "Bei *ihr* ist die Endung *-t*: *wolltet*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Mein Sohn ___ früher jeden Tag Klavier üben (sollen).
     answers: [sollte]
     explanation:
-      en: "*Mein Sohn* is *er*, which has the same form as *ich*: *sollte*."
-      fa: "*mein Sohn* سوم‌شخص مفرد است (*er*) و صورت فعلش مانند *ich* است: *sollte*."
+      en: "*Mein Sohn* (my son) is like *er* (he). With *er* the form is the same as with *ich*: *sollte*."
+      fa: "*mein Sohn* (پسرم) مثل *er* (او) است. با *er* شکل فعل همان شکل *ich* است: *sollte*."
       de: "*Mein Sohn* ist *er*. Die Form ist wie bei *ich*: *sollte*."
   - id: typed-1
     type: typed-answer
     prompt: "Präteritum: ich kann"
     answers: [ich konnte, konnte]
     explanation:
-      en: "*Können* loses its umlaut: *ich konnte*."
-      fa: "*können* دو نقطهٔ خود را از دست می‌دهد: *ich konnte*."
+      en: "*Können* loses its [[umlaut]] in the [[praeteritum]]: *ich konnte*."
+      fa: "*können* در [[praeteritum]] دو نقطه‌اش ([[umlaut]]) را از دست می‌دهد: *ich konnte*."
       de: "*Können* hat im Präteritum keinen Umlaut: *ich konnte*."
   - id: typed-2
     type: typed-answer
     prompt: "Präteritum: wir dürfen"
     answers: [wir durften, durften]
     explanation:
-      en: "*Dürfen* loses its umlaut: *wir durften*."
-      fa: "*dürfen* دو نقطهٔ خود را از دست می‌دهد: *wir durften*."
+      en: "*Dürfen* loses its [[umlaut]], and with *wir* the verb adds *-n*: *wir durften*."
+      fa: "*dürfen* دو نقطه‌اش ([[umlaut]]) را از دست می‌دهد و با *wir* فعل *-n* می‌گیرد: *wir durften*."
       de: "*Dürfen* hat im Präteritum keinen Umlaut: *wir durften*."
   - id: order-1
     type: word-order
@@ -314,8 +336,8 @@ questions:
       - [warum, musstest, du, so lange, warten]
     end: "?"
     explanation:
-      en: "The question word comes first, the modal verb second, and the infinitive at the end."
-      fa: "واژهٔ پرسشی در آغاز، فعل وجهی در جایگاه دوم و مصدر در پایان جمله می‌آید."
+      en: "*Warum* is a [[fragewort]], so it comes first. The [[modalverb]] *musstest* is second, and the [[infinitiv]] *warten* goes to the end."
+      fa: "اول *warum* (چرا) می‌آید، که یک [[fragewort]] است. [[modalverb]] یعنی *musstest* دوم است و [[infinitiv]] یعنی *warten* آخر جمله."
       de: "Das Fragewort steht am Anfang, das Modalverb auf Position 2, der Infinitiv am Ende."
   - id: order-2
     type: word-order
@@ -323,8 +345,8 @@ questions:
       - [wolltet, ihr, nicht, ins Kino, gehen]
     end: "?"
     explanation:
-      en: "In a yes/no question the modal verb comes first, and the infinitive stays at the end."
-      fa: "در پرسش بله یا نه فعل وجهی در آغاز می‌آید و مصدر در پایان جمله می‌ماند."
+      en: "In a yes/no question the [[modalverb]] *wolltet* comes first. The [[infinitiv]] *gehen* stays at the end."
+      fa: "در سؤالی که جوابش بله یا نه است، [[modalverb]] یعنی *wolltet* اول جمله می‌آید. [[infinitiv]] یعنی *gehen* آخر جمله می‌ماند."
       de: "In der Ja/Nein-Frage steht das Modalverb am Anfang, der Infinitiv bleibt am Ende."
   - id: match-1
     type: matching
@@ -335,8 +357,8 @@ questions:
       - [wollen, wollte]
       - [sollen, sollte]
     explanation:
-      en: "Stem without umlaut + *-te*: *konnte*, *musste*, *durfte*, *wollte*, *sollte*."
-      fa: "بن بدون دو نقطه + *-te*: *konnte*، *musste*، *durfte*، *wollte*، *sollte*."
+      en: "In each [[modalverb]] the [[stamm]] loses any [[umlaut]] and adds *-te*: *konnte*, *musste*, *durfte*, *wollte*, *sollte*."
+      fa: "در هر [[modalverb]]، [[stamm]] بدون دو نقطه ([[umlaut]]) می‌آید و *-te* می‌گیرد: *konnte*، *musste*، *durfte*، *wollte*، *sollte*."
       de: "Stamm ohne Umlaut + *-te*: *konnte*, *musste*, *durfte*, *wollte*, *sollte*."
 
 review:
