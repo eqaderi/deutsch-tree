@@ -14,31 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Irgend-* before a question word, *jemand*, *etwas* or *ein* makes it
-      vague: some person, place or time, and you do not know or it does not
-      matter which. *Irgendjemand* or *irgendwer* (someone, anyone),
-      *irgendetwas* or *irgendwas* (something, anything), *irgendwo*
-      (somewhere), *irgendwann* (at some time), *irgendwie* (somehow). It is
-      always one word: *Hat irgendjemand unseren Nachbarn gesehen?*
-      *Irgendein* (some, any) has the endings of *ein*: *irgendeinen Film*,
-      *in irgendeinem Hotel*, *irgendeine Idee*. *Ein* has no plural, so the
-      plural is *irgendwelche*: *Hast du irgendwelche Fragen?* In a question
-      *irgend-* often means "any": *Hast du irgendeine Idee?* (Do you have
-      any idea?)
+    rule: |
+      When you don't know where or when, or it doesn't matter, English says "somewhere" or "some time". German puts *irgend-* before *wo* (where) or *wann* (when): *irgendwo*, *irgendwann*. For example: *Ich habe meine Brille irgendwo vergessen.*
+    points:
+      - |
+        *Irgend-* goes before other [[fragewort|question words]] too, such as *wie* and *wer*: *irgendwie* (somehow), *irgendwer* (someone). It also goes before *jemand* and *etwas*: *irgendjemand* (someone), *irgendetwas* or *irgendwas* (something). It is always written as one word.
+      - |
+        *Irgendein* (some … or other) goes before a noun, and its end changes like the end of *ein*: *irgendeinen Film*, *in irgendeinem Hotel*, *irgendeine Idee*.
+      - |
+        *Ein* has no [[plural]], so before a plural noun the word is *irgendwelche*: *Hast du irgendwelche Fragen?*
+      - |
+        In a question, *irgend-* often means "any": *Hast du irgendeine Idee?* (Do you have any idea?)
   fa:
-    rule: >
-      *irgend-* پیش از واژهٔ پرسشی، *jemand*، *etwas* یا *ein* معنا را مبهم
-      می‌کند: کسی، جایی یا زمانی که نمی‌دانیم کدام است یا برایمان مهم
-      نیست. *irgendjemand* یا *irgendwer* (کسی، یک نفر)، *irgendetwas* یا
-      *irgendwas* (چیزی)، *irgendwo* (جایی)، *irgendwann* (یک وقتی، روزی)،
-      *irgendwie* (به نحوی، یک جوری). این واژه‌ها همیشه سرهم نوشته می‌شوند:
-      *Hat irgendjemand unseren Nachbarn gesehen?* (کسی همسایه‌مان را دیده
-      است؟) *irgendein* (یک ... ای، هر ... ای) همان پایانه‌های *ein* را
-      می‌گیرد: *irgendeinen Film*، *in irgendeinem Hotel*، *irgendeine Idee*.
-      *ein* جمع ندارد؛ پس جمع آن *irgendwelche* است: *Hast du irgendwelche
-      Fragen?* (پرسشی داری؟) در جملهٔ پرسشی، *irgend-* اغلب معنای «هیچ» یا
-      «اصلاً» دارد: *Hast du irgendeine Idee?* (هیچ نظری داری؟)
+    rule: |
+      در فارسی وقتی نمی‌دانیم کجا یا کی، یا برایمان مهم نیست، می‌گوییم «یک جایی» یا «یک وقتی». در زبان آلمانی *irgend-* به اول *wo* (کجا) یا *wann* (کی) می‌چسبد: *irgendwo* (یک جایی)، *irgendwann* (یک وقتی). مثلاً *Ich habe meine Brille irgendwo vergessen.* (عینکم را یک جایی جا گذاشته‌ام)
+    points:
+      - |
+        *irgend-* به [[fragewort]] دیگری مثل *wie* و *wer* هم می‌چسبد: *irgendwie* (یک جوری)، *irgendwer* (یک نفر). به *jemand* و *etwas* هم می‌چسبد: *irgendjemand* (یک نفر، کسی) و *irgendetwas* یا *irgendwas* (یک چیزی). این کلمه‌ها همیشه سرهم نوشته می‌شوند.
+      - |
+        *irgendein* (یک … ای) پیش از اسم می‌آید، مثل «یک هتلی». آخرش مثل آخر *ein* عوض می‌شود: *irgendeinen Film*، *in irgendeinem Hotel*، *irgendeine Idee*.
+      - |
+        *ein* در [[plural]] شکلی ندارد، پس پیش از اسم جمع به‌جای *irgendein* کلمهٔ *irgendwelche* می‌آید: *Hast du irgendwelche Fragen?* (سؤالی داری؟)
+      - |
+        در سؤال، *irgend-* اغلب یعنی «هیچ»: *Hast du irgendeine Idee?* (هیچ نظری داری؟)
   de:
     rule: >
       *Irgend-* vor einem Fragewort, vor *jemand*, *etwas* oder *ein* heißt:
@@ -107,31 +105,31 @@ mistakes:
     right: Irgendjemand hat angerufen.
     why:
       en: "Words with *irgend-* are always written as one word."
-      fa: "واژه‌هایی که با *irgend-* ساخته می‌شوند همیشه سرهم نوشته می‌شوند."
+      fa: "کلمه‌هایی که با *irgend-* ساخته می‌شوند همیشه سرهم نوشته می‌شوند."
       de: "Wörter mit *irgend-* schreibt man immer zusammen."
   - wrong: Hast du irgendeinen Idee?
     right: Hast du irgendeine Idee?
     why:
-      en: "*Idee* is feminine, so *irgendeine*, like *eine Idee*."
-      fa: "*Idee* اسم مؤنث است، پس *irgendeine* می‌آید، مانند *eine Idee*."
+      en: "*Idee* goes with *die*, so *irgendeine*, like *eine Idee*."
+      fa: "*Idee* با *die* می‌آید، پس *irgendeine*، مثل *eine Idee*."
       de: "*Idee* ist feminin. Darum *irgendeine*, wie *eine Idee*."
   - wrong: Wir treffen uns in irgendeinen Café.
     right: Wir treffen uns in irgendeinem Café.
     why:
-      en: "*Sich treffen in* says where, so the *Dativ*; *Café* is neuter: *irgendeinem Café*."
-      fa: "*sich treffen in* جا را نشان می‌دهد، پس حالت *Dativ* می‌آید؛ *Café* اسم خنثی است: *irgendeinem Café*."
+      en: "*Sich treffen in* says where, so the noun is in the [[dativ]]. *Café* goes with *das*: *irgendeinem Café*."
+      fa: "*sich treffen in* جا را می‌گوید، پس اسم در [[dativ]] است. *Café* با *das* می‌آید، پس *irgendeinem Café*."
       de: "*Sich treffen in* sagt, wo. Darum Dativ. *Café* ist neutral: *irgendeinem Café*."
   - wrong: Hast du irgendeine Fragen?
     right: Hast du irgendwelche Fragen?
     why:
-      en: "*Ein* has no plural, so with a plural noun say *irgendwelche*."
-      fa: "*ein* جمع ندارد، پس با اسم جمع *irgendwelche* می‌آید."
+      en: "*Ein* has no [[plural]], so before a plural noun say *irgendwelche*."
+      fa: "*ein* در [[plural]] شکلی ندارد، پس پیش از *Fragen*، که جمع است، *irgendwelche* می‌آید."
       de: "*Ein* hat keinen Plural. Beim Plural sagt man *irgendwelche*."
   - wrong: Ich habe meinen Schlüssel irgendwann vergessen, aber ich weiß nicht, wo.
     right: Ich habe meinen Schlüssel irgendwo vergessen, aber ich weiß nicht, wo.
     why:
       en: "For a place say *irgendwo*; *irgendwann* is for a time."
-      fa: "برای جا *irgendwo* به کار می‌رود؛ *irgendwann* برای زمان است."
+      fa: "برای جا *irgendwo* می‌آید. *irgendwann* برای زمان است."
       de: "Für einen Ort sagt man *irgendwo*. *Irgendwann* ist für eine Zeit."
 
 questions:
@@ -150,8 +148,8 @@ questions:
     options: [irgendwann, irgendwie, irgendwo]
     answer: irgendwo
     explanation:
-      en: "*Wo* shows it is a place: *irgendwo*."
-      fa: "*wo* نشان می‌دهد که منظور جایی است: *irgendwo*."
+      en: "*Wo* (where) shows that a place is meant: *irgendwo*."
+      fa: "*wo* (کجا) نشان می‌دهد که منظور یک جاست: *irgendwo*."
       de: "*Wo* zeigt: Es ist ein Ort. Darum *irgendwo*."
   - id: gap-3
     type: gap-fill
@@ -160,7 +158,7 @@ questions:
     answer: irgendwann
     explanation:
       en: "The sentence needs a time: *irgendwann einmal*, some day."
-      fa: "جمله به زمان نیاز دارد: *irgendwann einmal* یعنی روزی."
+      fa: "جمله یک زمان لازم دارد: *irgendwann einmal* یعنی «یک روزی»."
       de: "Hier fehlt eine Zeit: *irgendwann einmal*."
   - id: gap-4
     type: gap-fill
@@ -168,8 +166,8 @@ questions:
     options: [irgendeinen, irgendeine, irgendein]
     answer: irgendeine
     explanation:
-      en: "*Idee* is feminine, so *irgendeine*, like *eine Idee*."
-      fa: "*Idee* اسم مؤنث است، پس *irgendeine* می‌آید، مانند *eine Idee*."
+      en: "*Idee* goes with *die*, so *irgendeine*, like *eine Idee*."
+      fa: "*Idee* با *die* می‌آید، پس *irgendeine*، مثل *eine Idee*."
       de: "*Idee* ist feminin. Darum *irgendeine*, wie *eine Idee*."
   - id: gap-5
     type: gap-fill
@@ -177,8 +175,8 @@ questions:
     options: [irgendeinem, irgendeinen, irgendein]
     answer: irgendeinem
     explanation:
-      en: "*Wohnen in* says where, so the *Dativ*; *Dorf* is neuter: *irgendeinem Dorf*."
-      fa: "*wohnen in* جا را نشان می‌دهد، پس حالت *Dativ* می‌آید؛ *Dorf* اسم خنثی است: *irgendeinem Dorf*."
+      en: "*Wohnen in* says where, so the noun is in the [[dativ]]. *Dorf* goes with *das*: *irgendeinem Dorf*."
+      fa: "*wohnen in* جا را می‌گوید، پس اسم در [[dativ]] است. *Dorf* با *das* می‌آید، پس *irgendeinem Dorf*."
       de: "*Wohnen in* sagt, wo. Darum Dativ. *Dorf* ist neutral: *irgendeinem Dorf*."
   - id: choice-1
     type: multiple-choice
@@ -201,8 +199,8 @@ questions:
       - an einem Ort, den man nicht genau kennt
     answer: auf eine Art, die man nicht genau kennt
     explanation:
-      en: "*Wie* asks about the way, so *irgendwie* is in some way, somehow."
-      fa: "*wie* دربارهٔ چگونگی می‌پرسد، پس *irgendwie* یعنی «به نحوی، یک جوری»."
+      en: "*Wie* (how) asks about the way, so *irgendwie* is in some way, somehow."
+      fa: "*wie* (چطور) دربارهٔ روش می‌پرسد، پس *irgendwie* یعنی «یک جوری»."
       de: "*Wie* fragt nach der Art. Darum heißt *irgendwie*: auf eine Art."
   - id: choice-3
     type: multiple-choice
@@ -210,8 +208,8 @@ questions:
     options: [irgendwelche, irgendeine, irgendein]
     answer: irgendwelche
     explanation:
-      en: "*Fragen* is plural, and *ein* has no plural: *irgendwelche Fragen*."
-      fa: "*Fragen* جمع است و *ein* جمع ندارد: *irgendwelche Fragen*."
+      en: "*Fragen* is [[plural]], and *ein* has no plural: *irgendwelche Fragen*."
+      fa: "*Fragen* [[plural]] است و *ein* شکل جمع ندارد: *irgendwelche Fragen*."
       de: "*Fragen* ist Plural, und *ein* hat keinen Plural: *irgendwelche Fragen*."
   - id: true-1
     type: true-false
@@ -226,64 +224,64 @@ questions:
     prompt: Ich habe irgendein Problem mit meinem Laptop.
     answer: true
     explanation:
-      en: "*Problem* is neuter, and in the *Akkusativ* it stays *irgendein*, like *ein Problem*. The sentence is correct."
-      fa: "*Problem* اسم خنثی است و در حالت *Akkusativ* همان *irgendein* می‌ماند، مانند *ein Problem*. جمله درست است."
+      en: "*Problem* goes with *das*, and in the [[akkusativ]] it stays *irgendein*, like *ein Problem*. The sentence is correct."
+      fa: "*Problem* با *das* می‌آید و در [[akkusativ]] همان *irgendein* می‌ماند، مثل *ein Problem*. جمله درست است."
       de: "*Problem* ist neutral. Im Akkusativ bleibt es *irgendein*, wie *ein Problem*. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Kauf einfach irgendeinen Zeitung!
     answer: false
     explanation:
-      en: "*Zeitung* is feminine: *irgendeine Zeitung*, like *eine Zeitung*."
-      fa: "*Zeitung* اسم مؤنث است: *irgendeine Zeitung*، مانند *eine Zeitung*."
+      en: "*Zeitung* goes with *die*: *irgendeine Zeitung*, like *eine Zeitung*."
+      fa: "*Zeitung* با *die* می‌آید: *irgendeine Zeitung*، مثل *eine Zeitung*."
       de: "*Zeitung* ist feminin: *irgendeine Zeitung*, wie *eine Zeitung*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich suche ___ (irgendein) Geschenk für meine Mutter.
     answers: [irgendein]
     explanation:
-      en: "*Geschenk* is neuter, and in the *Akkusativ* it stays *irgendein*."
-      fa: "*Geschenk* اسم خنثی است و در حالت *Akkusativ* همان *irgendein* می‌ماند."
+      en: "*Geschenk* goes with *das*, and in the [[akkusativ]] it stays *irgendein*."
+      fa: "*Geschenk* با *das* می‌آید و در [[akkusativ]] همان *irgendein* می‌ماند."
       de: "*Geschenk* ist neutral. Im Akkusativ bleibt es *irgendein*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Wir essen heute Abend in ___ (irgendein) Restaurant in der Stadt.
     answers: [irgendeinem]
     explanation:
-      en: "*Essen in* says where, so the *Dativ*; *Restaurant* is neuter: *irgendeinem Restaurant*."
-      fa: "*essen in* جا را نشان می‌دهد، پس حالت *Dativ* می‌آید؛ *Restaurant* اسم خنثی است: *irgendeinem Restaurant*."
+      en: "*Essen in* says where, so the noun is in the [[dativ]]. *Restaurant* goes with *das*: *irgendeinem Restaurant*."
+      fa: "*essen in* جا را می‌گوید، پس اسم در [[dativ]] است. *Restaurant* با *das* می‌آید، پس *irgendeinem Restaurant*."
       de: "*Essen in* sagt, wo. Darum Dativ. *Restaurant* ist neutral: *irgendeinem Restaurant*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Er hat ___ (irgendein) Kollegen um Hilfe gebeten.
     answers: [irgendeinen]
     explanation:
-      en: "*Kollege* is masculine and the object, so the *Akkusativ*: *irgendeinen Kollegen*."
-      fa: "*Kollege* اسم مذکر و مفعول است، پس در حالت *Akkusativ* می‌آید: *irgendeinen Kollegen*."
+      en: "*Kollege* goes with *der* and is the [[objekt]], so it is in the [[akkusativ]]: *irgendeinen Kollegen*."
+      fa: "*Kollege* با *der* می‌آید و مفعول جمله است، پس در [[akkusativ]] است: *irgendeinen Kollegen*."
       de: "*Kollege* ist maskulin und das Objekt, also Akkusativ: *irgendeinen Kollegen*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Ich kenne dich, ich habe dich schon ___ (irgend-) gesehen, aber ich weiß nicht mehr, wo.
     answers: [irgendwo]
     explanation:
-      en: "*Wo* shows it is a place: *irgendwo*."
-      fa: "*wo* نشان می‌دهد که منظور جایی است: *irgendwo*."
+      en: "*Wo* (where) shows that a place is meant: *irgendwo*."
+      fa: "*wo* (کجا) نشان می‌دهد که منظور یک جاست: *irgendwo*."
       de: "*Wo* zeigt: Es ist ein Ort. Darum *irgendwo*."
   - id: error-1
     type: find-error
     prompt: Hast du irgendeinen Frage zur Prüfung?
     answer: irgendeinen
     explanation:
-      en: "*Frage* is feminine: *irgendeine Frage*."
-      fa: "*Frage* اسم مؤنث است: *irgendeine Frage*."
+      en: "*Frage* goes with *die*: *irgendeine Frage*."
+      fa: "*Frage* با *die* می‌آید: *irgendeine Frage*."
       de: "*Frage* ist feminin: *irgendeine Frage*."
   - id: error-2
     type: find-error
     prompt: Wir treffen uns morgen in irgendeinen Café.
     answer: irgendeinen
     explanation:
-      en: "*Sich treffen in* says where, so the *Dativ*; *Café* is neuter: *in irgendeinem Café*."
-      fa: "*sich treffen in* جا را نشان می‌دهد، پس حالت *Dativ* می‌آید؛ *Café* اسم خنثی است: *in irgendeinem Café*."
+      en: "*Sich treffen in* says where, so the noun is in the [[dativ]]. *Café* goes with *das*: *in irgendeinem Café*."
+      fa: "*sich treffen in* جا را می‌گوید، پس اسم در [[dativ]] است. *Café* با *das* می‌آید، پس *in irgendeinem Café*."
       de: "*Sich treffen in* sagt, wo. Darum Dativ. *Café* ist neutral: *in irgendeinem Café*."
   - id: order-1
     type: word-order
@@ -292,8 +290,8 @@ questions:
       - [ich, fahre, irgendwann, nach Japan]
       - [nach Japan, fahre, ich, irgendwann]
     explanation:
-      en: "The verb *fahre* comes second. *Irgendwann* can stand first or after *ich fahre*, before *nach Japan*."
-      fa: "فعل *fahre* در جایگاه دوم می‌آید. *irgendwann* می‌تواند در آغاز جمله باشد یا پس از *ich fahre* و پیش از *nach Japan*."
+      en: "The verb *fahre* is in [[position-2]]. *Irgendwann* can stand first, or after *ich fahre* and before *nach Japan*."
+      fa: "فعل *fahre* در [[position-2]] است. *irgendwann* می‌تواند اول جمله بیاید، یا بعد از *ich fahre* و پیش از *nach Japan*."
       de: "*Fahre* steht an Position 2. *Irgendwann* kann am Anfang stehen oder nach *ich fahre*, vor *nach Japan*."
   - id: match-1
     type: matching
@@ -303,8 +301,8 @@ questions:
       - [irgendwie, auf eine Art]
       - [irgendwer, eine Person]
     explanation:
-      en: "*Irgend-* keeps the meaning of the question word: *wo* a place, *wann* a time, *wie* a way, *wer* a person."
-      fa: "*irgend-* معنای واژهٔ پرسشی را نگه می‌دارد: *wo* جا، *wann* زمان، *wie* چگونگی و *wer* شخص."
+      en: "*Irgend-* keeps the meaning of the [[fragewort|question word]]: *wo* a place, *wann* a time, *wie* a way, *wer* a person."
+      fa: "*irgend-* معنای [[fragewort]] را نگه می‌دارد: *wo* جا، *wann* زمان، *wie* روش و *wer* آدم."
       de: "*Irgend-* behält die Bedeutung vom Fragewort: *wo* ein Ort, *wann* eine Zeit, *wie* eine Art, *wer* eine Person."
 
 review:

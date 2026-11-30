@@ -14,37 +14,27 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Einige* (some, several), *manche* (some, but not all), *wenige* (few,
-      not many) and *ein paar* (a few, two or three) say how many without
-      giving a number. They go with a plural noun, and the verb is plural:
-      *Einige Schüler haben die Hausaufgaben nicht gemacht.* *Einige*,
-      *manche* and *wenige* have the plural endings of *diese*: *-e* in the
-      *Nominativ* and *Akkusativ*, *-en* in the *Dativ*, where the noun takes
-      *-n* as well: *mit einigen Kollegen*. *Ein paar* never changes: *mit ein
-      paar Freunden*; only the noun takes its *-n*. *Wenige* stresses that it
-      is not many (*Nur wenige Gäste sind gekommen.*); *ein paar* simply says
-      there are some. All four can stand alone: *Einige sind schon gegangen.*
-      With a noun you cannot count, in the singular, say *wenig* without an
-      ending: *wenig Zeit*. Written with a capital, *ein Paar* is a pair: *ein
-      Paar Schuhe*.
+    rule: |
+      Like English "some" and "a few", *einige* (some), *ein paar* (a few, two or three), *manche* (some, but not all) and *wenige* (few, not many) say how many without giving a number. They go with a [[plural]] noun, and the verb is plural too: *Einige Schüler haben die Hausaufgaben nicht gemacht.*
+    points:
+      - |
+        *Einige*, *manche* and *wenige* end like *diese*: in *-e*, but in *-en* in the [[dativ]]. There the noun adds *-n* as well: *mit einigen Kollegen*.
+      - |
+        *Ein paar* never changes, also in the [[dativ]]: *mit ein paar Freunden*. Only the noun adds its *-n*.
+      - |
+        All four can also stand alone, without a noun: *Einige sind schon nach Hause gegangen.*
   fa:
-    rule: >
-      *einige* (چند، چندین)، *manche* (برخی، نه همه)، *wenige* (تعداد کمی،
-      نه زیاد) و *ein paar* (چند تا، دو سه تا) تعداد را بی‌آن‌که عدد دقیقی
-      بگویند نشان می‌دهند. این واژه‌ها با اسم جمع می‌آیند و فعل نیز جمع
-      است: *Einige Schüler haben die Hausaufgaben nicht gemacht.* (چند
-      دانش‌آموز تکلیفشان را انجام نداده‌اند.) *einige*، *manche* و *wenige*
-      همان پایانه‌های جمع *diese* را می‌گیرند: در حالت *Nominativ* (حالت
-      فاعلی) و حالت *Akkusativ* (حالت مفعولی) *-e* و در حالت *Dativ* (حالت
-      مفعول باواسطه) *-en*؛ در حالت *Dativ* خود اسم هم *-n* می‌گیرد: *mit
-      einigen Kollegen*. *ein paar* هیچ‌وقت تغییر نمی‌کند: *mit ein paar
-      Freunden*؛ فقط اسم *-n* می‌گیرد. *wenige* بر کم بودن تأکید می‌کند
-      (*Nur wenige Gäste sind gekommen.*)، ولی *ein paar* فقط می‌گوید چند
-      تایی هست. هر چهار واژه بی‌اسم هم به کار می‌روند: *Einige sind schon
-      gegangen.* (چند نفر رفته‌اند.) با اسم ناشمردنی و مفرد، *wenig* بدون
-      پایانه می‌آید: *wenig Zeit*. *ein Paar* با حرف بزرگ یعنی «یک جفت»: *ein
-      Paar Schuhe*.
+    rule: |
+      در فارسی وقتی عدد دقیق را نمی‌گوییم، «چند»، «بعضی» یا «کم» را به کار می‌بریم: «چند دانش‌آموز»، «بعضی آدم‌ها». در زبان آلمانی برای این کار چهار کلمه هست: *einige* (چند)، *ein paar* (چند تا، دو سه تا)، *manche* (بعضی، نه همه) و *wenige* (کم، نه زیاد).
+    points:
+      - |
+        اسم بعد از این کلمه‌ها همیشه [[plural]] است و فعل هم جمع است: *Einige Schüler haben die Hausaufgaben nicht gemacht.* (چند دانش‌آموز تکلیفشان را انجام نداده‌اند). در فارسی بعد از «چند» اسم مفرد است («چند دانش‌آموز»)، ولی در زبان آلمانی جمع.
+      - |
+        آخر *einige*، *manche* و *wenige* مثل آخر *diese* (این‌ها) است: *-e*، ولی در [[dativ]] می‌شود *-en*. در [[dativ]] خود اسم هم یک *-n* می‌گیرد: *mit einigen Kollegen* (با چند همکار).
+      - |
+        *ein paar* هیچ‌وقت عوض نمی‌شود، در [[dativ]] هم نه: *mit ein paar Freunden* (با چند دوست). فقط اسم *-n* می‌گیرد.
+      - |
+        هر چهار کلمه بدون اسم هم می‌آیند: *Einige sind schon nach Hause gegangen.* (چند نفر به خانه رفته‌اند)
   de:
     rule: >
       *Einige*, *manche*, *wenige* und *ein paar* sagen, wie viele es sind,
@@ -111,32 +101,32 @@ mistakes:
   - wrong: Ich habe mit einige Freunde gesprochen.
     right: Ich habe mit einigen Freunden gesprochen.
     why:
-      en: "*Mit* takes the *Dativ*: *einigen*, and the noun takes *-n*: *Freunden*."
-      fa: "*mit* با حالت *Dativ* می‌آید: *einigen*، و اسم هم *-n* می‌گیرد: *Freunden*."
+      en: "*Mit* takes the [[dativ]], so *einigen*, and the noun adds *-n*: *Freunden*."
+      fa: "بعد از *mit* اسم در [[dativ]] است، پس *einigen*. خود اسم هم یک *-n* می‌گیرد: *Freunden*."
       de: "Nach *mit* steht der Dativ: *einigen*, und das Nomen bekommt *-n*: *Freunden*."
   - wrong: Wir fahren mit ein paaren Freunden weg.
     right: Wir fahren mit ein paar Freunden weg.
     why:
-      en: "*Ein paar* never changes, also in the *Dativ*. Only the noun takes *-n*."
-      fa: "*ein paar* هیچ‌وقت تغییر نمی‌کند، در حالت *Dativ* هم. فقط اسم *-n* می‌گیرد."
+      en: "*Ein paar* never changes, also in the [[dativ]]. Only the noun adds *-n*: *mit ein paar Freunden*."
+      fa: "*ein paar* هیچ‌وقت عوض نمی‌شود، در [[dativ]] هم نه. فقط اسم *-n* می‌گیرد: *mit ein paar Freunden*."
       de: "*Ein paar* ändert sich nie, auch nicht im Dativ. Nur das Nomen bekommt *-n*."
   - wrong: Ich bleibe noch ein Paar Tage.
     right: Ich bleibe noch ein paar Tage.
     why:
-      en: "A few is *ein paar* with a small *p*. *Ein Paar* with a capital is a pair, such as *ein Paar Schuhe*."
-      fa: "«چند تا» *ein paar* با حرف کوچک است. *ein Paar* با حرف بزرگ یعنی «یک جفت»، مانند *ein Paar Schuhe*."
+      en: "A few is *ein paar*, with a small *p*. *Ein Paar* with a capital is a pair, as in *ein Paar Schuhe*."
+      fa: "«چند تا» می‌شود *ein paar*، با حرف کوچک. *ein Paar* با حرف بزرگ یعنی «یک جفت»، مثل *ein Paar Schuhe*."
       de: "*Ein paar* (etwa zwei oder drei) schreibt man klein. *Ein Paar* mit großem *P* sind zwei Dinge, die zusammengehören: *ein Paar Schuhe*."
   - wrong: Manche Leute isst kein Fleisch.
     right: Manche Leute essen kein Fleisch.
     why:
-      en: "*Manche Leute* is plural, so the verb is plural: *essen*."
-      fa: "*manche Leute* جمع است، پس فعل هم جمع می‌آید: *essen*."
+      en: "*Manche Leute* is [[plural]], like *sie* (they), so the verb is *essen*."
+      fa: "*manche Leute* (بعضی آدم‌ها) مثل *sie* (آن‌ها) است، پس فعل *essen* است."
       de: "*Manche Leute* ist Plural. Darum steht das Verb im Plural: *essen*."
   - wrong: Ich habe heute wenige Zeit.
     right: Ich habe heute wenig Zeit.
     why:
-      en: "*Zeit* is singular and cannot be counted, so *wenig* without an ending. *Wenige* goes with a plural."
-      fa: "*Zeit* مفرد و ناشمردنی است، پس *wenig* بدون پایانه می‌آید. *wenige* با اسم جمع می‌آید."
+      en: "*Zeit* is singular and cannot be counted, so *wenig* takes no *-e*. *Wenige* goes only with a [[plural]]."
+      fa: "*Zeit* مفرد است و شمردنی نیست، پس *wenig* بدون *-e* می‌آید. *wenige* فقط با [[plural]] می‌آید."
       de: "*Zeit* ist Singular, man kann sie nicht zählen. Darum *wenig* ohne Endung. *Wenige* steht beim Plural."
 
 questions:
@@ -146,8 +136,8 @@ questions:
     options: [einige, einigen, einiges]
     answer: einigen
     explanation:
-      en: "*Mit* takes the *Dativ*; in the plural that is *einigen*."
-      fa: "*mit* با حالت *Dativ* می‌آید و در جمع می‌شود *einigen*."
+      en: "*Mit* takes the [[dativ]], so *einige* becomes *einigen*."
+      fa: "بعد از *mit* اسم در [[dativ]] است، پس *einige* می‌شود *einigen*."
       de: "Nach *mit* steht der Dativ. Im Plural heißt das *einigen*."
   - id: gap-2
     type: gap-fill
@@ -156,7 +146,7 @@ questions:
     answer: ein paar
     explanation:
       en: "A few days is *ein paar Tage*, with a small *p* and no ending."
-      fa: "«چند روز» می‌شود *ein paar Tage*، با حرف کوچک و بدون پایانه."
+      fa: "«چند روز» می‌شود *ein paar Tage*، با حرف کوچک و بدون هیچ تغییری."
       de: "Zwei oder drei Tage: *ein paar Tage*, klein geschrieben und ohne Endung."
   - id: gap-3
     type: gap-fill
@@ -165,7 +155,7 @@ questions:
     answer: wenige
     explanation:
       en: "The hall was almost empty, so not many people came: *nur wenige Leute*."
-      fa: "سالن تقریباً خالی بود، پس آدم‌های زیادی نیامدند: *nur wenige Leute*."
+      fa: "سالن تقریباً خالی بود، پس آدم زیادی نیامد: *nur wenige Leute*."
       de: "Der Saal war fast leer. Es sind also nicht viele gekommen: *nur wenige Leute*."
   - id: gap-4
     type: gap-fill
@@ -173,8 +163,8 @@ questions:
     options: [Jeder, Manche, Mancher]
     answer: Manche
     explanation:
-      en: "*Leute* is plural, and *andere* shows that it is only a part: *manche Leute*."
-      fa: "*Leute* جمع است و *andere* نشان می‌دهد که فقط بخشی از مردم منظور است: *manche Leute*."
+      en: "*Leute* is [[plural]], and *andere* (others) shows that only a part is meant: *manche Leute*."
+      fa: "*Leute* [[plural]] است و *andere* (بقیه) نشان می‌دهد که فقط بخشی از آدم‌ها منظور است: *manche Leute*."
       de: "*Leute* ist Plural, und *andere* zeigt: Es ist nur ein Teil. Darum *manche Leute*."
   - id: gap-5
     type: gap-fill
@@ -182,8 +172,8 @@ questions:
     options: [einem paar, ein paar, ein paaren]
     answer: ein paar
     explanation:
-      en: "*Ein paar* never changes, also after *nach* in the *Dativ*."
-      fa: "*ein paar* هیچ‌وقت تغییر نمی‌کند، پس از *nach* و در حالت *Dativ* هم."
+      en: "*Ein paar* never changes, also after *nach*, where the noun is in the [[dativ]]."
+      fa: "*ein paar* هیچ‌وقت عوض نمی‌شود، حتی بعد از *nach*، که اسم بعد از آن در [[dativ]] است."
       de: "*Ein paar* ändert sich nie, auch nicht nach *nach* im Dativ."
   - id: choice-1
     type: multiple-choice
@@ -194,8 +184,8 @@ questions:
       - Ich habe einigen Freunden geholfen.
     answer: Ich habe einigen Freunden geholfen.
     explanation:
-      en: "*Helfen* takes the *Dativ*: *einigen*, and the noun takes *-n*: *Freunden*."
-      fa: "*helfen* با حالت *Dativ* می‌آید: *einigen*، و اسم هم *-n* می‌گیرد: *Freunden*."
+      en: "*Helfen* takes the [[dativ]], so *einigen*, and the noun adds *-n*: *Freunden*."
+      fa: "*helfen* با [[dativ]] می‌آید، پس *einigen*. خود اسم هم یک *-n* می‌گیرد: *Freunden*."
       de: "*Helfen* hat den Dativ: *einigen*, und das Nomen bekommt *-n*: *Freunden*."
   - id: choice-2
     type: multiple-choice
@@ -207,7 +197,7 @@ questions:
     answer: Es sind nicht viele Gäste gekommen.
     explanation:
       en: "*Wenige* means not many; some guests came, but fewer than expected."
-      fa: "*wenige* یعنی «نه زیاد»؛ چند مهمان آمدند، ولی کمتر از انتظار."
+      fa: "*wenige* یعنی «نه زیاد». چند مهمان آمدند، ولی کمتر از انتظار."
       de: "*Wenige* heißt: nicht viele. Einige Gäste sind da, aber nicht so viele."
   - id: choice-3
     type: multiple-choice
@@ -219,79 +209,79 @@ questions:
     answer: Ein Teil der Kollegen arbeitet auch am Samstag.
     explanation:
       en: "*Manche* means some, but not all."
-      fa: "*manche* یعنی «برخی، نه همه»."
+      fa: "*manche* یعنی «بعضی، نه همه»."
       de: "*Manche* heißt: nicht alle, nur ein Teil."
   - id: true-1
     type: true-false
     prompt: Ich war gestern mit ein paar Freunden im Kino.
     answer: true
     explanation:
-      en: "*Ein paar* stays as it is, and *Freunden* has the *-n* of the *Dativ*. The sentence is correct."
-      fa: "*ein paar* تغییر نمی‌کند و *Freunden* پایانهٔ *-n* حالت *Dativ* را دارد. جمله درست است."
+      en: "*Ein paar* stays as it is, and *Freunden* has the *-n* of the [[dativ]]. The sentence is correct."
+      fa: "*ein paar* عوض نمی‌شود و *Freunden* در [[dativ]] یک *-n* گرفته است. جمله درست است."
       de: "*Ein paar* bleibt gleich, und *Freunden* hat das *-n* vom Dativ. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Einige Kinder spielt im Garten.
     answer: false
     explanation:
-      en: "*Einige Kinder* is plural, so the verb is plural: *Einige Kinder spielen im Garten.*"
-      fa: "*einige Kinder* جمع است، پس فعل هم جمع می‌آید: *Einige Kinder spielen im Garten.*"
+      en: "*Einige Kinder* is [[plural]], like *sie* (they), so the verb is plural: *Einige Kinder spielen im Garten.*"
+      fa: "*einige Kinder* (چند بچه) مثل *sie* (آن‌ها) است، پس فعل جمع است: *Einige Kinder spielen im Garten.*"
       de: "*Einige Kinder* ist Plural. Darum: *Einige Kinder spielen im Garten.*"
   - id: true-3
     type: true-false
     prompt: Seit einigen Wochen lerne ich jeden Tag Deutsch.
     answer: true
     explanation:
-      en: "*Seit* takes the *Dativ*: *seit einigen Wochen*. The sentence is correct."
-      fa: "*seit* با حالت *Dativ* می‌آید: *seit einigen Wochen*. جمله درست است."
+      en: "*Seit* takes the [[dativ]]: *seit einigen Wochen*. The sentence is correct."
+      fa: "بعد از *seit* اسم در [[dativ]] است: *seit einigen Wochen*. جمله درست است."
       de: "Nach *seit* steht der Dativ: *seit einigen Wochen*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich habe ___ (einige) Nachbarn zum Essen eingeladen.
     answers: [einige]
     explanation:
-      en: "*Einladen* takes the *Akkusativ*; in the plural it stays *einige*."
-      fa: "*einladen* با حالت *Akkusativ* می‌آید و در جمع همان *einige* می‌ماند."
+      en: "*Einladen* takes the [[akkusativ]], and there *einige* stays *einige*."
+      fa: "*einladen* (دعوت کردن) با [[akkusativ]] می‌آید و *einige* در [[akkusativ]] عوض نمی‌شود."
       de: "*Einladen* hat den Akkusativ. Im Plural bleibt es *einige*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Wir haben mit ___ (manche) Gästen lange gesprochen.
     answers: [manchen]
     explanation:
-      en: "*Mit* takes the *Dativ*: *manchen Gästen*."
-      fa: "*mit* با حالت *Dativ* می‌آید: *manchen Gästen*."
+      en: "*Mit* takes the [[dativ]]: *manchen Gästen*."
+      fa: "بعد از *mit* اسم در [[dativ]] است: *manchen Gästen*."
       de: "Nach *mit* steht der Dativ: *manchen Gästen*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Das Paket kommt in ___ (wenige) Tagen.
     answers: [wenigen]
     explanation:
-      en: "*In* for a time takes the *Dativ*: *in wenigen Tagen*."
-      fa: "*in* برای زمان با حالت *Dativ* می‌آید: *in wenigen Tagen*."
+      en: "*In* for a time takes the [[dativ]]: *in wenigen Tagen*."
+      fa: "وقتی *in* دربارهٔ زمان است، اسم بعد از آن در [[dativ]] است: *in wenigen Tagen*."
       de: "*In* für eine Zeit hat den Dativ: *in wenigen Tagen*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Nach ___ (ein paar) Minuten kam endlich der Bus.
     answers: [ein paar]
     explanation:
-      en: "*Ein paar* never changes, also in the *Dativ*: *nach ein paar Minuten*."
-      fa: "*ein paar* هیچ‌وقت تغییر نمی‌کند، در حالت *Dativ* هم: *nach ein paar Minuten*."
+      en: "*Ein paar* never changes, also in the [[dativ]]: *nach ein paar Minuten*."
+      fa: "*ein paar* هیچ‌وقت عوض نمی‌شود، در [[dativ]] هم نه: *nach ein paar Minuten*."
       de: "*Ein paar* ändert sich nie, auch nicht im Dativ: *nach ein paar Minuten*."
   - id: typed-1
     type: typed-answer
     prompt: "Dativ: einige Kinder"
     answers: [einigen Kindern]
     explanation:
-      en: "In the *Dativ* plural both change: *einigen* and the noun with *-n*: *Kindern*."
-      fa: "در حالت *Dativ* جمع هر دو تغییر می‌کنند: *einigen* و اسم با *-n*: *Kindern*."
+      en: "In the [[dativ]] both change: *einige* becomes *einigen*, and the noun adds *-n*: *einigen Kindern*."
+      fa: "در [[dativ]] هر دو عوض می‌شوند: *einige* می‌شود *einigen* و اسم یک *-n* می‌گیرد: *einigen Kindern*."
       de: "Im Dativ Plural ändern sich beide: *einigen* und das Nomen mit *-n*: *Kindern*."
   - id: error-1
     type: find-error
     prompt: Seit einige Tagen regnet es ohne Pause.
     answer: einige
     explanation:
-      en: "*Seit* takes the *Dativ*: *seit einigen Tagen*."
-      fa: "*seit* با حالت *Dativ* می‌آید: *seit einigen Tagen*."
+      en: "*Seit* takes the [[dativ]]: *seit einigen Tagen*."
+      fa: "بعد از *seit* اسم در [[dativ]] است: *seit einigen Tagen*."
       de: "Nach *seit* steht der Dativ: *seit einigen Tagen*."
   - id: error-2
     type: find-error
@@ -306,8 +296,8 @@ questions:
     prompt: Manche Leute trinkt abends keinen Kaffee.
     answer: trinkt
     explanation:
-      en: "*Manche Leute* is plural, so the verb is plural: *trinken*."
-      fa: "*manche Leute* جمع است، پس فعل هم جمع می‌آید: *trinken*."
+      en: "*Manche Leute* is [[plural]], like *sie* (they), so the verb is *trinken*."
+      fa: "*manche Leute* مثل *sie* (آن‌ها) است، پس فعل *trinken* است."
       de: "*Manche Leute* ist Plural. Darum steht das Verb im Plural: *trinken*."
   - id: order-1
     type: word-order
@@ -315,8 +305,8 @@ questions:
       - [ich, habe, nur wenige Fehler, gemacht]
       - [nur wenige Fehler, habe, ich, gemacht]
     explanation:
-      en: "The verb *habe* comes second and *gemacht* last. *Nur wenige Fehler* can stand first or after *ich habe*."
-      fa: "فعل *habe* در جایگاه دوم و *gemacht* در پایان جمله می‌آید. *nur wenige Fehler* می‌تواند در آغاز یا پس از *ich habe* باشد."
+      en: "The verb *habe* is in [[position-2]] and *gemacht* comes last. *Nur wenige Fehler* can stand first or after *ich habe*."
+      fa: "فعل *habe* در [[position-2]] است و *gemacht* آخر جمله. *nur wenige Fehler* می‌تواند اول جمله بیاید یا بعد از *ich habe*."
       de: "*Habe* steht an Position 2, *gemacht* am Ende. *Nur wenige Fehler* kann am Anfang oder nach *ich habe* stehen."
   - id: match-1
     type: matching
