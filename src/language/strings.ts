@@ -16,6 +16,14 @@ export const en = {
   /** The page's description, for search engines and link previews. */
   appDescription:
     'Everything from zero to the Goethe B1 exam as a tree of small topics, each with an explanation and a test.',
+  // The bar at the top of a browser tab that recommends installing the app, with the steps for the
+  // browser it is open in. "Not now" is notNow below.
+  installBar: 'Install Deutsch Tree',
+  installWhy:
+    'Installing Deutsch Tree is recommended: it opens like an app, works offline and keeps your progress safe.',
+  installStepsIos: 'Tap Share, then Add to Home Screen.',
+  installStepsMac: 'In the menu bar, choose File → Add to Dock.',
+  install: 'Install',
   language: 'Language',
   /** A whole number as this language writes it. Use it for every number shown on its own. */
   number: (value: number) => String(value),

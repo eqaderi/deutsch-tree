@@ -669,6 +669,13 @@ iPad; Install in Chrome on Android and on a laptop. It opens full screen on the 
   square. The PNGs are committed; the build does not draw them.
 - `tests/built-site/installable-app.test.ts` checks the built site: the manifest's fields, that
   every icon it names exists at its size, and the page's tags.
+- In a browser tab, a slim bar at the top recommends installing, with the steps for that browser
+  (`src/app/install.ts`, `InstallBar.tsx`): an Install button when Chrome or Edge offers its own
+  install (`beforeinstallprompt`), else Share, Add to Home Screen in Safari on an iPhone or iPad,
+  else File, Add to Dock in Safari on a Mac. Other browsers get no bar, and neither does the
+  installed app (`display-mode: standalone`, or `navigator.standalone` on iOS). "Not now" hides it
+  for 7 days: its date is the device setting `deutsch-tree.install-not-now`, never progress.
+  `tests/browser/install-bar.spec.ts` plays each device by its user agent.
 
 **Manual check.** On the published site: in laptop Chrome, the install icon shows in the address
 bar and DevTools, Application, Manifest lists no errors; installing opens a window with the icon

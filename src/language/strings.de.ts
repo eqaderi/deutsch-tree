@@ -8,6 +8,12 @@ export const de: Strings = {
   appName: 'deutsch-tree',
   appDescription:
     'Deutsch von null bis zur Prüfung Goethe B1: ein Baum aus kleinen Themen, jedes mit einer Erklärung und einem Test.',
+  installBar: 'Deutsch Tree installieren',
+  installWhy:
+    'Am besten installierst du Deutsch Tree. Dann öffnet es sich wie eine App, geht auch ohne Internet und dein Fortschritt ist sicher.',
+  installStepsIos: 'Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“.',
+  installStepsMac: 'Wähle oben in der Menüleiste „Ablage“ → „Zum Dock hinzufügen“.',
+  install: 'Installieren',
   language: 'Sprache',
   number: (value) => String(value),
   loading: 'Die Seite lädt …',

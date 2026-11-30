@@ -3,6 +3,7 @@ import { createHashRouter, Link, Outlet, RouterProvider, ScrollRestoration } fro
 import { LanguageProvider, useLanguage } from '../language/index.tsx'
 import { BackupPage } from './BackupPage.tsx'
 import { CheckpointPage } from './CheckpointPage.tsx'
+import { InstallBar } from './InstallBar.tsx'
 import { LanguageSwitch } from './LanguageSwitch.tsx'
 import { MockExamPage } from './MockExamPage.tsx'
 import { MockExamsPage } from './MockExamsPage.tsx'
@@ -66,6 +67,7 @@ function Frame() {
   const { strings } = useLanguage()
   return (
     <>
+      <InstallBar />
       <header className="wrap topbar">
         <Link to="/" className="logo">
           {strings.appName}

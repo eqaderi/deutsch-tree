@@ -11,6 +11,11 @@ const digits = new Intl.NumberFormat('fa-IR', { useGrouping: false })
 export const fa: Strings = {
   appName: 'deutsch-tree',
   appDescription: `آلمانی از صفر تا امتحان ${german('B1')} گوته، در درختی از موضوع‌های کوچک که هر کدام یک توضیح و یک آزمون دارد.`,
+  installBar: `نصب ${german('Deutsch Tree')}`,
+  installWhy: `بهتر است ${german('Deutsch Tree')} را نصب کنید. آن‌وقت مثل یک برنامه باز می‌شود، بدون اینترنت هم کار می‌کند و پیشرفتتان از دست نمی‌رود.`,
+  installStepsIos: `دکمهٔ اشتراک‌گذاری (${german('Share')}) را بزنید، بعد ${german('Add to Home Screen')} را انتخاب کنید.`,
+  installStepsMac: `در نوار منوی بالای صفحه، ${german('File → Add to Dock')} را انتخاب کنید.`,
+  install: 'نصب',
   language: 'زبان',
   number: (value) => digits.format(value),
   loading: 'در حال بارگذاری…',
