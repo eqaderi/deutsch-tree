@@ -426,6 +426,9 @@ The rules are in the learning engine, like every rule. The tree
 
 ## Languages
 
+- The site opens in Persian on a first visit; a language the learner picks is
+  remembered on that device. Browser tests start in English unless they say
+  otherwise (`firstLanguage` in `tests/browser/test.ts`).
 - A component reads `const { language, strings } = useLanguage()` from
   `src/language/index.tsx`: `strings.rule` for an interface word,
   `node.title[language]` for content, `strings.number(7)` for a number shown

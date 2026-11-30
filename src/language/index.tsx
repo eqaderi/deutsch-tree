@@ -42,7 +42,7 @@ function isLanguage(value: unknown): value is Language {
   return typeof value === 'string' && Object.hasOwn(allStrings, value)
 }
 
-/** The remembered choice. On a first visit: Persian for a Persian browser, otherwise English. */
+/** The remembered choice. On a first visit: Persian. */
 function languageOnArrival(): Language {
   try {
     const remembered = localStorage.getItem(STORAGE_KEY)
@@ -50,7 +50,7 @@ function languageOnArrival(): Language {
   } catch {
     // Storage can be switched off. The choice then lasts until the page is closed.
   }
-  return navigator.language.toLowerCase().startsWith('fa') ? 'fa' : 'en'
+  return 'fa'
 }
 
 function remember(language: Language): void {
