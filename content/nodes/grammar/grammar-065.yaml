@@ -14,22 +14,27 @@ title:
 
 explanations:
   en:
-    rule: >
-      To say whose something is, German adds *-s* to a name and puts the name
-      before the noun, with no article and no apostrophe: *Annas Buch*
-      (Anna's book), *Karls Freunde*. This is the *Genitiv*. A name that
-      already ends in *-s*, *-x* or *-z* takes only an apostrophe: *Jonas'
-      Fahrrad*, *Max' Auto*. The same works with *Mama* and *Papa*: *Mamas
-      Auto*.
+    rule: |
+      To say whose something is, English says "Anna's book", and German says *Annas Buch*: the same order and the same *-s*, but no apostrophe. This form is the [[genitiv]].
+    points:
+      - |
+        No [[artikel|article]] comes before the name, because the name with *-s* takes its place: *Peters Jacke*, not *die Peters Jacke*.
+      - |
+        Only a name that already ends in *-s*, *-x* or *-z* takes an apostrophe, and then nothing else: *Jonas' Fahrrad*, *Max' Auto*.
+      - |
+        *Mama* and *Papa* work like names: *Mamas Auto* (Mum's car).
   fa:
-    rule: >
-      برای این‌که بگوییم چیزی مال کیست، در آلمانی به نام *-s* می‌افزاییم و
-      نام را پیش از اسم می‌آوریم، بدون حرف تعریف و بدون آپاستروف: *Annas
-      Buch* (کتاب آنا) و *Karls Freunde* (دوستان کارل). این حالت *Genitiv*
-      (حالت ملکی) است. ترتیب برعکس فارسی است: در فارسی اول چیز می‌آید و بعد
-      صاحبش، ولی در آلمانی اول صاحب و بعد چیز. نامی که خودش به *-s*، *-x* یا
-      *-z* ختم می‌شود فقط آپاستروف می‌گیرد: *Jonas' Fahrrad* و *Max' Auto*.
-      با *Mama* و *Papa* هم همین‌طور است: *Mamas Auto*.
+    rule: |
+      برای این‌که بگویید چیزی مال کیست، در زبان آلمانی به نام صاحبش یک *-s* اضافه می‌کنید و این نام را پیش از آن چیز می‌گذارید: *Annas Buch* (کتاب آنا). به این شکل [[genitiv]] می‌گویند.
+    points:
+      - |
+        ترتیب برعکس فارسی است. در فارسی اول چیز می‌آید و بعد صاحبش: «کتاب آنا». در زبان آلمانی اول صاحب می‌آید و بعد چیز: *Annas Buch*.
+      - |
+        پیش از نام هیچ [[artikel]] نمی‌آید، چون نام با *-s* جای آن را می‌گیرد: *Peters Jacke*، نه *die Peters Jacke*.
+      - |
+        آپاستروف فقط وقتی می‌آید که نام خودش به *-s*، *-x* یا *-z* تمام شود، و آن‌وقت دیگر *-s* نمی‌آید: *Jonas' Fahrrad* و *Max' Auto*. بقیهٔ نام‌ها آپاستروف نمی‌گیرند: *Annas*، نه *Anna's* که شکل انگلیسی است.
+      - |
+        *Mama* و *Papa* هم مثل نام *-s* می‌گیرند: *Mamas Auto* (ماشین مامان).
   de:
     rule: >
       Wem gehört etwas? Man stellt den Namen mit *-s* vor das Nomen, ohne
@@ -37,6 +42,36 @@ explanations:
       Genitiv. Endet der Name auf *-s*, *-x* oder *-z*, schreibt man nur einen
       Apostroph: *Jonas' Fahrrad*, *Max' Auto*. Das geht auch mit *Mama* und
       *Papa*: *Mamas Auto*.
+
+# The name with -s stands in the slot of the article. German only, so no
+# labels.
+diagrams:
+  - caption:
+      en: >
+        *die Jacke* and *Peters Jacke*. The name with *-s* stands where the
+        article stood, so no *der*, *die* or *das* comes before it.
+      fa: >
+        *die Jacke* و *Peters Jacke*. نام با *-s* جای *Artikel* (حرف تعریف)
+        را می‌گیرد، پس پیش از آن *der*، *die* یا *das* نمی‌آید.
+      de: >
+        *die Jacke* und *Peters Jacke*. Der Name mit *-s* steht an der Stelle
+        vom Artikel. Davor steht kein *der*, *die* oder *das*.
+    svg: |
+      <svg viewBox="0 0 320 150">
+        <!-- die Jacke -->
+        <rect class="surface" x="50" y="8" width="104" height="40"/>
+        <rect class="surface" x="166" y="8" width="104" height="40"/>
+        <text class="label" x="102" y="34" text-anchor="middle">die</text>
+        <text class="label" x="218" y="34" text-anchor="middle">Jacke</text>
+        <!-- the arrow: the name takes the slot of the article -->
+        <line class="line" x1="102" y1="54" x2="102" y2="86"/>
+        <polygon class="line" points="96,84 108,84 102,94"/>
+        <!-- Peters Jacke -->
+        <rect class="shade" x="50" y="100" width="104" height="40"/>
+        <rect class="surface" x="166" y="100" width="104" height="40"/>
+        <text class="label" x="102" y="126" text-anchor="middle">Peters</text>
+        <text class="label" x="218" y="126" text-anchor="middle">Jacke</text>
+      </svg>
 
 table:
   columns:
@@ -80,26 +115,26 @@ mistakes:
   - wrong: Das ist Anna's Buch.
     right: Das ist Annas Buch.
     why:
-      en: "German writes the *-s* straight onto the name, without the apostrophe of English *Anna's*."
-      fa: "در آلمانی *-s* بی‌واسطه به نام می‌چسبد و آپاستروف انگلیسی (*Anna's*) را نمی‌نویسیم."
+      en: "In the [[genitiv]] German writes the *-s* straight onto the name. Unlike English, it adds no apostrophe: *Annas*."
+      fa: "در [[genitiv]]، *-s* مستقیم به نام می‌چسبد. برخلاف انگلیسی، آپاستروف نمی‌آید: *Annas*."
       de: "Im Deutschen schreibt man das *-s* direkt an den Namen, ohne Apostroph: *Annas*."
   - wrong: Wo ist die Peters Jacke?
     right: Wo ist Peters Jacke?
     why:
-      en: "A name with *-s* takes the place of the article, so no *der*, *die* or *das* comes before it."
-      fa: "نام با *-s* جای حرف تعریف را می‌گیرد، پس پیش از آن *der*، *die* یا *das* نمی‌آید."
+      en: "The name with *-s* takes the place of the [[artikel|article]], so no *der*, *die* or *das* comes before it."
+      fa: "نام با *-s* جای [[artikel]] را می‌گیرد، پس پیش از آن *der*، *die* یا *das* نمی‌آید."
       de: "Der Name mit *-s* steht an der Stelle vom Artikel. Davor steht kein *der*, *die* oder *das*."
   - wrong: Das ist Jonass Fahrrad.
     right: Das ist Jonas' Fahrrad.
     why:
       en: "*Jonas* already ends in *-s*, so it takes only an apostrophe: *Jonas'*."
-      fa: "*Jonas* خودش به *-s* ختم می‌شود، پس فقط آپاستروف می‌گیرد: *Jonas'*."
+      fa: "*Jonas* خودش به *-s* تمام می‌شود، پس فقط آپاستروف می‌گیرد: *Jonas'*."
       de: "*Jonas* endet schon auf *-s*. Darum schreibt man nur einen Apostroph: *Jonas'*."
   - wrong: Max's Auto ist neu.
     right: Max' Auto ist neu.
     why:
-      en: "After a name in *-x* there is only an apostrophe, never *'s*."
-      fa: "پس از نامی که به *-x* ختم می‌شود فقط آپاستروف می‌آید، هرگز *'s*."
+      en: "After a name that ends in *-x* there is only an apostrophe, never *'s*: *Max'*."
+      fa: "بعد از نامی که به *-x* تمام می‌شود فقط آپاستروف می‌آید، نه *'s*: *Max'*."
       de: "Nach einem Namen auf *-x* steht nur ein Apostroph, nie *'s*."
 
 questions:
@@ -110,7 +145,7 @@ questions:
     answer: Jonas'
     explanation:
       en: "*Jonas* ends in *-s*, so it takes only an apostrophe: *Jonas' Fahrrad*."
-      fa: "*Jonas* به *-s* ختم می‌شود، پس فقط آپاستروف می‌گیرد: *Jonas' Fahrrad*."
+      fa: "*Jonas* به *-s* تمام می‌شود، پس فقط آپاستروف می‌گیرد: *Jonas' Fahrrad*."
       de: "*Jonas* endet auf *-s*. Darum nur ein Apostroph: *Jonas' Fahrrad*."
   - id: gap-2
     type: gap-fill
@@ -118,8 +153,8 @@ questions:
     options: [Karls, Karl, Der Karls]
     answer: Karls
     explanation:
-      en: "The name takes *-s* and stands before the noun, with no article: *Karls Freunde*."
-      fa: "نام *-s* می‌گیرد و بدون حرف تعریف پیش از اسم می‌آید: *Karls Freunde*."
+      en: "The name takes *-s* and stands before the noun, with no [[artikel|article]]: *Karls Freunde*."
+      fa: "نام *-s* می‌گیرد و بدون [[artikel]] پیش از اسم می‌آید: *Karls Freunde*."
       de: "Der Name bekommt *-s* und steht ohne Artikel vor dem Nomen: *Karls Freunde*."
   - id: gap-3
     type: gap-fill
@@ -127,8 +162,8 @@ questions:
     options: [Peters, das Peters, Peter]
     answer: Peters
     explanation:
-      en: "*Peters Auto*: the name with *-s*, and no article before it."
-      fa: "*Peters Auto*: نام با *-s* و بدون حرف تعریف پیش از آن."
+      en: "*Peters Auto*: the name with *-s*, and no [[artikel|article]] before it."
+      fa: "*Peters Auto*: نام با *-s* می‌آید و پیش از آن [[artikel]] نیست."
       de: "*Peters Auto*: der Name mit *-s*, ohne Artikel davor."
   - id: choice-1
     type: multiple-choice
@@ -137,7 +172,7 @@ questions:
     answer: Max'
     explanation:
       en: "*Max* ends in *-x*, so it takes only an apostrophe: *Max' Bruder*."
-      fa: "*Max* به *-x* ختم می‌شود، پس فقط آپاستروف می‌گیرد: *Max' Bruder*."
+      fa: "*Max* به *-x* تمام می‌شود، پس فقط آپاستروف می‌گیرد: *Max' Bruder*."
       de: "*Max* endet auf *-x*. Darum nur ein Apostroph: *Max' Bruder*."
   - id: choice-2
     type: multiple-choice
@@ -145,8 +180,8 @@ questions:
     options: [Tims Schwester, Tims Mutter, Tims Tochter]
     answer: Tims Schwester
     explanation:
-      en: "*Annas Bruder* is Anna's brother, so Tim is her brother and Anna is his sister: *Tims Schwester*."
-      fa: "*Annas Bruder* یعنی برادر آنا. پس تیم برادر آناست و آنا خواهر تیم: *Tims Schwester*."
+      en: "*Annas Bruder* means Anna's brother, and that is Tim. So Anna is Tim's sister: *Tims Schwester*."
+      fa: "*Annas Bruder* یعنی برادر آنا، و او تیم است. پس آنا خواهر تیم است: *Tims Schwester*."
       de: "*Annas Bruder* ist Tim. Also ist Anna *Tims Schwester*."
   - id: choice-3
     type: multiple-choice
@@ -154,24 +189,24 @@ questions:
     options: [Lenas Handy, Lena Handy, das Lenas Handy]
     answer: Lenas Handy
     explanation:
-      en: "The owner's name takes *-s* and needs no article: *Lenas Handy*."
-      fa: "نام صاحب چیز *-s* می‌گیرد و حرف تعریف نمی‌خواهد: *Lenas Handy*."
+      en: "The owner's name takes *-s* and needs no [[artikel|article]]: *Lenas Handy*."
+      fa: "نام صاحب چیز *-s* می‌گیرد و [[artikel]] نمی‌خواهد: *Lenas Handy*."
       de: "Der Name bekommt *-s* und hat keinen Artikel: *Lenas Handy*."
   - id: true-1
     type: true-false
     prompt: Das ist Toms Jacke.
     answer: true
     explanation:
-      en: "*Toms Jacke*: the name with *-s*, no apostrophe, no article. The sentence is correct."
-      fa: "*Toms Jacke*: نام با *-s*، بدون آپاستروف و بدون حرف تعریف. جمله درست است."
+      en: "*Toms Jacke*: the name with *-s*, no apostrophe and no [[artikel|article]]. The sentence is correct."
+      fa: "*Toms Jacke*: نام با *-s* آمده، بدون آپاستروف و بدون [[artikel]]. جمله درست است."
       de: "*Toms Jacke*: der Name mit *-s*, ohne Apostroph und ohne Artikel. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Das ist die Lisas Tasche.
     answer: false
     explanation:
-      en: "No article comes before a name with *-s*: *Das ist Lisas Tasche.*"
-      fa: "پیش از نام با *-s* حرف تعریف نمی‌آید: *Das ist Lisas Tasche.*"
+      en: "No [[artikel|article]] comes before a name with *-s*: *Das ist Lisas Tasche.*"
+      fa: "پیش از نام با *-s*، [[artikel]] نمی‌آید: *Das ist Lisas Tasche.*"
       de: "Vor dem Namen mit *-s* steht kein Artikel: *Das ist Lisas Tasche.*"
   - id: true-3
     type: true-false
@@ -179,15 +214,15 @@ questions:
     answer: true
     explanation:
       en: "*Hans* ends in *-s*, so it takes only an apostrophe: *Hans' Brille*. The sentence is correct."
-      fa: "*Hans* به *-s* ختم می‌شود، پس فقط آپاستروف می‌گیرد: *Hans' Brille*. جمله درست است."
+      fa: "*Hans* به *-s* تمام می‌شود، پس فقط آپاستروف می‌گیرد: *Hans' Brille*. جمله درست است."
       de: "*Hans* endet auf *-s*. Darum nur ein Apostroph: *Hans' Brille*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Max's Schwester wohnt in Wien.
     answer: false
     explanation:
-      en: "After a name in *-x* there is only an apostrophe: *Max' Schwester*."
-      fa: "پس از نامی که به *-x* ختم می‌شود فقط آپاستروف می‌آید: *Max' Schwester*."
+      en: "After a name that ends in *-x* there is only an apostrophe: *Max' Schwester*."
+      fa: "بعد از نامی که به *-x* تمام می‌شود فقط آپاستروف می‌آید: *Max' Schwester*."
       de: "Nach einem Namen auf *-x* steht nur ein Apostroph: *Max' Schwester*."
   - id: true-5
     type: true-false
@@ -195,7 +230,7 @@ questions:
     answer: true
     explanation:
       en: "*Mama* works like a name: *Mamas Kuchen*. The sentence is correct."
-      fa: "*Mama* مانند نام به کار می‌رود: *Mamas Kuchen*. جمله درست است."
+      fa: "*Mama* مثل نام *-s* می‌گیرد: *Mamas Kuchen*. جمله درست است."
       de: "*Mama* ist wie ein Name: *Mamas Kuchen*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
@@ -203,7 +238,7 @@ questions:
     answers: [Annas]
     explanation:
       en: "Add *-s* to the name, without an apostrophe: *Annas Zimmer*."
-      fa: "به نام *-s* بیفزایید، بدون آپاستروف: *Annas Zimmer*."
+      fa: "به نام یک *-s* اضافه کنید، بدون آپاستروف: *Annas Zimmer*."
       de: "Der Name bekommt *-s*, ohne Apostroph: *Annas Zimmer*."
   - id: typed-gap-2
     type: typed-gap-fill
@@ -211,7 +246,7 @@ questions:
     answers: [Karls]
     explanation:
       en: "Add *-s* to the name: *Karls Schwester*."
-      fa: "به نام *-s* بیفزایید: *Karls Schwester*."
+      fa: "به نام یک *-s* اضافه کنید: *Karls Schwester*."
       de: "Der Name bekommt *-s*: *Karls Schwester*."
   - id: typed-gap-3
     type: typed-gap-fill
@@ -219,7 +254,7 @@ questions:
     answers: [Jonas', Jonas’]
     explanation:
       en: "*Jonas* already ends in *-s*: only an apostrophe, *Jonas'*."
-      fa: "*Jonas* خودش به *-s* ختم می‌شود: فقط آپاستروف، *Jonas'*."
+      fa: "*Jonas* خودش به *-s* تمام می‌شود، پس فقط آپاستروف می‌گیرد: *Jonas'*."
       de: "*Jonas* endet schon auf *-s*: nur ein Apostroph, *Jonas'*."
   - id: typed-gap-4
     type: typed-gap-fill
@@ -227,15 +262,15 @@ questions:
     answers: [Mamas]
     explanation:
       en: "*Mama* takes *-s* like a name: *Mamas Tasche*."
-      fa: "*Mama* مانند نام *-s* می‌گیرد: *Mamas Tasche*."
+      fa: "*Mama* مثل نام *-s* می‌گیرد: *Mamas Tasche*."
       de: "*Mama* bekommt *-s* wie ein Name: *Mamas Tasche*."
   - id: error-1
     type: find-error
     prompt: Wo ist die Peters Jacke?
     answer: die
     explanation:
-      en: "No article before a name with *-s*: *Wo ist Peters Jacke?*"
-      fa: "پیش از نام با *-s* حرف تعریف نمی‌آید: *Wo ist Peters Jacke?*"
+      en: "No [[artikel|article]] comes before a name with *-s*: *Wo ist Peters Jacke?*"
+      fa: "پیش از نام با *-s*، [[artikel]] نمی‌آید: *Wo ist Peters Jacke?*"
       de: "Vor dem Namen mit *-s* steht kein Artikel: *Wo ist Peters Jacke?*"
   - id: error-2
     type: find-error
@@ -243,7 +278,7 @@ questions:
     answer: Jonass
     explanation:
       en: "*Jonas* ends in *-s*, so only an apostrophe: *Jonas' Fahrrad*."
-      fa: "*Jonas* به *-s* ختم می‌شود، پس فقط آپاستروف می‌گیرد: *Jonas' Fahrrad*."
+      fa: "*Jonas* به *-s* تمام می‌شود، پس فقط آپاستروف می‌گیرد: *Jonas' Fahrrad*."
       de: "*Jonas* endet auf *-s*. Darum nur ein Apostroph: *Jonas' Fahrrad*."
   - id: order-1
     type: word-order
@@ -252,7 +287,7 @@ questions:
     end: "?"
     explanation:
       en: "In a yes/no question the verb comes first. *Lenas Handy* stays together."
-      fa: "در پرسشی که پاسخش «بله» یا «نه» است، فعل در آغاز می‌آید. *Lenas Handy* از هم جدا نمی‌شود."
+      fa: "در سؤالی که جوابش «بله» یا «نه» است، فعل اول جمله می‌آید. *Lenas Handy* از هم جدا نمی‌شود."
       de: "In einer Ja/Nein-Frage steht das Verb am Anfang. *Lenas Handy* bleibt zusammen."
   - id: order-2
     type: word-order
@@ -260,8 +295,8 @@ questions:
       - [Karls Freunde, kommen, heute]
       - [heute, kommen, Karls Freunde]
     explanation:
-      en: "The verb comes second. *Karls Freunde* is the subject and can stand before or after it."
-      fa: "فعل در جایگاه دوم می‌آید. *Karls Freunde* فاعل جمله است و می‌تواند پیش یا پس از فعل بیاید."
+      en: "The verb is in [[position-2]]. *Karls Freunde* is the [[subjekt]] and can stand before or after it."
+      fa: "فعل در [[position-2]] است. *Karls Freunde* [[subjekt]] جمله است و می‌تواند پیش یا بعد از فعل بیاید."
       de: "Das Verb steht an Position 2. *Karls Freunde* ist das Subjekt und kann davor oder danach stehen."
 
 review:

@@ -14,26 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      A few verbs take the person in the *Dativ*, not in the *Akkusativ*:
-      *helfen*, *danken*, *antworten*, *gehören*, *gefallen*, *passen* and
-      *schmecken*. Ask *Wem?* (to whom?): *Ich helfe dem Mann.* With
-      *gehören*, *gefallen*, *passen* and *schmecken* the thing is the subject
-      and the person is in the *Dativ*: *Die Jacke gehört dem Lehrer.* So the
-      verb agrees with the thing: *Die Schuhe gefallen dem Kind.* The person
-      is often a pronoun, as in *Das gefällt mir* and *Kann ich Ihnen
-      helfen?*; the pronouns are a later topic.
+    rule: |
+      A few verbs take the person in the [[dativ]], not in the [[akkusativ]]: *Ich helfe dem Mann.* Learn them as a group: *helfen*, *danken*, *antworten*, *gehören*, *gefallen*, *passen* and *schmecken*.
+    points:
+      - |
+        To find the person, ask *Wem?* (to whom?): *Wem gehört die Jacke?*
+      - |
+        With *gehören*, *gefallen*, *passen* and *schmecken*, the thing is the [[subjekt]] and the person is in the [[dativ]]: *Die Jacke gehört dem Lehrer.* English "belong to" works the same way.
+      - |
+        So the verb agrees with the thing, not with the person: *Die Schuhe gefallen dem Kind.* In English the child likes the shoes; in German the shoes "please" the child.
+      - |
+        The person is often a short word such as *mir* (to me) or *Ihnen* (to you): *Das gefällt mir.*
   fa:
-    rule: >
-      چند فعل شخص را نه در حالت *Akkusativ*، بلکه در حالت *Dativ* (حالت
-      مفعول باواسطه) می‌گیرند: *helfen*، *danken*، *antworten*، *gehören*،
-      *gefallen*، *passen* و *schmecken*. پرسش این حالت *Wem?* (به چه کسی؟)
-      است: *Ich helfe dem Mann.* با *gehören*، *gefallen*، *passen* و
-      *schmecken* آن چیز فاعل جمله است و شخص در حالت *Dativ* می‌آید: *Die
-      Jacke gehört dem Lehrer.* از این رو فعل با آن چیز مطابقت می‌کند: *Die
-      Schuhe gefallen dem Kind.* در فارسی می‌گوییم «بچه این کفش‌ها را دوست
-      دارد»، ولی در آلمانی کفش‌ها فاعل‌اند. شخص اغلب ضمیر است، مانند *Das
-      gefällt mir* و *Kann ich Ihnen helfen?*؛ ضمیر‌ها موضوع درسی دیگرند.
+    rule: |
+      در فارسی می‌گوییم «به مرد کمک می‌کنم». در زبان آلمانی هم کسی که به او کمک می‌کنید در [[dativ]] می‌آید، نه در [[akkusativ]]: *Ich helfe dem Mann.* چند فعل دیگر هم همین‌طورند: *danken*، *antworten*، *gehören*، *gefallen*، *passen* و *schmecken*.
+    points:
+      - |
+        برای پیدا کردن این آدم بپرسید *Wem?* (به چه کسی؟): *Wem gehört die Jacke?* (این کاپشن مال کیست؟)
+      - |
+        با *gehören*، *gefallen*، *passen* و *schmecken*، آن چیز [[subjekt]] جمله است و آدم در [[dativ]] می‌آید: *Die Jacke gehört dem Lehrer.* (کاپشن مال معلم است).
+      - |
+        برای همین شکل فعل با آن چیز جور می‌شود، نه با آدم: *Die Schuhe gefallen dem Kind.* در فارسی می‌گوییم «بچه کفش‌ها را دوست دارد» و بچه فاعل است، ولی در زبان آلمانی کفش‌ها فاعل‌اند.
+      - |
+        آدم اغلب یک کلمهٔ کوتاه است، مثل *mir* (به من) یا *Ihnen* (به شما): *Das gefällt mir.* (از این خوشم می‌آید).
   de:
     rule: >
       Einige Verben haben die Person im Dativ, nicht im Akkusativ: *helfen*,
@@ -43,6 +46,21 @@ explanations:
       Dativ: *Die Jacke gehört dem Lehrer.* Das Verb passt zur Sache: *Die
       Schuhe gefallen dem Kind.* Oft ist die Person ein Pronomen: *Das gefällt
       mir.*
+patterns:
+  - slots:
+      - de: Ich
+        role: subject
+      - de: helfe
+        role: verb
+      - de: dem Mann
+        role: object
+  - slots:
+      - de: Die Jacke
+        role: subject
+      - de: gehört
+        role: verb
+      - de: dem Lehrer
+        role: object
 
 table:
   columns:
@@ -92,32 +110,32 @@ mistakes:
   - wrong: Ich helfe den Mann.
     right: Ich helfe dem Mann.
     why:
-      en: "*Helfen* takes the *Dativ*, not the *Akkusativ*: *dem Mann*."
-      fa: "*helfen* با حالت *Dativ* می‌آید، نه با حالت *Akkusativ*: *dem Mann*."
+      en: "*Helfen* takes the person in the [[dativ]], not the [[akkusativ]]: *dem Mann*."
+      fa: "*helfen* آدم را در [[dativ]] لازم دارد، نه در [[akkusativ]]: *dem Mann*."
       de: "*Helfen* hat den Dativ, nicht den Akkusativ: *dem Mann*."
   - wrong: Das Fahrrad gehört die Frau.
     right: Das Fahrrad gehört der Frau.
     why:
-      en: "With *gehören* the owner is in the *Dativ*: *die Frau* becomes *der Frau*."
-      fa: "با *gehören* صاحب چیز در حالت *Dativ* می‌آید: *die Frau* به *der Frau* تبدیل می‌شود."
+      en: "With *gehören* the owner is in the [[dativ]]: *die Frau* becomes *der Frau*."
+      fa: "با *gehören*، صاحب چیز در [[dativ]] می‌آید: *die Frau* می‌شود *der Frau*."
       de: "Bei *gehören* steht die Person im Dativ: *die Frau* wird zu *der Frau*."
   - wrong: Der Mann gefällt den Film.
     right: Der Film gefällt dem Mann.
     why:
-      en: "With *gefallen* the thing you like is the subject. The person who likes it is in the *Dativ*: *dem Mann*."
-      fa: "با *gefallen* چیزی که دوستش داریم فاعل جمله است و کسی که آن را دوست دارد در حالت *Dativ* می‌آید: *dem Mann*."
+      en: "With *gefallen* the thing you like is the [[subjekt]]: *der Film*. The person who likes it is in the [[dativ]]: *dem Mann*."
+      fa: "با *gefallen*، چیزی که آدم دوستش دارد [[subjekt]] جمله است: *der Film*. کسی که آن را دوست دارد در [[dativ]] می‌آید: *dem Mann*."
       de: "Bei *gefallen* ist die Sache das Subjekt. Die Person steht im Dativ: *dem Mann*."
   - wrong: Die Schuhe gefällt dem Kind.
     right: Die Schuhe gefallen dem Kind.
     why:
-      en: "*Die Schuhe* is the subject and a plural, so the verb is plural: *gefallen*."
-      fa: "*die Schuhe* فاعل جمله و جمع است، پس فعل هم جمع می‌آید: *gefallen*."
+      en: "*Die Schuhe* is the [[subjekt]] and a [[plural]], so the verb is plural too: *gefallen*."
+      fa: "*die Schuhe* [[subjekt]] جمله است و [[plural]]، پس فعل هم جمع است: *gefallen*."
       de: "*Die Schuhe* ist das Subjekt und Plural. Darum steht das Verb im Plural: *gefallen*."
   - wrong: Ich danke die Lehrerin.
     right: Ich danke der Lehrerin.
     why:
-      en: "*Danken* takes the *Dativ*: *die Lehrerin* becomes *der Lehrerin*."
-      fa: "*danken* با حالت *Dativ* می‌آید: *die Lehrerin* به *der Lehrerin* تبدیل می‌شود."
+      en: "*Danken* takes the person in the [[dativ]]: *die Lehrerin* becomes *der Lehrerin*."
+      fa: "*danken* آدم را در [[dativ]] لازم دارد: *die Lehrerin* می‌شود *der Lehrerin*."
       de: "*Danken* hat den Dativ: *die Lehrerin* wird zu *der Lehrerin*."
 
 questions:
@@ -127,8 +145,8 @@ questions:
     options: [dem, den, der]
     answer: dem
     explanation:
-      en: "*Helfen* takes the *Dativ*. *Mann* is masculine: *dem Mann*."
-      fa: "*helfen* با حالت *Dativ* می‌آید. *Mann* اسم مذکر است: *dem Mann*."
+      en: "*Helfen* takes the [[dativ]]. *Mann* goes with *der*: *dem Mann*."
+      fa: "*helfen* با [[dativ]] می‌آید. *Mann* با *der* می‌آید: *dem Mann*."
       de: "*Helfen* hat den Dativ. *Mann* ist maskulin: *dem Mann*."
   - id: gap-2
     type: gap-fill
@@ -136,8 +154,8 @@ questions:
     options: [der, die, dem]
     answer: der
     explanation:
-      en: "*Gehören* takes the owner in the *Dativ*. *Frau* is feminine: *der Frau*."
-      fa: "با *gehören* صاحب چیز در حالت *Dativ* می‌آید. *Frau* اسم مؤنث است: *der Frau*."
+      en: "With *gehören* the owner is in the [[dativ]]. *Frau* goes with *die*: *der Frau*."
+      fa: "با *gehören*، صاحب چیز در [[dativ]] می‌آید. *Frau* با *die* می‌آید: *der Frau*."
       de: "Bei *gehören* steht die Person im Dativ. *Frau* ist feminin: *der Frau*."
   - id: gap-3
     type: gap-fill
@@ -145,8 +163,8 @@ questions:
     options: [der, die, den]
     answer: der
     explanation:
-      en: "*Danken* takes the *Dativ*. *Lehrerin* is feminine: *der Lehrerin*."
-      fa: "*danken* با حالت *Dativ* می‌آید. *Lehrerin* اسم مؤنث است: *der Lehrerin*."
+      en: "*Danken* takes the [[dativ]]. *Lehrerin* goes with *die*: *der Lehrerin*."
+      fa: "*danken* با [[dativ]] می‌آید. *Lehrerin* با *die* می‌آید: *der Lehrerin*."
       de: "*Danken* hat den Dativ. *Lehrerin* ist feminin: *der Lehrerin*."
   - id: gap-4
     type: gap-fill
@@ -154,8 +172,8 @@ questions:
     options: [dem, das, den]
     answer: dem
     explanation:
-      en: "With *passen* the person is in the *Dativ*. *Kind* is neuter: *dem Kind*."
-      fa: "با *passen* شخص در حالت *Dativ* می‌آید. *Kind* اسم خنثی است: *dem Kind*."
+      en: "With *passen* the person is in the [[dativ]]. *Kind* goes with *das*: *dem Kind*."
+      fa: "با *passen*، آدم در [[dativ]] می‌آید. *Kind* با *das* می‌آید: *dem Kind*."
       de: "Bei *passen* steht die Person im Dativ. *Kind* ist neutral: *dem Kind*."
   - id: gap-5
     type: gap-fill
@@ -163,8 +181,8 @@ questions:
     options: [den, die, der]
     answer: den
     explanation:
-      en: "Plural *die* becomes *den* in the *Dativ*: *den Kindern*."
-      fa: "*die* جمع در حالت *Dativ* به *den* تبدیل می‌شود: *den Kindern*."
+      en: "In the [[dativ]], the [[plural]] *die* becomes *den*: *den Kindern*."
+      fa: "در [[dativ]]، *die* برای اسم [[plural]] می‌شود *den*: *den Kindern*."
       de: "Im Dativ Plural wird *die* zu *den*: *den Kindern*."
   - id: choice-1
     type: multiple-choice
@@ -172,8 +190,8 @@ questions:
     options: [Wem, Wen, Wer]
     answer: Wem
     explanation:
-      en: "*Gehören* takes the *Dativ*, so the question word is *Wem?*."
-      fa: "*gehören* با حالت *Dativ* می‌آید، پس واژهٔ پرسشی *Wem?* است."
+      en: "*Gehören* takes the [[dativ]], so the question starts with *Wem?*."
+      fa: "*gehören* با [[dativ]] می‌آید، پس سؤال با *Wem?* شروع می‌شود."
       de: "*Gehören* hat den Dativ. Darum fragt man *Wem?*."
   - id: choice-2
     type: multiple-choice
@@ -181,8 +199,8 @@ questions:
     options: [dem Kind, das Kind, den Kind]
     answer: dem Kind
     explanation:
-      en: "The film is the subject. The person who likes it is in the *Dativ*: *dem Kind*."
-      fa: "فیلم فاعل جمله است و کسی که آن را دوست دارد در حالت *Dativ* می‌آید: *dem Kind*."
+      en: "The film is the [[subjekt]]. The person who likes it is in the [[dativ]]: *dem Kind*."
+      fa: "فیلم [[subjekt]] جمله است. کسی که آن را دوست دارد در [[dativ]] می‌آید: *dem Kind*."
       de: "Der Film ist das Subjekt. Die Person steht im Dativ: *dem Kind*."
   - id: choice-3
     type: multiple-choice
@@ -190,8 +208,8 @@ questions:
     options: [helfen, hilft, helfe]
     answer: helfen
     explanation:
-      en: "*Die Kinder* is the subject and a plural: *helfen*. *Dem Vater* is the *Dativ*."
-      fa: "*die Kinder* فاعل جمله و جمع است: *helfen*. *dem Vater* در حالت *Dativ* است."
+      en: "*Die Kinder* is the [[subjekt]] and a [[plural]], so the verb is *helfen*. The one who gets help, *dem Vater*, is in the [[dativ]]."
+      fa: "*die Kinder* [[subjekt]] جمله است و [[plural]]، پس فعل *helfen* است. کسی که کمک می‌گیرد، یعنی *dem Vater*، در [[dativ]] است."
       de: "*Die Kinder* ist das Subjekt und Plural: *helfen*. *Dem Vater* ist Dativ."
   - id: choice-4
     type: multiple-choice
@@ -199,96 +217,96 @@ questions:
     options: [schmecken, schmeckt, schmecke]
     answer: schmecken
     explanation:
-      en: "The apples are the subject, and a plural, so the verb is plural: *schmecken*."
-      fa: "سیب‌ها فاعل جمله‌اند و جمع، پس فعل هم جمع می‌آید: *schmecken*."
+      en: "The apples are the [[subjekt]] and a [[plural]], so the verb is plural: *schmecken*."
+      fa: "سیب‌ها [[subjekt]] جمله‌اند و [[plural]]، پس فعل هم جمع است: *schmecken*."
       de: "Die Äpfel sind das Subjekt und Plural. Darum: *schmecken*."
   - id: true-1
     type: true-false
     prompt: Ich helfe dem Kind.
     answer: true
     explanation:
-      en: "*Helfen* takes the *Dativ*: *dem Kind*. The sentence is correct."
-      fa: "*helfen* با حالت *Dativ* می‌آید: *dem Kind*. جمله درست است."
+      en: "*Helfen* takes the [[dativ]]: *dem Kind*. The sentence is correct."
+      fa: "*helfen* با [[dativ]] می‌آید: *dem Kind*. جمله درست است."
       de: "*Helfen* hat den Dativ: *dem Kind*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Ich danke die Frau.
     answer: false
     explanation:
-      en: "*Danken* takes the *Dativ*: *Ich danke der Frau.*"
-      fa: "*danken* با حالت *Dativ* می‌آید: *Ich danke der Frau.*"
+      en: "*Danken* takes the [[dativ]]: *Ich danke der Frau.*"
+      fa: "*danken* با [[dativ]] می‌آید: *Ich danke der Frau.*"
       de: "*Danken* hat den Dativ: *Ich danke der Frau.*"
   - id: true-3
     type: true-false
     prompt: Die Tasche gehört dem Lehrer.
     answer: true
     explanation:
-      en: "The bag is the subject, the owner is in the *Dativ*: *dem Lehrer*. The sentence is correct."
-      fa: "کیف فاعل جمله است و صاحبش در حالت *Dativ* می‌آید: *dem Lehrer*. جمله درست است."
+      en: "The bag is the [[subjekt]], and the owner is in the [[dativ]]: *dem Lehrer*. The sentence is correct."
+      fa: "کیف [[subjekt]] جمله است و صاحبش در [[dativ]] می‌آید: *dem Lehrer*. جمله درست است."
       de: "Die Tasche ist das Subjekt, die Person steht im Dativ: *dem Lehrer*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Der Mann gefällt die Stadt.
     answer: false
     explanation:
-      en: "The city is what he likes, so it is the subject, and the man is in the *Dativ*: *Die Stadt gefällt dem Mann.*"
-      fa: "شهر چیزی است که مرد دوستش دارد، پس فاعل جمله است و مرد در حالت *Dativ* می‌آید: *Die Stadt gefällt dem Mann.*"
+      en: "The city is what the man likes, so it is the [[subjekt]]. The man is in the [[dativ]]: *Die Stadt gefällt dem Mann.*"
+      fa: "شهر چیزی است که مرد دوستش دارد، پس [[subjekt]] جمله است. مرد در [[dativ]] می‌آید: *Die Stadt gefällt dem Mann.*"
       de: "Die Stadt ist das Subjekt, der Mann steht im Dativ: *Die Stadt gefällt dem Mann.*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich helfe ___ (die) Nachbarin.
     answers: [der]
     explanation:
-      en: "*Helfen* takes the *Dativ*: *die* becomes *der*."
-      fa: "*helfen* با حالت *Dativ* می‌آید: *die* به *der* تبدیل می‌شود."
+      en: "*Helfen* takes the [[dativ]]: *die* becomes *der*."
+      fa: "*helfen* با [[dativ]] می‌آید: *die* می‌شود *der*."
       de: "*Helfen* hat den Dativ: *die* wird zu *der*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Wem gehört das Handy? – Es gehört ___ (der) Lehrer.
     answers: [dem]
     explanation:
-      en: "The owner is in the *Dativ*: *der* becomes *dem*."
-      fa: "صاحب چیز در حالت *Dativ* می‌آید: *der* به *dem* تبدیل می‌شود."
+      en: "The owner is in the [[dativ]]: *der* becomes *dem*."
+      fa: "صاحب چیز در [[dativ]] می‌آید: *der* می‌شود *dem*."
       de: "Die Person steht im Dativ: *der* wird zu *dem*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Das Eis schmeckt ___ (das) Kind.
     answers: [dem]
     explanation:
-      en: "With *schmecken* the person is in the *Dativ*: *das* becomes *dem*."
-      fa: "با *schmecken* شخص در حالت *Dativ* می‌آید: *das* به *dem* تبدیل می‌شود."
+      en: "With *schmecken* the person is in the [[dativ]]: *das* becomes *dem*."
+      fa: "با *schmecken*، آدم در [[dativ]] می‌آید: *das* می‌شود *dem*."
       de: "Bei *schmecken* steht die Person im Dativ: *das* wird zu *dem*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Wir danken ___ (die) Eltern.
     answers: [den]
     explanation:
-      en: "Plural *die* becomes *den* in the *Dativ*: *den Eltern*."
-      fa: "*die* جمع در حالت *Dativ* به *den* تبدیل می‌شود: *den Eltern*."
+      en: "In the [[dativ]], the [[plural]] *die* becomes *den*: *den Eltern*."
+      fa: "در [[dativ]]، *die* برای اسم [[plural]] می‌شود *den*: *den Eltern*."
       de: "Im Dativ Plural wird *die* zu *den*: *den Eltern*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Die Jacke ___ (gefallen) der Frau.
     answers: [gefällt]
     explanation:
-      en: "*Die Jacke* is the subject (*sie*, singular): *gefällt*, with *ä*."
-      fa: "*die Jacke* فاعل جمله و سوم‌شخص مفرد است: *gefällt*، با *ä*."
+      en: "*Die Jacke* is the [[subjekt]], and it is like *sie* (she): *gefällt*, with *ä*."
+      fa: "*die Jacke* [[subjekt]] جمله است و مثل *sie* (او) است، پس *gefällt*، با *ä*."
       de: "*Die Jacke* ist das Subjekt (*sie*, Singular): *gefällt*, mit *ä*."
   - id: error-1
     type: find-error
     prompt: Ich helfe den Mann.
     answer: den
     explanation:
-      en: "*Helfen* takes the *Dativ*: *dem Mann*."
-      fa: "*helfen* با حالت *Dativ* می‌آید: *dem Mann*."
+      en: "*Helfen* takes the [[dativ]]: *dem Mann*."
+      fa: "*helfen* با [[dativ]] می‌آید: *dem Mann*."
       de: "*Helfen* hat den Dativ: *dem Mann*."
   - id: error-2
     type: find-error
     prompt: Die Schuhe gefällt dem Kind.
     answer: gefällt
     explanation:
-      en: "*Die Schuhe* is a plural subject, so the verb is *gefallen*."
-      fa: "فاعل جمله، *die Schuhe*، جمع است، پس فعل *gefallen* می‌آید."
+      en: "The [[subjekt]] *die Schuhe* is a [[plural]], so the verb is *gefallen*."
+      fa: "[[subjekt]] جمله، یعنی *die Schuhe*، [[plural]] است، پس فعل *gefallen* است."
       de: "*Die Schuhe* ist ein Subjekt im Plural. Darum: *gefallen*."
   - id: order-1
     type: word-order
@@ -296,8 +314,8 @@ questions:
       - [die Jacke, gehört, dem Lehrer]
       - [dem Lehrer, gehört, die Jacke]
     explanation:
-      en: "The verb comes second. *Die Jacke* is the subject and *dem Lehrer* the *Dativ*, in either order."
-      fa: "فعل در جایگاه دوم می‌آید. *die Jacke* فاعل است و *dem Lehrer* در حالت *Dativ*، به هر ترتیبی که بیایند."
+      en: "The verb is in [[position-2]]. *Die Jacke* is the [[subjekt]] and *dem Lehrer* is in the [[dativ]], in either order."
+      fa: "فعل در [[position-2]] است. *die Jacke* [[subjekt]] جمله است و *dem Lehrer* در [[dativ]]، به هر ترتیبی که بیایند."
       de: "Das Verb steht an Position 2. *Die Jacke* ist das Subjekt, *dem Lehrer* ist Dativ, in beiden Sätzen."
   - id: order-2
     type: word-order
@@ -305,8 +323,8 @@ questions:
       - [wem, gehört, das Handy]
     end: "?"
     explanation:
-      en: "The question word *wem* comes first, then the verb, then the subject."
-      fa: "واژهٔ پرسشی *wem* در آغاز می‌آید، بعد فعل و بعد فاعل."
+      en: "The [[fragewort|question word]] *wem* comes first, then the verb, then the [[subjekt]]."
+      fa: "اول [[fragewort]]، یعنی *wem*، می‌آید، بعد فعل و بعد [[subjekt]]."
       de: "Das Fragewort *wem* steht am Anfang, dann das Verb, dann das Subjekt."
   - id: match-1
     type: matching
@@ -315,8 +333,8 @@ questions:
       - [Das Buch gehört ___ Frau., der]
       - [Das Buch gehört ___ Kindern., den]
     explanation:
-      en: "The owner is in the *Dativ*: *dem Mann*, *der Frau*, and plural *den Kindern*."
-      fa: "صاحب چیز در حالت *Dativ* می‌آید: *dem Mann*، *der Frau* و برای جمع *den Kindern*."
+      en: "The owner is in the [[dativ]]: *dem Mann*, *der Frau*, and in the [[plural]] *den Kindern*."
+      fa: "صاحب چیز در [[dativ]] می‌آید: *dem Mann*، *der Frau* و در [[plural]] *den Kindern*."
       de: "Die Person steht im Dativ: *dem Mann*, *der Frau* und im Plural *den Kindern*."
 
 review:
