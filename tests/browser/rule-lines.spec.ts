@@ -1,5 +1,6 @@
 import type { Locator } from '@playwright/test'
 import { readsLeftToRight } from './direction.ts'
+import { openRule } from './rule.ts'
 import { expect, test } from './test.ts'
 
 // In the fixture, grammar-102 "Fixture plurals" ends its points with a point that has lines: in English
@@ -116,8 +117,7 @@ const weightOf = (text: Locator) => text.evaluate((element) => Number(getCompute
 test('in English, a point shows its lines nested under it, each label before its text, with the tree on the left', async ({
   page,
 }) => {
-  await page.goto('./#/node/grammar-102')
-  const rule = page.getByRole('region', { name: 'Rule' })
+  const rule = await openRule(page, 'en')
   const points = pointsOf(rule)
 
   // Points without lines show as they always have: a text, with no list in it.
@@ -167,9 +167,7 @@ test('in English, a point shows its lines nested under it, each label before its
 test('in Persian, the tree stands on the right, each label before its text, and the German keeps reading left to right', async ({
   page,
 }) => {
-  await page.goto('./#/node/grammar-102')
-  await page.getByRole('button', { name: 'فارسی' }).click()
-  const rule = page.getByRole('region', { name: 'قاعده' })
+  const rule = await openRule(page, 'fa')
   const point = pointsOf(rule).nth(2)
   await expect(point.getByText('دو شکل جمع رایج‌تر است:')).toBeVisible()
 
@@ -208,8 +206,7 @@ test('in Persian, the tree stands on the right, each label before its text, and 
 test('a term first named in a line opens its explanation after the whole point, and closes it again', async ({
   page,
 }) => {
-  await page.goto('./#/node/grammar-102')
-  const rule = page.getByRole('region', { name: 'Rule' })
+  const rule = await openRule(page, 'en')
   const point = pointsOf(rule).nth(3)
   const plural = rule.getByRole('button', { name: 'What plural means' })
   const explanation = rule.getByText('The form of a noun for more than one thing.')
@@ -234,9 +231,7 @@ for (const language of ['en', 'fa'] as const) {
   test(`in ${language === 'en' ? 'English' : 'Persian'}, German in a point and in a line is as heavy as in the main point, and heavier than the text around it`, async ({
     page,
   }) => {
-    await page.goto('./#/node/grammar-102')
-    if (language === 'fa') await page.getByRole('button', { name: 'فارسی' }).click()
-    const rule = page.getByRole('region', { name: language === 'en' ? 'Rule' : 'قاعده' })
+    const rule = await openRule(page, language)
     const points = pointsOf(rule)
     const lines = points.last().getByRole('list')
     const german = (where: Locator, text: string) => where.locator('[lang="de"]').filter({ hasText: text }).first()

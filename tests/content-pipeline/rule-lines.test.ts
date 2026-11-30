@@ -1,9 +1,8 @@
 import { expect, test } from 'vitest'
-import type { CompiledNode, GrammarContent } from '../../src/content-model/index.ts'
 import { textOf } from '../../src/content-model/rich-text.ts'
 import { compileContent } from '../../src/content-pipeline/index.ts'
 import { prepareSearch } from '../../src/search/index.ts'
-import { changeNode, EXAM_PART, fixtureContent, fixtureContentWith } from './fixture.ts'
+import { changeNode, EXAM_PART, explanationsOf, fixtureContent, fixtureContentWith } from './fixture.ts'
 
 // In the fixture, grammar-102 "Fixture plurals" ends its English and its Persian points with a point
 // that has lines: two with a label, then one without, which marks the term "plural".
@@ -12,9 +11,6 @@ const POINTS = 'nodes/grammar/grammar-102.yaml'
 /** Where each error is, without its message. */
 const places = (errors: { file?: string; node?: string; where?: string }[]) =>
   errors.map(({ file, node, where }) => ({ file, node, where }))
-
-const explanationsOf = (nodes: CompiledNode[] | undefined, id: string) =>
-  (nodes?.find((node) => node.id === id)?.content as GrammarContent | undefined)?.explanations
 
 test('a point with lines compiles to its text and its lines in order, each with its label, its German and its term marks', async () => {
   const { report, bundle } = await compileContent(fixtureContent)
