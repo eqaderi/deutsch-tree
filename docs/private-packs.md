@@ -1,9 +1,11 @@
 # Private packs
 
 A pack is a folder of practice exams from a book the learner owns. It lives in
-`private/<pack id>/` inside the project and is never published.
+`private/<pack id>/` inside the project and is never published. The learner gets a pack as one
+file, the [book zip](#the-book-zip) `<pack id>.zip`, which holds the same files.
 
 - [Pack format](#pack-format): what the folder contains. Read this to load a pack in the app.
+- [The book zip](#the-book-zip): the pack as one zip file, which the build command writes.
 - [Finding packs in the app](#finding-packs-in-the-app): how the app detects packs, and what the start files provide.
 - [Building a pack](#building-a-pack): the command that makes one from a book's files.
 - [Book profile](#book-profile): what to tell the command about a book that is laid out differently.
@@ -182,8 +184,8 @@ with another profile has other modules, parts and choices.
 
 The ids of the packs in the folder, in name order: every subfolder whose name is a pack id and that
 holds a `pack.json`. A browser cannot list a folder, so this file is how the app finds the packs
-(`packListSchema`). Nobody writes it by hand: the builder rewrites it after every build
-(`writePackList` in `src/pack-builder/pack-list.ts`), the dev server answers it from the folder
+(`packListSchema`). Nobody writes it by hand: the builder rewrites it after every build of a
+pack folder (`writePackList` in `src/pack-builder/pack-list.ts`; not for a zip), the dev server answers it from the folder
 as it is, and a start file's server rewrites it with the same rules when it starts.
 
 ### address.json
@@ -195,6 +197,36 @@ as it is, and a start file's server rewrites it with the same rules when it star
 The address a phone or tablet on the same Wi-Fi opens, or `null` when the computer is on no network
 (`localAddressSchema`). Only a start file's server writes it, when it starts. The page "Your exam
 books" shows the address when the file is there.
+
+### The book zip
+
+The build command writes a pack as one zip file, named after the pack id: `my-book.zip`. It is
+what a learner keeps on a flash disk and adds in the app. It holds the pack format above and
+nothing else, at the zip's top level, in this order:
+
+```
+pack.json                 first, so a reader can check the description before anything else
+answers.json
+exams/01/pages.pdf        then every file pack.json names: each exam's pages,
+exams/01/hoeren-1.mp3     then that exam's recordings in playing order
+...
+exams/02/pages.pdf
+...
+```
+
+- The list of files `pack.json` names is `packFiles` in `src/content-model/pack.ts`. The two JSON
+  files and those files are the whole zip; anything else in a pack folder (`.DS_Store`) is left out.
+- Every entry is stored, not compressed (PDFs and recordings do not shrink). Each entry's local
+  header carries its size and CRC-32 (no data descriptors), so a reader can take the entries one
+  by one as the file streams in, without the central directory at the end.
+- Names are UTF-8 with forward slashes. There are no folder entries, no dates (every entry says
+  1980-01-01) and no ZIP64: a book over 4 GB is refused. The same pack gives the same zip byte for
+  byte; the split exam PDFs carry no creation date either.
+- The `format` number in the two JSON files is the pack format's; the zip adds no version of its own.
+
+The zip writer is `src/pack-builder/zip.ts`; `src/pack-builder/book-zip.ts` puts a pack into it.
+A reader should accept the same entries inside one folder too (`my-book/pack.json`, ...), in
+case a learner zips a pack folder by hand.
 
 ### What the format leaves to the app
 
@@ -221,9 +253,13 @@ const { packDir } = await buildPack({
 ```
 
 That pack has two exams of twelve pages each with the full B1 structure, eight silent MP3
-recordings, and one repair. Its right answers are the lines of `fixtureBook()`. The browser tests
-build it with `tests/browser/fixture-pack.ts` and serve it as the `private` folder of the site
-under `/local/` (`tests/browser/serve-site.ts`).
+recordings, and one repair. Its right answers are the lines of `fixtureBook()`. Pass `zip: true`
+to `buildPack` to get the book zip instead of the folder (`zipFile` in the result).
+
+The browser tests get the same book two ways. `tests/browser/fixture-book-zip.ts` runs the build
+command on it and writes the zip to `FIXTURE_BOOK_ZIP` (`.browser-test/books/fixture-book.zip`),
+for a journey that adds a book. `tests/browser/fixture-pack.ts` builds it as a folder and
+`tests/browser/serve-site.ts` serves that as the `private` folder of the site under `/local/`.
 
 ## Finding packs in the app
 
@@ -265,6 +301,21 @@ Run once per book, on the computer that has the book's files:
 pnpm pack:build --exam <exams.pdf> --key <answer-key.pdf> --audio <folder> --name "My practice book"
 ```
 
+It writes the book as one zip, `private/<pack id>.zip` ([The book zip](#the-book-zip)), and
+nothing else.
+
+A book built before there were zips is a pack folder. The second mode turns it into the same zip
+without the book's files:
+
+```
+pnpm pack:build --folder private/my-book
+```
+
+It reads the folder's `pack.json` and `answers.json`, checks both against the schemas and that
+every file `pack.json` names is in the folder, and writes `private/<pack id>.zip` with the id from
+`pack.json`. When something is wrong it prints every problem, exits with status 1 and writes
+nothing. Only `--out` and `--replace` go with `--folder`.
+
 | Option | Meaning |
 |---|---|
 | `--exam <file>` | The book's exams as one PDF. It must have a text layer (text you can select), unless the profile has a [layout](#every-exam-on-the-same-pages). |
@@ -272,9 +323,10 @@ pnpm pack:build --exam <exams.pdf> --key <answer-key.pdf> --audio <folder> --nam
 | `--audio <folder>` | The folder with the recordings. Subfolders are read too. |
 | `--name <text>` | The pack's name, as the app shows it. |
 | `--profile <file>` | What is special about this book. See [Book profile](#book-profile). |
-| `--id <text>` | The pack's folder name. Default: the name in lower case with hyphens. |
-| `--out <folder>` | Where packs live. Default: `private`. |
-| `--replace` | Replace a pack that already has this folder name. Without it the command refuses. |
+| `--id <text>` | The pack's id, which names the zip. Default: the name in lower case with hyphens. |
+| `--folder <folder>` | A pack folder that is already built, instead of `--exam`, `--key`, `--audio` and `--name`. |
+| `--out <folder>` | Where the zip is written. Default: `private`. |
+| `--replace` | Replace a zip that already has this name. Without it the command refuses. |
 
 The command copies the learner's files and rearranges them. It does not retype, translate,
 recognise or upload anything.
@@ -292,7 +344,7 @@ headings it did find and their pages. These are errors:
 - an exam that the key does not have, or one that only the key has;
 - a recording whose name matches nothing, or points at an exam or part that does not exist;
 - a part of the module with recordings that has no recording;
-- a pack folder that already exists.
+- a zip by that name that already exists.
 
 When it succeeds it prints each exam's pages, items and recordings, and every repair it made in
 the answer key. Check a few exams and every repair against the book.
