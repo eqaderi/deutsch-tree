@@ -45,7 +45,9 @@ export function plainText(parts: RichTextParts): string {
  * sentences and half sentences (`isGermanSentence`) are then marked
  * `de-sentence`, which a Persian page sets off from the Persian around them
  * as one piece. The marks right after such a sentence («.», «،») are kept
- * with it, so that a Persian row never starts with them.
+ * with it, so that a Persian row never starts with them. Its other German
+ * parts, a word or a short phrase (*sie wohnt*), are marked `de-phrase`,
+ * which a Persian page keeps on one row.
  */
 export function RichText({
   parts,
@@ -79,7 +81,7 @@ export function RichText({
       },
       german: (de) => {
         const german = (
-          <German key={index} className={sentenceAt(index) ? 'de-sentence' : undefined}>
+          <German key={index} className={sentenceAt(index) ? 'de-sentence' : prose ? 'de-phrase' : undefined}>
             {wholeWords(de)}
           </German>
         )

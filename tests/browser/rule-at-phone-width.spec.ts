@@ -198,3 +198,18 @@ test('in Persian, a German sentence in the rule stays in one piece on a phone, a
   expect(found).toEqual([])
   expect((await germanSentencesOf(rule)).map(({ text }) => text)).toContain(long)
 })
+
+/** Each German part of `rule` (a word, a phrase or a sentence) that is drawn in more than one piece. */
+const germanPartsInPieces = (rule: Locator) =>
+  rule.evaluate((element) =>
+    [...element.querySelectorAll('.de')]
+      .filter((german) => german.getClientRects().length > 1)
+      .map((german) => german.textContent ?? ''),
+  )
+
+test('in Persian, a German phrase in the rule stays in one piece on a phone', async ({ page }) => {
+  const rule = await openRule(page, 'fa')
+
+  expect(await atEveryPhoneWidth(page, () => germanPartsInPieces(rule))).toEqual([])
+  expect(await rule.locator('.de').allTextContents()).toContain('die Lampen')
+})

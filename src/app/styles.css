@@ -180,6 +180,14 @@ body {
   white-space: normal;
 }
 
+/*
+ * In a Persian explanation, German shorter than a sentence (a word or a phrase such as *sie wohnt*)
+ * stays whole on one row: it is never split between the end of one row and the start of the next.
+ */
+:lang(fa) .de-phrase {
+  white-space: nowrap;
+}
+
 /* The marks right after a German sentence («.», «،») stay on its row: a row never starts with them. */
 :lang(fa) .de-sentence-and-marks {
   white-space: nowrap;
