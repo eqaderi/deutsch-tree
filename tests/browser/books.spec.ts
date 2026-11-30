@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import type { Page } from '@playwright/test'
+import { unzipSync, zipSync } from 'fflate'
 import { KEY, markSheet } from './exam-book.ts'
 import { FIXTURE_BOOK_ZIP } from './fixture-book-zip.ts'
 import { expect, test } from './test.ts'
@@ -11,8 +12,15 @@ import { expect, test } from './test.ts'
  * holds no book.
  */
 
+/** A file the test makes, as the file picker hands it to the page. */
+interface ChosenFile {
+  name: string
+  mimeType: string
+  buffer: Buffer
+}
+
 /** Presses "Add a book" and chooses the zip in the file picker, as a learner does. */
-async function addBook(page: Page, zip: string = FIXTURE_BOOK_ZIP) {
+async function addBook(page: Page, zip: string | ChosenFile = FIXTURE_BOOK_ZIP) {
   const chooser = page.waitForEvent('filechooser')
   await page.getByRole('button', { name: 'Add a book' }).click()
   await (await chooser).setFiles(zip)
@@ -28,15 +36,33 @@ async function openModule(page: Page, module: 'Lesen' | 'Hören') {
     .click()
 }
 
+/** The fixture book's zip with its files changed: `undefined` leaves a file out. */
+async function fixtureZipWith(changes: Record<string, Uint8Array<ArrayBuffer> | undefined>): Promise<ChosenFile> {
+  const entries = { ...unzipSync(new Uint8Array(await readFile(FIXTURE_BOOK_ZIP))) }
+  for (const [name, bytes] of Object.entries(changes)) {
+    if (bytes === undefined) delete entries[name]
+    else entries[name] = bytes
+  }
+  return { name: 'fixture-book.zip', mimeType: 'application/zip', buffer: Buffer.from(zipSync(entries, { level: 0 })) }
+}
+
+/** The names of the books on the page, as their headings say. */
+const listedBooks = (page: Page) => page.getByRole('main').getByRole('heading', { level: 2 })
+
 const HOW_TO = [
   'A book comes as one zip file, for example on your flash disk.',
   /Press “Add a book” and choose that zip\. The book is copied into this browser on this laptop; nothing is uploaded\. The zip can stay where it is, so you can add it again on another laptop\./,
 ]
 
+const NO_BOOK =
+  'No book is added in this browser. If you added one before, the browser may have cleared what it kept: add the zip again.'
+
 test('with no book added, the page only says what to do with the zip', async ({ page }) => {
   await page.goto('./#/packs')
 
   await expect(page.getByRole('heading', { level: 1, name: 'Your exam books' })).toBeVisible()
+  // Also what a learner sees whose browser cleared the books it kept.
+  await expect(page.getByText(NO_BOOK)).toBeVisible()
   for (const text of HOW_TO) await expect(page.getByText(text)).toBeVisible()
   await expect(page.getByRole('button', { name: 'Add a book' })).toBeVisible()
   await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveCount(0)
@@ -56,6 +82,7 @@ test('a book zip added on "Your exam books" is listed with its exams, also after
   }
 
   await expect(page.getByRole('status')).toHaveText('“Fixture book” is added.')
+  await expect(page.getByText(NO_BOOK)).toHaveCount(0)
   // What to do with a zip stays above the list.
   const howTo = await page.getByText(HOW_TO[0] as string).boundingBox()
   const listed = await book.boundingBox()
@@ -200,4 +227,127 @@ test('a zip that fails while it is copied leaves nothing stored', async ({ page 
     return files
   })
   expect(stored).toEqual([])
+})
+
+const wrongFiles: Array<{ wrong: string; file: () => Promise<ChosenFile>; says: RegExp }> = [
+  {
+    wrong: 'a file that is not a zip',
+    file: async () => ({ name: 'notes.zip', mimeType: 'application/zip', buffer: Buffer.from('Not a zip at all.') }),
+    says: /This file is not a zip, or only part of it was copied\./,
+  },
+  {
+    wrong: 'a zip without a description of a book',
+    file: () => fixtureZipWith({ 'pack.json': undefined }),
+    says: /This zip holds no book: it has no description of a book \(pack\.json\)\./,
+  },
+  {
+    wrong: 'a zip missing a recording',
+    file: () => fixtureZipWith({ 'exams/01/hoeren-2.mp3': undefined }),
+    says: /Files of the book are missing from this zip\..*exams\/01\/hoeren-2\.mp3/s,
+  },
+]
+
+for (const { wrong, file, says } of wrongFiles) {
+  test(`${wrong} gets its own message and leaves the books as they were`, async ({ page }) => {
+    await page.goto('./#/packs')
+    await addBook(page)
+    await expect(listedBooks(page)).toHaveText(['Fixture book'])
+
+    await addBook(page, await file())
+
+    const alert = page.getByRole('alert')
+    await expect(alert).toContainText('This file could not be added as a book. Nothing was stored.')
+    await expect(alert).toContainText(says)
+    await expect(listedBooks(page)).toHaveText(['Fixture book'])
+    await page.reload()
+    await expect(listedBooks(page)).toHaveText(['Fixture book'])
+  })
+}
+
+/** Fails the test on any browser dialog: replacing and removing ask in the page. */
+function noDialogs(page: Page): () => void {
+  const dialogs: string[] = []
+  page.on('dialog', async (dialog) => {
+    dialogs.push(`${dialog.type()}: ${dialog.message()}`)
+    await dialog.dismiss()
+  })
+  return () => expect(dialogs, 'browser dialogs').toEqual([])
+}
+
+test('adding a book that is already added asks in the page before replacing it', async ({ page }) => {
+  const noDialogsShown = noDialogs(page)
+  // The same book, as a newer printing of it: same id, another name.
+  const description = JSON.parse(
+    new TextDecoder().decode(unzipSync(new Uint8Array(await readFile(FIXTURE_BOOK_ZIP)))['pack.json']),
+  )
+  const newer = await fixtureZipWith({
+    'pack.json': new TextEncoder().encode(JSON.stringify({ ...description, name: 'Fixture book, second printing' })),
+  })
+  await page.goto('./#/packs')
+  await addBook(page)
+  await expect(listedBooks(page)).toHaveText(['Fixture book'])
+
+  await addBook(page, newer)
+  const question = page.getByRole('alertdialog', {
+    name: '“Fixture book, second printing” is already added. Replace it?',
+  })
+  await expect(question).toBeVisible()
+  await expect(question).toHaveAccessibleDescription('The book in this browser is then the one in this zip.')
+  await expect(question.getByRole('button', { name: 'Keep the one I have' })).toBeFocused()
+  await question.getByRole('button', { name: 'Keep the one I have' }).click()
+  await expect(question).toHaveCount(0)
+  await expect(listedBooks(page)).toHaveText(['Fixture book'])
+
+  await addBook(page, newer)
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Replace the book' }).click()
+  await expect(page.getByRole('status')).toHaveText('“Fixture book, second printing” is replaced.')
+  await expect(listedBooks(page)).toHaveText(['Fixture book, second printing'])
+  await page.reload()
+  await expect(listedBooks(page)).toHaveText(['Fixture book, second printing'])
+  noDialogsShown()
+})
+
+test('Remove asks in the page, then the book is gone', async ({ page }) => {
+  const noDialogsShown = noDialogs(page)
+  await page.goto('./#/packs')
+  await addBook(page)
+  const book = page.getByRole('region', { name: 'Fixture book' })
+
+  await book.getByRole('button', { name: 'Remove', exact: true }).click()
+  const question = book.getByRole('alertdialog', { name: 'Remove “Fixture book” from this browser?' })
+  await expect(question).toHaveAccessibleDescription(
+    'Its pages, recordings and answer key are deleted here. The zip stays where it is.',
+  )
+  await question.getByRole('button', { name: 'Keep it' }).click()
+  await expect(question).toHaveCount(0)
+  await expect(book.getByRole('button', { name: 'Remove', exact: true })).toBeFocused()
+
+  await book.getByRole('button', { name: 'Remove', exact: true }).click()
+  await question.getByRole('button', { name: 'Remove the book' }).click()
+  await expect(page.getByRole('status')).toHaveText('“Fixture book” is removed.')
+  await expect(listedBooks(page)).toHaveCount(0)
+  await expect(page.getByText(NO_BOOK)).toBeVisible()
+
+  await page.reload()
+  await expect(page.getByText(NO_BOOK)).toBeVisible()
+  await expect(listedBooks(page)).toHaveCount(0)
+  noDialogsShown()
+})
+
+test('adding a book asks the browser to keep this site’s storage', async ({ page }) => {
+  await page.addInitScript(() => {
+    const asked: string[] = []
+    Object.assign(window, { askedToPersist: asked })
+    navigator.storage.persist = async () => {
+      asked.push('persist')
+      return true
+    }
+  })
+  const asked = () => page.evaluate(() => (window as unknown as { askedToPersist: string[] }).askedToPersist.length)
+  await page.goto('./#/packs')
+  expect(await asked()).toBe(0)
+
+  await addBook(page)
+  await expect(listedBooks(page)).toHaveText(['Fixture book'])
+  expect(await asked()).toBeGreaterThan(0)
 })

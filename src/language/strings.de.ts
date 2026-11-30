@@ -353,6 +353,42 @@ export const de: Strings = {
   addingBookProgress: (percent) => `Das Buch kommt dazu … ${percent} %`,
   bookAdded: (name) => `„${name}“ ist jetzt da.`,
   bookNotAdded: 'Diese Datei kann man nicht als Buch dazunehmen. Nichts wurde gespeichert.',
+  bookProblems: {
+    'not-a-zip':
+      'Diese Datei ist keine ZIP-Datei, oder sie wurde nur zum Teil kopiert. Wähl die ZIP-Datei vom Buch oder kopier sie noch einmal.',
+    'unsupported-zip':
+      'Diese ZIP-Datei ist so gepackt, dass die App sie nicht lesen kann, zum Beispiel mit einem Passwort. Nimm die ZIP-Datei vom Buch so, wie sie gemacht wurde.',
+    'no-description': 'In dieser ZIP-Datei ist kein Buch: Die Beschreibung vom Buch (pack.json) fehlt.',
+    'description-unreadable':
+      'Die Beschreibung vom Buch in dieser ZIP-Datei (pack.json) hat nicht die richtige Form. Die App kann sie nicht lesen.',
+    'no-answer-key': 'In dieser ZIP-Datei fehlen die Lösungen (answers.json).',
+    'answer-key-unreadable':
+      'Die Lösungen in dieser ZIP-Datei (answers.json) haben nicht die richtige Form. Die App kann sie nicht lesen.',
+    'file-missing':
+      'In dieser ZIP-Datei fehlen Dateien vom Buch. Kopier die ZIP-Datei noch einmal von dort, wo sie gemacht wurde.',
+    'answer-key-mismatch':
+      'Die Lösungen passen nicht zum Buch: Die Prüfungen, Teile oder Aufgaben sind nicht die aus der Beschreibung.',
+    damaged:
+      'Diese ZIP-Datei ist kaputt: Eine Datei darin ist nicht so, wie die ZIP-Datei sagt. Kopier die ZIP-Datei noch einmal.',
+    'no-room':
+      'Auf diesem Laptop ist nicht genug Platz für das Buch. Mach etwas Platz frei und nimm es dann noch einmal dazu.',
+    'no-storage':
+      'Dieser Browser speichert keine Dateien für diese Seite, zum Beispiel in einem privaten Fenster. Öffne die App in einem normalen Fenster und nimm das Buch dort dazu.',
+    'not-stored': 'Das Buch konnte nicht in diesen Browser kopiert werden. Versuch es noch einmal.',
+  },
+  booksNone:
+    'In diesem Browser ist noch kein Buch. Hast du schon einmal ein Buch dazugenommen? Dann hat der Browser vielleicht seine Daten gelöscht. Nimm die ZIP-Datei einfach noch einmal dazu.',
+  bookAlreadyAdded: (name) => `„${name}“ ist schon da. Ersetzen?`,
+  bookReplaceText: 'Dann ist das Buch in diesem Browser das Buch aus dieser ZIP-Datei.',
+  replaceBook: 'Buch ersetzen',
+  keepBook: 'Mein Buch behalten',
+  bookReplaced: (name) => `„${name}“ ist ersetzt.`,
+  removeBook: 'Entfernen',
+  removeBookQuestion: (name) => `„${name}“ aus diesem Browser entfernen?`,
+  removeBookText: 'Die Seiten, Hörtexte und Lösungen werden hier gelöscht. Die ZIP-Datei bleibt, wo sie ist.',
+  removeBookConfirm: 'Buch entfernen',
+  keepIt: 'Behalten',
+  bookRemoved: (name) => `„${name}“ ist entfernt.`,
   phoneTitle: 'Auf dem Handy oder Tablet',
   phoneIntro:
     'Verbinde es mit demselben WLAN wie diesen Computer. Öffne dann diese Adresse im Browser. Die App muss hier weiterlaufen.',

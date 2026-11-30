@@ -1,3 +1,4 @@
+import type { BookProblem } from '../book-store/index.ts'
 import type { ChoosableVoice } from '../content-model/audio.ts'
 import type { ExamAudience, ExamLinkKind, NodeKind, PatternRole, Question, WordClass } from '../content-model/index.ts'
 import type { AnswerNote, ExamModule } from '../learning-engine/index.ts'
@@ -417,6 +418,37 @@ export const en = {
   addingBookProgress: (percent: number) => `Adding the book… ${percent}%`,
   bookAdded: (name: string) => `“${name}” is added.`,
   bookNotAdded: 'This file could not be added as a book. Nothing was stored.',
+  // Why, one sentence for each problem; a list of the files concerned follows where there are any.
+  bookProblems: {
+    'not-a-zip': 'This file is not a zip, or only part of it was copied. Choose the book’s zip, or copy it again.',
+    'unsupported-zip':
+      'This zip is packed in a way the app cannot read, for example with a password. Use the book’s zip as it was made.',
+    'no-description': 'This zip holds no book: it has no description of a book (pack.json).',
+    'description-unreadable': 'The description of the book in this zip (pack.json) is not in the form the app reads.',
+    'no-answer-key': 'This zip has no answer key (answers.json).',
+    'answer-key-unreadable': 'The answer key in this zip (answers.json) is not in the form the app reads.',
+    'file-missing': 'Files of the book are missing from this zip. Copy the zip again from where it was made.',
+    'answer-key-mismatch':
+      'The answer key does not fit the book: its exams, parts or items are not the ones the description names.',
+    damaged: 'This zip is damaged: a file in it is not what the zip says. Copy the zip again.',
+    'no-room': 'There is not enough room on this laptop for the book. Free some space, then add it again.',
+    'no-storage':
+      'This browser does not keep files for this site, for example in a private window. Open the app in a normal window and add the book there.',
+    'not-stored': 'The book could not be copied into this browser. Try again.',
+  } satisfies Record<Exclude<BookProblem['kind'], 'already-added'>, string>,
+  booksNone:
+    'No book is added in this browser. If you added one before, the browser may have cleared what it kept: add the zip again.',
+  bookAlreadyAdded: (name: string) => `“${name}” is already added. Replace it?`,
+  bookReplaceText: 'The book in this browser is then the one in this zip.',
+  replaceBook: 'Replace the book',
+  keepBook: 'Keep the one I have',
+  bookReplaced: (name: string) => `“${name}” is replaced.`,
+  removeBook: 'Remove',
+  removeBookQuestion: (name: string) => `Remove “${name}” from this browser?`,
+  removeBookText: 'Its pages, recordings and answer key are deleted here. The zip stays where it is.',
+  removeBookConfirm: 'Remove the book',
+  keepIt: 'Keep it',
+  bookRemoved: (name: string) => `“${name}” is removed.`,
   phoneTitle: 'On a phone or tablet',
   phoneIntro:
     'Connect it to the same Wi-Fi as this computer, and open this address in its browser. The app must keep running here.',

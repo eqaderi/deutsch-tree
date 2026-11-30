@@ -298,7 +298,18 @@ zip and the recordings are never held in memory whole. A browser cannot rename a
 the new folder counts only once `books.json`, written in one step, names it. A failure (a damaged
 file, a full disk: `no-room`) deletes the folder. Replacing writes the new folder, points the list
 at it, then deletes the old one. Folders the list does not name are deleted when a book is next
-added or removed. Adding and removing take a Web Lock, so two tabs never do both at once.
+added or removed. Adding and removing take a Web Lock, so two tabs never do both at once. Once a
+zip has passed the checks, `addBook` asks for persistent storage (`navigator.storage.persist()`),
+so that the browser does not clear the books when the disk runs low; the book is added whatever
+the browser answers.
+
+**On the page.** A refused zip shows "This file could not be added as a book. Nothing was
+stored.", then one message for each kind of problem (`bookProblems` in the strings files), with
+the files concerned listed under it. `already-added` is not a message: the page asks, in the
+page, whether to replace the book, and adds the zip again with `replace` on yes. Each book has
+**Remove**, which asks in the page too; the safe answer has the focus. There are no browser
+dialogs. With no book, the page says so first, and that a browser may have cleared a book added
+before.
 
 ## Finding packs in the app
 

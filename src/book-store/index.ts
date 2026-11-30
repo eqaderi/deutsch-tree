@@ -17,7 +17,8 @@
  * list, written in one step, is what makes a folder a book.) Replacing a book
  * works the same way, and deletes the old folder after the list points to the
  * new one. Folders that no list names, left by a tab closed while adding, are
- * deleted the next time a book is added or removed.
+ * deleted the next time a book is added or removed. Adding a book asks the
+ * browser to keep this storage (persistent storage).
  *
  * Pages and recordings are handed out as addresses of the stored files
  * (`blob:` addresses of files on disk), so a recording is never held in
@@ -205,6 +206,17 @@ export function fileAddress(id: string, file: string): Promise<string> {
   return address
 }
 
+/**
+ * Asks the browser to keep this site's storage, so that it does not clear
+ * the books when the disk runs low. The browser decides without asking the
+ * learner (Chrome grants it to an installed app, or a site used often); a
+ * book is added either way. With no answer, the books are kept as long as
+ * the browser keeps them.
+ */
+function keepStorage(): void {
+  navigator.storage.persist?.().catch(() => {})
+}
+
 /** Why storing failed, as a problem. */
 function problemOf(error: unknown): BookProblem {
   if (error instanceof DamagedFile) return { kind: 'damaged', file: error.file }
@@ -224,6 +236,7 @@ export async function addBook(zip: Blob, options: AddOptions = {}): Promise<AddR
   if ('problems' in opened) return opened
   const { description, files, size } = opened.book
   const { id } = description
+  keepStorage()
 
   return withLock(async () => {
     const index = await readIndex(books)

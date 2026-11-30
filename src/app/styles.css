@@ -2914,6 +2914,35 @@ a.strip-end {
   font-weight: 300;
 }
 
+/* A book's name, with Remove at the end of the line. */
+.pack-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+/* Why a zip was not added: a message for each problem, the files concerned under it. */
+.book-problems ul {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding-inline-start: 20px;
+}
+
+.book-files {
+  font-family: var(--font-latin);
+  font-size: 14px;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.book-problems .book-files {
+  gap: 2px;
+  margin-block-start: 4px;
+}
+
 /* Adding a book: how far the copy has come. */
 .adding-book {
   display: grid;
@@ -3346,7 +3375,7 @@ body:has(.update-line) .action-bar {
   color: var(--wrong);
 }
 
-/* The question before an import replaces progress. */
+/* The question before an import replaces progress, or before a book is replaced or removed. */
 .replace {
   margin-block-start: 14px;
   border-radius: var(--radius-card);
