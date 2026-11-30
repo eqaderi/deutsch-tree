@@ -91,14 +91,17 @@ function linesOf(fragments: Fragment[]): string[] {
   })
 }
 
-/** Copies pages `first` to `last` (counted from 1) of `source` into each `file`. */
+/**
+ * Copies pages `first` to `last` (counted from 1) of `source` into each `file`.
+ * The copies carry no creation date, so the same book gives the same files.
+ */
 export async function splitPdf(
   source: string,
   parts: Array<{ file: string; first: number; last: number }>,
 ): Promise<void> {
   const book = await PDFDocument.load(await readFile(source))
   for (const part of parts) {
-    const out = await PDFDocument.create()
+    const out = await PDFDocument.create({ updateMetadata: false })
     const indices = Array.from({ length: part.last - part.first + 1 }, (_, offset) => part.first - 1 + offset)
     for (const page of await out.copyPages(book, indices)) out.addPage(page)
     await writeFile(part.file, await out.save())
