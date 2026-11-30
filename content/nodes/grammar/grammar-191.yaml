@@ -14,25 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Wie spät ist es?* or *Wie viel Uhr ist es?* asks the time, and *um*
-      says at what time: *um acht Uhr*. The official time, on the radio, at
-      the station and in writing, counts 24 hours: the hour, then *Uhr*, then
-      the minutes, so *18.30 Uhr* is *achtzehn Uhr dreißig*. In everyday
-      speech people count 12 hours and say the minutes first, with *nach*
-      (past) or *vor* (to): *zehn nach sechs*, *Viertel vor acht*. *Halb*
-      looks ahead to the next hour: *halb acht* is 7.30, not 8.30.
+    rule: |
+      English says "ten to eight" and "a quarter to eight", and everyday German says it the same way: *zehn vor acht*, *Viertel vor acht*. *Vor* is "to", and *nach* is "past". Beside this everyday time there is an official one that counts 24 hours.
+    points:
+      - |
+        *Wie spät ist es?* or *Wie viel Uhr ist es?* asks the time. *Um* says at what time something happens: *um acht Uhr* (at eight).
+      - |
+        Up to the half hour you count the minutes *nach* the hour, after it *vor* the next one: *zwanzig nach sieben*, *zehn vor acht*.
+      - |
+        *Halb* goes with the next hour: *halb acht* is half of the way to eight, so 7.30. English says "half past seven", so take care not to read it as 8.30.
+      - |
+        The official time, on the radio, at the station and in writing, counts 24 hours; everyday time counts 12. In the official time the hour comes first, then *Uhr*, then the minutes: *18.30 Uhr* is *achtzehn Uhr dreißig*.
   fa:
-    rule: >
-      برای پرسیدن ساعت می‌گویند *Wie spät ist es?* یا *Wie viel Uhr ist es?*
-      و برای گفتن زمان یک کار، حرف اضافهٔ *um* می‌آید: *um acht Uhr* (ساعت
-      هشت). ساعت رسمی، مثلاً در رادیو، در ایستگاه قطار و در نوشته‌ها،
-      بیست‌وچهارساعته است: اول ساعت، سپس *Uhr* و بعد دقیقه. پس *18.30 Uhr*
-      را *achtzehn Uhr dreißig* می‌خوانند. در گفت‌وگوی روزمره ساعت را
-      دوازده‌ساعته می‌گویند و دقیقه را پیش از ساعت، با *nach* (گذشته از) یا
-      *vor* (مانده به): *zehn nach sechs* (شش و ده دقیقه)، *Viertel vor acht*
-      (یک ربع به هشت). *halb* به ساعت بعد اشاره دارد: *halb acht* یعنی هفت و
-      نیم، نه هشت و نیم.
+    rule: |
+      در فارسی می‌گوییم «ده دقیقه به هشت» یا «یک ربع به هشت». آلمانی‌زبان‌ها هم در حرف زدن روزمره همین‌طور می‌گویند، با *vor* به‌جای «به»: *zehn vor acht*، *Viertel vor acht*. کنار این ساعت روزمره، یک ساعت رسمی هم هست که بیست‌وچهارساعته است.
+    points:
+      - |
+        برای پرسیدن ساعت می‌گویند *Wie spät ist es?* یا *Wie viel Uhr ist es?* (ساعت چند است؟). برای این‌که بگویید کاری چه ساعتی انجام می‌شود، پیش از ساعت *um* می‌آید: *um acht Uhr* (ساعت هشت).
+      - |
+        تا نیم ساعت، دقیقه‌ها را با *nach* (گذشته از) می‌شمارند. بعد از نیم ساعت، دقیقه‌ها را با *vor* (مانده به) تا ساعت بعد می‌شمارند: *zwanzig nach sieben* (هفت و بیست دقیقه)، *zehn vor acht* (ده دقیقه به هشت). در «هفت و بیست دقیقه» ساعت اول می‌آید، ولی در *zwanzig nach sieben* دقیقه اول می‌آید.
+      - |
+        *halb* با ساعت بعدی گفته می‌شود: *halb acht* یعنی نیم ساعت مانده به هشت، یعنی هفت و نیم. در فارسی می‌گوییم «هفت و نیم»، پس *halb acht* را هشت و نیم نخوانید.
+      - |
+        ساعت رسمی، مثلاً در رادیو، در ایستگاه قطار و در نوشته‌ها، بیست‌وچهارساعته است، ولی ساعت روزمره دوازده‌ساعته. در ساعت رسمی اول ساعت می‌آید، بعد *Uhr* و بعد دقیقه: *18.30 Uhr* را *achtzehn Uhr dreißig* می‌خوانند.
   de:
     rule: >
       Nach der Uhrzeit fragt man: *Wie spät ist es?* oder *Wie viel Uhr ist
@@ -72,8 +76,8 @@ diagrams:
       fa: >
         ساعت هفت تا هشت. در نیم ساعت اول، دقیقه‌ها را با *nach sieben* (گذشته
         از هفت) می‌شمارند و در نیم ساعت دوم با *vor acht* (مانده به هشت).
-        درست در میانه، ساعت هفت و نیم، می‌گویند *halb acht*: نیمی از راه تا
-        ساعت هشت.
+        درست وسط، ساعت هفت و نیم، می‌گویند *halb acht*: نیم ساعت مانده به
+        هشت.
       de: >
         Die Stunde von sieben bis acht. In der ersten halben Stunde zählt man
         die Minuten *nach sieben*, in der zweiten *vor acht*. In der Mitte, um
@@ -140,20 +144,20 @@ mistakes:
   - wrong: Der Kurs beginnt um 7.30 Uhr, also um halb sieben.
     right: Der Kurs beginnt um 7.30 Uhr, also um halb acht.
     why:
-      en: "*Halb* looks ahead to the next hour: 7.30 is *halb acht*, half of the way to eight."
-      fa: "در فارسی می‌گوییم «هفت و نیم»، ولی *halb* به ساعت بعد اشاره دارد: ساعت هفت و نیم *halb acht* است."
+      en: "*Halb* goes with the next hour: 7.30 is *halb acht*, half of the way to eight."
+      fa: "در فارسی می‌گوییم «هفت و نیم»، ولی *halb* با ساعت بعدی گفته می‌شود: هفت و نیم *halb acht* است."
       de: "*Halb* zählt zur nächsten Stunde: 7.30 Uhr ist *halb acht*."
   - wrong: Es ist halb nach sieben.
     right: Es ist halb acht.
     why:
       en: "*Halb* never takes *nach*. Half past seven is *halb acht*."
-      fa: "*halb* هیچ‌گاه با *nach* نمی‌آید. هفت و نیم می‌شود *halb acht*."
+      fa: "*halb* هیچ‌وقت با *nach* نمی‌آید. هفت و نیم می‌شود *halb acht*."
       de: "Nach *halb* steht nie *nach*. 7.30 Uhr ist *halb acht*."
   - wrong: Der Kurs beginnt in neun Uhr.
     right: Der Kurs beginnt um neun Uhr.
     why:
-      en: "A clock time takes *um*: *um neun Uhr*."
-      fa: "برای ساعتِ انجام کار، حرف اضافهٔ *um* می‌آید: *um neun Uhr*."
+      en: "To say at what time something happens, use *um*: *um neun Uhr*."
+      fa: "وقتی می‌گویید کاری چه ساعتی انجام می‌شود، *um* می‌آید: *um neun Uhr*."
       de: "Bei einer Uhrzeit steht *um*: *um neun Uhr*."
   - wrong: Es ist eins Uhr.
     right: Es ist ein Uhr.
@@ -170,8 +174,8 @@ questions:
     options: [halb acht, halb sieben, sieben halb]
     answer: halb acht
     explanation:
-      en: "*Halb* looks ahead to the next hour: 7.30 is *halb acht*."
-      fa: "*halb* به ساعت بعد اشاره دارد: هفت و نیم می‌شود *halb acht*."
+      en: "*Halb* goes with the next hour: 7.30 is *halb acht*."
+      fa: "*halb* با ساعت بعدی گفته می‌شود: هفت و نیم می‌شود *halb acht*."
       de: "*Halb* zählt zur nächsten Stunde: 7.30 Uhr ist *halb acht*."
   - id: choice-2
     type: multiple-choice
@@ -206,8 +210,8 @@ questions:
     options: [um, in, an]
     answer: um
     explanation:
-      en: "A clock time takes *um*: *um neun Uhr*."
-      fa: "برای ساعتِ انجام کار، *um* می‌آید: *um neun Uhr*."
+      en: "To say at what time something happens, use *um*: *um neun Uhr*."
+      fa: "وقتی می‌گویید کاری چه ساعتی انجام می‌شود، *um* می‌آید: *um neun Uhr*."
       de: "Bei einer Uhrzeit steht *um*: *um neun Uhr*."
   - id: gap-2
     type: gap-fill
@@ -242,15 +246,15 @@ questions:
     answer: false
     explanation:
       en: "*Halb* never takes *nach*: 3.30 is *halb vier*."
-      fa: "*halb* هیچ‌گاه با *nach* نمی‌آید: سه و نیم می‌شود *halb vier*."
+      fa: "*halb* هیچ‌وقت با *nach* نمی‌آید: سه و نیم می‌شود *halb vier*."
       de: "Nach *halb* steht nie *nach*: 3.30 Uhr ist *halb vier*."
   - id: true-2
     type: true-false
     prompt: Der Zug fährt um zwanzig Uhr fünfzehn.
     answer: true
     explanation:
-      en: "The official time: the hour, *Uhr*, then the minutes. The sentence is correct."
-      fa: "ساعت رسمی است: اول ساعت، سپس *Uhr* و بعد دقیقه. جمله درست است."
+      en: "This is the official time: the hour, then *Uhr*, then the minutes. The sentence is correct."
+      fa: "این ساعت رسمی است: اول ساعت می‌آید، بعد *Uhr* و بعد دقیقه. جمله درست است."
       de: "Die offizielle Uhrzeit: Stunde, *Uhr*, Minuten. Der Satz ist richtig."
   - id: true-3
     type: true-false
@@ -265,8 +269,8 @@ questions:
     prompt: "7.30 – Es ist halb ___."
     answers: [acht]
     explanation:
-      en: "*Halb* looks ahead to the next hour: *halb acht*."
-      fa: "*halb* به ساعت بعد اشاره دارد: *halb acht*."
+      en: "*Halb* goes with the next hour: *halb acht*."
+      fa: "*halb* با ساعت بعدی گفته می‌شود: *halb acht*."
       de: "*Halb* zählt zur nächsten Stunde: *halb acht*."
   - id: typed-gap-2
     type: typed-gap-fill
@@ -289,24 +293,24 @@ questions:
     prompt: "17.20 – Es ist siebzehn Uhr ___."
     answers: [zwanzig]
     explanation:
-      en: "The official time: the hour, *Uhr*, then the minutes: *siebzehn Uhr zwanzig*."
-      fa: "ساعت رسمی: اول ساعت، سپس *Uhr* و بعد دقیقه: *siebzehn Uhr zwanzig*."
+      en: "In the official time the hour comes first, then *Uhr*, then the minutes: *siebzehn Uhr zwanzig*."
+      fa: "در ساعت رسمی اول ساعت می‌آید، بعد *Uhr* و بعد دقیقه: *siebzehn Uhr zwanzig*."
       de: "Offiziell: Stunde, *Uhr*, Minuten: *siebzehn Uhr zwanzig*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: "11.30 – Es ist ___ zwölf."
     answers: [halb]
     explanation:
-      en: "Half of the way to twelve: *halb zwölf*."
-      fa: "نیم ساعت مانده به دوازده: *halb zwölf*."
+      en: "11.30 is half of the way to twelve: *halb zwölf*."
+      fa: "یازده و نیم یعنی نیم ساعت مانده به دوازده: *halb zwölf*."
       de: "Die Hälfte bis zwölf: *halb zwölf*."
   - id: error-1
     type: find-error
     prompt: Der Film beginnt in acht Uhr.
     answer: in
     explanation:
-      en: "A clock time takes *um*: *um acht Uhr*."
-      fa: "برای ساعتِ انجام کار، *um* می‌آید: *um acht Uhr*."
+      en: "To say at what time something happens, use *um*: *um acht Uhr*."
+      fa: "وقتی می‌گویید کاری چه ساعتی انجام می‌شود، *um* می‌آید: *um acht Uhr*."
       de: "Bei einer Uhrzeit steht *um*: *um acht Uhr*."
   - id: error-2
     type: find-error
@@ -324,8 +328,8 @@ questions:
       - ["7.45", Viertel vor acht]
       - ["8.00", acht Uhr]
     explanation:
-      en: "Past seven up to the half hour, then *halb acht*, then the minutes to eight."
-      fa: "تا نیم ساعت با «گذشته از هفت» (*nach sieben*)، سپس *halb acht* و پس از آن «مانده به هشت» (*vor acht*)."
+      en: "Up to the half hour you count *nach sieben*. Then comes *halb acht*, and after it *vor acht*."
+      fa: "تا نیم ساعت، دقیقه‌ها با *nach sieben* (گذشته از هفت) شمرده می‌شوند. بعد *halb acht* می‌آید و بعد از آن *vor acht* (مانده به هشت)."
       de: "Bis zur halben Stunde *nach sieben*, dann *halb acht*, danach *vor acht*."
   - id: order-1
     type: word-order
@@ -333,8 +337,8 @@ questions:
       - [der Zug, fährt, um halb acht]
       - [um halb acht, fährt, der Zug]
     explanation:
-      en: "The verb comes second. The time can stand first or last."
-      fa: "فعل در جایگاه دوم می‌آید. زمان می‌تواند در آغاز یا پایان جمله باشد."
+      en: "The verb stands in [[position-2]]. The time can come first or last."
+      fa: "فعل در [[position-2]] می‌آید. زمان می‌تواند اول یا آخر جمله بیاید."
       de: "Das Verb steht an Position 2. Die Zeit kann am Anfang oder am Ende stehen."
 
 review:

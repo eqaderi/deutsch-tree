@@ -14,28 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      The numbers 0 to 12 have their own words; 13 to 19 add *-zehn*:
-      *dreizehn*, *sechzehn*, *siebzehn*. From 21 on, German says the ones
-      first, then *und*, then the tens: *21* is *einundzwanzig*, *45* is
-      *fünfundvierzig*. Hundreds and thousands join the rest into one word
-      (*dreihundertzwanzig*), but *Million* is a noun: *eine Million*, *zwei
-      Millionen*. German writes a comma before the cents and a point between
-      the thousands (*3,50 €*, *1.000*), and a price is said in euros, then
-      cents: *drei Euro fünfzig*. After a number, *Euro*, *Cent*, *Kilo*,
-      *Gramm* and *Liter* stay singular: *zwei Kilo*, *zehn Euro*.
+    rule: |
+      English says "twenty-one": the tens first. German says the ones first, then *und*, then the tens. So *21* is *einundzwanzig*, "one-and-twenty", and *45* is *fünfundvierzig*.
+    points:
+      - |
+        The numbers 0 to 12 have their own words. 13 to 19 add *-zehn*, as English adds "-teen": *dreizehn*, *sechzehn*, *siebzehn*. The tens add *-zig*, as English adds "-ty": *zwanzig*, *vierzig*; only 30 is *dreißig*.
+      - |
+        Hundreds and thousands are one word with the rest: *dreihundertzwanzig*. But *Million* is a [[nomen]] and stands apart: *eine Million*. From two on it takes its [[plural]]: *zwei Millionen*.
+      - |
+        German writes a comma before the cents and a point between the thousands, the other way round from English: *3,50 €*, *1.000*. A price is said in euros, then cents, without the comma: *drei Euro fünfzig*.
+      - |
+        After a number, *Euro*, *Cent*, *Kilo*, *Gramm* and *Liter* stay [[singular]]: *zehn Euro*, *zwei Kilo*. English says "two kilos"; German does not. Other nouns, such as *Flasche* (bottle), take their [[plural]]: *zwei Flaschen*.
   fa:
-    rule: >
-      عددهای ۰ تا ۱۲ هر کدام نام خود را دارند و عددهای ۱۳ تا ۱۹ با *-zehn*
-      ساخته می‌شوند: *dreizehn*، *sechzehn*، *siebzehn*. از ۲۱ به بعد، ترتیب
-      وارونهٔ فارسی است: اول یکان، سپس *und* و در آخر دهگان. پس *21* می‌شود
-      *einundzwanzig* (یعنی «یک و بیست») و *45* می‌شود *fünfundvierzig*. صدها
-      و هزارها با بقیهٔ عدد در یک واژه نوشته می‌شوند (*dreihundertzwanzig*)،
-      ولی *Million* اسم است: *eine Million*، *zwei Millionen*. در آلمانی پیش
-      از سنت ویرگول می‌گذارند و هزارها را با نقطه جدا می‌کنند (*3,50 €*،
-      *1.000*). قیمت را اول با یورو و بعد با سنت می‌گویند: *drei Euro
-      fünfzig*. پس از عدد، *Euro*، *Cent*، *Kilo*، *Gramm* و *Liter* مفرد
-      می‌مانند: *zwei Kilo*، *zehn Euro*.
+    rule: |
+      در فارسی می‌گوییم «بیست و یک»: اول بیست، بعد «و»، بعد یک. در زبان آلمانی هم این «و» هست (*und*)، ولی ترتیب برعکس است: اول یکان، بعد *und*، بعد دهگان. پس ۲۱ می‌شود *einundzwanzig*، یعنی «یک و بیست»، و ۴۵ می‌شود *fünfundvierzig*.
+    points:
+      - |
+        عددهای ۰ تا ۱۲ هر کدام کلمهٔ خودشان را دارند. ۱۳ تا ۱۹ مثل «سیزده» از یک عدد و «ده» (*-zehn*) ساخته می‌شوند: *dreizehn*، *sechzehn*، *siebzehn*. بیست، چهل و بقیه با *-zig* تمام می‌شوند: *zwanzig*، *vierzig*؛ فقط سی *dreißig* است.
+      - |
+        صدها و هزارها با بقیهٔ عدد یک کلمه می‌شوند: *dreihundertzwanzig* (سیصد و بیست). ولی *Million* یک [[nomen]] است و جدا نوشته می‌شود: *eine Million*. از دو میلیون به بالا شکل [[plural]] آن می‌آید: *zwei Millionen*.
+      - |
+        در آلمان پیش از سنت ویرگول می‌گذارند و هزارها را با نقطه از هم جدا می‌کنند: *3,50 €* و *1.000*. قیمت را اول با یورو و بعد با سنت می‌خوانند: *drei Euro fünfzig*. خود ویرگول خوانده نمی‌شود.
+      - |
+        در فارسی اسم بعد از عدد [[singular]] می‌ماند: «دو کیلو»، «ده یورو». در زبان آلمانی این فقط برای واحدهایی مثل *Euro*، *Cent*، *Kilo*، *Gramm* و *Liter* درست است: *zwei Kilo*، *zehn Euro*. اسم‌های دیگر، مثل *Flasche* (بطری)، [[plural]] می‌شوند: *zwei Flaschen*.
   de:
     rule: >
       Die Zahlen von 0 bis 12 haben eigene Wörter. Von 13 bis 19 kommt
@@ -82,9 +83,9 @@ diagrams:
         then the tens (*vierzig*). The lines cross because German says the two
         digits in the opposite order to the one in which they are written.
       fa: >
-        *42* را *zweiundvierzig* می‌خوانند: اول یکان (*zwei*)، سپس *und* و در
-        آخر دهگان (*vierzig*). خط‌ها یکدیگر را قطع می‌کنند، زیرا آلمانی دو رقم
-        را به ترتیبی وارونهٔ ترتیب نوشتنشان می‌خواند.
+        ۴۲ را *zweiundvierzig* می‌خوانند: اول یکان (*zwei*)، بعد *und* و آخر
+        دهگان (*vierzig*). خط‌ها از روی هم رد می‌شوند، چون در زبان آلمانی دو
+        رقم برعکس ترتیب نوشتنشان خوانده می‌شوند.
       de: >
         *42* sagt man *zweiundvierzig*: zuerst die Einer (*zwei*), dann *und*,
         dann die Zehner (*vierzig*). Die Linien kreuzen sich: Man spricht die
@@ -148,31 +149,31 @@ mistakes:
     right: Ich bin vierundzwanzig Jahre alt.
     why:
       en: "From 21 on, the ones come first, then *und*, then the tens: *vierundzwanzig*."
-      fa: "از ۲۱ به بعد، اول یکان می‌آید، سپس *und* و در آخر دهگان: *vierundzwanzig*."
+      fa: "از ۲۱ به بعد، اول یکان می‌آید، بعد *und* و آخر دهگان: *vierundzwanzig*."
       de: "Ab 21 kommen zuerst die Einer, dann *und*, dann die Zehner: *vierundzwanzig*."
   - wrong: Das kostet drei Komma fünfzig Euro.
     right: Das kostet drei Euro fünfzig.
     why:
-      en: "A price is said in euros, then cents, without *Komma*: *drei Euro fünfzig*."
-      fa: "قیمت را اول با یورو و بعد با سنت می‌گویند و *Komma* را نمی‌خوانند: *drei Euro fünfzig*."
+      en: "A price is said in euros, then cents. The comma is not said: *drei Euro fünfzig*."
+      fa: "قیمت را اول با یورو و بعد با سنت می‌خوانند. ویرگول (*Komma*) خوانده نمی‌شود: *drei Euro fünfzig*."
       de: "Einen Preis sagt man ohne *Komma*: zuerst die Euro, dann die Cent. *Drei Euro fünfzig*."
   - wrong: Ich nehme drei Liters Milch.
     right: Ich nehme drei Liter Milch.
     why:
-      en: "After a number, *Liter* has no plural ending: *drei Liter*, like *zwei Kilo* and *zehn Euro*."
-      fa: "*Liter* پس از عدد پایانهٔ جمع نمی‌گیرد: *drei Liter*؛ مانند *zwei Kilo* و *zehn Euro*."
+      en: "After a number, *Liter* stays [[singular]]: *drei Liter*, like *zwei Kilo* and *zehn Euro*."
+      fa: "بعد از عدد، *Liter* [[singular]] می‌ماند: *drei Liter*، مثل *zwei Kilo* و *zehn Euro*."
       de: "Nach einer Zahl bekommt *Liter* keine Endung: *drei Liter*, wie *zwei Kilo* und *zehn Euro*."
   - wrong: Berlin hat fast vier Million Einwohner.
     right: Berlin hat fast vier Millionen Einwohner.
     why:
-      en: "*Million* is a noun, and from two on it is plural: *zwei Millionen*, *vier Millionen*."
-      fa: "*Million* اسم است و از دو به بالا جمع می‌شود: *zwei Millionen*، *vier Millionen*."
+      en: "*Million* is a [[nomen]], and from two on it takes its [[plural]]: *vier Millionen*."
+      fa: "*Million* [[nomen]] است و از دو به بالا [[plural]] می‌شود: *vier Millionen*."
       de: "*Million* ist ein Nomen. Ab zwei steht der Plural: *zwei Millionen*, *vier Millionen*."
   - wrong: Ich möchte eins Kilo Äpfel.
     right: Ich möchte ein Kilo Äpfel.
     why:
       en: "*Eins* is the number on its own. Before a noun it is *ein* or *eine*: *ein Kilo*, *eine Flasche*."
-      fa: "*eins* فقط وقتی به کار می‌رود که عدد تنها بیاید. پیش از اسم، *ein* یا *eine* می‌آید: *ein Kilo*، *eine Flasche*."
+      fa: "*eins* فقط وقتی می‌آید که عدد تنها باشد. پیش از اسم، *ein* یا *eine* می‌آید: *ein Kilo*، *eine Flasche*."
       de: "*Eins* sagt man nur allein. Vor einem Nomen steht *ein* oder *eine*: *ein Kilo*, *eine Flasche*."
 
 # 20 questions.
@@ -183,8 +184,8 @@ questions:
     options: [einundzwanzig, zwanzigeins, einszwanzig]
     answer: einundzwanzig
     explanation:
-      en: "The ones first, then *und*, then the tens. Before *und*, *eins* is *ein*: *einundzwanzig*."
-      fa: "اول یکان، سپس *und* و بعد دهگان. پیش از *und*، *eins* می‌شود *ein*: *einundzwanzig*."
+      en: "The ones come first, then *und*, then the tens. Before *und*, *eins* is *ein*: *einundzwanzig*."
+      fa: "اول یکان می‌آید، بعد *und* و بعد دهگان. پیش از *und*، *eins* می‌شود *ein*: *einundzwanzig*."
       de: "Zuerst die Einer, dann *und*, dann die Zehner. Vor *und* sagt man *ein*: *einundzwanzig*."
   - id: choice-2
     type: multiple-choice
@@ -192,8 +193,8 @@ questions:
     options: [sechsunddreißig, dreißigsechs, sechsunddreizig]
     answer: sechsunddreißig
     explanation:
-      en: "Six, then *und*, then thirty. Thirty is *dreißig*, with *ß* and without *-zig*."
-      fa: "اول شش، سپس *und* و بعد سی. سی در آلمانی *dreißig* است، با *ß* و بدون *-zig*."
+      en: "Six comes first, then *und*, then thirty. Thirty is *dreißig*, with *ß* and without *-zig*."
+      fa: "اول شش می‌آید، بعد *und* و بعد سی. سی در زبان آلمانی *dreißig* است، با *ß* و بدون *-zig*."
       de: "Zuerst sechs, dann *und*, dann dreißig. *Dreißig* schreibt man mit *ß*, nicht mit *-zig*."
   - id: choice-3
     type: multiple-choice
@@ -202,7 +203,7 @@ questions:
     answer: siebzehn
     explanation:
       en: "13 to 19 add *-zehn*, and *sieben* loses its *-en*: *siebzehn*. *Siebzig* is 70."
-      fa: "عددهای ۱۳ تا ۱۹ با *-zehn* ساخته می‌شوند و *sieben* بخش *-en* خود را از دست می‌دهد: *siebzehn*. *siebzig* یعنی ۷۰."
+      fa: "۱۳ تا ۱۹ با *-zehn* ساخته می‌شوند و *-en* از آخر *sieben* می‌افتد: *siebzehn*. *siebzig* یعنی ۷۰."
       de: "Von 13 bis 19 kommt *-zehn* dazu, und *sieben* verliert *-en*: *siebzehn*. *Siebzig* ist 70."
   - id: choice-4
     type: multiple-choice
@@ -211,7 +212,7 @@ questions:
     answer: drei Euro fünfzig
     explanation:
       en: "A price is said in euros, then cents: *drei Euro fünfzig*."
-      fa: "قیمت را اول با یورو و بعد با سنت می‌گویند: *drei Euro fünfzig*."
+      fa: "قیمت را اول با یورو و بعد با سنت می‌خوانند: *drei Euro fünfzig*."
       de: "Einen Preis sagt man so: zuerst die Euro, dann die Cent. *Drei Euro fünfzig*."
   - id: gap-1
     type: gap-fill
@@ -219,8 +220,8 @@ questions:
     options: [Gramm, Gramms]
     answer: Gramm
     explanation:
-      en: "After a number, *Gramm* stays singular: *500 Gramm*."
-      fa: "*Gramm* پس از عدد مفرد می‌ماند: *500 Gramm*."
+      en: "After a number, *Gramm* stays [[singular]]: *500 Gramm*."
+      fa: "بعد از عدد، *Gramm* [[singular]] می‌ماند: *500 Gramm*."
       de: "Nach einer Zahl bleibt *Gramm* im Singular: *500 Gramm*."
   - id: gap-2
     type: gap-fill
@@ -228,8 +229,8 @@ questions:
     options: [Flaschen, Flasche]
     answer: Flaschen
     explanation:
-      en: "*Flasche* is not a unit like *Kilo* or *Liter*, so it takes its plural: *zwei Flaschen*."
-      fa: "*Flasche* واحد اندازه‌گیری مانند *Kilo* یا *Liter* نیست، پس جمع می‌شود: *zwei Flaschen*."
+      en: "*Flasche* is not a unit like *Kilo* or *Liter*, so it takes its [[plural]]: *zwei Flaschen*."
+      fa: "در فارسی می‌گوییم «دو بطری»، ولی *Flasche* واحدی مثل *Kilo* یا *Liter* نیست و [[plural]] می‌شود: *zwei Flaschen*."
       de: "*Flasche* ist keine Maßeinheit wie *Kilo* oder *Liter*. Darum steht der Plural: *zwei Flaschen*."
   - id: gap-3
     type: gap-fill
@@ -237,8 +238,8 @@ questions:
     options: [Euro, Euros]
     answer: Euro
     explanation:
-      en: "In a price, *Euro* stays singular: *zehn Euro*."
-      fa: "در قیمت، *Euro* مفرد می‌ماند: *zehn Euro*."
+      en: "In a price, *Euro* stays [[singular]]: *zehn Euro*."
+      fa: "در قیمت، *Euro* [[singular]] می‌ماند: *zehn Euro*."
       de: "Bei einem Preis bleibt *Euro* im Singular: *zehn Euro*."
   - id: gap-4
     type: gap-fill
@@ -246,8 +247,8 @@ questions:
     options: [ein, eins, eine]
     answer: ein
     explanation:
-      en: "Before a noun, *eins* becomes *ein* or *eine*. *Kilo* is a *das* noun: *ein Kilo*."
-      fa: "پیش از اسم، *eins* به *ein* یا *eine* تبدیل می‌شود. *Kilo* اسم خنثی (*das*) است: *ein Kilo*."
+      en: "Before a noun, *eins* becomes *ein* or *eine*. *Kilo* goes with *das*, so it is *ein Kilo*."
+      fa: "پیش از اسم، *eins* می‌شود *ein* یا *eine*. *Kilo* با *das* می‌آید، پس می‌شود *ein Kilo*."
       de: "Vor einem Nomen wird *eins* zu *ein* oder *eine*. *Kilo* hat den Artikel *das*: *ein Kilo*."
   - id: true-1
     type: true-false
@@ -255,7 +256,7 @@ questions:
     answer: true
     explanation:
       en: "Hundreds and thousands are one word with the rest: *zweihunderttausend*. The sentence is correct."
-      fa: "صدها و هزارها با بقیهٔ عدد در یک واژه نوشته می‌شوند: *zweihunderttausend*. جمله درست است."
+      fa: "صدها و هزارها با بقیهٔ عدد یک کلمه می‌شوند: *zweihunderttausend*. جمله درست است."
       de: "Hunderter und Tausender schreibt man in ein Wort: *zweihunderttausend*. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -263,15 +264,15 @@ questions:
     answer: false
     explanation:
       en: "The ones come first: 83 is *dreiundachtzig*."
-      fa: "یکان اول می‌آید: ۸۳ می‌شود *dreiundachtzig*."
+      fa: "اول یکان می‌آید: ۸۳ می‌شود *dreiundachtzig*."
       de: "Die Einer kommen zuerst: 83 ist *dreiundachtzig*."
   - id: true-3
     type: true-false
     prompt: Hamburg hat fast zwei Million Einwohner.
     answer: false
     explanation:
-      en: "From two on, *Million* is plural: *zwei Millionen*."
-      fa: "*Million* از دو به بالا جمع می‌شود: *zwei Millionen*."
+      en: "From two on, *Million* takes its [[plural]]: *zwei Millionen*."
+      fa: "از دو به بالا، *Million* [[plural]] می‌شود: *zwei Millionen*."
       de: "Ab zwei steht *Million* im Plural: *zwei Millionen*."
   - id: true-4
     type: true-false
@@ -279,15 +280,15 @@ questions:
     answer: true
     explanation:
       en: "Euros first, then cents: *zwei Euro achtzig* is 2,80 €. The sentence is correct."
-      fa: "اول یورو و بعد سنت: *zwei Euro achtzig* یعنی *2,80 €*. جمله درست است."
+      fa: "اول یورو می‌آید، بعد سنت: *zwei Euro achtzig* یعنی *2,80 €*. جمله درست است."
       de: "Zuerst die Euro, dann die Cent: *zwei Euro achtzig* ist *2,80 €*. Der Satz ist richtig."
   - id: typed-1
     type: typed-answer
     prompt: "In Worten: 45"
     answers: [fünfundvierzig]
     explanation:
-      en: "Five, then *und*, then forty: *fünfundvierzig*, written as one word."
-      fa: "اول پنج، سپس *und* و بعد چهل: *fünfundvierzig*، در یک واژه."
+      en: "Five, then *und*, then forty, all in one word: *fünfundvierzig*."
+      fa: "اول پنج می‌آید، بعد *und* و بعد چهل، همه در یک کلمه: *fünfundvierzig*."
       de: "Zuerst fünf, dann *und*, dann vierzig: *fünfundvierzig*, in einem Wort."
   - id: typed-2
     type: typed-answer
@@ -295,7 +296,7 @@ questions:
     answers: [neunundneunzig]
     explanation:
       en: "Nine, then *und*, then ninety: *neunundneunzig*."
-      fa: "اول نه، سپس *und* و بعد نود: *neunundneunzig*."
+      fa: "اول نه می‌آید، بعد *und* و بعد نود: *neunundneunzig*."
       de: "Zuerst neun, dann *und*, dann neunzig: *neunundneunzig*."
   - id: typed-3
     type: typed-answer
@@ -303,23 +304,23 @@ questions:
     answers: [sechzehn]
     explanation:
       en: "*Sechs* loses its *-s* before *-zehn*: *sechzehn*."
-      fa: "*sechs* پیش از *-zehn* حرف *-s* خود را از دست می‌دهد: *sechzehn*."
+      fa: "پیش از *-zehn*، *-s* از آخر *sechs* می‌افتد: *sechzehn*."
       de: "*Sechs* verliert vor *-zehn* das *-s*: *sechzehn*."
   - id: typed-4
     type: typed-answer
     prompt: "In Worten: 300"
     answers: [dreihundert]
     explanation:
-      en: "Hundreds are one word: *dreihundert*."
-      fa: "صدها در یک واژه نوشته می‌شوند: *dreihundert*."
+      en: "Hundreds are written as one word: *dreihundert*."
+      fa: "صدها در یک کلمه نوشته می‌شوند: *dreihundert*."
       de: "Hunderter schreibt man in ein Wort: *dreihundert*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Berlin hat fast vier ___ (Million) Einwohner.
     answers: [Millionen]
     explanation:
-      en: "From two on, *Million* is plural: *vier Millionen*."
-      fa: "*Million* از دو به بالا جمع می‌شود: *vier Millionen*."
+      en: "From two on, *Million* takes its [[plural]]: *vier Millionen*."
+      fa: "از دو به بالا، *Million* [[plural]] می‌شود: *vier Millionen*."
       de: "Ab zwei steht *Million* im Plural: *vier Millionen*."
   - id: error-1
     type: find-error
@@ -327,15 +328,15 @@ questions:
     answer: zwanzigdrei
     explanation:
       en: "The ones come first, then *und*: 23 is *dreiundzwanzig*."
-      fa: "اول یکان می‌آید و سپس *und*: ۲۳ می‌شود *dreiundzwanzig*."
+      fa: "اول یکان می‌آید و بعد *und*: ۲۳ می‌شود *dreiundzwanzig*."
       de: "Zuerst die Einer, dann *und*: 23 ist *dreiundzwanzig*."
   - id: error-2
     type: find-error
     prompt: Wir kaufen drei Flasche Saft.
     answer: Flasche
     explanation:
-      en: "*Flasche* is not a unit like *Liter*, so after *drei* it is plural: *drei Flaschen*."
-      fa: "*Flasche* واحد اندازه‌گیری مانند *Liter* نیست، پس پس از *drei* جمع می‌شود: *drei Flaschen*."
+      en: "*Flasche* is not a unit like *Liter*, so after *drei* it takes its [[plural]]: *drei Flaschen*."
+      fa: "*Flasche* واحدی مثل *Liter* نیست، پس بعد از *drei* [[plural]] می‌شود: *drei Flaschen*."
       de: "*Flasche* ist keine Maßeinheit wie *Liter*. Nach *drei* steht der Plural: *drei Flaschen*."
   - id: match-1
     type: matching
@@ -345,8 +346,8 @@ questions:
       - ["17", siebzehn]
       - ["70", siebzig]
     explanation:
-      en: "*-zehn* is 13 to 19, *-zig* the tens; thirty is the exception, *dreißig*. *Sieben* loses *-en*: *siebzehn*, *siebzig*."
-      fa: "*-zehn* برای ۱۳ تا ۱۹ است و *-zig* برای دهگان؛ سی استثناست: *dreißig*. *sieben* بخش *-en* را از دست می‌دهد: *siebzehn*، *siebzig*."
+      en: "*-zehn* is for 13 to 19 and *-zig* for the tens; only 30 is *dreißig*. *Sieben* loses *-en*: *siebzehn*, *siebzig*."
+      fa: "*-zehn* برای ۱۳ تا ۱۹ است و *-zig* برای بیست، چهل و بقیه؛ فقط سی *dreißig* است. *-en* از آخر *sieben* می‌افتد: *siebzehn*، *siebzig*."
       de: "*-zehn* ist für 13 bis 19, *-zig* für die Zehner; nur 30 ist anders: *dreißig*. *Sieben* verliert *-en*: *siebzehn*, *siebzig*."
   - id: order-1
     type: word-order
@@ -355,8 +356,8 @@ questions:
       - [die Wohnung, kostet, im Monat, 900 Euro]
       - [im Monat, kostet, die Wohnung, 900 Euro]
     explanation:
-      en: "The verb comes second. *Im Monat* can stand first, after the verb or at the end."
-      fa: "فعل در جایگاه دوم می‌آید. *im Monat* می‌تواند در آغاز جمله، پس از فعل یا در پایان بیاید."
+      en: "The verb stands in [[position-2]]. *Im Monat* can come first, right after the verb or at the end."
+      fa: "فعل در [[position-2]] می‌آید. *im Monat* می‌تواند اول جمله، درست بعد از فعل یا آخر جمله بیاید."
       de: "Das Verb steht an Position 2. *Im Monat* kann am Anfang, nach dem Verb oder am Ende stehen."
 
 review:
