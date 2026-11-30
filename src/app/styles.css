@@ -153,6 +153,11 @@ body {
   font-family: var(--font-latin);
 }
 
+/* A German word with a hyphen or a slash in it (*-en*, *er/sie/es*): it never breaks inside itself. */
+.de-word {
+  white-space: nowrap;
+}
+
 /* A half-space after German (src/app/German.tsx): the room between the German and the Persian after it. */
 .half-space {
   margin-inline-start: var(--half-space);

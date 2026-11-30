@@ -60,7 +60,7 @@ export function RichText({
         index > 0 && text.startsWith(HALF_SPACE) ? <HalfSpaceAfterGerman key={index} text={text} /> : text,
       german: (de) => (
         <German key={index} className={prose && isGermanSentence(de) ? 'de-sentence' : undefined}>
-          {de}
+          {wholeWords(de)}
         </German>
       ),
       term: (term) => termAt?.(term, index) ?? <TermName key={index} term={term} />,
@@ -69,6 +69,28 @@ export function RichText({
 }
 
 const HALF_SPACE = '\u200C'
+
+/** A character after which a browser may break a row inside a word: a hyphen, a dash or a slash. */
+const BREAKS_INSIDE_A_WORD = /[-\u2010\u2013\u2014/]/
+
+/**
+ * German with each word that a browser could break inside (after its hyphen
+ * or slash: *-en*, *er/sie/es*) kept whole, so that no row ends in «-» with
+ * «en» on the next. The text wraps only between words.
+ */
+function wholeWords(de: string): ReactNode {
+  const words = de.split(/(\s+)/)
+  if (!words.some((word) => BREAKS_INSIDE_A_WORD.test(word))) return de
+  return words.map((word, index) =>
+    BREAKS_INSIDE_A_WORD.test(word) ? (
+      <span key={index} className="de-word">
+        {word}
+      </span>
+    ) : (
+      word
+    ),
+  )
+}
 
 /**
  * Persian text that a half-space joins to the German before it: a German name
