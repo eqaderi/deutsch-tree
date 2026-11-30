@@ -18,9 +18,9 @@
  * works the same way, and deletes the old folder after the list points to the
  * new one. Folders that no list names, left by a tab closed while adding, are
  * deleted when the books are first listed in a session, and whenever a book
- * is added or removed. Storing a book (once it
- * passed every check, and is not an added book kept as it is) asks the
- * browser to keep this storage (persistent storage).
+ * is added or removed. Storing a book (once it passed every check, and is
+ * not an added book kept as it is) asks the browser to keep this storage
+ * (persistent storage).
  *
  * Pages and recordings are handed out as addresses of the stored files
  * (`blob:` addresses of files on disk), so a recording is never held in
