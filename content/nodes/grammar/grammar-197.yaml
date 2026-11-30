@@ -17,8 +17,14 @@ explanations:
     rule: |
       English makes "driver" from "drive" by adding "-er". German does the same: a [[suffix]] on a word makes a new noun, and *fahren* gives *der Fahrer*. The [[suffix]] also decides the new noun's [[artikel]] and its [[plural]].
     points:
-      - |
-        *-er* on a verb [[stamm]] gives the person who does it or a device that does it: *fahren* → *der Fahrer*, *drucken* → *der Drucker* (printer). After a city or a country it gives a person from there: *Berlin* → *der Berliner*. These nouns go with *der* and add nothing in the [[plural]]: *die Fahrer*.
+      - text: |
+          *-er* makes nouns that go with *der* and add nothing in the [[plural]] (*die Fahrer*):
+        lines:
+          - {
+              label: "On a verb [[stamm]]",
+              text: "the person or device that does it: *fahren* → *der Fahrer*, *drucken* → *der Drucker* (printer)",
+            }
+          - { label: "🏠 After a city or a country", text: "a person from there: *Berlin* → *der Berliner*" }
       - |
         English uses one word, "teacher", for a man and a woman. German adds *-in* for a woman: *der Lehrer* → *die Lehrerin*. Sometimes the vowel also takes an [[umlaut]] (*der Arzt* → *die Ärztin*), and the [[plural]] ends in *-innen*: *die Lehrerinnen*.
       - |
@@ -27,8 +33,14 @@ explanations:
     rule: |
       در فارسی از «راندن» کلمهٔ «راننده» را می‌سازیم. در زبان آلمانی هم با یک [[suffix]] از یک کلمه اسم تازه ساخته می‌شود: از *fahren* (راندن) می‌شود *der Fahrer* (راننده). [[artikel]] و [[plural]] اسم تازه را هم همین [[suffix]] تعیین می‌کند.
     points:
-      - |
-        *-er* بعد از [[stamm]] کسی را می‌سازد که آن کار را می‌کند، یا دستگاهی که آن کار را انجام می‌دهد: از *drucken* (چاپ کردن) می‌شود *der Drucker* (چاپگر). بعد از اسم شهر یا کشور، *-er* آدمی را می‌سازد که اهل آن‌جاست، مثل «ـی» در «تهرانی»: *der Berliner*. این اسم‌ها با *der* می‌آیند و در [[plural]] چیزی نمی‌گیرند: *die Fahrer*.
+      - text: |
+          اسم‌هایی که با *-er* ساخته می‌شوند با *der* می‌آیند و در [[plural]] چیزی نمی‌گیرند (*die Fahrer*):
+        lines:
+          - {
+              label: "بعد از [[stamm]]",
+              text: "کسی یا دستگاهی که آن کار را می‌کند: از *drucken* (چاپ کردن) می‌شود *der Drucker* (چاپگر)",
+            }
+          - { label: "🏠 بعد از اسم شهر یا کشور", text: "آدمی که اهل آن‌جاست، مثل «ـی» در «تهرانی»: *der Berliner*" }
       - |
         در فارسی «معلم» برای زن و مرد یکی است، ولی در زبان آلمانی برای زن *-in* به اسم اضافه می‌شود: *der Lehrer* و *die Lehrerin*. گاهی روی *a*، *o* یا *u* دو نقطه ([[umlaut]]) هم می‌آید: *der Arzt* و *die Ärztin*. [[plural]] این اسم‌ها با *-innen* ساخته می‌شود: *die Lehrerinnen*.
       - |

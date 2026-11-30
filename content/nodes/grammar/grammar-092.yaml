@@ -17,24 +17,39 @@ explanations:
     rule: |
       As in English, *jeder* (every) goes with a [[singular]] noun and *alle* (all) with a [[plural]] one: *jeder Tag*, *alle Kinder*. The verb follows: it is singular after *jeder* and plural after *alle*.
     points:
+      - text: "Like *dieser*, *jeder* takes the last letter of the [[artikel]]:"
+        lines:
+          - { label: "*der Tag*", text: "*jeder Tag*" }
+          - { label: "*die Woche*", text: "*jede Woche*" }
+          - { label: "*das Jahr*", text: "*jedes Jahr*" }
       - |
-        *Jeder* changes its ending like *dieser*: it takes the last letter of the [[artikel]]. So *der Tag* gives *jeder Tag*, *die Woche* gives *jede Woche* and *das Jahr* gives *jedes Jahr*.
-      - |
-        As in English "every day", a time phrase needs no preposition: *jeden Tag*, *jede Woche*. It is in the [[akkusativ]], so before a noun with *der*, *jeder* becomes *jeden*: *Ich lerne jeden Tag.*
-      - |
-        In the [[dativ]], *jeder* becomes *jedem* before a noun with *der* or *das*, and *jeder* before one with *die*. *Alle* becomes *allen*, and the noun adds *-n*: *mit allen Kindern*.
+        ⏰ As in English "every day", a time phrase needs no preposition: *jeden Tag*, *jede Woche*. It is in the [[akkusativ]], so before a noun with *der*, *jeder* becomes *jeden*: *Ich lerne jeden Tag.*
+      - text: "In the [[dativ]] both change their endings:"
+        lines:
+          - { label: "*jedem*", text: "before a noun with *der* or *das*" }
+          - { label: "*jeder*", text: "before a noun with *die*" }
+          - { label: "*allen*", text: "for *alle*, and the noun adds *-n*: *mit allen Kindern*" }
       - |
         Both can stand alone for people, and both then mean "everyone". *Jeder* takes a singular verb and *alle* a plural one: *Jeder weiß das.* *Alle sind da.*
   fa:
     rule: |
       در فارسی «هر» با اسم [[singular]] می‌آید و «همهٔ» با اسم [[plural]]: «هر روز»، «همهٔ بچه‌ها». در زبان آلمانی هم همین‌طور است: *jeder Tag* (هر روز) و *alle Kinder* (همهٔ بچه‌ها). فعل هم مثل فارسی بعد از *jeder* مفرد است و بعد از *alle* جمع.
     points:
+      - text: "آخر *jeder* مثل آخر *dieser* عوض می‌شود و همان حرف آخر [[artikel]] اسم را می‌گیرد:"
+        lines:
+          - { label: "*der Tag*", text: "*jeder Tag* (هر روز)" }
+          - { label: "*die Woche*", text: "*jede Woche* (هر هفته)" }
+          - { label: "*das Jahr*", text: "*jedes Jahr* (هر سال)" }
       - |
-        آخر *jeder* مثل آخر *dieser* عوض می‌شود و همان حرف آخر [[artikel]] اسم را می‌گیرد: *jeder Tag* (با *der*)، *jede Woche* (با *die*) و *jedes Jahr* (با *das*).
-      - |
-        مثل «هر روز» در فارسی، برای گفتن زمان حرف اضافه لازم نیست: *jeden Tag*، *jede Woche*. این عبارت در [[akkusativ]] است، پس پیش از اسمی که با *der* می‌آید، *jeder* می‌شود *jeden*: *Ich lerne jeden Tag.* (هر روز درس می‌خوانم)
-      - |
-        در [[dativ]]، *jeder* پیش از اسمی که با *der* یا *das* می‌آید *jedem* می‌شود، و پیش از اسمی که با *die* می‌آید *jeder*. کلمهٔ *alle* هم *allen* می‌شود و اسم بعد از آن یک *-n* می‌گیرد: *mit allen Kindern* (با همهٔ بچه‌ها).
+        ⏰ مثل «هر روز» در فارسی، برای گفتن زمان حرف اضافه لازم نیست: *jeden Tag*، *jede Woche*. این عبارت در [[akkusativ]] است، پس پیش از اسمی که با *der* می‌آید، *jeder* می‌شود *jeden*: *Ich lerne jeden Tag.* (هر روز درس می‌خوانم)
+      - text: "در [[dativ]] آخر هر دو کلمه عوض می‌شود:"
+        lines:
+          - { label: "*jedem*", text: "پیش از اسمی که با *der* یا *das* می‌آید" }
+          - { label: "*jeder*", text: "پیش از اسمی که با *die* می‌آید" }
+          - {
+              label: "*allen*",
+              text: "به‌جای *alle*، و اسم بعد از آن یک *-n* می‌گیرد: *mit allen Kindern* (با همهٔ بچه‌ها)",
+            }
       - |
         هر دو بدون اسم هم برای آدم‌ها به کار می‌روند و هر دو یعنی «همه». با *jeder* فعل مفرد است و با *alle* جمع: *Jeder weiß das.* (همه این را می‌دانند) و *Alle sind da.* (همه آمده‌اند)
   de:

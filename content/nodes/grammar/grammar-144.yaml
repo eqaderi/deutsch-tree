@@ -19,24 +19,44 @@ explanations:
     points:
       - |
         The first part is the [[konjugiertes-verb]]: its form fits the [[subjekt]]. The second part does not change with the subject, and it comes after everything else: *Wir müssen heute lange arbeiten.*
-      - |
-        Three kinds of verb make the frame: a [[modalverb]] with an [[infinitiv]] (*Ich will meine Tante besuchen.*), *haben* or *sein* with a [[partizip-2]] in the [[perfekt]] (*Ich habe gestern Tee gemacht.*), and a [[trennbares-verb]] with its [[praefix]] (*Der Kurs fängt um 9 Uhr an.*).
+      - text: |
+          Three kinds of verb make the frame:
+        lines:
+          - "a [[modalverb]] with an [[infinitiv]]: *Ich will meine Tante besuchen.*"
+          - "*haben* or *sein* with a [[partizip-2]] in the [[perfekt]]: *Ich habe gestern Tee gemacht.*"
+          - "a [[trennbares-verb]] with its [[praefix]]: *Der Kurs fängt um 9 Uhr an.*"
       - |
         A word that belongs closely to the verb goes to the end too. An [[adjektiv]] after *sein* does: *Das Wetter ist heute sehr schön.* So does a noun that makes one idea with the verb, such as *Karten spielen* (to play cards): *Ich spiele am Samstag mit Freunden Karten.*
-      - |
-        In a yes/no question the first part comes first, and the second part still stays at the end: *Kannst du mir heute helfen?* After a [[fragewort]] the first part is in [[position-2]]: *Wann fängt der Kurs an?*
+      - text: |
+          In a question the second part still stays at the end:
+        lines:
+          - { label: "A yes/no question", text: "the first part comes first: *Kannst du mir heute helfen?*" }
+          - { label: "After a [[fragewort]]", text: "the first part is in [[position-2]]: *Wann fängt der Kurs an?*" }
   fa:
     rule: |
       در فارسی می‌گوییم «می‌خواهم عمه‌ام را ببینم»: «می‌خواهم» اول می‌آید و فعل دوم، «ببینم»، آخر جمله. در زبان آلمانی هم فعل دوم آخر جمله می‌آید: *Ich will meine Tante besuchen.* کلمهٔ *will* در [[position-2]] است و *besuchen* آخر جمله. این دو مثل یک قاب دور بقیهٔ جمله هستند و اسم این قاب [[satzklammer]] است.
     points:
       - |
         فعل در این جمله‌ها دو بخش دارد. بخش اول [[konjugiertes-verb]] است، یعنی شکلش با [[subjekt]] جور می‌شود. بخش دوم با فاعل عوض نمی‌شود و بعد از همهٔ کلمه‌های دیگر می‌آید: *Wir müssen heute lange arbeiten.* (امروز باید تا دیروقت کار کنیم).
-      - |
-        سه نوع فعل این قاب را می‌سازند: یک [[modalverb]] و یک [[infinitiv]] (*Ich will meine Tante besuchen.*)، *haben* یا *sein* و یک [[partizip-2]] در [[perfekt]] (*Ich habe gestern Tee gemacht.*)، و یک [[trennbares-verb]] و [[praefix]] آن (*Der Kurs fängt um 9 Uhr an.*).
+      - text: |
+          سه نوع فعل این قاب را می‌سازند:
+        lines:
+          - "یک [[modalverb]] و یک [[infinitiv]]: *Ich will meine Tante besuchen.*"
+          - "*haben* یا *sein* و یک [[partizip-2]] در [[perfekt]]: *Ich habe gestern Tee gemacht.*"
+          - "یک [[trennbares-verb]] و [[praefix]] آن: *Der Kurs fängt um 9 Uhr an.*"
       - |
         کلمه‌ای که خیلی به فعل نزدیک است هم آخر جمله می‌آید. یک [[adjektiv]] بعد از *sein* (بودن) این‌طور است: *Das Wetter ist heute sehr schön.* (امروز هوا خیلی خوب است). اسمی هم که با فعل یک معنا می‌سازد آخر جمله می‌آید، مثل «ورق» در «ورق بازی می‌کنم»: *Ich spiele am Samstag mit Freunden Karten.*
-      - |
-        در سؤالی که جوابش بله یا نه است، بخش اول فعل به اول جمله می‌رود و بخش دوم باز هم آخر جمله می‌ماند: *Kannst du mir heute helfen?* (امروز می‌توانی به من کمک کنی؟) بعد از یک [[fragewort]]، بخش اول در [[position-2]] است: *Wann fängt der Kurs an?*
+      - text: |
+          در سؤال هم بخش دوم فعل آخر جمله می‌ماند:
+        lines:
+          - {
+              label: "سؤالی که جوابش بله یا نه است",
+              text: "بخش اول فعل به اول جمله می‌رود: *Kannst du mir heute helfen?* (امروز می‌توانی به من کمک کنی؟)",
+            }
+          - {
+              label: "بعد از یک [[fragewort]]",
+              text: "بخش اول در [[position-2]] است: *Wann fängt der Kurs an?* (کلاس کی شروع می‌شود؟)",
+            }
   de:
     rule: >
       Oft hat das Verb zwei Teile. Der konjugierte Teil steht auf Position 2,

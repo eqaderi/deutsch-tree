@@ -17,8 +17,11 @@ explanations:
     rule: |
       English says "it is raining" with an "it" that stands for nothing. German does the same with *es*: *Es regnet.* A German sentence always needs a [[subjekt]], so *es* cannot be left out.
     points:
-      - |
-        This *es* is used for the weather (*es regnet*, *es ist kalt*), the time (*Es ist acht Uhr.*) and how someone is (*Wie geht es dir?*).
+      - text: "This *es* is used for:"
+        lines:
+          - { label: "🌦️ the weather", text: "*es regnet*, *es ist kalt*" }
+          - { label: "⏰ the time", text: "*Es ist acht Uhr.*" }
+          - { label: "🙂 how someone is", text: "*Wie geht es dir?*" }
       - |
         *Es gibt* means "there is" or "there are". What follows is in the [[akkusativ]]: *Es gibt einen Park.*
       - |
@@ -27,8 +30,11 @@ explanations:
     rule: |
       در زبان آلمانی هر جمله [[subjekt]] لازم دارد. در بعضی جمله‌ها کلمهٔ *es* [[subjekt]] است، ولی به کسی یا چیزی اشاره نمی‌کند: *Es regnet.* (باران می‌بارد). در فارسی چنین کلمه‌ای نداریم، پس *es* را جا نیندازید.
     points:
-      - |
-        این *es* برای هوا می‌آید: *es regnet* (باران می‌بارد) و *es ist kalt* (هوا سرد است). برای ساعت و حال کسی هم می‌آید: *Es ist acht Uhr.* (ساعت هشت است) و *Wie geht es dir?* (حالت چطور است)
+      - text: "این *es* برای این چیزها می‌آید:"
+        lines:
+          - { label: "🌦️ هوا", text: "*es regnet* (باران می‌بارد) و *es ist kalt* (هوا سرد است)" }
+          - { label: "⏰ ساعت", text: "*Es ist acht Uhr.* (ساعت هشت است)" }
+          - { label: "🙂 حال کسی", text: "*Wie geht es dir?* (حالت چطور است)" }
       - |
         *es gibt* یعنی «هست» یا «وجود دارد». اسم بعد از آن در [[akkusativ]] است: *Es gibt einen Park.* (یک پارک هست)
       - |

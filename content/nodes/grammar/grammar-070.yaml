@@ -17,8 +17,14 @@ explanations:
     rule: |
       As in English "every evening" or "next Monday", a German time can stand without a [[praeposition]]: *Jeden Abend sehe ich fern.* Such a time is in the [[akkusativ]].
     points:
-      - |
-        These times say when, how often or how long: *jeden Morgen*, *nächsten Montag*, *letzte Woche*, *den ganzen Tag*, *einen Monat*.
+      - text: "⏰ These times say when, how often or how long:"
+        lines:
+          - label: "When"
+            text: "*nächsten Montag*, *letzte Woche*"
+          - label: "How often"
+            text: "*jeden Morgen*"
+          - label: "How long"
+            text: "*den ganzen Tag*, *einen Monat*"
       - |
         As everywhere in the [[akkusativ]], only nouns with *der* change: *jeder* becomes *jeden*, *nächster* becomes *nächsten*, and *ein* becomes *einen*.
       - |
@@ -29,8 +35,14 @@ explanations:
     rule: |
       در فارسی می‌گوییم «هر شب تلویزیون تماشا می‌کنم» و پیش از «هر شب» هیچ حرف اضافه‌ای نمی‌آید. در زبان آلمانی هم چنین زمانی بدون [[praeposition]] می‌آید و در [[akkusativ]] است: *Jeden Abend sehe ich fern.*
     points:
-      - |
-        این زمان‌ها می‌گویند کاری کی، هر چند وقت یک بار یا چه مدت انجام می‌شود: *jeden Morgen* (هر روز صبح)، *nächsten Montag* (دوشنبهٔ آینده)، *letzte Woche* (هفتهٔ پیش)، *den ganzen Tag* (تمام روز)، *einen Monat* (یک ماه).
+      - text: "⏰ این زمان‌ها می‌گویند کاری کی، هر چند وقت یک بار یا چه مدت انجام می‌شود:"
+        lines:
+          - label: "کی"
+            text: "*nächsten Montag* (دوشنبهٔ آینده)، *letzte Woche* (هفتهٔ پیش)"
+          - label: "هر چند وقت یک بار"
+            text: "*jeden Morgen* (هر روز صبح)"
+          - label: "چه مدت"
+            text: "*den ganzen Tag* (تمام روز)، *einen Monat* (یک ماه)"
       - |
         مثل هر جای دیگر [[akkusativ]]، فقط اسم‌هایی که با *der* می‌آیند عوض می‌شوند: *jeder* می‌شود *jeden*، *nächster* می‌شود *nächsten* و *ein* می‌شود *einen*.
       - |
