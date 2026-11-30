@@ -30,6 +30,13 @@ export const availableServers: ServerKind[] = [
   ...(runs('pwsh', '-Version') ? (['powershell'] as const) : []),
 ]
 
+/**
+ * How long a server may take to start before the helpers give up. Perl starts in a tenth of a
+ * second; PowerShell needs a second or more for each start on GitHub's runners, and its first start
+ * on a fresh runner took 4 s and more (`tests/start-files/server.test.ts` says more).
+ */
+export const START_DEADLINE = 20_000
+
 export function freePort(): Promise<number> {
   return new Promise((resolve, reject) => {
     const server = createServer()
@@ -86,7 +93,7 @@ export function runUntilItStops(
     const timer = setTimeout(() => {
       child.kill()
       reject(new Error(`${command} kept running on a port that was taken:\n${output}`))
-    }, 20_000)
+    }, START_DEADLINE)
     child.once('exit', (code) => {
       clearTimeout(timer)
       resolve({ code, output })
@@ -137,7 +144,7 @@ async function run(
     })
 
   const url = `http://127.0.0.1:${port}/`
-  const deadline = Date.now() + 20_000
+  const deadline = Date.now() + START_DEADLINE
   while (!(await answers(url))) {
     if (child.exitCode !== null) throw new Error(`${command} stopped:\n${output}`)
     if (Date.now() > deadline) {

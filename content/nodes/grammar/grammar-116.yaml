@@ -14,31 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      In the *Genitiv*, an adjective after an article always ends in *-en*,
-      in every gender and in the plural: *wegen des schlechten Wetters*
-      (because of the bad weather), *der Name der neuen Kollegin*, *das Haus
-      eines alten Freundes*, *die Zimmer meiner kleinen Kinder*. The article
-      already shows the case, so the adjective needs no more. Without an
-      article, the adjective takes the ending of the missing article where
-      it can: *-er*, as in *der*, for feminine and plural nouns (*wegen
-      großer Hitze*, *die Meinung junger Leute*). Masculine and neuter nouns
-      are the exception: the adjective takes *-en*, not *-es*, because the
-      noun already shows the *Genitiv* with its *-(e)s*: *trotz schlechten
-      Wetters*, *wegen starken Regens*. These forms are mostly written.
+    rule: |
+      In the [[genitiv]] an [[adjektiv]] after an [[artikel]] always ends in *-en*, whatever the noun: *wegen des schlechten Wetters* (because of the bad weather), *der Name der neuen Kollegin* (the new colleague's name). The [[artikel]] (*des*, *der*, *eines*, *meiner*) already shows the [[kasus]], so the [[adjektiv]] has nothing more to show.
+    points:
+      - |
+        This holds for nouns with *der*, *die* or *das* and in the [[plural]], and after *ein*, *kein* or *mein* too: *das Haus eines alten Freundes*, *die Zimmer meiner kleinen Kinder*.
+      - |
+        With no [[artikel]], the [[adjektiv]] usually takes the end of the missing [[artikel]]. Before a noun with *die*, and in the [[plural]], that [[artikel]] would be *der* in the [[genitiv]]. So the [[adjektiv]] ends in *-er*: *wegen großer Hitze*, *die Meinung junger Leute*.
+      - |
+        Before a noun with *der* or *das*, the missing [[artikel]] would be *des*. But the [[adjektiv]] ends in *-en*, not *-es*, because the noun already has its *-s* or *-es*: *trotz schlechten Wetters*, *wegen starken Regens*.
+      - |
+        You meet these forms mostly in writing, often after *wegen*, *trotz* and *während*.
   fa:
-    rule: >
-      در حالت *Genitiv* (حالت ملکی)، صفتی که پس از حرف تعریف بیاید همیشه
-      پایانهٔ *-en* می‌گیرد، با هر جنسی و در جمع: *wegen des schlechten
-      Wetters* (به‌خاطر هوای بد)، *der Name der neuen Kollegin*، *das Haus
-      eines alten Freundes* و *die Zimmer meiner kleinen Kinder*. خود حرف
-      تعریف حالت را نشان می‌دهد و صفت به چیز دیگری نیاز ندارد. بدون حرف
-      تعریف، صفت تا جایی که بتواند پایانهٔ حرف تعریفی را می‌گیرد که نیامده
-      است: برای اسم مؤنث و جمع *-er*، مانند *der* (*wegen großer Hitze*،
-      *die Meinung junger Leute*). اسم مذکر و خنثی استثنا هستند: صفت *-en*
-      می‌گیرد، نه *-es*، چون خود اسم با *-(e)s* حالت *Genitiv* را نشان
-      می‌دهد: *trotz schlechten Wetters* (با وجود هوای بد) و *wegen starken
-      Regens*. این شکل‌ها بیشتر در نوشتار به کار می‌روند.
+    rule: |
+      در [[genitiv]]، [[adjektiv]] بعد از [[artikel]] همیشه با *-en* تمام می‌شود، هر اسمی که باشد: *wegen des schlechten Wetters* (به‌خاطر هوای بد)، *der Name der neuen Kollegin* (اسم همکار جدید). خود [[artikel]] (*des*، *der*، *eines*، *meiner*) این حالت را نشان می‌دهد و [[adjektiv]] کار دیگری ندارد.
+    points:
+      - |
+        این قاعده برای اسم‌هایی که با *der*، *die* یا *das* می‌آیند و برای [[plural]] یکی است. بعد از *ein*، *kein* و *mein* هم همین‌طور است: *das Haus eines alten Freundes* (خانهٔ یک دوست قدیمی)، *die Zimmer meiner kleinen Kinder* (اتاق‌های بچه‌های کوچکم).
+      - |
+        اگر [[artikel]] نباشد، [[adjektiv]] معمولاً آخر همان [[artikel]] را می‌گیرد که نیامده است. پیش از اسمی که با *die* می‌آید، و در [[plural]]، این [[artikel]] در [[genitiv]] می‌شد *der*. پس [[adjektiv]] با *-er* تمام می‌شود: *wegen großer Hitze* (به‌خاطر گرمای شدید)، *die Meinung junger Leute* (نظر جوانان).
+      - |
+        پیش از اسمی که با *der* یا *das* می‌آید، این [[artikel]] می‌شد *des*. ولی [[adjektiv]] با *-en* تمام می‌شود، نه *-es*، چون خود اسم *-s* یا *-es* گرفته است: *trotz schlechten Wetters* (با وجود هوای بد)، *wegen starken Regens* (به‌خاطر باران شدید).
+      - |
+        این شکل‌ها را بیشتر در نوشته می‌بینید، اغلب بعد از *wegen* (به‌خاطر)، *trotz* (با وجود) و *während* (در طول).
   de:
     rule: >
       Im Genitiv hat ein Adjektiv nach einem Artikel immer die Endung *-en*,
@@ -102,32 +100,32 @@ mistakes:
   - wrong: Wegen des schlechtes Wetters bleiben wir zu Hause.
     right: Wegen des schlechten Wetters bleiben wir zu Hause.
     why:
-      en: "After an article in the *Genitiv* the adjective always ends in *-en*: *des schlechten Wetters*."
-      fa: "در حالت *Genitiv*، صفت پس از حرف تعریف همیشه پایانهٔ *-en* می‌گیرد: *des schlechten Wetters*."
+      en: "After an [[artikel]] in the [[genitiv]] the [[adjektiv]] always ends in *-en*: *des schlechten Wetters*."
+      fa: "در [[genitiv]]، [[adjektiv]] بعد از [[artikel]] همیشه با *-en* تمام می‌شود: *des schlechten Wetters*."
       de: "Im Genitiv hat das Adjektiv nach einem Artikel immer *-en*: *des schlechten Wetters*."
   - wrong: Wie ist der Name der neue Kollegin?
     right: Wie ist der Name der neuen Kollegin?
     why:
-      en: "*Der neuen Kollegin* is *Genitiv*, not *Nominativ*: after this *der* the ending is *-en*."
-      fa: "*der neuen Kollegin* در حالت *Genitiv* است، نه *Nominativ*؛ پس از این *der* پایانه *-en* است."
+      en: "This *der* is *die* changed for the [[genitiv]]: the name of the colleague. So the [[adjektiv]] ends in *-en*: *der neuen Kollegin*."
+      fa: "این *der* همان *die* است که در [[genitiv]] عوض شده است: اسمِ همکار. پس [[adjektiv]] با *-en* تمام می‌شود: *der neuen Kollegin*."
       de: "*Der neuen Kollegin* ist Genitiv, nicht Nominativ. Nach diesem *der* ist die Endung *-en*."
   - wrong: Das ist das Haus eines alter Freundes.
     right: Das ist das Haus eines alten Freundes.
     why:
-      en: "*Eines* shows the case itself, so the adjective takes *-en*. The *-er* of *ein alter Freund* is only for the *Nominativ*."
-      fa: "*eines* خودش حالت را نشان می‌دهد، پس صفت *-en* می‌گیرد. *-er* در *ein alter Freund* فقط برای حالت *Nominativ* است."
+      en: "*Eines* already shows the [[genitiv]], so the [[adjektiv]] ends in *-en*. The *-er* of *ein alter Freund* is only for the [[nominativ]]."
+      fa: "*eines* خودش نشان می‌دهد که اسم در [[genitiv]] است، پس [[adjektiv]] با *-en* تمام می‌شود. *-er* در *ein alter Freund* فقط برای [[nominativ]] است."
       de: "*Eines* zeigt den Kasus schon, also hat das Adjektiv *-en*. Das *-er* von *ein alter Freund* gibt es nur im Nominativ."
   - wrong: Trotz schlechtes Wetters sind viele Leute gekommen.
     right: Trotz schlechten Wetters sind viele Leute gekommen.
     why:
-      en: "Without an article, a masculine or neuter noun in the *Genitiv* has an adjective in *-en*: the *-s* of *Wetters* already shows the case."
-      fa: "بدون حرف تعریف، صفتِ اسم مذکر یا خنثی در حالت *Genitiv* پایانهٔ *-en* می‌گیرد؛ *-s* در *Wetters* خودش حالت را نشان می‌دهد."
+      en: "With no [[artikel]], before a noun with *das*, the [[adjektiv]] ends in *-en*, not *-es*. The *-s* of *Wetters* already shows the [[genitiv]]."
+      fa: "بدون [[artikel]]، پیش از اسمی که با *das* می‌آید، [[adjektiv]] با *-en* تمام می‌شود، نه *-es*. *-s* در *Wetters* خودش [[genitiv]] را نشان می‌دهد."
       de: "Ohne Artikel hat das Adjektiv bei *der*- und *das*-Nomen im Genitiv *-en*. Das *-s* von *Wetters* zeigt den Kasus schon."
   - wrong: Wegen große Hitze ist das Schwimmbad voll.
     right: Wegen großer Hitze ist das Schwimmbad voll.
     why:
-      en: "Without an article, a feminine noun in the *Genitiv* has an adjective in *-er*, the ending of the missing *der*."
-      fa: "بدون حرف تعریف، صفتِ اسم مؤنث در حالت *Genitiv* پایانهٔ *-er* می‌گیرد، یعنی پایانهٔ *der* که نیامده است."
+      en: "*Hitze* goes with *die*, and in the [[genitiv]] *die* becomes *der*. With no [[artikel]], the [[adjektiv]] takes that end: *wegen großer Hitze*."
+      fa: "*Hitze* با *die* می‌آید و در [[genitiv]]، *die* می‌شود *der*. بدون [[artikel]]، [[adjektiv]] آخر همین *der* را می‌گیرد: *wegen großer Hitze*."
       de: "Ohne Artikel hat das Adjektiv bei *die*-Nomen im Genitiv *-er*, wie der Artikel *der*."
 
 questions:
@@ -137,8 +135,8 @@ questions:
     options: [schlechte, schlechten, schlechtes]
     answer: schlechten
     explanation:
-      en: "After *des* in the *Genitiv* the adjective ends in *-en*."
-      fa: "پس از *des* در حالت *Genitiv* صفت پایانهٔ *-en* می‌گیرد."
+      en: "*Des* only appears in the [[genitiv]], and after it the [[adjektiv]] always ends in *-en*: *des schlechten Wetters*."
+      fa: "*des* فقط در [[genitiv]] می‌آید و بعد از آن [[adjektiv]] همیشه با *-en* تمام می‌شود: *des schlechten Wetters*."
       de: "Nach *des* im Genitiv hat das Adjektiv *-en*."
   - id: gap-2
     type: gap-fill
@@ -146,8 +144,8 @@ questions:
     options: [neue, neuer, neuen]
     answer: neuen
     explanation:
-      en: "*Der Kollegin* is *Genitiv* here: after the article the adjective ends in *-en*."
-      fa: "*der Kollegin* این‌جا در حالت *Genitiv* است و صفت پس از حرف تعریف پایانهٔ *-en* می‌گیرد."
+      en: "The name belongs to the colleague, so *die Kollegin* is in the [[genitiv]]: *der Kollegin*. After that *der* the [[adjektiv]] ends in *-en*: *der neuen Kollegin*."
+      fa: "اسم مال همکار است، پس *die Kollegin* در [[genitiv]] است و *die* می‌شود *der*. بعد از این *der*، [[adjektiv]] با *-en* تمام می‌شود: *der neuen Kollegin*."
       de: "*Der Kollegin* ist hier Genitiv. Nach dem Artikel hat das Adjektiv *-en*."
   - id: gap-3
     type: gap-fill
@@ -155,8 +153,8 @@ questions:
     options: [guten, guter, gutes]
     answer: guten
     explanation:
-      en: "After *eines* the adjective ends in *-en*."
-      fa: "پس از *eines* صفت پایانهٔ *-en* می‌گیرد."
+      en: "*Eines* is the [[genitiv]] of *ein*, and after it the [[adjektiv]] ends in *-en*: *eines guten Freundes*."
+      fa: "*eines* شکل *ein* در [[genitiv]] است و بعد از آن [[adjektiv]] با *-en* تمام می‌شود: *eines guten Freundes*."
       de: "Nach *eines* hat das Adjektiv *-en*."
   - id: gap-4
     type: gap-fill
@@ -164,8 +162,8 @@ questions:
     options: [großen, große, großer]
     answer: großer
     explanation:
-      en: "No article, feminine *Genitiv*: the adjective takes the *-er* of the missing *der*."
-      fa: "بدون حرف تعریف و با اسم مؤنث در حالت *Genitiv*، صفت پایانهٔ *-er* حرف تعریف *der* را می‌گیرد."
+      en: "*Hitze* goes with *die*, which becomes *der* in the [[genitiv]]. With no [[artikel]], the [[adjektiv]] takes the end of that *der*: *großer*."
+      fa: "*Hitze* با *die* می‌آید و در [[genitiv]]، *die* می‌شود *der*. بدون [[artikel]]، [[adjektiv]] آخر همین *der* را می‌گیرد: *großer*."
       de: "Ohne Artikel, feminin, Genitiv: Das Adjektiv hat *-er* wie *der*."
   - id: gap-5
     type: gap-fill
@@ -173,8 +171,8 @@ questions:
     options: [starkes, starken, starker]
     answer: starken
     explanation:
-      en: "No article, masculine *Genitiv*: *-en*, because *Regens* already shows the case with *-s*."
-      fa: "بدون حرف تعریف و با اسم مذکر در حالت *Genitiv*، صفت *-en* می‌گیرد، چون *-s* در *Regens* حالت را نشان می‌دهد."
+      en: "*Regen* goes with *der*, and *Regens* already shows the [[genitiv]] with its *-s*. So with no [[artikel]] the [[adjektiv]] ends in *-en*: *starken Regens*."
+      fa: "*Regen* با *der* می‌آید و *Regens* با *-s* خودش [[genitiv]] را نشان می‌دهد. پس بدون [[artikel]]، [[adjektiv]] با *-en* تمام می‌شود: *starken Regens*."
       de: "Ohne Artikel, maskulin, Genitiv: *-en*, denn *Regens* zeigt den Kasus schon mit *-s*."
   - id: choice-1
     type: multiple-choice
@@ -182,8 +180,8 @@ questions:
     options: [junge, junger, jungen]
     answer: junger
     explanation:
-      en: "No article, plural *Genitiv*: the adjective takes the *-er* of the missing *der*."
-      fa: "بدون حرف تعریف و در جمع با حالت *Genitiv*، صفت پایانهٔ *-er* حرف تعریف *der* را می‌گیرد."
+      en: "*Leute* is [[plural]] with no [[artikel]]. In the [[genitiv]] the plural *die* would be *der*, so the [[adjektiv]] ends in *-er*: *junger Leute*."
+      fa: "*Leute* جمع است و [[artikel]] ندارد. در [[genitiv]]، *die* جمع می‌شد *der*، پس [[adjektiv]] با *-er* تمام می‌شود: *junger Leute*."
       de: "Ohne Artikel, Plural, Genitiv: Das Adjektiv hat *-er* wie *der*."
   - id: choice-2
     type: multiple-choice
@@ -191,8 +189,8 @@ questions:
     options: [langen, lange, langer]
     answer: langen
     explanation:
-      en: "*Während* takes the *Genitiv*: after *der* the adjective ends in *-en*."
-      fa: "*während* با حالت *Genitiv* می‌آید و صفت پس از *der* پایانهٔ *-en* می‌گیرد."
+      en: "*Während* takes the [[genitiv]], so *die Fahrt* becomes *der Fahrt*. After the [[artikel]] the [[adjektiv]] ends in *-en*: *der langen Fahrt*."
+      fa: "*während* با [[genitiv]] می‌آید، پس *die Fahrt* می‌شود *der Fahrt*. بعد از [[artikel]]، [[adjektiv]] با *-en* تمام می‌شود: *der langen Fahrt*."
       de: "Nach *während* steht der Genitiv. Nach *der* hat das Adjektiv *-en*."
   - id: choice-3
     type: multiple-choice
@@ -200,8 +198,8 @@ questions:
     options: [letztes, letzte, letzten]
     answer: letzten
     explanation:
-      en: "After *des* the adjective ends in *-en*: *des letzten Jahres*."
-      fa: "پس از *des* صفت پایانهٔ *-en* می‌گیرد: *des letzten Jahres*."
+      en: "*Des* only appears in the [[genitiv]], and after it the [[adjektiv]] always ends in *-en*: *des letzten Jahres*."
+      fa: "*des* فقط در [[genitiv]] می‌آید و بعد از آن [[adjektiv]] همیشه با *-en* تمام می‌شود: *des letzten Jahres*."
       de: "Nach *des* hat das Adjektiv *-en*: *des letzten Jahres*."
   - id: choice-4
     type: multiple-choice
@@ -209,8 +207,8 @@ questions:
     options: [alter, alten, alte]
     answer: alten
     explanation:
-      en: "After *meiner* in the *Genitiv* plural the adjective ends in *-en*."
-      fa: "پس از *meiner* در جمع با حالت *Genitiv*، صفت پایانهٔ *-en* می‌گیرد."
+      en: "The flat belongs to the parents, so *meine Eltern* is in the [[genitiv]]: *meiner Eltern*. After *meiner* the [[adjektiv]] ends in *-en*: *meiner alten Eltern*."
+      fa: "آپارتمان مال پدر و مادر است، پس *meine Eltern* در [[genitiv]] است و می‌شود *meiner Eltern*. بعد از *meiner*، [[adjektiv]] با *-en* تمام می‌شود: *meiner alten Eltern*."
       de: "Nach *meiner* im Genitiv Plural hat das Adjektiv *-en*."
   - id: choice-5
     type: multiple-choice
@@ -218,112 +216,112 @@ questions:
     options: [dem, des, der]
     answer: des
     explanation:
-      en: "*Das Auto* in the *Genitiv* is *des Autos*, and the adjective between them ends in *-en*."
-      fa: "*das Auto* در حالت *Genitiv* می‌شود *des Autos* و صفتِ میان آن دو پایانهٔ *-en* می‌گیرد."
+      en: "The colour belongs to the car, so *das Auto* is in the [[genitiv]]: *des Autos*. The [[adjektiv]] between them ends in *-en*."
+      fa: "رنگ مال ماشین است، پس *das Auto* در [[genitiv]] است و می‌شود *des Autos*. [[adjektiv]] بین این دو با *-en* تمام می‌شود."
       de: "*Das Auto* im Genitiv: *des Autos*. Das Adjektiv dazwischen hat *-en*."
   - id: true-1
     type: true-false
     prompt: Wegen des starken Regens fällt das Spiel aus.
     answer: true
     explanation:
-      en: "After *des* the adjective ends in *-en*. The sentence is correct."
-      fa: "پس از *des* صفت پایانهٔ *-en* می‌گیرد. جمله درست است."
+      en: "After *des* the [[adjektiv]] ends in *-en*: *des starken Regens*. The sentence is correct."
+      fa: "بعد از *des*، [[adjektiv]] با *-en* تمام می‌شود: *des starken Regens*. جمله درست است."
       de: "Nach *des* hat das Adjektiv *-en*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Das ist das Auto meines neues Nachbarn.
     answer: false
     explanation:
-      en: "After *meines* the adjective ends in *-en*: *meines neuen Nachbarn*."
-      fa: "پس از *meines* صفت پایانهٔ *-en* می‌گیرد: *meines neuen Nachbarn*."
+      en: "*Meines* is the [[genitiv]] of *mein*, so the [[adjektiv]] ends in *-en*: *meines neuen Nachbarn*."
+      fa: "*meines* شکل *mein* در [[genitiv]] است، پس [[adjektiv]] با *-en* تمام می‌شود: *meines neuen Nachbarn*."
       de: "Nach *meines* hat das Adjektiv *-en*: *meines neuen Nachbarn*."
   - id: true-3
     type: true-false
     prompt: Trotz schlechten Wetters sind viele Leute gekommen.
     answer: true
     explanation:
-      en: "No article, neuter *Genitiv*: *-en*, because *Wetters* already has its *-s*. The sentence is correct."
-      fa: "بدون حرف تعریف و با اسم خنثی در حالت *Genitiv*، صفت *-en* می‌گیرد، چون *Wetters* خودش *-s* دارد. جمله درست است."
+      en: "*Wetter* goes with *das*, and *Wetters* already has its *-s*. So with no [[artikel]] the [[adjektiv]] ends in *-en*. The sentence is correct."
+      fa: "*Wetter* با *das* می‌آید و *Wetters* خودش *-s* دارد. پس بدون [[artikel]]، [[adjektiv]] با *-en* تمام می‌شود. جمله درست است."
       de: "Ohne Artikel, neutral, Genitiv: *-en*, denn *Wetters* hat schon *-s*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Die Ergebnisse der letzte Prüfung sind gut.
     answer: false
     explanation:
-      en: "*Der Prüfung* is *Genitiv* here: *der letzten Prüfung*."
-      fa: "*der Prüfung* این‌جا در حالت *Genitiv* است: *der letzten Prüfung*."
+      en: "The results belong to the exam, so *der Prüfung* is in the [[genitiv]] here. After it the [[adjektiv]] ends in *-en*: *der letzten Prüfung*."
+      fa: "نتیجه‌ها مال امتحان است، پس *der Prüfung* این‌جا در [[genitiv]] است. بعد از آن، [[adjektiv]] با *-en* تمام می‌شود: *der letzten Prüfung*."
       de: "*Der Prüfung* ist hier Genitiv: *der letzten Prüfung*."
   - id: true-5
     type: true-false
     prompt: Wegen großer Hitze ist die Schule heute früher aus.
     answer: true
     explanation:
-      en: "No article, feminine *Genitiv*: *-er*, as in *der*. The sentence is correct."
-      fa: "بدون حرف تعریف و با اسم مؤنث در حالت *Genitiv*، صفت پایانهٔ *-er* می‌گیرد، مانند *der*. جمله درست است."
+      en: "*Hitze* goes with *die*, which becomes *der* in the [[genitiv]]. With no [[artikel]], the [[adjektiv]] takes that *-er*. The sentence is correct."
+      fa: "*Hitze* با *die* می‌آید و در [[genitiv]]، *die* می‌شود *der*. بدون [[artikel]]، [[adjektiv]] همین *-er* را می‌گیرد. جمله درست است."
       de: "Ohne Artikel, feminin, Genitiv: *-er* wie *der*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Wir bleiben wegen des ___ (kalt) Wetters zu Hause.
     answers: [kalten]
     explanation:
-      en: "After *des* the adjective ends in *-en*: *des kalten Wetters*."
-      fa: "پس از *des* صفت پایانهٔ *-en* می‌گیرد: *des kalten Wetters*."
+      en: "*Des* only appears in the [[genitiv]], and after it the [[adjektiv]] always ends in *-en*: *des kalten Wetters*."
+      fa: "*des* فقط در [[genitiv]] می‌آید و بعد از آن [[adjektiv]] همیشه با *-en* تمام می‌شود: *des kalten Wetters*."
       de: "Nach *des* hat das Adjektiv *-en*: *des kalten Wetters*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Das ist die Tasche einer ___ (neu) Kollegin.
     answers: [neuen]
     explanation:
-      en: "After *einer* in the *Genitiv* the adjective ends in *-en*."
-      fa: "پس از *einer* در حالت *Genitiv* صفت پایانهٔ *-en* می‌گیرد."
+      en: "The bag belongs to a colleague, so *eine Kollegin* is in the [[genitiv]]: *einer Kollegin*. After *einer* the [[adjektiv]] ends in *-en*: *einer neuen Kollegin*."
+      fa: "کیف مال یک همکار است، پس *eine Kollegin* در [[genitiv]] است و می‌شود *einer Kollegin*. بعد از *einer*، [[adjektiv]] با *-en* تمام می‌شود: *einer neuen Kollegin*."
       de: "Nach *einer* im Genitiv hat das Adjektiv *-en*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Die Meinung ___ (jung) Leute ist wichtig.
     answers: [junger]
     explanation:
-      en: "No article, plural *Genitiv*: *-er*, as in *der*: *junger Leute*."
-      fa: "بدون حرف تعریف و در جمع با حالت *Genitiv*، صفت پایانهٔ *-er* می‌گیرد، مانند *der*: *junger Leute*."
+      en: "*Leute* is [[plural]] with no [[artikel]]. In the [[genitiv]] the plural *die* would be *der*, so the [[adjektiv]] ends in *-er*: *junger Leute*."
+      fa: "*Leute* جمع است و [[artikel]] ندارد. در [[genitiv]]، *die* جمع می‌شد *der*، پس [[adjektiv]] با *-er* تمام می‌شود: *junger Leute*."
       de: "Ohne Artikel, Plural, Genitiv: *-er* wie *der*: *junger Leute*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Trotz ___ (stark) Regens fahren wir los.
     answers: [starken]
     explanation:
-      en: "No article, masculine *Genitiv*: *-en*, because *Regens* already shows the case."
-      fa: "بدون حرف تعریف و با اسم مذکر در حالت *Genitiv*، صفت *-en* می‌گیرد، چون *Regens* خودش حالت را نشان می‌دهد."
+      en: "*Regen* goes with *der*, and *Regens* already shows the [[genitiv]] with its *-s*. So with no [[artikel]] the [[adjektiv]] ends in *-en*: *starken Regens*."
+      fa: "*Regen* با *der* می‌آید و *Regens* با *-s* خودش [[genitiv]] را نشان می‌دهد. پس بدون [[artikel]]، [[adjektiv]] با *-en* تمام می‌شود: *starken Regens*."
       de: "Ohne Artikel, maskulin, Genitiv: *-en*, denn *Regens* zeigt den Kasus schon."
   - id: typed-1
     type: typed-answer
     prompt: "Genitiv: das kleine Kind"
     answers: [des kleinen Kindes, des kleinen Kinds]
     explanation:
-      en: "*Das* becomes *des*, the adjective ends in *-en*, and the noun takes *-(e)s*: *des kleinen Kindes*."
-      fa: "*das* به *des* تبدیل می‌شود، صفت پایانهٔ *-en* می‌گیرد و اسم *-(e)s*: *des kleinen Kindes*."
+      en: "In the [[genitiv]] *das* becomes *des*, the [[adjektiv]] ends in *-en*, and the noun takes *-es* or *-s*: *des kleinen Kindes*."
+      fa: "در [[genitiv]]، *das* می‌شود *des*، [[adjektiv]] با *-en* تمام می‌شود و اسم *-es* یا *-s* می‌گیرد: *des kleinen Kindes*."
       de: "*Das* wird zu *des*, das Adjektiv hat *-en*, das Nomen bekommt *-(e)s*: *des kleinen Kindes*."
   - id: error-1
     type: find-error
     prompt: Wegen des starke Regens kommt der Zug später.
     answer: starke
     explanation:
-      en: "After *des* the adjective ends in *-en*: *des starken Regens*."
-      fa: "پس از *des* صفت پایانهٔ *-en* می‌گیرد: *des starken Regens*."
+      en: "*Des* only appears in the [[genitiv]], and after it the [[adjektiv]] always ends in *-en*: *des starken Regens*."
+      fa: "*des* فقط در [[genitiv]] می‌آید و بعد از آن [[adjektiv]] همیشه با *-en* تمام می‌شود: *des starken Regens*."
       de: "Nach *des* hat das Adjektiv *-en*: *des starken Regens*."
   - id: error-2
     type: find-error
     prompt: Die Zimmer der kleine Kinder sind oben.
     answer: kleine
     explanation:
-      en: "*Der Kinder* is *Genitiv* plural: *der kleinen Kinder*."
-      fa: "*der Kinder* جمع و در حالت *Genitiv* است: *der kleinen Kinder*."
+      en: "The rooms belong to the children, so *die Kinder* is in the [[genitiv]]: *der Kinder*. After that *der* the [[adjektiv]] ends in *-en*: *der kleinen Kinder*."
+      fa: "اتاق‌ها مال بچه‌هاست، پس *die Kinder* در [[genitiv]] است و می‌شود *der Kinder*. بعد از این *der*، [[adjektiv]] با *-en* تمام می‌شود: *der kleinen Kinder*."
       de: "*Der Kinder* ist Genitiv Plural: *der kleinen Kinder*."
   - id: error-3
     type: find-error
     prompt: Trotz schlechtes Wetters gehen wir spazieren.
     answer: schlechtes
     explanation:
-      en: "No article, neuter *Genitiv*: *-en*, not *-es*: *trotz schlechten Wetters*."
-      fa: "بدون حرف تعریف و با اسم خنثی در حالت *Genitiv*، صفت *-en* می‌گیرد، نه *-es*: *trotz schlechten Wetters*."
+      en: "*Wetters* already shows the [[genitiv]] with its *-s*. So with no [[artikel]] the [[adjektiv]] ends in *-en*, not *-es*: *trotz schlechten Wetters*."
+      fa: "*Wetters* با *-s* خودش [[genitiv]] را نشان می‌دهد. پس بدون [[artikel]]، [[adjektiv]] با *-en* تمام می‌شود، نه *-es*: *trotz schlechten Wetters*."
       de: "Ohne Artikel, neutral, Genitiv: *-en*, nicht *-es*: *trotz schlechten Wetters*."
   - id: match-1
     type: matching
@@ -333,8 +331,8 @@ questions:
       - [das schlechte Wetter, des schlechten Wetters]
       - [die jungen Leute, der jungen Leute]
     explanation:
-      en: "With an article the *Genitiv* adjective always ends in *-en*; only the article and the noun change."
-      fa: "با حرف تعریف، صفت در حالت *Genitiv* همیشه پایانهٔ *-en* می‌گیرد و فقط حرف تعریف و اسم تغییر می‌کنند."
+      en: "With an [[artikel]], the [[adjektiv]] in the [[genitiv]] always ends in *-en*. Only the [[artikel]] and the noun change: *des starken Regens*, *der großen Hitze*."
+      fa: "با [[artikel]]، [[adjektiv]] در [[genitiv]] همیشه با *-en* تمام می‌شود. فقط [[artikel]] و اسم عوض می‌شوند: *des starken Regens*، *der großen Hitze*."
       de: "Mit Artikel hat das Adjektiv im Genitiv immer *-en*. Nur Artikel und Nomen ändern sich."
 
 review:

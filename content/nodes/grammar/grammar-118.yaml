@@ -14,34 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      The *Partizip I* is the infinitive + *-d*: *spielen*, *spielend*;
-      *lachen*, *lachend*. Before a noun it takes the usual adjective
-      endings: *das spielende Kind* (the child who is playing), *mit
-      steigendem Alter* (with rising age), *kochendes Wasser* (boiling
-      water). It says that someone or something is doing it at that moment.
-      The *Partizip II* says that it has been done: *das kochende Wasser* is
-      boiling now, *das gekochte Wasser* has been boiled. In exam tasks you
-      will often read *die folgenden Texte* (the texts that follow). The
-      *Partizip I* normally stands only before a noun. A few have become
-      ordinary adjectives and also stand after *sein*: *spannend*,
-      *anstrengend*, *dringend* (*Der Film ist spannend.*). You need to
-      understand this form when you read or hear it.
+    rule: |
+      English says "the sleeping cat" and "boiling water": the "-ing" form stands before the noun. German does the same with the [[partizip-1]]: *die schlafende Katze*, *kochendes Wasser*. It works like an [[adjektiv]] and says that someone or something is doing it right now.
+    points:
+      - |
+        To build it, add *-d* to the [[infinitiv]]: *spielen* gives *spielend*, *lachen* gives *lachend*.
+      - |
+        Before a noun it takes an ending like any [[adjektiv]]: *das spielende Kind* (the child who is playing), *mit steigendem Alter* (with rising age). In exam tasks you will often read *die folgenden Texte* (the texts that follow).
+      - |
+        The [[partizip-2]] says the opposite: that it has already been done. *Das kochende Wasser* is boiling now, *das gekochte Wasser* has been boiled.
+      - |
+        It nearly always stands before a noun. A few have become ordinary adjectives and also stand after *sein*, with no ending: *Der Film ist spannend.* *Anstrengend* (tiring) and *dringend* (urgent) are the same.
   fa:
-    rule: >
-      صفت فاعلی (*Partizip I*) از مصدر و *-d* ساخته می‌شود: *spielend* از
-      *spielen* و *lachend* از *lachen*. پیش از اسم همان پایانه‌های معمول صفت
-      را می‌گیرد: *das spielende Kind* (کودکی که بازی می‌کند)، *mit
-      steigendem Alter* (با بالا رفتن سن) و *kochendes Wasser* (آب جوش).
-      این صفت می‌گوید کسی یا چیزی همان لحظه کاری را انجام می‌دهد. صفت
-      مفعولی (*Partizip II*) می‌گوید آن کار روی چیزی انجام شده است: *das
-      kochende Wasser* الان می‌جوشد، ولی *das gekochte Wasser* جوشانده شده
-      است. صفت فاعلی در فارسی هم آشناست: *das lachende Kind* یعنی «کودک
-      خندان». در تکلیف‌های امتحان زیاد می‌خوانید: *die folgenden Texte*
-      (متن‌های زیر). صفت فاعلی معمولاً فقط پیش از اسم می‌آید. چند صفت فاعلی
-      به صفت معمولی تبدیل شده‌اند و پس از *sein* هم می‌آیند: *spannend*،
-      *anstrengend* و *dringend* (*Der Film ist spannend.*). کافی است این شکل
-      را هنگام خواندن یا شنیدن بفهمید.
+    rule: |
+      در فارسی «خندان» از «خندیدن» می‌آید و «بچهٔ خندان» یعنی بچه‌ای که همین حالا می‌خندد. در زبان آلمانی [[partizip-1]] همین کار را می‌کند: *das lachende Kind* (بچهٔ خندان)، *die schlafende Katze* (گربهٔ خوابیده). این کلمه مثل یک [[adjektiv]] پیش از اسم می‌آید و می‌گوید کسی یا چیزی همین حالا کاری را انجام می‌دهد.
+    points:
+      - |
+        برای ساختن آن، *-d* را به آخر [[infinitiv]] اضافه کنید: *spielen* می‌شود *spielend* و *lachen* می‌شود *lachend*.
+      - |
+        پیش از اسم، آخرش مثل هر [[adjektiv]] دیگری عوض می‌شود: *das spielende Kind* (بچه‌ای که بازی می‌کند)، *mit steigendem Alter* (با بالا رفتن سن). در امتحان این را زیاد می‌بینید: *die folgenden Texte* (متن‌های زیر).
+      - |
+        [[partizip-2]] برعکس می‌گوید کاری قبلاً انجام شده است. *das kochende Wasser* همین حالا می‌جوشد، ولی *das gekochte Wasser* را قبلاً جوشانده‌اند.
+      - |
+        [[partizip-1]] تقریباً همیشه پیش از اسم می‌آید. چند تا از آن‌ها [[adjektiv]] معمولی شده‌اند و بعد از *sein* هم بدون تغییر می‌آیند: *Der Film ist spannend.* (فیلم هیجان‌انگیز است). *anstrengend* (خسته‌کننده) و *dringend* (فوری) هم همین‌طورند.
   de:
     rule: >
       Das Partizip I ist der Infinitiv + *-d*: *spielen*, *spielend*;
@@ -54,6 +49,51 @@ explanations:
       steht meistens nur vor einem Nomen. Einige sind heute normale
       Adjektive und stehen auch nach *sein*: *spannend*, *anstrengend*,
       *dringend* (*Der Film ist spannend.*).
+
+# The same verb as Partizip I and Partizip II before "Wasser", each with an
+# arrow down to what it means.
+diagrams:
+  - caption:
+      en: >
+        *das kochende Wasser* and *das gekochte Wasser*. The *Partizip I* (*kochend*) says what is happening now: the water is boiling. The *Partizip II* (*gekocht*) says what has already been done: someone has boiled the water.
+      fa: >
+        *kochend* یک *Partizip I* (صفت فاعلی) است: *das kochende Wasser* همین حالا می‌جوشد. *gekocht* یک *Partizip II* (صفت مفعولی) است: *das gekochte Wasser* را کسی قبلاً جوشانده است.
+      de: >
+        *Das kochende Wasser* kocht jetzt: Partizip I. *Das gekochte Wasser* hat jemand schon gekocht: Partizip II.
+    labels:
+      now:
+        en: happening now
+        fa: همین حالا
+        de: passiert jetzt
+      done:
+        en: already done
+        fa: قبلاً انجام شده
+        de: schon passiert
+    svg: |
+      <svg viewBox="0 0 320 258">
+        <!-- das kochende Wasser -->
+        <rect class="surface" x="30" y="8" width="56" height="36"/>
+        <rect class="shade" x="90" y="8" width="112" height="36"/>
+        <rect class="surface" x="206" y="8" width="84" height="36"/>
+        <text class="label" x="58" y="32" text-anchor="middle">das</text>
+        <text class="label" x="146" y="32" text-anchor="middle">kochende</text>
+        <text class="label" x="248" y="32" text-anchor="middle">Wasser</text>
+        <polyline class="line" points="146,48 146,64"/>
+        <polygon class="line" points="140,62 152,62 146,72"/>
+        <text class="label" x="160" y="94" text-anchor="middle">Das Wasser kocht.</text>
+        <text class="note" x="160" y="116" text-anchor="middle">{{now}}</text>
+        <!-- das gekochte Wasser -->
+        <rect class="surface" x="30" y="136" width="56" height="36"/>
+        <rect class="shade" x="90" y="136" width="112" height="36"/>
+        <rect class="surface" x="206" y="136" width="84" height="36"/>
+        <text class="label" x="58" y="160" text-anchor="middle">das</text>
+        <text class="label" x="146" y="160" text-anchor="middle">gekochte</text>
+        <text class="label" x="248" y="160" text-anchor="middle">Wasser</text>
+        <polyline class="line" points="146,176 146,192"/>
+        <polygon class="line" points="140,190 152,190 146,200"/>
+        <text class="label" x="160" y="222" text-anchor="middle">Jemand hat das Wasser gekocht.</text>
+        <text class="note" x="160" y="244" text-anchor="middle">{{done}}</text>
+      </svg>
 
 # How the form is made, with one example each; the last row is one of the
 # forms that are ordinary adjectives now and also stand after "sein".
@@ -104,20 +144,20 @@ mistakes:
   - wrong: Das Kind ist spielend.
     right: Das Kind spielt.
     why:
-      en: "A *Partizip I* such as *spielend* stands before a noun, not after *sein*. Use the verb: *Das Kind spielt.*"
-      fa: "صفت فاعلی‌ای مانند *spielend* پیش از اسم می‌آید، نه پس از *sein*. خود فعل را به کار ببرید: *Das Kind spielt.*"
+      en: "A [[partizip-1]] such as *spielend* stands before a noun, not after *sein*. To say what the child is doing, use the verb: *Das Kind spielt.*"
+      fa: "[[partizip-1]] مثل *spielend* پیش از اسم می‌آید، نه بعد از *sein*. برای این‌که بگویید بچه چه می‌کند، خود فعل را به کار ببرید: *Das Kind spielt.*"
       de: "Ein Partizip I wie *spielend* steht vor einem Nomen, nicht nach *sein*. Man sagt: *Das Kind spielt.*"
   - wrong: Das Wasser kocht. Vorsicht, gekochtes Wasser!
     right: Das Wasser kocht. Vorsicht, kochendes Wasser!
     why:
-      en: "The water is boiling now, so the *Partizip I*: *kochendes Wasser*. *Gekochtes Wasser* has been boiled before."
-      fa: "آب الان می‌جوشد، پس صفت فاعلی می‌آید: *kochendes Wasser*. *gekochtes Wasser* آبی است که پیش‌تر جوشانده شده است."
+      en: "The water is boiling now, so it is the [[partizip-1]]: *kochendes Wasser*. *Gekochtes Wasser* is water that was boiled earlier."
+      fa: "آب همین حالا می‌جوشد، پس [[partizip-1]] می‌آید: *kochendes Wasser*. *gekochtes Wasser* آبی است که قبلاً جوشانده شده است."
       de: "Das Wasser kocht jetzt, darum Partizip I: *kochendes Wasser*. *Gekochtes Wasser* hat schon vorher gekocht."
   - wrong: Der Film ist sehr spannende.
     right: Der Film ist sehr spannend.
     why:
-      en: "After *sein*, *spannend* is an ordinary adjective with no ending."
-      fa: "پس از *sein*، *spannend* صفتی معمولی و بدون پایانه است."
+      en: "After *sein*, *spannend* is an ordinary [[adjektiv]] and takes no ending: *Der Film ist sehr spannend.*"
+      fa: "بعد از *sein*، *spannend* یک [[adjektiv]] معمولی است و عوض نمی‌شود: *Der Film ist sehr spannend.*"
       de: "Nach *sein* ist *spannend* ein normales Adjektiv ohne Endung."
 
 # 22 questions, recognise only: no typed answers and no word ordering.
@@ -128,8 +168,8 @@ questions:
     options: [Meine Tochter hat gespielt., Meine Tochter spielt gerade., Man spielt mit meiner Tochter.]
     answer: Meine Tochter spielt gerade.
     explanation:
-      en: "*Spielend* is the *Partizip I*: the child is playing at this moment."
-      fa: "*spielend* صفت فاعلی است: کودک همین حالا بازی می‌کند."
+      en: "*Spielend* is a [[partizip-1]]: the child is playing at this moment."
+      fa: "*spielend* یک [[partizip-1]] است: بچه همین حالا بازی می‌کند."
       de: "*Spielend* ist das Partizip I: Das Kind spielt jetzt."
   - id: choice-2
     type: multiple-choice
@@ -137,8 +177,8 @@ questions:
     options: [Das Wasser ist sehr heiß., Das Wasser ist kalt., Man muss das Wasser noch kochen.]
     answer: Das Wasser ist sehr heiß.
     explanation:
-      en: "*Kochendes Wasser* is boiling right now, so it is very hot."
-      fa: "*kochendes Wasser* همین حالا در حال جوشیدن است، پس خیلی داغ است."
+      en: "*Kochend* is a [[partizip-1]]: the water is boiling right now, so it is very hot."
+      fa: "*kochend* یک [[partizip-1]] است: آب همین حالا می‌جوشد، پس خیلی داغ است."
       de: "*Kochendes Wasser* kocht gerade. Es ist sehr heiß."
   - id: choice-3
     type: multiple-choice
@@ -146,8 +186,8 @@ questions:
     options: [Junge Leute schlafen weniger., Alte Leute schlafen mehr., "Wenn man älter wird, schläft man oft weniger."]
     answer: Wenn man älter wird, schläft man oft weniger.
     explanation:
-      en: "*Mit steigendem Alter*: while your age goes up, as you get older."
-      fa: "*mit steigendem Alter* یعنی هم‌زمان با بالا رفتن سن، وقتی آدم پیرتر می‌شود."
+      en: "*Steigend* comes from *steigen* (to rise). *Mit steigendem Alter* means while your age goes up: as you get older."
+      fa: "*steigend* از *steigen* (بالا رفتن) می‌آید. *mit steigendem Alter* یعنی هم‌زمان با بالا رفتن سن، وقتی آدم پیرتر می‌شود."
       de: "*Mit steigendem Alter* heißt: wenn man älter wird."
   - id: choice-4
     type: multiple-choice
@@ -156,7 +196,7 @@ questions:
     answer: die nächsten Texte
     explanation:
       en: "*Folgend* comes from *folgen* (to follow): the texts that come next."
-      fa: "*folgend* از *folgen* (دنبال آمدن) است: متن‌هایی که پس از این می‌آیند."
+      fa: "*folgend* از *folgen* (دنبال آمدن) می‌آید: متن‌هایی که بعد از این می‌آیند."
       de: "*Folgend* kommt von *folgen*: die Texte, die jetzt kommen."
   - id: choice-5
     type: multiple-choice
@@ -164,8 +204,8 @@ questions:
     options: [gesungen, singen, singend]
     answer: singend
     explanation:
-      en: "The *Partizip I* is the infinitive + *-d*: *singend*. *Gesungen* is the *Partizip II*."
-      fa: "صفت فاعلی همان مصدر و *-d* است: *singend*. *gesungen* صفت مفعولی است."
+      en: "The [[partizip-1]] is the [[infinitiv]] + *-d*: *singend*. *Gesungen* is the [[partizip-2]]."
+      fa: "[[partizip-1]] همان [[infinitiv]] با یک *-d* در آخر است: *singend*. *gesungen* یک [[partizip-2]] است."
       de: "Das Partizip I ist der Infinitiv + *-d*: *singend*. *Gesungen* ist das Partizip II."
   - id: choice-6
     type: multiple-choice
@@ -173,8 +213,8 @@ questions:
     options: [Sie schläft., Sie ist jetzt wach., Sie möchte gleich schlafen.]
     answer: Sie schläft.
     explanation:
-      en: "*Schlafend* is the *Partizip I*: the cat is asleep right now."
-      fa: "*schlafend* صفت فاعلی است: گربه همین حالا خواب است."
+      en: "*Schlafend* is a [[partizip-1]]: the cat is asleep right now."
+      fa: "*schlafend* یک [[partizip-1]] است: گربه همین حالا خواب است."
       de: "*Schlafend* ist das Partizip I: Die Katze schläft jetzt."
   - id: gap-1
     type: gap-fill
@@ -182,8 +222,8 @@ questions:
     options: [geschlafene, schlafende]
     answer: schlafende
     explanation:
-      en: "The baby is sleeping now: the *Partizip I* *schlafend*, with *-e* after *das*."
-      fa: "نوزاد همین حالا خواب است: صفت فاعلی *schlafend* با پایانهٔ *-e* پس از *das*."
+      en: "The baby is sleeping now, so it is the [[partizip-1]] *schlafend*. After *das* it ends in *-e*: *das schlafende Baby*."
+      fa: "نوزاد همین حالا خواب است، پس [[partizip-1]] می‌آید، یعنی *schlafend*. بعد از *das* با *-e* تمام می‌شود: *das schlafende Baby*."
       de: "Das Baby schläft jetzt: Partizip I *schlafend*, mit *-e* nach *das*."
   - id: gap-2
     type: gap-fill
@@ -191,8 +231,8 @@ questions:
     options: [folgenden, gefolgten]
     answer: folgenden
     explanation:
-      en: "*Die folgenden Fragen* are the questions that come next, a common phrase in exam tasks."
-      fa: "*die folgenden Fragen* یعنی پرسش‌هایی که پس از این می‌آیند؛ عبارتی رایج در تکلیف‌های امتحان."
+      en: "*Die folgenden Fragen* are the questions that come next. You often read this in exam tasks."
+      fa: "*die folgenden Fragen* یعنی سؤال‌هایی که بعد از این می‌آیند. این را در امتحان زیاد می‌خوانید."
       de: "*Die folgenden Fragen* sind die Fragen, die jetzt kommen. Das liest man oft in Prüfungen."
   - id: gap-3
     type: gap-fill
@@ -200,8 +240,8 @@ questions:
     options: [spannende, spannenden, spannend]
     answer: spannend
     explanation:
-      en: "After *sein*, *spannend* is an ordinary adjective with no ending."
-      fa: "پس از *sein*، *spannend* صفتی معمولی و بدون پایانه است."
+      en: "After *sein*, *spannend* is an ordinary [[adjektiv]] and takes no ending."
+      fa: "بعد از *sein*، *spannend* یک [[adjektiv]] معمولی است و عوض نمی‌شود."
       de: "Nach *sein* ist *spannend* ein normales Adjektiv ohne Endung."
   - id: gap-4
     type: gap-fill
@@ -209,8 +249,8 @@ questions:
     options: [spielend, spielende, spielenden]
     answer: spielende
     explanation:
-      en: "Before a noun the *Partizip I* takes an ending: after *das* in the *Nominativ*, *-e*."
-      fa: "صفت فاعلی پیش از اسم پایانه می‌گیرد: پس از *das* در حالت *Nominativ*، *-e*."
+      en: "Before a noun the [[partizip-1]] takes an ending. *Das* does not change in the [[nominativ]], so it ends in *-e*: *das spielende Kind*."
+      fa: "پیش از اسم، آخر [[partizip-1]] عوض می‌شود. *das* در [[nominativ]] عوض نمی‌شود، پس با *-e* تمام می‌شود: *das spielende Kind*."
       de: "Vor einem Nomen hat das Partizip I eine Endung: nach *das* im Nominativ *-e*."
   - id: gap-5
     type: gap-fill
@@ -218,8 +258,8 @@ questions:
     options: [dringende, dringend, dringenden]
     answer: dringende
     explanation:
-      en: "Before a noun *dringend* takes the ending: after *eine*, *-e*."
-      fa: "*dringend* پیش از اسم پایانه می‌گیرد: پس از *eine*، *-e*."
+      en: "Before a noun *dringend* takes an ending like any [[adjektiv]]. After *eine* it is *-e*: *eine dringende Frage*."
+      fa: "پیش از اسم، آخر *dringend* مثل هر [[adjektiv]] دیگری عوض می‌شود. بعد از *eine* با *-e* تمام می‌شود: *eine dringende Frage*."
       de: "Vor einem Nomen hat *dringend* eine Endung: nach *eine* *-e*."
   - id: gap-6
     type: gap-fill
@@ -227,72 +267,72 @@ questions:
     options: [kochendes, gekochtes]
     answer: kochendes
     explanation:
-      en: "It is boiling now, so the *Partizip I*: *kochendes Wasser*."
-      fa: "آب الان می‌جوشد، پس صفت فاعلی می‌آید: *kochendes Wasser*."
+      en: "The water is boiling now, so it is the [[partizip-1]]: *kochendes Wasser*."
+      fa: "آب همین حالا می‌جوشد، پس [[partizip-1]] می‌آید: *kochendes Wasser*."
       de: "Es kocht jetzt, darum Partizip I: *kochendes Wasser*."
   - id: true-1
     type: true-false
     prompt: Die Arbeit ist anstrengend.
     answer: true
     explanation:
-      en: "*Anstrengend* is an ordinary adjective now and may stand after *sein*. The sentence is correct."
-      fa: "*anstrengend* اکنون صفتی معمولی است و پس از *sein* هم می‌آید. جمله درست است."
+      en: "*Anstrengend* has become an ordinary [[adjektiv]] and may stand after *sein*. The sentence is correct."
+      fa: "*anstrengend* یک [[adjektiv]] معمولی شده است و بعد از *sein* هم می‌آید. جمله درست است."
       de: "*Anstrengend* ist heute ein normales Adjektiv und steht auch nach *sein*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Das Kind ist spielend.
     answer: false
     explanation:
-      en: "*Spielend* stands before a noun, not after *sein*: *Das Kind spielt.*"
-      fa: "*spielend* پیش از اسم می‌آید، نه پس از *sein*: *Das Kind spielt.*"
+      en: "*Spielend* stands before a noun, not after *sein*. To say what the child is doing, use the verb: *Das Kind spielt.*"
+      fa: "*spielend* پیش از اسم می‌آید، نه بعد از *sein*. برای این‌که بگویید بچه چه می‌کند، خود فعل را به کار ببرید: *Das Kind spielt.*"
       de: "*Spielend* steht vor einem Nomen, nicht nach *sein*: *Das Kind spielt.*"
   - id: true-3
     type: true-false
     prompt: Wir sehen eine schlafende Katze.
     answer: true
     explanation:
-      en: "*Schlafend* + *-e* after *eine*. The sentence is correct."
-      fa: "*schlafend* با پایانهٔ *-e* پس از *eine*. جمله درست است."
+      en: "After *eine*, *schlafend* ends in *-e*: *eine schlafende Katze*. The sentence is correct."
+      fa: "*schlafend* بعد از *eine* با *-e* تمام می‌شود: *eine schlafende Katze*. جمله درست است."
       de: "*Schlafend* + *-e* nach *eine*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Das war ein spannend Film.
     answer: false
     explanation:
-      en: "Before a noun *spannend* needs an ending: *ein spannender Film*."
-      fa: "*spannend* پیش از اسم پایانه لازم دارد: *ein spannender Film*."
+      en: "Before a noun *spannend* needs an ending. *Film* goes with *der* and nothing is added to *ein*, so: *ein spannender Film*."
+      fa: "پیش از اسم، آخر *spannend* عوض می‌شود. *Film* با *der* می‌آید و به *ein* چیزی اضافه نشده است، پس: *ein spannender Film*."
       de: "Vor einem Nomen braucht *spannend* eine Endung: *ein spannender Film*."
   - id: true-5
     type: true-false
     prompt: Mit steigendem Alter braucht man mehr Ruhe.
     answer: true
     explanation:
-      en: "*Mit* takes the *Dativ*; without an article *steigend* takes *-em*. The sentence is correct."
-      fa: "*mit* با حالت *Dativ* می‌آید و بدون حرف تعریف، *steigend* پایانهٔ *-em* می‌گیرد. جمله درست است."
+      en: "*Mit* takes the [[dativ]], and *Alter* goes with *das*: *dem Alter*. With no [[artikel]], *steigend* takes the end of *dem*: *steigendem*. The sentence is correct."
+      fa: "*mit* با [[dativ]] می‌آید و *Alter* با *das* می‌آید، پس *dem Alter*. بدون [[artikel]]، *steigend* آخر *dem* را می‌گیرد: *steigendem*. جمله درست است."
       de: "Nach *mit* steht der Dativ. Ohne Artikel hat *steigend* *-em*. Der Satz ist richtig."
   - id: error-1
     type: find-error
     prompt: Das spielend Kind lacht laut.
     answer: spielend
     explanation:
-      en: "Before a noun the *Partizip I* needs an ending: *das spielende Kind*."
-      fa: "صفت فاعلی پیش از اسم پایانه لازم دارد: *das spielende Kind*."
+      en: "Before a noun the [[partizip-1]] needs an ending: *das spielende Kind*."
+      fa: "پیش از اسم، آخر [[partizip-1]] عوض می‌شود: *das spielende Kind*."
       de: "Vor einem Nomen braucht das Partizip I eine Endung: *das spielende Kind*."
   - id: error-2
     type: find-error
     prompt: Der Film war sehr spannender.
     answer: spannender
     explanation:
-      en: "After *sein* there is no ending: *Der Film war sehr spannend.*"
-      fa: "پس از *sein* پایانه‌ای نمی‌آید: *Der Film war sehr spannend.*"
+      en: "After *sein* the [[adjektiv]] takes no ending: *Der Film war sehr spannend.*"
+      fa: "بعد از *sein*، [[adjektiv]] عوض نمی‌شود: *Der Film war sehr spannend.*"
       de: "Nach *sein* gibt es keine Endung: *Der Film war sehr spannend.*"
   - id: error-3
     type: find-error
     prompt: Ich habe einen dringend Termin beim Arzt.
     answer: dringend
     explanation:
-      en: "Before a noun *dringend* needs an ending: *einen dringenden Termin*."
-      fa: "*dringend* پیش از اسم پایانه لازم دارد: *einen dringenden Termin*."
+      en: "Before a noun *dringend* needs an ending. After *einen* it is *-en*: *einen dringenden Termin*."
+      fa: "پیش از اسم، آخر *dringend* عوض می‌شود. بعد از *einen* با *-en* تمام می‌شود: *einen dringenden Termin*."
       de: "Vor einem Nomen braucht *dringend* eine Endung: *einen dringenden Termin*."
   - id: match-1
     type: matching
@@ -302,8 +342,8 @@ questions:
       - [der lachende Mann, Der Mann lacht.]
       - [die steigenden Preise, Die Preise steigen.]
     explanation:
-      en: "Each *Partizip I* says what the person or thing is doing: *spielend*, the child plays."
-      fa: "هر صفت فاعلی می‌گوید آن کس یا آن چیز چه می‌کند: *spielend*، یعنی کودک بازی می‌کند."
+      en: "Each [[partizip-1]] says what the person or thing is doing right now: *das spielende Kind* is a child who is playing."
+      fa: "هر [[partizip-1]] می‌گوید آن آدم یا آن چیز همین حالا چه می‌کند: *das spielende Kind* یعنی بچه‌ای که بازی می‌کند."
       de: "Jedes Partizip I sagt, was die Person oder die Sache gerade macht: *spielend*, das Kind spielt."
   - id: match-2
     type: matching
@@ -313,8 +353,8 @@ questions:
       - [das lesende Kind, Das Kind liest gerade.]
       - [das gelesene Buch, Jemand hat das Buch gelesen.]
     explanation:
-      en: "The *Partizip I* (*kochend*, *lesend*) says what is going on now; the *Partizip II* (*gekocht*, *gelesen*) what has been done."
-      fa: "صفت فاعلی (*kochend*، *lesend*) می‌گوید الان چه می‌گذرد و صفت مفعولی (*gekocht*، *gelesen*) می‌گوید چه کاری انجام شده است."
+      en: "The [[partizip-1]] (*kochend*, *lesend*) says what is going on now. The [[partizip-2]] (*gekocht*, *gelesen*) says what has already been done."
+      fa: "[[partizip-1]] (*kochend*، *lesend*) می‌گوید الان چه اتفاقی می‌افتد. [[partizip-2]] (*gekocht*، *gelesen*) می‌گوید چه کاری قبلاً انجام شده است."
       de: "Das Partizip I (*kochend*, *lesend*) sagt, was jetzt passiert. Das Partizip II (*gekocht*, *gelesen*) sagt, was man gemacht hat."
 
 review:

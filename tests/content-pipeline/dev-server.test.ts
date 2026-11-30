@@ -1,4 +1,4 @@
-import { readFile, realpath, rename, writeFile } from 'node:fs/promises'
+import { readdir, readFile, realpath, rename, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { createServer, type ViteDevServer } from 'vite'
 import { afterEach, expect, test, vi } from 'vitest'
@@ -49,6 +49,20 @@ test('the dev server compiles the content once and serves every file from it unt
   expect((await get('nodes/grammar-001.json')).status).toBe(200)
   expect((await get('search/en.json')).status).toBe(200)
   expect((await get('nodes/no-such-node.json')).status).toBe(404)
+  expect(compiled.times).toBe(1)
+
+  // The watcher can report files and folders that were there, unchanged, before it started (on Linux it
+  // does, when it reads a folder twice): a file that has not changed since the compile is not compiled again.
+  const audio = (await readdir(path.join(content, 'audio')))[0] ?? ''
+  for (const [event, unchanged] of [
+    ['add', 'chapters.yaml'],
+    ['change', 'glossary.yaml'],
+    ['addDir', 'vocabulary'],
+    ['add', `audio/${audio}`],
+  ]) {
+    server?.watcher.emit('all', event, path.join(content, unchanged ?? ''))
+  }
+  expect((await get('index.json')).status).toBe(200)
   expect(compiled.times).toBe(1)
 
   // A changed node file is compiled again, and the next request sees it.
