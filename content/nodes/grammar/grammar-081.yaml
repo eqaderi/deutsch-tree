@@ -17,8 +17,14 @@ explanations:
     rule: |
       Like English "I", "you" and "she", a [[personalpronomen]] stands for a person or a thing. In this topic it is the [[subjekt]] of the sentence, so it is in the [[nominativ]]: *Wir lernen Deutsch.* German has nine: *ich*, *du*, *er*, *sie*, *es*, *wir*, *ihr*, *sie* and *Sie*.
     points:
-      - |
-        English has one "you"; German has three. Say *du* to family, friends and children, *ihr* to several of them, and *Sie* to adults you do not know well. *Sie* is the same for one person or several, and always has a capital letter.
+      - text: 'English has one "you"; German has three:'
+        lines:
+          - label: "*du*"
+            text: "for family, friends and children"
+          - label: "*ihr*"
+            text: "for several of them"
+          - label: "*Sie*"
+            text: "for adults you do not know well, one or several, always with a capital letter"
       - |
         For a thing, the pronoun follows the [[artikel]] of the noun: *der* becomes *er*, *die* becomes *sie*, *das* becomes *es*. A table is *der Tisch*, so it is *er*: *Der Tisch ist neu. Er ist schön.* English says "it" for every thing; German does not.
       - |
@@ -27,10 +33,14 @@ explanations:
     rule: |
       [[personalpronomen]] مثل «من»، «تو» و «او» در فارسی، جای اسم یک آدم یا یک چیز را می‌گیرد. در این موضوع این کلمه [[subjekt]] جمله است، پس در [[nominativ]] می‌آید: *Wir lernen Deutsch.* (ما آلمانی یاد می‌گیریم). زبان آلمانی نُه کلمه از این نوع دارد: *ich*، *du*، *er*، *sie*، *es*، *wir*، *ihr*، *sie* و *Sie*.
     points:
-      - |
-        با خانواده، دوستان و بچه‌ها *du* می‌گویید، مثل «تو» در فارسی. با بزرگسالی که او را خوب نمی‌شناسید *Sie* رسمی می‌گویید، مثل «شما». *Sie* رسمی همیشه با حرف بزرگ نوشته می‌شود.
-      - |
-        در فارسی «شما» هم برای چند نفر است و هم رسمی. در زبان آلمانی این دو جدا هستند: به چند دوست *ihr* می‌گویید، ولی *Sie* رسمی برای یک نفر و چند نفر یکی است.
+      - text: "در فارسی «شما» هم برای چند نفر است و هم رسمی. در زبان آلمانی این دو جدا هستند:"
+        lines:
+          - label: "*du*"
+            text: "برای خانواده، دوستان و بچه‌ها، مثل «تو»"
+          - label: "*ihr*"
+            text: "برای چند نفر از همین آدم‌ها"
+          - label: "*Sie* رسمی"
+            text: "برای بزرگسالی که او را خوب نمی‌شناسید، یک نفر یا چند نفر، مثل «شما»؛ همیشه با حرف بزرگ نوشته می‌شود"
       - |
         برای یک چیز، [[personalpronomen]] به [[artikel]] اسم بستگی دارد: *der* می‌شود *er*، *die* می‌شود *sie* و *das* می‌شود *es*. پس برای *der Tisch* (میز) *er* می‌گویید: *Der Tisch ist neu. Er ist schön.* (میز نو است؛ قشنگ است). در فارسی برای هر چیزی «آن» می‌گوییم، ولی در زبان آلمانی نه.
       - |
