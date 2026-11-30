@@ -19,8 +19,10 @@ explanations:
     points:
       - |
         *Kein* takes the place of *ein*: *Das ist ein Tisch. – Das ist kein Tisch.* A noun with no [[artikel]] gets *kein* in front of it: *Er ist Lehrer. – Er ist kein Lehrer.*
-      - |
-        *Kein* has the forms of *ein*: *kein* for [[maskulin]] and [[neutral]] nouns, and *keine* for [[feminin]] ones: *kein Tisch*, *keine Lampe*.
+      - text: "*Kein* has the forms of *ein*:"
+        lines:
+          - { label: "*kein*", text: "[[maskulin]] and [[neutral]] nouns: *kein Tisch*, *kein Buch*" }
+          - { label: "*keine*", text: "[[feminin]] nouns: *keine Lampe*" }
       - |
         Unlike *ein*, *kein* has a [[plural]], and it is always *keine*: *keine Äpfel*.
   fa:
@@ -29,8 +31,10 @@ explanations:
     points:
       - |
         *kein* جای *ein* را می‌گیرد: *Das ist ein Tisch. – Das ist kein Tisch.* اسمی هم که [[artikel]] ندارد، *kein* می‌گیرد: *Er ist Lehrer. – Er ist kein Lehrer.*
-      - |
-        *kein* همان شکل‌های *ein* را دارد: *kein Tisch*، *kein Buch*، *keine Lampe*. شکل *keine* برای اسم [[feminin]] است و *kein* برای اسم [[maskulin]] و [[neutral]].
+      - text: "*kein* همان شکل‌های *ein* را دارد:"
+        lines:
+          - { label: "*kein*", text: "برای اسم [[maskulin]] و [[neutral]]: *kein Tisch*، *kein Buch*" }
+          - { label: "*keine*", text: "برای اسم [[feminin]]: *keine Lampe*" }
       - |
         برخلاف *ein*، *kein* شکل [[plural]] هم دارد و آن همیشه *keine* است: *keine Äpfel*.
   de:
