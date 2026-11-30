@@ -14,24 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Es gibt* says that something exists or is to be found somewhere: "there
-      is", "there are". *Es* never changes and the verb is always *gibt*,
-      also with a plural: *Es gibt viele Cafés.* What there is stands in the
-      *Akkusativ*, so a masculine noun changes: *ein* becomes *einen*, *kein*
-      becomes *keinen* (*Hier gibt es keinen Aufzug.*). When another part
-      fills position 1, or in a question, *es* comes right after *gibt*:
-      *Hier gibt es …*, *Gibt es hier ein Café?*
+    rule: |
+      English says "there is" for one thing and "there are" for several. German says *es gibt* for both: *Es gibt einen Park.* Neither *es* nor *gibt* ever changes, also before a [[plural]]: *Es gibt viele Cafés.*
+    points:
+      - |
+        What there is comes after *es gibt*, in the [[akkusativ]]. With a noun that goes with *der*, *ein* becomes *einen* and *kein* becomes *keinen*: *Hier gibt es keinen Aufzug.*
+      - |
+        With *die*, with *das* and in the [[plural]], nothing changes: *eine Apotheke*, *ein Café*, *keine Eier*.
+      - |
+        *Gibt* stays in [[position-2]]. When another part such as *hier* comes first, *es* goes right after *gibt*: *Hier gibt es ein Café.*
+      - |
+        In a [[ja-nein-frage]], *gibt* comes first and *es* right after it: *Gibt es hier ein Café?*
   fa:
-    rule: >
-      *es gibt* می‌گوید چیزی وجود دارد یا جایی پیدا می‌شود؛ مانند «هست» و
-      «وجود دارد» در فارسی. *es* هرگز تغییر نمی‌کند و فعل همیشه *gibt* است،
-      حتی با اسم جمع: *Es gibt viele Cafés.* آنچه وجود دارد در حالت
-      *Akkusativ* (حالت مفعولی) می‌آید، پس اسم مذکر تغییر می‌کند: *ein* به
-      *einen* و *kein* به *keinen* تبدیل می‌شود (*Hier gibt es keinen
-      Aufzug.*). اگر جزء دیگری جایگاه اول را پر کند، یا در جملهٔ پرسشی، *es*
-      بلافاصله پس از *gibt* می‌آید: *Hier gibt es …*، *Gibt es hier ein
-      Café?*
+    rule: |
+      در فارسی می‌گوییم «این‌جا یک پارک هست» یا «مغازه‌های زیادی هست». در زبان آلمانی برای همهٔ این‌ها *es gibt* به کار می‌رود: *Es gibt einen Park.* (یک پارک هست). در این ساخت *es* و *gibt* هیچ‌وقت عوض نمی‌شوند، حتی با اسم [[plural]]: *Es gibt viele Cafés.*
+    points:
+      - |
+        چیزی که هست بعد از *es gibt* می‌آید و در [[akkusativ]] است. اگر این اسم با *der* بیاید، *ein* می‌شود *einen* و *kein* می‌شود *keinen*: *Hier gibt es keinen Aufzug.* (این‌جا آسانسور نیست).
+      - |
+        با *die*، با *das* و در [[plural]] چیزی عوض نمی‌شود: *eine Apotheke*، *ein Café*، *keine Eier*.
+      - |
+        *gibt* در [[position-2]] می‌ماند. اگر بخش دیگری مثل *hier* (این‌جا) اول جمله بیاید، *es* درست بعد از *gibt* می‌آید: *Hier gibt es ein Café.*
+      - |
+        در [[ja-nein-frage]]، *gibt* اول جمله می‌آید و *es* درست بعد از آن: *Gibt es hier ein Café?* (این‌جا کافه‌ای هست؟)
   de:
     rule: >
       Mit *es gibt* sagt man, dass etwas da ist. *Es* bleibt immer gleich,
@@ -40,6 +45,24 @@ explanations:
       und *kein* zu *keinen* (*Hier gibt es keinen Aufzug.*). Steht etwas
       anderes auf Position 1 oder ist es eine Frage, kommt *es* direkt nach
       *gibt*: *Hier gibt es …*, *Gibt es hier ein Café?*
+
+patterns:
+  - slots:
+      - de: Es
+        role: subject
+      - de: gibt
+        role: verb
+      - de: einen Park
+        role: object
+  - slots:
+      - de: Hier
+        role: other
+      - de: gibt
+        role: verb
+      - de: es
+        role: subject
+      - de: einen Park
+        role: object
 
 table:
   columns:
@@ -84,26 +107,26 @@ mistakes:
   - wrong: Hier gibt es ein Park.
     right: Hier gibt es einen Park.
     why:
-      en: "After *es gibt* comes the *Akkusativ*: masculine *ein* becomes *einen*."
-      fa: "پس از *es gibt* حالت *Akkusativ* می‌آید: *ein* مذکر به *einen* تبدیل می‌شود."
+      en: "After *es gibt* comes the [[akkusativ]]. *Park* goes with *der*, so *ein* becomes *einen*."
+      fa: "بعد از *es gibt* اسم در [[akkusativ]] می‌آید. *Park* با *der* می‌آید، پس *ein* می‌شود *einen*."
       de: "Nach *es gibt* steht der Akkusativ: Maskulin wird *ein* zu *einen*."
   - wrong: Es geben viele Cafés.
     right: Es gibt viele Cafés.
     why:
-      en: "The verb is always *gibt*, also before a plural."
-      fa: "فعل همیشه *gibt* است، حتی پیش از اسم جمع."
+      en: "The verb is always *gibt*, also before a [[plural]]: *Es gibt viele Cafés.*"
+      fa: "فعل همیشه *gibt* است، حتی پیش از اسم [[plural]]: *Es gibt viele Cafés.* در فارسی هم می‌گوییم «کافه‌های زیادی هست»."
       de: "Das Verb ist immer *gibt*, auch mit Plural."
   - wrong: In diesem Haus gibt es kein Aufzug.
     right: In diesem Haus gibt es keinen Aufzug.
     why:
-      en: "*Der Aufzug* is masculine, so *kein* becomes *keinen* in the *Akkusativ*."
-      fa: "*Aufzug* اسم مذکر (*der*) است، پس *kein* در حالت *Akkusativ* می‌شود *keinen*."
+      en: "*Aufzug* goes with *der*, so in the [[akkusativ]] *kein* becomes *keinen*."
+      fa: "*Aufzug* با *der* می‌آید، پس در [[akkusativ]]، *kein* می‌شود *keinen*."
       de: "*Der Aufzug* ist maskulin. Im Akkusativ wird *kein* zu *keinen*."
   - wrong: Hier es gibt ein Kino.
     right: Hier gibt es ein Kino.
     why:
-      en: "*Gibt* stays in position 2, so *es* comes after it."
-      fa: "*gibt* در جایگاه دوم می‌ماند، پس *es* پس از آن می‌آید."
+      en: "*Gibt* stays in [[position-2]], so *es* comes after it: *Hier gibt es ein Kino.*"
+      fa: "*gibt* در [[position-2]] می‌ماند، پس *es* بعد از آن می‌آید: *Hier gibt es ein Kino.*"
       de: "*Gibt* steht auf Position 2, *es* kommt danach."
 
 # 21 questions, every question type.
@@ -114,8 +137,8 @@ questions:
     options: [einen, ein, einem]
     answer: einen
     explanation:
-      en: "*Der Park* is masculine, and after *es gibt* comes the *Akkusativ*: *einen Park*."
-      fa: "*Park* اسم مذکر (*der*) است و پس از *es gibt* حالت *Akkusativ* می‌آید: *einen Park*."
+      en: "*Park* goes with *der*, and after *es gibt* comes the [[akkusativ]]: *einen Park*."
+      fa: "*Park* با *der* می‌آید و بعد از *es gibt* اسم در [[akkusativ]] است: *einen Park*."
       de: "*Der Park* ist maskulin. Nach *es gibt* steht der Akkusativ: *einen Park*."
   - id: gap-2
     type: gap-fill
@@ -123,8 +146,8 @@ questions:
     options: [keinen, kein, keiner]
     answer: keinen
     explanation:
-      en: "*Der Supermarkt* is masculine: in the *Akkusativ*, *kein* becomes *keinen*."
-      fa: "*Supermarkt* اسم مذکر (*der*) است: در حالت *Akkusativ*، *kein* می‌شود *keinen*."
+      en: "*Supermarkt* goes with *der*, so in the [[akkusativ]] *kein* becomes *keinen*."
+      fa: "*Supermarkt* با *der* می‌آید، پس در [[akkusativ]]، *kein* می‌شود *keinen*."
       de: "*Der Supermarkt* ist maskulin. Im Akkusativ wird *kein* zu *keinen*."
   - id: gap-3
     type: gap-fill
@@ -132,8 +155,8 @@ questions:
     options: [gibt, geben, gebt]
     answer: gibt
     explanation:
-      en: "The verb is always *gibt*, also before a plural like *viele Cafés*."
-      fa: "فعل همیشه *gibt* است، حتی پیش از اسم جمعی مانند *viele Cafés*."
+      en: "The verb is always *gibt*, also when a [[plural]] such as *viele Cafés* follows."
+      fa: "فعل همیشه *gibt* است، حتی وقتی بعد از آن اسم [[plural]] بیاید، مثل *viele Cafés*."
       de: "Das Verb ist immer *gibt*, auch mit Plural wie *viele Cafés*."
   - id: gap-4
     type: gap-fill
@@ -141,8 +164,8 @@ questions:
     options: [eine, einen, ein]
     answer: eine
     explanation:
-      en: "*Die Apotheke* is feminine, and feminine *eine* does not change in the *Akkusativ*."
-      fa: "*Apotheke* اسم مؤنث (*die*) است و *eine* مؤنث در حالت *Akkusativ* تغییر نمی‌کند."
+      en: "*Apotheke* goes with *die*, and *eine* does not change in the [[akkusativ]]."
+      fa: "*Apotheke* با *die* می‌آید و *eine* در [[akkusativ]] عوض نمی‌شود."
       de: "*Die Apotheke* ist feminin. *Eine* bleibt im Akkusativ gleich."
   - id: choice-1
     type: multiple-choice
@@ -150,8 +173,8 @@ questions:
     options: [Gibt es hier ein Kino?, Gibt es hier einen Kino?, Gibt hier es ein Kino?]
     answer: Gibt es hier ein Kino?
     explanation:
-      en: "*Das Kino* is neuter, so *ein* stays; in the question *es* comes right after *gibt*."
-      fa: "*Kino* اسم خنثی (*das*) است، پس *ein* تغییر نمی‌کند؛ در جملهٔ پرسشی *es* بلافاصله پس از *gibt* می‌آید."
+      en: "*Kino* goes with *das*, so *ein* stays. In the question, *es* comes right after *gibt*."
+      fa: "*Kino* با *das* می‌آید، پس *ein* عوض نمی‌شود. در سؤال، *es* درست بعد از *gibt* می‌آید."
       de: "*Das Kino* ist neutral, *ein* bleibt. In der Frage kommt *es* direkt nach *gibt*."
   - id: choice-2
     type: multiple-choice
@@ -159,8 +182,8 @@ questions:
     options: [Hier gibt es einen Bahnhof., Hier gibt es ein Bahnhof., Hier es gibt einen Bahnhof.]
     answer: Hier gibt es einen Bahnhof.
     explanation:
-      en: "*Gibt* in position 2, *es* after it, and masculine *einen* in the *Akkusativ*."
-      fa: "*gibt* در جایگاه دوم، *es* پس از آن، و *einen* مذکر در حالت *Akkusativ*."
+      en: "*Gibt* is in [[position-2]] and *es* after it. *Bahnhof* goes with *der*, so it is *einen* in the [[akkusativ]]."
+      fa: "*gibt* در [[position-2]] است و *es* بعد از آن. *Bahnhof* با *der* می‌آید، پس در [[akkusativ]]، *einen* می‌گیرد."
       de: "*Gibt* auf Position 2, *es* danach, und *einen* (maskulin) im Akkusativ."
   - id: choice-3
     type: multiple-choice
@@ -168,8 +191,8 @@ questions:
     options: [keine, keinen, kein]
     answer: keine
     explanation:
-      en: "*Eier* is plural, and the plural of *kein* is *keine*."
-      fa: "*Eier* جمع است و *kein* در جمع می‌شود *keine*."
+      en: "*Eier* is a [[plural]], and in the [[plural]] *kein* is *keine*."
+      fa: "*Eier* (تخم‌مرغ‌ها) [[plural]] است و *kein* در [[plural]] می‌شود *keine*."
       de: "*Eier* ist Plural. Im Plural heißt es *keine*."
   - id: choice-4
     type: multiple-choice
@@ -178,55 +201,55 @@ questions:
     answer: gibt
     explanation:
       en: "*Es gibt* never changes: *es gibt zwei Schulen*."
-      fa: "*es gibt* هرگز تغییر نمی‌کند: *es gibt zwei Schulen*."
+      fa: "*es gibt* هیچ‌وقت عوض نمی‌شود: *es gibt zwei Schulen*."
       de: "*Es gibt* bleibt immer gleich: *es gibt zwei Schulen*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Hier gibt es ___ (ein) Bäckerei.
     answers: [eine]
     explanation:
-      en: "*Die Bäckerei* is feminine: *eine Bäckerei*, also in the *Akkusativ*."
-      fa: "*Bäckerei* اسم مؤنث (*die*) است: *eine Bäckerei*، در حالت *Akkusativ* هم."
+      en: "*Bäckerei* goes with *die*: *eine Bäckerei*, also in the [[akkusativ]]."
+      fa: "*Bäckerei* با *die* می‌آید: *eine Bäckerei*، در [[akkusativ]] هم."
       de: "*Die Bäckerei* ist feminin: *eine Bäckerei*, auch im Akkusativ."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: In diesem Haus gibt es ___ (kein) Aufzug.
     answers: [keinen]
     explanation:
-      en: "*Der Aufzug* is masculine: *keinen Aufzug* in the *Akkusativ*."
-      fa: "*Aufzug* اسم مذکر (*der*) است: در حالت *Akkusativ* می‌شود *keinen Aufzug*."
+      en: "*Aufzug* goes with *der*, so in the [[akkusativ]] it is *keinen Aufzug*."
+      fa: "*Aufzug* با *der* می‌آید، پس در [[akkusativ]] می‌شود *keinen Aufzug*."
       de: "*Der Aufzug* ist maskulin: im Akkusativ *keinen Aufzug*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: ___ (geben) es hier einen Parkplatz?
     answers: [Gibt]
     explanation:
-      en: "The verb of *es gibt* is *gibt*; it starts the question, so it has a capital."
-      fa: "فعل *es gibt* همان *gibt* است و چون در آغاز جملهٔ پرسشی آمده، با حرف بزرگ نوشته می‌شود."
+      en: "The verb of *es gibt* is *gibt*. It starts the question, so it has a capital: *Gibt*."
+      fa: "فعل *es gibt* همان *gibt* است. اول سؤال آمده است، پس با حرف بزرگ نوشته می‌شود: *Gibt*."
       de: "Das Verb ist *gibt*. Am Satzanfang schreibt man groß."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Heute gibt es ___ (ein) Test.
     answers: [einen]
     explanation:
-      en: "*Der Test* is masculine: *einen Test* in the *Akkusativ*."
-      fa: "*Test* اسم مذکر (*der*) است: در حالت *Akkusativ* می‌شود *einen Test*."
+      en: "*Test* goes with *der*, so in the [[akkusativ]] it is *einen Test*."
+      fa: "*Test* با *der* می‌آید، پس در [[akkusativ]] می‌شود *einen Test*."
       de: "*Der Test* ist maskulin: im Akkusativ *einen Test*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: In der Nähe gibt es ___ (kein) Kino.
     answers: [kein]
     explanation:
-      en: "*Das Kino* is neuter, and neuter *kein* does not change in the *Akkusativ*."
-      fa: "*Kino* اسم خنثی (*das*) است و *kein* خنثی در حالت *Akkusativ* تغییر نمی‌کند."
+      en: "*Kino* goes with *das*, and *kein* does not change in the [[akkusativ]]."
+      fa: "*Kino* با *das* می‌آید و *kein* در [[akkusativ]] عوض نمی‌شود."
       de: "*Das Kino* ist neutral. *Kein* bleibt im Akkusativ gleich."
   - id: true-1
     type: true-false
     prompt: Es gibt hier keinen Bus.
     answer: true
     explanation:
-      en: "*Der Bus* is masculine, so *keinen Bus*. The sentence is correct."
-      fa: "*Bus* اسم مذکر (*der*) است، پس *keinen Bus*. جمله درست است."
+      en: "*Bus* goes with *der*, so it is *keinen Bus*. The sentence is correct."
+      fa: "*Bus* با *der* می‌آید، پس *keinen Bus*. جمله درست است."
       de: "*Der Bus* ist maskulin, also *keinen Bus*. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -241,24 +264,24 @@ questions:
     prompt: Hier gibt es ein Supermarkt.
     answer: false
     explanation:
-      en: "*Der Supermarkt* is masculine: *Hier gibt es einen Supermarkt.*"
-      fa: "*Supermarkt* اسم مذکر (*der*) است: *Hier gibt es einen Supermarkt.*"
+      en: "*Supermarkt* goes with *der*, so it is *einen*: *Hier gibt es einen Supermarkt.*"
+      fa: "*Supermarkt* با *der* می‌آید، پس *einen* لازم است: *Hier gibt es einen Supermarkt.*"
       de: "*Der Supermarkt* ist maskulin: *Hier gibt es einen Supermarkt.*"
   - id: error-1
     type: find-error
     prompt: In meiner Straße gibt es ein Spielplatz.
     answer: ein
     explanation:
-      en: "*Der Spielplatz* is masculine, so the *Akkusativ* is *einen Spielplatz*."
-      fa: "*Spielplatz* اسم مذکر (*der*) است، پس در حالت *Akkusativ* می‌شود *einen Spielplatz*."
+      en: "*Spielplatz* goes with *der*, so in the [[akkusativ]] it is *einen Spielplatz*."
+      fa: "*Spielplatz* با *der* می‌آید، پس در [[akkusativ]] می‌شود *einen Spielplatz*."
       de: "*Der Spielplatz* ist maskulin. Im Akkusativ heißt es *einen Spielplatz*."
   - id: error-2
     type: find-error
     prompt: Gibt es hier keine Arzt?
     answer: keine
     explanation:
-      en: "*Der Arzt* is masculine: *Gibt es hier keinen Arzt?*"
-      fa: "*Arzt* اسم مذکر (*der*) است: *Gibt es hier keinen Arzt?*"
+      en: "*Arzt* goes with *der*, so it is *keinen*: *Gibt es hier keinen Arzt?*"
+      fa: "*Arzt* با *der* می‌آید، پس *keinen* لازم است: *Gibt es hier keinen Arzt?*"
       de: "*Der Arzt* ist maskulin: *Gibt es hier keinen Arzt?*"
   - id: match-1
     type: matching
@@ -268,8 +291,8 @@ questions:
       - [das Bett, Es gibt ein Bett.]
       - [die Stühle, Es gibt Stühle.]
     explanation:
-      en: "Only the masculine changes: *einen Tisch*; *eine Lampe* and *ein Bett* stay, and a plural has no *ein*."
-      fa: "فقط مذکر تغییر می‌کند: *einen Tisch*؛ *eine Lampe* و *ein Bett* همان می‌مانند و جمع *ein* ندارد."
+      en: "Only a noun with *der* changes: *einen Tisch*. *Eine Lampe* and *ein Bett* stay, and a [[plural]] has no *ein*: *Stühle*."
+      fa: "فقط اسمی که با *der* می‌آید عوض می‌شود: *einen Tisch*. *eine Lampe* و *ein Bett* همان می‌مانند و [[plural]] اصلاً *ein* ندارد: *Stühle*."
       de: "Nur maskulin ändert sich: *einen Tisch*. *Eine Lampe* und *ein Bett* bleiben, der Plural hat kein *ein*."
   - id: order-1
     type: word-order
@@ -277,8 +300,8 @@ questions:
       - [gibt, es, noch, Brot]
     end: "?"
     explanation:
-      en: "In a yes/no question *gibt* comes first and *es* right after it: *Gibt es noch Brot?*"
-      fa: "در پرسش بله و خیر، *gibt* در آغاز می‌آید و *es* بلافاصله پس از آن: *Gibt es noch Brot?*"
+      en: "In a [[ja-nein-frage]], *gibt* comes first and *es* right after it: *Gibt es noch Brot?*"
+      fa: "در [[ja-nein-frage]]، *gibt* اول جمله می‌آید و *es* درست بعد از آن: *Gibt es noch Brot?*"
       de: "In einer Ja/Nein-Frage steht *gibt* am Anfang, *es* direkt danach: *Gibt es noch Brot?*"
   - id: order-2
     type: word-order
@@ -288,8 +311,8 @@ questions:
       - [es, gibt, im Zentrum, viele Cafés]
       - [viele Cafés, gibt, es, im Zentrum]
     explanation:
-      en: "*Gibt* stays in position 2; when *es* is not in position 1, it comes right after *gibt*."
-      fa: "*gibt* در جایگاه دوم می‌ماند؛ اگر *es* در جایگاه اول نباشد، بلافاصله پس از *gibt* می‌آید."
+      en: "*Gibt* stays in [[position-2]]. When *es* is not first, it comes right after *gibt*."
+      fa: "*gibt* در [[position-2]] می‌ماند. اگر *es* اول جمله نباشد، درست بعد از *gibt* می‌آید."
       de: "*Gibt* steht auf Position 2. Steht *es* nicht auf Position 1, kommt es direkt nach *gibt*."
 
 review:

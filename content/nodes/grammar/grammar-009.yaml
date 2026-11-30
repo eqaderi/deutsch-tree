@@ -14,21 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Mögen* means "to like": it says what you like in general, a thing or a
-      person (*Ich mag Kaffee.*). *Möchten* means "would like": a polite wish
-      for now, as when you order (*Ich möchte einen Tee.*). Here both are the
-      main verb with a noun in the *Akkusativ*. Mind the forms without an
-      ending: *ich mag*, *er mag*, and *ich möchte*, *er möchte*, never
-      *er möchtet*.
+    rule: |
+      English says "I like coffee" for what you like in general, and "I'd like a tea" for a wish now. German makes the same difference: *Ich mag Kaffee.* and *Ich möchte einen Tee.* *Mögen* is "like", and *möchten* is the polite "would like".
+    points:
+      - |
+        Use *mögen* for things and people you like in general: *Die Kinder mögen ihre Lehrerin.*
+      - |
+        Use *möchten* to ask for something now, for example when you order: *Ich möchte einen Tee, bitte.*
+      - |
+        With *ich* and *er/sie/es*, neither verb takes an [[endung]]: *ich mag*, *er mag*, *ich möchte*, *er möchte*. So *er möchtet* is wrong.
+      - |
+        The noun after *mögen* and *möchten* is in the [[akkusativ]]: *der Tee* becomes *einen Tee*.
   fa:
-    rule: >
-      *mögen* یعنی «دوست داشتن»: می‌گوید چه چیزی یا چه کسی را به‌طور کلی دوست
-      داریم (*Ich mag Kaffee.*). *möchten* یعنی «خواستن» به شکل مؤدبانه:
-      خواسته‌ای برای همین حالا، مثلاً هنگام سفارش دادن (*Ich möchte einen
-      Tee.*). در این موضوع هر دو فعل اصلی جمله‌اند و اسمی با حالت
-      *Akkusativ* (حالت مفعولی) می‌گیرند. به شکل‌های بی‌شناسه دقت کنید: *ich
-      mag*، *er mag* و *ich möchte*، *er möchte*؛ هرگز *er möchtet*.
+    rule: |
+      در فارسی برای چیزی که به‌طور کلی دوستش داریم می‌گوییم «قهوه دوست دارم»، و برای چیزی که همین حالا می‌خواهیم «یک چای می‌خواهم». در زبان آلمانی هم همین فرق هست: *Ich mag Kaffee.* و *Ich möchte einen Tee.* در این جمله‌ها *mögen* یعنی «دوست داشتن» و *möchten* یعنی «خواستن»، به شکل مؤدبانه.
+    points:
+      - |
+        *mögen* را برای چیز یا کسی به کار ببرید که به‌طور کلی دوستش دارید: *Die Kinder mögen ihre Lehrerin.* (بچه‌ها معلمشان را دوست دارند).
+      - |
+        *möchten* را برای چیزی به کار ببرید که همین حالا می‌خواهید، مثلاً وقتی چیزی سفارش می‌دهید: *Ich möchte einen Tee, bitte.* (لطفاً یک چای).
+      - |
+        این دو فعل با *ich* و *er/sie/es* هیچ [[endung]] نمی‌گیرند: *ich mag*، *er mag*، *ich möchte*، *er möchte*. پس *er möchtet* غلط است.
+      - |
+        اسم بعد از *mögen* و *möchten* در [[akkusativ]] می‌آید: *der Tee* می‌شود *einen Tee*.
   de:
     rule: >
       Mit *mögen* sagt man, was man allgemein gut findet: eine Sache oder eine
@@ -80,26 +88,26 @@ mistakes:
   - wrong: Er magt Musik.
     right: Er mag Musik.
     why:
-      en: "With *er*, *sie* and *es* the form is *mag*, without an ending."
-      fa: "با *er*، *sie* و *es* شکل فعل *mag* است، بدون شناسه."
+      en: "With *er*, *sie* and *es*, *mögen* takes no [[endung]]: *Er mag Musik.*"
+      fa: "با *er*، *sie* و *es*، فعل *mögen* هیچ [[endung]] نمی‌گیرد: *Er mag Musik.*"
       de: "Bei *er*, *sie* und *es* heißt es *mag*, ohne Endung."
   - wrong: Sie möchtet ein Eis.
     right: Sie möchte ein Eis.
     why:
-      en: "With *er*, *sie* and *es* the form is *möchte*, without *-t*."
-      fa: "با *er*، *sie* و *es* شکل فعل *möchte* است، بدون *-t*."
+      en: "With *er*, *sie* and *es* the form is *möchte*, without *-t*: *Sie möchte ein Eis.*"
+      fa: "با *er*، *sie* و *es*، شکل فعل *möchte* است، بدون *-t*: *Sie möchte ein Eis.*"
       de: "Bei *er*, *sie* und *es* heißt es *möchte*, ohne *-t*."
   - wrong: Ich mag einen Kaffee, bitte.
     right: Ich möchte einen Kaffee, bitte.
     why:
-      en: "To order or ask for something now, use *möchten*; *mögen* is for what you like in general."
-      fa: "برای سفارش دادن یا خواستن چیزی در همین لحظه *möchten* به کار می‌رود؛ *mögen* برای چیزی است که به‌طور کلی دوست داریم."
+      en: 'To order something now, use *möchten*, like "I''d like". *Mögen* is for what you like in general.'
+      fa: "وقتی سفارش می‌دهید، *möchten* به کار ببرید، مثل «یک قهوه می‌خواهم». *mögen* مثل «دوست دارم» است و برای چیزی است که به‌طور کلی دوستش دارید."
       de: "Wenn man etwas bestellt, sagt man *möchten*. *Mögen* sagt man für Dinge, die man allgemein gut findet."
   - wrong: Ich möchte ein Tee.
     right: Ich möchte einen Tee.
     why:
-      en: "The noun is in the *Akkusativ*: *der Tee*, *einen Tee*."
-      fa: "اسم در حالت *Akkusativ* است: *der Tee*، *einen Tee*."
+      en: "The noun after *möchten* is in the [[akkusativ]]. *Tee* goes with *der*, so *ein* becomes *einen*: *einen Tee*."
+      fa: "اسم بعد از *möchten* در [[akkusativ]] می‌آید. *Tee* با *der* می‌آید، پس *ein* می‌شود *einen*: *einen Tee*."
       de: "Das Nomen steht im Akkusativ: *der Tee*, *einen Tee*."
 
 # 20 questions, every question type.
@@ -110,8 +118,8 @@ questions:
     options: [mag, magst, mögen]
     answer: mag
     explanation:
-      en: "With *ich* the form is *mag*, without an ending."
-      fa: "با *ich* شکل فعل *mag* است، بدون شناسه."
+      en: "With *ich*, *mögen* is *mag*, with no [[endung]]."
+      fa: "با *ich*، فعل *mögen* می‌شود *mag*، بدون [[endung]]."
       de: "Bei *ich* heißt es *mag*, ohne Endung."
   - id: gap-2
     type: gap-fill
@@ -120,7 +128,7 @@ questions:
     answer: möchte
     explanation:
       en: "With *er* the form is *möchte*, without *-t*."
-      fa: "با *er* شکل فعل *möchte* است، بدون *-t*."
+      fa: "با *er*، شکل فعل *möchte* است، بدون *-t*."
       de: "Bei *er* heißt es *möchte*, ohne *-t*."
   - id: gap-3
     type: gap-fill
@@ -129,7 +137,7 @@ questions:
     answer: Magst
     explanation:
       en: "With *du* the form is *magst*."
-      fa: "با *du* شکل فعل *magst* است."
+      fa: "با *du*، شکل فعل *magst* است."
       de: "Bei *du* heißt es *magst*."
   - id: gap-4
     type: gap-fill
@@ -138,7 +146,7 @@ questions:
     answer: mögt
     explanation:
       en: "With *ihr* the form is *mögt*, with *ö*."
-      fa: "با *ihr* شکل فعل *mögt* است، با *ö*."
+      fa: "با *ihr*، شکل فعل *mögt* است، با *ö*."
       de: "Bei *ihr* heißt es *mögt*, mit *ö*."
   - id: choice-1
     type: multiple-choice
@@ -146,8 +154,8 @@ questions:
     options: [möchte, mag, mögen]
     answer: möchte
     explanation:
-      en: "When you order, you use *möchten*: *Ich möchte ein Wasser, bitte.*"
-      fa: "هنگام سفارش دادن *möchten* به کار می‌رود: *Ich möchte ein Wasser, bitte.*"
+      en: "When you order, use *möchten*: *Ich möchte ein Wasser, bitte.*"
+      fa: "وقتی سفارش می‌دهید، *möchten* به کار ببرید: *Ich möchte ein Wasser, bitte.*"
       de: "Beim Bestellen sagt man *möchten*: *Ich möchte ein Wasser, bitte.*"
   - id: choice-2
     type: multiple-choice
@@ -155,8 +163,8 @@ questions:
     options: [mag, möchte, möchtest]
     answer: mag
     explanation:
-      en: "Something you like in general, every day: *mögen*, *ich mag*."
-      fa: "چیزی که به‌طور کلی و هر روز دوستش داریم: *mögen*، *ich mag*."
+      en: "Something you like in general, every day, takes *mögen*: *ich mag*."
+      fa: "برای چیزی که به‌طور کلی و هر روز دوستش دارید، *mögen* به کار می‌رود: *ich mag*."
       de: "Etwas, das man allgemein gut findet: *mögen*, *ich mag*."
   - id: choice-3
     type: multiple-choice
@@ -164,8 +172,8 @@ questions:
     options: [Sie möchte einen Kaffee., Sie möchtet einen Kaffee., Sie möchte ein Kaffee.]
     answer: Sie möchte einen Kaffee.
     explanation:
-      en: "*Sie möchte*, without *-t*, and *der Kaffee* becomes *einen Kaffee* in the *Akkusativ*."
-      fa: "*sie möchte* بدون *-t* است و *der Kaffee* در حالت *Akkusativ* می‌شود *einen Kaffee*."
+      en: "*Sie möchte* has no *-t*. *Kaffee* goes with *der*, so in the [[akkusativ]] it is *einen Kaffee*."
+      fa: "*sie möchte* بدون *-t* است. *Kaffee* با *der* می‌آید، پس در [[akkusativ]] می‌شود *einen Kaffee*."
       de: "*Sie möchte* ohne *-t*, und *der Kaffee* wird im Akkusativ *einen Kaffee*."
   - id: choice-4
     type: multiple-choice
@@ -173,24 +181,24 @@ questions:
     options: [Was möchten, Was möchtet, Was mögt]
     answer: Was möchten
     explanation:
-      en: "With the polite *Sie* the form is *möchten*, and the answer is an order."
-      fa: "با *Sie* رسمی شکل فعل *möchten* است و پاسخ یک سفارش است."
+      en: "With *Sie* the form is *möchten*. The answer is an order: *Einen Tee, bitte.*"
+      fa: "با *Sie* (شما، رسمی) شکل فعل *möchten* است. جواب یک سفارش است: *Einen Tee, bitte.*"
       de: "Bei *Sie* (höflich) heißt es *möchten*. Die Antwort ist eine Bestellung."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: ___ (möchten) du einen Apfel?
     answers: [Möchtest]
     explanation:
-      en: "With *du* the form is *möchtest*; it starts the question, so it has a capital."
-      fa: "با *du* شکل فعل *möchtest* است و چون در آغاز جملهٔ پرسشی آمده، با حرف بزرگ نوشته می‌شود."
+      en: "With *du* the form is *möchtest*. It starts the question, so it has a capital: *Möchtest*."
+      fa: "با *du*، شکل فعل *möchtest* است. فعل اول سؤال آمده است، پس با حرف بزرگ نوشته می‌شود: *Möchtest*."
       de: "Bei *du* heißt es *möchtest*. Am Satzanfang schreibt man groß."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Mein Bruder ___ (mögen) keinen Käse.
     answers: [mag]
     explanation:
-      en: "*Mein Bruder* is *er*, so the form is *mag*, without an ending."
-      fa: "*mein Bruder* سوم‌شخص مفرد است (*er*)، پس شکل فعل *mag* است، بدون شناسه."
+      en: "*Mein Bruder* is like *er*, so the form is *mag*, with no [[endung]]."
+      fa: "*mein Bruder* مثل *er* است، پس شکل فعل *mag* است، بدون [[endung]]."
       de: "*Mein Bruder* ist *er*. Es heißt *mag*, ohne Endung."
   - id: typed-gap-3
     type: typed-gap-fill
@@ -198,63 +206,63 @@ questions:
     answers: [möchten]
     explanation:
       en: "With *wir* the form is *möchten*."
-      fa: "با *wir* شکل فعل *möchten* است."
+      fa: "با *wir*، شکل فعل *möchten* است."
       de: "Bei *wir* heißt es *möchten*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: ___ (möchten) ihr ein Eis?
     answers: [Möchtet]
     explanation:
-      en: "With *ihr* the form is *möchtet*; it starts the question, so it has a capital."
-      fa: "با *ihr* شکل فعل *möchtet* است و چون در آغاز جملهٔ پرسشی آمده، با حرف بزرگ نوشته می‌شود."
+      en: "With *ihr* the form is *möchtet*. It starts the question, so it has a capital: *Möchtet*."
+      fa: "با *ihr*، شکل فعل *möchtet* است. فعل اول سؤال آمده است، پس با حرف بزرگ نوشته می‌شود: *Möchtet*."
       de: "Bei *ihr* heißt es *möchtet*. Am Satzanfang schreibt man groß."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Ich ___ (mögen) meine Nachbarn.
     answers: [mag]
     explanation:
-      en: "With *ich* the form is *mag*, without an ending."
-      fa: "با *ich* شکل فعل *mag* است، بدون شناسه."
+      en: "With *ich*, *mögen* is *mag*, with no [[endung]]."
+      fa: "با *ich*، فعل *mögen* می‌شود *mag*، بدون [[endung]]."
       de: "Bei *ich* heißt es *mag*, ohne Endung."
   - id: true-1
     type: true-false
     prompt: Er magt Musik.
     answer: false
     explanation:
-      en: "With *er* the form is *mag*: *Er mag Musik.*"
-      fa: "با *er* شکل فعل *mag* است: *Er mag Musik.*"
+      en: "With *er*, *mögen* takes no [[endung]]: *Er mag Musik.*"
+      fa: "با *er*، فعل *mögen* هیچ [[endung]] نمی‌گیرد: *Er mag Musik.*"
       de: "Bei *er* heißt es *mag*: *Er mag Musik.*"
   - id: true-2
     type: true-false
     prompt: Ich möchte einen Tee, bitte.
     answer: true
     explanation:
-      en: "*Möchten* for an order, and *einen Tee* in the *Akkusativ*. The sentence is correct."
-      fa: "*möchten* برای سفارش و *einen Tee* در حالت *Akkusativ*. جمله درست است."
+      en: "*Möchten* is right for an order, and *einen Tee* is in the [[akkusativ]]. The sentence is correct."
+      fa: "*möchten* برای سفارش درست است و *einen Tee* در [[akkusativ]] آمده است. جمله درست است."
       de: "*Möchten* für eine Bestellung, *einen Tee* im Akkusativ. Der Satz ist richtig."
   - id: true-3
     type: true-false
     prompt: Ich möchte ein Salat.
     answer: false
     explanation:
-      en: "*Der Salat* is masculine, so the *Akkusativ* is *einen Salat*: *Ich möchte einen Salat.*"
-      fa: "*Salat* اسم مذکر (*der*) است، پس در حالت *Akkusativ* می‌شود *einen Salat*: *Ich möchte einen Salat.*"
+      en: "*Salat* goes with *der*, so in the [[akkusativ]] *ein* becomes *einen*: *Ich möchte einen Salat.*"
+      fa: "*Salat* با *der* می‌آید، پس در [[akkusativ]]، *ein* می‌شود *einen*: *Ich möchte einen Salat.*"
       de: "*Der Salat* ist maskulin. Im Akkusativ heißt es *einen Salat*: *Ich möchte einen Salat.*"
   - id: error-1
     type: find-error
     prompt: Meine Mutter möchtet einen Kaffee.
     answer: möchtet
     explanation:
-      en: "*Meine Mutter* is *sie* (singular), so the form is *möchte*, without *-t*."
-      fa: "*meine Mutter* سوم‌شخص مفرد است (*sie*)، پس شکل فعل *möchte* است، بدون *-t*."
+      en: "*Meine Mutter* is like *sie*, so the form is *möchte*, without *-t*."
+      fa: "*meine Mutter* مثل *sie* (او) است، پس شکل فعل *möchte* است، بدون *-t*."
       de: "*Meine Mutter* ist *sie* (Singular). Es heißt *möchte*, ohne *-t*."
   - id: error-2
     type: find-error
     prompt: Meine Freunde und ich mögt keinen Fisch.
     answer: mögt
     explanation:
-      en: "*Meine Freunde und ich* is *wir*, so the form is *mögen*: *Meine Freunde und ich mögen keinen Fisch.*"
-      fa: "*meine Freunde und ich* اول‌شخص جمع است (*wir*)، پس شکل فعل *mögen* است: *Meine Freunde und ich mögen keinen Fisch.*"
+      en: "*Meine Freunde und ich* is like *wir*, so the form is *mögen*: *Meine Freunde und ich mögen keinen Fisch.*"
+      fa: "*meine Freunde und ich* مثل *wir* (ما) است، پس شکل فعل *mögen* است: *Meine Freunde und ich mögen keinen Fisch.*"
       de: "*Meine Freunde und ich* ist *wir*. Es heißt *mögen*: *Meine Freunde und ich mögen keinen Fisch.*"
   - id: match-1
     type: matching
@@ -264,8 +272,8 @@ questions:
       - [er, möchte]
       - [wir, möchten]
     explanation:
-      en: "*Du magst*, *ihr mögt*, *er möchte* (no *-t*), *wir möchten*."
-      fa: "*du magst*، *ihr mögt*، *er möchte* (بدون *-t*)، *wir möchten*."
+      en: "*Du magst*, *ihr mögt*, *er möchte* (no *-t*) and *wir möchten*."
+      fa: "*du magst*، *ihr mögt*، *er möchte* (بدون *-t*) و *wir möchten*."
       de: "*Du magst*, *ihr mögt*, *er möchte* (ohne *-t*), *wir möchten*."
   - id: order-1
     type: word-order
@@ -273,8 +281,8 @@ questions:
       - [möchtest, du, einen Kaffee]
     end: "?"
     explanation:
-      en: "In a yes/no question the verb comes first: *Möchtest du einen Kaffee?*"
-      fa: "در پرسش بله و خیر، فعل در آغاز جمله می‌آید: *Möchtest du einen Kaffee?*"
+      en: "In a [[ja-nein-frage]] the verb comes first: *Möchtest du einen Kaffee?*"
+      fa: "در [[ja-nein-frage]] فعل اول جمله می‌آید: *Möchtest du einen Kaffee?*"
       de: "In einer Ja/Nein-Frage steht das Verb am Anfang: *Möchtest du einen Kaffee?*"
 
 review:

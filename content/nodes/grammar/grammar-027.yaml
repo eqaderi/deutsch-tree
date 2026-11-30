@@ -14,23 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Wollen* says what someone wants to do or plans to do: *Er will eine
-      Ausbildung machen.* It works like *können*: *wollen* is conjugated in
-      position 2 and the second verb goes to the end as an infinitive. *Ich*
-      and *er* / *sie* / *es* have the same form, *will*, with no ending; the
-      vowel changes to *i* in the singular. Careful: *ich will* means "I
-      want", not "I will". When the meaning is clear, the infinitive can be
-      dropped: *Ich will nach Hause.*
+    rule: |
+      *Wollen* says what someone wants or plans to do: *Ich will Deutsch lernen.* (I want to learn German). It is a [[modalverb]], so it works like *können*.
+    points:
+      - |
+        *Will* stands in [[position-2]], and the second verb goes to the end as an [[infinitiv]]. The two verbs make the [[satzklammer]]: *Er will eine Ausbildung machen.*
+      - |
+        With *ich* and with *er/sie/es* the form is *will*, with no [[endung]]. With *ich*, *du* and *er/sie/es* the *o* becomes *i*: *du willst*, but *wir wollen*.
+      - |
+        Careful: *ich will* means "I want", not "I will".
+      - |
+        When the meaning is clear, the second verb can be left out: *Ich will jetzt nach Hause.* (I want to go home now)
   fa:
-    rule: >
-      *wollen* می‌گوید کسی چه می‌خواهد بکند یا چه قصدی دارد: *Er will eine
-      Ausbildung machen.* این فعل مانند *können* به کار می‌رود: *wollen* صرف
-      می‌شود و در جایگاه دوم می‌آید و فعل دوم به شکل مصدر به پایان جمله
-      می‌رود. *ich* و *er* / *sie* / *es* صورت یکسان *will* را دارند، بدون
-      شناسه، و در مفرد واکهٔ *o* به *i* تبدیل می‌شود. *ich will* یعنی
-      «می‌خواهم»؛ آن را با *will* انگلیسی که برای آینده است اشتباه نگیرید.
-      اگر معنا روشن باشد، مصدر را می‌توان انداخت: *Ich will nach Hause.*
+    rule: |
+      در فارسی می‌گوییم «می‌خواهم آلمانی یاد بگیرم». در زبان آلمانی *wollen* (خواستن) همین کار را می‌کند: *Ich will Deutsch lernen.* فعل *wollen* یک [[modalverb]] است و می‌گوید کسی چه می‌خواهد بکند یا چه قصدی دارد.
+    points:
+      - |
+        مثل *können*، *will* در [[position-2]] می‌آید و فعل دوم به شکل [[infinitiv]] به آخر جمله می‌رود. این دو فعل [[satzklammer]] را می‌سازند: *Er will eine Ausbildung machen.*
+      - |
+        با *ich* و با *er/sie/es* شکل فعل *will* است و [[endung]] نمی‌گیرد. با *ich*، *du* و *er/sie/es* حرف *o* به *i* تبدیل می‌شود: *du willst*، ولی *wir wollen*.
+      - |
+        *ich will* یعنی «می‌خواهم»، نه «خواهم کرد». کلمهٔ *will* در زبان انگلیسی برای آینده است، ولی در زبان آلمانی نه.
+      - |
+        اگر معنا روشن باشد، لازم نیست فعل دوم بیاید: *Ich will jetzt nach Hause.* (می‌خواهم الان به خانه بروم)
   de:
     rule: >
       Mit *wollen* sagt man, was man machen möchte oder plant: *Er will eine
@@ -39,6 +45,16 @@ explanations:
       Infinitiv am Ende. *Ich* und *er* / *sie* / *es* haben die gleiche Form
       *will*, ohne Endung. Ist die Bedeutung klar, kann der Infinitiv fehlen:
       *Ich will nach Hause.*
+patterns:
+  - slots:
+      - de: Er
+        role: subject
+      - de: will
+        role: verb
+      - de: eine Ausbildung
+        role: object
+      - de: machen
+        role: verb-end
 
 table:
   columns:
@@ -80,26 +96,26 @@ mistakes:
   - wrong: Er willt ein Auto kaufen.
     right: Er will ein Auto kaufen.
     why:
-      en: With *er*, *sie* and *es* the form is *will*, with no *-t*.
-      fa: با *er*، *sie* و *es* صورت فعل *will* است، بدون *-t*.
+      en: "With *er/sie/es* the form is *will*, with no *-t*."
+      fa: "با *er/sie/es* شکل فعل *will* است، بدون *-t*."
       de: Bei *er*, *sie* und *es* heißt es *will*, ohne *-t*.
   - wrong: Ich will gehe ins Kino.
     right: Ich will ins Kino gehen.
     why:
-      en: The second verb is not conjugated. It goes to the end as an infinitive.
-      fa: فعل دوم صرف نمی‌شود و به شکل مصدر به پایان جمله می‌رود.
+      en: "Only *will* fits the [[subjekt]]. The second verb goes to the end as an [[infinitiv]]: *Ich will ins Kino gehen.*"
+      fa: "فقط *will* با فاعل جور می‌شود. فعل دوم به شکل [[infinitiv]] به آخر جمله می‌رود: *Ich will ins Kino gehen.*"
       de: Das zweite Verb ist nicht konjugiert. Es steht im Infinitiv am Ende.
   - wrong: Wir wollen spielen Fußball.
     right: Wir wollen Fußball spielen.
     why:
-      en: The infinitive comes last, after the object.
-      fa: مصدر در پایان جمله می‌آید، پس از مفعول.
+      en: "The [[infinitiv]] comes last, after the [[objekt]]: *Wir wollen Fußball spielen.*"
+      fa: "[[infinitiv]] آخر جمله می‌آید، بعد از مفعول: *Wir wollen Fußball spielen.*"
       de: Der Infinitiv steht am Ende, nach dem Objekt.
   - wrong: Du will mitkommen.
     right: Du willst mitkommen.
     why:
-      en: With *du* the form is *willst*.
-      fa: با *du* صورت فعل *willst* است.
+      en: "With *du* the form is *willst*."
+      fa: "با *du* شکل فعل *willst* است."
       de: Bei *du* heißt es *willst*.
 
 questions:
@@ -109,8 +125,8 @@ questions:
     options: [will, willst, wollen]
     answer: will
     explanation:
-      en: With *ich* the form is *will*, with no ending.
-      fa: با *ich* صورت فعل *will* است، بدون شناسه.
+      en: "With *ich* the form is *will*, with no [[endung]]."
+      fa: "با *ich* شکل فعل *will* است، بدون [[endung]]."
       de: Bei *ich* heißt es *will*, ohne Endung.
   - id: q2
     type: multiple-choice
@@ -118,8 +134,8 @@ questions:
     options: [Will, Willst, Wollt]
     answer: Willst
     explanation:
-      en: With *du* the form is *willst*.
-      fa: با *du* صورت فعل *willst* است.
+      en: "With *du* the form is *willst*."
+      fa: "با *du* شکل فعل *willst* است."
       de: Bei *du* heißt es *willst*.
   - id: q3
     type: gap-fill
@@ -127,8 +143,8 @@ questions:
     options: [will, willt, wollen]
     answer: will
     explanation:
-      en: "*Mein Bruder* is *er*: the form is *will*, the same as with *ich*."
-      fa: "*mein Bruder* سوم‌شخص مفرد است (*er*): صورت فعل *will* است، همانند *ich*."
+      en: "*Mein Bruder* is *er* (he), so the form is *will*, the same as with *ich*."
+      fa: "*mein Bruder* (برادرم) مثل *er* (او) است، پس شکل فعل *will* است، مثل *ich*."
       de: "*Mein Bruder* ist *er*. Die Form ist *will*, wie bei *ich*."
   - id: q4
     type: gap-fill
@@ -136,8 +152,8 @@ questions:
     options: [wollt, willst, wollen]
     answer: wollt
     explanation:
-      en: With *ihr* the form is *wollt*.
-      fa: با *ihr* صورت فعل *wollt* است.
+      en: "With *ihr* the form is *wollt*."
+      fa: "با *ihr* شکل فعل *wollt* است."
       de: Bei *ihr* heißt es *wollt*.
   - id: q5
     type: gap-fill
@@ -145,8 +161,8 @@ questions:
     options: [will, wollt, wollen]
     answer: wollen
     explanation:
-      en: With *wir* the form is *wollen*, like the infinitive.
-      fa: با *wir* صورت فعل *wollen* است، همانند مصدر.
+      en: "With *wir* the form is *wollen*, the same as the [[infinitiv]]."
+      fa: "با *wir* شکل فعل *wollen* است، مثل [[infinitiv]]."
       de: Bei *wir* ist die Form *wollen*, wie der Infinitiv.
   - id: q6
     type: multiple-choice
@@ -155,8 +171,8 @@ questions:
       [Anna will am Samstag Tennis spielen., Anna will spielen am Samstag Tennis., Anna am Samstag will Tennis spielen.]
     answer: Anna will am Samstag Tennis spielen.
     explanation:
-      en: "*Will* stands in position 2, the infinitive *spielen* at the very end."
-      fa: "*will* در جایگاه دوم می‌آید و مصدر *spielen* در پایان جمله."
+      en: "*Will* stands in [[position-2]], and the second verb, *spielen*, goes to the very end."
+      fa: "*will* در [[position-2]] می‌آید و فعل دوم، *spielen*، آخر جمله."
       de: "*Will* steht auf Position 2, der Infinitiv *spielen* ganz am Ende."
   - id: q7
     type: multiple-choice
@@ -164,32 +180,32 @@ questions:
     options: [Ich will ein neues Handy kaufen., Ich will kaufen ein neues Handy., Ich ein neues Handy will kaufen.]
     answer: Ich will ein neues Handy kaufen.
     explanation:
-      en: "The modal verb is in position 2 and the infinitive closes the sentence."
-      fa: "فعل وجهی در جایگاه دوم است و مصدر جمله را به پایان می‌برد."
+      en: "The [[modalverb]] *will* is in [[position-2]], and *kaufen* ends the sentence."
+      fa: "*will* در [[position-2]] است و *kaufen* آخر جمله می‌آید."
       de: "Das Modalverb steht auf Position 2. Der Infinitiv steht am Ende."
   - id: q8
     type: true-false
     prompt: Meine Eltern wollen ein Haus kaufen.
     answer: true
     explanation:
-      en: "*Meine Eltern* is *sie* (plural): *wollen*, with *kaufen* at the end. The sentence is correct."
-      fa: "*meine Eltern* سوم‌شخص جمع است (*sie*): *wollen*، و *kaufen* در پایان. جمله درست است."
+      en: "*Meine Eltern* is *sie* (they), so the form is *wollen*, and *kaufen* is at the end. The sentence is correct."
+      fa: "*meine Eltern* (پدر و مادرم) مثل *sie* (آن‌ها) است، پس شکل فعل *wollen* است و *kaufen* آخر جمله آمده است. جمله درست است."
       de: "*Meine Eltern* ist *sie* (Plural): *wollen*, *kaufen* am Ende. Der Satz ist richtig."
   - id: q9
     type: true-false
     prompt: Sie willt nach Hause gehen.
     answer: false
     explanation:
-      en: "With *sie* (singular) the form is *will*, with no *-t*: *Sie will nach Hause gehen.*"
-      fa: "با *sie* مفرد صورت فعل *will* است، بدون *-t*: *Sie will nach Hause gehen.*"
+      en: "With *sie* (she) the form is *will*, with no *-t*: *Sie will nach Hause gehen.*"
+      fa: "با *sie* (او) شکل فعل *will* است، بدون *-t*: *Sie will nach Hause gehen.*"
       de: "Bei *sie* (Singular) heißt es *will*, ohne *-t*: *Sie will nach Hause gehen.*"
   - id: q10
     type: true-false
     prompt: Ich will jetzt nach Hause.
     answer: true
     explanation:
-      en: "The meaning is clear, so the infinitive (*gehen*) can be left out. The sentence is correct."
-      fa: "معنا روشن است، پس مصدر (*gehen*) را می‌توان انداخت. جمله درست است."
+      en: "The meaning is clear, so the second verb (*gehen*) can be left out. The sentence is correct."
+      fa: "معنا روشن است، پس لازم نیست فعل دوم (*gehen*) بیاید. جمله درست است."
       de: "Die Bedeutung ist klar. Der Infinitiv (*gehen*) kann fehlen. Der Satz ist richtig."
   - id: q11
     type: find-error
@@ -197,15 +213,15 @@ questions:
     answer: will
     explanation:
       en: "With *du* the form is *willst*: *Du willst heute Abend kochen.*"
-      fa: "با *du* صورت فعل *willst* است: *Du willst heute Abend kochen.*"
+      fa: "با *du* شکل فعل *willst* است: *Du willst heute Abend kochen.*"
       de: "Bei *du* heißt es *willst*: *Du willst heute Abend kochen.*"
   - id: q12
     type: find-error
     prompt: Er will heute Fußball spielt.
     answer: spielt
     explanation:
-      en: "Only the modal verb is conjugated; the second verb is an infinitive: *Er will heute Fußball spielen.*"
-      fa: "فقط فعل وجهی صرف می‌شود و فعل دوم مصدر است: *Er will heute Fußball spielen.*"
+      en: "Only *will* fits the [[subjekt]]; the second verb is an [[infinitiv]]: *Er will heute Fußball spielen.*"
+      fa: "فقط *will* با فاعل جور می‌شود و فعل دوم به شکل [[infinitiv]] می‌آید: *Er will heute Fußball spielen.*"
       de: "Nur das Modalverb ist konjugiert. Das zweite Verb steht im Infinitiv: *Er will heute Fußball spielen.*"
   - id: q13
     type: word-order
@@ -213,8 +229,8 @@ questions:
       - [willst, du, mitkommen]
     end: "?"
     explanation:
-      en: "In a yes/no question the modal verb comes first, and the infinitive stays at the end."
-      fa: "در پرسش بله یا نه فعل وجهی در آغاز می‌آید و مصدر در پایان جمله می‌ماند."
+      en: "In a yes/no question the [[modalverb]] comes first, and the [[infinitiv]] stays at the end."
+      fa: "در سؤالی که جوابش بله یا نه است، [[modalverb]] اول جمله می‌آید و [[infinitiv]] آخر جمله می‌ماند."
       de: "In der Ja/Nein-Frage steht das Modalverb am Anfang. Der Infinitiv bleibt am Ende."
   - id: q14
     type: word-order
@@ -222,24 +238,24 @@ questions:
       - [was, wollt, ihr, am Wochenende, machen]
     end: "?"
     explanation:
-      en: "After the question word comes the modal verb in position 2; the infinitive goes to the end."
-      fa: "پس از واژهٔ پرسشی، فعل وجهی در جایگاه دوم می‌آید و مصدر به پایان جمله می‌رود."
+      en: "After the [[fragewort]] *was* comes *wollt*, in [[position-2]]. The [[infinitiv]] goes to the end."
+      fa: "اول *was* می‌آید، که یک [[fragewort]] است. بعد *wollt* در [[position-2]] می‌آید و [[infinitiv]] آخر جمله."
       de: "Nach dem Fragewort steht das Modalverb auf Position 2. Der Infinitiv steht am Ende."
   - id: q15
     type: typed-gap-fill
     prompt: Lisa ___ (wollen) Lehrerin werden.
     answers: [will]
     explanation:
-      en: "Lisa is *sie* (singular): the form is *will*."
-      fa: "لیزا سوم‌شخص مفرد است (*sie*): صورت فعل *will* است."
+      en: "Lisa is *sie* (she), so the form is *will*."
+      fa: "لیزا مثل *sie* (او) است، پس شکل فعل *will* است."
       de: "Lisa ist *sie* (Singular). Die Form ist *will*."
   - id: q16
     type: typed-gap-fill
     prompt: Herr Brandt, ___ (wollen) Sie einen Kaffee trinken?
     answers: [wollen]
     explanation:
-      en: With the polite *Sie* the form is *wollen*.
-      fa: با *Sie* رسمی صورت فعل *wollen* است.
+      en: "With *Sie* (formal you) the form is *wollen*."
+      fa: "با *Sie* رسمی شکل فعل *wollen* است."
       de: Bei *Sie* (höflich) heißt es *wollen*.
   - id: q17
     type: matching
@@ -250,7 +266,7 @@ questions:
       - [ihr, wollt]
     explanation:
       en: "The forms of *wollen*: *ich will*, *du willst*, *wir wollen*, *ihr wollt*."
-      fa: "صورت‌های *wollen*: *ich will*، *du willst*، *wir wollen*، *ihr wollt*."
+      fa: "شکل‌های *wollen*: *ich will*، *du willst*، *wir wollen*، *ihr wollt*."
       de: "Die Formen von *wollen*: *ich will*, *du willst*, *wir wollen*, *ihr wollt*."
 
 review:

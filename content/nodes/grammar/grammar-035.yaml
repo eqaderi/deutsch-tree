@@ -14,23 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Würde gern* + infinitive says what you would like to do: a wish, often
-      for something that is not happening now. *Ich würde gern ins Kino
-      gehen.* Learn it as a fixed chunk. *Würde* is conjugated and stands in
-      position 2, *gern* follows straight after it (in a question, after the
-      subject), and the infinitive goes to the end, as with a modal verb.
-      *Ich* and *er* / *sie* / *es* have the same form, *würde*. *Was würdest
-      du gern machen?* asks someone about their wishes.
+    rule: |
+      *Würde gern* with an [[infinitiv]] says what you would like to do, like English "would like to": *Ich würde gern ins Kino gehen.* (I would like to go to the cinema). The wish is often for something that is not happening now.
+    points:
+      - |
+        Learn *würde gern* as a fixed chunk. *Würde* stands in [[position-2]], *gern* right after it, and the [[infinitiv]] at the end, as with a [[modalverb]].
+      - |
+        When the [[subjekt]] comes after *würde*, *gern* follows the subject. This happens in a question, and when something else comes first: *Am Wochenende würde ich gern lange schlafen.*
+      - |
+        With *ich* and with *er/sie/es* the form is *würde*, with no *-t*.
+      - |
+        *Was würdest du gern machen?* (What would you like to do?) asks someone about their wishes.
   fa:
-    rule: >
-      *würde gern* همراه با مصدر آرزو یا خواسته‌ای را بیان می‌کند، اغلب برای
-      کاری که الان انجام نمی‌شود: *Ich würde gern ins Kino gehen.* آن را
-      همچون یک عبارت ثابت یاد بگیرید. *würde*
-      صرف می‌شود و در جایگاه دوم می‌آید، *gern* بلافاصله پس از آن می‌آید (در
-      پرسش پس از فاعل) و مصدر مانند جملهٔ فعل وجهی به پایان جمله می‌رود.
-      *ich* و *er* / *sie* / *es* صورت یکسان *würde* را دارند. با *Was würdest
-      du gern machen?* از کسی دربارهٔ آرزوهایش می‌پرسیم.
+    rule: |
+      در فارسی برای آرزو می‌گوییم «دلم می‌خواهد به سینما بروم». در زبان آلمانی همین را با *würde gern* و یک [[infinitiv]] می‌گوییم: *Ich würde gern ins Kino gehen.* این آرزو اغلب برای کاری است که الان انجام نمی‌شود.
+    points:
+      - |
+        *würde gern* را مثل یک عبارت ثابت یاد بگیرید. *würde* در [[position-2]] می‌آید و *gern* درست بعد از آن. [[infinitiv]] مثل جمله‌هایی که [[modalverb]] دارند آخر جمله است.
+      - |
+        اگر فاعل بعد از *würde* بیاید، *gern* بعد از فاعل می‌آید. این در سؤال پیش می‌آید، و وقتی چیز دیگری اول جمله باشد: *Am Wochenende würde ich gern lange schlafen.*
+      - |
+        با *ich* و با *er/sie/es* شکل فعل *würde* است، بدون *-t*.
+      - |
+        با *Was würdest du gern machen?* (دلت می‌خواهد چه کار کنی؟) از آرزوهای کسی می‌پرسید.
   de:
     rule: >
       Mit *würde gern* + Infinitiv sagt man einen Wunsch, oft für etwas, das
@@ -40,6 +46,29 @@ explanations:
       am Ende, wie beim Modalverb. *Ich* und *er* / *sie* / *es* haben die
       gleiche Form *würde*. Mit *Was würdest du gern machen?* fragt man nach
       Wünschen.
+patterns:
+  - slots:
+      - de: Ich
+        role: subject
+      - de: würde
+        role: verb
+      - de: gern
+        role: other
+      - de: ins Kino
+        role: other
+      - de: gehen
+        role: verb-end
+  - slots:
+      - de: Würden
+        role: verb
+      - de: Sie
+        role: subject
+      - de: gern
+        role: other
+      - de: etwas
+        role: object
+      - de: trinken
+        role: verb-end
 
 table:
   columns:
@@ -81,26 +110,26 @@ mistakes:
   - wrong: Ich würde gern gehe ins Kino.
     right: Ich würde gern ins Kino gehen.
     why:
-      en: Only *würde* is conjugated. The second verb is an infinitive at the end.
-      fa: فقط *würde* صرف می‌شود؛ فعل دوم به شکل مصدر در پایان جمله می‌آید.
+      en: "Only *würde* fits the [[subjekt]]. The second verb goes to the end as an [[infinitiv]]: *Ich würde gern ins Kino gehen.*"
+      fa: "فقط *würde* با فاعل جور می‌شود. فعل دوم به شکل [[infinitiv]] آخر جمله می‌آید: *Ich würde gern ins Kino gehen.*"
       de: Nur *würde* ist konjugiert. Das zweite Verb steht im Infinitiv am Ende.
   - wrong: Ich gern würde Tennis spielen.
     right: Ich würde gern Tennis spielen.
     why:
-      en: "*Würde* stands in position 2, and *gern* comes after it."
-      fa: "*würde* در جایگاه دوم می‌آید و *gern* پس از آن."
+      en: "*Würde* stands in [[position-2]], and *gern* comes after it: *Ich würde gern Tennis spielen.*"
+      fa: "*würde* در [[position-2]] می‌آید و *gern* بعد از آن: *Ich würde gern Tennis spielen.*"
       de: "*Würde* steht auf Position 2, *gern* kommt danach."
   - wrong: Er würdet gern reisen.
     right: Er würde gern reisen.
     why:
-      en: With *er*, *sie* and *es* the form is *würde*, the same as with *ich*.
-      fa: با *er*، *sie* و *es* صورت فعل *würde* است، همانند *ich*.
+      en: "With *er/sie/es* the form is *würde*, the same as with *ich*."
+      fa: "با *er/sie/es* شکل فعل *würde* است، مثل *ich*."
       de: Bei *er*, *sie* und *es* heißt es *würde*, wie bei *ich*.
   - wrong: Würdest du gern mitkommst?
     right: Würdest du gern mitkommen?
     why:
-      en: The second verb stays an infinitive, also in a question.
-      fa: فعل دوم در پرسش هم به شکل مصدر می‌ماند.
+      en: "In a question too, the second verb stays an [[infinitiv]]: *Würdest du gern mitkommen?*"
+      fa: "در سؤال هم فعل دوم به شکل [[infinitiv]] می‌ماند: *Würdest du gern mitkommen?*"
       de: Das zweite Verb bleibt im Infinitiv, auch in der Frage.
 
 questions:
@@ -110,8 +139,8 @@ questions:
     options: [würde, würdest, würden]
     answer: würde
     explanation:
-      en: With *ich* the form is *würde*.
-      fa: با *ich* صورت فعل *würde* است.
+      en: "With *ich* the form is *würde*."
+      fa: "با *ich* شکل فعل *würde* است."
       de: Bei *ich* heißt es *würde*.
   - id: q2
     type: multiple-choice
@@ -119,8 +148,8 @@ questions:
     options: [würde, würdest, würdet]
     answer: würdest
     explanation:
-      en: With *du* the form is *würdest*.
-      fa: با *du* صورت فعل *würdest* است.
+      en: "With *du* the form is *würdest*."
+      fa: "با *du* شکل فعل *würdest* است."
       de: Bei *du* heißt es *würdest*.
   - id: q3
     type: gap-fill
@@ -128,8 +157,8 @@ questions:
     options: [würde, würdet, würden]
     answer: würden
     explanation:
-      en: With *wir* the form is *würden*.
-      fa: با *wir* صورت فعل *würden* است.
+      en: "With *wir* the form is *würden*."
+      fa: "با *wir* شکل فعل *würden* است."
       de: Bei *wir* heißt es *würden*.
   - id: q4
     type: gap-fill
@@ -137,8 +166,8 @@ questions:
     options: [Würdet, Würdest, Würden]
     answer: Würdet
     explanation:
-      en: With *ihr* the form is *würdet*.
-      fa: با *ihr* صورت فعل *würdet* است.
+      en: "With *ihr* the form is *würdet*."
+      fa: "با *ihr* شکل فعل *würdet* است."
       de: Bei *ihr* heißt es *würdet*.
   - id: q5
     type: gap-fill
@@ -146,8 +175,8 @@ questions:
     options: [würde, würdet, würdest]
     answer: würde
     explanation:
-      en: "*Meine Mutter* is *sie* (singular): *würde*, the same as with *ich*."
-      fa: "*meine Mutter* سوم‌شخص مفرد است (*sie*): *würde*، همانند *ich*."
+      en: "*Meine Mutter* is *sie* (she), so the form is *würde*, the same as with *ich*."
+      fa: "*meine Mutter* (مادرم) مثل *sie* (او) است، پس شکل فعل *würde* است، مثل *ich*."
       de: "*Meine Mutter* ist *sie* (Singular): *würde*, wie bei *ich*."
   - id: q6
     type: multiple-choice
@@ -155,8 +184,8 @@ questions:
     options: [Ich würde gern in Wien wohnen., Ich würde gern wohnen in Wien., Ich gern würde in Wien wohnen.]
     answer: Ich würde gern in Wien wohnen.
     explanation:
-      en: "*Würde* is in position 2, *gern* right after it, the infinitive at the end."
-      fa: "*würde* در جایگاه دوم است، *gern* بلافاصله پس از آن و مصدر در پایان جمله."
+      en: "*Würde* is in [[position-2]], *gern* right after it, and *wohnen* at the end."
+      fa: "*würde* در [[position-2]] است، *gern* درست بعد از آن، و *wohnen* آخر جمله."
       de: "*Würde* steht auf Position 2, *gern* direkt danach, der Infinitiv am Ende."
   - id: q7
     type: multiple-choice
@@ -169,32 +198,32 @@ questions:
       ]
     answer: Am Wochenende würde ich gern lange schlafen.
     explanation:
-      en: "*Am Wochenende* is position 1, so *würde* comes second and *ich* after it; *schlafen* closes the sentence."
-      fa: "*am Wochenende* جایگاه اول است، پس *würde* در جایگاه دوم و *ich* پس از آن می‌آید؛ *schlafen* جمله را به پایان می‌برد."
+      en: "*Am Wochenende* comes first, so *würde* is in [[position-2]] and *ich* follows it. *Schlafen* ends the sentence."
+      fa: "*am Wochenende* اول جمله است، پس *würde* در [[position-2]] و *ich* بعد از آن می‌آید. *schlafen* آخر جمله است."
       de: "*Am Wochenende* ist Position 1. *Würde* steht auf Position 2, dann *ich*. *Schlafen* steht am Ende."
   - id: q8
     type: true-false
     prompt: Würden Sie gern etwas trinken?
     answer: true
     explanation:
-      en: "*Würden* first, *gern* after the subject, the infinitive at the end. The sentence is correct."
-      fa: "*würden* در آغاز، *gern* پس از فاعل و مصدر در پایان است. جمله درست است."
+      en: "*Würden* comes first, *gern* after the [[subjekt]], and the [[infinitiv]] at the end. The sentence is correct."
+      fa: "*würden* اول جمله آمده است، *gern* بعد از فاعل و [[infinitiv]] آخر جمله. جمله درست است."
       de: "*Würden* am Anfang, *gern* nach dem Subjekt, der Infinitiv am Ende. Der Satz ist richtig."
   - id: q9
     type: true-false
     prompt: Ich würde gern fahre nach Italien.
     answer: false
     explanation:
-      en: "The second verb is an infinitive at the end: *Ich würde gern nach Italien fahren.*"
-      fa: "فعل دوم به شکل مصدر در پایان جمله می‌آید: *Ich würde gern nach Italien fahren.*"
+      en: "The second verb goes to the end as an [[infinitiv]]: *Ich würde gern nach Italien fahren.*"
+      fa: "فعل دوم به شکل [[infinitiv]] آخر جمله می‌آید: *Ich würde gern nach Italien fahren.*"
       de: "Das zweite Verb steht im Infinitiv am Ende: *Ich würde gern nach Italien fahren.*"
   - id: q10
     type: true-false
     prompt: Tom würdet gern Koch werden.
     answer: false
     explanation:
-      en: "With *er* (Tom) the form is *würde*: *Tom würde gern Koch werden.*"
-      fa: "با *er* (تام) صورت فعل *würde* است: *Tom würde gern Koch werden.*"
+      en: "Tom is *er* (he), so the form is *würde*: *Tom würde gern Koch werden.*"
+      fa: "تام مثل *er* (او) است، پس شکل فعل *würde* است: *Tom würde gern Koch werden.*"
       de: "Bei *er* (Tom) heißt es *würde*: *Tom würde gern Koch werden.*"
   - id: q11
     type: find-error
@@ -202,15 +231,15 @@ questions:
     answer: würden
     explanation:
       en: "With *ihr* the form is *würdet*: *Ihr würdet gern in Berlin wohnen.*"
-      fa: "با *ihr* صورت فعل *würdet* است: *Ihr würdet gern in Berlin wohnen.*"
+      fa: "با *ihr* شکل فعل *würdet* است: *Ihr würdet gern in Berlin wohnen.*"
       de: "Bei *ihr* heißt es *würdet*: *Ihr würdet gern in Berlin wohnen.*"
   - id: q12
     type: find-error
     prompt: Mein Bruder würde gern ein Auto kauft.
     answer: kauft
     explanation:
-      en: "The second verb is an infinitive: *Mein Bruder würde gern ein Auto kaufen.*"
-      fa: "فعل دوم مصدر است: *Mein Bruder würde gern ein Auto kaufen.*"
+      en: "The second verb is an [[infinitiv]]: *Mein Bruder würde gern ein Auto kaufen.*"
+      fa: "فعل دوم به شکل [[infinitiv]] می‌آید: *Mein Bruder würde gern ein Auto kaufen.*"
       de: "Das zweite Verb steht im Infinitiv: *Mein Bruder würde gern ein Auto kaufen.*"
   - id: q13
     type: word-order
@@ -218,8 +247,8 @@ questions:
       - [wohin, würdest, du, gern, reisen]
     end: "?"
     explanation:
-      en: "Question word, *würdest*, the subject, *gern*, and the infinitive at the end."
-      fa: "واژهٔ پرسشی، *würdest*، فاعل، *gern* و در پایان مصدر."
+      en: "First the [[fragewort]] *wohin*, then *würdest*, the [[subjekt]], *gern*, and the [[infinitiv]] at the end."
+      fa: "اول *wohin* می‌آید، که یک [[fragewort]] است. بعد *würdest*، فاعل، *gern* و در آخر [[infinitiv]]."
       de: "Fragewort, *würdest*, Subjekt, *gern*, am Ende der Infinitiv."
   - id: q14
     type: word-order
@@ -227,24 +256,24 @@ questions:
       - [würdest, du, gern, mitkommen]
     end: "?"
     explanation:
-      en: "In a yes/no question *würdest* comes first, *gern* after the subject, and the infinitive at the end."
-      fa: "در پرسش بله یا نه *würdest* در آغاز می‌آید، *gern* پس از فاعل و مصدر در پایان جمله."
+      en: "In a yes/no question *würdest* comes first, *gern* after the [[subjekt]], and the [[infinitiv]] at the end."
+      fa: "در سؤالی که جوابش بله یا نه است، *würdest* اول جمله می‌آید، *gern* بعد از فاعل و [[infinitiv]] آخر جمله."
       de: "In der Ja/Nein-Frage steht *würdest* am Anfang, *gern* nach dem Subjekt, der Infinitiv am Ende."
   - id: q15
     type: typed-gap-fill
     prompt: Herr Becker, ___ (würde) Sie gern einen Tee trinken?
     answers: [würden]
     explanation:
-      en: With the polite *Sie* the form is *würden*.
-      fa: با *Sie* رسمی صورت فعل *würden* است.
+      en: "With *Sie* (formal you) the form is *würden*."
+      fa: "با *Sie* رسمی شکل فعل *würden* است."
       de: Bei *Sie* (höflich) heißt es *würden*.
   - id: q16
     type: typed-gap-fill
     prompt: Du ___ (würde) gern einen Hund haben, oder?
     answers: [würdest]
     explanation:
-      en: With *du* the form is *würdest*.
-      fa: با *du* صورت فعل *würdest* است.
+      en: "With *du* the form is *würdest*."
+      fa: "با *du* شکل فعل *würdest* است."
       de: Bei *du* heißt es *würdest*.
   - id: q17
     type: matching
@@ -255,7 +284,7 @@ questions:
       - [ihr, würdet]
     explanation:
       en: "The forms of *würde*: *ich würde*, *du würdest*, *wir würden*, *ihr würdet*."
-      fa: "صورت‌های *würde*: *ich würde*، *du würdest*، *wir würden*، *ihr würdet*."
+      fa: "شکل‌های *würde*: *ich würde*، *du würdest*، *wir würden*، *ihr würdet*."
       de: "Die Formen von *würde*: *ich würde*, *du würdest*, *wir würden*, *ihr würdet*."
 
 review:
