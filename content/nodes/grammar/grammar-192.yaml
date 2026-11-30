@@ -17,28 +17,60 @@ title:
 explanations:
   en:
     rule: |
-      English says "on Monday" but "in July", and German also uses two words: *am Montag*, *im Juli*. *Am* goes with a day, a date or a time of day; *im* goes with a month or a season. Unlike English, a time of day takes *am* too: *am Abend* (in the evening).
+      English says "on Monday" but "in July", and German also uses two words: *am Montag*, *im Juli*.
     points:
+      - text: "*Am* and *im* go with different times:"
+        lines:
+          - label: "*am*"
+            text: "a day, a date, and unlike English a time of day too: *am Abend* (in the evening)"
+          - label: "*im*"
+            text: "a month or a season: *im Juli*, *im Sommer*"
       - |
         Days, months, seasons and times of day are all [[maskulin]]: they take *der*. *Am* is short for *an dem*, and *im* for *in dem*. Only *Nacht* takes *die*, so it is *in der Nacht* (at night).
       - |
         The day of a date is an [[ordinalzahl]] with a point after it: *der 3. Mai* is *der dritte Mai*, as English says "the third of May". After *am* it ends in *-en*: *am dritten Mai*.
-      - |
-        To build the [[ordinalzahl]], add *-te* to the number up to 19 (*zweite*, *vierte*) and *-ste* from 20 on (*zwanzigste*). Three have their own form: *erste*, *dritte*, *siebte*.
-      - |
-        A year stands alone or after *im Jahr*, never after *in* alone: *1990* or *im Jahr 1990*. Before 2000 it is said in hundreds: *neunzehnhundertneunzig*, "nineteen hundred ninety". From 2000 on it is said like any number: *zweitausendfünfundzwanzig*.
+      - text: "To build the [[ordinalzahl]], add *-te* or *-ste* to the number; three have their own form:"
+        lines:
+          - label: "Up to 19"
+            text: "*-te*: *zweite*, *vierte*"
+          - label: "From 20 on"
+            text: "*-ste*: *zwanzigste*"
+          - label: "Their own form"
+            text: "*erste*, *dritte*, *siebte*"
+      - text: "A year stands alone or after *im Jahr*, never after *in* alone: *1990* or *im Jahr 1990*."
+        lines:
+          - label: "Before 2000"
+            text: 'said in hundreds: *neunzehnhundertneunzig*, "nineteen hundred ninety"'
+          - label: "From 2000 on"
+            text: "said like any number: *zweitausendfünfundzwanzig*"
   fa:
     rule: |
-      در زبان آلمانی برای گفتن زمان یک کار، پیش از روز و ماه یک کلمهٔ کوتاه می‌آید. *am* با روزهای هفته، تاریخ و بخش‌های روز می‌آید و *im* با ماه و فصل: *am Montag*، *am Abend*، *im Juli*، *im Sommer*. در فارسی پیش از روزهای هفته معمولاً چیزی نمی‌آید («دوشنبه می‌آیم»)، ولی در زبان آلمانی *am* لازم است.
+      در زبان آلمانی برای گفتن زمان یک کار، پیش از روز و ماه یک کلمهٔ کوتاه می‌آید: *am Montag*، *im Juli*. در فارسی پیش از روزهای هفته معمولاً چیزی نمی‌آید («دوشنبه می‌آیم»)، ولی در زبان آلمانی *am* لازم است.
     points:
+      - text: "*am* و *im* با زمان‌های مختلف می‌آیند:"
+        lines:
+          - label: "*am*"
+            text: "با روزهای هفته، تاریخ و بخش‌های روز: *am Montag*، *am Abend*"
+          - label: "*im*"
+            text: "با ماه و فصل: *im Juli*، *im Sommer*"
       - |
         روزهای هفته، ماه‌ها، فصل‌ها و بخش‌های روز همه [[maskulin]] هستند و *der* می‌گیرند. *am* کوتاه‌شدهٔ *an dem* است و *im* کوتاه‌شدهٔ *in dem*. فقط *Nacht* (شب) با *die* می‌آید، برای همین می‌گویند *in der Nacht*.
       - |
         روز ماه در تاریخ یک [[ordinalzahl]] است و بعد از عدد نقطه می‌آید: *der 3. Mai* را *der dritte Mai* می‌خوانند (سوم مه). بعد از *am* آخرش *-en* می‌گیرد: *am dritten Mai*.
-      - |
-        برای ساختن [[ordinalzahl]]، تا ۱۹ به عدد *-te* اضافه می‌شود: *zweite*، *vierte*. از ۲۰ به بعد *-ste* اضافه می‌شود: *zwanzigste*. سه عدد شکل خودشان را دارند: *erste*، *dritte*، *siebte*.
-      - |
-        پیش از سال *in* نمی‌آید: سال یا تنها می‌آید یا بعد از *im Jahr*، مثل *1990* یا *im Jahr 1990*. سال‌های پیش از ۲۰۰۰ را با «صد» می‌خوانند: *neunzehnhundertneunzig*، یعنی «نوزده صد و نود». از ۲۰۰۰ به بعد سال مثل یک عدد معمولی خوانده می‌شود: *zweitausendfünfundzwanzig*.
+      - text: "برای ساختن [[ordinalzahl]]، به عدد *-te* یا *-ste* اضافه می‌شود؛ سه عدد شکل خودشان را دارند:"
+        lines:
+          - label: "تا ۱۹"
+            text: "*-te*: *zweite*، *vierte*"
+          - label: "از ۲۰ به بعد"
+            text: "*-ste*: *zwanzigste*"
+          - label: "شکل خودشان"
+            text: "*erste*، *dritte*، *siebte*"
+      - text: "پیش از سال *in* نمی‌آید: سال یا تنها می‌آید یا بعد از *im Jahr*، مثل *1990* یا *im Jahr 1990*."
+        lines:
+          - label: "پیش از ۲۰۰۰"
+            text: "با «صد» خوانده می‌شود: *neunzehnhundertneunzig*، یعنی «نوزده صد و نود»"
+          - label: "از ۲۰۰۰ به بعد"
+            text: "مثل یک عدد معمولی خوانده می‌شود: *zweitausendfünfundzwanzig*"
   de:
     rule: >
       Tage, Monate, Jahreszeiten und Tageszeiten haben den Artikel *der*, nur

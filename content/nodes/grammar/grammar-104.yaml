@@ -16,12 +16,15 @@ title:
 explanations:
   en:
     rule: |
-      English has "very" and "too", and German has the same two words: *sehr* (very) and *zu* (too). *Sehr* only makes an [[adjektiv]] stronger. *Zu* says there is more than is good, so it names a problem: *Die Jacke ist sehr schön, aber zu teuer.* means you will not buy the jacket.
+      English has "very" and "too", and German has the same two words: *sehr* (very) and *zu* (too). *Die Jacke ist sehr schön, aber zu teuer.* means you will not buy the jacket.
     points:
       - |
         *Sehr* and *zu* stand right before the [[adjektiv]], and the [[adjektiv]] still has no ending: *sehr schön*, *zu teuer*. The same holds next to a verb: *Er fährt zu schnell.*
-      - |
-        Praise always takes *sehr*: *Das Essen ist sehr lecker.* *Zu* never praises.
+      - text: |
+          *Sehr* only makes the [[adjektiv]] stronger, but *zu* says there is more than is good:
+        lines:
+          - { label: "*sehr*", text: "praise: *Das Essen ist sehr lecker.*" }
+          - { label: "*zu*", text: "a problem, never praise: *Die Suppe ist zu salzig.*" }
       - |
         A measure before *zu* says by how much: *zehn Minuten zu spät* (ten minutes too late). A measure goes only with *zu*, never with *sehr*.
   fa:
@@ -30,10 +33,14 @@ explanations:
     points:
       - |
         *sehr* و *zu* بلافاصله پیش از [[adjektiv]] می‌آیند و [[adjektiv]] باز هم عوض نمی‌شود: *sehr schön*، *zu teuer*. کنار فعل هم همین‌طور است: *Er fährt zu schnell.* (بیش از اندازه تند رانندگی می‌کند).
-      - |
-        *sehr* فقط [[adjektiv]] را قوی‌تر می‌کند و مشکلی در کار نیست. برای همین، برای تعریف کردن همیشه *sehr* به کار می‌رود: *Das Essen ist sehr lecker.* (غذا خیلی خوشمزه است).
-      - |
-        *zu* یعنی بیشتر از آن‌چه خوب است، پس همیشه از یک مشکل خبر می‌دهد: *Die Suppe ist zu salzig.* (سوپ بیش از اندازه شور است).
+      - text: |
+          *sehr* فقط [[adjektiv]] را قوی‌تر می‌کند، ولی *zu* یعنی بیشتر از آن‌چه خوب است:
+        lines:
+          - { label: "*sehr*", text: "برای تعریف کردن: *Das Essen ist sehr lecker.* (غذا خیلی خوشمزه است)" }
+          - {
+              label: "*zu*",
+              text: "برای گفتن یک مشکل، نه تعریف کردن: *Die Suppe ist zu salzig.* (سوپ بیش از اندازه شور است)",
+            }
       - |
         پیش از *zu* می‌شود یک اندازه گذاشت تا بگوید چقدر بیشتر: *zehn Minuten zu spät* (ده دقیقه دیر). اندازه فقط با *zu* می‌آید، نه با *sehr*.
   de:
