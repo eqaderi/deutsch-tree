@@ -15,26 +15,52 @@ title:
 explanations:
   en:
     rule: |
-      Most German nouns keep their form in the [[akkusativ]] and the [[dativ]] singular; only the [[artikel]] changes: *den Lehrer*, *dem Lehrer*. A group of nouns with *der* adds *-n* or *-en* everywhere except in the [[nominativ]] singular: *der Kollege*, but *den Kollegen*, *dem Kollegen*, *des Kollegen*, and in the [[plural]] *die Kollegen*. This rule is the [[n-deklination]].
+      Most German nouns keep their form in the [[akkusativ]] and the [[dativ]] singular; only the [[artikel]] changes: *den Lehrer*, *dem Lehrer*. A group of nouns with *der* adds *-n* or *-en* everywhere except in the [[nominativ]] singular: *der Kollege*, but *den Kollegen*, *dem Kollegen*. This rule is the [[n-deklination]].
     points:
-      - |
-        Most nouns with *der* that end in *-e* and name a person or an animal follow it: *der Kollege* (colleague), *der Kunde* (customer), *der Junge* (boy). They add only *-n*: *dem Kunden*.
-      - |
-        Nouns with *der* that end in *-ant*, *-ent*, *-ist* or *-at* follow it too: *der Praktikant* (intern), *der Student*, *der Polizist* (police officer), *der Soldat* (soldier). They add *-en*: *dem Studenten*.
-      - |
-        A few others have to be learnt one by one: *der Mensch* (*den Menschen*), *der Nachbar* (*den Nachbarn*) and *der Herr*. *Herr* adds *-n* in the singular, also before a name, and *-en* in the [[plural]]: *Herrn Weber*, *die Herren*.
+      - text: "Most nouns with *der* that end in *-e* and name a person or an animal follow it, and add only *-n*, as in *dem Kunden*:"
+        lines:
+          - { label: "*der Kollege*", text: "colleague" }
+          - { label: "*der Kunde*", text: "customer" }
+          - { label: "*der Junge*", text: "boy" }
+      - text: "Nouns with *der* that end in *-ant*, *-ent*, *-ist* or *-at* follow it too, and add *-en*, as in *dem Studenten*:"
+        lines:
+          - { label: "*der Praktikant*", text: "intern" }
+          - { label: "*der Student*", text: "student" }
+          - { label: "*der Polizist*", text: "police officer" }
+          - { label: "*der Soldat*", text: "soldier" }
+      - text: "A few others have to be learnt one by one:"
+        lines:
+          - { label: "*der Mensch*", text: "*den Menschen*" }
+          - { label: "*der Nachbar*", text: "*den Nachbarn*" }
+          - {
+              label: "*der Herr*",
+              text: "*-n* in the singular, also before a name, and *-en* in the [[plural]]: *Herrn Weber*, *die Herren*",
+            }
       - |
         In the [[genitiv]] these nouns take *-n* or *-en* instead of *-s*: *des Präsidenten*, not *des Präsidents*. Only *der Name* and *das Herz* add an *-s* as well: *des Namens*, *des Herzens*. *Das Herz* goes with *das*, so it stays *das Herz* in the [[akkusativ]] and becomes *dem Herzen* in the [[dativ]].
   fa:
     rule: |
-      در زبان آلمانی بیشتر اسم‌ها در [[akkusativ]] و [[dativ]] مفرد عوض نمی‌شوند و فقط [[artikel]] پیش از آن‌ها عوض می‌شود: *den Lehrer*، *dem Lehrer*. ولی گروهی از اسم‌هایی که با *der* می‌آیند، جز در [[nominativ]] مفرد، همه‌جا یک *-n* یا *-en* می‌گیرند: *der Kollege* (همکار)، ولی *den Kollegen*، *dem Kollegen*، *des Kollegen* و در [[plural]] *die Kollegen*. به این قاعده [[n-deklination]] می‌گویند.
+      در زبان آلمانی بیشتر اسم‌ها در [[akkusativ]] و [[dativ]] مفرد عوض نمی‌شوند و فقط [[artikel]] پیش از آن‌ها عوض می‌شود: *den Lehrer*، *dem Lehrer*. ولی گروهی از اسم‌هایی که با *der* می‌آیند، جز در [[nominativ]] مفرد، همه‌جا یک *-n* یا *-en* می‌گیرند: *der Kollege* (همکار)، ولی *den Kollegen*، *dem Kollegen*. به این قاعده [[n-deklination]] می‌گویند.
     points:
-      - |
-        بیشتر اسم‌های آدم و حیوان که با *der* می‌آیند و به *-e* تمام می‌شوند از این قاعده پیروی می‌کنند: *der Kollege* (همکار)، *der Kunde* (مشتری)، *der Junge* (پسر). این اسم‌ها فقط یک *-n* می‌گیرند: *dem Kunden*.
-      - |
-        اسم‌هایی که با *der* می‌آیند و به *-ant*، *-ent*، *-ist* یا *-at* تمام می‌شوند هم از این قاعده پیروی می‌کنند: *der Praktikant* (کارآموز)، *der Student* (دانشجو)، *der Polizist* (پلیس)، *der Soldat* (سرباز). این اسم‌ها یک *-en* می‌گیرند: *dem Studenten*.
-      - |
-        چند اسم دیگر را باید جدا یاد گرفت: *der Mensch* (آدم) که می‌شود *den Menschen*، *der Nachbar* (همسایه) که می‌شود *den Nachbarn*، و *der Herr* (آقا). *Herr* در مفرد، پیش از نام هم، یک *-n* می‌گیرد و در [[plural]] یک *-en*: *Herrn Weber*، *die Herren*.
+      - text: "بیشتر اسم‌های آدم و حیوان که با *der* می‌آیند و به *-e* تمام می‌شوند از این قاعده پیروی می‌کنند. این اسم‌ها فقط یک *-n* می‌گیرند، مثل *dem Kunden*:"
+        lines:
+          - { label: "*der Kollege*", text: "همکار" }
+          - { label: "*der Kunde*", text: "مشتری" }
+          - { label: "*der Junge*", text: "پسر" }
+      - text: "اسم‌هایی که با *der* می‌آیند و به *-ant*، *-ent*، *-ist* یا *-at* تمام می‌شوند هم از این قاعده پیروی می‌کنند. این اسم‌ها یک *-en* می‌گیرند، مثل *dem Studenten*:"
+        lines:
+          - { label: "*der Praktikant*", text: "کارآموز" }
+          - { label: "*der Student*", text: "دانشجو" }
+          - { label: "*der Polizist*", text: "پلیس" }
+          - { label: "*der Soldat*", text: "سرباز" }
+      - text: "چند اسم دیگر را باید جدا یاد گرفت:"
+        lines:
+          - { label: "*der Mensch* (آدم)", text: "*den Menschen*" }
+          - { label: "*der Nachbar* (همسایه)", text: "*den Nachbarn*" }
+          - {
+              label: "*der Herr* (آقا)",
+              text: "در مفرد، پیش از نام هم، یک *-n* می‌گیرد و در [[plural]] یک *-en*: *Herrn Weber*، *die Herren*",
+            }
       - |
         در [[genitiv]] این اسم‌ها به‌جای *-s* یک *-n* یا *-en* می‌گیرند: *des Präsidenten*، نه *des Präsidents*. فقط *der Name* و *das Herz* یک *-s* هم می‌گیرند: *des Namens*، *des Herzens*. *Herz* با *das* می‌آید، پس در [[akkusativ]] همان *das Herz* می‌ماند و در [[dativ]] می‌شود *dem Herzen*.
   de:
