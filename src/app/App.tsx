@@ -15,6 +15,7 @@ import { ReferenceLinks } from './ReferenceLinks.tsx'
 import { SearchPage } from './SearchPage.tsx'
 import { TestPage } from './TestPage.tsx'
 import { TreePage } from './TreePage.tsx'
+import { UpdateLine } from './UpdateLine.tsx'
 import { VoiceSwitch } from './VoiceSwitch.tsx'
 
 // The private exam view loads only when it is opened: it brings PDF.js and the pack format's checks.
@@ -90,6 +91,7 @@ function Frame() {
         {/* The licences of the Kerstin voice (ticket #5) and the Eva K voice (spec #39) ask for this credit. */}
         <p className="voice-credit">{strings.voiceCredit}</p>
       </footer>
+      <UpdateLine />
       <ScrollRestoration />
     </>
   )

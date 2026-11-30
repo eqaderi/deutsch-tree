@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { VitePWA } from 'vite-plugin-pwa'
 import { contentPipeline } from './src/content-pipeline/vite-plugin.ts'
 import { keepPacksOutOfTheSite, packsOnTheDevServer } from './src/pack-builder/vite-plugin.ts'
 import { pdfjsResources } from './src/pack-loader/vite-plugin.ts'
@@ -18,5 +19,23 @@ export default defineConfig({
     packsOnTheDevServer(),
     // The fonts and decoders PDF.js needs to show a book's pages.
     pdfjsResources(),
+    // The service worker that keeps the whole site for offline use (src/service-worker/sw.ts).
+    // Only the build writes it: `pnpm dev` runs without one.
+    VitePWA({
+      strategies: 'injectManifest',
+      srcDir: 'src/service-worker',
+      filename: 'sw.ts',
+      // The manifest is public/manifest.webmanifest; the page links it and registers the worker itself.
+      manifest: false,
+      injectRegister: false,
+      injectManifest: {
+        // A classic script, which every browser runs as a service worker.
+        rollupFormat: 'iife',
+        // Every file of the site, whatever its kind: page, code, fonts, content, recordings, PDF.js, icons.
+        globPatterns: ['**/*'],
+        // The default (2 MiB) would silently leave out the large checkpoint files of the real content.
+        maximumFileSizeToCacheInBytes: 64 * 1024 * 1024,
+      },
+    }),
   ],
 })

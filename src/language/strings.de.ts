@@ -235,6 +235,7 @@ export const de: Strings = {
   savedByNewerVersion:
     'Der Fortschritt in diesem Browser kommt von einer neueren Version von deutsch-tree. Lade die Seite neu, dann hast du diese Version. Bis dann siehst du deinen Fortschritt nicht, und nichts wird gespeichert.',
   reload: 'Seite neu laden',
+  newVersionReady: 'Eine neue Version ist da',
   milestoneLevel: (level) => `Du hast alle ${level}-Themen gemacht, die es bis jetzt gibt.`,
   milestoneTopics: (count) => `Du hast ${count} Themen gemacht.`,
   suggestBackup: 'Dein Fortschritt ist nur in diesem Browser gespeichert. Eine Kopie in einer Datei macht ihn sicher.',

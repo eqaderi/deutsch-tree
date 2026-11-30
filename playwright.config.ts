@@ -41,6 +41,9 @@ export default defineConfig({
   use: {
     baseURL: siteUrl,
     trace: 'retain-on-failure',
+    // The service worker would answer requests that journeys route or count, and download the whole
+    // site on every visit. Only the journeys about it let it run: tests/browser/service-worker.ts.
+    serviceWorkers: 'block',
   },
   projects: [
     { name: 'phone', use: { ...devices['Pixel 7'] } },
