@@ -14,25 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Weil* (because) gives a reason. It starts a subordinate clause, so the
-      conjugated verb goes to the end: *Er kommt nicht mit, weil er krank
-      ist.* *Denn* means the same, but it stands in position 0 and leaves the
-      verb in position 2: *…, denn er ist krank.* A comma always comes before
-      *weil*. The *weil* clause can also come first; then the main clause
-      starts with its verb: *Weil es regnet, nehmen wir ein Taxi.* It can even
-      stand alone as the answer to *Warum?*: *Warum kommst du nicht? – Weil
-      ich keine Zeit habe.*
+    rule: |
+      *Weil* (because) gives a reason. It starts a [[nebensatz]], so the verb goes to the end: *Er kommt nicht mit, weil er krank ist.* English keeps its usual order after "because"; German does not.
+    points:
+      - |
+        A comma always comes before *weil*. After *weil* comes the [[subjekt]], and the [[konjugiertes-verb]] comes last: *…, weil ich in Wien arbeiten will.*
+      - |
+        The *weil* clause can also come first. Then it takes position 1, and the [[hauptsatz]] starts with its verb: *Weil es regnet, nehmen wir ein Taxi.*
+      - |
+        *Denn* is also a [[konjunktion]] meaning "because", but it does not change the word order: the verb stays in [[position-2]]. Compare *…, denn er ist krank.* and *…, weil er krank ist.*
+      - |
+        A *weil* clause can stand alone as the answer to *Warum?* (why): *Warum kommst du nicht? – Weil ich keine Zeit habe.*
   fa:
-    rule: >
-      *weil* (چون، زیرا) علت را بیان می‌کند. این حرف ربط جملهٔ پیرو را آغاز
-      می‌کند، پس فعل صرف‌شده به پایان جمله می‌رود: *Er kommt nicht mit, weil
-      er krank ist.* *denn* همین معنا را دارد، ولی در جایگاه صفر می‌آید و فعل
-      را در جایگاه دوم نگه می‌دارد: *…, denn er ist krank.* پیش از *weil*
-      همیشه ویرگول می‌آید. جملهٔ پیرو با *weil* می‌تواند اول هم بیاید؛ در این
-      صورت جملهٔ پایه با فعلش آغاز می‌شود: *Weil es regnet, nehmen wir ein
-      Taxi.* این جمله حتی به‌تنهایی پاسخ پرسش *Warum?* (چرا؟) است: *Warum
-      kommst du nicht? – Weil ich keine Zeit habe.*
+    rule: |
+      در فارسی علت را با «چون» می‌گوییم: «با ما نمی‌آید، چون مریض است». *weil* همان «چون» است و یک [[nebensatz]] را شروع می‌کند. پس فعل بعد از *weil* هم آخر جمله می‌آید: *Er kommt nicht mit, weil er krank ist.*
+    points:
+      - |
+        قبل از *weil* همیشه ویرگول می‌آید. بعد از *weil* اول [[subjekt]] می‌آید و [[konjugiertes-verb]] آخر از همه: *…, weil ich in Wien arbeiten will.*
+      - |
+        جملهٔ *weil* می‌تواند اول هم بیاید. آن‌وقت جای اول را می‌گیرد و [[hauptsatz]] با فعلش شروع می‌شود: *Weil es regnet, nehmen wir ein Taxi.*
+      - |
+        *denn* هم یک [[konjunktion]] به معنای «چون» است، ولی ترتیب کلمه‌ها را عوض نمی‌کند. بعد از *denn* فعل در [[position-2]] می‌ماند: *…, denn er ist krank.* ولی بعد از *weil* فعل آخر جمله است: *…, weil er krank ist.*
+      - |
+        جملهٔ *weil* به‌تنهایی هم می‌تواند جواب سؤال *Warum?* (چرا) باشد: *Warum kommst du nicht? – Weil ich keine Zeit habe.*
   de:
     rule: >
       *Weil* nennt einen Grund. Mit *weil* beginnt ein Nebensatz. Das
@@ -43,6 +47,26 @@ explanations:
       beginnt der Hauptsatz mit dem Verb: *Weil es regnet, nehmen wir ein
       Taxi.* Auf die Frage *Warum?* kann der *weil*-Satz allein die Antwort
       sein: *Warum kommst du nicht? – Weil ich keine Zeit habe.*
+
+patterns:
+  - slots:
+      - de: weil
+        role: other
+      - de: er
+        role: subject
+      - de: krank
+        role: other
+      - de: ist
+        role: verb-end
+  - slots:
+      - de: Weil es regnet,
+        role: other
+      - de: nehmen
+        role: verb
+      - de: wir
+        role: subject
+      - de: ein Taxi
+        role: object
 
 table:
   columns:
@@ -89,26 +113,26 @@ mistakes:
   - wrong: Er kommt nicht mit, weil er ist krank.
     right: Er kommt nicht mit, weil er krank ist.
     why:
-      en: "*Weil* sends the conjugated verb to the end: *weil er krank ist*."
-      fa: "*weil* فعل صرف‌شده را به پایان جمله می‌فرستد: *weil er krank ist*."
+      en: "*Weil* sends the verb to the end: *weil er krank ist*."
+      fa: "*weil* فعل را به آخر جمله می‌فرستد: *weil er krank ist*."
       de: "Nach *weil* steht das konjugierte Verb am Ende: *weil er krank ist*."
   - wrong: Ich bleibe zu Hause, denn ich krank bin.
     right: Ich bleibe zu Hause, denn ich bin krank.
     why:
-      en: "*Denn* does not change the word order: the verb stays in position 2, *denn ich bin krank*."
-      fa: "*denn* ترتیب واژه‌ها را تغییر نمی‌دهد و فعل در جایگاه دوم می‌ماند: *denn ich bin krank*."
+      en: "*Denn* does not change the word order: the verb stays in [[position-2]], *denn ich bin krank*."
+      fa: "*denn* ترتیب کلمه‌ها را عوض نمی‌کند و فعل در [[position-2]] می‌ماند: *denn ich bin krank*."
       de: "*Denn* ändert die Wortstellung nicht. Das Verb bleibt auf Position 2: *denn ich bin krank*."
   - wrong: Weil ich keine Zeit habe, ich komme nicht.
     right: Weil ich keine Zeit habe, komme ich nicht.
     why:
-      en: "The *weil* clause is position 1, so the main clause goes on with its verb: *komme ich*."
-      fa: "جملهٔ پیرو با *weil* جایگاه اول است، پس جملهٔ پایه با فعلش ادامه می‌یابد: *komme ich*."
+      en: "The *weil* clause takes position 1, so the [[hauptsatz]] goes on with its verb: *komme ich*."
+      fa: "جملهٔ *weil* جای اول را گرفته است، پس [[hauptsatz]] با فعلش ادامه پیدا می‌کند: *komme ich*."
       de: "Der *weil*-Satz ist Position 1. Danach kommt das Verb: *komme ich*."
   - wrong: Ich lerne Deutsch weil ich in Wien arbeiten will.
     right: Ich lerne Deutsch, weil ich in Wien arbeiten will.
     why:
-      en: "A comma always comes before *weil*."
-      fa: "پیش از *weil* همیشه ویرگول می‌آید."
+      en: "A comma always comes before *weil*, because it starts a [[nebensatz]]."
+      fa: "قبل از *weil* همیشه ویرگول می‌آید، چون *weil* یک [[nebensatz]] را شروع می‌کند."
       de: "Vor *weil* steht immer ein Komma."
 
 questions:
@@ -118,8 +142,8 @@ questions:
     options: [weil, denn, aber]
     answer: weil
     explanation:
-      en: "The verb *bin* is at the end, so only *weil* fits; after *denn* and *aber* it would stand in position 2."
-      fa: "فعل *bin* در پایان جمله است، پس فقط *weil* درست است؛ پس از *denn* و *aber* فعل در جایگاه دوم می‌آمد."
+      en: "The verb *bin* is at the end, so only *weil* fits. After *denn* or *aber* it would stand in [[position-2]]."
+      fa: "فعل *bin* آخر جمله است، پس فقط *weil* درست است. بعد از *denn* یا *aber* فعل در [[position-2]] می‌آمد."
       de: "Das Verb *bin* steht am Ende. Darum passt nur *weil*. Nach *denn* und *aber* stünde es auf Position 2."
   - id: gap-2
     type: gap-fill
@@ -127,8 +151,8 @@ questions:
     options: [denn, weil, dass]
     answer: denn
     explanation:
-      en: "The verb *bin* is in position 2, so the reason needs *denn*: it does not change the word order."
-      fa: "فعل *bin* در جایگاه دوم است، پس برای بیان علت *denn* لازم است که ترتیب واژه‌ها را تغییر نمی‌دهد."
+      en: "The verb *bin* is in [[position-2]], so the reason needs *denn*, which does not change the word order."
+      fa: "فعل *bin* در [[position-2]] است. پس برای گفتن علت *denn* لازم است، که ترتیب کلمه‌ها را عوض نمی‌کند."
       de: "Das Verb *bin* steht auf Position 2. Darum passt *denn*: Es ändert die Wortstellung nicht."
   - id: choice-1
     type: multiple-choice
@@ -136,8 +160,8 @@ questions:
     options: [er krank ist., er ist krank., ist er krank.]
     answer: er krank ist.
     explanation:
-      en: "After *weil* the conjugated verb goes to the end: *er krank ist*."
-      fa: "پس از *weil* فعل صرف‌شده به پایان جمله می‌رود: *er krank ist*."
+      en: "After *weil* the verb goes to the end: *er krank ist*."
+      fa: "بعد از *weil* فعل به آخر جمله می‌رود: *er krank ist*."
       de: "Nach *weil* steht das konjugierte Verb am Ende: *er krank ist*."
   - id: choice-2
     type: multiple-choice
@@ -145,8 +169,8 @@ questions:
     options: [Weil ich in Wien arbeiten will., Weil ich will in Wien arbeiten., Weil will ich in Wien arbeiten.]
     answer: Weil ich in Wien arbeiten will.
     explanation:
-      en: "The conjugated modal verb *will* comes last, after the infinitive *arbeiten*."
-      fa: "فعل وجهی صرف‌شدهٔ *will* در آخر و پس از مصدر *arbeiten* می‌آید."
+      en: "*Will* is the [[konjugiertes-verb]], so it comes last, after the [[infinitiv]] *arbeiten*."
+      fa: "*will* همان [[konjugiertes-verb]] است، پس آخر از همه و بعد از *arbeiten* می‌آید."
       de: "Das konjugierte Modalverb *will* steht ganz am Schluss, nach dem Infinitiv *arbeiten*."
   - id: choice-3
     type: multiple-choice
@@ -154,8 +178,8 @@ questions:
     options: [gehen wir zu Fuß., wir gehen zu Fuß., wir zu Fuß gehen.]
     answer: gehen wir zu Fuß.
     explanation:
-      en: "The *weil* clause is position 1, so the main clause starts with its verb: *gehen wir*."
-      fa: "جملهٔ پیرو با *weil* جایگاه اول است، پس جملهٔ پایه با فعلش آغاز می‌شود: *gehen wir*."
+      en: "The *weil* clause takes position 1, so the [[hauptsatz]] starts with its verb: *gehen wir*."
+      fa: "جملهٔ *weil* جای اول را گرفته است، پس [[hauptsatz]] با فعلش شروع می‌شود: *gehen wir*."
       de: "Der *weil*-Satz ist Position 1. Der Hauptsatz beginnt mit dem Verb: *gehen wir*."
   - id: choice-4
     type: multiple-choice
@@ -163,8 +187,8 @@ questions:
     options: [weil sie schlecht geschlafen hat., weil sie hat schlecht geschlafen., denn sie schlecht geschlafen hat.]
     answer: weil sie schlecht geschlafen hat.
     explanation:
-      en: "After *weil*, *hat* goes to the end, after the *Partizip II*. *Denn* would keep *hat* in position 2."
-      fa: "پس از *weil*، فعل *hat* پس از صفت مفعولی و در پایان می‌آید. با *denn*، *hat* در جایگاه دوم می‌ماند."
+      en: "After *weil*, *hat* goes to the end, after the [[partizip-2]]. After *denn*, *hat* would stay in [[position-2]]."
+      fa: "بعد از *weil*، فعل *hat* آخر از همه و بعد از [[partizip-2]] می‌آید. بعد از *denn*، *hat* در [[position-2]] می‌ماند."
       de: "Nach *weil* steht *hat* am Ende, nach dem Partizip II. Bei *denn* bliebe *hat* auf Position 2."
   - id: true-1
     type: true-false
@@ -172,7 +196,7 @@ questions:
     answer: true
     explanation:
       en: "The verb *regnet* is at the end of the *weil* clause. The sentence is correct."
-      fa: "فعل *regnet* در پایان جملهٔ پیرو با *weil* است. جمله درست است."
+      fa: "فعل *regnet* آخر جملهٔ *weil* است. جمله درست است."
       de: "Das Verb *regnet* steht am Ende vom *weil*-Satz. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -180,23 +204,23 @@ questions:
     answer: false
     explanation:
       en: "After *weil* the subject comes first and the verb last: *weil es zu kalt ist*."
-      fa: "پس از *weil* اول فاعل و در آخر فعل می‌آید: *weil es zu kalt ist*."
+      fa: "بعد از *weil* اول فاعل می‌آید و فعل آخر از همه: *weil es zu kalt ist*."
       de: "Nach *weil* kommt zuerst das Subjekt, das Verb steht am Ende: *weil es zu kalt ist*."
   - id: true-3
     type: true-false
     prompt: Weil ich Hunger habe, koche ich jetzt.
     answer: true
     explanation:
-      en: "*Habe* ends the *weil* clause, and the main clause starts with its verb *koche*. The sentence is correct."
-      fa: "*habe* جملهٔ پیرو را می‌بندد و جملهٔ پایه با فعل *koche* آغاز می‌شود. جمله درست است."
+      en: "*Habe* ends the *weil* clause, and the [[hauptsatz]] starts with its verb *koche*. The sentence is correct."
+      fa: "*habe* آخر جملهٔ *weil* آمده و [[hauptsatz]] با فعل *koche* شروع شده است. جمله درست است."
       de: "*Habe* steht am Ende vom *weil*-Satz, der Hauptsatz beginnt mit dem Verb *koche*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Er ist glücklich, denn er hat eine neue Arbeit.
     answer: true
     explanation:
-      en: "After *denn* the verb stays in position 2: *er hat*. The sentence is correct."
-      fa: "پس از *denn* فعل در جایگاه دوم می‌ماند: *er hat*. جمله درست است."
+      en: "After *denn* the verb stays in [[position-2]]: *er hat*. The sentence is correct."
+      fa: "بعد از *denn* فعل در [[position-2]] می‌ماند: *er hat*. جمله درست است."
       de: "Nach *denn* bleibt das Verb auf Position 2: *er hat*. Der Satz ist richtig."
   - id: true-5
     type: true-false
@@ -204,39 +228,39 @@ questions:
     answer: true
     explanation:
       en: "The verb *habe* is at the end of the *weil* clause. The sentence is correct."
-      fa: "فعل *habe* در پایان جملهٔ پیرو با *weil* است. جمله درست است."
+      fa: "فعل *habe* آخر جملهٔ *weil* است. جمله درست است."
       de: "Das Verb *habe* steht am Ende vom *weil*-Satz. Der Satz ist richtig."
   - id: true-6
     type: true-false
     prompt: Sie kann nicht kommen, weil sie muss arbeiten.
     answer: false
     explanation:
-      en: "The modal verb goes to the end, after the infinitive: *weil sie arbeiten muss*."
-      fa: "فعل وجهی پس از مصدر به پایان جمله می‌رود: *weil sie arbeiten muss*."
+      en: "The [[modalverb]] goes to the end, after the [[infinitiv]]: *weil sie arbeiten muss*."
+      fa: "[[modalverb]] به آخر جمله می‌رود، بعد از [[infinitiv]]: *weil sie arbeiten muss*."
       de: "Das Modalverb steht am Ende, nach dem Infinitiv: *weil sie arbeiten muss*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Wir gehen heute nicht schwimmen, weil das Wasser zu kalt ___ (sein).
     answers: [ist]
     explanation:
-      en: "*Das Wasser* is third person singular, and the verb stands at the end: *ist*."
-      fa: "*das Wasser* سوم‌شخص مفرد است و فعل در پایان جمله می‌آید: *ist*."
+      en: "*Das Wasser* is like *es*, so the verb is *ist*, at the end of the *weil* clause."
+      fa: "*das Wasser* (آب) مثل *es* است، پس فعل *ist* است و آخر جملهٔ *weil* می‌آید."
       de: "*Das Wasser* ist 3. Person Singular, das Verb steht am Ende: *ist*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Ich muss jetzt gehen, weil mein Zug gleich ___ (abfahren).
     answers: [abfährt]
     explanation:
-      en: "In the *weil* clause the separable verb is one word at the end: *abfährt*."
-      fa: "در جملهٔ پیرو با *weil* فعل جداشدنی یک‌جا در پایان می‌آید: *abfährt*."
+      en: "In the *weil* clause the [[trennbares-verb]] is one word at the end: *abfährt*."
+      fa: "در جملهٔ *weil*، [[trennbares-verb]] یک‌جا آخر جمله می‌آید: *abfährt*."
       de: "Im *weil*-Satz steht das trennbare Verb zusammen am Ende: *abfährt*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Warum kommst du nicht mit? – ___ ich keine Zeit habe.
     answers: [Weil]
     explanation:
-      en: "A clause with its verb at the end can answer *Warum?* alone with *weil*."
-      fa: "جمله‌ای که فعلش در پایان است با *weil* به‌تنهایی پاسخ پرسش *Warum?* است."
+      en: "A *weil* clause can answer *Warum?* on its own, with its verb at the end."
+      fa: "جملهٔ *weil* به‌تنهایی می‌تواند جواب *Warum?* باشد و فعلش آخر جمله است."
       de: "Ein Satz mit dem Verb am Ende kann mit *weil* allein auf *Warum?* antworten."
   - id: order-1
     type: word-order
@@ -244,23 +268,23 @@ questions:
       - ["er kommt heute nicht,", weil, er, krank, ist]
     explanation:
       en: "*Weil* starts the clause, then the subject, and the verb *ist* comes last."
-      fa: "*weil* جمله را آغاز می‌کند، سپس فاعل می‌آید و فعل *ist* در آخر."
+      fa: "*weil* جمله را شروع می‌کند، بعد فاعل می‌آید و فعل *ist* آخر از همه."
       de: "*Weil* beginnt den Satz, dann kommt das Subjekt, das Verb *ist* steht am Ende."
   - id: order-2
     type: word-order
     answers:
       - ["weil es regnet,", nehmen, wir, ein Taxi]
     explanation:
-      en: "The *weil* clause is position 1, so the verb *nehmen* follows, then the subject."
-      fa: "جملهٔ پیرو با *weil* جایگاه اول است، پس فعل *nehmen* و سپس فاعل می‌آید."
+      en: "The *weil* clause takes position 1, so the verb *nehmen* comes next, then the subject."
+      fa: "جملهٔ *weil* جای اول را گرفته است، پس اول فعل *nehmen* می‌آید و بعد فاعل."
       de: "Der *weil*-Satz ist Position 1. Dann kommt das Verb *nehmen*, danach das Subjekt."
   - id: order-3
     type: word-order
     answers:
       - ["ich lerne Deutsch,", weil, ich, in Wien, arbeiten, will]
     explanation:
-      en: "After *weil* the modal verb *will* goes to the very end, after *arbeiten*."
-      fa: "پس از *weil* فعل وجهی *will* پس از *arbeiten* و در پایان جمله می‌آید."
+      en: "After *weil* the [[modalverb]] *will* goes to the very end, after *arbeiten*."
+      fa: "بعد از *weil*، فعل *will* آخر از همه می‌آید، بعد از *arbeiten*."
       de: "Nach *weil* steht das Modalverb *will* ganz am Ende, nach *arbeiten*."
   - id: match-1
     type: matching
@@ -270,7 +294,7 @@ questions:
       - [Warum gehst du schon ins Bett?, Weil ich müde bin.]
     explanation:
       en: "Each *weil* clause gives the reason and answers *Warum?*: thirst for water, hunger for eating, tiredness for bed."
-      fa: "هر جملهٔ پیرو با *weil* علت را می‌گوید و پاسخ *Warum?* است: تشنگی برای آب، گرسنگی برای خوردن، خستگی برای خواب."
+      fa: "هر جملهٔ *weil* علت را می‌گوید و جواب *Warum?* است: تشنگی برای آب، گرسنگی برای غذا و خستگی برای خواب."
       de: "Jeder *weil*-Satz nennt den Grund und antwortet auf *Warum?*: Durst beim Wasser, Hunger beim Essen, müde beim Bett."
 
 review:
