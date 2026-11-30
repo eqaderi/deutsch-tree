@@ -14,17 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      In the present tense (*Präsens*) a regular verb keeps its stem and adds an
-      ending for the person. Take *-en* off the infinitive to get the stem:
-      *wohnen* has the stem *wohn-*. German has only this one present tense,
-      so *ich wohne* means both "I live" and "I am living".
+    rule: |
+      In the [[praesens]], a [[regelmaessig]] verb keeps its first part and changes its end to fit the [[subjekt]]: *ich wohne*, *du wohnst*, *er wohnt*. English does this only with he, she and it ("he lives"); German does it for every subject.
+    points:
+      - |
+        The part that stays is the [[stamm]]. To find it, take *-en* off the [[infinitiv]]: *wohnen* gives *wohn-*.
+      - |
+        Then add the [[endung]] for the subject: *-e* for *ich*, *-st* for *du*, *-t* for *er/sie/es* and *ihr*, *-en* for *wir* and *sie/Sie*. With *wir*, *sie* (they) and *Sie* (polite you) the verb looks just like the [[infinitiv]]: *wir wohnen*.
+      - |
+        A name takes the ending of the word that could replace it. Anna is *sie*, so *Anna wohnt.* Anna and Tom together are *sie* (they), so *Anna und Tom wohnen.*
+      - |
+        German has only one [[praesens]]: *ich wohne* means both "I live" and "I am living".
   fa:
-    rule: >
-      در زمان حال (*Präsens*)، بن فعل باقاعده ثابت می‌ماند و برای هر شخص
-      شناسهٔ ویژهٔ خود را می‌گیرد. بن فعل، مصدر بدون *-en* پایانی است: بن
-      *wohnen* می‌شود *wohn-*. آلمانی فقط همین یک زمان حال را دارد؛ از این رو
-      *ich wohne* هم به معنای «زندگی می‌کنم» است و هم «دارم زندگی می‌کنم».
+    rule: |
+      در فارسی آخر فعل با [[subjekt]] عوض می‌شود: «می‌خوانم»، «می‌خوانی»، «می‌خواند». فعل [[regelmaessig]] در [[praesens]] هم همین‌طور است: *ich wohne*، *du wohnst*، *er wohnt*. بخش اول فعل ثابت می‌ماند و فقط آخرش عوض می‌شود.
+    points:
+      - |
+        اسم بخش ثابت [[stamm]] است، مثل «خوان» در «می‌خوانم». برای پیدا کردنش، *-en* را از آخر [[infinitiv]] بردارید: *wohnen* می‌شود *wohn-*.
+      - |
+        بعد [[endung]] را به آن اضافه کنید. هر فاعل [[endung]] خودش را دارد: *ich wohne*، *du wohnst*، *er wohnt*. همهٔ شکل‌ها در جدول آمده است.
+      - |
+        *-t* هم با *er/sie/es* (او) می‌آید و هم با *ihr* (شما، چند نفر). *-en* هم با *wir* (ما) می‌آید و هم با *sie* (آن‌ها) و *Sie* (شما، رسمی). این شکل درست مثل [[infinitiv]] است: *wir wohnen*.
+      - |
+        فاعل می‌تواند اسم یک آدم هم باشد. آنا مثل *sie* (او) است، پس فعل *-t* می‌گیرد: *Anna wohnt.* آنا و تام با هم مثل *sie* (آن‌ها) هستند، پس فعل *-en* می‌گیرد: *Anna und Tom wohnen.*
   de:
     rule: >
       Im Präsens bleibt der Stamm von einem regelmäßigen Verb gleich. Jede
@@ -74,20 +86,20 @@ mistakes:
   - wrong: Er wohne in Köln.
     right: Er wohnt in Köln.
     why:
-      en: With *er*, *sie* and *es* the ending is *-t*, not *-e*.
-      fa: با *er*، *sie* و *es* شناسهٔ فعل *-t* است، نه *-e*.
+      en: "With *er*, *sie* and *es* the [[endung]] is *-t*, not *-e*. The *-e* belongs to *ich* only."
+      fa: "با *er*، *sie* و *es*، [[endung]] فعل *-t* است، نه *-e*. *-e* فقط مال *ich* است."
       de: Bei *er*, *sie* und *es* ist die Endung *-t*, nicht *-e*.
   - wrong: Du lernt Deutsch.
     right: Du lernst Deutsch.
     why:
-      en: With *du* the ending is *-st*.
-      fa: با *du* شناسهٔ فعل *-st* است.
+      en: "With *du* the [[endung]] is *-st*: *du lernst*. The *-t* is for *er/sie/es* and *ihr*."
+      fa: "با *du*، [[endung]] فعل *-st* است: *du lernst*. *-t* مال *er/sie/es* و *ihr* است."
       de: Bei *du* ist die Endung *-st*.
   - wrong: Ich bin wohne in Berlin.
     right: Ich wohne in Berlin.
     why:
-      en: Do not add *sein* to copy the English "I am living". The verb alone is enough.
-      fa: «دارم زندگی می‌کنم» را با افزودن *sein* نسازید؛ خودِ فعل همین معنا را دارد.
+      en: 'Do not add *sein* to copy English "I am living". *Ich wohne* already means that.'
+      fa: "فعل *sein* (بودن) را پیش از فعل دیگر نیاورید. *ich wohne* به‌تنهایی هم یعنی «زندگی می‌کنم» و هم «دارم زندگی می‌کنم»."
       de: Man braucht kein *sein* vor dem Verb. Das Verb allein ist genug.
 
 questions:
@@ -97,8 +109,8 @@ questions:
     options: [wohne, wohnst, wohnt]
     answer: wohne
     explanation:
-      en: With *ich* the ending is *-e*.
-      fa: با *ich* شناسهٔ فعل *-e* است.
+      en: "With *ich* the [[endung]] is *-e*: *ich wohne*."
+      fa: "با *ich*، [[endung]] فعل *-e* است: *ich wohne*."
       de: Bei *ich* ist die Endung *-e*.
   - id: q2
     type: multiple-choice
@@ -106,8 +118,8 @@ questions:
     options: [Lerne, Lernst, Lernt]
     answer: Lernst
     explanation:
-      en: With *du* the ending is *-st*.
-      fa: با *du* شناسهٔ فعل *-st* است.
+      en: "With *du* the [[endung]] is *-st*: *du lernst*."
+      fa: "با *du*، [[endung]] فعل *-st* است: *du lernst*."
       de: Bei *du* ist die Endung *-st*.
   - id: q3
     type: multiple-choice
@@ -115,8 +127,8 @@ questions:
     options: [koche, kochst, kocht]
     answer: kocht
     explanation:
-      en: Anna is one person you talk about (*sie*), so the ending is *-t*.
-      fa: آنا سوم‌شخص مفرد است (*sie*)، پس شناسهٔ فعل *-t* است.
+      en: "Anna is *sie* (she), so the [[endung]] is *-t*: *Anna kocht*."
+      fa: "آنا مثل *sie* (او) است، پس [[endung]] فعل *-t* است: *Anna kocht*."
       de: Anna ist eine Person (*sie*). Die Endung ist *-t*.
   - id: q4
     type: multiple-choice
@@ -124,8 +136,8 @@ questions:
     options: [spielst, spielt, spielen]
     answer: spielen
     explanation:
-      en: With *wir* the ending is *-en*.
-      fa: با *wir* شناسهٔ فعل *-en* است.
+      en: "With *wir* the [[endung]] is *-en*: *wir spielen*."
+      fa: "با *wir*، [[endung]] فعل *-en* است: *wir spielen*."
       de: Bei *wir* ist die Endung *-en*.
   - id: q5
     type: multiple-choice
@@ -133,8 +145,8 @@ questions:
     options: [wohnt, wohnen, wohnst]
     answer: wohnt
     explanation:
-      en: With *ihr* the ending is *-t*.
-      fa: با *ihr* شناسهٔ فعل *-t* است.
+      en: "With *ihr* the [[endung]] is *-t*: *ihr wohnt*."
+      fa: "با *ihr*، [[endung]] فعل *-t* است: *ihr wohnt*."
       de: Bei *ihr* ist die Endung *-t*.
   - id: q6
     type: multiple-choice
@@ -142,8 +154,8 @@ questions:
     options: [lernt, lernst, lernen]
     answer: lernen
     explanation:
-      en: Anna and Tom are two people (*sie*, plural), so the ending is *-en*.
-      fa: آنا و تام سوم‌شخص جمع‌اند (*sie*)، پس شناسهٔ فعل *-en* است.
+      en: "Anna and Tom together are *sie* (they), so the [[endung]] is *-en*: *Anna und Tom lernen*."
+      fa: "آنا و تام با هم مثل *sie* (آن‌ها) هستند، پس [[endung]] فعل *-en* است: *Anna und Tom lernen*."
       de: Anna und Tom sind zwei Personen (*sie*, Plural). Die Endung ist *-en*.
   - id: q7
     type: multiple-choice
@@ -151,8 +163,8 @@ questions:
     options: [mache, machst, macht]
     answer: machst
     explanation:
-      en: With *du* the ending is *-st*.
-      fa: با *du* شناسهٔ فعل *-st* است.
+      en: "With *du* the [[endung]] is *-st*: *du machst*."
+      fa: "با *du*، [[endung]] فعل *-st* است: *du machst*."
       de: Bei *du* ist die Endung *-st*.
   - id: q8
     type: multiple-choice
@@ -160,8 +172,8 @@ questions:
     options: [wohnst, wohnt, wohnen]
     answer: wohnen
     explanation:
-      en: With the polite *Sie* the ending is *-en*.
-      fa: با *Sie* رسمی شناسهٔ فعل *-en* است.
+      en: "With the polite *Sie* the [[endung]] is *-en*: *Wo wohnen Sie?*"
+      fa: "با *Sie* (شما، رسمی)، [[endung]] فعل *-en* است: *Wo wohnen Sie?*"
       de: Bei *Sie* (höflich) ist die Endung *-en*.
   - id: q9
     type: multiple-choice
@@ -169,8 +181,8 @@ questions:
     options: [hören, höre, hörst]
     answer: höre
     explanation:
-      en: With *ich* the ending is *-e*.
-      fa: با *ich* شناسهٔ فعل *-e* است.
+      en: "With *ich* the [[endung]] is *-e*: *ich höre*."
+      fa: "با *ich*، [[endung]] فعل *-e* است: *ich höre*."
       de: Bei *ich* ist die Endung *-e*.
   - id: q10
     type: multiple-choice
@@ -178,8 +190,8 @@ questions:
     options: [kauft, kaufe, kaufst]
     answer: kauft
     explanation:
-      en: Tom is one person you talk about (*er*), so the ending is *-t*.
-      fa: تام سوم‌شخص مفرد است (*er*)، پس شناسهٔ فعل *-t* است.
+      en: "Tom is *er* (he), so the [[endung]] is *-t*: *Tom kauft*."
+      fa: "تام مثل *er* (او) است، پس [[endung]] فعل *-t* است: *Tom kauft*."
       de: Tom ist eine Person (*er*). Die Endung ist *-t*.
   - id: q11
     type: multiple-choice
@@ -187,8 +199,8 @@ questions:
     options: [kommst, kommen, kommt]
     answer: kommt
     explanation:
-      en: With *ihr* the ending is *-t*.
-      fa: با *ihr* شناسهٔ فعل *-t* است.
+      en: "With *ihr* the [[endung]] is *-t*: *ihr kommt*."
+      fa: "با *ihr*، [[endung]] فعل *-t* است: *ihr kommt*."
       de: Bei *ihr* ist die Endung *-t*.
   - id: q12
     type: multiple-choice
@@ -196,8 +208,8 @@ questions:
     options: [trinken, trinkst, trinke]
     answer: trinken
     explanation:
-      en: With *wir* the ending is *-en*.
-      fa: با *wir* شناسهٔ فعل *-en* است.
+      en: "With *wir* the [[endung]] is *-en*: *wir trinken*."
+      fa: "با *wir*، [[endung]] فعل *-en* است: *wir trinken*."
       de: Bei *wir* ist die Endung *-en*.
   - id: q13
     type: multiple-choice
@@ -205,8 +217,8 @@ questions:
     options: [spielt, spielen, spielst]
     answer: spielen
     explanation:
-      en: "*Die Kinder* are several people (*sie*, plural), so the ending is *-en*."
-      fa: "*die Kinder* سوم‌شخص جمع است (*sie*)، پس شناسهٔ فعل *-en* است."
+      en: "*Die Kinder* (the children) are *sie* (they), so the [[endung]] is *-en*: *die Kinder spielen*."
+      fa: "*die Kinder* (بچه‌ها) مثل *sie* (آن‌ها) است، پس [[endung]] فعل *-en* است: *die Kinder spielen*."
       de: "*Die Kinder* sind mehrere Personen (*sie*, Plural). Die Endung ist *-en*."
   - id: q14
     type: multiple-choice
@@ -214,8 +226,8 @@ questions:
     options: [Ich, Du, Wir]
     answer: Du
     explanation:
-      en: The ending *-st* goes only with *du*.
-      fa: شناسهٔ *-st* فقط با *du* می‌آید.
+      en: "The [[endung]] *-st* goes only with *du*: *du wohnst*."
+      fa: "[[endung]] *-st* فقط با *du* می‌آید: *du wohnst*."
       de: Die Endung *-st* gibt es nur bei *du*.
   - id: q15
     type: multiple-choice
@@ -223,8 +235,8 @@ questions:
     options: [Er, Ihr, Ich]
     answer: Ich
     explanation:
-      en: The ending *-e* goes only with *ich*.
-      fa: شناسهٔ *-e* فقط با *ich* می‌آید.
+      en: "The [[endung]] *-e* goes only with *ich*: *ich lerne*."
+      fa: "[[endung]] *-e* فقط با *ich* می‌آید: *ich lerne*."
       de: Die Endung *-e* gibt es nur bei *ich*.
   - id: q16
     type: multiple-choice
@@ -232,8 +244,8 @@ questions:
     options: [trinke, trinkt, trinkst]
     answer: trinkt
     explanation:
-      en: "*Das Kind* is one person you talk about (*es*), so the ending is *-t*."
-      fa: "*das Kind* سوم‌شخص مفرد است (*es*)، پس شناسهٔ فعل *-t* است."
+      en: "*Das Kind* (the child) is *es* (it), so the [[endung]] is *-t*: *das Kind trinkt*."
+      fa: "*das Kind* (بچه) مثل *es* است، پس [[endung]] فعل *-t* است: *das Kind trinkt*."
       de: "*Das Kind* ist eine Person (*es*). Die Endung ist *-t*."
 
 review:
