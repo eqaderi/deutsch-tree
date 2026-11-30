@@ -6,11 +6,14 @@
  * with the audio files that its published nodes say (and no other).
  * Dev: the bundle is compiled on the first request for it, served from memory,
  * and compiled again on the first request after a content file changed; audio
- * is served from the content folder. The watcher may report one change more
- * than once (on a loaded machine it does); a report of a file that has not
- * changed since its last report compiles and reloads nothing.
+ * is served from the content folder. The watcher may report a file that has
+ * not changed: one change more than once (on a loaded machine it does), or a
+ * file that was there before it started (on Linux it does, when it reads a
+ * folder twice). So each compile first notes what every content file is, and
+ * a report of a file that is still as noted, or as at its last report,
+ * compiles and reloads nothing.
  */
-import { readFile, stat } from 'node:fs/promises'
+import { readdir, readFile, stat } from 'node:fs/promises'
 import path from 'node:path'
 import type { Plugin } from 'vite'
 import { spokenInBundle } from '../audio/index.ts'
@@ -52,13 +55,17 @@ export function contentPipeline(contentDir: string): Plugin {
       const root = path.resolve(contentDir)
       // The files of the last compile, kept until a content file changes. A failed compile is not kept.
       let compiled: Promise<Map<string, string>> | undefined
-      // Each reported file as it was at its last report, and the reports still being looked at:
-      // a request waits for them, so it never gets files that a reported change has made old.
-      const reported = new Map<string, string>()
+      // Each file and folder of the content as it was when the last compile began (noted before the
+      // compile reads it) or at its last report since, and the reports still being looked at: a
+      // request waits for them, so it never gets files that a reported change has made old.
+      let known = new Map<string, string>()
       let reports = Promise.resolve()
       const files = async () => {
         await reports
-        compiled ??= compile().catch((error: unknown) => {
+        compiled ??= (async () => {
+          known = await contentState(root)
+          return compile()
+        })().catch((error: unknown) => {
           compiled = undefined
           throw error
         })
@@ -68,9 +75,9 @@ export function contentPipeline(contentDir: string): Plugin {
       server.watcher.on('all', (_event, file) => {
         if (!file.startsWith(root + path.sep)) return
         reports = reports.then(async () => {
-          const now = await fileState(file)
-          if (reported.get(file) === now) return
-          reported.set(file, now)
+          const now = await fileState(root, file)
+          if ((known.get(file) ?? MISSING) === now) return
+          known.set(file, now)
           compiled = undefined
           server.ws.send({ type: 'full-reload' })
         })
@@ -104,8 +111,42 @@ export function contentPipeline(contentDir: string): Plugin {
   }
 }
 
-/** What a file is on disk now, as far as a change to it would show; a missing file is "missing". */
-async function fileState(file: string): Promise<string> {
+const MISSING = 'missing'
+const FOLDER = 'folder'
+const RECORDING = 'recording'
+
+/**
+ * Whether a file is a recording. The compile reads only the names in the audio folder
+ * (`src/content-pipeline/audio.ts`), so a recording is noted by its name alone: the
+ * real content has thousands, and looking at each would slow every compile.
+ */
+const isRecording = (root: string, file: string) => path.dirname(path.relative(root, file)) === AUDIO_FOLDER
+
+/** What a file or folder of the content is on disk now, as far as a change to it would show. */
+async function fileState(root: string, file: string): Promise<string> {
   const info = await stat(file).catch(() => undefined)
-  return info ? [info.ino, info.size, info.mtimeMs, info.ctimeMs].join(':') : 'missing'
+  if (!info) return MISSING
+  if (info.isDirectory()) return FOLDER
+  if (isRecording(root, file)) return RECORDING
+  return [info.ino, info.size, info.mtimeMs, info.ctimeMs].join(':')
+}
+
+/**
+ * What every file and folder of the content is on disk now. A folder may go while it is read
+ * (Vite's cache folder, inside the content when the content is Vite's root, does): it is left out.
+ */
+async function contentState(root: string, folder = root, state = new Map<string, string>()) {
+  const entries = await readdir(folder, { withFileTypes: true }).catch(() => [])
+  await Promise.all(
+    entries.map(async (entry) => {
+      const file = path.join(folder, entry.name)
+      if (entry.isDirectory()) {
+        state.set(file, FOLDER)
+        await contentState(root, file, state)
+      } else {
+        state.set(file, isRecording(root, file) ? RECORDING : await fileState(root, file))
+      }
+    }),
+  )
+  return state
 }

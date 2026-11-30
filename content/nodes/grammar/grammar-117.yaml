@@ -14,29 +14,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      The *Partizip II* can stand before a noun like an adjective. It then
-      takes the usual adjective endings, after the whole participle: *ein
-      gemietetes Fahrrad* (a rented bike), *die geschlossene Tür*, *mit
-      gekochten Eiern*. It says what has been done to the thing: *ein
-      repariertes Auto* is a car that someone has repaired. Every kind of
-      participle can do this: regular (*gemietet*), irregular (*das
-      gestohlene Auto*), separable (*die eingeladenen Gäste*) and without
-      *ge-* (*der reparierte Computer*). After *sein* the participle takes no
-      ending: *Die Tür ist geschlossen.*
+    rule: |
+      English says "a rented bike" and "the closed door": the past participle stands before the noun like an adjective. German does the same with the [[partizip-2]]: *ein gemietetes Fahrrad*, *die geschlossene Tür*. It says what has been done to the thing: *ein repariertes Auto* is a car that someone has repaired.
+    points:
+      - |
+        Build the [[partizip-2]] as for the [[perfekt]]: *mieten* gives *gemietet*, *stehlen* gives *gestohlen*. A [[trennbares-verb]] has *ge-* in the middle (*eingeladen*), and a verb in *-ieren* takes no *ge-* (*repariert*).
+      - |
+        Before a noun, the [[partizip-2]] takes an ending like any [[adjektiv]]. The ending goes after the whole word: *gemietet* + *-es* gives *ein gemietetes Fahrrad*.
+      - |
+        After *sein* it takes no ending, like any [[adjektiv]]: *Die Tür ist geschlossen.*
   fa:
-    rule: >
-      صفت مفعولی (*Partizip II*) می‌تواند مانند صفت پیش از اسم بیاید. در این
-      صورت همان پایانه‌های معمول صفت را می‌گیرد که به آخر خود صفت مفعولی
-      افزوده می‌شوند: *ein gemietetes Fahrrad* (دوچرخهٔ اجاره‌ای)، *die
-      geschlossene Tür* (در بسته)، *mit gekochten Eiern* (با تخم‌مرغ
-      آب‌پز). این صفت می‌گوید چه کاری روی آن چیز انجام شده است: *ein
-      repariertes Auto* ماشینی است که کسی آن را تعمیر کرده است. فارسی هم
-      همین کار را می‌کند: *das zerbrochene Glas* یعنی «شیشهٔ شکسته». همهٔ
-      صفت‌های مفعولی این‌طور به کار می‌روند: باقاعده (*gemietet*)، بی‌قاعده
-      (*das gestohlene Auto*)، از فعل جداشدنی (*die eingeladenen Gäste*) و
-      بدون *ge-* (*der reparierte Computer*). پس از *sein* صفت مفعولی پایانه
-      نمی‌گیرد: *Die Tür ist geschlossen.*
+    rule: |
+      در فارسی «شکسته» از «شکستن» می‌آید و می‌گوییم «شیشهٔ شکسته». در زبان آلمانی هم [[partizip-2]] مثل یک [[adjektiv]] همراه اسم می‌آید، فقط پیش از آن: *die geschlossene Tür* (در بسته)، *ein gemietetes Fahrrad* (دوچرخهٔ اجاره‌ای). این کلمه می‌گوید چه کاری روی آن چیز انجام شده است: *ein repariertes Auto* ماشینی است که کسی آن را تعمیر کرده است.
+    points:
+      - |
+        [[partizip-2]] را همان‌طور بسازید که برای [[perfekt]] می‌سازید: *mieten* می‌شود *gemietet* و *stehlen* می‌شود *gestohlen*. در [[trennbares-verb]]، *ge-* وسط می‌آید (*eingeladen*) و فعل‌هایی که به *-ieren* تمام می‌شوند *ge-* نمی‌گیرند (*repariert*).
+      - |
+        پیش از اسم، آخر [[partizip-2]] مثل هر [[adjektiv]] دیگری عوض می‌شود. حرف‌های آخر بعد از کل کلمه می‌آیند: *gemietet* با *-es* می‌شود *gemietetes*، مثل *ein gemietetes Fahrrad*.
+      - |
+        بعد از *sein*، [[partizip-2]] مثل هر [[adjektiv]] دیگری عوض نمی‌شود: *Die Tür ist geschlossen.* (در بسته است)
   de:
     rule: >
       Das Partizip II kann wie ein Adjektiv vor einem Nomen stehen. Dann hat
@@ -99,26 +95,26 @@ mistakes:
   - wrong: Das ist ein gestohlen Fahrrad.
     right: Das ist ein gestohlenes Fahrrad.
     why:
-      en: "Before a noun the *Partizip II* takes an adjective ending: after *ein* with a neuter noun, *-es*."
-      fa: "صفت مفعولی پیش از اسم پایانهٔ صفت می‌گیرد: پس از *ein* و با اسم خنثی، *-es*."
+      en: "Before a noun the [[partizip-2]] takes an ending like any [[adjektiv]]. *Fahrrad* goes with *das* and nothing is added to *ein*, so it ends in *-es*: *ein gestohlenes Fahrrad*."
+      fa: "پیش از اسم، آخر [[partizip-2]] مثل هر [[adjektiv]] دیگری عوض می‌شود. *Fahrrad* با *das* می‌آید و به *ein* چیزی اضافه نشده است، پس با *-es* تمام می‌شود: *ein gestohlenes Fahrrad*."
       de: "Vor einem Nomen hat das Partizip II eine Adjektivendung: nach *ein* bei *das*-Nomen *-es*."
   - wrong: Die Gäste sind eingeladenen.
     right: Die Gäste sind eingeladen.
     why:
-      en: "After *sein* the participle takes no ending, like any adjective after *sein*."
-      fa: "پس از *sein* صفت مفعولی پایانه نمی‌گیرد، مانند هر صفت دیگری پس از *sein*."
+      en: "After *sein* the [[partizip-2]] takes no ending, like any [[adjektiv]]: *Die Gäste sind eingeladen.*"
+      fa: "بعد از *sein*، [[partizip-2]] مثل هر [[adjektiv]] دیگری عوض نمی‌شود: *Die Gäste sind eingeladen.*"
       de: "Nach *sein* hat das Partizip keine Endung, wie jedes Adjektiv nach *sein*."
   - wrong: Der gereparierte Computer funktioniert wieder.
     right: Der reparierte Computer funktioniert wieder.
     why:
-      en: "Verbs in *-ieren* have no *ge-* in the *Partizip II*, also before a noun: *repariert*."
-      fa: "فعل‌های *-ieren* در صفت مفعولی *ge-* نمی‌گیرند، پیش از اسم هم: *repariert*."
+      en: "A verb in *-ieren* builds its [[partizip-2]] without *ge-*, also before a noun: *der reparierte Computer*."
+      fa: "فعل‌هایی که به *-ieren* تمام می‌شوند، [[partizip-2]] را بدون *ge-* می‌سازند، پیش از اسم هم: *der reparierte Computer*."
       de: "Verben auf *-ieren* haben im Partizip II kein *ge-*, auch nicht vor einem Nomen: *repariert*."
   - wrong: Wir begrüßen die eingeladene Gäste.
     right: Wir begrüßen die eingeladenen Gäste.
     why:
-      en: "After plural *die* the ending is *-en*, also on a participle: *die eingeladenen Gäste*."
-      fa: "پس از *die* جمع پایانه *-en* است، روی صفت مفعولی هم: *die eingeladenen Gäste*."
+      en: "After plural *die* an [[adjektiv]] always ends in *-en*, and so does a [[partizip-2]]: *die eingeladenen Gäste*."
+      fa: "بعد از *die* جمع، [[adjektiv]] همیشه با *-en* تمام می‌شود و [[partizip-2]] هم همین‌طور: *die eingeladenen Gäste*."
       de: "Nach *die* im Plural ist die Endung *-en*, auch beim Partizip: *die eingeladenen Gäste*."
 
 questions:
@@ -128,8 +124,8 @@ questions:
     options: [gemieteten, gemietet, gemietete]
     answer: gemieteten
     explanation:
-      en: "*Mit* takes the *Dativ*; plural without an article: *-en*, after the whole participle."
-      fa: "*mit* با حالت *Dativ* می‌آید. در جمع و بدون حرف تعریف، پایانه *-en* است که به آخر صفت مفعولی افزوده می‌شود."
+      en: "*Mit* takes the [[dativ]], and *Fahrrädern* is [[plural]] with no [[artikel]]. If there were an [[artikel]], it would be *den*, so *gemietet* ends in *-en*: *gemieteten*."
+      fa: "*mit* با [[dativ]] می‌آید و *Fahrrädern* جمع است و [[artikel]] ندارد. اگر [[artikel]] می‌آمد، *den* بود، پس *gemietet* با *-en* تمام می‌شود: *gemieteten*."
       de: "Nach *mit* steht der Dativ. Plural ohne Artikel: *-en*, am Ende vom Partizip."
   - id: gap-2
     type: gap-fill
@@ -137,8 +133,8 @@ questions:
     options: [gekocht, gekochten, gekochte]
     answer: gekochte
     explanation:
-      en: "Plural *Akkusativ* without an article: the participle takes *-e*, as in *die*."
-      fa: "جمع در حالت *Akkusativ* و بدون حرف تعریف: صفت مفعولی پایانهٔ *-e* می‌گیرد، مانند *die*."
+      en: "After *es gibt* the noun is in the [[akkusativ]]. *Eier* is [[plural]] with no [[artikel]]; if there were one, it would be *die*, so *gekocht* ends in *-e*: *gekochte Eier*."
+      fa: "بعد از *es gibt* اسم در [[akkusativ]] است. *Eier* جمع است و [[artikel]] ندارد. اگر [[artikel]] می‌آمد، *die* بود، پس *gekocht* با *-e* تمام می‌شود: *gekochte Eier*."
       de: "Plural, Akkusativ, ohne Artikel: Das Partizip hat *-e* wie *die*."
   - id: gap-3
     type: gap-fill
@@ -146,8 +142,8 @@ questions:
     options: [gestohlenes, gestohlene, gestohlen]
     answer: gestohlene
     explanation:
-      en: "After *das* in the *Akkusativ* the ending is *-e*: *das gestohlene Auto*."
-      fa: "پس از *das* در حالت *Akkusativ* پایانه *-e* است: *das gestohlene Auto*."
+      en: "*Das Auto* is the [[objekt]] here, and in the [[akkusativ]] *das* does not change. After *das* the [[partizip-2]] ends in *-e*: *das gestohlene Auto*."
+      fa: "*das Auto* این‌جا [[objekt]] است و در [[akkusativ]]، *das* عوض نمی‌شود. بعد از *das*، [[partizip-2]] با *-e* تمام می‌شود: *das gestohlene Auto*."
       de: "Nach *das* im Akkusativ ist die Endung *-e*: *das gestohlene Auto*."
   - id: gap-4
     type: gap-fill
@@ -155,8 +151,8 @@ questions:
     options: [eingeladene, eingeladenen, eingeladener]
     answer: eingeladenen
     explanation:
-      en: "After plural *die* the ending is *-en*: *die eingeladenen Gäste*."
-      fa: "پس از *die* جمع پایانه *-en* است: *die eingeladenen Gäste*."
+      en: "*Gäste* is [[plural]], and after plural *die* the [[partizip-2]] always ends in *-en*: *die eingeladenen Gäste*."
+      fa: "*Gäste* جمع است و بعد از *die* جمع، [[partizip-2]] همیشه با *-en* تمام می‌شود: *die eingeladenen Gäste*."
       de: "Nach *die* im Plural ist die Endung *-en*: *die eingeladenen Gäste*."
   - id: gap-5
     type: gap-fill
@@ -164,8 +160,8 @@ questions:
     options: [ausgefüllte, ausgefülltes, ausgefüllten]
     answer: ausgefüllte
     explanation:
-      en: "After *das* in the *Akkusativ* the ending is *-e*: *das ausgefüllte Formular*."
-      fa: "پس از *das* در حالت *Akkusativ* پایانه *-e* است: *das ausgefüllte Formular*."
+      en: "*Das Formular* is the [[objekt]] here, and in the [[akkusativ]] *das* does not change. After *das* the [[partizip-2]] ends in *-e*: *das ausgefüllte Formular*."
+      fa: "*das Formular* این‌جا [[objekt]] است و در [[akkusativ]]، *das* عوض نمی‌شود. بعد از *das*، *ausgefüllt* با *-e* تمام می‌شود: *das ausgefüllte Formular*."
       de: "Nach *das* im Akkusativ ist die Endung *-e*: *das ausgefüllte Formular*."
   - id: choice-1
     type: multiple-choice
@@ -173,8 +169,8 @@ questions:
     options: [Das Auto ist ganz neu., Jemand hat das Auto schon benutzt., Ich brauche das Auto dringend.]
     answer: Jemand hat das Auto schon benutzt.
     explanation:
-      en: "*Gebraucht* is the *Partizip II* of *gebrauchen* (to use): a used car, one that someone had before."
-      fa: "*gebraucht* صفت مفعولی *gebrauchen* (به کار بردن) است: ماشین دست‌دوم، یعنی ماشینی که پیش‌تر کسی از آن استفاده کرده است."
+      en: "*Gebraucht* is the [[partizip-2]] of *gebrauchen* (to use). *Ein gebrauchtes Auto* is a used car: someone has used it before."
+      fa: "*gebraucht* از *gebrauchen* (استفاده کردن) می‌آید و یک [[partizip-2]] است. *ein gebrauchtes Auto* یعنی ماشین دست‌دوم، ماشینی که قبلاً کسی از آن استفاده کرده است."
       de: "*Gebraucht* ist das Partizip II von *gebrauchen*: Jemand hatte das Auto schon vorher."
   - id: choice-2
     type: multiple-choice
@@ -187,8 +183,8 @@ questions:
       ]
     answer: Jemand hat die Waschmaschine repariert.
     explanation:
-      en: "The *Partizip II* before a noun says what has been done to it: someone has repaired it."
-      fa: "صفت مفعولی پیش از اسم می‌گوید چه کاری روی آن انجام شده است: کسی آن را تعمیر کرده است."
+      en: "Before a noun the [[partizip-2]] says what has been done to it. *Die reparierte Waschmaschine* is one that someone has repaired."
+      fa: "[[partizip-2]] پیش از اسم می‌گوید چه کاری روی آن انجام شده است. *die reparierte Waschmaschine* یعنی ماشین لباسشویی‌ای که کسی آن را تعمیر کرده است."
       de: "Das Partizip II vor dem Nomen sagt, was man damit gemacht hat: Jemand hat sie repariert."
   - id: choice-3
     type: multiple-choice
@@ -196,8 +192,8 @@ questions:
     options: [geschlossene, geschlossen, geschlossenen]
     answer: geschlossen
     explanation:
-      en: "After *sein* the participle takes no ending."
-      fa: "پس از *sein* صفت مفعولی پایانه نمی‌گیرد."
+      en: "After *sein* the [[partizip-2]] takes no ending, like any [[adjektiv]]: *Die Tür ist geschlossen.*"
+      fa: "بعد از *sein*، [[partizip-2]] مثل هر [[adjektiv]] دیگری عوض نمی‌شود: *Die Tür ist geschlossen.*"
       de: "Nach *sein* hat das Partizip keine Endung."
   - id: choice-4
     type: multiple-choice
@@ -205,8 +201,8 @@ questions:
     options: [gebratene, gebratenen, gebratet]
     answer: gebratene
     explanation:
-      en: "*Braten* is irregular: *gebraten*. Plural *Akkusativ* without an article: *-e*."
-      fa: "*braten* بی‌قاعده است: *gebraten*. جمع در حالت *Akkusativ* و بدون حرف تعریف: *-e*."
+      en: "*Braten* is [[unregelmaessig]]: *gebraten*. *Kartoffeln* is [[plural]] with no [[artikel]]; if there were one, it would be *die*, so it ends in *-e*: *gebratene*."
+      fa: "*braten* یک فعل [[unregelmaessig]] است: *gebraten*. *Kartoffeln* جمع است و [[artikel]] ندارد. اگر [[artikel]] می‌آمد، *die* بود، پس با *-e* تمام می‌شود: *gebratene*."
       de: "*Braten* ist unregelmäßig: *gebraten*. Plural, Akkusativ, ohne Artikel: *-e*."
   - id: choice-5
     type: multiple-choice
@@ -214,120 +210,120 @@ questions:
     options: [renovierten, renoviert, gerenovierten]
     answer: renovierten
     explanation:
-      en: "*Renovieren* has no *ge-*: *renoviert*. After *einer* in the *Dativ*: *-en*."
-      fa: "*renovieren* بدون *ge-* است: *renoviert*. پس از *einer* در حالت *Dativ*: *-en*."
+      en: "*Renovieren* ends in *-ieren* and takes no *ge-*: *renoviert*. *In einer Wohnung* is in the [[dativ]], so after *einer* it ends in *-en*: *renovierten*."
+      fa: "*renovieren* به *-ieren* تمام می‌شود و *ge-* نمی‌گیرد: *renoviert*. *in einer Wohnung* در [[dativ]] است، پس بعد از *einer* با *-en* تمام می‌شود: *renovierten*."
       de: "*Renovieren* hat kein *ge-*: *renoviert*. Nach *einer* im Dativ: *-en*."
   - id: true-1
     type: true-false
     prompt: Ich habe ein gebrauchtes Fahrrad gekauft.
     answer: true
     explanation:
-      en: "After *ein* with a neuter noun the participle takes *-es*. The sentence is correct."
-      fa: "پس از *ein* و با اسم خنثی، صفت مفعولی پایانهٔ *-es* می‌گیرد. جمله درست است."
+      en: "*Fahrrad* goes with *das* and nothing is added to *ein*, so the [[partizip-2]] ends in *-es*. The sentence is correct."
+      fa: "*Fahrrad* با *das* می‌آید و به *ein* چیزی اضافه نشده است، پس [[partizip-2]] با *-es* تمام می‌شود. جمله درست است."
       de: "Nach *ein* bei *das*-Nomen hat das Partizip *-es*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Das ist ein gestohlen Handy.
     answer: false
     explanation:
-      en: "Before a noun the participle needs an ending: *ein gestohlenes Handy*."
-      fa: "صفت مفعولی پیش از اسم پایانه لازم دارد: *ein gestohlenes Handy*."
+      en: "Before a noun the [[partizip-2]] needs an ending. *Handy* goes with *das*, so: *ein gestohlenes Handy*."
+      fa: "پیش از اسم، آخر [[partizip-2]] عوض می‌شود. *Handy* با *das* می‌آید، پس: *ein gestohlenes Handy*."
       de: "Vor einem Nomen braucht das Partizip eine Endung: *ein gestohlenes Handy*."
   - id: true-3
     type: true-false
     prompt: Die Fenster sind geöffnet.
     answer: true
     explanation:
-      en: "After *sein* the participle takes no ending. The sentence is correct."
-      fa: "پس از *sein* صفت مفعولی پایانه نمی‌گیرد. جمله درست است."
+      en: "After *sein* the [[partizip-2]] takes no ending. The sentence is correct."
+      fa: "بعد از *sein*، [[partizip-2]] عوض نمی‌شود. جمله درست است."
       de: "Nach *sein* hat das Partizip keine Endung. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Wir trinken frisch gepressten Orangensaft.
     answer: true
     explanation:
-      en: "Masculine *Akkusativ* without an article: *-en*, as in *den*. The sentence is correct."
-      fa: "اسم مذکر در حالت *Akkusativ* و بدون حرف تعریف: *-en*، مانند *den*. جمله درست است."
+      en: "*Orangensaft* goes with *der* and is the [[objekt]], so its [[artikel]] would be *den*. The [[partizip-2]] takes the end of *den*: *gepressten*. The sentence is correct."
+      fa: "*Orangensaft* با *der* می‌آید و [[objekt]] جمله است، پس اگر [[artikel]] می‌آمد، *den* بود. [[partizip-2]] آخر *den* را می‌گیرد: *gepressten*. جمله درست است."
       de: "Maskulin, Akkusativ, ohne Artikel: *-en* wie *den*. Der Satz ist richtig."
   - id: true-5
     type: true-false
     prompt: Die Gäste sind eingeladenen.
     answer: false
     explanation:
-      en: "After *sein* the participle takes no ending: *Die Gäste sind eingeladen.*"
-      fa: "پس از *sein* صفت مفعولی پایانه نمی‌گیرد: *Die Gäste sind eingeladen.*"
+      en: "After *sein* the [[partizip-2]] takes no ending, like any [[adjektiv]]: *Die Gäste sind eingeladen.*"
+      fa: "بعد از *sein*، [[partizip-2]] مثل هر [[adjektiv]] دیگری عوض نمی‌شود: *Die Gäste sind eingeladen.*"
       de: "Nach *sein* hat das Partizip keine Endung: *Die Gäste sind eingeladen.*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Wir fahren mit dem ___ (mieten) Auto.
     answers: [gemieteten]
     explanation:
-      en: "*Gemietet*, then *-en* after *dem* in the *Dativ*."
-      fa: "*gemietet* و سپس *-en* پس از *dem* در حالت *Dativ*."
+      en: "*Mieten* gives *gemietet*. After *dem*, in the [[dativ]], it ends in *-en*: *gemieteten*."
+      fa: "*mieten* می‌شود *gemietet*. بعد از *dem*، که در [[dativ]] است، با *-en* تمام می‌شود: *gemieteten*."
       de: "*Gemietet*, dann *-en* nach *dem* im Dativ."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Ich esse gern ___ (kochen) Eier.
     answers: [gekochte]
     explanation:
-      en: "*Gekocht*, then *-e* for the plural *Akkusativ* without an article."
-      fa: "*gekocht* و سپس *-e* برای جمع در حالت *Akkusativ* بدون حرف تعریف."
+      en: "*Kochen* gives *gekocht*. *Eier* is [[plural]] with no [[artikel]]; if there were one, it would be *die*, so it ends in *-e*: *gekochte*."
+      fa: "*kochen* می‌شود *gekocht*. *Eier* جمع است و [[artikel]] ندارد. اگر [[artikel]] می‌آمد، *die* بود، پس با *-e* تمام می‌شود: *gekochte*."
       de: "*Gekocht*, dann *-e* im Akkusativ Plural ohne Artikel."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Die Polizei sucht das ___ (stehlen) Fahrrad.
     answers: [gestohlene]
     explanation:
-      en: "*Stehlen* is irregular: *gestohlen*, then *-e* after *das*."
-      fa: "*stehlen* بی‌قاعده است: *gestohlen* و سپس *-e* پس از *das*."
+      en: "*Stehlen* is [[unregelmaessig]]: *gestohlen*. *Das* does not change in the [[akkusativ]], and after it the word ends in *-e*: *gestohlene*."
+      fa: "*stehlen* یک فعل [[unregelmaessig]] است: *gestohlen*. *das* در [[akkusativ]] عوض نمی‌شود و بعد از آن، کلمه با *-e* تمام می‌شود: *gestohlene*."
       de: "*Stehlen* ist unregelmäßig: *gestohlen*, dann *-e* nach *das*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Bitte unterschreiben Sie das ___ (ausfüllen) Formular.
     answers: [ausgefüllte]
     explanation:
-      en: "A separable verb has *-ge-* inside: *ausgefüllt*, then *-e* after *das*."
-      fa: "فعل جداشدنی *-ge-* را در میان می‌گیرد: *ausgefüllt* و سپس *-e* پس از *das*."
+      en: "*Ausfüllen* is a [[trennbares-verb]], so *ge-* goes in the middle: *ausgefüllt*. After *das* it ends in *-e*: *ausgefüllte*."
+      fa: "*ausfüllen* یک [[trennbares-verb]] است، پس *ge-* وسط می‌آید: *ausgefüllt*. بعد از *das* با *-e* تمام می‌شود: *ausgefüllte*."
       de: "Ein trennbares Verb hat *-ge-* in der Mitte: *ausgefüllt*, dann *-e* nach *das*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Das ist eine oft ___ (stellen) Frage.
     answers: [gestellte]
     explanation:
-      en: "*Gestellt*, then *-e* after *eine*: *eine oft gestellte Frage* (a question people often ask)."
-      fa: "*gestellt* و سپس *-e* پس از *eine*: *eine oft gestellte Frage* (پرسشی که زیاد پرسیده می‌شود)."
+      en: "*Stellen* gives *gestellt*, and after *eine* it ends in *-e*: *eine oft gestellte Frage* (a question people often ask)."
+      fa: "*stellen* می‌شود *gestellt* و بعد از *eine* با *-e* تمام می‌شود: *eine oft gestellte Frage* (سؤالی که زیاد پرسیده می‌شود)."
       de: "*Gestellt*, dann *-e* nach *eine*: *eine oft gestellte Frage*."
   - id: typed-1
     type: typed-answer
     prompt: "Ganze Nominalgruppe, Partizip II vor dem Nomen: die Gäste (einladen)"
     answers: [die eingeladenen Gäste]
     explanation:
-      en: "*Einladen* gives *eingeladen*; after plural *die* the ending is *-en*."
-      fa: "صفت مفعولی *einladen* می‌شود *eingeladen*؛ پس از *die* جمع پایانه *-en* است."
+      en: "*Einladen* is a [[trennbares-verb]]: *eingeladen*. *Gäste* is [[plural]], and after plural *die* it ends in *-en*: *die eingeladenen Gäste*."
+      fa: "*einladen* یک [[trennbares-verb]] است: *eingeladen*. *Gäste* جمع است و بعد از *die* جمع با *-en* تمام می‌شود: *die eingeladenen Gäste*."
       de: "*Einladen* hat das Partizip *eingeladen*. Nach *die* im Plural ist die Endung *-en*."
   - id: error-1
     type: find-error
     prompt: Wir begrüßen die eingeladene Gäste.
     answer: eingeladene
     explanation:
-      en: "After plural *die* the ending is *-en*: *die eingeladenen Gäste*."
-      fa: "پس از *die* جمع پایانه *-en* است: *die eingeladenen Gäste*."
+      en: "*Gäste* is [[plural]], and after plural *die* the [[partizip-2]] always ends in *-en*: *die eingeladenen Gäste*."
+      fa: "*Gäste* جمع است و بعد از *die* جمع، [[partizip-2]] همیشه با *-en* تمام می‌شود: *die eingeladenen Gäste*."
       de: "Nach *die* im Plural ist die Endung *-en*: *die eingeladenen Gäste*."
   - id: error-2
     type: find-error
     prompt: Ich habe ein gebrauchter Auto gekauft.
     answer: gebrauchter
     explanation:
-      en: "*Auto* is neuter: after *ein* the ending is *-es*: *ein gebrauchtes Auto*."
-      fa: "*Auto* خنثی است: پس از *ein* پایانه *-es* است: *ein gebrauchtes Auto*."
+      en: "*Auto* goes with *das*, not *der*. Nothing is added to *ein*, so the [[partizip-2]] takes the end of *das*: *ein gebrauchtes Auto*."
+      fa: "*Auto* با *das* می‌آید، نه با *der*. به *ein* چیزی اضافه نشده است، پس [[partizip-2]] آخر *das* را می‌گیرد: *ein gebrauchtes Auto*."
       de: "*Auto* hat den Artikel *das*. Nach *ein*: *ein gebrauchtes Auto*."
   - id: error-3
     type: find-error
     prompt: Der gereparierte Computer funktioniert wieder.
     answer: gereparierte
     explanation:
-      en: "Verbs in *-ieren* have no *ge-*: *der reparierte Computer*."
-      fa: "فعل‌های *-ieren* بدون *ge-* هستند: *der reparierte Computer*."
+      en: "A verb in *-ieren* takes no *ge-*: *der reparierte Computer*."
+      fa: "فعل‌هایی که به *-ieren* تمام می‌شوند *ge-* نمی‌گیرند: *der reparierte Computer*."
       de: "Verben auf *-ieren* haben kein *ge-*: *der reparierte Computer*."
   - id: match-1
     type: matching
@@ -337,8 +333,8 @@ questions:
       - [einladen, eingeladen]
       - [reparieren, repariert]
     explanation:
-      en: "Regular *ge-…-t*, irregular *ge-…-en*, separable with *-ge-* inside, and *-ieren* without *ge-*."
-      fa: "باقاعده با *ge-…-t*، بی‌قاعده با *ge-…-en*، جداشدنی با *-ge-* در میان، و فعل‌های *-ieren* بدون *ge-*."
+      en: "A [[regelmaessig]] verb has *ge-…-t* (*gekocht*), an [[unregelmaessig]] one often *ge-…-en* (*gestohlen*). A [[trennbares-verb]] has *ge-* in the middle (*eingeladen*), and a verb in *-ieren* has no *ge-* (*repariert*)."
+      fa: "فعل [[regelmaessig]] با *ge-…-t* ساخته می‌شود (*gekocht*) و فعل [[unregelmaessig]] اغلب با *ge-…-en* (*gestohlen*). در [[trennbares-verb]]، *ge-* وسط می‌آید (*eingeladen*) و فعل‌هایی که به *-ieren* تمام می‌شوند *ge-* ندارند (*repariert*)."
       de: "Regelmäßig *ge-…-t*, unregelmäßig *ge-…-en*, trennbar mit *-ge-* in der Mitte, *-ieren* ohne *ge-*."
 
 review:

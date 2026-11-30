@@ -4,7 +4,14 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, test } from 'vitest'
 import { listPacks } from '../../src/pack-builder/pack-list.ts'
-import { availableServers, freePort, type RunningServer, runUntilItStops, startServer } from './server.ts'
+import {
+  availableServers,
+  freePort,
+  type RunningServer,
+  runUntilItStops,
+  START_DEADLINE,
+  startServer,
+} from './server.ts'
 
 let running: RunningServer | undefined
 afterEach(async () => {
@@ -43,7 +50,13 @@ test('a server can run here', () => {
   expect(availableServers).toContain('perl')
 })
 
-describe.each(availableServers)('the %s server of the start files', (kind) => {
+// A test starts a server once or twice and may wait as long as the helpers do, which is longer than
+// the default 5 s: on GitHub's runners a PowerShell start takes 1 to 3.4 s, and the first one, which
+// pays for pwsh's first start on the runner, took 4 s in one run and more than 5 s in eight others
+// (the same test on Perl: 0.2 s). The test that starts PowerShell twice took 2 to 3.1 s, once more than 5 s.
+const SERVER_TEST_TIMEOUT = 2 * START_DEADLINE + 5_000
+
+describe.each(availableServers)('the %s server of the start files', { timeout: SERVER_TEST_TIMEOUT }, (kind) => {
   test('rewrites packs.json when it starts, from the subfolders that hold a pack.json', async () => {
     const root = await appFolder({
       // A pack copied in by hand, with a stale list that does not name it.
