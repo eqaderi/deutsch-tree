@@ -14,29 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Hätte gern* is the polite way to order or ask for something in a shop,
-      a café or at a counter: *Ich hätte gern ein Brot, bitte.* It means the
-      same as *ich möchte*. *Hätte* is a form of *haben*, its *Konjunktiv II*,
-      the form for wishes and politeness. *Hätte* stands in position 2 (in a
-      yes/no question, first), *gern* comes straight after it, or after the
-      subject in a question, and then the thing you want, in the *Akkusativ*:
-      *einen Kaffee*, *eine Cola*, *ein Brot*. *Ich* and *er* / *sie* / *es*
-      have the same form, *hätte*. *Hätte gern* names a thing, not an action:
-      for an action, use *möchte* or *würde gern* with an infinitive. The
-      person serving you asks *Was hätten Sie gern?*
+    rule: |
+      English orders politely with "I'd like a coffee", and German with *Ich hätte gern einen Kaffee.* *Hätte gern* means the same as *ich möchte*. Use it in a shop, a café or at a counter.
+    points:
+      - |
+        *Hätte* is the [[konjunktiv-2]] of *haben*, the form for wishes and polite requests. It is *hatte*, the [[praeteritum]] of *haben*, with an [[umlaut]] on the *a*.
+      - |
+        *Hätte* stands in [[position-2]], and *gern* comes right after it. When the [[subjekt]] comes after *hätte*, as in a question, *gern* follows the subject: *Hätten Sie gern eine Tüte?*
+      - |
+        Then comes the thing you want, in the [[akkusativ]]: *einen Kaffee*, *eine Cola*, *ein Brot*. *Hätte gern* names a thing, not an action. For an action, use *möchte* or *würde gern* with an [[infinitiv]].
+      - |
+        With *ich* and with *er/sie/es* the form is *hätte*, with no *-t*. The person serving you asks with *Sie*: *Was hätten Sie gern?* (What would you like?)
   fa:
-    rule: >
-      با *hätte gern* در فروشگاه، کافه یا پشت باجه مؤدبانه چیزی را سفارش
-      می‌دهیم یا می‌خواهیم: *Ich hätte gern ein Brot, bitte.* معنای آن همان
-      *ich möchte* است. *hätte* صورت *Konjunktiv II* (وجه شرطی) فعل *haben*
-      است، صورتی که برای آرزو و ادب به کار می‌رود. *hätte* در جایگاه دوم
-      می‌آید (در پرسش بله یا نه، در آغاز جمله) و *gern* بلافاصله پس از آن (در
-      پرسش، پس از فاعل). سپس چیزی که می‌خواهید در حالت *Akkusativ* (حالت
-      مفعولی) می‌آید: *einen Kaffee*، *eine Cola*، *ein Brot*. *ich* و *er* /
-      *sie* / *es* صورت یکسان *hätte* را دارند. پس از *hätte gern* نام یک چیز
-      می‌آید، نه یک کار؛ برای کار، *möchte* یا *würde gern* را با مصدر به کار
-      ببرید. فروشنده یا پیشخدمت می‌پرسد: *Was hätten Sie gern?*
+    rule: |
+      در فارسی برای سفارش مؤدبانه فعل گذشته به کار می‌رود، ولی منظور همین حالاست: «یک نان می‌خواستم». در زبان آلمانی هم همین‌طور است: *Ich hätte gern ein Brot.* این عبارت همان معنای *ich möchte* را دارد و در مغازه، کافه یا پشت باجه به کار می‌رود.
+    points:
+      - |
+        *hätte* شکل [[konjunktiv-2]] فعل *haben* است، شکلی برای آرزو و درخواست مؤدبانه. از *hatte*، یعنی [[praeteritum]] فعل *haben*، ساخته می‌شود: روی *a* دو نقطه ([[umlaut]]) می‌آید.
+      - |
+        *hätte* در [[position-2]] می‌آید و *gern* بلافاصله بعد از آن. اگر فاعل بعد از *hätte* بیاید، مثلاً در سؤال، *gern* بعد از فاعل می‌آید: *Hätten Sie gern eine Tüte?* (کیسه هم می‌خواهید؟)
+      - |
+        بعد از آن، چیزی که می‌خواهید در [[akkusativ]] می‌آید: *einen Kaffee*، *eine Cola*، *ein Brot*. بعد از *hätte gern* اسم یک چیز می‌آید، نه یک کار. برای یک کار، *möchte* یا *würde gern* را با یک [[infinitiv]] به کار ببرید.
+      - |
+        با *ich* و با *er/sie/es* شکل فعل *hätte* است، بدون *-t*. فروشنده یا پیشخدمت از شما می‌پرسد: *Was hätten Sie gern?* (چه میل دارید؟)
   de:
     rule: >
       Mit *hätte gern* bestellt man höflich, zum Beispiel im Geschäft, im Café
@@ -49,6 +49,25 @@ explanations:
       *hätte*. Nach *hätte gern* steht eine Sache, keine Aktion. Für eine
       Aktion sagt man *möchte* oder *würde gern* + Infinitiv. Die Verkäuferin
       fragt: *Was hätten Sie gern?*
+patterns:
+  - slots:
+      - de: Ich
+        role: subject
+      - de: hätte
+        role: verb
+      - de: gern
+        role: other
+      - de: ein Brot
+        role: object
+  - slots:
+      - de: Was
+        role: object
+      - de: hätten
+        role: verb
+      - de: Sie
+        role: subject
+      - de: gern
+        role: other
 
 table:
   columns:
@@ -93,32 +112,32 @@ mistakes:
   - wrong: Ich hätte gern einen Tee trinken.
     right: Ich hätte gern einen Tee.
     why:
-      en: "*Hätte gern* names a thing and takes no infinitive. With an action: *Ich würde gern einen Tee trinken.*"
-      fa: "پس از *hätte gern* فقط نام چیزی می‌آید و مصدر نمی‌آید. برای کار: *Ich würde gern einen Tee trinken.*"
+      en: "*Hätte gern* names a thing and takes no [[infinitiv]]. For an action, say *würde gern*: *Ich würde gern einen Tee trinken.*"
+      fa: "بعد از *hätte gern* فقط اسم یک چیز می‌آید و هیچ [[infinitiv]] نمی‌آید. برای یک کار، *würde gern* بگویید: *Ich würde gern einen Tee trinken.*"
       de: "Nach *hätte gern* steht eine Sache, kein Infinitiv. Mit Aktion: *Ich würde gern einen Tee trinken.*"
   - wrong: Ich gern hätte ein Brot.
     right: Ich hätte gern ein Brot.
     why:
-      en: "*Hätte* stands in position 2, and *gern* comes after it."
-      fa: "*hätte* در جایگاه دوم می‌آید و *gern* پس از آن."
+      en: "*Hätte* stands in [[position-2]], and *gern* comes right after it: *Ich hätte gern ein Brot.*"
+      fa: "*hätte* در [[position-2]] می‌آید و *gern* بلافاصله بعد از آن: *Ich hätte gern ein Brot.*"
       de: "*Hätte* steht auf Position 2, *gern* kommt danach."
   - wrong: Wir hätte gern zwei Brötchen.
     right: Wir hätten gern zwei Brötchen.
     why:
-      en: "With *wir* the form is *hätten*."
-      fa: "با *wir* صورت فعل *hätten* است."
+      en: "With *wir* the form is *hätten*: *Wir hätten gern zwei Brötchen.*"
+      fa: "با *wir* شکل فعل *hätten* است: *Wir hätten gern zwei Brötchen.*"
       de: "Bei *wir* heißt es *hätten*."
   - wrong: Ich hatte gern einen Tee, bitte.
     right: Ich hätte gern einen Tee, bitte.
     why:
-      en: "*Hatte*, without the umlaut, is the past (*Präteritum*) of *haben*. To order, you need *hätte*, with *ä*."
-      fa: "*hatte* بی دو نقطه (*Umlaut*) گذشتهٔ ساده (*Präteritum*) فعل *haben* است. برای سفارش، *hätte* با *ä* لازم است."
+      en: "*Hatte*, without the [[umlaut]], is the [[praeteritum]] of *haben*. To order, you need *hätte*, with *ä*: *Ich hätte gern einen Tee, bitte.*"
+      fa: "*hatte* بدون دو نقطه ([[umlaut]])، شکل [[praeteritum]] فعل *haben* است. برای سفارش، *hätte* با *ä* لازم است: *Ich hätte gern einen Tee, bitte.*"
       de: "*Hatte* ohne Umlaut ist das Präteritum von *haben*. Zum Bestellen braucht man *hätte* mit *ä*."
   - wrong: Hätten Sie gern einen Tüte?
     right: Hätten Sie gern eine Tüte?
     why:
-      en: "*Tüte* is a *die* noun. In the *Akkusativ* only *der* nouns change (*einen*); *eine* stays *eine*."
-      fa: "*Tüte* اسم مؤنث (*die*) است. در حالت *Akkusativ* فقط اسم مذکر (*der*) تغییر می‌کند (*einen*)؛ *eine* همان *eine* می‌ماند."
+      en: "*Tüte* goes with *die*. In the [[akkusativ]] only nouns with *der* change (*einen*), so *eine* stays *eine*: *Hätten Sie gern eine Tüte?*"
+      fa: "*Tüte* با *die* می‌آید. در [[akkusativ]] فقط اسم‌هایی که با *der* می‌آیند عوض می‌شوند (*einen*)، پس *eine* همان *eine* می‌ماند: *Hätten Sie gern eine Tüte?*"
       de: "*Tüte* hat den Artikel *die*. Im Akkusativ ändert sich nur *der* (*einen*). *Eine* bleibt *eine*."
 
 questions:
@@ -129,7 +148,7 @@ questions:
     answer: hätte
     explanation:
       en: With *ich* the form is *hätte*.
-      fa: با *ich* صورت فعل *hätte* است.
+      fa: با *ich* شکل فعل *hätte* است.
       de: Bei *ich* heißt es *hätte*.
   - id: q2
     type: gap-fill
@@ -138,7 +157,7 @@ questions:
     answer: hättest
     explanation:
       en: With *du* the form is *hättest*.
-      fa: با *du* صورت فعل *hättest* است.
+      fa: با *du* شکل فعل *hättest* است.
       de: Bei *du* heißt es *hättest*.
   - id: q3
     type: gap-fill
@@ -147,7 +166,7 @@ questions:
     answer: hätten
     explanation:
       en: With *wir* the form is *hätten*.
-      fa: با *wir* صورت فعل *hätten* است.
+      fa: با *wir* شکل فعل *hätten* است.
       de: Bei *wir* heißt es *hätten*.
   - id: q4
     type: gap-fill
@@ -156,7 +175,7 @@ questions:
     answer: hättet
     explanation:
       en: With *ihr* the form is *hättet*.
-      fa: با *ihr* صورت فعل *hättet* است.
+      fa: با *ihr* شکل فعل *hättet* است.
       de: Bei *ihr* heißt es *hättet*.
   - id: q5
     type: multiple-choice
@@ -164,8 +183,8 @@ questions:
     options: [einen, ein, einem]
     answer: einen
     explanation:
-      en: "*Der Kaffee* is what you want, the object in the *Akkusativ*: *einen Kaffee*."
-      fa: "*der Kaffee* چیزی است که می‌خواهید، یعنی مفعول در حالت *Akkusativ*: *einen Kaffee*."
+      en: "*Kaffee* goes with *der* and is what you want, the [[objekt]]. So it is in the [[akkusativ]]: *einen Kaffee*."
+      fa: "*Kaffee* با *der* می‌آید و چیزی است که می‌خواهید، یعنی [[objekt]] جمله. پس در [[akkusativ]] می‌شود *einen Kaffee*."
       de: "*Der Kaffee* ist das, was man möchte. Akkusativ: *einen Kaffee*."
   - id: q6
     type: multiple-choice
@@ -173,8 +192,8 @@ questions:
     options: [Ich möchte eine Cola., Ich hatte eine Cola., Ich habe eine Cola.]
     answer: Ich möchte eine Cola.
     explanation:
-      en: "*Hätte gern* means the same as *möchte*: a polite order. *Hatte* is the past, *habe* the present."
-      fa: "*hätte gern* همان معنای *möchte* را دارد: سفارشی مؤدبانه. *hatte* گذشته است و *habe* حال."
+      en: "*Hätte gern* means the same as *möchte*: a polite order. *Hatte* is the [[praeteritum]], and *habe* the [[praesens]]."
+      fa: "*hätte gern* همان معنای *möchte* را دارد: یک سفارش مؤدبانه. *hatte* شکل [[praeteritum]] است و *habe* شکل [[praesens]]."
       de: "*Hätte gern* bedeutet das Gleiche wie *möchte*: eine höfliche Bestellung. *Hatte* ist Präteritum, *habe* Präsens."
   - id: q7
     type: multiple-choice
@@ -182,8 +201,8 @@ questions:
     options: [Ich hätte gern ein Kilo Äpfel., Ich gern hätte ein Kilo Äpfel., Ich hätte ein Kilo gern Äpfel.]
     answer: Ich hätte gern ein Kilo Äpfel.
     explanation:
-      en: "*Hätte* is in position 2, *gern* right after it, then what you want."
-      fa: "*hätte* در جایگاه دوم است، *gern* بلافاصله پس از آن و سپس چیزی که می‌خواهید."
+      en: "*Hätte* is in [[position-2]], *gern* right after it, and then what you want: *ein Kilo Äpfel*."
+      fa: "*hätte* در [[position-2]] است، *gern* بلافاصله بعد از آن، و بعد چیزی که می‌خواهید: *ein Kilo Äpfel*."
       de: "*Hätte* steht auf Position 2, *gern* direkt danach, dann die Sache."
   - id: q8
     type: true-false
@@ -191,23 +210,23 @@ questions:
     answer: true
     explanation:
       en: "*Hätten* first, *gern* after *Sie*, then *eine Tüte*. The sentence is correct."
-      fa: "*hätten* در آغاز، *gern* پس از *Sie* و سپس *eine Tüte*. جمله درست است."
+      fa: "*hätten* اول جمله است، *gern* بعد از *Sie* و بعد *eine Tüte*. جمله درست است."
       de: "*Hätten* am Anfang, *gern* nach *Sie*, dann *eine Tüte*. Der Satz ist richtig."
   - id: q9
     type: true-false
     prompt: Ich hätte gern ein Stück Kuchen essen.
     answer: false
     explanation:
-      en: "*Hätte gern* takes no infinitive: *Ich hätte gern ein Stück Kuchen.*"
-      fa: "پس از *hätte gern* مصدر نمی‌آید: *Ich hätte gern ein Stück Kuchen.*"
+      en: "*Hätte gern* takes no [[infinitiv]]: *Ich hätte gern ein Stück Kuchen.*"
+      fa: "بعد از *hätte gern* هیچ [[infinitiv]] نمی‌آید: *Ich hätte gern ein Stück Kuchen.*"
       de: "Nach *hätte gern* steht kein Infinitiv: *Ich hätte gern ein Stück Kuchen.*"
   - id: q10
     type: true-false
     prompt: Mein Mann hättet gern ein Bier.
     answer: false
     explanation:
-      en: "*Mein Mann* is *er*: *Mein Mann hätte gern ein Bier.*"
-      fa: "*mein Mann* سوم‌شخص مفرد است (*er*): *Mein Mann hätte gern ein Bier.*"
+      en: "*Mein Mann* (my husband) is *er*, so the form is *hätte*: *Mein Mann hätte gern ein Bier.*"
+      fa: "*mein Mann* (شوهرم) مثل *er* (او) است، پس شکل فعل *hätte* است: *Mein Mann hätte gern ein Bier.*"
       de: "*Mein Mann* ist *er*: *Mein Mann hätte gern ein Bier.*"
   - id: q11
     type: find-error
@@ -215,15 +234,15 @@ questions:
     answer: hätte
     explanation:
       en: "With *wir* the form is *hätten*: *Wir hätten gern zwei Tassen Tee.*"
-      fa: "با *wir* صورت فعل *hätten* است: *Wir hätten gern zwei Tassen Tee.*"
+      fa: "با *wir* شکل فعل *hätten* است: *Wir hätten gern zwei Tassen Tee.*"
       de: "Bei *wir* heißt es *hätten*: *Wir hätten gern zwei Tassen Tee.*"
   - id: q12
     type: find-error
     prompt: Ich hätte gern einen Flasche Wasser.
     answer: einen
     explanation:
-      en: "*Flasche* is a *die* noun, so the *Akkusativ* is *eine Flasche*."
-      fa: "*Flasche* اسم مؤنث (*die*) است، پس در حالت *Akkusativ* می‌شود *eine Flasche*."
+      en: "*Flasche* goes with *die*, so in the [[akkusativ]] it stays *eine Flasche*."
+      fa: "*Flasche* با *die* می‌آید، پس در [[akkusativ]] همان *eine Flasche* می‌ماند."
       de: "*Flasche* hat den Artikel *die*. Akkusativ: *eine Flasche*."
   - id: q13
     type: word-order
@@ -231,8 +250,8 @@ questions:
       - [wie viele Brötchen, hätten, Sie, gern]
     end: "?"
     explanation:
-      en: "*Wie viele Brötchen* is the question word, then *hätten*, the subject and *gern*."
-      fa: "*wie viele Brötchen* بخش پرسشی است، سپس *hätten*، فاعل و *gern*."
+      en: "*Wie viele Brötchen* asks the question and comes first. Then come *hätten*, the [[subjekt]] and *gern*."
+      fa: "*wie viele Brötchen* سؤال را می‌پرسد و اول جمله می‌آید. بعد *hätten*، فاعل و *gern* می‌آیند."
       de: "*Wie viele Brötchen* ist das Fragewort, dann *hätten*, Subjekt und *gern*."
   - id: q14
     type: word-order
@@ -240,8 +259,8 @@ questions:
       - [welchen Kuchen, hätten, Sie, gern]
     end: "?"
     explanation:
-      en: "*Welchen Kuchen* is the question word, then *hätten*, the subject and *gern*."
-      fa: "*welchen Kuchen* بخش پرسشی است، سپس *hätten*، فاعل و *gern*."
+      en: "*Welchen Kuchen* asks the question and comes first. Then come *hätten*, the [[subjekt]] and *gern*."
+      fa: "*welchen Kuchen* سؤال را می‌پرسد و اول جمله می‌آید. بعد *hätten*، فاعل و *gern* می‌آیند."
       de: "*Welchen Kuchen* ist das Fragewort, dann *hätten*, Subjekt und *gern*."
   - id: q15
     type: typed-gap-fill
@@ -249,7 +268,7 @@ questions:
     answers: [hätten]
     explanation:
       en: With *wir* the form is *hätten*.
-      fa: با *wir* صورت فعل *hätten* است.
+      fa: با *wir* شکل فعل *hätten* است.
       de: Bei *wir* heißt es *hätten*.
   - id: q16
     type: typed-gap-fill
@@ -257,7 +276,7 @@ questions:
     answers: [hättet]
     explanation:
       en: With *ihr* the form is *hättet*.
-      fa: با *ihr* صورت فعل *hättet* است.
+      fa: با *ihr* شکل فعل *hättet* است.
       de: Bei *ihr* heißt es *hättet*.
   - id: q17
     type: typed-gap-fill
@@ -265,7 +284,7 @@ questions:
     answers: [hätten]
     explanation:
       en: With the polite *Sie* the form is *hätten*.
-      fa: با *Sie* رسمی صورت فعل *hätten* است.
+      fa: با *Sie* رسمی شکل فعل *hätten* است.
       de: Bei *Sie* (höflich) heißt es *hätten*.
   - id: q18
     type: typed-gap-fill
@@ -273,7 +292,7 @@ questions:
     answers: [hätte]
     explanation:
       en: "To order politely, *haben* becomes *hätte*: *Ich hätte gern einen Tee, bitte.*"
-      fa: "برای سفارش مؤدبانه، *haben* به *hätte* تبدیل می‌شود: *Ich hätte gern einen Tee, bitte.*"
+      fa: "برای سفارش مؤدبانه، *haben* می‌شود *hätte*: *Ich hätte gern einen Tee, bitte.*"
       de: "Zum höflichen Bestellen wird *haben* zu *hätte*: *Ich hätte gern einen Tee, bitte.*"
   - id: q19
     type: matching
@@ -284,7 +303,7 @@ questions:
       - [ihr, hättet]
     explanation:
       en: "The forms of *hätte*: *ich hätte*, *du hättest*, *wir hätten*, *ihr hättet*."
-      fa: "صورت‌های *hätte*: *ich hätte*، *du hättest*، *wir hätten*، *ihr hättet*."
+      fa: "شکل‌های *hätte* این‌هاست: *ich hätte*، *du hättest*، *wir hätten*، *ihr hättet*."
       de: "Die Formen von *hätte*: *ich hätte*, *du hättest*, *wir hätten*, *ihr hättet*."
 
 review:
