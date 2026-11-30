@@ -14,23 +14,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Man* means people in general, or anyone; English says "you", "one" or
-      "they": *Kann man hier Fahrkarten kaufen?* (Can you buy tickets here?)
-      *Man* is the subject, and the verb takes the *er*/*sie*/*es* form: *man
-      spricht*, *man kann*, *man isst*. Use it for what is usual, possible or
-      allowed: *Hier darf man nicht rauchen.* *Man* is written with one *n* and
-      a small letter; *der Mann* (the man) has two.
+    rule: |
+      *Man* means people in general, or anyone. English says "you", "one" or "they" here: *Kann man hier Fahrkarten kaufen?* (Can you buy tickets here?)
+    points:
+      - |
+        *Man* is the [[subjekt]], and the verb takes the same form as with *er*: *man spricht*, *man kann*, *man isst*.
+      - |
+        Use it for what is usual, possible or allowed: *In Österreich spricht man Deutsch.* and *Hier darf man nicht rauchen.*
+      - |
+        *Man* has one *n* and a small letter. *Der Mann* (the man) has two *n* and a capital letter.
   fa:
-    rule: >
-      *man* یعنی «مردم به طور کلی» یا «هر کسی». فارسی در این معنا اغلب فعل را
-      سوم‌شخص جمع می‌آورد یا از «می‌شود» کمک می‌گیرد: «این‌جا بلیت
-      می‌فروشند»، «این‌جا می‌شود بلیت خرید». در آلمانی *man* فاعل جمله است و
-      فعل شکل سوم‌شخص مفرد را می‌گیرد، مانند *er*، *sie* و *es*: *man
-      spricht*، *man kann*، *man isst*. با *man* از کار معمول، ممکن یا مجاز
-      سخن می‌گوییم: *Kann man hier Fahrkarten kaufen?* (این‌جا می‌شود بلیت
-      خرید؟) و *Hier darf man nicht rauchen.* (این‌جا سیگار کشیدن ممنوع است.)
-      *man* با یک *n* و با حرف کوچک نوشته می‌شود؛ *der Mann* (مرد) دو *n* دارد.
+    rule: |
+      در فارسی وقتی منظورمان همهٔ مردم یا هر کسی است، می‌گوییم «در اتریش آلمانی حرف می‌زنند» یا «این‌جا می‌شود بلیت خرید». در زبان آلمانی این‌جا کلمهٔ *man* (هر کسی، مردم) می‌آید: *In Österreich spricht man Deutsch.* و *Kann man hier Fahrkarten kaufen?*
+    points:
+      - |
+        *man* [[subjekt]] جمله است. فعل با *man* همان شکلی را دارد که با *er* (او): *man spricht*، *man kann*، *man isst*.
+      - |
+        با *man* می‌گوییم چه کاری معمول، ممکن یا مجاز است: *Hier darf man nicht rauchen.* (این‌جا سیگار کشیدن ممنوع است)
+      - |
+        *man* با یک *n* و حرف کوچک نوشته می‌شود. *der Mann* (مرد) دو *n* دارد و با حرف بزرگ نوشته می‌شود.
   de:
     rule: >
       *Man* heißt: alle Leute, jede Person. *Man* ist das Subjekt, und das
@@ -80,20 +82,20 @@ mistakes:
   - wrong: Hier können man nicht parken.
     right: Hier kann man nicht parken.
     why:
-      en: "*Man* takes the *er*/*sie*/*es* form of the verb: *man kann*."
-      fa: "فعلِ *man* شکل سوم‌شخص مفرد را می‌گیرد: *man kann*."
+      en: "With *man* the verb takes the same form as with *er*: *man kann*."
+      fa: "با *man* فعل همان شکلی را دارد که با *er*: *man kann*."
       de: "Bei *man* hat das Verb die Form von *er*, *sie*, *es*: *man kann*."
   - wrong: Wie schreiben man das?
     right: Wie schreibt man das?
     why:
-      en: "*Man* is one subject, not several: *man schreibt*, like *er schreibt*."
-      fa: "*man* سوم‌شخص مفرد است، نه جمع: *man schreibt*، مانند *er schreibt*."
+      en: "*Man* means many people, but it is one [[subjekt]], like *er*: *man schreibt*."
+      fa: "*man* یعنی «همهٔ مردم»، ولی فعلش مثل فعل *er* است: *man schreibt*."
       de: "*Man* ist wie *er*: *man schreibt*, nicht *man schreiben*."
   - wrong: Hier spricht Mann Deutsch.
     right: Hier spricht man Deutsch.
     why:
       en: "“People” is *man*, with one *n* and a small letter. *Mann* means “man”."
-      fa: "«مردم» در این‌جا *man* است، با یک *n* و حرف کوچک. *Mann* یعنی «مرد»."
+      fa: "«هر کسی» یا «مردم» *man* است، با یک *n* و حرف کوچک. *Mann* یعنی «مرد»."
       de: "*Man* (alle Leute) schreibt man klein und mit einem *n*. *Mann* ist eine Person."
 
 questions:
@@ -103,8 +105,8 @@ questions:
     options: [spricht, sprechen, sprichst]
     answer: spricht
     explanation:
-      en: "*Man* takes the *er*/*sie*/*es* form: *man spricht*."
-      fa: "فعلِ *man* شکل سوم‌شخص مفرد را می‌گیرد: *man spricht*."
+      en: "With *man* the verb takes the same form as with *er*: *man spricht*."
+      fa: "با *man* فعل همان شکلی را دارد که با *er*: *man spricht*."
       de: "Bei *man* hat das Verb die Form von *er*: *man spricht*."
   - id: gap-2
     type: gap-fill
@@ -112,8 +114,8 @@ questions:
     options: [Kann, Können, Kannst]
     answer: Kann
     explanation:
-      en: "*Man* takes the *er*/*sie*/*es* form: *kann man*."
-      fa: "فعلِ *man* شکل سوم‌شخص مفرد را می‌گیرد: *kann man*."
+      en: "With *man* the verb takes the same form as with *er*: *kann man*."
+      fa: "با *man* فعل همان شکلی را دارد که با *er*: *kann man*."
       de: "Bei *man* hat das Verb die Form von *er*: *kann man*."
   - id: gap-3
     type: gap-fill
@@ -121,8 +123,8 @@ questions:
     options: [darf, dürfen, darfst]
     answer: darf
     explanation:
-      en: "*Man* takes the *er*/*sie*/*es* form: *man darf*."
-      fa: "فعلِ *man* شکل سوم‌شخص مفرد را می‌گیرد: *man darf*."
+      en: "With *man* the verb takes the same form as with *er*: *man darf*."
+      fa: "با *man* فعل همان شکلی را دارد که با *er*: *man darf*."
       de: "Bei *man* hat das Verb die Form von *er*: *man darf*."
   - id: gap-4
     type: gap-fill
@@ -130,8 +132,8 @@ questions:
     options: [sagt, sagen, sagst]
     answer: sagt
     explanation:
-      en: "*Man* takes the *er*/*sie*/*es* form: *sagt man*."
-      fa: "فعلِ *man* شکل سوم‌شخص مفرد را می‌گیرد: *sagt man*."
+      en: "With *man* the verb takes the same form as with *er*: *sagt man*."
+      fa: "با *man* فعل همان شکلی را دارد که با *er*: *sagt man*."
       de: "Bei *man* hat das Verb die Form von *er*: *sagt man*."
   - id: choice-1
     type: multiple-choice
@@ -139,8 +141,8 @@ questions:
     options: [muss, müssen, musst]
     answer: muss
     explanation:
-      en: "*Man* takes the *er*/*sie*/*es* form: *man muss*."
-      fa: "فعلِ *man* شکل سوم‌شخص مفرد را می‌گیرد: *man muss*."
+      en: "With *man* the verb takes the same form as with *er*: *man muss*."
+      fa: "با *man* فعل همان شکلی را دارد که با *er*: *man muss*."
       de: "Bei *man* hat das Verb die Form von *er*: *man muss*."
   - id: choice-2
     type: multiple-choice
@@ -148,8 +150,8 @@ questions:
     options: [man, Mann, wir]
     answer: man
     explanation:
-      en: "“People in general” is *man*, with one *n*; *kauft* fits *man*, not *wir*."
-      fa: "برای «هر کسی» *man* با یک *n* می‌آید؛ *kauft* با *man* جور است، نه با *wir*."
+      en: "“People in general” is *man*, with one *n*. The verb *kauft* fits *man*, not *wir*."
+      fa: "برای «هر کسی» *man* با یک *n* می‌آید. فعل *kauft* با *man* جور است، نه با *wir*."
       de: "Für alle Leute sagt man *man*, mit einem *n*. *Kauft* passt zu *man*, nicht zu *wir*."
   - id: choice-3
     type: multiple-choice
@@ -157,32 +159,32 @@ questions:
     options: [kann, können, kannst]
     answer: kann
     explanation:
-      en: "*Man* takes the *er*/*sie*/*es* form: *man kann*."
-      fa: "فعلِ *man* شکل سوم‌شخص مفرد را می‌گیرد: *man kann*."
+      en: "With *man* the verb takes the same form as with *er*: *man kann*."
+      fa: "با *man* فعل همان شکلی را دارد که با *er*: *man kann*."
       de: "Bei *man* hat das Verb die Form von *er*: *man kann*."
   - id: true-1
     type: true-false
     prompt: Kann man hier Fahrkarten kaufen?
     answer: true
     explanation:
-      en: "*Kann man* is the *er*/*sie*/*es* form. The sentence is correct."
-      fa: "*kann man* شکل سوم‌شخص مفرد است. جمله درست است."
+      en: "*Kann* is the form with *er*, so it fits *man*. The sentence is correct."
+      fa: "*kann* همان شکل فعل با *er* است، پس با *man* جور است. جمله درست است."
       de: "*Kann man* hat die Form von *er*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: In Spanien sprechen man Spanisch.
     answer: false
     explanation:
-      en: "*Man* takes the *er*/*sie*/*es* form: *In Spanien spricht man Spanisch.*"
-      fa: "فعلِ *man* شکل سوم‌شخص مفرد را می‌گیرد: *In Spanien spricht man Spanisch.*"
+      en: "With *man* the verb takes the same form as with *er*: *In Spanien spricht man Spanisch.*"
+      fa: "با *man* فعل همان شکلی را دارد که با *er*: *In Spanien spricht man Spanisch.*"
       de: "Bei *man* hat das Verb die Form von *er*: *In Spanien spricht man Spanisch.*"
   - id: true-3
     type: true-false
     prompt: In diesem Restaurant isst man sehr gut.
     answer: true
     explanation:
-      en: "*Man isst* is the *er*/*sie*/*es* form of *essen*. The sentence is correct."
-      fa: "*man isst* شکل سوم‌شخص مفرد *essen* است. جمله درست است."
+      en: "*Isst* is the form of *essen* with *er*, so it fits *man*. The sentence is correct."
+      fa: "*isst* شکل *essen* با *er* است، پس با *man* جور است. جمله درست است."
       de: "*Man isst* hat die Form von *er*. Der Satz ist richtig."
   - id: true-4
     type: true-false
@@ -197,56 +199,56 @@ questions:
     prompt: Wie ___ (schreiben) man das?
     answers: [schreibt]
     explanation:
-      en: "*Man* takes the *er*/*sie*/*es* form: *schreibt man*."
-      fa: "فعلِ *man* شکل سوم‌شخص مفرد را می‌گیرد: *schreibt man*."
+      en: "With *man* the verb takes the same form as with *er*: *schreibt man*."
+      fa: "با *man* فعل همان شکلی را دارد که با *er*: *schreibt man*."
       de: "Bei *man* hat das Verb die Form von *er*: *schreibt man*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Hier ___ (dürfen) man nicht schwimmen.
     answers: [darf]
     explanation:
-      en: "*Man* takes the *er*/*sie*/*es* form: *darf man*."
-      fa: "فعلِ *man* شکل سوم‌شخص مفرد را می‌گیرد: *darf man*."
+      en: "With *man* the verb takes the same form as with *er*: *darf man*."
+      fa: "با *man* فعل همان شکلی را دارد که با *er*: *darf man*."
       de: "Bei *man* hat das Verb die Form von *er*: *darf man*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: In Österreich ___ (sprechen) man Deutsch.
     answers: [spricht]
     explanation:
-      en: "*Man* takes the *er*/*sie*/*es* form, and *sprechen* changes its vowel: *spricht man*."
-      fa: "فعلِ *man* شکل سوم‌شخص مفرد را می‌گیرد و واکهٔ *sprechen* تغییر می‌کند: *spricht man*."
+      en: "With *man* the verb takes the same form as with *er*. In that form the *e* of *sprechen* becomes *i*: *spricht man*."
+      fa: "با *man* فعل همان شکلی را دارد که با *er*. در این شکل، *e* در *sprechen* می‌شود *i*: *spricht man*."
       de: "Bei *man* hat das Verb die Form von *er*: *spricht man*, mit *i*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Was ___ (essen) man in Deutschland zum Frühstück?
     answers: [isst]
     explanation:
-      en: "*Man* takes the *er*/*sie*/*es* form, and *essen* changes its vowel: *isst man*."
-      fa: "فعلِ *man* شکل سوم‌شخص مفرد را می‌گیرد و واکهٔ *essen* تغییر می‌کند: *isst man*."
+      en: "With *man* the verb takes the same form as with *er*. In that form the *e* of *essen* becomes *i*: *isst man*."
+      fa: "با *man* فعل همان شکلی را دارد که با *er*. در این شکل، *e* در *essen* می‌شود *i*: *isst man*."
       de: "Bei *man* hat das Verb die Form von *er*: *isst man*, mit *i*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: ___ (können) man hier Kaffee trinken?
     answers: [Kann]
     explanation:
-      en: "*Man* takes the *er*/*sie*/*es* form: *Kann man …?*"
-      fa: "فعلِ *man* شکل سوم‌شخص مفرد را می‌گیرد: *Kann man …?*"
+      en: "With *man* the verb takes the same form as with *er*: *Kann man …?*"
+      fa: "با *man* فعل همان شکلی را دارد که با *er*: *Kann man …?*"
       de: "Bei *man* hat das Verb die Form von *er*: *Kann man …?*"
   - id: error-1
     type: find-error
     prompt: Im Bus müssen man eine Fahrkarte haben.
     answer: müssen
     explanation:
-      en: "*Man* takes the *er*/*sie*/*es* form: *Im Bus muss man eine Fahrkarte haben.*"
-      fa: "فعلِ *man* شکل سوم‌شخص مفرد را می‌گیرد: *Im Bus muss man eine Fahrkarte haben.*"
+      en: "With *man* the verb takes the same form as with *er*: *Im Bus muss man eine Fahrkarte haben.*"
+      fa: "با *man* فعل همان شکلی را دارد که با *er*: *Im Bus muss man eine Fahrkarte haben.*"
       de: "Bei *man* hat das Verb die Form von *er*: *Im Bus muss man eine Fahrkarte haben.*"
   - id: error-2
     type: find-error
     prompt: Wo kaufen man hier Brot?
     answer: kaufen
     explanation:
-      en: "*Man* takes the *er*/*sie*/*es* form: *Wo kauft man hier Brot?*"
-      fa: "فعلِ *man* شکل سوم‌شخص مفرد را می‌گیرد: *Wo kauft man hier Brot?*"
+      en: "With *man* the verb takes the same form as with *er*: *Wo kauft man hier Brot?*"
+      fa: "با *man* فعل همان شکلی را دارد که با *er*: *Wo kauft man hier Brot?*"
       de: "Bei *man* hat das Verb die Form von *er*: *Wo kauft man hier Brot?*"
   - id: order-1
     type: word-order
@@ -254,8 +256,8 @@ questions:
       - [wo, kann, man, Fahrkarten kaufen]
     end: "?"
     explanation:
-      en: "The question word comes first, then the verb; *man* follows it, and the infinitive goes to the end."
-      fa: "واژهٔ پرسشی در آغاز می‌آید و سپس فعل؛ *man* پس از فعل و مصدر در پایان جمله می‌آید."
+      en: "The [[fragewort]] comes first, then the verb and *man*. The [[infinitiv]] goes to the end."
+      fa: "اول [[fragewort]] می‌آید، بعد فعل و *man*. [[infinitiv]] آخر جمله می‌آید."
       de: "Das Fragewort steht am Anfang, dann das Verb. Danach kommt *man*, der Infinitiv steht am Ende."
   - id: order-2
     type: word-order
@@ -264,8 +266,8 @@ questions:
       - [man, spricht, hier, Deutsch]
       - [Deutsch, spricht, man, hier]
     explanation:
-      en: "The verb comes second. *Man* stands just before or just after it."
-      fa: "فعل در جایگاه دوم می‌آید و *man* درست پیش یا پس از آن."
+      en: "The verb is in [[position-2]]. *Man* stands right before or right after it."
+      fa: "فعل در [[position-2]] است و *man* بلافاصله قبل یا بعد از آن می‌آید."
       de: "Das Verb steht an Position 2. *Man* steht direkt davor oder danach."
 
 review:
