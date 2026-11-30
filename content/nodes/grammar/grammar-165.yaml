@@ -15,16 +15,20 @@ title:
 explanations:
   en:
     rule: |
-      *Obwohl* (although) gives a contrast: something happens, though you would expect the opposite. It starts a [[nebensatz]], so the verb goes to the end: *Ich besuche sie, obwohl ich wenig Zeit habe.* English keeps its usual order after "although"; German does not.
+      *Obwohl* (although) gives a contrast: something happens, though you would expect the opposite. It starts a [[nebensatz]], so the verb goes to the end: *Ich besuche sie, obwohl ich wenig Zeit habe.*
     points:
       - |
-        A comma always comes before *obwohl*. After *obwohl* comes the [[subjekt]], and the [[konjugiertes-verb]] comes last: *…, obwohl sie erst seit einem Jahr in Wien wohnt.*
+        A comma always comes before *obwohl*. After *obwohl* comes the [[subjekt]], and the [[konjugiertes-verb]] comes last: *…, obwohl sie erst seit einem Jahr in Wien wohnt.* English keeps its usual order after "although"; German does not.
       - |
         The *obwohl* clause can also come first. Then it takes position 1, and the [[hauptsatz]] starts with its verb: *Obwohl es regnet, gehen wir spazieren.*
       - |
         *Trotzdem* (all the same) says the same from the other side: first comes what should stop you, then what you do anyway. It is an [[adverb]], not a [[konjunktion]], so it takes position 1 and the verb follows in [[position-2]]: *Es regnet, trotzdem gehen wir spazieren.*
-      - |
-        Do not mix up *obwohl* and *weil*. *Weil* gives the reason why something happens; *obwohl* gives something that should have stopped it, but did not.
+      - text: "Do not mix up *obwohl* and *weil*:"
+        lines:
+          - label: "*weil*"
+            text: "gives the reason why something happens"
+          - label: "*obwohl*"
+            text: "gives something that should have stopped it, but did not"
   fa:
     rule: |
       در فارسی می‌گوییم «با این‌که وقت کمی دارم، به دیدنش می‌روم». *obwohl* همان «با این‌که» است و یک [[nebensatz]] را شروع می‌کند. پس فعل بعد از *obwohl* آخر جمله می‌آید: *Ich besuche sie, obwohl ich wenig Zeit habe.*
@@ -35,8 +39,12 @@ explanations:
         جملهٔ *obwohl* می‌تواند اول هم بیاید. آن‌وقت جای اول را می‌گیرد و [[hauptsatz]] با فعلش شروع می‌شود: *Obwohl es regnet, gehen wir spazieren.*
       - |
         *trotzdem* همان «با این حال» است: اول چیزی را می‌گویید که باید جلوی کار را می‌گرفت، بعد کاری را که با این حال انجام می‌شود. *trotzdem* یک [[adverb]] است، نه یک [[konjunktion]]. پس جای اول را می‌گیرد و فعل بلافاصله بعد از آن در [[position-2]] می‌آید: *Es regnet, trotzdem gehen wir spazieren.*
-      - |
-        *obwohl* را با *weil* (چون) اشتباه نکنید. *weil* دلیل کاری را می‌گوید. *obwohl* چیزی را می‌گوید که باید جلوی آن کار را می‌گرفت، ولی نگرفت.
+      - text: "*obwohl* را با *weil* (چون) اشتباه نکنید:"
+        lines:
+          - label: "*weil*"
+            text: "دلیل کاری را می‌گوید"
+          - label: "*obwohl*"
+            text: "چیزی را می‌گوید که باید جلوی آن کار را می‌گرفت، ولی نگرفت"
   de:
     rule: >
       *Obwohl* nennt einen Gegensatz: Etwas passiert, aber man erwartet das
