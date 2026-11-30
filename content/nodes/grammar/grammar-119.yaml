@@ -9,7 +9,7 @@ recogniseOnly: false
 prerequisites: [grammar-191, grammar-192]
 title:
   en: "Temporal: *am*, *um*, *im*, *von … bis*, *ab*"
-  fa: "*Präposition* (حرف اضافه) برای زمان: *am*، *um*، *im*، *von … bis*، *ab*"
+  fa: "*Präposition* (حرف اضافه) برای زمان: *am*، *um*، *im* …"
   de: "Zeit: *am*, *um*, *im*, *von … bis*, *ab*"
 
 explanations:
@@ -53,7 +53,7 @@ table:
   columns:
     - { en: "*Nominativ*", fa: "*Nominativ*", de: Nominativ }
     - { en: "*Dativ*", fa: "*Dativ*", de: Dativ }
-    - { en: With the preposition, fa: با حرف اضافه, de: Mit Präposition }
+    - { en: With the preposition, fa: "با *Präposition*", de: Mit Präposition }
     - { en: Example, fa: مثال, de: Beispiel }
   rows:
     - [der Montag, dem Montag, am Montag (an dem), Am Montag arbeite ich.]
