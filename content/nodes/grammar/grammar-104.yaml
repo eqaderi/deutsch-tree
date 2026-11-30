@@ -15,23 +15,27 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Sehr* (very) and *zu* (too) stand directly before an adjective, which
-      still has no ending: *sehr schön*, *zu teuer*. *Sehr* only makes the
-      adjective stronger. *Zu* says there is more than is good, so it names a
-      problem: *Die Jacke ist sehr schön, aber zu teuer* means you will not
-      buy it. A measure before *zu* says by how much: *zehn Minuten zu spät*.
-      Both also go with an adjective that says how: *Er fährt zu schnell.*
+    rule: |
+      English has "very" and "too", and German has the same two words: *sehr* (very) and *zu* (too). *Sehr* only makes an [[adjektiv]] stronger. *Zu* says there is more than is good, so it names a problem: *Die Jacke ist sehr schön, aber zu teuer.* means you will not buy the jacket.
+    points:
+      - |
+        *Sehr* and *zu* stand right before the [[adjektiv]], and the [[adjektiv]] still has no ending: *sehr schön*, *zu teuer*. The same holds next to a verb: *Er fährt zu schnell.*
+      - |
+        Praise always takes *sehr*: *Das Essen ist sehr lecker.* *Zu* never praises.
+      - |
+        A measure before *zu* says by how much: *zehn Minuten zu spät* (ten minutes too late). A measure goes only with *zu*, never with *sehr*.
   fa:
-    rule: >
-      *sehr* و *zu* درست پیش از صفت می‌آیند و صفت باز هم پایانه نمی‌گیرد:
-      *sehr schön*، *zu teuer*. در فارسی «خیلی» هر دو معنا را دارد، ولی
-      آلمانی این دو را از هم جدا می‌کند. *sehr* یعنی «خیلی» و فقط صفت را
-      قوی‌تر می‌کند. *zu* یعنی «بیش از اندازه» و از یک مشکل خبر می‌دهد: *Die
-      Jacke ist sehr schön, aber zu teuer* یعنی کاپشن را نمی‌خرید. اندازه‌ای
-      که پیش از *zu* بیاید می‌گوید چقدر بیش از اندازه: *zehn Minuten zu spät*
-      (ده دقیقه دیر). هر دو با صفتی هم می‌آیند که چگونگی کاری را می‌گوید:
-      *Er fährt zu schnell.*
+    rule: |
+      در فارسی «خیلی» گاهی فقط تأکید است («خیلی قشنگ است») و گاهی از یک مشکل خبر می‌دهد («خیلی گران است، نمی‌خرمش»). در زبان آلمانی این دو معنا دو کلمهٔ جدا دارند: *sehr* (خیلی) و *zu* (بیش از اندازه). *Die Jacke ist sehr schön, aber zu teuer.* یعنی کاپشن خیلی قشنگ است، ولی آن را نمی‌خرید.
+    points:
+      - |
+        *sehr* و *zu* بلافاصله پیش از [[adjektiv]] می‌آیند و [[adjektiv]] باز هم عوض نمی‌شود: *sehr schön*، *zu teuer*. کنار فعل هم همین‌طور است: *Er fährt zu schnell.* (بیش از اندازه تند رانندگی می‌کند).
+      - |
+        *sehr* فقط [[adjektiv]] را قوی‌تر می‌کند و مشکلی در کار نیست. برای همین، برای تعریف کردن همیشه *sehr* به کار می‌رود: *Das Essen ist sehr lecker.* (غذا خیلی خوشمزه است).
+      - |
+        *zu* یعنی بیشتر از آن‌چه خوب است، پس همیشه از یک مشکل خبر می‌دهد: *Die Suppe ist zu salzig.* (سوپ بیش از اندازه شور است).
+      - |
+        پیش از *zu* می‌شود یک اندازه گذاشت تا بگوید چقدر بیشتر: *zehn Minuten zu spät* (ده دقیقه دیر). اندازه فقط با *zu* می‌آید، نه با *sehr*.
   de:
     rule: >
       *Sehr* und *zu* stehen direkt vor dem Adjektiv. Das Adjektiv hat keine
@@ -40,6 +44,42 @@ explanations:
       schön, aber zu teuer.* Man kauft sie also nicht. Vor *zu* kann ein Maß
       stehen: *zehn Minuten zu spät*. Beide stehen auch beim Verb: *Er fährt
       zu schnell.*
+
+# A scale from heiß to zu heiß. The dashed line is "as much as is good":
+# sehr heiß stays before it, zu heiß is past it.
+diagrams:
+  - caption:
+      en: >
+        *heiß*, *sehr heiß*, *zu heiß*: hotter from left to right. *Sehr* only makes the word stronger, so there is no problem. *Zu heiß* is past the dashed line: more than is good, a problem.
+      fa: >
+        از چپ به راست داغ‌تر می‌شود: *heiß*، *sehr heiß* و *zu heiß*. کلمهٔ *sehr* فقط تأکید است و مشکلی نیست. *zu heiß* از خط‌چین گذشته است، یعنی بیشتر از آن‌چه خوب است: یک مشکل.
+      de: >
+        *heiß*, *sehr heiß*, *zu heiß*: Von links nach rechts wird es heißer. *Sehr* macht das Wort nur stärker. Es gibt kein Problem. *Zu heiß* ist hinter der Linie: mehr, als gut ist. Das ist ein Problem.
+    labels:
+      fine:
+        en: no problem
+        fa: مشکلی نیست
+        de: kein Problem
+      problem:
+        en: a problem
+        fa: مشکل
+        de: ein Problem
+    svg: |
+      <svg viewBox="0 0 320 120">
+        <text class="note" x="104" y="20" text-anchor="middle">{{fine}}</text>
+        <text class="note" x="266" y="20" text-anchor="middle">{{problem}}</text>
+        <!-- the limit: as much as is good -->
+        <line class="guide" x1="216" y1="30" x2="216" y2="110"/>
+        <!-- the scale, hotter to the right -->
+        <line class="line" x1="8" y1="56" x2="300" y2="56"/>
+        <polygon class="line" points="300,50 312,56 300,62"/>
+        <circle class="object" cx="36" cy="56" r="6"/>
+        <circle class="object" cx="150" cy="56" r="6"/>
+        <circle class="object" cx="266" cy="56" r="6"/>
+        <text class="label" x="36" y="90" text-anchor="middle">heiß</text>
+        <text class="label" x="150" y="90" text-anchor="middle">sehr heiß</text>
+        <text class="label" x="266" y="90" text-anchor="middle">zu heiß</text>
+      </svg>
 
 table:
   columns:
@@ -87,19 +127,19 @@ mistakes:
     right: Danke, das Essen ist sehr lecker!
     why:
       en: "Praise takes *sehr*. *Zu* always names a problem: more than is good."
-      fa: "برای تعریف کردن *sehr* به کار می‌رود. *zu* همیشه از یک مشکل خبر می‌دهد: بیش از اندازه."
+      fa: "برای تعریف کردن *sehr* می‌آید. *zu* همیشه از یک مشکل خبر می‌دهد، یعنی بیشتر از آن‌چه خوب است."
       de: "Ein Lob sagt man mit *sehr*. *Zu* heißt immer: mehr, als gut ist."
   - wrong: Das Zimmer ist sehr kleine.
     right: Das Zimmer ist sehr klein.
     why:
-      en: "After *sehr* or *zu* the adjective still has no ending."
-      fa: "پس از *sehr* یا *zu* هم صفت پایانه نمی‌گیرد."
+      en: "After *sehr* or *zu* the [[adjektiv]] still has no ending: *sehr klein*."
+      fa: "بعد از *sehr* یا *zu* هم [[adjektiv]] عوض نمی‌شود: *sehr klein*."
       de: "Auch nach *sehr* oder *zu* hat das Adjektiv keine Endung."
   - wrong: Er spricht sehr Deutsch gut.
     right: Er spricht sehr gut Deutsch.
     why:
-      en: "*Sehr* stands directly before its adjective: *sehr gut*."
-      fa: "*sehr* درست پیش از صفت خودش می‌آید: *sehr gut*."
+      en: "*Sehr* stands right before its [[adjektiv]]: *sehr gut*."
+      fa: "*sehr* بلافاصله پیش از [[adjektiv]] خودش می‌آید: *sehr gut*."
       de: "*Sehr* steht direkt vor dem Adjektiv: *sehr gut*."
 
 # 20 questions. Where sehr and zu are both offered, the sentence leaves only
@@ -111,8 +151,8 @@ questions:
     options: [sehr, zu]
     answer: sehr
     explanation:
-      en: "Praise takes *sehr*. German cannot be *zu gut*, more than is good."
-      fa: "برای تعریف *sehr* به کار می‌رود. آلمانیِ کسی نمی‌تواند «بیش از اندازه خوب» باشد."
+      en: "Praise takes *sehr*. Someone's German cannot be *zu gut*, better than is good."
+      fa: "برای تعریف *sehr* می‌آید. آلمانیِ کسی نمی‌تواند «بیش از اندازه خوب» باشد."
       de: "Ein Lob sagt man mit *sehr*. Deutsch kann nicht *zu gut* sein."
   - id: gap-2
     type: gap-fill
@@ -120,8 +160,8 @@ questions:
     options: [zu, sehr]
     answer: zu
     explanation:
-      en: "A measure (*zehn Minuten*) says by how much: that is only possible with *zu*."
-      fa: "اندازه (*zehn Minuten*) می‌گوید چقدر بیش از اندازه؛ این فقط با *zu* ممکن است."
+      en: "*Zehn Minuten* is a measure: it says by how much. That works only with *zu*."
+      fa: "*zehn Minuten* (ده دقیقه) یک اندازه است و می‌گوید چقدر بیشتر. این فقط با *zu* ممکن است."
       de: "Ein Maß (*zehn Minuten*) sagt, wie viel zu viel. Das geht nur mit *zu*."
   - id: gap-3
     type: gap-fill
@@ -129,8 +169,8 @@ questions:
     options: [zu, sehr]
     answer: zu
     explanation:
-      en: "*Zwei Zentimeter* says by how much the trousers are too long: *zu*."
-      fa: "*zwei Zentimeter* می‌گوید شلوار چقدر بلندتر از اندازه است: *zu*."
+      en: "*Zwei Zentimeter* says by how much the trousers are too long, so *zu*."
+      fa: "*zwei Zentimeter* (دو سانتی‌متر) می‌گوید شلوار چقدر بلندتر از اندازه است، پس *zu*."
       de: "*Zwei Zentimeter* sagt, wie viel zu lang: *zu*."
   - id: gap-4
     type: gap-fill
@@ -147,8 +187,8 @@ questions:
     options: [schnell, schnelle, schnelles]
     answer: schnell
     explanation:
-      en: "After *sehr* the adjective has no ending: *schnell*."
-      fa: "پس از *sehr* صفت پایانه نمی‌گیرد: *schnell*."
+      en: "After *sehr* the [[adjektiv]] has no ending: *schnell*."
+      fa: "بعد از *sehr*، [[adjektiv]] عوض نمی‌شود: *schnell*."
       de: "Nach *sehr* hat das Adjektiv keine Endung: *schnell*."
   - id: gap-6
     type: gap-fill
@@ -156,8 +196,8 @@ questions:
     options: [nicht, sofort]
     answer: nicht
     explanation:
-      en: "*Zu teuer* is a problem: you don't buy the jacket."
-      fa: "*zu teuer* یعنی مشکلی هست: کاپشن را نمی‌خرید."
+      en: "*Zu teuer* is a problem, so you don't buy the jacket."
+      fa: "*zu teuer* یعنی مشکلی هست، پس کاپشن را نمی‌خرید."
       de: "*Zu teuer* ist ein Problem. Man kauft die Jacke nicht."
   - id: choice-1
     type: multiple-choice
@@ -165,8 +205,8 @@ questions:
     options: [Wir schwimmen heute nicht., Wir schwimmen jetzt sofort., Das Wasser ist warm.]
     answer: Wir schwimmen heute nicht.
     explanation:
-      en: "*Zu kalt* is colder than is good, so there is no swimming."
-      fa: "*zu kalt* یعنی سردتر از اندازه، پس امروز شنا نمی‌کنیم."
+      en: "*Zu kalt* is colder than is good, so nobody swims today."
+      fa: "*zu kalt* یعنی سردتر از آن‌چه خوب است، پس امروز شنا نمی‌کنیم."
       de: "*Zu kalt* heißt: kälter, als gut ist. Darum schwimmt man nicht."
   - id: choice-2
     type: multiple-choice
@@ -174,24 +214,24 @@ questions:
     options: [Das Hotel gefällt mir., Das Hotel ist nicht schön., Das Hotel ist hässlich.]
     answer: Das Hotel gefällt mir.
     explanation:
-      en: "*Sehr schön* is only stronger than *schön*: there is no problem, you like it."
-      fa: "*sehr schön* فقط قوی‌تر از *schön* است؛ مشکلی نیست و هتل را دوست دارید."
+      en: "*Sehr schön* is only stronger than *schön*. There is no problem: you like the hotel."
+      fa: "*sehr schön* فقط قوی‌تر از *schön* است. مشکلی نیست و هتل را دوست دارید."
       de: "*Sehr schön* ist nur stärker als *schön*. Es gibt kein Problem."
   - id: true-1
     type: true-false
     prompt: Der Tee ist sehr heiß.
     answer: true
     explanation:
-      en: "*Sehr* directly before the adjective, no ending. The sentence is correct."
-      fa: "*sehr* درست پیش از صفت آمده و صفت پایانه ندارد. جمله درست است."
+      en: "*Sehr* stands right before the [[adjektiv]], with no ending. The sentence is correct."
+      fa: "*sehr* بلافاصله پیش از [[adjektiv]] آمده و [[adjektiv]] عوض نشده است. جمله درست است."
       de: "*Sehr* direkt vor dem Adjektiv, keine Endung. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Die Wohnung ist zu kleine.
     answer: false
     explanation:
-      en: "After *zu* there is no ending: *zu klein*."
-      fa: "پس از *zu* صفت پایانه نمی‌گیرد: *zu klein*."
+      en: "After *zu* the [[adjektiv]] has no ending: *zu klein*."
+      fa: "بعد از *zu*، [[adjektiv]] عوض نمی‌شود: *zu klein*."
       de: "Nach *zu* gibt es keine Endung: *zu klein*."
   - id: true-3
     type: true-false
@@ -199,7 +239,7 @@ questions:
     answer: true
     explanation:
       en: "A measure before *zu* says by how much. The sentence is correct."
-      fa: "اندازهٔ پیش از *zu* می‌گوید چقدر بیش از اندازه. جمله درست است."
+      fa: "اندازهٔ پیش از *zu* می‌گوید چقدر بیشتر. جمله درست است."
       de: "Das Maß vor *zu* sagt, wie viel zu viel. Der Satz ist richtig."
   - id: true-4
     type: true-false
@@ -214,48 +254,48 @@ questions:
     prompt: Er fährt immer zu schnell.
     answer: true
     explanation:
-      en: "*Zu* also goes with an adjective that says how. The sentence is correct."
-      fa: "*zu* با صفتی هم می‌آید که چگونگی کاری را می‌گوید. جمله درست است."
+      en: "*Zu* also goes with an [[adjektiv]] next to a verb. The sentence is correct."
+      fa: "*zu* با [[adjektiv]] کنار فعل هم می‌آید. جمله درست است."
       de: "*Zu* steht auch beim Verb vor dem Adjektiv. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Wie geht es Ihnen? – Danke, ___ (sehr / zu) gut.
     answers: [sehr]
     explanation:
-      en: "You feel well, and nobody can feel *zu gut*, better than is good: *sehr gut*."
-      fa: "حالتان خوب است و کسی نمی‌تواند «بیش از اندازه خوب» باشد: *sehr gut*."
+      en: "You feel well, and nobody feels *zu gut*, better than is good: *sehr gut*."
+      fa: "حالتان خوب است و حال کسی «بیش از اندازه خوب» نمی‌شود: *sehr gut*."
       de: "Es geht Ihnen gut. *Zu gut* geht es niemandem: *sehr gut*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Das Kleid ist eine Nummer ___ (sehr / zu) groß.
     answers: [zu]
     explanation:
-      en: "*Eine Nummer* says by how much: only *zu* goes with a measure."
-      fa: "*eine Nummer* می‌گوید چقدر بیش از اندازه؛ فقط *zu* با اندازه می‌آید."
+      en: "*Eine Nummer* (one size) says by how much. Only *zu* goes with a measure."
+      fa: "*eine Nummer* (یک سایز) می‌گوید چقدر بیشتر. فقط *zu* با اندازه می‌آید."
       de: "*Eine Nummer* sagt, wie viel zu viel. Mit einem Maß steht nur *zu*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Das Zimmer ist sehr ___ (ruhig).
     answers: [ruhig]
     explanation:
-      en: "After *sehr* the adjective stays as it is: *ruhig*."
-      fa: "پس از *sehr* صفت بی‌تغییر می‌ماند: *ruhig*."
+      en: "After *sehr* the [[adjektiv]] stays as it is: *ruhig*."
+      fa: "بعد از *sehr*، [[adjektiv]] همان‌طور که هست می‌ماند: *ruhig*."
       de: "Nach *sehr* bleibt das Adjektiv, wie es ist: *ruhig*."
   - id: error-1
     type: find-error
     prompt: Die Suppe ist zu salzige.
     answer: salzige
     explanation:
-      en: "After *zu* the adjective has no ending: *zu salzig*."
-      fa: "پس از *zu* صفت پایانه نمی‌گیرد: *zu salzig*."
+      en: "After *zu* the [[adjektiv]] has no ending: *zu salzig*."
+      fa: "بعد از *zu*، [[adjektiv]] عوض نمی‌شود: *zu salzig*."
       de: "Nach *zu* hat das Adjektiv keine Endung: *zu salzig*."
   - id: error-2
     type: find-error
     prompt: Du kommst eine Stunde sehr spät.
     answer: sehr
     explanation:
-      en: "A measure (*eine Stunde*) goes only with *zu*: *eine Stunde zu spät*."
-      fa: "اندازه (*eine Stunde*) فقط با *zu* می‌آید: *eine Stunde zu spät*."
+      en: "*Eine Stunde* is a measure, and a measure goes only with *zu*: *eine Stunde zu spät*."
+      fa: "*eine Stunde* (یک ساعت) یک اندازه است و اندازه فقط با *zu* می‌آید: *eine Stunde zu spät*."
       de: "Ein Maß (*eine Stunde*) geht nur mit *zu*: *eine Stunde zu spät*."
   - id: order-1
     type: word-order
@@ -263,8 +303,8 @@ questions:
       - [ist, die Jacke, zu, teuer]
     end: "?"
     explanation:
-      en: "The question starts with the verb; *zu* stands directly before *teuer*."
-      fa: "پرسش با فعل شروع می‌شود و *zu* درست پیش از *teuer* می‌آید."
+      en: "A [[ja-nein-frage]] starts with the verb, and *zu* stands right before *teuer*."
+      fa: "[[ja-nein-frage]] با فعل شروع می‌شود و *zu* بلافاصله پیش از *teuer* می‌آید."
       de: "Die Frage beginnt mit dem Verb. *Zu* steht direkt vor *teuer*."
   - id: order-2
     type: word-order
@@ -272,8 +312,8 @@ questions:
       - [ist, das Zimmer, sehr, klein]
     end: "?"
     explanation:
-      en: "The question starts with the verb; *sehr* stands directly before *klein*."
-      fa: "پرسش با فعل شروع می‌شود و *sehr* درست پیش از *klein* می‌آید."
+      en: "A [[ja-nein-frage]] starts with the verb, and *sehr* stands right before *klein*."
+      fa: "[[ja-nein-frage]] با فعل شروع می‌شود و *sehr* بلافاصله پیش از *klein* می‌آید."
       de: "Die Frage beginnt mit dem Verb. *Sehr* steht direkt vor *klein*."
 
 review:
