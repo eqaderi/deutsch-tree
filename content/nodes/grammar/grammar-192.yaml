@@ -29,10 +29,10 @@ explanations:
         A year stands alone or after *im Jahr*, never after *in* alone: *1990* or *im Jahr 1990*. Before 2000 it is said in hundreds: *neunzehnhundertneunzig*, "nineteen hundred ninety". From 2000 on it is said like any number: *zweitausendfünfundzwanzig*.
   fa:
     rule: |
-      در زبان آلمانی برای گفتن زمان یک کار، پیش از روز و ماه یک کلمهٔ کوتاه می‌آید. *am* با روز، تاریخ و بخش‌های روز می‌آید و *im* با ماه و فصل: *am Montag*، *am Abend*، *im Juli*، *im Sommer*. در فارسی پیش از روز معمولاً چیزی نمی‌آید («دوشنبه می‌آیم»)، ولی در زبان آلمانی *am* لازم است.
+      در زبان آلمانی برای گفتن زمان یک کار، پیش از روز و ماه یک کلمهٔ کوتاه می‌آید. *am* با روزهای هفته، تاریخ و بخش‌های روز می‌آید و *im* با ماه و فصل: *am Montag*، *am Abend*، *im Juli*، *im Sommer*. در فارسی پیش از روزهای هفته معمولاً چیزی نمی‌آید («دوشنبه می‌آیم»)، ولی در زبان آلمانی *am* لازم است.
     points:
       - |
-        روزها، ماه‌ها، فصل‌ها و بخش‌های روز همه [[maskulin]] هستند و *der* می‌گیرند. *am* کوتاه‌شدهٔ *an dem* است و *im* کوتاه‌شدهٔ *in dem*. فقط *Nacht* (شب) با *die* می‌آید، برای همین می‌گویند *in der Nacht*.
+        روزهای هفته، ماه‌ها، فصل‌ها و بخش‌های روز همه [[maskulin]] هستند و *der* می‌گیرند. *am* کوتاه‌شدهٔ *an dem* است و *im* کوتاه‌شدهٔ *in dem*. فقط *Nacht* (شب) با *die* می‌آید، برای همین می‌گویند *in der Nacht*.
       - |
         روز ماه در تاریخ یک [[ordinalzahl]] است و بعد از عدد نقطه می‌آید: *der 3. Mai* را *der dritte Mai* می‌خوانند (سوم مه). بعد از *am* آخرش *-en* می‌گیرد: *am dritten Mai*.
       - |
@@ -109,7 +109,7 @@ mistakes:
     right: Ich habe am Montag frei.
     why:
       en: "A day takes *am*: *am Montag*. *Im* is for months and seasons."
-      fa: "با روز *am* می‌آید: *am Montag*. *im* برای ماه و فصل است."
+      fa: "با روزهای هفته *am* می‌آید: *am Montag*. *im* برای ماه و فصل است."
       de: "Bei Tagen sagt man *am*: *am Montag*. *Im* ist für Monate und Jahreszeiten."
   - wrong: Wir fahren am Juli nach Spanien.
     right: Wir fahren im Juli nach Spanien.
@@ -181,7 +181,7 @@ questions:
     answer: dritte
     explanation:
       en: "After *der* the [[ordinalzahl]] ends in *-e*: *der dritte Mai*. *-en* comes after *am*."
-      fa: "بعد از *der*، آخر [[ordinalzahl]] *-e* است: *der dritte Mai*. *-en* بعد از *am* می‌آید."
+      fa: "بعد از *der*، [[ordinalzahl]] به *-e* تمام می‌شود: *der dritte Mai*. *-en* بعد از *am* می‌آید."
       de: "Nach *der* hat die Ordinalzahl *-e*: *der dritte Mai*. *-en* steht nach *am*."
   - id: choice-2
     type: multiple-choice
