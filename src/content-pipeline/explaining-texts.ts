@@ -71,7 +71,7 @@ export function explanationTextsOf(node: NodeFile, language: Language): Explaini
 /**
  * The lines under the points of the node's rule in one language, each as
  * one text: its label, if it has one, then its text. A line is held to one
- * sentence as a whole (checks/paragraphs-are-short.ts).
+ * sentence as a whole (checks/lines-are-one-sentence.ts).
  */
 export function linesOf(node: NodeFile, language: Language): ExplainingText[] {
   return (node.explanations?.[language]?.points ?? []).flatMap((point, index) =>

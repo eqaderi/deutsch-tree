@@ -3,6 +3,7 @@ import type { ContentCheck } from './check.ts'
 import { examTasksAreExamParts } from './exam-tasks-are-exam-parts.ts'
 import { germanInPersianIsMarked } from './german-in-persian-is-marked.ts'
 import { nodeIdsAreUnique, practiceIdsAreUnique, questionIdsAreUnique } from './identifiers-are-unique.ts'
+import { linesAreOneSentence } from './lines-are-one-sentence.ts'
 import { nodesBelongToAChapter } from './nodes-belong-to-a-chapter.ts'
 import { paragraphsAreShort } from './paragraphs-are-short.ts'
 import { persianIsSpeltToTheStyleGuide } from './persian-is-spelt-to-the-style-guide.ts'
@@ -47,4 +48,5 @@ export const CHECKS: ContentCheck[] = [
   termMarksStandWhereAllowed,
   termMarksNameGlossaryEntries,
   paragraphsAreShort,
+  linesAreOneSentence,
 ]

@@ -77,32 +77,6 @@ test('a point with a single line is rejected: one line is no tree, so it belongs
   expect(bundle).toBeNull()
 })
 
-test('a line of two sentences is rejected, with its label counted as part of it', async () => {
-  const content = await fixtureContentWith({
-    [LINES]: changeNode((node) => {
-      node.explanations.en.points[3].lines[0].text = '*-e*, as in *die Hunde*. Learn it.'
-      node.explanations.fa.points[2].lines[1].label = 'بیشتر اسم‌های مؤنث.'
-    }),
-  })
-
-  const { report, bundle } = await compileContent(content)
-
-  const twoSentences = { severity: 'error', file: LINES, node: 'grammar-102' }
-  expect(report.errors).toEqual([
-    {
-      ...twoSentences,
-      where: 'explanations.en.points[3].lines[0]',
-      message: expect.stringContaining('2 sentences in one line'),
-    },
-    {
-      ...twoSentences,
-      where: 'explanations.fa.points[2].lines[1]',
-      message: expect.stringContaining('2 sentences in one line'),
-    },
-  ])
-  expect(bundle).toBeNull()
-})
-
 test('lines under the main point are rejected: the main point stays a short lead', async () => {
   const content = await fixtureContentWith({
     [LINES]: changeNode((node) => {
