@@ -14,29 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Darum*, *deswegen* and *daher* mean the same as *deshalb* (that's why,
-      so): the reason comes first, and they start the result. *Daher* sounds
-      a little more formal. *Also* (so, therefore) starts a conclusion: *Es
-      regnet, also nehme ich den Schirm.* It never means "also", which is
-      *auch*. All four are adverbs: in position 1 the verb comes next (*darum
-      gehe ich*), and they can also stand after the verb (*Ich gehe darum
-      jetzt.*). *Nämlich* goes the other way, like *denn*: it gives the reason
-      after the result, usually in a new sentence. But it never stands in
-      position 1: it comes after the verb, and after a pronoun such as *ich*
-      or *es*. *Ich komme heute nicht. Ich bin nämlich krank.*
+    rule: |
+      English has several words for a result: "so", "that's why", "therefore". Besides *deshalb*, German has *darum*, *deswegen* and *daher* (a little more formal), which mean the same: *Ich muss früh aufstehen, darum gehe ich jetzt.* After all of them the verb comes before the subject, as after *deshalb*.
+    points:
+      - |
+        Each of these words is an [[adverb]]. At the start of a clause it takes position 1, so the verb follows in [[position-2]]: *darum gehe ich*. It can also stand after the verb: *Ich gehe darum jetzt.*
+      - |
+        *Also* (so) gives a result too, usually a conclusion drawn from what was just said: *Es regnet, also nehme ich den Schirm.* It never means "also"; that is *auch*.
+      - |
+        *Nämlich* (you see) works the other way round, like *denn*: it gives the reason after the result, usually in a new sentence: *Ich komme heute nicht. Ich bin nämlich krank.*
+      - |
+        *Nämlich* never takes position 1; it comes after the verb. When a pronoun such as *ich* follows the verb, *nämlich* comes after the pronoun: *Heute bin ich nämlich krank.* English "because" can start a sentence; *nämlich* cannot.
   fa:
-    rule: >
-      *darum*، *deswegen* و *daher* همان معنای *deshalb* را دارند (برای همین،
-      به همین دلیل): نخست دلیل می‌آید و جملهٔ نتیجه با این واژه‌ها آغاز
-      می‌شود. *daher* کمی رسمی‌تر است. *also* (پس) نتیجه‌گیری را آغاز می‌کند:
-      *Es regnet, also nehme ich den Schirm.* این واژه هرگز به معنای «هم»
-      نیست؛ «هم» در آلمانی *auch* است. هر چهار واژه قیدند: در جایگاه اول، فعل
-      پس از آن‌ها می‌آید (*darum gehe ich*) و می‌توانند پس از فعل هم بیایند
-      (*Ich gehe darum jetzt.*). *nämlich* راه وارونه را می‌رود، مانند
-      *denn*: دلیل را پس از نتیجه می‌آورد، معمولاً در جمله‌ای تازه. اما هرگز
-      در جایگاه اول نمی‌آید؛ جای آن پس از فعل است و پس از ضمیری مانند *ich*
-      یا *es*: *Ich komme heute nicht. Ich bin nämlich krank.*
+    rule: |
+      در فارسی برای گفتن نتیجه چند کلمه داریم: «برای همین»، «به همین دلیل» و «از این رو». در زبان آلمانی هم کنار *deshalb*، کلمه‌های *darum*، *deswegen* و *daher* (کمی رسمی‌تر) همین معنا را دارند: *Ich muss früh aufstehen, darum gehe ich jetzt.* (باید صبح زود بیدار شوم، برای همین الان می‌روم). بعد از همهٔ این کلمه‌ها، مثل *deshalb*، فعل قبل از فاعل می‌آید.
+    points:
+      - |
+        هر کدام از این کلمه‌ها یک [[adverb]] است. وقتی اول جمله بیاید، جای اول را می‌گیرد و فعل در [[position-2]] می‌آید: *darum gehe ich*. بعد از فعل هم می‌تواند بیاید: *Ich gehe darum jetzt.*
+      - |
+        *also* (پس) نتیجه‌ای را می‌گوید که از حرف قبلی می‌گیریم: *Es regnet, also nehme ich den Schirm.* (باران می‌بارد، پس چتر را برمی‌دارم). *also* هیچ‌وقت یعنی «هم» نیست؛ «هم» در زبان آلمانی *auch* است.
+      - |
+        *nämlich* (چون) برعکس کار می‌کند، مثل *denn*: دلیل را بعد از نتیجه می‌گوید، معمولاً در یک جملهٔ جدید: *Ich komme heute nicht. Ich bin nämlich krank.* (امروز نمی‌آیم، چون بیمارم).
+      - |
+        *nämlich* هیچ‌وقت جای اول را نمی‌گیرد و بعد از فعل می‌آید. اگر ضمیری مثل *ich* بعد از فعل بیاید، *nämlich* بعد از آن ضمیر می‌آید: *Heute bin ich nämlich krank.* در فارسی می‌شود جمله را با «چون» شروع کرد، ولی با *nämlich* نه.
   de:
     rule: >
       *Darum*, *deswegen* und *daher* bedeuten das Gleiche wie *deshalb*:
@@ -50,6 +50,26 @@ explanations:
       *nämlich* steht nie auf Position 1. Es steht nach dem Verb und nach
       einem Pronomen wie *ich* oder *es*: *Ich komme heute nicht. Ich bin
       nämlich krank.*
+
+patterns:
+  - slots:
+      - de: darum
+        role: other
+      - de: gehe
+        role: verb
+      - de: ich
+        role: subject
+      - de: jetzt
+        role: other
+  - slots:
+      - de: Ich
+        role: subject
+      - de: bin
+        role: verb
+      - de: nämlich
+        role: other
+      - de: krank
+        role: other
 
 table:
   columns:
@@ -77,9 +97,9 @@ diagrams:
         comes first, and the reason follows in a new sentence, with *nämlich*
         after the verb.
       fa: >
-        دو واقعیتِ یکسان در دو جهت. با *darum*، *deswegen*، *daher* یا *also*
-        نخست دلیل می‌آید. با *nämlich* نخست نتیجه می‌آید و دلیل در جمله‌ای
-        تازه پس از آن، و *nämlich* پس از فعل می‌نشیند.
+        همان دو واقعیت در دو جهت. با *darum*، *deswegen*، *daher* یا *also*
+        اول دلیل می‌آید. با *nämlich* اول نتیجه می‌آید و دلیل بعد از آن در یک
+        جملهٔ جدید، و *nämlich* بعد از فعل است.
       de: >
         Zwei Sätze in zwei Richtungen. Mit *darum*, *deswegen*, *daher* oder
         *also* kommt zuerst der Grund. Mit *nämlich* kommt zuerst die Folge.
@@ -146,14 +166,14 @@ mistakes:
   - wrong: Ich bin krank, darum ich bleibe zu Hause.
     right: Ich bin krank, darum bleibe ich zu Hause.
     why:
-      en: "*Darum* is position 1, so the verb comes next and the subject after it: *darum bleibe ich*."
-      fa: "*darum* جایگاه اول است، پس فعل پس از آن می‌آید و فاعل پس از فعل: *darum bleibe ich*."
+      en: "*Darum* takes position 1, so the verb comes right after it and the subject after the verb: *darum bleibe ich*."
+      fa: "*darum* جای اول را می‌گیرد، پس فعل بلافاصله بعد از آن می‌آید و فاعل بعد از فعل: *darum bleibe ich*."
       de: "*Darum* ist Position 1. Danach kommt das Verb, dann das Subjekt: *darum bleibe ich*."
   - wrong: Ich komme heute nicht. Nämlich bin ich krank.
     right: Ich komme heute nicht. Ich bin nämlich krank.
     why:
-      en: "*Nämlich* never stands in position 1. It comes after the verb: *Ich bin nämlich krank.*"
-      fa: "*nämlich* هرگز در جایگاه اول نمی‌آید. جای آن پس از فعل است: *Ich bin nämlich krank.*"
+      en: "*Nämlich* never takes position 1. It comes after the verb: *Ich bin nämlich krank.*"
+      fa: "*nämlich* هیچ‌وقت جای اول را نمی‌گیرد. جایش بعد از فعل است: *Ich bin nämlich krank.*"
       de: "*Nämlich* steht nie auf Position 1. Es steht nach dem Verb: *Ich bin nämlich krank.*"
   - wrong: Ich lerne Deutsch und also Englisch.
     right: Ich lerne Deutsch und auch Englisch.
@@ -164,8 +184,8 @@ mistakes:
   - wrong: Ich bleibe zu Hause, deswegen bin ich krank.
     right: Ich bleibe zu Hause, denn ich bin krank.
     why:
-      en: "Being ill is the reason, not the result. *Deswegen* starts the result; a reason after the result takes *denn*, or *nämlich* in a new sentence."
-      fa: "بیماری دلیل است، نه نتیجه. جملهٔ نتیجه با *deswegen* آغاز می‌شود؛ برای آوردن دلیل پس از نتیجه *denn* به کار می‌رود، یا *nämlich* در جمله‌ای تازه."
+      en: "Being ill is the reason, not the result. *Deswegen* starts a result. To give the reason after the result, use *denn*, or *nämlich* in a new sentence."
+      fa: "بیماری دلیل است، نه نتیجه. جمله‌ای که با *deswegen* شروع می‌شود نتیجه را می‌گوید. برای گفتن دلیل بعد از نتیجه، *denn* بیاورید، یا *nämlich* را در یک جملهٔ جدید."
       de: "Krank sein ist der Grund, nicht die Folge. Mit *deswegen* beginnt die Folge. Den Grund danach sagt man mit *denn* oder in einem neuen Satz mit *nämlich*."
 
 questions:
@@ -175,8 +195,8 @@ questions:
     options: [ich bleibe, bleibe ich, bleiben ich]
     answer: bleibe ich
     explanation:
-      en: "*Darum* is position 1, so the verb *bleibe* comes next and *ich* after it."
-      fa: "*darum* جایگاه اول است، پس فعل *bleibe* پس از آن می‌آید و *ich* پس از فعل."
+      en: "*Darum* takes position 1, so the verb *bleibe* comes right after it and *ich* after the verb."
+      fa: "*darum* جای اول را می‌گیرد، پس فعل *bleibe* بلافاصله بعد از آن می‌آید و *ich* بعد از فعل."
       de: "*Darum* ist Position 1. Dann kommt das Verb *bleibe* und danach *ich*."
   - id: gap-2
     type: gap-fill
@@ -185,7 +205,7 @@ questions:
     answer: nämlich
     explanation:
       en: "Being tired is the reason, and it comes after the result: *nämlich*."
-      fa: "خستگی دلیل است و پس از نتیجه آمده است: *nämlich*."
+      fa: "خستگی دلیل است و بعد از نتیجه آمده است: *nämlich*."
       de: "Müde sein ist der Grund. Er kommt nach der Folge: *nämlich*."
   - id: gap-3
     type: gap-fill
@@ -193,8 +213,8 @@ questions:
     options: [nämlich, deswegen, denn]
     answer: deswegen
     explanation:
-      en: "Going to bed early is the result of being tired: *deswegen*, after the verb."
-      fa: "زود خوابیدن نتیجهٔ خستگی است: *deswegen*، پس از فعل."
+      en: "Going to bed early is the result of being tired: *deswegen*, here after the verb."
+      fa: "زود خوابیدن نتیجهٔ خستگی است: *deswegen*، این‌جا بعد از فعل."
       de: "Früh ins Bett gehen ist die Folge: *deswegen*, hier nach dem Verb."
   - id: gap-4
     type: gap-fill
@@ -202,8 +222,8 @@ questions:
     options: [nämlich, denn, also]
     answer: also
     explanation:
-      en: "Shopping follows from the empty fridge, and the verb *müssen* follows the gap: *also*. *Nämlich* cannot be position 1, and *denn* gives a reason."
-      fa: "خرید کردن نتیجهٔ خالی بودن یخچال است و فعل *müssen* پس از جای خالی آمده است: *also*. *nämlich* جایگاه اول را نمی‌گیرد و *denn* دلیل می‌آورد."
+      en: "Shopping is the result of the empty fridge, and the verb *müssen* comes right after the gap: *also*. *Nämlich* never takes position 1, and *denn* gives a reason."
+      fa: "خرید کردن نتیجهٔ خالی بودن یخچال است و فعل *müssen* بلافاصله بعد از جای خالی آمده است: *also*. *nämlich* هیچ‌وقت جای اول را نمی‌گیرد و *denn* دلیل را می‌گوید."
       de: "Einkaufen ist die Folge, und das Verb *müssen* kommt direkt danach: *also*. *Nämlich* steht nie auf Position 1, *denn* nennt einen Grund."
   - id: gap-5
     type: gap-fill
@@ -211,8 +231,8 @@ questions:
     options: [fahren wir, wir fahren, fahren]
     answer: fahren wir
     explanation:
-      en: "*Daher* is position 1, so the verb *fahren* comes next and *wir* after it."
-      fa: "*daher* جایگاه اول است، پس فعل *fahren* پس از آن می‌آید و *wir* پس از فعل."
+      en: "*Daher* takes position 1, so the verb *fahren* comes right after it and *wir* after the verb."
+      fa: "*daher* جای اول را می‌گیرد، پس فعل *fahren* بلافاصله بعد از آن می‌آید و *wir* بعد از فعل."
       de: "*Daher* ist Position 1. Dann kommt das Verb *fahren* und danach *wir*."
   - id: choice-1
     type: multiple-choice
@@ -223,8 +243,8 @@ questions:
       - Ich rufe dich später an, nämlich ich habe jetzt keine Zeit.
     answer: Ich rufe dich später an. Ich habe nämlich jetzt keine Zeit.
     explanation:
-      en: "*Nämlich* never stands in position 1 and is not a conjunction: it comes after the verb, *Ich habe nämlich …*."
-      fa: "*nämlich* هرگز در جایگاه اول نمی‌آید و حرف ربط نیست: جای آن پس از فعل است، *Ich habe nämlich …*."
+      en: "*Nämlich* never takes position 1, and it is not a [[konjunktion]]. It comes after the verb: *Ich habe nämlich …*."
+      fa: "*nämlich* هیچ‌وقت جای اول را نمی‌گیرد و [[konjunktion]] هم نیست. جایش بعد از فعل است: *Ich habe nämlich …*."
       de: "*Nämlich* steht nie auf Position 1 und ist keine Konjunktion. Es steht nach dem Verb: *Ich habe nämlich …*."
   - id: choice-2
     type: multiple-choice
@@ -232,8 +252,8 @@ questions:
     options: [auch, deshalb, trotzdem]
     answer: deshalb
     explanation:
-      en: "Here *also* starts the result of the fever: it means *deshalb*, not *auch*."
-      fa: "این‌جا *also* نتیجهٔ تب را آغاز می‌کند و به معنای *deshalb* است، نه *auch*."
+      en: "Here *also* starts the result of the fever, so it means *deshalb*, not *auch*."
+      fa: "این‌جا *also* نتیجهٔ تب را می‌گوید، پس یعنی *deshalb*، نه *auch*."
       de: "Hier beginnt mit *also* die Folge vom Fieber. Es bedeutet *deshalb*, nicht *auch*."
   - id: choice-3
     type: multiple-choice
@@ -241,16 +261,16 @@ questions:
     options: [darum, nämlich, deswegen]
     answer: nämlich
     explanation:
-      en: "*Darum* and *deswegen* start the result, like *deshalb*. *Nämlich* gives the reason."
-      fa: "*darum* و *deswegen* مانند *deshalb* نتیجه را آغاز می‌کنند. *nämlich* دلیل را می‌آورد."
+      en: "*Darum* and *deswegen* start a result, like *deshalb*. *Nämlich* gives a reason."
+      fa: "*darum* و *deswegen* مثل *deshalb* نتیجه را می‌گویند. *nämlich* دلیل را می‌گوید."
       de: "*Darum* und *deswegen* nennen die Folge wie *deshalb*. *Nämlich* nennt den Grund."
   - id: true-1
     type: true-false
     prompt: Es ist sehr warm, deswegen öffne ich das Fenster.
     answer: true
     explanation:
-      en: "*Deswegen* in position 1, then the verb *öffne*, then *ich*. The sentence is correct."
-      fa: "*deswegen* در جایگاه اول، سپس فعل *öffne* و پس از آن *ich*. جمله درست است."
+      en: "*Deswegen* takes position 1, then come the verb *öffne* and *ich*. The sentence is correct."
+      fa: "*deswegen* جای اول را گرفته است، بعد فعل *öffne* آمده و بعد *ich*. جمله درست است."
       de: "*Deswegen* auf Position 1, dann das Verb *öffne*, dann *ich*. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -258,7 +278,7 @@ questions:
     answer: true
     explanation:
       en: "*Nämlich* stands after the verb and gives the reason. The sentence is correct."
-      fa: "*nämlich* پس از فعل آمده و دلیل را می‌آورد. جمله درست است."
+      fa: "*nämlich* بعد از فعل آمده است و دلیل را می‌گوید. جمله درست است."
       de: "*Nämlich* steht nach dem Verb und nennt den Grund. Der Satz ist richtig."
   - id: true-3
     type: true-false
@@ -266,7 +286,7 @@ questions:
     answer: false
     explanation:
       en: "After *daher* the verb comes first: *daher gehe ich zum Bäcker*."
-      fa: "پس از *daher* نخست فعل می‌آید: *daher gehe ich zum Bäcker*."
+      fa: "بعد از *daher* اول فعل می‌آید: *daher gehe ich zum Bäcker*."
       de: "Nach *daher* kommt zuerst das Verb: *daher gehe ich zum Bäcker*."
   - id: true-4
     type: true-false
@@ -281,8 +301,8 @@ questions:
     prompt: Der Film beginnt um acht. Wir müssen also bald losgehen.
     answer: true
     explanation:
-      en: "*Also* draws the conclusion and stands after the verb *müssen*. The sentence is correct."
-      fa: "*also* نتیجه را می‌گیرد و پس از فعل *müssen* آمده است. جمله درست است."
+      en: "*Also* gives the conclusion and stands after the verb *müssen*. The sentence is correct."
+      fa: "*also* نتیجه را می‌گوید و بعد از فعل *müssen* آمده است. جمله درست است."
       de: "Mit *also* zieht man den Schluss, es steht nach dem Verb *müssen*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
@@ -290,15 +310,15 @@ questions:
     answers: [nehmen]
     explanation:
       en: "After *darum* comes the verb, with the ending for *wir*: *nehmen*."
-      fa: "پس از *darum* فعل می‌آید، با شناسهٔ اول‌شخص جمع (*wir*): *nehmen*."
+      fa: "بعد از *darum* فعل می‌آید. فاعل *wir* است، پس فعل *nehmen* است."
       de: "Nach *darum* kommt das Verb, passend zu *wir*: *nehmen*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Tim kann heute nicht kommen. Er ___ (haben) nämlich Besuch.
     answers: [hat]
     explanation:
-      en: "*Er* is position 1 and the verb *hat* position 2; *nämlich* follows the verb."
-      fa: "*er* در جایگاه اول و فعل *hat* در جایگاه دوم است؛ *nämlich* پس از فعل می‌آید."
+      en: "*Er* takes position 1 and the verb *hat* is in [[position-2]]. *Nämlich* comes after the verb."
+      fa: "*er* جای اول را گرفته است و فعل *hat* در [[position-2]] است. *nämlich* بعد از فعل می‌آید."
       de: "*Er* ist Position 1, das Verb *hat* Position 2. *Nämlich* steht nach dem Verb."
   - id: typed-gap-3
     type: typed-gap-fill
@@ -306,31 +326,31 @@ questions:
     answers: [nämlich]
     explanation:
       en: "Having to work is the reason for having no time, so it is *nämlich*."
-      fa: "کار داشتن دلیل نداشتن وقت است؛ پس *nämlich* می‌آید."
+      fa: "کار داشتن دلیلِ وقت نداشتن است، پس *nämlich* می‌آید."
       de: "Arbeiten müssen ist der Grund für keine Zeit. Darum *nämlich*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Mein Handy ist kaputt, deswegen ___ (können) ich dich nicht anrufen.
     answers: [kann]
     explanation:
-      en: "After *deswegen* comes the verb, with the form for *ich*: *kann*."
-      fa: "پس از *deswegen* فعل می‌آید، با صورت اول‌شخص مفرد (*ich*): *kann*."
+      en: "After *deswegen* comes the verb, in the form for *ich*: *kann*."
+      fa: "بعد از *deswegen* فعل می‌آید. فاعل *ich* است، پس فعل *kann* است."
       de: "Nach *deswegen* kommt das Verb, passend zu *ich*: *kann*."
   - id: error-1
     type: find-error
     prompt: Ich bin heute müde. Nämlich habe ich schlecht geschlafen.
     answer: Nämlich
     explanation:
-      en: "*Nämlich* cannot take position 1: *Ich habe nämlich schlecht geschlafen.*"
-      fa: "*nämlich* جایگاه اول را نمی‌گیرد: *Ich habe nämlich schlecht geschlafen.*"
+      en: "*Nämlich* never takes position 1: *Ich habe nämlich schlecht geschlafen.*"
+      fa: "*nämlich* هیچ‌وقت جای اول را نمی‌گیرد: *Ich habe nämlich schlecht geschlafen.*"
       de: "*Nämlich* steht nie auf Position 1: *Ich habe nämlich schlecht geschlafen.*"
   - id: error-2
     type: find-error
     prompt: Der Bus ist schon weg, nämlich laufen wir nach Hause.
     answer: nämlich
     explanation:
-      en: "Walking home is the result of the bus being gone, so *deswegen* (or *darum*, *daher*, *also*). *Nämlich* gives a reason and never stands in position 1."
-      fa: "پیاده رفتن به خانه نتیجهٔ رفتن اتوبوس است، پس *deswegen* (یا *darum*، *daher*، *also*) لازم است. *nämlich* دلیل می‌آورد و هرگز در جایگاه اول نمی‌آید."
+      en: "Walking home is the result of the bus being gone, so *deswegen* (or *darum*, *daher*, *also*). *Nämlich* gives a reason and never takes position 1."
+      fa: "پیاده رفتن به خانه نتیجهٔ رفتن اتوبوس است، پس *deswegen* لازم است (یا *darum*، *daher*، *also*). *nämlich* دلیل را می‌گوید و هیچ‌وقت جای اول را نمی‌گیرد."
       de: "Nach Hause laufen ist die Folge. Darum *deswegen* (oder *darum*, *daher*, *also*). *Nämlich* nennt einen Grund und steht nie auf Position 1."
   - id: order-1
     type: word-order
@@ -339,7 +359,7 @@ questions:
       - [krank, bin, ich, nämlich]
     explanation:
       en: "*Nämlich* never takes position 1. It comes after the verb *bin*, and after *ich* when *ich* follows the verb."
-      fa: "*nämlich* هرگز جایگاه اول را نمی‌گیرد. جای آن پس از فعل *bin* است و اگر *ich* پس از فعل بیاید، پس از *ich*."
+      fa: "*nämlich* هیچ‌وقت جای اول را نمی‌گیرد. بعد از فعل *bin* می‌آید، و اگر *ich* بعد از فعل باشد، بعد از *ich*."
       de: "*Nämlich* steht nie auf Position 1. Es steht nach dem Verb *bin*, und nach *ich*, wenn *ich* nach dem Verb steht."
   - id: order-2
     type: word-order
@@ -348,8 +368,8 @@ questions:
       - [sie, bleibt, deswegen, zu Hause]
       - [zu Hause, bleibt, sie, deswegen]
     explanation:
-      en: "The verb *bleibt* is position 2. *Deswegen* stands in position 1 or after the verb and subject."
-      fa: "فعل *bleibt* در جایگاه دوم است. *deswegen* یا جایگاه اول را می‌گیرد یا پس از فعل و فاعل می‌آید."
+      en: "The verb *bleibt* is in [[position-2]]. *Deswegen* takes position 1, or stands after the verb and the subject."
+      fa: "فعل *bleibt* در [[position-2]] است. *deswegen* یا جای اول را می‌گیرد یا بعد از فعل و فاعل می‌آید."
       de: "Das Verb *bleibt* steht auf Position 2. *Deswegen* ist Position 1 oder steht nach Verb und Subjekt."
   - id: match-1
     type: matching
@@ -359,7 +379,7 @@ questions:
       - ["Ich bin schon satt, …", also esse ich nichts mehr.]
     explanation:
       en: "Hunger is the reason for cooking: *darum* starts the result. After the result, *nämlich* gives the reason. *Also* draws the conclusion from being full."
-      fa: "گرسنگی دلیل آشپزی است: *darum* جملهٔ نتیجه را آغاز می‌کند. پس از نتیجه، *nämlich* دلیل را می‌آورد. *also* از سیر بودن نتیجه می‌گیرد."
+      fa: "گرسنگی دلیل آشپزی است، پس جملهٔ نتیجه با *darum* شروع می‌شود. *nämlich* دلیل را بعد از نتیجه می‌گوید. *also* از سیر بودن نتیجه می‌گیرد."
       de: "Hunger ist der Grund fürs Kochen: Mit *darum* beginnt die Folge. Nach der Folge nennt *nämlich* den Grund. Mit *also* zieht man den Schluss aus *satt*."
 
 review:
