@@ -14,27 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      After *ein*, *kein* and the possessive articles (*mein*, *dein*,
-      *sein*, *ihr*, *unser*, *euer*, *Ihr*) the adjective takes the same
-      endings as after *der*, *die*, *das*, with three exceptions. In the
-      masculine *Nominativ* and in the neuter *Nominativ* and *Akkusativ*,
-      *ein* has no ending of its own, so the adjective shows the gender: it
-      takes the *-r* of *der* or the *-s* of *das*. So *ein neuer Tisch*, *ein
-      neues Sofa*, but *eine neue Lampe*, *einen neuen Tisch* and *mit einem
-      neuen Auto*. In the plural there is no *ein*; after *keine* and
-      *meine* the adjective takes *-en*: *meine neuen Stühle*.
+    rule: |
+      After *ein*, *kein* and a [[possessivartikel]] such as *mein*, an [[adjektiv]] takes almost the same endings as after *der*, *die* and *das*: *eine neue Lampe*, *mit einem neuen Auto*. The difference is where nothing is added to *ein*. There the [[adjektiv]] takes the end of *der* or *das*: *ein neuer Tisch*, *ein neues Sofa*.
+    points:
+      - |
+        Before a noun with *der*, in the [[nominativ]], nothing is added to *ein*. So the [[adjektiv]] ends in *-er*, like *der*: *ein neuer Tisch*, *mein alter Computer*.
+      - |
+        Before a noun with *das*, in the [[nominativ]] and the [[akkusativ]], nothing is added to *ein* either. So the [[adjektiv]] ends in *-es*, like *das*: *ein neues Sofa*, *kein gutes Zeichen*.
+      - |
+        Everywhere else *ein* changes itself (*eine*, *einen*, *einem*), and the [[adjektiv]] ends in *-e* or *-en*, as after *der*, *die* and *das*: *eine neue Lampe*, *einen neuen Tisch*, *mit einem neuen Auto*.
+      - |
+        *Ein* has no [[plural]]. In the [[plural]], after *keine* and *meine*, the [[adjektiv]] ends in *-en*: *meine neuen Stühle*.
   fa:
-    rule: >
-      پس از *ein*، *kein* و حرف‌های تعریف ملکی (*mein*، *dein*، *sein*،
-      *ihr*، *unser*، *euer*، *Ihr*) صفت همان پایانه‌هایی را می‌گیرد که پس
-      از *der*، *die* و *das* می‌گیرد، جز در سه جا. در حالت *Nominativ* (حالت
-      فاعلی) مذکر، و در حالت *Nominativ* و *Akkusativ* (حالت مفعولی) خنثی،
-      خود *ein* پایانه‌ای ندارد؛ پس صفت جنس اسم را نشان می‌دهد و *-r* حرف
-      تعریف *der* یا *-s* حرف تعریف *das* را می‌گیرد. بنابراین *ein neuer
-      Tisch* و *ein neues Sofa*، ولی *eine neue Lampe*، *einen neuen Tisch* و
-      *mit einem neuen Auto*. در جمع *ein* وجود ندارد؛ پس از *keine* و
-      *meine* صفت پایانهٔ *-en* می‌گیرد: *meine neuen Stühle*.
+    rule: |
+      بعد از *ein*، *kein* و هر [[possessivartikel]] مثل *mein*، [[adjektiv]] تقریباً همان شکل‌هایی را دارد که بعد از *der*، *die* و *das* دارد: *eine neue Lampe*، *mit einem neuen Auto*. فرق فقط جایی است که به آخر *ein* هیچ حرفی اضافه نمی‌شود. آن‌جا [[adjektiv]] آخر *der* یا *das* را می‌گیرد: *ein neuer Tisch*، *ein neues Sofa*.
+    points:
+      - |
+        پیش از اسمی که با *der* می‌آید، در [[nominativ]]، به *ein* چیزی اضافه نمی‌شود. پس [[adjektiv]] مثل *der* با *-er* تمام می‌شود: *ein neuer Tisch*، *mein alter Computer*.
+      - |
+        پیش از اسمی که با *das* می‌آید، در [[nominativ]] و در [[akkusativ]] هم به *ein* چیزی اضافه نمی‌شود. پس [[adjektiv]] مثل *das* با *-es* تمام می‌شود: *ein neues Sofa*، *kein gutes Zeichen*.
+      - |
+        در بقیهٔ جاها خود *ein* عوض می‌شود (*eine*، *einen*، *einem*). آن‌وقت [[adjektiv]] مثل بعد از *der*، *die* و *das* با *-e* یا *-en* تمام می‌شود: *eine neue Lampe*، *einen neuen Tisch*، *mit einem neuen Auto*.
+      - |
+        *ein* شکل [[plural]] ندارد. در [[plural]]، بعد از *keine* و *meine*، [[adjektiv]] با *-en* تمام می‌شود: *meine neuen Stühle*.
   de:
     rule: >
       Nach *ein*, *kein* und den Possessivartikeln (*mein*, *dein*, *sein*,
@@ -46,6 +48,65 @@ explanations:
       *eine neue Lampe*, *einen neuen Tisch* und *mit einem neuen Auto*. Im
       Plural gibt es kein *ein*. Nach *keine* und *meine* hat das Adjektiv
       *-en*: *meine neuen Stühle*.
+
+# der neue Tisch above ein neuer Tisch, das neue Sofa above ein neues Sofa:
+# nothing is added to ein (dashed box), so the adjective takes the end of the
+# shaded article. German only, so no labels.
+diagrams:
+  - caption:
+      en: >
+        *der neue Tisch* and *ein neuer Tisch*, *das neue Sofa* and *ein neues
+        Sofa*. Nothing is added to *ein* (the dashed box), so the adjective
+        takes the end of *der* or *das*: *-er*, *-es*.
+      fa: >
+        *der neue Tisch* و *ein neuer Tisch*، *das neue Sofa* و *ein neues
+        Sofa*. به *ein* چیزی اضافه نمی‌شود (خانهٔ خط‌چین)، پس *Adjektiv* (صفت)
+        آخر *der* یا *das* را می‌گیرد: *-er* و *-es*.
+      de: >
+        *der neue Tisch* und *ein neuer Tisch*, *das neue Sofa* und *ein neues
+        Sofa*. Nach *ein* fehlt die Endung (das Kästchen mit Strichen). Darum
+        bekommt das Adjektiv die Endung von *der* oder *das*: *-er*, *-es*.
+    svg: |
+      <svg viewBox="0 0 320 260">
+        <!-- der neue Tisch -->
+        <rect class="shade" x="2" y="8" width="56" height="36"/>
+        <rect class="surface" x="62" y="8" width="72" height="36"/>
+        <rect class="surface" x="138" y="8" width="90" height="36"/>
+        <text class="label" x="30" y="32" text-anchor="middle">der</text>
+        <text class="label" x="98" y="32" text-anchor="middle">neue</text>
+        <text class="label" x="183" y="32" text-anchor="middle">Tisch</text>
+        <polyline class="line" points="30,44 30,62 121,62 121,73"/>
+        <polygon class="line" points="116,73 126,73 121,79"/>
+        <!-- ein neu|er Tisch -->
+        <rect class="surface" x="2" y="80" width="40" height="36"/>
+        <rect class="guide" x="44" y="80" width="14" height="36"/>
+        <rect class="surface" x="62" y="80" width="44" height="36"/>
+        <rect class="shade" x="108" y="80" width="26" height="36"/>
+        <rect class="surface" x="138" y="80" width="90" height="36"/>
+        <text class="label" x="22" y="104" text-anchor="middle">ein</text>
+        <text class="label" x="84" y="104" text-anchor="middle">neu</text>
+        <text class="label" x="121" y="104" text-anchor="middle">er</text>
+        <text class="label" x="183" y="104" text-anchor="middle">Tisch</text>
+        <!-- das neue Sofa -->
+        <rect class="shade" x="2" y="144" width="56" height="36"/>
+        <rect class="surface" x="62" y="144" width="72" height="36"/>
+        <rect class="surface" x="138" y="144" width="90" height="36"/>
+        <text class="label" x="30" y="168" text-anchor="middle">das</text>
+        <text class="label" x="98" y="168" text-anchor="middle">neue</text>
+        <text class="label" x="183" y="168" text-anchor="middle">Sofa</text>
+        <polyline class="line" points="30,180 30,198 121,198 121,209"/>
+        <polygon class="line" points="116,209 126,209 121,215"/>
+        <!-- ein neu|es Sofa -->
+        <rect class="surface" x="2" y="216" width="40" height="36"/>
+        <rect class="guide" x="44" y="216" width="14" height="36"/>
+        <rect class="surface" x="62" y="216" width="44" height="36"/>
+        <rect class="shade" x="108" y="216" width="26" height="36"/>
+        <rect class="surface" x="138" y="216" width="90" height="36"/>
+        <text class="label" x="22" y="240" text-anchor="middle">ein</text>
+        <text class="label" x="84" y="240" text-anchor="middle">neu</text>
+        <text class="label" x="121" y="240" text-anchor="middle">es</text>
+        <text class="label" x="183" y="240" text-anchor="middle">Sofa</text>
+      </svg>
 
 # The article-change table of content/README.md, with ein in every cell: the
 # indefinite article is the topic. The plural, which has no ein, uses meine.
@@ -94,32 +155,32 @@ mistakes:
   - wrong: Das ist ein neue Tisch.
     right: Das ist ein neuer Tisch.
     why:
-      en: "*Ein* does not show that *Tisch* is masculine, so the adjective does, with *-er*."
-      fa: "*ein* نشان نمی‌دهد که *Tisch* مذکر است، پس صفت این را با *-er* نشان می‌دهد."
+      en: "*Tisch* goes with *der*, and nothing is added to *ein*. So the [[adjektiv]] takes the end of *der*: *ein neuer Tisch*."
+      fa: "*Tisch* با *der* می‌آید و به *ein* چیزی اضافه نشده است. پس [[adjektiv]] آخر *der* را می‌گیرد: *ein neuer Tisch*."
       de: "*Ein* zeigt nicht, dass *Tisch* maskulin ist. Das macht das Adjektiv mit *-er*."
   - wrong: Wir haben ein neue Auto.
     right: Wir haben ein neues Auto.
     why:
-      en: "*Auto* is a *das* noun. After *ein* the adjective takes the *-s* of *das*: *ein neues Auto*."
-      fa: "*Auto* اسم خنثی (*das*) است. پس از *ein* صفت *-s* حرف تعریف *das* را می‌گیرد: *ein neues Auto*."
+      en: "*Auto* goes with *das*, and nothing is added to *ein*. So the [[adjektiv]] takes the end of *das*: *ein neues Auto*."
+      fa: "*Auto* با *das* می‌آید و به *ein* چیزی اضافه نشده است. پس [[adjektiv]] آخر *das* را می‌گیرد: *ein neues Auto*."
       de: "*Auto* hat den Artikel *das*. Nach *ein* bekommt das Adjektiv *-es*: *ein neues Auto*."
   - wrong: Ich suche einen neuer Job.
     right: Ich suche einen neuen Job.
     why:
-      en: "*Einen* already shows the masculine *Akkusativ*, so the adjective takes *-en*."
-      fa: "*einen* خودش حالت *Akkusativ* مذکر را نشان می‌دهد، پس صفت پایانهٔ *-en* می‌گیرد."
+      en: "*Einen* already shows the [[akkusativ]], so the [[adjektiv]] ends in *-en*: *einen neuen Job*."
+      fa: "*einen* خودش [[akkusativ]] را نشان می‌دهد، پس [[adjektiv]] با *-en* تمام می‌شود: *einen neuen Job*."
       de: "*Einen* zeigt schon den Akkusativ maskulin. Das Adjektiv hat *-en*."
   - wrong: Mein Bruder wohnt in einem kleines Dorf.
     right: Mein Bruder wohnt in einem kleinen Dorf.
     why:
-      en: "In the *Dativ* the adjective always takes *-en*, also after *einem*."
-      fa: "در حالت *Dativ* صفت همیشه پایانهٔ *-en* می‌گیرد، پس از *einem* نیز."
+      en: "In the [[dativ]] the [[adjektiv]] always ends in *-en*, also after *einem*: *in einem kleinen Dorf*."
+      fa: "در [[dativ]]، [[adjektiv]] همیشه با *-en* تمام می‌شود، بعد از *einem* هم: *in einem kleinen Dorf*."
       de: "Im Dativ hat das Adjektiv immer *-en*, auch nach *einem*."
   - wrong: Meine alte Freunde besuchen mich.
     right: Meine alten Freunde besuchen mich.
     why:
-      en: "In the plural, after *meine* or *keine*, the adjective takes *-en*."
-      fa: "در جمع، پس از *meine* یا *keine*، صفت پایانهٔ *-en* می‌گیرد."
+      en: "In the [[plural]], after *meine* or *keine*, the [[adjektiv]] ends in *-en*: *meine alten Freunde*."
+      fa: "در [[plural]]، بعد از *meine* یا *keine*، [[adjektiv]] با *-en* تمام می‌شود: *meine alten Freunde*."
       de: "Im Plural hat das Adjektiv nach *meine* oder *keine* die Endung *-en*."
 
 questions:
@@ -129,8 +190,8 @@ questions:
     options: [großes, große, großer]
     answer: großes
     explanation:
-      en: "*Problem* is a *das* noun, and *ein* has no ending, so the adjective takes *-es*."
-      fa: "*Problem* اسم خنثی (*das*) است و *ein* پایانه‌ای ندارد، پس صفت *-es* می‌گیرد."
+      en: "*Problem* goes with *das*, and nothing is added to *ein*, so the [[adjektiv]] takes the end of *das*: *ein großes Problem*."
+      fa: "*Problem* با *das* می‌آید و به *ein* چیزی اضافه نشده، پس [[adjektiv]] آخر *das* را می‌گیرد: *ein großes Problem*."
       de: "*Problem* hat den Artikel *das*. *Ein* hat keine Endung, also *-es*."
   - id: gap-2
     type: gap-fill
@@ -138,8 +199,8 @@ questions:
     options: [kleinen, kleiner, kleines]
     answer: kleinen
     explanation:
-      en: "*Einen* shows the masculine *Akkusativ*, so the adjective takes *-en*."
-      fa: "*einen* حالت *Akkusativ* مذکر را نشان می‌دهد، پس صفت *-en* می‌گیرد."
+      en: "*Einen* shows the [[akkusativ]], so the [[adjektiv]] ends in *-en*: *einen kleinen Hund*."
+      fa: "*einen* نشان می‌دهد که اسم در [[akkusativ]] است، پس [[adjektiv]] با *-en* تمام می‌شود: *einen kleinen Hund*."
       de: "*Einen* zeigt den Akkusativ maskulin. Das Adjektiv hat *-en*."
   - id: gap-3
     type: gap-fill
@@ -147,8 +208,8 @@ questions:
     options: [kleiner, kleine, kleinen]
     answer: kleiner
     explanation:
-      en: "*Mein Bruder* is the subject (*Nominativ*). *Mein* has no ending, so the adjective takes *-er*."
-      fa: "*mein Bruder* فاعل است (حالت *Nominativ*). *mein* پایانه‌ای ندارد، پس صفت *-er* می‌گیرد."
+      en: "*Bruder* goes with *der* and is the [[subjekt]], so it is in the [[nominativ]]. Nothing is added to *mein*, so the [[adjektiv]] takes the end of *der*: *mein kleiner Bruder*."
+      fa: "*Bruder* با *der* می‌آید و [[subjekt]] جمله است، پس در [[nominativ]] است. به *mein* چیزی اضافه نشده، پس [[adjektiv]] آخر *der* را می‌گیرد: *mein kleiner Bruder*."
       de: "*Mein Bruder* ist das Subjekt (Nominativ). *Mein* hat keine Endung, also *-er*."
   - id: gap-4
     type: gap-fill
@@ -156,8 +217,8 @@ questions:
     options: [rote, roten, roter]
     answer: rote
     explanation:
-      en: "*Eine Jacke* is feminine *Akkusativ*, and there the adjective takes *-e*."
-      fa: "*eine Jacke* در حالت *Akkusativ* مؤنث است و در اینجا صفت *-e* می‌گیرد."
+      en: "*Jacke* goes with *die*, and *eine* has its own *-e*, so the [[adjektiv]] ends in *-e*: *eine rote Jacke*."
+      fa: "*Jacke* با *die* می‌آید و *eine* خودش *-e* دارد، پس [[adjektiv]] با *-e* تمام می‌شود: *eine rote Jacke*."
       de: "*Eine Jacke* ist Akkusativ feminin. Das Adjektiv hat *-e*."
   - id: gap-5
     type: gap-fill
@@ -165,8 +226,8 @@ questions:
     options: [kleinen, kleine, kleiner]
     answer: kleinen
     explanation:
-      en: "*In einer Stadt* says where (*Wo?*), so it is the *Dativ*: *-en*."
-      fa: "*in einer Stadt* جا را نشان می‌دهد (*Wo?*)، پس حالت *Dativ* است: *-en*."
+      en: "*In einer Stadt* says where (*Wo?*), so it is the [[dativ]]. In the [[dativ]] the [[adjektiv]] ends in *-en*: *in einer kleinen Stadt*."
+      fa: "*in einer Stadt* جا را نشان می‌دهد (*Wo?*)، پس در [[dativ]] است. در [[dativ]]، [[adjektiv]] با *-en* تمام می‌شود: *in einer kleinen Stadt*."
       de: "*In einer Stadt* sagt, wo (*Wo?*). Das ist Dativ, also *-en*."
   - id: choice-1
     type: multiple-choice
@@ -174,8 +235,8 @@ questions:
     options: [gutes, gute, guten]
     answer: gutes
     explanation:
-      en: "*Wetter* is a *das* noun, and *kein* has no ending, so the adjective takes *-es*."
-      fa: "*Wetter* اسم خنثی (*das*) است و *kein* پایانه‌ای ندارد، پس صفت *-es* می‌گیرد."
+      en: "*Wetter* goes with *das*, and nothing is added to *kein*, so the [[adjektiv]] takes the end of *das*: *kein gutes Wetter*."
+      fa: "*Wetter* با *das* می‌آید و به *kein* چیزی اضافه نشده، پس [[adjektiv]] آخر *das* را می‌گیرد: *kein gutes Wetter*."
       de: "*Wetter* hat den Artikel *das*. *Kein* hat keine Endung, also *-es*."
   - id: choice-2
     type: multiple-choice
@@ -183,8 +244,8 @@ questions:
     options: [alten, alte, alter]
     answer: alten
     explanation:
-      en: "*Meinen Freunden* is *Dativ* plural, so the adjective takes *-en*."
-      fa: "*meinen Freunden* در حالت *Dativ* جمع است، پس صفت *-en* می‌گیرد."
+      en: "*Meinen Freunden* is in the [[dativ]] and [[plural]], so the [[adjektiv]] ends in *-en*: *meinen alten Freunden*."
+      fa: "*meinen Freunden* در [[dativ]] و [[plural]] است، پس [[adjektiv]] با *-en* تمام می‌شود: *meinen alten Freunden*."
       de: "*Meinen Freunden* ist Dativ Plural, also *-en*."
   - id: choice-3
     type: multiple-choice
@@ -192,88 +253,88 @@ questions:
     options: [seinem neuen Fahrrad, seinem neues Fahrrad, seinen neuen Fahrrad]
     answer: seinem neuen Fahrrad
     explanation:
-      en: "*Mit* takes the *Dativ*: *seinem*, and the adjective takes *-en*."
-      fa: "*mit* با حالت *Dativ* می‌آید: *seinem*، و صفت *-en* می‌گیرد."
+      en: "*Mit* takes the [[dativ]], so *sein* becomes *seinem*, and the [[adjektiv]] ends in *-en*: *mit seinem neuen Fahrrad*."
+      fa: "*mit* با [[dativ]] می‌آید، پس *sein* می‌شود *seinem* و [[adjektiv]] با *-en* تمام می‌شود: *mit seinem neuen Fahrrad*."
       de: "Nach *mit* steht der Dativ: *seinem*, und das Adjektiv hat *-en*."
   - id: true-1
     type: true-false
     prompt: Ich habe ein neues Handy.
     answer: true
     explanation:
-      en: "*Handy* is a *das* noun: after *ein* the adjective takes *-es*. The sentence is correct."
-      fa: "*Handy* اسم خنثی (*das*) است: پس از *ein* صفت *-es* می‌گیرد. جمله درست است."
+      en: "*Handy* goes with *das*, and nothing is added to *ein*, so the [[adjektiv]] ends in *-es*: *ein neues Handy*. The sentence is correct."
+      fa: "*Handy* با *das* می‌آید و به *ein* چیزی اضافه نشده، پس [[adjektiv]] با *-es* تمام می‌شود: *ein neues Handy*. جمله درست است."
       de: "*Handy* hat den Artikel *das*. Nach *ein* hat das Adjektiv *-es*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Das ist ein schöne Tag.
     answer: false
     explanation:
-      en: "*Tag* is masculine, and *ein* has no ending, so the adjective takes *-er*: *ein schöner Tag*."
-      fa: "*Tag* مذکر است و *ein* پایانه‌ای ندارد، پس صفت *-er* می‌گیرد: *ein schöner Tag*."
+      en: "*Tag* goes with *der*, and nothing is added to *ein*, so the [[adjektiv]] takes the end of *der*: *ein schöner Tag*."
+      fa: "*Tag* با *der* می‌آید و به *ein* چیزی اضافه نشده، پس [[adjektiv]] آخر *der* را می‌گیرد: *ein schöner Tag*."
       de: "*Tag* ist maskulin. *Ein* hat keine Endung, also *-er*: *ein schöner Tag*."
   - id: true-3
     type: true-false
     prompt: Wir haben keine frischen Brötchen mehr.
     answer: true
     explanation:
-      en: "In the plural, after *keine* the adjective takes *-en*. The sentence is correct."
-      fa: "در جمع، پس از *keine* صفت *-en* می‌گیرد. جمله درست است."
+      en: "In the [[plural]], after *keine*, the [[adjektiv]] ends in *-en*: *keine frischen Brötchen*. The sentence is correct."
+      fa: "در [[plural]]، بعد از *keine*، [[adjektiv]] با *-en* تمام می‌شود: *keine frischen Brötchen*. جمله درست است."
       de: "Im Plural hat das Adjektiv nach *keine* die Endung *-en*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Hast du einen ___ (gut) Tipp für mich?
     answers: [guten]
     explanation:
-      en: "*Einen Tipp* is masculine *Akkusativ*, so *-en*: *einen guten Tipp*."
-      fa: "*einen Tipp* در حالت *Akkusativ* مذکر است، پس *-en*: *einen guten Tipp*."
+      en: "*Einen* shows the [[akkusativ]], so the [[adjektiv]] ends in *-en*: *einen guten Tipp*."
+      fa: "*einen* نشان می‌دهد که اسم در [[akkusativ]] است، پس [[adjektiv]] با *-en* تمام می‌شود: *einen guten Tipp*."
       de: "*Einen Tipp* ist Akkusativ maskulin, also *-en*: *einen guten Tipp*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Das ist ein ___ (neu) Auto.
     answers: [neues]
     explanation:
-      en: "*Auto* is a *das* noun, and *ein* has no ending: *ein neues Auto*."
-      fa: "*Auto* اسم خنثی (*das*) است و *ein* پایانه‌ای ندارد: *ein neues Auto*."
+      en: "*Auto* goes with *das*, and nothing is added to *ein*, so the [[adjektiv]] takes the end of *das*: *ein neues Auto*."
+      fa: "*Auto* با *das* می‌آید و به *ein* چیزی اضافه نشده، پس [[adjektiv]] آخر *das* را می‌گیرد: *ein neues Auto*."
       de: "*Auto* hat den Artikel *das*, *ein* hat keine Endung: *ein neues Auto*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Unser ___ (alt) Lehrer ist sehr nett.
     answers: [alter]
     explanation:
-      en: "*Unser Lehrer* is the subject (*Nominativ*), and *unser* has no ending: *unser alter Lehrer*."
-      fa: "*unser Lehrer* فاعل است (حالت *Nominativ*) و *unser* پایانه‌ای ندارد: *unser alter Lehrer*."
+      en: "*Lehrer* goes with *der* and is the [[subjekt]]. Nothing is added to *unser*, so the [[adjektiv]] takes the end of *der*: *unser alter Lehrer*."
+      fa: "*Lehrer* با *der* می‌آید و [[subjekt]] جمله است. به *unser* چیزی اضافه نشده، پس [[adjektiv]] آخر *der* را می‌گیرد: *unser alter Lehrer*."
       de: "*Unser Lehrer* ist das Subjekt (Nominativ). *Unser* hat keine Endung: *unser alter Lehrer*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Ich spiele mit meiner ___ (klein) Tochter.
     answers: [kleinen]
     explanation:
-      en: "*Mit* takes the *Dativ*, so *-en*: *mit meiner kleinen Tochter*."
-      fa: "*mit* با حالت *Dativ* می‌آید، پس *-en*: *mit meiner kleinen Tochter*."
+      en: "*Mit* takes the [[dativ]], so the [[adjektiv]] ends in *-en*: *mit meiner kleinen Tochter*."
+      fa: "*mit* با [[dativ]] می‌آید، پس [[adjektiv]] با *-en* تمام می‌شود: *mit meiner kleinen Tochter*."
       de: "Nach *mit* steht der Dativ, also *-en*: *mit meiner kleinen Tochter*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Sie haben keine ___ (groß) Wohnung.
     answers: [große]
     explanation:
-      en: "*Keine Wohnung* is feminine *Akkusativ* singular, so *-e*: *keine große Wohnung*."
-      fa: "*keine Wohnung* در حالت *Akkusativ* مؤنث مفرد است، پس *-e*: *keine große Wohnung*."
+      en: "*Wohnung* goes with *die*, and *keine* does not change in the [[akkusativ]], so the [[adjektiv]] ends in *-e*: *keine große Wohnung*."
+      fa: "*Wohnung* با *die* می‌آید و *keine* در [[akkusativ]] عوض نمی‌شود، پس [[adjektiv]] با *-e* تمام می‌شود: *keine große Wohnung*."
       de: "*Keine Wohnung* ist Akkusativ feminin Singular, also *-e*: *keine große Wohnung*."
   - id: error-1
     type: find-error
     prompt: Er hat ein kleines Haus mit einem großer Garten.
     answer: großer
     explanation:
-      en: "After *mit* comes the *Dativ*, and there the adjective takes *-en*: *mit einem großen Garten*."
-      fa: "پس از *mit* حالت *Dativ* می‌آید و صفت *-en* می‌گیرد: *mit einem großen Garten*."
+      en: "*Mit* takes the [[dativ]], and in the [[dativ]] the [[adjektiv]] ends in *-en*: *mit einem großen Garten*."
+      fa: "*mit* با [[dativ]] می‌آید و در [[dativ]]، [[adjektiv]] با *-en* تمام می‌شود: *mit einem großen Garten*."
       de: "Nach *mit* steht der Dativ, das Adjektiv hat *-en*: *mit einem großen Garten*."
   - id: error-2
     type: find-error
     prompt: Meine neue Kollegen sind nett.
     answer: neue
     explanation:
-      en: "*Kollegen* is plural, and after *meine* the plural adjective takes *-en*: *meine neuen Kollegen*."
-      fa: "*Kollegen* جمع است و پس از *meine* صفت جمع *-en* می‌گیرد: *meine neuen Kollegen*."
+      en: "*Kollegen* is [[plural]], and in the [[plural]] the [[adjektiv]] after *meine* ends in *-en*: *meine neuen Kollegen*."
+      fa: "*Kollegen* [[plural]] است و در [[plural]]، [[adjektiv]] بعد از *meine* با *-en* تمام می‌شود: *meine neuen Kollegen*."
       de: "*Kollegen* ist Plural. Nach *meine* hat das Adjektiv *-en*: *meine neuen Kollegen*."
   - id: match-1
     type: matching
@@ -283,8 +344,8 @@ questions:
       - [eine ___ Lampe (Nominativ), neue]
       - [einem ___ Sofa (Dativ), neuen]
     explanation:
-      en: "Where *ein* has no ending the adjective shows the gender (*-er*, *-es*); otherwise *-e* or *-en*."
-      fa: "جایی که *ein* پایانه ندارد، صفت جنس را نشان می‌دهد (*-er*، *-es*)؛ در جاهای دیگر *-e* یا *-en*."
+      en: "Where nothing is added to *ein*, the [[adjektiv]] takes the end of *der* or *das* (*-er*, *-es*). Everywhere else it ends in *-e* or *-en*."
+      fa: "جایی که به *ein* چیزی اضافه نشده، [[adjektiv]] آخر *der* یا *das* را می‌گیرد (*-er*، *-es*). در بقیهٔ جاها با *-e* یا *-en* تمام می‌شود."
       de: "Wo *ein* keine Endung hat, zeigt das Adjektiv das Genus (*-er*, *-es*). Sonst *-e* oder *-en*."
 
 review:

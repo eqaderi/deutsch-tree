@@ -16,32 +16,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      German has pairs of verbs for a place and for a movement to it.
-      *Stehen*, *liegen* and *sitzen* say where something is (*Wo?*), so the
-      *Dativ* follows, and they have no object: *Die Vase steht auf dem
-      Tisch.* *Stellen*, *legen* and *setzen* say that someone puts something
-      there (*Wohin?*), so the *Akkusativ* follows, and they have an object:
-      *Ich stelle die Vase auf den Tisch.* *Stehen* and *stellen* are for
-      things upright, on their base or their feet (a bottle, a lamp, books on
-      a shelf); *liegen* and *legen* for things flat (a key, a newspaper, a
-      person in bed); *sitzen* and *setzen* for sitting. *Hängen* is both:
-      *Das Bild hängt an der Wand. Ich hänge das Bild an die Wand.* To sit
-      down yourself is *sich setzen*, a later topic.
+    rule: |
+      English has pairs such as "sit" and "set", or "lie" and "lay": one verb says where something is, the other that someone puts it there. German has three such pairs: *sitzen* and *setzen*, *stehen* and *stellen*, *liegen* and *legen*.
+    points:
+      - |
+        *Stehen*, *liegen* and *sitzen* say where something is (*Wo?*). They have no [[objekt|object]], and the place is in the [[dativ]]: *Die Vase steht auf dem Tisch.*
+      - |
+        *Stellen*, *legen* and *setzen* say that someone puts something somewhere (*Wohin?*). They have an [[objekt|object]], and the place is in the [[akkusativ]]: *Ich stelle die Vase auf den Tisch.*
+      - |
+        Which pair you need depends on how the thing is placed. *Stehen* and *stellen* are for things upright, such as a bottle, a lamp or books on a shelf. *Liegen* and *legen* are for things lying flat, such as a key, a newspaper or a person in bed, and *sitzen* and *setzen* are for sitting.
+      - |
+        *Hängen* is both: *Das Bild hängt an der Wand.* *Ich hänge das Bild an die Wand.* Without an [[objekt|object]] it says where something is; with one, that someone hangs it there.
   fa:
-    rule: >
-      آلمانی برای جای چیزی و برای حرکت به آن‌جا جفت‌فعل دارد. *stehen*،
-      *liegen* و *sitzen* می‌گویند چیزی کجاست (*Wo?*)، پس پس از آن‌ها حالت
-      *Dativ* (حالت مفعول باواسطه) می‌آید؛ این فعل‌ها مفعول ندارند: *Die Vase
-      steht auf dem Tisch.* *stellen*، *legen* و *setzen* می‌گویند کسی چیزی
-      را جایی می‌گذارد (*Wohin?*)، پس حالت *Akkusativ* (حالت مفعولی) می‌آید؛
-      این فعل‌ها مفعول دارند: *Ich stelle die Vase auf den Tisch.* *stehen* و
-      *stellen* برای چیزهای ایستاده‌اند، روی پایه یا پایه‌هایشان (بطری، چراغ،
-      کتاب در قفسه)؛ *liegen* و *legen* برای چیزهای خوابیده (کلید، روزنامه،
-      کسی که در تخت است)؛ *sitzen* و *setzen* برای حالت نشسته. *hängen* هر دو
-      معنا را دارد: *Das Bild hängt an der Wand.* و *Ich hänge das Bild an die
-      Wand.* برای نشستن خودِ شخص *sich setzen* به کار می‌رود که موضوع درسی
-      دیگر است.
+    rule: |
+      در فارسی می‌گوییم «بچه روی صندلی نشسته است» ولی «بچه را روی صندلی می‌نشانم». در زبان آلمانی هم برای جای چیزی و برای گذاشتن آن در آن‌جا دو فعل جدا هست: *sitzen* و *setzen*. همین‌طور *stehen* و *stellen*، و *liegen* و *legen*.
+    points:
+      - |
+        *stehen*، *liegen* و *sitzen* می‌گویند چیزی کجاست (*Wo?*). این فعل‌ها [[objekt]] ندارند و جا در [[dativ]] می‌آید: *Die Vase steht auf dem Tisch.* (گلدان روی میز است).
+      - |
+        *stellen*، *legen* و *setzen* می‌گویند کسی چیزی را جایی می‌گذارد (*Wohin?*). این فعل‌ها یک [[objekt]] دارند و جا در [[akkusativ]] می‌آید: *Ich stelle die Vase auf den Tisch.* (گلدان را روی میز می‌گذارم).
+      - |
+        کدام جفت را به کار ببرید، بستگی دارد به این‌که آن چیز چطور قرار می‌گیرد. *stehen* و *stellen* برای چیزی است که ایستاده است، مثل بطری، چراغ یا کتاب در قفسه. *liegen* و *legen* برای چیزی است که خوابیده یا صاف روی چیزی است، مثل کلید، روزنامه یا آدمی در تخت، و *sitzen* و *setzen* برای نشستن.
+      - |
+        *hängen* (آویزان بودن، آویزان کردن) برای هر دو است: *Das Bild hängt an der Wand.* و *Ich hänge das Bild an die Wand.* بدون [[objekt]] می‌گوید چیزی کجاست و با [[objekt]] می‌گوید کسی آن را آویزان می‌کند.
   de:
     rule: >
       Für einen Ort und für eine Bewegung dorthin gibt es Verbpaare. *Stehen*,
@@ -57,6 +54,25 @@ explanations:
       Ich hänge das Bild an die Wand.* Selbst Platz nehmen heißt *sich
       setzen*. Das kommt später.
 
+# Where something is (no object) and someone putting it there (with an object).
+patterns:
+  - slots:
+      - de: Die Vase
+        role: subject
+      - de: steht
+        role: verb
+      - de: auf dem Tisch
+        role: other
+  - slots:
+      - de: Ich
+        role: subject
+      - de: stelle
+        role: verb
+      - de: die Vase
+        role: object
+      - de: auf den Tisch
+        role: other
+
 # Three rows: a bottle upright, a bottle flat, a picture on a wall. On the
 # left it is there (Wo?), on the right someone puts it there (Wohin?) and the
 # dashed shape is where it ends.
@@ -67,10 +83,10 @@ diagrams:
         On the right someone puts it there: *stellt*, *legt*, *hängt* +
         *Akkusativ*. An upright bottle *steht*, a bottle on its side *liegt*.
       fa: >
-        در سمت چپ چیزی جایی قرار دارد: *steht*، *liegt*، *hängt* + حالت
-        *Dativ*. در سمت راست کسی آن را آن‌جا می‌گذارد: *stellt*، *legt*،
-        *hängt* + حالت *Akkusativ*. بطری ایستاده *steht* و بطری خوابیده
-        *liegt*.
+        سمت چپ، چیزی جایی است: *steht*، *liegt*، *hängt* و *Dativ* (حالت
+        مفعول باواسطه). سمت راست، کسی آن را آن‌جا می‌گذارد: *stellt*، *legt*،
+        *hängt* و *Akkusativ* (حالت مفعولی). بطری ایستاده *steht* و بطری
+        خوابیده *liegt*.
       de: >
         Links ist eine Sache an einem Ort: *steht*, *liegt*, *hängt* + Dativ.
         Rechts bringt jemand sie dorthin: *stellt*, *legt*, *hängt* +
@@ -183,32 +199,32 @@ mistakes:
   - wrong: Ich stehe die Vase auf den Tisch.
     right: Ich stelle die Vase auf den Tisch.
     why:
-      en: "*Stehen* has no object. To put something upright somewhere is *stellen*."
-      fa: "*stehen* مفعول نمی‌گیرد. برای گذاشتن چیزی به‌صورت ایستاده *stellen* به کار می‌رود."
+      en: "*Stehen* has no [[objekt|object]]. To put something upright somewhere, use *stellen*: *Ich stelle die Vase auf den Tisch.*"
+      fa: "*stehen* [[objekt]] نمی‌گیرد. برای گذاشتن چیزی به شکل ایستاده *stellen* لازم است: *Ich stelle die Vase auf den Tisch.*"
       de: "*Stehen* hat kein Objekt. Wenn man etwas gerade hinstellt, sagt man *stellen*."
   - wrong: Das Buch legt auf dem Tisch.
     right: Das Buch liegt auf dem Tisch.
     why:
-      en: "The book is somewhere (*Wo?*) and nobody moves it: *liegen*. *Legen* needs someone who puts something down."
-      fa: "کتاب جایی است (*Wo?*) و کسی آن را جابه‌جا نمی‌کند: *liegen*. *legen* کسی را لازم دارد که چیزی را بگذارد."
+      en: "The book is somewhere (*Wo?*) and nobody moves it: *liegen*. With *legen*, someone puts something down."
+      fa: "کتاب جایی است (*Wo?*) و کسی آن را جابه‌جا نمی‌کند: *liegen*. با *legen* کسی چیزی را جایی می‌گذارد."
       de: "Das Buch ist an einem Ort (*Wo?*), niemand bewegt es: *liegen*. Bei *legen* bringt jemand etwas an einen Ort."
   - wrong: Das Kind setzt auf dem Stuhl.
     right: Das Kind sitzt auf dem Stuhl.
     why:
-      en: "The child is in a place (*Wo?*): *sitzen*. *Setzen* has an object: *Ich setze das Kind auf den Stuhl.*"
-      fa: "بچه جایی است (*Wo?*): *sitzen*. *setzen* مفعول می‌گیرد: *Ich setze das Kind auf den Stuhl.*"
+      en: "The child is sitting somewhere (*Wo?*): *sitzen*. *Setzen* needs an [[objekt|object]]: *Ich setze das Kind auf den Stuhl.*"
+      fa: "بچه جایی نشسته است (*Wo?*): *sitzen*. *setzen* یک [[objekt]] لازم دارد: *Ich setze das Kind auf den Stuhl.*"
       de: "Das Kind ist an einem Ort (*Wo?*): *sitzen*. *Setzen* hat ein Objekt: *Ich setze das Kind auf den Stuhl.*"
   - wrong: Stell die Tassen auf dem Tisch.
     right: Stell die Tassen auf den Tisch.
     why:
-      en: "*Stellen* is a movement (*Wohin?*), so the *Akkusativ* follows: *auf den Tisch*."
-      fa: "*stellen* حرکت است (*Wohin?*)، پس حالت *Akkusativ* می‌آید: *auf den Tisch*."
+      en: "*Stellen* puts something in a new place (*Wohin?*), so the [[akkusativ]] follows: *auf den Tisch*."
+      fa: "با *stellen* چیزی را جایی می‌گذارید (*Wohin?*)، پس [[akkusativ]] می‌آید: *auf den Tisch*."
       de: "*Stellen* ist eine Bewegung (*Wohin?*). Darum Akkusativ: *auf den Tisch*."
   - wrong: Die Jacke hängt an die Tür.
     right: Die Jacke hängt an der Tür.
     why:
-      en: "Here *hängen* has no object and says where the jacket is (*Wo?*), so the *Dativ*: *an der Tür*."
-      fa: "این‌جا *hängen* مفعول ندارد و می‌گوید کت کجاست (*Wo?*)، پس حالت *Dativ* می‌آید: *an der Tür*."
+      en: "Here *hängen* has no [[objekt|object]] and says where the jacket is (*Wo?*), so the [[dativ]] follows: *an der Tür*."
+      fa: "این‌جا *hängen* [[objekt]] ندارد و می‌گوید کت کجاست (*Wo?*)، پس [[dativ]] می‌آید: *an der Tür*."
       de: "Hier hat *hängen* kein Objekt und sagt, wo die Jacke ist (*Wo?*). Darum Dativ: *an der Tür*."
 
 questions:
@@ -218,8 +234,8 @@ questions:
     options: [steht, stellt, legt]
     answer: steht
     explanation:
-      en: "The vase is somewhere (*Wo?*, *dem Tisch*) and has no object: *stehen*."
-      fa: "گلدان جایی است (*Wo?*، *dem Tisch*) و مفعولی در کار نیست: *stehen*."
+      en: "The vase is somewhere (*Wo?*, *dem Tisch*) and there is no [[objekt|object]]: *stehen*."
+      fa: "گلدان جایی است (*Wo?*، *dem Tisch*) و [[objekt]] در کار نیست: *stehen*."
       de: "Die Vase ist an einem Ort (*Wo?*, *dem Tisch*), ohne Objekt: *stehen*."
   - id: gap-2
     type: gap-fill
@@ -227,8 +243,8 @@ questions:
     options: [stelle, stehe, liege]
     answer: stelle
     explanation:
-      en: "I put the vase there (*Wohin?*, *den Tisch*), and *die Vase* is the object: *stellen*."
-      fa: "گلدان را آن‌جا می‌گذارم (*Wohin?*، *den Tisch*) و *die Vase* مفعول است: *stellen*."
+      en: "I put the vase there (*Wohin?*, *den Tisch*), and *die Vase* is the [[objekt|object]]: *stellen*."
+      fa: "گلدان را آن‌جا می‌گذارم (*Wohin?*، *den Tisch*) و *die Vase* [[objekt]] است: *stellen*."
       de: "Ich bringe die Vase dorthin (*Wohin?*, *den Tisch*). *Die Vase* ist das Objekt: *stellen*."
   - id: gap-3
     type: gap-fill
@@ -236,8 +252,8 @@ questions:
     options: [liegt, legt, sitzt]
     answer: liegt
     explanation:
-      en: "A key is flat, and it is somewhere (*Wo?*): *liegen*."
-      fa: "کلید چیزی خوابیده است و جایی قرار دارد (*Wo?*): *liegen*."
+      en: "A key lies flat, not upright, and the sentence says where it is (*Wo?*): *liegen*."
+      fa: "کلید صاف روی چیزی قرار می‌گیرد، نه ایستاده، و جمله می‌گوید کجاست (*Wo?*): *liegen*."
       de: "Ein Schlüssel ist flach und an einem Ort (*Wo?*): *liegen*."
   - id: gap-4
     type: gap-fill
@@ -245,8 +261,8 @@ questions:
     options: [Leg, Lieg, Sitz]
     answer: Leg
     explanation:
-      en: "Someone puts the phone down (*Wohin?*, *den Boden*), with an object: *legen*, imperative *Leg!*"
-      fa: "کسی گوشی را جایی می‌گذارد (*Wohin?*، *den Boden*) و مفعول دارد: *legen*، امر آن *Leg!*"
+      en: "Someone puts the phone down (*Wohin?*, *den Boden*), and it is the [[objekt|object]]: *legen*. Its [[imperativ]] with *du* is *Leg!*"
+      fa: "کسی گوشی را جایی می‌گذارد (*Wohin?*، *den Boden*) و گوشی [[objekt]] است: *legen*. [[imperativ]] آن با *du* می‌شود *Leg!*"
       de: "Jemand bringt das Handy an einen Ort (*Wohin?*, *den Boden*), mit Objekt: *legen*, Imperativ *Leg!*"
   - id: gap-5
     type: gap-fill
@@ -254,8 +270,8 @@ questions:
     options: [sitzen, setzen, stellen]
     answer: sitzen
     explanation:
-      en: "The children are somewhere (*Wo?*, *im Auto*) and there is no object: *sitzen*."
-      fa: "بچه‌ها جایی هستند (*Wo?*، *im Auto*) و مفعولی در کار نیست: *sitzen*."
+      en: "The children are sitting somewhere (*Wo?*, *im Auto*) and there is no [[objekt|object]]: *sitzen*."
+      fa: "بچه‌ها جایی نشسته‌اند (*Wo?*، *im Auto*) و [[objekt]] در کار نیست: *sitzen*."
       de: "Die Kinder sind an einem Ort (*Wo?*, *im Auto*), ohne Objekt: *sitzen*."
   - id: choice-1
     type: multiple-choice
@@ -263,8 +279,8 @@ questions:
     options: [setzt, sitzt, liegt]
     answer: setzt
     explanation:
-      en: "The father puts the child there (*Wohin?*, *den Kindersitz*), and *das Kind* is the object: *setzen*."
-      fa: "پدر بچه را آن‌جا می‌نشاند (*Wohin?*، *den Kindersitz*) و *das Kind* مفعول است: *setzen*."
+      en: "The father puts the child there (*Wohin?*, *den Kindersitz*), and *das Kind* is the [[objekt|object]]: *setzen*."
+      fa: "پدر بچه را آن‌جا می‌نشاند (*Wohin?*، *den Kindersitz*) و *das Kind* [[objekt]] است: *setzen*."
       de: "Der Vater bringt das Kind dorthin (*Wohin?*, *den Kindersitz*). *Das Kind* ist das Objekt: *setzen*."
   - id: choice-2
     type: multiple-choice
@@ -272,7 +288,7 @@ questions:
     options: [liegt, steht, legt]
     answer: liegt
     explanation:
-      en: "The bottle has fallen over, so it is on its side (*Wo?*): *liegen*."
+      en: "The bottle has fallen over, so it lies on its side (*Wo?*): *liegen*."
       fa: "بطری افتاده است، پس به پهلو قرار دارد (*Wo?*): *liegen*."
       de: "Die Flasche ist umgefallen. Sie ist jetzt auf der Seite (*Wo?*): *liegen*."
   - id: choice-3
@@ -281,8 +297,8 @@ questions:
     options: [stellst, stehst, liegst]
     answer: stellst
     explanation:
-      en: "*Wohin?* asks about a movement with an object (*die Bücher*): *stellen*."
-      fa: "*Wohin?* حرکتی با مفعول (*die Bücher*) را می‌پرسد: *stellen*."
+      en: "*Wohin?* asks where someone puts something, and *die Bücher* is the [[objekt|object]]: *stellen*."
+      fa: "*Wohin?* می‌پرسد کسی چیزی را کجا می‌گذارد و *die Bücher* [[objekt]] است: *stellen*."
       de: "*Wohin?* fragt nach einer Bewegung mit Objekt (*die Bücher*): *stellen*."
   - id: choice-4
     type: multiple-choice
@@ -290,96 +306,96 @@ questions:
     options: [der, die, den]
     answer: der
     explanation:
-      en: "*Hängen* without an object says where the picture is (*Wo?*): *die Wand* in the *Dativ* is *der Wand*."
-      fa: "*hängen* بدون مفعول می‌گوید تابلو کجاست (*Wo?*)؛ *die Wand* در حالت *Dativ* می‌شود *der Wand*."
+      en: "*Hängen* without an [[objekt|object]] says where the picture is (*Wo?*). *Die Wand* in the [[dativ]] is *der Wand*."
+      fa: "*hängen* بدون [[objekt]] می‌گوید تابلو کجاست (*Wo?*). *die Wand* در [[dativ]] می‌شود *der Wand*."
       de: "*Hängen* ohne Objekt sagt, wo das Bild ist (*Wo?*). *Die Wand* im Dativ: *der Wand*."
   - id: true-1
     type: true-false
     prompt: Ich lege die Zeitung auf den Tisch.
     answer: true
     explanation:
-      en: "A newspaper is flat, I put it there (*Wohin?*): *legen* with *auf den Tisch*. The sentence is correct."
-      fa: "روزنامه چیزی خوابیده است و آن را آن‌جا می‌گذارم (*Wohin?*): *legen* با *auf den Tisch*. جمله درست است."
+      en: "A newspaper lies flat, and I put it there (*Wohin?*): *legen* with *auf den Tisch*. The sentence is correct."
+      fa: "روزنامه صاف روی چیزی قرار می‌گیرد و آن را آن‌جا می‌گذارم (*Wohin?*): *legen* با *auf den Tisch*. جمله درست است."
       de: "Eine Zeitung ist flach, ich bringe sie dorthin (*Wohin?*): *legen* mit *auf den Tisch*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Das Kind setzt auf dem Stuhl.
     answer: false
     explanation:
-      en: "The child is somewhere and there is no object: *Das Kind sitzt auf dem Stuhl.*"
-      fa: "بچه جایی است و مفعولی در کار نیست: *Das Kind sitzt auf dem Stuhl.*"
+      en: "The child is sitting somewhere and there is no [[objekt|object]]: *Das Kind sitzt auf dem Stuhl.*"
+      fa: "بچه جایی نشسته است و [[objekt]] در کار نیست: *Das Kind sitzt auf dem Stuhl.*"
       de: "Das Kind ist an einem Ort, ohne Objekt: *Das Kind sitzt auf dem Stuhl.*"
   - id: true-3
     type: true-false
     prompt: Die Lampe steht neben dem Bett.
     answer: true
     explanation:
-      en: "A lamp stands on its base (*Wo?*, *Dativ*): *steht neben dem Bett*. The sentence is correct."
-      fa: "چراغ روی پایه‌اش ایستاده است (*Wo?*، حالت *Dativ*): *steht neben dem Bett*. جمله درست است."
+      en: "A lamp stands on its base, and the sentence says where it is (*Wo?*): *steht neben dem Bett*. The sentence is correct."
+      fa: "چراغ روی پایه‌اش ایستاده است و جمله می‌گوید کجاست (*Wo?*): *steht neben dem Bett*. جمله درست است."
       de: "Eine Lampe steht auf ihrem Fuß (*Wo?*, Dativ): *steht neben dem Bett*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Ich stelle die Tassen in dem Schrank.
     answer: false
     explanation:
-      en: "*Stellen* is a movement (*Wohin?*), so the *Akkusativ*: *in den Schrank*."
-      fa: "*stellen* حرکت است (*Wohin?*)، پس حالت *Akkusativ* می‌آید: *in den Schrank*."
+      en: "*Stellen* puts something in a new place (*Wohin?*), so the [[akkusativ]] follows: *in den Schrank*."
+      fa: "با *stellen* چیزی را جایی می‌گذارید (*Wohin?*)، پس [[akkusativ]] می‌آید: *in den Schrank*."
       de: "*Stellen* ist eine Bewegung (*Wohin?*). Darum Akkusativ: *in den Schrank*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Das Buch ___ (liegen / legen) auf dem Tisch.
     answers: [liegt]
     explanation:
-      en: "The book is somewhere (*Wo?*, *dem Tisch*) and has no object: *liegt*."
-      fa: "کتاب جایی است (*Wo?*، *dem Tisch*) و مفعولی در کار نیست: *liegt*."
+      en: "The book is somewhere (*Wo?*, *dem Tisch*) and there is no [[objekt|object]]: *liegt*."
+      fa: "کتاب جایی است (*Wo?*، *dem Tisch*) و [[objekt]] در کار نیست: *liegt*."
       de: "Das Buch ist an einem Ort (*Wo?*, *dem Tisch*), ohne Objekt: *liegt*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Du ___ (stehen / stellen) die Milch in den Kühlschrank.
     answers: [stellst]
     explanation:
-      en: "You put the milk there (*Wohin?*, *den Kühlschrank*), with an object: *stellen*, with *du* *stellst*."
-      fa: "شیر را آن‌جا می‌گذاری (*Wohin?*، *den Kühlschrank*) و مفعول هست: *stellen*، با *du* می‌شود *stellst*."
+      en: "Someone puts the milk there (*Wohin?*, *den Kühlschrank*), and it is the [[objekt|object]]: *stellen*. With *du* it is *stellst*."
+      fa: "کسی شیر را جایی می‌گذارد (*Wohin?*، *den Kühlschrank*) و شیر [[objekt]] است: *stellen*. با *du* می‌شود *stellst*."
       de: "Du bringst die Milch dorthin (*Wohin?*, *den Kühlschrank*), mit Objekt: *stellen*, mit *du*: *stellst*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Die Gäste ___ (sitzen / setzen) schon am Tisch.
     answers: [sitzen]
     explanation:
-      en: "The guests are somewhere (*Wo?*, *am Tisch*) and there is no object: *sitzen*."
-      fa: "مهمان‌ها جایی هستند (*Wo?*، *am Tisch*) و مفعولی در کار نیست: *sitzen*."
+      en: "The guests are sitting somewhere (*Wo?*, *am Tisch*) and there is no [[objekt|object]]: *sitzen*."
+      fa: "مهمان‌ها جایی نشسته‌اند (*Wo?*، *am Tisch*) و [[objekt]] در کار نیست: *sitzen*."
       de: "Die Gäste sind an einem Ort (*Wo?*, *am Tisch*), ohne Objekt: *sitzen*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Ich hänge das Foto an ___ (die) Wand.
     answers: [die]
     explanation:
-      en: "*Hängen* with an object is a movement (*Wohin?*): *die* stays *die* in the *Akkusativ*."
-      fa: "*hängen* با مفعول حرکت است (*Wohin?*): *die* در حالت *Akkusativ* همان *die* می‌ماند."
+      en: "*Hängen* with an [[objekt|object]] puts something in a new place (*Wohin?*). *Die* stays *die* in the [[akkusativ]]."
+      fa: "*hängen* با [[objekt]] یعنی چیزی را جایی آویزان کردن (*Wohin?*). *die* در [[akkusativ]] عوض نمی‌شود."
       de: "*Hängen* mit Objekt ist eine Bewegung (*Wohin?*): *die* bleibt im Akkusativ *die*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Das Foto hängt an ___ (die) Wand.
     answers: [der]
     explanation:
-      en: "*Hängen* without an object says where (*Wo?*): *die* becomes *der* in the *Dativ*."
-      fa: "*hängen* بدون مفعول جای چیزی را می‌گوید (*Wo?*): *die* در حالت *Dativ* به *der* تبدیل می‌شود."
+      en: "*Hängen* without an [[objekt|object]] says where something is (*Wo?*). In the [[dativ]], *die* becomes *der*."
+      fa: "*hängen* بدون [[objekt]] می‌گوید چیزی کجاست (*Wo?*). در [[dativ]]، *die* می‌شود *der*."
       de: "*Hängen* ohne Objekt sagt, wo etwas ist (*Wo?*): *die* wird im Dativ zu *der*."
   - id: error-1
     type: find-error
     prompt: Das Handy legt auf dem Sofa.
     answer: legt
     explanation:
-      en: "The phone is somewhere and there is no object: *Das Handy liegt auf dem Sofa.*"
-      fa: "گوشی جایی است و مفعولی در کار نیست: *Das Handy liegt auf dem Sofa.*"
+      en: "The phone is somewhere and there is no [[objekt|object]]: *Das Handy liegt auf dem Sofa.*"
+      fa: "گوشی جایی است و [[objekt]] در کار نیست: *Das Handy liegt auf dem Sofa.*"
       de: "Das Handy ist an einem Ort, ohne Objekt: *Das Handy liegt auf dem Sofa.*"
   - id: error-2
     type: find-error
     prompt: Er steht das Fahrrad vor das Haus.
     answer: steht
     explanation:
-      en: "*Stehen* has no object. He puts the bike there (*Wohin?*): *Er stellt das Fahrrad vor das Haus.*"
-      fa: "*stehen* مفعول نمی‌گیرد. او دوچرخه را آن‌جا می‌گذارد (*Wohin?*): *Er stellt das Fahrrad vor das Haus.*"
+      en: "*Stehen* has no [[objekt|object]]. He puts the bike there (*Wohin?*): *Er stellt das Fahrrad vor das Haus.*"
+      fa: "*stehen* [[objekt]] نمی‌گیرد. او دوچرخه را آن‌جا می‌گذارد (*Wohin?*): *Er stellt das Fahrrad vor das Haus.*"
       de: "*Stehen* hat kein Objekt. Er bringt das Fahrrad dorthin (*Wohin?*): *Er stellt das Fahrrad vor das Haus.*"
   - id: order-1
     type: word-order
@@ -387,8 +403,8 @@ questions:
       - [die Katze, liegt, auf dem Sofa]
       - [auf dem Sofa, liegt, die Katze]
     explanation:
-      en: "The verb comes second. The place can stand first or last."
-      fa: "فعل در جایگاه دوم می‌آید. قید مکان می‌تواند در آغاز یا پایان جمله باشد."
+      en: "The verb stands in [[position-2]]. The place can come first or last."
+      fa: "فعل در [[position-2]] می‌آید. جا می‌تواند اول یا آخر جمله بیاید."
       de: "Das Verb steht an Position 2. Der Ort kann am Anfang oder am Ende stehen."
   - id: match-1
     type: matching
@@ -398,8 +414,8 @@ questions:
       - [Das Buch ___ auf dem Tisch., liegt]
       - [Wir ___ auf dem Sofa., sitzen]
     explanation:
-      en: "With an object and the *Akkusativ*: *stellst*, *setzt*. Without an object and with the *Dativ*: *liegt*, *sitzen*."
-      fa: "با مفعول و حالت *Akkusativ*: *stellst* و *setzt*. بدون مفعول و با حالت *Dativ*: *liegt* و *sitzen*."
+      en: "With an [[objekt|object]] and the [[akkusativ]]: *stellst*, *setzt*. Without an object and with the [[dativ]]: *liegt*, *sitzen*."
+      fa: "با [[objekt]] و [[akkusativ]]: *stellst* و *setzt*. بدون [[objekt]] و با [[dativ]]: *liegt* و *sitzen*."
       de: "Mit Objekt und Akkusativ: *stellst*, *setzt*. Ohne Objekt und mit Dativ: *liegt*, *sitzen*."
 
 review:
