@@ -14,25 +14,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Weder … noch* (neither … nor) says no to two things at once: *Für
-      Urlaub haben wir weder Zeit noch Geld.* It is a negation in itself, so
-      the sentence takes no other *nicht* or *kein*: *weder Zeit noch Geld*,
-      not *weder keine Zeit*. *Weder* stands right before the first part,
-      *noch* before the second, with no comma between two words or parts of a
-      sentence. Between two clauses a comma usually stands before *noch*, and *noch*
-      takes position 1, so the verb follows it straight away and the subject
-      comes after the verb: *Sie raucht weder, noch trinkt sie Alkohol.*
+    rule: |
+      English says "neither time nor money", and German says *weder … noch*: *Für Urlaub haben wir weder Zeit noch Geld.* Here *weder* is "neither" and *noch* is "nor". It says no to two things at once.
+    points:
+      - |
+        *Weder … noch* is already a negation, so the sentence takes no other *nicht* or *kein*: *weder Zeit noch Geld*, not *weder keine Zeit*. English works the same way: "neither time nor money", not "neither no time".
+      - |
+        *Weder* stands right before the first part, and *noch* right before the second. Between two words or two parts of a sentence there is no comma.
+      - |
+        Between two clauses a comma usually comes before *noch*. Unlike *oder*, *noch* takes position 1 itself, so the verb comes right after it and the [[subjekt]] after the verb: *Sie raucht weder, noch trinkt sie Alkohol.*
   fa:
-    rule: >
-      *weder … noch* (نه … نه) هم‌زمان دو چیز را نفی می‌کند: *Für Urlaub
-      haben wir weder Zeit noch Geld.* این حرف ربط دوجزئی خودش نفی است، پس
-      جمله *nicht* یا *kein* دیگری نمی‌گیرد: *weder Zeit noch Geld*، نه
-      *weder keine Zeit*. *weder* درست پیش از بخش اول می‌آید و *noch* پیش از
-      بخش دوم، و میان دو واژه یا دو بخش از جمله ویرگول نمی‌آید. میان دو جمله
-      معمولاً پیش از *noch* ویرگول می‌آید و *noch* جایگاه اول را می‌گیرد؛ پس فعل
-      بی‌درنگ پس از آن می‌آید و فاعل پس از فعل: *Sie raucht weder, noch trinkt
-      sie Alkohol.*
+    rule: |
+      در فارسی می‌گوییم «نه وقت داریم نه پول». در زبان آلمانی *weder … noch* همین را می‌گوید: *Für Urlaub haben wir weder Zeit noch Geld.* در این جمله *weder* مثل «نه» اول است و *noch* مثل «نه» دوم.
+    points:
+      - |
+        در فارسی فعل این جمله مثبت است: «داریم»، نه «نداریم». در زبان آلمانی هم *weder … noch* خودش منفی است، پس جمله *nicht* یا *kein* دیگری نمی‌گیرد: *weder Zeit noch Geld*، نه *weder keine Zeit*.
+      - |
+        *weder* بلافاصله پیش از بخش اول می‌آید و *noch* پیش از بخش دوم. بین دو کلمه یا دو بخش از جمله ویرگول نمی‌آید.
+      - |
+        اگر *weder … noch* دو جمله را به هم وصل کند، معمولاً پیش از *noch* ویرگول می‌آید. *noch*، برخلاف *oder*، خودش جای اول را می‌گیرد. پس فعل بلافاصله بعد از آن می‌آید و [[subjekt]] بعد از فعل: *Sie raucht weder, noch trinkt sie Alkohol.* (نه سیگار می‌کشد نه الکل می‌نوشد).
   de:
     rule: >
       Mit *weder … noch* sagt man zu zwei Sachen nein: *Für Urlaub haben wir
@@ -43,6 +43,17 @@ explanations:
       Komma. Zwischen zwei Sätzen steht meist ein Komma vor *noch*. *Noch* steht
       dann auf Position 1. Danach kommt sofort das Verb und dann das Subjekt:
       *Sie raucht weder, noch trinkt sie Alkohol.*
+
+patterns:
+  - slots:
+      - de: noch
+        role: other
+      - de: trinkt
+        role: verb
+      - de: sie
+        role: subject
+      - de: Alkohol
+        role: object
 
 table:
   columns:
@@ -89,8 +100,8 @@ mistakes:
   - wrong: Ich habe weder keine Zeit noch kein Geld.
     right: Ich habe weder Zeit noch Geld.
     why:
-      en: "*Weder … noch* is already a negation, so no *kein* is added."
-      fa: "*weder … noch* خودش نفی است، پس *kein* به آن افزوده نمی‌شود."
+      en: "*Weder … noch* is already a negation, so no *kein* is added: *weder Zeit noch Geld*."
+      fa: "*weder … noch* خودش منفی است، پس *kein* نمی‌آید: *weder Zeit noch Geld*."
       de: "*Weder … noch* ist schon eine Negation. Darum steht kein *kein*."
   - wrong: Ich trinke weder Kaffee oder Tee.
     right: Ich trinke weder Kaffee noch Tee.
@@ -101,14 +112,14 @@ mistakes:
   - wrong: Er raucht weder, noch er trinkt.
     right: Er raucht weder, noch trinkt er.
     why:
-      en: "Between two clauses *noch* is position 1, so the verb *trinkt* comes next, then the subject."
-      fa: "میان دو جمله *noch* در جایگاه اول است، پس فعل *trinkt* پس از آن می‌آید و سپس فاعل."
+      en: "Between two clauses *noch* takes position 1, so the verb *trinkt* comes right after it, then the [[subjekt]]."
+      fa: "بین دو جمله *noch* جای اول را می‌گیرد، پس فعل *trinkt* بلافاصله بعد از آن می‌آید و بعد [[subjekt]]."
       de: "Zwischen zwei Sätzen ist *noch* Position 1. Dann kommt das Verb *trinkt* und danach das Subjekt."
   - wrong: Ich kann nicht weder schwimmen noch Rad fahren.
     right: Ich kann weder schwimmen noch Rad fahren.
     why:
       en: "No *nicht* beside *weder … noch*: it already says no."
-      fa: "در کنار *weder … noch* نباید *nicht* آورد، زیرا خودش نفی است."
+      fa: "کنار *weder … noch* کلمهٔ *nicht* نمی‌آید، چون خودش منفی است."
       de: "Bei *weder … noch* steht kein *nicht*. Es ist schon eine Negation."
 
 questions:
@@ -119,7 +130,7 @@ questions:
     answer: noch
     explanation:
       en: "*Weder* goes with *noch*: no time and no money."
-      fa: "*weder* با *noch* می‌آید: نه وقت و نه پول."
+      fa: "*weder* با *noch* می‌آید: نه وقت، نه پول."
       de: "Zu *weder* gehört *noch*: keine Zeit und kein Geld."
   - id: gap-2
     type: gap-fill
@@ -127,7 +138,7 @@ questions:
     options: [weder, entweder, sowohl]
     answer: weder
     explanation:
-      en: "*Noch* is the second half of *weder … noch*. *Entweder* goes with *oder*, *sowohl* with *als auch*."
+      en: "*Noch* is the second half of *weder … noch*. *Entweder* goes with *oder*, and *sowohl* with *als auch*."
       fa: "*noch* بخش دوم *weder … noch* است. *entweder* با *oder* می‌آید و *sowohl* با *als auch*."
       de: "*Noch* ist der zweite Teil von *weder … noch*. *Entweder* steht mit *oder*, *sowohl* mit *als auch*."
   - id: gap-3
@@ -136,8 +147,8 @@ questions:
     options: [kein, ein, keinen]
     answer: ein
     explanation:
-      en: "*Weder … noch* already says no, so the article is *ein*, not *kein*."
-      fa: "*weder … noch* خودش نفی است، پس حرف تعریف *ein* است، نه *kein*."
+      en: "*Weder … noch* already says no, so the [[artikel]] is *ein*, not *kein*."
+      fa: "*weder … noch* خودش منفی است، پس [[artikel]] همان *ein* است، نه *kein*."
       de: "*Weder … noch* ist schon eine Negation. Darum *ein*, nicht *kein*."
   - id: gap-4
     type: gap-fill
@@ -145,8 +156,8 @@ questions:
     options: [sie trinkt, trinkt sie, trinken sie]
     answer: trinkt sie
     explanation:
-      en: "Between two clauses *noch* is position 1, so the verb *trinkt* comes next, then *sie*."
-      fa: "میان دو جمله *noch* در جایگاه اول است، پس فعل *trinkt* پس از آن می‌آید و سپس *sie*."
+      en: "Between two clauses *noch* takes position 1, so the verb *trinkt* comes right after it, then *sie*."
+      fa: "بین دو جمله *noch* جای اول را می‌گیرد، پس فعل *trinkt* بلافاصله بعد از آن می‌آید و بعد *sie*."
       de: "Zwischen zwei Sätzen ist *noch* Position 1. Dann kommt das Verb *trinkt* und danach *sie*."
   - id: choice-1
     type: multiple-choice
@@ -154,8 +165,8 @@ questions:
     options: [Ich spiele beides., Ich spiele keins von beiden., Ich spiele eins von beiden.]
     answer: Ich spiele keins von beiden.
     explanation:
-      en: "*Weder … noch*: neither of the two."
-      fa: "*weder … noch* یعنی هیچ‌یک از این دو."
+      en: "*Weder … noch* means neither of the two."
+      fa: "*weder … noch* یعنی هیچ‌کدام از این دو."
       de: "*Weder … noch* heißt: keins von beiden."
   - id: choice-2
     type: multiple-choice
@@ -168,8 +179,8 @@ questions:
       ]
     answer: Ich habe weder Hunger noch Durst.
     explanation:
-      en: "*Weder … noch* already says no; *kein* or *nicht* beside it is wrong."
-      fa: "*weder … noch* خودش نفی است و آوردن *kein* یا *nicht* در کنارش نادرست است."
+      en: "*Weder … noch* already says no, so *kein* or *nicht* beside it is wrong."
+      fa: "*weder … noch* خودش منفی است، پس *kein* یا *nicht* کنارش غلط است."
       de: "*Weder … noch* ist schon eine Negation. *Kein* oder *nicht* dazu ist falsch."
   - id: choice-3
     type: multiple-choice
@@ -183,15 +194,15 @@ questions:
     answer: Das Essen war nicht warm und nicht frisch.
     explanation:
       en: "*Weder … noch* says no to both: not warm and not fresh."
-      fa: "*weder … noch* هر دو را نفی می‌کند: نه گرم و نه تازه."
+      fa: "*weder … noch* هر دو را منفی می‌کند: نه گرم، نه تازه."
       de: "*Weder … noch* sagt zu beidem nein: nicht warm und nicht frisch."
   - id: true-1
     type: true-false
     prompt: Ich kann weder schwimmen noch Rad fahren.
     answer: true
     explanation:
-      en: "*Weder* before the first part, *noch* before the second, and no other negation. The sentence is correct."
-      fa: "*weder* پیش از بخش اول و *noch* پیش از بخش دوم آمده و نفی دیگری نیست. جمله درست است."
+      en: "*Weder* comes before the first part and *noch* before the second, with no other negation. The sentence is correct."
+      fa: "*weder* پیش از بخش اول آمده و *noch* پیش از بخش دوم، و کلمهٔ منفی دیگری نیست. جمله درست است."
       de: "*Weder* vor dem ersten Teil, *noch* vor dem zweiten, keine andere Negation. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -199,39 +210,39 @@ questions:
     answer: false
     explanation:
       en: "*Weder … noch* already says no, so no *kein*: *weder Zeit noch Geld*."
-      fa: "*weder … noch* خودش نفی است، پس *kein* نمی‌آید: *weder Zeit noch Geld*."
+      fa: "*weder … noch* خودش منفی است، پس *kein* نمی‌آید: *weder Zeit noch Geld*."
       de: "*Weder … noch* ist schon eine Negation. Ohne *kein*: *weder Zeit noch Geld*."
   - id: true-3
     type: true-false
     prompt: Er hat weder angerufen, noch hat er geschrieben.
     answer: true
     explanation:
-      en: "Two clauses: *noch* is position 1, then the verb *hat*, then *er*. The sentence is correct."
-      fa: "دو جمله: *noch* در جایگاه اول است، سپس فعل *hat* و سپس *er*. جمله درست است."
+      en: "Two clauses are joined: *noch* takes position 1, then come the verb *hat* and *er*. The sentence is correct."
+      fa: "دو جمله به هم وصل شده‌اند: *noch* جای اول را گرفته، بعد فعل *hat* آمده و بعد *er*. جمله درست است."
       de: "Zwei Sätze: *noch* ist Position 1, dann das Verb *hat*, dann *er*. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Sie trinkt weder Kaffee oder Tee.
     answer: false
     explanation:
-      en: "*Weder* goes with *noch*: *weder Kaffee noch Tee*."
-      fa: "*weder* با *noch* می‌آید: *weder Kaffee noch Tee*."
+      en: "*Weder* goes with *noch*, not with *oder*: *weder Kaffee noch Tee*."
+      fa: "*weder* با *noch* می‌آید، نه با *oder*: *weder Kaffee noch Tee*."
       de: "Zu *weder* gehört *noch*: *weder Kaffee noch Tee*."
   - id: true-5
     type: true-false
     prompt: Weder heute noch morgen habe ich Zeit.
     answer: true
     explanation:
-      en: "*Weder heute noch morgen* is position 1, so the verb *habe* comes next. The sentence is correct."
-      fa: "*weder heute noch morgen* جایگاه اول است، پس فعل *habe* پس از آن می‌آید. جمله درست است."
+      en: "*Weder heute noch morgen* takes position 1 as a whole, so the verb *habe* comes right after it. The sentence is correct."
+      fa: "*weder heute noch morgen* با هم جای اول را گرفته است، پس فعل *habe* بلافاصله بعد از آن می‌آید. جمله درست است."
       de: "*Weder heute noch morgen* ist Position 1. Dann kommt das Verb *habe*. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Ich habe weder Hunger ___ Durst.
     answers: [noch]
     explanation:
-      en: "*Weder* is answered by *noch*."
-      fa: "جفت *weder*، *noch* است."
+      en: "*Weder* always goes with *noch*."
+      fa: "*weder* همیشه با *noch* می‌آید."
       de: "Zu *weder* gehört *noch*."
   - id: typed-gap-2
     type: typed-gap-fill
@@ -239,23 +250,23 @@ questions:
     answers: [Weder]
     explanation:
       en: "*Noch* in the second half needs *Weder* in the first."
-      fa: "*noch* در بخش دوم به *Weder* در بخش اول نیاز دارد."
+      fa: "*noch* در بخش دوم، *Weder* را در بخش اول لازم دارد."
       de: "Zu *noch* im zweiten Teil gehört *Weder* im ersten Teil."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Er raucht weder, noch ___ (trinken) er.
     answers: [trinkt]
     explanation:
-      en: "*Noch* is position 1, so the verb follows it, with the ending for *er*: *trinkt*."
-      fa: "*noch* در جایگاه اول است، پس فعل با شناسهٔ *er* پس از آن می‌آید: *trinkt*."
+      en: "*Noch* takes position 1, so the verb comes right after it. With *er*, *trinken* becomes *trinkt*."
+      fa: "*noch* جای اول را گرفته است، پس فعل بلافاصله بعد از آن می‌آید. با *er*، *trinken* می‌شود *trinkt*."
       de: "*Noch* ist Position 1. Danach kommt das Verb mit der Endung für *er*: *trinkt*."
   - id: error-1
     type: find-error
     prompt: Ich esse weder Fleisch oder Fisch.
     answer: oder
     explanation:
-      en: "*Weder* goes with *noch*: *weder Fleisch noch Fisch*."
-      fa: "*weder* با *noch* می‌آید: *weder Fleisch noch Fisch*."
+      en: "*Weder* goes with *noch*, not with *oder*: *weder Fleisch noch Fisch*."
+      fa: "*weder* با *noch* می‌آید، نه با *oder*: *weder Fleisch noch Fisch*."
       de: "Zu *weder* gehört *noch*: *weder Fleisch noch Fisch*."
   - id: error-2
     type: find-error
@@ -263,15 +274,15 @@ questions:
     answer: keine
     explanation:
       en: "*Weder … noch* already says no, so no *keine*: *noch Lust*."
-      fa: "*weder … noch* خودش نفی است، پس *keine* نمی‌آید: *noch Lust*."
+      fa: "*weder … noch* خودش منفی است، پس *keine* نمی‌آید: *noch Lust*."
       de: "*Weder … noch* ist schon eine Negation. Ohne *keine*: *noch Lust*."
   - id: order-1
     type: word-order
     answers:
       - ["er raucht weder,", noch, trinkt, er]
     explanation:
-      en: "Between two clauses *noch* is position 1: then the verb *trinkt*, then the subject *er*."
-      fa: "میان دو جمله *noch* در جایگاه اول است: سپس فعل *trinkt* و سپس فاعل *er*."
+      en: "Between two clauses *noch* takes position 1: then come the verb *trinkt* and the [[subjekt]] *er*."
+      fa: "بین دو جمله *noch* جای اول را می‌گیرد: بعد فعل *trinkt* می‌آید و بعد [[subjekt]] *er*."
       de: "Zwischen zwei Sätzen ist *noch* Position 1: dann das Verb *trinkt*, dann das Subjekt *er*."
   - id: order-2
     type: word-order
@@ -279,8 +290,8 @@ questions:
       - [ich, habe, weder Zeit, noch Geld]
       - [weder Zeit, noch Geld, habe, ich]
     explanation:
-      en: "The verb comes second. *Weder Zeit noch Geld* stays together, after the verb or first."
-      fa: "فعل در جایگاه دوم می‌آید. *weder Zeit noch Geld* با هم می‌ماند، پس از فعل یا در آغاز جمله."
+      en: "The verb is in [[position-2]]. *Weder Zeit noch Geld* stays together, after the verb or at the start."
+      fa: "فعل در [[position-2]] می‌آید. *weder Zeit noch Geld* با هم می‌ماند، بعد از فعل یا اول جمله."
       de: "Das Verb steht auf Position 2. *Weder Zeit noch Geld* bleibt zusammen, nach dem Verb oder am Anfang."
 
 review:

@@ -14,30 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Je … desto* (the … the …) links two changes: as one grows, so does the
-      other. *Je* starts a subordinate clause. Right after *je* comes a
-      *Komparativ*, and the conjugated verb goes to the end: *Je mehr du
-      übst, …* The main clause starts with *desto* or *umso*, which mean the
-      same, and a second *Komparativ*. Together they are position 1, so the
-      verb comes next and then the subject: *…, desto besser wird dein
-      Deutsch.* A noun stays right after its *Komparativ*: *Je mehr Zeit ich
-      habe, desto mehr Bücher lese ich.* Short and fixed: *Je früher, desto
-      besser.* When the main clause comes first, *umso* or *desto* stands
-      inside it: *Die Wohnungen sind umso teurer, je näher sie am Zentrum
-      liegen.*
+    rule: |
+      English says "the more you practise, the better your German gets", and German says *je … desto*: *Je mehr du übst, desto besser wird dein Deutsch.* Here *je* is the first "the" and *desto* the second, and each is followed by a [[komparativ]].
+    points:
+      - |
+        The *je* clause is a [[nebensatz]]. Right after *je* comes the [[komparativ]], and the [[konjugiertes-verb]] goes to the end: *Je mehr du übst, …*
+      - |
+        The second clause is a [[hauptsatz|main clause]] that starts with *desto* and a second [[komparativ]]. Together they take position 1, so the verb comes next and then the [[subjekt]], unlike English "the better your German gets": *…, desto besser wird dein Deutsch.* The word *umso* means the same as *desto*.
+      - |
+        A noun stays right after its [[komparativ]]: *Je mehr Zeit ich habe, desto mehr Bücher lese ich.* The short phrase *Je früher, desto besser.* (the sooner, the better) has no verb at all.
+      - |
+        When the [[hauptsatz|main clause]] comes first, *umso* or *desto* stands inside it: *Die Wohnungen sind umso teurer, je näher sie am Zentrum liegen.*
   fa:
-    rule: >
-      *je … desto* (هرچه … ، … تر) دو تغییر را به هم پیوند می‌دهد: هرچه یکی
-      بیشتر شود، دیگری هم بیشتر می‌شود. *je* جملهٔ پیرو را آغاز می‌کند. درست
-      پس از *je* صفت تفضیلی (*Komparativ*) می‌آید و فعل صرف‌شده به پایان جمله
-      می‌رود: *Je mehr du übst, …* جملهٔ پایه با *desto* یا *umso*، که یک
-      معنا دارند، و صفت تفضیلی دوم آغاز می‌شود. این دو با هم جایگاه اول‌اند،
-      پس فعل پس از آن‌ها می‌آید و سپس فاعل: *…, desto besser wird dein
-      Deutsch.* اسم درست پس از صفت تفضیلی‌اش می‌ماند: *Je mehr Zeit ich habe,
-      desto mehr Bücher lese ich.* کوتاه و ثابت: *Je früher, desto besser.*
-      اگر جملهٔ پایه اول بیاید، *umso* یا *desto* درون آن قرار می‌گیرد: *Die
-      Wohnungen sind umso teurer, je näher sie am Zentrum liegen.*
+    rule: |
+      در فارسی می‌گوییم «هرچه بیشتر تمرین کنی، آلمانی‌ات بهتر می‌شود». در زبان آلمانی *je … desto* همین را می‌گوید: *Je mehr du übst, desto besser wird dein Deutsch.* کلمهٔ *je* همان «هرچه» است، ولی در زبان آلمانی جملهٔ دوم هم با یک کلمه شروع می‌شود: *desto*.
+    points:
+      - |
+        جملهٔ *je* یک [[nebensatz]] است. بلافاصله بعد از *je* یک [[komparativ]] می‌آید، مثل *mehr* (بیشتر)، و [[konjugiertes-verb]] به آخر جمله می‌رود: *Je mehr du übst, …*
+      - |
+        جملهٔ دوم یک [[hauptsatz]] است و با *desto* و یک [[komparativ]] دیگر شروع می‌شود، مثل *besser* (بهتر). این دو با هم جای اول را می‌گیرند، پس فعل بعد از آن‌ها می‌آید و بعد [[subjekt]]: *…, desto besser wird dein Deutsch.* کلمهٔ *umso* هم همان معنای *desto* را دارد.
+      - |
+        اسم بلافاصله بعد از [[komparativ]] خودش می‌آید: *Je mehr Zeit ich habe, desto mehr Bücher lese ich.* عبارت کوتاه *Je früher, desto besser.* (هرچه زودتر، بهتر) اصلاً فعل ندارد.
+      - |
+        اگر [[hauptsatz]] اول بیاید، *umso* یا *desto* وسط آن می‌آید: *Die Wohnungen sind umso teurer, je näher sie am Zentrum liegen.*
   de:
     rule: >
       Mit *je … desto* verbindet man zwei Veränderungen: Wird das eine mehr,
@@ -51,6 +50,22 @@ explanations:
       früher, desto besser.* Kommt der Hauptsatz zuerst, steht *umso* oder
       *desto* im Satz: *Die Wohnungen sind umso teurer, je näher sie am
       Zentrum liegen.*
+
+patterns:
+  - slots:
+      - de: Je mehr
+        role: other
+      - de: du
+        role: subject
+      - de: übst
+        role: verb-end
+  - slots:
+      - de: desto besser
+        role: other
+      - de: wird
+        role: verb
+      - de: dein Deutsch
+        role: subject
 
 table:
   columns:
@@ -128,26 +143,26 @@ mistakes:
   - wrong: Je mehr du übst, desto dein Deutsch wird besser.
     right: Je mehr du übst, desto besser wird dein Deutsch.
     why:
-      en: "The *Komparativ* stands right after *desto*, then the verb, then the subject."
-      fa: "صفت تفضیلی درست پس از *desto* می‌آید، سپس فعل و سپس فاعل."
+      en: "The [[komparativ]] stands right after *desto*, then the verb, then the [[subjekt]]: *desto besser wird dein Deutsch*."
+      fa: "[[komparativ]] بلافاصله بعد از *desto* می‌آید، بعد فعل و بعد [[subjekt]]: *desto besser wird dein Deutsch*."
       de: "Der Komparativ steht direkt nach *desto*, dann das Verb, dann das Subjekt."
   - wrong: Je mehr du übst, desto besser dein Deutsch wird.
     right: Je mehr du übst, desto besser wird dein Deutsch.
     why:
-      en: "The *desto* clause is a main clause: the verb comes right after *desto besser*, not at the end."
-      fa: "جملهٔ *desto* جملهٔ پایه است: فعل بی‌درنگ پس از *desto besser* می‌آید، نه در پایان."
+      en: "The *desto* clause is a [[hauptsatz|main clause]], so the verb comes right after *desto besser*, not at the end."
+      fa: "جملهٔ *desto* یک [[hauptsatz]] است، پس فعل بلافاصله بعد از *desto besser* می‌آید، نه آخر جمله."
       de: "Der *desto*-Satz ist ein Hauptsatz. Das Verb kommt direkt nach *desto besser*, nicht am Ende."
   - wrong: Je mehr übst du, desto besser wird dein Deutsch.
     right: Je mehr du übst, desto besser wird dein Deutsch.
     why:
-      en: "The *je* clause is a subordinate clause, so its verb goes to the end: *je mehr du übst*."
-      fa: "جملهٔ *je* جملهٔ پیرو است، پس فعلش به پایان می‌رود: *je mehr du übst*."
+      en: "The *je* clause is a [[nebensatz]], so its verb goes to the end: *je mehr du übst*."
+      fa: "جملهٔ *je* یک [[nebensatz]] است، پس فعلش به آخر جمله می‌رود: *je mehr du übst*."
       de: "Der *je*-Satz ist ein Nebensatz. Das Verb steht am Ende: *je mehr du übst*."
   - wrong: Je mehr du übst, desto gut wird dein Deutsch.
     right: Je mehr du übst, desto besser wird dein Deutsch.
     why:
-      en: "Both halves take a *Komparativ*: *gut* becomes *besser*."
-      fa: "هر دو بخش صفت تفضیلی می‌گیرند: *gut* می‌شود *besser*."
+      en: "Both halves need a [[komparativ]]: *gut* becomes *besser*."
+      fa: "هر دو بخش یک [[komparativ]] لازم دارند: *gut* می‌شود *besser*."
       de: "In beiden Teilen steht ein Komparativ: *gut* wird zu *besser*."
 
 questions:
@@ -157,8 +172,8 @@ questions:
     options: [als, desto, dann]
     answer: desto
     explanation:
-      en: "*Je* is answered by *desto* (or *umso*)."
-      fa: "جفت *je*، *desto* (یا *umso*) است."
+      en: "*Je* goes with *desto* (or *umso*)."
+      fa: "*je* با *desto* (یا *umso*) می‌آید."
       de: "Zu *je* gehört *desto* (oder *umso*)."
   - id: gap-2
     type: gap-fill
@@ -175,8 +190,8 @@ questions:
     options: [ich werde nervöser, nervöser werde ich, nervöser ich werde]
     answer: nervöser werde ich
     explanation:
-      en: "The *Komparativ* right after *desto*, then the verb *werde*, then *ich*."
-      fa: "صفت تفضیلی درست پس از *desto*، سپس فعل *werde* و سپس *ich*."
+      en: "Right after *desto* comes the [[komparativ]], then the verb *werde*, then *ich*."
+      fa: "بلافاصله بعد از *desto*، [[komparativ]] می‌آید، بعد فعل *werde* و بعد *ich*."
       de: "Direkt nach *desto* der Komparativ, dann das Verb *werde*, dann *ich*."
   - id: gap-4
     type: gap-fill
@@ -184,8 +199,8 @@ questions:
     options: [früh, am frühesten, früher]
     answer: früher
     explanation:
-      en: "After *je* comes the *Komparativ*: *früher*."
-      fa: "پس از *je* صفت تفضیلی می‌آید: *früher*."
+      en: "After *je* comes the [[komparativ]]: *früher*."
+      fa: "بعد از *je*، [[komparativ]] می‌آید: *früher*."
       de: "Nach *je* kommt der Komparativ: *früher*."
   - id: choice-1
     type: multiple-choice
@@ -212,8 +227,8 @@ questions:
       ]
     answer: Je mehr er arbeitet, desto mehr verdient er.
     explanation:
-      en: "*Je* clause: verb at the end. *Desto* clause: *desto mehr*, then the verb, then the subject."
-      fa: "در جملهٔ *je* فعل در پایان است. در جملهٔ *desto*: نخست *desto mehr*، سپس فعل و سپس فاعل."
+      en: "In the *je* clause the verb is at the end. In the *desto* clause comes *desto mehr*, then the verb, then the [[subjekt]]."
+      fa: "در جملهٔ *je* فعل آخر جمله است. در جملهٔ *desto* اول *desto mehr* می‌آید، بعد فعل و بعد [[subjekt]]."
       de: "Im *je*-Satz steht das Verb am Ende. Im *desto*-Satz: *desto mehr*, dann das Verb, dann das Subjekt."
   - id: choice-3
     type: multiple-choice
@@ -221,40 +236,40 @@ questions:
     options: [desto es fällt mir leichter, desto leichter fällt es mir, desto leicht fällt es mir]
     answer: desto leichter fällt es mir
     explanation:
-      en: "*Desto* takes a *Komparativ*, *leichter*, and then the verb *fällt* follows."
-      fa: "*desto* صفت تفضیلی می‌گیرد، *leichter*، و سپس فعل *fällt* می‌آید."
+      en: "*Desto* takes a [[komparativ]], *leichter*, and then the verb *fällt* follows."
+      fa: "بعد از *desto* یک [[komparativ]] می‌آید، یعنی *leichter*، و بعد فعل *fällt*."
       de: "Nach *desto* kommt ein Komparativ, *leichter*, und dann das Verb *fällt*."
   - id: true-1
     type: true-false
     prompt: Je früher, desto besser.
     answer: true
     explanation:
-      en: "A short fixed phrase with two comparatives. It is correct."
-      fa: "عبارتی کوتاه و ثابت با دو صفت تفضیلی. درست است."
+      en: "A short fixed phrase with two [[komparativ|comparatives]] and no verb. It is correct."
+      fa: "عبارتی کوتاه و ثابت با دو [[komparativ]] و بدون فعل. درست است."
       de: "Ein kurzer fester Ausdruck mit zwei Komparativen. Er ist richtig."
   - id: true-2
     type: true-false
     prompt: Je mehr du liest, desto dein Wortschatz wird größer.
     answer: false
     explanation:
-      en: "The *Komparativ* comes right after *desto*, then the verb: *desto größer wird dein Wortschatz*."
-      fa: "صفت تفضیلی درست پس از *desto* می‌آید و سپس فعل: *desto größer wird dein Wortschatz*."
+      en: "The [[komparativ]] comes right after *desto*, then the verb: *desto größer wird dein Wortschatz*."
+      fa: "[[komparativ]] بلافاصله بعد از *desto* می‌آید و بعد فعل: *desto größer wird dein Wortschatz*."
       de: "Der Komparativ steht direkt nach *desto*, dann das Verb: *desto größer wird dein Wortschatz*."
   - id: true-3
     type: true-false
     prompt: Je älter die Kinder werden, umso selbstständiger sind sie.
     answer: true
     explanation:
-      en: "*Je* clause with the verb at the end, then *umso* + *Komparativ* + verb + subject. The sentence is correct."
-      fa: "جملهٔ *je* با فعل در پایان، سپس *umso* + صفت تفضیلی + فعل + فاعل. جمله درست است."
+      en: "The *je* clause has its verb at the end. Then come *umso* with a [[komparativ]], the verb and the [[subjekt]]. The sentence is correct."
+      fa: "در جملهٔ *je* فعل آخر جمله است. بعد *umso* با [[komparativ]] می‌آید، بعد فعل و بعد [[subjekt]]. جمله درست است."
       de: "*Je*-Satz mit dem Verb am Ende, dann *umso* + Komparativ + Verb + Subjekt. Der Satz ist richtig."
   - id: true-4
     type: true-false
     prompt: Je du mehr liest, desto mehr Wörter lernst du.
     answer: false
     explanation:
-      en: "The *Komparativ* comes right after *je*: *Je mehr du liest*."
-      fa: "صفت تفضیلی درست پس از *je* می‌آید: *Je mehr du liest*."
+      en: "The [[komparativ]] comes right after *je*: *Je mehr du liest*."
+      fa: "[[komparativ]] بلافاصله بعد از *je* می‌آید: *Je mehr du liest*."
       de: "Der Komparativ steht direkt nach *je*: *Je mehr du liest*."
   - id: true-5
     type: true-false
@@ -262,79 +277,79 @@ questions:
     answer: true
     explanation:
       en: "The noun *Geld* stays right after *mehr*, and the verb *verdient* goes to the end. The sentence is correct."
-      fa: "اسم *Geld* درست پس از *mehr* مانده و فعل *verdient* به پایان رفته است. جمله درست است."
+      fa: "اسم *Geld* بلافاصله بعد از *mehr* آمده و فعل *verdient* آخر جمله است. جمله درست است."
       de: "Das Nomen *Geld* steht direkt nach *mehr*, das Verb *verdient* am Ende. Der Satz ist richtig."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Je mehr du übst, desto ___ (gut) wird dein Deutsch.
     answers: [besser]
     explanation:
-      en: "After *desto* comes the *Komparativ* of *gut*: *besser*."
-      fa: "پس از *desto* صفت تفضیلی *gut* می‌آید: *besser*."
+      en: "After *desto* comes the [[komparativ]] of *gut*: *besser*."
+      fa: "بعد از *desto*، [[komparativ]] کلمهٔ *gut* می‌آید: *besser*."
       de: "Nach *desto* kommt der Komparativ von *gut*: *besser*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Je ___ (alt) die Kinder werden, desto selbstständiger sind sie.
     answers: [älter]
     explanation:
-      en: "After *je* comes the *Komparativ* of *alt*, with an umlaut: *älter*."
-      fa: "پس از *je* صفت تفضیلی *alt* با دو نقطه (*Umlaut*) می‌آید: *älter*."
+      en: "After *je* comes the [[komparativ]] of *alt*, with an [[umlaut]]: *älter*."
+      fa: "بعد از *je*، [[komparativ]] کلمهٔ *alt* می‌آید، با دو نقطه ([[umlaut]]): *älter*."
       de: "Nach *je* kommt der Komparativ von *alt*, mit Umlaut: *älter*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Je länger ich warte, desto nervöser ___ (werden) ich.
     answers: [werde]
     explanation:
-      en: "After *desto nervöser* the verb comes next, with the ending for *ich*: *werde*."
-      fa: "پس از *desto nervöser* فعل با شناسهٔ *ich* می‌آید: *werde*."
+      en: "After *desto nervöser* the verb comes next. With *ich*, *werden* becomes *werde*."
+      fa: "بعد از *desto nervöser* فعل می‌آید. با *ich*، *werden* می‌شود *werde*."
       de: "Nach *desto nervöser* kommt das Verb mit der Endung für *ich*: *werde*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Je mehr ich lerne, ___ mehr weiß ich.
     answers: [desto, umso]
     explanation:
-      en: "*Je* is answered by *desto* or *umso*."
-      fa: "جفت *je*، *desto* یا *umso* است."
+      en: "*Je* goes with *desto* or *umso*."
+      fa: "*je* با *desto* یا *umso* می‌آید."
       de: "Zu *je* gehört *desto* oder *umso*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Je öfter du Deutsch ___ (sprechen), desto leichter wird es.
     answers: [sprichst]
     explanation:
-      en: "The *je* clause has its verb at the end, with the ending for *du*: *sprichst*."
-      fa: "در جملهٔ *je* فعل با شناسهٔ *du* در پایان می‌آید: *sprichst*."
+      en: "The *je* clause has its verb at the end. With *du*, *sprechen* becomes *sprichst*."
+      fa: "در جملهٔ *je* فعل آخر جمله می‌آید. با *du*، *sprechen* می‌شود *sprichst*."
       de: "Im *je*-Satz steht das Verb am Ende, mit der Endung für *du*: *sprichst*."
   - id: error-1
     type: find-error
     prompt: Je mehr du übst, desto gut wird dein Deutsch.
     answer: gut
     explanation:
-      en: "After *desto* comes a *Komparativ*: *besser*."
-      fa: "پس از *desto* صفت تفضیلی می‌آید: *besser*."
+      en: "After *desto* comes a [[komparativ]]: *besser*."
+      fa: "بعد از *desto* یک [[komparativ]] می‌آید: *besser*."
       de: "Nach *desto* kommt ein Komparativ: *besser*."
   - id: error-2
     type: find-error
     prompt: Je mehr du übst, als besser wird dein Deutsch.
     answer: als
     explanation:
-      en: "*Je* is answered by *desto* or *umso*, not *als*."
-      fa: "جفت *je*، *desto* یا *umso* است، نه *als*."
+      en: "*Je* goes with *desto* or *umso*, not with *als*."
+      fa: "*je* با *desto* یا *umso* می‌آید، نه با *als*."
       de: "Zu *je* gehört *desto* oder *umso*, nicht *als*."
   - id: order-1
     type: word-order
     answers:
       - ["je mehr du übst,", desto besser, wird, dein Deutsch]
     explanation:
-      en: "*Desto besser* is position 1, then the verb *wird*, then the subject."
-      fa: "*desto besser* جایگاه اول است، سپس فعل *wird* و سپس فاعل."
+      en: "*Desto besser* takes position 1, then come the verb *wird* and the [[subjekt]]."
+      fa: "*desto besser* جای اول را می‌گیرد، بعد فعل *wird* می‌آید و بعد [[subjekt]]."
       de: "*Desto besser* ist Position 1, dann das Verb *wird*, dann das Subjekt."
   - id: order-2
     type: word-order
     answers:
       - [je mehr, du, "liest,", desto mehr Wörter, lernst, du]
     explanation:
-      en: "*Je mehr*, the subject, the verb at the end; then *desto mehr Wörter*, the verb, the subject."
-      fa: "*je mehr*، فاعل و فعل در پایان؛ سپس *desto mehr Wörter*، فعل و فاعل."
+      en: "First *je mehr*, the [[subjekt]] and the verb at the end; then *desto mehr Wörter*, the verb and the subject."
+      fa: "اول *je mehr*، [[subjekt]] و فعل در آخر؛ بعد *desto mehr Wörter*، فعل و فاعل."
       de: "*Je mehr*, das Subjekt, das Verb am Ende; dann *desto mehr Wörter*, das Verb, das Subjekt."
 
 review:
