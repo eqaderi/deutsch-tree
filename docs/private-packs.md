@@ -279,11 +279,13 @@ Each file is streamed from the zip into the folder, its size and CRC-32 checked 
 zip and the recordings are never held in memory whole. A browser cannot rename a folder there, so
 the new folder counts only once `books.json`, written in one step, names it. A failure (a damaged
 file, a full disk: `no-room`) deletes the folder. Replacing writes the new folder, points the list
-at it, then deletes the old one. Folders the list does not name are deleted when a book is next
-added or removed. Adding and removing take a Web Lock, so two tabs never do both at once. Once a
-zip has passed the checks, `addBook` asks for persistent storage (`navigator.storage.persist()`),
-so that the browser does not clear the books when the disk runs low; the book is added whatever
-the browser answers.
+at it, then deletes the old one. Folders the list does not name (left by a tab closed while it
+added a book) are deleted when the books are first listed in a session, unless another tab is
+adding or removing one just then, and whenever a book is added or removed. Adding and removing
+take a Web Lock, so two tabs never do both at once. Once the book is really being stored (it
+passed the checks, and is not an added book the learner chose to keep), `addBook` asks for
+persistent storage (`navigator.storage.persist()`), so that the browser does not clear the books
+when the disk runs low; the book is added whatever the browser answers.
 
 **On the page.** A refused zip shows "This file could not be added as a book. Nothing was
 stored.", then one message for each kind of problem (`bookProblems` in the strings files), with
@@ -296,7 +298,8 @@ before.
 ## Removing a book
 
 `removeBook(id)` deletes the book from `books.json`, then its folder. On "Your exam books" each
-book has a **Remove** button, which asks in the page first. Clearing the site's data in the browser
+book has a **Remove** button, which asks in the page first; so does a book whose files can no
+longer be read (shown by its id), so that its space can be freed. Clearing the site's data in the browser
 deletes the books too; the page then says how to add one, and the zip is added again.
 
 ## Books in the app

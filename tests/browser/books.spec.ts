@@ -209,6 +209,31 @@ test('a zip that fails while it is copied leaves nothing stored', async ({ page 
   expect(await storedFiles(page)).toEqual([])
 })
 
+test('what a tab closed while adding a book left behind is deleted when the books are next opened', async ({
+  page,
+}) => {
+  await page.goto('./#/packs')
+  await addBook(page)
+  await expect(listedBooks(page)).toHaveText(['Fixture book'])
+  // A folder the list does not name, as adding leaves it when its tab is closed halfway.
+  await page.evaluate(async () => {
+    const books = await (await navigator.storage.getDirectory()).getDirectoryHandle('books')
+    const left = await books.getDirectoryHandle('fixture-book.0a1b2c3d', { create: true })
+    const writable = await (await left.getFileHandle('pack.json', { create: true })).createWritable()
+    await writable.write('{}')
+    await writable.close()
+  })
+
+  await page.reload()
+  await expect(listedBooks(page)).toHaveText(['Fixture book'])
+  await expect
+    .poll(async () => (await storedFiles(page)).filter((file) => file.startsWith('books/fixture-book.0a1b2c3d/')))
+    .toEqual([])
+  // The book itself is untouched.
+  await openModule(page, 'Lesen')
+  await expect(page.getByRole('region', { name: 'Answer sheet' })).toBeVisible()
+})
+
 const wrongFiles: Array<{ wrong: string; file: () => Promise<ChosenFile>; says: RegExp }> = [
   {
     wrong: 'a file that is not a zip',
@@ -321,7 +346,7 @@ test('a book that can no longer be read can still be removed', async ({ page }) 
   // Its description is deleted by hand, as a cleaning tool might.
   await page.evaluate(async () => {
     const books = await (await navigator.storage.getDirectory()).getDirectoryHandle('books')
-    for await (const [name, handle] of books.entries()) {
+    for await (const handle of books.values()) {
       if (handle.kind === 'directory') await (handle as FileSystemDirectoryHandle).removeEntry('pack.json')
     }
   })
@@ -339,7 +364,7 @@ test('a book that can no longer be read can still be removed', async ({ page }) 
   expect((await storedFiles(page)).filter((file) => file.startsWith('books/fixture-book'))).toEqual([])
 })
 
-test('adding a book asks the browser to keep this site’s storage', async ({ page }) => {
+test('the browser is asked to keep this site’s storage only when a book is stored', async ({ page }) => {
   await page.addInitScript(() => {
     const asked: string[] = []
     Object.assign(window, { askedToPersist: asked })
@@ -352,7 +377,23 @@ test('adding a book asks the browser to keep this site’s storage', async ({ pa
   await page.goto('./#/packs')
   expect(await asked()).toBe(0)
 
+  // A wrong file stores nothing, so nothing is asked.
+  await addBook(page, { name: 'notes.zip', mimeType: 'application/zip', buffer: Buffer.from('Not a zip at all.') })
+  await expect(page.getByRole('alert')).toBeVisible()
+  expect(await asked()).toBe(0)
+
   await addBook(page)
   await expect(listedBooks(page)).toHaveText(['Fixture book'])
-  expect(await asked()).toBeGreaterThan(0)
+  expect(await asked()).toBe(1)
+
+  // The same book again, kept as it is: nothing is stored, and nothing asked.
+  await addBook(page)
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Keep the one I have' }).click()
+  await expect(page.getByRole('alertdialog')).toHaveCount(0)
+  expect(await asked()).toBe(1)
+
+  await addBook(page)
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Replace the book' }).click()
+  await expect(page.getByRole('status')).toHaveText('“Fixture book” is replaced.')
+  expect(await asked()).toBe(2)
 })

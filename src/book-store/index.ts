@@ -17,7 +17,9 @@
  * list, written in one step, is what makes a folder a book.) Replacing a book
  * works the same way, and deletes the old folder after the list points to the
  * new one. Folders that no list names, left by a tab closed while adding, are
- * deleted the next time a book is added or removed. Adding a book asks the
+ * deleted when the books are first listed in a session, and whenever a book
+ * is added or removed. Storing a book (once it
+ * passed every check, and is not an added book kept as it is) asks the
  * browser to keep this storage (persistent storage).
  *
  * Pages and recordings are handed out as addresses of the stored files
@@ -147,6 +149,23 @@ async function sweep(books: FileSystemDirectoryHandle, index: Index): Promise<vo
   }
 }
 
+let sweptThisSession = false
+
+/**
+ * Once in a session, when the books are first listed: deletes the folders a
+ * tab closed while adding left behind. It runs beside the listing, and not at
+ * all while another tab adds or removes a book (that tab sweeps itself).
+ */
+function sweepOnce(books: FileSystemDirectoryHandle): void {
+  if (sweptThisSession) return
+  sweptThisSession = true
+  const work = async () => sweep(books, await readIndex(books))
+  const swept = navigator.locks
+    ? navigator.locks.request(LOCK, { ifAvailable: true }, (lock) => (lock ? work() : undefined))
+    : work()
+  swept.catch(() => {})
+}
+
 const addresses = new Map<string, Promise<string>>()
 
 /** Lets go of the addresses handed out for a book's files. */
@@ -162,6 +181,7 @@ function forgetAddresses(id: string): void {
 export async function listBooks(): Promise<ListedBook[]> {
   const books = await booksFolder()
   if (!books) return []
+  sweepOnce(books)
   const listed = await Promise.all(
     (await readIndex(books)).map(async ({ id, folder }): Promise<ListedBook> => {
       const handle = await books.getDirectoryHandle(folder).catch(() => undefined)
@@ -236,13 +256,13 @@ export async function addBook(zip: Blob, options: AddOptions = {}): Promise<AddR
   if ('problems' in opened) return opened
   const { description, files, size } = opened.book
   const { id } = description
-  keepStorage()
 
   return withLock(async () => {
     const index = await readIndex(books)
     const before = index.find((book) => book.id === id)
     if (before && !options.replace) return { problems: [{ kind: 'already-added', id, name: description.name }] }
     await sweep(books, index)
+    keepStorage()
 
     const folderName = `${id}.${crypto.randomUUID().slice(0, 8)}`
     const progress = { copied: 0, total: size }
