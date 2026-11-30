@@ -28,8 +28,14 @@ export const voiceSchema = z.enum(VOICE_IDS)
 export const CHOOSABLE_VOICES = ['thorsten', 'kerstin'] as const
 export type ChoosableVoice = (typeof CHOOSABLE_VOICES)[number]
 
-/** The main voice: what a learner hears who has chosen nothing. A dialogue names the voice of each line. */
+/**
+ * The main voice: the one a piece of German is filed under first, and the
+ * voice of a dialogue line whose speaker the text gives no voice.
+ */
 export const DEFAULT_VOICE: ChoosableVoice = 'thorsten'
+
+/** What a learner hears who has chosen nothing: the female voice, the clearer of the two. */
+export const STARTING_VOICE: ChoosableVoice = 'kerstin'
 
 export interface Voice {
   /** The Piper voice model, as the files `<model>.onnx` and `<model>.onnx.json` are named. */

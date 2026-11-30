@@ -38,7 +38,7 @@
  * Never remove a reader's tolerance or an upgrade step: a learner may come
  * back with a file exported years ago.
  */
-import { CHOOSABLE_VOICES, type ChoosableVoice, DEFAULT_VOICE } from '../content-model/audio.ts'
+import { CHOOSABLE_VOICES, type ChoosableVoice, STARTING_VOICE } from '../content-model/audio.ts'
 import {
   EXAM_MODULES,
   type ExamModule,
@@ -86,7 +86,7 @@ const UNREADABLE_KEY = 'deutsch-tree:progress:unreadable'
  *   1  nodes: done and number of attempts, by node identifier
  *   2  officialExams: the module scores recorded for official mock exams, by exam identifier
  *   3  mockExams: every finished module of an original mock exam, oldest first (the history)
- *   4  voice: the voice the learner chose for everything one person says (earlier versions read as the main voice)
+ *   4  voice: the voice the learner chose for everything one person says (earlier versions read as the starting voice)
  */
 export const SAVED_VERSION = 4
 
@@ -114,9 +114,9 @@ const READERS: { [Field in keyof Progress]-?: (saved: unknown) => Progress[Field
   voice: readVoice,
 }
 
-/** The chosen voice. Anything else, also a voice the app does not offer to choose, is the main voice. */
+/** The chosen voice. Anything else, also a voice the app does not offer to choose, is the starting voice. */
 function readVoice(saved: unknown): ChoosableVoice {
-  return (CHOOSABLE_VOICES as readonly unknown[]).includes(saved) ? (saved as ChoosableVoice) : DEFAULT_VOICE
+  return (CHOOSABLE_VOICES as readonly unknown[]).includes(saved) ? (saved as ChoosableVoice) : STARTING_VOICE
 }
 
 function readNodes(saved: unknown): Record<string, NodeProgress> {
