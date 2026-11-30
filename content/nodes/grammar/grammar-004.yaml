@@ -14,21 +14,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      When the stem ends in *-t* or *-d*, an *e* goes before the endings *-st*
-      and *-t*, so that they can be heard: *du arbeitest*, *er arbeitet*, *ihr
-      findet*. When the stem ends in *-s*, *-ß* or *-z*, *du* adds only *-t*:
-      *du heißt*, *du tanzt*, the same form as *er heißt*. Verbs in *-eln*
-      usually drop the *e* of the stem with *ich* (*ich sammle*) and add only
-      *-n* with *wir* and *sie/Sie* (*wir sammeln*).
+    rule: |
+      The last letters of the [[stamm]] can make the usual [[endung]] hard to say or to hear. Then the ending changes a little: *du arbeitest*, not *du arbeitst*.
+    points:
+      - |
+        If the [[stamm]] ends in *-t* or *-d*, an *e* comes before the endings *-st* and *-t*, so you can hear them: *du arbeitest*, *er arbeitet*, *ihr findet*. English adds an e for the same reason in "she washes".
+      - |
+        If the [[stamm]] ends in *-s*, *-ß* or *-z*, *du* adds only *-t*: *du heißt*, *du tanzt*. This is the same form as with *er*: *er heißt*.
+      - |
+        In verbs that end in *-eln*, such as *sammeln*, *ich* usually drops the *e* of the [[stamm]]: *ich sammle*. *Wir* and *sie/Sie* add only *-n*, so the verb looks like the [[infinitiv]]: *wir sammeln*.
   fa:
-    rule: >
-      اگر بن فعل به *-t* یا *-d* ختم شود، پیش از شناسه‌های *-st* و *-t* یک *e*
-      می‌آید تا شناسه شنیده شود: *du arbeitest*، *er arbeitet*، *ihr findet*.
-      اگر بن به *-s*، *-ß* یا *-z* ختم شود، *du* فقط *-t* می‌گیرد: *du heißt*،
-      *du tanzt*؛ این صورت با صرف سوم‌شخص مفرد یکی است: *er heißt*. فعل‌هایی که
-      مصدرشان به *-eln* ختم می‌شود، با *ich* معمولاً *e* بن را از دست می‌دهند
-      (*ich sammle*) و با *wir* و *sie/Sie* فقط *-n* می‌گیرند (*wir sammeln*).
+    rule: |
+      اگر [[stamm]] به بعضی حرف‌ها تمام شود، [[endung]] کمی عوض می‌شود تا فعل راحت گفته و شنیده شود: *du arbeitest*، نه *du arbeitst*.
+    points:
+      - |
+        اگر [[stamm]] به *-t* یا *-d* تمام شود، پیش از *-st* و *-t* یک *e* می‌آید تا [[endung]] شنیده شود: *du arbeitest*، *er arbeitet*، *ihr findet*.
+      - |
+        اگر [[stamm]] به *-s*، *-ß* یا *-z* تمام شود، *du* فقط *-t* می‌گیرد: *du heißt*، *du tanzt*. این شکل با شکل *er* یکی است: *er heißt*.
+      - |
+        در فعل‌هایی که به *-eln* تمام می‌شوند، مثل *sammeln*، با *ich* معمولاً *e* از [[stamm]] می‌افتد: *ich sammle*. با *wir* و *sie/Sie* فقط *-n* می‌آید و فعل مثل [[infinitiv]] است: *wir sammeln*.
   de:
     rule: >
       Endet der Stamm auf *-t* oder *-d*, kommt vor *-st* und *-t* ein *e*:
@@ -51,6 +55,61 @@ table:
     - [wir, arbeiten, heißen, sammeln]
     - [ihr, arbeitet, heißt, sammelt]
     - [sie / Sie, arbeiten, heißen, sammeln]
+
+# Two forms with du, built from stem and ending: after arbeit- an e comes in
+# (shaded); after heiß- the s of -st drops out (dashed).
+diagrams:
+  - caption:
+      en: >
+        *du arbeitest* and *du heißt*. After *arbeit-* an *e* comes before the ending *-st*. After *heiß-* the *s* of *-st* drops out, so *du* has only *-t*.
+      fa: >
+        *du arbeitest* و *du heißt*. بعد از *arbeit-* پیش از *-st* یک *e* می‌آید. بعد از *heiß-* حرف *s* از *-st* می‌افتد و *du* فقط *-t* می‌گیرد.
+      de: >
+        *du arbeitest* und *du heißt*. Nach *arbeit-* kommt vor *-st* ein *e*. Nach *heiß-* fällt das *s* von *-st* weg. *Du* hat nur *-t*.
+    labels:
+      stem:
+        en: stem
+        fa: بن فعل
+        de: Stamm
+      added:
+        en: added
+        fa: اضافه‌شده
+        de: dazu
+      dropped:
+        en: dropped
+        fa: حذف‌شده
+        de: fällt weg
+      ending:
+        en: ending
+        fa: شناسه
+        de: Endung
+    svg: |
+      <svg viewBox="0 0 320 152">
+        <!-- du arbeit + e + st -->
+        <rect class="surface" x="2" y="8" width="48" height="36"/>
+        <rect class="surface" x="54" y="8" width="96" height="36"/>
+        <rect class="shade" x="154" y="8" width="64" height="36"/>
+        <rect class="surface" x="222" y="8" width="64" height="36"/>
+        <text class="label" x="26" y="32" text-anchor="middle">du</text>
+        <text class="label" x="102" y="32" text-anchor="middle">arbeit</text>
+        <text class="label" x="186" y="32" text-anchor="middle">e</text>
+        <text class="label" x="254" y="32" text-anchor="middle">st</text>
+        <text class="note" x="102" y="62" text-anchor="middle">{{stem}}</text>
+        <text class="note" x="186" y="62" text-anchor="middle">{{added}}</text>
+        <text class="note" x="254" y="62" text-anchor="middle">{{ending}}</text>
+        <!-- du heiß + (s) + t -->
+        <rect class="surface" x="2" y="88" width="48" height="36"/>
+        <rect class="surface" x="54" y="88" width="96" height="36"/>
+        <rect class="guide" x="154" y="88" width="64" height="36"/>
+        <rect class="surface" x="222" y="88" width="64" height="36"/>
+        <text class="label" x="26" y="112" text-anchor="middle">du</text>
+        <text class="label" x="102" y="112" text-anchor="middle">heiß</text>
+        <text class="note" x="186" y="112" text-anchor="middle">s</text>
+        <text class="label" x="254" y="112" text-anchor="middle">t</text>
+        <text class="note" x="102" y="142" text-anchor="middle">{{stem}}</text>
+        <text class="note" x="186" y="142" text-anchor="middle">{{dropped}}</text>
+        <text class="note" x="254" y="142" text-anchor="middle">{{ending}}</text>
+      </svg>
 
 examples:
   - de: Du arbeitest viel.
@@ -82,26 +141,26 @@ mistakes:
   - wrong: Du arbeitst viel.
     right: Du arbeitest viel.
     why:
-      en: "The stem *arbeit-* ends in *-t*, so an *e* goes before *-st*: *du arbeitest*."
-      fa: "بن *arbeit-* به *-t* ختم می‌شود، پس پیش از *-st* یک *e* می‌آید: *du arbeitest*."
+      en: "The [[stamm]] *arbeit-* ends in *-t*, so an *e* comes before *-st*: *du arbeitest*."
+      fa: "[[stamm]] *arbeit-* به *-t* تمام می‌شود، پس پیش از *-st* یک *e* می‌آید: *du arbeitest*."
       de: "Der Stamm *arbeit-* endet auf *-t*. Darum kommt vor *-st* ein *e*: *du arbeitest*."
   - wrong: Er wart auf dich.
     right: Er wartet auf dich.
     why:
-      en: "The stem *wart-* ends in *-t*, so *er* takes *-et*: *er wartet*."
-      fa: "بن *wart-* به *-t* ختم می‌شود، پس سوم‌شخص مفرد *-et* می‌گیرد: *er wartet*."
+      en: "The [[stamm]] *wart-* ends in *-t*, so an *e* comes before the *-t* of *er*: *er wartet*."
+      fa: "[[stamm]] *wart-* به *-t* تمام می‌شود، پس با *er* هم پیش از *-t* یک *e* می‌آید: *er wartet*."
       de: "Der Stamm *wart-* endet auf *-t*. Darum heißt es bei *er*: *er wartet*."
   - wrong: Du heißst Tom.
     right: Du heißt Tom.
     why:
-      en: "The stem *heiß-* ends in *-ß*, so *du* adds only *-t*: *du heißt*."
-      fa: "بن *heiß-* به *-ß* ختم می‌شود، پس *du* فقط *-t* می‌گیرد: *du heißt*."
+      en: "The [[stamm]] *heiß-* ends in *-ß*, so *du* adds only *-t*: *du heißt*."
+      fa: "[[stamm]] *heiß-* به *-ß* تمام می‌شود، پس *du* فقط *-t* می‌گیرد: *du heißt*."
       de: "Der Stamm *heiß-* endet auf *-ß*. Darum bekommt *du* nur *-t*: *du heißt*."
   - wrong: Wir sammelen Briefmarken.
     right: Wir sammeln Briefmarken.
     why:
-      en: "With *wir* the form is the infinitive, and *sammeln* ends in *-n* only: *wir sammeln*."
-      fa: "صرف فعل با *wir* همان مصدر است و *sammeln* فقط به *-n* ختم می‌شود: *wir sammeln*."
+      en: "With *wir* the verb looks like the [[infinitiv]], and *sammeln* ends in *-n* only: *wir sammeln*."
+      fa: "با *wir* فعل مثل [[infinitiv]] است، و *sammeln* فقط *-n* دارد: *wir sammeln*."
       de: "Bei *wir* ist die Form wie der Infinitiv, und *sammeln* hat nur *-n*: *wir sammeln*."
 
 # 20 questions, every question type.
@@ -112,8 +171,8 @@ questions:
     options: [arbeitest, arbeitst, arbeiten]
     answer: arbeitest
     explanation:
-      en: "The stem *arbeit-* ends in *-t*, so an *e* goes before *-st*: *du arbeitest*."
-      fa: "بن *arbeit-* به *-t* ختم می‌شود، پس پیش از *-st* یک *e* می‌آید: *du arbeitest*."
+      en: "The [[stamm]] *arbeit-* ends in *-t*, so an *e* comes before *-st*: *du arbeitest*."
+      fa: "[[stamm]] *arbeit-* به *-t* تمام می‌شود، پس پیش از *-st* یک *e* می‌آید: *du arbeitest*."
       de: "Der Stamm *arbeit-* endet auf *-t*. Darum kommt vor *-st* ein *e*: *du arbeitest*."
   - id: gap-2
     type: gap-fill
@@ -121,8 +180,8 @@ questions:
     options: [heißt, heißst, heiße]
     answer: heißt
     explanation:
-      en: "The stem *heiß-* ends in *-ß*, so *du* adds only *-t*: *du heißt*."
-      fa: "بن *heiß-* به *-ß* ختم می‌شود، پس *du* فقط *-t* می‌گیرد: *du heißt*."
+      en: "The [[stamm]] *heiß-* ends in *-ß*, so *du* adds only *-t*: *du heißt*."
+      fa: "[[stamm]] *heiß-* به *-ß* تمام می‌شود، پس *du* فقط *-t* می‌گیرد: *du heißt*."
       de: "Der Stamm *heiß-* endet auf *-ß*. Darum bekommt *du* nur *-t*: *du heißt*."
   - id: gap-3
     type: gap-fill
@@ -130,8 +189,8 @@ questions:
     options: [wartet, wart, warten]
     answer: wartet
     explanation:
-      en: "The stem *wart-* ends in *-t*, so *er* takes *-et*: *er wartet*."
-      fa: "بن *wart-* به *-t* ختم می‌شود، پس سوم‌شخص مفرد *-et* می‌گیرد: *er wartet*."
+      en: "The [[stamm]] *wart-* ends in *-t*, so an *e* comes before the *-t* of *er*: *er wartet*."
+      fa: "[[stamm]] *wart-* به *-t* تمام می‌شود، پس با *er* هم پیش از *-t* یک *e* می‌آید: *er wartet*."
       de: "Der Stamm *wart-* endet auf *-t*. Bei *er* heißt es: *er wartet*."
   - id: choice-1
     type: multiple-choice
@@ -139,8 +198,8 @@ questions:
     options: [findet, findt, finden]
     answer: findet
     explanation:
-      en: "The stem *find-* ends in *-d*, so *ihr* takes *-et*: *ihr findet*."
-      fa: "بن *find-* به *-d* ختم می‌شود، پس *ihr* شناسهٔ *-et* می‌گیرد: *ihr findet*."
+      en: "The [[stamm]] *find-* ends in *-d*, so an *e* comes before the *-t* of *ihr*: *ihr findet*."
+      fa: "[[stamm]] *find-* به *-d* تمام می‌شود، پس با *ihr* پیش از *-t* یک *e* می‌آید: *ihr findet*."
       de: "Der Stamm *find-* endet auf *-d*. Bei *ihr* heißt es: *ihr findet*."
   - id: choice-2
     type: multiple-choice
@@ -148,8 +207,8 @@ questions:
     options: [sammle, sammelt, sammeln]
     answer: sammle
     explanation:
-      en: "With *ich*, *sammeln* drops the *e* of its stem: *ich sammle*."
-      fa: "*sammeln* با *ich* حرف *e* بن خود را از دست می‌دهد: *ich sammle*."
+      en: "With *ich*, *sammeln* drops the *e* of its [[stamm]]: *ich sammle*."
+      fa: "با *ich*، *e* از [[stamm]] فعل *sammeln* می‌افتد: *ich sammle*."
       de: "Bei *ich* fällt bei *sammeln* das *e* weg: *ich sammle*."
   - id: choice-3
     type: multiple-choice
@@ -157,104 +216,104 @@ questions:
     options: [tanzt, tanzst, tanze]
     answer: tanzt
     explanation:
-      en: "The stem *tanz-* ends in *-z*, so *du* adds only *-t*: *du tanzt*."
-      fa: "بن *tanz-* به *-z* ختم می‌شود، پس *du* فقط *-t* می‌گیرد: *du tanzt*."
+      en: "The [[stamm]] *tanz-* ends in *-z*, so *du* adds only *-t*: *du tanzt*."
+      fa: "[[stamm]] *tanz-* به *-z* تمام می‌شود، پس *du* فقط *-t* می‌گیرد: *du tanzt*."
       de: "Der Stamm *tanz-* endet auf *-z*. Darum bekommt *du* nur *-t*: *du tanzt*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Du ___ (arbeiten) am Samstag.
     answers: [arbeitest]
     explanation:
-      en: "The stem *arbeit-* ends in *-t*, so *du* takes *-est*: *du arbeitest*."
-      fa: "بن *arbeit-* به *-t* ختم می‌شود، پس *du* شناسهٔ *-est* می‌گیرد: *du arbeitest*."
+      en: "The [[stamm]] *arbeit-* ends in *-t*, so *du* takes *-est*: *du arbeitest*."
+      fa: "[[stamm]] *arbeit-* به *-t* تمام می‌شود، پس *du* با *-est* می‌آید: *du arbeitest*."
       de: "Der Stamm *arbeit-* endet auf *-t*. Bei *du* heißt es: *du arbeitest*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Was ___ (kosten) das Buch?
     answers: [kostet]
     explanation:
-      en: "*Das Buch* is *es*, and the stem *kost-* ends in *-t*: *es kostet*."
-      fa: "*das Buch* سوم‌شخص مفرد است (*es*) و بن *kost-* به *-t* ختم می‌شود: *es kostet*."
+      en: "*Das Buch* (the book) is *es*, and the [[stamm]] *kost-* ends in *-t*, so an *e* comes before *-t*: *es kostet*."
+      fa: "*das Buch* (کتاب) مثل *es* است. [[stamm]] *kost-* به *-t* تمام می‌شود، پس پیش از *-t* یک *e* می‌آید: *es kostet*."
       de: "*Das Buch* ist *es*. Der Stamm *kost-* endet auf *-t*: *es kostet*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: ___ (finden) du den Schlüssel?
     answers: [Findest]
     explanation:
-      en: "The stem *find-* ends in *-d*, so *du* takes *-est*: *du findest*."
-      fa: "بن *find-* به *-d* ختم می‌شود، پس *du* شناسهٔ *-est* می‌گیرد: *du findest*."
+      en: "The [[stamm]] *find-* ends in *-d*, so *du* takes *-est*: *du findest*."
+      fa: "[[stamm]] *find-* به *-d* تمام می‌شود، پس *du* با *-est* می‌آید: *du findest*."
       de: "Der Stamm *find-* endet auf *-d*. Bei *du* heißt es: *du findest*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Du ___ (reisen) gern.
     answers: [reist]
     explanation:
-      en: "The stem *reis-* ends in *-s*, so *du* adds only *-t*: *du reist*."
-      fa: "بن *reis-* به *-s* ختم می‌شود، پس *du* فقط *-t* می‌گیرد: *du reist*."
+      en: "The [[stamm]] *reis-* ends in *-s*, so *du* adds only *-t*: *du reist*."
+      fa: "[[stamm]] *reis-* به *-s* تمام می‌شود، پس *du* فقط *-t* می‌گیرد: *du reist*."
       de: "Der Stamm *reis-* endet auf *-s*. Darum bekommt *du* nur *-t*: *du reist*."
   - id: typed-gap-5
     type: typed-gap-fill
     prompt: Du ___ (sitzen) neben mir.
     answers: [sitzt]
     explanation:
-      en: "The stem *sitz-* ends in *-z*, so *du* adds only *-t*: *du sitzt*."
-      fa: "بن *sitz-* به *-z* ختم می‌شود، پس *du* فقط *-t* می‌گیرد: *du sitzt*."
+      en: "The [[stamm]] *sitz-* ends in *-z*, so *du* adds only *-t*: *du sitzt*."
+      fa: "[[stamm]] *sitz-* به *-z* تمام می‌شود، پس *du* فقط *-t* می‌گیرد: *du sitzt*."
       de: "Der Stamm *sitz-* endet auf *-z*. Darum bekommt *du* nur *-t*: *du sitzt*."
   - id: typed-gap-6
     type: typed-gap-fill
     prompt: Ich ___ (sammeln) alte Münzen.
     answers: [sammle, sammele]
     explanation:
-      en: "With *ich*, *sammeln* usually drops the *e* of its stem: *ich sammle*."
-      fa: "*sammeln* با *ich* معمولاً حرف *e* بن خود را از دست می‌دهد: *ich sammle*."
+      en: "With *ich*, *sammeln* usually drops the *e* of its [[stamm]]: *ich sammle*."
+      fa: "با *ich*، *e* از [[stamm]] فعل *sammeln* معمولاً می‌افتد: *ich sammle*."
       de: "Bei *ich* fällt bei *sammeln* meistens das *e* weg: *ich sammle*."
   - id: typed-gap-7
     type: typed-gap-fill
     prompt: Wir ___ (sammeln) Briefmarken.
     answers: [sammeln]
     explanation:
-      en: "With *wir* the form is the infinitive, with *-n* only: *wir sammeln*."
-      fa: "صرف فعل با *wir* همان مصدر است و فقط *-n* دارد: *wir sammeln*."
+      en: "With *wir* the verb looks like the [[infinitiv]], with *-n* only: *wir sammeln*."
+      fa: "با *wir* فعل مثل [[infinitiv]] است و فقط *-n* دارد: *wir sammeln*."
       de: "Bei *wir* ist die Form wie der Infinitiv, nur mit *-n*: *wir sammeln*."
   - id: true-1
     type: true-false
     prompt: Er arbeitet in einer Bank.
     answer: true
     explanation:
-      en: "The stem *arbeit-* ends in *-t*, so *er* takes *-et*: *er arbeitet*. The sentence is correct."
-      fa: "بن *arbeit-* به *-t* ختم می‌شود، پس سوم‌شخص مفرد *-et* می‌گیرد: *er arbeitet*. جمله درست است."
+      en: "The [[stamm]] *arbeit-* ends in *-t*, so *er* takes *-et*: *er arbeitet*. The sentence is correct."
+      fa: "[[stamm]] *arbeit-* به *-t* تمام می‌شود، پس *er* با *-et* می‌آید: *er arbeitet*. جمله درست است."
       de: "Der Stamm *arbeit-* endet auf *-t*: *er arbeitet*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Du heißst Anna.
     answer: false
     explanation:
-      en: "The stem *heiß-* ends in *-ß*, so *du* adds only *-t*: *Du heißt Anna*."
-      fa: "بن *heiß-* به *-ß* ختم می‌شود، پس *du* فقط *-t* می‌گیرد: *Du heißt Anna.*"
+      en: "The [[stamm]] *heiß-* ends in *-ß*, so *du* adds only *-t*: *Du heißt Anna.*"
+      fa: "[[stamm]] *heiß-* به *-ß* تمام می‌شود، پس *du* فقط *-t* می‌گیرد: *Du heißt Anna.*"
       de: "Der Stamm *heiß-* endet auf *-ß*. Richtig ist: *Du heißt Anna.*"
   - id: true-3
     type: true-false
     prompt: Ihr redet zu viel.
     answer: true
     explanation:
-      en: "The stem *red-* ends in *-d*, so *ihr* takes *-et*: *ihr redet*. The sentence is correct."
-      fa: "بن *red-* به *-d* ختم می‌شود، پس *ihr* شناسهٔ *-et* می‌گیرد: *ihr redet*. جمله درست است."
+      en: "The [[stamm]] *red-* ends in *-d*, so *ihr* takes *-et*: *ihr redet*. The sentence is correct."
+      fa: "[[stamm]] *red-* به *-d* تمام می‌شود، پس *ihr* با *-et* می‌آید: *ihr redet*. جمله درست است."
       de: "Der Stamm *red-* endet auf *-d*: *ihr redet*. Der Satz ist richtig."
   - id: error-1
     type: find-error
     prompt: Der Kurs kostt zehn Euro.
     answer: kostt
     explanation:
-      en: "The stem *kost-* ends in *-t*, so *er* takes *-et*: *Der Kurs kostet zehn Euro*."
-      fa: "بن *kost-* به *-t* ختم می‌شود، پس سوم‌شخص مفرد *-et* می‌گیرد: *Der Kurs kostet zehn Euro.*"
+      en: "*Der Kurs* (the course) is *er*, and the [[stamm]] *kost-* ends in *-t*, so *er* takes *-et*: *Der Kurs kostet zehn Euro.*"
+      fa: "*der Kurs* (کلاس) مثل *er* است. [[stamm]] *kost-* به *-t* تمام می‌شود، پس *-et* می‌آید: *Der Kurs kostet zehn Euro.*"
       de: "Der Stamm *kost-* endet auf *-t*. Richtig ist: *Der Kurs kostet zehn Euro.*"
   - id: error-2
     type: find-error
     prompt: Du sitzst am Fenster.
     answer: sitzst
     explanation:
-      en: "The stem *sitz-* ends in *-z*, so *du* adds only *-t*: *du sitzt*."
-      fa: "بن *sitz-* به *-z* ختم می‌شود، پس *du* فقط *-t* می‌گیرد: *du sitzt*."
+      en: "The [[stamm]] *sitz-* ends in *-z*, so *du* adds only *-t*: *du sitzt*."
+      fa: "[[stamm]] *sitz-* به *-z* تمام می‌شود، پس *du* فقط *-t* می‌گیرد: *du sitzt*."
       de: "Der Stamm *sitz-* endet auf *-z*. Darum bekommt *du* nur *-t*: *du sitzt*."
   - id: match-1
     type: matching
@@ -264,8 +323,8 @@ questions:
       - [wir, sammeln]
       - [ihr, sammelt]
     explanation:
-      en: "*Sammeln*: *ich sammle* without the *e*, *wir sammeln* with *-n* only; *du* and *ihr* take the usual endings."
-      fa: "*sammeln*: *ich sammle* بدون *e*، *wir sammeln* فقط با *-n*؛ *du* و *ihr* شناسه‌های معمول را می‌گیرند."
+      en: "*Sammeln*: *ich sammle* without the *e*, *wir sammeln* with *-n* only. *Du* and *ihr* take the usual [[endung|endings]]."
+      fa: "*sammeln*: *ich sammle* بدون *e*، و *wir sammeln* فقط با *-n*. *du* و *ihr* همان [[endung]] معمول را می‌گیرند."
       de: "*Sammeln*: *ich sammle* ohne *e*, *wir sammeln* nur mit *-n*. *Du* und *ihr* haben die normalen Endungen."
   - id: order-1
     type: word-order
@@ -273,8 +332,8 @@ questions:
       - [wo, arbeitest, du]
     end: "?"
     explanation:
-      en: "In a question with a question word, the verb comes second: *Wo arbeitest du?*"
-      fa: "در جملهٔ پرسشی با واژهٔ پرسشی، فعل در جایگاه دوم می‌آید: *Wo arbeitest du?*"
+      en: "In a question that starts with a [[fragewort]], the verb stands in [[position-2]]: *Wo arbeitest du?*"
+      fa: "در سؤالی که با یک [[fragewort]] شروع می‌شود، فعل در [[position-2]] می‌آید: *Wo arbeitest du?*"
       de: "In einer W-Frage steht das Verb an Position 2: *Wo arbeitest du?*"
 
 review:
