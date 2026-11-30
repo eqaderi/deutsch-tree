@@ -7,7 +7,7 @@ import { changeNode, EXAM_PART, fixtureContent, fixtureContentWith } from './fix
 
 // In the fixture, grammar-102 "Fixture plurals" ends its English and its Persian points with a point
 // that has lines: two with a label, then one without, which marks the term "plural".
-const LINES = 'nodes/grammar/grammar-102.yaml'
+const POINTS = 'nodes/grammar/grammar-102.yaml'
 
 /** Where each error is, without its message. */
 const places = (errors: { file?: string; node?: string; where?: string }[]) =>
@@ -59,7 +59,7 @@ test('search finds a node by a word that stands only in a label or in the text o
 
 test('a point with a single line is rejected: one line is no tree, so it belongs in the point', async () => {
   const content = await fixtureContentWith({
-    [LINES]: changeNode((node) => {
+    [POINTS]: changeNode((node) => {
       node.explanations.en.points[3].lines = ['Each plural is also in the table below.']
     }),
   })
@@ -68,7 +68,7 @@ test('a point with a single line is rejected: one line is no tree, so it belongs
 
   expect(report.errors).toEqual([
     {
-      file: LINES,
+      file: POINTS,
       node: 'grammar-102',
       where: 'explanations.en.points[3].lines',
       message: 'a point has at least 2 lines; write a single line as part of the point',
@@ -79,7 +79,7 @@ test('a point with a single line is rejected: one line is no tree, so it belongs
 
 test('lines under the main point are rejected: the main point stays a short lead', async () => {
   const content = await fixtureContentWith({
-    [LINES]: changeNode((node) => {
+    [POINTS]: changeNode((node) => {
       node.explanations.en.rule = {
         text: 'A fixture noun has its own plural form.',
         lines: ['Many end in *-e*.', 'Some end in *-en*.'],
@@ -91,7 +91,7 @@ test('lines under the main point are rejected: the main point stays a short lead
 
   expect(report.errors).toEqual([
     {
-      file: LINES,
+      file: POINTS,
       node: 'grammar-102',
       where: 'explanations.en.rule',
       message: 'is the main point: one short text, with no lines under it; lines go under a point',
@@ -120,7 +120,7 @@ test('lines in an exam-part node are rejected: points and their lines belong to 
 
 test('unmarked German or a misspelling in a Persian label or line is rejected', async () => {
   const content = await fixtureContentWith({
-    [LINES]: changeNode((node) => {
+    [POINTS]: changeNode((node) => {
       node.explanations.fa.points[2].lines[0].label = 'بیشتر اسم‌های der'
       node.explanations.fa.points[2].lines[2] = 'هر [[plural]] در جدول پایین هم آمده است، با کلمه ها.'
     }),
@@ -129,8 +129,8 @@ test('unmarked German or a misspelling in a Persian label or line is rejected', 
   const { report } = await compileContent(content)
 
   expect(places(report.errors)).toEqual([
-    { file: LINES, node: 'grammar-102', where: 'explanations.fa.points[2].lines[0].label' },
-    { file: LINES, node: 'grammar-102', where: 'explanations.fa.points[2].lines[2]' },
+    { file: POINTS, node: 'grammar-102', where: 'explanations.fa.points[2].lines[0].label' },
+    { file: POINTS, node: 'grammar-102', where: 'explanations.fa.points[2].lines[2]' },
   ])
   expect(report.errors[0]?.message).toContain('German outside asterisks: "der"')
 })
@@ -138,7 +138,7 @@ test('unmarked German or a misspelling in a Persian label or line is rejected', 
 test('a term marked in a line counts like a term in a point: it may stand there, and must name a term of the glossary', async () => {
   // grammar-102 marks "plural" in a line, and compiles (the first test above).
   const content = await fixtureContentWith({
-    [LINES]: changeNode((node) => {
+    [POINTS]: changeNode((node) => {
       node.explanations.en.points[3].lines[0].label = 'Mostly [[gender]]'
     }),
   })
@@ -146,7 +146,7 @@ test('a term marked in a line counts like a term in a point: it may stand there,
   const { report } = await compileContent(content)
 
   expect(places(report.errors)).toEqual([
-    { file: LINES, node: 'grammar-102', where: 'explanations.en.points[3].lines[0].label' },
+    { file: POINTS, node: 'grammar-102', where: 'explanations.en.points[3].lines[0].label' },
   ])
   expect(report.errors[0]?.message).toContain('gender')
 })
