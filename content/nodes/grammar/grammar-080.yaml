@@ -17,24 +17,40 @@ explanations:
     rule: |
       English asks with "which" before a noun: "Which bus goes to the station?" German does the same with *welch-*: *Welcher Bus fährt zum Bahnhof?* *Welch-* is a [[frageartikel]], and it asks for one out of several.
     points:
-      - |
-        Its ending is the last letter of the [[artikel]], just as with *dieser*: *der* → *welcher*, *die* → *welche*, *das* → *welches*. In the [[plural]] it is *die*, so *welche*.
+      - text: "Its ending is the last letter of the [[artikel]], just as with *dieser*:"
+        lines:
+          - label: "*der*"
+            text: "*welcher*"
+          - label: "*die*"
+            text: "*welche*"
+          - label: "*das*"
+            text: "*welches*"
+          - label: "*die* in the [[plural]]"
+            text: "*welche*"
       - |
         In the [[akkusativ]] only the form before a noun with *der* changes. As *der* becomes *den*, *welcher* becomes *welchen*: *Welchen Film meinst du?*
       - |
-        *Welch-* and its noun stand first, together. The verb comes next, in [[position-2]], and then the [[subjekt]], as with any [[fragewort]].
+        🧩 *Welch-* and its noun stand first, together. The verb comes next, in [[position-2]], and then the [[subjekt]], as with any [[fragewort]].
       - |
         The answer often uses *dieser* or *der*: *Welchen Kuchen möchtest du? – Den mit Äpfeln.*
   fa:
     rule: |
       در فارسی «کدام» پیش از اسم می‌آید: «کدام اتوبوس». در زبان آلمانی به‌جای «کدام» کلمهٔ *welch-* می‌آید: *Welcher Bus fährt zum Bahnhof?* (کدام اتوبوس به ایستگاه قطار می‌رود؟) *welch-* یک [[frageartikel]] است و با آن یکی را از میان چند چیز می‌پرسید.
     points:
-      - |
-        آخر *welch-* همان حرف آخر [[artikel]] اسم است، درست مثل *dieser*: *der* می‌شود *welcher*، *die* می‌شود *welche* و *das* می‌شود *welches*. در [[plural]] *die* است، پس *welche*. «کدام» در فارسی همیشه یکی است، ولی *welch-* با هر اسم عوض می‌شود.
+      - text: "آخر *welch-* همان حرف آخر [[artikel]] اسم است، درست مثل *dieser*. «کدام» در فارسی همیشه یکی است، ولی *welch-* با هر اسم عوض می‌شود:"
+        lines:
+          - label: "*der*"
+            text: "*welcher*"
+          - label: "*die*"
+            text: "*welche*"
+          - label: "*das*"
+            text: "*welches*"
+          - label: "*die* در [[plural]]"
+            text: "*welche*"
       - |
         در [[akkusativ]] فقط پیش از اسمی که با *der* می‌آید چیزی عوض می‌شود. همان‌طور که *der* می‌شود *den*، *welcher* هم می‌شود *welchen*: *Welchen Film meinst du?* (منظورت کدام فیلم است؟)
       - |
-        *welch-* و اسمش با هم اول جمله می‌آیند. بعد فعل در [[position-2]] می‌آید و بعد [[subjekt]]، مثل سؤال با هر [[fragewort]] دیگر.
+        🧩 *welch-* و اسمش با هم اول جمله می‌آیند. بعد فعل در [[position-2]] می‌آید و بعد [[subjekt]]، مثل سؤال با هر [[fragewort]] دیگر.
       - |
         در جواب اغلب *dieser* یا *der* می‌آید: *Welchen Kuchen möchtest du? – Den mit Äpfeln.* (کدام کیک را می‌خواهی؟ – کیک سیب را).
   de:
