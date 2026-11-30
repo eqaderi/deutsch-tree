@@ -1,4 +1,5 @@
-import { readsLeftToRight, startsOnTheRight } from './direction.ts'
+import type { ContentIndex } from '../../src/content-model/index.ts'
+import { readsLeftToRight, roomAroundGerman, startsOnTheRight } from './direction.ts'
 import { expect, test } from './test.ts'
 
 test('a learner switches to Persian: the page reads right to left, the German inside it left to right', async ({
@@ -45,6 +46,49 @@ test('a learner switches to Persian: the page reads right to left, the German in
 
   // An example sentence starts at the same edge as its Persian translation.
   expect(await startsOnTheRight(german.filter({ hasText: 'Ich wohne in Berlin.' }))).toBe(true)
+})
+
+test('in Persian, German keeps its room from the Persian around it: before a plural ending, and in a link', async ({
+  page,
+}) => {
+  // Titles as the real content writes them: a German name with the Persian plural ending after a
+  // half-space (content/persian-style.md, §3), and German between Persian words.
+  await page.route('**/content/index.json', async (route) => {
+    const index: ContentIndex = await (await route.fetch()).json()
+    for (const node of index.nodes) {
+      if (node.id === 'grammar-001') {
+        node.title.fa = [{ de: 'Modalverb' }, '‌های آزمایشی']
+        node.prerequisites = ['grammar-010']
+      }
+      if (node.id === 'grammar-010') node.title.fa = ['تمرین با ', { de: 'du' }, ' و ', { de: 'Sie' }]
+    }
+    await route.fulfill({ json: index })
+  })
+  await page.goto('./#/node/grammar-001')
+  await page.getByRole('button', { name: 'فارسی' }).click()
+
+  // The ending stands apart from the German name, as a half-space shows it between Persian letters.
+  const title = page.getByRole('heading', { level: 1 })
+  await expect(title).toHaveText('Modalverb‌های آزمایشی')
+  expect((await roomAroundGerman(title.locator('[lang="de"]'))).after).toBeGreaterThanOrEqual(2)
+
+  // A title in a link keeps the spaces between its German and its Persian words, here and in the overview.
+  const link = page.getByRole('region', { name: 'پیش‌نیازها' }).getByRole('link')
+  const room = await roomAroundGerman(link.locator('[lang="de"]', { hasText: 'du' }))
+  expect(room.before).toBeGreaterThanOrEqual(2)
+  expect(room.after).toBeGreaterThanOrEqual(2)
+  await page.goto('./#/overview')
+  const inOverview = page.getByRole('heading', { level: 4 }).filter({ hasText: 'تمرین با' })
+  expect((await roomAroundGerman(inOverview.locator('[lang="de"]', { hasText: 'du' }))).before).toBeGreaterThanOrEqual(
+    2,
+  )
+  await page.goto('./#/node/grammar-001')
+
+  // The same ending after a marked term in an explanation.
+  await link.click()
+  const point = page.getByRole('region', { name: 'قاعده' }).getByRole('listitem').nth(1)
+  await expect(point).toContainText('Umlaut‌ها روی آن نمی‌آیند')
+  expect((await roomAroundGerman(point.locator('[lang="de"]', { hasText: 'Umlaut' }))).after).toBeGreaterThanOrEqual(2)
 })
 
 test('the language choice is remembered after a reload', async ({ page }) => {
