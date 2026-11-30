@@ -229,7 +229,7 @@ import { buildPack } from '../../src/pack-builder/index.ts'
 import { fixtureBook, writeFixtureBook } from '../pack-builder/fixture.ts'
 
 const book = await writeFixtureBook(fixtureBook())
-const { packDir } = await buildPack({
+const { written } = await buildPack({
   examPdf: book.examPdf,
   answerKeyPdf: book.answerKeyPdf,
   audioDir: book.audioDir,
@@ -239,8 +239,8 @@ const { packDir } = await buildPack({
 ```
 
 That pack has two exams of twelve pages each with the full B1 structure, eight silent MP3
-recordings, and one repair. Its right answers are the lines of `fixtureBook()`. Pass `zip: true`
-to `buildPack` to get the book zip instead of the folder (`zipFile` in the result).
+recordings, and one repair. Its right answers are the lines of `fixtureBook()`. `written` is the
+pack folder; pass `zip: true` to `buildPack` to get the book zip instead.
 
 The browser tests get the same book as a zip: `tests/browser/fixture-book-zip.ts` runs the build
 command on it and writes the zip to `FIXTURE_BOOK_ZIP` (`.browser-test/books/fixture-book.zip`).

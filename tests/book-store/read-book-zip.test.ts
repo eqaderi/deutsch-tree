@@ -18,7 +18,7 @@ let entries: Unzipped
 
 beforeAll(async () => {
   const book = await writeFixtureBook(fixtureBook())
-  const { zipFile } = await buildPack({
+  const { written } = await buildPack({
     examPdf: book.examPdf,
     answerKeyPdf: book.answerKeyPdf,
     audioDir: book.audioDir,
@@ -26,7 +26,7 @@ beforeAll(async () => {
     outDir: await mkdtemp(path.join(tmpdir(), 'deutsch-tree-book-zip-')),
     zip: true,
   })
-  zip = new Uint8Array(await readFile(zipFile as string))
+  zip = new Uint8Array(await readFile(written as string))
   entries = unzipSync(zip)
 })
 

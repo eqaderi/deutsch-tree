@@ -88,10 +88,8 @@ export interface PackBuildReport {
 
 export interface PackBuildResult {
   report: PackBuildReport
-  /** The finished pack folder, or null when there were errors or a zip was asked for. */
-  packDir: string | null
-  /** The finished book zip, or null when there were errors or a folder was asked for. */
-  zipFile: string | null
+  /** The finished book zip, or pack folder; null when there were errors. */
+  written: string | null
 }
 
 function headingsOf(exams: ExamOutline[]): FoundHeading[] {
@@ -189,8 +187,7 @@ export async function buildPack(options: PackBuildOptions): Promise<PackBuildRes
   let repairs: PackAnswerRepair[] = []
   const failed = (): PackBuildResult => ({
     report: { ok: false, errors, headings, repairs, pack: null },
-    packDir: null,
-    zipFile: null,
+    written: null,
   })
   const problem = (source: ProblemSource, message: string) => errors.push({ source, message })
 
@@ -209,15 +206,9 @@ export async function buildPack(options: PackBuildOptions): Promise<PackBuildRes
     )
     return failed()
   }
-  const packDir = path.join(options.outDir, id)
-  const zipFile = bookZipFile(options.outDir, id)
-  if (!options.replace && (await exists(options.zip ? zipFile : packDir))) {
-    problem(
-      'output',
-      options.zip
-        ? `The book zip ${zipFile} already exists. Remove it, or build again with --replace`
-        : `The pack folder ${packDir} already exists. Remove it, or build again with --replace`,
-    )
+  const written = options.zip ? bookZipFile(options.outDir, id) : path.join(options.outDir, id)
+  if (!options.replace && (await exists(written))) {
+    problem('output', `${written} already exists. Remove it, or build again with --replace`)
   }
 
   let exams: ExamPages[]
@@ -308,10 +299,10 @@ export async function buildPack(options: PackBuildOptions): Promise<PackBuildRes
     await writeFile(path.join(building, PACK_DESCRIPTION_FILE), `${JSON.stringify(description, null, 2)}\n`)
     await writeFile(path.join(building, PACK_ANSWER_KEY_FILE), `${JSON.stringify(answerKey, null, 2)}\n`)
     if (options.zip) {
-      await writeBookZip(building, description, zipFile)
+      await writeBookZip(building, description, written)
     } else {
-      if (options.replace) await rm(packDir, { recursive: true, force: true })
-      await rename(building, packDir)
+      if (options.replace) await rm(written, { recursive: true, force: true })
+      await rename(building, written)
     }
   } catch (error) {
     problem('output', `The pack could not be written: ${(error as Error).message}`)
@@ -320,8 +311,7 @@ export async function buildPack(options: PackBuildOptions): Promise<PackBuildRes
     await rm(building, { recursive: true, force: true })
   }
 
-  const report = { ok: true, errors, headings, repairs, pack: description }
-  return options.zip ? { report, packDir: null, zipFile } : { report, packDir, zipFile: null }
+  return { report: { ok: true, errors, headings, repairs, pack: description }, written }
 }
 
 // ---------------------------------------------------------------------------

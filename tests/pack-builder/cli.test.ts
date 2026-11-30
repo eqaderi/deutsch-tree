@@ -161,7 +161,7 @@ test('a pack folder that is already built becomes the same zip as a direct build
   ])
   // A book built before there were zips: a pack folder in a packs folder.
   const packs = await mkdtemp(path.join(tmpdir(), 'deutsch-tree-packs-'))
-  const { packDir } = await buildPack({
+  const { written } = await buildPack({
     examPdf: book.examPdf,
     answerKeyPdf: book.answerKeyPdf,
     audioDir: book.audioDir,
@@ -169,9 +169,9 @@ test('a pack folder that is already built becomes the same zip as a direct build
     outDir: packs,
   })
   // A file the system left in the folder is not part of the book.
-  await writeFile(path.join(packDir as string, '.DS_Store'), 'not a book file')
+  await writeFile(path.join(written as string, '.DS_Store'), 'not a book file')
 
-  const { code, output, project } = await run(['--folder', packDir as string])
+  const { code, output, project } = await run(['--folder', written as string])
 
   expect(output).toContain(path.join('private', 'fixture-book.zip'))
   expect(code).toBe(0)
@@ -185,17 +185,17 @@ test('a pack folder that is already built becomes the same zip as a direct build
 
 test('a pack folder with a missing recording or a broken answer key gives no zip', async () => {
   const book = await writeFixtureBook(fixtureBook())
-  const { packDir } = await buildPack({
+  const { written } = await buildPack({
     examPdf: book.examPdf,
     answerKeyPdf: book.answerKeyPdf,
     audioDir: book.audioDir,
     name: 'Fixture book',
     outDir: await mkdtemp(path.join(tmpdir(), 'deutsch-tree-packs-')),
   })
-  await rm(path.join(packDir as string, 'exams', '02', 'hoeren-3.mp3'))
-  await writeFile(path.join(packDir as string, 'answers.json'), '{"format": 1, "exams": []}')
+  await rm(path.join(written as string, 'exams', '02', 'hoeren-3.mp3'))
+  await writeFile(path.join(written as string, 'answers.json'), '{"format": 1, "exams": []}')
 
-  const { code, output, project } = await run(['--folder', packDir as string])
+  const { code, output, project } = await run(['--folder', written as string])
 
   expect(code).toBe(1)
   expect(output).toContain('No zip was written')

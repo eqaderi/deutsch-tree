@@ -94,7 +94,7 @@ if (values.folder !== undefined) {
       )
     : undefined
 
-  const { report, zipFile } = await buildPack({
+  const { report, written } = await buildPack({
     examPdf: exam,
     answerKeyPdf: key,
     audioDir: audio,
@@ -106,7 +106,7 @@ if (values.folder !== undefined) {
     zip: true,
   })
 
-  const text = formatReport(report, zipFile)
+  const text = formatReport(report, written)
   if (report.ok) console.log(text)
   else console.error(text)
   process.exitCode = report.ok ? 0 : 1
