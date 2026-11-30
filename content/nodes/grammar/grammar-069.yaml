@@ -14,23 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      To say whose something is, spoken German mostly uses *von* + *Dativ*
-      instead of the *Genitiv*: *das Auto von meinem Vater* (my father's
-      car). The thing comes first, the owner after *von*. *Von dem* is
-      shortened to *vom*: *das Zimmer vom Kind*. With a name you can say
-      *Karls Freunde* or *Freunde von Karl*; both mean the same. In the
-      plural without an article only *von* works: *die Preise von
-      Wohnungen*.
+    rule: |
+      English says "my father's car" or "the car of my father". In speech, German mostly uses the second shape, with *von* + [[dativ]] instead of the [[genitiv]]: *das Auto von meinem Vater*. The thing comes first, and the owner after *von*.
+    points:
+      - |
+        After *von* always comes the [[dativ]]: *mein Vater* becomes *meinem Vater*, *die Lehrerin* becomes *der Lehrerin*.
+      - |
+        *Von dem* is shortened to *vom*: *das Zimmer vom Kind*.
+      - |
+        With a name both shapes are right and mean the same: *Karls Freunde* and *Freunde von Karl*.
+      - |
+        In the [[plural]] without an [[artikel]], only *von* works: *die Preise von Wohnungen* (flat prices).
   fa:
-    rule: >
-      برای گفتن این‌که چیزی مال کیست، آلمانیِ گفتاری بیشتر *von* را با حالت
-      *Dativ* به کار می‌برد، نه حالت *Genitiv* (حالت ملکی) را: *das Auto von
-      meinem Vater* (ماشین پدرم). اول خود چیز می‌آید و صاحب آن پس از *von*.
-      *von dem* کوتاه می‌شود: *vom*، مانند *das Zimmer vom Kind*. با نام
-      اشخاص هم *Karls Freunde* درست است و هم *Freunde von Karl*؛ معنای هر
-      دو یکی است. در جمعِ بدون حرف تعریف فقط *von* به کار می‌رود: *die Preise
-      von Wohnungen*. ترتیب *von* مانند فارسی است: اول چیز، سپس صاحب آن.
+    rule: |
+      در فارسی می‌گوییم «ماشین پدرم»: اول چیز، بعد صاحبش. آلمانی‌زبان‌ها هم در حرف زدن بیشتر همین ترتیب را به کار می‌برند و *von* (از) را بین آن دو می‌گذارند: *das Auto von meinem Vater*. این شکل جای [[genitiv]] را می‌گیرد.
+    points:
+      - |
+        بعد از *von* همیشه [[dativ]] می‌آید: *mein Vater* می‌شود *meinem Vater* و *die Lehrerin* می‌شود *der Lehrerin*.
+      - |
+        *von dem* کوتاه می‌شود و *vom* می‌شود: *das Zimmer vom Kind* (اتاق بچه).
+      - |
+        با اسم آدم‌ها هر دو شکل درست است و یک معنا دارد: *Karls Freunde* و *Freunde von Karl* (دوستان کارل).
+      - |
+        در [[plural]] بدون [[artikel]] فقط *von* به کار می‌رود: *die Preise von Wohnungen* (قیمت آپارتمان‌ها).
   de:
     rule: >
       Wem gehört etwas? Beim Sprechen sagt man meistens *von* + Dativ statt
@@ -39,6 +45,42 @@ explanations:
       Zimmer vom Kind*. Bei Namen geht beides: *Karls Freunde* oder *Freunde
       von Karl*. Im Plural ohne Artikel geht nur *von*: *die Preise von
       Wohnungen*.
+
+# The same owner twice: with the Genitiv -s before the thing, and with von
+# after it. The owner is shaded; under each part, owner or thing.
+diagrams:
+  - caption:
+      en: >
+        *Peters Haus* and *das Haus von Peter* mean the same. With *von*, the
+        thing comes first and the owner after it. The owner is shaded.
+      fa: >
+        *Peters Haus* و *das Haus von Peter* یک معنا دارند. با *von* اول چیز
+        می‌آید و بعد صاحبش، مثل «خانهٔ پیتر» در فارسی. صاحب رنگی است.
+      de: >
+        *Peters Haus* und *das Haus von Peter* sind gleich. Mit *von* kommt
+        zuerst die Sache, dann die Person. Die Person ist farbig.
+    labels:
+      owner: { en: owner, fa: صاحب, de: Person }
+      thing: { en: thing, fa: چیز, de: Sache }
+    svg: |
+      <svg viewBox="0 0 320 160">
+        <!-- Peters Haus: the owner first (Genitiv) -->
+        <rect class="shade" x="2" y="8" width="96" height="40"/>
+        <rect class="surface" x="102" y="8" width="80" height="40"/>
+        <text class="label" x="50" y="34" text-anchor="middle">Peters</text>
+        <text class="label" x="142" y="34" text-anchor="middle">Haus</text>
+        <text class="note" x="254" y="34" text-anchor="middle">Genitiv</text>
+        <text class="note" x="50" y="66" text-anchor="middle">{{owner}}</text>
+        <text class="note" x="142" y="66" text-anchor="middle">{{thing}}</text>
+        <!-- das Haus von Peter: the thing first -->
+        <rect class="surface" x="2" y="90" width="104" height="40"/>
+        <rect class="shade" x="110" y="90" width="120" height="40"/>
+        <text class="label" x="54" y="116" text-anchor="middle">das Haus</text>
+        <text class="label" x="170" y="116" text-anchor="middle">von Peter</text>
+        <text class="note" x="276" y="116" text-anchor="middle">von + Dativ</text>
+        <text class="note" x="54" y="148" text-anchor="middle">{{thing}}</text>
+        <text class="note" x="170" y="148" text-anchor="middle">{{owner}}</text>
+      </svg>
 
 table:
   columns:
@@ -85,26 +127,26 @@ mistakes:
   - wrong: Das ist das Auto von mein Vater.
     right: Das ist das Auto von meinem Vater.
     why:
-      en: "*Von* always takes the *Dativ*: *mein Vater* becomes *meinem Vater*."
-      fa: "*von* همیشه با حالت *Dativ* می‌آید: *mein Vater* به *meinem Vater* تبدیل می‌شود."
+      en: "*Von* always takes the [[dativ]]: *mein Vater* becomes *meinem Vater*."
+      fa: "*von* همیشه با [[dativ]] می‌آید: *mein Vater* می‌شود *meinem Vater*."
       de: "Nach *von* steht immer der Dativ: *mein Vater* wird zu *meinem Vater*."
   - wrong: Das Zimmer von das Kind ist klein.
     right: Das Zimmer vom Kind ist klein.
     why:
-      en: "*Das Kind* in the *Dativ* is *dem Kind*, and *von dem* is shortened to *vom*."
-      fa: "*das Kind* در حالت *Dativ* می‌شود *dem Kind* و *von dem* کوتاه می‌شود: *vom*."
+      en: "In the [[dativ]], *das Kind* is *dem Kind*, and *von dem* is shortened to *vom*."
+      fa: "*das Kind* در [[dativ]] می‌شود *dem Kind*، و *von dem* کوتاه می‌شود: *vom Kind*."
       de: "*Das Kind* im Dativ: *dem Kind*. *Von dem* sagt man kurz: *vom*."
   - wrong: Das ist von Karl das Fahrrad.
     right: Das ist das Fahrrad von Karl.
     why:
-      en: "The thing comes first, the owner after it: *das Fahrrad von Karl*, or *Karls Fahrrad*."
-      fa: "اول چیز می‌آید و صاحب آن پس از آن: *das Fahrrad von Karl*، یا *Karls Fahrrad*."
+      en: "The thing comes first and the owner after it: *das Fahrrad von Karl*, or *Karls Fahrrad*."
+      fa: "اول چیز می‌آید و بعد صاحبش: *das Fahrrad von Karl*، یا *Karls Fahrrad*."
       de: "Zuerst die Sache, dann die Person: *das Fahrrad von Karl* oder *Karls Fahrrad*."
   - wrong: Die Tasche von die Lehrerin ist neu.
     right: Die Tasche von der Lehrerin ist neu.
     why:
-      en: "After *von* comes the *Dativ*: *die Lehrerin* becomes *der Lehrerin*."
-      fa: "پس از *von* حالت *Dativ* می‌آید: *die Lehrerin* به *der Lehrerin* تبدیل می‌شود."
+      en: "After *von* comes the [[dativ]]: *die Lehrerin* becomes *der Lehrerin*."
+      fa: "بعد از *von*، [[dativ]] می‌آید: *die Lehrerin* می‌شود *der Lehrerin*."
       de: "Nach *von* steht der Dativ: *die Lehrerin* wird zu *der Lehrerin*."
 
 questions:
@@ -114,8 +156,8 @@ questions:
     options: [meinem, mein, meinen]
     answer: meinem
     explanation:
-      en: "*Von* takes the *Dativ*; *Vater* is masculine: *von meinem Vater*."
-      fa: "*von* با حالت *Dativ* می‌آید و *Vater* اسم مذکر است: *von meinem Vater*."
+      en: "*Von* takes the [[dativ]], and *Vater* goes with *der*: *von meinem Vater*."
+      fa: "*von* با [[dativ]] می‌آید. *Vater* با *der* می‌آید، پس می‌شود *von meinem Vater*."
       de: "Nach *von* steht der Dativ. *Vater* ist maskulin: *von meinem Vater*."
   - id: gap-2
     type: gap-fill
@@ -123,8 +165,8 @@ questions:
     options: [der, die, dem]
     answer: der
     explanation:
-      en: "*Die Lehrerin* in the *Dativ* is *der Lehrerin*."
-      fa: "*die Lehrerin* در حالت *Dativ* می‌شود *der Lehrerin*."
+      en: "After *von* comes the [[dativ]]: *die Lehrerin* becomes *der Lehrerin*."
+      fa: "بعد از *von*، [[dativ]] می‌آید: *die Lehrerin* می‌شود *der Lehrerin*."
       de: "*Die Lehrerin* im Dativ: *der Lehrerin*."
   - id: gap-3
     type: gap-fill
@@ -132,8 +174,8 @@ questions:
     options: [vom, von, von das]
     answer: vom
     explanation:
-      en: "*Von* + *dem Kind* is shortened to *vom Kind*."
-      fa: "*von* + *dem Kind* کوتاه می‌شود: *vom Kind*."
+      en: "*Von dem Kind* is shortened to *vom Kind*."
+      fa: "*von dem Kind* کوتاه می‌شود: *vom Kind*."
       de: "*Von* + *dem Kind* sagt man kurz: *vom Kind*."
   - id: gap-4
     type: gap-fill
@@ -141,8 +183,8 @@ questions:
     options: [meinen, meine, meiner]
     answer: meinen
     explanation:
-      en: "*Von* takes the *Dativ*, and the plural is *meinen Eltern*."
-      fa: "*von* با حالت *Dativ* می‌آید و شکل جمع آن *meinen Eltern* است."
+      en: "*Von* takes the [[dativ]], and in the [[plural]] that is *meinen Eltern*."
+      fa: "*von* با [[dativ]] می‌آید. در [[plural]] این می‌شود *meinen Eltern*."
       de: "Nach *von* steht der Dativ. Im Plural: *meinen Eltern*."
   - id: choice-1
     type: multiple-choice
@@ -168,24 +210,24 @@ questions:
     options: [von meiner, von meine, vom meiner]
     answer: von meiner
     explanation:
-      en: "*Von* takes the *Dativ*; *Schwester* is feminine: *von meiner Schwester*. *Vom* already holds *dem*."
-      fa: "*von* با حالت *Dativ* می‌آید و *Schwester* اسم مؤنث است: *von meiner Schwester*. *vom* خودش *dem* را در خود دارد."
+      en: "*Von* takes the [[dativ]], and *Schwester* goes with *die*: *von meiner Schwester*. *Vom* already holds *dem*, so it cannot stand before *meiner*."
+      fa: "*von* با [[dativ]] می‌آید. *Schwester* با *die* می‌آید، پس می‌شود *von meiner Schwester*. *vom* خودش *dem* را دارد، پس پیش از *meiner* نمی‌آید."
       de: "Nach *von* steht der Dativ. *Schwester* ist feminin: *von meiner Schwester*. In *vom* steckt schon *dem*."
   - id: true-1
     type: true-false
     prompt: Das ist das Fahrrad von meinem Bruder.
     answer: true
     explanation:
-      en: "*Von* + *Dativ*: *von meinem Bruder*. The sentence is correct."
-      fa: "*von* با حالت *Dativ*: *von meinem Bruder*. جمله درست است."
+      en: "After *von* comes the [[dativ]]: *von meinem Bruder*. The sentence is correct."
+      fa: "بعد از *von*، [[dativ]] آمده است: *von meinem Bruder*. جمله درست است."
       de: "*Von* + Dativ: *von meinem Bruder*. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Das Auto von meine Mutter ist rot.
     answer: false
     explanation:
-      en: "After *von* comes the *Dativ*: *von meiner Mutter*."
-      fa: "پس از *von* حالت *Dativ* می‌آید: *von meiner Mutter*."
+      en: "After *von* comes the [[dativ]]: *von meiner Mutter*."
+      fa: "بعد از *von*، [[dativ]] می‌آید: *von meiner Mutter*."
       de: "Nach *von* steht der Dativ: *von meiner Mutter*."
   - id: true-3
     type: true-false
@@ -201,23 +243,23 @@ questions:
     answer: false
     explanation:
       en: "The thing comes first, the owner after it: *Das ist die Jacke von Lisa.*"
-      fa: "اول چیز می‌آید و صاحب آن پس از آن: *Das ist die Jacke von Lisa.*"
+      fa: "اول چیز می‌آید و بعد صاحبش: *Das ist die Jacke von Lisa.*"
       de: "Zuerst die Sache, dann die Person: *Das ist die Jacke von Lisa.*"
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Das ist das Handy ___ (von / mein Bruder).
     answers: [von meinem Bruder, von meinem]
     explanation:
-      en: "*Von* takes the *Dativ*: *von meinem Bruder*."
-      fa: "*von* با حالت *Dativ* می‌آید: *von meinem Bruder*."
+      en: "*Von* takes the [[dativ]]: *von meinem Bruder*."
+      fa: "*von* با [[dativ]] می‌آید: *von meinem Bruder*."
       de: "Nach *von* steht der Dativ: *von meinem Bruder*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Wie heißt die Tochter ___ (von / deine Freundin)?
     answers: [von deiner Freundin, von deiner]
     explanation:
-      en: "*Freundin* is feminine: *von deiner Freundin*."
-      fa: "*Freundin* اسم مؤنث است: *von deiner Freundin*."
+      en: "*Freundin* goes with *die*, so in the [[dativ]] it is *von deiner Freundin*."
+      fa: "*Freundin* با *die* می‌آید، پس در [[dativ]] می‌شود *von deiner Freundin*."
       de: "*Freundin* ist feminin: *von deiner Freundin*."
   - id: typed-gap-3
     type: typed-gap-fill
@@ -225,7 +267,7 @@ questions:
     answers: [vom Kind, von dem Kind, vom, von dem]
     explanation:
       en: "*Von* + *dem Kind*, almost always said as *vom Kind*."
-      fa: "*von* + *dem Kind* که تقریباً همیشه کوتاه می‌شود: *vom Kind*."
+      fa: "*von dem Kind*، که تقریباً همیشه کوتاه می‌شود: *vom Kind*."
       de: "*Von* + *dem Kind*. Kurz sagt man fast immer *vom Kind*."
   - id: typed-1
     type: typed-answer
@@ -233,31 +275,31 @@ questions:
     answers: [das Haus von Peter]
     explanation:
       en: "The thing first, then *von* and the name: *das Haus von Peter*."
-      fa: "اول چیز، سپس *von* و نام: *das Haus von Peter*."
+      fa: "اول چیز، بعد *von* و اسم آدم: *das Haus von Peter*."
       de: "Zuerst die Sache, dann *von* und der Name: *das Haus von Peter*."
   - id: typed-2
     type: typed-answer
     prompt: "Mit von: Marias Eltern"
     answers: [die Eltern von Maria]
     explanation:
-      en: "The thing first, then *von* and the name: *die Eltern von Maria*."
-      fa: "اول چیز، سپس *von* و نام: *die Eltern von Maria*."
+      en: "First *die Eltern*, then *von* and the name: *die Eltern von Maria*."
+      fa: "اول *die Eltern*، بعد *von* و اسم آدم: *die Eltern von Maria*."
       de: "Zuerst die Personen, dann *von* und der Name: *die Eltern von Maria*."
   - id: error-1
     type: find-error
     prompt: Das ist der Garten von unsere Nachbarin.
     answer: unsere
     explanation:
-      en: "After *von* comes the *Dativ*: *von unserer Nachbarin*."
-      fa: "پس از *von* حالت *Dativ* می‌آید: *von unserer Nachbarin*."
+      en: "After *von* comes the [[dativ]]: *von unserer Nachbarin*."
+      fa: "بعد از *von*، [[dativ]] می‌آید: *von unserer Nachbarin*."
       de: "Nach *von* steht der Dativ: *von unserer Nachbarin*."
   - id: error-2
     type: find-error
     prompt: Die Farbe von das Auto ist schön.
     answer: das
     explanation:
-      en: "*Von* takes the *Dativ*: *von dem Auto*, almost always said as *vom Auto*."
-      fa: "*von* با حالت *Dativ* می‌آید: *von dem Auto* که تقریباً همیشه کوتاه می‌شود: *vom Auto*."
+      en: "*Von* takes the [[dativ]]: *von dem Auto*, almost always said as *vom Auto*."
+      fa: "*von* با [[dativ]] می‌آید: *von dem Auto*، که تقریباً همیشه کوتاه می‌شود: *vom Auto*."
       de: "Nach *von* steht der Dativ: *von dem Auto*. Kurz sagt man fast immer *vom Auto*."
   - id: match-1
     type: matching
@@ -266,8 +308,8 @@ questions:
       - [die Tasche ___ Mutter, von der]
       - [das Haus ___ Eltern, von den]
     explanation:
-      en: "*Von* + *Dativ*: *vom Vater* (*von dem*), *von der Mutter*, and plural *von den Eltern*."
-      fa: "*von* با حالت *Dativ*: *vom Vater* (*von dem*)، *von der Mutter* و برای جمع *von den Eltern*."
+      en: "After *von* comes the [[dativ]]: *vom Vater* (*von dem*), *von der Mutter*, and in the [[plural]] *von den Eltern*."
+      fa: "بعد از *von*، [[dativ]] می‌آید: *vom Vater* (یعنی *von dem*)، *von der Mutter* و در [[plural]] *von den Eltern*."
       de: "*Von* + Dativ: *vom Vater* (*von dem*), *von der Mutter* und im Plural *von den Eltern*."
 
 review:

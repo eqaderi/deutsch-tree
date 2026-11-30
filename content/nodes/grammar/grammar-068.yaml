@@ -14,25 +14,29 @@ title:
 
 explanations:
   en:
-    rule: >
-      When a verb has a *Dativ* and an *Akkusativ* object, the order depends
-      on whether they are nouns or pronouns. Two nouns: the *Dativ* comes
-      first, *Ich gebe dem Kind den Ball.* A pronoun comes before a noun,
-      whatever its case: *Ich gebe ihm den Ball. Ich gebe ihn dem Kind.* Two
-      pronouns: the *Akkusativ* comes first, *Ich gebe ihn ihm.* In short:
-      pronouns first, and of two pronouns the *Akkusativ* first. Pronouns
-      also stand right after the verb, before a time such as *gestern*: *Er
-      hat ihn ihr gestern geschenkt.*
+    rule: |
+      When a verb has one [[objekt]] in the [[dativ]] and one in the [[akkusativ]], their order depends on whether each is a noun or a pronoun. In short: a pronoun comes before a noun, and of two pronouns the [[akkusativ]] comes first.
+    points:
+      - |
+        With two nouns, the [[dativ]] comes first, as in English "give the child the ball": *Ich gebe dem Kind den Ball.*
+      - |
+        A [[personalpronomen]] such as *ihm* or *ihn* comes before a noun, whatever its case: *Ich gebe ihm den Ball.* and *Ich gebe ihn dem Kind.*
+      - |
+        With two pronouns, the [[akkusativ]] comes first, as in English "give it to him": *Ich gebe ihn ihm.*
+      - |
+        Pronouns stand right after the verb, even before a time such as *gestern*: *Er hat ihn ihr gestern geschenkt.*
   fa:
-    rule: >
-      وقتی فعل یک مفعول در حالت *Dativ* و یک مفعول در حالت *Akkusativ* دارد،
-      ترتیب آن‌ها به این بستگی دارد که اسم باشند یا ضمیر. اگر هر دو اسم
-      باشند، حالت *Dativ* اول می‌آید: *Ich gebe dem Kind den Ball.* ضمیر، در
-      هر حالتی که باشد، پیش از اسم می‌آید: *Ich gebe ihm den Ball.* و *Ich
-      gebe ihn dem Kind.* اگر هر دو ضمیر باشند، حالت *Akkusativ* اول می‌آید:
-      *Ich gebe ihn ihm.* خلاصه: ضمیر پیش از اسم، و از دو ضمیر، اول ضمیر
-      حالت *Akkusativ*. ضمیرها درست پس از فعل و پیش از قید زمانی مانند
-      *gestern* می‌آیند: *Er hat ihn ihr gestern geschenkt.*
+    rule: |
+      وقتی فعل یک [[objekt]] در [[dativ]] و یک [[objekt]] در [[akkusativ]] دارد، ترتیب آن‌ها به این بستگی دارد که اسم باشند یا ضمیر. خلاصه‌اش این است: ضمیر پیش از اسم می‌آید، و از دو ضمیر، اول ضمیرِ [[akkusativ]] می‌آید.
+    points:
+      - |
+        با دو اسم، اول [[dativ]] می‌آید: *Ich gebe dem Kind den Ball.* در فارسی اول چیز می‌آید («توپ را به بچه می‌دهم»)، ولی در زبان آلمانی اول آدم.
+      - |
+        یک [[personalpronomen]] مثل *ihm* یا *ihn* همیشه پیش از اسم می‌آید، چه در [[dativ]] باشد و چه در [[akkusativ]]: *Ich gebe ihm den Ball.* و *Ich gebe ihn dem Kind.*
+      - |
+        با دو ضمیر، اول [[akkusativ]] می‌آید: *Ich gebe ihn ihm.* این‌جا ترتیب مثل فارسی است: «آن را به او می‌دهم»، یعنی اول چیز و بعد آدم.
+      - |
+        ضمیرها درست بعد از فعل می‌آیند، حتی پیش از زمانی مثل *gestern*: *Er hat ihn ihr gestern geschenkt.* (دیروز آن را به او هدیه داد)
   de:
     rule: >
       Hat ein Verb ein Objekt im Dativ und eins im Akkusativ, kommt es darauf
@@ -42,6 +46,22 @@ explanations:
       *Ich gebe ihn ihm.* Kurz: Pronomen zuerst, und bei zwei Pronomen der
       Akkusativ zuerst. Pronomen stehen auch vor einer Zeit wie *gestern*:
       *Er hat ihn ihr gestern geschenkt.*
+
+# Two pronouns right after the conjugated verb, before the time.
+patterns:
+  - slots:
+      - de: Er
+        role: subject
+      - de: hat
+        role: verb
+      - de: ihn
+        role: object
+      - de: ihr
+        role: object
+      - de: gestern
+        role: other
+      - de: geschenkt
+        role: verb-end
 
 # The same sentence four times. A tinted box is a pronoun, a plain box a
 # noun; under each box its case. German only, so no labels.
@@ -53,9 +73,10 @@ diagrams:
         first. A pronoun comes before a noun. Two pronouns: *Akkusativ*
         first.
       fa: >
-        جملهٔ *Ich gebe …* با توپ و بچه، یک بار به صورت اسم و یک بار به صورت
-        ضمیر. خانهٔ رنگی ضمیر است و خانهٔ بی‌رنگ اسم. دو اسم: اول حالت *Dativ*.
-        ضمیر پیش از اسم می‌آید. دو ضمیر: اول حالت *Akkusativ*.
+        جملهٔ *Ich gebe …* با توپ و بچه، گاهی به شکل اسم و گاهی به شکل ضمیر.
+        خانهٔ رنگی ضمیر است و خانهٔ بی‌رنگ اسم. با دو اسم، اول *Dativ* (حالت
+        مفعول باواسطه) می‌آید. ضمیر پیش از اسم می‌آید. با دو ضمیر، اول
+        *Akkusativ* (حالت مفعولی) می‌آید.
       de: >
         *Ich gebe …* mit dem Ball und dem Kind als Nomen oder Pronomen. Ein
         farbiger Kasten ist ein Pronomen, ein einfacher Kasten ein Nomen. Zwei
@@ -150,20 +171,20 @@ mistakes:
   - wrong: Kannst du mir es erklären?
     right: Kannst du es mir erklären?
     why:
-      en: "Of two pronouns the *Akkusativ* comes first: *es* before *mir*."
-      fa: "از دو ضمیر، ضمیر حالت *Akkusativ* اول می‌آید: *es* پیش از *mir*."
+      en: "Of two pronouns, the [[akkusativ]] one comes first: *es* before *mir*."
+      fa: "از دو ضمیر، اول ضمیرِ [[akkusativ]] می‌آید: *es* پیش از *mir*."
       de: "Bei zwei Pronomen steht der Akkusativ zuerst: *es* vor *mir*."
   - wrong: Ich gebe ihm es.
     right: Ich gebe es ihm.
     why:
-      en: "Two pronouns: the *Akkusativ* (*es*) before the *Dativ* (*ihm*). With two nouns it is the other way round."
-      fa: "دو ضمیر: ضمیر حالت *Akkusativ* (*es*) پیش از ضمیر حالت *Dativ* (*ihm*). با دو اسم ترتیب برعکس است."
+      en: "With two pronouns, *es* comes first: it is in the [[akkusativ]], and *ihm* is in the [[dativ]]. With two nouns the order is the other way round."
+      fa: "با دو ضمیر، *es* اول می‌آید، چون در [[akkusativ]] است و *ihm* در [[dativ]]. با دو اسم، ترتیب برعکس است."
       de: "Zwei Pronomen: der Akkusativ (*es*) vor dem Dativ (*ihm*). Bei zwei Nomen ist es umgekehrt."
   - wrong: Er hat gestern ihr das Buch gegeben.
     right: Er hat ihr gestern das Buch gegeben.
     why:
-      en: "An unstressed pronoun stands right after the verb, before a time such as *gestern*."
-      fa: "ضمیر درست پس از فعل و پیش از قید زمانی مانند *gestern* می‌آید."
+      en: "A pronoun stands right after the verb, here *hat*, before a time such as *gestern*."
+      fa: "ضمیر درست بعد از فعل می‌آید، این‌جا بعد از *hat*، و پیش از زمانی مثل *gestern*."
       de: "Das Pronomen steht direkt nach dem Verb, vor einer Zeit wie *gestern*."
 
 questions:
@@ -173,8 +194,8 @@ questions:
     options: [es dir, dir es]
     answer: es dir
     explanation:
-      en: "Two pronouns: the *Akkusativ* *es* comes before the *Dativ* *dir*."
-      fa: "دو ضمیر: *es* (حالت *Akkusativ*) پیش از *dir* (حالت *Dativ*) می‌آید."
+      en: "Of two pronouns, the [[akkusativ]] one comes first: *es* before *dir*."
+      fa: "از دو ضمیر، اول ضمیرِ [[akkusativ]] می‌آید: *es* پیش از *dir*."
       de: "Zwei Pronomen: der Akkusativ *es* steht vor dem Dativ *dir*."
   - id: gap-2
     type: gap-fill
@@ -191,8 +212,8 @@ questions:
     options: [sie ihr, ihr sie]
     answer: sie ihr
     explanation:
-      en: "Two pronouns: the *Akkusativ* *sie* (the flowers) before the *Dativ* *ihr*."
-      fa: "دو ضمیر: *sie* (گل‌ها، حالت *Akkusativ*) پیش از *ihr* (حالت *Dativ*)."
+      en: "Of two pronouns, the [[akkusativ]] one comes first: *sie* (the flowers) before *ihr*."
+      fa: "از دو ضمیر، اول ضمیرِ [[akkusativ]] می‌آید: *sie* (گل‌ها) پیش از *ihr*."
       de: "Zwei Pronomen: der Akkusativ *sie* (die Blumen) vor dem Dativ *ihr*."
   - id: gap-4
     type: gap-fill
@@ -200,8 +221,8 @@ questions:
     options: [es mir, mir es]
     answer: es mir
     explanation:
-      en: "Two pronouns: the *Akkusativ* *es* before the *Dativ* *mir*."
-      fa: "دو ضمیر: *es* (حالت *Akkusativ*) پیش از *mir* (حالت *Dativ*)."
+      en: "Of two pronouns, the [[akkusativ]] one comes first: *es* before *mir*."
+      fa: "از دو ضمیر، اول ضمیرِ [[akkusativ]] می‌آید: *es* پیش از *mir*."
       de: "Zwei Pronomen: der Akkusativ *es* vor dem Dativ *mir*."
   - id: choice-1
     type: multiple-choice
@@ -209,8 +230,8 @@ questions:
     options: [sie dem Vater, dem Vater sie, sie den Vater]
     answer: sie dem Vater
     explanation:
-      en: "The pronoun *sie* comes before the noun, and the father is in the *Dativ*: *dem Vater*."
-      fa: "ضمیر *sie* پیش از اسم می‌آید و پدر در حالت *Dativ* است: *dem Vater*."
+      en: "The pronoun *sie* comes before the noun, and the father is in the [[dativ]]: *dem Vater*."
+      fa: "ضمیر *sie* پیش از اسم می‌آید و پدر در [[dativ]] است: *dem Vater*."
       de: "Das Pronomen *sie* steht vor dem Nomen, der Vater steht im Dativ: *dem Vater*."
   - id: choice-2
     type: multiple-choice
@@ -218,8 +239,8 @@ questions:
     options: [Ich zeige sie dir., Ich zeige dir sie., Ich zeige dich sie.]
     answer: Ich zeige sie dir.
     explanation:
-      en: "Two pronouns: the *Akkusativ* *sie* first, then the *Dativ* *dir*."
-      fa: "دو ضمیر: اول *sie* (حالت *Akkusativ*)، سپس *dir* (حالت *Dativ*)."
+      en: "Of two pronouns, the [[akkusativ]] one comes first: *sie*, then *dir*."
+      fa: "از دو ضمیر، اول ضمیرِ [[akkusativ]] می‌آید: اول *sie*، بعد *dir*."
       de: "Zwei Pronomen: zuerst der Akkusativ *sie*, dann der Dativ *dir*."
   - id: choice-3
     type: multiple-choice
@@ -227,32 +248,32 @@ questions:
     options: [Ich leihe es meinem Bruder., Ich leihe meinem Bruder es., Ich leihe es meinen Bruder.]
     answer: Ich leihe es meinem Bruder.
     explanation:
-      en: "The pronoun *es* comes before the noun; the brother is in the *Dativ*: *meinem Bruder*."
-      fa: "ضمیر *es* پیش از اسم می‌آید؛ برادر در حالت *Dativ* است: *meinem Bruder*."
+      en: "The pronoun *es* comes before the noun, and the brother is in the [[dativ]]: *meinem Bruder*."
+      fa: "ضمیر *es* پیش از اسم می‌آید و برادر در [[dativ]] است: *meinem Bruder*."
       de: "Das Pronomen *es* steht vor dem Nomen. Der Bruder steht im Dativ: *meinem Bruder*."
   - id: true-1
     type: true-false
     prompt: Ich gebe dem Kind den Ball.
     answer: true
     explanation:
-      en: "Two nouns: the *Dativ* first. The sentence is correct."
-      fa: "دو اسم: اول حالت *Dativ*. جمله درست است."
+      en: "With two nouns the [[dativ]] comes first. The sentence is correct."
+      fa: "با دو اسم، اول [[dativ]] می‌آید. جمله درست است."
       de: "Zwei Nomen: zuerst der Dativ. Der Satz ist richtig."
   - id: true-2
     type: true-false
     prompt: Kannst du mir es zeigen?
     answer: false
     explanation:
-      en: "Of two pronouns the *Akkusativ* comes first: *Kannst du es mir zeigen?*"
-      fa: "از دو ضمیر، ضمیر حالت *Akkusativ* اول می‌آید: *Kannst du es mir zeigen?*"
+      en: "Of two pronouns, the [[akkusativ]] one comes first: *Kannst du es mir zeigen?*"
+      fa: "از دو ضمیر، اول ضمیرِ [[akkusativ]] می‌آید: *Kannst du es mir zeigen?*"
       de: "Bei zwei Pronomen steht der Akkusativ zuerst: *Kannst du es mir zeigen?*"
   - id: true-3
     type: true-false
     prompt: Ich schicke sie dir morgen.
     answer: true
     explanation:
-      en: "Two pronouns, the *Akkusativ* *sie* first, then the time. The sentence is correct."
-      fa: "دو ضمیر، اول *sie* (حالت *Akkusativ*)، سپس قید زمان. جمله درست است."
+      en: "The two pronouns come first, the [[akkusativ]] one before the other: *sie dir*. The time *morgen* comes after them. The sentence is correct."
+      fa: "اول دو ضمیر می‌آیند و ضمیرِ [[akkusativ]] پیش از دیگری است: *sie dir*. زمان، یعنی *morgen*، بعد از آن‌ها می‌آید. جمله درست است."
       de: "Zwei Pronomen, zuerst der Akkusativ *sie*, dann die Zeit. Der Satz ist richtig."
   - id: true-4
     type: true-false
@@ -275,16 +296,16 @@ questions:
     prompt: Das Geld? Ich gebe ___ (es / dir) morgen.
     answers: [es dir]
     explanation:
-      en: "Two pronouns: the *Akkusativ* *es* before the *Dativ* *dir*."
-      fa: "دو ضمیر: *es* (حالت *Akkusativ*) پیش از *dir* (حالت *Dativ*)."
+      en: "Of two pronouns, the [[akkusativ]] one comes first: *es* before *dir*."
+      fa: "از دو ضمیر، اول ضمیرِ [[akkusativ]] می‌آید: *es* پیش از *dir*."
       de: "Zwei Pronomen: der Akkusativ *es* vor dem Dativ *dir*."
   - id: typed-gap-2
     type: typed-gap-fill
     prompt: Die Tasche? Ich habe ___ (sie / meine Schwester) geliehen.
     answers: [sie meiner Schwester]
     explanation:
-      en: "The pronoun *sie* comes before the noun, which is in the *Dativ*: *meiner Schwester*."
-      fa: "ضمیر *sie* پیش از اسم می‌آید و اسم در حالت *Dativ* است: *meiner Schwester*."
+      en: "The pronoun *sie* comes before the noun, and the noun is in the [[dativ]]: *meiner Schwester*."
+      fa: "ضمیر *sie* پیش از اسم می‌آید و اسم در [[dativ]] است: *meiner Schwester*."
       de: "Das Pronomen *sie* steht vor dem Nomen. Das Nomen steht im Dativ: *meiner Schwester*."
   - id: match-1
     type: matching
@@ -293,8 +314,8 @@ questions:
       - [Das Buch? Ich gebe ___ dem Kind., es]
       - [Die Tasche? Ich gebe ___ dem Kind., sie]
     explanation:
-      en: "The pronoun takes the gender of its noun (*der Ball*: *ihn*, *das Buch*: *es*, *die Tasche*: *sie*) and stands before the noun."
-      fa: "ضمیر از جنس اسم خود پیروی می‌کند (*der Ball*: *ihn*، *das Buch*: *es*، *die Tasche*: *sie*) و پیش از اسم می‌آید."
+      en: "The pronoun matches the article of its noun: *ihn* for *der Ball*, *es* for *das Buch*, *sie* for *die Tasche*. It comes before the noun *dem Kind*."
+      fa: "ضمیر با [[artikel]] اسمش جور است: *ihn* برای *der Ball*، *es* برای *das Buch* و *sie* برای *die Tasche*. ضمیر پیش از اسم *dem Kind* می‌آید."
       de: "Das Pronomen passt zum Nomen (*der Ball*: *ihn*, *das Buch*: *es*, *die Tasche*: *sie*) und steht vor dem Nomen."
   - id: order-1
     type: word-order
@@ -311,8 +332,8 @@ questions:
       - [wann, schenkst, du, es, ihr]
     end: "?"
     explanation:
-      en: "Two pronouns: the *Akkusativ* *es* before the *Dativ* *ihr*."
-      fa: "دو ضمیر: *es* (حالت *Akkusativ*) پیش از *ihr* (حالت *Dativ*)."
+      en: "Of two pronouns, the [[akkusativ]] one comes first: *es* before *ihr*."
+      fa: "از دو ضمیر، اول ضمیرِ [[akkusativ]] می‌آید: *es* پیش از *ihr*."
       de: "Zwei Pronomen: der Akkusativ *es* vor dem Dativ *ihr*."
   - id: order-3
     type: word-order
@@ -320,8 +341,8 @@ questions:
       - [warum, hast, du, ihm, das Geld, gegeben]
     end: "?"
     explanation:
-      en: "The pronoun *ihm* comes before the noun *das Geld*; the participle goes to the end."
-      fa: "ضمیر *ihm* پیش از اسم *das Geld* می‌آید و صفت مفعولی (*Partizip II*) به پایان جمله می‌رود."
+      en: "The pronoun *ihm* comes before the noun *das Geld*, and the [[partizip-2]] goes to the end."
+      fa: "ضمیر *ihm* پیش از اسم *das Geld* می‌آید و [[partizip-2]] به آخر جمله می‌رود."
       de: "Das Pronomen *ihm* steht vor dem Nomen *das Geld*. Das Partizip steht am Ende."
   - id: order-4
     type: word-order
@@ -329,8 +350,8 @@ questions:
       - [wer, hat, es, dir, gegeben]
     end: "?"
     explanation:
-      en: "Two pronouns: the *Akkusativ* *es* before the *Dativ* *dir*."
-      fa: "دو ضمیر: *es* (حالت *Akkusativ*) پیش از *dir* (حالت *Dativ*)."
+      en: "Of two pronouns, the [[akkusativ]] one comes first: *es* before *dir*."
+      fa: "از دو ضمیر، اول ضمیرِ [[akkusativ]] می‌آید: *es* پیش از *dir*."
       de: "Zwei Pronomen: der Akkusativ *es* vor dem Dativ *dir*."
   - id: order-5
     type: word-order
