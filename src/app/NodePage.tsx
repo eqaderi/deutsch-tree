@@ -9,7 +9,7 @@ import { DiagramView } from './DiagramView.tsx'
 import { ExamPartSections } from './ExamPartSections.tsx'
 import { ExamTaskSections } from './ExamTaskPage.tsx'
 import { ExplainedRule } from './ExplainedRule.tsx'
-import { German, plainText, RichText } from './German.tsx'
+import { German, plainText, RichText, TitleInFlexBox } from './German.tsx'
 import { GrammarTableView } from './GrammarTableView.tsx'
 import { KindLabel } from './KindLabel.tsx'
 import { BackToTree, NotFound } from './NotFound.tsx'
@@ -186,10 +186,7 @@ function BuildsOn({ node }: { node: NodeSummary }) {
         {earlier.map((other) => (
           <li key={other.id}>
             <Link to={`/node/${other.id}`}>
-              {/* One box for the title: in the link's flex box, each loose piece of text would lose its spaces. */}
-              <span>
-                <RichText parts={other.title[language]} />
-              </span>
+              <TitleInFlexBox parts={other.title[language]} />
             </Link>
             {other.status === 'coming-soon' ? (
               <span className="tag">{strings.comingSoon}</span>

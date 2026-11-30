@@ -2,7 +2,7 @@ import { use } from 'react'
 import { Link } from 'react-router'
 import { useLanguage } from '../language/index.tsx'
 import { loadIndex, loadOverview } from './content.ts'
-import { RichText } from './German.tsx'
+import { RichText, TitleInFlexBox } from './German.tsx'
 import { GrammarTableView } from './GrammarTableView.tsx'
 import { BackToTree } from './NotFound.tsx'
 import { PageTitle } from './PageTitle.tsx'
@@ -78,10 +78,7 @@ export function OverviewPage() {
                   <article key={node.id} className="panel">
                     <h4>
                       <Link to={`/node/${node.id}`}>
-                        {/* One box for the title: in the link's flex box, each loose piece of text would lose its spaces. */}
-                        <span>
-                          <RichText parts={node.title[language]} />
-                        </span>
+                        <TitleInFlexBox parts={node.title[language]} />
                       </Link>
                     </h4>
                     <GrammarTableView table={table} />
