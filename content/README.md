@@ -1274,7 +1274,12 @@ moment.
   approach steps, and the explanation of a term in `glossary.yaml`. A
   sentence ends at `.`, `!`, `?` or `؟` before a space or the end of the
   text; German in asterisks is not counted, and neither are the dots of
-  "e.g." and "i.e.". The simple German is not checked yet.
+  "e.g." and "i.e.". An end mark inside a quote or a bracket («…», "…",
+  “…”, „…“ or (…)) ends no sentence, so a quoted Persian question keeps its
+  «؟». In English, a quote or bracket that ends with an end mark and is
+  followed by a capital letter still ends its sentence:
+  `asks "Do you know where she lives?" German does` is two sentences.
+  The simple German is not checked yet.
 - A diagram whose drawing is not one `<svg>` 320 wide, that uses a shape,
   attribute or class a diagram may not have, gives itself a colour or a size,
   has a word outside `<text>`, or is not well-formed. A label that the

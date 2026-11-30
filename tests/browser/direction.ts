@@ -49,7 +49,7 @@ export async function roomAroundGerman(german: Locator): Promise<{ before: numbe
       }
       const text = node.textContent ?? ''
       for (let index = 0; index < text.length; index++) {
-        if (/[\s‌]/.test(text.charAt(index))) continue
+        if (/[\s\u200C]/.test(text.charAt(index))) continue
         if (!passed) before = { node: node as Text, index }
         else after ??= { node: node as Text, index }
       }

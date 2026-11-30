@@ -57,7 +57,7 @@ test('in Persian, German keeps its room from the Persian around it: before a plu
     const index: ContentIndex = await (await route.fetch()).json()
     for (const node of index.nodes) {
       if (node.id === 'grammar-001') {
-        node.title.fa = [{ de: 'Modalverb' }, '‌های آزمایشی']
+        node.title.fa = [{ de: 'Modalverb' }, '\u200Cهای آزمایشی']
         node.prerequisites = ['grammar-010']
       }
       if (node.id === 'grammar-010') node.title.fa = ['تمرین با ', { de: 'du' }, ' و ', { de: 'Sie' }]
@@ -69,7 +69,7 @@ test('in Persian, German keeps its room from the Persian around it: before a plu
 
   // The ending stands apart from the German name, as a half-space shows it between Persian letters.
   const title = page.getByRole('heading', { level: 1 })
-  await expect(title).toHaveText('Modalverb‌های آزمایشی')
+  await expect(title).toHaveText('Modalverb\u200Cهای آزمایشی')
   expect((await roomAroundGerman(title.locator('[lang="de"]'))).after).toBeGreaterThanOrEqual(2)
 
   // A title in a link keeps the spaces between its German and its Persian words, here and in the overview.
@@ -87,7 +87,7 @@ test('in Persian, German keeps its room from the Persian around it: before a plu
   // The same ending after a marked term in an explanation.
   await link.click()
   const point = page.getByRole('region', { name: 'قاعده' }).getByRole('listitem').nth(1)
-  await expect(point).toContainText('Umlaut‌ها روی آن نمی‌آیند')
+  await expect(point).toContainText('Umlaut\u200Cها روی آن نمی‌آیند')
   expect((await roomAroundGerman(point.locator('[lang="de"]', { hasText: 'Umlaut' }))).after).toBeGreaterThanOrEqual(2)
 })
 

@@ -17,12 +17,16 @@ const POINTS = 'nodes/grammar/grammar-102.yaml'
 const FOUR_SENTENCES = 'A fixture verb takes an ending. The ending shows the person. It is short. Learn it.'
 const FOUR_PERSIAN_SENTENCES = 'فعل آزمایشی پایانه می‌گیرد. پایانه شخص را نشان می‌دهد. کوتاه است. آن را یاد بگیرید.'
 
-test('a rule of four sentences is an error: nothing is compiled', async () => {
-  const content = await fixtureContentWith({
+/** The fixture content with the rule of the published node in one language replaced. */
+const withRule = (language: 'en' | 'fa' | 'de', rule: string) =>
+  fixtureContentWith({
     [PUBLISHED]: changeNode((node) => {
-      node.explanations.en.rule = FOUR_SENTENCES
+      node.explanations[language].rule = rule
     }),
   })
+
+test('a rule of four sentences is an error: nothing is compiled', async () => {
+  const content = await withRule('en', FOUR_SENTENCES)
 
   const { report, bundle } = await compileContent(content)
 
@@ -41,11 +45,7 @@ test('a rule of four sentences is an error: nothing is compiled', async () => {
 })
 
 test('three sentences are fine', async () => {
-  const content = await fixtureContentWith({
-    [PUBLISHED]: changeNode((node) => {
-      node.explanations.en.rule = 'A fixture verb takes an ending. The ending shows the person. Learn it'
-    }),
-  })
+  const content = await withRule('en', 'A fixture verb takes an ending. The ending shows the person. Learn it')
 
   expect((await compileContent(content)).report.errors).toEqual([])
 })
@@ -75,30 +75,25 @@ test('the printed report lists a long paragraph with the other errors, with a co
 })
 
 test('German in asterisks is an example, not a sentence of the explanation', async () => {
-  const content = await fixtureContentWith({
-    [PUBLISHED]: changeNode((node) => {
-      node.explanations.en.rule =
-        'The verb takes the ending of its person: *Ich wohne hier. Du wohnst dort. Er wohnt da.* Learn the endings. They are short.'
-    }),
-  })
+  const content = await withRule(
+    'en',
+    'The verb takes the ending of its person: *Ich wohne hier. Du wohnst dort. Er wohnt da.* Learn the endings. They are short.',
+  )
 
   expect((await compileContent(content)).report.errors).toEqual([])
 })
 
 test('a term mark counts as the text it shows, not as its brackets', async () => {
-  const marked = (rule: string) =>
-    fixtureContentWith({
-      [PUBLISHED]: changeNode((node) => {
-        node.explanations.en.rule = rule
-      }),
-    })
-
   // Three sentences: a mark that shows the glossary name is one word.
-  const three = await marked('The [[plural]] takes an ending. The [[umlaut|dots]] change the sound. Learn [[plural]]')
+  const three = await withRule(
+    'en',
+    'The [[plural]] takes an ending. The [[umlaut|dots]] change the sound. Learn [[plural]]',
+  )
   expect((await compileContent(three)).report.errors).toEqual([])
 
   // Four: the sentence end inside the shown text ends a sentence on the page.
-  const four = await marked(
+  const four = await withRule(
+    'en',
     'The [[plural|plural.]] It takes an ending. The [[umlaut|dots]] change the sound. Learn it.',
   )
   expect((await compileContent(four)).report.errors).toEqual([
@@ -107,23 +102,12 @@ test('a term mark counts as the text it shows, not as its brackets', async () =>
 })
 
 test('a Persian «؟» ends a sentence', async () => {
-  const content = await fixtureContentWith({
-    [PUBLISHED]: changeNode((node) => {
-      node.explanations.fa.rule = 'پایانه چیست؟ پایانه شخص را نشان می‌دهد. کوتاه است. آن را یاد بگیرید.'
-    }),
-  })
+  const content = await withRule('fa', 'پایانه چیست؟ پایانه شخص را نشان می‌دهد. کوتاه است. آن را یاد بگیرید.')
 
   expect((await compileContent(content)).report.errors).toEqual([
     expect.objectContaining({ where: 'explanations.fa.rule', message: expect.stringContaining('4 sentences') }),
   ])
 })
-
-const withRule = (language: 'en' | 'fa', rule: string) =>
-  fixtureContentWith({
-    [PUBLISHED]: changeNode((node) => {
-      node.explanations[language].rule = rule
-    }),
-  })
 
 test('an end mark inside Persian quotes or brackets ends no sentence', async () => {
   // Three sentences: the «؟» of the quoted phrases and of the translations
@@ -246,11 +230,10 @@ test('a glossary explanation of four sentences is an error, in English and in Pe
 })
 
 test('the simple German is left as it is for now', async () => {
-  const content = await fixtureContentWith({
-    [PUBLISHED]: changeNode((node) => {
-      node.explanations.de.rule = 'Ein Test-Verb hat eine Endung. Die Endung zeigt die Person. Sie ist kurz. Lerne sie.'
-    }),
-  })
+  const content = await withRule(
+    'de',
+    'Ein Test-Verb hat eine Endung. Die Endung zeigt die Person. Sie ist kurz. Lerne sie.',
+  )
 
   expect((await compileContent(content)).report.errors).toEqual([])
 })

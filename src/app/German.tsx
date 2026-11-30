@@ -68,7 +68,7 @@ export function RichText({
   )
 }
 
-const HALF_SPACE = '‌'
+const HALF_SPACE = '\u200C'
 
 /**
  * Persian text that a half-space joins to the German before it: a German name
@@ -83,6 +83,18 @@ function HalfSpaceAfterGerman({ text }: { text: string }) {
       <span className="half-space">{HALF_SPACE}</span>
       {text.slice(HALF_SPACE.length)}
     </>
+  )
+}
+
+/**
+ * A title inside a flex box such as a link: one box, since in a flex box each
+ * loose piece of text would lose its spaces.
+ */
+export function TitleInFlexBox({ parts }: { parts: RichTextParts }) {
+  return (
+    <span>
+      <RichText parts={parts} />
+    </span>
   )
 }
 
