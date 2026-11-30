@@ -14,27 +14,25 @@ title:
 
 explanations:
   en:
-    rule: >
-      *Nicht nur … sondern auch* (not only … but also) adds a second thing to
-      the first, often one that matters more or is a surprise. *Nicht nur*
-      stands right before the part it is about, *sondern auch* before the
-      second part, and before *sondern* there is always a comma: *Pedro lernt
-      nicht nur Deutsch, sondern auch Englisch.* It can also join two main
-      clauses. Then *sondern* is in position 0, the second clause keeps
-      statement order, and *auch* stands inside it, after the verb: *Sie
-      singt nicht nur, sondern sie tanzt auch.* After *nicht nur* the second
-      half is *sondern auch*, never *aber auch*.
+    rule: |
+      English says "not only German but also English", and German says it the same way: *Pedro lernt nicht nur Deutsch, sondern auch Englisch.* Here *nicht nur* is "not only", *sondern* is "but" and *auch* is "also". The second thing is added to the first, and it often matters more or comes as a surprise.
+    points:
+      - |
+        *Nicht nur* stands right before the first part, and *sondern auch* right before the second. A comma always comes before *sondern*.
+      - |
+        After *nicht nur* the second half is always *sondern auch*, never *aber auch*, although English says "but".
+      - |
+        *Nicht nur … sondern auch* can also join two [[hauptsatz|main clauses]]. *Sondern* does not take position 1, so the second clause has the order of a [[aussagesatz]]: first the [[subjekt]], then the verb in [[position-2]]. The word *auch* then comes after the verb: *Sie singt nicht nur, sondern sie tanzt auch.*
   fa:
-    rule: >
-      *nicht nur … sondern auch* (نه‌تنها … بلکه … هم) چیز دومی را به چیز
-      اول می‌افزاید که اغلب مهم‌تر یا غیرمنتظره است. *nicht nur* درست پیش از
-      بخشی می‌آید که درباره‌اش است و *sondern auch* پیش از بخش دوم. پیش از
-      *sondern* همیشه ویرگول می‌آید: *Pedro lernt nicht nur Deutsch, sondern
-      auch Englisch.* این حرف ربط دوجزئی دو جملهٔ پایه را نیز به هم وصل
-      می‌کند. در این صورت *sondern* در جایگاه صفر است، جملهٔ دوم ترتیب جملهٔ
-      خبری را نگه می‌دارد و *auch* درون آن، پس از فعل، می‌آید: *Sie singt
-      nicht nur, sondern sie tanzt auch.* پس از *nicht nur* بخش دوم همیشه
-      *sondern auch* است، هرگز *aber auch*.
+    rule: |
+      در فارسی می‌گوییم «پدرو نه‌تنها آلمانی، بلکه انگلیسی هم یاد می‌گیرد». در زبان آلمانی هم همین‌طور است: *Pedro lernt nicht nur Deutsch, sondern auch Englisch.* در این جمله *nicht nur* همان «نه‌تنها» است، *sondern* همان «بلکه» و *auch* همان «هم».
+    points:
+      - |
+        *nicht nur* بلافاصله پیش از بخش اول می‌آید و *sondern auch* پیش از بخش دوم. در فارسی «هم» بعد از بخش دوم می‌آید («انگلیسی هم»)، ولی *auch* پیش از آن: *sondern auch Englisch*. پیش از *sondern* همیشه ویرگول می‌آید.
+      - |
+        بعد از *nicht nur* همیشه *sondern auch* می‌آید، هیچ‌وقت *aber auch*.
+      - |
+        *nicht nur … sondern auch* دو [[hauptsatz]] را هم به هم وصل می‌کند. *sondern* جای اول جمله را نمی‌گیرد، پس جملهٔ دوم مثل یک [[aussagesatz]] معمولی است: اول [[subjekt]]، بعد فعل در [[position-2]]. کلمهٔ *auch* این‌جا بعد از فعل می‌آید: *Sie singt nicht nur, sondern sie tanzt auch.* (نه‌تنها آواز می‌خواند، بلکه می‌رقصد هم).
   de:
     rule: >
       Mit *nicht nur … sondern auch* nennt man zuerst eine Sache und dann noch
@@ -46,6 +44,17 @@ explanations:
       und *auch* steht in diesem Satz, nach dem Verb: *Sie singt nicht nur,
       sondern sie tanzt auch.* Nach *nicht nur* kommt *sondern auch*, nie
       *aber auch*.
+
+patterns:
+  - slots:
+      - de: sondern
+        role: other
+      - de: sie
+        role: subject
+      - de: tanzt
+        role: verb
+      - de: auch
+        role: other
 
 table:
   columns:
@@ -89,18 +98,18 @@ mistakes:
     right: Pedro lernt nicht nur Deutsch, sondern auch Englisch.
     why:
       en: "After *nicht nur* the second half is *sondern auch*, not *aber auch*."
-      fa: "پس از *nicht nur* بخش دوم *sondern auch* است، نه *aber auch*."
+      fa: "بعد از *nicht nur* بخش دوم *sondern auch* است، نه *aber auch*."
       de: "Nach *nicht nur* kommt *sondern auch*, nicht *aber auch*."
   - wrong: Sie spricht nicht nur Deutsch, sondern spricht sie auch Englisch.
     right: Sie spricht nicht nur Deutsch, sondern sie spricht auch Englisch.
     why:
-      en: "*Sondern* is position 0, so the subject *sie* comes before the verb."
-      fa: "*sondern* در جایگاه صفر است، پس فاعل *sie* پیش از فعل می‌آید."
+      en: "*Sondern* does not take position 1, so the [[subjekt]] *sie* comes before the verb: *sondern sie spricht*."
+      fa: "*sondern* جای اول جمله را نمی‌گیرد، پس [[subjekt]] *sie* قبل از فعل می‌آید: *sondern sie spricht*."
       de: "*Sondern* steht auf Position 0. Das Subjekt *sie* kommt vor dem Verb."
   - wrong: Das Essen war nicht nur gut sondern auch billig.
     right: Das Essen war nicht nur gut, sondern auch billig.
     why:
-      en: "Before *sondern* there is always a comma."
+      en: "A comma always comes before *sondern*."
       fa: "پیش از *sondern* همیشه ویرگول می‌آید."
       de: "Vor *sondern* steht immer ein Komma."
 
@@ -111,8 +120,8 @@ questions:
     options: [aber, sondern, und]
     answer: sondern
     explanation:
-      en: "*Nicht nur* is answered by *sondern auch*."
-      fa: "جفت *nicht nur*، *sondern auch* است."
+      en: "*Nicht nur* always goes with *sondern auch*."
+      fa: "*nicht nur* همیشه با *sondern auch* می‌آید."
       de: "Zu *nicht nur* gehört *sondern auch*."
   - id: gap-2
     type: gap-fill
@@ -120,7 +129,7 @@ questions:
     options: [noch, aber, auch]
     answer: auch
     explanation:
-      en: "The second half is *sondern auch*: the hotel is nice and cheap too."
+      en: "The second half is *sondern auch*: the hotel is nice, and cheap too."
       fa: "بخش دوم *sondern auch* است: هتل زیباست و ارزان هم هست."
       de: "Der zweite Teil ist *sondern auch*: Das Hotel ist schön und auch günstig."
   - id: gap-3
@@ -130,7 +139,7 @@ questions:
     answer: Nicht nur
     explanation:
       en: "*Sondern auch* needs *nicht nur* in the first half: the children had fun, and the parents too."
-      fa: "*sondern auch* در بخش اول به *nicht nur* نیاز دارد: بچه‌ها خوش گذراندند و پدر و مادرها هم."
+      fa: "*sondern auch* در بخش اول *nicht nur* لازم دارد: بچه‌ها خوش گذراندند و پدر و مادرها هم."
       de: "Zu *sondern auch* gehört *nicht nur*: Die Kinder hatten Spaß und die Eltern auch."
   - id: gap-4
     type: gap-fill
@@ -138,8 +147,8 @@ questions:
     options: [spricht sie, sie sprechen, sie spricht]
     answer: sie spricht
     explanation:
-      en: "*Sondern* is position 0, so the subject *sie* comes first and the verb *spricht* second."
-      fa: "*sondern* در جایگاه صفر است، پس نخست فاعل *sie* می‌آید و سپس فعل *spricht*."
+      en: "*Sondern* does not take position 1, so the [[subjekt]] *sie* comes first and the verb *spricht* second."
+      fa: "*sondern* جای اول جمله را نمی‌گیرد، پس اول [[subjekt]] *sie* می‌آید و بعد فعل *spricht*."
       de: "*Sondern* steht auf Position 0. Zuerst das Subjekt *sie*, dann das Verb *spricht*."
   - id: choice-1
     type: multiple-choice
@@ -148,8 +157,8 @@ questions:
       ["Lisa kann backen, aber nicht kochen.", Lisa kann kochen und backen., "Lisa kann kochen, aber nicht backen."]
     answer: Lisa kann kochen und backen.
     explanation:
-      en: "*Nicht nur … sondern auch*: both are true, cooking and baking."
-      fa: "*nicht nur … sondern auch* یعنی هر دو درست است: آشپزی و شیرینی‌پزی."
+      en: "*Nicht nur … sondern auch* means that both are true: cooking and baking."
+      fa: "*nicht nur … sondern auch* یعنی هر دو درست است: هم آشپزی و هم شیرینی‌پزی."
       de: "*Nicht nur … sondern auch* heißt: Beides stimmt, kochen und backen."
   - id: choice-2
     type: multiple-choice
@@ -162,8 +171,8 @@ questions:
       ]
     answer: Er raucht nicht nur, sondern er trinkt auch.
     explanation:
-      en: "After *sondern* comes statement order, *er trinkt*; and *nicht nur* goes with *sondern*, not *aber*."
-      fa: "پس از *sondern* ترتیب جملهٔ خبری می‌آید، *er trinkt*؛ و *nicht nur* با *sondern* می‌آید، نه با *aber*."
+      en: "After *sondern* the [[subjekt]] comes before the verb: *er trinkt*. And *nicht nur* goes with *sondern*, not with *aber*."
+      fa: "بعد از *sondern*، [[subjekt]] قبل از فعل می‌آید: *er trinkt*. و *nicht nur* با *sondern* می‌آید، نه با *aber*."
       de: "Nach *sondern* kommt ein normaler Aussagesatz: *er trinkt*. *Nicht nur* steht mit *sondern*, nicht mit *aber*."
   - id: choice-3
     type: multiple-choice
@@ -171,16 +180,16 @@ questions:
     options: [aber auch ungesund, sondern ungesund auch, sondern auch ungesund]
     answer: sondern auch ungesund
     explanation:
-      en: "*Sondern auch* stands together, right before the second part: *sondern auch ungesund*."
-      fa: "*sondern auch* با هم و درست پیش از بخش دوم می‌آید: *sondern auch ungesund*."
+      en: "*Sondern auch* stays together, right before the second part: *sondern auch ungesund*."
+      fa: "*sondern auch* با هم و بلافاصله پیش از بخش دوم می‌آید: *sondern auch ungesund*."
       de: "*Sondern auch* steht zusammen direkt vor dem zweiten Teil: *sondern auch ungesund*."
   - id: true-1
     type: true-false
     prompt: Wir waren nicht nur in Wien, sondern auch in Salzburg.
     answer: true
     explanation:
-      en: "*Nicht nur* before the first place, *sondern auch* before the second, with a comma. The sentence is correct."
-      fa: "*nicht nur* پیش از مکان اول و *sondern auch* پیش از مکان دوم آمده و ویرگول هم هست. جمله درست است."
+      en: "*Nicht nur* comes before the first city, *sondern auch* before the second, and a comma before *sondern*. The sentence is correct."
+      fa: "*nicht nur* پیش از شهر اول آمده، *sondern auch* پیش از شهر دوم، و پیش از *sondern* ویرگول هست. جمله درست است."
       de: "*Nicht nur* vor dem ersten Ort, *sondern auch* vor dem zweiten, mit Komma. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -188,15 +197,15 @@ questions:
     answer: false
     explanation:
       en: "After *nicht nur* the second half is *sondern auch*: *sondern auch ein Motorrad*."
-      fa: "پس از *nicht nur* بخش دوم *sondern auch* است: *sondern auch ein Motorrad*."
+      fa: "بعد از *nicht nur* بخش دوم *sondern auch* است: *sondern auch ein Motorrad*."
       de: "Nach *nicht nur* kommt *sondern auch*: *sondern auch ein Motorrad*."
   - id: true-3
     type: true-false
     prompt: Er hat nicht nur angerufen, sondern er hat mir auch geschrieben.
     answer: true
     explanation:
-      en: "Two main clauses: *sondern* in position 0, then *er hat*, and *auch* inside the clause. The sentence is correct."
-      fa: "دو جملهٔ پایه: *sondern* در جایگاه صفر، سپس *er hat* و *auch* درون جمله. جمله درست است."
+      en: "Two [[hauptsatz|main clauses]] are joined. *Sondern* does not take position 1, so *er hat* follows, with *auch* after the verb. The sentence is correct."
+      fa: "دو [[hauptsatz]] به هم وصل شده‌اند. *sondern* جای اول را نمی‌گیرد، پس *er hat* می‌آید و *auch* بعد از فعل. جمله درست است."
       de: "Zwei Hauptsätze: *sondern* auf Position 0, dann *er hat*, und *auch* steht im Satz. Der Satz ist richtig."
   - id: true-4
     type: true-false
@@ -204,15 +213,15 @@ questions:
     answer: false
     explanation:
       en: "*Auch* stands right after *sondern*, before the second part: *sondern auch billig*."
-      fa: "*auch* درست پس از *sondern* و پیش از بخش دوم می‌آید: *sondern auch billig*."
+      fa: "*auch* بلافاصله بعد از *sondern* و پیش از بخش دوم می‌آید: *sondern auch billig*."
       de: "*Auch* steht direkt nach *sondern*, vor dem zweiten Teil: *sondern auch billig*."
   - id: typed-gap-1
     type: typed-gap-fill
     prompt: Pedro spielt nicht nur Fußball, ___ auch Tennis.
     answers: [sondern]
     explanation:
-      en: "*Nicht nur* is answered by *sondern auch*."
-      fa: "جفت *nicht nur*، *sondern auch* است."
+      en: "*Nicht nur* always goes with *sondern auch*."
+      fa: "*nicht nur* همیشه با *sondern auch* می‌آید."
       de: "Zu *nicht nur* gehört *sondern auch*."
   - id: typed-gap-2
     type: typed-gap-fill
@@ -220,31 +229,31 @@ questions:
     answers: [nicht]
     explanation:
       en: "The first half of *nicht nur … sondern auch* is *nicht nur*."
-      fa: "بخش اول *nicht nur … sondern auch*، *nicht nur* است."
+      fa: "بخش اول *nicht nur … sondern auch* همان *nicht nur* است."
       de: "Der erste Teil von *nicht nur … sondern auch* ist *nicht nur*."
   - id: typed-gap-3
     type: typed-gap-fill
     prompt: Er kann nicht nur gut kochen, sondern er ___ (backen) auch gern Kuchen.
     answers: [backt, bäckt]
     explanation:
-      en: "After *sondern er* the verb comes in position 2, with the ending for *er*: *backt*."
-      fa: "پس از *sondern er*، فعل با شناسهٔ *er* در جایگاه دوم می‌آید: *backt*."
+      en: "After *sondern er* the verb comes in [[position-2]]. With *er*, *backen* becomes *backt* (or *bäckt*)."
+      fa: "بعد از *sondern er* فعل در [[position-2]] می‌آید. با *er*، *backen* می‌شود *backt* (یا *bäckt*)."
       de: "Nach *sondern er* steht das Verb auf Position 2, mit der Endung für *er*: *backt*."
   - id: typed-gap-4
     type: typed-gap-fill
     prompt: Im Urlaub haben wir nicht nur gebadet, sondern wir ___ (sein) auch viel gewandert.
     answers: [sind]
     explanation:
-      en: "After *sondern wir* the auxiliary comes in position 2. *Wandern* takes *sein* in the *Perfekt*: *wir sind gewandert*."
-      fa: "پس از *sondern wir*، فعل کمکی در جایگاه دوم می‌آید. *wandern* در گذشتهٔ نقلی (*Perfekt*) با *sein* صرف می‌شود: *wir sind gewandert*."
+      en: "After *sondern wir* the form of *sein* comes in [[position-2]]. *Wandern* takes *sein* in the [[perfekt]]: *wir sind gewandert*."
+      fa: "بعد از *sondern wir* شکلی از *sein* در [[position-2]] می‌آید. *wandern* در [[perfekt]] با *sein* ساخته می‌شود: *wir sind gewandert*."
       de: "Nach *sondern wir* steht das Hilfsverb auf Position 2. *Wandern* bildet das Perfekt mit *sein*: *wir sind gewandert*."
   - id: error-1
     type: find-error
     prompt: Sie spricht nicht nur Englisch, aber auch Französisch.
     answer: aber
     explanation:
-      en: "After *nicht nur* comes *sondern auch*: *sondern auch Französisch*."
-      fa: "پس از *nicht nur*، *sondern auch* می‌آید: *sondern auch Französisch*."
+      en: "After *nicht nur* comes *sondern auch*, not *aber auch*: *sondern auch Französisch*."
+      fa: "بعد از *nicht nur*، *sondern auch* می‌آید، نه *aber auch*: *sondern auch Französisch*."
       de: "Nach *nicht nur* kommt *sondern auch*: *sondern auch Französisch*."
   - id: error-2
     type: find-error
@@ -259,16 +268,16 @@ questions:
     answers:
       - ["das Hotel ist nicht nur schön,", sondern, auch, sehr günstig]
     explanation:
-      en: "*Sondern auch* comes together, right before the second part: *sondern auch sehr günstig*."
-      fa: "*sondern auch* با هم و درست پیش از بخش دوم می‌آید: *sondern auch sehr günstig*."
+      en: "*Sondern auch* stays together, right before the second part: *sondern auch sehr günstig*."
+      fa: "*sondern auch* با هم و بلافاصله پیش از بخش دوم می‌آید: *sondern auch sehr günstig*."
       de: "*Sondern auch* steht zusammen direkt vor dem zweiten Teil: *sondern auch sehr günstig*."
   - id: order-2
     type: word-order
     answers:
       - ["sie singt nicht nur,", sondern, sie, tanzt, auch]
     explanation:
-      en: "*Sondern* is position 0, then statement order, *sie tanzt*, and *auch* after the verb."
-      fa: "*sondern* در جایگاه صفر است، سپس ترتیب جملهٔ خبری، *sie tanzt*، و *auch* پس از فعل."
+      en: "*Sondern* does not take position 1, so the [[subjekt]] and the verb follow, and *auch* comes after the verb: *sie tanzt auch*."
+      fa: "*sondern* جای اول جمله را نمی‌گیرد، پس بعد از آن [[subjekt]] و فعل می‌آیند و *auch* بعد از فعل: *sie tanzt auch*."
       de: "*Sondern* steht auf Position 0. Dann kommt ein Aussagesatz, *sie tanzt*, und *auch* nach dem Verb."
 
 review:
