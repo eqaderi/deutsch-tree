@@ -20,8 +20,12 @@ explanations:
     rule: |
       English makes new words with an ending: "free" gives the noun "freedom", and "sun" gives the adjective "sunny". German does the same with a [[suffix]]: *frei* (free) gives *die Freiheit* (freedom), and *die Sonne* (the sun) gives *sonnig* (sunny).
     points:
-      - |
-        *-heit* and *-keit* make nouns from [[adjektiv|adjectives]]. After an adjective that ends in *-ig*, *-lich*, *-bar* or *-sam*, use *-keit*: *möglich* → *die Möglichkeit* (possibility). Otherwise use *-heit*, also after a few nouns: *krank* → *die Krankheit* (illness), *das Kind* → *die Kindheit* (childhood).
+      - text: "*-heit* and *-keit* make nouns from [[adjektiv|adjectives]]:"
+        lines:
+          - label: "*-keit*"
+            text: "after an [[adjektiv]] that ends in *-ig*, *-lich*, *-bar* or *-sam*: *möglich* → *die Möglichkeit* (possibility)"
+          - label: "*-heit*"
+            text: "after any other [[adjektiv]] and a few nouns: *krank* → *die Krankheit* (illness), *das Kind* → *die Kindheit* (childhood)"
       - |
         Nouns in *-heit* and *-keit* always go with *die*, and their [[plural]] adds *-en*: *die Schwierigkeit*, *die Schwierigkeiten*.
       - |
@@ -32,8 +36,12 @@ explanations:
     rule: |
       در فارسی از «آزاد» اسم «آزادی» را می‌سازیم و از «آفتاب» صفت «آفتابی» را. در زبان آلمانی برای این کار یک [[suffix]] به آخر کلمه اضافه می‌شود: *frei* (آزاد) با *-heit* می‌شود *die Freiheit* (آزادی)، و *die Sonne* (آفتاب) با *-ig* می‌شود *sonnig* (آفتابی).
     points:
-      - |
-        *-heit* و *-keit* از [[adjektiv]] اسم می‌سازند. اگر [[adjektiv]] به *-ig*، *-lich*، *-bar* یا *-sam* تمام شود، *-keit* می‌گیرد: *möglich* (ممکن) می‌شود *die Möglichkeit* (امکان). بقیه *-heit* می‌گیرند، و چند اسم هم همین‌طور: *krank* (بیمار) می‌شود *die Krankheit* (بیماری) و *das Kind* (کودک) می‌شود *die Kindheit* (کودکی).
+      - text: "*-heit* و *-keit* از [[adjektiv]] اسم می‌سازند:"
+        lines:
+          - label: "*-keit*"
+            text: "اگر [[adjektiv]] به *-ig*، *-lich*، *-bar* یا *-sam* تمام شود: *möglich* (ممکن) می‌شود *die Möglichkeit* (امکان)"
+          - label: "*-heit*"
+            text: "بعد از هر [[adjektiv]] دیگر و چند اسم: *krank* (بیمار) می‌شود *die Krankheit* (بیماری) و *das Kind* (کودک) می‌شود *die Kindheit* (کودکی)"
       - |
         اسم‌هایی که با *-heit* یا *-keit* تمام می‌شوند همیشه با *die* می‌آیند. [[plural]] آن‌ها *-en* می‌گیرد: *die Schwierigkeit*، *die Schwierigkeiten*.
       - |

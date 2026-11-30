@@ -26,10 +26,22 @@ explanations:
         In a [[aussagesatz]], *ja* means "as you know": *Du weißt ja, dass ich am Montag arbeite.* In an exclamation, *ja* shows surprise: *Das ist ja toll!*
       - |
         *Eben* and *halt* say that something is just so and nothing can be done: *Dann gehen wir halt zu Fuß.* *Wohl* is a guess instead, like "probably": *Er ist wohl krank.*
-      - |
-        In a question, *eigentlich* asks in passing, like "by the way": *Wie alt ist deine Schwester eigentlich?* *Bloß* makes a question worried, like "on earth": *Wo ist bloß mein Schlüssel?* In a request, *bloß* is a warning: *Komm bloß nicht zu spät!*
-      - |
-        Some of these words have a second meaning, and then they are not a [[modalpartikel]]. In a [[aussagesatz]], *eigentlich* can mean "actually", and then it may stand first: *Eigentlich wollte ich heute joggen, aber es regnet.* Before a number *bloß* means "only" (*Ich habe bloß zehn Euro.*), and *eben* can mean "a moment ago" (*Er war eben noch hier.*).
+      - text: "*Eigentlich* and *bloß* change the tone of a question, and *bloß* the tone of a request too:"
+        lines:
+          - label: "*eigentlich*"
+            text: 'asks in passing, like "by the way": *Wie alt ist deine Schwester eigentlich?*'
+          - label: "*bloß* in a question"
+            text: 'sounds worried, like "on earth": *Wo ist bloß mein Schlüssel?*'
+          - label: "*bloß* in a request"
+            text: "is a warning: *Komm bloß nicht zu spät!*"
+      - text: "⚠️ Some of these words have a second meaning, and then they are not a [[modalpartikel]]:"
+        lines:
+          - label: "*eigentlich*"
+            text: 'in a [[aussagesatz]] it can mean "actually", and then it may stand first: *Eigentlich wollte ich heute joggen, aber es regnet.*'
+          - label: "*bloß*"
+            text: 'before a number it means "only": *Ich habe bloß zehn Euro.*'
+          - label: "*eben*"
+            text: 'it can mean "a moment ago": *Er war eben noch hier.*'
   fa:
     rule: |
       در فارسی «دیگر» در «همین است دیگر» خبر جمله را عوض نمی‌کند، فقط لحن آن را. در زبان آلمانی *eben* همین کار را می‌کند: *Das ist eben so.* (همین است دیگر) *ja*، *eigentlich*، *eben*، *halt*، *wohl* و *bloß* هم، مثل *doch*، *mal* و *denn*، هر کدام یک [[modalpartikel]] است.
@@ -40,10 +52,22 @@ explanations:
         در [[aussagesatz]]، *ja* مثل «که» در «تو که می‌دانی» است و چیزی را یادآوری می‌کند که شنونده از قبل می‌داند: *Du weißt ja, dass ich am Montag arbeite.* در جملهٔ تعجبی، *ja* تعجب گوینده را نشان می‌دهد: *Das ist ja toll!* (چه عالی!)
       - |
         *eben* و *halt* مثل «دیگر» در «همین است دیگر» هستند و می‌گویند که کاری نمی‌شود کرد: *Dann gehen wir halt zu Fuß.* (خب، پیاده می‌رویم دیگر) ولی *wohl* مثل «لابد» است و حدس گوینده را نشان می‌دهد: *Er ist wohl krank.* (لابد مریض است)
-      - |
-        در سؤال، *eigentlich* مثل «راستی» است: *Wie alt ist deine Schwester eigentlich?* (راستی، خواهرت چند سال دارد؟) *bloß* به سؤال حالت نگرانی می‌دهد، مثل «آخر»: *Wo ist bloß mein Schlüssel?* (آخر کلیدم کجاست؟) در درخواست، *bloß* هشدار است، مثل «مبادا»: *Komm bloß nicht zu spät!* (مبادا دیر بیایی!)
-      - |
-        بعضی از این کلمه‌ها معنای دیگری هم دارند و آن وقت [[modalpartikel]] نیستند. در [[aussagesatz]]، *eigentlich* معنای «راستش» هم دارد و با این معنا می‌تواند اول جمله بیاید: *Eigentlich wollte ich heute joggen, aber es regnet.* پیش از عدد، *bloß* یعنی «فقط» (*Ich habe bloß zehn Euro.*)، و *eben* گاهی یعنی «همین چند لحظه پیش» (*Er war eben noch hier.*).
+      - text: "*eigentlich* و *bloß* لحن سؤال را عوض می‌کنند، و *bloß* لحن درخواست را هم:"
+        lines:
+          - label: "*eigentlich*"
+            text: "مثل «راستی»: *Wie alt ist deine Schwester eigentlich?* (راستی، خواهرت چند سال دارد؟)"
+          - label: "*bloß* در سؤال"
+            text: "حالت نگرانی می‌دهد، مثل «آخر»: *Wo ist bloß mein Schlüssel?* (آخر کلیدم کجاست؟)"
+          - label: "*bloß* در درخواست"
+            text: "هشدار است، مثل «مبادا»: *Komm bloß nicht zu spät!* (مبادا دیر بیایی!)"
+      - text: "⚠️ بعضی از این کلمه‌ها معنای دیگری هم دارند و آن وقت [[modalpartikel]] نیستند:"
+        lines:
+          - label: "*eigentlich*"
+            text: "در [[aussagesatz]] معنای «راستش» هم دارد و با این معنا می‌تواند اول جمله بیاید: *Eigentlich wollte ich heute joggen, aber es regnet.*"
+          - label: "*bloß*"
+            text: "پیش از عدد یعنی «فقط»: *Ich habe bloß zehn Euro.*"
+          - label: "*eben*"
+            text: "گاهی یعنی «همین چند لحظه پیش»: *Er war eben noch hier.*"
   de:
     rule: >
       Diese Partikeln sind wie *doch*, *mal* und *denn*: kurz, nicht betont.

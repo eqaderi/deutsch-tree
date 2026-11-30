@@ -20,10 +20,12 @@ explanations:
     points:
       - |
         An [[aktiv]] sentence with *man* (one, people) names nobody: *Hier spricht man Deutsch.* says the same as *Hier wird Deutsch gesprochen.* English uses "they" or "you" in the same way.
-      - |
-        *Sein* and an [[infinitiv-mit-zu]] say that something can or must be done: *Das Gerät ist leicht zu bedienen.* (it is easy to use) and *Der Antrag ist bis Freitag abzugeben.* (it is to be handed in). English does the same with "is easy to use" and "is to be handed in".
-      - |
-        The rest of the sentence tells you which. With *leicht*, *gut*, *schwer* or *nicht* it usually means "can", with a rule or a deadline "must".
+      - text: '*Sein* and an [[infinitiv-mit-zu]] say that something can or must be done, as "is easy to use" and "is to be handed in" do in English. The rest of the sentence tells you which:'
+        lines:
+          - label: '"Can"'
+            text: "usually with *leicht*, *gut*, *schwer* or *nicht*: *Das Gerät ist leicht zu bedienen.*"
+          - label: '"Must"'
+            text: "with a rule or a deadline: *Der Antrag ist bis Freitag abzugeben.*"
       - |
         *Sich lassen* and an [[infinitiv]] say that something can be done: *Das Fenster lässt sich nicht öffnen.* means *Das Fenster kann nicht geöffnet werden.* English says "The window won't open".
   fa:
@@ -32,10 +34,12 @@ explanations:
     points:
       - |
         جملهٔ [[aktiv]] با *man* (آدم، هر کسی) کسی را به‌طور خاص نام نمی‌برد، مثل «حرف می‌زنند» در فارسی: *Hier spricht man Deutsch.* این جمله همان *Hier wird Deutsch gesprochen.* است.
-      - |
-        *sein* و یک [[infinitiv-mit-zu]] می‌گویند کاری شدنی یا لازم است: *Das Gerät ist leicht zu bedienen.* (کار با این دستگاه آسان است) و *Der Antrag ist bis Freitag abzugeben.* (درخواست باید تا جمعه تحویل داده شود).
-      - |
-        بقیهٔ جمله نشان می‌دهد کدام معنا درست است. اگر *leicht*، *gut*، *schwer* یا *nicht* بیاید، این شکل معمولاً یعنی «می‌شود». اگر یک قانون یا یک مهلت در کار باشد، یعنی «باید».
+      - text: "*sein* و یک [[infinitiv-mit-zu]] می‌گویند کاری شدنی یا لازم است. بقیهٔ جمله نشان می‌دهد کدام معنا درست است:"
+        lines:
+          - label: "«می‌شود»"
+            text: "معمولاً با *leicht*، *gut*، *schwer* یا *nicht*: *Das Gerät ist leicht zu bedienen.* (کار با این دستگاه آسان است)"
+          - label: "«باید»"
+            text: "با یک قانون یا یک مهلت: *Der Antrag ist bis Freitag abzugeben.* (درخواست باید تا جمعه تحویل داده شود)"
       - |
         *sich lassen* و یک [[infinitiv]] می‌گویند کاری شدنی است: *Das Fenster lässt sich nicht öffnen.* یعنی *Das Fenster kann nicht geöffnet werden.* در فارسی هم می‌گوییم «پنجره باز نمی‌شود» و منظورمان همین است.
   de:
