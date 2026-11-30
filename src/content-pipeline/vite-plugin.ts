@@ -122,12 +122,17 @@ const RECORDING = 'recording'
  */
 const isRecording = (root: string, file: string) => path.dirname(path.relative(root, file)) === AUDIO_FOLDER
 
-/** What a file or folder of the content is on disk now, as far as a change to it would show. */
-async function fileState(root: string, file: string): Promise<string> {
+/**
+ * What a file or folder of the content is on disk now, as far as a change to it would show.
+ * `listed` says the file was just found in its folder, so a recording needs no look at all.
+ */
+async function fileState(root: string, file: string, listed = false): Promise<string> {
+  const recording = isRecording(root, file)
+  if (recording && listed) return RECORDING
   const info = await stat(file).catch(() => undefined)
   if (!info) return MISSING
   if (info.isDirectory()) return FOLDER
-  if (isRecording(root, file)) return RECORDING
+  if (recording) return RECORDING
   return [info.ino, info.size, info.mtimeMs, info.ctimeMs].join(':')
 }
 
@@ -144,7 +149,7 @@ async function contentState(root: string, folder = root, state = new Map<string,
         state.set(file, FOLDER)
         await contentState(root, file, state)
       } else {
-        state.set(file, isRecording(root, file) ? RECORDING : await fileState(root, file))
+        state.set(file, await fileState(root, file, true))
       }
     }),
   )
