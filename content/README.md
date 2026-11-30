@@ -552,6 +552,10 @@ The rest of the writing rules for the explanations:
   points are its steps, in that order. A rare case goes to a common mistake
   or is cut, and a point that only repeats the main point is cut. A rule
   that needs more than four points is probably two rules.
+- **The main point is as short as it can be** without losing what the
+  explanation needs: a detail moves to a point, and what the table or a
+  diagram already shows is left out. This is a judgment, not a limit: a
+  sentence that is needed stays.
 - **The reason of a mistake and the explanation of a question are short
   blocks** in the same style as the points: one to three short sentences
   that say why, not one squeezed line. A German example in asterisks may
