@@ -19,10 +19,15 @@ explanations:
     points:
       - |
         First add *-er* for the [[komparativ]] or *-st-* for the [[superlativ]]: *größer*, *jüngst-*. Then add the ending that every [[adjektiv]] takes before a noun. So a [[komparativ]] often has *-er* twice: *ein älterer Mann* (an older man).
-      - |
-        The ending follows the usual rules. After *der*, *die* and *das* it is *-e* or *-en*: *der jüngste Bruder*, *mit dem schnelleren Zug*. After *ein*, *kein* or *mein*, where nothing is added to them, it is *-er* or *-es*: *ein größerer Teil*, *mein liebstes Buch*.
-      - |
-        With no [[artikel]], the [[adjektiv]] takes the end of the missing [[artikel]]: *bei besserem Wetter* (like *dem*), *größere Zimmer* (like *die*).
+      - text: |
+          The ending follows the usual rules:
+        lines:
+          - label: "After *der*, *die* and *das*"
+            text: "*-e* or *-en*: *der jüngste Bruder*, *mit dem schnelleren Zug*"
+          - label: "After *ein*, *kein* or *mein*"
+            text: "where nothing is added to them, *-er* or *-es*: *ein größerer Teil*, *mein liebstes Buch*"
+          - label: "With no [[artikel]]"
+            text: "the end of the missing [[artikel]]: *bei besserem Wetter* (like *dem*), *größere Zimmer* (like *die*)"
       - |
         Special forms such as *höher* (from *hoch*) and *besser* (from *gut*) take the ending too: *ein höherer Turm*, *eine bessere Idee*. Only *mehr* and *weniger* never change: *mehr Zeit*.
   fa:
@@ -31,10 +36,15 @@ explanations:
     points:
       - |
         اول برای [[komparativ]] حرف‌های *-er* و برای [[superlativ]] حرف‌های *-st-* می‌آید: *größer*، *jüngst-*. بعد همان حرف‌هایی اضافه می‌شود که هر [[adjektiv]] پیش از اسم می‌گیرد. برای همین [[komparativ]] اغلب دو بار *-er* دارد: *ein älterer Mann* (یک مرد مسن‌تر).
-      - |
-        این حرف‌های آخر همان قاعدهٔ همیشگی را دارند. بعد از *der*، *die* و *das* فقط *-e* یا *-en* می‌آید: *der jüngste Bruder*، *mit dem schnelleren Zug*. بعد از *ein*، *kein* یا *mein*، جایی که به آخرشان چیزی اضافه نمی‌شود، *-er* یا *-es* می‌آید: *ein größerer Teil*، *mein liebstes Buch*.
-      - |
-        اگر [[artikel]] نباشد، [[adjektiv]] آخر همان [[artikel]] را می‌گیرد که نیامده است: *bei besserem Wetter* (مثل *dem*)، *größere Zimmer* (مثل *die*).
+      - text: |
+          این حرف‌های آخر همان قاعدهٔ همیشگی را دارند:
+        lines:
+          - label: "بعد از *der*، *die* و *das*"
+            text: "فقط *-e* یا *-en* می‌آید: *der jüngste Bruder*، *mit dem schnelleren Zug*"
+          - label: "بعد از *ein*، *kein* یا *mein*"
+            text: "جایی که به آخرشان چیزی اضافه نمی‌شود، *-er* یا *-es* می‌آید: *ein größerer Teil*، *mein liebstes Buch*"
+          - label: "بدون [[artikel]]"
+            text: "[[adjektiv]] آخر همان [[artikel]] را می‌گیرد که نیامده است: *bei besserem Wetter* (مثل *dem*)، *größere Zimmer* (مثل *die*)"
       - |
         شکل‌های خاص مثل *höher* (از *hoch*) و *besser* (از *gut*) هم همین حرف‌ها را می‌گیرند: *ein höherer Turm*، *eine bessere Idee*. فقط *mehr* (بیشتر) و *weniger* (کمتر) هیچ‌وقت عوض نمی‌شوند: *mehr Zeit*.
   de:

@@ -19,24 +19,30 @@ explanations:
     points:
       - |
         This holds for nouns with *der*, *die* or *das* and in the [[plural]], and after *ein*, *kein* or *mein* too: *das Haus eines alten Freundes*, *die Zimmer meiner kleinen Kinder*.
+      - text: |
+          With no [[artikel]], the [[adjektiv]] usually takes the end of the missing [[artikel]]:
+        lines:
+          - label: "Before a noun with *die*, and in the [[plural]]"
+            text: "that [[artikel]] would be *der* in the [[genitiv]], so the [[adjektiv]] ends in *-er*: *wegen großer Hitze*, *die Meinung junger Leute*"
+          - label: "⚠️ Before a noun with *der* or *das*"
+            text: "that [[artikel]] would be *des*, but the [[adjektiv]] ends in *-en*, not *-es*, because the noun already has its *-s* or *-es*: *trotz schlechten Wetters*, *wegen starken Regens*"
       - |
-        With no [[artikel]], the [[adjektiv]] usually takes the end of the missing [[artikel]]. Before a noun with *die*, and in the [[plural]], that [[artikel]] would be *der* in the [[genitiv]]. So the [[adjektiv]] ends in *-er*: *wegen großer Hitze*, *die Meinung junger Leute*.
-      - |
-        Before a noun with *der* or *das*, the missing [[artikel]] would be *des*. But the [[adjektiv]] ends in *-en*, not *-es*, because the noun already has its *-s* or *-es*: *trotz schlechten Wetters*, *wegen starken Regens*.
-      - |
-        You meet these forms mostly in writing, often after *wegen*, *trotz* and *während*.
+        ✍️ You meet these forms mostly in writing, often after *wegen*, *trotz* and *während*.
   fa:
     rule: |
       در [[genitiv]]، [[adjektiv]] بعد از [[artikel]] همیشه با *-en* تمام می‌شود، هر اسمی که باشد: *wegen des schlechten Wetters* (به‌خاطر هوای بد)، *der Name der neuen Kollegin* (اسم همکار جدید). خود [[artikel]] (*des*، *der*، *eines*، *meiner*) این حالت را نشان می‌دهد و [[adjektiv]] کار دیگری ندارد.
     points:
       - |
         این قاعده برای اسم‌هایی که با *der*، *die* یا *das* می‌آیند و برای [[plural]] یکی است. بعد از *ein*، *kein* و *mein* هم همین‌طور است: *das Haus eines alten Freundes* (خانهٔ یک دوست قدیمی)، *die Zimmer meiner kleinen Kinder* (اتاق‌های بچه‌های کوچکم).
+      - text: |
+          اگر [[artikel]] نباشد، [[adjektiv]] معمولاً آخر همان [[artikel]] را می‌گیرد که نیامده است:
+        lines:
+          - label: "پیش از اسمی که با *die* می‌آید، و در [[plural]]"
+            text: "این [[artikel]] در [[genitiv]] می‌شد *der*، پس [[adjektiv]] با *-er* تمام می‌شود: *wegen großer Hitze* (به‌خاطر گرمای شدید)، *die Meinung junger Leute* (نظر جوانان)"
+          - label: "⚠️ پیش از اسمی که با *der* یا *das* می‌آید"
+            text: "این [[artikel]] می‌شد *des*، ولی [[adjektiv]] با *-en* تمام می‌شود، نه *-es*، چون خود اسم *-s* یا *-es* گرفته است: *trotz schlechten Wetters* (با وجود هوای بد)، *wegen starken Regens* (به‌خاطر باران شدید)"
       - |
-        اگر [[artikel]] نباشد، [[adjektiv]] معمولاً آخر همان [[artikel]] را می‌گیرد که نیامده است. پیش از اسمی که با *die* می‌آید، و در [[plural]]، این [[artikel]] در [[genitiv]] می‌شد *der*. پس [[adjektiv]] با *-er* تمام می‌شود: *wegen großer Hitze* (به‌خاطر گرمای شدید)، *die Meinung junger Leute* (نظر جوانان).
-      - |
-        پیش از اسمی که با *der* یا *das* می‌آید، این [[artikel]] می‌شد *des*. ولی [[adjektiv]] با *-en* تمام می‌شود، نه *-es*، چون خود اسم *-s* یا *-es* گرفته است: *trotz schlechten Wetters* (با وجود هوای بد)، *wegen starken Regens* (به‌خاطر باران شدید).
-      - |
-        این شکل‌ها را بیشتر در نوشته می‌بینید، اغلب بعد از *wegen* (به‌خاطر)، *trotz* (با وجود) و *während* (در طول).
+        ✍️ این شکل‌ها را بیشتر در نوشته می‌بینید، اغلب بعد از *wegen* (به‌خاطر)، *trotz* (با وجود) و *während* (در طول).
   de:
     rule: >
       Im Genitiv hat ein Adjektiv nach einem Artikel immer die Endung *-en*,
