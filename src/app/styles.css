@@ -50,6 +50,73 @@
   --reading-width: 720px;
   --wide-width: 1120px;
   --touch: 44px;
+
+  /* The heading of a panel on a node page: normal case, in the body colour. */
+  --panel-heading-size: 16px;
+  --panel-heading-weight: 500;
+  --panel-heading-gap: 10px;
+  /* Persian explanation text: its lines mix Persian with German and need more room than the body's 1.5. */
+  --line-height-explanation-fa: 1.9;
+
+  /* The rule of a grammar node: its main point is a lead, slightly larger than body text,
+     and its points are spaced apart, each with a small, quiet marker. */
+  --lead-size: 18px;
+  --lead-line-height: 1.55;
+  --point-gap: 10px;
+  --point-indent: 22px;
+  --point-marker: var(--track);
+
+  /*
+   * The slots of a sentence pattern, one soft colour for each role. Never the
+   * orange accent. The two parts of a verb share a green, the part at the end
+   * a little deeper, so the sentence bracket shows. Each keeps --tag-text
+   * readable on it.
+   */
+  --role-subject: #d3dfea;
+  --role-verb: #d3e3c8;
+  --role-verb-end: #c4d8b4;
+  --role-object: #e4d6e8;
+  --role-other: #e6ded2;
+  --slot-gap: 6px;
+  --slot-pad-block: 8px;
+  --slot-pad-inline: 12px;
+  --slot-line-gap: 2px;
+  --slot-de-size: 17px;
+  --slot-label-size: 13px;
+  /* The one-line key above the slots: quiet, like other help text. */
+  --pattern-key-size: 14px;
+  --pattern-key-gap: 10px;
+
+  /*
+   * A term in the rule that opens its explanation: the word in the text's own
+   * colour, with a quiet dotted line under it. The explanation opens in the
+   * page under its paragraph or point, on a background of its own: a warm
+   * parchment, set apart from the panel and never orange. --text keeps 13.3
+   * to 1 on it, and --text-secondary (its close button, an ×) 4.75 to 1.
+   * The close button is a full touch target at the top end corner of the
+   * card; the card leaves room for it beside the term's name.
+   */
+  --term-underline: var(--text-secondary);
+  --term-explanation-bg: #efe4d2;
+  --term-explanation-gap: 8px;
+  --term-explanation-pad-block: 8px;
+  --term-explanation-pad-inline: 12px;
+  --term-explanation-size: 15px;
+  --close-icon-size: 16px;
+  --close-icon-stroke: 1.75px;
+
+  /*
+   * A German sentence or half sentence inside a Persian explanation: set off
+   * from the Persian by a quiet tint of the surface under it (the warm brown
+   * of the shadows, at a low opacity, so it shows on a panel, a card and an
+   * opened term alike), with a little room and round corners. Never orange.
+   * Its text is in the body colour, which keeps more than 10 to 1 on it on
+   * every surface of the app.
+   */
+  --german-sentence-bg: rgb(var(--shadow) / 0.08);
+  --german-sentence-pad-block: 1px;
+  --german-sentence-pad-inline: 5px;
+  --german-sentence-radius: 6px;
 }
 
 *,
@@ -82,6 +149,20 @@ body {
   direction: ltr;
   unicode-bidi: isolate;
   font-family: var(--font-latin);
+}
+
+/*
+ * In a Persian explanation, a German sentence or half sentence (src/language/german-sentence.ts)
+ * is set off, so that one can see where it begins and ends. Broken across lines, each piece keeps
+ * its tint, room and corners; it stays one left-to-right whole. A single word stays as it is.
+ */
+:lang(fa) .de-sentence {
+  border-radius: var(--german-sentence-radius);
+  padding: var(--german-sentence-pad-block) var(--german-sentence-pad-inline);
+  background: var(--german-sentence-bg);
+  color: var(--text);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 h1 {
@@ -236,6 +317,14 @@ main.wrap {
 :lang(fa) .cap {
   font-size: 13px;
   letter-spacing: 0;
+}
+
+/* The heading of a panel on a node page. It reads as a heading, not as a grey label. */
+.panel-heading {
+  margin-block-end: var(--panel-heading-gap);
+  font-size: var(--panel-heading-size);
+  font-weight: var(--panel-heading-weight);
+  color: var(--text);
 }
 
 .big-number {
@@ -989,8 +1078,170 @@ main.wrap {
 }
 
 .rule {
-  font-size: 18px;
-  line-height: 1.55;
+  font-size: var(--lead-size);
+  line-height: var(--lead-line-height);
+}
+
+/* The points of a rule, after its lead: one idea each, with clear space between them. */
+.rule-points {
+  display: grid;
+  gap: var(--point-gap);
+  margin: var(--point-gap) 0 0;
+  padding-inline-start: var(--point-indent);
+}
+
+.rule-points li::marker {
+  color: var(--point-marker);
+}
+
+/* The first mention of a term in the rule: a button that reads as the word it is. */
+.term {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-decoration: underline dotted var(--term-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.term[aria-expanded="true"] {
+  text-decoration-style: solid;
+}
+
+/* A term's explanation, right after the paragraph or point that holds the term. */
+.term-explanation {
+  position: relative;
+  margin-block: var(--term-explanation-gap);
+  border-radius: var(--radius-card);
+  padding: var(--term-explanation-pad-block) var(--term-explanation-pad-inline);
+  background: var(--term-explanation-bg);
+  font-size: var(--term-explanation-size);
+}
+
+.term-explanation[hidden] {
+  display: none;
+}
+
+/* The term's name on the first line, clear of the close button in the top end corner. */
+.term-explanation-head {
+  padding-inline-end: calc(var(--touch) - var(--term-explanation-pad-inline));
+}
+
+/* A real close button: an × in a full touch target, quiet like the card's secondary text. */
+.term-explanation-close {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  inline-size: var(--touch);
+  block-size: var(--touch);
+  border: 0;
+  border-radius: var(--radius-card);
+  padding: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.term-explanation-close:hover {
+  color: var(--text);
+}
+
+.term-explanation-close svg {
+  inline-size: var(--close-icon-size);
+  block-size: var(--close-icon-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--close-icon-stroke);
+  stroke-linecap: round;
+}
+
+.term-explanation dfn {
+  font-style: normal;
+  font-weight: 500;
+}
+
+.term-explanation p {
+  margin: 0;
+}
+
+/* The key above the slots: the colour and the label of a slot show its role. */
+.pattern-key {
+  margin: 0 0 var(--pattern-key-gap);
+  font-size: var(--pattern-key-size);
+  color: var(--text-secondary);
+}
+
+/* A sentence pattern: slots in the order of the German sentence, left to right in every language. */
+.pattern {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--slot-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pattern + .pattern {
+  margin-block-start: var(--gap);
+}
+
+.slot {
+  display: grid;
+  justify-items: center;
+  gap: var(--slot-line-gap);
+  border-radius: var(--radius-card);
+  padding: var(--slot-pad-block) var(--slot-pad-inline);
+  background: var(--role-other);
+  text-align: center;
+}
+
+.slot.role-subject {
+  background: var(--role-subject);
+}
+
+.slot.role-verb {
+  background: var(--role-verb);
+}
+
+.slot.role-verb-end {
+  background: var(--role-verb-end);
+}
+
+.slot.role-object {
+  background: var(--role-object);
+}
+
+.slot-de {
+  font-size: var(--slot-de-size);
+  font-weight: 500;
+}
+
+.slot-label {
+  font-size: var(--slot-label-size);
+  color: var(--tag-text);
+}
+
+/*
+ * Persian explanation text: the rule and its points, the reason of a mistake,
+ * an exam part's task, scoring and steps, and the explanation after a test
+ * answer or a practice item. Letter spacing stays off (see :lang(fa)).
+ */
+:lang(fa) .rule,
+:lang(fa) .rule-points,
+:lang(fa) .term-explanation,
+:lang(fa) .explanation,
+:lang(fa) .mistake p,
+:lang(fa) .steps,
+:lang(fa) .wrong-answer-reason,
+:lang(fa) .item-result-reason {
+  line-height: var(--line-height-explanation-fa);
 }
 
 .table-scroll {

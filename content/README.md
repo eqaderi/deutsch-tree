@@ -34,10 +34,13 @@ section below names a complete example of it; for grammar it is
    asterisks, also a level such as `*B1*`. Without them a Persian page shows
    the German in the wrong order (`-st` as `st-`).
 
+A third mark, for grammar terms, is in "Terms and the glossary" below:
+`[[dativ]]`.
+
 Every Persian text follows the Persian style guide,
-[persian-style.md](persian-style.md): formal standard written Persian, natural
-sentences rather than translated ones, one fixed term for each grammar term,
-and its spelling. Read it before you write or change any Persian.
+[persian-style.md](persian-style.md): plain written Persian in short, direct
+sentences, natural sentences rather than translated ones, each grammar term
+called by its name in the glossary, and its spelling. Read it before you write or change any Persian.
 
 ## Every node
 
@@ -284,6 +287,81 @@ the first node of the next chapter.
 - A new level such as B2 is new chapters with `level: B2` after the B1
   chapters, and node files that name them. No code changes.
 
+## Terms and the glossary
+
+A grammar term (*Dativ*, *Partizip II*) is named and explained once, in
+`content/glossary.yaml`, beside the chapter list. A text that uses the term
+marks it with the term's id, and the page shows the glossary's name for it:
+
+```yaml
+- id: plural             # stable; texts mark the term with [[plural]]
+  name:                  # what the page shows for [[plural]]
+    en: plural
+    fa: جمع
+  explanation:           # one plain explanation; German in asterisks
+    en: The form of a noun for more than one thing.
+    fa: …
+
+- id: perfekt
+  name:
+    en: "*Perfekt*"
+    fa: "*Perfekt*"
+  equivalent:            # optional, and each language optional: the learner language's own grammar word
+    en: present perfect
+    fa: گذشتهٔ نقلی
+  explanation:
+    en: …
+    fa: …
+```
+
+The name is the German name the learner meets in books and in the exam
+(*Dativ*, *Partizip II*); Persian keeps its own name only for a few terms
+everyone knows, such as فعل and جمع, and English keeps the usual English
+name where English has one (verb, modal verb, main clause). The explanation
+is plain words for a reader with no grammar background, at most three short
+sentences with one German example, and compares with Persian (in `fa`) or
+English (in `en`) where the comparison holds. `content/persian-style.md`,
+§3, has the rules for naming and explaining a term.
+
+Where the learner's language has its own grammar word for a term with a
+German name, give it as the term's `equivalent` in that language: Persian
+grammar names *Perfekt* «گذشتهٔ نقلی» and *Infinitiv* «مصدر»; English names
+*Perfekt* "present perfect". It is plain text in the learner's language and
+may hold German in asterisks. Each language is optional, and so is the whole
+field: a term whose name is already the everyday word (فعل, جمع, verb) has
+none, and English gets one only where an everyday English term exists. On
+the page, the first mention of the term in the rule, the one that opens its
+explanation, shows the name with the equivalent after it in parentheses,
+«*Perfekt* (گذشتهٔ نقلی)», and the explanation starts with both; every
+other mention shows the name only. The Persian equivalent is held to the
+same checks as the name (German in asterisks, spelling), and like the name
+it marks no term.
+
+Every entry has its name and its explanation in English and in Persian.
+There are no German entries yet, so simple German marks no term and has no
+equivalent. A name
+in German goes in asterisks, as German everywhere: `fa: "*Dativ*"`. An
+entry does not mark another term; it names it in words. Content without a
+glossary file marks no term.
+
+In a text, `[[plural]]` shows the term's name in the language of the page.
+When the sentence needs another form, such as a plural, give it after a bar:
+`Many [[plural|plurals]] take an umlaut.` What stands after the bar is shown
+instead of the name, and may mark German in asterisks:
+`the [[partizip-2|*Partizip II* forms]]`. A value that starts with a mark needs
+quotes, or YAML misreads the brackets: `fa: "[[plural|جمعِ]] *der Apfel* …"`.
+
+A mark is allowed in the English and Persian texts that explain: the rule of
+a grammar node and its points, the reason of a mistake, the explanation of a
+question or of a practice item, and the task, scoring and approach of an
+exam-part node. It is not allowed in
+simple German or anywhere else, such as a title or the translation of an
+example. The page shows the term as plain text in the sentence. The bundle
+keeps the mark as a reference, with `glossary/<language>.json` beside it
+holding the terms that published nodes mark (each with its name, its
+equivalent in that language if it has one, and its explanation), so a term
+reads the same on every page.
+
 ## Official mock exams
 
 `content/official-mock-exams.yaml` lists the official mock exams of the
@@ -374,8 +452,10 @@ sprechen:                # Sprechen, Teil 1 to Teil 3, in order
 ## A published grammar node
 
 Add the sections below. The page shows them in this fixed order: rule,
-table, diagrams, examples, common mistakes, test, on a phone as on a
-computer, so the forms come right after the rule. A node needs a table, a
+sentence patterns, table, diagrams, examples, common mistakes, test, on a
+phone as on a computer, so the shape of the sentence and the forms come
+right after the rule. Sentence patterns are optional; see "Sentence
+patterns" below. A node needs a table, a
 diagram or both: a table for forms (endings, articles), a diagram for a
 structure that is hard to picture from text (positions, word order, cases).
 The diagram is written as described in "Diagrams" below. A complete example
@@ -388,8 +468,8 @@ das, die), with the changed form beside it (dem, der, dem, den for the
 Dativ), the form with *ein* where it applies (*–* in a row without one), and
 a short example. The first column is headed Nominativ, the next one names
 the form it changes to. A heading marks German in asterisks, as a title does,
-and in Persian a case is named with «حالت» (`content/persian-style.md`, §3
-and §5): «حالت *Dativ*», «با *ein*». The table of `grammar-128` is this
+and calls a term by its name in the glossary (`content/persian-style.md`,
+§3): «*Dativ*», «با *ein*». The table of `grammar-128` is this
 table for the Dativ:
 
 ```yaml
@@ -414,19 +494,81 @@ bei dem Arzt, beim, bei dem]`). Never `(bei + der) Arzt`: reviewers read the
 article joined to the preposition as the article in the case already, here
 a Dativ *der*.
 
+The rule is written as a **main point plus points**. `rule` is the main
+point: a short paragraph that gives the idea before the details, which the
+page shows as a lead, slightly larger than the text under it. `points` is an
+optional list of short points, in order, one idea each; the page shows them
+as a list under the lead. The English and the Persian are written apart, so
+they may have different numbers of points. The simple German may keep its
+`rule` alone, with no points. A rule written the old way, as one paragraph
+with no points, still passes. Points belong to the rule of a grammar node: an
+exam-part node writes none, and a list of points is never empty.
+
+No paragraph or point is longer than three sentences: the main point, each
+point, the reason of a mistake, the explanation of a question or item, and
+an exam part's task, scoring and approach steps, in English and Persian.
+German in asterisks is an example and does not count. For now a longer one
+is a warning (see "What the checks reject").
+
+The rest of the writing rules for the explanations:
+
+- **A main point and usually three or four points.** When the rule is a
+  procedure (find the preposition, build the word, add the clause), the
+  points are its steps, in that order. A rare case goes to a common mistake
+  or is cut, and a point that only repeats the main point is cut. A rule
+  that needs more than four points is probably two rules.
+- **The reason of a mistake and the explanation of a question are short
+  blocks** in the same style as the points: one to three short sentences
+  that say why, not one squeezed line. A German example in asterisks may
+  stand at the end.
+- **Terms are named and marked.** Call a grammar term by its name in the
+  glossary and mark it (`[[dativ]]`), so the reader can open its
+  explanation; do not explain the term again in the node. Mark it each time
+  it is named, so the name stays the glossary's. See "Terms and the glossary" and
+  `content/persian-style.md`, §3.
+- **Compare with the reader's language where the comparison holds**: the
+  Persian with Persian, the English with English. Where German works the
+  same way, say so in a short sentence (the *Perfekt* is built like
+  «رفته‌ام», and like "I have gone"). Where it works differently, say that
+  plainly, so the reader does not carry a habit of their own language into
+  German. Leave out a comparison that only half holds.
+- **Lead with the bridge.** Where the reader's language really does the
+  same thing, the main point starts there: a pair of everyday sentences in
+  that language, then the German pair that works the same way. For a
+  *da(r)-* word: «به سفر فکر می‌کنم» and «به این فکر می‌کنم که …», then
+  *Ich denke an die Reise.* and *Ich denke daran, dass …*. The reader then
+  builds on what they already say every day.
+- **A diagram where one word points to, or stands for, another part of the
+  sentence**: a *da(r)-* word and its clause, a pronoun and the noun it
+  stands for. A diagram also suits a position or an order. See "Diagrams".
+- **A sentence pattern** shows the shape of the sentence where the rule has
+  one (see "Sentence patterns"); the points then need not describe the
+  shape in words as well.
+
 ```yaml
 status: published
 
 explanations:            # one section per language
   en:
-    rule: >              # two or three sentences
-      A regular verb keeps its stem. With *ich* the ending is *-e*.
+    rule: >              # the main point, in a short paragraph; rule and points may mark terms (see "Terms and the glossary")
+      A regular verb keeps its stem and takes the ending of its person.
+    points:              # optional: the details, one idea each, in order
+      - With *ich* the ending is *-e*.
+      - With *du* the ending is *-st*.
   fa:
     rule: >
       …
+    points:              # may have another number of points than the English
+      - …
   de:
-    rule: >              # simple German, about A2 level
+    rule: >              # simple German, about A2 level; points are optional here too
       …
+
+patterns:                # optional; see "Sentence patterns"
+  - slots:
+      - { de: Ich, role: subject }
+      - { de: wohne, role: verb }
+      - { de: …, role: other }
 
 diagrams:                # optional; see "Diagrams"
   - caption: { en: …, fa: …, de: … }
@@ -449,7 +591,7 @@ examples:                # the German is the same for everyone
 mistakes:
   - wrong: Du wohne hier.
     right: Du wohnst hier.
-    why: { en: …, fa: …, de: … }   # one line
+    why: { en: …, fa: …, de: … }   # a short block, at most three sentences; en and fa may mark terms
 
 questions:
   - id: q1               # stable inside the node
@@ -457,7 +599,7 @@ questions:
     prompt: Ich ___ in Berlin.      # German
     options: [wohne, wohnst, wohnt]
     answer: wohne                   # the text of the one correct option
-    explanation: { en: …, fa: …, de: … }   # one line: why the answer is right
+    explanation: { en: …, fa: …, de: … }   # a short block: why the answer is right; en and fa may mark terms
 ```
 
 ### What search and the overview page take from a node
@@ -465,16 +607,81 @@ questions:
 Nothing extra is written for them; the content pipeline builds both from the
 sections above.
 
-- Search finds a published node by its title, its rule, the caption of each
-  diagram, the rows of its table,
+- Search finds a published node by its title, its rule (the main point and
+  its points, as one passage), the German of each sentence pattern (its
+  slots, one after the other), the caption of each diagram, the rows of its table,
   its examples with their translations, and the right half and the reason of
-  each common mistake. A phrases node is
+  each common mistake. A marked term is found by what the page shows for it,
+  its name or the text of its mark; the glossary's explanations are not
+  searched. A phrases node is
   found by its purpose, each phrase with its meaning, and each example with
   its translation. Search does not look into the questions. A `coming-soon`
   node is found by its title only.
 - "All grammar at a glance" shows the table of every published grammar node,
   under its level and chapter. A node with a diagram and no table is not
   there.
+
+### Sentence patterns
+
+A sentence pattern shows the shape of the sentence a rule describes, as a
+row of slots, each with a word: `[Ich] [habe] … [gewohnt]`. Under each
+word the page shows the label of the slot's role, and one short key line
+above the slots says that the colour and the label show each part's job in
+the sentence. The page shows
+the patterns right after the rule, before the table and the diagrams. Use
+one only where the rule has a clear sentence shape: where the verb goes, a
+bracket (*Perfekt*, a modal verb, a separable verb), the order in a
+subordinate clause. A rule about forms (endings, articles) has a table
+instead, and most nodes have no pattern.
+
+```yaml
+patterns:                        # one or more; each is one shape of the sentence
+  - slots:                       # in the order of the German sentence
+      - de: Ich                  # German: a word, "haben/sein", or … for the rest
+        role: subject            # its job; the page shows the label of the role
+      - de: haben/sein
+        role: verb
+      - de: …
+        role: other
+      - de: Partizip II
+        role: verb-end
+```
+
+- **More than one.** A rule with two shapes shows both, one pattern each:
+  *Perfekt* with *haben* and with *sein*, a main clause and a subordinate
+  clause.
+- **The German** of a slot is the same for every learner: a word of an
+  example, a form (*haben/sein*), a name for what goes there (*Partizip II*),
+  or `…` for the rest of the sentence. Keep a slot short; a pattern of three
+  to six slots reads at a glance.
+- **The role** is the slot's job in the sentence. It gives the slot both
+  its colour and its label, the same on every node, so the reader learns
+  each part once:
+
+  | Role | English | Persian | Simple German |
+  |---|---|---|---|
+  | `subject` | subject | فاعل | Subjekt |
+  | `verb` | conjugated verb | فعل صرف‌شده | konjugiertes Verb |
+  | `verb-end` | verb at the end | فعل آخر جمله | Verb am Ende |
+  | `object` | object | مفعول | Objekt |
+  | `other` | rest of the sentence | بقیهٔ جمله | Rest vom Satz |
+
+  `verb` is the conjugated part of the verb, in the second place of a main
+  clause; `verb-end` is the part at the end of the sentence (a *Partizip
+  II*, an infinitive after a modal verb, a separable prefix, the
+  conjugated verb of a subordinate clause: the *Satzklammer*); `other` is
+  everything else, and `…`. Pick the role by what the slot does in the
+  sentence, not by the colour. The labels and the key line are interface
+  strings (`patternRoles` and `patternKey` in `src/language/strings*.ts`);
+  a node never changes them.
+- **No label of its own.** A slot writes only its German and its role. A
+  slot with a `label` is rejected: the label of a role is the same on every
+  page. What a pattern cannot say with these five roles (one word pointing
+  to another part of the sentence, say) belongs in a diagram instead.
+
+A pattern reads left to right in every language, also on a Persian page,
+like the German in it. It is not part of the review record: it may change
+without a new review.
 
 ### Diagrams
 
@@ -725,7 +932,8 @@ explanations:            # one section per language, all three keys in each
 ```
 
 A grammar node explains a `rule`; an exam-part node explains `task`, `scoring`
-and `approach`. The other kind's keys are an error.
+and `approach`. The other kind's keys are an error. The English and Persian
+of all three may mark terms ("Terms and the glossary").
 
 ### Practice tasks (Lesen)
 
@@ -750,7 +958,7 @@ practice:                # one task or more; each attempt takes one of them, who
         type: richtig-falsch
         prompt: In der Stadt hat Milena keine Ausbildungsstelle gefunden.   # a statement about the text
         answer: true     # true: right according to the text (Richtig); false: Falsch
-        explanation: { en: …, fa: …, de: … }   # one line: where the text says so
+        explanation: { en: …, fa: …, de: … }   # a short block: where the text says so
 ```
 
 - An item is a question whose answer lies in the texts, so it has what every
@@ -1050,12 +1258,33 @@ A key that the schema does not know is an error, so a misspelt key is caught.
 
 ## What the checks reject
 
+Each of these is an **error**: it fails `pnpm content:check` and the build,
+and nothing is compiled. A **warning** is listed apart in the report, under
+the errors, with its count, and fails nothing. For now one check is a
+warning:
+
+- **Warning, for now:** a paragraph or point of more than three sentences in
+  English or Persian: a rule's main point, a point, the reason of a mistake,
+  the explanation of a question or of a practice item, an exam-part node's
+  task, scoring and approach steps, and the explanation of a term in
+  `glossary.yaml`. A sentence ends at `.`, `!`, `?`
+  or `؟` before a space or the end of the text; German in asterisks is not
+  counted, and neither are the dots of "e.g." and "i.e.". The simple German
+  is not checked yet. Texts not yet rewritten in the new style give this
+  warning; once every chapter is rewritten it becomes an error.
+
+The errors:
+
 - A diagram whose drawing is not one `<svg>` 320 wide, that uses a shape,
   attribute or class a diagram may not have, gives itself a colour or a size,
   has a word outside `<text>`, or is not well-formed. A label that the
   drawing does not use, a `{{name}}` that is not a label or does not stand
   alone, and a Persian label with a Latin letter.
 - A published grammar node with neither a table nor a diagram.
+- A sentence pattern with no slots, a slot whose role is not `subject`,
+  `verb`, `verb-end`, `object` or `other`, a slot without its German, and a
+  slot with a `label` of its own (the page shows the label of its role).
+  `patterns` in a node that is not a grammar node.
 - A recognise-only node with a typed answer, a typed gap fill or a word
   ordering question.
 
@@ -1063,12 +1292,14 @@ A key that the schema does not know is an error, so a misspelt key is caught.
   have, or of another level or kind than its chapter. A chapter name that
   lacks a language.
 - Persian text (a title, a chapter name, a purpose, an explanation, a
-  heading of a table, the caption of a diagram, the meaning of a phrase, the
-  reason of a mistake, of a question or of an item)
-  with a Latin letter
-  outside asterisks. The Persian meaning of a vocabulary word is plain text
+  heading of a table, the caption of
+  a diagram, the meaning of a phrase, the reason of a mistake, of a question
+  or of an item, and the name, the equivalent and the explanation of a
+  glossary entry) with a Latin letter outside asterisks. A term mark counts as what it shows: `[[dativ]]` as the
+  glossary's name, which is checked in the glossary, and `[[dativ|…]]` as
+  the text after its bar. The Persian meaning of a vocabulary word is plain text
   and may hold no Latin letter at all.
-- Persian text (the same texts, the meaning of a word, and the Persian of a
+- Persian text (the same texts, the glossary with its equivalents, the meaning of a word, and the Persian of a
   mock exam or of an official mock exam's note) spelt against
   [persian-style.md](persian-style.md): an Arabic ي, ى or ك, a Latin or
   Arabic digit outside asterisks, or a space instead of a half-space after
@@ -1140,6 +1371,12 @@ A key that the schema does not know is an error, so a misspelt key is caught.
   a `which-text` answer that is no text of its part (or "0"), or a text
   that answers two items; a `who-says` answer that is no speaker of its part;
   two texts or two items of one part with the same id.
+- A term mark whose id is not in `glossary.yaml`. A term mark in simple
+  German, and a mark outside the texts that may hold one (a rule and its points, the reason
+  of a mistake, the explanation of a question or of a practice item, an exam part's explanations),
+  where it would be shown as written.
+- A glossary entry without its name or explanation in English or Persian,
+  with a German one, with an id that another entry has, or that marks a term.
 - A list of official mock exams that is missing, has a link that is not a
   full `https://` address, has an exam without a link, has two exams with one
   id, or has fewer than two exams that count toward readiness.
@@ -1160,11 +1397,15 @@ A rule about the shape of one field goes in the schema,
    `pool-is-large-enough.ts`): break the fixture content with
    `fixtureContentWith` and `changeNode` from `fixture.ts`, run
    `compileContent`, and compare `report.errors`. Copy `pool-size.test.ts`.
+   A check that warns instead gives each problem `severity: 'warning'`; the
+   pipeline lists it in `report.warnings`, apart from the errors
+   (`paragraphs-are-short.ts`, tested in `long-paragraph.test.ts`).
 4. Run `pnpm check`. If the real content or the fixture content in
    `tests/fixtures/content` breaks the new rule, repair the content.
 
-A check gets the node files, and the content folder for a rule that holds a
-node against another file (the chapters, the vocabulary scope list). A rule
+A check gets the node files, the chapters and the glossary, and the content
+folder for a rule that holds a node against another file (the vocabulary
+scope list). A rule
 about a file that is not a node is checked where that file is read: a mock
 exam in `mockExamProblems` (`src/content-pipeline/mock-exams.ts`), the
 official mock exams in `readOfficialMockExams` (`src/content-pipeline/index.ts`).

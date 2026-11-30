@@ -20,7 +20,7 @@ export function VocabularySections({ nodeId, content }: { nodeId: string; conten
   return (
     <>
       <section className="panel" aria-labelledby="section-words">
-        <h2 id="section-words" className="cap">
+        <h2 id="section-words" className="panel-heading">
           {strings.words}
         </h2>
         <ul className="words" aria-labelledby="section-words">

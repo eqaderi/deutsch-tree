@@ -20,6 +20,26 @@ explanations:
   de:
     rule: "Einen Test-Satz verneint man mit *nicht*. Vor einem Nomen ohne Artikel steht *kein*."
 
+# Two sentence patterns: tests/browser/pattern.spec.ts asserts their slots.
+# A slot has its German and its role; the page shows the label of its role.
+patterns:
+  - slots:
+      - de: Ich
+        role: subject
+      - de: kann
+        role: verb
+      - de: kein Auto
+        role: object
+      - de: kaufen
+        role: verb-end
+  - slots:
+      - de: Er
+        role: subject
+      - de: ist
+        role: verb
+      - de: nicht müde
+        role: other
+
 table:
   columns:
     - en: With
@@ -44,10 +64,12 @@ examples:
 mistakes:
   - wrong: Ich habe nicht Auto.
     right: Ich habe kein Auto.
+    # A German sentence and single German words in one reason: tests/browser/node-page.spec.ts
+    # asserts that a Persian page sets off the sentence and leaves the words as they are.
     why:
-      en: "Before a noun without an article the negation is *kein*; with a *die* noun it is *keine*."
-      fa: "پیش از اسمِ بدون حرف تعریف، نفی با *kein* است؛ برای اسم با *die* می‌شود *keine*."
-      de: "Vor einem Nomen ohne Artikel steht *kein*; bei einem Nomen mit *die* steht *keine*."
+      en: "Before a noun without an article the negation is *kein*: *Ich habe kein Auto.* With a *die* noun it is *keine*."
+      fa: "پیش از اسمِ بدون حرف تعریف، نفی با *kein* است: *Ich habe kein Auto.* برای اسم با *die* می‌شود *keine*."
+      de: "Vor einem Nomen ohne Artikel steht *kein*: *Ich habe kein Auto.* Bei einem Nomen mit *die* steht *keine*."
 
 # 15 questions: the smallest pool a published node may have.
 questions:

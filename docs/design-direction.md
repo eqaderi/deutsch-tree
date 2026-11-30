@@ -6,7 +6,7 @@ The learner picked a "warm and calm" reference (cream surfaces, soft raised pane
 
 ## Principles
 
-1. **Words before symbols.** A state or a kind is always written out ("Done", "Continue", "Start", "Coming soon"; "Grammar", "Vocabulary", "Phrases", "Exam parts"). Colour and shape support the word and never replace it.
+1. **Words before symbols.** A state or a kind is always written out ("Done", "Continue", "Start", "Coming soon"; "Grammar", "Vocabulary", "Phrases", "Exam parts"). Colour and shape support the word and never replace it. The exceptions are controls whose symbol everyone reads, each with a name in words for screen readers: the play button, and the × that closes a term explanation.
 2. **One obvious next step.** Every tree view shows a "Your next topic" card and a "You are here" marker.
 3. **One accent.** Orange marks only the next recommended topic and the main action on a screen.
 4. **Calm.** No streaks, points, badges, confetti or decorative images. Big light numbers show progress and scores.
@@ -15,7 +15,10 @@ The learner picked a "warm and calm" reference (cream surfaces, soft raised pane
 ## Chosen layouts
 
 - **Tree: route.** A horizontal strip shows Start, A1, A2, B1 and the exam, with counts and the "You are here" marker. Below it, the chosen level is one vertical line with a stop for each chapter. A stop shows the chapter name, its kind and "6 of 16 done", and opens to list its topics. The current chapter is open by default. A level ends with its checkpoint and a link to the next level; B1 ends with the exam and the readiness rule.
-- **Node page: stacked cards.** One column of panels in the fixed order (rule, table or diagram, examples, common mistakes), with the "Take the test" button fixed at the bottom of the screen.
+- **Node page: stacked cards.** One column of panels in the fixed order (rule, sentence pattern, table or diagram, examples, common mistakes), with the "Take the test" button fixed at the bottom of the screen.
+  - **The rule: a lead, then points.** The rule panel opens with the main point as a lead, slightly larger than body text, so the eye finds it first. The details follow as a list of short points, one idea each, with clear space between them and a small, quiet marker in the track colour (never the accent). In Persian the list reads right to left, with its markers on the right. A rule with no points is the lead alone.
+  - **A term, explained where it stands.** In the rule (its lead and its points), the first mention of each grammar term is a button that reads as the word itself: the text's own colour, with a quiet dotted line under it, solid while open. Where the glossary gives the term an equivalent in the reader's language (the language's own grammar word for it), the button shows it after the name in parentheses, «*Perfekt* (گذشتهٔ نقلی)»; the parentheses take the page's direction, so in Persian the German name stands on the right and the equivalent to its left. Tapping it opens the term's explanation from the glossary in the page, right after the paragraph or point that holds the term, and tapping again closes it. Each term opens and closes on its own, and every one starts closed. The explanation is a small card with the inner-card radius on a background of its own, a warm parchment that is neither the panel's colour nor orange, so it never reads as part of the rule's text. It is a little smaller than body text. Its first line has the term's name, with the equivalent as on the button. In the card's top end corner (top right, top left in Persian) is a close button: a quiet × in secondary text, in a full 44 by 44 touch target, darker on hover, named by the term whose explanation it closes ("Close the explanation of umlaut"). This is a deliberate exception to "words before symbols": the learner asked for a close control that looks like one, and the × on a card is read at once in every language; its accessible name still says it in words. Closing it hands the focus back to the term. There is no popup or tooltip, and no orange. A later mention of the same term, and a term in the reason of a mistake or the explanation of a question or practice item, is its name in plain text. The button works from the keyboard and says whether it is open; its accessible name is "What *term* means" in the reader's language, with the term's glossary name. Where the text shows the term in another form, the name starts with that form ("plurals: what plural means"), so it always holds what the button shows.
+  - **Sentence pattern.** An optional panel right after the rule shows the shape of the sentence the rule describes as a row of slots, such as `[subject] [haben/sein] … [Partizip II]`. One short line in secondary text above the slots says that the colour and the word under each part show its job in the sentence. Each slot is a small card with the inner-card radius, its German on top and, under it, the label of its role in the reader's language: subject, conjugated verb, verb at the end, object, rest of the sentence («فاعل»، «فعل صرف‌شده»، «فعل آخر جمله»، «مفعول»، «بقیهٔ جمله»). The label comes from the app, not from the node, so a role reads the same on every page, as it looks the same. A slot is tinted by its role, the same on every node; the two parts of a verb share a green, the part at the end a little deeper, so the sentence bracket shows. The tint supports the label and never replaces it, and orange is never used. The row follows the German sentence, so it reads left to right on a Persian page too. A node shows a pattern only where its rule has a clear sentence shape (where the verb goes, a bracket, the order in a subordinate clause); a rule about forms has a table instead.
 - **Test: one question per screen.** A segmented progress bar at the top, the question in one panel, and one main button at the bottom. The result is a single panel with the score as a big number, the wrong answers with their one-line reasons, and two buttons.
 - **First visit.** The tree opens with one sentence saying what the page is and three numbered steps saying how it works. The steps can be dismissed.
 
@@ -42,16 +45,26 @@ The route depends on a grouping the spec does not have yet: a **chapter**, a nam
 | Kind tint: vocabulary | `#bccab1` |
 | Kind tint: phrases | `#b6c4d4` |
 | Kind tint: exam parts | `#dfb7ac` |
+| Pattern slot: subject | `#d3dfea` |
+| Pattern slot: verb | `#d3e3c8` |
+| Pattern slot: verb at the end | `#c4d8b4` |
+| Pattern slot: object | `#e4d6e8` |
+| Pattern slot: other | `#e6ded2` |
+| Term explanation in the rule | `#efe4d2` |
+| German sentence in a Persian explanation | the surface under it, darkened by the warm brown `rgb(96 72 40)` at 8% |
 
-Kind tints are used only as the background of a small label that also carries the kind's name.
+Kind tints are used only as the background of a small label that also carries the kind's name. Pattern slot tints are used only as the background of a slot that also carries its label; its label text (`#5e554b`) keeps at least 4.5 to 1 on each of them. The term explanation's background keeps text at 13.3 to 1 and secondary text (its close button's ×) at 4.75 to 1. A German sentence set off in a Persian explanation ("Right to left") is drawn in the body colour, which keeps more than 10 to 1 on its tint on every surface.
 
 ## Typefaces
 
 - Latin text, including all German: **Outfit**, weights 300, 400, 500 and 600.
 - Persian: **Vazirmatn**, same weights.
 - Both are shipped with the site. The app makes no request to a font service.
-- Big numbers and page titles use weight 300. Body text is 16px with a line height of 1.5; the rule on a node page is 18px; German sentences in a test are 22px.
+- Big numbers and page titles use weight 300. Body text is 16px with a line height of 1.5; the rule on a node page (its lead, the main point) is 18px with a line height of 1.55, and its points are body text, 10px apart; German sentences in a test are 22px.
 - Letter spacing is never applied to Persian text, because it breaks the joins between letters.
+- Panel headings on a node page, of every kind, are in normal case and the body colour, at 16px and weight 500 (tokens `--panel-heading-size`, `--panel-heading-weight`). They read as headings, not as grey labels: capitals mean nothing in Persian. Small grey capitals stay for the labels of other screens, and on a node page only for two small labels that are not panel headings: "Builds on" under the title, and "Your scores so far" inside the score panel.
+- A term's explanation in the rule is 15px (token `--term-explanation-size`), 8px from the text around it, with 8px of padding above and below and 12px at the sides.
+- Persian explanation text (the rule and its points, a term's explanation in the rule, the reason of a common mistake, an exam part's task, scoring and steps, and the explanation after a test answer or a practice item) has a line height of 1.9 (token `--line-height-explanation-fa`), because lines that mix Persian with German need more room. English and German explanation text keeps its line height.
 
 ## Shapes and depth
 
@@ -69,7 +82,8 @@ Kind tints are used only as the background of a small label that also carries th
 ## Right to left
 
 - Persian pages are laid out right to left using logical properties (start and end, never left and right).
-- Every piece of German inside a Persian page is isolated and reads left to right. Diagrams, word-order exercises and the umlaut buttons always read left to right.
+- Every piece of German inside a Persian page is isolated and reads left to right. Diagrams, sentence patterns, word-order exercises and the umlaut buttons always read left to right.
+- In Persian explanation text (the rule and its points, a term's explanation, the reason of a common mistake, the explanation after a test answer or a practice item, an exam part's task, scoring and steps, a diagram's caption, and a phrase's purpose and meaning), a German sentence or half sentence is set off so that its edges show: a quiet tint behind it (token `--german-sentence-bg`, never orange), 5px of room at its sides, 6px corners, and the body colour. Broken across two lines, each piece keeps its tint, room and corners (`box-decoration-break: clone`), and it stays one left-to-right whole. A single word or a short term (*es gab*, *Partizip II*) stays as it is, set apart by its letters alone. The one rule for which is which is `isGermanSentence` in `src/language/german-sentence.ts`: three words or more, or two words or more that end with `.`, `!`, `?` or `…` or hold a comma. Titles, table headings and other labels are not explanation text and never set German off. English and simple-German pages keep their German as it was: the learner asked for this where the German breaks into right-to-left text.
 - Arrows and chevrons that mean "forward" or "back" are mirrored in Persian.
 - Numbers in Persian text use Persian digits.
 

@@ -13,6 +13,7 @@ import { type Spoken, voiceSchema } from './audio.ts'
 import { type DiagramPart, readDrawing } from './diagram.ts'
 import { WORD_CLASSES, type WordClass } from './scope-list.ts'
 import { ASSISTANT_GRADED_MODULES, type AssistantGradedModule, isAssistantGraded } from './scoring.ts'
+import { termMarksIn } from './term-marks.ts'
 
 export const LANGUAGES = ['en', 'fa', 'de'] as const
 export type Language = (typeof LANGUAGES)[number]
@@ -44,6 +45,15 @@ export type NounNumber = (typeof NOUN_NUMBERS)[number]
  */
 export const REFLEXIVES = ['sich', 'sich etwas'] as const
 export type Reflexive = (typeof REFLEXIVES)[number]
+
+/**
+ * The part a slot of a sentence pattern plays in the sentence. Each role has
+ * its own colour on the page (a design token, `--role-…` in styles.css), so
+ * the same part looks the same on every node. `verb-end` is the second part
+ * of the verb that goes to the end of the sentence (the *Satzklammer*).
+ */
+export const PATTERN_ROLES = ['subject', 'verb', 'verb-end', 'object', 'other'] as const
+export type PatternRole = (typeof PATTERN_ROLES)[number]
 
 export const NODE_STATUSES = ['published', 'coming-soon'] as const
 export type NodeStatus = (typeof NODE_STATUSES)[number]
@@ -112,8 +122,17 @@ const nodeId = z
 const explanationIn = (language: Language) =>
   z.strictObject(
     {
-      /** A grammar node: the rule in two or three sentences. */
+      /**
+       * A grammar node: the main point of the rule, in a short paragraph.
+       * The page shows it as a lead, above the points.
+       */
       rule: text.optional(),
+      /**
+       * A grammar node: the details of the rule, as short points in order,
+       * one idea each. Optional: a rule may stand alone, and the English and
+       * Persian rules may have different numbers of points.
+       */
+      points: z.array(text).min(1).optional(),
       /** An exam-part node: what the part asks the candidate to do. */
       task: text.optional(),
       /** An exam-part node: how the part is scored. */
@@ -126,6 +145,8 @@ const explanationIn = (language: Language) =>
 
 const EXAM_PART_EXPLANATIONS = ['task', 'scoring', 'approach'] as const
 const EXPLANATIONS = ['rule', ...EXAM_PART_EXPLANATIONS] as const
+/** What a node may add to its rule, in any language; it belongs where a rule does. */
+const RULE_EXTRAS = ['points'] as const
 
 /** The explanations that a node of this kind writes in every language. */
 function explanationsOf(kind: NodeKind): readonly (typeof EXPLANATIONS)[number][] {
@@ -189,6 +210,33 @@ const diagram = z
 const example = z.strictObject({ de: text, en: textIn('en'), fa: textIn('fa') })
 
 const mistake = z.strictObject({ wrong: text, right: text, why: localised })
+
+/**
+ * A sentence pattern of a grammar node: the shape of the sentence its rule
+ * describes, as slots in the order of the sentence. Each slot has its German
+ * ("haben/sein", or "…" for the rest of the sentence) and its role. The role
+ * gives the slot its colour and its label, which the app takes from the
+ * interface strings, so the same part reads and looks the same on every
+ * page. A slot writes no label of its own.
+ */
+const pattern = z.strictObject({
+  slots: z
+    .array(
+      z.strictObject({
+        de: text,
+        label: z
+          .never({
+            error:
+              'a slot has no label of its own: the page shows the label of its role, the same on every page; write only its de and its role',
+          })
+          .optional(),
+        role: z.enum(PATTERN_ROLES, {
+          error: `must be one of the roles: ${PATTERN_ROLES.slice(0, -1).join(', ')} or ${PATTERN_ROLES.at(-1)}`,
+        }),
+      }),
+    )
+    .min(1),
+})
 
 /**
  * One set phrase of a phrases node. `meaning` says what the phrase means in
@@ -889,6 +937,7 @@ const FIELDS_OF_ONE_KIND = {
   examTasks: 'phrases',
   phrases: 'phrases',
   words: 'vocabulary',
+  patterns: 'grammar',
 } as const satisfies Record<string, NodeKind>
 
 const withArticle = (kind: NodeKind) => `${kind === 'exam-part' ? 'an' : 'a'} ${kind}`
@@ -974,6 +1023,8 @@ export const nodeFileSchema = z
     table: table.optional(),
     /** Drawings, shown after the table (after the rule when there is no table). A published node needs a table, a diagram or both. */
     diagrams: z.array(diagram).min(1).optional(),
+    /** Grammar nodes only: the shapes of the sentence the rule describes, shown right after the rule. */
+    patterns: z.array(pattern).min(1).optional(),
     examples: z.array(example).min(1).optional(),
     mistakes: z.array(mistake).min(1).optional(),
     /** Phrases nodes only: the set phrases, in the order the page shows them. */
@@ -1103,6 +1154,16 @@ export const nodeFileSchema = z
               ? 'belongs to a grammar node; an exam-part node explains task, scoring and approach'
               : `belongs to an exam-part node; ${withArticle(value.kind)} node explains its rule`
             : `is missing; this text is needed in ${language}`,
+        })
+      }
+    }
+    for (const language of value.explanations && !wanted.includes('rule') ? LANGUAGES : []) {
+      for (const name of RULE_EXTRAS) {
+        if (value.explanations?.[language][name] === undefined) continue
+        ctx.addIssue({
+          code: 'custom',
+          path: ['explanations', language, name],
+          message: 'belongs to a grammar node; an exam-part node explains task, scoring and approach',
         })
       }
     }
@@ -1283,6 +1344,52 @@ export const chaptersFileSchema = z.array(chapter).superRefine((chapters, ctx) =
 export type ChapterEntry = z.infer<typeof chapter>
 
 // ---------------------------------------------------------------------------
+// Glossary schema (source): glossary.yaml
+// ---------------------------------------------------------------------------
+
+/** The glossary's languages. Simple German has no entries yet, so a mark is not allowed in it. */
+export const GLOSSARY_LANGUAGES = ['en', 'fa'] as const
+
+const termText = z.strictObject({ en: textIn('en'), fa: textIn('fa') })
+
+/**
+ * A grammar term that texts mark with `[[id]]` (term-marks.ts): its name and
+ * a plain explanation, in English and in Persian, and, where the learner's
+ * language has its own grammar word for it, that word as its equivalent
+ * ("present perfect" for *Perfekt*). German inside them goes in *asterisks*,
+ * as everywhere.
+ */
+const glossaryEntry = z.strictObject({
+  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be lower-case words joined by hyphens, like "partizip-2"'),
+  name: termText,
+  equivalent: z.strictObject({ en: textIn('en').optional(), fa: textIn('fa').optional() }).optional(),
+  explanation: termText,
+})
+
+export const glossaryFileSchema = z.array(glossaryEntry).superRefine((entries, ctx) => {
+  const seen = new Set<string>()
+  entries.forEach((entry, index) => {
+    if (seen.has(entry.id)) {
+      ctx.addIssue({ code: 'custom', path: [index, 'id'], message: `duplicated term id: "${entry.id}"` })
+    }
+    seen.add(entry.id)
+    for (const field of ['name', 'equivalent', 'explanation'] as const) {
+      for (const language of GLOSSARY_LANGUAGES) {
+        if (termMarksIn(entry[field]?.[language] ?? '').length > 0) {
+          ctx.addIssue({
+            code: 'custom',
+            path: [index, field, language],
+            message: 'a glossary entry cannot mark a term: write the name of the other term in words',
+          })
+        }
+      }
+    }
+  })
+})
+
+export type GlossaryEntry = z.infer<typeof glossaryEntry>
+
+// ---------------------------------------------------------------------------
 // Original mock exams (source): mock-exams/<id>.yaml
 // ---------------------------------------------------------------------------
 
@@ -1429,8 +1536,39 @@ export type OfficialMockExamEntry = z.infer<typeof officialMockExam>
 // Compiled bundle (what the app loads)
 // ---------------------------------------------------------------------------
 
-/** Learner-language text, split so that German parts can be rendered as German. */
-export type RichText = Array<string | { de: string }>
+/** Learner-language text with its German parts marked, and nothing else: a term's name, or what a term mark shows. */
+export type GermanMarkedText = Array<string | { de: string }>
+
+/**
+ * A term of the glossary, marked in a text (`[[id]]` or `[[id|text]]`). It
+ * stays a reference: the app shows `text` when the mark has one, and
+ * otherwise the term's name from the glossary in the language of the page.
+ */
+export interface TermPart {
+  term: string
+  text?: GermanMarkedText
+}
+
+/**
+ * Learner-language text, split so that German parts can be rendered as
+ * German. Only the texts that may mark a term hold term parts: the texts
+ * that explain, listed in src/content-pipeline/explaining-texts.ts.
+ */
+export type RichText = Array<string | { de: string } | TermPart>
+
+/** One term of the glossary in one language, as the app shows it. */
+export interface GlossaryTerm {
+  name: GermanMarkedText
+  /** The learner language's own grammar word for the term, where the glossary gives one. */
+  equivalent?: GermanMarkedText
+  explanation: GermanMarkedText
+}
+
+/**
+ * `glossary/<language>.json`: the glossary terms that published nodes mark,
+ * by id. Simple German marks no term yet, so its glossary is empty.
+ */
+export type Glossary = Record<string, GlossaryTerm>
 
 /** What the tree needs to know about a node. */
 export interface NodeSummary {
@@ -1792,8 +1930,22 @@ export interface PracticeContent {
   practice: ItemTask[]
 }
 
+/** One slot of a sentence pattern: its German and its role. The page shows the label of its role. */
+export interface PatternSlot {
+  de: string
+  role: PatternRole
+}
+
+/** The shape of a sentence, as slots in the order of the sentence. */
+export interface Pattern {
+  slots: PatternSlot[]
+}
+
 export interface GrammarContent {
-  explanations: Localised<{ rule: RichText }>
+  /** The rule: its main point, then its points, if it has any. */
+  explanations: Localised<{ rule: RichText; points?: RichText[] }>
+  /** Shown right after the rule, before the table. */
+  patterns?: Pattern[]
   /** A node explained by a diagram alone has no table. */
   table?: GrammarTable
   /** Drawings, shown after the table (after the rule when there is no table). */
@@ -2037,4 +2189,6 @@ export interface ContentBundle {
   overview: GrammarOverview
   /** Each level's checkpoint data, by level. */
   checkpoints: Record<string, CheckpointPool[]>
+  /** The glossary terms that published nodes mark, in each language. */
+  glossary: Localised<Glossary>
 }

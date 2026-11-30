@@ -1,0 +1,28 @@
+# Fixture glossary for tests: invented, short and stable, since tests assert on these words.
+# grammar-010 marks plural and umlaut in its rule and in the reason of its mistake, and vowel first in a point.
+# umlaut has an equivalent in Persian only, which the rule shows after its first mention.
+- id: plural
+  name:
+    en: plural
+    fa: جمع
+  explanation:
+    en: The form of a noun for more than one thing.
+    fa: شکلِ اسم برای بیش از یک چیز.
+
+- id: umlaut
+  name:
+    en: umlaut
+    fa: "*Umlaut*"
+  equivalent:
+    fa: دو نقطه
+  explanation:
+    en: The two dots over *a*, *o* or *u*. They change the sound.
+    fa: دو نقطه روی *a*، *o* یا *u*. این دو نقطه صدا را عوض می‌کنند.
+
+- id: vowel
+  name:
+    en: vowel
+    fa: حرف صدادار
+  explanation:
+    en: A letter that is a sound of its own, such as *a*, *o* or *u*.
+    fa: حرفی مثل *a*، *o* یا *u* که خودش صدا دارد.

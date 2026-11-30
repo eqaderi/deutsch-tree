@@ -1,5 +1,5 @@
 import type { ChoosableVoice } from '../content-model/audio.ts'
-import type { ExamAudience, ExamLinkKind, NodeKind, Question, WordClass } from '../content-model/index.ts'
+import type { ExamAudience, ExamLinkKind, NodeKind, PatternRole, Question, WordClass } from '../content-model/index.ts'
 import type { AnswerNote, ExamModule } from '../learning-engine/index.ts'
 
 /**
@@ -81,8 +81,33 @@ export const en = {
 
   allTopics: 'All topics',
   rule: 'Rule',
+  /** The button of a term in the rule, which opens its explanation below; `term` is the term's name in the glossary. */
+  termMeaning: (term: string) => `What ${term} means`,
+  /**
+   * The same button where the text shows the term in another form (`shown`,
+   * such as "plurals" for the term "plural"). The name starts with what the
+   * button shows, so that a learner who says it out loud finds it.
+   */
+  termMeaningShown: (shown: string, term: string) => `${shown}: what ${term} means`,
+  /**
+   * The name of the close button (an ×) of an opened term explanation: it
+   * says what the button does and which term's explanation it closes.
+   */
+  closeTermExplanationOf: (term: string) => `Close the explanation of ${term}`,
   table: 'Table',
   diagram: 'Diagram',
+  /** The panel of a grammar page that shows the shape of a sentence as a row of slots. */
+  pattern: 'Sentence pattern',
+  /** One line above the slots of the sentence patterns: what a slot's colour and label show. */
+  patternKey: 'The colour and the word under each part show its job in the sentence.',
+  /** The label under a slot of a sentence pattern, by its role: the same on every page, as its colour is. */
+  patternRoles: {
+    subject: 'subject',
+    verb: 'conjugated verb',
+    'verb-end': 'verb at the end',
+    object: 'object',
+    other: 'rest of the sentence',
+  } satisfies Record<PatternRole, string>,
   examples: 'Examples',
   /** The play button of a piece of German, and the same button while it plays. */
   listen: 'Listen',

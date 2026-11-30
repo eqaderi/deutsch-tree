@@ -25,7 +25,7 @@ export function DiagramView({ diagram }: { diagram: Diagram }) {
         </svg>
       </div>
       <figcaption id={captionId}>
-        <RichText parts={diagram.caption[language]} />
+        <RichText parts={diagram.caption[language]} prose />
       </figcaption>
     </figure>
   )

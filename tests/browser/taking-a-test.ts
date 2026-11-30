@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 import type { Locator, Page } from '@playwright/test'
 import { parse } from 'yaml'
 import { type Language, nodeFileSchema, type RichText } from '../../src/content-model/index.ts'
+import { matchPart } from '../../src/content-model/rich-text.ts'
 import { vocabularyQuestions } from '../../src/content-pipeline/vocabulary.ts'
 import { expect } from './test.ts'
 
@@ -132,9 +133,17 @@ export async function fixtureQuestions(): Promise<Map<string, FixtureQuestion>> 
   return questions
 }
 
-/** Rich text as a fixture file writes it: German in asterisks. */
+/** Rich text as a fixture file writes it: German in asterisks, and a term in a term mark. */
 function plain(parts: RichText): string {
-  return parts.map((part) => (typeof part === 'string' ? part : `*${part.de}*`)).join('')
+  return parts
+    .map((part) =>
+      matchPart(part, {
+        text: (text) => text,
+        german: (de) => `*${de}*`,
+        term: (term) => `[[${term.term}${term.text ? `|${plain(term.text)}` : ''}]]`,
+      }),
+    )
+    .join('')
 }
 
 /** The pool of one fixture node, by question id. "Fixture verbs" unless a journey says otherwise. */

@@ -14,11 +14,32 @@ title:
 
 explanations:
   en:
+    # The main point, then the points: one idea each.
     rule: "A fixture noun has its own plural form. Many end in *-e*, *-en* or *-er*."
+    points:
+      - "Learn each noun together with its plural, as in *der Tisch, die Tische*."
+      - "Some plurals also take an umlaut: *Buch* becomes *Bücher*."
+      - "Many words from other languages end in *-s*, as in *Autos*."
   fa:
     rule: "هر اسم آزمایشی صورت جمع خودش را دارد. بسیاری به *-e*، *-en* یا *-er* ختم می‌شوند."
+    # Persian is written apart from English, so it may have another number of points.
+    points:
+      - "هر اسم را همراه با جمعش یاد بگیرید، مثل *der Tisch, die Tische*."
+      - "بعضی جمع‌ها دو نقطه (*Umlaut*) هم می‌گیرند: *Buch* می‌شود *Bücher*."
   de:
+    # Simple German keeps its rule alone, with no points.
     rule: "Ein Test-Nomen hat eine eigene Pluralform. Viele enden auf *-e*, *-en* oder *-er*."
+
+# One sentence pattern, with roles grammar-103 has too: tests/browser/pattern.spec.ts
+# asserts that the same role looks the same on both pages.
+patterns:
+  - slots:
+      - de: Die Tische
+        role: subject
+      - de: sind
+        role: verb
+      - de: neu
+        role: other
 
 table:
   columns:
