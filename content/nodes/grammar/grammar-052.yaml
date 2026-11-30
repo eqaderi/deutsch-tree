@@ -27,7 +27,7 @@ explanations:
         Exam instructions use it too: *Den Text lesen und die richtige Antwort ankreuzen.*
   fa:
     rule: |
-      روی تابلوهای فارسی گاهی مصدر می‌آید: «سیگار کشیدن ممنوع». در زبان آلمانی این کار خیلی رایج است: روی تابلو، در دستور پخت غذا و در راهنما، خواسته فقط با یک [[infinitiv]] در آخر جمله می‌آید: *Bitte hier klicken.* (لطفاً این‌جا کلیک کنید). کافی است این شکل را موقع خواندن یا شنیدن بفهمید.
+      روی تابلوهای فارسی گاهی مصدر می‌آید: «سیگار کشیدن ممنوع». در زبان آلمانی این کار خیلی رایج است: روی تابلو، در دستور پخت غذا و در راهنما، درخواست فقط با یک [[infinitiv]] در آخر جمله می‌آید: *Bitte hier klicken.* (لطفاً این‌جا کلیک کنید). کافی است این شکل را موقع خواندن یا شنیدن بفهمید.
     points:
       - |
         معنایش همان [[imperativ]] با *Sie* است: *Bitte hier klicken.* یعنی *Klicken Sie bitte hier.*
@@ -98,7 +98,7 @@ mistakes:
     right: Bitte hier klicken.
     why:
       en: "The instruction uses the [[infinitiv]], with no [[endung]]: *Bitte hier klicken.*"
-      fa: "این خواسته با [[infinitiv]] می‌آید، بدون [[endung]]: *Bitte hier klicken.*"
+      fa: "این درخواست با [[infinitiv]] می‌آید، بدون [[endung]]: *Bitte hier klicken.*"
       de: "Die Aufforderung hat den Infinitiv, ohne Personalendung."
   - wrong: Rauchen nicht!
     right: Nicht rauchen!
@@ -122,7 +122,7 @@ questions:
     answer: Rauchen ist hier verboten.
     explanation:
       en: "*Nicht rauchen* is an instruction to everyone: do not smoke here."
-      fa: "*nicht rauchen* خواسته‌ای از همه است: این‌جا سیگار نکشید."
+      fa: "*nicht rauchen* درخواستی از همه است: این‌جا سیگار نکشید."
       de: "*Nicht rauchen* ist eine Aufforderung an alle: Hier raucht man nicht."
   - id: choice-2
     type: multiple-choice
@@ -131,7 +131,7 @@ questions:
     answer: Klicken Sie bitte hier.
     explanation:
       en: "An [[infinitiv]] as an instruction means the same as the [[imperativ]] with *Sie*."
-      fa: "[[infinitiv]] در این خواسته همان معنای [[imperativ]] با *Sie* را دارد."
+      fa: "[[infinitiv]] در این درخواست همان معنای [[imperativ]] با *Sie* را دارد."
       de: "Der Infinitiv als Aufforderung bedeutet dasselbe wie der Imperativ mit *Sie*."
   - id: choice-3
     type: multiple-choice
@@ -176,7 +176,7 @@ questions:
     answer: klicken
     explanation:
       en: "The instruction uses the [[infinitiv]]: *klicken*."
-      fa: "این خواسته با [[infinitiv]] می‌آید: *klicken*."
+      fa: "این درخواست با [[infinitiv]] می‌آید: *klicken*."
       de: "Die Aufforderung hat den Infinitiv: *klicken*."
   - id: gap-2
     type: gap-fill
@@ -203,7 +203,7 @@ questions:
     answer: schütteln
     explanation:
       en: "A label on a pack gives the instruction as an [[infinitiv]]: *schütteln*."
-      fa: "روی بستهٔ کالا خواسته با [[infinitiv]] می‌آید: *schütteln*."
+      fa: "روی بستهٔ کالا درخواست با [[infinitiv]] می‌آید: *schütteln*."
       de: "Auf der Packung steht der Infinitiv: *schütteln*."
   - id: gap-5
     type: gap-fill
@@ -220,7 +220,7 @@ questions:
     answer: true
     explanation:
       en: "An instruction with the [[infinitiv]] at the end. The sentence is correct."
-      fa: "خواسته‌ای با [[infinitiv]] در آخر جمله. جمله درست است."
+      fa: "درخواستی با [[infinitiv]] در آخر جمله. جمله درست است."
       de: "Eine Aufforderung mit dem Infinitiv am Ende. Der Satz ist richtig."
   - id: true-2
     type: true-false
@@ -236,7 +236,7 @@ questions:
     answer: false
     explanation:
       en: "The instruction needs the [[infinitiv]]: *Bitte hier unterschreiben.*"
-      fa: "این خواسته [[infinitiv]] لازم دارد: *Bitte hier unterschreiben.*"
+      fa: "این درخواست [[infinitiv]] لازم دارد: *Bitte hier unterschreiben.*"
       de: "Die Aufforderung braucht den Infinitiv: *Bitte hier unterschreiben.*"
   - id: true-4
     type: true-false
@@ -252,7 +252,7 @@ questions:
     answer: true
     explanation:
       en: "An instruction with the [[infinitiv]] *putzen* at the end. The sentence is correct."
-      fa: "خواسته‌ای با *putzen* که [[infinitiv]] است و آخر جمله آمده است. جمله درست است."
+      fa: "درخواستی با *putzen* که [[infinitiv]] است و آخر جمله آمده است. جمله درست است."
       de: "Eine Aufforderung mit dem Infinitiv *putzen* am Ende. Der Satz ist richtig."
   - id: error-1
     type: find-error
@@ -260,7 +260,7 @@ questions:
     answer: ausfüllt
     explanation:
       en: "The instruction needs the [[infinitiv]]: *Bitte das Formular ausfüllen.*"
-      fa: "این خواسته [[infinitiv]] لازم دارد: *Bitte das Formular ausfüllen.*"
+      fa: "این درخواست [[infinitiv]] لازم دارد: *Bitte das Formular ausfüllen.*"
       de: "Die Aufforderung braucht den Infinitiv: *Bitte das Formular ausfüllen.*"
   - id: error-2
     type: find-error
@@ -279,7 +279,7 @@ questions:
       - [Bitte nicht stören!, Stören Sie bitte nicht!]
     explanation:
       en: "Each instruction with the [[infinitiv]] means the same as the [[imperativ]] with *Sie*."
-      fa: "هر خواسته با [[infinitiv]] همان معنای [[imperativ]] با *Sie* را دارد."
+      fa: "هر درخواست با [[infinitiv]] همان معنای [[imperativ]] با *Sie* را دارد."
       de: "Jede Aufforderung im Infinitiv bedeutet dasselbe wie der Imperativ mit *Sie*."
   - id: match-2
     type: matching
@@ -290,7 +290,7 @@ questions:
       - [Hier klicken., Internetseite]
     explanation:
       en: "Recipes, stations, hotels and websites all give instructions with the [[infinitiv]]."
-      fa: "دستور پخت غذا، ایستگاه قطار، هتل و وب‌سایت همه خواسته‌شان را با [[infinitiv]] می‌گویند."
+      fa: "دستور پخت غذا، ایستگاه قطار، هتل و وب‌سایت همه درخواستشان را با [[infinitiv]] می‌گویند."
       de: "Rezepte, Bahnhöfe, Hotels und Internetseiten geben Aufforderungen im Infinitiv."
 
 review:
