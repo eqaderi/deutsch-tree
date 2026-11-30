@@ -568,13 +568,13 @@ der Monat · der Augenblick · der Zeitpunkt · die Dauer · der Beginn · anfan
 **B1-W5.2 How often and how long** · چند وقت یک‌بار و چه مدت · Wie oft und wie lange · 26 words  
 jedes Mal · jederzeit · endgültig · vorläufig · rechtzeitig · spätestens · gleichzeitig · dauernd · ständig · häufig · selten · regelmäßig · gewöhnlich · normalerweise · stündlich · wöchentlich · monatlich · jährlich · wochentags · werktags · sonnabends · ewig · fortsetzen · die Fortsetzung · noch mal · nochmals
 
-**B1-W5.3 Although, as soon as, in order to: conjunctions** · اگرچه، همین‌که، برای اینکه: حرف‌های ربط · Obwohl, sobald, um … zu: Konjunktionen · 21 words  
+**B1-W5.3 Although, as soon as, in order to: conjunctions** · اگرچه، همین‌که، برای این‌که: حرف‌های ربط · Obwohl, sobald, um … zu: Konjunktionen · 21 words  
 sobald · solange · bevor · nachdem · während · falls · indem · ob · obwohl · sodass · damit · als ob · sondern · entweder … oder · weder … noch · sowohl … als auch · je … desto · um … zu · soviel · statt · trotz
 
 **B1-W5.4 However, therefore, by the way: linking a text** · با این حال، بنابراین، راستی: پیوند دادن متن · Jedoch, deshalb, übrigens: Texte verbinden · 21 words  
 jedoch · trotzdem · deswegen · daher · nämlich · zwar · allerdings · einerseits · andererseits · übrigens · weshalb · wieso · worüber · worum · ebenfalls · ebenso · genauso · gleichfalls · vor allem · schließlich · nebenbei
 
-**B1-W5.5 Quite, hardly, absolutely: words of degree** · نسبتاً، به‌سختی، کاملاً: واژه‌های شدت · Ziemlich, kaum, absolut: Gradwörter · 25 words  
+**B1-W5.5 Quite, hardly, absolutely: words of degree** · نسبتاً، به‌سختی، کاملاً: کلمه‌های شدت · Ziemlich, kaum, absolut: Gradwörter · 25 words  
 absolut · völlig · komplett · ziemlich · relativ · extrem · wahnsinnig · unglaublich · kaum · beinahe · möglichst · eher · halt · wohl · bloß · gar · umso · je · jeweils · meinetwegen · sowieso · überhaupt · selbstverständlich · eindeutig · offenbar
 
 **B1-W5.6 How much? About, at most, in total** · چقدر؟ حدوداً، حداکثر، در مجموع · Wie viel? Ungefähr, höchstens, insgesamt · 26 words  
