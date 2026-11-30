@@ -17,24 +17,28 @@ explanations:
     rule: |
       A [[praeposition|preposition]] and the [[artikel|article]] after it often melt into one word, the way "do not" becomes "don't" in English: *in dem* becomes *im*. In everyday phrases the short form is the normal one: *im Juli*, *am Montag*, *zum Arzt*, *ins Kino*.
     points:
-      - |
-        With *dem*: *im* (*in dem*), *am* (*an dem*), *zum* (*zu dem*), *vom* (*von dem*), *beim* (*bei dem*).
-      - |
-        With *der*, only one: *zur* (*zu der*).
-      - |
-        With *das*: *ins* (*in das*) and *ans* (*an das*).
+      - text: "The short forms are made with *dem*, *der* and *das*:"
+        lines:
+          - {
+              label: "*dem*",
+              text: "*im* (*in dem*), *am* (*an dem*), *zum* (*zu dem*), *vom* (*von dem*), *beim* (*bei dem*)",
+            }
+          - { label: "*der*", text: "only one, *zur* (*zu der*)" }
+          - { label: "*das*", text: "*ins* (*in das*) and *ans* (*an das*)" }
       - |
         There is no short form with *die*, with a [[plural]], or with *ein* or *mein*: *in die Stadt*, *zu den Kindern*, *zu meiner Oma*.
   fa:
     rule: |
       یک [[praeposition]] و [[artikel]] بعد از آن اغلب به هم می‌چسبند و یک کلمه می‌شوند: *in dem* می‌شود *im*. در عبارت‌های روزمره، شکل کوتاه شکل عادی است: *im Juli*، *am Montag*، *zum Arzt*، *ins Kino*.
     points:
-      - |
-        با *dem*: *im* (*in dem*)، *am* (*an dem*)، *zum* (*zu dem*)، *vom* (*von dem*)، *beim* (*bei dem*).
-      - |
-        با *der* فقط یکی: *zur* (*zu der*).
-      - |
-        با *das*: *ins* (*in das*) و *ans* (*an das*).
+      - text: "شکل کوتاه با *dem*، *der* و *das* ساخته می‌شود:"
+        lines:
+          - {
+              label: "*dem*",
+              text: "*im* (*in dem*)، *am* (*an dem*)، *zum* (*zu dem*)، *vom* (*von dem*)، *beim* (*bei dem*)",
+            }
+          - { label: "*der*", text: "فقط یکی، *zur* (*zu der*)" }
+          - { label: "*das*", text: "*ins* (*in das*) و *ans* (*an das*)" }
       - |
         با *die*، با اسم [[plural]]، و با *ein* یا *mein* شکل کوتاه وجود ندارد: *in die Stadt*، *zu den Kindern*، *zu meiner Oma*.
   de:
