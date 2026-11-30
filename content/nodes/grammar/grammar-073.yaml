@@ -17,8 +17,13 @@ explanations:
     rule: |
       English uses a few adjectives as nouns: "the young", "the poor". German does this with many, also for one person: *bekannt* (known) gives *der Bekannte* (the acquaintance). The new noun has a capital letter, but its end changes like that of an [[adjektiv]], as if a noun came after it: *ein Bekannter*, like *ein bekannter Mann*.
     points:
-      - |
-        Such nouns are also made from a [[partizip-2]] or a [[partizip-1]]: *der Angestellte* (the employee) from *angestellt* (employed), *der Reisende* (the traveller) from *reisend* (travelling). Other common ones: *der Verwandte* (relative), *der Erwachsene* (adult), *der Jugendliche* (young person), *der Kranke* (sick person), *der Deutsche* (German).
+      - text: "Such nouns are also made from a [[partizip-2]] or a [[partizip-1]]: *der Angestellte* (the employee) from *angestellt* (employed), *der Reisende* (the traveller) from *reisend* (travelling). Other common ones:"
+        lines:
+          - { label: "*der Verwandte*", text: "relative" }
+          - { label: "*der Erwachsene*", text: "adult" }
+          - { label: "*der Jugendliche*", text: "young person" }
+          - { label: "*der Kranke*", text: "sick person" }
+          - { label: "*der Deutsche*", text: "German" }
       - |
         After *der* and *die* the noun ends in *-e*: *der Bekannte* for a man, *die Bekannte* for a woman. After *ein*, the word for a man ends in *-er*: *ein Bekannter*, but *eine Bekannte*. With no [[artikel]] it is the same: *Er ist Deutscher.* *Sie ist Deutsche.*
       - |
@@ -29,8 +34,13 @@ explanations:
     rule: |
       در فارسی صفت می‌تواند جای اسم بنشیند: «یک آشنا دیدم»، «بزرگ‌ترها». در زبان آلمانی هم از *bekannt* (آشنا) اسم *der Bekannte* (آدم آشنا) ساخته می‌شود. این اسم با حرف بزرگ نوشته می‌شود، ولی آخرش مثل یک [[adjektiv]] عوض می‌شود، انگار اسمی بعد از آن آمده است: *ein Bekannter*، مثل *ein bekannter Mann*.
     points:
-      - |
-        این اسم‌ها از [[partizip-2]] و [[partizip-1]] هم ساخته می‌شوند: *der Angestellte* (کارمند) از *angestellt* (استخدام‌شده) و *der Reisende* (مسافر) از *reisend* (در سفر). چند اسم رایج دیگر از همین نوع این‌هاست: *der Verwandte* (خویشاوند)، *der Erwachsene* (بزرگسال)، *der Jugendliche* (نوجوان)، *der Kranke* (بیمار) و *der Deutsche* (آلمانی).
+      - text: "این اسم‌ها از [[partizip-2]] و [[partizip-1]] هم ساخته می‌شوند: *der Angestellte* (کارمند) از *angestellt* (استخدام‌شده) و *der Reisende* (مسافر) از *reisend* (در سفر). چند اسم رایج دیگر از همین نوع این‌هاست:"
+        lines:
+          - { label: "*der Verwandte*", text: "خویشاوند" }
+          - { label: "*der Erwachsene*", text: "بزرگسال" }
+          - { label: "*der Jugendliche*", text: "نوجوان" }
+          - { label: "*der Kranke*", text: "بیمار" }
+          - { label: "*der Deutsche*", text: "آلمانی" }
       - |
         بعد از *der* و *die* این اسم با *-e* تمام می‌شود: *der Bekannte* برای مرد و *die Bekannte* برای زن. بعد از *ein*، کلمه برای مرد با *-er* تمام می‌شود: *ein Bekannter*، ولی *eine Bekannte*. بدون [[artikel]] هم همین‌طور است: *Er ist Deutscher.* و *Sie ist Deutsche.*
       - |

@@ -15,28 +15,42 @@ title:
 explanations:
   en:
     rule: |
-      English says "the colour of the house": the thing first, then the owner. German uses the same order, with the owner in the [[genitiv]]: *die Farbe des Hauses*. The owner's [[artikel]] changes, and the noun itself often adds *-s* or *-es*: *das Haus* becomes *des Hauses*.
+      English says "the colour of the house": the thing first, then the owner. German uses the same order, with the owner in the [[genitiv]]: *die Farbe des Hauses*. The owner's [[artikel]] changes, and the noun itself often adds *-s* or *-es*.
     points:
-      - |
-        If the owner goes with *der* or *das*, the [[artikel]] becomes *des*, and the noun adds *-s*: *des Vaters*, *des Büros*. A noun that ends in *-s*, *-ß*, *-x* or *-z* adds *-es*: *des Hauses*. Some short nouns may add *-es* too: *des Tages*.
+      - text: "If the owner goes with *der* or *das*, the [[artikel]] becomes *des*, and the noun adds an ending:"
+        lines:
+          - { label: "*-s*", text: "most nouns: *des Vaters*, *des Büros*" }
+          - {
+              label: "*-es*",
+              text: "a noun that ends in *-s*, *-ß*, *-x* or *-z* (*des Hauses*), and some short nouns may take it too (*des Tages*)",
+            }
       - |
         If the owner goes with *die*, *die* becomes *der*, and the noun stays as it is: *der Mutter*. The [[plural]] works the same way: *der Kinder*.
       - |
         *Ein* becomes *eines* before a noun with *der* or *das*, and *einer* before a noun with *die*: *eines Freundes*, *einer Kollegin*. *Mein*, *dein* and *kein* take the same endings: *meines Vaters*, *meiner Eltern*.
-      - |
-        A noun in the [[plural]] with no [[artikel]] cannot show the [[genitiv]], so *von* + [[dativ]] takes its place: *die Preise von Wohnungen* (flat prices). In speech, too, Germans mostly say *von* + [[dativ]]; the [[genitiv]] is more common in writing.
+      - text: "*Von* + [[dativ]] often takes the place of the [[genitiv]]:"
+        lines:
+          - "A noun in the [[plural]] with no [[artikel]] cannot show the [[genitiv]]: *die Preise von Wohnungen* (flat prices)"
+          - "🗣️ In speech, Germans mostly say *von* + [[dativ]]; the [[genitiv]] is more common in writing"
   fa:
     rule: |
-      در فارسی می‌گوییم «رنگ خانه»: اول چیز می‌آید و بعد صاحبش. در زبان آلمانی هم همین ترتیب است و صاحب در [[genitiv]] می‌آید: *die Farbe des Hauses*. [[artikel]] صاحب عوض می‌شود و خود اسم هم اغلب یک *-s* یا *-es* می‌گیرد: *das Haus* می‌شود *des Hauses*.
+      در فارسی می‌گوییم «رنگ خانه»: اول چیز می‌آید و بعد صاحبش. در زبان آلمانی هم همین ترتیب است و صاحب در [[genitiv]] می‌آید: *die Farbe des Hauses*. [[artikel]] صاحب عوض می‌شود و خود اسم هم اغلب یک *-s* یا *-es* می‌گیرد.
     points:
-      - |
-        اگر صاحب با *der* یا *das* بیاید، *der* و *das* می‌شوند *des* و خود اسم یک *-s* می‌گیرد: *des Vaters*، *des Büros*. اسمی که به *-s*، *-ß*، *-x* یا *-z* تمام شود یک *-es* می‌گیرد: *des Hauses*. بعضی اسم‌های کوتاه هم می‌توانند *-es* بگیرند: *des Tages*.
+      - text: "اگر صاحب با *der* یا *das* بیاید، *der* و *das* می‌شوند *des* و به آخر خود اسم هم این‌ها اضافه می‌شود:"
+        lines:
+          - { label: "*-s*", text: "بیشتر اسم‌ها: *des Vaters*، *des Büros*" }
+          - {
+              label: "*-es*",
+              text: "اسمی که به *-s*، *-ß*، *-x* یا *-z* تمام شود (*des Hauses*)، و بعضی اسم‌های کوتاه هم می‌توانند آن را بگیرند (*des Tages*)",
+            }
       - |
         اگر صاحب با *die* بیاید، *die* می‌شود *der* و خود اسم عوض نمی‌شود: *der Mutter*. در [[plural]] هم همین‌طور است: *der Kinder*.
       - |
         پیش از اسمی که با *der* یا *das* می‌آید، *ein* می‌شود *eines* و پیش از اسمی که با *die* می‌آید، *einer*: *eines Freundes*، *einer Kollegin*. همین آخرها را *mein*، *dein* و *kein* هم می‌گیرند: *meines Vaters*، *meiner Eltern*.
-      - |
-        اگر اسم در [[plural]] باشد و هیچ [[artikel]] نداشته باشد، نمی‌تواند در [[genitiv]] بیاید و به‌جای آن *von* با [[dativ]] می‌آید: *die Preise von Wohnungen* (قیمت آپارتمان‌ها). در حرف زدن هم آلمانی‌زبان‌ها بیشتر *von* را به کار می‌برند و [[genitiv]] بیشتر در نوشتن است.
+      - text: "اغلب *von* با [[dativ]] جای [[genitiv]] را می‌گیرد:"
+        lines:
+          - "اسمی که در [[plural]] است و هیچ [[artikel]] ندارد، نمی‌تواند در [[genitiv]] بیاید: *die Preise von Wohnungen* (قیمت آپارتمان‌ها)"
+          - "🗣️ در حرف زدن، آلمانی‌زبان‌ها بیشتر *von* را به کار می‌برند و [[genitiv]] بیشتر در نوشتن است"
   de:
     rule: >
       Der Genitiv sagt, wem etwas gehört oder wozu etwas gehört. Er steht

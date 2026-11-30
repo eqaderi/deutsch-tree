@@ -17,24 +17,28 @@ explanations:
     rule: |
       English often grants a point first and then says what matters more: "The flat may be small, but it's very cheap." German does this with *zwar … aber*: *Die Wohnung ist zwar klein, aber sie ist sehr günstig.* *Zwar* grants the first point, and *aber* brings the stronger one.
     points:
-      - |
-        *Zwar* stands in the first clause, usually right after the [[konjugiertes-verb]]: *Die Wohnung ist zwar klein, …*
-      - |
-        *Zwar* can also take position 1 itself. Then the verb comes right after it: *Zwar ist die Wohnung klein, …*
-      - |
-        *Aber* starts the second part, after a comma. It does not take position 1, so the [[subjekt]] comes before the verb: *aber sie ist billig*. *Aber* can also stand inside the second clause, after the verb: *sie ist aber billig*.
+      - text: "*Zwar* stands in the first clause, in one of two places:"
+        lines:
+          - "Usually right after the [[konjugiertes-verb]]: *Die Wohnung ist zwar klein, …*"
+          - "In position 1 itself, and then the verb comes right after it: *Zwar ist die Wohnung klein, …*"
+      - text: "*Aber* starts the second part, after a comma, and can stand in two places:"
+        lines:
+          - "At the start, where it does not take position 1, so the [[subjekt]] comes before the verb: *aber sie ist billig*"
+          - "Inside the second clause, after the verb: *sie ist aber billig*"
       - |
         *Doch* or *jedoch* can take the place of *aber*, but *sondern* never can.
   fa:
     rule: |
       در فارسی می‌گوییم «درست است که آپارتمان کوچک است، اما خیلی ارزان است». اول چیزی را قبول می‌کنیم و بعد نکتهٔ مهم‌تری را در برابرش می‌گوییم. در زبان آلمانی *zwar … aber* همین کار را می‌کند: *Die Wohnung ist zwar klein, aber sie ist sehr günstig.*
     points:
-      - |
-        *zwar* همان «درست است که» است. معمولاً در جملهٔ اول، بلافاصله بعد از [[konjugiertes-verb]] می‌آید: *Die Wohnung ist zwar klein, …*
-      - |
-        *zwar* می‌تواند خودش جای اول جمله را هم بگیرد. آن‌وقت فعل بلافاصله بعد از آن می‌آید: *Zwar ist die Wohnung klein, …*
-      - |
-        *aber* (اما) بعد از ویرگول بخش دوم را شروع می‌کند. *aber* جای اول جمله را نمی‌گیرد، پس [[subjekt]] قبل از فعل می‌آید: *aber sie ist billig*. گاهی هم *aber* وسط جملهٔ دوم، بعد از فعل، می‌آید: *sie ist aber billig*.
+      - text: "*zwar* همان «درست است که» است. در جملهٔ اول می‌آید و دو جا می‌تواند باشد:"
+        lines:
+          - "معمولاً بلافاصله بعد از [[konjugiertes-verb]]: *Die Wohnung ist zwar klein, …*"
+          - "خودش در جای اول جمله، و آن‌وقت فعل بلافاصله بعد از آن می‌آید: *Zwar ist die Wohnung klein, …*"
+      - text: "*aber* (اما) بعد از ویرگول بخش دوم را شروع می‌کند و دو جا می‌تواند باشد:"
+        lines:
+          - "اول بخش دوم، ولی جای اول جمله را نمی‌گیرد، پس [[subjekt]] قبل از فعل می‌آید: *aber sie ist billig*"
+          - "وسط جملهٔ دوم، بعد از فعل: *sie ist aber billig*"
       - |
         به‌جای *aber* می‌شود *doch* یا *jedoch* هم گذاشت، ولی هیچ‌وقت *sondern*.
   de:
