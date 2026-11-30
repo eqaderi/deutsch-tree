@@ -279,7 +279,7 @@ Comes after the grammar chapter: "Prepositions"
 **A1-W5.1 In town** · در شهر · In der Stadt · 23 words  
 die Stadt · das Dorf · die Straße · der Platz · die Bank · die Post · die Polizei · das Kino · das Schwimmbad · die Bäckerei · der Kiosk · der Kindergarten · die Halle · die Disco · das Schild · der Automat · die Sehenswürdigkeit · besichtigen · die Führung · der Eintritt · die Information · die Auskunft · der Schalter
 
-**A1-W5.2 Left, right, here, there** · چپ، راست، اینجا، آنجا · Links, rechts, hier, dort · 22 words  
+**A1-W5.2 Left, right, here, there** · چپ، راست، این‌جا، آن‌جا · Links, rechts, hier, dort · 22 words  
 links · rechts · geradeaus · hier · dort · da · oben · unten · hinten · daneben · draußen · weit · zurück · weiter · weg · die Ecke · die Mitte · suchen · finden · gehen · laufen · bleiben
 
 **A1-W5.3 Bus and train** · اتوبوس و قطار · Bus und Bahn · 25 words  
@@ -328,13 +328,13 @@ Comes after the grammar chapter: "The past: all verbs"
 **A2-W1.1 Relatives and relationships** · خویشاوندان و رابطه‌ها · Verwandte und Beziehungen · 26 words  
 der Onkel · die Tante · der Cousin · die Cousine · der Enkel · die Mama · der Papa · der Ehepartner · das Paar · der Nachbar · die Person · der Besuch · der Kontakt · der Rentner · geschieden · getrennt · schwanger · sich verlieben · (sich) streiten · sterben · der Babysitter · das Taschengeld · jemand · niemand · (sich) unterhalten · verabredet
 
-**A2-W1.2 What people are like** · آدم‌ها چه‌جور هستند · Wie Menschen sind · 27 words  
+**A2-W1.2 What people are like** · آدم‌ها چطورند · Wie Menschen sind · 27 words  
 nett · sympathisch · freundlich · klug · intelligent · dumm · blöd · faul · fleißig · streng · komisch · witzig · sportlich · aktiv · romantisch · nervös · vorsichtig · berühmt · beliebt · reich · arm · blond · dick · dünn · hässlich · stark · schwach
 
 **A2-W1.3 Feelings** · احساس‌ها · Gefühle · 25 words  
 die Angst · die Lust · der Spaß · der Stress · die Ruhe · der Traum · der Wunsch · froh · traurig · (sich) ärgern · (sich) fühlen · hoffen · hoffentlich · weinen · träumen · (sich) wünschen · schimpfen · sich beschweren · sich bedanken · leidtun · schade · egal · die Lüge · lügen · stören
 
-**A2-W1.4 Great or terrible? Saying how something is** · عالی یا افتضاح؟ گفتنِ اینکه چیزی چطور است · Toll oder schrecklich? Sagen, wie etwas ist · 26 words  
+**A2-W1.4 Great or terrible? Saying how something is** · عالی یا افتضاح؟ گفتنِ این‌که چیزی چطور است · Toll oder schrecklich? Sagen, wie etwas ist · 26 words  
 furchtbar · schrecklich · schlimm · toll · super · fantastisch · langweilig · interessant · spannend · aufregend · stressig · echt · wirklich · total · ganz · besonders · typisch · modern · praktisch · nützlich · notwendig · schwierig · gefährlich · wahr · schädlich · bequem
 
 **A2-W1.5 Opinions and advice** · نظر و توصیه · Meinungen und Ratschläge · 26 words  
@@ -438,7 +438,7 @@ Comes after the grammar chapter: "Subordinate clauses"
 **A2-W6.1 When and how often** · کِی و چند وقت یک‌بار · Wann und wie oft · 22 words  
 montags · dienstags · mittwochs · donnerstags · freitags · samstags · sonntags · morgens · vormittags · mittags · nachmittags · abends · nachts · übermorgen · vorgestern · früh · zweimal · dreimal · viermal · manchmal · meistens · das Mal
 
-**A2-W6.2 First, then, suddenly: the order of events** · اول، بعد، ناگهان: ترتیب رویدادها · Zuerst, dann, plötzlich: die Reihenfolge · 23 words  
+**A2-W6.2 First, then, suddenly: the order of events** · اول، بعد، ناگهان: ترتیب اتفاق‌ها · Zuerst, dann, plötzlich: die Reihenfolge · 23 words  
 damals · endlich · plötzlich · zuerst · zuletzt · vorher · vorbei · wieder · erst · erstens · zweitens · drittens · viertens · beenden · verschieben · passieren · klappen · versuchen · planen · (sich) vorbereiten · organisieren · sich beeilen · lassen
 
 **A2-W6.3 Because, that, if: connecting words** · چون، که، اگر: کلمه‌های ربط · Weil, dass, wenn: Verbindungswörter · 25 words  
@@ -509,7 +509,7 @@ Comes after the grammar chapter: "Clauses of reason, contrast, condition and res
 **B1-W3.1 The building** · ساختمان · Das Gebäude · 26 words  
 das Gebäude · das Dach · die Wand · die Mauer · der Boden · die Decke · der Flur · der Gang · der Korridor · das Treppenhaus · der Lift · die Etage · das EG · das OG · das UG · die Terrasse · der Hof · das Grundstück · die Klingel · klingeln · klopfen · der Briefkasten · die Steckdose · der Stecker · heizen · die Klimaanlage
 
-**B1-W3.2 Where and how you live** · کجا و چطور زندگی می‌کنی · Wo und wie man wohnt · 20 words  
+**B1-W3.2 Where and how you live** · کجا و چطور زندگی می‌کنید · Wo und wie man wohnt · 20 words  
 der Mieter · die Vermietung · der Hausmeister · der Bewohner · die WG · der Wohnort · der Wohnsitz · das Zuhause · die Einrichtung · einrichten · möbliert · der Vorort · die Umgebung · die Gegend · die Lage · zentral · städtisch · der Bau · die Hütte · der Zugang
 
 **B1-W3.3 Furniture, pots and boxes** · مبلمان، ظرف‌ها و جعبه‌ها · Möbel, Töpfe und Kisten · 23 words  
@@ -742,7 +742,7 @@ drehen · (sich) umdrehen · heben · schieben · (sich) stoßen · schlagen · 
 **B1-W11.2 Using, keeping and changing** · به کار بردن، نگه داشتن و تغییر دادن · Benutzen, Behalten und Verändern · 24 words  
 (sich) verändern · die Änderung · ersetzen · der Ersatz · erhalten · behalten · besitzen · gebrauchen · verwenden · anwenden · einsetzen · einführen · die Einführung · auflösen · verbinden · verteilen · vergrößern · enthalten · der Inhalt · sich eignen · geeignet · stimmen · besetzen · erstellen
 
-**B1-W11.3 Events, kinds and details** · رویدادها، گونه‌ها و جزئیات · Ereignisse, Arten und Einzelheiten · 19 words  
+**B1-W11.3 Events, kinds and details** · اتفاق‌ها، نوع‌ها و جزئیات · Ereignisse, Arten und Einzelheiten · 19 words  
 geschehen · sich ereignen · das Ereignis · vorkommen · ausfallen · eröffnen · die Eröffnung · der Fall · der Zustand · die Stufe · die Art · der Bereich · die Struktur · das System · das Detail · die Einzelheit · das Modell · die Liste · der Typ
 
 **B1-W11.4 Same or different? Usual or strange?** · یکسان یا متفاوت؟ معمولی یا عجیب؟ · Gleich oder anders? Normal oder seltsam? · 22 words  
