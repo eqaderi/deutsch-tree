@@ -9,8 +9,12 @@
  * ## The saved shape and its version
  *
  * What is saved is the `Progress` object of the learning engine plus a
- * `version` number: `{ "version": 4, "nodes": { … }, "officialExams": { … }, "mockExams": [ … ], "voice": "thorsten" }`. The file a learner
+ * `version` number: `{ "version": 5, "nodes": { … }, "officialExams": { … }, "mockExams": [ … ], "voice": "thorsten", "review": { … } }`. The file a learner
  * exports is the same object with three more lines that say what it is.
+ *
+ * One field is saved in a shorter form than the engine holds it: `review`,
+ * which grows with every word a learner has in review. Its form is at
+ * `writeReview`. Such a field has a line in `WRITERS` beside its reader.
  *
  * The version number is what keeps progress from being lost. An app reads
  * every version up to its own, and refuses a newer one without touching it,
@@ -37,6 +41,20 @@
  *
  * Never remove a reader's tolerance or an upgrade step: a learner may come
  * back with a file exported years ago.
+ *
+ * ## Adding to `review` (spec #233)
+ *
+ * Version 5 is the version of review. A later ticket of that spec puts more
+ * into it: every word of a done vocabulary node, the check of a grammar or
+ * phrases node. Whether that needs a new version depends on what an app that
+ * does not know the addition would do with it:
+ *   - More words under `words`, in the form version 5 already reads, need no
+ *     new version: this app reads them, lists only the weak ones
+ *     (`isWeakPoint`), and saves them back whole.
+ *   - Anything this app would drop does, once version 5 has reached learners:
+ *     a new key beside `questions` and `words`, a new place in a saved
+ *     review, a new field of `Progress`. The reader keeps only what it knows,
+ *     and the next save would lose the rest.
  */
 import { CHOOSABLE_VOICES, type ChoosableVoice, STARTING_VOICE } from '../content-model/audio.ts'
 import {
@@ -48,7 +66,9 @@ import {
   type MockPartResult,
   type ModuleScores,
   type NodeProgress,
+  type NodeReview,
   type Progress,
+  type Review,
 } from '../learning-engine/index.ts'
 
 /** The part of the browser's `localStorage` that the store needs. */
@@ -87,8 +107,9 @@ const UNREADABLE_KEY = 'deutsch-tree:progress:unreadable'
  *   2  officialExams: the module scores recorded for official mock exams, by exam identifier
  *   3  mockExams: every finished module of an original mock exam, oldest first (the history)
  *   4  voice: the voice the learner chose for everything one person says (earlier versions read as the starting voice)
+ *   5  review: what the learner has in review, by node identifier: the saved misses (missed questions, missed words), each with its step, its due day and its last answer
  */
-export const SAVED_VERSION = 4
+export const SAVED_VERSION = 5
 
 /** A saved object as it comes out of JSON, before anything is known about it. */
 type Saved = Record<string, unknown>
@@ -112,6 +133,94 @@ const READERS: { [Field in keyof Progress]-?: (saved: unknown) => Progress[Field
   officialExams: readOfficialExams,
   mockExams: readMockExams,
   voice: readVoice,
+  review: readReview,
+}
+
+/**
+ * A writer for each field that is saved in another form than `Progress`
+ * holds it. Its reader takes that form back. Every other field is saved as
+ * it is.
+ */
+const WRITERS: { [Field in keyof Progress]?: (value: Progress[Field]) => unknown } = {
+  review: writeReview,
+}
+
+/** The two kinds of thing a node can have in review, as `NodeReview` and the saved form both name them. */
+const REVIEW_SLOTS = ['questions', 'words'] as const satisfies ReadonlyArray<keyof NodeReview>
+
+/** How the last answer is saved in a review: one digit. */
+const SAVED_RESULTS = ['miss', 'right'] as const
+
+/**
+ * What is in review, as it is saved: by node identifier, then `questions`
+ * (by question id) or `words` (by word), each thing as a short list of
+ * numbers, `[step, due day]`, and once it has been answered
+ * `[step, due day, last answer, day of it]` with 1 for right and 0 for a
+ * miss:
+ *
+ *   "review": { "grammar-001": { "questions": { "q2": [0, 20793, 0, 20792] } },
+ *               "vocabulary-home": { "words": { "Tisch": [1, 20798, 1, 20795] } } }
+ *
+ * A day is the number the app gives it: the days since 1 January 1970 on the
+ * learner's calendar. It is saved as that number, so a file means the same
+ * days on another device.
+ */
+function writeReview(review: Record<string, NodeReview>): unknown {
+  const saved: Record<string, Record<string, Record<string, number[]>>> = {}
+  for (const [id, node] of Object.entries(review)) {
+    saved[id] = {}
+    for (const slot of REVIEW_SLOTS) {
+      const things = Object.entries(node[slot] ?? {})
+      if (things.length > 0) {
+        saved[id][slot] = Object.fromEntries(things.map(([key, thing]) => [key, writeOneReview(thing)]))
+      }
+    }
+  }
+  return saved
+}
+
+function writeOneReview({ step, due, last, lastOn }: Review): number[] {
+  if (last === undefined) return [step, due]
+  return [step, due, SAVED_RESULTS.indexOf(last), ...(lastOn === undefined ? [] : [lastOn])]
+}
+
+/**
+ * What is in review, from its saved form (`writeReview`). A thing whose step
+ * or due day is not a whole number is skipped, and so is a node left with
+ * nothing; a last answer that cannot be understood reads as none.
+ */
+function readReview(saved: unknown): Record<string, NodeReview> {
+  const review: Record<string, NodeReview> = {}
+  if (!isRecord(saved)) return review
+  // Every identifier is kept, also of a node the content no longer has.
+  for (const [id, savedNode] of Object.entries(saved)) {
+    if (!isRecord(savedNode)) continue
+    const node: NodeReview = {}
+    for (const slot of REVIEW_SLOTS) {
+      const savedThings = savedNode[slot]
+      if (!isRecord(savedThings)) continue
+      const things = Object.entries(savedThings).flatMap(([key, thing]) =>
+        readOneReview(thing).map((read) => [key, read]),
+      )
+      if (things.length > 0) node[slot] = Object.fromEntries(things)
+    }
+    if (Object.keys(node).length > 0) review[id] = node
+  }
+  return review
+}
+
+function readOneReview(saved: unknown): Review[] {
+  if (!Array.isArray(saved)) return []
+  const [step, due, savedLast, lastOn] = saved as unknown[]
+  if (!isCount(step) || !isCount(due)) return []
+  const last = isCount(savedLast) ? SAVED_RESULTS[savedLast] : undefined
+  if (last === undefined) return [{ step, due }]
+  return [{ step, due, last, ...(isCount(lastOn) ? { lastOn } : {}) }]
+}
+
+/** A whole number from 0 up: a step, or a day. */
+function isCount(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0
 }
 
 /** The chosen voice. Anything else, also a voice the app does not offer to choose, is the starting voice. */
@@ -221,7 +330,15 @@ export function parseProgress(text: string, format: SavedFormat = TODAY): ReadPr
 }
 
 function savedObject(progress: Progress): Saved {
-  return { version: SAVED_VERSION, ...progress }
+  const saved: Saved = { version: SAVED_VERSION }
+  for (const field of Object.keys(progress) as Array<keyof Progress>) saved[field] = written(progress, field)
+  return saved
+}
+
+/** One field of the progress as it is saved. */
+function written<Field extends keyof Progress>(progress: Progress, field: Field): unknown {
+  const write = WRITERS[field] as ((value: Progress[Field]) => unknown) | undefined
+  return write ? write(progress[field]) : progress[field]
 }
 
 function readSaved(saved: unknown, format: SavedFormat): ReadProgress {

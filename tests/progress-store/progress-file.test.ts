@@ -3,7 +3,9 @@
  * another device, or on this one after the browser was cleared.
  */
 import { expect, test } from 'vitest'
+import type { Question } from '../../src/content-model/index.ts'
 import {
+  applyAnswer,
   applyAttempt,
   applyEnteredScore,
   chooseVoice,
@@ -14,8 +16,12 @@ import {
   type Progress,
   readiness,
   recordOfficialExamScores,
+  vocabularyPool,
+  weakPoints,
 } from '../../src/learning-engine/index.ts'
 import { exportProgress, importProgress, SAVED_VERSION } from '../../src/progress-store/index.ts'
+import { questions } from '../learning-engine/questions.ts'
+import { LAMPE, TISCH } from '../learning-engine/words.ts'
 
 /** A morning in Berlin, in whatever time zone the test runs. */
 const morning = new Date(2026, 10, 26, 9, 30)
@@ -71,6 +77,35 @@ test('the voice a learner chose goes into the file and comes back from it', () =
 
   expect(file.text).toContain('  "voice": "thorsten"')
   expect(imported(file.text).progress.voice).toBe('thorsten')
+})
+
+test('the saved misses go into the file and come back from it as the same weak points, due on the same days', () => {
+  const [q1, q2] = questions(2) as [Question, Question]
+  const [tisch, , lampe] = vocabularyPool([TISCH, LAMPE]) as [Question, Question, Question]
+  let progress = someProgress()
+  progress = applyAnswer(progress, 'grammar-001', q1, 'miss', 20792)
+  progress = applyAnswer(progress, 'grammar-001', q2, 'miss', 20792)
+  progress = applyAnswer(progress, 'grammar-001', q2, 'right', 20795)
+  progress = applyAnswer(progress, 'vocabulary-home', tisch, 'miss', 20792)
+  // A word that has left the weak points is still in review, and travels too.
+  progress = applyAnswer(progress, 'vocabulary-home', lampe, 'miss', 20792)
+  progress = applyAnswer(progress, 'vocabulary-home', lampe, 'right', 20793)
+  progress = applyAnswer(progress, 'vocabulary-home', lampe, 'right', 20795)
+
+  const file = exportProgress(progress, morning, ABOUT)
+  const back = imported(file.text).progress
+
+  expect(weakPoints(back)).toEqual(weakPoints(progress))
+  expect(weakPoints(back).map((point) => `${point.nodeId} ${point.key} due ${point.review.due}`)).toEqual([
+    'grammar-001 q1 due 20793',
+    'grammar-001 q2 due 20798',
+    'vocabulary-home Tisch due 20793',
+  ])
+  expect(back).toEqual(progress)
+  // A person can read it: one line per topic.
+  expect(file.text).toContain(
+    '    "grammar-001": { "questions": { "q1": [0, 20793, 0, 20792], "q2": [1, 20798, 1, 20795] } },\n',
+  )
 })
 
 test('the file says in its name and in its first lines what it is, and when it was made', () => {
