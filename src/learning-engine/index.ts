@@ -18,6 +18,9 @@ import {
 /** A source of randomness with the contract of Math.random: a number from 0 up to, not including, 1. */
 export type Random = () => number
 
+// The review schedule (when a learned thing is asked again) is a file of its own.
+export * from './review.ts'
+
 /**
  * One draw: `size` different items of the pool, in random order. A pool
  * smaller than `size` gives the whole pool. Works for any pool, so a

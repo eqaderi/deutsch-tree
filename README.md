@@ -21,6 +21,7 @@ machine `pnpm exec playwright install chromium` for the browser tests.
 | `pnpm review:pool <id>`, `pnpm review:record <id>` | The blind review that a node needs before it is published. The steps are in [content/README.md](content/README.md). |
 | `pnpm test:unit` | All Vitest tests (`tests/**/*.test.ts`). `pnpm test:pipeline` runs only the content pipeline tests. |
 | `pnpm test:browser` | Playwright journeys (`tests/browser/*.spec.ts`) against the built site with fixture content. |
+| `pnpm simulate:review-load` | Simulates six months of a learner on the real tree and prints the questions that review brings per day: the average, the highest day, each month. Options try other settings. See [Review: when a learned thing comes back](#review-when-a-learned-thing-comes-back). |
 | `pnpm vocabulary:scope --lists <folder>` | Writes the vocabulary scope list from the extracted word lists, which are not in the repository. `pnpm vocabulary:approval` then rewrites the lists in `docs/approvals/vocabulary-themes.md`. See [content/README.md](content/README.md), "The vocabulary scope list". |
 | `pnpm audio:generate --voices <folder>` | Says every German example and word of the published nodes with Piper, in both voices a learner may choose, and stores it as `content/audio/<key>.mp3`. Says only what is new or changed. Needs Piper and ffmpeg on this computer; nothing else does. See "Audio" below. |
 | `pnpm pack:build` | Builds a book the learner owns into one zip, `private/<id>.zip`, which the learner adds in the app; `--folder <pack folder>` zips a pack that is already built. Options and format: [docs/private-packs.md](docs/private-packs.md). See [Running the app at home](#running-the-app-at-home). |
@@ -362,6 +363,52 @@ The rules are in the learning engine, like every rule. The tree
   export carries it to another device; `hasProgress` does not count it.
 - The tree has no streaks, points, reminders or daily goals, and a browser
   test keeps it so.
+
+## Review: when a learned thing comes back
+
+This "review" is the learner's, on later days. The blind review of a node's
+questions before it is published (`pnpm review:pool`) is another thing.
+
+- The schedule is `src/learning-engine/review.ts`, exported by the learning
+  engine's `index.ts` like every rule. Pure functions: the day and the
+  randomness are passed in. No page and no store uses it yet.
+- Three kinds of thing can be in review (`ReviewKind`): a word of a done
+  vocabulary node, the node check of a done grammar or phrases node, and a
+  missed question. Each has a `Review`: its step, the day it is due, and how
+  its last review went.
+- `REVIEW_SETTINGS` is the one place for the settings: the gaps in days by
+  step, the gap after the last step, the step at which something enters that
+  was not missed, the questions per node check, the session size, and how
+  many older done nodes enter review per day. Every function takes settings
+  as its last parameter and uses these when none are given. Tests read the
+  numbers from there; one test in `tests/learning-engine/review-schedule.test.ts`
+  and one in `review-session.test.ts` state them as spec #233 decided them.
+- `reviewed(review, 'right' | 'miss', day)` gives the next `Review`: right at
+  the first try moves one step on, a miss goes back to the first step, and
+  the next gap counts from the day of the answer. `wordsEnteringReview`,
+  `nodeCheckEnteringReview` and `missedQuestionEnteringReview` give the first
+  `Review` of each kind.
+- `dueOn(items, day)` is what is due, the most overdue first;
+  `questionsDue` counts its questions, a node check as three;
+  `drawSession(items, day, random)` is one session of today's practice: 30
+  questions at most, a node check never split. An item is any record with a
+  `kind` and a `review`.
+- A day is a whole number that grows by one per day (`Day`). The caller
+  decides which day it is.
+- The simulation of the review load is `src/learning-engine/review-load.ts`
+  (`simulateReviewLoad`), a tool for choosing the settings that the app does
+  not load. `pnpm simulate:review-load` runs it on the real content with the
+  learner of spec #233 (`SIX_MONTH_LEARNER`: two nodes a day for 180 days,
+  15% of all answers missed) and prints the questions due per day. Try other
+  settings before changing them: `--gaps 1,7,21,60`, `--after 180`,
+  `--first 7`, `--misses 0.2`, `--sessions 1` (the learner does one session a
+  day and the rest stays due); the head of `review-load-cli.ts` lists all.
+- `tests/real-content/review-load.test.ts` holds the average under
+  `REVIEW_LOAD_BOUND`, a hundred questions a day. The gaps of spec #233 do
+  not meet it (about 138), so that test is marked `test.fails` and a second
+  test holds the settings proposed on #233. When the settings are decided:
+  change `REVIEW_SETTINGS`, take the `.fails` away, and delete the test of
+  the proposal.
 
 ## The original mock exams
 
