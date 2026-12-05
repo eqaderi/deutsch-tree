@@ -8,7 +8,8 @@
  * characters a month, and about 20 requests a minute. The engine asks no
  * faster than that (one request every 3.1 s), and when Azure still answers
  * 429 it waits as long as Azure says (or a little longer each time) and asks
- * again, and gives up after a few tries. A refusal of
+ * again, and gives up after a few tries. A request that takes more than half
+ * a minute is given up and asked again too. A refusal of
  * the key or of the month's quota (401, 403) stops at once. Either way it
  * throws `VoiceRefused`, and `generateAudio` stops the run with every file
  * made so far kept; the next run goes on from there.
@@ -31,6 +32,8 @@ export interface AzureSetup {
   wait?: (ms: number) => Promise<void>
   /** The time in milliseconds, to keep the requests apart: `Date.now`, or a stand-in in tests. */
   now?: () => number
+  /** How long a request may take before it is given up and asked again: half a minute. */
+  timeoutMs?: number
 }
 
 /** Azure refused to say a text, for good or after asking again: the run stops here. */
@@ -54,6 +57,7 @@ export function azureVoice({
   fetch: send = fetch,
   wait = sleep,
   now = Date.now,
+  timeoutMs = 30_000,
 }: AzureSetup): Synthesiser {
   if (!/^[a-z0-9]+$/.test(region)) throw new Error(`The Azure region must be a name such as "swedencentral".`)
   const url = `https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`
@@ -63,7 +67,7 @@ export function azureVoice({
     const early = nextAt - now()
     if (early > 0) await wait(early)
     nextAt = now() + GAP_MS
-    return send(url, request)
+    return send(url, { ...request, signal: AbortSignal.timeout(timeoutMs) })
   }
 
   return async ({ voice, text }) => {

@@ -105,6 +105,29 @@ test('texts are asked one after the other no faster than the free tier allows, a
   for (const ms of waited) expect(ms).toBeGreaterThanOrEqual(60_000 / 20)
 })
 
+test('a request that hangs is given up after half a minute and asked again', async () => {
+  let tries = 0
+  const engine = azureVoice({
+    key: KEY,
+    region: 'swedencentral',
+    fetch: (_url, init) => {
+      tries += 1
+      if (tries > 1) return Promise.resolve(new Response('mp3'))
+      // Never answers; only the engine's time limit ends it.
+      return new Promise((_resolve, reject) => {
+        init.signal?.addEventListener('abort', () => reject(new Error('timed out')))
+      })
+    },
+    wait: async () => {},
+    timeoutMs: 20,
+  })
+
+  const mp3 = await engine({ voice: 'mia', text: 'Hallo!' })
+
+  expect(new TextDecoder().decode(mp3)).toBe('mp3')
+  expect(tries).toBe(2)
+})
+
 test('when Azure keeps asking to slow down, the engine gives up and says so', async () => {
   const { engine, asked } = standIn(Array.from({ length: 50 }, () => ({ status: 429 })))
 
