@@ -21,6 +21,8 @@ import {
 export type Random = () => number
 
 // The review schedule (when a learned thing is asked again) is a file of its own.
+import { answeredOutOfTurn, type Day, isWeakPoint, type Review, type ReviewResult } from './review.ts'
+
 export * from './review.ts'
 
 /**
@@ -681,10 +683,15 @@ export interface Progress {
    * kept with the progress so that an export carries it to another device.
    */
   voice: ChoosableVoice
+  /**
+   * What the learner has in review, by node identifier: the saved misses. A
+   * node with nothing in review has no entry. See `NodeReview`.
+   */
+  review: Record<string, NodeReview>
 }
 
 export function emptyProgress(): Progress {
-  return { nodes: {}, officialExams: {}, mockExams: [], voice: STARTING_VOICE }
+  return { nodes: {}, officialExams: {}, mockExams: [], voice: STARTING_VOICE, review: {} }
 }
 
 /** The progress with another voice for everything one person says. Nothing else changes. */
@@ -1348,15 +1355,23 @@ function firstAsking(round: Round, place: number): { first: RoundAnswer; second?
 }
 
 /**
- * The progress after a round. The ended round of a node marks the node done
- * and is kept as a passed test is (`applyAttempt`). A round that has not
- * ended changes nothing, and neither does the round of a checkpoint, which
- * is advice: for those the given progress comes back as it is.
+ * The progress after a round that the learner took on `day`. The ended round
+ * of a node marks the node done and is kept as a passed test is
+ * (`applyAttempt`), and what it showed about each question is saved
+ * (`applyAnswer`): a question that was not right at the first try, also one
+ * right at the second try, is a saved miss, due the next day. A round that
+ * has not ended changes nothing, and neither does the round of a checkpoint,
+ * which is advice, nor practice of the weak points, which saves each answer
+ * as it is given (`applyPracticeAnswer`): for those the given progress comes
+ * back as it is.
  */
-export function applyRound(progress: Progress, nodeId: string, round: Round): Progress {
+export function applyRound(progress: Progress, nodeId: string, round: Round, day: Day): Progress {
   // A round without questions has nothing left to ask, and has taught nothing.
   if (round.of !== 'node' || !roundEnded(round) || round.questions.length === 0) return progress
-  return applyAttempt(progress, nodeId, { passed: true })
+  return roundResult(round).questions.reduce(
+    (now, item) => applyAnswer(now, nodeId, item.question, item.correct ? 'right' : 'miss', day),
+    applyAttempt(progress, nodeId, { passed: true }),
+  )
 }
 
 /**
@@ -1459,6 +1474,89 @@ export function roundResult(round: Round): RoundResult {
 }
 
 // ---------------------------------------------------------------------------
+// Saved misses and the weak points
+// ---------------------------------------------------------------------------
+
+/**
+ * What one node has in review: each thing with its `Review` (its step, the
+ * day it is due, and how and when it was last answered).
+ *
+ * Today these are the saved misses. A question of a grammar or phrases node
+ * that was missed is in `questions` until it stops being a weak point
+ * (`isWeakPoint`), and is then removed. A word of a vocabulary node that was
+ * missed is in `words`, and stays there when it stops being a weak point:
+ * the word is still in review, at the step it has reached.
+ */
+export interface NodeReview {
+  /** The missed questions of a grammar or phrases node, by question id. Every one of them is a weak point. */
+  questions?: Record<string, Review>
+  /** The words of a vocabulary node that are in review, by word (the headword, as a question names it). */
+  words?: Record<string, Review>
+}
+
+/** Where a question is kept in the review of its node: a vocabulary question under its word, any other under its id. */
+function reviewedAs(question: Question): { slot: keyof NodeReview; key: string } {
+  return 'word' in question ? { slot: 'words', key: question.word } : { slot: 'questions', key: question.id }
+}
+
+/**
+ * The progress after one answer to a question of a node, given on `day`
+ * outside the schedule: in a round, or in practice of the weak points.
+ * `result` is `'right'` only for an answer right at the first try; right at
+ * the second try is a miss.
+ *
+ * A miss is saved: the question, or for a vocabulary question its word, is a
+ * weak point, due the next day. A weak point answered right on a later day
+ * than its last answer is one right day on; after two such days it is no weak
+ * point any more (`answeredOutOfTurn`). Anything else changes nothing.
+ */
+export function applyAnswer(
+  progress: Progress,
+  nodeId: string,
+  question: Question,
+  result: ReviewResult,
+  day: Day,
+): Progress {
+  const { slot, key } = reviewedAs(question)
+  const ofNode = progress.review[nodeId] ?? {}
+  const before = ofNode[slot]?.[key]
+  const after = answeredOutOfTurn(before, result, day)
+  if (after === before) return progress
+
+  const { [key]: _before, ...others } = ofNode[slot] ?? {}
+  // A missed question is in review only while it is a weak point. A word stays in review.
+  const kept = after && (slot === 'words' || isWeakPoint(after)) ? { ...others, [key]: after } : others
+  const { [slot]: _slot, ...otherSlots } = ofNode
+  const node: NodeReview = Object.keys(kept).length > 0 ? { ...otherSlots, [slot]: kept } : otherSlots
+  const { [nodeId]: _node, ...otherNodes } = progress.review
+  return { ...progress, review: Object.keys(node).length > 0 ? { ...otherNodes, [nodeId]: node } : otherNodes }
+}
+
+/**
+ * A weak point: a question or a word that the learner missed and has not yet
+ * answered right on two different later days. It fits the schedule's
+ * functions (`dueOn`, `drawSession`) as it is.
+ */
+export interface WeakPoint {
+  nodeId: string
+  kind: 'missed-question' | 'word'
+  /** What was missed: the id of the question, or the word. */
+  key: string
+  review: Review
+}
+
+/** Every weak point of the learner, node by node in the order the nodes got their first miss. */
+export function weakPoints(progress: Progress): WeakPoint[] {
+  return Object.entries(progress.review).flatMap(([nodeId, { questions = {}, words = {} }]) => {
+    const ofKind = (kind: WeakPoint['kind'], reviews: Record<string, Review>): WeakPoint[] =>
+      Object.entries(reviews)
+        .filter(([, review]) => isWeakPoint(review))
+        .map(([key, review]) => ({ nodeId, kind, key, review }))
+    return [...ofKind('missed-question', questions), ...ofKind('word', words)]
+  })
+}
+
+// ---------------------------------------------------------------------------
 // Finding the way: a node's state, the next recommended node, counts
 // ---------------------------------------------------------------------------
 
@@ -1479,14 +1577,17 @@ export function nodeState(progress: Progress, nodeId: string): NodeState {
 
 /**
  * The progress after the learner un-marked a done node, to come back to a
- * topic they have forgotten. The node is not done any more; everything else
- * recorded for it stays, so it reads as in progress. A node that is not done
- * is left as it is. Returns new progress and leaves the given one untouched.
+ * topic they have forgotten. The node is not done any more, and it leaves
+ * review: its saved misses are removed, since review follows what the
+ * learner counts as learned. Everything else recorded for it stays, so it
+ * reads as in progress. A node that is not done is left as it is. Returns
+ * new progress and leaves the given one untouched.
  */
 export function unmarkDone(progress: Progress, nodeId: string): Progress {
   const before = nodeProgress(progress, nodeId)
   if (!before.done) return progress
-  return { ...progress, nodes: { ...progress.nodes, [nodeId]: { ...before, done: false } } }
+  const { [nodeId]: _review, ...review } = progress.review
+  return { ...progress, nodes: { ...progress.nodes, [nodeId]: { ...before, done: false } }, review }
 }
 
 /** What the rules below need to know about a node of the curriculum. A node summary of the content index fits. */

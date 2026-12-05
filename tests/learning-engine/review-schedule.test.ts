@@ -51,8 +51,8 @@ test('right at the first try moves one step on: the next gap is the next of the 
   const second = reviewed(atFirstStep(day), 'right', day)
   const third = reviewed(second, 'right', second.due)
 
-  expect(second).toEqual({ step: 1, due: day + gap(1), last: 'right' })
-  expect(third).toEqual({ step: 2, due: second.due + gap(2), last: 'right' })
+  expect(second).toEqual({ step: 1, due: day + gap(1), last: 'right', lastOn: day })
+  expect(third).toEqual({ step: 2, due: second.due + gap(2), last: 'right', lastOn: second.due })
   expect(gapsWhenAlwaysRight(atFirstStep(day), gaps.length - 1)).toEqual(gaps.slice(1))
 })
 
@@ -62,7 +62,7 @@ test('a miss moves it back to the first step, from any step: it is due the next 
 
   const afterMiss = steps.map((step) => reviewed({ step, due: day, last: 'right' }, 'miss', day))
 
-  expect(afterMiss).toEqual(steps.map(() => ({ step: 0, due: day + AFTER_A_MISS, last: 'miss' })))
+  expect(afterMiss).toEqual(steps.map(() => ({ step: 0, due: day + AFTER_A_MISS, last: 'miss', lastOn: day })))
 })
 
 test('after a miss the steps start again: the next right answers bring the gaps from the second on', () => {

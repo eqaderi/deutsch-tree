@@ -18,6 +18,9 @@ import {
 import { questions, typedAnswer } from './questions.ts'
 import { seededRandom } from './random.ts'
 
+/** The day of every round here: these tests are not about days. */
+const DAY = 1000
+
 /**
  * Plays a round to its end. `how` says, for each time a question is asked,
  * the answer given: the questions of `questions()` are answered right with
@@ -153,7 +156,7 @@ test('ending a round marks the node done, and only that node, however many quest
   )
   expect(roundResult(round).rightAtFirstTry).toBe(0)
 
-  const progress = applyRound(emptyProgress(), 'grammar-001', round)
+  const progress = applyRound(emptyProgress(), 'grammar-001', round, DAY)
 
   expect(isDone(progress, 'grammar-001')).toBe(true)
   expect(isDone(progress, 'grammar-002')).toBe(false)
@@ -167,7 +170,7 @@ test('a round that has not ended changes no progress', () => {
   round = answerRound(round, 'right')
   const progress = emptyProgress()
 
-  expect(applyRound(progress, 'grammar-001', round)).toBe(progress)
+  expect(applyRound(progress, 'grammar-001', round, DAY)).toBe(progress)
   expect(nodeState(progress, 'grammar-001')).toBe('not-started')
 })
 
@@ -175,14 +178,14 @@ test('a round without questions marks nothing done', () => {
   const round = startRound([], 10, seededRandom(17))
   const progress = emptyProgress()
 
-  expect(applyRound(progress, 'grammar-001', round)).toBe(progress)
+  expect(applyRound(progress, 'grammar-001', round, DAY)).toBe(progress)
 })
 
 test('a finished round is kept as a passed test is: one more finished test of a node that is, or stays, done', () => {
   const { round } = play(startRound(questions(3), 3, seededRandom(15)), () => 'right')
 
-  const once = applyRound(emptyProgress(), 'grammar-001', round)
-  const twice = applyRound(once, 'grammar-001', round)
+  const once = applyRound(emptyProgress(), 'grammar-001', round, DAY)
+  const twice = applyRound(once, 'grammar-001', round, DAY)
 
   expect(once).toEqual(applyAttempt(emptyProgress(), 'grammar-001', { passed: true }))
   expect(nodeProgress(twice, 'grammar-001')).toEqual({ done: true, attempts: 2 })

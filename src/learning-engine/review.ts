@@ -64,6 +64,12 @@ export interface Review {
   due: Day
   /** How its last review went. Absent until it has been reviewed once. */
   last?: ReviewResult
+  /**
+   * The day of its last review. Absent until it has been reviewed once. It
+   * tells a second answer on the same day from an answer on a later day,
+   * for a rule that counts days (`RIGHT_DAYS_TO_LEAVE`).
+   */
+  lastOn?: Day
 }
 
 /** The days until the next review of something at `step`. */
@@ -84,7 +90,48 @@ export function reviewed(
   settings: ReviewSettings = REVIEW_SETTINGS,
 ): Review {
   const step = result === 'right' ? Math.min(review.step + 1, settings.gaps.length) : 0
-  return { step, due: day + gapOf(step, settings), last: result }
+  return { step, due: day + gapOf(step, settings), last: result, lastOn: day }
+}
+
+/**
+ * A miss is a weak point until it has been answered right on this many
+ * different later days (spec #233). A missed question then leaves review.
+ */
+export const RIGHT_DAYS_TO_LEAVE = 2
+
+/**
+ * Whether something in review is a weak point: it was missed, and has not
+ * been answered right on two different days since. The step says so, because
+ * a miss goes back to the first step and every right answer is one step on;
+ * `last` tells a missed thing from one that entered review and was not
+ * reviewed yet.
+ */
+export function isWeakPoint(review: Review): boolean {
+  return review.last !== undefined && review.step < RIGHT_DAYS_TO_LEAVE
+}
+
+/**
+ * Where a thing stands after an answer on `day` that the schedule did not
+ * ask for: in a round, or in practice of the weak points, which a learner
+ * may take on any day and as often as they like. Undefined when it is not in
+ * review after the answer.
+ *
+ * A miss counts always, also for something that was not in review: it is
+ * then at the first step, due the next day. A right answer counts only for a
+ * weak point, and only on a later day than its last answer, so two right
+ * answers on one day count once, and a right answer on the day of the miss
+ * does not count. Anything else is given back as it is.
+ */
+export function answeredOutOfTurn(
+  review: Review | undefined,
+  result: ReviewResult,
+  day: Day,
+  settings: ReviewSettings = REVIEW_SETTINGS,
+): Review | undefined {
+  if (result === 'miss') return reviewed(review ?? { step: 0, due: day }, 'miss', day, settings)
+  if (!review || !isWeakPoint(review)) return review
+  if (review.lastOn !== undefined && day <= review.lastOn) return review
+  return reviewed(review, 'right', day, settings)
 }
 
 /** Something that enters review on `day` at `step`: first due after the gap of that step. */

@@ -14,6 +14,9 @@ import {
 import { multipleChoice } from './questions.ts'
 import { seededRandom } from './random.ts'
 
+/** The day of every round here: these tests are not about days. */
+const DAY = 1000
+
 /** A checkpoint of two nodes, two questions of each, asked in turn. Every right answer is "right". */
 function checkpoint(): Checkpoint {
   const ask = (nodeId: string, id: string) => ({ nodeId, question: multipleChoice(id, 'right', ['wrong']) })
@@ -76,6 +79,6 @@ test('a checkpoint changes no progress: its round, ended with every answer right
   while (!roundEnded(round)) round = answerRound(round, 'right')
   const progress = emptyProgress()
 
-  expect(applyRound(progress, 'verbs', round)).toBe(progress)
-  expect(applyRound(progress, 'articles', round)).toBe(progress)
+  expect(applyRound(progress, 'verbs', round, DAY)).toBe(progress)
+  expect(applyRound(progress, 'articles', round, DAY)).toBe(progress)
 })

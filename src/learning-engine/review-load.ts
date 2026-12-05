@@ -29,6 +29,7 @@ import {
   nodeCheckEnteringReview,
   questionsDue,
   questionsOf,
+  RIGHT_DAYS_TO_LEAVE,
   REVIEW_SETTINGS,
   type ReviewKind,
   type ReviewSettings,
@@ -93,9 +94,6 @@ export interface ReviewLoad {
 type Simulated = InReview & { rightDays: number }
 
 const KINDS: readonly ReviewKind[] = ['word', 'node-check', 'missed-question']
-
-/** A missed question leaves review once it was answered right on this many days (spec #233). */
-const RIGHT_DAYS_TO_LEAVE = 2
 
 /**
  * The review load of `learner` on `tree`, with the schedule of `settings`.
