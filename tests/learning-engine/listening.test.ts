@@ -414,6 +414,57 @@ test('a round whose last open question was a listening question ends when listen
   expect(roundAsking(without, pool, SENTENCES, seededRandom(1))).toBe(without)
 })
 
+test('after listening is switched off a miss still comes back at least three questions later', () => {
+  const pool = questions(30)
+  let tried = 0
+  for (let seed = 1; seed <= 40; seed += 1) {
+    let now = startRound(pool, 10, seededRandom(seed), SENTENCES)
+    // Go on, every answer right, to a written question with a listening question among the three after it.
+    const heardSoon = (round: Round) =>
+      round.queue.slice(1, 4).some((place) => round.questions[place]?.type === 'hear-and-choose')
+    while (!roundEnded(now) && (isMade(roundQuestion(now)?.question as Question) || !heardSoon(now))) {
+      now = answerRound(now, rightAnswer(roundQuestion(now)?.question as Question))
+    }
+    // The miss needs three other written questions after it, or it would come back last.
+    const written = now.queue.filter((place) => !isMade(now.questions[place] as Question))
+    if (roundEnded(now) || written.length < 5) continue
+    tried += 1
+    const missed = roundQuestion(now)?.question as Question
+    now = roundAsking(answerRound(now, 'no such option'), pool, [], seededRandom(1))
+
+    let between = 0
+    while (roundQuestion(now)?.question.id !== missed.id) {
+      now = answerRound(now, rightAnswer(roundQuestion(now)?.question as Question))
+      between += 1
+    }
+    expect(between, `seed ${seed}`).toBeGreaterThanOrEqual(3)
+  }
+  expect(tried).toBeGreaterThan(5)
+})
+
+test('after the switch a miss comes back last when fewer than three questions are left', () => {
+  const pool = questions(30)
+  let now = startRound(pool, 10, seededRandom(9), SENTENCES)
+  // Every listening question is missed, and so is the last written question but one.
+  const writtenLeft = () => now.queue.filter((place) => !isMade(now.questions[place] as Question)).length
+  let missed: Question | undefined
+  while (!missed) {
+    const question = roundQuestion(now)?.question as Question
+    if (isMade(question)) now = answerRound(now, 'no such option')
+    else if (writtenLeft() > 2) now = answerRound(now, rightAnswer(question))
+    else {
+      missed = question
+      now = answerRound(now, 'no such option')
+    }
+  }
+
+  const without = roundAsking(now, pool, [], seededRandom(1))
+
+  expect(without.queue.map((place) => without.questions[place]?.id).at(-1)).toBe(missed.id)
+  expect(without.queue).toHaveLength(2)
+  expect(roundResult(play(without))).toMatchObject({ total: 10, rightAtFirstTry: 9 })
+})
+
 test('a kept round with listening questions goes on when the made questions are given with the pool', () => {
   const pool = questions(30)
   const round = answerRound(startRound(pool, 10, seededRandom(9), SENTENCES), 'right')

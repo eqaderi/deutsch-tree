@@ -1777,7 +1777,9 @@ function listeningFor(
  * question that was answered right stays: it happened. Then the round gets
  * the listening questions it lacks, as `startRound` gives them: words still
  * to be asked what they mean are asked by ear, and heard sentences are added
- * at its end.
+ * at its end. A miss that waits to come back keeps its distance through all
+ * of this: three other questions from its miss, or last when fewer are left
+ * (`missesSpaced`).
  *
  * A round with nothing to change comes back as it is (the same object), and
  * so does a round that has ended, a checkpoint and practice. Taking out the
@@ -1819,9 +1821,39 @@ export function roundAsking(
   return {
     ...round,
     questions: [...questions.map((question, place) => heardWords.get(place) ?? question), ...heardSentences],
-    queue: [...queue, ...heardSentences.map((_, index) => questions.length + index)],
+    queue: missesSpaced([...queue, ...heardSentences.map((_, index) => questions.length + index)], answered),
     answered,
   }
+}
+
+/**
+ * The queue of a round with every miss that waits in it at least as far
+ * back as `answerRound` put it: after `MISS_COMES_BACK_AFTER` other
+ * questions, counted from its miss, or last when fewer are left. Taking
+ * questions out of a queue (`roundAsking`) moves a miss forward; this moves
+ * it back. Everything else keeps its order. `answered` is what the round
+ * has answered so far.
+ */
+function missesSpaced(queue: readonly number[], answered: readonly RoundAnswer[]): number[] {
+  // How many other questions must still be asked before the question at `place`: none for one that is not a miss.
+  const wait = (place: number) => {
+    const last = answered.findLastIndex((given) => given.place === place)
+    // Not asked yet, or asked now for its second try: it stands where it is.
+    if (last < 0 || answered[last]?.nearMiss) return 0
+    const askedSince = answered.slice(last + 1).filter((given) => !given.nearMiss).length
+    return Math.max(0, MISS_COMES_BACK_AFTER - askedSince)
+  }
+  const left = [...queue]
+  const spaced: number[] = []
+  while (left.length > 0) {
+    // The first that may be asked now; when every one still has to wait, the first of them.
+    const next = Math.max(
+      0,
+      left.findIndex((place) => wait(place) <= spaced.length),
+    )
+    spaced.push(...left.splice(next, 1))
+  }
+  return spaced
 }
 
 /** The round of a drawn checkpoint: its questions in their order, each asked once. */
