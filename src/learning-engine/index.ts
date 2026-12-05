@@ -1533,13 +1533,15 @@ export function applyAnswer(
   const after = answeredOutOfTurn(before, result, day)
   if (after === before) return progress
 
+  // What stays keeps its place, so a list of weak points does not change its order with every answer.
   const { [key]: _before, ...others } = ofNode[slot] ?? {}
   // A missed question is in review only while it is a weak point. A word stays in review.
-  const kept = after && (slot === 'words' || isWeakPoint(after)) ? { ...others, [key]: after } : others
+  const things = after && (slot === 'words' || isWeakPoint(after)) ? { ...ofNode[slot], [key]: after } : others
   const { [slot]: _slot, ...otherSlots } = ofNode
-  const node: NodeReview = Object.keys(kept).length > 0 ? { ...otherSlots, [slot]: kept } : otherSlots
+  const node: NodeReview = Object.keys(things).length > 0 ? { ...ofNode, [slot]: things } : otherSlots
   const { [nodeId]: _node, ...otherNodes } = progress.review
-  return { ...progress, review: Object.keys(node).length > 0 ? { ...otherNodes, [nodeId]: node } : otherNodes }
+  const review = Object.keys(node).length > 0 ? { ...progress.review, [nodeId]: node } : otherNodes
+  return { ...progress, review }
 }
 
 /**

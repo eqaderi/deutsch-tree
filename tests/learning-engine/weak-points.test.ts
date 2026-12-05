@@ -169,6 +169,16 @@ test('a later round counts too: right at the first try is a right day, and a mis
   expect(weak(applyAnswer(rightThenMissed, 'grammar-001', q1, 'right', DAY + 3))).toEqual(['grammar-001: q1'])
 })
 
+test('a weak point keeps its place among the weak points of its node when it is answered', () => {
+  const [q1, q2, q3] = questions(3) as [Question, Question, Question]
+  const progress = applyRound(emptyProgress(), 'grammar-001', played(roundOf([q1, q2, q3]), ['q1', 'q2', 'q3']), DAY)
+
+  const afterRight = applyAnswer(progress, 'grammar-001', q1, 'right', DAY + 1)
+  const afterMiss = applyAnswer(afterRight, 'grammar-001', q2, 'miss', DAY + 1)
+
+  expect(weak(afterMiss)).toEqual(['grammar-001: q1', 'grammar-001: q2', 'grammar-001: q3'])
+})
+
 test('a right answer to something that is no weak point saves nothing', () => {
   const [q1] = questions(1) as [Question]
 
