@@ -79,6 +79,8 @@ export const en = {
   recogniseOnlyNote: 'You only need to understand this when you read or hear it. You do not need to use it yourself.',
   recogniseOnlyTest: 'This test only asks whether you understand the form. You never have to write it yourself.',
   done: 'Done',
+  /** The mark of a done topic that the learner keeps missing in review, in its row on the tree: its page is worth reading again. */
+  needsAnotherLook: 'Needs another look',
   /** The state word of a topic that is in progress, as the tree writes it. */
   continueTopic: 'Continue',
 
@@ -321,7 +323,7 @@ export const en = {
   questionsDue: (count: number) => (count === 1 ? '1 question to repeat' : `${count} questions to repeat`),
   startTodaysPractice: 'Start today’s practice',
   todaysPracticeIntro:
-    'What you have learned comes back here after some days: the words of the topics you have done, and the questions you missed.',
+    'What you have learned comes back here after some days: the words and some questions of the topics you have done, and the questions you missed.',
   nothingDue: 'There is nothing to repeat today.',
   sessionFinished: 'Session finished',
   sessionCounts:

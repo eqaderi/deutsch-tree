@@ -10,17 +10,22 @@ import {
   applyAttempt,
   applyEnteredScore,
   applyRound,
+  applySessionAnswer,
   chooseVoice,
   dueOn,
   emptyProgress,
   enteredScores,
+  enterOlderNodes,
   isDone,
+  needsAnotherLook,
   officialExamScores,
+  olderNodesEntering,
   type Progress,
   type Round,
   readiness,
   recordOfficialExamScores,
   rightAnswer,
+  startSession,
   thingsInReview,
   vocabularyPool,
   weakPoints,
@@ -130,10 +135,59 @@ test('the words in review go into the file and come back from it, each at its st
     thingsInReview(back).map((thing) => `${thing.key} at step ${thing.review.step} due ${thing.review.due}`),
   ).toEqual(['Tisch at step 0 due 20793', 'Lampe at step 1 due 20795', 'Stuhl at step 1 due 20795'])
   expect(dueOn(thingsInReview(back), 20793)).toEqual(dueOn(thingsInReview(progress), 20793))
-  // A person can read it: one line per topic, a few numbers per word.
+  // A person can read it: one line per topic, a few numbers per word, and the day of the topic's last round.
   expect(file.text).toContain(
-    '    "vocabulary-home": { "words": { "Tisch": [0, 20793, 0, 20792], "Lampe": [1, 20795], "Stuhl": [1, 20795] } }\n',
+    '    "vocabulary-home": { "words": { "Tisch": [0, 20793, 0, 20792], "Lampe": [1, 20795], "Stuhl": [1, 20795] }, "round": 20792 }\n',
   )
+})
+
+test('the node checks go into the file and come back from it: where each stands, what was asked, and the mark "needs another look"', () => {
+  const pool = questions(10)
+  const sources = { 'grammar-001': { pool, recogniseOnly: false }, 'grammar-002': { pool, recogniseOnly: false } }
+  // The rounds of two grammar nodes asked q1 to q3 and ended: each node has its check.
+  const start: Round = { of: 'node', questions: pool.slice(0, 3), queue: [0, 1, 2], answered: [] }
+  const round = ['right', 'right', 'right'].reduce(answerRound, start)
+  let progress = applyRound(someProgress(), 'grammar-001', round, 20792, pool)
+  progress = applyRound(progress, 'grammar-002', round, 20792, pool)
+  // The check of the first node is missed on two days in a row.
+  for (const day of [20795, 20796]) {
+    const check = thingsInReview(progress).filter(
+      ({ nodeId, kind }) => nodeId === 'grammar-001' && kind === 'node-check',
+    )
+    const session = startSession(check, sources, () => 0)
+    progress = applySessionAnswer(progress, { ...session, round: answerRound(session.round, 'wrong') }, day)
+  }
+  expect(needsAnotherLook(progress, 'grammar-001')).toBe(true)
+
+  const file = exportProgress(progress, morning, ABOUT)
+  const back = imported(file.text).progress
+
+  expect(back).toEqual(progress)
+  expect(thingsInReview(back)).toEqual(thingsInReview(progress))
+  expect(needsAnotherLook(back, 'grammar-001')).toBe(true)
+  expect(needsAnotherLook(back, 'grammar-002')).toBe(false)
+  expect(dueOn(thingsInReview(back), 20797).map((thing) => `${thing.nodeId} ${thing.kind}`)).toEqual([
+    'grammar-002 node-check',
+    'grammar-001 missed-question',
+    'grammar-001 node-check',
+  ])
+  // A person can read it: one line per topic.
+  expect(file.text).toContain(
+    '    "grammar-001": { "questions": { "q4": [0, 20797, 0, 20796] }, "check": { "at": [0, 20797, 0, 20796], "missed": 2, "asked": "q1 q2 q3 q4" } },\n',
+  )
+  expect(file.text).toContain('    "grammar-002": { "check": { "at": [1, 20795], "asked": "q1 q2 q3" } }\n')
+})
+
+test('the count of the older nodes that entered review today goes into the file and comes back from it', () => {
+  const nodes = [{ id: 'grammar-001', kind: 'grammar' as const, status: 'published' as const }]
+  const progress = enterOlderNodes(someProgress(), nodes, { 'grammar-001': questions(10) }, 20800)
+
+  const file = exportProgress(progress, morning, ABOUT)
+  const back = imported(file.text).progress
+
+  expect(back).toEqual(progress)
+  expect(olderNodesEntering(nodes, back, 20800)).toEqual(olderNodesEntering(nodes, progress, 20800))
+  expect(file.text).toContain('  "olderNodes": {\n    "day": 20800,\n    "entered": 1\n  }\n')
 })
 
 test('the file says in its name and in its first lines what it is, and when it was made', () => {

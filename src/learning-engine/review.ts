@@ -100,6 +100,18 @@ export function reviewed(
 export const RIGHT_DAYS_TO_LEAVE = 2
 
 /**
+ * A done grammar or phrases node "needs another look" when this many node
+ * checks in a row had a miss (spec #233).
+ */
+export const CHECKS_MISSED_TO_LOOK_AGAIN = 2
+
+/**
+ * A done vocabulary node "needs another look" when one word in this many,
+ * or more, was missed at its last review: a third of its words (spec #233).
+ */
+export const LOOK_AGAIN_AT_ONE_WORD_IN = 3
+
+/**
  * Whether something in review is a weak point: it was missed, and has not
  * been answered right on two different days since. The step says so, because
  * a miss goes back to the first step and every right answer is one step on;
@@ -161,6 +173,16 @@ export function wordsEnteringReview(
 /** The node check of a grammar or phrases node as it enters review on the day the node is done: first due in 3 days. */
 export function nodeCheckEnteringReview(day: Day, settings: ReviewSettings = REVIEW_SETTINGS): Review {
   return entering(settings.firstStepWhenNotMissed, day, settings)
+}
+
+/**
+ * A word or a node check of a node that was done before review existed, as
+ * it enters review on `day` (`olderNodesPerDay` nodes a day): due on that
+ * day, since the node was learned long ago, and at the step of a thing that
+ * was not missed, so that a right answer brings it back after the next gap.
+ */
+export function olderNodeEnteringReview(day: Day, settings: ReviewSettings = REVIEW_SETTINGS): Review {
+  return { step: settings.firstStepWhenNotMissed, due: day }
 }
 
 /** A question as it enters review on the day it was missed: due the next day. */

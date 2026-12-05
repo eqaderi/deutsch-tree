@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import { REVIEW_SETTINGS } from '../../src/learning-engine/index.ts'
 import { readsLeftToRight } from './direction.ts'
 import { progressWithMisses, startWithProgress } from './saved-progress.ts'
 import {
@@ -219,10 +220,12 @@ test('the end of a session offers the next topic, and another session when more 
 })
 
 test('after a week away the session is as short as on any day', async ({ page }) => {
-  await page.clock.setFixedTime(morningOf(8))
+  // A week after the checks of the two topics came due: they wait with the thirty-five missed questions.
+  const { gaps, firstStepWhenNotMissed, questionsPerCheck } = REVIEW_SETTINGS
+  await page.clock.setFixedTime(morningOf((gaps[firstStepWhenNotMissed] ?? 0) + 7))
   await startWithProgress(page, await progressWithMisses(morningOf(0), { 'grammar-001': 19, 'grammar-010': 16 }))
 
-  await expect(nextTopic(page)).toContainText(WORDS.due(35))
+  await expect(nextTopic(page)).toContainText(WORDS.due(35 + 2 * questionsPerCheck))
   await startPractice(page).click()
 
   await expect(page.getByText(ENGLISH.questionOf(1, 30))).toBeVisible()

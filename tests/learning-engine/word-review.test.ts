@@ -109,13 +109,16 @@ test('a round that was left before its end puts no word into review', () => {
   expect(applyRound(emptyProgress(), 'vocabulary-home', left, DAY, POOL)).toEqual(emptyProgress())
 })
 
-test('the round of a grammar node puts in only what it missed', () => {
+test('the round of a grammar node puts in what it missed and the check of the node, and no word', () => {
   const pool = questions(4)
   const round = played(pool, ['right', 'wrong', 'right', 'right', 'right'])
 
   const progress = applyRound(emptyProgress(), 'grammar-001', round, DAY, pool)
 
-  expect(thingsInReview(progress)).toMatchObject([{ nodeId: 'grammar-001', kind: 'missed-question', key: 'q2' }])
+  expect(thingsInReview(progress)).toMatchObject([
+    { nodeId: 'grammar-001', kind: 'missed-question', key: 'q2' },
+    { nodeId: 'grammar-001', kind: 'node-check' },
+  ])
 })
 
 test('un-marking a vocabulary node takes its words out of review, and only its own', () => {

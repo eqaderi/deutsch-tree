@@ -19,6 +19,7 @@ import { useFirstSteps } from './firstVisit.ts'
 import { RichText } from './German.tsx'
 import { KindLabel } from './KindLabel.tsx'
 import { NodeRow } from './NodeRow.tsx'
+import { olderNodesEnter } from './olderNodes.ts'
 import { PageTitle } from './PageTitle.tsx'
 import { useProgress } from './progress.ts'
 import { today } from './today.ts'
@@ -42,6 +43,10 @@ export function TreePage() {
   const { chapters, nodes } = use(loadIndex())
   const progress = useProgress()
   const [search] = useSearchParams()
+  // Topics done before review existed come into review a few a day; the panel of the next topic then shows what is due.
+  useEffect(() => {
+    olderNodesEnter(nodes, progress)
+  }, [nodes, progress])
 
   const next = nextRecommended(nodes, progress)
   const here = youAreHere(nodes, progress)

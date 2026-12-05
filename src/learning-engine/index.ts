@@ -23,14 +23,18 @@ export type Random = () => number
 // The review schedule (when a learned thing is asked again) is a file of its own.
 import {
   answeredOutOfTurn,
+  CHECKS_MISSED_TO_LOOK_AGAIN,
   type Day,
   isWeakPoint,
+  LOOK_AGAIN_AT_ONE_WORD_IN,
+  nodeCheckEnteringReview,
+  olderNodeEnteringReview,
   REVIEW_SETTINGS,
   type Review,
+  type ReviewKind,
   type ReviewResult,
   type ReviewSettings,
   reviewed,
-  wordsEnteringReview,
 } from './review.ts'
 
 export * from './review.ts'
@@ -694,10 +698,19 @@ export interface Progress {
    */
   voice: ChoosableVoice
   /**
-   * What the learner has in review, by node identifier: the saved misses. A
-   * node with nothing in review has no entry. See `NodeReview`.
+   * What the learner has in review, by node identifier: the saved misses,
+   * the words of the done vocabulary nodes and the node checks of the done
+   * grammar and phrases nodes. A node with nothing in review has no entry.
+   * See `NodeReview`.
    */
   review: Record<string, NodeReview>
+  /**
+   * The last day on which nodes done before review existed entered review,
+   * and how many did that day: a few enter a day (`olderNodesEntering`).
+   * Absent until the first one has entered. It is a count for the schedule,
+   * not something the learner did.
+   */
+  olderNodes?: { day: Day; entered: number }
 }
 
 export function emptyProgress(): Progress {
@@ -810,9 +823,9 @@ export function examResultCounts(progress: Progress): { mockModules: number; off
  * would lose something. Every field of `Progress` but the voice is a list or
  * a record that starts empty; a new field of another kind needs its own line
  * here. The chosen voice is a setting, not something done, so it does not
- * count.
+ * count, and neither does the count of the older nodes that entered review.
  */
-export function hasProgress({ voice: _voice, ...done }: Progress): boolean {
+export function hasProgress({ voice: _voice, olderNodes: _olderNodes, ...done }: Progress): boolean {
   return Object.values(done).some((field) => Object.keys(field).length > 0)
 }
 
@@ -1375,7 +1388,11 @@ function firstAsking(round: Round, place: number): { first: RoundAnswer; second?
  * right at the second try, is a saved miss, due the next day. Then the node
  * enters review (`enterReview`): `pool` is the pool of the node, and with it
  * every word of a vocabulary node is in review from that day on, also the
- * words the round did not ask. Without `pool` only the misses are saved.
+ * words the round did not ask, and a grammar or phrases node has its node
+ * check. Without `pool` only the misses are saved.
+ *
+ * The round also counts for what review knows of the node (`afterRound`):
+ * its questions count as asked, and the node needs no other look.
  *
  * A round that has not ended changes nothing, and neither does the round of
  * a checkpoint, which is advice, nor practice (of the weak points, or a
@@ -1395,28 +1412,74 @@ export function applyRound(
     (now, item) => applyAnswer(now, nodeId, item.question, item.correct ? 'right' : 'miss', day),
     applyAttempt(progress, nodeId, { passed: true }),
   )
-  return pool ? enterReview(saved, nodeId, pool, day) : saved
+  return afterRound(pool ? enterReview(saved, nodeId, pool, day) : saved, nodeId, round, day, pool)
+}
+
+/**
+ * What the ended round of a node leaves in the review of the node, beside
+ * its misses. The questions it asked count as asked for the node check, so
+ * that a check prefers the others. And the learner has just gone through the
+ * node again, so the mark "needs another look" goes (`needsAnotherLook`):
+ * the count of checks with a miss starts again, and the day of the round is
+ * kept for a node with words, whose earlier misses do not count from then on.
+ */
+function afterRound(
+  progress: Progress,
+  nodeId: string,
+  round: Round,
+  day: Day,
+  pool: readonly Question[] | undefined,
+): Progress {
+  const { check, ...ofNode } = progress.review[nodeId] ?? {}
+  if (!check && !ofNode.words) return progress
+  // A question that the round made for itself is in no pool, and no check can draw it.
+  const written = pool && new Set(pool.map((question) => question.id))
+  const asked = round.questions.map((question) => question.id).filter((id) => written?.has(id) ?? true)
+  const node: NodeReview = {
+    ...ofNode,
+    ...(check ? { check: { ...check, asked: [...new Set([...check.asked, ...asked])], missed: 0 } } : {}),
+    ...(ofNode.words ? { roundOn: day } : {}),
+  }
+  return { ...progress, review: { ...progress.review, [nodeId]: node } }
 }
 
 /**
  * The progress after a done node entered review on `day`: `pool` is the pool
- * of the node. Every word of a vocabulary node that is not in review yet is
- * put in, first due after the gap of a word that was not missed (3 days). A
- * word that is in review already stays where it stands: a word that the
- * round has just missed was saved as a miss (`applyAnswer`), due the next
- * day, and a word from an earlier round keeps its step. So this can be called
- * again for a node whose words are only partly in review.
+ * of the node.
  *
- * A node that is not done, or whose pool asks for no word, is left as it is.
+ * Every word of a vocabulary node that is not in review yet is put in, first
+ * due after the gap of a word that was not missed (3 days). A word that is in
+ * review already stays where it stands: a word that the round has just
+ * missed was saved as a miss (`applyAnswer`), due the next day, and a word
+ * from an earlier round keeps its step. So this can be called again for a
+ * node whose words are only partly in review.
+ *
+ * A grammar or phrases node, whose pool asks for no word, gets its node
+ * check, first due after the same gap. A check that the node has already
+ * stays where it stands.
+ *
+ * A node that is not done, or that has no pool (an exam part), is left as it
+ * is: it is not in review.
  */
 export function enterReview(progress: Progress, nodeId: string, pool: readonly Question[], day: Day): Progress {
-  if (!isDone(progress, nodeId)) return progress
+  return enterReviewAs(progress, nodeId, pool, nodeCheckEnteringReview(day))
+}
+
+/**
+ * `enterReview`, with the `Review` that each thing of the node enters with:
+ * a word that was not missed and a node check enter alike.
+ */
+function enterReviewAs(progress: Progress, nodeId: string, pool: readonly Question[], first: Review): Progress {
+  if (!isDone(progress, nodeId) || pool.length === 0) return progress
   const ofNode = progress.review[nodeId] ?? {}
   const words = [...new Set(pool.flatMap((question) => ('word' in question ? [question.word] : [])))]
-  const entering = wordsEnteringReview(
-    words.filter((word) => ofNode.words?.[word] === undefined),
-    [],
-    day,
+  if (words.length === 0) {
+    if (ofNode.check) return progress
+    const withCheck: NodeReview = { ...ofNode, check: { review: first, asked: [], missed: 0 } }
+    return { ...progress, review: { ...progress.review, [nodeId]: withCheck } }
+  }
+  const entering = Object.fromEntries(
+    words.filter((word) => ofNode.words?.[word] === undefined).map((word) => [word, first]),
   )
   if (Object.keys(entering).length === 0) return progress
   const node: NodeReview = { ...ofNode, words: { ...ofNode.words, ...entering } }
@@ -1534,17 +1597,50 @@ export function roundResult(round: Round): RoundResult {
  * until it stops being a weak point (`isWeakPoint`), and is then removed.
  * Every word of a done vocabulary node is in `words` (`enterReview`), and
  * stays there: a word that was missed is a weak point for a while, and is
- * then still in review, at the step it has reached.
+ * then still in review, at the step it has reached. A done grammar or
+ * phrases node has its `check`.
  */
 export interface NodeReview {
   /** The missed questions of a grammar or phrases node, by question id. Every one of them is a weak point. */
   questions?: Record<string, Review>
   /** The words of a done vocabulary node, all in review, by word (the headword, as a question names it). */
   words?: Record<string, Review>
+  /** The node check of a done grammar or phrases node. */
+  check?: NodeCheck
+  /**
+   * The day the last round of a node with words ended. A word missed on that
+   * day or before it does not count for "needs another look"
+   * (`needsAnotherLook`): the learner has gone through the node since.
+   */
+  roundOn?: Day
 }
 
+/**
+ * The node check of a done grammar or phrases node: three questions of the
+ * node, asked together in today's practice when the check is due. All three
+ * right at the first try moves it one step on; any miss moves it back to the
+ * first step.
+ */
+export interface NodeCheck {
+  review: Review
+  /**
+   * The ids of the questions of the node's pool that the learner has been
+   * asked: by a round of the node, or by a check. A check draws the others
+   * first, so that the whole pool is used over time.
+   */
+  asked: string[]
+  /**
+   * How many checks in a row had a miss, up to the last one. A check with all
+   * three right, and a new round of the node, start the count again.
+   */
+  missed: number
+}
+
+/** The two kinds of thing that a node has many of in review, as `NodeReview` names them. */
+type Slot = 'questions' | 'words'
+
 /** Where a question is kept in the review of its node: a vocabulary question under its word, any other under its id. */
-function reviewedAs(question: Question): { slot: keyof NodeReview; key: string } {
+function reviewedAs(question: Question): { slot: Slot; key: string } {
   return 'word' in question ? { slot: 'words', key: question.word } : { slot: 'questions', key: question.id }
 }
 
@@ -1579,13 +1675,12 @@ export function applyAnswer(
 /**
  * The progress with one thing of a node in review as `review` says, or out
  * of review when there is none. What stays keeps its place, so a list of
- * weak points does not change its order with every answer. A node left with
- * nothing in review has no entry.
+ * weak points does not change its order with every answer.
  */
 function putInReview(
   progress: Progress,
   nodeId: string,
-  slot: keyof NodeReview,
+  slot: Slot,
   key: string,
   review: Review | undefined,
 ): Progress {
@@ -1593,34 +1688,60 @@ function putInReview(
   const { [key]: _before, ...others } = ofNode[slot] ?? {}
   const things = review ? { ...ofNode[slot], [key]: review } : others
   const { [slot]: _slot, ...otherSlots } = ofNode
-  const node: NodeReview = Object.keys(things).length > 0 ? { ...ofNode, [slot]: things } : otherSlots
+  return withReviewOf(progress, nodeId, Object.keys(things).length > 0 ? { ...ofNode, [slot]: things } : otherSlots)
+}
+
+/** The progress with this as what a node has in review. A node left with nothing in review has no entry. */
+function withReviewOf(progress: Progress, nodeId: string, node: NodeReview): Progress {
   const { [nodeId]: _node, ...otherNodes } = progress.review
-  return { ...progress, review: Object.keys(node).length > 0 ? { ...progress.review, [nodeId]: node } : otherNodes }
+  const inReview = node.questions !== undefined || node.words !== undefined || node.check !== undefined
+  return { ...progress, review: inReview ? { ...progress.review, [nodeId]: node } : otherNodes }
 }
 
 /**
  * One thing a learner has in review, with the node it belongs to: a word of
- * a done vocabulary node, or a missed question. It fits the schedule's
- * functions (`dueOn`, `questionsDue`, `drawSession`) as it is.
+ * a done vocabulary node, a missed question, or the node check of a done
+ * grammar or phrases node. It fits the schedule's functions (`dueOn`,
+ * `questionsDue`, `drawSession`) as it is.
  */
 export interface ThingInReview {
   nodeId: string
-  kind: 'missed-question' | 'word'
-  /** What it is: the id of the question, or the word. */
+  kind: ReviewKind
+  /** What it is: the id of the question, or the word. A node check, of which a node has one, is `NODE_CHECK_KEY`. */
   key: string
   review: Review
+  /**
+   * Only a node check has it: what the draw of its questions goes by. The
+   * ids of the node's missed questions, which it asks first, and of the
+   * questions the learner has been asked, which it asks last.
+   */
+  draws?: { missed: string[]; asked: string[] }
 }
+
+/** The key of a node check among the things in review: a node has one check, so it needs no name of its own. */
+export const NODE_CHECK_KEY = 'check'
 
 /**
  * Everything the learner has in review, node by node in the order the nodes
  * got their first thing in review; of a node its missed questions, then its
- * words.
+ * words, then its node check.
  */
 export function thingsInReview(progress: Progress): ThingInReview[] {
-  return Object.entries(progress.review).flatMap(([nodeId, { questions = {}, words = {} }]) => {
+  return Object.entries(progress.review).flatMap(([nodeId, { questions = {}, words = {}, check }]) => {
     const ofKind = (kind: ThingInReview['kind'], reviews: Record<string, Review>): ThingInReview[] =>
       Object.entries(reviews).map(([key, review]) => ({ nodeId, kind, key, review }))
-    return [...ofKind('missed-question', questions), ...ofKind('word', words)]
+    const ofCheck: ThingInReview[] = check
+      ? [
+          {
+            nodeId,
+            kind: 'node-check',
+            key: NODE_CHECK_KEY,
+            review: check.review,
+            draws: { missed: Object.keys(questions), asked: check.asked },
+          },
+        ]
+      : []
+    return [...ofKind('missed-question', questions), ...ofKind('word', words), ...ofCheck]
   })
 }
 
@@ -1636,9 +1757,13 @@ export function rightDaysOf(point: WeakPoint): number {
   return point.review.step
 }
 
-/** Every weak point of the learner, node by node in the order the nodes got their first miss. */
+/**
+ * Every weak point of the learner, node by node in the order the nodes got
+ * their first miss. A node check is never one: what it missed are questions,
+ * and those are.
+ */
 export function weakPoints(progress: Progress): WeakPoint[] {
-  return thingsInReview(progress).filter((thing) => isWeakPoint(thing.review))
+  return thingsInReview(progress).filter((thing) => thing.kind !== 'node-check' && isWeakPoint(thing.review))
 }
 
 /**
@@ -1665,6 +1790,7 @@ export function weakPointsByNode<Node extends CurriculumNode>(
  */
 export function questionsOfWeakPoint(point: WeakPoint, pool: readonly Question[]): Question[] {
   const slot = slotOf(point)
+  if (!slot) return []
   return pool.filter((question) => {
     const kept = reviewedAs(question)
     return kept.slot === slot && kept.key === point.key
@@ -1806,10 +1932,56 @@ function questionInReview(thing: ThingInReview, { pool, recogniseOnly }: Session
 }
 
 /**
+ * The questions that a node check asks now, from the pool of its node: three
+ * of them, or the whole pool when it is smaller. Its missed questions come
+ * first (the ones the node has in review), then the questions the learner
+ * was never asked, then any other; within each of the three the dice decide.
+ * A question that the session asks by itself (`alone`: a missed question
+ * that is due) is taken only when nothing else is left, so a session does
+ * not ask it twice.
+ */
+function questionsOfCheck(
+  check: ThingInReview,
+  pool: readonly Question[],
+  alone: ReadonlySet<string>,
+  random: Random,
+): Question[] {
+  const missed = new Set(check.draws?.missed)
+  const asked = new Set(check.draws?.asked)
+  const turnOf = (question: Question) => {
+    if (alone.has(question.id)) return 3
+    if (missed.has(question.id)) return 0
+    return asked.has(question.id) ? 2 : 1
+  }
+  return [0, 1, 2, 3]
+    .flatMap((turn) =>
+      drawAttempt(
+        pool.filter((question) => turnOf(question) === turn),
+        pool.length,
+        random,
+      ),
+    )
+    .slice(0, REVIEW_SETTINGS.questionsPerCheck)
+}
+
+/** The questions that review asks about a thing now: one, or for a node check its three. None when the node does not have the thing any more. */
+function questionsInReview(
+  thing: ThingInReview,
+  source: SessionSource,
+  things: readonly ThingInReview[],
+  random: Random,
+): Question[] {
+  if (thing.kind !== 'node-check') return [questionInReview(thing, source)].flatMap((question) => question ?? [])
+  const alone = things.filter((other) => other.nodeId === thing.nodeId && other.kind === 'missed-question')
+  return questionsOfCheck(thing, source.pool, new Set(alone.map((other) => other.key)), random)
+}
+
+/**
  * A session of today's practice: one question for each of `things`, in their
- * order. `things` is what `drawSession` gave: what is due, the most overdue
- * first, 30 questions at most. `sources` holds, by node id, what the session
- * needs of each node; a thing whose node is not among them is not asked.
+ * order, and for a node check its three, one after the other. `things` is
+ * what `drawSession` gave: what is due, the most overdue first, 30 questions
+ * at most. `sources` holds, by node id, what the session needs of each node;
+ * a thing whose node is not among them is not asked.
  *
  * Give every answer with `answerRound` on its `round`, and save it at once
  * with `applySessionAnswer`: a session that is left keeps what was answered.
@@ -1826,12 +1998,11 @@ export function startSession(
   for (const thing of things) {
     const source = sources[thing.nodeId]
     if (!source) continue
-    const question = questionInReview(thing, source)
-    if (question) {
+    const ofThing = questionsInReview(thing, source, things, random)
+    if (ofThing.length === 0) gone.push(thing)
+    for (const question of ofThing) {
       asked.push(thing)
       questions.push(asAsked(question, random))
-    } else {
-      gone.push(thing)
     }
   }
   return { asked, round: roundOf('practice', questions), gone }
@@ -1845,7 +2016,8 @@ export function startSession(
  * miss, also a word right only at the second try, is back at the first step
  * and due the next day. A word stays in review at its step. A missed
  * question leaves review when it stops being a weak point: after the right
- * answers of two days.
+ * answers of two days. A node check is reviewed by its three answers
+ * together (`afterCheckAnswer`).
  *
  * Nothing changes while a near miss waits for its second try, and nothing
  * when the session asks a miss once more: the miss was saved when it was
@@ -1858,6 +2030,7 @@ export function applySessionAnswer(progress: Progress, session: Session, day: Da
   const askings = session.round.answered.filter((answer) => answer.place === given.place && !answer.nearMiss)
   if (askings.length > 1) return progress
   const slot = slotOf(thing)
+  if (!slot) return afterCheckAnswer(progress, session, thing, given, day)
   const now = progress.review[thing.nodeId]?.[slot]?.[thing.key]
   // It left review since the session began (its node was un-marked): there is nothing to count the answer for.
   if (!now) return progress
@@ -1871,14 +2044,157 @@ export function applySessionAnswer(progress: Progress, session: Session, day: Da
   )
 }
 
-/** Where a thing in review is kept in the review of its node. */
-function slotOf(thing: ThingInReview): keyof NodeReview {
+/**
+ * The progress after the answer just given to a question of a node check,
+ * the first time the session asks it.
+ *
+ * The question counts as asked, and the answer counts for the question as
+ * an answer of a round does (`applyAnswer`): a miss is saved, so the
+ * question is a weak point, in review by itself and due the next day; a
+ * right answer is one right day for a question that was one.
+ *
+ * The check itself is reviewed once: back to the first step at its first
+ * miss, or one step on when the last of its answers is in and all were
+ * right. Until then it stays due, so a session that is left before then
+ * leaves the check to the next one.
+ */
+function afterCheckAnswer(
+  progress: Progress,
+  session: Session,
+  check: ThingInReview,
+  given: { place: number; result: ReviewResult },
+  day: Day,
+): Progress {
+  const question = session.round.questions[given.place]
+  // It left review since the session began (its node was un-marked): there is nothing to count the answer for.
+  if (!question || !progress.review[check.nodeId]?.check) return progress
+  const saved = applyAnswer(progress, check.nodeId, question, given.result, day)
+  const ofNode = saved.review[check.nodeId] ?? {}
+  const now = ofNode.check
+  if (!now) return saved
+
+  // How the first asking of each question of this check went, as far as they are answered.
+  const results = session.asked.flatMap((asked, place) => {
+    if (asked.nodeId !== check.nodeId || asked.kind !== 'node-check') return []
+    const first = session.round.answered.find((answer) => answer.place === place && !answer.nearMiss)
+    return [first && (first.correct && !first.secondTry ? 'right' : 'miss')]
+  })
+  const firstMiss = given.result === 'miss' && results.filter((result) => result === 'miss').length === 1
+  const passed = results.every((result) => result === 'right')
+  const after: NodeCheck = {
+    review: firstMiss || passed ? reviewed(now.review, passed ? 'right' : 'miss', day) : now.review,
+    asked: now.asked.includes(question.id) ? now.asked : [...now.asked, question.id],
+    missed: firstMiss ? now.missed + 1 : passed ? 0 : now.missed,
+  }
+  return { ...saved, review: { ...saved.review, [check.nodeId]: { ...ofNode, check: after } } }
+}
+
+/** Where a thing in review is kept in the review of its node. A node check, of which a node has one, has no such place. */
+function slotOf(thing: ThingInReview): Slot | undefined {
+  if (thing.kind === 'node-check') return undefined
   return thing.kind === 'word' ? 'words' : 'questions'
 }
 
 /** The progress without these things in review. Everything else stays as it is. */
 export function takeOutOfReview(progress: Progress, things: readonly ThingInReview[]): Progress {
-  return things.reduce((now, thing) => putInReview(now, thing.nodeId, slotOf(thing), thing.key, undefined), progress)
+  return things.reduce((now, thing) => {
+    const slot = slotOf(thing)
+    if (slot) return putInReview(now, thing.nodeId, slot, thing.key, undefined)
+    const { check: _check, ...ofNode } = now.review[thing.nodeId] ?? {}
+    return withReviewOf(now, thing.nodeId, ofNode)
+  }, progress)
+}
+
+/**
+ * Whether a done node "needs another look": the learner keeps missing it in
+ * review, so its page is worth reading again. The node stays done.
+ *
+ * A grammar or phrases node needs it when two node checks in a row had a
+ * miss. Passing its next check takes the mark away, and so does finishing a
+ * new round of the node.
+ *
+ * A vocabulary node needs it when a third or more of its words were missed
+ * at their last review. A round is no review: the words it missed do not
+ * count, and neither does any miss up to the day of the node's last round.
+ * So the mark goes when enough of the words are answered right again, and
+ * when the learner finishes a new round.
+ */
+export function needsAnotherLook(progress: Progress, nodeId: string): boolean {
+  if (!isDone(progress, nodeId)) return false
+  const { check, words = {}, roundOn } = progress.review[nodeId] ?? {}
+  if (check && check.missed >= CHECKS_MISSED_TO_LOOK_AGAIN) return true
+  const all = Object.values(words)
+  const missed = all.filter(
+    (word) => word.last === 'miss' && (roundOn === undefined || word.lastOn === undefined || word.lastOn > roundOn),
+  )
+  return missed.length > 0 && missed.length * LOOK_AGAIN_AT_ONE_WORD_IN >= all.length
+}
+
+// ---------------------------------------------------------------------------
+// Done nodes from before review existed
+// ---------------------------------------------------------------------------
+
+/** What the rules of the older nodes need to know about a node of the curriculum. A node summary of the content index fits. */
+type NodeOfAKind = CurriculumNode & Pick<NodeSummary, 'kind'>
+
+/**
+ * Whether a node waits to enter review: it is done and could be in review,
+ * and has neither words nor a node check there. That is a node done before
+ * review existed, since a round puts its node into review when it ends
+ * (`applyRound`). An exam part is never in review, and a node that is not
+ * published cannot be asked.
+ */
+function waitsForReview(node: NodeOfAKind, progress: Progress): boolean {
+  if (node.status !== 'published' || node.kind === 'exam-part' || !isDone(progress, node.id)) return false
+  const { check, words } = progress.review[node.id] ?? {}
+  return check === undefined && words === undefined
+}
+
+/**
+ * The done nodes from before review existed that may enter review on `day`,
+ * in curriculum order: five a day (`olderNodesPerDay`), less those that
+ * entered on that day already. `nodes` is every node in curriculum order.
+ * So a learner with a long list of done nodes is not buried on the first
+ * day. The days count as the learner comes: a day without the app lets no
+ * node in.
+ */
+export function olderNodesEntering<Node extends NodeOfAKind>(
+  nodes: readonly Node[],
+  progress: Progress,
+  day: Day,
+  settings: ReviewSettings = REVIEW_SETTINGS,
+): Node[] {
+  const { olderNodes } = progress
+  const room = settings.olderNodesPerDay - (olderNodes?.day === day ? olderNodes.entered : 0)
+  return nodes.filter((node) => waitsForReview(node, progress)).slice(0, Math.max(room, 0))
+}
+
+/**
+ * The progress after the older nodes of `day` entered review
+ * (`olderNodesEntering`). `pools` holds the pool of each of them by its id.
+ * A node enters as on the day it is done (`enterReview`), but due at once:
+ * a vocabulary node with every word, a grammar or phrases node with its
+ * node check. What it has in review already, its saved misses, stays.
+ *
+ * A node whose pool is not among `pools` waits, and takes none of the day's
+ * places: it is the first to enter when its pool is at hand. When no node
+ * enters, the given progress comes back as it is.
+ */
+export function enterOlderNodes<Node extends NodeOfAKind>(
+  progress: Progress,
+  nodes: readonly Node[],
+  pools: Readonly<Record<string, readonly Question[]>>,
+  day: Day,
+  settings: ReviewSettings = REVIEW_SETTINGS,
+): Progress {
+  let now = progress
+  let entered = progress.olderNodes?.day === day ? progress.olderNodes.entered : 0
+  for (const node of olderNodesEntering(nodes, progress, day, settings)) {
+    const after = enterReviewAs(now, node.id, pools[node.id] ?? [], olderNodeEnteringReview(day, settings))
+    if (after !== now) entered += 1
+    now = after
+  }
+  return now === progress ? progress : { ...now, olderNodes: { day, entered } }
 }
 
 // ---------------------------------------------------------------------------
