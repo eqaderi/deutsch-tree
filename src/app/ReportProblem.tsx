@@ -17,13 +17,23 @@ export interface ReportedQuestion {
 const NEW_ISSUE = 'https://github.com/eqaderi/deutsch-tree/issues/new'
 
 /**
- * What a made question was made from, as a report names it: a listening
- * question is no question of the node's file, so a maintainer finds it by
- * the example or the word. Undefined for a written question.
+ * What a made question was made from, and what kind of question it is, as a
+ * report names them: a made question is no question of the node's file, so
+ * a maintainer finds it by the example or the word. Undefined for a written
+ * question.
  */
-function madeFrom(question: ReportedQuestion): 'Example' | 'Word' | undefined {
-  if (question.type === 'hear-and-choose') return 'Example'
-  return question.type === 'hear-a-word' ? 'Word' : undefined
+function madeFrom(question: ReportedQuestion): { source: 'Example' | 'Word'; kind: string } | undefined {
+  switch (question.type) {
+    case 'hear-and-choose':
+    case 'hear-and-type':
+      return { source: 'Example', kind: 'listening question' }
+    case 'hear-a-word':
+      return { source: 'Word', kind: 'listening question' }
+    case 'say-it-in-german':
+      return { source: 'Example', kind: '“say it in German” question' }
+    default:
+      return undefined
+  }
 }
 
 /**
@@ -33,13 +43,13 @@ function madeFrom(question: ReportedQuestion): 'Example' | 'Word' | undefined {
  * written for the maintainers, and the learner adds to it in any language.
  */
 export function reportProblemUrl(nodeId: string, question: ReportedQuestion, language: Language): string {
-  const source = madeFrom(question)
+  const made = madeFrom(question)
   const prompt = promptText(question, language)
   const body = [
     `Topic: ${nodeId}`,
     `Question: ${question.id}`,
-    ...(source
-      ? [`Listening question, made from this ${source.toLowerCase()} of the topic`, `${source}: ${prompt}`]
+    ...(made
+      ? [`A ${made.kind}, made from this ${made.source.toLowerCase()} of the topic`, `${made.source}: ${prompt}`]
       : [`Prompt: ${prompt}`]),
     `Language of the page: ${language}`,
     '',
@@ -47,8 +57,8 @@ export function reportProblemUrl(nodeId: string, question: ReportedQuestion, lan
     '',
     '',
   ].join('\n')
-  const title = source
-    ? `Problem with the listening question about “${prompt}” of ${nodeId}`
+  const title = made
+    ? `Problem with the ${made.kind} about “${prompt}” of ${nodeId}`
     : `Problem with question ${question.id} of ${nodeId}`
   const fields = new URLSearchParams({ title, body })
   return `${NEW_ISSUE}?${fields}`

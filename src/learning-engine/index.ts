@@ -8,6 +8,7 @@ import {
   asLearned,
   type Example,
   type HearAndChooseQuestion,
+  type HearAndTypeQuestion,
   type HearAWordQuestion,
   type HeardExample,
   type HeardWord,
@@ -20,6 +21,9 @@ import {
   type NodeSummary,
   type Question,
   type RichText,
+  type SayItInGermanQuestion,
+  SELF_MARKS,
+  type SelfMark,
   type VocabularyWord,
   type WordClass,
   type WordForMeaningQuestion,
@@ -174,7 +178,8 @@ export function passMark(attemptSize: number): number {
  * the word of the chosen meaning for a heard word, the place of the picked
  * word for find the error, the
  * pieces placed so far (in their order) for word ordering, the partner chosen
- * for each item (null where none is chosen yet) for matching. A question type
+ * for each item (null where none is chosen yet) for matching, the learner's
+ * own mark (`SelfMark`) for "say it in German". A question type
  * with another kind of answer adds it here and gets a case in `checkAnswer`,
  * `rightAnswer` and `isAnswered`.
  */
@@ -192,6 +197,20 @@ export interface AnswerCheck {
    * right answer, for a plain miss and for every other question.
    */
   nearMiss?: NearMiss
+  /**
+   * For a wrong answer to a "hear and type" question: the sentence that was
+   * heard, word by word as it is written, each with whether what was typed
+   * differs from it there. Absent for a right answer and for every other
+   * question.
+   */
+  words?: ComparedWord[]
+}
+
+/** One word of a heard sentence, as it is written (with the comma or the mark that stands at it), compared with what was typed. */
+export interface ComparedWord {
+  text: string
+  /** The learner did not type this word here: it is missing, or another word stands in its place. */
+  differs: boolean
 }
 
 const wrong = (): AnswerCheck => ({ correct: false, notes: [] })
@@ -216,6 +235,11 @@ export function checkAnswer(question: Question, answer: Answer | undefined): Ans
       return typeof answer === 'string' ? checkTyped(answer, question.answers) : wrong()
     case 'word-for-meaning':
       return typeof answer === 'string' ? checkWord(question, answer) : wrong()
+    case 'hear-and-type':
+      return typeof answer === 'string' ? checkHeardSentence(answer, question.prompt) : wrong()
+    case 'say-it-in-german':
+      // The learner's own mark is the check: the app reads no German here.
+      return { correct: answer === ('had-it' satisfies SelfMark), notes: [] }
     case 'word-order':
       return { correct: question.answers.some((order) => sameList(order, answer)), notes: [] }
     case 'matching':
@@ -242,6 +266,10 @@ export function rightAnswer(question: Question): Answer {
     case 'hear-and-choose':
     case 'hear-a-word':
       return question.answer
+    case 'hear-and-type':
+    case 'say-it-in-german':
+      // The German sentence itself.
+      return question.prompt
     case 'typed-answer':
     case 'typed-gap-fill':
     case 'word-for-meaning':
@@ -442,9 +470,7 @@ function questionIds(words: readonly VocabularyWord[]): string[] {
  * same examples always give the same questions.
  */
 export function hearAndChooseQuestions(examples: readonly HeardExample[]): HearAndChooseQuestion[] {
-  const sentences = examples.filter(
-    (example, index) => examples.findIndex((other) => sameSentence(other, example)) === index,
-  )
+  const sentences = differentSentences(examples)
   return sentences.flatMap((example): HearAndChooseQuestion[] => {
     const others = offeredBeside(
       example,
@@ -468,15 +494,82 @@ export function hearAndChooseQuestions(examples: readonly HeardExample[]): HearA
           ({ de, en, fa }): Example => ({ de, en, fa }),
         ),
         answer: example.de,
-        explanation: {
-          // The sentence with its meaning, as search shows an example. A result quotes it; the feedback says both already.
-          en: [{ de: example.de }, ` – ${example.en}`],
-          fa: [{ de: example.de }, ` – ${example.fa}`],
-          de: [{ de: example.de }],
-        },
+        // A result quotes it; the feedback says both already.
+        explanation: sentenceWithMeaning(example),
       },
     ]
   })
+}
+
+/** The examples that are different German sentences: a sentence that stands twice among them is one sentence. */
+function differentSentences<E extends Example>(examples: readonly E[]): E[] {
+  return examples.filter((example, index) => examples.findIndex((other) => sameSentence(other, example)) === index)
+}
+
+/** The reason of a question made from an example: the sentence with its meaning, as search shows an example. Simple German has the sentence alone. */
+function sentenceWithMeaning(example: Example): Localised<RichText> {
+  return {
+    en: [{ de: example.de }, ` – ${example.en}`],
+    fa: [{ de: example.de }, ` – ${example.fa}`],
+    de: [{ de: example.de }],
+  }
+}
+
+/** A heard sentence of more words than this is too long to keep in mind and type. */
+const WORDS_TO_HEAR_AND_TYPE = 8
+
+/**
+ * The "hear and type" questions of a node, made from its examples: one for
+ * each example of eight words at most. The learner hears the example and
+ * types it (`checkAnswer` says what counts as the same sentence). A longer
+ * sentence gets none: it is too much to keep in mind while typing. Neither
+ * does a sentence with a number written in digits ("2 Euro", "um 18.30
+ * Uhr"): the number is heard as a word, and nobody can tell how the
+ * sentence writes it. A sentence that stands twice among the examples is
+ * one sentence.
+ *
+ * Nothing is recorded for them: each plays the recording of its example.
+ */
+export function hearAndTypeQuestions(examples: readonly HeardExample[]): HearAndTypeQuestion[] {
+  return differentSentences(examples)
+    .filter((example) => heardWords(example.de).filter((word) => word !== '').length <= WORDS_TO_HEAR_AND_TYPE)
+    .filter((example) => !/\p{N}/u.test(example.de))
+    .map((example): HearAndTypeQuestion => {
+      const sentence = sentenceCode(example.de)
+      return {
+        id: `${sentence}-typed`,
+        type: 'hear-and-type',
+        sentence,
+        prompt: example.de,
+        audio: example.audio,
+        explanation: sentenceWithMeaning(example),
+      }
+    })
+}
+
+/**
+ * The "say it in German" questions of a node, made from its examples: one
+ * for each. The learner reads the translation of the example, says or types
+ * the German, opens the German sentence and marks how close they were. The
+ * translation is there in English and in Persian; simple German has none,
+ * and a learner who reads in German is not asked (`askable`).
+ */
+export function sayItInGermanQuestions(examples: readonly HeardExample[]): SayItInGermanQuestion[] {
+  return differentSentences(examples).map(
+    (example): SayItInGermanQuestion => ({
+      id: `${sentenceCode(example.de)}-said`,
+      type: 'say-it-in-german',
+      prompt: example.de,
+      meaning: { en: example.en, fa: example.fa },
+      audio: example.audio,
+      explanation: sentenceWithMeaning(example),
+    }),
+  )
+}
+
+/** Whether the learner marks the answer to this question themselves, so that there is nothing for the app to check. */
+export function isMarkedByLearner(question: Question): question is SayItInGermanQuestion {
+  return question.type === 'say-it-in-german'
 }
 
 /** Whether two examples are the same German sentence, the case and the spaces aside. */
@@ -518,14 +611,25 @@ export function isMade(question: Question): question is MadeQuestion {
 }
 
 /** The questions that play a recording: with the listening questions switched off, none of them is asked. */
-const HEARD_QUESTION_TYPES: ReadonlyArray<Question['type']> = ['hear-and-choose', 'hear-a-word']
+const HEARD_QUESTION_TYPES: ReadonlyArray<Question['type']> = ['hear-and-choose', 'hear-a-word', 'hear-and-type']
 
 /**
  * The questions that show the translation of a sentence. Simple German has
  * none, so a learner who reads in German is not asked them. (A word is
- * asked: its meaning in German is its definition.)
+ * asked: its meaning in German is its definition. And a sentence can be
+ * heard and typed: that needs no translation.)
  */
-const TRANSLATED_QUESTION_TYPES: ReadonlyArray<Question['type']> = ['hear-and-choose']
+const TRANSLATED_QUESTION_TYPES: ReadonlyArray<Question['type']> = ['hear-and-choose', 'say-it-in-german']
+
+/**
+ * The made questions among `made` that a round of a node asks: a sentence or
+ * a word to hear and choose the meaning of. The others (hear and type, say
+ * it in German) are for the checks of the node. A round with none of these
+ * asks nothing by ear, and has no use for the switch.
+ */
+export function askedInARound(made: readonly MadeQuestion[]): MadeQuestion[] {
+  return made.filter((question) => question.type === 'hear-and-choose' || question.type === 'hear-a-word')
+}
 
 /** How a learner can be asked at the moment. */
 export interface Asking {
@@ -569,7 +673,11 @@ export function isAnswered(question: Question, answer: Answer | undefined): bool
     case 'word-for-meaning':
     case 'hear-and-choose':
     case 'hear-a-word':
+    case 'hear-and-type':
       return answer !== undefined
+    case 'say-it-in-german':
+      // What the learner said or typed is no answer: their mark is.
+      return (SELF_MARKS as readonly unknown[]).includes(answer)
     case 'word-order':
       return Array.isArray(answer) && answer.length === question.pieces.length
     case 'matching':
@@ -672,6 +780,79 @@ function spaced(text: string): string {
     .replace(/[\s.!?]+$/, '')
     .replace(/\s+/g, ' ')
     .trim()
+}
+
+/**
+ * Compares what was typed with the sentence that was heard ("hear and
+ * type"). What counts is the words in their order. Capitals are not
+ * required, and neither are the marks around a word: a comma, the mark that
+ * ends the sentence, quotation marks, a dash that stands alone. A mark
+ * inside a word (an apostrophe, a hyphen) is part of the word. An umlaut or
+ * ß written with its substitute is accepted with the note of every typed
+ * answer. Nothing else is forgiven: a wrong letter is a different word.
+ *
+ * A wrong answer gets `words`: the sentence word by word, each with whether
+ * the learner typed it where it belongs. The words that were typed are laid
+ * along the sentence so that as many as possible fit, so a word left out, or
+ * one too many, does not mark every word after it.
+ */
+function checkHeardSentence(typed: string, sentence: string): AnswerCheck {
+  const written = sentence.normalize('NFC').trim().split(/\s+/)
+  const heard = heardWords(sentence)
+  const given = heardWords(typed).filter((word) => word !== '')
+  if (given.length === 0) return wrong()
+  const said = heard.flatMap((word, place) => (word === '' ? [] : [{ word, place }]))
+  const same = (i: number, j: number) => sameHeardWord(given[j] ?? '', said[i]?.word ?? '')
+
+  // fits[i][j]: how many of the sentence's words from i on are found, in their order, in what was typed from j on.
+  const fits = Array.from({ length: said.length + 1 }, () => new Array<number>(given.length + 1).fill(0))
+  const fitsFrom = (i: number, j: number) => fits[i]?.[j] ?? 0
+  for (let i = said.length - 1; i >= 0; i -= 1) {
+    const row = fits[i] ?? []
+    for (let j = given.length - 1; j >= 0; j -= 1) {
+      row[j] = same(i, j) ? fitsFrom(i + 1, j + 1) + 1 : Math.max(fitsFrom(i + 1, j), fitsFrom(i, j + 1))
+    }
+  }
+  const found = new Set<number>()
+  let substituted = false
+  for (let i = 0, j = 0; i < said.length && j < given.length; ) {
+    if (same(i, j)) {
+      found.add(said[i]?.place ?? -1)
+      substituted ||= given[j] !== said[i]?.word
+      i += 1
+      j += 1
+    } else if (fitsFrom(i + 1, j) >= fitsFrom(i, j + 1)) i += 1
+    else j += 1
+  }
+
+  if (found.size === said.length && given.length === said.length) {
+    return substituted
+      ? { correct: true, notes: ['umlaut-substitute'], accepted: sentence }
+      : { correct: true, notes: [] }
+  }
+  return {
+    correct: false,
+    notes: [],
+    words: written.map((text, place) => ({ text, differs: heard[place] !== '' && !found.has(place) })),
+  }
+}
+
+/**
+ * The words of a sentence as they are heard: each in small letters, without
+ * the marks before and after it. A mark that stands alone is the empty word
+ * `''`, so that the places stay those of the written sentence.
+ */
+function heardWords(sentence: string): string[] {
+  const text = sentence.normalize('NFC').trim()
+  if (text === '') return []
+  return text
+    .split(/\s+/)
+    .map((word) => small(word.replaceAll('’', "'").replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')))
+}
+
+/** Whether a typed word is this word of the sentence, written out or with a substitute for ä, ö, ü or ß. */
+function sameHeardWord(typed: string, heard: string): boolean {
+  return typed === heard || standsFor(typed, heard)
 }
 
 // ---------------------------------------------------------------------------
@@ -1826,13 +2007,16 @@ function afterRound(
 
 /**
  * The progress after a question was answered right at the first try. Where
- * the question had the learner hear a sentence, that sentence is now one of
- * the sentences understood by ear; each sentence counts once, however often
- * and in whatever node it is heard. Any other question changes nothing: a
- * heard word is no sentence.
+ * the question had the learner hear a sentence (and choose its meaning, or
+ * type it), that sentence is now one of the sentences understood by ear;
+ * each sentence counts once, however often, in whatever node and by
+ * whichever of the two questions it is heard. Any other question changes
+ * nothing: a heard word is no sentence, and a sentence said in German was
+ * not heard.
  */
 export function understoodByEar(progress: Progress, question: Question): Progress {
-  if (question.type !== 'hear-and-choose' || progress.heard.includes(question.sentence)) return progress
+  const heard = question.type === 'hear-and-choose' || question.type === 'hear-and-type'
+  if (!heard || progress.heard.includes(question.sentence)) return progress
   return { ...progress, heard: [...progress.heard, question.sentence] }
 }
 
@@ -2042,7 +2226,7 @@ type Slot = 'questions' | 'words'
  * word, read or heard, under its word, and any other question of the pool
  * under its id. A made question about a sentence is kept nowhere: it is in
  * no pool to be asked from again, so a miss of it comes back in its round
- * and is not a missed question of the node.
+ * or its session and is not a missed question of the node.
  */
 function reviewedAs(question: Question): { slot: Slot; key: string } | undefined {
   if ('word' in question) return { slot: 'words', key: question.word }
@@ -2297,8 +2481,9 @@ export interface SessionSource {
   recogniseOnly: boolean
   /**
    * The made questions of the node that can be asked now (`askable`): with
-   * them a word is also asked by ear. Left out, or empty with listening
-   * switched off, the session asks what is written only.
+   * them a word is also asked by ear, and a node check asks one of them
+   * from its second check on. Left out or empty, the session asks what is
+   * written only.
    */
   made?: readonly MadeQuestion[]
 }
@@ -2370,13 +2555,17 @@ function questionInReview(
  * A question that the session asks by itself (`alone`: a missed question
  * that is due) is taken only when nothing else is left, so a session does
  * not ask it twice.
+ *
+ * From the second check of a node on, the last of the three is a made
+ * question of the node (`madeQuestionOfCheck`), where one can be asked.
  */
 function questionsOfCheck(
   check: ThingInReview,
-  pool: readonly Question[],
+  source: SessionSource,
   alone: ReadonlySet<string>,
   random: Random,
 ): Question[] {
+  const { pool } = source
   const missed = new Set(check.draws?.missed)
   const asked = new Set(check.draws?.asked)
   const turnOf = (question: Question) => {
@@ -2384,15 +2573,52 @@ function questionsOfCheck(
     if (missed.has(question.id)) return 0
     return asked.has(question.id) ? 2 : 1
   }
-  return [0, 1, 2, 3]
-    .flatMap((turn) =>
-      drawAttempt(
-        pool.filter((question) => turnOf(question) === turn),
-        pool.length,
-        random,
-      ),
-    )
-    .slice(0, REVIEW_SETTINGS.questionsPerCheck)
+  const written = [0, 1, 2, 3].flatMap((turn) =>
+    drawAttempt(
+      pool.filter((question) => turnOf(question) === turn),
+      pool.length,
+      random,
+    ),
+  )
+  // A node without written questions is not checked, whatever was made of its examples.
+  const made = written.length > 0 ? madeQuestionOfCheck(check, source, random) : undefined
+  const { questionsPerCheck } = REVIEW_SETTINGS
+  return made ? [...written.slice(0, questionsPerCheck - 1), made] : written.slice(0, questionsPerCheck)
+}
+
+/**
+ * The made questions that ask the learner to produce a sentence, in the
+ * order in which they take turns in the checks of a node: type what is
+ * heard, then say what is read in the learner's language.
+ */
+const SENTENCES_TO_PRODUCE = ['hear-and-type', 'say-it-in-german'] as const satisfies ReadonlyArray<
+  MadeQuestion['type']
+>
+
+/**
+ * The made question of a node check, from the made questions of its node
+ * that can be asked now (`SessionSource.made`). The first check of a node
+ * has none: only a check that was decided before (passed or missed) asks
+ * one, as the last of its three questions.
+ *
+ * "Hear and type" and "say it in German" take turns, and the step of the
+ * check says whose turn it is, so nothing more is saved for it: a check
+ * that was just missed hears and types, and each passed check is one step
+ * and one way on. Where only one of the two can be asked (listening is
+ * switched off, or the learner reads in simple German), it has every turn.
+ * The sentence is drawn anew each time.
+ *
+ * A recognise-only node is never asked to produce: its check hears a
+ * sentence and chooses its meaning, where it can. With nothing to ask, the
+ * check asks written questions only.
+ */
+function madeQuestionOfCheck(check: ThingInReview, source: SessionSource, random: Random): Question | undefined {
+  if (check.review.last === undefined) return undefined
+  const made = source.made ?? []
+  const ofType = (type: Question['type']) => made.filter((question) => question.type === type)
+  const ways = source.recogniseOnly ? [] : SENTENCES_TO_PRODUCE.filter((way) => ofType(way).length > 0)
+  const candidates = ofType(ways[check.review.step % ways.length] ?? 'hear-and-choose')
+  return candidates[Math.floor(random() * candidates.length)]
 }
 
 /** The questions that review asks about a thing now: one, or for a node check its three. None when the node does not have the thing any more. */
@@ -2404,7 +2630,7 @@ function questionsInReview(
 ): Question[] {
   if (thing.kind !== 'node-check') return [questionInReview(thing, source)].flatMap((question) => question ?? [])
   const alone = things.filter((other) => other.nodeId === thing.nodeId && other.kind === 'missed-question')
-  return questionsOfCheck(thing, source.pool, new Set(alone.map((other) => other.key)), random)
+  return questionsOfCheck(thing, source, new Set(alone.map((other) => other.key)), random)
 }
 
 /**
@@ -2437,6 +2663,22 @@ export function startSession(
     }
   }
   return { asked, round: roundOf('practice', questions), gone }
+}
+
+/**
+ * Whether a session of these things asks by ear: whether one of its
+ * questions plays a recording. Give it the sources with the made questions
+ * that can be asked while listening is switched on. Only such a session has
+ * a use for the switch: a first node check, a missed question, and a check
+ * whose turn it is to say a sentence in German play nothing.
+ */
+export function sessionAsksByEar(
+  things: readonly ThingInReview[],
+  sources: Readonly<Record<string, SessionSource>>,
+): boolean {
+  // Which question each thing gets does not depend on the dice: they only choose among questions of one kind.
+  const { round } = startSession(things, sources, () => 0)
+  return round.questions.some((question) => HEARD_QUESTION_TYPES.includes(question.type))
 }
 
 /**
@@ -2480,6 +2722,11 @@ export function applySessionAnswer(progress: Progress, session: Session, day: Da
  * question is a weak point, in review by itself and due the next day; a
  * right answer is one right day for a question that was one.
  *
+ * The made question of a check is in no pool: it does not count as asked,
+ * and a miss of it is no missed question of the node. It counts for the
+ * check like the others, and a sentence heard and answered right is one of
+ * the sentences understood by ear (`understoodByEar`).
+ *
  * The check itself is reviewed once: back to the first step at its first
  * miss, or one step on when the last of its answers is in and all were
  * right. Until then it stays due, so a session that is left before then
@@ -2495,7 +2742,8 @@ function afterCheckAnswer(
   const question = session.round.questions[given.place]
   // It left review since the session began (its node was un-marked): there is nothing to count the answer for.
   if (!question || !progress.review[check.nodeId]?.check) return progress
-  const saved = applyAnswer(progress, check.nodeId, question, given.result, day)
+  const answered = applyAnswer(progress, check.nodeId, question, given.result, day)
+  const saved = given.result === 'right' ? understoodByEar(answered, question) : answered
   const ofNode = saved.review[check.nodeId] ?? {}
   const now = ofNode.check
   if (!now) return saved
@@ -2510,7 +2758,8 @@ function afterCheckAnswer(
   const passed = results.every((result) => result === 'right')
   const after: NodeCheck = {
     review: firstMiss || passed ? reviewed(now.review, passed ? 'right' : 'miss', day) : now.review,
-    asked: now.asked.includes(question.id) ? now.asked : [...now.asked, question.id],
+    // "Asked" names questions of the pool, which a later check then draws last. A made question is in no pool.
+    asked: isMade(question) || now.asked.includes(question.id) ? now.asked : [...now.asked, question.id],
     missed: firstMiss ? now.missed + 1 : passed ? 0 : now.missed,
   }
   return { ...saved, review: { ...saved.review, [check.nodeId]: { ...ofNode, check: after } } }

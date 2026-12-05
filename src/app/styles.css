@@ -2123,6 +2123,44 @@ main.wrap {
   background: var(--hairline);
 }
 
+/* "Say it in German": under the field, the button that opens the German sentence; then the sentence and the three marks. */
+.say-it-open,
+.say-it-german {
+  margin-block-start: 16px;
+}
+
+/* The German sentence, opened: its play button, then the sentence, as large as a sentence to read. */
+.say-it-sentence {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: 16px;
+  font-size: 22px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* It gets the focus from the app when it opens, never from the Tab key. */
+.say-it-sentence:focus {
+  outline: none;
+}
+
+/* The three marks stand side by side, and one under the other where the row is too narrow. */
+.say-it-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.say-it-marks .question-instruction {
+  flex-basis: 100%;
+  margin-block-end: 2px;
+}
+
+.say-it-marks .btn {
+  flex: 1 1 auto;
+}
+
 .report {
   display: inline-flex;
   align-items: center;
@@ -2198,6 +2236,16 @@ main.wrap {
 
 .feedback-heard .de {
   font-weight: 500;
+}
+
+/* A word of a heard sentence that the learner typed differently: underlined and heavier, so that the colour only supports the mark. */
+.word-differs {
+  background: none;
+  color: var(--wrong);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 /* The hint for a second try ends the panel: no "report a problem" link follows it, as it does the feedback. */

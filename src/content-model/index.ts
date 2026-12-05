@@ -1953,16 +1953,64 @@ export interface HearAWordQuestion extends QuestionBase {
 }
 
 /**
+ * Listening, a sentence typed ("hear and type"): the learner hears a short
+ * example of the node and types it. A made question, like
+ * `HearAndChooseQuestion`: made from an example of eight words at most, with
+ * the recording the example already has.
+ *
+ * The prompt is the German sentence that is heard, and it is the answer:
+ * the words in their order, whatever their capitals, commas and closing
+ * marks. It is shown only once the answer has been checked.
+ */
+export interface HearAndTypeQuestion extends QuestionBase {
+  type: 'hear-and-type'
+  /** The sentence, as the count of sentences understood by ear names it: the code that `HearAndChooseQuestion` has. */
+  sentence: string
+  /** What the learner hears: the recording of the example. */
+  audio: Spoken
+}
+
+/**
+ * Into German, a sentence ("say it in German"): the learner reads the
+ * translation of an example of the node, says or types the German, then
+ * opens the German sentence and marks how close they were (`SelfMark`). A
+ * made question: made from an example, with its translations and the
+ * recording it already has. The app checks no text: German allows several
+ * right sentences.
+ *
+ * The prompt is the German sentence. It is shown, with its play button, only
+ * when the learner opens it.
+ */
+export interface SayItInGermanQuestion extends QuestionBase {
+  type: 'say-it-in-german'
+  /** What the learner reads: the translation of the example, in each language that has one. Simple German has none. */
+  meaning: { en: string; fa: string }
+  /** What the play button beside the German sentence plays: the recording of the example. */
+  audio: Spoken
+}
+
+/**
+ * How a learner marks their own answer to a "say it in German" question,
+ * once they have seen the German sentence. It is the answer to the question:
+ * "had-it" is right, "almost" and "not-yet" are misses.
+ */
+export const SELF_MARKS = ['had-it', 'almost', 'not-yet'] as const
+export type SelfMark = (typeof SELF_MARKS)[number]
+
+/**
  * A made question: one that the content pipeline makes from an example or a
  * word of a node, with its recording or its translation. It is told apart
  * from a written question by its type (`MADE_QUESTION_TYPES`).
  */
-export type MadeQuestion = HearAndChooseQuestion | HearAWordQuestion
+export type MadeQuestion = HearAndChooseQuestion | HearAWordQuestion | HearAndTypeQuestion | SayItInGermanQuestion
 
 /** The types of the made questions. A question of a pool or of an exam task has none of them. */
-export const MADE_QUESTION_TYPES = ['hear-and-choose', 'hear-a-word'] as const satisfies ReadonlyArray<
-  MadeQuestion['type']
->
+export const MADE_QUESTION_TYPES = [
+  'hear-and-choose',
+  'hear-a-word',
+  'hear-and-type',
+  'say-it-in-german',
+] as const satisfies ReadonlyArray<MadeQuestion['type']>
 
 /**
  * Every question the app can ask, check and show: those of a node's pool,
@@ -1972,6 +2020,8 @@ export const MADE_QUESTION_TYPES = ['hear-and-choose', 'hear-a-word'] as const s
 export type Question =
   | HearAndChooseQuestion
   | HearAWordQuestion
+  | HearAndTypeQuestion
+  | SayItInGermanQuestion
   | MultipleChoiceQuestion
   | GapFillQuestion
   | TrueFalseQuestion

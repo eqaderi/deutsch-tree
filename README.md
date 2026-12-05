@@ -80,7 +80,7 @@ build time, each only on the page that shows it:
 |---|---|---|
 | `content/index.json` | The chapters and every node's summary, both in curriculum order. | Every page. |
 | `content/nodes/<id>.json` | One node's page. | That node's page and its test; the weak-points page and a session of today's practice, for the topics they ask about. |
-| `content/practice/<id>.json` | One node's made questions: its listening questions (`practice-data.ts`). Every published node with a pool has one; a node that is coming soon and an exam part have none. | That node's test, and a session of today's practice that asks about the node. Never its page. |
+| `content/practice/<id>.json` | One node's made questions: its listening questions, and its sentences to say in German (`practice-data.ts`). Every published node with a pool has one; a node that is coming soon and an exam part have none. | That node's test, and a session of today's practice that asks about the node. Never its page. |
 | `content/checkpoints/<level>.json` | The pool of every published topic of the level that has one (`checkpoint-data.ts`). | That level's checkpoint (`#/checkpoint/<level>`). |
 | `content/official-mock-exams.json` | The exams the readiness view links to. | The readiness view (`#/readiness`) and the exam stop that ends the tree's last level. |
 | `content/mock-exams.json` | The original mock exams: title, status and modules of each. | The list of mock exams (`#/mock-exams`) and a module's page. |
@@ -169,7 +169,8 @@ GitHub Pages and from a local folder.
   can be asked now: nothing that plays a recording while the learner has
   switched listening off, and no sentence for its meaning in simple German,
   which has no translation. `startRound(pool, size, random, made)` takes
-  those: it adds two heard sentences to the draw (`LISTENING_IN_A_ROUND`),
+  those (a page gives it `askedInARound(made)`, the two kinds that a round
+  asks): it adds two heard sentences to the draw (`LISTENING_IN_A_ROUND`),
   and in a vocabulary round it asks three of the round's words by ear in
   place of the written question about their meaning, so the round keeps its
   size and asks about a word once. A missed listening question comes back
@@ -190,6 +191,36 @@ GitHub Pages and from a local folder.
   `progress.heard` through `understoodByEar`, and
   `sentencesUnderstoodByEar(progress)` is the count, which the progress
   page shows.
+- **Hear and type, and say it in German** are the two made questions of the
+  node checks (below); a round asks neither. Both are made from the
+  examples of a grammar node and of a phrase, beside "hear and choose".
+  `hearAndTypeQuestions(examples)` makes a `hear-and-type` question of each
+  example of eight words at most that writes no number in digits: the
+  learner hears the sentence and types it. `checkAnswer` compares the words
+  in their order (`checkHeardSentence`): capitals are not required, nor the
+  marks around a word (commas, the closing mark, quotation marks, a dash
+  that stands alone), and an umlaut written with its substitute is accepted
+  with the note of every typed answer. A wrong answer gets
+  `AnswerCheck.words`: the sentence word by word, each with `differs`, laid
+  along what was typed so that a word left out does not mark the words
+  after it; the feedback shows the sentence with those words marked
+  (`ComparedSentence` in `RoundRun.tsx`). A sentence typed right at the
+  first try is a sentence understood by ear: it has the `sentence` code
+  that "hear and choose" has, so a sentence counts once.
+  `sayItInGermanQuestions(examples)` makes a `say-it-in-german` question of
+  every example: the learner reads its translation (`meaning`, in English
+  and Persian), says or types the German, opens the German sentence with
+  its play button, and marks their own answer (`SelfMark`: "had-it",
+  "almost", "not-yet"). The mark is the answer: `checkAnswer` counts
+  "had-it" as right and the other two as misses, and the app reads no text
+  (`isMarkedByLearner`). On the page (`SayItInGerman.tsx`) the three marks
+  are buttons that give the answer at once (`QuestionView`'s `onGive`), so
+  such a question has no "Check" button; the feedback's verdict is the
+  mark. A recognise-only node gets neither question: the pipeline makes
+  none for it, and it is asked by ear and by meaning only. A vocabulary
+  node has no node check, so the examples of its words give none. With
+  listening switched off "hear and type" is not asked, and in simple
+  German "say it in German" is not (`askable`).
 - **Saved misses and the weak points.** When a round ends, `applyRound`
   saves every question that was not right at the first try, also one right
   at the second try: a question of a grammar or phrases node by its id, a
@@ -233,6 +264,24 @@ GitHub Pages and from a local folder.
   and when all three answers are in and right it is one step on. A session
   left before that leaves the check due. `unmarkDone` takes the check out
   with the rest.
+- **The made question of a check.** The first check of a node asks three
+  written questions. From the second check on (a check that was passed or
+  missed before: its `Review` has a `last`), the last of the three is a
+  made question of the node, from `SessionSource.made`, and the other two
+  are drawn as before. "Hear and type" and "say it in German" take turns,
+  and the step of the check says whose turn it is, so nothing is saved for
+  it: a check at an even step (also the first step, where a miss puts it)
+  hears and types, a check at an odd step says it in German, and at the
+  last step, where a check stays, it is always "say it in German". Where
+  only one of the two can be asked, it has every turn; the sentence is
+  drawn anew each time. A recognise-only node is never asked to produce:
+  its check hears a sentence and chooses its meaning (`hear-and-choose`),
+  where the node has such questions. With no made question to ask, a check
+  asks three written ones. A made question is in no pool: it does not
+  count as asked, and a miss of it is not saved as a missed question, so
+  it moves the check back and comes back once in the session, and that is
+  all. `sessionAsksByEar(things, sources)` says whether a session plays a
+  recording at all; only then does the page show the listening switch.
 - **"Needs another look"** (`needsAnotherLook(progress, nodeId)`) marks a
   done node that the learner keeps missing in review; the node stays done.
   A grammar or phrases node has it after two node checks in a row with a
@@ -872,6 +921,12 @@ questions before it is published (`pnpm review:pool`) is another thing.
   them like any question: every round of the vocabulary fixture asks three
   words by ear, and a round of `grammar-103` has twelve questions.
   `tests/browser/listening-questions.spec.ts` holds the journeys about them.
+  It knows the two made questions of a node check as well: `giveAnswer`
+  types the heard sentence, or opens the German sentence and marks "I had
+  it" (wrong: "Not yet"), and since a question that the learner marks has
+  no "Check" button, a helper that waits for a question waits for
+  `waitsForAnswer(page)`. `tests/browser/made-in-checks.spec.ts` holds
+  their journeys.
 - The fixture content has three levels of grammar: A1 with two published
   topics (`grammar-001`, and `grammar-010` with typed questions, whose rule
   and mistake mark terms of the fixture glossary,
@@ -907,7 +962,10 @@ questions before it is published (`pnpm review:pool`) is another thing.
   `progressWithMisses(day, { 'grammar-001': 3 })` builds it with the
   learning engine (each topic done on that day, with its misses and, as a
   round leaves it, its node check), and `startWithProgress(page, progress)`
-  opens the tree on it. `savedBeforeReview(done)` is text as version 4 of
+  opens the tree on it. `progressWithChecks(dueOn, { 'grammar-001': 1 })`
+  is a done topic whose next check is due, with that many checks passed
+  before it: after one a check asks a sentence to hear and type, after two
+  a sentence to say in German. `savedBeforeReview(done)` is text as version 4 of
   the app saved it, for `startWithSaved(page, text)`: done topics that are
   not in review yet. Mind that such topics enter review on the tree, five a
   day, due at once: a journey with done topics and no review sees "Today's
