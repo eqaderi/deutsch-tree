@@ -270,7 +270,13 @@ export const en = {
     'ja-nein': 'Answer yes (Ja) or no (Nein). The text of this person decides.',
     'which-text': 'Which advertisement fits? Choose its letter, or 0 if none fits.',
     'who-says': 'Who says this?',
+    'hear-and-choose': 'Listen. What does the sentence mean?',
+    'hear-a-word': 'Listen. What does the word mean?',
   } satisfies Record<Question['type'], string>,
+  /** The switch above a round or a session that asks by ear. Off, the questions that play a recording are left out. */
+  listeningQuestions: 'Listening questions',
+  /** In the feedback to a listening question: names the German that was played, beside its play button. */
+  youHeard: 'You heard',
   /** Read out in place of an empty gap. */
   gap: 'gap',
   /** Word ordering: names the line on which the sentence is built, and the words it is built from. */

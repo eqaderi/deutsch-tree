@@ -56,7 +56,8 @@ async function finishVocabularyMissing(page: Page, count: number, words: TestWor
     page,
     (place, question) => {
       if (place > count) return 'right'
-      if (question.type !== 'meaning-of-word' && question.type !== 'word-for-meaning') throw new Error('no word asked')
+      // A word is asked in writing or by ear; a miss either way is a miss of the word.
+      if (!('word' in question)) throw new Error('no word asked')
       missed.push(question.word)
       return 'wrong'
     },
@@ -72,7 +73,7 @@ const backToTree = (page: Page) => sessionResult(page).getByRole('link', { name:
 /** The word that the question on screen asks about. */
 async function wordOnScreen(page: Page): Promise<FixtureQuestion & { word: string }> {
   const question = await questionOnScreen(page)
-  if (question.type !== 'meaning-of-word' && question.type !== 'word-for-meaning') throw new Error('no word is asked')
+  if (!('word' in question)) throw new Error('no word is asked')
   return question
 }
 

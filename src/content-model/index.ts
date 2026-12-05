@@ -1889,10 +1889,77 @@ export interface WhoSaysQuestion extends QuestionBase {
 }
 
 /**
- * Every question the app can ask, check and show: those of a node's pool and
- * the items of an exam task.
+ * Listening, a sentence ("hear and choose the meaning"): the learner hears
+ * an example of the node and chooses what it means among the meanings of
+ * four examples. A made question: the content pipeline makes it from an
+ * example, with the recording the example already has. It is never written
+ * in a node file, stands in no pool and is no part of a blind review.
+ *
+ * The prompt is the German sentence that is heard. It is not shown while the
+ * question is answered: only once the answer has been checked.
+ */
+export interface HearAndChooseQuestion extends QuestionBase {
+  type: 'hear-and-choose'
+  /**
+   * The sentence, as the count of sentences understood by ear names it: a
+   * short code made from the German sentence, so the same sentence is the
+   * same code in every node and in every made question about it.
+   */
+  sentence: string
+  /** What the learner hears: the recording of the example. */
+  audio: Spoken
+  /**
+   * What the learner chooses from: four examples of the node, this one among
+   * them, each shown by its meaning in the learner's language. No two of
+   * them read alike in a language. An option is named by its German.
+   */
+  options: Example[]
+  /** The German of the one right option: the prompt. */
+  answer: string
+}
+
+/**
+ * Listening, a word ("hear a word"): the learner hears a word of a
+ * vocabulary node as it is learned, a noun with its article, and chooses its
+ * meaning. A made question, like `HearAndChooseQuestion`: the content
+ * pipeline makes it from the word, with the recording the word already has.
+ *
+ * It is the `meaning-of-word` question of its word, heard and not read: the
+ * same options, the same answer. The prompt is the word as it is said, and
+ * is shown only once the answer has been checked.
+ */
+export interface HearAWordQuestion extends QuestionBase {
+  type: 'hear-a-word'
+  /** The headword the question is about. An answer to it counts for this word, as an answer to a written question does. */
+  word: string
+  /** What the learner hears: the recording of the word. */
+  audio: Spoken
+  /** As in a `meaning-of-word` question: `de` is the German definition, which a learner who reads in German chooses from. */
+  options: Array<{ word: string; meaning: Localised }>
+  /** The `word` of the one right option. */
+  answer: string
+}
+
+/**
+ * A made question: one that the content pipeline makes from an example or a
+ * word of a node, with its recording or its translation. It is told apart
+ * from a written question by its type (`MADE_QUESTION_TYPES`).
+ */
+export type MadeQuestion = HearAndChooseQuestion | HearAWordQuestion
+
+/** The types of the made questions. A question of a pool or of an exam task has none of them. */
+export const MADE_QUESTION_TYPES = ['hear-and-choose', 'hear-a-word'] as const satisfies ReadonlyArray<
+  MadeQuestion['type']
+>
+
+/**
+ * Every question the app can ask, check and show: those of a node's pool,
+ * the items of an exam task, and the made questions of a node's practice
+ * file.
  */
 export type Question =
+  | HearAndChooseQuestion
+  | HearAWordQuestion
   | MultipleChoiceQuestion
   | GapFillQuestion
   | TrueFalseQuestion
@@ -2211,6 +2278,20 @@ export interface CheckpointPool {
   questions: Question[]
 }
 
+/**
+ * `practice/<id>.json`: the made questions of one published node with a
+ * pool. Only a round, a node check or a session of today's practice fetches
+ * it; the node's page does not, and neither the index nor the search data
+ * knows of it. A node whose examples are too few to make a question has a
+ * file with none.
+ */
+export interface NodePractice {
+  /** Id of the node. */
+  node: string
+  /** In the order of the node's examples or words. */
+  questions: MadeQuestion[]
+}
+
 /** An original mock exam as the list of mock exams shows it (`mock-exams.json`). */
 export interface MockExamSummary {
   id: string
@@ -2290,6 +2371,8 @@ export interface ContentBundle {
   overview: GrammarOverview
   /** Each level's checkpoint data, by level. */
   checkpoints: Record<string, CheckpointPool[]>
+  /** The made questions of each published node with a pool, in curriculum order. */
+  practice: NodePractice[]
   /** The glossary terms that published nodes mark, in each language. */
   glossary: Localised<Glossary>
 }

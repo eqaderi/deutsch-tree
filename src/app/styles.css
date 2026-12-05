@@ -1839,6 +1839,24 @@ main.wrap {
   color: var(--text-secondary);
 }
 
+/* The switch for the listening questions: one quiet line above a round or a session. */
+.listening-switch {
+  inline-size: fit-content;
+  margin-block-end: var(--gap);
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+/* A listening question: the button that plays the German stands where a sentence to read would. */
+.question-heard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: 16px;
+}
+
 /* These headings get the focus from the app when the screen changes, never from the Tab key. */
 .test-progress h2:focus,
 .result h2:focus {
@@ -2167,6 +2185,19 @@ main.wrap {
 .feedback-note {
   font-size: 14px;
   color: var(--text-secondary);
+}
+
+/* What was heard, in the feedback to a listening question: its play button, then the German. */
+.feedback-heard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.feedback-heard .de {
+  font-weight: 500;
 }
 
 /* The hint for a second try ends the panel: no "report a problem" link follows it, as it does the feedback. */

@@ -193,7 +193,8 @@ test('a missed word of a vocabulary topic is listed with its meaning, and practi
     },
     { node: VOCABULARY_NODE },
   )
-  if (missed?.type !== 'meaning-of-word' && missed?.type !== 'word-for-meaning') throw new Error('no word was asked')
+  // The word was read or heard: a miss either way is a miss of the word.
+  if (!missed || !('word' in missed)) throw new Error('no word was asked')
   const word = missed.word
 
   await openWeakPoints(page)

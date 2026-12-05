@@ -11,7 +11,8 @@ import {
   roundEnded,
   roundQuestion,
 } from '../learning-engine/index.ts'
-import { RichText } from './German.tsx'
+import { German, RichText } from './German.tsx'
+import { PlayButton } from './PlayButton.tsx'
 import { AnswerText, QuestionView } from './QuestionView.tsx'
 import { ReportProblem } from './ReportProblem.tsx'
 
@@ -191,7 +192,9 @@ export function RoundRun({ nodeId, round, focusOnStart = false, onAnswer, onFini
  * What the learner reads right after an answer: whether it was right, the
  * right answer, and the reason. A wrong answer is quoted beside the right
  * one; a typed answer accepted with a note is shown with its exact spelling
- * and the note, as a result shows it.
+ * and the note, as a result shows it. After a listening question it shows
+ * what was heard, with its play button: the learner reads the German for the
+ * first time here, and can hear it again.
  */
 function Feedback({ question, given }: { question: Question; given: RoundAnswer }) {
   const { language, strings } = useLanguage()
@@ -203,6 +206,13 @@ function Feedback({ question, given }: { question: Question; given: RoundAnswer 
           {!given.correct ? strings.answerIsWrong : given.secondTry ? strings.rightAtSecondTry : strings.answerIsRight}
         </span>
       </p>
+      {'audio' in question && (
+        <p className="feedback-heard">
+          <PlayButton audio={question.audio} />
+          <span className="visually-hidden">{strings.youHeard}</span>
+          <German>{question.prompt}</German>
+        </p>
+      )}
       <dl>
         {(noted || !given.correct) && (
           <div className={noted ? 'answer-noted' : 'answer-given'}>
@@ -225,9 +235,12 @@ function Feedback({ question, given }: { question: Question; given: RoundAnswer 
           {strings.answerNotes[note]}
         </p>
       ))}
-      <p className="feedback-reason">
-        <RichText parts={question.explanation[language]} prose />
-      </p>
+      {/* The reason of a heard sentence is the sentence and its meaning, and both stand above already. */}
+      {question.type !== 'hear-and-choose' && (
+        <p className="feedback-reason">
+          <RichText parts={question.explanation[language]} prose />
+        </p>
+      )}
     </>
   )
 }

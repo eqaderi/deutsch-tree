@@ -32,9 +32,14 @@ test('the saved shape has a version, and a new field of progress means a new ver
   // this file for text saved by the version before. An app that does not
   // know the field must refuse the data instead of dropping the field, and
   // the version number is what tells it. See src/progress-store/index.ts.
+  //
+  // `heard` (ticket #241) joined version 5 without a new version: version 5
+  // is the version of spec #233 and had not reached learners. Text that
+  // version 5 saved before it reads as no sentence heard
+  // (understood-by-ear.test.ts).
   expect({ version: SAVED_VERSION, fields: Object.keys(emptyProgress()).sort() }).toEqual({
     version: 5,
-    fields: ['mockExams', 'nodes', 'officialExams', 'review', 'voice'],
+    fields: ['heard', 'mockExams', 'nodes', 'officialExams', 'review', 'voice'],
   })
 })
 

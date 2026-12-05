@@ -14,7 +14,7 @@
  * ## The saved shape and its version
  *
  * What is saved is the `Progress` object of the learning engine plus a
- * `version` number: `{ "version": 5, "nodes": { … }, "officialExams": { … }, "mockExams": [ … ], "voice": "thorsten", "review": { … }, "olderNodes": { … } }`.
+ * `version` number: `{ "version": 5, "nodes": { … }, "officialExams": { … }, "mockExams": [ … ], "voice": "thorsten", "review": { … }, "heard": [ … ], "olderNodes": { … } }`.
  * The file a learner exports is the same object with three more lines that
  * say what it is.
  *
@@ -68,6 +68,11 @@
  *     a new key beside `questions` and `words`, a new place in a saved
  *     review, a new field of `Progress`. The reader keeps only what it knows,
  *     and the next save would lose the rest.
+ *
+ * Version 5 has not reached learners yet: it is the version of spec #233 as
+ * a whole. So ticket #241 added `heard` (the sentences understood by ear) to
+ * it without a new version. Text that version 5 saved before has no `heard`
+ * and reads as none, like text of every earlier version.
  */
 import { CHOOSABLE_VOICES, type ChoosableVoice, STARTING_VOICE } from '../content-model/audio.ts'
 import {
@@ -130,7 +135,8 @@ const UNREADABLE_KEY = 'deutsch-tree:progress:unreadable'
  *   2  officialExams: the module scores recorded for official mock exams, by exam identifier
  *   3  mockExams: every finished module of an original mock exam, oldest first (the history)
  *   4  voice: the voice the learner chose for everything one person says (earlier versions read as the starting voice)
- *   5  review: what the learner has in review, by node identifier: the missed questions and the words of the done vocabulary nodes, each with its step, its due day and its last answer; the node check of a done grammar or phrases node, with the questions asked and the checks missed in a row; the day of the last round of a vocabulary node. olderNodes: how many nodes done before review existed entered review, on the last day any did
+ *   5  review: what the learner has in review, by node identifier: the missed questions and the words of the done vocabulary nodes, each with its step, its due day and its last answer; the node check of a done grammar or phrases node, with the questions asked and the checks missed in a row; the day of the last round of a vocabulary node. olderNodes: how many nodes done before review existed entered review, on the last day any did.
+ *      heard: the sentences the learner understood by ear, each by its short code, once
  */
 export const SAVED_VERSION = 5
 
@@ -157,6 +163,7 @@ const READERS: { [Field in keyof Progress]-?: (saved: unknown) => Progress[Field
   mockExams: readMockExams,
   voice: readVoice,
   review: readReview,
+  heard: readHeard,
   olderNodes: readOlderNodes,
 }
 
@@ -294,6 +301,16 @@ function readOneReview(saved: unknown): Review[] {
   const last = isCount(savedLast) ? SAVED_RESULTS[savedLast] : undefined
   if (last === undefined) return [{ step, due }]
   return [{ step, due, last, ...(isCount(lastOn) ? { lastOn } : {}) }]
+}
+
+/**
+ * The sentences understood by ear: a list of their codes, saved as it is.
+ * Anything that is no code is skipped, and a code that stands twice is read
+ * once, so that the number of sentences stays a number of different ones.
+ */
+function readHeard(saved: unknown): string[] {
+  if (!Array.isArray(saved)) return []
+  return [...new Set(saved.filter((code): code is string => typeof code === 'string' && code !== ''))]
 }
 
 /** A whole number from 0 up: a step, or a day. */

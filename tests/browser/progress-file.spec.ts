@@ -149,8 +149,12 @@ test('a file from a newer version, or one that is no progress file, is refused w
   page,
 }, testInfo) => {
   const here = '{"version":1,"nodes":{"grammar-001":{"done":true,"attempts":1}}}'
-  await startWithSaved(page, here)
-  await backupLink(page).click()
+  // The visit begins on the backup page. On the tree, a topic done before review existed enters review
+  // (ticket #240), which saves the progress anew: that is a change, but not one a refused file made.
+  await page.goto('./#/backup')
+  await page.evaluate(([key, value]) => localStorage.setItem(key, value), [STORAGE_KEY, here] as const)
+  await page.reload()
+  await expect(page.getByRole('main')).toContainText('1 topic done')
 
   const newer = await fileOnDevice(testInfo, 'newer.json', progressFile(['grammar-002'], { version: 99 }))
   await chooseFile(page, newer)
