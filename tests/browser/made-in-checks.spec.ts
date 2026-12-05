@@ -130,6 +130,33 @@ test('in a node check a learner hears a sentence and types it with one wrong wor
   await expect(main(page)).toContainText(`${questionsPerCheck - 1} of ${questionsPerCheck} right at the first try`)
 })
 
+test('with the listening questions switched off, the check asks for a sentence in German in place of the one to hear', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(morningOf(0))
+  await startWithProgress(page, await progressWithChecks(morningOf(0), { [NODE]: 1 }))
+  await openPracticeOn(page, 0)
+  await expect(page.getByText(ENGLISH.questionOf(1, questionsPerCheck))).toBeVisible()
+
+  // This check has a sentence to hear, so the switch is there. Switched off, the session is drawn again.
+  const listening = page.getByRole('switch', { name: 'Listening questions' })
+  await expect(listening).toBeChecked()
+  await listening.click()
+  await expect(listening).not.toBeChecked()
+  await expect(page.getByText(ENGLISH.questionOf(1, questionsPerCheck))).toBeVisible()
+
+  // The learner reads the sentence in English and says it. "I had it" is right: three of three.
+  const question = await upTo(page, 'say-it-in-german')
+  await expect(asked(page)).toContainText(question.meaning.en)
+  await expect(asked(page).getByRole('button', { name: 'Listen' })).toHaveCount(0)
+  await showTheGerman(page).click()
+  await expect(asked(page).getByText(question.prompt, { exact: true })).toBeVisible()
+  await selfMark(page, ENGLISH.hadIt).click()
+  await expect(feedback(page)).toContainText(ENGLISH.hadIt)
+  expect(await goOn(page)).toBe('result')
+  await expect(main(page)).toContainText(`${questionsPerCheck} of ${questionsPerCheck} right at the first try`)
+})
+
 test.describe('in Persian', () => {
   test.use({ firstLanguage: 'fa' })
 

@@ -522,14 +522,18 @@ const WORDS_TO_HEAR_AND_TYPE = 8
  * The "hear and type" questions of a node, made from its examples: one for
  * each example of eight words at most. The learner hears the example and
  * types it (`checkAnswer` says what counts as the same sentence). A longer
- * sentence gets none: it is too much to keep in mind while typing. A
- * sentence that stands twice among the examples is one sentence.
+ * sentence gets none: it is too much to keep in mind while typing. Neither
+ * does a sentence with a number written in digits ("2 Euro", "um 18.30
+ * Uhr"): the number is heard as a word, and nobody can tell how the
+ * sentence writes it. A sentence that stands twice among the examples is
+ * one sentence.
  *
  * Nothing is recorded for them: each plays the recording of its example.
  */
 export function hearAndTypeQuestions(examples: readonly HeardExample[]): HearAndTypeQuestion[] {
   return differentSentences(examples)
     .filter((example) => heardWords(example.de).filter((word) => word !== '').length <= WORDS_TO_HEAR_AND_TYPE)
+    .filter((example) => !/\p{N}/u.test(example.de))
     .map((example): HearAndTypeQuestion => {
       const sentence = sentenceCode(example.de)
       return {

@@ -73,6 +73,9 @@ test('"hear and type" is made of each example of eight words at most, with the r
   expect(hearAndTypeQuestions([example('Eins zwei drei vier fünf sechs sieben acht neun.', 'x', 'x')])).toEqual([])
   // A sentence that stands twice among the examples is one sentence.
   expect(hearAndTypeQuestions([...EXAMPLES, ...EXAMPLES])).toHaveLength(4)
+  // A number written in digits is heard as a word: nobody can tell how the sentence writes it.
+  expect(hearAndTypeQuestions([example('Ein Kaffee kostet 2 Euro.', 'x', 'x')])).toEqual([])
+  expect(hearAndTypeQuestions([example('Ein Kaffee kostet zwei Euro.', 'x', 'x')])).toHaveLength(1)
 })
 
 test('a heard sentence is the same sentence whichever question asks it', () => {
