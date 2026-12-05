@@ -11,8 +11,11 @@ import {
   emptyProgress,
   isDone,
   mockExamHistory,
+  needsAnotherLook,
   nodeProgress,
   officialExamScores,
+  olderNodesEntering,
+  thingsInReview,
   weakPoints,
 } from '../../src/learning-engine/index.ts'
 import { parseProgress, SAVED_VERSION, type SavedFormat } from '../../src/progress-store/index.ts'
@@ -187,6 +190,91 @@ test('what cannot be understood in the saved review is left out, the rest stays'
       },
     },
   })
+})
+
+test('progress saved by version 5 before it held node checks loads: its done topics are done, and wait to enter review', () => {
+  const progress = read(SAVED_BY_VERSION_5)
+  const nodes = ['grammar-001', 'grammar-002'].map((id) => ({
+    id,
+    kind: 'grammar' as const,
+    status: 'published' as const,
+  }))
+
+  expect(isDone(progress, 'grammar-001')).toBe(true)
+  expect(thingsInReview(progress).filter((thing) => thing.kind === 'node-check')).toEqual([])
+  expect(needsAnotherLook(progress, 'grammar-001')).toBe(false)
+  expect(progress.olderNodes).toBeUndefined()
+  expect(olderNodesEntering(nodes, progress, 20800).map((node) => node.id)).toEqual(['grammar-001'])
+})
+
+test('progress saved by every version before review has its done topics waiting to enter review, five a day', () => {
+  const done = Array.from({ length: 7 }, (_, index) => `grammar-00${index + 1}`)
+  const nodes = done.map((id) => ({ id, kind: 'grammar' as const, status: 'published' as const }))
+  const saved = JSON.stringify(Object.fromEntries(done.map((id) => [id, { done: true, attempts: 1 }])))
+
+  for (const text of [
+    `{"version":1,"nodes":${saved}}`,
+    `{"version":2,"nodes":${saved},"officialExams":{}}`,
+    `{"version":3,"nodes":${saved},"officialExams":{},"mockExams":[]}`,
+    `{"version":4,"nodes":${saved},"officialExams":{},"mockExams":[],"voice":"thorsten"}`,
+  ]) {
+    const progress = read(text)
+
+    expect(done.every((id) => isDone(progress, id))).toBe(true)
+    expect(thingsInReview(progress)).toEqual([])
+    expect(olderNodesEntering(nodes, progress, 20800).map((node) => node.id)).toEqual(done.slice(0, 5))
+  }
+})
+
+/**
+ * Text as version 5 writes it with node checks: a grammar topic whose check
+ * was missed twice in a row, with the questions asked so far; a vocabulary
+ * topic with the day of its last round; and the count of the older topics
+ * that entered review on day 20800.
+ */
+const SAVED_BY_VERSION_5_WITH_CHECKS =
+  '{"version":5,"nodes":{"grammar-001":{"done":true,"attempts":1},"grammar-002":{"done":true,"attempts":1},"vocabulary-home":{"done":true,"attempts":2}},"officialExams":{},"mockExams":[],"voice":"kerstin","review":{"grammar-001":{"questions":{"q4":[0,20797,0,20796]},"check":{"at":[0,20797,0,20796],"missed":2,"asked":"q1 q2 q3 q4"}},"grammar-002":{"check":{"at":[1,20803]}},"vocabulary-home":{"words":{"Tisch":[0,20797,0,20796],"Lampe":[2,20802,1,20795]},"round":20792}},"olderNodes":{"day":20800,"entered":5}}'
+
+test('progress saved by version 5 with node checks loads: each check where it stands, with what was asked and missed', () => {
+  const progress = read(SAVED_BY_VERSION_5_WITH_CHECKS)
+
+  expect(thingsInReview(progress).filter((thing) => thing.kind === 'node-check')).toEqual([
+    {
+      nodeId: 'grammar-001',
+      kind: 'node-check',
+      key: 'check',
+      review: { step: 0, due: 20797, last: 'miss', lastOn: 20796 },
+      draws: { missed: ['q4'], asked: ['q1', 'q2', 'q3', 'q4'] },
+    },
+    // A check that entered review and was not asked yet: nothing asked, nothing missed.
+    {
+      nodeId: 'grammar-002',
+      kind: 'node-check',
+      key: 'check',
+      review: { step: 1, due: 20803 },
+      draws: { missed: [], asked: [] },
+    },
+  ])
+  expect(needsAnotherLook(progress, 'grammar-001')).toBe(true)
+  expect(needsAnotherLook(progress, 'grammar-002')).toBe(false)
+  // One of the two words was missed after the round of day 20792: half of them, so the topic needs another look.
+  expect(needsAnotherLook(progress, 'vocabulary-home')).toBe(true)
+  expect(progress.olderNodes).toEqual({ day: 20800, entered: 5 })
+})
+
+test('what cannot be understood in a saved check, or in the count of older topics, is left out, the rest stays', () => {
+  const progress = read(
+    '{"version":5,"nodes":{},"review":{"grammar-001":{"check":{"at":[1,20803],"missed":"twice","asked":["q1"]}},"grammar-002":{"check":{"at":"soon","missed":2,"asked":"q1 q2"}},"grammar-003":{"check":[1,20803]},"grammar-004":{"questions":{"q1":[0,20793]},"check":{"missed":1}},"vocabulary-home":{"words":{"Tisch":[1,20795]},"round":"yesterday"}},"olderNodes":{"day":20800.5,"entered":5}}',
+  )
+
+  expect(progress.review).toEqual({
+    // A check that says where it stands is kept; what else it says and cannot be read counts as nothing.
+    'grammar-001': { check: { review: { step: 1, due: 20803 }, asked: [], missed: 0 } },
+    // A check that does not say where it stands is no check: the topic is left with what else it has.
+    'grammar-004': { questions: { q1: { step: 0, due: 20793 } } },
+    'vocabulary-home': { words: { Tisch: { step: 1, due: 20795 } } },
+  })
+  expect(progress.olderNodes).toBeUndefined()
 })
 
 test('a saved voice the app does not offer reads as the starting voice', () => {
