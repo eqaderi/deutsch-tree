@@ -2153,6 +2153,11 @@ main.wrap {
   color: var(--text-secondary);
 }
 
+/* The hint for a second try ends the panel: no "report a problem" link follows it, as it does the feedback. */
+.feedback-second-try {
+  padding-block-end: var(--pad);
+}
+
 /* The hint for a second try: body text, with the word that was typed as German. */
 .feedback-hint {
   font-size: 17px;

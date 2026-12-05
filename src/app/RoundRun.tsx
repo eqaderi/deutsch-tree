@@ -161,7 +161,10 @@ export function RoundRun({ nodeId, round, focusOnStart = false, onAnswer, onFini
           {!checked && <ReportProblem nodeId={nodeOfQuestion} question={question} />}
         </section>
 
-        <div ref={feedback} className={checked || hint ? 'panel feedback' : undefined}>
+        <div
+          ref={feedback}
+          className={checked ? 'panel feedback' : hint ? 'panel feedback feedback-second-try' : undefined}
+        >
           {/* Always on the page, so that a screen reader announces the feedback, or the hint, when it arrives. */}
           <div role="status">
             {checked ? (
