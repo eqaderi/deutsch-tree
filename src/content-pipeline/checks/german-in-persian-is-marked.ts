@@ -1,4 +1,4 @@
-import { persianTextsOf, persianTextsOfGlossary, unmarkedGerman } from '../persian-texts.ts'
+import { persianTextsOf, persianTextsOfChapters, persianTextsOfGlossary, unmarkedGerman } from '../persian-texts.ts'
 import { CHAPTERS_FILE, type ContentCheck, type ContentProblem, GLOSSARY_FILE, problemIn } from './check.ts'
 
 /**
@@ -43,12 +43,10 @@ export const germanInPersianIsMarked: ContentCheck = ({ nodes, chapters, glossar
     })
   }
 
-  ;(chapters ?? []).forEach((chapter, index) => {
-    for (const field of ['title', 'youCanNow'] as const) {
-      const message = unmarkedGerman(chapter[field].fa)
-      if (message) problems.push({ file: CHAPTERS_FILE, where: `[${index}].${field}.fa`, message })
-    }
-  })
+  for (const { where, text } of persianTextsOfChapters(chapters ?? [])) {
+    const message = unmarkedGerman(text)
+    if (message) problems.push({ file: CHAPTERS_FILE, where, message })
+  }
 
   for (const { where, text } of persianTextsOfGlossary(glossary ?? [])) {
     const message = unmarkedGerman(text)

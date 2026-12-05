@@ -96,6 +96,7 @@ import {
   type NodeProgress,
   type NodeReview,
   type Progress,
+  REVIEW_SLOTS,
   type Review,
 } from '../learning-engine/index.ts'
 
@@ -188,9 +189,6 @@ const WRITERS: { [Field in keyof Progress]?: (value: Progress[Field]) => unknown
   review: writeReview,
   days: writeDays,
 }
-
-/** The two kinds of thing a node can have many of in review, as `NodeReview` and the saved form both name them. */
-const REVIEW_SLOTS = ['questions', 'words'] as const satisfies ReadonlyArray<keyof NodeReview>
 
 /** How the last answer is saved in a review: one digit. */
 const SAVED_RESULTS = ['miss', 'right'] as const

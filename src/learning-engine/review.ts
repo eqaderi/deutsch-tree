@@ -7,7 +7,7 @@
  * check of a done grammar or phrases node, and a missed question. Each has a
  * step and a due day (`Review`).
  */
-import type { Random } from './index.ts'
+import { inDrawnOrder, type Random } from './draw.ts'
 
 /** What the schedule can be tuned with. */
 export interface ReviewSettings {
@@ -191,25 +191,11 @@ function entering(step: number, day: Day, settings: ReviewSettings): Review {
 }
 
 /**
- * The words of a vocabulary node as they enter review on the day the node is
- * done, by word, in the order given. `words` is every word of the node, also
- * those the round did not ask; `missed` names the ones the round missed or
- * got right only at the second try. A missed word is due the next day, every
- * other word in 3 days.
+ * The node check of a grammar or phrases node as it enters review on the day
+ * the node is done: first due in 3 days. A word of a vocabulary node that
+ * its round did not miss, or did not ask, enters the same way. (What a round
+ * missed enters with its miss: `answeredOutOfTurn`.)
  */
-export function wordsEnteringReview(
-  words: readonly string[],
-  missed: Iterable<string>,
-  day: Day,
-  settings: ReviewSettings = REVIEW_SETTINGS,
-): Record<string, Review> {
-  const missedWords = new Set(missed)
-  return Object.fromEntries(
-    words.map((word) => [word, entering(missedWords.has(word) ? 0 : settings.firstStepWhenNotMissed, day, settings)]),
-  )
-}
-
-/** The node check of a grammar or phrases node as it enters review on the day the node is done: first due in 3 days. */
 export function nodeCheckEnteringReview(day: Day, settings: ReviewSettings = REVIEW_SETTINGS): Review {
   return entering(settings.firstStepWhenNotMissed, day, settings)
 }
@@ -222,11 +208,6 @@ export function nodeCheckEnteringReview(day: Day, settings: ReviewSettings = REV
  */
 export function olderNodeEnteringReview(day: Day, settings: ReviewSettings = REVIEW_SETTINGS): Review {
   return { step: settings.firstStepWhenNotMissed, due: day }
-}
-
-/** A question as it enters review on the day it was missed: due the next day. */
-export function missedQuestionEnteringReview(day: Day, settings: ReviewSettings = REVIEW_SETTINGS): Review {
-  return entering(0, day, settings)
 }
 
 /** The three kinds of thing that can be in review. */
@@ -278,7 +259,7 @@ export function drawSession<Item extends InReview>(
 ): Item[] {
   const session: Item[] = []
   let room = settings.sessionSize
-  for (const item of dueOn(shuffled(dueOn(items, day), random), day)) {
+  for (const item of dueOn(inDrawnOrder(dueOn(items, day), random), day)) {
     const questions = questionsOf(item, settings)
     if (questions > room) continue
     session.push(item)
@@ -286,16 +267,4 @@ export function drawSession<Item extends InReview>(
     if (room === 0) break
   }
   return session
-}
-
-/** The items in random order. */
-function shuffled<Item>(items: readonly Item[], random: Random): Item[] {
-  const result = [...items]
-  for (let last = result.length - 1; last > 0; last -= 1) {
-    const other = Math.floor(random() * (last + 1))
-    const moved = result[last] as Item
-    result[last] = result[other] as Item
-    result[other] = moved
-  }
-  return result
 }

@@ -32,9 +32,7 @@ import {
   type WordQuestion,
 } from '../content-model/index.ts'
 
-/** A source of randomness with the contract of Math.random: a number from 0 up to, not including, 1. */
-export type Random = () => number
-
+import { drawAttempt, inDrawnOrder, type Random } from './draw.ts'
 // The review schedule (when a learned thing is asked again) is a file of its own.
 import {
   answeredOutOfTurn,
@@ -52,22 +50,8 @@ import {
   reviewed,
 } from './review.ts'
 
+export * from './draw.ts'
 export * from './review.ts'
-
-/**
- * One draw: `size` different items of the pool, in random order. A pool
- * smaller than `size` gives the whole pool. Works for any pool, so a
- * checkpoint can draw across the pools of many nodes.
- */
-export function drawAttempt<T>(pool: readonly T[], size: number, random: Random): T[] {
-  const remaining = [...pool]
-  const drawn: T[] = []
-  while (drawn.length < size && remaining.length > 0) {
-    const index = Math.floor(random() * remaining.length)
-    drawn.push(...remaining.splice(index, 1))
-  }
-  return drawn
-}
 
 /**
  * The questions of one round of a test, drawn from a node's pool.
@@ -152,11 +136,6 @@ export function asAsked<Q extends Question>(question: Q, random: Random): Q {
 /** A task as one attempt asks it: its texts and its items as written, each item as `asAsked` asks it. */
 export function taskAsAsked(task: ItemTask, random: Random): ItemTask {
   return { ...task, items: task.items.map((item) => asAsked(item, random)) }
-}
-
-/** All of `items`, in an order drawn by `random`. */
-function inDrawnOrder<T>(items: readonly T[], random: Random): T[] {
-  return drawAttempt(items, items.length, random)
 }
 
 /**
@@ -1789,14 +1768,14 @@ export function startRound(
   made: readonly MadeQuestion[] = [],
 ): Round {
   const drawn = drawQuestions(pool, size, random)
-  const { heardWords, heardSentences } = listeningFor(
+  const { wordsByEar, sentences } = listeningFor(
     drawn,
     drawn.map((_, place) => place),
     made,
     random,
   )
-  const questions = drawn.map((question, place) => heardWords.get(place) ?? question)
-  for (const sentence of heardSentences) questions.splice(Math.floor(random() * (questions.length + 1)), 0, sentence)
+  const questions = drawn.map((question, place) => wordsByEar.get(place) ?? question)
+  for (const sentence of sentences) questions.splice(Math.floor(random() * (questions.length + 1)), 0, sentence)
   return roundOf('node', questions)
 }
 
@@ -1812,7 +1791,7 @@ function listeningFor(
   open: readonly number[],
   made: readonly MadeQuestion[],
   random: Random,
-): { heardWords: Map<number, Question>; heardSentences: Question[] } {
+): { wordsByEar: Map<number, Question>; sentences: Question[] } {
   const inRound = (type: Question['type']) => questions.filter((question) => question.type === type).length
 
   const byEar = new Map(
@@ -1822,21 +1801,19 @@ function listeningFor(
     const question = questions[place]
     return question?.type === 'meaning-of-word' && byEar.has(question.word)
   })
-  const heardWords = new Map<number, Question>()
+  const wordsByEar = new Map<number, Question>()
   for (const place of drawAttempt(read, LISTENING_IN_A_ROUND.words - inRound('hear-a-word'), random)) {
     const question = questions[place]
     const heard = question?.type === 'meaning-of-word' ? byEar.get(question.word) : undefined
-    if (heard) heardWords.set(place, asAsked(heard, random))
+    if (heard) wordsByEar.set(place, asAsked(heard, random))
   }
 
   const asked = new Set(questions.map((question) => question.id))
-  const sentences = made.filter((question) => question.type === 'hear-and-choose' && !asked.has(question.id))
-  const heardSentences = drawAttempt(
-    sentences,
-    LISTENING_IN_A_ROUND.sentences - inRound('hear-and-choose'),
-    random,
-  ).map((question) => asAsked(question, random))
-  return { heardWords, heardSentences }
+  const notAsked = made.filter((question) => question.type === 'hear-and-choose' && !asked.has(question.id))
+  const sentences = drawAttempt(notAsked, LISTENING_IN_A_ROUND.sentences - inRound('hear-and-choose'), random).map(
+    (question) => asAsked(question, random),
+  )
+  return { wordsByEar, sentences }
 }
 
 /**
@@ -1886,17 +1863,17 @@ export function roundAsking(
     .filter((given) => stays[given.place])
     .map((given) => ({ ...given, place: moved(given.place) }))
 
-  const { heardWords, heardSentences } = listeningFor(questions, queue, made, random)
+  const { wordsByEar, sentences } = listeningFor(questions, queue, made, random)
   const changed =
     questions.length !== round.questions.length ||
     questions.some((question, place) => question !== round.questions[place]) ||
-    heardWords.size > 0 ||
-    heardSentences.length > 0
+    wordsByEar.size > 0 ||
+    sentences.length > 0
   if (!changed) return round
   return {
     ...round,
-    questions: [...questions.map((question, place) => heardWords.get(place) ?? question), ...heardSentences],
-    queue: missesSpaced([...queue, ...heardSentences.map((_, index) => questions.length + index)], answered),
+    questions: [...questions.map((question, place) => wordsByEar.get(place) ?? question), ...sentences],
+    queue: missesSpaced([...queue, ...sentences.map((_, index) => questions.length + index)], answered),
     answered,
   }
 }
@@ -2254,8 +2231,9 @@ function enterReviewAs(progress: Progress, nodeId: string, pool: readonly Questi
  * round.
  */
 export function keptRound(saved: unknown, pool: readonly Question[]): Round | undefined {
-  if (!isRecord(saved) || (saved.of !== 'node' && saved.of !== 'checkpoint')) return undefined
-  const { of, questions, queue, answered } = saved
+  // Only the round of a node is kept: a checkpoint and practice are not.
+  if (!isRecord(saved) || saved.of !== 'node') return undefined
+  const { questions, queue, answered } = saved
   if (!Array.isArray(questions) || !Array.isArray(queue) || !Array.isArray(answered)) return undefined
 
   const isPlace = (place: unknown) =>
@@ -2270,7 +2248,7 @@ export function keptRound(saved: unknown, pool: readonly Question[]): Round | un
         isRecord(given) && isPlace(given.place) && typeof given.correct === 'boolean' && Array.isArray(given.notes),
     ) &&
     questions.every((asked) => isRecord(asked) && sameQuestion(asked, written.get(asked.id as string)))
-  return fits ? { of, questions, queue, answered } : undefined
+  return fits ? { of: 'node', questions, queue, answered } : undefined
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -2392,8 +2370,9 @@ export interface NodeCheck {
   missed: number
 }
 
-/** The two kinds of thing that a node has many of in review, as `NodeReview` names them. */
-type Slot = 'questions' | 'words'
+/** The two kinds of thing that a node has many of in review, as `NodeReview` and the saved progress name them. */
+export const REVIEW_SLOTS = ['questions', 'words'] as const satisfies ReadonlyArray<keyof NodeReview>
+type Slot = (typeof REVIEW_SLOTS)[number]
 
 /**
  * Where a question is kept in the review of its node: a question about a
@@ -2749,6 +2728,9 @@ function questionInReview(
  * From the second check of a node on, the last of the three is a made
  * question of the node (`madeQuestionOfCheck`), where one can be asked.
  */
+/** Which questions of its pool a node check takes first, in this order: see `questionsOfCheck`. */
+const TURNS_IN_A_CHECK = ['missed', 'never asked', 'asked', 'asked alone'] as const
+
 function questionsOfCheck(
   check: ThingInReview,
   source: SessionSource,
@@ -2759,15 +2741,14 @@ function questionsOfCheck(
   const { pool } = source
   const missed = new Set(check.draws?.missed)
   const asked = new Set(check.draws?.asked)
-  const turnOf = (question: Question) => {
-    if (alone.has(question.id)) return 3
-    if (missed.has(question.id)) return 0
-    return asked.has(question.id) ? 2 : 1
+  const turnOf = (question: Question): (typeof TURNS_IN_A_CHECK)[number] => {
+    if (alone.has(question.id)) return 'asked alone'
+    if (missed.has(question.id)) return 'missed'
+    return asked.has(question.id) ? 'asked' : 'never asked'
   }
-  const written = [0, 1, 2, 3].flatMap((turn) =>
-    drawAttempt(
+  const written = TURNS_IN_A_CHECK.flatMap((turn) =>
+    inDrawnOrder(
       pool.filter((question) => turnOf(question) === turn),
-      pool.length,
       random,
     ),
   )

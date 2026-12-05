@@ -2,6 +2,11 @@
  * The simulation of the review load, on invented trees small enough to work
  * out by hand. Days are numbered from 1: the learner does the first nodes on
  * day 1. The real tree and its bound are in tests/real-content/review-load.test.ts.
+ *
+ * The simulation drives the learning engine, so what is worked out here is
+ * what the app does: a question missed in a round or inside a node check is
+ * a missed question of its own, and a miss starts its count of right days
+ * again.
  */
 import { expect, test } from 'vitest'
 import type { Random, ReviewSettings } from '../../src/learning-engine/index.ts'
@@ -31,8 +36,9 @@ const simulate = (tree: readonly SimulatedNode[], learner: Learner, random: Rand
   simulateReviewLoad(tree, learner, random, settings)
 
 const vocabulary = (words: number, roundSize = 15): SimulatedNode => ({ kind: 'vocabulary', words, roundSize })
-const grammar = (roundSize = 10): SimulatedNode => ({ kind: 'grammar', roundSize })
-const phrases = (roundSize = 10): SimulatedNode => ({ kind: 'phrases', roundSize })
+/** A grammar or phrases node whose round asks `roundSize` of the `questions` of its pool: all of them, unless a test says otherwise. */
+const grammar = (roundSize = 10, questions = roundSize): SimulatedNode => ({ kind: 'grammar', questions, roundSize })
+const phrases = (roundSize = 10, questions = roundSize): SimulatedNode => ({ kind: 'phrases', questions, roundSize })
 const examPart: SimulatedNode = { kind: 'exam-part' }
 
 /** A learner who never misses, at two nodes a day. */
@@ -47,14 +53,22 @@ function daysWithQuestions(load: ReviewLoad): Record<number, number> {
   )
 }
 
-/** Randomness that answers "miss" for the first `misses` answers and "right" for all after them. */
-function missingFirst(misses: number): Random {
+/**
+ * Randomness that says "miss" for these answers and "right" for all others.
+ * The answers are counted from 1 in the order the learner gives them: on
+ * each day the sessions, then the rounds of the new nodes. An answer to a
+ * question that comes back is not counted: it is always right.
+ */
+function missingAt(...answers: number[]): Random {
   let asked = 0
   return () => {
     asked += 1
-    return asked <= misses ? 0 : 0.999
+    return answers.includes(asked) ? 0 : 0.999
   }
 }
+
+/** A learner whose misses the randomness of a test decides, answer by answer. */
+const asTold = (days: number): Learner => ({ days, nodesPerDay: 2, missShare: 0.5 })
 
 test('the words of a vocabulary node come back after 3, 7, 21 and 60 days when none is ever missed', () => {
   const load = simulate([vocabulary(10)], perfect(180), seededRandom(1))
@@ -110,19 +124,50 @@ test('a question missed in the round is due the next day, beside the node check'
 })
 
 test('a missed question leaves review once it was answered right on two days', () => {
-  // The one question of the round is missed; every answer after it is right.
-  const load = simulate([grammar(1)], { days: 180, nodesPerDay: 2, missShare: 0.5 }, missingFirst(1))
+  // The one question of the round is missed; every answer after it is right. The check comes after a week here.
+  const checkAfterAWeek = { ...SETTINGS, firstStepWhenNotMissed: 2 }
+  const load = simulate([grammar(1, 3)], asTold(180), missingAt(1), checkAfterAWeek)
 
-  // The missed question on days 2 and 5, then never again; the node check as always.
-  expect(daysWithQuestions(load)).toEqual({ 2: 1, 4: 3, 5: 1, 11: 3, 32: 3, 92: 3 })
+  // The missed question on days 2 and 5, then never again; the node check on day 8 and after 21 and 60 days.
+  expect(daysWithQuestions(load)).toEqual({ 2: 1, 5: 1, 8: 3, 29: 3, 89: 3 })
 })
 
-test('a node check with one question missed goes back to the first step', () => {
-  // A round without questions; the first answer of the first node check is missed, all others are right.
-  const load = simulate([grammar(0)], { days: 40, nodesPerDay: 2, missShare: 0.5 }, missingFirst(1))
+test('a right answer inside the check of its node is a right day for a missed question, as in the app', () => {
+  // The one question of the round is missed; every answer after it is right.
+  const load = simulate([grammar(1, 3)], asTold(180), missingAt(1))
 
-  // Day 4: the check, missed. Day 5: again, right. Then 3, 7 and 21 days later.
-  expect(daysWithQuestions(load)).toEqual({ 4: 3, 5: 3, 8: 3, 15: 3, 36: 3 })
+  // The missed question on day 2. The check of day 4 asks it first, and that is its second right day:
+  // it is not due on day 5 any more.
+  expect(daysWithQuestions(load)).toEqual({ 2: 1, 4: 3, 11: 3, 32: 3, 92: 3 })
+})
+
+test('a node check with one question missed goes back to the first step, and the question is a missed question of its own', () => {
+  // The question of the round is right; the first answer of the first node check is missed, all others are right.
+  const load = simulate([grammar(1, 10)], asTold(40), missingAt(2))
+
+  // Day 4: the check, missed. Day 5: the check again and the question it missed, both right.
+  // Day 8: both again, and the question leaves review. Then the check alone, 7 and 21 days later.
+  expect(daysWithQuestions(load)).toEqual({ 4: 3, 5: 4, 8: 4, 15: 3, 36: 3 })
+  expect(load.averageOf).toEqual({ word: 0, 'node-check': 15 / 40, 'missed-question': 2 / 40 })
+  expect(load.missed).toBe(1)
+})
+
+test('a miss starts the count of right days again', () => {
+  // The question of the round is missed, right the next day, and missed again in the check of day 4, which asks it first.
+  const load = simulate([grammar(1, 10)], asTold(40), missingAt(1, 3))
+
+  // After the miss of day 4 it needs two right days again: it is due on day 5 and on day 8, beside the check.
+  expect(daysWithQuestions(load)).toEqual({ 2: 1, 4: 3, 5: 4, 8: 4, 15: 3, 36: 3 })
+})
+
+test('the words of a round are saved as the app saves them: a missed word is a weak point of its own, and comes back until it is right', () => {
+  // A node of two words; the first answer of the round is missed, and so is that word the next day.
+  const load = simulate([vocabulary(2, 2)], asTold(12), missingAt(1, 3))
+
+  // Day 2: the missed word, missed again. Day 3: right. Day 4: the other word. Day 6: the first one again, 3 days on.
+  expect(daysWithQuestions(load)).toEqual({ 2: 1, 3: 1, 4: 1, 6: 1, 11: 1 })
+  expect(load.answered).toBe(5)
+  expect(load.missed).toBe(1)
 })
 
 test('it reports the average, the highest day and the average of each month of 30 days', () => {

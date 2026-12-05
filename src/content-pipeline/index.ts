@@ -74,6 +74,7 @@ import { compileMockExam, MOCK_EXAMS_JSON, mockExamList, readMockExams } from '.
 import { overviewData } from './overview-data.ts'
 import { persianProblem } from './persian-texts.ts'
 import { practiceData } from './practice-data.ts'
+import { progressPageData } from './progress-page-data.ts'
 import { searchData } from './search-data.ts'
 import { compileVocabularyContent } from './vocabulary.ts'
 
@@ -219,15 +220,11 @@ export async function compileContent(
           checkpoints: checkpointData(nodes, index),
           practice: practiceData(nodes),
           glossary: terms,
-          progressPage: {
-            wordsInScope: checked.reduce(
-              (sum, { node }) => sum + (node.kind === 'vocabulary' ? (node.words?.length ?? 0) : 0),
-              0,
-            ),
-            youCanNow: Object.fromEntries(
-              (chapters ?? []).map((chapter) => [chapter.id, richTextIn(chapter.youCanNow)]),
-            ),
-          },
+          progressPage: progressPageData(
+            checked.map(({ node }) => node),
+            chapters ?? [],
+            richTextIn,
+          ),
         }
       : null,
   }
