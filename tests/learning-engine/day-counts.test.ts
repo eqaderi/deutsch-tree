@@ -173,7 +173,11 @@ test('every answer in practice of the weak points counts as it is given', () => 
   // A miss that is saved by itself is no question answered: the round or the session that asked it counts it.
   expect(lastDays(progress, DAY)).toEqual([])
 
-  let practice = practiceOfWeakPoints(weakPoints(progress), POOLS, seededRandom(1))
+  let practice = practiceOfWeakPoints(
+    weakPoints(progress),
+    { 'grammar-001': { pool, recogniseOnly: false } },
+    seededRandom(1),
+  )
   practice = { ...practice, round: answerRound(practice.round, 'right') }
   progress = applyPracticeAnswer(progress, practice, DAY + 1)
   practice = { ...practice, round: answerRound(practice.round, 'right') }

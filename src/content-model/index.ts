@@ -1840,6 +1840,8 @@ export interface MeaningOfWordQuestion extends QuestionBase {
   options: Array<{ word: string; meaning: Localised }>
   /** The `word` of the one right option. */
   answer: string
+  /** The recording of the word as it is learned, which the feedback can play. Absent where the word has none. */
+  audio?: Spoken
 }
 
 /**
@@ -1854,6 +1856,8 @@ export interface WordForMeaningQuestion extends Omit<QuestionBase, 'prompt'> {
   prompt: Localised
   /** Every accepted answer, as in a typed answer. The first is the word as it is learned. */
   answers: string[]
+  /** The recording of the word as it is learned, which the feedback can play. Absent where the word has none. */
+  audio?: Spoken
   /** The kind of word that is asked for. It stands beside the meaning, so that *der Dank* and *danke* can be told apart. */
   class: WordClass
   /**
@@ -2004,13 +2008,72 @@ export type SelfMark = (typeof SELF_MARKS)[number]
  */
 export type MadeQuestion = HearAndChooseQuestion | HearAWordQuestion | HearAndTypeQuestion | SayItInGermanQuestion
 
+/** What the app has to know about a type of made question. */
+export interface MadeQuestionKind {
+  /** It plays a recording, and shows no German until it is answered: with listening switched off it is not asked. */
+  heard: boolean
+  /** It shows the translation of a sentence. Simple German has none, so a learner who reads in German is not asked it. */
+  translated: boolean
+  /** What asks it: a round of its node, or the checks of its node in review. */
+  askedIn: 'round' | 'check'
+  /** What it is made from: an example of the node, or a word. */
+  madeFrom: 'example' | 'word'
+  /** What its right answer is: a meaning to choose, or the German sentence itself. */
+  answerIs: 'meaning' | 'sentence'
+  /** Right at the first try, its sentence is one of the sentences understood by ear. */
+  sentenceByEar: boolean
+}
+
+/**
+ * The made question types, each with what the app has to know about it, in
+ * the one place that says so: the learning engine, the page of a round and
+ * the "report a problem" link all read it. A new type gets its line here,
+ * and the type checker asks for it. The order is the order in which the
+ * questions of a check take turns.
+ */
+export const MADE_QUESTIONS = {
+  'hear-and-choose': {
+    heard: true,
+    translated: true,
+    askedIn: 'round',
+    madeFrom: 'example',
+    answerIs: 'meaning',
+    sentenceByEar: true,
+  },
+  'hear-a-word': {
+    heard: true,
+    translated: false,
+    askedIn: 'round',
+    madeFrom: 'word',
+    answerIs: 'meaning',
+    sentenceByEar: false,
+  },
+  'hear-and-type': {
+    heard: true,
+    translated: false,
+    askedIn: 'check',
+    madeFrom: 'example',
+    answerIs: 'sentence',
+    sentenceByEar: true,
+  },
+  'say-it-in-german': {
+    heard: false,
+    translated: true,
+    askedIn: 'check',
+    madeFrom: 'example',
+    answerIs: 'sentence',
+    sentenceByEar: false,
+  },
+} as const satisfies Record<MadeQuestion['type'], MadeQuestionKind>
+
 /** The types of the made questions. A question of a pool or of an exam task has none of them. */
-export const MADE_QUESTION_TYPES = [
-  'hear-and-choose',
-  'hear-a-word',
-  'hear-and-type',
-  'say-it-in-german',
-] as const satisfies ReadonlyArray<MadeQuestion['type']>
+export const MADE_QUESTION_TYPES = Object.keys(MADE_QUESTIONS) as Array<MadeQuestion['type']>
+
+/** A question about one word of a vocabulary node, read or heard: an answer to it counts for that word. */
+export type WordQuestion = MeaningOfWordQuestion | WordForMeaningQuestion | HearAWordQuestion
+
+/** A made question whose sentence the learner hears: right at the first try, the sentence is understood by ear. */
+export type HeardSentenceQuestion = HearAndChooseQuestion | HearAndTypeQuestion
 
 /**
  * Every question the app can ask, check and show: those of a node's pool,

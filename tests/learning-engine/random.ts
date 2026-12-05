@@ -1,13 +1,7 @@
-import type { Random } from '../../src/learning-engine/index.ts'
-
-/** A repeatable stand-in for Math.random: the same seed gives the same numbers. */
-export function seededRandom(seed: number): Random {
-  let state = seed >>> 0
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0
-    let t = state
-    t = Math.imul(t ^ (t >>> 15), t | 1)
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
+/**
+ * A repeatable stand-in for Math.random: the same seed gives the same
+ * numbers. It is the randomness of the review-load simulation, which the
+ * command needs outside the tests: one piece of code, under the name the
+ * tests know it by.
+ */
+export { repeatableRandom as seededRandom } from '../../src/learning-engine/review-load.ts'

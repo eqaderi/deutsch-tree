@@ -3,7 +3,7 @@ import { dayOf } from '../../src/app/today.ts'
 import { audioFile, keyFor } from '../../src/content-model/audio.ts'
 import { applyAttempt, emptyProgress, type Progress } from '../../src/learning-engine/index.ts'
 import { listen } from './listening.ts'
-import { startWithProgress } from './saved-progress.ts'
+import { startWithKeptRound, startWithProgress } from './saved-progress.ts'
 import {
   answerAndGoOn,
   checkAnswer,
@@ -11,6 +11,7 @@ import {
   ENGLISH,
   type FixtureQuestionOf,
   feedback,
+  GERMAN,
   giveAnswer,
   goOn,
   type HeardFixtureQuestion,
@@ -254,27 +255,18 @@ test('a topic without listening questions has no switch', async ({ page }) => {
   await expect(page.getByRole('switch')).toHaveCount(0)
 })
 
-const GERMAN: TestWords = {
-  ...ENGLISH,
-  language: 'de',
-  questionOf: (place, total) => `Frage ${place} von ${total}`,
-  askedAgain: 'Noch einmal',
-  check: 'Prüfen',
-  next: 'Weiter',
-  seeResult: 'Zum Ergebnis',
-  newRound: 'Neue Runde',
-  answerIsRight: 'Deine Antwort stimmt',
-  answerIsWrong: 'Deine Antwort stimmt nicht',
-  correct: 'Richtig',
-  notCorrect: 'Falsch',
-}
-
 test('changing to simple German in the middle of a round takes out the sentences to hear: they have no translation there', async ({
   page,
 }) => {
-  await page.goto(`./#/node/${NEGATION}/test`)
-  await expect(page.getByText(ENGLISH.questionOf(1, 12))).toBeVisible()
-  await upTo(page, 'hear-and-choose')
+  // A round that an earlier visit left: one written question answered, then a sentence to hear, nine more
+  // written questions, and the second sentence. (Where the dice put both sentences last, taking them out
+  // would end the round: that is the journey after this one.)
+  await startWithKeptRound(page, NEGATION, (pool, made) => {
+    const [first, second] = made.filter((question) => question.type === 'hear-and-choose')
+    return [pool[0], first, ...pool.slice(1, 10), second]
+  })
+  await expect(page.getByText(ENGLISH.questionOf(2, 12))).toBeVisible()
+  expect(isHeard(await questionOnScreen(page))).toBe(true)
 
   await page.getByRole('button', { name: 'Deutsch' }).click()
 
@@ -285,6 +277,39 @@ test('changing to simple German in the middle of a round takes out the sentences
   const rest = await takeTest(page, () => 'right', { node: NEGATION, words: GERMAN })
   expect(rest.filter(isHeard)).toEqual([])
   await expect(main(page)).toContainText('10 von 10 beim ersten Mal richtig')
+})
+
+test('a round with only sentences to hear left, opened again in simple German, has ended: its result comes and the topic is done', async ({
+  page,
+}) => {
+  await page.goto(`./#/node/${NEGATION}/test`)
+  await expect(page.getByText(ENGLISH.questionOf(1, 12))).toBeVisible()
+  // Every written question is answered right and every sentence to hear wrong, as often as it comes back:
+  // after the tenth written question only the two sentences are left.
+  for (let written = 0; written < 10; ) {
+    const question = await questionOnScreen(page)
+    if (!isHeard(question)) written += 1
+    expect(await answerAndGoOn(page, question, isHeard(question) ? 'wrong' : 'right')).toBe('question')
+  }
+  expect(isHeard(await questionOnScreen(page))).toBe(true)
+
+  // The learner leaves the round, changes to simple German on the tree, and opens the test again.
+  await page.goto('./')
+  await page.getByRole('button', { name: 'Deutsch' }).click()
+  await page.goto(`./#/node/${NEGATION}/test`)
+
+  // Simple German has no translation, so nothing of the round is left to ask: it has ended, with its result.
+  await expect(page.getByRole('heading', { name: 'Runde fertig' })).toBeVisible()
+  await expect(main(page)).toContainText('10 von 10 beim ersten Mal richtig')
+  await expect(main(page)).toContainText('Dieses Thema ist jetzt fertig.')
+  await expect(page.getByText('Du machst mit einer Runde von früher weiter.')).toHaveCount(0)
+
+  // The topic is done, also after a reload, and the next visit of the test starts a new round.
+  await page.goto(`./#/node/${NEGATION}`)
+  await page.reload()
+  await expect(main(page).getByText('Fertig', { exact: true })).toBeVisible()
+  await page.goto(`./#/node/${NEGATION}/test`)
+  await expect(page.getByText(GERMAN.questionOf(1, 10))).toBeVisible()
 })
 
 test.describe('in simple German', () => {

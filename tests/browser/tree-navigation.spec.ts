@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test'
 import { type ChapterOfTopics, serveCurriculum } from './curriculum.ts'
+import { nextTopic } from './saved-progress.ts'
 import { answerTask } from './taking-a-task.ts'
 import { takeTest } from './taking-a-test.ts'
 import { expect, test } from './test.ts'
@@ -10,7 +11,6 @@ const row = (page: Page, title: string) =>
 const topicLink = (page: Page, title: string) => row(page, title).getByRole('link', { name: new RegExp(title) })
 const testLink = (page: Page, title: string) => row(page, title).getByRole('link', { name: 'Test', exact: true })
 
-const nextTopic = (page: Page) => page.getByRole('region', { name: 'Your next topic' })
 const levelOnStrip = (page: Page, level: string) =>
   page.getByRole('navigation', { name: 'Levels' }).getByRole('link', { name: new RegExp(level) })
 const kindChoice = (page: Page, kind: string) =>

@@ -1,7 +1,15 @@
 import type { Page } from '@playwright/test'
 import { REVIEW_SETTINGS } from '../../src/learning-engine/index.ts'
 import { readsLeftToRight } from './direction.ts'
-import { progressWithMisses, startWithProgress } from './saved-progress.ts'
+import {
+  backToTree,
+  morningOf,
+  nextTopic,
+  progressWithMisses,
+  sessionResult,
+  startPractice,
+  startWithProgress,
+} from './saved-progress.ts'
 import {
   answerAndGoOn,
   checkAnswer,
@@ -27,9 +35,6 @@ import { expect, test } from './test.ts'
  */
 const VOCABULARY_NODE = 'vocabulary-fixture-home'
 
-/** Nine in the morning on the first day of the journeys, and on the days after it, on the learner's own clock. */
-const morningOf = (day: number) => new Date(2026, 11, 1 + day, 9, 0)
-
 /** The words of today's practice, as far as the journeys need them. */
 const WORDS = {
   title: 'Today’s practice',
@@ -40,10 +45,6 @@ const WORDS = {
   another: 'Another session',
   stillDue: (count: number) => `${count} more questions are there to repeat.`,
 }
-
-/** The tree's one panel above the way: the next topic, and today's practice while something is due. */
-const nextTopic = (page: Page) => page.getByRole('region', { name: 'Your next topic' })
-const startPractice = (page: Page, name = WORDS.start) => nextTopic(page).getByRole('link', { name, exact: true })
 
 /**
  * Takes the round of the vocabulary topic and misses its first `count`
@@ -65,10 +66,6 @@ async function finishVocabularyMissing(page: Page, count: number, words: TestWor
   )
   return missed
 }
-
-/** The result of a session, and the way from it back to the tree. */
-const sessionResult = (page: Page) => page.getByRole('region', { name: WORDS.finished })
-const backToTree = (page: Page) => sessionResult(page).getByRole('link', { name: 'All topics' }).click()
 
 /** The word that the question on screen asks about. */
 async function wordOnScreen(page: Page): Promise<FixtureQuestion & { word: string }> {

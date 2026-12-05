@@ -13,13 +13,22 @@
  * `KEPT_VERSION`: a round kept under another version is dropped, never read.
  * Version 2 came with the listening questions (ticket #241): a round may hold
  * made questions, and whether the learner switched listening off for the
- * round is kept beside it.
+ * round is kept beside it. Version 3 came with the fixes after the review of
+ * spec #233: a question about a word carries the recording of the word, and
+ * an answer of the round may say that its miss was saved when it was made
+ * (`RoundAnswer.saved`), which the end of the round goes by.
  */
 import type { Question } from '../content-model/index.ts'
-import { keptRound, type Round } from '../learning-engine/index.ts'
+import { keptRound, type Round, roundEnded } from '../learning-engine/index.ts'
 
-const STORAGE_KEY = 'deutsch-tree.round-in-progress'
-const KEPT_VERSION = 2
+/** Where the round is kept in the browser's storage. */
+export const KEPT_ROUND_KEY = 'deutsch-tree.round-in-progress'
+const KEPT_VERSION = 3
+
+/** A round of a node as it is kept: the text that the storage holds for it. */
+export function keptRoundText(nodeId: string, round: Round, listening: boolean): string {
+  return JSON.stringify({ version: KEPT_VERSION, node: nodeId, round, listening })
+}
 
 /** A round that was kept, as it goes on. */
 export interface RoundInProgress {
@@ -31,7 +40,7 @@ export interface RoundInProgress {
 /** What the storage holds, if it is a record at all. */
 function read(): Record<string, unknown> | undefined {
   try {
-    const kept: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null')
+    const kept: unknown = JSON.parse(localStorage.getItem(KEPT_ROUND_KEY) ?? 'null')
     return typeof kept === 'object' && kept !== null ? (kept as Record<string, unknown>) : undefined
   } catch {
     // Storage that cannot be read, or text that is no JSON: there is no round to go on with.
@@ -52,10 +61,22 @@ export function roundInProgress(nodeId: string, questions: readonly Question[]):
   return round && { round, listening: kept?.listening !== false }
 }
 
-/** Keeps the round of this node as it stands, in place of any round kept before. */
-export function keepRound(nodeId: string, round: Round, listening = true): void {
+/**
+ * Keeps the round of this node as it stands, in place of any round kept
+ * before, with whether its listening questions are switched on.
+ *
+ * Only a round that goes on is kept. One without an answer is not, so that
+ * opening a test drops no round of another topic; nor is one that has
+ * ended. What was kept of this node before is then dropped: a round that
+ * lost its only answers with its listening questions is not kept any more.
+ */
+export function keepRound(nodeId: string, round: Round, listening: boolean): void {
+  if (round.answered.length === 0 || roundEnded(round)) {
+    forgetRound(nodeId)
+    return
+  }
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: KEPT_VERSION, node: nodeId, round, listening }))
+    localStorage.setItem(KEPT_ROUND_KEY, keptRoundText(nodeId, round, listening))
   } catch {
     // Storage is full or switched off: the round goes on, and is lost with the page as it was before.
   }
@@ -66,7 +87,7 @@ export function forgetRound(nodeId: string): void {
   const kept = read()
   if (kept !== undefined && kept.node !== nodeId) return
   try {
-    localStorage.removeItem(STORAGE_KEY)
+    localStorage.removeItem(KEPT_ROUND_KEY)
   } catch {
     // Nothing to drop.
   }

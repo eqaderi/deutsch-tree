@@ -1,6 +1,16 @@
 import type { Page } from '@playwright/test'
 import { REVIEW_SETTINGS } from '../../src/learning-engine/index.ts'
-import { progressWithMisses, savedBeforeReview, startWithProgress, startWithSaved } from './saved-progress.ts'
+import {
+  backToTree,
+  morningOf,
+  nextTopic,
+  progressWithMisses,
+  savedBeforeReview,
+  sessionResult,
+  startPractice,
+  startWithProgress,
+  startWithSaved,
+} from './saved-progress.ts'
 import { ENGLISH, type FixtureQuestion, takeTest } from './taking-a-test.ts'
 import { expect, test } from './test.ts'
 
@@ -23,9 +33,6 @@ const SOON = gaps[0] ?? 0
 const FIRST_CHECK = gaps[firstStepWhenNotMissed] ?? 0
 const NEXT_CHECK = gaps[firstStepWhenNotMissed + 1] ?? 0
 
-/** Nine in the morning on the first day of the journeys, and on the days after it, on the learner's own clock. */
-const morningOf = (day: number) => new Date(2026, 11, 1 + day, 9, 0)
-
 const WORDS = {
   title: 'Today’s practice',
   start: 'Start today’s practice',
@@ -34,14 +41,6 @@ const WORDS = {
   look: 'Needs another look',
   rightAtFirstTry: (right: number, total: number) => `${right} of ${total} right at the first try`,
 }
-
-/** The tree's one panel above the way: the next topic, and today's practice while something is due. */
-const nextTopic = (page: Page) => page.getByRole('region', { name: 'Your next topic' })
-const startPractice = (page: Page) => nextTopic(page).getByRole('link', { name: WORDS.start, exact: true })
-
-/** The result of a session, and the way from it back to the tree. */
-const sessionResult = (page: Page) => page.getByRole('region', { name: WORDS.finished })
-const backToTree = (page: Page) => sessionResult(page).getByRole('link', { name: 'All topics' }).click()
 
 /** The row of a topic in the tree, and in it the link to the topic's page. */
 const row = (page: Page, title: string) =>

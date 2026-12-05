@@ -17,7 +17,13 @@ import { fileURLToPath } from 'node:url'
 import type { Locator, Page } from '@playwright/test'
 import { parse } from 'yaml'
 import type { Spoken } from '../../src/content-model/audio.ts'
-import { type Language, type MadeQuestion, nodeFileSchema, type RichText } from '../../src/content-model/index.ts'
+import {
+  type ContentBundle,
+  type Language,
+  type MadeQuestion,
+  nodeFileSchema,
+  type RichText,
+} from '../../src/content-model/index.ts'
 import { matchPart } from '../../src/content-model/rich-text.ts'
 import { compileContent } from '../../src/content-pipeline/index.ts'
 import { vocabularyQuestions } from '../../src/content-pipeline/vocabulary.ts'
@@ -172,6 +178,28 @@ export const PERSIAN: TestWords = {
   notYet: 'هنوز نه',
 }
 
+/** The words of the test screens in simple German. */
+export const GERMAN: TestWords = {
+  language: 'de',
+  questionOf: (place, total) => `Frage ${place} von ${total}`,
+  askedAgain: 'Noch einmal',
+  check: 'Prüfen',
+  next: 'Weiter',
+  seeResult: 'Zum Ergebnis',
+  newRound: 'Neue Runde',
+  tryAgain: 'Noch einmal versuchen',
+  answerIsRight: 'Deine Antwort stimmt',
+  answerIsWrong: 'Deine Antwort stimmt nicht',
+  correct: 'Richtig',
+  notCorrect: 'Falsch',
+  yourSentence: 'Dein Satz',
+  wordsToPlace: 'Wörter',
+  showTheGerman: 'Deutschen Satz zeigen',
+  hadIt: 'Das hatte ich',
+  almost: 'Fast',
+  notYet: 'Noch nicht',
+}
+
 function persianDigits(value: number): string {
   return String(value).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)] ?? digit)
 }
@@ -221,15 +249,21 @@ export async function fixtureQuestions(): Promise<Map<string, FixtureQuestion>> 
   return questions
 }
 
-let made: Promise<Array<{ node: string; question: MadeQuestion }>> | undefined
+let compiled: Promise<ContentBundle> | undefined
 
-/** The listening questions of the fixture nodes, as the content pipeline makes them. Compiled once. */
-function madeQuestions(): Promise<Array<{ node: string; question: MadeQuestion }>> {
-  made ??= compileContent(fileURLToPath(new URL('../fixtures/content', import.meta.url))).then(({ bundle }) => {
+/** The fixture content as the content pipeline compiles it, and as the site under test serves it. Compiled once. */
+export function compiledFixture(): Promise<ContentBundle> {
+  compiled ??= compileContent(fileURLToPath(new URL('../fixtures/content', import.meta.url))).then(({ bundle }) => {
     if (!bundle) throw new Error('the fixture content does not compile')
-    return bundle.practice.flatMap(({ node, questions }) => questions.map((question) => ({ node, question })))
+    return bundle
   })
-  return made
+  return compiled
+}
+
+/** The listening questions of the fixture nodes, as the content pipeline makes them. */
+async function madeQuestions(): Promise<Array<{ node: string; question: MadeQuestion }>> {
+  const { practice } = await compiledFixture()
+  return practice.flatMap(({ node, questions }) => questions.map((question) => ({ node, question })))
 }
 
 /** Rich text as a fixture file writes it: German in asterisks, and a term in a term mark. */

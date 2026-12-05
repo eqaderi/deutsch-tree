@@ -12,15 +12,6 @@ import type {
 import type { BookProblem } from '../content-model/pack.ts'
 import type { AnswerNote, ExamModule } from '../learning-engine/index.ts'
 
-/**
- * Every word the interface shows. Components never hold their own wording;
- * they read it from here through `useLanguage()`.
- *
- * To add a string: add it here in English, then to `strings.fa.ts` (Persian)
- * and `strings.de.ts` (simple German, about A2 level). `pnpm check` fails
- * until all three have it. A string that holds a number is a function, so
- * that Persian can write the number in Persian digits.
- */
 /** The word classes, as a word list names the class of each word. */
 const wordClasses = {
   noun: 'noun',
@@ -39,6 +30,18 @@ const wordClasses = {
   affix: 'word part',
 } satisfies Record<WordClass, string>
 
+/** "on 2 later days": on how many later days something has to be answered right. */
+const laterDays = (days: number) => (days === 1 ? '1 later day' : `${days} later days`)
+
+/**
+ * Every word the interface shows. Components never hold their own wording;
+ * they read it from here through `useLanguage()`.
+ *
+ * To add a string: add it here in English, then to `strings.fa.ts` (Persian)
+ * and `strings.de.ts` (simple German, about A2 level). `pnpm check` fails
+ * until all three have it. A string that holds a number is a function, so
+ * that Persian can write the number in Persian digits.
+ */
 export const en = {
   appName: 'deutsch-tree',
   /** The page's description, for search engines and link previews. */
@@ -330,15 +333,16 @@ export const en = {
   /** The link to the page, on every page. */
   weakPoints: 'Weak points',
   weakPointsTitle: 'Your weak points',
-  weakPointsIntro:
-    'The questions and words you missed in a round. One leaves this list when you have answered it right on two later days.',
+  /** `days` is on how many later days a weak point must be answered right to leave the list (`RIGHT_DAYS_TO_LEAVE`). */
+  weakPointsIntro: (days: number) =>
+    `The questions and words you missed in a round. One leaves this list when you have answered it right on ${laterDays(days)}.`,
   noWeakPoints: 'You have no weak points now.',
   practiseWeakPoints: 'Practise your weak points',
-  /** Beside a weak point that was answered right on one later day: one more such day and it leaves the list. */
-  rightOnOneDay: 'Right on one day so far',
+  /** Beside a weak point that was answered right on some later days already, and not yet on enough of them to leave the list. */
+  rightOnDays: (days: number) => (days === 1 ? 'Right on 1 day so far' : `Right on ${days} days so far`),
   practiceFinished: 'Practice finished',
-  practiceCounts:
-    'A weak point leaves the list when you have answered it right on two later days. Two right answers on one day count once.',
+  practiceCounts: (days: number) =>
+    `A weak point leaves the list when you have answered it right on ${laterDays(days)}. Two right answers on one day count once.`,
   backToWeakPoints: 'Back to your weak points',
   // Today's practice: one short session of what is due in review. The tree offers it in the panel of the next topic.
   todaysPractice: 'Today’s practice',
@@ -349,8 +353,9 @@ export const en = {
     'What you have learned comes back here after some days: the words and some questions of the topics you have done, and the questions you missed.',
   nothingDue: 'There is nothing to repeat today.',
   sessionFinished: 'Session finished',
-  sessionCounts:
-    'Each answer was saved when you gave it. What you got right comes back after a longer time. What you missed comes back tomorrow.',
+  /** `days` is after how many days a miss is due again: the first gap of the review settings. */
+  sessionCounts: (days: number) =>
+    `Each answer was saved when you gave it. What you got right comes back after a longer time. What you missed comes back ${days === 1 ? 'tomorrow' : `in ${days} days`}.`,
   /** After a session, when more is due than one session holds. */
   stillDue: (count: number) =>
     count === 1 ? '1 more question is there to repeat.' : `${count} more questions are there to repeat.`,

@@ -1,4 +1,10 @@
-import type { Language, Localised, Question } from '../content-model/index.ts'
+import {
+  type Language,
+  type Localised,
+  MADE_QUESTIONS,
+  type MadeQuestion,
+  type Question,
+} from '../content-model/index.ts'
 import { useLanguage } from '../language/index.tsx'
 import { promptText } from './QuestionView.tsx'
 
@@ -23,16 +29,14 @@ const NEW_ISSUE = 'https://github.com/eqaderi/deutsch-tree/issues/new'
  * question.
  */
 function madeFrom(question: ReportedQuestion): { source: 'Example' | 'Word'; kind: string } | undefined {
-  switch (question.type) {
-    case 'hear-and-choose':
-    case 'hear-and-type':
-      return { source: 'Example', kind: 'listening question' }
-    case 'hear-a-word':
-      return { source: 'Word', kind: 'listening question' }
-    case 'say-it-in-german':
-      return { source: 'Example', kind: '“say it in German” question' }
-    default:
-      return undefined
+  const made =
+    question.type !== undefined && question.type in MADE_QUESTIONS ? (question.type as MadeQuestion['type']) : undefined
+  if (!made) return undefined
+  const { heard, madeFrom: from } = MADE_QUESTIONS[made]
+  return {
+    source: from === 'word' ? 'Word' : 'Example',
+    // The one made question that is not heard is the sentence to say in German.
+    kind: heard ? 'listening question' : '“say it in German” question',
   }
 }
 

@@ -7,8 +7,10 @@
  * `pnpm simulate:review-load` prints the same numbers, and takes other
  * settings to try (`--gaps 1,7,21,60`).
  *
- * The numbers move a little when words or nodes are added. They are no test
- * of code: that is tests/learning-engine/review-load.test.ts.
+ * The numbers move a little when words or nodes are added, and with every
+ * change to what the learning engine does in a round or a session: the
+ * simulation drives the engine itself. They are no test of code: that is
+ * tests/learning-engine/review-load.test.ts.
  */
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -54,8 +56,9 @@ test('in 180 days the learner does 360 nodes of the real tree', () => {
   expect(loadWith(REVIEW_SETTINGS).nodesDone).toBe(360)
 })
 
-// The gaps of spec #233 (1, 3, 7, 21, 60) bring about 138 questions a day. They stay in force until the
-// proposal on #233 is decided; this test then loses its `.fails`, and the test of the proposal below goes.
+// The gaps of spec #233 (1, 3, 7, 21, 60) bring about 150 questions a day (147.9 with these dice; the proposed
+// gaps 91.2). They stay in force until the proposal on #233 is decided; this test then loses its `.fails`, and
+// the test of the proposal below goes.
 test.fails('the settings in force hold the average of the questions due per day under the bound', () => {
   expect(loadWith(REVIEW_SETTINGS).average).toBeLessThan(REVIEW_LOAD_BOUND)
 })

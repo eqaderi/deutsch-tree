@@ -10,7 +10,7 @@
  * that its session can ask about them.
  */
 import type { NodeSummary } from '../content-model/index.ts'
-import { hasPool } from '../content-model/scoring.ts'
+import { poolOf } from '../content-model/scoring.ts'
 import { enterOlderNodes, olderNodesEntering, type Progress } from '../learning-engine/index.ts'
 import { loadNode } from './content.ts'
 import { updateProgress } from './progress.ts'
@@ -38,7 +38,8 @@ export function olderNodesEnter(nodes: NodeSummary[], progress: Progress): Promi
       const pools = Object.fromEntries(
         loaded.flatMap((result) => {
           const node = result.status === 'fulfilled' ? result.value : undefined
-          return node?.content && hasPool(node.content) ? [[node.id, node.content.questions]] : []
+          const pool = poolOf(node)
+          return node && pool.length > 0 ? [[node.id, pool]] : []
         }),
       )
       updateProgress((before) => enterOlderNodes(before, nodes, pools, day))

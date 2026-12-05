@@ -3,11 +3,7 @@ import type { Strings } from './strings.ts'
 /** Numbers in Persian text use Persian digits. */
 const digits = new Intl.NumberFormat('fa-IR', { useGrouping: false })
 
-/**
- * Persian, written to content/persian-style.md: its terms (a topic's test is
- * «آزمون», the Goethe exam «امتحان»), its spelling, and Latin text in
- * german() so that it reads left to right.
- */
+/** The word classes, as a word list names the class of each word. */
 const wordClasses: Strings['wordClasses'] = {
   noun: 'اسم',
   verb: 'فعل',
@@ -25,6 +21,11 @@ const wordClasses: Strings['wordClasses'] = {
   affix: 'وند',
 }
 
+/**
+ * Persian, written to content/persian-style.md: its terms (a topic's test is
+ * «آزمون», the Goethe exam «امتحان»), its spelling, and Latin text in
+ * german() so that it reads left to right.
+ */
 export const fa: Strings = {
   appName: 'deutsch-tree',
   appDescription: `آلمانی از صفر تا امتحان ${german('B1')} گوته، در درختی از موضوع‌های کوچک که هر کدام یک توضیح و یک آزمون دارد.`,
@@ -242,24 +243,24 @@ export const fa: Strings = {
   newRound: 'دور جدید',
   weakPoints: 'نقطه‌ضعف‌ها',
   weakPointsTitle: 'نقطه‌ضعف‌های شما',
-  weakPointsIntro:
-    'سؤال‌ها و کلمه‌هایی که در یک دور اشتباه جواب داده‌اید. هر کدام وقتی از این فهرست بیرون می‌رود که آن را در دو روز دیگر درست جواب بدهید.',
+  weakPointsIntro: (days) =>
+    `سؤال‌ها و کلمه‌هایی که در یک دور غلط جواب داده‌اید. هر کدام وقتی از این فهرست بیرون می‌رود که آن را در ${digits.format(days)} روز دیگر درست جواب بدهید.`,
   noWeakPoints: 'حالا نقطه‌ضعفی ندارید.',
   practiseWeakPoints: 'تمرین نقطه‌ضعف‌ها',
-  rightOnOneDay: 'تا حالا در یک روز درست',
+  rightOnDays: (days) => `تا حالا در ${digits.format(days)} روز درست`,
   practiceFinished: 'تمرین تمام شد',
-  practiceCounts:
-    'هر نقطه‌ضعف وقتی از فهرست بیرون می‌رود که آن را در دو روز دیگر درست جواب بدهید. دو جواب درست در یک روز، یک بار حساب می‌شود.',
+  practiceCounts: (days) =>
+    `هر نقطه‌ضعف وقتی از فهرست بیرون می‌رود که آن را در ${digits.format(days)} روز دیگر درست جواب بدهید. دو جواب درست در یک روز، یک بار حساب می‌شود.`,
   backToWeakPoints: 'بازگشت به نقطه‌ضعف‌ها',
   todaysPractice: 'تمرین امروز',
   questionsDue: (count) => `${digits.format(count)} سؤال برای مرور`,
   startTodaysPractice: 'شروع تمرین امروز',
   todaysPracticeIntro:
-    'چیزهایی که یاد گرفته‌اید بعد از چند روز این‌جا برمی‌گردند: کلمه‌ها و چند سؤال از موضوع‌های تمام‌شده، و سؤال‌هایی که اشتباه جواب داده‌اید.',
+    'چیزهایی که یاد گرفته‌اید بعد از چند روز این‌جا برمی‌گردند: کلمه‌ها و چند سؤال از موضوع‌های تمام‌شده، و سؤال‌هایی که غلط جواب داده‌اید.',
   nothingDue: 'امروز چیزی برای مرور ندارید.',
   sessionFinished: 'این تمرین تمام شد',
-  sessionCounts:
-    'هر جواب همان وقت ذخیره شده است. چیزی که درست جواب داده‌اید دیرتر برمی‌گردد. چیزی که اشتباه جواب داده‌اید فردا برمی‌گردد.',
+  sessionCounts: (days) =>
+    `هر جواب همان وقت ذخیره شده است. چیزی که درست جواب داده‌اید دیرتر برمی‌گردد. چیزی که غلط جواب داده‌اید ${days === 1 ? 'فردا' : `${digits.format(days)} روز دیگر`} برمی‌گردد.`,
   stillDue: (count) => `${digits.format(count)} سؤال دیگر برای مرور مانده است.`,
   anotherSession: 'یک تمرین دیگر',
   chapterFinished: 'این فصل تمام شد',

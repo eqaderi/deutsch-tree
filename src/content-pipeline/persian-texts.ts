@@ -7,12 +7,14 @@
  * the spelling (`misspeltPersian`). A file that is not a node (a mock exam,
  * the official mock exams) asks it of each of its Persian texts, and the
  * interface strings are held to it in tests/language/strings.test.ts. The
- * texts of nodes are held to the same rules by one check each,
- * `german-in-persian-is-marked.ts` and `persian-is-spelt-to-the-style-guide.ts`,
- * over `persianTextsOf`: a new rule goes into `persianProblem` and gets its
- * own check.
+ * texts of nodes, of the chapters and of the glossary are held to the same
+ * rules by one check each, `german-in-persian-is-marked.ts` and
+ * `persian-is-spelt-to-the-style-guide.ts`, over `persianTextsOf`,
+ * `persianTextsOfChapters` and `persianTextsOfGlossary`: a new rule goes
+ * into `persianProblem` and gets its own check, and a new Persian text of a
+ * chapter gets its line in `persianTextsOfChapters`.
  */
-import type { GlossaryEntry, NodeFile } from '../content-model/index.ts'
+import type { ChapterEntry, GlossaryEntry, NodeFile } from '../content-model/index.ts'
 import { withoutTermMarks } from '../content-model/term-marks.ts'
 import { misspeltPersian } from '../language/persian-spelling.ts'
 import { explanationTextsOf } from './explaining-texts.ts'
@@ -84,6 +86,13 @@ export function unmarkedGerman(text: string): string | undefined {
   const german = LATIN_RUN.exec(outsideAsterisks)?.[0]
   if (german === undefined) return undefined
   return `German outside asterisks: "${german}". A Persian page shows it in the wrong order; write *${german}*`
+}
+
+/** The Persian texts of the chapters: each chapter's name and its "you can now" line, with its place in chapters.yaml. */
+export function persianTextsOfChapters(chapters: readonly ChapterEntry[]): PersianText[] {
+  return chapters.flatMap((chapter, index) =>
+    (['title', 'youCanNow'] as const).map((field) => ({ where: `[${index}].${field}.fa`, text: chapter[field].fa })),
+  )
 }
 
 /** The Persian texts of the glossary: each term's name, equivalent and explanation, with its place in glossary.yaml. */

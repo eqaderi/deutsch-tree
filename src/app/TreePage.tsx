@@ -6,7 +6,6 @@ import {
   countNodes,
   hasProgress,
   nextRecommended,
-  nodeState,
   questionsDue,
   reviewable,
   youAreHere,
@@ -18,7 +17,7 @@ import { ExamStop } from './ExamStop.tsx'
 import { useFirstSteps } from './firstVisit.ts'
 import { RichText } from './German.tsx'
 import { KindLabel } from './KindLabel.tsx'
-import { NodeRow } from './NodeRow.tsx'
+import { NodeRow, StartOrContinue } from './NodeRow.tsx'
 import { olderNodesEnter } from './olderNodes.ts'
 import { PageTitle } from './PageTitle.tsx'
 import { useProgress } from './progress.ts'
@@ -222,7 +221,6 @@ interface NextTopicProps {
  */
 function NextTopic({ node, chapter, due }: NextTopicProps) {
   const { language, strings } = useLanguage()
-  const progress = useProgress()
   return (
     <section className="panel next-topic" aria-labelledby="next-topic-heading">
       <h2 id="next-topic-heading" className="cap">
@@ -246,7 +244,7 @@ function NextTopic({ node, chapter, due }: NextTopicProps) {
           </div>
           <div className="next-topic-actions">
             <Link to={`/node/${node.id}`} className="btn btn-main" aria-describedby="next-topic-title">
-              {nodeState(progress, node.id) === 'in-progress' ? strings.continueTopic : strings.start}
+              <StartOrContinue nodeId={node.id} />
             </Link>
             {node.hasTest && (
               <Link to={`/node/${node.id}/test`} className="btn btn-quiet" aria-describedby="next-topic-title">

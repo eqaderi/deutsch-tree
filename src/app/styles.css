@@ -369,14 +369,18 @@ main.wrap {
 }
 
 .tag,
-.kind {
+.kind,
+.word-kind {
   display: inline-block;
   font-size: 12px;
   line-height: 1.5;
   white-space: nowrap;
 }
 
-.tag {
+/* The small grey label: a tag, and the two labels of a question, "Once more" and the kind of a word. */
+.tag,
+.asked-again,
+.word-kind {
   border-radius: 999px;
   padding: 2px 9px;
   background: var(--tag);
@@ -1809,27 +1813,17 @@ main.wrap {
   white-space: nowrap;
 }
 
-/* Beside the number of a question that a round asks again. The words say it; the label only sets them apart. */
+/* Beside the number of a question that a round asks again. The words say it; the label (above, with `.tag`) only sets them apart. */
 .asked-again {
   margin-inline-start: 8px;
-  border-radius: 999px;
-  padding: 1px 9px;
-  background: var(--tag);
+  padding-block: 1px;
   font-size: 12px;
-  color: var(--tag-text);
 }
 
 /* Beside a meaning whose word is asked for: the kind of word, in the same quiet label. It stays whole on one row. */
 .word-kind {
-  display: inline-block;
-  border-radius: 999px;
-  padding: 1px 9px;
-  background: var(--tag);
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--tag-text);
+  padding-block: 1px;
   vertical-align: middle;
-  white-space: nowrap;
 }
 
 /* Above a round that goes on from an earlier visit: one quiet line, with the way to a new round. */
@@ -1854,7 +1848,7 @@ main.wrap {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-block-end: 16px;
+  margin-block-end: var(--pad);
 }
 
 /* These headings get the focus from the app when the screen changes, never from the Tab key. */
@@ -2126,7 +2120,7 @@ main.wrap {
 /* "Say it in German": under the field, the button that opens the German sentence; then the sentence and the three marks. */
 .say-it-open,
 .say-it-german {
-  margin-block-start: 16px;
+  margin-block-start: var(--pad);
 }
 
 /* The German sentence, opened: its play button, then the sentence, as large as a sentence to read. */
@@ -2242,7 +2236,7 @@ main.wrap {
 .word-differs {
   background: none;
   color: var(--wrong);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
@@ -2406,10 +2400,7 @@ main.wrap {
 /* ---------- today's practice: the end of a session ---------- */
 
 /* What the learner can go on with, between the result and its buttons: how much is still due, and the next topic. */
-.still-due {
-  margin-block-start: 18px;
-}
-
+.still-due,
 .next-after-session {
   margin-block-start: 18px;
 }
@@ -2421,6 +2412,18 @@ main.wrap {
 /* ---------- weak points ---------- */
 
 /* One topic's weak points: its name, which leads to its page, and under it each question or word on a card. */
+.weak-points-topic {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch);
+  overflow-wrap: anywhere;
+}
+
+/* The room of the link is the room of the heading: no gap is added to it. */
+.weak-points .panel-heading {
+  margin-block: calc((1lh - var(--touch)) / 2) 0;
+}
+
 .weak-points ul {
   display: grid;
   gap: 8px;
@@ -2538,7 +2541,7 @@ main.wrap {
 
 .you-can-now-list {
   display: grid;
-  gap: 14px;
+  gap: var(--gap);
 }
 
 /* ---------- exam part: its page ---------- */

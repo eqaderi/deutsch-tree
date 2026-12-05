@@ -5,19 +5,41 @@
  * journey says what the learner has done and not how it is saved.
  */
 import type { Page } from '@playwright/test'
+import { KEPT_ROUND_KEY, keptRoundText } from '../../src/app/roundInProgress.ts'
 import { dayOf } from '../../src/app/today.ts'
-import type { Question } from '../../src/content-model/index.ts'
+import type { MadeQuestion, Question } from '../../src/content-model/index.ts'
+import { poolOf } from '../../src/content-model/scoring.ts'
 import {
+  answerRound,
   applyAttempt,
   emptyProgress,
   enterReview,
-  missedQuestionEnteringReview,
   type Progress,
   type Review,
+  type Round,
   reviewed,
+  rightAnswer,
 } from '../../src/learning-engine/index.ts'
 import { exportProgress } from '../../src/progress-store/index.ts'
-import { fixturePool } from './taking-a-test.ts'
+import { compiledFixture, fixturePool } from './taking-a-test.ts'
+
+/**
+ * Nine in the morning on the first day of a journey about review, and on
+ * the days after it, on the learner's own clock. A journey sets the clock to
+ * it (`page.clock.setFixedTime`), since review counts days.
+ */
+export const morningOf = (day: number) => new Date(2026, 11, 1 + day, 9, 0)
+
+/** The tree's one panel above the way: the next topic, and today's practice while something is due. */
+export const nextTopic = (page: Page) => page.getByRole('region', { name: 'Your next topic' })
+
+/** The button of that panel that starts today's practice. */
+export const startPractice = (page: Page, name = 'Start today’s practice') =>
+  nextTopic(page).getByRole('link', { name, exact: true })
+
+/** The result of a session of today's practice, and the way from it back to the tree. */
+export const sessionResult = (page: Page) => page.getByRole('region', { name: 'Session finished' })
+export const backToTree = (page: Page) => sessionResult(page).getByRole('link', { name: 'All topics' }).click()
 
 /** Where the app keeps the progress in the browser. */
 const STORAGE_KEY = 'deutsch-tree:progress'
@@ -37,9 +59,7 @@ export async function progressWithMisses(missedOn: Date, misses: Record<string, 
     if (ids.length < count) throw new Error(`${nodeId} has only ${ids.length} questions`)
     progress = applyAttempt(progress, nodeId, { passed: true })
     const day = dayOf(missedOn)
-    const questions = Object.fromEntries(
-      ids.map((id) => [id, reviewed(missedQuestionEnteringReview(day), 'miss', day)]),
-    )
+    const questions = Object.fromEntries(ids.map((id) => [id, reviewed({ step: 0, due: day }, 'miss', day)]))
     progress = { ...progress, review: { ...progress.review, [nodeId]: { questions } } }
     // The engine asks a pool only which questions it has, and whether they are about words.
     progress = enterReview(progress, nodeId, [...pool.values()] as unknown as Question[], day)
@@ -94,6 +114,36 @@ export async function startWithProgress(page: Page, progress: Progress): Promise
 export function savedBeforeReview(done: string[]): string {
   const nodes = done.map((id) => `"${id}":{"done":true,"attempts":1}`).join(',')
   return `{"version":4,"nodes":{${nodes}},"officialExams":{},"mockExams":[],"voice":"kerstin"}`
+}
+
+/**
+ * Opens the test of a fixture topic on a round that an earlier visit left
+ * in the middle and kept on this device. The round asks the questions that
+ * `asked` picks from the topic's pool and from its made questions (the
+ * listening questions of a round), in that order, and the first of them
+ * was answered right on that visit: the page opens on the second. So a
+ * journey reaches the questions it is about without taking round after
+ * round until the dice bring them.
+ */
+export async function startWithKeptRound(
+  page: Page,
+  nodeId: string,
+  asked: (pool: Question[], made: MadeQuestion[]) => Array<Question | undefined>,
+): Promise<void> {
+  const { nodes, practice } = await compiledFixture()
+  const node = nodes.find((one) => one.id === nodeId)
+  const made = practice.find((one) => one.node === nodeId)?.questions ?? []
+  const questions = asked(poolOf(node), made).map((question) => {
+    if (!question) throw new Error(`${nodeId} has no such question`)
+    return question
+  })
+  const [first] = questions
+  if (!first) throw new Error('a kept round has a question that was answered')
+  const round: Round = { of: 'node', questions, queue: questions.map((_, place) => place), answered: [] }
+  const text = keptRoundText(nodeId, answerRound(round, rightAnswer(first)), true)
+  await page.goto('./')
+  await page.evaluate(([key, value]) => localStorage.setItem(key, value), [KEPT_ROUND_KEY, text] as const)
+  await page.goto(`./#/node/${nodeId}/test`)
 }
 
 /** Opens the tree on text that an earlier visit, or an earlier version of the app, saved in this browser. */

@@ -3,7 +3,7 @@ import { audioFile, keyFor } from '../../src/content-model/audio.ts'
 import { REVIEW_SETTINGS } from '../../src/learning-engine/index.ts'
 import { readsLeftToRight, startsOnTheRight } from './direction.ts'
 import { listen } from './listening.ts'
-import { progressWithChecks, startWithProgress } from './saved-progress.ts'
+import { morningOf, progressWithChecks, startWithProgress } from './saved-progress.ts'
 import {
   answerAndGoOn,
   answerField,
@@ -13,6 +13,7 @@ import {
   type FixtureQuestion,
   type FixtureQuestionOf,
   feedback,
+  GERMAN,
   goOn,
   isAskedAgain,
   PERSIAN,
@@ -43,9 +44,6 @@ const OTHER_NODE = 'grammar-101'
 const { gaps, questionsPerCheck } = REVIEW_SETTINGS
 /** The days until a missed check is due again: the first step. */
 const SOON = gaps[0] ?? 0
-
-/** Nine in the morning on the day of the journeys, and on the days after it, on the learner's own clock. */
-const morningOf = (day: number) => new Date(2026, 11, 1 + day, 9, 0)
 
 const main = (page: Page) => page.getByRole('main')
 /** The question as it is answered: what is in it cannot be changed once the answer is checked. */
@@ -155,6 +153,28 @@ test('with the listening questions switched off, the check asks for a sentence i
   await expect(feedback(page)).toContainText(ENGLISH.hadIt)
   expect(await goOn(page)).toBe('result')
   await expect(main(page)).toContainText(`${questionsPerCheck} of ${questionsPerCheck} right at the first try`)
+})
+
+test('changing to simple German in the middle of a session takes out the sentence to say in German: the check then asks a sentence to hear and type', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(morningOf(0))
+  await startWithProgress(page, await progressWithChecks(morningOf(0), { [NODE]: 2 }))
+  await openPracticeOn(page, 0)
+  // After two passed checks it is the turn of a sentence to say in German: it is read in English.
+  const toSay = await upTo(page, 'say-it-in-german')
+  await expect(asked(page)).toContainText(toSay.meaning.en)
+
+  await page.getByRole('button', { name: 'Deutsch' }).click()
+
+  // Simple German has no translation. The session is drawn again from what is still due: the check, from its first question.
+  await expect(page.getByText(GERMAN.questionOf(1, questionsPerCheck))).toBeVisible()
+  await expect(main(page)).not.toContainText(toSay.meaning.en)
+  const toType = await upTo(page, 'hear-and-type', GERMAN)
+  expect(toType.node).toBe(NODE)
+  await expect(asked(page).getByRole('button', { name: 'Anhören' })).toBeVisible()
+  expect(await answerAndGoOn(page, toType, 'right', GERMAN)).toBe('result')
+  await expect(main(page)).toContainText(`${questionsPerCheck} von ${questionsPerCheck} beim ersten Mal richtig`)
 })
 
 test.describe('in Persian', () => {

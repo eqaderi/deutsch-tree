@@ -6,12 +6,12 @@
  */
 import { expect, test } from 'vitest'
 import {
-  missedQuestionEnteringReview,
+  answeredOutOfTurn,
+  isWeakPoint,
   nodeCheckEnteringReview,
   REVIEW_SETTINGS,
   type Review,
   reviewed,
-  wordsEnteringReview,
 } from '../../src/learning-engine/index.ts'
 
 const { gaps, gapAfterLastStep, firstStepWhenNotMissed } = REVIEW_SETTINGS
@@ -85,69 +85,45 @@ test('the next gap counts from the day of the answer: a late review costs nothin
   expect(reviewed(atFirstStep(dueDay), 'right', aWeekLate).due).toBe(aWeekLate + gap(1))
 })
 
-test('when a vocabulary node is done, its missed words are due the next day and every other word in 3 days', () => {
-  const day = 50
-  const words = ['der Dank', 'danke', 'bitte', 'hallo', 'tschüss']
-  // The round asked three of the five words; "danke" was missed, "bitte" was right only at the second try.
-  const missed = ['danke', 'bitte']
-
-  const reviews = wordsEnteringReview(words, missed, day)
-
-  expect(Object.keys(reviews)).toEqual(words)
-  expect(reviews.danke?.due).toBe(day + AFTER_A_MISS)
-  expect(reviews.bitte?.due).toBe(day + AFTER_A_MISS)
-  // Right at the first try, and never asked: the same day.
-  expect(reviews['der Dank']?.due).toBe(day + WHEN_NOT_MISSED)
-  expect(reviews.hallo?.due).toBe(day + WHEN_NOT_MISSED)
-  expect(reviews.tschüss?.due).toBe(day + WHEN_NOT_MISSED)
-})
-
-test('a word that entered review goes on through the gaps from where it entered', () => {
-  const reviews = wordsEnteringReview(['danke', 'bitte'], ['danke'], 50)
-
-  expect(gapsWhenAlwaysRight(reviews.danke as Review, 2)).toEqual([gap(1), gap(2)])
-  expect(gapsWhenAlwaysRight(reviews.bitte as Review, 2)).toEqual([
-    gap(firstStepWhenNotMissed + 1),
-    gap(firstStepWhenNotMissed + 2),
-  ])
-})
-
-test('a word that enters review has no last result yet', () => {
-  const reviews = wordsEnteringReview(['danke', 'bitte'], ['danke'], 50)
-
-  expect(reviews.danke).not.toHaveProperty('last')
-  expect(reviews.bitte).not.toHaveProperty('last')
-})
-
-test('a node check enters review when its node is done, first due in 3 days', () => {
+test('when a node is done, what its round missed is due the next day and everything else in 3 days', () => {
   const day = 50
 
-  const check = nodeCheckEnteringReview(day)
+  // A word or a question that the round missed, or got right only at the second try, enters with its miss.
+  const missed = answeredOutOfTurn(undefined, 'miss', day)
+  // A word that was right at the first try or never asked, and the check of a grammar or phrases node.
+  const notMissed = nodeCheckEnteringReview(day)
 
-  expect(check.due).toBe(day + WHEN_NOT_MISSED)
-  expect(gapsWhenAlwaysRight(check, 1)).toEqual([gap(firstStepWhenNotMissed + 1)])
+  expect(missed).toEqual({ step: 0, due: day + AFTER_A_MISS, last: 'miss', lastOn: day })
+  expect(notMissed).toEqual({ step: firstStepWhenNotMissed, due: day + WHEN_NOT_MISSED })
 })
 
-test('a missed question enters review due the next day, at the first step', () => {
-  const day = 50
+test('a thing that entered review goes on through the gaps from where it entered', () => {
+  const missed = answeredOutOfTurn(undefined, 'miss', 50) as Review
+  const notMissed = nodeCheckEnteringReview(50)
 
-  const question = missedQuestionEnteringReview(day)
+  expect(gapsWhenAlwaysRight(missed, 2)).toEqual([gap(1), gap(2)])
+  expect(gapsWhenAlwaysRight(notMissed, 2)).toEqual([gap(firstStepWhenNotMissed + 1), gap(firstStepWhenNotMissed + 2)])
+})
 
-  expect(question).toEqual({ step: 0, due: day + AFTER_A_MISS })
+test('what enters review without a miss has no last result yet, and is no weak point; a miss is one from the start', () => {
+  const notMissed = nodeCheckEnteringReview(50)
+
+  expect(notMissed).not.toHaveProperty('last')
+  expect(isWeakPoint(notMissed)).toBe(false)
+  expect(isWeakPoint(answeredOutOfTurn(undefined, 'miss', 50) as Review)).toBe(true)
 })
 
 test('with other settings the schedule follows them: this is how the settings are tuned', () => {
   const tuned = { ...REVIEW_SETTINGS, gaps: [2, 5, 30], gapAfterLastStep: 90, firstStepWhenNotMissed: 2 }
   const day = 50
 
-  const reviews = wordsEnteringReview(['danke', 'bitte'], ['danke'], day, tuned)
+  const missed = answeredOutOfTurn(undefined, 'miss', day, tuned) as Review
+  const notMissed = nodeCheckEnteringReview(day, tuned)
   const always = (review: Review, result: 'right' | 'miss') => reviewed(review, result, review.due, tuned)
 
-  expect(reviews.danke?.due).toBe(day + 2)
-  expect(reviews.bitte?.due).toBe(day + 30)
-  expect(nodeCheckEnteringReview(day, tuned).due).toBe(day + 30)
-  expect(missedQuestionEnteringReview(day, tuned).due).toBe(day + 2)
-  const afterOne = always(reviews.bitte as Review, 'right')
-  expect(afterOne.due - (reviews.bitte as Review).due).toBe(90)
+  expect(missed.due).toBe(day + 2)
+  expect(notMissed.due).toBe(day + 30)
+  const afterOne = always(notMissed, 'right')
+  expect(afterOne.due - notMissed.due).toBe(90)
   expect(always(afterOne, 'miss').due - afterOne.due).toBe(2)
 })

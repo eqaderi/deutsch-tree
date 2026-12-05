@@ -11,6 +11,7 @@ import {
   applyPracticeAnswer,
   applyRound,
   emptyProgress,
+  type PracticeSource,
   type Progress,
   practiceOfWeakPoints,
   REVIEW_SETTINGS,
@@ -36,6 +37,11 @@ const POOLS: Record<string, Question[]> = {
   'vocabulary-home': vocabularyPool([TISCH, LAMPE, STUHL]),
 }
 
+/** What practice needs of each node of `pools`: its pool, and that it is no recognise-only node. */
+function sourcesOf(pools: Record<string, Question[]>): Record<string, PracticeSource> {
+  return Object.fromEntries(Object.entries(pools).map(([nodeId, pool]) => [nodeId, { pool, recogniseOnly: false }]))
+}
+
 /** Progress in which each of `missed` ("node: question id or word") was missed on `day`. */
 function missedOn(day: number, missed: string[], progress = emptyProgress()): Progress {
   return missed.reduce((now, name) => {
@@ -52,7 +58,7 @@ const named = (points: ReturnType<typeof weakPoints>) => points.map((point) => `
 
 /** Starts practice of every weak point of `progress`. */
 function practiceOf(progress: Progress, seed = 1): WeakPointsPractice {
-  return practiceOfWeakPoints(weakPoints(progress), POOLS, seededRandom(seed))
+  return practiceOfWeakPoints(weakPoints(progress), sourcesOf(POOLS), seededRandom(seed))
 }
 
 /** The practice after `answer` to the question it asks now. */
@@ -110,11 +116,21 @@ test('practice asks a weak word by one of its two questions, from German or into
   expect([...types].sort()).toEqual(['meaning-of-word', 'word-for-meaning'])
 })
 
+test('practice never asks a word of a recognise-only node into German', () => {
+  const progress = missedOn(DAY, ['vocabulary-home: Tisch', 'vocabulary-home: Lampe'])
+  const sources = { 'vocabulary-home': { pool: POOLS['vocabulary-home'] ?? [], recogniseOnly: true } }
+
+  for (let seed = 1; seed <= 20; seed += 1) {
+    const { round } = practiceOfWeakPoints(weakPoints(progress), sources, seededRandom(seed))
+    expect(round.questions.map((question) => question.type)).toEqual(['meaning-of-word', 'meaning-of-word'])
+  }
+})
+
 test('a weak point whose question the pool does not have any more is not asked', () => {
   const progress = missedOn(DAY, ['grammar-001: q3', 'grammar-001: q5'])
   const changed = { ...POOLS, 'grammar-001': questions(40).filter((question) => question.id !== 'q3') }
 
-  const practice = practiceOfWeakPoints(weakPoints(progress), changed, seededRandom(1))
+  const practice = practiceOfWeakPoints(weakPoints(progress), sourcesOf(changed), seededRandom(1))
 
   expect(named(practice.asked)).toEqual(['grammar-001: q5'])
 })
@@ -190,7 +206,7 @@ test('a word right only at the second try in practice is a miss: nothing is save
   const tisch = vocabularyPool([TISCH, LAMPE, STUHL]).filter((question) => question.type === 'word-for-meaning')
   let progress = missedOn(DAY, ['vocabulary-home: Tisch'])
   progress = applyAnswer(progress, 'vocabulary-home', tisch[0] as Question, 'right', DAY + 1)
-  const start = practiceOfWeakPoints(weakPoints(progress), { 'vocabulary-home': tisch }, seededRandom(1))
+  const start = practiceOfWeakPoints(weakPoints(progress), sourcesOf({ 'vocabulary-home': tisch }), seededRandom(1))
 
   const nearMiss = answered(start, 'Tisch')
   const waiting = applyPracticeAnswer(progress, nearMiss, DAY + 2)

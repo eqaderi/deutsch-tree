@@ -12,6 +12,12 @@ export function StateMark({ state }: { state: NodeState | 'coming-soon' }) {
   return <span className={`mark mark-${state}`} aria-hidden="true" />
 }
 
+/** What leads to a topic that is not done: "Start", or "Continue" for a topic in progress. */
+export function StartOrContinue({ nodeId }: { nodeId: string }) {
+  const { strings } = useLanguage()
+  return nodeState(useProgress(), nodeId) === 'in-progress' ? strings.continueTopic : strings.start
+}
+
 /**
  * One topic in a list: its state as a mark and a word, a link to its page
  * and, beside it, a link straight to its test. A topic that is not written
@@ -61,7 +67,7 @@ export function NodeRow({ node, isNext = false }: { node: NodeSummary; isNext?: 
               <span className="row-state">{strings.done}</span>
             ) : (
               <span className={isNext ? 'pill pill-next' : 'pill'}>
-                {state === 'in-progress' ? strings.continueTopic : strings.start}
+                <StartOrContinue nodeId={node.id} />
               </span>
             )}
             {needsAnotherLook(progress, node.id) && <span className="pill">{strings.needsAnotherLook}</span>}
