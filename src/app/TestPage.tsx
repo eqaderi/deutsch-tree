@@ -7,6 +7,7 @@ import {
   answerRound,
   applyRound,
   askable,
+  askedInARound,
   isDone,
   type Round,
   roundAsking,
@@ -53,7 +54,7 @@ export function TestPage() {
       node={node}
       pool={node.content.questions}
       attemptSize={node.content.attemptSize}
-      made={practice.questions}
+      made={askedInARound(practice.questions)}
     />
   )
 }
@@ -64,7 +65,7 @@ interface NodeTestProps {
   pool: Question[]
   /** How many of them one round draws. */
   attemptSize: number
-  /** The made questions of the node: its listening questions. */
+  /** The made questions of the node that a round asks (`askedInARound`): its listening questions. */
   made: MadeQuestion[]
 }
 

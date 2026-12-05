@@ -976,9 +976,9 @@ round asks another set; a vocabulary node holds more words than its
 
 ### Listening questions are made, not written
 
-A round also asks by ear, and nobody writes those questions. The pipeline
-makes them from what a published node already has, with the recordings it
-already has:
+A round also asks by ear, and a node check also asks for whole sentences,
+and nobody writes those questions. The pipeline makes them from what a
+published node already has, with the recordings it already has:
 
 - **Hear and choose the meaning**, from each example of a grammar node and
   each example of a phrase: the learner hears the sentence and chooses its
@@ -992,11 +992,25 @@ already has:
   the word with its article and chooses its meaning, among the meanings its
   written question offers.
 
+- **Hear and type**, from each example of a grammar node and each example
+  of a phrase that has eight words at most and writes no number in digits:
+  the learner hears the sentence and types it. Capitals, commas and the
+  marks at the end are not required. A recognise-only node gets none.
+- **Say it in German**, from each example of a grammar node and each
+  example of a phrase: the learner reads the English or Persian translation,
+  says the German, then sees and hears the example and marks their own
+  answer. The app checks no text, so the translation must be one that leads
+  to the example, and no other answer needs to be listed. A recognise-only
+  node gets none.
+
 A round of a grammar or phrases node adds two heard sentences to its draw; a
-round of a vocabulary node asks three of its words by ear. They are in no
-pool: the blind review does not cover them, and changing an example needs no
-new review. Nothing is to be done for them in a node file. To give a node
-more listening questions, give it more examples.
+round of a vocabulary node asks three of its words by ear. A node check
+(the three questions of a done grammar or phrases node in today's practice)
+asks a sentence to type or to say, from the second check of the node on.
+They are in no pool: the blind review does not cover them, and changing an
+example needs no new review. Nothing is to be done for them in a node file.
+To give a node more of them, give it more examples; a short example (eight
+words at most, numbers written as words) can also be typed by ear.
 
 ## A published exam-part node
 

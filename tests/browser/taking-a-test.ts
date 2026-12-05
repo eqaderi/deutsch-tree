@@ -8,8 +8,9 @@
  * The answer key comes from the fixture node files, read here on their own;
  * the app only ever gets the compiled bundle. Which question is on screen is
  * told by its "report a problem" link, which names the node and the question.
- * The listening questions are made by the content pipeline, so their key is
- * what the pipeline makes of the fixture content.
+ * The made questions (the listening questions, and a sentence to say in
+ * German) are made by the content pipeline, so their key is what the
+ * pipeline makes of the fixture content.
  */
 import { readdir, readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
@@ -69,13 +70,22 @@ export type FixtureQuestion = FixtureQuestionBase &
         /** The German of the right option. */
         answer: string
       }
+    // Listening, made by the pipeline: a short example is heard and typed. The prompt is the sentence, and the answer.
+    | { type: 'hear-and-type'; prompt: string; audio: Spoken }
+    // Made by the pipeline: the translation of an example is read, the German (the prompt) said, and the answer marked.
+    | { type: 'say-it-in-german'; prompt: string; audio: Spoken; meaning: { en: string; fa: string } }
   )
 
 /** A listening question: the learner hears its German and does not read it. */
-export type HeardFixtureQuestion = FixtureQuestionOf<'hear-a-word' | 'hear-and-choose'>
+export type HeardFixtureQuestion = FixtureQuestionOf<'hear-a-word' | 'hear-and-choose' | 'hear-and-type'>
 
 export function isHeard(question: FixtureQuestion): question is HeardFixtureQuestion {
-  return question.type === 'hear-a-word' || question.type === 'hear-and-choose'
+  return question.type === 'hear-a-word' || question.type === 'hear-and-choose' || question.type === 'hear-and-type'
+}
+
+/** A question that the learner marks themselves: its marks are its buttons, and there is nothing to check. */
+export function isMarkedByLearner(question: FixtureQuestion): question is FixtureQuestionOf<'say-it-in-german'> {
+  return question.type === 'say-it-in-german'
 }
 
 export type FixtureQuestionOf<Type extends FixtureQuestion['type']> = Extract<FixtureQuestion, { type: Type }>
@@ -113,6 +123,11 @@ export interface TestWords {
   yourSentence: string
   /** Names the pieces of a word ordering question. */
   wordsToPlace: string
+  /** "Say it in German": the button that opens the German sentence, and the three marks. */
+  showTheGerman: string
+  hadIt: string
+  almost: string
+  notYet: string
 }
 
 export const ENGLISH: TestWords = {
@@ -130,6 +145,10 @@ export const ENGLISH: TestWords = {
   notCorrect: 'Not correct',
   yourSentence: 'Your sentence',
   wordsToPlace: 'Words',
+  showTheGerman: 'Show the German sentence',
+  hadIt: 'I had it',
+  almost: 'Almost',
+  notYet: 'Not yet',
 }
 
 export const PERSIAN: TestWords = {
@@ -147,6 +166,10 @@ export const PERSIAN: TestWords = {
   notCorrect: 'غلط',
   yourSentence: 'جملهٔ شما',
   wordsToPlace: 'کلمه‌ها',
+  showTheGerman: 'نمایش جملهٔ آلمانی',
+  hadIt: 'درست گفتم',
+  almost: 'تقریباً',
+  notYet: 'هنوز نه',
 }
 
 function persianDigits(value: number): string {
@@ -264,6 +287,8 @@ export function germanShown(question: FixtureQuestion): string[] {
   if (question.type === 'word-for-meaning') return []
   // A listening question plays its German and does not show it.
   if (isHeard(question)) return []
+  // The learner reads the sentence in their own language; the German comes when they open it.
+  if (isMarkedByLearner(question)) return []
   return [question.prompt]
 }
 
@@ -383,7 +408,13 @@ export async function giveAnswer(
     case 'typed-answer':
     case 'typed-gap-fill':
     case 'word-for-meaning':
+    case 'hear-and-type':
       await answerField(page).fill(textGiven(question, how))
+      return
+    case 'say-it-in-german':
+      // The learner opens the German sentence and marks their own answer: the mark is the answer, given at once.
+      await showTheGerman(page, words).click()
+      await selfMark(page, how === 'right' ? words.hadIt : words.notYet).click()
       return
     case 'word-order':
       for (const piece of orderGiven(question, how)) await wordOrder(page, words).piece(piece).click()
@@ -407,7 +438,12 @@ export async function expectAnswerGiven(
     case 'typed-answer':
     case 'typed-gap-fill':
     case 'word-for-meaning':
+    case 'hear-and-type':
       await expect(answerField(page)).toHaveValue(textGiven(question, how))
+      return
+    case 'say-it-in-german':
+      // The mark is the verdict of the feedback.
+      await expect(feedback(page)).toContainText(how === 'right' ? words.hadIt : words.notYet)
       return
     case 'word-order': {
       const [first = '', ...rest] = orderGiven(question, how)
@@ -443,6 +479,10 @@ export function rightAnswerText(question: FixtureQuestion, words = ENGLISH): str
           words.language === 'de' ? 'en' : words.language
         ] ?? ''
       )
+    case 'hear-and-type':
+    case 'say-it-in-german':
+      // The German sentence itself.
+      return question.prompt
     case 'word-order':
       return sentenceOf(orderGiven(question, 'right'), question.end)
     case 'matching':
@@ -483,6 +523,25 @@ export function checkButton(page: Page, words = ENGLISH): Locator {
   return page.getByRole('button', { name: words.check, exact: true })
 }
 
+/** "Say it in German": the button that opens the German sentence. */
+export function showTheGerman(page: Page, words = ENGLISH): Locator {
+  return page.getByRole('button', { name: words.showTheGerman, exact: true })
+}
+
+/** "Say it in German": one of the three marks, by its name. They are there once the German sentence is open. */
+export function selfMark(page: Page, name: string): Locator {
+  return page.getByRole('main').locator('fieldset').getByRole('button', { name, exact: true })
+}
+
+/**
+ * What tells that a question waits for its answer: the button that checks
+ * it, or for a question that the learner marks themselves the button that
+ * opens the German sentence.
+ */
+export function waitsForAnswer(page: Page, words = ENGLISH): Locator {
+  return checkButton(page, words).or(showTheGerman(page, words))
+}
+
 /** Has the answer to the question on screen checked, and waits for its feedback. */
 export async function checkAnswer(page: Page, words = ENGLISH): Promise<void> {
   await checkButton(page, words).click()
@@ -503,7 +562,7 @@ export async function goOn(page: Page, words = ENGLISH): Promise<'question' | 'r
     return 'result'
   }
   await next.click()
-  await expect(checkButton(page, words)).toBeVisible()
+  await expect(waitsForAnswer(page, words)).toBeVisible()
   return 'question'
 }
 
@@ -515,7 +574,9 @@ export async function answerAndGoOn(
   words = ENGLISH,
 ): Promise<'question' | 'result'> {
   await giveAnswer(page, question, how, words)
-  await checkAnswer(page, words)
+  // The learner's own mark is the answer and its check in one.
+  if (isMarkedByLearner(question)) await expect(feedback(page)).not.toBeEmpty()
+  else await checkAnswer(page, words)
   return goOn(page, words)
 }
 
@@ -544,7 +605,7 @@ export async function takeTest(
   const met: FixtureQuestion[] = []
   // A round of ten with every question missed once is twenty answers; this only stops a round that never ends.
   for (let answers = 0; answers < 500; answers += 1) {
-    await expect(checkButton(page, words)).toBeVisible()
+    await expect(waitsForAnswer(page, words)).toBeVisible()
     const question = await questionOnScreen(page)
     if (node !== null) expect(question.node).toBe(node)
     const seen = await isAskedAgain(page, words)
