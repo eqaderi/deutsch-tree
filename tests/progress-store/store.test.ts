@@ -1,20 +1,34 @@
 import { expect, test } from 'vitest'
 import type { Question } from '../../src/content-model/index.ts'
 import {
+  answerRound,
   applyAnswer,
   applyAttempt,
   applyEnteredScore,
+  applyRound,
+  applySessionAnswer,
   emptyProgress,
   enteredScores,
   isDone,
   officialExamScores,
+  type Progress,
+  type Round,
   recordOfficialExamScores,
+  rightAnswer,
+  startSession,
+  thingsInReview,
   vocabularyPool,
   weakPoints,
 } from '../../src/learning-engine/index.ts'
-import { createProgressStore, type KeyValueStorage } from '../../src/progress-store/index.ts'
+import {
+  createProgressStore,
+  exportProgress,
+  importProgress,
+  type KeyValueStorage,
+} from '../../src/progress-store/index.ts'
 import { questions } from '../learning-engine/questions.ts'
-import { LAMPE, TISCH } from '../learning-engine/words.ts'
+import { seededRandom } from '../learning-engine/random.ts'
+import { HOME, LAMPE, STUHL, TISCH, word } from '../learning-engine/words.ts'
 
 /** Browser storage as the store sees it: text kept under a key. */
 function browserStorage(saved: Record<string, string> = {}): KeyValueStorage & { saved: Record<string, string> } {
@@ -83,6 +97,101 @@ test('what is in review is saved compactly: a few numbers for each thing', () =>
   expect(storage.saved['deutsch-tree:progress']).toBe(
     '{"version":5,"nodes":{},"officialExams":{},"mockExams":[],"voice":"kerstin","review":{"grammar-001":{"questions":{"q1":[0,20793,0,20792]}}}}',
   )
+})
+
+/**
+ * The progress after the round of a vocabulary node of these words ended on
+ * `day`: it asked the first word, which was missed once, and every word of
+ * the node is in review.
+ */
+function vocabularyDone(nodeId: string, words: Parameters<typeof vocabularyPool>[0], day: number, progress: Progress) {
+  const pool = vocabularyPool(words)
+  const [first] = pool as [Question]
+  const start: Round = { of: 'node', questions: [first], queue: [0], answered: [] }
+  const round = answerRound(answerRound(start, undefined), rightAnswer(first))
+  return applyRound(progress, nodeId, round, day, pool)
+}
+
+test('the words of a done vocabulary node are still in review when the app starts again: step, due day and last answer', () => {
+  const pool = vocabularyPool([TISCH, LAMPE, STUHL])
+  const storage = browserStorage()
+  const store = createProgressStore(storage)
+  store.update((progress) => vocabularyDone('vocabulary-home', [TISCH, LAMPE, STUHL], 20792, progress))
+  // The next day a session asks "Tisch", which the round missed, and the answer is right.
+  const tisch = thingsInReview(store.get()).filter((thing) => thing.key === 'Tisch')
+  const session = startSession(tisch, { 'vocabulary-home': { pool, recogniseOnly: false } }, seededRandom(1))
+  const answered = { ...session, round: answerRound(session.round, 'der Tisch') }
+  store.update((progress) => applySessionAnswer(progress, answered, 20793))
+
+  const afterReload = createProgressStore(storage).get()
+
+  expect(afterReload).toEqual(store.get())
+  expect(thingsInReview(afterReload).map(({ key, review }) => ({ key, ...review }))).toEqual([
+    { key: 'Tisch', step: 1, due: 20796, last: 'right', lastOn: 20793 },
+    { key: 'Lampe', step: 1, due: 20795 },
+    { key: 'Stuhl', step: 1, due: 20795 },
+  ])
+  // Compactly: a few numbers for each word.
+  expect(storage.saved['deutsch-tree:progress']).toContain(
+    '"review":{"vocabulary-home":{"words":{"Tisch":[1,20796,1,20793],"Lampe":[1,20795],"Stuhl":[1,20795]}}}',
+  )
+})
+
+/** Browser storage with room for `room` characters under one key, as a browser that is nearly full. */
+function nearlyFullStorage(room: number): KeyValueStorage & { saved: Record<string, string>; room: number } {
+  const storage = {
+    saved: {} as Record<string, string>,
+    room,
+    getItem: (key: string) => storage.saved[key] ?? null,
+    setItem: (key: string, value: string) => {
+      if (value.length > storage.room) throw new DOMException('The quota has been exceeded.', 'QuotaExceededError')
+      storage.saved[key] = value
+    },
+  }
+  return storage
+}
+
+/** A vocabulary node of two hundred invented words. */
+const MANY_WORDS = Array.from({ length: 200 }, (_, index) => word({ word: `Wort${index + 1}`, class: 'adverb' }))
+
+test('when the progress does not fit in the browser’s storage, the store says so and drops nothing', () => {
+  const storage = nearlyFullStorage(1000)
+  const store = createProgressStore(storage)
+  let heard = 0
+  store.subscribe(() => {
+    heard += 1
+  })
+
+  store.update((progress) => vocabularyDone('vocabulary-home', HOME, 20792, progress))
+  expect(store.saveFailed()).toBe(false)
+  const fitted = store.get()
+
+  store.update((progress) => vocabularyDone('vocabulary-many', MANY_WORDS, 20793, progress))
+
+  // The learner is told, and what the app holds is whole: "done" and every word in review.
+  expect(store.saveFailed()).toBe(true)
+  expect(heard).toBe(2)
+  expect(isDone(store.get(), 'vocabulary-many')).toBe(true)
+  expect(thingsInReview(store.get())).toHaveLength(HOME.length + MANY_WORDS.length)
+  // So a progress file exported now holds all of it.
+  const file = importProgress(exportProgress(store.get(), new Date(2026, 11, 5), 'A backup.').text)
+  expect(file).toMatchObject({ ok: true, progress: store.get() })
+  // And storage still holds the last progress that fitted, whole: nothing was written by halves.
+  expect(createProgressStore(storage).get()).toEqual(fitted)
+})
+
+test('once there is room again, the next change is saved whole and the store has nothing to warn of', () => {
+  const storage = nearlyFullStorage(1000)
+  const store = createProgressStore(storage)
+  store.update((progress) => vocabularyDone('vocabulary-many', MANY_WORDS, 20793, progress))
+  expect(store.saveFailed()).toBe(true)
+
+  storage.room = 100_000
+  store.update(passGrammar1)
+
+  expect(store.saveFailed()).toBe(false)
+  expect(createProgressStore(storage).get()).toEqual(store.get())
+  expect(thingsInReview(createProgressStore(storage).get())).toHaveLength(MANY_WORDS.length)
 })
 
 test('progress saved by version 1 of the app loads', () => {
@@ -156,9 +265,13 @@ test('progress works for the visit when the browser refuses to store anything', 
 
   for (const storage of [refusing, null]) {
     const store = createProgressStore(storage)
+    // Nothing was done yet, so nothing is unsaved.
+    expect(store.saveFailed()).toBe(false)
     store.update(passGrammar1)
 
     expect(isDone(store.get(), 'grammar-001')).toBe(true)
+    // It lasts only until the page is closed, and the store says so.
+    expect(store.saveFailed()).toBe(true)
   }
 })
 
@@ -185,6 +298,8 @@ test('progress saved by a newer version of the app is left alone, not overwritte
 
   // The app says why, and still works for the visit.
   expect(store.problem).toBe('newer-version')
+  // That problem has its own notice: the store does not also report a failed save.
+  expect(store.saveFailed()).toBe(false)
   store.update(passGrammar1)
   expect(isDone(store.get(), 'grammar-001')).toBe(true)
   expect(storage.saved).toEqual({ 'deutsch-tree:progress': fromTheFuture })

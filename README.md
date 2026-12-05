@@ -44,11 +44,11 @@ ending, because the pipeline runs directly in Node.
 | `src/content-pipeline/` | Node files in, compiled bundle and report out. `cli.ts` is the command; `vite-plugin.ts` runs it inside the build and the dev server. `checks/` holds one file per rule that the schema cannot state; `persian-texts.ts` lists the Persian texts of a node and holds every Persian rule for one text (`persianProblem`). |
 | `src/search/` | Search as pure functions: the node summaries and the search data of one language in, the nodes found for a query out. It decides how typed text meets content (umlauts, capitals, Persian letter forms). No interface, no loading. |
 | `src/vocabulary-scope/` | Which words are in scope: the extracted word lists in, the scope list in `content/vocabulary/` out. `SCOPE_RULE` is the one setting that decides it. `approval.ts` writes the lists of the vocabulary approval document. |
-| `src/learning-engine/` | The rules of learning as pure functions: draw a round, check each answer, bring a missed question back, save what a round missed and say which misses are still weak points, score a practice task, apply a result to progress, name the milestones reached. No interface, no storage, no clock; randomness and the day are passed in. |
+| `src/learning-engine/` | The rules of learning as pure functions: draw a round, check each answer, bring a missed question back, save what a round missed and say which misses are still weak points, put the words of a done vocabulary node into review and draw a session of what is due, score a practice task, apply a result to progress, name the milestones reached. No interface, no storage, no clock; randomness and the day are passed in. |
 | `src/assistant-grading/` | Writing and speaking, which the app cannot score: the official marking criteria (`criteria.ts`), the task as the learner reads it, the prompt to paste into an AI assistant, and the rule for the score out of 100. Pure functions on a task; the app calls no AI service. |
 | `src/audio/` | German in the compiled content to the audio files that say it: `speakable` writes numbers as words and respells what the voice misreads (`pronunciations.ts`), `spoken` gives a piece of German one person says its key in each voice a learner may choose and `spokenBy` a dialogue line its key in its speaker's voice, `spokenItems` finds everything a page can play, `generateAudio` makes the missing files with a voice engine passed in (`piper.ts`), and `cli.ts` is the command. The voices are in `src/content-model/audio.ts`. |
 | `src/anki-export/` | Vocabulary words in, the text of a file that Anki imports out. Pure functions; the app saves the file in the browser. |
-| `src/progress-store/` | Keeps progress in browser storage, with a version number, and writes and reads the progress file a learner exports. It reads every older version and refuses a newer one. It only stores; the learning engine decides how progress changes. |
+| `src/progress-store/` | Keeps progress in browser storage, with a version number, and writes and reads the progress file a learner exports. It reads every older version and refuses a newer one, and says when the browser could not keep a change. It only stores; the learning engine decides how progress changes. |
 | `src/app/` | App shell: routes, tree, node page, test, backup, search page, overview page. `styles.css` holds the design tokens. `progress.ts` gives components the progress. |
 | `src/language/` | Interface strings in English, Persian and simple German, the language in use and the page direction. Components take every word from here. `persian-spelling.ts` holds the spelling rules of `content/persian-style.md` that a program can check, for content and strings alike. |
 | `tests/fixtures/content/` | Small invented content that tests run on. Tests of code never depend on the real content. |
@@ -79,7 +79,7 @@ build time, each only on the page that shows it:
 | File | Holds | Fetched by |
 |---|---|---|
 | `content/index.json` | The chapters and every node's summary, both in curriculum order. | Every page. |
-| `content/nodes/<id>.json` | One node's page. | That node's page and its test. |
+| `content/nodes/<id>.json` | One node's page. | That node's page and its test; the weak-points page and a session of today's practice, for the topics they ask about. |
 | `content/checkpoints/<level>.json` | The pool of every published topic of the level that has one (`checkpoint-data.ts`). | That level's checkpoint (`#/checkpoint/<level>`). |
 | `content/official-mock-exams.json` | The exams the readiness view links to. | The readiness view (`#/readiness`) and the exam stop that ends the tree's last level. |
 | `content/mock-exams.json` | The original mock exams: title, status and modules of each. | The list of mock exams (`#/mock-exams`) and a module's page. |
@@ -160,6 +160,45 @@ GitHub Pages and from a local folder.
   day count once. A missed question is removed when it stops being a weak
   point; a word stays in review at its step, and is just not listed.
   `unmarkDone` removes everything a node has in review.
+- **Word review.** Ending the round of a vocabulary node puts every word of
+  the node into review, also the words the round did not ask:
+  `applyRound(progress, nodeId, round, day, pool)` takes the node's pool for
+  that and calls `enterReview(progress, nodeId, pool, day)` after the misses
+  are saved. A word that is not in review yet enters at the step of a word
+  that was not missed (due in 3 days); a word that is there already stays
+  where it stands, so the words the round has just missed keep their miss
+  (due the next day, and weak points), and a later round of a done node
+  only adds what is missing. `thingsInReview(progress)` is everything in
+  review, each as a `ThingInReview` (its node, `word` or
+  `missed-question`, its key, its `Review`); the weak points are the ones
+  of them that `isWeakPoint` names. Un-marking the node takes its words out.
+- **Today's practice** is `#/practice` (`src/app/TodaysPracticePage.tsx`):
+  one short session of what is due. `reviewable(nodes, progress)` is what
+  it can ask of (the things in review of the published nodes of the
+  index); `questionsDue(reviewable(…), day)` is the number in the tree's
+  panel, and `drawSession(reviewable(…), day, random)` the things of one
+  session: the most overdue first, 30 questions at most, equally overdue
+  things mixed. The page then loads the topics of those things and calls
+  `startSession(things, sources, random)`, where a `SessionSource` is a
+  topic's pool and whether it is recognise-only. A missed question is
+  asked as it was. A word is asked by its meaning (`meaning-of-word`) and
+  into German (`word-for-meaning`) in turn, and its step says whose turn it
+  is, so nothing more is saved for it: every right answer is one step and
+  one way on, and a word at the first step, where a miss puts it, is asked
+  into German, with its article. A recognise-only node is never asked into
+  German. The session's round is `of: 'practice'`, as practice of the weak
+  points: `RoundRun` checks each answer at once, a near miss gets its
+  second try, and a miss is asked once more and no third time.
+  `applySessionAnswer(progress, session, day)` saves each answer as it is
+  given, through `reviewed`: right at the first try is one step on, a miss
+  (also right only at the second try) goes back to the first step and is
+  due the next day, and a missed question leaves review after the right
+  answers of two days. The answer to a miss that is asked once more
+  changes nothing. A session is not kept: one that is left is over, and
+  the next visit draws from what is still due. What a topic does not have
+  any more (`Session.gone`) is taken out of review (`takeOutOfReview`), or
+  it would be due for ever. The end of a session offers another session
+  when more is due, and always the next recommended topic.
 - **The weak-points page** is `#/weak-points` (`src/app/WeakPointsPage.tsx`),
   linked beside search and the grammar overview on every page
   (`ReferenceLinks.tsx`); the tree has no panel for it.
@@ -244,7 +283,8 @@ GitHub Pages and from a local folder.
 - Every rule is in `src/learning-engine/index.ts`: for a round `startRound`,
   `answerRound`, `roundResult` and `applyRound`; for the weak points
   `applyAnswer`, `weakPointsByNode`, `practiceOfWeakPoints` and
-  `applyPracticeAnswer`; for a practice task
+  `applyPracticeAnswer`; for today's practice `enterReview`, `reviewable`,
+  `startSession` and `applySessionAnswer`; for a practice task
   `nextTask`, `passMark`, `scoreAttempt` and `applyAttempt`; `checkAnswer`
   and `isDone`; and for a checkpoint `drawCheckpoint`, `checkpointRound` and
   `scoreCheckpoint`. Components call these and hold no rule of their own.
@@ -352,13 +392,22 @@ GitHub Pages and from a local folder.
   that is saved in a shorter form than the engine holds it has a writer in
   `WRITERS` beside its reader: `review` (saved since version 5) writes each
   thing in review as `[step, due day]` or `[step, due day, last answer, day
-  of it]`, with 1 for right and 0 for a miss. The same top of the file says
-  when an addition to `review` needs a new version. A field
+  of it]`, with 1 for right and 0 for a miss. The words of the done
+  vocabulary nodes are saved in that form too, so version 5 holds them. The
+  same top of the file says when an addition to `review` needs a new
+  version. A field
   inside a node that may be absent (`scores`, the scores typed in for a
   writing or speaking node) is a line in `readNodes` and needs no new version.
 - An app never loads progress from a newer version than its own: an import is
   refused with the reason, and such progress found in browser storage is left
   untouched while the page asks for a reload.
+- Progress is written to browser storage whole or not at all. When it cannot
+  be written, because the storage is full or switched off, nothing is
+  dropped to make it fit: the store keeps all of it for the visit and
+  `saveFailed()` is true until a change is saved again. Every page then
+  shows a notice (`NotSavedNotice` in `App.tsx`, through `useSaveFailed`)
+  that leads to the backup page, where the whole progress can still be
+  exported.
 - After a milestone the tree suggests a backup once (`BackupSuggestion.tsx`).
   What a milestone is, is `milestonesReached` in the learning engine, worked
   out from the content index: every published topic of a level done, or
@@ -439,6 +488,11 @@ The rules are in the learning engine, like every rule. The tree
 - Above the route the tree shows the next topic and at most one note: the
   first-visit steps while the learner has no progress, the backup suggestion
   once they have a milestone. A new note must not make a third panel there.
+- The panel of the next topic also holds today's practice while something is
+  due: the number of questions (`questionsDue(reviewable(nodes, progress),
+  today())`) and the button to `#/practice`. With nothing due the panel
+  shows only the next topic. It is one panel, and today's practice gets no
+  panel of its own.
 - A row of a topic, in the tree or in another list, is `NodeRow`
   (`src/app/NodeRow.tsx`).
 - A setting of the device that is not progress (the dismissed first-visit
@@ -446,9 +500,11 @@ The rules are in the learning engine, like every rule. The tree
   and stays out of the progress store. The voice is the exception (ticket
   #41): it is `voice` in the progress (saved since version 4), so that an
   export carries it to another device; `hasProgress` does not count it.
-- The tree has no streaks, points, reminders or daily goals, and a browser
-  test keeps it so. ("Weak points", the link to the learner's misses, is
-  the one use of the word that test lets through.)
+- The tree has no streaks, points, badges, reminders or daily goals, and a
+  browser test keeps it so, also on a day when today's practice has
+  something due: it is an offer, and a day that was missed costs nothing.
+  ("Weak points", the link to the learner's misses, is the one use of the
+  word that test lets through.)
 
 ## Review: when a learned thing comes back
 
@@ -457,10 +513,11 @@ questions before it is published (`pnpm review:pool`) is another thing.
 
 - The schedule is `src/learning-engine/review.ts`, exported by the learning
   engine's `index.ts` like every rule. Pure functions: the day and the
-  randomness are passed in. So far the saved misses use it ("Saved misses
-  and the weak points" above): the progress keeps a `Review` for each, and
-  the weak-points page practises them. Today's practice, which asks what is
-  due, does not exist yet.
+  randomness are passed in. The saved misses and the words of the done
+  vocabulary nodes use it ("Saved misses and the weak points", "Word review"
+  and "Today's practice" above): the progress keeps a `Review` for each, the
+  weak-points page practises the misses, and today's practice asks what is
+  due. The node check of a grammar or phrases node is not built yet.
 - Three kinds of thing can be in review (`ReviewKind`): a word of a done
   vocabulary node, the node check of a done grammar or phrases node, and a
   missed question. Each has a `Review`: its step, the day it is due, and how
@@ -694,6 +751,12 @@ questions before it is published (`pnpm review:pool`) is another thing.
 - A journey that takes a practice task uses `tests/browser/taking-a-task.ts`
   with the part (`READING` or `LISTENING`); one that hears German records
   what plays with `listen` in `tests/browser/listening.ts`.
+- A journey that begins with progress from earlier visits (done topics,
+  questions that are due) uses `tests/browser/saved-progress.ts`:
+  `progressWithMisses(day, { 'grammar-001': 3 })` builds it with the
+  learning engine, and `startWithProgress(page, progress)` opens the tree on
+  it. The day moves with `page.clock.setFixedTime`; a journey about review
+  sets it before its first step.
 - One question type: `tests/content-pipeline/extra-question.ts` adds one
   question to the fixture pool and gives back what the pipeline makes of it;
   `review-sheet.ts` holds a reviewer's answers to the fixture pool.

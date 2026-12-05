@@ -2,7 +2,15 @@ import { Fragment, use, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { type ChapterSummary, NODE_KINDS, type NodeKind, type NodeSummary } from '../content-model/index.ts'
 import { useLanguage } from '../language/index.tsx'
-import { countNodes, hasProgress, nextRecommended, nodeState, youAreHere } from '../learning-engine/index.ts'
+import {
+  countNodes,
+  hasProgress,
+  nextRecommended,
+  nodeState,
+  questionsDue,
+  reviewable,
+  youAreHere,
+} from '../learning-engine/index.ts'
 import { BackupSuggestion } from './BackupSuggestion.tsx'
 import { CheckpointStop, givesToCheckpoint } from './CheckpointPage.tsx'
 import { loadIndex } from './content.ts'
@@ -13,6 +21,7 @@ import { KindLabel } from './KindLabel.tsx'
 import { NodeRow } from './NodeRow.tsx'
 import { PageTitle } from './PageTitle.tsx'
 import { useProgress } from './progress.ts'
+import { today } from './today.ts'
 import { rememberTreeView, treeAddress } from './treeAddress.ts'
 
 /**
@@ -69,9 +78,14 @@ export function TreePage() {
       {/*
         Above the route there is the next topic and at most one note. The steps are for a learner
         who has not started; the backup suggestion needs done topics. So the two never meet.
+        Today's practice is no panel of its own: it stands in the panel of the next topic.
       */}
       {!hasProgress(progress) && <FirstSteps />}
-      <NextTopic node={next} chapter={chapters.find((chapter) => chapter.id === next?.chapter)} />
+      <NextTopic
+        node={next}
+        chapter={chapters.find((chapter) => chapter.id === next?.chapter)}
+        due={questionsDue(reviewable(nodes, progress), today())}
+      />
       <BackupSuggestion />
 
       <nav className="strip" aria-label={strings.levels}>
@@ -188,8 +202,20 @@ function FirstSteps() {
   )
 }
 
-/** The one obvious next step: the next recommended topic, wherever it is in the tree, whatever the tree shows. */
-function NextTopic({ node, chapter }: { node: NodeSummary | undefined; chapter: ChapterSummary | undefined }) {
+interface NextTopicProps {
+  node: NodeSummary | undefined
+  chapter: ChapterSummary | undefined
+  /** How many questions today's practice has: what is due in review. */
+  due: number
+}
+
+/**
+ * The one obvious next step: the next recommended topic, wherever it is in
+ * the tree, whatever the tree shows. The same panel holds today's practice
+ * while something is due: the number of questions and the button that starts
+ * a session. With nothing due it shows only the next topic.
+ */
+function NextTopic({ node, chapter, due }: NextTopicProps) {
   const { language, strings } = useLanguage()
   const progress = useProgress()
   return (
@@ -224,6 +250,17 @@ function NextTopic({ node, chapter }: { node: NodeSummary | undefined; chapter: 
             )}
           </div>
         </>
+      )}
+      {due > 0 && (
+        <div className="todays-practice">
+          <div>
+            <h3 className="cap">{strings.todaysPractice}</h3>
+            <p id="todays-practice-due">{strings.questionsDue(due)}</p>
+          </div>
+          <Link to="/practice" className="btn" aria-describedby="todays-practice-due">
+            {strings.startTodaysPractice}
+          </Link>
+        </div>
       )}
     </section>
   )

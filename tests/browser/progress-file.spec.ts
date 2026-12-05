@@ -257,6 +257,41 @@ test('an app that finds progress from a newer version says so and leaves it unto
   expect(await savedText(page)).toBe(fromTheFuture)
 })
 
+test('when the browser has no room for the progress, every page says so, and the progress is whole and can be exported', async ({
+  page,
+}, testInfo) => {
+  // This browser's storage is full: it refuses to keep the progress.
+  await page.addInitScript((key) => {
+    const setItem = Storage.prototype.setItem
+    Storage.prototype.setItem = function (name: string, value: string) {
+      if (name === key) throw new DOMException('The quota has been exceeded.', 'QuotaExceededError')
+      setItem.call(this, name, value)
+    }
+  }, STORAGE_KEY)
+  await page.goto('./#/node/grammar-001/test')
+  await expect(page.getByRole('alert')).toHaveCount(0)
+
+  // The round ends, the topic is done, and that could not be saved.
+  await takeTest(page, () => 'right')
+  const warning = page.getByRole('alert')
+  await expect(warning).toContainText('Your progress could not be saved in this browser')
+  expect(await savedText(page)).toBeNull()
+
+  // Nothing was dropped: the tree shows the topic done, and the warning leads to the export, which holds it.
+  await page.getByRole('link', { name: 'All topics' }).click()
+  await expect(topicInTree(page)).toContainText('Done')
+  await expect(warning).toBeVisible()
+  await warning.getByRole('link', { name: 'Back up progress' }).click()
+  await expect(page.getByRole('main')).toContainText('1 topic done')
+  const downloading = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export progress' }).click()
+  const path = testInfo.outputPath('kept.json')
+  await (await downloading).saveAs(path)
+  expect(JSON.parse(await readFile(path, 'utf8'))).toMatchObject({
+    nodes: { 'grammar-001': { done: true, attempts: 1 } },
+  })
+})
+
 test('the backup page fits a phone in Persian, with the file name left to right', async ({ page }) => {
   await page.goto('./#/backup')
   await page.getByRole('button', { name: 'فارسی' }).click()

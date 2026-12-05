@@ -315,6 +315,21 @@ export const en = {
   practiceCounts:
     'A weak point leaves the list when you have answered it right on two later days. Two right answers on one day count once.',
   backToWeakPoints: 'Back to your weak points',
+  // Today's practice: one short session of what is due in review. The tree offers it in the panel of the next topic.
+  todaysPractice: 'Today’s practice',
+  /** How much is due today, beside the button that starts the session. */
+  questionsDue: (count: number) => (count === 1 ? '1 question to repeat' : `${count} questions to repeat`),
+  startTodaysPractice: 'Start today’s practice',
+  todaysPracticeIntro:
+    'What you have learned comes back here after some days: the words of the topics you have done, and the questions you missed.',
+  nothingDue: 'There is nothing to repeat today.',
+  sessionFinished: 'Session finished',
+  sessionCounts:
+    'Each answer was saved when you gave it. What you got right comes back after a longer time. What you missed comes back tomorrow.',
+  /** After a session, when more is due than one session holds. */
+  stillDue: (count: number) =>
+    count === 1 ? '1 more question is there to repeat.' : `${count} more questions are there to repeat.`,
+  anotherSession: 'Another session',
   wrongAnswers: 'Wrong answers',
   yourAnswer: 'Your answer',
   /** In place of an answer that was not given. */
@@ -360,6 +375,9 @@ export const en = {
     'This file was saved by a newer version of deutsch-tree than the one open here. Reload this page to get the newest version, then import the file again. Nothing was changed.',
   savedByNewerVersion:
     'The progress in this browser was saved by a newer version of deutsch-tree. Reload the page to get that version. Until then your progress is not shown, and nothing you do here is saved.',
+  /** On every page while the browser cannot keep the progress; the link to the backup page follows it. */
+  progressNotSaved:
+    'Your progress could not be saved in this browser: its storage is full or switched off. What you do now is kept only until you close this page. Export a progress file to keep it.',
   reload: 'Reload',
   // The line at the bottom of every page when a newer version of the app has been downloaded; Reload follows it.
   newVersionReady: 'A new version is ready',

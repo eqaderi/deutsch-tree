@@ -371,21 +371,34 @@ test('with every written topic done, the tree says so instead of naming a next t
 /**
  * The words of an app that asks for the learner's attention. "Weak points"
  * is the name of the link to the learner's misses, on every page; points to
- * collect are another thing.
+ * collect are another thing. Today's practice is an offer in the panel of
+ * the next topic, the number of questions and one button, and uses none of
+ * these words.
  */
 const ATTENTION_SEEKING = /streak|(?<!weak )points?\b|reminder|daily|goal|badge|\bxp\b/i
 
-test('the tree has no streaks, points, reminders or daily goals', async ({ page }) => {
+test('the tree has no streaks, points, badges, reminders or daily goals, also on a day when today’s practice has something due', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 1, 9))
   await serveCurriculum(page, WAY)
   await page.goto('./')
   await expect(nextTopic(page)).toBeVisible()
 
   await expect(page.locator('body')).not.toContainText(ATTENTION_SEEKING)
 
+  // One question is missed, so that review has something to bring back.
   await testLink(page, 'Fixture verbs').click()
-  await takeTest(page, () => 'right')
+  await takeTest(page, (place) => (place === 1 ? 'wrong' : 'right'))
   await page.getByRole('link', { name: 'All topics' }).click()
 
   await expect(topicLink(page, 'Fixture verbs')).toContainText('Done')
+  await expect(page.locator('body')).not.toContainText(ATTENTION_SEEKING)
+
+  // The next day the miss is due: the panel offers today's practice, and asks for no more attention than that.
+  await page.clock.setFixedTime(new Date(2026, 11, 2, 9))
+  await page.reload()
+  await expect(nextTopic(page)).toContainText('1 question to repeat')
+  await expect(nextTopic(page).getByRole('link', { name: 'Start today’s practice' })).toBeVisible()
   await expect(page.locator('body')).not.toContainText(ATTENTION_SEEKING)
 })

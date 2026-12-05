@@ -239,6 +239,18 @@ export const de: Strings = {
   practiceCounts:
     'Eine Schwäche geht von der Liste weg, wenn du sie an zwei späteren Tagen richtig hast. Zwei richtige Antworten an einem Tag zählen einmal.',
   backToWeakPoints: 'Zurück zu deinen Schwächen',
+  todaysPractice: 'Übung für heute',
+  questionsDue: (count) => (count === 1 ? '1 Frage zum Wiederholen' : `${count} Fragen zum Wiederholen`),
+  startTodaysPractice: 'Übung für heute starten',
+  todaysPracticeIntro:
+    'Was du gelernt hast, kommt nach einigen Tagen hier wieder: die Wörter aus fertigen Themen und die Fragen, die falsch waren.',
+  nothingDue: 'Heute gibt es nichts zu wiederholen.',
+  sessionFinished: 'Diese Übung ist fertig',
+  sessionCounts:
+    'Jede Antwort ist gespeichert. Was richtig war, kommt später wieder. Was falsch war, kommt morgen wieder.',
+  stillDue: (count) =>
+    count === 1 ? 'Es gibt noch 1 Frage zum Wiederholen.' : `Es gibt noch ${count} Fragen zum Wiederholen.`,
+  anotherSession: 'Noch eine Übung',
   wrongAnswers: 'Falsche Antworten',
   yourAnswer: 'Deine Antwort',
   noAnswer: '–',
@@ -280,6 +292,8 @@ export const de: Strings = {
     'Diese Datei kommt von einer neueren Version von deutsch-tree. Lade diese Seite neu, dann hast du die neueste Version. Lade danach die Datei noch einmal. Nichts ist geändert.',
   savedByNewerVersion:
     'Der Fortschritt in diesem Browser kommt von einer neueren Version von deutsch-tree. Lade die Seite neu, dann hast du diese Version. Bis dann siehst du deinen Fortschritt nicht, und nichts wird gespeichert.',
+  progressNotSaved:
+    'Dein Fortschritt konnte in diesem Browser nicht gespeichert werden: Der Speicher ist voll oder aus. Was du jetzt machst, bleibt nur, solange diese Seite offen ist. Sichere deinen Fortschritt als Datei.',
   reload: 'Seite neu laden',
   newVersionReady: 'Eine neue Version ist da',
   newVersionThen: ' · ',

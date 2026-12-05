@@ -605,6 +605,22 @@ main.wrap {
   flex: 1;
 }
 
+/* Today's practice, in the panel of the next topic: under a thin line, what is due and the button that starts it. */
+.todays-practice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-block-start: var(--pad);
+  border-block-start: 1px solid var(--hairline-soft);
+  padding-block-start: var(--pad);
+}
+
+.todays-practice .cap {
+  margin-block-end: 2px;
+}
+
 .strip {
   display: flex;
   align-items: flex-start;
@@ -2306,6 +2322,21 @@ main.wrap {
 
 .result-actions .btn {
   flex: 1;
+}
+
+/* ---------- today's practice: the end of a session ---------- */
+
+/* What the learner can go on with, between the result and its buttons: how much is still due, and the next topic. */
+.still-due {
+  margin-block-start: 18px;
+}
+
+.next-after-session {
+  margin-block-start: 18px;
+}
+
+.next-after-session .cap {
+  margin-block-end: 2px;
 }
 
 /* ---------- weak points ---------- */

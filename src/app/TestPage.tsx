@@ -141,10 +141,10 @@ export function NodeTest({ node, pool, attemptSize }: NodeTestProps) {
             onAnswer={(answer) => {
               const round = answerRound(run.round, answer)
               // The round ends with the last right answer, not with the look at the result: the node is done now,
-              // and what the round missed is saved, due tomorrow.
+              // what the round missed is saved, due tomorrow, and every word of a vocabulary node is in review.
               if (roundEnded(round)) {
                 setRun({ ...run, round, continued: false, wasDone: isDone(progress, node.id) })
-                updateProgress((before) => applyRound(before, node.id, round, today()))
+                updateProgress((before) => applyRound(before, node.id, round, today(), pool))
                 forgetRound(node.id)
               } else {
                 setRun({ ...run, round, continued: false })
