@@ -187,7 +187,8 @@ test('a finished round is kept as a passed test is: one more finished test of a 
   const once = applyRound(emptyProgress(), 'grammar-001', round, DAY)
   const twice = applyRound(once, 'grammar-001', round, DAY)
 
-  expect(once).toEqual(applyAttempt(emptyProgress(), 'grammar-001', { passed: true }))
+  // A passed test of three questions, taken on that day.
+  expect(once).toEqual(applyAttempt(emptyProgress(), 'grammar-001', { passed: true, total: 3 }, DAY))
   expect(nodeProgress(twice, 'grammar-001')).toEqual({ done: true, attempts: 2 })
 })
 

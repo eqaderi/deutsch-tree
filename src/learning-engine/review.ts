@@ -146,6 +146,33 @@ export function answeredOutOfTurn(
   return reviewed(review, 'right', day, settings)
 }
 
+/**
+ * A word is known when its last review came after a gap of this many days or
+ * more, and was right (spec #233).
+ */
+export const DAYS_TO_KNOW_A_WORD = 7
+
+/**
+ * Whether something in review is known: its last review was right at the
+ * first try, and the review asked for it after a gap of 7 days or more.
+ *
+ * The step says which gap that was. A right answer is one step on, so the
+ * thing came from the step before, and was asked after the gap of that step.
+ * A right answer outside the schedule moves only a weak point, which is at
+ * the first steps, so no answer in a round or in practice makes a thing
+ * known. The count is careful in one case: a learner who comes back after
+ * ten days and answers something that was due after three has it counted at
+ * its next review.
+ */
+export function isKnown(review: Review, settings: ReviewSettings = REVIEW_SETTINGS): boolean {
+  return review.last === 'right' && review.step > 0 && gapOf(review.step - 1, settings) >= DAYS_TO_KNOW_A_WORD
+}
+
+/** How many words are known among the things in review: "words known" on the progress page. */
+export function wordsKnown(items: readonly InReview[], settings: ReviewSettings = REVIEW_SETTINGS): number {
+  return items.filter((item) => item.kind === 'word' && isKnown(item.review, settings)).length
+}
+
 /** Something that enters review on `day` at `step`: first due after the gap of that step. */
 function entering(step: number, day: Day, settings: ReviewSettings): Review {
   return { step, due: day + gapOf(step, settings) }

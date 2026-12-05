@@ -355,6 +355,25 @@ export const en = {
   stillDue: (count: number) =>
     count === 1 ? '1 more question is there to repeat.' : `${count} more questions are there to repeat.`,
   anotherSession: 'Another session',
+  // Progress as what the learner can do: the line of a finished chapter, and the progress page.
+  /** Above the "you can now" line of the chapter that a test has just finished, in the test's result. */
+  chapterFinished: 'Chapter finished',
+  /** The link to the progress page, on every page. */
+  progress: 'Progress',
+  progressTitle: 'Your progress',
+  wordsKnown: 'Words known',
+  /** Follows the number of words known, which is shown large: "212 of 3271 words". */
+  ofWordsInScope: (total: number) => `of ${total} words`,
+  wordsKnownNote: (days: number) => `A word counts when you got it right in review after ${days} days or more.`,
+  sentencesByEar: 'Sentences understood by ear',
+  sentencesByEarNote: 'Different sentences that you heard and answered right at the first try.',
+  lastDays: 'The last days',
+  noDaysYet: 'The days on which you answer questions will be listed here.',
+  /** What was done on one of the last days, beside its date. The topics done are `topicsDone`. */
+  questionsAnswered: (count: number) => (count === 1 ? '1 question' : `${count} questions`),
+  earlierDays: 'Show earlier days',
+  whatYouCanDoNow: 'What you can do now',
+  noChapterFinishedYet: 'When you have done every topic of a chapter, this page says what you can do with it.',
   wrongAnswers: 'Wrong answers',
   yourAnswer: 'Your answer',
   /** In place of an answer that was not given. */

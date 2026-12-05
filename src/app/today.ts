@@ -16,6 +16,12 @@ export function dayOf(moment: Date): Day {
   return Date.UTC(moment.getFullYear(), moment.getMonth(), moment.getDate()) / MILLISECONDS_A_DAY
 }
 
+/** The date of a day, at midnight on the calendar of this device: what a page shows for a saved day. */
+export function dateOf(day: Day): Date {
+  const date = new Date(day * MILLISECONDS_A_DAY)
+  return new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate())
+}
+
 /** Today. */
 export function today(): Day {
   return dayOf(new Date())

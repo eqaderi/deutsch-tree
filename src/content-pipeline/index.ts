@@ -81,6 +81,9 @@ import { compileVocabularyContent } from './vocabulary.ts'
 export const OFFICIAL_MOCK_EXAMS_FILE = 'official-mock-exams.yaml'
 export const OFFICIAL_MOCK_EXAMS_JSON = 'official-mock-exams.json'
 
+/** The file of the progress page in the compiled bundle: the words in scope and each chapter's "you can now" line. */
+export const PROGRESS_PAGE_JSON = 'progress-page.json'
+
 export type { ContentProblem }
 
 export interface PipelineReport {
@@ -195,7 +198,8 @@ export async function compileContent(
   }
 
   const index: ContentIndex = {
-    chapters: (chapters ?? []).map((chapter) => ({ ...chapter, title: richTextIn(chapter.title) })),
+    // A chapter's "you can now" line is no part of the index: the tree does not show it (`progressPage` below).
+    chapters: (chapters ?? []).map(({ id, level, kind, title }) => ({ id, level, kind, title: richTextIn(title) })),
     nodes: nodes.map(summarise),
   }
   const terms = compiledGlossary(
@@ -215,6 +219,15 @@ export async function compileContent(
           checkpoints: checkpointData(nodes, index),
           practice: practiceData(nodes),
           glossary: terms,
+          progressPage: {
+            wordsInScope: checked.reduce(
+              (sum, { node }) => sum + (node.kind === 'vocabulary' ? (node.words?.length ?? 0) : 0),
+              0,
+            ),
+            youCanNow: Object.fromEntries(
+              (chapters ?? []).map((chapter) => [chapter.id, richTextIn(chapter.youCanNow)]),
+            ),
+          },
         }
       : null,
   }
@@ -242,6 +255,8 @@ export function bundleFiles(bundle: ContentBundle): Array<{ path: string; json: 
       path: `practice/${practice.node}.json`,
       json: JSON.stringify(practice),
     })),
+    // Fetched only by the progress page, and by a test's result that names a finished chapter.
+    { path: PROGRESS_PAGE_JSON, json: JSON.stringify(bundle.progressPage) },
     // Fetched only when the learner opens the "all grammar at a glance" page.
     { path: 'overview.json', json: JSON.stringify(bundle.overview) },
     // Fetched only when the learner opens search.

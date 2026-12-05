@@ -15,7 +15,7 @@ import {
   roundResult,
   startRound,
 } from '../learning-engine/index.ts'
-import { loadNode, loadPractice } from './content.ts'
+import { loadIndex, loadNode, loadPractice } from './content.ts'
 import { plainText } from './German.tsx'
 import { ListeningSwitch } from './ListeningSwitch.tsx'
 import { isNodeId } from './NodePage.tsx'
@@ -40,6 +40,9 @@ export function TestPage() {
 
   const node = use(loadNode(id))
   if (!node.content) return <NotFound />
+  // The result names the chapter that the test finished, which the index tells. It is asked for now,
+  // not waited for, so that it is there when the result comes (`ChapterFinished`).
+  void loadIndex()
   if (hasPractice(node.content)) {
     return <PracticeTest key={node.id} node={node} tasks={node.content.practice} />
   }

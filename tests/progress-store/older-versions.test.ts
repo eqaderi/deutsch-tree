@@ -36,10 +36,11 @@ test('the saved shape has a version, and a new field of progress means a new ver
   // `heard` (ticket #241) joined version 5 without a new version: version 5
   // is the version of spec #233 and had not reached learners. Text that
   // version 5 saved before it reads as no sentence heard
-  // (understood-by-ear.test.ts).
+  // (understood-by-ear.test.ts). `days` (ticket #243) joined it the same
+  // way: text from before it reads as no day counted (day-counts.test.ts).
   expect({ version: SAVED_VERSION, fields: Object.keys(emptyProgress()).sort() }).toEqual({
     version: 5,
-    fields: ['heard', 'mockExams', 'nodes', 'officialExams', 'review', 'voice'],
+    fields: ['days', 'heard', 'mockExams', 'nodes', 'officialExams', 'review', 'voice'],
   })
 })
 

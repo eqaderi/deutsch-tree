@@ -1406,6 +1406,18 @@ const chapter = z.strictObject({
   kind: z.enum(NODE_KINDS),
   /** The chapter's name in the three languages. */
   title: localised,
+  /**
+   * The "you can now …" line: one short sentence on what the learner can do
+   * after the chapter, true to what its nodes teach. German in it is marked,
+   * as in a title. The app shows it when the chapter is finished and on the
+   * progress page.
+   */
+  youCanNow: z.strictObject(localised.shape, {
+    error: (issue) =>
+      issue.input === undefined
+        ? 'is missing: every chapter says what the learner can do after it, in en, fa and de'
+        : undefined,
+  }),
 })
 
 export const chaptersFileSchema = z.array(chapter).superRefine((chapters, ctx) => {
@@ -2342,6 +2354,23 @@ export interface NodePractice {
   questions: MadeQuestion[]
 }
 
+/**
+ * `progress-page.json`: what the progress page (`#/progress`) shows of the
+ * content. The app fetches it when that page opens, and when a test's result
+ * has a finished chapter to name; the tree never does, so the lines are not
+ * in the index.
+ */
+export interface ProgressPageData {
+  /**
+   * How many words are in scope: the words of every vocabulary node, written
+   * or coming soon, which together are the scope list. "Words known" is
+   * counted of these.
+   */
+  wordsInScope: number
+  /** Each chapter's "you can now …" line, by chapter id, in curriculum order. */
+  youCanNow: Record<string, Localised<RichText>>
+}
+
 /** An original mock exam as the list of mock exams shows it (`mock-exams.json`). */
 export interface MockExamSummary {
   id: string
@@ -2425,4 +2454,6 @@ export interface ContentBundle {
   practice: NodePractice[]
   /** The glossary terms that published nodes mark, in each language. */
   glossary: Localised<Glossary>
+  /** What the progress page shows of the content. */
+  progressPage: ProgressPageData
 }

@@ -9,6 +9,7 @@ import {
   type RoundResult,
   rightAnswer,
 } from '../learning-engine/index.ts'
+import { ChapterFinished } from './ChapterFinished.tsx'
 import { RichText } from './German.tsx'
 import { AnswerText, QuestionPrompt } from './QuestionView.tsx'
 import { ReportProblem } from './ReportProblem.tsx'
@@ -28,7 +29,8 @@ interface RoundResultPanelProps {
 /**
  * The result of a node's round: its first-try score, what was missed, and
  * two buttons. A round only ends with every question answered right, so the
- * topic is done whatever the score.
+ * topic is done whatever the score. When the round made the last topic of
+ * its chapter done, the result also says what the learner can do now.
  */
 export function RoundResultPanel({ nodeId, result, wasDone, onNewRound, treeAddress }: RoundResultPanelProps) {
   const { strings } = useLanguage()
@@ -38,6 +40,7 @@ export function RoundResultPanel({ nodeId, result, wasDone, onNewRound, treeAddr
       result={result}
       heading={strings.roundFinished}
       message={wasDone ? strings.topicStaysDone : strings.topicNowDone}
+      note={<ChapterFinished nodeId={nodeId} wasDone={wasDone} />}
     >
       <Link to={treeAddress ?? lastTreeAddress()} className="btn btn-main">
         {strings.allTopics}

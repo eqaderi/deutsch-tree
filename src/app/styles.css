@@ -2444,6 +2444,103 @@ main.wrap {
   font-size: 17px;
 }
 
+/* ---------- progress: what the learner can do ---------- */
+
+/*
+ * A chapter by its name with its "you can now" line: in a test's result when the test finished the
+ * chapter, and on the progress page for every finished chapter. Calm, like the rest of a result:
+ * the name as a quiet label, the line in body text, no colour of its own.
+ */
+.chapter-name {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.you-can-now {
+  margin-block-start: 2px;
+  overflow-wrap: anywhere;
+}
+
+/* The room of the line while its file is on the way, so that what stands under it does not move. */
+.you-can-now:empty {
+  min-block-size: 1lh;
+}
+
+/* A Persian line mixes Persian with German, like an explanation. */
+:lang(fa) .you-can-now {
+  line-height: var(--line-height-explanation-fa);
+}
+
+/* In a result it stands under a thin line, between the lists and the buttons. */
+.chapter-finished {
+  margin-block-start: 18px;
+  border-block-start: 1px solid var(--hairline-soft);
+  padding-block-start: var(--pad);
+}
+
+.result .chapter-finished h3,
+.chapter-finished h3 {
+  margin-block: 0 6px;
+}
+
+/* The progress page: two big numbers side by side where there is room, one under the other on a phone. */
+.progress-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.progress-number .score {
+  margin-block: 0 8px;
+}
+
+.progress-note {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* The last days: a row for each day with work, its date at the start and what was done at the end. */
+.last-days,
+.you-can-now-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.last-days li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  border-block-start: 1px solid var(--hairline-soft);
+  padding-block: 10px;
+}
+
+.last-days li:first-child {
+  border-block-start: 0;
+  padding-block-start: 0;
+}
+
+.last-days li:last-child {
+  padding-block-end: 0;
+}
+
+.last-day-work {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  color: var(--text-secondary);
+}
+
+.earlier-days {
+  margin-block-start: 6px;
+}
+
+.you-can-now-list {
+  display: grid;
+  gap: 14px;
+}
+
 /* ---------- exam part: its page ---------- */
 
 /*

@@ -44,11 +44,11 @@ ending, because the pipeline runs directly in Node.
 | `src/content-pipeline/` | Node files in, compiled bundle and report out. `cli.ts` is the command; `vite-plugin.ts` runs it inside the build and the dev server. `checks/` holds one file per rule that the schema cannot state; `persian-texts.ts` lists the Persian texts of a node and holds every Persian rule for one text (`persianProblem`). |
 | `src/search/` | Search as pure functions: the node summaries and the search data of one language in, the nodes found for a query out. It decides how typed text meets content (umlauts, capitals, Persian letter forms). No interface, no loading. |
 | `src/vocabulary-scope/` | Which words are in scope: the extracted word lists in, the scope list in `content/vocabulary/` out. `SCOPE_RULE` is the one setting that decides it. `approval.ts` writes the lists of the vocabulary approval document. |
-| `src/learning-engine/` | The rules of learning as pure functions: draw a round, check each answer, bring a missed question back, make the listening questions of a node and say when they are asked, save what a round missed and say which misses are still weak points, put the words of a done vocabulary node and the check of a done grammar or phrases node into review, draw a session of what is due, mark a node that needs another look, let older done nodes into review a few a day, score a practice task, apply a result to progress, name the milestones reached. No interface, no storage, no clock; randomness and the day are passed in. |
+| `src/learning-engine/` | The rules of learning as pure functions: draw a round, check each answer, bring a missed question back, make the listening questions of a node and say when they are asked, save what a round missed and say which misses are still weak points, put the words of a done vocabulary node and the check of a done grammar or phrases node into review, draw a session of what is due, mark a node that needs another look, let older done nodes into review a few a day, score a practice task, apply a result to progress, count what was done on each day, say which words are known and which chapters are finished, name the milestones reached. No interface, no storage, no clock; randomness and the day are passed in. |
 | `src/assistant-grading/` | Writing and speaking, which the app cannot score: the official marking criteria (`criteria.ts`), the task as the learner reads it, the prompt to paste into an AI assistant, and the rule for the score out of 100. Pure functions on a task; the app calls no AI service. |
 | `src/audio/` | German in the compiled content to the audio files that say it: `speakable` writes numbers as words and respells what the voice misreads (`pronunciations.ts`), `spoken` gives a piece of German one person says its key in each voice a learner may choose and `spokenBy` a dialogue line its key in its speaker's voice, `spokenItems` finds everything a page can play, `generateAudio` makes the missing files with a voice engine passed in (`piper.ts`), and `cli.ts` is the command. The voices are in `src/content-model/audio.ts`. |
 | `src/anki-export/` | Vocabulary words in, the text of a file that Anki imports out. Pure functions; the app saves the file in the browser. |
-| `src/progress-store/` | Keeps progress in browser storage, with a version number, and writes and reads the progress file a learner exports. It reads every older version and refuses a newer one, and says when the browser could not keep a change. It only stores; the learning engine decides how progress changes. |
+| `src/progress-store/` | Keeps progress in browser storage, with a version number, and writes and reads the progress file a learner exports. It reads every older version and refuses a newer one, leaves out the oldest day counts when the progress does not fit, and says when the browser could not keep a change. It only stores; the learning engine decides how progress changes. |
 | `src/app/` | App shell: routes, tree, node page, test, backup, search page, overview page. `styles.css` holds the design tokens. `progress.ts` gives components the progress. |
 | `src/language/` | Interface strings in English, Persian and simple German, the language in use and the page direction. Components take every word from here. `persian-spelling.ts` holds the spelling rules of `content/persian-style.md` that a program can check, for content and strings alike. |
 | `tests/fixtures/content/` | Small invented content that tests run on. Tests of code never depend on the real content. |
@@ -87,6 +87,7 @@ build time, each only on the page that shows it:
 | `content/mock-exams/<id>.json` | One mock exam with its parts. | Its card in the list, and its modules (`#/mock-exams/<id>/<module>`). |
 | `content/search/<language>.json` | The text of every published node as a list of passages, in one language plus the German. | The search page (`#/search`), in the learner's language only. |
 | `content/overview.json` | Every grammar table. | "All grammar at a glance" (`#/overview`). |
+| `content/progress-page.json` | How many words are in scope, and each chapter's "you can now" line (`ProgressPageData`). | The progress page (`#/progress`), and a test's result that names a finished chapter. Never the tree. |
 | `content/audio/<key>.mp3` | The audio of one piece of German. | Only when the learner presses its play button. |
 
 So the first load of the tree does not grow when content is written; only
@@ -188,7 +189,8 @@ GitHub Pages and from a local folder.
   `applyRound` adds its code (`HearAndChooseQuestion.sentence`, made from
   the German, so the same sentence counts once wherever it stands) to
   `progress.heard` through `understoodByEar`, and
-  `sentencesUnderstoodByEar(progress)` is the count. No page shows it yet.
+  `sentencesUnderstoodByEar(progress)` is the count, which the progress
+  page shows.
 - **Hear and type, and say it in German** are the two made questions of the
   node checks (below); a round asks neither. Both are made from the
   examples of a grammar node and of a phrase, beside "hear and choose".
@@ -329,6 +331,42 @@ GitHub Pages and from a local folder.
   any more (`Session.gone`) is taken out of review (`takeOutOfReview`), or
   it would be due for ever. The end of a session offers another session
   when more is due, and always the next recommended topic.
+- **Progress as what the learner can do** is four things, all the
+  learning engine's. *Words known*: `wordsKnown(reviewable(nodes,
+  progress))` counts the words whose last review came after a gap of 7 days
+  or more and was right (`isKnown`, `DAYS_TO_KNOW_A_WORD` in `review.ts`).
+  The step tells the gap: a right answer is one step on, so the word was
+  asked after the gap of the step before. No answer in a round or in
+  practice makes a word known, and a learner who answers late has the word
+  counted at its next review. *Sentences understood by ear*: above. *The
+  day counts*: `progress.days` holds, for each day with work, the questions
+  answered and the nodes made done (`DayWork`), oldest first, for the last
+  60 days (`DAYS_KEPT`). A round that ends counts its questions, each once;
+  a session of today's practice and practice of the weak points count each
+  answer as it is given; a practice task counts its items and a Lesen or
+  Hören module of a mock exam its items; a node counts on the day it
+  becomes done. So `applyAttempt`, `applyEnteredScore` and
+  `recordMockExamResult` take the day as their last parameter, and the app
+  always passes it. A checkpoint counts nothing. `lastDays(progress, day)`
+  is what a page lists, the newest first; a day without work is not there.
+  *Finished chapters*: `finishedChapters(nodes, progress)` names the
+  chapters whose nodes are all done (a chapter with a node that is coming
+  soon is not finished), and `chapterFinishedWith(nodes, progress, nodeId,
+  wasDone)` the chapter that a test has just finished.
+- **The progress page** is `#/progress` (`src/app/ProgressPage.tsx`), linked
+  beside the weak points on every page (`ReferenceLinks.tsx`); the tree has
+  no panel for it and keeps its counts of done and remaining topics. It
+  shows the words known of the words in scope, the sentences understood by
+  ear, the last days, and the "you can now" line of every finished chapter.
+  It looks back only: no streak, no points, no goal. The words in scope and
+  the lines are in `content/progress-page.json`, the page's own file.
+- **A chapter's "you can now" line** (`youCanNow` in `chapters.yaml`) is
+  also shown when the chapter is finished: `ChapterFinished`
+  (`src/app/ChapterFinished.tsx`) stands in the result of the test that
+  made the chapter's last topic done: a round (`RoundResultPanel`), a
+  passed practice task, or a score that made a writing or speaking part
+  done. It shows nothing for any other result, and the result does not wait
+  for the line.
 - **The weak-points page** is `#/weak-points` (`src/app/WeakPointsPage.tsx`),
   linked beside search and the grammar overview on every page
   (`ReferenceLinks.tsx`); the tree has no panel for it.
@@ -534,7 +572,9 @@ GitHub Pages and from a local folder.
   `"round"`. Ticket #240 put these, and the field `olderNodes` (which may be
   absent, so `emptyProgress` does not have it), into version 5 itself,
   because that version had not reached a learner; ticket #241 put `heard`,
-  the codes of the sentences understood by ear, into it the same way. The
+  the codes of the sentences understood by ear, into it the same way, and
+  ticket #243 `days`, the day counts, saved as `[day, questions, nodes]`
+  with the nodes left out when there were none. The
   same top of the file says when an addition to `review` needs a new
   version. A field
   inside a node that may be absent (`scores`, the scores typed in for a
@@ -542,10 +582,14 @@ GitHub Pages and from a local folder.
 - An app never loads progress from a newer version than its own: an import is
   refused with the reason, and such progress found in browser storage is left
   untouched while the page asks for a reload.
-- Progress is written to browser storage whole or not at all. When it cannot
-  be written, because the storage is full or switched off, nothing is
-  dropped to make it fit: the store keeps all of it for the visit and
-  `saveFailed()` is true until a change is saved again. Every page then
+- Progress is written to browser storage whole or not at all, with one
+  exception: when it does not fit, the store writes it without its oldest
+  day counts, one day fewer at each try, so that as few go as have to. They
+  only look back, so they are the one thing that may be left out; the page
+  keeps every day until it is closed. When the progress cannot be written
+  even without a day count, because the storage is full or switched off,
+  nothing else is dropped to make it fit: the store keeps all of it for the
+  visit and `saveFailed()` is true until a change is saved again. Every page then
   shows a notice (`NotSavedNotice` in `App.tsx`, through `useSaveFailed`)
   that leads to the backup page, where the whole progress can still be
   exported.
@@ -900,7 +944,11 @@ questions before it is published (`pnpm review:pool`) is another thing.
   published writing and speaking parts `exam-schreiben-1` and
   `exam-sprechen-1`. A fourth level, B2, holds the published phrases node
   `phrases-greeting` and the "coming soon" exam part `exam-schreiben-3`; its
-  phrases serve that part and `exam-sprechen-1`. B2 also holds the published
+  phrases serve that part and `exam-sprechen-1`. `phrases-greeting` is the
+  one topic of its chapter, so one round finishes that chapter and its
+  result shows the chapter's "you can now" line
+  (`tests/browser/progress-page.spec.ts`); every fixture chapter has such a
+  line. B2 also holds the published
   listening part `exam-hoeren-3`: two short conversations of Lena (Kerstin)
   and Jonas (Thorsten). B2 is the last level, so its
   line ends with the exam. A new fixture node of another kind goes there too,

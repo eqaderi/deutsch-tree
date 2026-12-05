@@ -281,7 +281,29 @@ of chapters; a chapter opens to list its nodes.
     en: "The cases: *Nominativ*, *Akkusativ*, *Dativ*"
     fa: …
     de: …
+  youCanNow:             # what the learner can do after the chapter, in three languages
+    en: "You can now use the article in the *Nominativ*, the *Akkusativ* and the *Dativ*: *der Bus*, *den Bus*, *mit dem Bus*."
+    fa: …
+    de: …
 ```
+
+The "you can now" line is one short sentence. The app shows it when the
+learner finishes the chapter's last topic, and on the progress page. Write it
+from what the chapter's nodes teach:
+
+- It says what the learner can do, not what the chapter is called: "say when,
+  where, where to and where from", not "use prepositions". A piece of German
+  in asterisks often says it best.
+- Everything in it is true of the chapter: read the node titles, and the
+  nodes where a title is not enough. It need not list everything. What a
+  recognise-only node teaches is "understood", never "used" or "said".
+- The three languages say the same thing, with the same German. English
+  begins "You can now …", Persian «حالا می‌توانید …» (with «شما», the verb
+  last), simple German "Du kannst jetzt …".
+- The Persian follows [persian-style.md](persian-style.md). A grammar term
+  that the line is about goes by its German name with its Persian grammar
+  name in brackets, as in a title: «*Relativsatz* (جملهٔ موصولی)».
+- When a chapter gets a node, or loses one, read its line again.
 
 The order of this list is the curriculum order: the curriculum runs through
 the chapters from top to bottom, and inside a chapter by each node's `order`.
@@ -1399,8 +1421,9 @@ moment.
 
 - A node without a chapter, with a chapter that `chapters.yaml` does not
   have, or of another level or kind than its chapter. A chapter name that
-  lacks a language.
-- Persian text (a title, a chapter name, a purpose, an explanation, a
+  lacks a language. A chapter without its "you can now" line, or with a line
+  that lacks a language.
+- Persian text (a title, a chapter name, a chapter's "you can now" line, a purpose, an explanation, a
   heading of a table, the caption of
   a diagram, the meaning of a phrase, the reason of a mistake, of a question
   or of an item, and the name, the equivalent and the explanation of a

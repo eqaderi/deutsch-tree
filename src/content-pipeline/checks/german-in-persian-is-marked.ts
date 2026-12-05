@@ -44,8 +44,10 @@ export const germanInPersianIsMarked: ContentCheck = ({ nodes, chapters, glossar
   }
 
   ;(chapters ?? []).forEach((chapter, index) => {
-    const message = unmarkedGerman(chapter.title.fa)
-    if (message) problems.push({ file: CHAPTERS_FILE, where: `[${index}].title.fa`, message })
+    for (const field of ['title', 'youCanNow'] as const) {
+      const message = unmarkedGerman(chapter[field].fa)
+      if (message) problems.push({ file: CHAPTERS_FILE, where: `[${index}].${field}.fa`, message })
+    }
   })
 
   for (const { where, text } of persianTextsOfGlossary(glossary ?? [])) {
