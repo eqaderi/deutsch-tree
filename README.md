@@ -44,7 +44,7 @@ ending, because the pipeline runs directly in Node.
 | `src/content-pipeline/` | Node files in, compiled bundle and report out. `cli.ts` is the command; `vite-plugin.ts` runs it inside the build and the dev server. `checks/` holds one file per rule that the schema cannot state; `persian-texts.ts` lists the Persian texts of a node and holds every Persian rule for one text (`persianProblem`). |
 | `src/search/` | Search as pure functions: the node summaries and the search data of one language in, the nodes found for a query out. It decides how typed text meets content (umlauts, capitals, Persian letter forms). No interface, no loading. |
 | `src/vocabulary-scope/` | Which words are in scope: the extracted word lists in, the scope list in `content/vocabulary/` out. `SCOPE_RULE` is the one setting that decides it. `approval.ts` writes the lists of the vocabulary approval document. |
-| `src/learning-engine/` | The rules of learning as pure functions: draw a round, check each answer, bring a missed question back, score a practice task, apply a result to progress, name the milestones reached. No interface, no storage; randomness is passed in. |
+| `src/learning-engine/` | The rules of learning as pure functions: draw a round, check each answer, bring a missed question back, save what a round missed and say which misses are still weak points, score a practice task, apply a result to progress, name the milestones reached. No interface, no storage, no clock; randomness and the day are passed in. |
 | `src/assistant-grading/` | Writing and speaking, which the app cannot score: the official marking criteria (`criteria.ts`), the task as the learner reads it, the prompt to paste into an AI assistant, and the rule for the score out of 100. Pure functions on a task; the app calls no AI service. |
 | `src/audio/` | German in the compiled content to the audio files that say it: `speakable` writes numbers as words and respells what the voice misreads (`pronunciations.ts`), `spoken` gives a piece of German one person says its key in each voice a learner may choose and `spokenBy` a dialogue line its key in its speaker's voice, `spokenItems` finds everything a page can play, `generateAudio` makes the missing files with a voice engine passed in (`piper.ts`), and `cli.ts` is the command. The voices are in `src/content-model/audio.ts`. |
 | `src/anki-export/` | Vocabulary words in, the text of a file that Anki imports out. Pure functions; the app saves the file in the browser. |
@@ -117,10 +117,10 @@ GitHub Pages and from a local folder.
   it: a miss goes back into the queue after three other questions, or last
   when fewer are left (`MISS_COMES_BACK_AFTER`). `roundEnded`, `roundResult`
   (`rightAtFirstTry`, and per question the first answer and its check) and
-  `applyRound(progress, nodeId, round)`, which marks the node done once the
-  round has ended and keeps it as a passed test was kept (`attempts` grows by
-  one), are the rest. A round that is left before its end changes nothing:
-  the node stays as it was.
+  `applyRound(progress, nodeId, round, day)`, which marks the node done once
+  the round has ended, keeps it as a passed test was kept (`attempts` grows by
+  one) and saves what the round missed (below), are the rest. A round that is
+  left before its end changes nothing: the node stays as it was.
 - **A near miss and its second try.** Only a vocabulary question that asks
   for the word (`word-for-meaning`) has near misses; a grammar or phrases
   question is checked exactly, because there one letter is often the whole
@@ -145,6 +145,40 @@ GitHub Pages and from a local folder.
   `correct` as a miss. A checkpoint gives the second try too, and its score
   counts the answer that decided (`countedAnswers`). The slips accepted with
   a note (umlaut substitutes, capitals) are right as before.
+- **Saved misses and the weak points.** When a round ends, `applyRound`
+  saves every question that was not right at the first try, also one right
+  at the second try: a question of a grammar or phrases node by its id, a
+  question of a vocabulary node by its word. They are in `progress.review`,
+  by node (`NodeReview`: `questions` and `words`), each with the `Review` of
+  the schedule: its step, the day it is due (the next day), and how and on
+  which day it was last answered. Such a thing is a **weak point**
+  (`isWeakPoint`) until it has been answered right on two different later
+  days. `applyAnswer(progress, nodeId, question, 'right' | 'miss', day)` is
+  the one rule for an answer outside the schedule, in a round or in
+  practice: a miss starts the count again; a right answer counts for a weak
+  point only, and only on a later day than its last answer, so two on one
+  day count once. A missed question is removed when it stops being a weak
+  point; a word stays in review at its step, and is just not listed.
+  `unmarkDone` removes everything a node has in review.
+- **The weak-points page** is `#/weak-points` (`src/app/WeakPointsPage.tsx`),
+  linked beside search and the grammar overview on every page
+  (`ReferenceLinks.tsx`); the tree has no panel for it.
+  `weakPointsByNode(nodes, progress)` gives the weak points by published
+  topic in curriculum order, and the page loads the files of those topics
+  for the text of each question (`questionsOfWeakPoint`).
+  `practiceOfWeakPoints(points, pools, random)` starts practice: one
+  question per weak point, those due first, as many as a session holds
+  (`REVIEW_SETTINGS.sessionSize`), a word by one of its two questions. Its
+  round is `of: 'practice'`: each answer is checked at once by the same
+  `RoundRun`, a miss is asked once more and no third time. The page saves
+  each answer as it is given with `applyPracticeAnswer(progress, practice,
+  day)`, so a practice that is left keeps what was answered; practice makes
+  no node done. `answerForReview(round)` says what the answer just given
+  means for review (right at the second try is a miss).
+- **The day** comes from `src/app/today.ts` (`today()`: the days from 1
+  January 1970 to the date on the learner's own calendar) and is passed to
+  the engine, which never reads a clock. A browser journey moves the day
+  with `page.clock.setFixedTime`.
 - **A round in progress is kept on the device** (`src/app/roundInProgress.ts`,
   its own storage key, not the progress store, so the progress file does
   not hold it). `NodeTest` keeps the round after every answer and opens on
@@ -208,7 +242,9 @@ GitHub Pages and from a local folder.
   depends on the module: the button to the practice task (Lesen), or the
   task, prompt and score of `ExamTaskSections` (Schreiben, Sprechen).
 - Every rule is in `src/learning-engine/index.ts`: for a round `startRound`,
-  `answerRound`, `roundResult` and `applyRound`; for a practice task
+  `answerRound`, `roundResult` and `applyRound`; for the weak points
+  `applyAnswer`, `weakPointsByNode`, `practiceOfWeakPoints` and
+  `applyPracticeAnswer`; for a practice task
   `nextTask`, `passMark`, `scoreAttempt` and `applyAttempt`; `checkAnswer`
   and `isDone`; and for a checkpoint `drawCheckpoint`, `checkpointRound` and
   `scoreCheckpoint`. Components call these and hold no rule of their own.
@@ -313,6 +349,11 @@ GitHub Pages and from a local folder.
   `tests/progress-store/older-versions.test.ts`. It is then saved, exported
   and imported with no other code. To reshape something already saved, also
   add a step to `UPGRADES`. The top of that file has the full steps. A field
+  that is saved in a shorter form than the engine holds it has a writer in
+  `WRITERS` beside its reader: `review` (saved since version 5) writes each
+  thing in review as `[step, due day]` or `[step, due day, last answer, day
+  of it]`, with 1 for right and 0 for a miss. The same top of the file says
+  when an addition to `review` needs a new version. A field
   inside a node that may be absent (`scores`, the scores typed in for a
   writing or speaking node) is a line in `readNodes` and needs no new version.
 - An app never loads progress from a newer version than its own: an import is
@@ -368,8 +409,9 @@ The rules are in the learning engine, like every rule. The tree
   the state through this function, never from the fields of the progress: a
   node can become done in other ways than a passed pool. "Coming soon" is not
   a state; it is the node's `status` in the content.
-- **Un-marking.** `unmarkDone(progress, id)` makes a done node not done and
-  keeps the rest, so it reads as in progress. The node page offers it.
+- **Un-marking.** `unmarkDone(progress, id)` makes a done node not done,
+  takes it out of review (its saved misses go) and keeps the rest, so it
+  reads as in progress. The node page offers it.
 - **Next recommended.** `nextRecommended(nodes, progress)` is the earliest
   node of the index that is published and not done, across kinds and levels.
   It recommends and locks nothing; prerequisites are shown on the node page
@@ -405,7 +447,8 @@ The rules are in the learning engine, like every rule. The tree
   #41): it is `voice` in the progress (saved since version 4), so that an
   export carries it to another device; `hasProgress` does not count it.
 - The tree has no streaks, points, reminders or daily goals, and a browser
-  test keeps it so.
+  test keeps it so. ("Weak points", the link to the learner's misses, is
+  the one use of the word that test lets through.)
 
 ## Review: when a learned thing comes back
 
@@ -414,11 +457,14 @@ questions before it is published (`pnpm review:pool`) is another thing.
 
 - The schedule is `src/learning-engine/review.ts`, exported by the learning
   engine's `index.ts` like every rule. Pure functions: the day and the
-  randomness are passed in. No page and no store uses it yet.
+  randomness are passed in. So far the saved misses use it ("Saved misses
+  and the weak points" above): the progress keeps a `Review` for each, and
+  the weak-points page practises them. Today's practice, which asks what is
+  due, does not exist yet.
 - Three kinds of thing can be in review (`ReviewKind`): a word of a done
   vocabulary node, the node check of a done grammar or phrases node, and a
   missed question. Each has a `Review`: its step, the day it is due, and how
-  its last review went.
+  and on which day it was last answered (`last`, `lastOn`).
 - `REVIEW_SETTINGS` is the one place for the settings: the gaps in days by
   step, the gap after the last step, the step at which something enters that
   was not missed, the questions per node check, the session size, and how
@@ -431,6 +477,13 @@ questions before it is published (`pnpm review:pool`) is another thing.
   the next gap counts from the day of the answer. `wordsEnteringReview`,
   `nodeCheckEnteringReview` and `missedQuestionEnteringReview` give the first
   `Review` of each kind.
+- A thing that was missed is a weak point until it has been answered right
+  on two different later days (`RIGHT_DAYS_TO_LEAVE`, `isWeakPoint`: a miss
+  goes back to the first step and each right day is one step on, so the step
+  counts the days). `answeredOutOfTurn(review, result, day)` is the rule for
+  an answer that the schedule did not ask for, in a round or in practice of
+  the weak points: a miss always counts, a right answer only for a weak
+  point and only on a later day than its last answer.
 - `dueOn(items, day)` is what is due, the most overdue first;
   `questionsDue` counts its questions, a node check as three;
   `drawSession(items, day, random)` is one session of today's practice: 30
