@@ -43,7 +43,7 @@ ending, because the pipeline runs directly in Node.
 | `src/content-pipeline/` | Node files in, compiled bundle and report out. `cli.ts` is the command; `vite-plugin.ts` runs it inside the build and the dev server. `checks/` holds one file per rule that the schema cannot state; `persian-texts.ts` lists the Persian texts of a node and holds every Persian rule for one text (`persianProblem`). |
 | `src/search/` | Search as pure functions: the node summaries and the search data of one language in, the nodes found for a query out. It decides how typed text meets content (umlauts, capitals, Persian letter forms). No interface, no loading. |
 | `src/vocabulary-scope/` | Which words are in scope: the extracted word lists in, the scope list in `content/vocabulary/` out. `SCOPE_RULE` is the one setting that decides it. `approval.ts` writes the lists of the vocabulary approval document. |
-| `src/learning-engine/` | The rules of learning as pure functions: draw an attempt, check answers, score, apply a result to progress, name the milestones reached. No interface, no storage; randomness is passed in. |
+| `src/learning-engine/` | The rules of learning as pure functions: draw a round, check each answer, bring a missed question back, score a practice task, apply a result to progress, name the milestones reached. No interface, no storage; randomness is passed in. |
 | `src/assistant-grading/` | Writing and speaking, which the app cannot score: the official marking criteria (`criteria.ts`), the task as the learner reads it, the prompt to paste into an AI assistant, and the rule for the score out of 100. Pure functions on a task; the app calls no AI service. |
 | `src/audio/` | German in the compiled content to the audio files that say it: `speakable` writes numbers as words and respells what the voice misreads (`pronunciations.ts`), `spoken` gives a piece of German one person says its key in each voice a learner may choose and `spokenBy` a dialogue line its key in its speaker's voice, `spokenItems` finds everything a page can play, `generateAudio` makes the missing files with a voice engine passed in (`piper.ts`), and `cli.ts` is the command. The voices are in `src/content-model/audio.ts`. |
 | `src/anki-export/` | Vocabulary words in, the text of a file that Anki imports out. Pure functions; the app saves the file in the browser. |
@@ -97,16 +97,51 @@ GitHub Pages and from a local folder.
 
 ## Tests and progress
 
-- A test is taken at `#/node/<id>/test`. `NodeTest` in `src/app/TestPage.tsx`
-  runs it for any node with a pool: it draws an attempt, shows one question
-  per screen (`AttemptRun.tsx`), then the result (`TestResult.tsx`).
+- A test is taken at `#/node/<id>/test`. For any node with a pool (grammar,
+  vocabulary, phrases) it is a **round**: `NodeTest` in `src/app/TestPage.tsx`
+  holds the round, shows one question per screen (`RoundRun.tsx`), then the
+  result (`RoundResultPanel` in `TestResult.tsx`). Each answer is checked as
+  soon as the learner asks for it; a question answered wrong comes back later
+  in the same round; the round ends when every question has been answered
+  right, and that marks the node done. There is no pass mark: the result
+  shows how many questions were right at the first try, and the ones missed
+  at the first try with their reasons. A new round draws afresh.
+- **The round is the learning engine's.** `startRound(pool, size, random)`
+  draws it as `drawQuestions` does (10 questions, or the node's
+  `attemptSize`). A `Round` is plain data: its `questions` (a question is
+  named by its place there, from 0), the `queue` of places still to ask, and
+  `answered`, every answer given with its check. `roundQuestion(round)` is
+  the question asked now (`again` says it was asked before);
+  `answerRound(round, answer)` checks the answer and gives the round after
+  it: a miss goes back into the queue after three other questions, or last
+  when fewer are left (`MISS_COMES_BACK_AFTER`). `roundEnded`, `roundResult`
+  (`rightAtFirstTry`, and per question the first answer and its check) and
+  `applyRound(progress, nodeId, round)`, which marks the node done once the
+  round has ended and keeps it as a passed test was kept (`attempts` grows by
+  one), are the rest. A round that is left before its end changes nothing:
+  the node stays as it was, and the round is lost with the page.
+- **The page of a round.** `RoundRun` gets the round and asks for its next
+  state through `onAnswer`; it keeps only the answer being given and whether
+  the feedback to the last answer is still on screen. One main button: "Check"
+  (off until the answer is whole), then "Next", and after the last answer
+  "See the result". Once checked, the question stands as it was answered (a
+  disabled `fieldset` switches its fields off) and the feedback stands under
+  it: right or wrong, the learner's answer where it was wrong, the right
+  answer, a slip accepted with a note as a result shows it, the question's
+  explanation, and the "report a problem" link, which moves from the question
+  into the feedback. The feedback is in an element with `role="status"` that
+  is on the page from the start, so a screen reader announces it; the
+  keyboard goes to the main button. A question asked again keeps its number
+  and says "Once more" beside it.
 - An exam part has no pool. For a reading part the same address runs
   `PracticeTest` (`src/app/PracticeTest.tsx`) on one of its practice tasks
   (`hasPractice(content)` in `src/content-model/scoring.ts`): the texts and
   all items on one page, as in the exam, then the result of every item. The
   engine's `nextTask` picks the task (another one on a retry) and
-  `scoreAttempt(task.items, answers)` scores it per item, with the same 90%
-  rule; `applyAttempt` marks the part done. An item is a `Question`, so
+  `scoreAttempt(task.items, answers)` scores it per item when the learner
+  checks the whole task; it is passed at 90% (`passMark`), and `applyAttempt`
+  marks the part done. This rule is the exam part's alone: a node with a
+  pool has a round and no pass mark. An item is a `Question`, so
   `QuestionView`, `AnswerText` and the "report a problem" link serve it too.
 - A listening part runs the same `PracticeTest`. Its task's texts are heard
   (`isHeard(text)` in `scoring.ts`): each is a list of lines, each line with
@@ -131,29 +166,34 @@ GitHub Pages and from a local folder.
   `ExamPartSections.tsx`, from the node's `explanations`. What follows
   depends on the module: the button to the practice task (Lesen), or the
   task, prompt and score of `ExamTaskSections` (Schreiben, Sprechen).
-- Every rule is in `src/learning-engine/index.ts`: `drawAttempt`, `passMark`,
-  `checkAnswer`, `scoreAttempt`, `applyAttempt`, `isDone`, and for a
-  checkpoint `drawCheckpoint` and `scoreCheckpoint`. Components call these
-  and hold no rule of their own.
-- Each attempt shows what the learner chooses from in an order of its own:
+- Every rule is in `src/learning-engine/index.ts`: for a round `startRound`,
+  `answerRound`, `roundResult` and `applyRound`; for a practice task
+  `nextTask`, `passMark`, `scoreAttempt` and `applyAttempt`; `checkAnswer`
+  and `isDone`; and for a checkpoint `drawCheckpoint`, `checkpointRound` and
+  `scoreCheckpoint`. Components call these and hold no rule of their own.
+- Each round shows what the learner chooses from in an order of its own:
   `asAsked(question, random)` draws the options of a multiple choice, gap
   fill or `meaning-of-word` question, and the partners of a matching
   question (never in the order of the answer). `drawQuestions`, and so
   `drawCheckpoint`, give their questions as asked; a practice task or a
   part of a mock exam is asked through `taskAsAsked(task, random)` when it
-  starts. The order is kept in the attempt's state, so it stays while the
-  attempt runs and across a change of language. An answer names an option,
+  starts. The order is kept in the round's state, so it stays while the
+  round runs, when a missed question comes back, and across a change of
+  language. An answer names an option,
   never its place, so scoring, the review sheets and the saved progress do
   not depend on it. A new question type with something to choose from gets
   a case in `asAsked`.
 - A level's checkpoint is at `#/checkpoint/<level>`
   (`src/app/CheckpointPage.tsx`); the tree ends each level's line with it. It
-  asks through the same `AttemptRun` as a node's test, so a new question type
-  works in it without more code. `drawCheckpoint` asks 30 questions at most
+  asks through the same `RoundRun` as a node's test, so each answer is
+  checked at once with the same feedback, and a new question type works in
+  it without more code. Its round is `checkpointRound(checkpoint)`: it asks
+  each question once, never again, and `applyRound` gives its progress back
+  unchanged. `drawCheckpoint` asks 30 questions at most
   and 5 at most of one node, dealt in rounds over the published nodes of the
   level: up to 6 nodes give 5 each, 7 to 29 nodes share the 30 evenly, and
   from 30 nodes on a checkpoint asks 30 nodes drawn at random, one question
-  each. A node without a pool gives none; an exam part gives none either (`givesToCheckpoint`). `scoreCheckpoint` reports the nodes
+  each. A node without a pool gives none; an exam part gives none either (`givesToCheckpoint`). `scoreCheckpoint(checkpoint, firstAnswers(round))` reports the nodes
   with wrong answers, and keeps the notes of a typed answer accepted with a
   note, which the result lists as after a test (`NotedAnswers` in
   `TestResult.tsx`). A checkpoint is advice: it never reads or changes the
@@ -185,7 +225,7 @@ GitHub Pages and from a local folder.
   (`src/content-pipeline/vocabulary.ts`) for the compiled node and for the
   review, so what was reviewed is what is asked. A `word-for-meaning` prompt
   is the meaning in each language (`de` is the German definition); the app
-  shows the one of the page's language. `drawQuestions` draws a test so that
+  shows the one of the page's language. `drawQuestions` draws a round so that
   it asks about a word once and takes the two directions in turn; for a pool
   of other questions it is `drawAttempt`. Its page is
   `src/app/VocabularySections.tsx`. The words, as `VocabularyWord`, are what
@@ -258,15 +298,16 @@ GitHub Pages and from a local folder.
   checked with `checkTyped(text, acceptedAnswers)`. A check says `correct`,
   and for an answer accepted with a note also `notes` (which slips:
   `umlaut-substitute`, `capitalisation`) and `accepted` (the exact spelling).
-  `scoreAttempt` keeps both for each question, and the result lists them
-  under "Accepted with a note". A missing or wrong word is never a slip.
+  A round keeps both with each answer; the feedback shows them at once, and
+  the result lists them under "Accepted with a note". A missing or wrong word
+  is never a slip.
 - A type whose answer is built in steps (word ordering, matching) keeps the
   unfinished answer in the same place as a finished one; `isAnswered` in the
   learning engine says when the test may move on. A type that shows its
   material mixed gets the order from `src/content-pipeline/mix.ts`: `mixed`
   for the reviewer's sheet (it must not lean on the answer), `mixedAwayFrom`
   for the compiled question. Matching partners are drawn again for each
-  attempt (`asAsked`, above). A larger view gets its own file beside `QuestionView.tsx`
+  round (`asAsked`, above). A larger view gets its own file beside `QuestionView.tsx`
   (`WordOrder.tsx`, `FindError.tsx`, `Matching.tsx`).
 
 ## The tree: where the learner stands
@@ -275,8 +316,11 @@ The rules are in the learning engine, like every rule. The tree
 (`src/app/TreePage.tsx`) only lays the answers out.
 
 - **State.** `nodeState(progress, id)` gives `not-started`, `in-progress` or
-  `done`. A node is in progress once a result exists for it (a finished test,
-  an entered score) and it is not done. Opening a page starts nothing. Read
+  `done`. A node is in progress once a result exists for it and it is not
+  done: a practice task that was not passed, an entered score under 90, or a
+  done node that was un-marked. A round only counts when it ends, and then
+  the node is done; a round left half-way leaves the node as it was. Opening
+  a page starts nothing. Read
   the state through this function, never from the fields of the progress: a
   node can become done in other ways than a passed pool. "Coming soon" is not
   a state; it is the node's `status` in the content.
@@ -465,11 +509,17 @@ The rules are in the learning engine, like every rule. The tree
   takes one with `freePort` (`tests/browser/free-port.ts`). Tests run at phone and at computer size.
   A journey that takes a test uses `tests/browser/taking-a-test.ts`: it
   answers right or wrong from the fixture node's own answer key, whatever
-  questions the attempt drew. `takeCheckpoint` does the same for a checkpoint,
-  whose questions come from several nodes. The fixture node `grammar-010`
-  holds only typed questions and draws 15 of its 16, so a journey there
-  meets nearly every question; `takeTypedTest` retakes the attempt until the
-  questions the journey needs came up.
+  questions the round drew. `takeTest(page, how)` plays a round to its
+  result: `how` says how each question is answered the first time, by its
+  place; a question that comes back is answered right, unless `again` says
+  otherwise. One answer at a time is `giveAnswer`, `checkAnswer` (presses
+  "Check" and waits for the feedback), `goOn` (to the next question or the
+  result) or all three as `answerAndGoOn`; `feedback(page)` is what the page
+  says about the answer just checked. `takeCheckpoint` does the same for a
+  checkpoint, whose questions come from several nodes and never come back.
+  The fixture node `grammar-010` holds only typed questions and draws 15 of
+  its 16, so a journey there meets nearly every question; `takeTypedTest`
+  takes another round until the questions the journey needs came up.
   A new question type gets a case in `giveAnswer`, `expectAnswerGiven` and
   `rightAnswerText` there. A journey about one type of `grammar-001` calls
   `findQuestion`, which brings a question of that type on screen.

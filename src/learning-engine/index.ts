@@ -19,7 +19,7 @@ import {
 export type Random = () => number
 
 /**
- * One attempt: `size` different items of the pool, in random order. A pool
+ * One draw: `size` different items of the pool, in random order. A pool
  * smaller than `size` gives the whole pool. Works for any pool, so a
  * checkpoint can draw across the pools of many nodes.
  */
@@ -34,10 +34,10 @@ export function drawAttempt<T>(pool: readonly T[], size: number, random: Random)
 }
 
 /**
- * The questions of one attempt at a test, drawn from a node's pool.
+ * The questions of one round of a test, drawn from a node's pool.
  *
  * Two questions about the same word (a vocabulary node asks every word in
- * both directions) give each other away, so an attempt asks about a word
+ * both directions) give each other away, so a round asks about a word
  * once, and takes the directions in turn: as many questions from German as
  * into German, or one more of either. Only a pool with fewer words than
  * `size` asks a word both ways. A pool without such questions is drawn as
@@ -47,7 +47,7 @@ export function drawQuestions(pool: readonly Question[], size: number, random: R
   return chooseQuestions(pool, size, random).map((question) => asAsked(question, random))
 }
 
-/** Which questions of the pool an attempt asks, in which order: the draw of `drawQuestions`. */
+/** Which questions of the pool a round asks, in which order: the draw of `drawQuestions`. */
 function chooseQuestions(pool: readonly Question[], size: number, random: Random): Question[] {
   const about = new Map<string, Question[]>()
   for (const question of pool) {
@@ -81,8 +81,9 @@ export function nextTask<T>(tasks: readonly T[], last: T | undefined, random: Ra
 }
 
 /**
- * A question as one attempt asks it: what the learner chooses from comes in
- * an order drawn for this attempt, so that a learner cannot remember where
+ * A question as one round (or one attempt at a practice task) asks it: what
+ * the learner chooses from comes in an order drawn for it, so that a learner
+ * cannot remember where
  * the right answer stood. The options of a multiple choice, gap fill or
  * vocabulary question are drawn in any order; the partners of a matching
  * question in any order but that of the answer, so that it never arrives
@@ -120,10 +121,12 @@ function inDrawnOrder<T>(items: readonly T[], random: Random): T[] {
 }
 
 /**
- * A node test is passed at 90%: the smallest whole number of questions that
- * is at least 90% of the attempt. The same rule holds for a practice task of
- * an exam part, counted over the items of the task, so a task of up to nine
- * items is passed only with every item right.
+ * The pass mark of 90%: the smallest whole number that is at least 90% of
+ * `attemptSize`. A practice task of an exam part is passed at it, counted
+ * over the items of the task, so a task of up to nine items is passed only
+ * with every item right; a score typed in is held to it too (`scorePasses`).
+ * The test of a node with a pool has no pass mark: it is a round
+ * (`startRound`), which ends when every question has been answered right.
  */
 export function passMark(attemptSize: number): number {
   // Whole numbers only: 0.9 * 30 is a hair above 27 in floating point and would round up to 28.
@@ -477,12 +480,13 @@ export interface AnsweredQuestion extends AnswerCheck {
 }
 
 /**
- * Scores an attempt. `answers` runs parallel to `questions`: the answer to
- * the third question is the third answer. A missing answer is a wrong one.
- *
- * An exam task is scored with this too: `scoreAttempt(task.items, answers)`
- * gives the result per item. A mock exam adds up `correct` over its parts and
- * leaves `passMark` and `passed`, which are the rule of a node, aside.
+ * Scores a set of questions answered as a whole and checked at the end: the
+ * practice task of an exam part, `scoreAttempt(task.items, answers)`, which
+ * gives the result per item. `answers` runs parallel to `questions`: the
+ * answer to the third question is the third answer. A missing answer is a
+ * wrong one. A mock exam adds up `correct` over its parts and leaves
+ * `passMark` and `passed`, which are the rule of an exam-part node, aside.
+ * (The test of a node with a pool is not scored like this: it is a `Round`.)
  */
 export function scoreAttempt(questions: readonly Question[], answers: readonly (Answer | undefined)[]): AttemptResult {
   const checked = questions.map((question, index) => {
@@ -497,9 +501,16 @@ export function scoreAttempt(questions: readonly Question[], answers: readonly (
 
 /** What a learner has done with one node. */
 export interface NodeProgress {
-  /** The node's test was passed. Only a pass sets this; a failed test never clears it. */
+  /**
+   * A round of the node ended, or its practice task or an entered score
+   * passed. Nothing but un-marking clears it: a failed task or a low score
+   * leaves a done node done.
+   */
   done: boolean
-  /** How many tests of this node were finished, passed or not. An entered score counts as one. */
+  /**
+   * How many tests of this node were finished: rounds that ended, practice
+   * tasks checked (passed or not), and scores entered.
+   */
   attempts: number
   /**
    * The scores out of 100 that the learner typed in for this node, oldest
@@ -552,9 +563,12 @@ export function isDone(progress: Progress, nodeId: string): boolean {
 }
 
 /**
- * The progress after a finished test of a node. Passing marks the node done;
- * failing never changes a done node. Returns new progress and leaves the
- * given one untouched. (A checkpoint changes no node: it does not call this.)
+ * The progress after a finished test of a node that can be passed or
+ * failed: the practice task of an exam part, or an entered score. Passing
+ * marks the node done; failing never changes a done node. Returns new
+ * progress and leaves the given one untouched. A round goes through
+ * `applyRound`, which records its end as a pass here. (A checkpoint changes
+ * no node.)
  */
 export function applyAttempt(progress: Progress, nodeId: string, result: Pick<AttemptResult, 'passed'>): Progress {
   const before = nodeProgress(progress, nodeId)
@@ -1184,9 +1198,10 @@ export function roundResult(round: Round): RoundResult {
 export type NodeState = 'not-started' | 'in-progress' | 'done'
 
 /**
- * A node is in progress when the learner has finished at least one test of
- * it (or entered a score for it) and it is not done. Reading a page starts
- * nothing: only a result does.
+ * A node is in progress when a result is recorded for it and it is not
+ * done: a practice task not passed, a score entered under the pass mark, or
+ * a done node un-marked. A round is recorded only when it ends, and then
+ * the node is done. Reading a page starts nothing: only a result does.
  */
 export function nodeState(progress: Progress, nodeId: string): NodeState {
   const { done, attempts } = nodeProgress(progress, nodeId)
@@ -1284,7 +1299,7 @@ export function countNodes(nodes: readonly CurriculumNode[], progress: Progress)
 // Scores that the learner types in (writing and speaking)
 // ---------------------------------------------------------------------------
 
-/** An entered score passes at 90%, the pass mark of every node. */
+/** An entered score passes at 90%, the pass mark of an exam part. */
 export function scorePasses(score: number): boolean {
   return score >= passMark(MAXIMUM_SCORE)
 }

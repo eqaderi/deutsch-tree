@@ -205,7 +205,7 @@ export const fa: Strings = {
   topicStaysDone: 'این موضوع قبلاً تمام‌شده بود و تمام‌شده می‌ماند.',
   roundFinished: 'این دور تمام شد',
   ofTotalRightAtFirstTry: (total) => `از ${digits.format(total)} سؤال در بار اول درست`,
-  missedAtFirstTry: 'سؤال‌هایی که بار اول غلط بود',
+  missedAtFirstTry: 'اشتباه‌های بار اول',
   newRound: 'دور جدید',
   wrongAnswers: 'جواب‌های غلط',
   yourAnswer: 'جواب شما',

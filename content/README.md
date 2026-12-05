@@ -135,7 +135,7 @@ words:
   any typed answer (umlauts, capitals) are forgiven. A reflexive verb is typed
   with its *sich* in the same way. A learner who reads in
   simple German sees the `definition` in place of a meaning, in both
-  directions. One attempt asks about a word once, half of the words in each
+  directions. One round of the test asks about a word once, half of the words in each
   direction. The reason shown for a wrong answer is the word, its meaning
   and its example.
 - So every meaning must be clear enough to name one word. Two words of a node
@@ -245,10 +245,12 @@ questions: …             # as for a grammar node
 - Each phrase names the exam tasks it is useful for, out of the node's
   `examTasks`. Every exam task of the node is served by at least one phrase.
   A phrase that is mostly spoken does not name a writing task.
-- **The test proves recall, not only recognition.** A learner who knows a
-  phrase when they see it but cannot write it must not pass. So fewer
-  questions of the pool are answered without typing than an attempt needs to
-  pass: at most 8 of them with the usual attempt of 10. Write the rest as
+- **The test proves recall, not only recognition.** A round of the test
+  ends only when every question it drew has been answered right, so a
+  learner who knows a phrase when they see it but cannot write it does not
+  finish a round that asks them to write. So every round must ask for
+  writing: at most 8 questions of the pool are answered without typing, with
+  the usual round of 10, which leaves at least two to write. Write the rest as
   `typed-gap-fill` or `typed-answer` questions that make the learner write a
   part of a phrase.
 - Pin a typed answer down (see "Typed questions: the accepted answers"):
@@ -944,25 +946,27 @@ pieces or the items, and it mixes what the learner sees.
   items should be shown; the partners are mixed.
 
 The options of a multiple choice or gap fill question, and the partners of
-a matching question, are shown in an order drawn anew for every attempt,
+a matching question, are shown in an order drawn anew for every round,
 never in the order of the file, so a learner cannot remember where the right
 answer stood. Write the options in any order. (Yes or no, Richtig or Falsch,
 and the texts or speakers of an exam item keep their order.)
 
-### How many questions an attempt draws
+### How many questions a round draws
 
-Each attempt at the test draws 10 questions from the pool at random. A node
-with a large pool may raise this, up to 15:
+The test of a node with a pool is a round. Each round draws 10 questions
+from the pool at random. A node with a large pool may raise this, up to 15:
 
 ```yaml
 attemptSize: 12          # optional; 10 to 15, default 10
 ```
 
-The pass mark follows from it: 90%, rounded up to a whole question (9 of 10,
-11 of 12, 14 of 15).
+A round has no pass mark. Each answer is checked at once, a question
+answered wrong comes back later in the round, and the round ends, and the
+node is done, when every question has been answered right. (The 90% rule is
+that of an exam part's practice task, below.)
 
-A published pool holds more questions than one attempt draws, so that a
-retry asks another set; a vocabulary node holds more words than its
+A published pool holds more questions than one round draws, so that a new
+round asks another set; a vocabulary node holds more words than its
 `attemptSize`, because its test asks about a word once.
 
 ## A published exam-part node
@@ -1379,9 +1383,9 @@ moment.
   or without an example. An exam task of a phrase that is not one of its
   node's `examTasks`, and in a published node, an exam task of the node that
   no phrase serves.
-- A published phrases node whose test can be passed without typing: as many
-  questions answered by choosing (or by ordering or matching) as the pass
-  mark of an attempt, or more.
+- A published phrases node whose test could ask too little writing: 9 or
+  more questions answered by choosing (or by ordering or matching) with the
+  usual round of 10 (in general: 90% of the round, rounded up, or more).
 - An exam-part node without its module or part number, or whose id is not
   `exam-<module>-<part>`, or with a part number its module does not have
   (Hören has four parts). A `purpose`, `examTasks`, `module`, `part` or
@@ -1394,7 +1398,7 @@ moment.
   to the format of its part instead, and a writing or speaking part has none.
 - A published node whose pool is not larger than its `attemptSize` (a
   vocabulary node: whose words are not more than its `attemptSize`), so that
-  every retry would ask the same questions.
+  every round would ask the same questions.
 - A published reading or listening part whose practice task has not the
   number of texts and items of its part or the type of its items, an item
   `multiple-choice` without exactly three options, a text to hear in a reading part or

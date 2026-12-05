@@ -128,7 +128,7 @@ test('the Persian reason after a wrong test answer has more line height than Eng
 
   // And in the result, among the questions missed at the first try.
   await takeTest(page, () => 'wrong', { from: 2, words: PERSIAN })
-  const first = page.getByRole('list', { name: 'سؤال‌هایی که بار اول غلط بود' }).getByRole('listitem').first()
+  const first = page.getByRole('list', { name: 'اشتباه‌های بار اول' }).getByRole('listitem').first()
 
   const reason = first.getByText(asShown(asked.explanation.fa))
   expect(await lineHeightOf(reason)).toBeGreaterThan(1.55)

@@ -372,7 +372,7 @@ test('a round fits the screen it is taken on, in English and in Persian: the que
   expect(await sidewaysScroll()).toBe(0)
 
   const met = await takeTest(page, () => 'wrong', { from: 2, words: PERSIAN })
-  const missed = page.getByRole('list', { name: 'سؤال‌هایی که بار اول غلط بود' }).getByRole('listitem')
+  const missed = page.getByRole('list', { name: 'اشتباه‌های بار اول' }).getByRole('listitem')
   await expect(missed).toHaveCount(ATTEMPT_SIZE)
   expect(await sidewaysScroll()).toBe(0)
 

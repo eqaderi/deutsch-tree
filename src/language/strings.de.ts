@@ -46,7 +46,8 @@ export const de: Strings = {
   firstSteps: {
     pick: 'Wähl ein Thema.',
     read: 'Lies es oder mach gleich den Test.',
-    finish: 'Beantworte alle Fragen im Test richtig, dann ist das Thema fertig. Eine falsche Frage kommt noch einmal.',
+    finish:
+      'Beantworte alle Fragen im Test richtig, dann ist das Thema fertig. Eine Frage mit falscher Antwort kommt noch einmal.',
   },
   gotIt: 'Verstanden',
   yourNextTopic: 'Dein nächstes Thema',

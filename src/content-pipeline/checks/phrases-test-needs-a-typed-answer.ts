@@ -11,10 +11,12 @@ const TYPED: ReadonlySet<NonNullable<NodeFile['questions']>[number]['type']> = n
 /**
  * The test of a published phrases node proves recall, not only recognition.
  *
- * A learner who knows a phrase when they see it, and cannot say it, gets
- * every question right that is answered without typing and every typed one
- * wrong. So the pool holds fewer questions of the first sort than the pass
- * mark: whatever an attempt draws, it is not passed without typed answers.
+ * A round ends only when every question it drew has been answered right. A
+ * learner who knows a phrase when they see it, and cannot say it, gets every
+ * question right that is answered without typing, and no typed one. So every
+ * round must hold typed questions, and more than one: the pool holds fewer
+ * questions answered without typing than 90% of a round (`passMark`, the
+ * number this rule has had since a test was passed at that mark).
  */
 export const phrasesTestNeedsATypedAnswer: ContentCheck = ({ nodes }) =>
   nodes.flatMap((checked) => {
@@ -27,7 +29,7 @@ export const phrasesTestNeedsATypedAnswer: ContentCheck = ({ nodes }) =>
     return [
       problemIn(checked, {
         where: 'questions',
-        message: `the test can be passed without producing a phrase: ${notTyped} questions are answered without typing, and an attempt of ${attemptSize} is passed with ${needed} right. Keep them under ${needed}, or make more of the questions typed ones`,
+        message: `a round of the test could ask too few phrases to write: ${notTyped} questions are answered without typing, and a round draws ${attemptSize}. Keep them under ${needed}, or make more of the questions typed ones`,
       }),
     ]
   })
