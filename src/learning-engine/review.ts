@@ -170,7 +170,7 @@ export function drawSession<Item extends InReview>(
 ): Item[] {
   const session: Item[] = []
   let room = settings.sessionSize
-  for (const item of dueOn(shuffled(items, random), day)) {
+  for (const item of dueOn(shuffled(dueOn(items, day), random), day)) {
     const questions = questionsOf(item, settings)
     if (questions > room) continue
     session.push(item)
