@@ -1025,6 +1025,158 @@ export function scoreCheckpoint(checkpoint: Checkpoint, answers: readonly (Answe
 }
 
 // ---------------------------------------------------------------------------
+// A round: each answer checked at once, a miss asked again until it is right
+// ---------------------------------------------------------------------------
+
+/**
+ * One run of questions in which every answer is checked as it is given.
+ *
+ * The round of a node (`startRound`) asks a missed question again until it
+ * is answered right, and so ends when every question has been answered
+ * right; ending it marks the node done (`applyRound`). The round of a
+ * checkpoint (`checkpointRound`) asks each question once and changes no
+ * progress.
+ *
+ * A round is plain data, so a caller can keep it. Only the functions below
+ * change it, each by giving back a new round.
+ */
+export interface Round {
+  /** What the round is of. It decides whether a miss comes back and whether the end marks a node done. */
+  of: 'node' | 'checkpoint'
+  /**
+   * The questions of the round in the order of the draw, each as it is asked
+   * (`asAsked`). A question is named by its place in this list, from 0.
+   */
+  questions: Question[]
+  /** The places of the questions still to be asked, the next one first. Empty once the round has ended. */
+  queue: number[]
+  /** Every answer given so far, in the order given. The last one is the answer just checked. */
+  answered: RoundAnswer[]
+}
+
+/** One answer given in a round, with its check. */
+export interface RoundAnswer extends AnswerCheck {
+  /** The place of the question in the round's `questions`, from 0. */
+  place: number
+  answer: Answer | undefined
+}
+
+/**
+ * A missed question of a node's round comes back after this many other
+ * questions, or last when fewer are left.
+ */
+const MISS_COMES_BACK_AFTER = 3
+
+/** A round that asks `questions` in their order. */
+function roundOf(of: Round['of'], questions: Question[]): Round {
+  return { of, questions, queue: questions.map((_, place) => place), answered: [] }
+}
+
+/**
+ * A new round of a node: its questions drawn from the pool as `drawQuestions`
+ * draws them, in the same sizes. Every call draws afresh.
+ */
+export function startRound(pool: readonly Question[], size: number, random: Random): Round {
+  return roundOf('node', drawQuestions(pool, size, random))
+}
+
+/** The round of a drawn checkpoint: its questions in their order, each asked once. */
+export function checkpointRound(checkpoint: Checkpoint): Round {
+  return roundOf(
+    'checkpoint',
+    checkpoint.questions.map(({ question }) => question),
+  )
+}
+
+/**
+ * The question the round asks now, with its place, and whether the round has
+ * asked it before (`again`). Undefined once the round has ended.
+ */
+export function roundQuestion(round: Round): { place: number; question: Question; again: boolean } | undefined {
+  const place = round.queue[0]
+  const question = place === undefined ? undefined : round.questions[place]
+  if (place === undefined || question === undefined) return undefined
+  return { place, question, again: round.answered.some((given) => given.place === place) }
+}
+
+/**
+ * The round after an answer to the question it asks now. The check of that
+ * answer is the last of `answered`. No answer is a wrong answer. In the
+ * round of a node, a question answered wrong goes back into the queue. A
+ * round that has ended is given back as it is.
+ */
+export function answerRound(round: Round, answer: Answer | undefined): Round {
+  const now = roundQuestion(round)
+  if (!now) return round
+  const check = checkAnswer(now.question, answer)
+  const left = round.queue.slice(1)
+  const comesBack = round.of === 'node' && !check.correct
+  return {
+    ...round,
+    queue: comesBack ? left.toSpliced(MISS_COMES_BACK_AFTER, 0, now.place) : left,
+    answered: [...round.answered, { place: now.place, answer, ...check }],
+  }
+}
+
+/**
+ * A round has ended when nothing is left to ask: in the round of a node,
+ * every question has been answered right.
+ */
+export function roundEnded(round: Round): boolean {
+  return round.queue.length === 0
+}
+
+/**
+ * The first answer given to each question of the round, in the order of its
+ * questions; undefined for a question not answered yet. For a checkpoint
+ * these are all its answers: `scoreCheckpoint(checkpoint, firstAnswers(round))`.
+ */
+export function firstAnswers(round: Round): Array<Answer | undefined> {
+  return round.questions.map((_, place) => round.answered.find((given) => given.place === place)?.answer)
+}
+
+/**
+ * The progress after a round. The ended round of a node marks the node done
+ * and is kept as a passed test is (`applyAttempt`). A round that has not
+ * ended changes nothing, and neither does the round of a checkpoint, which
+ * is advice: for those the given progress comes back as it is.
+ */
+export function applyRound(progress: Progress, nodeId: string, round: Round): Progress {
+  // A round without questions has nothing left to ask, and has taught nothing.
+  if (round.of !== 'node' || !roundEnded(round) || round.questions.length === 0) return progress
+  return applyAttempt(progress, nodeId, { passed: true })
+}
+
+/** What a round says about itself: how well the learner knew its questions before the round taught them. */
+export interface RoundResult {
+  /** How many questions the round has. */
+  total: number
+  /** How many were answered right at the first try. An answer accepted with a note is right. */
+  rightAtFirstTry: number
+  /**
+   * Every question answered so far, in the order of the draw, with the first
+   * answer given to it and the check of that answer. So `correct` says "right
+   * at the first try", and a question that is not `correct` is a miss.
+   */
+  questions: AnsweredQuestion[]
+}
+
+/** The result of a round: its first-try score and, question by question, the first answer. */
+export function roundResult(round: Round): RoundResult {
+  const questions = round.questions.flatMap((question, place): AnsweredQuestion[] => {
+    const first = round.answered.find((given) => given.place === place)
+    if (!first) return []
+    const { place: _place, ...checked } = first
+    return [{ question, ...checked }]
+  })
+  return {
+    total: round.questions.length,
+    rightAtFirstTry: questions.filter((item) => item.correct).length,
+    questions,
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Finding the way: a node's state, the next recommended node, counts
 // ---------------------------------------------------------------------------
 
