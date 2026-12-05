@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import type { Page } from '@playwright/test'
 import { readsLeftToRight, startsOnTheRight } from './direction.ts'
 import {
@@ -198,6 +199,133 @@ test('a new round starts from the result and draws afresh; a round of a done top
   await expect(topicInTree(page)).toContainText('Done')
   await page.reload()
   await expect(topicInTree(page)).toContainText('Done')
+})
+
+/** The line above a round that goes on from an earlier visit. */
+const continuedNote = (page: Page) => page.getByText('You are going on with a round you began earlier.')
+
+/** Answers the first three questions of a new round, the second of them wrong, and returns the fourth, unanswered. */
+async function threeAnswersIntoARound(page: Page) {
+  await page.goto('./#/node/grammar-001/test')
+  const answered = []
+  for (let place = 1; place <= 3; place += 1) {
+    await expect(page.getByText(`Question ${place} of 10`)).toBeVisible()
+    const question = await questionOnScreen(page)
+    answered.push(question)
+    await answerAndGoOn(page, question, place === 2 ? 'wrong' : 'right')
+  }
+  await expect(page.getByText('Question 4 of 10')).toBeVisible()
+  return { answered, fourth: await questionOnScreen(page) }
+}
+
+test('a learner leaves a round and comes back, reloads and switches the language: the round goes on at the same question with the same answers', async ({
+  page,
+}) => {
+  const { answered, fourth } = await threeAnswersIntoARound(page)
+  await expect(continuedNote(page)).toHaveCount(0)
+
+  // Leave the page for the topic, and come back.
+  await page.getByRole('link', { name: 'Back to the topic' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Fixture verbs' })).toBeVisible()
+  await page.getByRole('link', { name: 'Take the test' }).click()
+  await expect(page.getByText('Question 4 of 10')).toBeVisible()
+  expect((await questionOnScreen(page)).id).toBe(fourth.id)
+  await expect(continuedNote(page)).toBeVisible()
+
+  // Reload in the middle of the round.
+  await page.reload()
+  await expect(page.getByText('Question 4 of 10')).toBeVisible()
+  expect((await questionOnScreen(page)).id).toBe(fourth.id)
+
+  // Switch the language, and reload in the other language.
+  await page.getByRole('button', { name: 'فارسی' }).click()
+  await expect(page.getByText(PERSIAN.questionOf(4, 10))).toBeVisible()
+  expect((await questionOnScreen(page)).id).toBe(fourth.id)
+  await page.reload()
+  await expect(page.getByText(PERSIAN.questionOf(4, 10))).toBeVisible()
+  expect((await questionOnScreen(page)).id).toBe(fourth.id)
+  await page.getByRole('button', { name: 'English' }).click()
+
+  // The answers given before count: the question missed as the second comes back after three others
+  // (the third, the fourth and the fifth), and the result knows what was answered before the round was left.
+  expect(await answerAndGoOn(page, fourth, 'right')).toBe('question')
+  await expect(continuedNote(page)).toHaveCount(0)
+  await expect(page.getByText('Question 5 of 10')).toBeVisible()
+  expect(await answerAndGoOn(page, await questionOnScreen(page), 'right')).toBe('question')
+  await expect(page.getByText('Question 2 of 10')).toBeVisible()
+  expect((await questionOnScreen(page)).id).toBe(answered[1]?.id)
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 }).first()).toContainText('Once more')
+  await takeTest(page, () => 'right', { from: 6 })
+
+  await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
+  await expect(page.getByRole('main')).toContainText('9 of 10 right at the first try')
+  await expect(missedInResult(page)).toHaveCount(1)
+  await expect(missedInResult(page)).toContainText('Question 2')
+
+  // The round has ended, so nothing is kept: the next visit starts a new round.
+  await page.reload()
+  await expect(page.getByText('Question 1 of 10')).toBeVisible()
+  await expect(continuedNote(page)).toHaveCount(0)
+})
+
+test('a round in progress is kept on the device, not in the progress: the progress file does not hold it', async ({
+  page,
+}, testInfo) => {
+  const { answered, fourth } = await threeAnswersIntoARound(page)
+
+  await page.goto('./#/backup')
+  const downloading = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export progress' }).click()
+  const download = await downloading
+  const path = testInfo.outputPath(download.suggestedFilename())
+  await download.saveAs(path)
+
+  // The file holds what is done. A round that has not ended has done nothing yet, and is no part of it.
+  const text = await readFile(path, 'utf8')
+  expect(JSON.parse(text).nodes).toEqual({})
+  for (const question of [...answered, fourth]) expect(text).not.toContain(`"${question.id}"`)
+  expect(text).not.toContain('"answered"')
+  expect(text).not.toContain('"queue"')
+  expect(text).not.toContain('grammar-001')
+
+  // The round is still there after the export.
+  await page.goto('./#/node/grammar-001/test')
+  await expect(page.getByText('Question 4 of 10')).toBeVisible()
+  expect((await questionOnScreen(page)).id).toBe(fourth.id)
+})
+
+test('a round that goes on from an earlier visit can be given up for a new round, which draws afresh', async ({
+  page,
+}) => {
+  await threeAnswersIntoARound(page)
+  await page.reload()
+  await expect(page.getByText('Question 4 of 10')).toBeVisible()
+  await expect(continuedNote(page)).toBeVisible()
+
+  await page.getByRole('main').getByRole('button', { name: 'New round' }).click()
+
+  await expect(page.getByText('Question 1 of 10')).toBeVisible()
+  await expect(continuedNote(page)).toHaveCount(0)
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 }).first()).not.toContainText('Once more')
+  // The old round is gone for good: a reload does not bring it back.
+  await page.reload()
+  await expect(page.getByText('Question 1 of 10')).toBeVisible()
+  await expect(continuedNote(page)).toHaveCount(0)
+})
+
+test('a round of another topic takes the place of the round that was kept', async ({ page }) => {
+  await threeAnswersIntoARound(page)
+
+  // One answer in the round of another topic: the device keeps one round, the one answered last.
+  await page.goto(`./#/node/${TYPED_NODE}/test`)
+  await expect(page.getByText('Question 1 of 15')).toBeVisible()
+  await answerAndGoOn(page, await questionOnScreen(page), 'right')
+  await page.reload()
+  await expect(page.getByText('Question 2 of 15')).toBeVisible()
+
+  await page.goto('./#/node/grammar-001/test')
+  await expect(page.getByText('Question 1 of 10')).toBeVisible()
+  await expect(continuedNote(page)).toHaveCount(0)
 })
 
 test('every question has a "report a problem" link that opens a pre-filled issue naming the topic and the question, also in the feedback and in the result', async ({
