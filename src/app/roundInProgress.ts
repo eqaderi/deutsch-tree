@@ -14,7 +14,9 @@
  * Version 2 came with the listening questions (ticket #241): a round may hold
  * made questions, and whether the learner switched listening off for the
  * round is kept beside it. Version 3 came with the fixes after the review of
- * spec #233: a question about a word carries the recording of the word.
+ * spec #233: a question about a word carries the recording of the word, and
+ * an answer of the round may say that its miss was saved when it was made
+ * (`RoundAnswer.saved`), which the end of the round goes by.
  */
 import type { Question } from '../content-model/index.ts'
 import { keptRound, type Round, roundEnded } from '../learning-engine/index.ts'

@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import type { Question } from '../../src/content-model/index.ts'
 import {
+  answerNodeRound,
   answerRound,
   applyAnswer,
   applyAttempt,
@@ -112,7 +113,7 @@ test('a miss of a round that has not ended is still known as such when the app s
   const asked = pool.filter((question) => question.type === 'meaning-of-word')
   let round: Round = { of: 'node', questions: asked, queue: asked.map((_, place) => place), answered: [] }
   for (const _miss of [1, 2]) {
-    round = answerRound(round, undefined)
+    round = answerNodeRound(round, undefined)
     store.update((progress) => applyRoundAnswer(progress, 'vocabulary-home', round, 20799, pool))
   }
 

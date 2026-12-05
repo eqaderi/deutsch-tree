@@ -5,7 +5,7 @@ import { hasPool, hasPractice } from '../content-model/scoring.ts'
 import { useLanguage } from '../language/index.tsx'
 import {
   type Asking,
-  answerRound,
+  answerNodeRound,
   applyRound,
   applyRoundAnswer,
   askable,
@@ -237,8 +237,9 @@ export function NodeTest({ node, pool, roundSize, made }: NodeTestProps) {
             // After the switch was used the keyboard stays on the switch.
             focusOnStart={taken.number > 1 && taken.reshaped === 0}
             onAnswer={(answer) => {
-              const round = answerRound(taken.round, answer)
+              const round = answerNodeRound(taken.round, answer)
               // Every miss is saved as it is made: a round that is left, or given up for a new one, loses none.
+              // The round remembers that, so its end, which may come days later, leaves the miss as it stands then.
               updateProgress((before) => applyRoundAnswer(before, node.id, round, today(), pool))
               goOnWith({ ...taken, round, continued: false })
             }}

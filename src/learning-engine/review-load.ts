@@ -7,8 +7,8 @@
  * It holds no rule of review. The simulated learner takes rounds and
  * sessions through the learning engine's own functions, on a progress of
  * the engine's own shape, so the numbers follow whatever the app does:
- * `startRound`, `answerRound`, `applyRoundAnswer` and `applyRound` for a new
- * node, and `thingsInReview`, `drawSession`, `startSession` and
+ * `startRound`, `answerNodeRound`, `applyRoundAnswer` and `applyRound` for a
+ * new node, and `thingsInReview`, `drawSession`, `startSession` and
  * `applySessionAnswer` for what is due. What a node needs for that is a pool
  * of questions that say nothing: the right number of words, or of questions.
  *
@@ -38,6 +38,7 @@
 import type { CompiledNode, Question } from '../content-model/index.ts'
 import { hasPool, isVocabulary } from '../content-model/scoring.ts'
 import {
+  answerNodeRound,
   answerRound,
   applyRound,
   applyRoundAnswer,
@@ -194,7 +195,7 @@ export function simulateReviewLoad(
       sources[id] = { pool, recogniseOnly: false }
       let round = startRound(pool, node.roundSize, dice)
       while (!roundEnded(round)) {
-        round = answerRound(round, answerTo(round).answer)
+        round = answerNodeRound(round, answerTo(round).answer)
         progress = applyRoundAnswer(progress, id, round, day, pool, settings)
       }
       progress = applyRound(progress, id, round, day, pool, settings)

@@ -236,13 +236,18 @@ GitHub Pages and from a local folder.
   German "say it in German" is not (`askable`).
 - **Saved misses and the weak points.** Every miss is saved: a question of
   a round that was not right at the first try, also one right at the second
-  try, is saved when it is made, by `applyRoundAnswer(progress, nodeId,
-  round, day, pool)`, which `NodeTest` calls after every answer; so a round
-  that is left, or given up for a new one, loses none. That is all an
-  answer does: the node becomes done, its other words or its check enter
-  review and the day's work is counted when the round ends, and `applyRound`
-  then saves the misses again as of that day (the same thing for a round
-  taken in one day). A question of a grammar or phrases node is saved by
+  try, is saved when it is made. `NodeTest` gives every answer with
+  `answerNodeRound(round, answer)`, which is `answerRound` and marks the
+  answer that decides a first-try miss (`RoundAnswer.saved`), and calls
+  `applyRoundAnswer(progress, nodeId, round, day, pool)` at once, which
+  saves that miss; so a round that is left, or given up for a new one,
+  loses none. That is all an answer does: the node becomes done, its other
+  words or its check enter review and the day's work is counted when the
+  round ends. The end may come days later, and `applyRound` then leaves a
+  miss that was saved when it was made as it stands by then: with its own
+  due day, with a right answer given in today's practice since, or out of
+  review. It saves a miss only for a round that was not saved answer by
+  answer (one answered with plain `answerRound`). A question of a grammar or phrases node is saved by
   its id, a question of a vocabulary node by its word; a missed sentence to
   hear is saved nowhere (below). They are in `progress.review`,
   by node (`NodeReview`: `questions` and `words`), each with the `Review` of
@@ -439,7 +444,8 @@ GitHub Pages and from a local folder.
   of a round raises `KEPT_VERSION` there (2 since the listening questions:
   the pool it is held against is the node's pool with its made questions,
   and the state of the listening switch is kept beside the round; 3 since a
-  question about a word carries the word's recording). A checkpoint's round
+  question about a word carries the word's recording, and an answer may say
+  that its miss was saved). A checkpoint's round
   is not kept.
 - **The page of a round.** `RoundRun` gets the round and asks for its next
   state through `onAnswer`; it keeps only the answer being given and whether

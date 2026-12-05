@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test'
 import { readsLeftToRight, startsOnTheRight } from './direction.ts'
-import { morningOf, progressWithMisses, startWithProgress } from './saved-progress.ts'
+import { morningOf, progressWithMisses, startPractice, startWithProgress } from './saved-progress.ts'
 import {
   answerAndGoOn,
   checkAnswer,
@@ -158,6 +158,49 @@ test('a question missed in a round that is left is saved at once: it is a weak p
   await expect(page.getByRole('region', { name: 'Your next topic' })).toContainText('1 question to repeat')
   await openWeakPoints(page)
   await expect(weakPointsOf(page, 'Fixture verbs').getByRole('listitem')).toHaveCount(1)
+})
+
+test('a round left with a miss and finished two days later keeps the right answer that review got in between', async ({
+  page,
+}) => {
+  // Day 1: the first question that shows German is missed, and the round is left.
+  await page.clock.setFixedTime(morningOf(0))
+  await page.goto('./#/node/grammar-001/test')
+  let missed: FixtureQuestion | undefined
+  while (!missed) {
+    await expect(checkButton(page)).toBeVisible()
+    const question = await questionOnScreen(page)
+    if (germanShown(question).length === 1) missed = question
+    await giveAnswer(page, question, missed ? 'wrong' : 'right')
+    await checkAnswer(page)
+    if (!missed) await goOn(page)
+  }
+
+  // Day 2: today's practice asks the missed question, and the answer is right.
+  await page.clock.setFixedTime(morningOf(1))
+  await page.goto('./')
+  await page.reload()
+  await startPractice(page).click()
+  await expect(checkButton(page)).toBeVisible()
+  expect(await questionOnScreen(page)).toEqual(missed)
+  expect(await answerAndGoOn(page, missed, 'right')).toBe('result')
+
+  // Day 3: the learner goes on with the round that was kept, and finishes it.
+  await page.clock.setFixedTime(morningOf(2))
+  await page.goto('./#/node/grammar-001/test')
+  await page.reload()
+  await expect(page.getByText('You are going on with a round you began earlier.')).toBeVisible()
+  await takeTest(page, () => 'right')
+  await expect(page.getByText('This topic is now done.')).toBeVisible()
+
+  // The end of the round has not made a new miss of it: the right day of review stands.
+  await openWeakPoints(page)
+  const item = weakPointsOf(page, 'Fixture verbs').getByRole('listitem')
+  await expect(item).toHaveCount(1)
+  await expect(item).toContainText(germanShown(missed)[0] ?? '')
+  await expect(item).toContainText(WORDS.rightOnOneDay)
+  await page.reload()
+  await expect(weakPointsOf(page, 'Fixture verbs').getByRole('listitem')).toContainText(WORDS.rightOnOneDay)
 })
 
 test('the name of a topic among the weak points is a link with room for a finger', async ({ page }) => {

@@ -1728,6 +1728,12 @@ export interface RoundAnswer extends AnswerCheck {
    * miss: a near miss at the second try is a miss, and has no `nearMiss`.
    */
   secondTry?: true
+  /**
+   * The answer decided a first-try miss that its caller saves as it is made
+   * (`answerNodeRound`, `applyRoundAnswer`). The end of the round then
+   * leaves that miss as it stands by then (`applyRound`).
+   */
+  saved?: true
 }
 
 /**
@@ -2001,6 +2007,22 @@ export function answerRound(round: Round, answer: Answer | undefined): Round {
 }
 
 /**
+ * `answerRound` for the round of a node whose caller saves every miss as it
+ * is made: the answer that decides a first-try miss (also the second try
+ * that was right) is marked `saved`. Give the round to `applyRoundAnswer`
+ * at once, which saves that miss; the end of the round (`applyRound`) then
+ * knows that it was saved, and when. Any other answer is as `answerRound`
+ * gives it, and so is every answer of a checkpoint or of practice.
+ */
+export function answerNodeRound(round: Round, answer: Answer | undefined): Round {
+  const after = answerRound(round, answer)
+  const given = after.of === 'node' && after !== round ? answerForReview(after) : undefined
+  const last = after.answered.at(-1)
+  if (!given || !last || given.result !== 'miss' || timesAsked(after, given.place) > 1) return after
+  return { ...after, answered: [...after.answered.slice(0, -1), { ...last, saved: true }] }
+}
+
+/**
  * A round has ended when nothing is left to ask: in the round of a node,
  * every question has been answered right.
  */
@@ -2035,9 +2057,9 @@ function firstAsking(round: Round, place: number): { first: RoundAnswer; second?
 }
 
 /**
- * The progress after a round that the learner took on `day`. The ended round
- * of a node marks the node done and is kept as a passed test is
- * (`applyAttempt`), and what it showed about each question is saved
+ * The progress after a round that the learner took, which ended on `day`.
+ * The ended round of a node marks the node done and is kept as a passed
+ * test is (`applyAttempt`), and what it showed about each question is saved
  * (`applyAnswer`): a question that was not right at the first try, also one
  * right at the second try, is a saved miss, due the next day; a sentence that
  * was heard and answered right at the first try is counted
@@ -2047,9 +2069,15 @@ function firstAsking(round: Round, place: number): { first: RoundAnswer; second?
  * words the round did not ask, and a grammar or phrases node has its node
  * check. Without `pool` only the misses are saved.
  *
- * A miss was saved already when it was made (`applyRoundAnswer`), so that a
- * round which never ends loses none; the end saves it again as of its own
- * day, which is the same thing for a round taken in one day.
+ * A miss that was saved when it was made (`RoundAnswer.saved`:
+ * `answerNodeRound`, `applyRoundAnswer`) is not saved a second time. The
+ * round may have been left and ended days later, and the miss stands by
+ * then as review left it: with its own due day, with a right answer given
+ * in today's practice since, or out of review after two right days. The
+ * end keeps all of that, and only takes the mark of an open round off it
+ * (`Review.inRound`). So the end saves the misses of a round that was not
+ * saved answer by answer, and decides the rest: the node is done, what is
+ * not in review enters it, and the day of the round is kept.
  *
  * The round also counts for what review knows of the node (`afterRound`):
  * its questions count as asked, and the node needs no other look.
@@ -2069,16 +2097,15 @@ export function applyRound(
 ): Progress {
   // A round without questions has nothing left to ask, and has taught nothing.
   if (round.of !== 'node' || !roundEnded(round) || round.questions.length === 0) return progress
+  const savedAsMade = new Set(round.answered.flatMap((given) => (given.saved ? [given.place] : [])))
+  // Every question of a round that has ended was answered, so the results stand in the order of the places.
   const saved = roundResult(round).questions.reduce(
-    (now, item) =>
-      applyAnswer(
-        item.correct ? understoodByEar(now, item.question) : now,
-        nodeId,
-        item.question,
-        item.correct ? 'right' : 'miss',
-        day,
-        settings,
-      ),
+    (now, item, place) => {
+      if (item.correct)
+        return applyAnswer(understoodByEar(now, item.question), nodeId, item.question, 'right', day, settings)
+      if (savedAsMade.has(place)) return withoutMarkOfARound(now, nodeId, item.question)
+      return applyAnswer(now, nodeId, item.question, 'miss', day, settings)
+    },
     // The round's questions count for the day, each once, however often it came back, and the node when this made it done.
     applyAttempt(progress, nodeId, { passed: true, total: round.questions.length }, day),
   )
@@ -2086,12 +2113,26 @@ export function applyRound(
 }
 
 /**
+ * The progress with the mark of an open round (`Review.inRound`) taken off
+ * what review holds for a question: its round has ended. Everything else of
+ * the record stays, and a question that is not in review stays out of it.
+ */
+function withoutMarkOfARound(progress: Progress, nodeId: string, question: Question): Progress {
+  const kept = reviewedAs(question)
+  const review = kept && progress.review[nodeId]?.[kept.slot]?.[kept.key]
+  if (!kept || !review?.inRound) return progress
+  const { inRound: _mark, ...settled } = review
+  return putInReview(progress, nodeId, kept.slot, kept.key, settled)
+}
+
+/**
  * The progress after the answer just given in a round of a node, on `day`:
- * `round` is the round after that answer, and `pool` the pool of the node.
- * Every miss is saved, also the miss of a round that never ends: a question
- * that was not right at the first try, also one right at the second try, is
- * saved when its first asking is decided, as the end of the round saves it
- * (`applyAnswer`): a weak point, due the next day.
+ * `round` is the round after that answer, as `answerNodeRound` gives it, and
+ * `pool` the pool of the node. Every miss is saved, also the miss of a round
+ * that never ends: a question that was not right at the first try, also one
+ * right at the second try, is saved when its first asking is decided
+ * (`applyAnswer`): a weak point, due the next day. The miss to save is the
+ * one that `answerNodeRound` marked (`RoundAnswer.saved`).
  *
  * That is all an answer does. The node becomes done, its other words and
  * its node check enter review, and the day's work is counted when the round
@@ -2114,10 +2155,10 @@ export function applyRoundAnswer(
   pool: readonly Question[],
   settings: ReviewSettings = REVIEW_SETTINGS,
 ): Progress {
-  const given = round.of === 'node' ? answerForReview(round) : undefined
-  const question = given && round.questions[given.place]
+  const last = round.of === 'node' ? round.answered.at(-1) : undefined
+  const question = last?.saved ? round.questions[last.place] : undefined
   const kept = question && reviewedAs(question)
-  if (!given || !kept || given.result !== 'miss' || timesAsked(round, given.place) > 1) return progress
+  if (!question || !kept) return progress
   const saved = applyAnswer(enterReview(progress, nodeId, pool, day, settings), nodeId, question, 'miss', day, settings)
   const review = saved.review[nodeId]?.[kept.slot]?.[kept.key]
   return review ? putInReview(saved, nodeId, kept.slot, kept.key, { ...review, inRound: true }) : saved
@@ -2306,9 +2347,9 @@ export function roundResult(round: Round): RoundResult {
   const questions = round.questions.flatMap((question, place): RoundQuestionResult[] => {
     const asking = firstAsking(round, place)
     if (!asking) return []
-    const { place: _place, secondTry: _never, ...first } = asking.first
+    const { place: _place, secondTry: _never, saved: _saved, ...first } = asking.first
     if (!asking.second) return [{ question, ...first }]
-    const { place: _samePlace, secondTry: _is, ...second } = asking.second
+    const { place: _samePlace, secondTry: _is, saved: _savedToo, ...second } = asking.second
     return [{ question, ...first, secondTry: second }]
   })
   return {

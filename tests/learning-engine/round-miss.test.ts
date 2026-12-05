@@ -7,6 +7,7 @@
 import { expect, test } from 'vitest'
 import type { HeardExample, Question } from '../../src/content-model/index.ts'
 import {
+  answerNodeRound,
   answerRound,
   applyRound,
   applyRoundAnswer,
@@ -59,9 +60,9 @@ interface Played {
 }
 
 /**
- * Answers the questions of a round, one after the other, each answer saved
- * as it is given, until the round ends or `answers` of them are in.
- * `missed` names what is answered wrong the first time it is asked.
+ * Answers the questions of a round as the app does, one after the other,
+ * each miss saved as it is made, until the round ends or `answers` of them
+ * are in. `missed` names what is answered wrong the first time it is asked.
  */
 function play(
   nodeId: string,
@@ -73,10 +74,37 @@ function play(
   let { round, progress } = from
   for (let given = 0; given < answers && !roundEnded(round); given += 1) {
     const question = roundQuestion(round)?.question as Question
-    round = answerRound(round, left.delete(about(question)) ? 'falsch' : rightAnswer(question))
+    round = answerNodeRound(round, left.delete(about(question)) ? 'falsch' : rightAnswer(question))
     progress = applyRoundAnswer(progress, nodeId, round, day, pool)
   }
   return { round, progress }
+}
+
+/** The same round as a caller holds it that saved nothing while it ran: the end is then all that saves. */
+const savedAtItsEndOnly = (round: Round): Round => ({
+  ...round,
+  answered: round.answered.map(({ saved: _saved, ...given }) => given),
+})
+
+/**
+ * The progress after the session of `day` was played to its end: `wrong`
+ * names what is answered wrong the first time it is asked.
+ */
+function sessionOn(progress: Progress, day: number, wrong: string[] = []): Progress {
+  const sources = {
+    'grammar-001': { pool: GRAMMAR, recogniseOnly: false },
+    'vocabulary-home': { pool: WORDS, recogniseOnly: false },
+  }
+  const left = new Set(wrong)
+  let now = progress
+  let session = startSession(drawSession(reviewable(NODES, progress), day, seededRandom(day)), sources, seededRandom(1))
+  while (!roundEnded(session.round)) {
+    const question = roundQuestion(session.round)?.question as Question
+    const answer = left.delete(about(question)) ? 'falsch' : rightAnswer(question)
+    session = { ...session, round: answerRound(session.round, answer) }
+    now = applySessionAnswer(now, session, day)
+  }
+  return now
 }
 
 const weak = (progress: Progress) => weakPoints(progress).map((point) => `${point.nodeId}: ${point.key}`)
@@ -103,7 +131,7 @@ test('a right answer saves nothing, and neither does a miss when the question co
   expect(afterRight.progress).toBe(afterMiss.progress)
   // The missed question is asked again, on a later day, and missed again: it was saved when it was first missed.
   expect(roundQuestion(afterRight.round)?.question.id).toBe(first.id)
-  const again = answerRound(afterRight.round, 'falsch')
+  const again = answerNodeRound(afterRight.round, 'falsch')
   expect(applyRoundAnswer(afterRight.progress, 'grammar-001', again, DAY + 5, GRAMMAR)).toBe(afterRight.progress)
   expect(weak(afterRight.progress)).toEqual([`grammar-001: ${first.id}`])
   expect(second.id).not.toBe(first.id)
@@ -113,9 +141,9 @@ test('a word right only at the second try is saved as a miss once the second try
   const tisch = intoGerman('Tisch')
   const round: Round = { of: 'node', questions: [tisch, intoGerman('Lampe')], queue: [0, 1], answered: [] }
 
-  const nearMiss = answerRound(round, 'Tisch')
+  const nearMiss = answerNodeRound(round, 'Tisch')
   const waiting = applyRoundAnswer(emptyProgress(), 'vocabulary-home', nearMiss, DAY, WORDS)
-  const secondTry = answerRound(nearMiss, 'der Tisch')
+  const secondTry = answerNodeRound(nearMiss, 'der Tisch')
   const decided = applyRoundAnswer(waiting, 'vocabulary-home', secondTry, DAY, WORDS)
 
   expect(waiting).toEqual(emptyProgress())
@@ -133,9 +161,86 @@ test('a round that ends leaves what its end alone leaves: saving the misses as t
     const ended = applyRound(progress, nodeId, round, DAY, pool)
 
     expect(roundEnded(round)).toBe(true)
-    expect(ended).toEqual(applyRound(emptyProgress(), nodeId, round, DAY, pool))
+    expect(ended).toEqual(applyRound(emptyProgress(), nodeId, savedAtItsEndOnly(round), DAY, pool))
     expect(isDone(ended, nodeId)).toBe(true)
   }
+})
+
+test('the end of a round leaves a miss as it stands: the right answer given in review since the miss is kept', () => {
+  // Day 1: a question is missed, and the round is left. It is kept on the device.
+  const start = { round: startRound(GRAMMAR, 4, seededRandom(1)), progress: emptyProgress() }
+  const missed = about(start.round.questions[0] as Question)
+  const left = play('grammar-001', GRAMMAR, start, { missed: [missed], answers: 1 })
+
+  // Day 2: today's practice asks the missed question, and the answer is right.
+  const reviewed = sessionOn(left.progress, DAY + SOON)
+  const afterReview = thingsInReview(reviewed).find((thing) => thing.key === missed)?.review
+  expect(afterReview).toEqual({ step: 1, due: DAY + SOON + (gaps[1] ?? 0), last: 'right', lastOn: DAY + SOON })
+
+  // Day 3: the learner finishes the round that was kept.
+  const finished = play('grammar-001', GRAMMAR, { round: left.round, progress: reviewed }, { day: DAY + 2 })
+  const ended = applyRound(finished.progress, 'grammar-001', finished.round, DAY + 2, GRAMMAR)
+
+  // The question keeps its right day and its due day: the end does not make a miss of day 3 of it.
+  expect(isDone(ended, 'grammar-001')).toBe(true)
+  expect(thingsInReview(ended).find((thing) => thing.key === missed)?.review).toEqual(afterReview)
+  // What the end itself decides is there: the node check, first due some days after the end.
+  expect(thingsInReview(ended).find((thing) => thing.kind === 'node-check')?.review).toEqual({
+    step: firstStepWhenNotMissed,
+    due: DAY + 2 + LATER,
+  })
+})
+
+test('a question that left the weak points before its round ended is not a miss again at the end', () => {
+  const start = { round: startRound(GRAMMAR, 4, seededRandom(1)), progress: emptyProgress() }
+  const missed = about(start.round.questions[0] as Question)
+  const left = play('grammar-001', GRAMMAR, start, { missed: [missed], answers: 1 })
+  // Right on two later days, in review: it is no weak point any more.
+  const secondDay = DAY + SOON + (gaps[1] ?? 0)
+  const reviewed = sessionOn(sessionOn(left.progress, DAY + SOON), secondDay)
+  expect(weakPoints(reviewed)).toEqual([])
+
+  const finished = play('grammar-001', GRAMMAR, { round: left.round, progress: reviewed }, { day: secondDay + 1 })
+  const ended = applyRound(finished.progress, 'grammar-001', finished.round, secondDay + 1, GRAMMAR)
+
+  expect(isDone(ended, 'grammar-001')).toBe(true)
+  expect(weakPoints(ended)).toEqual([])
+})
+
+test('a missed word keeps what review made of it when its round ends later, and the other words enter then', () => {
+  const start = { round: startRound(WORDS, 6, seededRandom(2)), progress: emptyProgress() }
+  const [missed, missedAgain] = start.round.questions.map((question) => about(question)) as [string, string]
+  const left = play('vocabulary-home', WORDS, start, { missed: [missed, missedAgain], answers: 2 })
+
+  // The next day one of the two is right in review and the other is missed again.
+  const reviewed = sessionOn(left.progress, DAY + SOON, [missedAgain])
+  const finished = play('vocabulary-home', WORDS, { round: left.round, progress: reviewed }, { day: DAY + 2 })
+  const ended = applyRound(finished.progress, 'vocabulary-home', finished.round, DAY + 2, WORDS)
+
+  const reviewOf = Object.fromEntries(thingsInReview(ended).map((thing) => [thing.key, thing.review]))
+  expect(reviewOf[missed]).toEqual({ step: 1, due: DAY + SOON + (gaps[1] ?? 0), last: 'right', lastOn: DAY + SOON })
+  expect(reviewOf[missedAgain]).toEqual({ step: 0, due: DAY + SOON + SOON, last: 'miss', lastOn: DAY + SOON })
+  // Every other word enters on the day the round ended, and no mark of a round is left on any word.
+  expect(Object.keys(reviewOf)).toHaveLength(HOME.length)
+  for (const word of HOME) {
+    if (word.word !== missed && word.word !== missedAgain) expect(reviewOf[word.word]?.due).toBe(DAY + 2 + LATER)
+    expect(reviewOf[word.word]).not.toHaveProperty('inRound')
+  }
+  // The round is no review, and it has ended: the miss in review of the day before it does not count either.
+  expect(needsAnotherLook(ended, 'vocabulary-home')).toBe(false)
+})
+
+test('a round whose misses were not saved as they were made saves them at its end, as of that day', () => {
+  const start = startRound(GRAMMAR, 4, seededRandom(1))
+  const missed = about(start.questions[0] as Question)
+  let round = answerRound(start, 'falsch')
+  while (!roundEnded(round)) round = answerRound(round, rightAnswer(roundQuestion(round)?.question as Question))
+
+  const ended = applyRound(emptyProgress(), 'grammar-001', round, DAY + 2, GRAMMAR)
+
+  expect(weakPoints(ended)).toMatchObject([
+    { key: missed, review: { step: 0, due: DAY + 2 + SOON, last: 'miss', lastOn: DAY + 2 } },
+  ])
 })
 
 test('the words of a node enter review when its round ends: until then only the missed ones are there', () => {
@@ -219,7 +324,7 @@ test('a missed sentence is not saved, and a checkpoint or practice saves nothing
   })
 
   for (const round of [heard, checkpoint, { ...checkpoint, of: 'practice' as const }]) {
-    const after = applyRoundAnswer(emptyProgress(), 'grammar-001', answerRound(round, 'falsch'), DAY, GRAMMAR)
+    const after = applyRoundAnswer(emptyProgress(), 'grammar-001', answerNodeRound(round, 'falsch'), DAY, GRAMMAR)
     expect(after).toEqual(emptyProgress())
   }
 })
