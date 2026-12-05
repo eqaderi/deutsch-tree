@@ -3,14 +3,28 @@
  * still there after a reload, with no account. It also writes and reads the
  * progress file a learner exports as a backup or to move to another device.
  *
+ * Progress is written whole or not at all, with one exception: when it does
+ * not fit, the oldest day counts are left out of what is written, as few as
+ * it takes (`saved`). Nothing else is ever dropped to make it fit. When it
+ * cannot be written even without a day count (the storage is full or
+ * switched off), the store keeps all of it for the visit and reports the
+ * failure (`saveFailed`), and the app warns the learner, who can still
+ * export a progress file.
+ *
  * It only stores. How progress changes is decided by the learning engine: a
  * caller passes `update` a function built from the engine's rules.
  *
  * ## The saved shape and its version
  *
  * What is saved is the `Progress` object of the learning engine plus a
- * `version` number: `{ "version": 4, "nodes": { … }, "officialExams": { … }, "mockExams": [ … ], "voice": "thorsten" }`. The file a learner
- * exports is the same object with three more lines that say what it is.
+ * `version` number: `{ "version": 5, "nodes": { … }, "officialExams": { … }, "mockExams": [ … ], "voice": "thorsten", "review": { … }, "heard": [ … ], "olderNodes": { … }, "days": [ … ] }`.
+ * The file a learner exports is the same object with three more lines that
+ * say what it is.
+ *
+ * Two fields are saved in a shorter form than the engine holds them:
+ * `review`, which grows with every word a learner has in review (its form is
+ * at `writeReview`), and `days`, three numbers a day (`writeDays`). Such a
+ * field has a line in `WRITERS` beside its reader.
  *
  * The version number is what keeps progress from being lost. An app reads
  * every version up to its own, and refuses a newer one without touching it,
@@ -37,9 +51,37 @@
  *
  * Never remove a reader's tolerance or an upgrade step: a learner may come
  * back with a file exported years ago.
+ *
+ * ## Adding to `review` (spec #233)
+ *
+ * Version 5 is the version of review. It holds the missed questions, every
+ * word of a done vocabulary node (ticket #239 put the words in, in the form
+ * the version already had), and, since ticket #240, the check of a done
+ * grammar or phrases node (`check`), the day of the last round of a node
+ * with words (`round`) and the count of the older nodes that entered review
+ * (`olderNodes`, a field of `Progress` that may be absent). Ticket #240
+ * changed version 5 itself, because no app of version 5 had reached a
+ * learner: the saves of its earlier form are read, with no check (their done
+ * nodes enter review a few a day, like those of versions 1 to 4). Whether a
+ * later addition needs a new version depends on what an app that does not
+ * know the addition would do with it:
+ *   - More words under `words`, in the form version 5 already reads, need no
+ *     new version: such an app reads them, lists only the weak ones
+ *     (`isWeakPoint`), and saves them back whole.
+ *   - Anything this app would drop does, once version 5 has reached learners:
+ *     a new key beside `questions` and `words`, a new place in a saved
+ *     review, a new field of `Progress`. The reader keeps only what it knows,
+ *     and the next save would lose the rest.
+ *
+ * Version 5 has not reached learners yet: it is the version of spec #233 as
+ * a whole. So ticket #241 added `heard` (the sentences understood by ear) to
+ * it without a new version. Text that version 5 saved before has no `heard`
+ * and reads as none, like text of every earlier version. Ticket #243 added
+ * `days` (what the learner did on each of the last days) the same way.
  */
 import { CHOOSABLE_VOICES, type ChoosableVoice, STARTING_VOICE } from '../content-model/audio.ts'
 import {
+  type DayWork,
   EXAM_MODULES,
   type ExamModule,
   emptyProgress,
@@ -47,8 +89,11 @@ import {
   type MockModuleResult,
   type MockPartResult,
   type ModuleScores,
+  type NodeCheck,
   type NodeProgress,
+  type NodeReview,
   type Progress,
+  type Review,
 } from '../learning-engine/index.ts'
 
 /** The part of the browser's `localStorage` that the store needs. */
@@ -71,6 +116,16 @@ export interface ProgressStore {
    * the page brings the newer app, which can read it. Otherwise null.
    */
   readonly problem: 'newer-version' | null
+  /**
+   * True when the last change could not be written to browser storage: the
+   * storage is full, or switched off. Nothing is dropped: the whole progress
+   * stays in the store, and can be exported, until the page is closed; what
+   * storage holds is the last progress that could be written. The app tells
+   * the learner. False again once a change is saved. Subscribers hear of it
+   * as of every change. A change that was saved without its oldest day
+   * counts, because only so it fitted, is saved: this stays false.
+   */
+  saveFailed(): boolean
 }
 
 /** Where progress lives in browser storage. */
@@ -87,8 +142,11 @@ const UNREADABLE_KEY = 'deutsch-tree:progress:unreadable'
  *   2  officialExams: the module scores recorded for official mock exams, by exam identifier
  *   3  mockExams: every finished module of an original mock exam, oldest first (the history)
  *   4  voice: the voice the learner chose for everything one person says (earlier versions read as the starting voice)
+ *   5  review: what the learner has in review, by node identifier: the missed questions and the words of the done vocabulary nodes, each with its step, its due day and its last answer; the node check of a done grammar or phrases node, with the questions asked and the checks missed in a row; the day of the last round of a vocabulary node. olderNodes: how many nodes done before review existed entered review, on the last day any did.
+ *      heard: the sentences the learner understood by ear, each by its short code, once
+ *      days: the questions answered and the nodes made done on each of the last 60 days with work
  */
-export const SAVED_VERSION = 4
+export const SAVED_VERSION = 5
 
 /** A saved object as it comes out of JSON, before anything is known about it. */
 type Saved = Record<string, unknown>
@@ -112,6 +170,190 @@ const READERS: { [Field in keyof Progress]-?: (saved: unknown) => Progress[Field
   officialExams: readOfficialExams,
   mockExams: readMockExams,
   voice: readVoice,
+  review: readReview,
+  heard: readHeard,
+  olderNodes: readOlderNodes,
+  days: readDays,
+}
+
+/**
+ * A writer for each field that is saved in another form than `Progress`
+ * holds it. Its reader takes that form back. Every other field is saved as
+ * it is.
+ */
+const WRITERS: { [Field in keyof Progress]?: (value: Progress[Field]) => unknown } = {
+  review: writeReview,
+  days: writeDays,
+}
+
+/** The two kinds of thing a node can have many of in review, as `NodeReview` and the saved form both name them. */
+const REVIEW_SLOTS = ['questions', 'words'] as const satisfies ReadonlyArray<keyof NodeReview>
+
+/** How the last answer is saved in a review: one digit. */
+const SAVED_RESULTS = ['miss', 'right'] as const
+
+/**
+ * What is in review, as it is saved: by node identifier, then `questions`
+ * (by question id) or `words` (by word), each thing as a short list of
+ * numbers, `[step, due day]`, and once it has been answered
+ * `[step, due day, last answer, day of it]` with 1 for right and 0 for a
+ * miss:
+ *
+ *   "review": { "grammar-001": { "questions": { "q2": [0, 20793, 0, 20792] },
+ *                                "check": { "at": [0, 20797, 0, 20796], "missed": 2, "asked": "q1 q2 q3 q7" } },
+ *               "vocabulary-home": { "words": { "Tisch": [1, 20798, 1, 20795] }, "round": 20792 } }
+ *
+ * The node check of a grammar or phrases node is `check`: `at` is where it
+ * stands, in the same short list; `missed` how many checks in a row had a
+ * miss, left out when none; `asked` the ids of the questions the learner was
+ * asked, in one text with a space between them (an id has no space), left
+ * out when none. `round` is the day the last round of a node with words
+ * ended.
+ *
+ * A day is the number the app gives it: the days since 1 January 1970 on the
+ * learner's calendar. It is saved as that number, so a file means the same
+ * days on another device.
+ */
+function writeReview(review: Record<string, NodeReview>): unknown {
+  const saved: Record<string, Record<string, unknown>> = {}
+  for (const [id, node] of Object.entries(review)) {
+    const savedNode: Record<string, unknown> = {}
+    for (const slot of REVIEW_SLOTS) {
+      const things = Object.entries(node[slot] ?? {})
+      if (things.length > 0) {
+        savedNode[slot] = Object.fromEntries(things.map(([key, thing]) => [key, writeOneReview(thing)]))
+      }
+    }
+    if (node.check) savedNode.check = writeCheck(node.check)
+    if (node.roundOn !== undefined) savedNode.round = node.roundOn
+    saved[id] = savedNode
+  }
+  return saved
+}
+
+/** What separates the ids of the questions asked in a saved node check. An id is lower-case words joined by hyphens. */
+const BETWEEN_IDS = ' '
+
+function writeCheck({ review, missed, asked }: NodeCheck): unknown {
+  return {
+    at: writeOneReview(review),
+    ...(missed > 0 ? { missed } : {}),
+    ...(asked.length > 0 ? { asked: asked.join(BETWEEN_IDS) } : {}),
+  }
+}
+
+/**
+ * A node check from its saved form (`writeCheck`). One that does not say
+ * where it stands is no check. What else cannot be understood reads as
+ * nothing: no check missed, no question asked.
+ */
+function readCheck(saved: unknown): NodeCheck[] {
+  if (!isRecord(saved)) return []
+  const { missed, asked } = saved
+  return readOneReview(saved.at).map((review) => ({
+    review,
+    asked: typeof asked === 'string' ? asked.split(BETWEEN_IDS).filter((id) => id !== '') : [],
+    missed: isCount(missed) ? missed : 0,
+  }))
+}
+
+function writeOneReview({ step, due, last, lastOn }: Review): number[] {
+  if (last === undefined) return [step, due]
+  return [step, due, SAVED_RESULTS.indexOf(last), ...(lastOn === undefined ? [] : [lastOn])]
+}
+
+/**
+ * What is in review, from its saved form (`writeReview`). A thing whose step
+ * or due day is not a whole number is skipped, and so is a node left with
+ * nothing; a last answer that cannot be understood reads as none.
+ */
+function readReview(saved: unknown): Record<string, NodeReview> {
+  const review: Record<string, NodeReview> = {}
+  if (!isRecord(saved)) return review
+  // Every identifier is kept, also of a node the content no longer has.
+  for (const [id, savedNode] of Object.entries(saved)) {
+    if (!isRecord(savedNode)) continue
+    const node: NodeReview = {}
+    for (const slot of REVIEW_SLOTS) {
+      const savedThings = savedNode[slot]
+      if (!isRecord(savedThings)) continue
+      const things = Object.entries(savedThings).flatMap(([key, thing]) =>
+        readOneReview(thing).map((read) => [key, read]),
+      )
+      if (things.length > 0) node[slot] = Object.fromEntries(things)
+    }
+    const [check] = readCheck(savedNode.check)
+    if (check) node.check = check
+    // A node with nothing in review has no entry, and so no day of a round to keep.
+    if (Object.keys(node).length === 0) continue
+    if (isCount(savedNode.round)) node.roundOn = savedNode.round
+    review[id] = node
+  }
+  return review
+}
+
+/**
+ * The count of the older nodes that entered review on the last day any did.
+ * It is saved as it is held: `"olderNodes": { "day": 20800, "entered": 5 }`.
+ * Absent, or not understood, reads as none: at worst five more nodes enter
+ * on that day.
+ */
+function readOlderNodes(saved: unknown): Progress['olderNodes'] {
+  if (!isRecord(saved)) return undefined
+  const { day, entered } = saved
+  return isCount(day) && isCount(entered) ? { day, entered } : undefined
+}
+
+function readOneReview(saved: unknown): Review[] {
+  if (!Array.isArray(saved)) return []
+  const [step, due, savedLast, lastOn] = saved as unknown[]
+  if (!isCount(step) || !isCount(due)) return []
+  const last = isCount(savedLast) ? SAVED_RESULTS[savedLast] : undefined
+  if (last === undefined) return [{ step, due }]
+  return [{ step, due, last, ...(isCount(lastOn) ? { lastOn } : {}) }]
+}
+
+/**
+ * The sentences understood by ear: a list of their codes, saved as it is.
+ * Anything that is no code is skipped, and a code that stands twice is read
+ * once, so that the number of sentences stays a number of different ones.
+ */
+function readHeard(saved: unknown): string[] {
+  if (!Array.isArray(saved)) return []
+  return [...new Set(saved.filter((code): code is string => typeof code === 'string' && code !== ''))]
+}
+
+/**
+ * What the learner did on each day, as it is saved: a short list of numbers
+ * for each day, oldest first, `[day, questions answered, nodes made done]`,
+ * with the nodes left out when there were none:
+ *
+ *   "days": [[20792, 10, 1], [20793, 8]]
+ */
+function writeDays(days: DayWork[]): unknown {
+  return days.map(({ day, questions, nodes }) => (nodes > 0 ? [day, questions, nodes] : [day, questions]))
+}
+
+/**
+ * The day counts from their saved form (`writeDays`), oldest first. A day
+ * whose numbers are not whole numbers from 0 is skipped, and a day that
+ * stands twice is read once, as it stands first.
+ */
+function readDays(saved: unknown): DayWork[] {
+  if (!Array.isArray(saved)) return []
+  const days = new Map<number, DayWork>()
+  for (const entry of saved as unknown[]) {
+    if (!Array.isArray(entry)) continue
+    const [day, questions, nodes = 0] = entry as unknown[]
+    if (!isCount(day) || !isCount(questions) || !isCount(nodes) || days.has(day)) continue
+    days.set(day, { day, questions, nodes })
+  }
+  return [...days.values()].sort((one, other) => one.day - other.day)
+}
+
+/** A whole number from 0 up: a step, or a day. */
+function isCount(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0
 }
 
 /** The chosen voice. Anything else, also a voice the app does not offer to choose, is the starting voice. */
@@ -221,7 +463,15 @@ export function parseProgress(text: string, format: SavedFormat = TODAY): ReadPr
 }
 
 function savedObject(progress: Progress): Saved {
-  return { version: SAVED_VERSION, ...progress }
+  const saved: Saved = { version: SAVED_VERSION }
+  for (const field of Object.keys(progress) as Array<keyof Progress>) saved[field] = written(progress, field)
+  return saved
+}
+
+/** One field of the progress as it is saved. */
+function written<Field extends keyof Progress>(progress: Progress, field: Field): unknown {
+  const write = WRITERS[field] as ((value: Progress[Field]) => unknown) | undefined
+  return write ? write(progress[field]) : progress[field]
 }
 
 function readSaved(saved: unknown, format: SavedFormat): ReadProgress {
@@ -244,8 +494,9 @@ function readSaved(saved: unknown, format: SavedFormat): ReadProgress {
   return { ok: true, progress }
 }
 
+/** Puts a field into the progress. A field that may be absent, and is, is left out. */
 function assign<Field extends keyof Progress>(progress: Progress, field: Field, value: Progress[Field]): void {
-  progress[field] = value
+  if (value !== undefined) progress[field] = value
 }
 
 /** The name that marks a file as a progress file of this app. */
@@ -330,19 +581,16 @@ export function createProgressStore(storage: KeyValueStorage | null): ProgressSt
   let progress = loaded.progress
   const problem = loaded.problem
   const listeners = new Set<() => void>()
+  let saveFailed = false
 
   return {
     problem,
     get: () => progress,
+    saveFailed: () => saveFailed,
     update(change) {
       progress = change(progress)
-      if (!problem) {
-        try {
-          storage?.setItem(STORAGE_KEY, serialiseProgress(progress))
-        } catch {
-          // Storage is full or switched off. The progress stays in memory.
-        }
-      }
+      // Progress from a newer version is left alone in storage, and has its own notice (`problem`).
+      if (!problem) saveFailed = !saved(storage, progress)
       for (const listener of listeners) listener()
     },
     subscribe(listener) {
@@ -350,6 +598,31 @@ export function createProgressStore(storage: KeyValueStorage | null): ProgressSt
       return () => listeners.delete(listener)
     },
   }
+}
+
+/**
+ * Writes the progress to storage. False when it could not be written: there
+ * is no storage, or it is full or switched off. The progress then stays in
+ * memory, and storage keeps what it held.
+ *
+ * When the whole progress does not fit, it is written without its oldest day
+ * counts: one day fewer at each try, so that as few go as have to (spec
+ * #233). The day counts are the one thing that may be left out, since they
+ * only look back; "done", the review and everything else are written whole
+ * or not at all. The progress in memory keeps every day until the page is
+ * closed.
+ */
+function saved(storage: KeyValueStorage | null, progress: Progress): boolean {
+  if (!storage) return false
+  for (let dropped = 0; dropped <= progress.days.length; dropped += 1) {
+    try {
+      storage.setItem(STORAGE_KEY, serialiseProgress({ ...progress, days: progress.days.slice(dropped) }))
+      return true
+    } catch {
+      // It did not fit: the next try leaves out one more of the oldest days.
+    }
+  }
+  return false
 }
 
 function load(storage: KeyValueStorage | null): Pick<ProgressStore, 'problem'> & { progress: Progress } {

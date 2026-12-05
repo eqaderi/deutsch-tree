@@ -4,8 +4,8 @@ import { changeReviewedNode, fixtureContentWith, type LooseNode } from './fixtur
 
 /**
  * The fixture's published phrases node: 6 questions answered by choosing
- * (q1 to q6) and 9 answered by typing (q7 to q15). An attempt draws 10 and is
- * passed with 9 right.
+ * (q1 to q6) and 9 answered by typing (q7 to q15). A round draws 10, and
+ * fewer than 9 questions of the pool may be answered without typing.
  */
 const PHRASES = 'nodes/phrases/phrases-greeting.yaml'
 
@@ -20,7 +20,7 @@ function typedToChosen(node: LooseNode, count: number) {
   }
 }
 
-test('a phrases node whose test can be passed without typing an answer is rejected', async () => {
+test('a phrases node whose round could ask too few phrases to write is rejected', async () => {
   const content = await fixtureContentWith({
     [PHRASES]: changeReviewedNode((node) => typedToChosen(node, 3)),
   })
@@ -33,13 +33,13 @@ test('a phrases node whose test can be passed without typing an answer is reject
       node: 'phrases-greeting',
       where: 'questions',
       message:
-        'the test can be passed without producing a phrase: 9 questions are answered without typing, and an attempt of 10 is passed with 9 right. Keep them under 9, or make more of the questions typed ones',
+        'a round of the test could ask too few phrases to write: 9 questions are answered without typing, and a round draws 10. Keep them under 9, or make more of the questions typed ones',
     },
   ])
   expect(bundle).toBeNull()
 })
 
-test('one question fewer answered by choosing, and no attempt can be passed without a typed answer', async () => {
+test('one question fewer answered by choosing, and every round asks at least two phrases to write', async () => {
   const content = await fixtureContentWith({
     [PHRASES]: changeReviewedNode((node) => typedToChosen(node, 2)),
   })

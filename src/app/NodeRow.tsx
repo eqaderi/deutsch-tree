@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { Link } from 'react-router'
 import type { NodeSummary } from '../content-model/index.ts'
 import { useLanguage } from '../language/index.tsx'
-import { type NodeState, nodeState } from '../learning-engine/index.ts'
+import { type NodeState, needsAnotherLook, nodeState } from '../learning-engine/index.ts'
 import { RichText } from './German.tsx'
 import { useProgress } from './progress.ts'
 import { RecogniseOnlyLabel } from './RecogniseOnly.tsx'
@@ -19,10 +19,16 @@ export function StateMark({ state }: { state: NodeState | 'coming-soon' }) {
  *
  * `isNext` marks the next recommended topic: the one place in a list where
  * the accent colour is used.
+ *
+ * A done topic that the learner keeps missing in review carries the mark
+ * "needs another look" (the learning engine's `needsAnotherLook`). It stays
+ * done, and the mark is part of the link to its page, where the explanation
+ * is. The mark is a word and never the accent.
  */
 export function NodeRow({ node, isNext = false }: { node: NodeSummary; isNext?: boolean }) {
   const { language, strings } = useLanguage()
-  const state = nodeState(useProgress(), node.id)
+  const progress = useProgress()
+  const state = nodeState(progress, node.id)
   const titleId = useId()
   const title = (
     <span className="row-title" id={titleId}>
@@ -58,6 +64,7 @@ export function NodeRow({ node, isNext = false }: { node: NodeSummary; isNext?: 
                 {state === 'in-progress' ? strings.continueTopic : strings.start}
               </span>
             )}
+            {needsAnotherLook(progress, node.id) && <span className="pill">{strings.needsAnotherLook}</span>}
             {isNext && <span className="row-next-word">{strings.yourNextTopic}</span>}
             {node.recogniseOnly && <RecogniseOnlyLabel />}
           </span>

@@ -3,17 +3,21 @@ import { Link, useParams } from 'react-router'
 import type { NodeSummary } from '../content-model/index.ts'
 import { useLanguage } from '../language/index.tsx'
 import {
+  answerRound,
   type Checkpoint,
   type CheckpointResult,
   type CheckpointSource,
+  checkpointRound,
+  countedAnswers,
   drawCheckpoint,
+  type Round,
   scoreCheckpoint,
 } from '../learning-engine/index.ts'
-import { AttemptRun } from './AttemptRun.tsx'
 import { loadCheckpoint, loadIndex } from './content.ts'
 import { RichText } from './German.tsx'
 import { BackToTree, NotFound } from './NotFound.tsx'
 import { PageTitle } from './PageTitle.tsx'
+import { RoundRun } from './RoundRun.tsx'
 import { isNoted, NotedAnswers, WrongAnswers } from './TestResult.tsx'
 import { treeAddress } from './treeAddress.ts'
 
@@ -85,18 +89,24 @@ interface Take {
   /** 1 for the first checkpoint of this visit, 2 for the next, and so on. */
   number: number
   checkpoint: Checkpoint
-  /** Set when the last question has been answered. */
+  /** The checkpoint's questions as a round: each answer is checked at once, and none is asked again. */
+  round: Round
+  /** Set when the learner has read the feedback to the last answer and asked for the result. */
   result?: CheckpointResult
 }
 
 /**
  * The checkpoint of one level: drawn afresh by the learning engine as often
  * as the learner likes, asked through the same screens as a topic's test,
- * then scored. It is advice: nothing here reads or changes the progress.
+ * each answer checked at once, then scored. It is advice: nothing here reads
+ * or changes the progress.
  */
 function LevelCheckpoint({ level, topics, sources }: LevelCheckpointProps) {
   const { strings } = useLanguage()
-  const draw = (number: number): Take => ({ number, checkpoint: drawCheckpoint(sources, Math.random) })
+  const draw = (number: number): Take => {
+    const checkpoint = drawCheckpoint(sources, Math.random)
+    return { number, checkpoint, round: checkpointRound(checkpoint) }
+  }
   const [take, setTake] = useState(() => draw(1))
   const { checkpoint } = take
 
@@ -124,12 +134,13 @@ function LevelCheckpoint({ level, topics, sources }: LevelCheckpointProps) {
           onRetry={() => setTake(draw(take.number + 1))}
         />
       ) : (
-        <AttemptRun
+        <RoundRun
           key={take.number}
           nodeId={checkpoint.questions.map(({ nodeId }) => nodeId)}
-          questions={checkpoint.questions.map(({ question }) => question)}
+          round={take.round}
           focusOnStart={take.number > 1}
-          onFinish={(answers) => setTake({ ...take, result: scoreCheckpoint(checkpoint, answers) })}
+          onAnswer={(answer) => setTake({ ...take, round: answerRound(take.round, answer) })}
+          onFinish={() => setTake({ ...take, result: scoreCheckpoint(checkpoint, countedAnswers(take.round)) })}
         />
       )}
     </main>

@@ -1,0 +1,251 @@
+import { Suspense, use, useEffect, useState } from 'react'
+import { Link } from 'react-router'
+import type { NodeSummary } from '../content-model/index.ts'
+import { hasPool } from '../content-model/scoring.ts'
+import { useLanguage } from '../language/index.tsx'
+import {
+  answerRound,
+  applySessionAnswer,
+  askable,
+  drawSession,
+  nextRecommended,
+  nodeState,
+  type Progress,
+  questionsDue,
+  reviewable,
+  roundResult,
+  type Session,
+  type SessionSource,
+  sessionAsksByEar,
+  startSession,
+  type ThingInReview,
+  takeOutOfReview,
+} from '../learning-engine/index.ts'
+import { loadIndex, loadNodes, loadPractices } from './content.ts'
+import { RichText } from './German.tsx'
+import { ListeningSwitch } from './ListeningSwitch.tsx'
+import { BackToTree } from './NotFound.tsx'
+import { olderNodesEnter } from './olderNodes.ts'
+import { PageTitle } from './PageTitle.tsx'
+import { updateProgress, useProgress } from './progress.ts'
+import { RoundRun } from './RoundRun.tsx'
+import { RoundResultView } from './TestResult.tsx'
+import { today } from './today.ts'
+import { lastTreeAddress } from './treeAddress.ts'
+
+/** What one session asks about, drawn once: the things in review that are due, the most overdue first. */
+interface Drawn {
+  /** 1 for the first session of this visit, 2 for the next, and so on. */
+  number: number
+  things: ThingInReview[]
+  /** The listening questions are switched on for this session. */
+  listening: boolean
+  /** The session was drawn because the learner used the switch: the keyboard stays on the switch. */
+  bySwitch?: boolean
+}
+
+/**
+ * Today's practice, at `#/practice`: one short session of what is due in
+ * review. The page opens on the session: the tree's panel of the next topic
+ * has the button that leads here, with the number that is due.
+ *
+ * What is due, what a session holds, how a word is asked and what an answer
+ * does are the learning engine's rules; this page passes in the day and the
+ * dice, loads the topics the session asks about, and saves each answer as it
+ * is given. A session is not kept: one that is left is over, and the next
+ * visit draws a new one from what is still due.
+ */
+export function TodaysPracticePage() {
+  const { strings } = useLanguage()
+  const { nodes } = use(loadIndex())
+  const progress = useProgress()
+  // Topics done before review existed come in first, a few a day, so that this session can ask about them.
+  const [entering] = useState(() => olderNodesEnter(nodes, progress))
+  if (entering) use(entering)
+  const draw = (number: number, from: Progress, listening: boolean): Drawn => ({
+    number,
+    things: drawSession(reviewable(nodes, from), today(), Math.random),
+    listening,
+  })
+  // Drawn once, here and not in the part below that waits for the topics: what was drawn must not change while they load.
+  const [drawn, setDrawn] = useState(() => draw(1, progress, true))
+
+  return (
+    <main className="wrap">
+      <PageTitle title={strings.todaysPractice} />
+      <BackToTree />
+      <header className="page-head">
+        <h1>{strings.todaysPractice}</h1>
+      </header>
+      {drawn.things.length === 0 ? (
+        <NothingDue nodes={nodes} />
+      ) : (
+        <Suspense fallback={<p className="secondary">{strings.loading}</p>}>
+          <SessionRun
+            key={drawn.number}
+            drawn={drawn}
+            nodes={nodes}
+            onAnother={() => setDrawn(draw(drawn.number + 1, progress, drawn.listening))}
+            // Every answer is saved as it is given, so a session drawn again asks what is still due, the other way.
+            onListening={(listening) => setDrawn({ ...draw(drawn.number + 1, progress, listening), bySwitch: true })}
+          />
+        </Suspense>
+      )}
+    </main>
+  )
+}
+
+interface Run {
+  session: Session
+  /** The learner has read the feedback to the last answer and asked for the result. */
+  showResult: boolean
+}
+
+interface SessionRunProps {
+  drawn: Drawn
+  nodes: NodeSummary[]
+  /** Starts the next session, of what is still due. */
+  onAnother: () => void
+  /** Starts the session again, of what is still due, with the listening questions switched on or off. */
+  onListening: (listening: boolean) => void
+}
+
+/**
+ * One session, from its first question to its result. It loads the topics
+ * whose things it asks about, and their listening questions, which are a
+ * file of their own.
+ */
+function SessionRun({ drawn, nodes, onAnother, onListening }: SessionRunProps) {
+  const { language, strings } = useLanguage()
+  const progress = useProgress()
+  const ids = [...new Set(drawn.things.map((thing) => thing.nodeId))]
+  const contents = use(loadNodes(ids))
+  const practices = use(loadPractices(ids))
+  /** What the session needs of each topic, with the made questions that can be asked with listening on or off. */
+  const sourcesWith = (listening: boolean): Record<string, SessionSource> =>
+    Object.fromEntries(
+      contents.map((node, index) => [
+        node.id,
+        {
+          pool: node.content && hasPool(node.content) ? node.content.questions : [],
+          recogniseOnly: node.recogniseOnly,
+          made: askable(practices[index]?.questions ?? [], { listening, language }),
+        },
+      ]),
+    )
+  const [run, setRun] = useState(
+    (): Run => ({
+      session: startSession(drawn.things, sourcesWith(drawn.listening), Math.random),
+      showResult: false,
+    }),
+  )
+  // The switch is there when the session has something to hear, or would have with listening switched on.
+  const [canListen] = useState(() => sessionAsksByEar(drawn.things, sourcesWith(true)))
+  const { asked, round, gone } = run.session
+
+  // What a topic does not have any more can never be asked: it leaves review, or it would be due for ever.
+  useEffect(() => {
+    if (gone.length > 0) updateProgress((before) => takeOutOfReview(before, gone))
+  }, [gone])
+
+  if (asked.length === 0) return <NothingDue nodes={nodes} />
+
+  const askedNodes = asked.map((thing) => thing.nodeId)
+  if (!run.showResult) {
+    return (
+      <>
+        {canListen && <ListeningSwitch on={drawn.listening} onChange={onListening} />}
+        <RoundRun
+          nodeId={askedNodes}
+          round={round}
+          focusOnStart={drawn.number > 1 && !drawn.bySwitch}
+          onAnswer={(answer) => {
+            const session = { ...run.session, round: answerRound(round, answer) }
+            setRun({ ...run, session })
+            // Each answer is saved as it is given: a session that is left keeps what was answered.
+            updateProgress((before) => applySessionAnswer(before, session, today()))
+          }}
+          onFinish={() => setRun({ ...run, showResult: true })}
+        />
+      </>
+    )
+  }
+
+  const stillDue = questionsDue(reviewable(nodes, progress), today())
+  const next = nextRecommended(nodes, progress)
+  return (
+    <RoundResultView
+      nodeId={askedNodes}
+      result={roundResult(round)}
+      heading={strings.sessionFinished}
+      message={strings.sessionCounts}
+      note={
+        <>
+          {stillDue > 0 && <p className="still-due">{strings.stillDue(stillDue)}</p>}
+          {next && <NextTopicName node={next} heading="h3" />}
+        </>
+      }
+    >
+      {stillDue > 0 && (
+        <button type="button" className="btn btn-main" onClick={onAnother}>
+          {strings.anotherSession}
+        </button>
+      )}
+      {next && <NextTopicLink node={next} main={stillDue === 0} />}
+      <Link to={lastTreeAddress()} className="btn btn-quiet">
+        {strings.allTopics}
+      </Link>
+    </RoundResultView>
+  )
+}
+
+/** The page when there is nothing to ask: it says so, and offers the next topic. */
+function NothingDue({ nodes }: { nodes: NodeSummary[] }) {
+  const { strings } = useLanguage()
+  const next = nextRecommended(nodes, useProgress())
+  return (
+    <section className="panel message">
+      <p>{strings.nothingDue}</p>
+      <p className="secondary">{strings.todaysPracticeIntro}</p>
+      {next && <NextTopicName node={next} heading="h2" />}
+      <div className="result-actions">
+        {next && <NextTopicLink node={next} main />}
+        <Link to={lastTreeAddress()} className="btn btn-quiet">
+          {strings.allTopics}
+        </Link>
+      </div>
+    </section>
+  )
+}
+
+/**
+ * The next recommended topic by its name, under the words the tree uses for
+ * it. `heading` is the level of those words where they stand: under the
+ * heading of a result, or right under the title of the page.
+ */
+function NextTopicName({ node, heading: Heading }: { node: NodeSummary; heading: 'h2' | 'h3' }) {
+  const { language, strings } = useLanguage()
+  return (
+    <div className="next-after-session">
+      <Heading className="cap">{strings.yourNextTopic}</Heading>
+      <p id="next-after-session-title" className="next-topic-title">
+        <RichText parts={node.title[language]} />
+      </p>
+    </div>
+  )
+}
+
+/** The way to the next recommended topic, worded as in the tree: "Start", or "Continue" for a topic in progress. */
+function NextTopicLink({ node, main }: { node: NodeSummary; main: boolean }) {
+  const { strings } = useLanguage()
+  const progress = useProgress()
+  return (
+    <Link
+      to={`/node/${node.id}`}
+      className={main ? 'btn btn-main' : 'btn btn-quiet'}
+      aria-describedby="next-after-session-title"
+    >
+      {nodeState(progress, node.id) === 'in-progress' ? strings.continueTopic : strings.start}
+    </Link>
+  )
+}

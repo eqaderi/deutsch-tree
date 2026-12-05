@@ -3,6 +3,12 @@
 Status: published as an issue in the project repository, labelled `ready-for-agent`.
 Date: 2026-11-26.
 
+Changed since by spec #233 (issue 233 of the project repository), which replaces some decisions
+of this document: a node with a pool is no longer done at 90% of a test. Its test is a round
+that checks each answer at once, asks a missed question again and ends when every question has
+been answered right; that marks the node done. The 90% rule stays for the practice task of an
+exam part, for a score that is typed in, and for readiness. Where the two differ, #233 holds.
+
 ## Vocabulary used in this spec
 
 - **Tree**: the full syllabus, shown as a graph of nodes grouped by level (A1, A2, B1).

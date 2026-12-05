@@ -149,8 +149,12 @@ test('a file from a newer version, or one that is no progress file, is refused w
   page,
 }, testInfo) => {
   const here = '{"version":1,"nodes":{"grammar-001":{"done":true,"attempts":1}}}'
-  await startWithSaved(page, here)
-  await backupLink(page).click()
+  // The visit begins on the backup page. On the tree, a topic done before review existed enters review
+  // (ticket #240), which saves the progress anew: that is a change, but not one a refused file made.
+  await page.goto('./#/backup')
+  await page.evaluate(([key, value]) => localStorage.setItem(key, value), [STORAGE_KEY, here] as const)
+  await page.reload()
+  await expect(page.getByRole('main')).toContainText('1 topic done')
 
   const newer = await fileOnDevice(testInfo, 'newer.json', progressFile(['grammar-002'], { version: 99 }))
   await chooseFile(page, newer)
@@ -253,8 +257,43 @@ test('an app that finds progress from a newer version says so and leaves it unto
   // Whatever the learner does on this visit, the saved progress is not overwritten.
   await page.goto('./#/node/grammar-001/test')
   await takeTest(page, () => 'right')
-  await expect(page.getByRole('heading', { name: 'Passed' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
   expect(await savedText(page)).toBe(fromTheFuture)
+})
+
+test('when the browser has no room for the progress, every page says so, and the progress is whole and can be exported', async ({
+  page,
+}, testInfo) => {
+  // This browser's storage is full: it refuses to keep the progress.
+  await page.addInitScript((key) => {
+    const setItem = Storage.prototype.setItem
+    Storage.prototype.setItem = function (name: string, value: string) {
+      if (name === key) throw new DOMException('The quota has been exceeded.', 'QuotaExceededError')
+      setItem.call(this, name, value)
+    }
+  }, STORAGE_KEY)
+  await page.goto('./#/node/grammar-001/test')
+  await expect(page.getByRole('alert')).toHaveCount(0)
+
+  // The round ends, the topic is done, and that could not be saved.
+  await takeTest(page, () => 'right')
+  const warning = page.getByRole('alert')
+  await expect(warning).toContainText('Your progress could not be saved in this browser')
+  expect(await savedText(page)).toBeNull()
+
+  // Nothing was dropped: the tree shows the topic done, and the warning leads to the export, which holds it.
+  await page.getByRole('link', { name: 'All topics' }).click()
+  await expect(topicInTree(page)).toContainText('Done')
+  await expect(warning).toBeVisible()
+  await warning.getByRole('link', { name: 'Back up progress' }).click()
+  await expect(page.getByRole('main')).toContainText('1 topic done')
+  const downloading = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export progress' }).click()
+  const path = testInfo.outputPath('kept.json')
+  await (await downloading).saveAs(path)
+  expect(JSON.parse(await readFile(path, 'utf8'))).toMatchObject({
+    nodes: { 'grammar-001': { done: true, attempts: 1 } },
+  })
 })
 
 test('the backup page fits a phone in Persian, with the file name left to right', async ({ page }) => {

@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test'
 import { type ChapterOfTopics, serveCurriculum } from './curriculum.ts'
+import { answerTask } from './taking-a-task.ts'
 import { takeTest } from './taking-a-test.ts'
 import { expect, test } from './test.ts'
 
@@ -41,7 +42,7 @@ test('a learner takes a test straight from the tree, without opening the topicâ€
 
   await testLink(page, 'Fixture verbs').click()
   await takeTest(page, () => 'right')
-  await expect(page.getByRole('heading', { name: 'Passed' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
   await page.getByRole('link', { name: 'All topics' }).click()
 
   await expect(topicLink(page, 'Fixture verbs')).toContainText('Done')
@@ -51,18 +52,23 @@ test('a learner takes a test straight from the tree, without opening the topicâ€
   expect(pagesOpened).not.toContain('#/node/grammar-001')
 })
 
-test('a topic whose test was taken but not passed is in progress: the tree says "Continue"', async ({ page }) => {
-  await page.goto('./')
-  await testLink(page, 'Fixture verbs').click()
-  await takeTest(page, () => 'wrong')
+test('an exam part whose practice task was taken but not passed is in progress: the tree says "Continue"', async ({
+  page,
+}) => {
+  // A practice task is checked at the end and can be failed; a topic's round cannot, it only ends.
+  await page.goto('./#/node/exam-lesen-1/test')
+  await answerTask(page, (place) => (place === 3 ? 'wrong' : 'right'))
+  await page.getByRole('button', { name: 'Check answers' }).click()
   await expect(page.getByRole('heading', { name: 'Not passed yet' })).toBeVisible()
 
-  await page.goto('./')
+  await page.goto('./#/?level=B1')
+  const part = page.getByRole('main').getByRole('group').filter({ hasText: 'Fixture exam: reading' })
+  if ((await part.getAttribute('open')) === null) await part.getByRole('heading').click()
+  const partLink = part.getByRole('link', { name: /Fixture reading, part 1/ })
 
-  await expect(topicLink(page, 'Fixture verbs')).toContainText('Continue')
-  await expect(topicLink(page, 'Fixture verbs')).not.toContainText('Start')
-  await expect(topicLink(page, 'Fixture verbs')).not.toContainText('Done')
-  await expect(nextTopic(page).getByRole('link', { name: 'Continue' })).toBeVisible()
+  await expect(partLink).toContainText('Continue')
+  await expect(partLink).not.toContainText('Start')
+  await expect(partLink).not.toContainText('Done')
   // The three steps are for a learner who has not started.
   await expect(page.getByRole('region', { name: 'How it works' })).toBeHidden()
 })
@@ -125,7 +131,7 @@ test('the tree opens where the learner is: "You are here" on the level, and the 
 
   await testLink(page, 'Fixture verbs').click()
   await takeTest(page, () => 'right')
-  await expect(page.getByRole('heading', { name: 'Passed' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
   // A fresh visit: the learner is in A2 now, in its second chapter.
   await page.goto('./')
 
@@ -301,7 +307,7 @@ test('a topic shows what it builds on, and opens and can be passed whether or no
 test('a learner un-marks a done topic: it is in progress again, and next on the way', async ({ page }) => {
   await page.goto('./#/node/grammar-001/test')
   await takeTest(page, () => 'right')
-  await expect(page.getByRole('heading', { name: 'Passed' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
   await page.getByRole('link', { name: 'All topics' }).click()
   await expect(nextTopic(page)).not.toContainText('Fixture verbs')
   await topicLink(page, 'Fixture verbs').click()
@@ -336,7 +342,7 @@ test('a first visit explains the tree in three steps; once dismissed they stay a
   await expect(steps.getByRole('listitem')).toHaveText([
     /Pick a topic\./,
     /Read it, or go straight to the test\./,
-    /Score 90% and the topic is done\./,
+    /Answer every question of its test right and the topic is done\. A question you miss comes back\./,
   ])
 
   await steps.getByRole('button', { name: 'Got it' }).click()
@@ -362,17 +368,37 @@ test('with every written topic done, the tree says so instead of naming a next t
   await expect(levelOnStrip(page, 'A1')).toContainText('You are here')
 })
 
-test('the tree has no streaks, points, reminders or daily goals', async ({ page }) => {
+/**
+ * The words of an app that asks for the learner's attention. "Weak points"
+ * is the name of the link to the learner's misses, on every page; points to
+ * collect are another thing. Today's practice is an offer in the panel of
+ * the next topic, the number of questions and one button, and uses none of
+ * these words.
+ */
+const ATTENTION_SEEKING = /streak|(?<!weak )points?\b|reminder|daily|goal|badge|\bxp\b/i
+
+test('the tree has no streaks, points, badges, reminders or daily goals, also on a day when todayâ€™s practice has something due', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 1, 9))
   await serveCurriculum(page, WAY)
   await page.goto('./')
   await expect(nextTopic(page)).toBeVisible()
 
-  await expect(page.locator('body')).not.toContainText(/streak|points?\b|reminder|daily|goal|badge|\bxp\b/i)
+  await expect(page.locator('body')).not.toContainText(ATTENTION_SEEKING)
 
+  // One question is missed, so that review has something to bring back.
   await testLink(page, 'Fixture verbs').click()
-  await takeTest(page, () => 'right')
+  await takeTest(page, (place) => (place === 1 ? 'wrong' : 'right'))
   await page.getByRole('link', { name: 'All topics' }).click()
 
   await expect(topicLink(page, 'Fixture verbs')).toContainText('Done')
-  await expect(page.locator('body')).not.toContainText(/streak|points?\b|reminder|daily|goal|badge|\bxp\b/i)
+  await expect(page.locator('body')).not.toContainText(ATTENTION_SEEKING)
+
+  // The next day the miss is due: the panel offers today's practice, and asks for no more attention than that.
+  await page.clock.setFixedTime(new Date(2026, 11, 2, 9))
+  await page.reload()
+  await expect(nextTopic(page)).toContainText('1 question to repeat')
+  await expect(nextTopic(page).getByRole('link', { name: 'Start todayâ€™s practice' })).toBeVisible()
+  await expect(page.locator('body')).not.toContainText(ATTENTION_SEEKING)
 })

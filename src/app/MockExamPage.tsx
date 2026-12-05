@@ -46,6 +46,7 @@ import { NotFound } from './NotFound.tsx'
 import { BackLink, PageTitle } from './PageTitle.tsx'
 import { updateProgress } from './progress.ts'
 import { ModuleName } from './ReadinessPage.tsx'
+import { today } from './today.ts'
 
 export function MockExamPage() {
   const params = useParams()
@@ -105,7 +106,7 @@ function MockExamModuleShell({ exam, module }: { exam: MockExam; module: MockExa
       timed: phase.timed,
       parts,
     })
-    updateProgress((before) => recordMockExamResult(before, result))
+    updateProgress((before) => recordMockExamResult(before, result, today()))
     setPhase({ at: 'finished', result, details, timeUp: phase.timeUp })
   }
 

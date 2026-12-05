@@ -105,7 +105,7 @@ words:
       en: My grandmother is 85 years old.
       fa: مادربزرگم ۸۵ سال دارد.
     alsoAccepted: [die Oma]  # optional: other German that is right when this word is asked for
-    tooCloseTo: [Oma]        # optional: words of this node never offered as a wrong meaning of this one
+    tooCloseTo: [Oma]        # optional: sibling words: never offered as a wrong meaning of this one, a near miss when typed for it
 ```
 
 - `class`, `level`, `article` and `plural` must agree with the scope list (a
@@ -131,11 +131,16 @@ words:
   (*die Großmutter*) and chooses its meaning among four meanings of words of
   the node, of the same word class where the node has enough. **Into
   German**: the learner sees the meaning and types the word, a noun with its
-  article (if it takes one); *Großmutter* or *der Großmutter* is wrong, and only the slips of
-  any typed answer (umlauts, capitals) are forgiven. A reflexive verb is typed
+  article (if it takes one); *Großmutter* or *der Großmutter* is not right, and only the slips of
+  any typed answer (umlauts, capitals) are accepted. The kind of word (noun, verb, "what you
+  say" for an interjection) stands beside the meaning. A near miss gets one second try with a
+  hint: the noun with another article or none, one wrong letter in a word of five letters or
+  more that is not another word of the node, or a **sibling word**: a word that this word names
+  in `tooCloseTo`, or that names it (*danke* typed for *der Dank*), or one of that word's
+  `alsoAccepted`. A reflexive verb is typed
   with its *sich* in the same way. A learner who reads in
   simple German sees the `definition` in place of a meaning, in both
-  directions. One attempt asks about a word once, half of the words in each
+  directions. One round of the test asks about a word once, half of the words in each
   direction. The reason shown for a wrong answer is the word, its meaning
   and its example.
 - So every meaning must be clear enough to name one word. Two words of a node
@@ -245,10 +250,12 @@ questions: …             # as for a grammar node
 - Each phrase names the exam tasks it is useful for, out of the node's
   `examTasks`. Every exam task of the node is served by at least one phrase.
   A phrase that is mostly spoken does not name a writing task.
-- **The test proves recall, not only recognition.** A learner who knows a
-  phrase when they see it but cannot write it must not pass. So fewer
-  questions of the pool are answered without typing than an attempt needs to
-  pass: at most 8 of them with the usual attempt of 10. Write the rest as
+- **The test proves recall, not only recognition.** A round of the test
+  ends only when every question it drew has been answered right, so a
+  learner who knows a phrase when they see it but cannot write it does not
+  finish a round that asks them to write. So every round must ask for
+  writing: at most 8 questions of the pool are answered without typing, with
+  the usual round of 10, which leaves at least two to write. Write the rest as
   `typed-gap-fill` or `typed-answer` questions that make the learner write a
   part of a phrase.
 - Pin a typed answer down (see "Typed questions: the accepted answers"):
@@ -274,7 +281,29 @@ of chapters; a chapter opens to list its nodes.
     en: "The cases: *Nominativ*, *Akkusativ*, *Dativ*"
     fa: …
     de: …
+  youCanNow:             # what the learner can do after the chapter, in three languages
+    en: "You can now use the article in the *Nominativ*, the *Akkusativ* and the *Dativ*: *der Bus*, *den Bus*, *mit dem Bus*."
+    fa: …
+    de: …
 ```
+
+The "you can now" line is one short sentence. The app shows it when the
+learner finishes the chapter's last topic, and on the progress page. Write it
+from what the chapter's nodes teach:
+
+- It says what the learner can do, not what the chapter is called: "say when,
+  where, where to and where from", not "use prepositions". A piece of German
+  in asterisks often says it best.
+- Everything in it is true of the chapter: read the node titles, and the
+  nodes where a title is not enough. It need not list everything. What a
+  recognise-only node teaches is "understood", never "used" or "said".
+- The three languages say the same thing, with the same German. English
+  begins "You can now …", Persian «حالا می‌توانید …» (with «شما», the verb
+  last), simple German "Du kannst jetzt …".
+- The Persian follows [persian-style.md](persian-style.md). A grammar term
+  that the line is about goes by its German name with its Persian grammar
+  name in brackets, as in a title: «*Relativsatz* (جملهٔ موصولی)».
+- When a chapter gets a node, or loses one, read its line again.
 
 The order of this list is the curriculum order: the curriculum runs through
 the chapters from top to bottom, and inside a chapter by each node's `order`.
@@ -944,26 +973,66 @@ pieces or the items, and it mixes what the learner sees.
   items should be shown; the partners are mixed.
 
 The options of a multiple choice or gap fill question, and the partners of
-a matching question, are shown in an order drawn anew for every attempt,
+a matching question, are shown in an order drawn anew for every round,
 never in the order of the file, so a learner cannot remember where the right
 answer stood. Write the options in any order. (Yes or no, Richtig or Falsch,
 and the texts or speakers of an exam item keep their order.)
 
-### How many questions an attempt draws
+### How many questions a round draws
 
-Each attempt at the test draws 10 questions from the pool at random. A node
-with a large pool may raise this, up to 15:
+The test of a node with a pool is a round. Each round draws 10 questions
+from the pool at random. A node with a large pool may raise this, up to 15:
 
 ```yaml
 attemptSize: 12          # optional; 10 to 15, default 10
 ```
 
-The pass mark follows from it: 90%, rounded up to a whole question (9 of 10,
-11 of 12, 14 of 15).
+A round has no pass mark. Each answer is checked at once, a question
+answered wrong comes back later in the round, and the round ends, and the
+node is done, when every question has been answered right. (The 90% rule is
+that of an exam part's practice task, below.)
 
-A published pool holds more questions than one attempt draws, so that a
-retry asks another set; a vocabulary node holds more words than its
+A published pool holds more questions than one round draws, so that a new
+round asks another set; a vocabulary node holds more words than its
 `attemptSize`, because its test asks about a word once.
+
+### Listening questions are made, not written
+
+A round also asks by ear, and a node check also asks for whole sentences,
+and nobody writes those questions. The pipeline makes them from what a
+published node already has, with the recordings it already has:
+
+- **Hear and choose the meaning**, from each example of a grammar node and
+  each example of a phrase: the learner hears the sentence and chooses its
+  translation among those of four examples of the node. An example gets a
+  question only when the node has three other examples whose translations
+  read differently from its own and from each other, in English and in
+  Persian (capitals and spaces aside). So a node needs at least four
+  examples with four different meanings to be asked by ear, and two examples
+  that translate alike are never offered together.
+- **Hear a word**, from each word of a vocabulary node: the learner hears
+  the word with its article and chooses its meaning, among the meanings its
+  written question offers.
+
+- **Hear and type**, from each example of a grammar node and each example
+  of a phrase that has eight words at most and writes no number in digits:
+  the learner hears the sentence and types it. Capitals, commas and the
+  marks at the end are not required. A recognise-only node gets none.
+- **Say it in German**, from each example of a grammar node and each
+  example of a phrase: the learner reads the English or Persian translation,
+  says the German, then sees and hears the example and marks their own
+  answer. The app checks no text, so the translation must be one that leads
+  to the example, and no other answer needs to be listed. A recognise-only
+  node gets none.
+
+A round of a grammar or phrases node adds two heard sentences to its draw; a
+round of a vocabulary node asks three of its words by ear. A node check
+(the three questions of a done grammar or phrases node in today's practice)
+asks a sentence to type or to say, from the second check of the node on.
+They are in no pool: the blind review does not cover them, and changing an
+example needs no new review. Nothing is to be done for them in a node file.
+To give a node more of them, give it more examples; a short example (eight
+words at most, numbers written as words) can also be typed by ear.
 
 ## A published exam-part node
 
@@ -1352,8 +1421,9 @@ moment.
 
 - A node without a chapter, with a chapter that `chapters.yaml` does not
   have, or of another level or kind than its chapter. A chapter name that
-  lacks a language.
-- Persian text (a title, a chapter name, a purpose, an explanation, a
+  lacks a language. A chapter without its "you can now" line, or with a line
+  that lacks a language.
+- Persian text (a title, a chapter name, a chapter's "you can now" line, a purpose, an explanation, a
   heading of a table, the caption of
   a diagram, the meaning of a phrase, the reason of a mistake, of a question
   or of an item, and the name, the equivalent and the explanation of a
@@ -1379,9 +1449,9 @@ moment.
   or without an example. An exam task of a phrase that is not one of its
   node's `examTasks`, and in a published node, an exam task of the node that
   no phrase serves.
-- A published phrases node whose test can be passed without typing: as many
-  questions answered by choosing (or by ordering or matching) as the pass
-  mark of an attempt, or more.
+- A published phrases node whose test could ask too little writing: 9 or
+  more questions answered by choosing (or by ordering or matching) with the
+  usual round of 10 (in general: 90% of the round, rounded up, or more).
 - An exam-part node without its module or part number, or whose id is not
   `exam-<module>-<part>`, or with a part number its module does not have
   (Hören has four parts). A `purpose`, `examTasks`, `module`, `part` or
@@ -1394,7 +1464,7 @@ moment.
   to the format of its part instead, and a writing or speaking part has none.
 - A published node whose pool is not larger than its `attemptSize` (a
   vocabulary node: whose words are not more than its `attemptSize`), so that
-  every retry would ask the same questions.
+  every round would ask the same questions.
 - A published reading or listening part whose practice task has not the
   number of texts and items of its part or the type of its items, an item
   `multiple-choice` without exactly three options, a text to hear in a reading part or

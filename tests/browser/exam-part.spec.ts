@@ -161,12 +161,19 @@ test('the practice task of an exam part starts from the tree, without opening th
   await expect(itemsOnScreen(page)).toHaveCount(ITEMS)
 })
 
-test('one wrong item of six does not pass; every item shows its result, and the wrong one its right answer and reason', async ({
+test('a practice task is checked at the end, as in the exam: one wrong item of six does not pass; every item shows its result, and the wrong one its right answer and reason', async ({
   page,
 }) => {
   await page.goto(PRACTICE)
 
   const task = await answerTask(page, (place) => (place === 3 ? 'wrong' : 'right'))
+
+  // Nothing is checked while the task is answered: no item says right or wrong, no reason shows, and
+  // an answer can still be changed. Only a topic's test and a checkpoint check each answer at once.
+  await expect(page.getByRole('main')).not.toContainText('Your answer is')
+  await expect(page.getByRole('main')).not.toContainText(asShown(task.items[2]?.explanation.en ?? 'no third item'))
+  await expect(page.getByRole('button', { name: 'Check', exact: true })).toHaveCount(0)
+  for (const radio of await itemsOnScreen(page).nth(2).getByRole('radio').all()) await expect(radio).toBeEnabled()
   await page.getByRole('button', { name: 'Check answers' }).click()
 
   await expect(page.getByRole('heading', { name: 'Not passed yet' })).toBeVisible()

@@ -47,6 +47,25 @@ const WORDS: Record<string, { german: string; en: string; fa: string; de: string
   gross: { german: 'groß', en: 'big', fa: 'بزرگ', de: 'nicht klein' },
   // A name that takes no article.
   deutschland: { german: 'Deutschland', en: 'Germany', fa: 'آلمان', de: 'das Land mit der Hauptstadt Berlin' },
+  // Three sibling words: a noun, what one says, and a verb.
+  dank: {
+    german: 'der Dank',
+    en: 'thanks, gratitude',
+    fa: 'تشکر، قدردانی',
+    de: 'die freundlichen Worte oder das gute Gefühl für eine Person, die geholfen hat',
+  },
+  danke: {
+    german: 'danke',
+    en: 'thank you',
+    fa: 'ممنون',
+    de: 'das sagt man, wenn man etwas bekommt oder wenn jemand hilft',
+  },
+  danken: {
+    german: 'danken',
+    en: 'to thank',
+    fa: 'تشکر کردن',
+    de: 'einer Person sagen, dass man sich über ihre Hilfe freut',
+  },
 }
 
 let compiled: ReturnType<typeof compileContent> | undefined
@@ -76,6 +95,9 @@ const HEADWORD: Record<string, string> = {
   schlafen: 'schlafen',
   gross: 'groß',
   deutschland: 'Deutschland',
+  dank: 'Dank',
+  danke: 'danke',
+  danken: 'danken',
 }
 
 /** The sheet id of the question about a word, in a direction and a language: "tisch", "word", "fa". */

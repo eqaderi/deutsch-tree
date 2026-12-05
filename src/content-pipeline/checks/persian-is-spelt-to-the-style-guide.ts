@@ -25,8 +25,10 @@ export const persianIsSpeltToTheStyleGuide: ContentCheck = ({ nodes, chapters, g
   }
 
   ;(chapters ?? []).forEach((chapter, index) => {
-    const message = misspeltPersian(chapter.title.fa)
-    if (message) problems.push({ file: CHAPTERS_FILE, where: `[${index}].title.fa`, message })
+    for (const field of ['title', 'youCanNow'] as const) {
+      const message = misspeltPersian(chapter[field].fa)
+      if (message) problems.push({ file: CHAPTERS_FILE, where: `[${index}].${field}.fa`, message })
+    }
   })
 
   for (const { where, text } of persianTextsOfGlossary(glossary ?? [])) {

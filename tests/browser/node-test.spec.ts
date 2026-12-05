@@ -1,34 +1,55 @@
+import { readFile } from 'node:fs/promises'
 import type { Page } from '@playwright/test'
+import { readsLeftToRight, startsOnTheRight } from './direction.ts'
 import {
   ATTEMPT_SIZE,
+  answerAndGoOn,
+  answerControls,
+  answerField,
   asShown,
+  checkAnswer,
+  checkButton,
   expectAnswerGiven,
+  feedback,
   germanShown,
   giveAnswer,
+  goOn,
   PERSIAN,
   questionOnScreen,
   reportedIssue,
   reportLink,
   rightAnswerText,
+  TYPED_NODE,
   takeTest,
+  WRONG_TEXT,
 } from './taking-a-test.ts'
 import { expect, test } from './test.ts'
 
 const topicInTree = (page: Page) => page.getByRole('main').getByRole('link', { name: /Fixture verbs/ })
 
-test('a learner passes a topic’s test, and the topic is still done after a reload', async ({ page }) => {
+/** The questions that the result of a round lists as missed at the first try. */
+const missedInResult = (page: Page) => page.getByRole('list', { name: 'Missed at the first try' }).getByRole('listitem')
+
+test('a learner takes a round with every answer right: each question is asked once, and the topic is still done after a reload', async ({
+  page,
+}) => {
   await page.goto('./')
   await expect(topicInTree(page)).not.toContainText('Done')
   await topicInTree(page).click()
   await page.getByRole('link', { name: 'Take the test' }).click()
 
-  const met = await takeTest(page, () => 'right')
+  const met = await takeTest(page, () => 'right', {
+    again: () => {
+      throw new Error('a question answered right was asked again')
+    },
+  })
 
-  // The attempt was the configured number of different questions.
+  // The round was the configured number of different questions.
   expect(new Set(met.map((question) => question.id)).size).toBe(ATTEMPT_SIZE)
-  await expect(page.getByRole('heading', { name: 'Passed' })).toBeVisible()
-  await expect(page.getByRole('main')).toContainText('10 of 10 right')
+  await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
+  await expect(page.getByRole('main')).toContainText('10 of 10 right at the first try')
   await expect(page.getByText('This topic is now done.')).toBeVisible()
+  await expect(missedInResult(page)).toHaveCount(0)
 
   await page.getByRole('link', { name: 'All topics' }).click()
   await expect(topicInTree(page)).toContainText('Done')
@@ -41,60 +62,138 @@ test('a learner passes a topic’s test, and the topic is still done after a rel
   await expect(page.getByRole('main').getByText('Done', { exact: true })).toBeVisible()
 })
 
-test('one wrong answer in ten still passes', async ({ page }) => {
-  await page.goto('./#/node/grammar-001/test')
-
-  await takeTest(page, (place) => (place === 4 ? 'wrong' : 'right'))
-
-  await expect(page.getByRole('heading', { name: 'Passed' })).toBeVisible()
-  await expect(page.getByRole('main')).toContainText('9 of 10 right')
-  await expect(page.getByRole('list', { name: 'Wrong answers' }).getByRole('listitem')).toHaveCount(1)
-})
-
-test('a learner fails a test, sees each wrong question with the right answer and its reason, and tries again', async ({
+test('a learner answers wrong, sees the reason at once, meets the question again later, finishes the round and finds the topic done after a reload', async ({
   page,
 }) => {
   await page.goto('./#/node/grammar-001/test')
+  await expect(page.getByText('Question 1 of 10')).toBeVisible()
+  const missed = await questionOnScreen(page)
 
-  // Two wrong answers in ten are one too many.
-  const met = await takeTest(page, (place) => (place === 2 || place === 7 ? 'wrong' : 'right'))
+  // Nothing is said before the answer is checked.
+  await giveAnswer(page, missed, 'wrong')
+  await expect(feedback(page)).toBeEmpty()
+  await checkAnswer(page)
 
-  await expect(page.getByRole('heading', { name: 'Not passed yet' })).toBeVisible()
-  await expect(page.getByRole('main')).toContainText('8 of 10 right')
-  await expect(page.getByText('You need 9 of 10 right to pass.')).toBeVisible()
+  // At once: that it was wrong, the right answer and the reason.
+  await expect(feedback(page)).toContainText('Your answer is wrong')
+  await expect(feedback(page).getByRole('term')).toHaveText(['Your answer', 'Right answer'])
+  await expect(feedback(page).getByRole('definition').last()).toHaveText(rightAnswerText(missed))
+  await expect(feedback(page)).toContainText(asShown(missed.explanation.en))
+  // The question stays on screen with the answer as it was given, and the answer cannot be changed.
+  await expect(page.getByText('Question 1 of 10')).toBeVisible()
+  expect(await answerControls(page).count()).toBeGreaterThan(0)
+  for (const control of await answerControls(page).all()) await expect(control).toBeDisabled()
+  await expectAnswerGiven(page, missed, 'wrong')
+  expect(await goOn(page)).toBe('question')
 
-  const wrong = page.getByRole('list', { name: 'Wrong answers' }).getByRole('listitem')
-  await expect(wrong).toHaveCount(2)
-  for (const [index, place] of [2, 7].entries()) {
-    const question = met[place - 1]
-    if (!question) throw new Error(`no question at place ${place}`)
-    await expect(wrong.nth(index)).toContainText(`Question ${place}`)
-    await expect(wrong.nth(index).getByText('Right answer')).toBeVisible()
-    await expect(wrong.nth(index)).toContainText(rightAnswerText(question))
-    await expect(wrong.nth(index)).toContainText(asShown(question.explanation.en))
+  // Three other questions, each answered right and said to be right.
+  for (let place = 2; place <= 4; place += 1) {
+    await expect(page.getByText(`Question ${place} of 10`)).toBeVisible()
+    const question = await questionOnScreen(page)
+    expect(question.id).not.toBe(missed.id)
+    await giveAnswer(page, question, 'right')
+    await checkAnswer(page)
+    await expect(feedback(page)).toContainText('Your answer is right')
+    await expect(feedback(page)).toContainText(asShown(question.explanation.en))
+    expect(await goOn(page)).toBe('question')
   }
 
-  // Failing costs nothing: the topic is as it was, and a new attempt starts at once.
-  await page.getByRole('button', { name: 'Try again' }).click()
-  await expect(page.getByText('Question 1 of 10')).toBeVisible()
+  // The missed question again, under its own number, and said to be asked once more.
+  await expect(page.getByRole('heading', { name: 'Question 1 of 10' })).toContainText('Once more')
+  expect((await questionOnScreen(page)).id).toBe(missed.id)
+  expect(await answerAndGoOn(page, missed, 'right')).toBe('question')
+
+  // The other six, each once.
+  await expect(page.getByText('Question 5 of 10')).toBeVisible()
+  const rest = await takeTest(page, () => 'right', {
+    from: 5,
+    again: () => {
+      throw new Error('a question answered right was asked again')
+    },
+  })
+  expect(rest).toHaveLength(6)
+
+  await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
+  await expect(page.getByRole('main')).toContainText('9 of 10 right at the first try')
+  await expect(page.getByText('This topic is now done.')).toBeVisible()
+  await expect(missedInResult(page)).toHaveCount(1)
+  await expect(missedInResult(page)).toContainText('Question 1')
+  await expect(missedInResult(page).getByText('Right answer')).toBeVisible()
+  await expect(missedInResult(page)).toContainText(rightAnswerText(missed))
+  await expect(missedInResult(page)).toContainText(asShown(missed.explanation.en))
+
+  await page.reload()
+  await page.goto('./')
+  await expect(topicInTree(page)).toContainText('Done')
+})
+
+test('a question missed again comes back again: the round ends only when it is answered right', async ({ page }) => {
+  await page.goto('./#/node/grammar-001/test')
+  const stubborn = await questionOnScreen(page)
+  let timesWrong = 0
+
+  // The first question is answered wrong three times, and every time it comes back.
+  await answerAndGoOn(page, stubborn, 'wrong')
+  await takeTest(page, () => 'right', {
+    from: 2,
+    again: (question) => {
+      expect(question.id).toBe(stubborn.id)
+      timesWrong += 1
+      return timesWrong < 3 ? 'wrong' : 'right'
+    },
+  })
+
+  expect(timesWrong).toBe(3)
+  // Missed three times, it is still one missed question.
+  await expect(page.getByRole('main')).toContainText('9 of 10 right at the first try')
+  await expect(missedInResult(page)).toHaveCount(1)
+})
+
+test('a round that is left before its end changes nothing: the topic is as it was', async ({ page }) => {
+  await page.goto('./#/node/grammar-001/test')
+
+  // Nine questions answered right, the tenth left unanswered.
+  for (let place = 1; place <= 9; place += 1) {
+    await expect(page.getByText(`Question ${place} of 10`)).toBeVisible()
+    expect(await answerAndGoOn(page, await questionOnScreen(page), 'right')).toBe('question')
+  }
   await page.getByRole('link', { name: 'Back to the topic' }).click()
   await page.getByRole('link', { name: 'All topics' }).click()
-  await expect(topicInTree(page)).toContainText('Continue')
+
+  await expect(topicInTree(page)).toContainText('Start')
   await expect(topicInTree(page)).not.toContainText('Done')
 })
 
-test('failing a test of a done topic leaves it done', async ({ page }) => {
+test('the topic is done with the last right answer, before the learner looks at the result', async ({ page }) => {
+  await page.goto('./#/node/grammar-001/test')
+  for (let place = 1; place <= 10; place += 1) {
+    await expect(page.getByText(`Question ${place} of 10`)).toBeVisible()
+    await giveAnswer(page, await questionOnScreen(page), 'right')
+    await checkAnswer(page)
+    if (place < 10) await goOn(page)
+  }
+  await expect(page.getByRole('button', { name: 'See the result' })).toBeVisible()
+
+  await page.goto('./')
+
+  await expect(topicInTree(page)).toContainText('Done')
+})
+
+test('a new round starts from the result and draws afresh; a round of a done topic leaves it done, however it went', async ({
+  page,
+}) => {
   await page.goto('./#/node/grammar-001/test')
   await takeTest(page, () => 'right')
-  await expect(page.getByRole('heading', { name: 'Passed' })).toBeVisible()
+  await expect(page.getByText('This topic is now done.')).toBeVisible()
 
-  await page.getByRole('button', { name: 'Try again' }).click()
+  await page.getByRole('button', { name: 'New round' }).click()
+  await expect(page.getByText('Question 1 of 10')).toBeVisible()
   await takeTest(page, () => 'wrong')
 
-  await expect(page.getByRole('heading', { name: 'Not passed yet' })).toBeVisible()
-  await expect(page.getByRole('main')).toContainText('0 of 10 right')
+  await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
+  await expect(page.getByRole('main')).toContainText('0 of 10 right at the first try')
   await expect(page.getByText('This topic was already done. It stays done.')).toBeVisible()
-  await expect(page.getByRole('list', { name: 'Wrong answers' }).getByRole('listitem')).toHaveCount(ATTEMPT_SIZE)
+  await expect(missedInResult(page)).toHaveCount(ATTEMPT_SIZE)
 
   await page.goto('./')
   await expect(topicInTree(page)).toContainText('Done')
@@ -102,7 +201,134 @@ test('failing a test of a done topic leaves it done', async ({ page }) => {
   await expect(topicInTree(page)).toContainText('Done')
 })
 
-test('every question has a "report a problem" link that opens a pre-filled issue naming the topic and the question', async ({
+/** The line above a round that goes on from an earlier visit. */
+const continuedNote = (page: Page) => page.getByText('You are going on with a round you began earlier.')
+
+/** Answers the first three questions of a new round, the second of them wrong, and returns the fourth, unanswered. */
+async function threeAnswersIntoARound(page: Page) {
+  await page.goto('./#/node/grammar-001/test')
+  const answered = []
+  for (let place = 1; place <= 3; place += 1) {
+    await expect(page.getByText(`Question ${place} of 10`)).toBeVisible()
+    const question = await questionOnScreen(page)
+    answered.push(question)
+    await answerAndGoOn(page, question, place === 2 ? 'wrong' : 'right')
+  }
+  await expect(page.getByText('Question 4 of 10')).toBeVisible()
+  return { answered, fourth: await questionOnScreen(page) }
+}
+
+test('a learner leaves a round and comes back, reloads and switches the language: the round goes on at the same question with the same answers', async ({
+  page,
+}) => {
+  const { answered, fourth } = await threeAnswersIntoARound(page)
+  await expect(continuedNote(page)).toHaveCount(0)
+
+  // Leave the page for the topic, and come back.
+  await page.getByRole('link', { name: 'Back to the topic' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Fixture verbs' })).toBeVisible()
+  await page.getByRole('link', { name: 'Take the test' }).click()
+  await expect(page.getByText('Question 4 of 10')).toBeVisible()
+  expect((await questionOnScreen(page)).id).toBe(fourth.id)
+  await expect(continuedNote(page)).toBeVisible()
+
+  // Reload in the middle of the round.
+  await page.reload()
+  await expect(page.getByText('Question 4 of 10')).toBeVisible()
+  expect((await questionOnScreen(page)).id).toBe(fourth.id)
+
+  // Switch the language, and reload in the other language.
+  await page.getByRole('button', { name: 'فارسی' }).click()
+  await expect(page.getByText(PERSIAN.questionOf(4, 10))).toBeVisible()
+  expect((await questionOnScreen(page)).id).toBe(fourth.id)
+  await page.reload()
+  await expect(page.getByText(PERSIAN.questionOf(4, 10))).toBeVisible()
+  expect((await questionOnScreen(page)).id).toBe(fourth.id)
+  await page.getByRole('button', { name: 'English' }).click()
+
+  // The answers given before count: the question missed as the second comes back after three others
+  // (the third, the fourth and the fifth), and the result knows what was answered before the round was left.
+  expect(await answerAndGoOn(page, fourth, 'right')).toBe('question')
+  await expect(continuedNote(page)).toHaveCount(0)
+  await expect(page.getByText('Question 5 of 10')).toBeVisible()
+  expect(await answerAndGoOn(page, await questionOnScreen(page), 'right')).toBe('question')
+  await expect(page.getByText('Question 2 of 10')).toBeVisible()
+  expect((await questionOnScreen(page)).id).toBe(answered[1]?.id)
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 }).first()).toContainText('Once more')
+  await takeTest(page, () => 'right', { from: 6 })
+
+  await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
+  await expect(page.getByRole('main')).toContainText('9 of 10 right at the first try')
+  await expect(missedInResult(page)).toHaveCount(1)
+  await expect(missedInResult(page)).toContainText('Question 2')
+
+  // The round has ended, so nothing is kept: the next visit starts a new round.
+  await page.reload()
+  await expect(page.getByText('Question 1 of 10')).toBeVisible()
+  await expect(continuedNote(page)).toHaveCount(0)
+})
+
+test('a round in progress is kept on the device, not in the progress: the progress file does not hold it', async ({
+  page,
+}, testInfo) => {
+  const { answered, fourth } = await threeAnswersIntoARound(page)
+
+  await page.goto('./#/backup')
+  const downloading = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export progress' }).click()
+  const download = await downloading
+  const path = testInfo.outputPath(download.suggestedFilename())
+  await download.saveAs(path)
+
+  // The file holds what is done. A round that has not ended has done nothing yet, and is no part of it.
+  const text = await readFile(path, 'utf8')
+  expect(JSON.parse(text).nodes).toEqual({})
+  for (const question of [...answered, fourth]) expect(text).not.toContain(`"${question.id}"`)
+  expect(text).not.toContain('"answered"')
+  expect(text).not.toContain('"queue"')
+  expect(text).not.toContain('grammar-001')
+
+  // The round is still there after the export.
+  await page.goto('./#/node/grammar-001/test')
+  await expect(page.getByText('Question 4 of 10')).toBeVisible()
+  expect((await questionOnScreen(page)).id).toBe(fourth.id)
+})
+
+test('a round that goes on from an earlier visit can be given up for a new round, which draws afresh', async ({
+  page,
+}) => {
+  await threeAnswersIntoARound(page)
+  await page.reload()
+  await expect(page.getByText('Question 4 of 10')).toBeVisible()
+  await expect(continuedNote(page)).toBeVisible()
+
+  await page.getByRole('main').getByRole('button', { name: 'New round' }).click()
+
+  await expect(page.getByText('Question 1 of 10')).toBeVisible()
+  await expect(continuedNote(page)).toHaveCount(0)
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 }).first()).not.toContainText('Once more')
+  // The old round is gone for good: a reload does not bring it back.
+  await page.reload()
+  await expect(page.getByText('Question 1 of 10')).toBeVisible()
+  await expect(continuedNote(page)).toHaveCount(0)
+})
+
+test('a round of another topic takes the place of the round that was kept', async ({ page }) => {
+  await threeAnswersIntoARound(page)
+
+  // One answer in the round of another topic: the device keeps one round, the one answered last.
+  await page.goto(`./#/node/${TYPED_NODE}/test`)
+  await expect(page.getByText('Question 1 of 15')).toBeVisible()
+  await answerAndGoOn(page, await questionOnScreen(page), 'right')
+  await page.reload()
+  await expect(page.getByText('Question 2 of 15')).toBeVisible()
+
+  await page.goto('./#/node/grammar-001/test')
+  await expect(page.getByText('Question 1 of 10')).toBeVisible()
+  await expect(continuedNote(page)).toHaveCount(0)
+})
+
+test('every question has a "report a problem" link that opens a pre-filled issue naming the topic and the question, also in the feedback and in the result', async ({
   page,
 }) => {
   await page.goto('./#/node/grammar-001/test')
@@ -121,26 +347,66 @@ test('every question has a "report a problem" link that opens a pre-filled issue
   for (const german of germanShown(question)) expect(issue.body).toContain(german)
   await expect(link).toHaveAttribute('target', '_blank')
 
-  // And in the result, where a learner sees the right answer and may doubt it.
-  const met = await takeTest(page, () => 'wrong')
-  const wrong = page.getByRole('list', { name: 'Wrong answers' }).getByRole('listitem')
-  await expect(wrong).toHaveCount(ATTEMPT_SIZE)
-  for (const [index, wrongQuestion] of met.entries()) {
-    const reported = await reportedIssue(reportLink(wrong.nth(index)))
-    expect(reported).toMatchObject({ node: 'grammar-001', question: wrongQuestion.id })
+  // In the feedback, where a learner sees the right answer and may doubt it: one link, beside the
+  // feedback and not part of what is announced.
+  await giveAnswer(page, question, 'wrong')
+  await checkAnswer(page)
+  await expect(link).toHaveCount(1)
+  expect(await reportedIssue(link)).toMatchObject({ node: 'grammar-001', question: question.id })
+  await expect(feedback(page).getByRole('link')).toHaveCount(0)
+  const feedbackBox = await feedback(page).boundingBox()
+  const linkBox = await link.boundingBox()
+  expect(linkBox?.y).toBeGreaterThanOrEqual((feedbackBox?.y ?? 0) + (feedbackBox?.height ?? 0) - 1)
+  await goOn(page)
+
+  // And in the result, for each question missed at the first try.
+  const met = [question, ...(await takeTest(page, () => 'wrong', { from: 2 }))]
+  await expect(missedInResult(page)).toHaveCount(ATTEMPT_SIZE)
+  for (const [index, missed] of met.entries()) {
+    const reported = await reportedIssue(reportLink(missedInResult(page).nth(index)))
+    expect(reported).toMatchObject({ node: 'grammar-001', question: missed.id })
   }
 })
 
-test('switching language in the middle of a test keeps the question and the answers already given', async ({
+test('the feedback is the status of the page, which a screen reader announces, and the keyboard goes on from it', async ({
+  page,
+}) => {
+  await page.goto(`./#/node/${TYPED_NODE}/test`)
+  await expect(page.getByText('Question 1 of 15')).toBeVisible()
+  const first = await questionOnScreen(page)
+
+  // The status is on the page before there is anything to say, so that what arrives in it is announced.
+  await expect(feedback(page)).toHaveCount(1)
+  await expect(feedback(page)).toBeEmpty()
+
+  await answerField(page).fill(WRONG_TEXT)
+  await answerField(page).press('Enter')
+
+  await expect(feedback(page)).toContainText('Your answer is wrong')
+  await expect(feedback(page)).toContainText(rightAnswerText(first))
+  await expect(feedback(page)).toContainText(asShown(first.explanation.en))
+  // The field shows what was typed and takes no more; the keyboard is on the button that goes on.
+  await expect(answerField(page)).toBeDisabled()
+  await expect(answerField(page)).toHaveValue(WRONG_TEXT)
+  await expect(page.getByRole('button', { name: 'Next' })).toBeFocused()
+
+  await page.keyboard.press('Enter')
+
+  // The next question, announced by its heading, with an empty status again.
+  await expect(page.getByRole('heading', { name: 'Question 2 of 15' })).toBeFocused()
+  await expect(feedback(page)).toBeEmpty()
+  await expect(answerField(page)).toHaveValue('')
+})
+
+test('switching language in the middle of a round keeps the question, the answers already given and the feedback on screen', async ({
   page,
 }) => {
   await page.goto('./#/node/grammar-001/test')
 
-  // Three questions answered right, the fourth chosen but not yet confirmed.
+  // Three questions answered right, the fourth chosen but not yet checked.
   for (let place = 1; place <= 3; place += 1) {
     await expect(page.getByText(`Question ${place} of 10`)).toBeVisible()
-    await giveAnswer(page, await questionOnScreen(page), 'right')
-    await page.getByRole('button', { name: 'Next' }).click()
+    await answerAndGoOn(page, await questionOnScreen(page), 'right')
   }
   await expect(page.getByText('Question 4 of 10')).toBeVisible()
   const fourth = await questionOnScreen(page)
@@ -155,55 +421,108 @@ test('switching language in the middle of a test keeps the question and the answ
   await expectAnswerGiven(page, fourth, 'right', PERSIAN)
   expect(new URL(page.url()).hash).toBe('#/node/grammar-001/test')
 
+  // The feedback follows the language while it is on screen: the reason can be read in a second language.
+  await checkAnswer(page, PERSIAN)
+  await expect(feedback(page)).toContainText(PERSIAN.answerIsRight)
+  await expect(feedback(page)).toContainText(asShown(fourth.explanation.fa))
+  await page.getByRole('button', { name: 'Deutsch' }).click()
+  await expect(feedback(page)).toContainText(asShown(fourth.explanation.de))
+  await page.getByRole('button', { name: 'فارسی' }).click()
+  await expect(feedback(page)).toContainText(asShown(fourth.explanation.fa))
+
   // The first three answers still count: the rest answered right gives ten of ten.
-  await page.getByRole('button', { name: PERSIAN.next }).click()
+  await goOn(page, PERSIAN)
   await takeTest(page, () => 'right', { from: 5, words: PERSIAN })
-  await expect(page.getByRole('heading', { name: 'قبول شدید' })).toBeVisible()
-  await expect(page.getByRole('main')).toContainText('۱۰ از ۱۰ درست')
+  await expect(page.getByRole('heading', { name: 'این دور تمام شد' })).toBeVisible()
+  await expect(page.getByRole('main')).toContainText('۱۰ از ۱۰ سؤال در بار اول درست')
 
   // The result survives a change of language too.
   await page.getByRole('button', { name: 'English' }).click()
-  await expect(page.getByRole('heading', { name: 'Passed' })).toBeVisible()
-  await expect(page.getByRole('main')).toContainText('10 of 10 right')
+  await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
+  await expect(page.getByRole('main')).toContainText('10 of 10 right at the first try')
 })
 
-test('a test fits the screen it is taken on, in English and in Persian', async ({ page }) => {
+test('in Persian the feedback reads right to left, with the German in it left to right', async ({ page }) => {
+  await page.goto(`./#/node/${TYPED_NODE}/test`)
+  await page.getByRole('button', { name: 'فارسی' }).click()
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+  const question = await questionOnScreen(page)
+
+  await answerField(page).fill(WRONG_TEXT)
+  await checkAnswer(page, PERSIAN)
+
+  // Persian words, laid out from the right.
+  await expect(feedback(page)).toContainText(PERSIAN.answerIsWrong)
+  await expect(feedback(page).getByRole('term')).toHaveText(['جواب شما', 'جواب درست'])
+  await expect(feedback(page)).toContainText(asShown(question.explanation.fa))
+  expect(await feedback(page).evaluate((element) => getComputedStyle(element).direction)).toBe('rtl')
+  const verdict = feedback(page).getByText(PERSIAN.answerIsWrong)
+  expect(await startsOnTheRight(verdict)).toBe(true)
+  expect(await readsLeftToRight(verdict)).toBe(false)
+  expect(await readsLeftToRight(feedback(page).getByRole('term').first())).toBe(false)
+
+  // The German of the feedback is German: what was typed and the right answer read left to right.
+  const answers = feedback(page).getByRole('definition').locator('[lang="de"]')
+  await expect(answers).toHaveText([WRONG_TEXT, rightAnswerText(question)])
+  for (const german of await answers.all()) {
+    await expect(german).toHaveAttribute('dir', 'ltr')
+    expect(await readsLeftToRight(german)).toBe(true)
+  }
+  // And so does the German quoted inside the Persian reason.
+  const quoted = feedback(page).locator('p [lang="de"]').first()
+  await expect(quoted).toHaveAttribute('dir', 'ltr')
+  expect(await readsLeftToRight(quoted)).toBe(true)
+})
+
+test('a round fits the screen it is taken on, in English and in Persian: the question, the feedback and the result', async ({
+  page,
+}) => {
   const sidewaysScroll = () =>
     page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
 
   await page.goto('./#/node/grammar-001/test')
   await expect(page.getByText('Question 1 of 10')).toBeVisible()
+  await expect(checkButton(page)).toBeInViewport()
+  expect(await sidewaysScroll()).toBe(0)
+
+  // The feedback comes into view with the button that goes on.
+  await giveAnswer(page, await questionOnScreen(page), 'wrong')
+  await checkAnswer(page)
+  await expect(feedback(page)).toBeInViewport()
   await expect(page.getByRole('button', { name: 'Next' })).toBeInViewport()
   expect(await sidewaysScroll()).toBe(0)
 
   await page.getByRole('button', { name: 'فارسی' }).click()
-  await expect(page.getByRole('button', { name: PERSIAN.next })).toBeInViewport()
+  await expect(feedback(page)).toContainText(PERSIAN.answerIsWrong)
+  expect(await sidewaysScroll()).toBe(0)
+  await goOn(page, PERSIAN)
+  await expect(checkButton(page, PERSIAN)).toBeInViewport()
   expect(await sidewaysScroll()).toBe(0)
 
-  const met = await takeTest(page, () => 'wrong', { words: PERSIAN })
-  const wrong = page.getByRole('list', { name: 'جواب‌های غلط' }).getByRole('listitem')
-  await expect(wrong).toHaveCount(ATTEMPT_SIZE)
+  const met = await takeTest(page, () => 'wrong', { from: 2, words: PERSIAN })
+  const missed = page.getByRole('list', { name: 'اشتباه‌های بار اول' }).getByRole('listitem')
+  await expect(missed).toHaveCount(ATTEMPT_SIZE)
   expect(await sidewaysScroll()).toBe(0)
 
   // The reasons are in the learner's language, and change with it.
-  const first = met[0]
-  if (!first) throw new Error('the attempt had no question')
-  await expect(wrong.first()).toContainText(asShown(first.explanation.fa))
+  const second = met[0]
+  if (!second) throw new Error('the round had no second question')
+  await expect(missed.nth(1)).toContainText(asShown(second.explanation.fa))
   await page.getByRole('button', { name: 'Deutsch' }).click()
-  const wrongInGerman = page.getByRole('list', { name: 'Falsche Antworten' }).getByRole('listitem')
-  await expect(wrongInGerman.first()).toContainText(asShown(first.explanation.de))
+  const missedInGerman = page.getByRole('list', { name: 'Beim ersten Mal falsch' }).getByRole('listitem')
+  await expect(missedInGerman.nth(1)).toContainText(asShown(second.explanation.de))
 })
 
-test('each attempt shows the options in an order of its own, kept while it runs, also across a change of language', async ({
+test('each round shows the options in an order of its own, kept while it runs, also across a change of language', async ({
   page,
 }) => {
   await page.goto('./#/node/grammar-001/test')
   const optionsShown = () => page.getByRole('radiogroup').locator('label').allInnerTexts()
 
-  // The orders each question was shown in, by question id: one order per attempt.
+  // The orders each question was shown in, by question id: one order per round.
   const seen = new Map<string, Set<string>>()
   let languageSwitched = false
-  for (let attempt = 1; attempt <= 20; attempt += 1) {
+  for (let round = 1; round <= 20; round += 1) {
     for (let place = 1; place <= ATTEMPT_SIZE; place += 1) {
       await expect(page.getByText(`Question ${place} of ${ATTEMPT_SIZE}`)).toBeVisible()
       const question = await questionOnScreen(page)
@@ -225,10 +544,9 @@ test('each attempt shows the options in an order of its own, kept while it runs,
         seen.set(question.id, orders)
         if (orders.size > 1) return
       }
-      await giveAnswer(page, question, 'right')
-      await page.getByRole('button', { name: place < ATTEMPT_SIZE ? 'Next' : 'Check answers' }).click()
+      await answerAndGoOn(page, question, 'right')
     }
-    await page.getByRole('button', { name: 'Try again' }).click()
+    await page.getByRole('button', { name: 'New round' }).click()
   }
-  throw new Error('no question came up in two attempts in different orders')
+  throw new Error('no question came up in two rounds in different orders')
 })

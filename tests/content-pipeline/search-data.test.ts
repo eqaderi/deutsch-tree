@@ -56,7 +56,7 @@ test('a vocabulary node is found by each word with its article and what it means
 
   const passages = (language: 'en' | 'fa' | 'de') =>
     bundle?.search[language].entries.find((entry) => entry.node === 'vocabulary-fixture-home')?.passages
-  expect(passages('en')).toHaveLength(11)
+  expect(passages('en')).toHaveLength(14)
   expect(passages('en')?.[0]).toEqual([{ de: 'der Tisch' }, ' – table'])
   expect(passages('fa')?.[0]).toEqual([{ de: 'der Tisch' }, ' – میز'])
   // In simple German the meaning is the German definition.
@@ -84,7 +84,7 @@ test('a reflexive verb is found with its "sich", as it is learned', async () => 
   const { bundle } = await compileContent(content, { requireAudio: false })
 
   const passages = bundle?.search.en.entries.find((entry) => entry.node === 'vocabulary-fixture-home')?.passages
-  expect(passages?.[11]).toEqual([{ de: 'sich freuen' }, ' – to be glad'])
+  expect(passages?.[14]).toEqual([{ de: 'sich freuen' }, ' – to be glad'])
 })
 
 test('the search data of an exam part holds what its page explains, and nothing of its practice tasks', async () => {
