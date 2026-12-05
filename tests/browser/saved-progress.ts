@@ -6,9 +6,11 @@
  */
 import type { Page } from '@playwright/test'
 import { dayOf } from '../../src/app/today.ts'
+import type { Question } from '../../src/content-model/index.ts'
 import {
   applyAttempt,
   emptyProgress,
+  enterReview,
   missedQuestionEnteringReview,
   type Progress,
   reviewed,
@@ -23,11 +25,14 @@ const STORAGE_KEY = 'deutsch-tree:progress'
  * Progress of a learner who finished the round of each of these fixture
  * topics on `missedOn` and missed questions in it, which are due the day
  * after. `misses` gives, by topic, how many of its questions were missed.
+ * Each topic is in review as a round leaves it: a grammar or phrases topic
+ * with its check, first due some days after the misses.
  */
 export async function progressWithMisses(missedOn: Date, misses: Record<string, number>): Promise<Progress> {
   let progress = emptyProgress()
   for (const [nodeId, count] of Object.entries(misses)) {
-    const ids = [...(await fixturePool(nodeId)).keys()].slice(0, count)
+    const pool = await fixturePool(nodeId)
+    const ids = [...pool.keys()].slice(0, count)
     if (ids.length < count) throw new Error(`${nodeId} has only ${ids.length} questions`)
     progress = applyAttempt(progress, nodeId, { passed: true })
     const day = dayOf(missedOn)
@@ -35,6 +40,8 @@ export async function progressWithMisses(missedOn: Date, misses: Record<string, 
       ids.map((id) => [id, reviewed(missedQuestionEnteringReview(day), 'miss', day)]),
     )
     progress = { ...progress, review: { ...progress.review, [nodeId]: { questions } } }
+    // The engine asks a pool only which questions it has, and whether they are about words.
+    progress = enterReview(progress, nodeId, [...pool.values()] as unknown as Question[], day)
   }
   return progress
 }
@@ -42,6 +49,21 @@ export async function progressWithMisses(missedOn: Date, misses: Record<string, 
 /** Opens the tree on this progress, as if earlier visits had saved it in this browser. */
 export async function startWithProgress(page: Page, progress: Progress): Promise<void> {
   const { text } = exportProgress(progress, new Date(), 'Progress of a browser journey.')
+  await startWithSaved(page, text)
+}
+
+/**
+ * Progress as version 4 of the app saved it, before review existed: these
+ * topics done, and nothing else. Written out as that version wrote it, never
+ * by today's code.
+ */
+export function savedBeforeReview(done: string[]): string {
+  const nodes = done.map((id) => `"${id}":{"done":true,"attempts":1}`).join(',')
+  return `{"version":4,"nodes":{${nodes}},"officialExams":{},"mockExams":[],"voice":"kerstin"}`
+}
+
+/** Opens the tree on text that an earlier visit, or an earlier version of the app, saved in this browser. */
+export async function startWithSaved(page: Page, text: string): Promise<void> {
   await page.goto('./')
   await page.evaluate(([key, value]) => localStorage.setItem(key, value), [STORAGE_KEY, text] as const)
   await page.reload()
