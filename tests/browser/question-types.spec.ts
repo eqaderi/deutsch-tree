@@ -1,11 +1,13 @@
 import type { Locator, Page } from '@playwright/test'
 import {
-  ATTEMPT_SIZE,
   asShown,
+  checkAnswer,
+  checkButton,
   choice,
-  ENGLISH,
+  feedback,
   findQuestion,
   giveAnswer,
+  goOn,
   orderGiven,
   PERSIAN,
   partnerOf,
@@ -19,14 +21,18 @@ import { expect, test } from './test.ts'
 
 const TEST = './#/node/grammar-001/test'
 
-/** The one main button under the question at `place`. */
-function goOn(page: Page, place: number, words = ENGLISH): Locator {
-  return page.getByRole('button', { name: place < ATTEMPT_SIZE ? words.next : words.checkAnswers })
+/**
+ * Goes on from the feedback to the answer at `place` and takes the rest of
+ * the round, every question right. A question answered wrong comes back on
+ * the way and is then answered right.
+ */
+async function finishRound(page: Page, place: number): Promise<void> {
+  if ((await goOn(page)) === 'question') await takeTest(page, () => 'right', { from: place + 1 })
 }
 
-/** The wrong answers of the result: each with what was answered and what is right. */
+/** The questions missed at the first try, in the result: each with what was answered and what is right. */
 function wrongAnswers(page: Page): Locator {
-  return page.getByRole('list', { name: 'Wrong answers' }).getByRole('listitem')
+  return page.getByRole('list', { name: 'Missed at the first try' }).getByRole('listitem')
 }
 
 /** Moves the keyboard to `target` with the Tab key alone. */
@@ -62,14 +68,14 @@ test('a learner builds a sentence from its pieces, takes one back, and a wrong o
 
   // Nothing is placed yet, and the test does not move on.
   await expect(placed).toHaveCount(0)
-  await expect(goOn(page, place)).toBeDisabled()
+  await expect(checkButton(page)).toBeDisabled()
 
   // A piece goes to the end of the sentence. The sentence starts with a capital letter.
   await piece(first).click()
   await piece(second).click()
   await expect(placed).toHaveText([sentenceOf([first], ''), second])
   await expect(piece(second)).toHaveAttribute('aria-pressed', 'true')
-  await expect(goOn(page, place)).toBeDisabled()
+  await expect(checkButton(page)).toBeDisabled()
 
   // A placed piece is taken back by choosing it in the sentence.
   await placed.nth(1).click()
@@ -79,13 +85,19 @@ test('a learner builds a sentence from its pieces, takes one back, and a wrong o
   // Only a whole sentence can be handed in.
   await piece(second).click()
   for (const other of others) {
-    await expect(goOn(page, place)).toBeDisabled()
+    await expect(checkButton(page)).toBeDisabled()
     await piece(other).click()
   }
-  await goOn(page, place).click()
-  await takeTest(page, () => 'right', { from: place + 1 })
+  await checkAnswer(page)
+  // At once: the sentence as it was built, and the right one.
+  await expect(feedback(page)).toContainText('Your answer is wrong')
+  await expect(feedback(page).getByRole('definition')).toHaveText([
+    sentenceOf([first, second, ...others], question.end),
+    rightAnswerText(question),
+  ])
+  await finishRound(page, place)
 
-  await expect(page.getByRole('main')).toContainText('9 of 10 right')
+  await expect(page.getByRole('main')).toContainText('9 of 10 right at the first try')
   await expect(wrongAnswers(page)).toHaveCount(1)
   await expect(wrongAnswers(page).getByRole('definition')).toHaveText([
     sentenceOf([first, second, ...others], question.end),
@@ -117,11 +129,12 @@ test('a word ordering question is answered with the keyboard alone', async ({ pa
     await page.keyboard.press('Space')
   }
   await expect(placed).toHaveText([sentenceOf([first], ''), ...order.slice(1)])
-  await tabTo(page, goOn(page, place))
+  await tabTo(page, checkButton(page))
   await page.keyboard.press('Enter')
-  await takeTest(page, () => 'right', { from: place + 1 })
+  await expect(feedback(page)).toContainText('Your answer is right')
+  await finishRound(page, place)
 
-  await expect(page.getByRole('main')).toContainText('10 of 10 right')
+  await expect(page.getByRole('main')).toContainText('10 of 10 right at the first try')
 })
 
 // ---------- find the error ----------
@@ -134,16 +147,20 @@ test('a learner picks the wrong word of a sentence, and a wrong pick comes back 
 
   // Every word of the sentence can be picked, and one must be.
   await expect(page.getByRole('radio')).toHaveCount(question.prompt.split(' ').length)
-  await expect(goOn(page, place)).toBeDisabled()
+  await expect(checkButton(page)).toBeDisabled()
 
   // A pick can be changed until the learner moves on.
   await choice(page, question, 'right').check()
   await choice(page, question, 'wrong').check()
   await expect(choice(page, question, 'right')).not.toBeChecked()
-  await goOn(page, place).click()
-  await takeTest(page, () => 'right', { from: place + 1 })
+  await checkAnswer(page)
+  await expect(feedback(page).getByRole('definition')).toHaveText([
+    question.prompt.split(' ').find((word) => word !== question.answer) ?? '',
+    question.answer,
+  ])
+  await finishRound(page, place)
 
-  await expect(page.getByRole('main')).toContainText('9 of 10 right')
+  await expect(page.getByRole('main')).toContainText('9 of 10 right at the first try')
   await expect(wrongAnswers(page)).toHaveCount(1)
   await expect(wrongAnswers(page)).toContainText(question.prompt)
   await expect(wrongAnswers(page).getByRole('definition')).toHaveText([
@@ -164,7 +181,7 @@ test('a learner gives each item its partner, and a wrong matching comes back wit
   const [[firstItem, firstPartner] = ['', ''], [secondItem] = ['']] = given
 
   await expect(page.getByRole('combobox')).toHaveCount(question.answer.length)
-  await expect(goOn(page, place)).toBeDisabled()
+  await expect(checkButton(page)).toBeDisabled()
 
   // A partner belongs to one item: given to a second item, it leaves the first.
   await partnerOf(page, firstItem).selectOption(firstPartner)
@@ -174,13 +191,17 @@ test('a learner gives each item its partner, and a wrong matching comes back wit
 
   // Only when every item has a partner can the answer be handed in.
   for (const [item, partner] of given) {
-    await expect(goOn(page, place)).toBeDisabled()
+    await expect(checkButton(page)).toBeDisabled()
     await partnerOf(page, item).selectOption(partner)
   }
-  await goOn(page, place).click()
-  await takeTest(page, () => 'right', { from: place + 1 })
+  await checkAnswer(page)
+  await expect(feedback(page).getByRole('definition')).toHaveText([
+    given.map(([item, partner]) => `${item} → ${partner}`).join(', '),
+    rightAnswerText(question),
+  ])
+  await finishRound(page, place)
 
-  await expect(page.getByRole('main')).toContainText('9 of 10 right')
+  await expect(page.getByRole('main')).toContainText('9 of 10 right at the first try')
   await expect(wrongAnswers(page)).toHaveCount(1)
   await expect(wrongAnswers(page).getByRole('definition')).toHaveText([
     given.map(([item, partner]) => `${item} → ${partner}`).join(', '),
@@ -194,10 +215,11 @@ test('a matching answered right counts as right', async ({ page }) => {
   const { question, place } = await findQuestion(page, 'matching')
 
   await giveAnswer(page, question, 'right')
-  await goOn(page, place).click()
-  await takeTest(page, () => 'right', { from: place + 1 })
+  await checkAnswer(page)
+  await expect(feedback(page)).toContainText('Your answer is right')
+  await finishRound(page, place)
 
-  await expect(page.getByRole('main')).toContainText('10 of 10 right')
+  await expect(page.getByRole('main')).toContainText('10 of 10 right at the first try')
 })
 
 // ---------- on a phone, and on a Persian page ----------
@@ -207,7 +229,7 @@ test('word ordering on a Persian page: the sentence reads left to right, fits th
 }) => {
   await page.goto(TEST)
   await page.getByRole('button', { name: 'فارسی' }).click()
-  const { question, place } = await findQuestion(page, 'word-order', PERSIAN)
+  const { question } = await findQuestion(page, 'word-order', PERSIAN)
   const { sentence, placed, pieces } = wordOrder(page, PERSIAN)
 
   for (const piece of await pieces.getByRole('button').all()) {
@@ -224,7 +246,7 @@ test('word ordering on a Persian page: the sentence reads left to right, fits th
   expect(last.x + last.width).toBeLessThanOrEqual(end.x)
   expect(first.height).toBeGreaterThanOrEqual(TOUCH)
 
-  await expect(goOn(page, place, PERSIAN)).toBeInViewport()
+  await expect(checkButton(page, PERSIAN)).toBeInViewport()
   expect(await sidewaysScroll(page)).toBe(0)
 })
 
@@ -233,7 +255,7 @@ test('find the error on a Persian page: the sentence reads left to right, fits t
 }) => {
   await page.goto(TEST)
   await page.getByRole('button', { name: 'فارسی' }).click()
-  const { place } = await findQuestion(page, 'find-error', PERSIAN)
+  await findQuestion(page, 'find-error', PERSIAN)
 
   const words = page.getByRole('radio')
   const first = await boxOf(words.nth(0))
@@ -245,7 +267,7 @@ test('find the error on a Persian page: the sentence reads left to right, fits t
     expect(box.width).toBeGreaterThanOrEqual(TOUCH)
   }
 
-  await expect(goOn(page, place, PERSIAN)).toBeInViewport()
+  await expect(checkButton(page, PERSIAN)).toBeInViewport()
   expect(await sidewaysScroll(page)).toBe(0)
 })
 
@@ -254,7 +276,7 @@ test('matching on a Persian page: each pair reads left to right, fits the screen
 }) => {
   await page.goto(TEST)
   await page.getByRole('button', { name: 'فارسی' }).click()
-  const { question, place } = await findQuestion(page, 'matching', PERSIAN)
+  const { question } = await findQuestion(page, 'matching', PERSIAN)
 
   for (const [item] of question.answer) {
     const itemBox = await boxOf(page.getByRole('main').getByText(item, { exact: true }))
@@ -264,6 +286,6 @@ test('matching on a Persian page: each pair reads left to right, fits the screen
   }
   await giveAnswer(page, question, 'right', PERSIAN)
 
-  await expect(goOn(page, place, PERSIAN)).toBeInViewport()
+  await expect(checkButton(page, PERSIAN)).toBeInViewport()
   expect(await sidewaysScroll(page)).toBe(0)
 })

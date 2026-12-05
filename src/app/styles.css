@@ -50,6 +50,8 @@
   --reading-width: 720px;
   --wide-width: 1120px;
   --touch: 44px;
+  /* The room the main action takes at the bottom of the screen: what is scrolled into view stops above it. */
+  --action-bar-room: 84px;
 
   /* The heading of a panel on a node page: normal case, in the body colour. */
   --panel-heading-size: 16px;
@@ -1345,6 +1347,7 @@ main.wrap {
 :lang(fa) .mistake p,
 :lang(fa) .steps,
 :lang(fa) .wrong-answer-reason,
+:lang(fa) .feedback-reason,
 :lang(fa) .item-result-reason {
   line-height: var(--line-height-explanation-fa);
 }
@@ -1790,6 +1793,16 @@ main.wrap {
   white-space: nowrap;
 }
 
+/* Beside the number of a question that a round asks again. The words say it; the label only sets them apart. */
+.asked-again {
+  margin-inline-start: 8px;
+  border-radius: 999px;
+  padding: 1px 9px;
+  background: var(--tag);
+  font-size: 12px;
+  color: var(--tag-text);
+}
+
 /* These headings get the focus from the app when the screen changes, never from the Tab key. */
 .test-progress h2:focus,
 .result h2:focus {
@@ -2069,6 +2082,61 @@ main.wrap {
   padding-block-end: 4px;
 }
 
+/* The question once its answer is checked: it stands as it was answered. A fieldset only to switch its fields off. */
+.question-lock {
+  min-inline-size: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.question-lock:disabled .option input,
+.question-lock:disabled button,
+.question-lock:disabled select {
+  cursor: default;
+}
+
+/* What was typed stays as readable as it was: the learner compares it with the right answer. */
+.question-lock:disabled .typed-field {
+  opacity: 1;
+  color: var(--text);
+  -webkit-text-fill-color: var(--text);
+}
+
+/* The question after its answer is checked ends with the answer, not with the link, which moves to the feedback. */
+.panel.question:has(.question-lock:disabled) {
+  padding-block-end: var(--pad);
+}
+
+/* ---------- test: the feedback to one answer ---------- */
+
+.feedback {
+  display: grid;
+  justify-items: start;
+  padding-block-end: 4px;
+  scroll-margin-block-end: var(--action-bar-room);
+}
+
+.feedback [role="status"] {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.feedback dd {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.feedback-note {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.feedback-reason .de {
+  font-weight: 500;
+}
+
 /* ---------- test: the result ---------- */
 
 .score {
@@ -2111,14 +2179,16 @@ main.wrap {
 }
 
 .wrong-answer dl,
-.noted-answer dl {
+.noted-answer dl,
+.feedback dl {
   display: grid;
   gap: 2px;
   margin: 4px 0 0;
 }
 
 .wrong-answer dl div,
-.noted-answer dl div {
+.noted-answer dl div,
+.feedback dl div {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -2126,7 +2196,8 @@ main.wrap {
 }
 
 .wrong-answer dt,
-.noted-answer dt {
+.noted-answer dt,
+.feedback dt {
   flex: none;
   min-inline-size: 110px;
   font-size: 12px;
@@ -2134,7 +2205,8 @@ main.wrap {
 }
 
 .wrong-answer dd,
-.noted-answer dd {
+.noted-answer dd,
+.feedback dd {
   margin: 0;
 }
 
@@ -2171,7 +2243,8 @@ main.wrap {
   padding-block-end: 12px;
 }
 
-.wrong-answer .report {
+.wrong-answer .report,
+.feedback .report {
   margin-block-start: 0;
 }
 

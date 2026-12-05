@@ -46,7 +46,8 @@ export const de: Strings = {
   firstSteps: {
     pick: 'Wähl ein Thema.',
     read: 'Lies es oder mach gleich den Test.',
-    pass: (percent) => `Mit ${percent} % ist das Thema fertig.`,
+    finish:
+      'Beantworte alle Fragen im Test richtig, dann ist das Thema fertig. Eine Frage mit falscher Antwort kommt noch einmal.',
   },
   gotIt: 'Verstanden',
   yourNextTopic: 'Dein nächstes Thema',
@@ -67,7 +68,7 @@ export const de: Strings = {
   buildsOn: 'Diese Themen kommen vorher',
   buildsOnNote: 'Kein Thema ist gesperrt. Diese Themen helfen dir, wenn dieses Thema zu schwer ist.',
   unmark: 'Als nicht fertig markieren',
-  unmarkQuestion: 'Soll dieses Thema nicht mehr fertig sein? Dann musst du es noch einmal bestehen.',
+  unmarkQuestion: 'Soll dieses Thema nicht mehr fertig sein? Dann musst du es noch einmal fertig machen.',
   unmarkConfirm: 'Ja, nicht mehr fertig',
   keepDone: 'Es bleibt fertig',
   unmarked: 'Dieses Thema ist nicht mehr fertig.',
@@ -112,7 +113,8 @@ export const de: Strings = {
   ankiThisTopic: 'Dieses Thema herunterladen',
   ankiStartedTopics: 'Alle begonnenen Themen herunterladen',
   ankiStartedCount: (count) => (count === 1 ? '1 Wörter-Thema begonnen' : `${count} Wörter-Themen begonnen`),
-  ankiNoneStarted: 'Du hast noch kein Wörter-Thema begonnen. Ein Thema ist begonnen, wenn du seinen Test gemacht hast.',
+  ankiNoneStarted:
+    'Du hast noch kein Wörter-Thema begonnen. Ein Thema ist begonnen, wenn du seinen Test zu Ende gemacht hast.',
   ankiSavedAs: 'Die Karten sind in dieser Datei:',
   ankiLoadFailed: 'Die Wörter laden nicht. Prüf bitte dein Internet und versuch es noch einmal.',
   words: 'Wörter',
@@ -164,6 +166,7 @@ export const de: Strings = {
   testTitle: (title) => `Test: ${title}`,
   questionOf: (place, total) => `Frage ${place} von ${total}`,
   questionNumber: (place) => `Frage ${place}`,
+  askedAgain: 'Noch einmal',
   instructions: {
     'multiple-choice': 'Wähle die richtige Antwort.',
     'gap-fill': 'Welches Wort passt in die Lücke?',
@@ -188,7 +191,9 @@ export const de: Strings = {
   sentenceCorrect: 'Richtig',
   sentenceNotCorrect: 'Falsch',
   germanLetters: 'Deutsche Buchstaben',
+  check: 'Prüfen',
   next: 'Weiter',
+  seeResult: 'Zum Ergebnis',
   checkAnswers: 'Antworten prüfen',
   reportProblem: 'Problem melden',
 
@@ -198,7 +203,10 @@ export const de: Strings = {
   neededToPass: (passMark, total) => `Du brauchst ${passMark} richtige Antworten von ${total}.`,
   topicNowDone: 'Dieses Thema ist jetzt fertig.',
   topicStaysDone: 'Dieses Thema war schon fertig. Es bleibt fertig.',
-  retryAnyTime: 'Du kannst es so oft versuchen, wie du willst. Jeder Test hat neue Fragen.',
+  roundFinished: 'Runde fertig',
+  ofTotalRightAtFirstTry: (total) => `von ${total} beim ersten Mal richtig`,
+  missedAtFirstTry: 'Beim ersten Mal falsch',
+  newRound: 'Neue Runde',
   wrongAnswers: 'Falsche Antworten',
   yourAnswer: 'Deine Antwort',
   noAnswer: '–',

@@ -61,7 +61,7 @@ export const en = {
   firstSteps: {
     pick: 'Pick a topic.',
     read: 'Read it, or go straight to the test.',
-    pass: (percent: number) => `Score ${percent}% and the topic is done.`,
+    finish: 'Answer every question of its test right and the topic is done. A question you miss comes back.',
   },
   gotIt: 'Got it',
   yourNextTopic: 'Your next topic',
@@ -83,7 +83,7 @@ export const en = {
   buildsOn: 'Builds on',
   buildsOnNote: 'Nothing is locked. These topics help if this one feels too hard.',
   unmark: 'Mark as not done',
-  unmarkQuestion: 'Mark this topic as not done? It stays that way until you pass it again.',
+  unmarkQuestion: 'Mark this topic as not done? It stays that way until you finish it again.',
   unmarkConfirm: 'Yes, mark as not done',
   keepDone: 'Keep it done',
   unmarked: 'This topic is not done any more.',
@@ -150,7 +150,7 @@ export const en = {
   ankiStartedCount: (count: number) =>
     count === 1 ? '1 vocabulary topic started' : `${count} vocabulary topics started`,
   ankiNoneStarted:
-    'You have not started a vocabulary topic yet. A topic counts as started once you have taken its test.',
+    'You have not started a vocabulary topic yet. A topic counts as started once you have finished its test.',
   /** The name of the file follows on a line of its own. */
   ankiSavedAs: 'The cards are in this file:',
   ankiLoadFailed: 'The words could not be loaded. Check your connection and try again.',
@@ -207,9 +207,11 @@ export const en = {
 
   backToTopic: 'Back to the topic',
   testTitle: (title: string) => `Test: ${title}`,
-  // A node's test: one question per screen, then the result.
+  // A node's test is a round: one question per screen, each answer checked at once, then the result.
   questionOf: (place: number, total: number) => `Question ${place} of ${total}`,
   questionNumber: (place: number) => `Question ${place}`,
+  /** Beside the number of a question that a round asks again, because it was answered wrong. */
+  askedAgain: 'Once more',
   instructions: {
     'multiple-choice': 'Choose the right answer.',
     'gap-fill': 'Choose the word that fits the gap.',
@@ -238,7 +240,11 @@ export const en = {
   sentenceNotCorrect: 'Not correct',
   /** The name of the buttons that write ä, ö, ü and ß into a typed answer. */
   germanLetters: 'German letters',
+  /** The main button of a question: it checks the answer and shows the feedback. */
+  check: 'Check',
   next: 'Next',
+  /** The main button after the feedback to the last answer of a round or a checkpoint. */
+  seeResult: 'See the result',
   checkAnswers: 'Check answers',
   reportProblem: 'Report a problem',
 
@@ -249,7 +255,12 @@ export const en = {
   neededToPass: (passMark: number, total: number) => `You need ${passMark} of ${total} right to pass.`,
   topicNowDone: 'This topic is now done.',
   topicStaysDone: 'This topic was already done. It stays done.',
-  retryAnyTime: 'You can try as often as you like. Every test draws new questions.',
+  // The result of a round: every question was answered right in the end, so the score is that of the first try.
+  roundFinished: 'Round finished',
+  /** Follows the number of questions right at the first try, which is shown large: "8 of 10 right at the first try". */
+  ofTotalRightAtFirstTry: (total: number) => `of ${total} right at the first try`,
+  missedAtFirstTry: 'Missed at the first try',
+  newRound: 'New round',
   wrongAnswers: 'Wrong answers',
   yourAnswer: 'Your answer',
   /** In place of an answer that was not given. */

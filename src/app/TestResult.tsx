@@ -2,30 +2,33 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import type { Question } from '../content-model/index.ts'
 import { useLanguage } from '../language/index.tsx'
-import { type Answer, type AnswerNote, type AttemptResult, rightAnswer } from '../learning-engine/index.ts'
+import { type Answer, type AnswerNote, type RoundResult, rightAnswer } from '../learning-engine/index.ts'
 import { RichText } from './German.tsx'
 import { AnswerText, QuestionPrompt } from './QuestionView.tsx'
 import { ReportProblem } from './ReportProblem.tsx'
 import { lastTreeAddress } from './treeAddress.ts'
 
-interface TestResultProps {
+interface RoundResultPanelProps {
   nodeId: string
-  result: AttemptResult
-  /** The node was done before this attempt. */
+  /** The result of the round that has ended. */
+  result: RoundResult
+  /** The node was done before this round. */
   wasDone: boolean
-  onRetry: () => void
+  onNewRound: () => void
   /** Where "All topics" leads: the tree at the node's level. Left out, the tree as the learner last saw it. */
   treeAddress?: string
 }
 
 /**
- * The result of a node's test: one panel with the score as a big number, the
- * wrong answers with their one-line reasons, and two buttons.
+ * The result of a node's round: one panel with the first-try score as a big
+ * number, the questions missed at the first try with their one-line reasons,
+ * and two buttons. A round only ends with every question answered right, so
+ * the topic is done whatever the score.
  */
-export function TestResult({ nodeId, result, wasDone, onRetry, treeAddress }: TestResultProps) {
+export function RoundResultPanel({ nodeId, result, wasDone, onNewRound, treeAddress }: RoundResultPanelProps) {
   const { strings } = useLanguage()
   const answered = result.questions.map((item, index) => ({ ...item, nodeId, place: index + 1 }))
-  const wrong = answered.filter((item) => !item.correct)
+  const missed = answered.filter((item) => !item.correct)
   const noted = answered.filter(isNoted)
 
   // The result takes the place of the last question: take the keyboard and a screen reader to it.
@@ -35,47 +38,27 @@ export function TestResult({ nodeId, result, wasDone, onRetry, treeAddress }: Te
   return (
     <section className="panel result" aria-labelledby="result-heading">
       <h2 id="result-heading" ref={heading} tabIndex={-1} className="cap">
-        {result.passed ? strings.passed : strings.notPassed}
+        {strings.roundFinished}
       </h2>
       <p className="score">
-        <span className="big-number">{strings.number(result.correct)}</span>{' '}
-        <span className="secondary">{strings.ofTotalRight(result.total)}</span>
+        <span className="big-number">{strings.number(result.rightAtFirstTry)}</span>{' '}
+        <span className="secondary">{strings.ofTotalRightAtFirstTry(result.total)}</span>
       </p>
       <div className="message">
-        {result.passed ? (
-          <p>{wasDone ? strings.topicStaysDone : strings.topicNowDone}</p>
-        ) : (
-          <>
-            <p>{strings.neededToPass(result.passMark, result.total)}</p>
-            <p>{wasDone ? strings.topicStaysDone : strings.retryAnyTime}</p>
-          </>
-        )}
+        <p>{wasDone ? strings.topicStaysDone : strings.topicNowDone}</p>
       </div>
 
-      <WrongAnswers wrong={wrong} />
+      <WrongAnswers wrong={missed} heading={strings.missedAtFirstTry} />
 
       <NotedAnswers noted={noted} />
 
       <div className="result-actions">
-        {result.passed ? (
-          <>
-            <Link to={treeAddress ?? lastTreeAddress()} className="btn btn-main">
-              {strings.allTopics}
-            </Link>
-            <button type="button" className="btn btn-quiet" onClick={onRetry}>
-              {strings.tryAgain}
-            </button>
-          </>
-        ) : (
-          <>
-            <button type="button" className="btn btn-main" onClick={onRetry}>
-              {strings.tryAgain}
-            </button>
-            <Link to=".." relative="path" className="btn btn-quiet">
-              {strings.backToTopic}
-            </Link>
-          </>
-        )}
+        <Link to={treeAddress ?? lastTreeAddress()} className="btn btn-main">
+          {strings.allTopics}
+        </Link>
+        <button type="button" className="btn btn-quiet" onClick={onNewRound}>
+          {strings.newRound}
+        </button>
       </div>
     </section>
   )
@@ -92,17 +75,18 @@ export interface WrongAnswer {
 }
 
 /**
- * The wrong answers of a test or a checkpoint under their heading: each
- * question with what was answered, the right answer and its one-line reason.
- * Shows nothing when there is none.
+ * The wrong answers of a checkpoint, or with `heading` the questions that a
+ * round's learner missed at the first try, under their heading: each question
+ * with what was answered, the right answer and its one-line reason. Shows
+ * nothing when there is none.
  */
-export function WrongAnswers({ wrong }: { wrong: WrongAnswer[] }) {
+export function WrongAnswers({ wrong, heading }: { wrong: WrongAnswer[]; heading?: string }) {
   const { language, strings } = useLanguage()
   if (wrong.length === 0) return null
   return (
     <>
       <h3 id="wrong-heading" className="cap">
-        {strings.wrongAnswers}
+        {heading ?? strings.wrongAnswers}
       </h3>
       <ol className="wrong-answers" aria-labelledby="wrong-heading">
         {wrong.map(({ nodeId, question, answer, place }) => (

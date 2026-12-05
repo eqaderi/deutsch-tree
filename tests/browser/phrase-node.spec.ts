@@ -105,7 +105,7 @@ test('a phrases page fits the screen it is opened on, in English and in Persian'
   expect(await sidewaysScroll(page)).toBe(0)
 })
 
-test('the test of a phrases node makes the learner type phrases, and passing it marks the topic done', async ({
+test('the test of a phrases node makes the learner type phrases, and finishing its round marks the topic done', async ({
   page,
 }) => {
   await page.goto(PHRASES_PAGE)
@@ -116,20 +116,36 @@ test('the test of a phrases node makes the learner type phrases, and passing it 
 
   // Only 6 questions of the pool are answered by choosing, so at least 4 of the 10 were typed.
   expect(met.filter(isTyped).length).toBeGreaterThanOrEqual(4)
-  await expect(page.getByRole('heading', { name: 'Passed' })).toBeVisible()
-  await expect(page.getByRole('main')).toContainText('10 of 10 right')
+  await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
+  await expect(page.getByRole('main')).toContainText('10 of 10 right at the first try')
 
   await page.getByRole('link', { name: 'All topics' }).click()
   await page.goto('./#/?level=B2')
   await expect(page.getByRole('main').getByRole('link', { name: /Fixture greetings/ })).toContainText('Done')
 })
 
-test('a learner who recognises the phrases but cannot write them does not pass', async ({ page }) => {
+test('a learner who recognises the phrases but cannot write them meets every typed phrase again, until it is written right', async ({
+  page,
+}) => {
   await page.goto(`${PHRASES_PAGE}/test`)
 
-  // Every question that is answered by choosing is right; every typed answer is wrong.
-  await takeTest(page, (_place, question) => (isTyped(question) ? 'wrong' : 'right'), { node: PHRASES_NODE })
+  // Every question that is answered by choosing is right; every typed answer is wrong the first time.
+  const cameBack: string[] = []
+  const met = await takeTest(page, (_place, question) => (isTyped(question) ? 'wrong' : 'right'), {
+    node: PHRASES_NODE,
+    again: (question) => {
+      cameBack.push(question.id)
+      return 'right'
+    },
+  })
 
-  await expect(page.getByRole('heading', { name: 'Not passed yet' })).toBeVisible()
-  await expect(page.getByText('You need 9 of 10 right to pass.')).toBeVisible()
+  // Each typed phrase came back once, and no other question did.
+  const typed = met.filter(isTyped).map((question) => question.id)
+  expect(typed.length).toBeGreaterThanOrEqual(4)
+  expect([...cameBack].sort()).toEqual([...typed].sort())
+  await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
+  await expect(page.getByRole('main')).toContainText(`${10 - typed.length} of 10 right at the first try`)
+  await expect(page.getByRole('list', { name: 'Missed at the first try' }).getByRole('listitem')).toHaveCount(
+    typed.length,
+  )
 })
