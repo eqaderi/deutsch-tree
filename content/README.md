@@ -974,6 +974,30 @@ A published pool holds more questions than one round draws, so that a new
 round asks another set; a vocabulary node holds more words than its
 `attemptSize`, because its test asks about a word once.
 
+### Listening questions are made, not written
+
+A round also asks by ear, and nobody writes those questions. The pipeline
+makes them from what a published node already has, with the recordings it
+already has:
+
+- **Hear and choose the meaning**, from each example of a grammar node and
+  each example of a phrase: the learner hears the sentence and chooses its
+  translation among those of four examples of the node. An example gets a
+  question only when the node has three other examples whose translations
+  read differently from its own and from each other, in English and in
+  Persian (capitals and spaces aside). So a node needs at least four
+  examples with four different meanings to be asked by ear, and two examples
+  that translate alike are never offered together.
+- **Hear a word**, from each word of a vocabulary node: the learner hears
+  the word with its article and chooses its meaning, among the meanings its
+  written question offers.
+
+A round of a grammar or phrases node adds two heard sentences to its draw; a
+round of a vocabulary node asks three of its words by ear. They are in no
+pool: the blind review does not cover them, and changing an example needs no
+new review. Nothing is to be done for them in a node file. To give a node
+more listening questions, give it more examples.
+
 ## A published exam-part node
 
 Every exam-part page, whatever its module, begins with three panels in this

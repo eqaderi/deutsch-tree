@@ -44,7 +44,7 @@ ending, because the pipeline runs directly in Node.
 | `src/content-pipeline/` | Node files in, compiled bundle and report out. `cli.ts` is the command; `vite-plugin.ts` runs it inside the build and the dev server. `checks/` holds one file per rule that the schema cannot state; `persian-texts.ts` lists the Persian texts of a node and holds every Persian rule for one text (`persianProblem`). |
 | `src/search/` | Search as pure functions: the node summaries and the search data of one language in, the nodes found for a query out. It decides how typed text meets content (umlauts, capitals, Persian letter forms). No interface, no loading. |
 | `src/vocabulary-scope/` | Which words are in scope: the extracted word lists in, the scope list in `content/vocabulary/` out. `SCOPE_RULE` is the one setting that decides it. `approval.ts` writes the lists of the vocabulary approval document. |
-| `src/learning-engine/` | The rules of learning as pure functions: draw a round, check each answer, bring a missed question back, save what a round missed and say which misses are still weak points, put the words of a done vocabulary node into review and draw a session of what is due, score a practice task, apply a result to progress, name the milestones reached. No interface, no storage, no clock; randomness and the day are passed in. |
+| `src/learning-engine/` | The rules of learning as pure functions: draw a round, check each answer, bring a missed question back, make the listening questions of a node and say when they are asked, save what a round missed and say which misses are still weak points, put the words of a done vocabulary node into review and draw a session of what is due, score a practice task, apply a result to progress, name the milestones reached. No interface, no storage, no clock; randomness and the day are passed in. |
 | `src/assistant-grading/` | Writing and speaking, which the app cannot score: the official marking criteria (`criteria.ts`), the task as the learner reads it, the prompt to paste into an AI assistant, and the rule for the score out of 100. Pure functions on a task; the app calls no AI service. |
 | `src/audio/` | German in the compiled content to the audio files that say it: `speakable` writes numbers as words and respells what the voice misreads (`pronunciations.ts`), `spoken` gives a piece of German one person says its key in each voice a learner may choose and `spokenBy` a dialogue line its key in its speaker's voice, `spokenItems` finds everything a page can play, `generateAudio` makes the missing files with a voice engine passed in (`piper.ts`), and `cli.ts` is the command. The voices are in `src/content-model/audio.ts`. |
 | `src/anki-export/` | Vocabulary words in, the text of a file that Anki imports out. Pure functions; the app saves the file in the browser. |
@@ -80,6 +80,7 @@ build time, each only on the page that shows it:
 |---|---|---|
 | `content/index.json` | The chapters and every node's summary, both in curriculum order. | Every page. |
 | `content/nodes/<id>.json` | One node's page. | That node's page and its test; the weak-points page and a session of today's practice, for the topics they ask about. |
+| `content/practice/<id>.json` | One node's made questions: its listening questions (`practice-data.ts`). Every published node with a pool has one; a node that is coming soon and an exam part have none. | That node's test, and a session of today's practice that asks about the node. Never its page. |
 | `content/checkpoints/<level>.json` | The pool of every published topic of the level that has one (`checkpoint-data.ts`). | That level's checkpoint (`#/checkpoint/<level>`). |
 | `content/official-mock-exams.json` | The exams the readiness view links to. | The readiness view (`#/readiness`) and the exam stop that ends the tree's last level. |
 | `content/mock-exams.json` | The original mock exams: title, status and modules of each. | The list of mock exams (`#/mock-exams`) and a module's page. |
@@ -145,6 +146,48 @@ GitHub Pages and from a local folder.
   `correct` as a miss. A checkpoint gives the second try too, and its score
   counts the answer that decided (`countedAnswers`). The slips accepted with
   a note (umlaut substitutes, capitals) are right as before.
+- **Listening questions are made questions.** A round also asks by ear,
+  with questions that nobody writes: the content pipeline makes them from
+  what a node already has, into `content/practice/<id>.json`
+  (`src/content-pipeline/practice-data.ts`, `NodePractice`). The two kinds
+  are question types of their own (`MADE_QUESTION_TYPES`; `isMade(question)`
+  tells a made question from a written one): `hear-and-choose`, made by
+  `hearAndChooseQuestions(examples)` from each example of a grammar node and
+  of a phrase (the learner hears the sentence and chooses its translation
+  among those of four examples; two translations that read alike are never
+  offered together, by the rule of the vocabulary pool, and an example
+  without three such others gets no question), and `hear-a-word`, made by
+  `hearAWordQuestions(words)` from each word of a vocabulary node (the
+  `meaning-of-word` question of that word, heard and not read: the same
+  options, the same answer, the definitions in simple German). Each carries
+  the `audio` of its example or word, so nothing is recorded for it, and its
+  `prompt` is the German that is heard, which the page shows only in the
+  feedback. They are in no pool: the blind review of a node, the checkpoint,
+  the index, the node's page and search know nothing of them.
+- **When they are asked.** `askable(made, { listening, language })` is what
+  can be asked now: nothing that plays a recording while the learner has
+  switched listening off, and no sentence for its meaning in simple German,
+  which has no translation. `startRound(pool, size, random, made)` takes
+  those: it adds two heard sentences to the draw (`LISTENING_IN_A_ROUND`),
+  and in a vocabulary round it asks three of the round's words by ear in
+  place of the written question about their meaning, so the round keeps its
+  size and asks about a word once. A missed listening question comes back
+  like any miss. `roundAsking(round, pool, made, random)` brings a round
+  that goes on in line when the switch is used or the language changes: a
+  heard word still to be asked is asked in writing in its place, a heard
+  sentence still to be asked leaves the round, and what the round lacks is
+  given to it. The switch is `ListeningSwitch.tsx`, above a round or a
+  session that can ask by ear; it holds for that round or session and the
+  next ones of the visit, and a new visit asks by ear again.
+- **What an answer by ear does.** A heard word names its `word`, so a miss
+  by ear is a miss of the word, saved as a miss of a written question is. A
+  missed sentence comes back in its round and is not saved as a missed
+  question: it is in no pool to be asked from again. A sentence heard and
+  answered right at the first try is one of the sentences understood by ear:
+  `applyRound` adds its code (`HearAndChooseQuestion.sentence`, made from
+  the German, so the same sentence counts once wherever it stands) to
+  `progress.heard` through `understoodByEar`, and
+  `sentencesUnderstoodByEar(progress)` is the count. No page shows it yet.
 - **Saved misses and the weak points.** When a round ends, `applyRound`
   saves every question that was not right at the first try, also one right
   at the second try: a question of a grammar or phrases node by its id, a
@@ -181,12 +224,14 @@ GitHub Pages and from a local folder.
   things mixed. The page then loads the topics of those things and calls
   `startSession(things, sources, random)`, where a `SessionSource` is a
   topic's pool and whether it is recognise-only. A missed question is
-  asked as it was. A word is asked by its meaning (`meaning-of-word`) and
-  into German (`word-for-meaning`) in turn, and its step says whose turn it
-  is, so nothing more is saved for it: every right answer is one step and
-  one way on, and a word at the first step, where a miss puts it, is asked
-  into German, with its article. A recognise-only node is never asked into
-  German. The session's round is `of: 'practice'`, as practice of the weak
+  asked as it was. A word is asked by its meaning (`meaning-of-word`), by
+  ear (`hear-a-word`, from the made questions that the `SessionSource`
+  holds as `made`) and into German (`word-for-meaning`) in turn, and its
+  step says whose turn it is, so nothing more is saved for it: every right
+  answer is one step and one way on, and a word at the first step, where a
+  miss puts it, is asked into German, with its article. A recognise-only
+  node is never asked into German, and with listening switched off the two
+  written ways take turns. The session's round is `of: 'practice'`, as practice of the weak
   points: `RoundRun` checks each answer at once, a near miss gets its
   second try, and a miss is asked once more and no third time.
   `applySessionAnswer(progress, session, day)` saves each answer as it is
@@ -229,8 +274,10 @@ GitHub Pages and from a local folder.
   be a round that has not ended, and each of its questions must still be in
   the pool as the round asks it, so a round kept before the content changed
   is dropped. A kept round holds whole questions: a change to the shape of
-  a question or of a round raises `KEPT_VERSION` there. A checkpoint's round
-  is not kept.
+  a question or of a round raises `KEPT_VERSION` there (2 since the
+  listening questions; the pool it is held against is then the node's pool
+  with its made questions, and the state of the listening switch is kept
+  beside the round). A checkpoint's round is not kept.
 - **The page of a round.** `RoundRun` gets the round and asks for its next
   state through `onAnswer`; it keeps only the answer being given and whether
   the feedback to the last answer is still on screen. One main button: "Check"
@@ -395,7 +442,8 @@ GitHub Pages and from a local folder.
   of it]`, with 1 for right and 0 for a miss. The words of the done
   vocabulary nodes are saved in that form too, so version 5 holds them. The
   same top of the file says when an addition to `review` needs a new
-  version. A field
+  version. `heard`, the codes of the sentences understood by ear, joined
+  version 5 too, which had not reached learners. A field
   inside a node that may be absent (`scores`, the scores typed in for a
   writing or speaking node) is a line in `readNodes` and needs no new version.
 - An app never loads progress from a newer version than its own: an import is
@@ -723,13 +771,20 @@ questions before it is published (`pnpm review:pool`) is another thing.
   A new question type gets a case in `giveAnswer`, `expectAnswerGiven` and
   `rightAnswerText` there. A journey about one type of `grammar-001` calls
   `findQuestion`, which brings a question of that type on screen.
+  The helper knows the listening questions too, as the pipeline makes them
+  from the fixture content (`isHeard(question)`), so `takeTest` answers
+  them like any question: every round of the vocabulary fixture asks three
+  words by ear, and a round of `grammar-103` has twelve questions.
+  `tests/browser/listening-questions.spec.ts` holds the journeys about them.
 - The fixture content has three levels of grammar: A1 with two published
   topics (`grammar-001`, and `grammar-010` with typed questions, whose rule
   and mistake mark terms of the fixture glossary,
   `tests/fixtures/content/glossary.yaml`, and whose points mention two of
   them a second time) and one
   "coming soon", A2 with three published topics (`grammar-101` to
-  `grammar-103`; `grammar-101` has a diagram, `grammar-102` writes its rule
+  `grammar-103`; `grammar-103` has four examples, so it is the one fixture
+  topic with sentences to hear, while the others have two examples and the
+  phrases topic three, too few for a listening question; `grammar-101` has a diagram, `grammar-102` writes its rule
   as a main point plus points, four in English, three in Persian and none in
   simple German, the last of each with lines under it (two with a label, and
   one that marks the term `plural`), and one sentence pattern; `grammar-103` has two, which
@@ -841,6 +896,13 @@ questions before it is published (`pnpm review:pool`) is another thing.
   of the German; an example with its button and translation is
   `SpokenExample`. It loads the file only when pressed, and one piece plays
   at a time.
+- A listening question plays the recording of its example or word, in the
+  voice the learner chose: the made question carries the same `audio`. While
+  it is answered the German is not on the page, so its button says "Listen"
+  in words (`ListenButton`); the feedback shows the German beside a
+  `PlayButton`. No file is made for a listening question, and the practice
+  files are not looked through for audio: what they play is what the node's
+  page plays.
 - **A second voice: the lines of a conversation.** A text to hear in a
   listening part names its speakers, each with a voice (`voiceSchema` from
   `src/content-model/audio.ts`: `voice: kerstin`), and `compileTaskText`
