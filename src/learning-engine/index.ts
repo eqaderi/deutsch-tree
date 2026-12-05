@@ -883,10 +883,60 @@ export interface Progress {
    * not something the learner did.
    */
   olderNodes?: { day: Day; entered: number }
+  /**
+   * What the learner did on each of the last days (`DAYS_KEPT`), oldest
+   * first: the questions answered and the nodes made done. A day on which
+   * nothing was done has no entry. `lastDays` reads it for the progress
+   * page. It is a record of work, never a streak or a goal.
+   */
+  days: DayWork[]
 }
 
+/** What the learner did on one day. */
+export interface DayWork {
+  day: Day
+  /**
+   * The questions answered: those of every round that ended, every answer
+   * of a session of today's practice and of practice of the weak points,
+   * and the items of a practice task and of a Lesen or Hören module of a
+   * mock exam. A question that came back counts once.
+   */
+  questions: number
+  /** The nodes that became done on the day. */
+  nodes: number
+}
+
+/** For how many days the day counts are kept (spec #233). */
+export const DAYS_KEPT = 60
+
 export function emptyProgress(): Progress {
-  return { nodes: {}, officialExams: {}, mockExams: [], voice: STARTING_VOICE, review: {}, heard: [] }
+  return { nodes: {}, officialExams: {}, mockExams: [], voice: STARTING_VOICE, review: {}, heard: [], days: [] }
+}
+
+/**
+ * The progress with `work` added to what was done on `day`. Only the last
+ * `DAYS_KEPT` days are kept, counted back from the latest day there is: a
+ * day before them is dropped. Work of nothing changes nothing.
+ */
+function countedOn(progress: Progress, day: Day, work: Partial<Omit<DayWork, 'day'>>): Progress {
+  const { questions = 0, nodes = 0 } = work
+  if (questions === 0 && nodes === 0) return progress
+  const before = progress.days.find((entry) => entry.day === day) ?? { day, questions: 0, nodes: 0 }
+  const days = [
+    ...progress.days.filter((entry) => entry.day !== day),
+    { day, questions: before.questions + questions, nodes: before.nodes + nodes },
+  ].sort((one, other) => one.day - other.day)
+  const latest = days.at(-1)?.day ?? day
+  return { ...progress, days: days.filter((entry) => entry.day > latest - DAYS_KEPT) }
+}
+
+/**
+ * The last days on which the learner did something, the newest first, as
+ * the progress page lists them: of the `DAYS_KEPT` days up to `day`. A day
+ * without work is not there, so nothing reads as a day that was missed.
+ */
+export function lastDays(progress: Progress, day: Day): DayWork[] {
+  return progress.days.filter((entry) => entry.day <= day && entry.day > day - DAYS_KEPT).toReversed()
 }
 
 /** The progress with another voice for everything one person says. Nothing else changes. */
@@ -909,16 +959,27 @@ export function isDone(progress: Progress, nodeId: string): boolean {
  * progress and leaves the given one untouched. A round goes through
  * `applyRound`, which records its end as a pass here. (A checkpoint changes
  * no node.)
+ *
+ * `day` is the day of the test: its items (`result.total`, for a practice
+ * task) and the node, when this made it done, are counted for that day
+ * (`lastDays`). The app always passes it; without it nothing is counted.
  */
-export function applyAttempt(progress: Progress, nodeId: string, result: Pick<AttemptResult, 'passed'>): Progress {
+export function applyAttempt(
+  progress: Progress,
+  nodeId: string,
+  result: Pick<AttemptResult, 'passed'> & Partial<Pick<AttemptResult, 'total'>>,
+  day?: Day,
+): Progress {
   const before = nodeProgress(progress, nodeId)
-  return {
+  const after = {
     ...progress,
     nodes: {
       ...progress.nodes,
       [nodeId]: { ...before, done: before.done || result.passed, attempts: before.attempts + 1 },
     },
   }
+  if (day === undefined) return after
+  return countedOn(after, day, { questions: result.total ?? 0, nodes: !before.done && result.passed ? 1 : 0 })
 }
 
 /**
@@ -1168,9 +1229,18 @@ export function scoreStanding(score: number): 'not-passed' | 'passed' | 'at-targ
   return score >= PASS_SCORE ? 'passed' : 'not-passed'
 }
 
-/** The progress with one more finished module in the history. Returns new progress. */
-export function recordMockExamResult(progress: Progress, result: MockModuleResult): Progress {
-  return { ...progress, mockExams: [...progress.mockExams, result] }
+/** The modules of the exam whose parts are items, each answered right or wrong; the others are graded in points. */
+const MODULES_OF_ITEMS: readonly ExamModule[] = ['reading', 'listening']
+
+/**
+ * The progress with one more finished module in the history. Returns new
+ * progress. The items of a Lesen or Hören module are questions answered on
+ * `day`, the day it was finished (`lastDays`); the app always passes it.
+ */
+export function recordMockExamResult(progress: Progress, result: MockModuleResult, day?: Day): Progress {
+  const recorded = { ...progress, mockExams: [...progress.mockExams, result] }
+  if (day === undefined || !MODULES_OF_ITEMS.includes(result.module)) return recorded
+  return countedOn(recorded, day, { questions: result.parts.reduce((sum, part) => sum + part.total, 0) })
 }
 
 /** The finished modules of mock exams, the latest first; of one exam only when `examId` is given. */
@@ -1720,7 +1790,8 @@ export function applyRound(
         item.correct ? 'right' : 'miss',
         day,
       ),
-    applyAttempt(progress, nodeId, { passed: true }),
+    // The round's questions count for the day, each once, however often it came back, and the node when this made it done.
+    applyAttempt(progress, nodeId, { passed: true, total: round.questions.length }, day),
   )
   return afterRound(pool ? enterReview(saved, nodeId, pool, day) : saved, nodeId, round, day, pool)
 }
@@ -2194,7 +2265,11 @@ export function applyPracticeAnswer(progress: Progress, practice: WeakPointsPrac
   const point = given && practice.asked[given.place]
   const question = given && practice.round.questions[given.place]
   if (!given || !point || !question) return progress
-  return applyAnswer(progress, point.nodeId, question, given.result, day)
+  // The first answer to a question is a question answered on that day; a miss that is asked once more is the same one.
+  const first =
+    practice.round.answered.filter((answer) => answer.place === given.place && !answer.nearMiss).length === 1
+  const counted = first ? countedOn(progress, day, { questions: 1 }) : progress
+  return applyAnswer(counted, point.nodeId, question, given.result, day)
 }
 
 // ---------------------------------------------------------------------------
@@ -2385,19 +2460,15 @@ export function applySessionAnswer(progress: Progress, session: Session, day: Da
   if (!given || !thing) return progress
   const askings = session.round.answered.filter((answer) => answer.place === given.place && !answer.nearMiss)
   if (askings.length > 1) return progress
+  // It is one question answered on that day, whatever it does to review.
+  const counted = countedOn(progress, day, { questions: 1 })
   const slot = slotOf(thing)
-  if (!slot) return afterCheckAnswer(progress, session, thing, given, day)
-  const now = progress.review[thing.nodeId]?.[slot]?.[thing.key]
+  if (!slot) return afterCheckAnswer(counted, session, thing, given, day)
+  const now = counted.review[thing.nodeId]?.[slot]?.[thing.key]
   // It left review since the session began (its node was un-marked): there is nothing to count the answer for.
-  if (!now) return progress
+  if (!now) return counted
   const after = reviewed(now, given.result, day)
-  return putInReview(
-    progress,
-    thing.nodeId,
-    slot,
-    thing.key,
-    slot === 'words' || isWeakPoint(after) ? after : undefined,
-  )
+  return putInReview(counted, thing.nodeId, slot, thing.key, slot === 'words' || isWeakPoint(after) ? after : undefined)
 }
 
 /**
@@ -2678,10 +2749,11 @@ export function enteredScores(progress: Progress, nodeId: string): number[] {
 /**
  * The progress after the learner entered a score out of 100 for a node. The
  * score is kept; 90 or more marks the node done; a lower score never changes
- * a done node. Returns new progress and leaves the given one untouched.
+ * a done node. Returns new progress and leaves the given one untouched. The
+ * node counts for `day` when this made it done (`applyAttempt`).
  */
-export function applyEnteredScore(progress: Progress, nodeId: string, score: number): Progress {
-  const after = applyAttempt(progress, nodeId, { passed: scorePasses(score) })
+export function applyEnteredScore(progress: Progress, nodeId: string, score: number, day?: Day): Progress {
+  const after = applyAttempt(progress, nodeId, { passed: scorePasses(score) }, day)
   const node = nodeProgress(after, nodeId)
   return { ...after, nodes: { ...after.nodes, [nodeId]: { ...node, scores: [...(node.scores ?? []), score] } } }
 }

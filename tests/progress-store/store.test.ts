@@ -98,7 +98,7 @@ test('what is in review is saved compactly: a few numbers for each thing', () =>
   createProgressStore(storage).update((progress) => applyAnswer(progress, 'grammar-001', q1, 'miss', 20792))
 
   expect(storage.saved['deutsch-tree:progress']).toBe(
-    '{"version":5,"nodes":{},"officialExams":{},"mockExams":[],"voice":"kerstin","review":{"grammar-001":{"questions":{"q1":[0,20793,0,20792]}}},"heard":[]}',
+    '{"version":5,"nodes":{},"officialExams":{},"mockExams":[],"voice":"kerstin","review":{"grammar-001":{"questions":{"q1":[0,20793,0,20792]}}},"heard":[],"days":[]}',
   )
 })
 

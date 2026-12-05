@@ -11,6 +11,7 @@ import {
 } from '../learning-engine/index.ts'
 import { GradingSteps, ScoreEntry, TaskSheetView } from './AssistantGrading.tsx'
 import { updateProgress, useProgress } from './progress.ts'
+import { today } from './today.ts'
 
 /**
  * The sections of a writing or speaking node, in this fixed order: the task,
@@ -52,7 +53,7 @@ function NodeScore({ nodeId }: { nodeId: string }) {
 
   const enter = (score: number) => {
     setEntered({ wasDone: isDone(progress, nodeId) })
-    updateProgress((before) => applyEnteredScore(before, nodeId, score))
+    updateProgress((before) => applyEnteredScore(before, nodeId, score, today()))
   }
 
   const needed = strings.scoreNeeded(passMark(MAXIMUM_SCORE), MAXIMUM_SCORE)

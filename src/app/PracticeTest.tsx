@@ -17,6 +17,7 @@ import { ItemResults, TaskItems, TaskTexts } from './ItemTaskView.tsx'
 import { NotFound } from './NotFound.tsx'
 import { BackLink, PageTitle } from './PageTitle.tsx'
 import { updateProgress, useProgress } from './progress.ts'
+import { today } from './today.ts'
 
 interface PracticeTestProps {
   node: CompiledNode
@@ -79,7 +80,7 @@ export function PracticeTest({ node, tasks }: PracticeTestProps) {
           onFinish={(answers) => {
             const result = scoreAttempt(attempt.task.items, answers)
             setAttempt({ ...attempt, finished: { result, wasDone: isDone(progress, node.id) } })
-            updateProgress((before) => applyAttempt(before, node.id, result))
+            updateProgress((before) => applyAttempt(before, node.id, result, today()))
           }}
         />
       )}
