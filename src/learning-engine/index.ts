@@ -13,6 +13,8 @@ import {
   type Question,
   type RichText,
   type VocabularyWord,
+  type WordClass,
+  type WordForMeaningQuestion,
 } from '../content-model/index.ts'
 
 /** A source of randomness with the contract of Math.random: a number from 0 up to, not including, 1. */
@@ -155,6 +157,12 @@ export interface AnswerCheck {
   notes: AnswerNote[]
   /** For a typed answer that is right: the accepted answer it stands for, written exactly. */
   accepted?: string
+  /**
+   * For a wrong answer to a vocabulary question that asks for the word: how
+   * it is nearly the word. A round gives a second try for it. Absent for a
+   * right answer, for a plain miss and for every other question.
+   */
+  nearMiss?: NearMiss
 }
 
 const wrong = (): AnswerCheck => ({ correct: false, notes: [] })
@@ -174,8 +182,9 @@ export function checkAnswer(question: Question, answer: Answer | undefined): Ans
       return { correct: answer === question.answer, notes: [] }
     case 'typed-answer':
     case 'typed-gap-fill':
-    case 'word-for-meaning':
       return typeof answer === 'string' ? checkTyped(answer, question.answers) : wrong()
+    case 'word-for-meaning':
+      return typeof answer === 'string' ? checkWord(question, answer) : wrong()
     case 'word-order':
       return { correct: question.answers.some((order) => sameList(order, answer)), notes: [] }
     case 'matching':
@@ -230,6 +239,10 @@ const MEANINGS_OFFERED = 4
  * lists under `alsoAccepted`, so a noun without its article, with another
  * one, or with one it does not take, is a wrong answer.
  *
+ * A question into German also says what a near miss of its word is
+ * (`NearMiss`): it holds the word's class, its sibling words and the other
+ * words of the node that one letter turns it into.
+ *
  * The reason of both questions is the word with its meaning and its example
  * sentence.
  *
@@ -267,19 +280,35 @@ export function vocabularyPool(words: readonly VocabularyWord[]): Question[] {
         type: 'word-for-meaning',
         word: word.word,
         prompt: meaning,
-        answers: [learned, ...word.alsoAccepted],
+        answers: answersTo(word),
         explanation,
+        class: word.class,
+        siblings: words
+          .filter((other) => other.word !== word.word && tooClose(word, other))
+          .map((sibling) => ({ class: sibling.class, answers: answersTo(sibling) })),
+        lookalikes: words
+          .filter((other) => other.word !== word.word)
+          .flatMap(answersTo)
+          .filter((other) => answersTo(word).some((answer) => looksLike(other, answer))),
       },
     ]
   })
 }
 
+/** What is right when a word is asked for: the word as it is learned, then what it also accepts. */
+function answersTo(word: VocabularyWord): string[] {
+  return [asLearned(word), ...word.alsoAccepted]
+}
+
+/** Whether two words of a node are too close, whichever of the two says so: they are sibling words. */
+function tooClose(word: VocabularyWord, other: VocabularyWord): boolean {
+  return word.tooCloseTo.includes(other.word) || other.tooCloseTo.includes(word.word)
+}
+
 /** The words whose meanings are offered beside the meaning of `word`: the same every time. */
 function wrongOptions(word: VocabularyWord, words: readonly VocabularyWord[]): VocabularyWord[] {
-  const tooClose = (other: VocabularyWord) =>
-    word.tooCloseTo.includes(other.word) || other.tooCloseTo.includes(word.word)
   const others = mixed(
-    words.filter((other) => other.word !== word.word && !tooClose(other)),
+    words.filter((other) => other.word !== word.word && !tooClose(word, other)),
     word.word,
   )
   const sameClass = others.filter((other) => other.class === word.class)
@@ -462,6 +491,112 @@ function spaced(text: string): string {
     .replace(/[\s.!?]+$/, '')
     .replace(/\s+/g, ' ')
     .trim()
+}
+
+// ---------------------------------------------------------------------------
+// Near misses: a typed word that is the right word with a small fault
+// ---------------------------------------------------------------------------
+
+/**
+ * How a wrong answer to a vocabulary question that asks for the word is
+ * nearly that word. Each kind has its hint:
+ *   - "article": the word, with another article or with none ("check the article");
+ *   - "letter": one letter added, missing or changed, or two neighbouring letters swapped;
+ *   - "sibling": a sibling word was typed. `word` is that sibling, written
+ *     exactly as it is accepted, and `class` its kind, so that the hint can
+ *     name what was typed and what is asked.
+ * Only such a question has near misses: in a grammar or phrases question one
+ * letter is often the whole point (*den* or *dem*).
+ */
+export type NearMiss = { kind: 'article' } | { kind: 'letter' } | { kind: 'sibling'; word: string; class: WordClass }
+
+/** One wrong letter is a typing slip only in a word of this many letters or more. */
+const LETTERS_FOR_A_SLIP = 5
+
+/**
+ * Checks what was typed for a word that a vocabulary question asks for. It
+ * is right as any typed answer is (`checkTyped`, with its notes). When it is
+ * wrong, the check says whether it is a near miss, and of which kind.
+ */
+function checkWord(question: WordForMeaningQuestion, typed: string): AnswerCheck {
+  const check = checkTyped(typed, question.answers)
+  const nearMiss = check.correct ? undefined : nearMissOf(question, spaced(typed))
+  return nearMiss ? { ...check, nearMiss } : check
+}
+
+/**
+ * The near miss that `given` is of the word asked for, if it is one. The
+ * word itself with a wrong article comes first (*die See* typed for *der
+ * See* is the article, also where the two are siblings), then a sibling
+ * word, then a slip of one letter.
+ */
+function nearMissOf(question: WordForMeaningQuestion, given: string): NearMiss | undefined {
+  if (given === '') return undefined
+  if (question.class === 'noun' && question.answers.some((answer) => sameWord(given, answer))) {
+    return { kind: 'article' }
+  }
+  for (const sibling of question.siblings) {
+    const typed = sibling.answers.find((answer) => sameWord(given, answer))
+    if (typed !== undefined) return { kind: 'sibling', word: typed, class: sibling.class }
+  }
+  const typed = folded(given)
+  const isAnotherWord = question.lookalikes.some((other) => bare(folded(other)) === bare(typed))
+  const isSlip = question.answers.some(
+    (answer) => lettersIn(bare(answer)) >= LETTERS_FOR_A_SLIP && withinOneLetter(typed, folded(answer)),
+  )
+  return isSlip && !isAnotherWord ? { kind: 'letter' } : undefined
+}
+
+/**
+ * Whether `typed` is the word of `answer`, whatever stands before each of
+ * them: another article, or none. The slips of any typed answer are set
+ * aside as `checkTyped` sets them aside.
+ */
+function sameWord(typed: string, answer: string): boolean {
+  return checkTyped(bare(typed), [bare(answer)]).correct
+}
+
+/** What may stand before a word and is not the word: an article in any of its forms, or what a reflexive verb is learned with. */
+const BEFORE_THE_WORD = /^(?:der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|sich etwas|sich) /i
+
+/** A word as it is learned without what stands before it: "Tisch" for "der Tisch", "freuen" for "sich freuen". */
+function bare(learned: string): string {
+  return learned.replace(BEFORE_THE_WORD, '')
+}
+
+/** Text with the slips of a typed answer taken out of it: in small letters, with ae, oe, ue and ss for ä, ö, ü and ß. */
+function folded(text: string): string {
+  return small(spaced(text)).replace(/[äöüß]/g, (letter) => SUBSTITUTES[letter]?.[0] ?? letter)
+}
+
+function lettersIn(text: string): number {
+  return text.match(/\p{L}/gu)?.length ?? 0
+}
+
+/**
+ * Whether one of two words of a node could be typed for the other by a slip
+ * of one letter, with or without what stands before each.
+ */
+function looksLike(other: string, answer: string): boolean {
+  const forms = (text: string) => [folded(text), bare(folded(text))]
+  return forms(other).some((one) => forms(answer).some((two) => withinOneLetter(one, two)))
+}
+
+/**
+ * Whether `typed` is `exact` with at most one letter added, missing or
+ * changed, or with two neighbouring letters swapped.
+ */
+function withinOneLetter(typed: string, exact: string): boolean {
+  let same = 0
+  while (same < typed.length && same < exact.length && typed[same] === exact[same]) same += 1
+  const swapped = typed[same] === exact[same + 1] && typed[same + 1] === exact[same]
+  return (
+    typed.slice(same) === exact.slice(same) ||
+    typed.slice(same + 1) === exact.slice(same + 1) ||
+    typed.slice(same + 1) === exact.slice(same) ||
+    typed.slice(same) === exact.slice(same + 1) ||
+    (swapped && typed.slice(same + 2) === exact.slice(same + 2))
+  )
 }
 
 export interface AttemptResult {
