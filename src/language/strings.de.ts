@@ -57,6 +57,7 @@ export const de: Strings = {
   recogniseOnlyNote: 'Das musst du nur verstehen, wenn du es liest oder hörst. Du musst es nicht selbst benutzen.',
   recogniseOnlyTest: 'Dieser Test fragt nur, ob du die Form verstehst. Du musst sie nie selbst schreiben.',
   done: 'Fertig',
+  needsAnotherLook: 'Noch einmal ansehen',
   continueTopic: 'Weiter',
 
   howItWorks: 'So geht es',
@@ -243,7 +244,7 @@ export const de: Strings = {
   questionsDue: (count) => (count === 1 ? '1 Frage zum Wiederholen' : `${count} Fragen zum Wiederholen`),
   startTodaysPractice: 'Übung für heute starten',
   todaysPracticeIntro:
-    'Was du gelernt hast, kommt nach einigen Tagen hier wieder: die Wörter aus fertigen Themen und die Fragen, die falsch waren.',
+    'Was du gelernt hast, kommt nach einigen Tagen hier wieder: die Wörter und einige Fragen aus fertigen Themen und die Fragen, die falsch waren.',
   nothingDue: 'Heute gibt es nichts zu wiederholen.',
   sessionFinished: 'Diese Übung ist fertig',
   sessionCounts:
