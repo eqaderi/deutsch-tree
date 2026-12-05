@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import { REVIEW_SETTINGS } from '../../src/learning-engine/index.ts'
-import { savedBeforeReview, startWithSaved } from './saved-progress.ts'
+import { progressWithMisses, savedBeforeReview, startWithProgress, startWithSaved } from './saved-progress.ts'
 import { ENGLISH, type FixtureQuestion, takeTest } from './taking-a-test.ts'
 import { expect, test } from './test.ts'
 
@@ -70,15 +70,21 @@ async function finishTheTopic(page: Page): Promise<FixtureQuestion[]> {
 
 /**
  * Starts today's practice from the tree, which says that `due` questions
- * are there, and takes the session to its result, every question answered
- * `how` the first time it is asked. Returns the questions of the session.
+ * are there, and takes the session to its result. `how` says how each
+ * question is answered the first time it is asked; every one right, unless
+ * a journey says otherwise. Returns the questions of the session.
  */
-async function takeSession(page: Page, due: number, how: 'right' | 'wrong'): Promise<FixtureQuestion[]> {
+async function takeSession(
+  page: Page,
+  due: number,
+  how: (question: FixtureQuestion) => 'right' | 'wrong' = () => 'right',
+): Promise<FixtureQuestion[]> {
   await expect(nextTopic(page)).toContainText(WORDS.due(due))
   await startPractice(page).click()
   await expect(page.getByText(ENGLISH.questionOf(1, due))).toBeVisible()
-  const asked = await takeTest(page, () => how, { node: null })
-  await expect(sessionResult(page)).toContainText(WORDS.rightAtFirstTry(how === 'right' ? due : 0, due))
+  const asked = await takeTest(page, (_place, question) => how(question), { node: null })
+  const right = asked.filter((question) => how(question) === 'right').length
+  await expect(sessionResult(page)).toContainText(WORDS.rightAtFirstTry(right, due))
   return asked
 }
 
@@ -98,7 +104,7 @@ test('a learner finishes a grammar topic; some days later today’s practice ask
   // On its day the check is three questions of the topic. It takes the ones the round did not ask.
   await openTreeOn(page, FIRST_CHECK)
   await expect(nextTopic(page).getByRole('heading', { name: WORDS.title })).toBeVisible()
-  const asked = await takeSession(page, questionsPerCheck, 'right')
+  const asked = await takeSession(page, questionsPerCheck)
   expect(asked.map((question) => question.node)).toEqual(Array.from({ length: questionsPerCheck }, () => NODE))
   expect(new Set(ids(asked)).size).toBe(questionsPerCheck)
   expect(ids(asked).filter((id) => ids(inRound).includes(id))).toEqual([])
@@ -115,19 +121,23 @@ test('a learner finishes a grammar topic; some days later today’s practice ask
 test('a topic whose check is missed twice in a row needs another look on the tree, with a link to its page; it is still done, and loses the mark after a passed check', async ({
   page,
 }) => {
-  await page.clock.setFixedTime(morningOf(0))
-  await finishTheTopic(page)
+  // The learner finished the topic some days ago with every answer right. Today its check is due.
+  await page.clock.setFixedTime(morningOf(FIRST_CHECK))
+  await startWithProgress(page, await progressWithMisses(morningOf(0), { [NODE]: 0 }))
 
   // The first check: every question is missed. One missed check is no mark yet.
-  await openTreeOn(page, FIRST_CHECK)
-  await takeSession(page, questionsPerCheck, 'wrong')
+  const firstCheck = await takeSession(page, questionsPerCheck, () => 'wrong')
   await backToTree(page)
   await expect(topicLink(page, TITLE)).toContainText('Done')
   await expect(page.getByRole('main')).not.toContainText(WORDS.look)
 
-  // The next day the check is due again, with the three missed questions. It is missed again.
+  // The next day the check is due again, with the three missed questions. Those are answered right
+  // now; the questions of the check, which are other ones, are missed again.
   await openTreeOn(page, FIRST_CHECK + SOON)
-  await takeSession(page, 2 * questionsPerCheck, 'wrong')
+  const secondDay = await takeSession(page, 2 * questionsPerCheck, (question) =>
+    ids(firstCheck).includes(question.id) ? 'right' : 'wrong',
+  )
+  expect(new Set(ids(secondDay)).size).toBe(2 * questionsPerCheck)
   await backToTree(page)
 
   // The topic is marked, in the link to its page, and it is still done. A reload changes nothing.
@@ -142,9 +152,9 @@ test('a topic whose check is missed twice in a row needs another look on the tre
   await topicLink(page, TITLE).click()
   await expect(page.getByRole('heading', { level: 1, name: TITLE })).toBeVisible()
 
-  // The day after, the check and the six missed questions are due. All are answered right: the mark goes.
+  // The day after, the check and the three questions it missed are due. All are answered right: the mark goes.
   await openTreeOn(page, FIRST_CHECK + 2 * SOON)
-  await takeSession(page, 3 * questionsPerCheck, 'right')
+  await takeSession(page, 2 * questionsPerCheck)
   await backToTree(page)
   await expect(topicLink(page, TITLE)).toContainText('Done')
   await expect(page.getByRole('main')).not.toContainText(WORDS.look)
@@ -186,7 +196,7 @@ test('progress saved before review existed keeps its done topics, and only some 
   await expect(nextTopic(page)).toContainText(WORDS.due(questionsOf(firstDay)))
   await page.reload()
   await expect(nextTopic(page)).toContainText(WORDS.due(questionsOf(firstDay)))
-  const today = await takeSession(page, questionsOf(firstDay), 'right')
+  const today = await takeSession(page, questionsOf(firstDay))
   expect(topicsOf(today)).toEqual(firstDay.map(([id]) => id).sort())
   await backToTree(page)
   await expect(startPractice(page)).toHaveCount(0)
