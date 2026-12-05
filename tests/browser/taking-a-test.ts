@@ -8,13 +8,17 @@
  * The answer key comes from the fixture node files, read here on their own;
  * the app only ever gets the compiled bundle. Which question is on screen is
  * told by its "report a problem" link, which names the node and the question.
+ * The listening questions are made by the content pipeline, so their key is
+ * what the pipeline makes of the fixture content.
  */
 import { readdir, readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import type { Locator, Page } from '@playwright/test'
 import { parse } from 'yaml'
-import { type Language, nodeFileSchema, type RichText } from '../../src/content-model/index.ts'
+import type { Spoken } from '../../src/content-model/audio.ts'
+import { type Language, type MadeQuestion, nodeFileSchema, type RichText } from '../../src/content-model/index.ts'
 import { matchPart } from '../../src/content-model/rich-text.ts'
+import { compileContent } from '../../src/content-pipeline/index.ts'
 import { vocabularyQuestions } from '../../src/content-pipeline/vocabulary.ts'
 import { expect } from './test.ts'
 
@@ -45,7 +49,34 @@ export type FixtureQuestion = FixtureQuestionBase &
         answer: string
       }
     | { type: 'word-for-meaning'; word: string; prompt: Record<Language, string>; answers: string[] }
+    // Listening, made by the pipeline: a word of a vocabulary node is heard, and its meaning chosen.
+    | {
+        type: 'hear-a-word'
+        word: string
+        /** The word as it is said. It is not on the page until the answer is checked. */
+        prompt: string
+        audio: Spoken
+        options: Array<{ word: string; meaning: Record<Language, string> }>
+        answer: string
+      }
+    // Listening, made by the pipeline: an example is heard, and its meaning chosen among those of four examples.
+    | {
+        type: 'hear-and-choose'
+        /** The German sentence. It is not on the page until the answer is checked. */
+        prompt: string
+        audio: Spoken
+        options: Array<{ de: string; en: string; fa: string }>
+        /** The German of the right option. */
+        answer: string
+      }
   )
+
+/** A listening question: the learner hears its German and does not read it. */
+export type HeardFixtureQuestion = FixtureQuestionOf<'hear-a-word' | 'hear-and-choose'>
+
+export function isHeard(question: FixtureQuestion): question is HeardFixtureQuestion {
+  return question.type === 'hear-a-word' || question.type === 'hear-and-choose'
+}
 
 export type FixtureQuestionOf<Type extends FixtureQuestion['type']> = Extract<FixtureQuestion, { type: Type }>
 
@@ -156,7 +187,26 @@ export async function fixtureQuestions(): Promise<Map<string, FixtureQuestion>> 
       questions.set(`${node.id}/${question.id}`, { ...question, explanation, node: node.id })
     }
   }
+  for (const { node, question } of await madeQuestions()) {
+    const explanation = {
+      en: plain(question.explanation.en),
+      fa: plain(question.explanation.fa),
+      de: plain(question.explanation.de),
+    }
+    questions.set(`${node}/${question.id}`, { ...question, explanation, node })
+  }
   return questions
+}
+
+let made: Promise<Array<{ node: string; question: MadeQuestion }>> | undefined
+
+/** The listening questions of the fixture nodes, as the content pipeline makes them. Compiled once. */
+function madeQuestions(): Promise<Array<{ node: string; question: MadeQuestion }>> {
+  made ??= compileContent(fileURLToPath(new URL('../fixtures/content', import.meta.url))).then(({ bundle }) => {
+    if (!bundle) throw new Error('the fixture content does not compile')
+    return bundle.practice.flatMap(({ node, questions }) => questions.map((question) => ({ node, question })))
+  })
+  return made
 }
 
 /** Rich text as a fixture file writes it: German in asterisks, and a term in a term mark. */
@@ -212,6 +262,8 @@ export function germanShown(question: FixtureQuestion): string[] {
   if (question.type === 'matching') return question.answer.map(([item]) => item)
   // Into German, the learner reads a meaning: the German is what they type.
   if (question.type === 'word-for-meaning') return []
+  // A listening question plays its German and does not show it.
+  if (isHeard(question)) return []
   return [question.prompt]
 }
 
@@ -228,10 +280,18 @@ export function choice(page: Page, question: FixtureQuestion, how: 'right' | 'wr
     case 'multiple-choice':
     case 'gap-fill':
       return radio(how === 'right' ? question.answer : otherThan(question.answer, question.options))
-    case 'meaning-of-word': {
+    case 'meaning-of-word':
+    case 'hear-a-word': {
       // Each option is the meaning of a word, in the language of the page.
       const meaning = (word: string) => question.options.find((option) => option.word === word)?.meaning[words.language]
       const others = question.options.map((option) => option.word)
+      return radio(meaning(how === 'right' ? question.answer : otherThan(question.answer, others)) ?? '')
+    }
+    case 'hear-and-choose': {
+      // Each option is the meaning of an example. Simple German has none, and is not asked this question.
+      const language = words.language === 'de' ? 'en' : words.language
+      const meaning = (de: string) => question.options.find((option) => option.de === de)?.[language]
+      const others = question.options.map((option) => option.de)
       return radio(meaning(how === 'right' ? question.answer : otherThan(question.answer, others)) ?? '')
     }
     case 'find-error':
@@ -375,7 +435,14 @@ export function rightAnswerText(question: FixtureQuestion, words = ENGLISH): str
       // The first accepted answer is the one a result shows.
       return String(question.answers[0])
     case 'meaning-of-word':
+    case 'hear-a-word':
       return question.options.find((option) => option.word === question.answer)?.meaning[words.language] ?? ''
+    case 'hear-and-choose':
+      return (
+        question.options.find((option) => option.de === question.answer)?.[
+          words.language === 'de' ? 'en' : words.language
+        ] ?? ''
+      )
     case 'word-order':
       return sentenceOf(orderGiven(question, 'right'), question.end)
     case 'matching':

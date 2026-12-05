@@ -10,6 +10,8 @@
  * progress, `VoiceSwitch.tsx`); a line of a conversation in its speaker's.
  * `PlayRecording` plays the lines of a heard text one after the other, each
  * in its speaker's voice, as the recording of a listening task.
+ * `ListenButton` is the play button of a listening question, where the
+ * German is heard and not shown: a button with the word on it.
  */
 import { useEffect, useRef, useState } from 'react'
 import { audioFile, keyFor, type Spoken } from '../content-model/audio.ts'
@@ -98,6 +100,27 @@ export function PlayButton({ audio }: { audio: Spoken }) {
         onClick={isPlaying ? stop : () => play([audio])}
       >
         <PlayIcon playing={isPlaying} />
+      </button>
+      {state === 'failed' && <PlayFailed />}
+    </>
+  )
+}
+
+/**
+ * The button of a listening question: it plays the sentence or the word the
+ * question is about, in the voice the learner chose, as often as they like.
+ * The German is not on the page, so the button says in words what it does.
+ */
+export function ListenButton({ audio }: { audio: Spoken }) {
+  const { strings } = useLanguage()
+  const { state, play, stop } = useSound()
+
+  const isPlaying = state === 'playing'
+  return (
+    <>
+      <button type="button" className="btn btn-recording" onClick={isPlaying ? stop : () => play([audio])}>
+        <PlayIcon playing={isPlaying} />
+        {isPlaying ? strings.stopListening : strings.listen}
       </button>
       {state === 'failed' && <PlayFailed />}
     </>

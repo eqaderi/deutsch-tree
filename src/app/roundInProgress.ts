@@ -11,12 +11,22 @@
  * What is kept holds the questions as they were asked. A change to the shape
  * of a question or of a round that old kept rounds do not have needs a new
  * `KEPT_VERSION`: a round kept under another version is dropped, never read.
+ * Version 2 came with the listening questions (ticket #241): a round may hold
+ * made questions, and whether the learner switched listening off for the
+ * round is kept beside it.
  */
 import type { Question } from '../content-model/index.ts'
 import { keptRound, type Round } from '../learning-engine/index.ts'
 
 const STORAGE_KEY = 'deutsch-tree.round-in-progress'
-const KEPT_VERSION = 1
+const KEPT_VERSION = 2
+
+/** A round that was kept, as it goes on. */
+export interface RoundInProgress {
+  round: Round
+  /** Whether the listening questions were switched on for this round when it was kept. */
+  listening: boolean
+}
 
 /** What the storage holds, if it is a record at all. */
 function read(): Record<string, unknown> | undefined {
@@ -30,19 +40,22 @@ function read(): Record<string, unknown> | undefined {
 }
 
 /**
- * The round of this node that was kept, if it can go on with the node's pool
- * as it is now. Undefined when none was kept, when the kept round is of
- * another node, and when the content has changed under it.
+ * The round of this node that was kept, if it can go on with the node's
+ * questions as they are now: `questions` is the pool of the node together
+ * with its made questions, since a round asks from both. Undefined when none
+ * was kept, when the kept round is of another node, and when the content has
+ * changed under it.
  */
-export function roundInProgress(nodeId: string, pool: readonly Question[]): Round | undefined {
+export function roundInProgress(nodeId: string, questions: readonly Question[]): RoundInProgress | undefined {
   const kept = read()
-  return kept?.version === KEPT_VERSION && kept.node === nodeId ? keptRound(kept.round, pool) : undefined
+  const round = kept?.version === KEPT_VERSION && kept.node === nodeId ? keptRound(kept.round, questions) : undefined
+  return round && { round, listening: kept?.listening !== false }
 }
 
 /** Keeps the round of this node as it stands, in place of any round kept before. */
-export function keepRound(nodeId: string, round: Round): void {
+export function keepRound(nodeId: string, round: Round, listening = true): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: KEPT_VERSION, node: nodeId, round }))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: KEPT_VERSION, node: nodeId, round, listening }))
   } catch {
     // Storage is full or switched off: the round goes on, and is lost with the page as it was before.
   }

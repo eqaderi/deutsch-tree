@@ -465,8 +465,9 @@ export function hearAndChooseQuestions(examples: readonly HeardExample[]): HearA
         ),
         answer: example.de,
         explanation: {
-          en: [{ de: example.de }, `: ${example.en}`],
-          fa: [{ de: example.de }, `: ${example.fa}`],
+          // The sentence with its meaning, as search shows an example. A result quotes it; the feedback says both already.
+          en: [{ de: example.de }, ` – ${example.en}`],
+          fa: [{ de: example.de }, ` – ${example.fa}`],
           de: [{ de: example.de }],
         },
       },

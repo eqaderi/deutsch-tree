@@ -109,13 +109,15 @@ async function takeVocabularyTest(
   return takeTest(page, how, { node: NODE, words })
 }
 
-test('a round asks from German and into German, each word once; with all right it ends and marks the topic done', async ({
+test('a round asks from German, by ear and into German, each word once; with all right it ends and marks the topic done', async ({
   page,
 }) => {
   const met = await takeVocabularyTest(page, () => 'right')
 
+  // Half of the ten words are typed in German. Of the other half, three are heard and two are read.
   const directions = met.map((question) => question.type)
-  expect(directions.filter((type) => type === 'meaning-of-word')).toHaveLength(5)
+  expect(directions.filter((type) => type === 'meaning-of-word')).toHaveLength(2)
+  expect(directions.filter((type) => type === 'hear-a-word')).toHaveLength(3)
   expect(directions.filter((type) => type === 'word-for-meaning')).toHaveLength(5)
   expect(new Set(met.map((question) => ('word' in question ? question.word : question.id))).size).toBe(10)
   await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()

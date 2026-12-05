@@ -6,6 +6,7 @@ import { useLanguage } from '../language/index.tsx'
 import {
   answerRound,
   applySessionAnswer,
+  askable,
   drawSession,
   nextRecommended,
   nodeState,
@@ -19,8 +20,9 @@ import {
   type ThingInReview,
   takeOutOfReview,
 } from '../learning-engine/index.ts'
-import { loadIndex, loadNodes } from './content.ts'
+import { loadIndex, loadNodes, loadPractices } from './content.ts'
 import { RichText } from './German.tsx'
+import { ListeningSwitch } from './ListeningSwitch.tsx'
 import { BackToTree } from './NotFound.tsx'
 import { PageTitle } from './PageTitle.tsx'
 import { updateProgress, useProgress } from './progress.ts'
@@ -34,6 +36,10 @@ interface Drawn {
   /** 1 for the first session of this visit, 2 for the next, and so on. */
   number: number
   things: ThingInReview[]
+  /** The listening questions are switched on for this session. */
+  listening: boolean
+  /** The session was drawn because the learner used the switch: the keyboard stays on the switch. */
+  bySwitch?: boolean
 }
 
 /**
@@ -51,12 +57,13 @@ export function TodaysPracticePage() {
   const { strings } = useLanguage()
   const { nodes } = use(loadIndex())
   const progress = useProgress()
-  const draw = (number: number, from: Progress): Drawn => ({
+  const draw = (number: number, from: Progress, listening: boolean): Drawn => ({
     number,
     things: drawSession(reviewable(nodes, from), today(), Math.random),
+    listening,
   })
   // Drawn once, here and not in the part below that waits for the topics: what was drawn must not change while they load.
-  const [drawn, setDrawn] = useState(() => draw(1, progress))
+  const [drawn, setDrawn] = useState(() => draw(1, progress, true))
 
   return (
     <main className="wrap">
@@ -73,7 +80,9 @@ export function TodaysPracticePage() {
             key={drawn.number}
             drawn={drawn}
             nodes={nodes}
-            onAnother={() => setDrawn(draw(drawn.number + 1, progress))}
+            onAnother={() => setDrawn(draw(drawn.number + 1, progress, drawn.listening))}
+            // Every answer is saved as it is given, so a session drawn again asks what is still due, the other way.
+            onListening={(listening) => setDrawn({ ...draw(drawn.number + 1, progress, listening), bySwitch: true })}
           />
         </Suspense>
       )}
@@ -92,21 +101,29 @@ interface SessionRunProps {
   nodes: NodeSummary[]
   /** Starts the next session, of what is still due. */
   onAnother: () => void
+  /** Starts the session again, of what is still due, with the listening questions switched on or off. */
+  onListening: (listening: boolean) => void
 }
 
-/** One session, from its first question to its result. It loads the topics whose things it asks about. */
-function SessionRun({ drawn, nodes, onAnother }: SessionRunProps) {
-  const { strings } = useLanguage()
+/**
+ * One session, from its first question to its result. It loads the topics
+ * whose things it asks about, and their listening questions, which are a
+ * file of their own.
+ */
+function SessionRun({ drawn, nodes, onAnother, onListening }: SessionRunProps) {
+  const { language, strings } = useLanguage()
   const progress = useProgress()
   const ids = [...new Set(drawn.things.map((thing) => thing.nodeId))]
   const contents = use(loadNodes(ids))
+  const practices = use(loadPractices(ids))
   const [run, setRun] = useState((): Run => {
     const sources: Record<string, SessionSource> = Object.fromEntries(
-      contents.map((node) => [
+      contents.map((node, index) => [
         node.id,
         {
           pool: node.content && hasPool(node.content) ? node.content.questions : [],
           recogniseOnly: node.recogniseOnly,
+          made: askable(practices[index]?.questions ?? [], { listening: drawn.listening, language }),
         },
       ]),
     )
@@ -123,19 +140,25 @@ function SessionRun({ drawn, nodes, onAnother }: SessionRunProps) {
 
   const askedNodes = asked.map((thing) => thing.nodeId)
   if (!run.showResult) {
+    const canListen = practices.some(
+      (practice) => askable(practice.questions, { listening: true, language }).length > 0,
+    )
     return (
-      <RoundRun
-        nodeId={askedNodes}
-        round={round}
-        focusOnStart={drawn.number > 1}
-        onAnswer={(answer) => {
-          const session = { ...run.session, round: answerRound(round, answer) }
-          setRun({ ...run, session })
-          // Each answer is saved as it is given: a session that is left keeps what was answered.
-          updateProgress((before) => applySessionAnswer(before, session, today()))
-        }}
-        onFinish={() => setRun({ ...run, showResult: true })}
-      />
+      <>
+        {canListen && <ListeningSwitch on={drawn.listening} onChange={onListening} />}
+        <RoundRun
+          nodeId={askedNodes}
+          round={round}
+          focusOnStart={drawn.number > 1 && !drawn.bySwitch}
+          onAnswer={(answer) => {
+            const session = { ...run.session, round: answerRound(round, answer) }
+            setRun({ ...run, session })
+            // Each answer is saved as it is given: a session that is left keeps what was answered.
+            updateProgress((before) => applySessionAnswer(before, session, today()))
+          }}
+          onFinish={() => setRun({ ...run, showResult: true })}
+        />
+      </>
     )
   }
 
