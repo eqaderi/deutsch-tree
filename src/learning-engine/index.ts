@@ -2732,6 +2732,44 @@ export function countNodes(nodes: readonly CurriculumNode[], progress: Progress)
   return { total: nodes.length, done, remaining: nodes.length - done, comingSoon }
 }
 
+/**
+ * The chapters the learner has finished, by id, in curriculum order: a
+ * chapter is finished when every one of its nodes is done. `nodes` is every
+ * node in curriculum order, as the content index lists them. A chapter with
+ * a node that is coming soon is not finished, as `countNodes` counts such a
+ * node as remaining: there is more of the chapter to learn. The progress
+ * page shows the "you can now" lines of these chapters.
+ */
+export function finishedChapters<Node extends CurriculumNode & Pick<NodeSummary, 'chapter'>>(
+  nodes: readonly Node[],
+  progress: Progress,
+): string[] {
+  const finished = new Map<string, boolean>()
+  for (const node of nodes) {
+    finished.set(node.chapter, (finished.get(node.chapter) ?? true) && isDone(progress, node.id))
+  }
+  return [...finished].filter(([, allDone]) => allDone).map(([chapter]) => chapter)
+}
+
+/**
+ * The chapter that a test of `nodeId` has just finished, by id: `progress`
+ * is the progress after the test, and `wasDone` says whether the node was
+ * done before it. Undefined when the test finished no chapter: the node was
+ * done already, so its chapter was finished before or is still not; the
+ * test did not make the node done; or the chapter has another node to do.
+ * A test's result shows the "you can now" line of this chapter.
+ */
+export function chapterFinishedWith<Node extends CurriculumNode & Pick<NodeSummary, 'chapter'>>(
+  nodes: readonly Node[],
+  progress: Progress,
+  nodeId: string,
+  wasDone: boolean,
+): string | undefined {
+  const chapter = nodes.find((node) => node.id === nodeId)?.chapter
+  if (wasDone || chapter === undefined) return undefined
+  return finishedChapters(nodes, progress).includes(chapter) ? chapter : undefined
+}
+
 // ---------------------------------------------------------------------------
 // Scores that the learner types in (writing and speaking)
 // ---------------------------------------------------------------------------
