@@ -1,4 +1,5 @@
 import { stat } from 'node:fs/promises'
+import { REVIEW_SETTINGS } from '../../src/learning-engine/index.ts'
 import { addBook, openModule } from './exam-book.ts'
 import { listen } from './listening.ts'
 import { progressWithMisses, startWithProgress } from './saved-progress.ts'
@@ -57,21 +58,23 @@ test('with no connection, a mock exam opens', async ({ page, context }) => {
 })
 
 test('with no connection, a session of today’s practice starts and ends', async ({ page, context }) => {
-  // Two questions that the learner missed three days ago are due.
-  const threeDaysAgo = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000)
-  await startWithProgress(page, await progressWithMisses(threeDaysAgo, { 'grammar-001': 2 }))
+  // The learner finished a topic some days ago and missed two questions: they are due, and so is the topic's check.
+  const { gaps, firstStepWhenNotMissed, questionsPerCheck } = REVIEW_SETTINGS
+  const whenTheCheckIsDue = new Date(Date.now() - (gaps[firstStepWhenNotMissed] ?? 0) * 24 * 60 * 60 * 1000)
+  const due = 2 + questionsPerCheck
+  await startWithProgress(page, await progressWithMisses(whenTheCheckIsDue, { 'grammar-001': 2 }))
   await keptForOffline(page)
 
   await context.setOffline(true)
   await page.reload()
   const panel = page.getByRole('region', { name: 'Your next topic' })
-  await expect(panel).toContainText('2 questions to repeat')
+  await expect(panel).toContainText(`${due} questions to repeat`)
   await panel.getByRole('link', { name: 'Start today’s practice' }).click()
 
   // The topic whose questions the session asks comes from what the worker kept.
   await takeTest(page, () => 'right', { node: null })
   await expect(page.getByRole('heading', { name: 'Session finished' })).toBeVisible()
-  await expect(page.getByRole('main')).toContainText('2 of 2 right at the first try')
+  await expect(page.getByRole('main')).toContainText(`${due} of ${due} right at the first try`)
   await page.getByRole('region', { name: 'Session finished' }).getByRole('link', { name: 'All topics' }).click()
   await expect(panel).not.toContainText('to repeat')
 })

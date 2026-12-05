@@ -14,8 +14,9 @@
  * ## The saved shape and its version
  *
  * What is saved is the `Progress` object of the learning engine plus a
- * `version` number: `{ "version": 5, "nodes": { … }, "officialExams": { … }, "mockExams": [ … ], "voice": "thorsten", "review": { … }, "heard": [ … ] }`. The file a learner
- * exports is the same object with three more lines that say what it is.
+ * `version` number: `{ "version": 5, "nodes": { … }, "officialExams": { … }, "mockExams": [ … ], "voice": "thorsten", "review": { … }, "heard": [ … ], "olderNodes": { … } }`.
+ * The file a learner exports is the same object with three more lines that
+ * say what it is.
  *
  * One field is saved in a shorter form than the engine holds it: `review`,
  * which grows with every word a learner has in review. Its form is at
@@ -49,12 +50,17 @@
  *
  * ## Adding to `review` (spec #233)
  *
- * Version 5 is the version of review. It holds the missed questions and
- * every word of a done vocabulary node (ticket #239 put the words in, in the
- * form the version already had). A later ticket of that spec puts more into
- * it: the check of a grammar or phrases node. Whether that needs a new
- * version depends on what an app that does not know the addition would do
- * with it:
+ * Version 5 is the version of review. It holds the missed questions, every
+ * word of a done vocabulary node (ticket #239 put the words in, in the form
+ * the version already had), and, since ticket #240, the check of a done
+ * grammar or phrases node (`check`), the day of the last round of a node
+ * with words (`round`) and the count of the older nodes that entered review
+ * (`olderNodes`, a field of `Progress` that may be absent). Ticket #240
+ * changed version 5 itself, because no app of version 5 had reached a
+ * learner: the saves of its earlier form are read, with no check (their done
+ * nodes enter review a few a day, like those of versions 1 to 4). Whether a
+ * later addition needs a new version depends on what an app that does not
+ * know the addition would do with it:
  *   - More words under `words`, in the form version 5 already reads, need no
  *     new version: such an app reads them, lists only the weak ones
  *     (`isWeakPoint`), and saves them back whole.
@@ -77,6 +83,7 @@ import {
   type MockModuleResult,
   type MockPartResult,
   type ModuleScores,
+  type NodeCheck,
   type NodeProgress,
   type NodeReview,
   type Progress,
@@ -128,7 +135,7 @@ const UNREADABLE_KEY = 'deutsch-tree:progress:unreadable'
  *   2  officialExams: the module scores recorded for official mock exams, by exam identifier
  *   3  mockExams: every finished module of an original mock exam, oldest first (the history)
  *   4  voice: the voice the learner chose for everything one person says (earlier versions read as the starting voice)
- *   5  review: what the learner has in review, by node identifier: the missed questions and the words of the done vocabulary nodes, each with its step, its due day and its last answer;
+ *   5  review: what the learner has in review, by node identifier: the missed questions and the words of the done vocabulary nodes, each with its step, its due day and its last answer; the node check of a done grammar or phrases node, with the questions asked and the checks missed in a row; the day of the last round of a vocabulary node. olderNodes: how many nodes done before review existed entered review, on the last day any did.
  *      heard: the sentences the learner understood by ear, each by its short code, once
  */
 export const SAVED_VERSION = 5
@@ -157,6 +164,7 @@ const READERS: { [Field in keyof Progress]-?: (saved: unknown) => Progress[Field
   voice: readVoice,
   review: readReview,
   heard: readHeard,
+  olderNodes: readOlderNodes,
 }
 
 /**
@@ -168,7 +176,7 @@ const WRITERS: { [Field in keyof Progress]?: (value: Progress[Field]) => unknown
   review: writeReview,
 }
 
-/** The two kinds of thing a node can have in review, as `NodeReview` and the saved form both name them. */
+/** The two kinds of thing a node can have many of in review, as `NodeReview` and the saved form both name them. */
 const REVIEW_SLOTS = ['questions', 'words'] as const satisfies ReadonlyArray<keyof NodeReview>
 
 /** How the last answer is saved in a review: one digit. */
@@ -181,25 +189,62 @@ const SAVED_RESULTS = ['miss', 'right'] as const
  * `[step, due day, last answer, day of it]` with 1 for right and 0 for a
  * miss:
  *
- *   "review": { "grammar-001": { "questions": { "q2": [0, 20793, 0, 20792] } },
- *               "vocabulary-home": { "words": { "Tisch": [1, 20798, 1, 20795] } } }
+ *   "review": { "grammar-001": { "questions": { "q2": [0, 20793, 0, 20792] },
+ *                                "check": { "at": [0, 20797, 0, 20796], "missed": 2, "asked": "q1 q2 q3 q7" } },
+ *               "vocabulary-home": { "words": { "Tisch": [1, 20798, 1, 20795] }, "round": 20792 } }
+ *
+ * The node check of a grammar or phrases node is `check`: `at` is where it
+ * stands, in the same short list; `missed` how many checks in a row had a
+ * miss, left out when none; `asked` the ids of the questions the learner was
+ * asked, in one text with a space between them (an id has no space), left
+ * out when none. `round` is the day the last round of a node with words
+ * ended.
  *
  * A day is the number the app gives it: the days since 1 January 1970 on the
  * learner's calendar. It is saved as that number, so a file means the same
  * days on another device.
  */
 function writeReview(review: Record<string, NodeReview>): unknown {
-  const saved: Record<string, Record<string, Record<string, number[]>>> = {}
+  const saved: Record<string, Record<string, unknown>> = {}
   for (const [id, node] of Object.entries(review)) {
-    saved[id] = {}
+    const savedNode: Record<string, unknown> = {}
     for (const slot of REVIEW_SLOTS) {
       const things = Object.entries(node[slot] ?? {})
       if (things.length > 0) {
-        saved[id][slot] = Object.fromEntries(things.map(([key, thing]) => [key, writeOneReview(thing)]))
+        savedNode[slot] = Object.fromEntries(things.map(([key, thing]) => [key, writeOneReview(thing)]))
       }
     }
+    if (node.check) savedNode.check = writeCheck(node.check)
+    if (node.roundOn !== undefined) savedNode.round = node.roundOn
+    saved[id] = savedNode
   }
   return saved
+}
+
+/** What separates the ids of the questions asked in a saved node check. An id is lower-case words joined by hyphens. */
+const BETWEEN_IDS = ' '
+
+function writeCheck({ review, missed, asked }: NodeCheck): unknown {
+  return {
+    at: writeOneReview(review),
+    ...(missed > 0 ? { missed } : {}),
+    ...(asked.length > 0 ? { asked: asked.join(BETWEEN_IDS) } : {}),
+  }
+}
+
+/**
+ * A node check from its saved form (`writeCheck`). One that does not say
+ * where it stands is no check. What else cannot be understood reads as
+ * nothing: no check missed, no question asked.
+ */
+function readCheck(saved: unknown): NodeCheck[] {
+  if (!isRecord(saved)) return []
+  const { missed, asked } = saved
+  return readOneReview(saved.at).map((review) => ({
+    review,
+    asked: typeof asked === 'string' ? asked.split(BETWEEN_IDS).filter((id) => id !== '') : [],
+    missed: isCount(missed) ? missed : 0,
+  }))
 }
 
 function writeOneReview({ step, due, last, lastOn }: Review): number[] {
@@ -227,9 +272,26 @@ function readReview(saved: unknown): Record<string, NodeReview> {
       )
       if (things.length > 0) node[slot] = Object.fromEntries(things)
     }
-    if (Object.keys(node).length > 0) review[id] = node
+    const [check] = readCheck(savedNode.check)
+    if (check) node.check = check
+    // A node with nothing in review has no entry, and so no day of a round to keep.
+    if (Object.keys(node).length === 0) continue
+    if (isCount(savedNode.round)) node.roundOn = savedNode.round
+    review[id] = node
   }
   return review
+}
+
+/**
+ * The count of the older nodes that entered review on the last day any did.
+ * It is saved as it is held: `"olderNodes": { "day": 20800, "entered": 5 }`.
+ * Absent, or not understood, reads as none: at worst five more nodes enter
+ * on that day.
+ */
+function readOlderNodes(saved: unknown): Progress['olderNodes'] {
+  if (!isRecord(saved)) return undefined
+  const { day, entered } = saved
+  return isCount(day) && isCount(entered) ? { day, entered } : undefined
 }
 
 function readOneReview(saved: unknown): Review[] {
@@ -394,8 +456,9 @@ function readSaved(saved: unknown, format: SavedFormat): ReadProgress {
   return { ok: true, progress }
 }
 
+/** Puts a field into the progress. A field that may be absent, and is, is left out. */
 function assign<Field extends keyof Progress>(progress: Progress, field: Field, value: Progress[Field]): void {
-  progress[field] = value
+  if (value !== undefined) progress[field] = value
 }
 
 /** The name that marks a file as a progress file of this app. */

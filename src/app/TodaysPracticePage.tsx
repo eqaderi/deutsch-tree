@@ -24,6 +24,7 @@ import { loadIndex, loadNodes, loadPractices } from './content.ts'
 import { RichText } from './German.tsx'
 import { ListeningSwitch } from './ListeningSwitch.tsx'
 import { BackToTree } from './NotFound.tsx'
+import { olderNodesEnter } from './olderNodes.ts'
 import { PageTitle } from './PageTitle.tsx'
 import { updateProgress, useProgress } from './progress.ts'
 import { RoundRun } from './RoundRun.tsx'
@@ -57,6 +58,9 @@ export function TodaysPracticePage() {
   const { strings } = useLanguage()
   const { nodes } = use(loadIndex())
   const progress = useProgress()
+  // Topics done before review existed come in first, a few a day, so that this session can ask about them.
+  const [entering] = useState(() => olderNodesEnter(nodes, progress))
+  if (entering) use(entering)
   const draw = (number: number, from: Progress, listening: boolean): Drawn => ({
     number,
     things: drawSession(reviewable(nodes, from), today(), Math.random),

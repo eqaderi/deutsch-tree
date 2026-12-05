@@ -9,8 +9,11 @@ import {
   applySessionAnswer,
   emptyProgress,
   enteredScores,
+  enterOlderNodes,
   isDone,
+  needsAnotherLook,
   officialExamScores,
+  olderNodesEntering,
   type Progress,
   type Round,
   recordOfficialExamScores,
@@ -131,10 +134,93 @@ test('the words of a done vocabulary node are still in review when the app start
     { key: 'Lampe', step: 1, due: 20795 },
     { key: 'Stuhl', step: 1, due: 20795 },
   ])
-  // Compactly: a few numbers for each word.
+  // Compactly: a few numbers for each word, and the day of the node's last round.
   expect(storage.saved['deutsch-tree:progress']).toContain(
-    '"review":{"vocabulary-home":{"words":{"Tisch":[1,20796,1,20793],"Lampe":[1,20795],"Stuhl":[1,20795]}}}',
+    '"review":{"vocabulary-home":{"words":{"Tisch":[1,20796,1,20793],"Lampe":[1,20795],"Stuhl":[1,20795]},"round":20792}}',
   )
+})
+
+/**
+ * The progress after the round of a grammar node of ten questions (q1 to
+ * q10) ended on `day`: it asked q1, q2 and q3, all right, and the node has
+ * its check.
+ */
+function grammarDone(nodeId: string, day: number, progress: Progress) {
+  const pool = questions(10)
+  const start: Round = { of: 'node', questions: pool.slice(0, 3), queue: [0, 1, 2], answered: [] }
+  const round = ['right', 'right', 'right'].reduce(answerRound, start)
+  return applyRound(progress, nodeId, round, day, pool)
+}
+
+/** The session that asks the check of a grammar node of `grammarDone`, with these answers given. */
+function checkAnswered(progress: Progress, nodeId: string, answers: string[]) {
+  const check = thingsInReview(progress).filter((thing) => thing.nodeId === nodeId && thing.kind === 'node-check')
+  const session = startSession(check, { [nodeId]: { pool: questions(10), recogniseOnly: false } }, seededRandom(1))
+  return answers.map((_, given) => ({
+    ...session,
+    round: answers.slice(0, given + 1).reduce(answerRound, session.round),
+  }))
+}
+
+test('the check of a done grammar node is still there when the app starts again: where it stands, what was asked, and the checks missed', () => {
+  const storage = browserStorage()
+  const store = createProgressStore(storage)
+  store.update((progress) => grammarDone('grammar-001', 20792, progress))
+  expect(storage.saved['deutsch-tree:progress']).toContain(
+    '"review":{"grammar-001":{"check":{"at":[1,20795],"asked":"q1 q2 q3"}}}',
+  )
+
+  // Three days later the check is asked: the first answer is a miss, the other two are right.
+  for (const session of checkAnswered(store.get(), 'grammar-001', ['wrong', 'right', 'right'])) {
+    store.update((progress) => applySessionAnswer(progress, session, 20795))
+  }
+  const afterReload = createProgressStore(storage).get()
+
+  expect(afterReload).toEqual(store.get())
+  const [missed, check] = thingsInReview(afterReload)
+  expect(missed).toMatchObject({ kind: 'missed-question', review: { step: 0, due: 20796, last: 'miss' } })
+  expect(check).toMatchObject({
+    kind: 'node-check',
+    review: { step: 0, due: 20796, last: 'miss', lastOn: 20795 },
+    draws: { missed: [missed?.key] },
+  })
+  expect(check?.draws?.asked).toHaveLength(6)
+  expect(needsAnotherLook(afterReload, 'grammar-001')).toBe(false)
+
+  // The next day the check is missed again: the node needs another look, also after the app starts again.
+  for (const session of checkAnswered(store.get(), 'grammar-001', ['wrong', 'right', 'right'])) {
+    store.update((progress) => applySessionAnswer(progress, session, 20796))
+  }
+  expect(needsAnotherLook(store.get(), 'grammar-001')).toBe(true)
+  expect(needsAnotherLook(createProgressStore(storage).get(), 'grammar-001')).toBe(true)
+  expect(createProgressStore(storage).get()).toEqual(store.get())
+  expect(storage.saved['deutsch-tree:progress']).toMatch(
+    /"check":\{"at":\[0,20797,0,20796\],"missed":2,"asked":"[q0-9 ]+"\}/,
+  )
+})
+
+test('how many older nodes entered review today is still known when the app starts again: no sixth node enters that day', () => {
+  const ids = Array.from({ length: 8 }, (_, index) => `grammar-00${index + 1}`)
+  const nodes = ids.map((id) => ({ id, kind: 'grammar' as const, status: 'published' as const }))
+  const pools = Object.fromEntries(ids.map((id) => [id, questions(10)]))
+  // As version 4 of the app saved it: eight done nodes, and nothing in review.
+  const storage = browserStorage({
+    'deutsch-tree:progress': JSON.stringify({
+      version: 4,
+      nodes: Object.fromEntries(ids.map((id) => [id, { done: true, attempts: 1 }])),
+    }),
+  })
+  const store = createProgressStore(storage)
+  expect(olderNodesEntering(nodes, store.get(), 20800)).toHaveLength(5)
+
+  store.update((progress) => enterOlderNodes(progress, nodes, pools, 20800))
+  const afterReload = createProgressStore(storage).get()
+
+  expect(afterReload).toEqual(store.get())
+  expect(thingsInReview(afterReload)).toHaveLength(5)
+  expect(olderNodesEntering(nodes, afterReload, 20800)).toEqual([])
+  expect(olderNodesEntering(nodes, afterReload, 20801)).toHaveLength(3)
+  expect(storage.saved['deutsch-tree:progress']).toContain('"olderNodes":{"day":20800,"entered":5}')
 })
 
 /** Browser storage with room for `room` characters under one key, as a browser that is nearly full. */

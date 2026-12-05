@@ -264,7 +264,12 @@ test('a missed sentence is not kept as a missed question: it is in no pool to be
   const progress = applyRound(emptyProgress(), 'grammar-001', play(round, isMade), DAY, questions(30))
 
   expect(roundResult(play(round, isMade)).rightAtFirstTry).toBe(10)
-  expect(thingsInReview(progress)).toEqual([])
+  expect(weakPoints(progress)).toEqual([])
+  // The node is in review by its check alone, and the check knows only the questions of the pool.
+  expect(thingsInReview(progress).map((thing) => thing.kind)).toEqual(['node-check'])
+  const asked = progress.review['grammar-001']?.check?.asked ?? []
+  expect(asked).toHaveLength(10)
+  expect(asked.some((id) => SENTENCES.some((sentence) => sentence.id === id))).toBe(false)
 })
 
 test('the sentences understood by ear are counted: each sentence once, only when it was right at the first try', () => {
