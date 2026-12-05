@@ -18,6 +18,8 @@ interface Answer {
 function standIn(answers: Answer[]) {
   const asked: { url: string; headers: Record<string, string>; body: string }[] = []
   const waited: number[] = []
+  // A clock that moves only when the engine waits: requests take no time.
+  let clock = 1_000_000
   const engine = azureVoice({
     key: KEY,
     region: 'swedencentral',
@@ -35,7 +37,9 @@ function standIn(answers: Answer[]) {
     },
     wait: async (ms) => {
       waited.push(ms)
+      clock += ms
     },
+    now: () => clock,
   })
   return { engine, asked, waited }
 }
@@ -89,6 +93,16 @@ test('when Azure asks to slow down, the engine waits as long as it was told and 
   expect(asked).toHaveLength(3)
   expect(waited[0]).toBe(7000)
   expect(waited[1]).toBeGreaterThan(0)
+})
+
+test('texts are asked one after the other no faster than the free tier allows, about 20 a minute', async () => {
+  const { engine, asked, waited } = standIn([])
+
+  for (const text of ['Eins.', 'Zwei.', 'Drei.']) await engine({ voice: 'mia', text })
+
+  expect(asked).toHaveLength(3)
+  expect(waited).toHaveLength(2)
+  for (const ms of waited) expect(ms).toBeGreaterThanOrEqual(60_000 / 20)
 })
 
 test('when Azure keeps asking to slow down, the engine gives up and says so', async () => {

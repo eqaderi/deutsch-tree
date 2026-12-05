@@ -5,9 +5,10 @@
  * `audio-24khz-48kbitrate-mono-mp3`), so no ffmpeg is needed.
  *
  * The project's Speech resource is on the free tier (F0): about 500,000
- * characters a month, and about 20 requests a minute. Azure answers 429 when
- * asked too fast: the engine waits as long as Azure says (or a little longer
- * each time) and asks again, and gives up after a few tries. A refusal of
+ * characters a month, and about 20 requests a minute. The engine asks no
+ * faster than that (one request every 3.1 s), and when Azure still answers
+ * 429 it waits as long as Azure says (or a little longer each time) and asks
+ * again, and gives up after a few tries. A refusal of
  * the key or of the month's quota (401, 403) stops at once. Either way it
  * throws `VoiceRefused`, and `generateAudio` stops the run with every file
  * made so far kept; the next run goes on from there.
@@ -28,6 +29,8 @@ export interface AzureSetup {
   fetch?: (url: string, init: RequestInit) => Promise<Response>
   /** How the engine waits before it asks again: a timer, or a stand-in in tests. */
   wait?: (ms: number) => Promise<void>
+  /** The time in milliseconds, to keep the requests apart: `Date.now`, or a stand-in in tests. */
+  now?: () => number
 }
 
 /** Azure refused to say a text, for good or after asking again: the run stops here. */
@@ -42,10 +45,26 @@ const TRIES = 6
 /** The wait before asking again when Azure does not say how long: 5 s, then twice as long each time, at most a minute. */
 const FIRST_WAIT_MS = 5_000
 const LONGEST_WAIT_MS = 60_000
+/** The free tier's 20 requests a minute, with a little to spare. */
+const GAP_MS = 3_100
 
-export function azureVoice({ key, region, fetch: send = fetch, wait = sleep }: AzureSetup): Synthesiser {
+export function azureVoice({
+  key,
+  region,
+  fetch: send = fetch,
+  wait = sleep,
+  now = Date.now,
+}: AzureSetup): Synthesiser {
   if (!/^[a-z0-9]+$/.test(region)) throw new Error(`The Azure region must be a name such as "swedencentral".`)
   const url = `https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`
+  /** When the next request may be sent. */
+  let nextAt = 0
+  const sendInTurn = async (request: RequestInit) => {
+    const early = nextAt - now()
+    if (early > 0) await wait(early)
+    nextAt = now() + GAP_MS
+    return send(url, request)
+  }
 
   return async ({ voice, text }) => {
     const said = VOICES[voice]
@@ -63,7 +82,7 @@ export function azureVoice({ key, region, fetch: send = fetch, wait = sleep }: A
 
     let lastProblem = ''
     for (let tried = 1; tried <= TRIES; tried += 1) {
-      const answer = await send(url, request).catch((error: Error) => error)
+      const answer = await sendInTurn(request).catch((error: Error) => error)
       if (answer instanceof Response && answer.ok) {
         const mp3 = new Uint8Array(await answer.arrayBuffer())
         if (mp3.length === 0) throw new VoiceRefused(`Azure gave an empty recording for "${text}" (${voice}).`)
