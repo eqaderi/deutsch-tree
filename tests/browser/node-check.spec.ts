@@ -191,11 +191,16 @@ test('progress saved before review existed keeps its done topics, and only some 
   await backToTree(page)
   await expect(startPractice(page)).toHaveCount(0)
 
-  // The next day the others come in. The exam part never does.
-  await openTreeOn(page, 1)
-  const nextDay = await takeSession(page, questionsOf(secondDay), 'right')
+  // The next day the others come in, also when the learner opens today's practice itself and not the tree.
+  await page.clock.setFixedTime(morningOf(1))
+  await page.goto('./#/practice')
+  await page.reload()
+  await expect(page.getByText(ENGLISH.questionOf(1, questionsOf(secondDay)))).toBeVisible()
+  const nextDay = await takeTest(page, () => 'right', { node: null })
   expect(topicsOf(nextDay)).toEqual(secondDay.map(([id]) => id).sort())
   await backToTree(page)
+
+  // Then every topic is in, and the exam part never comes.
   await openTreeOn(page, 2)
   await expect(startPractice(page)).toHaveCount(0)
   await expect(levelOnStrip(page, 'A1')).toContainText('3 done')
