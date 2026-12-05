@@ -1152,7 +1152,7 @@ practice:
       - id: a
         title: Im Zug nach Hannover        # optional: where the people are, or what the talk is about
         speakers:                          # who speaks, each in a voice of their own
-          - { name: Sandra, voice: kerstin }
+          - { name: Sandra, voice: mia }
           - { name: Michael, voice: thorsten }
         lines:                             # what is said, in the order it is heard
           - speaker: Michael               # one of the speakers above
@@ -1167,11 +1167,11 @@ practice:
         explanation: { en: …, fa: …, de: … }
 ```
 
-- The voices are `thorsten`, `kerstin` and `eva-k` (README, "Audio").
-  Two speakers of one text never share a voice: the learner tells them apart
-  by ear, as in the exam. Give the man Thorsten and the woman Kerstin; a
-  third speaker (Hören Teil 4) gets `eva-k`, a second woman's voice,
-  a little higher than Kerstin's and darker.
+- The voices are `mia`, `thorsten` (until `klaus` replaces him) and
+  `harper` (README, "Audio"). Two speakers of one text never share a voice:
+  the learner tells them apart by ear, as in the exam. Give the woman Mia
+  and the man Thorsten; a third speaker (Hören Teil 4) gets `harper`, a
+  second woman's voice.
 - Every line is spoken in its speaker's voice by `pnpm audio:generate`, one
   file per line, and the check asks for each file. Write numbers, times and
   prices in words ("um acht", "dreißig Leute"): the voice misreads digits.
@@ -1253,20 +1253,23 @@ Every German example of a published node can be heard, and so can every
 vocabulary word (with its article) and its example sentence, and every line
 of a listening part, in the voice of its speaker. What one person says
 (examples, words, phrases, mistakes) is made in both voices a learner may
-choose, Thorsten and Kerstin (ticket #41); a line of a dialogue only in its
-speaker's voice. The audio is made from the text by one command:
+choose, Mia and Thorsten (ticket #41; Klaus in Thorsten's place once his
+files are made, ticket #246); a line of a dialogue only in its speaker's
+voice. The audio is made from the text by one command:
 
 ```sh
-pnpm audio:generate --voices <folder of the Piper voice files> --piper <path to piper>
+pnpm audio:generate
 ```
 
 Run it after changing or adding German that is spoken, and commit the files it
 writes in `content/audio/` with the change. It says only what is new or
 changed and removes what is no longer needed. `pnpm content:check` names
 every spoken item of a published node whose file is missing, with the voice
-it is missing in. Piper and its
-voice files are not in the repository; how to install them and the options of
-the command are in the main README, "Audio".
+it is missing in. Azure's voices need the key and region of the project's
+Speech resource in two environment variables, and the free tier allows
+about 500,000 characters a month; Piper (for Thorsten) and its voice files
+are not in the repository. How to set them up, and the options of the
+command, are in the main README, "Audio".
 
 - A line of a listening text (a Hören part of an exam-part node or of a
   mock exam) keeps the voice of its named speaker, also in a text with one
@@ -1288,13 +1291,18 @@ the command are in the main README, "Audio".
 - A gap left for words (`Liebe …, lieber …`, `entweder … oder`) is spoken as
   a short pause: Piper would drop the `…` and run the words on each side into
   one. Write `…` or `...` as usual; nothing else is needed.
-- Words the voice says wrong wherever they stand (*der ICE* as "Ike", *fit*
-  with a long i) and abbreviations it would spell out (*z. B.*, *bzw.*,
-  *usw.* …) are in one table, `PRONUNCIATIONS` in
-  `src/audio/pronunciations.ts`: what is written, and how the voice is to say
-  it. It changes only what the voice says, never what the learner sees, and
-  it applies to the whole word only (*Hals*, not *Halsschmerzen*). When the
-  voice slips on a word every time, add a line with your ticket number:
+- Abbreviations (*z. B.*, *bzw.*, *usw.* …) are said in full by every voice
+  (`ABBREVIATIONS` in `src/audio/pronunciations.ts`). Words a voice says
+  wrong wherever they stand are in its engine's table in the same file:
+  `AZURE_RESPELLINGS` for Mia, Harper and Klaus (few: Azure reads loanwords
+  as German speakers do, and *EG* or a slash are what it got wrong), and
+  `PIPER_RESPELLINGS` for Thorsten (*der ICE* as "Ike", *fit* with a long i,
+  most English loanwords). A table changes only what the voice says, never
+  what the learner sees, and it applies to the whole word only (*Hals*, not
+  *Halsschmerzen*). When a voice slips on a word every time, add a line to
+  its engine's table with your ticket number. For Azure: give it the plain
+  word or a spelling a German reader would say right, and check the new
+  files by ear or with Azure's speech recogniser (ticket #246). For Piper:
   1. Look at Piper's phonemes for the word and for your respelling, with the
      Python that Piper is installed in, and keep a spelling that gives the
      right sounds and stress (`ˈ` marks it). A hyphen gives each part a
@@ -1305,14 +1313,14 @@ the command are in the main README, "Audio".
      python -c "import os, piper; from piper.phonemize_espeak import EspeakPhonemizer as E; \
        print(E(os.path.join(os.path.dirname(piper.__file__), 'espeak-ng-data')).phonemize('de', 'der Halls'))"
      ```
-  2. Run `pnpm audio:generate` (both voices) and listen to the new files in
-     both voices, or transcribe them with whisper: one voice can slip where
-     the other does not.
+  2. Run `pnpm audio:generate` and listen to the new files, or transcribe
+     them with whisper.
   3. Add the word to the table's test in `tests/audio/speakable.test.ts`.
 
-  The audio key is a hash of the text as the voice says it (after the
-  table), so a new or changed line gives new files to exactly the items that
-  hold the word, and `pnpm audio:generate` removes the old ones.
+  The audio key is a hash of the words a voice is given (after its table),
+  so a new or changed line gives new files to exactly the items that hold
+  the word, in the voices of that engine, and `pnpm audio:generate` removes
+  the old ones.
 - Audio is not part of the review record: changing an example needs new
   audio, never a new review.
 - Listen to new audio once. When the voice slips on an item, say it again with

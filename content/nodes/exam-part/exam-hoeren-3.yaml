@@ -1,6 +1,6 @@
 # Exam-part list: docs/approvals/phrase-and-exam-part-nodes.md. The file format is described in content/README.md.
 # Goethe-Zertifikat B1, Hören, Teil 3. The format follows the exam; the conversations and the items are original.
-# Each line is heard in the voice of its speaker: Kerstin for the woman, Thorsten for the man.
+# Each line is heard in the voice of its speaker: Mia for the woman, Thorsten for the man.
 # Published after a blind review (the review record at the end). A change to a line or an item
 # needs a new review: content/README.md, "Review before publishing".
 id: exam-hoeren-3
@@ -71,7 +71,7 @@ practice:
       - id: a
         title: Im Zug nach Hannover
         speakers:
-          - { name: Sandra, voice: kerstin }
+          - { name: Sandra, voice: mia }
           - { name: Michael, voice: thorsten }
         lines:
           - speaker: Michael
@@ -177,7 +177,7 @@ practice:
       - id: a
         title: Im Café
         speakers:
-          - { name: Julia, voice: kerstin }
+          - { name: Julia, voice: mia }
           - { name: Tobias, voice: thorsten }
         lines:
           - speaker: Julia

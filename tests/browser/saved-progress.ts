@@ -113,7 +113,7 @@ export async function startWithProgress(page: Page, progress: Progress): Promise
  */
 export function savedBeforeReview(done: string[]): string {
   const nodes = done.map((id) => `"${id}":{"done":true,"attempts":1}`).join(',')
-  return `{"version":4,"nodes":{${nodes}},"officialExams":{},"mockExams":[],"voice":"kerstin"}`
+  return `{"version":4,"nodes":{${nodes}},"officialExams":{},"mockExams":[],"voice":"mia"}`
 }
 
 /**

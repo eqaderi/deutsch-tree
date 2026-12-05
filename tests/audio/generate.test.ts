@@ -1,23 +1,26 @@
-import { readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { expect, test } from 'vitest'
 import { generateAudio, type Synthesiser } from '../../src/audio/generate.ts'
-import type { Spoken } from '../../src/content-model/audio.ts'
 import { changeNode, fixtureContentWith, PUBLISHED, VOCABULARY } from '../content-pipeline/fixture.ts'
 
 /**
  * The command that generates audio, run on a copy of the fixture content
- * with a stand-in for Piper. The stand-in "says" a text by writing its voice
- * and its words, so a test can read back which file holds what.
+ * with a stand-in for the voice engines. The stand-in "says" a text by
+ * writing its voice and its words, so a test can read back which file holds
+ * what. Given `refuseAfter`, it says that many texts and then refuses, as
+ * Azure does when the month's free characters are used up.
  */
-function fakeVoice() {
-  const said: Spoken[] = []
+function fakeVoice({ refuseAfter = Number.POSITIVE_INFINITY } = {}) {
+  const said: Said[] = []
   const synthesise: Synthesiser = async (item) => {
+    if (said.length >= refuseAfter) throw new Error('403 Forbidden: out of call volume quota')
     said.push(item)
     return new TextEncoder().encode(`${item.voice}: ${item.text}`)
   }
   return { said, synthesise }
 }
+type Said = Parameters<Synthesiser>[0]
 
 /** A copy of the fixture content with no audio at all, as before the first run. */
 async function contentWithoutAudio(edits: Record<string, (text: string) => string> = {}): Promise<string> {
@@ -51,8 +54,9 @@ test('the first run says every example and word of the published nodes once in e
   const voiced = said.map((item) => `${item.voice}: ${item.text}`)
   expect(new Set(voiced).size).toBe(voiced.length)
   expect(report.made).toHaveLength(said.length)
-  expect(await audioFiles(dir)).toEqual(said.map((item) => `${item.key}.mp3`).sort())
+  expect(await audioFiles(dir)).toEqual(report.made.map((key) => `${key}.mp3`).sort())
   expect(await fileText(dir, '16af11d6bd373d3d')).toBe('thorsten: Ich wohne in Berlin.')
+  expect(await fileText(dir, '8300469c1218c061')).toBe('mia: Ich wohne in Berlin.')
 })
 
 test('what one person says is said in both voices a learner may choose; a line of a conversation only in its speaker’s', async () => {
@@ -62,12 +66,12 @@ test('what one person says is said in both voices a learner may choose; a line o
   await generateAudio(dir, synthesise)
 
   const voicesOf = (text: string) => said.filter((item) => item.text === text).map((item) => item.voice)
-  expect(voicesOf('Ich wohne in Berlin.')).toEqual(['thorsten', 'kerstin'])
-  expect(voicesOf('der Tisch')).toEqual(['thorsten', 'kerstin'])
-  expect(voicesOf('Guten Tag!')).toEqual(['thorsten', 'kerstin'])
-  expect(voicesOf('Hallo Jonas, schön, dich zu sehen! Wie war dein Urlaub?')).toEqual(['kerstin'])
-  // The keys were worked out with `printf 'kerstin\n<text>' | shasum -a 256`.
-  expect(await fileText(dir, '7610892bd4157192')).toBe('kerstin: Ich wohne in Berlin.')
+  expect(voicesOf('Ich wohne in Berlin.')).toEqual(['mia', 'thorsten'])
+  expect(voicesOf('der Tisch')).toEqual(['mia', 'thorsten'])
+  expect(voicesOf('Guten Tag!')).toEqual(['mia', 'thorsten'])
+  expect(voicesOf('Hallo Jonas, schön, dich zu sehen! Wie war dein Urlaub?')).toEqual(['mia'])
+  // The keys were worked out with `printf 'mia\n<text>' | shasum -a 256`.
+  expect(await fileText(dir, '8300469c1218c061')).toBe('mia: Ich wohne in Berlin.')
 })
 
 test('a "coming soon" node has no page yet, so nothing of it is said, and the files of a node set back are removed', async () => {
@@ -95,10 +99,8 @@ test('each line of a conversation is said in the voice of its speaker', async ()
 
   await generateAudio(dir, fakeVoice().synthesise)
 
-  // The first two lines of the fixture listening part: Lena (Kerstin), then Jonas (Thorsten).
-  expect(await fileText(dir, 'c09f5744233f9743')).toBe(
-    'kerstin: Hallo Jonas, schön, dich zu sehen! Wie war dein Urlaub?',
-  )
+  // The first two lines of the fixture listening part: Lena (Mia), then Jonas (Thorsten).
+  expect(await fileText(dir, 'ac9b408fcdda3b12')).toBe('mia: Hallo Jonas, schön, dich zu sehen! Wie war dein Urlaub?')
   expect(await fileText(dir, '9d0cd9a15da89407')).toBe(
     'thorsten: Danke, sehr gut. Ich war zwei Wochen am Meer, in Kiel.',
   )
@@ -131,10 +133,10 @@ test('a changed example gets new audio, its old file is removed, and nothing els
   const report = await generateAudio(dir, synthesise)
 
   expect(said.map((item) => `${item.voice}: ${item.text}`)).toEqual([
+    'mia: Ich wohne in Hamburg.',
     'thorsten: Ich wohne in Hamburg.',
-    'kerstin: Ich wohne in Hamburg.',
   ])
-  expect(report.removed).toEqual(['16af11d6bd373d3d', '7610892bd4157192'])
+  expect(report.removed).toEqual(['16af11d6bd373d3d', '8300469c1218c061'])
   expect(await audioFiles(dir)).not.toContain('16af11d6bd373d3d.mp3')
 })
 
@@ -151,8 +153,8 @@ test('a number is said as words, and the same words with digits or in letters ar
 
   const spokenTwice = said.filter((item) => item.text.includes('Jahre alt'))
   expect(spokenTwice.map((item) => `${item.voice}: ${item.text}`)).toEqual([
+    'mia: Der Tisch ist fünfundachtzig Jahre alt.',
     'thorsten: Der Tisch ist fünfundachtzig Jahre alt.',
-    'kerstin: Der Tisch ist fünfundachtzig Jahre alt.',
   ])
 })
 
@@ -182,7 +184,7 @@ test('content with errors gets no audio, and the errors are reported', async () 
   expect(report.errors).toHaveLength(1)
 })
 
-test('a word the voice misreads is respelt in what the voice is given, and the file is that of the respelt text', async () => {
+test('a word Piper misreads is respelt in what Piper is given, Azure gets the plain word, and each file is that of the words given', async () => {
   const dir = await contentWithoutAudio({
     [VOCABULARY]: changeNode((node) => {
       node.words[0].example.de = 'Ich bin wieder fit.'
@@ -193,10 +195,53 @@ test('a word the voice misreads is respelt in what the voice is given, and the f
   await generateAudio(dir, synthesise)
 
   expect(said.filter((item) => item.text.includes('wieder')).map((item) => `${item.voice}: ${item.text}`)).toEqual([
+    'mia: Ich bin wieder fit.',
     'thorsten: Ich bin wieder fitt.',
-    'kerstin: Ich bin wieder fitt.',
   ])
-  // The key of the respelt text (`printf 'thorsten\nIch bin wieder fitt.' | shasum -a 256`), so a
+  // The key of the words given (`printf 'thorsten\nIch bin wieder fitt.' | shasum -a 256`), so a
   // changed respelling gives the item a new file and the old one is removed.
   expect(await fileText(dir, '5c1b4f582d1d97bc')).toBe('thorsten: Ich bin wieder fitt.')
+  expect(await fileText(dir, 'f6ad56fda545f724')).toBe('mia: Ich bin wieder fit.')
+})
+
+test('when the voice engine refuses, the run stops: every file made so far is kept and nothing is removed', async () => {
+  const dir = await contentWithoutAudio()
+  await mkdir(path.join(dir, 'audio'))
+  await writeFile(path.join(dir, 'audio', '0000000000000000.mp3'), 'a file no content needs')
+  const { said, synthesise } = fakeVoice({ refuseAfter: 3 })
+
+  const report = await generateAudio(dir, synthesise)
+
+  expect(report.stopped).toMatch(/403 Forbidden/)
+  expect(report.made).toHaveLength(3)
+  expect(said).toHaveLength(3)
+  expect(report.removed).toEqual([])
+  expect(await audioFiles(dir)).toEqual(['0000000000000000.mp3', ...report.made.map((key) => `${key}.mp3`)].sort())
+})
+
+test('a run after a stop says only what is still missing, and then removes what no content needs', async () => {
+  const dir = await contentWithoutAudio()
+  await mkdir(path.join(dir, 'audio'))
+  await writeFile(path.join(dir, 'audio', '0000000000000000.mp3'), 'a file no content needs')
+  const all = (await generateAudio(await contentWithoutAudio(), fakeVoice().synthesise)).made
+  const first = await generateAudio(dir, fakeVoice({ refuseAfter: 3 }).synthesise)
+  const { said, synthesise } = fakeVoice()
+
+  const report = await generateAudio(dir, synthesise)
+
+  expect(report.stopped).toBeUndefined()
+  expect(said).toHaveLength(all.length - 3)
+  expect(report.made.filter((key) => first.made.includes(key))).toEqual([])
+  expect(report.kept.sort()).toEqual([...first.made].sort())
+  expect(report.removed).toEqual(['0000000000000000'])
+})
+
+test('a run can be limited to some voices: the others are neither said nor counted as made', async () => {
+  const dir = await contentWithoutAudio()
+  const { said, synthesise } = fakeVoice()
+
+  await generateAudio(dir, synthesise, { voices: ['mia', 'harper'] })
+
+  expect(said.length).toBeGreaterThan(0)
+  expect(new Set(said.map((item) => item.voice))).toEqual(new Set(['mia', 'harper']))
 })

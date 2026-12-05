@@ -5,8 +5,10 @@
  * piece of German that one person says (an example, a word, a phrase, the
  * right sentence of a mistake): it has a key in each voice the learner may
  * choose. `spokenBy(text, voice)` is a line of a dialogue, said only in the
- * voice of its speaker (`spokenLines` for the lines of a text). A key is a hash of the voice and the spoken text,
- * never of the audio, so it is known without Piper, the same text always has
+ * voice of its speaker (`spokenLines` for the lines of a text). A key is a
+ * hash of the voice and the words it is given (the spoken text with the
+ * respellings of its engine, `respeltFor`), never of the audio, so it is
+ * known without a voice engine, the same text always has
  * the same file, and a changed text gets a new one. `spokenItems(nodes)`
  * finds everything that carries audio (in nodes and mock exams alike:
  * `spokenInBundle`), one item per voice, so the pipeline's check and the
@@ -26,7 +28,7 @@ import {
   type VoiceId,
 } from '../content-model/audio.ts'
 import type { ContentBundle } from '../content-model/index.ts'
-import { speakable } from './speakable.ts'
+import { respeltFor, speakable } from './speakable.ts'
 
 /** How many hex digits of the hash name a file: 64 bits, so thousands of files never share one. */
 const KEY_LENGTH = 16
@@ -44,7 +46,10 @@ export function spoken(text: string): SpokenInEachVoice {
 /** The audio of a line of a dialogue: said in the voice of its speaker only, whatever the learner chose. */
 export function spokenBy(text: string, voice: VoiceId): SpokenLine {
   const said = speakable(text)
-  const key = createHash('sha256').update(`${voice}\n${said}`).digest('hex').slice(0, KEY_LENGTH)
+  const key = createHash('sha256')
+    .update(`${voice}\n${respeltFor(voice, said)}`)
+    .digest('hex')
+    .slice(0, KEY_LENGTH)
   return { key, voice, text: said }
 }
 

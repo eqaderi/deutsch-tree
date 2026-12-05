@@ -111,7 +111,7 @@ test('progress saved by version 3 loads with the starting voice', () => {
     '{"version":3,"nodes":{"grammar-001":{"done":true,"attempts":2}},"officialExams":{},"mockExams":[]}',
   )
 
-  expect(progress.voice).toBe('kerstin')
+  expect(progress.voice).toBe('mia')
   expect(nodeProgress(progress, 'grammar-001')).toEqual({ done: true, attempts: 2 })
 })
 
@@ -119,6 +119,13 @@ test('progress saved by version 4 loads with the voice the learner chose', () =>
   const progress = read('{"version":4,"nodes":{},"officialExams":{},"mockExams":[],"voice":"thorsten"}')
 
   expect(progress.voice).toBe('thorsten')
+})
+
+test('a learner who had chosen the female Piper voice, Kerstin, hears the female voice that replaced her, Mia', () => {
+  // Ticket #246 replaced the Piper voices with Azure's; the saved choice keeps its meaning.
+  const progress = read('{"version":5,"nodes":{},"officialExams":{},"mockExams":[],"voice":"kerstin"}')
+
+  expect(progress.voice).toBe('mia')
 })
 
 test('progress saved by version 4 loads with its done topics and no saved miss', () => {
@@ -285,7 +292,7 @@ test('what cannot be understood in a saved check, or in the count of older topic
 
 test('a saved voice the app does not offer reads as the starting voice', () => {
   for (const voice of ['"eva-k"', '"mls-5424"', '"robot"', '3', 'null']) {
-    expect(read(`{"version":4,"nodes":{},"voice":${voice}}`).voice).toBe('kerstin')
+    expect(read(`{"version":4,"nodes":{},"voice":${voice}}`).voice).toBe('mia')
   }
 })
 

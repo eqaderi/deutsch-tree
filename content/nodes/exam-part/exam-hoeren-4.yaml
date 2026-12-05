@@ -1,7 +1,7 @@
 # Exam-part list: docs/approvals/phrase-and-exam-part-nodes.md. The file format is described in content/README.md.
 # Goethe-Zertifikat B1, Hören, Teil 4. The format follows the exam; the discussions and the items of both tasks are original.
-# Each line is heard in the voice of its speaker: Thorsten for the man, Kerstin for one woman, eva-k for the other.
-# The woman with the longest turns has eva-k: the MLS voice it replaced (spec #39) babbled on short sentences.
+# Each line is heard in the voice of its speaker: Thorsten for the man, Mia for one woman, Harper for the other.
+# The woman with the longest turns has Harper (before ticket #246, Piper's Eva K: the MLS voice that one replaced, spec #39, babbled on short sentences).
 # Published after a blind review (the review record at the end). A change to a line or an item
 # needs a new review: content/README.md, "Review before publishing".
 id: exam-hoeren-4
@@ -74,8 +74,8 @@ practice:
       - id: a
         title: In der Sendung „Thema am Mittag“ spricht die Moderatorin mit der Köchin Paula Sommer und mit Murat Demir über die Frage „Jeden Tag frisch kochen, muss das sein?“.
         speakers:
-          - { name: Moderatorin, voice: kerstin }
-          - { name: Paula Sommer, voice: eva-k }
+          - { name: Moderatorin, voice: mia }
+          - { name: Paula Sommer, voice: harper }
           - { name: Murat Demir, voice: thorsten }
         lines:
           - speaker: Moderatorin
@@ -184,8 +184,8 @@ practice:
         title: In der Sendung „Radio Forum“ spricht der Moderator mit Sabine Kaya und Anna Lindner über die Frage „Auswandern, ein Traum für alle?“.
         speakers:
           - { name: Moderator, voice: thorsten }
-          - { name: Sabine Kaya, voice: kerstin }
-          - { name: Anna Lindner, voice: eva-k }
+          - { name: Sabine Kaya, voice: mia }
+          - { name: Anna Lindner, voice: harper }
         lines:
           - speaker: Moderator
             text: Guten Abend und willkommen beim „Radio Forum“! Jedes Jahr verlassen viele tausend Menschen Deutschland und beginnen im Ausland ein neues Leben. Darüber spreche ich heute mit Sabine Kaya. Sie hat sechs Jahre in Spanien gelebt und ist letztes Jahr zurückgekommen. Und am Telefon aus Norwegen ist Anna Lindner. Sie wohnt seit drei Jahren in Bergen. Frau Lindner, warum sind Sie damals weggegangen?

@@ -45,7 +45,7 @@ const audioOf = (text: string) =>
     key: `key of ${text}`,
     voice: 'thorsten',
     text,
-    byVoice: { thorsten: `t ${text}`, kerstin: `k ${text}` },
+    byVoice: { thorsten: `t ${text}`, mia: `k ${text}` },
   }) as const
 
 const example = (de: string, en: string, fa: string): HeardExample => ({ de, en, fa, audio: audioOf(de) })

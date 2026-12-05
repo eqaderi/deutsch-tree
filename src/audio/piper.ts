@@ -1,7 +1,8 @@
 /**
- * The voice engines that `pnpm audio:generate` can use.
+ * The Piper voice engine, and a silent one for the fixture content. (The
+ * Azure engine is azure.ts.)
  *
- * `piperVoice` says a text with Piper and encodes it as the format chosen on
+ * `piperVoice` says a text in a Piper voice (`VOICES`, engine "piper") and encodes it as the format chosen on
  * ticket #5: MP3, 48 kbit/s, mono. Piper and the voice models are installed
  * outside the repository; nothing of them is committed. The WAV that Piper
  * writes lives in a temporary folder and is deleted at once.
@@ -19,7 +20,7 @@ import type { Synthesiser } from './generate.ts'
 export interface PiperSetup {
   /** The `piper` command (from the `piper-tts` Python package). */
   piper: string
-  /** The folder that holds `<model>.onnx` and `<model>.onnx.json` for each voice of `VOICES`. */
+  /** The folder that holds `<model>.onnx` and `<model>.onnx.json` for each Piper voice of `VOICES`. */
   voices: string
   /** The `ffmpeg` command. */
   ffmpeg: string
@@ -29,15 +30,16 @@ export interface PiperSetup {
 const MP3_OPTIONS = ['-ac', '1', '-c:a', 'libmp3lame', '-b:a', '48k', '-id3v2_version', '0', '-write_xing', '0']
 
 export function piperVoice({ piper, voices, ffmpeg }: PiperSetup): Synthesiser {
-  return async (item) => {
+  return async ({ voice: id, text }) => {
+    const voice = VOICES[id]
+    if (voice.engine !== 'piper') throw new Error(`The voice ${id} is not a Piper voice.`)
     const folder = await mkdtemp(path.join(tmpdir(), 'deutsch-tree-audio-'))
     try {
       const wav = path.join(folder, 'said.wav')
       const mp3 = path.join(folder, 'said.mp3')
-      const voice = VOICES[item.voice]
       const model = path.join(voices, `${voice.model}.onnx`)
       const speaker = voice.speaker === undefined ? [] : ['--speaker', String(voice.speaker)]
-      await run(piper, ['--model', model, ...speaker, '--output-file', wav], item.text)
+      await run(piper, ['--model', model, ...speaker, '--output-file', wav], text)
       await run(ffmpeg, ['-y', '-loglevel', 'error', '-i', wav, ...MP3_OPTIONS, mp3])
       return await readFile(mp3)
     } finally {

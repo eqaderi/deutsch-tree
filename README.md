@@ -23,7 +23,7 @@ machine `pnpm exec playwright install chromium` for the browser tests.
 | `pnpm test:browser` | Playwright journeys (`tests/browser/*.spec.ts`) against the built site with fixture content. |
 | `pnpm simulate:review-load` | Simulates six months of a learner on the real tree and prints the questions that review brings per day: the average, the highest day, each month. Options try other settings. See [Review: when a learned thing comes back](#review-when-a-learned-thing-comes-back). |
 | `pnpm vocabulary:scope --lists <folder>` | Writes the vocabulary scope list from the extracted word lists, which are not in the repository. `pnpm vocabulary:approval` then rewrites the lists in `docs/approvals/vocabulary-themes.md`. See [content/README.md](content/README.md), "The vocabulary scope list". |
-| `pnpm audio:generate --voices <folder>` | Says every German example and word of the published nodes with Piper, in both voices a learner may choose, and stores it as `content/audio/<key>.mp3`. Says only what is new or changed. Needs Piper and ffmpeg on this computer; nothing else does. See "Audio" below. |
+| `pnpm audio:generate` | Says every German example and word of the published nodes, in both voices a learner may choose (Azure's Mia, and Piper's Thorsten until Azure's Klaus replaces him), and stores it as `content/audio/<key>.mp3`. Says only what is new or changed; stops cleanly at Azure's free limit and goes on at the next run. Needs `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION`, and Piper only for a Piper voice; nothing else does. See "Audio" below. |
 | `pnpm pack:build` | Builds a book the learner owns into one zip, `private/<id>.zip`, which the learner adds in the app; `--folder <pack folder>` zips a pack that is already built. Options and format: [docs/private-packs.md](docs/private-packs.md). See [Running the app at home](#running-the-app-at-home). |
 | `pnpm icons` | Draws the app's PNG icons in `public/icons/` from its one SVG source, `public/icons/icon.svg`, with the browser tests' Chromium. Run it after changing the SVG and commit the PNGs. See [The installable app](#the-installable-app). |
 | `pnpm dev` | Dev server on the real content. Content files reload on save. |
@@ -1019,7 +1019,7 @@ questions before it is published (`pnpm review:pool`) is another thing.
   result shows the chapter's "you can now" line
   (`tests/browser/progress-page.spec.ts`); every fixture chapter has such a
   line. B2 also holds the published
-  listening part `exam-hoeren-3`: two short conversations of Lena (Kerstin)
+  listening part `exam-hoeren-3`: two short conversations of Lena (Mia)
   and Jonas (Thorsten). B2 is the last level, so its
   line ends with the exam. A new fixture node of another kind goes there too,
   so that the counts of the levels above stay as their tests know them.
@@ -1065,23 +1065,25 @@ questions before it is published (`pnpm review:pool`) is another thing.
 ## Audio
 
 - German is heard in a stored voice, never the browser's own speech, so it
-  sounds the same on every device. The voices (ticket #5) are Piper's
-  Thorsten (medium), which says every example and word, and Kerstin (medium),
-  the second voice of a dialogue. The third, `eva-k` (ticket #27, replaced on
-  spec #39), is Piper's Eva K (x_low), for the third speaker of Hören Teil 4:
-  another woman, a little higher than Kerstin (median pitch about 184 Hz to
-  170), darker and slower. It replaced speaker 5424 of Piper's MLS (medium)
-  model, which a speech recogniser (faster-whisper small, ten lines of
-  mock exam 1) got 18 to 31% of the words wrong in, for every female MLS
-  speaker; Eva K 2.2%, as Kerstin (Thorsten 2.9%). Eva K is trained on the
-  M-AILABS Speech Dataset, under a BSD-style licence that asks to keep its
-  copyright notice; the site credits it. They are `VOICES` in
-  `src/content-model/audio.ts`. The format is MP3, 48 kbit/s, mono.
-- **The voice a learner chooses** (ticket #41): Thorsten (male, the main
-  voice and the default) or Kerstin (female), for everything one person
-  says. `CHOOSABLE_VOICES` in `src/content-model/audio.ts`; the choice is
-  `voice` in the progress, set by `chooseVoice` from the switch at the foot
-  of every page (`src/app/VoiceSwitch.tsx`). A line of a dialogue keeps its
+  sounds the same on every device. Since ticket #246 the voices are Azure's
+  MAI-Voice-2.1 voices, chosen by ear from samples of twelve sentences in
+  eight Azure voices and today's Piper ones: **Mia** (female), **Klaus**
+  (male) and **Harper**, a second woman for the third speaker of Hören
+  Teil 4, whose questions ask who said what. They replaced Piper's Kerstin,
+  Thorsten and Eva K (tickets #5, #27, #41, spec #39). Azure's free tier
+  says about 500,000 characters a month and each choosable voice is about
+  306,000, so Mia and Harper were made in December 2026 and Klaus follows
+  in the next month; until then the male voice is still Piper's
+  **Thorsten**. They are `VOICES` in `src/content-model/audio.ts`, each with
+  its engine. The format is MP3, 48 kbit/s, mono.
+- **The voice a learner chooses** (ticket #41): the female voice (Mia, the
+  main voice and the one heard first) or the male voice (Thorsten, then
+  Klaus), for everything one person says. `CHOOSABLE_VOICES` in
+  `src/content-model/audio.ts`; the choice is `voice` in the progress, set
+  by `chooseVoice` from the switch at the foot of every page
+  (`src/app/VoiceSwitch.tsx`). Progress saved with a voice that was
+  replaced reads as the voice of the same kind that replaced it
+  (`FORMER_VOICES`: "kerstin" is Mia). A line of a dialogue keeps its
   speaker's voice whatever the learner chose.
 - The pipeline attaches `audio` (a `Spoken`: `key`, `voice`, `text`) to every
   piece of German that has a play button: each example of a grammar node and
@@ -1092,45 +1094,75 @@ questions before it is published (`pnpm review:pool`) is another thing.
   `key` and `voice` are the main voice's. A play button plays
   `keyFor(audio, voice)`: the chosen voice's file, or for a dialogue line
   (no `byVoice`) its speaker's.
-  `text` is what the voice says: `speakable` in `src/audio/speakable.ts`
-  writes numbers, times, dates, years and amounts as words, because Piper
-  misreads digits ("14:35 Uhr").
+  `text` is what is said, the same for every voice: `speakable` in
+  `src/audio/speakable.ts` writes abbreviations in full ("z. B.") and
+  numbers, times, dates, years and amounts as words, because Piper
+  misreads digits ("14:35 Uhr"). Each voice is then given that text with
+  the respellings of its engine (`respeltFor`; the tables in
+  `src/audio/pronunciations.ts`): Piper's long table of words it misreads
+  ("dschoggen", "Kurrs"), and Azure's short one, since Azure reads German,
+  loanwords included, as German speakers do (checked on ticket #246 with
+  Azure's own speech recogniser).
 - **The key** is the first 16 hex digits of the SHA-256 of
-  `<voice>\n<spoken text>`: `printf 'thorsten\nIch wohne in Berlin.' | shasum -a 256`.
+  `<voice>\n<the words the voice is given>`: `printf 'mia\nIch wohne in Berlin.' | shasum -a 256`.
   It is made from the text and never from the audio, so it is known without
-  Piper, the same words in the same voice are one file wherever they stand,
-  and a changed text gets a new file. The file is `content/audio/<key>.mp3`,
+  a voice engine, the same words in the same voice are one file wherever
+  they stand, and a changed text gets a new file. The file is `content/audio/<key>.mp3`,
   in the site `content/audio/<key>.mp3`.
 - The content check fails for a published node whose spoken item has no file
   in one of its voices (both chosen voices for what one person says, the
   speaker's voice for a dialogue line), and for spoken text that still holds a digit (`src/content-pipeline/audio.ts`).
-  Neither needs Piper, and nor does `pnpm check` or CI. A "coming soon" node
+  Neither needs a voice engine, and nor does `pnpm check` or CI. A "coming soon" node
   needs no audio. The build copies only the files that published nodes play.
-- **Generating.** Piper (`piper-tts`) and the voice files
-  (`de_DE-thorsten-medium.onnx` with its `.onnx.json`, the same for Kerstin)
-  are installed outside the repository, and so is `de_DE-eva_k-x_low.onnx`
-  for the third voice (from rhasspy/piper-voices on Hugging Face). Then:
+- **Generating.** Azure's voices are said by the project's Speech resource
+  on Azure's free tier (F0, in Sweden Central): 500,000 characters a
+  month, about 20 requests a minute, and it refuses rather than charges at
+  the limit. Its key and region are read from two environment variables,
+  which are set in your shell profile (for example `~/.zshrc`), never in
+  the repository, which is public:
 
   ```sh
-  pnpm audio:generate --voices <folder of the .onnx files> --piper <path to piper>
+  export AZURE_SPEECH_KEY="<key 1 of the Speech resource, from the Azure portal>"
+  export AZURE_SPEECH_REGION="swedencentral"
+  ```
+
+  (A `.env` file in the project would need adding to `.gitignore` first.)
+  Then:
+
+  ```sh
+  pnpm audio:generate                      # every voice that has something to say
+  pnpm audio:generate --voices mia,harper  # only these voices
   ```
 
   It says what has no file yet, removes the files no content needs any more
   (also those of a node set back to "coming soon"; they are made again when
-  it is published),
-  and prints each file it makes. `--redo <key>,<key>` says items again when
-  the voice slipped on them (Piper is not repeatable, so a second take often
-  comes out right); `--force` says everything again, after a voice model
-  changed. Commit the MP3 files with the content change. Never commit a WAV
-  (`.gitignore` ignores them), and keep full regenerations rare: each adds
-  the whole audio to the history again.
+  it is published), and prints each file it makes and the characters given
+  to Azure. When Azure asks to slow down, it waits and asks again; when
+  Azure refuses (the month's characters are used up, or it kept asking to
+  slow down), the run stops with every file made kept and nothing removed,
+  and the next run goes on with what is still missing. A Piper voice
+  (Thorsten, until Klaus replaces him) needs Piper (`piper-tts`) and its
+  voice files (`de_DE-thorsten-medium.onnx` with its `.onnx.json`, from
+  rhasspy/piper-voices on Hugging Face) outside the repository:
+  `--piper-voices <folder of the .onnx files> --piper <path to piper>`; a
+  run with nothing to say in Thorsten's voice needs neither.
+  `--redo <key>,<key>` says items again when the voice slipped on them;
+  `--force` says everything again, after a voice changed. Commit the MP3
+  files with the content change. Never commit a WAV (`.gitignore` ignores
+  them), and keep full regenerations rare: each adds the whole audio to the
+  history again.
+- **Klaus, the next month** (after Mia was made in December 2026): put
+  `klaus` in Thorsten's place in `CHOOSABLE_VOICES` and the dialogues'
+  `voice: thorsten`, add `thorsten: 'klaus'` to `FORMER_VOICES`, and run
+  `pnpm audio:generate --voices klaus`; the run removes Thorsten's files
+  once Klaus's are all made.
 - **Size** (measured on ticket #41, on the 8 published sample nodes): what
   one person says is 88 files, 0.86 MB in Thorsten and 0.98 MB in Kerstin
-  (about 10 and 11 KB a file, so Kerstin is about 14% larger); the 19
-  dialogue lines are 1.28 MB. Ticket #5 projected about 200 MB for one voice;
+  (about 10 and 11 KB a file); the 19 dialogue lines are 1.28 MB. Azure's
+  files are the same format (24 kHz instead of Piper's 22 kHz). Ticket #5 projected about 200 MB for one voice;
   with the second voice the whole tree stays under about 430 MB (43%),
   under half of GitHub Pages' 1 GB.
-- **Fixture content** gets a silent file per item, without Piper:
+- **Fixture content** gets a silent file per item, without a voice engine:
   `pnpm audio:generate --content tests/fixtures/content --silent`. A test
   that changes spoken German of a fixture node compiles with
   `compileContent(dir, { requireAudio: false })`, unless audio is what it tests.
@@ -1147,17 +1179,17 @@ questions before it is published (`pnpm review:pool`) is another thing.
   page plays.
 - **A second voice: the lines of a conversation.** A text to hear in a
   listening part names its speakers, each with a voice (`voiceSchema` from
-  `src/content-model/audio.ts`: `voice: kerstin`), and `compileTaskText`
+  `src/content-model/audio.ts`: `voice: mia`), and `compileTaskText`
   gives each line `audio: spokenBy(line.text, <its speaker's voice>)`, with no `byVoice`. Anything
   in a compiled node that carries `audio` is found by `spokenItems`, so the
   command generates it, the check asks for its file and the build ships it
   with no other change; a mock exam's lines are found the same way
   (`spokenInBundle`). Two speakers of a text may not share a voice, so Hören
   Teil 4 uses all three.
-- The licence of the Kerstin voice asks for a credit (Hi-Fi TTS, NVIDIA;
-  reader Cori Samuel), and so does the Eva K voice (the M-AILABS Speech
-  Dataset, BSD-style: its copyright notice is kept; read from LibriVox). It is `voiceCredit` in the
-  strings, at the foot of every page.
+- The voices are named at the foot of every page (`voiceCredit` in the
+  strings): a credit, and a note that the German is said by a machine.
+  Kerstin's and Eva K's licences asked for a credit of their datasets;
+  with their files gone, it went too.
 
 ## Running the app at home
 

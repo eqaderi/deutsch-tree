@@ -210,7 +210,7 @@ test('the feedback to a written question about a word has the play button of the
     await word.getByRole('button', { name: 'Listen' }).click()
     played += 1
     await expect.poll(async () => (await heard()).played).toHaveLength(played)
-    expect((await heard()).played.at(-1)).toBe(audioFile(keyFor(recording, 'kerstin')))
+    expect((await heard()).played.at(-1)).toBe(audioFile(keyFor(recording, 'mia')))
     await goOn(page)
   }
   expect((await heard()).builtInSpeech).toEqual([])

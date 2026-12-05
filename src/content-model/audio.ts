@@ -2,67 +2,84 @@
  * Audio in the content model: the voices German is spoken in, and what a
  * piece of German that the learner can hear carries in the compiled bundle.
  *
- * The voices were chosen on ticket #5: Piper's Thorsten (medium) reads
- * everything, and Kerstin (medium) is the second voice of a dialogue. A
- * third voice, for the radio discussion of three people in Hören, Teil 4,
- * was added on ticket #27 and replaced on spec #39 by Piper's Eva K (x_low),
- * because the MLS speaker it was could hardly be understood. Since
- * ticket #41 the learner chooses Thorsten or Kerstin for everything that one
- * person says (`CHOOSABLE_VOICES`); a dialogue keeps its speakers' voices.
+ * The voices were chosen by ear on ticket #246 (2026-12-05), from Azure's
+ * MAI-Voice-2.1 voices, which replaced the Piper voices of tickets #5, #27
+ * and #41 and spec #39: Mia is the female voice (in place of Piper's
+ * Kerstin), Klaus the male one (in place of Thorsten), and Harper the third
+ * voice of the radio discussion of three people in Hören, Teil 4 (in place
+ * of Eva K). Azure's free tier says about 500,000 characters a month and
+ * each choosable voice is about 306,000, so Klaus is made in the month after
+ * Mia; until then the male voice is still Piper's Thorsten. The learner
+ * chooses the female or the male voice for everything that one person says
+ * (`CHOOSABLE_VOICES`); a dialogue keeps its speakers' voices.
  */
 import { z } from 'zod'
 
-export const VOICE_IDS = ['thorsten', 'kerstin', 'eva-k'] as const
+export const VOICE_IDS = ['mia', 'thorsten', 'harper', 'klaus'] as const
 /** A voice by name. A content field that names who speaks takes one of these (`voiceSchema`). */
 export type VoiceId = (typeof VOICE_IDS)[number]
 
-/** For a content field that says who speaks a line: `voice: kerstin`. */
+/** For a content field that says who speaks a line: `voice: mia`. */
 export const voiceSchema = z.enum(VOICE_IDS)
 
 /**
  * The voices a learner may choose for everything one person says (examples,
  * words, phrases, mistakes): the main voice first, then the second. The
  * choice is part of the learner's progress (`voice`). Every such piece of
- * German has a file in each of them.
+ * German has a file in each of them. When Klaus's files are made, he takes
+ * Thorsten's place here and in `FORMER_VOICES`.
  */
-export const CHOOSABLE_VOICES = ['thorsten', 'kerstin'] as const
+export const CHOOSABLE_VOICES = ['mia', 'thorsten'] as const
 export type ChoosableVoice = (typeof CHOOSABLE_VOICES)[number]
 
 /**
  * The main voice: the one a piece of German is filed under first, and the
  * voice of a dialogue line whose speaker the text gives no voice.
  */
-export const DEFAULT_VOICE: ChoosableVoice = 'thorsten'
+export const DEFAULT_VOICE: ChoosableVoice = 'mia'
 
-/** What a learner hears who has chosen nothing: the female voice, the clearer of the two. */
-export const STARTING_VOICE: ChoosableVoice = 'kerstin'
+/** What a learner hears who has chosen nothing: the female voice. */
+export const STARTING_VOICE: ChoosableVoice = 'mia'
 
-export interface Voice {
+/**
+ * A voice a learner could choose before, and the voice of the same kind that
+ * says it now: progress saved with "kerstin" (the female Piper voice before
+ * ticket #246) means Mia.
+ */
+export const FORMER_VOICES: Readonly<Record<string, ChoosableVoice>> = { kerstin: 'mia' }
+
+/** A voice of Azure's Speech service, asked over its REST interface (`src/audio/azure.ts`). */
+export interface AzureVoice {
+  engine: 'azure'
+  /** The voice's name in Azure: `de-DE-Mia:MAI-Voice-2.1`. */
+  name: string
+}
+
+/** A Piper voice, said on the maintainer's computer (`src/audio/piper.ts`). */
+export interface PiperVoice {
+  engine: 'piper'
   /** The Piper voice model, as the files `<model>.onnx` and `<model>.onnx.json` are named. */
   model: string
   /** Of a model with many speakers: the number Piper gives the one that speaks (`piper --speaker`). */
   speaker?: number
-  /** Whether the site must credit the voice; the credit line itself is an interface string (`voiceCredit`). */
-  needsCredit: boolean
 }
 
+export type Voice = AzureVoice | PiperVoice
+/** Which engine says a voice: each has its own respellings (`src/audio/pronunciations.ts`). */
+export type VoiceEngine = Voice['engine']
+
 /**
- * The voices. Thorsten and Kerstin are CC0. Kerstin is trained on top of a
- * model made from Hi-Fi TTS (CC BY 4.0, NVIDIA; reader Cori Samuel), so the
- * site credits it. Eva K is trained on the M-AILABS Speech Dataset (a
- * BSD-style licence that asks to keep its copyright notice; read from
- * LibriVox audiobooks), so the site credits it too. It is another woman than
- * Kerstin, a little higher (median pitch about 184 Hz to Kerstin's 170) and
- * darker, slower and plainer (16 kHz), so three speakers of one text are
- * told apart by ear, and as easy to understand as Kerstin (spec #39: 2.2%
- * word errors of a speech recogniser on ten lines, as Kerstin; the MLS
- * speakers 18 to 31%). Changing a voice's model keeps its audio keys:
- * regenerate with `--force`.
+ * The voices. Mia, Harper and Klaus are Azure's MAI-Voice-2.1 voices, made
+ * on the free tier (F0) of the project's Speech resource (README, "Audio").
+ * Thorsten is Piper's Thorsten (medium), CC0, until Klaus replaces him.
+ * Changing a voice's model or name keeps its audio keys: regenerate with
+ * `--force`.
  */
 export const VOICES: Readonly<Record<VoiceId, Voice>> = {
-  thorsten: { model: 'de_DE-thorsten-medium', needsCredit: false },
-  kerstin: { model: 'de_DE-kerstin-medium', needsCredit: true },
-  'eva-k': { model: 'de_DE-eva_k-x_low', needsCredit: true },
+  mia: { engine: 'azure', name: 'de-DE-Mia:MAI-Voice-2.1' },
+  thorsten: { engine: 'piper', model: 'de_DE-thorsten-medium' },
+  harper: { engine: 'azure', name: 'de-DE-Harper:MAI-Voice-2.1' },
+  klaus: { engine: 'azure', name: 'de-DE-Klaus:MAI-Voice-2.1' },
 }
 
 /**
@@ -70,10 +87,14 @@ export const VOICES: Readonly<Record<VoiceId, Voice>> = {
  * of the file that holds it.
  */
 export interface SpokenFile {
-  /** A hash of the voice and the spoken text, so the same words in the same voice are one file. */
+  /** A hash of the voice and the words its engine is given, so the same words in the same voice are one file. */
   key: string
   voice: VoiceId
-  /** The text as the voice says it: numbers written as words. It may differ from the text shown. */
+  /**
+   * The text as it is said: numbers written as words, abbreviations in full.
+   * It may differ from the text shown. Each voice's engine is given it with
+   * its own respellings (`respeltFor` in `src/audio/speakable.ts`).
+   */
   text: string
 }
 

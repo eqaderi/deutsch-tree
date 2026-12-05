@@ -5,15 +5,15 @@ import { expect, test } from './test.ts'
 
 /**
  * The voice a learner chooses for everything one person says: the male
- * voice (Thorsten) or the female voice (Kerstin). A conversation keeps the
+ * voice (Thorsten) or the female voice (Mia). A conversation keeps the
  * voices of its speakers. The keys are pinned in the pipeline's tests
  * (tests/content-pipeline/audio.test.ts).
  */
 
 /** "Ich wohne in Berlin.", the first example of grammar-001, in each voice. */
-const ICH_WOHNE_IN_BERLIN = { thorsten: '16af11d6bd373d3d', kerstin: '7610892bd4157192' }
+const ICH_WOHNE_IN_BERLIN = { thorsten: '16af11d6bd373d3d', mia: '8300469c1218c061' }
 /** "der Tisch", the first word of vocabulary-fixture-home, in each voice. */
-const DER_TISCH = { thorsten: 'a22a5e6927988b84', kerstin: '84bae78c624b0298' }
+const DER_TISCH = { thorsten: 'a22a5e6927988b84', mia: '7e993b0d8718a77e' }
 
 const voiceSetting = (page: Page, name = 'Voice') => page.getByRole('contentinfo').getByRole('group', { name })
 const firstExample = (page: Page) => page.getByRole('region', { name: 'Examples' }).getByRole('listitem').first()
@@ -21,7 +21,7 @@ const firstExample = (page: Page) => page.getByRole('region', { name: 'Examples'
 test('the voice is chosen at the foot of every page, and the female voice is chosen at first', async ({ page }) => {
   for (const address of ['./', './#/node/grammar-001', './#/backup']) {
     await page.goto(address)
-    await expect(voiceSetting(page).getByRole('button', { name: 'Female (Kerstin)' })).toHaveAttribute(
+    await expect(voiceSetting(page).getByRole('button', { name: 'Female (Mia)' })).toHaveAttribute(
       'aria-pressed',
       'true',
     )
@@ -37,7 +37,7 @@ test('with the male voice chosen, every play button plays Thorsten, also after a
   await page.goto('./#/node/grammar-001')
 
   await firstExample(page).getByRole('button', { name: 'Listen' }).click()
-  await expect.poll(() => asked).toEqual([`audio/${ICH_WOHNE_IN_BERLIN.kerstin}.mp3`])
+  await expect.poll(() => asked).toEqual([`audio/${ICH_WOHNE_IN_BERLIN.mia}.mp3`])
 
   await voiceSetting(page).getByRole('button', { name: 'Male (Thorsten)' }).click()
   await firstExample(page).getByRole('button', { name: 'Listen' }).click()
@@ -72,14 +72,8 @@ test('the voice setting is named in Persian and in German', async ({ page }) => 
 
   await page.getByRole('button', { name: 'فارسی' }).click()
   // The names stay in Latin letters, kept apart from the Persian around them.
-  await expect(voiceSetting(page, 'صدا').getByRole('button')).toHaveText([
-    /^مرد \(.?Thorsten.?\)$/,
-    /^زن \(.?Kerstin.?\)$/,
-  ])
+  await expect(voiceSetting(page, 'صدا').getByRole('button')).toHaveText([/^زن \(.?Mia.?\)$/, /^مرد \(.?Thorsten.?\)$/])
 
   await page.getByRole('button', { name: 'Deutsch' }).click()
-  await expect(voiceSetting(page, 'Stimme').getByRole('button')).toHaveText([
-    'Männlich (Thorsten)',
-    'Weiblich (Kerstin)',
-  ])
+  await expect(voiceSetting(page, 'Stimme').getByRole('button')).toHaveText(['Weiblich (Mia)', 'Männlich (Thorsten)'])
 })

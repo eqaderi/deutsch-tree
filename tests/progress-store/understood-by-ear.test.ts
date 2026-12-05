@@ -94,7 +94,7 @@ test('text saved by every earlier version loads with no sentence understood by e
     '{"version":3,"nodes":{},"officialExams":{},"mockExams":[]}',
     '{"version":4,"nodes":{},"officialExams":{},"mockExams":[],"voice":"thorsten"}',
     // Version 5 as it was written before it counted sentences.
-    '{"version":5,"nodes":{"grammar-001":{"done":true,"attempts":1}},"officialExams":{},"mockExams":[],"voice":"kerstin","review":{"grammar-001":{"questions":{"q2":[0,20793,0,20792]}}}}',
+    '{"version":5,"nodes":{"grammar-001":{"done":true,"attempts":1}},"officialExams":{},"mockExams":[],"voice":"mia","review":{"grammar-001":{"questions":{"q2":[0,20793,0,20792]}}}}',
   ]) {
     const progress = read(text)
     expect(sentencesUnderstoodByEar(progress), text).toBe(0)

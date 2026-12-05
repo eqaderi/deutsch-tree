@@ -11,7 +11,7 @@
  *   in each voice the learner may choose, a line of a dialogue in its
  *   speaker's. `pnpm audio:generate` makes the missing ones.
  *
- * Neither rule needs Piper: the key is a hash of the text and the voice.
+ * Neither rule needs a voice engine: the key is a hash of the voice and its words.
  */
 import { readdir } from 'node:fs/promises'
 import path from 'node:path'

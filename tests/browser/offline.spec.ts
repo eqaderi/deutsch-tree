@@ -16,7 +16,7 @@ import { expect, test } from './test.ts'
 test.use({ serviceWorkers: 'allow' })
 
 /** The audio of "Ich wohne in Berlin.", the first example of the fixture node grammar-001 (see audio.spec.ts). */
-const ICH_WOHNE_IN_BERLIN = 'audio/7610892bd4157192.mp3'
+const ICH_WOHNE_IN_BERLIN = 'audio/8300469c1218c061.mp3'
 
 test('after a first visit, with no connection, another topic opens, its German plays and search finds topics', async ({
   page,

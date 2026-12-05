@@ -1,5 +1,14 @@
 import { expect, test } from 'vitest'
-import { speakable } from '../../src/audio/speakable.ts'
+import { respeltFor, speakable } from '../../src/audio/speakable.ts'
+
+/**
+ * The words Piper's Thorsten is given for a text: what these tests were
+ * first written for (Piper, ticket #5 onwards). Azure's voices are given the
+ * same text without Piper's respellings (the tests at the end).
+ */
+const saidByThorsten = (text: string) => respeltFor('thorsten', speakable(text))
+/** The words Azure's Mia is given. */
+const saidByMia = (text: string) => respeltFor('mia', speakable(text))
 
 /**
  * Piper reads "14:35 Uhr" as "14 Uhr 5 und 30 Uhr" (ticket #5), so every
@@ -8,7 +17,7 @@ import { speakable } from '../../src/audio/speakable.ts'
  */
 
 test('a sentence without numbers is spoken as written, with its spaces tidied', () => {
-  expect(speakable('  Ich wohne\n in Berlin. ')).toBe('Ich wohne in Berlin.')
+  expect(saidByThorsten('  Ich wohne\n in Berlin. ')).toBe('Ich wohne in Berlin.')
 })
 
 test.each([
@@ -28,27 +37,27 @@ test.each([
   ['Berlin hat 3700000 Einwohner.', 'Berlin hat drei Millionen siebenhunderttausend Einwohner.'],
   ['Das kostet 1000000 Euro.', 'Das kostet eine Million Euro.'],
 ])('the number in "%s" is spoken as a word', (written, spoken) => {
-  expect(speakable(written)).toBe(spoken)
+  expect(saidByThorsten(written)).toBe(spoken)
 })
 
 test.each([
   ['Ich bin 1990 geboren.', 'Ich bin neunzehnhundertneunzig geboren.'],
   ['Im Jahr 2024 ziehe ich um.', 'Im Jahr zweitausendvierundzwanzig ziehe ich um.'],
 ])('a year in "%s" is spoken as a year', (written, spoken) => {
-  expect(speakable(written)).toBe(spoken)
+  expect(saidByThorsten(written)).toBe(spoken)
 })
 
 test.each([
   ['Hier wohnen 1500 Menschen.', 'Hier wohnen tausendfünfhundert Menschen.'],
   ['Der Saal hat 1200 Plätze.', 'Der Saal hat tausendzweihundert Plätze.'],
 ])('a number from 1100 to 1999 before a noun in "%s" is a count, not a year', (written, spoken) => {
-  expect(speakable(written)).toBe(spoken)
+  expect(saidByThorsten(written)).toBe(spoken)
 })
 
 test.each(['Ich habe 1 Bruder.', 'Ich habe 1 Schwester.'])(
   'a 1 before a noun in "%s" stays a digit, since its ending depends on the noun',
   (written) => {
-    expect(speakable(written)).toMatch(/\d/)
+    expect(saidByThorsten(written)).toMatch(/\d/)
   },
 )
 
@@ -60,7 +69,7 @@ test.each([
   ['Ich komme um 1 Uhr.', 'Ich komme um ein Uhr.'],
   ['Wir essen um 12 Uhr.', 'Wir essen um zwölf Uhr.'],
 ])('the time in "%s" is spoken as a time', (written, spoken) => {
-  expect(speakable(written)).toBe(spoken)
+  expect(saidByThorsten(written)).toBe(spoken)
 })
 
 test.each([
@@ -72,7 +81,7 @@ test.each([
   ['Alles ist 20 % billiger.', 'Alles ist zwanzig Prozent billiger.'],
   ['Alles ist 20% billiger.', 'Alles ist zwanzig Prozent billiger.'],
 ])('the amount in "%s" is spoken with its unit', (written, spoken) => {
-  expect(speakable(written)).toBe(spoken)
+  expect(saidByThorsten(written)).toBe(spoken)
 })
 
 test.each([
@@ -89,7 +98,7 @@ test.each([
   ['Wir fahren vom 3. bis zum 5. Mai weg.', 'Wir fahren vom dritten bis zum fünften Mai weg.'],
   ['Der Kurs ist vom 3.–5. Mai.', 'Der Kurrs ist vom dritten bis fünften Mai.'],
 ])('the date in "%s" is spoken with an ordinal', (written, spoken) => {
-  expect(speakable(written)).toBe(spoken)
+  expect(saidByThorsten(written)).toBe(spoken)
 })
 
 test.each([
@@ -105,18 +114,18 @@ test.each([
   ['Mein Sohn ist in der 4. Klasse.', 'Mein Sohn ist in der vierten Klasse.'],
   ['Sie gewinnt den 1. Preis.', 'Sie gewinnt den ersten Preis.'],
 ])('the ordinal before a noun in "%s" is spoken with the ending of its place', (written, spoken) => {
-  expect(speakable(written)).toBe(spoken)
+  expect(saidByThorsten(written)).toBe(spoken)
 })
 
 test.each([
   ['Mein Sohn ist 3. Seine Schwester ist 5.', 'Mein Sohn ist drei. Seine Schwester ist fünf.'],
   ['Ich zähle bis 3. Dann komme ich.', 'Ich zähle bis drei. Dann komme ich.'],
 ])('a number that ends a sentence in "%s" is no ordinal, although a capital follows', (written, spoken) => {
-  expect(speakable(written)).toBe(spoken)
+  expect(saidByThorsten(written)).toBe(spoken)
 })
 
 test('a number in a form this does not know stays as written, so the content check can name it', () => {
-  expect(speakable('Wir treffen uns am 3.5.2025.')).toMatch(/\d/)
+  expect(saidByThorsten('Wir treffen uns am 3.5.2025.')).toMatch(/\d/)
 })
 
 /**
@@ -302,13 +311,13 @@ test.each([
   ['Ich habe ein Abo beim Streamingdienst.', 'Ich habe ein Abo beim Striemingdienst.'],
   ['Alle Mitarbeiterinnen sind im Gespräch.', 'Alle Mitarbeiterrinnen sind im Gespräch.'],
 ])('a word the voice misreads in "%s" is respelt for the voice', (written, spoken) => {
-  expect(speakable(written)).toBe(spoken)
+  expect(saidByThorsten(written)).toBe(spoken)
 })
 
 test.each(['Ich habe Halsschmerzen.', 'Er geht ins Fitnessstudio.', 'Sie ist fitter als ich.', 'Der Iceberg.'])(
   'only the whole word is respelt, not a word it is part of: "%s" is spoken as written',
   (written) => {
-    expect(speakable(written)).toBe(written)
+    expect(saidByThorsten(written)).toBe(written)
   },
 )
 
@@ -339,11 +348,11 @@ test.each([
   ['o.k.', 'o-keh'],
   ['Ist es o.k., wenn ich das Fenster aufmache?', 'Ist es o-keh, wenn ich das Fenster aufmache?'],
 ])('the abbreviation in "%s" is spoken as its words', (written, spoken) => {
-  expect(speakable(written)).toBe(spoken)
+  expect(saidByThorsten(written)).toBe(spoken)
 })
 
 test('a letter with a full stop that is no abbreviation is left as written', () => {
-  expect(speakable('Das ist Herr Z. Bauer.')).toBe('Das ist Herr Z. Bauer.')
+  expect(saidByThorsten('Das ist Herr Z. Bauer.')).toBe('Das ist Herr Z. Bauer.')
 })
 
 /**
@@ -365,5 +374,36 @@ test.each([
   ['Dein … / Deine …', 'Dein, / Deine'],
   ['Moment mal ... Sandra?', 'Moment mal, Sandra?'],
 ])('the gap "…" in "%s" is a pause, not words run together', (written, spoken) => {
-  expect(speakable(written)).toBe(spoken)
+  expect(saidByThorsten(written)).toBe(spoken)
+})
+
+/**
+ * Azure's voices read German as German speakers do, loanwords and stress
+ * included (ticket #246), so they get the plain words: Piper's respellings
+ * would make them worse ("Smart-fohn", "Passel"). Abbreviations and numbers
+ * are written out for every voice.
+ */
+test.each([
+  ['Ich gehe joggen.', 'Ich gehe joggen.'],
+  ['Der Kurs beginnt um 9:00 Uhr.', 'Der Kurs beginnt um neun Uhr.'],
+  ['Mein Smartphone ist kaputt.', 'Mein Smartphone ist kaputt.'],
+  ['Ich bin wieder fit.', 'Ich bin wieder fit.'],
+  ['Wir fahren mit dem ICE.', 'Wir fahren mit dem ICE.'],
+  ['Ich esse gern Obst, z. B. Äpfel.', 'Ich esse gern Obst, zum Beispiel Äpfel.'],
+  ['Es kostet ca. 10 Euro.', 'Es kostet circa zehn Euro.'],
+  ['Im Koffer sind Hosen, Socken usw.', 'Im Koffer sind Hosen, Socken und so weiter.'],
+  ['Wir brauchen Brot, Milch etc.', 'Wir brauchen Brot, Milch et cetera.'],
+  ['Ist es o.k., wenn ich das Fenster aufmache?', 'Ist es okay, wenn ich das Fenster aufmache?'],
+  // Heard with Azure's speech recogniser on ticket #246: the floors on signs are read out in full, as
+  // Piper says them, and a slash between two choices is a pause, not "Schrägstrich".
+  ['Die Rezeption ist im EG, gleich links.', 'Die Rezeption ist im Erdgeschoss, gleich links.'],
+  ['das OG', 'das Obergeschoss'],
+  ['das UG', 'das Untergeschoss'],
+  ['Dein … / Deine …', 'Dein, Deine'],
+])('an Azure voice is given "%s" with plain words', (written, said) => {
+  expect(saidByMia(written)).toBe(said)
+})
+
+test('the text kept with the audio is the same for every voice: abbreviations and numbers written out, nothing respelt', () => {
+  expect(speakable('Der Kurs ist z. B. um 9:00 Uhr.')).toBe('Der Kurs ist zum Beispiel um neun Uhr.')
 })

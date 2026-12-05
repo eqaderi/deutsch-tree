@@ -114,9 +114,9 @@ export const fa: Strings = {
   stopListening: 'توقف',
   audioFailed: 'صدا پخش نشد.',
   voice: 'صدا',
-  voiceNames: { thorsten: `مرد (${german('Thorsten')})`, kerstin: `زن (${german('Kerstin')})` },
-  // The names in Latin letters read left to right; the hyphen of Hi-Fi does not break the line.
-  voiceCredit: `صدای آلمانی: صداهای ${german('Thorsten')}، ${german('Kerstin')} و ${german('Eva K')} از ${german('Piper')}. صدای ${german('Kerstin')} بر اساس ${german('Hi‑Fi TTS')} از ${german('NVIDIA')}، با مجوز ${german('CC BY 4.0')} و با صدای ${german('Cori Samuel')} ساخته شده است. صدای ${german('Eva K')} بر اساس ${german('M-AILABS Speech Dataset')}، ${german('Copyright (c) 2017-2019 by the original creators @ M-AILABS')} و ${german('(c) 2020 I. Celeste Aurora Solak')}، با مجوزی از نوع ${german('BSD')} و از کتاب‌های صوتی ${german('LibriVox')} ساخته شده است.`,
+  voiceNames: { mia: `زن (${german('Mia')})`, thorsten: `مرد (${german('Thorsten')})` },
+  // The names in Latin letters read left to right.
+  voiceCredit: `صدای آلمانی: صداهای ${german('Mia')} و ${german('Harper')} از ${german('Microsoft Azure')} و صدای ${german('Thorsten')} از ${german('Piper')}.`,
   commonMistakes: 'اشتباه‌های رایج',
   wrong: 'غلط',
   right: 'درست',
