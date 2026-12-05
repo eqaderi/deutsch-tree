@@ -47,9 +47,9 @@ export function RoundRun({ nodeId, round, focusOnStart = false, onAnswer, onFini
   /** The answer being given to the question on screen. */
   const [draft, setDraft] = useState<Answer | undefined>(undefined)
   /** How many answers of the round the learner has gone on from. One more than that has its feedback on screen. */
-  const [passed, setPassed] = useState(round.answered.length)
+  const [seen, setSeen] = useState(round.answered.length)
 
-  const checked = round.answered.length > passed ? round.answered.at(-1) : undefined
+  const checked = round.answered.length > seen ? round.answered.at(-1) : undefined
   const asked = checked
     ? { place: checked.place, question: round.questions[checked.place] }
     : (roundQuestion(round) ?? { place: -1, question: undefined })
@@ -58,12 +58,12 @@ export function RoundRun({ nodeId, round, focusOnStart = false, onAnswer, onFini
 
   // A new question takes the place of the old one: take the keyboard and a screen reader to it.
   const heading = useRef<HTMLHeadingElement>(null)
-  const focusedAt = useRef(focusOnStart ? -1 : passed)
+  const focusedAt = useRef(focusOnStart ? -1 : seen)
   useEffect(() => {
-    if (focusedAt.current === passed) return
-    focusedAt.current = passed
+    if (focusedAt.current === seen) return
+    focusedAt.current = seen
     heading.current?.focus()
-  }, [passed])
+  }, [seen])
 
   // The feedback appears under the question: bring it into view, and put the keyboard on the button
   // that goes on. The fields of the question are switched off by then, so the focus cannot stay there.
@@ -115,7 +115,7 @@ export function RoundRun({ nodeId, round, focusOnStart = false, onAnswer, onFini
             onFinish()
           } else {
             setDraft(undefined)
-            setPassed(round.answered.length)
+            setSeen(round.answered.length)
           }
         }}
         // A key held down must not go on from the feedback before it was read.
@@ -127,7 +127,7 @@ export function RoundRun({ nodeId, round, focusOnStart = false, onAnswer, onFini
           {/* Once checked, the answer stands as it was given and cannot be changed. */}
           <fieldset className="question-lock" disabled={isChecked}>
             <QuestionView
-              key={passed}
+              key={seen}
               question={question}
               answer={checked ? checked.answer : draft}
               onAnswer={setDraft}
