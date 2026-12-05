@@ -18,6 +18,7 @@ import { TestPage } from './TestPage.tsx'
 import { TreePage } from './TreePage.tsx'
 import { UpdateLine } from './UpdateLine.tsx'
 import { VoiceSwitch } from './VoiceSwitch.tsx'
+import { WeakPointsPage } from './WeakPointsPage.tsx'
 
 // The private exam view loads only when it is opened: it brings PDF.js and the pack format's checks.
 const PacksPage = lazy(() => import('./PacksPage.tsx').then((module) => ({ default: module.PacksPage })))
@@ -41,6 +42,7 @@ const router = createHashRouter([
           { path: 'search', element: <SearchPage /> },
           { path: 'overview', element: <OverviewPage /> },
           { path: 'backup', element: <BackupPage /> },
+          { path: 'weak-points', element: <WeakPointsPage /> },
           { path: 'checkpoint/:level', element: <CheckpointPage /> },
           { path: 'readiness', element: <ReadinessPage /> },
           { path: 'mock-exams', element: <MockExamsPage /> },

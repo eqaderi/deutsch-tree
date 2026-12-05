@@ -2308,6 +2308,32 @@ main.wrap {
   flex: 1;
 }
 
+/* ---------- weak points ---------- */
+
+/* One topic's weak points: its name, which leads to its page, and under it each question or word on a card. */
+.weak-points ul {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.weak-points li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  border-radius: var(--radius-card);
+  padding: 10px 12px;
+  background: var(--raised);
+  overflow-wrap: anywhere;
+}
+
+.weak-point-text {
+  font-size: 17px;
+}
+
 /* ---------- exam part: its page ---------- */
 
 /*
@@ -2962,7 +2988,8 @@ a.strip-end {
   order: 3;
   flex-basis: 100%;
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 0 8px;
 }
 
 @media (min-width: 640px) {

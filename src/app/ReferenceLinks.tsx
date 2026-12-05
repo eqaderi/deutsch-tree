@@ -2,8 +2,8 @@ import { NavLink } from 'react-router'
 import { useLanguage } from '../language/index.tsx'
 
 /**
- * The way to the two reference pages, on every page: search, and all
- * grammar at a glance.
+ * The way to the pages beside the tree, on every page: search, all grammar
+ * at a glance, and the learner's weak points.
  */
 export function ReferenceLinks() {
   const { strings } = useLanguage()
@@ -14,6 +14,9 @@ export function ReferenceLinks() {
       </NavLink>
       <NavLink to="/overview">
         <span>{strings.allGrammar}</span>
+      </NavLink>
+      <NavLink to="/weak-points">
+        <span>{strings.weakPoints}</span>
       </NavLink>
     </nav>
   )

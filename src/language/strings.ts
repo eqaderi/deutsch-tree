@@ -301,6 +301,20 @@ export const en = {
   ofTotalRightAtFirstTry: (total: number) => `of ${total} right at the first try`,
   missedAtFirstTry: 'Missed at the first try',
   newRound: 'New round',
+  // The weak points: the questions and words missed in a round, listed by topic, and practice of them.
+  /** The link to the page, on every page. */
+  weakPoints: 'Weak points',
+  weakPointsTitle: 'Your weak points',
+  weakPointsIntro:
+    'The questions and words you missed in a round. One leaves this list when you have answered it right on two later days.',
+  noWeakPoints: 'You have no weak points now.',
+  practiseWeakPoints: 'Practise your weak points',
+  /** Beside a weak point that was answered right on one later day: one more such day and it leaves the list. */
+  rightOnOneDay: 'Right on one day so far',
+  practiceFinished: 'Practice finished',
+  practiceCounts:
+    'A weak point leaves the list when you have answered it right on two later days. Two right answers on one day count once.',
+  backToWeakPoints: 'Back to your weak points',
   wrongAnswers: 'Wrong answers',
   yourAnswer: 'Your answer',
   /** In place of an answer that was not given. */

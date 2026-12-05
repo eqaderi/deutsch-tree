@@ -1,5 +1,7 @@
 import { expect, test } from 'vitest'
+import type { Question } from '../../src/content-model/index.ts'
 import {
+  applyAnswer,
   applyAttempt,
   applyEnteredScore,
   emptyProgress,
@@ -7,8 +9,12 @@ import {
   isDone,
   officialExamScores,
   recordOfficialExamScores,
+  vocabularyPool,
+  weakPoints,
 } from '../../src/learning-engine/index.ts'
 import { createProgressStore, type KeyValueStorage } from '../../src/progress-store/index.ts'
+import { questions } from '../learning-engine/questions.ts'
+import { LAMPE, TISCH } from '../learning-engine/words.ts'
 
 /** Browser storage as the store sees it: text kept under a key. */
 function browserStorage(saved: Record<string, string> = {}): KeyValueStorage & { saved: Record<string, string> } {
@@ -46,6 +52,37 @@ test('saved progress carries a version number', () => {
 
   const [text] = Object.values(storage.saved)
   expect(JSON.parse(text ?? '')).toMatchObject({ version: expect.any(Number) })
+})
+
+test('saved misses are still there when the app starts again, with their days', () => {
+  const [q1, q2] = questions(2) as [Question, Question]
+  const [tisch] = vocabularyPool([TISCH, LAMPE]) as [Question]
+  const storage = browserStorage()
+  const store = createProgressStore(storage)
+  store.update((progress) => applyAnswer(progress, 'grammar-001', q1, 'miss', 20792))
+  store.update((progress) => applyAnswer(progress, 'grammar-001', q2, 'miss', 20792))
+  store.update((progress) => applyAnswer(progress, 'grammar-001', q2, 'right', 20795))
+  store.update((progress) => applyAnswer(progress, 'vocabulary-home', tisch, 'miss', 20792))
+
+  const afterReload = createProgressStore(storage).get()
+
+  expect(afterReload).toEqual(store.get())
+  expect(weakPoints(afterReload).map((point) => [point.nodeId, point.key, point.review.due])).toEqual([
+    ['grammar-001', 'q1', 20793],
+    ['grammar-001', 'q2', 20798],
+    ['vocabulary-home', 'Tisch', 20793],
+  ])
+})
+
+test('what is in review is saved compactly: a few numbers for each thing', () => {
+  const [q1] = questions(1) as [Question]
+  const storage = browserStorage()
+
+  createProgressStore(storage).update((progress) => applyAnswer(progress, 'grammar-001', q1, 'miss', 20792))
+
+  expect(storage.saved['deutsch-tree:progress']).toBe(
+    '{"version":5,"nodes":{},"officialExams":{},"mockExams":[],"voice":"kerstin","review":{"grammar-001":{"questions":{"q1":[0,20793,0,20792]}}}}',
+  )
 })
 
 test('progress saved by version 1 of the app loads', () => {

@@ -20,6 +20,9 @@ import { typedAnswer } from './questions.ts'
 import { seededRandom } from './random.ts'
 import { BETT, LAMPE, STUHL, TISCH, TUER, word } from './words.ts'
 
+/** The day of every round here: these tests are not about days. */
+const DAY = 1000
+
 /** The questions that ask for each of the words in German, in the order of the words. */
 function intoGerman(words: VocabularyWord[]): Question[] {
   return vocabularyPool(words).filter((question) => question.type === 'word-for-meaning')
@@ -82,7 +85,7 @@ test('right at the second try counts as right for the round: the question does n
   round = answerRound(round, 'die Lampe')
   round = answerRound(round, 'der Stuhl')
   expect(roundEnded(round)).toBe(true)
-  expect(isDone(applyRound(emptyProgress(), 'vocabulary-001', round), 'vocabulary-001')).toBe(true)
+  expect(isDone(applyRound(emptyProgress(), 'vocabulary-001', round, DAY), 'vocabulary-001')).toBe(true)
 })
 
 test('a second wrong try is a miss: there is no third try, and the question comes back later', () => {

@@ -368,17 +368,24 @@ test('with every written topic done, the tree says so instead of naming a next t
   await expect(levelOnStrip(page, 'A1')).toContainText('You are here')
 })
 
+/**
+ * The words of an app that asks for the learner's attention. "Weak points"
+ * is the name of the link to the learner's misses, on every page; points to
+ * collect are another thing.
+ */
+const ATTENTION_SEEKING = /streak|(?<!weak )points?\b|reminder|daily|goal|badge|\bxp\b/i
+
 test('the tree has no streaks, points, reminders or daily goals', async ({ page }) => {
   await serveCurriculum(page, WAY)
   await page.goto('./')
   await expect(nextTopic(page)).toBeVisible()
 
-  await expect(page.locator('body')).not.toContainText(/streak|points?\b|reminder|daily|goal|badge|\bxp\b/i)
+  await expect(page.locator('body')).not.toContainText(ATTENTION_SEEKING)
 
   await testLink(page, 'Fixture verbs').click()
   await takeTest(page, () => 'right')
   await page.getByRole('link', { name: 'All topics' }).click()
 
   await expect(topicLink(page, 'Fixture verbs')).toContainText('Done')
-  await expect(page.locator('body')).not.toContainText(/streak|points?\b|reminder|daily|goal|badge|\bxp\b/i)
+  await expect(page.locator('body')).not.toContainText(ATTENTION_SEEKING)
 })

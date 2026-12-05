@@ -7,11 +7,13 @@
  */
 import { expect, test } from 'vitest'
 import {
+  dueOn,
   emptyProgress,
   isDone,
   mockExamHistory,
   nodeProgress,
   officialExamScores,
+  weakPoints,
 } from '../../src/learning-engine/index.ts'
 import { parseProgress, SAVED_VERSION, type SavedFormat } from '../../src/progress-store/index.ts'
 
@@ -28,8 +30,8 @@ test('the saved shape has a version, and a new field of progress means a new ver
   // know the field must refuse the data instead of dropping the field, and
   // the version number is what tells it. See src/progress-store/index.ts.
   expect({ version: SAVED_VERSION, fields: Object.keys(emptyProgress()).sort() }).toEqual({
-    version: 4,
-    fields: ['mockExams', 'nodes', 'officialExams', 'voice'],
+    version: 5,
+    fields: ['mockExams', 'nodes', 'officialExams', 'review', 'voice'],
   })
 })
 
@@ -110,6 +112,83 @@ test('progress saved by version 4 loads with the voice the learner chose', () =>
   expect(progress.voice).toBe('thorsten')
 })
 
+test('progress saved by version 4 loads with its done topics and no saved miss', () => {
+  // Version 5 added what the learner has in review: the saved misses.
+  const progress = read(
+    '{"version":4,"nodes":{"grammar-001":{"done":true,"attempts":2},"vocabulary-home":{"done":true,"attempts":1}},"officialExams":{},"mockExams":[],"voice":"thorsten"}',
+  )
+
+  expect(isDone(progress, 'grammar-001')).toBe(true)
+  expect(isDone(progress, 'vocabulary-home')).toBe(true)
+  expect(progress.voice).toBe('thorsten')
+  expect(weakPoints(progress)).toEqual([])
+})
+
+/**
+ * Text as version 5 wrote it when it only knew saved misses: a question
+ * missed on day 20792, a question answered right once since on day 20795, a
+ * missed word, and a word that left the weak points and is still in review.
+ */
+const SAVED_BY_VERSION_5 =
+  '{"version":5,"nodes":{"grammar-001":{"done":true,"attempts":1},"vocabulary-home":{"done":true,"attempts":2}},"officialExams":{},"mockExams":[],"voice":"kerstin","review":{"grammar-001":{"questions":{"q2":[0,20793,0,20792],"q7":[1,20798,1,20795]}},"vocabulary-home":{"words":{"Tisch":[0,20793,0,20792],"Lampe":[2,20802,1,20795]}}}}'
+
+test('progress saved by version 5 loads with its saved misses', () => {
+  const progress = read(SAVED_BY_VERSION_5)
+
+  expect(weakPoints(progress)).toEqual([
+    {
+      nodeId: 'grammar-001',
+      kind: 'missed-question',
+      key: 'q2',
+      review: { step: 0, due: 20793, last: 'miss', lastOn: 20792 },
+    },
+    {
+      nodeId: 'grammar-001',
+      kind: 'missed-question',
+      key: 'q7',
+      review: { step: 1, due: 20798, last: 'right', lastOn: 20795 },
+    },
+    {
+      nodeId: 'vocabulary-home',
+      kind: 'word',
+      key: 'Tisch',
+      review: { step: 0, due: 20793, last: 'miss', lastOn: 20792 },
+    },
+  ])
+  expect(dueOn(weakPoints(progress), 20793).map((point) => point.key)).toEqual(['q2', 'Tisch'])
+  // The word that left the weak points is kept: it is still in review.
+  expect(progress.review['vocabulary-home']?.words?.Lampe).toEqual({
+    step: 2,
+    due: 20802,
+    last: 'right',
+    lastOn: 20795,
+  })
+})
+
+test('something saved in review that was never answered loads without a last answer', () => {
+  // Nothing writes this yet: it is how a thing that enters review without a miss is saved.
+  const progress = read('{"version":5,"nodes":{},"review":{"vocabulary-home":{"words":{"Stuhl":[1,20795]}}}}')
+
+  expect(progress.review).toEqual({ 'vocabulary-home': { words: { Stuhl: { step: 1, due: 20795 } } } })
+  expect(weakPoints(progress)).toEqual([])
+})
+
+test('what cannot be understood in the saved review is left out, the rest stays', () => {
+  const progress = read(
+    '{"version":5,"nodes":{},"review":{"grammar-001":{"questions":{"q1":[0,20793,0,20792],"q2":"soon","q3":[0],"q4":[-1,20793],"q5":[0,20793.5],"q6":[1,20798,7,20795]},"words":[]},"grammar-002":{"questions":{"q1":{}}},"grammar-003":7}}',
+  )
+
+  expect(progress.review).toEqual({
+    'grammar-001': {
+      questions: {
+        q1: { step: 0, due: 20793, last: 'miss', lastOn: 20792 },
+        // A last answer that is neither right nor a miss is no answer: the step and the due day stay.
+        q6: { step: 1, due: 20798 },
+      },
+    },
+  })
+})
+
 test('a saved voice the app does not offer reads as the starting voice', () => {
   for (const voice of ['"eva-k"', '"mls-5424"', '"robot"', '3', 'null']) {
     expect(read(`{"version":4,"nodes":{},"voice":${voice}}`).voice).toBe('kerstin')
@@ -154,6 +233,7 @@ test('a version that only added a field needs no step: what was saved before it 
 
 test('text saved by a newer version is refused, whatever it holds', () => {
   expect(parseProgress('{"version":4,"nodes":{}}', inventedHistory)).toEqual({ ok: false, problem: 'newer-version' })
+  expect(parseProgress(`{"version":${SAVED_VERSION + 1},"nodes":{}}`)).toEqual({ ok: false, problem: 'newer-version' })
 })
 
 test.each([
