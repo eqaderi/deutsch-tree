@@ -224,6 +224,17 @@ export const fa: Strings = {
   ofTotalRightAtFirstTry: (total) => `از ${digits.format(total)} سؤال در بار اول درست`,
   missedAtFirstTry: 'اشتباه‌های بار اول',
   newRound: 'دور جدید',
+  weakPoints: 'نقطه‌ضعف‌ها',
+  weakPointsTitle: 'نقطه‌ضعف‌های شما',
+  weakPointsIntro:
+    'سؤال‌ها و کلمه‌هایی که در یک دور اشتباه جواب داده‌اید. هر کدام وقتی از این فهرست بیرون می‌رود که آن را در دو روز دیگر درست جواب بدهید.',
+  noWeakPoints: 'حالا نقطه‌ضعفی ندارید.',
+  practiseWeakPoints: 'تمرین نقطه‌ضعف‌ها',
+  rightOnOneDay: 'تا حالا در یک روز درست',
+  practiceFinished: 'تمرین تمام شد',
+  practiceCounts:
+    'هر نقطه‌ضعف وقتی از فهرست بیرون می‌رود که آن را در دو روز دیگر درست جواب بدهید. دو جواب درست در یک روز، یک بار حساب می‌شود.',
+  backToWeakPoints: 'بازگشت به نقطه‌ضعف‌ها',
   wrongAnswers: 'جواب‌های غلط',
   yourAnswer: 'جواب شما',
   noAnswer: '–',

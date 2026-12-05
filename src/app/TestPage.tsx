@@ -23,6 +23,7 @@ import { RecogniseOnlyLabel, RecogniseOnlyNote } from './RecogniseOnly.tsx'
 import { RoundRun } from './RoundRun.tsx'
 import { forgetRound, keepRound, roundInProgress } from './roundInProgress.ts'
 import { RoundResultPanel } from './TestResult.tsx'
+import { today } from './today.ts'
 import { treeAddressOf } from './treeAddress.ts'
 
 /**
@@ -139,10 +140,11 @@ export function NodeTest({ node, pool, attemptSize }: NodeTestProps) {
             focusOnStart={run.number > 1}
             onAnswer={(answer) => {
               const round = answerRound(run.round, answer)
-              // The round ends with the last right answer, not with the look at the result: the node is done now.
+              // The round ends with the last right answer, not with the look at the result: the node is done now,
+              // and what the round missed is saved, due tomorrow.
               if (roundEnded(round)) {
                 setRun({ ...run, round, continued: false, wasDone: isDone(progress, node.id) })
-                updateProgress((before) => applyRound(before, node.id, round))
+                updateProgress((before) => applyRound(before, node.id, round, today()))
                 forgetRound(node.id)
               } else {
                 setRun({ ...run, round, continued: false })

@@ -228,6 +228,17 @@ export const de: Strings = {
   ofTotalRightAtFirstTry: (total) => `von ${total} beim ersten Mal richtig`,
   missedAtFirstTry: 'Beim ersten Mal falsch',
   newRound: 'Neue Runde',
+  weakPoints: 'Schwächen',
+  weakPointsTitle: 'Deine Schwächen',
+  weakPointsIntro:
+    'Diese Fragen und Wörter waren in einer Runde falsch. Eine Frage oder ein Wort geht von der Liste weg, wenn du es an zwei späteren Tagen richtig hast.',
+  noWeakPoints: 'Du hast im Moment keine Schwächen.',
+  practiseWeakPoints: 'Schwächen üben',
+  rightOnOneDay: 'Bis jetzt an einem Tag richtig',
+  practiceFinished: 'Übung fertig',
+  practiceCounts:
+    'Eine Schwäche geht von der Liste weg, wenn du sie an zwei späteren Tagen richtig hast. Zwei richtige Antworten an einem Tag zählen einmal.',
+  backToWeakPoints: 'Zurück zu deinen Schwächen',
   wrongAnswers: 'Falsche Antworten',
   yourAnswer: 'Deine Antwort',
   noAnswer: '–',

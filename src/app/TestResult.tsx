@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { type ReactNode, useEffect, useId, useRef } from 'react'
 import { Link } from 'react-router'
 import type { Question } from '../content-model/index.ts'
 import { useLanguage } from '../language/index.tsx'
@@ -26,34 +26,74 @@ interface RoundResultPanelProps {
 }
 
 /**
- * The result of a node's round: one panel with the first-try score as a big
- * number, the questions missed at the first try with their one-line reasons,
- * the words that were nearly right and right at the second try, and two
- * buttons. A round only ends with every question answered right, so the
+ * The result of a node's round: its first-try score, what was missed, and
+ * two buttons. A round only ends with every question answered right, so the
  * topic is done whatever the score.
  */
 export function RoundResultPanel({ nodeId, result, wasDone, onNewRound, treeAddress }: RoundResultPanelProps) {
   const { strings } = useLanguage()
-  const answered = result.questions.map((item, index) => ({ ...item, nodeId, place: index + 1 }))
+  return (
+    <RoundResultView
+      nodeId={nodeId}
+      result={result}
+      heading={strings.roundFinished}
+      message={wasDone ? strings.topicStaysDone : strings.topicNowDone}
+    >
+      <Link to={treeAddress ?? lastTreeAddress()} className="btn btn-main">
+        {strings.allTopics}
+      </Link>
+      <button type="button" className="btn btn-quiet" onClick={onNewRound}>
+        {strings.newRound}
+      </button>
+    </RoundResultView>
+  )
+}
+
+interface RoundResultViewProps {
+  /** The node of the questions, for their "report a problem" links; or one node per question, in the round's order. */
+  nodeId: string | readonly string[]
+  /** The result of a round that has ended: every question of it was answered. */
+  result: RoundResult
+  heading: string
+  /** One sentence on what the round did. */
+  message: string
+  /** The buttons under the result. */
+  children: ReactNode
+}
+
+/**
+ * The result of a round that asks a miss again (a node's round, practice of
+ * the weak points): one panel with the first-try score as a big number, a
+ * message, the questions missed at the first try with their one-line
+ * reasons, the words that were nearly right and right at the second try,
+ * and the buttons it is given.
+ */
+export function RoundResultView({ nodeId, result, heading, message, children }: RoundResultViewProps) {
+  const { strings } = useLanguage()
+  const answered = result.questions.map((item, index) => ({
+    ...item,
+    nodeId: typeof nodeId === 'string' ? nodeId : (nodeId[index] ?? ''),
+    place: index + 1,
+  }))
   const atSecondTry = answered.filter(isRightAtSecondTry)
   const missed = answered.filter((item) => !item.correct && !isRightAtSecondTry(item))
   const noted = answered.filter(isNoted)
 
   // The result takes the place of the last question: take the keyboard and a screen reader to it.
-  const heading = useRef<HTMLHeadingElement>(null)
-  useEffect(() => heading.current?.focus(), [])
+  const title = useRef<HTMLHeadingElement>(null)
+  useEffect(() => title.current?.focus(), [])
 
   return (
     <section className="panel result" aria-labelledby="result-heading">
-      <h2 id="result-heading" ref={heading} tabIndex={-1} className="cap">
-        {strings.roundFinished}
+      <h2 id="result-heading" ref={title} tabIndex={-1} className="cap">
+        {heading}
       </h2>
       <p className="score">
         <span className="big-number">{strings.number(result.rightAtFirstTry)}</span>{' '}
         <span className="secondary">{strings.ofTotalRightAtFirstTry(result.total)}</span>
       </p>
       <div className="message">
-        <p>{wasDone ? strings.topicStaysDone : strings.topicNowDone}</p>
+        <p>{message}</p>
       </div>
 
       <WrongAnswers wrong={missed} heading={strings.missedAtFirstTry} />
@@ -62,14 +102,7 @@ export function RoundResultPanel({ nodeId, result, wasDone, onNewRound, treeAddr
 
       <NotedAnswers noted={noted} />
 
-      <div className="result-actions">
-        <Link to={treeAddress ?? lastTreeAddress()} className="btn btn-main">
-          {strings.allTopics}
-        </Link>
-        <button type="button" className="btn btn-quiet" onClick={onNewRound}>
-          {strings.newRound}
-        </button>
-      </div>
+      <div className="result-actions">{children}</div>
     </section>
   )
 }
