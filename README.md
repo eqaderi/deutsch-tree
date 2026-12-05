@@ -44,7 +44,7 @@ ending, because the pipeline runs directly in Node.
 | `src/content-pipeline/` | Node files in, compiled bundle and report out. `cli.ts` is the command; `vite-plugin.ts` runs it inside the build and the dev server. `checks/` holds one file per rule that the schema cannot state; `persian-texts.ts` lists the Persian texts of a node and holds every Persian rule for one text (`persianProblem`). |
 | `src/search/` | Search as pure functions: the node summaries and the search data of one language in, the nodes found for a query out. It decides how typed text meets content (umlauts, capitals, Persian letter forms). No interface, no loading. |
 | `src/vocabulary-scope/` | Which words are in scope: the extracted word lists in, the scope list in `content/vocabulary/` out. `SCOPE_RULE` is the one setting that decides it. `approval.ts` writes the lists of the vocabulary approval document. |
-| `src/learning-engine/` | The rules of learning as pure functions: draw a round, check each answer, bring a missed question back, save what a round missed and say which misses are still weak points, put the words of a done vocabulary node into review and draw a session of what is due, score a practice task, apply a result to progress, name the milestones reached. No interface, no storage, no clock; randomness and the day are passed in. |
+| `src/learning-engine/` | The rules of learning as pure functions: draw a round, check each answer, bring a missed question back, save what a round missed and say which misses are still weak points, put the words of a done vocabulary node and the check of a done grammar or phrases node into review, draw a session of what is due, mark a node that needs another look, let older done nodes into review a few a day, score a practice task, apply a result to progress, name the milestones reached. No interface, no storage, no clock; randomness and the day are passed in. |
 | `src/assistant-grading/` | Writing and speaking, which the app cannot score: the official marking criteria (`criteria.ts`), the task as the learner reads it, the prompt to paste into an AI assistant, and the rule for the score out of 100. Pure functions on a task; the app calls no AI service. |
 | `src/audio/` | German in the compiled content to the audio files that say it: `speakable` writes numbers as words and respells what the voice misreads (`pronunciations.ts`), `spoken` gives a piece of German one person says its key in each voice a learner may choose and `spokenBy` a dialogue line its key in its speaker's voice, `spokenItems` finds everything a page can play, `generateAudio` makes the missing files with a voice engine passed in (`piper.ts`), and `cli.ts` is the command. The voices are in `src/content-model/audio.ts`. |
 | `src/anki-export/` | Vocabulary words in, the text of a file that Anki imports out. Pure functions; the app saves the file in the browser. |
@@ -169,9 +169,44 @@ GitHub Pages and from a local folder.
   where it stands, so the words the round has just missed keep their miss
   (due the next day, and weak points), and a later round of a done node
   only adds what is missing. `thingsInReview(progress)` is everything in
-  review, each as a `ThingInReview` (its node, `word` or
-  `missed-question`, its key, its `Review`); the weak points are the ones
-  of them that `isWeakPoint` names. Un-marking the node takes its words out.
+  review, each as a `ThingInReview` (its node, `word`, `missed-question` or
+  `node-check`, its key, its `Review`); the weak points are the words and
+  questions of them that `isWeakPoint` names. Un-marking the node takes its
+  words out.
+- **Node checks.** A done grammar or phrases node is in review as a node
+  check (`NodeReview.check`, a `NodeCheck`): the same `enterReview` gives it
+  one when its round ends, first due after the same gap (3 days). An exam
+  part has no pool and is never in review. In a session a check is three
+  questions of its node (`REVIEW_SETTINGS.questionsPerCheck`), asked one
+  after the other: the node's missed questions first, then questions the
+  learner was never asked, then any. "Asked" is saved with the check
+  (`NodeCheck.asked`, the ids): a round adds the questions it asked, and a
+  check the ones it asked. A missed question that the session asks by
+  itself is left to that asking. Each answer counts for its question as in a
+  round (`applyAnswer`: a miss is a saved miss, due the next day) and for
+  the check: the first miss puts the check back to the first step at once,
+  and when all three answers are in and right it is one step on. A session
+  left before that leaves the check due. `unmarkDone` takes the check out
+  with the rest.
+- **"Needs another look"** (`needsAnotherLook(progress, nodeId)`) marks a
+  done node that the learner keeps missing in review; the node stays done.
+  A grammar or phrases node has it after two node checks in a row with a
+  miss (`NodeCheck.missed` counts them); a vocabulary node when a third or
+  more of its words were missed at their last review. The words a round
+  missed do not count, nor any miss up to the day of the node's last round
+  (`NodeReview.roundOn`). A passed check clears the mark, and so does a new
+  round (`applyRound`). The tree shows it in the node's row (`NodeRow.tsx`),
+  inside the link to the node's page, as a word and without the accent.
+- **Done nodes from before review** (progress saved by versions 1 to 4, and
+  by version 5 before it had node checks) have nothing in review and so
+  nothing due. They enter five a day (`REVIEW_SETTINGS.olderNodesPerDay`),
+  in curriculum order: `olderNodesEntering(nodes, progress, day)` names the
+  ones of today, and `enterOlderNodes(progress, nodes, pools, day)` puts
+  them in, due on that day (`olderNodeEnteringReview`). `progress.olderNodes`
+  holds the day and how many entered on it. The days count as the learner
+  comes. `src/app/olderNodes.ts` loads the files of the day's nodes: the
+  tree starts it when it opens, and today's practice waits for it before it
+  draws.
 - **Today's practice** is `#/practice` (`src/app/TodaysPracticePage.tsx`):
   one short session of what is due. `reviewable(nodes, progress)` is what
   it can ask of (the things in review of the published nodes of the
@@ -181,7 +216,8 @@ GitHub Pages and from a local folder.
   things mixed. The page then loads the topics of those things and calls
   `startSession(things, sources, random)`, where a `SessionSource` is a
   topic's pool and whether it is recognise-only. A missed question is
-  asked as it was. A word is asked by its meaning (`meaning-of-word`) and
+  asked as it was, and a node check asks its three questions ("Node
+  checks" above). A word is asked by its meaning (`meaning-of-word`) and
   into German (`word-for-meaning`) in turn, and its step says whose turn it
   is, so nothing more is saved for it: every right answer is one step and
   one way on, and a word at the first step, where a miss puts it, is asked
@@ -284,7 +320,9 @@ GitHub Pages and from a local folder.
   `answerRound`, `roundResult` and `applyRound`; for the weak points
   `applyAnswer`, `weakPointsByNode`, `practiceOfWeakPoints` and
   `applyPracticeAnswer`; for today's practice `enterReview`, `reviewable`,
-  `startSession` and `applySessionAnswer`; for a practice task
+  `startSession` and `applySessionAnswer`; for the mark of a node and the
+  older done nodes `needsAnotherLook`, `olderNodesEntering` and
+  `enterOlderNodes`; for a practice task
   `nextTask`, `passMark`, `scoreAttempt` and `applyAttempt`; `checkAnswer`
   and `isDone`; and for a checkpoint `drawCheckpoint`, `checkpointRound` and
   `scoreCheckpoint`. Components call these and hold no rule of their own.
@@ -393,9 +431,14 @@ GitHub Pages and from a local folder.
   `WRITERS` beside its reader: `review` (saved since version 5) writes each
   thing in review as `[step, due day]` or `[step, due day, last answer, day
   of it]`, with 1 for right and 0 for a miss. The words of the done
-  vocabulary nodes are saved in that form too, so version 5 holds them. The
-  same top of the file says when an addition to `review` needs a new
-  version. A field
+  vocabulary nodes are saved in that form too, so version 5 holds them. A
+  node check is `"check": { "at": […], "missed": 2, "asked": "q1 q2 q7" }`
+  (where it stands, the checks missed in a row, the ids of the questions
+  asked in one text), and the day of a vocabulary node's last round is
+  `"round"`. Ticket #240 put these, and the field `olderNodes` (which may be
+  absent, so `emptyProgress` does not have it), into version 5 itself,
+  because that version had not reached a learner. The same top of the file
+  says when an addition to `review` needs a new version. A field
   inside a node that may be absent (`scores`, the scores typed in for a
   writing or speaking node) is a line in `readNodes` and needs no new version.
 - An app never loads progress from a newer version than its own: an import is
@@ -459,8 +502,9 @@ The rules are in the learning engine, like every rule. The tree
   node can become done in other ways than a passed pool. "Coming soon" is not
   a state; it is the node's `status` in the content.
 - **Un-marking.** `unmarkDone(progress, id)` makes a done node not done,
-  takes it out of review (its saved misses go) and keeps the rest, so it
-  reads as in progress. The node page offers it.
+  takes it out of review (its saved misses, its words and its node check
+  go, and with them the mark "needs another look") and keeps the rest, so
+  it reads as in progress. The node page offers it.
 - **Next recommended.** `nextRecommended(nodes, progress)` is the earliest
   node of the index that is published and not done, across kinds and levels.
   It recommends and locks nothing; prerequisites are shown on the node page
@@ -494,12 +538,15 @@ The rules are in the learning engine, like every rule. The tree
   shows only the next topic. It is one panel, and today's practice gets no
   panel of its own.
 - A row of a topic, in the tree or in another list, is `NodeRow`
-  (`src/app/NodeRow.tsx`).
+  (`src/app/NodeRow.tsx`). A done topic that needs another look
+  (`needsAnotherLook`) carries those words in its row, inside the link to
+  its page; it keeps its "Done", and the words are never in the accent.
 - A setting of the device that is not progress (the dismissed first-visit
   steps in `src/app/firstVisit.ts`, the language) has its own storage key
   and stays out of the progress store. The voice is the exception (ticket
   #41): it is `voice` in the progress (saved since version 4), so that an
-  export carries it to another device; `hasProgress` does not count it.
+  export carries it to another device; `hasProgress` does not count it, nor
+  `olderNodes`, the count of the older done nodes that entered review.
 - The tree has no streaks, points, badges, reminders or daily goals, and a
   browser test keeps it so, also on a day when today's practice has
   something due: it is an offer, and a day that was missed costs nothing.
@@ -513,11 +560,12 @@ questions before it is published (`pnpm review:pool`) is another thing.
 
 - The schedule is `src/learning-engine/review.ts`, exported by the learning
   engine's `index.ts` like every rule. Pure functions: the day and the
-  randomness are passed in. The saved misses and the words of the done
-  vocabulary nodes use it ("Saved misses and the weak points", "Word review"
-  and "Today's practice" above): the progress keeps a `Review` for each, the
-  weak-points page practises the misses, and today's practice asks what is
-  due. The node check of a grammar or phrases node is not built yet.
+  randomness are passed in. The saved misses, the words of the done
+  vocabulary nodes and the node checks of the done grammar and phrases
+  nodes use it ("Saved misses and the weak points", "Word review", "Node
+  checks" and "Today's practice" above): the progress keeps a `Review` for
+  each, the weak-points page practises the misses, and today's practice
+  asks what is due.
 - Three kinds of thing can be in review (`ReviewKind`): a word of a done
   vocabulary node, the node check of a done grammar or phrases node, and a
   missed question. Each has a `Review`: its step, the day it is due, and how
@@ -533,7 +581,10 @@ questions before it is published (`pnpm review:pool`) is another thing.
   the first try moves one step on, a miss goes back to the first step, and
   the next gap counts from the day of the answer. `wordsEnteringReview`,
   `nodeCheckEnteringReview` and `missedQuestionEnteringReview` give the first
-  `Review` of each kind.
+  `Review` of each kind, and `olderNodeEnteringReview` that of a word or a
+  check of a node done before review existed: due on the day it enters.
+  The two numbers of "needs another look" stand beside `RIGHT_DAYS_TO_LEAVE`
+  (`CHECKS_MISSED_TO_LOOK_AGAIN`, `LOOK_AGAIN_AT_ONE_WORD_IN`).
 - A thing that was missed is a weak point until it has been answered right
   on two different later days (`RIGHT_DAYS_TO_LEAVE`, `isWeakPoint`: a miss
   goes back to the first step and each right day is one step on, so the step
@@ -754,9 +805,14 @@ questions before it is published (`pnpm review:pool`) is another thing.
 - A journey that begins with progress from earlier visits (done topics,
   questions that are due) uses `tests/browser/saved-progress.ts`:
   `progressWithMisses(day, { 'grammar-001': 3 })` builds it with the
-  learning engine, and `startWithProgress(page, progress)` opens the tree on
-  it. The day moves with `page.clock.setFixedTime`; a journey about review
-  sets it before its first step.
+  learning engine (each topic done on that day, with its misses and, as a
+  round leaves it, its node check), and `startWithProgress(page, progress)`
+  opens the tree on it. `savedBeforeReview(done)` is text as version 4 of
+  the app saved it, for `startWithSaved(page, text)`: done topics that are
+  not in review yet. Mind that such topics enter review on the tree, five a
+  day, due at once: a journey with done topics and no review sees "Today's
+  practice" in the panel. The day moves with `page.clock.setFixedTime`; a
+  journey about review sets it before its first step.
 - One question type: `tests/content-pipeline/extra-question.ts` adds one
   question to the fixture pool and gives back what the pipeline makes of it;
   `review-sheet.ts` holds a reviewer's answers to the fixture pool.
