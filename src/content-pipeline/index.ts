@@ -73,6 +73,7 @@ import { mixedAwayFrom } from './mix.ts'
 import { compileMockExam, MOCK_EXAMS_JSON, mockExamList, readMockExams } from './mock-exams.ts'
 import { overviewData } from './overview-data.ts'
 import { persianProblem } from './persian-texts.ts'
+import { practiceData } from './practice-data.ts'
 import { searchData } from './search-data.ts'
 import { compileVocabularyContent } from './vocabulary.ts'
 
@@ -212,6 +213,7 @@ export async function compileContent(
           search: searchData(nodes, terms),
           overview: overviewData(nodes),
           checkpoints: checkpointData(nodes, index),
+          practice: practiceData(nodes),
           glossary: terms,
         }
       : null,
@@ -234,6 +236,11 @@ export function bundleFiles(bundle: ContentBundle): Array<{ path: string; json: 
     ...Object.entries(bundle.checkpoints).map(([level, pools]) => ({
       path: `checkpoints/${level}.json`,
       json: JSON.stringify(pools),
+    })),
+    // The made questions of a node: fetched only by a round, a node check or a session that asks about it.
+    ...bundle.practice.map((practice) => ({
+      path: `practice/${practice.node}.json`,
+      json: JSON.stringify(practice),
     })),
     // Fetched only when the learner opens the "all grammar at a glance" page.
     { path: 'overview.json', json: JSON.stringify(bundle.overview) },
