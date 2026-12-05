@@ -50,6 +50,8 @@
   --reading-width: 720px;
   --wide-width: 1120px;
   --touch: 44px;
+  /* The room the main action takes at the bottom of the screen: what is scrolled into view stops above it. */
+  --action-bar-room: 84px;
 
   /* The heading of a panel on a node page: normal case, in the body colour. */
   --panel-heading-size: 16px;
@@ -367,14 +369,18 @@ main.wrap {
 }
 
 .tag,
-.kind {
+.kind,
+.word-kind {
   display: inline-block;
   font-size: 12px;
   line-height: 1.5;
   white-space: nowrap;
 }
 
-.tag {
+/* The small grey label: a tag, and the two labels of a question, "Once more" and the kind of a word. */
+.tag,
+.asked-again,
+.word-kind {
   border-radius: 999px;
   padding: 2px 9px;
   background: var(--tag);
@@ -601,6 +607,22 @@ main.wrap {
 
 .next-topic-actions .btn-main {
   flex: 1;
+}
+
+/* Today's practice, in the panel of the next topic: under a thin line, what is due and the button that starts it. */
+.todays-practice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-block-start: var(--pad);
+  border-block-start: 1px solid var(--hairline-soft);
+  padding-block-start: var(--pad);
+}
+
+.todays-practice .cap {
+  margin-block-end: 2px;
 }
 
 .strip {
@@ -1345,6 +1367,7 @@ main.wrap {
 :lang(fa) .mistake p,
 :lang(fa) .steps,
 :lang(fa) .wrong-answer-reason,
+:lang(fa) .feedback-reason,
 :lang(fa) .item-result-reason {
   line-height: var(--line-height-explanation-fa);
 }
@@ -1790,6 +1813,44 @@ main.wrap {
   white-space: nowrap;
 }
 
+/* Beside the number of a question that a round asks again. The words say it; the label (above, with `.tag`) only sets them apart. */
+.asked-again {
+  margin-inline-start: 8px;
+  padding-block: 1px;
+  font-size: 12px;
+}
+
+/* Beside a meaning whose word is asked for: the kind of word, in the same quiet label. It stays whole on one row. */
+.word-kind {
+  padding-block: 1px;
+  vertical-align: middle;
+}
+
+/* Above a round that goes on from an earlier visit: one quiet line, with the way to a new round. */
+.round-continued {
+  margin-block-end: var(--gap);
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* The switch for the listening questions: one quiet line above a round or a session. */
+.listening-switch {
+  inline-size: fit-content;
+  margin-block-end: var(--gap);
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+/* A listening question: the button that plays the German stands where a sentence to read would. */
+.question-heard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: var(--pad);
+}
+
 /* These headings get the focus from the app when the screen changes, never from the Tab key. */
 .test-progress h2:focus,
 .result h2:focus {
@@ -2056,6 +2117,44 @@ main.wrap {
   background: var(--hairline);
 }
 
+/* "Say it in German": under the field, the button that opens the German sentence; then the sentence and the three marks. */
+.say-it-open,
+.say-it-german {
+  margin-block-start: var(--pad);
+}
+
+/* The German sentence, opened: its play button, then the sentence, as large as a sentence to read. */
+.say-it-sentence {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: 16px;
+  font-size: 22px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* It gets the focus from the app when it opens, never from the Tab key. */
+.say-it-sentence:focus {
+  outline: none;
+}
+
+/* The three marks stand side by side, and one under the other where the row is too narrow. */
+.say-it-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.say-it-marks .question-instruction {
+  flex-basis: 100%;
+  margin-block-end: 2px;
+}
+
+.say-it-marks .btn {
+  flex: 1 1 auto;
+}
+
 .report {
   display: inline-flex;
   align-items: center;
@@ -2067,6 +2166,99 @@ main.wrap {
 
 .panel.question {
   padding-block-end: 4px;
+}
+
+/* The question once its answer is checked: it stands as it was answered. A fieldset only to switch its fields off. */
+.question-lock {
+  min-inline-size: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.question-lock:disabled .option input,
+.question-lock:disabled button,
+.question-lock:disabled select {
+  cursor: default;
+}
+
+/* What was typed stays as readable as it was: the learner compares it with the right answer. */
+.question-lock:disabled .typed-field {
+  opacity: 1;
+  color: var(--text);
+  -webkit-text-fill-color: var(--text);
+}
+
+/* The question after its answer is checked ends with the answer, not with the link, which moves to the feedback. */
+.panel.question:has(.question-lock:disabled) {
+  padding-block-end: var(--pad);
+}
+
+/* ---------- test: the feedback to one answer ---------- */
+
+.feedback {
+  display: grid;
+  justify-items: start;
+  padding-block-end: 4px;
+  scroll-margin-block-end: var(--action-bar-room);
+}
+
+.feedback [role="status"] {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.feedback dd {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.feedback-note {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* What was heard, in the feedback to a listening question: its play button, then the German. */
+.feedback-heard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.feedback-heard .de {
+  font-weight: 500;
+}
+
+/* A word of a heard sentence that the learner typed differently: underlined and heavier, so that the colour only supports the mark. */
+.word-differs {
+  background: none;
+  color: var(--wrong);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* The hint for a second try ends the panel: no "report a problem" link follows it, as it does the feedback. */
+.feedback-second-try {
+  padding-block-end: var(--pad);
+}
+
+/* The hint for a second try: body text, with the word that was typed as German. */
+.feedback-hint {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.feedback-hint .de {
+  font-weight: 500;
+}
+
+.feedback-reason .de {
+  font-weight: 500;
 }
 
 /* ---------- test: the result ---------- */
@@ -2111,14 +2303,16 @@ main.wrap {
 }
 
 .wrong-answer dl,
-.noted-answer dl {
+.noted-answer dl,
+.feedback dl {
   display: grid;
   gap: 2px;
   margin: 4px 0 0;
 }
 
 .wrong-answer dl div,
-.noted-answer dl div {
+.noted-answer dl div,
+.feedback dl div {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -2126,7 +2320,8 @@ main.wrap {
 }
 
 .wrong-answer dt,
-.noted-answer dt {
+.noted-answer dt,
+.feedback dt {
   flex: none;
   min-inline-size: 110px;
   font-size: 12px;
@@ -2134,7 +2329,8 @@ main.wrap {
 }
 
 .wrong-answer dd,
-.noted-answer dd {
+.noted-answer dd,
+.feedback dd {
   margin: 0;
 }
 
@@ -2171,7 +2367,8 @@ main.wrap {
   padding-block-end: 12px;
 }
 
-.wrong-answer .report {
+.wrong-answer .report,
+.feedback .report {
   margin-block-start: 0;
 }
 
@@ -2198,6 +2395,153 @@ main.wrap {
 
 .result-actions .btn {
   flex: 1;
+}
+
+/* ---------- today's practice: the end of a session ---------- */
+
+/* What the learner can go on with, between the result and its buttons: how much is still due, and the next topic. */
+.still-due,
+.next-after-session {
+  margin-block-start: 18px;
+}
+
+.next-after-session .cap {
+  margin-block-end: 2px;
+}
+
+/* ---------- weak points ---------- */
+
+/* One topic's weak points: its name, which leads to its page, and under it each question or word on a card. */
+.weak-points-topic {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch);
+  overflow-wrap: anywhere;
+}
+
+/* The room of the link is the room of the heading: no gap is added to it. */
+.weak-points .panel-heading {
+  margin-block: calc((1lh - var(--touch)) / 2) 0;
+}
+
+.weak-points ul {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.weak-points li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  border-radius: var(--radius-card);
+  padding: 10px 12px;
+  background: var(--raised);
+  overflow-wrap: anywhere;
+}
+
+.weak-point-text {
+  font-size: 17px;
+}
+
+/* ---------- progress: what the learner can do ---------- */
+
+/*
+ * A chapter by its name with its "you can now" line: in a test's result when the test finished the
+ * chapter, and on the progress page for every finished chapter. Calm, like the rest of a result:
+ * the name as a quiet label, the line in body text, no colour of its own.
+ */
+.chapter-name {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.you-can-now {
+  margin-block-start: 2px;
+  overflow-wrap: anywhere;
+}
+
+/* The room of the line while its file is on the way, so that what stands under it does not move. */
+.you-can-now:empty {
+  min-block-size: 1lh;
+}
+
+/* A Persian line mixes Persian with German, like an explanation. */
+:lang(fa) .you-can-now {
+  line-height: var(--line-height-explanation-fa);
+}
+
+/* In a result it stands under a thin line, between the lists and the buttons. */
+.chapter-finished {
+  margin-block-start: 18px;
+  border-block-start: 1px solid var(--hairline-soft);
+  padding-block-start: var(--pad);
+}
+
+.result .chapter-finished h3,
+.chapter-finished h3 {
+  margin-block: 0 6px;
+}
+
+/* The progress page: two big numbers side by side where there is room, one under the other on a phone. */
+.progress-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.progress-number .score {
+  margin-block: 0 8px;
+}
+
+.progress-note {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* The last days: a row for each day with work, its date at the start and what was done at the end. */
+.last-days,
+.you-can-now-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.last-days li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  border-block-start: 1px solid var(--hairline-soft);
+  padding-block: 10px;
+}
+
+.last-days li:first-child {
+  border-block-start: 0;
+  padding-block-start: 0;
+}
+
+.last-days li:last-child {
+  padding-block-end: 0;
+}
+
+.last-day-work {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  color: var(--text-secondary);
+}
+
+.earlier-days {
+  margin-block-start: 6px;
+}
+
+.you-can-now-list {
+  display: grid;
+  gap: var(--gap);
 }
 
 /* ---------- exam part: its page ---------- */
@@ -2400,6 +2744,12 @@ main.wrap {
 
 .verdict-wrong {
   background: var(--wrong);
+}
+
+/* Nearly right, before the second try: neither green nor red yet. */
+.verdict-almost {
+  background: var(--tag);
+  color: var(--tag-text);
 }
 
 .item-result-prompt {
@@ -2848,7 +3198,8 @@ a.strip-end {
   order: 3;
   flex-basis: 100%;
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 0 8px;
 }
 
 @media (min-width: 640px) {

@@ -7,6 +7,7 @@
  * pipeline needs. The app imports them from here, never from index.ts.
  */
 import type {
+  CompiledNode,
   ExamModule,
   ExamTaskContent,
   GrammarContent,
@@ -15,6 +16,7 @@ import type {
   NodeKind,
   PhrasesContent,
   PracticeContent,
+  Question,
   TaskText,
   VocabularyContent,
 } from './index.ts'
@@ -38,6 +40,11 @@ export function isAssistantGraded(node: { kind: NodeKind; module?: ExamModule | 
 /** Whether a published node is tested by questions drawn from its pool. An exam part is not. */
 export function hasPool(content: NodeContent): content is GrammarContent | VocabularyContent | PhrasesContent {
   return 'questions' in content
+}
+
+/** The pool of a compiled node: its questions, or none for a node that has no pool or is still to be written. */
+export function poolOf(node: Pick<CompiledNode, 'content'> | undefined): Question[] {
+  return node?.content && hasPool(node.content) ? node.content.questions : []
 }
 
 /** Whether a published node is a reading part, practised with tasks that the app scores per item. */

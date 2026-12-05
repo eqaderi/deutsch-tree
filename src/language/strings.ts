@@ -1,7 +1,37 @@
 import type { ChoosableVoice } from '../content-model/audio.ts'
-import type { ExamAudience, ExamLinkKind, NodeKind, PatternRole, Question, WordClass } from '../content-model/index.ts'
+import type {
+  ExamAudience,
+  ExamLinkKind,
+  NodeKind,
+  PatternRole,
+  Question,
+  RichText,
+  SelfMark,
+  WordClass,
+} from '../content-model/index.ts'
 import type { BookProblem } from '../content-model/pack.ts'
 import type { AnswerNote, ExamModule } from '../learning-engine/index.ts'
+
+/** The word classes, as a word list names the class of each word. */
+const wordClasses = {
+  noun: 'noun',
+  verb: 'verb',
+  adjective: 'adjective',
+  adverb: 'adverb',
+  pronoun: 'pronoun',
+  article: 'article',
+  preposition: 'preposition',
+  conjunction: 'conjunction',
+  numeral: 'number',
+  particle: 'particle',
+  interjection: 'interjection',
+  phrase: 'phrase',
+  abbreviation: 'abbreviation',
+  affix: 'word part',
+} satisfies Record<WordClass, string>
+
+/** "on 2 later days": on how many later days something has to be answered right. */
+const laterDays = (days: number) => (days === 1 ? '1 later day' : `${days} later days`)
 
 /**
  * Every word the interface shows. Components never hold their own wording;
@@ -53,6 +83,8 @@ export const en = {
   recogniseOnlyNote: 'You only need to understand this when you read or hear it. You do not need to use it yourself.',
   recogniseOnlyTest: 'This test only asks whether you understand the form. You never have to write it yourself.',
   done: 'Done',
+  /** The mark of a done topic that the learner keeps missing in review, in its row on the tree: its page is worth reading again. */
+  needsAnotherLook: 'Needs another look',
   /** The state word of a topic that is in progress, as the tree writes it. */
   continueTopic: 'Continue',
 
@@ -61,7 +93,7 @@ export const en = {
   firstSteps: {
     pick: 'Pick a topic.',
     read: 'Read it, or go straight to the test.',
-    pass: (percent: number) => `Score ${percent}% and the topic is done.`,
+    finish: 'Answer every question of its test right and the topic is done. A question you miss comes back.',
   },
   gotIt: 'Got it',
   yourNextTopic: 'Your next topic',
@@ -83,7 +115,7 @@ export const en = {
   buildsOn: 'Builds on',
   buildsOnNote: 'Nothing is locked. These topics help if this one feels too hard.',
   unmark: 'Mark as not done',
-  unmarkQuestion: 'Mark this topic as not done? It stays that way until you pass it again.',
+  unmarkQuestion: 'Mark this topic as not done? It stays that way until you finish it again.',
   unmarkConfirm: 'Yes, mark as not done',
   keepDone: 'Keep it done',
   unmarked: 'This topic is not done any more.',
@@ -150,7 +182,7 @@ export const en = {
   ankiStartedCount: (count: number) =>
     count === 1 ? '1 vocabulary topic started' : `${count} vocabulary topics started`,
   ankiNoneStarted:
-    'You have not started a vocabulary topic yet. A topic counts as started once you have taken its test.',
+    'You have not started a vocabulary topic yet. A topic counts as started once you have finished its test.',
   /** The name of the file follows on a line of its own. */
   ankiSavedAs: 'The cards are in this file:',
   ankiLoadFailed: 'The words could not be loaded. Check your connection and try again.',
@@ -160,22 +192,13 @@ export const en = {
   /** In place of a plural, for a noun that has only one number. */
   pluralOnly: 'plural only',
   noPlural: 'no plural',
-  wordClasses: {
-    noun: 'noun',
-    verb: 'verb',
-    adjective: 'adjective',
-    adverb: 'adverb',
-    pronoun: 'pronoun',
-    article: 'article',
-    preposition: 'preposition',
-    conjunction: 'conjunction',
-    numeral: 'number',
-    particle: 'particle',
-    interjection: 'interjection',
-    phrase: 'phrase',
-    abbreviation: 'abbreviation',
-    affix: 'word part',
-  } satisfies Record<WordClass, string>,
+  wordClasses,
+  /**
+   * The kind of word a question asks for, beside the meaning it gives: the
+   * word classes in words a learner without grammar knows. An interjection
+   * (*danke*, *hallo*) is "what you say".
+   */
+  wordKinds: { ...wordClasses, interjection: 'what you say' } satisfies Record<WordClass, string>,
   notFoundTitle: 'Topic not found',
   notFoundText: 'There is no topic at this address.',
 
@@ -207,9 +230,34 @@ export const en = {
 
   backToTopic: 'Back to the topic',
   testTitle: (title: string) => `Test: ${title}`,
-  // A node's test: one question per screen, then the result.
+  // A node's test is a round: one question per screen, each answer checked at once, then the result.
   questionOf: (place: number, total: number) => `Question ${place} of ${total}`,
   questionNumber: (place: number) => `Question ${place}`,
+  /** Beside the number of a question that a round asks again, because it was answered wrong. */
+  askedAgain: 'Once more',
+  // A typed word that is nearly right gets one second try, with a hint that names the fault.
+  almostRight: 'Almost',
+  secondTryHints: {
+    article: 'Check the article.',
+    letter: 'One letter is wrong. Check the spelling.',
+    /** A sibling word was typed: `word` is what was typed, `typedKind` its kind and `askedKind` the kind asked for. */
+    sibling: (word: string, typedKind: string, askedKind: string): RichText => [
+      'This is ',
+      { de: word },
+      ` (${typedKind}). The word asked for here is of another kind: ${askedKind}.`,
+    ],
+    /** The same, where both words are of one kind. */
+    siblingOfSameKind: (word: string): RichText => [
+      'This is ',
+      { de: word },
+      '. Another word with a close meaning is asked for here.',
+    ],
+  },
+  tryOnceMore: 'Type it once more.',
+  /** The verdict on a second try that was right, and the heading of those words in the result of a round. */
+  rightAtSecondTry: 'Right at the second try',
+  /** Above a round that was begun on an earlier visit and goes on. "New round" follows it. */
+  continuedRound: 'You are going on with a round you began earlier.',
   instructions: {
     'multiple-choice': 'Choose the right answer.',
     'gap-fill': 'Choose the word that fits the gap.',
@@ -226,7 +274,29 @@ export const en = {
     'ja-nein': 'Answer yes (Ja) or no (Nein). The text of this person decides.',
     'which-text': 'Which advertisement fits? Choose its letter, or 0 if none fits.',
     'who-says': 'Who says this?',
+    'hear-and-choose': 'Listen. What does the sentence mean?',
+    'hear-a-word': 'Listen. What does the word mean?',
+    'hear-and-type': 'Listen and type the sentence. Capital letters and commas do not count.',
+    'say-it-in-german': 'Say this in German, or type it. Then look at the German sentence.',
   } satisfies Record<Question['type'], string>,
+  /** The switch above a round or a session that asks by ear. Off, the questions that play a recording are left out. */
+  listeningQuestions: 'Listening questions',
+  /** In the feedback to a listening question: names the German that was played, beside its play button. */
+  youHeard: 'You heard',
+  /** In the feedback to a sentence typed wrong by ear: read out before the words of the sentence that are marked as different. */
+  wordsThatDiffer: 'Different from what you typed:',
+  /** "Say it in German": the button that opens the German sentence, with its play button and the three marks. */
+  showTheGerman: 'Show the German sentence',
+  /** "Say it in German": above the three marks. The learner compares and marks their own answer; the app checks nothing. */
+  howCloseWereYou: 'How close were you?',
+  /** The three marks, as buttons, and the chosen one as the verdict of the feedback. Only the first counts as right. */
+  selfMarks: {
+    'had-it': 'I had it',
+    almost: 'Almost',
+    'not-yet': 'Not yet',
+  } satisfies Record<SelfMark, string>,
+  /** In the feedback to "say it in German": names the German sentence, beside its play button. */
+  inGerman: 'In German',
   /** Read out in place of an empty gap. */
   gap: 'gap',
   /** Word ordering: names the line on which the sentence is built, and the words it is built from. */
@@ -238,7 +308,11 @@ export const en = {
   sentenceNotCorrect: 'Not correct',
   /** The name of the buttons that write ä, ö, ü and ß into a typed answer. */
   germanLetters: 'German letters',
+  /** The main button of a question: it checks the answer and shows the feedback. */
+  check: 'Check',
   next: 'Next',
+  /** The main button after the feedback to the last answer of a round or a checkpoint. */
+  seeResult: 'See the result',
   checkAnswers: 'Check answers',
   reportProblem: 'Report a problem',
 
@@ -249,7 +323,62 @@ export const en = {
   neededToPass: (passMark: number, total: number) => `You need ${passMark} of ${total} right to pass.`,
   topicNowDone: 'This topic is now done.',
   topicStaysDone: 'This topic was already done. It stays done.',
-  retryAnyTime: 'You can try as often as you like. Every test draws new questions.',
+  // The result of a round: every question was answered right in the end, so the score is that of the first try.
+  roundFinished: 'Round finished',
+  /** Follows the number of questions right at the first try, which is shown large: "8 of 10 right at the first try". */
+  ofTotalRightAtFirstTry: (total: number) => `of ${total} right at the first try`,
+  missedAtFirstTry: 'Missed at the first try',
+  newRound: 'New round',
+  // The weak points: the questions and words missed in a round, listed by topic, and practice of them.
+  /** The link to the page, on every page. */
+  weakPoints: 'Weak points',
+  weakPointsTitle: 'Your weak points',
+  /** `days` is on how many later days a weak point must be answered right to leave the list (`RIGHT_DAYS_TO_LEAVE`). */
+  weakPointsIntro: (days: number) =>
+    `The questions and words you missed in a round. One leaves this list when you have answered it right on ${laterDays(days)}.`,
+  noWeakPoints: 'You have no weak points now.',
+  practiseWeakPoints: 'Practise your weak points',
+  /** Beside a weak point that was answered right on some later days already, and not yet on enough of them to leave the list. */
+  rightOnDays: (days: number) => (days === 1 ? 'Right on 1 day so far' : `Right on ${days} days so far`),
+  practiceFinished: 'Practice finished',
+  practiceCounts: (days: number) =>
+    `A weak point leaves the list when you have answered it right on ${laterDays(days)}. Two right answers on one day count once.`,
+  backToWeakPoints: 'Back to your weak points',
+  // Today's practice: one short session of what is due in review. The tree offers it in the panel of the next topic.
+  todaysPractice: 'Today’s practice',
+  /** How much is due today, beside the button that starts the session. */
+  questionsDue: (count: number) => (count === 1 ? '1 question to repeat' : `${count} questions to repeat`),
+  startTodaysPractice: 'Start today’s practice',
+  todaysPracticeIntro:
+    'What you have learned comes back here after some days: the words and some questions of the topics you have done, and the questions you missed.',
+  nothingDue: 'There is nothing to repeat today.',
+  sessionFinished: 'Session finished',
+  /** `days` is after how many days a miss is due again: the first gap of the review settings. */
+  sessionCounts: (days: number) =>
+    `Each answer was saved when you gave it. What you got right comes back after a longer time. What you missed comes back ${days === 1 ? 'tomorrow' : `in ${days} days`}.`,
+  /** After a session, when more is due than one session holds. */
+  stillDue: (count: number) =>
+    count === 1 ? '1 more question is there to repeat.' : `${count} more questions are there to repeat.`,
+  anotherSession: 'Another session',
+  // Progress as what the learner can do: the line of a finished chapter, and the progress page.
+  /** Above the "you can now" line of the chapter that a test has just finished, in the test's result. */
+  chapterFinished: 'Chapter finished',
+  /** The link to the progress page, on every page. */
+  progress: 'Progress',
+  progressTitle: 'Your progress',
+  wordsKnown: 'Words known',
+  /** Follows the number of words known, which is shown large: "212 of 3271 words". */
+  ofWordsInScope: (total: number) => `of ${total} words`,
+  wordsKnownNote: (days: number) => `A word counts when you got it right in review after ${days} days or more.`,
+  sentencesByEar: 'Sentences understood by ear',
+  sentencesByEarNote: 'Different sentences that you heard and answered right at the first try.',
+  lastDays: 'The last days',
+  noDaysYet: 'The days on which you answer questions will be listed here.',
+  /** What was done on one of the last days, beside its date. The topics done are `topicsDone`. */
+  questionsAnswered: (count: number) => (count === 1 ? '1 question' : `${count} questions`),
+  earlierDays: 'Show earlier days',
+  whatYouCanDoNow: 'What you can do now',
+  noChapterFinishedYet: 'When you have done every topic of a chapter, this page says what you can do with it.',
   wrongAnswers: 'Wrong answers',
   yourAnswer: 'Your answer',
   /** In place of an answer that was not given. */
@@ -295,6 +424,9 @@ export const en = {
     'This file was saved by a newer version of deutsch-tree than the one open here. Reload this page to get the newest version, then import the file again. Nothing was changed.',
   savedByNewerVersion:
     'The progress in this browser was saved by a newer version of deutsch-tree. Reload the page to get that version. Until then your progress is not shown, and nothing you do here is saved.',
+  /** On every page while the browser cannot keep the progress; the link to the backup page follows it. */
+  progressNotSaved:
+    'Your progress could not be saved in this browser: its storage is full or switched off. What you do now is kept only until you close this page. Export a progress file to keep it.',
   reload: 'Reload',
   // The line at the bottom of every page when a newer version of the app has been downloaded; Reload follows it.
   newVersionReady: 'A new version is ready',
@@ -575,9 +707,12 @@ export const en = {
 /** The shape of `en` with the wording left open: every key, any text. */
 type Wording<T> = T extends (...args: infer Args) => string
   ? (...args: Args) => string
-  : T extends string
-    ? string
-    : { [Key in keyof T]: Wording<T[Key]> }
+  : // A string that is built around a piece of German gives its parts, so that the page can mark the German.
+    T extends (...args: infer Args) => RichText
+    ? (...args: Args) => RichText
+    : T extends string
+      ? string
+      : { [Key in keyof T]: Wording<T[Key]> }
 
 /** What every language must provide. A key missing in one language is a type error. */
 export type Strings = Wording<typeof en>

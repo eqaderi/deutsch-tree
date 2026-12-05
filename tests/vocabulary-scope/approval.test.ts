@@ -25,7 +25,7 @@ test('the list of a node shows a noun with its article, and a noun that takes no
   const list = await generated('list')
 
   expect(list).toContain('der Tisch · die Lampe')
-  expect(list).toMatch(/ · Deutschland$/m)
+  expect(list).toContain(' · Deutschland · ')
   expect(list).not.toContain('none')
 })
 

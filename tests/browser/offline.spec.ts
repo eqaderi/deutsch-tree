@@ -1,7 +1,10 @@
 import { stat } from 'node:fs/promises'
+import { REVIEW_SETTINGS } from '../../src/learning-engine/index.ts'
 import { addBook, openModule } from './exam-book.ts'
 import { listen } from './listening.ts'
+import { progressWithMisses, startWithProgress } from './saved-progress.ts'
 import { keptForOffline } from './service-worker.ts'
+import { answerAndGoOn, checkButton, ENGLISH, isHeard, questionOnScreen, takeTest } from './taking-a-test.ts'
 import { expect, test } from './test.ts'
 
 /**
@@ -52,6 +55,57 @@ test('with no connection, a mock exam opens', async ({ page, context }) => {
   await page.getByRole('checkbox', { name: /Use the time limit/ }).uncheck()
   await page.getByRole('button', { name: 'Start the module' }).click()
   await expect(page.getByRole('navigation', { name: 'Parts' })).toBeVisible()
+})
+
+test('with no connection, a session of today’s practice starts and ends', async ({ page, context }) => {
+  // The learner finished a topic some days ago and missed two questions: they are due, and so is the topic's check.
+  const { gaps, firstStepWhenNotMissed, questionsPerCheck } = REVIEW_SETTINGS
+  const whenTheCheckIsDue = new Date(Date.now() - (gaps[firstStepWhenNotMissed] ?? 0) * 24 * 60 * 60 * 1000)
+  const due = 2 + questionsPerCheck
+  await startWithProgress(page, await progressWithMisses(whenTheCheckIsDue, { 'grammar-001': 2 }))
+  await keptForOffline(page)
+
+  await context.setOffline(true)
+  await page.reload()
+  const panel = page.getByRole('region', { name: 'Your next topic' })
+  await expect(panel).toContainText(`${due} questions to repeat`)
+  await panel.getByRole('link', { name: 'Start today’s practice' }).click()
+
+  // The topic whose questions the session asks comes from what the worker kept.
+  await takeTest(page, () => 'right', { node: null })
+  await expect(page.getByRole('heading', { name: 'Session finished' })).toBeVisible()
+  await expect(page.getByRole('main')).toContainText(`${due} of ${due} right at the first try`)
+  await page.getByRole('region', { name: 'Session finished' }).getByRole('link', { name: 'All topics' }).click()
+  await expect(panel).not.toContainText('to repeat')
+})
+
+test('with no connection, a round with listening questions starts and ends, and its sentences play', async ({
+  page,
+  context,
+}) => {
+  const heard = await listen(page)
+  await page.goto('./')
+  await keptForOffline(page)
+
+  await context.setOffline(true)
+  // The topic, its listening questions and their recordings all come from what the worker kept.
+  await page.goto('./#/node/grammar-103/test')
+  await expect(page.getByText(ENGLISH.questionOf(1, 12))).toBeVisible()
+  let sentences = 0
+  for (let came = 'question'; came === 'question'; ) {
+    await expect(checkButton(page)).toBeVisible()
+    const question = await questionOnScreen(page)
+    if (isHeard(question)) {
+      sentences += 1
+      await page.getByRole('main').locator('fieldset').getByRole('button', { name: 'Listen' }).click()
+      await expect.poll(async () => (await heard()).played).toHaveLength(sentences)
+    }
+    came = await answerAndGoOn(page, question, 'right')
+  }
+
+  expect(sentences).toBe(2)
+  await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
+  await expect(page.getByRole('main')).toContainText('12 of 12 right at the first try')
 })
 
 test('with no connection, a recording is given in parts when asked for a part, as iOS Safari asks', async ({

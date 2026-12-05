@@ -73,12 +73,17 @@ import { mixedAwayFrom } from './mix.ts'
 import { compileMockExam, MOCK_EXAMS_JSON, mockExamList, readMockExams } from './mock-exams.ts'
 import { overviewData } from './overview-data.ts'
 import { persianProblem } from './persian-texts.ts'
+import { practiceData } from './practice-data.ts'
+import { progressPageData } from './progress-page-data.ts'
 import { searchData } from './search-data.ts'
 import { compileVocabularyContent } from './vocabulary.ts'
 
 /** The list of official mock exams, beside the `nodes` folder, and its file in the compiled bundle. */
 export const OFFICIAL_MOCK_EXAMS_FILE = 'official-mock-exams.yaml'
 export const OFFICIAL_MOCK_EXAMS_JSON = 'official-mock-exams.json'
+
+/** The file of the progress page in the compiled bundle: the words in scope and each chapter's "you can now" line. */
+export const PROGRESS_PAGE_JSON = 'progress-page.json'
 
 export type { ContentProblem }
 
@@ -194,7 +199,8 @@ export async function compileContent(
   }
 
   const index: ContentIndex = {
-    chapters: (chapters ?? []).map((chapter) => ({ ...chapter, title: richTextIn(chapter.title) })),
+    // A chapter's "you can now" line is no part of the index: the tree does not show it (`progressPage` below).
+    chapters: (chapters ?? []).map(({ id, level, kind, title }) => ({ id, level, kind, title: richTextIn(title) })),
     nodes: nodes.map(summarise),
   }
   const terms = compiledGlossary(
@@ -212,7 +218,13 @@ export async function compileContent(
           search: searchData(nodes, terms),
           overview: overviewData(nodes),
           checkpoints: checkpointData(nodes, index),
+          practice: practiceData(nodes),
           glossary: terms,
+          progressPage: progressPageData(
+            checked.map(({ node }) => node),
+            chapters ?? [],
+            richTextIn,
+          ),
         }
       : null,
   }
@@ -235,6 +247,13 @@ export function bundleFiles(bundle: ContentBundle): Array<{ path: string; json: 
       path: `checkpoints/${level}.json`,
       json: JSON.stringify(pools),
     })),
+    // The made questions of a node: fetched only by a round, a node check or a session that asks about it.
+    ...bundle.practice.map((practice) => ({
+      path: `practice/${practice.node}.json`,
+      json: JSON.stringify(practice),
+    })),
+    // Fetched only by the progress page, and by a test's result that names a finished chapter.
+    { path: PROGRESS_PAGE_JSON, json: JSON.stringify(bundle.progressPage) },
     // Fetched only when the learner opens the "all grammar at a glance" page.
     { path: 'overview.json', json: JSON.stringify(bundle.overview) },
     // Fetched only when the learner opens search.

@@ -4,13 +4,21 @@
  * gets one case in each; nothing else in the test screens knows the types.
  */
 import { type ReactNode, useId } from 'react'
-import type { Language, Localised, Question } from '../content-model/index.ts'
+import {
+  type Language,
+  type Localised,
+  type Question,
+  SELF_MARKS,
+  type SelfMark,
+  type WordForMeaningQuestion,
+} from '../content-model/index.ts'
 import { useLanguage } from '../language/index.tsx'
 import type { Answer } from '../learning-engine/index.ts'
 import { FindError, wordsOf } from './FindError.tsx'
 import { German } from './German.tsx'
 import { Matching, partnersIn } from './Matching.tsx'
-import { TypedAnswer } from './TypedAnswer.tsx'
+import { SayItInGerman, SentenceToSay } from './SayItInGerman.tsx'
+import { Asked, type AskedAbout, namedBy, TypedAnswer } from './TypedAnswer.tsx'
 import { sentenceOf, WordOrder } from './WordOrder.tsx'
 
 interface QuestionViewProps {
@@ -19,10 +27,16 @@ interface QuestionViewProps {
   answer: Answer | undefined
   /** Called with every change. Undefined takes the answer back: the question is unanswered again. */
   onAnswer: (answer: Answer | undefined) => void
+  /**
+   * Called with an answer that is final as it is given and needs no check:
+   * the learner's own mark of a "say it in German" question. Left out, such
+   * an answer comes through `onAnswer` like any other.
+   */
+  onGive?: (answer: Answer) => void
 }
 
 /** One question, ready to be answered. */
-export function QuestionView({ question, answer, onAnswer }: QuestionViewProps) {
+export function QuestionView({ question, answer, onAnswer, onGive = onAnswer }: QuestionViewProps) {
   const { strings } = useLanguage()
   const instruction = strings.instructions[question.type]
 
@@ -89,16 +103,48 @@ export function QuestionView({ question, answer, onAnswer }: QuestionViewProps) 
           onChoose={onAnswer}
         />
       )
+    case 'hear-a-word':
+      return (
+        <Choices
+          instruction={instruction}
+          heard={question.audio}
+          options={question.options.map((option) => ({ value: option.word, label: <Meaning of={option.meaning} /> }))}
+          chosen={answer}
+          onChoose={onAnswer}
+        />
+      )
+    case 'hear-and-choose':
+      return (
+        <Choices
+          instruction={instruction}
+          heard={question.audio}
+          // An option is named by its German sentence, which is not shown: the learner reads its meaning.
+          options={question.options.map((option) => ({ value: option.de, label: <Meaning of={option} /> }))}
+          chosen={answer}
+          onChoose={onAnswer}
+        />
+      )
     case 'word-for-meaning':
       return (
         <TypedAnswer
           instruction={instruction}
-          sentence={<Meaning of={question.prompt} />}
+          sentence={<MeaningAsked question={question} />}
           sentenceIsGerman={false}
           text={typeof answer === 'string' ? answer : ''}
           onType={(text) => onAnswer(typedText(text))}
         />
       )
+    case 'hear-and-type':
+      return (
+        <TypedAnswer
+          instruction={instruction}
+          heard={question.audio}
+          text={typeof answer === 'string' ? answer : ''}
+          onType={(text) => onAnswer(typedText(text))}
+        />
+      )
+    case 'say-it-in-german':
+      return <SayItInGerman question={question} instruction={instruction} answer={answer} onMark={onGive} />
     case 'find-error':
       return <FindError question={question} instruction={instruction} answer={answer} onAnswer={onAnswer} />
     case 'word-order':
@@ -138,21 +184,49 @@ export function QuestionView({ question, answer, onAnswer }: QuestionViewProps) 
 }
 
 /**
- * What a word means, for the learner who reads this page: the meaning in
- * English or Persian, or the German definition for a learner who reads in
- * German.
+ * What a word or a sentence means, for the learner who reads this page: the
+ * meaning in English or Persian, and under `de` what a learner who reads in
+ * German gets. For a word that is its German definition. A sentence has no
+ * translation in simple German, and no question that offers one is asked
+ * there; where the answer to one is still quoted after the language was
+ * changed, the sentence itself stands for its meaning.
  */
 export function Meaning({ of }: { of: Localised }) {
   const { language } = useLanguage()
   return language === 'de' ? <German>{of.de}</German> : <bdi>{of[language]}</bdi>
 }
 
-/** What a question asks about, as a result quotes it: German, or for a word asked for in German its meaning. */
+/**
+ * The meaning whose word is asked for, with the kind of word beside it: a
+ * noun, a verb, "what you say". So *der Dank*, *danke* and *danken*, which
+ * mean nearly the same, can be told apart without guessing.
+ */
+function MeaningAsked({ question }: { question: WordForMeaningQuestion }) {
+  const { strings } = useLanguage()
+  return (
+    <>
+      <Meaning of={question.prompt} /> <span className="word-kind">{strings.wordKinds[question.class]}</span>
+    </>
+  )
+}
+
+/**
+ * What a question asks about, as a result quotes it: German, or what the
+ * learner read in their own language: for a word asked for in German its
+ * meaning and its kind, for a sentence to say in German its translation.
+ */
 export function QuestionPrompt({ question, className }: { question: Question; className?: string }) {
-  if (typeof question.prompt === 'string') return <German className={className}>{question.prompt}</German>
+  if (question.type === 'say-it-in-german') {
+    return (
+      <span className={className}>
+        <SentenceToSay question={question} />
+      </span>
+    )
+  }
+  if (question.type !== 'word-for-meaning') return <German className={className}>{question.prompt}</German>
   return (
     <span className={className}>
-      <Meaning of={question.prompt} />
+      <MeaningAsked question={question} />
     </span>
   )
 }
@@ -167,6 +241,11 @@ function ExamAnswer({ type, answer }: { type: 'richtig-falsch' | 'ja-nein'; answ
   const { examAnswers } = useLanguage().strings
   if (type === 'ja-nein') return <German>{answer ? examAnswers.ja : examAnswers.nein}</German>
   return <German>{answer ? examAnswers.richtig : examAnswers.falsch}</German>
+}
+
+/** Whether an answer is a mark that a learner gives their own sentence. */
+export function isSelfMark(answer: Answer | undefined): answer is SelfMark {
+  return (SELF_MARKS as readonly unknown[]).includes(answer)
 }
 
 /** What a field holds, as an answer. A field with nothing but spaces in it is no answer yet. */
@@ -199,13 +278,23 @@ export function AnswerText({ question, answer }: { question: Question; answer: A
     case 'typed-answer':
     case 'typed-gap-fill':
     case 'word-for-meaning':
+    case 'hear-and-type':
       return <German>{String(answer)}</German>
+    case 'say-it-in-german':
+      // The learner's answer is their own mark; the right answer is the German sentence.
+      return isSelfMark(answer) ? strings.selfMarks[answer] : <German>{String(answer)}</German>
     case 'true-false':
       return answer === true ? strings.sentenceCorrect : strings.sentenceNotCorrect
-    case 'meaning-of-word': {
+    case 'meaning-of-word':
+    case 'hear-a-word': {
       // The answer names a word of the node; the learner chose, and reads, its meaning.
       const chosen = question.options.find((option) => option.word === answer)
       return chosen ? <Meaning of={chosen.meaning} /> : strings.noAnswer
+    }
+    case 'hear-and-choose': {
+      // The answer names an example of the node by its German; the learner chose, and reads, its meaning.
+      const chosen = question.options.find((option) => option.de === answer)
+      return chosen ? <Meaning of={chosen} /> : strings.noAnswer
     }
     case 'find-error':
       return <German>{(typeof answer === 'number' && wordsOf(question)[answer]) || strings.noAnswer}</German>
@@ -229,11 +318,9 @@ export function AnswerText({ question, answer }: { question: Question; answer: A
   }
 }
 
-interface ChoicesProps {
+interface ChoicesProps extends Pick<AskedAbout, 'sentence' | 'heard'> {
   /** What to do, in the learner's language. */
   instruction: string
-  /** The German the question is about. */
-  sentence: ReactNode
   options: Array<{ value: Answer; label: ReactNode }>
   chosen: Answer | undefined
   onChoose: (value: Answer) => void
@@ -241,17 +328,12 @@ interface ChoicesProps {
   sideBySide?: boolean
 }
 
-/** A German sentence and a short list of answers, one of which is chosen. */
-function Choices({ instruction, sentence, options, chosen, onChoose, sideBySide = false }: ChoicesProps) {
+/** A German sentence, read or heard, and a short list of answers, one of which is chosen. */
+function Choices({ instruction, sentence, heard, options, chosen, onChoose, sideBySide = false }: ChoicesProps) {
   const id = useId()
   return (
-    <div role="radiogroup" aria-labelledby={`${id}-instruction ${id}-sentence`}>
-      <p id={`${id}-instruction`} className="question-instruction">
-        {instruction}
-      </p>
-      <p id={`${id}-sentence`} className="question-sentence">
-        <German>{sentence}</German>
-      </p>
+    <div role="radiogroup" aria-labelledby={namedBy(id, { heard })}>
+      <Asked id={id} instruction={instruction} sentence={sentence} heard={heard} />
       <div className={sideBySide ? 'options options-side-by-side' : 'options'}>
         {options.map((option, index) => (
           <label key={index} className="option">

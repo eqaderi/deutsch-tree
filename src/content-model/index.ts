@@ -1406,6 +1406,18 @@ const chapter = z.strictObject({
   kind: z.enum(NODE_KINDS),
   /** The chapter's name in the three languages. */
   title: localised,
+  /**
+   * The "you can now …" line: one short sentence on what the learner can do
+   * after the chapter, true to what its nodes teach. German in it is marked,
+   * as in a title. The app shows it when the chapter is finished and on the
+   * progress page.
+   */
+  youCanNow: z.strictObject(localised.shape, {
+    error: (issue) =>
+      issue.input === undefined
+        ? 'is missing: every chapter says what the learner can do after it, in en, fa and de'
+        : undefined,
+  }),
 })
 
 export const chaptersFileSchema = z.array(chapter).superRefine((chapters, ctx) => {
@@ -1828,6 +1840,8 @@ export interface MeaningOfWordQuestion extends QuestionBase {
   options: Array<{ word: string; meaning: Localised }>
   /** The `word` of the one right option. */
   answer: string
+  /** The recording of the word as it is learned, which the feedback can play. Absent where the word has none. */
+  audio?: Spoken
 }
 
 /**
@@ -1842,6 +1856,23 @@ export interface WordForMeaningQuestion extends Omit<QuestionBase, 'prompt'> {
   prompt: Localised
   /** Every accepted answer, as in a typed answer. The first is the word as it is learned. */
   answers: string[]
+  /** The recording of the word as it is learned, which the feedback can play. Absent where the word has none. */
+  audio?: Spoken
+  /** The kind of word that is asked for. It stands beside the meaning, so that *der Dank* and *danke* can be told apart. */
+  class: WordClass
+  /**
+   * The sibling words: the words of the node that this word, or they, name
+   * as too close (`tooCloseTo`). Each with its class and its accepted
+   * answers, the first of them the sibling as it is learned. Typing one of
+   * them is a near miss, not a miss.
+   */
+  siblings: Array<{ class: WordClass; answers: string[] }>
+  /**
+   * The other words of the node that differ from this one by a single letter,
+   * each as it is learned and as it is also accepted. Typing one of them is
+   * no typing slip: it is another word.
+   */
+  lookalikes: string[]
 }
 
 /** An item of an exam task: the prompt is a statement about the task's text; `answer` says whether the text makes it right. */
@@ -1874,10 +1905,186 @@ export interface WhoSaysQuestion extends QuestionBase {
 }
 
 /**
- * Every question the app can ask, check and show: those of a node's pool and
- * the items of an exam task.
+ * Listening, a sentence ("hear and choose the meaning"): the learner hears
+ * an example of the node and chooses what it means among the meanings of
+ * four examples. A made question: the content pipeline makes it from an
+ * example, with the recording the example already has. It is never written
+ * in a node file, stands in no pool and is no part of a blind review.
+ *
+ * The prompt is the German sentence that is heard. It is not shown while the
+ * question is answered: only once the answer has been checked.
+ */
+export interface HearAndChooseQuestion extends QuestionBase {
+  type: 'hear-and-choose'
+  /**
+   * The sentence, as the count of sentences understood by ear names it: a
+   * short code made from the German sentence, so the same sentence is the
+   * same code in every node and in every made question about it.
+   */
+  sentence: string
+  /** What the learner hears: the recording of the example. */
+  audio: Spoken
+  /**
+   * What the learner chooses from: four examples of the node, this one among
+   * them, each shown by its meaning in the learner's language. No two of
+   * them read alike in a language. An option is named by its German.
+   */
+  options: Example[]
+  /** The German of the one right option: the prompt. */
+  answer: string
+}
+
+/**
+ * Listening, a word ("hear a word"): the learner hears a word of a
+ * vocabulary node as it is learned, a noun with its article, and chooses its
+ * meaning. A made question, like `HearAndChooseQuestion`: the content
+ * pipeline makes it from the word, with the recording the word already has.
+ *
+ * It is the `meaning-of-word` question of its word, heard and not read: the
+ * same options, the same answer. The prompt is the word as it is said, and
+ * is shown only once the answer has been checked.
+ */
+export interface HearAWordQuestion extends QuestionBase {
+  type: 'hear-a-word'
+  /** The headword the question is about. An answer to it counts for this word, as an answer to a written question does. */
+  word: string
+  /** What the learner hears: the recording of the word. */
+  audio: Spoken
+  /** As in a `meaning-of-word` question: `de` is the German definition, which a learner who reads in German chooses from. */
+  options: Array<{ word: string; meaning: Localised }>
+  /** The `word` of the one right option. */
+  answer: string
+}
+
+/**
+ * Listening, a sentence typed ("hear and type"): the learner hears a short
+ * example of the node and types it. A made question, like
+ * `HearAndChooseQuestion`: made from an example of eight words at most, with
+ * the recording the example already has.
+ *
+ * The prompt is the German sentence that is heard, and it is the answer:
+ * the words in their order, whatever their capitals, commas and closing
+ * marks. It is shown only once the answer has been checked.
+ */
+export interface HearAndTypeQuestion extends QuestionBase {
+  type: 'hear-and-type'
+  /** The sentence, as the count of sentences understood by ear names it: the code that `HearAndChooseQuestion` has. */
+  sentence: string
+  /** What the learner hears: the recording of the example. */
+  audio: Spoken
+}
+
+/**
+ * Into German, a sentence ("say it in German"): the learner reads the
+ * translation of an example of the node, says or types the German, then
+ * opens the German sentence and marks how close they were (`SelfMark`). A
+ * made question: made from an example, with its translations and the
+ * recording it already has. The app checks no text: German allows several
+ * right sentences.
+ *
+ * The prompt is the German sentence. It is shown, with its play button, only
+ * when the learner opens it.
+ */
+export interface SayItInGermanQuestion extends QuestionBase {
+  type: 'say-it-in-german'
+  /** What the learner reads: the translation of the example, in each language that has one. Simple German has none. */
+  meaning: { en: string; fa: string }
+  /** What the play button beside the German sentence plays: the recording of the example. */
+  audio: Spoken
+}
+
+/**
+ * How a learner marks their own answer to a "say it in German" question,
+ * once they have seen the German sentence. It is the answer to the question:
+ * "had-it" is right, "almost" and "not-yet" are misses.
+ */
+export const SELF_MARKS = ['had-it', 'almost', 'not-yet'] as const
+export type SelfMark = (typeof SELF_MARKS)[number]
+
+/**
+ * A made question: one that the content pipeline makes from an example or a
+ * word of a node, with its recording or its translation. It is told apart
+ * from a written question by its type (`MADE_QUESTION_TYPES`).
+ */
+export type MadeQuestion = HearAndChooseQuestion | HearAWordQuestion | HearAndTypeQuestion | SayItInGermanQuestion
+
+/** What the app has to know about a type of made question. */
+export interface MadeQuestionKind {
+  /** It plays a recording, and shows no German until it is answered: with listening switched off it is not asked. */
+  heard: boolean
+  /** It shows the translation of a sentence. Simple German has none, so a learner who reads in German is not asked it. */
+  translated: boolean
+  /** What asks it: a round of its node, or the checks of its node in review. */
+  askedIn: 'round' | 'check'
+  /** What it is made from: an example of the node, or a word. */
+  madeFrom: 'example' | 'word'
+  /** What its right answer is: a meaning to choose, or the German sentence itself. */
+  answerIs: 'meaning' | 'sentence'
+  /** Right at the first try, its sentence is one of the sentences understood by ear. */
+  sentenceByEar: boolean
+}
+
+/**
+ * The made question types, each with what the app has to know about it, in
+ * the one place that says so: the learning engine, the page of a round and
+ * the "report a problem" link all read it. A new type gets its line here,
+ * and the type checker asks for it. The order is the order in which the
+ * questions of a check take turns.
+ */
+export const MADE_QUESTIONS = {
+  'hear-and-choose': {
+    heard: true,
+    translated: true,
+    askedIn: 'round',
+    madeFrom: 'example',
+    answerIs: 'meaning',
+    sentenceByEar: true,
+  },
+  'hear-a-word': {
+    heard: true,
+    translated: false,
+    askedIn: 'round',
+    madeFrom: 'word',
+    answerIs: 'meaning',
+    sentenceByEar: false,
+  },
+  'hear-and-type': {
+    heard: true,
+    translated: false,
+    askedIn: 'check',
+    madeFrom: 'example',
+    answerIs: 'sentence',
+    sentenceByEar: true,
+  },
+  'say-it-in-german': {
+    heard: false,
+    translated: true,
+    askedIn: 'check',
+    madeFrom: 'example',
+    answerIs: 'sentence',
+    sentenceByEar: false,
+  },
+} as const satisfies Record<MadeQuestion['type'], MadeQuestionKind>
+
+/** The types of the made questions. A question of a pool or of an exam task has none of them. */
+export const MADE_QUESTION_TYPES = Object.keys(MADE_QUESTIONS) as Array<MadeQuestion['type']>
+
+/** A question about one word of a vocabulary node, read or heard: an answer to it counts for that word. */
+export type WordQuestion = MeaningOfWordQuestion | WordForMeaningQuestion | HearAWordQuestion
+
+/** A made question whose sentence the learner hears: right at the first try, the sentence is understood by ear. */
+export type HeardSentenceQuestion = HearAndChooseQuestion | HearAndTypeQuestion
+
+/**
+ * Every question the app can ask, check and show: those of a node's pool,
+ * the items of an exam task, and the made questions of a node's practice
+ * file.
  */
 export type Question =
+  | HearAndChooseQuestion
+  | HearAWordQuestion
+  | HearAndTypeQuestion
+  | SayItInGermanQuestion
   | MultipleChoiceQuestion
   | GapFillQuestion
   | TrueFalseQuestion
@@ -2196,6 +2403,37 @@ export interface CheckpointPool {
   questions: Question[]
 }
 
+/**
+ * `practice/<id>.json`: the made questions of one published node with a
+ * pool. Only a round, a node check or a session of today's practice fetches
+ * it; the node's page does not, and neither the index nor the search data
+ * knows of it. A node whose examples are too few to make a question has a
+ * file with none.
+ */
+export interface NodePractice {
+  /** Id of the node. */
+  node: string
+  /** In the order of the node's examples or words. */
+  questions: MadeQuestion[]
+}
+
+/**
+ * `progress-page.json`: what the progress page (`#/progress`) shows of the
+ * content. The app fetches it when that page opens, and when a test's result
+ * has a finished chapter to name; the tree never does, so the lines are not
+ * in the index.
+ */
+export interface ProgressPageData {
+  /**
+   * How many words are in scope: the words of every vocabulary node, written
+   * or coming soon, which together are the scope list. "Words known" is
+   * counted of these.
+   */
+  wordsInScope: number
+  /** Each chapter's "you can now …" line, by chapter id, in curriculum order. */
+  youCanNow: Record<string, Localised<RichText>>
+}
+
 /** An original mock exam as the list of mock exams shows it (`mock-exams.json`). */
 export interface MockExamSummary {
   id: string
@@ -2275,6 +2513,10 @@ export interface ContentBundle {
   overview: GrammarOverview
   /** Each level's checkpoint data, by level. */
   checkpoints: Record<string, CheckpointPool[]>
+  /** The made questions of each published node with a pool, in curriculum order. */
+  practice: NodePractice[]
   /** The glossary terms that published nodes mark, in each language. */
   glossary: Localised<Glossary>
+  /** What the progress page shows of the content. */
+  progressPage: ProgressPageData
 }

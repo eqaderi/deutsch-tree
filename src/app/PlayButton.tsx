@@ -10,6 +10,8 @@
  * progress, `VoiceSwitch.tsx`); a line of a conversation in its speaker's.
  * `PlayRecording` plays the lines of a heard text one after the other, each
  * in its speaker's voice, as the recording of a listening task.
+ * A listening question, where the German is heard and not shown, has the
+ * same `PlayButton` with the word on it (`worded`).
  */
 import { useEffect, useRef, useState } from 'react'
 import { audioFile, keyFor, type Spoken } from '../content-model/audio.ts'
@@ -84,20 +86,33 @@ function useSound(): { state: State; play: (pieces: readonly Spoken[]) => void; 
   return { state, play, stop: () => stopRef.current?.() }
 }
 
-export function PlayButton({ audio }: { audio: Spoken }) {
+interface PlayButtonProps {
+  audio: Spoken
+  /**
+   * The button says in words what it does, where the German it plays is not
+   * on the page beside it: the button of a listening question. Left out, it
+   * is the round button with the play symbol, named for a screen reader.
+   */
+  worded?: boolean
+}
+
+/** Plays one piece of German, in the voice the learner chose, as often as they like. */
+export function PlayButton({ audio, worded = false }: PlayButtonProps) {
   const { strings } = useLanguage()
   const { state, play, stop } = useSound()
 
   const isPlaying = state === 'playing'
+  const name = isPlaying ? strings.stopListening : strings.listen
   return (
     <>
       <button
         type="button"
-        className="play"
-        aria-label={isPlaying ? strings.stopListening : strings.listen}
+        className={worded ? 'btn btn-recording' : 'play'}
+        aria-label={worded ? undefined : name}
         onClick={isPlaying ? stop : () => play([audio])}
       >
         <PlayIcon playing={isPlaying} />
+        {worded && name}
       </button>
       {state === 'failed' && <PlayFailed />}
     </>

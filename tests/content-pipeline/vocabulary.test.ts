@@ -1,8 +1,12 @@
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
 import { expect, test } from 'vitest'
-import type { CompiledNode, VocabularyContent } from '../../src/content-model/index.ts'
+import { parse } from 'yaml'
+import { type CompiledNode, nodeFileSchema, type VocabularyContent } from '../../src/content-model/index.ts'
 import { SCOPE_LIST_FILE } from '../../src/content-model/scope-list.ts'
 import { isVocabulary } from '../../src/content-model/scoring.ts'
 import { type ContentProblem, compileContent } from '../../src/content-pipeline/index.ts'
+import { questionFingerprints } from '../../src/content-pipeline/review.ts'
 import {
   COMING_SOON,
   changeNode,
@@ -12,7 +16,7 @@ import {
   VOCABULARY,
 } from './fixture.ts'
 
-/** The fixture's published vocabulary node: eleven words about the home, the first of them "Tisch". */
+/** The fixture's published vocabulary node: fourteen words about the home, the first of them "Tisch". */
 const NODE = 'vocabulary-fixture-home'
 
 /** The fixture's vocabulary node that is coming soon: three words, named and not written yet. */
@@ -46,7 +50,7 @@ test('a published vocabulary node compiles into its words, each with all that it
 
   expect(inNodes(report.errors)).toEqual([])
   const content = vocabularyOf(bundle?.nodes.find((node) => node.id === NODE))
-  expect(content.words).toHaveLength(11)
+  expect(content.words).toHaveLength(14)
   expect(content.words[0]).toEqual({
     word: 'Tisch',
     class: 'noun',
@@ -77,7 +81,7 @@ test('its pool asks every word from German and into German, a noun with its arti
   const { bundle } = await compileContent(fixtureContent)
 
   const content = vocabularyOf(bundle?.nodes.find((node) => node.id === NODE))
-  expect(content?.questions).toHaveLength(22)
+  expect(content?.questions).toHaveLength(28)
   expect(content?.attemptSize).toBe(10)
   const about = (word: string) => content?.questions.filter((question) => 'word' in question && question.word === word)
   expect(about('Tisch')).toEqual([
@@ -89,6 +93,56 @@ test('its pool asks every word from German and into German, a noun with its arti
     }),
   ])
   expect(about('schlafen')?.[1]).toMatchObject({ answers: ['schlafen'] })
+})
+
+test('both questions about a word carry the recording of the word, so that the feedback can play it', async () => {
+  const { bundle } = await compileContent(fixtureContent)
+
+  const content = vocabularyOf(bundle?.nodes.find((node) => node.id === NODE))
+  for (const question of content.questions) {
+    const word = content.words.find((one) => 'word' in question && one.word === question.word)
+    expect(question, question.id).toMatchObject({ audio: word?.audio })
+  }
+  expect(content.words[0]?.audio).toMatchObject({ text: 'der Tisch' })
+})
+
+test('a question that asks for a word holds the kind of the word, its sibling words and the words one letter away', async () => {
+  const { bundle } = await compileContent(fixtureContent)
+
+  const content = vocabularyOf(bundle?.nodes.find((node) => node.id === NODE))
+  const asksFor = (word: string) =>
+    content.questions.find((question) => question.type === 'word-for-meaning' && question.word === word)
+  // "der Dank", "danke" and "danken" name each other as too close; "danken" also accepts "sich bedanken".
+  expect(asksFor('Dank')).toMatchObject({
+    class: 'noun',
+    siblings: [
+      { class: 'interjection', answers: ['danke'] },
+      { class: 'verb', answers: ['danken', 'sich bedanken'] },
+    ],
+  })
+  expect(asksFor('danke')).toMatchObject({
+    class: 'interjection',
+    siblings: [
+      { class: 'noun', answers: ['der Dank'] },
+      { class: 'verb', answers: ['danken', 'sich bedanken'] },
+    ],
+    // One letter more or less makes another word of the node of it.
+    lookalikes: ['der Dank', 'danken'],
+  })
+  // A word with no sibling and no word like it.
+  expect(asksFor('schlafen')).toMatchObject({ class: 'verb', siblings: [], lookalikes: [] })
+})
+
+test('the review record does not cover the kind of word and the siblings: a word reviewed before they were added stays reviewed', async () => {
+  const node = nodeFileSchema.parse(parse(await readFile(path.join(fixtureContent, VOCABULARY), 'utf8')))
+
+  // The fingerprints that the round of 2026-11-28 recorded for "Tisch" asked for in each language,
+  // before a question held anything but its prompt and its answers.
+  expect(questionFingerprints(node)).toMatchObject({
+    'w06vkmak-word-en': 'b5766c95',
+    'w06vkmak-word-fa': '8fa6b009',
+    'w06vkmak-word-de': '3319dbf0',
+  })
 })
 
 test('a noun that takes no article is shown, heard and asked without one', async () => {

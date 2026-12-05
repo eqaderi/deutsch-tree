@@ -1,10 +1,14 @@
 import type { Locator, Page } from '@playwright/test'
 import {
+  answerAndGoOn,
   answerField,
   asShown,
+  checkAnswer,
+  checkButton,
   type FixtureQuestion,
+  feedback,
   fixturePool,
-  giveAnswer,
+  PERSIAN,
   questionOnScreen,
   rightAnswerText,
   TYPED_ATTEMPT_SIZE,
@@ -20,22 +24,21 @@ const SUBSTITUTE_NOTE = 'Accepted. The exact spelling has ä, ö, ü or ß.'
 const CAPITALS_NOTE = 'Accepted. Mind the capital and small letters.'
 
 /**
- * Answers right until the question `id` is on screen. An attempt of the typed
- * node leaves one question out, so this starts another attempt when one ends
+ * Answers right until the question `id` is on screen. A round of the typed
+ * node leaves one question out, so this starts another round when one ends
  * without it.
  */
 async function goToQuestion(page: Page, id: string): Promise<FixtureQuestion> {
-  for (let attempt = 1; attempt <= 20; attempt += 1) {
+  for (let round = 1; round <= 20; round += 1) {
     for (let place = 1; place <= TYPED_ATTEMPT_SIZE; place += 1) {
       await expect(page.getByText(`Question ${place} of ${TYPED_ATTEMPT_SIZE}`)).toBeVisible()
       const question = await questionOnScreen(page)
       if (question.id === id) return question
-      await giveAnswer(page, question, 'right')
-      await page.getByRole('button', { name: place < TYPED_ATTEMPT_SIZE ? 'Next' : 'Check answers' }).click()
+      await answerAndGoOn(page, question, 'right')
     }
-    await page.getByRole('button', { name: 'Try again' }).click()
+    await page.getByRole('button', { name: 'New round' }).click()
   }
-  throw new Error(`no attempt in 20 held the question ${id}`)
+  throw new Error(`no round in 20 held the question ${id}`)
 }
 
 /** Puts the cursor into the field before the letter at `start`, or selects from `start` up to `end`. */
@@ -50,18 +53,18 @@ async function putCursor(field: Locator, start: number, end = start) {
 const sidewaysScroll = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
 
-test('a learner passes a test by typing the answers', async ({ page }) => {
+test('a learner finishes a round by typing the answers', async ({ page }) => {
   await page.goto(TYPED_TEST)
   await expect(page.getByRole('heading', { level: 1, name: 'Test: Fixture umlauts' })).toBeVisible()
 
   const places = await takeTypedTest(page, (question) => rightAnswerText(question))
 
-  // The attempt held 15 different questions of the pool: typed answers and typed gap fills.
+  // The round held 15 different questions of the pool: typed answers and typed gap fills.
   const pool = await fixturePool(TYPED_NODE)
   expect(places.size).toBe(15)
   expect([...places.keys()].every((id) => pool.has(id))).toBe(true)
-  await expect(page.getByRole('heading', { name: 'Passed' })).toBeVisible()
-  await expect(page.getByRole('main')).toContainText('15 of 15 right')
+  await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
+  await expect(page.getByRole('main')).toContainText('15 of 15 right at the first try')
   // Answers written exactly get no note.
   await expect(page.getByRole('heading', { name: 'Accepted with a note' })).toHaveCount(0)
 })
@@ -126,25 +129,47 @@ test('a typed gap fill shows what is typed inside its sentence', async ({ page }
   await expect(page.getByRole('main')).toContainText('Wir spielen Fußball.')
 })
 
-test('a question cannot be left without an answer, and Enter in the field goes on to the next question', async ({
+test('a question cannot be left without an answer; Enter in the field checks the answer, and Enter again goes on', async ({
   page,
 }) => {
   await page.goto(TYPED_TEST)
   await expect(page.getByText('Question 1 of 15')).toBeVisible()
   const first = await questionOnScreen(page)
-  await expect(page.getByRole('button', { name: 'Next' })).toBeDisabled()
+  await expect(checkButton(page)).toBeDisabled()
 
   // Spaces alone are no answer.
   await answerField(page).pressSequentially('  ')
-  await expect(page.getByRole('button', { name: 'Next' })).toBeDisabled()
+  await expect(checkButton(page)).toBeDisabled()
   await answerField(page).press('Enter')
+  await expect(feedback(page)).toBeEmpty()
   await expect(page.getByText('Question 1 of 15')).toBeVisible()
 
   await answerField(page).fill(rightAnswerText(first))
   await answerField(page).press('Enter')
 
+  // The answer is checked, and the question stays until the learner goes on.
+  await expect(feedback(page)).toContainText('Your answer is right')
+  await expect(page.getByText('Question 1 of 15')).toBeVisible()
+  await page.keyboard.press('Enter')
+
   await expect(page.getByText('Question 2 of 15')).toBeVisible()
   await expect(answerField(page)).toHaveValue('')
+})
+
+test('a slip is accepted at once with its note: what was typed, the exact spelling and which slip it was', async ({
+  page,
+}) => {
+  await page.goto(TYPED_TEST)
+  await goToQuestion(page, 'q1')
+
+  await answerField(page).fill('fussball')
+  await checkAnswer(page)
+
+  await expect(feedback(page)).toContainText('Your answer is right')
+  await expect(feedback(page).getByRole('term')).toHaveText(['Your answer', 'Exact spelling'])
+  await expect(feedback(page).getByRole('definition')).toHaveText(['fussball', 'Fußball'])
+  await expect(feedback(page)).toContainText(SUBSTITUTE_NOTE)
+  await expect(feedback(page)).toContainText(CAPITALS_NOTE)
 })
 
 test('extra spaces and a mark at the end are ignored; ae, oe, ue, ss and wrong capitals are accepted and shown with a note', async ({
@@ -171,9 +196,9 @@ test('extra spaces and a mark at the end are ignored; ae, oe, ue, ss and wrong c
     Object.keys(typed),
   )
 
-  await expect(page.getByRole('heading', { name: 'Passed' })).toBeVisible()
-  await expect(page.getByRole('main')).toContainText('15 of 15 right')
-  await expect(page.getByRole('list', { name: 'Wrong answers' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
+  await expect(page.getByRole('main')).toContainText('15 of 15 right at the first try')
+  await expect(page.getByRole('list', { name: 'Missed at the first try' })).toHaveCount(0)
 
   const noted = page.getByRole('list', { name: 'Accepted with a note' }).getByRole('listitem')
   await expect(noted).toHaveCount(4)
@@ -201,7 +226,9 @@ test('extra spaces and a mark at the end are ignored; ae, oe, ue, ss and wrong c
   await expect(noteOf('q8').getByRole('definition')).toHaveText(['ueben', 'üben'])
 })
 
-test('a wrong typed answer is shown with what was typed, the right answer and its reason', async ({ page }) => {
+test('a wrong typed answer is shown in the result with what was typed, the right answer and its reason', async ({
+  page,
+}) => {
   await page.goto(TYPED_TEST)
   // A plain letter in place of an umlaut is not a slip: it is wrong.
   const typed: Record<string, string> = { q2: 'schon', q11: 'die Fusse' }
@@ -212,9 +239,10 @@ test('a wrong typed answer is shown with what was typed, the right answer and it
     Object.keys(typed),
   )
 
-  await expect(page.getByRole('heading', { name: 'Not passed yet' })).toBeVisible()
-  await expect(page.getByRole('main')).toContainText('13 of 15 right')
-  const wrong = page.getByRole('list', { name: 'Wrong answers' }).getByRole('listitem')
+  // Both came back in the round and were then typed right, so the round ended.
+  await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
+  await expect(page.getByRole('main')).toContainText('13 of 15 right at the first try')
+  const wrong = page.getByRole('list', { name: 'Missed at the first try' }).getByRole('listitem')
   await expect(wrong).toHaveCount(2)
   const pool = await fixturePool(TYPED_NODE)
   const placeOf = (id: string) => places.get(id) ?? 0
@@ -252,7 +280,7 @@ test('on a Persian page the answer field and the letter buttons still read left 
   const last = letters.nth(3)
   await (hasTouch ? last.tap() : last.click())
   await expect(field).toHaveValue('ß')
-  await expect(page.getByRole('button', { name: 'بعدی' })).toBeInViewport()
+  await expect(checkButton(page, PERSIAN)).toBeInViewport()
   expect(await sidewaysScroll(page)).toBe(0)
 })
 

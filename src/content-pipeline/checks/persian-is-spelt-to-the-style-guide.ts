@@ -1,5 +1,5 @@
 import { misspeltPersian } from '../../language/persian-spelling.ts'
-import { type PersianText, persianTextsOf, persianTextsOfGlossary } from '../persian-texts.ts'
+import { type PersianText, persianTextsOf, persianTextsOfChapters, persianTextsOfGlossary } from '../persian-texts.ts'
 import { CHAPTERS_FILE, type ContentCheck, type ContentProblem, GLOSSARY_FILE, problemIn } from './check.ts'
 
 /**
@@ -24,10 +24,10 @@ export const persianIsSpeltToTheStyleGuide: ContentCheck = ({ nodes, chapters, g
     }
   }
 
-  ;(chapters ?? []).forEach((chapter, index) => {
-    const message = misspeltPersian(chapter.title.fa)
-    if (message) problems.push({ file: CHAPTERS_FILE, where: `[${index}].title.fa`, message })
-  })
+  for (const { where, text } of persianTextsOfChapters(chapters ?? [])) {
+    const message = misspeltPersian(text)
+    if (message) problems.push({ file: CHAPTERS_FILE, where, message })
+  }
 
   for (const { where, text } of persianTextsOfGlossary(glossary ?? [])) {
     const message = misspeltPersian(text)

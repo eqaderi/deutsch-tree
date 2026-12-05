@@ -62,15 +62,12 @@ export const QUESTIONS_PER_WORD = 2
 
 export function compileVocabularyContent(node: NodeFile): VocabularyContent {
   // The schema guarantees that every word of a published node is written.
-  const words = writtenWords(node) ?? []
-  return {
-    // The word is heard as it is learned, a noun with its article.
-    words: words.map((word) => ({
-      ...word,
-      audio: spoken(asLearned(word)),
-      example: { ...word.example, audio: spoken(word.example.de) },
-    })),
-    questions: vocabularyPool(words),
-    attemptSize: node.attemptSize,
-  }
+  // The word is heard as it is learned, a noun with its article.
+  const words = (writtenWords(node) ?? []).map((word) => ({
+    ...word,
+    audio: spoken(asLearned(word)),
+    example: { ...word.example, audio: spoken(word.example.de) },
+  }))
+  // The pool is the one that was reviewed, and each question of it carries the recording of its word.
+  return { words, questions: vocabularyPool(words), attemptSize: node.attemptSize }
 }

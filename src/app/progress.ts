@@ -31,6 +31,16 @@ export function updateProgress(change: (progress: Progress) => Progress): void {
 }
 
 /**
+ * True while the last change to the progress could not be kept in this
+ * browser's storage, because it is full or switched off. The progress is
+ * then whole in the page, and lasts until the page is closed; the page frame
+ * tells the learner.
+ */
+export function useSaveFailed(): boolean {
+  return useSyncExternalStore(store.subscribe, store.saveFailed)
+}
+
+/**
  * Set when this browser holds progress from a newer version of the app, which
  * this one cannot read and does not touch. The page frame tells the learner.
  */

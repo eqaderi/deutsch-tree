@@ -1,20 +1,69 @@
 import { type ReactNode, useId, useLayoutEffect, useRef } from 'react'
+import type { Spoken } from '../content-model/audio.ts'
 import { useLanguage } from '../language/index.tsx'
 import { German } from './German.tsx'
+import { PlayButton } from './PlayButton.tsx'
 
 /** The German letters that many keyboards lack, in the order their buttons stand. */
 const GERMAN_LETTERS = ['ä', 'ö', 'ü', 'ß']
 
-interface TypedAnswerProps {
-  /** What to do, in the learner's language. */
-  instruction: string
-  /** The German the question is about. */
-  sentence: ReactNode
+/** What a question is about, read or heard. */
+export interface AskedAbout {
+  /** The German the question is about, where the learner reads it. */
+  sentence?: ReactNode
   /** False when the sentence is in the learner's language instead, as a meaning whose word is asked for. */
   sentenceIsGerman?: boolean
+  /** The German the question is about, where the learner hears it: its recording, behind a button. It is not shown. */
+  heard?: Spoken
+}
+
+/**
+ * The instruction of a question and, under it, what the question is about:
+ * the sentence to read, or, for a listening question, the button that plays
+ * it in the place of the sentence. `id` is the start of the ids of the two;
+ * `namedBy(id, asked)` gives the ids that name the answer's control.
+ */
+export function Asked({
+  id,
+  instruction,
+  sentence,
+  sentenceIsGerman = true,
+  heard,
+}: AskedAbout & { id: string; instruction: string }) {
+  return (
+    <>
+      <p id={`${id}-instruction`} className="question-instruction">
+        {instruction}
+      </p>
+      {heard ? (
+        <p className="question-heard">
+          <PlayButton audio={heard} worded />
+        </p>
+      ) : (
+        <p id={`${id}-sentence`} className="question-sentence">
+          {sentenceIsGerman ? <German>{sentence}</German> : sentence}
+        </p>
+      )}
+    </>
+  )
+}
+
+/** The ids of what names the control of an answer: the instruction, and the sentence where there is one to read. */
+export function namedBy(id: string, { heard }: AskedAbout): string {
+  return heard ? `${id}-instruction` : `${id}-instruction ${id}-sentence`
+}
+
+interface TypedAnswerProps extends AskedAbout {
+  /** What to do, in the learner's language. */
+  instruction: string
   /** What the learner has typed so far. */
   text: string
   onType: (text: string) => void
+  /**
+   * Called for the Enter key in the field, in place of what Enter does in
+   * the form around it: for a field whose text is not the answer to check.
+   */
+  onEnter?: () => void
 }
 
 /**
@@ -24,7 +73,15 @@ interface TypedAnswerProps {
  *
  * The field and the buttons read left to right on every page: they hold German.
  */
-export function TypedAnswer({ instruction, sentence, sentenceIsGerman = true, text, onType }: TypedAnswerProps) {
+export function TypedAnswer({
+  instruction,
+  sentence,
+  sentenceIsGerman = true,
+  heard,
+  text,
+  onType,
+  onEnter,
+}: TypedAnswerProps) {
   const { strings } = useLanguage()
   const id = useId()
   const field = useRef<HTMLInputElement>(null)
@@ -50,21 +107,21 @@ export function TypedAnswer({ instruction, sentence, sentenceIsGerman = true, te
 
   return (
     <div className="typed">
-      <p id={`${id}-instruction`} className="question-instruction">
-        {instruction}
-      </p>
-      <p id={`${id}-sentence`} className="question-sentence">
-        {sentenceIsGerman ? <German>{sentence}</German> : sentence}
-      </p>
+      <Asked id={id} instruction={instruction} sentence={sentence} sentenceIsGerman={sentenceIsGerman} heard={heard} />
       <input
         ref={field}
         type="text"
         className="typed-field de"
         lang="de"
         dir="ltr"
-        aria-labelledby={`${id}-instruction ${id}-sentence`}
+        aria-labelledby={namedBy(id, { heard })}
         value={text}
         onChange={(event) => onType(event.target.value)}
+        onKeyDown={(event) => {
+          if (!onEnter || event.key !== 'Enter') return
+          event.preventDefault()
+          if (!event.repeat) onEnter()
+        }}
         // A phone must not change what the learner writes: capitals and spelling are part of the answer.
         autoCapitalize="none"
         autoCorrect="off"

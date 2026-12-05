@@ -2,7 +2,14 @@ import { Fragment, use, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { type ChapterSummary, NODE_KINDS, type NodeKind, type NodeSummary } from '../content-model/index.ts'
 import { useLanguage } from '../language/index.tsx'
-import { countNodes, hasProgress, nextRecommended, nodeState, passMark, youAreHere } from '../learning-engine/index.ts'
+import {
+  countNodes,
+  hasProgress,
+  nextRecommended,
+  questionsDue,
+  reviewable,
+  youAreHere,
+} from '../learning-engine/index.ts'
 import { BackupSuggestion } from './BackupSuggestion.tsx'
 import { CheckpointStop, givesToCheckpoint } from './CheckpointPage.tsx'
 import { loadIndex } from './content.ts'
@@ -10,9 +17,11 @@ import { ExamStop } from './ExamStop.tsx'
 import { useFirstSteps } from './firstVisit.ts'
 import { RichText } from './German.tsx'
 import { KindLabel } from './KindLabel.tsx'
-import { NodeRow } from './NodeRow.tsx'
+import { NodeRow, StartOrContinue } from './NodeRow.tsx'
+import { olderNodesEnter } from './olderNodes.ts'
 import { PageTitle } from './PageTitle.tsx'
 import { useProgress } from './progress.ts'
+import { today } from './today.ts'
 import { rememberTreeView, treeAddress } from './treeAddress.ts'
 
 /**
@@ -33,6 +42,10 @@ export function TreePage() {
   const { chapters, nodes } = use(loadIndex())
   const progress = useProgress()
   const [search] = useSearchParams()
+  // Topics done before review existed come into review a few a day; the panel of the next topic then shows what is due.
+  useEffect(() => {
+    olderNodesEnter(nodes, progress)
+  }, [nodes, progress])
 
   const next = nextRecommended(nodes, progress)
   const here = youAreHere(nodes, progress)
@@ -69,9 +82,14 @@ export function TreePage() {
       {/*
         Above the route there is the next topic and at most one note. The steps are for a learner
         who has not started; the backup suggestion needs done topics. So the two never meet.
+        Today's practice is no panel of its own: it stands in the panel of the next topic.
       */}
       {!hasProgress(progress) && <FirstSteps />}
-      <NextTopic node={next} chapter={chapters.find((chapter) => chapter.id === next?.chapter)} />
+      <NextTopic
+        node={next}
+        chapter={chapters.find((chapter) => chapter.id === next?.chapter)}
+        due={questionsDue(reviewable(nodes, progress), today())}
+      />
       <BackupSuggestion />
 
       <nav className="strip" aria-label={strings.levels}>
@@ -167,8 +185,7 @@ function FirstSteps() {
   const { strings } = useLanguage()
   const { shown, dismiss } = useFirstSteps()
   if (!shown) return null
-  // The pass mark as a percentage: what is needed out of a hundred.
-  const steps = [strings.firstSteps.pick, strings.firstSteps.read, strings.firstSteps.pass(passMark(100))]
+  const steps = [strings.firstSteps.pick, strings.firstSteps.read, strings.firstSteps.finish]
   return (
     <section className="first-steps" aria-labelledby="first-steps-heading">
       <h2 id="first-steps-heading" className="visually-hidden">
@@ -189,10 +206,21 @@ function FirstSteps() {
   )
 }
 
-/** The one obvious next step: the next recommended topic, wherever it is in the tree, whatever the tree shows. */
-function NextTopic({ node, chapter }: { node: NodeSummary | undefined; chapter: ChapterSummary | undefined }) {
+interface NextTopicProps {
+  node: NodeSummary | undefined
+  chapter: ChapterSummary | undefined
+  /** How many questions today's practice has: what is due in review. */
+  due: number
+}
+
+/**
+ * The one obvious next step: the next recommended topic, wherever it is in
+ * the tree, whatever the tree shows. The same panel holds today's practice
+ * while something is due: the number of questions and the button that starts
+ * a session. With nothing due it shows only the next topic.
+ */
+function NextTopic({ node, chapter, due }: NextTopicProps) {
   const { language, strings } = useLanguage()
-  const progress = useProgress()
   return (
     <section className="panel next-topic" aria-labelledby="next-topic-heading">
       <h2 id="next-topic-heading" className="cap">
@@ -216,7 +244,7 @@ function NextTopic({ node, chapter }: { node: NodeSummary | undefined; chapter: 
           </div>
           <div className="next-topic-actions">
             <Link to={`/node/${node.id}`} className="btn btn-main" aria-describedby="next-topic-title">
-              {nodeState(progress, node.id) === 'in-progress' ? strings.continueTopic : strings.start}
+              <StartOrContinue nodeId={node.id} />
             </Link>
             {node.hasTest && (
               <Link to={`/node/${node.id}/test`} className="btn btn-quiet" aria-describedby="next-topic-title">
@@ -225,6 +253,17 @@ function NextTopic({ node, chapter }: { node: NodeSummary | undefined; chapter: 
             )}
           </div>
         </>
+      )}
+      {due > 0 && (
+        <div className="todays-practice">
+          <div>
+            <h3 className="cap">{strings.todaysPractice}</h3>
+            <p id="todays-practice-due">{strings.questionsDue(due)}</p>
+          </div>
+          <Link to="/practice" className="btn" aria-describedby="todays-practice-due">
+            {strings.startTodaysPractice}
+          </Link>
+        </div>
       )}
     </section>
   )

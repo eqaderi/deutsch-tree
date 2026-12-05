@@ -1,5 +1,26 @@
 import type { Strings } from './strings.ts'
 
+/** The word classes, as a word list names the class of each word. */
+const wordClasses: Strings['wordClasses'] = {
+  noun: 'Nomen',
+  verb: 'Verb',
+  adjective: 'Adjektiv',
+  adverb: 'Adverb',
+  pronoun: 'Pronomen',
+  article: 'Artikel',
+  preposition: 'Präposition',
+  conjunction: 'Konjunktion',
+  numeral: 'Zahl',
+  particle: 'Partikel',
+  interjection: 'Ausruf',
+  phrase: 'Ausdruck',
+  abbreviation: 'Abkürzung',
+  affix: 'Wortteil',
+}
+
+/** "an 2 späteren Tagen": on how many later days something has to be answered right. */
+const spaetereTage = (days: number) => (days === 1 ? '1 späteren Tag' : `${days} späteren Tagen`)
+
 /**
  * Simple German, at about A2 level: short main clauses, common words, and
  * "du" for the learner.
@@ -40,13 +61,15 @@ export const de: Strings = {
   recogniseOnlyNote: 'Das musst du nur verstehen, wenn du es liest oder hörst. Du musst es nicht selbst benutzen.',
   recogniseOnlyTest: 'Dieser Test fragt nur, ob du die Form verstehst. Du musst sie nie selbst schreiben.',
   done: 'Fertig',
+  needsAnotherLook: 'Noch einmal ansehen',
   continueTopic: 'Weiter',
 
   howItWorks: 'So geht es',
   firstSteps: {
     pick: 'Wähl ein Thema.',
     read: 'Lies es oder mach gleich den Test.',
-    pass: (percent) => `Mit ${percent} % ist das Thema fertig.`,
+    finish:
+      'Beantworte alle Fragen im Test richtig, dann ist das Thema fertig. Eine Frage mit falscher Antwort kommt noch einmal.',
   },
   gotIt: 'Verstanden',
   yourNextTopic: 'Dein nächstes Thema',
@@ -67,7 +90,7 @@ export const de: Strings = {
   buildsOn: 'Diese Themen kommen vorher',
   buildsOnNote: 'Kein Thema ist gesperrt. Diese Themen helfen dir, wenn dieses Thema zu schwer ist.',
   unmark: 'Als nicht fertig markieren',
-  unmarkQuestion: 'Soll dieses Thema nicht mehr fertig sein? Dann musst du es noch einmal bestehen.',
+  unmarkQuestion: 'Soll dieses Thema nicht mehr fertig sein? Dann musst du es noch einmal fertig machen.',
   unmarkConfirm: 'Ja, nicht mehr fertig',
   keepDone: 'Es bleibt fertig',
   unmarked: 'Dieses Thema ist nicht mehr fertig.',
@@ -112,29 +135,16 @@ export const de: Strings = {
   ankiThisTopic: 'Dieses Thema herunterladen',
   ankiStartedTopics: 'Alle begonnenen Themen herunterladen',
   ankiStartedCount: (count) => (count === 1 ? '1 Wörter-Thema begonnen' : `${count} Wörter-Themen begonnen`),
-  ankiNoneStarted: 'Du hast noch kein Wörter-Thema begonnen. Ein Thema ist begonnen, wenn du seinen Test gemacht hast.',
+  ankiNoneStarted:
+    'Du hast noch kein Wörter-Thema begonnen. Ein Thema ist begonnen, wenn du seinen Test zu Ende gemacht hast.',
   ankiSavedAs: 'Die Karten sind in dieser Datei:',
   ankiLoadFailed: 'Die Wörter laden nicht. Prüf bitte dein Internet und versuch es noch einmal.',
   words: 'Wörter',
   plural: 'Plural',
   pluralOnly: 'nur Plural',
   noPlural: 'kein Plural',
-  wordClasses: {
-    noun: 'Nomen',
-    verb: 'Verb',
-    adjective: 'Adjektiv',
-    adverb: 'Adverb',
-    pronoun: 'Pronomen',
-    article: 'Artikel',
-    preposition: 'Präposition',
-    conjunction: 'Konjunktion',
-    numeral: 'Zahl',
-    particle: 'Partikel',
-    interjection: 'Ausruf',
-    phrase: 'Ausdruck',
-    abbreviation: 'Abkürzung',
-    affix: 'Wortteil',
-  },
+  wordClasses,
+  wordKinds: { ...wordClasses, interjection: 'das sagt man' },
   notFoundTitle: 'Thema nicht gefunden',
   notFoundText: 'Unter dieser Adresse gibt es kein Thema.',
 
@@ -164,6 +174,25 @@ export const de: Strings = {
   testTitle: (title) => `Test: ${title}`,
   questionOf: (place, total) => `Frage ${place} von ${total}`,
   questionNumber: (place) => `Frage ${place}`,
+  askedAgain: 'Noch einmal',
+  almostRight: 'Fast richtig',
+  secondTryHints: {
+    article: 'Prüf den Artikel.',
+    letter: 'Ein Buchstabe ist falsch. Prüf, wie man das Wort schreibt.',
+    sibling: (word, typedKind, askedKind) => [
+      'Das ist ',
+      { de: word },
+      ` (${typedKind}). Hier ist ein anderes Wort gefragt: ${askedKind}.`,
+    ],
+    siblingOfSameKind: (word) => [
+      'Das ist ',
+      { de: word },
+      '. Hier ist ein anderes Wort mit einer ähnlichen Bedeutung gefragt.',
+    ],
+  },
+  tryOnceMore: 'Schreib es noch einmal.',
+  rightAtSecondTry: 'Beim zweiten Mal richtig',
+  continuedRound: 'Du machst mit einer Runde von früher weiter.',
   instructions: {
     'multiple-choice': 'Wähle die richtige Antwort.',
     'gap-fill': 'Welches Wort passt in die Lücke?',
@@ -180,7 +209,22 @@ export const de: Strings = {
     'ja-nein': 'Ja oder Nein? Die Antwort steht im Text von dieser Person.',
     'which-text': 'Welche Anzeige passt? Wähle den Buchstaben. Wenn keine passt: 0.',
     'who-says': 'Wer sagt das?',
+    'hear-and-choose': 'Hör zu. Was bedeutet der Satz?',
+    'hear-a-word': 'Hör zu. Was bedeutet das Wort?',
+    'hear-and-type': 'Hör zu und schreib den Satz. Große Buchstaben und Kommas sind nicht wichtig.',
+    'say-it-in-german': 'Sag das auf Deutsch oder schreib es. Dann sieh dir den deutschen Satz an.',
   },
+  listeningQuestions: 'Fragen zum Hören',
+  youHeard: 'Das hast du gehört',
+  wordsThatDiffer: 'Diese Wörter hast du anders geschrieben:',
+  showTheGerman: 'Deutschen Satz zeigen',
+  howCloseWereYou: 'Wie gut war dein Satz?',
+  selfMarks: {
+    'had-it': 'Das hatte ich',
+    almost: 'Fast',
+    'not-yet': 'Noch nicht',
+  },
+  inGerman: 'Auf Deutsch',
   gap: 'Lücke',
   yourSentence: 'Dein Satz',
   wordsToPlace: 'Wörter',
@@ -188,7 +232,9 @@ export const de: Strings = {
   sentenceCorrect: 'Richtig',
   sentenceNotCorrect: 'Falsch',
   germanLetters: 'Deutsche Buchstaben',
+  check: 'Prüfen',
   next: 'Weiter',
+  seeResult: 'Zum Ergebnis',
   checkAnswers: 'Antworten prüfen',
   reportProblem: 'Problem melden',
 
@@ -198,7 +244,47 @@ export const de: Strings = {
   neededToPass: (passMark, total) => `Du brauchst ${passMark} richtige Antworten von ${total}.`,
   topicNowDone: 'Dieses Thema ist jetzt fertig.',
   topicStaysDone: 'Dieses Thema war schon fertig. Es bleibt fertig.',
-  retryAnyTime: 'Du kannst es so oft versuchen, wie du willst. Jeder Test hat neue Fragen.',
+  roundFinished: 'Runde fertig',
+  ofTotalRightAtFirstTry: (total) => `von ${total} beim ersten Mal richtig`,
+  missedAtFirstTry: 'Beim ersten Mal falsch',
+  newRound: 'Neue Runde',
+  weakPoints: 'Schwächen',
+  weakPointsTitle: 'Deine Schwächen',
+  weakPointsIntro: (days) =>
+    `Diese Fragen und Wörter waren in einer Runde falsch. Eine Frage oder ein Wort geht von der Liste weg, wenn du es an ${spaetereTage(days)} richtig hast.`,
+  noWeakPoints: 'Du hast im Moment keine Schwächen.',
+  practiseWeakPoints: 'Schwächen üben',
+  rightOnDays: (days) => (days === 1 ? 'Bis jetzt an 1 Tag richtig' : `Bis jetzt an ${days} Tagen richtig`),
+  practiceFinished: 'Übung fertig',
+  practiceCounts: (days) =>
+    `Eine Schwäche geht von der Liste weg, wenn du sie an ${spaetereTage(days)} richtig hast. Zwei richtige Antworten an einem Tag zählen einmal.`,
+  backToWeakPoints: 'Zurück zu deinen Schwächen',
+  todaysPractice: 'Übung für heute',
+  questionsDue: (count) => (count === 1 ? '1 Frage zum Wiederholen' : `${count} Fragen zum Wiederholen`),
+  startTodaysPractice: 'Übung für heute starten',
+  todaysPracticeIntro:
+    'Was du gelernt hast, kommt nach einigen Tagen hier wieder: die Wörter und einige Fragen aus fertigen Themen und die Fragen, die falsch waren.',
+  nothingDue: 'Heute gibt es nichts zu wiederholen.',
+  sessionFinished: 'Diese Übung ist fertig',
+  sessionCounts: (days) =>
+    `Jede Antwort ist gespeichert. Was richtig war, kommt später wieder. Was falsch war, kommt ${days === 1 ? 'morgen' : `in ${days} Tagen`} wieder.`,
+  stillDue: (count) =>
+    count === 1 ? 'Es gibt noch 1 Frage zum Wiederholen.' : `Es gibt noch ${count} Fragen zum Wiederholen.`,
+  anotherSession: 'Noch eine Übung',
+  chapterFinished: 'Kapitel fertig',
+  progress: 'Fortschritt',
+  progressTitle: 'Dein Fortschritt',
+  wordsKnown: 'Wörter, die du kannst',
+  ofWordsInScope: (total) => `von ${total} Wörtern`,
+  wordsKnownNote: (days) => `Ein Wort zählt, wenn du es beim Wiederholen nach ${days} Tagen oder mehr richtig hattest.`,
+  sentencesByEar: 'Sätze, die du beim Hören verstanden hast',
+  sentencesByEarNote: 'Verschiedene Sätze: Du hast sie gehört und beim ersten Mal richtig geantwortet.',
+  lastDays: 'Die letzten Tage',
+  noDaysYet: 'Hier stehen später die Tage, an denen du Fragen beantwortest.',
+  questionsAnswered: (count) => (count === 1 ? '1 Frage' : `${count} Fragen`),
+  earlierDays: 'Frühere Tage zeigen',
+  whatYouCanDoNow: 'Das kannst du jetzt',
+  noChapterFinishedYet: 'Wenn du alle Themen von einem Kapitel fertig hast, steht hier, was du damit kannst.',
   wrongAnswers: 'Falsche Antworten',
   yourAnswer: 'Deine Antwort',
   noAnswer: '–',
@@ -240,6 +326,8 @@ export const de: Strings = {
     'Diese Datei kommt von einer neueren Version von deutsch-tree. Lade diese Seite neu, dann hast du die neueste Version. Lade danach die Datei noch einmal. Nichts ist geändert.',
   savedByNewerVersion:
     'Der Fortschritt in diesem Browser kommt von einer neueren Version von deutsch-tree. Lade die Seite neu, dann hast du diese Version. Bis dann siehst du deinen Fortschritt nicht, und nichts wird gespeichert.',
+  progressNotSaved:
+    'Dein Fortschritt konnte in diesem Browser nicht gespeichert werden: Der Speicher ist voll oder aus. Was du jetzt machst, bleibt nur, solange diese Seite offen ist. Sichere deinen Fortschritt als Datei.',
   reload: 'Seite neu laden',
   newVersionReady: 'Eine neue Version ist da',
   newVersionThen: ' · ',

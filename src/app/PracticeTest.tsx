@@ -12,11 +12,13 @@ import {
   scoreAttempt,
   taskAsAsked,
 } from '../learning-engine/index.ts'
+import { ChapterFinished } from './ChapterFinished.tsx'
 import { plainText } from './German.tsx'
 import { ItemResults, TaskItems, TaskTexts } from './ItemTaskView.tsx'
 import { NotFound } from './NotFound.tsx'
 import { BackLink, PageTitle } from './PageTitle.tsx'
 import { updateProgress, useProgress } from './progress.ts'
+import { today } from './today.ts'
 
 interface PracticeTestProps {
   node: CompiledNode
@@ -79,7 +81,7 @@ export function PracticeTest({ node, tasks }: PracticeTestProps) {
           onFinish={(answers) => {
             const result = scoreAttempt(attempt.task.items, answers)
             setAttempt({ ...attempt, finished: { result, wasDone: isDone(progress, node.id) } })
-            updateProgress((before) => applyAttempt(before, node.id, result))
+            updateProgress((before) => applyAttempt(before, node.id, result, today()))
           }}
         />
       )}
@@ -172,6 +174,7 @@ function TaskResult({ nodeId, task, result, wasDone, onRetry }: TaskResultProps)
             </>
           )}
         </div>
+        {result.passed && <ChapterFinished nodeId={nodeId} wasDone={wasDone} />}
         <div className="result-actions">
           {result.passed ? (
             <>
