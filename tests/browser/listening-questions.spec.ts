@@ -223,6 +223,30 @@ test('a round that is left goes on where it was, with its listening questions an
   await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
 })
 
+test('a round whose only answer went out with its listening question is not kept: the next visit begins a new round', async ({
+  page,
+}) => {
+  await page.goto(`./#/node/${NEGATION}/test`)
+  // A round with no answer is not kept, so each visit draws afresh: until one begins with a sentence to hear.
+  let first = await questionOnScreen(page)
+  for (let visits = 0; !isHeard(first) && visits < 100; visits += 1) {
+    await page.reload()
+    await expect(checkButton(page)).toBeVisible()
+    first = await questionOnScreen(page)
+  }
+  if (!isHeard(first)) throw new Error('no round began with a sentence to hear')
+  await answerAndGoOn(page, first, 'wrong')
+
+  // The missed sentence would come back. Switched off, it leaves the round, and its answer with it.
+  await listeningSwitch(page).uncheck()
+  await expect(page.getByText(ENGLISH.questionOf(1, 10))).toBeVisible()
+  await page.reload()
+
+  await expect(page.getByText(ENGLISH.questionOf(1, 12))).toBeVisible()
+  await expect(page.getByText('You are going on with a round you began earlier.')).toHaveCount(0)
+  await expect(listeningSwitch(page)).toBeChecked()
+})
+
 test('a topic without listening questions has no switch', async ({ page }) => {
   // "Fixture verbs" has two examples: too few to choose a meaning among.
   await page.goto('./#/node/grammar-001/test')

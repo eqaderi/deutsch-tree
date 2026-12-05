@@ -131,8 +131,10 @@ export function NodeTest({ node, pool, attemptSize, made }: NodeTestProps) {
       forgetRound(node.id)
     } else {
       setRun(next)
-      // A round without an answer is not kept: opening a test drops no round of another topic.
+      // A round without an answer is not kept: opening a test drops no round of another topic. A round
+      // of this topic that lost its only answers with its listening questions is not kept any more either.
       if (next.round.answered.length > 0) keepRound(node.id, next.round, next.listening)
+      else forgetRound(node.id)
     }
   }
 
