@@ -4,9 +4,9 @@ import {
   applyRound,
   type Checkpoint,
   checkpointRound,
+  countedAnswers,
   drawCheckpoint,
   emptyProgress,
-  firstAnswers,
   roundEnded,
   roundQuestion,
   scoreCheckpoint,
@@ -65,7 +65,7 @@ test('the answers of a finished checkpoint are scored as before: the nodes with 
   let round = checkpointRound(asked)
   for (const answer of ['right', 'wrong', 'right', 'right']) round = answerRound(round, answer)
 
-  const result = scoreCheckpoint(asked, firstAnswers(round))
+  const result = scoreCheckpoint(asked, countedAnswers(round))
 
   expect(result).toMatchObject({ total: 4, correct: 3 })
   expect(result.nodesToRevisit).toEqual([{ nodeId: 'articles', asked: 2, wrong: 1 }])

@@ -8,8 +8,8 @@ import {
   type CheckpointResult,
   type CheckpointSource,
   checkpointRound,
+  countedAnswers,
   drawCheckpoint,
-  firstAnswers,
   type Round,
   scoreCheckpoint,
 } from '../learning-engine/index.ts'
@@ -140,7 +140,7 @@ function LevelCheckpoint({ level, topics, sources }: LevelCheckpointProps) {
           round={take.round}
           focusOnStart={take.number > 1}
           onAnswer={(answer) => setTake({ ...take, round: answerRound(take.round, answer) })}
-          onFinish={() => setTake({ ...take, result: scoreCheckpoint(checkpoint, firstAnswers(take.round)) })}
+          onFinish={() => setTake({ ...take, result: scoreCheckpoint(checkpoint, countedAnswers(take.round)) })}
         />
       )}
     </main>

@@ -1206,11 +1206,19 @@ export interface Round {
   answered: RoundAnswer[]
 }
 
-/** One answer given in a round, with its check. */
+/**
+ * One answer given in a round, with its check. An answer with a `nearMiss`
+ * got a second try: the answer after it is that try, marked `secondTry`.
+ */
 export interface RoundAnswer extends AnswerCheck {
   /** The place of the question in the round's `questions`, from 0. */
   place: number
   answer: Answer | undefined
+  /**
+   * The answer is the second try after a near miss. It is right or it is a
+   * miss: a near miss at the second try is a miss, and has no `nearMiss`.
+   */
+  secondTry?: true
 }
 
 /**
@@ -1240,33 +1248,68 @@ export function checkpointRound(checkpoint: Checkpoint): Round {
   )
 }
 
+/** The question a round asks now. */
+export interface RoundQuestion {
+  /** The place of the question in the round's `questions`, from 0. */
+  place: number
+  question: Question
+  /** The round asked it before and it was missed: it has come back. Not set by a second try, which is the same asking. */
+  again: boolean
+  /**
+   * Set when the last answer was a near miss of this question: it is asked
+   * once more at once, as a second try, and this is the fault to hint at.
+   */
+  secondTry?: NearMiss
+}
+
 /**
- * The question the round asks now, with its place, and whether the round has
- * asked it before (`again`). Undefined once the round has ended.
+ * The question the round asks now, with its place, whether the round has
+ * asked it before (`again`), and whether this is the second try after a near
+ * miss. Undefined once the round has ended.
  */
-export function roundQuestion(round: Round): { place: number; question: Question; again: boolean } | undefined {
+export function roundQuestion(round: Round): RoundQuestion | undefined {
   const place = round.queue[0]
   const question = place === undefined ? undefined : round.questions[place]
   if (place === undefined || question === undefined) return undefined
-  return { place, question, again: round.answered.some((given) => given.place === place) }
+  // Only the first try of an asking keeps its near miss, and the question then stays at the head of the queue.
+  const nearMiss = round.answered.at(-1)?.nearMiss
+  const earlier = nearMiss ? round.answered.slice(0, -1) : round.answered
+  return {
+    place,
+    question,
+    again: earlier.some((given) => given.place === place),
+    ...(nearMiss ? { secondTry: nearMiss } : {}),
+  }
 }
 
 /**
  * The round after an answer to the question it asks now. The check of that
- * answer is the last of `answered`. No answer is a wrong answer. In the
- * round of a node, a question answered wrong goes back into the queue. A
+ * answer is the last of `answered`. No answer is a wrong answer.
+ *
+ * A near miss (`NearMiss`: only a typed vocabulary word has one) gives one
+ * second try: the question stays where it is and is asked once more at once.
+ * Right at the second try, the round goes on as after a right answer; wrong
+ * again, however nearly, it is a miss.
+ *
+ * In the round of a node, a missed question goes back into the queue. A
  * round that has ended is given back as it is.
  */
 export function answerRound(round: Round, answer: Answer | undefined): Round {
   const now = roundQuestion(round)
   if (!now) return round
-  const check = checkAnswer(now.question, answer)
+  const { nearMiss, ...check } = checkAnswer(now.question, answer)
+  if (nearMiss && !now.secondTry) {
+    return { ...round, answered: [...round.answered, { place: now.place, answer, ...check, nearMiss }] }
+  }
   const left = round.queue.slice(1)
   const comesBack = round.of === 'node' && !check.correct
   return {
     ...round,
     queue: comesBack ? left.toSpliced(MISS_COMES_BACK_AFTER, 0, now.place) : left,
-    answered: [...round.answered, { place: now.place, answer, ...check }],
+    answered: [
+      ...round.answered,
+      { place: now.place, answer, ...check, ...(now.secondTry ? { secondTry: true } : {}) },
+    ],
   }
 }
 
@@ -1279,12 +1322,29 @@ export function roundEnded(round: Round): boolean {
 }
 
 /**
- * The first answer given to each question of the round, in the order of its
- * questions; undefined for a question not answered yet. For a checkpoint
- * these are all its answers: `scoreCheckpoint(checkpoint, firstAnswers(round))`.
+ * The answer that counts for each question of the round, in the order of its
+ * questions: the first one given to it, or the second try where the first was
+ * a near miss. Undefined for a question not answered yet, or still waiting
+ * for its second try. For a checkpoint these decide its score:
+ * `scoreCheckpoint(checkpoint, countedAnswers(round))`.
  */
-export function firstAnswers(round: Round): Array<Answer | undefined> {
-  return round.questions.map((_, place) => round.answered.find((given) => given.place === place)?.answer)
+export function countedAnswers(round: Round): Array<Answer | undefined> {
+  return round.questions.map((_, place) => {
+    const asking = firstAsking(round, place)
+    return asking?.first.nearMiss ? asking.second?.answer : asking?.first.answer
+  })
+}
+
+/**
+ * The first time the round asked the question at `place`: the first answer
+ * given to it and, where that was a near miss, the second try after it.
+ */
+function firstAsking(round: Round, place: number): { first: RoundAnswer; second?: RoundAnswer } | undefined {
+  const index = round.answered.findIndex((given) => given.place === place)
+  const first = round.answered[index]
+  const next = round.answered[index + 1]
+  if (!first) return undefined
+  return first.nearMiss && next?.secondTry ? { first, second: next } : { first }
 }
 
 /**
@@ -1299,31 +1359,101 @@ export function applyRound(progress: Progress, nodeId: string, round: Round): Pr
   return applyAttempt(progress, nodeId, { passed: true })
 }
 
+/**
+ * A round that was kept while it was in progress, read back so that it can go
+ * on: `saved` is what was kept, as it comes out of storage, and `pool` the
+ * pool of its node as it is now. It goes on at the same question, with the
+ * same answers and the same order of what each question offers.
+ *
+ * Undefined when there is nothing to go on with: `saved` is not a round, the
+ * round has ended, or one of its questions is not in the pool any more as
+ * the round asks it (the content changed since). The caller then starts a new
+ * round.
+ */
+export function keptRound(saved: unknown, pool: readonly Question[]): Round | undefined {
+  if (!isRecord(saved) || (saved.of !== 'node' && saved.of !== 'checkpoint')) return undefined
+  const { of, questions, queue, answered } = saved
+  if (!Array.isArray(questions) || !Array.isArray(queue) || !Array.isArray(answered)) return undefined
+
+  const isPlace = (place: unknown) =>
+    Number.isInteger(place) && (place as number) >= 0 && (place as number) < questions.length
+  const written = new Map(pool.map((question) => [question.id, question]))
+  const fits =
+    queue.length > 0 &&
+    queue.every(isPlace) &&
+    new Set(queue).size === queue.length &&
+    answered.every(
+      (given) =>
+        isRecord(given) && isPlace(given.place) && typeof given.correct === 'boolean' && Array.isArray(given.notes),
+    ) &&
+    questions.every((asked) => isRecord(asked) && sameQuestion(asked, written.get(asked.id as string)))
+  return fits ? { of, questions, queue, answered } : undefined
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+/**
+ * Whether a question as a round asks it (`asAsked`) is this question of the
+ * pool: the same in everything but the order of what it offers.
+ */
+function sameQuestion(asked: unknown, written: Question | undefined): boolean {
+  const offered = new Set(['options', 'right'])
+  const comparable = (question: unknown) =>
+    JSON.stringify(question, (key, value: unknown) =>
+      offered.has(key) && Array.isArray(value) ? value.map((item) => JSON.stringify(item)).sort() : value,
+    )
+  return written !== undefined && comparable(asked) === comparable(written)
+}
+
 /** What a round says about itself: how well the learner knew its questions before the round taught them. */
 export interface RoundResult {
   /** How many questions the round has. */
   total: number
   /** How many were answered right at the first try. An answer accepted with a note is right. */
   rightAtFirstTry: number
+  /** How many were a near miss at the first try and right at the second. They are not among `rightAtFirstTry`. */
+  rightAtSecondTry: number
   /**
    * Every question answered so far, in the order of the draw, with the first
    * answer given to it and the check of that answer. So `correct` says "right
-   * at the first try", and a question that is not `correct` is a miss.
+   * at the first try". A question that is not `correct` was not known: review
+   * counts it as a miss, also where the second try was right.
    */
-  questions: AnsweredQuestion[]
+  questions: RoundQuestionResult[]
 }
 
-/** The result of a round: its first-try score and, question by question, the first answer. */
+/** One question of a round's result: the first answer given to it, and the second try where it had one. */
+export interface RoundQuestionResult extends AnsweredQuestion {
+  /**
+   * Set when the first answer was a near miss (`nearMiss` names it) and the
+   * learner has given the second try: that answer and its check. Where it is
+   * `correct`, the question was right at the second try: it did not come
+   * back, and the round's result lists it apart from the misses.
+   */
+  secondTry?: { answer: Answer | undefined } & AnswerCheck
+}
+
+/** Whether a question of a round's result was a near miss at the first try and right at the second. */
+export function isRightAtSecondTry(item: RoundQuestionResult): boolean {
+  return item.secondTry?.correct === true
+}
+
+/** The result of a round: its first-try score and, question by question, the first answer and the second try. */
 export function roundResult(round: Round): RoundResult {
-  const questions = round.questions.flatMap((question, place): AnsweredQuestion[] => {
-    const first = round.answered.find((given) => given.place === place)
-    if (!first) return []
-    const { place: _place, ...checked } = first
-    return [{ question, ...checked }]
+  const questions = round.questions.flatMap((question, place): RoundQuestionResult[] => {
+    const asking = firstAsking(round, place)
+    if (!asking) return []
+    const { place: _place, secondTry: _never, ...first } = asking.first
+    if (!asking.second) return [{ question, ...first }]
+    const { place: _samePlace, secondTry: _is, ...second } = asking.second
+    return [{ question, ...first, secondTry: second }]
   })
   return {
     total: round.questions.length,
     rightAtFirstTry: questions.filter((item) => item.correct).length,
+    rightAtSecondTry: questions.filter(isRightAtSecondTry).length,
     questions,
   }
 }
