@@ -7,7 +7,7 @@
 import type { Page } from '@playwright/test'
 import { KEPT_ROUND_KEY, keptRoundText } from '../../src/app/roundInProgress.ts'
 import { dayOf } from '../../src/app/today.ts'
-import type { Question } from '../../src/content-model/index.ts'
+import type { MadeQuestion, Question } from '../../src/content-model/index.ts'
 import { poolOf } from '../../src/content-model/scoring.ts'
 import {
   answerRound,
@@ -119,7 +119,8 @@ export function savedBeforeReview(done: string[]): string {
 /**
  * Opens the test of a fixture topic on a round that an earlier visit left
  * in the middle and kept on this device. The round asks the questions that
- * `asked` picks from the topic's pool, in that order, and the first of them
+ * `asked` picks from the topic's pool and from its made questions (the
+ * listening questions of a round), in that order, and the first of them
  * was answered right on that visit: the page opens on the second. So a
  * journey reaches the questions it is about without taking round after
  * round until the dice bring them.
@@ -127,10 +128,12 @@ export function savedBeforeReview(done: string[]): string {
 export async function startWithKeptRound(
   page: Page,
   nodeId: string,
-  asked: (pool: Question[]) => Array<Question | undefined>,
+  asked: (pool: Question[], made: MadeQuestion[]) => Array<Question | undefined>,
 ): Promise<void> {
-  const node = (await compiledFixture()).nodes.find((one) => one.id === nodeId)
-  const questions = asked(poolOf(node)).map((question) => {
+  const { nodes, practice } = await compiledFixture()
+  const node = nodes.find((one) => one.id === nodeId)
+  const made = practice.find((one) => one.node === nodeId)?.questions ?? []
+  const questions = asked(poolOf(node), made).map((question) => {
     if (!question) throw new Error(`${nodeId} has no such question`)
     return question
   })

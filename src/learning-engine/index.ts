@@ -2846,9 +2846,10 @@ export function startSession(
 export function sessionAsksByEar(
   things: readonly ThingInReview[],
   sources: Readonly<Record<string, SessionSource>>,
+  settings: ReviewSettings = REVIEW_SETTINGS,
 ): boolean {
   // Which question each thing gets does not depend on the dice: they only choose among questions of one kind.
-  const { round } = startSession(things, sources, () => 0)
+  const { round } = startSession(things, sources, () => 0, settings)
   return round.questions.some(isHeardQuestion)
 }
 

@@ -12,6 +12,7 @@ import {
   type FixtureQuestion,
   feedback,
   fixturePool,
+  GERMAN,
   giveAnswer,
   goOn,
   PERSIAN,
@@ -29,19 +30,6 @@ import { expect, test } from './test.ts'
  * the fourteen, each once.
  */
 const NODE = 'vocabulary-fixture-home'
-
-/** The words of the test screens in simple German, as far as these journeys need them. */
-const GERMAN_QUESTION_OF = (place: number, total: number) => `Frage ${place} von ${total}`
-const GERMAN: TestWords = {
-  ...ENGLISH,
-  language: 'de',
-  questionOf: GERMAN_QUESTION_OF,
-  askedAgain: 'Noch einmal',
-  check: 'Prüfen',
-  next: 'Weiter',
-  seeResult: 'Zum Ergebnis',
-  newRound: 'Neue Runde',
-}
 
 /** What a question into German asks of a learner who reads in English. */
 const INTO_GERMAN = 'Type the German word. A noun needs its article, if it takes one, and a reflexive verb its sich.'

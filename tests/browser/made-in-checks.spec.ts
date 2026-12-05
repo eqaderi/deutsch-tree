@@ -13,6 +13,7 @@ import {
   type FixtureQuestion,
   type FixtureQuestionOf,
   feedback,
+  GERMAN,
   goOn,
   isAskedAgain,
   PERSIAN,
@@ -153,16 +154,6 @@ test('with the listening questions switched off, the check asks for a sentence i
   expect(await goOn(page)).toBe('result')
   await expect(main(page)).toContainText(`${questionsPerCheck} of ${questionsPerCheck} right at the first try`)
 })
-
-/** The words of the test screens in simple German, as far as the journey below needs them. */
-const GERMAN: TestWords = {
-  ...ENGLISH,
-  language: 'de',
-  questionOf: (place, total) => `Frage ${place} von ${total}`,
-  check: 'Prüfen',
-  next: 'Weiter',
-  seeResult: 'Zum Ergebnis',
-}
 
 test('changing to simple German in the middle of a session takes out the sentence to say in German: the check then asks a sentence to hear and type', async ({
   page,

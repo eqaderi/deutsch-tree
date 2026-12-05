@@ -178,6 +178,28 @@ export const PERSIAN: TestWords = {
   notYet: 'هنوز نه',
 }
 
+/** The words of the test screens in simple German. */
+export const GERMAN: TestWords = {
+  language: 'de',
+  questionOf: (place, total) => `Frage ${place} von ${total}`,
+  askedAgain: 'Noch einmal',
+  check: 'Prüfen',
+  next: 'Weiter',
+  seeResult: 'Zum Ergebnis',
+  newRound: 'Neue Runde',
+  tryAgain: 'Noch einmal versuchen',
+  answerIsRight: 'Deine Antwort stimmt',
+  answerIsWrong: 'Deine Antwort stimmt nicht',
+  correct: 'Richtig',
+  notCorrect: 'Falsch',
+  yourSentence: 'Dein Satz',
+  wordsToPlace: 'Wörter',
+  showTheGerman: 'Deutschen Satz zeigen',
+  hadIt: 'Das hatte ich',
+  almost: 'Fast',
+  notYet: 'Noch nicht',
+}
+
 function persianDigits(value: number): string {
   return String(value).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)] ?? digit)
 }
