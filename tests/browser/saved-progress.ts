@@ -13,6 +13,7 @@ import {
   enterReview,
   missedQuestionEnteringReview,
   type Progress,
+  type Review,
   reviewed,
 } from '../../src/learning-engine/index.ts'
 import { exportProgress } from '../../src/progress-store/index.ts'
@@ -42,6 +43,39 @@ export async function progressWithMisses(missedOn: Date, misses: Record<string, 
     progress = { ...progress, review: { ...progress.review, [nodeId]: { questions } } }
     // The engine asks a pool only which questions it has, and whether they are about words.
     progress = enterReview(progress, nodeId, [...pool.values()] as unknown as Question[], day)
+  }
+  return progress
+}
+
+/**
+ * Progress of a learner who finished each of these fixture topics, with
+ * every answer right, and has passed some of its checks since: `passed`
+ * gives, by topic, how many. The next check of each is due on `dueOn`.
+ *
+ * From its second check on a check asks a made question: after one passed
+ * check a sentence to hear and type, after two a sentence to say in German.
+ */
+export async function progressWithChecks(dueOn: Date, passed: Record<string, number>): Promise<Progress> {
+  let progress = emptyProgress()
+  for (const [nodeId, checks] of Object.entries(passed)) {
+    const pool = await fixturePool(nodeId)
+    progress = applyAttempt(progress, nodeId, { passed: true })
+    progress = enterReview(progress, nodeId, [...pool.values()] as unknown as Question[], 0)
+    const ofNode = progress.review[nodeId]
+    if (!ofNode?.check) throw new Error(`${nodeId} has no check`)
+    // Each check is passed on the day it is due. Then the days are moved so that the next one is due on `dueOn`.
+    let review: Review = ofNode.check.review
+    for (let check = 0; check < checks; check += 1) review = reviewed(review, 'right', review.due)
+    const moved = dayOf(dueOn) - review.due
+    review = {
+      ...review,
+      due: review.due + moved,
+      ...(review.lastOn === undefined ? {} : { lastOn: review.lastOn + moved }),
+    }
+    progress = {
+      ...progress,
+      review: { ...progress.review, [nodeId]: { ...ofNode, check: { ...ofNode.check, review } } },
+    }
   }
   return progress
 }

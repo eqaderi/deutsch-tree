@@ -5,13 +5,22 @@
  */
 import { type ReactNode, useId } from 'react'
 import type { Spoken } from '../content-model/audio.ts'
-import type { Example, Language, Localised, Question, WordForMeaningQuestion } from '../content-model/index.ts'
+import {
+  type Example,
+  type Language,
+  type Localised,
+  type Question,
+  SELF_MARKS,
+  type SelfMark,
+  type WordForMeaningQuestion,
+} from '../content-model/index.ts'
 import { useLanguage } from '../language/index.tsx'
 import type { Answer } from '../learning-engine/index.ts'
 import { FindError, wordsOf } from './FindError.tsx'
 import { German } from './German.tsx'
 import { Matching, partnersIn } from './Matching.tsx'
 import { ListenButton } from './PlayButton.tsx'
+import { SayItInGerman, SentenceToSay } from './SayItInGerman.tsx'
 import { TypedAnswer } from './TypedAnswer.tsx'
 import { sentenceOf, WordOrder } from './WordOrder.tsx'
 
@@ -21,10 +30,16 @@ interface QuestionViewProps {
   answer: Answer | undefined
   /** Called with every change. Undefined takes the answer back: the question is unanswered again. */
   onAnswer: (answer: Answer | undefined) => void
+  /**
+   * Called with an answer that is final as it is given and needs no check:
+   * the learner's own mark of a "say it in German" question. Left out, such
+   * an answer comes through `onAnswer` like any other.
+   */
+  onGive?: (answer: Answer) => void
 }
 
 /** One question, ready to be answered. */
-export function QuestionView({ question, answer, onAnswer }: QuestionViewProps) {
+export function QuestionView({ question, answer, onAnswer, onGive = onAnswer }: QuestionViewProps) {
   const { strings } = useLanguage()
   const instruction = strings.instructions[question.type]
 
@@ -122,6 +137,17 @@ export function QuestionView({ question, answer, onAnswer }: QuestionViewProps) 
           onType={(text) => onAnswer(typedText(text))}
         />
       )
+    case 'hear-and-type':
+      return (
+        <TypedAnswer
+          instruction={instruction}
+          heard={question.audio}
+          text={typeof answer === 'string' ? answer : ''}
+          onType={(text) => onAnswer(typedText(text))}
+        />
+      )
+    case 'say-it-in-german':
+      return <SayItInGerman question={question} instruction={instruction} answer={answer} onMark={onGive} />
     case 'find-error':
       return <FindError question={question} instruction={instruction} answer={answer} onAnswer={onAnswer} />
     case 'word-order':
@@ -195,8 +221,19 @@ function MeaningAsked({ question }: { question: WordForMeaningQuestion }) {
   )
 }
 
-/** What a question asks about, as a result quotes it: German, or for a word asked for in German its meaning and its kind. */
+/**
+ * What a question asks about, as a result quotes it: German, or what the
+ * learner read in their own language: for a word asked for in German its
+ * meaning and its kind, for a sentence to say in German its translation.
+ */
 export function QuestionPrompt({ question, className }: { question: Question; className?: string }) {
+  if (question.type === 'say-it-in-german') {
+    return (
+      <span className={className}>
+        <SentenceToSay question={question} />
+      </span>
+    )
+  }
   if (question.type !== 'word-for-meaning') return <German className={className}>{question.prompt}</German>
   return (
     <span className={className}>
@@ -215,6 +252,11 @@ function ExamAnswer({ type, answer }: { type: 'richtig-falsch' | 'ja-nein'; answ
   const { examAnswers } = useLanguage().strings
   if (type === 'ja-nein') return <German>{answer ? examAnswers.ja : examAnswers.nein}</German>
   return <German>{answer ? examAnswers.richtig : examAnswers.falsch}</German>
+}
+
+/** Whether an answer is a mark that a learner gives their own sentence. */
+export function isSelfMark(answer: Answer | undefined): answer is SelfMark {
+  return (SELF_MARKS as readonly unknown[]).includes(answer)
 }
 
 /** What a field holds, as an answer. A field with nothing but spaces in it is no answer yet. */
@@ -247,7 +289,11 @@ export function AnswerText({ question, answer }: { question: Question; answer: A
     case 'typed-answer':
     case 'typed-gap-fill':
     case 'word-for-meaning':
+    case 'hear-and-type':
       return <German>{String(answer)}</German>
+    case 'say-it-in-german':
+      // The learner's answer is their own mark; the right answer is the German sentence.
+      return isSelfMark(answer) ? strings.selfMarks[answer] : <German>{String(answer)}</German>
     case 'true-false':
       return answer === true ? strings.sentenceCorrect : strings.sentenceNotCorrect
     case 'meaning-of-word':

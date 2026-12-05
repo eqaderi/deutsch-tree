@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
-import type { Question } from '../content-model/index.ts'
+import { Fragment, useEffect, useRef, useState } from 'react'
+import type { Question, SelfMark } from '../content-model/index.ts'
 import { useLanguage } from '../language/index.tsx'
 import {
   type Answer,
+  type ComparedWord,
   isAnswered,
+  isMarkedByLearner,
   type NearMiss,
   type Round,
   type RoundAnswer,
@@ -13,7 +15,7 @@ import {
 } from '../learning-engine/index.ts'
 import { German, RichText } from './German.tsx'
 import { PlayButton } from './PlayButton.tsx'
-import { AnswerText, QuestionView } from './QuestionView.tsx'
+import { AnswerText, isSelfMark, QuestionView } from './QuestionView.tsx'
 import { ReportProblem } from './ReportProblem.tsx'
 
 interface RoundRunProps {
@@ -39,6 +41,9 @@ interface RoundRunProps {
  * the feedback then stands under the question until the learner goes on.
  * After a near miss the round asks the same question once more: the question
  * stays open with what was typed, and a hint stands where the feedback will.
+ * A question that the learner marks themselves ("say it in German") has
+ * nothing to check: its marks are its buttons, and the main button comes
+ * with the feedback.
  *
  * It holds no rule. The round says which question is asked, whether it is a
  * second try, and how an answer was checked; this component only keeps the
@@ -157,6 +162,7 @@ export function RoundRun({ nodeId, round, focusOnStart = false, onAnswer, onFini
               question={question}
               answer={checked ? checked.answer : draft}
               onAnswer={setDraft}
+              onGive={onAnswer}
             />
           </fieldset>
           {!checked && <ReportProblem nodeId={nodeOfQuestion} question={question} />}
@@ -178,11 +184,14 @@ export function RoundRun({ nodeId, round, focusOnStart = false, onAnswer, onFini
           {checked && <ReportProblem nodeId={nodeOfQuestion} question={question} />}
         </div>
 
-        <div className="action-bar">
-          <button ref={button} type="submit" className="btn btn-main" disabled={!checked && !answered}>
-            {!checked ? strings.check : ended ? strings.seeResult : strings.next}
-          </button>
-        </div>
+        {/* The learner's own mark is given with a button of the question: there is nothing to check. */}
+        {(checked || !isMarkedByLearner(question)) && (
+          <div className="action-bar">
+            <button ref={button} type="submit" className="btn btn-main" disabled={!checked && !answered}>
+              {!checked ? strings.check : ended ? strings.seeResult : strings.next}
+            </button>
+          </div>
+        )}
       </form>
     </>
   )
@@ -195,51 +204,106 @@ export function RoundRun({ nodeId, round, focusOnStart = false, onAnswer, onFini
  * and the note, as a result shows it. After a listening question it shows
  * what was heard, with its play button: the learner reads the German for the
  * first time here, and can hear it again.
+ *
+ * A sentence that was typed by ear and is wrong stands there with the words
+ * marked that differ from what was typed. After "say it in German" the
+ * verdict is the learner's own mark, and the German sentence stands under
+ * it with its play button.
  */
 function Feedback({ question, given }: { question: Question; given: RoundAnswer }) {
   const { language, strings } = useLanguage()
   const noted = given.correct && given.notes.length > 0
+  const mark = isMarkedByLearner(question) && isSelfMark(given.answer) ? given.answer : undefined
+  // The sentence is the right answer, and it stands above with its play button.
+  const answerIsTheSentence = question.type === 'hear-and-type' || isMarkedByLearner(question)
+  // The reason of a question made from an example is the example and its meaning, and they stand on the page already.
+  const reasonIsTheSentence = answerIsTheSentence || question.type === 'hear-and-choose'
   return (
     <>
       <p className="feedback-verdict">
-        <span className={given.correct ? 'verdict verdict-right' : 'verdict verdict-wrong'}>
-          {!given.correct ? strings.answerIsWrong : given.secondTry ? strings.rightAtSecondTry : strings.answerIsRight}
-        </span>
+        {mark ? (
+          <span className={`verdict ${VERDICT_OF_MARK[mark]}`}>{strings.selfMarks[mark]}</span>
+        ) : (
+          <span className={given.correct ? 'verdict verdict-right' : 'verdict verdict-wrong'}>
+            {!given.correct
+              ? strings.answerIsWrong
+              : given.secondTry
+                ? strings.rightAtSecondTry
+                : strings.answerIsRight}
+          </span>
+        )}
       </p>
       {'audio' in question && (
         <p className="feedback-heard">
           <PlayButton audio={question.audio} />
-          <span className="visually-hidden">{strings.youHeard}</span>
-          <German>{question.prompt}</German>
+          <span className="visually-hidden">{isMarkedByLearner(question) ? strings.inGerman : strings.youHeard}</span>
+          {given.words ? <ComparedSentence words={given.words} /> : <German>{question.prompt}</German>}
         </p>
       )}
-      <dl>
-        {(noted || !given.correct) && (
-          <div className={noted ? 'answer-noted' : 'answer-given'}>
-            <dt>{strings.yourAnswer}</dt>
-            <dd>
-              <AnswerText question={question} answer={given.answer} />
-            </dd>
-          </div>
-        )}
-        <div className="answer-right">
-          <dt>{noted ? strings.exactSpelling : strings.rightAnswer}</dt>
-          <dd>
-            {/* A right answer is shown as the accepted answer it is, where a question accepts several. */}
-            <AnswerText question={question} answer={(given.correct && given.accepted) || rightAnswer(question)} />
-          </dd>
-        </div>
-      </dl>
+      {!mark && (
+        <dl>
+          {(noted || !given.correct) && (
+            <div className={noted ? 'answer-noted' : 'answer-given'}>
+              <dt>{strings.yourAnswer}</dt>
+              <dd>
+                <AnswerText question={question} answer={given.answer} />
+              </dd>
+            </div>
+          )}
+          {!answerIsTheSentence && (
+            <div className="answer-right">
+              <dt>{noted ? strings.exactSpelling : strings.rightAnswer}</dt>
+              <dd>
+                {/* A right answer is shown as the accepted answer it is, where a question accepts several. */}
+                <AnswerText question={question} answer={(given.correct && given.accepted) || rightAnswer(question)} />
+              </dd>
+            </div>
+          )}
+        </dl>
+      )}
       {given.notes.map((note) => (
         <p key={note} className="feedback-note">
           {strings.answerNotes[note]}
         </p>
       ))}
-      {/* The reason of a heard sentence is the sentence and its meaning, and both stand above already. */}
-      {question.type !== 'hear-and-choose' && (
+      {!reasonIsTheSentence && (
         <p className="feedback-reason">
           <RichText parts={question.explanation[language]} prose />
         </p>
+      )}
+    </>
+  )
+}
+
+/** How the verdict of each mark looks: only "I had it" counts as right, and "almost" is neither green nor red. */
+const VERDICT_OF_MARK: Record<SelfMark, string> = {
+  'had-it': 'verdict-right',
+  almost: 'verdict-almost',
+  'not-yet': 'verdict-wrong',
+}
+
+/**
+ * A heard sentence that was typed wrong, with the words marked that differ
+ * from what was typed. The mark is a look and not only a colour, and the
+ * marked words are also named in words for a screen reader.
+ */
+function ComparedSentence({ words }: { words: ComparedWord[] }) {
+  const { strings } = useLanguage()
+  const differing = words.filter((word) => word.differs)
+  return (
+    <>
+      <German>
+        {words.map((word, place) => (
+          <Fragment key={place}>
+            {place > 0 && ' '}
+            {word.differs ? <mark className="word-differs">{word.text}</mark> : word.text}
+          </Fragment>
+        ))}
+      </German>
+      {differing.length > 0 && (
+        <span className="visually-hidden">
+          {strings.wordsThatDiffer} <German>{differing.map((word) => word.text).join(', ')}</German>
+        </span>
       )}
     </>
   )

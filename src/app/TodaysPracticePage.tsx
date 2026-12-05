@@ -16,6 +16,7 @@ import {
   roundResult,
   type Session,
   type SessionSource,
+  sessionAsksByEar,
   startSession,
   type ThingInReview,
   takeOutOfReview,
@@ -120,19 +121,26 @@ function SessionRun({ drawn, nodes, onAnother, onListening }: SessionRunProps) {
   const ids = [...new Set(drawn.things.map((thing) => thing.nodeId))]
   const contents = use(loadNodes(ids))
   const practices = use(loadPractices(ids))
-  const [run, setRun] = useState((): Run => {
-    const sources: Record<string, SessionSource> = Object.fromEntries(
+  /** What the session needs of each topic, with the made questions that can be asked with listening on or off. */
+  const sourcesWith = (listening: boolean): Record<string, SessionSource> =>
+    Object.fromEntries(
       contents.map((node, index) => [
         node.id,
         {
           pool: node.content && hasPool(node.content) ? node.content.questions : [],
           recogniseOnly: node.recogniseOnly,
-          made: askable(practices[index]?.questions ?? [], { listening: drawn.listening, language }),
+          made: askable(practices[index]?.questions ?? [], { listening, language }),
         },
       ]),
     )
-    return { session: startSession(drawn.things, sources, Math.random), showResult: false }
-  })
+  const [run, setRun] = useState(
+    (): Run => ({
+      session: startSession(drawn.things, sourcesWith(drawn.listening), Math.random),
+      showResult: false,
+    }),
+  )
+  // The switch is there when the session has something to hear, or would have with listening switched on.
+  const [canListen] = useState(() => sessionAsksByEar(drawn.things, sourcesWith(true)))
   const { asked, round, gone } = run.session
 
   // What a topic does not have any more can never be asked: it leaves review, or it would be due for ever.
@@ -144,9 +152,6 @@ function SessionRun({ drawn, nodes, onAnother, onListening }: SessionRunProps) {
 
   const askedNodes = asked.map((thing) => thing.nodeId)
   if (!run.showResult) {
-    const canListen = practices.some(
-      (practice) => askable(practice.questions, { listening: true, language }).length > 0,
-    )
     return (
       <>
         {canListen && <ListeningSwitch on={drawn.listening} onChange={onListening} />}

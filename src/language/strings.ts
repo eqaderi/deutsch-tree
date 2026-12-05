@@ -6,6 +6,7 @@ import type {
   PatternRole,
   Question,
   RichText,
+  SelfMark,
   WordClass,
 } from '../content-model/index.ts'
 import type { BookProblem } from '../content-model/pack.ts'
@@ -272,11 +273,27 @@ export const en = {
     'who-says': 'Who says this?',
     'hear-and-choose': 'Listen. What does the sentence mean?',
     'hear-a-word': 'Listen. What does the word mean?',
+    'hear-and-type': 'Listen and type the sentence. Capital letters and commas do not count.',
+    'say-it-in-german': 'Say this in German, or type it. Then look at the German sentence.',
   } satisfies Record<Question['type'], string>,
   /** The switch above a round or a session that asks by ear. Off, the questions that play a recording are left out. */
   listeningQuestions: 'Listening questions',
   /** In the feedback to a listening question: names the German that was played, beside its play button. */
   youHeard: 'You heard',
+  /** In the feedback to a sentence typed wrong by ear: read out before the words of the sentence that are marked as different. */
+  wordsThatDiffer: 'Different from what you typed:',
+  /** "Say it in German": the button that opens the German sentence, with its play button and the three marks. */
+  showTheGerman: 'Show the German sentence',
+  /** "Say it in German": above the three marks. The learner compares and marks their own answer; the app checks nothing. */
+  howCloseWereYou: 'How close were you?',
+  /** The three marks, as buttons, and the chosen one as the verdict of the feedback. Only the first counts as right. */
+  selfMarks: {
+    'had-it': 'I had it',
+    almost: 'Almost',
+    'not-yet': 'Not yet',
+  } satisfies Record<SelfMark, string>,
+  /** In the feedback to "say it in German": names the German sentence, beside its play button. */
+  inGerman: 'In German',
   /** Read out in place of an empty gap. */
   gap: 'gap',
   /** Word ordering: names the line on which the sentence is built, and the words it is built from. */

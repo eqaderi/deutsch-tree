@@ -132,7 +132,8 @@ test('a topic whose check is missed twice in a row needs another look on the tre
   await expect(page.getByRole('main')).not.toContainText(WORDS.look)
 
   // The next day the check is due again, with the three missed questions. Those are answered right
-  // now; the questions of the check, which are other ones, are missed again.
+  // now; the questions of the check, which are other ones, are missed again. It is the second
+  // check of the topic, so one of its three is made from an example: that one is in no pool.
   await openTreeOn(page, FIRST_CHECK + SOON)
   const secondDay = await takeSession(page, 2 * questionsPerCheck, (question) =>
     ids(firstCheck).includes(question.id) ? 'right' : 'wrong',
@@ -152,9 +153,10 @@ test('a topic whose check is missed twice in a row needs another look on the tre
   await topicLink(page, TITLE).click()
   await expect(page.getByRole('heading', { level: 1, name: TITLE })).toBeVisible()
 
-  // The day after, the check and the three questions it missed are due. All are answered right: the mark goes.
+  // The day after, the check and the questions of the pool that it missed are due: the made one
+  // is no missed question of the topic. All are answered right: the mark goes.
   await openTreeOn(page, FIRST_CHECK + 2 * SOON)
-  await takeSession(page, 2 * questionsPerCheck)
+  await takeSession(page, 2 * questionsPerCheck - 1)
   await backToTree(page)
   await expect(topicLink(page, TITLE)).toContainText('Done')
   await expect(page.getByRole('main')).not.toContainText(WORDS.look)

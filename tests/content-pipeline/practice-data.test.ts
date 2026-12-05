@@ -1,18 +1,20 @@
 /**
- * The made questions: the listening questions that the pipeline makes from
- * the examples and words a node already has, into one practice file per
- * node. They belong to no pool, so no page, no index and no review record
- * changes with them.
+ * The made questions: the questions that the pipeline makes from the
+ * examples and words a node already has (hear and choose, hear a word, hear
+ * and type, say it in German), into one practice file per node. They belong
+ * to no pool, so no page, no index and no review record changes with them.
  */
 import { expect, test } from 'vitest'
 import { spokenItems } from '../../src/audio/index.ts'
-import type { MadeQuestion } from '../../src/content-model/index.ts'
+import { MADE_QUESTION_TYPES, type MadeQuestion } from '../../src/content-model/index.ts'
 import { bundleFiles, compileContent } from '../../src/content-pipeline/index.ts'
 import { changeNode, fixtureContent, fixtureContentWith, VOCABULARY } from './fixture.ts'
 
 /** The fixture's grammar node with four examples, and its phrases node with three phrases. */
 const NEGATION = 'nodes/grammar/grammar-103.yaml'
 const PHRASES = 'nodes/phrases/phrases-greeting.yaml'
+/** The fixture's published recognise-only node: two examples. */
+const RECOGNISE_ONLY = 'nodes/grammar/grammar-102.yaml'
 
 /** The made questions of each node of a content folder, by node id. */
 async function practiceOf(contentDir: string, options = {}): Promise<Record<string, MadeQuestion[]>> {
@@ -21,8 +23,10 @@ async function practiceOf(contentDir: string, options = {}): Promise<Record<stri
   return Object.fromEntries((bundle?.practice ?? []).map(({ node, questions }) => [node, questions]))
 }
 
-const heardSentences = (questions: MadeQuestion[] = []) =>
-  questions.filter((question) => question.type === 'hear-and-choose')
+const ofType = <Type extends MadeQuestion['type']>(questions: MadeQuestion[] = [], type: Type) =>
+  questions.filter((question): question is Extract<MadeQuestion, { type: Type }> => question.type === type)
+
+const heardSentences = (questions: MadeQuestion[] = []) => ofType(questions, 'hear-and-choose')
 
 test('a grammar node gets one "hear and choose" per example: its audio, its translation and those of three other examples', async () => {
   const practice = await practiceOf(fixtureContent)
@@ -55,12 +59,103 @@ test('a grammar node gets one "hear and choose" per example: its audio, its tran
   expect(new Set(questions.map((question) => question.id)).size).toBe(4)
 })
 
-test('an example without three other meanings gets no question', async () => {
+test('an example without three other meanings gets no question that offers meanings to choose from', async () => {
   const practice = await practiceOf(fixtureContent)
 
   // Two examples, and three phrases with an example each: too few to choose from.
-  expect(practice['grammar-001']).toEqual([])
-  expect(practice['phrases-greeting']).toEqual([])
+  expect(heardSentences(practice['grammar-001'])).toEqual([])
+  expect(heardSentences(practice['phrases-greeting'])).toEqual([])
+})
+
+test('a grammar node gets one "hear and type" per example of eight words at most, with the recording of the example', async () => {
+  const dir = await fixtureContentWith({
+    [NEGATION]: changeNode((node) => {
+      // Eight words, and nine words.
+      node.examples.push(
+        {
+          de: 'Ich habe heute kein Auto und kein Rad.',
+          en: 'I have no car and no bike today.',
+          fa: 'امروز نه ماشین دارم نه دوچرخه.',
+        },
+        {
+          de: 'Ich habe heute leider kein Auto und kein Rad.',
+          en: 'Sadly I have no car and no bike today.',
+          fa: 'متأسفانه امروز نه ماشین دارم نه دوچرخه.',
+        },
+      )
+    }),
+  })
+
+  const { report, bundle } = await compileContent(dir, { requireAudio: false })
+  expect(report.errors).toEqual([])
+  const made = bundle?.practice.find((one) => one.node === 'grammar-103')?.questions
+  const node = bundle?.nodes.find((one) => one.id === 'grammar-103')?.content
+  if (!node || !('examples' in node)) throw new Error('the fixture has no grammar-103')
+
+  const questions = ofType(made, 'hear-and-type')
+  expect(questions.map((question) => question.prompt)).toEqual([
+    'Ich habe kein Auto.',
+    'Er ist nicht müde.',
+    'Sie hat keine Katze.',
+    'Wir sind nicht alt.',
+    'Ich habe heute kein Auto und kein Rad.',
+  ])
+  expect(questions.map((question) => question.audio)).toEqual(node.examples.slice(0, 5).map((one) => one.audio))
+  // The sentence has one name in the count of sentences understood by ear, whichever question plays it.
+  expect(questions.map((question) => question.sentence)).toEqual(
+    heardSentences(made)
+      .slice(0, 5)
+      .map((question) => question.sentence),
+  )
+})
+
+test('a node gets one "say it in German" per example, from its translation in each language that has one', async () => {
+  const practice = await practiceOf(fixtureContent)
+
+  const questions = ofType(practice['grammar-001'], 'say-it-in-german')
+  expect(questions.map(({ prompt, meaning }) => ({ prompt, meaning }))).toEqual([
+    { prompt: 'Ich wohne in Berlin.', meaning: { en: 'I live in Berlin.', fa: 'من در برلین زندگی می‌کنم.' } },
+    { prompt: 'Wohnst du hier?', meaning: { en: 'Do you live here?', fa: 'تو این‌جا زندگی می‌کنی؟' } },
+  ])
+  // A phrases node gives the examples of its phrases, here too.
+  expect(ofType(practice['phrases-greeting'], 'say-it-in-german').map((question) => question.prompt)).toEqual([
+    'Guten Tag, Frau Test!',
+    'Hallo Tom, wie geht es dir?',
+    'Tschüs und bis bald!',
+  ])
+  expect(ofType(practice['phrases-greeting'], 'hear-and-type')).toHaveLength(3)
+  // Every made question of a node has an id of its own.
+  for (const questions of Object.values(practice)) {
+    expect(new Set(questions.map((question) => question.id)).size).toBe(questions.length)
+  }
+})
+
+test('a recognise-only node gets no question that asks to produce: it is asked by ear and by meaning only', async () => {
+  const practice = await practiceOf(fixtureContent)
+  expect(practice['grammar-102']).toEqual([])
+
+  // With four examples it has sentences to hear and choose the meaning of, and still nothing to type or say.
+  const dir = await fixtureContentWith({
+    [RECOGNISE_ONLY]: changeNode((node) => {
+      node.examples.push(
+        { de: 'Hier sind zwei Bücher.', en: 'Here are two books.', fa: 'این‌جا دو کتاب هست.' },
+        { de: 'Hier sind zwei Stühle.', en: 'Here are two chairs.', fa: 'این‌جا دو صندلی هست.' },
+      )
+    }),
+  })
+  const changed = await practiceOf(dir, { requireAudio: false })
+
+  expect(changed['grammar-102']?.map((question) => question.type)).toEqual(
+    Array.from({ length: 4 }, () => 'hear-and-choose'),
+  )
+})
+
+test('a vocabulary node, which has no node check, gets no sentence to type or to say', async () => {
+  const practice = await practiceOf(fixtureContent)
+
+  expect(new Set(practice['vocabulary-fixture-home']?.map((question) => question.type))).toEqual(
+    new Set(['hear-a-word']),
+  )
 })
 
 test('a phrases node gets its questions from the examples of its phrases', async () => {
@@ -117,7 +212,7 @@ test('an example whose other meanings read alike gets no question, and neither d
 
   const practice = await practiceOf(dir, { requireAudio: false })
 
-  expect(practice['grammar-103']).toEqual([])
+  expect(heardSentences(practice['grammar-103'])).toEqual([])
 })
 
 test('a vocabulary node gets one "hear a word" per word, with the meanings its pool offers for that word', async () => {
@@ -183,8 +278,7 @@ test('the made questions are in the practice files only: the index, the pages an
 
   for (const file of bundleFiles(bundle)) {
     if (file.path.startsWith('practice/')) continue
-    expect(file.json, file.path).not.toContain('hear-and-choose')
-    expect(file.json, file.path).not.toContain('hear-a-word')
+    for (const type of MADE_QUESTION_TYPES) expect(file.json, file.path).not.toContain(type)
     for (const question of made) expect(file.json, file.path).not.toContain(`"${question.id}"`)
   }
   // The index says of a node what it said before: nothing about its practice.
@@ -225,5 +319,8 @@ test('the review records of the fixture nodes still match, also with a word more
   })
   const changed = await compileContent(dir, { requireAudio: false })
   expect(changed.report.errors).toEqual([])
-  expect(changed.bundle?.practice.find((one) => one.node === 'grammar-103')?.questions).toHaveLength(5)
+  const made = changed.bundle?.practice.find((one) => one.node === 'grammar-103')?.questions
+  for (const type of ['hear-and-choose', 'hear-and-type', 'say-it-in-german'] as const) {
+    expect(ofType(made, type), type).toHaveLength(5)
+  }
 })
