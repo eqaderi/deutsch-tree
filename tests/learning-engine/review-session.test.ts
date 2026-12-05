@@ -1,3 +1,9 @@
+/**
+ * What is due on a day, and a session of today's practice.
+ *
+ * The first test states the numbers that spec #233 decided. Every other test
+ * reads them from `REVIEW_SETTINGS`, so tuning a setting changes one test.
+ */
 import { expect, test } from 'vitest'
 import {
   drawSession,
@@ -63,7 +69,7 @@ test('what is due comes the most overdue first', () => {
 })
 
 test('a node check counts as its three questions, a word and a missed question as one', () => {
-  expect(questionsOf(thing('node-check', 'check', 0))).toBe(3)
+  expect(questionsOf(thing('node-check', 'check', 0))).toBe(questionsPerCheck)
   expect(questionsOf(thing('word', 'word', 0))).toBe(1)
   expect(questionsOf(thing('missed-question', 'question', 0))).toBe(1)
 })
@@ -78,51 +84,65 @@ test('the number of questions due counts each node check as three', () => {
     ...words('later', 5, -2),
   ]
 
-  expect(questionsDue(inReview, TODAY)).toBe(4 + 3 + 3 + 1)
+  expect(questionsDue(inReview, TODAY)).toBe(4 + questionsPerCheck + questionsPerCheck + 1)
   expect(questionsDue(inReview, TODAY - 5)).toBe(0)
 })
 
 test('a session takes everything that is due when that is 30 questions or fewer', () => {
-  const inReview = [...words('w', 12, 1), thing('node-check', 'check', 2), ...words('later', 40, -1)]
+  const some = sessionSize - questionsPerCheck - 5
+  const inReview = [...words('w', some, 1), thing('node-check', 'check', 2), ...words('later', 40, -1)]
 
   const session = drawSession(inReview, TODAY, seededRandom(1))
 
-  expect(names(session).sort()).toEqual([...names(words('w', 12, 1)), 'check'].sort())
+  expect(names(session).sort()).toEqual([...names(words('w', some, 1)), 'check'].sort())
   expect(session[0]?.name).toBe('check')
 })
 
 test('a session holds 30 questions at most, and takes the most overdue', () => {
-  const inReview = [...words('today', 25, 0), ...words('week', 20, 7), ...words('yesterday', 25, 1)]
+  const aWeekOverdue = sessionSize - 10
+  const inReview = [
+    ...words('today', sessionSize, 0),
+    ...words('week', aWeekOverdue, 7),
+    ...words('yesterday', sessionSize, 1),
+  ]
 
   const session = drawSession(inReview, TODAY, seededRandom(2))
 
-  expect(session).toHaveLength(30)
-  expect(names(session.slice(0, 20)).sort()).toEqual(names(words('week', 20, 7)).sort())
-  expect(session.slice(20).every(({ name }) => name.startsWith('yesterday'))).toBe(true)
+  expect(session).toHaveLength(sessionSize)
+  expect(names(session.slice(0, aWeekOverdue)).sort()).toEqual(names(words('week', aWeekOverdue, 7)).sort())
+  expect(session.slice(aWeekOverdue).every(({ name }) => name.startsWith('yesterday'))).toBe(true)
 })
 
 test('in a session a node check takes the room of three questions', () => {
-  const checks = Array.from({ length: 12 }, (_, index) => thing('node-check', `check${index + 1}`, 12 - index))
+  const fitting = Math.floor(sessionSize / questionsPerCheck)
+  const checks = Array.from({ length: fitting + 2 }, (_, index) => thing('node-check', `check${index + 1}`, 50 - index))
 
   const session = drawSession(checks, TODAY, seededRandom(3))
 
-  // Ten checks are 30 questions; the two least overdue wait.
-  expect(names(session)).toEqual(names(checks.slice(0, 10)))
+  // With the settings of the spec: ten checks are 30 questions. The two least overdue wait.
+  expect(names(session)).toEqual(names(checks.slice(0, fitting)))
 })
 
 test('a node check that does not fit whole waits for the next session, and single questions fill the room', () => {
-  const inReview = [...words('week', 28, 7), thing('node-check', 'check', 3), ...words('yesterday', 5, 1)]
+  // Room for all but the last question of a check.
+  const room = questionsPerCheck - 1
+  const inReview = [
+    ...words('week', sessionSize - room, 7),
+    thing('node-check', 'check', 3),
+    ...words('yesterday', room + 3, 1),
+  ]
 
   const session = drawSession(inReview, TODAY, seededRandom(4))
 
   expect(names(session)).not.toContain('check')
-  expect(session).toHaveLength(30)
-  expect(session.slice(28).every(({ name }) => name.startsWith('yesterday'))).toBe(true)
+  expect(session).toHaveLength(sessionSize)
+  expect(session.slice(sessionSize - room).every(({ name }) => name.startsWith('yesterday'))).toBe(true)
 })
 
 test('things that are equally overdue are mixed by the randomness given, across nodes', () => {
   // Two nodes done on the same day: their words are due on the same day.
-  const inReview = [...words('a', 10, 3), ...words('b', 10, 3)]
+  const half = Math.floor(sessionSize / 3)
+  const inReview = [...words('a', half, 3), ...words('b', half, 3)]
 
   const one = names(drawSession(inReview, TODAY, seededRandom(5)))
   const same = names(drawSession(inReview, TODAY, seededRandom(5)))
@@ -132,19 +152,19 @@ test('things that are equally overdue are mixed by the randomness given, across 
   expect(other).not.toEqual(one)
   expect([...one].sort()).toEqual(names(inReview).sort())
   // Not one node after the other.
-  expect(one.slice(0, 10).some((name) => name.startsWith('a'))).toBe(true)
-  expect(one.slice(0, 10).some((name) => name.startsWith('b'))).toBe(true)
+  expect(one.slice(0, half).some((name) => name.startsWith('a'))).toBe(true)
+  expect(one.slice(0, half).some((name) => name.startsWith('b'))).toBe(true)
 })
 
 test('after a session is answered, the next one takes what was left', () => {
-  const inReview = [...words('w', 45, 2)]
+  const inReview = [...words('w', sessionSize + 15, 2)]
 
   const first = drawSession(inReview, TODAY, seededRandom(7))
   const left = inReview.filter((item) => !first.includes(item))
   const second = drawSession(left, TODAY, seededRandom(7))
 
   expect(first).toHaveLength(sessionSize)
-  expect(second).toHaveLength(45 - sessionSize)
+  expect(second).toHaveLength(15)
   expect(drawSession([], TODAY, seededRandom(7))).toEqual([])
 })
 
