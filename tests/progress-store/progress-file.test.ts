@@ -5,23 +5,29 @@
 import { expect, test } from 'vitest'
 import type { Question } from '../../src/content-model/index.ts'
 import {
+  answerRound,
   applyAnswer,
   applyAttempt,
   applyEnteredScore,
+  applyRound,
   chooseVoice,
+  dueOn,
   emptyProgress,
   enteredScores,
   isDone,
   officialExamScores,
   type Progress,
+  type Round,
   readiness,
   recordOfficialExamScores,
+  rightAnswer,
+  thingsInReview,
   vocabularyPool,
   weakPoints,
 } from '../../src/learning-engine/index.ts'
 import { exportProgress, importProgress, SAVED_VERSION } from '../../src/progress-store/index.ts'
 import { questions } from '../learning-engine/questions.ts'
-import { LAMPE, TISCH } from '../learning-engine/words.ts'
+import { LAMPE, STUHL, TISCH } from '../learning-engine/words.ts'
 
 /** A morning in Berlin, in whatever time zone the test runs. */
 const morning = new Date(2026, 10, 26, 9, 30)
@@ -105,6 +111,28 @@ test('the saved misses go into the file and come back from it as the same weak p
   // A person can read it: one line per topic.
   expect(file.text).toContain(
     '    "grammar-001": { "questions": { "q1": [0, 20793, 0, 20792], "q2": [1, 20798, 1, 20795] } },\n',
+  )
+})
+
+test('the words in review go into the file and come back from it, each at its step and due on its day', () => {
+  const pool = vocabularyPool([TISCH, LAMPE, STUHL])
+  const [tisch] = pool as [Question]
+  // The round of the node asked "Tisch", missed it once, and ended: all three words are in review.
+  const start: Round = { of: 'node', questions: [tisch], queue: [0], answered: [] }
+  const round = answerRound(answerRound(start, undefined), rightAnswer(tisch))
+  const progress = applyRound(someProgress(), 'vocabulary-home', round, 20792, pool)
+
+  const file = exportProgress(progress, morning, ABOUT)
+  const back = imported(file.text).progress
+
+  expect(back).toEqual(progress)
+  expect(
+    thingsInReview(back).map((thing) => `${thing.key} at step ${thing.review.step} due ${thing.review.due}`),
+  ).toEqual(['Tisch at step 0 due 20793', 'Lampe at step 1 due 20795', 'Stuhl at step 1 due 20795'])
+  expect(dueOn(thingsInReview(back), 20793)).toEqual(dueOn(thingsInReview(progress), 20793))
+  // A person can read it: one line per topic, a few numbers per word.
+  expect(file.text).toContain(
+    '    "vocabulary-home": { "words": { "Tisch": [0, 20793, 0, 20792], "Lampe": [1, 20795], "Stuhl": [1, 20795] } }\n',
   )
 })
 

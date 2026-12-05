@@ -3,6 +3,11 @@
  * still there after a reload, with no account. It also writes and reads the
  * progress file a learner exports as a backup or to move to another device.
  *
+ * Progress is written whole or not at all. When it cannot be written (the
+ * storage is full or switched off) nothing is dropped to make it fit: the
+ * store keeps all of it for the visit and reports the failure (`saveFailed`),
+ * and the app warns the learner, who can still export a progress file.
+ *
  * It only stores. How progress changes is decided by the learning engine: a
  * caller passes `update` a function built from the engine's rules.
  *
@@ -44,12 +49,14 @@
  *
  * ## Adding to `review` (spec #233)
  *
- * Version 5 is the version of review. A later ticket of that spec puts more
- * into it: every word of a done vocabulary node, the check of a grammar or
- * phrases node. Whether that needs a new version depends on what an app that
- * does not know the addition would do with it:
+ * Version 5 is the version of review. It holds the missed questions and
+ * every word of a done vocabulary node (ticket #239 put the words in, in the
+ * form the version already had). A later ticket of that spec puts more into
+ * it: the check of a grammar or phrases node. Whether that needs a new
+ * version depends on what an app that does not know the addition would do
+ * with it:
  *   - More words under `words`, in the form version 5 already reads, need no
- *     new version: this app reads them, lists only the weak ones
+ *     new version: such an app reads them, lists only the weak ones
  *     (`isWeakPoint`), and saves them back whole.
  *   - Anything this app would drop does, once version 5 has reached learners:
  *     a new key beside `questions` and `words`, a new place in a saved
@@ -91,6 +98,15 @@ export interface ProgressStore {
    * the page brings the newer app, which can read it. Otherwise null.
    */
   readonly problem: 'newer-version' | null
+  /**
+   * True when the last change could not be written to browser storage: the
+   * storage is full, or switched off. Nothing is dropped: the whole progress
+   * stays in the store, and can be exported, until the page is closed; what
+   * storage holds is the last progress that could be written. The app tells
+   * the learner. False again once a change is saved. Subscribers hear of it
+   * as of every change.
+   */
+  saveFailed(): boolean
 }
 
 /** Where progress lives in browser storage. */
@@ -107,7 +123,7 @@ const UNREADABLE_KEY = 'deutsch-tree:progress:unreadable'
  *   2  officialExams: the module scores recorded for official mock exams, by exam identifier
  *   3  mockExams: every finished module of an original mock exam, oldest first (the history)
  *   4  voice: the voice the learner chose for everything one person says (earlier versions read as the starting voice)
- *   5  review: what the learner has in review, by node identifier: the saved misses (missed questions, missed words), each with its step, its due day and its last answer
+ *   5  review: what the learner has in review, by node identifier: the missed questions and the words of the done vocabulary nodes, each with its step, its due day and its last answer
  */
 export const SAVED_VERSION = 5
 
@@ -447,25 +463,37 @@ export function createProgressStore(storage: KeyValueStorage | null): ProgressSt
   let progress = loaded.progress
   const problem = loaded.problem
   const listeners = new Set<() => void>()
+  let saveFailed = false
 
   return {
     problem,
     get: () => progress,
+    saveFailed: () => saveFailed,
     update(change) {
       progress = change(progress)
-      if (!problem) {
-        try {
-          storage?.setItem(STORAGE_KEY, serialiseProgress(progress))
-        } catch {
-          // Storage is full or switched off. The progress stays in memory.
-        }
-      }
+      // Progress from a newer version is left alone in storage, and has its own notice (`problem`).
+      if (!problem) saveFailed = !saved(storage, progress)
       for (const listener of listeners) listener()
     },
     subscribe(listener) {
       listeners.add(listener)
       return () => listeners.delete(listener)
     },
+  }
+}
+
+/**
+ * Writes the progress to storage, whole or not at all. False when it could
+ * not be written: there is no storage, or it is full or switched off. The
+ * progress then stays in memory, and storage keeps what it held.
+ */
+function saved(storage: KeyValueStorage | null, progress: Progress): boolean {
+  if (!storage) return false
+  try {
+    storage.setItem(STORAGE_KEY, serialiseProgress(progress))
+    return true
+  } catch {
+    return false
   }
 }
 
