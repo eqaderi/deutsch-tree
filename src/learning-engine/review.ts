@@ -7,6 +7,7 @@
  * check of a done grammar or phrases node, and a missed question. Each has a
  * step and a due day (`Review`).
  */
+import type { Random } from './index.ts'
 
 /** What the schedule can be tuned with. */
 export interface ReviewSettings {
@@ -20,6 +21,12 @@ export interface ReviewSettings {
    * is the days until the first review. A missed thing enters at the first step.
    */
   firstStepWhenNotMissed: number
+  /** How many questions a node check asks. In a session it counts as that many. */
+  questionsPerCheck: number
+  /** The most questions one session of today's practice holds. */
+  sessionSize: number
+  /** How many nodes that were done before review existed enter review per day, in curriculum order. */
+  olderNodesPerDay: number
 }
 
 /**
@@ -31,6 +38,9 @@ export const REVIEW_SETTINGS: ReviewSettings = {
   gaps: [1, 3, 7, 21, 60],
   gapAfterLastStep: 120,
   firstStepWhenNotMissed: 1,
+  questionsPerCheck: 3,
+  sessionSize: 30,
+  olderNodesPerDay: 5,
 }
 
 /**
@@ -109,4 +119,75 @@ export function nodeCheckEnteringReview(day: Day, settings: ReviewSettings = REV
 /** A question as it enters review on the day it was missed: due the next day. */
 export function missedQuestionEnteringReview(day: Day, settings: ReviewSettings = REVIEW_SETTINGS): Review {
   return entering(0, day, settings)
+}
+
+/** The three kinds of thing that can be in review. */
+export type ReviewKind = 'word' | 'node-check' | 'missed-question'
+
+/**
+ * One thing in review, as the functions below need it. A caller's own record
+ * (with its node, its word or its question) fits and comes back as it is.
+ */
+export interface InReview {
+  kind: ReviewKind
+  review: Review
+}
+
+/** How many questions a thing in review asks: a node check its three, a word or a missed question one. */
+export function questionsOf(item: Pick<InReview, 'kind'>, settings: ReviewSettings = REVIEW_SETTINGS): number {
+  return item.kind === 'node-check' ? settings.questionsPerCheck : 1
+}
+
+/**
+ * What is due on `day`: everything whose due day is that day or an earlier
+ * one, the most overdue first. Things that are equally overdue keep the order
+ * they were given in.
+ */
+export function dueOn<Item extends InReview>(items: readonly Item[], day: Day): Item[] {
+  return items.filter((item) => item.review.due <= day).sort((one, other) => one.review.due - other.review.due)
+}
+
+/** How many questions are due on `day`: the number that today's practice shows. */
+export function questionsDue(items: readonly InReview[], day: Day, settings: ReviewSettings = REVIEW_SETTINGS): number {
+  return dueOn(items, day).reduce((sum, item) => sum + questionsOf(item, settings), 0)
+}
+
+/**
+ * One session of today's practice: what is due on `day`, the most overdue
+ * first, 30 questions at most. Things that are equally overdue come in random
+ * order, so the words of nodes done on the same day are mixed. A node check
+ * is never split: one that does not fit whole waits for the next session,
+ * and the things after it that still fit fill the room.
+ *
+ * `items` is everything in review; what was answered must have its new
+ * `Review` (`reviewed`) before the next session is drawn.
+ */
+export function drawSession<Item extends InReview>(
+  items: readonly Item[],
+  day: Day,
+  random: Random,
+  settings: ReviewSettings = REVIEW_SETTINGS,
+): Item[] {
+  const session: Item[] = []
+  let room = settings.sessionSize
+  for (const item of dueOn(shuffled(items, random), day)) {
+    const questions = questionsOf(item, settings)
+    if (questions > room) continue
+    session.push(item)
+    room -= questions
+    if (room === 0) break
+  }
+  return session
+}
+
+/** The items in random order. */
+function shuffled<Item>(items: readonly Item[], random: Random): Item[] {
+  const result = [...items]
+  for (let last = result.length - 1; last > 0; last -= 1) {
+    const other = Math.floor(random() * (last + 1))
+    const moved = result[last] as Item
+    result[last] = result[other] as Item
+    result[other] = moved
+  }
+  return result
 }

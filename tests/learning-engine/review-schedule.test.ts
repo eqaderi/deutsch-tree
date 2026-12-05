@@ -112,6 +112,22 @@ test('a node check enters review when its node is done, first due in 3 days', ()
   expect(gapsWhenAlwaysRight(check, 2)).toEqual([7, 21])
 })
 
+test('with other settings the schedule follows them: this is how the settings are tuned', () => {
+  const tuned = { ...REVIEW_SETTINGS, gaps: [2, 5, 30], gapAfterLastStep: 90, firstStepWhenNotMissed: 2 }
+  const day = 50
+
+  const reviews = wordsEnteringReview(['danke', 'bitte'], ['danke'], day, tuned)
+  const always = (review: Review, result: 'right' | 'miss') => reviewed(review, result, review.due, tuned)
+
+  expect(reviews.danke?.due).toBe(day + 2)
+  expect(reviews.bitte?.due).toBe(day + 30)
+  expect(nodeCheckEnteringReview(day, tuned).due).toBe(day + 30)
+  expect(missedQuestionEnteringReview(day, tuned).due).toBe(day + 2)
+  const afterOne = always(reviews.bitte as Review, 'right')
+  expect(afterOne.due - (reviews.bitte as Review).due).toBe(90)
+  expect(always(afterOne, 'miss').due - afterOne.due).toBe(2)
+})
+
 test('a missed question enters review due the next day', () => {
   const day = 50
 
