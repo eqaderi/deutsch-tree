@@ -1664,7 +1664,7 @@ export function weakPointsByNode<Node extends CurriculumNode>(
  * None when the pool does not have it any more.
  */
 export function questionsOfWeakPoint(point: WeakPoint, pool: readonly Question[]): Question[] {
-  const slot: keyof NodeReview = point.kind === 'word' ? 'words' : 'questions'
+  const slot = slotOf(point)
   return pool.filter((question) => {
     const kept = reviewedAs(question)
     return kept.slot === slot && kept.key === point.key
@@ -1840,11 +1840,12 @@ export function startSession(
 /**
  * The progress after the answer just given in a session, on `day`: `session`
  * is the session after that answer. The thing it asked about is reviewed
- * (`reviewed`): right at the first try, a word is one step on and due after
- * the gap of that step, counted from `day`, however late the answer comes; a
+ * (`reviewed`): right at the first try, it is one step on and due after the
+ * gap of that step, counted from `day`, however late the answer comes; a
  * miss, also a word right only at the second try, is back at the first step
- * and due the next day. A missed question follows the rule of the weak
- * points (`applyAnswer`): right on two days, it leaves review.
+ * and due the next day. A word stays in review at its step. A missed
+ * question leaves review when it stops being a weak point: after the right
+ * answers of two days.
  *
  * Nothing changes while a near miss waits for its second try, and nothing
  * when the session asks a miss once more: the miss was saved when it was
@@ -1853,23 +1854,31 @@ export function startSession(
 export function applySessionAnswer(progress: Progress, session: Session, day: Day): Progress {
   const given = answerForReview(session.round)
   const thing = given && session.asked[given.place]
-  const question = given && session.round.questions[given.place]
-  if (!given || !thing || !question) return progress
+  if (!given || !thing) return progress
   const askings = session.round.answered.filter((answer) => answer.place === given.place && !answer.nearMiss)
   if (askings.length > 1) return progress
-  if (thing.kind !== 'word') return applyAnswer(progress, thing.nodeId, question, given.result, day)
-  const now = progress.review[thing.nodeId]?.words?.[thing.key]
-  // The word left review since the session began (its node was un-marked): there is nothing to count the answer for.
+  const slot = slotOf(thing)
+  const now = progress.review[thing.nodeId]?.[slot]?.[thing.key]
+  // It left review since the session began (its node was un-marked): there is nothing to count the answer for.
   if (!now) return progress
-  return putInReview(progress, thing.nodeId, 'words', thing.key, reviewed(now, given.result, day))
+  const after = reviewed(now, given.result, day)
+  return putInReview(
+    progress,
+    thing.nodeId,
+    slot,
+    thing.key,
+    slot === 'words' || isWeakPoint(after) ? after : undefined,
+  )
+}
+
+/** Where a thing in review is kept in the review of its node. */
+function slotOf(thing: ThingInReview): keyof NodeReview {
+  return thing.kind === 'word' ? 'words' : 'questions'
 }
 
 /** The progress without these things in review. Everything else stays as it is. */
 export function takeOutOfReview(progress: Progress, things: readonly ThingInReview[]): Progress {
-  return things.reduce(
-    (now, thing) => putInReview(now, thing.nodeId, thing.kind === 'word' ? 'words' : 'questions', thing.key, undefined),
-    progress,
-  )
+  return things.reduce((now, thing) => putInReview(now, thing.nodeId, slotOf(thing), thing.key, undefined), progress)
 }
 
 // ---------------------------------------------------------------------------

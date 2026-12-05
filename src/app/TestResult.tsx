@@ -57,18 +57,20 @@ interface RoundResultViewProps {
   heading: string
   /** One sentence on what the round did. */
   message: string
+  /** What stands between the lists and the buttons: what the learner can go on with. */
+  note?: ReactNode
   /** The buttons under the result. */
   children: ReactNode
 }
 
 /**
  * The result of a round that asks a miss again (a node's round, practice of
- * the weak points): one panel with the first-try score as a big number, a
+ * the weak points, a session of today's practice): one panel with the first-try score as a big number, a
  * message, the questions missed at the first try with their one-line
  * reasons, the words that were nearly right and right at the second try,
  * and the buttons it is given.
  */
-export function RoundResultView({ nodeId, result, heading, message, children }: RoundResultViewProps) {
+export function RoundResultView({ nodeId, result, heading, message, note, children }: RoundResultViewProps) {
   const { strings } = useLanguage()
   const answered = result.questions.map((item, index) => ({
     ...item,
@@ -102,6 +104,7 @@ export function RoundResultView({ nodeId, result, heading, message, children }: 
 
       <NotedAnswers noted={noted} />
 
+      {note}
       <div className="result-actions">{children}</div>
     </section>
   )

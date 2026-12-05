@@ -10,11 +10,12 @@ import { MockExamsPage } from './MockExamsPage.tsx'
 import { NodePage } from './NodePage.tsx'
 import { NotFound } from './NotFound.tsx'
 import { OverviewPage } from './OverviewPage.tsx'
-import { progressProblem } from './progress.ts'
+import { progressProblem, useSaveFailed } from './progress.ts'
 import { ReadinessPage } from './ReadinessPage.tsx'
 import { ReferenceLinks } from './ReferenceLinks.tsx'
 import { SearchPage } from './SearchPage.tsx'
 import { TestPage } from './TestPage.tsx'
+import { TodaysPracticePage } from './TodaysPracticePage.tsx'
 import { TreePage } from './TreePage.tsx'
 import { UpdateLine } from './UpdateLine.tsx'
 import { VoiceSwitch } from './VoiceSwitch.tsx'
@@ -43,6 +44,7 @@ const router = createHashRouter([
           { path: 'overview', element: <OverviewPage /> },
           { path: 'backup', element: <BackupPage /> },
           { path: 'weak-points', element: <WeakPointsPage /> },
+          { path: 'practice', element: <TodaysPracticePage /> },
           { path: 'checkpoint/:level', element: <CheckpointPage /> },
           { path: 'readiness', element: <ReadinessPage /> },
           { path: 'mock-exams', element: <MockExamsPage /> },
@@ -78,7 +80,7 @@ function Frame() {
         <ReferenceLinks />
         <LanguageSwitch />
       </header>
-      {progressProblem && <NewerVersionNotice />}
+      {progressProblem ? <NewerVersionNotice /> : <NotSavedNotice />}
       <Suspense
         fallback={
           <main className="wrap">
@@ -115,6 +117,27 @@ function NewerVersionNotice() {
         <button type="button" className="btn" onClick={() => window.location.reload()}>
           {strings.reload}
         </button>
+      </section>
+    </div>
+  )
+}
+
+/**
+ * Shown on every page while the browser could not keep the last change to
+ * the progress: its storage is full or switched off. Nothing was dropped to
+ * make it fit; the progress is whole in the page until it is closed, so the
+ * notice leads to the backup page, where it can be exported.
+ */
+function NotSavedNotice() {
+  const { strings } = useLanguage()
+  if (!useSaveFailed()) return null
+  return (
+    <div className="wrap notice">
+      <section role="alert" className="panel message">
+        <p>{strings.progressNotSaved}</p>
+        <Link to="/backup" className="btn">
+          {strings.backupLink}
+        </Link>
       </section>
     </div>
   )

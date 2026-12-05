@@ -321,6 +321,20 @@ test('a missed question answered right in the sessions of two days leaves review
   expect(thingsInReview(progress)).toEqual([])
 })
 
+test('something saved without its last answer is reviewed like any other: answered right, it is not due again that day', () => {
+  // A progress file may hold a thing in review with its step and due day only.
+  const progress: Progress = {
+    ...emptyProgress(),
+    review: { 'grammar-001': { questions: { q4: { step: 0, due: DAY } } } },
+  }
+  expect(questionsDue(reviewable(NODES, progress), DAY)).toBe(1)
+
+  const after = allRight(progress, DAY)
+
+  expect(questionsDue(reviewable(NODES, after), DAY)).toBe(0)
+  expect(thingsInReview(after).map((thing) => thing.key)).toEqual(['q4'])
+})
+
 test('what the node does not have any more is not asked: the session names it, and it can be taken out of review', () => {
   let progress = missedOn(DAY, 'grammar-001', ['q3', 'q5'])
   progress = vocabularyDone('vocabulary-home', DAY, ['Tisch', 'Lampe'], progress)

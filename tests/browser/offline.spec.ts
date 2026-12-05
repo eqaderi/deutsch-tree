@@ -1,7 +1,9 @@
 import { stat } from 'node:fs/promises'
 import { addBook, openModule } from './exam-book.ts'
 import { listen } from './listening.ts'
+import { progressWithMisses, startWithProgress } from './saved-progress.ts'
 import { keptForOffline } from './service-worker.ts'
+import { takeTest } from './taking-a-test.ts'
 import { expect, test } from './test.ts'
 
 /**
@@ -52,6 +54,26 @@ test('with no connection, a mock exam opens', async ({ page, context }) => {
   await page.getByRole('checkbox', { name: /Use the time limit/ }).uncheck()
   await page.getByRole('button', { name: 'Start the module' }).click()
   await expect(page.getByRole('navigation', { name: 'Parts' })).toBeVisible()
+})
+
+test('with no connection, a session of today’s practice starts and ends', async ({ page, context }) => {
+  // Two questions that the learner missed three days ago are due.
+  const threeDaysAgo = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000)
+  await startWithProgress(page, await progressWithMisses(threeDaysAgo, { 'grammar-001': 2 }))
+  await keptForOffline(page)
+
+  await context.setOffline(true)
+  await page.reload()
+  const panel = page.getByRole('region', { name: 'Your next topic' })
+  await expect(panel).toContainText('2 questions to repeat')
+  await panel.getByRole('link', { name: 'Start today’s practice' }).click()
+
+  // The topic whose questions the session asks comes from what the worker kept.
+  await takeTest(page, () => 'right', { node: null })
+  await expect(page.getByRole('heading', { name: 'Session finished' })).toBeVisible()
+  await expect(page.getByRole('main')).toContainText('2 of 2 right at the first try')
+  await page.getByRole('region', { name: 'Session finished' }).getByRole('link', { name: 'All topics' }).click()
+  await expect(panel).not.toContainText('to repeat')
 })
 
 test('with no connection, a recording is given in parts when asked for a part, as iOS Safari asks', async ({
