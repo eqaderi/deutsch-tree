@@ -19,8 +19,14 @@
 import type { Question } from '../content-model/index.ts'
 import { keptRound, type Round, roundEnded } from '../learning-engine/index.ts'
 
-const STORAGE_KEY = 'deutsch-tree.round-in-progress'
+/** Where the round is kept in the browser's storage. */
+export const KEPT_ROUND_KEY = 'deutsch-tree.round-in-progress'
 const KEPT_VERSION = 3
+
+/** A round of a node as it is kept: the text that the storage holds for it. */
+export function keptRoundText(nodeId: string, round: Round, listening: boolean): string {
+  return JSON.stringify({ version: KEPT_VERSION, node: nodeId, round, listening })
+}
 
 /** A round that was kept, as it goes on. */
 export interface RoundInProgress {
@@ -32,7 +38,7 @@ export interface RoundInProgress {
 /** What the storage holds, if it is a record at all. */
 function read(): Record<string, unknown> | undefined {
   try {
-    const kept: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null')
+    const kept: unknown = JSON.parse(localStorage.getItem(KEPT_ROUND_KEY) ?? 'null')
     return typeof kept === 'object' && kept !== null ? (kept as Record<string, unknown>) : undefined
   } catch {
     // Storage that cannot be read, or text that is no JSON: there is no round to go on with.
@@ -68,7 +74,7 @@ export function keepRound(nodeId: string, round: Round, listening: boolean): voi
     return
   }
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: KEPT_VERSION, node: nodeId, round, listening }))
+    localStorage.setItem(KEPT_ROUND_KEY, keptRoundText(nodeId, round, listening))
   } catch {
     // Storage is full or switched off: the round goes on, and is lost with the page as it was before.
   }
@@ -79,7 +85,7 @@ export function forgetRound(nodeId: string): void {
   const kept = read()
   if (kept !== undefined && kept.node !== nodeId) return
   try {
-    localStorage.removeItem(STORAGE_KEY)
+    localStorage.removeItem(KEPT_ROUND_KEY)
   } catch {
     // Nothing to drop.
   }

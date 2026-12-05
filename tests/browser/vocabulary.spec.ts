@@ -1,5 +1,8 @@
 import type { Page } from '@playwright/test'
+import { audioFile, keyFor } from '../../src/content-model/audio.ts'
 import { readsLeftToRight, startsOnTheRight } from './direction.ts'
+import { listen } from './listening.ts'
+import { startWithKeptRound } from './saved-progress.ts'
 import {
   answerAndGoOn,
   answerField,
@@ -8,6 +11,8 @@ import {
   ENGLISH,
   type FixtureQuestion,
   feedback,
+  fixturePool,
+  giveAnswer,
   goOn,
   PERSIAN,
   questionOnScreen,
@@ -167,13 +172,21 @@ async function askedFor(page: Page, word: string, words: TestWords = ENGLISH) {
 test('into German the learner reads the meaning with the kind of word beside it: a noun, a verb, what you say', async ({
   page,
 }) => {
-  await page.goto(`./#/node/${NODE}/test`)
-  for (const [word, kind] of [
+  const words = [
     ['Tisch', 'noun'],
     ['schlafen', 'verb'],
     ['danke', 'what you say'],
-  ] as const) {
-    const question = await askedFor(page, word)
+  ] as const
+  // A round that an earlier visit left asks for the three words, one after the other, after a word that was read.
+  await startWithKeptRound(page, NODE, (pool) => [
+    pool.find((question) => question.type === 'meaning-of-word' && question.word === 'Lampe'),
+    ...words.map(([word]) => pool.find((question) => question.type === 'word-for-meaning' && question.word === word)),
+  ])
+  for (const [word, kind] of words) {
+    await expect(checkButton(page)).toBeVisible()
+    const question = await questionOnScreen(page)
+    if (question.type !== 'word-for-meaning') throw new Error('the round asks for a word in German')
+    expect(question.word).toBe(word)
 
     await expect(page.getByText(INTO_GERMAN)).toBeVisible()
     // The kind stands beside the meaning, and is part of what the field is asked by.
@@ -182,6 +195,37 @@ test('into German the learner reads the meaning with the kind of word beside it:
     await expect(page.getByRole('textbox', { name: `${INTO_GERMAN} ${question.prompt.en} ${kind}` })).toBeVisible()
     await answerAndGoOn(page, question, 'right')
   }
+})
+
+test('the feedback to a written question about a word has the play button of the word, read or asked for', async ({
+  page,
+}) => {
+  const heard = await listen(page)
+  const byEar = [...(await fixturePool(NODE)).values()].filter((question) => question.type === 'hear-a-word')
+  await page.goto(`./#/node/${NODE}/test`)
+
+  let played = 0
+  for (const type of ['meaning-of-word', 'word-for-meaning'] as const) {
+    const question = await firstOfType(page, type)
+    if (question.type !== type) throw new Error('unreachable')
+    const recording = byEar.find((one) => one.word === question.word)?.audio
+    if (!recording) throw new Error(`${question.word} has no recording`)
+    // The word as it is learned: what was read, or what was asked for.
+    const learned = question.type === 'meaning-of-word' ? question.prompt : (question.answers[0] ?? '')
+    await giveAnswer(page, question, 'wrong')
+    await checkAnswer(page)
+
+    const word = feedback(page)
+      .getByRole('paragraph')
+      .filter({ has: page.getByRole('button', { name: 'Listen' }) })
+    await expect(word.locator('[lang="de"]')).toHaveText(learned)
+    await word.getByRole('button', { name: 'Listen' }).click()
+    played += 1
+    await expect.poll(async () => (await heard()).played).toHaveLength(played)
+    expect((await heard()).played.at(-1)).toBe(audioFile(keyFor(recording, 'kerstin')))
+    await goOn(page)
+  }
+  expect((await heard()).builtInSpeech).toEqual([])
 })
 
 test('a noun typed without its article gets the hint "check the article" and a second try; typed right then, it counts as right for the round', async ({

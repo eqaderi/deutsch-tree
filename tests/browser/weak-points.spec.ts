@@ -1,5 +1,6 @@
 import type { Locator, Page } from '@playwright/test'
 import { readsLeftToRight, startsOnTheRight } from './direction.ts'
+import { progressWithMisses, startWithProgress } from './saved-progress.ts'
 import {
   answerAndGoOn,
   checkAnswer,
@@ -37,7 +38,7 @@ const WORDS = {
   practise: 'Practise your weak points',
   finished: 'Practice finished',
   back: 'Back to your weak points',
-  rightOnOneDay: 'Right on one day so far',
+  rightOnOneDay: 'Right on 1 day so far',
 }
 
 /**
@@ -121,6 +122,58 @@ test('a learner misses a question, finishes the round, finds it under its topic 
   await expect(weakPointsOf(page, 'Fixture verbs').getByRole('listitem')).toHaveCount(1)
   await page.reload()
   await expect(weakPointsOf(page, 'Fixture verbs').getByRole('listitem')).toContainText(germanShown(missed)[0] ?? '')
+})
+
+test('a question missed in a round that is left is saved at once: it is a weak point, due the next day, and the topic is not done', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(morningOf(0))
+  await page.goto('./#/node/grammar-001/test')
+  // The first question that shows German is missed. The learner reads the feedback and leaves the round.
+  let missed: FixtureQuestion | undefined
+  while (!missed) {
+    await expect(checkButton(page)).toBeVisible()
+    const question = await questionOnScreen(page)
+    if (germanShown(question).length === 1) missed = question
+    await giveAnswer(page, question, missed ? 'wrong' : 'right')
+    await checkAnswer(page)
+    if (!missed) await goOn(page)
+  }
+
+  await openWeakPoints(page)
+
+  const group = weakPointsOf(page, 'Fixture verbs')
+  await expect(group.getByRole('listitem')).toHaveCount(1)
+  await expect(group.getByRole('listitem')).toContainText(germanShown(missed)[0] ?? '')
+  // The round has not ended: the topic is not done.
+  await page.getByRole('link', { name: 'All topics' }).click()
+  const topic = page.getByRole('main').getByRole('link', { name: /Fixture verbs/ })
+  await expect(topic).toContainText('Start')
+  await expect(topic).not.toContainText('Done')
+
+  // A new round in place of the one that was left loses nothing: the miss comes back the next day.
+  await page.goto('./#/node/grammar-001/test')
+  await page.getByRole('button', { name: ENGLISH.newRound }).click()
+  await expect(page.getByText(ENGLISH.questionOf(1, 10))).toBeVisible()
+  await page.clock.setFixedTime(morningOf(1))
+  await page.goto('./')
+  await page.reload()
+  await expect(page.getByRole('region', { name: 'Your next topic' })).toContainText('1 question to repeat')
+  await openWeakPoints(page)
+  await expect(weakPointsOf(page, 'Fixture verbs').getByRole('listitem')).toHaveCount(1)
+})
+
+test('the name of a topic among the weak points is a link with room for a finger', async ({ page }) => {
+  await page.clock.setFixedTime(morningOf(1))
+  await startWithProgress(page, await progressWithMisses(morningOf(0), { 'grammar-001': 1 }))
+  await openWeakPoints(page)
+
+  const link = weakPointsOf(page, 'Fixture verbs').getByRole('link', { name: 'Fixture verbs' })
+  await expect(link).toBeVisible()
+  expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44)
+  // The heading with the link in it is no taller than the link.
+  const heading = weakPointsOf(page, 'Fixture verbs').getByRole('heading', { level: 2 })
+  expect((await heading.boundingBox())?.height).toBe((await link.boundingBox())?.height)
 })
 
 test('with the clock moved on by a day, twice, and the question answered right each day, the weak points are empty and the page says so', async ({

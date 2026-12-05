@@ -289,6 +289,55 @@ test('a typed answer of a checkpoint that is accepted with a note is shown with 
   }
 })
 
+/**
+ * What a learner types who nearly knows the word that a question asks for: a
+ * noun without its article, or a longer word without its last letter. A
+ * short word that takes no article has no near miss.
+ */
+function nearlyRight(right: string): string | undefined {
+  const withoutArticle = right.replace(/^(der|die|das) /, '')
+  if (withoutArticle !== right) return withoutArticle
+  return right.length >= 5 ? right.slice(0, -1) : undefined
+}
+
+test('a word right at the second try in a checkpoint counts as right, and the result lists it with its first answer', async ({
+  page,
+}) => {
+  await page.goto('./#/checkpoint/A1')
+  let nearMiss: { place: number; typed: string; right: string } | undefined
+  for (let place = 1; place <= 15; place += 1) {
+    await expect(page.getByText(ENGLISH.questionOf(place, 15))).toBeVisible()
+    const question = await questionOnScreen(page)
+    const right = rightAnswerText(question)
+    const typed = question.type === 'word-for-meaning' && !nearMiss ? nearlyRight(right) : undefined
+    if (typed === undefined) {
+      await giveAnswer(page, question, 'right')
+      await checkAnswer(page)
+    } else {
+      // Nearly the word: a hint and a second try, as in a round.
+      nearMiss = { place, typed, right }
+      await answerField(page).fill(typed)
+      await checkButton(page).click()
+      await expect(feedback(page)).toContainText('Almost')
+      await answerField(page).fill(right)
+      await checkAnswer(page)
+      await expect(feedback(page)).toContainText('Right at the second try')
+    }
+    expect(await goOn(page)).toBe(place < 15 ? 'question' : 'result')
+  }
+  // The home words give five questions, and at least two of them ask for a word that has a near miss.
+  if (!nearMiss) throw new Error('the checkpoint asked for no word with a near miss')
+
+  // It counts as right, and no topic is to be looked at again; but the near miss is not hidden.
+  await expect(page.getByRole('main')).toContainText('15 of 15 right')
+  await expect(page.getByRole('list', { name: 'Topics to look at again' })).toHaveCount(0)
+  await expect(page.getByRole('list', { name: 'Wrong answers' })).toHaveCount(0)
+  const atSecondTry = page.getByRole('list', { name: 'Right at the second try' }).getByRole('listitem')
+  await expect(atSecondTry).toHaveCount(1)
+  await expect(atSecondTry).toContainText(`Question ${nearMiss.place}`)
+  await expect(atSecondTry.getByRole('definition')).toHaveText([nearMiss.typed, nearMiss.right])
+})
+
 test('the checkpoint stop of a level leads on to the next level', async ({ page }) => {
   await page.goto('./#/?level=A1')
   await page.getByRole('main').getByRole('link', { name: 'On to A2' }).click()

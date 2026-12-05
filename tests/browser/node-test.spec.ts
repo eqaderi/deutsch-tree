@@ -268,7 +268,7 @@ test('a learner leaves a round and comes back, reloads and switches the language
   await expect(continuedNote(page)).toHaveCount(0)
 })
 
-test('a round in progress is kept on the device, not in the progress: the progress file does not hold it', async ({
+test('a round in progress is kept on the device, not in the progress: the progress file holds its miss, and not the round', async ({
   page,
 }, testInfo) => {
   const { answered, fourth } = await threeAnswersIntoARound(page)
@@ -280,13 +280,17 @@ test('a round in progress is kept on the device, not in the progress: the progre
   const path = testInfo.outputPath(download.suggestedFilename())
   await download.saveAs(path)
 
-  // The file holds what is done. A round that has not ended has done nothing yet, and is no part of it.
+  // The file holds what is done, and every miss: the round has not ended, so no topic is done, and the
+  // question that was missed is in review. The round itself, with its questions and answers, is no part of it.
   const text = await readFile(path, 'utf8')
+  const [, missed] = answered
   expect(JSON.parse(text).nodes).toEqual({})
-  for (const question of [...answered, fourth]) expect(text).not.toContain(`"${question.id}"`)
+  expect(Object.keys(JSON.parse(text).review)).toEqual(['grammar-001'])
+  expect(Object.keys(JSON.parse(text).review['grammar-001'])).toEqual(['questions'])
+  expect(Object.keys(JSON.parse(text).review['grammar-001'].questions)).toEqual([missed?.id])
+  for (const question of [answered[0], answered[2], fourth]) expect(text).not.toContain(`"${question?.id}"`)
   expect(text).not.toContain('"answered"')
   expect(text).not.toContain('"queue"')
-  expect(text).not.toContain('grammar-001')
 
   // The round is still there after the export.
   await page.goto('./#/node/grammar-001/test')

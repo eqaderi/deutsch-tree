@@ -5,19 +5,23 @@
  * journey says what the learner has done and not how it is saved.
  */
 import type { Page } from '@playwright/test'
+import { KEPT_ROUND_KEY, keptRoundText } from '../../src/app/roundInProgress.ts'
 import { dayOf } from '../../src/app/today.ts'
 import type { Question } from '../../src/content-model/index.ts'
+import { poolOf } from '../../src/content-model/scoring.ts'
 import {
+  answerRound,
   applyAttempt,
   emptyProgress,
   enterReview,
-  missedQuestionEnteringReview,
   type Progress,
   type Review,
+  type Round,
   reviewed,
+  rightAnswer,
 } from '../../src/learning-engine/index.ts'
 import { exportProgress } from '../../src/progress-store/index.ts'
-import { fixturePool } from './taking-a-test.ts'
+import { compiledFixture, fixturePool } from './taking-a-test.ts'
 
 /** Where the app keeps the progress in the browser. */
 const STORAGE_KEY = 'deutsch-tree:progress'
@@ -37,9 +41,7 @@ export async function progressWithMisses(missedOn: Date, misses: Record<string, 
     if (ids.length < count) throw new Error(`${nodeId} has only ${ids.length} questions`)
     progress = applyAttempt(progress, nodeId, { passed: true })
     const day = dayOf(missedOn)
-    const questions = Object.fromEntries(
-      ids.map((id) => [id, reviewed(missedQuestionEnteringReview(day), 'miss', day)]),
-    )
+    const questions = Object.fromEntries(ids.map((id) => [id, reviewed({ step: 0, due: day }, 'miss', day)]))
     progress = { ...progress, review: { ...progress.review, [nodeId]: { questions } } }
     // The engine asks a pool only which questions it has, and whether they are about words.
     progress = enterReview(progress, nodeId, [...pool.values()] as unknown as Question[], day)
@@ -94,6 +96,33 @@ export async function startWithProgress(page: Page, progress: Progress): Promise
 export function savedBeforeReview(done: string[]): string {
   const nodes = done.map((id) => `"${id}":{"done":true,"attempts":1}`).join(',')
   return `{"version":4,"nodes":{${nodes}},"officialExams":{},"mockExams":[],"voice":"kerstin"}`
+}
+
+/**
+ * Opens the test of a fixture topic on a round that an earlier visit left
+ * in the middle and kept on this device. The round asks the questions that
+ * `asked` picks from the topic's pool, in that order, and the first of them
+ * was answered right on that visit: the page opens on the second. So a
+ * journey reaches the questions it is about without taking round after
+ * round until the dice bring them.
+ */
+export async function startWithKeptRound(
+  page: Page,
+  nodeId: string,
+  asked: (pool: Question[]) => Array<Question | undefined>,
+): Promise<void> {
+  const node = (await compiledFixture()).nodes.find((one) => one.id === nodeId)
+  const questions = asked(poolOf(node)).map((question) => {
+    if (!question) throw new Error(`${nodeId} has no such question`)
+    return question
+  })
+  const [first] = questions
+  if (!first) throw new Error('a kept round has a question that was answered')
+  const round: Round = { of: 'node', questions, queue: questions.map((_, place) => place), answered: [] }
+  const text = keptRoundText(nodeId, answerRound(round, rightAnswer(first)), true)
+  await page.goto('./')
+  await page.evaluate(([key, value]) => localStorage.setItem(key, value), [KEPT_ROUND_KEY, text] as const)
+  await page.goto(`./#/node/${nodeId}/test`)
 }
 
 /** Opens the tree on text that an earlier visit, or an earlier version of the app, saved in this browser. */
