@@ -6,8 +6,9 @@
  * passed to React's `use()`.
  *
  * A page asks only for what it shows: the tree for the index, a node page for
- * its node, and search and the overview page each for their own file. So the
- * first load of the tree stays small however much content there is. The made
+ * its node, and search, the overview page and the progress page each for
+ * their own file. So the first load of the tree stays small however much
+ * content there is. The made
  * questions of a node are a file of their own, which only a round or a
  * session asks for.
  */
@@ -22,6 +23,7 @@ import type {
   MockExamList,
   NodePractice,
   OfficialMockExams,
+  ProgressPageData,
   SearchData,
 } from '../content-model/index.ts'
 
@@ -116,6 +118,15 @@ export function loadCheckpoint(level: string): Promise<CheckpointPool[]> {
 /** The glossary terms that published nodes mark, in one language, by id. */
 export function loadGlossary(language: Language): Promise<Glossary> {
   return load(`glossary/${language}.json`)
+}
+
+/**
+ * What the progress page shows of the content: how many words are in scope,
+ * and each chapter's "you can now" line. The progress page asks for it, and
+ * a test's result that has a finished chapter to name; the tree never does.
+ */
+export function loadProgressPage(): Promise<ProgressPageData> {
+  return load('progress-page.json')
 }
 
 /** Every grammar table, for the "all grammar at a glance" page. */

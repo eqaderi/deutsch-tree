@@ -10,6 +10,7 @@ import { MockExamsPage } from './MockExamsPage.tsx'
 import { NodePage } from './NodePage.tsx'
 import { NotFound } from './NotFound.tsx'
 import { OverviewPage } from './OverviewPage.tsx'
+import { ProgressPage } from './ProgressPage.tsx'
 import { progressProblem, useSaveFailed } from './progress.ts'
 import { ReadinessPage } from './ReadinessPage.tsx'
 import { ReferenceLinks } from './ReferenceLinks.tsx'
@@ -44,6 +45,7 @@ const router = createHashRouter([
           { path: 'overview', element: <OverviewPage /> },
           { path: 'backup', element: <BackupPage /> },
           { path: 'weak-points', element: <WeakPointsPage /> },
+          { path: 'progress', element: <ProgressPage /> },
           { path: 'practice', element: <TodaysPracticePage /> },
           { path: 'checkpoint/:level', element: <CheckpointPage /> },
           { path: 'readiness', element: <ReadinessPage /> },

@@ -12,6 +12,7 @@ import {
   scoreAttempt,
   taskAsAsked,
 } from '../learning-engine/index.ts'
+import { ChapterFinished } from './ChapterFinished.tsx'
 import { plainText } from './German.tsx'
 import { ItemResults, TaskItems, TaskTexts } from './ItemTaskView.tsx'
 import { NotFound } from './NotFound.tsx'
@@ -173,6 +174,7 @@ function TaskResult({ nodeId, task, result, wasDone, onRetry }: TaskResultProps)
             </>
           )}
         </div>
+        {result.passed && <ChapterFinished nodeId={nodeId} wasDone={wasDone} />}
         <div className="result-actions">
           {result.passed ? (
             <>
