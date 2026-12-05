@@ -3,8 +3,15 @@ import { Navigate, useParams } from 'react-router'
 import type { CompiledNode, Question } from '../content-model/index.ts'
 import { hasPool, hasPractice } from '../content-model/scoring.ts'
 import { useLanguage } from '../language/index.tsx'
-import { type AttemptResult, applyAttempt, drawQuestions, isDone, scoreAttempt } from '../learning-engine/index.ts'
-import { AttemptRun } from './AttemptRun.tsx'
+import {
+  answerRound,
+  applyRound,
+  isDone,
+  type Round,
+  roundEnded,
+  roundResult,
+  startRound,
+} from '../learning-engine/index.ts'
 import { loadNode } from './content.ts'
 import { plainText } from './German.tsx'
 import { isNodeId } from './NodePage.tsx'
@@ -13,7 +20,8 @@ import { BackLink, PageTitle } from './PageTitle.tsx'
 import { PracticeTest } from './PracticeTest.tsx'
 import { updateProgress, useProgress } from './progress.ts'
 import { RecogniseOnlyLabel, RecogniseOnlyNote } from './RecogniseOnly.tsx'
-import { TestResult } from './TestResult.tsx'
+import { RoundRun } from './RoundRun.tsx'
+import { RoundResultPanel } from './TestResult.tsx'
 import { treeAddressOf } from './treeAddress.ts'
 
 /**
@@ -39,28 +47,35 @@ interface NodeTestProps {
   node: CompiledNode
   /** Every question written for the node. */
   pool: Question[]
-  /** How many of them one attempt draws. */
+  /** How many of them one round draws. */
   attemptSize: number
 }
 
-interface Attempt {
-  /** 1 for the first attempt of this visit, 2 for the first retry, and so on. */
+interface Run {
+  /** 1 for the first round of this visit, 2 for the next, and so on. */
   number: number
-  questions: Question[]
-  /** Set when the last question has been answered. */
-  finished?: { result: AttemptResult; wasDone: boolean }
+  round: Round
+  /** Set when the round ended: whether the node was done before it. */
+  wasDone?: boolean
+  /** The learner has read the feedback to the last answer and asked for the result. */
+  showResult: boolean
 }
 
 /**
- * A node's test, for any kind of node with a pool: attempts drawn afresh from
- * the pool, as often as the learner likes, each one scored and applied to
- * the progress by the learning engine.
+ * A node's test, for any kind of node with a pool: a round drawn afresh from
+ * the pool, as often as the learner likes. The learning engine draws it,
+ * checks each answer, brings a missed question back, and marks the node done
+ * when the round ends.
  */
 export function NodeTest({ node, pool, attemptSize }: NodeTestProps) {
   const { language, strings } = useLanguage()
   const progress = useProgress()
-  const draw = (number: number): Attempt => ({ number, questions: drawQuestions(pool, attemptSize, Math.random) })
-  const [attempt, setAttempt] = useState(() => draw(1))
+  const start = (number: number): Run => ({
+    number,
+    round: startRound(pool, attemptSize, Math.random),
+    showResult: false,
+  })
+  const [run, setRun] = useState(() => start(1))
 
   const title = strings.testTitle(plainText(node.title[language]))
   return (
@@ -81,25 +96,31 @@ export function NodeTest({ node, pool, attemptSize }: NodeTestProps) {
         )}
       </header>
 
-      {attempt.finished ? (
-        <TestResult
+      {run.showResult ? (
+        <RoundResultPanel
           nodeId={node.id}
-          result={attempt.finished.result}
-          wasDone={attempt.finished.wasDone}
-          onRetry={() => setAttempt(draw(attempt.number + 1))}
+          result={roundResult(run.round)}
+          wasDone={run.wasDone ?? false}
+          onNewRound={() => setRun(start(run.number + 1))}
           treeAddress={treeAddressOf(node)}
         />
       ) : (
-        <AttemptRun
-          key={attempt.number}
+        <RoundRun
+          key={run.number}
           nodeId={node.id}
-          questions={attempt.questions}
-          focusOnStart={attempt.number > 1}
-          onFinish={(answers) => {
-            const result = scoreAttempt(attempt.questions, answers)
-            setAttempt({ ...attempt, finished: { result, wasDone: isDone(progress, node.id) } })
-            updateProgress((before) => applyAttempt(before, node.id, result))
+          round={run.round}
+          focusOnStart={run.number > 1}
+          onAnswer={(answer) => {
+            const round = answerRound(run.round, answer)
+            // The round ends with the last right answer, not with the look at the result: the node is done now.
+            if (roundEnded(round)) {
+              setRun({ ...run, round, wasDone: isDone(progress, node.id) })
+              updateProgress((before) => applyRound(before, node.id, round))
+            } else {
+              setRun({ ...run, round })
+            }
           }}
+          onFinish={() => setRun({ ...run, showResult: true })}
         />
       )}
     </main>

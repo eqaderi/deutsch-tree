@@ -253,7 +253,7 @@ test('an app that finds progress from a newer version says so and leaves it unto
   // Whatever the learner does on this visit, the saved progress is not overwritten.
   await page.goto('./#/node/grammar-001/test')
   await takeTest(page, () => 'right')
-  await expect(page.getByRole('heading', { name: 'Passed' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
   expect(await savedText(page)).toBe(fromTheFuture)
 })
 

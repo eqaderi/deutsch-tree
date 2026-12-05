@@ -1,5 +1,9 @@
 /**
- * Helpers for journeys that take a node's test or a level's checkpoint.
+ * Helpers for journeys that take a node's test (a round) or a level's
+ * checkpoint. Both check each answer at once: the learner answers, presses
+ * "Check", reads the feedback and goes on with "Next", and after the last
+ * answer with "See the result". A round asks a missed question again until
+ * it is answered right; a checkpoint asks each question once.
  *
  * The answer key comes from the fixture node files, read here on their own;
  * the app only ever gets the compiled bundle. Which question is on screen is
@@ -45,7 +49,7 @@ export type FixtureQuestion = FixtureQuestionBase &
 
 export type FixtureQuestionOf<Type extends FixtureQuestion['type']> = Extract<FixtureQuestion, { type: Type }>
 
-/** The fixture node whose pool is typed questions only. An attempt draws 15 of its 16. */
+/** The fixture node whose pool is typed questions only. A round draws 15 of its 16. */
 export const TYPED_NODE = 'grammar-010'
 export const TYPED_ATTEMPT_SIZE = 15
 
@@ -57,9 +61,21 @@ export interface TestWords {
   /** The language of the page: a vocabulary question offers meanings in it. */
   language: Language
   questionOf: (place: number, total: number) => string
+  /** Beside the number of a question that a round asks again. */
+  askedAgain: string
+  /** Checks the answer to the question on screen. */
+  check: string
+  /** Goes on from the feedback to the next question. */
   next: string
-  checkAnswers: string
+  /** Goes on from the feedback to the last answer. */
+  seeResult: string
+  /** Starts another round from the result of a round. */
+  newRound: string
+  /** Starts another checkpoint from the result of a checkpoint. */
   tryAgain: string
+  /** The verdict of the feedback to a right and to a wrong answer. */
+  answerIsRight: string
+  answerIsWrong: string
   correct: string
   notCorrect: string
   /** Names the line on which a word ordering sentence is built. */
@@ -71,9 +87,14 @@ export interface TestWords {
 export const ENGLISH: TestWords = {
   language: 'en',
   questionOf: (place, total) => `Question ${place} of ${total}`,
+  askedAgain: 'Once more',
+  check: 'Check',
   next: 'Next',
-  checkAnswers: 'Check answers',
+  seeResult: 'See the result',
+  newRound: 'New round',
   tryAgain: 'Try again',
+  answerIsRight: 'Your answer is right',
+  answerIsWrong: 'Your answer is wrong',
   correct: 'Correct',
   notCorrect: 'Not correct',
   yourSentence: 'Your sentence',
@@ -83,9 +104,14 @@ export const ENGLISH: TestWords = {
 export const PERSIAN: TestWords = {
   language: 'fa',
   questionOf: (place, total) => `سؤال ${persianDigits(place)} از ${persianDigits(total)}`,
+  askedAgain: 'دوباره',
+  check: 'بررسی جواب',
   next: 'بعدی',
-  checkAnswers: 'بررسی جواب‌ها',
+  seeResult: 'دیدن نتیجه',
+  newRound: 'دور جدید',
   tryAgain: 'تلاش دوباره',
+  answerIsRight: 'جواب شما درست است',
+  answerIsWrong: 'جواب شما غلط است',
   correct: 'درست',
   notCorrect: 'غلط',
   yourSentence: 'جملهٔ شما',
@@ -96,7 +122,7 @@ function persianDigits(value: number): string {
   return String(value).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)] ?? digit)
 }
 
-/** How many questions an attempt of the fixture node draws: the default of the node file format. */
+/** How many questions a round of the fixture node draws: the default of the node file format. */
 export const ATTEMPT_SIZE = 10
 
 /** The node whose test most journeys take: "Fixture verbs". */
@@ -359,77 +385,175 @@ export function rightAnswerText(question: FixtureQuestion, words = ENGLISH): str
   }
 }
 
-interface TakeTestOptions {
-  from?: number
-  words?: TestWords
-  /** How many questions the test has. */
-  total?: number
-  /** The node every question must come from; null for a checkpoint, which asks several nodes. */
-  node?: string | null
+// ---------- a round, answer by answer ----------
+
+/**
+ * The feedback to the answer just checked: whether it was right, the right
+ * answer and the reason. It is the status of the page, which a screen reader
+ * announces; it is empty while a question waits for its answer.
+ */
+export function feedback(page: Page): Locator {
+  return page.getByRole('main').getByRole('status')
 }
 
 /**
- * Takes the rest of a test: answers every question from place `from` to the
- * last one and asks for the result. Returns the questions it met, in order.
+ * Everything the learner answers the question on screen with: what is chosen,
+ * typed, placed or picked. Once the answer is checked, none of it can be
+ * changed.
+ */
+export function answerControls(page: Page): Locator {
+  return page.getByRole('main').locator('fieldset').first().locator('input, button, select')
+}
+
+/** Whether the round asks the question on screen again, because it was answered wrong before. */
+export async function isAskedAgain(page: Page, words = ENGLISH): Promise<boolean> {
+  const number = page.getByRole('main').getByRole('heading', { level: 2 }).first()
+  return ((await number.textContent()) ?? '').includes(words.askedAgain)
+}
+
+/** The button that checks the answer to the question on screen. */
+export function checkButton(page: Page, words = ENGLISH): Locator {
+  return page.getByRole('button', { name: words.check, exact: true })
+}
+
+/** Has the answer to the question on screen checked, and waits for its feedback. */
+export async function checkAnswer(page: Page, words = ENGLISH): Promise<void> {
+  await checkButton(page, words).click()
+  await expect(feedback(page)).not.toBeEmpty()
+}
+
+/**
+ * Goes on from the feedback: to the next question, which it waits for, or
+ * after the last answer to the result. Says which of the two came.
+ */
+export async function goOn(page: Page, words = ENGLISH): Promise<'question' | 'result'> {
+  const next = page.getByRole('button', { name: words.next, exact: true })
+  const seeResult = page.getByRole('button', { name: words.seeResult, exact: true })
+  await expect(next.or(seeResult)).toBeVisible()
+  if (await seeResult.isVisible()) {
+    await seeResult.click()
+    await expect(seeResult).toHaveCount(0)
+    return 'result'
+  }
+  await next.click()
+  await expect(checkButton(page, words)).toBeVisible()
+  return 'question'
+}
+
+/** Answers the question on screen right or wrong, has it checked and goes on. Says what came then. */
+export async function answerAndGoOn(
+  page: Page,
+  question: FixtureQuestion,
+  how: 'right' | 'wrong',
+  words = ENGLISH,
+): Promise<'question' | 'result'> {
+  await giveAnswer(page, question, how, words)
+  await checkAnswer(page, words)
+  return goOn(page, words)
+}
+
+interface TakeTestOptions {
+  /** The place of the question on screen in its round: 1 unless the journey answered some itself. */
+  from?: number
+  words?: TestWords
+  /** The node every question must come from; null for a checkpoint, which asks several nodes. */
+  node?: string | null
+  /** How a question that the round asks again is answered. Right, unless a journey says otherwise. */
+  again?: (question: FixtureQuestion) => 'right' | 'wrong'
+}
+
+/**
+ * Takes the rest of a round, or of a checkpoint, up to its result. `how`
+ * says how each question is answered the first time it is asked, by its
+ * place in the round (from 1). A question answered wrong comes back later in
+ * a round; it is then answered right, so the round ends. Returns the
+ * questions of the round from `from` on, in the order of their places.
  */
 export async function takeTest(
   page: Page,
   how: (place: number, question: FixtureQuestion) => 'right' | 'wrong',
-  { from = 1, words = ENGLISH, total = ATTEMPT_SIZE, node = FIXTURE_NODE }: TakeTestOptions = {},
+  { from = 1, words = ENGLISH, node = FIXTURE_NODE, again = () => 'right' }: TakeTestOptions = {},
 ): Promise<FixtureQuestion[]> {
   const met: FixtureQuestion[] = []
-  for (let place = from; place <= total; place += 1) {
-    await expect(page.getByText(words.questionOf(place, total))).toBeVisible()
+  // A round of ten with every question missed once is twenty answers; this only stops a round that never ends.
+  for (let answers = 0; answers < 500; answers += 1) {
+    await expect(checkButton(page, words)).toBeVisible()
     const question = await questionOnScreen(page)
     if (node !== null) expect(question.node).toBe(node)
-    met.push(question)
-    await giveAnswer(page, question, how(place, question), words)
-    await page.getByRole('button', { name: place < total ? words.next : words.checkAnswers }).click()
+    const seen = await isAskedAgain(page, words)
+    if (!seen) met.push(question)
+    const came = await answerAndGoOn(
+      page,
+      question,
+      seen ? again(question) : how(from + met.length - 1, question),
+      words,
+    )
+    if (came === 'result') return met
   }
-  return met
+  throw new Error('the round did not end')
 }
 
-/** Takes a level's checkpoint of `total` questions from its first question to its result. */
-export function takeCheckpoint(
+/**
+ * Takes a level's checkpoint of `total` questions from its first question to
+ * its result. A checkpoint asks nothing twice, so it is over after `total`
+ * answers whatever they were.
+ */
+export async function takeCheckpoint(
   page: Page,
   total: number,
   how: (place: number, question: FixtureQuestion) => 'right' | 'wrong',
   words = ENGLISH,
 ): Promise<FixtureQuestion[]> {
-  return takeTest(page, how, { total, words, node: null })
+  let answers = 0
+  const met = await takeTest(
+    page,
+    (place, question) => {
+      answers += 1
+      return how(place, question)
+    },
+    {
+      words,
+      node: null,
+      again: () => {
+        throw new Error('a checkpoint asked a question again')
+      },
+    },
+  )
+  expect(answers).toBe(total)
+  return met
 }
 
 /**
- * Brings a question of one type on screen and leaves it unanswered. An
- * attempt draws its questions by chance, so this answers the questions before
- * it (right), and starts another attempt when one ends without the type.
- * Returns the question and its place in the attempt.
+ * Brings a question of one type on screen and leaves it unanswered. A round
+ * draws its questions by chance, so this answers the questions before it
+ * (right), and starts another round when one ends without the type.
+ * Returns the question and its place in the round.
  */
 export async function findQuestion<Type extends FixtureQuestion['type']>(
   page: Page,
   type: Type,
   words = ENGLISH,
 ): Promise<{ question: FixtureQuestionOf<Type>; place: number }> {
-  // A type with one question in the pool is in about half of the attempts.
-  for (let attempt = 1; attempt <= 40; attempt += 1) {
+  // A type with one question in the pool is in about half of the rounds.
+  for (let round = 1; round <= 40; round += 1) {
     for (let place = 1; place <= ATTEMPT_SIZE; place += 1) {
       await expect(page.getByText(words.questionOf(place, ATTEMPT_SIZE))).toBeVisible()
       const question = await questionOnScreen(page)
       if (question.type === type) return { question: question as FixtureQuestionOf<Type>, place }
-      await giveAnswer(page, question, 'right', words)
-      await page.getByRole('button', { name: place < ATTEMPT_SIZE ? words.next : words.checkAnswers }).click()
+      await answerAndGoOn(page, question, 'right', words)
     }
-    await page.getByRole('button', { name: words.tryAgain }).click()
+    await page.getByRole('button', { name: words.newRound }).click()
   }
-  throw new Error(`no ${type} question came up in 40 attempts`)
+  throw new Error(`no ${type} question came up in 40 rounds`)
 }
 
 /**
- * Takes the whole test of the typed fixture node, typing for each question
- * what `text` gives for it. An attempt leaves one question of the pool out,
- * so when one of the questions in `needs` did not come up, this takes another
- * attempt, until one held them all. Returns the place (from 1) at which each
- * question of that attempt came, by question id.
+ * Takes the whole round of the typed fixture node, typing for each question
+ * what `text` gives for it. A question whose typed answer was wrong comes
+ * back, and is then answered right. A round leaves one question of the pool
+ * out, so when one of the questions in `needs` did not come up, this takes
+ * another round, until one held them all. Returns the place (from 1) of each
+ * question of that round, by question id.
  */
 export async function takeTypedTest(
   page: Page,
@@ -437,19 +561,21 @@ export async function takeTypedTest(
   needs: readonly string[] = [],
   words = ENGLISH,
 ): Promise<Map<string, number>> {
-  for (let attempt = 1; attempt <= 20; attempt += 1) {
-    if (attempt > 1) await page.getByRole('button', { name: words.tryAgain }).click()
+  for (let round = 1; round <= 20; round += 1) {
+    if (round > 1) await page.getByRole('button', { name: words.newRound }).click()
     const places = new Map<string, number>()
-    for (let place = 1; place <= TYPED_ATTEMPT_SIZE; place += 1) {
-      await expect(page.getByText(words.questionOf(place, TYPED_ATTEMPT_SIZE))).toBeVisible()
+    for (let came: 'question' | 'result' = 'question'; came === 'question'; ) {
+      await expect(checkButton(page, words)).toBeVisible()
       const question = await questionOnScreen(page)
-      places.set(question.id, place)
-      await answerField(page).fill(text(question))
-      await page.getByRole('button', { name: place < TYPED_ATTEMPT_SIZE ? words.next : words.checkAnswers }).click()
+      const again = places.has(question.id)
+      if (!again) places.set(question.id, places.size + 1)
+      await answerField(page).fill(again ? rightAnswerText(question) : text(question))
+      await checkAnswer(page, words)
+      came = await goOn(page, words)
     }
     if (needs.every((id) => places.has(id))) return places
   }
-  throw new Error(`no attempt in 20 held all of ${needs.join(', ')}`)
+  throw new Error(`no round in 20 held all of ${needs.join(', ')}`)
 }
 
 /** An explanation as a learner reads it: the asterisks that mark German are not shown. */

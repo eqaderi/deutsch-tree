@@ -1,6 +1,15 @@
 import type { Locator, Page } from '@playwright/test'
 import { answerTask, itemsOnScreen } from './taking-a-task.ts'
-import { asShown, PERSIAN, takeTest } from './taking-a-test.ts'
+import {
+  asShown,
+  checkAnswer,
+  feedback,
+  giveAnswer,
+  goOn,
+  PERSIAN,
+  questionOnScreen,
+  takeTest,
+} from './taking-a-test.ts'
 import { expect, test } from './test.ts'
 
 /** How a heading is drawn: its case, its letter spacing and its colour. */
@@ -101,18 +110,32 @@ test('Persian exam-part explanations have more line height than English', async 
   }
 })
 
-test('the Persian reason after a wrong test answer has more line height than English', async ({ page }) => {
+test('the Persian reason after a wrong test answer has more line height than English, in the feedback and in the result', async ({
+  page,
+}) => {
   await page.goto('./#/node/grammar-001/test')
   await page.getByRole('button', { name: 'فارسی' }).click()
-  const met = await takeTest(page, () => 'wrong', { words: PERSIAN })
-  const first = page.getByRole('list', { name: 'جواب‌های غلط' }).getByRole('listitem').first()
 
-  const reason = first.getByText(asShown(met[0]?.explanation.fa ?? ''))
+  // In the feedback, right after the answer.
+  const asked = await questionOnScreen(page)
+  await giveAnswer(page, asked, 'wrong', PERSIAN)
+  await checkAnswer(page, PERSIAN)
+  expect(await lineHeightOf(feedback(page).getByText(asShown(asked.explanation.fa)))).toBeGreaterThan(1.55)
+  await page.getByRole('button', { name: 'English' }).click()
+  expect(await lineHeightOf(feedback(page).getByText(asShown(asked.explanation.en)))).toBeCloseTo(1.5)
+  await page.getByRole('button', { name: 'فارسی' }).click()
+  await goOn(page, PERSIAN)
+
+  // And in the result, among the questions missed at the first try.
+  await takeTest(page, () => 'wrong', { from: 2, words: PERSIAN })
+  const first = page.getByRole('list', { name: 'سؤال‌هایی که بار اول غلط بود' }).getByRole('listitem').first()
+
+  const reason = first.getByText(asShown(asked.explanation.fa))
   expect(await lineHeightOf(reason)).toBeGreaterThan(1.55)
 
   await page.getByRole('button', { name: 'English' }).click()
-  const english = page.getByRole('list', { name: 'Wrong answers' }).getByRole('listitem').first()
-  expect(await lineHeightOf(english.getByText(asShown(met[0]?.explanation.en ?? '')))).toBeCloseTo(1.5)
+  const english = page.getByRole('list', { name: 'Missed at the first try' }).getByRole('listitem').first()
+  expect(await lineHeightOf(english.getByText(asShown(asked.explanation.en)))).toBeCloseTo(1.5)
 })
 
 test('the Persian reason of a practice item has more line height than English', async ({ page }) => {

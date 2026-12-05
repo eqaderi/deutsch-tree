@@ -86,11 +86,11 @@ test('before any vocabulary test, the export of started topics says why there is
   const button = ankiPanel(page).getByRole('button', { name: 'Download all started topics' })
   await expect(button).toBeDisabled()
   await expect(button).toHaveAccessibleDescription(
-    'You have not started a vocabulary topic yet. A topic counts as started once you have taken its test.',
+    'You have not started a vocabulary topic yet. A topic counts as started once you have finished its test.',
   )
 })
 
-test('after a failed test the topic is started, and the export of started topics holds its words', async ({
+test('after a round, however many questions were missed, the topic is started, and the export of started topics holds its words', async ({
   page,
 }, testInfo) => {
   await page.goto(`./#/node/${NODE}/test`)

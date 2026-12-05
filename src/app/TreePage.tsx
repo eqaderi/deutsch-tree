@@ -2,7 +2,7 @@ import { Fragment, use, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { type ChapterSummary, NODE_KINDS, type NodeKind, type NodeSummary } from '../content-model/index.ts'
 import { useLanguage } from '../language/index.tsx'
-import { countNodes, hasProgress, nextRecommended, nodeState, passMark, youAreHere } from '../learning-engine/index.ts'
+import { countNodes, hasProgress, nextRecommended, nodeState, youAreHere } from '../learning-engine/index.ts'
 import { BackupSuggestion } from './BackupSuggestion.tsx'
 import { CheckpointStop, givesToCheckpoint } from './CheckpointPage.tsx'
 import { loadIndex } from './content.ts'
@@ -167,8 +167,7 @@ function FirstSteps() {
   const { strings } = useLanguage()
   const { shown, dismiss } = useFirstSteps()
   if (!shown) return null
-  // The pass mark as a percentage: what is needed out of a hundred.
-  const steps = [strings.firstSteps.pick, strings.firstSteps.read, strings.firstSteps.pass(passMark(100))]
+  const steps = [strings.firstSteps.pick, strings.firstSteps.read, strings.firstSteps.finish]
   return (
     <section className="first-steps" aria-labelledby="first-steps-heading">
       <h2 id="first-steps-heading" className="visually-hidden">

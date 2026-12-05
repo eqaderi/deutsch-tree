@@ -2,10 +2,16 @@ import type { Page } from '@playwright/test'
 import {
   answerField,
   asShown,
+  checkAnswer,
+  checkButton,
   ENGLISH,
+  feedback,
   giveAnswer,
+  goOn,
   PERSIAN,
   questionOnScreen,
+  reportedIssue,
+  reportLink,
   rightAnswerText,
   takeCheckpoint,
   takeTest,
@@ -76,6 +82,56 @@ test('a level ends with its checkpoint; it asks every topic of the level and the
   expect(new URL(page.url()).hash).toBe('#/node/grammar-103')
 })
 
+test('a checkpoint shows the feedback after each answer, asks no question twice, and leaves the progress as it was', async ({
+  page,
+}) => {
+  await page.goto('./#/checkpoint/A2')
+  await expect(page.getByText('Question 1 of 15')).toBeVisible()
+  const before = await stored(page)
+  const first = await questionOnScreen(page)
+
+  // A wrong answer: its reason at once, as in a topic's test.
+  await giveAnswer(page, first, 'wrong')
+  await expect(feedback(page)).toBeEmpty()
+  await checkAnswer(page)
+  await expect(feedback(page)).toContainText('Your answer is wrong')
+  await expect(feedback(page).getByRole('term')).toHaveText(['Your answer', 'Right answer'])
+  await expect(feedback(page).getByRole('definition').last()).toHaveText(rightAnswerText(first))
+  await expect(feedback(page)).toContainText(asShown(first.explanation.en))
+  // The "report a problem" link of the feedback names the topic the question came from.
+  expect(await reportedIssue(reportLink(page))).toMatchObject({ node: first.node, question: first.id })
+  expect(await stored(page)).toBe(before)
+  expect(await goOn(page)).toBe('question')
+
+  // A right answer is said to be right.
+  await expect(page.getByText('Question 2 of 15')).toBeVisible()
+  const second = await questionOnScreen(page)
+  await giveAnswer(page, second, 'right')
+  await checkAnswer(page)
+  await expect(feedback(page)).toContainText('Your answer is right')
+  await expect(feedback(page)).toContainText(asShown(second.explanation.en))
+  expect(await goOn(page)).toBe('question')
+
+  // The other thirteen, each once: the wrong answer does not come back.
+  await expect(page.getByText('Question 3 of 15')).toBeVisible()
+  const rest = await takeTest(page, () => 'right', {
+    from: 3,
+    node: null,
+    again: () => {
+      throw new Error('a checkpoint asked a question again')
+    },
+  })
+  expect(rest).toHaveLength(13)
+  const asked = [first, second, ...rest].map((question) => `${question.node}/${question.id}`)
+  expect(new Set(asked).size).toBe(15)
+
+  await expect(page.getByRole('heading', { name: 'Checkpoint result' })).toBeVisible()
+  await expect(page.getByRole('main')).toContainText('14 of 15 right')
+  await expect(page.getByRole('list', { name: 'Wrong answers' }).getByRole('listitem')).toHaveCount(1)
+  await expect(page.getByText('Your topics stay as they are.')).toBeVisible()
+  expect(await stored(page)).toBe(before)
+})
+
 test('a checkpoint changes no topic: every answer right marks nothing done', async ({ page }) => {
   await page.goto('./#/checkpoint/A2')
   await expect(page.getByText('Question 1 of 15')).toBeVisible()
@@ -99,10 +155,10 @@ test('a checkpoint changes no topic: every answer right marks nothing done', asy
 })
 
 test('a checkpoint changes no topic: every answer wrong leaves a done topic done', async ({ page }) => {
-  // Passing the test of "Fixture verbs" marks it done.
+  // Finishing a round of "Fixture verbs" marks it done.
   await page.goto('./#/node/grammar-001/test')
   await takeTest(page, () => 'right')
-  await expect(page.getByRole('heading', { name: 'Passed' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
   const before = await stored(page)
 
   // The A1 checkpoint asks five questions of each of its three topics; those of "Fixture umlauts" are typed.
@@ -194,7 +250,7 @@ test('a level with one published topic has a checkpoint of five of its questions
   expect(new URL(page.url()).hash).toBe('#/?level=B2')
 })
 
-test('a typed answer of a checkpoint that is accepted with a note is shown with its note, as after a test', async ({
+test('a typed answer of a checkpoint that is accepted with a note is shown with its note, in the feedback and in the result', async ({
   page,
 }) => {
   await page.goto('./#/checkpoint/A1')
@@ -208,10 +264,20 @@ test('a typed answer of a checkpoint that is accepted with a note is shown with 
     if (question.node === 'grammar-010') {
       typedPlaces.push(place)
       await answerField(page).fill(flipped(rightAnswerText(question)))
+      await checkAnswer(page)
+      // At once: right, what was typed, the exact spelling, and which slip it was.
+      await expect(feedback(page)).toContainText('Your answer is right')
+      await expect(feedback(page).getByRole('term')).toHaveText(['Your answer', 'Exact spelling'])
+      await expect(feedback(page).getByRole('definition')).toHaveText([
+        flipped(rightAnswerText(question)),
+        rightAnswerText(question),
+      ])
+      await expect(feedback(page)).toContainText('Accepted. Mind the capital and small letters.')
     } else {
       await giveAnswer(page, question, 'right')
+      await checkAnswer(page)
     }
-    await page.getByRole('button', { name: place < 15 ? ENGLISH.next : ENGLISH.checkAnswers }).click()
+    expect(await goOn(page)).toBe(place < 15 ? 'question' : 'result')
   }
 
   await expect(page.getByRole('main')).toContainText('15 of 15 right')
@@ -249,7 +315,7 @@ test('a checkpoint and its result fit the screen, in English and in Persian', as
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
   expect(await sidewaysScroll()).toBe(0)
   await page.getByRole('link', { name: 'شروع آزمون مرور' }).click()
-  await expect(page.getByRole('button', { name: PERSIAN.next })).toBeInViewport()
+  await expect(checkButton(page, PERSIAN)).toBeInViewport()
   expect(await sidewaysScroll()).toBe(0)
 
   await takeCheckpoint(page, 15, () => 'wrong', PERSIAN)
