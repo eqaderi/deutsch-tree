@@ -21,7 +21,15 @@ import {
 export type Random = () => number
 
 // The review schedule (when a learned thing is asked again) is a file of its own.
-import { answeredOutOfTurn, type Day, isWeakPoint, type Review, type ReviewResult } from './review.ts'
+import {
+  answeredOutOfTurn,
+  type Day,
+  isWeakPoint,
+  REVIEW_SETTINGS,
+  type Review,
+  type ReviewResult,
+  type ReviewSettings,
+} from './review.ts'
 
 export * from './review.ts'
 
@@ -1194,14 +1202,15 @@ export function scoreCheckpoint(checkpoint: Checkpoint, answers: readonly (Answe
  * is answered right, and so ends when every question has been answered
  * right; ending it marks the node done (`applyRound`). The round of a
  * checkpoint (`checkpointRound`) asks each question once and changes no
- * progress.
+ * progress. Practice of what is in review (`practiceOfWeakPoints`) asks a
+ * missed question once more, and no third time.
  *
  * A round is plain data, so a caller can keep it. Only the functions below
  * change it, each by giving back a new round.
  */
 export interface Round {
-  /** What the round is of. It decides whether a miss comes back and whether the end marks a node done. */
-  of: 'node' | 'checkpoint'
+  /** What the round is of. It decides whether a miss comes back, and how often, and whether the end marks a node done. */
+  of: 'node' | 'checkpoint' | 'practice'
   /**
    * The questions of the round in the order of the draw, each as it is asked
    * (`asAsked`). A question is named by its place in this list, from 0.
@@ -1229,8 +1238,8 @@ export interface RoundAnswer extends AnswerCheck {
 }
 
 /**
- * A missed question of a node's round comes back after this many other
- * questions, or last when fewer are left.
+ * A missed question of a node's round, or of practice, comes back after
+ * this many other questions, or last when fewer are left.
  */
 const MISS_COMES_BACK_AFTER = 3
 
@@ -1298,8 +1307,9 @@ export function roundQuestion(round: Round): RoundQuestion | undefined {
  * Right at the second try, the round goes on as after a right answer; wrong
  * again, however nearly, it is a miss.
  *
- * In the round of a node, a missed question goes back into the queue. A
- * round that has ended is given back as it is.
+ * In the round of a node, a missed question goes back into the queue, as
+ * often as it is missed. In practice it goes back once: missed again, it is
+ * not asked a third time. A round that has ended is given back as it is.
  */
 export function answerRound(round: Round, answer: Answer | undefined): Round {
   const now = roundQuestion(round)
@@ -1309,7 +1319,7 @@ export function answerRound(round: Round, answer: Answer | undefined): Round {
     return { ...round, answered: [...round.answered, { place: now.place, answer, ...check, nearMiss }] }
   }
   const left = round.queue.slice(1)
-  const comesBack = round.of === 'node' && !check.correct
+  const comesBack = !check.correct && (round.of === 'node' || (round.of === 'practice' && !now.again))
   return {
     ...round,
     queue: comesBack ? left.toSpliced(MISS_COMES_BACK_AFTER, 0, now.place) : left,
@@ -1545,6 +1555,12 @@ export interface WeakPoint {
   review: Review
 }
 
+/** On how many later days a weak point has been answered right since it was last missed: none yet, or one. */
+export function rightDaysOf(point: WeakPoint): number {
+  // A miss is at the first step, and each right day is one step on.
+  return point.review.step
+}
+
 /** Every weak point of the learner, node by node in the order the nodes got their first miss. */
 export function weakPoints(progress: Progress): WeakPoint[] {
   return Object.entries(progress.review).flatMap(([nodeId, { questions = {}, words = {} }]) => {
@@ -1554,6 +1570,100 @@ export function weakPoints(progress: Progress): WeakPoint[] {
         .map(([key, review]) => ({ nodeId, kind, key, review }))
     return [...ofKind('missed-question', questions), ...ofKind('word', words)]
   })
+}
+
+/**
+ * The weak points node by node, for the page that lists them: the published
+ * nodes of the curriculum that have weak points, in curriculum order, each
+ * with its own. A weak point of a node that the curriculum does not have (any
+ * more), or has not published, is not listed; it stays saved.
+ */
+export function weakPointsByNode<Node extends CurriculumNode>(
+  nodes: readonly Node[],
+  progress: Progress,
+): Array<{ node: Node; points: WeakPoint[] }> {
+  const points = Map.groupBy(weakPoints(progress), (point) => point.nodeId)
+  return nodes.flatMap((node) => {
+    const ofNode = node.status === 'published' ? points.get(node.id) : undefined
+    return ofNode ? [{ node, points: ofNode }] : []
+  })
+}
+
+/**
+ * The questions of a node's pool that ask a weak point: the missed question
+ * itself, or for a word the questions about it (from German and into German).
+ * None when the pool does not have it any more.
+ */
+export function questionsOfWeakPoint(point: WeakPoint, pool: readonly Question[]): Question[] {
+  const slot: keyof NodeReview = point.kind === 'word' ? 'words' : 'questions'
+  return pool.filter((question) => {
+    const kept = reviewedAs(question)
+    return kept.slot === slot && kept.key === point.key
+  })
+}
+
+/** Practice of the weak points while it runs. Plain data, like the round it holds. */
+export interface WeakPointsPractice {
+  /** The weak point that each question of the round asks, in the order of the round's questions. */
+  asked: WeakPoint[]
+  /** The questions as a round (`of: 'practice'`): each answer is checked at once, and a miss is asked once more. */
+  round: Round
+}
+
+/**
+ * Practice of weak points, which a learner may start on any day: one question
+ * for each of `points`, those due first before the others, as many as a
+ * session holds at most. A word is asked by one of its questions, drawn each
+ * time. `pools` holds the pool of each node by its id; a weak point whose
+ * question is not in its pool (any more) is not asked.
+ *
+ * Give every answer with `answerRound` on its `round`, and save it at once
+ * with `applyPracticeAnswer`: a practice that is left keeps what was answered.
+ */
+export function practiceOfWeakPoints(
+  points: readonly WeakPoint[],
+  pools: Readonly<Record<string, readonly Question[]>>,
+  random: Random,
+  settings: ReviewSettings = REVIEW_SETTINGS,
+): WeakPointsPractice {
+  const asked: WeakPoint[] = []
+  const questions: Question[] = []
+  for (const point of points.toSorted((one, other) => one.review.due - other.review.due)) {
+    if (asked.length === settings.sessionSize) break
+    const candidates = questionsOfWeakPoint(point, pools[point.nodeId] ?? [])
+    const question = candidates[Math.floor(random() * candidates.length)]
+    if (!question) continue
+    asked.push(point)
+    questions.push(asAsked(question, random))
+  }
+  return { asked, round: roundOf('practice', questions) }
+}
+
+/**
+ * What the answer just given in a round means for review, and to which of
+ * the round's questions: `'right'` only when it was right at the first try of
+ * this asking. Undefined before the first answer, and while a near miss
+ * waits for its second try: that asking is not decided yet.
+ */
+export function answerForReview(round: Round): { place: number; result: ReviewResult } | undefined {
+  const last = round.answered.at(-1)
+  if (!last || last.nearMiss) return undefined
+  return { place: last.place, result: last.correct && !last.secondTry ? 'right' : 'miss' }
+}
+
+/**
+ * The progress after the answer just given in practice of the weak points,
+ * on `day`: `practice` is the practice after that answer. Each answer is
+ * saved by itself (`applyAnswer`), so the practice need not be finished. The
+ * right answer to a question that practice asks once more is given on the
+ * day of its miss, and so does not count.
+ */
+export function applyPracticeAnswer(progress: Progress, practice: WeakPointsPractice, day: Day): Progress {
+  const given = answerForReview(practice.round)
+  const point = given && practice.asked[given.place]
+  const question = given && practice.round.questions[given.place]
+  if (!given || !point || !question) return progress
+  return applyAnswer(progress, point.nodeId, question, given.result, day)
 }
 
 // ---------------------------------------------------------------------------

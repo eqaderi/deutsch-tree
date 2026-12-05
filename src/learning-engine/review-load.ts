@@ -29,10 +29,10 @@ import {
   nodeCheckEnteringReview,
   questionsDue,
   questionsOf,
-  RIGHT_DAYS_TO_LEAVE,
   REVIEW_SETTINGS,
   type ReviewKind,
   type ReviewSettings,
+  RIGHT_DAYS_TO_LEAVE,
   reviewed,
   wordsEnteringReview,
 } from './review.ts'

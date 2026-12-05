@@ -71,7 +71,10 @@ test('a round with no miss saves nothing, and neither does a round that was left
 
 test('a checkpoint saves no miss: it is advice', () => {
   const asked = questions(2).map((question) => ({ nodeId: 'grammar-001', question }))
-  const round = answerRound(answerRound(checkpointRound({ questions: asked, nodeIds: ['grammar-001'] }), 'wrong'), 'wrong')
+  const round = answerRound(
+    answerRound(checkpointRound({ questions: asked, nodeIds: ['grammar-001'] }), 'wrong'),
+    'wrong',
+  )
 
   expect(roundEnded(round)).toBe(true)
   expect(weak(applyRound(emptyProgress(), 'grammar-001', round, DAY))).toEqual([])
