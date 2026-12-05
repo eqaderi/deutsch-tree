@@ -944,7 +944,11 @@ questions before it is published (`pnpm review:pool`) is another thing.
   published writing and speaking parts `exam-schreiben-1` and
   `exam-sprechen-1`. A fourth level, B2, holds the published phrases node
   `phrases-greeting` and the "coming soon" exam part `exam-schreiben-3`; its
-  phrases serve that part and `exam-sprechen-1`. B2 also holds the published
+  phrases serve that part and `exam-sprechen-1`. `phrases-greeting` is the
+  one topic of its chapter, so one round finishes that chapter and its
+  result shows the chapter's "you can now" line
+  (`tests/browser/progress-page.spec.ts`); every fixture chapter has such a
+  line. B2 also holds the published
   listening part `exam-hoeren-3`: two short conversations of Lena (Kerstin)
   and Jonas (Thorsten). B2 is the last level, so its
   line ends with the exam. A new fixture node of another kind goes there too,
