@@ -1,8 +1,14 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { Link } from 'react-router'
 import type { Question } from '../content-model/index.ts'
 import { useLanguage } from '../language/index.tsx'
-import { type Answer, type AnswerNote, type RoundResult, rightAnswer } from '../learning-engine/index.ts'
+import {
+  type Answer,
+  type AnswerNote,
+  isRightAtSecondTry,
+  type RoundResult,
+  rightAnswer,
+} from '../learning-engine/index.ts'
 import { RichText } from './German.tsx'
 import { AnswerText, QuestionPrompt } from './QuestionView.tsx'
 import { ReportProblem } from './ReportProblem.tsx'
@@ -22,13 +28,15 @@ interface RoundResultPanelProps {
 /**
  * The result of a node's round: one panel with the first-try score as a big
  * number, the questions missed at the first try with their one-line reasons,
- * and two buttons. A round only ends with every question answered right, so
- * the topic is done whatever the score.
+ * the words that were nearly right and right at the second try, and two
+ * buttons. A round only ends with every question answered right, so the
+ * topic is done whatever the score.
  */
 export function RoundResultPanel({ nodeId, result, wasDone, onNewRound, treeAddress }: RoundResultPanelProps) {
   const { strings } = useLanguage()
   const answered = result.questions.map((item, index) => ({ ...item, nodeId, place: index + 1 }))
-  const missed = answered.filter((item) => !item.correct)
+  const atSecondTry = answered.filter(isRightAtSecondTry)
+  const missed = answered.filter((item) => !item.correct && !isRightAtSecondTry(item))
   const noted = answered.filter(isNoted)
 
   // The result takes the place of the last question: take the keyboard and a screen reader to it.
@@ -49,6 +57,8 @@ export function RoundResultPanel({ nodeId, result, wasDone, onNewRound, treeAddr
       </div>
 
       <WrongAnswers wrong={missed} heading={strings.missedAtFirstTry} />
+
+      <WrongAnswers wrong={atSecondTry} heading={strings.rightAtSecondTry} />
 
       <NotedAnswers noted={noted} />
 
@@ -75,20 +85,22 @@ export interface WrongAnswer {
 }
 
 /**
- * The wrong answers of a checkpoint, or with `heading` the questions that a
- * round's learner missed at the first try, under their heading: each question
- * with what was answered, the right answer and its one-line reason. Shows
- * nothing when there is none.
+ * The wrong answers of a checkpoint, or with `heading` a list of a round's
+ * result (the questions missed at the first try, the words right at the
+ * second try), under their heading: each question with what was answered
+ * first, the right answer and its one-line reason. Shows nothing when there
+ * is none.
  */
 export function WrongAnswers({ wrong, heading }: { wrong: WrongAnswer[]; heading?: string }) {
   const { language, strings } = useLanguage()
+  const headingId = useId()
   if (wrong.length === 0) return null
   return (
     <>
-      <h3 id="wrong-heading" className="cap">
+      <h3 id={headingId} className="cap">
         {heading ?? strings.wrongAnswers}
       </h3>
-      <ol className="wrong-answers" aria-labelledby="wrong-heading">
+      <ol className="wrong-answers" aria-labelledby={headingId}>
         {wrong.map(({ nodeId, question, answer, place }) => (
           <li key={place} className="wrong-answer">
             <span className="wrong-answer-place">{strings.questionNumber(place)}</span>

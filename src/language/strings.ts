@@ -1,5 +1,13 @@
 import type { ChoosableVoice } from '../content-model/audio.ts'
-import type { ExamAudience, ExamLinkKind, NodeKind, PatternRole, Question, WordClass } from '../content-model/index.ts'
+import type {
+  ExamAudience,
+  ExamLinkKind,
+  NodeKind,
+  PatternRole,
+  Question,
+  RichText,
+  WordClass,
+} from '../content-model/index.ts'
 import type { BookProblem } from '../content-model/pack.ts'
 import type { AnswerNote, ExamModule } from '../learning-engine/index.ts'
 
@@ -12,6 +20,24 @@ import type { AnswerNote, ExamModule } from '../learning-engine/index.ts'
  * until all three have it. A string that holds a number is a function, so
  * that Persian can write the number in Persian digits.
  */
+/** The word classes, as a word list names the class of each word. */
+const wordClasses = {
+  noun: 'noun',
+  verb: 'verb',
+  adjective: 'adjective',
+  adverb: 'adverb',
+  pronoun: 'pronoun',
+  article: 'article',
+  preposition: 'preposition',
+  conjunction: 'conjunction',
+  numeral: 'number',
+  particle: 'particle',
+  interjection: 'interjection',
+  phrase: 'phrase',
+  abbreviation: 'abbreviation',
+  affix: 'word part',
+} satisfies Record<WordClass, string>
+
 export const en = {
   appName: 'deutsch-tree',
   /** The page's description, for search engines and link previews. */
@@ -160,22 +186,13 @@ export const en = {
   /** In place of a plural, for a noun that has only one number. */
   pluralOnly: 'plural only',
   noPlural: 'no plural',
-  wordClasses: {
-    noun: 'noun',
-    verb: 'verb',
-    adjective: 'adjective',
-    adverb: 'adverb',
-    pronoun: 'pronoun',
-    article: 'article',
-    preposition: 'preposition',
-    conjunction: 'conjunction',
-    numeral: 'number',
-    particle: 'particle',
-    interjection: 'interjection',
-    phrase: 'phrase',
-    abbreviation: 'abbreviation',
-    affix: 'word part',
-  } satisfies Record<WordClass, string>,
+  wordClasses,
+  /**
+   * The kind of word a question asks for, beside the meaning it gives: the
+   * word classes in words a learner without grammar knows. An interjection
+   * (*danke*, *hallo*) is "what you say".
+   */
+  wordKinds: { ...wordClasses, interjection: 'what you say' } satisfies Record<WordClass, string>,
   notFoundTitle: 'Topic not found',
   notFoundText: 'There is no topic at this address.',
 
@@ -212,6 +229,29 @@ export const en = {
   questionNumber: (place: number) => `Question ${place}`,
   /** Beside the number of a question that a round asks again, because it was answered wrong. */
   askedAgain: 'Once more',
+  // A typed word that is nearly right gets one second try, with a hint that names the fault.
+  almostRight: 'Almost',
+  secondTryHints: {
+    article: 'Check the article.',
+    letter: 'One letter is wrong. Check the spelling.',
+    /** A sibling word was typed: `word` is what was typed, `typedKind` its kind and `askedKind` the kind asked for. */
+    sibling: (word: string, typedKind: string, askedKind: string): RichText => [
+      'This is ',
+      { de: word },
+      ` (${typedKind}). The word asked for here is of another kind: ${askedKind}.`,
+    ],
+    /** The same, where both words are of one kind. */
+    siblingOfSameKind: (word: string): RichText => [
+      'This is ',
+      { de: word },
+      '. Another word with a close meaning is asked for here.',
+    ],
+  },
+  tryOnceMore: 'Type it once more.',
+  /** The verdict on a second try that was right, and the heading of those words in the result of a round. */
+  rightAtSecondTry: 'Right at the second try',
+  /** Above a round that was begun on an earlier visit and goes on. "New round" follows it. */
+  continuedRound: 'You are going on with a round you began earlier.',
   instructions: {
     'multiple-choice': 'Choose the right answer.',
     'gap-fill': 'Choose the word that fits the gap.',
@@ -586,9 +626,12 @@ export const en = {
 /** The shape of `en` with the wording left open: every key, any text. */
 type Wording<T> = T extends (...args: infer Args) => string
   ? (...args: Args) => string
-  : T extends string
-    ? string
-    : { [Key in keyof T]: Wording<T[Key]> }
+  : // A string that is built around a piece of German gives its parts, so that the page can mark the German.
+    T extends (...args: infer Args) => RichText
+    ? (...args: Args) => RichText
+    : T extends string
+      ? string
+      : { [Key in keyof T]: Wording<T[Key]> }
 
 /** What every language must provide. A key missing in one language is a type error. */
 export type Strings = Wording<typeof en>

@@ -8,6 +8,23 @@ const digits = new Intl.NumberFormat('fa-IR', { useGrouping: false })
  * «آزمون», the Goethe exam «امتحان»), its spelling, and Latin text in
  * german() so that it reads left to right.
  */
+const wordClasses: Strings['wordClasses'] = {
+  noun: 'اسم',
+  verb: 'فعل',
+  adjective: 'صفت',
+  adverb: 'قید',
+  pronoun: 'ضمیر',
+  article: 'حرف تعریف',
+  preposition: 'حرف اضافه',
+  conjunction: 'حرف ربط',
+  numeral: 'عدد',
+  particle: 'ادات',
+  interjection: 'شبه‌جمله',
+  phrase: 'عبارت',
+  abbreviation: 'مخفف',
+  affix: 'وند',
+}
+
 export const fa: Strings = {
   appName: 'deutsch-tree',
   appDescription: `آلمانی از صفر تا امتحان ${german('B1')} گوته، در درختی از موضوع‌های کوچک که هر کدام یک توضیح و یک آزمون دارد.`,
@@ -121,22 +138,8 @@ export const fa: Strings = {
   plural: 'جمع',
   pluralOnly: 'فقط جمع',
   noPlural: 'بدون جمع',
-  wordClasses: {
-    noun: 'اسم',
-    verb: 'فعل',
-    adjective: 'صفت',
-    adverb: 'قید',
-    pronoun: 'ضمیر',
-    article: 'حرف تعریف',
-    preposition: 'حرف اضافه',
-    conjunction: 'حرف ربط',
-    numeral: 'عدد',
-    particle: 'ادات',
-    interjection: 'شبه‌جمله',
-    phrase: 'عبارت',
-    abbreviation: 'مخفف',
-    affix: 'وند',
-  },
+  wordClasses,
+  wordKinds: { ...wordClasses, interjection: 'چیزی که می‌گویید' },
   notFoundTitle: 'موضوع پیدا نشد',
   notFoundText: 'در این آدرس موضوعی نیست.',
 
@@ -167,6 +170,20 @@ export const fa: Strings = {
   questionOf: (place, total) => `سؤال ${digits.format(place)} از ${digits.format(total)}`,
   questionNumber: (place) => `سؤال ${digits.format(place)}`,
   askedAgain: 'دوباره',
+  almostRight: 'تقریباً درست',
+  secondTryHints: {
+    article: 'حرف تعریف را بررسی کنید.',
+    letter: 'یکی از حرف‌های کلمه غلط است. املا را بررسی کنید.',
+    sibling: (word, typedKind, askedKind) => [
+      'این ',
+      { de: word },
+      ` است (${typedKind}). کلمه‌ای که این‌جا خواسته شده «${askedKind}» است.`,
+    ],
+    siblingOfSameKind: (word) => ['این ', { de: word }, ' است. این‌جا کلمهٔ دیگری با معنی نزدیک به آن خواسته شده است.'],
+  },
+  tryOnceMore: 'یک بار دیگر بنویسید.',
+  rightAtSecondTry: 'در بار دوم درست',
+  continuedRound: 'این دور را قبلاً شروع کرده‌اید و حالا آن را ادامه می‌دهید.',
   instructions: {
     'multiple-choice': 'جواب درست را انتخاب کنید.',
     'gap-fill': 'کلمه‌ای را که در جای خالی درست است انتخاب کنید.',

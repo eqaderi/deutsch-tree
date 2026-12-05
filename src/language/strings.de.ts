@@ -4,6 +4,23 @@ import type { Strings } from './strings.ts'
  * Simple German, at about A2 level: short main clauses, common words, and
  * "du" for the learner.
  */
+const wordClasses: Strings['wordClasses'] = {
+  noun: 'Nomen',
+  verb: 'Verb',
+  adjective: 'Adjektiv',
+  adverb: 'Adverb',
+  pronoun: 'Pronomen',
+  article: 'Artikel',
+  preposition: 'Präposition',
+  conjunction: 'Konjunktion',
+  numeral: 'Zahl',
+  particle: 'Partikel',
+  interjection: 'Ausruf',
+  phrase: 'Ausdruck',
+  abbreviation: 'Abkürzung',
+  affix: 'Wortteil',
+}
+
 export const de: Strings = {
   appName: 'deutsch-tree',
   appDescription:
@@ -121,22 +138,8 @@ export const de: Strings = {
   plural: 'Plural',
   pluralOnly: 'nur Plural',
   noPlural: 'kein Plural',
-  wordClasses: {
-    noun: 'Nomen',
-    verb: 'Verb',
-    adjective: 'Adjektiv',
-    adverb: 'Adverb',
-    pronoun: 'Pronomen',
-    article: 'Artikel',
-    preposition: 'Präposition',
-    conjunction: 'Konjunktion',
-    numeral: 'Zahl',
-    particle: 'Partikel',
-    interjection: 'Ausruf',
-    phrase: 'Ausdruck',
-    abbreviation: 'Abkürzung',
-    affix: 'Wortteil',
-  },
+  wordClasses,
+  wordKinds: { ...wordClasses, interjection: 'das sagt man' },
   notFoundTitle: 'Thema nicht gefunden',
   notFoundText: 'Unter dieser Adresse gibt es kein Thema.',
 
@@ -167,6 +170,24 @@ export const de: Strings = {
   questionOf: (place, total) => `Frage ${place} von ${total}`,
   questionNumber: (place) => `Frage ${place}`,
   askedAgain: 'Noch einmal',
+  almostRight: 'Fast richtig',
+  secondTryHints: {
+    article: 'Prüf den Artikel.',
+    letter: 'Ein Buchstabe ist falsch. Prüf, wie man das Wort schreibt.',
+    sibling: (word, typedKind, askedKind) => [
+      'Das ist ',
+      { de: word },
+      ` (${typedKind}). Hier ist ein anderes Wort gefragt: ${askedKind}.`,
+    ],
+    siblingOfSameKind: (word) => [
+      'Das ist ',
+      { de: word },
+      '. Hier ist ein anderes Wort mit einer ähnlichen Bedeutung gefragt.',
+    ],
+  },
+  tryOnceMore: 'Schreib es noch einmal.',
+  rightAtSecondTry: 'Beim zweiten Mal richtig',
+  continuedRound: 'Du machst mit einer Runde von früher weiter.',
   instructions: {
     'multiple-choice': 'Wähle die richtige Antwort.',
     'gap-fill': 'Welches Wort passt in die Lücke?',
