@@ -39,10 +39,12 @@ const CHAPTERS = `
   level: B1
   kind: phrases
   title: { en: Fixture phrases chapter, fa: فصل عبارت‌های آزمایشی, de: Test-Kapitel Sätze }
+  youCanNow: { en: You can now agree., fa: حالا می‌توانید موافقت کنید., de: Du kannst jetzt zustimmen. }
 - id: fixture-exam
   level: B1
   kind: exam-part
   title: { en: Fixture exam chapter, fa: فصل امتحان آزمایشی, de: Test-Kapitel Prüfung }
+  youCanNow: { en: You can now do the part., fa: حالا می‌توانید این بخش را حل کنید., de: Du kannst jetzt den Teil lösen. }
 `
 
 /** The fixture content with a phrases chapter and an exam-part chapter, and the given nodes in them. */

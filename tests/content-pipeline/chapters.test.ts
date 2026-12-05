@@ -162,7 +162,7 @@ test('German marked in a topic title is compiled as German, like in every other 
 test('a new level needs only content: a chapter of that level and a node in it', async () => {
   const content = await fixtureContentWith({
     [CHAPTERS]: (text) =>
-      `${text}\n- id: fixture-c1\n  level: C1\n  kind: grammar\n  title: { en: Fixture C1, fa: آزمایشی, de: Test C1 }\n`,
+      `${text}\n- id: fixture-c1\n  level: C1\n  kind: grammar\n  title: { en: Fixture C1, fa: آزمایشی, de: Test C1 }\n  youCanNow: { en: You can now go on., fa: حالا می‌توانید ادامه بدهید., de: Du kannst jetzt weitermachen. }\n`,
     'nodes/grammar/grammar-003.yaml': () => comingSoonNode('grammar-003', { level: 'C1', chapter: 'fixture-c1' }),
   })
 

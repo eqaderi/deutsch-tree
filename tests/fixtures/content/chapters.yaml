@@ -6,6 +6,10 @@
     en: Fixture basics
     fa: مبانی آزمایشی
     de: Test-Grundlagen
+  youCanNow:
+    en: You can now use the fixture verbs with *ich* and *du*.
+    fa: حالا می‌توانید فعل‌های آزمایشی را با *ich* و *du* به کار ببرید.
+    de: Du kannst jetzt die Test-Verben mit *ich* und *du* benutzen.
 
 - id: fixture-later
   level: A1
@@ -14,6 +18,10 @@
     en: Fixture topics with *sein*
     fa: موضوع‌های آزمایشی با *sein*
     de: Test-Themen mit *sein*
+  youCanNow:
+    en: You can now say who somebody is with *sein*.
+    fa: حالا می‌توانید با *sein* بگویید کسی کیست.
+    de: Du kannst jetzt mit *sein* sagen, wer jemand ist.
 
 - id: fixture-words
   level: A1
@@ -22,6 +30,10 @@
     en: Fixture words
     fa: واژه‌های آزمایشی
     de: Test-Wörter
+  youCanNow:
+    en: You can now name the fixture things at home.
+    fa: حالا می‌توانید چیزهای آزمایشی خانه را نام ببرید.
+    de: Du kannst jetzt die Test-Dinge zu Hause nennen.
 
 # A second level with three published topics, for the checkpoint of a level with several.
 - id: fixture-nouns
@@ -31,6 +43,10 @@
     en: Fixture nouns
     fa: اسم‌های آزمایشی
     de: Test-Nomen
+  youCanNow:
+    en: You can now use the fixture nouns in a sentence.
+    fa: حالا می‌توانید اسم‌های آزمایشی را در جمله به کار ببرید.
+    de: Du kannst jetzt die Test-Nomen in einem Satz benutzen.
 
 # A third level with no grammar published: it has no checkpoint yet.
 - id: fixture-unwritten
@@ -40,6 +56,10 @@
     en: Fixture level not written yet
     fa: سطح آزمایشی نانوشته
     de: Test-Niveau, noch nicht geschrieben
+  youCanNow:
+    en: You can now do what this fixture level will teach.
+    fa: حالا می‌توانید کارهای این سطح آزمایشی را انجام بدهید.
+    de: Du kannst jetzt, was dieses Test-Niveau lehrt.
 
 # The exam parts, at the end of the curriculum. A reading part the app scores per item.
 - id: fixture-exam-lesen
@@ -49,6 +69,10 @@
     en: "Fixture exam: reading"
     fa: "امتحان آزمایشی: خواندن"
     de: "Test-Prüfung: Lesen"
+  youCanNow:
+    en: You can now do the fixture reading part.
+    fa: حالا می‌توانید بخش خواندن امتحان آزمایشی را حل کنید.
+    de: Du kannst jetzt den Test-Teil Lesen lösen.
 # Exam parts that an AI assistant grades: they have a task and no question pool.
 - id: fixture-schreiben
   level: B1
@@ -57,6 +81,10 @@
     en: "Fixture exam: writing"
     fa: "امتحان آزمایشی: نوشتن"
     de: "Test-Prüfung: Schreiben"
+  youCanNow:
+    en: You can now write the fixture e-mail.
+    fa: حالا می‌توانید ایمیل آزمایشی را بنویسید.
+    de: Du kannst jetzt die Test-E-Mail schreiben.
 
 - id: fixture-sprechen
   level: B1
@@ -65,9 +93,14 @@
     en: "Fixture exam: speaking"
     fa: "امتحان آزمایشی: صحبت کردن"
     de: "Test-Prüfung: Sprechen"
+  youCanNow:
+    en: You can now plan something together in the fixture exam.
+    fa: حالا می‌توانید در امتحان آزمایشی با هم‌صحبتتان برنامه‌ریزی کنید.
+    de: Du kannst jetzt in der Test-Prüfung etwas gemeinsam planen.
 
 # A fourth level for the phrases node and an exam part it serves. It is a level of its own, so that
 # the levels above keep the counts that the tests of the tree and of the checkpoints know.
+# Its one topic makes it the chapter that a journey finishes with one round.
 - id: fixture-set-phrases
   level: B2
   kind: phrases
@@ -75,6 +108,10 @@
     en: Fixture set phrases
     fa: عبارت‌های ثابت آزمایشی
     de: Test-Redemittel
+  youCanNow:
+    en: You can now say hello with *Guten Tag!* and say goodbye.
+    fa: حالا می‌توانید با *Guten Tag!* سلام کنید و خداحافظی کنید.
+    de: Du kannst jetzt mit *Guten Tag!* grüßen und sich verabschieden.
 
 - id: fixture-exam-parts
   level: B2
@@ -83,6 +120,10 @@
     en: Fixture exam parts served by phrases
     fa: بخش‌های امتحان آزمایشی برای عبارت‌ها
     de: Test-Prüfungsteile für Redemittel
+  youCanNow:
+    en: You can now do the fixture exam parts that the phrases serve.
+    fa: حالا می‌توانید بخش‌های امتحان آزمایشی را با عبارت‌ها انجام بدهید.
+    de: Du kannst jetzt die Test-Prüfungsteile mit den Redemitteln machen.
 
 # A listening part the app scores per item: its conversations are heard in two voices.
 - id: fixture-exam-hoeren
@@ -92,3 +133,7 @@
     en: "Fixture exam: listening"
     fa: "امتحان آزمایشی: شنیدن"
     de: "Test-Prüfung: Hören"
+  youCanNow:
+    en: You can now follow the fixture conversations by ear.
+    fa: حالا می‌توانید گفت‌وگوهای آزمایشی را با گوش دنبال کنید.
+    de: Du kannst jetzt die Test-Gespräche beim Hören verstehen.
