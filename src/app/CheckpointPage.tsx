@@ -10,7 +10,9 @@ import {
   checkpointRound,
   countedAnswers,
   drawCheckpoint,
+  isRightAtSecondTry,
   type Round,
+  roundResult,
   scoreCheckpoint,
 } from '../learning-engine/index.ts'
 import { loadCheckpoint, loadIndex } from './content.ts'
@@ -18,7 +20,7 @@ import { RichText } from './German.tsx'
 import { BackToTree, NotFound } from './NotFound.tsx'
 import { PageTitle } from './PageTitle.tsx'
 import { RoundRun } from './RoundRun.tsx'
-import { isNoted, NotedAnswers, WrongAnswers } from './TestResult.tsx'
+import { AnswerList, isNoted, NotedAnswers } from './TestResult.tsx'
 import { treeAddress } from './treeAddress.ts'
 
 /** The address of a level's checkpoint in the app. */
@@ -130,6 +132,7 @@ function LevelCheckpoint({ level, topics, sources }: LevelCheckpointProps) {
         <CheckpointResultPanel
           level={level}
           result={take.result}
+          round={take.round}
           topics={topics}
           onRetry={() => setTake(draw(take.number + 1))}
         />
@@ -150,6 +153,8 @@ function LevelCheckpoint({ level, topics, sources }: LevelCheckpointProps) {
 interface CheckpointResultPanelProps {
   level: string
   result: CheckpointResult
+  /** The round that was scored: it knows which words were only right at the second try. */
+  round: Round
   /** The topics the checkpoint could ask, for their names. */
   topics: NodeSummary[]
   onRetry: () => void
@@ -158,13 +163,20 @@ interface CheckpointResultPanelProps {
 /**
  * The result of a checkpoint: one panel with the score as a big number, the
  * topics with wrong answers as links to their pages, the wrong answers with
- * their reasons, and two buttons.
+ * their reasons, the words that were right at the second try, and two
+ * buttons. A word right at the second try counts as right in the score; it
+ * is listed with its first answer, as the result of a round lists it, so
+ * that the near miss leaves a trace.
  */
-function CheckpointResultPanel({ level, result, topics, onRetry }: CheckpointResultPanelProps) {
+function CheckpointResultPanel({ level, result, round, topics, onRetry }: CheckpointResultPanelProps) {
   const { language, strings } = useLanguage()
   const answered = result.questions.map((item, index) => ({ ...item, place: index + 1 }))
   const wrong = answered.filter((item) => !item.correct)
   const noted = answered.filter(isNoted)
+  // The round's own result has, for each question, the first answer given to it.
+  const atSecondTry = roundResult(round).questions.flatMap((item, index) =>
+    isRightAtSecondTry(item) ? [{ ...item, nodeId: result.questions[index]?.nodeId ?? '', place: index + 1 }] : [],
+  )
 
   // The result takes the place of the last question: take the keyboard and a screen reader to it.
   const heading = useRef<HTMLHeadingElement>(null)
@@ -206,7 +218,8 @@ function CheckpointResultPanel({ level, result, topics, onRetry }: CheckpointRes
         </>
       )}
 
-      <WrongAnswers wrong={wrong} />
+      <AnswerList answers={wrong} heading={strings.wrongAnswers} />
+      <AnswerList answers={atSecondTry} heading={strings.rightAtSecondTry} />
       <NotedAnswers noted={noted} />
 
       <div className="result-actions">

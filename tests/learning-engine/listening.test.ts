@@ -14,6 +14,7 @@ import {
   checkAnswer,
   drawQuestions,
   emptyProgress,
+  germanToPlay,
   hearAndChooseQuestions,
   hearAWordQuestions,
   isAnswered,
@@ -115,6 +116,22 @@ test('a heard word is answered as the written question about its meaning is', ()
   expect(checkAnswer(question, 'Lampe').correct).toBe(false)
   expect(rightAnswer(question)).toBe('Tisch')
   expect(isAnswered(question, 'Lampe')).toBe(true)
+})
+
+test('the feedback can play the German of a question that has a recording: what was heard, and a word that was read or asked for', () => {
+  const [sentence] = SENTENCES
+  const byEar = HEARD_WORDS.find((question) => question.word === 'Tisch')
+  const [meaning, intoGerman] = POOL.filter((question) => 'word' in question && question.word === 'Tisch')
+  if (!sentence || !byEar || !meaning || !intoGerman) throw new Error('no question was made')
+
+  expect(germanToPlay(sentence)).toEqual({ audio: EXAMPLES[0]?.audio, german: 'Ich wohne in Berlin.' })
+  // The word as it is learned, whichever way it was asked: by ear, by its meaning, or into German.
+  for (const question of [byEar, meaning, intoGerman]) {
+    expect(germanToPlay(question), question.type).toEqual({ audio: audioOf('Tisch'), german: 'der Tisch' })
+  }
+  // Words without a recording give questions without one, and a written question of a grammar node has none.
+  expect(vocabularyPool([TISCH, TUER, BETT, LAMPE]).map(germanToPlay)).toEqual(Array(8).fill(undefined))
+  expect(germanToPlay(questions(1)[0] as Question)).toBeUndefined()
 })
 
 test('each round offers the meanings of a listening question in an order of its own', () => {

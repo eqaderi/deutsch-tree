@@ -1,11 +1,13 @@
-import { use, useEffect, useState } from 'react'
+import { use, useEffect, useRef, useState } from 'react'
 import { Navigate, useParams } from 'react-router'
-import type { CompiledNode, Language, MadeQuestion, Question } from '../content-model/index.ts'
+import type { CompiledNode, MadeQuestion, Question } from '../content-model/index.ts'
 import { hasPool, hasPractice } from '../content-model/scoring.ts'
 import { useLanguage } from '../language/index.tsx'
 import {
+  type Asking,
   answerRound,
   applyRound,
+  applyRoundAnswer,
   askable,
   askedInARound,
   isDone,
@@ -56,7 +58,7 @@ export function TestPage() {
       key={node.id}
       node={node}
       pool={node.content.questions}
-      attemptSize={node.content.attemptSize}
+      roundSize={node.content.attemptSize}
       made={askedInARound(practice.questions)}
     />
   )
@@ -66,13 +68,14 @@ interface NodeTestProps {
   node: CompiledNode
   /** Every question written for the node. */
   pool: Question[]
-  /** How many of them one round draws. */
-  attemptSize: number
+  /** How many of them one round draws (`attemptSize` in the node's file). */
+  roundSize: number
   /** The made questions of the node that a round asks (`askedInARound`): its listening questions. */
   made: MadeQuestion[]
 }
 
-interface Run {
+/** A round of a topic's test as the page holds it: the round, and how it is asked. */
+interface RoundTaken {
   /** 1 for the first round of this visit, 2 for the next, and so on. */
   number: number
   round: Round
@@ -82,10 +85,12 @@ interface Run {
   showResult: boolean
   /** The round was begun on an earlier visit and no answer has been given on this one yet. */
   continued?: boolean
-  /** The listening questions are switched on for this round. */
-  listening: boolean
-  /** The language the round was last brought in line with: simple German is asked no sentence for its meaning. */
-  language: Language
+  /**
+   * How the round was last asked: whether its listening questions are
+   * switched on, and the language it was brought in line with (simple German
+   * is asked no sentence for its meaning).
+   */
+  asking: Asking
   /** Grows when the round was changed by something else than an answer: its screen then starts on the round as it is. */
   reshaped: number
 }
@@ -99,63 +104,83 @@ interface Run {
  * A round in progress is kept on the device after each answer
  * (`roundInProgress.ts`), so the page opens on the round the learner left,
  * at the same question, until that round ends or the learner starts a new
- * one.
+ * one. A miss is saved as it is made, so a round that never ends loses none.
  *
  * A round asks some of the node's listening questions (`made`), as far as
  * they can be asked: the switch above the round turns them off, and simple
  * German is asked no sentence for its meaning. When either changes while a
  * round goes on, the engine brings the round in line (`roundAsking`).
  */
-export function NodeTest({ node, pool, attemptSize, made }: NodeTestProps) {
+export function NodeTest({ node, pool, roundSize, made }: NodeTestProps) {
   const { language, strings } = useLanguage()
   const progress = useProgress()
-  const start = (number: number, listening: boolean): Run => ({
-    number,
-    round: startRound(pool, attemptSize, Math.random, askable(made, { listening, language })),
-    showResult: false,
-    listening,
-    language,
-    reshaped: 0,
-  })
-  const [run, setRun] = useState((): Run => {
+  const start = (number: number, listening: boolean): RoundTaken => {
+    const asking = { listening, language }
+    const round = startRound(pool, roundSize, Math.random, askable(made, asking))
+    return { number, round, showResult: false, asking, reshaped: 0 }
+  }
+  const [taken, setTaken] = useState((): RoundTaken => {
     const kept = roundInProgress(node.id, [...pool, ...made])
     if (!kept) return start(1, true)
     // The language may have changed since the round was kept.
-    const round = roundAsking(kept.round, pool, askable(made, { listening: kept.listening, language }), Math.random)
-    return { number: 1, round, showResult: false, continued: true, listening: kept.listening, language, reshaped: 0 }
+    const asking = { listening: kept.listening, language }
+    const round = roundAsking(kept.round, pool, askable(made, asking), Math.random)
+    // What the round still had to ask may all be gone in this language (sentences to hear, in simple
+    // German): the round has then ended, and the page opens on its result.
+    const ended = roundEnded(round)
+    return {
+      number: 1,
+      round,
+      showResult: ended,
+      continued: !ended,
+      asking,
+      reshaped: 0,
+      ...(ended ? { wasDone: isDone(progress, node.id) } : {}),
+    }
   })
 
-  /** The run after its round changed: the round is kept, or, when that ended it, the node is done. */
-  const goOnWith = (next: Run) => {
+  /** The end of a round: the node is done, what the round showed is saved, and the round is not kept any more. */
+  const finish = (round: Round) => {
+    updateProgress((before) => applyRound(before, node.id, round, today(), pool))
+    forgetRound(node.id)
+  }
+
+  // A kept round that ended as the page opened on it (above) is finished here, once.
+  const endedOnOpening = useRef(taken.showResult ? taken.round : undefined)
+  useEffect(() => {
+    if (endedOnOpening.current) finish(endedOnOpening.current)
+    endedOnOpening.current = undefined
+  })
+
+  /** What the page holds after its round changed: the round is kept, or, when that ended it, the node is done. */
+  const goOnWith = (next: RoundTaken) => {
     // The round ends with the last right answer, not with the look at the result: the node is done now,
     // what the round missed is saved, due tomorrow, and every word of a vocabulary node is in review.
     if (roundEnded(next.round)) {
-      setRun({ ...next, wasDone: isDone(progress, node.id) })
-      updateProgress((before) => applyRound(before, node.id, next.round, today(), pool))
-      forgetRound(node.id)
+      setTaken({ ...next, wasDone: isDone(progress, node.id) })
+      finish(next.round)
     } else {
-      setRun(next)
-      // A round without an answer is not kept: opening a test drops no round of another topic. A round
-      // of this topic that lost its only answers with its listening questions is not kept any more either.
-      if (next.round.answered.length > 0) keepRound(node.id, next.round, next.listening)
-      else forgetRound(node.id)
+      setTaken(next)
+      keepRound(node.id, next.round, next.asking.listening)
     }
   }
 
   /** Brings the round in line with what can be asked now: the switch was used, or the language changed. */
   const askAs = (listening: boolean) => {
-    const round = roundAsking(run.round, pool, askable(made, { listening, language }), Math.random)
-    if (round === run.round) {
-      setRun({ ...run, listening, language })
-      if (round.answered.length > 0 && !roundEnded(round)) keepRound(node.id, round, listening)
+    const asking = { listening, language }
+    const round = roundAsking(taken.round, pool, askable(made, asking), Math.random)
+    if (round === taken.round) {
+      // Nothing of the round changes: only how it is asked from here on, which is kept with it.
+      setTaken({ ...taken, asking })
+      keepRound(node.id, round, listening)
       return
     }
     // Taking out the last open question ends the round: there is no feedback to read, so the result comes at once.
-    goOnWith({ ...run, round, listening, language, reshaped: run.reshaped + 1, showResult: roundEnded(round) })
+    goOnWith({ ...taken, round, asking, reshaped: taken.reshaped + 1, showResult: roundEnded(round) })
   }
   // biome-ignore lint/correctness/useExhaustiveDependencies: only a change of language brings the round in line; the rest is read as it is then.
   useEffect(() => {
-    if (run.language !== language) askAs(run.listening)
+    if (taken.asking.language !== language) askAs(taken.asking.listening)
   }, [language])
 
   const canListen = askable(made, { listening: true, language }).length > 0
@@ -179,18 +204,18 @@ export function NodeTest({ node, pool, attemptSize, made }: NodeTestProps) {
         )}
       </header>
 
-      {run.showResult ? (
+      {taken.showResult ? (
         <RoundResultPanel
           nodeId={node.id}
-          result={roundResult(run.round)}
-          wasDone={run.wasDone ?? false}
-          onNewRound={() => setRun(start(run.number + 1, run.listening))}
+          result={roundResult(taken.round)}
+          wasDone={taken.wasDone ?? false}
+          onNewRound={() => setTaken(start(taken.number + 1, taken.asking.listening))}
           treeAddress={treeAddressOf(node)}
         />
       ) : (
         <>
-          {canListen && <ListeningSwitch on={run.listening} onChange={askAs} />}
-          {run.continued && (
+          {canListen && <ListeningSwitch on={taken.asking.listening} onChange={askAs} />}
+          {taken.continued && (
             <p className="round-continued">
               {strings.continuedRound}{' '}
               <button
@@ -198,7 +223,7 @@ export function NodeTest({ node, pool, attemptSize, made }: NodeTestProps) {
                 className="text-button"
                 onClick={() => {
                   forgetRound(node.id)
-                  setRun(start(run.number + 1, run.listening))
+                  setTaken(start(taken.number + 1, taken.asking.listening))
                 }}
               >
                 {strings.newRound}
@@ -206,13 +231,18 @@ export function NodeTest({ node, pool, attemptSize, made }: NodeTestProps) {
             </p>
           )}
           <RoundRun
-            key={`${run.number} ${run.reshaped}`}
+            key={`${taken.number} ${taken.reshaped}`}
             nodeId={node.id}
-            round={run.round}
+            round={taken.round}
             // After the switch was used the keyboard stays on the switch.
-            focusOnStart={run.number > 1 && run.reshaped === 0}
-            onAnswer={(answer) => goOnWith({ ...run, round: answerRound(run.round, answer), continued: false })}
-            onFinish={() => setRun({ ...run, showResult: true })}
+            focusOnStart={taken.number > 1 && taken.reshaped === 0}
+            onAnswer={(answer) => {
+              const round = answerRound(taken.round, answer)
+              // Every miss is saved as it is made: a round that is left, or given up for a new one, loses none.
+              updateProgress((before) => applyRoundAnswer(before, node.id, round, today(), pool))
+              goOnWith({ ...taken, round, continued: false })
+            }}
+            onFinish={() => setTaken({ ...taken, showResult: true })}
           />
         </>
       )}

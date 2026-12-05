@@ -1,9 +1,6 @@
 import type { Strings } from './strings.ts'
 
-/**
- * Simple German, at about A2 level: short main clauses, common words, and
- * "du" for the learner.
- */
+/** The word classes, as a word list names the class of each word. */
 const wordClasses: Strings['wordClasses'] = {
   noun: 'Nomen',
   verb: 'Verb',
@@ -21,6 +18,13 @@ const wordClasses: Strings['wordClasses'] = {
   affix: 'Wortteil',
 }
 
+/** "an 2 späteren Tagen": on how many later days something has to be answered right. */
+const spaetereTage = (days: number) => (days === 1 ? '1 späteren Tag' : `${days} späteren Tagen`)
+
+/**
+ * Simple German, at about A2 level: short main clauses, common words, and
+ * "du" for the learner.
+ */
 export const de: Strings = {
   appName: 'deutsch-tree',
   appDescription:
@@ -246,14 +250,14 @@ export const de: Strings = {
   newRound: 'Neue Runde',
   weakPoints: 'Schwächen',
   weakPointsTitle: 'Deine Schwächen',
-  weakPointsIntro:
-    'Diese Fragen und Wörter waren in einer Runde falsch. Eine Frage oder ein Wort geht von der Liste weg, wenn du es an zwei späteren Tagen richtig hast.',
+  weakPointsIntro: (days) =>
+    `Diese Fragen und Wörter waren in einer Runde falsch. Eine Frage oder ein Wort geht von der Liste weg, wenn du es an ${spaetereTage(days)} richtig hast.`,
   noWeakPoints: 'Du hast im Moment keine Schwächen.',
   practiseWeakPoints: 'Schwächen üben',
-  rightOnOneDay: 'Bis jetzt an einem Tag richtig',
+  rightOnDays: (days) => (days === 1 ? 'Bis jetzt an 1 Tag richtig' : `Bis jetzt an ${days} Tagen richtig`),
   practiceFinished: 'Übung fertig',
-  practiceCounts:
-    'Eine Schwäche geht von der Liste weg, wenn du sie an zwei späteren Tagen richtig hast. Zwei richtige Antworten an einem Tag zählen einmal.',
+  practiceCounts: (days) =>
+    `Eine Schwäche geht von der Liste weg, wenn du sie an ${spaetereTage(days)} richtig hast. Zwei richtige Antworten an einem Tag zählen einmal.`,
   backToWeakPoints: 'Zurück zu deinen Schwächen',
   todaysPractice: 'Übung für heute',
   questionsDue: (count) => (count === 1 ? '1 Frage zum Wiederholen' : `${count} Fragen zum Wiederholen`),
@@ -262,8 +266,8 @@ export const de: Strings = {
     'Was du gelernt hast, kommt nach einigen Tagen hier wieder: die Wörter und einige Fragen aus fertigen Themen und die Fragen, die falsch waren.',
   nothingDue: 'Heute gibt es nichts zu wiederholen.',
   sessionFinished: 'Diese Übung ist fertig',
-  sessionCounts:
-    'Jede Antwort ist gespeichert. Was richtig war, kommt später wieder. Was falsch war, kommt morgen wieder.',
+  sessionCounts: (days) =>
+    `Jede Antwort ist gespeichert. Was richtig war, kommt später wieder. Was falsch war, kommt ${days === 1 ? 'morgen' : `in ${days} Tagen`} wieder.`,
   stillDue: (count) =>
     count === 1 ? 'Es gibt noch 1 Frage zum Wiederholen.' : `Es gibt noch ${count} Fragen zum Wiederholen.`,
   anotherSession: 'Noch eine Übung',

@@ -70,6 +70,13 @@ export interface Review {
    * for a rule that counts days (`RIGHT_DAYS_TO_LEAVE`).
    */
   lastOn?: Day
+  /**
+   * Set while its last answer is a miss in a round of its node that has not
+   * ended (yet). Such a miss is saved like any other, but a round is no
+   * review: the mark "needs another look" does not count it. The next
+   * answer takes it away, and so does the end of the round.
+   */
+  inRound?: true
 }
 
 /** The days until the next review of something at `step`. */
@@ -91,6 +98,11 @@ export function reviewed(
 ): Review {
   const step = result === 'right' ? Math.min(review.step + 1, settings.gaps.length) : 0
   return { step, due: day + gapOf(step, settings), last: result, lastOn: day }
+}
+
+/** After how many days a miss is due again: the first gap. A page says it in words ("tomorrow"). */
+export function daysUntilAMissIsDue(settings: ReviewSettings = REVIEW_SETTINGS): number {
+  return gapOf(0, settings)
 }
 
 /**

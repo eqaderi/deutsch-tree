@@ -32,6 +32,7 @@ import {
   sayItInGermanQuestions,
   sentencesUnderstoodByEar,
   sessionAsksByEar,
+  sessionCanGoOn,
   startSession,
   thingsInReview,
   weakPoints,
@@ -351,4 +352,27 @@ test('a session asks by ear only when one of its questions plays a recording: th
   // A node without a sentence short enough to type has nothing to hear in its checks.
   const untyped = source({ made: sayItInGermanQuestions(EXAMPLES) })
   expect(sessionAsksByEar(thingsOn(second.progress, second.day), { [NODE]: untyped })).toBe(false)
+})
+
+test('a session cannot go on once a question it still has to ask cannot be asked: no sentence is said in German in simple German', () => {
+  const second = beforeSecondCheck()
+  const third = played(second.progress, second.day)
+  const typing = sessionOn(second.progress, second.day)
+  const saying = sessionOn(third.progress, dueDay(third.progress))
+  expect(madeOf(typing).map((question) => question.type)).toEqual(['hear-and-type'])
+  expect(madeOf(saying).map((question) => question.type)).toEqual(['say-it-in-german'])
+
+  // English and Persian ask the same questions: a change between them leaves the session as it is.
+  expect(sessionCanGoOn(saying, { listening: true, language: 'fa' })).toBe(true)
+  expect(sessionCanGoOn(saying, { listening: true, language: 'de' })).toBe(false)
+  expect(sessionCanGoOn(typing, { listening: true, language: 'de' })).toBe(true)
+  expect(sessionCanGoOn(typing, { listening: false, language: 'en' })).toBe(false)
+
+  // What was answered is done with: only a question that is still to come stops the session.
+  let answered = saying
+  while (!roundEnded(answered.round)) {
+    const question = roundQuestion(answered.round)?.question as Question
+    answered = { ...answered, round: answerRound(answered.round, answerTo(question, 'right')) }
+  }
+  expect(sessionCanGoOn(answered, { listening: true, language: 'de' })).toBe(true)
 })

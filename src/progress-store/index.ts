@@ -5,7 +5,7 @@
  *
  * Progress is written whole or not at all, with one exception: when it does
  * not fit, the oldest day counts are left out of what is written, as few as
- * it takes (`saved`). Nothing else is ever dropped to make it fit. When it
+ * it takes (`writeToStorage`). Nothing else is ever dropped to make it fit. When it
  * cannot be written even without a day count (the storage is full or
  * switched off), the store keeps all of it for the visit and reports the
  * failure (`saveFailed`), and the app warns the learner, who can still
@@ -77,7 +77,10 @@
  * a whole. So ticket #241 added `heard` (the sentences understood by ear) to
  * it without a new version. Text that version 5 saved before has no `heard`
  * and reads as none, like text of every earlier version. Ticket #243 added
- * `days` (what the learner did on each of the last days) the same way.
+ * `days` (what the learner did on each of the last days) the same way, and
+ * the fixes after the review of the spec the fifth number of a saved review
+ * (`Review.inRound`: a miss of a round that has not ended). Text from before
+ * has no such number, and reads as a miss like any other.
  */
 import { CHOOSABLE_VOICES, type ChoosableVoice, STARTING_VOICE } from '../content-model/audio.ts'
 import {
@@ -197,7 +200,8 @@ const SAVED_RESULTS = ['miss', 'right'] as const
  * (by question id) or `words` (by word), each thing as a short list of
  * numbers, `[step, due day]`, and once it has been answered
  * `[step, due day, last answer, day of it]` with 1 for right and 0 for a
- * miss:
+ * miss. A miss of a round that has not ended (`Review.inRound`) has a fifth
+ * number, 1:
  *
  *   "review": { "grammar-001": { "questions": { "q2": [0, 20793, 0, 20792] },
  *                                "check": { "at": [0, 20797, 0, 20796], "missed": 2, "asked": "q1 q2 q3 q7" } },
@@ -247,19 +251,23 @@ function writeCheck({ review, missed, asked }: NodeCheck): unknown {
  * where it stands is no check. What else cannot be understood reads as
  * nothing: no check missed, no question asked.
  */
-function readCheck(saved: unknown): NodeCheck[] {
-  if (!isRecord(saved)) return []
+function readCheck(saved: unknown): NodeCheck | undefined {
+  if (!isRecord(saved)) return undefined
   const { missed, asked } = saved
-  return readOneReview(saved.at).map((review) => ({
-    review,
-    asked: typeof asked === 'string' ? asked.split(BETWEEN_IDS).filter((id) => id !== '') : [],
-    missed: isCount(missed) ? missed : 0,
-  }))
+  const review = readOneReview(saved.at)
+  return (
+    review && {
+      review,
+      asked: typeof asked === 'string' ? asked.split(BETWEEN_IDS).filter((id) => id !== '') : [],
+      missed: isCount(missed) ? missed : 0,
+    }
+  )
 }
 
-function writeOneReview({ step, due, last, lastOn }: Review): number[] {
+function writeOneReview({ step, due, last, lastOn, inRound }: Review): number[] {
   if (last === undefined) return [step, due]
-  return [step, due, SAVED_RESULTS.indexOf(last), ...(lastOn === undefined ? [] : [lastOn])]
+  if (lastOn === undefined) return [step, due, SAVED_RESULTS.indexOf(last)]
+  return [step, due, SAVED_RESULTS.indexOf(last), lastOn, ...(inRound ? [1] : [])]
 }
 
 /**
@@ -277,12 +285,13 @@ function readReview(saved: unknown): Record<string, NodeReview> {
     for (const slot of REVIEW_SLOTS) {
       const savedThings = savedNode[slot]
       if (!isRecord(savedThings)) continue
-      const things = Object.entries(savedThings).flatMap(([key, thing]) =>
-        readOneReview(thing).map((read) => [key, read]),
-      )
+      const things = Object.entries(savedThings).flatMap(([key, thing]) => {
+        const review = readOneReview(thing)
+        return review ? [[key, review] as const] : []
+      })
       if (things.length > 0) node[slot] = Object.fromEntries(things)
     }
-    const [check] = readCheck(savedNode.check)
+    const check = readCheck(savedNode.check)
     if (check) node.check = check
     // A node with nothing in review has no entry, and so no day of a round to keep.
     if (Object.keys(node).length === 0) continue
@@ -304,13 +313,15 @@ function readOlderNodes(saved: unknown): Progress['olderNodes'] {
   return isCount(day) && isCount(entered) ? { day, entered } : undefined
 }
 
-function readOneReview(saved: unknown): Review[] {
-  if (!Array.isArray(saved)) return []
-  const [step, due, savedLast, lastOn] = saved as unknown[]
-  if (!isCount(step) || !isCount(due)) return []
+/** One thing in review from its saved form (`writeOneReview`), or undefined when it does not say where the thing stands. */
+function readOneReview(saved: unknown): Review | undefined {
+  if (!Array.isArray(saved)) return undefined
+  const [step, due, savedLast, lastOn, inRound] = saved as unknown[]
+  if (!isCount(step) || !isCount(due)) return undefined
   const last = isCount(savedLast) ? SAVED_RESULTS[savedLast] : undefined
-  if (last === undefined) return [{ step, due }]
-  return [{ step, due, last, ...(isCount(lastOn) ? { lastOn } : {}) }]
+  if (last === undefined) return { step, due }
+  if (!isCount(lastOn)) return { step, due, last }
+  return { step, due, last, lastOn, ...(last === 'miss' && inRound === 1 ? { inRound: true } : {}) }
 }
 
 /**
@@ -590,7 +601,7 @@ export function createProgressStore(storage: KeyValueStorage | null): ProgressSt
     update(change) {
       progress = change(progress)
       // Progress from a newer version is left alone in storage, and has its own notice (`problem`).
-      if (!problem) saveFailed = !saved(storage, progress)
+      if (!problem) saveFailed = !writeToStorage(storage, progress)
       for (const listener of listeners) listener()
     },
     subscribe(listener) {
@@ -612,7 +623,7 @@ export function createProgressStore(storage: KeyValueStorage | null): ProgressSt
  * or not at all. The progress in memory keeps every day until the page is
  * closed.
  */
-function saved(storage: KeyValueStorage | null, progress: Progress): boolean {
+function writeToStorage(storage: KeyValueStorage | null, progress: Progress): boolean {
   if (!storage) return false
   for (let dropped = 0; dropped <= progress.days.length; dropped += 1) {
     try {

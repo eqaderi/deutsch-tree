@@ -1,13 +1,15 @@
 import { use, useState } from 'react'
 import { Link } from 'react-router'
 import type { Question } from '../content-model/index.ts'
-import { hasPool } from '../content-model/scoring.ts'
+import { poolOf } from '../content-model/scoring.ts'
 import { useLanguage } from '../language/index.tsx'
 import {
   answerRound,
   applyPracticeAnswer,
+  type PracticeSource,
   practiceOfWeakPoints,
   questionsOfWeakPoint,
+  RIGHT_DAYS_TO_LEAVE,
   rightAnswer,
   rightDaysOf,
   roundResult,
@@ -26,7 +28,8 @@ import { RoundResultView } from './TestResult.tsx'
 import { today } from './today.ts'
 import { lastTreeAddress } from './treeAddress.ts'
 
-interface Run {
+/** Practice of the weak points as the page holds it. */
+interface PracticeTaken {
   practice: WeakPointsPractice
   /** The learner has read the feedback to the last answer and asked for the result. */
   showResult: boolean
@@ -34,7 +37,7 @@ interface Run {
 
 /**
  * The weak points, at `#/weak-points`: what the learner missed and has not
- * yet answered right on two later days, listed by topic, and practice of
+ * yet answered right on enough later days, listed by topic, and practice of
  * them. Which things are weak points, what practice asks and what an answer
  * does to a weak point are the learning engine's rules; this page lays them
  * out and passes in the day.
@@ -42,7 +45,7 @@ interface Run {
 export function WeakPointsPage() {
   const { strings } = useLanguage()
   /** The practice the learner is in, or null while the page lists the weak points. */
-  const [run, setRun] = useState<Run | null>(null)
+  const [run, setRun] = useState<PracticeTaken | null>(null)
 
   return (
     <main className="wrap">
@@ -50,7 +53,7 @@ export function WeakPointsPage() {
       <BackToTree />
       <header className="page-head">
         <h1>{strings.weakPointsTitle}</h1>
-        {run === null && <p className="page-note">{strings.weakPointsIntro}</p>}
+        {run === null && <p className="page-note">{strings.weakPointsIntro(RIGHT_DAYS_TO_LEAVE)}</p>}
       </header>
 
       {run === null ? (
@@ -60,7 +63,7 @@ export function WeakPointsPage() {
           nodeId={run.practice.asked.map((point) => point.nodeId)}
           result={roundResult(run.practice.round)}
           heading={strings.practiceFinished}
-          message={strings.practiceCounts}
+          message={strings.practiceCounts(RIGHT_DAYS_TO_LEAVE)}
         >
           <button type="button" className="btn btn-main" onClick={() => setRun(null)}>
             {strings.backToWeakPoints}
@@ -100,16 +103,17 @@ function WeakPointsList({ onPractise }: { onPractise: (practice: WeakPointsPract
   const groups = weakPointsByNode(nodes, progress)
   const contents = use(loadNodes(groups.map((group) => group.node.id)))
 
-  const pools: Record<string, Question[]> = Object.fromEntries(
-    groups.map(({ node }, index) => {
-      const content = contents[index]?.content
-      return [node.id, content && hasPool(content) ? content.questions : []]
-    }),
+  /** What practice needs of each topic: its pool, and whether its words are only to be recognised. */
+  const sources: Record<string, PracticeSource> = Object.fromEntries(
+    groups.map(({ node }, index) => [
+      node.id,
+      { pool: poolOf(contents[index]), recogniseOnly: contents[index]?.recogniseOnly ?? false },
+    ]),
   )
   const listed = groups.flatMap(({ node, points }) => {
     // A weak point whose question the topic does not have any more cannot be shown or asked. It stays saved.
     const shown = points.flatMap((point) => {
-      const questions = questionsOfWeakPoint(point, pools[node.id] ?? [])
+      const questions = questionsOfWeakPoint(point, sources[node.id]?.pool ?? [])
       return questions.length > 0 ? [{ point, questions }] : []
     })
     return shown.length > 0 ? [{ node, shown }] : []
@@ -127,7 +131,7 @@ function WeakPointsList({ onPractise }: { onPractise: (practice: WeakPointsPract
       {listed.map(({ node, shown }) => (
         <section key={node.id} className="panel weak-points" aria-labelledby={`weak-points-${node.id}`}>
           <h2 id={`weak-points-${node.id}`} className="panel-heading">
-            <Link to={`/node/${node.id}`}>
+            <Link to={`/node/${node.id}`} className="weak-points-topic">
               <RichText parts={node.title[language]} />
             </Link>
           </h2>
@@ -135,7 +139,7 @@ function WeakPointsList({ onPractise }: { onPractise: (practice: WeakPointsPract
             {shown.map(({ point, questions }) => (
               <li key={`${point.kind} ${point.key}`}>
                 <WeakPointText point={point} questions={questions} />
-                {rightDaysOf(point) > 0 && <span className="tag">{strings.rightOnOneDay}</span>}
+                {rightDaysOf(point) > 0 && <span className="tag">{strings.rightOnDays(rightDaysOf(point))}</span>}
               </li>
             ))}
           </ul>
@@ -149,7 +153,7 @@ function WeakPointsList({ onPractise }: { onPractise: (practice: WeakPointsPract
             onPractise(
               practiceOfWeakPoints(
                 listed.flatMap(({ shown }) => shown.map(({ point }) => point)),
-                pools,
+                sources,
                 Math.random,
               ),
             )

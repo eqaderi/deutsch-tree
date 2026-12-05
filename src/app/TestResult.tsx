@@ -101,9 +101,9 @@ export function RoundResultView({ nodeId, result, heading, message, note, childr
         <p>{message}</p>
       </div>
 
-      <WrongAnswers wrong={missed} heading={strings.missedAtFirstTry} />
+      <AnswerList answers={missed} heading={strings.missedAtFirstTry} />
 
-      <WrongAnswers wrong={atSecondTry} heading={strings.rightAtSecondTry} />
+      <AnswerList answers={atSecondTry} heading={strings.rightAtSecondTry} />
 
       <NotedAnswers noted={noted} />
 
@@ -113,8 +113,8 @@ export function RoundResultView({ nodeId, result, heading, message, note, childr
   )
 }
 
-/** One wrong answer of a finished test or checkpoint. */
-export interface WrongAnswer {
+/** One answer that a result lists: a wrong one, or the near miss of a word that was right at the second try. */
+export interface ListedAnswer {
   /** The place of the question in the test, from 1. */
   place: number
   /** The node the question belongs to. */
@@ -124,23 +124,23 @@ export interface WrongAnswer {
 }
 
 /**
- * The wrong answers of a checkpoint, or with `heading` a list of a round's
- * result (the questions missed at the first try, the words right at the
- * second try), under their heading: each question with what was answered
- * first, the right answer and its one-line reason. Shows nothing when there
- * is none.
+ * A list of answers in a result, under its heading: the wrong answers of a
+ * checkpoint, the questions that a round missed at the first try, or the
+ * words that were right at the second try. Each question stands there with
+ * what was answered first, the right answer and its one-line reason. Shows
+ * nothing when there is none.
  */
-export function WrongAnswers({ wrong, heading }: { wrong: WrongAnswer[]; heading?: string }) {
+export function AnswerList({ answers, heading }: { answers: ListedAnswer[]; heading: string }) {
   const { language, strings } = useLanguage()
   const headingId = useId()
-  if (wrong.length === 0) return null
+  if (answers.length === 0) return null
   return (
     <>
       <h3 id={headingId} className="cap">
-        {heading ?? strings.wrongAnswers}
+        {heading}
       </h3>
       <ol className="wrong-answers" aria-labelledby={headingId}>
-        {wrong.map(({ nodeId, question, answer, place }) => (
+        {answers.map(({ nodeId, question, answer, place }) => (
           <li key={place} className="wrong-answer">
             <span className="wrong-answer-place">{strings.questionNumber(place)}</span>
             <QuestionPrompt question={question} className="wrong-answer-prompt" />

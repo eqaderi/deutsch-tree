@@ -3,7 +3,7 @@
  * storage, no clock. Whatever is random comes in as a `Random`, so a caller
  * (and a test) decides the dice.
  */
-import { type ChoosableVoice, STARTING_VOICE } from '../content-model/audio.ts'
+import { type ChoosableVoice, type Spoken, STARTING_VOICE } from '../content-model/audio.ts'
 import {
   asLearned,
   type Example,
@@ -11,11 +11,13 @@ import {
   type HearAndTypeQuestion,
   type HearAWordQuestion,
   type HeardExample,
+  type HeardSentenceQuestion,
   type HeardWord,
   type ItemTask,
   type Language,
   type Localised,
   MADE_QUESTION_TYPES,
+  MADE_QUESTIONS,
   type MadeQuestion,
   type NodeStatus,
   type NodeSummary,
@@ -27,6 +29,7 @@ import {
   type VocabularyWord,
   type WordClass,
   type WordForMeaningQuestion,
+  type WordQuestion,
 } from '../content-model/index.ts'
 
 /** A source of randomness with the contract of Math.random: a number from 0 up to, not including, 1. */
@@ -84,7 +87,7 @@ export function drawQuestions(pool: readonly Question[], size: number, random: R
 function chooseQuestions(pool: readonly Question[], size: number, random: Random): Question[] {
   const about = new Map<string, Question[]>()
   for (const question of pool) {
-    const subject = 'word' in question ? `word ${question.word}` : `question ${about.size}`
+    const subject = isAboutAWord(question) ? `word ${question.word}` : `question ${about.size}`
     about.set(subject, [...(about.get(subject) ?? []), question])
   }
   const subjects = drawAttempt([...about.values()], size, random)
@@ -305,17 +308,19 @@ const MEANINGS_OFFERED = 4
  * words of the node that one letter turns it into.
  *
  * The reason of both questions is the word with its meaning and its example
- * sentence.
+ * sentence. Both carry the recording of the word, where the word has one,
+ * so that the feedback can play it (`germanToPlay`).
  *
  * The meanings stand in an order fixed by the words, with the right one
  * mostly last. No one sees that order: a test draws one for each attempt
  * (`asAsked`) and the review sheet mixes them by themselves alone. It stays
  * because the review records of the published nodes are of the pool in it.
  */
-export function vocabularyPool(words: readonly VocabularyWord[]): Question[] {
+export function vocabularyPool(words: ReadonlyArray<VocabularyWord & { audio?: Spoken }>): Question[] {
   const ids = questionIds(words)
   return words.flatMap((word, index): Question[] => {
     const id = ids[index] ?? ''
+    const heard = word.audio ? { audio: word.audio } : {}
     const meaning: Localised = { ...word.meaning, de: word.definition }
     const learned = asLearned(word)
     const explanation: Localised<RichText> = {
@@ -335,6 +340,7 @@ export function vocabularyPool(words: readonly VocabularyWord[]): Question[] {
         })),
         answer: word.word,
         explanation,
+        ...heard,
       },
       {
         id: `${id}-word`,
@@ -343,6 +349,7 @@ export function vocabularyPool(words: readonly VocabularyWord[]): Question[] {
         prompt: meaning,
         answers: answersTo(word),
         explanation,
+        ...heard,
         class: word.class,
         siblings: words
           .filter((other) => other.word !== word.word && tooClose(word, other))
@@ -597,29 +604,98 @@ function sentenceCode(sentence: string): string {
  * recording of the word.
  */
 export function hearAWordQuestions(words: readonly HeardWord[]): HearAWordQuestion[] {
-  const audioOf = new Map(words.map((word) => [word.word, word.audio]))
   return vocabularyPool(words).flatMap((question): HearAWordQuestion[] => {
-    const audio = question.type === 'meaning-of-word' ? audioOf.get(question.word) : undefined
-    if (question.type !== 'meaning-of-word' || !audio) return []
+    if (question.type !== 'meaning-of-word' || !question.audio) return []
+    const { audio } = question
     return [{ ...question, id: question.id.replace(/-meaning$/, '-heard'), type: 'hear-a-word', audio }]
   })
 }
 
-/** Whether a question is a made one: of a node's practice file, and of no pool. Its type says so. */
+/**
+ * Whether a question is a made one: of a node's practice file, and of no
+ * pool. Its type says so, and `MADE_QUESTIONS` says what else there is to
+ * know about each made type: the functions below read it.
+ */
 export function isMade(question: Question): question is MadeQuestion {
-  return (MADE_QUESTION_TYPES as ReadonlyArray<Question['type']>).includes(question.type)
+  return question.type in MADE_QUESTIONS
 }
 
-/** The questions that play a recording: with the listening questions switched off, none of them is asked. */
-const HEARD_QUESTION_TYPES: ReadonlyArray<Question['type']> = ['hear-and-choose', 'hear-a-word', 'hear-and-type']
+/**
+ * Whether a question plays a recording and shows no German until it is
+ * answered: a listening question. With listening switched off, none of them
+ * is asked.
+ */
+export function isHeardQuestion(question: Question): boolean {
+  return isMade(question) && MADE_QUESTIONS[question.type].heard
+}
 
 /**
- * The questions that show the translation of a sentence. Simple German has
- * none, so a learner who reads in German is not asked them. (A word is
- * asked: its meaning in German is its definition. And a sentence can be
- * heard and typed: that needs no translation.)
+ * Whether a question shows the translation of a sentence. Simple German has
+ * none, so a learner who reads in German is not asked it. (A word is asked:
+ * its meaning in German is its definition. And a sentence can be heard and
+ * typed: that needs no translation.)
  */
-const TRANSLATED_QUESTION_TYPES: ReadonlyArray<Question['type']> = ['hear-and-choose', 'say-it-in-german']
+function isTranslated(question: Question): boolean {
+  return isMade(question) && MADE_QUESTIONS[question.type].translated
+}
+
+/** Whether a made question was made from an example of its node, and so has the sentence and its meaning for a reason. */
+export function isMadeFromExample(question: Question): boolean {
+  return isMade(question) && MADE_QUESTIONS[question.type].madeFrom === 'example'
+}
+
+/** Whether the right answer to a question is the German sentence it was made from, typed or said. */
+export function isAnsweredByTheSentence(question: Question): boolean {
+  return isMade(question) && MADE_QUESTIONS[question.type].answerIs === 'sentence'
+}
+
+/** Whether a question has the learner hear a sentence: right at the first try, that sentence is understood by ear. */
+function isHeardSentence(question: Question): question is HeardSentenceQuestion {
+  return isMade(question) && MADE_QUESTIONS[question.type].sentenceByEar
+}
+
+/**
+ * Whether a question is about one word of a vocabulary node, read or heard:
+ * an answer to it counts for that word, and a round asks about a word once.
+ */
+export function isAboutAWord(question: Question): question is WordQuestion {
+  return question.type === 'meaning-of-word' || question.type === 'word-for-meaning' || question.type === 'hear-a-word'
+}
+
+/**
+ * What the feedback to a question can play: the German the question is
+ * about, with its recording. For a made question that is the sentence or
+ * the word that was heard or opened; for a written question about a word,
+ * the word as it is learned. Undefined for a question with no recording: a
+ * written question of a grammar or phrases node, an item of an exam task,
+ * and a word that has none.
+ */
+export function germanToPlay(question: Question): { audio: Spoken; german: string } | undefined {
+  switch (question.type) {
+    case 'hear-and-choose':
+    case 'hear-a-word':
+    case 'hear-and-type':
+    case 'say-it-in-german':
+      return { audio: question.audio, german: question.prompt }
+    case 'meaning-of-word':
+      return question.audio && { audio: question.audio, german: question.prompt }
+    case 'word-for-meaning':
+      return question.audio && { audio: question.audio, german: question.answers[0] ?? '' }
+    case 'multiple-choice':
+    case 'gap-fill':
+    case 'true-false':
+    case 'richtig-falsch':
+    case 'ja-nein':
+    case 'which-text':
+    case 'who-says':
+    case 'find-error':
+    case 'typed-answer':
+    case 'typed-gap-fill':
+    case 'word-order':
+    case 'matching':
+      return undefined
+  }
+}
 
 /**
  * The made questions among `made` that a round of a node asks: a sentence or
@@ -628,7 +704,7 @@ const TRANSLATED_QUESTION_TYPES: ReadonlyArray<Question['type']> = ['hear-and-ch
  * asks nothing by ear, and has no use for the switch.
  */
 export function askedInARound(made: readonly MadeQuestion[]): MadeQuestion[] {
-  return made.filter((question) => question.type === 'hear-and-choose' || question.type === 'hear-a-word')
+  return made.filter((question) => MADE_QUESTIONS[question.type].askedIn === 'round')
 }
 
 /** How a learner can be asked at the moment. */
@@ -648,8 +724,7 @@ export interface Asking {
 export function askable<Q extends Question>(questions: readonly Q[], asking: Asking): Q[] {
   return questions.filter(
     (question) =>
-      (asking.listening || !HEARD_QUESTION_TYPES.includes(question.type)) &&
-      (asking.language !== 'de' || !TRANSLATED_QUESTION_TYPES.includes(question.type)),
+      (asking.listening || !isHeardQuestion(question)) && (asking.language !== 'de' || !isTranslated(question)),
   )
 }
 
@@ -1889,13 +1964,31 @@ export function roundQuestion(round: Round): RoundQuestion | undefined {
   if (place === undefined || question === undefined) return undefined
   // Only the first try of an asking keeps its near miss, and the question then stays at the head of the queue.
   const nearMiss = round.answered.at(-1)?.nearMiss
-  const earlier = nearMiss ? round.answered.slice(0, -1) : round.answered
-  return {
-    place,
-    question,
-    again: earlier.some((given) => given.place === place),
-    ...(nearMiss ? { secondTry: nearMiss } : {}),
-  }
+  // The asking that waits for its second try is this one, not an earlier one.
+  const before = timesAsked(round, place) - (nearMiss ? 1 : 0)
+  return { place, question, again: before > 0, ...(nearMiss ? { secondTry: nearMiss } : {}) }
+}
+
+/**
+ * How often the round has asked the question at `place` so far: every time
+ * it got an answer to it. A second try is the same asking as the near miss
+ * before it, so the two answers count once.
+ */
+export function timesAsked(round: Round, place: number): number {
+  return round.answered.filter((given) => given.place === place && !given.secondTry).length
+}
+
+/**
+ * The question that the last answer of the round was given to, as
+ * `roundQuestion` named it while it was asked: its place, and whether the
+ * round had asked it before (`again`). The feedback to that answer is about
+ * this question. Undefined before the first answer.
+ */
+export function questionAnswered(round: Round): Omit<RoundQuestion, 'secondTry'> | undefined {
+  const place = round.answered.at(-1)?.place
+  const question = place === undefined ? undefined : round.questions[place]
+  if (place === undefined || question === undefined) return undefined
+  return { place, question, again: timesAsked(round, place) > 1 }
 }
 
 /**
@@ -1977,6 +2070,10 @@ function firstAsking(round: Round, place: number): { first: RoundAnswer; second?
  * words the round did not ask, and a grammar or phrases node has its node
  * check. Without `pool` only the misses are saved.
  *
+ * A miss was saved already when it was made (`applyRoundAnswer`), so that a
+ * round which never ends loses none; the end saves it again as of its own
+ * day, which is the same thing for a round taken in one day.
+ *
  * The round also counts for what review knows of the node (`afterRound`):
  * its questions count as asked, and the node needs no other look.
  *
@@ -1991,6 +2088,7 @@ export function applyRound(
   round: Round,
   day: Day,
   pool?: readonly Question[],
+  settings: ReviewSettings = REVIEW_SETTINGS,
 ): Progress {
   // A round without questions has nothing left to ask, and has taught nothing.
   if (round.of !== 'node' || !roundEnded(round) || round.questions.length === 0) return progress
@@ -2002,11 +2100,50 @@ export function applyRound(
         item.question,
         item.correct ? 'right' : 'miss',
         day,
+        settings,
       ),
     // The round's questions count for the day, each once, however often it came back, and the node when this made it done.
     applyAttempt(progress, nodeId, { passed: true, total: round.questions.length }, day),
   )
-  return afterRound(pool ? enterReview(saved, nodeId, pool, day) : saved, nodeId, round, day, pool)
+  return afterRound(pool ? enterReview(saved, nodeId, pool, day, settings) : saved, nodeId, round, day, pool)
+}
+
+/**
+ * The progress after the answer just given in a round of a node, on `day`:
+ * `round` is the round after that answer, and `pool` the pool of the node.
+ * Every miss is saved, also the miss of a round that never ends: a question
+ * that was not right at the first try, also one right at the second try, is
+ * saved when its first asking is decided, as the end of the round saves it
+ * (`applyAnswer`): a weak point, due the next day.
+ *
+ * That is all an answer does. The node becomes done, its other words and
+ * its node check enter review, and the day's work is counted when the round
+ * ends (`applyRound`). A right answer changes nothing before that, and
+ * neither does a miss when the question comes back, nor a missed sentence,
+ * which is saved nowhere. A checkpoint and practice save nothing here.
+ *
+ * Two rules of review stay as they are. A miss saved here says that it is
+ * of a round (`Review.inRound`) until it is answered again, so "needs
+ * another look", which a round never causes, does not count it. And a node
+ * that was done before review existed, and still waits to enter it, enters
+ * with this miss, as it would at the end of the round: with a word of its
+ * own in review it would never be let in (`olderNodesEntering`).
+ */
+export function applyRoundAnswer(
+  progress: Progress,
+  nodeId: string,
+  round: Round,
+  day: Day,
+  pool: readonly Question[],
+  settings: ReviewSettings = REVIEW_SETTINGS,
+): Progress {
+  const given = round.of === 'node' ? answerForReview(round) : undefined
+  const question = given && round.questions[given.place]
+  const kept = question && reviewedAs(question)
+  if (!given || !kept || given.result !== 'miss' || timesAsked(round, given.place) > 1) return progress
+  const saved = applyAnswer(enterReview(progress, nodeId, pool, day, settings), nodeId, question, 'miss', day, settings)
+  const review = saved.review[nodeId]?.[kept.slot]?.[kept.key]
+  return review ? putInReview(saved, nodeId, kept.slot, kept.key, { ...review, inRound: true }) : saved
 }
 
 /**
@@ -2047,8 +2184,7 @@ function afterRound(
  * not heard.
  */
 export function understoodByEar(progress: Progress, question: Question): Progress {
-  const heard = question.type === 'hear-and-choose' || question.type === 'hear-and-type'
-  if (!heard || progress.heard.includes(question.sentence)) return progress
+  if (!isHeardSentence(question) || progress.heard.includes(question.sentence)) return progress
   return { ...progress, heard: [...progress.heard, question.sentence] }
 }
 
@@ -2075,8 +2211,14 @@ export function sentencesUnderstoodByEar(progress: Progress): number {
  * A node that is not done, or that has no pool (an exam part), is left as it
  * is: it is not in review.
  */
-export function enterReview(progress: Progress, nodeId: string, pool: readonly Question[], day: Day): Progress {
-  return enterReviewAs(progress, nodeId, pool, nodeCheckEnteringReview(day))
+export function enterReview(
+  progress: Progress,
+  nodeId: string,
+  pool: readonly Question[],
+  day: Day,
+  settings: ReviewSettings = REVIEW_SETTINGS,
+): Progress {
+  return enterReviewAs(progress, nodeId, pool, nodeCheckEnteringReview(day, settings))
 }
 
 /**
@@ -2086,7 +2228,7 @@ export function enterReview(progress: Progress, nodeId: string, pool: readonly Q
 function enterReviewAs(progress: Progress, nodeId: string, pool: readonly Question[], first: Review): Progress {
   if (!isDone(progress, nodeId) || pool.length === 0) return progress
   const ofNode = progress.review[nodeId] ?? {}
-  const words = [...new Set(pool.flatMap((question) => ('word' in question ? [question.word] : [])))]
+  const words = [...new Set(pool.flatMap((question) => (isAboutAWord(question) ? [question.word] : [])))]
   if (words.length === 0) {
     if (ofNode.check) return progress
     const withCheck: NodeReview = { ...ofNode, check: { review: first, asked: [], missed: 0 } }
@@ -2261,7 +2403,7 @@ type Slot = 'questions' | 'words'
  * or its session and is not a missed question of the node.
  */
 function reviewedAs(question: Question): { slot: Slot; key: string } | undefined {
-  if ('word' in question) return { slot: 'words', key: question.word }
+  if (isAboutAWord(question)) return { slot: 'words', key: question.word }
   return isMade(question) ? undefined : { slot: 'questions', key: question.id }
 }
 
@@ -2282,13 +2424,14 @@ export function applyAnswer(
   question: Question,
   result: ReviewResult,
   day: Day,
+  settings: ReviewSettings = REVIEW_SETTINGS,
 ): Progress {
   const kept = reviewedAs(question)
   if (!kept) return progress
   const { slot, key } = kept
   const ofNode = progress.review[nodeId] ?? {}
   const before = ofNode[slot]?.[key]
-  const after = answeredOutOfTurn(before, result, day)
+  const after = answeredOutOfTurn(before, result, day, settings)
   if (after === before) return progress
 
   // A missed question is in review only while it is a weak point. A word stays in review.
@@ -2432,15 +2575,17 @@ export interface WeakPointsPractice {
  * Practice of weak points, which a learner may start on any day: one question
  * for each of `points`, those due first before the others, as many as a
  * session holds at most. A word is asked by one of its questions, drawn each
- * time. `pools` holds the pool of each node by its id; a weak point whose
- * question is not in its pool (any more) is not asked.
+ * time, and never into German where its node is recognise-only. `sources`
+ * holds, by node id, what practice needs of each node; a weak point whose
+ * node is not among them, or whose question is not in its pool (any more),
+ * is not asked.
  *
  * Give every answer with `answerRound` on its `round`, and save it at once
  * with `applyPracticeAnswer`: a practice that is left keeps what was answered.
  */
 export function practiceOfWeakPoints(
   points: readonly WeakPoint[],
-  pools: Readonly<Record<string, readonly Question[]>>,
+  sources: Readonly<Record<string, PracticeSource>>,
   random: Random,
   settings: ReviewSettings = REVIEW_SETTINGS,
 ): WeakPointsPractice {
@@ -2448,7 +2593,8 @@ export function practiceOfWeakPoints(
   const questions: Question[] = []
   for (const point of points.toSorted((one, other) => one.review.due - other.review.due)) {
     if (asked.length === settings.sessionSize) break
-    const candidates = questionsOfWeakPoint(point, pools[point.nodeId] ?? [])
+    const source = sources[point.nodeId]
+    const candidates = source ? questionsOfWeakPoint(point, source.pool).filter((way) => canBeAsked(way, source)) : []
     const question = candidates[Math.floor(random() * candidates.length)]
     if (!question) continue
     asked.push(point)
@@ -2476,16 +2622,20 @@ export function answerForReview(round: Round): { place: number; result: ReviewRe
  * right answer to a question that practice asks once more is given on the
  * day of its miss, and so does not count.
  */
-export function applyPracticeAnswer(progress: Progress, practice: WeakPointsPractice, day: Day): Progress {
+export function applyPracticeAnswer(
+  progress: Progress,
+  practice: WeakPointsPractice,
+  day: Day,
+  settings: ReviewSettings = REVIEW_SETTINGS,
+): Progress {
   const given = answerForReview(practice.round)
   const point = given && practice.asked[given.place]
   const question = given && practice.round.questions[given.place]
   if (!given || !point || !question) return progress
   // The first answer to a question is a question answered on that day; a miss that is asked once more is the same one.
-  const first =
-    practice.round.answered.filter((answer) => answer.place === given.place && !answer.nearMiss).length === 1
+  const first = timesAsked(practice.round, given.place) === 1
   const counted = first ? countedOn(progress, day, { questions: 1 }) : progress
-  return applyAnswer(counted, point.nodeId, question, given.result, day)
+  return applyAnswer(counted, point.nodeId, question, given.result, day, settings)
 }
 
 // ---------------------------------------------------------------------------
@@ -2505,12 +2655,16 @@ export function reviewable<Node extends CurriculumNode>(nodes: readonly Node[], 
   return thingsInReview(progress).filter((thing) => published.has(thing.nodeId))
 }
 
-/** What a session needs of a node to ask about its things in review. */
-export interface SessionSource {
+/** What practice of the weak points needs of a node to ask about its things in review. */
+export interface PracticeSource {
   /** The pool of the node as it is now. */
   pool: readonly Question[]
   /** The node is recognise-only: its words are never asked into German. */
   recogniseOnly: boolean
+}
+
+/** What a session needs of a node to ask about its things in review. */
+export interface SessionSource extends PracticeSource {
   /**
    * The made questions of the node that can be asked now (`askable`): with
    * them a word is also asked by ear, and a node check asks one of them
@@ -2548,6 +2702,11 @@ const WAYS_OF_A_WORD = ['meaning-of-word', 'hear-a-word', 'word-for-meaning'] as
 /** The ways that ask the learner to produce the word. A recognise-only node is never asked so. */
 const WAYS_THAT_PRODUCE: ReadonlyArray<Question['type']> = ['word-for-meaning']
 
+/** Whether review may ask this question of a node: a recognise-only node is never asked to produce a word. */
+function canBeAsked(question: Question, { recogniseOnly }: Pick<PracticeSource, 'recogniseOnly'>): boolean {
+  return !(recogniseOnly && WAYS_THAT_PRODUCE.includes(question.type))
+}
+
 /**
  * The question that review asks about a thing now, from the pool of its
  * node. A missed question is asked as it was. A word is asked in the way
@@ -2570,10 +2729,9 @@ function questionInReview(
   const written = questionsOfWeakPoint(thing, pool)
   if (thing.kind !== 'word') return written[0]
   // A word that its node does not have any more is not asked by ear either.
-  const heard = written.length > 0 ? made.filter((question) => 'word' in question && question.word === thing.key) : []
-  const candidates = [...written, ...heard].filter(
-    (question) => !(recogniseOnly && WAYS_THAT_PRODUCE.includes(question.type)),
-  )
+  const heard =
+    written.length > 0 ? made.filter((question) => isAboutAWord(question) && question.word === thing.key) : []
+  const candidates = [...written, ...heard].filter((question) => canBeAsked(question, { recogniseOnly }))
   const ways = WAYS_OF_A_WORD.filter((way) => candidates.some((question) => question.type === way))
   const turn = ways[(thing.review.step + ways.length - 1) % ways.length]
   return candidates.find((question) => question.type === turn)
@@ -2596,6 +2754,7 @@ function questionsOfCheck(
   source: SessionSource,
   alone: ReadonlySet<string>,
   random: Random,
+  { questionsPerCheck }: ReviewSettings,
 ): Question[] {
   const { pool } = source
   const missed = new Set(check.draws?.missed)
@@ -2614,7 +2773,6 @@ function questionsOfCheck(
   )
   // A node without written questions is not checked, whatever was made of its examples.
   const made = written.length > 0 ? madeQuestionOfCheck(check, source, random) : undefined
-  const { questionsPerCheck } = REVIEW_SETTINGS
   return made ? [...written.slice(0, questionsPerCheck - 1), made] : written.slice(0, questionsPerCheck)
 }
 
@@ -2623,9 +2781,7 @@ function questionsOfCheck(
  * order in which they take turns in the checks of a node: type what is
  * heard, then say what is read in the learner's language.
  */
-const SENTENCES_TO_PRODUCE = ['hear-and-type', 'say-it-in-german'] as const satisfies ReadonlyArray<
-  MadeQuestion['type']
->
+const SENTENCES_TO_PRODUCE = MADE_QUESTION_TYPES.filter((type) => MADE_QUESTIONS[type].askedIn === 'check')
 
 /**
  * The made question of a node check, from the made questions of its node
@@ -2659,10 +2815,11 @@ function questionsInReview(
   source: SessionSource,
   things: readonly ThingInReview[],
   random: Random,
+  settings: ReviewSettings,
 ): Question[] {
   if (thing.kind !== 'node-check') return [questionInReview(thing, source)].flatMap((question) => question ?? [])
   const alone = things.filter((other) => other.nodeId === thing.nodeId && other.kind === 'missed-question')
-  return questionsOfCheck(thing, source, new Set(alone.map((other) => other.key)), random)
+  return questionsOfCheck(thing, source, new Set(alone.map((other) => other.key)), random, settings)
 }
 
 /**
@@ -2680,6 +2837,7 @@ export function startSession(
   things: readonly ThingInReview[],
   sources: Readonly<Record<string, SessionSource>>,
   random: Random,
+  settings: ReviewSettings = REVIEW_SETTINGS,
 ): Session {
   const asked: ThingInReview[] = []
   const questions: Question[] = []
@@ -2687,7 +2845,7 @@ export function startSession(
   for (const thing of things) {
     const source = sources[thing.nodeId]
     if (!source) continue
-    const ofThing = questionsInReview(thing, source, things, random)
+    const ofThing = questionsInReview(thing, source, things, random, settings)
     if (ofThing.length === 0) gone.push(thing)
     for (const question of ofThing) {
       asked.push(thing)
@@ -2710,7 +2868,21 @@ export function sessionAsksByEar(
 ): boolean {
   // Which question each thing gets does not depend on the dice: they only choose among questions of one kind.
   const { round } = startSession(things, sources, () => 0)
-  return round.questions.some((question) => HEARD_QUESTION_TYPES.includes(question.type))
+  return round.questions.some(isHeardQuestion)
+}
+
+/**
+ * Whether a session can go on as things stand now (the learner changed the
+ * language in the middle of it): whether every question that it still has
+ * to ask can be asked (`askable`). In simple German a sentence to say in
+ * German, or to hear and choose the meaning of, cannot. A session that
+ * cannot go on is drawn again from what is still due: every answer was
+ * saved as it was given. What has been answered is done with, so a session
+ * with nothing of the kind left to ask goes on.
+ */
+export function sessionCanGoOn(session: Pick<Session, 'round'>, asking: Asking): boolean {
+  const open = session.round.queue.flatMap((place) => session.round.questions[place] ?? [])
+  return askable(open, asking).length === open.length
 }
 
 /**
@@ -2728,20 +2900,24 @@ export function sessionAsksByEar(
  * when the session asks a miss once more: the miss was saved when it was
  * made, and the answer after it, given on the same day, does not undo it.
  */
-export function applySessionAnswer(progress: Progress, session: Session, day: Day): Progress {
+export function applySessionAnswer(
+  progress: Progress,
+  session: Session,
+  day: Day,
+  settings: ReviewSettings = REVIEW_SETTINGS,
+): Progress {
   const given = answerForReview(session.round)
   const thing = given && session.asked[given.place]
   if (!given || !thing) return progress
-  const askings = session.round.answered.filter((answer) => answer.place === given.place && !answer.nearMiss)
-  if (askings.length > 1) return progress
+  if (timesAsked(session.round, given.place) > 1) return progress
   // It is one question answered on that day, whatever it does to review.
   const counted = countedOn(progress, day, { questions: 1 })
   const slot = slotOf(thing)
-  if (!slot) return afterCheckAnswer(counted, session, thing, given, day)
+  if (!slot) return afterCheckAnswer(counted, session, thing, given, day, settings)
   const now = counted.review[thing.nodeId]?.[slot]?.[thing.key]
   // It left review since the session began (its node was un-marked): there is nothing to count the answer for.
   if (!now) return counted
-  const after = reviewed(now, given.result, day)
+  const after = reviewed(now, given.result, day, settings)
   return putInReview(counted, thing.nodeId, slot, thing.key, slot === 'words' || isWeakPoint(after) ? after : undefined)
 }
 
@@ -2770,11 +2946,12 @@ function afterCheckAnswer(
   check: ThingInReview,
   given: { place: number; result: ReviewResult },
   day: Day,
+  settings: ReviewSettings,
 ): Progress {
   const question = session.round.questions[given.place]
   // It left review since the session began (its node was un-marked): there is nothing to count the answer for.
   if (!question || !progress.review[check.nodeId]?.check) return progress
-  const answered = applyAnswer(progress, check.nodeId, question, given.result, day)
+  const answered = applyAnswer(progress, check.nodeId, question, given.result, day, settings)
   const saved = given.result === 'right' ? understoodByEar(answered, question) : answered
   const ofNode = saved.review[check.nodeId] ?? {}
   const now = ofNode.check
@@ -2789,7 +2966,7 @@ function afterCheckAnswer(
   const firstMiss = given.result === 'miss' && results.filter((result) => result === 'miss').length === 1
   const passed = results.every((result) => result === 'right')
   const after: NodeCheck = {
-    review: firstMiss || passed ? reviewed(now.review, passed ? 'right' : 'miss', day) : now.review,
+    review: firstMiss || passed ? reviewed(now.review, passed ? 'right' : 'miss', day, settings) : now.review,
     // "Asked" names questions of the pool, which a later check then draws last. A made question is in no pool.
     asked: isMade(question) || now.asked.includes(question.id) ? now.asked : [...now.asked, question.id],
     missed: firstMiss ? now.missed + 1 : passed ? 0 : now.missed,
@@ -2823,7 +3000,8 @@ export function takeOutOfReview(progress: Progress, things: readonly ThingInRevi
  *
  * A vocabulary node needs it when a third or more of its words were missed
  * at their last review. A round is no review: the words it missed do not
- * count, and neither does any miss up to the day of the node's last round.
+ * count, whether it has ended or not (`Review.inRound`), and neither does
+ * any miss up to the day of the node's last round.
  * So the mark goes when enough of the words are answered right again, and
  * when the learner finishes a new round.
  */
@@ -2833,7 +3011,10 @@ export function needsAnotherLook(progress: Progress, nodeId: string): boolean {
   if (check && check.missed >= CHECKS_MISSED_TO_LOOK_AGAIN) return true
   const all = Object.values(words)
   const missed = all.filter(
-    (word) => word.last === 'miss' && (roundOn === undefined || word.lastOn === undefined || word.lastOn > roundOn),
+    (word) =>
+      word.last === 'miss' &&
+      !word.inRound &&
+      (roundOn === undefined || word.lastOn === undefined || word.lastOn > roundOn),
   )
   return missed.length > 0 && missed.length * LOOK_AGAIN_AT_ONE_WORD_IN >= all.length
 }

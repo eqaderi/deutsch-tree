@@ -4,9 +4,14 @@ import { useLanguage } from '../language/index.tsx'
 import {
   type Answer,
   type ComparedWord,
+  germanToPlay,
   isAnswered,
+  isAnsweredByTheSentence,
+  isHeardQuestion,
+  isMadeFromExample,
   isMarkedByLearner,
   type NearMiss,
+  questionAnswered,
   type Round,
   type RoundAnswer,
   rightAnswer,
@@ -45,8 +50,9 @@ interface RoundRunProps {
  * nothing to check: its marks are its buttons, and the main button comes
  * with the feedback.
  *
- * It holds no rule. The round says which question is asked, whether it is a
- * second try, and how an answer was checked; this component only keeps the
+ * It holds no rule. The round says which question is asked, whether it was
+ * asked before, whether it is a second try, and how an answer was checked;
+ * this component only keeps the
  * answer being given and whether the feedback to the last answer is still on
  * screen.
  *
@@ -64,10 +70,8 @@ export function RoundRun({ nodeId, round, focusOnStart = false, onAnswer, onFini
   const hint = now?.secondTry
   const last = round.answered.at(-1)
   const checked = !hint && round.answered.length > seen ? last : undefined
-  const asked = checked
-    ? { place: checked.place, question: round.questions[checked.place] }
-    : (now ?? { place: -1, question: undefined })
-  const { place, question } = asked
+  // The question on screen: the one whose answer was just checked, while its feedback is read, or the one asked now.
+  const onScreen = checked ? questionAnswered(round) : now
   const ended = roundEnded(round)
 
   // A new question takes the place of the old one: take the keyboard and a screen reader to it.
@@ -104,14 +108,12 @@ export function RoundRun({ nodeId, round, focusOnStart = false, onAnswer, onFini
     feedback.current?.scrollIntoView({ block: 'nearest' })
   }, [hintAt])
 
-  if (!question) return null
+  if (!onScreen) return null
+  const { place, question } = onScreen
   // An answer built in steps (an order of words, pairs) is in `draft` before it is whole. At a
   // second try, the answer that was the near miss is not an answer yet: it has to be changed
   // first, so that a second press of Enter does not spend the try.
   const answered = isAnswered(question, draft) && !(hint && draft === last?.answer)
-  // How often the round asked the question on screen before this time. A second try is the same time.
-  const askings = round.answered.filter((given) => given.place === place && !given.secondTry).length
-  const timesBefore = askings - (checked || hint ? 1 : 0)
   const nodeOfQuestion = typeof nodeId === 'string' ? nodeId : (nodeId[place] ?? '')
 
   return (
@@ -127,7 +129,7 @@ export function RoundRun({ nodeId, round, focusOnStart = false, onAnswer, onFini
         </div>
         <h2 ref={heading} tabIndex={-1}>
           {strings.questionOf(place + 1, round.questions.length)}
-          {timesBefore > 0 && (
+          {onScreen.again && (
             <>
               {' '}
               <span className="asked-again">{strings.askedAgain}</span>
@@ -203,7 +205,10 @@ export function RoundRun({ nodeId, round, focusOnStart = false, onAnswer, onFini
  * one; a typed answer accepted with a note is shown with its exact spelling
  * and the note, as a result shows it. After a listening question it shows
  * what was heard, with its play button: the learner reads the German for the
- * first time here, and can hear it again.
+ * first time here, and can hear it again. After a written question about a
+ * word the word stands there with its play button too, so that the right
+ * answer is heard as well as read. The engine says what there is to play
+ * (`germanToPlay`).
  *
  * A sentence that was typed by ear and is wrong stands there with the words
  * marked that differ from what was typed. After "say it in German" the
@@ -214,10 +219,11 @@ function Feedback({ question, given }: { question: Question; given: RoundAnswer 
   const { language, strings } = useLanguage()
   const noted = given.correct && given.notes.length > 0
   const mark = isMarkedByLearner(question) && isSelfMark(given.answer) ? given.answer : undefined
+  const toPlay = germanToPlay(question)
   // The sentence is the right answer, and it stands above with its play button.
-  const answerIsTheSentence = question.type === 'hear-and-type' || isMarkedByLearner(question)
+  const answerIsTheSentence = isAnsweredByTheSentence(question)
   // The reason of a question made from an example is the example and its meaning, and they stand on the page already.
-  const reasonIsTheSentence = answerIsTheSentence || question.type === 'hear-and-choose'
+  const reasonIsTheSentence = isMadeFromExample(question)
   return (
     <>
       <p className="feedback-verdict">
@@ -233,11 +239,12 @@ function Feedback({ question, given }: { question: Question; given: RoundAnswer 
           </span>
         )}
       </p>
-      {'audio' in question && (
+      {toPlay && (
         <p className="feedback-heard">
-          <PlayButton audio={question.audio} />
-          <span className="visually-hidden">{isMarkedByLearner(question) ? strings.inGerman : strings.youHeard}</span>
-          {given.words ? <ComparedSentence words={given.words} /> : <German>{question.prompt}</German>}
+          <PlayButton audio={toPlay.audio} />
+          {isHeardQuestion(question) && <span className="visually-hidden">{strings.youHeard}</span>}
+          {isMarkedByLearner(question) && <span className="visually-hidden">{strings.inGerman}</span>}
+          {given.words ? <ComparedSentence words={given.words} /> : <German>{toPlay.german}</German>}
         </p>
       )}
       {!mark && (

@@ -8,12 +8,15 @@ import {
   countedAnswers,
   emptyProgress,
   isDone,
+  isRightAtSecondTry,
+  questionAnswered,
   type Round,
   roundEnded,
   roundQuestion,
   roundResult,
   scoreCheckpoint,
   startRound,
+  timesAsked,
   vocabularyPool,
 } from '../../src/learning-engine/index.ts'
 import { typedAnswer } from './questions.ts'
@@ -122,6 +125,23 @@ test('a question that comes back after a miss is asked again, and a near miss of
   expect(roundEnded(round)).toBe(true)
 })
 
+test('the question just answered says whether the round had asked it before, and a second try is the same asking', () => {
+  let round = roundOfWords([TISCH, LAMPE])
+  expect(questionAnswered(round)).toBeUndefined()
+
+  round = answerRound(round, 'Tisch')
+  expect(questionAnswered(round)).toMatchObject({ place: 0, again: false })
+  round = answerRound(round, 'falsch')
+  expect(questionAnswered(round)).toMatchObject({ place: 0, again: false })
+  expect(timesAsked(round, 0)).toBe(1)
+
+  round = answerRound(round, 'die Lampe')
+  expect(questionAnswered(round)).toMatchObject({ place: 1, again: false })
+  round = answerRound(round, 'der Tisch')
+  expect(questionAnswered(round)).toMatchObject({ place: 0, again: true })
+  expect(timesAsked(round, 0)).toBe(2)
+})
+
 test('a miss that is no near miss gets no second try', () => {
   let round = roundOfWords([TISCH, LAMPE])
   round = answerRound(round, 'der Hund')
@@ -218,4 +238,11 @@ test('a checkpoint gives the second try too, and still asks nothing again after 
   const result = scoreCheckpoint(checkpoint, countedAnswers(round))
   expect(result).toMatchObject({ total: 3, correct: 1 })
   expect(result.nodesToRevisit.map((node) => node.nodeId)).toEqual(['vocabulary-002', 'vocabulary-003'])
+  // The word that was right at the second try counts as right, and the round still says which one it was.
+  expect(roundResult(round)).toMatchObject({ total: 3, rightAtFirstTry: 0, rightAtSecondTry: 1 })
+  expect(
+    roundResult(round)
+      .questions.filter(isRightAtSecondTry)
+      .map((item) => [item.question.id, item.answer, item.secondTry?.answer]),
+  ).toEqual([[checkpoint.questions[0]?.question.id, 'Tisch', 'der Tisch']])
 })

@@ -6,6 +6,7 @@ import {
   applyAttempt,
   applyEnteredScore,
   applyRound,
+  applyRoundAnswer,
   applySessionAnswer,
   emptyProgress,
   enteredScores,
@@ -99,6 +100,37 @@ test('what is in review is saved compactly: a few numbers for each thing', () =>
 
   expect(storage.saved['deutsch-tree:progress']).toBe(
     '{"version":5,"nodes":{},"officialExams":{},"mockExams":[],"voice":"kerstin","review":{"grammar-001":{"questions":{"q1":[0,20793,0,20792]}}},"heard":[],"days":[]}',
+  )
+})
+
+test('a miss of a round that has not ended is still known as such when the app starts again', () => {
+  const pool = vocabularyPool([TISCH, LAMPE, STUHL])
+  const storage = browserStorage()
+  const store = createProgressStore(storage)
+  store.update((progress) => vocabularyDone('vocabulary-home', [TISCH, LAMPE, STUHL], 20792, progress))
+  // A new round a week later: the first two words are missed, and the round is left.
+  const asked = pool.filter((question) => question.type === 'meaning-of-word')
+  let round: Round = { of: 'node', questions: asked, queue: asked.map((_, place) => place), answered: [] }
+  for (const _miss of [1, 2]) {
+    round = answerRound(round, undefined)
+    store.update((progress) => applyRoundAnswer(progress, 'vocabulary-home', round, 20799, pool))
+  }
+
+  const afterReload = createProgressStore(storage).get()
+
+  expect(afterReload).toEqual(store.get())
+  expect(afterReload.review['vocabulary-home']?.words?.Tisch).toEqual({
+    step: 0,
+    due: 20800,
+    last: 'miss',
+    lastOn: 20799,
+    inRound: true,
+  })
+  // Two of three words missed, in a round: that is no review, so the topic needs no other look.
+  expect(needsAnotherLook(afterReload, 'vocabulary-home')).toBe(false)
+  // A fifth number says that the miss is of a round.
+  expect(storage.saved['deutsch-tree:progress']).toContain(
+    '"words":{"Tisch":[0,20800,0,20799,1],"Lampe":[0,20800,0,20799,1],"Stuhl":[1,20795]}',
   )
 })
 

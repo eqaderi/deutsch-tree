@@ -95,6 +95,17 @@ test('its pool asks every word from German and into German, a noun with its arti
   expect(about('schlafen')?.[1]).toMatchObject({ answers: ['schlafen'] })
 })
 
+test('both questions about a word carry the recording of the word, so that the feedback can play it', async () => {
+  const { bundle } = await compileContent(fixtureContent)
+
+  const content = vocabularyOf(bundle?.nodes.find((node) => node.id === NODE))
+  for (const question of content.questions) {
+    const word = content.words.find((one) => 'word' in question && one.word === question.word)
+    expect(question, question.id).toMatchObject({ audio: word?.audio })
+  }
+  expect(content.words[0]?.audio).toMatchObject({ text: 'der Tisch' })
+})
+
 test('a question that asks for a word holds the kind of the word, its sibling words and the words one letter away', async () => {
   const { bundle } = await compileContent(fixtureContent)
 

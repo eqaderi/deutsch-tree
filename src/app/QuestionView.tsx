@@ -6,7 +6,6 @@
 import { type ReactNode, useId } from 'react'
 import type { Spoken } from '../content-model/audio.ts'
 import {
-  type Example,
   type Language,
   type Localised,
   type Question,
@@ -122,7 +121,7 @@ export function QuestionView({ question, answer, onAnswer, onGive = onAnswer }: 
           instruction={instruction}
           heard={question.audio}
           // An option is named by its German sentence, which is not shown: the learner reads its meaning.
-          options={question.options.map((option) => ({ value: option.de, label: <SentenceMeaning of={option} /> }))}
+          options={question.options.map((option) => ({ value: option.de, label: <Meaning of={option} /> }))}
           chosen={answer}
           onChoose={onAnswer}
         />
@@ -187,22 +186,14 @@ export function QuestionView({ question, answer, onAnswer, onGive = onAnswer }: 
 }
 
 /**
- * What a word means, for the learner who reads this page: the meaning in
- * English or Persian, or the German definition for a learner who reads in
- * German.
+ * What a word or a sentence means, for the learner who reads this page: the
+ * meaning in English or Persian, and under `de` what a learner who reads in
+ * German gets. For a word that is its German definition. A sentence has no
+ * translation in simple German, and no question that offers one is asked
+ * there; where the answer to one is still quoted after the language was
+ * changed, the sentence itself stands for its meaning.
  */
 export function Meaning({ of }: { of: Localised }) {
-  const { language } = useLanguage()
-  return language === 'de' ? <German>{of.de}</German> : <bdi>{of[language]}</bdi>
-}
-
-/**
- * What a sentence means, for the learner who reads this page. Simple German
- * has no translation, and asks no question that offers one; where such a
- * question is still on the page after the language was changed, the sentence
- * itself stands for its meaning.
- */
-function SentenceMeaning({ of }: { of: Example }) {
   const { language } = useLanguage()
   return language === 'de' ? <German>{of.de}</German> : <bdi>{of[language]}</bdi>
 }
@@ -305,7 +296,7 @@ export function AnswerText({ question, answer }: { question: Question; answer: A
     case 'hear-and-choose': {
       // The answer names an example of the node by its German; the learner chose, and reads, its meaning.
       const chosen = question.options.find((option) => option.de === answer)
-      return chosen ? <SentenceMeaning of={chosen} /> : strings.noAnswer
+      return chosen ? <Meaning of={chosen} /> : strings.noAnswer
     }
     case 'find-error':
       return <German>{(typeof answer === 'number' && wordsOf(question)[answer]) || strings.noAnswer}</German>

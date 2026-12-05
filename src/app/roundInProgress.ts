@@ -13,13 +13,14 @@
  * `KEPT_VERSION`: a round kept under another version is dropped, never read.
  * Version 2 came with the listening questions (ticket #241): a round may hold
  * made questions, and whether the learner switched listening off for the
- * round is kept beside it.
+ * round is kept beside it. Version 3 came with the fixes after the review of
+ * spec #233: a question about a word carries the recording of the word.
  */
 import type { Question } from '../content-model/index.ts'
-import { keptRound, type Round } from '../learning-engine/index.ts'
+import { keptRound, type Round, roundEnded } from '../learning-engine/index.ts'
 
 const STORAGE_KEY = 'deutsch-tree.round-in-progress'
-const KEPT_VERSION = 2
+const KEPT_VERSION = 3
 
 /** A round that was kept, as it goes on. */
 export interface RoundInProgress {
@@ -52,8 +53,20 @@ export function roundInProgress(nodeId: string, questions: readonly Question[]):
   return round && { round, listening: kept?.listening !== false }
 }
 
-/** Keeps the round of this node as it stands, in place of any round kept before. */
-export function keepRound(nodeId: string, round: Round, listening = true): void {
+/**
+ * Keeps the round of this node as it stands, in place of any round kept
+ * before, with whether its listening questions are switched on.
+ *
+ * Only a round that goes on is kept. One without an answer is not, so that
+ * opening a test drops no round of another topic; nor is one that has
+ * ended. What was kept of this node before is then dropped: a round that
+ * lost its only answers with its listening questions is not kept any more.
+ */
+export function keepRound(nodeId: string, round: Round, listening: boolean): void {
+  if (round.answered.length === 0 || roundEnded(round)) {
+    forgetRound(nodeId)
+    return
+  }
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: KEPT_VERSION, node: nodeId, round, listening }))
   } catch {

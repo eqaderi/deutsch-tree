@@ -1,15 +1,15 @@
 import { Suspense, use, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import type { NodeSummary } from '../content-model/index.ts'
-import { hasPool } from '../content-model/scoring.ts'
+import { poolOf } from '../content-model/scoring.ts'
 import { useLanguage } from '../language/index.tsx'
 import {
   answerRound,
   applySessionAnswer,
   askable,
+  daysUntilAMissIsDue,
   drawSession,
   nextRecommended,
-  nodeState,
   type Progress,
   questionsDue,
   reviewable,
@@ -17,6 +17,7 @@ import {
   type Session,
   type SessionSource,
   sessionAsksByEar,
+  sessionCanGoOn,
   startSession,
   type ThingInReview,
   takeOutOfReview,
@@ -24,6 +25,7 @@ import {
 import { loadIndex, loadNodes, loadPractices } from './content.ts'
 import { RichText } from './German.tsx'
 import { ListeningSwitch } from './ListeningSwitch.tsx'
+import { StartOrContinue } from './NodeRow.tsx'
 import { BackToTree } from './NotFound.tsx'
 import { olderNodesEnter } from './olderNodes.ts'
 import { PageTitle } from './PageTitle.tsx'
@@ -40,7 +42,7 @@ interface Drawn {
   things: ThingInReview[]
   /** The listening questions are switched on for this session. */
   listening: boolean
-  /** The session was drawn because the learner used the switch: the keyboard stays on the switch. */
+  /** The session was drawn because the learner used a switch (listening, or the language): the keyboard stays on it. */
   bySwitch?: boolean
 }
 
@@ -87,7 +89,7 @@ export function TodaysPracticePage() {
             nodes={nodes}
             onAnother={() => setDrawn(draw(drawn.number + 1, progress, drawn.listening))}
             // Every answer is saved as it is given, so a session drawn again asks what is still due, the other way.
-            onListening={(listening) => setDrawn({ ...draw(drawn.number + 1, progress, listening), bySwitch: true })}
+            onAskAnew={(listening) => setDrawn({ ...draw(drawn.number + 1, progress, listening), bySwitch: true })}
           />
         </Suspense>
       )}
@@ -95,7 +97,8 @@ export function TodaysPracticePage() {
   )
 }
 
-interface Run {
+/** A session as the page holds it. */
+interface SessionTaken {
   session: Session
   /** The learner has read the feedback to the last answer and asked for the result. */
   showResult: boolean
@@ -106,16 +109,25 @@ interface SessionRunProps {
   nodes: NodeSummary[]
   /** Starts the next session, of what is still due. */
   onAnother: () => void
-  /** Starts the session again, of what is still due, with the listening questions switched on or off. */
-  onListening: (listening: boolean) => void
+  /**
+   * Starts the session again, of what is still due, with the listening
+   * questions switched on or off: the learner used the switch, or changed to
+   * a language in which a question of the session cannot be asked.
+   */
+  onAskAnew: (listening: boolean) => void
 }
 
 /**
  * One session, from its first question to its result. It loads the topics
  * whose things it asks about, and their listening questions, which are a
  * file of their own.
+ *
+ * The session asks what can be asked in the language it began in. When the
+ * language changes and a question still to come cannot be asked in the new
+ * one (simple German has no translation of a sentence), the engine says so
+ * (`sessionCanGoOn`) and the session is drawn again.
  */
-function SessionRun({ drawn, nodes, onAnother, onListening }: SessionRunProps) {
+function SessionRun({ drawn, nodes, onAnother, onAskAnew }: SessionRunProps) {
   const { language, strings } = useLanguage()
   const progress = useProgress()
   const ids = [...new Set(drawn.things.map((thing) => thing.nodeId))]
@@ -127,14 +139,14 @@ function SessionRun({ drawn, nodes, onAnother, onListening }: SessionRunProps) {
       contents.map((node, index) => [
         node.id,
         {
-          pool: node.content && hasPool(node.content) ? node.content.questions : [],
+          pool: poolOf(node),
           recogniseOnly: node.recogniseOnly,
           made: askable(practices[index]?.questions ?? [], { listening, language }),
         },
       ]),
     )
   const [run, setRun] = useState(
-    (): Run => ({
+    (): SessionTaken => ({
       session: startSession(drawn.things, sourcesWith(drawn.listening), Math.random),
       showResult: false,
     }),
@@ -148,13 +160,18 @@ function SessionRun({ drawn, nodes, onAnother, onListening }: SessionRunProps) {
     if (gone.length > 0) updateProgress((before) => takeOutOfReview(before, gone))
   }, [gone])
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only a change of language asks whether the session can go on; the rest is read as it is then.
+  useEffect(() => {
+    if (!sessionCanGoOn(run.session, { listening: drawn.listening, language })) onAskAnew(drawn.listening)
+  }, [language])
+
   if (asked.length === 0) return <NothingDue nodes={nodes} />
 
   const askedNodes = asked.map((thing) => thing.nodeId)
   if (!run.showResult) {
     return (
       <>
-        {canListen && <ListeningSwitch on={drawn.listening} onChange={onListening} />}
+        {canListen && <ListeningSwitch on={drawn.listening} onChange={onAskAnew} />}
         <RoundRun
           nodeId={askedNodes}
           round={round}
@@ -178,7 +195,7 @@ function SessionRun({ drawn, nodes, onAnother, onListening }: SessionRunProps) {
       nodeId={askedNodes}
       result={roundResult(round)}
       heading={strings.sessionFinished}
-      message={strings.sessionCounts}
+      message={strings.sessionCounts(daysUntilAMissIsDue())}
       note={
         <>
           {stillDue > 0 && <p className="still-due">{strings.stillDue(stillDue)}</p>}
@@ -237,15 +254,13 @@ function NextTopicName({ node, heading: Heading }: { node: NodeSummary; heading:
 
 /** The way to the next recommended topic, worded as in the tree: "Start", or "Continue" for a topic in progress. */
 function NextTopicLink({ node, main }: { node: NodeSummary; main: boolean }) {
-  const { strings } = useLanguage()
-  const progress = useProgress()
   return (
     <Link
       to={`/node/${node.id}`}
       className={main ? 'btn btn-main' : 'btn btn-quiet'}
       aria-describedby="next-after-session-title"
     >
-      {nodeState(progress, node.id) === 'in-progress' ? strings.continueTopic : strings.start}
+      <StartOrContinue nodeId={node.id} />
     </Link>
   )
 }
