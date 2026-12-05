@@ -1842,6 +1842,21 @@ export interface WordForMeaningQuestion extends Omit<QuestionBase, 'prompt'> {
   prompt: Localised
   /** Every accepted answer, as in a typed answer. The first is the word as it is learned. */
   answers: string[]
+  /** The kind of word that is asked for. It stands beside the meaning, so that *der Dank* and *danke* can be told apart. */
+  class: WordClass
+  /**
+   * The sibling words: the words of the node that this word, or they, name
+   * as too close (`tooCloseTo`). Each with its class and its accepted
+   * answers, the first of them the sibling as it is learned. Typing one of
+   * them is a near miss, not a miss.
+   */
+  siblings: Array<{ class: WordClass; answers: string[] }>
+  /**
+   * The other words of the node that differ from this one by a single letter,
+   * each as it is learned and as it is also accepted. Typing one of them is
+   * no typing slip: it is another word.
+   */
+  lookalikes: string[]
 }
 
 /** An item of an exam task: the prompt is a statement about the task's text; `answer` says whether the text makes it right. */

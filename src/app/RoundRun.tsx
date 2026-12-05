@@ -4,6 +4,7 @@ import { useLanguage } from '../language/index.tsx'
 import {
   type Answer,
   isAnswered,
+  type NearMiss,
   type Round,
   type RoundAnswer,
   rightAnswer,
@@ -35,10 +36,13 @@ interface RoundRunProps {
  * A round while it runs, one question per screen: a segmented progress bar,
  * the question in a panel, and one main button. The button checks the answer;
  * the feedback then stands under the question until the learner goes on.
+ * After a near miss the round asks the same question once more: the question
+ * stays open with what was typed, and a hint stands where the feedback will.
  *
- * It holds no rule. The round says which question is asked and how an answer
- * was checked; this component only keeps the answer being given and whether
- * the feedback to the last answer is still on screen.
+ * It holds no rule. The round says which question is asked, whether it is a
+ * second try, and how an answer was checked; this component only keeps the
+ * answer being given and whether the feedback to the last answer is still on
+ * screen.
  *
  * Mount it with a new `key` for a new round.
  */
@@ -49,10 +53,14 @@ export function RoundRun({ nodeId, round, focusOnStart = false, onAnswer, onFini
   /** How many answers of the round the learner has gone on from. One more than that has its feedback on screen. */
   const [seen, setSeen] = useState(round.answered.length)
 
-  const checked = round.answered.length > seen ? round.answered.at(-1) : undefined
+  const now = roundQuestion(round)
+  /** The fault of the answer just given, when the round asks for a second try: the question stays open. */
+  const hint = now?.secondTry
+  const last = round.answered.at(-1)
+  const checked = !hint && round.answered.length > seen ? last : undefined
   const asked = checked
     ? { place: checked.place, question: round.questions[checked.place] }
-    : (roundQuestion(round) ?? { place: -1, question: undefined })
+    : (now ?? { place: -1, question: undefined })
   const { place, question } = asked
   const ended = roundEnded(round)
 
@@ -76,11 +84,28 @@ export function RoundRun({ nodeId, round, focusOnStart = false, onAnswer, onFini
     feedback.current?.scrollIntoView({ block: 'nearest' })
   }, [isChecked])
 
+  // The hint for a second try appears in the same place: bring it into view, and put the keyboard
+  // back into the field, where the learner corrects what they typed. Not for a hint that was
+  // already there when the round was opened again.
+  const lock = useRef<HTMLFieldSetElement>(null)
+  const hintAt = hint ? round.answered.length : 0
+  const hintShownAt = useRef(hintAt)
+  useEffect(() => {
+    if (hintAt === hintShownAt.current) return
+    hintShownAt.current = hintAt
+    if (hintAt === 0) return
+    lock.current?.querySelector('input')?.focus({ preventScroll: true })
+    feedback.current?.scrollIntoView({ block: 'nearest' })
+  }, [hintAt])
+
   if (!question) return null
-  // An answer built in steps (an order of words, pairs) is in `draft` before it is whole.
-  const answered = isAnswered(question, draft)
-  // How often the question on screen was answered before this time.
-  const timesBefore = round.answered.filter((given) => given.place === place).length - (checked ? 1 : 0)
+  // An answer built in steps (an order of words, pairs) is in `draft` before it is whole. At a
+  // second try, the answer that was the near miss is not an answer yet: it has to be changed
+  // first, so that a second press of Enter does not spend the try.
+  const answered = isAnswered(question, draft) && !(hint && draft === last?.answer)
+  // How often the round asked the question on screen before this time. A second try is the same time.
+  const askings = round.answered.filter((given) => given.place === place && !given.secondTry).length
+  const timesBefore = askings - (checked || hint ? 1 : 0)
   const nodeOfQuestion = typeof nodeId === 'string' ? nodeId : (nodeId[place] ?? '')
 
   return (
@@ -125,7 +150,7 @@ export function RoundRun({ nodeId, round, focusOnStart = false, onAnswer, onFini
       >
         <section className="panel question">
           {/* Once checked, the answer stands as it was given and cannot be changed. */}
-          <fieldset className="question-lock" disabled={isChecked}>
+          <fieldset ref={lock} className="question-lock" disabled={isChecked}>
             <QuestionView
               key={seen}
               question={question}
@@ -136,9 +161,18 @@ export function RoundRun({ nodeId, round, focusOnStart = false, onAnswer, onFini
           {!checked && <ReportProblem nodeId={nodeOfQuestion} question={question} />}
         </section>
 
-        <div ref={feedback} className={checked ? 'panel feedback' : undefined}>
-          {/* Always on the page, so that a screen reader announces the feedback when it arrives. */}
-          <div role="status">{checked && <Feedback question={question} given={checked} />}</div>
+        <div
+          ref={feedback}
+          className={checked ? 'panel feedback' : hint ? 'panel feedback feedback-second-try' : undefined}
+        >
+          {/* Always on the page, so that a screen reader announces the feedback, or the hint, when it arrives. */}
+          <div role="status">
+            {checked ? (
+              <Feedback question={question} given={checked} />
+            ) : (
+              hint && <SecondTryHint question={question} fault={hint} />
+            )}
+          </div>
           {/* The link is not part of what is announced. */}
           {checked && <ReportProblem nodeId={nodeOfQuestion} question={question} />}
         </div>
@@ -166,7 +200,7 @@ function Feedback({ question, given }: { question: Question; given: RoundAnswer 
     <>
       <p className="feedback-verdict">
         <span className={given.correct ? 'verdict verdict-right' : 'verdict verdict-wrong'}>
-          {given.correct ? strings.answerIsRight : strings.answerIsWrong}
+          {!given.correct ? strings.answerIsWrong : given.secondTry ? strings.rightAtSecondTry : strings.answerIsRight}
         </span>
       </p>
       <dl>
@@ -194,6 +228,40 @@ function Feedback({ question, given }: { question: Question; given: RoundAnswer 
       <p className="feedback-reason">
         <RichText parts={question.explanation[language]} prose />
       </p>
+    </>
+  )
+}
+
+/**
+ * What the learner reads after a near miss, while the question waits for its
+ * second try: that the answer was nearly right, and which fault to look for.
+ * It does not show the right answer. For a sibling word it names what was
+ * typed and its kind, and the kind of word that is asked for.
+ */
+function SecondTryHint({ question, fault }: { question: Question; fault: NearMiss }) {
+  const { strings } = useLanguage()
+  const hints = strings.secondTryHints
+  const kinds = strings.wordKinds
+  const askedKind = question.type === 'word-for-meaning' ? question.class : undefined
+  return (
+    <>
+      <p className="feedback-verdict">
+        <span className="verdict verdict-almost">{strings.almostRight}</span>
+      </p>
+      <p className="feedback-hint">
+        {fault.kind !== 'sibling' ? (
+          hints[fault.kind]
+        ) : (
+          <RichText
+            parts={
+              askedKind === undefined || askedKind === fault.class
+                ? hints.siblingOfSameKind(fault.word)
+                : hints.sibling(fault.word, kinds[fault.class], kinds[askedKind])
+            }
+          />
+        )}
+      </p>
+      <p className="feedback-note">{strings.tryOnceMore}</p>
     </>
   )
 }

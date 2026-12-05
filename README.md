@@ -120,12 +120,52 @@ GitHub Pages and from a local folder.
   `applyRound(progress, nodeId, round)`, which marks the node done once the
   round has ended and keeps it as a passed test was kept (`attempts` grows by
   one), are the rest. A round that is left before its end changes nothing:
-  the node stays as it was, and the round is lost with the page.
+  the node stays as it was.
+- **A near miss and its second try.** Only a vocabulary question that asks
+  for the word (`word-for-meaning`) has near misses; a grammar or phrases
+  question is checked exactly, because there one letter is often the whole
+  point (*den* or *dem*). `checkAnswer` gives a wrong answer to such a
+  question its `nearMiss` (`NearMiss`): `article` (the noun with another
+  article or none), `sibling` (a sibling word or one of its accepted answers,
+  with the word typed and its class), or `letter` (one letter added, missing
+  or changed, or two neighbours swapped, in a word of five letters or more
+  that is not another word of the node), looked for in that order. What the
+  check needs is in the question, put there by `vocabularyPool`: the word's
+  `class`, its `siblings` (the words that it names in `tooCloseTo` or that
+  name it) and its `lookalikes` (the node's words one letter away). The
+  review record does not cover these three, so no node needs a new review.
+  In a round, `answerRound` leaves a near miss at the head of the queue:
+  `roundQuestion(round).secondTry` is then the fault to hint at, and the
+  next answer is the second try (`secondTry: true` in `answered`). Right at
+  the second try, the round goes on and the question does not come back;
+  wrong again, however nearly, it is a miss. `roundResult` keeps `correct`
+  as "right at the first try" and adds, per question, `nearMiss` and the
+  `secondTry` with its check, and the count `rightAtSecondTry`
+  (`isRightAtSecondTry`); a later review counts every question that is not
+  `correct` as a miss. A checkpoint gives the second try too, and its score
+  counts the answer that decided (`countedAnswers`). The slips accepted with
+  a note (umlaut substitutes, capitals) are right as before.
+- **A round in progress is kept on the device** (`src/app/roundInProgress.ts`,
+  its own storage key, not the progress store, so the progress file does
+  not hold it). `NodeTest` keeps the round after every answer and opens on
+  it at the next visit: the same question, the same answers, a second try
+  that still waits. One round is kept, the one answered last; it goes when
+  it ends, when the learner answers in the round of another node, or with
+  "New round" in the line above a round that goes on. The engine's
+  `keptRound(saved, pool)` decides whether what was kept can go on: it must
+  be a round that has not ended, and each of its questions must still be in
+  the pool as the round asks it, so a round kept before the content changed
+  is dropped. A kept round holds whole questions: a change to the shape of
+  a question or of a round raises `KEPT_VERSION` there. A checkpoint's round
+  is not kept.
 - **The page of a round.** `RoundRun` gets the round and asks for its next
   state through `onAnswer`; it keeps only the answer being given and whether
   the feedback to the last answer is still on screen. One main button: "Check"
   (off until the answer is whole), then "Next", and after the last answer
-  "See the result". Once checked, the question stands as it was answered (a
+  "See the result". After a near miss the question stays open with what was
+  typed, and the hint (`SecondTryHint`: "Almost", the fault, "Type it once
+  more") stands where the feedback will; "Check" is off until the answer has
+  been changed, so a second press of Enter does not spend the try. Once checked, the question stands as it was answered (a
   disabled `fieldset` switches its fields off) and the feedback stands under
   it: right or wrong, the learner's answer where it was wrong, the right
   answer, a slip accepted with a note as a result shows it, the question's
@@ -194,7 +234,7 @@ GitHub Pages and from a local folder.
   and 5 at most of one node, dealt in rounds over the published nodes of the
   level: up to 6 nodes give 5 each, 7 to 29 nodes share the 30 evenly, and
   from 30 nodes on a checkpoint asks 30 nodes drawn at random, one question
-  each. A node without a pool gives none; an exam part gives none either (`givesToCheckpoint`). `scoreCheckpoint(checkpoint, firstAnswers(round))` reports the nodes
+  each. A node without a pool gives none; an exam part gives none either (`givesToCheckpoint`). `scoreCheckpoint(checkpoint, countedAnswers(round))` reports the nodes
   with wrong answers, and keeps the notes of a typed answer accepted with a
   note, which the result lists as after a test (`NotedAnswers` in
   `TestResult.tsx`). A checkpoint is advice: it never reads or changes the
@@ -222,7 +262,10 @@ GitHub Pages and from a local folder.
   learning engine makes its pool: for every word one `meaning-of-word`
   question (the word with its article, choose its meaning) and one
   `word-for-meaning` question (the meaning, type the word; a noun only with
-  its article, through `checkTyped`). The content pipeline calls it once
+  its article, through `checkTyped`). The second shows the kind of word
+  beside the meaning (`strings.wordKinds`: the word classes, with "what you
+  say" for an interjection), so that *der Dank*, *danke* and *danken* can be
+  told apart. The content pipeline calls it once
   (`src/content-pipeline/vocabulary.ts`) for the compiled node and for the
   review, so what was reviewed is what is asked. A `word-for-meaning` prompt
   is the meaning in each language (`de` is the German definition); the app
@@ -301,7 +344,7 @@ GitHub Pages and from a local folder.
   `umlaut-substitute`, `capitalisation`) and `accepted` (the exact spelling).
   A round keeps both with each answer; the feedback shows them at once, and
   the result lists them under "Accepted with a note". A missing or wrong word
-  is never a slip.
+  is never a slip; for a vocabulary word it may be a near miss (above).
 - A type whose answer is built in steps (word ordering, matching) keeps the
   unfinished answer in the same place as a finished one; `isAnswered` in the
   learning engine says when the test may move on. A type that shows its

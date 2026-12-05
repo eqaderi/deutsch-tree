@@ -13,6 +13,8 @@ import {
   type Question,
   type RichText,
   type VocabularyWord,
+  type WordClass,
+  type WordForMeaningQuestion,
 } from '../content-model/index.ts'
 
 /** A source of randomness with the contract of Math.random: a number from 0 up to, not including, 1. */
@@ -155,6 +157,12 @@ export interface AnswerCheck {
   notes: AnswerNote[]
   /** For a typed answer that is right: the accepted answer it stands for, written exactly. */
   accepted?: string
+  /**
+   * For a wrong answer to a vocabulary question that asks for the word: how
+   * it is nearly the word. A round gives a second try for it. Absent for a
+   * right answer, for a plain miss and for every other question.
+   */
+  nearMiss?: NearMiss
 }
 
 const wrong = (): AnswerCheck => ({ correct: false, notes: [] })
@@ -174,8 +182,9 @@ export function checkAnswer(question: Question, answer: Answer | undefined): Ans
       return { correct: answer === question.answer, notes: [] }
     case 'typed-answer':
     case 'typed-gap-fill':
-    case 'word-for-meaning':
       return typeof answer === 'string' ? checkTyped(answer, question.answers) : wrong()
+    case 'word-for-meaning':
+      return typeof answer === 'string' ? checkWord(question, answer) : wrong()
     case 'word-order':
       return { correct: question.answers.some((order) => sameList(order, answer)), notes: [] }
     case 'matching':
@@ -230,6 +239,10 @@ const MEANINGS_OFFERED = 4
  * lists under `alsoAccepted`, so a noun without its article, with another
  * one, or with one it does not take, is a wrong answer.
  *
+ * A question into German also says what a near miss of its word is
+ * (`NearMiss`): it holds the word's class, its sibling words and the other
+ * words of the node that one letter turns it into.
+ *
  * The reason of both questions is the word with its meaning and its example
  * sentence.
  *
@@ -267,19 +280,35 @@ export function vocabularyPool(words: readonly VocabularyWord[]): Question[] {
         type: 'word-for-meaning',
         word: word.word,
         prompt: meaning,
-        answers: [learned, ...word.alsoAccepted],
+        answers: answersTo(word),
         explanation,
+        class: word.class,
+        siblings: words
+          .filter((other) => other.word !== word.word && tooClose(word, other))
+          .map((sibling) => ({ class: sibling.class, answers: answersTo(sibling) })),
+        lookalikes: words
+          .filter((other) => other.word !== word.word)
+          .flatMap(answersTo)
+          .filter((other) => answersTo(word).some((answer) => looksLike(other, answer))),
       },
     ]
   })
 }
 
+/** What is right when a word is asked for: the word as it is learned, then what it also accepts. */
+function answersTo(word: VocabularyWord): string[] {
+  return [asLearned(word), ...word.alsoAccepted]
+}
+
+/** Whether two words of a node are too close, whichever of the two says so: they are sibling words. */
+function tooClose(word: VocabularyWord, other: VocabularyWord): boolean {
+  return word.tooCloseTo.includes(other.word) || other.tooCloseTo.includes(word.word)
+}
+
 /** The words whose meanings are offered beside the meaning of `word`: the same every time. */
 function wrongOptions(word: VocabularyWord, words: readonly VocabularyWord[]): VocabularyWord[] {
-  const tooClose = (other: VocabularyWord) =>
-    word.tooCloseTo.includes(other.word) || other.tooCloseTo.includes(word.word)
   const others = mixed(
-    words.filter((other) => other.word !== word.word && !tooClose(other)),
+    words.filter((other) => other.word !== word.word && !tooClose(word, other)),
     word.word,
   )
   const sameClass = others.filter((other) => other.class === word.class)
@@ -462,6 +491,112 @@ function spaced(text: string): string {
     .replace(/[\s.!?]+$/, '')
     .replace(/\s+/g, ' ')
     .trim()
+}
+
+// ---------------------------------------------------------------------------
+// Near misses: a typed word that is the right word with a small fault
+// ---------------------------------------------------------------------------
+
+/**
+ * How a wrong answer to a vocabulary question that asks for the word is
+ * nearly that word. Each kind has its hint:
+ *   - "article": the word, with another article or with none ("check the article");
+ *   - "letter": one letter added, missing or changed, or two neighbouring letters swapped;
+ *   - "sibling": a sibling word was typed. `word` is that sibling, written
+ *     exactly as it is accepted, and `class` its kind, so that the hint can
+ *     name what was typed and what is asked.
+ * Only such a question has near misses: in a grammar or phrases question one
+ * letter is often the whole point (*den* or *dem*).
+ */
+export type NearMiss = { kind: 'article' } | { kind: 'letter' } | { kind: 'sibling'; word: string; class: WordClass }
+
+/** One wrong letter is a typing slip only in a word of this many letters or more. */
+const LETTERS_FOR_A_SLIP = 5
+
+/**
+ * Checks what was typed for a word that a vocabulary question asks for. It
+ * is right as any typed answer is (`checkTyped`, with its notes). When it is
+ * wrong, the check says whether it is a near miss, and of which kind.
+ */
+function checkWord(question: WordForMeaningQuestion, typed: string): AnswerCheck {
+  const check = checkTyped(typed, question.answers)
+  const nearMiss = check.correct ? undefined : nearMissOf(question, spaced(typed))
+  return nearMiss ? { ...check, nearMiss } : check
+}
+
+/**
+ * The near miss that `given` is of the word asked for, if it is one. The
+ * word itself with a wrong article comes first (*die See* typed for *der
+ * See* is the article, also where the two are siblings), then a sibling
+ * word, then a slip of one letter.
+ */
+function nearMissOf(question: WordForMeaningQuestion, given: string): NearMiss | undefined {
+  if (given === '') return undefined
+  if (question.class === 'noun' && question.answers.some((answer) => sameWord(given, answer))) {
+    return { kind: 'article' }
+  }
+  for (const sibling of question.siblings) {
+    const typed = sibling.answers.find((answer) => sameWord(given, answer))
+    if (typed !== undefined) return { kind: 'sibling', word: typed, class: sibling.class }
+  }
+  const typed = folded(given)
+  const isAnotherWord = question.lookalikes.some((other) => bare(folded(other)) === bare(typed))
+  const isSlip = question.answers.some(
+    (answer) => lettersIn(bare(answer)) >= LETTERS_FOR_A_SLIP && withinOneLetter(typed, folded(answer)),
+  )
+  return isSlip && !isAnotherWord ? { kind: 'letter' } : undefined
+}
+
+/**
+ * Whether `typed` is the word of `answer`, whatever stands before each of
+ * them: another article, or none. The slips of any typed answer are set
+ * aside as `checkTyped` sets them aside.
+ */
+function sameWord(typed: string, answer: string): boolean {
+  return checkTyped(bare(typed), [bare(answer)]).correct
+}
+
+/** What may stand before a word and is not the word: an article in any of its forms, or what a reflexive verb is learned with. */
+const BEFORE_THE_WORD = /^(?:der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|sich etwas|sich) /i
+
+/** A word as it is learned without what stands before it: "Tisch" for "der Tisch", "freuen" for "sich freuen". */
+function bare(learned: string): string {
+  return learned.replace(BEFORE_THE_WORD, '')
+}
+
+/** Text with the slips of a typed answer taken out of it: in small letters, with ae, oe, ue and ss for ä, ö, ü and ß. */
+function folded(text: string): string {
+  return small(spaced(text)).replace(/[äöüß]/g, (letter) => SUBSTITUTES[letter]?.[0] ?? letter)
+}
+
+function lettersIn(text: string): number {
+  return text.match(/\p{L}/gu)?.length ?? 0
+}
+
+/**
+ * Whether one of two words of a node could be typed for the other by a slip
+ * of one letter, with or without what stands before each.
+ */
+function looksLike(other: string, answer: string): boolean {
+  const forms = (text: string) => [folded(text), bare(folded(text))]
+  return forms(other).some((one) => forms(answer).some((two) => withinOneLetter(one, two)))
+}
+
+/**
+ * Whether `typed` is `exact` with at most one letter added, missing or
+ * changed, or with two neighbouring letters swapped.
+ */
+function withinOneLetter(typed: string, exact: string): boolean {
+  let same = 0
+  while (same < typed.length && same < exact.length && typed[same] === exact[same]) same += 1
+  const swapped = typed[same] === exact[same + 1] && typed[same + 1] === exact[same]
+  return (
+    typed.slice(same) === exact.slice(same) ||
+    typed.slice(same + 1) === exact.slice(same + 1) ||
+    typed.slice(same + 1) === exact.slice(same) ||
+    typed.slice(same) === exact.slice(same + 1) ||
+    (swapped && typed.slice(same + 2) === exact.slice(same + 2))
+  )
 }
 
 export interface AttemptResult {
@@ -1071,11 +1206,19 @@ export interface Round {
   answered: RoundAnswer[]
 }
 
-/** One answer given in a round, with its check. */
+/**
+ * One answer given in a round, with its check. An answer with a `nearMiss`
+ * got a second try: the answer after it is that try, marked `secondTry`.
+ */
 export interface RoundAnswer extends AnswerCheck {
   /** The place of the question in the round's `questions`, from 0. */
   place: number
   answer: Answer | undefined
+  /**
+   * The answer is the second try after a near miss. It is right or it is a
+   * miss: a near miss at the second try is a miss, and has no `nearMiss`.
+   */
+  secondTry?: true
 }
 
 /**
@@ -1105,33 +1248,68 @@ export function checkpointRound(checkpoint: Checkpoint): Round {
   )
 }
 
+/** The question a round asks now. */
+export interface RoundQuestion {
+  /** The place of the question in the round's `questions`, from 0. */
+  place: number
+  question: Question
+  /** The round asked it before and it was missed: it has come back. Not set by a second try, which is the same asking. */
+  again: boolean
+  /**
+   * Set when the last answer was a near miss of this question: it is asked
+   * once more at once, as a second try, and this is the fault to hint at.
+   */
+  secondTry?: NearMiss
+}
+
 /**
- * The question the round asks now, with its place, and whether the round has
- * asked it before (`again`). Undefined once the round has ended.
+ * The question the round asks now, with its place, whether the round has
+ * asked it before (`again`), and whether this is the second try after a near
+ * miss. Undefined once the round has ended.
  */
-export function roundQuestion(round: Round): { place: number; question: Question; again: boolean } | undefined {
+export function roundQuestion(round: Round): RoundQuestion | undefined {
   const place = round.queue[0]
   const question = place === undefined ? undefined : round.questions[place]
   if (place === undefined || question === undefined) return undefined
-  return { place, question, again: round.answered.some((given) => given.place === place) }
+  // Only the first try of an asking keeps its near miss, and the question then stays at the head of the queue.
+  const nearMiss = round.answered.at(-1)?.nearMiss
+  const earlier = nearMiss ? round.answered.slice(0, -1) : round.answered
+  return {
+    place,
+    question,
+    again: earlier.some((given) => given.place === place),
+    ...(nearMiss ? { secondTry: nearMiss } : {}),
+  }
 }
 
 /**
  * The round after an answer to the question it asks now. The check of that
- * answer is the last of `answered`. No answer is a wrong answer. In the
- * round of a node, a question answered wrong goes back into the queue. A
+ * answer is the last of `answered`. No answer is a wrong answer.
+ *
+ * A near miss (`NearMiss`: only a typed vocabulary word has one) gives one
+ * second try: the question stays where it is and is asked once more at once.
+ * Right at the second try, the round goes on as after a right answer; wrong
+ * again, however nearly, it is a miss.
+ *
+ * In the round of a node, a missed question goes back into the queue. A
  * round that has ended is given back as it is.
  */
 export function answerRound(round: Round, answer: Answer | undefined): Round {
   const now = roundQuestion(round)
   if (!now) return round
-  const check = checkAnswer(now.question, answer)
+  const { nearMiss, ...check } = checkAnswer(now.question, answer)
+  if (nearMiss && !now.secondTry) {
+    return { ...round, answered: [...round.answered, { place: now.place, answer, ...check, nearMiss }] }
+  }
   const left = round.queue.slice(1)
   const comesBack = round.of === 'node' && !check.correct
   return {
     ...round,
     queue: comesBack ? left.toSpliced(MISS_COMES_BACK_AFTER, 0, now.place) : left,
-    answered: [...round.answered, { place: now.place, answer, ...check }],
+    answered: [
+      ...round.answered,
+      { place: now.place, answer, ...check, ...(now.secondTry ? { secondTry: true } : {}) },
+    ],
   }
 }
 
@@ -1144,12 +1322,29 @@ export function roundEnded(round: Round): boolean {
 }
 
 /**
- * The first answer given to each question of the round, in the order of its
- * questions; undefined for a question not answered yet. For a checkpoint
- * these are all its answers: `scoreCheckpoint(checkpoint, firstAnswers(round))`.
+ * The answer that counts for each question of the round, in the order of its
+ * questions: the first one given to it, or the second try where the first was
+ * a near miss. Undefined for a question not answered yet, or still waiting
+ * for its second try. For a checkpoint these decide its score:
+ * `scoreCheckpoint(checkpoint, countedAnswers(round))`.
  */
-export function firstAnswers(round: Round): Array<Answer | undefined> {
-  return round.questions.map((_, place) => round.answered.find((given) => given.place === place)?.answer)
+export function countedAnswers(round: Round): Array<Answer | undefined> {
+  return round.questions.map((_, place) => {
+    const asking = firstAsking(round, place)
+    return asking?.first.nearMiss ? asking.second?.answer : asking?.first.answer
+  })
+}
+
+/**
+ * The first time the round asked the question at `place`: the first answer
+ * given to it and, where that was a near miss, the second try after it.
+ */
+function firstAsking(round: Round, place: number): { first: RoundAnswer; second?: RoundAnswer } | undefined {
+  const index = round.answered.findIndex((given) => given.place === place)
+  const first = round.answered[index]
+  const next = round.answered[index + 1]
+  if (!first) return undefined
+  return first.nearMiss && next?.secondTry ? { first, second: next } : { first }
 }
 
 /**
@@ -1164,31 +1359,101 @@ export function applyRound(progress: Progress, nodeId: string, round: Round): Pr
   return applyAttempt(progress, nodeId, { passed: true })
 }
 
+/**
+ * A round that was kept while it was in progress, read back so that it can go
+ * on: `saved` is what was kept, as it comes out of storage, and `pool` the
+ * pool of its node as it is now. It goes on at the same question, with the
+ * same answers and the same order of what each question offers.
+ *
+ * Undefined when there is nothing to go on with: `saved` is not a round, the
+ * round has ended, or one of its questions is not in the pool any more as
+ * the round asks it (the content changed since). The caller then starts a new
+ * round.
+ */
+export function keptRound(saved: unknown, pool: readonly Question[]): Round | undefined {
+  if (!isRecord(saved) || (saved.of !== 'node' && saved.of !== 'checkpoint')) return undefined
+  const { of, questions, queue, answered } = saved
+  if (!Array.isArray(questions) || !Array.isArray(queue) || !Array.isArray(answered)) return undefined
+
+  const isPlace = (place: unknown) =>
+    Number.isInteger(place) && (place as number) >= 0 && (place as number) < questions.length
+  const written = new Map(pool.map((question) => [question.id, question]))
+  const fits =
+    queue.length > 0 &&
+    queue.every(isPlace) &&
+    new Set(queue).size === queue.length &&
+    answered.every(
+      (given) =>
+        isRecord(given) && isPlace(given.place) && typeof given.correct === 'boolean' && Array.isArray(given.notes),
+    ) &&
+    questions.every((asked) => isRecord(asked) && sameQuestion(asked, written.get(asked.id as string)))
+  return fits ? { of, questions, queue, answered } : undefined
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+/**
+ * Whether a question as a round asks it (`asAsked`) is this question of the
+ * pool: the same in everything but the order of what it offers.
+ */
+function sameQuestion(asked: unknown, written: Question | undefined): boolean {
+  const offered = new Set(['options', 'right'])
+  const comparable = (question: unknown) =>
+    JSON.stringify(question, (key, value: unknown) =>
+      offered.has(key) && Array.isArray(value) ? value.map((item) => JSON.stringify(item)).sort() : value,
+    )
+  return written !== undefined && comparable(asked) === comparable(written)
+}
+
 /** What a round says about itself: how well the learner knew its questions before the round taught them. */
 export interface RoundResult {
   /** How many questions the round has. */
   total: number
   /** How many were answered right at the first try. An answer accepted with a note is right. */
   rightAtFirstTry: number
+  /** How many were a near miss at the first try and right at the second. They are not among `rightAtFirstTry`. */
+  rightAtSecondTry: number
   /**
    * Every question answered so far, in the order of the draw, with the first
    * answer given to it and the check of that answer. So `correct` says "right
-   * at the first try", and a question that is not `correct` is a miss.
+   * at the first try". A question that is not `correct` was not known: review
+   * counts it as a miss, also where the second try was right.
    */
-  questions: AnsweredQuestion[]
+  questions: RoundQuestionResult[]
 }
 
-/** The result of a round: its first-try score and, question by question, the first answer. */
+/** One question of a round's result: the first answer given to it, and the second try where it had one. */
+export interface RoundQuestionResult extends AnsweredQuestion {
+  /**
+   * Set when the first answer was a near miss (`nearMiss` names it) and the
+   * learner has given the second try: that answer and its check. Where it is
+   * `correct`, the question was right at the second try: it did not come
+   * back, and the round's result lists it apart from the misses.
+   */
+  secondTry?: { answer: Answer | undefined } & AnswerCheck
+}
+
+/** Whether a question of a round's result was a near miss at the first try and right at the second. */
+export function isRightAtSecondTry(item: RoundQuestionResult): boolean {
+  return item.secondTry?.correct === true
+}
+
+/** The result of a round: its first-try score and, question by question, the first answer and the second try. */
 export function roundResult(round: Round): RoundResult {
-  const questions = round.questions.flatMap((question, place): AnsweredQuestion[] => {
-    const first = round.answered.find((given) => given.place === place)
-    if (!first) return []
-    const { place: _place, ...checked } = first
-    return [{ question, ...checked }]
+  const questions = round.questions.flatMap((question, place): RoundQuestionResult[] => {
+    const asking = firstAsking(round, place)
+    if (!asking) return []
+    const { place: _place, secondTry: _never, ...first } = asking.first
+    if (!asking.second) return [{ question, ...first }]
+    const { place: _samePlace, secondTry: _is, ...second } = asking.second
+    return [{ question, ...first, secondTry: second }]
   })
   return {
     total: round.questions.length,
     rightAtFirstTry: questions.filter((item) => item.correct).length,
+    rightAtSecondTry: questions.filter(isRightAtSecondTry).length,
     questions,
   }
 }

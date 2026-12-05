@@ -4,7 +4,7 @@
  * gets one case in each; nothing else in the test screens knows the types.
  */
 import { type ReactNode, useId } from 'react'
-import type { Language, Localised, Question } from '../content-model/index.ts'
+import type { Language, Localised, Question, WordForMeaningQuestion } from '../content-model/index.ts'
 import { useLanguage } from '../language/index.tsx'
 import type { Answer } from '../learning-engine/index.ts'
 import { FindError, wordsOf } from './FindError.tsx'
@@ -93,7 +93,7 @@ export function QuestionView({ question, answer, onAnswer }: QuestionViewProps) 
       return (
         <TypedAnswer
           instruction={instruction}
-          sentence={<Meaning of={question.prompt} />}
+          sentence={<MeaningAsked question={question} />}
           sentenceIsGerman={false}
           text={typeof answer === 'string' ? answer : ''}
           onType={(text) => onAnswer(typedText(text))}
@@ -147,12 +147,26 @@ export function Meaning({ of }: { of: Localised }) {
   return language === 'de' ? <German>{of.de}</German> : <bdi>{of[language]}</bdi>
 }
 
-/** What a question asks about, as a result quotes it: German, or for a word asked for in German its meaning. */
+/**
+ * The meaning whose word is asked for, with the kind of word beside it: a
+ * noun, a verb, "what you say". So *der Dank*, *danke* and *danken*, which
+ * mean nearly the same, can be told apart without guessing.
+ */
+function MeaningAsked({ question }: { question: WordForMeaningQuestion }) {
+  const { strings } = useLanguage()
+  return (
+    <>
+      <Meaning of={question.prompt} /> <span className="word-kind">{strings.wordKinds[question.class]}</span>
+    </>
+  )
+}
+
+/** What a question asks about, as a result quotes it: German, or for a word asked for in German its meaning and its kind. */
 export function QuestionPrompt({ question, className }: { question: Question; className?: string }) {
-  if (typeof question.prompt === 'string') return <German className={className}>{question.prompt}</German>
+  if (question.type !== 'word-for-meaning') return <German className={className}>{question.prompt}</German>
   return (
     <span className={className}>
-      <Meaning of={question.prompt} />
+      <MeaningAsked question={question} />
     </span>
   )
 }

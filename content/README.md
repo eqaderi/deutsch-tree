@@ -105,7 +105,7 @@ words:
       en: My grandmother is 85 years old.
       fa: مادربزرگم ۸۵ سال دارد.
     alsoAccepted: [die Oma]  # optional: other German that is right when this word is asked for
-    tooCloseTo: [Oma]        # optional: words of this node never offered as a wrong meaning of this one
+    tooCloseTo: [Oma]        # optional: sibling words: never offered as a wrong meaning of this one, a near miss when typed for it
 ```
 
 - `class`, `level`, `article` and `plural` must agree with the scope list (a
@@ -131,8 +131,13 @@ words:
   (*die Großmutter*) and chooses its meaning among four meanings of words of
   the node, of the same word class where the node has enough. **Into
   German**: the learner sees the meaning and types the word, a noun with its
-  article (if it takes one); *Großmutter* or *der Großmutter* is wrong, and only the slips of
-  any typed answer (umlauts, capitals) are forgiven. A reflexive verb is typed
+  article (if it takes one); *Großmutter* or *der Großmutter* is not right, and only the slips of
+  any typed answer (umlauts, capitals) are accepted. The kind of word (noun, verb, "what you
+  say" for an interjection) stands beside the meaning. A near miss gets one second try with a
+  hint: the noun with another article or none, one wrong letter in a word of five letters or
+  more that is not another word of the node, or a **sibling word**: a word that this word names
+  in `tooCloseTo`, or that names it (*danke* typed for *der Dank*), or one of that word's
+  `alsoAccepted`. A reflexive verb is typed
   with its *sich* in the same way. A learner who reads in
   simple German sees the `definition` in place of a meaning, in both
   directions. One round of the test asks about a word once, half of the words in each

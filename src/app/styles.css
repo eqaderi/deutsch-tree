@@ -1803,6 +1803,26 @@ main.wrap {
   color: var(--tag-text);
 }
 
+/* Beside a meaning whose word is asked for: the kind of word, in the same quiet label. It stays whole on one row. */
+.word-kind {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 1px 9px;
+  background: var(--tag);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--tag-text);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Above a round that goes on from an earlier visit: one quiet line, with the way to a new round. */
+.round-continued {
+  margin-block-end: var(--gap);
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
 /* These headings get the focus from the app when the screen changes, never from the Tab key. */
 .test-progress h2:focus,
 .result h2:focus {
@@ -2131,6 +2151,21 @@ main.wrap {
 .feedback-note {
   font-size: 14px;
   color: var(--text-secondary);
+}
+
+/* The hint for a second try ends the panel: no "report a problem" link follows it, as it does the feedback. */
+.feedback-second-try {
+  padding-block-end: var(--pad);
+}
+
+/* The hint for a second try: body text, with the word that was typed as German. */
+.feedback-hint {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.feedback-hint .de {
+  font-weight: 500;
 }
 
 .feedback-reason .de {
@@ -2473,6 +2508,12 @@ main.wrap {
 
 .verdict-wrong {
   background: var(--wrong);
+}
+
+/* Nearly right, before the second try: neither green nor red yet. */
+.verdict-almost {
+  background: var(--tag);
+  color: var(--tag-text);
 }
 
 .item-result-prompt {

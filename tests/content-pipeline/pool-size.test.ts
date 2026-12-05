@@ -34,7 +34,7 @@ test('a published pool must be larger than its attempt, so that a retry draws an
 test('a vocabulary test asks about a word once, so a published vocabulary node needs more words than its attempt', async () => {
   const content = await fixtureContentWith({
     [VOCABULARY]: changeReviewedNode((node) => {
-      node.attemptSize = 11
+      node.attemptSize = 14
     }),
   })
 
@@ -46,7 +46,7 @@ test('a vocabulary test asks about a word once, so a published vocabulary node n
       node: 'vocabulary-fixture-home',
       where: 'attemptSize',
       message:
-        'too few words for its attempt: an attempt asks about 11 words and the node has 11, so every retry asks about the same ones; add words or lower attemptSize',
+        'too few words for its attempt: an attempt asks about 14 words and the node has 14, so every retry asks about the same ones; add words or lower attemptSize',
     },
   ])
 })

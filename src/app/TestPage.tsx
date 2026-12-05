@@ -21,6 +21,7 @@ import { PracticeTest } from './PracticeTest.tsx'
 import { updateProgress, useProgress } from './progress.ts'
 import { RecogniseOnlyLabel, RecogniseOnlyNote } from './RecogniseOnly.tsx'
 import { RoundRun } from './RoundRun.tsx'
+import { forgetRound, keepRound, roundInProgress } from './roundInProgress.ts'
 import { RoundResultPanel } from './TestResult.tsx'
 import { treeAddressOf } from './treeAddress.ts'
 
@@ -59,6 +60,8 @@ interface Run {
   wasDone?: boolean
   /** The learner has read the feedback to the last answer and asked for the result. */
   showResult: boolean
+  /** The round was begun on an earlier visit and no answer has been given on this one yet. */
+  continued?: boolean
 }
 
 /**
@@ -66,6 +69,11 @@ interface Run {
  * the pool, as often as the learner likes. The learning engine draws it,
  * checks each answer, brings a missed question back, and marks the node done
  * when the round ends.
+ *
+ * A round in progress is kept on the device after each answer
+ * (`roundInProgress.ts`), so the page opens on the round the learner left,
+ * at the same question, until that round ends or the learner starts a new
+ * one.
  */
 export function NodeTest({ node, pool, attemptSize }: NodeTestProps) {
   const { language, strings } = useLanguage()
@@ -75,7 +83,10 @@ export function NodeTest({ node, pool, attemptSize }: NodeTestProps) {
     round: startRound(pool, attemptSize, Math.random),
     showResult: false,
   })
-  const [run, setRun] = useState(() => start(1))
+  const [run, setRun] = useState((): Run => {
+    const kept = roundInProgress(node.id, pool)
+    return kept ? { number: 1, round: kept, showResult: false, continued: true } : start(1)
+  })
 
   const title = strings.testTitle(plainText(node.title[language]))
   return (
@@ -105,23 +116,42 @@ export function NodeTest({ node, pool, attemptSize }: NodeTestProps) {
           treeAddress={treeAddressOf(node)}
         />
       ) : (
-        <RoundRun
-          key={run.number}
-          nodeId={node.id}
-          round={run.round}
-          focusOnStart={run.number > 1}
-          onAnswer={(answer) => {
-            const round = answerRound(run.round, answer)
-            // The round ends with the last right answer, not with the look at the result: the node is done now.
-            if (roundEnded(round)) {
-              setRun({ ...run, round, wasDone: isDone(progress, node.id) })
-              updateProgress((before) => applyRound(before, node.id, round))
-            } else {
-              setRun({ ...run, round })
-            }
-          }}
-          onFinish={() => setRun({ ...run, showResult: true })}
-        />
+        <>
+          {run.continued && (
+            <p className="round-continued">
+              {strings.continuedRound}{' '}
+              <button
+                type="button"
+                className="text-button"
+                onClick={() => {
+                  forgetRound(node.id)
+                  setRun(start(run.number + 1))
+                }}
+              >
+                {strings.newRound}
+              </button>
+            </p>
+          )}
+          <RoundRun
+            key={run.number}
+            nodeId={node.id}
+            round={run.round}
+            focusOnStart={run.number > 1}
+            onAnswer={(answer) => {
+              const round = answerRound(run.round, answer)
+              // The round ends with the last right answer, not with the look at the result: the node is done now.
+              if (roundEnded(round)) {
+                setRun({ ...run, round, continued: false, wasDone: isDone(progress, node.id) })
+                updateProgress((before) => applyRound(before, node.id, round))
+                forgetRound(node.id)
+              } else {
+                setRun({ ...run, round, continued: false })
+                keepRound(node.id, round)
+              }
+            }}
+            onFinish={() => setRun({ ...run, showResult: true })}
+          />
+        </>
       )}
     </main>
   )

@@ -40,10 +40,10 @@ test('valid content compiles and the report counts what was found', async () => 
     ok: true,
     errors: [],
     warnings: [],
-    // The questions are the pools of the grammar and phrases nodes, the twenty-two made from the eleven words of the vocabulary node, the twelve items of the reading
+    // The questions are the pools of the grammar and phrases nodes, the twenty-eight made from the fourteen words of the vocabulary node, the twelve items of the reading
     // part's two practice tasks and the fourteen of the listening part's two. A writing or speaking part asks none that the app scores.
     nodes: { total: 15, published: 11, comingSoon: 4 },
-    questions: 143,
+    questions: 149,
   })
   expect(bundle).not.toBeNull()
 })

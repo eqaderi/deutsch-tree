@@ -1,5 +1,5 @@
-# Fixture node for tests: a published vocabulary node. Eleven words, so an attempt of ten asks ten different words
-# and a retry another ten.
+# Fixture node for tests: a published vocabulary node. Fourteen words, so a round of ten asks ten different words
+# and another round another ten.
 id: vocabulary-fixture-home
 kind: vocabulary
 level: A1
@@ -164,6 +164,50 @@ words:
       en: I live in Germany.
       fa: من در آلمان زندگی می‌کنم.
 
+  # Three sibling words: a noun, what one says, and a verb. Each names the others as too close, so typing one for
+  # another is a near miss, and the meaning of one is never offered as a wrong option for another.
+  - word: Dank
+    class: noun
+    article: der
+    number: singular-only
+    level: A1
+    meaning:
+      en: thanks, gratitude
+      fa: تشکر، قدردانی
+    definition: die freundlichen Worte oder das gute Gefühl für eine Person, die geholfen hat
+    example:
+      de: Vielen Dank für die Hilfe.
+      en: Many thanks for the help.
+      fa: از کمکتان خیلی ممنونم.
+    tooCloseTo: [danke, danken]
+
+  - word: danke
+    class: interjection
+    level: A1
+    meaning:
+      en: thank you
+      fa: ممنون
+    definition: das sagt man, wenn man etwas bekommt oder wenn jemand hilft
+    example:
+      de: Danke, das ist nett.
+      en: Thank you, that is kind.
+      fa: ممنون، لطف دارید.
+    tooCloseTo: [Dank, danken]
+
+  - word: danken
+    class: verb
+    level: A1
+    meaning:
+      en: to thank
+      fa: تشکر کردن
+    definition: einer Person sagen, dass man sich über ihre Hilfe freut
+    example:
+      de: Ich danke dir für das Geschenk.
+      en: I thank you for the present.
+      fa: برای هدیه از تو تشکر می‌کنم.
+    alsoAccepted: [sich bedanken]
+    tooCloseTo: [Dank, danke]
+
 review:
   - reviewer: Fixture reviewer
     date: 2026-11-28
@@ -174,9 +218,6 @@ review:
       w06vkmak-word-en: b5766c95
       w06vkmak-word-fa: 8fa6b009
       w06vkmak-word-de: 3319dbf0
-      w1hsyxjh-meaning-en: b3317439
-      w1hsyxjh-meaning-fa: cd19a200
-      w1hsyxjh-meaning-de: e516dd5b
       w1hsyxjh-word-en: e56a1892
       w1hsyxjh-word-fa: 40672cc3
       w1hsyxjh-word-de: 623f4f3f
@@ -198,9 +239,6 @@ review:
       w199hrko-word-en: d115ff10
       w199hrko-word-fa: 85d25587
       w199hrko-word-de: 135d8dd4
-      w0kg0pii-meaning-en: 29f8b0ca
-      w0kg0pii-meaning-fa: 10c171ea
-      w0kg0pii-meaning-de: 422e6a8a
       w0kg0pii-word-en: 8d057acf
       w0kg0pii-word-fa: 1adea2a7
       w0kg0pii-word-de: 23887fdf
@@ -216,15 +254,9 @@ review:
       w0co434r-word-en: 4f548708
       w0co434r-word-fa: 93b66285
       w0co434r-word-de: f9dce9f2
-      w0kmlv77-meaning-en: "11466548"
-      w0kmlv77-meaning-fa: dc16b3c9
-      w0kmlv77-meaning-de: 18659d4f
       w0kmlv77-word-en: ebec0678
       w0kmlv77-word-fa: b39024f8
       w0kmlv77-word-de: e0658acb
-      w0kxlfdn-meaning-en: "72040531"
-      w0kxlfdn-meaning-fa: 73ae23ce
-      w0kxlfdn-meaning-de: 6ec0f82e
       w0kxlfdn-word-en: 4c1d4733
       w0kxlfdn-word-fa: fe921f8b
       w0kxlfdn-word-de: 1ac82395
@@ -234,3 +266,36 @@ review:
       w1ej1v17-word-en: 7a50e1c1
       w1ej1v17-word-fa: 45700c28
       w1ej1v17-word-de: 87098b80
+  - reviewer: Fixture reviewer
+    date: 2026-12-05
+    questions:
+      w1hsyxjh-meaning-en: 1c232122
+      w1hsyxjh-meaning-fa: b6e13f2d
+      w1hsyxjh-meaning-de: 945ecb6e
+      w0kg0pii-meaning-en: b979c8f3
+      w0kg0pii-meaning-fa: fadac4f9
+      w0kg0pii-meaning-de: 2bdedaa2
+      w0kmlv77-meaning-en: 704d927c
+      w0kmlv77-meaning-fa: a7033427
+      w0kmlv77-meaning-de: 8f18e3c0
+      w0kxlfdn-meaning-en: 9c6c4e61
+      w0kxlfdn-meaning-fa: ce3a1bfc
+      w0kxlfdn-meaning-de: d618d808
+      w100o31m-meaning-en: ee990b61
+      w100o31m-meaning-fa: 93b05a87
+      w100o31m-meaning-de: c940587e
+      w100o31m-word-en: 20aaf612
+      w100o31m-word-fa: cab75de9
+      w100o31m-word-de: d78259ef
+      w1dyvrd2-meaning-en: 73a857a9
+      w1dyvrd2-meaning-fa: 4fc584f6
+      w1dyvrd2-meaning-de: 47248bbf
+      w1dyvrd2-word-en: 74fb458d
+      w1dyvrd2-word-fa: 246f14f1
+      w1dyvrd2-word-de: 383a6ca3
+      w039iq4f-meaning-en: bf8c0b8d
+      w039iq4f-meaning-fa: fd146caa
+      w039iq4f-meaning-de: 37ba56e2
+      w039iq4f-word-en: b42e8a96
+      w039iq4f-word-fa: b0ef148a
+      w039iq4f-word-de: 7d86a884
