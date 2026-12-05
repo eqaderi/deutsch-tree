@@ -4,7 +4,6 @@
  * gets one case in each; nothing else in the test screens knows the types.
  */
 import { type ReactNode, useId } from 'react'
-import type { Spoken } from '../content-model/audio.ts'
 import {
   type Language,
   type Localised,
@@ -18,9 +17,8 @@ import type { Answer } from '../learning-engine/index.ts'
 import { FindError, wordsOf } from './FindError.tsx'
 import { German } from './German.tsx'
 import { Matching, partnersIn } from './Matching.tsx'
-import { ListenButton } from './PlayButton.tsx'
 import { SayItInGerman, SentenceToSay } from './SayItInGerman.tsx'
-import { TypedAnswer } from './TypedAnswer.tsx'
+import { Asked, type AskedAbout, namedBy, TypedAnswer } from './TypedAnswer.tsx'
 import { sentenceOf, WordOrder } from './WordOrder.tsx'
 
 interface QuestionViewProps {
@@ -320,13 +318,9 @@ export function AnswerText({ question, answer }: { question: Question; answer: A
   }
 }
 
-interface ChoicesProps {
+interface ChoicesProps extends Pick<AskedAbout, 'sentence' | 'heard'> {
   /** What to do, in the learner's language. */
   instruction: string
-  /** The German the question is about, where the learner reads it. */
-  sentence?: ReactNode
-  /** The German the question is about, where the learner hears it: its recording, behind a button. It is not shown. */
-  heard?: Spoken
   options: Array<{ value: Answer; label: ReactNode }>
   chosen: Answer | undefined
   onChoose: (value: Answer) => void
@@ -338,19 +332,8 @@ interface ChoicesProps {
 function Choices({ instruction, sentence, heard, options, chosen, onChoose, sideBySide = false }: ChoicesProps) {
   const id = useId()
   return (
-    <div role="radiogroup" aria-labelledby={heard ? `${id}-instruction` : `${id}-instruction ${id}-sentence`}>
-      <p id={`${id}-instruction`} className="question-instruction">
-        {instruction}
-      </p>
-      {heard ? (
-        <p className="question-heard">
-          <ListenButton audio={heard} />
-        </p>
-      ) : (
-        <p id={`${id}-sentence`} className="question-sentence">
-          <German>{sentence}</German>
-        </p>
-      )}
+    <div role="radiogroup" aria-labelledby={namedBy(id, { heard })}>
+      <Asked id={id} instruction={instruction} sentence={sentence} heard={heard} />
       <div className={sideBySide ? 'options options-side-by-side' : 'options'}>
         {options.map((option, index) => (
           <label key={index} className="option">

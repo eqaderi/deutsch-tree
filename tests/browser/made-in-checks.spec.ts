@@ -3,7 +3,7 @@ import { audioFile, keyFor } from '../../src/content-model/audio.ts'
 import { REVIEW_SETTINGS } from '../../src/learning-engine/index.ts'
 import { readsLeftToRight, startsOnTheRight } from './direction.ts'
 import { listen } from './listening.ts'
-import { progressWithChecks, startWithProgress } from './saved-progress.ts'
+import { morningOf, progressWithChecks, startWithProgress } from './saved-progress.ts'
 import {
   answerAndGoOn,
   answerField,
@@ -43,9 +43,6 @@ const OTHER_NODE = 'grammar-101'
 const { gaps, questionsPerCheck } = REVIEW_SETTINGS
 /** The days until a missed check is due again: the first step. */
 const SOON = gaps[0] ?? 0
-
-/** Nine in the morning on the day of the journeys, and on the days after it, on the learner's own clock. */
-const morningOf = (day: number) => new Date(2026, 11, 1 + day, 9, 0)
 
 const main = (page: Page) => page.getByRole('main')
 /** The question as it is answered: what is in it cannot be changed once the answer is checked. */

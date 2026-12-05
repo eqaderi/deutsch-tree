@@ -1013,7 +1013,6 @@ published node already has, with the recordings it already has:
 - **Hear a word**, from each word of a vocabulary node: the learner hears
   the word with its article and chooses its meaning, among the meanings its
   written question offers.
-
 - **Hear and type**, from each example of a grammar node and each example
   of a phrase that has eight words at most and writes no number in digits:
   the learner hears the sentence and types it. Capitals, commas and the

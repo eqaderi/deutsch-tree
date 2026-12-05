@@ -49,7 +49,7 @@ ending, because the pipeline runs directly in Node.
 | `src/audio/` | German in the compiled content to the audio files that say it: `speakable` writes numbers as words and respells what the voice misreads (`pronunciations.ts`), `spoken` gives a piece of German one person says its key in each voice a learner may choose and `spokenBy` a dialogue line its key in its speaker's voice, `spokenItems` finds everything a page can play, `generateAudio` makes the missing files with a voice engine passed in (`piper.ts`), and `cli.ts` is the command. The voices are in `src/content-model/audio.ts`. |
 | `src/anki-export/` | Vocabulary words in, the text of a file that Anki imports out. Pure functions; the app saves the file in the browser. |
 | `src/progress-store/` | Keeps progress in browser storage, with a version number, and writes and reads the progress file a learner exports. It reads every older version and refuses a newer one, leaves out the oldest day counts when the progress does not fit, and says when the browser could not keep a change. It only stores; the learning engine decides how progress changes. |
-| `src/app/` | App shell: routes, tree, node page, test, backup, search page, overview page. `styles.css` holds the design tokens. `progress.ts` gives components the progress. |
+| `src/app/` | App shell: routes, tree, node page, test, today's practice, the weak-points page, the progress page, backup, search page, overview page. `styles.css` holds the design tokens. `progress.ts` gives components the progress, `today.ts` the day, `roundInProgress.ts` keeps a round that was left, and `olderNodes.ts` lets done topics from before review into it. |
 | `src/language/` | Interface strings in English, Persian and simple German, the language in use and the page direction. Components take every word from here. `persian-spelling.ts` holds the spelling rules of `content/persian-style.md` that a program can check, for content and strings alike. |
 | `tests/fixtures/content/` | Small invented content that tests run on. Tests of code never depend on the real content. |
 | `tests/real-content/` | The one exception: the real content held against facts of the approved lists that no check can know, such as "the grammar list has 212 rows" or "the exam has 15 parts" or "every vocabulary node holds words of its own level". They read all of the content, so `vitest.config.ts` gives them a minute per test, not the default 5 seconds. |
@@ -121,8 +121,12 @@ GitHub Pages and from a local folder.
   (`rightAtFirstTry`, and per question the first answer and its check) and
   `applyRound(progress, nodeId, round, day)`, which marks the node done once
   the round has ended, keeps it as a passed test was kept (`attempts` grows by
-  one) and saves what the round missed (below), are the rest. A round that is
-  left before its end changes nothing: the node stays as it was.
+  one) and saves what the round showed (below), are the rest.
+  `timesAsked(round, place)` is how often a question was asked (a second try
+  is the same asking), and `questionAnswered(round)` the question that the
+  last answer was given to, with its own `again`. A round that is left
+  before its end leaves the node as it was; only its misses are saved, each
+  when it is made (`applyRoundAnswer`, below).
 - **A near miss and its second try.** Only a vocabulary question that asks
   for the word (`word-for-meaning`) has near misses; a grammar or phrases
   question is checked exactly, because there one letter is often the whole
@@ -145,14 +149,21 @@ GitHub Pages and from a local folder.
   `secondTry` with its check, and the count `rightAtSecondTry`
   (`isRightAtSecondTry`); a later review counts every question that is not
   `correct` as a miss. A checkpoint gives the second try too, and its score
-  counts the answer that decided (`countedAnswers`). The slips accepted with
-  a note (umlaut substitutes, capitals) are right as before.
+  counts the answer that decided (`countedAnswers`): a word right at the
+  second try is right there, and the checkpoint's result lists it under
+  "Right at the second try" with its first answer, as a round's result does.
+  The slips accepted with a note (umlaut substitutes, capitals) are right as
+  before.
 - **Listening questions are made questions.** A round also asks by ear,
   with questions that nobody writes: the content pipeline makes them from
   what a node already has, into `content/practice/<id>.json`
   (`src/content-pipeline/practice-data.ts`, `NodePractice`). The two kinds
-  are question types of their own (`MADE_QUESTION_TYPES`; `isMade(question)`
-  tells a made question from a written one): `hear-and-choose`, made by
+  are question types of their own (`isMade(question)` tells a made question
+  from a written one; `MADE_QUESTIONS` in the content model says of each
+  made type whether it is heard, whether it needs a translation, whether a
+  round or a check asks it and what it is made from, and the engine's
+  `isHeardQuestion`, `isMadeFromExample`, `isAnsweredByTheSentence` and
+  `askedInARound` read it): `hear-and-choose`, made by
   `hearAndChooseQuestions(examples)` from each example of a grammar node and
   of a phrase (the learner hears the sentence and chooses its translation
   among those of four examples; two translations that read alike are never
@@ -178,7 +189,9 @@ GitHub Pages and from a local folder.
   that goes on in line when the switch is used or the language changes: a
   heard word still to be asked is asked in writing in its place, a heard
   sentence still to be asked leaves the round, and what the round lacks is
-  given to it. The switch is `ListeningSwitch.tsx`, above a round or a
+  given to it. A miss that waits to come back keeps its distance through
+  that: three other questions from its miss, or last when fewer are left.
+  The switch is `ListeningSwitch.tsx`, above a round or a
   session that can ask by ear; it holds for that round or session and the
   next ones of the visit, and a new visit asks by ear again.
 - **What an answer by ear does.** A heard word names its `word`, so a miss
@@ -221,10 +234,17 @@ GitHub Pages and from a local folder.
   node has no node check, so the examples of its words give none. With
   listening switched off "hear and type" is not asked, and in simple
   German "say it in German" is not (`askable`).
-- **Saved misses and the weak points.** When a round ends, `applyRound`
-  saves every question that was not right at the first try, also one right
-  at the second try: a question of a grammar or phrases node by its id, a
-  question of a vocabulary node by its word. They are in `progress.review`,
+- **Saved misses and the weak points.** Every miss is saved: a question of
+  a round that was not right at the first try, also one right at the second
+  try, is saved when it is made, by `applyRoundAnswer(progress, nodeId,
+  round, day, pool)`, which `NodeTest` calls after every answer; so a round
+  that is left, or given up for a new one, loses none. That is all an
+  answer does: the node becomes done, its other words or its check enter
+  review and the day's work is counted when the round ends, and `applyRound`
+  then saves the misses again as of that day (the same thing for a round
+  taken in one day). A question of a grammar or phrases node is saved by
+  its id, a question of a vocabulary node by its word; a missed sentence to
+  hear is saved nowhere (below). They are in `progress.review`,
   by node (`NodeReview`: `questions` and `words`), each with the `Review` of
   the schedule: its step, the day it is due (the next day), and how and on
   which day it was last answered. Such a thing is a **weak point**
@@ -235,7 +255,9 @@ GitHub Pages and from a local folder.
   point only, and only on a later day than its last answer, so two on one
   day count once. A missed question is removed when it stops being a weak
   point; a word stays in review at its step, and is just not listed.
-  `unmarkDone` removes everything a node has in review.
+  `unmarkDone` removes everything a node has in review. A miss saved while
+  its round has not ended says so (`Review.inRound`, until the next answer
+  to it): a round is no review, so "needs another look" does not count it.
 - **Word review.** Ending the round of a vocabulary node puts every word of
   the node into review, also the words the round did not ask:
   `applyRound(progress, nodeId, round, day, pool)` takes the node's pool for
@@ -287,9 +309,10 @@ GitHub Pages and from a local folder.
   A grammar or phrases node has it after two node checks in a row with a
   miss (`NodeCheck.missed` counts them); a vocabulary node when a third or
   more of its words were missed at their last review. The words a round
-  missed do not count, nor any miss up to the day of the node's last round
+  missed do not count, whether the round has ended or not
+  (`Review.inRound`), nor any miss up to the day of the node's last round
   (`NodeReview.roundOn`). A passed check clears the mark, and so does a new
-  round (`applyRound`). The tree shows it in the node's row (`NodeRow.tsx`),
+  round that ends (`applyRound`). The tree shows it in the node's row (`NodeRow.tsx`),
   inside the link to the node's page, as a word and without the accent.
 - **Done nodes from before review** (progress saved by versions 1 to 4, and
   by version 5 before it had node checks) have nothing in review and so
@@ -300,7 +323,10 @@ GitHub Pages and from a local folder.
   holds the day and how many entered on it. The days count as the learner
   comes. `src/app/olderNodes.ts` loads the files of the day's nodes: the
   tree starts it when it opens, and today's practice waits for it before it
-  draws.
+  draws. A node that still waits and whose new round misses a question
+  enters with that miss, as it would at the end of the round
+  (`applyRoundAnswer`): with a word of its own in review it would never be
+  let in.
 - **Today's practice** is `#/practice` (`src/app/TodaysPracticePage.tsx`):
   one short session of what is due. `reviewable(nodes, progress)` is what
   it can ask of (the things in review of the published nodes of the
@@ -309,7 +335,12 @@ GitHub Pages and from a local folder.
   session: the most overdue first, 30 questions at most, equally overdue
   things mixed. The page then loads the topics of those things and calls
   `startSession(things, sources, random)`, where a `SessionSource` is a
-  topic's pool and whether it is recognise-only. A missed question is
+  topic's pool, whether it is recognise-only, and its made questions that
+  can be asked now. A session asks what can be asked in the language it
+  began in; when the language changes and a question still to come cannot
+  be asked any more (`sessionCanGoOn`: a sentence to say in German, in
+  simple German), the page draws the session again from what is still due,
+  as it does when the listening switch is used. A missed question is
   asked as it was, and a node check asks its three questions ("Node
   checks" above). A word is asked by its meaning (`meaning-of-word`), by
   ear (`hear-a-word`, from the made questions that the `SessionSource`
@@ -373,9 +404,12 @@ GitHub Pages and from a local folder.
   `weakPointsByNode(nodes, progress)` gives the weak points by published
   topic in curriculum order, and the page loads the files of those topics
   for the text of each question (`questionsOfWeakPoint`).
-  `practiceOfWeakPoints(points, pools, random)` starts practice: one
+  `practiceOfWeakPoints(points, sources, random)` starts practice: one
   question per weak point, those due first, as many as a session holds
-  (`REVIEW_SETTINGS.sessionSize`), a word by one of its two questions. Its
+  (`REVIEW_SETTINGS.sessionSize`), a word by one of its two questions, and
+  never into German where its topic is recognise-only (a `PracticeSource`
+  is a topic's pool and whether it is recognise-only, as a session's
+  source). Its
   round is `of: 'practice'`: each answer is checked at once by the same
   `RoundRun`, a miss is asked once more and no third time. The page saves
   each answer as it is given with `applyPracticeAnswer(progress, practice,
@@ -394,13 +428,19 @@ GitHub Pages and from a local folder.
   it ends, when the learner answers in the round of another node, or with
   "New round" in the line above a round that goes on. The engine's
   `keptRound(saved, pool)` decides whether what was kept can go on: it must
-  be a round that has not ended, and each of its questions must still be in
-  the pool as the round asks it, so a round kept before the content changed
-  is dropped. A kept round holds whole questions: a change to the shape of
-  a question or of a round raises `KEPT_VERSION` there (2 since the
-  listening questions; the pool it is held against is then the node's pool
-  with its made questions, and the state of the listening switch is kept
-  beside the round). A checkpoint's round is not kept.
+  be the round of a node that has not ended, and each of its questions must
+  still be in the pool as the round asks it, so a round kept before the
+  content changed is dropped. `keepRound` keeps only a round that goes on:
+  one without an answer is not kept, so that opening a test drops no round
+  of another topic. A kept round that has nothing left to ask in the
+  language of the visit (only sentences to hear, opened again in simple
+  German) has ended: the page opens on its result and the node is done. A
+  kept round holds whole questions: a change to the shape of a question or
+  of a round raises `KEPT_VERSION` there (2 since the listening questions:
+  the pool it is held against is the node's pool with its made questions,
+  and the state of the listening switch is kept beside the round; 3 since a
+  question about a word carries the word's recording). A checkpoint's round
+  is not kept.
 - **The page of a round.** `RoundRun` gets the round and asks for its next
   state through `onAnswer`; it keeps only the answer being given and whether
   the feedback to the last answer is still on screen. One main button: "Check"
@@ -413,7 +453,10 @@ GitHub Pages and from a local folder.
   it: right or wrong, the learner's answer where it was wrong, the right
   answer, a slip accepted with a note as a result shows it, the question's
   explanation, and the "report a problem" link, which moves from the question
-  into the feedback. The feedback is in an element with `role="status"` that
+  into the feedback. Where the German of the question has a recording, the
+  feedback has its play button with that German beside it
+  (`germanToPlay(question)`): what a listening question played, and after a
+  written question about a word the word as it is learned. The feedback is in an element with `role="status"` that
   is on the page from the start, so a screen reader announces it; the
   keyboard goes to the main button. A question asked again keeps its number
   and says "Once more" beside it.
@@ -451,7 +494,8 @@ GitHub Pages and from a local folder.
   depends on the module: the button to the practice task (Lesen), or the
   task, prompt and score of `ExamTaskSections` (Schreiben, Sprechen).
 - Every rule is in `src/learning-engine/index.ts`: for a round `startRound`,
-  `answerRound`, `roundResult` and `applyRound`; for the weak points
+  `answerRound`, `roundResult`, `applyRoundAnswer` and `applyRound`; for the
+  weak points
   `applyAnswer`, `weakPointsByNode`, `practiceOfWeakPoints` and
   `applyPracticeAnswer`; for today's practice `enterReview`, `reviewable`,
   `startSession` and `applySessionAnswer`; for the mark of a node and the
@@ -515,7 +559,9 @@ GitHub Pages and from a local folder.
   say" for an interjection), so that *der Dank*, *danke* and *danken* can be
   told apart. The content pipeline calls it once
   (`src/content-pipeline/vocabulary.ts`) for the compiled node and for the
-  review, so what was reviewed is what is asked. A `word-for-meaning` prompt
+  review, so what was reviewed is what is asked. In the compiled node both
+  questions of a word carry the word's recording (`audio`), which the
+  feedback plays; the review record does not cover it. A `word-for-meaning` prompt
   is the meaning in each language (`de` is the German definition); the app
   shows the one of the page's language. `drawQuestions` draws a round so that
   it asks about a word once and takes the two directions in turn; for a pool
@@ -574,7 +620,9 @@ GitHub Pages and from a local folder.
   because that version had not reached a learner; ticket #241 put `heard`,
   the codes of the sentences understood by ear, into it the same way, and
   ticket #243 `days`, the day counts, saved as `[day, questions, nodes]`
-  with the nodes left out when there were none. The
+  with the nodes left out when there were none. The fixes after the review
+  of the spec added a fifth number, 1, to the saved form of a miss of a
+  round that has not ended (`Review.inRound`). The
   same top of the file says when an addition to `review` needs a new
   version. A field
   inside a node that may be absent (`scores`, the scores typed in for a
@@ -611,7 +659,12 @@ GitHub Pages and from a local folder.
   `src/content-pipeline/review.ts`, a case in `checkAnswer`, in `rightAnswer`
   and in `isAnswered`, a case in `QuestionView` and in `AnswerText`
   (`src/app/QuestionView.tsx`), and its instruction in the three string
-  files. The type checker points at each place that is missing.
+  files. The type checker points at each place that is missing. A made
+  question type (one that the pipeline makes from an example or a word)
+  also gets its line in `MADE_QUESTIONS` in the content model, which says
+  when it can be asked and what it is made from; its maker is a function of
+  the learning engine, called in `practice-data.ts`; and `germanToPlay`
+  gets its case.
 - A question whose answer is typed shows `TypedAnswer`
   (`src/app/TypedAnswer.tsx`: the field and the ä, ö, ü, ß buttons) and is
   checked with `checkTyped(text, acceptedAnswers)`. A check says `correct`,
@@ -716,15 +769,20 @@ questions before it is published (`pnpm review:pool`) is another thing.
   step, the gap after the last step, the step at which something enters that
   was not missed, the questions per node check, the session size, and how
   many older done nodes enter review per day. Every function takes settings
-  as its last parameter and uses these when none are given. Tests read the
+  as its last parameter and uses these when none are given, in `index.ts`
+  too (`applyRound`, `applyRoundAnswer`, `applyAnswer`, `enterReview`,
+  `startSession`, `applySessionAnswer`, `applyPracticeAnswer`), so that the
+  simulation can run the whole engine on other settings. Tests read the
   numbers from there; one test in `tests/learning-engine/review-schedule.test.ts`
   and one in `review-session.test.ts` state them as spec #233 decided them.
 - `reviewed(review, 'right' | 'miss', day)` gives the next `Review`: right at
   the first try moves one step on, a miss goes back to the first step, and
-  the next gap counts from the day of the answer. `wordsEnteringReview`,
-  `nodeCheckEnteringReview` and `missedQuestionEnteringReview` give the first
-  `Review` of each kind, and `olderNodeEnteringReview` that of a word or a
-  check of a node done before review existed: due on the day it enters.
+  the next gap counts from the day of the answer. `nodeCheckEnteringReview`
+  gives the first `Review` of a node check and of a word that was not
+  missed, and `olderNodeEnteringReview` that of a word or a check of a node
+  done before review existed: due on the day it enters. A miss enters with
+  `answeredOutOfTurn`, and `daysUntilAMissIsDue()` is the gap that a page
+  words as "tomorrow".
   The two numbers of "needs another look" stand beside `RIGHT_DAYS_TO_LEAVE`
   (`CHECKS_MISSED_TO_LOOK_AGAIN`, `LOOK_AGAIN_AT_ONE_WORD_IN`).
 - A thing that was missed is a weak point until it has been answered right
@@ -743,7 +801,13 @@ questions before it is published (`pnpm review:pool`) is another thing.
   decides which day it is.
 - The simulation of the review load is `src/learning-engine/review-load.ts`
   (`simulateReviewLoad`), a tool for choosing the settings that the app does
-  not load. `pnpm simulate:review-load` runs it on the real content with the
+  not load. It holds no rule of review: the simulated learner takes rounds
+  and sessions through the engine's own functions (`startRound`,
+  `applyRoundAnswer`, `applyRound`, `drawSession`, `startSession`,
+  `applySessionAnswer`) on pools of questions that say nothing, so its
+  numbers follow whatever the app does. The head of the file says what it
+  leaves out (the made questions, second tries, rounds that are left).
+  `pnpm simulate:review-load` runs it on the real content with the
   learner of spec #233 (`SIX_MONTH_LEARNER`: two nodes a day for 180 days,
   15% of all answers missed) and prints the questions due per day. Try other
   settings before changing them: `--gaps 1,7,21,60`, `--after 180`,
@@ -751,7 +815,7 @@ questions before it is published (`pnpm review:pool`) is another thing.
   day and the rest stays due); the head of `review-load-cli.ts` lists all.
 - `tests/real-content/review-load.test.ts` holds the average under
   `REVIEW_LOAD_BOUND`, a hundred questions a day. The gaps of spec #233 do
-  not meet it (about 138), so that test is marked `test.fails` and a second
+  not meet it (about 150), so that test is marked `test.fails` and a second
   test holds the settings proposed on #233. When the settings are decided:
   change `REVIEW_SETTINGS`, take the `.fails` away, and delete the test of
   the proposal.
@@ -974,7 +1038,16 @@ questions before it is published (`pnpm review:pool`) is another thing.
   not in review yet. Mind that such topics enter review on the tree, five a
   day, due at once: a journey with done topics and no review sees "Today's
   practice" in the panel. The day moves with `page.clock.setFixedTime`; a
-  journey about review sets it before its first step.
+  journey about review sets it before its first step, to `morningOf(day)`
+  of the same file, which also has the panel of the next topic
+  (`nextTopic`, `startPractice`) and the result of a session
+  (`sessionResult`, `backToTree`).
+  `startWithKeptRound(page, nodeId, (pool) => [...])` opens a topic's test
+  on a round that an earlier visit left: it asks the questions the journey
+  picks from the compiled pool, in that order, the first of them answered.
+  A journey about particular questions (three given words of the
+  vocabulary topic) reaches them so, and not by taking round after round
+  until the dice bring them.
 - One question type: `tests/content-pipeline/extra-question.ts` adds one
   question to the fixture pool and gives back what the pipeline makes of it;
   `review-sheet.ts` holds a reviewer's answers to the fixture pool.

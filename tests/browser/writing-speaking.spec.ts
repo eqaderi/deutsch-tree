@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test'
 import { serveCurriculum } from './curriculum.ts'
+import { nextTopic } from './saved-progress.ts'
 import { expect, test } from './test.ts'
 
 /**
@@ -34,7 +35,6 @@ const promptStatus = (page: Page) => page.getByRole('region', { name: 'How to ge
 const row = (page: Page, title: string) =>
   page.getByRole('main').getByRole('group').getByRole('listitem').filter({ hasText: title })
 const topicLink = (page: Page, title: string) => row(page, title).getByRole('link', { name: new RegExp(title) })
-const nextTopic = (page: Page) => page.getByRole('region', { name: 'Your next topic' })
 
 const sidewaysScroll = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

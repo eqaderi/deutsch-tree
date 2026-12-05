@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test'
 import { readsLeftToRight, startsOnTheRight } from './direction.ts'
-import { progressWithMisses, startWithProgress } from './saved-progress.ts'
+import { morningOf, progressWithMisses, startWithProgress } from './saved-progress.ts'
 import {
   answerAndGoOn,
   checkAnswer,
@@ -26,9 +26,6 @@ import { expect, test } from './test.ts'
  * The journeys set the clock themselves, since the rule counts days.
  */
 const VOCABULARY_NODE = 'vocabulary-fixture-home'
-
-/** Nine in the morning on the first day of the journeys, and on the days after it, on the learner's own clock. */
-const morningOf = (day: number) => new Date(2026, 11, 1 + day, 9, 0)
 
 /** The words of the weak-points page, as far as the journeys need them. */
 const WORDS = {
