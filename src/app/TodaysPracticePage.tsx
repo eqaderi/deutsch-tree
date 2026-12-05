@@ -150,7 +150,7 @@ function SessionRun({ drawn, nodes, onAnother }: SessionRunProps) {
       note={
         <>
           {stillDue > 0 && <p className="still-due">{strings.stillDue(stillDue)}</p>}
-          {next && <NextTopicName node={next} />}
+          {next && <NextTopicName node={next} heading="h3" />}
         </>
       }
     >
@@ -175,7 +175,7 @@ function NothingDue({ nodes }: { nodes: NodeSummary[] }) {
     <section className="panel message">
       <p>{strings.nothingDue}</p>
       <p className="secondary">{strings.todaysPracticeIntro}</p>
-      {next && <NextTopicName node={next} />}
+      {next && <NextTopicName node={next} heading="h2" />}
       <div className="result-actions">
         {next && <NextTopicLink node={next} main />}
         <Link to={lastTreeAddress()} className="btn btn-quiet">
@@ -186,12 +186,16 @@ function NothingDue({ nodes }: { nodes: NodeSummary[] }) {
   )
 }
 
-/** The next recommended topic by its name, under the words the tree uses for it. */
-function NextTopicName({ node }: { node: NodeSummary }) {
+/**
+ * The next recommended topic by its name, under the words the tree uses for
+ * it. `heading` is the level of those words where they stand: under the
+ * heading of a result, or right under the title of the page.
+ */
+function NextTopicName({ node, heading: Heading }: { node: NodeSummary; heading: 'h2' | 'h3' }) {
   const { language, strings } = useLanguage()
   return (
     <div className="next-after-session">
-      <h3 className="cap">{strings.yourNextTopic}</h3>
+      <Heading className="cap">{strings.yourNextTopic}</Heading>
       <p id="next-after-session-title" className="next-topic-title">
         <RichText parts={node.title[language]} />
       </p>
