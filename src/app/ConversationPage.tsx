@@ -184,7 +184,11 @@ export function ConversationSections({ node, content }: ConversationSectionsProp
       </nav>
       <div className="conversation-switches">
         <ListeningSwitch on={taken.listening} onChange={listenOrRead} label={strings.conversationListening} />
-        <SlowerSwitch on={slower} onChange={setSlower} />
+        {/*
+          Set, the recording of the conversation and every play button of its page play at three quarters
+          of the speed, in the same voices. The other pages play as they always do.
+        */}
+        <ListeningSwitch on={slower} onChange={setSlower} label={strings.conversationSlower} />
       </div>
 
       {open === 'listen' && (
@@ -237,27 +241,6 @@ export function ConversationSections({ node, content }: ConversationSectionsProp
 
       {open === 'speak' && <SpeakStep content={content} listening={taken.listening} />}
     </PlaybackSpeed>
-  )
-}
-
-/**
- * The slower switch, beside "With sound": set, the recording of the
- * conversation and every play button of its page play at three quarters of
- * the speed, in the same voices. The other pages play as they always do.
- */
-function SlowerSwitch({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
-  const { strings } = useLanguage()
-  return (
-    <label className="check listening-switch">
-      <input
-        type="checkbox"
-        role="switch"
-        aria-checked={on}
-        checked={on}
-        onChange={(event) => onChange(event.target.checked)}
-      />
-      <span>{strings.conversationSlower}</span>
-    </label>
   )
 }
 
