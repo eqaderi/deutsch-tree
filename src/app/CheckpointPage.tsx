@@ -10,6 +10,7 @@ import {
   checkpointRound,
   countedAnswers,
   drawCheckpoint,
+  givesToCheckpoint,
   isRightAtSecondTry,
   type Round,
   roundResult,
@@ -25,16 +26,6 @@ import { treeAddress } from './treeAddress.ts'
 
 /** The address of a level's checkpoint in the app. */
 const checkpointPath = (level: string) => `/checkpoint/${level}`
-
-/**
- * Whether a node gives questions to the checkpoint of its level. An exam part
- * gives none: what it asks is a whole task, and an item of a task cannot be
- * asked without the text it is about. The content pipeline writes the pools of
- * exactly these nodes into the level's checkpoint file (`checkpoint-data.ts`).
- */
-export function givesToCheckpoint(node: NodeSummary): boolean {
-  return node.hasTest && node.kind !== 'exam-part' && node.kind !== 'conversation'
-}
 
 /**
  * The last stop of a level's line in the tree: its checkpoint, or a line that

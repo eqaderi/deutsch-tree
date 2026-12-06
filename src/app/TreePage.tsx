@@ -5,6 +5,7 @@ import { useLanguage } from '../language/index.tsx'
 import {
   countNodes,
   finishedChapters,
+  givesToCheckpoint,
   hasProgress,
   nextRecommended,
   questionsDue,
@@ -12,7 +13,7 @@ import {
   youAreHere,
 } from '../learning-engine/index.ts'
 import { BackupSuggestion } from './BackupSuggestion.tsx'
-import { CheckpointStop, givesToCheckpoint } from './CheckpointPage.tsx'
+import { CheckpointStop } from './CheckpointPage.tsx'
 import { loadIndex } from './content.ts'
 import { ExamStop } from './ExamStop.tsx'
 import { useFirstSteps } from './firstVisit.ts'
