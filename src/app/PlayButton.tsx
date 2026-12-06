@@ -13,7 +13,7 @@
  * A listening question, where the German is heard and not shown, has the
  * same `PlayButton` with the word on it (`worded`).
  */
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { audioFile, keyFor, type Spoken } from '../content-model/audio.ts'
 import type { HeardExample, HeardLine } from '../content-model/index.ts'
 import { useLanguage } from '../language/index.tsx'
@@ -28,11 +28,24 @@ const PAUSE_BETWEEN_LINES = 350
 /** The one sound playing on the page, so that pressing another button stops it. */
 let playing: { stop: () => void } | null = null
 
+/** A sound that a component plays: whether it plays now, and how to start and stop it. */
+export interface Sound {
+  state: State
+  /** Plays the pieces one after the other, in place of whatever plays on the page. */
+  play: (pieces: readonly Spoken[]) => void
+  /** Stops it. The same function on every render. */
+  stop: () => void
+}
+
 /**
  * Plays pieces of German one after the other, in one audio element (a phone
  * lets a page that the learner touched once play the next file in it).
+ *
+ * A page that plays by itself what the learner did not press (the partner's
+ * line in the speak step of a conversation) calls `play` from the handler of
+ * the learner's own press, so that a phone lets it play.
  */
-function useSound(): { state: State; play: (pieces: readonly Spoken[]) => void; stop: () => void } {
+export function useSound(): Sound {
   const [state, setState] = useState<State>('idle')
   const { voice } = useProgress()
   const stopRef = useRef<(() => void) | null>(null)
@@ -83,7 +96,8 @@ function useSound(): { state: State; play: (pieces: readonly Spoken[]) => void; 
     playPiece(0)
   }
 
-  return { state, play, stop: () => stopRef.current?.() }
+  const stop = useCallback(() => stopRef.current?.(), [])
+  return { state, play, stop }
 }
 
 interface PlayButtonProps {
@@ -98,8 +112,24 @@ interface PlayButtonProps {
 
 /** Plays one piece of German, in the voice the learner chose, as often as they like. */
 export function PlayButton({ audio, worded = false }: PlayButtonProps) {
+  return <SoundButton sound={useSound()} pieces={[audio]} worded={worded} />
+}
+
+interface SoundButtonProps {
+  /** The sound that the button starts and stops. Its owner may start it too. */
+  sound: Sound
+  /** What the button plays, one piece after the other. */
+  pieces: readonly Spoken[]
+  worded?: boolean
+}
+
+/**
+ * The play button of a sound that its owner holds (`useSound`): it shows
+ * whether the sound plays, also when the owner started it, and stops it.
+ */
+export function SoundButton({ sound, pieces, worded = false }: SoundButtonProps) {
   const { strings } = useLanguage()
-  const { state, play, stop } = useSound()
+  const { state, play, stop } = sound
 
   const isPlaying = state === 'playing'
   const name = isPlaying ? strings.stopListening : strings.listen
@@ -109,7 +139,7 @@ export function PlayButton({ audio, worded = false }: PlayButtonProps) {
         type="button"
         className={worded ? 'btn btn-recording' : 'play'}
         aria-label={worded ? undefined : name}
-        onClick={isPlaying ? stop : () => play([audio])}
+        onClick={isPlaying ? stop : () => play(pieces)}
       >
         <PlayIcon playing={isPlaying} />
         {worded && name}

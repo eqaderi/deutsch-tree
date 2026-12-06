@@ -283,7 +283,7 @@ function Feedback({ question, given }: { question: Question; given: RoundAnswer 
 }
 
 /** How the verdict of each mark looks: only "I had it" counts as right, and "almost" is neither green nor red. */
-const VERDICT_OF_MARK: Record<SelfMark, string> = {
+export const VERDICT_OF_MARK: Record<SelfMark, string> = {
   'had-it': 'verdict-right',
   almost: 'verdict-almost',
   'not-yet': 'verdict-wrong',

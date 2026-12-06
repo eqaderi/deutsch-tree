@@ -46,6 +46,9 @@ import {
   startConversation,
 } from '../learning-engine/index.ts'
 import { ChapterOfConversation } from './ChapterFinished.tsx'
+import { SpokenLine } from './ConversationLine.tsx'
+import { ReadStep } from './ConversationRead.tsx'
+import { SpeakStep } from './ConversationSpeak.tsx'
 import { conversationInProgress, forgetConversation, keepConversation } from './conversationInProgress.ts'
 import { German, RichText } from './German.tsx'
 import { ListeningSwitch } from './ListeningSwitch.tsx'
@@ -57,7 +60,7 @@ import { today } from './today.ts'
 import { treeAddressOf } from './treeAddress.ts'
 
 /** The steps of a conversation, in their fixed order. */
-export const STEPS = ['listen', 'answer'] as const
+export const STEPS = ['listen', 'answer', 'read', 'speak'] as const
 export type ConversationStep = (typeof STEPS)[number]
 
 /** The steps that need sound. With listening switched off they are not offered. */
@@ -216,6 +219,10 @@ export function ConversationSections({ node, content }: ConversationSectionsProp
             />
           </>
         ))}
+
+      {open === 'read' && <ReadStep nodeId={node.id} content={content} />}
+
+      {open === 'speak' && <SpeakStep content={content} listening={taken.listening} />}
     </>
   )
 }
@@ -231,15 +238,6 @@ function ConversationText({ lines, labelledBy }: { lines: readonly ConversationL
         </li>
       ))}
     </ol>
-  )
-}
-
-/** One line of a conversation: who says it, and what. */
-function SpokenLine({ line }: { line: ConversationLine }) {
-  return (
-    <German>
-      <span className="transcript-speaker">{line.speaker}</span> {line.de}
-    </German>
   )
 }
 
