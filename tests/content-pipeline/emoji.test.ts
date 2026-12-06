@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { compileContent } from '../../src/content-pipeline/index.ts'
-import { changeReviewedNode, fixtureContentWith, type LooseNode } from './fixture.ts'
+import { changeReviewedNode, fixtureContentWith, type LooseNode, warningsOfTheFixture } from './fixture.ts'
 
 // An explanation may open a point, a label or a line with an emoji that pictures it (content/README.md,
 // "A published grammar node"). The content checks read the emoji as neither a word, a sentence, German nor
@@ -25,7 +25,7 @@ test('emoji at the start of points, labels and lines pass every check, in Englis
   const { report } = await compileContent(content)
 
   expect(report.errors).toEqual([])
-  expect(report.warnings).toEqual([])
+  expect(report.warnings).toEqual(await warningsOfTheFixture())
 })
 
 test('an emoji is not counted as a sentence: three sentences with emoji between and after them are fine', async () => {

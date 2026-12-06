@@ -3,7 +3,7 @@ import path from 'node:path'
 import { expect, test } from 'vitest'
 import { parse } from 'yaml'
 import { compileContent, formatReport } from '../../src/content-pipeline/index.ts'
-import { COMING_SOON, changeNode, fixtureContent, fixtureContentWith, PUBLISHED } from './fixture.ts'
+import { COMING_SOON, changeNode, errorsOf, fixtureContent, fixtureContentWith, PUBLISHED } from './fixture.ts'
 
 test('the index says which nodes have a test, so the tree can offer it without loading the node', async () => {
   const { bundle } = await compileContent(fixtureContent)
@@ -39,7 +39,8 @@ test('valid content compiles and the report counts what was found', async () => 
   expect(report).toEqual({
     ok: true,
     errors: [],
-    warnings: [],
+    // The word forms of the conversation that no earlier node holds, each one named in unknown-word-forms.test.ts. They fail nothing.
+    warnings: Array.from({ length: 22 }, () => expect.objectContaining({ node: 'conversation-fixture-basics' })),
     // The questions are the pools of the grammar and phrases nodes, the twenty-eight made from the fourteen words of the vocabulary node, the twelve items of the reading
     // part's two practice tasks, the fourteen of the listening part's two and the four items of the conversation. A writing or speaking part asks none that the app scores.
     nodes: { total: 17, published: 12, comingSoon: 5 },
@@ -79,7 +80,7 @@ test('the printed report names the node of every error and, inside a question, t
 
   const { report } = await compileContent(content)
 
-  expect(formatReport(report).split('\n')).toEqual([
+  expect(formatReport(errorsOf(report)).split('\n')).toEqual([
     'ERROR node grammar-001, question q2 (nodes/grammar/grammar-001.yaml at questions[1].answer): no correct answer: "wohnt" is not one of the options',
     'ERROR node grammar-002 (nodes/grammar/grammar-002.yaml at prerequisites[0]): points nowhere: there is no node "grammar-099"',
     'Content has 2 errors. Nothing was compiled.',

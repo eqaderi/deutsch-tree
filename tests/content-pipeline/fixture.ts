@@ -4,6 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse, stringify } from 'yaml'
 import { type CompiledNode, type GrammarContent, nodeFileSchema } from '../../src/content-model/index.ts'
+import { type ContentProblem, compileContent, type PipelineReport } from '../../src/content-pipeline/index.ts'
 import { questionFingerprints } from '../../src/content-pipeline/review.ts'
 
 /** The small, valid content folder that tests start from. */
@@ -30,6 +31,26 @@ export const SPEAKING = 'nodes/exam-part/exam-sprechen-1.yaml'
 export const CONVERSATION = 'nodes/conversation/conversation-fixture-basics.yaml'
 /** The fixture's conversation that is coming soon, of the chapter "fixture-set-phrases": a title and nothing more. */
 export const CONVERSATION_COMING_SOON = 'nodes/conversation/conversation-fixture-set-phrases.yaml'
+
+let fixtureWarnings: Promise<ContentProblem[]> | undefined
+
+/**
+ * The warnings that the fixture content always has: the word forms of its
+ * published conversation that no earlier node holds (unknown-word-forms.test.ts).
+ * A test of another rule compares with them to say that its change adds no warning.
+ */
+export function warningsOfTheFixture(): Promise<ContentProblem[]> {
+  fixtureWarnings ??= compileContent(fixtureContent).then(({ report }) => report.warnings)
+  return fixtureWarnings
+}
+
+/**
+ * `report` with its errors only, for a test of what is printed about them:
+ * the printed report of the fixture also lists the warnings above.
+ */
+export function errorsOf(report: PipelineReport): PipelineReport {
+  return { ...report, warnings: [] }
+}
 
 /** The compiled explanations of the grammar node `id` among `nodes`, if it is there. */
 export const explanationsOf = (nodes: CompiledNode[] | undefined, id: string) =>
@@ -119,6 +140,9 @@ const NUMBER_WORDS = [
  * German only, below it in three languages. A published one carries the
  * review record of its lines and items as they are. Its recordings do not
  * exist: compile it with `requireAudio: false`.
+ *
+ * `says` is the German of its first lines, in place of "Das ist Satz …",
+ * for a test about the words of a conversation; the translations stay.
  */
 export function conversationNode({
   chapter,
@@ -126,12 +150,14 @@ export function conversationNode({
   lines = 6,
   items = 4,
   status = 'published',
+  says = [],
 }: {
   chapter: string
   level?: string
   lines?: number
   items?: number
   status?: 'published' | 'coming-soon'
+  says?: string[]
 }): string {
   const speakers = ['Anna', 'Tom'] as const
   const speakerOf = (line: number) => speakers[line % 2] as string
@@ -154,7 +180,7 @@ export function conversationNode({
     ],
     lines: NUMBER_WORDS.slice(0, lines).map(([de, en, fa], index) => ({
       speaker: speakerOf(index),
-      de: `Das ist Satz ${de}.`,
+      de: says[index] ?? `Das ist Satz ${de}.`,
       en: `This is sentence ${en}.`,
       fa: `این جملهٔ ${fa} است.`,
     })),
