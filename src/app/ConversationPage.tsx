@@ -30,7 +30,7 @@ import {
   type NodeSummary,
   type RichText as RichTextParts,
 } from '../content-model/index.ts'
-import { matchPart } from '../content-model/rich-text.ts'
+import { textOf } from '../content-model/rich-text.ts'
 import { useLanguage } from '../language/index.tsx'
 import {
   answerConversation,
@@ -140,8 +140,8 @@ export function ConversationSections({ node, content }: ConversationSectionsProp
   }
 
   const listenOrRead = (listening: boolean) => {
-    // The keyboard stays on the switch, whatever step is open after it.
-    setTaken({ ...taken, listening, focusItems: false })
+    // The step that is open stays the learner's step when the sound comes back, and the keyboard stays on the switch.
+    setTaken({ ...taken, listening, step: open, focusItems: false })
     // The choice is kept with the items that are in progress, as a round keeps it.
     if (!ended) keepConversation(node.id, taken.run, listening)
   }
@@ -556,20 +556,7 @@ function ItemAnswer({ item, answer, germanAnswers }: ItemAnswerProps) {
 
 /** The text of an item as a report of a problem names it: plain, in each language. */
 function plainPrompt(prompt: Localised<RichTextParts>): Localised {
-  return { en: unmarked(prompt.en), fa: unmarked(prompt.fa), de: unmarked(prompt.de) }
-}
-
-/** Rich text as its words alone. An item marks no term; one that did would be named by what the mark shows. */
-function unmarked(parts: RichTextParts): string {
-  return parts
-    .map((part) =>
-      matchPart(part, {
-        text: (text) => text,
-        german: (de) => de,
-        term: (term) => (term.text ? unmarked(term.text) : term.term),
-      }),
-    )
-    .join('')
+  return { en: textOf(prompt.en), fa: textOf(prompt.fa), de: textOf(prompt.de) }
 }
 
 interface ConversationResultPanelProps {

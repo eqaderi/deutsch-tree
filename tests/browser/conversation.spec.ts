@@ -1,4 +1,7 @@
+import { rm } from 'node:fs/promises'
 import type { Page } from '@playwright/test'
+import { compileContent } from '../../src/content-pipeline/index.ts'
+import { conversationNode, fixtureContentWith } from '../content-pipeline/fixture.ts'
 import { readsLeftToRight, startsOnTheRight } from './direction.ts'
 import { listen } from './listening.ts'
 import {
@@ -184,9 +187,11 @@ test('with listening switched off the page starts at the text and the items', as
   await answerItems(page, () => 'right')
   await expect(conversationResult(page)).toContainText('4 of 4 right at the first try')
 
-  // Switched on again, the recording is back.
+  // Switched on again, the recording is back as a step. The learner stays where they are.
   await listening.check()
   await expect(steps(page).getByRole('listitem')).toHaveText([/Listen/, /Answer/])
+  await expect(steps(page).getByRole('button', { name: /Answer/ })).toHaveAttribute('aria-current', 'step')
+  await expect(conversationResult(page)).toBeVisible()
   await openStep(page, 'Listen')
   await expect(page.getByRole('button', { name: 'Play the recording' })).toBeVisible()
 })
@@ -332,6 +337,53 @@ test('an item is answered from the keyboard: Enter checks the answer and goes on
 
   await expect(numberOfItem(page)).toHaveText('Question 2 of 4')
   await expect(numberOfItem(page)).toBeFocused()
+})
+
+test('the items of a B1 conversation are German in every language, with Richtig and Falsch as on the exam', async ({
+  page,
+}) => {
+  // The fixture's published conversation is A1. A B1 one, as the content pipeline compiles it, is given to the page
+  // in place of the index and of its own file: Anna and Tom count sentences, and every statement about them is right.
+  const id = 'conversation-fixture-unwritten'
+  const content = await fixtureContentWith({
+    [`nodes/conversation/${id}.yaml`]: () =>
+      conversationNode({ chapter: 'fixture-unwritten', level: 'B1', lines: 14, items: 6 }),
+  })
+  const { bundle } = await compileContent(content, { requireAudio: false })
+  await rm(content, { recursive: true })
+  const node = bundle?.nodes.find((candidate) => candidate.id === id)
+  if (!bundle || !node) throw new Error('the B1 conversation does not compile')
+  await page.route('**/content/index.json', (route) => route.fulfill({ json: bundle.index }))
+  await page.route(`**/content/nodes/${id}.json`, (route) => route.fulfill({ json: node }))
+
+  await page.goto(`./#/node/${id}`)
+  await page.getByRole('button', { name: 'Go to the questions' }).click()
+
+  // The statement is German, marked as German, and so are its two answers.
+  await expect(numberOfItem(page)).toHaveText('Question 1 of 6')
+  const statement = main(page).locator('.question-sentence [lang="de"]')
+  await expect(statement).toHaveText('Anna sagt Satz eins.')
+  await expect(statement).toHaveAttribute('dir', 'ltr')
+  await expect(main(page).getByRole('radio', { name: 'Richtig', exact: true })).toBeVisible()
+  await main(page).getByRole('radio', { name: 'Falsch', exact: true }).check()
+  await page.getByRole('button', { name: 'Check', exact: true }).click()
+  await expect(feedback(page)).toContainText('Your answer is wrong')
+  await expect(feedback(page).locator('.answer-given')).toContainText('Falsch')
+  await expect(feedback(page).locator('.answer-right')).toContainText('Richtig')
+  await expect(feedback(page).getByText('Anna Das ist Satz eins.')).toBeVisible()
+
+  // In Persian the item stays German, as in the exam; only the page around it changes.
+  await page.getByRole('button', { name: 'فارسی' }).click()
+  await expect(statement).toHaveText('Anna sagt Satz eins.')
+  expect(await readsLeftToRight(statement)).toBe(true)
+  await expect(feedback(page).locator('.answer-right')).toContainText('Richtig')
+  await page.getByRole('button', { name: 'بعدی', exact: true }).click()
+
+  // The choice offers its three options in German.
+  await expect(main(page).locator('.question-sentence [lang="de"]')).toHaveText('Wer sagt Satz zwei?')
+  for (const option of ['Tom', 'Anna', 'Niemand']) {
+    await expect(main(page).getByRole('radio', { name: option, exact: true })).toBeVisible()
+  }
 })
 
 // --- Kept on the device ---
