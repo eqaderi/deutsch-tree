@@ -248,3 +248,18 @@ export function changeReviewedNode(change: (node: LooseNode) => void): (text: st
 export const withoutReviewRecord = changeNode((node) => {
   delete node.review
 })
+
+/** The problems of the fixture content with its published conversation changed, as place and message. Its recordings are not asked for. */
+export async function conversationProblemsWith(change: Parameters<typeof changeReviewedNode>[0]) {
+  const content = await fixtureContentWith({ [CONVERSATION]: changeReviewedNode(change) })
+  const { report } = await compileContent(content, { requireAudio: false })
+  return report.errors.map(({ where, message }) => ({ where, message }))
+}
+
+/** The problems of the fixture content with one more conversation (`conversationNode`), as file, place and message. */
+export async function problemsWithAnotherConversation(options: Parameters<typeof conversationNode>[0]) {
+  const file = `nodes/conversation/conversation-${options.chapter}.yaml`
+  const content = await fixtureContentWith({ [file]: () => conversationNode(options) })
+  const { report } = await compileContent(content, { requireAudio: false })
+  return report.errors.map(({ file, where, message }) => ({ file, where, message }))
+}
