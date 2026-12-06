@@ -11,6 +11,7 @@
 import { expect, test } from 'vitest'
 import type { Random, ReviewSettings } from '../../src/learning-engine/index.ts'
 import {
+  formatReviewLoad,
   type Learner,
   type ReviewLoad,
   type SimulatedNode,
@@ -40,6 +41,7 @@ const vocabulary = (words: number, roundSize = 15): SimulatedNode => ({ kind: 'v
 const grammar = (roundSize = 10, questions = roundSize): SimulatedNode => ({ kind: 'grammar', questions, roundSize })
 const phrases = (roundSize = 10, questions = roundSize): SimulatedNode => ({ kind: 'phrases', questions, roundSize })
 const examPart: SimulatedNode = { kind: 'exam-part' }
+const conversation: SimulatedNode = { kind: 'conversation' }
 
 /** A learner who never misses, at two nodes a day. */
 const perfect = (days: number): Learner => ({ days, nodesPerDay: 2, missShare: 0 })
@@ -98,6 +100,63 @@ test('an exam part is one of the two nodes of its day and puts nothing into revi
   const load = simulate(tree, perfect(10), seededRandom(1))
 
   expect(daysWithQuestions(load)).toEqual({ 4: 5, 6: 7 })
+})
+
+test('a conversation is one of the two nodes of its day and comes back as a node check of three questions', () => {
+  const tree = [conversation, examPart, conversation, vocabulary(5)]
+
+  const load = simulate(tree, perfect(180), seededRandom(1))
+
+  // The first conversation on day 1; the second one and the five words on day 2.
+  expect(daysWithQuestions(load)).toEqual({ 4: 3, 5: 8, 11: 3, 12: 8, 32: 3, 33: 8, 92: 3, 93: 8 })
+  expect(load.nodesDone).toBe(4)
+  expect(load.averageOf).toEqual({ word: 20 / 180, 'node-check': 24 / 180, 'missed-question': 0 })
+})
+
+test('a missed line puts the check of its conversation back to the first step, and is no missed question', () => {
+  // The first answer of the first check is missed, all others are right.
+  const load = simulate([conversation], asTold(40), missingAt(1))
+
+  // Day 4: the check, missed. Day 5: the check again, right. Then the check 3, 7 and 21 days later.
+  expect(daysWithQuestions(load)).toEqual({ 4: 3, 5: 3, 8: 3, 15: 3, 36: 3 })
+  expect(load.averageOf).toEqual({ word: 0, 'node-check': 15 / 40, 'missed-question': 0 })
+  expect(load.answered).toBe(15)
+  expect(load.missed).toBe(1)
+})
+
+test('a learner who does the conversations beside the nodes of the day does a conversation on the day its chapter ends', () => {
+  const tree = [grammar(), grammar(), conversation, vocabulary(5), conversation, conversation, grammar()]
+
+  const amongTheNodes = simulate(tree, perfect(6), seededRandom(1))
+  const beside = simulate(tree, { ...perfect(6), conversationsBeside: true }, seededRandom(1))
+
+  // Two nodes a day, a conversation being one: the two grammar nodes, then the conversation and the words,
+  // then two conversations.
+  expect(amongTheNodes.dueEachDay).toEqual([0, 0, 0, 6, 8, 6])
+  expect(amongTheNodes.nodesDone).toBe(7)
+  // Beside them: day 1 has the two grammar nodes and the conversation that follows them; day 2 the words,
+  // the two conversations after them and the last grammar node.
+  expect(beside.dueEachDay).toEqual([0, 0, 0, 9, 14, 0])
+  expect(beside.nodesDone).toBe(7)
+  expect(beside.conversations.done).toBe(3)
+})
+
+test('it reports how many conversations the learner did, and how much of the average their checks bring', () => {
+  // Day 1: a conversation and a grammar node. Day 2: the same; the last conversation is not reached.
+  const short = simulate([conversation, grammar(), conversation, grammar(), conversation], perfect(2), seededRandom(1))
+  expect(short.conversations).toEqual({ done: 2, average: 0 })
+
+  const longer = simulate([conversation, grammar(), conversation], perfect(180), seededRandom(1))
+  // Four checks of each of the three nodes in 180 days: two of them are conversations.
+  expect(longer.averageOf['node-check']).toBe(36 / 180)
+  expect(longer.conversations).toEqual({ done: 2, average: 24 / 180 })
+  // A tree without a conversation has none to report.
+  expect(simulate([grammar(), vocabulary(5)], perfect(30), seededRandom(1)).conversations).toEqual({
+    done: 0,
+    average: 0,
+  })
+  expect(formatReviewLoad(longer, perfect(180), SETTINGS)).toContain('Nodes done: 3, 2 of them conversations')
+  expect(formatReviewLoad(longer, perfect(180), SETTINGS)).toContain('node checks 0.2 (0.1 of that from conversations)')
 })
 
 test('the learner stops at the last day: nodes that were not reached are not done', () => {
