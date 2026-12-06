@@ -1377,6 +1377,16 @@ items:
 - **Reviewed blind as a whole** ("Review before publishing"): the lines
   decide every item, so a changed line or a changed item needs a new review
   of all its items.
+- **It comes back in review by its lines.** A done conversation is checked
+  on later days by three of its lines: one is heard and its meaning chosen,
+  one is heard and typed, one is said in German from its translation. The
+  pipeline makes these questions from the lines; nobody writes them, and no
+  review covers them. Only a line of eight words at most can be typed by
+  ear, so give every conversation a few short lines: one with none is never
+  asked to type, and a learner who reads in simple German, who has no
+  translations, is then not asked about it at all. The translations of the
+  lines are the meanings that are chosen from, so two lines should not read
+  alike in English or in Persian.
 - **The page is not built yet** (spec #248): until then a published
   conversation shows its title and its `setting` line, and the tree shows it
   as a row with its kind label.
