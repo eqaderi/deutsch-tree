@@ -4,10 +4,10 @@
  * given so far. One conversation is kept: the one answered last. It goes
  * when its items end, or when the learner answers in another conversation.
  *
- * It is kept as a round is (`roundInProgress.ts`), beside it: a matter of
- * this device and no progress, under its own storage key and not in the
- * progress store, so the progress file does not hold it. The learning engine
- * decides whether what was kept can go on (`keptConversation`).
+ * It is kept as a round is (`roundInProgress.ts`), beside it and in a place
+ * of its own (`keptInProgress.ts`): a matter of this device and no progress.
+ * The learning engine decides whether what was kept can go on
+ * (`keptConversation`).
  *
  * What is kept holds the items as they were asked, in every language, so a
  * change of language keeps the place. A change to the shape of an item or of
@@ -16,32 +16,21 @@
  */
 import type { ConversationItem } from '../content-model/index.ts'
 import { type ConversationRun, conversationEnded, keptConversation } from '../learning-engine/index.ts'
+import { keptInProgress } from './keptInProgress.ts'
 
 /** Where the conversation is kept in the browser's storage. */
 export const CONVERSATION_KEY = 'deutsch-tree.conversation-in-progress'
 const KEPT_VERSION = 1
+const kept = keptInProgress<ConversationRun>(CONVERSATION_KEY, KEPT_VERSION, 'run')
 
 /** The items of a conversation as they are kept: the text that the storage holds for them. */
-export function conversationText(nodeId: string, run: ConversationRun, listening: boolean): string {
-  return JSON.stringify({ version: KEPT_VERSION, node: nodeId, run, listening })
-}
+export const conversationText = kept.text
 
 /** A conversation that was kept, as it goes on. */
 export interface ConversationInProgress {
   run: ConversationRun
   /** Whether listening was switched on for this conversation when it was kept. */
   listening: boolean
-}
-
-/** What the storage holds, if it is a record at all. */
-function read(): Record<string, unknown> | undefined {
-  try {
-    const kept: unknown = JSON.parse(localStorage.getItem(CONVERSATION_KEY) ?? 'null')
-    return typeof kept === 'object' && kept !== null ? (kept as Record<string, unknown>) : undefined
-  } catch {
-    // Storage that cannot be read, or text that is no JSON: there is no conversation to go on with.
-    return undefined
-  }
 }
 
 /**
@@ -54,9 +43,9 @@ export function conversationInProgress(
   nodeId: string,
   items: readonly ConversationItem[],
 ): ConversationInProgress | undefined {
-  const kept = read()
-  const run = kept?.version === KEPT_VERSION && kept.node === nodeId ? keptConversation(kept.run, items) : undefined
-  return run && { run, listening: kept?.listening !== false }
+  const found = kept.of(nodeId)
+  const run = found && keptConversation(found.run, items)
+  return run && { run, listening: found.listening }
 }
 
 /**
@@ -68,24 +57,9 @@ export function conversationInProgress(
  * What was kept of this conversation before is then dropped.
  */
 export function keepConversation(nodeId: string, run: ConversationRun, listening: boolean): void {
-  if (run.answered.length === 0 || conversationEnded(run)) {
-    forgetConversation(nodeId)
-    return
-  }
-  try {
-    localStorage.setItem(CONVERSATION_KEY, conversationText(nodeId, run, listening))
-  } catch {
-    // Storage is full or switched off: the conversation goes on, and is lost with the page as it was before.
-  }
+  if (run.answered.length === 0 || conversationEnded(run)) forgetConversation(nodeId)
+  else kept.keep(nodeId, run, listening)
 }
 
 /** Drops what was kept of this conversation: it has ended, or the learner starts again. Another one's stays. */
-export function forgetConversation(nodeId: string): void {
-  const kept = read()
-  if (kept !== undefined && kept.node !== nodeId) return
-  try {
-    localStorage.removeItem(CONVERSATION_KEY)
-  } catch {
-    // Nothing to drop.
-  }
-}
+export const forgetConversation = kept.forget
