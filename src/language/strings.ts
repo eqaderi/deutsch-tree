@@ -352,6 +352,12 @@ export const en = {
   todaysPracticeIntro:
     'What you have learned comes back here after some days: the words and some questions of the topics you have done, and the questions you missed.',
   nothingDue: 'There is nothing to repeat today.',
+  /**
+   * In place of that line, under the listening switch, while something is due that can only be asked by ear
+   * and the listening questions are switched off: the check of a conversation, for a learner who reads German.
+   */
+  restNeedsListening:
+    'The rest of today’s practice is asked by ear. Switch the listening questions on to go on with it.',
   sessionFinished: 'Session finished',
   /** `days` is after how many days a miss is due again: the first gap of the review settings. */
   sessionCounts: (days: number) =>

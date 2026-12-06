@@ -58,19 +58,25 @@ interface Drawn {
  * visit draws a new one from what is still due.
  */
 export function TodaysPracticePage() {
-  const { strings } = useLanguage()
+  const { language, strings } = useLanguage()
   const { nodes } = use(loadIndex())
   const progress = useProgress()
   // Topics done before review existed come in first, a few a day, so that this session can ask about them.
   const [entering] = useState(() => olderNodesEnter(nodes, progress))
   if (entering) use(entering)
+  // A session is drawn from what can be asked as things stand: with listening on or off, in this language.
   const draw = (number: number, from: Progress, listening: boolean): Drawn => ({
     number,
-    things: drawSession(reviewable(nodes, from), today(), Math.random),
+    things: drawSession(reviewable(nodes, from, { listening, language }), today(), Math.random),
     listening,
   })
   // Drawn once, here and not in the part below that waits for the topics: what was drawn must not change while they load.
   const [drawn, setDrawn] = useState(() => draw(1, progress, true))
+  // The learner used a switch (listening, or the language): what is still due is drawn again, the other way.
+  const askAnew = (listening: boolean) => setDrawn({ ...draw(drawn.number + 1, progress, listening), bySwitch: true })
+  // Something is due and none of it was drawn: it needs a recording, and the listening questions are switched off.
+  const waitsForListening =
+    !drawn.listening && drawn.things.length === 0 && questionsDue(reviewable(nodes, progress), today()) > 0
 
   return (
     <main className="wrap">
@@ -80,7 +86,11 @@ export function TodaysPracticePage() {
         <h1>{strings.todaysPractice}</h1>
       </header>
       {drawn.things.length === 0 ? (
-        <NothingDue nodes={nodes} />
+        <>
+          {/* The switch stays in reach: switched on, what waits is asked. */}
+          {waitsForListening && <ListeningSwitch on={drawn.listening} onChange={askAnew} />}
+          <NothingDue nodes={nodes} waitsForListening={waitsForListening} />
+        </>
       ) : (
         <Suspense fallback={<p className="secondary">{strings.loading}</p>}>
           <SessionRun
@@ -89,7 +99,7 @@ export function TodaysPracticePage() {
             nodes={nodes}
             onAnother={() => setDrawn(draw(drawn.number + 1, progress, drawn.listening))}
             // Every answer is saved as it is given, so a session drawn again asks what is still due, the other way.
-            onAskAnew={(listening) => setDrawn({ ...draw(drawn.number + 1, progress, listening), bySwitch: true })}
+            onAskAnew={askAnew}
           />
         </Suspense>
       )}
@@ -120,7 +130,8 @@ interface SessionRunProps {
 /**
  * One session, from its first question to its result. It loads the topics
  * whose things it asks about, and their listening questions, which are a
- * file of their own.
+ * file of their own. A conversation is asked by the questions made from its
+ * lines alone, so only that file of it is loaded, not its page.
  *
  * The session asks what can be asked in the language it began in. When the
  * language changes and a question still to come cannot be asked in the new
@@ -131,19 +142,18 @@ function SessionRun({ drawn, nodes, onAnother, onAskAnew }: SessionRunProps) {
   const { language, strings } = useLanguage()
   const progress = useProgress()
   const ids = [...new Set(drawn.things.map((thing) => thing.nodeId))]
-  const contents = use(loadNodes(ids))
+  const conversations = new Set(nodes.filter((node) => node.kind === 'conversation').map((node) => node.id))
+  const contents = use(loadNodes(ids.filter((id) => !conversations.has(id))))
   const practices = use(loadPractices(ids))
   /** What the session needs of each topic, with the made questions that can be asked with listening on or off. */
   const sourcesWith = (listening: boolean): Record<string, SessionSource> =>
     Object.fromEntries(
-      contents.map((node, index) => [
-        node.id,
-        {
-          pool: poolOf(node),
-          recogniseOnly: node.recogniseOnly,
-          made: askable(practices[index]?.questions ?? [], { listening, language }),
-        },
-      ]),
+      ids.map((id, index): [string, SessionSource] => {
+        const made = askable(practices[index]?.questions ?? [], { listening, language })
+        if (conversations.has(id)) return [id, { pool: [], recogniseOnly: false, conversation: true, made }]
+        const node = contents.find((one) => one.id === id)
+        return [id, { pool: poolOf(node), recogniseOnly: node?.recogniseOnly ?? false, made }]
+      }),
     )
   const [run, setRun] = useState(
     (): SessionTaken => ({
@@ -188,7 +198,8 @@ function SessionRun({ drawn, nodes, onAnother, onAskAnew }: SessionRunProps) {
     )
   }
 
-  const stillDue = questionsDue(reviewable(nodes, progress), today())
+  // What is still due and can be asked as things stand: another session would ask it.
+  const stillDue = questionsDue(reviewable(nodes, progress, { listening: drawn.listening, language }), today())
   const next = nextRecommended(nodes, progress)
   return (
     <RoundResultView
@@ -216,14 +227,25 @@ function SessionRun({ drawn, nodes, onAnother, onAskAnew }: SessionRunProps) {
   )
 }
 
-/** The page when there is nothing to ask: it says so, and offers the next topic. */
-function NothingDue({ nodes }: { nodes: NodeSummary[] }) {
+/**
+ * The page when there is nothing to ask: it says so, and offers the next
+ * topic. With `waitsForListening`, something is due that can only be asked
+ * by ear, while the listening questions are switched off: the page says
+ * that in place of "nothing to repeat", which would not be true.
+ */
+function NothingDue({ nodes, waitsForListening = false }: { nodes: NodeSummary[]; waitsForListening?: boolean }) {
   const { strings } = useLanguage()
   const next = nextRecommended(nodes, useProgress())
   return (
     <section className="panel message">
-      <p>{strings.nothingDue}</p>
-      <p className="secondary">{strings.todaysPracticeIntro}</p>
+      {waitsForListening ? (
+        <p>{strings.restNeedsListening}</p>
+      ) : (
+        <>
+          <p>{strings.nothingDue}</p>
+          <p className="secondary">{strings.todaysPracticeIntro}</p>
+        </>
+      )}
       {next && <NextTopicName node={next} heading="h2" />}
       <div className="result-actions">
         {next && <NextTopicLink node={next} main />}

@@ -265,6 +265,7 @@ export const de: Strings = {
   todaysPracticeIntro:
     'Was du gelernt hast, kommt nach einigen Tagen hier wieder: die Wörter und einige Fragen aus fertigen Themen und die Fragen, die falsch waren.',
   nothingDue: 'Heute gibt es nichts zu wiederholen.',
+  restNeedsListening: 'Der Rest von heute ist zum Hören. Schalte die Fragen zum Hören ein, dann geht es weiter.',
   sessionFinished: 'Diese Übung ist fertig',
   sessionCounts: (days) =>
     `Jede Antwort ist gespeichert. Was richtig war, kommt später wieder. Was falsch war, kommt ${days === 1 ? 'morgen' : `in ${days} Tagen`} wieder.`,

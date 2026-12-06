@@ -12,12 +12,14 @@ import { promptText } from './QuestionView.tsx'
  * What a report says about a question: its id inside the node and its
  * prompt: German, or for a word asked for in German its meaning in each
  * language. An item of a practice task is named with its task: "t1/i3".
- * A made question also gives its type, which says what it was made from.
+ * A made question also gives its type, which says what it was made from, and
+ * one made from a line of a conversation the place of that line, from 0.
  */
 export interface ReportedQuestion {
   id: string
   prompt: string | Localised
   type?: Question['type']
+  line?: number
 }
 
 const NEW_ISSUE = 'https://github.com/eqaderi/deutsch-tree/issues/new'
@@ -25,10 +27,11 @@ const NEW_ISSUE = 'https://github.com/eqaderi/deutsch-tree/issues/new'
 /**
  * What a made question was made from, and what kind of question it is, as a
  * report names them: a made question is no question of the node's file, so
- * a maintainer finds it by the example or the word. Undefined for a written
- * question.
+ * a maintainer finds it by the example or the word, and a question of the
+ * check of a conversation by its line, which is counted from 1 as an item of
+ * the conversation counts it. Undefined for a written question.
  */
-function madeFrom(question: ReportedQuestion): { source: 'Example' | 'Word'; kind: string } | undefined {
+function madeFrom(question: ReportedQuestion): { source: 'Example' | 'Word'; kind: string; line?: number } | undefined {
   const made =
     question.type !== undefined && question.type in MADE_QUESTIONS ? (question.type as MadeQuestion['type']) : undefined
   if (!made) return undefined
@@ -37,33 +40,46 @@ function madeFrom(question: ReportedQuestion): { source: 'Example' | 'Word'; kin
     source: from === 'word' ? 'Word' : 'Example',
     // The one made question that is not heard is the sentence to say in German.
     kind: heard ? 'listening question' : '“say it in German” question',
+    ...(question.line === undefined ? {} : { line: question.line + 1 }),
+  }
+}
+
+/** The two lines of a report that say what a made question was made from, and the title of the report. */
+function reportOfMade(made: NonNullable<ReturnType<typeof madeFrom>>, nodeId: string, prompt: string) {
+  if (made.line !== undefined) {
+    return {
+      lines: [`A ${made.kind}, made from this line of the conversation`, `Line ${made.line}: ${prompt}`],
+      title: `Problem with the ${made.kind} about line ${made.line} of ${nodeId}`,
+    }
+  }
+  return {
+    lines: [`A ${made.kind}, made from this ${made.source.toLowerCase()} of the topic`, `${made.source}: ${prompt}`],
+    title: `Problem with the ${made.kind} about “${prompt}” of ${nodeId}`,
   }
 }
 
 /**
  * The address of a new issue in the project, pre-filled so that it names the
  * node and the question; for a made question, the node and the example or
- * the word it was made from. The text is English in every language: it is
- * written for the maintainers, and the learner adds to it in any language.
+ * the word it was made from, or the conversation and its line. The text is
+ * English in every language: it is written for the maintainers, and the
+ * learner adds to it in any language.
  */
 export function reportProblemUrl(nodeId: string, question: ReportedQuestion, language: Language): string {
-  const made = madeFrom(question)
   const prompt = promptText(question, language)
+  const from = madeFrom(question)
+  const made = from && reportOfMade(from, nodeId, prompt)
   const body = [
     `Topic: ${nodeId}`,
     `Question: ${question.id}`,
-    ...(made
-      ? [`A ${made.kind}, made from this ${made.source.toLowerCase()} of the topic`, `${made.source}: ${prompt}`]
-      : [`Prompt: ${prompt}`]),
+    ...(made ? made.lines : [`Prompt: ${prompt}`]),
     `Language of the page: ${language}`,
     '',
     'What is wrong with this question?',
     '',
     '',
   ].join('\n')
-  const title = made
-    ? `Problem with the ${made.kind} about “${prompt}” of ${nodeId}`
-    : `Problem with question ${question.id} of ${nodeId}`
+  const title = made ? made.title : `Problem with question ${question.id} of ${nodeId}`
   const fields = new URLSearchParams({ title, body })
   return `${NEW_ISSUE}?${fields}`
 }
