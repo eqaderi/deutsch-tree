@@ -827,10 +827,11 @@ The rules are in the learning engine, like every rule. The tree
     the made questions of a grammar node ("Listening questions are made
     questions" above), made from lines; each names its line (`line`, from
     0). Nothing is recorded for them and no review record covers them.
-  - *The check* (`questionsOfConversationCheck`, for a `SessionSource` with
-    `conversation: true`, which `conversationSource(made)` builds) asks three of them from three different lines, in
-    this order: a line to hear and choose the meaning of, a line to hear and
-    type, a line to say in German. The dice choose the lines anew for each
+  - *The check* (`questionsOfConversationCheck` in `conversation.ts`, for a
+    `SessionSource` with `conversation: true`, which
+    `conversationSource(made)` builds) asks three of them from three
+    different lines, in this order: a line to hear and choose the meaning
+    of, a line to hear and type, a line to say in German. The dice choose the lines anew for each
     check, and the first check asks them like every later one. A
     conversation with no line of eight words at most gets a second "hear and
     choose" in place of the line to type.
@@ -908,9 +909,9 @@ The rules are in the learning engine, like every rule. The tree
 - The panel of the next topic also holds today's practice while something is
   due: the number of questions (`questionsDue(reviewable(nodes, progress,
   asking), today())`, asked as a new visit asks: with listening on, in the
-  learner's language) and the button to `#/practice`. With nothing due the panel
-  shows only the next topic. It is one panel, and today's practice gets no
-  panel of its own.
+  learner's language) and the button to `#/practice`. With nothing due the
+  panel shows only the next topic. It is one panel, and today's practice
+  gets no panel of its own.
 - A row of a topic, in the tree or in another list, is `NodeRow`
   (`src/app/NodeRow.tsx`). A done topic that needs another look
   (`needsAnotherLook`) carries those words in its row, inside the link to
