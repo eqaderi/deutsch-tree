@@ -199,11 +199,43 @@ test('a done node with saved misses and no check enters like the others, and kee
   expect(due(after, DAY)).toBe(1 + questionsPerCheck)
 })
 
-test('a done conversation does not wait to enter review, and takes no place of the day: its check is not built yet', () => {
+test('a conversation done before its check existed enters as older done nodes do: in its turn, due that day, and without a pool', () => {
   const nodes = curriculum('A1 grammar grammar-001', 'A1 conversation conversation-a1', 'A1 grammar grammar-002')
+  // As the app saved it before a done conversation entered review: done, and nothing in review.
   const progress = before('grammar-001', 'conversation-a1', 'grammar-002')
 
-  expect(olderNodesEntering(nodes, progress, DAY).map((node) => node.id)).toEqual(['grammar-001', 'grammar-002'])
-  const after = enterOlderNodes(progress, nodes, { ...POOLS, 'conversation-a1': questions(10) }, DAY)
-  expect(thingsInReview(after).map((thing) => thing.nodeId)).toEqual(['grammar-001', 'grammar-002'])
+  expect(olderNodesEntering(nodes, progress, DAY).map((node) => node.id)).toEqual([
+    'grammar-001',
+    'conversation-a1',
+    'grammar-002',
+  ])
+  // A conversation has no pool, and needs none to enter.
+  const after = enterOlderNodes(progress, nodes, POOLS, DAY)
+
+  expect(thingsInReview(after).map((thing) => `${thing.nodeId} ${thing.kind}`)).toEqual([
+    'grammar-001 node-check',
+    'conversation-a1 node-check',
+    'grammar-002 node-check',
+  ])
+  expect(after.review['conversation-a1']?.check?.review).toEqual({ step: firstStepWhenNotMissed, due: DAY })
+  expect(after.olderNodes).toEqual({ day: DAY, entered: 3 })
+  expect(olderNodesEntering(nodes, after, DAY + 1)).toEqual([])
+})
+
+test('a conversation takes one of the day’s five places, and one that is not done or not published never enters', () => {
+  const nodes = curriculum(
+    'A1 conversation conversation-a1',
+    'A1 conversation conversation-a2 soon',
+    'A1 conversation conversation-a3',
+    ...NODES.map((node) => `${node.level} ${node.kind} ${node.id}${node.status === 'published' ? '' : ' soon'}`),
+  )
+  const progress = before('conversation-a1', 'conversation-a2', ...WITH_POOL)
+
+  expect(olderNodesEntering(nodes, progress, DAY).map((node) => node.id)).toEqual([
+    'conversation-a1',
+    'grammar-001',
+    'grammar-002',
+    'vocabulary-home',
+    'phrases-greeting',
+  ])
 })

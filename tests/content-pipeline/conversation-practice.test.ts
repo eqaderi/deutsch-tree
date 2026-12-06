@@ -99,9 +99,7 @@ test('a conversation gets a "hear and type" only for a line of eight words at mo
   // The third line has nine words and the sixth has ten.
   expect(typed.map((question) => question.prompt)).toEqual([LINES[0], LINES[1], LINES[3], LINES[4], LINES[6]])
   expect(typed.map((question) => question.line)).toEqual([0, 1, 3, 4, 6])
-  expect(typed.map((question) => question.audio)).toEqual(
-    [0, 1, 3, 4, 6].map((line) => content?.lines[line]?.audio),
-  )
+  expect(typed.map((question) => question.audio)).toEqual([0, 1, 3, 4, 6].map((line) => content?.lines[line]?.audio))
 })
 
 test('a conversation gets one "say it in German" per line, from its translation in each language that has one', async () => {

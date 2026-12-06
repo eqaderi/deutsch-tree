@@ -213,11 +213,14 @@ test('the end of a conversation counts its items and the conversation for the da
   expect(lastDays(done, DAY)).toEqual([{ day: DAY, questions: 4, nodes: 1 }])
 })
 
-test('nothing of a conversation is saved as a missed question, and it does not enter review', () => {
+test('no item of a conversation is saved as a missed question: only its node check is in review', () => {
   const done = applyConversation(emptyProgress(), 'conversation-verbs', endedWithMisses(), DAY)
 
-  expect(done.review).toEqual({})
-  expect(thingsInReview(done)).toEqual([])
+  // What the check asks, and what its answers do: conversation-check.test.ts.
+  expect(thingsInReview(done).map((thing) => `${thing.nodeId} ${thing.kind}`)).toEqual([
+    'conversation-verbs node-check',
+  ])
+  expect(done.review['conversation-verbs']?.questions).toBeUndefined()
   expect(weakPoints(done)).toEqual([])
   expect(done.heard).toEqual([])
 })

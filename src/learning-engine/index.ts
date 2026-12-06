@@ -637,16 +637,6 @@ export function isHeardQuestion(question: Question): boolean {
   return isMade(question) && MADE_QUESTIONS[question.type].heard
 }
 
-/**
- * Whether a question shows the translation of a sentence. Simple German has
- * none, so a learner who reads in German is not asked it. (A word is asked:
- * its meaning in German is its definition. And a sentence can be heard and
- * typed: that needs no translation.)
- */
-function isTranslated(question: Question): boolean {
-  return isMade(question) && MADE_QUESTIONS[question.type].translated
-}
-
 /** Whether a made question was made from an example of its node, and so has the sentence and its meaning for a reason. */
 export function isMadeFromExample(question: Question): boolean {
   return isMade(question) && MADE_QUESTIONS[question.type].madeFrom === 'example'
@@ -730,10 +720,20 @@ export interface Asking {
  * Give a round or a session the made questions that this lets through.
  */
 export function askable<Q extends Question>(questions: readonly Q[], asking: Asking): Q[] {
-  return questions.filter(
-    (question) =>
-      (asking.listening || !isHeardQuestion(question)) && (asking.language !== 'de' || !isTranslated(question)),
-  )
+  return questions.filter((question) => !isMade(question) || canBeAskedNow(question.type, asking))
+}
+
+/**
+ * Whether a made question of this type can be asked as things stand: the
+ * rule of `askable`, for a type. A type that plays a recording is not asked
+ * with listening switched off. A type that shows the translation of a
+ * sentence is not asked in simple German, which has none. (A word is asked:
+ * its meaning in German is its definition. And a sentence can be heard and
+ * typed: that needs no translation.)
+ */
+function canBeAskedNow(type: MadeQuestion['type'], asking: Asking): boolean {
+  const { heard, translated } = MADE_QUESTIONS[type]
+  return (asking.listening || !heard) && (asking.language !== 'de' || !translated)
 }
 
 /**
@@ -2288,11 +2288,7 @@ function enterReviewAs(progress: Progress, nodeId: string, pool: readonly Questi
   if (!isDone(progress, nodeId) || pool.length === 0) return progress
   const ofNode = progress.review[nodeId] ?? {}
   const words = [...new Set(pool.flatMap((question) => (isAboutAWord(question) ? [question.word] : [])))]
-  if (words.length === 0) {
-    if (ofNode.check) return progress
-    const withCheck: NodeReview = { ...ofNode, check: { review: first, asked: [], missed: 0 } }
-    return { ...progress, review: { ...progress.review, [nodeId]: withCheck } }
-  }
+  if (words.length === 0) return withNodeCheck(progress, nodeId, first)
   const entering = Object.fromEntries(
     words.filter((word) => ofNode.words?.[word] === undefined).map((word) => [word, first]),
   )
@@ -2412,16 +2408,47 @@ export function roundResult(round: Round): RoundResult {
  * each once, however often it came back, with the conversation when this
  * made it done (`lastDays`).
  *
- * That is all it does. An item cannot be asked without its talk, so a missed
- * item is saved nowhere: it is no weak point and nothing of the conversation
- * enters review here. Un-marking works as for any node (`unmarkDone`).
+ * A done conversation is in review as a node check, like a done grammar
+ * node: it enters here, first due after the gap of a thing that was not
+ * missed (3 days). Its check asks three questions made from its lines
+ * (`SessionSource.conversation`). A check that the conversation has already
+ * stays where it stands; but the learner has just gone through the talk
+ * again, so the mark "needs another look" goes, as it goes at the end of a
+ * new round of a node (`needsAnotherLook`).
+ *
+ * An item cannot be asked without its talk, so a missed item is saved
+ * nowhere: it is no missed question and no weak point. Un-marking works as
+ * for any node (`unmarkDone`), and takes the check out of review.
  *
  * A run that has not ended changes nothing, and neither does one without
  * items, which has taught nothing.
  */
-export function applyConversation(progress: Progress, nodeId: string, run: ConversationRun, day: Day): Progress {
+export function applyConversation(
+  progress: Progress,
+  nodeId: string,
+  run: ConversationRun,
+  day: Day,
+  settings: ReviewSettings = REVIEW_SETTINGS,
+): Progress {
   if (!conversationEnded(run) || run.items.length === 0) return progress
-  return applyAttempt(progress, nodeId, { passed: true, total: run.items.length }, day)
+  const done = applyAttempt(progress, nodeId, { passed: true, total: run.items.length }, day)
+  const ofNode = done.review[nodeId]
+  if (!ofNode?.check) return withNodeCheck(done, nodeId, nodeCheckEnteringReview(day, settings))
+  if (ofNode.check.missed === 0) return done
+  // The count of checks with a miss starts again.
+  return { ...done, review: { ...done.review, [nodeId]: { ...ofNode, check: { ...ofNode.check, missed: 0 } } } }
+}
+
+/**
+ * The progress with the node check of a done node in review, entering as
+ * `first` says. A check that the node has already stays where it stands,
+ * and a node that is not done gets none.
+ */
+function withNodeCheck(progress: Progress, nodeId: string, first: Review): Progress {
+  const ofNode = progress.review[nodeId] ?? {}
+  if (!isDone(progress, nodeId) || ofNode.check) return progress
+  const withCheck: NodeReview = { ...ofNode, check: { review: first, asked: [], missed: 0 } }
+  return { ...progress, review: { ...progress.review, [nodeId]: withCheck } }
 }
 
 // ---------------------------------------------------------------------------
@@ -2733,10 +2760,28 @@ export function applyPracticeAnswer(
  * saved. `questionsDue(reviewable(nodes, progress), day)` is the number that
  * the tree shows, and `drawSession(reviewable(nodes, progress), day, random)`
  * the things of one session.
+ *
+ * With `asking`, how the learner can be asked at the moment, it leaves out
+ * what cannot be asked at all as things stand, so that a session is not
+ * filled with things it then cannot ask: the node check of a conversation,
+ * while the learner reads simple German with listening switched off. Each
+ * of its three questions needs a recording or a translation
+ * (`questionsOfConversationCheck`). Such a check stays in review and due;
+ * it is asked when one of the two changes. Everything else can be asked
+ * one way or another.
  */
-export function reviewable<Node extends CurriculumNode>(nodes: readonly Node[], progress: Progress): ThingInReview[] {
-  const published = new Set(nodes.filter((node) => node.status === 'published').map((node) => node.id))
-  return thingsInReview(progress).filter((thing) => published.has(thing.nodeId))
+export function reviewable<Node extends CurriculumNode & { kind?: NodeSummary['kind'] }>(
+  nodes: readonly Node[],
+  progress: Progress,
+  asking?: Asking,
+): ThingInReview[] {
+  const published = nodes.filter((node) => node.status === 'published')
+  const ids = new Set(published.map((node) => node.id))
+  const silent = asking !== undefined && !WAYS_OF_A_LINE.some((way) => canBeAskedNow(way, asking))
+  const conversations = new Set(published.filter((node) => node.kind === 'conversation').map((node) => node.id))
+  return thingsInReview(progress).filter(
+    (thing) => ids.has(thing.nodeId) && !(silent && thing.kind === 'node-check' && conversations.has(thing.nodeId)),
+  )
 }
 
 /** What practice of the weak points needs of a node to ask about its things in review. */
@@ -2756,6 +2801,12 @@ export interface SessionSource extends PracticeSource {
    * written only.
    */
   made?: readonly MadeQuestion[]
+  /**
+   * The node is a conversation (spec #248): it has no pool, and its node
+   * check asks three of the questions made from its lines, among `made`
+   * (`questionsOfConversationCheck`).
+   */
+  conversation?: boolean
 }
 
 /** One session of today's practice while it runs. Plain data, like the round it holds. */
@@ -2895,6 +2946,66 @@ function madeQuestionOfCheck(check: ThingInReview, source: SessionSource, random
   return candidates[Math.floor(random() * candidates.length)]
 }
 
+/**
+ * The ways the node check of a conversation asks a line, in the order in
+ * which the check asks them: by ear for its meaning, by ear to type it, and
+ * from its translation into German.
+ */
+const WAYS_OF_A_LINE = ['hear-and-choose', 'hear-and-type', 'say-it-in-german'] as const satisfies ReadonlyArray<
+  MadeQuestion['type']
+>
+
+/** The way that a check asks a second time when the conversation has no line short enough to type. */
+const WAY_WITHOUT_A_SHORT_LINE: (typeof WAYS_OF_A_LINE)[number] = 'hear-and-choose'
+
+/** The line of its conversation that a made question was made from. Undefined for a question made from an example or a word. */
+function lineOf(question: MadeQuestion): number | undefined {
+  return 'line' in question ? question.line : undefined
+}
+
+/**
+ * The questions that the node check of a conversation asks now, from the
+ * made questions of the conversation that can be asked now
+ * (`SessionSource.made`): three of them, made from three different lines,
+ * one in each way (`WAYS_OF_A_LINE`). The dice choose the lines, anew for
+ * every check; the first check asks them like every later one, since a
+ * conversation has no written question to ask first.
+ *
+ * A conversation without a line of eight words at most has nothing to type:
+ * its check asks a second "hear and choose" in that place.
+ *
+ * A way that cannot be asked as things stand is left out, and nothing takes
+ * its place: with listening switched off the check asks only the line to say
+ * in German, which needs no sound; in simple German, which has no
+ * translation, only the line to type. With both at once the check asks
+ * nothing and stays due: nothing of it is gone (`Session.gone`).
+ */
+function questionsOfConversationCheck(
+  source: SessionSource,
+  random: Random,
+  { questionsPerCheck }: ReviewSettings,
+): Question[] {
+  const made = source.made ?? []
+  const inWay = (way: MadeQuestion['type']) => made.filter((question) => question.type === way)
+  const places = WAYS_OF_A_LINE.map((way, place) => ({
+    place,
+    candidates: inWay(way === 'hear-and-type' && inWay(way).length === 0 ? WAY_WITHOUT_A_SHORT_LINE : way),
+  }))
+  // The way with the fewest lines to choose from takes its line first, so that the others still find one.
+  const taken = new Set<number | undefined>()
+  const drawn = new Map<number, Question>()
+  for (const { place, candidates } of [...places].sort(
+    (one, other) => one.candidates.length - other.candidates.length,
+  )) {
+    const free = candidates.filter((question) => !taken.has(lineOf(question)))
+    const question = free[Math.floor(random() * free.length)]
+    if (!question) continue
+    taken.add(lineOf(question))
+    drawn.set(place, question)
+  }
+  return places.flatMap(({ place }) => drawn.get(place) ?? []).slice(0, questionsPerCheck)
+}
+
 /** The questions that review asks about a thing now: one, or for a node check its three. None when the node does not have the thing any more. */
 function questionsInReview(
   thing: ThingInReview,
@@ -2904,6 +3015,7 @@ function questionsInReview(
   settings: ReviewSettings,
 ): Question[] {
   if (thing.kind !== 'node-check') return [questionInReview(thing, source)].flatMap((question) => question ?? [])
+  if (source.conversation) return questionsOfConversationCheck(source, random, settings)
   const alone = things.filter((other) => other.nodeId === thing.nodeId && other.kind === 'missed-question')
   return questionsOfCheck(thing, source, new Set(alone.map((other) => other.key)), random, settings)
 }
@@ -2932,7 +3044,8 @@ export function startSession(
     const source = sources[thing.nodeId]
     if (!source) continue
     const ofThing = questionsInReview(thing, source, things, random, settings)
-    if (ofThing.length === 0) gone.push(thing)
+    // The check of a conversation that asks nothing now can be asked another way later: it is not gone.
+    if (ofThing.length === 0 && !(source.conversation && thing.kind === 'node-check')) gone.push(thing)
     for (const question of ofThing) {
       asked.push(thing)
       questions.push(asAsked(question, random))
@@ -3114,16 +3227,15 @@ export function needsAnotherLook(progress: Progress, nodeId: string): boolean {
 type NodeOfAKind = CurriculumNode & Pick<NodeSummary, 'kind'>
 
 /** The kinds of node that are never among the done nodes from before review existed. */
-const NEVER_WAITS_FOR_REVIEW: ReadonlyArray<NodeSummary['kind']> = ['exam-part', 'conversation']
+const NEVER_WAITS_FOR_REVIEW: ReadonlyArray<NodeSummary['kind']> = ['exam-part']
 
 /**
  * Whether a node waits to enter review: it is done and could be in review,
  * and has neither words nor a node check there. That is a node done before
  * review existed, since a round puts its node into review when it ends
- * (`applyRound`). An exam part is never in review, and a node that is not
- * published cannot be asked. A conversation does not wait either: it has no
- * pool, and its node check is not built yet (spec #248); it will enter
- * review when it is done, never from here.
+ * (`applyRound`), or a conversation done before a done conversation entered
+ * review (`applyConversation`). An exam part is never in review, and a node
+ * that is not published cannot be asked.
  */
 function waitsForReview(node: NodeOfAKind, progress: Progress): boolean {
   if (node.status !== 'published' || NEVER_WAITS_FOR_REVIEW.includes(node.kind) || !isDone(progress, node.id)) {
@@ -3160,7 +3272,8 @@ export function olderNodesEntering<Node extends NodeOfAKind>(
  * node check. What it has in review already, its saved misses, stays.
  *
  * A node whose pool is not among `pools` waits, and takes none of the day's
- * places: it is the first to enter when its pool is at hand. When no node
+ * places: it is the first to enter when its pool is at hand. A conversation
+ * has no pool and needs none: it enters with its node check. When no node
  * enters, the given progress comes back as it is.
  */
 export function enterOlderNodes<Node extends NodeOfAKind>(
@@ -3173,7 +3286,11 @@ export function enterOlderNodes<Node extends NodeOfAKind>(
   let now = progress
   let entered = progress.olderNodes?.day === day ? progress.olderNodes.entered : 0
   for (const node of olderNodesEntering(nodes, progress, day, settings)) {
-    const after = enterReviewAs(now, node.id, pools[node.id] ?? [], olderNodeEnteringReview(day, settings))
+    const first = olderNodeEnteringReview(day, settings)
+    const after =
+      node.kind === 'conversation'
+        ? withNodeCheck(now, node.id, first)
+        : enterReviewAs(now, node.id, pools[node.id] ?? [], first)
     if (after !== now) entered += 1
     now = after
   }
