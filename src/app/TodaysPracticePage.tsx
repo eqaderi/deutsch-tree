@@ -74,9 +74,11 @@ export function TodaysPracticePage() {
   const [drawn, setDrawn] = useState(() => draw(1, progress, true))
   // The learner used a switch (listening, or the language): what is still due is drawn again, the other way.
   const askAnew = (listening: boolean) => setDrawn({ ...draw(drawn.number + 1, progress, listening), bySwitch: true })
-  // Something is due and none of it was drawn: it needs a recording, and the listening questions are switched off.
+  // Nothing was drawn, and with listening on something would be: it needs a recording, and the listening questions are switched off.
   const waitsForListening =
-    !drawn.listening && drawn.things.length === 0 && questionsDue(reviewable(nodes, progress), today()) > 0
+    !drawn.listening &&
+    drawn.things.length === 0 &&
+    questionsDue(reviewable(nodes, progress, { listening: true, language }), today()) > 0
 
   return (
     <main className="wrap">

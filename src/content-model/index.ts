@@ -1998,6 +1998,15 @@ export interface NodeSummary {
   /** Phrases nodes only: what the phrases are for, and the ids of the exam-part nodes whose tasks they serve. */
   purpose?: Localised<RichText>
   examTasks?: string[]
+  /**
+   * Published conversation nodes only: whether one of its lines can be
+   * heard and typed, which is whether its practice file has a "hear and
+   * type" question. With it the learning engine knows, without that file,
+   * whether the node check of the conversation can be asked as things stand
+   * (`reviewable`): in simple German, which has no translation, a line to
+   * type is all that the check can ask.
+   */
+  lineToType?: boolean
 }
 
 /** A chapter as the tree shows it: a stop on the line of its level. */

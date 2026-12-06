@@ -76,7 +76,7 @@ import { mixedAwayFrom } from './mix.ts'
 import { compileMockExam, MOCK_EXAMS_JSON, mockExamList, readMockExams } from './mock-exams.ts'
 import { overviewData } from './overview-data.ts'
 import { persianProblem } from './persian-texts.ts'
-import { practiceData } from './practice-data.ts'
+import { hasLineToType, practiceData } from './practice-data.ts'
 import { progressPageData } from './progress-page-data.ts'
 import { searchData } from './search-data.ts'
 import { compileVocabularyContent } from './vocabulary.ts'
@@ -551,7 +551,9 @@ function compileNode(file: NodeFile): CompiledNode {
     ...(file.examTasks !== undefined && { examTasks: file.examTasks }),
   }
   // Drafts inside a "coming soon" file are checked but never shipped.
-  return { ...summary, content: file.status === 'published' ? compileContentOf(file) : null }
+  const content = file.status === 'published' ? compileContentOf(file) : null
+  // The tree counts what is due without the practice files: the summary of a conversation says whether a line can be typed.
+  return { ...summary, ...(content && isConversation(content) && { lineToType: hasLineToType(content) }), content }
 }
 
 /** The page content of a published node. The schema lets only the kinds with a page be published. */

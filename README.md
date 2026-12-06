@@ -78,7 +78,7 @@ build time, each only on the page that shows it:
 
 | File | Holds | Fetched by |
 |---|---|---|
-| `content/index.json` | The chapters and every node's summary, both in curriculum order. | Every page. |
+| `content/index.json` | The chapters and every node's summary, both in curriculum order. A published conversation's summary says whether one of its lines can be typed by ear (`lineToType`), so the tree counts what is due without its practice file. | Every page. |
 | `content/nodes/<id>.json` | One node's page. For a conversation: where the people are, its speakers, its lines with their translations and recordings, its new words and its items (`ConversationContent`). | That node's page and its test; the weak-points page and a session of today's practice, for the topics they ask about. A conversation's file: only its page. |
 | `content/practice/<id>.json` | One node's made questions: its listening questions, and its sentences to say in German (`practice-data.ts`). Every published node with a pool has one, and so has every published conversation: the questions made from its lines, for its node check (`conversationQuestions`). A node that is coming soon and an exam part have none. | That node's test, and a session of today's practice that asks about the node. Never its page. |
 | `content/checkpoints/<level>.json` | The pool of every published topic of the level that has one (`checkpoint-data.ts`). | That level's checkpoint (`#/checkpoint/<level>`). |
@@ -339,15 +339,20 @@ GitHub Pages and from a local folder.
   review waits like them and enters in its turn, with its node check; it
   has no pool, so `olderNodes.ts` loads nothing for it.
 - **Today's practice** is `#/practice` (`src/app/TodaysPracticePage.tsx`):
-  one short session of what is due. `reviewable(nodes, progress)` is what
-  it can ask of (the things in review of the published nodes of the
-  index); `questionsDue(reviewable(…), day)` is the number in the tree's
-  panel, and `drawSession(reviewable(…), day, random)` the things of one
+  one short session of what is due. `reviewable(nodes, progress, asking)`
+  is what it can ask of: the things in review of the published nodes of
+  the index, without what cannot be asked at all as things stand
+  (`asking`: the language, and listening on or off). That is the check of
+  a conversation of whose lines nothing can be asked that way: in simple
+  German with listening switched off, and in simple German when the
+  conversation has no line to type (`NodeSummary.lineToType`).
+  `questionsDue(reviewable(…), day)` is the number in the tree's panel,
+  and `drawSession(reviewable(…), day, random)` the things of one
   session: the most overdue first, 30 questions at most, equally overdue
-  things mixed. The page draws from `reviewable(nodes, progress, asking)`,
-  which leaves out what cannot be asked at all as things stand (the check
-  of a conversation, in simple German with listening switched off), so
-  that a session is not filled with things it cannot ask. The page then
+  things mixed. The tree and the page give the same `asking` (the tree:
+  listening on, as a new visit begins), so what is counted is what a
+  session asks, and no session is made of things it cannot ask. Without
+  `asking`, `reviewable` gives everything in review. The page then
   loads the topics of those things and calls
   `startSession(things, sources, random)`, where a `SessionSource` is a
   topic's pool, whether it is recognise-only, and its made questions that
@@ -835,12 +840,15 @@ The rules are in the learning engine, like every rule. The tree
   - *What cannot be asked is left out, and nothing takes its place.* With
     listening switched off the check asks the line to say in German only; in
     simple German, which has no translation, the line to type only. That one
-    answer then decides the check. In simple German with listening switched
-    off nothing of it can be asked: the check stays due, is never taken out
-    of review, and `reviewable(nodes, progress, asking)` keeps it out of the
-    session. When only such checks are due, the page keeps the listening
-    switch on screen and says that the rest is asked by ear
-    (`strings.restNeedsListening`).
+    answer then decides the check (`waysOfConversationCheck`). In simple
+    German with listening switched off nothing of it can be asked, and
+    neither in simple German when the conversation has no line to type.
+    `reviewable(nodes, progress, asking)` then leaves the check out: the
+    tree does not count it, no session draws it, and it is never taken out
+    of review. It is counted and asked again as soon as the language or the
+    switch allows a question. When checks wait only for sound, the page
+    keeps the listening switch on screen and says that the rest is asked by
+    ear (`strings.restNeedsListening`).
   - *A miss* of a line moves the check back and comes back once in the
     session. It is no missed question of the conversation and no weak point:
     a made question is in no pool. A line heard and answered right at the
@@ -898,8 +906,9 @@ The rules are in the learning engine, like every rule. The tree
   first-visit steps while the learner has no progress, the backup suggestion
   once they have a milestone. A new note must not make a third panel there.
 - The panel of the next topic also holds today's practice while something is
-  due: the number of questions (`questionsDue(reviewable(nodes, progress),
-  today())`) and the button to `#/practice`. With nothing due the panel
+  due: the number of questions (`questionsDue(reviewable(nodes, progress,
+  asking), today())`, asked as a new visit asks: with listening on, in the
+  learner's language) and the button to `#/practice`. With nothing due the panel
   shows only the next topic. It is one panel, and today's practice gets no
   panel of its own.
 - A row of a topic, in the tree or in another list, is `NodeRow`

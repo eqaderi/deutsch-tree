@@ -173,3 +173,28 @@ test('the review record of a conversation still matches, and a changed translati
   const after = await practiceOf(respoken, ID, { requireAudio: false })
   expect(ofType(after.questions, 'hear-and-type').at(-1)?.prompt).toBe('Sehr gern! Bis morgen, Tom.')
 })
+
+test('the index says of a published conversation whether one of its lines can be typed, and of no other node', async () => {
+  // Beside the fixture's conversation, one without a line of eight words at most.
+  const says = Array.from({ length: 6 }, (_, line) => `Das ist heute Abend bei uns zu Hause Satz Nummer ${line + 1}.`)
+  const dir = await fixtureContentWith({
+    'nodes/conversation/conversation-fixture-later.yaml': () => conversationNode({ chapter: 'fixture-later', says }),
+  })
+
+  const { report, bundle } = await compileContent(dir, { requireAudio: false })
+  expect(report.errors).toEqual([])
+  const inIndex = (id: string) => bundle?.index.nodes.find((node) => node.id === id)
+
+  // The tree counts what is due without the practice files: it knows from this what a check can ask.
+  expect(inIndex(ID)?.lineToType).toBe(true)
+  expect(inIndex('conversation-fixture-later')?.lineToType).toBe(false)
+  expect(ofType(bundle?.practice.find((one) => one.node === ID)?.questions, 'hear-and-type')).not.toEqual([])
+  expect(
+    ofType(bundle?.practice.find((one) => one.node === 'conversation-fixture-later')?.questions, 'hear-and-type'),
+  ).toEqual([])
+  // A conversation that is coming soon has no questions, and a node of another kind no lines.
+  expect(inIndex('conversation-fixture-set-phrases')).toBeDefined()
+  expect(inIndex('conversation-fixture-set-phrases')).not.toHaveProperty('lineToType')
+  expect(inIndex('grammar-001')).toBeDefined()
+  expect(inIndex('grammar-001')).not.toHaveProperty('lineToType')
+})

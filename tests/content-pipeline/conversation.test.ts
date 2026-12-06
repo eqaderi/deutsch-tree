@@ -55,6 +55,8 @@ test('the index holds a conversation’s summary and nothing of its text', async
       fa: ['گفت‌وگوی آزمایشی با همسایهٔ تازه'],
       de: ['Test-Gespräch mit dem neuen Nachbarn'],
     },
+    // One of its lines is short enough to hear and type (conversation-practice.test.ts).
+    lineToType: true,
   })
   const index = bundleFiles(bundle ?? raise()).find((file) => file.path === 'index.json')?.json
   expect(index).not.toContain('Wohnst du auch hier')

@@ -34,7 +34,14 @@
  * has a file without questions, so the app can ask for the file of any node
  * it can test by a round, and of any published conversation.
  */
-import type { CompiledNode, HeardExample, MadeQuestion, NodeContent, NodePractice } from '../content-model/index.ts'
+import type {
+  CompiledNode,
+  ConversationContent,
+  HeardExample,
+  MadeQuestion,
+  NodeContent,
+  NodePractice,
+} from '../content-model/index.ts'
 import { hasPool, isConversation, isPhrases, isVocabulary } from '../content-model/scoring.ts'
 import {
   conversationQuestions,
@@ -51,6 +58,15 @@ export function practiceData(nodes: readonly CompiledNode[]): NodePractice[] {
     if (isConversation(node.content)) return [{ node: node.id, questions: conversationQuestions(node.content.lines) }]
     return hasPool(node.content) ? [{ node: node.id, questions: madeQuestions(node.content, node.recogniseOnly) }] : []
   })
+}
+
+/**
+ * Whether one of the lines of a conversation can be heard and typed, for its
+ * summary in the index (`NodeSummary.lineToType`): whether its practice
+ * file, made by the same function, has such a question.
+ */
+export function hasLineToType(content: ConversationContent): boolean {
+  return conversationQuestions(content.lines).some((question) => question.type === 'hear-and-type')
 }
 
 function madeQuestions(content: Extract<NodeContent, { questions: unknown }>, recogniseOnly: boolean): MadeQuestion[] {

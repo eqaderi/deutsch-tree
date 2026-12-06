@@ -2757,31 +2757,43 @@ export function applyPracticeAnswer(
  * What today's practice asks of: everything the learner has in review of the
  * published nodes of the curriculum. A thing of a node that the curriculum
  * does not have (any more), or has not published, cannot be asked; it stays
- * saved. `questionsDue(reviewable(nodes, progress), day)` is the number that
- * the tree shows, and `drawSession(reviewable(nodes, progress), day, random)`
- * the things of one session.
+ * saved. With `asking`, how the learner can be asked at the moment,
+ * `questionsDue(reviewable(nodes, progress, asking), day)` is the number
+ * that the tree shows, and `drawSession(reviewable(nodes, progress, asking),
+ * day, random)` the things of one session: both give the same `asking`, so
+ * the number is of what a session asks.
  *
- * With `asking`, how the learner can be asked at the moment, it leaves out
- * what cannot be asked at all as things stand, so that a session is not
- * filled with things it then cannot ask: the node check of a conversation,
- * while the learner reads simple German with listening switched off. Each
- * of its three questions needs a recording or a translation
- * (`questionsOfConversationCheck`). Such a check stays in review and due;
- * it is asked when one of the two changes. Everything else can be asked
- * one way or another.
+ * With `asking`, it leaves out what cannot be asked at all as things stand:
+ * the node check of a conversation of whose lines nothing can be asked that
+ * way (`waysOfConversationCheck`). So it is in simple German with listening
+ * switched off, and in simple German for a conversation with no line short
+ * enough to type. Such a check is neither counted as due nor drawn, so no
+ * session is made of things it cannot ask. It stays in review, and is
+ * counted and drawn again as soon as the way of asking allows a question.
+ * Everything else can be asked one way or another.
+ *
+ * Without `asking`, this is everything in review, whatever can be asked:
+ * the words a learner knows are counted from that.
+ *
+ * A conversation among `nodes` says by `lineToType` whether one of its
+ * lines can be typed; one that does not say is taken to have such a line.
+ * Every line can be chosen by its meaning and said in German.
  */
-export function reviewable<Node extends CurriculumNode & { kind?: NodeSummary['kind'] }>(
+export function reviewable<Node extends CurriculumNode & Partial<Pick<NodeSummary, 'kind' | 'lineToType'>>>(
   nodes: readonly Node[],
   progress: Progress,
   asking?: Asking,
 ): ThingInReview[] {
-  const published = nodes.filter((node) => node.status === 'published')
-  const ids = new Set(published.map((node) => node.id))
-  const silent = asking !== undefined && !WAYS_OF_A_LINE.some((way) => canBeAskedNow(way, asking))
-  const conversations = new Set(published.filter((node) => node.kind === 'conversation').map((node) => node.id))
-  return thingsInReview(progress).filter(
-    (thing) => ids.has(thing.nodeId) && !(silent && thing.kind === 'node-check' && conversations.has(thing.nodeId)),
-  )
+  const published = new Map(nodes.filter((node) => node.status === 'published').map((node) => [node.id, node]))
+  const cannotBeAsked = (node: Node): boolean => {
+    if (asking === undefined || node.kind !== 'conversation') return false
+    const isMade = (way: (typeof WAYS_OF_A_LINE)[number]) => way !== 'hear-and-type' || node.lineToType !== false
+    return waysOfConversationCheck((way) => isMade(way) && canBeAskedNow(way, asking)).length === 0
+  }
+  return thingsInReview(progress).filter((thing) => {
+    const node = published.get(thing.nodeId)
+    return node !== undefined && !(thing.kind === 'node-check' && cannotBeAsked(node))
+  })
 }
 
 /** What practice of the weak points needs of a node to ask about its things in review. */
@@ -2958,6 +2970,24 @@ const WAYS_OF_A_LINE = ['hear-and-choose', 'hear-and-type', 'say-it-in-german'] 
 /** The way that a check asks a second time when the conversation has no line short enough to type. */
 const WAY_WITHOUT_A_SHORT_LINE: (typeof WAYS_OF_A_LINE)[number] = 'hear-and-choose'
 
+/**
+ * The ways in which the node check of a conversation asks its lines, in
+ * their order, where `canAsk` says which ways there are to ask: those that
+ * have a question made from a line and can be asked as things stand.
+ *
+ * It is the three ways of a line. A check with no line to type asks a
+ * second "hear and choose" in that place. A way that cannot be asked is
+ * left out, and nothing takes its place. None at all: the check cannot be
+ * asked as things stand, and `reviewable` leaves it out.
+ */
+function waysOfConversationCheck(
+  canAsk: (way: (typeof WAYS_OF_A_LINE)[number]) => boolean,
+): Array<(typeof WAYS_OF_A_LINE)[number]> {
+  return WAYS_OF_A_LINE.map((way) => (way === 'hear-and-type' && !canAsk(way) ? WAY_WITHOUT_A_SHORT_LINE : way)).filter(
+    canAsk,
+  )
+}
+
 /** The line of its conversation that a made question was made from. Undefined for a question made from an example or a word. */
 function lineOf(question: MadeQuestion): number | undefined {
   return 'line' in question ? question.line : undefined
@@ -2975,10 +3005,13 @@ function lineOf(question: MadeQuestion): number | undefined {
  * its check asks a second "hear and choose" in that place.
  *
  * A way that cannot be asked as things stand is left out, and nothing takes
- * its place: with listening switched off the check asks only the line to say
- * in German, which needs no sound; in simple German, which has no
- * translation, only the line to type. With both at once the check asks
- * nothing and stays due: nothing of it is gone (`Session.gone`).
+ * its place (`waysOfConversationCheck`): with listening switched off the
+ * check asks only the line to say in German, which needs no sound; in
+ * simple German, which has no translation, only the line to type. With
+ * both at once, or in simple German with no line to type, there is nothing
+ * to ask: `reviewable` leaves such a check out, so no session is given it.
+ * A session that is given it all the same asks nothing of it, and nothing
+ * of it is gone (`Session.gone`).
  */
 function questionsOfConversationCheck(
   source: SessionSource,
@@ -2987,9 +3020,9 @@ function questionsOfConversationCheck(
 ): Question[] {
   const made = source.made ?? []
   const inWay = (way: MadeQuestion['type']) => made.filter((question) => question.type === way)
-  const places = WAYS_OF_A_LINE.map((way, place) => ({
+  const places = waysOfConversationCheck((way) => inWay(way).length > 0).map((way, place) => ({
     place,
-    candidates: inWay(way === 'hear-and-type' && inWay(way).length === 0 ? WAY_WITHOUT_A_SHORT_LINE : way),
+    candidates: inWay(way),
   }))
   // The way with the fewest lines to choose from takes its line first, so that the others still find one.
   const taken = new Set<number | undefined>()

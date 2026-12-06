@@ -10,6 +10,7 @@ import { expect, test } from 'vitest'
 import type { ConversationItem, HeardExample, MadeQuestion, Question } from '../../src/content-model/index.ts'
 import {
   type Answer,
+  type Asking,
   answerConversation,
   answerRound,
   applyConversation,
@@ -426,7 +427,7 @@ test('with listening switched off the check asks only what needs no sound: the l
   expect(sessionAsksByEar(things, { [TALK]: source() })).toBe(true)
 })
 
-test('a check that can ask nothing as things stand asks nothing, stays due and stays in review', () => {
+test('a session that is given a check of which nothing can be asked asks nothing of it, and takes nothing out of review', () => {
   // Simple German with listening switched off, and simple German with no line short enough to type.
   const silentGerman = source({ language: 'de', listening: false })
   const longGerman = source({ language: 'de', made: conversationQuestions(LONG_LINES) })
@@ -438,10 +439,91 @@ test('a check that can ask nothing as things stand asks nothing, stays due and s
     expect(session.gone).toEqual([])
     expect(roundEnded(session.round)).toBe(true)
   }
-  expect(questionsDue(reviewable(NODES, done()), DAY + LATER)).toBe(REVIEW_SETTINGS.questionsPerCheck)
 })
 
-test('a session draws nothing that cannot be asked at all as things stand: no check of a conversation, in simple German with listening switched off', () => {
+/** The curriculum as the index has it: the conversation says whether one of its lines can be typed. */
+const nodesWith = (lineToType: boolean) => NODES.map((node) => (node.id === TALK ? { ...node, lineToType } : node))
+/** The short lines of `LINES` can be typed; of `LONG_LINES` none can. */
+const WITH_SHORT_LINES = { lines: LINES, nodes: nodesWith(true) }
+const WITH_LONG_LINES = { lines: LONG_LINES, nodes: nodesWith(false) }
+
+/**
+ * The check of the done conversation on the day it is due, for one way of
+ * asking: what the tree and the page count as due, how many things a
+ * session draws, and what the session then asks.
+ */
+function asThingsStand(asking: Asking, { lines, nodes } = WITH_SHORT_LINES) {
+  const inReview = reviewable(nodes, done(), asking)
+  const things = drawSession(inReview, DAY + LATER, seededRandom(1))
+  const from = source({ ...asking, made: conversationQuestions(lines) })
+  return {
+    due: questionsDue(inReview, DAY + LATER),
+    drawn: things.length,
+    asked: typesOf(startSession(things, { [TALK]: from }, seededRandom(2))),
+  }
+}
+
+const NOTHING = { due: 0, drawn: 0, asked: [] }
+const { questionsPerCheck } = REVIEW_SETTINGS
+
+test('in simple German a conversation with no line short enough to type is neither counted as due nor drawn; in another language it is due again', () => {
+  expect(asThingsStand({ listening: true, language: 'de' }, WITH_LONG_LINES)).toEqual(NOTHING)
+
+  // The check is not lost: with a translation to show, it is asked.
+  for (const language of ['en', 'fa'] as const) {
+    expect(asThingsStand({ listening: true, language }, WITH_LONG_LINES)).toEqual({
+      due: questionsPerCheck,
+      drawn: 1,
+      asked: ['hear-and-choose', 'hear-and-choose', 'say-it-in-german'],
+    })
+  }
+  expect(thingsInReview(done()).map((thing) => thing.kind)).toEqual(['node-check'])
+})
+
+test('in simple German with listening switched off the check is neither counted as due nor drawn; switched on, it is due again', () => {
+  expect(asThingsStand({ listening: false, language: 'de' })).toEqual(NOTHING)
+
+  expect(asThingsStand({ listening: true, language: 'de' })).toEqual({
+    due: questionsPerCheck,
+    drawn: 1,
+    asked: ['hear-and-type'],
+  })
+})
+
+test('with listening switched off in another language the check is counted, drawn and asked: the line to say in German', () => {
+  for (const language of ['en', 'fa'] as const) {
+    expect(asThingsStand({ listening: false, language })).toEqual({
+      due: questionsPerCheck,
+      drawn: 1,
+      asked: ['say-it-in-german'],
+    })
+  }
+})
+
+test('for every way of asking, what is counted as due is drawn and asked, and no session asks nothing', () => {
+  for (const conversation of [WITH_SHORT_LINES, WITH_LONG_LINES]) {
+    for (const language of ['en', 'fa', 'de'] as const) {
+      for (const listening of [true, false]) {
+        const { due, drawn, asked } = asThingsStand({ listening, language }, conversation)
+        const way = `${language}, listening ${listening ? 'on' : 'off'}, ${conversation.lines === LINES ? 'short' : 'long'} lines`
+
+        expect(due > 0, way).toBe(drawn > 0)
+        expect(drawn > 0, way).toBe(asked.length > 0)
+      }
+    }
+  }
+})
+
+test('a conversation of which the index does not say whether a line can be typed is taken to have one', () => {
+  // The curriculum of a test, or an index compiled before it said so.
+  const inReview = (asking: Asking) => reviewable(NODES, done(), asking).map((thing) => thing.kind)
+
+  expect(inReview({ listening: true, language: 'de' })).toEqual(['node-check'])
+  expect(inReview({ listening: false, language: 'en' })).toEqual(['node-check'])
+  expect(inReview({ listening: false, language: 'de' })).toEqual([])
+})
+
+test('beside what can be asked, a check of which nothing can be asked is left out; without a way of asking, everything in review is given', () => {
   // A grammar node with a missed question, due beside the check of the conversation.
   const progress: Progress = {
     ...done(),
@@ -450,8 +532,7 @@ test('a session draws nothing that cannot be asked at all as things stand: no ch
       'grammar-001': { questions: { q1: { step: 0, due: DAY, last: 'miss', lastOn: DAY - 1 } } },
     },
   }
-  const kinds = (asking?: { listening: boolean; language: 'en' | 'fa' | 'de' }) =>
-    reviewable(NODES, progress, asking).map((thing) => `${thing.nodeId} ${thing.kind}`)
+  const kinds = (asking?: Asking) => reviewable(NODES, progress, asking).map((thing) => `${thing.nodeId} ${thing.kind}`)
 
   expect(kinds({ listening: false, language: 'de' })).toEqual(['grammar-001 missed-question'])
   // Any other way, one of its three questions can be asked.
@@ -459,7 +540,7 @@ test('a session draws nothing that cannot be asked at all as things stand: no ch
   expect(kinds({ listening: true, language: 'de' })).toEqual(both)
   expect(kinds({ listening: false, language: 'en' })).toEqual(both)
   expect(kinds({ listening: false, language: 'fa' })).toEqual(both)
-  // What is in review does not change with it: the tree counts the check as due.
+  // What is in review does not change with the way of asking: the check is saved, and counted again when it can be asked.
   expect(kinds()).toEqual(both)
 })
 

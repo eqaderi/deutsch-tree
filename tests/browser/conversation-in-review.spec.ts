@@ -1,6 +1,9 @@
+import { rm } from 'node:fs/promises'
 import type { Page } from '@playwright/test'
 import { dayOf } from '../../src/app/today.ts'
+import type { CompiledNode } from '../../src/content-model/index.ts'
 import { isConversation } from '../../src/content-model/scoring.ts'
+import { compileContent } from '../../src/content-pipeline/index.ts'
 import {
   answerConversation,
   applyConversation,
@@ -9,6 +12,7 @@ import {
   REVIEW_SETTINGS,
   startConversation,
 } from '../../src/learning-engine/index.ts'
+import { conversationNode, fixtureContentWith } from '../content-pipeline/fixture.ts'
 import { listen } from './listening.ts'
 import { morningOf, nextTopic, sessionResult, startPractice, startWithProgress } from './saved-progress.ts'
 import {
@@ -81,11 +85,16 @@ async function openPracticeOn(page: Page, day: number): Promise<void> {
 /** Progress of a learner who answered the items of the fixture conversation right on `doneOn`. */
 async function progressWithConversation(doneOn: Date): Promise<Progress> {
   const { nodes } = await compiledFixture()
-  const content = nodes.find((node) => node.id === CONVERSATION)?.content
-  if (!content || !isConversation(content)) throw new Error(`${CONVERSATION} is not a conversation`)
+  return progressWithDone(nodes, CONVERSATION, doneOn)
+}
+
+/** Progress of a learner who answered the items of this conversation, one of the compiled `nodes`, right on `doneOn`. */
+function progressWithDone(nodes: readonly CompiledNode[], id: string, doneOn: Date): Progress {
+  const content = nodes.find((node) => node.id === id)?.content
+  if (!content || !isConversation(content)) throw new Error(`${id} is not a conversation`)
   let run = startConversation(content.items, Math.random)
   for (const item of run.items) run = answerConversation(run, item.answer)
-  return applyConversation(emptyProgress(), CONVERSATION, run, dayOf(doneOn))
+  return applyConversation(emptyProgress(), id, run, dayOf(doneOn))
 }
 
 /** The audio file of the line that a question was made from, as the recording of the conversation plays it, and the line's number. */
@@ -270,5 +279,50 @@ test.describe('in simple German', () => {
     expect(await answerAndGoOn(page, again, 'right', GERMAN)).toBe('result')
     expect(toType.type).toBe(again.type)
     await expect(main(page)).toContainText('1 von 1 beim ersten Mal richtig')
+  })
+
+  test('a conversation with no line short enough to type is not counted on the tree and no session is made of it; in English it is due again', async ({
+    page,
+  }) => {
+    // The fixture's conversation has short lines. One whose every line is too long to type, as the content pipeline
+    // compiles it, is given to the page in place of the index and of its practice file.
+    const id = 'conversation-fixture-later'
+    const numbers = ['eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs']
+    const content = await fixtureContentWith({
+      [`nodes/conversation/${id}.yaml`]: () =>
+        conversationNode({
+          chapter: 'fixture-later',
+          says: numbers.map((number) => `Das ist heute Abend bei uns zu Hause der Satz ${number}.`),
+        }),
+    })
+    const { bundle } = await compileContent(content, { requireAudio: false })
+    await rm(content, { recursive: true })
+    const practice = bundle?.practice.find((one) => one.node === id)
+    if (!bundle || !practice) throw new Error('the conversation with long lines does not compile')
+    expect(practice.questions.map((question) => question.type)).not.toContain('hear-and-type')
+    await page.route('**/content/index.json', (route) => route.fulfill({ json: bundle.index }))
+    await page.route(`**/content/practice/${id}.json`, (route) => route.fulfill({ json: practice }))
+
+    // Its check is due today. Simple German has no translation, and no line can be typed: nothing of it can be asked.
+    await page.clock.setFixedTime(morningOf(FIRST_CHECK))
+    await startWithProgress(page, progressWithDone(bundle.nodes, id, morningOf(0)))
+    await expect(page.getByRole('region', { name: 'Dein nächstes Thema' })).toBeVisible()
+    // The tree counts nothing as due, and offers no practice.
+    await expect(main(page)).not.toContainText('zum Wiederholen')
+    await expect(startPractice(page, 'Übung für heute starten')).toHaveCount(0)
+
+    // The page of today's practice says the same: nothing to repeat, and no switch that would bring a question.
+    await page.goto('./#/practice')
+    await expect(main(page)).toContainText('Heute gibt es nichts zu wiederholen.')
+    await expect(main(page)).not.toContainText('Der Rest von heute ist zum Hören.')
+    await expect(page.getByRole('switch', { name: 'Fragen zum Hören' })).toHaveCount(0)
+
+    // The check is not lost. In English, which has the translations, it is counted and asked.
+    await page.getByRole('button', { name: 'English' }).click()
+    await page.goto('./')
+    await expect(nextTopic(page)).toContainText(`${questionsPerCheck} questions to repeat`)
+    await startPractice(page).click()
+    await expect(page.getByText(ENGLISH.questionOf(1, questionsPerCheck))).toBeVisible()
+    await expect(main(page)).toContainText('Listen. What does the sentence mean?')
   })
 })

@@ -40,7 +40,7 @@ import { rememberTreeView, treeAddress } from './treeAddress.ts'
  * `?kind=vocabulary` filters the tree to one kind.
  */
 export function TreePage() {
-  const { strings } = useLanguage()
+  const { language, strings } = useLanguage()
   const { chapters, nodes } = use(loadIndex())
   const progress = useProgress()
   const [search] = useSearchParams()
@@ -91,7 +91,8 @@ export function TreePage() {
       <NextTopic
         node={next}
         chapter={chapters.find((chapter) => chapter.id === next?.chapter)}
-        due={questionsDue(reviewable(nodes, progress), today())}
+        // What today's practice asks on a new visit: it opens with listening on, in this language.
+        due={questionsDue(reviewable(nodes, progress, { listening: true, language }), today())}
       />
       <BackupSuggestion />
 
