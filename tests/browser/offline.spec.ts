@@ -4,6 +4,13 @@ import { addBook, openModule } from './exam-book.ts'
 import { listen } from './listening.ts'
 import { progressWithMisses, startWithProgress } from './saved-progress.ts'
 import { keptForOffline } from './service-worker.ts'
+import {
+  answerItems,
+  CONVERSATION_PAGE,
+  conversationResult,
+  fixtureConversation,
+  recordingOf,
+} from './taking-a-conversation.ts'
 import { answerAndGoOn, checkButton, ENGLISH, isHeard, questionOnScreen, takeTest } from './taking-a-test.ts'
 import { expect, test } from './test.ts'
 
@@ -106,6 +113,28 @@ test('with no connection, a round with listening questions starts and ends, and 
   expect(sentences).toBe(2)
   await expect(page.getByRole('heading', { name: 'Round finished' })).toBeVisible()
   await expect(page.getByRole('main')).toContainText('12 of 12 right at the first try')
+})
+
+test('with no connection, a conversation plays and ends', async ({ page, context }) => {
+  const conversation = await fixtureConversation()
+  const heard = await listen(page)
+  await page.goto('./')
+  await keptForOffline(page)
+
+  await context.setOffline(true)
+  // The conversation, the recordings of its lines and the line of its chapter all come from what the worker kept.
+  await page.goto(CONVERSATION_PAGE)
+  await page.getByRole('button', { name: 'Play the recording' }).click()
+  await expect.poll(async () => (await heard()).played, { timeout: 15_000 }).toEqual(recordingOf(conversation))
+
+  await page.getByRole('button', { name: 'Go to the questions' }).click()
+  await answerItems(page, () => 'right')
+
+  await expect(conversationResult(page)).toContainText('4 of 4 right at the first try')
+  await expect(conversationResult(page)).toContainText('This topic is now done.')
+  await expect(conversationResult(page)).toContainText('You can now use the fixture verbs with ich and du.')
+  await page.reload()
+  await expect(page.getByRole('main').locator('.page-head')).toContainText('Done')
 })
 
 test('with no connection, a recording is given in parts when asked for a part, as iOS Safari asks', async ({

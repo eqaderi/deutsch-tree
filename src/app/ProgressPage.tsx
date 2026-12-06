@@ -9,6 +9,7 @@ import {
   sentencesUnderstoodByEar,
   wordsKnown,
 } from '../learning-engine/index.ts'
+import { ConversationOffer } from './ChapterFinished.tsx'
 import { loadIndex, loadProgressPage } from './content.ts'
 import { RichText } from './German.tsx'
 import { BackToTree } from './NotFound.tsx'
@@ -23,7 +24,8 @@ const DAYS_LISTED_FIRST = 14
  * The progress page, at `#/progress`: progress as what the learner can do.
  * The words known and the sentences understood by ear as two big numbers,
  * what was done on each of the last days, and the "you can now" line of
- * every finished chapter.
+ * every finished chapter, with the chapter's conversation offered under it
+ * while that is published and not done.
  *
  * It only looks back. It shows no streak, no points and no goal, and a day
  * without work is simply not listed. Every number is the learning engine's
@@ -95,6 +97,8 @@ export function ProgressPage() {
                 <p className="you-can-now">
                   <RichText parts={line[language]} prose />
                 </p>
+                {/* The chapter's conversation, while the learner can still take it. */}
+                <ConversationOffer chapter={chapter.id} />
               </li>
             ))}
           </ul>

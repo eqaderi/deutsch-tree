@@ -32,6 +32,7 @@ import {
   type WordQuestion,
 } from '../content-model/index.ts'
 
+import { type ConversationRun, conversationEnded } from './conversation.ts'
 import { drawAttempt, inDrawnOrder, type Random } from './draw.ts'
 // The review schedule (when a learned thing is asked again) is a file of its own.
 import {
@@ -50,6 +51,8 @@ import {
   reviewed,
 } from './review.ts'
 
+// The items of a conversation while they are answered are a file of their own too.
+export * from './conversation.ts'
 export * from './draw.ts'
 export * from './review.ts'
 
@@ -1599,6 +1602,18 @@ export interface CheckpointSource {
   questions: readonly Question[]
 }
 
+/**
+ * Whether a node gives questions to the checkpoint of its level: a published
+ * node with a pool. An exam part gives none: what it asks is a whole task,
+ * and an item of a task cannot be asked without the text it is about. A
+ * conversation gives none for the same reason: an item cannot be asked
+ * without its talk. The content pipeline writes the pools of exactly these
+ * nodes into the level's checkpoint file (`checkpoint-data.ts`).
+ */
+export function givesToCheckpoint(node: Pick<NodeSummary, 'kind' | 'hasTest'>): boolean {
+  return node.hasTest && node.kind !== 'exam-part' && node.kind !== 'conversation'
+}
+
 /** One question of a checkpoint, with the node it came from. */
 export interface CheckpointQuestion {
   nodeId: string
@@ -2358,6 +2373,29 @@ export function roundResult(round: Round): RoundResult {
     rightAtSecondTry: questions.filter(isRightAtSecondTry).length,
     questions,
   }
+}
+
+// ---------------------------------------------------------------------------
+// The end of a conversation
+// ---------------------------------------------------------------------------
+
+/**
+ * The progress after the learner went through the items of a conversation
+ * (`conversation.ts`), which ended on `day`: the conversation is done, as
+ * the end of a round marks a node done, and its items count for the day,
+ * each once, however often it came back, with the conversation when this
+ * made it done (`lastDays`).
+ *
+ * That is all it does. An item cannot be asked without its talk, so a missed
+ * item is saved nowhere: it is no weak point and nothing of the conversation
+ * enters review here. Un-marking works as for any node (`unmarkDone`).
+ *
+ * A run that has not ended changes nothing, and neither does one without
+ * items, which has taught nothing.
+ */
+export function applyConversation(progress: Progress, nodeId: string, run: ConversationRun, day: Day): Progress {
+  if (!conversationEnded(run) || run.items.length === 0) return progress
+  return applyAttempt(progress, nodeId, { passed: true, total: run.items.length }, day)
 }
 
 // ---------------------------------------------------------------------------
@@ -3274,6 +3312,28 @@ export function chapterFinishedWith<Node extends NodeOfAChapter>(
   const node = nodes.find((candidate) => candidate.id === nodeId)
   if (wasDone || node === undefined || !decidesItsChapter(node)) return undefined
   return finishedChapters(nodes, progress).includes(node.chapter) ? node.chapter : undefined
+}
+
+/**
+ * The conversation that a chapter offers the learner: the chapter's
+ * conversation, when it is published and not done. `nodes` is every node, as
+ * the content index lists them. Undefined when the chapter has no
+ * conversation, when that is coming soon, and when the learner has done it.
+ * Where the "you can now" line of a finished chapter is shown, the learner
+ * is offered this conversation, to do at once what the line says.
+ */
+export function conversationToOffer<Node extends NodeOfAChapter>(
+  nodes: readonly Node[],
+  progress: Progress,
+  chapter: string,
+): Node | undefined {
+  return nodes.find(
+    (node) =>
+      node.chapter === chapter &&
+      node.kind === 'conversation' &&
+      node.status === 'published' &&
+      !isDone(progress, node.id),
+  )
 }
 
 // ---------------------------------------------------------------------------

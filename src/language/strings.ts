@@ -363,6 +363,34 @@ export const en = {
   // Progress as what the learner can do: the line of a finished chapter, and the progress page.
   /** Above the "you can now" line of the chapter that a test has just finished, in the test's result. */
   chapterFinished: 'Chapter finished',
+  /** Under that line, before the title of the chapter's conversation, which is a link: the learner can take it now. */
+  conversationOffer: 'Now hear it in a conversation:',
+  // The page of a conversation (spec #248): its steps, and its items, which are answered like a round.
+  /** Names the list of the steps of a conversation. */
+  conversationStepsNav: 'Steps',
+  /** The steps of a conversation, in their order. Each stands after its number. */
+  conversationSteps: { listen: 'Listen', answer: 'Answer' },
+  /** The switch above the steps. Switched off, the page shows the text where the recording was. */
+  conversationListening: 'With sound',
+  conversationTextHidden: 'The text is hidden. Listen as often as you like.',
+  showText: 'Show the text',
+  hideText: 'Hide the text',
+  /** The main button of the listen step. */
+  toTheQuestions: 'Go to the questions',
+  /** What to do with an item of a conversation, by its type. */
+  conversationInstructions: {
+    'richtig-falsch': 'Is this right or wrong? The conversation decides.',
+    'multiple-choice': 'Choose the right answer. The conversation decides.',
+  },
+  /** In the feedback to an item, above the line of the conversation that decides it. */
+  conversationDecidingLine: 'The line with the answer',
+  continuedConversation: 'You are going on with the questions you began earlier.',
+  conversationStartAgain: 'Start again',
+  /** The heading of the result of a conversation. */
+  conversationFinished: 'Conversation finished',
+  conversationAgain: 'Answer the questions again',
+  /** Above the chapter's name in the result of a conversation whose chapter is not finished yet. */
+  conversationChapter: 'Chapter',
   /** The link to the progress page, on every page. */
   progress: 'Progress',
   progressTitle: 'Your progress',
