@@ -2332,7 +2332,11 @@ export interface MadeQuestionKind {
   heard: boolean
   /** It shows the translation of a sentence. Simple German has none, so a learner who reads in German is not asked it. */
   translated: boolean
-  /** What asks it: a round of its node, or the checks of its node in review. */
+  /**
+   * What asks it: a round of its node, or the checks of its node in review.
+   * (A conversation has no round: its check asks its lines in all three
+   * ways that a sentence is asked in.)
+   */
   askedIn: 'round' | 'check'
   /** What it is made from: an example of the node, or a word. */
   madeFrom: 'example' | 'word'
@@ -2794,15 +2798,16 @@ export interface CheckpointPool {
 
 /**
  * `practice/<id>.json`: the made questions of one published node with a
- * pool. Only a round, a node check or a session of today's practice fetches
- * it; the node's page does not, and neither the index nor the search data
- * knows of it. A node whose examples are too few to make a question has a
- * file with none.
+ * pool, or of one published conversation (made from its lines, for its node
+ * check). Only a round, a node check or a session of today's practice
+ * fetches it; the node's page does not, and neither the index nor the
+ * search data knows of it. A node whose examples are too few to make a
+ * question has a file with none.
  */
 export interface NodePractice {
   /** Id of the node. */
   node: string
-  /** In the order of the node's examples or words. */
+  /** In the order of the node's examples, words or lines; of a conversation, one way of asking after the other. */
   questions: MadeQuestion[]
 }
 
@@ -2902,7 +2907,7 @@ export interface ContentBundle {
   overview: GrammarOverview
   /** Each level's checkpoint data, by level. */
   checkpoints: Record<string, CheckpointPool[]>
-  /** The made questions of each published node with a pool, in curriculum order. */
+  /** The made questions of each published node with a pool and of each published conversation, in curriculum order. */
   practice: NodePractice[]
   /** The glossary terms that published nodes mark, in each language. */
   glossary: Localised<Glossary>

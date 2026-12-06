@@ -847,7 +847,7 @@ The rules are in the learning engine, like every rule. The tree
     first try is a sentence understood by ear.
   - *Loading.* Today's practice loads the practice file of a conversation
     and not its page file. The "report a problem" link of such a question
-    names the conversation and the line, counted from 1
+    names the conversation and the line, counted from 1, as the link of a line does
     (`ReportProblem.tsx`).
   - Answering the items of a done conversation to the end once more leaves
     its check where it stands and clears "needs another look". Un-marking

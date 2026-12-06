@@ -149,7 +149,8 @@ test('a learner finishes a conversation; three days later today’s practice ask
   expect(issue.node).toBe(CONVERSATION)
   expect(issue.title).toContain(`line ${chosenLine.number} of ${CONVERSATION}`)
   expect(issue.body).toContain('made from this line of the conversation')
-  expect(issue.body).toContain(`Line ${chosenLine.number}: ${toChoose.prompt}`)
+  expect(issue.line).toBe(String(chosenLine.number))
+  expect(issue.body).toContain(`German: ${toChoose.prompt}`)
   expect(await answerAndGoOn(page, toChoose, 'right')).toBe('question')
 
   // Then another line to hear and type: one of eight words at most.

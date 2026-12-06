@@ -44,11 +44,15 @@ function madeFrom(question: ReportedQuestion): { source: 'Example' | 'Word'; kin
   }
 }
 
-/** The two lines of a report that say what a made question was made from, and the title of the report. */
+/**
+ * The lines of a report that say what a made question was made from, and
+ * the title of the report. A line of a conversation is named as the report
+ * of the line itself names it (`reportLineUrl`): "Line: 4".
+ */
 function reportOfMade(made: NonNullable<ReturnType<typeof madeFrom>>, nodeId: string, prompt: string) {
   if (made.line !== undefined) {
     return {
-      lines: [`A ${made.kind}, made from this line of the conversation`, `Line ${made.line}: ${prompt}`],
+      lines: [`A ${made.kind}, made from this line of the conversation`, `Line: ${made.line}`, `German: ${prompt}`],
       title: `Problem with the ${made.kind} about line ${made.line} of ${nodeId}`,
     }
   }
