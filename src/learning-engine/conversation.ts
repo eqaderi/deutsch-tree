@@ -1,13 +1,21 @@
 /**
- * The items of a conversation while the learner answers them (spec #248).
- * Pure functions, like the rest of the learning engine: the randomness is
- * passed in, and nothing here stores anything. Exported by the learning
- * engine's `index.ts`, which also says what the end of a conversation does
- * to the progress (`applyConversation`).
+ * The items of a conversation while the learner answers them (spec #248),
+ * and what the node check of a done conversation asks of its lines. Pure
+ * functions, like the rest of the learning engine: the randomness is passed
+ * in, and nothing here stores anything. Exported by the learning engine's
+ * `index.ts`.
+ *
+ * What a conversation needs of the rest of the engine stays in `index.ts`,
+ * since this file must not import it back: the questions made from the
+ * lines (`conversationQuestions`, made by the functions that make those of
+ * a grammar node), what the end of a conversation does to the progress
+ * (`applyConversation`), and the conversation a chapter offers
+ * (`conversationToOffer`).
  */
-import type { ConversationItem } from '../content-model/index.ts'
+import type { ConversationItem, MadeQuestion, Question } from '../content-model/index.ts'
 import { inDrawnOrder, type Random } from './draw.ts'
 import { isRecord } from './record.ts'
+import type { ReviewSettings } from './review.ts'
 
 /**
  * An answer to an item of a conversation: for a statement whether it is
@@ -178,4 +186,88 @@ function sameItem(asked: unknown, written: ConversationItem | undefined): boolea
     return JSON.stringify({ ...item, options: options.toSorted(), answer: options[item.answer as number] })
   }
   return written !== undefined && comparable(asked) === comparable(written)
+}
+
+// ---------------------------------------------------------------------------
+// The node check of a done conversation: three of its lines, in three ways
+// ---------------------------------------------------------------------------
+
+/**
+ * The ways the node check of a conversation asks a line, in the order in
+ * which the check asks them: by ear for its meaning, by ear to type it, and
+ * from its translation into German.
+ */
+const WAYS_OF_A_LINE = ['hear-and-choose', 'hear-and-type', 'say-it-in-german'] as const satisfies ReadonlyArray<
+  MadeQuestion['type']
+>
+
+/** The way that a check asks a second time when the conversation has no line short enough to type. */
+const WAY_WITHOUT_A_SHORT_LINE: (typeof WAYS_OF_A_LINE)[number] = 'hear-and-choose'
+
+/**
+ * The ways in which the node check of a conversation asks its lines, in
+ * their order, where `canAsk` says which ways there are to ask: those that
+ * have a question made from a line and can be asked as things stand.
+ *
+ * It is the three ways of a line. A check with no line to type asks a
+ * second "hear and choose" in that place. A way that cannot be asked is
+ * left out, and nothing takes its place. None at all: the check cannot be
+ * asked as things stand, and `reviewable` leaves it out.
+ */
+export function waysOfConversationCheck(
+  canAsk: (way: (typeof WAYS_OF_A_LINE)[number]) => boolean,
+): Array<(typeof WAYS_OF_A_LINE)[number]> {
+  return WAYS_OF_A_LINE.map((way) => (way === 'hear-and-type' && !canAsk(way) ? WAY_WITHOUT_A_SHORT_LINE : way)).filter(
+    canAsk,
+  )
+}
+
+/** The line of its conversation that a made question was made from. Undefined for a question made from an example or a word. */
+function lineOf(question: MadeQuestion): number | undefined {
+  return 'line' in question ? question.line : undefined
+}
+
+/**
+ * The questions that the node check of a conversation asks now, from
+ * `made`, the made questions of the conversation that can be asked now
+ * (`SessionSource.made`): three of them, made from three different lines,
+ * one in each way (`WAYS_OF_A_LINE`). The dice choose the lines, anew for
+ * every check; the first check asks them like every later one, since a
+ * conversation has no written question to ask first.
+ *
+ * A conversation without a line of eight words at most has nothing to type:
+ * its check asks a second "hear and choose" in that place.
+ *
+ * A way that cannot be asked as things stand is left out, and nothing takes
+ * its place (`waysOfConversationCheck`): with listening switched off the
+ * check asks only the line to say in German, which needs no sound; in
+ * simple German, which has no translation, only the line to type. With
+ * both at once, or in simple German with no line to type, there is nothing
+ * to ask: `reviewable` leaves such a check out, so no session is given it.
+ * A session that is given it all the same asks nothing of it, and nothing
+ * of it is gone (`Session.gone`).
+ */
+export function questionsOfConversationCheck(
+  made: readonly MadeQuestion[],
+  random: Random,
+  { questionsPerCheck }: ReviewSettings,
+): Question[] {
+  const inWay = (way: MadeQuestion['type']) => made.filter((question) => question.type === way)
+  const places = waysOfConversationCheck((way) => inWay(way).length > 0).map((way, place) => ({
+    place,
+    candidates: inWay(way),
+  }))
+  // The way with the fewest lines to choose from takes its line first, so that the others still find one.
+  const taken = new Set<number | undefined>()
+  const drawn = new Map<number, Question>()
+  for (const { place, candidates } of [...places].sort(
+    (one, other) => one.candidates.length - other.candidates.length,
+  )) {
+    const free = candidates.filter((question) => !taken.has(lineOf(question)))
+    const question = free[Math.floor(random() * free.length)]
+    if (!question) continue
+    taken.add(lineOf(question))
+    drawn.set(place, question)
+  }
+  return places.flatMap(({ place }) => drawn.get(place) ?? []).slice(0, questionsPerCheck)
 }
