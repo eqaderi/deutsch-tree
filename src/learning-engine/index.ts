@@ -2818,6 +2818,15 @@ export interface SessionSource extends PracticeSource {
   conversation?: boolean
 }
 
+/**
+ * What a session needs of a conversation to ask its node check: `made` is
+ * the questions made from its lines that can be asked now (`askable`). A
+ * conversation has no pool, and its lines are asked to be produced.
+ */
+export function conversationSource(made: readonly MadeQuestion[]): SessionSource {
+  return { pool: [], recogniseOnly: false, conversation: true, made }
+}
+
 /** One session of today's practice while it runs. Plain data, like the round it holds. */
 export interface Session {
   /** The thing in review that each question of the round asks about, in the order of the round's questions. */

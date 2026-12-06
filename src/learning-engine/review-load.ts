@@ -55,6 +55,7 @@ import {
   applyRoundAnswer,
   applySessionAnswer,
   conversationQuestions,
+  conversationSource,
   drawSession,
   emptyProgress,
   isMarkedByLearner,
@@ -232,7 +233,7 @@ export function simulateReviewLoad(
       const id = `node-${nodesDone}`
       if (node.kind === 'conversation') {
         conversations.add(id)
-        sources[id] = { pool: [], recogniseOnly: false, conversation: true, made: LINES_TO_ASK }
+        sources[id] = conversationSource(LINES_TO_ASK)
         // Every item right at once: a missed item comes back in the conversation and is saved nowhere.
         const run = answerConversation(startConversation([AN_ITEM], dice), AN_ITEM.answer)
         progress = applyConversation(progress, id, run, day, settings)

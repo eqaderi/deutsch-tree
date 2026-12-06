@@ -828,7 +828,7 @@ The rules are in the learning engine, like every rule. The tree
     questions" above), made from lines; each names its line (`line`, from
     0). Nothing is recorded for them and no review record covers them.
   - *The check* (`questionsOfConversationCheck`, for a `SessionSource` with
-    `conversation: true`) asks three of them from three different lines, in
+    `conversation: true`, which `conversationSource(made)` builds) asks three of them from three different lines, in
     this order: a line to hear and choose the meaning of, a line to hear and
     type, a line to say in German. The dice choose the lines anew for each
     check, and the first check asks them like every later one. A

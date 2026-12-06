@@ -7,6 +7,7 @@ import {
   answerRound,
   applySessionAnswer,
   askable,
+  conversationSource,
   daysUntilAMissIsDue,
   drawSession,
   nextRecommended,
@@ -152,7 +153,7 @@ function SessionRun({ drawn, nodes, onAnother, onAskAnew }: SessionRunProps) {
     Object.fromEntries(
       ids.map((id, index): [string, SessionSource] => {
         const made = askable(practices[index]?.questions ?? [], { listening, language })
-        if (conversations.has(id)) return [id, { pool: [], recogniseOnly: false, conversation: true, made }]
+        if (conversations.has(id)) return [id, conversationSource(made)]
         const node = contents.find((one) => one.id === id)
         return [id, { pool: poolOf(node), recogniseOnly: node?.recogniseOnly ?? false, made }]
       }),
