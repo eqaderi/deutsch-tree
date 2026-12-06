@@ -26,6 +26,7 @@ import { SpokenLine } from './ConversationLine.tsx'
 import { German } from './German.tsx'
 import { PlayButton, SoundButton, useSound } from './PlayButton.tsx'
 import { VERDICT_OF_MARK } from './RoundRun.tsx'
+import { OpenedSentence, SelfMarkButtons, SentenceToSay } from './SayItInGerman.tsx'
 
 /** The two passes of the step, in their order. */
 type Pass = 'aloud' | 'memory'
@@ -304,30 +305,17 @@ interface LineFromMemoryProps {
 }
 
 /**
- * The learner's line in the second pass, with the words and the look of
- * "say it in German": its translation, the button that opens the German
- * sentence, then the sentence with its play button and the three marks. The
- * mark that is given stands where the three buttons were.
+ * The learner's line in the second pass, made of the pieces of "say it in
+ * German" (`SayItInGerman.tsx`): its translation, the button that opens the
+ * German sentence, then the sentence with its play button and the three
+ * marks. The mark that is given stands where the three buttons were.
  */
 function LineFromMemory({ line, open, mark, onOpen, onMark }: LineFromMemoryProps) {
-  const { language, strings } = useLanguage()
-  const id = useId()
-  // Simple German has no translation and no second pass; where one is still on the page after the
-  // language was changed, the English stands in, as in "say it in German".
-  const shown = language === 'de' ? 'en' : language
-
-  // The button that opened the sentence is gone: take the keyboard and a screen reader to the sentence.
-  const sentence = useRef<HTMLParagraphElement>(null)
-  useEffect(() => {
-    if (open) sentence.current?.focus()
-  }, [open])
-
+  const { strings } = useLanguage()
   return (
     <>
       <p className="question-sentence">
-        <bdi lang={shown} className="say-it-meaning">
-          {line[shown]}
-        </bdi>
+        <SentenceToSay meaning={line} />
       </p>
       {!open && (
         <button type="button" className="btn btn-quiet" onClick={onOpen}>
@@ -336,22 +324,9 @@ function LineFromMemory({ line, open, mark, onOpen, onMark }: LineFromMemoryProp
       )}
       {open && (
         <>
-          <p ref={sentence} tabIndex={-1} className="say-it-sentence">
-            <PlayButton audio={line.audio} />
-            <German>{line.de}</German>
-          </p>
+          <OpenedSentence audio={line.audio} german={line.de} />
           {mark === undefined ? (
-            // biome-ignore lint/a11y/useSemanticElements: a fieldset would bring its own frame and legend; this is a plain row of buttons with a name.
-            <div role="group" aria-labelledby={`${id}-marks`} className="say-it-marks">
-              <p id={`${id}-marks`} className="question-instruction">
-                {strings.howCloseWereYou}
-              </p>
-              {SELF_MARKS.map((one) => (
-                <button key={one} type="button" className="btn btn-quiet" onClick={() => onMark(one)}>
-                  {strings.selfMarks[one]}
-                </button>
-              ))}
-            </div>
+            <SelfMarkButtons onMark={onMark} />
           ) : (
             <p className="feedback-verdict">
               <span className={`verdict ${VERDICT_OF_MARK[mark]}`}>{strings.selfMarks[mark]}</span>

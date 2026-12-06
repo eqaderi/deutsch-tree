@@ -219,7 +219,7 @@ export function QuestionPrompt({ question, className }: { question: Question; cl
   if (question.type === 'say-it-in-german') {
     return (
       <span className={className}>
-        <SentenceToSay question={question} />
+        <SentenceToSay meaning={question.meaning} />
       </span>
     )
   }
