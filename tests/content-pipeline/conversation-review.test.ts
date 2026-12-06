@@ -220,3 +220,39 @@ function optionsOn(sheet: ReviewSheet, id: string): unknown[] {
   const question = sheet.questions.find((entry) => entry.id === id)?.question
   return Array.isArray(question?.options) ? question.options : []
 }
+
+test('a conversation is reviewed whole: a sheet with only some of its items is not recorded', async () => {
+  const content = await fixtureContentWith({ [CONVERSATION]: withoutReviewRecord })
+  const whole = answered(await blindPool(content, ID), RIGHT)
+  const part = answered(await blindPool(content, ID, ['i3']), RIGHT)
+
+  // Every item on one sheet, and one of them answered again on a second sheet: recorded.
+  expect((await recordReview(content, ID, [whole], BY)).disagreements).toEqual([])
+  // The second sheet alone holds one item, so the answer on it does not stand.
+  const result = await recordReview(content, ID, [whole, part], BY)
+
+  expect(result.record).toBeNull()
+  expect(result.disagreements).toEqual([
+    {
+      question: 'i3',
+      problem: `a conversation is reviewed whole, and the sheet with this answer does not hold every item as it is now; get them all answered with "pnpm review:pool ${ID}"`,
+    },
+  ])
+})
+
+test('the answers of a sheet do not stand for the other items once one item has changed', async () => {
+  const content = await fixtureContentWith({ [CONVERSATION]: withoutReviewRecord })
+  const before = answered(await blindPool(content, ID), RIGHT)
+  const changed = await fixtureContentWith({
+    [CONVERSATION]: (text) =>
+      withoutReviewRecord(text).replace('de: Anna wohnt im zweiten Stock.', 'de: Anna wohnt im dritten Stock.'),
+  })
+  // A second reviewer answers only the changed item.
+  const again = answered(await blindPool(changed, ID, ['i3']), RIGHT)
+
+  const result = await recordReview(changed, ID, [before, again], BY)
+
+  expect(result.record).toBeNull()
+  expect(result.disagreements.map(({ question }) => question)).toEqual(['i1', 'i2', 'i3', 'i4'])
+  expect(result.disagreements[0]?.problem).toContain('a conversation is reviewed whole')
+})

@@ -1522,9 +1522,10 @@ that is not natural everyday German or that is above the conversation's
 level. The lines decide every item and the items are asked together, so
 changing a line, the speaker of a line, the German `setting`, or any item
 (its text, an option, its key) needs a new review of every item of the
-conversation. Giving a speaker another voice, or changing the translation of
-a line, a listed name, a new word or its meaning, an explanation or a
-deciding line, needs none.
+conversation, on one sheet: an answer is recorded only from a sheet that
+holds every item as it is now, so `--only` is of no use here. Giving a
+speaker another voice, or changing the translation of a line, a listed name,
+a new word or its meaning, an explanation or a deciding line, needs none.
 
 Grammar, vocabulary and phrases nodes, conversations and exam parts can be published so far: every
 writing and speaking part, and every reading and listening part. So can mock exams (see "Mock exams").

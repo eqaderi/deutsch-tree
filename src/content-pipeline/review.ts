@@ -555,8 +555,11 @@ export async function recordReview(
   if (reviewed.length === 0) throw new Error(`Node ${nodeId} has no questions to review.`)
 
   type Returned = z.infer<typeof returnedSheet>
-  /** Each answered question, with the task texts that stood on the same sheet. */
-  const returned = new Map<string, Returned['questions'][number] & { tasks: NonNullable<Returned['tasks']> }>()
+  /** Each answered question, with the task texts and the questions that stood on the same sheet. */
+  const returned = new Map<
+    string,
+    Returned['questions'][number] & { tasks: NonNullable<Returned['tasks']>; sheet: Returned['questions'] }
+  >()
   for (const sheet of sheets) {
     const parsed = returnedSheet.safeParse(sheet)
     if (!parsed.success) {
@@ -564,8 +567,12 @@ export async function recordReview(
       throw new Error(`A review sheet has lost its form at "${issue?.path.join('.')}": ${issue?.message}.`)
     }
     if (parsed.data.node !== nodeId) throw new Error(`A review sheet is for ${parsed.data.node}, not for ${nodeId}.`)
-    for (const entry of parsed.data.questions) returned.set(entry.id, { ...entry, tasks: parsed.data.tasks ?? [] })
+    for (const entry of parsed.data.questions) {
+      returned.set(entry.id, { ...entry, tasks: parsed.data.tasks ?? [], sheet: parsed.data.questions })
+    }
   }
+  /** Whether a sheet shows a question as it is now. A sheet written before the options were mixed shows them as written. */
+  const asItIsNow = (seen: unknown, one: Reviewed) => same(seen, one.shown) || same(seen, one.blind)
 
   const fingerprints = questionFingerprints(node)
   const earlier = stillStanding(node.review ?? [], fingerprints)
@@ -580,8 +587,15 @@ export async function recordReview(
       if (!earlier.some((round) => id in round.questions)) disagree(`no reviewer has seen this question; ${again}`)
       continue
     }
-    // A sheet written before the options were mixed for the sheet shows them as written: the same question.
-    if (!same(entry.question, one.shown) && !same(entry.question, one.blind)) {
+    // The items of a conversation are answered together: an answer stands only on a sheet that holds them all.
+    const together = one.decidedWith === undefined ? [] : reviewed.filter((other) => other.task === task)
+    if (!together.every((other) => asItIsNow(entry.sheet.find((seen) => seen.id === other.id)?.question, other))) {
+      disagree(
+        `a conversation is reviewed whole, and the sheet with this answer does not hold every item as it is now; get them all answered with "pnpm review:pool ${nodeId}"`,
+      )
+      continue
+    }
+    if (!asItIsNow(entry.question, one)) {
       disagree(`the question changed after the reviewer saw it; ${again}`)
       continue
     }
