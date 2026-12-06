@@ -9,7 +9,8 @@ test('the simulated tree is the published nodes in curriculum order, with the wo
 
   expect(simulatedTree(bundle?.nodes ?? [])).toEqual([
     { kind: 'grammar', questions: 19, roundSize: 10 }, // grammar-001
-    { kind: 'grammar', questions: 16, roundSize: 15 }, // grammar-010 draws 15 of its 16; grammar-002 after it is coming soon
+    { kind: 'grammar', questions: 16, roundSize: 15 }, // grammar-010 draws 15 of its 16
+    { kind: 'conversation' }, // conversation-fixture-basics; grammar-002 after it is coming soon
     { kind: 'vocabulary', words: 14, roundSize: 10 }, // vocabulary-fixture-home; -family before it is coming soon
     { kind: 'grammar', questions: 15, roundSize: 10 }, // grammar-101
     { kind: 'grammar', questions: 15, roundSize: 10 }, // grammar-102

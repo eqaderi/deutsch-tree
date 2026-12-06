@@ -54,6 +54,7 @@ export const de: Strings = {
     vocabulary: 'Wortschatz',
     phrases: 'Redemittel',
     'exam-part': 'Prüfungsteile',
+    conversation: 'Gespräche',
   },
   start: 'Start',
   comingSoon: 'Kommt bald',

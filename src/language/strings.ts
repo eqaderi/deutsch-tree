@@ -75,6 +75,7 @@ export const en = {
     vocabulary: 'Vocabulary',
     phrases: 'Phrases',
     'exam-part': 'Exam parts',
+    conversation: 'Conversations',
   } satisfies Record<NodeKind, string>,
   start: 'Start',
   comingSoon: 'Coming soon',

@@ -52,6 +52,7 @@ export const fa: Strings = {
     vocabulary: 'کلمه‌ها',
     phrases: 'عبارت‌ها',
     'exam-part': 'بخش‌های امتحان',
+    conversation: 'گفت‌وگوها',
   },
   start: 'شروع',
   comingSoon: 'به‌زودی',

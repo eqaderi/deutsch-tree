@@ -8,11 +8,11 @@
  * give that id to the one topic a journey opens or tests.
  */
 import type { Page } from '@playwright/test'
-import type { ChapterSummary, ContentIndex, NodeKind, NodeSummary } from '../../src/content-model/index.ts'
+import type { ChapterKind, ChapterSummary, ContentIndex, NodeSummary } from '../../src/content-model/index.ts'
 
 export interface ChapterOfTopics {
   level: string
-  kind: NodeKind
+  kind: ChapterKind
   /** The chapter's name, the same in every language. */
   name: string
   /**

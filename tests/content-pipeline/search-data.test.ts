@@ -35,10 +35,11 @@ test('the caption of a diagram is found by search, after the rule', async () => 
 test('a node that is coming soon has no search data: the index has its title', async () => {
   const { bundle } = await compileContent(fixtureContent)
 
-  // grammar-002 and grammar-201 are coming soon.
+  // grammar-002 and grammar-201 are coming soon, and so is the conversation of the phrases chapter.
   expect(bundle?.search.en.entries.map((entry) => entry.node)).toEqual([
     'grammar-001',
     'grammar-010',
+    'conversation-fixture-basics',
     'vocabulary-fixture-home',
     'grammar-101',
     'grammar-102',

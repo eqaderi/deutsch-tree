@@ -64,12 +64,15 @@ import {
 /**
  * A node of the tree, as far as the simulation needs it. `roundSize` is how
  * many questions its round asks; a vocabulary node has `words`, and a
- * grammar or phrases node the `questions` of its pool.
+ * grammar or phrases node the `questions` of its pool. An exam part is never
+ * in review. A conversation is not simulated yet: until its check is built
+ * (spec #248), the learner does it and nothing of it comes back.
  */
 export type SimulatedNode =
   | { kind: 'vocabulary'; words: number; roundSize: number }
   | { kind: 'grammar' | 'phrases'; questions: number; roundSize: number }
   | { kind: 'exam-part' }
+  | { kind: 'conversation' }
 
 /** The simulated learner. */
 export interface Learner {
@@ -189,7 +192,7 @@ export function simulateReviewLoad(
 
     for (const node of tree.slice(nodesDone, nodesDone + learner.nodesPerDay)) {
       nodesDone += 1
-      if (node.kind === 'exam-part') continue
+      if (node.kind === 'exam-part' || node.kind === 'conversation') continue
       const id = `node-${nodesDone}`
       const pool = poolOf(node)
       sources[id] = { pool, recogniseOnly: false }
@@ -235,7 +238,7 @@ const NO_REASON = { en: [], fa: [], de: [] }
  * They say nothing: the engine only needs to tell a word from a question,
  * and a right answer from none.
  */
-function poolOf(node: Exclude<SimulatedNode, { kind: 'exam-part' }>): Question[] {
+function poolOf(node: Exclude<SimulatedNode, { kind: 'exam-part' | 'conversation' }>): Question[] {
   if (node.kind !== 'vocabulary') {
     return Array.from(
       { length: node.questions },
@@ -295,7 +298,7 @@ export function simulatedTree(nodes: readonly Pick<CompiledNode, 'kind' | 'conte
     if (hasPool(content) && (kind === 'grammar' || kind === 'phrases')) {
       return [{ kind, questions: content.questions.length, roundSize: content.attemptSize }]
     }
-    return [{ kind: 'exam-part' }]
+    return [{ kind: kind === 'conversation' ? 'conversation' : 'exam-part' }]
   })
 }
 

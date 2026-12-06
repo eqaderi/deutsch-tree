@@ -7,6 +7,8 @@
  * answers), the practice tasks of an exam part (their texts are for the
  * attempt, and their items are questions) and the wrong half of a common
  * mistake (a result must never show wrong German as if it were an example).
+ * A conversation gives its lines, each with its translation, and never its
+ * items.
  *
  * A new kind of node adds its own passages in `passagesOf`; the shape of the
  * data and the app's search stay as they are. A phrases node gives what its
@@ -26,7 +28,7 @@ import {
   type VocabularyWord,
 } from '../content-model/index.ts'
 import { textsOfPoint, withTermNames } from '../content-model/rich-text.ts'
-import { hasExamTask, hasPool, isPhrases, isVocabulary } from '../content-model/scoring.ts'
+import { hasExamTask, hasPool, isConversation, isPhrases, isVocabulary } from '../content-model/scoring.ts'
 
 /** Stands between a piece of German and what the learner's language says about it. */
 const THEN = ' – '
@@ -57,6 +59,8 @@ export function searchData(nodes: CompiledNode[], glossary: Localised<Glossary>)
 function passagesOf(node: CompiledNode, language: Language): RichText[] {
   const { content } = node
   if (!content) return []
+  // A conversation is found by what is said in it, line by line. Its items are questions.
+  if (isConversation(content)) return content.lines.map((line) => exampleWithItsMeaning(line, language))
   if (!hasPool(content)) {
     // An exam part: what its page explains (what the part asks, how it is scored, each step of
     // the approach), and for a writing or speaking part the words of its task. Never a practice

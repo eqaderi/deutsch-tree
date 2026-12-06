@@ -1,7 +1,7 @@
 import { type ReactNode, use, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import type { GrammarContent, NodeSummary } from '../content-model/index.ts'
-import { hasPool, hasPractice, isPhrases, isVocabulary } from '../content-model/scoring.ts'
+import { hasPool, hasPractice, isConversation, isPhrases, isVocabulary } from '../content-model/scoring.ts'
 import { useLanguage } from '../language/index.tsx'
 import { examModuleOf, isDone, unmarkDone } from '../learning-engine/index.ts'
 import { loadIndex, loadNode } from './content.ts'
@@ -30,11 +30,12 @@ import { VocabularySections } from './VocabularySections.tsx'
  * with what the part asks, how it is scored and how to approach it; then
  * comes what the learner does with it: a practice task the app scores
  * (reading), or a task, the prompt for an AI assistant and the score (writing
- * and speaking).
+ * and speaking). A conversation's page is still a placeholder: its title and
+ * the line that says where the people are.
  */
 export function NodePage() {
   const { id = '' } = useParams()
-  const { strings } = useLanguage()
+  const { language, strings } = useLanguage()
 
   // Ask for the page content straight away, not after the index has arrived.
   const nodeRequest = isNodeId(id) ? loadNode(id) : null
@@ -53,6 +54,18 @@ export function NodePage() {
 
   const { content } = use(nodeRequest)
   if (!content) return <NotFound />
+  if (isConversation(content)) {
+    // A placeholder until the conversation page is built (spec #248): the title, and where the people are.
+    return (
+      <NodeFrame node={summary}>
+        <section className="panel message">
+          <p>
+            <RichText parts={content.setting[language]} prose />
+          </p>
+        </section>
+      </NodeFrame>
+    )
+  }
   if (!hasPool(content)) {
     return (
       <NodeFrame node={summary}>

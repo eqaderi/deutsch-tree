@@ -9,7 +9,7 @@
  *      (*ich wohne*), so the app can render it left to right as German.
  */
 import { z } from 'zod'
-import { type Spoken, voiceSchema } from './audio.ts'
+import { type Spoken, type SpokenLine, type VoiceId, voiceSchema } from './audio.ts'
 import { type DiagramPart, readDrawing } from './diagram.ts'
 import { WORD_CLASSES, type WordClass } from './scope-list.ts'
 import { ASSISTANT_GRADED_MODULES, type AssistantGradedModule, isAssistantGraded } from './scoring.ts'
@@ -19,8 +19,15 @@ export const LANGUAGES = ['en', 'fa', 'de'] as const
 export type Language = (typeof LANGUAGES)[number]
 export type Localised<T = string> = Record<Language, T>
 
-export const NODE_KINDS = ['grammar', 'vocabulary', 'phrases', 'exam-part'] as const
+export const NODE_KINDS = ['grammar', 'vocabulary', 'phrases', 'exam-part', 'conversation'] as const
 export type NodeKind = (typeof NODE_KINDS)[number]
+
+/**
+ * The kinds a chapter may be of. There is no chapter of conversations: a
+ * conversation is the last node of a chapter of grammar, vocabulary or phrases.
+ */
+export const CHAPTER_KINDS = ['grammar', 'vocabulary', 'phrases', 'exam-part'] as const satisfies readonly NodeKind[]
+export type ChapterKind = (typeof CHAPTER_KINDS)[number]
 
 /** What kind of word a vocabulary entry is: the classes of the scope list. */
 export { WORD_CLASSES, type WordClass }
@@ -834,6 +841,135 @@ export function itemTaskFormat(part: ExamPart): ItemTaskFormat | undefined {
   return ITEM_TASK_FORMATS[examPartNodeId(part)]
 }
 
+// ---------------------------------------------------------------------------
+// Conversations: a short talk between two people that ends a chapter
+// ---------------------------------------------------------------------------
+
+/** How many people speak in a conversation. */
+export const CONVERSATION_SPEAKERS = 2
+
+/** How many new words a conversation may give at most. */
+export const MOST_NEW_WORDS = 6
+
+/** How many options a choice among the items of a conversation has. */
+export const CONVERSATION_CHOICES = 3
+
+/**
+ * The size of a published conversation by its level: the fewest and the most
+ * lines, and the number of items. A level that is not listed here has no
+ * conversations, so one of that level cannot be published.
+ */
+export const CONVERSATION_SIZES: Readonly<Record<string, ConversationSize>> = {
+  A1: { lines: { min: 6, max: 10 }, items: 4 },
+  A2: { lines: { min: 10, max: 14 }, items: 5 },
+  B1: { lines: { min: 14, max: 20 }, items: 6 },
+}
+
+export interface ConversationSize {
+  lines: { min: number; max: number }
+  items: number
+}
+
+/**
+ * The levels in which the items of a conversation are written in German
+ * only, as in the exam. Below them an item is written in three languages:
+ * the learner is tested on understanding the talk, not on reading the item.
+ */
+export const LEVELS_WITH_GERMAN_ITEMS: readonly string[] = ['B1']
+
+/** One line of a conversation: who says it, the German, and its translation. Simple German has no translation. */
+const conversationLine = z.strictObject({
+  /** The name of one of the conversation's two speakers. */
+  speaker: z.string({
+    error: ({ input }) => (input === undefined ? 'is missing: a line names the speaker who says it' : undefined),
+  }),
+  /** What is said: one or two sentences. Numbers, times and prices in words. */
+  de: text,
+  /** The translations are plain text, as those of an example are. */
+  en: textIn('en'),
+  fa: textIn('fa'),
+})
+
+/** A word of a conversation that no earlier node has taught, with what it means. */
+const newWord = z
+  .strictObject({
+    /** The word as it stands in a line: "Stock", "morgen". */
+    word: text,
+    /** What the word means, in English and in Persian. Plain text, as the meaning of a vocabulary word. */
+    meaning: z.strictObject({ en: textIn('en'), fa: textIn('fa') }),
+    /** What the word means, in simple German that does not use the word itself. */
+    definition: text,
+  })
+  .superRefine((value, ctx) => {
+    if (usesWord(value.definition, value.word)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['definition'],
+        message: `uses the word "${value.word}" itself; the definition says what the word means to a learner who reads in German`,
+      })
+    }
+  })
+
+/**
+ * A text of an item of a conversation: German alone (B1), or the same in
+ * English, Persian and simple German (A1, A2). Which of the two an item has
+ * follows from the level of its conversation; a check holds it to that.
+ */
+const itemText = z.union([text, localised], {
+  error: 'is a text of an item: German alone (B1), or the same in en, fa and de (A1 and A2)',
+})
+
+/** What every item of a conversation has. */
+const conversationItemBase = {
+  id: questionBase.id,
+  /** The statement or the question. */
+  prompt: itemText,
+  /** One line saying why the right answer is right. */
+  explanation: localised,
+  /** The line that decides the item: its number in the conversation, from 1. */
+  line: z
+    .number({
+      error: ({ input }) =>
+        input === undefined ? 'is missing: an item names the line that decides it, by its number' : undefined,
+    })
+    .int('must be the number of a line')
+    .positive('must be the number of a line, counted from 1'),
+}
+
+/** The German of a text of an item, whichever way it is written. */
+export function germanOf(text: string | Localised): string {
+  return typeof text === 'string' ? text : text.de
+}
+
+/**
+ * One item of a conversation: a statement that the talk makes right or wrong
+ * (`richtig-falsch`), or a question with three options (`multiple-choice`).
+ * The answer of a choice is the German of its one right option.
+ */
+const conversationItem = z.discriminatedUnion('type', [
+  z.strictObject({
+    ...conversationItemBase,
+    type: z.literal('richtig-falsch'),
+    /** true when the statement is right according to the talk (Richtig), false when it is not (Falsch). */
+    answer: z.boolean(oneAnswer('richtig-falsch', 'must be true (Richtig) or false (Falsch)')),
+  }),
+  z
+    .strictObject({
+      ...conversationItemBase,
+      type: z.literal('multiple-choice'),
+      options: z
+        .array(itemText)
+        .length(CONVERSATION_CHOICES, `a choice of a conversation has exactly ${CONVERSATION_CHOICES} options`),
+      /** The German of the one right option. */
+      answer: answerText('multiple-choice'),
+    })
+    .superRefine((value, ctx) => {
+      answerIsOneOption({ options: value.options.map(germanOf), answer: value.answer }, ctx)
+    }),
+])
+
+export type ConversationItemFile = z.infer<typeof conversationItem>
+
 /**
  * One round of a blind review: who answered which questions, and when.
  * `questions` holds a fingerprint of each question the round still stands
@@ -972,7 +1108,21 @@ const FIELDS_OF_ONE_KIND = {
   phrases: 'phrases',
   words: 'vocabulary',
   patterns: 'grammar',
+  setting: 'conversation',
+  speakers: 'conversation',
+  lines: 'conversation',
+  newWords: 'conversation',
+  names: 'conversation',
+  items: 'conversation',
 } as const satisfies Record<string, NodeKind>
+
+/** The id of the conversation of a chapter: a chapter has one at most, so its id is made from the chapter's. */
+export function conversationNodeId(chapter: string): string {
+  return `conversation-${chapter}`
+}
+
+/** What a published conversation must have. A conversation that is coming soon needs its title only. */
+const SECTIONS_OF_A_PUBLISHED_CONVERSATION = ['setting', 'speakers', 'lines', 'items'] as const
 
 const withArticle = (kind: NodeKind) => `${kind === 'exam-part' ? 'an' : 'a'} ${kind}`
 
@@ -1033,8 +1183,11 @@ export const nodeFileSchema = z
       error: ({ input }) =>
         input === undefined ? 'is missing: every node belongs to a chapter of chapters.yaml' : undefined,
     }),
-    /** Position inside its chapter; lower comes first. The chapter list orders the chapters. */
-    order: z.number().positive(),
+    /**
+     * Position inside its chapter; lower comes first. The chapter list orders the chapters.
+     * A conversation has none: it is the last node of its chapter.
+     */
+    order: z.number().positive().optional(),
     status: z.enum(NODE_STATUSES),
     recogniseOnly: z.boolean().default(false),
     /** Ids of the nodes this one builds on. Advisory; never locks a node. */
@@ -1083,8 +1236,36 @@ export const nodeFileSchema = z
     words: vocabularyEntries.optional(),
     /** Writing and speaking nodes only: the task. */
     task: task.optional(),
+
+    /** Conversations only: one line that says where the people are and who they are. */
+    setting: localised.optional(),
+    /** Conversations only: the two people who speak, each in a voice of their own. */
+    speakers: z.array(speaker).optional(),
+    /** Conversations only: what is said, line by line, in the order it is heard. */
+    lines: z.array(conversationLine).min(1).optional(),
+    /** Conversations only: the words of the lines that no earlier node has taught. */
+    newWords: z
+      .array(newWord)
+      .max(MOST_NEW_WORDS, `a conversation gives at most ${MOST_NEW_WORDS} new words`)
+      .optional(),
+    /**
+     * Conversations only: the names of people and places in the lines, so that the
+     * warning about unknown word forms leaves them out. The speakers need not be listed.
+     */
+    names: z.array(text).optional(),
+    /** Conversations only: the questions about what was said. */
+    items: z.array(conversationItem).min(1).optional(),
   })
   .superRefine((value, ctx) => {
+    if (value.kind === 'conversation') {
+      conversationIsWellFormed(value, ctx)
+    } else if (value.order === undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['order'],
+        message: 'is missing: a node has its position inside its chapter, a number',
+      })
+    }
     if (value.kind === 'grammar' && !/^grammar-\d{3}$/.test(value.id)) {
       ctx.addIssue({
         code: 'custom',
@@ -1268,6 +1449,14 @@ export const nodeFileSchema = z
       }
       return
     }
+    if (value.kind === 'conversation') {
+      for (const section of SECTIONS_OF_A_PUBLISHED_CONVERSATION) {
+        if (value[section] === undefined) {
+          ctx.addIssue({ code: 'custom', path: [section], message: 'is required for a published node' })
+        }
+      }
+      return
+    }
     if (value.kind !== 'exam-part') {
       ctx.addIssue({
         code: 'custom',
@@ -1301,6 +1490,115 @@ export const nodeFileSchema = z
       ctx.addIssue({ code: 'custom', path: ['practice'], message: 'is required for a published node' })
     }
   })
+
+/**
+ * What one conversation file must hold in itself, written or still a draft:
+ * its id is made from its chapter's, it has no place of its own in the
+ * chapter and builds on nothing, two people speak in two voices and both say
+ * something, every line is said by one of them, every item is decided by a
+ * line that exists, and every new word stands in a line. What needs the
+ * chapter or the level is a check (`checks/conversation-fits-its-level.ts`,
+ * `checks/nodes-belong-to-a-chapter.ts`).
+ */
+function conversationIsWellFormed(
+  value: {
+    id: string
+    chapter: string
+    order?: number | undefined
+    prerequisites: string[]
+    speakers?: Array<z.infer<typeof speaker>> | undefined
+    lines?: Array<z.infer<typeof conversationLine>> | undefined
+    newWords?: Array<z.infer<typeof newWord>> | undefined
+    items?: ConversationItemFile[] | undefined
+  },
+  ctx: z.RefinementCtx,
+): void {
+  const id = conversationNodeId(value.chapter)
+  if (value.id !== id) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['id'],
+      message: `the id of the conversation of the chapter "${value.chapter}" is "${id}"`,
+    })
+  }
+  if (value.order !== undefined) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['order'],
+      message: 'a conversation has no order: it is the last node of its chapter',
+    })
+  }
+  if (value.prerequisites.length > 0) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['prerequisites'],
+      message: 'a conversation has no prerequisites of its own: it builds on its chapter',
+    })
+  }
+
+  const { speakers, lines = [] } = value
+  if (speakers !== undefined) {
+    if (speakers.length !== CONVERSATION_SPEAKERS) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['speakers'],
+        message: `a conversation has exactly ${CONVERSATION_SPEAKERS} speakers, this one has ${speakers.length}`,
+      })
+    }
+    speakers.forEach((one, index) => {
+      if (speakers.findIndex((other) => other.name === one.name) !== index) {
+        ctx.addIssue({ code: 'custom', path: ['speakers', index, 'name'], message: `"${one.name}" is named twice` })
+        return
+      }
+      const sameVoice = speakers.find((other) => other.voice === one.voice)
+      if (sameVoice !== one) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['speakers', index, 'voice'],
+          message: `is also the voice of ${sameVoice?.name}: the two speakers of a conversation are told apart by their voices`,
+        })
+        return
+      }
+      if (value.lines !== undefined && !lines.some((line) => line.speaker === one.name)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['speakers', index],
+          message: `${one.name} says nothing: no line names this speaker`,
+        })
+      }
+    })
+  }
+  const names = (speakers ?? []).map((one) => one.name)
+  lines.forEach((line, index) => {
+    if (speakers !== undefined && !names.includes(line.speaker)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['lines', index, 'speaker'],
+        message: `"${line.speaker}" is not a speaker of this conversation; its speakers are ${names.join(', ')}`,
+      })
+    }
+  })
+
+  ;(value.items ?? []).forEach((item, index) => {
+    if (value.lines !== undefined && item.line > lines.length) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['items', index, 'line'],
+        message: `there is no line ${item.line}: the conversation has ${lines.length} lines`,
+      })
+    }
+  })
+
+  ;(value.newWords ?? []).forEach((entry, index) => {
+    if (!lines.some((line) => usesWord(line.de, entry.word))) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['newWords', index, 'word'],
+        message: `"${entry.word}" stands in no line: a new word is a word that the conversation uses, written as it stands there`,
+      })
+    }
+  })
+}
 
 /**
  * A task holds the fields of its exam part, no others, and as many points as
@@ -1396,14 +1694,16 @@ export const PRODUCING_QUESTION_TYPES = ['typed-answer', 'typed-gap-fill', 'word
 // ---------------------------------------------------------------------------
 
 /**
- * A chapter is a named group of nodes of one kind inside one level. The list
+ * A chapter is a named group of nodes of one kind inside one level; a chapter
+ * of grammar, vocabulary or phrases may end with one conversation. The list
  * is written in curriculum order: the curriculum runs through the chapters
- * from the first to the last, and inside a chapter by each node's `order`.
+ * from the first to the last, and inside a chapter by each node's `order`,
+ * with its conversation last.
  */
 const chapter = z.strictObject({
   id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be lower-case words joined by hyphens, like "a1-cases"'),
   level,
-  kind: z.enum(NODE_KINDS),
+  kind: z.enum(CHAPTER_KINDS),
   /** The chapter's name in the three languages. */
   title: localised,
   /**
@@ -1675,7 +1975,10 @@ export interface NodeSummary {
   level: string
   /** Id of its chapter. */
   chapter: string
-  /** Position inside its chapter. `ContentIndex.nodes` is already in curriculum order. */
+  /**
+   * Position inside its chapter. `ContentIndex.nodes` is already in curriculum order.
+   * A conversation is the last node of its chapter: its number is the one after the highest of the others.
+   */
   order: number
   status: NodeStatus
   recogniseOnly: boolean
@@ -1701,7 +2004,7 @@ export interface NodeSummary {
 export interface ChapterSummary {
   id: string
   level: string
-  kind: NodeKind
+  kind: ChapterKind
   title: Localised<RichText>
 }
 
@@ -2315,6 +2618,71 @@ export interface ExamTaskContent {
   task: ExamTask
 }
 
+/** One line of a conversation as its page shows and plays it: an example with who says it. */
+export interface ConversationLine extends Example {
+  /** The name of who says the line: one of the conversation's two speakers. */
+  speaker: string
+  /** The line said in its speaker's voice, whatever voice the learner chose. */
+  audio: SpokenLine
+}
+
+/** A word of a conversation that no earlier node has taught. Its meanings are plain text; the definition is simple German. */
+export interface ConversationNewWord {
+  /** The word as it stands in a line. */
+  word: string
+  meaning: { en: string; fa: string }
+  definition: string
+}
+
+interface ConversationItemBase {
+  /** Stable inside the conversation. */
+  id: string
+  /**
+   * The statement or the question. In A1 and A2 it is written in each
+   * language; in B1 it is German only, and every language holds the same
+   * German, marked as German.
+   */
+  prompt: Localised<RichText>
+  /** One line saying why the right answer is right. It may mark terms. */
+  explanation: Localised<RichText>
+  /** The line that decides the item: its place in `lines`, from 0. */
+  line: number
+}
+
+/** A statement about the talk: right (Richtig) or wrong (Falsch). */
+export interface ConversationStatement extends ConversationItemBase {
+  type: 'richtig-falsch'
+  answer: boolean
+}
+
+/** A question about the talk with three options, written as the prompt is. */
+export interface ConversationChoice extends ConversationItemBase {
+  type: 'multiple-choice'
+  options: Array<Localised<RichText>>
+  /** The place of the one right option in `options`, from 0. */
+  answer: number
+}
+
+/** One question about what was said in a conversation. It cannot be asked without its talk, so it is no `Question`. */
+export type ConversationItem = ConversationStatement | ConversationChoice
+
+/**
+ * The page content of a conversation (`nodes/<id>.json`, fetched only by its
+ * page): where the people are, who speaks, what they say, the new words and
+ * the items. `isConversation` in scoring.ts tells it from the other contents.
+ */
+export interface ConversationContent {
+  /** One line that says where the people are and who they are. */
+  setting: Localised<RichText>
+  /** The two speakers, in the order the file names them. */
+  speakers: Array<{ name: string; voice: VoiceId }>
+  /** What is said, in the order it is heard. Played one after the other, the lines are the recording. */
+  lines: ConversationLine[]
+  /** Empty when the conversation gives none. */
+  newWords: ConversationNewWord[]
+  items: ConversationItem[]
+}
+
 /** A node as the app loads it. `content` is null until the node is published. */
 export interface CompiledNode extends NodeSummary {
   content: NodeContent | null
@@ -2325,9 +2693,15 @@ export interface CompiledNode extends NodeSummary {
  * holds: a pool (and words, for vocabulary), practice tasks, or a task for an AI assistant (see
  * `hasPool` and `hasPractice` in scoring.ts).
  */
-export type NodeContent = GrammarContent | VocabularyContent | PhrasesContent | PracticeContent | ExamTaskContent
+export type NodeContent =
+  | GrammarContent
+  | VocabularyContent
+  | PhrasesContent
+  | PracticeContent
+  | ExamTaskContent
+  | ConversationContent
 
-/** Chapters and nodes, both in curriculum order: chapter by chapter, and inside a chapter by `order`. */
+/** Chapters and nodes, both in curriculum order: chapter by chapter, and inside a chapter by `order`, its conversation last. */
 export interface ContentIndex {
   chapters: ChapterSummary[]
   nodes: NodeSummary[]
