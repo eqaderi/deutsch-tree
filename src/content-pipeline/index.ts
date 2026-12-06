@@ -94,7 +94,7 @@ export interface PipelineReport {
   /** No errors. Warnings fail nothing. */
   ok: boolean
   errors: ContentProblem[]
-  /** Problems to fix that stop nothing. No check gives one at the moment. */
+  /** Problems to read that stop nothing: the word forms of a conversation that no earlier node holds. */
   warnings: ContentProblem[]
   nodes: { total: number; published: number; comingSoon: number }
   questions: number

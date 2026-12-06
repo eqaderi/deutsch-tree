@@ -1355,6 +1355,12 @@ items:
   sentences, and may mark a term in English and Persian.
 - **A new word** stands in a line, written as it stands there. Its meaning
   is plain text, as the meaning of a vocabulary word.
+- **Words the learner knows.** A conversation uses the words of its chapter
+  and of the chapters before it. `pnpm content:check` lists, as a warning,
+  every word form of the lines that no earlier node holds and that is no
+  new word, speaker or name of the conversation. Read the list for every
+  conversation you write: "What the checks warn of" says how to get it and
+  what to do with each form.
 - **Everything is original**: the names, the people, the places and every
   sentence. Nothing is taken from a course book, an exam or a word list.
 
@@ -1536,9 +1542,9 @@ A key that the schema does not know is an error, so a misspelt key is caught.
 ## What the checks reject
 
 Each of these is an **error**: it fails `pnpm content:check` and the build,
-and nothing is compiled. A **warning** would be listed apart in the report,
-under the errors, with its count, and fail nothing; no check warns at the
-moment.
+and nothing is compiled. A **warning** is listed apart in the report, under
+the errors, with its count, and fails nothing. One check warns: see "What
+the checks warn of" below.
 
 - A paragraph or point of more than three sentences in English or Persian:
   a rule's main point, a point, the reason of a mistake, the explanation of a
@@ -1690,6 +1696,63 @@ moment.
   full `https://` address, has an exam without a link, has two exams with one
   id, or has fewer than two exams that count toward readiness.
 
+## What the checks warn of
+
+A warning fails nothing: the content compiles and the build goes on. It is a
+list for the writer to read.
+
+- **A word form in a line of a conversation that no earlier node holds.**
+  It shows where a conversation runs ahead of the learner.
+
+  ```
+  WARNING node conversation-a1-cases (nodes/conversation/conversation-a1-cases.yaml at lines[5].de): "Kaffee" (line 6) stands in no earlier node and is no new word or name of this conversation
+  ```
+
+  - **Earlier** means before the conversation in the curriculum order: every
+    node of the chapters before its chapter, with their conversations, and
+    the other nodes of its own chapter. A node holds its forms whether it is
+    published or coming soon, so a draft is read against the curriculum as
+    it will be.
+  - **A node holds a form** when the form is written in one of its
+    vocabulary words (with its article), a plural, an example, a question
+    (its text, its options and its answers), a phrase or the example of a
+    phrase, or in a line of a conversation. A rule, a table and a mistake
+    are not read.
+  - **Not listed**: a new word of the conversation (`newWords`), the name of
+    a speaker, and a name under `names`. A name with an ending is listed
+    under `names` as it stands in the line (`Annas`).
+  - **Forms are compared as written**, with no dictionary: *kommst* is
+    listed when only *kommt* was seen, and *Essen* is another form than
+    *essen*. Only the capital at the start of a sentence makes no
+    difference.
+  - A form is listed once per conversation, at the first line that holds
+    it. Only the German of the lines is read, not the items.
+
+  For each form, do one of three things:
+
+  1. **Change the line** so that it uses a word the learner knows.
+  2. **Give the form as a new word** under `newWords`, when the talk needs
+     it. A conversation has six at most.
+  3. **Leave it** when it is only another ending of a known word (*komme*
+     beside *kommst*). The warning stays in the list; that is expected.
+
+  The list of one conversation, one form to a row with its line:
+
+  ```sh
+  pnpm -s content:check | grep '^WARNING node conversation-a1-cases ' | sed 's/^.*): //; s/ stands in.*//'
+  ```
+
+  ```
+  "sprichst" (line 6)
+  "Kaffee" (line 6)
+  "Gern" (line 7)
+  ```
+
+  The warnings are listed while the content has errors too, so a draft can
+  be read before it is complete (a `coming-soon` conversation with its
+  lines is enough). Only a conversation whose own file breaks the format is
+  not read.
+
 ## Adding a check (for people who change the code)
 
 A rule about the shape of one field goes in the schema,
@@ -1707,9 +1770,12 @@ A rule about the shape of one field goes in the schema,
    `fixtureContentWith` and `changeNode` from `fixture.ts`, run
    `compileContent`, and compare `report.errors`. Copy `pool-size.test.ts`.
    A check that warns instead gives each problem `severity: 'warning'`; the
-   pipeline lists it in `report.warnings`, apart from the errors. No check
-   warns at the moment; `paragraphs-are-short.ts` was a warning while the
-   chapters were rewritten, and its `SEVERITY` shows the switch.
+   pipeline lists it in `report.warnings`, apart from the errors. One check
+   warns, `conversation-uses-known-word-forms.ts` (its tests are in
+   `unknown-word-forms.test.ts`); `paragraphs-are-short.ts` was a warning
+   while the chapters were rewritten, and its `SEVERITY` shows the switch.
+   The fixture's conversation always has warnings of the first, so a test
+   that says "no new warning" compares with `warningsOfTheFixture()`.
 4. Run `pnpm check`. If the real content or the fixture content in
    `tests/fixtures/content` breaks the new rule, repair the content.
 
