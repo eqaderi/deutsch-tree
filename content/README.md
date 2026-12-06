@@ -1387,9 +1387,10 @@ items:
   translations, is then not asked about it at all. The translations of the
   lines are the meanings that are chosen from, so two lines should not read
   alike in English or in Persian.
-- **The page is not built yet** (spec #248): until then a published
-  conversation shows its title and its `setting` line, and the tree shows it
-  as a row with its kind label.
+- **Its page has four steps**: listen with the text hidden, answer the
+  items, read the lines with their translations and new words, and speak
+  one of the two roles. The main README describes the page under
+  "A conversation".
 
 ## Audio of the German
 
