@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import { isConversation } from '../../src/content-model/scoring.ts'
 import { bundleFiles, compileContent } from '../../src/content-pipeline/index.ts'
+import { prepareSearch } from '../../src/search/index.ts'
 import {
   changeNode,
   comingSoonNode,
@@ -165,6 +166,45 @@ test('the items of a B1 conversation are German only, and compile to the same Ge
     options: [german('Tom'), german('Anna'), german('Niemand')],
     answer: 0,
   })
+})
+
+test('search finds a conversation by its title and by a line, in German and in the language of the page', async () => {
+  const { bundle } = await compileContent(fixtureContent)
+  if (!bundle) raise()
+
+  const search = prepareSearch(bundle.index.nodes, bundle.search.en, 'en')
+  const found = (query: string) => search(query).map((result) => result.node.id)
+  expect(found('new neighbour')).toEqual([ID])
+  // The German title, for a learner who reads in English.
+  expect(found('Nachbarn')).toEqual([ID])
+  // A line, by its German and by its translation; the result shows the line.
+  expect(found('zweiten Stock')).toEqual([ID])
+  expect(found('second floor')).toEqual([ID])
+  expect(search('zweiten Stock')[0]?.passage).toEqual([
+    { de: 'Ja, im zweiten Stock. Ich heiße Tom.' },
+    ' – Yes, on the second floor. My name is Tom.',
+  ])
+
+  const persian = prepareSearch(bundle.index.nodes, bundle.search.fa, 'fa')
+  expect(persian('طبقهٔ دوم').map((result) => result.node.id)).toEqual([ID])
+  // Simple German has no translation: a line is found by itself.
+  expect(bundle.search.de.entries.find((entry) => entry.node === ID)?.passages[1]).toEqual([
+    { de: 'Ja, im zweiten Stock. Ich heiße Tom.' },
+  ])
+})
+
+test('search does not hold the items of a conversation, nor where the people are: a search must not show an answer', async () => {
+  const { bundle } = await compileContent(fixtureContent)
+  if (!bundle) raise()
+
+  const entry = bundle.search.en.entries.find((one) => one.node === ID)
+  expect(entry?.passages).toHaveLength(7)
+  const search = prepareSearch(bundle.index.nodes, bundle.search.en, 'en')
+  // "the same house" stands only in an item, "That is tomorrow" only in an explanation.
+  expect(search('same house')).toEqual([])
+  expect(search('That is tomorrow')).toEqual([])
+  // A conversation that is coming soon is found by its title alone.
+  expect(search('at the door').map((result) => result.node.id)).toEqual(['conversation-fixture-set-phrases'])
 })
 
 const ANNA_FIRST_LINE = '61ebdf54f60e6b28'

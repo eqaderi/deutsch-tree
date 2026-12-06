@@ -63,3 +63,32 @@ test('there is none when nothing is published, or when there are no nodes', () =
 test('progress on a node that is no longer in the curriculum is ignored', () => {
   expect(nextRecommended(nodes, doneWith('removed-node'))?.id).toBe('g1')
 })
+
+// --- Conversations: the last node of a chapter, in the curriculum order like any node ---
+
+const withTalks = curriculum(
+  'A1 grammar g1',
+  'A1 grammar g2',
+  'A1 conversation c1',
+  'A1 vocabulary v1',
+  'A1 conversation c2 soon',
+  'A2 grammar g3',
+)
+
+test('the next recommended node reaches a published conversation after the other nodes of its chapter', () => {
+  expect(nextRecommended(withTalks, doneWith('g1'))?.id).toBe('g2')
+  expect(nextRecommended(withTalks, doneWith('g1', 'g2'))?.id).toBe('c1')
+  expect(nextRecommended(withTalks, doneWith('g1', 'g2', 'c1'))?.id).toBe('v1')
+})
+
+test('a conversation that is coming soon is skipped', () => {
+  expect(nextRecommended(withTalks, doneWith('g1', 'g2', 'c1', 'v1'))?.id).toBe('g3')
+})
+
+test('a conversation published into a chapter the learner is past is the next recommended node', () => {
+  const progress = doneWith('g1', 'g2', 'c1', 'v1', 'g3')
+  const published = withTalks.map((node) => (node.id === 'c2' ? { ...node, status: 'published' as const } : node))
+
+  expect(nextRecommended(withTalks, progress)).toBeUndefined()
+  expect(nextRecommended(published, progress)?.id).toBe('c2')
+})

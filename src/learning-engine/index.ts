@@ -3049,15 +3049,22 @@ export function needsAnotherLook(progress: Progress, nodeId: string): boolean {
 /** What the rules of the older nodes need to know about a node of the curriculum. A node summary of the content index fits. */
 type NodeOfAKind = CurriculumNode & Pick<NodeSummary, 'kind'>
 
+/** The kinds of node that are never among the done nodes from before review existed. */
+const NEVER_WAITS_FOR_REVIEW: ReadonlyArray<NodeSummary['kind']> = ['exam-part', 'conversation']
+
 /**
  * Whether a node waits to enter review: it is done and could be in review,
  * and has neither words nor a node check there. That is a node done before
  * review existed, since a round puts its node into review when it ends
  * (`applyRound`). An exam part is never in review, and a node that is not
- * published cannot be asked.
+ * published cannot be asked. A conversation does not wait either: it has no
+ * pool, and its node check is not built yet (spec #248); it will enter
+ * review when it is done, never from here.
  */
 function waitsForReview(node: NodeOfAKind, progress: Progress): boolean {
-  if (node.status !== 'published' || node.kind === 'exam-part' || !isDone(progress, node.id)) return false
+  if (node.status !== 'published' || NEVER_WAITS_FOR_REVIEW.includes(node.kind) || !isDone(progress, node.id)) {
+    return false
+  }
   const { check, words } = progress.review[node.id] ?? {}
   return check === undefined && words === undefined
 }
@@ -3209,7 +3216,9 @@ export interface NodeCounts {
  *
  * A "coming soon" node counts as remaining. The counts measure the way to the
  * exam, so one done node out of 212 is "1 done, 211 left" even while only that
- * one is written; `comingSoon` says how many of the 211 have to wait.
+ * one is written; `comingSoon` says how many of the 211 have to wait. A
+ * conversation counts like any node here; whether a chapter is finished is
+ * `finishedChapters`, which leaves the chapter's conversation aside.
  */
 export function countNodes(nodes: readonly CurriculumNode[], progress: Progress): NodeCounts {
   const done = nodes.filter((node) => isDone(progress, node.id)).length
@@ -3217,20 +3226,31 @@ export function countNodes(nodes: readonly CurriculumNode[], progress: Progress)
   return { total: nodes.length, done, remaining: nodes.length - done, comingSoon }
 }
 
+/** What the rules of the chapters need to know about a node. A node summary of the content index fits. */
+type NodeOfAChapter = CurriculumNode & Pick<NodeSummary, 'chapter'> & { kind?: NodeSummary['kind'] }
+
+/**
+ * Whether a node decides if its chapter is finished: every node but a
+ * conversation. A conversation ends a chapter of another kind and may be
+ * published long after it, so it never takes a finished chapter away.
+ */
+function decidesItsChapter(node: NodeOfAChapter): boolean {
+  return node.kind !== 'conversation'
+}
+
 /**
  * The chapters the learner has finished, by id, in curriculum order: a
- * chapter is finished when every one of its nodes is done. `nodes` is every
- * node in curriculum order, as the content index lists them. A chapter with
- * a node that is coming soon is not finished, as `countNodes` counts such a
- * node as remaining: there is more of the chapter to learn. The progress
- * page shows the "you can now" lines of these chapters.
+ * chapter is finished when every one of its nodes is done, its conversation
+ * aside. `nodes` is every node in curriculum order, as the content index
+ * lists them. A chapter with a node that is coming soon is not finished, as
+ * `countNodes` counts such a node as remaining: there is more of the chapter
+ * to learn. A conversation is the one exception: coming soon, published or
+ * done, it changes nothing here, and it finishes no chapter by itself. The
+ * progress page shows the "you can now" lines of these chapters.
  */
-export function finishedChapters<Node extends CurriculumNode & Pick<NodeSummary, 'chapter'>>(
-  nodes: readonly Node[],
-  progress: Progress,
-): string[] {
+export function finishedChapters<Node extends NodeOfAChapter>(nodes: readonly Node[], progress: Progress): string[] {
   const finished = new Map<string, boolean>()
-  for (const node of nodes) {
+  for (const node of nodes.filter(decidesItsChapter)) {
     finished.set(node.chapter, (finished.get(node.chapter) ?? true) && isDone(progress, node.id))
   }
   return [...finished].filter(([, allDone]) => allDone).map(([chapter]) => chapter)
@@ -3241,18 +3261,19 @@ export function finishedChapters<Node extends CurriculumNode & Pick<NodeSummary,
  * is the progress after the test, and `wasDone` says whether the node was
  * done before it. Undefined when the test finished no chapter: the node was
  * done already, so its chapter was finished before or is still not; the
- * test did not make the node done; or the chapter has another node to do.
+ * test did not make the node done; the chapter has another node to do; or
+ * the node is a conversation, which finishes no chapter.
  * A test's result shows the "you can now" line of this chapter.
  */
-export function chapterFinishedWith<Node extends CurriculumNode & Pick<NodeSummary, 'chapter'>>(
+export function chapterFinishedWith<Node extends NodeOfAChapter>(
   nodes: readonly Node[],
   progress: Progress,
   nodeId: string,
   wasDone: boolean,
 ): string | undefined {
-  const chapter = nodes.find((node) => node.id === nodeId)?.chapter
-  if (wasDone || chapter === undefined) return undefined
-  return finishedChapters(nodes, progress).includes(chapter) ? chapter : undefined
+  const node = nodes.find((candidate) => candidate.id === nodeId)
+  if (wasDone || node === undefined || !decidesItsChapter(node)) return undefined
+  return finishedChapters(nodes, progress).includes(node.chapter) ? node.chapter : undefined
 }
 
 // ---------------------------------------------------------------------------

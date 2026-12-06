@@ -33,7 +33,7 @@ const checkpointPath = (level: string) => `/checkpoint/${level}`
  * exactly these nodes into the level's checkpoint file (`checkpoint-data.ts`).
  */
 export function givesToCheckpoint(node: NodeSummary): boolean {
-  return node.hasTest && node.kind !== 'exam-part'
+  return node.hasTest && node.kind !== 'exam-part' && node.kind !== 'conversation'
 }
 
 /**

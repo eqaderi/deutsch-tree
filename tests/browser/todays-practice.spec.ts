@@ -195,10 +195,11 @@ test('the end of a session offers the next topic, and another session when more 
   const result = sessionResult(page)
   await expect(result).toContainText('30 of 30 right at the first try')
   await expect(result).toContainText(WORDS.stillDue(5))
-  await expect(result).toContainText('Fixture home words')
+  // Both topics of the first chapter are done, so the next topic is the chapter's conversation.
+  await expect(result).toContainText('Fixture conversation with a new neighbour')
   await expect(result.getByRole('link', { name: 'Start', exact: true })).toHaveAttribute(
     'href',
-    `#/node/${VOCABULARY_NODE}`,
+    '#/node/conversation-fixture-basics',
   )
 
   // The other session takes the rest, and none of what was answered.
@@ -214,7 +215,7 @@ test('the end of a session offers the next topic, and another session when more 
   await expect(result.getByRole('button', { name: WORDS.another })).toHaveCount(0)
   await expect(result).not.toContainText('more question')
   await result.getByRole('link', { name: 'Start', exact: true }).click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Fixture home words' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Fixture conversation with a new neighbour' })).toBeVisible()
 })
 
 test('after a week away the session is as short as on any day', async ({ page }) => {

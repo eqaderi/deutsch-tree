@@ -4,6 +4,7 @@ import type { NodeSummary } from '../content-model/index.ts'
 import { useLanguage } from '../language/index.tsx'
 import { type NodeState, needsAnotherLook, nodeState } from '../learning-engine/index.ts'
 import { RichText } from './German.tsx'
+import { KindLabel } from './KindLabel.tsx'
 import { useProgress } from './progress.ts'
 import { RecogniseOnlyLabel } from './RecogniseOnly.tsx'
 
@@ -30,6 +31,9 @@ export function StartOrContinue({ nodeId }: { nodeId: string }) {
  * "needs another look" (the learning engine's `needsAnotherLook`). It stays
  * done, and the mark is part of the link to its page, where the explanation
  * is. The mark is a word and never the accent.
+ *
+ * A conversation carries its kind label: it is the one topic of a chapter
+ * that is of another kind than the chapter.
  */
 export function NodeRow({ node, isNext = false }: { node: NodeSummary; isNext?: boolean }) {
   const { language, strings } = useLanguage()
@@ -50,6 +54,7 @@ export function NodeRow({ node, isNext = false }: { node: NodeSummary; isNext?: 
           {title}
           <span className="row-meta">
             <span className="row-state">{strings.comingSoon}</span>
+            {node.kind === 'conversation' && <KindLabel kind={node.kind} />}
             {node.recogniseOnly && <RecogniseOnlyLabel />}
           </span>
         </span>
@@ -72,6 +77,7 @@ export function NodeRow({ node, isNext = false }: { node: NodeSummary; isNext?: 
             )}
             {needsAnotherLook(progress, node.id) && <span className="pill">{strings.needsAnotherLook}</span>}
             {isNext && <span className="row-next-word">{strings.yourNextTopic}</span>}
+            {node.kind === 'conversation' && <KindLabel kind={node.kind} />}
             {node.recogniseOnly && <RecogniseOnlyLabel />}
           </span>
         </span>

@@ -79,8 +79,8 @@ build time, each only on the page that shows it:
 | File | Holds | Fetched by |
 |---|---|---|
 | `content/index.json` | The chapters and every node's summary, both in curriculum order. | Every page. |
-| `content/nodes/<id>.json` | One node's page. | That node's page and its test; the weak-points page and a session of today's practice, for the topics they ask about. |
-| `content/practice/<id>.json` | One node's made questions: its listening questions, and its sentences to say in German (`practice-data.ts`). Every published node with a pool has one; a node that is coming soon and an exam part have none. | That node's test, and a session of today's practice that asks about the node. Never its page. |
+| `content/nodes/<id>.json` | One node's page. For a conversation: where the people are, its speakers, its lines with their translations and recordings, its new words and its items (`ConversationContent`). | That node's page and its test; the weak-points page and a session of today's practice, for the topics they ask about. A conversation's file: only its page. |
+| `content/practice/<id>.json` | One node's made questions: its listening questions, and its sentences to say in German (`practice-data.ts`). Every published node with a pool has one; a node that is coming soon, an exam part and a conversation have none. | That node's test, and a session of today's practice that asks about the node. Never its page. |
 | `content/checkpoints/<level>.json` | The pool of every published topic of the level that has one (`checkpoint-data.ts`). | That level's checkpoint (`#/checkpoint/<level>`). |
 | `content/official-mock-exams.json` | The exams the readiness view links to. | The readiness view (`#/readiness`) and the exam stop that ends the tree's last level. |
 | `content/mock-exams.json` | The original mock exams: title, status and modules of each. | The list of mock exams (`#/mock-exams`) and a module's page. |
@@ -388,7 +388,11 @@ GitHub Pages and from a local folder.
   *Finished chapters*: `finishedChapters(nodes, progress)` names the
   chapters whose nodes are all done (a chapter with a node that is coming
   soon is not finished), and `chapterFinishedWith(nodes, progress, nodeId,
-  wasDone)` the chapter that a test has just finished.
+  wasDone)` the chapter that a test has just finished. A chapter's
+  conversation is left aside by both: coming soon, published or done, it
+  does not decide whether its chapter is finished, so a conversation that
+  is published later never takes a finished chapter away, and a
+  conversation that becomes done finishes none.
 - **The progress page** is `#/progress` (`src/app/ProgressPage.tsx`), linked
   beside the weak points on every page (`ReferenceLinks.tsx`); the tree has
   no panel for it and keeps its counts of done and remaining topics. It
@@ -706,6 +710,17 @@ The rules are in the learning engine, like every rule. The tree
   takes it out of review (its saved misses, its words and its node check
   go, and with them the mark "needs another look") and keeps the rest, so
   it reads as in progress. The node page offers it.
+- **A conversation** (spec #248) is the fifth kind of node: a short talk
+  between two people that ends a chapter of grammar, vocabulary or phrases.
+  The index lists it as the last node of its chapter, whatever the order
+  numbers of the others are (`inCurriculumOrder` in the content pipeline),
+  so the next recommended node reaches it after them, and a conversation
+  published into a chapter the learner is past is their next node. Its row
+  (`NodeRow`) carries its kind label, since it is not of its chapter's kind;
+  filtered by conversations, the tree shows the chapters that end with one.
+  Its page is still a placeholder in `NodePage.tsx`: the title and the line
+  that says where the people are. It has no test (`hasTest` is false), gives
+  nothing to a checkpoint, and is not in review yet.
 - **Next recommended.** `nextRecommended(nodes, progress)` is the earliest
   node of the index that is published and not done, across kinds and levels.
   It recommends and locks nothing; prerequisites are shown on the node page
@@ -911,7 +926,8 @@ questions before it is published (`pnpm review:pool`) is another thing.
   a list of passages, whatever its kind, so a new kind of node becomes
   searchable by adding its passages in `passagesOf` there. Nothing in the app
   changes. Questions and the wrong half of a common mistake are left out on
-  purpose.
+  purpose. A conversation gives its lines, each with its translation, and
+  never its items.
 - A node that is coming soon has no search data and is found by its title,
   which the index has.
 - The overview data is built in `src/content-pipeline/overview-data.ts`. A
@@ -1023,6 +1039,15 @@ questions before it is published (`pnpm review:pool`) is another thing.
   and Jonas (Thorsten). B2 is the last level, so its
   line ends with the exam. A new fixture node of another kind goes there too,
   so that the counts of the levels above stay as their tests know them.
+  The fixture has two conversation nodes
+  (`tests/fixtures/content/nodes/conversation/`): the published
+  `conversation-fixture-basics` ends the A1 chapter "Fixture basics" (Anna
+  in Mia's voice and Tom in Klaus's, seven lines, four items in three
+  languages, two new words), and `conversation-fixture-set-phrases`, coming
+  soon, ends the B2 phrases chapter, so the round that finishes that chapter
+  finishes it with its conversation still to come. A pipeline test that
+  needs a conversation of another level or size makes one with
+  `conversationNode` in `tests/content-pipeline/fixture.ts`.
 - The fixture's mock exams are `tests/fixtures/content/mock-exams/`:
   `mock-exam-1` is published, with every part of Lesen and Hören in its
   format (short invented texts; Hören Teil 4 in all three voices), and
@@ -1185,7 +1210,9 @@ questions before it is published (`pnpm review:pool`) is another thing.
   command generates it, the check asks for its file and the build ships it
   with no other change; a mock exam's lines are found the same way
   (`spokenInBundle`). Two speakers of a text may not share a voice, so Hören
-  Teil 4 uses all three.
+  Teil 4 uses all three. The lines of a conversation node are made the same
+  way (`compileConversationContent`): one file per line, in its speaker's
+  voice, Mia for the woman and Klaus for the man.
 - The voices are named at the foot of every page (`voiceCredit` in the
   strings): a credit, and a note that the German is said by a machine.
   Kerstin's and Eva K's licences asked for a credit of their datasets;

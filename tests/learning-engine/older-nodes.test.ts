@@ -198,3 +198,12 @@ test('a done node with saved misses and no check enters like the others, and kee
   ])
   expect(due(after, DAY)).toBe(1 + questionsPerCheck)
 })
+
+test('a done conversation does not wait to enter review, and takes no place of the day: its check is not built yet', () => {
+  const nodes = curriculum('A1 grammar grammar-001', 'A1 conversation conversation-a1', 'A1 grammar grammar-002')
+  const progress = before('grammar-001', 'conversation-a1', 'grammar-002')
+
+  expect(olderNodesEntering(nodes, progress, DAY).map((node) => node.id)).toEqual(['grammar-001', 'grammar-002'])
+  const after = enterOlderNodes(progress, nodes, { ...POOLS, 'conversation-a1': questions(10) }, DAY)
+  expect(thingsInReview(after).map((thing) => thing.nodeId)).toEqual(['grammar-001', 'grammar-002'])
+})

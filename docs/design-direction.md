@@ -6,7 +6,7 @@ The learner picked a "warm and calm" reference (cream surfaces, soft raised pane
 
 ## Principles
 
-1. **Words before symbols.** A state or a kind is always written out ("Done", "Continue", "Start", "Coming soon"; "Grammar", "Vocabulary", "Phrases", "Exam parts"). Colour and shape support the word and never replace it. The exceptions are controls whose symbol everyone reads, each with a name in words for screen readers: the play button, and the × that closes a term explanation.
+1. **Words before symbols.** A state or a kind is always written out ("Done", "Continue", "Start", "Coming soon"; "Grammar", "Vocabulary", "Phrases", "Exam parts", "Conversations"). Colour and shape support the word and never replace it. The exceptions are controls whose symbol everyone reads, each with a name in words for screen readers: the play button, and the × that closes a term explanation.
 2. **One obvious next step.** Every tree view shows a "Your next topic" card and a "You are here" marker.
 3. **One accent.** Orange marks only the next recommended topic and the main action on a screen.
 4. **Calm.** No streaks, points, badges, confetti or decorative images. Big light numbers show progress and scores.
@@ -55,6 +55,7 @@ The route depends on a grouping the spec does not have yet: a **chapter**, a nam
 | Kind tint: vocabulary | `#bccab1` |
 | Kind tint: phrases | `#b6c4d4` |
 | Kind tint: exam parts | `#dfb7ac` |
+| Kind tint: conversations | `#d2c0d8` |
 | Pattern slot: subject | `#d3dfea` |
 | Pattern slot: verb | `#d3e3c8` |
 | Pattern slot: verb at the end | `#c4d8b4` |

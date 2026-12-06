@@ -1,7 +1,8 @@
 # Writing content
 
 One node is one YAML file: `content/nodes/<kind>/<id>.yaml`. The file name
-must be the node's id. Subfolders are only for tidiness. The chapters that
+must be the node's id. Subfolders are only for tidiness. There are five kinds:
+grammar, vocabulary, phrases, exam part and conversation. The chapters that
 group the nodes are one list: `content/chapters.yaml`.
 
 Check your work with `pnpm content:check`. It names the node, the question,
@@ -46,10 +47,10 @@ called by its name in the glossary, and its spelling. Read it before you write o
 
 ```yaml
 id: grammar-001          # stable; a grammar id is "grammar-" + the list number, three digits
-kind: grammar            # grammar | vocabulary | phrases | exam-part
+kind: grammar            # grammar | vocabulary | phrases | exam-part | conversation
 level: A1                # A1, A2, B1; a new level such as B2 needs no code change
 chapter: a1-cases        # id of its chapter in chapters.yaml; same level and kind
-order: 1                 # position inside its chapter; lower comes first
+order: 1                 # position inside its chapter; lower comes first (a conversation has none)
 status: coming-soon      # coming-soon | published
 recogniseOnly: false     # optional, default false
 prerequisites: []        # optional; ids of nodes this builds on (advisory)
@@ -59,6 +60,10 @@ title: { en: …, fa: …, de: … }
 A `coming-soon` node needs nothing more. It appears in the tree, marked
 "Coming soon". It may already hold the sections below as a draft: they are
 checked, but not shown.
+
+A conversation is the one node that is not of its chapter's kind: it ends a
+chapter of grammar, vocabulary or phrases. See "A published conversation
+node".
 
 ## A vocabulary node
 
@@ -269,7 +274,9 @@ questions: …             # as for a grammar node
 
 A chapter is a named group of nodes of one kind inside one level, for example
 the A1 grammar chapter "Nouns and articles". The tree shows a level as a line
-of chapters; a chapter opens to list its nodes.
+of chapters; a chapter opens to list its nodes. A chapter of grammar,
+vocabulary or phrases may end with one conversation ("A published
+conversation node"); there is no chapter of conversations.
 
 `content/chapters.yaml` is the list of all chapters:
 
@@ -306,7 +313,8 @@ from what the chapter's nodes teach:
 - When a chapter gets a node, or loses one, read its line again.
 
 The order of this list is the curriculum order: the curriculum runs through
-the chapters from top to bottom, and inside a chapter by each node's `order`.
+the chapters from top to bottom, and inside a chapter by each node's `order`,
+with the chapter's conversation last, whatever the order numbers are.
 So "next" for a learner is always the next node of the same chapter, and then
 the first node of the next chapter.
 
@@ -1247,11 +1255,131 @@ checks refuse them: there is no answer key that a reviewer could answer blind.
 Have the German of the task read by someone who knows German before you
 publish it.
 
+## A published conversation node
+
+A conversation is a short talk between two people that ends a chapter: the
+learner hears it, answers a few questions about it, reads it and speaks one
+of its roles. It is the fifth kind of node, `conversation`, in its own
+folder: `content/nodes/conversation/<id>.yaml`. A complete example is the
+fixture `tests/fixtures/content/nodes/conversation/conversation-fixture-basics.yaml`.
+
+```yaml
+id: conversation-a1-cases   # "conversation-" + the id of its chapter
+kind: conversation
+level: A1                   # the level of its chapter
+chapter: a1-cases           # a chapter of grammar, vocabulary or phrases; never an exam-part chapter
+status: coming-soon         # coming-soon | published
+title: { en: …, fa: …, de: … }
+```
+
+That is all a `coming-soon` conversation needs. It has no `order` and no
+`prerequisites`: it is always the last node of its chapter, whatever the
+order numbers of the other nodes are. A chapter has one conversation at most,
+which is why the id is made from the chapter's. A conversation does not
+decide whether its chapter is finished: the chapter is finished when every
+one of its other nodes is done.
+
+A published conversation has the rest:
+
+```yaml
+status: published
+
+setting:                    # one line, in three languages: where the people are and who they are
+  en: Anna and Tom meet in front of their house. They are new neighbours.
+  fa: …
+  de: …
+
+speakers:                   # exactly two, each in a voice of their own
+  - { name: Anna, voice: mia }
+  - { name: Tom, voice: klaus }
+
+lines:                      # what is said, in the order it is heard
+  - speaker: Anna           # one of the two speakers
+    de: Hallo, ich bin Anna. Wohnst du auch hier?
+    en: Hello, I am Anna. Do you live here too?
+    fa: …
+  - speaker: Tom
+    de: Ja, im zweiten Stock. Ich heiße Tom.
+    en: Yes, on the second floor. My name is Tom.
+    fa: …
+
+newWords:                   # optional, six at most: words of the lines that no earlier node has taught
+  - word: Stock             # as it stands in a line
+    meaning: { en: floor (of a house), fa: … }
+    definition: eine Etage in einem Haus   # simple German that does not use the word itself
+
+names: [Bremen, Porto]      # optional: names of people and places in the lines; the speakers need not be listed
+
+items:
+  - id: i1
+    type: richtig-falsch    # a statement that the talk makes right or wrong
+    prompt: { en: Anna and Tom live in the same house., fa: …, de: Anna und Tom wohnen im selben Haus. }
+    answer: true
+    line: 2                 # the line that decides it, counted from 1
+    explanation: { en: …, fa: …, de: … }
+  - id: i2
+    type: multiple-choice   # a question with exactly three options
+    prompt: { en: Where does Tom come from?, fa: …, de: Woher kommt Tom? }
+    options:
+      - { en: From Bremen, fa: …, de: Aus Bremen }
+      - { en: From Porto, fa: …, de: Aus Porto }
+      - { en: From Berlin, fa: …, de: Aus Berlin }
+    answer: Aus Bremen      # the German of the one right option
+    line: 4
+    explanation: { en: …, fa: …, de: … }
+```
+
+- **Two speakers, two voices.** The woman speaks in `mia` and the man in
+  `klaus`. Both must say something. No new line names `thorsten`.
+- **A line** is one or two sentences of everyday German, with its English
+  and its Persian. The translations are plain text, as those of an example:
+  no asterisks, and no Latin letter in the Persian, so a name is written in
+  Persian («آنا», «برمن»). Simple German shows no translation. Numbers,
+  times and prices are written in words, as in a listening text.
+- **The size follows the level** (`CONVERSATION_SIZES` in the content model):
+
+  | Level | Lines | Items |
+  |---|---|---|
+  | A1 | 6 to 10 | 4 |
+  | A2 | 10 to 14 | 5 |
+  | B1 | 14 to 20 | 6 |
+
+  A conversation of another level cannot be published. A `coming-soon` draft
+  may still be growing.
+- **An item's text** (`prompt`, and each option of a choice) is written in
+  three languages in A1 and A2: the learner is tested on understanding the
+  talk, not on reading the question. German in the English or Persian goes
+  in asterisks, as everywhere. In B1 it is German only, as in the exam:
+  `prompt: Anna wohnt im ersten Stock.` and `options: [Aus Bremen, Aus Porto, Aus Berlin]`.
+  The explanation is in three languages at every level, is kept to three
+  sentences, and may mark a term in English and Persian.
+- **A new word** stands in a line, written as it stands there. Its meaning
+  is plain text, as the meaning of a vocabulary word.
+- **Everything is original**: the names, the people, the places and every
+  sentence. Nothing is taken from a course book, an exam or a word list.
+
+**How a conversation differs from the other nodes**
+
+- **No pool, no test of its own, no checkpoint questions.** Its items are
+  asked together, after the talk, and cannot be asked without it.
+- **One file of its own in the site.** The index gets its summary, like any
+  node; its lines, new words and items are in `content/nodes/<id>.json`,
+  which only its page fetches. Search finds it by its title and by its
+  lines, never by an item.
+- **One recording per line**, in its speaker's voice, made by
+  `pnpm audio:generate` ("Audio of the German").
+- **Reviewed blind as a whole** ("Review before publishing"): the lines
+  decide every item, so a changed line or a changed item needs a new review
+  of all its items.
+- **The page is not built yet** (spec #248): until then a published
+  conversation shows its title and its `setting` line, and the tree shows it
+  as a row with its kind label.
+
 ## Audio of the German
 
 Every German example of a published node can be heard, and so can every
 vocabulary word (with its article) and its example sentence, and every line
-of a listening part, in the voice of its speaker. What one person says
+of a listening part and of a conversation, in the voice of its speaker. What one person says
 (examples, words, phrases, mistakes) is made in both voices a learner may
 choose, Mia and Thorsten (ticket #41; Klaus in Thorsten's place once his
 files are made, ticket #246); a line of a dialogue only in its speaker's
@@ -1272,7 +1400,7 @@ are not in the repository. How to set them up, and the options of the
 command, are in the main README, "Audio".
 
 - A line of a listening text (a Hören part of an exam-part node or of a
-  mock exam) keeps the voice of its named speaker, also in a text with one
+  mock exam) and of a conversation keeps the voice of its named speaker, also in a text with one
   speaker, and whatever voice the learner chose: the recordings of the exam
   have fixed voices, and the practice sounds like them. Only German without a
   named speaker (examples, words, phrases, mistakes) follows the learner's
@@ -1385,7 +1513,20 @@ changing what a line says does. The review can be done while the node is
 still `coming-soon`: record it, set the status to `published`, then run
 `pnpm audio:generate` for the audio of its lines.
 
-Grammar, vocabulary and phrases nodes and exam parts can be published so far: every
+**A conversation** is reviewed like a Hören part. Its sheet holds its lines,
+each with its speaker, under `tasks` as `conversation`, with the German of
+its `setting` line as the title, and its items without answers, explanations
+and deciding lines; an item of A1 or A2 stands there in its three languages.
+The sheet also asks the reviewer to object, at the first item, to any line
+that is not natural everyday German or that is above the conversation's
+level. The lines decide every item and the items are asked together, so
+changing a line, the speaker of a line, the German `setting`, or any item
+(its text, an option, its key) needs a new review of every item of the
+conversation. Giving a speaker another voice, or changing the translation of
+a line, a listed name, a new word or its meaning, an explanation or a
+deciding line, needs none.
+
+Grammar, vocabulary and phrases nodes, conversations and exam parts can be published so far: every
 writing and speaking part, and every reading and listening part. So can mock exams (see "Mock exams").
 Other node kinds and exam parts are added to the schema as they are built.
 
@@ -1400,7 +1541,7 @@ moment.
 
 - A paragraph or point of more than three sentences in English or Persian:
   a rule's main point, a point, the reason of a mistake, the explanation of a
-  question or of a practice item, an exam-part node's task, scoring and
+  question, of a practice item or of an item of a conversation, an exam-part node's task, scoring and
   approach steps, and the explanation of a term in `glossary.yaml`. A
   sentence ends at `.`, `!`, `?` or `؟` before a space or the end of the
   text; German in asterisks is not counted, and neither are the dots of
@@ -1427,18 +1568,44 @@ moment.
   ordering question.
 
 - A node without a chapter, with a chapter that `chapters.yaml` does not
-  have, or of another level or kind than its chapter. A chapter name that
+  have, or of another level or kind than its chapter (a conversation has its
+  chapter's level, and any chapter but an exam-part chapter). A chapter name that
   lacks a language. A chapter without its "you can now" line, or with a line
-  that lacks a language.
+  that lacks a language. A chapter of the kind `conversation`.
+- A conversation whose id is not `conversation-<chapter>`, so also a second
+  conversation of one chapter (it would have the id of the first); one with
+  an `order` or with prerequisites; one of an exam-part chapter.
+- A conversation with fewer or more than two speakers, with two speakers of
+  the same name or in the same voice, or with a speaker who says nothing. A
+  line with no speaker, with a speaker who is not one of the two, or without
+  its English or Persian.
+- A published conversation with a number of lines or items outside the size
+  of its level (A1: 6 to 10 lines and 4 items; A2: 10 to 14 and 5; B1: 14 to
+  20 and 6), of a level that has no conversations, or without its `setting`,
+  `speakers`, `lines` or `items`.
+- An item of a conversation without exactly one right answer (no `answer`,
+  two, or a choice whose `answer` is none of its options or stands among
+  them twice), a choice without exactly three options, an item whose
+  deciding `line` does not exist, an item of A1 or A2 whose text or option
+  is German only, an item of B1 whose text or option is in three languages,
+  and two items with the same id.
+- A new word of a conversation that stands in no line, without its meaning
+  in English or Persian or its definition, or whose definition uses the
+  word itself; more than six new words.
+- `setting`, `speakers`, `lines`, `newWords`, `names` or `items` in a node
+  that is no conversation.
 - Persian text (a title, a chapter name, a chapter's "you can now" line, a purpose, an explanation, a
   heading of a table, the caption of
   a diagram, the meaning of a phrase, the reason of a mistake, of a question
-  or of an item, and the name, the equivalent and the explanation of a
+  or of an item, the `setting` of a conversation and the texts, options and
+  reasons of its items, and the name, the equivalent and the explanation of a
   glossary entry) with a Latin letter outside asterisks. A term mark counts as what it shows: `[[dativ]]` as the
   glossary's name, which is checked in the glossary, and `[[dativ|…]]` as
   the text after its bar. The Persian meaning of a vocabulary word is plain text
-  and may hold no Latin letter at all.
-- Persian text (the same texts, the glossary with its equivalents, the meaning of a word, and the Persian of a
+  and may hold no Latin letter at all; so are the Persian of a line of a
+  conversation and the meaning of its new words.
+- Persian text (the same texts, the glossary with its equivalents, the meaning of a word, the
+  translation of a line of a conversation, and the Persian of a
   mock exam or of an official mock exam's note) spelt against
   [persian-style.md](persian-style.md): an Arabic ي, ى or ك, a Latin or
   Arabic digit outside asterisks, or a space instead of a half-space after
@@ -1499,9 +1666,11 @@ moment.
   other; a `tooCloseTo` that is not a word of the node.
 - A published node with no review record, or with a question that no round
   of its record covers as it is now (its question, answer or task texts
-  changed after the review, or it is new). A `coming-soon` node needs none, and
+  changed after the review, or it is new; for a conversation: a line or any
+  item changed). A `coming-soon` node needs none, and
   neither does a writing or speaking node.
-- German of a published node that is spoken (an example, a word) without its
+- German of a published node that is spoken (an example, a word, a line of
+  a listening text or of a conversation) without its
   audio file in `content/audio/`, and spoken German with a number that is not
   written in words.
 - A mock exam whose file is not named by its id; a published one without
@@ -1512,7 +1681,7 @@ moment.
   two texts or two items of one part with the same id.
 - A term mark whose id is not in `glossary.yaml`. A term mark in simple
   German, and a mark outside the texts that may hold one (a rule and its points, the reason
-  of a mistake, the explanation of a question or of a practice item, an exam part's explanations),
+  of a mistake, the explanation of a question, of a practice item or of an item of a conversation, an exam part's explanations),
   where it would be shown as written.
 - A glossary entry without its name or explanation in English or Persian,
   with a German one, with an id that another entry has, or that marks a term.

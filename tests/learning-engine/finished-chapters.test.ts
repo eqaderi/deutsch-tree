@@ -75,3 +75,72 @@ test('a test that leaves a node of the chapter to do finishes no chapter, and ne
   expect(chapterFinishedWith(NODES, failed, 'grammar-002', false)).toBeUndefined()
   expect(chapterFinishedWith(NODES, doneWith('grammar-999'), 'grammar-999', false)).toBeUndefined()
 })
+
+// --- A conversation does not decide whether its chapter is finished ---
+
+/** Chapters that end with a conversation, written as "chapter node kind", with "soon" for a node that is coming soon. */
+const withConversations = (...lines: string[]) =>
+  lines.map((line) => {
+    const [chapter = '', id = '', kind = '', soon] = line.split(' ')
+    return {
+      id,
+      chapter,
+      kind: kind as 'grammar' | 'conversation',
+      status: soon ? ('coming-soon' as const) : ('published' as const),
+    }
+  })
+
+const TALKS = withConversations(
+  'verbs grammar-001 grammar',
+  'verbs grammar-002 grammar',
+  'verbs conversation-verbs conversation',
+  'cases grammar-010 grammar',
+  'cases conversation-cases conversation soon',
+)
+
+test('a chapter is finished without its conversation, whether that is published, coming soon or done', () => {
+  // Published and not done.
+  expect(finishedChapters(TALKS, doneWith('grammar-001', 'grammar-002'))).toEqual(['verbs'])
+  // Coming soon.
+  expect(finishedChapters(TALKS, doneWith('grammar-010'))).toEqual(['cases'])
+  // Done.
+  expect(finishedChapters(TALKS, doneWith('grammar-001', 'grammar-002', 'conversation-verbs'))).toEqual(['verbs'])
+})
+
+test('a done conversation finishes no chapter: the other nodes of the chapter decide', () => {
+  expect(finishedChapters(TALKS, doneWith('conversation-verbs'))).toEqual([])
+  expect(finishedChapters(TALKS, doneWith('grammar-001', 'conversation-verbs'))).toEqual([])
+})
+
+test('a conversation published into a finished chapter leaves the chapter finished', () => {
+  const progress = doneWith('grammar-010')
+  const published = TALKS.map((node) =>
+    node.id === 'conversation-cases' ? { ...node, status: 'published' as const } : node,
+  )
+
+  expect(finishedChapters(TALKS, progress)).toEqual(['cases'])
+  expect(finishedChapters(published, progress)).toEqual(['cases'])
+})
+
+test('a chapter with a node of another kind that is coming soon is still not finished', () => {
+  const nodes = withConversations(
+    'cases grammar-010 grammar',
+    'cases grammar-011 grammar soon',
+    'cases conversation-cases conversation',
+  )
+
+  expect(finishedChapters(nodes, doneWith('grammar-010', 'conversation-cases'))).toEqual([])
+})
+
+test('the test that makes the last other node done finishes the chapter, with its conversation still to do', () => {
+  const progress = doneWith('grammar-001', 'grammar-002')
+
+  expect(chapterFinishedWith(TALKS, progress, 'grammar-002', false)).toBe('verbs')
+})
+
+test('a conversation that becomes done finishes no chapter: its chapter was finished before, or is still not', () => {
+  const after = doneWith('grammar-001', 'grammar-002', 'conversation-verbs')
+  expect(chapterFinishedWith(TALKS, after, 'conversation-verbs', false)).toBeUndefined()
+  // Done ahead of the chapter's other nodes.
+  expect(chapterFinishedWith(TALKS, doneWith('conversation-verbs'), 'conversation-verbs', false)).toBeUndefined()
+})

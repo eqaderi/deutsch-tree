@@ -2,7 +2,14 @@ import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { expect, test } from 'vitest'
 import { generateAudio, type Synthesiser } from '../../src/audio/generate.ts'
-import { changeNode, fixtureContentWith, PUBLISHED, VOCABULARY } from '../content-pipeline/fixture.ts'
+import {
+  CONVERSATION,
+  changeNode,
+  changeReviewedNode,
+  fixtureContentWith,
+  PUBLISHED,
+  VOCABULARY,
+} from '../content-pipeline/fixture.ts'
 
 /**
  * The command that generates audio, run on a copy of the fixture content
@@ -104,6 +111,49 @@ test('each line of a conversation is said in the voice of its speaker', async ()
   expect(await fileText(dir, '9d0cd9a15da89407')).toBe(
     'thorsten: Danke, sehr gut. Ich war zwei Wochen am Meer, in Kiel.',
   )
+})
+
+test('every line of a conversation node is said once, in the voice of its speaker: one file per line', async () => {
+  const dir = await contentWithoutAudio()
+  const { said, synthesise } = fakeVoice()
+
+  await generateAudio(dir, synthesise)
+
+  // The fixture conversation: Anna speaks in Mia's voice and Tom in Klaus's, in turn, seven lines.
+  const lines = [
+    'Hallo, ich bin Anna. Wohnst du auch hier?',
+    'Ja, im zweiten Stock. Ich heiße Tom.',
+    'Ich wohne im ersten Stock. Woher kommst du, Tom?',
+    'Ich komme aus Bremen. Und du?',
+    'Ich komme aus Porto. Ich lerne jetzt Deutsch.',
+    'Du sprichst schon sehr gut! Trinken wir morgen einen Kaffee?',
+    'Gern! Bis morgen, Tom.',
+  ]
+  expect(said.filter((item) => lines.includes(item.text))).toEqual(
+    lines.map((text, index) => ({ voice: index % 2 === 0 ? 'mia' : 'klaus', text })),
+  )
+  // The keys were worked out with `printf '<voice>\n<text>' | shasum -a 256`.
+  expect(await fileText(dir, '61ebdf54f60e6b28')).toBe('mia: Hallo, ich bin Anna. Wohnst du auch hier?')
+  expect(await fileText(dir, '4c1c7eee447c6651')).toBe('klaus: Ja, im zweiten Stock. Ich heiße Tom.')
+})
+
+test('a changed line of a conversation gets a new file, and the old one is removed', async () => {
+  const dir = await contentWithoutAudio()
+  await generateAudio(dir, fakeVoice().synthesise)
+  // A changed line needs a new review before anything is said; the record is brought up to date here.
+  await editIn(
+    dir,
+    CONVERSATION,
+    changeReviewedNode((node) => {
+      node.lines[6].de = 'Sehr gern! Bis morgen.'
+    }),
+  )
+  const { said, synthesise } = fakeVoice()
+
+  const report = await generateAudio(dir, synthesise)
+
+  expect(said).toEqual([{ voice: 'mia', text: 'Sehr gern! Bis morgen.' }])
+  expect(report.removed).toEqual(['ba9031f90d49481b']) // "Gern! Bis morgen, Tom." in Mia's voice
 })
 
 test('a second run says nothing when no text changed', async () => {
