@@ -2652,6 +2652,104 @@ main.wrap {
   font-weight: 500;
 }
 
+/* ---------- a conversation: its steps, its text and its items ---------- */
+
+/* The one line that says where the people are and who they are: body text, under the title. */
+.conversation-setting {
+  margin-block-end: var(--gap);
+  overflow-wrap: anywhere;
+}
+
+/* A Persian line may hold German, like an explanation. */
+:lang(fa) .conversation-setting {
+  line-height: var(--line-height-explanation-fa);
+}
+
+/* The steps of a conversation in their order: one pill each, the open one outlined like a chosen kind. Never orange. */
+.conversation-steps ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 var(--gap);
+  padding: 0;
+}
+
+.step-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: var(--touch);
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 16px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1.5px var(--hairline);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.step-choice[aria-current] {
+  background: var(--raised);
+  box-shadow: inset 0 0 0 2px var(--text);
+}
+
+.step-number {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* Without sound the text stands above the items: the bar of the items keeps the room that two panels keep. */
+.panel + .test-progress,
+.panel + .round-continued {
+  margin-block-start: var(--gap);
+}
+
+/* The text of a conversation: one line under the other, each with its speaker's name at its start. */
+.conversation-text {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.cap + .conversation-text {
+  margin-block-start: 8px;
+}
+
+/* In the feedback to an item: the line that decides it, under a quiet label, with its play button. */
+.deciding-line {
+  display: grid;
+  gap: 4px;
+}
+
+.deciding-line .feedback-heard .de {
+  font-weight: 400;
+}
+
+.deciding-line .transcript-speaker {
+  font-weight: 500;
+}
+
+/* Under the "you can now" line of a finished chapter: the chapter's conversation, as a quiet link with the room of a touch target. */
+.conversation-offer {
+  margin-block-start: 4px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.conversation-offer a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch);
+  color: var(--text);
+}
+
 /* This heading gets the focus from the app when a new attempt starts, never from the Tab key. */
 .task-text-heading:focus {
   outline: none;
