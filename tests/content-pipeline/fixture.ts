@@ -46,7 +46,7 @@ export function warningsOfTheFixture(): Promise<ContentProblem[]> {
 
 /**
  * `report` with its errors only, for a test of what is printed about them:
- * the printed report of the fixture also lists the warnings above.
+ * the printed report of the fixture lists the warnings above under the errors.
  */
 export function errorsOf(report: PipelineReport): PipelineReport {
   return { ...report, warnings: [] }
