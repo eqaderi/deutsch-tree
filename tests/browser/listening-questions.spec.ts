@@ -43,7 +43,7 @@ const listeningSwitch = (page: Page, name = 'Listening questions') => page.getBy
 const listenButton = (page: Page) => main(page).locator('fieldset').getByRole('button', { name: 'Listen' })
 
 /** The recording that a listening question plays in a voice, as the path after the site's `content/` folder. */
-const recordingOf = (question: HeardFixtureQuestion, voice: 'kerstin' | 'thorsten') =>
+const recordingOf = (question: HeardFixtureQuestion, voice: 'mia' | 'thorsten') =>
   audioFile(keyFor(question.audio, voice))
 
 /** Answers the questions on screen right until one of `type` is asked, and leaves that one unanswered. */
@@ -76,7 +76,7 @@ test('a learner hears a sentence, chooses its meaning, and hears it again in the
   await expect(page.getByRole('radio')).toHaveCount(4)
   await expect(checkButton(page)).toBeDisabled()
   await listenButton(page).click()
-  await expect.poll(async () => (await heard()).played).toEqual([recordingOf(question, 'kerstin')])
+  await expect.poll(async () => (await heard()).played).toEqual([recordingOf(question, 'mia')])
 
   await giveAnswer(page, question, 'right')
   await checkAnswer(page)
@@ -89,7 +89,7 @@ test('a learner hears a sentence, chooses its meaning, and hears it again in the
   await feedback(page).getByRole('button', { name: 'Listen' }).click()
   await expect
     .poll(async () => (await heard()).played)
-    .toEqual([recordingOf(question, 'kerstin'), recordingOf(question, 'thorsten')])
+    .toEqual([recordingOf(question, 'mia'), recordingOf(question, 'thorsten')])
   expect((await heard()).builtInSpeech).toEqual([])
 
   // The "report a problem" link names the topic and the example.
@@ -115,7 +115,7 @@ test('a learner hears a word and chooses its meaning; a miss by ear comes back i
   await expect(main(page)).toContainText('Listen. What does the word mean?')
   await expect(main(page).locator('fieldset')).not.toContainText(question.prompt)
   await listenButton(page).click()
-  await expect.poll(async () => (await heard()).played).toEqual([recordingOf(question, 'kerstin')])
+  await expect.poll(async () => (await heard()).played).toEqual([recordingOf(question, 'mia')])
 
   await giveAnswer(page, question, 'wrong')
   await checkAnswer(page)
@@ -369,7 +369,7 @@ test('in today’s practice a word in review is asked by ear when it is the turn
   if (!isHeard(question)) throw new Error('unreachable')
   await expect(main(page).locator('fieldset')).not.toContainText('der Tisch')
   await listenButton(page).click()
-  await expect.poll(async () => (await heard()).played).toEqual([recordingOf(question, 'kerstin')])
+  await expect.poll(async () => (await heard()).played).toEqual([recordingOf(question, 'mia')])
 
   await giveAnswer(page, question, 'wrong')
   await checkAnswer(page)

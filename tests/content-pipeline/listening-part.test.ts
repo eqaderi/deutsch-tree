@@ -17,7 +17,7 @@ import {
  * out outside the code, as the first 16 hex digits of
  * `printf '<voice>\n<spoken text>' | shasum -a 256`.
  */
-const HALLO_JONAS = 'c09f5744233f9743'
+const HALLO_JONAS = 'ac9b408fcdda3b12'
 const ZWEI_WOCHEN_AM_MEER = '9d0cd9a15da89407'
 
 async function listeningPart() {
@@ -39,7 +39,7 @@ test('each line of a conversation names its speaker and is heard in that speaker
     {
       speaker: 'Lena',
       text: 'Hallo Jonas, schön, dich zu sehen! Wie war dein Urlaub?',
-      audio: { key: HALLO_JONAS, voice: 'kerstin', text: 'Hallo Jonas, schön, dich zu sehen! Wie war dein Urlaub?' },
+      audio: { key: HALLO_JONAS, voice: 'mia', text: 'Hallo Jonas, schön, dich zu sehen! Wie war dein Urlaub?' },
     },
     {
       speaker: 'Jonas',
@@ -163,7 +163,7 @@ test('the review sheet of a listening part holds what is said, line by line with
     lines: expect.arrayContaining([{ speaker: 'Lena', text: 'Soll ich etwas mitbringen?' }]),
   })
   expect(sheet.instructions).toContain('heard')
-  expect(JSON.stringify(sheet)).not.toContain('kerstin')
+  expect(JSON.stringify(sheet)).not.toContain('mia')
   expect(sheet.questions).toHaveLength(14)
 })
 
@@ -172,7 +172,7 @@ test('the voice of a speaker may change after the review; what is said may not',
     [LISTENING_PART]: changeNode((node) => {
       node.practice[0].texts[0].speakers = [
         { name: 'Lena', voice: 'thorsten' },
-        { name: 'Jonas', voice: 'kerstin' },
+        { name: 'Jonas', voice: 'mia' },
       ]
     }),
   })

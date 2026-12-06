@@ -99,7 +99,7 @@ test('in a node check a learner hears a sentence and types it with one wrong wor
   await expect(main(page)).not.toContainText(question.prompt)
   await expect(checkButton(page)).toBeDisabled()
   await asked(page).getByRole('button', { name: 'Listen' }).click()
-  const recording = audioFile(keyFor(question.audio, 'kerstin'))
+  const recording = audioFile(keyFor(question.audio, 'mia'))
   await expect.poll(async () => (await heard()).played).toEqual([recording])
 
   // One word is wrong. The others are found, without their capitals and without the closing mark.
@@ -201,7 +201,7 @@ test.describe('in Persian', () => {
     await showTheGerman(page, PERSIAN).click()
     await expect(asked(page).getByText(question.prompt, { exact: true })).toBeVisible()
     await asked(page).getByRole('button', { name: 'گوش دادن' }).click()
-    await expect.poll(async () => (await heard()).played).toEqual([audioFile(keyFor(question.audio, 'kerstin'))])
+    await expect.poll(async () => (await heard()).played).toEqual([audioFile(keyFor(question.audio, 'mia'))])
 
     // "Almost" is their own mark. The app has not read what they typed.
     await selfMark(page, PERSIAN.almost).click()

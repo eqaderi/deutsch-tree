@@ -8,15 +8,16 @@
  * content pipeline refuses spoken text that still holds a digit and names it,
  * so the voice never meets one.
  *
- * Words the voice says wrong however they stand, and abbreviations it would
- * spell out ("z. B."), are first respelt for the voice from the table in
- * pronunciations.ts.
+ * Abbreviations ("z. B.") are first written out. Then each voice is given
+ * the text with the respellings of its engine (`respeltFor`, the tables in
+ * pronunciations.ts): Piper misreads many words, Azure few.
  *
- * The audio key is a hash of this text, so a change here (or in that table)
- * gives new audio to exactly the items whose spoken text changes.
+ * The audio key is a hash of the words a voice is given, so a change here
+ * (or in a table) gives new audio to exactly the items whose words change.
  */
 
-import { PRONUNCIATIONS } from './pronunciations.ts'
+import { VOICES, type VoiceId } from '../content-model/audio.ts'
+import { ABBREVIATIONS, RESPELLINGS } from './pronunciations.ts'
 
 const ONES = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun']
 const TEENS = [
@@ -195,30 +196,42 @@ const RULES: Array<[RegExp, (...groups: string[]) => string]> = [
   ],
 ]
 
-/** Each entry of the table, also with a capital at the start of a sentence, and how the voice is to say it. */
-const RESPELT = new Map(
-  Object.entries(PRONUNCIATIONS).flatMap(([written, said]) => {
-    const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
-    return [
+/**
+ * A function that writes a text with the entries of `table` as they are to be
+ * said: an entry where it stands whole, also with a capital at the start of a
+ * sentence; an abbreviation that ends the text keeps the full stop that also
+ * ends the sentence ("… usw." is "… und so weiter.").
+ */
+function respeller(table: Readonly<Record<string, string>>): (text: string) => string {
+  const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+  const respelt = new Map(
+    Object.entries(table).flatMap(([written, said]) => [
       [capital(written), capital(said)],
       [written, said],
-    ]
-  }),
-)
-/** A space in an entry may be left out in the text: "z. B." stands for "z.B." too. */
-const asWritten = (written: string) => written.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replaceAll(' ', ' ?')
-const ENTRY = new RegExp(
-  `${WORD_START}(?:${[...RESPELT.keys()]
-    .sort((a, b) => b.length - a.length)
-    .map(asWritten)
-    .join('|')})(?![\\p{L}\\p{N}])`,
-  'gu',
-)
-
-/** How the voice is to say what the table matched: "z.B." is found under "z. B.". */
-function respelt(match: string): string {
-  return RESPELT.get(match) ?? (RESPELT.get(match.replace(/\.(?=\p{L})/gu, '. ')) as string)
+    ]),
+  )
+  if (respelt.size === 0) return (text) => text
+  /** A space in an entry may be left out in the text: "z. B." stands for "z.B." too. */
+  const asWritten = (written: string) => written.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replaceAll(' ', ' ?')
+  const entry = new RegExp(
+    `${WORD_START}(?:${[...respelt.keys()]
+      .sort((a, b) => b.length - a.length)
+      .map(asWritten)
+      .join('|')})(?![\\p{L}\\p{N}])`,
+    'gu',
+  )
+  /** How the voice is to say what the table matched: "z.B." is found under "z. B.". */
+  const saidAs = (match: string) => respelt.get(match) ?? (respelt.get(match.replace(/\.(?=\p{L})/gu, '. ')) as string)
+  return (text) =>
+    text.replace(entry, (match: string, at: number, whole: string) =>
+      at > 0 && match.endsWith('.') && at + match.length === whole.length ? `${saidAs(match)}.` : saidAs(match),
+    )
 }
+
+const writeOutAbbreviations = respeller(ABBREVIATIONS)
+const respeltBy = Object.fromEntries(
+  Object.entries(RESPELLINGS).map(([engine, table]) => [engine, respeller(table)]),
+) as Record<keyof typeof RESPELLINGS, (text: string) => string>
 
 /**
  * A gap left for words ("Liebe …, lieber …") as a short pause. Piper drops an
@@ -236,15 +249,19 @@ function pauseForGaps(text: string): string {
     .replace(/^, |, $/g, '')
 }
 
-/** The text as the voice says it: tidied, with what the table respells and every number it knows written as words. */
+/**
+ * The text as it is said, by any voice: tidied, with the abbreviations in
+ * full and every number it knows written as words.
+ */
 export function speakable(text: string): string {
-  let spoken = pauseForGaps(text.normalize('NFC').replace(/\s+/g, ' ').trim())
-    // An abbreviation that ends the text keeps the full stop that also ends the sentence: "… usw." is "… und so weiter.".
-    .replace(ENTRY, (match: string, at: number, whole: string) =>
-      at > 0 && match.endsWith('.') && at + match.length === whole.length ? `${respelt(match)}.` : respelt(match),
-    )
+  let spoken = writeOutAbbreviations(pauseForGaps(text.normalize('NFC').replace(/\s+/g, ' ').trim()))
   for (const [pattern, words] of RULES) {
     spoken = spoken.replace(pattern, (...args) => words(...(args.slice(0, -2) as string[])))
   }
   return spoken
+}
+
+/** The words a voice is given for a spoken text (`speakable`): with the respellings of its engine (pronunciations.ts). */
+export function respeltFor(voice: VoiceId, spoken: string): string {
+  return respeltBy[VOICES[voice].engine](spoken)
 }

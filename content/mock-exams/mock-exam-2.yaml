@@ -444,7 +444,7 @@ hoeren:
   - texts:
       - id: a
         title: Auf dem Anrufbeantworter
-        speakers: [{ name: Praxis, voice: kerstin }]
+        speakers: [{ name: Praxis, voice: mia }]
         lines:
           - speaker: Praxis
             text: Guten Tag, Herr Demir, hier ist die Praxis Doktor Schulte. Sie haben am Donnerstag um zehn Uhr einen Termin bei uns.
@@ -474,7 +474,7 @@ hoeren:
             text: Ach ja, kannst du bitte die Zahlen vom letzten Monat ausdrucken und mitbringen? Ich schaffe das heute nicht mehr. Danke dir und bis morgen!
       - id: d
         title: Im Krankenhaus
-        speakers: [{ name: Ansage, voice: kerstin }]
+        speakers: [{ name: Ansage, voice: mia }]
         lines:
           - speaker: Ansage
             text: Liebe Besucherinnen und Besucher, bitte beachten Sie, dass wegen der vielen Grippefälle in unserem Krankenhaus ab heute neue Regeln gelten.
@@ -674,7 +674,7 @@ hoeren:
       - id: a
         title: Im Café nach der Arbeit
         speakers:
-          - { name: Nina, voice: kerstin }
+          - { name: Nina, voice: mia }
           - { name: Jonas, voice: thorsten }
         lines:
           - speaker: Jonas
@@ -780,9 +780,9 @@ hoeren:
       - id: a
         title: Krank zur Arbeit?
         speakers:
-          - { name: Moderatorin, voice: eva-k }
+          - { name: Moderatorin, voice: harper }
           - { name: Herr Albers, voice: thorsten }
-          - { name: Frau Yilmaz, voice: kerstin }
+          - { name: Frau Yilmaz, voice: mia }
         lines:
           - speaker: Moderatorin
             text: Guten Abend und willkommen zu unserer Sendung. Heute geht es um eine Frage, die fast jeden betrifft. Soll man krank zur Arbeit gehen? Bei mir im Studio sind Herr Albers, Hausarzt in Hannover, und Frau Yilmaz. Sie leitet die Personalabteilung einer Supermarktkette.

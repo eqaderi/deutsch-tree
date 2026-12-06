@@ -156,10 +156,9 @@ export const en = {
   audioFailed: 'The audio could not be played.',
   /** The voice setting at the foot of every page: who says everything one person says. A dialogue keeps its speakers. */
   voice: 'Voice',
-  voiceNames: { thorsten: 'Male (Thorsten)', kerstin: 'Female (Kerstin)' } satisfies Record<ChoosableVoice, string>,
-  /** The credit that a voice's licence asks for, shown at the foot of every page. */
-  voiceCredit:
-    'German audio: the Piper voices Thorsten, Kerstin and Eva K. The Kerstin voice is built on Hi-Fi TTS by NVIDIA (CC BY 4.0), read by Cori Samuel. The Eva K voice is built on the M-AILABS Speech Dataset, copyright (c) 2017-2019 by the original creators @ M-AILABS and (c) 2020 I. Celeste Aurora Solak (BSD-style licence), read from LibriVox audiobooks.',
+  voiceNames: { mia: 'Female (Mia)', thorsten: 'Male (Thorsten)' } satisfies Record<ChoosableVoice, string>,
+  /** Which voices say the German, shown at the foot of every page: a credit, and a note that the voices are made by a machine. */
+  voiceCredit: 'German audio: the voices Mia and Harper of Microsoft Azure, and the Piper voice Thorsten.',
   commonMistakes: 'Common mistakes',
   wrong: 'Wrong',
   right: 'Right',

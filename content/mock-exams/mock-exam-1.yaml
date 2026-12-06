@@ -439,7 +439,7 @@ hoeren:
   - texts:
       - id: a
         title: Am Bahnhof
-        speakers: [{ name: Ansage, voice: kerstin }]
+        speakers: [{ name: Ansage, voice: mia }]
         lines:
           - speaker: Ansage
             text: Achtung an Gleis vier. Der Regionalexpress nach Rostock, Abfahrt siebzehn Uhr zwölf, fährt heute nicht von Gleis vier, sondern von Gleis neun.
@@ -459,7 +459,7 @@ hoeren:
             text: Rufen Sie mich aber bitte bis morgen zurück, damit ich weiß, ob das so klappt. Sie erreichen mich im Büro bis sechzehn Uhr. Vielen Dank!
       - id: c
         title: Im Radio
-        speakers: [{ name: Sprecherin, voice: kerstin }]
+        speakers: [{ name: Sprecherin, voice: mia }]
         lines:
           - speaker: Sprecherin
             text: Und jetzt die Verkehrsmeldungen. Auf der Autobahn sieben von Hannover in Richtung Hamburg ist kurz hinter Soltau nach einem Unfall nur eine Spur frei.
@@ -475,7 +475,7 @@ hoeren:
             text: Und noch eine wichtige Information für die Rückfahrt. Die Fähre fährt heute nicht um sechzehn Uhr zurück, sondern schon um fünfzehn Uhr dreißig. Bitte seien Sie spätestens eine Viertelstunde vor der Abfahrt am Hafen.
       - id: e
         title: Eine Nachricht von Lena
-        speakers: [{ name: Lena, voice: kerstin }]
+        speakers: [{ name: Lena, voice: mia }]
         lines:
           - speaker: Lena
             text: Hallo Jan, hier ist Lena. Du, wegen Samstag. Wir wollten doch mit meinem Auto zu Mias Hochzeit nach Freiburg fahren. Aber das Auto ist seit gestern in der Werkstatt und wird erst nächste Woche fertig.
@@ -589,7 +589,7 @@ hoeren:
   - texts:
       - id: a
         title: Ein Spaziergang für neue Nachbarn
-        speakers: [{ name: Frau Lorenz, voice: kerstin }]
+        speakers: [{ name: Frau Lorenz, voice: mia }]
         lines:
           - speaker: Frau Lorenz
             text: Guten Tag und herzlich willkommen zu unserem Spaziergang für neue Nachbarinnen und Nachbarn! Mein Name ist Ulrike Lorenz. Ich arbeite im Stadtteilbüro hier im Westend und wohne selbst schon seit über zwanzig Jahren im Viertel.
@@ -672,7 +672,7 @@ hoeren:
       - id: a
         title: Montagmorgen im Büro
         speakers:
-          - { name: Anja, voice: kerstin }
+          - { name: Anja, voice: mia }
           - { name: Felix, voice: thorsten }
         lines:
           - speaker: Anja
@@ -766,9 +766,9 @@ hoeren:
       - id: a
         title: Wohnen auf dem Land, arbeiten in der Stadt?
         speakers:
-          - { name: Moderatorin, voice: kerstin }
+          - { name: Moderatorin, voice: mia }
           - { name: Herr Albrecht, voice: thorsten }
-          - { name: Frau Demir, voice: eva-k }
+          - { name: Frau Demir, voice: harper }
         lines:
           - speaker: Moderatorin
             text: Guten Abend und willkommen zu unserer Sendung. Die Mieten in den großen Städten steigen und steigen. Immer mehr Familien ziehen deshalb aufs Land und fahren jeden Tag zur Arbeit in die Stadt. Ist das eine gute Lösung? Darüber spreche ich heute mit Herrn Albrecht und Frau Demir. Herr Albrecht, Sie haben das selbst gemacht.

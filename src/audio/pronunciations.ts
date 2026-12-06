@@ -1,8 +1,14 @@
 /**
- * What the voice says wrong wherever it stands, and how to write it so that
- * the voice says it right: words it misreads, and abbreviations it would
- * spell out. Only what the voice says changes, never the text the learner
- * sees: `speakable` applies the table before Piper speaks.
+ * How a text is written for the voice that says it, so that the voice says
+ * it right. Only what the voice is given changes, never the text the learner
+ * sees.
+ *
+ * `ABBREVIATIONS` are said in full by every voice: `speakable` writes them
+ * out, with the numbers, before any voice is chosen. Each voice engine then
+ * has a table of its own (`RESPELLINGS`), applied by `respeltFor`: Piper
+ * misreads many words and reads English loanwords as German, so its table is
+ * long; Azure's voices read German as German speakers do (ticket #246), so
+ * theirs holds only what was heard wrong in them.
  *
  * An entry is matched where it stands whole, as written here or with a
  * capital at the start of a sentence ("Fit bleiben …", "Z. B. …"); a longer
@@ -11,29 +17,54 @@
  * ("z.B."). An abbreviation that ends the text keeps the full stop that ends
  * the sentence.
  *
- * The right side is a spelling the voice reads right. (Piper also takes raw
- * phonemes in double brackets, but `[[ latˈaɪn ]]` came out as "Warte ein!",
- * so keep to spellings. A hyphen gives each part a stress; an apostrophe
- * stresses only the part before it, "Zu'fall".) Add an entry when the voice slips on a word every
- * time (a slip on one item only is `--redo <key>`), with the ticket where it
- * was heard; check it first as content/README.md says ("Audio of the
- * German").
+ * Add an entry when a voice slips on a word every time (a slip on one item
+ * only is `--redo <key>`), with the ticket where it was heard; check it first
+ * as content/README.md says ("Audio of the German").
  *
- * The audio key is a hash of the spoken text, so adding or changing an entry
- * gives new audio to exactly the items that hold it, in both voices: run
- * `pnpm audio:generate` afterwards and commit the new files.
+ * The audio key is a hash of the words a voice is given, so adding or
+ * changing an entry gives new audio to exactly the items that hold it, in
+ * the voices of that engine: run `pnpm audio:generate` afterwards and commit
+ * the new files.
  */
-export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
-  // #79: Piper spells abbreviations out ("z. B." as "zett. Beh.", "usw." as "usf").
+import type { VoiceEngine } from '../content-model/audio.ts'
+
+/** Abbreviations every voice says in full (#79; #82: the bare headword "ca." came out as "Ka" in Piper). */
+export const ABBREVIATIONS: Readonly<Record<string, string>> = {
   'z. B.': 'zum Beispiel',
   'd. h.': 'das heißt',
   'usw.': 'und so weiter',
   'bzw.': 'beziehungsweise',
   'vgl.': 'vergleiche',
-  // "et cetera" comes out as "et keetera"; these two words give [ɛt ˈtseːtəra].
-  'etc.': 'ett zetera',
-  // #82: the bare headword "ca." comes out as "Ka".
   'ca.': 'circa',
+}
+
+/**
+ * What Azure's voices say wrong. They are given the plain words otherwise.
+ * "etc." and "o.k." are written out as a German reader says them.
+ */
+export const AZURE_RESPELLINGS: Readonly<Record<string, string>> = {
+  'etc.': 'et cetera',
+  'o.k.': 'okay',
+  // #246: the floors on signs and in flat adverts are read out in full, as Piper says them; Azure
+  // spells them as letters ("E G").
+  EG: 'Erdgeschoss',
+  OG: 'Obergeschoss',
+  UG: 'Untergeschoss',
+  // #246: a slash between two choices ("Dein … / Deine …", a gap is a comma) is read as a word;
+  // the comma before it is the pause.
+  ' /': '',
+}
+
+/**
+ * What Piper's voices say wrong, and a spelling Piper reads right. (Piper
+ * also takes raw phonemes in double brackets, but `[[ latˈaɪn ]]` came out
+ * as "Warte ein!", so keep to spellings. A hyphen gives each part a stress;
+ * an apostrophe stresses only the part before it, "Zu'fall".)
+ */
+export const PIPER_RESPELLINGS: Readonly<Record<string, string>> = {
+  // #79: Piper spells abbreviations out ("z. B." as "zett. Beh."), and "et cetera" comes out as
+  // "et keetera"; these two words give [ɛt ˈtseːtəra].
+  'etc.': 'ett zetera',
   // #113: "o.k." comes out as "o-ka", [oːkˈɑː]; the hyphen gives [ˈoːkˈeː], the German "okay".
   'o.k.': 'o-keh',
 
@@ -323,4 +354,10 @@ export const PRONUNCIATIONS: Readonly<Record<string, string>> = {
   Hotline: 'Hottlein',
   Streamingdienst: 'Striemingdienst',
   Mitarbeiterinnen: 'Mitarbeiterrinnen',
+}
+
+/** The table of each voice engine. */
+export const RESPELLINGS: Readonly<Record<VoiceEngine, Readonly<Record<string, string>>>> = {
+  azure: AZURE_RESPELLINGS,
+  piper: PIPER_RESPELLINGS,
 }

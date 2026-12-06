@@ -212,7 +212,7 @@ hoeren:
   - texts:
       - id: a
         title: Auf dem Anrufbeantworter
-        speakers: [{ name: Frau Berg, voice: kerstin }]
+        speakers: [{ name: Frau Berg, voice: mia }]
         lines:
           - {
               speaker: Frau Berg,
@@ -228,7 +228,7 @@ hoeren:
             }
       - id: c
         title: Am Bahnhof
-        speakers: [{ name: Ansage, voice: kerstin }]
+        speakers: [{ name: Ansage, voice: mia }]
         lines:
           - { speaker: Ansage, text: "Der Zug nach Köln fährt heute von Gleis sieben. Er hat zehn Minuten Verspätung." }
       - id: d
@@ -238,7 +238,7 @@ hoeren:
           - { speaker: Sprecher, text: "Morgen wird es sonnig und warm. Erst am Abend kommt Regen." }
       - id: e
         title: Im Kaufhaus
-        speakers: [{ name: Ansage, voice: kerstin }]
+        speakers: [{ name: Ansage, voice: mia }]
         lines:
           - { speaker: Ansage, text: "Heute gibt es alle Schuhe im ersten Stock zum halben Preis." }
     items:
@@ -294,7 +294,7 @@ hoeren:
   - texts:
       - id: a
         title: Eine Führung im Schloss
-        speakers: [{ name: Führerin, voice: kerstin }]
+        speakers: [{ name: Führerin, voice: mia }]
         lines:
           - { speaker: Führerin, text: "Herzlich willkommen im Schloss! Die Führung dauert eine Stunde." }
           - { speaker: Führerin, text: "Wir beginnen im großen Saal. Hier hat der König gegessen." }
@@ -338,7 +338,7 @@ hoeren:
       - id: a
         title: In der Mittagspause
         speakers:
-          - { name: Sara, voice: kerstin }
+          - { name: Sara, voice: mia }
           - { name: David, voice: thorsten }
         lines:
           - { speaker: Sara, text: "Hallo David, gehst du mit in die Kantine?" }
@@ -362,9 +362,9 @@ hoeren:
       - id: a
         title: Arbeiten von zu Hause
         speakers:
-          - { name: Moderatorin, voice: kerstin }
+          - { name: Moderatorin, voice: mia }
           - { name: Herr Wolf, voice: thorsten }
-          - { name: Frau Roth, voice: eva-k }
+          - { name: Frau Roth, voice: harper }
         lines:
           - {
               speaker: Moderatorin,

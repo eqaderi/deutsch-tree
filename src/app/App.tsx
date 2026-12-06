@@ -96,7 +96,7 @@ function Frame() {
         <Link to="/backup">{strings.backupLink}</Link>
         <Link to="/packs">{strings.packsLink}</Link>
         <VoiceSwitch />
-        {/* The licences of the Kerstin voice (ticket #5) and the Eva K voice (spec #39) ask for this credit. */}
+        {/* Which voices say the German (ticket #246): a credit, and a note that they are made by a machine. */}
         <p className="voice-credit">{strings.voiceCredit}</p>
       </footer>
       <UpdateLine />

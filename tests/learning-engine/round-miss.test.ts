@@ -314,7 +314,7 @@ test('a missed sentence is not saved, and a checkpoint or practice saves nothing
     de,
     en: `English of ${de}`,
     fa: `فارسی ${de}`,
-    audio: { key: de, voice: 'thorsten', text: de, byVoice: { thorsten: `t ${de}`, kerstin: `k ${de}` } },
+    audio: { key: de, voice: 'thorsten', text: de, byVoice: { thorsten: `t ${de}`, mia: `k ${de}` } },
   })
   const [sentence] = hearAndChooseQuestions(['Eins.', 'Zwei.', 'Drei.', 'Vier.'].map(example))
   const heard: Round = { of: 'node', questions: [sentence as Question, ...GRAMMAR], queue: [0, 1, 2], answered: [] }

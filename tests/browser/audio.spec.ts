@@ -8,8 +8,8 @@ import { expect, test } from './test.ts'
  * silence each, named by the key of what they say.
  */
 
-/** The audio of "Ich wohne in Berlin.", the first example of the fixture node grammar-001, in the starting voice (Kerstin; see tests/content-pipeline/audio.test.ts). */
-const ICH_WOHNE_IN_BERLIN = '7610892bd4157192'
+/** The audio of "Ich wohne in Berlin.", the first example of the fixture node grammar-001, in the starting voice (Mia; see tests/content-pipeline/audio.test.ts). */
+const ICH_WOHNE_IN_BERLIN = '8300469c1218c061'
 
 const examples = (page: Page) => page.getByRole('region', { name: 'Examples' }).getByRole('listitem')
 
@@ -84,12 +84,11 @@ test('a file that cannot be loaded says so, and the page goes on working', async
   await expect(first.getByRole('button', { name: 'Listen' })).toBeVisible()
 })
 
-test('the voice that needs a credit is credited on every page', async ({ page }) => {
+test('the voices that say the German are named on every page', async ({ page }) => {
   await page.goto('./')
 
-  await expect(page.getByRole('contentinfo')).toContainText('Kerstin')
-  await expect(page.getByRole('contentinfo')).toContainText('Hi-Fi TTS')
-  await expect(page.getByRole('contentinfo')).toContainText('Cori Samuel')
+  await expect(page.getByRole('contentinfo')).toContainText('Mia and Harper of Microsoft Azure')
+  await expect(page.getByRole('contentinfo')).toContainText('Thorsten')
 })
 
 test('in Persian the play button is named in Persian', async ({ page }) => {

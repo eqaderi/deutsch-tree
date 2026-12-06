@@ -82,7 +82,7 @@
  * (`Review.inRound`: a miss of a round that has not ended). Text from before
  * has no such number, and reads as a miss like any other.
  */
-import { CHOOSABLE_VOICES, type ChoosableVoice, STARTING_VOICE } from '../content-model/audio.ts'
+import { CHOOSABLE_VOICES, type ChoosableVoice, FORMER_VOICES, STARTING_VOICE } from '../content-model/audio.ts'
 import {
   type DayWork,
   EXAM_MODULES,
@@ -365,9 +365,14 @@ function isCount(value: unknown): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0
 }
 
-/** The chosen voice. Anything else, also a voice the app does not offer to choose, is the starting voice. */
+/**
+ * The chosen voice. A voice that was replaced is the one of the same kind
+ * that replaced it ("kerstin" is Mia, `FORMER_VOICES`); anything else, also a
+ * voice the app does not offer to choose, is the starting voice.
+ */
 function readVoice(saved: unknown): ChoosableVoice {
-  return (CHOOSABLE_VOICES as readonly unknown[]).includes(saved) ? (saved as ChoosableVoice) : STARTING_VOICE
+  if ((CHOOSABLE_VOICES as readonly unknown[]).includes(saved)) return saved as ChoosableVoice
+  return (typeof saved === 'string' && Object.hasOwn(FORMER_VOICES, saved) && FORMER_VOICES[saved]) || STARTING_VOICE
 }
 
 function readNodes(saved: unknown): Record<string, NodeProgress> {

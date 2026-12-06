@@ -1,6 +1,6 @@
 # Exam-part list: docs/approvals/phrase-and-exam-part-nodes.md. The file format is described in content/README.md.
 # Goethe-Zertifikat B1, Hören, Teil 1. The format follows the exam; the texts and the items of both tasks are original.
-# Each text has one speaker, heard in a fixed voice: Kerstin for a woman, Thorsten for a man.
+# Each text has one speaker, heard in a fixed voice: Mia for a woman, Thorsten for a man.
 # Per text, the first item is richtig-falsch and the second multiple-choice, as in the exam.
 # Published after a blind review (the review record at the end). A change to a line or an item
 # needs a new review: content/README.md, "Review before publishing".
@@ -85,7 +85,7 @@ practice:
       - id: b
         title: Auf dem Anrufbeantworter
         speakers:
-          - { name: Frau Hartmann, voice: kerstin }
+          - { name: Frau Hartmann, voice: mia }
         lines:
           - speaker: Frau Hartmann
             text: Guten Tag, Herr Yilmaz, hier ist Petra Hartmann von der Tierpension Sonnenhof. Ich rufe wegen Ihres Hundes an.
@@ -107,7 +107,7 @@ practice:
       - id: d
         title: Auf dem Anrufbeantworter
         speakers:
-          - { name: Lena, voice: kerstin }
+          - { name: Lena, voice: mia }
         lines:
           - speaker: Lena
             text: Hallo Carla, hier ist Lena. Es geht um unseren Kochabend am Samstag.
@@ -219,7 +219,7 @@ practice:
       - id: a
         title: Auf dem Weihnachtsmarkt
         speakers:
-          - { name: Sprecherin, voice: kerstin }
+          - { name: Sprecherin, voice: mia }
         lines:
           - speaker: Sprecherin
             text: Liebe Gäste, herzlich willkommen auf dem Weihnachtsmarkt am Domplatz!
@@ -241,7 +241,7 @@ practice:
       - id: c
         title: Im Radio
         speakers:
-          - { name: Moderatorin, voice: kerstin }
+          - { name: Moderatorin, voice: mia }
         lines:
           - speaker: Moderatorin
             text: Und nun eine Unwetterwarnung für unsere Region. Heute ab etwa drei Uhr am Nachmittag erwartet der Wetterdienst starke Gewitter mit Hagel und Sturm.
@@ -263,7 +263,7 @@ practice:
       - id: e
         title: Auf dem Anrufbeantworter
         speakers:
-          - { name: Sophie, voice: kerstin }
+          - { name: Sophie, voice: mia }
         lines:
           - speaker: Sophie
             text: Hallo Paula, hier ist Sophie aus Neuseeland! Schade, dass du nicht da bist. Bei mir ist es gerade erst sieben Uhr morgens.
