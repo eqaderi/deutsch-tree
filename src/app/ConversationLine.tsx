@@ -4,7 +4,7 @@
  * words where they stand in the line.
  */
 import type { ReactNode } from 'react'
-import type { ConversationLine } from '../content-model/index.ts'
+import { type ConversationLine, wordsFoundIn } from '../content-model/index.ts'
 import { German } from './German.tsx'
 
 interface SpokenLineProps {
@@ -23,27 +23,22 @@ export function SpokenLine({ line, newWords = [] }: SpokenLineProps) {
 }
 
 /**
- * The German of a line with its new words marked. A new word is found as the
- * content check finds it (`usesWord` in the content model): as a whole word,
- * whatever its capitals, so *Stock* is not marked inside *Stockwerk*.
+ * The German of a line with its new words marked. A new word is found by
+ * the function the content check finds it by (`wordsFoundIn` in the content
+ * model), so the page marks exactly what the check accepts: a whole word,
+ * whatever its capitals, and *Stock* is not marked inside *Stockwerk*.
  */
 function withNewWords(text: string, newWords: readonly string[]): ReactNode {
-  if (newWords.length === 0) return text
-  // The longest first, so that a word that begins another one does not take its place.
-  const letters = [...newWords]
-    .sort((one, other) => other.length - one.length)
-    .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-  const found = new RegExp(`(?<!\\p{L})(?:${letters.join('|')})(?!\\p{L})`, 'giu')
   const parts: ReactNode[] = []
   let from = 0
-  for (const match of text.matchAll(found)) {
-    if (match.index > from) parts.push(text.slice(from, match.index))
+  for (const { index, found } of wordsFoundIn(text, newWords)) {
+    if (index > from) parts.push(text.slice(from, index))
     parts.push(
-      <mark key={match.index} className="new-word">
-        {match[0]}
+      <mark key={index} className="new-word">
+        {found}
       </mark>,
     )
-    from = match.index + match[0].length
+    from = index + found.length
   }
   if (from < text.length) parts.push(text.slice(from))
   return parts

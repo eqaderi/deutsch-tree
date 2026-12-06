@@ -1002,10 +1002,26 @@ const NOUN_FIELDS = ['article', 'plural', 'number'] as const
 /** The parts that every word of a published vocabulary node must have. */
 const WRITTEN_WORD_FIELDS = ['class', 'level', 'meaning', 'definition', 'example'] as const
 
+/**
+ * Where `words` stand in `text`, in the order of the text: each as a whole
+ * word, whatever its capitals, so "Stock" is not found inside "Stockwerk".
+ * `found` is the word as the text writes it. This is what "the word stands
+ * in the line" means, for the check of a conversation's new words
+ * (`usesWord`) and for the page that marks them.
+ */
+export function wordsFoundIn(text: string, words: readonly string[]): Array<{ index: number; found: string }> {
+  if (words.length === 0) return []
+  // The longest first, so that a word that begins another one does not take its place.
+  const letters = [...words]
+    .sort((one, other) => other.length - one.length)
+    .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+  const pattern = new RegExp(`(?<!\\p{L})(?:${letters.join('|')})(?!\\p{L})`, 'giu')
+  return [...text.matchAll(pattern)].map((match) => ({ index: match.index, found: match[0] }))
+}
+
 /** Whether `text` holds `word` as a whole word, whatever its capitals. */
 function usesWord(text: string, word: string): boolean {
-  const letters = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  return new RegExp(`(?<!\\p{L})${letters}(?!\\p{L})`, 'iu').test(text)
+  return wordsFoundIn(text, [word]).length > 0
 }
 
 /**
