@@ -129,6 +129,15 @@
   --german-sentence-radius: 6px;
   /* The room a half-space keeps between a German name and its Persian ending: «Modalverb‌ها». */
   --half-space: 0.2em;
+
+  /*
+   * A line of a conversation with its play button at its start: the room
+   * between the button and the line, and where the German of the line
+   * begins. What stands under a line (its translation, its report link, a
+   * second line of the partner) begins there too.
+   */
+  --line-play-gap: 10px;
+  --line-text-start: calc(var(--touch) + var(--line-play-gap));
 }
 
 *,
@@ -2764,7 +2773,7 @@ main.wrap {
 .speak-turn .conversation-line {
   display: grid;
   grid-template-columns: var(--touch) 1fr;
-  column-gap: 10px;
+  column-gap: var(--line-play-gap);
   align-items: center;
   font-size: 17px;
 }
@@ -2786,7 +2795,7 @@ main.wrap {
   flex-wrap: wrap;
   align-items: center;
   gap: 0 20px;
-  padding-inline-start: calc(var(--touch) + 10px);
+  padding-inline-start: var(--line-text-start);
 }
 
 .line-asked .report {
@@ -2796,7 +2805,7 @@ main.wrap {
 /* The translation of a line, opened: in the learner's language, under the line it belongs to. */
 .line-translation {
   margin-block-end: 8px;
-  padding-inline-start: calc(var(--touch) + 10px);
+  padding-inline-start: var(--line-text-start);
   color: var(--text-secondary);
 }
 
@@ -2850,7 +2859,7 @@ main.wrap {
 
 /* A second line of the partner in one turn stands under the first, beside the one play button. */
 .speak-partner-more {
-  padding-inline-start: calc(var(--touch) + 10px);
+  padding-inline-start: var(--line-text-start);
 }
 
 .speak-turn .conversation-line .de {
