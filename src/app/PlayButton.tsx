@@ -12,8 +12,11 @@
  * in its speaker's voice, as the recording of a listening task.
  * A listening question, where the German is heard and not shown, has the
  * same `PlayButton` with the word on it (`worded`).
+ *
+ * Everything plays at the speed of its recording, unless the page gives
+ * another one (`PlaybackSpeed`): the page of a conversation, set to slower.
  */
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { audioFile, keyFor, type Spoken } from '../content-model/audio.ts'
 import type { HeardExample, HeardLine } from '../content-model/index.ts'
 import { useLanguage } from '../language/index.tsx'
@@ -27,6 +30,21 @@ const PAUSE_BETWEEN_LINES = 350
 
 /** The one sound playing on the page, so that pressing another button stops it. */
 let playing: { stop: () => void } | null = null
+
+/**
+ * The speed at which the play buttons under it play, as a part of the speed
+ * of the recordings: 1 everywhere, unless a page says otherwise. The page of
+ * a conversation does, for its slower switch (`conversationSpeed.ts`).
+ */
+export const PlaybackSpeed = createContext(1)
+
+/** Sets the speed of a sound. The pitch is kept, so a slower voice is still the same voice. */
+function playAt(sound: HTMLAudioElement, speed: number): void {
+  // A new file starts at the default speed of its element, so both are set.
+  sound.defaultPlaybackRate = speed
+  sound.playbackRate = speed
+  sound.preservesPitch = true
+}
 
 /** A sound that a component plays: whether it plays now, and how to start and stop it. */
 export interface Sound {
@@ -53,6 +71,15 @@ export function useSound(): Sound {
   // A page that is left stops what it plays.
   useEffect(() => () => stopRef.current?.(), [])
 
+  // The speed of the page. A sound that plays while it changes takes the new speed at once.
+  const speed = useContext(PlaybackSpeed)
+  const speedRef = useRef(speed)
+  const soundRef = useRef<HTMLAudioElement | null>(null)
+  useEffect(() => {
+    speedRef.current = speed
+    if (soundRef.current) playAt(soundRef.current, speed)
+  }, [speed])
+
   const play = (pieces: readonly Spoken[]) => {
     playing?.stop()
     const sound = new Audio()
@@ -65,6 +92,7 @@ export function useSound(): Sound {
         sound.pause()
         if (playing === self) playing = null
         stopRef.current = null
+        if (soundRef.current === sound) soundRef.current = null
         setState((current) => (current === 'playing' ? 'idle' : current))
       },
     }
@@ -81,6 +109,7 @@ export function useSound(): Sound {
         return
       }
       sound.src = new URL(`content/${audioFile(keyFor(piece, voice))}`, document.baseURI).href
+      playAt(sound, speedRef.current)
       sound.play().catch(fail)
     }
     let place = 0
@@ -92,6 +121,7 @@ export function useSound(): Sound {
     sound.addEventListener('error', fail)
     playing = self
     stopRef.current = self.stop
+    soundRef.current = sound
     setState('playing')
     playPiece(0)
   }

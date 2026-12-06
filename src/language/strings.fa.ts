@@ -291,7 +291,7 @@ export const fa: Strings = {
   conversationChooseRole: 'نقش خودتان را انتخاب کنید',
   conversationYourRole: 'نقش شما:',
   conversationChangeRoles: 'عوض کردن نقش',
-  conversationPasses: { aloud: 'خواندن با صدای بلند', memory: 'از حفظ' },
+  conversationPasses: { aloud: 'با صدای بلند', memory: 'از حفظ' },
   conversationYourLineOf: (place, total) => `جملهٔ شما: ${digits.format(place)} از ${digits.format(total)}`,
   conversationPartnerSpeaks: 'گوش کنید. بعد نوبت شماست.',
   conversationSayAloud: 'جملهٔ خودتان را بلند بگویید. بعد به آن گوش کنید.',

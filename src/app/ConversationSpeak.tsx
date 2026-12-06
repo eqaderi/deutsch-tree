@@ -97,19 +97,34 @@ export function SpeakStep({ content, listening }: SpeakStepProps) {
     if (shown !== undefined) heading.current?.focus()
   }, [shown])
 
+  // A mark takes the place of its three buttons: put the keyboard on the button that goes on.
+  const goOn = useRef<HTMLButtonElement>(null)
+  const marked = speaking !== undefined && speaking.marks[speaking.turn] !== undefined
+  useEffect(() => {
+    if (marked) goOn.current?.focus({ preventScroll: true })
+  }, [marked])
+
+  // The learner came back to the two roles by a button that is gone now: the keyboard goes to their heading.
+  const roles = useRef<HTMLHeadingElement>(null)
+  const [cameBack, setCameBack] = useState(false)
+  useEffect(() => {
+    if (cameBack) roles.current?.focus()
+  }, [cameBack])
+
   /** Brings a turn on screen. Called from the learner's own press, so that a phone lets the partner's line play. */
   const show = (next: Omit<Speaking, 'shown' | 'open'>) => {
     const turn = turnsOf(content.lines, next.role)[next.turn]
     if (listening && turn && turn.partner.length > 0) partner.play(turn.partner.map((line) => line.audio))
     else partner.stop()
     setSpeaking({ ...next, open: false, shown: (speaking?.shown ?? 0) + 1 })
+    setCameBack(false)
   }
   const start = (role: string, pass: Pass) => show({ role, pass, turn: 0, marks: [] })
 
   if (!speaking) {
     return (
-      <section className="panel" aria-labelledby={id}>
-        <h2 id={id} className="panel-heading">
+      <section className="panel speak-roles" aria-labelledby={id}>
+        <h2 id={id} ref={roles} tabIndex={-1} className="panel-heading">
           {strings.conversationSteps.speak}
         </h2>
         <p className="speak-intro">{strings.conversationSpeakIntro}</p>
@@ -152,6 +167,7 @@ export function SpeakStep({ content, listening }: SpeakStepProps) {
           onClick={() => {
             partner.stop()
             setSpeaking(undefined)
+            setCameBack(true)
           }}
         >
           {strings.conversationChangeRoles}
@@ -183,15 +199,19 @@ export function SpeakStep({ content, listening }: SpeakStepProps) {
               asText={!listening || partner.state === 'failed'}
             />
           )}
-          {/* Always on the page, so that a screen reader says when it is the learner's turn. */}
-          <p role="status" id={`${id}-do`} className="question-instruction speak-do">
-            {partnerSpeaks
-              ? strings.conversationPartnerSpeaks
-              : mine && (speaking.pass === 'aloud' ? strings.conversationSayAloud : strings.conversationSayFromMemory)}
-          </p>
+          {/* On the page before the learner's line is, so that a screen reader says when it is their turn. */}
+          {turn.mine && (
+            <p role="status" id={`${id}-do`} className="question-instruction speak-do">
+              {partnerSpeaks
+                ? strings.conversationPartnerSpeaks
+                : speaking.pass === 'aloud'
+                  ? strings.conversationSayAloud
+                  : strings.conversationSayFromMemory}
+            </p>
+          )}
           {mine && (
             // biome-ignore lint/a11y/useSemanticElements: a fieldset would bring its own frame and legend; this is the learner's line with a name.
-            <div role="group" aria-labelledby={`${id}-do`} className="speak-mine">
+            <div key={speaking.shown} role="group" aria-labelledby={`${id}-do`} className="speak-mine">
               {speaking.pass === 'aloud' ? (
                 <p className="say-it-sentence">
                   <PlayButton audio={mine.audio} />
@@ -199,7 +219,6 @@ export function SpeakStep({ content, listening }: SpeakStepProps) {
                 </p>
               ) : (
                 <LineFromMemory
-                  key={speaking.shown}
                   line={mine}
                   open={speaking.open}
                   mark={mark}
@@ -224,6 +243,7 @@ export function SpeakStep({ content, listening }: SpeakStepProps) {
       ) : (
         <div className="action-bar">
           <button
+            ref={goOn}
             type="button"
             className="btn btn-main"
             disabled={!canGoOn}

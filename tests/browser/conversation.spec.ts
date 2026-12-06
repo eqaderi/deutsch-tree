@@ -128,7 +128,7 @@ test('a conversation opens on its recording: the text is hidden, the lines play 
   // One line says where the people are and who they are.
   await expect(main(page)).toContainText(SETTING)
   // The steps in their fixed order, the first one open.
-  await expect(steps(page).getByRole('listitem')).toHaveText([/Listen/, /Answer/])
+  await expect(steps(page).getByRole('listitem')).toHaveText([/Listen/, /Answer/, /Read/, /Speak/])
   await expect(steps(page).getByRole('button', { name: /Listen/ })).toHaveAttribute('aria-current', 'step')
   // The learner hears the talk first: nothing of it is on the page.
   for (const line of conversation.lines) await expect(main(page)).not.toContainText(line.de)
@@ -177,7 +177,7 @@ test('with listening switched off the page starts at the text and the items', as
 
   // No recording to play: the text stands above the first item.
   await expect(page.getByRole('button', { name: 'Play the recording' })).toHaveCount(0)
-  await expect(steps(page).getByRole('listitem')).toHaveText([/Answer/])
+  await expect(steps(page).getByRole('listitem')).toHaveText([/Answer/, /Read/, /Speak/])
   await expect(linesShown(page)).toHaveCount(conversation.lines.length)
   await expect(linesShown(page).first()).toContainText(FIRST_LINE)
   await expect(numberOfItem(page)).toHaveText('Question 1 of 4')
@@ -189,7 +189,7 @@ test('with listening switched off the page starts at the text and the items', as
 
   // Switched on again, the recording is back as a step. The learner stays where they are.
   await listening.check()
-  await expect(steps(page).getByRole('listitem')).toHaveText([/Listen/, /Answer/])
+  await expect(steps(page).getByRole('listitem')).toHaveText([/Listen/, /Answer/, /Read/, /Speak/])
   await expect(steps(page).getByRole('button', { name: /Answer/ })).toHaveAttribute('aria-current', 'step')
   await expect(conversationResult(page)).toBeVisible()
   await openStep(page, 'Listen')

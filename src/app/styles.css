@@ -2704,6 +2704,13 @@ main.wrap {
   color: var(--text-secondary);
 }
 
+/* The two switches of the page, "With sound" and "Slower": side by side, one quiet line under the steps. */
+.conversation-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
 /* Without sound the text stands above the items: the bar of the items keeps the room that two panels keep. */
 .panel + .test-progress,
 .panel + .round-continued {
@@ -2765,6 +2772,8 @@ main.wrap {
 /* A new word where it stands in its line: a quiet tint and a heavier weight, so that the mark is a look and not only a colour. Never orange. */
 .new-word {
   border-radius: var(--german-sentence-radius);
+  /* The tint reaches a little past the word, into the room between words, so a comma after it stays close. */
+  margin-inline: -2px;
   padding: var(--german-sentence-pad-block) 3px;
   background: var(--new-word-bg);
   color: inherit;
@@ -2801,8 +2810,15 @@ main.wrap {
   overflow-wrap: anywhere;
 }
 
+/* The word at the start of its row, which is the right in Persian; the room between the two is the row's, not the word's. */
+.new-words li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+}
+
 .new-word-listed {
-  margin-inline-end: 8px;
   font-weight: 500;
 }
 
@@ -2876,6 +2892,8 @@ main.wrap {
   font-size: 14px;
 }
 
+/* These headings get the focus from the app, never from the Tab key. */
+.speak-roles .panel-heading:focus,
 .speak-ended .panel-heading:focus {
   outline: none;
 }

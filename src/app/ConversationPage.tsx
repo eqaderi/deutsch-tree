@@ -8,10 +8,17 @@
  *   2. Answer: the items, one per screen, each checked at once. A missed
  *      item comes back, last. Every item answered right makes the
  *      conversation done, and the result shows the first-try score.
+ *   3. Read: the text line by line, each line with its play button and its
+ *      translation to open; the new words marked and listed
+ *      (`ConversationRead.tsx`).
+ *   4. Speak: the learner takes one role and the app plays the other. It is
+ *      offered and never demanded, and saves nothing (`ConversationSpeak.tsx`).
  *
- * The steps are the list `STEPS`. A further step is one more name in that
- * list, its word in `strings.conversationSteps`, and one more case where
- * `ConversationSections` shows the open step.
+ * The steps are the list `STEPS`, named by `strings.conversationSteps`; any
+ * of them can be opened at any time. Under them stand two switches: "With
+ * sound", which holds for this visit, and "Slower", which the device
+ * remembers (`conversationSpeed.ts`) and which slows the recording and every
+ * play button of this page, and of no other.
  *
  * It holds no rule. The learning engine says which item is asked, whether an
  * answer is right, when the conversation has ended and what that does to the
@@ -50,9 +57,10 @@ import { SpokenLine } from './ConversationLine.tsx'
 import { ReadStep } from './ConversationRead.tsx'
 import { SpeakStep } from './ConversationSpeak.tsx'
 import { conversationInProgress, forgetConversation, keepConversation } from './conversationInProgress.ts'
+import { SLOWER_SPEED, useSlower } from './conversationSpeed.ts'
 import { German, RichText } from './German.tsx'
 import { ListeningSwitch } from './ListeningSwitch.tsx'
-import { PlayButton, PlayRecording } from './PlayButton.tsx'
+import { PlayButton, PlaybackSpeed, PlayRecording } from './PlayButton.tsx'
 import { updateProgress, useProgress } from './progress.ts'
 import { Choices } from './QuestionView.tsx'
 import { ReportProblem } from './ReportProblem.tsx'
@@ -105,6 +113,7 @@ export function ConversationSections({ node, content }: ConversationSectionsProp
   })
   /** The learner asked for the text during the listen step. Nothing is counted against them. */
   const [textShown, setTextShown] = useState(false)
+  const { slower, setSlower } = useSlower()
 
   const offered = STEPS.filter((step) => taken.listening || !STEPS_BY_EAR.includes(step))
   // With listening switched off the page starts at the text and the items.
@@ -150,7 +159,8 @@ export function ConversationSections({ node, content }: ConversationSectionsProp
   }
 
   return (
-    <>
+    // Every play button of the page, and its recording, at the speed the learner chose.
+    <PlaybackSpeed value={slower ? SLOWER_SPEED : 1}>
       <p className="conversation-setting">
         <RichText parts={content.setting[language]} prose />
       </p>
@@ -172,7 +182,10 @@ export function ConversationSections({ node, content }: ConversationSectionsProp
           ))}
         </ol>
       </nav>
-      <ListeningSwitch on={taken.listening} onChange={listenOrRead} label={strings.conversationListening} />
+      <div className="conversation-switches">
+        <ListeningSwitch on={taken.listening} onChange={listenOrRead} label={strings.conversationListening} />
+        <SlowerSwitch on={slower} onChange={setSlower} />
+      </div>
 
       {open === 'listen' && (
         <ListenStep
@@ -223,7 +236,28 @@ export function ConversationSections({ node, content }: ConversationSectionsProp
       {open === 'read' && <ReadStep nodeId={node.id} content={content} />}
 
       {open === 'speak' && <SpeakStep content={content} listening={taken.listening} />}
-    </>
+    </PlaybackSpeed>
+  )
+}
+
+/**
+ * The slower switch, beside "With sound": set, the recording of the
+ * conversation and every play button of its page play at three quarters of
+ * the speed, in the same voices. The other pages play as they always do.
+ */
+function SlowerSwitch({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
+  const { strings } = useLanguage()
+  return (
+    <label className="check listening-switch">
+      <input
+        type="checkbox"
+        role="switch"
+        aria-checked={on}
+        checked={on}
+        onChange={(event) => onChange(event.target.checked)}
+      />
+      <span>{strings.conversationSlower}</span>
+    </label>
   )
 }
 

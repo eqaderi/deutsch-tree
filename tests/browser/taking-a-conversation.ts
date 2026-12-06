@@ -105,11 +105,14 @@ export const IN_PERSIAN: ConversationWords = {
 }
 
 /** The steps of the page, as its navigation names them. */
-export const steps = (page: Page) => page.getByRole('navigation', { name: 'Steps' })
+export const steps = (page: Page, name = 'Steps') => page.getByRole('navigation', { name })
 
-/** Opens a step of the page by its name: "Listen", "Answer". */
-export async function openStep(page: Page, name: string): Promise<void> {
-  await steps(page).getByRole('button', { name }).click()
+/**
+ * Opens a step of the page by its name: "Listen", "Answer", "Read", "Speak".
+ * `nav` is what the steps are named in another language.
+ */
+export async function openStep(page: Page, name: string, nav = 'Steps'): Promise<void> {
+  await steps(page, nav).getByRole('button', { name }).click()
 }
 
 /** The lines of the read step: each with its speaker, its play button and its translation to open. */
