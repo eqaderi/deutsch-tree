@@ -1,5 +1,6 @@
 import { asLearned, type NodeFile, pluralAsLearned, WORD } from '../../content-model/index.ts'
-import { type CheckedNode, type ContentCheck, type ContentProblem, problemIn } from './check.ts'
+import { byCurriculumOrder } from '../curriculum-order.ts'
+import { type ContentCheck, type ContentProblem, problemIn } from './check.ts'
 
 /**
  * A conversation is written with the word forms that the nodes before it in
@@ -19,12 +20,10 @@ import { type CheckedNode, type ContentCheck, type ContentProblem, problemIn } f
 export const conversationUsesKnownWordForms: ContentCheck = ({ nodes, chapters }) => {
   // Without the chapter list there is no curriculum order; the pipeline reports that itself.
   if (chapters === null) return []
+  const place = byCurriculumOrder(chapters)
   const problems: ContentProblem[] = []
   const earlier = new Forms()
-  for (const checked of inCurriculumOrder(
-    nodes,
-    chapters.map(({ id }) => id),
-  )) {
+  for (const checked of [...nodes].sort((a, b) => place(a.node, b.node))) {
     const { node } = checked
     if (node.kind === 'conversation') {
       const own = new Forms(ownGermanOf(node))
@@ -148,23 +147,4 @@ function germanOfQuestion(question: NonNullable<NodeFile['questions']>[number]):
     case 'matching':
       return question.answer.flat()
   }
-}
-
-/**
- * The nodes in curriculum order: chapter by chapter, and inside a chapter by
- * `order`, with the chapter's conversation last.
- */
-function inCurriculumOrder(nodes: readonly CheckedNode[], chapters: readonly string[]): CheckedNode[] {
-  const placeOf = ({ node }: CheckedNode) => {
-    const place = chapters.indexOf(node.chapter)
-    return place === -1 ? Number.POSITIVE_INFINITY : place
-  }
-  const isLast = ({ node }: CheckedNode) => (node.kind === 'conversation' ? 1 : 0)
-  return [...nodes].sort(
-    (a, b) =>
-      placeOf(a) - placeOf(b) ||
-      isLast(a) - isLast(b) ||
-      (a.node.order ?? 0) - (b.node.order ?? 0) ||
-      a.node.id.localeCompare(b.node.id),
-  )
 }

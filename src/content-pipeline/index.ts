@@ -70,6 +70,7 @@ import {
   formatPath,
   GLOSSARY_FILE,
 } from './checks/index.ts'
+import { byCurriculumOrder } from './curriculum-order.ts'
 import { markedTextsOf } from './marked-texts.ts'
 import { mixedAwayFrom } from './mix.ts'
 import { compileMockExam, MOCK_EXAMS_JSON, mockExamList, readMockExams } from './mock-exams.ts'
@@ -232,22 +233,20 @@ export async function compileContent(
 }
 
 /**
- * The nodes in curriculum order: chapter by chapter, and inside a chapter by
- * `order`, with the chapter's conversation last, whatever the order numbers
- * of the other nodes are. A conversation file has no order; its summary gets
- * the number after the highest of its chapter.
+ * The nodes in curriculum order (`byCurriculumOrder`): the chapter's
+ * conversation is last, whatever the order numbers of the other nodes are.
+ * A conversation file has no order; its summary gets the number after the
+ * highest of its chapter.
  */
 function inCurriculumOrder(nodes: CompiledNode[], chapters: readonly ChapterEntry[]): CompiledNode[] {
-  const chapterPlace = new Map(chapters.map((chapter, index) => [chapter.id, index]))
-  const placeOf = (node: CompiledNode) => chapterPlace.get(node.chapter) ?? Number.POSITIVE_INFINITY
-  const isLast = (node: CompiledNode) => (node.kind === 'conversation' ? 1 : 0)
+  const isLast = (node: CompiledNode) => node.kind === 'conversation'
   const highest = new Map<string, number>()
   for (const node of nodes) {
     if (!isLast(node)) highest.set(node.chapter, Math.max(highest.get(node.chapter) ?? 0, node.order))
   }
   return nodes
     .map((node) => (isLast(node) ? { ...node, order: (highest.get(node.chapter) ?? 0) + 1 } : node))
-    .sort((a, b) => placeOf(a) - placeOf(b) || isLast(a) - isLast(b) || a.order - b.order || a.id.localeCompare(b.id))
+    .sort(byCurriculumOrder(chapters))
 }
 
 /** The files of a compiled bundle, as paths relative to the bundle folder. */
