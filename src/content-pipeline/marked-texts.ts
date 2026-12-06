@@ -56,7 +56,7 @@ function placeOf(language: Language | undefined): MarkPlace {
   return (GLOSSARY_LANGUAGES as readonly Language[]).includes(language) ? 'allowed' : 'simple-german'
 }
 
-/** The id of the question, or the `task/item` of the practice item, that the place `at` lies in, if any. */
+/** The id of the question or of the item of a conversation, or the `task/item` of the practice item, that the place `at` lies in, if any. */
 function questionOf(node: NodeFile, at: readonly PropertyKey[]): string | undefined {
   const [section, first, field, second] = at
   if (section === 'questions' && typeof first === 'number') return node.questions?.[first]?.id
@@ -65,5 +65,6 @@ function questionOf(node: NodeFile, at: readonly PropertyKey[]): string | undefi
     const item = task?.items[second]
     return task && item ? `${task.id}/${item.id}` : undefined
   }
+  if (section === 'items' && typeof first === 'number') return node.items?.[first]?.id
   return undefined
 }

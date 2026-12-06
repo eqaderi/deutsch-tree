@@ -32,7 +32,7 @@ test('a term mark outside the texts that explain is rejected: it would show as w
   const { report } = await compileContent(content)
 
   const message =
-    'a term mark is allowed only in a rule and its points, the reason of a mistake, the explanation of a question or practice item and the explanations of an exam part; anywhere else it shows as written'
+    'a term mark is allowed only in a rule and its points, the reason of a mistake, the explanation of a question, of a practice item or of an item of a conversation, and the explanations of an exam part; anywhere else it shows as written'
   expect(report.errors).toEqual([
     { file: MARKS_TERMS, node: 'grammar-010', where: 'title.en', message },
     { file: MARKS_TERMS, node: 'grammar-010', where: 'examples[1].en', message },

@@ -1,4 +1,11 @@
-import { persianTextsOf, persianTextsOfChapters, persianTextsOfGlossary, unmarkedGerman } from '../persian-texts.ts'
+import {
+  latinInPlainText,
+  persianTextsOf,
+  persianTextsOfChapters,
+  persianTextsOfGlossary,
+  plainPersianTextsOf,
+  unmarkedGerman,
+} from '../persian-texts.ts'
 import { CHAPTERS_FILE, type ContentCheck, type ContentProblem, GLOSSARY_FILE, problemIn } from './check.ts'
 
 /**
@@ -13,12 +20,14 @@ import { CHAPTERS_FILE, type ContentCheck, type ContentProblem, GLOSSARY_FILE, p
  * too. It covers the texts in which asterisks mark German: titles, chapter
  * names, purposes, explanations, the headings of tables, the meanings of phrases, captions of
  * diagrams, the one-line reasons of mistakes, questions and the items
- * of practice tasks, and the names and explanations of the glossary. A diagram's labels hold no German at all; the schema
+ * of practice tasks, the line of a conversation that says where the people
+ * are and the texts of its items, and the names and explanations of the glossary. A diagram's labels hold no German at all; the schema
  * says so.
  *
  * The meaning of a vocabulary word is plain text: it is shown as written,
  * asterisks and all, and it is the prompt when the word is asked. So it may
- * hold no Latin letter at all, marked or not.
+ * hold no Latin letter at all, marked or not. The same holds for the
+ * meaning of a new word of a conversation and for the translation of a line.
  */
 export const germanInPersianIsMarked: ContentCheck = ({ nodes, chapters, glossary }) => {
   const problems: ContentProblem[] = []
@@ -31,16 +40,10 @@ export const germanInPersianIsMarked: ContentCheck = ({ nodes, chapters, glossar
   }
 
   for (const checked of nodes) {
-    ;(checked.node.words ?? []).forEach((word, index) => {
-      const german = word.meaning === undefined ? undefined : /\p{Script=Latin}+/u.exec(word.meaning.fa)?.[0]
-      if (german === undefined) return
-      problems.push(
-        problemIn(checked, {
-          where: `words[${index}].meaning.fa`,
-          message: `Latin letters in a meaning: "${german}". A meaning is plain text, shown as it is written, so German in it reads in the wrong order on a Persian page; write the meaning in Persian only`,
-        }),
-      )
-    })
+    for (const plain of plainPersianTextsOf(checked.node)) {
+      const message = latinInPlainText(plain)
+      if (message) problems.push(problemIn(checked, { where: plain.where, message }))
+    }
   }
 
   for (const { where, text } of persianTextsOfChapters(chapters ?? [])) {

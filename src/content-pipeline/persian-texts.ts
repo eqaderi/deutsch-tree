@@ -10,6 +10,7 @@
  * texts of nodes, of the chapters and of the glossary are held to the same
  * rules by one check each, `german-in-persian-is-marked.ts` and
  * `persian-is-spelt-to-the-style-guide.ts`, over `persianTextsOf`,
+ * `plainPersianTextsOf` (the texts that are shown as written),
  * `persianTextsOfChapters` and `persianTextsOfGlossary`: a new rule goes
  * into `persianProblem` and gets its own check, and a new Persian text of a
  * chapter gets its line in `persianTextsOfChapters`.
@@ -35,8 +36,10 @@ export function persianProblem(text: string): string | undefined {
  * Every Persian text of a node in which asterisks mark German: titles,
  * purposes, explanations, the headings of a table, captions of
  * diagrams, the meanings of phrases,
- * and the one-line reasons of mistakes, questions and practice items. The
- * meaning of a vocabulary word is not among them: it is plain text.
+ * the one-line reasons of mistakes, questions and practice items, and of a
+ * conversation the line that says where the people are and the texts,
+ * options and reasons of its items. The meaning of a vocabulary word is not
+ * among them: it is plain text (`plainPersianTextsOf`).
  */
 export function persianTextsOf(node: NodeFile): PersianText[] {
   return writtenTextsOf(node).map((written) => ({ ...written, text: withoutTermMarks(written.text) }))
@@ -74,7 +77,59 @@ function writtenTextsOf(node: NodeFile): PersianText[] {
         question: `${task.id}/${item.id}`,
       })),
     ),
+    ...(node.setting ? [{ where: 'setting.fa', text: node.setting.fa }] : []),
+    ...(node.items ?? []).flatMap((item, index) => [
+      ...(typeof item.prompt === 'string'
+        ? []
+        : [{ where: `items[${index}].prompt.fa`, text: item.prompt.fa, question: item.id }]),
+      ...(item.type === 'multiple-choice' ? item.options : []).flatMap((option, place) =>
+        typeof option === 'string'
+          ? []
+          : [{ where: `items[${index}].options[${place}].fa`, text: option.fa, question: item.id }],
+      ),
+      { where: `items[${index}].explanation.fa`, text: item.explanation.fa, question: item.id },
+    ]),
   ]
+}
+
+/** A Persian text that is plain: shown as it is written, asterisks and all. `what` names it in a message. */
+export interface PlainPersianText extends PersianText {
+  what: 'meaning' | 'translation'
+}
+
+/**
+ * The Persian texts of a node that are plain text: the meaning of a
+ * vocabulary word and of a new word of a conversation, and the translation
+ * of a line of a conversation, which is shown and asked as an example's is.
+ * They hold no Latin letter at all, marked or not, and are spelt to the
+ * style guide like every Persian text.
+ */
+export function plainPersianTextsOf(node: NodeFile): PlainPersianText[] {
+  return [
+    ...(node.words ?? []).flatMap((word, index): PlainPersianText[] =>
+      word.meaning === undefined
+        ? []
+        : [{ where: `words[${index}].meaning.fa`, text: word.meaning.fa, what: 'meaning' }],
+    ),
+    ...(node.lines ?? []).map(
+      (line, index): PlainPersianText => ({ where: `lines[${index}].fa`, text: line.fa, what: 'translation' }),
+    ),
+    ...(node.newWords ?? []).map(
+      (word, index): PlainPersianText => ({
+        where: `newWords[${index}].meaning.fa`,
+        text: word.meaning.fa,
+        what: 'meaning',
+      }),
+    ),
+  ]
+}
+
+/** A Latin letter in a plain Persian text, as a problem, or nothing. */
+export function latinInPlainText({ text, what }: PlainPersianText): string | undefined {
+  const german = /\p{Script=Latin}+/u.exec(text)?.[0]
+  if (german === undefined) return undefined
+  const named = what === 'meaning' ? 'a meaning' : 'the translation of a line'
+  return `Latin letters in ${named}: "${german}". A ${what} is plain text, shown as it is written, so German in it reads in the wrong order on a Persian page; write the ${what} in Persian only`
 }
 
 /** The first run of Latin letters outside asterisks, with the hyphens and dots that belong to it. */

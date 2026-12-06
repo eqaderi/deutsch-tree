@@ -1,5 +1,6 @@
 import { assistantGradedNodeHasNoPool } from './assistant-graded-node-has-no-pool.ts'
 import type { ContentCheck } from './check.ts'
+import { conversationFitsItsLevel } from './conversation-fits-its-level.ts'
 import { examTasksAreExamParts } from './exam-tasks-are-exam-parts.ts'
 import { germanInPersianIsMarked } from './german-in-persian-is-marked.ts'
 import { nodeIdsAreUnique, practiceIdsAreUnique, questionIdsAreUnique } from './identifiers-are-unique.ts'
@@ -41,6 +42,7 @@ export const CHECKS: ContentCheck[] = [
   recogniseOnlyAsksForUnderstanding,
   phrasesTestNeedsATypedAnswer,
   practiceTaskFitsItsPart,
+  conversationFitsItsLevel,
   publishedNodeIsReviewed,
   vocabularyCoversTheScopeList,
   vocabularyAgreesWithTheScopeList,
