@@ -848,6 +848,9 @@ export function itemTaskFormat(part: ExamPart): ItemTaskFormat | undefined {
 /** How many people speak in a conversation. */
 export const CONVERSATION_SPEAKERS = 2
 
+/** The voices of a conversation, one for each of its speakers: the woman speaks in `mia` and the man in `klaus`. */
+export const CONVERSATION_VOICES: readonly VoiceId[] = ['mia', 'klaus']
+
 /** How many new words a conversation may give at most. */
 export const MOST_NEW_WORDS = 6
 
@@ -1548,6 +1551,15 @@ function conversationIsWellFormed(
     speakers.forEach((one, index) => {
       if (speakers.findIndex((other) => other.name === one.name) !== index) {
         ctx.addIssue({ code: 'custom', path: ['speakers', index, 'name'], message: `"${one.name}" is named twice` })
+        return
+      }
+      // The voices are those of the two speakers a conversation has: with another number, that is the problem to name.
+      if (speakers.length === CONVERSATION_SPEAKERS && !CONVERSATION_VOICES.includes(one.voice)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['speakers', index, 'voice'],
+          message: `"${one.voice}" is no voice of a conversation: its two speakers speak in ${CONVERSATION_VOICES.join(' and ')}, one each`,
+        })
         return
       }
       const sameVoice = speakers.find((other) => other.voice === one.voice)

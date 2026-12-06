@@ -1330,7 +1330,8 @@ items:
 ```
 
 - **Two speakers, two voices.** The woman speaks in `mia` and the man in
-  `klaus`. Both must say something. No new line names `thorsten`.
+  `klaus`: these are the two voices of a conversation, one for each
+  speaker, and any other voice is an error. Both must say something.
 - **A line** is one or two sentences of everyday German, with its English
   and its Persian. The translations are plain text, as those of an example:
   no asterisks, and no Latin letter in the Persian, so a name is written in
@@ -1594,7 +1595,8 @@ the checks warn of" below.
   conversation of one chapter (it would have the id of the first); one with
   an `order` or with prerequisites; one of an exam-part chapter.
 - A conversation with fewer or more than two speakers, with two speakers of
-  the same name or in the same voice, or with a speaker who says nothing. A
+  the same name or in the same voice, with a voice other than `mia` and
+  `klaus`, or with a speaker who says nothing. A
   line with no speaker, with a speaker who is not one of the two, or without
   its English or Persian.
 - A published conversation with a number of lines or items outside the size

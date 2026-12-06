@@ -166,7 +166,9 @@ test('a line given to the other speaker asks for a new review', async () => {
 test('another voice for a speaker asks for no new review', async () => {
   expect(
     await reviewProblemAfter((node) => {
-      node.speakers[1].voice = 'thorsten'
+      // A conversation has two voices, mia and klaus: the two speakers change theirs.
+      node.speakers[0].voice = 'klaus'
+      node.speakers[1].voice = 'mia'
     }),
   ).toBeUndefined()
 })

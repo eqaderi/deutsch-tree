@@ -169,6 +169,20 @@ test('two speakers in one voice are rejected: the learner could not tell them ap
   ])
 })
 
+test('a voice other than mia and klaus is rejected: a conversation is spoken in these two', async () => {
+  const problems = await problemsWith((node) => {
+    // The fixture's Tom speaks in klaus. Thorsten is a voice of the content, but of no conversation.
+    node.speakers[1].voice = 'thorsten'
+  })
+
+  expect(problems).toEqual([
+    {
+      where: 'speakers[1].voice',
+      message: '"thorsten" is no voice of a conversation: its two speakers speak in mia and klaus, one each',
+    },
+  ])
+})
+
 test('a speaker who says nothing is rejected', async () => {
   const problems = await problemsWith((node) => {
     for (const line of node.lines) line.speaker = 'Anna'
