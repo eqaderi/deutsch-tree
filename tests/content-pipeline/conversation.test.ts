@@ -65,8 +65,12 @@ test('a conversation compiles to one file of its own: where the people are, the 
   const { bundle } = await compileContent(fixtureContent)
 
   const files = bundleFiles(bundle ?? raise()).filter((file) => file.json.includes('Wohnst du auch hier'))
-  // Its own file, and the search data of each language (search-data.test.ts).
-  expect(files.map((file) => file.path).filter((path) => !path.startsWith('search/'))).toEqual([`nodes/${ID}.json`])
+  // Its own file, the search data of each language (search-data.test.ts), and its practice file, which
+  // holds the questions made from its lines (conversation-practice.test.ts).
+  expect(files.map((file) => file.path).filter((path) => !path.startsWith('search/'))).toEqual([
+    `nodes/${ID}.json`,
+    `practice/${ID}.json`,
+  ])
 
   const content = bundle?.nodes.find((node) => node.id === ID)?.content
   if (!content || !isConversation(content)) throw new Error('the fixture conversation has no content')

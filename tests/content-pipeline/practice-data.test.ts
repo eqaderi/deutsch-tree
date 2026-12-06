@@ -247,7 +247,7 @@ test('a vocabulary node gets one "hear a word" per word, with the meanings its p
   expect(new Set([...made, ...node.questions].map((question) => question.id)).size).toBe(node.words.length * 3)
 })
 
-test('every published node with a pool has its practice file; a node that is coming soon and an exam part have none', async () => {
+test('every published node with a pool, and every published conversation, has its practice file; a node that is coming soon and an exam part have none', async () => {
   const { bundle } = await compileContent(fixtureContent)
   if (!bundle) throw new Error('the fixture content does not compile')
 
@@ -258,6 +258,8 @@ test('every published node with a pool has its practice file; a node that is com
       .filter((file) => file.startsWith('practice/'))
       .sort(),
   ).toEqual([
+    // Made from the lines of the conversation (conversation-practice.test.ts).
+    'practice/conversation-fixture-basics.json',
     'practice/grammar-001.json',
     'practice/grammar-010.json',
     'practice/grammar-101.json',

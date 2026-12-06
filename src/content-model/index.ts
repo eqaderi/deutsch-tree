@@ -2208,6 +2208,21 @@ export interface WhoSaysQuestion extends QuestionBase {
 }
 
 /**
+ * What a made question about a sentence has when the sentence is a line of
+ * a conversation and not an example of a node (spec #248). Such a question
+ * is made like the others; its recording is the line's, in its speaker's
+ * voice, and the meanings it offers are those of lines of its conversation.
+ */
+interface MadeFromALine {
+  /**
+   * The place of the line in its conversation, from 0. The node check of a
+   * conversation asks three different lines by it, and a report of a problem
+   * names it. Absent for a question made from an example.
+   */
+  line?: number
+}
+
+/**
  * Listening, a sentence ("hear and choose the meaning"): the learner hears
  * an example of the node and chooses what it means among the meanings of
  * four examples. A made question: the content pipeline makes it from an
@@ -2217,7 +2232,7 @@ export interface WhoSaysQuestion extends QuestionBase {
  * The prompt is the German sentence that is heard. It is not shown while the
  * question is answered: only once the answer has been checked.
  */
-export interface HearAndChooseQuestion extends QuestionBase {
+export interface HearAndChooseQuestion extends QuestionBase, MadeFromALine {
   type: 'hear-and-choose'
   /**
    * The sentence, as the count of sentences understood by ear names it: a
@@ -2269,7 +2284,7 @@ export interface HearAWordQuestion extends QuestionBase {
  * the words in their order, whatever their capitals, commas and closing
  * marks. It is shown only once the answer has been checked.
  */
-export interface HearAndTypeQuestion extends QuestionBase {
+export interface HearAndTypeQuestion extends QuestionBase, MadeFromALine {
   type: 'hear-and-type'
   /** The sentence, as the count of sentences understood by ear names it: the code that `HearAndChooseQuestion` has. */
   sentence: string
@@ -2288,7 +2303,7 @@ export interface HearAndTypeQuestion extends QuestionBase {
  * The prompt is the German sentence. It is shown, with its play button, only
  * when the learner opens it.
  */
-export interface SayItInGermanQuestion extends QuestionBase {
+export interface SayItInGermanQuestion extends QuestionBase, MadeFromALine {
   type: 'say-it-in-german'
   /** What the learner reads: the translation of the example, in each language that has one. Simple German has none. */
   meaning: { en: string; fa: string }

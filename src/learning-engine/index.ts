@@ -556,6 +556,32 @@ export function sayItInGermanQuestions(examples: readonly HeardExample[]): SayIt
   )
 }
 
+/**
+ * The made questions of a conversation, made from its lines as those of a
+ * grammar node are made from its examples (spec #248): one "hear and
+ * choose" per line, whose four meanings are those of this line and of three
+ * other lines of the conversation, never two that read alike; one "hear and
+ * type" per line of eight words at most; and one "say it in German" per
+ * line. `lines` are the lines in their order, each with its recording.
+ *
+ * Each question names its line (`line`, from 0), and plays the recording of
+ * that line: a line is said in its speaker's voice only, so the question is
+ * heard in that voice whatever voice the learner chose. A line that stands
+ * twice in the conversation is one sentence, asked as the first of the two.
+ *
+ * No round asks them: they are for the node check of the conversation
+ * (`SessionSource.conversation`).
+ */
+export function conversationQuestions(lines: readonly HeardExample[]): MadeQuestion[] {
+  const made: MadeQuestion[] = [
+    ...hearAndChooseQuestions(lines),
+    ...hearAndTypeQuestions(lines),
+    ...sayItInGermanQuestions(lines),
+  ]
+  // A question's prompt is the German of the line it was made from, as the line writes it.
+  return made.map((question) => ({ ...question, line: lines.findIndex((line) => line.de === question.prompt) }))
+}
+
 /** Whether the learner marks the answer to this question themselves, so that there is nothing for the app to check. */
 export function isMarkedByLearner(question: Question): question is SayItInGermanQuestion {
   return question.type === 'say-it-in-german'
