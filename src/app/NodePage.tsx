@@ -4,6 +4,7 @@ import type { GrammarContent, NodeSummary } from '../content-model/index.ts'
 import { hasPool, hasPractice, isConversation, isPhrases, isVocabulary } from '../content-model/scoring.ts'
 import { useLanguage } from '../language/index.tsx'
 import { examModuleOf, isDone, unmarkDone } from '../learning-engine/index.ts'
+import { ConversationSections } from './ConversationPage.tsx'
 import { loadIndex, loadNode } from './content.ts'
 import { DiagramView } from './DiagramView.tsx'
 import { ExamPartSections } from './ExamPartSections.tsx'
@@ -30,12 +31,13 @@ import { VocabularySections } from './VocabularySections.tsx'
  * with what the part asks, how it is scored and how to approach it; then
  * comes what the learner does with it: a practice task the app scores
  * (reading), or a task, the prompt for an AI assistant and the score (writing
- * and speaking). A conversation's page is still a placeholder: its title and
- * the line that says where the people are.
+ * and speaking). A conversation's page is the line that says where the people
+ * are and the steps of the conversation (ConversationPage.tsx): it has no
+ * test of its own, since its items are on the page.
  */
 export function NodePage() {
   const { id = '' } = useParams()
-  const { language, strings } = useLanguage()
+  const { strings } = useLanguage()
 
   // Ask for the page content straight away, not after the index has arrived.
   const nodeRequest = isNodeId(id) ? loadNode(id) : null
@@ -55,14 +57,9 @@ export function NodePage() {
   const { content } = use(nodeRequest)
   if (!content) return <NotFound />
   if (isConversation(content)) {
-    // A placeholder until the conversation page is built (spec #248): the title, and where the people are.
     return (
       <NodeFrame node={summary}>
-        <section className="panel message">
-          <p>
-            <RichText parts={content.setting[language]} prose />
-          </p>
-        </section>
+        <ConversationSections key={summary.id} node={summary} content={content} />
       </NodeFrame>
     )
   }

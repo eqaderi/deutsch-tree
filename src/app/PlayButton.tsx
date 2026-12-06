@@ -120,7 +120,8 @@ export function PlayButton({ audio, worded = false }: PlayButtonProps) {
 }
 
 interface PlayRecordingProps {
-  lines: readonly HeardLine[]
+  /** The lines in the order they are said: those of a heard text, or of a conversation. */
+  lines: ReadonlyArray<Pick<HeardLine, 'audio'>>
   /**
    * How often the recording may be played, as in the exam (a mock exam's
    * Hören). Each start counts, also one that is stopped; one that fails to

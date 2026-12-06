@@ -44,12 +44,12 @@ ending, because the pipeline runs directly in Node.
 | `src/content-pipeline/` | Node files in, compiled bundle and report out. `cli.ts` is the command; `vite-plugin.ts` runs it inside the build and the dev server. `checks/` holds one file per rule that the schema cannot state; `persian-texts.ts` lists the Persian texts of a node and holds every Persian rule for one text (`persianProblem`). |
 | `src/search/` | Search as pure functions: the node summaries and the search data of one language in, the nodes found for a query out. It decides how typed text meets content (umlauts, capitals, Persian letter forms). No interface, no loading. |
 | `src/vocabulary-scope/` | Which words are in scope: the extracted word lists in, the scope list in `content/vocabulary/` out. `SCOPE_RULE` is the one setting that decides it. `approval.ts` writes the lists of the vocabulary approval document. |
-| `src/learning-engine/` | The rules of learning as pure functions: draw a round, check each answer, bring a missed question back, make the listening questions of a node and say when they are asked, save what a round missed and say which misses are still weak points, put the words of a done vocabulary node and the check of a done grammar or phrases node into review, draw a session of what is due, mark a node that needs another look, let older done nodes into review a few a day, score a practice task, apply a result to progress, count what was done on each day, say which words are known and which chapters are finished, name the milestones reached. No interface, no storage, no clock; randomness and the day are passed in. |
+| `src/learning-engine/` | The rules of learning as pure functions: draw a round, check each answer, bring a missed question back, make the listening questions of a node and say when they are asked, save what a round missed and say which misses are still weak points, put the words of a done vocabulary node and the check of a done grammar or phrases node into review, draw a session of what is due, mark a node that needs another look, let older done nodes into review a few a day, score a practice task, apply a result to progress, count what was done on each day, say which words are known and which chapters are finished, name the milestones reached, ask the items of a conversation until every one is right (`conversation.ts`). No interface, no storage, no clock; randomness and the day are passed in. |
 | `src/assistant-grading/` | Writing and speaking, which the app cannot score: the official marking criteria (`criteria.ts`), the task as the learner reads it, the prompt to paste into an AI assistant, and the rule for the score out of 100. Pure functions on a task; the app calls no AI service. |
 | `src/audio/` | German in the compiled content to the audio files that say it: `speakable` writes numbers as words and respells what the voice misreads (`pronunciations.ts`), `spoken` gives a piece of German one person says its key in each voice a learner may choose and `spokenBy` a dialogue line its key in its speaker's voice, `spokenItems` finds everything a page can play, `generateAudio` makes the missing files with a voice engine passed in (`piper.ts`), and `cli.ts` is the command. The voices are in `src/content-model/audio.ts`. |
 | `src/anki-export/` | Vocabulary words in, the text of a file that Anki imports out. Pure functions; the app saves the file in the browser. |
 | `src/progress-store/` | Keeps progress in browser storage, with a version number, and writes and reads the progress file a learner exports. It reads every older version and refuses a newer one, leaves out the oldest day counts when the progress does not fit, and says when the browser could not keep a change. It only stores; the learning engine decides how progress changes. |
-| `src/app/` | App shell: routes, tree, node page, test, today's practice, the weak-points page, the progress page, backup, search page, overview page. `styles.css` holds the design tokens. `progress.ts` gives components the progress, `today.ts` the day, `roundInProgress.ts` keeps a round that was left, and `olderNodes.ts` lets done topics from before review into it. |
+| `src/app/` | App shell: routes, tree, node page, test, today's practice, the weak-points page, the progress page, backup, search page, overview page. `styles.css` holds the design tokens. `progress.ts` gives components the progress, `today.ts` the day, `roundInProgress.ts` keeps a round that was left and `conversationInProgress.ts` a conversation, and `olderNodes.ts` lets done topics from before review into it. |
 | `src/language/` | Interface strings in English, Persian and simple German, the language in use and the page direction. Components take every word from here. `persian-spelling.ts` holds the spelling rules of `content/persian-style.md` that a program can check, for content and strings alike. |
 | `tests/fixtures/content/` | Small invented content that tests run on. Tests of code never depend on the real content. |
 | `tests/real-content/` | The one exception: the real content held against facts of the approved lists that no check can know, such as "the grammar list has 212 rows" or "the exam has 15 parts" or "every vocabulary node holds words of its own level". They read all of the content, so `vitest.config.ts` gives them a minute per test, not the default 5 seconds. |
@@ -380,8 +380,8 @@ GitHub Pages and from a local folder.
   60 days (`DAYS_KEPT`). A round that ends counts its questions, each once;
   a session of today's practice and practice of the weak points count each
   answer as it is given; a practice task counts its items and a Lesen or
-  Hören module of a mock exam its items; a node counts on the day it
-  becomes done. So `applyAttempt`, `applyEnteredScore` and
+  Hören module of a mock exam its items; a conversation that ends counts
+  its items, each once; a node counts on the day it becomes done. So `applyAttempt`, `applyEnteredScore` and
   `recordMockExamResult` take the day as their last parameter, and the app
   always passes it. A checkpoint counts nothing. `lastDays(progress, day)`
   is what a page lists, the newest first; a day without work is not there.
@@ -397,7 +397,9 @@ GitHub Pages and from a local folder.
   beside the weak points on every page (`ReferenceLinks.tsx`); the tree has
   no panel for it and keeps its counts of done and remaining topics. It
   shows the words known of the words in scope, the sentences understood by
-  ear, the last days, and the "you can now" line of every finished chapter.
+  ear, the last days, and the "you can now" line of every finished chapter,
+  with the chapter's conversation offered under it while the learner can
+  still take it.
   It looks back only: no streak, no points, no goal. The words in scope and
   the lines are in `content/progress-page.json`, the page's own file.
 - **A chapter's "you can now" line** (`youCanNow` in `chapters.yaml`) is
@@ -536,7 +538,7 @@ GitHub Pages and from a local folder.
   and 5 at most of one node, dealt in rounds over the published nodes of the
   level: up to 6 nodes give 5 each, 7 to 29 nodes share the 30 evenly, and
   from 30 nodes on a checkpoint asks 30 nodes drawn at random, one question
-  each. A node without a pool gives none; an exam part gives none either (`givesToCheckpoint`). `scoreCheckpoint(checkpoint, countedAnswers(round))` reports the nodes
+  each. A node without a pool gives none; an exam part and a conversation give none either (`givesToCheckpoint` in the learning engine). `scoreCheckpoint(checkpoint, countedAnswers(round))` reports the nodes
   with wrong answers, and keeps the notes of a typed answer accepted with a
   note, which the result lists as after a test (`NotedAnswers` in
   `TestResult.tsx`). A checkpoint is advice: it never reads or changes the
@@ -718,9 +720,69 @@ The rules are in the learning engine, like every rule. The tree
   published into a chapter the learner is past is their next node. Its row
   (`NodeRow`) carries its kind label, since it is not of its chapter's kind;
   filtered by conversations, the tree shows the chapters that end with one.
-  Its page is still a placeholder in `NodePage.tsx`: the title and the line
-  that says where the people are. It has no test (`hasTest` is false), gives
-  nothing to a checkpoint, and is not in review yet.
+  It has no test of its own (`hasTest` is false): its items are on its page.
+  It gives nothing to a checkpoint (`givesToCheckpoint` in the learning
+  engine), and is not in review yet.
+- **The page of a conversation** (`#/node/conversation-<chapter>`,
+  `src/app/ConversationPage.tsx`, shown by `NodePage`) is one line that says
+  where the people are, then the steps of the conversation in a fixed order,
+  one of them open; a step can be opened at any time. The steps are the list
+  `STEPS`, named by `strings.conversationSteps`. Two are built:
+  - *Listen.* The lines play one after the other as one recording, each in
+    its speaker's voice (`PlayRecording`, as the practice task of a Hören
+    part plays its lines). The text is hidden; "Show the text" opens it,
+    every line with its speaker's name, and nothing is counted.
+  - *Answer.* The items, one per screen, as a round shows its questions:
+    the answer is checked at once, and the feedback under the item says
+    whether it was right, gives the right answer and the explanation, and
+    shows the line that decides the item with its play button. An item is
+    read in the learner's language in A1 and A2 and in German in B1, as the
+    content gives it; the two answers to a statement are then *Richtig* and
+    *Falsch*. A missed item comes back, last, until it is answered right.
+    Every item answered right makes the conversation done; the result shows
+    the first-try score and the "you can now" line of the chapter, under
+    "Chapter finished" when the learner has finished the chapter and under
+    "Chapter" when not.
+
+  The switch "With sound" stands above the steps. Switched off, the listen
+  step is not offered and the page starts at the text and the items: the
+  text stands above the first item. The feedback is a status of the page,
+  so a screen reader announces it, and the "report a problem" link is on
+  every item and in its feedback, naming the conversation and the item.
+- **The items of a conversation are the learning engine's**
+  (`src/learning-engine/conversation.ts`). `startConversation(items, random)`
+  gives a `ConversationRun`, plain data like a round: its `items` in the
+  order they are written, each as it is asked (the options of a choice in a
+  drawn order, with `answer` the place of the right one), the `queue` of
+  places still to ask, and `answered`. An answer (`ConversationAnswer`) is
+  true or false for a statement and the place of the chosen option for a
+  choice. `conversationItem(run)` is the item asked now (`again`: it has come
+  back), `answerConversation(run, answer)` the run after an answer: a miss
+  goes to the end of the queue, as often as it is missed.
+  `conversationItemAnswered(run)` is the item of the last answer, for the
+  feedback; `conversationEnded` and `conversationResult` (`rightAtFirstTry`,
+  and per item the first answer) are the rest.
+  `applyConversation(progress, nodeId, run, day)` marks the conversation
+  done once the run has ended and counts its items for the day, each once.
+  It saves nothing else: an item cannot be asked without its talk, so a
+  missed item is no weak point and nothing enters review. Un-marking works
+  as for any node.
+- **A conversation in progress is kept on the device**
+  (`src/app/conversationInProgress.ts`), as a round is and beside it, under
+  a key of its own: the run after each answer, with whether the sound is
+  switched on. The page then opens on the item that was left, with the
+  options in the order they stood, until the items end or the learner
+  starts again. A run holds its items in every language, so changing the
+  language keeps the place. `keptConversation(saved, items)` in the engine
+  gives the run back only while its items are the conversation's items as
+  they are now.
+- **A finished chapter offers its conversation.** Where the "you can now"
+  line of a finished chapter stands (in the result of the test that
+  finished it, and on the progress page), a quiet link under it leads to the
+  chapter's conversation while that is published and not done
+  (`conversationToOffer(nodes, progress, chapter)`; `ConversationOffer` in
+  `ChapterFinished.tsx`). A chapter whose conversation is coming soon is
+  finished all the same, and offers none.
 - **Next recommended.** `nextRecommended(nodes, progress)` is the earliest
   node of the index that is published and not done, across kinds and levels.
   It recommends and locks nothing; prerequisites are shown on the node page
@@ -1056,6 +1118,19 @@ questions before it is published (`pnpm review:pool`) is another thing.
 - A journey that takes a practice task uses `tests/browser/taking-a-task.ts`
   with the part (`READING` or `LISTENING`); one that hears German records
   what plays with `listen` in `tests/browser/listening.ts`.
+- A journey that takes a conversation uses
+  `tests/browser/taking-a-conversation.ts`: it reads the lines and the answer
+  key from the fixture file (`fixtureConversation`) and tells which item is
+  on screen by its "report a problem" link (`itemOnScreen`). `answerItem`
+  answers the item on screen right or wrong and waits for the feedback
+  (`feedback(page)`: the page of a topic has a second status in its head, so
+  a conversation has its own), `goOnFromItem` goes on, and `answerItems`
+  plays the items to the result, answering each as told the first time and
+  right when it comes back. `recordingOf` is what the whole recording
+  plays, `openStep` opens a step, `linesShown` is the text where the page
+  shows it, and `startWithKeptConversation` opens the page on items that an
+  earlier visit left. `IN_PERSIAN` are the words of the page in Persian.
+  `tests/browser/conversation.spec.ts` holds the journeys.
 - A journey that begins with progress from earlier visits (done topics,
   questions that are due) uses `tests/browser/saved-progress.ts`:
   `progressWithMisses(day, { 'grammar-001': 3 })` builds it with the
