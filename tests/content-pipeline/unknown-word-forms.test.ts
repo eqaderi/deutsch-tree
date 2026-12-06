@@ -163,6 +163,47 @@ test('no warning for a form that an earlier node holds in a pair of a matching q
   expect(await formsListedFor('Zitrone, tanzen.', { edits })).toEqual(['Zitrone'])
 })
 
+// --- Tables ---
+
+/** An edit that adds a row to the table of a grammar node of the fixture, which has two columns. */
+const withRow = (file: string, row: [string, string]) => ({
+  [file]: changeReviewedNode((node) => {
+    node.table.rows.push(row)
+  }),
+})
+
+/** A grammar node of the chapter after the vocabulary chapter: later than the conversation of these tests. */
+const LATER_GRAMMAR = 'nodes/grammar/grammar-102.yaml'
+
+test('no warning for a form that an earlier node holds in a cell of its table', async () => {
+  const edits = withRow(PUBLISHED, ['wir', 'tanzen gern'])
+
+  expect(await formsListedFor('Zitrone, tanzen.')).toEqual(['Zitrone', 'tanzen'])
+  expect(await formsListedFor('Zitrone, tanzen.', { edits })).toEqual(['Zitrone'])
+})
+
+test('a form that only the table of a later node holds is listed', async () => {
+  const edits = withRow(LATER_GRAMMAR, ['tanzen', 'tanzen gern'])
+
+  expect(await formsListedFor('Zitrone, tanzen.', { edits })).toEqual(['Zitrone', 'tanzen'])
+})
+
+test('a part of a word in a cell, written with its hyphen, is no form; the words beside it are', async () => {
+  const edits = withRow(PUBLISHED, ['-zen', 'ver- (untrennbar), mit -s-'])
+
+  expect(await formsListedFor('Zitrone, zen, ver, s, untrennbar, mit.', { edits })).toEqual([
+    'Zitrone',
+    'zen',
+    'ver',
+    's',
+  ])
+})
+
+test('the heading of a column is not read: it names the column and teaches no form', async () => {
+  // "Form" heads the second column of the table of grammar-001, in German.
+  expect(await formsListedFor('Zitrone, Form.')).toEqual(['Zitrone', 'Form'])
+})
+
 test('no warning for a form that an earlier node holds in a phrase or in the example of a phrase', async () => {
   // "Guten Tag!" is a phrase of the phrases node and "Tschüs und bis bald!" the example of another.
   const chapter = 'fixture-set-phrases'
