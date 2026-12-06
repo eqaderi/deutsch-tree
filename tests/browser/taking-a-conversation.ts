@@ -15,6 +15,7 @@ import { CONVERSATION_KEY, conversationText } from '../../src/app/conversationIn
 import type { Language } from '../../src/content-model/index.ts'
 import { isConversation } from '../../src/content-model/scoring.ts'
 import { answerConversation, type ConversationRun, startConversation } from '../../src/learning-engine/index.ts'
+import { STORAGE_KEY } from '../../src/progress-store/index.ts'
 import { lineFiles } from './listening.ts'
 import { compiledFixture, reportedIssue, reportLink } from './taking-a-test.ts'
 import { expect } from './test.ts'
@@ -41,6 +42,7 @@ export interface FixtureConversation {
   setting: InThreeLanguages
   speakers: Array<{ name: string; voice: string }>
   lines: Array<{ speaker: string } & InThreeLanguages>
+  newWords: Array<{ word: string; meaning: { en: string; fa: string }; definition: string }>
   items: FixtureConversationItem[]
 }
 
@@ -103,12 +105,39 @@ export const IN_PERSIAN: ConversationWords = {
 }
 
 /** The steps of the page, as its navigation names them. */
-export const steps = (page: Page) => page.getByRole('navigation', { name: 'Steps' })
+export const steps = (page: Page, name = 'Steps') => page.getByRole('navigation', { name })
 
-/** Opens a step of the page by its name: "Listen", "Answer". */
-export async function openStep(page: Page, name: string): Promise<void> {
-  await steps(page).getByRole('button', { name }).click()
+/**
+ * Opens a step of the page by its name: "Listen", "Answer", "Read", "Speak".
+ * `nav` is what the steps are named in another language.
+ */
+export async function openStep(page: Page, name: string, nav = 'Steps'): Promise<void> {
+  await steps(page, nav).getByRole('button', { name }).click()
 }
+
+/** The lines of the read step: each with its speaker, its play button and its translation to open. */
+export const linesRead = (page: Page, name = 'Read') => page.getByRole('region', { name }).getByRole('listitem')
+
+/** The new words of the conversation, as the read step lists them under the text. */
+export const newWordsListed = (page: Page, name = 'New words') =>
+  page.getByRole('region', { name }).getByRole('listitem')
+
+/** The two roles of the speak step to choose from: the speakers of the conversation, by name. */
+export const roles = (page: Page, name = 'Choose your role') => page.getByRole('main').getByRole('group', { name })
+
+/**
+ * The learner's line in the speak step, where the app waits for them: named
+ * by what to do with it ("Say your line aloud. …", "Say your line in German. …").
+ */
+export const yourLine = (page: Page, name: string | RegExp = /^Say your line/) =>
+  page.getByRole('main').getByRole('group', { name })
+
+/** The number of the learner's line in the speak step, with its pass beside it: "Your line 2 of 3", "Read aloud". */
+export const numberOfYourLine = (page: Page) =>
+  page.getByRole('main').locator('.test-progress').getByRole('heading', { level: 2 })
+
+/** Everything the app has saved as progress on this device, as the text it is stored in. */
+export const savedProgress = (page: Page) => page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY)
 
 /** The lines of the conversation where the page shows them as text. */
 export const linesShown = (page: Page, name = 'What is said') =>

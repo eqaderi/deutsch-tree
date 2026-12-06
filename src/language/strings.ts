@@ -375,7 +375,7 @@ export const en = {
   /** Names the list of the steps of a conversation. */
   conversationStepsNav: 'Steps',
   /** The steps of a conversation, in their order. Each stands after its number. */
-  conversationSteps: { listen: 'Listen', answer: 'Answer' },
+  conversationSteps: { listen: 'Listen', answer: 'Answer', read: 'Read', speak: 'Speak' },
   /** The switch above the steps. Switched off, the page shows the text where the recording was. */
   conversationListening: 'With sound',
   conversationTextHidden: 'The text is hidden. Listen as often as you like.',
@@ -397,6 +397,39 @@ export const en = {
   conversationAgain: 'Answer the questions again',
   /** Above the chapter's name in the result of a conversation whose chapter is not finished yet. */
   conversationChapter: 'Chapter',
+  // The read step of a conversation: under each line, the button that opens and closes its translation.
+  conversationShowTranslation: 'Show the translation',
+  conversationHideTranslation: 'Hide the translation',
+  /** The heading of the list of a conversation's new words, under its text. */
+  conversationNewWords: 'New words',
+  // The speak step of a conversation: the learner takes one role, in two passes. Nothing of it is saved.
+  conversationSpeakIntro:
+    'Take one of the two roles. After each line of the other person it is your turn, and you say your line aloud. Nothing here is saved or counted.',
+  /** Names the two buttons with the speakers' names. */
+  conversationChooseRole: 'Choose your role',
+  /** Stands before the name of the speaker whose lines the learner says. */
+  conversationYourRole: 'Your role:',
+  conversationChangeRoles: 'Change roles',
+  /** The two passes of the speak step: the small label beside the number of the learner's line. */
+  conversationPasses: { aloud: 'Read aloud', memory: 'From memory' },
+  conversationYourLineOf: (place: number, total: number) => `Your line ${place} of ${total}`,
+  /** While the partner's line plays, where the learner's line will stand. */
+  conversationPartnerSpeaks: 'Listen. Then it is your turn.',
+  /** What to do with the learner's line: in the first pass, where it stands in German, and in the second, where only its translation stands. */
+  conversationSayAloud: 'Say your line aloud. Then listen to it.',
+  conversationSayFromMemory: 'Say your line in German. Then compare it with the German sentence.',
+  /** The heading at the end of a pass. */
+  conversationPassDone: {
+    aloud: 'You have read all your lines aloud.',
+    memory: 'You have said all your lines from memory.',
+  },
+  /** Under the count of the learner's marks at the end of the second pass. */
+  conversationMarksNote: 'These marks are only for you. They are not saved.',
+  /** The button that starts the second pass. */
+  conversationFromMemoryNow: 'Now from memory',
+  conversationSpeakAgain: 'Once more from the start',
+  /** The switch beside "With sound": the recording and the play buttons of this page at three quarters of the speed. */
+  conversationSlower: 'Slower',
   /** The link to the progress page, on every page. */
   progress: 'Progress',
   progressTitle: 'Your progress',

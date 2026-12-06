@@ -49,7 +49,7 @@ ending, because the pipeline runs directly in Node.
 | `src/audio/` | German in the compiled content to the audio files that say it: `speakable` writes numbers as words and respells what the voice misreads (`pronunciations.ts`), `spoken` gives a piece of German one person says its key in each voice a learner may choose and `spokenBy` a dialogue line its key in its speaker's voice, `spokenItems` finds everything a page can play, `generateAudio` makes the missing files with a voice engine passed in (`piper.ts`), and `cli.ts` is the command. The voices are in `src/content-model/audio.ts`. |
 | `src/anki-export/` | Vocabulary words in, the text of a file that Anki imports out. Pure functions; the app saves the file in the browser. |
 | `src/progress-store/` | Keeps progress in browser storage, with a version number, and writes and reads the progress file a learner exports. It reads every older version and refuses a newer one, leaves out the oldest day counts when the progress does not fit, and says when the browser could not keep a change. It only stores; the learning engine decides how progress changes. |
-| `src/app/` | App shell: routes, tree, node page, test, today's practice, the weak-points page, the progress page, backup, search page, overview page. `styles.css` holds the design tokens. `progress.ts` gives components the progress, `today.ts` the day, `roundInProgress.ts` keeps a round that was left and `conversationInProgress.ts` a conversation, and `olderNodes.ts` lets done topics from before review into it. |
+| `src/app/` | App shell: routes, tree, node page, test, today's practice, the weak-points page, the progress page, backup, search page, overview page. `styles.css` holds the design tokens. `progress.ts` gives components the progress, `today.ts` the day, `roundInProgress.ts` keeps a round that was left and `conversationInProgress.ts` a conversation, `conversationSpeed.ts` the slower switch of a conversation's page, and `olderNodes.ts` lets done topics from before review into it. |
 | `src/language/` | Interface strings in English, Persian and simple German, the language in use and the page direction. Components take every word from here. `persian-spelling.ts` holds the spelling rules of `content/persian-style.md` that a program can check, for content and strings alike. |
 | `tests/fixtures/content/` | Small invented content that tests run on. Tests of code never depend on the real content. |
 | `tests/real-content/` | The one exception: the real content held against facts of the approved lists that no check can know, such as "the grammar list has 212 rows" or "the exam has 15 parts" or "every vocabulary node holds words of its own level". They read all of the content, so `vitest.config.ts` gives them a minute per test, not the default 5 seconds. |
@@ -738,7 +738,7 @@ The rules are in the learning engine, like every rule. The tree
   `src/app/ConversationPage.tsx`, shown by `NodePage`) is one line that says
   where the people are, then the steps of the conversation in a fixed order,
   one of them open; a step can be opened at any time. The steps are the list
-  `STEPS`, named by `strings.conversationSteps`. Two are built:
+  `STEPS`, named by `strings.conversationSteps`:
   - *Listen.* The lines play one after the other as one recording, each in
     its speaker's voice (`PlayRecording`, as the practice task of a Hören
     part plays its lines). The text is hidden; "Show the text" opens it,
@@ -754,12 +754,43 @@ The rules are in the learning engine, like every rule. The tree
     the first-try score and the "you can now" line of the chapter, under
     "Chapter finished" when the learner has finished the chapter and under
     "Chapter" when not.
+  - *Read* (`ConversationRead.tsx`). Every line with its speaker's name and
+    its play button. Under a line, "Show the translation" opens the line in
+    the learner's language; each line opens and closes on its own, and all
+    start closed. The conversation's new words are marked where they stand
+    in a line (found as a whole word, whatever its capitals, as the content
+    check finds them) and listed under the text with their meanings. A
+    learner who reads simple German gets no translation, and each new word
+    with its German definition. The "report a problem" link is on every
+    line and names the conversation and the line by its number
+    (`ReportLine` in `ReportProblem.tsx`).
+  - *Speak* (`ConversationSpeak.tsx`). The learner chooses one of the two
+    speakers as their role. The app plays what the partner says, then shows
+    the learner's line and waits. In the first pass the line stands there in
+    German: the learner says it, presses its play button to hear it, and
+    goes on. In the second pass only its translation stands there: the
+    learner says it in German, opens the German sentence with its play
+    button, and marks "I had it", "almost" or "not yet", with the words and
+    the look of "say it in German". The end of the second pass counts the
+    three marks. Nothing of this step is saved: the marks change no
+    progress and are gone when the step is left, and the step is offered,
+    never demanded (the conversation is done at the end of its items).
+    "Change roles" leads back to the two roles at any time. Simple German
+    has no translation and so only the first pass.
 
-  The switch "With sound" stands above the steps. Switched off, the listen
-  step is not offered and the page starts at the text and the items: the
-  text stands above the first item. The feedback is a status of the page,
-  so a screen reader announces it, and the "report a problem" link is on
-  every item and in its feedback, naming the conversation and the item.
+  Two switches stand under the steps. "With sound" holds for the visit:
+  switched off, the listen step is not offered and the page starts at the
+  text and the items, with the text above the first item, and the speak
+  step shows the partner's lines as text and plays nothing by itself (it
+  does the same with a line whose recording cannot be played). "Slower"
+  plays the recording and every play button of this page at three quarters
+  of the speed with the pitch kept (`SLOWER_SPEED`); the choice is kept on
+  the device under a key of its own (`src/app/conversationSpeed.ts`), not
+  in the progress. The page gives the speed to its play buttons through
+  `PlaybackSpeed` (`PlayButton.tsx`), so every other page plays as it
+  always did. The feedback is a status of the page, so a screen reader
+  announces it, and the "report a problem" link is on every item and in
+  its feedback, naming the conversation and the item.
 - **The items of a conversation are the learning engine's**
   (`src/learning-engine/conversation.ts`). `startConversation(items, random)`
   gives a `ConversationRun`, plain data like a round: its `items` in the
@@ -1353,7 +1384,12 @@ questions before it is published (`pnpm review:pool`) is another thing.
 - A play button is `PlayButton` (`src/app/PlayButton.tsx`) given the `audio`
   of the German; an example with its button and translation is
   `SpokenExample`. It loads the file only when pressed, and one piece plays
-  at a time.
+  at a time. It plays at the speed of the recording, unless the page gives
+  another one (`PlaybackSpeed`): only the page of a conversation does, for
+  its slower switch. A page that starts a sound itself (the partner's line
+  in the speak step of a conversation) holds the sound with `useSound`,
+  starts it from the handler of the learner's own press, and shows it with
+  `SoundButton`.
 - A listening question plays the recording of its example or word, in the
   voice the learner chose: the made question carries the same `audio`. While
   it is answered the German is not on the page, so its button says "Listen"

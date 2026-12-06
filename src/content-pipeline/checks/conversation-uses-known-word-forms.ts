@@ -115,19 +115,39 @@ function ownGermanOf(node: NodeFile): string[] {
 
 /**
  * The German of a node in which a learner meets word forms: its words with
- * their plurals and examples, its examples, its questions, its phrases with
- * their examples, and the lines of a conversation. A rule, a table and a
- * mistake are left out: they talk about forms, and a table cell is often a
- * part of a word.
+ * their plurals and examples, the cells of its table, its examples, its
+ * questions, its phrases with their examples, and the lines of a
+ * conversation. A conjugation table teaches *ich komme* as surely as an
+ * example does. A rule in running text, a mistake, a pattern and a
+ * definition are left out: they talk about forms. So is the heading of a
+ * column, which names the column.
  */
 function germanOf(node: NodeFile): string[] {
   return [
     ...(node.words ?? []).flatMap((word) => [asLearned(word), pluralAsLearned(word), word.example?.de]),
+    ...(node.table?.rows ?? []).flat().map(withoutPartsOfWords),
     ...(node.examples ?? []).map(({ de }) => de),
     ...(node.questions ?? []).flatMap(germanOfQuestion),
     ...(node.phrases ?? []).flatMap((phrase) => [phrase.de, phrase.example.de]),
     ...(node.lines ?? []).map(({ de }) => de),
   ].filter((text) => text !== undefined)
+}
+
+/**
+ * A part of a word, as a table writes an ending, a prefix or a joining
+ * letter: with a hyphen where the rest of the word goes ("-en", "be-",
+ * "-s-"). A hyphen inside a word ("E-Mail") makes no part.
+ */
+const PART_OF_A_WORD = /(?<![\p{L}\p{N}])-[\p{L}\p{N}]+-?|[\p{L}\p{N}]+-(?![\p{L}\p{N}])/gu
+
+/**
+ * A cell of a table without the parts of words in it: "-en" is no form that
+ * a line could hold. The rest of the cell is read as a whole, also a grammar
+ * word in brackets ("die Kollegen (Plural)"): it is German too, and nothing
+ * in the cell tells it from the form it describes.
+ */
+function withoutPartsOfWords(cell: string): string {
+  return cell.replace(PART_OF_A_WORD, ' ')
 }
 
 /** What a question shows and accepts: its text, its options and its answers. */

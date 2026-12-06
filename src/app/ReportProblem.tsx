@@ -96,3 +96,41 @@ export function ReportProblem({ nodeId, question }: { nodeId: string; question: 
     </a>
   )
 }
+
+/** What a report says about a line of a conversation: its place in the talk, who says it, and its German. */
+export interface ReportedLine {
+  /** The place of the line in the conversation, from 1, as the node file counts its lines. */
+  place: number
+  speaker: string
+  de: string
+}
+
+/**
+ * The address of a new issue about one line of a conversation, pre-filled so
+ * that it names the conversation and the line. English in every language,
+ * like the report of a question.
+ */
+export function reportLineUrl(nodeId: string, line: ReportedLine, language: Language): string {
+  const body = [
+    `Topic: ${nodeId}`,
+    `Line: ${line.place}`,
+    `${line.speaker}: ${line.de}`,
+    `Language of the page: ${language}`,
+    '',
+    'What is wrong with this line?',
+    '',
+    '',
+  ].join('\n')
+  const fields = new URLSearchParams({ title: `Problem with line ${line.place} of ${nodeId}`, body })
+  return `${NEW_ISSUE}?${fields}`
+}
+
+/** The "report a problem" link of one line of a conversation: the same plain link as a question has. */
+export function ReportLine({ nodeId, line }: { nodeId: string; line: ReportedLine }) {
+  const { language, strings } = useLanguage()
+  return (
+    <a className="report" href={reportLineUrl(nodeId, line, language)} target="_blank" rel="noopener noreferrer">
+      {strings.reportProblem}
+    </a>
+  )
+}

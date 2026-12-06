@@ -302,6 +302,8 @@ export async function reportedIssue(link: Locator) {
     body,
     node: /^Topic: (.+)$/m.exec(body)?.[1],
     question: /^Question: (.+)$/m.exec(body)?.[1],
+    /** The line of a conversation that the report is about, counted from 1. */
+    line: /^Line: (.+)$/m.exec(body)?.[1],
   }
 }
 
