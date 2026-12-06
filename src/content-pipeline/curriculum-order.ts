@@ -21,10 +21,13 @@ export function byCurriculumOrder(chapters: readonly { id: string }[]): (a: Plac
   // Two places of infinity must compare as equal, not as NaN.
   const byChapter = (a: PlacedNode, b: PlacedNode) => (placeOf(a) === placeOf(b) ? 0 : placeOf(a) - placeOf(b))
   return (a, b) =>
-    byChapter(a, b) || isLast(a) - isLast(b) || (a.order ?? 0) - (b.order ?? 0) || a.id.localeCompare(b.id)
+    byChapter(a, b) ||
+    Number(isLastOfItsChapter(a)) - Number(isLastOfItsChapter(b)) ||
+    (a.order ?? 0) - (b.order ?? 0) ||
+    a.id.localeCompare(b.id)
 }
 
 /** A conversation is the last node of its chapter. */
-function isLast(node: PlacedNode): number {
-  return node.kind === 'conversation' ? 1 : 0
+export function isLastOfItsChapter(node: Pick<PlacedNode, 'kind'>): boolean {
+  return node.kind === 'conversation'
 }

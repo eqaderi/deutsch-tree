@@ -70,7 +70,7 @@ import {
   formatPath,
   GLOSSARY_FILE,
 } from './checks/index.ts'
-import { byCurriculumOrder } from './curriculum-order.ts'
+import { byCurriculumOrder, isLastOfItsChapter } from './curriculum-order.ts'
 import { markedTextsOf } from './marked-texts.ts'
 import { mixedAwayFrom } from './mix.ts'
 import { compileMockExam, MOCK_EXAMS_JSON, mockExamList, readMockExams } from './mock-exams.ts'
@@ -239,13 +239,12 @@ export async function compileContent(
  * highest of its chapter.
  */
 function inCurriculumOrder(nodes: CompiledNode[], chapters: readonly ChapterEntry[]): CompiledNode[] {
-  const isLast = (node: CompiledNode) => node.kind === 'conversation'
   const highest = new Map<string, number>()
   for (const node of nodes) {
-    if (!isLast(node)) highest.set(node.chapter, Math.max(highest.get(node.chapter) ?? 0, node.order))
+    if (!isLastOfItsChapter(node)) highest.set(node.chapter, Math.max(highest.get(node.chapter) ?? 0, node.order))
   }
   return nodes
-    .map((node) => (isLast(node) ? { ...node, order: (highest.get(node.chapter) ?? 0) + 1 } : node))
+    .map((node) => (isLastOfItsChapter(node) ? { ...node, order: (highest.get(node.chapter) ?? 0) + 1 } : node))
     .sort(byCurriculumOrder(chapters))
 }
 

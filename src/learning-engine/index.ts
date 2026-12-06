@@ -34,6 +34,7 @@ import {
 
 import { type ConversationRun, conversationEnded } from './conversation.ts'
 import { drawAttempt, inDrawnOrder, type Random } from './draw.ts'
+import { isRecord } from './record.ts'
 // The review schedule (when a learned thing is asked again) is a file of its own.
 import {
   answeredOutOfTurn,
@@ -2327,10 +2328,6 @@ export function keptRound(saved: unknown, pool: readonly Question[]): Round | un
     ) &&
     questions.every((asked) => isRecord(asked) && sameQuestion(asked, written.get(asked.id as string)))
   return fits ? { of: 'node', questions, queue, answered } : undefined
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
 /**

@@ -7,6 +7,7 @@
  */
 import type { ConversationItem } from '../content-model/index.ts'
 import { inDrawnOrder, type Random } from './draw.ts'
+import { isRecord } from './record.ts'
 
 /**
  * An answer to an item of a conversation: for a statement whether it is
@@ -169,10 +170,6 @@ export function keptConversation(saved: unknown, items: readonly ConversationIte
     asked.length === items.length &&
     asked.every((item, place) => sameItem(item, items[place]))
   return fits ? { items: asked, queue, answered } : undefined
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
 /**
