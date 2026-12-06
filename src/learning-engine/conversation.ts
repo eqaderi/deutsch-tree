@@ -128,20 +128,14 @@ export interface ConversationResult {
   total: number
   /** How many were answered right the first time they were asked. */
   rightAtFirstTry: number
-  /**
-   * Every item answered so far, in the order they are written, with the
-   * first answer given to it and whether that was right.
-   */
-  items: Array<{ item: ConversationItem; answer: ConversationAnswer | undefined; correct: boolean }>
 }
 
-/** The result of a conversation: its first-try score and, item by item, the first answer. */
+/** The result of a conversation: its first-try score. An item counts by the first answer given to it. */
 export function conversationResult(run: ConversationRun): ConversationResult {
-  const items = run.items.flatMap((item, place) => {
-    const first = run.answered.find((given) => given.place === place)
-    return first ? [{ item, answer: first.answer, correct: first.correct }] : []
-  })
-  return { total: run.items.length, rightAtFirstTry: items.filter((item) => item.correct).length, items }
+  const rightAtFirstTry = run.items.filter(
+    (_, place) => run.answered.find((given) => given.place === place)?.correct === true,
+  )
+  return { total: run.items.length, rightAtFirstTry: rightAtFirstTry.length }
 }
 
 /**

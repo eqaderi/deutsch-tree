@@ -150,7 +150,9 @@ test('the result says how many items were right at the first try, whatever was a
   const ended = answering(start, 'right', 'wrong', 'right', 'wrong', 'right', 'wrong', 'right')
   expect(conversationEnded(ended)).toBe(true)
   expect(conversationResult(ended)).toMatchObject({ total: 4, rightAtFirstTry: 2 })
-  expect(conversationResult(ended).items.map(({ item, correct }) => [item.id, correct])).toEqual([
+  // Item by item, it is the first answer that counts: the run holds every answer in the order given.
+  const first = (place: number) => ended.answered.find((given) => given.place === place)?.correct
+  expect(ended.items.map((item, place) => [item.id, first(place)])).toEqual([
     ['i1', true],
     ['i2', false],
     ['i3', true],

@@ -807,8 +807,8 @@ The rules are in the learning engine, like every rule. The tree
   back), `answerConversation(run, answer)` the run after an answer: a miss
   goes to the end of the queue, as often as it is missed.
   `conversationItemAnswered(run)` is the item of the last answer, for the
-  feedback; `conversationEnded` and `conversationResult` (`rightAtFirstTry`,
-  and per item the first answer) are the rest.
+  feedback; `conversationEnded` and `conversationResult` (`total` and
+  `rightAtFirstTry`) are the rest.
   `applyConversation(progress, nodeId, run, day)` marks the conversation
   done once the run has ended, counts its items for the day, each once, and
   puts its node check into review (below). An item cannot be asked without

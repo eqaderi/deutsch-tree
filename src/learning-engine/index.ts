@@ -3265,9 +3265,6 @@ export function needsAnotherLook(progress: Progress, nodeId: string): boolean {
 /** What the rules of the older nodes need to know about a node of the curriculum. A node summary of the content index fits. */
 type NodeOfAKind = CurriculumNode & Pick<NodeSummary, 'kind'>
 
-/** The kinds of node that are never among the done nodes from before review existed. */
-const NEVER_WAITS_FOR_REVIEW: ReadonlyArray<NodeSummary['kind']> = ['exam-part']
-
 /**
  * Whether a node waits to enter review: it is done and could be in review,
  * and has neither words nor a node check there. That is a node done before
@@ -3277,9 +3274,7 @@ const NEVER_WAITS_FOR_REVIEW: ReadonlyArray<NodeSummary['kind']> = ['exam-part']
  * that is not published cannot be asked.
  */
 function waitsForReview(node: NodeOfAKind, progress: Progress): boolean {
-  if (node.status !== 'published' || NEVER_WAITS_FOR_REVIEW.includes(node.kind) || !isDone(progress, node.id)) {
-    return false
-  }
+  if (node.status !== 'published' || node.kind === 'exam-part' || !isDone(progress, node.id)) return false
   const { check, words } = progress.review[node.id] ?? {}
   return check === undefined && words === undefined
 }
