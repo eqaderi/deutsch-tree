@@ -42,7 +42,7 @@ export const conversationUsesKnownWordForms: ContentCheck = ({ nodes, chapters }
         }
       }
     }
-    for (const text of germanOf(node)) earlier.addAll(text)
+    for (const text of taughtGermanOf(node)) earlier.addAll(text)
   }
   return problems
 }
@@ -122,7 +122,7 @@ function ownGermanOf(node: NodeFile): string[] {
  * definition are left out: they talk about forms. So is the heading of a
  * column, which names the column.
  */
-function germanOf(node: NodeFile): string[] {
+function taughtGermanOf(node: NodeFile): string[] {
   return [
     ...(node.words ?? []).flatMap((word) => [asLearned(word), pluralAsLearned(word), word.example?.de]),
     ...(node.table?.rows ?? []).flat().map(withoutPartsOfWords),

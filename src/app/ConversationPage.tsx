@@ -76,8 +76,8 @@ const STEPS_BY_EAR: readonly ConversationStep[] = ['listen']
 
 /** A conversation as its page holds it. */
 interface Taken {
-  /** 1 for the first go at the items on this visit, 2 for the next, and so on. */
-  number: number
+  /** How many times the items were started on this visit: 1 for the first go at them, 2 for the next, and so on. */
+  timesStarted: number
   /** The items as they stand. The learning engine made them, and gives their next state after an answer. */
   run: ConversationRun
   /** The step that the learner opened last. */
@@ -105,7 +105,7 @@ export function ConversationSections({ node, content }: ConversationSectionsProp
   const progress = useProgress()
   const [taken, setTaken] = useState((): Taken => {
     const kept = conversationInProgress(node.id, content.items)
-    const fresh = { number: 1, showResult: false, focusItems: false }
+    const fresh = { timesStarted: 1, showResult: false, focusItems: false }
     // Items that were left go on where they were left: the page opens on them, not on the recording.
     if (kept) return { ...fresh, run: kept.run, step: 'answer', listening: kept.listening, continued: true }
     const run = startConversation(content.items, Math.random)
@@ -124,7 +124,7 @@ export function ConversationSections({ node, content }: ConversationSectionsProp
   const startAgain = (step: ConversationStep) => {
     forgetConversation(node.id)
     setTaken({
-      number: taken.number + 1,
+      timesStarted: taken.timesStarted + 1,
       run: startConversation(content.items, Math.random),
       step,
       listening: taken.listening,
@@ -225,7 +225,7 @@ export function ConversationSections({ node, content }: ConversationSectionsProp
               </p>
             )}
             <ConversationItems
-              key={taken.number}
+              key={taken.timesStarted}
               nodeId={node.id}
               run={taken.run}
               lines={content.lines}
