@@ -1714,10 +1714,14 @@ list for the writer to read.
     published or coming soon, so a draft is read against the curriculum as
     it will be.
   - **A node holds a form** when the form is written in one of its
-    vocabulary words (with its article), a plural, an example, a question
-    (its text, its options and its answers), a phrase or the example of a
-    phrase, or in a line of a conversation. A rule, a table and a mistake
-    are not read.
+    vocabulary words (with its article), a plural, a cell of its table, an
+    example, a question (its text, its options and its answers), a phrase
+    or the example of a phrase, or in a line of a conversation. A rule in
+    running text, a mistake, a pattern and a definition are not read.
+  - **A cell of a table** is read as a whole, so a grammar word in it
+    (`die Kollegen (Plural)`) is held too. A part of a word that is written
+    with its hyphen (`-en`, `be-`, `-s-`) is no form, and the heading of a
+    column is not read.
   - **Not listed**: a new word of the conversation (`newWords`), the name of
     a speaker, and a name under `names`. A name with an ending is listed
     under `names` as it stands in the line (`Annas`).
