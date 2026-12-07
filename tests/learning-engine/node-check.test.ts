@@ -179,7 +179,7 @@ test('the questions that checks asked count as asked: over its checks a node’s
 })
 
 test('a question that the session asks by itself is not asked again by the check of its node', () => {
-  // q1 to q3 were missed three days ago and are due, and so is the check.
+  // q1 to q3 were missed a week ago and are due, and so is the check.
   const progress = doneOn(DAY, 'grammar-001', { asked: numbered(10), missed: numbered(3) })
 
   const session = sessionOn(progress, DAY + LATER)

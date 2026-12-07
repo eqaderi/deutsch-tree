@@ -35,7 +35,7 @@ export interface ReviewSettings {
  * the simulation of the review load (`review-load.ts`) passes others.
  */
 export const REVIEW_SETTINGS: ReviewSettings = {
-  gaps: [1, 3, 7, 21, 60],
+  gaps: [1, 7, 21, 60],
   gapAfterLastStep: 120,
   firstStepWhenNotMissed: 1,
   questionsPerCheck: 3,
@@ -145,6 +145,14 @@ export function isWeakPoint(review: Review): boolean {
  * weak point, and only on a later day than its last answer, so two right
  * answers on one day count once, and a right answer on the day of the miss
  * does not count. Anything else is given back as it is.
+ *
+ * The right answer that takes a thing out of the weak points was asked for
+ * by no review, and may come a day after the one before it. So the thing
+ * then stands like one that was not missed and enters review on that day
+ * (`nodeCheckEnteringReview`): first due after that gap, 7 days, with no
+ * review behind it. It is not known (`isKnown`) until a review has asked it
+ * after those days. A weak point that the schedule asks on its day goes on
+ * through the steps like everything else (`reviewed`).
  */
 export function answeredOutOfTurn(
   review: Review | undefined,
@@ -155,7 +163,8 @@ export function answeredOutOfTurn(
   if (result === 'miss') return reviewed(review ?? { step: 0, due: day }, 'miss', day, settings)
   if (!review || !isWeakPoint(review)) return review
   if (review.lastOn !== undefined && day <= review.lastOn) return review
-  return reviewed(review, 'right', day, settings)
+  const after = reviewed(review, 'right', day, settings)
+  return isWeakPoint(after) ? after : entering(settings.firstStepWhenNotMissed, day, settings)
 }
 
 /**
@@ -170,10 +179,11 @@ export const DAYS_TO_KNOW_A_WORD = 7
  *
  * The step says which gap that was. A right answer is one step on, so the
  * thing came from the step before, and was asked after the gap of that step.
- * A right answer outside the schedule moves only a weak point, which is at
- * the first steps, so no answer in a round or in practice makes a thing
+ * A right answer outside the schedule moves only a weak point, and the one
+ * that takes it out of the weak points leaves it with no review behind it
+ * (`answeredOutOfTurn`), so no answer in a round or in practice makes a thing
  * known. The count is careful in one case: a learner who comes back after
- * ten days and answers something that was due after three has it counted at
+ * ten days and answers something that was due after one day has it counted at
  * its next review.
  */
 export function isKnown(review: Review, settings: ReviewSettings = REVIEW_SETTINGS): boolean {
@@ -192,7 +202,7 @@ function entering(step: number, day: Day, settings: ReviewSettings): Review {
 
 /**
  * The node check of a grammar or phrases node as it enters review on the day
- * the node is done: first due in 3 days. A word of a vocabulary node that
+ * the node is done: first due in 7 days. A word of a vocabulary node that
  * its round did not miss, or did not ask, enters the same way. (What a round
  * missed enters with its miss: `answeredOutOfTurn`.)
  */

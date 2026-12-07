@@ -29,7 +29,7 @@
  *    missed item is saved nowhere, so the simulation misses none.
  *
  * What the engine does with that, and the simulation therefore counts: a
- * missed word is due the next day and the other words of its node in 3
+ * missed word is due the next day and the other words of its node in 7
  * days; a grammar or phrases node has its node check, and so has a
  * conversation, whose check asks three questions made from its lines; a
  * question missed in a round or inside a node check is a missed question of

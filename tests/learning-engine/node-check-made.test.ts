@@ -180,14 +180,14 @@ test('"hear and type" and "say it in German" take turns from check to check, wit
   let { progress, day } = beforeSecondCheck()
   const asked: string[] = []
 
-  for (const _check of [2, 3, 4, 5]) {
+  for (const _check of [2, 3, 4]) {
     const { progress: after, session } = played(progress, day)
     asked.push(madeOf(session)[0]?.type ?? 'none')
     progress = after
     day = dueDay(progress)
   }
 
-  expect(asked).toEqual(['hear-and-type', 'say-it-in-german', 'hear-and-type', 'say-it-in-german'])
+  expect(asked).toEqual(['hear-and-type', 'say-it-in-german', 'hear-and-type'])
   const { progress: second, day: secondDay } = beforeSecondCheck()
   const sentences = [1, 2, 3, 4, 5, 6, 7, 8].map((seed) => madeOf(sessionOn(second, secondDay, source(), seed))[0]?.id)
   expect(new Set(sentences).size).toBeGreaterThan(1)
