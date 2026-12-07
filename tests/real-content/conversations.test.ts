@@ -5,6 +5,10 @@
  * soon, and an exam-part chapter has none. The pipeline refuses a second
  * conversation in a chapter; that a chapter has one at all is a fact of the
  * plan, which only this test holds.
+ *
+ * Three are written so far, the samples that the learner approves by ear
+ * before the rest is written. Once all 70 are written, the last test
+ * becomes: every conversation is published, 21, 20 and 29 by level.
  */
 import { fileURLToPath } from 'node:url'
 import { beforeAll, expect, test } from 'vitest'
@@ -12,6 +16,9 @@ import { type ContentIndex, conversationNodeId, type NodeSummary } from '../../s
 import { compileContent, formatReport } from '../../src/content-pipeline/index.ts'
 
 const realContent = fileURLToPath(new URL('../../content', import.meta.url))
+
+/** The samples of the approved list, rows 1, 22 and 42: the first chapter of each level. */
+const SAMPLES = ['a1-verbs-present', 'a2-past', 'b1-tenses'].map(conversationNodeId)
 
 let index: ContentIndex
 let conversations: NodeSummary[]
@@ -43,4 +50,12 @@ test('no exam-part chapter has a conversation', () => {
 
   expect(examChapters).toHaveLength(4)
   expect(conversations.filter((node) => examChapters.includes(node.chapter))).toEqual([])
+})
+
+test('the three samples are published, one of each level, and the other 67 are coming soon', () => {
+  const published = conversations.filter((node) => node.status === 'published')
+
+  expect(published.map((node) => node.id)).toEqual(SAMPLES)
+  expect(published.map((node) => node.level)).toEqual(['A1', 'A2', 'B1'])
+  expect(conversations.filter((node) => node.status === 'coming-soon')).toHaveLength(67)
 })
