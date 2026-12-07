@@ -471,13 +471,39 @@ export function formatReviewLoad(
     `  Questions per node check: ${settings.questionsPerCheck}; session size: ${settings.sessionSize}; sessions: ${sessions}`,
     `  Nodes done: ${load.nodesDone}${amongTheNodes}`,
     '',
-    `  Questions due per day, average: ${shown(load.average)} (bound: under ${REVIEW_LOAD_BOUND})`,
+    `  Questions due per day, average: ${averageAndBound(load)}`,
     `  Highest day: ${load.highest.questions} questions, on day ${load.highest.day}`,
     ...load.monthly.map((questions, month) => `  Month ${month + 1}: ${shown(questions)} a day`),
     `  Of the average: words ${shown(load.averageOf.word)}, node checks ${shown(load.averageOf['node-check'])}${amongTheChecks}, missed questions ${shown(load.averageOf['missed-question'])}`,
     '',
     `  Answered in review: ${load.answered} questions, ${load.missed} of them missed (${shown((100 * load.missed) / Math.max(1, load.answered))}%)`,
     `  Due and not answered on the last day: ${load.leftOverAtTheEnd}`,
+  ]
+  return lines.join('\n')
+}
+
+/** The average of a simulation as the report prints it, with where it stands to the bound. */
+function averageAndBound(load: ReviewLoad): string {
+  const under = load.average < REVIEW_LOAD_BOUND ? 'under' : 'not under'
+  return `${shown(load.average)}, ${under} the bound of ${REVIEW_LOAD_BOUND}`
+}
+
+/**
+ * The short report of the same learner with `conversationsBeside`, which the
+ * command prints under the report of the learner of spec #233. That learner
+ * keeps the old pace through the grammar, the words and the phrases and does
+ * every conversation on top, so more is done and more comes back. The bound
+ * is not held for it (no test does), and the report says what it found:
+ * with the gaps in force it is at the bound, 99 to 102 by the dice.
+ */
+export function formatConversationsBeside(load: ReviewLoad): string {
+  const { done, average } = load.conversations
+  const lines = [
+    'The same learner with every conversation beside the nodes of the day (--conversations-beside):',
+    `  Nodes done: ${load.nodesDone}, ${done} of them conversations`,
+    `  Questions due per day, average: ${averageAndBound(load)} (${shown(average)} of it from conversations)`,
+    `  Highest day: ${load.highest.questions} questions, on day ${load.highest.day}`,
+    '  The bound is held for the learner who does a conversation as one of the nodes of the day, not for this one.',
   ]
   return lines.join('\n')
 }
