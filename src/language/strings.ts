@@ -499,6 +499,13 @@ export const en = {
   newVersionReady: 'A new version is ready',
   // Between the line and its Reload; screen readers skip it.
   newVersionThen: ' · ',
+  // The same line while the app is downloaded for offline use, after the app's mark. The percentage follows it;
+  // a screen reader announces these words when the line appears, and not each percent.
+  savingForOffline: 'Saving for offline use',
+  /** Follows it: how much of the app is kept by now, in whole percent. */
+  savingForOfflinePercent: (percent: number) => `: ${percent}%`,
+  // In its place when the first download on a device has ended. Said once.
+  readyForOffline: 'Ready for offline use',
   // A milestone, said once on the tree, with the suggestion to back up.
   milestoneLevel: (level: string) => `You have done every ${level} topic there is so far.`,
   milestoneTopics: (count: number) => `You have done ${count} topics.`,

@@ -138,6 +138,14 @@
    */
   --line-play-gap: 10px;
   --line-text-start: calc(var(--touch) + var(--line-play-gap));
+  /*
+   * The app's mark in the line "Saving for offline use: 42%" at the bottom
+   * of a page: the icon, small, with the corners of an app icon, and the
+   * room between it and the words.
+   */
+  --offline-mark-size: 20px;
+  --offline-mark-radius: 5px;
+  --offline-mark-gap: 8px;
 }
 
 *,
@@ -3998,6 +4006,27 @@ a.strip-end {
 
 .update-line .text-button {
   color: var(--text);
+}
+
+/*
+ * "Saving for offline use: 42%": the same line while the app is downloaded, quieter still. The app's
+ * mark, small, stands before the words (to their right in Persian). No button, no accent, and nothing
+ * moves. It is as high as the line with Reload, so nothing shifts when that line takes its place.
+ */
+.offline-line p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--offline-mark-gap);
+  min-block-size: var(--touch);
+  color: var(--text-secondary);
+}
+
+.offline-mark {
+  flex: none;
+  inline-size: var(--offline-mark-size);
+  block-size: var(--offline-mark-size);
+  border-radius: var(--offline-mark-radius);
 }
 
 /* A main action that stays at the bottom of the screen stands above the line. */

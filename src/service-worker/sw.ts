@@ -6,6 +6,9 @@
  *   `self.__WB_MANIFEST` (vite.config.ts), several at a time. A file already
  *   kept at the same revision is not downloaded again, so an update fetches
  *   only what changed, and a first download cut short goes on where it stopped.
+ *   The download itself is download.ts. While it runs, the worker tells the
+ *   pages how many files of the list are kept, for the line "Saving for
+ *   offline use: 42%" (src/app/offlineLine.ts), and answers a page that asks.
  * - A new version waits. The page shows "A new version is ready · Reload";
  *   only Reload sends the message that lets it take over (src/app/newVersion.ts).
  * - It answers every request for a file of the site from what it keeps, and a
@@ -13,31 +16,20 @@
  *   that part. Anything else goes to the network as it would without it.
  *
  * It uses only what iOS Safari has had since 11.3: the Cache API, fetch,
- * skipWaiting, clients.claim and postMessage. It never touches local storage,
+ * skipWaiting, clients.claim, clients.matchAll and postMessage. It never touches local storage,
  * where progress is kept.
  */
 import { createPartialResponse } from 'workbox-range-requests'
-import { TAKE_OVER } from './messages.ts'
+import { downloadSite, type SiteFile } from './download.ts'
+import { HOW_FAR, type OfflineProgress, TAKE_OVER } from './messages.ts'
 
 declare const self: ServiceWorkerGlobalScope & {
   /** The files of the site, written in by the build (vite-plugin-pwa, injectManifest). */
   __WB_MANIFEST: { url: string; revision: string | null }[]
 }
 
-/** How many files are downloaded at once. */
-const PARALLEL_DOWNLOADS = 8
-
 // One cache per copy of the site: GitHub Pages serves other sites from the same origin.
 const CACHE = `deutsch-tree ${self.registration.scope}`
-
-interface SiteFile {
-  /** Its address, without search or hash. */
-  address: string
-  /** Its key in the cache: the address with the file's revision, so each version of a file is kept apart. */
-  key: string
-  /** Whether its address names one version only (a file name with a hash in it), so the HTTP cache may answer it. */
-  fixed: boolean
-}
 
 const files: SiteFile[] = self.__WB_MANIFEST.map(({ url, revision }) => {
   const address = new URL(url, self.registration.scope).href
@@ -47,8 +39,27 @@ const files: SiteFile[] = self.__WB_MANIFEST.map(({ url, revision }) => {
 })
 const keyOf = new Map(files.map((file) => [file.address, file.key]))
 
+/** How far the download is, as the pages were last told; null before it has counted what is kept. */
+let latest: OfflineProgress | null = null
+/** Ends when every message so far has been sent to the pages. */
+let told: Promise<void> = Promise.resolve()
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(downloadSite())
+  // With no version active yet, this is the first download on the device.
+  const first = self.registration.active === null
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((cache) =>
+        downloadSite(files, {
+          cache,
+          fetch: (address, options) => fetch(address, options),
+          tell: (progress) => tellPages({ type: 'offline-progress', first, ...progress }),
+        }),
+      )
+      // The pages hear the end before the worker goes on, or is dropped.
+      .finally(() => told),
+  )
 })
 
 self.addEventListener('activate', (event) => {
@@ -57,6 +68,9 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('message', (event) => {
   if (event.data === TAKE_OVER) void self.skipWaiting()
+  // A page opened in the middle of the download. Before the first count there is nothing to say yet,
+  // and the first report then reaches that page with the others.
+  if (event.data === HOW_FAR && latest) event.source?.postMessage(latest)
 })
 
 self.addEventListener('fetch', (event) => {
@@ -65,29 +79,20 @@ self.addEventListener('fetch', (event) => {
   if (key) event.respondWith(answer(event.request, key))
 })
 
-/** Downloads every file of the site that the cache does not hold yet. Fails if any one fails, so a worker never takes over with a gap. */
-async function downloadSite(): Promise<void> {
-  const cache = await caches.open(CACHE)
-  const kept = new Set((await cache.keys()).map((request) => request.url))
-  const missing = files.filter((file) => !kept.has(file.key))
-  let next = 0
-  let failed = false
-  const download = async () => {
-    while (!failed && next < missing.length) {
-      const file = missing[next++] as SiteFile
-      // A file with a revision is asked of the server: the HTTP cache may still hold its older version.
-      const response = await fetch(file.address, {
-        cache: file.fixed ? 'default' : 'reload',
-        credentials: 'same-origin',
-      })
-      if (response.status !== 200) {
-        failed = true
-        throw new Error(`${file.address} answered ${response.status}`)
-      }
-      await cache.put(file.key, response)
-    }
-  }
-  await Promise.all(Array.from({ length: PARALLEL_DOWNLOADS }, download))
+/**
+ * Tells every open page how far the download is, also the pages this worker does not control yet:
+ * while it downloads, it controls none. One message after the other, so that the last one a page
+ * hears is the last one sent.
+ */
+function tellPages(progress: OfflineProgress): void {
+  latest = progress
+  told = told
+    .then(() => self.clients.matchAll({ type: 'window', includeUncontrolled: true }))
+    .then((pages) => {
+      for (const page of pages) page.postMessage(progress)
+    })
+    // A page that cannot be told shows no line; the download goes on.
+    .catch(() => {})
 }
 
 /** Drops every kept file that is not part of this version of the site. */
