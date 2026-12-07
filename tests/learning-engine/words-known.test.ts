@@ -22,6 +22,7 @@ import {
   startSession,
   unmarkDone,
   vocabularyPool,
+  weakPoints,
   wordsKnown,
 } from '../../src/learning-engine/index.ts'
 import { curriculum } from './curriculum.ts'
@@ -80,63 +81,102 @@ test('the words of a node that was just done are not known: they have not been r
   expect(known(done('vocabulary-home', DAY))).toBe(0)
 })
 
-test('a word that was right after a gap of 3 days is not known yet', () => {
-  const progress = session(done('vocabulary-home', DAY), DAY + 3)
+/** The progress after "Tisch" was missed on `day` outside review: in a round of its node. */
+function tischMissed(progress: Progress, day: number): Progress {
+  const [tisch] = POOLS['vocabulary-home'] as [Question]
+  return applyAnswer(progress, 'vocabulary-home', tisch, 'miss', day)
+}
 
+const tischOf = (progress: Progress) => progress.review['vocabulary-home']?.words?.Tisch
+
+test('a word that was right after a gap of 1 day is not known yet', () => {
+  // "Tisch" was missed on the day its node was done, so it is due the day after.
+  const progress = session(tischMissed(done('vocabulary-home', DAY), DAY), DAY + 1)
+
+  expect(tischOf(progress)).toMatchObject({ last: 'right', lastOn: DAY + 1 })
   expect(known(progress)).toBe(0)
 })
 
 test('a word that was right after a gap of 7 days is known', () => {
-  const afterThreeDays = session(done('vocabulary-home', DAY), DAY + 3)
-
-  const progress = session(afterThreeDays, DAY + 3 + 7)
+  const progress = session(done('vocabulary-home', DAY), DAY + 7)
 
   expect(known(progress)).toBe(5)
 })
 
-test('a word that was missed in its review after 7 days is not known, and the others are', () => {
-  const afterThreeDays = session(done('vocabulary-home', DAY), DAY + 3)
+test('a word that was missed and then right after 1 day and after 7 days is known', () => {
+  const afterOneDay = session(tischMissed(done('vocabulary-home', DAY), DAY), DAY + 1)
 
-  const progress = session(afterThreeDays, DAY + 10, ['Tisch', 'Lampe'])
+  const progress = session(afterOneDay, DAY + 8)
+
+  expect(tischOf(progress)).toMatchObject({ last: 'right', lastOn: DAY + 8 })
+  expect(known(progress)).toBe(5)
+})
+
+test('a word that was missed in its review after 7 days is not known, and the others are', () => {
+  const progress = session(done('vocabulary-home', DAY), DAY + 7, ['Tisch', 'Lampe'])
 
   expect(known(progress)).toBe(3)
 })
 
 test('a known word that is missed later is not known any more, until it is right again after 7 days or more', () => {
-  let progress = session(session(done('vocabulary-home', DAY), DAY + 3), DAY + 10)
+  let progress = session(done('vocabulary-home', DAY), DAY + 7)
   expect(known(progress)).toBe(5)
 
-  // The next review is after 21 days. "Stuhl" is missed in it, and then comes back after 1, 3 and 7 days.
-  progress = session(progress, DAY + 31, ['Stuhl'])
+  // The next review is after 21 days. "Stuhl" is missed in it, and then comes back after 1 and 7 days.
+  progress = session(progress, DAY + 28, ['Stuhl'])
   expect(known(progress)).toBe(4)
-  progress = session(progress, DAY + 32)
-  progress = session(progress, DAY + 35)
+  progress = session(progress, DAY + 29)
   expect(known(progress)).toBe(4)
 
-  progress = session(progress, DAY + 42)
+  progress = session(progress, DAY + 36)
   expect(known(progress)).toBe(5)
 })
 
 test('a right answer outside review, in a new round of the node, makes no word known', () => {
-  let progress = session(done('vocabulary-home', DAY), DAY + 3)
+  let progress = done('vocabulary-home', DAY)
   const pool = POOLS['vocabulary-home'] ?? []
 
-  // Every word of the node is answered right in a round a week later: the round is not its review.
-  for (const question of pool) progress = applyAnswer(progress, 'vocabulary-home', question, 'right', DAY + 12)
+  // Every word of the node is answered right in a round nine days later: the round is not its review.
+  for (const question of pool) progress = applyAnswer(progress, 'vocabulary-home', question, 'right', DAY + 9)
 
   expect(known(progress)).toBe(0)
 })
 
-test('only words count: the node check of a grammar node that was right after 7 days is no word', () => {
-  let progress = done('grammar-001', DAY)
+test('a missed word that is right on two later days outside review has left the weak points, and is not known', () => {
+  const pool = POOLS['vocabulary-home'] ?? []
+  let progress = tischMissed(done('vocabulary-home', DAY), DAY)
 
-  progress = session(session(progress, DAY + 3), DAY + 10)
+  // Every word is answered right in a round on each of the next two days: two right days for "Tisch".
+  for (const day of [DAY + 1, DAY + 2]) {
+    for (const question of pool) progress = applyAnswer(progress, 'vocabulary-home', question, 'right', day)
+  }
+
+  expect(weakPoints(progress)).toEqual([])
+  // No review has asked it after 7 days or more.
+  expect(known(progress)).toBe(0)
+})
+
+test('a word that left the weak points outside review comes back after 7 days, like a word that was not missed, and is known then', () => {
+  const [tisch] = POOLS['vocabulary-home'] as [Question]
+  let progress = tischMissed(done('vocabulary-home', DAY), DAY)
+  progress = applyAnswer(progress, 'vocabulary-home', tisch, 'right', DAY + 1)
+  progress = applyAnswer(progress, 'vocabulary-home', tisch, 'right', DAY + 2)
+
+  expect(tischOf(progress)?.due).toBe(DAY + 2 + 7)
+
+  progress = session(progress, DAY + 9)
+  expect(tischOf(progress)).toMatchObject({ last: 'right', lastOn: DAY + 9, due: DAY + 9 + 21 })
+  expect(known(progress)).toBe(5)
+})
+
+test('only words count: the node check of a grammar node that was right after 7 days is no word', () => {
+  const progress = session(done('grammar-001', DAY), DAY + 7)
 
   expect(known(progress)).toBe(0)
 })
 
 test('the words of a node that the curriculum does not have, or that was un-marked, are not counted', () => {
-  const progress = session(session(done('vocabulary-home', DAY), DAY + 3), DAY + 10)
+  const progress = session(done('vocabulary-home', DAY), DAY + 7)
 
   expect(known(progress, curriculum('A1 grammar grammar-001'))).toBe(0)
   expect(known(unmarkDone(progress, 'vocabulary-home'))).toBe(0)

@@ -4,7 +4,7 @@ id: conversation-a1-prepositions
 kind: conversation
 level: A1
 chapter: a1-prepositions
-status: coming-soon
+status: published
 title:
   en: "To the lake on Saturday"
   fa: "شنبه با دوچرخه تا دریاچه"
@@ -18,3 +18,121 @@ setting:
 speakers:
   - { name: Tara, voice: mia }
   - { name: Malte, voice: klaus }
+
+lines:
+  - speaker: Malte
+    de: Hallo, Tara! Wohin gehst du jetzt? Nach Hause?
+    en: Hello, Tara! Where are you going now? Home?
+    fa: سلام، تارا! حالا کجا می‌روی؟ خانه؟
+  - speaker: Tara
+    de: Ja, nach der Schule gehe ich immer nach Hause. Ich wohne im Ahornweg.
+    en: Yes, after school I always go home. I live in Ahornweg.
+    fa: بله، بعد از مدرسه همیشه به خانه می‌روم. خانه‌ام در آهورن‌وگ است.
+  - speaker: Malte
+    de: Im Ahornweg, bei der Bäckerei? Ich wohne in der Uferstraße!
+    en: In Ahornweg, near the bakery? I live in Uferstraße!
+    fa: در آهورن‌وگ، نزدیک نانوایی؟ خانهٔ من در اوفراشتراسه است!
+  - speaker: Tara
+    de: Das ist ja nicht weit vom Ahornweg!
+    en: But that is not far from Ahornweg!
+    fa: آن‌جا که از آهورن‌وگ دور نیست!
+  - speaker: Malte
+    de: Am Samstag fahre ich mit Freunden zum See. Kommst du mit?
+    en: On Saturday I am going to the lake with friends. Are you coming along?
+    fa: شنبه با دوستانم به دریاچه می‌روم. تو هم می‌آیی؟
+  - speaker: Tara
+    de: Gern! Fahrt ihr mit dem Bus?
+    en: Gladly! Are you going by bus?
+    fa: با کمال میل! با اتوبوس می‌روید؟
+  - speaker: Malte
+    de: Nein, mit dem Fahrrad. Wir treffen uns um zehn Uhr vor der Bäckerei.
+    en: No, by bicycle. We meet at ten o'clock in front of the bakery.
+    fa: نه، با دوچرخه. ساعت ده جلوی نانوایی همدیگر را می‌بینیم.
+  - speaker: Tara
+    de: Gut. Und wie lange bleiben wir am See?
+    en: Good. And how long do we stay at the lake?
+    fa: خوب. چقدر کنار دریاچه می‌مانیم؟
+  - speaker: Malte
+    de: Von elf bis vier Uhr. Bring bitte etwas zu essen mit!
+    en: From eleven to four o'clock. Please bring something to eat!
+    fa: از ساعت یازده تا چهار. لطفاً چیزی برای خوردن بیاور!
+  - speaker: Tara
+    de: Das mache ich. Dann bis Samstag um zehn!
+    en: I will. See you on Saturday at ten, then!
+    fa: حتماً می‌آورم. پس تا شنبه ساعت ده!
+
+newWords:
+  - word: weit
+    meaning:
+      en: far
+      fa: دور
+    definition: Der Weg ist lang, der Ort ist nicht hier in der Nähe.
+
+names: [Ahornweg, Uferstraße]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: Where does Tara live?
+      fa: خانهٔ تارا کجاست؟
+      de: Wo wohnt Tara?
+    options:
+      - { en: In Ahornweg, fa: در آهورن‌وگ, de: Im Ahornweg }
+      - { en: In Uferstraße, fa: در اوفراشتراسه, de: In der Uferstraße }
+      - { en: By the lake, fa: کنار دریاچه, de: Am See }
+    answer: Im Ahornweg
+    line: 2
+    explanation:
+      en: Tara says *Ich wohne im Ahornweg.* It is Malte who lives in *Uferstraße*.
+      fa: تارا می‌گوید *Ich wohne im Ahornweg.* مالته است که در *Uferstraße* زندگی می‌کند.
+      de: Tara sagt *Ich wohne im Ahornweg.* Malte wohnt in der Uferstraße.
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: Malte goes to the lake alone on Saturday.
+      fa: مالته شنبه تنها به دریاچه می‌رود.
+      de: Malte fährt am Samstag allein zum See.
+    answer: false
+    line: 5
+    explanation:
+      en: Malte says *Am Samstag fahre ich mit Freunden zum See.* The words *mit Freunden* mean that friends go with him.
+      fa: مالته می‌گوید *Am Samstag fahre ich mit Freunden zum See.* عبارت *mit Freunden* یعنی دوستانش همراهش هستند.
+      de: Malte sagt *Am Samstag fahre ich mit Freunden zum See.* Er fährt also nicht allein.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: How do they get to the lake?
+      fa: با چه وسیله‌ای به دریاچه می‌روند؟
+      de: Wie fahren sie zum See?
+    options:
+      - { en: By bicycle, fa: با دوچرخه, de: Mit dem Fahrrad }
+      - { en: By bus, fa: با اتوبوس, de: Mit dem Bus }
+      - { en: By train, fa: با قطار, de: Mit dem Zug }
+    answer: Mit dem Fahrrad
+    line: 7
+    explanation:
+      en: Tara asks *Fahrt ihr mit dem Bus?* and Malte answers *Nein, mit dem Fahrrad.*
+      fa: تارا می‌پرسد *Fahrt ihr mit dem Bus?* و مالته جواب می‌دهد *Nein, mit dem Fahrrad.*
+      de: Tara fragt *Fahrt ihr mit dem Bus?* und Malte antwortet *Nein, mit dem Fahrrad.*
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: They stay at the lake until four o'clock.
+      fa: تا ساعت چهار کنار دریاچه می‌مانند.
+      de: Sie bleiben bis vier Uhr am See.
+    answer: true
+    line: 9
+    explanation:
+      en: Tara asks how long they stay, and Malte answers *Von elf bis vier Uhr.* The word *bis* gives the end.
+      fa: تارا می‌پرسد چقدر می‌مانند و مالته جواب می‌دهد *Von elf bis vier Uhr.* کلمهٔ *bis* آخر این مدت را نشان می‌دهد.
+      de: Tara fragt, wie lange sie bleiben, und Malte antwortet *Von elf bis vier Uhr.* Das Wort *bis* nennt das Ende.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 4ba4d7d6
+      i2: 97698fd4
+      i3: "77307899"
+      i4: 2e4e18a3

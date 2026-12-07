@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import { dayOf } from '../../src/app/today.ts'
 import { REVIEW_SETTINGS } from '../../src/learning-engine/index.ts'
 import { readsLeftToRight } from './direction.ts'
 import {
@@ -9,6 +10,7 @@ import {
   sessionResult,
   startPractice,
   startWithProgress,
+  startWithSaved,
 } from './saved-progress.ts'
 import {
   answerAndGoOn,
@@ -120,8 +122,8 @@ test('a learner finishes a vocabulary topic with one word missed; the next day t
   await openTree(page)
   await expect(startPractice(page)).toHaveCount(0)
 
-  // Two days later the words that were not missed are due: thirteen of the fourteen.
-  await page.clock.setFixedTime(morningOf(3))
+  // A week after the round the words that were not missed are due: thirteen of the fourteen.
+  await page.clock.setFixedTime(morningOf(7))
   await openTree(page)
   await expect(nextTopic(page)).toContainText(WORDS.due(13))
 })
@@ -230,6 +232,53 @@ test('after a week away the session is as short as on any day', async ({ page })
   await expect(page.getByText(ENGLISH.questionOf(1, 30))).toBeVisible()
 })
 
+test('progress saved while review had a gap of 3 days: each word is due on the day that was saved, and comes back after today’s gaps', async ({
+  page,
+}) => {
+  // As version 5 of the app saved it on day 0, never written by today's code. "Stuhl" was missed that day and is due
+  // the next day; "Tisch" entered review that day and waits 3 days; "Lampe" was right two days before and waits 7.
+  const day = dayOf(morningOf(0))
+  const saved = `{"version":5,"nodes":{"${VOCABULARY_NODE}":{"done":true,"attempts":1}},"officialExams":{},"mockExams":[],"voice":"mia","review":{"${VOCABULARY_NODE}":{"words":{"Stuhl":[0,${day + 1},0,${day}],"Tisch":[1,${day + 3}],"Lampe":[2,${day + 5},1,${day - 2}]},"round":${day}}},"heard":[],"days":[]}`
+  await page.clock.setFixedTime(morningOf(0))
+  await startWithSaved(page, saved)
+  await expect(nextTopic(page)).toBeVisible()
+  await expect(startPractice(page)).toHaveCount(0)
+
+  // Each word comes on its saved day, not earlier and not later.
+  for (const [later, due] of [
+    [1, 1],
+    [2, 1],
+    [3, 2],
+    [4, 2],
+    [5, 3],
+  ] as const) {
+    await page.clock.setFixedTime(morningOf(later))
+    await openTree(page)
+    await expect(nextTopic(page)).toContainText(WORDS.due(due))
+  }
+
+  // All three are answered right on day 5.
+  await startPractice(page).click()
+  const asked = await takeTest(page, () => 'right', { node: VOCABULARY_NODE })
+  expect(asked.map((question) => ('word' in question ? question.word : '')).sort()).toEqual(['Lampe', 'Stuhl', 'Tisch'])
+  await backToTree(page)
+  await expect(startPractice(page)).toHaveCount(0)
+
+  // The missed word comes back after 7 days; the other two wait 21, and no word comes after 3.
+  for (const [later, due] of [
+    [8, 0],
+    [11, 0],
+    [12, 1],
+    [25, 1],
+    [26, 3],
+  ] as const) {
+    await page.clock.setFixedTime(morningOf(later))
+    await openTree(page)
+    if (due === 0) await expect(startPractice(page)).toHaveCount(0)
+    else await expect(nextTopic(page)).toContainText(WORDS.due(due))
+  }
+})
+
 test('today’s practice opened with nothing due says so and offers the next topic', async ({ page }) => {
   await page.goto('./#/practice')
 
@@ -246,7 +295,7 @@ test('today’s practice opened with nothing due says so and offers the next top
 test('un-marking a vocabulary topic takes its words out of today’s practice', async ({ page }) => {
   await page.clock.setFixedTime(morningOf(0))
   await finishVocabularyMissing(page, 1)
-  await page.clock.setFixedTime(morningOf(3))
+  await page.clock.setFixedTime(morningOf(7))
   await openTree(page)
   await expect(nextTopic(page)).toContainText(WORDS.due(14))
 

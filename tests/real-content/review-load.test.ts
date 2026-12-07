@@ -12,9 +12,14 @@
  * as a node check. The tree as it is published is what a learner finds
  * today. Once every conversation is published, the two are the same tree.
  *
+ * The bound is held for the learner of spec #233 and for no other. A learner
+ * who does every conversation beside the two nodes of the day is at the
+ * bound and not under it (99 to 102 questions a day, by the dice): the
+ * simulation prints that learner too, and no test holds it.
+ *
  * `pnpm simulate:review-load` prints the same numbers, with the conversations
  * in (`--written-only` leaves out those still to be written), and takes
- * other settings to try (`--gaps 1,7,21,60`).
+ * other settings to try (`--gaps 1,3,7,21,60`).
  *
  * The numbers move a little when words or nodes are added, and with every
  * change to what the learning engine does in a round or a session: the
@@ -39,11 +44,11 @@ import {
 const realContent = path.join(fileURLToPath(new URL('../..', import.meta.url)), 'content')
 
 /**
- * The settings proposed in the comment on #233, because the gaps of the spec
- * do not meet the bound: the same settings without the gap of 3 days. What
- * was not missed is then first asked after 7 days.
+ * The settings as spec #233 was written, with a gap of 3 days after the
+ * first: what was not missed was first asked after 3 days. They were in force
+ * until 2026-12-07. One test below keeps them, to say why they went.
  */
-const PROPOSED: ReviewSettings = { ...REVIEW_SETTINGS, gaps: [1, 7, 21, 60] }
+const WITH_THE_GAP_OF_3_DAYS: ReviewSettings = { ...REVIEW_SETTINGS, gaps: [1, 3, 7, 21, 60] }
 
 /** The tree as it is published, and the tree with every conversation in, written or still to come. */
 let published: SimulatedNode[]
@@ -90,21 +95,24 @@ test('in 180 days the learner does 360 nodes of the real tree, conversations amo
   expect(load.conversations.average).toBeLessThan(load.averageOf['node-check'])
 })
 
-// The gaps of spec #233 (1, 3, 7, 21, 60) bring well over a hundred questions a day: with these dice 134.3 with
-// the conversations in (10.9 of them from the checks of conversations) and 147.9 on the tree as it is published,
-// where the proposed gaps bring 81.3 and 91.2. With the conversations in, the learner reaches fewer of the other
-// nodes in 180 days, 305 in place of 360, which is why that number is the lower one. The gaps stay in force until
-// the proposal on #233 is decided; this test then loses its `.fails`, and the test of the proposal below goes.
-test.fails('the settings in force hold the average of the questions due per day under the bound', () => {
+// The gaps in force (1, 7, 21, 60, then every 120) bring, with the dice of seed 1, 81.3 questions a day with the
+// conversations in (5.8 of them from the checks of conversations) and 91.3 on the tree as it was published on
+// 2026-12-07, with three conversations. With the conversations in, the learner reaches fewer of the other nodes
+// in 180 days, 305 in place of 360, which is why that number is the lower one. The second number comes down to
+// the first as the conversations are published.
+test('the settings in force hold the average of the questions due per day under the bound, whatever the dice', () => {
+  expect(REVIEW_SETTINGS.gaps).toEqual([1, 7, 21, 60])
   for (const tree of [withConversations, published]) {
-    expect(loadOn(tree, REVIEW_SETTINGS).average).toBeLessThan(REVIEW_LOAD_BOUND)
+    for (const seed of [1, 2, 3]) {
+      expect(loadOn(tree, REVIEW_SETTINGS, seed).average).toBeLessThan(REVIEW_LOAD_BOUND)
+    }
   }
 })
 
-test('the proposed settings, without the gap of 3 days, hold the average under the bound, whatever the dice', () => {
+// Why the gap of 3 days went (the decision of 2026-12-07 on #233): with it, the same learner had 134.3 questions a
+// day with the conversations in and 147.9 on the tree as it was published.
+test('with the gap of 3 days that spec #233 was written with, the average is over the bound on both trees', () => {
   for (const tree of [withConversations, published]) {
-    for (const seed of [1, 2, 3]) {
-      expect(loadOn(tree, PROPOSED, seed).average).toBeLessThan(REVIEW_LOAD_BOUND)
-    }
+    expect(loadOn(tree, WITH_THE_GAP_OF_3_DAYS).average).toBeGreaterThan(REVIEW_LOAD_BOUND)
   }
 })
