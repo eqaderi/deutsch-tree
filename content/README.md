@@ -1261,10 +1261,12 @@ A conversation is a short talk between two people that ends a chapter: the
 learner hears it, answers a few questions about it, reads it and speaks one
 of its roles. It is the fifth kind of node, `conversation`, in its own
 folder: `content/nodes/conversation/<id>.yaml`. A complete example is the
-fixture `tests/fixtures/content/nodes/conversation/conversation-fixture-basics.yaml`;
-the three samples of the real content, one of each level, are
-`conversation-a1-verbs-present.yaml`, `conversation-a2-past.yaml` and
-`conversation-b1-tenses.yaml`.
+fixture `tests/fixtures/content/nodes/conversation/conversation-fixture-basics.yaml`.
+The real content has all 70 conversations of the approved list
+(`docs/approvals/conversations.md`), written and published: 21 of A1, 20 of
+A2 and 29 of B1. The three that were written first, as the samples of their
+levels, are `conversation-a1-verbs-present.yaml`, `conversation-a2-past.yaml`
+and `conversation-b1-tenses.yaml`.
 
 ```yaml
 id: conversation-a1-cases   # "conversation-" + the id of its chapter
@@ -1275,11 +1277,10 @@ status: coming-soon         # coming-soon | published
 title: { en: …, fa: …, de: … }
 ```
 
-That is all a `coming-soon` conversation needs. The 70 conversations of the
-approved list (`docs/approvals/conversations.md`) exist as such files, each
-with its `setting` and its two `speakers` already. A person of the place who
-has no name in the list stands there by the role (`Verkäuferin`, `Kellner`)
-and gets a name, or keeps the role, when the talk is written.
+That is all a `coming-soon` conversation needs; none of the real content is
+one any more. A person of the place who has no name in the approved list
+stands among the `speakers` by the role (`Verkäuferin`, `Kellner`), unless
+the talk gives the person a name.
 
 A conversation has no `order` and no `prerequisites`: it is always the last
 node of its chapter, whatever the order numbers of the other nodes are. A chapter has one conversation at most,
@@ -1344,7 +1345,9 @@ items:
   and its Persian. The translations are plain text, as those of an example:
   no asterisks, and no Latin letter in the Persian, so a name is written in
   Persian («آنا», «برمن»). Simple German shows no translation. Numbers,
-  times and prices are written in words, as in a listening text.
+  times and prices are written in words, as in a listening text. So is a
+  level in a spoken line: `B eins`, `B zwei`, because the audio text reads
+  `B1` wrongly. An item and the `setting` are not spoken and write B1.
 - **The size follows the level** (`CONVERSATION_SIZES` in the content model):
 
   | Level | Lines | Items |

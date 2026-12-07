@@ -21,7 +21,7 @@ machine `pnpm exec playwright install chromium` for the browser tests.
 | `pnpm review:pool <id>`, `pnpm review:record <id>` | The blind review that a node needs before it is published. The steps are in [content/README.md](content/README.md). |
 | `pnpm test:unit` | All Vitest tests (`tests/**/*.test.ts`). `pnpm test:pipeline` runs only the content pipeline tests. |
 | `pnpm test:browser` | Playwright journeys (`tests/browser/*.spec.ts`) against the built site with fixture content. |
-| `pnpm simulate:review-load` | Simulates six months of a learner on the real tree, with a conversation at the end of every chapter that will have one, and prints the questions that review brings per day: the average, the highest day, each month, and how much of it the conversations bring, with whether the average is under the bound, and under it the same for a learner who does the conversations beside the day’s topics. Options try other settings. See [Review: when a learned thing comes back](#review-when-a-learned-thing-comes-back). |
+| `pnpm simulate:review-load` | Simulates six months of a learner on the real tree, with the conversation that ends every chapter of grammar, vocabulary and phrases, and prints the questions that review brings per day: the average, the highest day, each month, and how much of it the conversations bring, with whether the average is under the bound, and under it the same for a learner who does the conversations beside the day’s topics. Options try other settings. See [Review: when a learned thing comes back](#review-when-a-learned-thing-comes-back). |
 | `pnpm vocabulary:scope --lists <folder>` | Writes the vocabulary scope list from the extracted word lists, which are not in the repository. `pnpm vocabulary:approval` then rewrites the lists in `docs/approvals/vocabulary-themes.md`. See [content/README.md](content/README.md), "The vocabulary scope list". |
 | `pnpm audio:generate` | Says every German example and word of the published nodes, in both voices a learner may choose (Azure's Mia, and Piper's Thorsten until Azure's Klaus replaces him), and stores it as `content/audio/<key>.mp3`. Says only what is new or changed; stops cleanly at Azure's free limit and goes on at the next run. Needs `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION`, and Piper only for a Piper voice; nothing else does. See "Audio" below. |
 | `pnpm pack:build` | Builds a book the learner owns into one zip, `private/<id>.zip`, which the learner adds in the app; `--folder <pack folder>` zips a pack that is already built. Options and format: [docs/private-packs.md](docs/private-packs.md). See [Running the app at home](#running-the-app-at-home). |
@@ -747,6 +747,11 @@ The rules are in the learning engine, like every rule. The tree
   it reads as in progress. The node page offers it.
 - **A conversation** (spec #248) is the fifth kind of node: a short talk
   between two people that ends a chapter of grammar, vocabulary or phrases.
+  All 70 of the approved list (`docs/approvals/conversations.md`) are
+  written and published, 21 of A1, 20 of A2 and 29 of B1
+  (`tests/real-content/conversations.test.ts` holds that), so no node of
+  the real tree is coming soon: `pnpm content:check` counts 465 nodes, all
+  published.
   The index lists it as the last node of its chapter, whatever the order
   numbers of the others are (`inCurriculumOrder` in the content pipeline),
   so the next recommended node reaches it after them, and a conversation
@@ -1035,8 +1040,9 @@ questions before it is published (`pnpm review:pool`) is another thing.
   tree as spec #248 plans it: every chapter of grammar, vocabulary or
   phrases ends with a conversation, and one that is not published yet is
   counted as if it were, after the last published node of its chapter
-  (`conversationsToCome` says how many). So the load is known before the 70
-  are written. The report says how many of the done nodes are conversations
+  (`conversationsToCome` says how many). So the load was known before the 70
+  were written; all 70 are published now, and none is added. The report says
+  how many of the done nodes are conversations
   and how much of the average their checks bring
   (`ReviewLoad.conversations`).
   `pnpm simulate:review-load` runs it on the real content with the
@@ -1047,7 +1053,8 @@ questions before it is published (`pnpm review:pool`) is another thing.
   `--first 7`, `--misses 0.2`, `--sessions 1` (the learner does one session a
   day and the rest stays due); the head of `review-load-cli.ts` lists all.
   `--written-only` leaves out the conversations that are still to be
-  written. `--conversations-beside` is a learner who does each conversation
+  written: none on the real content now, so it prints the same numbers.
+  `--conversations-beside` is a learner who does each conversation
   beside the two nodes of the day (`Learner.conversationsBeside`): the same
   way through the grammar, the words and the phrases as on a tree without
   conversations, with the conversations on top. With a conversation as one
@@ -1064,7 +1071,7 @@ questions before it is published (`pnpm review:pool`) is another thing.
   | Tree with the 70 conversations in, a conversation as one of the two nodes of the day | 81.3 (seeds 2 and 3: 81.8, 83.5) | 134.3 |
   | … of that from the checks of conversations | 5.8 | 10.9 |
   | … highest day, and month 6 | 210, and 130.9 a day | 280, and 213.3 a day |
-  | Tree as published on 2026-12-07, with 3 conversations (`--written-only`) | 91.3 (seeds 2 and 3: 91.6, 93.8) | 145.9 |
+  | Tree while only the 3 samples of the conversations were published (`--written-only` then; today the tree as published is the first row) | 91.3 (seeds 2 and 3: 91.6, 93.8) | 145.9 |
   | Conversations beside the two nodes (`--conversations-beside`) | **101.9, not under the bound** (seeds 2 and 3: 100.3, 99.4) | 162.6 |
 
   The average hides the growth: in month 6 the learner of the first row
@@ -1075,7 +1082,8 @@ questions before it is published (`pnpm review:pool`) is another thing.
 - `tests/real-content/review-load.test.ts` holds the average of the
   settings in force under `REVIEW_LOAD_BOUND`, a hundred questions a day,
   on two trees and with three seeds: the tree with the 70 conversations in,
-  and the tree as it is published. A second test keeps the gaps with the
+  and the tree as it is published (one and the same tree since all 70 are
+  published). A second test keeps the gaps with the
   gap of 3 days over the bound, to say why that gap went. No test holds
   the learner with the conversations beside.
 
