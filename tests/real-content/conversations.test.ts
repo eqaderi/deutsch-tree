@@ -6,9 +6,9 @@
  * conversation in a chapter; that a chapter has one at all is a fact of the
  * plan, which only this test holds.
  *
- * Three are written so far, the samples that the learner approves by ear
- * before the rest is written. Once all 70 are written, the last test
- * becomes: every conversation is published, 21, 20 and 29 by level.
+ * The three samples were written first. The others are written in batches,
+ * so the last test holds no count of the published ones. Once all 70 are
+ * written, it becomes: every conversation is published, 21, 20 and 29 by level.
  */
 import { fileURLToPath } from 'node:url'
 import { beforeAll, expect, test } from 'vitest'
@@ -52,10 +52,9 @@ test('no exam-part chapter has a conversation', () => {
   expect(conversations.filter((node) => examChapters.includes(node.chapter))).toEqual([])
 })
 
-test('the three samples are published, one of each level, and the other 67 are coming soon', () => {
-  const published = conversations.filter((node) => node.status === 'published')
+test('the three samples are published, and every other conversation is published or still coming soon', () => {
+  const published = conversations.filter((node) => node.status === 'published').map((node) => node.id)
 
-  expect(published.map((node) => node.id)).toEqual(SAMPLES)
-  expect(published.map((node) => node.level)).toEqual(['A1', 'A2', 'B1'])
-  expect(conversations.filter((node) => node.status === 'coming-soon')).toHaveLength(67)
+  expect(published).toEqual(expect.arrayContaining(SAMPLES))
+  expect(conversations.filter((node) => node.status !== 'published' && node.status !== 'coming-soon')).toEqual([])
 })
