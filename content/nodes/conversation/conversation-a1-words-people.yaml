@@ -4,7 +4,7 @@ id: conversation-a1-words-people
 kind: conversation
 level: A1
 chapter: a1-words-people
-status: coming-soon
+status: published
 title:
   en: "Signing up for the evening course"
   fa: "ثبت‌نام در کلاس شبانه"
@@ -18,3 +18,125 @@ setting:
 speakers:
   - { name: Omid, voice: klaus }
   - { name: Sekretärin, voice: mia }
+
+lines:
+  - speaker: Omid
+    de: Guten Tag. Ist hier die Anmeldung für den Abendkurs?
+    en: Good day. Is this where I sign up for the evening course?
+    fa: روز به‌خیر. ثبت‌نام کلاس شبانه این‌جاست؟
+  - speaker: Sekretärin
+    de: Ja, hier ist das Formular. Wie ist Ihr Name, bitte?
+    en: Yes, here is the form. What is your name, please?
+    fa: بله، این هم فرم. لطفاً اسمتان را بگویید.
+  - speaker: Omid
+    de: Omid Kamali. Ich komme aus dem Iran.
+    en: Omid Kamali. I come from Iran.
+    fa: امید کمالی. اهل ایران هستم.
+  - speaker: Sekretärin
+    de: Wie buchstabieren Sie den Familiennamen?
+    en: How do you spell the family name?
+    fa: نام خانوادگی‌تان را چطور هجی می‌کنید؟
+  - speaker: Omid
+    de: K, A, M, A, L, I. Und der Vorname ist O, M, I, D.
+    en: K, A, M, A, L, I. And the first name is O, M, I, D.
+    fa: ک، ا، م، ا، ل، ی. نام کوچکم هم ا، م، ی، د است.
+  - speaker: Sekretärin
+    de: Danke. Und wie ist Ihre Adresse?
+    en: Thank you. And what is your address?
+    fa: ممنون. آدرستان چیست؟
+  - speaker: Omid
+    de: Ahornweg drei, hier in Lindenfurt.
+    en: Ahornweg three, here in Lindenfurt.
+    fa: آهورن‌وگ، پلاک سه، همین‌جا در لیندن‌فورت.
+  - speaker: Sekretärin
+    de: Sind Sie verheiratet?
+    en: Are you married?
+    fa: متأهل هستید؟
+  - speaker: Omid
+    de: Ja. Meine Frau und ich haben zwei Kinder.
+    en: Yes. My wife and I have two children.
+    fa: بله. من و همسرم دو بچه داریم.
+  - speaker: Sekretärin
+    de: Gut, Herr Kamali. Sie unterschreiben bitte hier.
+    en: Good, Herr Kamali. Please sign here.
+    fa: بسیار خوب، آقای کمالی. لطفاً این‌جا را امضا کنید.
+
+newWords:
+  - word: Abendkurs
+    meaning:
+      en: evening course
+      fa: کلاس شبانه
+    definition: ein Kurs, der am Abend ist
+
+names: [Kamali, Ahornweg, Lindenfurt]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: Where does Omid come from?
+      fa: امید اهل کجاست؟
+      de: Woher kommt Omid?
+    options:
+      - { en: From Iran, fa: از ایران, de: Aus dem Iran }
+      - { en: From Spain, fa: از اسپانیا, de: Aus Spanien }
+      - { en: From Turkey, fa: از ترکیه, de: Aus der Türkei }
+    answer: Aus dem Iran
+    line: 3
+    explanation:
+      en: Omid says *Omid Kamali. Ich komme aus dem Iran.* Lindenfurt is where he lives now.
+      fa: امید می‌گوید *Omid Kamali. Ich komme aus dem Iran.* لیندن‌فورت جایی است که حالا در آن زندگی می‌کند.
+      de: Omid sagt *Omid Kamali. Ich komme aus dem Iran.* In Lindenfurt wohnt er jetzt.
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: What is Omid's address?
+      fa: آدرس امید چیست؟
+      de: Wie ist Omids Adresse?
+    options:
+      - { en: Ahornweg 3, fa: آهورن‌وگ، پلاک سه, de: Ahornweg drei }
+      - { en: Ahornweg 13, fa: آهورن‌وگ، پلاک سیزده, de: Ahornweg dreizehn }
+      - { en: Bahnhofstraße 3, fa: خیابان بانهوف، پلاک سه, de: Bahnhofstraße drei }
+    answer: Ahornweg drei
+    line: 7
+    explanation:
+      en: Omid says *Ahornweg drei, hier in Lindenfurt.* The street comes first and the number of the house after it.
+      fa: امید می‌گوید *Ahornweg drei, hier in Lindenfurt.* در آلمانی اول نام خیابان می‌آید و بعد شمارهٔ خانه.
+      de: Omid sagt *Ahornweg drei, hier in Lindenfurt.* Zuerst kommt die Straße, dann die Hausnummer.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: How many children does Omid have?
+      fa: امید چند بچه دارد؟
+      de: Wie viele Kinder hat Omid?
+    options:
+      - { en: None, fa: هیچ, de: Keine }
+      - { en: Two, fa: دو تا, de: Zwei }
+      - { en: Three, fa: سه تا, de: Drei }
+    answer: Zwei
+    line: 9
+    explanation:
+      en: Omid says *Meine Frau und ich haben zwei Kinder.*
+      fa: امید می‌گوید *Meine Frau und ich haben zwei Kinder.*
+      de: Omid sagt *Meine Frau und ich haben zwei Kinder.*
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: At the end Omid is asked to sign the form.
+      fa: در آخر از امید می‌خواهند فرم را امضا کند.
+      de: Am Ende soll Omid das Formular unterschreiben.
+    answer: true
+    line: 10
+    explanation:
+      en: The secretary says *Sie unterschreiben bitte hier.* With *Sie* she speaks to Omid, so it is he who signs.
+      fa: منشی می‌گوید *Sie unterschreiben bitte hier.* منظور از *Sie* خود امید است، پس او باید امضا کند.
+      de: Die Sekretärin sagt *Sie unterschreiben bitte hier.* Mit *Sie* meint sie Omid.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 64dffeb3
+      i2: f8626f7d
+      i3: 9e66b859
+      i4: 1f5bbd57

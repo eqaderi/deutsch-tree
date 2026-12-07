@@ -4,7 +4,7 @@ id: conversation-a2-words-small-words
 kind: conversation
 level: A2
 chapter: a2-words-small-words
-status: coming-soon
+status: published
 title:
   en: "A young cook in Switzerland"
   fa: "آشپز جوان در سوئیس"
@@ -18,3 +18,147 @@ setting:
 speakers:
   - { name: Tara, voice: mia }
   - { name: Herr Jansen, voice: klaus }
+
+lines:
+  - speaker: Tara
+    de: Herr Jansen, wo haben Sie eigentlich kochen gelernt?
+    en: Herr Jansen, where did you actually learn to cook?
+    fa: آقای یانسن، راستی آشپزی را کجا یاد گرفتید؟
+  - speaker: Herr Jansen
+    de: In Hamburg. Aber meine erste Stelle als Koch war in einem Hotel in der Schweiz.
+    en: In Hamburg. But my first job as a cook was in a hotel in Switzerland.
+    fa: در هامبورگ. ولی اولین کارم به‌عنوان آشپز در هتلی در سوئیس بود.
+  - speaker: Tara
+    de: In der Schweiz! Hat am Anfang alles geklappt?
+    en: In Switzerland! Did everything go well at the start?
+    fa: در سوئیس! اولش همه‌چیز خوب پیش رفت؟
+  - speaker: Herr Jansen
+    de: Nein, gar nicht. Am ersten Tag habe ich Zucker in die Suppe gegeben, nicht Salz.
+    en: No, not at all. On the first day I put sugar in the soup, not salt.
+    fa: نه، اصلاً. روز اول به‌جای نمک، شکر در سوپ ریختم.
+  - speaker: Tara
+    de: Zucker in die Suppe? Was ist dann passiert?
+    en: Sugar in the soup? What happened then?
+    fa: شکر در سوپ؟ بعد چه شد؟
+  - speaker: Herr Jansen
+    de: Der Chef hat sie probiert und war sehr böse. Ich musste alles noch einmal kochen.
+    en: The boss tasted it and was very angry. I had to cook everything again.
+    fa: رئیس آن را چشید و خیلی عصبانی شد. مجبور شدم همه را دوباره بپزم.
+  - speaker: Tara
+    de: Konnten Sie damals oft nach Hause fahren?
+    en: Could you often go home in those days?
+    fa: آن زمان می‌توانستید زیاد به خانه بروید؟
+  - speaker: Herr Jansen
+    de: Nein, nur zweimal im Jahr. Die Fahrt war zu lang, und ich hatte nicht genug Geld.
+    en: No, only twice a year. The journey was too long, and I did not have enough money.
+    fa: نه، فقط سالی دو بار. راه خیلی طولانی بود و پول کافی هم نداشتم.
+  - speaker: Tara
+    de: Mussten Sie dort viel arbeiten?
+    en: Did you have to work a lot there?
+    fa: آن‌جا باید زیاد کار می‌کردید؟
+  - speaker: Herr Jansen
+    de: Ja, meistens von morgens bis abends. Manchmal war ich sogar nachts noch in der Küche.
+    en: Yes, mostly from morning till evening. Sometimes I was still in the kitchen even at night.
+    fa: بله، بیشتر وقت‌ها از صبح تا سر شب. گاهی حتی دیروقت شب هم هنوز در آشپزخانه بودم.
+  - speaker: Tara
+    de: Und warum sind Sie später nach Österreich gegangen?
+    en: And why did you go to Austria later?
+    fa: و چرا بعداً به اتریش رفتید؟
+  - speaker: Herr Jansen
+    de: Ein Hotel in Österreich hat einen Koch gesucht. Außerdem wollte ich noch ein anderes Land sehen.
+    en: A hotel in Austria was looking for a cook. Besides, I wanted to see one more country.
+    fa: هتلی در اتریش دنبال آشپز می‌گشت. علاوه بر این، می‌خواستم یک کشور دیگر را هم ببینم.
+  - speaker: Tara
+    de: Kochen Sie die Suppe von damals manchmal noch?
+    en: Do you still cook the soup from back then sometimes?
+    fa: هنوز هم گاهی همان سوپ آن زمان را می‌پزید؟
+  - speaker: Herr Jansen
+    de: Ja, aber heute nehme ich immer Salz.
+    en: Yes, but today I always take salt.
+    fa: بله، ولی حالا همیشه نمک می‌ریزم.
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: Where was Herr Jansen's first job as a cook?
+      fa: اولین کار آقای یانسن به‌عنوان آشپز کجا بود؟
+      de: Wo war die erste Stelle von Herrn Jansen als Koch?
+    options:
+      - { en: In a hotel in Switzerland, fa: در هتلی در سوئیس, de: In einem Hotel in der Schweiz }
+      - { en: In a restaurant in Hamburg, fa: در رستورانی در هامبورگ, de: In einem Restaurant in Hamburg }
+      - { en: In a hotel in Austria, fa: در هتلی در اتریش, de: In einem Hotel in Österreich }
+    answer: In einem Hotel in der Schweiz
+    line: 2
+    explanation:
+      en: Herr Jansen says *Aber meine erste Stelle als Koch war in einem Hotel in der Schweiz.* In Hamburg he learned to cook.
+      fa: آقای یانسن می‌گوید *Aber meine erste Stelle als Koch war in einem Hotel in der Schweiz.* او در هامبورگ آشپزی یاد گرفته است.
+      de: Herr Jansen sagt *Aber meine erste Stelle als Koch war in einem Hotel in der Schweiz.* In Hamburg hat er kochen gelernt.
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: What went wrong on the first day?
+      fa: روز اول چه اشتباهی پیش آمد؟
+      de: Was hat am ersten Tag nicht geklappt?
+    options:
+      - { en: He put sugar in the soup., fa: در سوپ شکر ریخت., de: Er hat Zucker in die Suppe gegeben. }
+      - { en: He came too late., fa: دیر رسید., de: Er ist zu spät gekommen. }
+      - { en: The soup was cold., fa: سوپ سرد بود., de: Die Suppe war kalt. }
+    answer: Er hat Zucker in die Suppe gegeben.
+    line: 4
+    explanation:
+      en: Herr Jansen says *Am ersten Tag habe ich Zucker in die Suppe gegeben, nicht Salz.* He had to cook everything again.
+      fa: آقای یانسن می‌گوید *Am ersten Tag habe ich Zucker in die Suppe gegeben, nicht Salz.* او مجبور شد همه را دوباره بپزد.
+      de: Herr Jansen sagt *Am ersten Tag habe ich Zucker in die Suppe gegeben, nicht Salz.* Er musste alles noch einmal kochen.
+  - id: i3
+    type: richtig-falsch
+    prompt:
+      en: In those days Herr Jansen could go home every month.
+      fa: آقای یانسن آن زمان می‌توانست هر ماه به خانه برود.
+      de: Herr Jansen konnte damals jeden Monat nach Hause fahren.
+    answer: false
+    line: 8
+    explanation:
+      en: Herr Jansen says *Nein, nur zweimal im Jahr.* The journey was too long, and he did not have enough money.
+      fa: آقای یانسن می‌گوید *Nein, nur zweimal im Jahr.* راه خیلی طولانی بود و او پول کافی نداشت.
+      de: Herr Jansen sagt *Nein, nur zweimal im Jahr.* Die Fahrt war zu lang, und er hatte nicht genug Geld.
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: Sometimes Herr Jansen was still in the kitchen at night.
+      fa: آقای یانسن گاهی دیروقت شب هم هنوز در آشپزخانه بود.
+      de: Manchmal war Herr Jansen auch nachts noch in der Küche.
+    answer: true
+    line: 10
+    explanation:
+      en: Herr Jansen says *Manchmal war ich sogar nachts noch in der Küche.* Mostly he worked from morning till evening.
+      fa: آقای یانسن می‌گوید *Manchmal war ich sogar nachts noch in der Küche.* بیشتر وقت‌ها از صبح تا سر شب کار می‌کرد.
+      de: Herr Jansen sagt *Manchmal war ich sogar nachts noch in der Küche.* Meistens hat er von morgens bis abends gearbeitet.
+  - id: i5
+    type: multiple-choice
+    prompt:
+      en: Why did Herr Jansen go to Austria?
+      fa: چرا آقای یانسن به اتریش رفت؟
+      de: Warum ist Herr Jansen nach Österreich gegangen?
+    options:
+      - en: A hotel there was looking for a cook.
+        fa: هتلی در آن‌جا دنبال آشپز می‌گشت.
+        de: Ein Hotel dort hat einen Koch gesucht.
+      - { en: His family lived there., fa: خانواده‌اش آن‌جا زندگی می‌کرد., de: Seine Familie hat dort gewohnt. }
+      - { en: He wanted to learn to cook there., fa: می‌خواست آن‌جا آشپزی یاد بگیرد., de: Er wollte dort kochen lernen. }
+    answer: Ein Hotel dort hat einen Koch gesucht.
+    line: 12
+    explanation:
+      en: Herr Jansen says *Ein Hotel in Österreich hat einen Koch gesucht.* Besides, he wanted to see one more country.
+      fa: آقای یانسن می‌گوید *Ein Hotel in Österreich hat einen Koch gesucht.* علاوه بر این، می‌خواست یک کشور دیگر را هم ببیند.
+      de: Herr Jansen sagt *Ein Hotel in Österreich hat einen Koch gesucht.* Außerdem wollte er noch ein anderes Land sehen.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: e9ea4f33
+      i2: 00d149fe
+      i3: 04d019e4
+      i4: f4284a6e
+      i5: ec7163c1
