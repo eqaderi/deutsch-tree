@@ -1,6 +1,6 @@
 # Conversations: for your approval
 
-Status: **waiting for the learner's approval.** Nothing here is final until you say so. No conversation is written before that, and the 70 "coming soon" conversations are put into the tree only after it.
+Status: **approved by the learner on 2026-12-07**: the cast, the 70 rows, the three samples (rows 1, 22 and 42) and the judgment calls at the end, as listed here. A later change to the cast or to a row needs a new yes.
 
 This document lists the 70 conversations of the tree, one for the end of every chapter of grammar, vocabulary and phrases, and the few people who speak in them. It belongs to ticket A of spec #248 ("Conversations: one short talk to hear, read and speak at the end of every chapter"). The list decides only who speaks, where, and what happens. The German lines, the translations and the questions are written later, each conversation with its own blind review.
 
