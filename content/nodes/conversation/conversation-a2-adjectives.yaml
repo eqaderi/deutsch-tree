@@ -4,7 +4,7 @@ id: conversation-a2-adjectives
 kind: conversation
 level: A2
 chapter: a2-adjectives
-status: coming-soon
+status: published
 title:
   en: "A bicycle from the flea market"
   fa: "دوچرخه‌ای از بازار اجناس دست‌دوم"
@@ -18,3 +18,141 @@ setting:
 speakers:
   - { name: Omid, voice: klaus }
   - { name: Verkäuferin, voice: mia }
+
+lines:
+  - speaker: Omid
+    de: Guten Tag. Ich suche ein gutes Fahrrad für meinen Sohn.
+    en: Hello. I am looking for a good bicycle for my son.
+    fa: روز بخیر. برای پسرم دنبال یک دوچرخهٔ خوب می‌گردم.
+  - speaker: Verkäuferin
+    de: Guten Tag. Ich habe zwei schöne Fahrräder für Kinder, das rote hier und das blaue dort.
+    en: Hello. I have two nice bicycles for children, the red one here and the blue one there.
+    fa: روز بخیر. دو دوچرخهٔ قشنگ بچگانه دارم، این قرمز و آن آبی.
+  - speaker: Omid
+    de: Welches ist billiger?
+    en: Which one is cheaper?
+    fa: کدام ارزان‌تر است؟
+  - speaker: Verkäuferin
+    de: Das blaue. Es kostet dreißig Euro, das rote kostet fünfundvierzig.
+    en: The blue one. It costs thirty euros, the red one costs forty-five.
+    fa: آبی. قیمتش سی یورو است و قرمز چهل‌وپنج یورو.
+  - speaker: Omid
+    de: Warum ist das rote teurer?
+    en: Why is the red one more expensive?
+    fa: چرا قرمز گران‌تر است؟
+  - speaker: Verkäuferin
+    de: Es ist leichter als das blaue und hat ein neues Licht.
+    en: It is lighter than the blue one and has a new light.
+    fa: از آبی سبک‌تر است و چراغش هم نو است.
+  - speaker: Omid
+    de: Moment, bitte. Beim blauen Fahrrad ist das Licht kaputt.
+    en: One moment, please. On the blue bicycle the light is broken.
+    fa: یک لحظه، لطفاً. چراغ دوچرخهٔ آبی خراب است.
+  - speaker: Verkäuferin
+    de: Ach, das habe ich nicht gesehen! Sie haben gute Augen.
+    en: Oh, I did not see that! You have good eyes.
+    fa: ای وای، آن را ندیده بودم! چشم‌های تیزی دارید.
+  - speaker: Omid
+    de: Ich repariere jeden Tag Autos. Ich nehme das rote, es gefällt mir am besten.
+    en: I repair cars every day. I will take the red one, I like it best.
+    fa: من هر روز ماشین تعمیر می‌کنم. قرمز را برمی‌دارم، از همه بیشتر از آن خوشم می‌آید.
+  - speaker: Verkäuferin
+    de: Gern. Das sind dann fünfundvierzig Euro.
+    en: With pleasure. That is forty-five euros then.
+    fa: حتماً. پس می‌شود چهل‌وپنج یورو.
+  - speaker: Omid
+    de: Das ist ziemlich teuer für ein altes Fahrrad. Vierzig Euro?
+    en: That is rather expensive for an old bicycle. Forty euros?
+    fa: برای یک دوچرخهٔ کهنه نسبتاً گران است. چهل یورو؟
+  - speaker: Verkäuferin
+    de: Gut, vierzig Euro. Sind Sie jetzt zufrieden?
+    en: All right, forty euros. Are you content now?
+    fa: باشد، چهل یورو. حالا راضی هستید؟
+  - speaker: Omid
+    de: Ja, mit dem Preis bin ich sehr zufrieden. Vielen Dank!
+    en: Yes, I am very content with the price. Thank you very much!
+    fa: بله، از قیمت خیلی راضی‌ام. خیلی ممنون!
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: Which bicycle is cheaper?
+      fa: کدام دوچرخه ارزان‌تر است؟
+      de: Welches Fahrrad ist billiger?
+    options:
+      - { en: The blue one, fa: دوچرخهٔ آبی, de: Das blaue }
+      - { en: The red one, fa: دوچرخهٔ قرمز, de: Das rote }
+      - { en: Both cost the same., fa: قیمت هر دو یکی است., de: Beide kosten gleich viel. }
+    answer: Das blaue
+    line: 4
+    explanation:
+      en: The woman says *Das blaue. Es kostet dreißig Euro, das rote kostet fünfundvierzig.* Thirty euros is less than forty-five.
+      fa: خانم فروشنده می‌گوید *Das blaue. Es kostet dreißig Euro, das rote kostet fünfundvierzig.* سی یورو کمتر از چهل‌وپنج یورو است.
+      de: Die Verkäuferin sagt *Das blaue. Es kostet dreißig Euro, das rote kostet fünfundvierzig.* Dreißig Euro sind weniger als fünfundvierzig.
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: Why is the red bicycle more expensive?
+      fa: چرا دوچرخهٔ قرمز گران‌تر است؟
+      de: Warum ist das rote Fahrrad teurer?
+    options:
+      - { en: It is lighter and has a new light., fa: سبک‌تر است و چراغ نو دارد., de: Es ist leichter und hat ein neues Licht. }
+      - { en: It is bigger., fa: بزرگ‌تر است., de: Es ist größer. }
+      - { en: It is completely new., fa: کاملاً نو است., de: Es ist ganz neu. }
+    answer: Es ist leichter und hat ein neues Licht.
+    line: 6
+    explanation:
+      en: The woman says *Es ist leichter als das blaue und hat ein neues Licht.* Only the light is new, the bicycle itself is old.
+      fa: خانم فروشنده می‌گوید *Es ist leichter als das blaue und hat ein neues Licht.* فقط چراغش نو است و خود دوچرخه کهنه است.
+      de: Die Verkäuferin sagt *Es ist leichter als das blaue und hat ein neues Licht.* Nur das Licht ist neu, das Fahrrad ist alt.
+  - id: i3
+    type: richtig-falsch
+    prompt:
+      en: On the red bicycle the light is broken.
+      fa: چراغ دوچرخهٔ قرمز خراب است.
+      de: Beim roten Fahrrad ist das Licht kaputt.
+    answer: false
+    line: 7
+    explanation:
+      en: Omid says *Beim blauen Fahrrad ist das Licht kaputt.* The red one has a new light.
+      fa: امید می‌گوید *Beim blauen Fahrrad ist das Licht kaputt.* چراغ دوچرخهٔ قرمز نو است.
+      de: Omid sagt *Beim blauen Fahrrad ist das Licht kaputt.* Das rote hat ein neues Licht.
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: Which bicycle does Omid take?
+      fa: امید کدام دوچرخه را برمی‌دارد؟
+      de: Welches Fahrrad nimmt Omid?
+    options:
+      - { en: The red one, fa: دوچرخهٔ قرمز, de: Das rote }
+      - { en: The blue one, fa: دوچرخهٔ آبی, de: Das blaue }
+      - { en: Neither, fa: هیچ‌کدام, de: Keins }
+    answer: Das rote
+    line: 9
+    explanation:
+      en: Omid says *Ich nehme das rote, es gefällt mir am besten.* The blue one is cheaper, but its light is broken.
+      fa: امید می‌گوید *Ich nehme das rote, es gefällt mir am besten.* دوچرخهٔ آبی ارزان‌تر است، ولی چراغش خراب است.
+      de: Omid sagt *Ich nehme das rote, es gefällt mir am besten.* Das blaue ist billiger, aber das Licht ist kaputt.
+  - id: i5
+    type: richtig-falsch
+    prompt:
+      en: In the end Omid pays forty euros.
+      fa: امید در آخر چهل یورو می‌پردازد.
+      de: Am Ende bezahlt Omid vierzig Euro.
+    answer: true
+    line: 12
+    explanation:
+      en: Omid asks *Vierzig Euro?* and the woman answers *Gut, vierzig Euro.* At first she wanted forty-five.
+      fa: امید می‌پرسد *Vierzig Euro?* و خانم فروشنده جواب می‌دهد *Gut, vierzig Euro.* اول چهل‌وپنج یورو می‌خواست.
+      de: Omid fragt *Vierzig Euro?* und die Verkäuferin antwortet *Gut, vierzig Euro.* Zuerst wollte sie fünfundvierzig.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 68a6d48e
+      i2: 1efe88d0
+      i3: 39c910e9
+      i4: 93268c5c
+      i5: 179a8cc9
