@@ -4,7 +4,7 @@ id: conversation-a1-word-building
 kind: conversation
 level: A1
 chapter: a1-word-building
-status: coming-soon
+status: published
 title:
   en: "The notice on the stairs"
   fa: "اطلاعیهٔ راه‌پله"
@@ -18,3 +18,131 @@ setting:
 speakers:
   - { name: Nasrin, voice: mia }
   - { name: Herr Jansen, voice: klaus }
+
+lines:
+  - speaker: Nasrin
+    de: "Guten Abend, Herr Jansen. Hier hängt ein Zettel von der Vermieterin."
+    en: "Good evening, Mr Jansen. There is a notice of the landlady here."
+    fa: "شب بخیر، آقای یانسن. این‌جا اطلاعیه‌ای از صاحب‌خانه زده‌اند."
+  - speaker: Herr Jansen
+    de: "Guten Abend, Frau Kamali. Ja, die Hausordnung. Verstehen Sie alles?"
+    en: "Good evening, Mrs Kamali. Yes, the house rules. Do you understand everything?"
+    fa: "شب بخیر، خانم کمالی. بله، مقررات ساختمان است. همه‌اش را می‌فهمید؟"
+  - speaker: Nasrin
+    de: "Die Wörter sind sehr lang. Hausordnung: Haus und Ordnung?"
+    en: "The words are very long. Hausordnung: house and order?"
+    fa: "کلمه‌ها خیلی بلندند. «هاوس‌اوردنونگ»: یعنی «خانه» و «نظم»؟"
+  - speaker: Herr Jansen
+    de: "Genau. Da steht: Das dürfen wir im Haus, und das dürfen wir nicht."
+    en: "Exactly. It says what we may do in the house, and what we may not."
+    fa: "دقیقاً. آن‌جا نوشته است در ساختمان چه کارهایی مجاز است و چه کارهایی نه."
+  - speaker: Nasrin
+    de: "Und Haustürschlüssel: Das ist der Schlüssel für die Haustür!"
+    en: "And Haustürschlüssel: that is the key for the front door!"
+    fa: "و «هاوس‌تورشلوسل»: یعنی کلید درِ ساختمان!"
+  - speaker: Herr Jansen
+    de: "Richtig! Und hier steht: Ab acht Uhr muss die Haustür zu sein."
+    en: "Right! And here it says that from eight o'clock the front door must be shut."
+    fa: "درست است! این‌جا هم نوشته است که درِ ساختمان از ساعت هشت باید بسته باشد."
+  - speaker: Nasrin
+    de: "Aber es ist schon neun, und die Haustür ist auf!"
+    en: "But it is nine already, and the front door is open!"
+    fa: "ولی ساعت نه شده است و درِ ساختمان باز است!"
+  - speaker: Herr Jansen
+    de: "Das ist nicht gut! Und das Licht im Keller ist auch noch an."
+    en: "That is not good! And the light in the cellar is still on too."
+    fa: "این خوب نیست! چراغ زیرزمین هم هنوز روشن است."
+  - speaker: Nasrin
+    de: "Ich mache die Haustür zu. Machen Sie das Licht aus?"
+    en: "I will shut the front door. Will you switch off the light?"
+    fa: "من درِ ساختمان را می‌بندم. شما چراغ را خاموش می‌کنید؟"
+  - speaker: Herr Jansen
+    de: "Ja, das mache ich. Licht kostet Geld!"
+    en: "Yes, I will do that. Light costs money!"
+    fa: "بله، خاموشش می‌کنم. چراغ روشن خرج دارد!"
+
+newWords:
+  - word: Zettel
+    meaning:
+      en: note, notice (a piece of paper with something written on it)
+      fa: برگهٔ یادداشت، اطلاعیه
+    definition: ein Stück Papier, auf dem etwas steht
+  - word: Hausordnung
+    meaning:
+      en: house rules
+      fa: مقررات ساختمان
+    definition: Das dürfen die Leute in einem Haus machen und das nicht. Es steht auf einem Papier.
+  - word: Keller
+    meaning:
+      en: cellar, basement
+      fa: زیرزمین
+    definition: die Zimmer ganz unten in einem Haus, unter der Erde
+
+names: [Kamali]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: What does Nasrin say a *Haustürschlüssel* is?
+      fa: به گفتهٔ نسرین *Haustürschlüssel* چیست؟
+      de: Was ist ein Haustürschlüssel? Was sagt Nasrin?
+    options:
+      - { en: The key for the front door, fa: کلید درِ ساختمان, de: Der Schlüssel für die Haustür }
+      - { en: The key for the cellar, fa: کلید زیرزمین, de: Der Schlüssel für den Keller }
+      - { en: A door in the house, fa: یکی از درهای ساختمان, de: Eine Tür im Haus }
+    answer: Der Schlüssel für die Haustür
+    line: 5
+    explanation:
+      en: Nasrin says *Das ist der Schlüssel für die Haustür!* The long word is made of *Haus*, *Tür* and *Schlüssel*, and the last part says what it is.
+      fa: نسرین می‌گوید *Das ist der Schlüssel für die Haustür!* این کلمهٔ بلند از *Haus*، *Tür* و *Schlüssel* ساخته شده است و بخش آخر می‌گوید که چه چیزی است.
+      de: Nasrin sagt *Das ist der Schlüssel für die Haustür!* Das Wort hat drei Teile, und der letzte Teil sagt, was es ist.
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: From what time must the front door be shut?
+      fa: درِ ساختمان از چه ساعتی باید بسته باشد؟
+      de: Ab wann muss die Haustür zu sein?
+    options:
+      - { en: From eight o'clock, fa: از ساعت هشت, de: Ab acht Uhr }
+      - { en: From nine o'clock, fa: از ساعت نه, de: Ab neun Uhr }
+      - { en: From ten o'clock, fa: از ساعت ده, de: Ab zehn Uhr }
+    answer: Ab acht Uhr
+    line: 6
+    explanation:
+      en: Herr Jansen reads *Ab acht Uhr muss die Haustür zu sein.* Nine is the time it is now.
+      fa: آقای یانسن می‌خواند *Ab acht Uhr muss die Haustür zu sein.* ساعت نه ساعتِ الان است.
+      de: Herr Jansen liest *Ab acht Uhr muss die Haustür zu sein.* Neun Uhr ist es jetzt.
+  - id: i3
+    type: richtig-falsch
+    prompt:
+      en: At nine o'clock the front door is open.
+      fa: ساعت نه درِ ساختمان باز است.
+      de: Um neun Uhr ist die Haustür auf.
+    answer: true
+    line: 7
+    explanation:
+      en: Nasrin says *Aber es ist schon neun, und die Haustür ist auf!* A door that *ist auf* is open.
+      fa: نسرین می‌گوید *Aber es ist schon neun, und die Haustür ist auf!* دری که *ist auf* باز است.
+      de: Nasrin sagt *Aber es ist schon neun, und die Haustür ist auf!* Die Tür ist also offen.
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: Herr Jansen shuts the front door.
+      fa: آقای یانسن درِ ساختمان را می‌بندد.
+      de: Herr Jansen macht die Haustür zu.
+    answer: false
+    line: 9
+    explanation:
+      en: Nasrin says *Ich mache die Haustür zu. Machen Sie das Licht aus?* So she shuts the door, and Herr Jansen switches off the light.
+      fa: نسرین می‌گوید *Ich mache die Haustür zu. Machen Sie das Licht aus?* پس نسرین در را می‌بندد و آقای یانسن چراغ را خاموش می‌کند.
+      de: Nasrin sagt *Ich mache die Haustür zu. Machen Sie das Licht aus?* Nasrin macht die Tür zu, Herr Jansen macht das Licht aus.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 4534f832
+      i2: 74bd813e
+      i3: 72febf6f
+      i4: 69fc0849
