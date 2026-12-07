@@ -70,7 +70,8 @@ ending, because the pipeline runs directly in Node.
 | `src/pack-loader/` | Hands the books of the book store to the private exam view (`#/packs`, `src/app/PacksPage.tsx` and `PackExamPage.tsx`): the list, a book's answer key, an address for each of its files. `vite-plugin.ts` copies PDF.js's resources into the site. See [docs/private-packs.md](docs/private-packs.md), "Books in the app". |
 | `public/` | Files the build copies into the site as they are: the web app manifest (`manifest.webmanifest`) and the icons (`icons/`). See [The installable app](#the-installable-app). |
 | `src/app-install/` | What makes the site an installable app that is not a file of the site: `icons-cli.ts` is `pnpm icons`. |
-| `src/service-worker/` | The service worker that keeps the whole site for offline use (`sw.ts`), with its own `tsconfig.json`, since it runs in a worker, not a page. The page's side, registering it and the update line, is `src/app/newVersion.ts` and `UpdateLine.tsx`. See [Offline and updates](#offline-and-updates). |
+| `src/service-worker/` | The service worker that keeps the whole site for offline use (`sw.ts`), with its own `tsconfig.json`, since it runs in a worker, not a page. `download.ts` is its download of the site, which reports how far it is; `messages.ts` holds what the worker and the pages say to each other. The page's side, registering it and the line at the bottom of every page (the download's progress, a new version), is `src/app/newVersion.ts`, `offlineLine.ts` and `UpdateLine.tsx`. See [Offline and updates](#offline-and-updates). |
+| `tests/service-worker/` | The download on a stand-in for the cache and the server: what it reports as files are kept. And the page's side: what the line says, from the worker's messages. |
 | `tests/built-site/` | Seam 5: the site built with the project's Vite config from the fixture content (`buildSite` in `built-site.ts`), and assertions on its files: the manifest, the icons, the tags of the page, the list of files the service worker keeps. |
 
 The app never reads node files. It fetches files that the pipeline writes at
@@ -1580,11 +1581,37 @@ mock exam.
   the page; nothing switches on its own, and nothing touches the progress in local storage. The
   browser looks for a new version when the app opens, and the page asks again whenever it comes back
   into view, for an installed app that stays open for days.
+- While the worker downloads the site, the first time or as a new version, the same line at the bottom of
+  every page says how far it is, after the app's mark (`public/icons/icon.svg`, small): "Saving for offline
+  use: 42%". The app is usable meanwhile; nothing waits for the download. The percentage is the share of the
+  files of the worker's list that are kept, counted by files, as a whole number rounded down
+  (`percentKept` in `src/service-worker/messages.ts`). A file kept before counts, so an update, or a download
+  that goes on after a break, starts where it stands. `src/service-worker/download.ts` is the download, and
+  reports once for each whole percent; the worker sends that to every open page, and a page opened in the
+  middle of a download asks how far it is (`HOW_FAR`). `src/app/offlineLine.ts` decides what the line says,
+  with no browser API in it; `newVersion.ts` hands it the worker's messages.
+  - When the first download on a device ends, the line says "Ready for offline use", once, until the learner
+    opens another page. That it was said is the device setting `deutsch-tree.offline-ready-said`, never
+    progress, so no later version says it again.
+  - When the download of a new version ends, "A new version is ready · Reload" takes the line's place. The
+    two are never shown together: a version that waits has the line to itself.
+  - When the download stops (no connection, or the browser drops the worker), the line goes away, since it
+    could only claim progress. It comes back when the download goes on: at the next open of the app, and for
+    a new version also when the app comes back into view.
+  - A screen reader announces the words when the line appears and when it changes to "Ready for offline use";
+    the percentage stands beside them, outside what is announced. The line has no button and no accent, and
+    nothing in it moves.
+  - Without a service worker (an old browser, `pnpm dev`) there is no line.
 - `pnpm dev` registers no worker. The browser journeys block it (`serviceWorkers: 'block'` in
   `playwright.config.ts`), because it would answer the requests that journeys route or count. The
-  journeys about it (`offline.spec.ts`, `updates.spec.ts`) allow it, with the helpers in
-  `tests/browser/service-worker.ts`. `tests/built-site/offline.test.ts` checks that its list is every
-  file of the site, and nothing private.
+  journeys about it (`offline.spec.ts`, `updates.spec.ts`, `offline-progress.spec.ts`) allow it, with the
+  helpers in `tests/browser/service-worker.ts`. `tests/built-site/offline.test.ts` checks that its list is every
+  file of the site, and nothing private. The fixture site downloads in a moment, so a journey that looks at
+  a download in the middle serves its own copy (`serveOwnSite`) and holds files back: `site.hold('content/audio/')`
+  makes every request for such a file wait, `site.release()` answers them, and `site.cut()` ends them with no
+  answer, as a lost connection does. `tests/service-worker/` holds the unit tests of both sides: what the
+  download reports, on a stand-in for the cache and the server, and what the line says, on a stand-in for the
+  device's storage.
 - An added exam book is not a file of the site: it is in the browser's own storage, and its pages and
   recordings are `blob:` addresses of the stored files, which never reach the worker. So it works
   offline without the worker keeping it, and the worker never holds a book
@@ -1595,7 +1622,9 @@ mock exam.
 **Manual check.** On the published site, open the app once and wait until it has everything (laptop
 Chrome: DevTools, Application, Service workers shows it activated). Then, in flight mode, in the
 installed app on an iPhone and on Android: open another topic, play an example, search, and open a
-mock exam. After a new version is published, open the app: the line appears at the bottom; Reload
+mock exam. On a device that never opened the app (or after clearing the site's data), the line at the bottom
+counts up to 100% while the app stays usable, then says "Ready for offline use"; opened again in the middle,
+it goes on from where it stood. After a new version is published, open the app: the line appears at the bottom; Reload
 shows the new version, and progress is as it was.
 
 ## Deploying
