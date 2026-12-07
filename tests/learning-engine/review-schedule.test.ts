@@ -1,8 +1,8 @@
 /**
  * The review schedule: steps, gaps, and how a thing enters review.
  *
- * The first test states the numbers that spec #233 decided. Every other test
- * reads them from `REVIEW_SETTINGS`, so tuning a setting changes one test.
+ * The first three tests state the numbers in force, with the days worked out. Every other test
+ * reads them from `REVIEW_SETTINGS`, so tuning a setting changes those three.
  */
 import { expect, test } from 'vitest'
 import {
@@ -37,12 +37,41 @@ function gapsWhenAlwaysRight(start: Review, reviews: number): number[] {
   return days
 }
 
-test('the settings of spec #233: gaps of 1, 3, 7, 21 and 60 days, then every 120 days', () => {
-  expect(gaps).toEqual([1, 3, 7, 21, 60])
+test('the settings in force: gaps of 1, 7, 21 and 60 days, then every 120 days', () => {
+  // Spec #233 was written with a gap of 3 days after the first; it was taken out on 2026-12-07, because the
+  // review load was over its bound with it (tests/real-content/review-load.test.ts).
+  expect(gaps).toEqual([1, 7, 21, 60])
   expect(gapAfterLastStep).toBe(120)
-  // A missed thing is due the next day; a thing that was not missed is first due in 3 days.
+  // A missed thing is due the next day; a thing that was not missed is first due in 7 days.
   expect(AFTER_A_MISS).toBe(1)
-  expect(WHEN_NOT_MISSED).toBe(3)
+  expect(WHEN_NOT_MISSED).toBe(7)
+})
+
+test('a thing answered right every time, on its day, comes back after 1, 7, 21 and 60 days, then every 120', () => {
+  const missedOn = 100
+  const days: number[] = []
+  let review = answeredOutOfTurn(undefined, 'miss', missedOn) as Review
+  for (let asked = 0; asked < 6; asked += 1) {
+    days.push(review.due)
+    review = reviewed(review, 'right', review.due)
+  }
+
+  expect(days).toEqual([101, 108, 129, 189, 309, 429])
+})
+
+test('a thing that was not missed comes back after 7, 21 and 60 days, then every 120; a miss on the way starts at 1 again', () => {
+  const doneOn = 100
+  const first = nodeCheckEnteringReview(doneOn)
+  const second = reviewed(first, 'right', first.due)
+  const third = reviewed(second, 'right', second.due)
+  const fourth = reviewed(third, 'right', third.due)
+  const fifth = reviewed(fourth, 'right', fourth.due)
+
+  expect([first, second, third, fourth, fifth].map((review) => review.due)).toEqual([107, 128, 188, 308, 428])
+
+  const missed = reviewed(third, 'miss', third.due)
+  const rightAgain = reviewed(missed, 'right', missed.due)
+  expect([missed.due, rightAgain.due]).toEqual([189, 196])
 })
 
 test('right at the first try moves one step on: the next gap is the next of the settings, in order', () => {
@@ -85,7 +114,7 @@ test('the next gap counts from the day of the answer: a late review costs nothin
   expect(reviewed(atFirstStep(dueDay), 'right', aWeekLate).due).toBe(aWeekLate + gap(1))
 })
 
-test('when a node is done, what its round missed is due the next day and everything else in 3 days', () => {
+test('when a node is done, what its round missed is due the next day and everything else in 7 days', () => {
   const day = 50
 
   // A word or a question that the round missed, or got right only at the second try, enters with its miss.

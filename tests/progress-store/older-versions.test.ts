@@ -15,8 +15,11 @@ import {
   nodeProgress,
   officialExamScores,
   olderNodesEntering,
+  type Review,
+  reviewed,
   thingsInReview,
   weakPoints,
+  wordsKnown,
 } from '../../src/learning-engine/index.ts'
 import { parseProgress, SAVED_VERSION, type SavedFormat } from '../../src/progress-store/index.ts'
 
@@ -38,8 +41,12 @@ test('the saved shape has a version, and a new field of progress means a new ver
   // version 5 saved before it reads as no sentence heard
   // (understood-by-ear.test.ts). `days` (ticket #243) joined it the same
   // way: text from before it reads as no day counted (day-counts.test.ts).
+  //
+  // Version 6 added no field. It is the version of the review gaps without
+  // the gap of 3 days: a saved step counts in other gaps than in version 5,
+  // and the number is what tells the two apart (the tests further down).
   expect({ version: SAVED_VERSION, fields: Object.keys(emptyProgress()).sort() }).toEqual({
-    version: 5,
+    version: 6,
     fields: ['days', 'heard', 'mockExams', 'nodes', 'officialExams', 'review', 'voice'],
   })
 })
@@ -172,13 +179,8 @@ test('progress saved by version 5 loads with its saved misses', () => {
     },
   ])
   expect(dueOn(weakPoints(progress), 20793).map((point) => point.key)).toEqual(['q2', 'Tisch'])
-  // The word that left the weak points is kept: it is still in review.
-  expect(progress.review['vocabulary-home']?.words?.Lampe).toEqual({
-    step: 2,
-    due: 20802,
-    last: 'right',
-    lastOn: 20795,
-  })
+  // The word that left the weak points is kept: it is still in review, and due on its day.
+  expect(progress.review['vocabulary-home']?.words?.Lampe).toMatchObject({ due: 20802 })
 })
 
 test('something saved in review that was never answered loads without a last answer', () => {
@@ -288,6 +290,180 @@ test('what cannot be understood in a saved check, or in the count of older topic
     'vocabulary-home': { words: { Tisch: { step: 1, due: 20795 } } },
   })
   expect(progress.olderNodes).toBeUndefined()
+})
+
+/**
+ * Version 5 counted the steps of a thing in review in the gaps of spec #233
+ * as it was written: 1, 3, 7, 21 and 60 days, then every 120. Since version
+ * 6 the gaps are 1, 7, 21 and 60 days, then every 120 (the decision on
+ * #233). Text as version 5 wrote it: a vocabulary topic with one word
+ * waiting at each of the six steps, and one more that was missed, answered
+ * right the day after and is still a weak point. The comments say how long
+ * each one waits.
+ */
+const SAVED_BY_VERSION_5_AT_EVERY_STEP =
+  '{"version":5,"nodes":{"vocabulary-home":{"done":true,"attempts":1}},"officialExams":{},"mockExams":[],"voice":"mia","review":{"vocabulary-home":{"words":{' +
+  // Missed on day 20800: 1 day.
+  '"Tisch":[0,20801,0,20800],' +
+  // Entered review on day 20800 and was not missed: 3 days.
+  '"Stuhl":[1,20803],' +
+  // Missed, then right on day 20800: 3 days. One right day of the two that a weak point needs.
+  '"Tür":[1,20803,1,20800],' +
+  // Right on day 20800 after 3 days: 7 days.
+  '"Lampe":[2,20807,1,20800],' +
+  // Right after 7 days: 21 days.
+  '"Bett":[3,20821,1,20800],' +
+  // Right after 21 days: 60 days.
+  '"Schrank":[4,20860,1,20800],' +
+  // Right after 60 days, past the last step: 120 days.
+  '"Sofa":[5,20920,1,20800]' +
+  '},"round":20790}},"heard":[],"days":[]}'
+
+/** The words of the vocabulary topic in review, by word. */
+const wordsOf = (text: string) => read(text).review['vocabulary-home']?.words ?? {}
+
+/** Of each word, what `of` says about where it stands. */
+const ofEachWord = <Told>(words: Record<string, Review>, of: (review: Review) => Told) =>
+  Object.fromEntries(Object.entries(words).map(([word, review]) => [word, of(review)]))
+
+/** The days until a thing is asked again once it was answered right on the day it is due. */
+const gapAfterRight = (review: Review) => reviewed(review, 'right', review.due).due - review.due
+
+test('a thing that version 5 saved is due on the day that was saved, at whichever step it stood', () => {
+  const words = wordsOf(SAVED_BY_VERSION_5_AT_EVERY_STEP)
+
+  expect(ofEachWord(words, (review) => review.due)).toEqual({
+    Tisch: 20801,
+    Stuhl: 20803,
+    Tür: 20803,
+    Lampe: 20807,
+    Bett: 20821,
+    Schrank: 20860,
+    Sofa: 20920,
+  })
+})
+
+test('a thing that version 5 saved stands at the step of the same gap of today’s gaps, or of the next longer one', () => {
+  const words = wordsOf(SAVED_BY_VERSION_5_AT_EVERY_STEP)
+
+  // The gaps today are 1, 7, 21 and 60 days, then 120: the steps 0 to 4. The gap of 3 days is gone, and what
+  // waited 3 days stands with what waits 7.
+  expect(ofEachWord(words, (review) => review.step)).toEqual({
+    Tisch: 0,
+    Stuhl: 1,
+    Tür: 1,
+    Lampe: 1,
+    Bett: 2,
+    Schrank: 3,
+    Sofa: 4,
+  })
+  // So a right answer on its day brings the gap after the one it stands at: 7 days after 1, 21 after 3 or 7,
+  // 60 after 21, and 120 after 60 or 120.
+  expect(ofEachWord(words, gapAfterRight)).toEqual({
+    Tisch: 7,
+    Stuhl: 21,
+    Tür: 21,
+    Lampe: 21,
+    Bett: 60,
+    Schrank: 120,
+    Sofa: 120,
+  })
+})
+
+test('the weak points that version 5 saved are the weak points still, and no other word has become one', () => {
+  const progress = read(SAVED_BY_VERSION_5_AT_EVERY_STEP)
+
+  expect(weakPoints(progress)).toEqual([
+    {
+      nodeId: 'vocabulary-home',
+      kind: 'word',
+      key: 'Tisch',
+      review: { step: 0, due: 20801, last: 'miss', lastOn: 20800 },
+    },
+    // One right day so far, as before: the next right answer on a later day takes it out of the weak points.
+    {
+      nodeId: 'vocabulary-home',
+      kind: 'word',
+      key: 'Tür',
+      review: { step: 1, due: 20803, last: 'right', lastOn: 20800 },
+    },
+  ])
+  // "Lampe" was answered right and waits 7 days. At that step, today's gaps hold a word that was not reviewed
+  // yet, or one that was missed and has one right day. It is not the second, so it is read as the first.
+  expect(progress.review['vocabulary-home']?.words?.Lampe).toEqual({ step: 1, due: 20807 })
+})
+
+test('the words that were known when version 5 saved them are known still, and no other word', () => {
+  const words = thingsInReview(read(SAVED_BY_VERSION_5_AT_EVERY_STEP))
+  const knownOf = (word: string) => wordsKnown(words.filter((thing) => thing.key === word))
+
+  // Known: the last review came after a gap of 7 days or more, and was right.
+  expect(wordsKnown(words)).toBe(3)
+  expect(['Bett', 'Schrank', 'Sofa'].map(knownOf)).toEqual([1, 1, 1])
+  // "Lampe" was last asked after 3 days. It is known once it is right after the 7 days that it waits now.
+  expect(knownOf('Lampe')).toBe(0)
+})
+
+test('a node check that version 5 saved stands at the step of today’s gaps, due on its day, with all it had', () => {
+  const progress = read(
+    '{"version":5,"nodes":{},"review":{' +
+      '"grammar-001":{"check":{"at":[0,20801,0,20800],"missed":1,"asked":"q1 q2 q3"}},' +
+      '"grammar-002":{"check":{"at":[1,20803]}},' +
+      '"grammar-003":{"check":{"at":[2,20807,1,20800],"asked":"q1 q2 q3"}},' +
+      '"grammar-004":{"check":{"at":[3,20821,1,20800],"asked":"q1 q2 q3 q4"}},' +
+      '"grammar-005":{"check":{"at":[4,20860,1,20800]}},' +
+      '"grammar-006":{"check":{"at":[5,20920,1,20800]}}}}',
+  )
+
+  const right = { last: 'right', lastOn: 20800 }
+  expect(Object.fromEntries(Object.entries(progress.review).map(([id, node]) => [id, node.check]))).toEqual({
+    'grammar-001': {
+      review: { step: 0, due: 20801, last: 'miss', lastOn: 20800 },
+      missed: 1,
+      asked: ['q1', 'q2', 'q3'],
+    },
+    'grammar-002': { review: { step: 1, due: 20803 }, missed: 0, asked: [] },
+    // A check is never a weak point, and one that was asked before asks a made question: its last answer stays.
+    'grammar-003': { review: { step: 1, due: 20807, ...right }, missed: 0, asked: ['q1', 'q2', 'q3'] },
+    'grammar-004': { review: { step: 2, due: 20821, ...right }, missed: 0, asked: ['q1', 'q2', 'q3', 'q4'] },
+    'grammar-005': { review: { step: 3, due: 20860, ...right }, missed: 0, asked: [] },
+    'grammar-006': { review: { step: 4, due: 20920, ...right }, missed: 0, asked: [] },
+  })
+})
+
+test('nothing that version 5 had in review is lost, and a step that it could not have written is the last one', () => {
+  const progress = read(
+    '{"version":5,"nodes":{},"review":{"grammar-001":{"questions":{"q1":[0,20801,0,20800],"q2":[1,20803,1,20800]}},"vocabulary-home":{"words":{"Tisch":[9,20920,1,20800],"Stuhl":[1,20803]},"round":20790}},"olderNodes":{"day":20800,"entered":5}}',
+  )
+
+  expect(progress.review).toEqual({
+    'grammar-001': {
+      questions: {
+        q1: { step: 0, due: 20801, last: 'miss', lastOn: 20800 },
+        q2: { step: 1, due: 20803, last: 'right', lastOn: 20800 },
+      },
+    },
+    'vocabulary-home': {
+      words: { Tisch: { step: 4, due: 20920, last: 'right', lastOn: 20800 }, Stuhl: { step: 1, due: 20803 } },
+      roundOn: 20790,
+    },
+  })
+  expect(progress.olderNodes).toEqual({ day: 20800, entered: 5 })
+})
+
+test('what version 6 saved is read as it stands: its steps count in today’s gaps already', () => {
+  const words = wordsOf(
+    '{"version":6,"nodes":{},"review":{"vocabulary-home":{"words":{"Tisch":[0,20801,0,20800],"Stuhl":[1,20807],"Tür":[1,20807,1,20800],"Lampe":[2,20821,1,20800],"Bett":[3,20860,1,20800],"Sofa":[4,20920,1,20800]}}}}',
+  )
+
+  expect(words).toEqual({
+    Tisch: { step: 0, due: 20801, last: 'miss', lastOn: 20800 },
+    Stuhl: { step: 1, due: 20807 },
+    Tür: { step: 1, due: 20807, last: 'right', lastOn: 20800 },
+    Lampe: { step: 2, due: 20821, last: 'right', lastOn: 20800 },
+    Bett: { step: 3, due: 20860, last: 'right', lastOn: 20800 },
+    Sofa: { step: 4, due: 20920, last: 'right', lastOn: 20800 },
+  })
 })
 
 test('a saved voice the app does not offer reads as the starting voice', () => {

@@ -276,8 +276,9 @@ test('all three right moves the check one step on, check after check, up to the 
   }
 
   // Entered at the step of a thing that was not missed; each passed check is asked again after the next gap.
-  expect(dueAfter.slice(0, 3)).toEqual(gaps.slice(firstStepWhenNotMissed + 1, firstStepWhenNotMissed + 4))
-  expect(dueAfter.at(-1)).toBe(gapAfterLastStep)
+  expect(dueAfter).toEqual(
+    [...gaps.slice(firstStepWhenNotMissed + 1), gapAfterLastStep, gapAfterLastStep, gapAfterLastStep].slice(0, 5),
+  )
   expect(checkOf(progress)?.review).toMatchObject({ last: 'right' })
 })
 

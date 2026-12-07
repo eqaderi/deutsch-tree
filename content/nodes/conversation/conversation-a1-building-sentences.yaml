@@ -4,7 +4,7 @@ id: conversation-a1-building-sentences
 kind: conversation
 level: A1
 chapter: a1-building-sentences
-status: coming-soon
+status: published
 title:
   en: "The first morning in the workshop"
   fa: "اولین صبح کار در تعمیرگاه"
@@ -18,3 +18,141 @@ setting:
 speakers:
   - { name: Omid, voice: klaus }
   - { name: Silke Harms, voice: mia }
+
+lines:
+  - speaker: Silke Harms
+    de: Guten Morgen, Herr Kamali. Schön, Sie sind pünktlich.
+    en: Good morning, Mr Kamali. Good, you are on time.
+    fa: صبح بخیر، آقای کمالی. چه خوب، سر وقت آمدید.
+  - speaker: Omid
+    de: Guten Morgen, Frau Harms. Was mache ich heute?
+    en: Good morning, Mrs Harms. What do I do today?
+    fa: صبح بخیر، خانم هارمس. امروز چه کار کنم؟
+  - speaker: Silke Harms
+    de: Zuerst zeige ich Ihnen die Werkstatt. Dann können Sie anfangen.
+    en: First I will show you the workshop. Then you can start.
+    fa: اول تعمیرگاه را به شما نشان می‌دهم. بعد می‌توانید شروع کنید.
+  - speaker: Omid
+    de: Soll ich zuerst das Auto hier waschen oder die Reifen wechseln?
+    en: Shall I wash this car first or change the tyres?
+    fa: اول این ماشین را بشویم یا لاستیک‌ها را عوض کنم؟
+  - speaker: Silke Harms
+    de: Zuerst die Reifen, denn der Kunde kommt um neun. Danach waschen Sie das Auto.
+    en: The tyres first, because the customer comes at nine. After that you wash the car.
+    fa: اول لاستیک‌ها، چون مشتری ساعت نه می‌آید. بعد از آن ماشین را بشویید.
+  - speaker: Omid
+    de: Gut. Ich habe im Iran viele Jahre in einer Werkstatt gearbeitet.
+    en: Good. I worked in a workshop in Iran for many years.
+    fa: باشد. من در ایران سال‌ها در تعمیرگاه کار کرده‌ام.
+  - speaker: Silke Harms
+    de: Das ist sehr gut. Und was möchten Sie hier lernen?
+    en: That is very good. And what would you like to learn here?
+    fa: خیلی خوب است. این‌جا چه چیزی می‌خواهید یاد بگیرید؟
+  - speaker: Omid
+    de: Ich möchte alles über Elektroautos lernen. Die sind neu für mich.
+    en: I would like to learn everything about electric cars. They are new to me.
+    fa: می‌خواهم همه‌چیز را دربارهٔ ماشین‌های برقی یاد بگیرم. برای من تازگی دارند.
+  - speaker: Silke Harms
+    de: Das lernen Sie bei uns. Wir haben viele Kunden mit Elektroautos.
+    en: You will learn that with us. We have many customers with electric cars.
+    fa: این را پیش ما یاد می‌گیرید. مشتری‌های زیادی با ماشین برقی داریم.
+  - speaker: Omid
+    de: Sehr gut. Dann fange ich jetzt mit den Reifen an.
+    en: Very good. Then I will start with the tyres now.
+    fa: خیلی خوب. پس حالا با لاستیک‌ها شروع می‌کنم.
+
+newWords:
+  - word: zeige
+    meaning:
+      en: (I) show
+      fa: نشان می‌دهم
+    definition: Ich mache, dass eine Person etwas sieht.
+  - word: Werkstatt
+    meaning:
+      en: workshop, garage (for repairs)
+      fa: تعمیرگاه
+    definition: ein Ort, an dem man Autos oder andere Sachen repariert
+  - word: Reifen
+    meaning:
+      en: tyres
+      fa: لاستیک‌ها (ی ماشین)
+    definition: Sie sind rund und schwarz. Ein Auto hat vier und fährt auf ihnen.
+  - word: wechseln
+    meaning:
+      en: to change, to replace
+      fa: عوض کردن
+    definition: etwas wegnehmen und etwas anderes an seinen Platz tun
+  - word: Elektroautos
+    meaning:
+      en: electric cars
+      fa: ماشین‌های برقی
+    definition: Autos, die mit Strom fahren und nicht mit Benzin
+
+names: [Kamali]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: What does Silke Harms do first?
+      fa: زیلکه هارمس اول چه کار می‌کند؟
+      de: Was macht Silke Harms zuerst?
+    options:
+      - { en: She shows Omid the workshop., fa: تعمیرگاه را به امید نشان می‌دهد., de: Sie zeigt Omid die Werkstatt. }
+      - { en: She washes a car., fa: یک ماشین را می‌شوید., de: Sie wäscht ein Auto. }
+      - { en: She rings a customer., fa: به یک مشتری زنگ می‌زند., de: Sie ruft einen Kunden an. }
+    answer: Sie zeigt Omid die Werkstatt.
+    line: 3
+    explanation:
+      en: Silke Harms says *Zuerst zeige ich Ihnen die Werkstatt.* The word *zuerst* names the first step.
+      fa: زیلکه هارمس می‌گوید *Zuerst zeige ich Ihnen die Werkstatt.* کلمهٔ *zuerst* کار اول را نشان می‌دهد.
+      de: Silke Harms sagt *Zuerst zeige ich Ihnen die Werkstatt.*
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: Omid is to wash the car before he changes the tyres.
+      fa: امید باید پیش از عوض کردن لاستیک‌ها ماشین را بشوید.
+      de: Omid soll zuerst das Auto waschen und dann die Reifen wechseln.
+    answer: false
+    line: 5
+    explanation:
+      en: Silke Harms says *Zuerst die Reifen, denn der Kunde kommt um neun. Danach waschen Sie das Auto.* So the tyres come first.
+      fa: زیلکه هارمس می‌گوید *Zuerst die Reifen, denn der Kunde kommt um neun. Danach waschen Sie das Auto.* پس اول نوبت لاستیک‌هاست.
+      de: Silke Harms sagt *Zuerst die Reifen, denn der Kunde kommt um neun. Danach waschen Sie das Auto.*
+  - id: i3
+    type: richtig-falsch
+    prompt:
+      en: Omid worked in a workshop in Iran.
+      fa: امید در ایران در تعمیرگاه کار کرده است.
+      de: Omid hat im Iran in einer Werkstatt gearbeitet.
+    answer: true
+    line: 6
+    explanation:
+      en: Omid says *Ich habe im Iran viele Jahre in einer Werkstatt gearbeitet.*
+      fa: امید می‌گوید *Ich habe im Iran viele Jahre in einer Werkstatt gearbeitet.*
+      de: Omid sagt *Ich habe im Iran viele Jahre in einer Werkstatt gearbeitet.*
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: What would Omid like to learn in the workshop?
+      fa: امید می‌خواهد در تعمیرگاه چه چیزی یاد بگیرد؟
+      de: Was möchte Omid in der Werkstatt lernen?
+    options:
+      - { en: Everything about electric cars, fa: همه‌چیز دربارهٔ ماشین‌های برقی, de: Alles über Elektroautos }
+      - { en: Everything about tyres, fa: همه‌چیز دربارهٔ لاستیک‌ها, de: Alles über Reifen }
+      - { en: Everything about customers, fa: همه‌چیز دربارهٔ مشتری‌ها, de: Alles über Kunden }
+    answer: Alles über Elektroautos
+    line: 8
+    explanation:
+      en: Omid says *Ich möchte alles über Elektroautos lernen.* They are new to him.
+      fa: امید می‌گوید *Ich möchte alles über Elektroautos lernen.* این ماشین‌ها برایش تازگی دارند.
+      de: Omid sagt *Ich möchte alles über Elektroautos lernen.* Sie sind neu für ihn.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 2d5112b7
+      i2: 2383ead0
+      i3: db8e0e84
+      i4: a8b501b8
