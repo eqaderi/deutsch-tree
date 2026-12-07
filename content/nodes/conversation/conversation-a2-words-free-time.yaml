@@ -4,7 +4,7 @@ id: conversation-a2-words-free-time
 kind: conversation
 level: A2
 chapter: a2-words-free-time
-status: coming-soon
+status: published
 title:
   en: "Herr Jansen's first tablet"
   fa: "اولین تبلت آقای یانسن"
@@ -18,3 +18,139 @@ setting:
 speakers:
   - { name: Tara, voice: mia }
   - { name: Herr Jansen, voice: klaus }
+
+lines:
+  - speaker: Herr Jansen
+    de: "Hier ist es, Tara: das Tablet von meiner Tochter. Aber wie funktioniert es?"
+    en: "Here it is, Tara: the tablet from my daughter. But how does it work?"
+    fa: تارا، این همان تبلتی است که دخترم فرستاده است. ولی چطور کار می‌کند؟
+  - speaker: Tara
+    de: Das ist nicht schwer, Herr Jansen. Zuerst brauchen Sie ein Passwort.
+    en: That is not hard, Herr Jansen. First you need a password.
+    fa: سخت نیست، آقای یانسن. اول یک رمز عبور لازم دارید.
+  - speaker: Herr Jansen
+    de: Ein Passwort? Dann nehme ich „Fiete“.
+    en: A password? Then I will take "Fiete".
+    fa: رمز عبور؟ پس «فیته» را انتخاب می‌کنم.
+  - speaker: Tara
+    de: Das ist zu einfach. Nehmen Sie lieber ein langes Passwort mit Zahlen.
+    en: That is too simple. Better take a long password with numbers.
+    fa: این خیلی ساده است. بهتر است یک رمز طولانی با عدد انتخاب کنید.
+  - speaker: Herr Jansen
+    de: Gut, aber ich notiere es mir auf einem Zettel. Ich vergesse so etwas immer.
+    en: Fine, but I will note it down on a slip of paper. I always forget such things.
+    fa: باشد، ولی آن را روی یک تکه کاغذ یادداشت می‌کنم. من همیشه این‌طور چیزها را فراموش می‌کنم.
+  - speaker: Tara
+    de: So, jetzt sind Sie online. Ihre Tochter hat Ihnen schon ein Foto geschickt.
+    en: There, now you are online. Your daughter has already sent you a photo.
+    fa: خب، حالا آنلاین هستید. دخترتان همین حالا هم یک عکس برایتان فرستاده است.
+  - speaker: Herr Jansen
+    de: Das ist Fiete, noch ganz klein! Das Foto möchte ich nicht verlieren.
+    en: That is Fiete, still very small! I do not want to lose this photo.
+    fa: این فیته است، وقتی هنوز خیلی کوچک بود! نمی‌خواهم این عکس را گم کنم.
+  - speaker: Tara
+    de: Dann speichern wir es. Drücken Sie bitte hier.
+    en: Then we will save it. Please press here.
+    fa: پس آن را ذخیره می‌کنیم. لطفاً این‌جا را فشار بدهید.
+  - speaker: Herr Jansen
+    de: Und was ist das hier unter dem Foto?
+    en: And what is this here under the photo?
+    fa: و این که زیر عکس است چیست؟
+  - speaker: Tara
+    de: Das ist ein Link. Öffnen Sie ihn, dann sehen Sie noch mehr Fotos.
+    en: That is a link. Open it, then you will see more photos.
+    fa: این یک لینک است. بازش کنید، آن‌وقت عکس‌های بیشتری می‌بینید.
+  - speaker: Herr Jansen
+    de: "Wunderbar! Jetzt schreibe ich ihr: „Mein liebes Kind, dein alter Vater ist jetzt online.“"
+    en: "Wonderful! Now I will write to her: \"My dear child, your old father is online now.\""
+    fa: "عالی است! حالا برایش می‌نویسم: «فرزند عزیزم، پدر پیرت حالا آنلاین است.»"
+  - speaker: Tara
+    de: Sehr schön! Jetzt schicken wir die Nachricht.
+    en: Very nice! Now we send the message.
+    fa: خیلی خوب! حالا پیام را می‌فرستیم.
+
+names: [Fiete]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: What does Tara say about the password "Fiete"?
+      fa: تارا دربارهٔ رمز عبور «فیته» چه می‌گوید؟
+      de: Was sagt Tara über das Passwort „Fiete“?
+    options:
+      - { en: It is too simple., fa: خیلی ساده است., de: Es ist zu einfach. }
+      - { en: It is too long., fa: خیلی طولانی است., de: Es ist zu lang. }
+      - { en: It is a good password., fa: رمز خوبی است., de: Es ist ein gutes Passwort. }
+    answer: Es ist zu einfach.
+    line: 4
+    explanation:
+      en: Tara says *Das ist zu einfach.* She wants a long password with numbers.
+      fa: تارا می‌گوید *Das ist zu einfach.* او یک رمز طولانی با عدد می‌خواهد.
+      de: Tara sagt *Das ist zu einfach.* Sie möchte ein langes Passwort mit Zahlen.
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: Herr Jansen writes his password on a slip of paper.
+      fa: آقای یانسن رمز عبورش را روی یک تکه کاغذ می‌نویسد.
+      de: Herr Jansen schreibt sein Passwort auf einen Zettel.
+    answer: true
+    line: 5
+    explanation:
+      en: Herr Jansen says *Ich notiere es mir auf einem Zettel.* He always forgets such things.
+      fa: آقای یانسن می‌گوید *Ich notiere es mir auf einem Zettel.* او همیشه این‌طور چیزها را فراموش می‌کند.
+      de: Herr Jansen sagt *Ich notiere es mir auf einem Zettel.* Er vergisst so etwas immer.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: Who is in the photo?
+      fa: عکس چه کسی را نشان می‌دهد؟
+      de: Wer ist auf dem Foto?
+    options:
+      - { en: Fiete, fa: فیته, de: Fiete }
+      - { en: Herr Jansen's daughter, fa: دختر آقای یانسن, de: Die Tochter von Herrn Jansen }
+      - { en: Tara, fa: تارا, de: Tara }
+    answer: Fiete
+    line: 7
+    explanation:
+      en: Herr Jansen says *Das ist Fiete, noch ganz klein!* His daughter sent the photo, but she is not in it.
+      fa: آقای یانسن می‌گوید *Das ist Fiete, noch ganz klein!* دخترش عکس را فرستاده است، ولی خودش در عکس نیست.
+      de: Herr Jansen sagt *Das ist Fiete, noch ganz klein!* Seine Tochter hat das Foto geschickt, aber sie ist nicht auf dem Foto.
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: What can Herr Jansen see with the link?
+      fa: آقای یانسن با این لینک چه چیزی می‌تواند ببیند؟
+      de: Was kann Herr Jansen mit dem Link sehen?
+    options:
+      - { en: More photos, fa: عکس‌های بیشتر, de: Noch mehr Fotos }
+      - { en: A film, fa: یک فیلم, de: Einen Film }
+      - { en: His password, fa: رمز عبورش, de: Sein Passwort }
+    answer: Noch mehr Fotos
+    line: 10
+    explanation:
+      en: Tara says *Öffnen Sie ihn, dann sehen Sie noch mehr Fotos.* The word *ihn* is the link.
+      fa: تارا می‌گوید *Öffnen Sie ihn, dann sehen Sie noch mehr Fotos.* کلمهٔ *ihn* به لینک برمی‌گردد.
+      de: Tara sagt *Öffnen Sie ihn, dann sehen Sie noch mehr Fotos.* Das Wort *ihn* ist der Link.
+  - id: i5
+    type: richtig-falsch
+    prompt:
+      en: At the end Herr Jansen rings his daughter.
+      fa: در آخر آقای یانسن به دخترش زنگ می‌زند.
+      de: Am Ende ruft Herr Jansen seine Tochter an.
+    answer: false
+    line: 11
+    explanation:
+      en: Herr Jansen says *Jetzt schreibe ich ihr.* He writes her a message, and Tara sends it with him.
+      fa: آقای یانسن می‌گوید *Jetzt schreibe ich ihr.* او برای دخترش پیام می‌نویسد و تارا با او آن را می‌فرستد.
+      de: Herr Jansen sagt *Jetzt schreibe ich ihr.* Er schreibt ihr eine Nachricht, und Tara schickt sie mit ihm.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 2eced985
+      i2: ca147d0a
+      i3: 4023ac99
+      i4: 3dc50fae
+      i5: 918d280b
