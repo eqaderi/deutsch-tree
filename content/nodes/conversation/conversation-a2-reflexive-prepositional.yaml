@@ -13,7 +13,7 @@ title:
 setting:
   en: "Omid is at the reception of the car workshop. A customer has been waiting for her car for an hour."
   fa: "امید در پذیرش تعمیرگاه است. یک مشتری یک ساعت است که منتظر ماشینش است."
-  de: "Omid steht am Empfang der Autowerkstatt. Eine Kundin wartet seit einer Stunde auf ihr Auto."
+  de: "Omid steht am Empfang in der Autowerkstatt. Eine Kundin wartet seit einer Stunde auf ihr Auto."
 
 speakers:
   - { name: Omid, voice: klaus }
@@ -95,9 +95,9 @@ items:
     answer: false
     line: 5
     explanation:
-      en: The customer says *Und um elf muss ich bei der Arbeit sein.* So it is eleven, not ten.
-      fa: مشتری می‌گوید *Und um elf muss ich bei der Arbeit sein.* پس ساعت یازده است، نه ده.
-      de: Die Kundin sagt *Und um elf muss ich bei der Arbeit sein.* Es ist also elf Uhr, nicht zehn.
+      en: The customer says *Und um elf muss ich bei der Arbeit sein.* So she has to be there at eleven, not at ten.
+      fa: مشتری می‌گوید *Und um elf muss ich bei der Arbeit sein.* پس باید ساعت یازده آن‌جا باشد، نه ساعت ده.
+      de: Die Kundin sagt *Und um elf muss ich bei der Arbeit sein.* Sie muss also um elf Uhr dort sein, nicht um zehn.
   - id: i3
     type: multiple-choice
     prompt:
@@ -147,8 +147,8 @@ review:
   - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
     date: 2026-12-07
     questions:
-      i1: b05f8772
-      i2: cae01c29
-      i3: cf6fbfe8
-      i4: 0e5c0f99
-      i5: 218b9f41
+      i1: bd7b45b2
+      i2: 35de5db9
+      i3: 59c5f764
+      i4: 3d0a2335
+      i5: dcf7c49f
