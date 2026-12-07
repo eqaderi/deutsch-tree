@@ -96,6 +96,23 @@ test('ready for offline use is said once on a device: not at the next open of th
   expect(muchLater.get()).toBeNull()
 })
 
+test('two pages that are open when the first download ends both say it, and a page opened after that does not', () => {
+  const storage = device()
+  const onePage = offlineLine(storage)
+  const otherPage = offlineLine(storage)
+  onePage.hear(first('saving', 199))
+  otherPage.hear(first('saving', 199))
+
+  onePage.hear(first('complete', 200))
+  otherPage.hear(first('complete', 200))
+
+  expect(onePage.get()).toEqual({ says: 'ready' })
+  expect(otherPage.get()).toEqual({ says: 'ready' })
+  const laterPage = offlineLine(storage)
+  laterPage.hear(first('complete', 200))
+  expect(laterPage.get()).toBeNull()
+})
+
 test('the end of the download of a later version says nothing on a device that was never told, and leaves it to be told', () => {
   // A device that kept the app before the line existed.
   const storage = device()

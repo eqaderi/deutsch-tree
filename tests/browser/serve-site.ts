@@ -5,9 +5,13 @@
  * here too.
  *
  *   node tests/browser/serve-site.ts <folder> <port>
+ *
+ * A journey that started it with a channel to it (`serveOwnSite` in
+ * service-worker.ts) may hold files back, so that a download can be watched
+ * in the middle: see `Order`.
  */
 import { readFile } from 'node:fs/promises'
-import { createServer } from 'node:http'
+import { createServer, type ServerResponse } from 'node:http'
 import path from 'node:path'
 
 const [folder, port] = process.argv.slice(2)
@@ -38,12 +42,47 @@ function fileFor(pathname: string): string | null {
   return file.startsWith(site + path.sep) ? file : null
 }
 
+/**
+ * What a journey may tell the server:
+ * - `hold`: from now on, a request for a file whose path contains this text waits.
+ * - `release`: the waiting requests are answered, and nothing is held any more.
+ * - `cut`: the waiting requests end with no answer, as when the connection is lost, and so does every
+ *   later request for such a file (a browser asks once more by itself), until `hold` or `release`.
+ * The server answers each order with `done`.
+ */
+export type Order = { hold: string } | { release: true } | { cut: true }
+
+/** The text in the path of the files that are held back or cut off, and which of the two. */
+let held: { part: string; cut: boolean } | null = null
+const waiting: { response: ServerResponse; answer: () => void }[] = []
+
+process.on('message', (order: Order) => {
+  if ('hold' in order) held = { part: order.hold, cut: false }
+  else if ('cut' in order) held = held && { ...held, cut: true }
+  else held = null
+  if (!('hold' in order)) {
+    for (const { response, answer } of waiting.splice(0)) {
+      if ('cut' in order) response.destroy()
+      else answer()
+    }
+  }
+  process.send?.('done')
+})
+
 createServer(async (request, response) => {
   const { pathname } = new URL(request.url ?? '/', 'http://localhost')
   const file = fileFor(pathname)
   if (file === null) {
     response.writeHead(404).end('Not found')
     return
+  }
+  if (held?.part !== undefined && pathname.includes(held.part)) {
+    if (held.cut) {
+      response.destroy()
+      return
+    }
+    await new Promise<void>((answer) => waiting.push({ response, answer }))
+    if (response.destroyed) return
   }
   try {
     const body = await readFile(file)

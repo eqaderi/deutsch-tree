@@ -41,19 +41,20 @@ const READY_SAID_KEY = 'deutsch-tree.offline-ready-said'
 
 export function offlineLine(device: DeviceStorage): OfflineLineStore {
   const line = externalStore<OfflineLine>(null)
-  const readySaid = () => {
-    try {
-      return device.getItem(READY_SAID_KEY) !== null
-    } catch {
-      // Storage can be switched off. It is then said again after the next first download.
-      return false
-    }
+  // Read when the page opens, not when the download ends: every page that is open at the end of the
+  // first download says it, and no page that opens later.
+  let readySaid = false
+  try {
+    readySaid = device.getItem(READY_SAID_KEY) !== null
+  } catch {
+    // Storage can be switched off. It is then said again after the next first download.
   }
   const rememberReadySaid = () => {
+    readySaid = true
     try {
       device.setItem(READY_SAID_KEY, new Date().toISOString())
     } catch {
-      // See readySaid.
+      // See above.
     }
   }
   return {
@@ -67,7 +68,7 @@ export function offlineLine(device: DeviceStorage): OfflineLineStore {
         line.set(null)
       } else if (line.get()?.says === 'ready') {
         // The end, heard a second time by a page that had asked how far the download is.
-      } else if (progress.first && !readySaid()) {
+      } else if (progress.first && !readySaid) {
         rememberReadySaid()
         line.set({ says: 'ready' })
       } else {

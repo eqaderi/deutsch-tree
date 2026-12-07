@@ -8,10 +8,15 @@
  * on its own: only `switchToNewVersion` (the learner's Reload) lets the new
  * worker take over, and then reloads the page. Progress, in local storage, is
  * never touched by either.
+ *
+ * While a worker downloads the site, it says how far it is, and
+ * `useBottomLine` gives the line at the bottom of every page what to say:
+ * the download (offlineLine.ts), or the new version that waits.
  */
 import { useSyncExternalStore } from 'react'
-import { TAKE_OVER } from '../service-worker/messages.ts'
+import { HOW_FAR, isOfflineProgress, TAKE_OVER } from '../service-worker/messages.ts'
 import { externalStore } from './externalStore.ts'
+import { type BottomLine, bottomLine, offlineLine } from './offlineLine.ts'
 
 /** The new version's worker, once it waits for Reload. */
 const waiting = externalStore<ServiceWorker | null>(null)
@@ -25,6 +30,24 @@ export function useNewVersion(): boolean {
   )
 }
 
+/** What the download says. Its device storage is local storage, which may be switched off: offlineLine.ts expects that. */
+const offline = offlineLine({
+  getItem: (key) => localStorage.getItem(key),
+  setItem: (key, value) => localStorage.setItem(key, value),
+})
+
+/** What the one line at the bottom of every page says, or null for no line. */
+export function useBottomLine(): BottomLine {
+  const newVersion = useNewVersion()
+  const download = useSyncExternalStore(offline.subscribe, offline.get, () => null)
+  return bottomLine(newVersion, download)
+}
+
+/** The learner opened another page of the app: what the line said once is gone. */
+export function pageOpened(): void {
+  offline.pageOpened()
+}
+
 /** Lets the waiting version take over, and reloads the page once it has. */
 export function switchToNewVersion(): void {
   const worker = waiting.get()
@@ -34,6 +57,10 @@ export function switchToNewVersion(): void {
 }
 
 async function register(): Promise<void> {
+  // A worker that downloads the site tells every open page how far it is.
+  navigator.serviceWorker.addEventListener('message', (event) => {
+    if (isOfflineProgress(event.data)) offline.hear(event.data)
+  })
   const registration = await navigator.serviceWorker.register('./sw.js')
   // A worker that waits while an older one controls the page is a new version. The first one
   // takes control as soon as it has downloaded the site, and is no news.
@@ -41,8 +68,17 @@ async function register(): Promise<void> {
     if (registration.waiting && navigator.serviceWorker.controller) waiting.set(registration.waiting)
   }
   const watch = (worker: ServiceWorker | null) => {
-    worker?.addEventListener('statechange', () => {
-      if (worker.state === 'installed') offerWaiting()
+    if (!worker) return
+    // It may be in the middle of its download, begun before this page opened: the page asks how far it is.
+    worker.postMessage(HOW_FAR)
+    let downloaded = false
+    worker.addEventListener('statechange', () => {
+      if (worker.state === 'installed') {
+        downloaded = true
+        offerWaiting()
+      }
+      // Dropped before it had everything, perhaps without a word: the line must not go on claiming progress.
+      if (worker.state === 'redundant' && !downloaded) offline.downloadLost()
     })
   }
   offerWaiting()

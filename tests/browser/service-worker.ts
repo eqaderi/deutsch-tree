@@ -9,6 +9,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import type { Page } from '@playwright/test'
 import { freePort } from './free-port.ts'
+import type { Order } from './serve-site.ts'
 
 /**
  * Waits until the service worker controls the page. It takes control only
@@ -26,6 +27,20 @@ export interface OwnSite {
    * the service worker's list, as a build of the changed content would.
    */
   publish(file: string, change: (text: string) => string): Promise<void>
+  /**
+   * Holds back every file whose path contains `part`: a request for it waits
+   * until `release` or `cut`. The service worker's download then stands
+   * still in the middle, where a journey can look at it.
+   */
+  hold(part: string): Promise<void>
+  /** Answers the files that were held back; nothing is held any more. */
+  release(): Promise<void>
+  /**
+   * Ends the requests that were held back with no answer, as a lost
+   * connection does, and every later request for such a file too, until
+   * `hold` or `release`.
+   */
+  cut(): Promise<void>
   stop(): Promise<void>
 }
 
@@ -39,7 +54,15 @@ export async function serveOwnSite(): Promise<OwnSite> {
   const folder = path.join(root, 'site')
   await cp('.browser-test/site', folder, { recursive: true })
   const port = await freePort()
-  const server = spawn(process.execPath, ['tests/browser/serve-site.ts', folder, String(port)], { stdio: 'inherit' })
+  // With a channel to the server, for the orders that hold files back.
+  const server = spawn(process.execPath, ['tests/browser/serve-site.ts', folder, String(port)], {
+    stdio: ['inherit', 'inherit', 'inherit', 'ipc'],
+  })
+  const order = (what: Order) =>
+    new Promise<void>((resolve, reject) => {
+      server.once('message', () => resolve())
+      server.send(what, (error) => error && reject(error))
+    })
   const url = `http://127.0.0.1:${port}/deutsch-tree/`
   await until(async () => (await fetch(url).catch(() => null))?.ok === true)
 
@@ -57,6 +80,9 @@ export async function serveOwnSite(): Promise<OwnSite> {
       if (!list.includes(entry(before))) throw new Error(`sw.js does not list ${file} at its revision`)
       await writeFile(worker, list.replace(entry(before), entry(after)))
     },
+    hold: (part) => order({ hold: part }),
+    release: () => order({ release: true }),
+    cut: () => order({ cut: true }),
     async stop() {
       await stopped(server)
       await rm(root, { recursive: true, force: true })
