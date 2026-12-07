@@ -4,7 +4,7 @@ id: conversation-a2-subordinate-clauses
 kind: conversation
 level: A2
 chapter: a2-subordinate-clauses
-status: coming-soon
+status: published
 title:
   en: "Working as a nurse again"
   fa: "بازگشت به کار پرستاری"
@@ -18,3 +18,168 @@ setting:
 speakers:
   - { name: Nasrin, voice: mia }
   - { name: Berater, voice: klaus }
+
+lines:
+  - speaker: Nasrin
+    de: Guten Tag. Ich möchte wissen, ob ich in Deutschland als Krankenpflegerin arbeiten darf.
+    en: Good afternoon. I would like to know whether I may work as a nurse in Germany.
+    fa: روز بخیر. می‌خواهم بدانم اجازه دارم در آلمان پرستاری کنم یا نه.
+  - speaker: Berater
+    de: Guten Tag. Haben Sie eine Ausbildung in diesem Beruf?
+    en: Good afternoon. Have you trained for this profession?
+    fa: روز بخیر. برای این شغل آموزش دیده‌اید؟
+  - speaker: Nasrin
+    de: Ja. Ich war im Iran zwölf Jahre Krankenpflegerin.
+    en: Yes. I was a nurse in Iran for twelve years.
+    fa: بله. در ایران دوازده سال پرستار بودم.
+  - speaker: Berater
+    de: Das ist gut. Aber zuerst muss ein Amt Ihre Ausbildung prüfen, das nennt man Anerkennung.
+    en: That is good. But first an office has to check your training, that is called recognition.
+    fa: خوب است. ولی اول یک اداره باید دورهٔ آموزشی شما را بررسی کند؛ به این کار تأیید مدرک می‌گویند.
+  - speaker: Nasrin
+    de: Ich habe gehört, dass man dafür viele Papiere braucht.
+    en: I have heard that you need many papers for that.
+    fa: شنیده‌ام که برای این کار اسناد زیادی لازم است.
+  - speaker: Berater
+    de: Ja, das ist richtig. Sie brauchen Ihren Pass und Ihre Zeugnisse mit einer Übersetzung.
+    en: Yes, that is right. You need your passport and your certificates with a translation.
+    fa: بله، درست است. گذرنامه و مدرک‌هایتان را همراه با ترجمه لازم دارید.
+  - speaker: Nasrin
+    de: Und wie gut muss ich Deutsch sprechen?
+    en: And how well do I have to speak German?
+    fa: و باید چقدر خوب آلمانی حرف بزنم؟
+  - speaker: Berater
+    de: Für den Beruf brauchen Sie meistens B zwei. Aber zuerst kommt die Prüfung B eins.
+    en: For the profession you mostly need B2. But the B1 exam comes first.
+    fa: برای این شغل بیشتر وقت‌ها سطح ب۲ لازم است. ولی اول نوبت امتحان ب۱ است.
+  - speaker: Nasrin
+    de: Ich lerne schon für diese Prüfung, weil ich wieder in meinem Beruf arbeiten möchte. Ich mache sie im nächsten Jahr.
+    en: I am already studying for that exam because I want to work in my profession again. I am taking it next year.
+    fa: برای این امتحان از حالا درس می‌خوانم، چون می‌خواهم دوباره در شغل خودم کار کنم. سال آینده امتحان می‌دهم.
+  - speaker: Berater
+    de: Sehr gut. Wenn Sie die Prüfung bestanden haben, kommen Sie bitte wieder zu mir.
+    en: Very good. When you have passed the exam, please come to me again.
+    fa: خیلی خوب. وقتی در امتحان قبول شدید، لطفاً دوباره پیش من بیایید.
+  - speaker: Nasrin
+    de: Können Sie mir sagen, wo ich die Papiere abgeben kann, wenn ich alles habe?
+    en: Can you tell me where I can hand in the papers when I have everything?
+    fa: می‌توانید بگویید وقتی همه‌چیز آماده شد، مدارک را کجا تحویل بدهم؟
+  - speaker: Berater
+    de: Nicht hier im Rathaus. Ich gebe Ihnen die Adresse vom Amt, damit Sie dort einen Termin machen können.
+    en: Not here in the town hall. I will give you the address of the office, so that you can make an appointment there.
+    fa: این‌جا در شهرداری نه. نشانی آن اداره را به شما می‌دهم تا بتوانید آن‌جا وقت بگیرید.
+  - speaker: Nasrin
+    de: Vielen Dank. Jetzt weiß ich, was ich tun muss.
+    en: Thank you very much. Now I know what I have to do.
+    fa: خیلی ممنون. حالا می‌دانم باید چه کار کنم.
+  - speaker: Berater
+    de: Gern. Viel Glück bei der Prüfung!
+    en: You are welcome. Good luck with the exam!
+    fa: خواهش می‌کنم. در امتحان موفق باشید!
+
+newWords:
+  - word: Amt
+    meaning:
+      en: office (of the town or the state)
+      fa: اداره (دولتی)
+    definition: Ein Büro von der Stadt oder vom Staat. Dort bekommt man zum Beispiel einen Pass.
+  - word: Anerkennung
+    meaning:
+      en: recognition (of a training from another country)
+      fa: تأیید مدرک (خارجی)، به رسمیت شناختن
+    definition: Ein Amt prüft eine Ausbildung aus einem anderen Land und sagt Ja. Dann darf man mit ihr auch in Deutschland arbeiten.
+  - word: B eins
+    meaning:
+      en: B1 (the level of German after A1 and A2)
+      fa: ب۱ (سطح زبان آلمانی بعد از آ۱ و آ۲)
+    definition: So sagt man für B1. So heißt die dritte Stufe beim Deutschlernen, und danach kommt B zwei (B2).
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: How long was Nasrin a nurse in Iran?
+      fa: نسرین چند سال در ایران پرستار بود؟
+      de: Wie lange war Nasrin im Iran Krankenpflegerin?
+    options:
+      - { en: Twelve years, fa: دوازده سال, de: Zwölf Jahre }
+      - { en: Two years, fa: دو سال, de: Zwei Jahre }
+      - { en: Twenty years, fa: بیست سال, de: Zwanzig Jahre }
+    answer: Zwölf Jahre
+    line: 3
+    explanation:
+      en: Nasrin says *Ich war im Iran zwölf Jahre Krankenpflegerin.* That is why she asks about this profession.
+      fa: نسرین می‌گوید *Ich war im Iran zwölf Jahre Krankenpflegerin.* برای همین دربارهٔ این شغل سؤال می‌کند.
+      de: Nasrin sagt *Ich war im Iran zwölf Jahre Krankenpflegerin.* Deshalb fragt sie nach diesem Beruf.
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: An office has to check Nasrin's training first.
+      fa: اول یک اداره باید دورهٔ آموزشی نسرین را بررسی کند.
+      de: Ein Amt muss zuerst Nasrins Ausbildung prüfen.
+    answer: true
+    line: 4
+    explanation:
+      en: The adviser says *Aber zuerst muss ein Amt Ihre Ausbildung prüfen, das nennt man Anerkennung.* The town hall does not do this check itself.
+      fa: مشاور می‌گوید *Aber zuerst muss ein Amt Ihre Ausbildung prüfen, das nennt man Anerkennung.* شهرداری خودش این بررسی را انجام نمی‌دهد.
+      de: Der Berater sagt *Aber zuerst muss ein Amt Ihre Ausbildung prüfen, das nennt man Anerkennung.* Das Rathaus macht diese Prüfung nicht selbst.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: Which papers does Nasrin need?
+      fa: نسرین چه مدارکی لازم دارد؟
+      de: Welche Papiere braucht Nasrin?
+    options:
+      - en: Her passport and her certificates with a translation
+        fa: گذرنامه و مدرک‌هایش همراه با ترجمه
+        de: Ihren Pass und ihre Zeugnisse mit einer Übersetzung
+      - en: Only her passport
+        fa: فقط گذرنامه‌اش
+        de: Nur ihren Pass
+      - en: A photo and a letter from the hospital
+        fa: یک عکس و نامه‌ای از بیمارستان
+        de: Ein Foto und einen Brief vom Krankenhaus
+    answer: Ihren Pass und ihre Zeugnisse mit einer Übersetzung
+    line: 6
+    explanation:
+      en: The adviser says *Sie brauchen Ihren Pass und Ihre Zeugnisse mit einer Übersetzung.* He names no photo and no letter.
+      fa: مشاور می‌گوید *Sie brauchen Ihren Pass und Ihre Zeugnisse mit einer Übersetzung.* او از عکس یا نامه حرفی نمی‌زند.
+      de: Der Berater sagt *Sie brauchen Ihren Pass und Ihre Zeugnisse mit einer Übersetzung.* Von einem Foto oder einem Brief sagt er nichts.
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: Which exam comes first for Nasrin?
+      fa: نسرین اول باید کدام امتحان را بدهد؟
+      de: Welche Prüfung kommt für Nasrin zuerst?
+    options:
+      - { en: The *B1* exam, fa: امتحان *B1*, de: Die Prüfung B1 }
+      - { en: The *B2* exam, fa: امتحان *B2*, de: Die Prüfung B2 }
+      - { en: An exam at the hospital, fa: امتحانی در بیمارستان, de: Eine Prüfung im Krankenhaus }
+    answer: Die Prüfung B1
+    line: 8
+    explanation:
+      en: The adviser says *Aber zuerst kommt die Prüfung B eins.* For the profession she mostly needs *B2* later.
+      fa: مشاور می‌گوید *Aber zuerst kommt die Prüfung B eins.* برای این شغل بعداً بیشتر وقت‌ها *B2* لازم است.
+      de: Der Berater sagt *Aber zuerst kommt die Prüfung B eins.* Für den Beruf braucht sie später meistens B2.
+  - id: i5
+    type: richtig-falsch
+    prompt:
+      en: Nasrin can hand in her papers at the town hall.
+      fa: نسرین می‌تواند مدارکش را در شهرداری تحویل بدهد.
+      de: Nasrin kann ihre Papiere im Rathaus abgeben.
+    answer: false
+    line: 12
+    explanation:
+      en: The adviser says *Nicht hier im Rathaus.* He gives her the address of the office that checks the papers.
+      fa: مشاور می‌گوید *Nicht hier im Rathaus.* او نشانی اداره‌ای را به نسرین می‌دهد که مدارک را بررسی می‌کند.
+      de: Der Berater sagt *Nicht hier im Rathaus.* Er gibt ihr die Adresse vom Amt, das die Papiere prüft.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: a31383d5
+      i2: d774d2b3
+      i3: a972c4cb
+      i4: 21b8a46a
+      i5: 3e3ff279
