@@ -4,7 +4,7 @@ id: conversation-a1-negation
 kind: conversation
 level: A1
 chapter: a1-negation
-status: coming-soon
+status: published
 title:
   en: "No more bread at the bakery"
   fa: "نانوایی دیگر نان ندارد"
@@ -18,3 +18,119 @@ setting:
 speakers:
   - { name: Omid, voice: klaus }
   - { name: Verkäuferin, voice: mia }
+
+lines:
+  - speaker: Omid
+    de: Guten Abend. Ein Brot, bitte.
+    en: Good evening. A loaf of bread, please.
+    fa: شب به‌خیر. یک نان، لطفاً.
+  - speaker: Verkäuferin
+    de: Guten Abend. Es tut mir leid, wir haben kein Brot mehr.
+    en: Good evening. I am sorry, we have no bread left.
+    fa: شب به‌خیر. متأسفم، دیگر نان نداریم.
+  - speaker: Omid
+    de: Kein Brot? Und Brötchen?
+    en: No bread? And rolls?
+    fa: نان ندارید؟ نان گرد کوچک چطور؟
+  - speaker: Verkäuferin
+    de: Leider auch nicht. Wir haben keine Brötchen mehr.
+    en: Not those either, unfortunately. We have no rolls left.
+    fa: متأسفانه آن هم نه. نان گرد کوچک هم تمام شده است.
+  - speaker: Omid
+    de: Haben Sie nichts mehr?
+    en: Do you have nothing left?
+    fa: دیگر هیچ چیز ندارید؟
+  - speaker: Verkäuferin
+    de: Doch, wir haben noch Franzbrötchen.
+    en: Yes, we do, we still have Franzbrötchen.
+    fa: چرا، هنوز فرانتس‌بروتشن داریم.
+  - speaker: Omid
+    de: Entschuldigung, das verstehe ich nicht. Was ist das?
+    en: Sorry, I do not understand that. What is it?
+    fa: ببخشید، متوجه نمی‌شوم. آن چیست؟
+  - speaker: Verkäuferin
+    de: Franzbrötchen. Das ist kein Brot, das ist süß.
+    en: Franzbrötchen. It is not bread, it is sweet.
+    fa: فرانتس‌بروتشن. نان نیست، شیرین است.
+  - speaker: Omid
+    de: Gut, ich nehme vier Franzbrötchen.
+    en: Good, I will take four Franzbrötchen.
+    fa: خوب، چهار تا فرانتس‌بروتشن می‌برم.
+  - speaker: Verkäuferin
+    de: Gern. Sie sind auch nicht teuer.
+    en: With pleasure. They are not expensive either.
+    fa: حتماً. گران هم نیستند.
+
+newWords:
+  - word: Franzbrötchen
+    meaning:
+      en: a sweet pastry with cinnamon (from Hamburg)
+      fa: نوعی شیرینی با دارچین (از هامبورگ)
+    definition: ein süßes Gebäck mit Zimt aus Norddeutschland
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: What does Omid ask for first?
+      fa: امید اول چه می‌خواهد؟
+      de: Was möchte Omid zuerst?
+    options:
+      - { en: A loaf of bread, fa: یک نان, de: Ein Brot }
+      - { en: Milk, fa: شیر, de: Milch }
+      - { en: Eggs, fa: تخم‌مرغ, de: Eier }
+    answer: Ein Brot
+    line: 1
+    explanation:
+      en: Omid says *Ein Brot, bitte.* He asks about rolls only after he hears that there is no bread.
+      fa: امید می‌گوید *Ein Brot, bitte.* بعد از این‌که می‌شنود نان تمام شده است، سراغ نان گرد کوچک را می‌گیرد.
+      de: Omid sagt *Ein Brot, bitte.* Nach Brötchen fragt er später.
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: The bakery still has rolls.
+      fa: نانوایی هنوز نان گرد کوچک دارد.
+      de: Die Bäckerei hat noch Brötchen.
+    answer: false
+    line: 4
+    explanation:
+      en: The saleswoman says *Wir haben keine Brötchen mehr.* With *kein … mehr* she says that something is used up.
+      fa: فروشنده می‌گوید *Wir haben keine Brötchen mehr.* با *kein … mehr* می‌گوید که چیزی تمام شده است.
+      de: Die Verkäuferin sagt *Wir haben keine Brötchen mehr.* *Kein … mehr* heißt, dass etwas nicht mehr da ist.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: What does Omid buy in the end?
+      fa: امید در آخر چه می‌خرد؟
+      de: Was kauft Omid am Ende?
+    options:
+      - { en: A loaf of bread, fa: یک نان, de: Ein Brot }
+      - { en: Four Franzbrötchen, fa: چهار تا فرانتس‌بروتشن, de: Vier Franzbrötchen }
+      - { en: Nothing, fa: هیچ چیز, de: Nichts }
+    answer: Vier Franzbrötchen
+    line: 9
+    explanation:
+      en: Omid says *Gut, ich nehme vier Franzbrötchen.* There is no bread left.
+      fa: امید می‌گوید *Gut, ich nehme vier Franzbrötchen.* نان تمام شده است.
+      de: Omid sagt *Gut, ich nehme vier Franzbrötchen.* Brot gibt es nicht mehr.
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: The Franzbrötchen are expensive.
+      fa: فرانتس‌بروتشن‌ها گران هستند.
+      de: Die Franzbrötchen sind teuer.
+    answer: false
+    line: 10
+    explanation:
+      en: The saleswoman says *Sie sind auch nicht teuer.* The word *nicht* stands before *teuer* and makes it "not expensive".
+      fa: فروشنده می‌گوید *Sie sind auch nicht teuer.* کلمهٔ *nicht* پیش از *teuer* می‌آید و معنی‌اش را منفی می‌کند.
+      de: Die Verkäuferin sagt *Sie sind auch nicht teuer.* *Nicht* steht vor *teuer*.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 153a5c45
+      i2: 2704783c
+      i3: 281c0595
+      i4: 952763ad
