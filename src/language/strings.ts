@@ -379,6 +379,13 @@ export const en = {
   /** The switch above the steps. Switched off, the page shows the text where the recording was. */
   conversationListening: 'With sound',
   conversationTextHidden: 'The text is hidden. Listen as often as you like.',
+  // The recording of a conversation: where it stands, and the way to another line (`RecordingByLines.tsx`).
+  /** The name of the slider that has one step for each line. */
+  recordingPlace: 'Place in the recording',
+  /** The place in words, under the slider. */
+  lineOf: (place: number, total: number) => `Line ${place} of ${total}`,
+  lineBack: 'Back one line',
+  lineForward: 'Forward one line',
   showText: 'Show the text',
   hideText: 'Hide the text',
   /** The main button of the listen step. */

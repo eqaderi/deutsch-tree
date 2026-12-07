@@ -772,9 +772,23 @@ The rules are in the learning engine, like every rule. The tree
   one of them open; a step can be opened at any time. The steps are the list
   `STEPS`, named by `strings.conversationSteps`:
   - *Listen.* The lines play one after the other as one recording, each in
-    its speaker's voice (`PlayRecording`, as the practice task of a Hören
-    part plays its lines). The text is hidden; "Show the text" opens it,
-    every line with its speaker's name, and nothing is counted.
+    its speaker's voice. The recording has a place (`RecordingByLines.tsx`):
+    under the button that plays and stops it stands a slider with one step
+    for each line, a round button at each end of it that goes one line back
+    and one line forward, and the place in words ("Line 4 of 12"). Let go on
+    a line, the slider plays the recording from that line on. "Back" says
+    the line that plays once more; pressed within the line's first moments
+    (`BACK_REPEATS_AFTER`) it goes to the line before, as the back button
+    of a music player does. A recording that is stopped stays at its line
+    and goes on from the start of that line; played to its end, it starts
+    at the first line again. The place is a line and never a moment inside
+    one, since the lines are one file each. The row is left to right on
+    every page, as the German text is. The text is hidden; "Show the text"
+    opens it, every line with its speaker's name, the line at which the
+    recording stands marked (`aria-current`), and nothing is counted. The
+    practice task of a Hören part and a mock exam play their lines with
+    `PlayRecording`, which has no place to go to: in the exam nobody can
+    go back.
   - *Answer.* The items, one per screen, as a round shows its questions:
     the answer is checked at once, and the feedback under the item says
     whether it was right, gives the right answer and the explanation, and
@@ -1471,7 +1485,10 @@ questions before it is published (`pnpm review:pool`) is another thing.
   its slower switch. A page that starts a sound itself (the partner's line
   in the speak step of a conversation) holds the sound with `useSound`,
   starts it from the handler of the learner's own press, and shows it with
-  `SoundButton`.
+  `SoundButton`. A sound of several pieces says where it stands
+  (`Sound.place`: the piece that plays, or the one it was stopped in) and
+  plays from any piece on (`play(pieces, from)`); the recording of a
+  conversation is built on that.
 - **Record yourself** (`OwnVoice` in `src/app/OwnVoice.tsx`, on
   `useOwnVoice` in `src/app/ownVoice.ts`). Where the learner says German
   aloud (their line in the speak step of a conversation, the sentence of

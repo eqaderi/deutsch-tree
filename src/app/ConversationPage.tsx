@@ -60,9 +60,10 @@ import { conversationInProgress, forgetConversation, keepConversation } from './
 import { SLOWER_SPEED, useSlower } from './conversationSpeed.ts'
 import { German, RichText } from './German.tsx'
 import { ListeningSwitch } from './ListeningSwitch.tsx'
-import { PlayButton, PlaybackSpeed, PlayRecording } from './PlayButton.tsx'
+import { PlayButton, PlaybackSpeed, useSound } from './PlayButton.tsx'
 import { updateProgress, useProgress } from './progress.ts'
 import { Choices } from './QuestionView.tsx'
+import { RecordingByLines } from './RecordingByLines.tsx'
 import { ReportProblem } from './ReportProblem.tsx'
 import { today } from './today.ts'
 import { treeAddressOf } from './treeAddress.ts'
@@ -245,12 +246,19 @@ export function ConversationSections({ node, content }: ConversationSectionsProp
 }
 
 /** The lines of a conversation as plain text: each with its speaker's name. German, so left to right on every page. */
-function ConversationText({ lines, labelledBy }: { lines: readonly ConversationLine[]; labelledBy: string }) {
+interface ConversationTextProps {
+  lines: readonly ConversationLine[]
+  labelledBy: string
+  /** The place of the line at which the recording stands, counted from 0: that line is marked. */
+  heard?: number | undefined
+}
+
+function ConversationText({ lines, labelledBy, heard }: ConversationTextProps) {
   return (
     // Left to right as a whole, so each speaker stays at the start of the line.
     <ol className="conversation-text" dir="ltr" aria-labelledby={labelledBy}>
       {lines.map((line, index) => (
-        <li key={index}>
+        <li key={index} aria-current={index === heard ? 'true' : undefined}>
           <SpokenLine line={line} />
         </li>
       ))}
@@ -282,19 +290,21 @@ interface ListenStepProps {
 
 /**
  * The first step: the whole conversation as one recording, each line in its
- * speaker's voice, as often as the learner likes. The text is hidden until
- * the learner asks for it.
+ * speaker's voice, as often as the learner likes, and from any line they
+ * like (`RecordingByLines.tsx`). The text is hidden until the learner asks
+ * for it; shown, the line at which the recording stands is marked in it.
  */
 function ListenStep({ lines, textShown, onShowText, onGoOn }: ListenStepProps) {
   const { strings } = useLanguage()
   const id = useId()
+  const recording = useSound()
   return (
     <>
       <section className="panel" aria-labelledby={id}>
         <h2 id={id} className="panel-heading">
           {strings.conversationSteps.listen}
         </h2>
-        <PlayRecording lines={lines} />
+        <RecordingByLines lines={lines} sound={recording} />
         <p className="secondary recording-note">{strings.conversationTextHidden}</p>
         <button
           type="button"
@@ -312,7 +322,7 @@ function ListenStep({ lines, textShown, onShowText, onGoOn }: ListenStepProps) {
               <h3 id={`${id}-text-heading`} className="cap">
                 {strings.transcript}
               </h3>
-              <ConversationText lines={lines} labelledBy={`${id}-text-heading`} />
+              <ConversationText lines={lines} labelledBy={`${id}-text-heading`} heard={recording.place} />
             </section>
           )}
         </div>
