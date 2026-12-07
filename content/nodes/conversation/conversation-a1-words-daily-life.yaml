@@ -4,7 +4,7 @@ id: conversation-a1-words-daily-life
 kind: conversation
 level: A1
 chapter: a1-words-daily-life
-status: coming-soon
+status: published
 title:
   en: "Looking for work at the car workshop"
   fa: "دنبال کار در تعمیرگاه"
@@ -18,3 +18,126 @@ setting:
 speakers:
   - { name: Omid, voice: klaus }
   - { name: Silke Harms, voice: mia }
+
+lines:
+  - speaker: Omid
+    de: Guten Tag. Mein Name ist Omid Kamali. Ich suche Arbeit.
+    en: Good afternoon. My name is Omid Kamali. I am looking for work.
+    fa: روز بخیر. اسم من امید کمالی است. دنبال کار می‌گردم.
+  - speaker: Silke Harms
+    de: Guten Tag, Herr Kamali. Ich bin Silke Harms, die Chefin. Was sind Sie von Beruf?
+    en: Good afternoon, Herr Kamali. I am Silke Harms, the boss. What is your profession?
+    fa: روز بخیر، آقای کمالی. من زیلکه هارمس هستم، رئیس این‌جا. شغلتان چیست؟
+  - speaker: Omid
+    de: Ich bin Mechaniker. Ich kann Autos reparieren.
+    en: I am a mechanic. I can repair cars.
+    fa: مکانیک هستم. می‌توانم ماشین تعمیر کنم.
+  - speaker: Silke Harms
+    de: Das ist gut! Wir haben zurzeit sehr viel Arbeit, und ich suche schon lange einen Mechaniker.
+    en: That is good! We have a great deal of work at the moment, and I have been looking for a mechanic for a long time.
+    fa: چه خوب! این روزها خیلی کار داریم و من مدت‌هاست دنبال یک مکانیک می‌گردم.
+  - speaker: Omid
+    de: Entschuldigung, das verstehe ich nicht. Können Sie das bitte langsam wiederholen?
+    en: Excuse me, I do not understand that. Can you please repeat it slowly?
+    fa: ببخشید، متوجه نمی‌شوم. می‌شود لطفاً آهسته تکرارش کنید؟
+  - speaker: Silke Harms
+    de: Natürlich. Wir haben viel Arbeit. Ich brauche einen Mechaniker.
+    en: Of course. We have a lot of work. I need a mechanic.
+    fa: البته. کار زیاد داریم. یک مکانیک لازم دارم.
+  - speaker: Omid
+    de: Jetzt verstehe ich. Danke! Mein Deutsch ist noch nicht so gut.
+    en: Now I understand. Thank you! My German is not so good yet.
+    fa: حالا فهمیدم. ممنون! آلمانی‌ام هنوز خیلی خوب نیست.
+  - speaker: Silke Harms
+    de: Kein Problem. Sie können hier zwei Wochen ein Praktikum machen. Möchten Sie das?
+    en: No problem. You can do a work placement here for two weeks. Would you like that?
+    fa: اشکالی ندارد. می‌توانید این‌جا دو هفته کارآموزی کنید. می‌خواهید؟
+  - speaker: Omid
+    de: Ja, sehr gern! Wann kann ich anfangen?
+    en: Yes, very gladly! When can I start?
+    fa: بله، با کمال میل! کی می‌توانم شروع کنم؟
+  - speaker: Silke Harms
+    de: Am Montag um sieben Uhr. Bis Montag, Herr Kamali!
+    en: On Monday at seven o'clock. See you on Monday, Herr Kamali!
+    fa: دوشنبه ساعت هفت. تا دوشنبه، آقای کمالی!
+
+newWords:
+  - word: Chefin
+    meaning:
+      en: boss (a woman)
+      fa: رئیس (زن)
+    definition: die Frau, die in einer Firma sagt, was die anderen machen
+  - word: Mechaniker
+    meaning:
+      en: mechanic
+      fa: مکانیک
+    definition: Diese Person repariert Autos oder Maschinen.
+
+names: [Kamali]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: What is Omid's profession?
+      fa: شغل امید چیست؟
+      de: Was ist Omid von Beruf?
+    options:
+      - { en: Mechanic, fa: مکانیک, de: Mechaniker }
+      - { en: Cook, fa: آشپز, de: Koch }
+      - { en: Teacher, fa: معلم, de: Lehrer }
+    answer: Mechaniker
+    line: 3
+    explanation:
+      en: Omid says *Ich bin Mechaniker.* A profession after *sein* has no article.
+      fa: امید می‌گوید *Ich bin Mechaniker.* اسم شغل بعد از *sein* بدون حرف تعریف می‌آید.
+      de: Omid sagt *Ich bin Mechaniker.* Ein Beruf steht nach *sein* ohne Artikel.
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: Omid understands Silke Harms straight away.
+      fa: امید از همان اول حرف زیلکه هارمس را می‌فهمد.
+      de: Omid versteht Silke Harms sofort.
+    answer: false
+    line: 5
+    explanation:
+      en: Omid says *Entschuldigung, das verstehe ich nicht.* and asks her to say it again slowly.
+      fa: امید می‌گوید *Entschuldigung, das verstehe ich nicht.* و از او می‌خواهد حرفش را آهسته تکرار کند.
+      de: Omid sagt *Entschuldigung, das verstehe ich nicht.* Silke Harms soll es langsam wiederholen.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: How long is the work placement?
+      fa: کارآموزی چقدر طول می‌کشد؟
+      de: Wie lange dauert das Praktikum?
+    options:
+      - { en: Two weeks, fa: دو هفته, de: Zwei Wochen }
+      - { en: Two days, fa: دو روز, de: Zwei Tage }
+      - { en: Two months, fa: دو ماه, de: Zwei Monate }
+    answer: Zwei Wochen
+    line: 8
+    explanation:
+      en: Silke Harms says *Sie können hier zwei Wochen ein Praktikum machen.*
+      fa: زیلکه هارمس می‌گوید *Sie können hier zwei Wochen ein Praktikum machen.*
+      de: Silke Harms sagt *Sie können hier zwei Wochen ein Praktikum machen.*
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: Omid starts on Monday at seven o'clock.
+      fa: امید دوشنبه ساعت هفت کارش را شروع می‌کند.
+      de: Omid fängt am Montag um sieben Uhr an.
+    answer: true
+    line: 10
+    explanation:
+      en: Omid asks *Wann kann ich anfangen?* and Silke Harms answers *Am Montag um sieben Uhr.*
+      fa: امید می‌پرسد *Wann kann ich anfangen?* و زیلکه هارمس جواب می‌دهد *Am Montag um sieben Uhr.*
+      de: Omid fragt *Wann kann ich anfangen?* und Silke Harms antwortet *Am Montag um sieben Uhr.*
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: "07579127"
+      i2: 6246433f
+      i3: 4c052011
+      i4: 94f2fb74
