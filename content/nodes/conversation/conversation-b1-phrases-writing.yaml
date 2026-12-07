@@ -4,7 +4,7 @@ id: conversation-b1-phrases-writing
 kind: conversation
 level: B1
 chapter: b1-phrases-writing
-status: coming-soon
+status: published
 title:
   en: "Moving an appointment"
   fa: "عوض کردن وقت دکتر"
@@ -18,3 +18,158 @@ setting:
 speakers:
   - { name: Omid, voice: klaus }
   - { name: Arzthelferin, voice: mia }
+
+lines:
+  - speaker: Arzthelferin
+    de: Praxis Dr. Eckert, guten Tag.
+    en: Dr. Eckert's practice, good afternoon.
+    fa: مطب دکتر اکرت، روز به‌خیر.
+  - speaker: Omid
+    de: Guten Tag, hier ist Omid Kamali. Leider muss ich den Termin heute um halb fünf absagen.
+    en: Good afternoon, this is Omid Kamali. Unfortunately I have to cancel the appointment at half past four today.
+    fa: روز به‌خیر، امید کمالی هستم. متأسفانه باید وقت امروز ساعت چهار و نیم را لغو کنم.
+  - speaker: Arzthelferin
+    de: Das ist schade, Herr Kamali. Ist etwas passiert?
+    en: That is a pity, Herr Kamali. Has something happened?
+    fa: حیف شد، آقای کمالی. اتفاقی افتاده است؟
+  - speaker: Omid
+    de: Ja. Stellen Sie sich vor, ein Kunde hatte heute Morgen eine Panne auf der Autobahn.
+    en: Yes. Just imagine, a customer had a breakdown on the motorway this morning.
+    fa: بله. فکرش را بکنید، ماشین یکی از مشتری‌ها امروز صبح در اتوبان خراب شد.
+  - speaker: Arzthelferin
+    de: Und Sie mussten hinfahren?
+    en: And you had to drive out there?
+    fa: و شما مجبور شدید به آن‌جا بروید؟
+  - speaker: Omid
+    de: Genau. Sein Auto ist plötzlich stehen geblieben, aber zum Glück ist niemand verletzt.
+    en: Exactly. His car suddenly stopped, but luckily nobody is hurt.
+    fa: دقیقاً. ماشینش ناگهان از حرکت ایستاد، ولی خوشبختانه کسی آسیب ندیده است.
+  - speaker: Arzthelferin
+    de: Da bin ich froh. Und jetzt steht das Auto bei Ihnen in der Werkstatt?
+    en: I am glad about that. And now the car is in your workshop?
+    fa: خدا را شکر. و حالا ماشین در تعمیرگاه شما است؟
+  - speaker: Omid
+    de: Ja, ich habe es abgeholt. Erstens muss es heute noch fertig werden, zweitens ist ein Kollege krank.
+    en: Yes, I fetched it. Firstly it has to be ready today, secondly a colleague is ill.
+    fa: بله، آن را آوردم. اولاً باید همین امروز آماده شود، ثانیاً یکی از همکارها مریض است.
+  - speaker: Arzthelferin
+    de: Ich verstehe. Dann schaffen Sie es heute nicht mehr.
+    en: I see. Then you will not make it today.
+    fa: متوجه شدم. پس امروز دیگر نمی‌رسید بیایید.
+  - speaker: Omid
+    de: Nein, leider nicht. Wäre es möglich, den Termin zu verschieben?
+    en: No, I am afraid not. Would it be possible to move the appointment?
+    fa: نه، متأسفانه نه. امکان دارد وقت را عوض کنیم؟
+  - speaker: Arzthelferin
+    de: Einen Moment bitte, ich schaue in den Kalender. Würde Ihnen der Donnerstag um neun Uhr passen?
+    en: One moment please, I will look in the calendar. Would Thursday at nine o'clock suit you?
+    fa: یک لحظه لطفاً، به تقویم نگاه می‌کنم. پنجشنبه ساعت نه برایتان مناسب است؟
+  - speaker: Omid
+    de: Vormittags muss ich leider arbeiten. Ich könnte auch am Freitag nach sechzehn Uhr kommen.
+    en: In the mornings I have to work, I am afraid. I could also come on Friday after four o'clock.
+    fa: متأسفانه صبح‌ها باید کار کنم. جمعه بعد از ساعت شانزده هم می‌توانم بیایم.
+  - speaker: Arzthelferin
+    de: Am Freitag ist die Praxis nachmittags geschlossen. Wie wäre es mit Montag um halb fünf?
+    en: On Friday the practice is closed in the afternoon. How about Monday at half past four?
+    fa: مطب جمعه بعدازظهر تعطیل است. دوشنبه ساعت چهار و نیم چطور است؟
+  - speaker: Omid
+    de: Montag um halb fünf passt mir gut.
+    en: Monday at half past four suits me well.
+    fa: دوشنبه ساعت چهار و نیم برایم خوب است.
+  - speaker: Arzthelferin
+    de: Gut, dann notiere ich das. Bringen Sie bitte Ihre Versichertenkarte mit.
+    en: Good, then I will note that down. Please bring your health insurance card with you.
+    fa: خوب است، پس یادداشت می‌کنم. لطفاً کارت بیمهٔ درمانی‌تان را هم بیاورید.
+  - speaker: Omid
+    de: Das mache ich. Vielen Dank für Ihr Verständnis.
+    en: I will do that. Thank you very much for your understanding.
+    fa: حتماً می‌آورم. از اینکه درک می‌کنید خیلی ممنونم.
+  - speaker: Arzthelferin
+    de: Gern. Und viel Glück mit dem Auto!
+    en: You are welcome. And good luck with the car!
+    fa: خواهش می‌کنم. امیدوارم کار ماشین هم خوب پیش برود!
+  - speaker: Omid
+    de: Danke. Auf Wiederhören!
+    en: Thank you. Goodbye!
+    fa: ممنون. خدانگهدار!
+
+names: [Kamali, Dr. Eckert]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt: Warum ruft Omid in der Praxis an?
+    options:
+      - Er muss seinen Termin absagen.
+      - Er möchte ein Rezept abholen.
+      - Er hat seine Versichertenkarte verloren.
+    answer: Er muss seinen Termin absagen.
+    line: 2
+    explanation:
+      en: Omid says *Leider muss ich den Termin heute um halb fünf absagen.* He speaks of no prescription, and the card comes up only at the end.
+      fa: امید می‌گوید *Leider muss ich den Termin heute um halb fünf absagen.* از نسخه حرفی نمی‌زند و کارت بیمه فقط در آخر گفت‌وگو می‌آید.
+      de: Omid sagt *Leider muss ich den Termin heute um halb fünf absagen.* Von einem Rezept spricht er nicht, und die Karte kommt erst am Ende vor.
+  - id: i2
+    type: richtig-falsch
+    prompt: Ein Kunde der Werkstatt hatte eine Panne auf der Autobahn.
+    answer: true
+    line: 4
+    explanation:
+      en: Omid says *Stellen Sie sich vor, ein Kunde hatte heute Morgen eine Panne auf der Autobahn.* That is why he cannot come.
+      fa: امید می‌گوید *Stellen Sie sich vor, ein Kunde hatte heute Morgen eine Panne auf der Autobahn.* برای همین نمی‌تواند به مطب برود.
+      de: Omid sagt *Stellen Sie sich vor, ein Kunde hatte heute Morgen eine Panne auf der Autobahn.* Deshalb kann er nicht kommen.
+  - id: i3
+    type: richtig-falsch
+    prompt: Bei der Panne hat sich jemand verletzt.
+    answer: false
+    line: 6
+    explanation:
+      en: Omid says *… aber zum Glück ist niemand verletzt.* Only the car stopped.
+      fa: امید می‌گوید *… aber zum Glück ist niemand verletzt.* فقط ماشین از حرکت ایستاد.
+      de: Omid sagt *… aber zum Glück ist niemand verletzt.* Nur das Auto ist stehen geblieben.
+  - id: i4
+    type: multiple-choice
+    prompt: Warum passt Omid der Donnerstag um neun Uhr nicht?
+    options:
+      - Er muss vormittags arbeiten.
+      - Er hat dann Deutschkurs.
+      - Die Praxis ist dann geschlossen.
+    answer: Er muss vormittags arbeiten.
+    line: 12
+    explanation:
+      en: Omid says *Vormittags muss ich leider arbeiten.* The practice is closed on Friday afternoon, not on Thursday morning.
+      fa: امید می‌گوید *Vormittags muss ich leider arbeiten.* مطب جمعه بعدازظهر تعطیل است، نه پنجشنبه صبح.
+      de: Omid sagt *Vormittags muss ich leider arbeiten.* Geschlossen ist die Praxis am Freitagnachmittag, nicht am Donnerstagvormittag.
+  - id: i5
+    type: multiple-choice
+    prompt: Wann ist der neue Termin?
+    options:
+      - Am Montag um halb fünf
+      - Am Donnerstag um neun Uhr
+      - Am Freitag nach sechzehn Uhr
+    answer: Am Montag um halb fünf
+    line: 14
+    explanation:
+      en: Omid says *Montag um halb fünf passt mir gut.* Thursday did not suit him, and on Friday afternoon the practice is closed.
+      fa: امید می‌گوید *Montag um halb fünf passt mir gut.* پنجشنبه برای او مناسب نبود و مطب جمعه بعدازظهر تعطیل است.
+      de: Omid sagt *Montag um halb fünf passt mir gut.* Der Donnerstag hat ihm nicht gepasst, und am Freitagnachmittag ist die Praxis geschlossen.
+  - id: i6
+    type: richtig-falsch
+    prompt: Omid soll zum neuen Termin seine Versichertenkarte mitbringen.
+    answer: true
+    line: 15
+    explanation:
+      en: The receptionist says *Bringen Sie bitte Ihre Versichertenkarte mit.* Omid answers that he will.
+      fa: منشی مطب می‌گوید *Bringen Sie bitte Ihre Versichertenkarte mit.* امید جواب می‌دهد که آن را می‌آورد.
+      de: Die Arzthelferin sagt *Bringen Sie bitte Ihre Versichertenkarte mit.* Omid antwortet, dass er das macht.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 68001fd5
+      i2: aa153c25
+      i3: f5846fb1
+      i4: b0542d9b
+      i5: bda5b293
+      i6: affd80e2
