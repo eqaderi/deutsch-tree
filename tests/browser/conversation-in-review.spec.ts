@@ -120,7 +120,7 @@ async function questionOfType<Type extends 'hear-and-choose' | 'hear-and-type' |
   return question as Extract<FixtureQuestion, { type: Type }>
 }
 
-test('a learner finishes a conversation; three days later today’s practice asks three of its lines in three ways, each heard in its speaker’s voice', async ({
+test('a learner finishes a conversation; a week later today’s practice asks three of its lines in three ways, each heard in its speaker’s voice', async ({
   page,
 }) => {
   const heard = await listen(page)
