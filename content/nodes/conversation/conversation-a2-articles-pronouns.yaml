@@ -4,7 +4,7 @@ id: conversation-a2-articles-pronouns
 kind: conversation
 level: A2
 chapter: a2-articles-pronouns
-status: coming-soon
+status: published
 title:
   en: "The New Year party at Nasrin's home"
   fa: "مهمانی نوروز در خانهٔ نسرین"
@@ -18,3 +18,146 @@ setting:
 speakers:
   - { name: Nasrin, voice: mia }
   - { name: Herr Jansen, voice: klaus }
+
+lines:
+  - speaker: Herr Jansen
+    de: Frau Kamali, vielen Dank für die Einladung! Was für eine Party ist das heute?
+    en: Ms Kamali, thank you very much for the invitation! What kind of party is this today?
+    fa: خانم کمالی، از دعوتتان خیلی ممنونم! امروز چه جور مهمانی‌ای است؟
+  - speaker: Nasrin
+    de: Wir feiern Neujahr. Im Iran beginnt das Jahr im März.
+    en: We are celebrating New Year. In Iran the year begins in March.
+    fa: سال نو را جشن می‌گیریم. در ایران سال در ماه مارس شروع می‌شود.
+  - speaker: Herr Jansen
+    de: Im März? Interessant! Und was für Sachen sind das auf dem Tisch?
+    en: In March? Interesting! And what kind of things are those on the table?
+    fa: در ماه مارس؟ چه جالب! این چیزهای روی میز چه هستند؟
+  - speaker: Nasrin
+    de: Jede Sache bedeutet etwas. Die Äpfel bedeuten Gesundheit.
+    en: Each thing means something. The apples mean health.
+    fa: هر کدام معنایی دارد. سیب‌ها نشانهٔ سلامتی هستند.
+  - speaker: Herr Jansen
+    de: Schön. Sind heute alle Nachbarn da?
+    en: Lovely. Are all the neighbours here today?
+    fa: چه قشنگ. امروز همهٔ همسایه‌ها این‌جا هستند؟
+  - speaker: Nasrin
+    de: Ja, alle sind gekommen. Und jeder hat etwas mitgebracht.
+    en: Yes, all of them have come. And everyone has brought something.
+    fa: بله، همه آمده‌اند. هر کس هم چیزی آورده است.
+  - speaker: Herr Jansen
+    de: Ich auch. Ich habe einen Kuchen gebacken.
+    en: So have I. I have baked a cake.
+    fa: من هم همین‌طور. کیک پخته‌ام.
+  - speaker: Nasrin
+    de: Vielen Dank! Hat jetzt jeder ein Glas?
+    en: Thank you very much! Does everyone have a glass now?
+    fa: خیلی ممنون! حالا همه لیوان دارند؟
+  - speaker: Herr Jansen
+    de: Nein, ich habe noch keins.
+    en: No, I do not have one yet.
+    fa: نه، من هنوز ندارم.
+  - speaker: Nasrin
+    de: Hier ist eins für Sie. Und hier liegt ein Handy, aber niemand sucht es.
+    en: Here is one for you. And there is a mobile phone lying here, but nobody is looking for it.
+    fa: بفرمایید، این یکی برای شما. این‌جا هم یک موبایل هست، ولی هیچ‌کس دنبالش نمی‌گردد.
+  - speaker: Herr Jansen
+    de: Darf ich es sehen? Ach, das ist meins!
+    en: May I see it? Oh, that is mine!
+    fa: می‌توانم ببینمش؟ ای وای، این مال من است!
+  - speaker: Nasrin
+    de: Ihres? Sehr gut! Jetzt hat jeder ein Glas, und Sie haben Ihr Handy.
+    en: Yours? Very good! Now everyone has a glass, and you have your phone.
+    fa: مال شما؟ چه خوب! حالا همه لیوان دارند و شما هم موبایلتان را دارید.
+
+newWords:
+  - word: Neujahr
+    meaning:
+      en: New Year
+      fa: سال نو
+    definition: der erste Tag von einem Jahr
+
+names: [Kamali]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: When does the year begin in Iran?
+      fa: در ایران سال چه ماهی شروع می‌شود؟
+      de: Wann beginnt im Iran das Jahr?
+    options:
+      - { en: In March, fa: در ماه مارس, de: Im März }
+      - { en: In January, fa: در ماه ژانویه, de: Im Januar }
+      - { en: In May, fa: در ماه مه, de: Im Mai }
+    answer: Im März
+    line: 2
+    explanation:
+      en: Nasrin says *Im Iran beginnt das Jahr im März.* That is why the family celebrates New Year now.
+      fa: نسرین می‌گوید *Im Iran beginnt das Jahr im März.* برای همین خانواده حالا سال نو را جشن می‌گیرد.
+      de: Nasrin sagt *Im Iran beginnt das Jahr im März.* Deshalb feiert die Familie jetzt Neujahr.
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: What do the apples on the table mean?
+      fa: سیب‌های روی میز نشانهٔ چه هستند؟
+      de: Was bedeuten die Äpfel auf dem Tisch?
+    options:
+      - { en: Health, fa: سلامتی, de: Gesundheit }
+      - { en: Money, fa: پول, de: Geld }
+      - { en: Love, fa: عشق, de: Liebe }
+    answer: Gesundheit
+    line: 4
+    explanation:
+      en: Nasrin says *Die Äpfel bedeuten Gesundheit.* Each thing on the table means something.
+      fa: نسرین می‌گوید *Die Äpfel bedeuten Gesundheit.* هر چیزی روی میز معنایی دارد.
+      de: Nasrin sagt *Die Äpfel bedeuten Gesundheit.* Jede Sache auf dem Tisch bedeutet etwas.
+  - id: i3
+    type: richtig-falsch
+    prompt:
+      en: All the neighbours have come to the party.
+      fa: همهٔ همسایه‌ها به مهمانی آمده‌اند.
+      de: Alle Nachbarn sind zur Party gekommen.
+    answer: true
+    line: 6
+    explanation:
+      en: Herr Jansen asks *Sind heute alle Nachbarn da?* and Nasrin answers *Ja, alle sind gekommen.*
+      fa: آقای یانسن می‌پرسد *Sind heute alle Nachbarn da?* و نسرین جواب می‌دهد *Ja, alle sind gekommen.*
+      de: Herr Jansen fragt *Sind heute alle Nachbarn da?* und Nasrin antwortet *Ja, alle sind gekommen.*
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: Herr Jansen has brought a salad.
+      fa: آقای یانسن سالاد آورده است.
+      de: Herr Jansen hat einen Salat mitgebracht.
+    answer: false
+    line: 7
+    explanation:
+      en: Herr Jansen says *Ich habe einen Kuchen gebacken.* He has brought a cake, not a salad.
+      fa: آقای یانسن می‌گوید *Ich habe einen Kuchen gebacken.* او کیک آورده است، نه سالاد.
+      de: Herr Jansen sagt *Ich habe einen Kuchen gebacken.* Er hat einen Kuchen mitgebracht, keinen Salat.
+  - id: i5
+    type: multiple-choice
+    prompt:
+      en: Whose is the mobile phone?
+      fa: موبایل مال چه کسی است؟
+      de: Wem gehört das Handy?
+    options:
+      - { en: Herr Jansen, fa: آقای یانسن, de: Herrn Jansen }
+      - { en: Nasrin, fa: نسرین, de: Nasrin }
+      - { en: Another neighbour, fa: یک همسایهٔ دیگر, de: Einem anderen Nachbarn }
+    answer: Herrn Jansen
+    line: 11
+    explanation:
+      en: Herr Jansen looks at the phone and says *Ach, das ist meins!* Before that nobody was looking for it.
+      fa: آقای یانسن موبایل را می‌بیند و می‌گوید *Ach, das ist meins!* قبل از آن هیچ‌کس دنبالش نمی‌گشت.
+      de: Herr Jansen sieht das Handy und sagt *Ach, das ist meins!* Vorher hat niemand das Handy gesucht.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 4882c969
+      i2: eefa6727
+      i3: 97c018ac
+      i4: ec9646f0
+      i5: 962df266
