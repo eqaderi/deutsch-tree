@@ -66,10 +66,21 @@ function playAt(sound: HTMLAudioElement, speed: number): void {
 /** A sound that a component plays: whether it plays now, and how to start and stop it. */
 export interface Sound {
   state: State
-  /** Plays the pieces one after the other, in place of whatever plays on the page. */
-  play: (pieces: readonly Playable[]) => void
+  /**
+   * Where the sound stands among the pieces it was given, counted from 0:
+   * the piece that plays now, or the one it was stopped in. Undefined before
+   * the first piece has started and after the last one has ended.
+   */
+  place: number | undefined
+  /**
+   * Plays the pieces one after the other, in place of whatever plays on the
+   * page: all of them, or those from the place `from` on.
+   */
+  play: (pieces: readonly Playable[], from?: number) => void
   /** Stops it. The same function on every render. */
   stop: () => void
+  /** How long the piece that plays now has played, in seconds of its recording. 0 while nothing plays. */
+  elapsed: () => number
 }
 
 /**
@@ -82,6 +93,7 @@ export interface Sound {
  */
 export function useSound(): Sound {
   const [state, setState] = useState<State>('idle')
+  const [place, setPlace] = useState<number | undefined>(undefined)
   const { voice } = useProgress()
   const stopRef = useRef<(() => void) | null>(null)
 
@@ -97,7 +109,7 @@ export function useSound(): Sound {
     if (soundRef.current) playAt(soundRef.current, speed)
   }, [speed])
 
-  const play = (pieces: readonly Playable[]) => {
+  const play = (pieces: readonly Playable[], from = 0) => {
     playing?.stop()
     const sound = new Audio()
     let pause: ReturnType<typeof setTimeout> | undefined
@@ -125,6 +137,7 @@ export function useSound(): Sound {
         self.stop()
         return
       }
+      setPlace(index)
       sound.src =
         'address' in piece
           ? piece.address
@@ -132,22 +145,26 @@ export function useSound(): Sound {
       playAt(sound, speedRef.current)
       sound.play().catch(fail)
     }
-    let place = 0
+    let at = from
     sound.addEventListener('ended', () => {
-      place += 1
-      if (place >= pieces.length) self.stop()
-      else pause = setTimeout(() => playPiece(place), PAUSE_BETWEEN_LINES)
+      at += 1
+      if (at >= pieces.length) {
+        // Played to its end, it stands nowhere: the next play starts at the first piece.
+        setPlace(undefined)
+        self.stop()
+      } else pause = setTimeout(() => playPiece(at), PAUSE_BETWEEN_LINES)
     })
     sound.addEventListener('error', fail)
     playing = self
     stopRef.current = self.stop
     soundRef.current = sound
     setState('playing')
-    playPiece(0)
+    playPiece(from)
   }
 
   const stop = useCallback(() => stopRef.current?.(), [])
-  return { state, play, stop }
+  const elapsed = useCallback(() => soundRef.current?.currentTime ?? 0, [])
+  return { state, place, play, stop, elapsed }
 }
 
 interface PlayButtonProps {
@@ -249,7 +266,7 @@ export function PlayRecording({ lines, plays }: PlayRecordingProps) {
   )
 }
 
-function PlayIcon({ playing: isPlaying }: { playing: boolean }) {
+export function PlayIcon({ playing: isPlaying }: { playing: boolean }) {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
       {isPlaying ? <rect x="3.5" y="3.5" width="9" height="9" rx="1.5" /> : <path d="M5 2.8v10.4L13.2 8z" />}
@@ -257,7 +274,7 @@ function PlayIcon({ playing: isPlaying }: { playing: boolean }) {
   )
 }
 
-function PlayFailed() {
+export function PlayFailed() {
   const { strings } = useLanguage()
   return (
     <span role="status" className="play-failed">
