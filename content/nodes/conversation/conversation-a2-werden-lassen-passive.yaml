@@ -4,7 +4,7 @@ id: conversation-a2-werden-lassen-passive
 kind: conversation
 level: A2
 chapter: a2-werden-lassen-passive
-status: coming-soon
+status: published
 title:
   en: "The old car before the winter"
   fa: "ماشین قدیمی پیش از زمستان"
@@ -18,3 +18,147 @@ setting:
 speakers:
   - { name: Silke Harms, voice: mia }
   - { name: Herr Jansen, voice: klaus }
+
+lines:
+  - speaker: Herr Jansen
+    de: Guten Morgen, Frau Harms. Es wird kalt, deshalb bringe ich Ihnen mein Auto.
+    en: Good morning, Frau Harms. It is getting cold, so I am bringing you my car.
+    fa: صبح بخیر، خانم هارمس. هوا سرد می‌شود، برای همین ماشینم را پیش شما آورده‌ام.
+  - speaker: Silke Harms
+    de: Guten Morgen, Herr Jansen. Was können wir für Sie tun?
+    en: Good morning, Herr Jansen. What can we do for you?
+    fa: صبح بخیر، آقای یانسن. چه کاری برایتان انجام بدهیم؟
+  - speaker: Herr Jansen
+    de: Ich möchte die Reifen wechseln lassen. Und bitte prüfen Sie auch den Motor.
+    en: I would like to have the tyres changed. And please check the engine too.
+    fa: می‌خواهم لاستیک‌ها را بدهم عوض کنند. لطفاً موتور را هم بررسی کنید.
+  - speaker: Silke Harms
+    de: Gern. Die Reifen werden heute noch gewechselt.
+    en: With pleasure. The tyres will be changed today.
+    fa: حتماً. لاستیک‌ها همین امروز عوض می‌شوند.
+  - speaker: Herr Jansen
+    de: Und der Motor?
+    en: And the engine?
+    fa: و موتور؟
+  - speaker: Silke Harms
+    de: Der Motor wird morgen früh von Herrn Kamali geprüft.
+    en: The engine will be checked by Herr Kamali tomorrow morning.
+    fa: موتور را فردا صبح آقای کمالی بررسی می‌کند.
+  - speaker: Herr Jansen
+    de: Das ist gut. Herr Kamali ist mein Nachbar.
+    en: That is good. Herr Kamali is my neighbour.
+    fa: چه خوب. آقای کمالی همسایهٔ من است.
+  - speaker: Silke Harms
+    de: Ja, ich weiß. Er arbeitet sehr genau.
+    en: Yes, I know. He works very precisely.
+    fa: بله، می‌دانم. او خیلی دقیق کار می‌کند.
+  - speaker: Herr Jansen
+    de: Das glaube ich. Wann wird das Auto fertig?
+    en: I believe that. When will the car be ready?
+    fa: باور می‌کنم. ماشین کی آماده می‌شود؟
+  - speaker: Silke Harms
+    de: Morgen um vier Uhr können Sie es abholen.
+    en: You can collect it tomorrow at four o'clock.
+    fa: فردا ساعت چهار می‌توانید آن را تحویل بگیرید.
+  - speaker: Herr Jansen
+    de: Schön. Brauchen Sie auch den Schlüssel?
+    en: Lovely. Do you need the key as well?
+    fa: خوب است. کلید را هم لازم دارید؟
+  - speaker: Silke Harms
+    de: Ja, lassen Sie den Schlüssel bitte hier.
+    en: Yes, please leave the key here.
+    fa: بله، لطفاً کلید را همین‌جا بگذارید.
+  - speaker: Herr Jansen
+    de: Hier ist er. Dann gehe ich jetzt mit meinem Hund zu Fuß nach Hause.
+    en: Here it is. Then I will walk home with my dog now.
+    fa: بفرمایید. پس من حالا با سگم پیاده به خانه می‌روم.
+  - speaker: Silke Harms
+    de: Bis morgen, Herr Jansen!
+    en: See you tomorrow, Herr Jansen!
+    fa: تا فردا، آقای یانسن!
+
+names: [Kamali]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: What is done today?
+      fa: امروز چه کاری انجام می‌شود؟
+      de: Was wird heute gemacht?
+    options:
+      - { en: The tyres are changed., fa: لاستیک‌ها عوض می‌شوند., de: Die Reifen werden gewechselt. }
+      - { en: The engine is checked., fa: موتور بررسی می‌شود., de: Der Motor wird geprüft. }
+      - { en: The car is washed., fa: ماشین شسته می‌شود., de: Das Auto wird gewaschen. }
+    answer: Die Reifen werden gewechselt.
+    line: 4
+    explanation:
+      en: Silke Harms says *Die Reifen werden heute noch gewechselt.* The engine is checked tomorrow.
+      fa: زیلکه هارمس می‌گوید *Die Reifen werden heute noch gewechselt.* موتور فردا بررسی می‌شود.
+      de: Silke Harms sagt *Die Reifen werden heute noch gewechselt.* Der Motor wird erst morgen geprüft.
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: Who checks the engine?
+      fa: چه کسی موتور را بررسی می‌کند؟
+      de: Wer prüft den Motor?
+    options:
+      - { en: Herr Kamali, fa: آقای کمالی, de: Herr Kamali }
+      - { en: Frau Harms, fa: خانم هارمس, de: Frau Harms }
+      - { en: Herr Jansen, fa: آقای یانسن, de: Herr Jansen }
+    answer: Herr Kamali
+    line: 6
+    explanation:
+      en: Silke Harms says *Der Motor wird morgen früh von Herrn Kamali geprüft.* Here *von* names the person who does it.
+      fa: زیلکه هارمس می‌گوید *Der Motor wird morgen früh von Herrn Kamali geprüft.* در این جمله *von* می‌گوید چه کسی کار را انجام می‌دهد.
+      de: Silke Harms sagt *Der Motor wird morgen früh von Herrn Kamali geprüft.* Hier nennt *von* die Person, die es macht.
+  - id: i3
+    type: richtig-falsch
+    prompt:
+      en: Herr Jansen does not know Herr Kamali.
+      fa: آقای یانسن آقای کمالی را نمی‌شناسد.
+      de: Herr Jansen kennt Herrn Kamali nicht.
+    answer: false
+    line: 7
+    explanation:
+      en: Herr Jansen says *Herr Kamali ist mein Nachbar.* The two live in the same house.
+      fa: آقای یانسن می‌گوید *Herr Kamali ist mein Nachbar.* آن دو در یک خانه زندگی می‌کنند.
+      de: Herr Jansen sagt *Herr Kamali ist mein Nachbar.* Die beiden wohnen im selben Haus.
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: When can Herr Jansen collect his car?
+      fa: آقای یانسن کی می‌تواند ماشینش را تحویل بگیرد؟
+      de: Wann kann Herr Jansen sein Auto abholen?
+    options:
+      - { en: Tomorrow at four o'clock, fa: فردا ساعت چهار, de: Morgen um vier Uhr }
+      - { en: Today at four o'clock, fa: امروز ساعت چهار, de: Heute um vier Uhr }
+      - { en: Tomorrow morning, fa: فردا صبح, de: Morgen früh }
+    answer: Morgen um vier Uhr
+    line: 10
+    explanation:
+      en: Silke Harms says *Morgen um vier Uhr können Sie es abholen.* Tomorrow morning the engine is checked first.
+      fa: زیلکه هارمس می‌گوید *Morgen um vier Uhr können Sie es abholen.* فردا صبح اول موتور بررسی می‌شود.
+      de: Silke Harms sagt *Morgen um vier Uhr können Sie es abholen.* Morgen früh wird zuerst der Motor geprüft.
+  - id: i5
+    type: richtig-falsch
+    prompt:
+      en: Silke Harms does not need the key.
+      fa: زیلکه هارمس کلید را لازم ندارد.
+      de: Silke Harms braucht den Schlüssel nicht.
+    answer: false
+    line: 12
+    explanation:
+      en: Silke Harms says *Ja, lassen Sie den Schlüssel bitte hier.* Here *lassen* means to leave something where it is.
+      fa: زیلکه هارمس می‌گوید *Ja, lassen Sie den Schlüssel bitte hier.* این‌جا *lassen* یعنی چیزی را همان‌جا گذاشتن.
+      de: Silke Harms sagt *Ja, lassen Sie den Schlüssel bitte hier.* Hier bedeutet *lassen*, dass etwas dort bleibt.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 9c6f77b6
+      i2: d351e857
+      i3: 2c5454fc
+      i4: 9a46728b
+      i5: 0ad705e6
