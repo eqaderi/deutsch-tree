@@ -1261,7 +1261,10 @@ A conversation is a short talk between two people that ends a chapter: the
 learner hears it, answers a few questions about it, reads it and speaks one
 of its roles. It is the fifth kind of node, `conversation`, in its own
 folder: `content/nodes/conversation/<id>.yaml`. A complete example is the
-fixture `tests/fixtures/content/nodes/conversation/conversation-fixture-basics.yaml`.
+fixture `tests/fixtures/content/nodes/conversation/conversation-fixture-basics.yaml`;
+the three samples of the real content, one of each level, are
+`conversation-a1-verbs-present.yaml`, `conversation-a2-past.yaml` and
+`conversation-b1-tenses.yaml`.
 
 ```yaml
 id: conversation-a1-cases   # "conversation-" + the id of its chapter
@@ -1272,9 +1275,14 @@ status: coming-soon         # coming-soon | published
 title: { en: …, fa: …, de: … }
 ```
 
-That is all a `coming-soon` conversation needs. It has no `order` and no
-`prerequisites`: it is always the last node of its chapter, whatever the
-order numbers of the other nodes are. A chapter has one conversation at most,
+That is all a `coming-soon` conversation needs. The 70 conversations of the
+approved list (`docs/approvals/conversations.md`) exist as such files, each
+with its `setting` and its two `speakers` already. A person of the place who
+has no name in the list stands there by the role (`Verkäuferin`, `Kellner`)
+and gets a name, or keeps the role, when the talk is written.
+
+A conversation has no `order` and no `prerequisites`: it is always the last
+node of its chapter, whatever the order numbers of the other nodes are. A chapter has one conversation at most,
 which is why the id is made from the chapter's. A conversation does not
 decide whether its chapter is finished: the chapter is finished when every
 one of its other nodes is done.
@@ -1364,6 +1372,12 @@ items:
   what to do with each form.
 - **Everything is original**: the names, the people, the places and every
   sentence. Nothing is taken from a course book, an exam or a word list.
+- **The tense of speech.** People tell what happened in the *Perfekt*, with
+  the *Präteritum* of *sein*, *haben*, the modal verbs and *es gab*. The
+  blind review objects to the *Präteritum* of other verbs in what somebody
+  says (*Der Bus kam nicht.*, *Sie arbeitete dort.*) as written German. Where
+  a chapter teaches it, let a speaker read something written out: in the B1
+  sample Tara reads two sentences of her notes.
 
 **How a conversation differs from the other nodes**
 
