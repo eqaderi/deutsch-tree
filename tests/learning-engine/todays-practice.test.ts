@@ -234,7 +234,7 @@ test('a recognise-only node is never asked into German', () => {
   const ways = new Set<string>()
   let asked = 0
 
-  for (let day = DAY; day < DAY + 60; day += 1) {
+  for (let day = DAY; day < DAY + 200; day += 1) {
     const session = sessionOn(progress, day, sources)
     for (const question of session.round.questions) ways.add(question.type)
     asked += session.asked.length

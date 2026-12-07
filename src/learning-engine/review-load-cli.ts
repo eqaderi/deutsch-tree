@@ -16,6 +16,8 @@
  *   node src/learning-engine/review-load-cli.ts --conversations-beside
  *                                                                   a conversation takes none of the day's places: the
  *                                                                   learner does as much else as without conversations
+ * Without that option, the report ends with the short report of that learner (`formatConversationsBeside`):
+ * the bound is not held for it, and the number is printed as it is.
  *
  * Exits with status 1 when the content has errors.
  */
@@ -24,6 +26,7 @@ import { compileContent, formatReport } from '../content-pipeline/index.ts'
 import { REVIEW_SETTINGS, type ReviewSettings } from './review.ts'
 import {
   conversationsToCome,
+  formatConversationsBeside,
   formatReviewLoad,
   type Learner,
   repeatableRandom,
@@ -101,4 +104,10 @@ if (!bundle) {
     )
   }
   console.log(formatReviewLoad(load, learner, settings))
+  // The learner who does every conversation on top of the day's nodes, with the same dice.
+  if (!learner.conversationsBeside && tree.some((node) => node.kind === 'conversation')) {
+    const beside = { ...learner, conversationsBeside: true }
+    const loadBeside = simulateReviewLoad(tree, beside, repeatableRandom(numberOf(values.seed, 1)), settings)
+    console.log(`\n${formatConversationsBeside(loadBeside)}`)
+  }
 }

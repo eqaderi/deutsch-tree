@@ -88,7 +88,7 @@ test('saved misses are still there when the app starts again, with their days', 
   expect(afterReload).toEqual(store.get())
   expect(weakPoints(afterReload).map((point) => [point.nodeId, point.key, point.review.due])).toEqual([
     ['grammar-001', 'q1', 20793],
-    ['grammar-001', 'q2', 20798],
+    ['grammar-001', 'q2', 20802],
     ['vocabulary-home', 'Tisch', 20793],
   ])
 })
@@ -100,7 +100,7 @@ test('what is in review is saved compactly: a few numbers for each thing', () =>
   createProgressStore(storage).update((progress) => applyAnswer(progress, 'grammar-001', q1, 'miss', 20792))
 
   expect(storage.saved['deutsch-tree:progress']).toBe(
-    '{"version":5,"nodes":{},"officialExams":{},"mockExams":[],"voice":"mia","review":{"grammar-001":{"questions":{"q1":[0,20793,0,20792]}}},"heard":[],"days":[]}',
+    '{"version":6,"nodes":{},"officialExams":{},"mockExams":[],"voice":"mia","review":{"grammar-001":{"questions":{"q1":[0,20793,0,20792]}}},"heard":[],"days":[]}',
   )
 })
 
@@ -131,7 +131,7 @@ test('a miss of a round that has not ended is still known as such when the app s
   expect(needsAnotherLook(afterReload, 'vocabulary-home')).toBe(false)
   // A fifth number says that the miss is of a round.
   expect(storage.saved['deutsch-tree:progress']).toContain(
-    '"words":{"Tisch":[0,20800,0,20799,1],"Lampe":[0,20800,0,20799,1],"Stuhl":[1,20795]}',
+    '"words":{"Tisch":[0,20800,0,20799,1],"Lampe":[0,20800,0,20799,1],"Stuhl":[1,20799]}',
   )
 })
 
@@ -163,13 +163,13 @@ test('the words of a done vocabulary node are still in review when the app start
 
   expect(afterReload).toEqual(store.get())
   expect(thingsInReview(afterReload).map(({ key, review }) => ({ key, ...review }))).toEqual([
-    { key: 'Tisch', step: 1, due: 20796, last: 'right', lastOn: 20793 },
-    { key: 'Lampe', step: 1, due: 20795 },
-    { key: 'Stuhl', step: 1, due: 20795 },
+    { key: 'Tisch', step: 1, due: 20800, last: 'right', lastOn: 20793 },
+    { key: 'Lampe', step: 1, due: 20799 },
+    { key: 'Stuhl', step: 1, due: 20799 },
   ])
   // Compactly: a few numbers for each word, and the day of the node's last round.
   expect(storage.saved['deutsch-tree:progress']).toContain(
-    '"review":{"vocabulary-home":{"words":{"Tisch":[1,20796,1,20793],"Lampe":[1,20795],"Stuhl":[1,20795]},"round":20792}}',
+    '"review":{"vocabulary-home":{"words":{"Tisch":[1,20800,1,20793],"Lampe":[1,20799],"Stuhl":[1,20799]},"round":20792}}',
   )
 })
 
@@ -200,21 +200,21 @@ test('the check of a done grammar node is still there when the app starts again:
   const store = createProgressStore(storage)
   store.update((progress) => grammarDone('grammar-001', 20792, progress))
   expect(storage.saved['deutsch-tree:progress']).toContain(
-    '"review":{"grammar-001":{"check":{"at":[1,20795],"asked":"q1 q2 q3"}}}',
+    '"review":{"grammar-001":{"check":{"at":[1,20799],"asked":"q1 q2 q3"}}}',
   )
 
-  // Three days later the check is asked: the first answer is a miss, the other two are right.
+  // A week later, on its day, the check is asked: the first answer is a miss, the other two are right.
   for (const session of checkAnswered(store.get(), 'grammar-001', ['wrong', 'right', 'right'])) {
-    store.update((progress) => applySessionAnswer(progress, session, 20795))
+    store.update((progress) => applySessionAnswer(progress, session, 20799))
   }
   const afterReload = createProgressStore(storage).get()
 
   expect(afterReload).toEqual(store.get())
   const [missed, check] = thingsInReview(afterReload)
-  expect(missed).toMatchObject({ kind: 'missed-question', review: { step: 0, due: 20796, last: 'miss' } })
+  expect(missed).toMatchObject({ kind: 'missed-question', review: { step: 0, due: 20800, last: 'miss' } })
   expect(check).toMatchObject({
     kind: 'node-check',
-    review: { step: 0, due: 20796, last: 'miss', lastOn: 20795 },
+    review: { step: 0, due: 20800, last: 'miss', lastOn: 20799 },
     draws: { missed: [missed?.key] },
   })
   expect(check?.draws?.asked).toHaveLength(6)
@@ -222,13 +222,13 @@ test('the check of a done grammar node is still there when the app starts again:
 
   // The next day the check is missed again: the node needs another look, also after the app starts again.
   for (const session of checkAnswered(store.get(), 'grammar-001', ['wrong', 'right', 'right'])) {
-    store.update((progress) => applySessionAnswer(progress, session, 20796))
+    store.update((progress) => applySessionAnswer(progress, session, 20800))
   }
   expect(needsAnotherLook(store.get(), 'grammar-001')).toBe(true)
   expect(needsAnotherLook(createProgressStore(storage).get(), 'grammar-001')).toBe(true)
   expect(createProgressStore(storage).get()).toEqual(store.get())
   expect(storage.saved['deutsch-tree:progress']).toMatch(
-    /"check":\{"at":\[0,20797,0,20796\],"missed":2,"asked":"[q0-9 ]+"\}/,
+    /"check":\{"at":\[0,20801,0,20800\],"missed":2,"asked":"[q0-9 ]+"\}/,
   )
 })
 

@@ -73,14 +73,28 @@
  *     review, a new field of `Progress`. The reader keeps only what it knows,
  *     and the next save would lose the rest.
  *
- * Version 5 has not reached learners yet: it is the version of spec #233 as
- * a whole. So ticket #241 added `heard` (the sentences understood by ear) to
- * it without a new version. Text that version 5 saved before has no `heard`
- * and reads as none, like text of every earlier version. Ticket #243 added
- * `days` (what the learner did on each of the last days) the same way, and
- * the fixes after the review of the spec the fifth number of a saved review
- * (`Review.inRound`: a miss of a round that has not ended). Text from before
- * has no such number, and reads as a miss like any other.
+ * Version 5 had not reached learners while spec #233 was built: it is the
+ * version of that spec as a whole. So ticket #241 added `heard` (the
+ * sentences understood by ear) to it without a new version. Text that
+ * version 5 saved before has no `heard` and reads as none, like text of
+ * every earlier version. Ticket #243 added `days` (what the learner did on
+ * each of the last days) the same way, and the fixes after the review of the
+ * spec the fifth number of a saved review (`Review.inRound`: a miss of a
+ * round that has not ended). Text from before has no such number, and reads
+ * as a miss like any other.
+ *
+ * ## A change of the review gaps (version 6)
+ *
+ * Version 5 has reached learners since. A saved review holds a step and a
+ * due day, and a step is a place in the gaps (`REVIEW_SETTINGS.gaps`). So a
+ * change of the gaps changes what a saved step means, though no field and
+ * no shape changes: step 2 waited 7 days in version 5 and waits 21 in
+ * version 6. Such a change needs a new version with a step in `UPGRADES`
+ * that counts every saved step anew, and the version number is the only
+ * thing that tells which gaps a saved step counts in. Version 6 is that
+ * (`withoutTheGapOfThreeDays`); a later change of the gaps does the same. An
+ * app of version 5 refuses text of version 6, as it must: it would read
+ * every step in its own gaps.
  */
 import { CHOOSABLE_VOICES, type ChoosableVoice, FORMER_VOICES, STARTING_VOICE } from '../content-model/audio.ts'
 import {
@@ -149,8 +163,9 @@ const UNREADABLE_KEY = 'deutsch-tree:progress:unreadable'
  *   5  review: what the learner has in review, by node identifier: the missed questions and the words of the done vocabulary nodes, each with its step, its due day and its last answer; the node check of a done grammar or phrases node, with the questions asked and the checks missed in a row; the day of the last round of a vocabulary node. olderNodes: how many nodes done before review existed entered review, on the last day any did.
  *      heard: the sentences the learner understood by ear, each by its short code, once
  *      days: the questions answered and the nodes made done on each of the last 60 days with work
+ *   6  review: the same shape, and a step counts in the gaps without the gap of 3 days (1, 7, 21, 60, then 120; version 5 counted in 1, 3, 7, 21, 60, then 120). No field was added: see `withoutTheGapOfThreeDays`.
  */
-export const SAVED_VERSION = 5
+export const SAVED_VERSION = 6
 
 /** A saved object as it comes out of JSON, before anything is known about it. */
 type Saved = Record<string, unknown>
@@ -162,7 +177,87 @@ type Saved = Record<string, unknown>
  */
 export type Upgrades = Record<number, (saved: Saved) => Saved>
 
-const UPGRADES: Upgrades = {}
+const UPGRADES: Upgrades = { 5: withoutTheGapOfThreeDays }
+
+/**
+ * The step of version 6 for each step of version 5, by the days that a thing
+ * at the step waits: the step with the same gap, or with the next longer one
+ * where the gap is gone.
+ *
+ *   version 5   step 0  1  2  3   4   5     waits 1, 3, 7, 21, 60, 120 days
+ *   version 6   step 0  1  1  2   3   4     waits 1, 7, 7, 21, 60, 120 days
+ *
+ * These are the numbers of the two versions, written out: a later change of
+ * the gaps in force must not change what this step does to text of version 5.
+ */
+const STEP_WITHOUT_THE_GAP_OF_3_DAYS = [0, 1, 1, 2, 3, 4]
+
+/** Past the last gap of version 6: where a thing is asked every 120 days. A step that version 5 could not write reads as this one. */
+const LAST_STEP_OF_VERSION_6 = 4
+
+/**
+ * In version 5, a thing that waited 7 days stood at this step. A word or a
+ * question is a weak point while it was answered and stands below it: the
+ * step counts the right days since the miss, and two take it out.
+ */
+const STEP_OF_7_DAYS_IN_VERSION_5 = 2
+
+/**
+ * Version 5 to version 6: the review gaps lost the gap of 3 days (the
+ * decision on issue #233), so every saved step is counted anew
+ * (`STEP_WITHOUT_THE_GAP_OF_3_DAYS`). The shape stays as `writeReview` has it.
+ *
+ * - The due day is never touched: a thing comes back on the day that was
+ *   saved, not earlier and not later. Only the gap after its next answer is
+ *   one of the new gaps.
+ * - Nothing leaves review, and what the step does not concern (the last
+ *   answer and its day, the questions a check asked, the checks missed, the
+ *   day of a round) is kept, with one exception.
+ * - The exception: a word that waited 7 days was answered right after 3
+ *   days, and was no weak point. In version 6 a word that waits 7 days and
+ *   has a last answer is one that was missed and has one right day: a weak
+ *   point. So such a word is saved without its last answer, like a word
+ *   that entered review and was not asked yet, which is how it then behaves:
+ *   it is no weak point, it is not counted as known (its review after 3 days
+ *   was too early for that), and a right answer after its 7 days makes it
+ *   known. A node check keeps its last answer: it is never a weak point, and
+ *   the answer says that the next check is not the first one.
+ * - A word that waited 3 days and is right on its day is counted as known,
+ *   though it was asked after 3 days and not 7. It is left so: the due day
+ *   is worth more than the count.
+ *
+ * Anything that is not in the shape of version 5 is left as it is, for the
+ * reader to keep or to skip.
+ */
+function withoutTheGapOfThreeDays(saved: Saved): Saved {
+  if (!isRecord(saved.review)) return saved
+  const review = Object.entries(saved.review).map(([id, node]) => {
+    if (!isRecord(node)) return [id, node]
+    const upgraded: Saved = { ...node }
+    for (const slot of REVIEW_SLOTS) {
+      const things = node[slot]
+      if (!isRecord(things)) continue
+      upgraded[slot] = Object.fromEntries(
+        Object.entries(things).map(([key, thing]) => [key, atStepOfVersion6(thing, { canBeAWeakPoint: true })]),
+      )
+    }
+    if (isRecord(node.check)) {
+      upgraded.check = { ...node.check, at: atStepOfVersion6(node.check.at, { canBeAWeakPoint: false }) }
+    }
+    return [id, upgraded]
+  })
+  return { ...saved, review: Object.fromEntries(review) }
+}
+
+/** One saved review of version 5 (`writeOneReview`) as version 6 saves it. */
+function atStepOfVersion6(saved: unknown, { canBeAWeakPoint }: { canBeAWeakPoint: boolean }): unknown {
+  if (!Array.isArray(saved)) return saved
+  const [step, ...rest] = saved as unknown[]
+  if (!isCount(step)) return saved
+  const [due, ...lastAnswer] = rest
+  const kept = canBeAWeakPoint && step === STEP_OF_7_DAYS_IN_VERSION_5 ? [] : lastAnswer
+  return [STEP_WITHOUT_THE_GAP_OF_3_DAYS[step] ?? LAST_STEP_OF_VERSION_6, due, ...kept]
+}
 
 /**
  * One reader per field of `Progress`: the field's value from what was saved
