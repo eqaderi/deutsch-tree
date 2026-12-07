@@ -4,7 +4,7 @@ id: conversation-a2-words-school-work
 kind: conversation
 level: A2
 chapter: a2-words-school-work
-status: coming-soon
+status: published
 title:
   en: "Two weeks of work experience"
   fa: "دو هفته کارآموزی"
@@ -18,3 +18,146 @@ setting:
 speakers:
   - { name: Tara, voice: mia }
   - { name: Klassenlehrer, voice: klaus }
+
+lines:
+  - speaker: Klassenlehrer
+    de: Bald macht die ganze Klasse zwei Wochen Praktikum. Haben Sie schon eine Idee?
+    en: Soon the whole class will do two weeks of work experience. Do you have an idea yet?
+    fa: به‌زودی همهٔ کلاس دو هفته کارآموزی می‌کنند. فکری برایش کرده‌اید؟
+  - speaker: Tara
+    de: Nein, leider noch nicht.
+    en: No, not yet, I am afraid.
+    fa: نه، متأسفانه هنوز نه.
+  - speaker: Klassenlehrer
+    de: Welche Fächer mögen Sie am liebsten?
+    en: Which subjects do you like best?
+    fa: کدام درس‌ها را بیشتر از همه دوست دارید؟
+  - speaker: Tara
+    de: Mathematik und Physik. Da habe ich auch gute Noten.
+    en: Mathematics and physics. I have good marks there too.
+    fa: ریاضی و فیزیک. نمره‌هایم هم در این درس‌ها خوب است.
+  - speaker: Klassenlehrer
+    de: Ja, Ihr Zeugnis war sehr gut. Möchten Sie in einem Büro arbeiten?
+    en: Yes, your school report was very good. Would you like to work in an office?
+    fa: بله، کارنامه‌تان خیلی خوب بود. دوست دارید در دفتر کار کنید؟
+  - speaker: Tara
+    de: Lieber nicht. Mein Vater ist Mechaniker, und ich arbeite auch gern mit den Händen.
+    en: I would rather not. My father is a mechanic, and I like to work with my hands too.
+    fa: ترجیح می‌دهم نه. پدرم مکانیک است و من هم دوست دارم با دست‌هایم کار کنم.
+  - speaker: Klassenlehrer
+    de: Eine Firma hier in Lindenfurt stellt Fahrräder her. Dort könnten Sie sich bewerben.
+    en: A firm here in Lindenfurt makes bicycles. You could apply there.
+    fa: شرکتی همین‌جا در لیندن‌فورت دوچرخه تولید می‌کند. می‌توانید برای آن‌جا درخواست بدهید.
+  - speaker: Tara
+    de: Das wäre toll! Was brauche ich für die Bewerbung?
+    en: That would be great! What do I need for the application?
+    fa: عالی می‌شود! برای درخواست چه چیزهایی لازم دارم؟
+  - speaker: Klassenlehrer
+    de: Einen kurzen Brief, Ihren Lebenslauf und das letzte Zeugnis.
+    en: A short letter, your CV and the last school report.
+    fa: یک نامهٔ کوتاه، رزومه‌تان و آخرین کارنامه.
+  - speaker: Tara
+    de: Ich habe aber noch keine Erfahrung. Ist das ein Problem?
+    en: But I have no experience yet. Is that a problem?
+    fa: ولی من هنوز تجربه‌ای ندارم. اشکالی دارد؟
+  - speaker: Klassenlehrer
+    de: Nein, für ein Praktikum brauchen Sie keine Erfahrung. Schreiben Sie einfach über Ihre Kenntnisse in Physik.
+    en: No, you need no experience for work experience at school. Just write about your knowledge of physics.
+    fa: نه، برای کارآموزی تجربه لازم نیست. فقط از دانشتان در فیزیک بنویسید.
+  - speaker: Tara
+    de: Gut. Ich schreibe die Bewerbung am Wochenende und zeige sie Ihnen am Montag.
+    en: Good. I will write the application at the weekend and show it to you on Monday.
+    fa: باشد. آخر هفته درخواست را می‌نویسم و دوشنبه به شما نشان می‌دهم.
+
+newWords:
+  - word: Lebenslauf
+    meaning:
+      en: CV (a list of your schools and jobs)
+      fa: رزومه
+    definition: Ein kurzer Text über das eigene Leben. Dort steht, welche Schulen man besucht hat und wo man gearbeitet hat.
+
+names: [Lindenfurt]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: Which subjects does Tara like best?
+      fa: تارا کدام درس‌ها را بیشتر از همه دوست دارد؟
+      de: Welche Fächer mag Tara am liebsten?
+    options:
+      - { en: Mathematics and physics, fa: ریاضی و فیزیک, de: Mathematik und Physik }
+      - { en: German and English, fa: آلمانی و انگلیسی, de: Deutsch und Englisch }
+      - { en: Biology and chemistry, fa: زیست‌شناسی و شیمی, de: Biologie und Chemie }
+    answer: Mathematik und Physik
+    line: 4
+    explanation:
+      en: Tara says *Mathematik und Physik.* She also has good marks in these subjects.
+      fa: تارا می‌گوید *Mathematik und Physik.* نمره‌هایش هم در این درس‌ها خوب است.
+      de: Tara sagt *Mathematik und Physik.* In diesen Fächern hat sie auch gute Noten.
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: Tara would like to work in an office.
+      fa: تارا دوست دارد در دفتر کار کند.
+      de: Tara möchte gern in einem Büro arbeiten.
+    answer: false
+    line: 6
+    explanation:
+      en: The teacher asks about an office, and Tara says *Lieber nicht.* She likes to work with her hands.
+      fa: معلم دربارهٔ کار در دفتر سؤال می‌کند و تارا می‌گوید *Lieber nicht.* او دوست دارد با دست‌هایش کار کند.
+      de: Der Lehrer fragt nach einem Büro, und Tara sagt *Lieber nicht.* Sie arbeitet gern mit den Händen.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: What does the firm in Lindenfurt make?
+      fa: آن شرکت در لیندن‌فورت چه چیزی تولید می‌کند؟
+      de: Was stellt die Firma in Lindenfurt her?
+    options:
+      - { en: Bicycles, fa: دوچرخه, de: Fahrräder }
+      - { en: Cars, fa: ماشین, de: Autos }
+      - { en: Computers, fa: کامپیوتر, de: Computer }
+    answer: Fahrräder
+    line: 7
+    explanation:
+      en: The teacher says *Eine Firma hier in Lindenfurt stellt Fahrräder her.* Tara could apply there.
+      fa: معلم می‌گوید *Eine Firma hier in Lindenfurt stellt Fahrräder her.* تارا می‌تواند برای آن‌جا درخواست بدهد.
+      de: Der Lehrer sagt *Eine Firma hier in Lindenfurt stellt Fahrräder her.* Dort könnte Tara sich bewerben.
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: Tara needs her last school report for the application.
+      fa: تارا برای درخواست به آخرین کارنامه‌اش نیاز دارد.
+      de: Tara braucht für die Bewerbung ihr letztes Zeugnis.
+    answer: true
+    line: 9
+    explanation:
+      en: The teacher says *Einen kurzen Brief, Ihren Lebenslauf und das letzte Zeugnis.* These three things belong in the application.
+      fa: معلم می‌گوید *Einen kurzen Brief, Ihren Lebenslauf und das letzte Zeugnis.* این سه چیز باید در درخواست باشد.
+      de: Der Lehrer sagt *Einen kurzen Brief, Ihren Lebenslauf und das letzte Zeugnis.* Diese drei Dinge gehören in die Bewerbung.
+  - id: i5
+    type: multiple-choice
+    prompt:
+      en: When does Tara want to write the application?
+      fa: تارا چه وقت می‌خواهد درخواست را بنویسد؟
+      de: Wann möchte Tara die Bewerbung schreiben?
+    options:
+      - { en: At the weekend, fa: آخر هفته, de: Am Wochenende }
+      - { en: On Monday, fa: دوشنبه, de: Am Montag }
+      - { en: This evening, fa: امشب, de: Heute Abend }
+    answer: Am Wochenende
+    line: 12
+    explanation:
+      en: Tara says *Ich schreibe die Bewerbung am Wochenende.* On Monday she shows it to her teacher.
+      fa: تارا می‌گوید *Ich schreibe die Bewerbung am Wochenende.* دوشنبه آن را به معلمش نشان می‌دهد.
+      de: Tara sagt *Ich schreibe die Bewerbung am Wochenende.* Am Montag zeigt sie sie ihrem Lehrer.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 69d5d870
+      i2: 9ff5abb3
+      i3: a29ca5f2
+      i4: 8775f117
+      i5: 19e9b6f5
