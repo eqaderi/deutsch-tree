@@ -31,6 +31,23 @@ const PAUSE_BETWEEN_LINES = 350
 /** The one sound playing on the page, so that pressing another button stops it. */
 let playing: { stop: () => void } | null = null
 
+/** Stops whatever plays on the page. A recording of the learner's voice starts in silence (`ownVoice.ts`). */
+export function stopPlaying(): void {
+  playing?.stop()
+}
+
+/**
+ * What the learner recorded of their own voice (`ownVoice.ts`): no file of
+ * the content, but an address in the page's memory. It plays like every
+ * other piece, one sound at a time.
+ */
+export interface OwnRecording {
+  address: string
+}
+
+/** What a sound can play: German of the content, or the learner's own recording. */
+export type Playable = Spoken | OwnRecording
+
 /**
  * The speed at which the play buttons under it play, as a part of the speed
  * of the recordings: 1 everywhere, unless a page says otherwise. The page of
@@ -50,7 +67,7 @@ function playAt(sound: HTMLAudioElement, speed: number): void {
 export interface Sound {
   state: State
   /** Plays the pieces one after the other, in place of whatever plays on the page. */
-  play: (pieces: readonly Spoken[]) => void
+  play: (pieces: readonly Playable[]) => void
   /** Stops it. The same function on every render. */
   stop: () => void
 }
@@ -80,7 +97,7 @@ export function useSound(): Sound {
     if (soundRef.current) playAt(soundRef.current, speed)
   }, [speed])
 
-  const play = (pieces: readonly Spoken[]) => {
+  const play = (pieces: readonly Playable[]) => {
     playing?.stop()
     const sound = new Audio()
     let pause: ReturnType<typeof setTimeout> | undefined
@@ -108,7 +125,10 @@ export function useSound(): Sound {
         self.stop()
         return
       }
-      sound.src = new URL(`content/${audioFile(keyFor(piece, voice))}`, document.baseURI).href
+      sound.src =
+        'address' in piece
+          ? piece.address
+          : new URL(`content/${audioFile(keyFor(piece, voice))}`, document.baseURI).href
       playAt(sound, speedRef.current)
       sound.play().catch(fail)
     }
@@ -149,20 +169,22 @@ interface SoundButtonProps {
   /** The sound that the button starts and stops. Its owner may start it too. */
   sound: Sound
   /** What the button plays, one piece after the other. */
-  pieces: readonly Spoken[]
+  pieces: readonly Playable[]
   worded?: boolean
+  /** What a worded button says while nothing plays, where "Listen" is not it: "Hear yourself". */
+  label?: string
 }
 
 /**
  * The play button of a sound that its owner holds (`useSound`): it shows
  * whether the sound plays, also when the owner started it, and stops it.
  */
-export function SoundButton({ sound, pieces, worded = false }: SoundButtonProps) {
+export function SoundButton({ sound, pieces, worded = false, label }: SoundButtonProps) {
   const { strings } = useLanguage()
   const { state, play, stop } = sound
 
   const isPlaying = state === 'playing'
-  const name = isPlaying ? strings.stopListening : strings.listen
+  const name = isPlaying ? strings.stopListening : (label ?? strings.listen)
   return (
     <>
       <button

@@ -230,7 +230,10 @@ GitHub Pages and from a local folder.
   (`isMarkedByLearner`). On the page (`SayItInGerman.tsx`) the three marks
   are buttons that give the answer at once (`QuestionView`'s `onGive`), so
   such a question has no "Check" button; the feedback's verdict is the
-  mark. A recognise-only node gets neither question: the pipeline makes
+  mark. Until the mark is given the learner can record what they say and
+  hear it beside the opened sentence ("Record yourself" under
+  [Audio](#audio)); the app does not listen to the recording, and the mark
+  is the answer as before. A recognise-only node gets neither question: the pipeline makes
   none for it, and it is asked by ear and by meaning only. A vocabulary
   node has no node check, so the examples of its words give none. With
   listening switched off "hear and type" is not asked, and in simple
@@ -805,7 +808,12 @@ The rules are in the learning engine, like every rule. The tree
     progress and are gone when the step is left, and the step is offered,
     never demanded (the conversation is done at the end of its items).
     "Change roles" leads back to the two roles at any time. Simple German
-    has no translation and so only the first pass.
+    has no translation and so only the first pass. In both passes the
+    learner can record their line and hear their own voice beside the voice
+    of the app ("Record yourself" under [Audio](#audio)): in the second
+    pass before the German sentence is opened, so that what they compare
+    with it is what they really said. A recording belongs to its line and
+    is gone at the next one.
 
   Two switches stand under the steps. "With sound" holds for the visit:
   switched off, the listen step is not offered and the page starts at the
@@ -1464,6 +1472,37 @@ questions before it is published (`pnpm review:pool`) is another thing.
   in the speak step of a conversation) holds the sound with `useSound`,
   starts it from the handler of the learner's own press, and shows it with
   `SoundButton`.
+- **Record yourself** (`OwnVoice` in `src/app/OwnVoice.tsx`, on
+  `useOwnVoice` in `src/app/ownVoice.ts`). Where the learner says German
+  aloud (their line in the speak step of a conversation, the sentence of
+  "say it in German") one quiet button records what they say, with the
+  browser's own recorder (`MediaRecorder`). The recording then has its play
+  button, "Hear yourself", beside "Record again". It is for the learner's
+  ear only: the app does not listen to it, it changes no answer and no
+  progress, and it is offered, never demanded.
+  - **It never leaves the page.** The recording is held in the page's
+    memory, played from there (`OwnRecording`, a piece that a `Sound` plays
+    by its address), and gone when the component is: at the next line, the
+    next question, or when the page is left. Nothing is uploaded and
+    nothing is written to storage, so it is in no backup file and the
+    service worker never sees it.
+  - **The microphone** is asked for at the learner's press, not before,
+    and let go as soon as a recording ends, so the browser's sign that the
+    page listens goes out between two recordings. A recording stops by
+    itself after `LONGEST_RECORDING` (half a minute). Starting one stops
+    whatever plays on the page (`stopPlaying`), and the learner's
+    recording plays like every other piece, one sound at a time, but
+    always at the speed it was said at, whatever the slower switch says.
+  - **Where it is not offered.** A browser without a recorder, and a page
+    that is not served safely (a preview opened from a phone at a plain
+    `http` address of the local network; the published site is `https`),
+    show no button and no word about it (`canRecord`). A learner who says no to the
+    microphone reads that the browser did not allow it; the button stays,
+    and everything else goes on as before.
+  - **In a journey**, the browser gets Chromium's stand-in for a
+    microphone (`tests/browser/own-voice.spec.ts`, the two launch options
+    at its top). `Heard.played` of `listen` holds the learner's recording
+    as an entry that is no file under `audio/`.
 - A listening question plays the recording of its example or word, in the
   voice the learner chose: the made question carries the same `audio`. While
   it is answered the German is not on the page, so its button says "Listen"
