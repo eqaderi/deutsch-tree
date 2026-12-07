@@ -4,7 +4,7 @@ id: conversation-a1-modal-verbs
 kind: conversation
 level: A1
 chapter: a1-modal-verbs
-status: coming-soon
+status: published
 title:
   en: "May we have a barbecue in the garden?"
   fa: "اجازه داریم در باغچه کباب درست کنیم؟"
@@ -18,3 +18,121 @@ setting:
 speakers:
   - { name: Nasrin, voice: mia }
   - { name: Herr Jansen, voice: klaus }
+
+lines:
+  - speaker: Nasrin
+    de: Guten Tag, Herr Jansen! Darf ich Sie etwas fragen?
+    en: Good afternoon, Herr Jansen! May I ask you something?
+    fa: روز بخیر، آقای یانسن! می‌توانم چیزی از شما بپرسم؟
+  - speaker: Herr Jansen
+    de: Guten Tag, Frau Kamali! Ja, natürlich.
+    en: Good afternoon, Frau Kamali! Yes, of course.
+    fa: روز بخیر، خانم کمالی! بله، البته.
+  - speaker: Nasrin
+    de: Wir möchten am Samstag grillen. Dürfen wir im Garten grillen?
+    en: We would like to have a barbecue on Saturday. May we have it in the garden?
+    fa: می‌خواهیم شنبه کباب درست کنیم. اجازه داریم در باغچه کباب درست کنیم؟
+  - speaker: Herr Jansen
+    de: Ja, das dürfen Sie. Aber ab zehn Uhr müssen wir leise sein.
+    en: Yes, you may. But from ten o'clock we have to be quiet.
+    fa: بله، اجازه دارید. ولی از ساعت ده باید ساکت باشیم.
+  - speaker: Nasrin
+    de: Das ist kein Problem. Wir möchten Sie einladen. Können Sie kommen?
+    en: That is no problem. We would like to invite you. Can you come?
+    fa: مشکلی نیست. می‌خواهیم شما را دعوت کنیم. می‌توانید بیایید؟
+  - speaker: Herr Jansen
+    de: Ja, ich komme sehr gern! Soll ich einen Salat machen?
+    en: Yes, I will be very glad to come! Shall I make a salad?
+    fa: بله، با کمال میل می‌آیم! سالاد درست کنم؟
+  - speaker: Nasrin
+    de: Ja, gern! Wir wollen um sechs Uhr anfangen.
+    en: Yes, please! We want to start at six o'clock.
+    fa: بله، چه خوب! می‌خواهیم ساعت شش شروع کنیم.
+  - speaker: Herr Jansen
+    de: Gut. Ich möchte gern meinen Hund Fiete mitbringen. Darf ich?
+    en: Good. I would like to bring my dog Fiete. May I?
+    fa: خوب. دوست دارم سگم فیته را هم بیاورم. اجازه هست؟
+  - speaker: Nasrin
+    de: Natürlich! Meine Tochter mag Fiete sehr.
+    en: Of course! My daughter likes Fiete very much.
+    fa: البته! دخترم فیته را خیلی دوست دارد.
+  - speaker: Herr Jansen
+    de: Dann bis Samstag. Vielen Dank für die Einladung!
+    en: See you on Saturday, then. Thank you very much for the invitation!
+    fa: پس تا شنبه. از دعوتتان خیلی ممنونم!
+
+newWords:
+  - word: natürlich
+    meaning:
+      en: of course
+      fa: البته
+    definition: So antwortet man, wenn man gern Ja sagt.
+
+names: [Kamali, Fiete]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: On which day does Nasrin's family want to have a barbecue?
+      fa: خانوادهٔ نسرین چه روزی می‌خواهد کباب درست کند؟
+      de: An welchem Tag möchte Nasrins Familie grillen?
+    options:
+      - { en: On Saturday, fa: شنبه, de: Am Samstag }
+      - { en: On Sunday, fa: یکشنبه, de: Am Sonntag }
+      - { en: On Friday, fa: جمعه, de: Am Freitag }
+    answer: Am Samstag
+    line: 3
+    explanation:
+      en: Nasrin says *Wir möchten am Samstag grillen.*
+      fa: نسرین می‌گوید *Wir möchten am Samstag grillen.*
+      de: Nasrin sagt *Wir möchten am Samstag grillen.*
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: From ten o'clock the people in the garden have to be quiet.
+      fa: از ساعت ده به بعد همه باید در باغچه ساکت باشند.
+      de: Ab zehn Uhr müssen die Leute im Garten leise sein.
+    answer: true
+    line: 4
+    explanation:
+      en: Herr Jansen says *Aber ab zehn Uhr müssen wir leise sein.* The verb *müssen* says that there is no choice.
+      fa: آقای یانسن می‌گوید *Aber ab zehn Uhr müssen wir leise sein.* فعل *müssen* یعنی این کار اجباری است.
+      de: Herr Jansen sagt *Aber ab zehn Uhr müssen wir leise sein.* Das Verb *müssen* heißt, es geht nicht anders.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: What will Herr Jansen make for the barbecue?
+      fa: آقای یانسن برای مهمانی کباب چه درست می‌کند؟
+      de: Was macht Herr Jansen für das Grillen?
+    options:
+      - { en: A salad, fa: سالاد, de: Einen Salat }
+      - { en: A cake, fa: کیک, de: Einen Kuchen }
+      - { en: The meat, fa: گوشت, de: Das Fleisch }
+    answer: Einen Salat
+    line: 6
+    explanation:
+      en: Herr Jansen asks *Soll ich einen Salat machen?* With *Soll ich …?* he offers to do it, and Nasrin says *Ja, gern!*
+      fa: آقای یانسن می‌پرسد *Soll ich einen Salat machen?* با *Soll ich …?* پیشنهاد می‌کند که خودش این کار را بکند و نسرین می‌گوید *Ja, gern!*
+      de: Herr Jansen fragt *Soll ich einen Salat machen?* Mit *Soll ich …?* bietet er das an, und Nasrin sagt *Ja, gern!*
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: The barbecue starts at ten o'clock.
+      fa: مهمانی کباب ساعت ده شروع می‌شود.
+      de: Das Grillen fängt um zehn Uhr an.
+    answer: false
+    line: 7
+    explanation:
+      en: Nasrin says *Wir wollen um sechs Uhr anfangen.* Ten o'clock is the time from which it has to be quiet.
+      fa: نسرین می‌گوید *Wir wollen um sechs Uhr anfangen.* ساعت ده وقتی است که از آن به بعد باید ساکت باشند.
+      de: Nasrin sagt *Wir wollen um sechs Uhr anfangen.* Ab zehn Uhr muss es leise sein.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 980e1a94
+      i2: fd42e457
+      i3: fc3c73e6
+      i4: 3527af62
