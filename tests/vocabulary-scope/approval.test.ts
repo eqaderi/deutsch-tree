@@ -1,12 +1,13 @@
 import { expect, test } from 'vitest'
 import { refreshApprovalDocument } from '../../src/vocabulary-scope/approval.ts'
 import { LEFT_OUT_FILE } from '../../src/vocabulary-scope/index.ts'
-import { fixtureContentWith } from '../content-pipeline/fixture.ts'
+import { conversationNode, fixtureContentWith } from '../content-pipeline/fixture.ts'
 
-/** A generated part of the approval document, made from the fixture content. */
-async function generated(part: string): Promise<string> {
+/** A generated part of the approval document, made from the fixture content, with some of its files rewritten or added. */
+async function generated(part: string, edits: Record<string, (text: string) => string> = {}): Promise<string> {
   const dir = await fixtureContentWith({
     [LEFT_OUT_FILE]: () => 'word\tlevel\treason\tnotedOn\nAbsenderin\tA1\tfeminine form\tAbsender\n',
+    ...edits,
   })
   return refreshApprovalDocument(`<!-- generated: ${part} -->\n<!-- end generated -->`, dir)
 }
@@ -34,4 +35,21 @@ test('a left-out row with a reason the scope rule does not give is refused', asy
     [LEFT_OUT_FILE]: () => 'word\tlevel\treason\tnotedOn\nAbsenderin\tA1\tforgotten\tAbsender\n',
   })
   await expect(refreshApprovalDocument('', dir)).rejects.toThrow(/forgotten/)
+})
+
+test('the overview counts the nodes of a chapter without its conversation', async () => {
+  const overview = await generated('overview')
+
+  // "Fixture basics" has two grammar nodes and ends with the fixture's conversation.
+  expect(overview).toMatch(/^\| 1 \| Grammar \| Fixture basics \| 2 \|$/m)
+})
+
+test('the conversation of a vocabulary chapter is no theme of it', async () => {
+  const withConversation = {
+    'nodes/conversation/conversation-fixture-words.yaml': () =>
+      conversationNode({ chapter: 'fixture-words', status: 'coming-soon' }),
+  }
+
+  expect(await generated('list', withConversation)).toBe(await generated('list'))
+  expect(await generated('numbers', withConversation)).toBe(await generated('numbers'))
 })
