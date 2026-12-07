@@ -4,7 +4,7 @@ id: conversation-a2-phrases-emails
 kind: conversation
 level: A2
 chapter: a2-phrases-emails
-status: coming-soon
+status: published
 title:
   en: "An invitation to the New Year party"
   fa: "دعوت به جشن نوروز"
@@ -18,3 +18,150 @@ setting:
 speakers:
   - { name: Nasrin, voice: mia }
   - { name: Mateo, voice: klaus }
+
+lines:
+  - speaker: Mateo
+    de: Nasrin, meine Schwester hat gestern ein Baby bekommen!
+    en: Nasrin, my sister had a baby yesterday!
+    fa: نسرین، خواهرم دیروز بچه‌دار شد!
+  - speaker: Nasrin
+    de: Wie schön, herzlichen Glückwunsch! Ist es ein Junge oder ein Mädchen?
+    en: How lovely, congratulations! Is it a boy or a girl?
+    fa: چه خوب، تبریک می‌گویم! پسر است یا دختر؟
+  - speaker: Mateo
+    de: Ein Mädchen! Jetzt hat meine Schwester drei Kinder.
+    en: A girl! Now my sister has three children.
+    fa: دختر! حالا خواهرم سه بچه دارد.
+  - speaker: Nasrin
+    de: Das freut mich sehr! Viele Grüße an deine Schwester!
+    en: I am very glad! Give my regards to your sister!
+    fa: خیلی خوشحال شدم! به خواهرت سلام برسان!
+  - speaker: Mateo
+    de: Danke, das sage ich ihr. Was schreibst du da?
+    en: Thank you, I will tell her. What are you writing there?
+    fa: ممنون، به او می‌گویم. آن‌جا چه می‌نویسی؟
+  - speaker: Nasrin
+    de: Eine Einladung. Wir feiern am Samstag unser Neujahrsfest, und ich möchte dich einladen.
+    en: An invitation. We celebrate our New Year party on Saturday, and I would like to invite you.
+    fa: دعوت‌نامه. شنبه جشن سال نو می‌گیریم و می‌خواهم تو را دعوت کنم.
+  - speaker: Mateo
+    de: Ein Neujahrsfest im März? Interessant! Ich komme sehr gern.
+    en: A New Year party in March? Interesting! I would love to come.
+    fa: جشن سال نو در ماه مارس؟ چه جالب! با کمال میل می‌آیم.
+  - speaker: Nasrin
+    de: Schön! Ich schreibe auch unserer Lehrerin. Ist „Sehr geehrte Frau Thiele“ richtig?
+    en: Lovely! I am writing to our teacher too. Is "Respected Ms Thiele" right?
+    fa: چه خوب! برای معلممان هم می‌نویسم. «خانم تیلهٔ گرامی» درست است؟
+  - speaker: Mateo
+    de: Das schreibt man an eine Firma. Wir kennen sie gut, schreib lieber „Liebe Frau Thiele“.
+    en: That is what you write to a company. We know her well, so write "Dear Ms Thiele".
+    fa: این را برای یک شرکت می‌نویسند. ما او را خوب می‌شناسیم، بهتر است بنویسی «خانم تیلهٔ عزیز».
+  - speaker: Nasrin
+    de: Gut. Und am Ende? „Mit freundlichen Grüßen“?
+    en: Good. And at the end? "Yours sincerely"?
+    fa: خوب. و آخرش؟ «با احترام»؟
+  - speaker: Mateo
+    de: Das schreibt man auch an eine Firma. Für Frau Thiele ist „Herzliche Grüße“ besser.
+    en: That is also what you write to a company. For Ms Thiele "Warm regards" is better.
+    fa: آن را هم برای شرکت می‌نویسند. برای خانم تیله «با درود صمیمانه» بهتر است.
+  - speaker: Nasrin
+    de: Fertig. Vielen Dank für deine Hilfe!
+    en: Finished. Thank you very much for your help!
+    fa: تمام شد. از کمکت خیلی ممنونم!
+  - speaker: Mateo
+    de: Gern. Ich freue mich schon auf die Party. Bis Samstag!
+    en: You are welcome. I am already looking forward to the party. See you on Saturday!
+    fa: خواهش می‌کنم. از حالا منتظر مهمانی هستم. تا شنبه!
+
+newWords:
+  - word: Neujahrsfest
+    meaning:
+      en: New Year party
+      fa: جشن سال نو
+    definition: Ein neues Jahr beginnt, und man feiert das mit einer Party.
+
+names: [Thiele]
+
+items:
+  - id: i1
+    type: richtig-falsch
+    prompt:
+      en: Mateo's sister has had a girl.
+      fa: خواهر ماتئو دختر به دنیا آورده است.
+      de: Mateos Schwester hat ein Mädchen bekommen.
+    answer: true
+    line: 3
+    explanation:
+      en: Nasrin asks *Ist es ein Junge oder ein Mädchen?* and Mateo answers *Ein Mädchen!*
+      fa: نسرین می‌پرسد *Ist es ein Junge oder ein Mädchen?* و ماتئو جواب می‌دهد *Ein Mädchen!*
+      de: Nasrin fragt *Ist es ein Junge oder ein Mädchen?* und Mateo antwortet *Ein Mädchen!*
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: When is Nasrin's party?
+      fa: مهمانی نسرین چه روزی است؟
+      de: Wann ist Nasrins Party?
+    options:
+      - { en: On Saturday, fa: شنبه, de: Am Samstag }
+      - { en: On Sunday, fa: یکشنبه, de: Am Sonntag }
+      - { en: On Friday, fa: جمعه, de: Am Freitag }
+    answer: Am Samstag
+    line: 6
+    explanation:
+      en: Nasrin says *Wir feiern am Samstag unser Neujahrsfest.* Mateo says *Bis Samstag!* at the end.
+      fa: نسرین می‌گوید *Wir feiern am Samstag unser Neujahrsfest.* ماتئو هم در آخر می‌گوید *Bis Samstag!*
+      de: Nasrin sagt *Wir feiern am Samstag unser Neujahrsfest.* Am Ende sagt Mateo *Bis Samstag!*
+  - id: i3
+    type: richtig-falsch
+    prompt:
+      en: Mateo cannot come to the party.
+      fa: ماتئو نمی‌تواند به مهمانی بیاید.
+      de: Mateo kann nicht zur Party kommen.
+    answer: false
+    line: 7
+    explanation:
+      en: Mateo says *Ich komme sehr gern.* He accepts the invitation.
+      fa: ماتئو می‌گوید *Ich komme sehr gern.* او دعوت را قبول می‌کند.
+      de: Mateo sagt *Ich komme sehr gern.* Er nimmt die Einladung an.
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: How should Nasrin begin her message to Ms Thiele?
+      fa: نسرین پیامش به خانم تیله را چطور شروع کند؟
+      de: Wie soll Nasrin die Nachricht an Frau Thiele beginnen?
+    options:
+      - { en: With *Liebe Frau Thiele*, fa: با *Liebe Frau Thiele*, de: Mit „Liebe Frau Thiele“ }
+      - { en: With *Sehr geehrte Frau Thiele*, fa: با *Sehr geehrte Frau Thiele*, de: Mit „Sehr geehrte Frau Thiele“ }
+      - { en: With *Hallo Frau Thiele*, fa: با *Hallo Frau Thiele*, de: Mit „Hallo Frau Thiele“ }
+    answer: Mit „Liebe Frau Thiele“
+    line: 9
+    explanation:
+      en: Mateo says *Wir kennen sie gut, schreib lieber „Liebe Frau Thiele“.* He finds *Sehr geehrte* too formal for a teacher they know well.
+      fa: ماتئو می‌گوید *Wir kennen sie gut, schreib lieber „Liebe Frau Thiele“.* به نظر او *Sehr geehrte* برای معلمی که خوب می‌شناسند زیادی رسمی است.
+      de: Mateo sagt *Wir kennen sie gut, schreib lieber „Liebe Frau Thiele“.* Für ihn passt *Sehr geehrte* besser zu einer Firma.
+  - id: i5
+    type: multiple-choice
+    prompt:
+      en: What should Nasrin write at the end?
+      fa: نسرین آخر پیام چه بنویسد؟
+      de: Was soll Nasrin am Ende schreiben?
+    options:
+      - { en: "*Herzliche Grüße*", fa: "*Herzliche Grüße*", de: Herzliche Grüße }
+      - { en: "*Mit freundlichen Grüßen*", fa: "*Mit freundlichen Grüßen*", de: Mit freundlichen Grüßen }
+      - { en: "*Bis bald*", fa: "*Bis bald*", de: Bis bald }
+    answer: Herzliche Grüße
+    line: 11
+    explanation:
+      en: Mateo says *Für Frau Thiele ist „Herzliche Grüße“ besser.* For him *Mit freundlichen Grüßen* is for a company.
+      fa: ماتئو می‌گوید *Für Frau Thiele ist „Herzliche Grüße“ besser.* به نظر او *Mit freundlichen Grüßen* برای نامه به یک شرکت است.
+      de: Mateo sagt *Für Frau Thiele ist „Herzliche Grüße“ besser.* Für ihn passt *Mit freundlichen Grüßen* zu einer Firma.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 5ea9ca29
+      i2: 938065a1
+      i3: a5d0cd17
+      i4: d5597813
+      i5: ee6a1653
