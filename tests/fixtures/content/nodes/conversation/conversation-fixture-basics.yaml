@@ -1,0 +1,123 @@
+# Fixture conversation for tests. Invented, short, and stable: tests assert on these words.
+# It ends the chapter "fixture-basics": an A1 conversation has 6 to 10 lines and 4 items.
+id: conversation-fixture-basics
+kind: conversation
+level: A1
+chapter: fixture-basics
+status: published
+title:
+  en: Fixture conversation with a new neighbour
+  fa: گفت‌وگوی آزمایشی با همسایهٔ تازه
+  de: Test-Gespräch mit dem neuen Nachbarn
+
+setting:
+  en: Anna and Tom meet in front of their house. They are new neighbours.
+  fa: آنا و تام جلوی خانه‌شان همدیگر را می‌بینند. آن‌ها همسایه‌های تازه‌اند.
+  de: Anna und Tom treffen sich vor ihrem Haus. Sie sind neue Nachbarn.
+
+speakers:
+  - { name: Anna, voice: mia }
+  - { name: Tom, voice: klaus }
+
+lines:
+  - speaker: Anna
+    de: Hallo, ich bin Anna. Wohnst du auch hier?
+    en: Hello, I am Anna. Do you live here too?
+    fa: سلام، من آنا هستم. تو هم این‌جا زندگی می‌کنی؟
+  - speaker: Tom
+    de: Ja, im zweiten Stock. Ich heiße Tom.
+    en: Yes, on the second floor. My name is Tom.
+    fa: بله، در طبقهٔ دوم. اسم من تام است.
+  - speaker: Anna
+    de: Ich wohne im ersten Stock. Woher kommst du, Tom?
+    en: I live on the first floor. Where do you come from, Tom?
+    fa: من در طبقهٔ اول زندگی می‌کنم. تو اهل کجایی، تام؟
+  - speaker: Tom
+    de: Ich komme aus Bremen. Und du?
+    en: I come from Bremen. And you?
+    fa: من اهل برمن هستم. تو چطور؟
+  - speaker: Anna
+    de: Ich komme aus Porto. Ich lerne jetzt Deutsch.
+    en: I come from Porto. I am learning German now.
+    fa: من اهل پورتو هستم. حالا آلمانی یاد می‌گیرم.
+  - speaker: Tom
+    de: Du sprichst schon sehr gut! Trinken wir morgen einen Kaffee?
+    en: You already speak very well! Shall we have a coffee tomorrow?
+    fa: همین حالا هم خیلی خوب حرف می‌زنی! فردا با هم قهوه بخوریم؟
+  - speaker: Anna
+    de: Gern! Bis morgen, Tom.
+    en: With pleasure! See you tomorrow, Tom.
+    fa: با کمال میل! تا فردا، تام.
+
+newWords:
+  - word: Stock
+    meaning: { en: floor (of a house), fa: طبقه }
+    definition: eine Etage in einem Haus
+  - word: morgen
+    meaning: { en: tomorrow, fa: فردا }
+    definition: am Tag nach heute
+
+names: [Bremen, Porto]
+
+items:
+  - id: i1
+    type: richtig-falsch
+    prompt:
+      en: Anna and Tom live in the same house.
+      fa: آنا و تام در یک خانه زندگی می‌کنند.
+      de: Anna und Tom wohnen im selben Haus.
+    answer: true
+    line: 2
+    explanation:
+      en: Anna asks *Wohnst du auch hier?* and Tom says *Ja*.
+      fa: آنا می‌پرسد *Wohnst du auch hier?* و تام می‌گوید *Ja*.
+      de: Anna fragt *Wohnst du auch hier?* und Tom sagt *Ja*.
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: Where does Tom come from?
+      fa: تام اهل کجاست؟
+      de: Woher kommt Tom?
+    options:
+      - { en: From Bremen, fa: از برمن, de: Aus Bremen }
+      - { en: From Porto, fa: از پورتو, de: Aus Porto }
+      - { en: From Berlin, fa: از برلین, de: Aus Berlin }
+    answer: Aus Bremen
+    line: 4
+    explanation:
+      en: Tom says *Ich komme aus Bremen.*
+      fa: تام می‌گوید *Ich komme aus Bremen.*
+      de: Tom sagt *Ich komme aus Bremen.*
+  - id: i3
+    type: richtig-falsch
+    prompt:
+      en: Anna lives on the second floor.
+      fa: آنا در طبقهٔ دوم زندگی می‌کند.
+      de: Anna wohnt im zweiten Stock.
+    answer: false
+    line: 3
+    explanation:
+      en: Anna says *Ich wohne im ersten Stock.* Tom lives on the second floor.
+      fa: آنا می‌گوید *Ich wohne im ersten Stock.* تام در طبقهٔ دوم زندگی می‌کند.
+      de: Anna sagt *Ich wohne im ersten Stock.* Tom wohnt im zweiten Stock.
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: Tom wants to have a coffee with Anna today.
+      fa: تام می‌خواهد امروز با آنا قهوه بخورد.
+      de: Tom möchte heute mit Anna einen Kaffee trinken.
+    answer: false
+    line: 6
+    explanation:
+      en: Tom asks *Trinken wir morgen einen Kaffee?* That is tomorrow, not today.
+      fa: تام می‌پرسد *Trinken wir morgen einen Kaffee?* یعنی فردا، نه امروز.
+      de: Tom fragt *Trinken wir morgen einen Kaffee?* Das ist morgen, nicht heute.
+
+review:
+  - reviewer: Fixture reviewer
+    date: 2026-12-06
+    questions:
+      i1: 32c7b5f9
+      i2: f848e3dd
+      i3: 0e48f992
+      i4: 19e833c6

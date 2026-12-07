@@ -1,9 +1,11 @@
 import { useLanguage } from '../language/index.tsx'
 
 interface ListeningSwitchProps {
-  /** The listening questions are asked. */
+  /** The listening questions are asked; under another `label`, what that switch sets. */
   on: boolean
   onChange: (on: boolean) => void
+  /** What the switch is named. Left out: "Listening questions", as above a round or a session. */
+  label?: string
 }
 
 /**
@@ -15,8 +17,13 @@ interface ListeningSwitchProps {
  *
  * What switching does is the learning engine's (`askable`, `roundAsking`):
  * this is only the control.
+ *
+ * The page of a conversation has the same switch under names of its own
+ * (`label`). "With sound": switched off, the page shows the text where the
+ * recording was. And "Slower", beside it, which is the same control for
+ * another choice: the speed of what the page plays.
  */
-export function ListeningSwitch({ on, onChange }: ListeningSwitchProps) {
+export function ListeningSwitch({ on, onChange, label }: ListeningSwitchProps) {
   const { strings } = useLanguage()
   return (
     <label className="check listening-switch">
@@ -27,7 +34,7 @@ export function ListeningSwitch({ on, onChange }: ListeningSwitchProps) {
         checked={on}
         onChange={(event) => onChange(event.target.checked)}
       />
-      <span>{strings.listeningQuestions}</span>
+      <span>{label ?? strings.listeningQuestions}</span>
     </label>
   )
 }

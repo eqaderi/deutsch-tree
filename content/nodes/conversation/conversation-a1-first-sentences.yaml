@@ -1,0 +1,148 @@
+# Conversation of the chapter "First sentences and questions": row 2 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a1-first-sentences
+kind: conversation
+level: A1
+chapter: a1-first-sentences
+status: published
+title:
+  en: "The neighbour at the letterboxes"
+  fa: "همسایه کنار صندوق‌های پست"
+  de: "Der Nachbar an den Briefkästen"
+
+setting:
+  en: "Nasrin meets Herr Jansen at the letterboxes in the hall of their house. He lives on the ground floor, and the Kamali family is new in the house."
+  fa: "نسرین کنار صندوق‌های پست در راهروی خانه آقای یانسن را می‌بیند. آقای یانسن در طبقهٔ همکف زندگی می‌کند و خانوادهٔ کمالی تازه به این خانه آمده است."
+  de: "Nasrin trifft Herrn Jansen an den Briefkästen im Haus. Er wohnt im Erdgeschoss, und Familie Kamali ist neu im Haus."
+
+speakers:
+  - { name: Nasrin, voice: mia }
+  - { name: Herr Jansen, voice: klaus }
+
+lines:
+  - speaker: Herr Jansen
+    de: Guten Tag! Wohnen Sie jetzt hier?
+    en: Good day! Do you live here now?
+    fa: روز به‌خیر! شما حالا این‌جا زندگی می‌کنید؟
+  - speaker: Nasrin
+    de: Guten Tag. Ja, wir sind neu hier. Ich heiße Nasrin Kamali.
+    en: Good day. Yes, we are new here. My name is Nasrin Kamali.
+    fa: روز به‌خیر. بله، ما تازه به این‌جا آمده‌ایم. اسم من نسرین کمالی است.
+  - speaker: Herr Jansen
+    de: Ich bin Rolf Jansen, Ihr Nachbar. Woher kommen Sie?
+    en: I am Rolf Jansen, your neighbour. Where do you come from?
+    fa: من رولف یانسن هستم، همسایهٔ شما. اهل کجا هستید؟
+  - speaker: Nasrin
+    de: Aus dem Iran. Jetzt lerne ich hier Deutsch.
+    en: From Iran. Now I am learning German here.
+    fa: اهل ایران. حالا این‌جا آلمانی یاد می‌گیرم.
+  - speaker: Herr Jansen
+    de: Sie sprechen schon gut Deutsch! Wie viele Kinder haben Sie?
+    en: You already speak German well! How many children do you have?
+    fa: همین حالا هم خوب آلمانی حرف می‌زنید! چند بچه دارید؟
+  - speaker: Nasrin
+    de: Zwei, Tara und Kian. Haben Sie auch Kinder?
+    en: Two, Tara and Kian. Do you have children too?
+    fa: دو تا، تارا و کیان. شما هم بچه دارید؟
+  - speaker: Herr Jansen
+    de: Ja, eine Tochter. Sie wohnt in Hamburg.
+    en: Yes, a daughter. She lives in Hamburg.
+    fa: بله، یک دختر. در هامبورگ زندگی می‌کند.
+  - speaker: Nasrin
+    de: Kommt sie oft?
+    en: Does she come often?
+    fa: زیاد پیش شما می‌آید؟
+  - speaker: Herr Jansen
+    de: Nein, nicht oft. Ist heute kein Kurs?
+    en: No, not often. Is there no course today?
+    fa: نه، زیاد نه. امروز کلاس نیست؟
+  - speaker: Nasrin
+    de: Doch, um neun Uhr. Auf Wiedersehen, Herr Jansen!
+    en: Yes, there is, at nine o'clock. Goodbye, Herr Jansen!
+    fa: چرا، ساعت نه. خدانگهدار، آقای یانسن!
+
+newWords:
+  - word: Guten Tag
+    meaning:
+      en: good day, hello (polite)
+      fa: روز به‌خیر، سلام (مؤدبانه)
+    definition: Das sagt man höflich, wenn man eine Person trifft.
+  - word: Nachbar
+    meaning:
+      en: neighbour
+      fa: همسایه
+    definition: ein Mann, der im selben Haus oder im Haus nebenan wohnt
+  - word: Auf Wiedersehen
+    meaning:
+      en: goodbye (polite)
+      fa: خدانگهدار (مؤدبانه)
+    definition: Das sagt man höflich, wenn man geht.
+
+names: [Kamali, Rolf, Tara, Kian, Hamburg]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: Where does Nasrin come from?
+      fa: نسرین اهل کجاست؟
+      de: Woher kommt Nasrin?
+    options:
+      - { en: From Iran, fa: از ایران, de: Aus dem Iran }
+      - { en: From Hamburg, fa: از هامبورگ, de: Aus Hamburg }
+      - { en: From Spain, fa: از اسپانیا, de: Aus Spanien }
+    answer: Aus dem Iran
+    line: 4
+    explanation:
+      en: Herr Jansen asks *Woher kommen Sie?* and Nasrin answers *Aus dem Iran.* Hamburg is where Herr Jansen's daughter lives.
+      fa: آقای یانسن می‌پرسد *Woher kommen Sie?* و نسرین جواب می‌دهد *Aus dem Iran.* هامبورگ جایی است که دختر آقای یانسن زندگی می‌کند.
+      de: Herr Jansen fragt *Woher kommen Sie?* und Nasrin antwortet *Aus dem Iran.* In Hamburg wohnt die Tochter von Herrn Jansen.
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: How many children does Nasrin have?
+      fa: نسرین چند بچه دارد؟
+      de: Wie viele Kinder hat Nasrin?
+    options:
+      - { en: One, fa: یکی, de: Eins }
+      - { en: Two, fa: دو تا, de: Zwei }
+      - { en: Three, fa: سه تا, de: Drei }
+    answer: Zwei
+    line: 6
+    explanation:
+      en: Nasrin says *Zwei, Tara und Kian.* It is Herr Jansen who has one child, a daughter.
+      fa: نسرین می‌گوید *Zwei, Tara und Kian.* آقای یانسن است که یک بچه دارد، یک دختر.
+      de: Nasrin sagt *Zwei, Tara und Kian.* Herr Jansen hat ein Kind, eine Tochter.
+  - id: i3
+    type: richtig-falsch
+    prompt:
+      en: Herr Jansen's daughter often comes to see him.
+      fa: دختر آقای یانسن زیاد پیش او می‌آید.
+      de: Die Tochter von Herrn Jansen kommt oft.
+    answer: false
+    line: 9
+    explanation:
+      en: Nasrin asks *Kommt sie oft?* and Herr Jansen answers *Nein, nicht oft.*
+      fa: نسرین می‌پرسد *Kommt sie oft?* و آقای یانسن جواب می‌دهد *Nein, nicht oft.*
+      de: Nasrin fragt *Kommt sie oft?* und Herr Jansen antwortet *Nein, nicht oft.*
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: Nasrin has a course today.
+      fa: نسرین امروز کلاس دارد.
+      de: Nasrin hat heute Kurs.
+    answer: true
+    line: 10
+    explanation:
+      en: Herr Jansen asks *Ist heute kein Kurs?* and Nasrin answers *Doch, um neun Uhr.* The word *doch* says yes to a question with *kein* or *nicht*.
+      fa: آقای یانسن می‌پرسد *Ist heute kein Kurs?* و نسرین جواب می‌دهد *Doch, um neun Uhr.* کلمهٔ *doch* مثل «چرا» در فارسی است و به سؤالی که *kein* یا *nicht* دارد جواب مثبت می‌دهد.
+      de: Herr Jansen fragt *Ist heute kein Kurs?* und Nasrin antwortet *Doch, um neun Uhr.* Mit *doch* sagt man Ja auf eine Frage mit *kein* oder *nicht*.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: a7c4e7b0
+      i2: 38cd7cf5
+      i3: 085cd077
+      i4: 32826a7b

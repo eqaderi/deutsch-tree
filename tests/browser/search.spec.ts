@@ -7,9 +7,10 @@ const results = (page: Page) => page.getByRole('main').getByRole('listitem')
 /**
  * How many fixture topics a search for "fixture" (in Persian: «آزمایشی»)
  * finds: every one, the seven grammar topics, the two vocabulary topics, the
- * phrases topic and the five exam parts, since each has the word in its title.
+ * phrases topic, the five exam parts and the two conversations, since each has
+ * the word in its title.
  */
-const FIXTURE_TOPICS = 15
+const FIXTURE_TOPICS = 17
 
 /** How far the page can be scrolled sideways. A page that fits its screen gives 0. */
 const sidewaysScroll = (page: Page) =>
@@ -160,9 +161,9 @@ test('in Persian, search takes Persian as a learner types it, and shows the Germ
   expect(await readsLeftToRight(title)).toBe(false)
   expect(await startsOnTheRight(title)).toBe(true)
 
-  // A word of the Persian translation of an example: the German sentence
+  // Words of the Persian translation of an example: the German sentence
   // beside it still reads left to right.
-  await box.fill('زندگی')
+  await box.fill('برلین زندگی')
 
   await expect(results(page)).toContainText('من در برلین زندگی می‌کنم.')
   const german = results(page).locator('[lang="de"]').filter({ hasText: 'Ich wohne in Berlin.' })

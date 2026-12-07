@@ -70,8 +70,10 @@ export function loadMockExam(id: string): Promise<MockExam> {
 
 /**
  * The made questions of one node: the listening questions made from its
- * examples or words. Every published node with a pool has this file; ask for
- * it only for such a node, when a round or a session is about to ask it.
+ * examples or words, or the questions made from the lines of a
+ * conversation. Every published node with a pool has this file, and every
+ * published conversation; ask for it only for such a node, when a round or
+ * a session is about to ask it.
  */
 export function loadPractice(id: string): Promise<NodePractice> {
   return load(`practice/${id}.json`)

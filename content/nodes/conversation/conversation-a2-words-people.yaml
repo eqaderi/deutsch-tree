@@ -1,0 +1,160 @@
+# Conversation of the chapter "Words: people, feelings and opinions": row 23 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a2-words-people
+kind: conversation
+level: A2
+chapter: a2-words-people
+status: published
+title:
+  en: "Mateo is in love"
+  fa: "ماتئو عاشق شده است"
+  de: "Mateo ist verliebt"
+
+setting:
+  en: "Nasrin and Mateo sit on a bench in the park after class. Mateo has news."
+  fa: "نسرین و ماتئو بعد از کلاس روی نیمکتی در پارک نشسته‌اند. ماتئو خبر تازه‌ای دارد."
+  de: "Nasrin und Mateo sitzen nach dem Kurs auf einer Bank im Park. Mateo hat eine Neuigkeit."
+
+speakers:
+  - { name: Nasrin, voice: mia }
+  - { name: Mateo, voice: klaus }
+
+lines:
+  - speaker: Nasrin
+    de: Mateo, du bist heute so nervös. Was ist los?
+    en: Mateo, you are so nervous today. What is the matter?
+    fa: ماتئو، امروز خیلی مضطربی. چه خبر شده است؟
+  - speaker: Mateo
+    de: Ich habe mich verliebt. Sie heißt Jule.
+    en: I have fallen in love. Her name is Jule.
+    fa: عاشق شده‌ام. اسمش یوله است.
+  - speaker: Nasrin
+    de: Wirklich? Das ist toll! Wie ist sie?
+    en: Really? That is great! What is she like?
+    fa: واقعاً؟ چه عالی! چطور آدمی است؟
+  - speaker: Mateo
+    de: Sie ist klug und witzig. Wir machen zusammen Sport im Verein.
+    en: She is clever and funny. We do sport together at the club.
+    fa: عاقل و بامزه است. در باشگاه با هم ورزش می‌کنیم.
+  - speaker: Nasrin
+    de: Und Jule? Weiß sie das schon?
+    en: And Jule? Does she know yet?
+    fa: یوله چطور؟ خودش خبر دارد؟
+  - speaker: Mateo
+    de: Nein, noch nicht. Ich habe Angst.
+    en: No, not yet. I am afraid.
+    fa: نه، هنوز نه. می‌ترسم.
+  - speaker: Nasrin
+    de: Angst? Warum?
+    en: Afraid? Why?
+    fa: می‌ترسی؟ چرا؟
+  - speaker: Mateo
+    de: Vielleicht findet sie mich langweilig.
+    en: Maybe she finds me boring.
+    fa: شاید به نظرش آدم کسل‌کننده‌ای باشم.
+  - speaker: Nasrin
+    de: Das glaube ich nicht. Ich finde dich nett und sympathisch.
+    en: I do not believe that. I find you kind and likeable.
+    fa: باور نمی‌کنم. به نظر من تو مهربان و دوست‌داشتنی هستی.
+  - speaker: Mateo
+    de: Danke, Nasrin. Hast du einen Tipp für mich?
+    en: Thank you, Nasrin. Do you have a tip for me?
+    fa: ممنون، نسرین. توصیه‌ای برایم داری؟
+  - speaker: Nasrin
+    de: Ja. Lad sie zum Essen ein. Aber komm unbedingt pünktlich!
+    en: Yes. Invite her for a meal. But be sure to come on time!
+    fa: بله. او را به غذا دعوت کن. ولی حتماً سر وقت برس!
+  - speaker: Mateo
+    de: Du hast recht. Ich rufe sie heute Abend an.
+    en: You are right. I will ring her tonight.
+    fa: حق با توست. امشب به او زنگ می‌زنم.
+
+names: [Jule]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: Where does Mateo know Jule from?
+      fa: ماتئو یوله را از کجا می‌شناسد؟
+      de: Woher kennt Mateo Jule?
+    options:
+      - { en: From the club, fa: از باشگاه, de: Aus dem Verein }
+      - { en: From the German course, fa: از کلاس آلمانی, de: Aus dem Deutschkurs }
+      - { en: From work, fa: از محل کار, de: Von der Arbeit }
+    answer: Aus dem Verein
+    line: 4
+    explanation:
+      en: Mateo says *Wir machen zusammen Sport im Verein.* Jule is in the same club as he is.
+      fa: ماتئو می‌گوید *Wir machen zusammen Sport im Verein.* یوله و ماتئو عضو یک باشگاه هستند.
+      de: Mateo sagt *Wir machen zusammen Sport im Verein.* Jule ist im selben Verein wie er.
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: Jule already knows that Mateo is in love with her.
+      fa: یوله از قبل می‌داند که ماتئو عاشقش شده است.
+      de: Jule weiß schon, dass Mateo in sie verliebt ist.
+    answer: false
+    line: 6
+    explanation:
+      en: Nasrin asks *Weiß sie das schon?* and Mateo answers *Nein, noch nicht.* He has not told her.
+      fa: نسرین می‌پرسد *Weiß sie das schon?* و ماتئو جواب می‌دهد *Nein, noch nicht.* او هنوز چیزی به یوله نگفته است.
+      de: Nasrin fragt *Weiß sie das schon?* und Mateo antwortet *Nein, noch nicht.* Er hat es Jule noch nicht gesagt.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: What is Mateo afraid of?
+      fa: ماتئو از چه می‌ترسد؟
+      de: Wovor hat Mateo Angst?
+    options:
+      - {
+          en: Jule may find him boring.,
+          fa: شاید یوله او را کسل‌کننده بداند.,
+          de: Vielleicht findet Jule ihn langweilig.,
+        }
+      - { en: Jule may have no time., fa: شاید یوله وقت نداشته باشد., de: Vielleicht hat Jule keine Zeit. }
+      - { en: Jule may not understand him., fa: شاید یوله حرفش را نفهمد., de: Vielleicht versteht Jule ihn nicht. }
+    answer: Vielleicht findet Jule ihn langweilig.
+    line: 8
+    explanation:
+      en: Mateo says *Vielleicht findet sie mich langweilig.* Nasrin does not believe that.
+      fa: ماتئو می‌گوید *Vielleicht findet sie mich langweilig.* نسرین این‌طور فکر نمی‌کند.
+      de: Mateo sagt *Vielleicht findet sie mich langweilig.* Nasrin glaubt das nicht.
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: What tip does Nasrin give Mateo?
+      fa: نسرین به ماتئو چه توصیه‌ای می‌کند؟
+      de: Welchen Tipp gibt Nasrin Mateo?
+    options:
+      - { en: To invite Jule for a meal, fa: یوله را به غذا دعوت کند, de: Jule zum Essen einladen }
+      - { en: To write Jule a letter, fa: برای یوله نامه بنویسد, de: Jule einen Brief schreiben }
+      - { en: To do more sport, fa: بیشتر ورزش کند, de: Mehr Sport machen }
+    answer: Jule zum Essen einladen
+    line: 11
+    explanation:
+      en: Nasrin says *Lad sie zum Essen ein.* She also tells him to come on time.
+      fa: نسرین می‌گوید *Lad sie zum Essen ein.* این را هم می‌گوید که ماتئو سر وقت برسد.
+      de: Nasrin sagt *Lad sie zum Essen ein.* Sie sagt auch, er soll pünktlich kommen.
+  - id: i5
+    type: richtig-falsch
+    prompt:
+      en: Mateo wants to ring Jule tonight.
+      fa: ماتئو می‌خواهد امشب به یوله زنگ بزند.
+      de: Mateo will Jule heute Abend anrufen.
+    answer: true
+    line: 12
+    explanation:
+      en: Mateo says *Ich rufe sie heute Abend an.* He takes Nasrin's advice.
+      fa: ماتئو می‌گوید *Ich rufe sie heute Abend an.* او به توصیهٔ نسرین عمل می‌کند.
+      de: Mateo sagt *Ich rufe sie heute Abend an.* Er macht, was Nasrin ihm gesagt hat.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: d7daae05
+      i2: 94b5da92
+      i3: 7a214084
+      i4: 273acf2c
+      i5: 0d32a3cb

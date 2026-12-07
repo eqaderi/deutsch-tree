@@ -1,0 +1,138 @@
+# Conversation of the chapter "Talking about the past": row 18 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a1-past
+kind: conversation
+level: A1
+chapter: a1-past
+status: published
+title:
+  en: "How was the weekend?"
+  fa: "آخر هفته چطور بود؟"
+  de: "Wie war das Wochenende?"
+
+setting:
+  en: "Nasrin and Mateo are in the classroom on Monday, before the lesson begins. They talk about the weekend."
+  fa: "نسرین و ماتئو دوشنبه پیش از شروع درس در کلاس هستند. دربارهٔ آخر هفته حرف می‌زنند."
+  de: "Nasrin und Mateo sind am Montag vor dem Unterricht im Kursraum. Sie sprechen über das Wochenende."
+
+speakers:
+  - { name: Nasrin, voice: mia }
+  - { name: Mateo, voice: klaus }
+
+lines:
+  - speaker: Mateo
+    de: Hallo, Nasrin! Wie war dein Wochenende?
+    en: Hello, Nasrin! How was your weekend?
+    fa: سلام، نسرین! آخر هفته‌ات چطور بود؟
+  - speaker: Nasrin
+    de: Sehr schön! Wir sind mit dem Zug nach Köln gefahren.
+    en: Very nice! We went to Köln by train.
+    fa: خیلی خوب! با قطار به کلن رفتیم.
+  - speaker: Mateo
+    de: Nach Köln? Was habt ihr dort gemacht?
+    en: To Köln? What did you do there?
+    fa: به کلن؟ آن‌جا چه کار کردید؟
+  - speaker: Nasrin
+    de: Mein Mann hat dort einen Bruder. Wir haben den Dom gesehen und viel gegessen.
+    en: My husband has a brother there. We saw the cathedral and ate a lot.
+    fa: شوهرم آن‌جا یک برادر دارد. کلیسای جامع را دیدیم و خیلی غذا خوردیم.
+  - speaker: Mateo
+    de: Wann seid ihr nach Hause gekommen?
+    en: When did you come home?
+    fa: کی به خانه برگشتید؟
+  - speaker: Nasrin
+    de: Gestern Abend um elf. Ich war sehr müde.
+    en: Last night at eleven. I was very tired.
+    fa: دیشب ساعت یازده. خیلی خسته بودم.
+  - speaker: Mateo
+    de: Ich war auch müde. Ich habe am Samstag lange gearbeitet.
+    en: I was tired too. I worked for a long time on Saturday.
+    fa: من هم خسته بودم. شنبه مدت زیادی کار کردم.
+  - speaker: Nasrin
+    de: Und was hast du gestern gemacht?
+    en: And what did you do yesterday?
+    fa: دیروز چه کار کردی؟
+  - speaker: Mateo
+    de: Nichts. Ich bin zu Hause geblieben und habe viel geschlafen.
+    en: Nothing. I stayed at home and slept a lot.
+    fa: هیچ کاری. در خانه ماندم و خیلی خوابیدم.
+  - speaker: Nasrin
+    de: Und ich hatte keine Zeit für die Hausaufgaben!
+    en: And I had no time for the homework!
+    fa: من هم برای تکلیف‌ها وقت نداشتم!
+
+newWords:
+  - word: Dom
+    meaning:
+      en: cathedral
+      fa: کلیسای جامع
+    definition: eine sehr große, wichtige Kirche
+
+names: [Köln]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: How did Nasrin travel to Köln?
+      fa: نسرین با چه وسیله‌ای به کلن رفت؟
+      de: Wie ist Nasrin nach Köln gefahren?
+    options:
+      - { en: By train, fa: با قطار, de: Mit dem Zug }
+      - { en: By car, fa: با ماشین, de: Mit dem Auto }
+      - { en: By bus, fa: با اتوبوس, de: Mit dem Bus }
+    answer: Mit dem Zug
+    line: 2
+    explanation:
+      en: Nasrin says *Wir sind mit dem Zug nach Köln gefahren.*
+      fa: نسرین می‌گوید *Wir sind mit dem Zug nach Köln gefahren.*
+      de: Nasrin sagt *Wir sind mit dem Zug nach Köln gefahren.*
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: Nasrin was very tired last night.
+      fa: نسرین دیشب خیلی خسته بود.
+      de: Nasrin war gestern Abend sehr müde.
+    answer: true
+    line: 6
+    explanation:
+      en: Nasrin says *Gestern Abend um elf. Ich war sehr müde.* The form *war* is the past of *sein*.
+      fa: نسرین می‌گوید *Gestern Abend um elf. Ich war sehr müde.* کلمهٔ *war* گذشتهٔ *sein* است.
+      de: Nasrin sagt *Gestern Abend um elf. Ich war sehr müde.*
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: When did Mateo work?
+      fa: ماتئو کی کار کرد؟
+      de: Wann hat Mateo gearbeitet?
+    options:
+      - { en: On Saturday, fa: شنبه, de: Am Samstag }
+      - { en: On Sunday, fa: یکشنبه, de: Am Sonntag }
+      - { en: On Monday, fa: دوشنبه, de: Am Montag }
+    answer: Am Samstag
+    line: 7
+    explanation:
+      en: Mateo says *Ich habe am Samstag lange gearbeitet.* On Sunday he stayed at home.
+      fa: ماتئو می‌گوید *Ich habe am Samstag lange gearbeitet.* یکشنبه در خانه ماند.
+      de: Mateo sagt *Ich habe am Samstag lange gearbeitet.* Am Sonntag ist er zu Hause geblieben.
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: Nasrin had time for the homework at the weekend.
+      fa: نسرین آخر هفته برای تکلیف‌ها وقت داشت.
+      de: Nasrin hatte am Wochenende Zeit für die Hausaufgaben.
+    answer: false
+    line: 10
+    explanation:
+      en: Nasrin says *Und ich hatte keine Zeit für die Hausaufgaben!* With *keine* she says that she had no time.
+      fa: نسرین می‌گوید *Und ich hatte keine Zeit für die Hausaufgaben!* با *keine* می‌گوید که وقت نداشت.
+      de: Nasrin sagt *Und ich hatte keine Zeit für die Hausaufgaben!* Sie hatte also keine Zeit.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: b0cddc4c
+      i2: b3a8f881
+      i3: a439adad
+      i4: 8804bc85

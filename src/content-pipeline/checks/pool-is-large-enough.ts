@@ -9,12 +9,14 @@ import { type ContentCheck, problemIn } from './check.ts'
  * there it is more words than the attempt. A draft may be smaller. An exam-part node has no pool: a reading part asks
  * a whole task in the format of its exam part (`practiceTaskFitsItsPart`
  * holds it to that format), and a writing or speaking part has a task for an
- * AI assistant (see assistant-graded-node-has-no-pool.ts).
+ * AI assistant (see assistant-graded-node-has-no-pool.ts). A conversation has
+ * no pool either: its items are asked together, and its size is the size of
+ * its level (conversation-fits-its-level.ts).
  */
 export const poolIsLargeEnough: ContentCheck = ({ nodes }) =>
   nodes.flatMap((checked) => {
     const { node } = checked
-    if (node.status !== 'published' || node.kind === 'exam-part') return []
+    if (node.status !== 'published' || node.kind === 'exam-part' || node.kind === 'conversation') return []
 
     if (node.kind === 'vocabulary') {
       const words = node.words?.length ?? 0

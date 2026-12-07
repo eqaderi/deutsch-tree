@@ -1,0 +1,138 @@
+# Conversation of the chapter "The cases: Nominativ, Akkusativ, Dativ": row 8 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a1-cases
+kind: conversation
+level: A1
+chapter: a1-cases
+status: published
+title:
+  en: "The first week at the new school"
+  fa: "هفتهٔ اول در مدرسهٔ جدید"
+  de: "Die erste Woche in der neuen Schule"
+
+setting:
+  en: "Tara is in a classroom of her new school. Malte, a boy of her class, sits next to her."
+  fa: "تارا در یکی از کلاس‌های مدرسهٔ جدیدش است. مالته، یکی از پسرهای کلاس، کنارش نشسته است."
+  de: "Tara ist in ihrer neuen Schule, in einem Klassenzimmer. Malte, ein Junge aus ihrer Klasse, sitzt neben ihr."
+
+speakers:
+  - { name: Tara, voice: mia }
+  - { name: Malte, voice: klaus }
+
+lines:
+  - speaker: Tara
+    de: Entschuldigung, hast du einen Stift?
+    en: Excuse me, do you have a pen?
+    fa: ببخشید، خودکار داری؟
+  - speaker: Malte
+    de: Ja, hier. Du bist neu, oder? Ich bin Malte.
+    en: Yes, here. You are new, aren't you? I am Malte.
+    fa: بله، بیا. تو تازه آمده‌ای، درست است؟ من مالته هستم.
+  - speaker: Tara
+    de: Danke. Ja, ich bin Tara. Ich wohne seit einem Monat hier.
+    en: Thank you. Yes, I am Tara. I have lived here for a month.
+    fa: ممنون. بله، من تارا هستم. یک ماه است که این‌جا زندگی می‌کنم.
+  - speaker: Malte
+    de: Da liegt ein Handy. Ist das dein Handy?
+    en: There is a phone lying there. Is that your phone?
+    fa: آن‌جا یک گوشی افتاده است. گوشی توست؟
+  - speaker: Tara
+    de: Nein, mein Handy ist in der Tasche. Wem gehört es?
+    en: No, my phone is in my bag. Whose is it?
+    fa: نه، گوشی من در کیفم است. مال چه کسی است؟
+  - speaker: Malte
+    de: Das ist Finns Handy. Er kommt gleich.
+    en: That is Finn's phone. He will be here in a moment.
+    fa: گوشی فین است. الان می‌آید.
+  - speaker: Tara
+    de: Wie kommst du zur Schule, Malte? Mit dem Bus?
+    en: How do you get to school, Malte? By bus?
+    fa: مالته، تو چطور به مدرسه می‌آیی؟ با اتوبوس؟
+  - speaker: Malte
+    de: Nein, mit dem Fahrrad. Und du?
+    en: No, by bicycle. And you?
+    fa: نه، با دوچرخه. تو چطور؟
+  - speaker: Tara
+    de: Ich nehme den Bus. Ich habe noch kein Fahrrad.
+    en: I take the bus. I do not have a bicycle yet.
+    fa: من با اتوبوس می‌آیم. هنوز دوچرخه ندارم.
+  - speaker: Malte
+    de: Schade. Da kommt die Lehrerin!
+    en: What a pity. Here comes the teacher!
+    fa: حیف شد. معلم آمد!
+
+newWords:
+  - word: Schade
+    meaning:
+      en: what a pity
+      fa: حیف
+    definition: Das sagt man, wenn etwas nicht so schön ist.
+
+names: [Finns]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: What does Tara ask Malte for?
+      fa: تارا از مالته چه می‌خواهد؟
+      de: Was möchte Tara von Malte?
+    options:
+      - { en: A book, fa: کتاب, de: Ein Buch }
+      - { en: A phone, fa: گوشی, de: Ein Handy }
+      - { en: A pen, fa: خودکار, de: Einen Stift }
+    answer: Einen Stift
+    line: 1
+    explanation:
+      en: Tara asks *Entschuldigung, hast du einen Stift?* The phone comes later, and it is neither hers nor Malte's.
+      fa: تارا می‌پرسد *Entschuldigung, hast du einen Stift?* گوشی بعداً پیدا می‌شود و مال تارا یا مالته نیست.
+      de: Tara fragt *Entschuldigung, hast du einen Stift?* Das Handy kommt später und gehört nicht Tara und nicht Malte.
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: Whose phone is it?
+      fa: گوشی مال چه کسی است؟
+      de: Wem gehört das Handy?
+    options:
+      - { en: Finn, fa: فین, de: Finn }
+      - { en: Malte, fa: مالته, de: Malte }
+      - { en: Tara, fa: تارا, de: Tara }
+    answer: Finn
+    line: 6
+    explanation:
+      en: Malte says *Das ist Finns Handy.* The *-s* on the name says whose it is. Tara's phone is in her bag.
+      fa: مالته می‌گوید *Das ist Finns Handy.* حرف *-s* بعد از اسم نشان می‌دهد که گوشی مال چه کسی است. گوشی تارا در کیفش است.
+      de: Malte sagt *Das ist Finns Handy.* Das *-s* am Namen sagt, wem es gehört. Taras Handy ist in der Tasche.
+  - id: i3
+    type: richtig-falsch
+    prompt:
+      en: Malte comes to school by bicycle.
+      fa: مالته با دوچرخه به مدرسه می‌آید.
+      de: Malte kommt mit dem Fahrrad zur Schule.
+    answer: true
+    line: 8
+    explanation:
+      en: Tara asks *Mit dem Bus?* and Malte answers *Nein, mit dem Fahrrad.*
+      fa: تارا می‌پرسد *Mit dem Bus?* و مالته جواب می‌دهد *Nein, mit dem Fahrrad.*
+      de: Tara fragt *Mit dem Bus?* und Malte antwortet *Nein, mit dem Fahrrad.*
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: Tara has a bicycle.
+      fa: تارا دوچرخه دارد.
+      de: Tara hat ein Fahrrad.
+    answer: false
+    line: 9
+    explanation:
+      en: Tara says *Ich habe noch kein Fahrrad.* So she takes the bus.
+      fa: تارا می‌گوید *Ich habe noch kein Fahrrad.* برای همین با اتوبوس می‌آید.
+      de: Tara sagt *Ich habe noch kein Fahrrad.* Deshalb nimmt sie den Bus.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 5ea462c6
+      i2: 8541efcb
+      i3: a7e04878
+      i4: 9cab759e

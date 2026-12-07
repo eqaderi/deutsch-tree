@@ -8,6 +8,7 @@
  */
 import type {
   CompiledNode,
+  ConversationContent,
   ExamModule,
   ExamTaskContent,
   GrammarContent,
@@ -78,4 +79,9 @@ export function hasExamTask(content: NodeContent): content is ExamTaskContent {
 /** Whether the content is that of a vocabulary node: its words, and the pool made from them. */
 export function isVocabulary(content: NodeContent): content is VocabularyContent {
   return 'words' in content
+}
+
+/** Whether the content is that of a conversation: its lines, and the items about them. */
+export function isConversation(content: NodeContent): content is ConversationContent {
+  return 'lines' in content
 }

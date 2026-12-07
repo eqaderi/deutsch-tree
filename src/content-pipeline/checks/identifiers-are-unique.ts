@@ -21,7 +21,8 @@ export const nodeIdsAreUnique: ContentCheck = ({ nodes }) => {
 /**
  * No two practice tasks of one node share an id, and inside one task no two
  * texts and no two items. Two tasks may both have an item "i1": an item is
- * always named with its task ("t1/i1").
+ * always named with its task ("t1/i1"). No two items of a conversation share
+ * an id either.
  */
 export const practiceIdsAreUnique: ContentCheck = ({ nodes }) => {
   const problems: ContentProblem[] = []
@@ -51,6 +52,8 @@ export const practiceIdsAreUnique: ContentCheck = ({ nodes }) => {
       unique(task.items, `practice[${index}].items`, 'item', task.id)
     }
     unique(tasks, 'practice', 'task')
+    // The items of a conversation.
+    unique(checked.node.items ?? [], 'items', 'item')
   }
   return problems
 }

@@ -1,0 +1,138 @@
+# Conversation of the chapter "Words: small words and useful verbs": row 17 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a1-words-small-words
+kind: conversation
+level: A1
+chapter: a1-words-small-words
+status: published
+title:
+  en: "The tickets, please"
+  fa: "بلیت‌ها، لطفاً"
+  de: "Die Fahrkarten, bitte"
+
+setting:
+  en: "Tara and her family are in the train to Köln. The ticket inspector comes, and Tara speaks with him."
+  fa: "تارا و خانواده‌اش در قطار کلن هستند. مأمور کنترل بلیت می‌آید و تارا با او حرف می‌زند."
+  de: "Tara und ihre Familie sitzen im Zug nach Köln. Der Schaffner kommt, und Tara spricht mit ihm."
+
+speakers:
+  - { name: Tara, voice: mia }
+  - { name: Schaffner, voice: klaus }
+
+lines:
+  - speaker: Schaffner
+    de: Guten Tag. Die Fahrkarten, bitte.
+    en: Good afternoon. Tickets, please.
+    fa: روز بخیر. بلیت‌ها، لطفاً.
+  - speaker: Tara
+    de: Hier, bitte. Vier Fahrkarten nach Köln.
+    en: Here you are. Four tickets to Köln.
+    fa: بفرمایید. چهار بلیت برای کلن.
+  - speaker: Schaffner
+    de: Danke. Alles klar, die Fahrkarten sind gültig.
+    en: Thank you. All right, the tickets are valid.
+    fa: ممنون. همه‌چیز درست است، بلیت‌ها معتبرند.
+  - speaker: Tara
+    de: Wir sitzen nicht zusammen. Sind die zwei Plätze dort am Fenster frei?
+    en: We are not sitting together. Are the two seats over there by the window free?
+    fa: ما کنار هم ننشسته‌ایم. آن دو صندلی کنار پنجره خالی است؟
+  - speaker: Schaffner
+    de: Ja, die sind frei. Sie können sie gern nehmen.
+    en: Yes, they are free. You are welcome to take them.
+    fa: بله، خالی است. می‌توانید آن‌جا بنشینید.
+  - speaker: Tara
+    de: Danke. Und wohin darf ich den Koffer stellen?
+    en: Thank you. And where may I put the suitcase?
+    fa: ممنون. چمدان را کجا می‌توانم بگذارم؟
+  - speaker: Schaffner
+    de: Legen Sie ihn bitte nach oben. An der Tür darf er nicht stehen.
+    en: Please put it up there. It must not stand by the door.
+    fa: لطفاً آن را بالا بگذارید. نباید کنار در باشد.
+  - speaker: Tara
+    de: Er ist leider sehr schwer. Können Sie mir helfen?
+    en: Unfortunately it is very heavy. Can you help me?
+    fa: متأسفانه خیلی سنگین است. می‌توانید کمکم کنید؟
+  - speaker: Schaffner
+    de: Gern. Und Achtung, in diesem Wagen darf man nicht telefonieren.
+    en: With pleasure. And mind, one may not phone in this carriage.
+    fa: با کمال میل. و توجه کنید، در این واگن نباید با تلفن حرف زد.
+  - speaker: Tara
+    de: Kein Problem. Vielen Dank!
+    en: No problem. Thank you very much!
+    fa: مشکلی نیست. خیلی ممنون!
+
+newWords:
+  - word: Wagen
+    meaning:
+      en: carriage (of a train)
+      fa: واگن
+    definition: ein Teil von einem Zug, in dem Leute sitzen
+
+names: [Köln]
+
+items:
+  - id: i1
+    type: richtig-falsch
+    prompt:
+      en: The family's tickets are valid.
+      fa: بلیت‌های خانواده معتبر است.
+      de: Die Fahrkarten der Familie sind gültig.
+    answer: true
+    line: 3
+    explanation:
+      en: The inspector says *Alles klar, die Fahrkarten sind gültig.*
+      fa: مأمور کنترل بلیت می‌گوید *Alles klar, die Fahrkarten sind gültig.*
+      de: Der Schaffner sagt *Alles klar, die Fahrkarten sind gültig.*
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: The two seats by the window are taken.
+      fa: دو صندلی کنار پنجره پر است.
+      de: Die zwei Plätze am Fenster sind besetzt.
+    answer: false
+    line: 5
+    explanation:
+      en: The inspector says *Ja, die sind frei.* A seat that is *frei* is not *besetzt*.
+      fa: مأمور کنترل بلیت می‌گوید *Ja, die sind frei.* صندلی‌ای که *frei* است، *besetzt* نیست.
+      de: Der Schaffner sagt *Ja, die sind frei.* Ein Platz ist frei oder besetzt.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: Where is Tara to put the suitcase?
+      fa: تارا باید چمدان را کجا بگذارد؟
+      de: Wohin soll Tara den Koffer legen?
+    options:
+      - { en: Up above, fa: بالا, de: Nach oben }
+      - { en: By the door, fa: کنار در, de: An die Tür }
+      - { en: By the window, fa: کنار پنجره, de: Ans Fenster }
+    answer: Nach oben
+    line: 7
+    explanation:
+      en: The inspector says *Legen Sie ihn bitte nach oben.* By the door it must not stand.
+      fa: مأمور کنترل بلیت می‌گوید *Legen Sie ihn bitte nach oben.* چمدان نباید کنار در باشد.
+      de: Der Schaffner sagt *Legen Sie ihn bitte nach oben.* An der Tür darf der Koffer nicht stehen.
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: What is not allowed in this carriage?
+      fa: در این واگن چه کاری ممنوع است؟
+      de: Was ist in diesem Wagen verboten?
+    options:
+      - { en: Phoning, fa: تلفن زدن, de: Telefonieren }
+      - { en: Eating, fa: غذا خوردن, de: Essen }
+      - { en: Sleeping, fa: خوابیدن, de: Schlafen }
+    answer: Telefonieren
+    line: 9
+    explanation:
+      en: The inspector says *In diesem Wagen darf man nicht telefonieren.* What one may not do is *verboten*.
+      fa: مأمور کنترل بلیت می‌گوید *In diesem Wagen darf man nicht telefonieren.* کاری که نباید کرد *verboten* است.
+      de: Der Schaffner sagt *In diesem Wagen darf man nicht telefonieren.* Das ist also verboten.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: "78309404"
+      i2: 84242fc1
+      i3: e6a60c96
+      i4: 392b99e5

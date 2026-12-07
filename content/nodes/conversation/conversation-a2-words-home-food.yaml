@@ -1,0 +1,158 @@
+# Conversation of the chapter "Words: home, food and clothes": row 25 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a2-words-home-food
+kind: conversation
+level: A2
+chapter: a2-words-home-food
+status: published
+title:
+  en: "A cake for the birthday"
+  fa: "کیک تولد"
+  de: "Ein Kuchen zum Geburtstag"
+
+setting:
+  en: "Tara is in Herr Jansen's kitchen. She wants to bake a cake for her mother's birthday, and Herr Jansen, who was a cook, shows her how."
+  fa: "تارا در آشپزخانهٔ آقای یانسن است. می‌خواهد برای تولد مادرش کیک بپزد و آقای یانسن، که قبلاً آشپز بوده است، به او یاد می‌دهد."
+  de: "Tara ist in der Küche von Herrn Jansen. Sie möchte für ihre Mutter einen Kuchen zum Geburtstag backen, und Herr Jansen, früher Koch, zeigt es ihr."
+
+speakers:
+  - { name: Tara, voice: mia }
+  - { name: Herr Jansen, voice: klaus }
+
+lines:
+  - speaker: Herr Jansen
+    de: Butter, Zucker und Eier haben wir schon, Tara. Jetzt fehlt noch die Zitrone.
+    en: We already have butter, sugar and eggs, Tara. Now only the lemon is missing.
+    fa: تارا، کره و شکر و تخم‌مرغ را داریم. حالا فقط لیمو مانده است.
+  - speaker: Tara
+    de: Soll ich sie schneiden? Welches Messer nehme ich?
+    en: Shall I cut it? Which knife do I take?
+    fa: لیمو را من ببرم؟ کدام چاقو را بردارم؟
+  - speaker: Herr Jansen
+    de: Nimm das hier. Aber Vorsicht, es ist scharf!
+    en: Take this one. But careful, it is sharp!
+    fa: این را بردار. ولی مواظب باش، تیز است!
+  - speaker: Tara
+    de: Fertig. Darf ich jetzt probieren?
+    en: Done. May I taste it now?
+    fa: تمام شد. حالا می‌توانم بچشم؟
+  - speaker: Herr Jansen
+    de: Natürlich, hier ist ein Löffel. Wie schmeckt es?
+    en: Of course, here is a spoon. How does it taste?
+    fa: البته، این هم قاشق. مزه‌اش چطور است؟
+  - speaker: Tara
+    de: Gut, aber es ist noch zu sauer.
+    en: Good, but it is still too sour.
+    fa: خوب است، ولی هنوز زیادی ترش است.
+  - speaker: Herr Jansen
+    de: Dann nehmen wir noch zwei Löffel Zucker. Ein Kuchen soll süß sein.
+    en: Then we take two more spoons of sugar. A cake should be sweet.
+    fa: پس دو قاشق شکر دیگر می‌ریزیم. کیک باید شیرین باشد.
+  - speaker: Tara
+    de: Jetzt schmeckt es super! Wie lange backen wir den Kuchen?
+    en: Now it tastes great! How long do we bake the cake?
+    fa: حالا مزه‌اش عالی شد! کیک را چه مدت بپزیم؟
+  - speaker: Herr Jansen
+    de: Eine Stunde. Und wer räumt jetzt die Küche auf?
+    en: One hour. And who tidies the kitchen now?
+    fa: یک ساعت. حالا چه کسی آشپزخانه را مرتب می‌کند؟
+  - speaker: Tara
+    de: Ich! Ich spüle das Geschirr, alles ist schmutzig.
+    en: Me! I will wash the dishes, everything is dirty.
+    fa: من! ظرف‌ها را می‌شویم، همه‌چیز کثیف است.
+  - speaker: Herr Jansen
+    de: Gut, dann putze ich den Herd. Bei einem Koch ist die Küche immer sauber.
+    en: Good, then I will clean the cooker. A cook's kitchen is always clean.
+    fa: خوب، پس من اجاق را تمیز می‌کنم. آشپزخانهٔ یک آشپز همیشه تمیز است.
+  - speaker: Tara
+    de: Morgen bekommt meine Mutter den Kuchen. Und Sie bekommen auch ein Stück!
+    en: Tomorrow my mother gets the cake. And you get a piece too!
+    fa: فردا کیک را به مادرم می‌دهم. یک تکه هم به شما می‌رسد!
+  - speaker: Herr Jansen
+    de: Danke, das ist lieb von dir. Ich probiere ihn gern!
+    en: Thank you, that is kind of you. I will gladly try it!
+    fa: ممنون، لطف داری. با کمال میل امتحانش می‌کنم!
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: What is still missing for the cake?
+      fa: برای کیک هنوز چه چیزی کم است؟
+      de: Was fehlt noch für den Kuchen?
+    options:
+      - { en: The lemon, fa: لیمو, de: Die Zitrone }
+      - { en: The sugar, fa: شکر, de: Der Zucker }
+      - { en: The eggs, fa: تخم‌مرغ, de: Die Eier }
+    answer: Die Zitrone
+    line: 1
+    explanation:
+      en: Herr Jansen says *Jetzt fehlt noch die Zitrone.* They already have butter, sugar and eggs.
+      fa: آقای یانسن می‌گوید *Jetzt fehlt noch die Zitrone.* کره و شکر و تخم‌مرغ را دارند.
+      de: Herr Jansen sagt *Jetzt fehlt noch die Zitrone.* Butter, Zucker und Eier haben sie schon.
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: When Tara tastes it the first time, it is too sweet for her.
+      fa: تارا بار اول که می‌چشد، به نظرش زیادی شیرین است.
+      de: Tara probiert zum ersten Mal, und es ist ihr zu süß.
+    answer: false
+    line: 6
+    explanation:
+      en: Tara says *Gut, aber es ist noch zu sauer.* So Herr Jansen takes more sugar.
+      fa: تارا می‌گوید *Gut, aber es ist noch zu sauer.* برای همین آقای یانسن شکر بیشتری می‌ریزد.
+      de: Tara sagt *Gut, aber es ist noch zu sauer.* Deshalb nimmt Herr Jansen noch mehr Zucker.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: How long do they bake the cake?
+      fa: کیک را چه مدت می‌پزند؟
+      de: Wie lange backen sie den Kuchen?
+    options:
+      - { en: One hour, fa: یک ساعت, de: Eine Stunde }
+      - { en: Half an hour, fa: نیم ساعت, de: Eine halbe Stunde }
+      - { en: Two hours, fa: دو ساعت, de: Zwei Stunden }
+    answer: Eine Stunde
+    line: 9
+    explanation:
+      en: Tara asks *Wie lange backen wir den Kuchen?* and Herr Jansen answers *Eine Stunde.*
+      fa: تارا می‌پرسد *Wie lange backen wir den Kuchen?* و آقای یانسن جواب می‌دهد *Eine Stunde.*
+      de: Tara fragt *Wie lange backen wir den Kuchen?* und Herr Jansen antwortet *Eine Stunde.*
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: Who washes the dishes?
+      fa: چه کسی ظرف‌ها را می‌شوید؟
+      de: Wer spült das Geschirr?
+    options:
+      - { en: Tara, fa: تارا, de: Tara }
+      - { en: Herr Jansen, fa: آقای یانسن, de: Herr Jansen }
+      - { en: Tara's mother, fa: مادر تارا, de: Taras Mutter }
+    answer: Tara
+    line: 10
+    explanation:
+      en: Tara says *Ich spüle das Geschirr.* Herr Jansen cleans the cooker.
+      fa: تارا می‌گوید *Ich spüle das Geschirr.* آقای یانسن اجاق را تمیز می‌کند.
+      de: Tara sagt *Ich spüle das Geschirr.* Herr Jansen putzt den Herd.
+  - id: i5
+    type: richtig-falsch
+    prompt:
+      en: Herr Jansen gets a piece of the cake too.
+      fa: به آقای یانسن هم یک تکه کیک می‌رسد.
+      de: Herr Jansen bekommt auch ein Stück Kuchen.
+    answer: true
+    line: 12
+    explanation:
+      en: Tara says *Und Sie bekommen auch ein Stück!* The cake itself is for her mother.
+      fa: تارا می‌گوید *Und Sie bekommen auch ein Stück!* خود کیک برای مادرش است.
+      de: Tara sagt *Und Sie bekommen auch ein Stück!* Der Kuchen ist für ihre Mutter.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: cf732873
+      i2: 96a6d0a9
+      i3: 1b5fb694
+      i4: 02ea9ec9
+      i5: a1d20ac9

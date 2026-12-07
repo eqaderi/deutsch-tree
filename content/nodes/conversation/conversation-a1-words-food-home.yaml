@@ -1,0 +1,129 @@
+# Conversation of the chapter "Words: food, home and shopping": row 10 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a1-words-food-home
+kind: conversation
+level: A1
+chapter: a1-words-food-home
+status: published
+title:
+  en: "At the weekly market"
+  fa: "در بازار هفتگی"
+  de: "Auf dem Wochenmarkt"
+
+setting:
+  en: "Nasrin is at the weekly market on the market square. She buys vegetables and fruit for the weekend from the man at the vegetable stand."
+  fa: "نسرین در بازار هفتگی میدان شهر است. برای آخر هفته از سبزی‌فروش سبزی و میوه می‌خرد."
+  de: "Nasrin ist auf dem Wochenmarkt am Marktplatz. Sie kauft bei dem Mann am Gemüsestand Gemüse und Obst für das Wochenende."
+
+speakers:
+  - { name: Nasrin, voice: mia }
+  - { name: Verkäufer, voice: klaus }
+
+lines:
+  - speaker: Nasrin
+    de: Guten Tag! Was kosten die Tomaten?
+    en: Good afternoon! How much are the tomatoes?
+    fa: روز بخیر! گوجه‌فرنگی‌ها چند است؟
+  - speaker: Verkäufer
+    de: Guten Tag! Ein Kilo kostet vier Euro fünfzig.
+    en: Good afternoon! One kilo costs four euros fifty.
+    fa: روز بخیر! کیلویی چهار یورو و پنجاه سنت است.
+  - speaker: Nasrin
+    de: Das ist zu teuer. Was haben Sie heute im Angebot?
+    en: That is too expensive. What do you have on offer today?
+    fa: خیلی گران است. امروز چه چیزی را با قیمت ویژه دارید؟
+  - speaker: Verkäufer
+    de: Die Kartoffeln sind heute günstig. Zwei Kilo kosten nur drei Euro.
+    en: The potatoes are good value today. Two kilos cost only three euros.
+    fa: سیب‌زمینی امروز قیمتش مناسب است. دو کیلو فقط سه یورو است.
+  - speaker: Nasrin
+    de: Gut, ich nehme zwei Kilo Kartoffeln. Und ich brauche Obst.
+    en: Good, I will take two kilos of potatoes. And I need fruit.
+    fa: خوب، دو کیلو سیب‌زمینی برمی‌دارم. میوه هم لازم دارم.
+  - speaker: Verkäufer
+    de: Die Äpfel sind sehr gut. Ein Kilo kostet zwei Euro.
+    en: The apples are very good. One kilo costs two euros.
+    fa: سیب‌ها خیلی خوب‌اند. هر کیلو دو یورو است.
+  - speaker: Nasrin
+    de: Dann nehme ich ein Kilo Äpfel. Wie viel kostet das zusammen?
+    en: Then I will take one kilo of apples. How much is that altogether?
+    fa: پس یک کیلو سیب برمی‌دارم. روی هم چقدر می‌شود؟
+  - speaker: Verkäufer
+    de: Das macht zusammen fünf Euro.
+    en: That comes to five euros altogether.
+    fa: روی هم پنج یورو می‌شود.
+  - speaker: Nasrin
+    de: Ich bezahle bar. Hier sind zehn Euro.
+    en: I will pay in cash. Here are ten euros.
+    fa: نقد می‌پردازم. بفرمایید، ده یورو.
+  - speaker: Verkäufer
+    de: Und fünf Euro zurück. Vielen Dank und ein schönes Wochenende!
+    en: And five euros back. Thank you very much, and have a nice weekend!
+    fa: این هم پنج یورو باقی پولتان. خیلی ممنون، آخر هفتهٔ خوبی داشته باشید!
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: How much does one kilo of tomatoes cost?
+      fa: یک کیلو گوجه‌فرنگی چند است؟
+      de: Was kostet ein Kilo Tomaten?
+    options:
+      - { en: Four euros fifty, fa: چهار یورو و پنجاه سنت, de: Vier Euro fünfzig }
+      - { en: Three euros, fa: سه یورو, de: Drei Euro }
+      - { en: Five euros, fa: پنج یورو, de: Fünf Euro }
+    answer: Vier Euro fünfzig
+    line: 2
+    explanation:
+      en: The seller says *Ein Kilo kostet vier Euro fünfzig.* Three euros is the price of two kilos of potatoes.
+      fa: فروشنده می‌گوید *Ein Kilo kostet vier Euro fünfzig.* سه یورو قیمت دو کیلو سیب‌زمینی است.
+      de: Der Verkäufer sagt *Ein Kilo kostet vier Euro fünfzig.* Drei Euro kosten zwei Kilo Kartoffeln.
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: Nasrin finds the tomatoes too expensive.
+      fa: به نظر نسرین گوجه‌فرنگی‌ها خیلی گران است.
+      de: Nasrin findet die Tomaten zu teuer.
+    answer: true
+    line: 3
+    explanation:
+      en: After she hears the price of the tomatoes, Nasrin says *Das ist zu teuer.*
+      fa: نسرین قیمت گوجه‌فرنگی را می‌شنود و می‌گوید *Das ist zu teuer.*
+      de: Nasrin hört den Preis für die Tomaten und sagt *Das ist zu teuer.*
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: What is on offer today?
+      fa: امروز چه چیزی قیمت ویژه دارد؟
+      de: Was ist heute im Angebot?
+    options:
+      - { en: The potatoes, fa: سیب‌زمینی, de: Die Kartoffeln }
+      - { en: The tomatoes, fa: گوجه‌فرنگی, de: Die Tomaten }
+      - { en: The bananas, fa: موز, de: Die Bananen }
+    answer: Die Kartoffeln
+    line: 4
+    explanation:
+      en: Nasrin asks what is on offer, and the seller answers *Die Kartoffeln sind heute günstig.*
+      fa: نسرین می‌پرسد چه چیزی قیمت ویژه دارد و فروشنده جواب می‌دهد *Die Kartoffeln sind heute günstig.*
+      de: Nasrin fragt, was im Angebot ist, und der Verkäufer antwortet *Die Kartoffeln sind heute günstig.*
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: Nasrin pays by card.
+      fa: نسرین با کارت پول می‌دهد.
+      de: Nasrin bezahlt mit Karte.
+    answer: false
+    line: 9
+    explanation:
+      en: Nasrin says *Ich bezahle bar.* The word *bar* means with coins and notes, not by card.
+      fa: نسرین می‌گوید *Ich bezahle bar.* کلمهٔ *bar* یعنی با پول نقد، نه با کارت.
+      de: Nasrin sagt *Ich bezahle bar.* Das Wort *bar* heißt mit Geld in der Hand, nicht mit Karte.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: ee8c6969
+      i2: 27f49c8c
+      i3: 509bb692
+      i4: c860ded6

@@ -32,7 +32,14 @@ import {
   type WordQuestion,
 } from '../content-model/index.ts'
 
+import {
+  type ConversationRun,
+  conversationEnded,
+  questionsOfConversationCheck,
+  waysOfConversationCheck,
+} from './conversation.ts'
 import { drawAttempt, inDrawnOrder, type Random } from './draw.ts'
+import { isRecord } from './record.ts'
 // The review schedule (when a learned thing is asked again) is a file of its own.
 import {
   answeredOutOfTurn,
@@ -50,6 +57,8 @@ import {
   reviewed,
 } from './review.ts'
 
+// The items of a conversation while they are answered are a file of their own too.
+export * from './conversation.ts'
 export * from './draw.ts'
 export * from './review.ts'
 
@@ -553,6 +562,32 @@ export function sayItInGermanQuestions(examples: readonly HeardExample[]): SayIt
   )
 }
 
+/**
+ * The made questions of a conversation, made from its lines as those of a
+ * grammar node are made from its examples (spec #248): one "hear and
+ * choose" per line, whose four meanings are those of this line and of three
+ * other lines of the conversation, never two that read alike; one "hear and
+ * type" per line of eight words at most; and one "say it in German" per
+ * line. `lines` are the lines in their order, each with its recording.
+ *
+ * Each question names its line (`line`, from 0), and plays the recording of
+ * that line: a line is said in its speaker's voice only, so the question is
+ * heard in that voice whatever voice the learner chose. A line that stands
+ * twice in the conversation is one sentence, asked as the first of the two.
+ *
+ * No round asks them: they are for the node check of the conversation
+ * (`SessionSource.conversation`).
+ */
+export function conversationQuestions(lines: readonly HeardExample[]): MadeQuestion[] {
+  const made: MadeQuestion[] = [
+    ...hearAndChooseQuestions(lines),
+    ...hearAndTypeQuestions(lines),
+    ...sayItInGermanQuestions(lines),
+  ]
+  // A question's prompt is the German of the line it was made from, as the line writes it.
+  return made.map((question) => ({ ...question, line: lines.findIndex((line) => line.de === question.prompt) }))
+}
+
 /** Whether the learner marks the answer to this question themselves, so that there is nothing for the app to check. */
 export function isMarkedByLearner(question: Question): question is SayItInGermanQuestion {
   return question.type === 'say-it-in-german'
@@ -606,16 +641,6 @@ export function isMade(question: Question): question is MadeQuestion {
  */
 export function isHeardQuestion(question: Question): boolean {
   return isMade(question) && MADE_QUESTIONS[question.type].heard
-}
-
-/**
- * Whether a question shows the translation of a sentence. Simple German has
- * none, so a learner who reads in German is not asked it. (A word is asked:
- * its meaning in German is its definition. And a sentence can be heard and
- * typed: that needs no translation.)
- */
-function isTranslated(question: Question): boolean {
-  return isMade(question) && MADE_QUESTIONS[question.type].translated
 }
 
 /** Whether a made question was made from an example of its node, and so has the sentence and its meaning for a reason. */
@@ -701,10 +726,20 @@ export interface Asking {
  * Give a round or a session the made questions that this lets through.
  */
 export function askable<Q extends Question>(questions: readonly Q[], asking: Asking): Q[] {
-  return questions.filter(
-    (question) =>
-      (asking.listening || !isHeardQuestion(question)) && (asking.language !== 'de' || !isTranslated(question)),
-  )
+  return questions.filter((question) => !isMade(question) || canBeAskedNow(question.type, asking))
+}
+
+/**
+ * Whether a made question of this type can be asked as things stand: the
+ * rule of `askable`, for a type. A type that plays a recording is not asked
+ * with listening switched off. A type that shows the translation of a
+ * sentence is not asked in simple German, which has none. (A word is asked:
+ * its meaning in German is its definition. And a sentence can be heard and
+ * typed: that needs no translation.)
+ */
+function canBeAskedNow(type: MadeQuestion['type'], asking: Asking): boolean {
+  const { heard, translated } = MADE_QUESTIONS[type]
+  return (asking.listening || !heard) && (asking.language !== 'de' || !translated)
 }
 
 /**
@@ -1599,6 +1634,18 @@ export interface CheckpointSource {
   questions: readonly Question[]
 }
 
+/**
+ * Whether a node gives questions to the checkpoint of its level: a published
+ * node with a pool. An exam part gives none: what it asks is a whole task,
+ * and an item of a task cannot be asked without the text it is about. A
+ * conversation gives none for the same reason: an item cannot be asked
+ * without its talk. The content pipeline writes the pools of exactly these
+ * nodes into the level's checkpoint file (`checkpoint-data.ts`).
+ */
+export function givesToCheckpoint(node: Pick<NodeSummary, 'kind' | 'hasTest'>): boolean {
+  return node.hasTest && node.kind !== 'exam-part' && node.kind !== 'conversation'
+}
+
 /** One question of a checkpoint, with the node it came from. */
 export interface CheckpointQuestion {
   nodeId: string
@@ -2216,7 +2263,7 @@ export function sentencesUnderstoodByEar(progress: Progress): number {
  * of the node.
  *
  * Every word of a vocabulary node that is not in review yet is put in, first
- * due after the gap of a word that was not missed (3 days). A word that is in
+ * due after the gap of a word that was not missed (7 days). A word that is in
  * review already stays where it stands: a word that the round has just
  * missed was saved as a miss (`applyAnswer`), due the next day, and a word
  * from an earlier round keeps its step. So this can be called again for a
@@ -2247,11 +2294,7 @@ function enterReviewAs(progress: Progress, nodeId: string, pool: readonly Questi
   if (!isDone(progress, nodeId) || pool.length === 0) return progress
   const ofNode = progress.review[nodeId] ?? {}
   const words = [...new Set(pool.flatMap((question) => (isAboutAWord(question) ? [question.word] : [])))]
-  if (words.length === 0) {
-    if (ofNode.check) return progress
-    const withCheck: NodeReview = { ...ofNode, check: { review: first, asked: [], missed: 0 } }
-    return { ...progress, review: { ...progress.review, [nodeId]: withCheck } }
-  }
+  if (words.length === 0) return withNodeCheck(progress, nodeId, first)
   const entering = Object.fromEntries(
     words.filter((word) => ofNode.words?.[word] === undefined).map((word) => [word, first]),
   )
@@ -2290,10 +2333,6 @@ export function keptRound(saved: unknown, pool: readonly Question[]): Round | un
     ) &&
     questions.every((asked) => isRecord(asked) && sameQuestion(asked, written.get(asked.id as string)))
   return fits ? { of: 'node', questions, queue, answered } : undefined
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
 /**
@@ -2358,6 +2397,60 @@ export function roundResult(round: Round): RoundResult {
     rightAtSecondTry: questions.filter(isRightAtSecondTry).length,
     questions,
   }
+}
+
+// ---------------------------------------------------------------------------
+// The end of a conversation
+// ---------------------------------------------------------------------------
+
+/**
+ * The progress after the learner went through the items of a conversation
+ * (`conversation.ts`), which ended on `day`: the conversation is done, as
+ * the end of a round marks a node done, and its items count for the day,
+ * each once, however often it came back, with the conversation when this
+ * made it done (`lastDays`).
+ *
+ * A done conversation is in review as a node check, like a done grammar
+ * node: it enters here, first due after the gap of a thing that was not
+ * missed (7 days). Its check asks three questions made from its lines
+ * (`SessionSource.conversation`). A check that the conversation has already
+ * stays where it stands; but the learner has just gone through the talk
+ * again, so the mark "needs another look" goes, as it goes at the end of a
+ * new round of a node (`needsAnotherLook`).
+ *
+ * An item cannot be asked without its talk, so a missed item is saved
+ * nowhere: it is no missed question and no weak point. Un-marking works as
+ * for any node (`unmarkDone`), and takes the check out of review.
+ *
+ * A run that has not ended changes nothing, and neither does one without
+ * items, which has taught nothing.
+ */
+export function applyConversation(
+  progress: Progress,
+  nodeId: string,
+  run: ConversationRun,
+  day: Day,
+  settings: ReviewSettings = REVIEW_SETTINGS,
+): Progress {
+  if (!conversationEnded(run) || run.items.length === 0) return progress
+  const done = applyAttempt(progress, nodeId, { passed: true, total: run.items.length }, day)
+  const ofNode = done.review[nodeId]
+  if (!ofNode?.check) return withNodeCheck(done, nodeId, nodeCheckEnteringReview(day, settings))
+  if (ofNode.check.missed === 0) return done
+  // The count of checks with a miss starts again.
+  return { ...done, review: { ...done.review, [nodeId]: { ...ofNode, check: { ...ofNode.check, missed: 0 } } } }
+}
+
+/**
+ * The progress with the node check of a done node in review, entering as
+ * `first` says. A check that the node has already stays where it stands,
+ * and a node that is not done gets none.
+ */
+function withNodeCheck(progress: Progress, nodeId: string, first: Review): Progress {
+  const ofNode = progress.review[nodeId] ?? {}
+  if (!isDone(progress, nodeId) || ofNode.check) return progress
+  const withCheck: NodeReview = { ...ofNode, check: { review: first, asked: [], missed: 0 } }
+  return { ...progress, review: { ...progress.review, [nodeId]: withCheck } }
 }
 
 // ---------------------------------------------------------------------------
@@ -2666,13 +2759,43 @@ export function applyPracticeAnswer(
  * What today's practice asks of: everything the learner has in review of the
  * published nodes of the curriculum. A thing of a node that the curriculum
  * does not have (any more), or has not published, cannot be asked; it stays
- * saved. `questionsDue(reviewable(nodes, progress), day)` is the number that
- * the tree shows, and `drawSession(reviewable(nodes, progress), day, random)`
- * the things of one session.
+ * saved. With `asking`, how the learner can be asked at the moment,
+ * `questionsDue(reviewable(nodes, progress, asking), day)` is the number
+ * that the tree shows, and `drawSession(reviewable(nodes, progress, asking),
+ * day, random)` the things of one session: both give the same `asking`, so
+ * the number is of what a session asks.
+ *
+ * With `asking`, it leaves out what cannot be asked at all as things stand:
+ * the node check of a conversation of whose lines nothing can be asked that
+ * way (`waysOfConversationCheck`). So it is in simple German with listening
+ * switched off, and in simple German for a conversation with no line short
+ * enough to type. Such a check is neither counted as due nor drawn, so no
+ * session is made of things it cannot ask. It stays in review, and is
+ * counted and drawn again as soon as the way of asking allows a question.
+ * Everything else can be asked one way or another.
+ *
+ * Without `asking`, this is everything in review, whatever can be asked:
+ * the words a learner knows are counted from that.
+ *
+ * A conversation among `nodes` says by `lineToType` whether one of its
+ * lines can be typed; one that does not say is taken to have such a line.
+ * Every line can be chosen by its meaning and said in German.
  */
-export function reviewable<Node extends CurriculumNode>(nodes: readonly Node[], progress: Progress): ThingInReview[] {
-  const published = new Set(nodes.filter((node) => node.status === 'published').map((node) => node.id))
-  return thingsInReview(progress).filter((thing) => published.has(thing.nodeId))
+export function reviewable<Node extends CurriculumNode & Partial<Pick<NodeSummary, 'kind' | 'lineToType'>>>(
+  nodes: readonly Node[],
+  progress: Progress,
+  asking?: Asking,
+): ThingInReview[] {
+  const published = new Map(nodes.filter((node) => node.status === 'published').map((node) => [node.id, node]))
+  const cannotBeAsked = (node: Node): boolean => {
+    if (asking === undefined || node.kind !== 'conversation') return false
+    const isMade = (way: MadeQuestion['type']) => way !== 'hear-and-type' || node.lineToType !== false
+    return waysOfConversationCheck((way) => isMade(way) && canBeAskedNow(way, asking)).length === 0
+  }
+  return thingsInReview(progress).filter((thing) => {
+    const node = published.get(thing.nodeId)
+    return node !== undefined && !(thing.kind === 'node-check' && cannotBeAsked(node))
+  })
 }
 
 /** What practice of the weak points needs of a node to ask about its things in review. */
@@ -2692,6 +2815,21 @@ export interface SessionSource extends PracticeSource {
    * written only.
    */
   made?: readonly MadeQuestion[]
+  /**
+   * The node is a conversation (spec #248): it has no pool, and its node
+   * check asks three of the questions made from its lines, among `made`
+   * (`questionsOfConversationCheck`).
+   */
+  conversation?: boolean
+}
+
+/**
+ * What a session needs of a conversation to ask its node check: `made` is
+ * the questions made from its lines that can be asked now (`askable`). A
+ * conversation has no pool, and its lines are asked to be produced.
+ */
+export function conversationSource(made: readonly MadeQuestion[]): SessionSource {
+  return { pool: [], recogniseOnly: false, conversation: true, made }
 }
 
 /** One session of today's practice while it runs. Plain data, like the round it holds. */
@@ -2840,6 +2978,7 @@ function questionsInReview(
   settings: ReviewSettings,
 ): Question[] {
   if (thing.kind !== 'node-check') return [questionInReview(thing, source)].flatMap((question) => question ?? [])
+  if (source.conversation) return questionsOfConversationCheck(source.made ?? [], random, settings)
   const alone = things.filter((other) => other.nodeId === thing.nodeId && other.kind === 'missed-question')
   return questionsOfCheck(thing, source, new Set(alone.map((other) => other.key)), random, settings)
 }
@@ -2868,7 +3007,8 @@ export function startSession(
     const source = sources[thing.nodeId]
     if (!source) continue
     const ofThing = questionsInReview(thing, source, things, random, settings)
-    if (ofThing.length === 0) gone.push(thing)
+    // The check of a conversation that asks nothing now can be asked another way later: it is not gone.
+    if (ofThing.length === 0 && !(source.conversation && thing.kind === 'node-check')) gone.push(thing)
     for (const question of ofThing) {
       asked.push(thing)
       questions.push(asAsked(question, random))
@@ -3053,8 +3193,9 @@ type NodeOfAKind = CurriculumNode & Pick<NodeSummary, 'kind'>
  * Whether a node waits to enter review: it is done and could be in review,
  * and has neither words nor a node check there. That is a node done before
  * review existed, since a round puts its node into review when it ends
- * (`applyRound`). An exam part is never in review, and a node that is not
- * published cannot be asked.
+ * (`applyRound`), or a conversation done before a done conversation entered
+ * review (`applyConversation`). An exam part is never in review, and a node
+ * that is not published cannot be asked.
  */
 function waitsForReview(node: NodeOfAKind, progress: Progress): boolean {
   if (node.status !== 'published' || node.kind === 'exam-part' || !isDone(progress, node.id)) return false
@@ -3089,7 +3230,8 @@ export function olderNodesEntering<Node extends NodeOfAKind>(
  * node check. What it has in review already, its saved misses, stays.
  *
  * A node whose pool is not among `pools` waits, and takes none of the day's
- * places: it is the first to enter when its pool is at hand. When no node
+ * places: it is the first to enter when its pool is at hand. A conversation
+ * has no pool and needs none: it enters with its node check. When no node
  * enters, the given progress comes back as it is.
  */
 export function enterOlderNodes<Node extends NodeOfAKind>(
@@ -3102,7 +3244,11 @@ export function enterOlderNodes<Node extends NodeOfAKind>(
   let now = progress
   let entered = progress.olderNodes?.day === day ? progress.olderNodes.entered : 0
   for (const node of olderNodesEntering(nodes, progress, day, settings)) {
-    const after = enterReviewAs(now, node.id, pools[node.id] ?? [], olderNodeEnteringReview(day, settings))
+    const first = olderNodeEnteringReview(day, settings)
+    const after =
+      node.kind === 'conversation'
+        ? withNodeCheck(now, node.id, first)
+        : enterReviewAs(now, node.id, pools[node.id] ?? [], first)
     if (after !== now) entered += 1
     now = after
   }
@@ -3209,7 +3355,9 @@ export interface NodeCounts {
  *
  * A "coming soon" node counts as remaining. The counts measure the way to the
  * exam, so one done node out of 212 is "1 done, 211 left" even while only that
- * one is written; `comingSoon` says how many of the 211 have to wait.
+ * one is written; `comingSoon` says how many of the 211 have to wait. A
+ * conversation counts like any node here; whether a chapter is finished is
+ * `finishedChapters`, which leaves the chapter's conversation aside.
  */
 export function countNodes(nodes: readonly CurriculumNode[], progress: Progress): NodeCounts {
   const done = nodes.filter((node) => isDone(progress, node.id)).length
@@ -3217,20 +3365,31 @@ export function countNodes(nodes: readonly CurriculumNode[], progress: Progress)
   return { total: nodes.length, done, remaining: nodes.length - done, comingSoon }
 }
 
+/** What the rules of the chapters need to know about a node. A node summary of the content index fits. */
+type NodeOfAChapter = CurriculumNode & Pick<NodeSummary, 'chapter'> & { kind?: NodeSummary['kind'] }
+
+/**
+ * Whether a node decides if its chapter is finished: every node but a
+ * conversation. A conversation ends a chapter of another kind and may be
+ * published long after it, so it never takes a finished chapter away.
+ */
+function decidesItsChapter(node: NodeOfAChapter): boolean {
+  return node.kind !== 'conversation'
+}
+
 /**
  * The chapters the learner has finished, by id, in curriculum order: a
- * chapter is finished when every one of its nodes is done. `nodes` is every
- * node in curriculum order, as the content index lists them. A chapter with
- * a node that is coming soon is not finished, as `countNodes` counts such a
- * node as remaining: there is more of the chapter to learn. The progress
- * page shows the "you can now" lines of these chapters.
+ * chapter is finished when every one of its nodes is done, its conversation
+ * aside. `nodes` is every node in curriculum order, as the content index
+ * lists them. A chapter with a node that is coming soon is not finished, as
+ * `countNodes` counts such a node as remaining: there is more of the chapter
+ * to learn. A conversation is the one exception: coming soon, published or
+ * done, it changes nothing here, and it finishes no chapter by itself. The
+ * progress page shows the "you can now" lines of these chapters.
  */
-export function finishedChapters<Node extends CurriculumNode & Pick<NodeSummary, 'chapter'>>(
-  nodes: readonly Node[],
-  progress: Progress,
-): string[] {
+export function finishedChapters<Node extends NodeOfAChapter>(nodes: readonly Node[], progress: Progress): string[] {
   const finished = new Map<string, boolean>()
-  for (const node of nodes) {
+  for (const node of nodes.filter(decidesItsChapter)) {
     finished.set(node.chapter, (finished.get(node.chapter) ?? true) && isDone(progress, node.id))
   }
   return [...finished].filter(([, allDone]) => allDone).map(([chapter]) => chapter)
@@ -3241,18 +3400,41 @@ export function finishedChapters<Node extends CurriculumNode & Pick<NodeSummary,
  * is the progress after the test, and `wasDone` says whether the node was
  * done before it. Undefined when the test finished no chapter: the node was
  * done already, so its chapter was finished before or is still not; the
- * test did not make the node done; or the chapter has another node to do.
+ * test did not make the node done; the chapter has another node to do; or
+ * the node is a conversation, which finishes no chapter.
  * A test's result shows the "you can now" line of this chapter.
  */
-export function chapterFinishedWith<Node extends CurriculumNode & Pick<NodeSummary, 'chapter'>>(
+export function chapterFinishedWith<Node extends NodeOfAChapter>(
   nodes: readonly Node[],
   progress: Progress,
   nodeId: string,
   wasDone: boolean,
 ): string | undefined {
-  const chapter = nodes.find((node) => node.id === nodeId)?.chapter
-  if (wasDone || chapter === undefined) return undefined
-  return finishedChapters(nodes, progress).includes(chapter) ? chapter : undefined
+  const node = nodes.find((candidate) => candidate.id === nodeId)
+  if (wasDone || node === undefined || !decidesItsChapter(node)) return undefined
+  return finishedChapters(nodes, progress).includes(node.chapter) ? node.chapter : undefined
+}
+
+/**
+ * The conversation that a chapter offers the learner: the chapter's
+ * conversation, when it is published and not done. `nodes` is every node, as
+ * the content index lists them. Undefined when the chapter has no
+ * conversation, when that is coming soon, and when the learner has done it.
+ * Where the "you can now" line of a finished chapter is shown, the learner
+ * is offered this conversation, to do at once what the line says.
+ */
+export function conversationToOffer<Node extends NodeOfAChapter>(
+  nodes: readonly Node[],
+  progress: Progress,
+  chapter: string,
+): Node | undefined {
+  return nodes.find(
+    (node) =>
+      node.chapter === chapter &&
+      node.kind === 'conversation' &&
+      node.status === 'published' &&
+      !isDone(progress, node.id),
+  )
 }
 
 // ---------------------------------------------------------------------------

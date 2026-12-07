@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { type SayItInGermanQuestion, SELF_MARKS, type SelfMark } from '../content-model/index.ts'
+import type { Spoken } from '../content-model/audio.ts'
+import { type Example, type SayItInGermanQuestion, SELF_MARKS, type SelfMark } from '../content-model/index.ts'
 import { useLanguage } from '../language/index.tsx'
 import type { Answer } from '../learning-engine/index.ts'
 import { German } from './German.tsx'
@@ -28,22 +29,15 @@ interface SayItInGermanProps {
  */
 export function SayItInGerman({ question, instruction, answer, onMark }: SayItInGermanProps) {
   const { strings } = useLanguage()
-  const id = useId()
   const [typed, setTyped] = useState('')
   const [open, setOpen] = useState(false)
   const marked = answer !== undefined
-
-  // The button that opened the sentence is gone: take the keyboard and a screen reader to the sentence.
-  const sentence = useRef<HTMLParagraphElement>(null)
-  useEffect(() => {
-    if (open) sentence.current?.focus()
-  }, [open])
 
   return (
     <div className="say-it">
       <TypedAnswer
         instruction={instruction}
-        sentence={<SentenceToSay question={question} />}
+        sentence={<SentenceToSay meaning={question.meaning} />}
         sentenceIsGerman={false}
         text={typed}
         onType={setTyped}
@@ -56,21 +50,8 @@ export function SayItInGerman({ question, instruction, answer, onMark }: SayItIn
       )}
       {!marked && open && (
         <div className="say-it-german">
-          <p ref={sentence} tabIndex={-1} className="say-it-sentence">
-            <PlayButton audio={question.audio} />
-            <German>{question.prompt}</German>
-          </p>
-          {/* biome-ignore lint/a11y/useSemanticElements: a fieldset would bring its own frame and legend; this is a plain row of buttons with a name. */}
-          <div role="group" aria-labelledby={`${id}-marks`} className="say-it-marks">
-            <p id={`${id}-marks`} className="question-instruction">
-              {strings.howCloseWereYou}
-            </p>
-            {SELF_MARKS.map((mark) => (
-              <button key={mark} type="button" className="btn btn-quiet" onClick={() => onMark(mark)}>
-                {strings.selfMarks[mark]}
-              </button>
-            ))}
-          </div>
+          <OpenedSentence audio={question.audio} german={question.prompt} />
+          <SelfMarkButtons onMark={onMark} />
         </div>
       )}
     </div>
@@ -78,16 +59,53 @@ export function SayItInGerman({ question, instruction, answer, onMark }: SayItIn
 }
 
 /**
- * The sentence that the learner is to say in German, in their own language.
- * Simple German has no translation and asks no such question; where one is
- * still on the page after the language was changed, the English stands in.
+ * The sentence that the learner is to say in German, in their own language:
+ * `meaning` is its translation, of a question or of a line of a
+ * conversation. Simple German has no translation and asks no such question;
+ * where one is still on the page after the language was changed, the English
+ * stands in.
  */
-export function SentenceToSay({ question }: { question: SayItInGermanQuestion }) {
+export function SentenceToSay({ meaning }: { meaning: Pick<Example, 'en' | 'fa'> }) {
   const { language } = useLanguage()
   const shown = language === 'de' ? 'en' : language
   return (
     <bdi lang={shown} className="say-it-meaning">
-      {question.meaning[shown]}
+      {meaning[shown]}
     </bdi>
+  )
+}
+
+/**
+ * The German sentence that the learner has opened, with its play button.
+ * The button that opened it is gone, so the sentence takes the keyboard and
+ * a screen reader when it appears.
+ */
+export function OpenedSentence({ audio, german }: { audio: Spoken; german: string }) {
+  const sentence = useRef<HTMLParagraphElement>(null)
+  useEffect(() => sentence.current?.focus(), [])
+  return (
+    <p ref={sentence} tabIndex={-1} className="say-it-sentence">
+      <PlayButton audio={audio} />
+      <German>{german}</German>
+    </p>
+  )
+}
+
+/** The three marks a learner gives themselves under the opened sentence: "I had it", "almost" or "not yet". */
+export function SelfMarkButtons({ onMark }: { onMark: (mark: SelfMark) => void }) {
+  const { strings } = useLanguage()
+  const id = useId()
+  return (
+    // biome-ignore lint/a11y/useSemanticElements: a fieldset would bring its own frame and legend; this is a plain row of buttons with a name.
+    <div role="group" aria-labelledby={`${id}-marks`} className="say-it-marks">
+      <p id={`${id}-marks`} className="question-instruction">
+        {strings.howCloseWereYou}
+      </p>
+      {SELF_MARKS.map((mark) => (
+        <button key={mark} type="button" className="btn btn-quiet" onClick={() => onMark(mark)}>
+          {strings.selfMarks[mark]}
+        </button>
+      ))}
+    </div>
   )
 }

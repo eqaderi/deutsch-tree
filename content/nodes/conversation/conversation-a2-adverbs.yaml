@@ -1,0 +1,171 @@
+# Conversation of the chapter "Adverbs: deshalb, schon, noch": row 35 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a2-adverbs
+kind: conversation
+level: A2
+chapter: a2-adverbs
+status: published
+title:
+  en: "A real contract"
+  fa: "قرارداد کار"
+  de: "Ein richtiger Vertrag"
+
+setting:
+  en: "Omid is in the office of the car workshop. After his months as a helper, Silke Harms wants to give him a contract."
+  fa: "امید در دفتر تعمیرگاه است. او چند ماه کمک‌کار بوده است و حالا زیلکه هارمس می‌خواهد با او قرارداد ببندد."
+  de: "Omid ist in der Autowerkstatt, im Büro. Nach seinen Monaten als Helfer möchte Silke Harms ihm einen Vertrag geben."
+
+speakers:
+  - { name: Omid, voice: klaus }
+  - { name: Silke Harms, voice: mia }
+
+lines:
+  - speaker: Silke Harms
+    de: Omid, du arbeitest sehr gut. Deshalb möchte ich dir einen richtigen Vertrag geben.
+    en: Omid, you work very well. That is why I want to give you a real contract.
+    fa: امید، کارت خیلی خوب است. برای همین می‌خواهم با تو قرارداد رسمی ببندم.
+  - speaker: Omid
+    de: Wirklich? Das freut mich sehr!
+    en: Really? I am very glad about that!
+    fa: واقعاً؟ خیلی خوشحال شدم!
+  - speaker: Silke Harms
+    de: Du arbeitest dann montags bis freitags, von sieben bis sechzehn Uhr.
+    en: You will then work Mondays to Fridays, from seven to four o'clock.
+    fa: از آن به بعد دوشنبه تا جمعه، از ساعت هفت تا شانزده کار می‌کنی.
+  - speaker: Omid
+    de: Dienstags und donnerstags gehe ich abends noch zum Deutschkurs. Deshalb muss ich pünktlich gehen.
+    en: On Tuesdays and Thursdays I still go to the German course in the evening. So I have to leave on time.
+    fa: سه‌شنبه‌ها و پنجشنبه‌ها شب هنوز به کلاس آلمانی می‌روم. برای همین باید سر وقت بروم.
+  - speaker: Silke Harms
+    de: Das ist kein Problem. Wie lange gehst du noch zum Kurs?
+    en: That is no problem. How much longer will you go to the course?
+    fa: اشکالی ندارد. تا کی به کلاس می‌روی؟
+  - speaker: Omid
+    de: Noch bis Dezember. Bekomme ich jetzt auch mehr Gehalt?
+    en: Until December. Will I get more pay now, too?
+    fa: تا دسامبر. حالا حقوقم هم بیشتر می‌شود؟
+  - speaker: Silke Harms
+    de: Natürlich, du bist kein Helfer mehr.
+    en: Of course, you are not a helper any more.
+    fa: البته، تو دیگر کمک‌کار نیستی.
+  - speaker: Omid
+    de: Sehr gut. Soll ich gleich unterschreiben?
+    en: Very good. Shall I sign right away?
+    fa: خیلی خوب. همین حالا امضا کنم؟
+  - speaker: Silke Harms
+    de: Noch nicht. Zuerst brauche ich dein Zeugnis, sonst kann der Vertrag nicht am Ersten beginnen.
+    en: Not yet. First I need your certificate, or else the contract cannot start on the first.
+    fa: هنوز نه. اول مدرکت را لازم دارم، وگرنه قرارداد نمی‌تواند از اول ماه شروع شود.
+  - speaker: Omid
+    de: Mein Zeugnis aus dem Iran? Das bringe ich morgen mit.
+    en: My certificate from Iran? I will bring it along tomorrow.
+    fa: مدرکم از ایران؟ فردا آن را می‌آورم.
+  - speaker: Silke Harms
+    de: Gut. Dann unterschreiben wir morgen zusammen.
+    en: Good. Then we will sign together tomorrow.
+    fa: خوب است. در این صورت فردا با هم امضا می‌کنیم.
+  - speaker: Omid
+    de: Danke, Silke. Das erzähle ich heute Abend meiner Familie.
+    en: Thank you, Silke. I will tell my family about it this evening.
+    fa: ممنون، زیلکه. امشب این را برای خانواده‌ام تعریف می‌کنم.
+
+newWords:
+  - word: Helfer
+    meaning:
+      en: helper
+      fa: کمک‌کار
+    definition: Ein Mensch, der anderen bei der Arbeit hilft.
+
+names: [Iran]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: Why does Silke want to give Omid a contract?
+      fa: چرا زیلکه می‌خواهد با امید قرارداد ببندد؟
+      de: Warum möchte Silke Omid einen Vertrag geben?
+    options:
+      - { en: He works very well., fa: خیلی خوب کار می‌کند., de: Er arbeitet sehr gut. }
+      - {
+          en: He has finished the German course.,
+          fa: کلاس آلمانی‌اش تمام شده است.,
+          de: Er ist mit dem Deutschkurs fertig.,
+        }
+      - {
+          en: He asked her for a contract.,
+          fa: خودش از او قرارداد خواسته است.,
+          de: Er hat sie nach einem Vertrag gefragt.,
+        }
+    answer: Er arbeitet sehr gut.
+    line: 1
+    explanation:
+      en: Silke says *Omid, du arbeitest sehr gut. Deshalb möchte ich dir einen richtigen Vertrag geben.* The word *deshalb* gives the result of what was said before.
+      fa: زیلکه می‌گوید *Omid, du arbeitest sehr gut. Deshalb möchte ich dir einen richtigen Vertrag geben.* کلمهٔ *deshalb* نتیجهٔ جملهٔ قبل را می‌گوید.
+      de: Silke sagt *Omid, du arbeitest sehr gut. Deshalb möchte ich dir einen richtigen Vertrag geben.* Das Wort *deshalb* nennt die Folge.
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: When does Omid go to the German course?
+      fa: امید چه روزهایی به کلاس آلمانی می‌رود؟
+      de: Wann geht Omid zum Deutschkurs?
+    options:
+      - { en: On Tuesdays and Thursdays, fa: سه‌شنبه‌ها و پنجشنبه‌ها, de: Dienstags und donnerstags }
+      - { en: On Mondays and Fridays, fa: دوشنبه‌ها و جمعه‌ها, de: Montags und freitags }
+      - { en: On Saturdays, fa: شنبه‌ها, de: Samstags }
+    answer: Dienstags und donnerstags
+    line: 4
+    explanation:
+      en: Omid says *Dienstags und donnerstags gehe ich abends noch zum Deutschkurs.* The word *dienstags* means every Tuesday.
+      fa: امید می‌گوید *Dienstags und donnerstags gehe ich abends noch zum Deutschkurs.* کلمهٔ *dienstags* یعنی هر سه‌شنبه.
+      de: Omid sagt *Dienstags und donnerstags gehe ich abends noch zum Deutschkurs.* Das Wort *dienstags* heißt jeden Dienstag.
+  - id: i3
+    type: richtig-falsch
+    prompt:
+      en: Omid goes to the German course until December.
+      fa: امید تا دسامبر به کلاس آلمانی می‌رود.
+      de: Omid geht noch bis Dezember zum Deutschkurs.
+    answer: true
+    line: 6
+    explanation:
+      en: Silke asks how much longer he will go to the course, and Omid says *Noch bis Dezember.*
+      fa: زیلکه می‌پرسد او تا کی به کلاس می‌رود و امید می‌گوید *Noch bis Dezember.*
+      de: Silke fragt, wie lange er noch zum Kurs geht, und Omid sagt *Noch bis Dezember.*
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: What does Silke need from Omid first?
+      fa: زیلکه اول چه چیزی از امید لازم دارد؟
+      de: Was braucht Silke zuerst von Omid?
+    options:
+      - { en: His certificate, fa: مدرکش, de: Sein Zeugnis }
+      - { en: His passport, fa: گذرنامه‌اش, de: Seinen Pass }
+      - { en: A photo, fa: یک عکس, de: Ein Foto }
+    answer: Sein Zeugnis
+    line: 9
+    explanation:
+      en: Silke says *Zuerst brauche ich dein Zeugnis, sonst kann der Vertrag nicht am Ersten beginnen.* The word *sonst* says what happens without it.
+      fa: زیلکه می‌گوید *Zuerst brauche ich dein Zeugnis, sonst kann der Vertrag nicht am Ersten beginnen.* کلمهٔ *sonst* می‌گوید بدون آن چه می‌شود.
+      de: Silke sagt *Zuerst brauche ich dein Zeugnis, sonst kann der Vertrag nicht am Ersten beginnen.* Das Wort *sonst* sagt, was ohne das Zeugnis passiert.
+  - id: i5
+    type: richtig-falsch
+    prompt:
+      en: Omid signs the contract today.
+      fa: امید همین امروز قرارداد را امضا می‌کند.
+      de: Omid unterschreibt den Vertrag noch heute.
+    answer: false
+    line: 11
+    explanation:
+      en: Silke says *Dann unterschreiben wir morgen zusammen.* Omid brings his certificate first.
+      fa: زیلکه می‌گوید *Dann unterschreiben wir morgen zusammen.* امید اول مدرکش را می‌آورد.
+      de: Silke sagt *Dann unterschreiben wir morgen zusammen.* Zuerst bringt Omid sein Zeugnis mit.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 9d4568d4
+      i2: 8c1ace85
+      i3: 46b0dcc9
+      i4: 3a74f0d3
+      i5: 456c4fc4

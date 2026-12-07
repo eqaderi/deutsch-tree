@@ -4,7 +4,8 @@
  * Which topics may enter today, and what entering does, are the learning
  * engine's rules (`olderNodesEntering`, `enterOlderNodes`). This file loads
  * the topics that enter, since a vocabulary topic enters with its words, and
- * saves the result.
+ * saves the result. A conversation that was done before a done conversation
+ * entered review is one of them; it enters with its check and needs no file.
  *
  * The tree lets them in when it opens; today's practice waits for them, so
  * that its session can ask about them.
@@ -29,12 +30,15 @@ const started = new Map<string, Promise<void>>()
  */
 export function olderNodesEnter(nodes: NodeSummary[], progress: Progress): Promise<void> | undefined {
   const day = today()
-  const ids = olderNodesEntering(nodes, progress, day).map((node) => node.id)
+  const waiting = olderNodesEntering(nodes, progress, day)
+  const ids = waiting.map((node) => node.id)
   if (ids.length === 0) return undefined
   const key = `${day} ${ids.join(' ')}`
   let entering = started.get(key)
   if (!entering) {
-    entering = Promise.allSettled(ids.map(loadNode)).then((loaded) => {
+    // A conversation has no pool to load: only its page fetches its file.
+    const withPool = waiting.filter((node) => node.kind !== 'conversation').map((node) => node.id)
+    entering = Promise.allSettled(withPool.map(loadNode)).then((loaded) => {
       const pools = Object.fromEntries(
         loaded.flatMap((result) => {
           const node = result.status === 'fulfilled' ? result.value : undefined

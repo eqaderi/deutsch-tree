@@ -219,7 +219,7 @@ export function QuestionPrompt({ question, className }: { question: Question; cl
   if (question.type === 'say-it-in-german') {
     return (
       <span className={className}>
-        <SentenceToSay question={question} />
+        <SentenceToSay meaning={question.meaning} />
       </span>
     )
   }
@@ -318,22 +318,35 @@ export function AnswerText({ question, answer }: { question: Question; answer: A
   }
 }
 
-interface ChoicesProps extends Pick<AskedAbout, 'sentence' | 'heard'> {
+interface ChoicesProps<Value extends Answer> extends Pick<AskedAbout, 'sentence' | 'sentenceIsGerman' | 'heard'> {
   /** What to do, in the learner's language. */
   instruction: string
-  options: Array<{ value: Answer; label: ReactNode }>
+  options: Array<{ value: Value; label: ReactNode }>
   chosen: Answer | undefined
-  onChoose: (value: Answer) => void
+  onChoose: (value: Value) => void
   /** Two short answers stand next to each other, as on an answer sheet. */
   sideBySide?: boolean
 }
 
-/** A German sentence, read or heard, and a short list of answers, one of which is chosen. */
-function Choices({ instruction, sentence, heard, options, chosen, onChoose, sideBySide = false }: ChoicesProps) {
+/**
+ * A sentence, read or heard, and a short list of answers, one of which is
+ * chosen. The sentence is German unless `sentenceIsGerman` says otherwise:
+ * an item of a conversation is read in the learner's language.
+ */
+export function Choices<Value extends Answer>({
+  instruction,
+  sentence,
+  sentenceIsGerman,
+  heard,
+  options,
+  chosen,
+  onChoose,
+  sideBySide = false,
+}: ChoicesProps<Value>) {
   const id = useId()
   return (
     <div role="radiogroup" aria-labelledby={namedBy(id, { heard })}>
-      <Asked id={id} instruction={instruction} sentence={sentence} heard={heard} />
+      <Asked id={id} instruction={instruction} sentence={sentence} sentenceIsGerman={sentenceIsGerman} heard={heard} />
       <div className={sideBySide ? 'options options-side-by-side' : 'options'}>
         {options.map((option, index) => (
           <label key={index} className="option">

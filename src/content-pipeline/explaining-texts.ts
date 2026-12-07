@@ -2,7 +2,7 @@
  * The texts of a node that explain: a grammar rule and its points (with the
  * label and the text of each line under a point), an exam part's task,
  * scoring and approach steps, the reason of each mistake, and the
- * explanation of each question and practice item. This is the one list of
+ * explanation of each question, practice item and item of a conversation. This is the one list of
  * them. They are the texts that may mark a term of the glossary
  * (marked-texts.ts), which the pipeline compiles with `markedText`
  * (index.ts), and the texts that are kept short
@@ -25,7 +25,7 @@ export interface ExplainingText {
 
 /** What `explainingTextsOf` gives, in words, for a message. */
 export const EXPLAINING_TEXTS =
-  'a rule and its points, the reason of a mistake, the explanation of a question or practice item and the explanations of an exam part'
+  'a rule and its points, the reason of a mistake, the explanation of a question, of a practice item or of an item of a conversation, and the explanations of an exam part'
 
 /** Every text of the node that explains, in one language, in file order. */
 export function explainingTextsOf(node: NodeFile, language: Language): ExplainingText[] {
@@ -47,6 +47,11 @@ export function explainingTextsOf(node: NodeFile, language: Language): Explainin
         question: `${task.id}/${item.id}`,
       })),
     ),
+    ...(node.items ?? []).map((item, index) => ({
+      where: `items[${index}].explanation.${language}`,
+      text: item.explanation[language],
+      question: item.id,
+    })),
   ]
 }
 

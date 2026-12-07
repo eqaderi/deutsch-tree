@@ -3,6 +3,7 @@ import { dayOf } from '../../src/app/today.ts'
 import { emptyProgress, type Progress } from '../../src/learning-engine/index.ts'
 import { readsLeftToRight, startsOnTheRight } from './direction.ts'
 import { startWithProgress } from './saved-progress.ts'
+import { answerItems, conversationResult } from './taking-a-conversation.ts'
 import { ENGLISH, takeTest } from './taking-a-test.ts'
 import { expect, test } from './test.ts'
 
@@ -19,7 +20,12 @@ import { expect, test } from './test.ts'
 const PHRASES_NODE = 'phrases-greeting'
 const PHRASES_CHAPTER = 'Fixture set phrases'
 const PHRASES_LINE = 'You can now say hello with Guten Tag! and say goodbye.'
+const BASICS_CHAPTER = 'Fixture basics'
 const BASICS_LINE = 'You can now use the fixture verbs with ich and du.'
+/** The conversation that ends "Fixture basics". The one of "Fixture set phrases" is coming soon. */
+const BASICS_CONVERSATION = 'Fixture conversation with a new neighbour'
+/** What stands before the title of a conversation that a finished chapter offers. */
+const OFFER = 'Now hear it in a conversation:'
 
 /** Nine in the morning on the day of the journeys, on the learner's own clock. */
 const TODAY = new Date(2026, 11, 5, 9, 0)
@@ -39,7 +45,7 @@ async function openProgress(page: Page, link = 'Progress', title = 'Your progres
 /**
  * A learner who has done the one topic of "Fixture set phrases", one of the
  * two of "Fixture basics", and the vocabulary topic: two of its words were
- * right in a review after 7 days or more, one after 3 days, one was missed.
+ * right in a review after 7 days or more, one after 1 day, one was missed.
  * Three sentences were understood by ear, and there was work on three days.
  */
 function earlierProgress(): Progress {
@@ -51,9 +57,9 @@ function earlierProgress(): Progress {
     review: {
       'vocabulary-fixture-home': {
         words: {
-          Tisch: { step: 3, due: day + 20, last: 'right', lastOn: day - 1 },
-          Lampe: { step: 4, due: day + 50, last: 'right', lastOn: day - 10 },
-          Bett: { step: 2, due: day + 6, last: 'right', lastOn: day - 1 },
+          Tisch: { step: 2, due: day + 20, last: 'right', lastOn: day - 1 },
+          Lampe: { step: 3, due: day + 50, last: 'right', lastOn: day - 10 },
+          Bett: { step: 1, due: day + 6, last: 'right', lastOn: day - 1 },
           Stuhl: { step: 0, due: day + 1, last: 'miss', lastOn: day },
           Fenster: { step: 1, due: day + 2 },
         },
@@ -82,6 +88,9 @@ test('finishing the last topic of a chapter shows the chapter’s "you can now" 
   const finished = result(page).getByRole('group', { name: 'Chapter finished' })
   await expect(finished).toContainText(PHRASES_CHAPTER)
   await expect(finished).toContainText(PHRASES_LINE)
+  // The chapter's conversation is coming soon. The chapter is finished all the same, and offers no conversation.
+  await expect(finished).not.toContainText(OFFER)
+  await expect(finished.getByRole('link')).toHaveCount(0)
 
   // A second round of the topic finishes nothing: the chapter was finished already.
   await page.getByRole('button', { name: ENGLISH.newRound }).click()
@@ -96,11 +105,75 @@ test('finishing the last topic of a chapter shows the chapter’s "you can now" 
   await expect(lines).toHaveCount(1)
   await expect(lines).toContainText(PHRASES_CHAPTER)
   await expect(lines).toContainText(PHRASES_LINE)
+  await expect(lines.getByRole('link')).toHaveCount(0)
   const days = part(page, 'The last days').getByRole('listitem')
   await expect(days).toHaveCount(1)
   await expect(days).toContainText('5 December 2026')
   await expect(days).toContainText(`${asked.length + again.length} questions`)
   await expect(days).toContainText('1 topic done')
+})
+
+test('the test that finishes a chapter offers the chapter’s conversation under its "you can now" line, and so does the progress page until it is done', async ({
+  page,
+}) => {
+  // The learner has done one of the two grammar topics of "Fixture basics". Its conversation is published.
+  await startWithProgress(page, {
+    ...emptyProgress(),
+    nodes: { 'grammar-010': { done: true, attempts: 1 } },
+  })
+  await page.goto('./#/node/grammar-001/test')
+
+  await takeTest(page, () => 'right')
+
+  // The chapter is finished without its conversation, and its line offers the conversation.
+  const finished = result(page).getByRole('group', { name: 'Chapter finished' })
+  await expect(finished).toContainText(BASICS_CHAPTER)
+  await expect(finished).toContainText(BASICS_LINE)
+  await expect(finished).toContainText(OFFER)
+  const offered = finished.getByRole('link', { name: BASICS_CONVERSATION })
+  await expect(offered).toBeVisible()
+  // A quiet link with the room of a touch target, never the accent.
+  expect((await offered.boundingBox())?.height).toBeGreaterThanOrEqual(44)
+  await expect(page.locator('body')).not.toContainText(ATTENTION_SEEKING)
+
+  // The progress page offers it under the same line.
+  await openProgress(page)
+  const line = part(page, 'What you can do now').getByRole('listitem').filter({ hasText: BASICS_CHAPTER })
+  await expect(line).toContainText(BASICS_LINE)
+  await expect(line).toContainText(OFFER)
+  await line.getByRole('link', { name: BASICS_CONVERSATION }).click()
+
+  // The link leads to the conversation. Its result shows the line of its chapter once more, and offers nothing.
+  await expect(page.getByRole('heading', { level: 1, name: BASICS_CONVERSATION })).toBeVisible()
+  await page.getByRole('button', { name: 'Go to the questions' }).click()
+  await answerItems(page, () => 'right')
+  const chapter = conversationResult(page).getByRole('group', { name: 'Chapter finished' })
+  await expect(chapter).toContainText(BASICS_CHAPTER)
+  await expect(chapter).toContainText(BASICS_LINE)
+  await expect(chapter.getByRole('link')).toHaveCount(0)
+
+  // Done, it is not offered any more: the line stands as the line of any finished chapter.
+  await openProgress(page)
+  await expect(line).toContainText(BASICS_LINE)
+  await expect(line).not.toContainText(OFFER)
+  await expect(line.getByRole('link')).toHaveCount(0)
+})
+
+test('the result of a conversation taken before the rest of its chapter shows the chapter’s line without calling the chapter finished', async ({
+  page,
+}) => {
+  await page.goto('./#/node/conversation-fixture-basics')
+  await page.getByRole('button', { name: 'Go to the questions' }).click()
+
+  await answerItems(page, () => 'right')
+
+  await expect(conversationResult(page).getByRole('group', { name: 'Chapter finished' })).toHaveCount(0)
+  const chapter = conversationResult(page).getByRole('group', { name: 'Chapter', exact: true })
+  await expect(chapter).toContainText(BASICS_CHAPTER)
+  await expect(chapter).toContainText(BASICS_LINE)
+  // A conversation finishes no chapter: the progress page lists none.
+  await openProgress(page)
+  await expect(part(page, 'What you can do now').getByRole('listitem')).toHaveCount(0)
 })
 
 test('a round that leaves a topic of its chapter to do shows no "you can now" line', async ({ page }) => {

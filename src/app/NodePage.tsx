@@ -1,9 +1,10 @@
 import { type ReactNode, use, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import type { GrammarContent, NodeSummary } from '../content-model/index.ts'
-import { hasPool, hasPractice, isPhrases, isVocabulary } from '../content-model/scoring.ts'
+import { hasPool, hasPractice, isConversation, isPhrases, isVocabulary } from '../content-model/scoring.ts'
 import { useLanguage } from '../language/index.tsx'
 import { examModuleOf, isDone, unmarkDone } from '../learning-engine/index.ts'
+import { ConversationSections } from './ConversationPage.tsx'
 import { loadIndex, loadNode } from './content.ts'
 import { DiagramView } from './DiagramView.tsx'
 import { ExamPartSections } from './ExamPartSections.tsx'
@@ -30,7 +31,9 @@ import { VocabularySections } from './VocabularySections.tsx'
  * with what the part asks, how it is scored and how to approach it; then
  * comes what the learner does with it: a practice task the app scores
  * (reading), or a task, the prompt for an AI assistant and the score (writing
- * and speaking).
+ * and speaking). A conversation's page is the line that says where the people
+ * are and the steps of the conversation (ConversationPage.tsx): it has no
+ * test of its own, since its items are on the page.
  */
 export function NodePage() {
   const { id = '' } = useParams()
@@ -53,6 +56,13 @@ export function NodePage() {
 
   const { content } = use(nodeRequest)
   if (!content) return <NotFound />
+  if (isConversation(content)) {
+    return (
+      <NodeFrame node={summary}>
+        <ConversationSections key={summary.id} node={summary} content={content} />
+      </NodeFrame>
+    )
+  }
   if (!hasPool(content)) {
     return (
       <NodeFrame node={summary}>

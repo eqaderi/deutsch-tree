@@ -18,6 +18,7 @@ import {
   type CompiledNode,
   type ContentBundle,
   type ContentIndex,
+  type ConversationContent,
   chaptersFileSchema,
   type Diagram,
   type ExamPartExplanations,
@@ -31,6 +32,7 @@ import {
   type GlossaryEntry,
   type GlossaryTerm,
   type GrammarContent,
+  germanOf,
   glossaryFileSchema,
   type ItemTask,
   type ItemTaskFile,
@@ -55,7 +57,7 @@ import {
   type TaskText,
   WORD,
 } from '../content-model/index.ts'
-import { hasPool, hasPractice, isAssistantGraded } from '../content-model/scoring.ts'
+import { hasPool, hasPractice, isAssistantGraded, isConversation } from '../content-model/scoring.ts'
 import { splitAtTermMarks } from '../content-model/term-marks.ts'
 import { READINESS_EXAMS } from '../learning-engine/index.ts'
 import { audioProblems, presentAudio } from './audio.ts'
@@ -68,12 +70,13 @@ import {
   formatPath,
   GLOSSARY_FILE,
 } from './checks/index.ts'
+import { byCurriculumOrder, isLastOfItsChapter } from './curriculum-order.ts'
 import { markedTextsOf } from './marked-texts.ts'
 import { mixedAwayFrom } from './mix.ts'
 import { compileMockExam, MOCK_EXAMS_JSON, mockExamList, readMockExams } from './mock-exams.ts'
 import { overviewData } from './overview-data.ts'
 import { persianProblem } from './persian-texts.ts'
-import { practiceData } from './practice-data.ts'
+import { hasLineToType, practiceData } from './practice-data.ts'
 import { progressPageData } from './progress-page-data.ts'
 import { searchData } from './search-data.ts'
 import { compileVocabularyContent } from './vocabulary.ts'
@@ -91,7 +94,7 @@ export interface PipelineReport {
   /** No errors. Warnings fail nothing. */
   ok: boolean
   errors: ContentProblem[]
-  /** Problems to fix that stop nothing. No check gives one at the moment. */
+  /** Problems to read that stop nothing: the word forms of a conversation that no earlier node holds. */
   warnings: ContentProblem[]
   nodes: { total: number; published: number; comingSoon: number }
   questions: number
@@ -172,11 +175,10 @@ export async function compileContent(
     }
   }
 
-  // The curriculum order: chapter by chapter, and inside a chapter by `order`.
-  const chapterPlace = new Map((chapters ?? []).map((chapter, index) => [chapter.id, index]))
-  const placeOf = (node: CompiledNode) => chapterPlace.get(node.chapter) ?? Number.POSITIVE_INFINITY
-  const nodes = checked.map(({ node }) => compileNode(node))
-  nodes.sort((a, b) => placeOf(a) - placeOf(b) || a.order - b.order || a.id.localeCompare(b.id))
+  const nodes = inCurriculumOrder(
+    checked.map(({ node }) => compileNode(node)),
+    chapters ?? [],
+  )
 
   const mockExams = checkedMockExams
     .map(({ exam }) => compileMockExam(exam, compileItemTask, richTextIn))
@@ -228,6 +230,22 @@ export async function compileContent(
         }
       : null,
   }
+}
+
+/**
+ * The nodes in curriculum order (`byCurriculumOrder`): the chapter's
+ * conversation is last, whatever the order numbers of the other nodes are.
+ * A conversation file has no order; its summary gets the number after the
+ * highest of its chapter.
+ */
+function inCurriculumOrder(nodes: CompiledNode[], chapters: readonly ChapterEntry[]): CompiledNode[] {
+  const highest = new Map<string, number>()
+  for (const node of nodes) {
+    if (!isLastOfItsChapter(node)) highest.set(node.chapter, Math.max(highest.get(node.chapter) ?? 0, node.order))
+  }
+  return nodes
+    .map((node) => (isLastOfItsChapter(node) ? { ...node, order: (highest.get(node.chapter) ?? 0) + 1 } : node))
+    .sort(byCurriculumOrder(chapters))
 }
 
 /** The files of a compiled bundle, as paths relative to the bundle folder. */
@@ -485,6 +503,10 @@ function questionAt(pathParts: PropertyKey[], raw: unknown): { question?: string
   if (section === 'questions' && typeof first === 'number') {
     return named((raw as { questions?: Identified[] }).questions?.[first]?.id)
   }
+  // An item of a conversation.
+  if (section === 'items' && typeof first === 'number') {
+    return named((raw as { items?: Identified[] }).items?.[first]?.id)
+  }
   if (section === 'practice' && typeof first === 'number' && inner === 'items' && typeof second === 'number') {
     const task = (raw as { practice?: Array<{ id?: unknown; items?: Identified[] } | null> }).practice?.[first]
     return named(task?.id, task?.items?.[second]?.id)
@@ -493,13 +515,15 @@ function questionAt(pathParts: PropertyKey[], raw: unknown): { question?: string
 }
 
 /**
- * How many questions a published node asks: its pool, or the items of its
- * practice tasks. A writing or speaking task asks none the app scores.
+ * How many questions a published node asks: its pool, the items of its
+ * practice tasks, or the items of a conversation. A writing or speaking task
+ * asks none the app scores.
  */
 function questionCount(content: CompiledNode['content']): number {
   if (content === null) return 0
   if (hasPool(content)) return content.questions.length
   if (hasPractice(content)) return content.practice.reduce((sum, task) => sum + task.items.length, 0)
+  if (isConversation(content)) return content.items.length
   return 0
 }
 
@@ -509,7 +533,8 @@ function compileNode(file: NodeFile): CompiledNode {
     kind: file.kind,
     level: file.level,
     chapter: file.chapter,
-    order: file.order,
+    // The schema guarantees the order of every node but a conversation, which gets its own (`inCurriculumOrder`).
+    order: file.order ?? 0,
     status: file.status,
     recogniseOnly: file.recogniseOnly,
     prerequisites: file.prerequisites,
@@ -525,11 +550,14 @@ function compileNode(file: NodeFile): CompiledNode {
     ...(file.examTasks !== undefined && { examTasks: file.examTasks }),
   }
   // Drafts inside a "coming soon" file are checked but never shipped.
-  return { ...summary, content: file.status === 'published' ? compileContentOf(file) : null }
+  const content = file.status === 'published' ? compileContentOf(file) : null
+  // The tree counts what is due without the practice files: the summary of a conversation says whether a line can be typed.
+  return { ...summary, ...(content && isConversation(content) && { lineToType: hasLineToType(content) }), content }
 }
 
 /** The page content of a published node. The schema lets only the kinds with a page be published. */
 function compileContentOf(file: NodeFile): NodeContent {
+  if (file.kind === 'conversation') return compileConversationContent(file)
   if (isAssistantGraded(file)) return compileTaskContent(file)
   if (file.kind === 'exam-part') return compilePracticeContent(file)
   if (file.kind === 'vocabulary') return compileVocabularyContent(file)
@@ -615,6 +643,41 @@ function compileTaskText({ id, title, body, speakers, lines }: ItemTaskFile['tex
   }
   const audio = spokenLines(speakers ?? [], lines)
   return { ...titled, lines: lines.map((line, index) => ({ ...line, audio: audio[index] as SpokenLine })) }
+}
+
+/**
+ * A conversation: its lines, each with the audio that says it in its
+ * speaker's voice, and its items as the page asks them. A text of an item
+ * that is German only (B1) is that German in every language.
+ */
+function compileConversationContent(file: NodeFile): ConversationContent {
+  // The schema guarantees these sections for a published conversation, and that every line's speaker is one of the two.
+  const { setting, speakers, lines, items } = file as Required<NodeFile>
+  const audio = spokenLines(
+    speakers,
+    lines.map((line) => ({ speaker: line.speaker, text: line.de })),
+  )
+  const itemText = (text: string | Localised): Localised<RichText> =>
+    typeof text === 'string' ? inEachLanguage(() => [{ de: text }]) : richTextIn(text)
+  return {
+    setting: richTextIn(setting),
+    speakers,
+    lines: lines.map((line, index) => ({ ...line, audio: audio[index] as SpokenLine })),
+    newWords: file.newWords ?? [],
+    items: items.map((item) => {
+      const shared = {
+        id: item.id,
+        prompt: itemText(item.prompt),
+        explanation: markedTextIn(item.explanation),
+        // The file counts the lines from 1.
+        line: item.line - 1,
+      }
+      if (item.type === 'richtig-falsch') return { ...shared, type: item.type, answer: item.answer }
+      // The schema guarantees that exactly one option is the answer.
+      const answer = item.options.findIndex((option) => germanOf(option) === item.answer)
+      return { ...shared, type: item.type, options: item.options.map(itemText), answer }
+    }),
+  }
 }
 
 /** A writing or speaking node: its explanations, and its task with the module and the part that say which task it is. */

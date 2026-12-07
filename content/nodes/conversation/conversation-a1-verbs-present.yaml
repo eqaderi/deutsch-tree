@@ -1,0 +1,158 @@
+# Conversation of the chapter "Verbs in the present": row 1 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a1-verbs-present
+kind: conversation
+level: A1
+chapter: a1-verbs-present
+status: published
+title:
+  en: "At the bus stop after the first day of the course"
+  fa: "در ایستگاه اتوبوس، بعد از اولین روز کلاس"
+  de: "An der Bushaltestelle nach dem ersten Kurstag"
+
+setting:
+  en: "Nasrin and Mateo wait for the bus in front of the language school in Lindenfurt. They learn German there, and today was their first day."
+  fa: "نسرین و ماتئو جلوی آموزشگاه زبان در لیندن‌فورت منتظر اتوبوس هستند. آن‌ها آن‌جا آلمانی یاد می‌گیرند و امروز روز اولشان بود."
+  de: "Nasrin und Mateo warten vor der Sprachschule in Lindenfurt auf den Bus. Sie lernen dort Deutsch, und heute war ihr erster Tag."
+
+speakers:
+  - { name: Nasrin, voice: mia }
+  - { name: Mateo, voice: klaus }
+
+lines:
+  - speaker: Mateo
+    de: Hallo! Ich bin Mateo. Wie heißt du?
+    en: Hello! I am Mateo. What is your name?
+    fa: سلام! من ماتئو هستم. اسم تو چیست؟
+  - speaker: Nasrin
+    de: Hallo, Mateo. Ich heiße Nasrin.
+    en: Hello, Mateo. My name is Nasrin.
+    fa: سلام، ماتئو. اسم من نسرین است.
+  - speaker: Mateo
+    de: Woher kommst du, Nasrin?
+    en: Where do you come from, Nasrin?
+    fa: نسرین، تو اهل کجایی؟
+  - speaker: Nasrin
+    de: Ich bin aus dem Iran. Und du?
+    en: I am from Iran. And you?
+    fa: من اهل ایران هستم. تو چطور؟
+  - speaker: Mateo
+    de: Aus Spanien. Meine Schwester wohnt auch hier.
+    en: From Spain. My sister lives here too.
+    fa: اهل اسپانیا. خواهرم هم این‌جا زندگی می‌کند.
+  - speaker: Nasrin
+    de: Hier in Lindenfurt? Spricht sie gut Deutsch?
+    en: Here in Lindenfurt? Does she speak German well?
+    fa: این‌جا در لیندن‌فورت؟ خوب آلمانی حرف می‌زند؟
+  - speaker: Mateo
+    de: Ja, sehr gut. Sie hilft mir viel.
+    en: Yes, very well. She helps me a lot.
+    fa: بله، خیلی خوب. خیلی به من کمک می‌کند.
+  - speaker: Nasrin
+    de: Das ist nett. Meine Kinder helfen mir auch.
+    en: That is nice. My children help me too.
+    fa: چه خوب. بچه‌هایم هم به من کمک می‌کنند.
+  - speaker: Mateo
+    de: Da kommt mein Bus. Lernen wir morgen zusammen?
+    en: Here comes my bus. Shall we study together tomorrow?
+    fa: اتوبوس من آمد. فردا با هم درس بخوانیم؟
+  - speaker: Nasrin
+    de: Gern! Tschüss, Mateo.
+    en: With pleasure! Bye, Mateo.
+    fa: حتماً! خداحافظ، ماتئو.
+
+newWords:
+  - word: Hallo
+    meaning:
+      en: hello
+      fa: سلام
+    definition: Das sagt man, wenn man eine Person trifft.
+  - word: auch
+    meaning:
+      en: too, also
+      fa: هم، همچنین
+    definition: genauso wie eine andere Person oder Sache
+  - word: hier
+    meaning:
+      en: here
+      fa: این‌جا
+    definition: an diesem Ort
+  - word: Ja
+    meaning:
+      en: yes
+      fa: بله
+    definition: So antwortet man, wenn etwas stimmt.
+  - word: Tschüss
+    meaning:
+      en: bye
+      fa: خداحافظ
+    definition: Das sagt man zu Freunden, wenn man geht.
+
+names: [Lindenfurt]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: Where does Mateo come from?
+      fa: ماتئو اهل کجاست؟
+      de: Woher kommt Mateo?
+    options:
+      - { en: From Spain, fa: از اسپانیا, de: Aus Spanien }
+      - { en: From Iran, fa: از ایران, de: Aus dem Iran }
+      - { en: From Germany, fa: از آلمان, de: Aus Deutschland }
+    answer: Aus Spanien
+    line: 5
+    explanation:
+      en: Mateo says *Aus Spanien.* It is Nasrin who comes from Iran.
+      fa: ماتئو می‌گوید *Aus Spanien.* نسرین است که اهل ایران است.
+      de: Mateo sagt *Aus Spanien.* Nasrin ist aus dem Iran.
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: Mateo's sister speaks German very well.
+      fa: خواهر ماتئو خیلی خوب آلمانی حرف می‌زند.
+      de: Mateos Schwester spricht sehr gut Deutsch.
+    answer: true
+    line: 7
+    explanation:
+      en: Nasrin asks *Spricht sie gut Deutsch?* and Mateo answers *Ja, sehr gut.*
+      fa: نسرین می‌پرسد *Spricht sie gut Deutsch?* و ماتئو جواب می‌دهد *Ja, sehr gut.*
+      de: Nasrin fragt *Spricht sie gut Deutsch?* und Mateo antwortet *Ja, sehr gut.*
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: Who helps Nasrin?
+      fa: چه کسی به نسرین کمک می‌کند؟
+      de: Wer hilft Nasrin?
+    options:
+      - { en: Her children, fa: بچه‌هایش, de: Ihre Kinder }
+      - { en: Her sister, fa: خواهرش, de: Ihre Schwester }
+      - { en: Her brother, fa: برادرش, de: Ihr Bruder }
+    answer: Ihre Kinder
+    line: 8
+    explanation:
+      en: Nasrin says *Meine Kinder helfen mir auch.* The sister is Mateo's, and she helps Mateo.
+      fa: نسرین می‌گوید *Meine Kinder helfen mir auch.* خواهر مال ماتئو است و به ماتئو کمک می‌کند.
+      de: Nasrin sagt *Meine Kinder helfen mir auch.* Die Schwester von Mateo hilft Mateo.
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: Mateo wants to study together with Nasrin today.
+      fa: ماتئو می‌خواهد امروز با نسرین درس بخواند.
+      de: Mateo möchte heute mit Nasrin lernen.
+    answer: false
+    line: 9
+    explanation:
+      en: Mateo asks *Lernen wir morgen zusammen?* That is tomorrow, not today.
+      fa: ماتئو می‌پرسد *Lernen wir morgen zusammen?* یعنی فردا، نه امروز.
+      de: Mateo fragt *Lernen wir morgen zusammen?* Das ist morgen, nicht heute.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 6437de41
+      i2: 5596b803
+      i3: a2fbaa1c
+      i4: af0f965c

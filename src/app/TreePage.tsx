@@ -4,6 +4,8 @@ import { type ChapterSummary, NODE_KINDS, type NodeKind, type NodeSummary } from
 import { useLanguage } from '../language/index.tsx'
 import {
   countNodes,
+  finishedChapters,
+  givesToCheckpoint,
   hasProgress,
   nextRecommended,
   questionsDue,
@@ -11,7 +13,7 @@ import {
   youAreHere,
 } from '../learning-engine/index.ts'
 import { BackupSuggestion } from './BackupSuggestion.tsx'
-import { CheckpointStop, givesToCheckpoint } from './CheckpointPage.tsx'
+import { CheckpointStop } from './CheckpointPage.tsx'
 import { loadIndex } from './content.ts'
 import { ExamStop } from './ExamStop.tsx'
 import { useFirstSteps } from './firstVisit.ts'
@@ -38,7 +40,7 @@ import { rememberTreeView, treeAddress } from './treeAddress.ts'
  * `?kind=vocabulary` filters the tree to one kind.
  */
 export function TreePage() {
-  const { strings } = useLanguage()
+  const { language, strings } = useLanguage()
   const { chapters, nodes } = use(loadIndex())
   const progress = useProgress()
   const [search] = useSearchParams()
@@ -64,8 +66,9 @@ export function TreePage() {
 
   const shown = inLevel(ofKind(kind), level)
   const counts = countNodes(shown, progress)
+  // A chapter is a stop while it has a topic to show: filtered by conversations, the chapters that end with one.
   const stops = chapters
-    .filter((chapter) => chapter.level === level && (kind === undefined || chapter.kind === kind))
+    .filter((chapter) => chapter.level === level)
     .map((chapter) => ({ chapter, topics: shown.filter((node) => node.chapter === chapter.id) }))
     .filter((stop) => stop.topics.length > 0)
   // The chapter that is open before the learner chooses: the one with their next topic, or else the first.
@@ -88,7 +91,8 @@ export function TreePage() {
       <NextTopic
         node={next}
         chapter={chapters.find((chapter) => chapter.id === next?.chapter)}
-        due={questionsDue(reviewable(nodes, progress), today())}
+        // What today's practice asks on a new visit: it opens with listening on, in this language.
+        due={questionsDue(reviewable(nodes, progress, { listening: true, language }), today())}
       />
       <BackupSuggestion />
 
@@ -289,9 +293,11 @@ interface ChapterStopProps {
 /** One chapter: its name, its kind and how many of its topics are done, and behind them its topics. */
 function ChapterStop({ chapter, topics, place, openAtFirst, next }: ChapterStopProps) {
   const { language, strings } = useLanguage()
-  const counts = countNodes(topics, useProgress())
+  const progress = useProgress()
+  const counts = countNodes(topics, progress)
   const holdsNext = next?.chapter === chapter.id
-  const allDone = counts.remaining === 0
+  // A chapter is finished without its conversation (`finishedChapters`), and so it looks done.
+  const allDone = counts.remaining === 0 || finishedChapters(topics, progress).includes(chapter.id)
   return (
     <div className={holdsNext ? 'stop stop-here' : allDone ? 'stop stop-done' : 'stop'}>
       <span className="stop-dot" aria-hidden="true">

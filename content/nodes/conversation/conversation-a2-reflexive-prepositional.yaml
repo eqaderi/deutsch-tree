@@ -1,0 +1,154 @@
+# Conversation of the chapter "Reflexive verbs and verbs with prepositions": row 29 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a2-reflexive-prepositional
+kind: conversation
+level: A2
+chapter: a2-reflexive-prepositional
+status: published
+title:
+  en: "An annoyed customer"
+  fa: "مشتری عصبانی"
+  de: "Eine Kundin ärgert sich"
+
+setting:
+  en: "Omid is at the reception of the car workshop. A customer has been waiting for her car for an hour."
+  fa: "امید در پذیرش تعمیرگاه است. یک مشتری یک ساعت است که منتظر ماشینش است."
+  de: "Omid steht am Empfang in der Autowerkstatt. Eine Kundin wartet seit einer Stunde auf ihr Auto."
+
+speakers:
+  - { name: Omid, voice: klaus }
+  - { name: Kundin, voice: mia }
+
+lines:
+  - speaker: Kundin
+    de: Entschuldigung, ich möchte mich beschweren. Ich ärgere mich wirklich sehr!
+    en: Excuse me, I would like to complain. I am really very annoyed!
+    fa: ببخشید، می‌خواهم شکایت کنم. واقعاً خیلی عصبانی‌ام!
+  - speaker: Omid
+    de: Das tut mir leid. Worüber ärgern Sie sich?
+    en: I am sorry about that. What are you annoyed about?
+    fa: متأسفم. از چه چیزی عصبانی هستید؟
+  - speaker: Kundin
+    de: Ich warte seit einer Stunde auf mein Auto. Mein Termin war um neun Uhr.
+    en: I have been waiting for my car for an hour. My appointment was at nine o'clock.
+    fa: یک ساعت است منتظر ماشینم هستم. نوبتم ساعت نه بود.
+  - speaker: Omid
+    de: Sie haben recht, das ist zu lange. Entschuldigen Sie bitte.
+    en: You are right, that is too long. Please excuse us.
+    fa: حق با شماست، خیلی طولانی شده است. لطفاً ما را ببخشید.
+  - speaker: Kundin
+    de: Niemand hat mit mir gesprochen. Und um elf muss ich bei der Arbeit sein.
+    en: Nobody has spoken to me. And at eleven I have to be at work.
+    fa: هیچ‌کس با من حرف نزده است. ساعت یازده هم باید سر کار باشم.
+  - speaker: Omid
+    de: Ich verstehe. Ich kümmere mich selbst darum.
+    en: I understand. I will look after it myself.
+    fa: متوجهم. خودم به این کار رسیدگی می‌کنم.
+  - speaker: Kundin
+    de: Und wie lange dauert es noch?
+    en: And how much longer does it take?
+    fa: چقدر دیگر طول می‌کشد؟
+  - speaker: Omid
+    de: Nur noch zwanzig Minuten. Möchten Sie einen Kaffee?
+    en: Only twenty minutes more. Would you like a coffee?
+    fa: فقط بیست دقیقهٔ دیگر. قهوه میل دارید؟
+  - speaker: Kundin
+    de: Ja, gern. Zwanzig Minuten kann ich noch warten.
+    en: Yes, please. I can wait another twenty minutes.
+    fa: بله، ممنون. بیست دقیقهٔ دیگر می‌توانم صبر کنم.
+  - speaker: Omid
+    de: Setzen Sie sich bitte. Ich bringe Ihnen den Kaffee sofort.
+    en: Please sit down. I will bring you the coffee at once.
+    fa: لطفاً بنشینید. همین حالا قهوه را برایتان می‌آورم.
+  - speaker: Kundin
+    de: Ich bedanke mich für Ihre Hilfe. Jetzt ist alles in Ordnung.
+    en: I thank you for your help. Now everything is all right.
+    fa: از کمکتان تشکر می‌کنم. حالا همه‌چیز روبه‌راه است.
+  - speaker: Omid
+    de: Das freut mich. In zwanzig Minuten ist Ihr Auto fertig.
+    en: I am glad to hear that. In twenty minutes your car will be ready.
+    fa: خوشحالم که این را می‌شنوم. بیست دقیقهٔ دیگر ماشینتان آماده است.
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: When was the customer's appointment?
+      fa: نوبت مشتری چه ساعتی بود؟
+      de: Wann war der Termin der Kundin?
+    options:
+      - { en: At nine o'clock, fa: ساعت نه, de: Um neun Uhr }
+      - { en: At ten o'clock, fa: ساعت ده, de: Um zehn Uhr }
+      - { en: At eleven o'clock, fa: ساعت یازده, de: Um elf Uhr }
+    answer: Um neun Uhr
+    line: 3
+    explanation:
+      en: The customer says *Mein Termin war um neun Uhr.* At eleven she has to be at work.
+      fa: مشتری می‌گوید *Mein Termin war um neun Uhr.* ساعت یازده باید سر کار باشد.
+      de: Die Kundin sagt *Mein Termin war um neun Uhr.* Um elf muss sie bei der Arbeit sein.
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: The customer has to be at work at ten o'clock.
+      fa: مشتری باید ساعت ده سر کار باشد.
+      de: Die Kundin muss um zehn Uhr bei der Arbeit sein.
+    answer: false
+    line: 5
+    explanation:
+      en: The customer says *Und um elf muss ich bei der Arbeit sein.* So she has to be there at eleven, not at ten.
+      fa: مشتری می‌گوید *Und um elf muss ich bei der Arbeit sein.* پس باید ساعت یازده آن‌جا باشد، نه ساعت ده.
+      de: Die Kundin sagt *Und um elf muss ich bei der Arbeit sein.* Sie muss also um elf Uhr dort sein, nicht um zehn.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: Who looks after the car now?
+      fa: حالا چه کسی به کار ماشین رسیدگی می‌کند؟
+      de: Wer kümmert sich jetzt um das Auto?
+    options:
+      - { en: Omid himself, fa: خود امید, de: Omid selbst }
+      - { en: Omid's boss, fa: رئیس امید, de: Omids Chefin }
+      - { en: A colleague of Omid's, fa: یکی از همکارهای امید, de: Ein Kollege von Omid }
+    answer: Omid selbst
+    line: 6
+    explanation:
+      en: Omid says *Ich kümmere mich selbst darum.* With *darum* he means the customer's car, which is still not ready.
+      fa: امید می‌گوید *Ich kümmere mich selbst darum.* منظورش از *darum* ماشین مشتری است که هنوز آماده نشده است.
+      de: Omid sagt *Ich kümmere mich selbst darum.* Mit *darum* meint er das Auto der Kundin, das noch nicht fertig ist.
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: How much longer does it take?
+      fa: چقدر دیگر طول می‌کشد؟
+      de: Wie lange dauert es noch?
+    options:
+      - { en: Twenty minutes, fa: بیست دقیقه, de: Zwanzig Minuten }
+      - { en: Ten minutes, fa: ده دقیقه, de: Zehn Minuten }
+      - { en: One hour, fa: یک ساعت, de: Eine Stunde }
+    answer: Zwanzig Minuten
+    line: 8
+    explanation:
+      en: Omid says *Nur noch zwanzig Minuten.* The customer has already waited for an hour.
+      fa: امید می‌گوید *Nur noch zwanzig Minuten.* مشتری تا حالا یک ساعت منتظر مانده است.
+      de: Omid sagt *Nur noch zwanzig Minuten.* Eine Stunde hat die Kundin schon gewartet.
+  - id: i5
+    type: richtig-falsch
+    prompt:
+      en: In the end the customer thanks Omid.
+      fa: مشتری در آخر از امید تشکر می‌کند.
+      de: Am Ende bedankt sich die Kundin bei Omid.
+    answer: true
+    line: 11
+    explanation:
+      en: The customer says *Ich bedanke mich für Ihre Hilfe.* She is not annoyed any more.
+      fa: مشتری می‌گوید *Ich bedanke mich für Ihre Hilfe.* او دیگر عصبانی نیست.
+      de: Die Kundin sagt *Ich bedanke mich für Ihre Hilfe.* Sie ärgert sich nicht mehr.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: bd7b45b2
+      i2: 35de5db9
+      i3: 59c5f764
+      i4: 3d0a2335
+      i5: dcf7c49f

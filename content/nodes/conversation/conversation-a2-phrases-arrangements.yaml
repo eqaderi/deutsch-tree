@@ -1,0 +1,158 @@
+# Conversation of the chapter "Suggestions, requests and apologies": row 38 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a2-phrases-arrangements
+kind: conversation
+level: A2
+chapter: a2-phrases-arrangements
+status: published
+title:
+  en: "A forgotten meeting"
+  fa: "قراری که فراموش شد"
+  de: "Ein vergessenes Treffen"
+
+setting:
+  en: "Mateo rings Nasrin from the tram. They wanted to learn together today, and he has forgotten it."
+  fa: "ماتئو از داخل تراموا به نسرین زنگ می‌زند. قرار بود امروز با هم درس بخوانند، ولی ماتئو فراموش کرده است."
+  de: "Mateo ruft Nasrin aus der Straßenbahn an. Sie wollten heute zusammen lernen, und er hat es vergessen."
+
+speakers:
+  - { name: Nasrin, voice: mia }
+  - { name: Mateo, voice: klaus }
+
+lines:
+  - speaker: Mateo
+    de: Hallo Nasrin, hier ist Mateo. Entschuldige bitte, dass ich heute nicht gekommen bin.
+    en: Hello Nasrin, this is Mateo. Please forgive me for not coming today.
+    fa: سلام نسرین، ماتئو هستم. ببخش که امروز نیامدم.
+  - speaker: Nasrin
+    de: Ich habe eine halbe Stunde auf dich gewartet. Was war los?
+    en: I waited for you for half an hour. What was the matter?
+    fa: نیم ساعت منتظرت ماندم. چه شده بود؟
+  - speaker: Mateo
+    de: Es tut mir so leid! Ich habe unser Treffen einfach vergessen.
+    en: I am so sorry! I simply forgot our meeting.
+    fa: خیلی متأسفم! قرارمان را به‌کلی فراموش کردم.
+  - speaker: Nasrin
+    de: Wie bitte? Es ist so laut bei dir.
+    en: Pardon? It is so loud where you are.
+    fa: ببخشید، چه گفتی؟ آن‌جا خیلی سروصدا است.
+  - speaker: Mateo
+    de: Ich sitze in der Straßenbahn. Ich habe gesagt, dass ich unser Treffen vergessen habe.
+    en: I am sitting in the tram. I said that I forgot our meeting.
+    fa: در تراموا نشسته‌ام. گفتم که قرارمان را فراموش کرده‌ام.
+  - speaker: Nasrin
+    de: Ach so. Das macht nichts.
+    en: Oh, I see. That does not matter.
+    fa: آهان. اشکالی ندارد.
+  - speaker: Mateo
+    de: Wollen wir an einem anderen Tag lernen? Hast du am Mittwoch Zeit?
+    en: Shall we learn on another day? Do you have time on Wednesday?
+    fa: یک روز دیگر با هم درس بخوانیم؟ چهارشنبه وقت داری؟
+  - speaker: Nasrin
+    de: Am Mittwoch kann ich leider nicht, aber am Donnerstag geht es.
+    en: Unfortunately I cannot on Wednesday, but Thursday works.
+    fa: متأسفانه چهارشنبه نمی‌توانم، ولی پنج‌شنبه می‌شود.
+  - speaker: Mateo
+    de: Donnerstag passt mir gut. Treffen wir uns um vier vor der Bibliothek?
+    en: Thursday suits me well. Shall we meet at four in front of the library?
+    fa: پنج‌شنبه برایم مناسب است. ساعت چهار جلوی کتابخانه همدیگر را ببینیم؟
+  - speaker: Nasrin
+    de: Kannst du das bitte wiederholen? Ich höre dich schlecht.
+    en: Can you repeat that, please? I can hardly hear you.
+    fa: می‌شود لطفاً تکرارش کنی؟ صدایت خوب نمی‌آید.
+  - speaker: Mateo
+    de: Am Donnerstag um vier vor der Bibliothek!
+    en: On Thursday at four in front of the library!
+    fa: پنج‌شنبه ساعت چهار جلوی کتابخانه!
+  - speaker: Nasrin
+    de: Abgemacht! Aber du solltest es dir dieses Mal aufschreiben.
+    en: Agreed! But you should write it down this time.
+    fa: قبول! ولی این بار بهتر است یادداشتش کنی.
+  - speaker: Mateo
+    de: Das mache ich sofort. Bis Donnerstag, Nasrin!
+    en: I will do that at once. See you on Thursday, Nasrin!
+    fa: همین حالا این کار را می‌کنم. تا پنج‌شنبه، نسرین!
+
+items:
+  - id: i1
+    type: richtig-falsch
+    prompt:
+      en: Nasrin waited for Mateo for an hour.
+      fa: نسرین یک ساعت منتظر ماتئو ماند.
+      de: Nasrin hat eine Stunde auf Mateo gewartet.
+    answer: false
+    line: 2
+    explanation:
+      en: Nasrin says *Ich habe eine halbe Stunde auf dich gewartet.* That is thirty minutes.
+      fa: نسرین می‌گوید *Ich habe eine halbe Stunde auf dich gewartet.* یعنی سی دقیقه.
+      de: Nasrin sagt *Ich habe eine halbe Stunde auf dich gewartet.* Das sind dreißig Minuten.
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: Why does Nasrin not understand Mateo at first?
+      fa: چرا نسرین اول حرف ماتئو را نمی‌فهمد؟
+      de: Warum versteht Nasrin Mateo zuerst nicht?
+    options:
+      - { en: It is very loud where Mateo is., fa: دور و بر ماتئو خیلی سروصدا است., de: Bei Mateo ist es sehr laut. }
+      - { en: Mateo speaks too fast., fa: ماتئو خیلی تند حرف می‌زند., de: Mateo spricht zu schnell. }
+      - { en: Nasrin's telephone is broken., fa: تلفن نسرین خراب است., de: Nasrins Telefon ist kaputt. }
+    answer: Bei Mateo ist es sehr laut.
+    line: 4
+    explanation:
+      en: Nasrin says *Wie bitte? Es ist so laut bei dir.* Mateo is sitting in the tram.
+      fa: نسرین می‌گوید *Wie bitte? Es ist so laut bei dir.* ماتئو در تراموا نشسته است.
+      de: Nasrin sagt *Wie bitte? Es ist so laut bei dir.* Mateo sitzt in der Straßenbahn.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: On which day does Nasrin have no time?
+      fa: نسرین چه روزی وقت ندارد؟
+      de: An welchem Tag hat Nasrin keine Zeit?
+    options:
+      - { en: On Wednesday, fa: چهارشنبه, de: Am Mittwoch }
+      - { en: On Thursday, fa: پنج‌شنبه, de: Am Donnerstag }
+      - { en: On Friday, fa: جمعه, de: Am Freitag }
+    answer: Am Mittwoch
+    line: 8
+    explanation:
+      en: Nasrin says *Am Mittwoch kann ich leider nicht, aber am Donnerstag geht es.* So they meet on Thursday.
+      fa: نسرین می‌گوید *Am Mittwoch kann ich leider nicht, aber am Donnerstag geht es.* پس پنج‌شنبه همدیگر را می‌بینند.
+      de: Nasrin sagt *Am Mittwoch kann ich leider nicht, aber am Donnerstag geht es.* Sie treffen sich also am Donnerstag.
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: Where do Nasrin and Mateo want to meet?
+      fa: نسرین و ماتئو می‌خواهند کجا همدیگر را ببینند؟
+      de: Wo wollen sich Nasrin und Mateo treffen?
+    options:
+      - { en: In front of the library, fa: جلوی کتابخانه, de: Vor der Bibliothek }
+      - { en: In front of the language school, fa: جلوی آموزشگاه زبان, de: Vor der Sprachschule }
+      - { en: At the tram stop, fa: در ایستگاه تراموا, de: An der Straßenbahnhaltestelle }
+    answer: Vor der Bibliothek
+    line: 11
+    explanation:
+      en: Mateo says *Am Donnerstag um vier vor der Bibliothek!* He says it twice, because Nasrin can hardly hear him.
+      fa: ماتئو می‌گوید *Am Donnerstag um vier vor der Bibliothek!* او این را دو بار می‌گوید، چون صدایش خوب به نسرین نمی‌رسد.
+      de: Mateo sagt *Am Donnerstag um vier vor der Bibliothek!* Er sagt es zweimal, denn Nasrin hört ihn schlecht.
+  - id: i5
+    type: richtig-falsch
+    prompt:
+      en: Nasrin says that Mateo should write the meeting down.
+      fa: نسرین می‌گوید ماتئو باید قرار را یادداشت کند.
+      de: Nasrin sagt, dass Mateo das Treffen aufschreiben soll.
+    answer: true
+    line: 12
+    explanation:
+      en: Nasrin says *Aber du solltest es dir dieses Mal aufschreiben.* With *Du solltest …* she gives him a piece of advice.
+      fa: نسرین می‌گوید *Aber du solltest es dir dieses Mal aufschreiben.* او با *Du solltest …* به ماتئو توصیه می‌کند.
+      de: Nasrin sagt *Aber du solltest es dir dieses Mal aufschreiben.* Mit *Du solltest …* gibt sie ihm einen Rat.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 4bc76ba4
+      i2: 0d619dce
+      i3: 5717d490
+      i4: b419dc73
+      i5: 5c63afab

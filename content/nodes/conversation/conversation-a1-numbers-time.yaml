@@ -1,0 +1,150 @@
+# Conversation of the chapter "Numbers, dates and time": row 6 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a1-numbers-time
+kind: conversation
+level: A1
+chapter: a1-numbers-time
+status: published
+title:
+  en: "A ticket for the cinema"
+  fa: "بلیت سینما"
+  de: "Eine Karte für das Kino"
+
+setting:
+  en: "Tara is at the ticket desk of the cinema. She wants to see a film and talks to the man at the desk."
+  fa: "تارا جلوی گیشهٔ سینما ایستاده است. می‌خواهد فیلمی ببیند و با فروشندهٔ بلیت حرف می‌زند."
+  de: "Tara steht im Kino an der Kasse. Sie möchte einen Film sehen und spricht mit dem Mann an der Kasse."
+
+speakers:
+  - { name: Tara, voice: mia }
+  - { name: Kassierer, voice: klaus }
+
+lines:
+  - speaker: Tara
+    de: Guten Abend. Wann beginnt der Film heute?
+    en: Good evening. When does the film begin today?
+    fa: شب به‌خیر. فیلم امروز کی شروع می‌شود؟
+  - speaker: Kassierer
+    de: Guten Abend. Um Viertel nach acht.
+    en: Good evening. At a quarter past eight.
+    fa: شب به‌خیر. ساعت هشت و ربع.
+  - speaker: Tara
+    de: Und was kostet eine Karte?
+    en: And what does a ticket cost?
+    fa: بلیت چند است؟
+  - speaker: Kassierer
+    de: Neun Euro fünfzig. Aber am Montag kostet sie nur sieben Euro.
+    en: Nine euros fifty. But on Monday it costs only seven euros.
+    fa: نه یورو و پنجاه سنت. ولی دوشنبه‌ها فقط هفت یورو است.
+  - speaker: Tara
+    de: Heute ist Montag! Das ist gut.
+    en: Today is Monday! That is good.
+    fa: امروز دوشنبه است! چه خوب.
+  - speaker: Kassierer
+    de: Der Film ist aber ab sechzehn. Wie alt sind Sie?
+    en: But the film is for people of sixteen and over. How old are you?
+    fa: ولی این فیلم برای شانزده سال به بالاست. چند سال دارید؟
+  - speaker: Tara
+    de: Ich bin sechzehn. Hier ist mein Ausweis.
+    en: I am sixteen. Here is my ID card.
+    fa: شانزده سالم است. این هم کارت شناسایی‌ام.
+  - speaker: Kassierer
+    de: Danke. Das macht sieben Euro.
+    en: Thank you. That comes to seven euros.
+    fa: ممنون. می‌شود هفت یورو.
+  - speaker: Tara
+    de: Hier sind zehn Euro. Ich komme jetzt immer am Montag!
+    en: Here are ten euros. From now on I will always come on Monday!
+    fa: بفرمایید، ده یورو. از این به بعد همیشه دوشنبه می‌آیم!
+  - speaker: Kassierer
+    de: Hier sind die Karte und drei Euro. Viel Spaß!
+    en: Here are the ticket and three euros. Have fun!
+    fa: این هم بلیت و سه یورو. خوش بگذرد!
+
+newWords:
+  - word: Karte
+    meaning:
+      en: ticket (for the cinema)
+      fa: بلیت (سینما)
+    definition: Das kauft man an der Kasse. Dann darf man den Film sehen.
+  - word: ab
+    meaning:
+      en: from (an age or a time on)
+      fa: از (این سن یا این زمان به بعد)
+    definition: von diesem Alter oder von dieser Zeit an
+  - word: Viel Spaß
+    meaning:
+      en: have fun
+      fa: خوش بگذرد
+    definition: Das wünscht man einer Person, die etwas Schönes macht.
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: When does the film begin?
+      fa: فیلم کی شروع می‌شود؟
+      de: Wann beginnt der Film?
+    options:
+      - { en: At a quarter to eight, fa: ساعت یک ربع به هشت, de: Um Viertel vor acht }
+      - { en: At a quarter past eight, fa: ساعت هشت و ربع, de: Um Viertel nach acht }
+      - { en: At half past eight, fa: ساعت هشت و نیم, de: Um halb neun }
+    answer: Um Viertel nach acht
+    line: 2
+    explanation:
+      en: The man at the desk says *Um Viertel nach acht.* That is 8.15, because *nach* counts on from the full hour.
+      fa: فروشندهٔ بلیت می‌گوید *Um Viertel nach acht.* یعنی ساعت هشت و ربع؛ *nach* یعنی بعد از ساعت کامل.
+      de: Der Mann an der Kasse sagt *Um Viertel nach acht.* Das ist 8.15 Uhr.
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: On Monday a ticket costs only seven euros.
+      fa: دوشنبه‌ها بلیت فقط هفت یورو است.
+      de: Am Montag kostet eine Karte nur sieben Euro.
+    answer: true
+    line: 4
+    explanation:
+      en: The man says *Aber am Montag kostet sie nur sieben Euro.* On the other days a ticket costs *neun Euro fünfzig*.
+      fa: فروشنده می‌گوید *Aber am Montag kostet sie nur sieben Euro.* در روزهای دیگر بلیت *neun Euro fünfzig* است.
+      de: Der Mann sagt *Aber am Montag kostet sie nur sieben Euro.* An den anderen Tagen kostet sie neun Euro fünfzig.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: From what age may people see the film?
+      fa: این فیلم برای چند سال به بالاست؟
+      de: Ab wie vielen Jahren ist der Film?
+    options:
+      - { en: From twelve, fa: از دوازده سال, de: Ab zwölf }
+      - { en: From sixteen, fa: از شانزده سال, de: Ab sechzehn }
+      - { en: From eighteen, fa: از هجده سال, de: Ab achtzehn }
+    answer: Ab sechzehn
+    line: 6
+    explanation:
+      en: The man says *Der Film ist aber ab sechzehn.* That is why he asks Tara how old she is.
+      fa: فروشنده می‌گوید *Der Film ist aber ab sechzehn.* برای همین از تارا می‌پرسد چند سال دارد.
+      de: Der Mann sagt *Der Film ist aber ab sechzehn.* Deshalb fragt er Tara, wie alt sie ist.
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: How much money does Tara give the man?
+      fa: تارا چقدر پول به آن مرد می‌دهد؟
+      de: Wie viel Geld gibt Tara dem Mann?
+    options:
+      - { en: Three euros, fa: سه یورو, de: Drei Euro }
+      - { en: Seven euros, fa: هفت یورو, de: Sieben Euro }
+      - { en: Ten euros, fa: ده یورو, de: Zehn Euro }
+    answer: Zehn Euro
+    line: 9
+    explanation:
+      en: Tara says *Hier sind zehn Euro.* The ticket costs seven euros, so she gets three euros back.
+      fa: تارا می‌گوید *Hier sind zehn Euro.* بلیت هفت یورو است، پس سه یورو پس می‌گیرد.
+      de: Tara sagt *Hier sind zehn Euro.* Die Karte kostet sieben Euro, also bekommt sie drei Euro zurück.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 4fc2b00f
+      i2: e900f98e
+      i3: d1a56598
+      i4: 77a8b73f

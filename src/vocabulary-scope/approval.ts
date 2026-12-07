@@ -45,7 +45,8 @@ async function generatedParts(contentDir: string): Promise<Record<string, string
 
   const levels = [...new Set(chapters.map((chapter) => chapter.level))]
   const vocabulary = nodes.filter((node) => node.kind === 'vocabulary')
-  const nodesIn = (chapter: string) => nodes.filter((node) => node.chapter === chapter)
+  /** The nodes of a chapter's own kind: its conversation is listed in its own approval document. */
+  const nodesIn = (chapter: string) => nodes.filter((node) => node.chapter === chapter && node.kind !== 'conversation')
   /** "A1-W3": the third vocabulary chapter of A1. */
   const label = new Map<string, string>()
   for (const level of levels) {

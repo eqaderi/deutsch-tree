@@ -21,7 +21,7 @@ machine `pnpm exec playwright install chromium` for the browser tests.
 | `pnpm review:pool <id>`, `pnpm review:record <id>` | The blind review that a node needs before it is published. The steps are in [content/README.md](content/README.md). |
 | `pnpm test:unit` | All Vitest tests (`tests/**/*.test.ts`). `pnpm test:pipeline` runs only the content pipeline tests. |
 | `pnpm test:browser` | Playwright journeys (`tests/browser/*.spec.ts`) against the built site with fixture content. |
-| `pnpm simulate:review-load` | Simulates six months of a learner on the real tree and prints the questions that review brings per day: the average, the highest day, each month. Options try other settings. See [Review: when a learned thing comes back](#review-when-a-learned-thing-comes-back). |
+| `pnpm simulate:review-load` | Simulates six months of a learner on the real tree, with the conversation that ends every chapter of grammar, vocabulary and phrases, and prints the questions that review brings per day: the average, the highest day, each month, and how much of it the conversations bring, with whether the average is under the bound, and under it the same for a learner who does the conversations beside the day’s topics. Options try other settings. See [Review: when a learned thing comes back](#review-when-a-learned-thing-comes-back). |
 | `pnpm vocabulary:scope --lists <folder>` | Writes the vocabulary scope list from the extracted word lists, which are not in the repository. `pnpm vocabulary:approval` then rewrites the lists in `docs/approvals/vocabulary-themes.md`. See [content/README.md](content/README.md), "The vocabulary scope list". |
 | `pnpm audio:generate` | Says every German example and word of the published nodes, in both voices a learner may choose (Azure's Mia, and Piper's Thorsten until Azure's Klaus replaces him), and stores it as `content/audio/<key>.mp3`. Says only what is new or changed; stops cleanly at Azure's free limit and goes on at the next run. Needs `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION`, and Piper only for a Piper voice; nothing else does. See "Audio" below. |
 | `pnpm pack:build` | Builds a book the learner owns into one zip, `private/<id>.zip`, which the learner adds in the app; `--folder <pack folder>` zips a pack that is already built. Options and format: [docs/private-packs.md](docs/private-packs.md). See [Running the app at home](#running-the-app-at-home). |
@@ -44,12 +44,12 @@ ending, because the pipeline runs directly in Node.
 | `src/content-pipeline/` | Node files in, compiled bundle and report out. `cli.ts` is the command; `vite-plugin.ts` runs it inside the build and the dev server. `checks/` holds one file per rule that the schema cannot state; `persian-texts.ts` lists the Persian texts of a node and holds every Persian rule for one text (`persianProblem`). |
 | `src/search/` | Search as pure functions: the node summaries and the search data of one language in, the nodes found for a query out. It decides how typed text meets content (umlauts, capitals, Persian letter forms). No interface, no loading. |
 | `src/vocabulary-scope/` | Which words are in scope: the extracted word lists in, the scope list in `content/vocabulary/` out. `SCOPE_RULE` is the one setting that decides it. `approval.ts` writes the lists of the vocabulary approval document. |
-| `src/learning-engine/` | The rules of learning as pure functions: draw a round, check each answer, bring a missed question back, make the listening questions of a node and say when they are asked, save what a round missed and say which misses are still weak points, put the words of a done vocabulary node and the check of a done grammar or phrases node into review, draw a session of what is due, mark a node that needs another look, let older done nodes into review a few a day, score a practice task, apply a result to progress, count what was done on each day, say which words are known and which chapters are finished, name the milestones reached. No interface, no storage, no clock; randomness and the day are passed in. |
+| `src/learning-engine/` | The rules of learning as pure functions: draw a round, check each answer, bring a missed question back, make the listening questions of a node and say when they are asked, make the questions of the lines of a conversation, save what a round missed and say which misses are still weak points, put the words of a done vocabulary node and the check of a done grammar or phrases node or of a done conversation into review, draw a session of what is due, mark a node that needs another look, let older done nodes into review a few a day, score a practice task, apply a result to progress, count what was done on each day, say which words are known and which chapters are finished, name the milestones reached, ask the items of a conversation until every one is right (`conversation.ts`). No interface, no storage, no clock; randomness and the day are passed in. |
 | `src/assistant-grading/` | Writing and speaking, which the app cannot score: the official marking criteria (`criteria.ts`), the task as the learner reads it, the prompt to paste into an AI assistant, and the rule for the score out of 100. Pure functions on a task; the app calls no AI service. |
 | `src/audio/` | German in the compiled content to the audio files that say it: `speakable` writes numbers as words and respells what the voice misreads (`pronunciations.ts`), `spoken` gives a piece of German one person says its key in each voice a learner may choose and `spokenBy` a dialogue line its key in its speaker's voice, `spokenItems` finds everything a page can play, `generateAudio` makes the missing files with a voice engine passed in (`piper.ts`), and `cli.ts` is the command. The voices are in `src/content-model/audio.ts`. |
 | `src/anki-export/` | Vocabulary words in, the text of a file that Anki imports out. Pure functions; the app saves the file in the browser. |
 | `src/progress-store/` | Keeps progress in browser storage, with a version number, and writes and reads the progress file a learner exports. It reads every older version and refuses a newer one, leaves out the oldest day counts when the progress does not fit, and says when the browser could not keep a change. It only stores; the learning engine decides how progress changes. |
-| `src/app/` | App shell: routes, tree, node page, test, today's practice, the weak-points page, the progress page, backup, search page, overview page. `styles.css` holds the design tokens. `progress.ts` gives components the progress, `today.ts` the day, `roundInProgress.ts` keeps a round that was left, and `olderNodes.ts` lets done topics from before review into it. |
+| `src/app/` | App shell: routes, tree, node page, test, today's practice, the weak-points page, the progress page, backup, search page, overview page. `styles.css` holds the design tokens. `progress.ts` gives components the progress, `today.ts` the day, `roundInProgress.ts` keeps a round that was left and `conversationInProgress.ts` a conversation (both in a place that `keptInProgress.ts` makes), `conversationSpeed.ts` the slower switch of a conversation's page, and `olderNodes.ts` lets done topics from before review into it. |
 | `src/language/` | Interface strings in English, Persian and simple German, the language in use and the page direction. Components take every word from here. `persian-spelling.ts` holds the spelling rules of `content/persian-style.md` that a program can check, for content and strings alike. |
 | `tests/fixtures/content/` | Small invented content that tests run on. Tests of code never depend on the real content. |
 | `tests/real-content/` | The one exception: the real content held against facts of the approved lists that no check can know, such as "the grammar list has 212 rows" or "the exam has 15 parts" or "every vocabulary node holds words of its own level". They read all of the content, so `vitest.config.ts` gives them a minute per test, not the default 5 seconds. |
@@ -78,9 +78,9 @@ build time, each only on the page that shows it:
 
 | File | Holds | Fetched by |
 |---|---|---|
-| `content/index.json` | The chapters and every node's summary, both in curriculum order. | Every page. |
-| `content/nodes/<id>.json` | One node's page. | That node's page and its test; the weak-points page and a session of today's practice, for the topics they ask about. |
-| `content/practice/<id>.json` | One node's made questions: its listening questions, and its sentences to say in German (`practice-data.ts`). Every published node with a pool has one; a node that is coming soon and an exam part have none. | That node's test, and a session of today's practice that asks about the node. Never its page. |
+| `content/index.json` | The chapters and every node's summary, both in curriculum order. A published conversation's summary says whether one of its lines can be typed by ear (`lineToType`), so the tree counts what is due without its practice file. | Every page. |
+| `content/nodes/<id>.json` | One node's page. For a conversation: where the people are, its speakers, its lines with their translations and recordings, its new words and its items (`ConversationContent`). | That node's page and its test; the weak-points page and a session of today's practice, for the topics they ask about. A conversation's file: only its page. |
+| `content/practice/<id>.json` | One node's made questions: its listening questions, and its sentences to say in German (`practice-data.ts`). Every published node with a pool has one, and so has every published conversation: the questions made from its lines, for its node check (`conversationQuestions`). A node that is coming soon and an exam part have none. | That node's test, and a session of today's practice that asks about the node. Never its page. |
 | `content/checkpoints/<level>.json` | The pool of every published topic of the level that has one (`checkpoint-data.ts`). | That level's checkpoint (`#/checkpoint/<level>`). |
 | `content/official-mock-exams.json` | The exams the readiness view links to. | The readiness view (`#/readiness`) and the exam stop that ends the tree's last level. |
 | `content/mock-exams.json` | The original mock exams: title, status and modules of each. | The list of mock exams (`#/mock-exams`) and a module's page. |
@@ -259,7 +259,11 @@ GitHub Pages and from a local folder.
   practice: a miss starts the count again; a right answer counts for a weak
   point only, and only on a later day than its last answer, so two on one
   day count once. A missed question is removed when it stops being a weak
-  point; a word stays in review at its step, and is just not listed.
+  point; a word stays in review and is just not listed. When the answer
+  that takes it out of the weak points came outside the schedule, the word
+  stands from that day like a word that was not missed: due in 7 days, with
+  no review behind it, so it is not "known" before a review has asked it
+  after those days (`answeredOutOfTurn`).
   `unmarkDone` removes everything a node has in review. A miss saved while
   its round has not ended says so (`Review.inRound`, until the next answer
   to it): a round is no review, so "needs another look" does not count it.
@@ -268,7 +272,7 @@ GitHub Pages and from a local folder.
   `applyRound(progress, nodeId, round, day, pool)` takes the node's pool for
   that and calls `enterReview(progress, nodeId, pool, day)` after the misses
   are saved. A word that is not in review yet enters at the step of a word
-  that was not missed (due in 3 days); a word that is there already stays
+  that was not missed (due in 7 days); a word that is there already stays
   where it stands, so the words the round has just missed keep their miss
   (due the next day, and weak points), and a later round of a done node
   only adds what is missing. `thingsInReview(progress)` is everything in
@@ -278,8 +282,10 @@ GitHub Pages and from a local folder.
   words out.
 - **Node checks.** A done grammar or phrases node is in review as a node
   check (`NodeReview.check`, a `NodeCheck`): the same `enterReview` gives it
-  one when its round ends, first due after the same gap (3 days). An exam
-  part has no pool and is never in review. In a session a check is three
+  one when its round ends, first due after the same gap (7 days). An exam
+  part has no pool and is never in review. A done conversation has a node
+  check too, which asks its lines and not a pool ("A done conversation
+  comes back in review" below). In a session a check is three
   questions of its node (`REVIEW_SETTINGS.questionsPerCheck`), asked one
   after the other: the node's missed questions first, then questions the
   learner was never asked, then any. "Asked" is saved with the check
@@ -299,7 +305,9 @@ GitHub Pages and from a local folder.
   and the step of the check says whose turn it is, so nothing is saved for
   it: a check at an even step (also the first step, where a miss puts it)
   hears and types, a check at an odd step says it in German, and at the
-  last step, where a check stays, it is always "say it in German". Where
+  last step, where a check stays, it is always "hear and type" (the last
+  step is an even one since the gap of 3 days went; with that gap it was
+  an odd one, and always "say it in German"). Where
   only one of the two can be asked, it has every turn; the sentence is
   drawn anew each time. A recognise-only node is never asked to produce:
   its check hears a sentence and chooses its meaning (`hear-and-choose`),
@@ -311,34 +319,50 @@ GitHub Pages and from a local folder.
   recording at all; only then does the page show the listening switch.
 - **"Needs another look"** (`needsAnotherLook(progress, nodeId)`) marks a
   done node that the learner keeps missing in review; the node stays done.
-  A grammar or phrases node has it after two node checks in a row with a
-  miss (`NodeCheck.missed` counts them); a vocabulary node when a third or
+  A grammar or phrases node, and a conversation, has it after two node
+  checks in a row with a miss (`NodeCheck.missed` counts them); a
+  vocabulary node when a third or
   more of its words were missed at their last review. The words a round
   missed do not count, whether the round has ended or not
   (`Review.inRound`), nor any miss up to the day of the node's last round
   (`NodeReview.roundOn`). A passed check clears the mark, and so does a new
-  round that ends (`applyRound`). The tree shows it in the node's row (`NodeRow.tsx`),
+  round that ends (`applyRound`), or for a conversation its items answered
+  to the end once more (`applyConversation`). The tree shows it in the node's row (`NodeRow.tsx`),
   inside the link to the node's page, as a word and without the accent.
 - **Done nodes from before review** (progress saved by versions 1 to 4, and
   by version 5 before it had node checks) have nothing in review and so
   nothing due. They enter five a day (`REVIEW_SETTINGS.olderNodesPerDay`),
   in curriculum order: `olderNodesEntering(nodes, progress, day)` names the
   ones of today, and `enterOlderNodes(progress, nodes, pools, day)` puts
-  them in, due on that day (`olderNodeEnteringReview`). `progress.olderNodes`
+  them in, due on that day (`olderNodeEnteringReview`), at the step of a
+  thing that was not missed: answered right, it comes back after 21 days,
+  and a word counts as known from that first answer (the node was learned
+  before review existed, after a gap that nobody measured). `progress.olderNodes`
   holds the day and how many entered on it. The days count as the learner
   comes. `src/app/olderNodes.ts` loads the files of the day's nodes: the
   tree starts it when it opens, and today's practice waits for it before it
   draws. A node that still waits and whose new round misses a question
   enters with that miss, as it would at the end of the round
   (`applyRoundAnswer`): with a word of its own in review it would never be
-  let in.
+  let in. A conversation that was done before a done conversation entered
+  review waits like them and enters in its turn, with its node check; it
+  has no pool, so `olderNodes.ts` loads nothing for it.
 - **Today's practice** is `#/practice` (`src/app/TodaysPracticePage.tsx`):
-  one short session of what is due. `reviewable(nodes, progress)` is what
-  it can ask of (the things in review of the published nodes of the
-  index); `questionsDue(reviewable(…), day)` is the number in the tree's
-  panel, and `drawSession(reviewable(…), day, random)` the things of one
+  one short session of what is due. `reviewable(nodes, progress, asking)`
+  is what it can ask of: the things in review of the published nodes of
+  the index, without what cannot be asked at all as things stand
+  (`asking`: the language, and listening on or off). That is the check of
+  a conversation of whose lines nothing can be asked that way: in simple
+  German with listening switched off, and in simple German when the
+  conversation has no line to type (`NodeSummary.lineToType`).
+  `questionsDue(reviewable(…), day)` is the number in the tree's panel,
+  and `drawSession(reviewable(…), day, random)` the things of one
   session: the most overdue first, 30 questions at most, equally overdue
-  things mixed. The page then loads the topics of those things and calls
+  things mixed. The tree and the page give the same `asking` (the tree:
+  listening on, as a new visit begins), so what is counted is what a
+  session asks, and no session is made of things it cannot ask. Without
+  `asking`, `reviewable` gives everything in review. The page then
+  loads the topics of those things and calls
   `startSession(things, sources, random)`, where a `SessionSource` is a
   topic's pool, whether it is recognise-only, and its made questions that
   can be asked now. A session asks what can be asked in the language it
@@ -380,20 +404,26 @@ GitHub Pages and from a local folder.
   60 days (`DAYS_KEPT`). A round that ends counts its questions, each once;
   a session of today's practice and practice of the weak points count each
   answer as it is given; a practice task counts its items and a Lesen or
-  Hören module of a mock exam its items; a node counts on the day it
-  becomes done. So `applyAttempt`, `applyEnteredScore` and
+  Hören module of a mock exam its items; a conversation that ends counts
+  its items, each once; a node counts on the day it becomes done. So `applyAttempt`, `applyEnteredScore` and
   `recordMockExamResult` take the day as their last parameter, and the app
   always passes it. A checkpoint counts nothing. `lastDays(progress, day)`
   is what a page lists, the newest first; a day without work is not there.
   *Finished chapters*: `finishedChapters(nodes, progress)` names the
   chapters whose nodes are all done (a chapter with a node that is coming
   soon is not finished), and `chapterFinishedWith(nodes, progress, nodeId,
-  wasDone)` the chapter that a test has just finished.
+  wasDone)` the chapter that a test has just finished. A chapter's
+  conversation is left aside by both: coming soon, published or done, it
+  does not decide whether its chapter is finished, so a conversation that
+  is published later never takes a finished chapter away, and a
+  conversation that becomes done finishes none.
 - **The progress page** is `#/progress` (`src/app/ProgressPage.tsx`), linked
   beside the weak points on every page (`ReferenceLinks.tsx`); the tree has
   no panel for it and keeps its counts of done and remaining topics. It
   shows the words known of the words in scope, the sentences understood by
-  ear, the last days, and the "you can now" line of every finished chapter.
+  ear, the last days, and the "you can now" line of every finished chapter,
+  with the chapter's conversation offered under it while the learner can
+  still take it.
   It looks back only: no streak, no points, no goal. The words in scope and
   the lines are in `content/progress-page.json`, the page's own file.
 - **A chapter's "you can now" line** (`youCanNow` in `chapters.yaml`) is
@@ -532,7 +562,7 @@ GitHub Pages and from a local folder.
   and 5 at most of one node, dealt in rounds over the published nodes of the
   level: up to 6 nodes give 5 each, 7 to 29 nodes share the 30 evenly, and
   from 30 nodes on a checkpoint asks 30 nodes drawn at random, one question
-  each. A node without a pool gives none; an exam part gives none either (`givesToCheckpoint`). `scoreCheckpoint(checkpoint, countedAnswers(round))` reports the nodes
+  each. A node without a pool gives none; an exam part and a conversation give none either (`givesToCheckpoint` in the learning engine). `scoreCheckpoint(checkpoint, countedAnswers(round))` reports the nodes
   with wrong answers, and keeps the notes of a typed answer accepted with a
   note, which the result lists as after a test (`NotedAnswers` in
   `TestResult.tsx`). A checkpoint is advice: it never reads or changes the
@@ -630,7 +660,16 @@ GitHub Pages and from a local folder.
   of the spec added a fifth number, 1, to the saved form of a miss of a
   round that has not ended (`Review.inRound`). The
   same top of the file says when an addition to `review` needs a new
-  version. A field
+  version. **A change of the review gaps needs one too**, with a step in
+  `UPGRADES`: a saved step is a place in the gaps, so the version number is
+  what tells which gaps it counts in. Version 6 is that (the gap of 3 days
+  went, "Review: when a learned thing comes back" below):
+  `withoutTheGapOfThreeDays` reads text of version 5 with every due day
+  as it was saved and every step at the step of the same gap, or of the
+  next longer one (what waited 3 days stands with what waits 7). Nothing
+  leaves review. One thing is not kept: a word that waited 7 days and was
+  no weak point is read without its last answer, because at that step a
+  last answer now says "missed, and right on one day since". A field
   inside a node that may be absent (`scores`, the scores typed in for a
   writing or speaking node) is a line in `readNodes` and needs no new version.
 - An app never loads progress from a newer version than its own: an import is
@@ -706,6 +745,163 @@ The rules are in the learning engine, like every rule. The tree
   takes it out of review (its saved misses, its words and its node check
   go, and with them the mark "needs another look") and keeps the rest, so
   it reads as in progress. The node page offers it.
+- **A conversation** (spec #248) is the fifth kind of node: a short talk
+  between two people that ends a chapter of grammar, vocabulary or phrases.
+  All 70 of the approved list (`docs/approvals/conversations.md`) are
+  written and published, 21 of A1, 20 of A2 and 29 of B1
+  (`tests/real-content/conversations.test.ts` holds that), so no node of
+  the real tree is coming soon: `pnpm content:check` counts 465 nodes, all
+  published.
+  The index lists it as the last node of its chapter, whatever the order
+  numbers of the others are (`inCurriculumOrder` in the content pipeline),
+  so the next recommended node reaches it after them, and a conversation
+  published into a chapter the learner is past is their next node. Its row
+  (`NodeRow`) carries its kind label, since it is not of its chapter's kind;
+  filtered by conversations, the tree shows the chapters that end with one.
+  It has no test of its own (`hasTest` is false): its items are on its page.
+  It gives nothing to a checkpoint (`givesToCheckpoint` in the learning
+  engine). Done, it is in review as a node check ("A done conversation
+  comes back in review" below).
+- **The page of a conversation** (`#/node/conversation-<chapter>`,
+  `src/app/ConversationPage.tsx`, shown by `NodePage`) is one line that says
+  where the people are, then the steps of the conversation in a fixed order,
+  one of them open; a step can be opened at any time. The steps are the list
+  `STEPS`, named by `strings.conversationSteps`:
+  - *Listen.* The lines play one after the other as one recording, each in
+    its speaker's voice (`PlayRecording`, as the practice task of a Hören
+    part plays its lines). The text is hidden; "Show the text" opens it,
+    every line with its speaker's name, and nothing is counted.
+  - *Answer.* The items, one per screen, as a round shows its questions:
+    the answer is checked at once, and the feedback under the item says
+    whether it was right, gives the right answer and the explanation, and
+    shows the line that decides the item with its play button. An item is
+    read in the learner's language in A1 and A2 and in German in B1, as the
+    content gives it; the two answers to a statement are then *Richtig* and
+    *Falsch*. A missed item comes back, last, until it is answered right.
+    Every item answered right makes the conversation done; the result shows
+    the first-try score and the "you can now" line of the chapter, under
+    "Chapter finished" when the learner has finished the chapter and under
+    "Chapter" when not.
+  - *Read* (`ConversationRead.tsx`). Every line with its speaker's name and
+    its play button. Under a line, "Show the translation" opens the line in
+    the learner's language; each line opens and closes on its own, and all
+    start closed. The conversation's new words are marked where they stand
+    in a line (found as a whole word, whatever its capitals, as the content
+    check finds them) and listed under the text with their meanings. A
+    learner who reads simple German gets no translation, and each new word
+    with its German definition. The "report a problem" link is on every
+    line and names the conversation and the line by its number
+    (`ReportLine` in `ReportProblem.tsx`).
+  - *Speak* (`ConversationSpeak.tsx`). The learner chooses one of the two
+    speakers as their role. The app plays what the partner says, then shows
+    the learner's line and waits. In the first pass the line stands there in
+    German: the learner says it, presses its play button to hear it, and
+    goes on. In the second pass only its translation stands there: the
+    learner says it in German, opens the German sentence with its play
+    button, and marks "I had it", "almost" or "not yet", with the words and
+    the look of "say it in German". The end of the second pass counts the
+    three marks. Nothing of this step is saved: the marks change no
+    progress and are gone when the step is left, and the step is offered,
+    never demanded (the conversation is done at the end of its items).
+    "Change roles" leads back to the two roles at any time. Simple German
+    has no translation and so only the first pass.
+
+  Two switches stand under the steps. "With sound" holds for the visit:
+  switched off, the listen step is not offered and the page starts at the
+  text and the items, with the text above the first item, and the speak
+  step shows the partner's lines as text and plays nothing by itself (it
+  does the same with a line whose recording cannot be played). "Slower"
+  plays the recording and every play button of this page at three quarters
+  of the speed with the pitch kept (`SLOWER_SPEED`); the choice is kept on
+  the device under a key of its own (`src/app/conversationSpeed.ts`), not
+  in the progress. The page gives the speed to its play buttons through
+  `PlaybackSpeed` (`PlayButton.tsx`), so every other page plays as it
+  always did. The feedback is a status of the page, so a screen reader
+  announces it, and the "report a problem" link is on every item and in
+  its feedback, naming the conversation and the item.
+- **The items of a conversation are the learning engine's**
+  (`src/learning-engine/conversation.ts`). `startConversation(items, random)`
+  gives a `ConversationRun`, plain data like a round: its `items` in the
+  order they are written, each as it is asked (the options of a choice in a
+  drawn order, with `answer` the place of the right one), the `queue` of
+  places still to ask, and `answered`. An answer (`ConversationAnswer`) is
+  true or false for a statement and the place of the chosen option for a
+  choice. `conversationItem(run)` is the item asked now (`again`: it has come
+  back), `answerConversation(run, answer)` the run after an answer: a miss
+  goes to the end of the queue, as often as it is missed.
+  `conversationItemAnswered(run)` is the item of the last answer, for the
+  feedback; `conversationEnded` and `conversationResult` (`total` and
+  `rightAtFirstTry`) are the rest.
+  `applyConversation(progress, nodeId, run, day)` marks the conversation
+  done once the run has ended, counts its items for the day, each once, and
+  puts its node check into review (below). An item cannot be asked without
+  its talk, so a missed item is saved nowhere and is no weak point.
+  Un-marking works as for any node.
+- **A done conversation comes back in review** as a node check, with the
+  steps, gaps and settings of every node check: first due after 7 days, one
+  step on when every answer is right, back to the first step at the first
+  miss, and "needs another look" after two checks in a row with a miss.
+  - *What it asks.* The content pipeline makes the questions from the lines
+    (`conversationQuestions(lines)` in the learning engine, called by
+    `practice-data.ts`), into the conversation's practice file: one "hear
+    and choose" per line, whose four meanings are those of this line and of
+    three other lines, never two that read alike; one "hear and type" per
+    line of eight words at most; one "say it in German" per line. They are
+    the made questions of a grammar node ("Listening questions are made
+    questions" above), made from lines; each names its line (`line`, from
+    0). Nothing is recorded for them and no review record covers them.
+  - *The check* (`questionsOfConversationCheck` in `conversation.ts`, for a
+    `SessionSource` with `conversation: true`, which
+    `conversationSource(made)` builds) asks three of them from three
+    different lines, in this order: a line to hear and choose the meaning
+    of, a line to hear and type, a line to say in German. The dice choose the lines anew for each
+    check, and the first check asks them like every later one. A
+    conversation with no line of eight words at most gets a second "hear and
+    choose" in place of the line to type.
+  - *The speaker's voice.* A line has one recording, in its speaker's
+    voice (`SpokenLine`), so a question plays that file whatever voice the
+    learner chose.
+  - *What cannot be asked is left out, and nothing takes its place.* With
+    listening switched off the check asks the line to say in German only; in
+    simple German, which has no translation, the line to type only. That one
+    answer then decides the check (`waysOfConversationCheck`). In simple
+    German with listening switched off nothing of it can be asked, and
+    neither in simple German when the conversation has no line to type.
+    `reviewable(nodes, progress, asking)` then leaves the check out: the
+    tree does not count it, no session draws it, and it is never taken out
+    of review. It is counted and asked again as soon as the language or the
+    switch allows a question. When checks wait only for sound, the page
+    keeps the listening switch on screen and says that the rest is asked by
+    ear (`strings.restNeedsListening`).
+  - *A miss* of a line moves the check back and comes back once in the
+    session. It is no missed question of the conversation and no weak point:
+    a made question is in no pool. A line heard and answered right at the
+    first try is a sentence understood by ear.
+  - *Loading.* Today's practice loads the practice file of a conversation
+    and not its page file. The "report a problem" link of such a question
+    names the conversation and the line, counted from 1, as the link of a line does
+    (`ReportProblem.tsx`).
+  - Answering the items of a done conversation to the end once more leaves
+    its check where it stands and clears "needs another look". Un-marking
+    takes the check out of review. A conversation done before this existed
+    enters as the other older done nodes do ("Done nodes from before
+    review" above).
+- **A conversation in progress is kept on the device**
+  (`src/app/conversationInProgress.ts`), as a round is and beside it, under
+  a key of its own: the run after each answer, with whether the sound is
+  switched on. The page then opens on the item that was left, with the
+  options in the order they stood, until the items end or the learner
+  starts again. A run holds its items in every language, so changing the
+  language keeps the place. `keptConversation(saved, items)` in the engine
+  gives the run back only while its items are the conversation's items as
+  they are now.
+- **A finished chapter offers its conversation.** Where the "you can now"
+  line of a finished chapter stands (in the result of the test that
+  finished it, and on the progress page), a quiet link under it leads to the
+  chapter's conversation while that is published and not done
+  (`conversationToOffer(nodes, progress, chapter)`; `ConversationOffer` in
+  `ChapterFinished.tsx`). A chapter whose conversation is coming soon is
+  finished all the same, and offers none.
 - **Next recommended.** `nextRecommended(nodes, progress)` is the earliest
   node of the index that is published and not done, across kinds and levels.
   It recommends and locks nothing; prerequisites are shown on the node page
@@ -734,10 +930,11 @@ The rules are in the learning engine, like every rule. The tree
   first-visit steps while the learner has no progress, the backup suggestion
   once they have a milestone. A new note must not make a third panel there.
 - The panel of the next topic also holds today's practice while something is
-  due: the number of questions (`questionsDue(reviewable(nodes, progress),
-  today())`) and the button to `#/practice`. With nothing due the panel
-  shows only the next topic. It is one panel, and today's practice gets no
-  panel of its own.
+  due: the number of questions (`questionsDue(reviewable(nodes, progress,
+  asking), today())`, asked as a new visit asks: with listening on, in the
+  learner's language) and the button to `#/practice`. With nothing due the
+  panel shows only the next topic. It is one panel, and today's practice
+  gets no panel of its own.
 - A row of a topic, in the tree or in another list, is `NodeRow`
   (`src/app/NodeRow.tsx`). A done topic that needs another look
   (`needsAnotherLook`) carries those words in its row, inside the link to
@@ -763,14 +960,24 @@ questions before it is published (`pnpm review:pool`) is another thing.
   engine's `index.ts` like every rule. Pure functions: the day and the
   randomness are passed in. The saved misses, the words of the done
   vocabulary nodes and the node checks of the done grammar and phrases
-  nodes use it ("Saved misses and the weak points", "Word review", "Node
+  nodes and of the done conversations use it ("Saved misses and the weak points", "Word review", "Node
   checks" and "Today's practice" above): the progress keeps a `Review` for
   each, the weak-points page practises the misses, and today's practice
   asks what is due.
 - Three kinds of thing can be in review (`ReviewKind`): a word of a done
-  vocabulary node, the node check of a done grammar or phrases node, and a
-  missed question. Each has a `Review`: its step, the day it is due, and how
+  vocabulary node, the node check of a done grammar or phrases node or of
+  a done conversation, and a missed question. Each has a `Review`: its step, the day it is due, and how
   and on which day it was last answered (`last`, `lastOn`).
+- **The gaps in force: a learned thing comes back after 1, 7, 21 and 60
+  days, then every 120 days.** What was missed is due the next day; what was
+  not missed (a word that its round got right or did not ask, every node
+  check) is first due after 7 days. Spec #233 was written with a gap of 3
+  days after the first (1, 3, 7, 21, 60); the owner took it out on
+  2026-12-07, because the review load was over its bound with it (the
+  numbers are further down, and on issue #233). A change of the gaps is a
+  change of what a saved step means: it needs a new saved version with its
+  step in `UPGRADES` ("Tests and progress" above, and the top of
+  `src/progress-store/index.ts`).
 - `REVIEW_SETTINGS` is the one place for the settings: the gaps in days by
   step, the gap after the last step, the step at which something enters that
   was not missed, the questions per node check, the session size, and how
@@ -780,7 +987,7 @@ questions before it is published (`pnpm review:pool`) is another thing.
   `startSession`, `applySessionAnswer`, `applyPracticeAnswer`), so that the
   simulation can run the whole engine on other settings. Tests read the
   numbers from there; one test in `tests/learning-engine/review-schedule.test.ts`
-  and one in `review-session.test.ts` state them as spec #233 decided them.
+  and one in `review-session.test.ts` state them as they are in force.
 - `reviewed(review, 'right' | 'miss', day)` gives the next `Review`: right at
   the first try moves one step on, a miss goes back to the first step, and
   the next gap counts from the day of the answer. `nodeCheckEnteringReview`
@@ -797,7 +1004,19 @@ questions before it is published (`pnpm review:pool`) is another thing.
   counts the days). `answeredOutOfTurn(review, result, day)` is the rule for
   an answer that the schedule did not ask for, in a round or in practice of
   the weak points: a miss always counts, a right answer only for a weak
-  point and only on a later day than its last answer.
+  point and only on a later day than its last answer. The right answer that
+  takes a thing out of the weak points this way leaves it like a thing that
+  was not missed and enters review that day (due in 7 days, no `last`): no
+  review asked for that answer, so it makes nothing "known". A weak point
+  that today's practice asks on its day goes on through the steps
+  (`reviewed`): right after its 7 days, it is known and due in 21.
+- The step of a thing also says in which way it is asked: a word by its
+  meaning, by ear and into German in turn, a node check with "hear and
+  type" and "say it in German" in turn ("Today's practice" above). At the
+  last step the turn does not move on. With the gaps in force that is a
+  word asked by its meaning and a check that hears and types, every 120
+  days; with the gap of 3 days it was a word by ear and a check that says
+  it in German.
 - `dueOn(items, day)` is what is due, the most overdue first;
   `questionsDue` counts its questions, a node check as three;
   `drawSession(items, day, random)` is one session of today's practice: 30
@@ -812,19 +1031,61 @@ questions before it is published (`pnpm review:pool`) is another thing.
   `applyRoundAnswer`, `applyRound`, `drawSession`, `startSession`,
   `applySessionAnswer`) on pools of questions that say nothing, so its
   numbers follow whatever the app does. The head of the file says what it
-  leaves out (the made questions, second tries, rounds that are left).
+  leaves out (the made questions of the nodes with a pool, second tries,
+  rounds that are left).
+  **The conversations are counted.** A conversation is one of the learner's
+  nodes of a day (`startConversation`, `answerConversation`,
+  `applyConversation`), and its check comes back as three questions made
+  from lines that say nothing. `simulatedTree(nodes, chapters)` gives the
+  tree as spec #248 plans it: every chapter of grammar, vocabulary or
+  phrases ends with a conversation, and one that is not published yet is
+  counted as if it were, after the last published node of its chapter
+  (`conversationsToCome` says how many). So the load was known before the 70
+  were written; all 70 are published now, and none is added. The report says
+  how many of the done nodes are conversations
+  and how much of the average their checks bring
+  (`ReviewLoad.conversations`).
   `pnpm simulate:review-load` runs it on the real content with the
   learner of spec #233 (`SIX_MONTH_LEARNER`: two nodes a day for 180 days,
-  15% of all answers missed) and prints the questions due per day. Try other
-  settings before changing them: `--gaps 1,7,21,60`, `--after 180`,
+  15% of all answers missed) and prints the questions due per day, and
+  whether the average is under the bound. Try other
+  settings before changing them: `--gaps 1,3,7,21,60`, `--after 180`,
   `--first 7`, `--misses 0.2`, `--sessions 1` (the learner does one session a
   day and the rest stays due); the head of `review-load-cli.ts` lists all.
-- `tests/real-content/review-load.test.ts` holds the average under
-  `REVIEW_LOAD_BOUND`, a hundred questions a day. The gaps of spec #233 do
-  not meet it (about 150), so that test is marked `test.fails` and a second
-  test holds the settings proposed on #233. When the settings are decided:
-  change `REVIEW_SETTINGS`, take the `.fails` away, and delete the test of
-  the proposal.
+  `--written-only` leaves out the conversations that are still to be
+  written: none on the real content now, so it prints the same numbers.
+  `--conversations-beside` is a learner who does each conversation
+  beside the two nodes of the day (`Learner.conversationsBeside`): the same
+  way through the grammar, the words and the phrases as on a tree without
+  conversations, with the conversations on top. With a conversation as one
+  of the two nodes, the learner reaches fewer of the other nodes in 180
+  days (305 in place of 360), so that average is lower than the one
+  without conversations; read the two together. The command prints the
+  learner with the conversations beside under its report, every time
+  (`formatConversationsBeside`).
+- **The numbers** (seed 1; the average of the questions due per day over
+  the 180 days, bound: under 100):
+
+  | | Gaps in force: 1, 7, 21, 60 | With the gap of 3 days: 1, 3, 7, 21, 60 |
+  |---|---|---|
+  | Tree with the 70 conversations in, a conversation as one of the two nodes of the day | 81.3 (seeds 2 and 3: 81.8, 83.5) | 134.3 |
+  | … of that from the checks of conversations | 5.8 | 10.9 |
+  | … highest day, and month 6 | 210, and 130.9 a day | 280, and 213.3 a day |
+  | Tree while only the 3 samples of the conversations were published (`--written-only` then; today the tree as published is the first row) | 91.3 (seeds 2 and 3: 91.6, 93.8) | 145.9 |
+  | Conversations beside the two nodes (`--conversations-beside`) | **101.9, not under the bound** (seeds 2 and 3: 100.3, 99.4) | 162.6 |
+
+  The average hides the growth: in month 6 the learner of the first row
+  has 131 questions a day, more than four sessions of 30. And the learner
+  who keeps the old pace and does every conversation on top is at the
+  bound, not under it. The bound is held for the learner of spec #233 and
+  for no other.
+- `tests/real-content/review-load.test.ts` holds the average of the
+  settings in force under `REVIEW_LOAD_BOUND`, a hundred questions a day,
+  on two trees and with three seeds: the tree with the 70 conversations in,
+  and the tree as it is published (one and the same tree since all 70 are
+  published). A second test keeps the gaps with the
+  gap of 3 days over the bound, to say why that gap went. No test holds
+  the learner with the conversations beside.
 
 ## The original mock exams
 
@@ -911,7 +1172,8 @@ questions before it is published (`pnpm review:pool`) is another thing.
   a list of passages, whatever its kind, so a new kind of node becomes
   searchable by adding its passages in `passagesOf` there. Nothing in the app
   changes. Questions and the wrong half of a common mistake are left out on
-  purpose.
+  purpose. A conversation gives its lines, each with its translation, and
+  never its items.
 - A node that is coming soon has no search data and is found by its title,
   which the index has.
 - The overview data is built in `src/content-pipeline/overview-data.ts`. A
@@ -1023,6 +1285,15 @@ questions before it is published (`pnpm review:pool`) is another thing.
   and Jonas (Thorsten). B2 is the last level, so its
   line ends with the exam. A new fixture node of another kind goes there too,
   so that the counts of the levels above stay as their tests know them.
+  The fixture has two conversation nodes
+  (`tests/fixtures/content/nodes/conversation/`): the published
+  `conversation-fixture-basics` ends the A1 chapter "Fixture basics" (Anna
+  in Mia's voice and Tom in Klaus's, seven lines, four items in three
+  languages, two new words), and `conversation-fixture-set-phrases`, coming
+  soon, ends the B2 phrases chapter, so the round that finishes that chapter
+  finishes it with its conversation still to come. A pipeline test that
+  needs a conversation of another level or size makes one with
+  `conversationNode` in `tests/content-pipeline/fixture.ts`.
 - The fixture's mock exams are `tests/fixtures/content/mock-exams/`:
   `mock-exam-1` is published, with every part of Lesen and Hören in its
   format (short invented texts; Hören Teil 4 in all three voices), and
@@ -1031,6 +1302,23 @@ questions before it is published (`pnpm review:pool`) is another thing.
 - A journey that takes a practice task uses `tests/browser/taking-a-task.ts`
   with the part (`READING` or `LISTENING`); one that hears German records
   what plays with `listen` in `tests/browser/listening.ts`.
+- A journey that takes a conversation uses
+  `tests/browser/taking-a-conversation.ts`: it reads the lines and the answer
+  key from the fixture file (`fixtureConversation`) and tells which item is
+  on screen by its "report a problem" link (`itemOnScreen`). `answerItem`
+  answers the item on screen right or wrong and waits for the feedback
+  (`feedback(page)`: the page of a topic has a second status in its head, so
+  a conversation has its own), `goOnFromItem` goes on, and `answerItems`
+  plays the items to the result, answering each as told the first time and
+  right when it comes back. `recordingOf` is what the whole recording
+  plays, `openStep` opens a step, `linesShown` is the text where the page
+  shows it, and `startWithKeptConversation` opens the page on items that an
+  earlier visit left. `IN_PERSIAN` are the words of the page in Persian.
+  `tests/browser/conversation.spec.ts` holds the journeys, and
+  `conversation-in-review.spec.ts` those of a done conversation in today's
+  practice: they tell the line of a question by its German
+  (`questionOnScreen` knows the made questions of the fixture conversation)
+  and hold the file that plays against `recordingOf`.
 - A journey that begins with progress from earlier visits (done topics,
   questions that are due) uses `tests/browser/saved-progress.ts`:
   `progressWithMisses(day, { 'grammar-001': 3 })` builds it with the
@@ -1169,7 +1457,12 @@ questions before it is published (`pnpm review:pool`) is another thing.
 - A play button is `PlayButton` (`src/app/PlayButton.tsx`) given the `audio`
   of the German; an example with its button and translation is
   `SpokenExample`. It loads the file only when pressed, and one piece plays
-  at a time.
+  at a time. It plays at the speed of the recording, unless the page gives
+  another one (`PlaybackSpeed`): only the page of a conversation does, for
+  its slower switch. A page that starts a sound itself (the partner's line
+  in the speak step of a conversation) holds the sound with `useSound`,
+  starts it from the handler of the learner's own press, and shows it with
+  `SoundButton`.
 - A listening question plays the recording of its example or word, in the
   voice the learner chose: the made question carries the same `audio`. While
   it is answered the German is not on the page, so its button says "Listen"
@@ -1185,7 +1478,9 @@ questions before it is published (`pnpm review:pool`) is another thing.
   command generates it, the check asks for its file and the build ships it
   with no other change; a mock exam's lines are found the same way
   (`spokenInBundle`). Two speakers of a text may not share a voice, so Hören
-  Teil 4 uses all three.
+  Teil 4 uses all three. The lines of a conversation node are made the same
+  way (`compileConversationContent`): one file per line, in its speaker's
+  voice, Mia for the woman and Klaus for the man.
 - The voices are named at the foot of every page (`voiceCredit` in the
   strings): a credit, and a note that the German is said by a machine.
   Kerstin's and Eva K's licences asked for a credit of their datasets;

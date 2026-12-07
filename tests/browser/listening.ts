@@ -20,6 +20,11 @@ export function audioRequests(page: Page): string[] {
 export interface Heard {
   /** The files the browser played to their end, in order, as the path after the site's `content/` folder. */
   played: string[]
+  /**
+   * How each of these files was played, in the same order: its speed (1 is the speed of the recording), and whether
+   * the pitch was kept at that speed, so that a slower voice is still the same voice.
+   */
+  speeds: Array<{ rate: number; pitchKept: boolean }>
   /** What was given to the browser's built-in speech, which the app must never use. */
   builtInSpeech: string[]
 }
@@ -27,7 +32,7 @@ export interface Heard {
 /** Records what the page plays, and every use of the browser's built-in speech. Call it before the page loads. */
 export async function listen(page: Page): Promise<() => Promise<Heard>> {
   await page.addInitScript(() => {
-    const heard: Heard = { played: [], builtInSpeech: [] }
+    const heard: Heard = { played: [], speeds: [], builtInSpeech: [] }
     ;(window as unknown as { heard: Heard }).heard = heard
     // An element may play several files one after the other; it is listened to once.
     const listened = new WeakSet<HTMLMediaElement>()
@@ -38,6 +43,7 @@ export async function listen(page: Page): Promise<() => Promise<Heard>> {
         this.addEventListener('ended', () => {
           const path = new URL(this.currentSrc).pathname
           heard.played.push(path.match(/\/content\/(audio\/.+)$/)?.[1] ?? path)
+          heard.speeds.push({ rate: this.playbackRate, pitchKept: this.preservesPitch })
         })
       }
       return play.call(this)

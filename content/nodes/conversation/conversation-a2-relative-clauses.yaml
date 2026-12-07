@@ -1,0 +1,162 @@
+# Conversation of the chapter "Relative clauses": row 40 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a2-relative-clauses
+kind: conversation
+level: A2
+chapter: a2-relative-clauses
+status: published
+title:
+  en: "The bag left in the bus"
+  fa: "کیفی که در اتوبوس جا ماند"
+  de: "Die Tasche aus dem Bus"
+
+setting:
+  en: "Omid is at the lost property office of the bus company. He left his bag in the bus yesterday."
+  fa: "امید در دفتر اشیای گمشدهٔ شرکت اتوبوس‌رانی است. دیروز کیفش را در اتوبوس جا گذاشته است."
+  de: "Omid ist im Fundbüro von der Busfirma. Er hat gestern seine Tasche im Bus vergessen."
+
+speakers:
+  - { name: Omid, voice: klaus }
+  - { name: Frau im Fundbüro, voice: mia }
+
+lines:
+  - speaker: Omid
+    de: Guten Tag. Könnten Sie mir bitte helfen?
+    en: Good afternoon. Could you help me, please?
+    fa: روز بخیر. می‌شود لطفاً کمکم کنید؟
+  - speaker: Frau im Fundbüro
+    de: Guten Tag. Natürlich. Was haben Sie verloren?
+    en: Good afternoon. Of course. What have you lost?
+    fa: روز بخیر. البته. چه چیزی گم کرده‌اید؟
+  - speaker: Omid
+    de: Ich suche eine Tasche, die ich gestern im Bus vergessen habe.
+    en: I am looking for a bag that I left in the bus yesterday.
+    fa: دنبال کیفی می‌گردم که دیروز در اتوبوس جا گذاشته‌ام.
+  - speaker: Frau im Fundbüro
+    de: Welcher Bus war das?
+    en: Which bus was that?
+    fa: کدام اتوبوس بود؟
+  - speaker: Omid
+    de: Der Bus, der um halb fünf zum Bahnhof fährt.
+    en: The bus that goes to the station at half past four.
+    fa: اتوبوسی که ساعت چهار و نیم به ایستگاه قطار می‌رود.
+  - speaker: Frau im Fundbüro
+    de: Und wie sieht Ihre Tasche aus?
+    en: And what does your bag look like?
+    fa: کیفتان چه شکلی است؟
+  - speaker: Omid
+    de: Sie ist schwarz und nicht sehr groß. In der Tasche ist ein Schlüssel, der meiner Chefin gehört.
+    en: It is black and not very big. In the bag there is a key that belongs to my boss.
+    fa: سیاه است و خیلی بزرگ نیست. داخلش کلیدی هست که مال رئیسم است.
+  - speaker: Frau im Fundbüro
+    de: Gestern hat ein Fahrer zwei Taschen gebracht. Ist das hier die Tasche, die Sie suchen?
+    en: Yesterday a driver brought two bags. Is this the bag you are looking for?
+    fa: دیروز یک راننده دو کیف آورد. این همان کیفی است که دنبالش می‌گردید؟
+  - speaker: Omid
+    de: Nein, die ist zu groß. Aber die andere Tasche dort gehört mir!
+    en: No, that one is too big. But the other bag over there belongs to me!
+    fa: نه، این خیلی بزرگ است. ولی آن کیف دیگر مال من است!
+  - speaker: Frau im Fundbüro
+    de: Sind Sie sicher? Was ist noch in der Tasche?
+    en: Are you sure? What else is in the bag?
+    fa: مطمئن هستید؟ دیگر چه چیزی در کیف هست؟
+  - speaker: Omid
+    de: Ein Buch, das ich für meinen Deutschkurs brauche.
+    en: A book that I need for my German course.
+    fa: کتابی که برای کلاس آلمانی‌ام لازم دارم.
+  - speaker: Frau im Fundbüro
+    de: Richtig, das Buch ist da. Und der Schlüssel, der in der Tasche war, liegt hier im Schrank.
+    en: Correct, the book is there. And the key that was in the bag is here in the cupboard.
+    fa: درست است، کتاب هست. کلیدی هم که در کیف بود، این‌جا در کمد است.
+  - speaker: Omid
+    de: Vielen Dank! Den Schlüssel brauche ich heute noch.
+    en: Thank you very much! I still need the key today.
+    fa: خیلی ممنون! کلید را همین امروز لازم دارم.
+  - speaker: Frau im Fundbüro
+    de: Gern. Bitte unterschreiben Sie hier.
+    en: You are welcome. Please sign here.
+    fa: خواهش می‌کنم. لطفاً این‌جا را امضا کنید.
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: When does Omid's bus go to the station?
+      fa: اتوبوس امید چه ساعتی به ایستگاه قطار می‌رود؟
+      de: Wann fährt Omids Bus zum Bahnhof?
+    options:
+      - { en: At half past four, fa: ساعت چهار و نیم, de: Um halb fünf }
+      - { en: At half past five, fa: ساعت پنج و نیم, de: Um halb sechs }
+      - { en: At five o'clock, fa: ساعت پنج, de: Um fünf Uhr }
+    answer: Um halb fünf
+    line: 5
+    explanation:
+      en: Omid says *Der Bus, der um halb fünf zum Bahnhof fährt.* In German *halb fünf* is half past four.
+      fa: امید می‌گوید *Der Bus, der um halb fünf zum Bahnhof fährt.* در آلمانی *halb fünf* یعنی ساعت چهار و نیم.
+      de: Omid sagt *Der Bus, der um halb fünf zum Bahnhof fährt.* Das ist eine halbe Stunde vor fünf Uhr.
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: What does Omid's bag look like?
+      fa: کیف امید چه شکلی است؟
+      de: Wie sieht Omids Tasche aus?
+    options:
+      - { en: Black and not very big, fa: سیاه و نه خیلی بزرگ, de: Schwarz und nicht sehr groß }
+      - { en: Black and very big, fa: سیاه و خیلی بزرگ, de: Schwarz und sehr groß }
+      - { en: Brown and small, fa: قهوه‌ای و کوچک, de: Braun und klein }
+    answer: Schwarz und nicht sehr groß
+    line: 7
+    explanation:
+      en: Omid says *Sie ist schwarz und nicht sehr groß.* The first bag that the woman shows him is too big.
+      fa: امید می‌گوید *Sie ist schwarz und nicht sehr groß.* اولین کیفی که خانم به او نشان می‌دهد خیلی بزرگ است.
+      de: Omid sagt *Sie ist schwarz und nicht sehr groß.* Die erste Tasche, die die Frau ihm zeigt, ist zu groß.
+  - id: i3
+    type: richtig-falsch
+    prompt:
+      en: A driver brought two bags yesterday.
+      fa: دیروز یک راننده دو کیف آورده است.
+      de: Ein Fahrer hat gestern zwei Taschen gebracht.
+    answer: true
+    line: 8
+    explanation:
+      en: The woman says *Gestern hat ein Fahrer zwei Taschen gebracht.* One of the two belongs to Omid.
+      fa: خانم می‌گوید *Gestern hat ein Fahrer zwei Taschen gebracht.* یکی از این دو کیف مال امید است.
+      de: Die Frau sagt *Gestern hat ein Fahrer zwei Taschen gebracht.* Eine von den beiden gehört Omid.
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: The first bag that the woman shows belongs to Omid.
+      fa: اولین کیفی که خانم نشان می‌دهد مال امید است.
+      de: Die erste Tasche, die die Frau zeigt, gehört Omid.
+    answer: false
+    line: 9
+    explanation:
+      en: Omid says *Nein, die ist zu groß.* The other bag belongs to him.
+      fa: امید می‌گوید *Nein, die ist zu groß.* آن کیف دیگر مال اوست.
+      de: Omid sagt *Nein, die ist zu groß.* Die andere Tasche gehört ihm.
+  - id: i5
+    type: multiple-choice
+    prompt:
+      en: Where is the key now?
+      fa: کلید حالا کجاست؟
+      de: Wo ist der Schlüssel jetzt?
+    options:
+      - { en: In the cupboard, fa: در کمد, de: Im Schrank }
+      - { en: In the bag, fa: در کیف, de: In der Tasche }
+      - { en: In the bus, fa: در اتوبوس, de: Im Bus }
+    answer: Im Schrank
+    line: 12
+    explanation:
+      en: The woman says *Und der Schlüssel, der in der Tasche war, liegt hier im Schrank.* It was in the bag, and now it is in the cupboard.
+      fa: خانم می‌گوید *Und der Schlüssel, der in der Tasche war, liegt hier im Schrank.* کلید قبلاً در کیف بود و حالا در کمد است.
+      de: Die Frau sagt *Und der Schlüssel, der in der Tasche war, liegt hier im Schrank.* Er war in der Tasche, jetzt ist er im Schrank.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: c4897203
+      i2: 2997e0c9
+      i3: 5a47e5b8
+      i4: c0b1b7cf
+      i5: c1dce19a

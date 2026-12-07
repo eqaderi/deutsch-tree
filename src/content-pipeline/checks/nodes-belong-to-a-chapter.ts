@@ -1,6 +1,11 @@
 import { CHAPTERS_FILE, type ContentCheck, type ContentProblem, problemIn } from './check.ts'
 
-/** Every node names a chapter of the chapter list, and has that chapter's level and kind. */
+/**
+ * Every node names a chapter of the chapter list, and has that chapter's
+ * level and kind. A conversation has its chapter's level and no chapter of
+ * its own kind: it ends a chapter of grammar, vocabulary or phrases. An
+ * exam-part chapter has none; the exam parts have their own tasks.
+ */
 export const nodesBelongToAChapter: ContentCheck = ({ nodes, chapters }) => {
   if (chapters === null) return []
 
@@ -27,7 +32,16 @@ export const nodesBelongToAChapter: ContentCheck = ({ nodes, chapters }) => {
         }),
       )
     }
-    if (node.kind !== chapter.kind) {
+    if (node.kind === 'conversation') {
+      if (chapter.kind === 'exam-part') {
+        problems.push(
+          problemIn(checked, {
+            where: 'chapter',
+            message: `"${chapter.id}" is an exam-part chapter: only a chapter of grammar, vocabulary or phrases ends with a conversation`,
+          }),
+        )
+      }
+    } else if (node.kind !== chapter.kind) {
       problems.push(
         problemIn(checked, {
           where: 'kind',

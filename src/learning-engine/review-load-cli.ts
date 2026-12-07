@@ -10,12 +10,23 @@
  * Other options: --days, --nodes (per day), --session-size, --check (questions per node check),
  * --seed, --content <folder>. The settings in force are `REVIEW_SETTINGS` in review.ts.
  *
+ * The tree is the tree as spec #248 plans it: every chapter of grammar, vocabulary or phrases ends
+ * with a conversation, and one that is not published yet is counted as if it were (`simulatedTree`).
+ *   node src/learning-engine/review-load-cli.ts --written-only      only what is published, as a learner finds it today
+ *   node src/learning-engine/review-load-cli.ts --conversations-beside
+ *                                                                   a conversation takes none of the day's places: the
+ *                                                                   learner does as much else as without conversations
+ * Without that option, the report ends with the short report of that learner (`formatConversationsBeside`):
+ * the bound is not held for it, and the number is printed as it is.
+ *
  * Exits with status 1 when the content has errors.
  */
 import { parseArgs } from 'node:util'
 import { compileContent, formatReport } from '../content-pipeline/index.ts'
 import { REVIEW_SETTINGS, type ReviewSettings } from './review.ts'
 import {
+  conversationsToCome,
+  formatConversationsBeside,
   formatReviewLoad,
   type Learner,
   repeatableRandom,
@@ -37,6 +48,8 @@ const { values } = parseArgs({
     check: { type: 'string' },
     'session-size': { type: 'string' },
     seed: { type: 'string', default: '1' },
+    'written-only': { type: 'boolean', default: false },
+    'conversations-beside': { type: 'boolean', default: false },
   },
 })
 
@@ -71,6 +84,7 @@ const learner: Learner = {
   nodesPerDay: numberOf(values.nodes, SIX_MONTH_LEARNER.nodesPerDay),
   missShare: numberOf(values.misses, SIX_MONTH_LEARNER.missShare),
   ...(values.sessions === undefined ? {} : { sessionsPerDay: numberOf(values.sessions, 0) }),
+  ...(values['conversations-beside'] ? { conversationsBeside: true } : {}),
 }
 
 const { report, bundle } = await compileContent(values.content)
@@ -78,9 +92,22 @@ if (!bundle) {
   console.log(formatReport(report))
   process.exitCode = 1
 } else {
-  const tree = simulatedTree(bundle.nodes)
+  // The tree as it is planned: a conversation that is still to be written is counted as if it were there.
+  const tree = simulatedTree(bundle.nodes, values['written-only'] ? undefined : bundle.index.chapters)
   const words = tree.reduce((total, node) => total + (node.kind === 'vocabulary' ? node.words : 0), 0)
+  const toCome = conversationsToCome(tree, bundle.nodes)
   const load = simulateReviewLoad(tree, learner, repeatableRandom(numberOf(values.seed, 1)), settings)
-  console.log(`The tree: ${tree.length} published nodes, ${words} words`)
+  console.log(`The tree: ${tree.length - toCome} published nodes, ${words} words`)
+  if (toCome > 0) {
+    console.log(
+      `  and ${toCome} conversations that are still to be written, each counted after the last topic of its chapter (${tree.length} nodes); --written-only leaves them out`,
+    )
+  }
   console.log(formatReviewLoad(load, learner, settings))
+  // The learner who does every conversation on top of the day's nodes, with the same dice.
+  if (!learner.conversationsBeside && tree.some((node) => node.kind === 'conversation')) {
+    const beside = { ...learner, conversationsBeside: true }
+    const loadBeside = simulateReviewLoad(tree, beside, repeatableRandom(numberOf(values.seed, 1)), settings)
+    console.log(`\n${formatConversationsBeside(loadBeside)}`)
+  }
 }

@@ -5,10 +5,12 @@ import {
   changeNode,
   changeReviewedNode,
   EXAM_PART,
+  errorsOf,
   fixtureContentWith,
   GLOSSARY,
   type LooseNode,
   PUBLISHED,
+  warningsOfTheFixture,
 } from './fixture.ts'
 
 // In the fixture, grammar-102 writes its rule as a main point plus points.
@@ -31,7 +33,7 @@ test('a rule of four sentences is an error: nothing is compiled', async () => {
   const { report, bundle } = await compileContent(content)
 
   expect(report.ok).toBe(false)
-  expect(report.warnings).toEqual([])
+  expect(report.warnings).toEqual(await warningsOfTheFixture())
   expect(report.errors).toEqual([
     {
       severity: 'error',
@@ -63,11 +65,11 @@ test('the printed report lists a long paragraph with the other errors, with a co
   })
 
   const longParagraph = `ERROR node grammar-001 (${PUBLISHED} at explanations.en.rule): 4 sentences in one paragraph; a paragraph or point has at most 3. Keep the main point short and put the details in points of their own`
-  expect(formatReport((await compileContent(alone)).report).split('\n')).toEqual([
+  expect(formatReport(errorsOf((await compileContent(alone)).report)).split('\n')).toEqual([
     longParagraph,
     'Content has 1 error. Nothing was compiled.',
   ])
-  expect(formatReport((await compileContent(withAnother)).report).split('\n')).toEqual([
+  expect(formatReport(errorsOf((await compileContent(withAnother)).report)).split('\n')).toEqual([
     `ERROR node grammar-002 (${COMING_SOON} at prerequisites[0]): points nowhere: there is no node "grammar-099"`,
     longParagraph,
     'Content has 2 errors. Nothing was compiled.',
@@ -196,7 +198,7 @@ test.each(everyText)('%s of four sentences is an error', async (_, file, change,
 
   const { report } = await compileContent(content)
 
-  expect(report.warnings).toEqual([])
+  expect(report.warnings).toEqual(await warningsOfTheFixture())
   expect(report.errors).toEqual([
     expect.objectContaining({ severity: 'error', file, ...place, message: expect.stringContaining('4 sentences') }),
   ])
@@ -212,7 +214,7 @@ test('a glossary explanation of four sentences is an error, in English and in Pe
 
   const { report } = await compileContent(content)
 
-  expect(report.warnings).toEqual([])
+  expect(report.warnings).toEqual(await warningsOfTheFixture())
   expect(report.errors).toEqual([
     {
       severity: 'error',

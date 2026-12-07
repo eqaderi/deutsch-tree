@@ -1,0 +1,129 @@
+# Conversation of the chapter "Adjectives": row 19 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a1-adjectives
+kind: conversation
+level: A1
+chapter: a1-adjectives
+status: published
+title:
+  en: "A jacket for the winter"
+  fa: "کاپشن زمستانی"
+  de: "Eine Jacke für den Winter"
+
+setting:
+  en: "Tara is in a department store in the town centre. She is looking for a winter jacket and talks to a salesman."
+  fa: "تارا در فروشگاه بزرگی در مرکز شهر است. دنبال کاپشن زمستانی می‌گردد و با فروشنده حرف می‌زند."
+  de: "Tara ist in einem Kaufhaus im Stadtzentrum. Sie sucht eine Winterjacke und spricht mit einem Verkäufer."
+
+speakers:
+  - { name: Tara, voice: mia }
+  - { name: Verkäufer, voice: klaus }
+
+lines:
+  - speaker: Verkäufer
+    de: Guten Tag. Kann ich Ihnen helfen?
+    en: Good afternoon. Can I help you?
+    fa: روز بخیر. می‌توانم کمکتان کنم؟
+  - speaker: Tara
+    de: Ja, bitte. Ich suche eine Jacke für den Winter.
+    en: Yes, please. I am looking for a jacket for the winter.
+    fa: بله، لطفاً. دنبال یک کاپشن برای زمستان می‌گردم.
+  - speaker: Verkäufer
+    de: Diese Jacke hier ist sehr warm. Gefällt sie Ihnen?
+    en: This jacket here is very warm. Do you like it?
+    fa: این کاپشن خیلی گرم است. از آن خوشتان می‌آید؟
+  - speaker: Tara
+    de: Sie ist schön, aber sie ist mir zu groß.
+    en: It is nice, but it is too big for me.
+    fa: قشنگ است، ولی برای من بیش از اندازه بزرگ است.
+  - speaker: Verkäufer
+    de: Und die hier? Sie ist nicht so groß.
+    en: And this one here? It is not so big.
+    fa: این یکی چطور؟ این‌قدر بزرگ نیست.
+  - speaker: Tara
+    de: Die gefällt mir besser. Was kostet sie?
+    en: I like that one better. What does it cost?
+    fa: از این یکی بیشتر خوشم می‌آید. قیمتش چند است؟
+  - speaker: Verkäufer
+    de: Sie kostet neunzig Euro.
+    en: It costs ninety euros.
+    fa: قیمتش نود یورو است.
+  - speaker: Tara
+    de: Das ist mir leider zu teuer. Haben Sie noch mehr Jacken?
+    en: Unfortunately that is too expensive for me. Do you have more jackets?
+    fa: متأسفانه برای من بیش از اندازه گران است. کاپشن‌های دیگری هم دارید؟
+  - speaker: Verkäufer
+    de: Ja, im dritten Stock. Welche Farbe mögen Sie am liebsten?
+    en: Yes, on the third floor. Which colour do you like best?
+    fa: بله، در طبقهٔ سوم. چه رنگی را بیشتر از همه دوست دارید؟
+  - speaker: Tara
+    de: Am liebsten mag ich Blau. Vielen Dank!
+    en: I like blue best. Thank you very much!
+    fa: آبی را بیشتر از همه دوست دارم. خیلی ممنون!
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: What does Tara say about the first jacket?
+      fa: تارا دربارهٔ کاپشن اول چه می‌گوید؟
+      de: Was sagt Tara über die erste Jacke?
+    options:
+      - { en: It is too big., fa: بیش از اندازه بزرگ است., de: Sie ist zu groß. }
+      - { en: It is too expensive., fa: بیش از اندازه گران است., de: Sie ist zu teuer. }
+      - { en: It is not nice., fa: قشنگ نیست., de: Sie ist nicht schön. }
+    answer: Sie ist zu groß.
+    line: 4
+    explanation:
+      en: Tara says *Sie ist schön, aber sie ist mir zu groß.* It is the second jacket that is too expensive.
+      fa: تارا می‌گوید *Sie ist schön, aber sie ist mir zu groß.* کاپشن دوم است که بیش از اندازه گران است.
+      de: Tara sagt *Sie ist schön, aber sie ist mir zu groß.* Zu teuer ist die zweite Jacke.
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: What does the second jacket cost?
+      fa: قیمت کاپشن دوم چند است؟
+      de: Was kostet die zweite Jacke?
+    options:
+      - { en: Ninety euros, fa: نود یورو, de: Neunzig Euro }
+      - { en: Nineteen euros, fa: نوزده یورو, de: Neunzehn Euro }
+      - { en: Sixty euros, fa: شصت یورو, de: Sechzig Euro }
+    answer: Neunzig Euro
+    line: 7
+    explanation:
+      en: The salesman says *Sie kostet neunzig Euro.* The number *neunzig* is 90, and *neunzehn* is 19.
+      fa: فروشنده می‌گوید *Sie kostet neunzig Euro.* عدد *neunzig* یعنی ۹۰ و *neunzehn* یعنی ۱۹.
+      de: Der Verkäufer sagt *Sie kostet neunzig Euro.* Das sind 90 Euro, nicht 19.
+  - id: i3
+    type: richtig-falsch
+    prompt:
+      en: There are more jackets on the second floor.
+      fa: در طبقهٔ دوم کاپشن‌های دیگری هست.
+      de: Im zweiten Stock gibt es noch mehr Jacken.
+    answer: false
+    line: 9
+    explanation:
+      en: Tara asks for more jackets, and the salesman says *Ja, im dritten Stock.* That is the third floor.
+      fa: تارا کاپشن‌های دیگری می‌خواهد و فروشنده می‌گوید *Ja, im dritten Stock.* یعنی طبقهٔ سوم.
+      de: Tara fragt nach mehr Jacken, und der Verkäufer sagt *Ja, im dritten Stock.*
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: Tara likes blue best.
+      fa: تارا رنگ آبی را بیشتر از همه دوست دارد.
+      de: Tara mag Blau am liebsten.
+    answer: true
+    line: 10
+    explanation:
+      en: Tara says *Am liebsten mag ich Blau.* With *am liebsten* you name what you like most of all.
+      fa: تارا می‌گوید *Am liebsten mag ich Blau.* با *am liebsten* چیزی را می‌گویید که بیشتر از همه دوست دارید.
+      de: Tara sagt *Am liebsten mag ich Blau.*
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 88e5a7eb
+      i2: 51f37484
+      i3: b651419e
+      i4: d7d1abc7

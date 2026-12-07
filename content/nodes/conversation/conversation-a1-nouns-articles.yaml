@@ -1,0 +1,148 @@
+# Conversation of the chapter "Nouns and articles": row 4 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a1-nouns-articles
+kind: conversation
+level: A1
+chapter: a1-nouns-articles
+status: published
+title:
+  en: "In the garden with Herr Jansen's dog"
+  fa: "در باغچه با سگ آقای یانسن"
+  de: "Im Garten mit Herrn Jansens Hund"
+
+setting:
+  en: "Tara meets Herr Jansen and his dog Fiete in the garden behind the house. Herr Jansen is the neighbour of Tara's family."
+  fa: "تارا در باغچهٔ پشت خانه آقای یانسن و سگش فیته را می‌بیند. آقای یانسن همسایهٔ خانوادهٔ تارا است."
+  de: "Tara trifft Herrn Jansen und seinen Hund Fiete im Garten hinter dem Haus. Herr Jansen ist der Nachbar von Taras Familie."
+
+speakers:
+  - { name: Tara, voice: mia }
+  - { name: Herr Jansen, voice: klaus }
+
+lines:
+  - speaker: Tara
+    de: Guten Tag, Herr Jansen! Ist das Ihr Hund?
+    en: Good day, Herr Jansen! Is that your dog?
+    fa: روز به‌خیر، آقای یانسن! این سگ شماست؟
+  - speaker: Herr Jansen
+    de: Hallo, Tara! Ja, das ist Fiete.
+    en: Hello, Tara! Yes, this is Fiete.
+    fa: سلام، تارا! بله، این فیته است.
+  - speaker: Tara
+    de: Der Hund ist schön. Haben Sie auch eine Katze?
+    en: The dog is lovely. Do you have a cat too?
+    fa: سگ قشنگی است. گربه هم دارید؟
+  - speaker: Herr Jansen
+    de: Nein, ich habe keine Katze. Ich habe nur Fiete.
+    en: No, I have no cat. I only have Fiete.
+    fa: نه، گربه ندارم. فقط فیته را دارم.
+  - speaker: Tara
+    de: Was ist das dort? Sind das Äpfel?
+    en: What is that over there? Are those apples?
+    fa: آن‌جا چیست؟ آن‌ها سیب هستند؟
+  - speaker: Herr Jansen
+    de: Nein, das sind keine Äpfel. Das sind Birnen.
+    en: No, those are not apples. Those are pears.
+    fa: نه، آن‌ها سیب نیستند. گلابی هستند.
+  - speaker: Tara
+    de: Birnen, danke! Das Wort ist neu für mich.
+    en: Pears, thank you! The word is new to me.
+    fa: گلابی، ممنون! این کلمه برایم تازه است.
+  - speaker: Herr Jansen
+    de: Du lernst schnell, Tara. Was sind deine Eltern von Beruf?
+    en: You learn fast, Tara. What do your parents do for a living?
+    fa: زود یاد می‌گیری، تارا. شغل پدر و مادرت چیست؟
+  - speaker: Tara
+    de: Mein Vater ist Automechaniker und meine Mutter ist Krankenpflegerin. Und Sie?
+    en: My father is a car mechanic and my mother is a nurse. And you?
+    fa: پدرم مکانیک ماشین است و مادرم پرستار. شما چطور؟
+  - speaker: Herr Jansen
+    de: Ich bin Koch. Aber jetzt koche ich nur noch zu Hause.
+    en: I am a cook. But now I only cook at home.
+    fa: من آشپزم. ولی حالا دیگر فقط در خانه آشپزی می‌کنم.
+
+newWords:
+  - word: Wort
+    meaning:
+      en: word
+      fa: کلمه
+    definition: Ein Satz hat viele davon, zum Beispiel „Hund“ und „Garten“.
+  - word: Automechaniker
+    meaning:
+      en: car mechanic
+      fa: مکانیک ماشین
+    definition: ein Mann, der Autos repariert
+  - word: Krankenpflegerin
+    meaning:
+      en: nurse (a woman)
+      fa: پرستار (زن)
+    definition: eine Frau, die im Krankenhaus kranken Menschen hilft
+
+names: [Fiete]
+
+items:
+  - id: i1
+    type: richtig-falsch
+    prompt:
+      en: Herr Jansen has a cat.
+      fa: آقای یانسن گربه دارد.
+      de: Herr Jansen hat eine Katze.
+    answer: false
+    line: 4
+    explanation:
+      en: Herr Jansen says *Nein, ich habe keine Katze.* He has only his dog, Fiete.
+      fa: آقای یانسن می‌گوید *Nein, ich habe keine Katze.* او فقط سگش، فیته، را دارد.
+      de: Herr Jansen sagt *Nein, ich habe keine Katze.* Er hat nur den Hund Fiete.
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: Which fruit is there in the garden?
+      fa: در باغچه چه میوه‌ای هست؟
+      de: Welches Obst gibt es im Garten?
+    options:
+      - { en: Apples, fa: سیب, de: Äpfel }
+      - { en: Pears, fa: گلابی, de: Birnen }
+      - { en: Tomatoes, fa: گوجه‌فرنگی, de: Tomaten }
+    answer: Birnen
+    line: 6
+    explanation:
+      en: Tara asks *Sind das Äpfel?* and Herr Jansen answers *Nein, das sind keine Äpfel. Das sind Birnen.*
+      fa: تارا می‌پرسد *Sind das Äpfel?* و آقای یانسن جواب می‌دهد *Nein, das sind keine Äpfel. Das sind Birnen.*
+      de: Tara fragt *Sind das Äpfel?* und Herr Jansen antwortet *Nein, das sind keine Äpfel. Das sind Birnen.*
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: What is Tara's mother by profession?
+      fa: شغل مادر تارا چیست؟
+      de: Was ist Taras Mutter von Beruf?
+    options:
+      - { en: A nurse, fa: پرستار, de: Krankenpflegerin }
+      - { en: A cook, fa: آشپز, de: Köchin }
+      - { en: A teacher, fa: معلم, de: Lehrerin }
+    answer: Krankenpflegerin
+    line: 9
+    explanation:
+      en: Tara says *Mein Vater ist Automechaniker und meine Mutter ist Krankenpflegerin.* A profession after *sein* has no article.
+      fa: تارا می‌گوید *Mein Vater ist Automechaniker und meine Mutter ist Krankenpflegerin.* شغل بعد از *sein* بدون *ein* یا *eine* می‌آید.
+      de: Tara sagt *Mein Vater ist Automechaniker und meine Mutter ist Krankenpflegerin.* Ein Beruf nach *sein* hat keinen Artikel.
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: Herr Jansen is a car mechanic by profession.
+      fa: شغل آقای یانسن مکانیک ماشین است.
+      de: Herr Jansen ist Automechaniker von Beruf.
+    answer: false
+    line: 10
+    explanation:
+      en: Herr Jansen says *Ich bin Koch.* The car mechanic is Tara's father.
+      fa: آقای یانسن می‌گوید *Ich bin Koch.* مکانیک ماشین پدر تارا است.
+      de: Herr Jansen sagt *Ich bin Koch.* Automechaniker ist Taras Vater.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: c873c5c9
+      i2: 3fabb7da
+      i3: a89b9c01
+      i4: e4759780

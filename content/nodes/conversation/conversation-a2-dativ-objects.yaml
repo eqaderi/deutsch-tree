@@ -1,0 +1,163 @@
+# Conversation of the chapter "Dativ, objects and their order": row 24 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a2-dativ-objects
+kind: conversation
+level: A2
+chapter: a2-dativ-objects
+status: published
+title:
+  en: "A parcel to Köln"
+  fa: "بسته‌ای برای کلن"
+  de: "Ein Paket nach Köln"
+
+setting:
+  en: "Omid is at the post office. He wants to send a birthday present to his brother's daughter in Köln."
+  fa: "امید در ادارهٔ پست است. می‌خواهد برای دختر برادرش در کلن هدیهٔ تولد بفرستد."
+  de: "Omid ist auf der Post. Er möchte der Tochter von seinem Bruder in Köln ein Geburtstagsgeschenk schicken."
+
+speakers:
+  - { name: Omid, voice: klaus }
+  - { name: Frau am Schalter, voice: mia }
+
+lines:
+  - speaker: Omid
+    de: Guten Tag. Ich möchte ein Paket nach Köln schicken.
+    en: Hello. I would like to send a parcel to Köln.
+    fa: روز بخیر. می‌خواهم بسته‌ای به کلن بفرستم.
+  - speaker: Frau am Schalter
+    de: Guten Tag. Dann gebe ich Ihnen dieses Formular.
+    en: Hello. Then I will give you this form.
+    fa: روز بخیر. پس این فرم را به شما می‌دهم.
+  - speaker: Omid
+    de: Danke. Können Sie mir das Formular erklären?
+    en: Thank you. Can you explain the form to me?
+    fa: ممنون. می‌توانید این فرم را برایم توضیح بدهید؟
+  - speaker: Frau am Schalter
+    de: Natürlich, ich erkläre es Ihnen. Oben steht der Absender, also Ihre Adresse.
+    en: Of course, I will explain it to you. The sender goes at the top, that is your address.
+    fa: البته، برایتان توضیح می‌دهم. بالا جای فرستنده است، یعنی نشانی شما.
+  - speaker: Omid
+    de: Ach so. Und unten schreibe ich die Adresse in Köln?
+    en: Oh, I see. And at the bottom I write the address in Köln?
+    fa: آهان. و پایین نشانی کلن را می‌نویسم؟
+  - speaker: Frau am Schalter
+    de: Genau. Das ist der Empfänger.
+    en: Exactly. That is the recipient.
+    fa: دقیقاً. آن گیرنده است.
+  - speaker: Omid
+    de: Das Paket ist für die Tochter von meinem Bruder. Sie hat nächsten Freitag Geburtstag.
+    en: The parcel is for my brother's daughter. Her birthday is next Friday.
+    fa: بسته برای دختر برادرم است. جمعهٔ آینده تولدش است.
+  - speaker: Frau am Schalter
+    de: Kein Problem. Das Paket ist am Mittwoch in Köln.
+    en: No problem. The parcel will be in Köln on Wednesday.
+    fa: مشکلی نیست. بسته چهارشنبه به کلن می‌رسد.
+  - speaker: Omid
+    de: Sehr gut. Und was kostet das?
+    en: Very good. And what does it cost?
+    fa: خیلی خوب. قیمتش چقدر است؟
+  - speaker: Frau am Schalter
+    de: Sieben Euro fünfzig. Zahlen Sie bar oder mit Karte?
+    en: Seven euros fifty. Are you paying in cash or by card?
+    fa: هفت یورو و پنجاه سنت. نقد پرداخت می‌کنید یا با کارت؟
+  - speaker: Omid
+    de: Bar, bitte. Hier sind zehn Euro.
+    en: In cash, please. Here are ten euros.
+    fa: نقد، لطفاً. بفرمایید، ده یورو.
+  - speaker: Frau am Schalter
+    de: Danke. Sie bekommen zwei Euro fünfzig zurück. Auf Wiedersehen!
+    en: Thank you. You get two euros fifty back. Goodbye!
+    fa: ممنون. دو یورو و پنجاه سنت به شما برمی‌گردد. خدانگهدار!
+
+newWords:
+  - word: Paket
+    meaning:
+      en: parcel
+      fa: بستهٔ پستی
+    definition: Sachen in einem Karton. Man schickt sie mit der Post.
+
+names: [Köln]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: What does Omid write at the top of the form?
+      fa: امید بالای فرم چه می‌نویسد؟
+      de: Was schreibt Omid oben auf das Formular?
+    options:
+      - { en: His own address, fa: نشانی خودش, de: Seine Adresse }
+      - { en: The address in Köln, fa: نشانی کلن, de: Die Adresse in Köln }
+      - { en: The price, fa: قیمت, de: Den Preis }
+    answer: Seine Adresse
+    line: 4
+    explanation:
+      en: The woman says *Oben steht der Absender, also Ihre Adresse.* The sender is Omid, so his address goes at the top.
+      fa: خانم می‌گوید *Oben steht der Absender, also Ihre Adresse.* فرستنده امید است، پس نشانی خودش بالا می‌آید.
+      de: Die Frau sagt *Oben steht der Absender, also Ihre Adresse.* Der Absender ist Omid, also steht seine Adresse oben.
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: Omid's brother has his birthday next Friday.
+      fa: جمعهٔ آینده تولد برادر امید است.
+      de: Omids Bruder hat nächsten Freitag Geburtstag.
+    answer: false
+    line: 7
+    explanation:
+      en: Omid says *Das Paket ist für die Tochter von meinem Bruder. Sie hat nächsten Freitag Geburtstag.* It is the daughter's birthday, not the brother's.
+      fa: امید می‌گوید *Das Paket ist für die Tochter von meinem Bruder. Sie hat nächsten Freitag Geburtstag.* تولد دختر برادرش است، نه خود برادرش.
+      de: Omid sagt *Das Paket ist für die Tochter von meinem Bruder. Sie hat nächsten Freitag Geburtstag.* Die Tochter hat Geburtstag, nicht der Bruder.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: When will the parcel be in Köln?
+      fa: بسته چه روزی به کلن می‌رسد؟
+      de: Wann ist das Paket in Köln?
+    options:
+      - { en: On Wednesday, fa: چهارشنبه, de: Am Mittwoch }
+      - { en: On Friday, fa: جمعه, de: Am Freitag }
+      - { en: On Monday, fa: دوشنبه, de: Am Montag }
+    answer: Am Mittwoch
+    line: 8
+    explanation:
+      en: The woman says *Das Paket ist am Mittwoch in Köln.* Friday is the day of the birthday.
+      fa: خانم می‌گوید *Das Paket ist am Mittwoch in Köln.* جمعه روز تولد است.
+      de: Die Frau sagt *Das Paket ist am Mittwoch in Köln.* Am Freitag ist der Geburtstag.
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: What does the parcel cost?
+      fa: هزینهٔ فرستادن بسته چقدر است؟
+      de: Was kostet das Paket?
+    options:
+      - { en: Seven euros fifty, fa: هفت یورو و پنجاه سنت, de: Sieben Euro fünfzig }
+      - { en: Ten euros, fa: ده یورو, de: Zehn Euro }
+      - { en: Two euros fifty, fa: دو یورو و پنجاه سنت, de: Zwei Euro fünfzig }
+    answer: Sieben Euro fünfzig
+    line: 10
+    explanation:
+      en: The woman says *Sieben Euro fünfzig.* Omid gives her ten euros and gets two euros fifty back.
+      fa: خانم می‌گوید *Sieben Euro fünfzig.* امید ده یورو می‌دهد و دو یورو و پنجاه سنت پس می‌گیرد.
+      de: Die Frau sagt *Sieben Euro fünfzig.* Omid gibt ihr zehn Euro und bekommt zwei Euro fünfzig zurück.
+  - id: i5
+    type: richtig-falsch
+    prompt:
+      en: Omid pays in cash.
+      fa: امید نقد پرداخت می‌کند.
+      de: Omid zahlt bar.
+    answer: true
+    line: 11
+    explanation:
+      en: Omid says *Bar, bitte. Hier sind zehn Euro.* He does not pay by card.
+      fa: امید می‌گوید *Bar, bitte. Hier sind zehn Euro.* او با کارت پرداخت نمی‌کند.
+      de: Omid sagt *Bar, bitte. Hier sind zehn Euro.* Er zahlt nicht mit Karte.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 0edbf198
+      i2: 9688535e
+      i3: ada2e52e
+      i4: 1a480645
+      i5: d7e801a7

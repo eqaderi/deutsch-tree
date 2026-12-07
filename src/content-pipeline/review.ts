@@ -1,7 +1,8 @@
 /**
  * Blind review of what a node asks (its question pool, the items of its
- * practice tasks with their texts, and for a vocabulary node the questions
- * made from its words), and the review record that proves it.
+ * practice tasks with their texts, for a vocabulary node the questions
+ * made from its words, and for a conversation its items with its lines), and
+ * the review record that proves it.
  */
 import { createHash } from 'node:crypto'
 import { readdir, readFile, writeFile } from 'node:fs/promises'
@@ -10,6 +11,8 @@ import { isDeepStrictEqual } from 'node:util'
 import { parse as parseYaml, stringify as toYaml } from 'yaml'
 import { z } from 'zod'
 import {
+  type ConversationItemFile,
+  germanOf,
   type ItemTaskFile,
   LANGUAGES,
   type Language,
@@ -181,26 +184,37 @@ interface Reviewed {
   answerFormat: string
   /** Whether a reviewer's answer agrees with the key. */
   agrees(answer: unknown): boolean
-  /** The practice task the question is an item of. */
-  task?: ItemTaskFile
+  /** The practice task the question is an item of, or the conversation as one: the texts it is answered from. */
+  task?: TextsToAnswerFrom
+  /** What else decides the question, so that a change of it calls for a fresh answer. Not shown with the question. */
+  decidedWith?: unknown
   /** For a question that differs by language: the language of this one, and what its learner is told to do. */
   language?: Language
   instruction?: string
 }
 
-type ReviewedContent = Partial<Pick<NodeFile, 'questions' | 'practice' | 'kind' | 'words'>>
+/** The texts that items are answered from, as a practice task holds them. */
+type TextsToAnswerFrom = Pick<ItemTaskFile, 'id' | 'texts'>
 
-/** Everything a reviewer answers: the pool, the items of each practice task, and the questions made from words. */
+type ReviewedContent = Partial<
+  Pick<NodeFile, 'questions' | 'practice' | 'kind' | 'words' | 'setting' | 'speakers' | 'lines' | 'items'>
+>
+
+/**
+ * Everything a reviewer answers: the pool, the items of each practice task,
+ * the questions made from words, and the items of a conversation.
+ */
 function reviewedIn(node: ReviewedContent): Reviewed[] {
   return [
     ...(node.questions ?? []).map((question) => written(question.id, question)),
     ...(node.practice ?? []).flatMap((task) => task.items.map((item) => written(`${task.id}/${item.id}`, item, task))),
     ...vocabularyItems(node),
+    ...conversationItems(node),
   ]
 }
 
 /** A question written in the node file. An item names its task, whose texts stand at the top of the sheet. */
-function written(id: string, question: QuestionFile, task?: ItemTaskFile): Reviewed {
+function written(id: string, question: QuestionFile, task?: TextsToAnswerFrom): Reviewed {
   const view = viewOf(question)
   const blind = { ...(task ? { task: task.id } : {}), ...view.blind(question) }
   return {
@@ -271,6 +285,78 @@ function vocabularyItems(node: ReviewedContent): Reviewed[] {
   )
 }
 
+/** The name a conversation has on its sheet, where a practice task has its id. */
+const CONVERSATION_ON_SHEET = 'conversation'
+
+/**
+ * The items of a conversation, answered from its lines. The conversation
+ * stands on the sheet as a practice task of one text to hear does: each line
+ * with its speaker, and above them, as the title, where the people are, in
+ * the German a learner reads before listening. An item is shown as it is
+ * written, in three languages below B1, without its answer, its explanation
+ * and the line that decides it.
+ *
+ * The talk decides every item, and the items are asked together, so each
+ * item is reviewed with all of them (`decidedWith`): a changed item, like a
+ * changed line, calls for a fresh answer to every item.
+ */
+function conversationItems(node: ReviewedContent): Reviewed[] {
+  const { items = [], lines = [] } = node
+  if (node.kind !== 'conversation' || items.length === 0) return []
+  const task: TextsToAnswerFrom = {
+    id: CONVERSATION_ON_SHEET,
+    texts: [
+      {
+        id: CONVERSATION_ON_SHEET,
+        ...(node.setting ? { title: node.setting.de } : {}),
+        speakers: node.speakers ?? [],
+        lines: lines.map((line) => ({ speaker: line.speaker, text: line.de })),
+      },
+    ],
+  }
+  const reviewed = items.map((item) => {
+    const blind = { task: task.id, ...blindItem(item) }
+    return { id: item.id, blind, key: item.answer }
+  })
+  return items.map((item, index): Reviewed => {
+    const { id, blind, key } = reviewed[index] as (typeof reviewed)[number]
+    return {
+      id,
+      blind,
+      shown: item.type === 'multiple-choice' ? { ...blind, options: mixedByGerman(item.options) } : blind,
+      key,
+      answerFormat: CONVERSATION_ANSWER_FORMATS[item.type],
+      // A reviewer may give the German of the option, or the option as it stands on the sheet.
+      agrees: (answer) => same(key, answer) || (item.type === 'multiple-choice' && same(key, germanIn(answer))),
+      task,
+      decidedWith: reviewed,
+    }
+  })
+}
+
+const CONVERSATION_ANSWER_FORMATS: Record<ConversationItemFile['type'], string> = {
+  'richtig-falsch':
+    'true when the statement is right according to the conversation (Richtig), false when it is not (Falsch) (no quotes)',
+  'multiple-choice':
+    'the German of the one correct option, exactly as written: the option itself, or its "de" where it is written in three languages',
+}
+
+/** An item of a conversation without what gives its answer away. */
+function blindItem(item: ConversationItemFile): Record<string, unknown> {
+  const hidden = ['id', 'explanation', 'answer', 'line']
+  return Object.fromEntries(Object.entries(item).filter(([name]) => !hidden.includes(name)))
+}
+
+/** The options of a choice of a conversation in the order the sheet gives them: mixed by their German alone. */
+function mixedByGerman<T extends Parameters<typeof germanOf>[0]>(options: readonly T[]): T[] {
+  return mixed(options.map(germanOf)).flatMap((german) => options.find((option) => germanOf(option) === german) ?? [])
+}
+
+/** The German of an answer that is an option in three languages; any other answer as it is. */
+function germanIn(answer: unknown): unknown {
+  return answer !== null && typeof answer === 'object' && 'de' in answer ? answer.de : answer
+}
+
 /**
  * A question as the sheet shows it. The options of a choice stand in an
  * order that follows from the options alone (`mixed`), as the pieces of a
@@ -291,7 +377,7 @@ function onSheet(blind: Record<string, unknown>): Record<string, unknown> {
  * transcript: who says what, line by line. The voices are left out, so a
  * change of voice needs no new review; what is said does.
  */
-function textsOf(task: ItemTaskFile): SheetTask {
+function textsOf(task: TextsToAnswerFrom): SheetTask {
   return {
     id: task.id,
     texts: task.texts.map(({ id, title, body, lines }) => ({
@@ -346,6 +432,8 @@ export interface SheetQuestion {
 /** What the reviewer is told they review, by what the sheet is of. */
 const OPENING: Record<Reviewable['kind'], string> = {
   node: 'This is the test of one node of a German course. You are its independent reviewer.',
+  conversation:
+    'This is one conversation of a German course, with the questions a learner answers after hearing it. You are its independent reviewer.',
   'mock-exam':
     'This is the reading and listening of one original mock exam for the Goethe B1 exam. You are its independent reviewer.',
 }
@@ -371,6 +459,17 @@ const HEARD_TEXT_INSTRUCTIONS = [
   'The candidate hears it without seeing these words, so object too when an item hangs on a detail that is hard to catch by ear.',
 ].join(' ')
 
+/** What the reviewer of a conversation is told beside the rest: where it stands, and what to object to in its lines. */
+const conversationInstructions = (level: string) =>
+  [
+    `The conversation is under "tasks" as "${CONVERSATION_ON_SHEET}": its "title" says where the people are, and its lines follow.`,
+    'Every question is about what is said in it: answer it from the lines alone, as a learner who has just heard them.',
+    'A question written in three languages ("en", "fa", "de") says the same in each: answer it once, and object when they differ.',
+    'Object too when the lines do not settle a question.',
+    `The conversation is written for learners of level ${level}. Object too, in the "objection" of the first question,`,
+    `to any line that is not natural everyday German or that is above level ${level}: name the line and say why.`,
+  ].join(' ')
+
 /** A node's pool as a reviewer may see it. `only` limits it to some questions, for a second pass. */
 export async function blindPool(contentDir: string, nodeId: string, only?: string[]): Promise<ReviewSheet> {
   const { kind, node } = await loadReviewable(contentDir, nodeId)
@@ -381,12 +480,12 @@ export async function blindPool(contentDir: string, nodeId: string, only?: strin
   if (unknown.length > 0) throw new Error(`Node ${nodeId} has no question ${unknown.join(', ')}.`)
 
   const chosen = reviewed.filter((entry) => !only || only.includes(entry.id))
-  const tasks = (node.practice ?? []).filter((task) => chosen.some((entry) => entry.task === task))
+  const tasks = [...new Set(chosen.flatMap((entry) => entry.task ?? []))]
   const heard = tasks.some((task) => task.texts.some((text) => text.lines !== undefined))
   const instructions = [
     OPENING[kind],
     INSTRUCTIONS,
-    ...(tasks.length > 0 ? [TASK_INSTRUCTIONS] : []),
+    ...(kind === 'conversation' ? [conversationInstructions(node.level)] : tasks.length > 0 ? [TASK_INSTRUCTIONS] : []),
     ...(heard ? [HEARD_TEXT_INSTRUCTIONS] : []),
   ].join(' ')
   return {
@@ -451,13 +550,16 @@ export async function recordReview(
   sheets: unknown[],
   by: { reviewer: string; date: string },
 ): Promise<ReviewResult> {
-  const { file, source, node, withRecord } = await loadReviewable(contentDir, nodeId)
+  const { kind, file, source, node, withRecord } = await loadReviewable(contentDir, nodeId)
   const reviewed = reviewedIn(node)
   if (reviewed.length === 0) throw new Error(`Node ${nodeId} has no questions to review.`)
 
   type Returned = z.infer<typeof returnedSheet>
-  /** Each answered question, with the task texts that stood on the same sheet. */
-  const returned = new Map<string, Returned['questions'][number] & { tasks: NonNullable<Returned['tasks']> }>()
+  /** Each answered question, with the task texts and the questions that stood on the same sheet. */
+  const returned = new Map<
+    string,
+    Returned['questions'][number] & { tasks: NonNullable<Returned['tasks']>; sheet: Returned['questions'] }
+  >()
   for (const sheet of sheets) {
     const parsed = returnedSheet.safeParse(sheet)
     if (!parsed.success) {
@@ -465,8 +567,12 @@ export async function recordReview(
       throw new Error(`A review sheet has lost its form at "${issue?.path.join('.')}": ${issue?.message}.`)
     }
     if (parsed.data.node !== nodeId) throw new Error(`A review sheet is for ${parsed.data.node}, not for ${nodeId}.`)
-    for (const entry of parsed.data.questions) returned.set(entry.id, { ...entry, tasks: parsed.data.tasks ?? [] })
+    for (const entry of parsed.data.questions) {
+      returned.set(entry.id, { ...entry, tasks: parsed.data.tasks ?? [], sheet: parsed.data.questions })
+    }
   }
+  /** Whether a sheet shows a question as it is now. A sheet written before the options were mixed shows them as written. */
+  const asItIsNow = (seen: unknown, one: Reviewed) => same(seen, one.shown) || same(seen, one.blind)
 
   const fingerprints = questionFingerprints(node)
   const earlier = stillStanding(node.review ?? [], fingerprints)
@@ -481,13 +587,21 @@ export async function recordReview(
       if (!earlier.some((round) => id in round.questions)) disagree(`no reviewer has seen this question; ${again}`)
       continue
     }
-    // A sheet written before the options were mixed for the sheet shows them as written: the same question.
-    if (!same(entry.question, one.shown) && !same(entry.question, one.blind)) {
+    // The items of a conversation are answered together: an answer stands only on a sheet that holds them all.
+    const together = one.decidedWith === undefined ? [] : reviewed.filter((other) => other.task === task)
+    if (!together.every((other) => asItIsNow(entry.sheet.find((seen) => seen.id === other.id)?.question, other))) {
+      disagree(
+        `a conversation is reviewed whole, and the sheet with this answer does not hold every item as it is now; get them all answered with "pnpm review:pool ${nodeId}"`,
+      )
+      continue
+    }
+    if (!asItIsNow(entry.question, one)) {
       disagree(`the question changed after the reviewer saw it; ${again}`)
       continue
     }
     if (task && !same(entry.tasks.find((seen) => seen.id === task.id)?.texts, textsOf(task).texts)) {
-      disagree(`the text of task ${task.id} changed after the reviewer read it; ${again}`)
+      const what = kind === 'conversation' ? 'a line of the conversation' : `the text of task ${task.id}`
+      disagree(`${what} changed after the reviewer read it; ${again}`)
       continue
     }
     if (entry.objection?.trim()) disagree(`the reviewer objects: ${entry.objection.trim()}`)
@@ -534,7 +648,8 @@ function withReviewRecord(
 
 /** What a review goes through: a node file, or a mock exam file as the practice tasks of its parts. */
 interface Reviewable {
-  kind: 'node' | 'mock-exam'
+  /** A conversation is a node whose sheet says other things to its reviewer. */
+  kind: 'node' | 'conversation' | 'mock-exam'
   file: string
   source: string
   node: ReviewedContent & { id: string; level: string; title: { en: string }; review?: ReviewRecord }
@@ -551,7 +666,7 @@ async function loadReviewable(contentDir: string, id: string): Promise<Reviewabl
     const source = await readFile(file, 'utf8')
     const node = readOrRefuse(file, source, (raw) => nodeFileSchema.safeParse(raw))
     return {
-      kind: 'node',
+      kind: node.kind === 'conversation' ? 'conversation' : 'node',
       file,
       source,
       node,
@@ -610,8 +725,12 @@ function readOrRefuse<T>(
  * written, not the order the sheet mixes them in (an order says nothing a
  * review checks), and its key; for an item of a practice task also the texts
  * it is answered from, so that a changed text calls for a fresh answer to
- * every item of its task. Explanations are not part of it; the reviewer never
- * sees them. Takes the node file, or just the parts of it named here.
+ * every item of its task; for an item of a conversation its lines and every
+ * item of the conversation, so that a changed line or item calls for a fresh
+ * answer to them all. Explanations are not part of it; the reviewer never
+ * sees them. Neither are the voices, the translations of the lines, the new
+ * words and the listed names of a conversation. Takes the node file, or just
+ * the parts of it named here.
  */
 export function questionFingerprints(node: ReviewedContent): Record<string, string> {
   return Object.fromEntries(
@@ -621,6 +740,7 @@ export function questionFingerprints(node: ReviewedContent): Record<string, stri
         blind: entry.blind,
         key: entry.key,
         ...(entry.task ? { texts: textsOf(entry.task).texts } : {}),
+        ...(entry.decidedWith === undefined ? {} : { with: entry.decidedWith }),
       }
       return [entry.id, createHash('sha256').update(canonical(covered)).digest('hex').slice(0, 8)]
     }),

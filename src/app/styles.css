@@ -30,6 +30,9 @@
   --kind-vocabulary: #bccab1;
   --kind-phrases: #b6c4d4;
   --kind-exam-part: #dfb7ac;
+  --kind-conversation: #d2c0d8;
+  /* Behind a new word where it stands in a line of a conversation. */
+  --new-word-bg: #e6ded2;
   /* A level tag, and other small labels on the panel. */
   --tag: #e6ded2;
   --tag-text: #5e554b;
@@ -126,6 +129,15 @@
   --german-sentence-radius: 6px;
   /* The room a half-space keeps between a German name and its Persian ending: «Modalverb‌ها». */
   --half-space: 0.2em;
+
+  /*
+   * A line of a conversation with its play button at its start: the room
+   * between the button and the line, and where the German of the line
+   * begins. What stands under a line (its translation, its report link, a
+   * second line of the partner) begins there too.
+   */
+  --line-play-gap: 10px;
+  --line-text-start: calc(var(--touch) + var(--line-play-gap));
 }
 
 *,
@@ -409,6 +421,10 @@ main.wrap {
 
 .kind-exam-part {
   background: var(--kind-exam-part);
+}
+
+.kind-conversation {
+  background: var(--kind-conversation);
 }
 
 .pill {
@@ -2645,6 +2661,264 @@ main.wrap {
 
 .transcript-speaker {
   font-weight: 500;
+}
+
+/* ---------- a conversation: its steps, its text and its items ---------- */
+
+/* The one line that says where the people are and who they are: body text, under the title. */
+.conversation-setting {
+  margin-block-end: var(--gap);
+  overflow-wrap: anywhere;
+}
+
+/* A Persian line may hold German, like an explanation. */
+:lang(fa) .conversation-setting {
+  line-height: var(--line-height-explanation-fa);
+}
+
+/* The steps of a conversation in their order: one pill each, the open one outlined like a chosen kind. Never orange. */
+.conversation-steps ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 var(--gap);
+  padding: 0;
+}
+
+.step-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: var(--touch);
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 16px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1.5px var(--hairline);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.step-choice[aria-current] {
+  background: var(--raised);
+  box-shadow: inset 0 0 0 2px var(--text);
+}
+
+.step-number {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* The two switches of the page, "With sound" and "Slower": side by side, one quiet line under the steps. */
+.conversation-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+/* Without sound the text stands above the items: the bar of the items keeps the room that two panels keep. */
+.panel + .test-progress,
+.panel + .round-continued {
+  margin-block-start: var(--gap);
+}
+
+/* The text of a conversation: one line under the other, each with its speaker's name at its start. */
+.conversation-text {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.cap + .conversation-text {
+  margin-block-start: 8px;
+}
+
+/* In the feedback to an item: the line that decides it, under a quiet label, with its play button. */
+.deciding-line {
+  display: grid;
+  gap: 4px;
+}
+
+.deciding-line .feedback-heard .de {
+  font-weight: 400;
+}
+
+.deciding-line .transcript-speaker {
+  font-weight: 500;
+}
+
+/* The read step: the lines one under the other, a thin line between two. Each has its play button and its German, and under them what the learner can ask for. */
+.lines-to-read {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.lines-to-read > li + li {
+  margin-block-start: 4px;
+  border-block-start: 1px solid var(--hairline-soft);
+  padding-block-start: 10px;
+}
+
+/* A line with its play button at its start: German, so the start is the left on every page. */
+.lines-to-read .conversation-line,
+.speak-turn .conversation-line {
+  display: grid;
+  grid-template-columns: var(--touch) 1fr;
+  column-gap: var(--line-play-gap);
+  align-items: center;
+  font-size: 17px;
+}
+
+/* A new word where it stands in its line: a quiet tint and a heavier weight, so that the mark is a look and not only a colour. Never orange. */
+.new-word {
+  border-radius: var(--german-sentence-radius);
+  /* The tint reaches a little past the word, into the room between words, so a comma after it stays close. */
+  margin-inline: -2px;
+  padding: var(--german-sentence-pad-block) 3px;
+  background: var(--new-word-bg);
+  color: inherit;
+  font-weight: 500;
+}
+
+/* Under a line: the quiet button that opens its translation, and the link that reports a problem with the line. */
+.line-asked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  padding-inline-start: var(--line-text-start);
+}
+
+.line-asked .report {
+  margin-block-start: 0;
+}
+
+/* The translation of a line, opened: in the learner's language, under the line it belongs to. */
+.line-translation {
+  margin-block-end: 8px;
+  padding-inline-start: var(--line-text-start);
+  color: var(--text-secondary);
+}
+
+/* The new words of a conversation, under its text: the word as it stands in a line, then its meaning. */
+.new-words {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The word at the start of its row, which is the right in Persian; the room between the two is the row's, not the word's. */
+.new-words li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+}
+
+.new-word-listed {
+  font-weight: 500;
+}
+
+.new-word-meaning {
+  color: var(--text-secondary);
+}
+
+/* The speak step. What it is, above the two roles to choose from. */
+.speak-intro {
+  margin-block-end: var(--pad);
+}
+
+/* The quiet button that leads back to the two roles, after the name of the role. */
+.speak-change {
+  margin-inline-start: 12px;
+}
+
+/* One turn: what the partner says, then what to do, then the learner's line. */
+.speak-turn {
+  display: grid;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.speak-partner {
+  display: grid;
+  gap: 4px;
+}
+
+/* A second line of the partner in one turn stands under the first, beside the one play button. */
+.speak-partner-more {
+  padding-inline-start: var(--line-text-start);
+}
+
+.speak-turn .conversation-line .de {
+  font-weight: 400;
+}
+
+.speak-turn .conversation-line .transcript-speaker {
+  font-weight: 500;
+}
+
+/* What to do with the line. It keeps its room while it is empty, so the panel does not jump when the partner has spoken. */
+.speak-do {
+  min-block-size: 1lh;
+  margin-block-end: 0;
+}
+
+.speak-mine .say-it-sentence,
+.speak-mine .question-sentence {
+  margin-block-end: 12px;
+}
+
+.speak-mine .say-it-sentence:last-child,
+.speak-mine .feedback-verdict {
+  margin-block-end: 0;
+}
+
+/* The end of the second pass: the three marks, each with how often the learner gave it. */
+.speak-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.speak-marks-note {
+  margin-block-start: 10px;
+  font-size: 14px;
+}
+
+/* These headings get the focus from the app, never from the Tab key. */
+.speak-roles .panel-heading:focus,
+.speak-ended .panel-heading:focus {
+  outline: none;
+}
+
+/* Under the "you can now" line of a finished chapter: the chapter's conversation, as a quiet link with the room of a touch target. */
+.conversation-offer {
+  margin-block-start: 4px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.conversation-offer a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch);
+  color: var(--text);
 }
 
 /* This heading gets the focus from the app when a new attempt starts, never from the Tab key. */

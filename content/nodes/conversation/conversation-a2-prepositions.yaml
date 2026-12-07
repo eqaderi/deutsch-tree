@@ -1,0 +1,156 @@
+# Conversation of the chapter "Prepositions and directions": row 31 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a2-prepositions
+kind: conversation
+level: A2
+chapter: a2-prepositions
+status: published
+title:
+  en: "The washing machine is coming"
+  fa: "ماشین لباس‌شویی می‌رسد"
+  de: "Die Waschmaschine kommt"
+
+setting:
+  en: "A delivery man brings the new washing machine of Nasrin's family. First Nasrin speaks to him on the phone, then at the door of the flat."
+  fa: "مأمور تحویل، ماشین لباس‌شویی جدید خانوادهٔ نسرین را می‌آورد. نسرین اول تلفنی و بعد جلوی در آپارتمان با او حرف می‌زند."
+  de: "Ein Lieferant bringt die neue Waschmaschine von Nasrins Familie. Nasrin spricht zuerst am Telefon mit ihm und dann an der Wohnungstür."
+
+speakers:
+  - { name: Nasrin, voice: mia }
+  - { name: Lieferant, voice: klaus }
+
+lines:
+  - speaker: Lieferant
+    de: Guten Tag, Frau Kamali. Ich bringe Ihre Waschmaschine, aber ich finde den Ahornweg nicht.
+    en: Good afternoon, Mrs Kamali. I am bringing your washing machine, but I cannot find the Ahornweg.
+    fa: روز بخیر، خانم کمالی. ماشین لباس‌شویی‌تان را می‌آورم، ولی آهورن‌وگ را پیدا نمی‌کنم.
+  - speaker: Nasrin
+    de: Guten Tag. Wo sind Sie jetzt?
+    en: Good afternoon. Where are you now?
+    fa: روز بخیر. الان کجا هستید؟
+  - speaker: Lieferant
+    de: Ich stehe vor dem Supermarkt in der Uferstraße.
+    en: I am standing in front of the supermarket in the Uferstraße.
+    fa: جلوی سوپرمارکت در اوفراشتراسه ایستاده‌ام.
+  - speaker: Nasrin
+    de: Fahren Sie am Supermarkt vorbei und dann links um die Ecke. Das ist schon der Ahornweg.
+    en: Drive past the supermarket and then left round the corner. That is the Ahornweg already.
+    fa: از کنار سوپرمارکت رد شوید و بعد سر نبش به چپ بپیچید. همان‌جا آهورن‌وگ است.
+  - speaker: Lieferant
+    de: Gut, das finde ich. Und welche Hausnummer?
+    en: Good, I will find that. And which house number?
+    fa: خوب است، پیدایش می‌کنم. پلاک چند؟
+  - speaker: Nasrin
+    de: Nummer drei. Wir wohnen oben, kommen Sie einfach rauf.
+    en: Number three. We live upstairs, just come up.
+    fa: پلاک سه. ما طبقهٔ بالا زندگی می‌کنیم، مستقیم بیایید بالا.
+  - speaker: Lieferant
+    de: So, hier ist Ihre Maschine. Wohin soll ich sie stellen?
+    en: There, here is your machine. Where shall I put it?
+    fa: خب، این هم ماشینتان. کجا بگذارمش؟
+  - speaker: Nasrin
+    de: Kommen Sie rein. Stellen Sie die Maschine bitte ins Bad, neben die Dusche.
+    en: Come in. Please put the machine in the bathroom, next to the shower.
+    fa: بفرمایید تو. لطفاً ماشین را در حمام بگذارید، کنار دوش.
+  - speaker: Lieferant
+    de: Neben der Dusche steht aber noch Ihre alte Maschine.
+    en: But your old machine is still standing next to the shower.
+    fa: ولی ماشین قدیمی‌تان هنوز کنار دوش است.
+  - speaker: Nasrin
+    de: Ja, die ist kaputt. Können Sie sie bitte nach unten bringen?
+    en: Yes, it is broken. Can you take it downstairs, please?
+    fa: بله، آن خراب است. می‌توانید لطفاً آن را پایین ببرید؟
+  - speaker: Lieferant
+    de: Natürlich, die nehme ich mit. Die Rechnung lege ich hier auf den Tisch.
+    en: Of course, I will take it with me. I will put the bill here on the table.
+    fa: البته، آن را با خودم می‌برم. صورت‌حساب را این‌جا روی میز می‌گذارم.
+  - speaker: Nasrin
+    de: Vielen Dank! Jetzt können wir endlich wieder waschen.
+    en: Thank you very much! Now we can finally do the washing again.
+    fa: خیلی ممنون! حالا بالاخره دوباره می‌توانیم لباس بشوییم.
+
+names: [Kamali, Ahornweg, Uferstraße]
+
+items:
+  - id: i1
+    type: richtig-falsch
+    prompt:
+      en: The delivery man cannot find Nasrin's street.
+      fa: مأمور تحویل خیابان نسرین را پیدا نمی‌کند.
+      de: Der Lieferant findet die Straße von Nasrin nicht.
+    answer: true
+    line: 1
+    explanation:
+      en: The delivery man says *Ich finde den Ahornweg nicht.* The Ahornweg is the street where Nasrin lives.
+      fa: مأمور تحویل می‌گوید *Ich finde den Ahornweg nicht.* آهورن‌وگ خیابانی است که نسرین در آن زندگی می‌کند.
+      de: Der Lieferant sagt *Ich finde den Ahornweg nicht.* Der Ahornweg ist die Straße von Nasrin.
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: Where is the delivery man when he rings Nasrin?
+      fa: مأمور تحویل وقتی به نسرین زنگ می‌زند کجاست؟
+      de: Wo ist der Lieferant am Telefon?
+    options:
+      - { en: In front of the supermarket, fa: جلوی سوپرمارکت, de: Vor dem Supermarkt }
+      - { en: In front of Nasrin's house, fa: جلوی خانهٔ نسرین, de: Vor dem Haus von Nasrin }
+      - { en: At the station, fa: در ایستگاه قطار, de: Am Bahnhof }
+    answer: Vor dem Supermarkt
+    line: 3
+    explanation:
+      en: The delivery man says *Ich stehe vor dem Supermarkt in der Uferstraße.* From there Nasrin tells him the way.
+      fa: مأمور تحویل می‌گوید *Ich stehe vor dem Supermarkt in der Uferstraße.* نسرین از همان‌جا راه را به او نشان می‌دهد.
+      de: Der Lieferant sagt *Ich stehe vor dem Supermarkt in der Uferstraße.* Von dort erklärt Nasrin ihm den Weg.
+  - id: i3
+    type: richtig-falsch
+    prompt:
+      en: The new machine is to go into the kitchen.
+      fa: جای ماشین جدید در آشپزخانه است.
+      de: Die neue Maschine soll in die Küche.
+    answer: false
+    line: 8
+    explanation:
+      en: Nasrin says *Stellen Sie die Maschine bitte ins Bad, neben die Dusche.* So it goes into the bathroom, not into the kitchen.
+      fa: نسرین می‌گوید *Stellen Sie die Maschine bitte ins Bad, neben die Dusche.* پس جای ماشین در حمام است، نه در آشپزخانه.
+      de: Nasrin sagt *Stellen Sie die Maschine bitte ins Bad, neben die Dusche.* Sie soll also ins Bad, nicht in die Küche.
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: What is the matter with the old machine?
+      fa: ماشین قدیمی چه مشکلی دارد؟
+      de: Was ist mit der alten Maschine?
+    options:
+      - { en: It is broken., fa: خراب است., de: Sie ist kaputt. }
+      - { en: It is too small., fa: خیلی کوچک است., de: Sie ist zu klein. }
+      - { en: It is too loud., fa: خیلی پرسروصدا است., de: Sie ist zu laut. }
+    answer: Sie ist kaputt.
+    line: 10
+    explanation:
+      en: Nasrin says *Ja, die ist kaputt.* The delivery man takes the old machine with him.
+      fa: نسرین می‌گوید *Ja, die ist kaputt.* مأمور تحویل ماشین قدیمی را با خودش می‌برد.
+      de: Nasrin sagt *Ja, die ist kaputt.* Der Lieferant nimmt die alte Maschine mit.
+  - id: i5
+    type: multiple-choice
+    prompt:
+      en: Where does the delivery man put the bill?
+      fa: مأمور تحویل صورت‌حساب را کجا می‌گذارد؟
+      de: Wohin legt der Lieferant die Rechnung?
+    options:
+      - { en: On the table, fa: روی میز, de: Auf den Tisch }
+      - { en: On the new machine, fa: روی ماشین جدید, de: Auf die neue Maschine }
+      - { en: Into his car, fa: در ماشین خودش, de: In sein Auto }
+    answer: Auf den Tisch
+    line: 11
+    explanation:
+      en: The delivery man says *Die Rechnung lege ich hier auf den Tisch.* The old machine is what he takes with him.
+      fa: مأمور تحویل می‌گوید *Die Rechnung lege ich hier auf den Tisch.* چیزی که با خودش می‌برد ماشین لباس‌شویی قدیمی است.
+      de: Der Lieferant sagt *Die Rechnung lege ich hier auf den Tisch.* Die alte Maschine nimmt er mit.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: e8c0cbb4
+      i2: 7bce677d
+      i3: 45f92b12
+      i4: 60edfbe5
+      i5: b442ea79

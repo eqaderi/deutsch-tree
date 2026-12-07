@@ -1,0 +1,131 @@
+# Conversation of the chapter "Separable verbs, imperative and verb patterns": row 11 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a1-verb-patterns
+kind: conversation
+level: A1
+chapter: a1-verb-patterns
+status: published
+title:
+  en: "A weekend with Fiete"
+  fa: "یک آخر هفته با فیته"
+  de: "Ein Wochenende mit Fiete"
+
+setting:
+  en: "Tara stands at the door of Herr Jansen's flat. He goes to Hamburg for the weekend, and she will look after his dog Fiete."
+  fa: "تارا جلوی در آپارتمان آقای یانسن ایستاده است. آقای یانسن آخر هفته به هامبورگ می‌رود و تارا از سگش فیته نگهداری می‌کند."
+  de: "Tara steht an der Wohnungstür von Herrn Jansen. Er fährt am Wochenende nach Hamburg, und sie passt auf seinen Hund Fiete auf."
+
+speakers:
+  - { name: Tara, voice: mia }
+  - { name: Herr Jansen, voice: klaus }
+
+lines:
+  - speaker: Herr Jansen
+    de: Tara, am Samstag fahre ich nach Hamburg. Hast du am Wochenende Zeit für Fiete?
+    en: Tara, on Saturday I am going to Hamburg. Do you have time for Fiete at the weekend?
+    fa: تارا، شنبه به هامبورگ می‌روم. آخر هفته برای فیته وقت داری؟
+  - speaker: Tara
+    de: Ja, gern! Ich mag Hunde, und Fiete mag ich sehr.
+    en: Yes, gladly! I like dogs, and I like Fiete very much.
+    fa: بله، با کمال میل! سگ‌ها را دوست دارم و فیته را خیلی دوست دارم.
+  - speaker: Herr Jansen
+    de: Sehr gut. Fiete steht um sechs Uhr auf. Dann hat er Hunger.
+    en: Very good. Fiete gets up at six o'clock. Then he is hungry.
+    fa: خیلی خوب. فیته ساعت شش بیدار می‌شود. بعد گرسنه است.
+  - speaker: Tara
+    de: Um sechs? Kein Problem. Was gebe ich Fiete?
+    en: At six? No problem. What do I give Fiete?
+    fa: ساعت شش؟ مشکلی نیست. به فیته چه بدهم؟
+  - speaker: Herr Jansen
+    de: Im Kühlschrank gibt es Fleisch für Fiete. Nimm bitte den Schlüssel.
+    en: There is meat for Fiete in the fridge. Please take the key.
+    fa: در یخچال برای فیته گوشت هست. لطفاً کلید را بگیر.
+  - speaker: Tara
+    de: Danke. Wann gehe ich mit Fiete spazieren?
+    en: Thank you. When do I go for a walk with Fiete?
+    fa: ممنون. کی فیته را به گردش ببرم؟
+  - speaker: Herr Jansen
+    de: Geh bitte am Morgen und am Abend mit Fiete spazieren. Und mach die Tür immer zu!
+    en: Please go for a walk with Fiete in the morning and in the evening. And always close the door!
+    fa: لطفاً صبح و شب فیته را به گردش ببر. در را هم همیشه ببند!
+  - speaker: Tara
+    de: Das mache ich. Wann kommen Sie zurück?
+    en: I will do that. When do you come back?
+    fa: چشم، همین کار را می‌کنم. کی برمی‌گردید؟
+  - speaker: Herr Jansen
+    de: Am Sonntag. Ruf mich bitte am Samstag an!
+    en: On Sunday. Please ring me on Saturday!
+    fa: یکشنبه. لطفاً شنبه به من زنگ بزن!
+  - speaker: Tara
+    de: Ja, ich rufe Sie am Abend an. Gute Reise, Herr Jansen!
+    en: Yes, I will ring you in the evening. Have a good trip, Herr Jansen!
+    fa: بله، شب به شما زنگ می‌زنم. سفر بخیر، آقای یانسن!
+
+names: [Fiete, Hamburg]
+
+items:
+  - id: i1
+    type: richtig-falsch
+    prompt:
+      en: Tara likes dogs.
+      fa: تارا سگ‌ها را دوست دارد.
+      de: Tara mag Hunde.
+    answer: true
+    line: 2
+    explanation:
+      en: Tara says *Ich mag Hunde, und Fiete mag ich sehr.*
+      fa: تارا می‌گوید *Ich mag Hunde, und Fiete mag ich sehr.*
+      de: Tara sagt *Ich mag Hunde, und Fiete mag ich sehr.*
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: When does Fiete get up?
+      fa: فیته کی بیدار می‌شود؟
+      de: Wann steht Fiete auf?
+    options:
+      - { en: At six o'clock, fa: ساعت شش, de: Um sechs Uhr }
+      - { en: At seven o'clock, fa: ساعت هفت, de: Um sieben Uhr }
+      - { en: At nine o'clock, fa: ساعت نه, de: Um neun Uhr }
+    answer: Um sechs Uhr
+    line: 3
+    explanation:
+      en: Herr Jansen says *Fiete steht um sechs Uhr auf.* The verb is *aufstehen*, and its first part *auf* goes to the end.
+      fa: آقای یانسن می‌گوید *Fiete steht um sechs Uhr auf.* فعل این جمله *aufstehen* است و بخش اولش، *auf*، به آخر جمله می‌رود.
+      de: Herr Jansen sagt *Fiete steht um sechs Uhr auf.* Das Verb ist *aufstehen*, und *auf* steht am Ende.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: Where is the meat for Fiete?
+      fa: گوشت فیته کجاست؟
+      de: Wo ist das Fleisch für Fiete?
+    options:
+      - { en: In the fridge, fa: در یخچال, de: Im Kühlschrank }
+      - { en: In the garden, fa: در باغچه, de: Im Garten }
+      - { en: On the table, fa: روی میز, de: Auf dem Tisch }
+    answer: Im Kühlschrank
+    line: 5
+    explanation:
+      en: Herr Jansen says *Im Kühlschrank gibt es Fleisch für Fiete.*
+      fa: آقای یانسن می‌گوید *Im Kühlschrank gibt es Fleisch für Fiete.*
+      de: Herr Jansen sagt *Im Kühlschrank gibt es Fleisch für Fiete.*
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: Herr Jansen comes back on Saturday.
+      fa: آقای یانسن شنبه برمی‌گردد.
+      de: Herr Jansen kommt am Samstag zurück.
+    answer: false
+    line: 9
+    explanation:
+      en: Tara asks when he comes back, and he answers *Am Sonntag.* On Saturday she is to ring him.
+      fa: تارا می‌پرسد او کی برمی‌گردد و آقای یانسن جواب می‌دهد *Am Sonntag.* شنبه روزی است که تارا باید به او زنگ بزند.
+      de: Tara fragt, wann er zurückkommt, und er antwortet *Am Sonntag.* Am Samstag soll Tara ihn anrufen.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: f27eb0f3
+      i2: c01c559b
+      i3: 328cd590
+      i4: 1e014d1f

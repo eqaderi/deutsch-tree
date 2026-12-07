@@ -1,0 +1,138 @@
+# Conversation of the chapter "Words: town and travel": row 15 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a1-words-town-travel
+kind: conversation
+level: A1
+chapter: a1-words-town-travel
+status: published
+title:
+  en: "Train tickets to Köln"
+  fa: "بلیت قطار به کلن"
+  de: "Fahrkarten nach Köln"
+
+setting:
+  en: "Omid is at the ticket desk in the station. He wants to go to Köln with his family at the weekend, to visit his brother."
+  fa: "امید جلوی باجهٔ بلیت در ایستگاه قطار ایستاده است. می‌خواهد آخر هفته با خانواده‌اش به کلن برود و برادرش را ببیند."
+  de: "Omid steht im Bahnhof am Schalter. Er möchte am Wochenende mit seiner Familie nach Köln fahren und seinen Bruder besuchen."
+
+speakers:
+  - { name: Omid, voice: klaus }
+  - { name: Frau am Schalter, voice: mia }
+
+lines:
+  - speaker: Omid
+    de: Guten Tag. Ich brauche vier Fahrkarten nach Köln, für Samstag.
+    en: Good afternoon. I need four tickets to Köln, for Saturday.
+    fa: روز بخیر. چهار بلیت به کلن می‌خواهم، برای شنبه.
+  - speaker: Frau am Schalter
+    de: Guten Tag. Hin und zurück?
+    en: Good afternoon. There and back?
+    fa: روز بخیر. رفت و برگشت؟
+  - speaker: Omid
+    de: Ja, bitte. Wir fahren am Sonntag zurück. Wann fährt der Zug am Samstag ab?
+    en: Yes, please. We come back on Sunday. When does the train leave on Saturday?
+    fa: بله، لطفاً. یکشنبه برمی‌گردیم. قطار شنبه کی حرکت می‌کند؟
+  - speaker: Frau am Schalter
+    de: Um acht Uhr zwölf. Sie kommen um elf Uhr vierzig in Köln an.
+    en: At twelve minutes past eight. You arrive in Köln at eleven forty.
+    fa: ساعت هشت و دوازده دقیقه. ساعت یازده و چهل دقیقه به کلن می‌رسید.
+  - speaker: Omid
+    de: Gut. Was kosten die Fahrkarten?
+    en: Good. How much are the tickets?
+    fa: خوب. بلیت‌ها چند می‌شود؟
+  - speaker: Frau am Schalter
+    de: Das macht zusammen hundertachtzig Euro.
+    en: That comes to one hundred and eighty euros altogether.
+    fa: روی هم صد و هشتاد یورو می‌شود.
+  - speaker: Omid
+    de: Kann ich mit Kreditkarte bezahlen?
+    en: Can I pay by credit card?
+    fa: می‌توانم با کارت اعتباری بپردازم؟
+  - speaker: Frau am Schalter
+    de: Ja, natürlich. Hier sind Ihre Fahrkarten.
+    en: Yes, of course. Here are your tickets.
+    fa: بله، البته. بفرمایید، این هم بلیت‌هایتان.
+  - speaker: Omid
+    de: Danke. Und wo fährt der Zug ab?
+    en: Thank you. And where does the train leave from?
+    fa: ممنون. قطار از کجا حرکت می‌کند؟
+  - speaker: Frau am Schalter
+    de: Von Gleis drei. Gehen Sie geradeaus und dann links. Der Bahnsteig ist oben.
+    en: From track three. Go straight ahead and then left. The platform is upstairs.
+    fa: از خط سه. مستقیم بروید و بعد به چپ. سکو طبقهٔ بالاست.
+
+newWords:
+  - word: Hin und zurück
+    meaning:
+      en: there and back (a return ticket)
+      fa: رفت و برگشت
+    definition: Man fährt zu einem Ort und später wieder nach Hause.
+
+names: [Köln]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: How many tickets does Omid need?
+      fa: امید چند بلیت می‌خواهد؟
+      de: Wie viele Fahrkarten braucht Omid?
+    options:
+      - { en: Four, fa: چهار بلیت, de: Vier }
+      - { en: Two, fa: دو بلیت, de: Zwei }
+      - { en: Three, fa: سه بلیت, de: Drei }
+    answer: Vier
+    line: 1
+    explanation:
+      en: Omid says *Ich brauche vier Fahrkarten nach Köln, für Samstag.*
+      fa: امید می‌گوید *Ich brauche vier Fahrkarten nach Köln, für Samstag.*
+      de: Omid sagt *Ich brauche vier Fahrkarten nach Köln, für Samstag.*
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: When does the train arrive in Köln?
+      fa: قطار کی به کلن می‌رسد؟
+      de: Wann kommt der Zug in Köln an?
+    options:
+      - { en: At eleven forty, fa: ساعت یازده و چهل دقیقه, de: Um elf Uhr vierzig }
+      - { en: At twelve past eight, fa: ساعت هشت و دوازده دقیقه, de: Um acht Uhr zwölf }
+      - { en: At twelve forty, fa: ساعت دوازده و چهل دقیقه, de: Um zwölf Uhr vierzig }
+    answer: Um elf Uhr vierzig
+    line: 4
+    explanation:
+      en: The woman says *Sie kommen um elf Uhr vierzig in Köln an.* The other time, *acht Uhr zwölf*, is when the train leaves.
+      fa: خانم باجه می‌گوید *Sie kommen um elf Uhr vierzig in Köln an.* ساعت دیگر، یعنی *acht Uhr zwölf*، زمان حرکت قطار است.
+      de: Die Frau sagt *Sie kommen um elf Uhr vierzig in Köln an.* Um acht Uhr zwölf fährt der Zug ab.
+  - id: i3
+    type: richtig-falsch
+    prompt:
+      en: Omid wants to pay by credit card.
+      fa: امید می‌خواهد با کارت اعتباری پول بدهد.
+      de: Omid möchte mit Kreditkarte bezahlen.
+    answer: true
+    line: 7
+    explanation:
+      en: Omid asks *Kann ich mit Kreditkarte bezahlen?* and the woman says yes.
+      fa: امید می‌پرسد *Kann ich mit Kreditkarte bezahlen?* و خانم باجه جواب مثبت می‌دهد.
+      de: Omid fragt *Kann ich mit Kreditkarte bezahlen?* und die Frau sagt Ja.
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: The train leaves from track two.
+      fa: قطار از خط دو حرکت می‌کند.
+      de: Der Zug fährt von Gleis zwei ab.
+    answer: false
+    line: 10
+    explanation:
+      en: Omid asks where the train leaves, and the woman answers *Von Gleis drei.*
+      fa: امید می‌پرسد قطار از کجا حرکت می‌کند و خانم باجه جواب می‌دهد *Von Gleis drei.*
+      de: Omid fragt, wo der Zug abfährt, und die Frau antwortet *Von Gleis drei.*
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: ba65cd1b
+      i2: 5a2b881c
+      i3: 18456f29
+      i4: 1365266c

@@ -1,0 +1,166 @@
+# Conversation of the chapter "The past: all verbs": row 22 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a2-past
+kind: conversation
+level: A2
+chapter: a2-past
+status: published
+title:
+  en: "Late for work"
+  fa: "دیر رسیدن به سر کار"
+  de: "Zu spät zur Arbeit"
+
+setting:
+  en: "It is Monday morning in the car workshop of Silke Harms. Omid works there and comes late today."
+  fa: "صبح دوشنبه در تعمیرگاه زیلکه هارمس است. امید آن‌جا کار می‌کند و امروز دیر می‌رسد."
+  de: "Es ist Montagmorgen in der Autowerkstatt von Silke Harms. Omid arbeitet dort und kommt heute zu spät."
+
+speakers:
+  - { name: Omid, voice: klaus }
+  - { name: Silke Harms, voice: mia }
+
+lines:
+  - speaker: Omid
+    de: Guten Morgen, Silke. Entschuldigung, ich bin zu spät.
+    en: Good morning, Silke. Sorry, I am late.
+    fa: صبح بخیر، زیلکه. ببخشید، دیر کردم.
+  - speaker: Silke Harms
+    de: Morgen, Omid. Was ist passiert?
+    en: Morning, Omid. What happened?
+    fa: صبح بخیر، امید. چه شده است؟
+  - speaker: Omid
+    de: Der Bus ist nicht gekommen. Ich habe zwanzig Minuten gewartet.
+    en: The bus did not come. I waited for twenty minutes.
+    fa: اتوبوس نیامد. بیست دقیقه منتظر ماندم.
+  - speaker: Silke Harms
+    de: Und dann? Bist du zu Fuß gegangen?
+    en: And then? Did you walk?
+    fa: و بعد؟ پیاده آمدی؟
+  - speaker: Omid
+    de: Ja. Aber zuerst musste ich meinen Sohn zur Schule bringen.
+    en: Yes. But first I had to take my son to school.
+    fa: بله. ولی اول باید پسرم را به مدرسه می‌رساندم.
+  - speaker: Silke Harms
+    de: Warum hast du nicht angerufen?
+    en: Why did you not ring?
+    fa: چرا زنگ نزدی؟
+  - speaker: Omid
+    de: Ich habe zweimal angerufen. Hast du das Telefon nicht gehört?
+    en: I rang twice. Did you not hear the telephone?
+    fa: دو بار زنگ زدم. صدای تلفن را نشنیدی؟
+  - speaker: Silke Harms
+    de: Nein, ich war nicht hier. Am Bahnhof gab es einen Unfall.
+    en: No, I was not here. There was an accident at the station.
+    fa: نه، این‌جا نبودم. کنار ایستگاه قطار تصادف شده بود.
+  - speaker: Omid
+    de: Ach so! Dann konnte der Bus nicht fahren.
+    en: Oh, I see! Then the bus could not run.
+    fa: آهان! پس اتوبوس نمی‌توانست حرکت کند.
+  - speaker: Silke Harms
+    de: Genau. Ein Kunde hat mich angerufen, und ich habe sein Auto abgeholt.
+    en: Exactly. A customer rang me, and I fetched his car.
+    fa: دقیقاً. یک مشتری به من زنگ زد و من رفتم ماشینش را آوردم.
+  - speaker: Omid
+    de: Soll ich es reparieren?
+    en: Shall I repair it?
+    fa: تعمیرش کنم؟
+  - speaker: Silke Harms
+    de: Ja, bitte. Aber zuerst trinkst du einen Kaffee.
+    en: Yes, please. But first you have a coffee.
+    fa: بله، لطفاً. ولی اول یک قهوه بخور.
+
+newWords:
+  - word: Unfall
+    meaning:
+      en: accident
+      fa: تصادف
+    definition: Ein Auto fährt gegen ein anderes Auto oder gegen einen Menschen, und etwas geht kaputt.
+  - word: Ach so
+    meaning:
+      en: oh, I see
+      fa: آهان، که این‌طور
+    definition: Das sagt man, wenn man etwas jetzt versteht.
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: Why is Omid late?
+      fa: چرا امید دیر کرده است؟
+      de: Warum kommt Omid zu spät?
+    options:
+      - { en: The bus did not come., fa: اتوبوس نیامد., de: Der Bus ist nicht gekommen. }
+      - { en: He got up too late., fa: دیر از خواب بیدار شد., de: Er ist zu spät aufgestanden. }
+      - { en: His car was broken., fa: ماشینش خراب بود., de: Sein Auto war kaputt. }
+    answer: Der Bus ist nicht gekommen.
+    line: 3
+    explanation:
+      en: Omid says *Der Bus ist nicht gekommen.* He waited for twenty minutes and then walked.
+      fa: امید می‌گوید *Der Bus ist nicht gekommen.* او بیست دقیقه منتظر ماند و بعد پیاده آمد.
+      de: Omid sagt *Der Bus ist nicht gekommen.* Er hat zwanzig Minuten gewartet und ist dann zu Fuß gegangen.
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: Omid took his son to school this morning.
+      fa: امید امروز صبح پسرش را به مدرسه رسانده است.
+      de: Omid hat heute Morgen seinen Sohn zur Schule gebracht.
+    answer: true
+    line: 5
+    explanation:
+      en: Omid says *Aber zuerst musste ich meinen Sohn zur Schule bringen.* Only after that did he walk to work.
+      fa: امید می‌گوید *Aber zuerst musste ich meinen Sohn zur Schule bringen.* بعد از آن پیاده سر کار آمد.
+      de: Omid sagt *Aber zuerst musste ich meinen Sohn zur Schule bringen.* Erst danach ist er zur Arbeit gegangen.
+  - id: i3
+    type: richtig-falsch
+    prompt:
+      en: Omid did not ring Silke.
+      fa: امید به زیلکه زنگ نزده است.
+      de: Omid hat Silke nicht angerufen.
+    answer: false
+    line: 7
+    explanation:
+      en: Omid says *Ich habe zweimal angerufen.* Silke did not hear the telephone.
+      fa: امید می‌گوید *Ich habe zweimal angerufen.* زیلکه صدای تلفن را نشنیده است.
+      de: Omid sagt *Ich habe zweimal angerufen.* Silke hat das Telefon nicht gehört.
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: Why did Silke not hear the telephone?
+      fa: چرا زیلکه صدای تلفن را نشنید؟
+      de: Warum hat Silke das Telefon nicht gehört?
+    options:
+      - { en: She was not there., fa: آن‌جا نبود., de: Sie war nicht da. }
+      - { en: The telephone was broken., fa: تلفن خراب بود., de: Das Telefon war kaputt. }
+      - { en: It was too loud., fa: سروصدا زیاد بود., de: Es war zu laut. }
+    answer: Sie war nicht da.
+    line: 8
+    explanation:
+      en: Silke says *Nein, ich war nicht hier.* She was fetching the car of a customer.
+      fa: زیلکه می‌گوید *Nein, ich war nicht hier.* او رفته بود ماشین یک مشتری را بیاورد.
+      de: Silke sagt *Nein, ich war nicht hier.* Sie hat das Auto von einem Kunden abgeholt.
+  - id: i5
+    type: multiple-choice
+    prompt:
+      en: What is Omid to do first?
+      fa: امید اول باید چه کار کند؟
+      de: Was soll Omid zuerst machen?
+    options:
+      - { en: Have a coffee, fa: قهوه بخورد, de: Einen Kaffee trinken }
+      - { en: Repair the car, fa: ماشین را تعمیر کند, de: Das Auto reparieren }
+      - { en: Ring the customer, fa: به مشتری زنگ بزند, de: Den Kunden anrufen }
+    answer: Einen Kaffee trinken
+    line: 12
+    explanation:
+      en: Silke says *Aber zuerst trinkst du einen Kaffee.* The car comes after that.
+      fa: زیلکه می‌گوید *Aber zuerst trinkst du einen Kaffee.* تعمیر ماشین بعد از آن است.
+      de: Silke sagt *Aber zuerst trinkst du einen Kaffee.* Das Auto kommt danach.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 7289b2a4
+      i2: 4099c086
+      i3: 05ae721f
+      i4: 9a766be8
+      i5: b60ac461

@@ -1,0 +1,171 @@
+# Conversation of the chapter "Word building and particles": row 41 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a2-word-building-particles
+kind: conversation
+level: A2
+chapter: a2-word-building-particles
+status: published
+title:
+  en: "The kittens"
+  fa: "بچه‌گربه‌ها"
+  de: "Die Kätzchen"
+
+setting:
+  en: "Tara visits Malte in the garden of his family. Their cat has had kittens."
+  fa: "تارا در باغچهٔ خانهٔ مالته مهمان اوست. گربهٔ خانوادهٔ مالته بچه آورده است."
+  de: "Tara besucht Malte. Sie sind bei ihm zu Hause im Garten. Die Katze von seiner Familie hat Junge bekommen."
+
+speakers:
+  - { name: Tara, voice: mia }
+  - { name: Malte, voice: klaus }
+
+lines:
+  - speaker: Malte
+    de: Hallo Tara! Komm doch mal mit, ich muss dir etwas zeigen.
+    en: Hello Tara! Come along for a moment, I have to show you something.
+    fa: سلام تارا! یک لحظه با من بیا، باید چیزی نشانت بدهم.
+  - speaker: Tara
+    de: Was willst du mir denn zeigen?
+    en: What do you want to show me, then?
+    fa: چه می‌خواهی نشانم بدهی؟
+  - speaker: Malte
+    de: Schau mal, hier im Häuschen! Unsere Katze hat vier Kätzchen bekommen.
+    en: Look, here in the little house! Our cat has had four kittens.
+    fa: نگاه کن، این‌جا در این خانهٔ کوچک! گربهٔ ما چهار بچه‌گربه آورده است.
+  - speaker: Tara
+    de: Die sind aber süß! Wie alt sind sie denn?
+    en: They are so sweet! How old are they?
+    fa: چقدر بامزه‌اند! چند وقتشان است؟
+  - speaker: Malte
+    de: Drei Wochen. Mach doch bitte die Tür zu, sonst laufen sie weg.
+    en: Three weeks. Please shut the door, or they will run away.
+    fa: سه هفته. لطفاً در را ببند، وگرنه فرار می‌کنند.
+  - speaker: Tara
+    de: Klar, ich mache sie sofort zu. Darf ich mal eins halten?
+    en: Sure, I will shut it at once. May I hold one for a moment?
+    fa: حتماً، همین حالا می‌بندمش. می‌شود یکی را بغل کنم؟
+  - speaker: Malte
+    de: Ja, nimm das kleine hier. Aber sei bitte vorsichtig.
+    en: Yes, take the little one here. But please be careful.
+    fa: بله، این کوچولو را بردار. ولی لطفاً مواظب باش.
+  - speaker: Tara
+    de: Es ist so weich! Wie heißt es denn?
+    en: It is so soft! What is it called?
+    fa: چقدر نرم است! اسمش چیست؟
+  - speaker: Malte
+    de: Es hat noch keinen Namen. Hast du eine Idee?
+    en: It has no name yet. Do you have an idea?
+    fa: هنوز اسم ندارد. تو پیشنهادی داری؟
+  - speaker: Tara
+    de: Vielleicht Pischi? So sagen wir im Iran zu einem Kätzchen.
+    en: Maybe Pishi? That is what we call a kitten in Iran.
+    fa: شاید پیشی؟ ما در ایران به بچه‌گربه همین را می‌گوییم.
+  - speaker: Malte
+    de: Pischi ist ein schöner Name!
+    en: Pishi is a lovely name!
+    fa: پیشی اسم قشنگی است!
+  - speaker: Tara
+    de: Ich würde Pischi am liebsten mitnehmen.
+    en: I would love to take Pishi home with me.
+    fa: دلم می‌خواهد پیشی را با خودم ببرم.
+  - speaker: Malte
+    de: Das glaube ich. Aber jetzt musst du es zurückgeben, seine Mutter sucht es schon.
+    en: I believe that. But now you have to give it back, its mother is already looking for it.
+    fa: باور می‌کنم. ولی حالا باید پسش بدهی، مادرش دنبالش می‌گردد.
+  - speaker: Tara
+    de: Schade. Tschüss, Pischi!
+    en: What a pity. Bye, Pishi!
+    fa: حیف شد. خداحافظ، پیشی!
+
+newWords:
+  - word: Schau mal
+    meaning:
+      en: look
+      fa: نگاه کن
+    definition: Das sagt man, wenn eine andere Person etwas sehen soll.
+
+names: [Pischi]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: How many kittens has the cat had?
+      fa: گربه چند بچه آورده است؟
+      de: Wie viele Kätzchen hat die Katze bekommen?
+    options:
+      - { en: Four, fa: چهار, de: Vier }
+      - { en: Three, fa: سه, de: Drei }
+      - { en: Five, fa: پنج, de: Fünf }
+    answer: Vier
+    line: 3
+    explanation:
+      en: Malte says *Unsere Katze hat vier Kätzchen bekommen.* Three is their age in weeks.
+      fa: مالته می‌گوید *Unsere Katze hat vier Kätzchen bekommen.* بچه‌گربه‌ها سه‌هفته‌اند.
+      de: Malte sagt *Unsere Katze hat vier Kätzchen bekommen.* Drei Wochen sind sie alt.
+  - id: i2
+    type: multiple-choice
+    prompt:
+      en: Why is Tara to shut the door?
+      fa: چرا تارا باید در را ببندد؟
+      de: Warum soll Tara die Tür zumachen?
+    options:
+      - { en: Otherwise the kittens run away., fa: وگرنه بچه‌گربه‌ها فرار می‌کنند., de: Die Kätzchen laufen sonst weg. }
+      - { en: It is cold in the little house., fa: داخل خانهٔ کوچک سرد است., de: Im Häuschen ist es kalt. }
+      - { en: The kittens want to sleep., fa: بچه‌گربه‌ها می‌خواهند بخوابند., de: Die Kätzchen wollen schlafen. }
+    answer: Die Kätzchen laufen sonst weg.
+    line: 5
+    explanation:
+      en: Malte says *Mach doch bitte die Tür zu, sonst laufen sie weg.* The word *doch* makes his request friendlier.
+      fa: مالته می‌گوید *Mach doch bitte die Tür zu, sonst laufen sie weg.* کلمهٔ *doch* خواهش او را دوستانه‌تر می‌کند.
+      de: Malte sagt *Mach doch bitte die Tür zu, sonst laufen sie weg.* Mit *doch* klingt die Bitte freundlicher.
+  - id: i3
+    type: richtig-falsch
+    prompt:
+      en: Before Tara's visit the little kitten already had a name.
+      fa: بچه‌گربهٔ کوچک پیش از آمدن تارا اسم داشت.
+      de: Das kleine Kätzchen hatte schon vor Taras Besuch einen Namen.
+    answer: false
+    line: 9
+    explanation:
+      en: Malte says *Es hat noch keinen Namen.* That is why he asks Tara for an idea.
+      fa: مالته می‌گوید *Es hat noch keinen Namen.* برای همین از تارا پیشنهاد می‌خواهد.
+      de: Malte sagt *Es hat noch keinen Namen.* Deshalb fragt er Tara nach einer Idee.
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: Who has the idea for the name Pishi?
+      fa: اسم پیشی پیشنهاد چه کسی است؟
+      de: Wer hat die Idee für den Namen Pischi?
+    options:
+      - { en: Tara, fa: تارا, de: Tara }
+      - { en: Malte, fa: مالته, de: Malte }
+      - { en: Malte's mother, fa: مادر مالته, de: Maltes Mutter }
+    answer: Tara
+    line: 10
+    explanation:
+      en: Tara says *Vielleicht Pischi? So sagen wir im Iran zu einem Kätzchen.* Malte likes the name.
+      fa: تارا می‌گوید *Vielleicht Pischi? So sagen wir im Iran zu einem Kätzchen.* مالته از این اسم خوشش می‌آید.
+      de: Tara sagt *Vielleicht Pischi? So sagen wir im Iran zu einem Kätzchen.* Malte findet den Namen schön.
+  - id: i5
+    type: richtig-falsch
+    prompt:
+      en: Tara takes the kitten home today.
+      fa: تارا امروز بچه‌گربه را با خودش به خانه می‌برد.
+      de: Tara nimmt das Kätzchen heute mit nach Hause.
+    answer: false
+    line: 13
+    explanation:
+      en: Malte says *Aber jetzt musst du es zurückgeben, seine Mutter sucht es schon.* Tara would love to take it, but she gives it back.
+      fa: مالته می‌گوید *Aber jetzt musst du es zurückgeben, seine Mutter sucht es schon.* تارا دلش می‌خواهد آن را ببرد، ولی پسش می‌دهد.
+      de: Malte sagt *Aber jetzt musst du es zurückgeben, seine Mutter sucht es schon.* Tara würde es gern mitnehmen, aber sie gibt es zurück.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 23c40fc4
+      i2: 3d0ef1a9
+      i3: "63068052"
+      i4: 53cbbda9
+      i5: c5ea8742

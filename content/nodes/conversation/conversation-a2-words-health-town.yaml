@@ -1,0 +1,154 @@
+# Conversation of the chapter "Words: health, town and nature": row 32 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a2-words-health-town
+kind: conversation
+level: A2
+chapter: a2-words-health-town
+status: published
+title:
+  en: "After the fall from the bicycle"
+  fa: "بعد از افتادن از دوچرخه"
+  de: "Nach dem Sturz vom Fahrrad"
+
+setting:
+  en: "Tara is at the practice of Dr. Eckert. She fell off her bicycle on the way to school this morning."
+  fa: "تارا در مطب دکتر اکرت است. امروز صبح در راه مدرسه از دوچرخه افتاده است."
+  de: "Tara ist in der Praxis von Dr. Eckert. Sie ist heute Morgen auf dem Weg zur Schule vom Fahrrad gefallen."
+
+speakers:
+  - { name: Tara, voice: mia }
+  - { name: "Dr. Eckert", voice: klaus }
+
+lines:
+  - speaker: "Dr. Eckert"
+    de: Guten Tag. Was ist passiert?
+    en: Good afternoon. What happened?
+    fa: روز بخیر. چه اتفاقی افتاده است؟
+  - speaker: Tara
+    de: Ich bin heute Morgen vom Fahrrad gefallen, an der Kreuzung vor der Schule.
+    en: I fell off my bicycle this morning, at the crossroads in front of the school.
+    fa: امروز صبح سر چهارراه جلوی مدرسه از دوچرخه افتادم.
+  - speaker: "Dr. Eckert"
+    de: War das ein Unfall mit einem Auto?
+    en: Was it an accident with a car?
+    fa: با ماشین تصادف کردید؟
+  - speaker: Tara
+    de: Nein. Es hat geregnet, und an der Baustelle war die Straße nass.
+    en: No. It was raining, and the road was wet at the roadworks.
+    fa: نه. باران می‌آمد و خیابان کنار محل تعمیر خیس بود.
+  - speaker: "Dr. Eckert"
+    de: Und wo haben Sie Schmerzen?
+    en: And where do you have pain?
+    fa: کجایتان درد می‌کند؟
+  - speaker: Tara
+    de: Der Rücken tut mir weh, und die Hand auch.
+    en: My back hurts, and my hand too.
+    fa: کمرم درد می‌کند، دستم هم همین‌طور.
+  - speaker: "Dr. Eckert"
+    de: Ich untersuche zuerst den Rücken. Tut das hier weh?
+    en: I will examine your back first. Does this hurt here?
+    fa: اول کمرتان را معاینه می‌کنم. این‌جا درد می‌گیرد؟
+  - speaker: Tara
+    de: Nur ein bisschen. Aber die Hand tut sehr weh.
+    en: Only a little. But my hand hurts a lot.
+    fa: فقط کمی. ولی دستم خیلی درد می‌کند.
+  - speaker: "Dr. Eckert"
+    de: Die Hand ist verletzt, aber nicht gebrochen. Nehmen Sie abends eine Tablette gegen die Schmerzen.
+    en: The hand is injured, but not broken. Take one tablet in the evening for the pain.
+    fa: دستتان آسیب دیده، ولی نشکسته است. شب‌ها یک قرص برای درد بخورید.
+  - speaker: Tara
+    de: Bekomme ich die Tabletten in der Apotheke?
+    en: Do I get the tablets at the pharmacy?
+    fa: قرص‌ها را از داروخانه می‌گیرم؟
+  - speaker: "Dr. Eckert"
+    de: Ja, hier ist das Rezept. Und bleiben Sie bitte drei Tage zu Hause.
+    en: Yes, here is the prescription. And please stay at home for three days.
+    fa: بله، این هم نسخه. لطفاً سه روز هم در خانه بمانید.
+  - speaker: Tara
+    de: Das mache ich. Vielen Dank, Herr Doktor!
+    en: I will do that. Thank you very much, doctor!
+    fa: حتماً. خیلی ممنون، آقای دکتر!
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: Where did Tara fall off her bicycle?
+      fa: تارا کجا از دوچرخه افتاد؟
+      de: Wo ist Tara vom Fahrrad gefallen?
+    options:
+      - { en: At a crossroads, fa: سر یک چهارراه, de: An einer Kreuzung }
+      - { en: In a park, fa: در یک پارک, de: In einem Park }
+      - { en: In front of the practice, fa: جلوی مطب, de: Vor der Praxis }
+    answer: An einer Kreuzung
+    line: 2
+    explanation:
+      en: Tara says *an der Kreuzung vor der Schule*. That is where she fell this morning.
+      fa: تارا می‌گوید *an der Kreuzung vor der Schule*. او امروز صبح همان‌جا افتاده است.
+      de: Tara sagt *an der Kreuzung vor der Schule*. Dort ist sie heute Morgen gefallen.
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: Tara had an accident with a car.
+      fa: تارا با یک ماشین تصادف کرده است.
+      de: Tara hatte einen Unfall mit einem Auto.
+    answer: false
+    line: 4
+    explanation:
+      en: The doctor asks about a car, and Tara says *Nein.* The road was wet, and so she fell.
+      fa: دکتر دربارهٔ ماشین سؤال می‌کند و تارا می‌گوید *Nein.* خیابان خیس بود و او برای همین افتاد.
+      de: Der Arzt fragt nach einem Auto, und Tara sagt *Nein.* Die Straße war nass, und so ist sie gefallen.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: What hurts Tara most?
+      fa: کجای تارا بیشتر از همه درد می‌کند؟
+      de: Was tut Tara am meisten weh?
+    options:
+      - { en: Her hand, fa: دستش, de: Die Hand }
+      - { en: Her back, fa: کمرش, de: Der Rücken }
+      - { en: Her head, fa: سرش, de: Der Kopf }
+    answer: Die Hand
+    line: 8
+    explanation:
+      en: Tara says *Aber die Hand tut sehr weh.* Her back hurts only a little.
+      fa: تارا می‌گوید *Aber die Hand tut sehr weh.* کمرش فقط کمی درد می‌کند.
+      de: Tara sagt *Aber die Hand tut sehr weh.* Der Rücken tut nur ein bisschen weh.
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: Tara is to take one tablet in the evening.
+      fa: تارا باید شب‌ها یک قرص بخورد.
+      de: Tara soll abends eine Tablette nehmen.
+    answer: true
+    line: 9
+    explanation:
+      en: The doctor says *Nehmen Sie abends eine Tablette gegen die Schmerzen.* The word *abends* means in the evening.
+      fa: دکتر می‌گوید *Nehmen Sie abends eine Tablette gegen die Schmerzen.* کلمهٔ *abends* یعنی شب‌ها.
+      de: Der Arzt sagt *Nehmen Sie abends eine Tablette gegen die Schmerzen.* Das Wort *abends* heißt am Abend.
+  - id: i5
+    type: multiple-choice
+    prompt:
+      en: How long is Tara to stay at home?
+      fa: تارا چند وقت باید در خانه بماند؟
+      de: Wie lange soll Tara zu Hause bleiben?
+    options:
+      - { en: Three days, fa: سه روز, de: Drei Tage }
+      - { en: One day, fa: یک روز, de: Einen Tag }
+      - { en: One week, fa: یک هفته, de: Eine Woche }
+    answer: Drei Tage
+    line: 11
+    explanation:
+      en: The doctor says *Und bleiben Sie bitte drei Tage zu Hause.* He also gives her the prescription for the tablets.
+      fa: دکتر می‌گوید *Und bleiben Sie bitte drei Tage zu Hause.* نسخهٔ قرص‌ها را هم به او می‌دهد.
+      de: Der Arzt sagt *Und bleiben Sie bitte drei Tage zu Hause.* Er gibt ihr auch das Rezept für die Tabletten.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 9c38a325
+      i2: a9dbf178
+      i3: "8e622358"
+      i4: 639411ba
+      i5: 5ae3760d

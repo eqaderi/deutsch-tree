@@ -1,0 +1,148 @@
+# Conversation of the chapter "More articles: mein, dieser, welcher": row 9 of docs/approvals/conversations.md.
+# The file format is described in content/README.md, "A published conversation node".
+id: conversation-a1-more-articles
+kind: conversation
+level: A1
+chapter: a1-more-articles
+status: published
+title:
+  en: "Family photos in the break"
+  fa: "عکس‌های خانوادگی در وقت استراحت"
+  de: "Familienfotos in der Pause"
+
+setting:
+  en: "Nasrin and Mateo sit in the cafeteria of the language school in the break. They show each other photos of their families on their phones."
+  fa: "نسرین و ماتئو در وقت استراحت در کافه‌تریای آموزشگاه زبان نشسته‌اند. روی موبایل عکس‌های خانواده‌شان را به هم نشان می‌دهند."
+  de: "Nasrin und Mateo sind in der Sprachschule. In der Pause sitzen sie in der Cafeteria und zeigen sich auf dem Handy Fotos von ihren Familien."
+
+speakers:
+  - { name: Nasrin, voice: mia }
+  - { name: Mateo, voice: klaus }
+
+lines:
+  - speaker: Mateo
+    de: Ist das deine Familie, Nasrin?
+    en: Is that your family, Nasrin?
+    fa: نسرین، این خانوادهٔ توست؟
+  - speaker: Nasrin
+    de: Ja. Das ist mein Mann, und das sind unsere Kinder.
+    en: Yes. This is my husband, and these are our children.
+    fa: بله. این شوهرم است و این‌ها بچه‌های ما هستند.
+  - speaker: Mateo
+    de: Wie alt sind deine Kinder?
+    en: How old are your children?
+    fa: بچه‌هایت چند ساله‌اند؟
+  - speaker: Nasrin
+    de: Unsere Tochter ist sechzehn, unser Sohn ist acht.
+    en: Our daughter is sixteen, our son is eight.
+    fa: دخترمان شانزده سال دارد و پسرمان هشت سال.
+  - speaker: Mateo
+    de: Welche Sprachen sprechen deine Kinder?
+    en: Which languages do your children speak?
+    fa: بچه‌هایت به چه زبان‌هایی حرف می‌زنند؟
+  - speaker: Nasrin
+    de: Persisch und schon ein bisschen Deutsch. Und dein Foto?
+    en: Persian and already a little German. And your photo?
+    fa: فارسی و حالا کمی هم آلمانی. عکس تو چطور؟
+  - speaker: Mateo
+    de: Das ist meine Schwester. Und das sind ihre Kinder.
+    en: This is my sister. And these are her children.
+    fa: این خواهرم است. این‌ها هم بچه‌های او هستند.
+  - speaker: Nasrin
+    de: Und wer ist dieser Mann?
+    en: And who is this man?
+    fa: و این مرد کیست؟
+  - speaker: Mateo
+    de: Der? Das ist ihr Mann. Seine Familie kommt aus Lindenfurt.
+    en: Him? That is her husband. His family comes from Lindenfurt.
+    fa: او؟ شوهر خواهرم است. خانواده‌اش اهل لیندن‌فورت است.
+  - speaker: Nasrin
+    de: Die Pause ist zu Ende. Unser Kurs beginnt gleich wieder.
+    en: The break is over. Our course starts again in a moment.
+    fa: وقت استراحت تمام شد. کلاسمان الان دوباره شروع می‌شود.
+
+newWords:
+  - word: Persisch
+    meaning:
+      en: Persian (the language)
+      fa: فارسی (زبان)
+    definition: die Sprache der Menschen im Iran
+  - word: Foto
+    meaning:
+      en: photo
+      fa: عکس
+    definition: ein Bild, das man mit einem Handy oder einer Kamera macht
+  - word: Pause
+    meaning:
+      en: break (a short rest)
+      fa: استراحت کوتاه، زنگ تفریح
+    definition: eine kurze Zeit ohne Unterricht oder Arbeit
+
+names: [Lindenfurt]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: How old is Nasrin's son?
+      fa: پسر نسرین چند ساله است؟
+      de: Wie alt ist Nasrins Sohn?
+    options:
+      - { en: Eight, fa: هشت سال, de: Acht Jahre }
+      - { en: Sixteen, fa: شانزده سال, de: Sechzehn Jahre }
+      - { en: Eighteen, fa: هجده سال, de: Achtzehn Jahre }
+    answer: Acht Jahre
+    line: 4
+    explanation:
+      en: Nasrin says *Unsere Tochter ist sechzehn, unser Sohn ist acht.* Sixteen is the daughter.
+      fa: نسرین می‌گوید *Unsere Tochter ist sechzehn, unser Sohn ist acht.* شانزده سال سن دخترش است.
+      de: Nasrin sagt *Unsere Tochter ist sechzehn, unser Sohn ist acht.* Sechzehn ist die Tochter.
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: Nasrin's children speak only Persian.
+      fa: بچه‌های نسرین فقط فارسی حرف می‌زنند.
+      de: Nasrins Kinder sprechen nur Persisch.
+    answer: false
+    line: 6
+    explanation:
+      en: Nasrin says *Persisch und schon ein bisschen Deutsch.* So they speak a little German too.
+      fa: نسرین می‌گوید *Persisch und schon ein bisschen Deutsch.* پس کمی آلمانی هم حرف می‌زنند.
+      de: Nasrin sagt *Persisch und schon ein bisschen Deutsch.* Sie sprechen also auch ein bisschen Deutsch.
+  - id: i3
+    type: richtig-falsch
+    prompt:
+      en: Mateo's photo shows his sister and her children.
+      fa: در عکس ماتئو خواهرش و بچه‌های خواهرش هستند.
+      de: Auf Mateos Foto sind seine Schwester und ihre Kinder.
+    answer: true
+    line: 7
+    explanation:
+      en: Mateo says *Das ist meine Schwester. Und das sind ihre Kinder.*
+      fa: ماتئو می‌گوید *Das ist meine Schwester. Und das sind ihre Kinder.*
+      de: Mateo sagt *Das ist meine Schwester. Und das sind ihre Kinder.*
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: Who is the man in Mateo's photo?
+      fa: مرد توی عکس ماتئو کیست؟
+      de: Wer ist der Mann auf Mateos Foto?
+    options:
+      - { en: His sister's husband, fa: شوهر خواهرش, de: Der Mann von seiner Schwester }
+      - { en: His brother, fa: برادرش, de: Sein Bruder }
+      - { en: His father, fa: پدرش, de: Sein Vater }
+    answer: Der Mann von seiner Schwester
+    line: 9
+    explanation:
+      en: Mateo says *Der? Das ist ihr Mann.* The word *ihr* means the sister, so the man is her husband.
+      fa: ماتئو می‌گوید *Der? Das ist ihr Mann.* کلمهٔ *ihr* به خواهرش برمی‌گردد، پس این مرد شوهر خواهرش است.
+      de: Mateo sagt *Der? Das ist ihr Mann.* Das Wort *ihr* meint die Schwester, also ist er ihr Mann.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 956e52d9
+      i2: 85b9dc05
+      i3: 9044948a
+      i4: 3eabf59e
