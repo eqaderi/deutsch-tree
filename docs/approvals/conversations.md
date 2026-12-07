@@ -51,6 +51,7 @@ All six live in **Lindenfurt**, an invented middle-sized town in the north of Ge
 - Omid and Silke Harms: *Sie* in rows 13 and 20, *du* from row 22, as is usual in a workshop.
 - Tara and Malte: *du*.
 - Silke Harms with Herr Jansen and with Mateo, and everybody with a person of the place: *Sie*.
+- Tara and her class teacher (row 34): the teacher says *du* to her and may use her first name, as a teacher does with a pupil of class nine, and she says *Sie*. Decided on 2026-12-07, after the 70 conversations were read as one story. In row 49 the class teacher speaks with Omid, not with Tara: *Sie* on both sides.
 
 **The members of the family never speak with each other.** At home they speak Persian. A talk in German between Nasrin and Omid would not be one that could happen.
 
