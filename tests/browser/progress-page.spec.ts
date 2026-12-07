@@ -45,7 +45,7 @@ async function openProgress(page: Page, link = 'Progress', title = 'Your progres
 /**
  * A learner who has done the one topic of "Fixture set phrases", one of the
  * two of "Fixture basics", and the vocabulary topic: two of its words were
- * right in a review after 7 days or more, one after 3 days, one was missed.
+ * right in a review after 7 days or more, one after 1 day, one was missed.
  * Three sentences were understood by ear, and there was work on three days.
  */
 function earlierProgress(): Progress {
@@ -57,9 +57,9 @@ function earlierProgress(): Progress {
     review: {
       'vocabulary-fixture-home': {
         words: {
-          Tisch: { step: 3, due: day + 20, last: 'right', lastOn: day - 1 },
-          Lampe: { step: 4, due: day + 50, last: 'right', lastOn: day - 10 },
-          Bett: { step: 2, due: day + 6, last: 'right', lastOn: day - 1 },
+          Tisch: { step: 2, due: day + 20, last: 'right', lastOn: day - 1 },
+          Lampe: { step: 3, due: day + 50, last: 'right', lastOn: day - 10 },
+          Bett: { step: 1, due: day + 6, last: 'right', lastOn: day - 1 },
           Stuhl: { step: 0, due: day + 1, last: 'miss', lastOn: day },
           Fenster: { step: 1, due: day + 2 },
         },

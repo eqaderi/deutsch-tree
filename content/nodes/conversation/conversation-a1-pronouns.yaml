@@ -4,7 +4,7 @@ id: conversation-a1-pronouns
 kind: conversation
 level: A1
 chapter: a1-pronouns
-status: coming-soon
+status: published
 title:
   en: "A headache and a fever"
   fa: "سردرد و تب"
@@ -18,3 +18,121 @@ setting:
 speakers:
   - { name: Nasrin, voice: mia }
   - { name: "Dr. Eckert", voice: klaus }
+
+lines:
+  - speaker: "Dr. Eckert"
+    de: Guten Tag, Frau Kamali. Wie geht es Ihnen?
+    en: Good afternoon, Mrs Kamali. How are you?
+    fa: روز بخیر، خانم کمالی. حالتان چطور است؟
+  - speaker: Nasrin
+    de: Es geht mir schlecht. Ich habe Fieber.
+    en: I feel bad. I have a fever.
+    fa: حالم بد است. تب دارم.
+  - speaker: "Dr. Eckert"
+    de: Seit wann haben Sie Fieber? Tut Ihnen etwas weh?
+    en: Since when have you had a fever? Does anything hurt?
+    fa: از کی تب دارید؟ جایی از بدنتان درد می‌کند؟
+  - speaker: Nasrin
+    de: Seit gestern. Und der Kopf tut mir weh.
+    en: Since yesterday. And my head hurts.
+    fa: از دیروز. سرم هم درد می‌کند.
+  - speaker: "Dr. Eckert"
+    de: Ich gebe Ihnen etwas gegen das Fieber. Schlafen Sie viel.
+    en: I will give you something for the fever. Sleep a lot.
+    fa: برای تب چیزی به شما می‌دهم. زیاد بخوابید.
+  - speaker: Nasrin
+    de: Aber am Freitag schreiben wir im Kurs einen Test.
+    en: But on Friday we have a test in the course.
+    fa: ولی جمعه در کلاس آزمون کوتاه داریم.
+  - speaker: "Dr. Eckert"
+    de: Mit Fieber bleibt man zu Hause. Bleiben Sie heute und morgen im Bett.
+    en: With a fever one stays at home. Stay in bed today and tomorrow.
+    fa: آدم با تب در خانه می‌ماند. امروز و فردا در رختخواب بمانید.
+  - speaker: Nasrin
+    de: Gut, das mache ich. Und der Test?
+    en: All right, I will do that. And the test?
+    fa: باشد، همین کار را می‌کنم. آزمون چه می‌شود؟
+  - speaker: "Dr. Eckert"
+    de: Rufen Sie mich am Donnerstag an. Ohne Fieber dürfen Sie zum Test gehen.
+    en: Call me on Thursday. Without a fever you may go to the test.
+    fa: پنجشنبه به من زنگ بزنید. اگر تب نداشته باشید، می‌توانید سر آزمون بروید.
+  - speaker: Nasrin
+    de: Vielen Dank, Herr Doktor. Auf Wiedersehen!
+    en: Thank you very much, doctor. Goodbye!
+    fa: خیلی ممنون، آقای دکتر. خداحافظ!
+
+newWords:
+  - word: schlecht
+    meaning:
+      en: bad; badly
+      fa: بد
+    definition: nicht gut
+
+names: [Kamali]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: What does Dr. Eckert give Nasrin?
+      fa: دکتر اکرت به نسرین چه می‌دهد؟
+      de: Was gibt Dr. Eckert Nasrin?
+    options:
+      - { en: Something for the fever, fa: چیزی برای تب, de: Etwas gegen das Fieber }
+      - { en: Something for the stomach, fa: چیزی برای شکم, de: Etwas für den Bauch }
+      - { en: Nothing, fa: هیچ‌چیز, de: Nichts }
+    answer: Etwas gegen das Fieber
+    line: 5
+    explanation:
+      en: Dr. Eckert says *Ich gebe Ihnen etwas gegen das Fieber.* Nobody speaks of the stomach.
+      fa: دکتر اکرت می‌گوید *Ich gebe Ihnen etwas gegen das Fieber.* کسی از شکم حرفی نمی‌زند.
+      de: Dr. Eckert sagt *Ich gebe Ihnen etwas gegen das Fieber.* Vom Bauch spricht niemand.
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: Nasrin has a test on Friday.
+      fa: نسرین جمعه آزمون دارد.
+      de: Nasrin hat am Freitag einen Test.
+    answer: true
+    line: 6
+    explanation:
+      en: Nasrin says *Aber am Freitag schreiben wir im Kurs einen Test.*
+      fa: نسرین می‌گوید *Aber am Freitag schreiben wir im Kurs einen Test.*
+      de: Nasrin sagt *Aber am Freitag schreiben wir im Kurs einen Test.*
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: How long is Nasrin to stay in bed?
+      fa: نسرین چه مدت باید در رختخواب بماند؟
+      de: Wie lange soll Nasrin im Bett bleiben?
+    options:
+      - { en: Today and tomorrow, fa: امروز و فردا, de: Heute und morgen }
+      - { en: Until Friday, fa: تا جمعه, de: Bis Freitag }
+      - { en: One week, fa: یک هفته, de: Eine Woche }
+    answer: Heute und morgen
+    line: 7
+    explanation:
+      en: Dr. Eckert says *Bleiben Sie heute und morgen im Bett.* Friday is the day of the test.
+      fa: دکتر اکرت می‌گوید *Bleiben Sie heute und morgen im Bett.* جمعه روز آزمون است.
+      de: Dr. Eckert sagt *Bleiben Sie heute und morgen im Bett.* Am Freitag ist der Test.
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: Dr. Eckert will call Nasrin on Thursday.
+      fa: دکتر اکرت پنجشنبه به نسرین زنگ می‌زند.
+      de: Dr. Eckert ruft Nasrin am Donnerstag an.
+    answer: false
+    line: 9
+    explanation:
+      en: Dr. Eckert says *Rufen Sie mich am Donnerstag an.* So Nasrin calls him, and *mich* is the doctor.
+      fa: دکتر اکرت می‌گوید *Rufen Sie mich am Donnerstag an.* پس نسرین به او زنگ می‌زند و *mich* خودِ دکتر است.
+      de: Dr. Eckert sagt *Rufen Sie mich am Donnerstag an.* Nasrin ruft also ihn an.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 8081abef
+      i2: eec5959a
+      i3: a23e4fd4
+      i4: 88a6b9c9

@@ -141,27 +141,27 @@ test('un-marking a node leaves the days as they were: the work was done', () => 
 })
 
 test('every answer of a session of today’s practice counts as it is given, a miss that is asked once more only once', () => {
-  // Three words, of which "Tisch" was missed in the round: due the next day.
+  // Three words, of which "Tisch" was missed in the round: due the next day, and the other two after 7 days.
   const before = roundEndedOn(DAY, 'vocabulary-home', 1, emptyProgress(), 1)
-  const things = drawSession(reviewable(NODES, before), DAY + 3, seededRandom(1))
+  const things = drawSession(reviewable(NODES, before), DAY + 7, seededRandom(1))
   let session = startSession(things, SOURCES, seededRandom(2))
   expect(session.round.questions).toHaveLength(3)
 
   // The first word is missed, so it is asked once more at the end: four answers to three questions.
   let progress = before
   session = { ...session, round: answerRound(session.round, 'falsch') }
-  progress = applySessionAnswer(progress, session, DAY + 3)
-  expect(lastDays(progress, DAY + 3)[0]).toEqual({ day: DAY + 3, questions: 1, nodes: 0 })
+  progress = applySessionAnswer(progress, session, DAY + 7)
+  expect(lastDays(progress, DAY + 7)[0]).toEqual({ day: DAY + 7, questions: 1, nodes: 0 })
 
   while (!roundEnded(session.round)) {
     session = {
       ...session,
       round: answerRound(session.round, rightAnswer(roundQuestion(session.round)?.question as Question)),
     }
-    progress = applySessionAnswer(progress, session, DAY + 3)
+    progress = applySessionAnswer(progress, session, DAY + 7)
   }
   expect(session.round.answered).toHaveLength(4)
-  expect(lastDays(progress, DAY + 3)[0]).toEqual({ day: DAY + 3, questions: 3, nodes: 0 })
+  expect(lastDays(progress, DAY + 7)[0]).toEqual({ day: DAY + 7, questions: 3, nodes: 0 })
 })
 
 test('every answer in practice of the weak points counts as it is given', () => {

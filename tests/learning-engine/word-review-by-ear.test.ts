@@ -98,12 +98,11 @@ function waysOf(word: string, sources: Record<string, SessionSource>, times: num
 }
 
 test('a word in review is asked by its meaning, by ear and into German in turn', () => {
-  expect(waysOf('wohnen', source(), 5)).toEqual([
+  expect(waysOf('wohnen', source(), 4)).toEqual([
     'meaning-of-word',
     'hear-a-word',
     'word-for-meaning',
     'meaning-of-word',
-    'hear-a-word',
   ])
 })
 

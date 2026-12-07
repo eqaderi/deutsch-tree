@@ -341,14 +341,14 @@ const TODAY = new Date(2026, 11, 5, 9, 0)
 
 /**
  * Progress of a learner who finished the vocabulary topic and has answered
- * "Tisch" right twice since: it is due today, and it is the turn of the ear.
+ * "Tisch" right in its first review, 21 days ago: it is due today, and it is the turn of the ear.
  */
 function tischDueByEar(): Progress {
   const day = dayOf(TODAY)
   const done = applyAttempt(emptyProgress(), VOCABULARY, { passed: true })
   return {
     ...done,
-    review: { [VOCABULARY]: { words: { Tisch: { step: 2, due: day, last: 'right', lastOn: day - 7 } } } },
+    review: { [VOCABULARY]: { words: { Tisch: { step: 2, due: day, last: 'right', lastOn: day - 21 } } } },
   }
 }
 

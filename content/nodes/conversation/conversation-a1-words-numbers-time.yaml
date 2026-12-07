@@ -4,7 +4,7 @@ id: conversation-a1-words-numbers-time
 kind: conversation
 level: A1
 chapter: a1-words-numbers-time
-status: coming-soon
+status: published
 title:
   en: "When is the test?"
   fa: "آزمون چه روزی است؟"
@@ -18,3 +18,131 @@ setting:
 speakers:
   - { name: Omid, voice: klaus }
   - { name: Frau Thiele, voice: mia }
+
+lines:
+  - speaker: Omid
+    de: Frau Thiele, ich habe noch eine Frage. Wie lange dauert der Kurs?
+    en: Frau Thiele, I have one more question. How long does the course last?
+    fa: خانم تیله، یک سؤال دیگر دارم. کلاس چه مدت طول می‌کشد؟
+  - speaker: Frau Thiele
+    de: Bis Ende Dezember, Herr Kamali.
+    en: Until the end of December, Herr Kamali.
+    fa: تا آخر دسامبر، آقای کمالی.
+  - speaker: Omid
+    de: Ist im August auch Unterricht?
+    en: Are there lessons in August too?
+    fa: در ماه اوت هم کلاس داریم؟
+  - speaker: Frau Thiele
+    de: Nein, im August ist kein Unterricht. Im September beginnen wir wieder.
+    en: No, there are no lessons in August. We begin again in September.
+    fa: نه، در ماه اوت کلاس نداریم. در سپتامبر دوباره شروع می‌کنیم.
+  - speaker: Omid
+    de: Und wann ist der Test?
+    en: And when is the test?
+    fa: آزمون چه روزی است؟
+  - speaker: Frau Thiele
+    de: Schon bald, nächste Woche am Donnerstag.
+    en: Very soon, on Thursday next week.
+    fa: خیلی زود، پنجشنبهٔ هفتهٔ بعد.
+  - speaker: Omid
+    de: Am Montag komme ich später. Ich habe einen Termin.
+    en: On Monday I will come later. I have an appointment.
+    fa: دوشنبه دیرتر می‌آیم. قرار ملاقات دارم.
+  - speaker: Frau Thiele
+    de: Das ist kein Problem. Aber zum Test kommen Sie bitte pünktlich!
+    en: That is no problem. But please be on time for the test!
+    fa: اشکالی ندارد. ولی لطفاً برای آزمون سر وقت بیایید!
+  - speaker: Omid
+    de: Ja, natürlich. Der Test beginnt um sechs Uhr, oder?
+    en: Yes, of course. The test begins at six o'clock, doesn't it?
+    fa: بله، البته. آزمون ساعت شش شروع می‌شود، درست است؟
+  - speaker: Frau Thiele
+    de: Ja, um sechs. Bis Montag, Herr Kamali!
+    en: Yes, at six. See you on Monday, Herr Kamali!
+    fa: بله، ساعت شش. تا دوشنبه، آقای کمالی!
+
+newWords:
+  - word: Frage
+    meaning:
+      en: question
+      fa: سؤال
+    definition: Das sagt man, wenn man etwas wissen möchte. Dann wartet man auf die Antwort.
+  - word: Test
+    meaning:
+      en: test (a short one)
+      fa: آزمون کوتاه، تست
+    definition: eine kleine Prüfung im Kurs oder in der Schule
+  - word: natürlich
+    meaning:
+      en: of course
+      fa: البته
+    definition: ja, ganz sicher
+
+names: [Kamali]
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: Until when does the course last?
+      fa: کلاس تا کی طول می‌کشد؟
+      de: Bis wann dauert der Kurs?
+    options:
+      - { en: Until the end of August, fa: تا آخر اوت, de: Bis Ende August }
+      - { en: Until the end of September, fa: تا آخر سپتامبر, de: Bis Ende September }
+      - { en: Until the end of December, fa: تا آخر دسامبر, de: Bis Ende Dezember }
+    answer: Bis Ende Dezember
+    line: 2
+    explanation:
+      en: Omid asks *Wie lange dauert der Kurs?* and Frau Thiele answers *Bis Ende Dezember.*
+      fa: امید می‌پرسد *Wie lange dauert der Kurs?* و خانم تیله جواب می‌دهد *Bis Ende Dezember.*
+      de: Omid fragt *Wie lange dauert der Kurs?* und Frau Thiele antwortet *Bis Ende Dezember.*
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: There are lessons in August.
+      fa: در ماه اوت کلاس برگزار می‌شود.
+      de: Im August ist Unterricht.
+    answer: false
+    line: 4
+    explanation:
+      en: Frau Thiele says *Nein, im August ist kein Unterricht.* The lessons begin again in September.
+      fa: خانم تیله می‌گوید *Nein, im August ist kein Unterricht.* کلاس‌ها در سپتامبر دوباره شروع می‌شوند.
+      de: Frau Thiele sagt *Nein, im August ist kein Unterricht.* Im September beginnt der Unterricht wieder.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: On which day is the test?
+      fa: آزمون چه روزی است؟
+      de: An welchem Tag ist der Test?
+    options:
+      - { en: On Monday, fa: دوشنبه, de: Am Montag }
+      - { en: On Thursday, fa: پنجشنبه, de: Am Donnerstag }
+      - { en: On Saturday, fa: شنبه, de: Am Samstag }
+    answer: Am Donnerstag
+    line: 6
+    explanation:
+      en: Frau Thiele says *Schon bald, nächste Woche am Donnerstag.* Monday is the day on which Omid comes later.
+      fa: خانم تیله می‌گوید *Schon bald, nächste Woche am Donnerstag.* دوشنبه روزی است که امید دیرتر می‌آید.
+      de: Frau Thiele sagt *Schon bald, nächste Woche am Donnerstag.* Am Montag kommt Omid später.
+  - id: i4
+    type: richtig-falsch
+    prompt:
+      en: On Monday Omid comes later because he has an appointment.
+      fa: امید دوشنبه دیرتر می‌آید، چون قرار ملاقات دارد.
+      de: Am Montag kommt Omid später, denn er hat einen Termin.
+    answer: true
+    line: 7
+    explanation:
+      en: Omid says *Am Montag komme ich später. Ich habe einen Termin.*
+      fa: امید می‌گوید *Am Montag komme ich später. Ich habe einen Termin.*
+      de: Omid sagt *Am Montag komme ich später. Ich habe einen Termin.*
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: d87642e1
+      i2: eca033e4
+      i3: 5a62510f
+      i4: e7dbaef6
