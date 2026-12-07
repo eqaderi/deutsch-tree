@@ -2263,7 +2263,7 @@ export function sentencesUnderstoodByEar(progress: Progress): number {
  * of the node.
  *
  * Every word of a vocabulary node that is not in review yet is put in, first
- * due after the gap of a word that was not missed (3 days). A word that is in
+ * due after the gap of a word that was not missed (7 days). A word that is in
  * review already stays where it stands: a word that the round has just
  * missed was saved as a miss (`applyAnswer`), due the next day, and a word
  * from an earlier round keeps its step. So this can be called again for a
@@ -2412,7 +2412,7 @@ export function roundResult(round: Round): RoundResult {
  *
  * A done conversation is in review as a node check, like a done grammar
  * node: it enters here, first due after the gap of a thing that was not
- * missed (3 days). Its check asks three questions made from its lines
+ * missed (7 days). Its check asks three questions made from its lines
  * (`SessionSource.conversation`). A check that the conversation has already
  * stays where it stands; but the learner has just gone through the talk
  * again, so the mark "needs another look" goes, as it goes at the end of a

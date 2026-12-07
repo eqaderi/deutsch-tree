@@ -4,7 +4,7 @@ id: conversation-a2-polite-forms
 kind: conversation
 level: A2
 chapter: a2-polite-forms
-status: coming-soon
+status: published
 title:
   en: "Lunch by the lake"
   fa: "ناهار کنار دریاچه"
@@ -18,3 +18,137 @@ setting:
 speakers:
   - { name: Nasrin, voice: mia }
   - { name: Kellner, voice: klaus }
+
+lines:
+  - speaker: Nasrin
+    de: Guten Tag. Wir sind vier Personen und würden gern draußen sitzen.
+    en: Good afternoon. There are four of us, and we would like to sit outside.
+    fa: روز بخیر. ما چهار نفریم و دوست داریم بیرون بنشینیم.
+  - speaker: Kellner
+    de: Guten Tag. Sie könnten den Tisch dort am Wasser nehmen.
+    en: Good afternoon. You could take the table over there by the water.
+    fa: روز بخیر. می‌توانید سر آن میز کنار آب بنشینید.
+  - speaker: Nasrin
+    de: Das wäre schön. Könnten Sie uns bitte die Speisekarte bringen?
+    en: That would be lovely. Could you bring us the menu, please?
+    fa: خیلی خوب می‌شود. ممکن است لطفاً منو را برایمان بیاورید؟
+  - speaker: Kellner
+    de: Hier, bitte. Was hätten Sie gern?
+    en: Here you are. What would you like?
+    fa: بفرمایید. چه میل دارید؟
+  - speaker: Nasrin
+    de: Für die Kinder hätte ich gern zweimal Nudeln mit Tomatensoße.
+    en: For the children I would like pasta with tomato sauce, twice.
+    fa: برای بچه‌ها دو تا ماکارونی با سس گوجه‌فرنگی می‌خواهم.
+  - speaker: Kellner
+    de: Gern. Und für Sie und Ihren Mann?
+    en: Certainly. And for you and your husband?
+    fa: حتماً. برای خودتان و همسرتان چه؟
+  - speaker: Nasrin
+    de: Wir hätten gern etwas ohne Schweinefleisch. Was würden Sie empfehlen?
+    en: We would like something without pork. What would you recommend?
+    fa: ما غذایی بدون گوشت خوک می‌خواهیم. شما چه پیشنهاد می‌کنید؟
+  - speaker: Kellner
+    de: Sie sollten den Fisch probieren. Er kommt frisch aus dem See.
+    en: You should try the fish. It comes fresh from the lake.
+    fa: بهتر است ماهی را امتحان کنید. تازه از دریاچه می‌آید.
+  - speaker: Nasrin
+    de: Gut, dann nehmen wir zweimal den Fisch.
+    en: Good, then we will take the fish, twice.
+    fa: خوب است، پس دو تا ماهی می‌گیریم.
+  - speaker: Kellner
+    de: Darf ich die Teller mitnehmen? Hat es Ihnen geschmeckt?
+    en: May I take the plates away? Did you enjoy your meal?
+    fa: اجازه هست بشقاب‌ها را ببرم؟ غذا را دوست داشتید؟
+  - speaker: Nasrin
+    de: Ja, der Fisch war wunderbar. Wir hätten jetzt gern die Rechnung.
+    en: Yes, the fish was wonderful. We would like the bill now.
+    fa: بله، ماهی عالی بود. حالا لطفاً صورت‌حساب را بیاورید.
+  - speaker: Kellner
+    de: Sehr gern, ich bringe sie sofort.
+    en: With pleasure, I will bring it at once.
+    fa: با کمال میل، همین حالا می‌آورمش.
+
+items:
+  - id: i1
+    type: multiple-choice
+    prompt:
+      en: Where would the family like to sit?
+      fa: خانواده دوست دارد کجا بنشیند؟
+      de: Wo möchte die Familie sitzen?
+    options:
+      - { en: Outside, fa: بیرون, de: Draußen }
+      - { en: Inside, fa: داخل, de: Drinnen }
+      - { en: At the window, fa: کنار پنجره, de: Am Fenster }
+    answer: Draußen
+    line: 1
+    explanation:
+      en: Nasrin says *Wir würden gern draußen sitzen.* The waiter then offers the table by the water.
+      fa: نسرین می‌گوید *Wir würden gern draußen sitzen.* بعد پیشخدمت میز کنار آب را پیشنهاد می‌کند.
+      de: Nasrin sagt *Wir würden gern draußen sitzen.* Der Kellner zeigt ihr dann den Tisch am Wasser.
+  - id: i2
+    type: richtig-falsch
+    prompt:
+      en: Nasrin asks the waiter for the menu.
+      fa: نسرین از پیشخدمت می‌خواهد منو را بیاورد.
+      de: Nasrin bittet den Kellner um die Speisekarte.
+    answer: true
+    line: 3
+    explanation:
+      en: Nasrin says *Könnten Sie uns bitte die Speisekarte bringen?* With *Könnten Sie …?* a request is polite.
+      fa: نسرین می‌گوید *Könnten Sie uns bitte die Speisekarte bringen?* با *Könnten Sie …?* درخواست مؤدبانه می‌شود.
+      de: Nasrin sagt *Könnten Sie uns bitte die Speisekarte bringen?* Mit *Könnten Sie …?* ist eine Bitte höflich.
+  - id: i3
+    type: multiple-choice
+    prompt:
+      en: What does Nasrin order for the children?
+      fa: نسرین برای بچه‌ها چه سفارش می‌دهد؟
+      de: Was bestellt Nasrin für die Kinder?
+    options:
+      - { en: Pasta with tomato sauce, fa: ماکارونی با سس گوجه‌فرنگی, de: Nudeln mit Tomatensoße }
+      - { en: Fish, fa: ماهی, de: Fisch }
+      - { en: Soup, fa: سوپ, de: Suppe }
+    answer: Nudeln mit Tomatensoße
+    line: 5
+    explanation:
+      en: Nasrin says *Für die Kinder hätte ich gern zweimal Nudeln mit Tomatensoße.* The fish is for her and her husband.
+      fa: نسرین می‌گوید *Für die Kinder hätte ich gern zweimal Nudeln mit Tomatensoße.* ماهی برای خودش و همسرش است.
+      de: Nasrin sagt *Für die Kinder hätte ich gern zweimal Nudeln mit Tomatensoße.* Der Fisch ist für sie und ihren Mann.
+  - id: i4
+    type: multiple-choice
+    prompt:
+      en: What does the waiter recommend?
+      fa: پیشخدمت چه غذایی را پیشنهاد می‌کند؟
+      de: Was empfiehlt der Kellner?
+    options:
+      - { en: The fish, fa: ماهی, de: Den Fisch }
+      - { en: The pasta, fa: ماکارونی, de: Die Nudeln }
+      - { en: A salad, fa: سالاد, de: Einen Salat }
+    answer: Den Fisch
+    line: 8
+    explanation:
+      en: The waiter says *Sie sollten den Fisch probieren.* With *Sie sollten …* he gives advice.
+      fa: پیشخدمت می‌گوید *Sie sollten den Fisch probieren.* او با *Sie sollten …* توصیه می‌کند.
+      de: Der Kellner sagt *Sie sollten den Fisch probieren.* Mit *Sie sollten …* gibt er einen Rat.
+  - id: i5
+    type: richtig-falsch
+    prompt:
+      en: Nasrin did not like the fish.
+      fa: نسرین ماهی را دوست نداشت.
+      de: Der Fisch hat Nasrin nicht geschmeckt.
+    answer: false
+    line: 11
+    explanation:
+      en: Nasrin says *Ja, der Fisch war wunderbar.* Then she asks for the bill.
+      fa: نسرین می‌گوید *Ja, der Fisch war wunderbar.* بعد صورت‌حساب را می‌خواهد.
+      de: Nasrin sagt *Ja, der Fisch war wunderbar.* Dann möchte sie die Rechnung.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 35c80251
+      i2: 5a776c39
+      i3: d1e0aad5
+      i4: d2c98d52
+      i5: 462fe00f

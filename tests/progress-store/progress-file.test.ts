@@ -109,13 +109,13 @@ test('the saved misses go into the file and come back from it as the same weak p
   expect(weakPoints(back)).toEqual(weakPoints(progress))
   expect(weakPoints(back).map((point) => `${point.nodeId} ${point.key} due ${point.review.due}`)).toEqual([
     'grammar-001 q1 due 20793',
-    'grammar-001 q2 due 20798',
+    'grammar-001 q2 due 20802',
     'vocabulary-home Tisch due 20793',
   ])
   expect(back).toEqual(progress)
   // A person can read it: one line per topic.
   expect(file.text).toContain(
-    '    "grammar-001": { "questions": { "q1": [0, 20793, 0, 20792], "q2": [1, 20798, 1, 20795] } },\n',
+    '    "grammar-001": { "questions": { "q1": [0, 20793, 0, 20792], "q2": [1, 20802, 1, 20795] } },\n',
   )
 })
 
@@ -133,11 +133,11 @@ test('the words in review go into the file and come back from it, each at its st
   expect(back).toEqual(progress)
   expect(
     thingsInReview(back).map((thing) => `${thing.key} at step ${thing.review.step} due ${thing.review.due}`),
-  ).toEqual(['Tisch at step 0 due 20793', 'Lampe at step 1 due 20795', 'Stuhl at step 1 due 20795'])
+  ).toEqual(['Tisch at step 0 due 20793', 'Lampe at step 1 due 20799', 'Stuhl at step 1 due 20799'])
   expect(dueOn(thingsInReview(back), 20793)).toEqual(dueOn(thingsInReview(progress), 20793))
   // A person can read it: one line per topic, a few numbers per word, and the day of the topic's last round.
   expect(file.text).toContain(
-    '    "vocabulary-home": { "words": { "Tisch": [0, 20793, 0, 20792], "Lampe": [1, 20795], "Stuhl": [1, 20795] }, "round": 20792 }\n',
+    '    "vocabulary-home": { "words": { "Tisch": [0, 20793, 0, 20792], "Lampe": [1, 20799], "Stuhl": [1, 20799] }, "round": 20792 }\n',
   )
 })
 
@@ -150,7 +150,7 @@ test('the node checks go into the file and come back from it: where each stands,
   let progress = applyRound(someProgress(), 'grammar-001', round, 20792, pool)
   progress = applyRound(progress, 'grammar-002', round, 20792, pool)
   // The check of the first node is missed on two days in a row.
-  for (const day of [20795, 20796]) {
+  for (const day of [20799, 20800]) {
     const check = thingsInReview(progress).filter(
       ({ nodeId, kind }) => nodeId === 'grammar-001' && kind === 'node-check',
     )
@@ -166,16 +166,16 @@ test('the node checks go into the file and come back from it: where each stands,
   expect(thingsInReview(back)).toEqual(thingsInReview(progress))
   expect(needsAnotherLook(back, 'grammar-001')).toBe(true)
   expect(needsAnotherLook(back, 'grammar-002')).toBe(false)
-  expect(dueOn(thingsInReview(back), 20797).map((thing) => `${thing.nodeId} ${thing.kind}`)).toEqual([
+  expect(dueOn(thingsInReview(back), 20801).map((thing) => `${thing.nodeId} ${thing.kind}`)).toEqual([
     'grammar-002 node-check',
     'grammar-001 missed-question',
     'grammar-001 node-check',
   ])
   // A person can read it: one line per topic.
   expect(file.text).toContain(
-    '    "grammar-001": { "questions": { "q4": [0, 20797, 0, 20796] }, "check": { "at": [0, 20797, 0, 20796], "missed": 2, "asked": "q1 q2 q3 q4" } },\n',
+    '    "grammar-001": { "questions": { "q4": [0, 20801, 0, 20800] }, "check": { "at": [0, 20801, 0, 20800], "missed": 2, "asked": "q1 q2 q3 q4" } },\n',
   )
-  expect(file.text).toContain('    "grammar-002": { "check": { "at": [1, 20795], "asked": "q1 q2 q3" } }\n')
+  expect(file.text).toContain('    "grammar-002": { "check": { "at": [1, 20799], "asked": "q1 q2 q3" } }\n')
 })
 
 test('the count of the older nodes that entered review today goes into the file and comes back from it', () => {
@@ -289,6 +289,47 @@ test('a file exported by version 1 imports', () => {
   // Version 1 had no official mock exam scores: none are recorded.
   expect(result.progress.officialExams).toEqual({})
   expect(result.exported).toEqual(new Date('2026-11-26T08:30:00.000Z'))
+})
+
+test('a file exported by version 5 imports: what it has in review is due on the same days, at the steps of today’s gaps', () => {
+  // Written out by hand: a file as version 5 of the app exported it, when the review gaps had a gap of 3 days.
+  const file = `{
+  "app": "deutsch-tree",
+  "about": "A backup of your learning progress in deutsch-tree.",
+  "exported": "2026-12-06T08:30:00.000Z",
+  "version": 5,
+  "nodes": {
+    "grammar-001": { "done": true, "attempts": 1 },
+    "vocabulary-home": { "done": true, "attempts": 1 }
+  },
+  "officialExams": {},
+  "mockExams": [],
+  "voice": "mia",
+  "review": {
+    "grammar-001": { "questions": { "q4": [0, 20797, 0, 20796] }, "check": { "at": [3, 20815, 1, 20794], "asked": "q1 q2 q3 q4" } },
+    "vocabulary-home": { "words": { "Tisch": [0, 20797, 0, 20796], "Lampe": [2, 20802, 1, 20795], "Stuhl": [1, 20798] }, "round": 20792 }
+  },
+  "heard": [],
+  "days": [
+    [20796, 12, 1]
+  ]
+}
+`
+
+  const { progress } = imported(file)
+
+  expect(thingsInReview(progress).map(({ key, review }) => `${key} at step ${review.step} due ${review.due}`)).toEqual([
+    'q4 at step 0 due 20797',
+    // It waited 21 days: the step of 21 days is the third today, where it was the fourth.
+    'check at step 2 due 20815',
+    'Tisch at step 0 due 20797',
+    // The two words waited 7 and 3 days: both stand at the step of 7 days.
+    'Lampe at step 1 due 20802',
+    'Stuhl at step 1 due 20798',
+  ])
+  expect(weakPoints(progress).map((point) => point.key)).toEqual(['q4', 'Tisch'])
+  // Exported again, it is a file of today's version.
+  expect(exportProgress(progress, morning, ABOUT).text).toContain(`"version": ${SAVED_VERSION},`)
 })
 
 test('a file from a newer version of the app is refused and says so', () => {
