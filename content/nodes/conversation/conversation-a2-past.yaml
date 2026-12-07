@@ -4,7 +4,7 @@ id: conversation-a2-past
 kind: conversation
 level: A2
 chapter: a2-past
-status: coming-soon
+status: published
 title:
   en: "Late for work"
   fa: "دیر رسیدن به سر کار"
@@ -29,7 +29,7 @@ lines:
     en: Morning, Omid. What happened?
     fa: صبح بخیر، امید. چه شده است؟
   - speaker: Omid
-    de: Der Bus kam nicht. Ich habe zwanzig Minuten gewartet.
+    de: Der Bus ist nicht gekommen. Ich habe zwanzig Minuten gewartet.
     en: The bus did not come. I waited for twenty minutes.
     fa: اتوبوس نیامد. بیست دقیقه منتظر ماندم.
   - speaker: Silke Harms
@@ -74,7 +74,7 @@ newWords:
     meaning:
       en: accident
       fa: تصادف
-    definition: Zwei Autos fahren zusammen, und etwas geht kaputt.
+    definition: Ein Auto fährt gegen ein anderes Auto oder gegen einen Menschen, und etwas geht kaputt.
   - word: Ach so
     meaning:
       en: oh, I see
@@ -89,15 +89,15 @@ items:
       fa: چرا امید دیر کرده است؟
       de: Warum kommt Omid zu spät?
     options:
-      - { en: The bus did not come., fa: اتوبوس نیامد., de: Der Bus kam nicht. }
+      - { en: The bus did not come., fa: اتوبوس نیامد., de: Der Bus ist nicht gekommen. }
       - { en: He got up too late., fa: دیر از خواب بیدار شد., de: Er ist zu spät aufgestanden. }
       - { en: His car was broken., fa: ماشینش خراب بود., de: Sein Auto war kaputt. }
-    answer: Der Bus kam nicht.
+    answer: Der Bus ist nicht gekommen.
     line: 3
     explanation:
-      en: Omid says *Der Bus kam nicht.* He waited for twenty minutes and then walked.
-      fa: امید می‌گوید *Der Bus kam nicht.* او بیست دقیقه منتظر ماند و بعد پیاده آمد.
-      de: Omid sagt *Der Bus kam nicht.* Er hat zwanzig Minuten gewartet und ist dann zu Fuß gegangen.
+      en: Omid says *Der Bus ist nicht gekommen.* He waited for twenty minutes and then walked.
+      fa: امید می‌گوید *Der Bus ist nicht gekommen.* او بیست دقیقه منتظر ماند و بعد پیاده آمد.
+      de: Omid sagt *Der Bus ist nicht gekommen.* Er hat zwanzig Minuten gewartet und ist dann zu Fuß gegangen.
   - id: i2
     type: richtig-falsch
     prompt:
@@ -154,3 +154,13 @@ items:
       en: Silke says *Aber zuerst trinkst du einen Kaffee.* The car comes after that.
       fa: زیلکه می‌گوید *Aber zuerst trinkst du einen Kaffee.* تعمیر ماشین بعد از آن است.
       de: Silke sagt *Aber zuerst trinkst du einen Kaffee.* Das Auto kommt danach.
+
+review:
+  - reviewer: Claude Fable 5.2, an independent AI agent (blind pass, not a person)
+    date: 2026-12-07
+    questions:
+      i1: 7289b2a4
+      i2: 4099c086
+      i3: 05ae721f
+      i4: 9a766be8
+      i5: b60ac461
