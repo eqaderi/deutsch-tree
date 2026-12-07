@@ -259,7 +259,11 @@ GitHub Pages and from a local folder.
   practice: a miss starts the count again; a right answer counts for a weak
   point only, and only on a later day than its last answer, so two on one
   day count once. A missed question is removed when it stops being a weak
-  point; a word stays in review at its step, and is just not listed.
+  point; a word stays in review and is just not listed. When the answer
+  that takes it out of the weak points came outside the schedule, the word
+  stands from that day like a word that was not missed: due in 7 days, with
+  no review behind it, so it is not "known" before a review has asked it
+  after those days (`answeredOutOfTurn`).
   `unmarkDone` removes everything a node has in review. A miss saved while
   its round has not ended says so (`Review.inRound`, until the next answer
   to it): a round is no review, so "needs another look" does not count it.
@@ -268,7 +272,7 @@ GitHub Pages and from a local folder.
   `applyRound(progress, nodeId, round, day, pool)` takes the node's pool for
   that and calls `enterReview(progress, nodeId, pool, day)` after the misses
   are saved. A word that is not in review yet enters at the step of a word
-  that was not missed (due in 3 days); a word that is there already stays
+  that was not missed (due in 7 days); a word that is there already stays
   where it stands, so the words the round has just missed keep their miss
   (due the next day, and weak points), and a later round of a done node
   only adds what is missing. `thingsInReview(progress)` is everything in
@@ -278,7 +282,7 @@ GitHub Pages and from a local folder.
   words out.
 - **Node checks.** A done grammar or phrases node is in review as a node
   check (`NodeReview.check`, a `NodeCheck`): the same `enterReview` gives it
-  one when its round ends, first due after the same gap (3 days). An exam
+  one when its round ends, first due after the same gap (7 days). An exam
   part has no pool and is never in review. A done conversation has a node
   check too, which asks its lines and not a pool ("A done conversation
   comes back in review" below). In a session a check is three
@@ -301,7 +305,9 @@ GitHub Pages and from a local folder.
   and the step of the check says whose turn it is, so nothing is saved for
   it: a check at an even step (also the first step, where a miss puts it)
   hears and types, a check at an odd step says it in German, and at the
-  last step, where a check stays, it is always "say it in German". Where
+  last step, where a check stays, it is always "hear and type" (the last
+  step is an even one since the gap of 3 days went; with that gap it was
+  an odd one, and always "say it in German"). Where
   only one of the two can be asked, it has every turn; the sentence is
   drawn anew each time. A recognise-only node is never asked to produce:
   its check hears a sentence and chooses its meaning (`hear-and-choose`),
@@ -328,7 +334,10 @@ GitHub Pages and from a local folder.
   nothing due. They enter five a day (`REVIEW_SETTINGS.olderNodesPerDay`),
   in curriculum order: `olderNodesEntering(nodes, progress, day)` names the
   ones of today, and `enterOlderNodes(progress, nodes, pools, day)` puts
-  them in, due on that day (`olderNodeEnteringReview`). `progress.olderNodes`
+  them in, due on that day (`olderNodeEnteringReview`), at the step of a
+  thing that was not missed: answered right, it comes back after 21 days,
+  and a word counts as known from that first answer (the node was learned
+  before review existed, after a gap that nobody measured). `progress.olderNodes`
   holds the day and how many entered on it. The days count as the learner
   comes. `src/app/olderNodes.ts` loads the files of the day's nodes: the
   tree starts it when it opens, and today's practice waits for it before it
@@ -651,7 +660,16 @@ GitHub Pages and from a local folder.
   of the spec added a fifth number, 1, to the saved form of a miss of a
   round that has not ended (`Review.inRound`). The
   same top of the file says when an addition to `review` needs a new
-  version. A field
+  version. **A change of the review gaps needs one too**, with a step in
+  `UPGRADES`: a saved step is a place in the gaps, so the version number is
+  what tells which gaps it counts in. Version 6 is that (the gap of 3 days
+  went, "Review: when a learned thing comes back" below):
+  `withoutTheGapOfThreeDays` reads text of version 5 with every due day
+  as it was saved and every step at the step of the same gap, or of the
+  next longer one (what waited 3 days stands with what waits 7). Nothing
+  leaves review. One thing is not kept: a word that waited 7 days and was
+  no weak point is read without its last answer, because at that step a
+  last answer now says "missed, and right on one day since". A field
   inside a node that may be absent (`scores`, the scores typed in for a
   writing or speaking node) is a line in `readNodes` and needs no new version.
 - An app never loads progress from a newer version than its own: an import is
@@ -815,7 +833,7 @@ The rules are in the learning engine, like every rule. The tree
   its talk, so a missed item is saved nowhere and is no weak point.
   Un-marking works as for any node.
 - **A done conversation comes back in review** as a node check, with the
-  steps, gaps and settings of every node check: first due after 3 days, one
+  steps, gaps and settings of every node check: first due after 7 days, one
   step on when every answer is right, back to the first step at the first
   miss, and "needs another look" after two checks in a row with a miss.
   - *What it asks.* The content pipeline makes the questions from the lines
@@ -945,6 +963,16 @@ questions before it is published (`pnpm review:pool`) is another thing.
   vocabulary node, the node check of a done grammar or phrases node or of
   a done conversation, and a missed question. Each has a `Review`: its step, the day it is due, and how
   and on which day it was last answered (`last`, `lastOn`).
+- **The gaps in force: a learned thing comes back after 1, 7, 21 and 60
+  days, then every 120 days.** What was missed is due the next day; what was
+  not missed (a word that its round got right or did not ask, every node
+  check) is first due after 7 days. Spec #233 was written with a gap of 3
+  days after the first (1, 3, 7, 21, 60); the owner took it out on
+  2026-12-07, because the review load was over its bound with it (the
+  numbers are further down, and on issue #233). A change of the gaps is a
+  change of what a saved step means: it needs a new saved version with its
+  step in `UPGRADES` ("Tests and progress" above, and the top of
+  `src/progress-store/index.ts`).
 - `REVIEW_SETTINGS` is the one place for the settings: the gaps in days by
   step, the gap after the last step, the step at which something enters that
   was not missed, the questions per node check, the session size, and how
@@ -954,7 +982,7 @@ questions before it is published (`pnpm review:pool`) is another thing.
   `startSession`, `applySessionAnswer`, `applyPracticeAnswer`), so that the
   simulation can run the whole engine on other settings. Tests read the
   numbers from there; one test in `tests/learning-engine/review-schedule.test.ts`
-  and one in `review-session.test.ts` state them as spec #233 decided them.
+  and one in `review-session.test.ts` state them as they are in force.
 - `reviewed(review, 'right' | 'miss', day)` gives the next `Review`: right at
   the first try moves one step on, a miss goes back to the first step, and
   the next gap counts from the day of the answer. `nodeCheckEnteringReview`
@@ -971,7 +999,19 @@ questions before it is published (`pnpm review:pool`) is another thing.
   counts the days). `answeredOutOfTurn(review, result, day)` is the rule for
   an answer that the schedule did not ask for, in a round or in practice of
   the weak points: a miss always counts, a right answer only for a weak
-  point and only on a later day than its last answer.
+  point and only on a later day than its last answer. The right answer that
+  takes a thing out of the weak points this way leaves it like a thing that
+  was not missed and enters review that day (due in 7 days, no `last`): no
+  review asked for that answer, so it makes nothing "known". A weak point
+  that today's practice asks on its day goes on through the steps
+  (`reviewed`): right after its 7 days, it is known and due in 21.
+- The step of a thing also says in which way it is asked: a word by its
+  meaning, by ear and into German in turn, a node check with "hear and
+  type" and "say it in German" in turn ("Today's practice" above). At the
+  last step the turn does not move on. With the gaps in force that is a
+  word asked by its meaning and a check that hears and types, every 120
+  days; with the gap of 3 days it was a word by ear and a check that says
+  it in German.
 - `dueOn(items, day)` is what is due, the most overdue first;
   `questionsDue` counts its questions, a node check as three;
   `drawSession(items, day, random)` is one session of today's practice: 30
@@ -1001,8 +1041,9 @@ questions before it is published (`pnpm review:pool`) is another thing.
   (`ReviewLoad.conversations`).
   `pnpm simulate:review-load` runs it on the real content with the
   learner of spec #233 (`SIX_MONTH_LEARNER`: two nodes a day for 180 days,
-  15% of all answers missed) and prints the questions due per day. Try other
-  settings before changing them: `--gaps 1,7,21,60`, `--after 180`,
+  15% of all answers missed) and prints the questions due per day, and
+  whether the average is under the bound. Try other
+  settings before changing them: `--gaps 1,3,7,21,60`, `--after 180`,
   `--first 7`, `--misses 0.2`, `--sessions 1` (the learner does one session a
   day and the rest stays due); the head of `review-load-cli.ts` lists all.
   `--written-only` leaves out the conversations that are still to be
@@ -1012,17 +1053,31 @@ questions before it is published (`pnpm review:pool`) is another thing.
   conversations, with the conversations on top. With a conversation as one
   of the two nodes, the learner reaches fewer of the other nodes in 180
   days (305 in place of 360), so that average is lower than the one
-  without conversations; read the two together.
-- `tests/real-content/review-load.test.ts` holds the average under
-  `REVIEW_LOAD_BOUND`, a hundred questions a day, on two trees: the tree
-  with the 70 conversations in, and the tree as it is published. The gaps of
-  spec #233 do not meet it (134 with the conversations in, 148 on the
-  published tree; 163 for a learner who does the conversations beside), so
-  that test is marked `test.fails` and a second test holds the settings
-  proposed on #233 (81 and 91; 99 to 102 beside, which no test
-  holds). When the settings are decided:
-  change `REVIEW_SETTINGS`, take the `.fails` away, and delete the test of
-  the proposal.
+  without conversations; read the two together. The command prints the
+  learner with the conversations beside under its report, every time
+  (`formatConversationsBeside`).
+- **The numbers** (seed 1; the average of the questions due per day over
+  the 180 days, bound: under 100):
+
+  | | Gaps in force: 1, 7, 21, 60 | With the gap of 3 days: 1, 3, 7, 21, 60 |
+  |---|---|---|
+  | Tree with the 70 conversations in, a conversation as one of the two nodes of the day | 81.3 (seeds 2 and 3: 81.8, 83.5) | 134.3 |
+  | … of that from the checks of conversations | 5.8 | 10.9 |
+  | … highest day, and month 6 | 210, and 130.9 a day | 280, and 213.3 a day |
+  | Tree as published on 2026-12-07, with 3 conversations (`--written-only`) | 91.3 (seeds 2 and 3: 91.6, 93.8) | 145.9 |
+  | Conversations beside the two nodes (`--conversations-beside`) | **101.9, not under the bound** (seeds 2 and 3: 100.3, 99.4) | 162.6 |
+
+  The average hides the growth: in month 6 the learner of the first row
+  has 131 questions a day, more than four sessions of 30. And the learner
+  who keeps the old pace and does every conversation on top is at the
+  bound, not under it. The bound is held for the learner of spec #233 and
+  for no other.
+- `tests/real-content/review-load.test.ts` holds the average of the
+  settings in force under `REVIEW_LOAD_BOUND`, a hundred questions a day,
+  on two trees and with three seeds: the tree with the 70 conversations in,
+  and the tree as it is published. A second test keeps the gaps with the
+  gap of 3 days over the bound, to say why that gap went. No test holds
+  the learner with the conversations beside.
 
 ## The original mock exams
 

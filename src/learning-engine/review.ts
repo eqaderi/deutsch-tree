@@ -33,6 +33,15 @@ export interface ReviewSettings {
  * The settings in force, the one place that holds them. Every function below
  * takes them as its last parameter and uses these when none are given; only
  * the simulation of the review load (`review-load.ts`) passes others.
+ *
+ * The gaps are those of spec #233 without its gap of 3 days (1, 3, 7, 21,
+ * 60), which was taken out on 2026-12-07: the review load was over its bound
+ * with it (issue #233; `tests/real-content/review-load.test.ts`).
+ *
+ * A saved step is a place in `gaps`. So a change of the gaps is a change of
+ * what saved progress means: it needs a new saved version, with a step that
+ * counts every saved step anew (`src/progress-store/index.ts`, "A change of
+ * the review gaps").
  */
 export const REVIEW_SETTINGS: ReviewSettings = {
   gaps: [1, 7, 21, 60],

@@ -1,8 +1,8 @@
 /**
  * The review schedule: steps, gaps, and how a thing enters review.
  *
- * The first test states the numbers that spec #233 decided. Every other test
- * reads them from `REVIEW_SETTINGS`, so tuning a setting changes one test.
+ * The first three tests state the numbers in force, with the days worked out. Every other test
+ * reads them from `REVIEW_SETTINGS`, so tuning a setting changes those three.
  */
 import { expect, test } from 'vitest'
 import {
