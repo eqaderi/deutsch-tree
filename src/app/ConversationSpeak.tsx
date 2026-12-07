@@ -10,6 +10,10 @@
  *     button, and mark how close they were: "I had it", "almost" or
  *     "not yet", as in "say it in German" (`SayItInGerman.tsx`).
  *
+ * In both passes the learner can record what they say and hear it beside
+ * the voice of the app (`OwnVoice.tsx`). A recording belongs to its line
+ * and is gone at the next one.
+ *
  * The step is offered and never demanded. It saves nothing: the marks are
  * the learner's own look at their lines and change no progress, and they
  * are gone when the step is left. The learner can change roles at any time
@@ -24,6 +28,8 @@ import { type ConversationContent, type ConversationLine, SELF_MARKS, type SelfM
 import { useLanguage } from '../language/index.tsx'
 import { SpokenLine } from './ConversationLine.tsx'
 import { German } from './German.tsx'
+import { OwnVoice } from './OwnVoice.tsx'
+import { canRecord } from './ownVoice.ts'
 import { PlayButton, SoundButton, useSound } from './PlayButton.tsx'
 import { VERDICT_OF_MARK } from './RoundRun.tsx'
 import { OpenedSentence, SelfMarkButtons, SentenceToSay } from './SayItInGerman.tsx'
@@ -129,6 +135,7 @@ export function SpeakStep({ content, listening }: SpeakStepProps) {
           {strings.conversationSteps.speak}
         </h2>
         <p className="speak-intro">{strings.conversationSpeakIntro}</p>
+        {canRecord() && <p className="speak-intro secondary">{strings.conversationSpeakRecord}</p>}
         {/* biome-ignore lint/a11y/useSemanticElements: a fieldset would bring its own frame and legend; this is a plain row of buttons with a name. */}
         <div role="group" aria-labelledby={`${id}-roles`} className="say-it-marks">
           <p id={`${id}-roles`} className="question-instruction">
@@ -214,10 +221,13 @@ export function SpeakStep({ content, listening }: SpeakStepProps) {
             // biome-ignore lint/a11y/useSemanticElements: a fieldset would bring its own frame and legend; this is the learner's line with a name.
             <div key={speaking.shown} role="group" aria-labelledby={`${id}-do`} className="speak-mine">
               {speaking.pass === 'aloud' ? (
-                <p className="say-it-sentence">
-                  <PlayButton audio={mine.audio} />
-                  <German>{mine.de}</German>
-                </p>
+                <>
+                  <p className="say-it-sentence">
+                    <PlayButton audio={mine.audio} />
+                    <German>{mine.de}</German>
+                  </p>
+                  <OwnVoice />
+                </>
               ) : (
                 <LineFromMemory
                   line={mine}
@@ -317,23 +327,22 @@ function LineFromMemory({ line, open, mark, onOpen, onMark }: LineFromMemoryProp
       <p className="question-sentence">
         <SentenceToSay meaning={line} />
       </p>
+      {open && <OpenedSentence audio={line.audio} german={line.de} />}
+      {/* One and the same before and after the sentence is opened: what was recorded before stays to compare. */}
+      <OwnVoice />
       {!open && (
         <button type="button" className="btn btn-quiet" onClick={onOpen}>
           {strings.showTheGerman}
         </button>
       )}
-      {open && (
-        <>
-          <OpenedSentence audio={line.audio} german={line.de} />
-          {mark === undefined ? (
-            <SelfMarkButtons onMark={onMark} />
-          ) : (
-            <p className="feedback-verdict">
-              <span className={`verdict ${VERDICT_OF_MARK[mark]}`}>{strings.selfMarks[mark]}</span>
-            </p>
-          )}
-        </>
-      )}
+      {open &&
+        (mark === undefined ? (
+          <SelfMarkButtons onMark={onMark} />
+        ) : (
+          <p className="feedback-verdict">
+            <span className={`verdict ${VERDICT_OF_MARK[mark]}`}>{strings.selfMarks[mark]}</span>
+          </p>
+        ))}
     </>
   )
 }

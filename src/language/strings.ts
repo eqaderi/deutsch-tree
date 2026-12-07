@@ -425,6 +425,20 @@ export const en = {
   },
   /** Under the count of the learner's marks at the end of the second pass. */
   conversationMarksNote: 'These marks are only for you. They are not saved.',
+  /** Under the sentence that says what the speak step is, in a browser that can record. */
+  conversationSpeakRecord:
+    'You can record each of your lines and hear yourself after the voice. A recording stays on this device and is gone at the next line.',
+  // "Record yourself": where the learner says German aloud, one button records it and one plays it (`OwnVoice.tsx`).
+  recordYourself: 'Record yourself',
+  stopRecordingYourself: 'Stop recording',
+  /** Beside the button while the recording runs. */
+  recordingNow: 'Recording. It stays on this device.',
+  /** The play button of the learner's own recording. */
+  hearYourself: 'Hear yourself',
+  recordAgain: 'Record again',
+  microphoneRefused:
+    'The browser did not let the app use the microphone. You can allow it in the settings of the browser.',
+  recordingFailed: 'The recording did not work.',
   /** The button that starts the second pass. */
   conversationFromMemoryNow: 'Now from memory',
   conversationSpeakAgain: 'Once more from the start',

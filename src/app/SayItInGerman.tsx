@@ -4,6 +4,7 @@ import { type Example, type SayItInGermanQuestion, SELF_MARKS, type SelfMark } f
 import { useLanguage } from '../language/index.tsx'
 import type { Answer } from '../learning-engine/index.ts'
 import { German } from './German.tsx'
+import { OwnVoice } from './OwnVoice.tsx'
 import { PlayButton } from './PlayButton.tsx'
 import { TypedAnswer } from './TypedAnswer.tsx'
 
@@ -24,7 +25,9 @@ interface SayItInGermanProps {
  * learner marks how close they were: "I had it", "almost" or "not yet".
  *
  * What is typed is for the learner's own comparison: the app does not read
- * it, since German allows several right sentences. Once the mark is given,
+ * it, since German allows several right sentences. So is what they record
+ * of their own voice (`OwnVoice.tsx`): it stands beside the opened sentence
+ * to hear, and is gone with the question. Once the mark is given,
  * the German sentence moves to the feedback, where its play button works.
  */
 export function SayItInGerman({ question, instruction, answer, onMark }: SayItInGermanProps) {
@@ -43,6 +46,8 @@ export function SayItInGerman({ question, instruction, answer, onMark }: SayItIn
         onType={setTyped}
         onEnter={() => setOpen(true)}
       />
+      {/* One and the same before and after the sentence is opened: what was recorded before stays to compare. */}
+      {!marked && <OwnVoice />}
       {!marked && !open && (
         <button type="button" className="btn btn-quiet say-it-open" onClick={() => setOpen(true)}>
           {strings.showTheGerman}
