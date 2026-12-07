@@ -1,14 +1,13 @@
 /**
  * The real content in `content/`, held against the plan of spec #248 and the
  * approved list `docs/approvals/conversations.md`: every chapter of grammar,
- * vocabulary and phrases ends with one conversation, written or still coming
- * soon, and an exam-part chapter has none. The pipeline refuses a second
- * conversation in a chapter; that a chapter has one at all is a fact of the
- * plan, which only this test holds.
+ * vocabulary and phrases ends with one conversation, and an exam-part
+ * chapter has none. The pipeline refuses a second conversation in a chapter;
+ * that a chapter has one at all is a fact of the plan, which only this test
+ * holds.
  *
- * The three samples were written first. The others are written in batches,
- * so the last test holds no count of the published ones. Once all 70 are
- * written, it becomes: every conversation is published, 21, 20 and 29 by level.
+ * All 70 are written, so the last test holds that every one is published:
+ * a conversation set back to coming soon fails it.
  */
 import { fileURLToPath } from 'node:url'
 import { beforeAll, expect, test } from 'vitest'
@@ -16,9 +15,6 @@ import { type ContentIndex, conversationNodeId, type NodeSummary } from '../../s
 import { compileContent, formatReport } from '../../src/content-pipeline/index.ts'
 
 const realContent = fileURLToPath(new URL('../../content', import.meta.url))
-
-/** The samples of the approved list, rows 1, 22 and 42: the first chapter of each level. */
-const SAMPLES = ['a1-verbs-present', 'a2-past', 'b1-tenses'].map(conversationNodeId)
 
 let index: ContentIndex
 let conversations: NodeSummary[]
@@ -52,9 +48,10 @@ test('no exam-part chapter has a conversation', () => {
   expect(conversations.filter((node) => examChapters.includes(node.chapter))).toEqual([])
 })
 
-test('the three samples are published, and every other conversation is published or still coming soon', () => {
-  const published = conversations.filter((node) => node.status === 'published').map((node) => node.id)
+test('every conversation is published: 21 of A1, 20 of A2 and 29 of B1', () => {
+  const published = conversations.filter((node) => node.status === 'published')
+  const ofLevel = (level: string) => published.filter((node) => node.level === level).length
 
-  expect(published).toEqual(expect.arrayContaining(SAMPLES))
-  expect(conversations.filter((node) => node.status !== 'published' && node.status !== 'coming-soon')).toEqual([])
+  expect(conversations.filter((node) => node.status !== 'published').map((node) => node.id)).toEqual([])
+  expect([ofLevel('A1'), ofLevel('A2'), ofLevel('B1')]).toEqual([21, 20, 29])
 })
